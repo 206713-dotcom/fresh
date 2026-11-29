@@ -67,7 +67,8 @@ void main(){
 
   class View {
     constructor(canvas, opts) {
-      this.c = canvas; this.o = Object.assign({ n: 24000, zoom: 2.35, centre: [0, 0], spin: true, onChange: null }, opts || {});
+      this.c = canvas; this.o = Object.assign({ n: 24000, zoom: 2.35, centre: [0, 0], spin: true, onChange: null, dpr: 1.5, halo: 0.3, fps: 30 }, opts || {});
+      this.slow = 0; this.lastDraw = 0; this.seen = true;
       this.reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.yaw = 0.5; this.pitch = 0.3; this.vy = 0; this.mix = 1; this.mixT0 = 0; this.cur = null; this.run = false; this.drag = null; this.t0 = performance.now();
       this.gl = null;
@@ -78,6 +79,7 @@ void main(){
       this.from = new Float32Array(this.N * 3); this.to = new Float32Array(this.N * 3); this.sf = new Float32Array(this.N).fill(1); this.st = new Float32Array(this.N).fill(1);
       this._resize = this._resize.bind(this); this._frame = this._frame.bind(this);
       if (window.ResizeObserver) { this.ro = new ResizeObserver(this._resize); this.ro.observe(canvas); }
+      if (window.IntersectionObserver) { this.io = new IntersectionObserver(es => { this.seen = es[es.length - 1].isIntersecting; }); this.io.observe(canvas); }
       this._resize(); this._pointer();
     }
     _initGL() {
@@ -94,7 +96,7 @@ void main(){
     }
     _up(name, arr, size) { const gl = this.gl; gl.bindBuffer(gl.ARRAY_BUFFER, this.buf[name]); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(this.loc[name]); gl.vertexAttribPointer(this.loc[name], size, gl.FLOAT, false, 0, 0); }
     _resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(this.c.clientWidth * dpr)), h = Math.max(1, Math.round(this.c.clientHeight * dpr));
+      const dpr = Math.min(window.devicePixelRatio || 1, this.o.dpr), w = Math.max(1, Math.round(this.c.clientWidth * dpr)), h = Math.max(1, Math.round(this.c.clientHeight * dpr));
       if (this.c.width !== w || this.c.height !== h) { this.c.width = w; this.c.height = h; }
       if (this.gl) this.gl.viewport(0, 0, w, h);
       if (!this.run) this._draw(performance.now());
@@ -124,7 +126,7 @@ void main(){
     next(dir) { const i = ORDER.indexOf(this.cur); this.set(ORDER[(i + (dir || 1) + ORDER.length) % ORDER.length]); }
     start() { if (this.run) return; this.run = true; this.last = performance.now(); requestAnimationFrame(this._frame); }
     stop() { this.run = false; }
-    destroy() { this.stop(); if (this.ro) this.ro.disconnect(); }
+    destroy() { this.stop(); if (this.ro) this.ro.disconnect(); if (this.io) this.io.disconnect(); }
     _frame(now) {
       if (!this.run) return;
       const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now;
@@ -132,7 +134,14 @@ void main(){
       if (this.drag) this.steer = null;
       else if (this.steer) { const e = this.mix * this.mix * (3 - 2 * this.mix); this.yaw = this.steer[0] + (this.steer[1] - this.steer[0]) * e; if (this.mix >= 1) this.steer = null; }
       else { if (this.o.spin && !this.reduce) this.yaw += dt * 0.22; this.yaw += this.vy; this.vy *= 0.94; }
-      this._draw(now); requestAnimationFrame(this._frame);
+      requestAnimationFrame(this._frame);
+      // calm spinning only needs ~30 frames a second; dragging and morphing get every frame. Nothing is drawn off screen.
+      if (!this.seen || document.hidden) return;
+      if (!this.drag && this.mix >= 1 && now - this.lastDraw < 1000 / this.o.fps - 2) return;
+      const gap = this.lastDraw ? now - this.lastDraw : 0; this._draw(now); this.lastDraw = now;
+      // a slow computer: if frames keep arriving late (under ~20 a second), drop once to a lighter mode
+      // (a little less sharp, no glow) instead of stuttering
+      if (!this.lite && !this.drag && gap) { if (gap > 50) { if (++this.slow > 40) { this.lite = true; this.o.dpr = 1; this.o.halo = 0; this._resize(); } } else if (this.slow > 0) this.slow--; }
     }
     _draw(now) {
       const w = this.c.width, h = this.c.height, asp = w / h, zoom = this.o.zoom * Math.min(1, asp * 1.15), cen = this.o.centre;
@@ -142,7 +151,7 @@ void main(){
         gl.uniform1f(L.uMix, this.mix); gl.uniform1f(L.uYaw, this.yaw); gl.uniform1f(L.uPitch, pitch); gl.uniform1f(L.uAspect, asp); gl.uniform1f(L.uZoom, zoom);
         gl.uniform2f(L.uCentre, cen[0], cen[1]); gl.uniform1f(L.uSize, h * 0.0125 * Math.sqrt(24000 / this.N));
         gl.uniform3f(L.uPos, 0.035, 0.235, 0.6); gl.uniform3f(L.uNeg, 0.93, 0.43, 0.06);
-        gl.uniform1f(L.uHalo, 1); gl.uniform1f(L.uGrow, 3.4); gl.uniform1f(L.uAlpha, 0.028); gl.drawArrays(gl.POINTS, 0, this.N);
+        const hn = Math.floor(this.N * this.o.halo); if (hn) { gl.uniform1f(L.uHalo, 1); gl.uniform1f(L.uGrow, 3.0); gl.uniform1f(L.uAlpha, 0.028 * 1.28 / this.o.halo); gl.drawArrays(gl.POINTS, 0, hn); }
         gl.uniform1f(L.uHalo, 0); gl.uniform1f(L.uGrow, 1); gl.uniform1f(L.uAlpha, 0.5); gl.drawArrays(gl.POINTS, 0, this.N);
         return;
       }

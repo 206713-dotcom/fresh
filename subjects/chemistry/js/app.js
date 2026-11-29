@@ -133,7 +133,7 @@
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
     if (!orb) {
       const wide = window.innerWidth >= 980;
-      orb = new Orbital.View($('#orb'), { n: window.innerWidth < 700 ? 12000 : 24000, zoom: wide ? 1.95 : 1.5, centre: wide ? [0.38, 0.07] : [0, 0.6], onChange: orbLabel });
+      orb = new Orbital.View($('#orb'), { dpr: 1.25, n: window.innerWidth < 700 ? 9000 : 16000, zoom: wide ? 1.95 : 1.5, centre: wide ? [0.38, 0.07] : [0, 0.6], onChange: orbLabel });
       $('#orbN').textContent = orb.N.toLocaleString('en-GB');
       $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${Orbital.ORBS[k].label}${Orbital.ORBS[k].sub ? `<sub>${Orbital.ORBS[k].sub}</sub>` : ''}</button>`).join('');
       $('#orbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; orbHold = Date.now() + 40000; orb.set(b.dataset.v); Snd.tick(); });
@@ -472,7 +472,7 @@
   function air() {
     const c = $('#air'), g = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, M = []; let W = 0, H = 0, last = 0;
     const kinds = Array(39).fill('N').concat(Array(10).fill('O'), ['A']);
-    function size() { const d = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
+    function size() { const d = 1; W = window.innerWidth; H = window.innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
     size(); kinds.forEach(k => M.push({ k, x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.283, va: (Math.random() - .5) * .5, vx: (Math.random() - .5) * 16, vy: (Math.random() - .5) * 11, z: .55 + Math.random() * .95 }));
     function draw(dt) {
       g.clearRect(0, 0, W, H);
