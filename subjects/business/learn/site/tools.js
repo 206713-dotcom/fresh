@@ -77,12 +77,9 @@
   /* the same result card practice.js draws */
   const localFailNote = r => {
     const A = window.EC && window.EC.ai;
-    if (!r || r.isAiEvaluated || !A || typeof A.getMode !== 'function' || A.getMode() === 'instant') return '';
-    let reason = r.localAiNote;
-    if (reason == null || reason === '') {
-      const st = typeof A.state === 'function' ? A.state() : null;
-      reason = st && st.status;
-    }
+    const st = A && typeof A.state === 'function' ? A.state() : null;
+    if (!r || r.isAiEvaluated || !st || st.localAiRequested !== true) return '';
+    const reason = r.localAiNote;
     return `<p class="bt-muted">Marked by the Instant Examiner — local AI: ${esc(reason || '')}</p>`;
   };
   function resultHtml(r, max, model) {

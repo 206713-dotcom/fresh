@@ -1926,12 +1926,12 @@
      Examiner, show one short reason line under the score (no panel redesign). */
   function localAiNoteHtml(r) {
     if (!r || r.isAiEvaluated) return "";
-    var mode = (EC.ai && typeof EC.ai.getMode === "function") ? EC.ai.getMode() : "local";
-    if (mode === "instant") return "";
+    var st = (EC.ai && typeof EC.ai.state === "function") ? EC.ai.state() : null;
+    /* Only an explicit local-AI request that actually fell back earns a note.
+     * getMode() defaults to "local" on a fresh profile and is not a request. */
+    if (!st || st.localAiRequested !== true) return "";
+    /* For a recorded result, the note captured at save time is the truth. */
     var reason = r.localAiNote ? String(r.localAiNote) : "";
-    if (!reason && EC.ai && typeof EC.ai.state === "function") {
-      try { reason = String((EC.ai.state() || {}).status || ""); } catch (e) {}
-    }
     if (!reason) return "";
     return '<p class="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">' +
       'Marked by the Instant Examiner — local AI: ' + esc(reason) + '</p>';

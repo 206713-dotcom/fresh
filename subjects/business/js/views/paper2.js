@@ -940,16 +940,19 @@
    * automatic examiner could not produce an AI evaluation. */
   function localAiFallbackNote(d) {
     if (!d || d.isAiEvaluated) return '';
-    var mode = EC.ai && typeof EC.ai.getMode === 'function' ? EC.ai.getMode() : 'local';
-    if (mode === 'instant') return '';
-    var reason = s(d.localAiNote);
-    if (!reason) {
-      var st = {};
-      try { if (EC.ai && EC.ai.state) st = EC.ai.state() || {}; } catch (e) {}
-      reason = s(st.status);
-    }
+    var st = {};
+    try { if (EC.ai && EC.ai.state) st = EC.ai.state() || {}; } catch (e) {}
+    /* getMode() defaults to "local" on a fresh profile — that is not a request.
+     * Only an explicit local-AI request, or a note already stored with an older
+     * result, earns this line. */
+    var storedNote = s(d.localAiNote);
+    var requested = st.localAiRequested === true;
+    if (!storedNote && !requested) return '';
+    /* No bare EC.ai.status fallback for new results: it is the misleading
+     * "not loaded — instant deterministic marker is active" string. */
+    if (!storedNote) return '';
     return '<p class="text-[11px] text-neutral-500 dark:text-neutral-400">' +
-      'Marked by the Instant Examiner — local AI: ' + esc(reason) + '</p>';
+      'Marked by the Instant Examiner — local AI: ' + esc(storedNote) + '</p>';
   }
 
   function renderExaminer(i) {

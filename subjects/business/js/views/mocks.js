@@ -1398,20 +1398,27 @@
   // ------------------------------------------------------------------
   // Result persistence (EC.store → progress dashboard)
   // ------------------------------------------------------------------
-  // A mock result is never AI-evaluated, so when local AI mode is selected it
-  // was produced by the deterministic examiner instead. Keep the reason on
-  // the stored result; older records fall back to the live EC.ai status.
+  // A mock result is never AI-evaluated, so when local AI was explicitly
+  // selected it was produced by the deterministic examiner instead. The reason
+  // travels with the stored result; the generic live EC.ai status is never used.
   function localAiReason(result) {
     if (result && result.localAiNote) return String(result.localAiNote);
-    if (!EC.ai || typeof EC.ai.state !== "function") return "";
-    try {
-      var st = EC.ai.state() || {};
-      return st.status ? String(st.status) : "";
-    } catch (e) { return ""; }
+    /* A new record may use a REAL failure reason, but only after an explicit
+     * local-AI request. The generic EC.ai.state().status string ("not loaded —
+     * instant deterministic marker is active") is deliberately never used: it
+     * caused the fresh-profile false positive. */
+    var st = (EC.ai && typeof EC.ai.state === "function") ? EC.ai.state() : null;
+    if (!st || st.localAiRequested !== true || !st.lastMarkFailure) return "";
+    return String(st.lastMarkFailure);
   }
   function isLocalAiFallback(result) {
     if (result && result.isAiEvaluated) return false;
-    return !!(EC.ai && typeof EC.ai.getMode === "function" && EC.ai.getMode() !== "instant");
+    /* A stored note is the historical truth: it survives a later mode switch.
+     * Otherwise require an explicit local-AI request — getMode() defaults to
+     * "local" on a fresh profile and is not a request. */
+    if (result && result.localAiNote) return true;
+    var st = (EC.ai && typeof EC.ai.state === "function") ? EC.ai.state() : null;
+    return !!(st && st.localAiRequested === true);
   }
 
   function saveResults() {
@@ -1419,6 +1426,8 @@
     var pct = exam.totalMarks ? Math.round((total / exam.totalMarks) * 100) : 0;
     var now = Date.now();
     lastRecordId = "mock-" + exam.id + "-" + now;
+    /* Only write a note for an explicit local-AI request with a real fallback
+     * reason; never store the generic status string for a fresh profile. */
     var localAiNote = isLocalAiFallback(null) ? localAiReason(null) : "";
     var record = {
       id: lastRecordId,

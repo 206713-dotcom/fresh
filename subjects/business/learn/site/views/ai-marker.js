@@ -9,7 +9,7 @@
   'use strict';
   window.LearnTools = window.LearnTools || {};
 
-  var MARKER_SRC = '../js/views/ai-marker.js?v=fresh-1';
+  var MARKER_SRC = '../js/views/ai-marker.js?v=fresh-4';
   var STYLE_ID = 'learn-ai-marker-style';
 
   /* ---------- tiny helpers (the engine expects a small EC shim) ---------- */
@@ -226,12 +226,9 @@
    * fell back to the Instant Examiner (e.g. the model is not loaded yet). */
   function localFailNote(r) {
     var A = window.EC && window.EC.ai;
-    if (!r || r.isAiEvaluated || !A || typeof A.getMode !== 'function' || A.getMode() === 'instant') return '';
+    var st = A && typeof A.state === 'function' ? A.state() : null;
+    if (!r || r.isAiEvaluated || !st || st.localAiRequested !== true) return '';
     var reason = r.localAiNote;
-    if (reason == null || reason === '') {
-      var st = typeof A.state === 'function' ? A.state() : null;
-      reason = st && st.status;
-    }
     return '<p class="am-card-note">Marked by the Instant Examiner — local AI: ' + esc(reason || '') + '</p>';
   }
 
@@ -325,11 +322,11 @@
           'Answers are marked on your device with the Cambridge 0264 rules. Nothing is sent anywhere.' + (A.reason ? ' ' + A.reason() : ''));
         dlBtn.hidden = ready || loading;
         modeEl.hidden = false;
-        var mode = A.getMode ? A.getMode() : 'instant';
+        var localRequested = !!(st && st.localAiRequested === true);
         var buttons = modeEl.querySelectorAll('button[data-v]');
         for (var i = 0; i < buttons.length; i++) {
           var isLocal = buttons[i].getAttribute('data-v') === 'local';
-          buttons[i].classList.toggle('is-on', isLocal ? mode === 'local' : mode !== 'local');
+          buttons[i].classList.toggle('is-on', isLocal ? localRequested : !localRequested);
           buttons[i].disabled = isLocal && !ready;
         }
         sizeEl.hidden = ready;

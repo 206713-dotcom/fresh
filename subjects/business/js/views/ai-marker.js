@@ -1865,6 +1865,7 @@
   var aiState = {
     status: "Local AI: not loaded — instant deterministic marker is active.",
     lastMarkFailure: "", /* most recent local-AI generation failure reason, for informational result notes */
+    localAiRequested: false, /* true only after an explicit setMode('local'); the default engineMode is "local" and is NOT a request */
     ready: false, loading: false, progress: 0, percent: 0,
     device: "webgpu", reason: deviceReason(), mode: engineMode
   };
@@ -1924,7 +1925,15 @@
    * state change only: it must not start a download or a generation. */
   function setEngineMode(next) {
     var mode = String(next) === "instant" ? "instant" : "local";
-    if (engineMode === mode) return mode;
+    /* Set the request flag BEFORE the early return: setMode('local') is usually
+     * a no-op because the default engineMode is already "local", but the call
+     * itself is the explicit request that distinguishes it from that default. */
+    var wasRequested = aiState.localAiRequested;
+    aiState.localAiRequested = (mode === "local");
+    if (engineMode === mode) {
+      if (wasRequested !== aiState.localAiRequested) emitAi();
+      return mode;
+    }
     engineMode = mode;
     aiState.mode = mode;
     emitAi();
@@ -3050,7 +3059,7 @@
     h += '<h2 style="margin:0">Practice mark: ' + esc(r.totalScore) + ' / ' + esc(r.maxMarks) + ' <span class="ec-meta">(' + esc(r.percentage) + '%)</span></h2>';
     h += '<span class="ec-note" style="margin:0">' + esc(r.level) + '</span></div>';
     h += '<p class="ec-meta" style="text-transform:none;letter-spacing:0;margin:8px 0"><strong>Instant Examiner</strong> · ' + esc(r.levelDescription || (usedAi ? "Local AI assisted, Instant Examiner caps enforced." : "Instant Examiner rule engine.")) + '</p>';
-    if (!r.isAiEvaluated && engineMode !== "instant" && r.localAiNote) {
+    if (!r.isAiEvaluated && aiState.localAiRequested && r.localAiNote) {
       h += '<p class="ec-meta" style="text-transform:none;letter-spacing:0;margin:6px 0">Marked by the Instant Examiner — local AI: ' + esc(r.localAiNote) + '</p>';
     }
 
@@ -3223,15 +3232,25 @@
    * non-structural field on the returned result object. No marking logic, marks
    * or examiner selection is affected. Never throws on a null/non-object result. */
   function tagLocalAiNote(result) {
-    if (engineMode === "instant" || !result || typeof result !== "object") return result;
+    if (!result || typeof result !== "object") return result;
+    /* Only a real, explicit local-AI request that actually fell back gets a
+     * note. On a fresh profile engineMode is "local" by default with no
+     * request, so relying on the mode alone produced a false positive. */
+    if (!aiState.localAiRequested) return result;
     try {
-      var status = "unknown";
-      if (EC.ai && typeof EC.ai.state === "function") {
-        var st = EC.ai.state();
-        if (st && st.lastMarkFailure) status = String(st.lastMarkFailure);
-        else if (st && st.status) status = String(st.status);
+      var st = (EC.ai && typeof EC.ai.state === "function") ? EC.ai.state() : aiState;
+      /* Prefer a real generation failure; never use the generic status string
+       * as the sole reason (it is the misleading "not loaded — instant
+       * deterministic marker is active" text). */
+      var failure = st && st.lastMarkFailure ? String(st.lastMarkFailure) : "";
+      if (!failure) {
+        /* Reaching this helper at all means the deterministic marker was used
+         * after an explicit local request (e.g. the model was never ready), so
+         * a fallback genuinely happened. Give a specific reason instead of
+         * copying the generic, misleading aiState.status string. */
+        failure = "local AI was requested but was not available for this answer";
       }
-      result.localAiNote = "Local AI not ready/failed: " + status;
+      result.localAiNote = "Local AI not ready/failed: " + failure;
     } catch (e) {}
     return result;
   }
