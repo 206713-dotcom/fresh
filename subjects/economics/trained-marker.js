@@ -1112,7 +1112,23 @@ export async function review(question, answer, grade, report) {
   return review;
 }
 
+async function scoreWithTrainedRubric(question, answer) {
+  if (!question || String(question.context || '').trim() || question.diagram) return null;
+  try {
+    const { scoreRubric } = await import('./rubric-model.js?v=1');
+    return scoreRubric(question, answer);
+  } catch {
+    return null;
+  }
+}
+
 export async function evaluate(question, answer, report) {
-  const grade = await mark(question, answer, report);
+  const score = await scoreWithTrainedRubric(question, answer);
+  const grade = score === null ? await mark(question, answer, report) : {
+    score,
+    provisional: true,
+    credits: [],
+    feedback: 'Estimated using the trained Economics scorer. Use the mark scheme to check which points earn credit.'
+  };
   return question ? review(question, answer, grade, report) : grade;
 }
