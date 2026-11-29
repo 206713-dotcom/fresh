@@ -47,6 +47,10 @@ const diagramsOf = l => ((x2(l).diagrams || {})[l.id] || []).filter(d => tierOk(
 const kwOf = l => (x2(l).keywords || {})[l.id] || [];
 const objsOf = l => SYLLABUS.filter(o => ((x2(l).objectives || {})[o.id] || []).includes(l.id) && tierOk(o));
 const filmsOfLesson = l => (x2(l).films || []).filter(f => f.lessonId === l.id && f.scenes && f.scenes.length);
+// one video per syllabus subtopic; Core students see only its Core scenes
+const FILMS2 = {};
+const subFilms = t => ((FILMS2[t.id] || {}).films || []).map(f => ({ ...f, title: `${f.subtopic} · ${f.title}`, scenes: (f.scenes || []).filter(x => extended() || x.tier !== 'supplement') })).filter(f => f.scenes.length >= 4).sort((a, b) => a.subtopic.localeCompare(b.subtopic, 'en', { numeric: true }));
+const subFilmsOfLesson = l => subFilms(TOPIC[l.topicId]).filter(f => f.lessonId === l.id);
 const coverage = id => { const t = topics.find(x => String(x.n) === id.split('.')[0]); return t ? ((EXTRA2[t.id] || {}).objectives || {})[id] || [] : []; };
 const filmOf = t => (EXTRA[t.id] || {}).film || null;
 function mergeExtra() {
@@ -256,10 +260,11 @@ function vTopic(t) {
 // films: one per topic
 function vFilms() {
   document.title = 'Films · Fresh Biology';
-  const ts = topics.filter(t => filmOf(t) || lessonsOf(t).some(l => filmsOfLesson(l).length));
-  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonsOf(t).reduce((b, l) => b + filmsOfLesson(l).length, 0), 0); return n ? `${plural(n, 'short narrated film')} across the 21 syllabus topics. Only one plays at a time, the captions are real text and the full script is underneath.` : 'The films are on their way.'; })()}</p></header>${ts.map(t => `<section class="film-topic"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2><div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`)).join('')}</div></section>`).join('')}</div>`;
+  const ts = topics.filter(t => filmOf(t) || subFilms(t).length || lessonsOf(t).some(l => filmsOfLesson(l).length)), nSub = ts.reduce((a, t) => a + subFilms(t).length, 0);
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonsOf(t).reduce((b, l) => b + filmsOfLesson(l).length, 0), 0); return n ? `${nSub ? plural(nSub, 'subtopic video') + ', one for each syllabus subtopic so far, and ' : ''}${plural(n, 'short narrated film')} across the 21 syllabus topics. Only one plays at a time, the captions are real text and the full script is underneath.` : 'The films are on their way.'; })()}</p></header>${ts.map(t => `<section class="film-topic"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`)).join('')}</div></section>`).join('')}</div>`;
   $$('[data-tfilm]', view).forEach(el => { const t = TOPIC[el.dataset.tfilm], f = filmOf(t), v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(el, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); });
   $$('[data-lfilm]', view).forEach(el => { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(el, filmsOfLesson(BY[lid])[+k])); });
+  $$('[data-sfilm]', view).forEach(el => { const [tid, k] = el.dataset.sfilm.split('|'); cleanups.push(BioFilms.mount(el, subFilms(TOPIC[tid])[+k])); });
 }
 
 // the Biology Lab: the 0610 practicals as interactive investigations
@@ -313,7 +318,7 @@ function vLesson(l) {
   document.title = `${l.title} · Fresh Biology`;
   const secs = secsOf(l), qs = qsOf(l), kw = keyWords(l), lcards = bioCards.filter(c => c.lessonId === l.id && eligible(c)).map(c => [c.front, c.back]);
   const used = new Set(kw.map(g => g.term.toLowerCase()));
-  const more = moreOf(l), first = ls[0] === l && filmOf(t), tables = tablesOf(l), diags = diagramsOf(l), objs = objsOf(l), lfilms = filmsOfLesson(l);
+  const more = moreOf(l), first = ls[0] === l && filmOf(t), tables = tablesOf(l), diags = diagramsOf(l), objs = objsOf(l), lfilms = [...subFilmsOfLesson(l), ...filmsOfLesson(l)];
   KW = kwOf(l);
   const names = [objs.length && 'What the syllabus says', kw.length && 'The key words', secs.length || more.length ? 'The idea' : 'Notes', ...secs.map(x => x[0]), ...more.map(x => x.h), (l.visual || diags.length) && 'Diagrams', tables.length && 'Summary tables'].filter(Boolean);
   let n = 0; const H = s => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(s)}</span></h2>`;
@@ -481,6 +486,7 @@ function stagePick() {
 }
 await Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA[t.id] = d; }).catch(() => { })));
 await Promise.all([fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
+  fetch('site/films2/index.json?v=1').then(r => r.ok ? r.json() : { topics: [] }).then(ix => Promise.all((ix.topics || []).map(id => fetch(`site/films2/${id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === id) FILMS2[id] = d; }).catch(() => { })))).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra();
 try { const m = await import('./tools.js?v=4'); TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }

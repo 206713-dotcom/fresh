@@ -191,3 +191,11 @@ test('EcBiz Business builds every tool and video itself: nothing from the old wo
   assert.match(read('subjects/business/learn/site/tools.js'), /window\.BizTools = /);
   assert.match(read('subjects/business/learn/site/vplayer.js'), /window\.BizVideo = /);
 });
+
+test('the Biology subtopic videos teach every objective of their subtopics', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, [path.join(root, 'scripts/check-biology-films2.mjs')], { encoding: 'utf8' });
+  assert.match(out, /No problems\./);
+  const ix = JSON.parse(read('subjects/biology/site/films2/index.json'));
+  for (const t of ix.topics) assert.ok(read(`subjects/biology/site/films2/${t}.json`).length > 1000, `${t} is listed and present`);
+});

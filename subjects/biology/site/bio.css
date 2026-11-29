@@ -563,3 +563,7 @@ html.intro body { overflow: hidden; }
 /* the ready-made labelled diagrams fit the lesson column instead of scrolling sideways (phones keep a readable minimum) */
 .gis-diagram-wrap .gis-diagram { min-width: 0 !important; width: 100%; height: auto; }
 @media (max-width: 560px) { .gis-diagram-wrap .gis-diagram { min-width: 520px !important; } }
+
+/* subtopic videos (site/films2) */
+.film-sub-h { font: 500 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 14px 0 8px; }
+.film-subs { margin-bottom: 6px; }
