@@ -28,14 +28,15 @@
   /* ---------- the course, built from the Economics app's catalogue ---------- */
   const firstSentence = s => { const m = /^(.+?[.!?])(\s|$)/.exec(String(s || '')); return m ? m[1] : String(s || ''); };
   const words = arr => arr.join(' ').split(/\s+/).length;
+  const pointsFor = id => lessonPoints[id] || foundationPoints[id] || [];
   const LESSONS = [], BY = {}, CH = [];
   catalog.forEach((c, ci) => {
     const T = { i: ci, n: ci < 6 ? String(ci + 1) : 'Skills', title: c.title, hash: 'c' + (ci + 1), groups: [], lessons: [] };
     c.groups.forEach(g => { const G = { title: g.title, lessons: [] }; T.groups.push(G);
       g.lessons.forEach(l => {
-        const e = explanations[l.id] || [l.title], note = syllabusNotes[l.id], pts = lessonPoints[l.id] || foundationPoints[l.id] || [];
+        const e = explanations[l.id] || [l.title], note = syllabusNotes[l.id], pts = pointsFor(l.id);
         const text = [...e.slice(1), ...(note ? note.paragraphs : []), ...pts.map(p => p.join(' ')), ...(workedNotes[l.id] || [])];
-        const L = { id: 'l' + l.id, num: l.id, title: l.title, group: g.title, topic: T, code: `${T.n === 'Skills' ? 'S' : T.n}.${T.lessons.length + 1}`,
+        const L = { id: 'l' + l.id, num: l.id, title: l.title, source: l.url || 'https://www.savemyexams.com/igcse/economics/cie/25/revision-notes/', group: g.title, topic: T, code: `${T.n === 'Skills' ? 'S' : T.n}.${T.lessons.length + 1}`,
           blurb: firstSentence(e[1] || ''), codes: note ? note.codes : [], mins: Math.max(3, Math.round(words(text) / 190)), np: pts.length, nc: (flashcardDecks[l.id] || []).length };
         L.topics = [...new Set(L.codes.map(c => c.split('.').slice(0, 2).join('.')))];
         T.lessons.push(L); G.lessons.push(L); LESSONS.push(L); BY[L.id] = L;
@@ -46,14 +47,14 @@
 
   /* ---------- key terms in the notes: highlighted, tap for the definition (like Chemistry and Business) ---------- */
   const GLOSS = (() => { const m = new Map(), add = (t, d, L) => { const k = String(t || '').toLowerCase().trim(); if (k.length < 3 || m.has(k) || /formula|function$|^rise in|^simultaneous|^revenue with|^determinants/.test(k)) return; m.set(k, { term: String(t).trim(), def: d, L }); };
-    LESSONS.forEach(L => (lessonPoints[L.num] || foundationPoints[L.num] || []).forEach(p => add(p[0], p[1], L)));
+    LESSONS.forEach(L => pointsFor(L.num).forEach(p => add(p[0], p[1], L)));
     (typeof supplementaryGlossary !== 'undefined' ? supplementaryGlossary : []).forEach(p => add(p[0], p[1], null));
     return [...m.values()].sort((a, b) => b.term.length - a.term.length); })();
   const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // the lesson's own terms first, then the whole glossary; each term is marked once per lesson, at most 18 per lesson
   function rich(text, L, used) {
     let html = esc(text);
-    const own = new Set((lessonPoints[L.num] || foundationPoints[L.num] || []).map(p => String(p[0]).toLowerCase()));
+    const own = new Set(pointsFor(L.num).map(p => String(p[0]).toLowerCase()));
     const order = GLOSS.map((g, i) => [g, i]).sort((a, b) => (own.has(b[0].term.toLowerCase()) - own.has(a[0].term.toLowerCase())) || (b[0].term.length - a[0].term.length));
     for (const [g, i] of order) {
       if (used.size >= 18) break; const k = g.term.toLowerCase(); if (used.has(k)) continue;
@@ -74,29 +75,78 @@
   document.addEventListener('click', e => { const b = e.target.closest('[data-gl]'); if (b) { e.preventDefault(); showTerm(b); return; } if (pop && (!e.target.closest('.kt-pop') || e.target.closest('.kt-x') || e.target.closest('.kt-pop a'))) closeTerm(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTerm(); });
 
-  /* ---------- the question bank loads only when a page needs it (it is large) ---------- */
-  let qbank = null;
+
+  /* Match the old practice workspace, including its 2027 additions and revised mark schemes. */
+  const questionScripts = new Map();
+  function loadQuestionScript(file) {
+    if (!questionScripts.has(file)) {
+      const request = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = file;
+        script.onload = resolve;
+        script.onerror = () => {
+          script.remove();
+          reject(new Error('Could not load ' + file));
+        };
+        document.head.append(script);
+      }).catch(error => {
+        questionScripts.delete(file);
+        throw error;
+      });
+      questionScripts.set(file, request);
+    }
+    return questionScripts.get(file);
+  }
+  let qbank;
   function loadQuestions() {
-    return qbank || (qbank = new Promise((res, rej) => { if (typeof questions !== 'undefined') return res(questions); const s = document.createElement('script'); s.src = 'study.js'; s.onload = () => { try { res(questions); } catch (e) { rej(e); } }; s.onerror = rej; document.head.append(s); }).catch(e => { qbank = null; throw e; }));
+    if (!qbank) {
+      qbank = (async () => {
+        for (const file of ['study.js?v=20261106-credit-points', 'practice-2027.js?v=study-improvements', 'exam-practice.js?v=1', 'structured-practice.js?v=1']) {
+          await loadQuestionScript(file);
+        }
+        return [...questions, ...examPracticeQuestions];
+      })().catch(error => {
+        qbank = undefined;
+        throw error;
+      });
+    }
+    return qbank;
   }
   const MCQ = Q => Q.filter(q => q.type === 'MCQ' && Array.isArray(q.options) && Number.isInteger(q.answer));
   const WRITTEN = Q => Q.filter(q => !q.options && q.scheme);
   function lessonMcq(Q, L) { const pool = MCQ(Q); const t = L.topics.length ? pool.filter(q => L.topics.includes(q.topic)) : pool.filter(q => q.c === L.topic.i); return t.length ? t : pool.filter(q => q.c === L.topic.i); }
   const seeded = (arr, seed) => { const a = arr.slice(); let s = seed % 2147483647 || 7; for (let i = a.length - 1; i > 0; i--) { s = s * 16807 % 2147483647; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-  /* ---------- diagrams: the Economics app's own figures, restyled and drawn on ---------- */
-  function figures(id) {
-    let html = '';
-    try { html += typeof lessonVisual === 'function' ? lessonVisual(id) : ''; } catch (e) { }
-    let more = ''; try { more = typeof syllabusVisuals === 'function' ? syllabusVisuals(id).join('') : ''; } catch (e) { }
-    return [html, more].map(h => h.replace(/<path d="/g, '<path pathLength="1" d="').replace(/<figure>/g, '<figure class="econ-fig">'));
+
+  /* Display the original EcBiz diagrams in the current layout. */
+  function figures(id, scope = 'lesson') {
+    const schedule = id === 2879 ? equilibriumSchedule() : '';
+    return [lessonVisual(id), schedule + syllabusVisuals(id)].map(html => html
+      .replaceAll('lesson-market-figure', `${scope}-market-${id}`)
+      .replaceAll('<path d="', '<path pathLength="1" d="')
+      .replaceAll('<figure>', '<figure class="econ-fig">'));
   }
+  function wireDiagrams(root) {
+    $$('[data-market-shift]', root).forEach(button => {
+      button.onclick = () => {
+        const shifted = button.getAttribute('aria-pressed') !== 'true';
+        button.setAttribute('aria-pressed', String(shifted));
+        button.nextElementSibling.innerHTML = drawMarket(Number(button.dataset.marketShift), shifted);
+      };
+    });
+  }
+  const DIAGRAMS = LESSONS.filter(L => {
+    L.hasDiagram = figures(L.num).some(Boolean);
+    return L.hasDiagram;
+  });
+  const EXAMPLES = LESSONS.filter(L => workedNotes[L.num]);
 
   /* ---------- start screen ---------- */
   let mk = null, mkTimer = 0, mkHold = 0;
   function mkLabel(id, o) {
     $('#mkName').innerHTML = `<b>${esc(o.label)}</b>Move the pointer over the market to nudge the traders.`;
-    $('#mkSay').textContent = o.say;
+    const lesson = BY[{ equilibrium: 'l2880', demand: 'l2875', supply: 'l2877', ceiling: 'l2888', flow: 'l2922', trade: 'l2944' }[id]];
+    $('#mkSay').textContent = lesson?.blurb || '';
     $('#mkKey').innerHTML = o.key.map(k => `<span><i style="background:${k[1]}"></i>${esc(k[0])}</span>`).join('');
     $$('#mkChips button').forEach(b => b.classList.toggle('is-on', b.dataset.v === id));
   }
@@ -111,39 +161,55 @@
     }
     mk.start(); mkCycle();
   }
-  function startHide() { stopHomeFilm(); startEl.hidden = true; bar.hidden = false; view.hidden = false; if (mk) mk.stop(); clearTimeout(mkTimer); }
+  function startHide() { startEl.hidden = true; bar.hidden = false; view.hidden = false; if (mk) mk.stop(); clearTimeout(mkTimer); }
 
   /* ---------- home ---------- */
-  const LAB = [['market', 'Supply and demand', 'l2880'], ['ped', 'Price elasticity', 'l2882'], ['ppc', 'Production possibilities', 'l2871'], ['flow', 'Circular flow', 'l2922'], ['controls', 'Price controls', 'l2888'], ['tax', 'Taxes and subsidies', 'l2889'], ['inflation', 'Inflation', 'l2929'], ['forex', 'Exchange rates', 'l2946'], ['external', 'Externalities', 'l2887'], ['tariff', 'Tariffs and trade', 'l2944']];
-  let homeBuilt = false, labAt = 0, filmAt = null, filmKill = null, hmQ = null;
-  function stopHomeFilm() { if (filmKill) { filmKill(); filmKill = null; } }
-  function labMount() { const host = $('#hmFig'); if (!host) return; const [name, , lid] = LAB[labAt], L = BY[lid]; host.innerHTML = '<div></div>'; Models.mount(name, host.firstChild); $('#hmFigLink').innerHTML = L ? `This model lives in <a href="#${L.id}">Chapter ${L.topic.n} · ${esc(L.title)}</a>, with the notes that explain it.` : ''; $$('#hmLabTabs button').forEach((b, i) => b.classList.toggle('is-on', i === labAt)); }
-  function filmMount() { const host = $('#hmFilm'); if (!host) return; stopHomeFilm(); host.innerHTML = '<div></div>'; filmKill = Films.mount(host.firstChild, filmAt); const ls = Films.lectures(filmAt).filter(id => BY[id]); $('#hmFilmLink').innerHTML = ls.length ? 'In the notes: ' + ls.map(id => `<a href="#${id}">${esc(BY[id].title)}</a>`).join(' · ') : ''; $$('#hmFilmTabs button').forEach(b => b.classList.toggle('is-on', b.dataset.filmpick === filmAt)); }
+
+  let homeBuilt = false, hmQ = null;
+  const featuredDiagrams = DIAGRAMS.filter(L => [2871, 2875, 2877, 2880, 2888, 2929].includes(L.num));
+  const featuredExamples = EXAMPLES.filter((L, i, all) => all.findIndex(item => item.topic === L.topic) === i);
+  function homeDiagram(L) {
+    const host = $('#hmFig');
+    host.innerHTML = figures(L.num, 'home').join('');
+    wireDiagrams(host);
+    $('#hmFigLink').innerHTML = `<a href="#${L.id}">${esc(L.title)}</a>`;
+    $$('#hmLabTabs button').forEach(button => button.classList.toggle('is-on', button.dataset.lab === L.id));
+  }
+  function exampleHtml(L) {
+    const [title, answer] = workedNotes[L.num];
+    return `<div class="call exam"><h3>${esc(title)}</h3><p>${esc(answer)}</p></div>`;
+  }
+  function homeExample(L) {
+    $('#hmExample').innerHTML = exampleHtml(L);
+    $('#hmExampleLink').innerHTML = `<a href="#${L.id}">${esc(L.title)}</a>`;
+    $$('#hmExampleTabs button').forEach(button => button.classList.toggle('is-on', button.dataset.example === L.id));
+  }
+
   async function hmQuestion() {
     const box = $('#hmQ'); if (!box) return; box.innerHTML = '<p class="def-wait">Finding a question…</p>';
     try { const Q = MCQ(await loadQuestions()); const q = Q[Math.random() * Q.length | 0]; hmQ = q;
-      box.innerHTML = `<p class="hm-q-from">Chapter ${q.c + 1} · ${esc(q.topicName || q.chapter)}</p><p class="hm-q-text">${esc(q.q)}</p><div class="opts">${q.options.map((o, k) => `<button type="button" data-hmo="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div>`;
+      box.innerHTML = `<p class="hm-q-from">Chapter ${q.c + 1} · ${esc(q.topicName || q.chapter)}</p><p class="hm-q-text">${esc(q.q)}</p>${EconPractice.sourceHtml(q)}<div class="opts">${q.options.map((o, k) => `<button type="button" data-hmo="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div>`;
     } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; }
   }
   let hmW = [];
   async function hmWritten() { const box = $('#hmPractice'); if (!box) return; try { const Q = WRITTEN(await loadQuestions()); hmW = Q; const pool = Q.filter(q => q.marks <= 4), q = pool[Math.random() * pool.length | 0]; box.innerHTML = EconPractice.cardHtml(q); if (!box.dataset.wired) { box.dataset.wired = 1; EconPractice.wire(box, id => hmW.find(x => x.id === id), writtenDone); } } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; } }
   function hmTerm() {
-    const all = LESSONS.flatMap(L => (lessonPoints[L.num] || []).map(p => [p, L])); const [p, L] = all[Math.random() * all.length | 0];
+    const all = LESSONS.flatMap(L => pointsFor(L.num).map(p => [p, L])); const [p, L] = all[Math.random() * all.length | 0];
     $('#hmTerm').innerHTML = `<div class="hm-term"><span class="term-badge" aria-hidden="true">${ico(ICON[L.topic.i])}</span><div><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><p style="margin-top:8px"><a href="#${L.id}">Chapter ${L.topic.n} · ${esc(L.title)} ${ARROW}</a></p></div></div>`;
   }
   function homeMore() {
-    const host = $('#homeMore'); if (homeBuilt) { labMount(); homeProgress(); return; } homeBuilt = true; filmAt = Films.names[0];
+    const host = $('#homeMore'); if (homeBuilt) { homeProgress(); return; } homeBuilt = true;
     const nP = LESSONS.reduce((a, L) => a + L.np, 0), nC = LESSONS.reduce((a, L) => a + L.nc, 0);
     host.innerHTML = `
-      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [CH.length, 'chapters, in syllabus order'], [nP, 'key points'], [nC, 'flashcards'], ['2,490', 'exam questions'], [Models.count + Films.count, 'live models and films']].map(f => `<div><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
-      <section class="hm-sec hm-practice"><header><p class="kicker">Exam practice · marked by local AI</p><h2>Answer a real exam question. Get it marked now.</h2><p>Write your answer below. The local AI marks it on your device against the Cambridge mark scheme and tells you what to add for full marks. 690 written questions and 1,800 multiple-choice questions are waiting in Practice.</p></header>
+      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [CH.length, 'chapters, in syllabus order'], [nP, 'key points'], [nC, 'flashcards'], ['…', 'practice questions'], [DIAGRAMS.length, 'lessons with diagrams']].map(([count, label]) => `<div><b${label === 'practice questions' ? ' id="hmQuestionCount"' : ''}>${count.toLocaleString('en-GB')}</b><span>${label}</span></div>`).join('')}</section>
+      <section class="hm-sec hm-practice"><header><p class="kicker">Exam practice · marked by local AI</p><h2>Try a written question</h2><p>Answer a question from the EcBiz practice bank and check it against its mark scheme.</p></header>
         <div id="hmPractice"><p class="def-wait">Finding a question…</p></div><div class="hm-row"><a class="btn small" href="#practice">Open all practice questions ${ARROW}</a><button type="button" class="chip" data-hm="w">Another question</button></div></section>
-      <section class="hm-sec"><header><p class="kicker">Live models</p><h2>Do not just read about markets. Move them.</h2><p>Every model below is running now. Change a control and watch prices, quantities and incomes respond.</p></header>
-        <div class="seg" id="hmLabTabs" role="group" aria-label="Choose a live model">${LAB.map((l, i) => `<button type="button" data-lab="${i}">${l[1]}</button>`).join('')}</div>
-        <div id="hmFig"></div><p class="hm-note" id="hmFigLink"></p><div class="hm-row"><a class="chip" href="#models">See all ${Models.count} live models ${ARROW}</a></div></section>
-      <section class="hm-sec"><header><p class="kicker">Films</p><h2>Big ideas, in a minute.</h2><p>Short animated films with captions and a script you can read.</p></header>
-        <div class="seg" id="hmFilmTabs" role="group" aria-label="Choose a film">${Films.names.map(n => `<button type="button" data-filmpick="${n}">${esc(Films.title(n))}</button>`).join('')}</div>
-        <div id="hmFilm"></div><p class="hm-note" id="hmFilmLink"></p></section>
+      <section class="hm-sec"><header><p class="kicker">Diagrams</p><h2>Read an Economics diagram</h2></header>
+        <div class="seg" id="hmLabTabs" role="group" aria-label="Choose a diagram">${featuredDiagrams.map(L => `<button type="button" data-lab="${L.id}">${esc(L.title)}</button>`).join('')}</div>
+        <div id="hmFig" class="notes"></div><p class="hm-note" id="hmFigLink"></p><div class="hm-row"><a class="chip" href="#models">Browse diagrams ${ARROW}</a></div></section>
+      <section class="hm-sec"><header><p class="kicker">Worked examples</p><h2>See how to apply the notes</h2></header>
+        <div class="seg" id="hmExampleTabs" role="group" aria-label="Choose a worked example">${featuredExamples.map(L => `<button type="button" data-example="${L.id}">${esc(L.title)}</button>`).join('')}</div>
+        <div id="hmExample"></div><p class="hm-note" id="hmExampleLink"></p><div class="hm-row"><a class="chip" href="#films">Browse worked examples ${ARROW}</a></div></section>
       <section class="hm-sec hm-two">
         <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#quiz">Quick quiz</a></div></div>
         <div class="hm-card panel"><header><p class="kicker">One key term</p><h2>Learn a term.</h2></header><div id="hmTerm"></div><div class="hm-row"><button type="button" class="chip" data-hm="t">Another term</button><a class="chip" href="#terms">All key terms</a></div></div>
@@ -151,17 +217,24 @@
       <section class="hm-sec"><header><p class="kicker">Exam practice and tools</p><h2>Then put it to the test.</h2><p>The Economics workspace keeps everything that marks your answers: structured questions with the local AI marker, mock papers, the checklist, revision tools and games.</p></header>
         <div class="toolrow">${TOOLS.map(t => `<a class="toolcard panel" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></section>
       <section class="hm-sec"><header><p class="kicker">Seven chapters, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div><div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#practice">Exam practice</a><a href="#economics">All chapters</a><a href="#models">Live models</a><a href="#films">Films</a><a href="#terms">Key terms</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quick quiz</a><a href="#record">Your record</a>${TOOLS.map(t => `<a href="${t[0]}">${t[1]}</a>`).join('')}<a href="../../">All Fresh subjects</a></footer>`;
+      <footer class="hm-foot"><a href="#practice">Exam practice</a><a href="#economics">All chapters</a><a href="#models">Diagrams</a><a href="#films">Worked examples</a><a href="#terms">Key terms</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quick quiz</a><a href="#record">Your record</a>${TOOLS.map(t => `<a href="${t[0]}">${t[1]}</a>`).join('')}<a href="#tool/sources">Sources &amp; coverage</a><a href="../../privacy.html">Privacy notice</a><a href="../../">All Fresh subjects</a><span>Jeremy Tan (11K)</span></footer>`;
     host.addEventListener('click', e => {
-      const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Models.clear(); labMount(); return; }
-      const fp = e.target.closest('[data-filmpick]'); if (fp) { filmAt = fp.dataset.filmpick; filmMount(); return; }
+      const lab = e.target.closest('[data-lab]'); if (lab) { homeDiagram(BY[lab.dataset.lab]); return; }
+      const example = e.target.closest('[data-example]'); if (example) { homeExample(BY[example.dataset.example]); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else hmTerm(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo, ok = pick === q.answer; $$('#hmQ .opts button').forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('#hmQ .fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || '')}`; if (ok) points(3, 'Correct quiz answer', 'question:' + q.id); }
     });
     $('#hmPractice').insertAdjacentHTML('beforebegin', EconPractice.panelHtml()); EconPractice.mountPanel($('.hm-practice')); hmWritten();
-    labMount(); filmMount(); hmQuestion(); hmTerm(); homeProgress();
+    homeDiagram(featuredDiagrams[0]);
+    homeExample(featuredExamples[0]);
+    hmQuestion();
+    hmTerm();
+    homeProgress();
+    loadQuestions().then(Q => {
+      $('#hmQuestionCount').textContent = (MCQ(Q).length + WRITTEN(Q).length).toLocaleString('en-GB');
+    }).catch(() => { $('#hmQuestionCount').parentElement.hidden = true; });
   }
-  const TOOLS = [['#practice', 'Exam practice', 'Every Paper 1 and Paper 2 question, marked here on your device by the local AI.'], ['#tool/revision-papers', 'Mock papers', 'Full Paper 1 and Paper 2 mocks under timed conditions.'], ['#tool/revision-checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/revision', 'Revision tools', 'Topic notes, quizzes and corrections.'], ['#tool/games', 'Games', 'Economics revision games.'], ['#tool/progress', 'Your progress', 'Saved answers and mock results from the workspace.']];
+  const TOOLS = [['#practice', 'Exam practice', 'Every Paper 1 and Paper 2 question, marked here on your device by the local AI.'], ['#tool/revision-test', 'Mock papers', 'Full Paper 1 and Paper 2 mocks under timed conditions.'], ['#tool/revision-checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/revision', 'Revision tools', 'Topic notes, quizzes and corrections.'], ['#tool/games', 'Games', 'Economics revision games.'], ['#tool/progress', 'Your progress', 'Saved answers and mock results from the workspace.']];
   function homeProgress() {
     const last = BY[store.get('econ.last', '')];
     $('#hmResume').innerHTML = last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>Chapter ${last.topic.n} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : '';
@@ -174,16 +247,16 @@
   function vBoard() {
     document.title = 'EcBiz Economics';
     const last = BY[store.get('econ.last', '')];
-    view.innerHTML = `<div class="page"><header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Seven chapters, one straight path.</h1><p>Pick a chapter, then a lesson. Every lesson has the notes, the diagrams, key points, flashcards and questions for its part of the syllabus.</p></header>
+    view.innerHTML = `<div class="page"><header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Seven chapters, one straight path.</h1><p>Pick a chapter, then a lesson. Find lesson notes, key points, diagrams, flashcards and questions by chapter.</p></header>
       ${last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>Chapter ${last.topic.n} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''}
-      <div class="chap-grid">${CH.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<section class="chap panel" style="${hue(T)}"><a class="chap-head" href="#${T.hash}"><span class="chap-ico">${ico(ICON[T.i])}</span><span><small>${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</small><b>${esc(T.title)}</b></span></a><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div><ol>${T.lessons.map(L => `<li><a href="#${L.id}" class="${done.has(L.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><span>${esc(L.title)}</span>${Models.has(L.id) ? '<i class="live-dot">Live</i>' : Films.has(L.id) ? '<i class="film-dot">Film</i>' : ''}</a></li>`).join('')}</ol></section>`; }).join('')}</div>
+      <div class="chap-grid">${CH.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<section class="chap panel" style="${hue(T)}"><a class="chap-head" href="#${T.hash}"><span class="chap-ico">${ico(ICON[T.i])}</span><span><small>${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</small><b>${esc(T.title)}</b></span></a><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div><ol>${T.lessons.map(L => `<li><a href="#${L.id}" class="${done.has(L.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><span>${esc(L.title)}</span>${L.hasDiagram ? '<i class="live-dot">Diagram</i>' : ''}</a></li>`).join('')}</ol></section>`; }).join('')}</div>
       <div class="toolrow" style="margin-top:22px">${TOOLS.map(t => `<a class="toolcard panel" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></div>`;
   }
   function vChapter(T) {
     document.title = `${T.title} · EcBiz Economics`; const i = CH.indexOf(T), prev = CH[i - 1], next = CH[i + 1];
     view.innerHTML = `<div class="page" style="${hue(T)}">${crumbs([['#economics', 'Economics'], ['', T.i < 6 ? 'Chapter ' + T.n : 'Exam skills']])}
       <header class="page-head"><p class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</p><h1>${esc(T.title)}</h1><p>${plural(T.lessons.length, 'lesson')} in ${plural(T.groups.length, 'part')}. Work through them in order.</p></header>
-      ${T.groups.map(G => `<section class="topic panel"><div class="topic-no"><b>${T.n === 'Skills' ? '✎' : T.n}</b>${ico(ICON[T.i])}</div><div class="topic-main"><h2>${esc(G.title)}<small>${plural(G.lessons.length, 'lesson')}</small></h2><div class="cards">${G.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.code}</b>${done.has(L.id) ? `<span class="tick is-done">${TICK}</span>` : Models.has(L.id) ? '<span class="live-dot">Live</span>' : Films.has(L.id) ? '<span class="film-dot">Film</span>' : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><div class="lcard-foot"><span>${L.mins} min read</span><span>${plural(L.np, 'key point')}</span><span>${plural(L.nc, 'card')}</span></div></a>`).join('')}</div></div></section>`).join('')}
+      ${T.groups.map(G => `<section class="topic panel"><div class="topic-no"><b>${T.n === 'Skills' ? '✎' : T.n}</b>${ico(ICON[T.i])}</div><div class="topic-main"><h2>${esc(G.title)}<small>${plural(G.lessons.length, 'lesson')}</small></h2><div class="cards">${G.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.code}</b>${done.has(L.id) ? `<span class="tick is-done">${TICK}</span>` : L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><div class="lcard-foot"><span>${L.mins} min read</span><span>${plural(L.np, 'key point')}</span><span>${plural(L.nc, 'card')}</span></div></a>`).join('')}</div></div></section>`).join('')}
       <nav class="lect-nav" aria-label="Chapters">${prev ? `<a href="#${prev.hash}"><small>Previous chapter</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next chapter</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
   }
 
@@ -195,19 +268,18 @@
     d.addEventListener('click', e => { if (e.target.closest('[data-flip]')) { $('.fc', d).classList.toggle('is-flip'); return; } const m = e.target.closest('[data-deckmove]'); if (m) { at = (at + +m.dataset.deckmove + deck.length) % deck.length; show(); } if (e.target.closest('[data-deckshuffle]')) { deck = seeded(deck, Date.now() % 100000); at = 0; show(); } });
     show();
   }
-  function mcqHtml(qs) { return qs.map((q, i) => `<div class="q" data-qid="${esc(q.id)}"><div class="q-top"><p>${esc(q.q)}</p><i>1 mark</i></div><div class="opts">${q.options.map((o, k) => `<button type="button" data-o="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join(''); }
+  function mcqHtml(qs) { return qs.map((q, i) => `<div class="q" data-qid="${esc(q.id)}"><div class="q-top"><p>${esc(q.q)}</p><i>1 mark</i></div>${EconPractice.sourceHtml(q)}<div class="opts">${q.options.map((o, k) => `<button type="button" data-o="${k}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join(''); }
   function vLesson(L) {
     const T = L.topic, k = LESSONS.indexOf(L), prev = LESSONS[k - 1], next = LESSONS[k + 1], id = L.num; store.set('econ.last', L.id);
     document.title = `${L.title} · EcBiz Economics`;
-    const e = explanations[id] || [L.title], note = syllabusNotes[id], pts = lessonPoints[id] || foundationPoints[id] || [], worked = workedNotes[id], cards = flashcardDecks[id] || [];
+    const e = explanations[id] || [L.title], note = syllabusNotes[id], pts = pointsFor(id), worked = workedNotes[id], cards = flashcardDecks[id] || [];
     const [figA, figB] = figures(id), secs = [e[0], note && note.title, pts.length && 'Key points', worked && worked[0]].filter(Boolean);
     let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(t)}</span></h2>`;
     const isDone = done.has(L.id), used = new Set();
     view.innerHTML = `<div class="lecture" style="${hue(T)}"><aside class="rail side" aria-label="Lessons in this chapter"><div class="rail-box panel"><h4>${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</h4>${T.lessons.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Chapter overview</a><a href="#economics" style="grid-template-columns:1fr">All chapters</a></div></aside>
       <article class="sheet">${crumbs([['#economics', 'Economics'], ['#' + T.hash, T.title], ['', L.code]])}
-      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">0455 ${L.code}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min read</span><span>${plural(L.nc, 'flashcard')}</span>${Films.has(L.id) ? '<span class="film-dot">Film</span>' : ''}${Models.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">First look</span>${esc(e[1] || L.blurb)}</div></header>
+      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">0455 ${L.code}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min read</span><span>${plural(L.nc, 'flashcard')}</span>${L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">First look</span>${esc(e[1] || L.blurb)}</div></header>
       <div class="sec-chips" role="group" aria-label="Jump to a section">${secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(s)}</button>`).join('')}</div>
-      ${Films.of(L.id).map(f => `<div data-film="${f}"></div>`).join('')}${Models.list(L.id).map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}
       <div class="notes">
         ${H(e[0])}${e.slice(2).map(p => `<p>${rich(p, L, used)}</p>`).join('')}${figA}
         ${note ? `${H(note.title)}<p class="sub-codes">Cambridge 0455 · ${note.codes.map(esc).join(' · ')}</p>${note.paragraphs.map(p => `<p>${rich(p, L, used)}</p>`).join('')}${figB}` : figB}
@@ -218,13 +290,12 @@
       <section class="block"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Economics question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a></div></section>
       <section class="block" id="lessonWrittenBlock"><h2>Exam practice</h2><p class="sub">Written exam questions for this part of the syllabus. Answer here and the local AI marks it against the Cambridge mark scheme.</p><div id="lessonWritten"><p class="def-wait">Loading questions…</p></div></section>
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
+      <p class="hm-note"><a href="${esc(L.source)}">Source lesson on Save My Exams</a></p>
       <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
     CUR = { L, qs: [], page: 0 };
     deckWire(view, cards);
-    try { if (typeof setupLessonDiagram === 'function') setupLessonDiagram(); } catch (er) { }
-    $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
-    $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film)));
+    wireDiagrams(view);
     loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; const W = WRITTEN(Q), mine = W.filter(q => L.topics.length ? L.topics.includes(q.topic) : q.c === L.topic.i), pick = seeded(mine, id).sort((a, b) => a.marks - b.marks).slice(0, 3), host = $('#lessonWritten'); if (!pick.length) { $('#lessonWrittenBlock').hidden = true; return; } host.innerHTML = EconPractice.panelHtml() + pick.map(q => EconPractice.cardHtml(q)).join('') + `<div class="hm-row"><a class="chip" href="#practice" data-prtopic="${esc(pick[0].topic)}" data-prch="${L.topic.i}">All ${mine.length} written questions on this topic ${ARROW}</a></div>`; cleanups.push(EconPractice.mountPanel(host)); EconPractice.wire(host, qid => W.find(x => x.id === qid), writtenDone); })
     loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; CUR.qs = seeded(lessonMcq(Q, L), id); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
@@ -245,9 +316,11 @@
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prMode"><button type="button" data-v="w">Written · Paper 2</button><button type="button" data-v="m">Multiple choice · Paper 1</button></span><span class="quiz-score" id="prCount"></span></div>
       <div class="quiz-top"><span class="seg" id="prCh">${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}">Ch ${T.n}</button>`).join('')}</span><select id="prTopic" class="pr-select" aria-label="Topic"></select><span class="seg" id="prMarks"></span></div>
-      <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-papers">Full mock papers in the workspace ${ARROW}</a></div></div>`;
+      <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-test">Full mock papers in the workspace ${ARROW}</a></div></div>`;
     $('#prAi').innerHTML = EconPractice.panelHtml(); cleanups.push(EconPractice.mountPanel($('#prAi')));
+    const questionList = $('#prList');
     loadQuestions().then(Q => {
+      if (!questionList.isConnected) return;
       const W = WRITTEN(Q), M = MCQ(Q); let list = [], page = 0;
       const save = () => store.set('econ.pr', P);
       const topics = () => [...new Map((P.mode === 'w' ? W : M).filter(q => q.c === P.c).map(q => [q.topic, q.topicName || q.chapter])).entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
@@ -271,7 +344,7 @@
       EconPractice.wire($('#prList'), qid => W.find(x => x.id === qid), writtenDone);
       $('#prList').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = M.find(x => x.id === qEl.dataset.qid); if (q) answer(qEl, q, +o.dataset.o); });
       draw();
-    }).catch(() => { $('#prList').innerHTML = '<p class="def-wait">The question bank did not load. Check your connection.</p>'; });
+    }).catch(() => { questionList.innerHTML = '<p class="def-wait">The question bank did not load. Check your connection.</p>'; });
   }
 
   /* ---------- tools from the old workspace, running inside this site ---------- */
@@ -279,6 +352,7 @@
     ['Your progress', [['progress', 'My progress', 'Marks, saved answers, weak topics and mock history.', 1], ['revision-checklist', 'Syllabus checklist', 'Rate every syllabus point and see what to revise next.', 1], ['flashcard-review', 'Flashcard review', 'Spaced review of every deck with ratings.', 0]]],
     ['Revision tools', [['revision', 'Revision tools', 'All the revision tools in one place.', 1], ['revision-topics', 'Topic notes and quizzes', 'Read a summary, then answer questions on it.', 0], ['revision-diagrams', 'Diagram practice', 'Label axes, shift curves and mark the changes.', 1], ['revision-examples', 'Compare sample answers', 'See how written answers earn their marks.', 0]]],
     ['Exams', [['revision-test', 'Test builder and mocks', 'Build a custom test or sit a full original mock.', 1], ['revision-papers', 'Past papers', 'Cambridge past papers and specimen materials.', 1], ['revision-corrections', 'Mock corrections', 'Review missed marks and redo answers.', 0], ['revision-mistakes', 'Mistakes log', 'Retry the questions you missed.', 0], ['revision-writing', 'Written-answer review', 'Get a mark and feedback for any answer you write.', 0]]],
+    ['Reference', [['sources', 'Sources & coverage', 'Syllabus and sources used for the EcBiz material.', 0]]],
     ['Games', [['games', 'Economics games', 'Revision games, missions and a campaign.', 1]]],
   ];
   const toolSrc = rest => rest === 'games' || rest.startsWith('games') ? '../economics-games.html#games' : '../economics.html#' + rest;
@@ -302,11 +376,18 @@
       if (h && location.hash !== h) { try { history.replaceState(null, '', h); } catch (er) { } const t = toolInfo(h.slice(6)); if (t) { document.title = `${t[1]} · EcBiz Economics`; const h1 = $('.tool-head h1', view); if (h1) h1.textContent = t[1]; $$('.tool-jump a', view).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#tool/' + t[0])); } }
     }
   });
-  function vModels() { document.title = 'Live models · EcBiz Economics'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models, together on one page. Each one turns a diagram from the notes into something you can move.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
-  function vFilms() { document.title = 'Films · EcBiz Economics'; view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>Short animated films, drawn live so you can scrub through them. The captions are real text, and the full script is underneath.</p></header><div class="films-grid">${Films.names.map(n => `<div><div data-film="${n}"></div><p class="hm-note" style="margin-top:8px">${Films.lectures(n).filter(id => BY[id]).map(id => `<a href="#${id}">${esc(BY[id].title)}</a>`).join(' · ')}</p></div>`).join('')}</div></div>`; $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film))); }
+  function vDiagrams() {
+    document.title = 'Diagrams · EcBiz Economics';
+    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Diagrams']])}<header class="page-head"><h1>Diagrams</h1><p>Browse the diagrams by lesson or practise labelling and shifting curves.</p><a class="chip" href="#tool/revision-diagrams">Diagram practice ${ARROW}</a></header><nav class="lm-pick panel" aria-label="Choose a lesson diagram"><div class="lm-list">${DIAGRAMS.map(L => `<button type="button" class="chip" data-jump="diagram-${L.id}">${esc(L.title)}</button>`).join('')}</div></nav>${DIAGRAMS.map(L => `<section class="sim-item notes" id="diagram-${L.id}"><h2>${esc(L.title)}</h2>${figures(L.num, 'gallery').join('')}<p class="hm-note"><a href="#${L.id}">Open lesson ${ARROW}</a></p></section>`).join('')}</div>`;
+    wireDiagrams(view);
+  }
+  function vExamples() {
+    document.title = 'Worked examples · EcBiz Economics';
+    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Worked examples']])}<header class="page-head"><h1>Worked examples</h1><p>See how to apply the notes, then compare how sample exam answers earn marks.</p><a class="chip" href="#tool/revision-examples">Compare marked answers ${ARROW}</a></header><div class="films-grid">${EXAMPLES.map(L => `<div>${exampleHtml(L)}<p class="hm-note"><a href="#${L.id}">${esc(L.title)}</a></p></div>`).join('')}</div></div>`;
+  }
   function vTerms() {
     document.title = 'Key terms · EcBiz Economics';
-    const rows = LESSONS.flatMap(L => (lessonPoints[L.num] || []).map(p => [p[0], p[1], L])).concat((typeof supplementaryGlossary !== 'undefined' ? supplementaryGlossary : []).map(p => [p[0], p[1], null])).sort((a, b) => a[0].localeCompare(b[0]));
+    const rows = LESSONS.flatMap(L => pointsFor(L.num).map(p => [p[0], p[1], L])).concat((typeof supplementaryGlossary !== 'undefined' ? supplementaryGlossary : []).map(p => [p[0], p[1], null])).sort((a, b) => a[0].localeCompare(b[0]));
     view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>Every key point and glossary term in one searchable list. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(r => `<a class="def-item panel" href="${r[2] ? '#' + r[2].id : '#terms'}" data-t="${esc((r[0] + ' ' + r[1]).toLowerCase())}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><i>${r[2] ? 'Chapter ' + r[2].topic.n + ' · ' + esc(r[2].title) : 'Glossary'}</i></a>`).join('')}</div></div>`;
     const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} terms`; }; f.addEventListener('input', apply); apply();
   }
@@ -350,11 +431,11 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; toolFrame = null; closeSearch(); closeTerm();
+    cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; toolFrame = null; closeSearch(); closeTerm();
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
-    if (h === 'economics') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
+    if (h === 'economics') vBoard(); else if (h === 'models') vDiagrams(); else if (h === 'films') vExamples(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
     else if (TOP[h]) vChapter(TOP[h]); else if (BY[h]) vLesson(BY[h]); else vBoard();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + (BY[h] ? BY[h].topic.hash : h)));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('tool/') ? 'tools' : h)));
@@ -362,7 +443,7 @@
   }
 
   /* ---------- search: lessons, parts and key terms ---------- */
-  const SEARCH = LESSONS.flatMap(L => [{ L, t: L.title, k: 0 }, ...(lessonPoints[L.num] || []).map(p => ({ L, t: p[0], k: 1 })), ...(L.codes.length ? [{ L, t: L.codes.join(' '), k: 2 }] : [])]).map(x => ({ ...x, hay: (x.t + ' ' + x.L.group).toLowerCase() }));
+  const SEARCH = LESSONS.flatMap(L => [{ L, t: L.title, k: 0 }, ...pointsFor(L.num).map(p => ({ L, t: p[0], k: 1 })), ...(L.codes.length ? [{ L, t: L.codes.join(' '), k: 2 }] : [])]).map(x => ({ ...x, hay: (x.t + ' ' + x.L.group).toLowerCase() }));
   const qIn = $('#q'), resEl = $('#results');
   function closeSearch() { resEl.hidden = true; resEl.innerHTML = ''; }
   function search() { const toks = qIn.value.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return closeSearch(); const out = SEARCH.filter(x => toks.every(t => x.hay.includes(t))).sort((a, b) => a.k - b.k).slice(0, 12); resEl.hidden = false; resEl.innerHTML = out.length ? out.map((x, i) => `<a href="#${x.L.id}" class="${i ? '' : 'is-on'}"><b>Ch ${x.L.topic.n} ${x.L.code}</b><span>${esc(x.t)}${x.k ? `<em>${x.k === 1 ? 'key point' : 'syllabus code'} in ${esc(x.L.title)}</em>` : ''}</span></a>`).join('') : '<div class="none">Nothing matches. Try one word, such as “elasticity” or “inflation”.</div>'; }
