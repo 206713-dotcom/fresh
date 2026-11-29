@@ -217,6 +217,110 @@ const diagramExercises = [
   {id:'growth',name:'PPC expands',topic:'1.4',kind:'ppc',prompt:'Better technology makes it possible to produce more of both capital goods and consumer goods. Show the effect on the PPC and locate the labelled output combination.',shift:'out',point:[8,8],classification:'inside'},
   {id:'loss',name:'PPC contracts',topic:'1.4',kind:'ppc',prompt:'A flood destroys productive resources used to make both capital goods and consumer goods. Show the effect on the PPC and locate the labelled output combination.',shift:'in',point:[6,6],classification:'outside'}
 ];
+
+const diagramExplanationQuestions = Object.fromEntries(Object.entries({
+  'diagram-explanation-drought': {
+    prompt: 'Explain why the drought shifts a curve in the market for vegetables and how the shift affects equilibrium price and quantity.',
+    diagramExplanationPoints: [
+      'The smaller harvest means sellers can offer fewer vegetables at each price',
+      'The supply curve shifts left',
+      'Equilibrium price rises',
+      'Equilibrium quantity falls'
+    ],
+    note: 'Assume demand is unchanged.'
+  },
+  'diagram-explanation-demand': {
+    prompt: 'Explain why the health campaign shifts a curve in the market for vegetables and how the shift affects equilibrium price and quantity.',
+    diagramExplanationPoints: [
+      'The campaign makes buyers more willing to buy vegetables at each price',
+      'The demand curve shifts right',
+      'Equilibrium price rises',
+      'Equilibrium quantity rises'
+    ],
+    note: 'Assume supply is unchanged.'
+  },
+  'diagram-explanation-growth': {
+    prompt: 'Explain why better technology shifts the PPC for capital goods and consumer goods.',
+    diagramExplanationPoints: [
+      'Better technology raises productivity, allowing more output from the same resources',
+      'The PPC shifts outwards'
+    ]
+  },
+  'diagram-explanation-loss': {
+    prompt: 'Explain why a flood that destroys productive resources shifts the PPC for capital goods and consumer goods.',
+    diagramExplanationPoints: [
+      'With fewer productive resources available, the economy can produce less',
+      'The PPC shifts inwards'
+    ]
+  }
+}).map(([id, question]) => {
+  const marks = question.diagramExplanationPoints.length;
+  const scheme = ['Award up to ' + marks + ' marks. Accept equivalent reasoning.',
+    ...question.diagramExplanationPoints.map(point => '• ' + point + ' (1)')].join('\n');
+  return [id, { ...question, marks, scheme }];
+}));
+
+function diagramExplanation(exerciseId) {
+  const id = 'diagram-explanation-' + exerciseId;
+  const question = diagramExplanationQuestions[id];
+  return '<section class="panel" id="diagram-explanation" aria-labelledby="diagram-explanation-title" hidden>' +
+    '<h2 id="diagram-explanation-title">Explain the shift <span class="muted">[' + question.marks + ' marks]</span></h2>' +
+    '<p id="diagram-explanation-prompt">' + escapeHtml(question.prompt) + '</p>' +
+    '<form data-explanation-question="' + id + '"><label class="field">Your explanation' +
+    '<textarea name="answer" rows="4" maxlength="8000" aria-describedby="diagram-explanation-prompt" required></textarea></label>' +
+    '<button type="submit" class="primary">Mark explanation</button></form>' +
+    '<p class="muted ecbiz-loading-status" role="status" hidden></p><div class="feedback" hidden></div></section>';
+}
+
+function setupDiagramExplanation() {
+  const section = document.querySelector('#diagram-explanation');
+  const form = section.querySelector('form');
+  const answer = form.elements.answer;
+  const button = form.querySelector('button');
+  const status = section.querySelector('[role="status"]');
+  const feedback = section.querySelector('.feedback');
+  const id = form.dataset.explanationQuestion;
+  const question = diagramExplanationQuestions[id];
+  answer.oninput = () => {
+    answer.setCustomValidity('');
+    status.hidden = true;
+    status.textContent = '';
+    feedback.hidden = true;
+  };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const response = answer.value.trim();
+    if (!response) {
+      answer.setCustomValidity('Write your explanation before submitting.');
+      answer.reportValidity();
+      return;
+    }
+    button.disabled = true;
+    answer.readOnly = true;
+    feedback.hidden = true;
+    status.hidden = false;
+    status.textContent = 'Loading the marker…';
+    try {
+      await loadEconomicsMarker();
+      if (!section.isConnected) return;
+      const grade = await ecbizMarking.grade(id, response, undefined, message => {
+        status.textContent = message;
+      });
+      feedback.innerHTML = ecbizMarking.feedback(grade, question.marks, response, question.scheme) +
+        ecbizMarking.scheme(question);
+      feedback.hidden = false;
+      status.textContent = 'Explanation marked. ' + grade.score + ' out of ' + question.marks + ' marks.';
+    } catch (error) {
+      status.textContent = error.message + ' You can submit your explanation again.';
+    } finally {
+      button.disabled = false;
+      answer.readOnly = false;
+    }
+  };
+  return () => { section.hidden = false; };
+}
+
 function diagramPlot(exercise, values) {
   const x=n=>56+n*34,y=n=>365-n*24;
   const line=(d,style)=>'<path class="'+style+'" d="'+d+'" fill="none"/>';
@@ -271,12 +375,14 @@ function diagramPractice(id) {
     '<div id="diagram-feedback" role="status"></div><button type="button" id="diagram-solution" hidden>Show correct diagram</button></form>'+
     '<figure class="panel diagram-figure"><div id="diagram-plot">'+diagramPlot(exercise,{})+'</div><figcaption>'+
     (market?'Blue · original demand. Mint · original supply. Purple · your shifted curve.':'Blue · original PPC. Purple · your shifted PPC.')+
-    '</figcaption></figure></div><p>'+link('Draw and check a diagram','#revision-diagram-draw/'+exercise.id)+'</p>';
+    '</figcaption></figure></div>'+diagramExplanation(exercise.id)+
+    '<p>'+link('Draw and check a diagram','#revision-diagram-draw/'+exercise.id)+'</p>';
 }
 function setupDiagramPractice() {
   const form=document.querySelector('#diagram-exercise');
   if (!form) return;
   const exercise=diagramExercises.find(item=>item.id===form.dataset.exercise);
+  const revealExplanation=setupDiagramExplanation();
   const plot=document.querySelector('#diagram-plot');
   const feedback=form.querySelector('#diagram-feedback');
   const solution=form.querySelector('#diagram-solution');
@@ -309,6 +415,7 @@ function setupDiagramPractice() {
     feedback.innerHTML='<h3>'+checks.filter(([,pass])=>pass).length+' of 3 steps correct</h3><ul>'+
       checks.map(([label,pass])=>'<li>'+outcomeBadge(pass?'correct':'incorrect')+' '+label+'</li>').join('')+'</ul>';
     solution.hidden=false;
+    revealExplanation();
   };
   solution.onclick=()=>{
     const expected=diagramCorrect(exercise);
