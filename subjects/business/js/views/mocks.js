@@ -1172,6 +1172,28 @@
     var pct = exam.totalMarks ? Math.round((total / exam.totalMarks) * 100) : 0;
     var grade = getGrade(pct);
     var timeUsed = exam.durationSeconds - timeLeft;
+    // One small line under the score explains a deterministic marking fallback
+    // when local AI was selected but did not produce the result.
+    var storedResult = null;
+    var localAiLine = "";
+    if (lastRecordId) {
+      var subs = EC.store.get("submissions", []);
+      if (Object.prototype.toString.call(subs) === "[object Array]") {
+        for (var si = 0; si < subs.length; si += 1) {
+          if (subs[si] && subs[si].id === lastRecordId && subs[si].result) {
+            storedResult = subs[si].result;
+            break;
+          }
+        }
+      }
+    }
+    if (isLocalAiFallback(storedResult)) {
+      var localReason = localAiReason(storedResult);
+      if (localReason) {
+        localAiLine = '<p class="mt-1 text-[10px] font-mono text-[#78716C] dark:text-neutral-400 leading-snug">' +
+          esc("Marked by the Instant Examiner — local AI: " + localReason) + "</p>";
+      }
+    }
     var questions = exam.questions.map(questionReviewHtml).join("");
     // Full-paper questions carry their own case panel; only show the shared
     // paper-level insert in review when no question has a caseStem.
@@ -1207,7 +1229,8 @@
         '<div class="rounded-2xl border border-[#0F2042]/20 dark:border-neutral-700 bg-white dark:bg-neutral-900 p-4 mb-6 flex flex-wrap items-center justify-between gap-4">' +
           '<div><div class="text-[10px] font-mono uppercase tracking-wider text-[#78716C] dark:text-neutral-400 mb-1">Self-marked total</div>' +
             '<div class="text-3xl font-bold font-mono text-[#0F2042] dark:text-white"><span data-ec-total>' + total + "</span> / " + exam.totalMarks +
-            ' <span class="text-base text-[#78716C] dark:text-neutral-400">(<span data-ec-pct>' + pct + '%</span>)</span></div></div>' +
+            ' <span class="text-base text-[#78716C] dark:text-neutral-400">(<span data-ec-pct>' + pct + '%</span>)</span></div>' +
+            localAiLine + "</div>" +
           '<div class="text-right"><div class="text-[10px] font-mono uppercase tracking-wider text-[#78716C] dark:text-neutral-400 mb-1">Indicative grade</div>' +
             '<div class="text-2xl font-bold text-[#0F2042] dark:text-white"><span data-ec-grade>' + esc(grade.grade) + '</span></div><div class="text-[11px] text-[#57534E] dark:text-neutral-400"><span data-ec-grade-label>' + esc(grade.label) + "</span></div></div>" +
         "</div>" +
@@ -1269,11 +1292,28 @@
   // ------------------------------------------------------------------
   // Result persistence (EC.store → progress dashboard)
   // ------------------------------------------------------------------
+  // A mock result is never AI-evaluated, so when local AI mode is selected it
+  // was produced by the deterministic examiner instead. Keep the reason on
+  // the stored result; older records fall back to the live EC.ai status.
+  function localAiReason(result) {
+    if (result && result.localAiNote) return String(result.localAiNote);
+    if (!EC.ai || typeof EC.ai.state !== "function") return "";
+    try {
+      var st = EC.ai.state() || {};
+      return st.status ? String(st.status) : "";
+    } catch (e) { return ""; }
+  }
+  function isLocalAiFallback(result) {
+    if (result && result.isAiEvaluated) return false;
+    return !!(EC.ai && typeof EC.ai.getMode === "function" && EC.ai.getMode() !== "instant");
+  }
+
   function saveResults() {
     var total = selfScore();
     var pct = exam.totalMarks ? Math.round((total / exam.totalMarks) * 100) : 0;
     var now = Date.now();
     lastRecordId = "mock-" + exam.id + "-" + now;
+    var localAiNote = isLocalAiFallback(null) ? localAiReason(null) : "";
     var record = {
       id: lastRecordId,
       examId: exam.id, title: exam.title, paper: exam.paper,
@@ -1308,6 +1348,7 @@
         aoBreakdown: {}, strengths: [], improvements: [],
         examinerNotes: "Timed mock exam · self-marked",
         modelAnswerSnippet: "", isAiEvaluated: false,
+        localAiNote: localAiNote,
         evaluatedAt: record.date
       },
       timestamp: record.date

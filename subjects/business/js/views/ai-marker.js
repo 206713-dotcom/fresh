@@ -1332,7 +1332,7 @@
   var LOAD_TIMEOUT_MS = 1200000;  /* 1200 s download / shader-compile budget */
   var MARK_TIMEOUT_MS = 300000;   /* idle timeout between streamed tokens */
   var REAUDIT_TIMEOUT_MS = 240000; /* per-paragraph re-audit budget */
-  var MARK_TOTAL_MS = 150000;      /* absolute cap for one generation (2.5 min) */
+  var MARK_TOTAL_MS = 300000;      /* absolute cap for one generation (5 min) */
   var aiBusy = false;             /* module-level guard: one generation at a time */
   var loadEpoch = 0;              /* rejects callbacks from a timed-out load */
   var loadTimer = null;
@@ -1370,6 +1370,7 @@
   var aiListeners = [];
   var aiState = {
     status: "Local AI: not loaded — instant deterministic marker is active.",
+    lastMarkFailure: "", /* most recent local-AI generation failure reason, for informational result notes */
     ready: false, loading: false, progress: 0, percent: 0,
     device: "webgpu", reason: deviceReason(), mode: engineMode
   };
@@ -1642,16 +1643,22 @@
           if (isStale()) return Promise.reject(new Error("load cancelled"));
           var part = parts[index];
           /* Retry a failed download/blob read of the SAME part up to 3 times,
-           * waiting 1 s between attempts before finally throwing. */
+           * waiting 2 s between attempts before finally throwing. */
           function fetchPartWithRetry(part, cached) {
             var attempts = 3;
             function attempt(n) {
-              return (cached ? Promise.resolve(cached) : ggufFetch(part.url))
-                .then(function (resp) { return resp.blob(); })
-                ["catch"](function (err) {
-                  if (n >= attempts) throw err;
-                  return new Promise(function (r) { setTimeout(r, 1000); }).then(function () { return attempt(n + 1); });
-                });
+              /* Re-check the cache on retries: a cached Response may be closed or
+               * corrupt, so a fresh hit (or a network fetch) can be usable. */
+              var pick = (n > 1 && cache)
+                ? cache.match(part.url)["catch"](function () { return null; })
+                : Promise.resolve(cached);
+              return pick.then(function (useCached) {
+                return (useCached ? Promise.resolve(useCached) : ggufFetch(part.url))
+                  .then(function (resp) { return resp.blob(); });
+              })["catch"](function (err) {
+                if (n >= attempts) throw err;
+                return new Promise(function (r) { setTimeout(r, 2000); }).then(function () { return attempt(n + 1); });
+              });
             }
             return attempt(1);
           }
@@ -1779,7 +1786,7 @@
     probeGpuAdapter();
     loadChatTemplate(); /* prefetch the exact Qwen3 template while the model loads */
 
-    /* 300 s watchdog: a stalled shader compile / download must not leave the
+    /* 20 min watchdog: a stalled shader compile / download must not leave the
      * promise pending with aiLoading stuck true and no deterministic fallback. */
     clearLoadTimer();
     loadTimer = setTimeout(function () {
@@ -2256,10 +2263,16 @@
   }
 
   function markWithLocalAI(answer, info, statusFn) {
-    function status(s) { if (statusFn) { try { statusFn(s); } catch (e) {} } }
+    function status(s) {
+      var msg = String(s);
+      aiState.lastMarkFailure = msg;
+      try { emitAi(); } catch (e) {}
+      if (statusFn) { try { statusFn(msg); } catch (e) {} }
+    }
     if (aiBusy) { status("The local AI is already marking an answer."); return null; }
     if (!aiReady || !generator) { status("Local AI not loaded — using the deterministic marker."); return null; }
     aiBusy = true;
+    aiState.lastMarkFailure = ""; /* fresh reason for this generation; a prior failure must not leak */
     var marks = clampI(info.mark_value, 0, 20) || 8;
     var qtype = info.questionType || resolveQuestionType(marks, 1);
     var system = CAMBRIDGE_0264_SYSTEM_PROMPT;
@@ -2362,7 +2375,7 @@
     };
 
     /* One best-effort single-paragraph re-audit per missing substantive segment
-     * (webllm.ts:751-802). Bounded to 3 calls and 60 s each; any failure falls
+     * (webllm.ts:751-802). Bounded to 3 calls and 4 min each; any failure falls
      * through to deterministic backfill. */
     function reauditMissing(missing) {
       var chain = Promise.resolve([]);
@@ -2670,6 +2683,23 @@
   /* ================================================================ */
 
   var deterministicAutoMark = autoMark;
+  /* Informational only: when instant mode is NOT active but the deterministic
+   * examiner was used because the local model was unavailable, expose why via a
+   * non-structural field on the returned result object. No marking logic, marks
+   * or examiner selection is affected. Never throws on a null/non-object result. */
+  function tagLocalAiNote(result) {
+    if (engineMode === "instant" || !result || typeof result !== "object") return result;
+    try {
+      var status = "unknown";
+      if (EC.ai && typeof EC.ai.state === "function") {
+        var st = EC.ai.state();
+        if (st && st.lastMarkFailure) status = String(st.lastMarkFailure);
+        else if (st && st.status) status = String(st.status);
+      }
+      result.localAiNote = "Local AI not ready/failed: " + status;
+    } catch (e) {}
+    return result;
+  }
   EC.autoMark = function (answer, questionInfo, aiParagraphs) {
     /* Both calling shapes must reach the local model:
      *   autoMark(payloadObject)             (Paper 1, AI Marker page)
@@ -2686,6 +2716,11 @@
       }
       merged.answer = answer;
       b = merged;
+    }
+    if (engineMode !== "instant") {
+      /* A fallback can occur before any new generation (model not ready/busy).
+       * Clear the prior reason so the note reflects this call, not a stale one. */
+      aiState.lastMarkFailure = "";
     }
     if (b && engineMode !== "instant" && aiReady && generator && !aiBusy) {
       var info = {
@@ -2709,7 +2744,7 @@
         banner.style.cssText = "position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:9999;background:#203e32;color:#fffdf3;padding:10px 16px;border-radius:12px;font:600 13px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center";
         document.body.appendChild(banner);
       }
-      if (banner) banner.textContent = "Local AI is marking your answer... this can take up to 2 minutes, then the Instant Examiner is used if it is not finished.";
+      if (banner) banner.textContent = "Local AI is marking your answer... this can take up to 5 minutes, then the Instant Examiner is used if it is not finished.";
       function hideBanner() {
         var el = document.getElementById("ec-ai-marking-banner");
         if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -2717,11 +2752,11 @@
       }
       var p = markWithLocalAI(b.answer, info, null);
       if (p && typeof p.then === "function") {
-        return p.then(function (r) { hideBanner(); return r || deterministicAutoMark(b); }, function () { hideBanner(); return deterministicAutoMark(b); });
+        return p.then(function (r) { hideBanner(); return r ? r : tagLocalAiNote(deterministicAutoMark(b)); }, function () { hideBanner(); return tagLocalAiNote(deterministicAutoMark(b)); });
       }
       hideBanner();
     }
-    return deterministicAutoMark.apply(null, arguments);
+    return tagLocalAiNote(deterministicAutoMark.apply(null, arguments));
   };
   EC.ai = {
     /* No-op while busy/loading — a second load or generation cannot be started. */

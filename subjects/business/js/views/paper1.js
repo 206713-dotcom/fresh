@@ -1537,6 +1537,7 @@
       requirementToLevel3: String(r.requirementToLevel3 || ""),
       questionType: String(r.questionType || ""),
       isAiEvaluated: !!r.isAiEvaluated,
+      localAiNote: String(r.localAiNote || ""),
       examinerNotes: String(r.examinerNotes || r.feedback || ""),
       modelAnswerSnippet: String(r.modelAnswerSnippet || (found && found.question.model_answer) || ""),
       aoBreakdown: { ao1: ao("ao1"), ao2: ao("ao2"), ao3: ao("ao3"), ao4: ao("ao4") },
@@ -1806,6 +1807,21 @@
     return h + '</div></div>';
   }
 
+  /* When local marking is selected but EC.autoMark fell back to the Instant
+     Examiner, show one short reason line under the score (no panel redesign). */
+  function localAiNoteHtml(r) {
+    if (!r || r.isAiEvaluated) return "";
+    var mode = (EC.ai && typeof EC.ai.getMode === "function") ? EC.ai.getMode() : "local";
+    if (mode === "instant") return "";
+    var reason = r.localAiNote ? String(r.localAiNote) : "";
+    if (!reason && EC.ai && typeof EC.ai.state === "function") {
+      try { reason = String((EC.ai.state() || {}).status || ""); } catch (e) {}
+    }
+    if (!reason) return "";
+    return '<p class="mt-1 text-[11px] text-neutral-500 dark:text-neutral-400 font-mono">' +
+      'Marked by the Instant Examiner — local AI: ' + esc(reason) + '</p>';
+  }
+
   function resultsHtml() {
     var r = state.evaluation;
     if (!r) return "";
@@ -1820,6 +1836,7 @@
       (ov.isOverridden ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[10px] font-bold font-mono border border-amber-500/30">⚖️ Manual Override Applied ' + (ov.bodApplied ? '(+BOD)' : '') + '</span>' : '') +
       '</div>' +
       '<h3 class="font-academic-serif text-3xl font-bold text-[#0F2042] dark:text-white mt-1">Score: ' + num(r.totalScore, 0) + ' / ' + num(r.maxMarks, 0) + ' Marks (' + num(r.percentage, 0) + '%)</h3>' +
+      localAiNoteHtml(r) +
       '<p class="text-xs text-[#57534E] dark:text-neutral-400 mt-1 font-mono">' + esc(r.examinerNotes) + '</p>' +
       (r.level ? '<span class="inline-block mt-2 px-2 py-0.5 rounded bg-[#0F2042] dark:bg-[#38BDF8] text-white dark:text-black text-[11px] font-bold">' + esc(r.level) + '</span>' : '') +
       (ov.isOverridden ? '<div class="mt-2 text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 rounded-lg p-2.5 font-sans">' +

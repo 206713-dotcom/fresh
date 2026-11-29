@@ -711,6 +711,7 @@
       local: !!r.local,
       source: s(r.source || ''),
       isAiEvaluated: !!r.isAiEvaluated,
+      localAiNote: s(r.localAiNote || ''),
       originalAiScore: r.originalAiScore != null ? clampI(r.originalAiScore, 0, max) : undefined,
       isManuallyOverridden: !!r.isManuallyOverridden,
       overrideReason: s(r.overrideReason || ''),
@@ -898,6 +899,22 @@
     });
   }
 
+  /* One small note under the score when local marking is selected but the
+   * automatic examiner could not produce an AI evaluation. */
+  function localAiFallbackNote(d) {
+    if (!d || d.isAiEvaluated) return '';
+    var mode = EC.ai && typeof EC.ai.getMode === 'function' ? EC.ai.getMode() : 'local';
+    if (mode === 'instant') return '';
+    var reason = s(d.localAiNote);
+    if (!reason) {
+      var st = {};
+      try { if (EC.ai && EC.ai.state) st = EC.ai.state() || {}; } catch (e) {}
+      reason = s(st.status);
+    }
+    return '<p class="text-[11px] text-neutral-500 dark:text-neutral-400">' +
+      'Marked by the Instant Examiner — local AI: ' + esc(reason) + '</p>';
+  }
+
   function renderExaminer(i) {
     var d = state.examiner[i];
     if (!d) return '';
@@ -915,6 +932,7 @@
           '<button type="button" class="p-1 rounded text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer" data-act="close-examiner" data-q="' + i + '" aria-label="Close examiner feedback">✕</button>' +
         '</div>' +
       '</div>';
+    h += localAiFallbackNote(d);
     if (d.level) {
       h += '<div class="flex flex-wrap items-center gap-2">' +
         '<span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#0F2042] dark:bg-[#38BDF8] text-white dark:text-black">' + esc(d.level) + '</span>' +
@@ -1460,6 +1478,7 @@
           '</div>' +
         '</div>' +
       '</div>';
+    h += localAiFallbackNote(ev);
     if (!is12) {
       var bd = ev.breakdown || [];
       if (bd.length) {

@@ -80,7 +80,10 @@
   function resultHtml(r, q) {
     const max = r.maxMarks || q.mark_value, pct = Math.round((r.totalScore || 0) / max * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>
+    const localMode = !!(ai() && typeof ai().getMode === 'function' && ai().getMode() === 'local');
+    const localNote = !r.isAiEvaluated && localMode
+      ? `<p style="margin:0"><small>Marked by the Instant Examiner — local AI: ${esc(r.localAiNote || ((window.EC && EC.ai && EC.ai.state && EC.ai.state().status) || ''))}</small></p>` : '';
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localNote}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       <details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || q.model_answer)}</details></div>`;

@@ -12,15 +12,15 @@
   var VIEW_SCRIPTS = {
     quiz: './js/views/quiz.js?v=balanced', drill: './js/views/quiz.js?v=balanced',
     challenge: './js/views/quiz.js?v=balanced', 'quick-quiz': './js/views/quiz.js?v=balanced',
-    practice: './js/views/paper1.js?v=ecbizfix3', paper1: './js/views/paper1.js?v=ecbizfix3',
-    paper2: './js/views/paper2.js?v=ecbizfix2',
+    practice: './js/views/paper1.js?v=ecbizfix3', paper1: './js/views/paper1.js?v=aimark2',
+    paper2: './js/views/paper2.js?v=aimark2',
     checklist: './js/views/checklist.js?v=videos6',
     glossary: './js/views/glossary.js',
     lessons: './js/views/lessons.js?v=balanced',
     progress: './js/views/progress.js?v=ecbizunit2',
     compare: './js/views/compare.js',
     'boss-battle': './js/views/boss.js?v=ecbizfix1', boss: './js/views/boss.js?v=ecbizfix1',
-    mocks: './js/views/mocks.js', 'ai-marker': './js/views/ai-marker.js',
+    mocks: './js/views/mocks.js?v=aimark2', 'ai-marker': './js/views/ai-marker.js?v=aimark2',
     videos: './js/views/videos.js?v=45',
     misc: './js/views/misc.js?v=ecbizposter4', review: './js/views/misc.js?v=ecbizposter4',
     sections: './js/views/misc.js?v=ecbizposter4', 'chapter-sheets': './js/views/misc.js?v=ecbizposter4',
@@ -73,6 +73,7 @@
     });
   };
   EC.ensureView = ensureView;
+  EC.loadViewScript = loadViewScript;
   /* core.js's navigate() calls its PRIVATE render(), which bypasses the lazy
      wrapper above and falls back to the baked-in overview. Re-apply the same
      URL update here, then render through the wrapped EC.render so the view

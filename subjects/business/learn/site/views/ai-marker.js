@@ -222,6 +222,19 @@
     return h + '</ul></div>';
   }
 
+  /* One plain line under the score when local AI is selected but the engine
+   * fell back to the Instant Examiner (e.g. the model is not loaded yet). */
+  function localFailNote(r) {
+    var A = window.EC && window.EC.ai;
+    if (!r || r.isAiEvaluated || !A || typeof A.getMode !== 'function' || A.getMode() === 'instant') return '';
+    var reason = r.localAiNote;
+    if (reason == null || reason === '') {
+      var st = typeof A.state === 'function' ? A.state() : null;
+      reason = st && st.status;
+    }
+    return '<p class="am-card-note">Marked by the Instant Examiner — local AI: ' + esc(reason || '') + '</p>';
+  }
+
   function resultHtml(r) {
     if (!r) return '<div class="call warn">Marking failed. Please try again — the Instant Examiner is always available.</div>';
     var ao = r.aoBreakdown || {}, names = [
@@ -232,6 +245,7 @@
     h += '<div class="am-score"><div><p class="kicker">' + esc(r.isAiEvaluated ? 'Local AI + Cambridge caps' : 'Instant Examiner') + '</p>' +
       '<b>' + esc(r.totalScore) + ' / ' + esc(r.maxMarks) + '</b> <span>(' + esc(r.percentage) + '%)</span></div>' +
       '<span class="tag">' + esc(r.level || '') + '</span></div>';
+    h += localFailNote(r);
     h += '<p class="am-card-note">' + esc(r.levelDescription || (r.isAiEvaluated ? 'Local AI assisted, with the examiner caps enforced.' : 'Cambridge 0264 rule engine.')) + '</p>';
     h += '<div class="am-ao">';
     for (var i = 0; i < names.length; i++) {

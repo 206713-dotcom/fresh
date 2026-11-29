@@ -75,10 +75,20 @@
   const aiBusyText = () => { const A = window.EC && window.EC.ai; return A && A.isReady && A.isReady() && A.getMode && A.getMode() !== 'instant' ? 'The local AI is marking… this can take a minute an answer.' : 'Marking…'; };
   const AO = { ao1: 'Knowledge', ao2: 'Application', ao3: 'Analysis', ao4: 'Evaluation' };
   /* the same result card practice.js draws */
+  const localFailNote = r => {
+    const A = window.EC && window.EC.ai;
+    if (!r || r.isAiEvaluated || !A || typeof A.getMode !== 'function' || A.getMode() === 'instant') return '';
+    let reason = r.localAiNote;
+    if (reason == null || reason === '') {
+      const st = typeof A.state === 'function' ? A.state() : null;
+      reason = st && st.status;
+    }
+    return `<p class="bt-muted">Marked by the Instant Examiner — local AI: ${esc(reason || '')}</p>`;
+  };
   function resultHtml(r, max, model) {
     max = r.maxMarks || max; const pct = Math.round(num(r.totalScore) / Math.max(1, max) * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localFailNote(r)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(num(ao[k].score) / num(ao[k].max) * 100)}%"></i></span><b>${num(ao[k].score)}/${num(ao[k].max)}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${(r.modelAnswerSnippet || model) ? `<details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || model)}</details>` : ''}</div>`;

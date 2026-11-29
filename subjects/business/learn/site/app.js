@@ -49,9 +49,25 @@
     SECS.forEach(T => TOP[T.hash] = T);
   }
   const getJSON = f => fetch(DATA + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  function loadVideos() { return VIDEOS || (VIDEOS = getJSON('videos_manifest.json').then(m => (m.videos || []).map(v => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [] }))).catch(e => { VIDEOS = null; throw e; })); }
+  const toVideo = (v, syl) => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [], syl: !!syl });
+  /* 25 topic videos + 61 syllabus-point videos, merged once into one view model. A missing syllabus file
+     must never take the whole library down, so it degrades to the manifest alone. */
+  function loadVideos() {
+    return VIDEOS || (VIDEOS = Promise.all([
+      getJSON('videos_manifest.json'),
+      getJSON('syllabus_videos.json').catch(() => ({ videos: [] }))
+    ]).then(([m, s]) => [...(m.videos || []).map(v => toVideo(v, false)), ...((s && s.videos) || []).map(v => toVideo(v, true))]).catch(e => { VIDEOS = null; throw e; }));
+  }
+  const paintVideoCounts = () => loadVideos().then(V => {
+    const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+    set('#vidCount', V.length.toLocaleString('en-GB'));
+    set('#vidTopicCount', V.filter(v => !v.syl).length.toLocaleString('en-GB'));
+    set('#vidSyllabusCount', V.filter(v => v.syl).length.toLocaleString('en-GB'));
+    set('#toolsVideoCount', V.length.toLocaleString('en-GB'));
+    set('#hmVideoCount', (Models.count + V.length).toLocaleString('en-GB'));
+  }).catch(() => { });
   const watch = v => `#films`;
-  const lessonVideos = (V, L) => V.filter(v => L.old.includes(v.code) && String(v.unit) === L.sec.n);
+  const lessonVideos = (V, L) => V.filter(v => (L.old.includes(v.code) || L.old.some(c => String(v.code).startsWith(c + '.'))) && String(v.unit) === L.sec.n);
 
   /* ---------- the question bank: one section file at a time, only when needed ---------- */
   const QB = {};
@@ -115,7 +131,7 @@
     const host = $('#homeMore'); if (homeBuilt) { labMount(); homeProgress(); return; } homeBuilt = true;
     const nConcepts = LESSONS.reduce((a, L) => a + L.raw.concepts.length, 0), nSheets = LESSONS.reduce((a, L) => a + L.sheets.length, 0);
     host.innerHTML = `
-      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [SECS.length, 'sections, in syllabus order'], [nConcepts, 'key ideas explained'], [D.glossary.length, 'key terms'], ['12,000', 'multiple-choice questions'], [Models.count + 25, 'live models and videos']].map(f => `<div><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
+      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [SECS.length, 'sections, in syllabus order'], [nConcepts, 'key ideas explained'], [D.glossary.length, 'key terms'], ['12,000', 'multiple-choice questions'], ['…', 'live models and videos']].map((f, i) => `<div><b${i === 5 ? ' id="hmVideoCount"' : ''}>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
       <section class="hm-sec hm-practice"><header><p class="kicker">Exam practice · marked by local AI</p><h2>Answer a real exam question. Get it marked now.</h2><p>Write your answer below. The local AI marks it on your device with the Cambridge rules for knowledge, application, analysis and evaluation, and tells you how to reach full marks. 6,000 Paper 1 cases and 3,000 Paper 2 case studies are waiting in Practice.</p></header>
         <div id="hmPractice"><p class="def-wait">Finding a question…</p></div><div class="hm-row"><a class="btn small" href="#practice">Open all practice questions ${ARROW}</a><button type="button" class="chip" data-hm="w">Another question</button></div></section>
       <section class="hm-sec"><header><p class="kicker">Live models</p><h2>Do not just read the formula. Run the business.</h2><p>Every model below is running now. Change a price, a cost or a payment date and watch the numbers and the chart respond.</p></header>
