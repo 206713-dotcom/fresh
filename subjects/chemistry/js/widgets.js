@@ -891,7 +891,7 @@
   window.Widgets = {
     has: lid => !!MAP[lid], list: lid => MAP[lid] || [], get count() { return Object.keys(W).length; },
     // more figures from other files: Widgets.add(name, fn, [title, group], [lecture ids])
-    add(name, fn, meta, lids) { W[name] = fn; if (meta) NAMES[name] = meta; (lids || []).forEach(l => { const m = MAP[l] || (MAP[l] = []); if (!m.includes(name)) m.push(name); }); },
+    add(name, fn, meta, lids) { if (fn) W[name] = fn; if (meta) NAMES[name] = meta; (lids || []).forEach(l => { const m = MAP[l] || (MAP[l] = []); if (!m.includes(name)) m.push(name); }); },
     kit: { cv, loop, frame, id, seg, ball, rr, fmt, sig, reduce, TAU, INK, INK2, INK3, BLUE, SUN, LINE },
     all: () => Object.keys(NAMES).filter(k => W[k]).map(k => ({ name: k, title: NAMES[k][0], group: NAMES[k][1], lectures: Object.keys(MAP).filter(l => MAP[l].includes(k)) })),
     mount(name, el, opts) { try { W[name](el, opts); } catch (e) { el.remove(); if (window.console) console.error('figure ' + name, e); } },
