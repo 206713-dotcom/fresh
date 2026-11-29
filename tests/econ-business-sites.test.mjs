@@ -178,3 +178,16 @@ test('every Biology subtopic has quick revision notes that cover its objectives'
   assert.doesNotMatch(out, /not written yet/);
   assert.match(read('subjects/biology/site/app.js'), /id="quick"/);
 });
+
+test('EcBiz Business builds every tool and video itself: nothing from the old workspace is framed or linked', () => {
+  const files = ['subjects/business/learn/index.html', 'subjects/business/learn/site/app.js', 'subjects/business/learn/site/practice.js'];
+  for (const f of files) {
+    const s = read(f);
+    assert.doesNotMatch(s, /<iframe/i, `${f} has no iframe`);
+    assert.doesNotMatch(s, /Business\.html|video\.html|legacy\.html|#tool\/open=/, `${f} does not point at the old workspace`);
+  }
+  const html = read('subjects/business/learn/index.html');
+  assert.match(html, /site\/tools\.js/); assert.match(html, /site\/vplayer\.js/);
+  assert.match(read('subjects/business/learn/site/tools.js'), /window\.BizTools = /);
+  assert.match(read('subjects/business/learn/site/vplayer.js'), /window\.BizVideo = /);
+});

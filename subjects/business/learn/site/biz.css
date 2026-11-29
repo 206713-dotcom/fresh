@@ -253,9 +253,8 @@
 .tool-jump .chip.is-on { background: var(--fresh, #203e32); color: #e4eeb2; border-color: transparent; }
 .tool-wrap { padding: 0; overflow: hidden; border-radius: 18px; }
 .tool-frame { display: block; width: 100%; height: calc(100vh - 190px); min-height: 520px; border: 0; background: #fff; }
-.vid-frame { padding: 0; overflow: hidden; border-radius: 16px; margin: 14px 0; background: #08111f; }
-.vid-frame iframe { display: block; width: 100%; height: min(78vh, 640px); border: 0; }
-@media (max-width: 760px) { .tool-frame { height: calc(100vh - 170px); } .vid-frame iframe { height: 72vh; } }
+.vid-frame { margin: 14px 0; }
+@media (max-width: 760px) { .tool-frame { height: calc(100vh - 170px); } }
 
 /* ---------- flashcards: the Biology study card, plus a progress gallery ---------- */
 .fcx .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #c7cfc5; }

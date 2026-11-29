@@ -8,7 +8,7 @@
   const { esc, md, icon } = window.Sheets;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start');
-  const APP = '../Business.html', DATA = '../data/';
+  const DATA = '../data/';
   const done = new Set(store.get('biz.done', []));
   const stats = store.get('biz.stats', { c: 0, cr: 0 });
   const plural = (n, w) => `${n.toLocaleString('en-GB')} ${w}${n === 1 ? '' : 's'}`;
@@ -16,7 +16,7 @@
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const SEC_ICON = ['briefcase', 'users', 'megaphone', 'factory', 'coins', 'globe'];
   const points = (amount, label, claim) => { try { if (window.FreshPoints) return window.FreshPoints.earn('Business', amount, label, claim); } catch (e) { } };
-  const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/open=mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/open=ai-marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/open=checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/open=boss-battle', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/open=progress', 'Your progress', 'Saved answers, mock results and checklist ratings.']];
+  const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.']];
 
   /* ---------- which content belongs to which lesson ----------
      The lessons, revision summaries, compare notes and syllabus points use the 2027 syllabus numbering. The
@@ -163,7 +163,7 @@
     view.innerHTML = `<div class="page" style="${hue(T)}">${crumbs([['#business', 'Business'], ['', 'Section ' + T.n]])}
       <header class="page-head"><p class="kicker">Section ${T.n}</p><h1>${esc(T.title)}</h1><p>${esc(strap || T.desc)}</p></header>
       <section class="topic panel"><div class="topic-no"><b>${T.n}</b>${icon(SEC_ICON[T.i])}</div><div class="topic-main"><h2>${esc(T.short)}<small>${plural(T.lessons.length, 'lesson')} · work through them in order</small></h2><div class="cards">${T.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.num}</b>${done.has(L.id) ? `<span class="tick is-done">${TICK}</span>` : Models.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><div class="lcard-foot"><span>${L.mins} min</span><span>${plural(L.raw.concepts.length, 'key idea')}</span><span>${plural(L.cards.length, 'term')}</span></div></a>`).join('')}</div></div></section>
-      <div class="toolrow" style="margin-top:18px"><a class="toolcard panel" href="#tool/open=checklist&section=${T.n}"><b>Section ${T.n} checklist</b><span>Rate each syllabus point in this section.</span></a><a class="toolcard panel" href="#tool/open=compare&section=${T.n}"><b>Compare notes</b><span>Every method side by side: purpose, advantages and disadvantages.</span></a><a class="toolcard panel" href="#tool/open=chapter-sheets&section=${T.n}"><b>Printable sheets</b><span>The section's one-page sheets in the Business workspace.</span></a></div>
+      <div class="toolrow" style="margin-top:18px"><a class="toolcard panel" href="#tool/checklist/${T.n}"><b>Section ${T.n} checklist</b><span>Rate each syllabus point in this section.</span></a><a class="toolcard panel" href="#tool/compare/${T.n}"><b>Compare notes</b><span>Every method side by side: purpose, advantages and disadvantages.</span></a><a class="toolcard panel" href="#tool/sheets/${T.n}"><b>Printable sheets</b><span>The section's one-page sheets in the Business workspace.</span></a></div>
       <nav class="lect-nav" aria-label="Sections">${prev ? `<a href="#${prev.hash}"><small>Previous section</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next section</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
   }
 
@@ -214,7 +214,7 @@
       </div>
       ${l.practice ? `<section class="block"><h2>Try it</h2><p class="sub">An exam-style question on this lesson, with the working and a model answer.</p>${practiceHtml(l.practice)}</section>` : ''}
       ${L.cards.length ? `<section class="block"><h2>Key terms</h2><p class="sub">Say the definition out loud, then flip the card.</p>${deckHtml(L.cards.map(g => [g.term, g.definition]))}</section>` : ''}
-      <section class="block"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Business question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a><a class="chip" href="#tool/open=checklist&section=${T.n}">Section ${T.n} checklist</a></div></section>
+      <section class="block"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Business question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a><a class="chip" href="#tool/checklist/${T.n}">Section ${T.n} checklist</a></div></section>
       <section class="block" id="lessonCase"><h2>Exam practice</h2><p class="sub">Real Paper 1 cases on this lesson. Answer each part and the local AI marks it with the Cambridge rules.</p><div id="lessonCaseBody"><p class="def-wait">Loading the cases…</p></div><div class="hm-row"><a class="chip" href="#practice" data-prunit="${T.n}">More Section ${T.n} cases in Practice ${ARROW}</a></div></section>
       <div class="done-row"><p>${isDone ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></article>
@@ -243,7 +243,7 @@
       ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit">${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : ''}
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"></div>
       <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? '6,000 Paper 1 cases' : '3,000 Paper 2 case studies'}… The first time takes a few seconds.</p></div>
-      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/open=mocks">Timed mock exams in the workspace ${ARROW}</a></div></div>`;
+      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div></div>`;
     $('#prAi').innerHTML = BizPractice.panelHtml(); cleanups.push(BizPractice.mountPanel($('#prAi')));
     loadPaper(paper).then(ALL => {
       if (!location.hash.startsWith('#practice')) return;
@@ -261,70 +261,33 @@
       let tmr = 0; $('#prFind').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; P.at[k] = 0; filter(); draw(); }, 250); });
       BizPractice.wire($('#prCase'), id => { if (!cur) return; const q = cur.questions.find(x => BizPractice.qid(cur, x) === id); return q && [cur, q, paper]; }, writtenDone);
       filter(); draw();
-    }).catch(() => { $('#prCase').innerHTML = `<p class="def-wait">The cases did not load. Check your connection, or open <a href="#tool/open=${paper === 1 ? 'practice' : 'paper2'}">practice in the Business workspace</a>.</p>`; });
+    }).catch(() => { $('#prCase').innerHTML = `<p class="def-wait">The cases did not load. Check your connection, or try again in a moment.</p>`; });
   }
 
   /* ---------- tools from the old workspace, running inside this site ---------- */
-  const TOOLBOX = [
-    ['Your progress', [['open=progress', 'My progress', 'Marks, skills breakdown, saved answers and CSV download.', 1], ['open=checklist', 'Syllabus checklist', 'Rate every syllabus point and quiz yourself on the weak ones.', 1], ['open=review', 'Review', 'Answers and questions to revisit.', 1], ['open=achievements', 'Achievements', 'Badges you have earned.', 0]]],
-    ['Exams and marking', [['open=mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.', 1], ['open=ai-marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.', 1], ['open=archive', 'Past papers and archive', 'Cambridge past papers and specimen materials.', 0], ['open=quiz', 'MCQ challenge', 'Timed multiple-choice rounds.', 0], ['open=drill', 'MCQ drill', 'Drill multiple-choice questions by topic.', 0]]],
-    ['Revision', [['open=compare', 'Advantages and disadvantages', 'Every method side by side.', 1], ['open=sections', 'Sections and chapters', 'The syllabus, section by section.', 0], ['open=chapter-sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 0], ['open=flashcards', 'Spaced flashcards', 'Flashcards with spaced review.', 0], ['open=glossary', 'Full glossary (filters & flashcards)', 'Unit filter, mastered toggle, flashcards and quick quiz.', 1]]],
-    ['Play and focus', [['open=boss-battle', 'Boss battle', 'Fight with Business questions and earn GIS Points.', 1], ['open=study-space', 'Study space', 'A focus timer and calm study room.', 0], ['open=avatar', 'Avatar', 'Dress your study avatar.', 0], ['open=themes', 'Themes', 'Change how the workspace looks.', 0]]],
-  ];
-  const toolSrc = rest => '../Business.html?' + rest;
-  const toolInfo = rest => TOOLBOX.flatMap(g => g[1]).find(t => rest === t[0] || rest.startsWith(t[0] + '&') || rest.startsWith(t[0] + '/')) || null;
+  /* ---------- tools: built into this site (site/tools.js), nothing from the old workspace ---------- */
+  const OLD_TOOL = { glossary: '#terms', flashcards: '#flashcards', sections: '#business', videos: '#films', practice: '#practice', paper1: '#practice', paper2: '#practice/p2', lessons: '#business' };
   function vTools() {
     document.title = 'Tools · EcBiz Business';
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1><p>Everything else for revision: progress, checklists, mocks, reviews and games. They all open here, inside this site.</p></header>
-      ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
+    const L = (window.BizTools && window.BizTools.list) || [], groups = [...new Set(L.map(t => t[3]))];
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1><p>Everything else for revision: progress, the syllabus checklist, mocks, the AI marker, past papers, quizzes and games. Everything is saved on this device.</p></header>
+      ${groups.map(g => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${L.filter(t => t[3] === g).map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}
+      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms"><b>Glossary</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films"><b>Concept videos</b><span>25 narrated videos.</span></a></div></section></div>`;
   }
-  let toolFrame = null;
   function vTool(rest) {
-    const t = toolInfo(rest) || [rest, 'Tool', ''];
-    document.title = `${t[1]} · EcBiz Business`;
-    view.innerHTML = `<div class="page tool-page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', t[1]]])}<div class="tool-head"><h1>${esc(t[1])}</h1><div class="tool-jump">${TOOLBOX.flatMap(g => g[1]).filter(x => x[3]).map(x => `<a class="chip${x === t ? ' is-on' : ''}" href="#tool/${x[0]}">${esc(x[1])}</a>`).join('')}</div></div><div class="tool-wrap panel"><iframe class="tool-frame" src="${esc(toolSrc(rest))}" title="${esc(t[1])}" allow="autoplay; fullscreen; clipboard-write"></iframe></div></div>`;
-    toolFrame = $('.tool-frame', view);
+    // old links looked like "open=checklist&section=3"; new ones are "checklist/3"
+    let name = rest, arg = '';
+    if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); name = q.get('open') || 'progress'; arg = q.get('section') || q.get('unit') || q.get('paper') || ''; }
+    else { const k = rest.indexOf('/'); if (k > -1) { name = rest.slice(0, k); arg = rest.slice(k + 1); } }
+    if (OLD_TOOL[name]) { location.replace(OLD_TOOL[name]); return; }
+    if (!window.BizTools) { view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools']])}<p class="def-wait">The tools did not load. Reload the page to try again.</p></div>`; return; }
+    const stop = window.BizTools.render(name, view, arg); if (typeof stop === 'function') cleanups.push(stop);
   }
-  addEventListener('message', e => {
-    if (e.origin !== location.origin || !e.data) return;
-    if (e.data.type === 'fresh-embed-nav' && toolFrame && e.source === toolFrame.contentWindow) {
-      const h = '#tool/' + ((e.data.search || '').slice(1) || 'open=progress');
-      if (h && location.hash !== h) { try { history.replaceState(null, '', h); } catch (er) { } const t = toolInfo(h.slice(6)); if (t) { document.title = `${t[1]} · EcBiz Business`; const h1 = $('.tool-head h1', view); if (h1) h1.textContent = t[1]; $$('.tool-jump a', view).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#tool/' + t[0])); } }
-    }
-  });
-  /* ---------- full-screen mocks: hide this site while an exam runs in the iframe ---------- */
-  const EXAM_CLASS = 'ec-parent-exam-mode';
-  function injectExamStyle() {
-    if ($('#ec-parent-exam-style')) return;
-    const s = document.createElement('style');
-    s.id = 'ec-parent-exam-style';
-    s.textContent = `
-      html.ec-parent-exam-mode, html.ec-parent-exam-mode body { width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
-      html.ec-parent-exam-mode body > *:not(#view) { display: none !important; }
-      html.ec-parent-exam-mode #view { display: block !important; position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
-      html.ec-parent-exam-mode #view > *:not(.tool-page) { display: none !important; }
-      html.ec-parent-exam-mode .tool-page { display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
-      html.ec-parent-exam-mode .tool-page > *:not(.tool-wrap) { display: none !important; }
-      html.ec-parent-exam-mode .tool-wrap { display: block !important; position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; overflow: hidden !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; z-index: 2147483647 !important; }
-      html.ec-parent-exam-mode .tool-frame { display: block !important; width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
-    `;
-    document.head.appendChild(s);
-  }
-  function parentExamMode(on) {
-    if (on) injectExamStyle();
-    document.documentElement.classList.toggle(EXAM_CLASS, !!on);
-  }
-  addEventListener('message', e => {
-    if (e.origin !== location.origin || !e.data || e.data.type !== 'ecbiz-exam-mode') return;
-    parentExamMode(!!e.data.on);
-  });
-  addEventListener('pagehide', () => parentExamMode(false));
-  addEventListener('beforeunload', () => parentExamMode(false));
   function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p>25 narrated, animated videos, one for each topic, with captions and quick questions inside. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
-    loadVideos().then(V => { $('#vidList').innerHTML = SECS.map(T => { const vs = V.filter(v => String(v.unit) === T.n); return vs.length ? `<section class="vid-sec" style="${hue(T)}"><h2><span class="chap-ico">${icon(SEC_ICON[T.i])}</span>Section ${T.n} · ${esc(T.short)}</h2>${vs.map(v => { const L = LESSONS.find(x => x.sec === T && lessonVideos([v], x).length); return videoCard(v) + (L ? `<p class="hm-note vid-in">Notes: <a href="#${L.id}">${L.num} · ${esc(L.title)}</a></p>` : ''); }).join('')}</section>` : ''; }).join(''); }).catch(() => { $('#vidList').innerHTML = `<p class="def-wait">The video list did not load. <a href="#tool/open=videos">Open the videos in the Business workspace</a>.</p>`; });
+    loadVideos().then(V => { $('#vidList').innerHTML = SECS.map(T => { const vs = V.filter(v => String(v.unit) === T.n); return vs.length ? `<section class="vid-sec" style="${hue(T)}"><h2><span class="chap-ico">${icon(SEC_ICON[T.i])}</span>Section ${T.n} · ${esc(T.short)}</h2>${vs.map(v => { const L = LESSONS.find(x => x.sec === T && lessonVideos([v], x).length); return videoCard(v) + (L ? `<p class="hm-note vid-in">Notes: <a href="#${L.id}">${L.num} · ${esc(L.title)}</a></p>` : ''); }).join('')}</section>` : ''; }).join(''); }).catch(() => { $('#vidList').innerHTML = `<p class="def-wait">The video list did not load. <a href="#films">Open the videos in the Business workspace</a>.</p>`; });
   }
   function vTerms() {
     document.title = 'Key terms · EcBiz Business';
@@ -355,17 +318,19 @@
   }
   function vRecord() {
     document.title = 'Your record · EcBiz Business'; const syl = store.get('biz.syl', []).length;
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Your record']])}<header class="page-head"><h1>Your record</h1><p>What you have done on this device in the study site. Saved answers, mock results and checklist ratings are in <a href="#tool/open=progress">your Business progress</a>.</p></header><div class="rec-grid">${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}"><span class="kicker">Section ${T.n}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div><div class="rec-card panel" style="--hue:var(--ch4)"><span class="kicker">Syllabus points</span><b>${syl} / ${D.syl.length}</b><span>ticked as known</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('biz.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}</div></div>`;
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Your record']])}<header class="page-head"><h1>Your record</h1><p>What you have done on this device in the study site. Saved answers, mock results and checklist ratings are in <a href="#tool/progress">My progress</a>.</p></header><div class="rec-grid">${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}"><span class="kicker">Section ${T.n}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div><div class="rec-card panel" style="--hue:var(--ch4)"><span class="kicker">Syllabus points</span><b>${syl} / ${D.syl.length}</b><span>ticked as known</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('biz.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}</div></div>`;
   }
 
   /* ---------- concept videos play inside the page ---------- */
   document.addEventListener('click', e => {
     const card = e.target.closest('.vid[data-vid]'); if (!card) return; e.preventDefault();
-    const id = card.dataset.vid, box = document.createElement('div'); box.className = 'vid-frame panel'; box.dataset.vidFor = id;
-    box.innerHTML = `<iframe src="../video.html?id=${encodeURIComponent(id)}" title="Concept video" allow="autoplay; fullscreen"></iframe>`;
-    card.hidden = true; card.after(box); box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const id = card.dataset.vid, box = document.createElement('div'); box.className = 'vid-frame'; box.dataset.vidFor = id;
+    card.hidden = true; card.after(box);
+    if (!window.BizVideo) { box.innerHTML = '<p class="def-wait">The video player did not load. Reload the page to try again.</p>'; return; }
+    let stop = null; const close = () => { if (stop) stop(); stop = null; box.remove(); card.hidden = false; };
+    stop = window.BizVideo.mount(box, id, { onClose: close }); cleanups.push(() => { if (stop) stop(); stop = null; });
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
-  addEventListener('message', e => { if (e.origin !== location.origin || !e.data || e.data.type !== 'fresh-video-closed') return; $$('.vid-frame').forEach(b => { if (b.querySelector('iframe').contentWindow === e.source) { const c = b.previousElementSibling; if (c) c.hidden = false; b.remove(); } }); });
 
   /* ---------- clicks ---------- */
   view.addEventListener('click', e => {
@@ -383,7 +348,7 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; toolFrame = null; closeSearch(); closeTerm();
+    Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
