@@ -1,3 +1,4 @@
+import { languageEssays } from './large-practice.mjs';
 import { extraDeskTasks } from './expanded-bank.mjs';
 const harbour = `At six on Saturday, the harbour gates were already open. Volunteers had moved the repair workshop indoors after overnight rain. The new hall was harder to find, so Mina chalked arrows on the pavement. By noon, thirty bicycles had been repaired. She counted the untouched bicycles twice before deciding to keep the doors open another hour.`;
 
@@ -117,8 +118,9 @@ const objectiveMap = {
 };
 const compositionObjectives = ['W1','W2','W3','W4','W5'];
 
-export const tasks = [...exercises, ...extraDeskTasks].map(task => {
-  const bands = task.marks === 40 ? compositionBands : bandGuides[task.id] ?? [];
+export const tasks = [...exercises, ...extraDeskTasks, ...languageEssays()].map(task => {
+  const bands = task.marks === 40 ? compositionBands : bandGuides[task.id]
+    ?? (task.id.startsWith('section-0500-directed-') ? bandGuides.directed : []);
   return {
     ...task,
     objectives: task.objectives ?? objectiveMap[task.id] ?? compositionObjectives,

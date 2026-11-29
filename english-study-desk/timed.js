@@ -88,6 +88,12 @@ const timedModels = {
   ]
 };
 
+const literatureSectionBank = import("../subjects/english/large-practice.mjs").then(({literatureSections,literatureEssayTopic}) => {
+  for (const section of Object.keys(literatureSections)) {
+    timedTopics["bank-"+section] = literatureEssayTopic(section);
+  }
+});
+
 const timedDraftKey = "english-study-desk-timed-drafts";
 let timedDrafts = {};
 try { timedDrafts = JSON.parse(localStorage.getItem(timedDraftKey)) || {}; } catch {}
@@ -98,6 +104,8 @@ let timerInterval;
 function timedView() {
   const textOptions = Object.entries(timedTopics).filter(([id])=>Object.hasOwn(textLibrary,id))
     .map(([id, topic]) => '<option value="'+id+'">'+topic.title+'</option>').join("");
+  const banks = Object.entries(timedTopics).filter(([id])=>id.startsWith("bank-"))
+    .map(([id,topic])=>'<a class="secondary" href="#timed/'+id+'">'+topic.title+'</a>').join("");
   return `<section class="panel timed-workspace" aria-label="Writing workspace">
     <div class="actions timed-modes" aria-label="Practice section">
       <a class="secondary" id="poetry-mode" href="#timed/poetry">Poetry skills</a>
@@ -105,6 +113,7 @@ function timedView() {
       <a class="secondary" id="unseen-mode" href="#timed/unseen">Unseen prose</a>
       <a class="secondary" id="text-mode" href="#timed/texts">Set-text skills</a>
     </div>
+    ${banks ? '<div class="actions timed-modes" aria-label="Section essay banks">'+banks+'</div>' : ''}
     <label id="text-choice" hidden>Choose a text
       <select id="timed-topic">${textOptions}</select>
     </label>
@@ -117,6 +126,7 @@ function timedView() {
       <div class="actions">
         <button id="next-question" class="secondary" type="button">Change question</button>
         <span id="question-position"></span>
+        <label id="question-jump" hidden>Go to question <input id="question-index" type="number" min="1"></label>
       </div>
       <details id="timed-help"><summary>Show a planning hint</summary><p id="timed-hint"></p></details>
     </div>
@@ -234,6 +244,10 @@ function wireTimed(section) {
     $("#timed-hint").textContent = question.hint;
     $("#timed-help").open = false;
     $("#question-position").textContent = "Question " + (session.question + 1) + " of " + questions.length;
+    const bank = session.topic.startsWith("bank-");
+    $("#question-jump").hidden = !bank;
+    $("#question-index").max = questions.length;
+    $("#question-index").value = session.question + 1;
     editor.value = timedDrafts[draftId()] || "";
     marking.reset();
     limit.value = String(session.minutes);
@@ -295,6 +309,10 @@ function wireTimed(section) {
     const total = timedTopics[session.topic].questions.length;
     changeQuestion(session.topic, (session.question + 1) % total);
     prompt.focus();
+  };
+  $("#question-index").onchange = event => {
+    const index = Math.min(timedTopics[session.topic].questions.length, Math.max(1, Math.trunc(Number(event.target.value)) || 1));
+    changeQuestion(session.topic,index - 1);
   };
   limit.onchange = () => {
     session.minutes = Number(limit.value);

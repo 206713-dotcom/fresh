@@ -279,4 +279,4 @@ window.addEventListener("hashchange",()=>{
   window.scrollTo(0,0);
   ($("#page").hidden ? $("#main") : $(".page-title"))?.focus({preventScroll:true});
 });
-render();
+literatureSectionBank.then(render, render);

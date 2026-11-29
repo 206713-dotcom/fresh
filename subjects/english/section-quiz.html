@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English multiple-choice practice | Fresh</title>
+<link rel="stylesheet" href="study.css">
+<script type="module" src="section-quiz.mjs"></script>
+<style>
+#passage { white-space:pre-wrap; }
+#choices { display:grid; gap:.55rem; margin-block:.75rem; }
+#choices label { display:block; font-weight:inherit; }
+#choices input { width:auto; }
+#question-number { width:7rem; }
+</style>
+</head>
+<body>
+<main class="wrap section">
+  <p><a id="course-back" href="../../index.html">Back to English practice</a></p>
+  <h1>Multiple-choice practice</h1>
+  <p>These practice questions use original passages and scenarios. Check the explanation after each answer.</p>
+  <div class="actions">
+    <label>Section <select id="section"></select></label>
+    <form id="jump" class="actions">
+      <label>Question number <input id="question-number" type="number" min="1" value="1" required></label>
+      <button type="submit">Go</button>
+    </form>
+  </div>
+  <p id="position" role="status"></p>
+  <div class="panel">
+    <h2 id="passage-title"></h2>
+    <p id="passage"></p>
+    <form id="quiz">
+      <fieldset>
+        <legend id="prompt"></legend>
+        <div id="choices"></div>
+      </fieldset>
+      <div class="actions">
+        <button id="check" type="submit">Check answer</button>
+        <button id="previous" type="button">Previous question</button>
+        <button id="next" type="button">Next question</button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </form>
+  </div>
+</main>
+</body>
+</html>

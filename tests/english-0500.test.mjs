@@ -89,3 +89,26 @@ test('the expanded bank has 400 questions per workspace and valid timed-task lin
   assert.ok(extraLabPassages.every(item => item.source && item.questions.every(([question, answer]) => question && answer)));
   assert.ok(extraNotebookExercises.every(item => item.question && item.context && item.example));
 });
+
+test('section banks have 400 written tasks and 5,000 answerable MCQs in each section', async () => {
+  const { essayCount, quizCount, languageSections, literatureSections, literatureEssayTopic, quizQuestion } =
+    await import('../subjects/english/large-practice.mjs');
+  for (const [course, sections] of [['language', languageSections], ['literature', literatureSections]]) {
+    for (const [section, title] of Object.entries(sections)) {
+      const written = course === 'language' ? tasks.filter(task => task.group === 'Section bank · ' + title)
+        : literatureEssayTopic(section).questions;
+      assert.equal(written.length, essayCount);
+      assert.equal(new Set(written.map(task => task.prompt)).size, essayCount);
+
+      const signatures = new Set();
+      for (let index = 0; index < quizCount; index++) {
+        const item = quizQuestion(course, section, index);
+        assert.equal(item.options.length, 3);
+        assert.equal(new Set(item.options).size, 3);
+        assert.ok(item.passage && item.prompt && item.explanation && item.options[item.correct]);
+        signatures.add(item.passage + '\n' + item.prompt);
+      }
+      assert.equal(signatures.size, quizCount);
+    }
+  }
+});
