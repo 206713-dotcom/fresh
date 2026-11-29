@@ -2,7 +2,8 @@ const originalPhoto = document.querySelector('.room-photo.is-current');
 const additionalPhotos = [...document.querySelectorAll('.room-photo[data-src]')];
 const rotationButton = document.querySelector('.room-rotation');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const slideDuration = 7000;
+const slideDuration = Number(rotationButton.dataset.slideDuration) || 7000;
+const iconOnly = rotationButton.hasAttribute('aria-label');
 
 let photos = [originalPhoto];
 let current = 0;
@@ -21,7 +22,13 @@ async function loadPhotos() {
 function updateRotation() {
   clearInterval(timer);
   rotationButton.hidden = reducedMotion.matches || photos.length < 2;
-  rotationButton.textContent = paused ? 'Resume images' : 'Pause images';
+  const label = paused ? 'Resume images' : 'Pause images';
+  if (iconOnly) {
+    rotationButton.setAttribute('aria-label', label);
+    rotationButton.toggleAttribute('data-paused', paused);
+  } else {
+    rotationButton.textContent = label;
+  }
   if (rotationButton.hidden || paused || document.hidden) return;
 
   timer = setInterval(() => {

@@ -14,8 +14,8 @@
 <script src="revision.js?v=revision1" defer></script>
 <script src="app.js?v=revision1" defer></script>
 <link rel="stylesheet" href="../subjects/english/return-to-fresh.css">
-<link rel="stylesheet" href="../subjects/english/literature-hero.css?v=study-desk">
-<script type="module" src="../subjects/english/room-hero.mjs"></script>
+<link rel="stylesheet" href="../subjects/english/literature-hero.css?v=rotation-controls">
+<script type="module" src="../subjects/english/room-hero.mjs?v=rotation-controls"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
   <img class="room-photo" data-src="../subjects/english/literature-open-mic.webp" width="1600" height="900" alt="">
   <img class="room-photo" data-src="../subjects/english/literature-train.webp" width="1600" height="900" alt="">
 </div>
-<button class="room-rotation" type="button" hidden>Pause images</button>
+<button class="room-rotation" type="button" data-slide-duration="5000" aria-label="Pause images" hidden></button>
 </section>
 <section class="home-progress"><div><h2>Continue studying</h2><p id="home-progress"></p></div><div class="actions"><a id="resume-study" class="primary" href="#timed/poetry">Try a poetry question</a><span id="home-exam-year"></span></div></section>
 <section class="quick" aria-label="Quick links">
