@@ -3,6 +3,9 @@ const ecbizMarking = (() => {
   let practiceReady = false;
   let mocksReady = false;
   function questionData(id) {
+    if (id.startsWith('diagram-explanation-')) {
+      return diagramExplanationQuestions[id];
+    }
     if (!id.startsWith('mock-')) {
       if (!practiceReady) {
         for (const { id, q, marks, case: context, scheme, note, options } of questions) {
@@ -30,7 +33,7 @@ const ecbizMarking = (() => {
   }
 
   const status = document.querySelector('#marking-status');
-  const trainedMarkerURL = new URL('trained-marker.js?v=20', document.currentScript.src);
+  const trainedMarkerURL = new URL('trained-marker.js?v=diagram-explanations', document.currentScript.src);
   const workerURL = new URL('local-marker-worker.js', document.currentScript.src);
   const pending = new Map();
   let queue = Promise.resolve();
