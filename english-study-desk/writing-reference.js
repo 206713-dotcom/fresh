@@ -43,6 +43,13 @@ const referenceGroups = [
     ["Contrasts, juxtaposes, echoes", "Use to explain relationships between details.", "The final question echoes the opening but changes its tone."],
     ["Intensifies, qualifies, undercuts", "Use to explain how a later choice alters an earlier impression.", "The final pause undercuts the certainty of the command."],
     ["Frames, withholds, redirects", "Use to explain how information reaches a reader or audience.", "The narrative withholds the reply until the last paragraph."],
+    ["Foregrounds, marginalises", "Use when a writer gives one detail or viewpoint more attention than another.", "Placing the porter’s account first foregrounds his doubts about the official version."],
+    ["Establishes, sustains, disrupts", "Use to trace how a pattern, mood or expectation is introduced, maintained or broken.", "The unanswered question disrupts the steady pattern of short commands."],
+    ["Reinforces, amplifies, offsets", "Use when a detail strengthens, heightens or balances an existing impression.", "The sparse stage directions offset the boastful dialogue."],
+    ["Recasts, complicates, resolves", "Use to explain how a later detail makes an earlier idea look different, less simple or more settled.", "The closing reference to home recasts the journey as a departure."],
+    ["Invites, distances, implicates", "Use to explain how a writer positions the reader or audience in relation to a character or choice.", "The direct address implicates the audience in the decision."],
+    ["Concedes, challenges, exposes", "Use when a voice acknowledges a point, questions an assumption or makes a hidden tension visible.", "The narrator concedes that the plan worked, then exposes who paid for it."],
+    ["Restrained, sardonic, elegiac", "Restrained means deliberately controlled, sardonic means sharply mocking, and elegiac describes a reflective tone of loss.", "The measured rhythm sustains an elegiac tone even when the speaker recalls happy events."],
     ["Tentative, defiant, ambivalent", "Tentative means uncertain, defiant means openly resistant, and ambivalent means pulled in competing directions.", "Explain which precise feature makes the attitude defensible."],
   ]],
   ["Essay formats", [
