@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.779
+You can move a shape three ways: slide it, flip it, or turn it. On a grid, each has an exact name and rule.
+
+2
+00:00:06.779 --> 00:00:13.089
+First, the slide. Every point moves the same distance in the same direction, and nothing turns.
+
+3
+00:00:13.089 --> 00:00:21.212
+Slides, flips and turns never change size or shape: the new shape is congruent to the old. Let’s take them one at a time.
+
+4
+00:00:21.212 --> 00:00:25.580
+A translation slides a shape without turning it. Here is triangle A.
+
+5
+00:00:25.580 --> 00:00:31.527
+A column vector describes the slide: the top number is how far right, the bottom how far up.
+
+6
+00:00:31.527 --> 00:00:35.661
+Follow the top corner, at one, three. Four to the right, then two up.
+
+7
+00:00:35.661 --> 00:00:39.731
+It lands at five, five. Adding the vector does the same job.
+
+8
+00:00:39.731 --> 00:00:45.806
+Move every corner the same way and join up. Triangle B is identical to A, just moved.
+
+9
+00:00:45.806 --> 00:00:51.881
+Negative means left, or down. Your turn: move minus two, three, by five, minus four.
+
+10
+00:00:58.881 --> 00:01:03.527
+Five right takes minus two to three. Four down takes three to minus one.
+
+11
+00:01:03.527 --> 00:01:10.029
+A reflection flips a shape over a mirror line. Here is triangle A, and the mirror line x equals two.
+
+12
+00:01:10.029 --> 00:01:14.461
+Look at the corner at three, one. It is one unit to the right of the mirror.
+
+13
+00:01:14.461 --> 00:01:20.792
+Its image is one unit left of the mirror, at one, one. The mirror is exactly halfway between them.
+
+14
+00:01:20.792 --> 00:01:28.126
+The corner at six, two is four units from the mirror, so its image is four units on the other side: minus two, two.
+
+15
+00:01:28.126 --> 00:01:33.561
+Join the image corners. Triangle B is the same size as A, but back to front.
+
+16
+00:01:33.561 --> 00:01:41.065
+The axes are mirror lines too. The x-axis changes the sign of y; the y-axis changes the sign of x.
+
+17
+00:01:41.065 --> 00:01:45.433
+Your turn. Reflect the point five, four in the line x equals two.
+
+18
+00:01:52.433 --> 00:01:58.700
+Five is three right of the mirror, so the image is three left of it: minus one. The height stays four.
+
+19
+00:01:58.700 --> 00:02:03.346
+A rotation needs three things: the centre, the angle, and the direction.
+
+20
+00:02:03.346 --> 00:02:09.613
+Turn triangle A a quarter turn anticlockwise about the origin. Follow the corner at two, one.
+
+21
+00:02:09.613 --> 00:02:16.157
+The line from the centre turns through a right angle, keeping its length. The corner lands at minus one, two.
+
+22
+00:02:16.157 --> 00:02:21.528
+Notice the pattern. The coordinates swap places, and the new first one changes sign.
+
+23
+00:02:21.528 --> 00:02:27.411
+Turn every corner the same way. Triangle B is A, turned a quarter turn about the origin.
+
+24
+00:02:27.411 --> 00:02:32.889
+A quarter turn clockwise goes the other way: x, y becomes y, minus x.
+
+25
+00:02:32.889 --> 00:02:39.305
+And a half turn becomes minus x, minus y. Clockwise or anticlockwise makes no difference.
+
+26
+00:02:39.305 --> 00:02:45.487
+Your turn. Rotate the point four, minus one, through ninety degrees clockwise about the origin.
+
+27
+00:02:53.487 --> 00:02:59.306
+Clockwise: x, y becomes y, minus x. The answer is minus one, minus four.
+
+28
+00:02:59.306 --> 00:03:04.720
+Exam question: describe fully the single transformation that maps A onto B.
+
+29
+00:03:04.720 --> 00:03:09.451
+B is a mirror image of A: not a slide or a turn, so a reflection.
+
+30
+00:03:09.451 --> 00:03:16.593
+Now find the mirror. Matching corners are one, one and minus three, one. The line goes halfway between them.
+
+31
+00:03:16.593 --> 00:03:21.921
+Draw it in to check. Every corner of A is as far from the line as its partner in B.
+
+32
+00:03:21.921 --> 00:03:28.188
+A full answer names the type and the mirror line: a reflection in the line x equals minus one.
+
+33
+00:03:28.188 --> 00:03:33.751
+Three slips to avoid. First, swapping the vector. Four right, two up is four over two.
+
+34
+00:03:33.751 --> 00:03:42.493
+Second, reflecting in x equals two by changing a sign. Instead, count the gap to the mirror: three units, so go three the other side.
+
+35
+00:03:42.493 --> 00:03:48.611
+Third, mixing up clockwise and anticlockwise. Sketch the turn, or picture the hands of a clock.
+
+36
+00:03:48.611 --> 00:03:54.793
+Recap with one triangle. Slide it four right: a translation, described by a column vector.
+
+37
+00:03:54.793 --> 00:03:59.481
+Flip it in the y-axis: a reflection, described by its mirror line.
+
+38
+00:03:59.481 --> 00:04:05.855
+Turn it a half turn about the origin: a rotation, described by centre, angle and direction.
+
+39
+00:04:05.855 --> 00:04:11.397
+All three keep size and shape. Changing size is an enlargement, and that is next.

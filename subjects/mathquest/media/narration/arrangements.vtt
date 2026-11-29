@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.888
+Five runners reach a final. In how many ways can gold, silver and bronze medals be given out? Let us fill three slots.
+
+2
+00:00:07.888 --> 00:00:11.766
+Any of the five runners can win gold. That is five choices.
+
+3
+00:00:11.766 --> 00:00:15.601
+Gold is taken, so only four runners are left for silver.
+
+4
+00:00:15.601 --> 00:00:17.623
+And three are left for bronze.
+
+5
+00:00:17.623 --> 00:00:24.637
+Each choice pairs with every choice after it, so we multiply: five times four times three is sixty ways.
+
+6
+00:00:24.637 --> 00:00:33.251
+Multiplying down like that is so common it has a name. Five factorial is five times four times three times two times one.
+
+7
+00:00:33.251 --> 00:00:39.433
+It counts the ways to put five different things in order. By agreement, zero factorial is one.
+
+8
+00:00:39.433 --> 00:00:46.788
+Medals only need the first three places. Stop the product early: that is five factorial over two factorial.
+
+9
+00:00:46.788 --> 00:00:52.863
+The two times one cancels, leaving sixty. This is a permutation, because order matters.
+
+10
+00:00:52.863 --> 00:01:00.325
+In general, n P r is n factorial over n minus r factorial. It has r factors, starting at n.
+
+11
+00:01:00.325 --> 00:01:07.381
+Now choose a team of three from five people. The team made of A, B and C is one team, however you list it.
+
+12
+00:01:07.381 --> 00:01:14.480
+But as ordered lists, these are six different arrangements. Medals would treat each one differently. A team does not.
+
+13
+00:01:14.480 --> 00:01:22.411
+Choosing in order gives sixty lists. But every team has been counted six times, once for each order, that is three factorial.
+
+14
+00:01:22.411 --> 00:01:25.777
+So divide by six. There are ten different teams.
+
+15
+00:01:25.777 --> 00:01:37.655
+In general, n C r is n P r divided by r factorial. Ask: if I swap two chosen items, is it different? Yes is permutation, no is combination.
+
+16
+00:01:37.655 --> 00:01:42.535
+Your turn. Choose two people from eight. The order does not matter. How many ways?
+
+17
+00:01:50.535 --> 00:01:56.013
+Eight times seven is fifty six, divided by two times one. That is twenty eight.
+
+18
+00:01:56.013 --> 00:02:03.368
+Here is a handy fact. Choosing the two who go is the same as choosing the six who stay behind, so the answers match.
+
+19
+00:02:03.368 --> 00:02:11.982
+In general, n C r equals n C n minus r. Use it to keep the numbers small: eight C six is easier as eight C two.
+
+20
+00:02:11.982 --> 00:02:19.145
+A restriction now. Five friends, A to E, stand in a row. In how many ways can A and B stand together?
+
+21
+00:02:19.145 --> 00:02:23.983
+Glue A and B into a single block. Now the block counts as one object.
+
+22
+00:02:23.983 --> 00:02:31.103
+Four objects, the block and C, D and E, can be arranged in four factorial ways. That is twenty four.
+
+23
+00:02:31.103 --> 00:02:37.818
+But inside the block, A and B can swap places. That doubles it: two times twenty four is forty eight.
+
+24
+00:02:37.818 --> 00:02:43.765
+Without any rule there would be one hundred and twenty orders, so forty eight is a sensible part of that.
+
+25
+00:02:43.765 --> 00:02:49.691
+And A and B apart? Subtract: one hundred and twenty minus forty eight is seventy two.
+
+26
+00:02:49.691 --> 00:02:57.409
+Exam style. A committee of four is chosen from six men and four women. How many committees include at least one woman?
+
+27
+00:02:57.409 --> 00:03:05.489
+Counting one, two, three and four women separately is long. Instead count everything, then remove the committees we do not want.
+
+28
+00:03:05.489 --> 00:03:11.223
+Total: choose four from all ten people. Order does not matter, so that is two hundred and ten.
+
+29
+00:03:11.223 --> 00:03:15.485
+No women means all men: choose four from six. That is fifteen.
+
+30
+00:03:15.485 --> 00:03:21.048
+Subtract: two hundred and ten minus fifteen is a hundred and ninety five committees.
+
+31
+00:03:21.048 --> 00:03:26.803
+Common slip. A team of three from five, and you multiply five times four times three.
+
+32
+00:03:26.803 --> 00:03:33.134
+That counts ordered lists, and every team appears six times. Divide by three factorial to get ten.
+
+33
+00:03:33.134 --> 00:03:38.548
+So before calculating, ask: if I swap two chosen items, does the result change?
+
+34
+00:03:38.548 --> 00:03:46.074
+Another slip is forgetting the swap inside a block. Four factorial alone is twenty four, but the answer is forty eight.
+
+35
+00:03:46.074 --> 00:03:53.173
+Recap. Fill slots one at a time and multiply the choices. Order matters? Permutation: n P r.
+
+36
+00:03:53.173 --> 00:03:57.584
+Order does not matter? Combination: divide by r factorial.
+
+37
+00:03:57.584 --> 00:04:02.166
+Keep a pair together as a block, and for at least one, take away the none case.

@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.288
+A function is a rule that turns each input into exactly one output. Picture it as a machine.
+
+2
+00:00:06.288 --> 00:00:12.960
+This machine multiplies by three, then subtracts two. Put in four: that makes twelve, then ten comes out.
+
+3
+00:00:12.960 --> 00:00:18.523
+Call the machine f. f of four equals ten means: four goes in, ten comes out.
+
+4
+00:00:18.523 --> 00:00:23.254
+Now put in any number, x. It becomes three x, then three x minus two.
+
+5
+00:00:23.254 --> 00:00:31.676
+So f of x equals three x minus two. For f of minus one, use brackets: minus three, minus two, is minus five.
+
+6
+00:00:31.676 --> 00:00:37.047
+A mapping diagram shows the same function with arrows, from each input to its output.
+
+7
+00:00:37.376 --> 00:00:41.190
+The inputs make up the domain. The outputs make up the range.
+
+8
+00:00:41.190 --> 00:00:46.326
+Each input has exactly one arrow leaving it. That is what makes this a function.
+
+9
+00:00:46.326 --> 00:00:53.724
+Some inputs are not allowed. In six over x minus three, x cannot be three: you cannot divide by zero.
+
+10
+00:00:53.724 --> 00:01:00.695
+Working backwards: which input gives thirteen? Solve three x minus two equals thirteen: x is five.
+
+11
+00:01:00.695 --> 00:01:07.538
+The inverse, f inverse, undoes f. f takes four to ten, so f inverse takes ten back to four.
+
+12
+00:01:07.538 --> 00:01:13.997
+To undo it, run the machine backwards. Undo the last step first: add two. Then divide by three.
+
+13
+00:01:13.997 --> 00:01:18.621
+Ten add two is twelve, divided by three is four. Back to the input.
+
+14
+00:01:18.621 --> 00:01:25.208
+Start from x: add two, then divide by three. So f inverse of x is x plus two, over three.
+
+15
+00:01:25.208 --> 00:01:32.328
+For harder functions, use algebra. Write y equals f of x, then rearrange to make x the subject.
+
+16
+00:01:32.328 --> 00:01:36.120
+Add two to both sides, then divide both sides by three.
+
+17
+00:01:36.120 --> 00:01:40.211
+The inverse takes x as its input, so write it in terms of x.
+
+18
+00:01:40.211 --> 00:01:44.174
+Check: f inverse of ten is twelve over three, which is four.
+
+19
+00:01:44.174 --> 00:01:49.737
+A common mistake: the minus one is not a power. f inverse is not one over f.
+
+20
+00:01:49.737 --> 00:01:53.679
+Test it with ten. One over twenty eight is nowhere near four.
+
+21
+00:01:53.679 --> 00:01:59.818
+On a graph, f and f inverse are mirror images. The mirror is the line y equals x.
+
+22
+00:01:59.818 --> 00:02:06.469
+f takes two to four, so two, four is on f. f inverse takes four back to two: the point four, two.
+
+23
+00:02:06.469 --> 00:02:12.075
+Swapping each input with its output reflects every point in the line y equals x.
+
+24
+00:02:12.075 --> 00:02:18.662
+A composite function feeds one function into another. f g of x means do g first, then f.
+
+25
+00:02:18.662 --> 00:02:24.588
+Let g square the input. For f g of three, g makes nine, then f makes twenty five.
+
+26
+00:02:24.588 --> 00:02:30.983
+Swap the order. For g f of three, f makes seven, then g makes forty nine. Order matters.
+
+27
+00:02:30.983 --> 00:02:36.098
+In algebra, put the whole of g of x into f: three x squared minus two.
+
+28
+00:02:36.098 --> 00:02:39.784
+But g f of x is three x minus two, all squared.
+
+29
+00:02:39.784 --> 00:02:44.963
+So in f g of x, never do f first. The letter next to the x acts first.
+
+30
+00:02:44.963 --> 00:02:50.441
+Your turn. f of x equals two x plus five. Find f inverse of x.
+
+31
+00:02:58.441 --> 00:03:07.375
+Write y equals two x plus five. Subtract five, then divide by two. f inverse of x is x minus five, over two.
+
+32
+00:03:07.375 --> 00:03:14.922
+Not x over two, minus five: wrong order. f of three is eleven, but eleven over two, minus five, is a half.
+
+33
+00:03:14.922 --> 00:03:24.581
+Exam style. f of x is two over x plus one, and g of x is x plus five, over three. Find f g of x in its simplest form.
+
+34
+00:03:24.581 --> 00:03:31.275
+g goes first, so replace the x in f with g of x. The bottom becomes g of x plus one.
+
+35
+00:03:31.275 --> 00:03:37.563
+Simplify the bottom first. Write one as three thirds, so it becomes x plus eight, over three.
+
+36
+00:03:37.563 --> 00:03:46.283
+Dividing by a fraction means multiplying by its reciprocal. Two times three, over x plus eight, is six over x plus eight.
+
+37
+00:03:46.283 --> 00:03:53.147
+Check with x equals one. g of one is two, f of two is two thirds, and six over nine is two thirds.
+
+38
+00:03:53.147 --> 00:04:00.459
+To recap. f of x is the output when x goes in. To go backwards, solve f of x equals the output.
+
+39
+00:04:00.459 --> 00:04:07.729
+f inverse undoes f: reverse the steps, or make x the subject of y equals f of x. Then check.
+
+40
+00:04:07.729 --> 00:04:12.929
+And f g of x means g first, then f. Now try the practice questions.

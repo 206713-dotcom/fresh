@@ -895,7 +895,7 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 .hw-end h2 { font-weight: 300; font-size: 44px; line-height: 1; } .hw-end h2 small { font-size: 20px; color: var(--ink-3); }
 .hw-end .kicker { font: 500 12px var(--display); letter-spacing: .14em; color: var(--good); text-transform: uppercase; }
 .hw-name { display: grid; gap: 6px; font-weight: 500; font-size: 14.5px; width: min(420px, 100%); }
-.hw-name input, .t-form input, .t-auto select { height: 44px; border-radius: 12px; border: 1px solid var(--line); padding: 0 14px; font: 400 16px var(--display); background: #fff; color: var(--ink); }
+.t-form select, .hw-name input, .t-form input, .t-auto select { height: 44px; border-radius: 12px; border: 1px solid var(--line); padding: 0 14px; font: 400 16px var(--display); background: #fff; color: var(--ink); }
 .hw-name input.is-bad { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad-tint); }
 .hw-code { display: grid; gap: 10px; width: 100%; padding: 16px 18px; border-radius: 14px; background: var(--good-tint); }
 .hw-code p { font: 400 15px/1.45 var(--body); }

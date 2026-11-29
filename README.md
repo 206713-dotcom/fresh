@@ -22,6 +22,7 @@ The directory covers **13 subjects**. Some pages offer short worked examples. Th
 | Draft an exam answer and get feedback | [Business Studies](https://gisfresh.me/subjects/business.html?open=overview) · [Economics](https://gisfresh.me/subjects/economics.html#practice) |
 | Review your shared rewards | **GIS Points** on the [Fresh homepage](https://gisfresh.me/) · [How to earn points](https://gisfresh.me/points.html) |
 | Learn sociology from KS3 to A Level, with key studies, live models and films | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) |
+| Prepare for the Digital SAT, with lessons, adaptive mocks and 2,000 practice questions | [Fresh SAT](https://gisfresh.me/subjects/sat/) |
 | Learn about Fresh or get in touch | [About Us & Contacts](https://gisfresh.me/contacts.html) · [Subject contacts](https://gisfresh.me/contacts.html#subjects) |
 
 ## How AI helped
@@ -32,13 +33,13 @@ Business Studies and Economics also offer **AI feedback for written exam practic
 
 ## Subjects
 
-[Mathematics](#mathematics-0580) · [First Language English](#first-language-english-0500) · [Literature in English](#literature-in-english-0475) · [Biology](#biology-0610) · [Chemistry](#chemistry-0620) · [Physics](#physics-0625) · [Computer Science](#computer-science-0478) · [Design and Technology](#design-and-technology-0445) · [Geography](#geography-0460) · [History](#history-0470) · [Sociology](#sociology-0495-and-9699) · [Economics](#economics-0455) · [Business Studies](#business-studies-0264)
+[Mathematics](#mathematics-0580) · [First Language English](#first-language-english-0500) · [Literature in English](#literature-in-english-0475) · [Biology](#biology-0610) · [Chemistry](#chemistry-0620) · [Physics](#physics-0625) · [Computer Science](#computer-science-0478) · [Design and Technology](#design-and-technology-0445) · [Geography](#geography-0460) · [History](#history-0470) · [Sociology](#sociology-0495-and-9699) · [Economics](#economics-0455) · [Business Studies](#business-studies-0264) · [SAT](#sat-digital-sat)
 
 ### Mathematics (0580)
 
 The Maths page has worked examples for linear equations, right-angled trigonometry and probability. From there you can choose MathQuest for IGCSE practice or Vertex Maths for competition questions. [Open Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html)
 
-- **MathQuest** has topic lessons, question-by-question practice, a diagnostic level test and a Practice Lab. Try a lesson first, then use a topic checkpoint to see whether you can apply the method across a set of questions. [Open MathQuest](https://gisfresh.me/subjects/mathquest/)
+- **MathQuest** covers 122 topics across IGCSE 0580, 0980 and 0607, Additional Maths 0606 and A Level 9709. Every topic has a narrated animated video, worked examples, common mistakes and practice that checks typed answers. An adaptive level test recommends a track and builds a study path, and unit checks and spaced review keep topics fresh. Progress exports as a Fresh progress CSV, and practice, videos and mastered topics earn GIS Points. [Open MathQuest](https://gisfresh.me/subjects/mathquest/)
 - **Vertex Maths** has contest practice for AMC, AIME and UKMT, an IMO proof track, visual lessons and a Maths Lab. Use it to practise explaining why a solution works. [Open Vertex Maths](https://gisfresh.me/subjects/vertex-maths/)
 
 **How AI helped.** AI helped draft compact worked examples for the Fresh starter page. During integration it helped fit both maths sites under the same domain, test the two launch paths and connect MathQuest rewards to the shared GIS Points balance. Vertex Maths lesson completions and problem practice also contribute to that balance. MathQuest and Vertex Maths were created by [`linze933-spec`](https://github.com/linze933-spec).
@@ -163,3 +164,9 @@ node --test tests/biology/integration.test.mjs tests/biology/study.test.mjs
 ## Contribute
 
 Fresh grows through student contributions. To report an issue, include the subject, page or question, and what you expected. For a content fix, link the source that supports it. If you used AI while preparing a change, describe the part it helped with and how you checked the result. This makes it easier for the next student to review and build on your work. [Fresh GitHub issues](https://github.com/206713-dotcom/fresh/issues)
+
+### SAT (Digital SAT)
+
+Fresh SAT follows the College Board's Digital SAT syllabus: 8 content domains and 30 skills, with the most practice on Reading and Writing. It has 2,001 original practice questions (1,300 Reading and Writing, 701 Math), 38 narrated lessons, adaptive mock exams up to full length with rough score estimates, a printable practice test, vocabulary flashcards, a daily challenge, badges and two quick games. Correct answers, lessons, mocks and games earn GIS Points. Progress is saved in the browser. [Open Fresh SAT](https://gisfresh.me/subjects/sat/)
+
+**How AI helped.** AI agents wrote the questions to a shared style guide, and a second set of agents answered every question without seeing the key to catch ambiguous items. Math answers were also computed in code. The questions are original practice in the SAT style, not official College Board questions. SAT® is a trademark of the College Board, which does not endorse Fresh.

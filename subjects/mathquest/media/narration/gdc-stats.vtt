@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.331
+Two classes can have the same average mark, and still be very different. What changes is the spread.
+
+2
+00:00:06.331 --> 00:00:10.785
+Here are eleven test scores, in order, each one a dot on a number line.
+
+3
+00:00:10.785 --> 00:00:21.084
+To find positions, add one to the number of values, then divide by four. Eleven plus one over four is three. The quartile positions come from this formula.
+
+4
+00:00:21.084 --> 00:00:26.071
+The median is the middle value. With eleven scores, that is the sixth: twelve.
+
+5
+00:00:26.071 --> 00:00:31.165
+Now the lower quartile: the middle of the lower half. That is the third value, seven.
+
+6
+00:00:31.165 --> 00:00:35.747
+The upper quartile is the middle of the upper half: the ninth value, eighteen.
+
+7
+00:00:35.747 --> 00:00:41.417
+The interquartile range is the gap between them: eighteen minus seven, which is eleven.
+
+8
+00:00:41.417 --> 00:00:47.599
+It measures the spread of the middle half of the data, so one wild value at either end cannot stretch it.
+
+9
+00:00:47.599 --> 00:00:54.442
+Often data arrives as a frequency table. This one counts the goals a team scored in fifteen matches.
+
+10
+00:00:54.442 --> 00:00:59.856
+On a graphic calculator, type the goals into one list, and the frequencies into another.
+
+11
+00:00:59.856 --> 00:01:05.014
+Then choose one-variable statistics, and tell it which list holds the frequencies.
+
+12
+00:01:05.014 --> 00:01:11.196
+Forget the frequency list, and every value counts only once. The mean would come out as two. Wrong.
+
+13
+00:01:11.196 --> 00:01:17.783
+Weighted properly, the total is twenty seven. Divide by fifteen matches: the mean is one point eight.
+
+14
+00:01:17.783 --> 00:01:24.711
+The calculator also gives the quartiles. With fifteen values, they sit at positions four, eight and twelve.
+
+15
+00:01:24.711 --> 00:01:30.061
+To find them, count along the frequencies. Two, six, eleven, fourteen, fifteen.
+
+16
+00:01:30.061 --> 00:01:35.283
+The fourth value is in the one-goal group. The eighth is two, and the twelfth is three.
+
+17
+00:01:35.283 --> 00:01:38.905
+So the interquartile range is three minus one: two.
+
+18
+00:01:38.905 --> 00:01:44.959
+Careful. The middle frequency, five, is not the median. A median is a value, not a count.
+
+19
+00:01:44.959 --> 00:01:51.930
+Grouped data hides the exact values. We only know how many fall in each class, like these minutes spent online.
+
+20
+00:01:51.930 --> 00:01:57.578
+To estimate, pretend every value sits in the middle of its class. That is the midpoint.
+
+21
+00:01:57.578 --> 00:02:01.904
+Add the two class limits and halve. Ten, thirty, fifty, seventy.
+
+22
+00:02:01.904 --> 00:02:07.190
+Enter the midpoints as the values list, and the class frequencies as the frequency list.
+
+23
+00:02:07.190 --> 00:02:14.417
+Multiply each midpoint by its frequency and add. Sixty, three hundred, four hundred, four hundred and twenty.
+
+24
+00:02:14.417 --> 00:02:19.447
+Divide by thirty. The estimated mean is about thirty nine point three minutes.
+
+25
+00:02:19.447 --> 00:02:25.010
+Sense check: thirty nine sits inside the range, near the middle, where the tallest bars are.
+
+26
+00:02:25.010 --> 00:02:30.082
+It is only an estimate, because we never saw the real values inside each class.
+
+27
+00:02:30.082 --> 00:02:34.365
+Do not enter the upper limit, or the class width. Always the midpoint.
+
+28
+00:02:34.365 --> 00:02:41.144
+Your turn. Two classes, nought to ten and ten to twenty, with frequencies three and seven. Estimate the mean.
+
+29
+00:02:49.144 --> 00:02:56.200
+Midpoints five and fifteen. Five times three is fifteen. Fifteen times seven is one hundred and five.
+
+30
+00:02:56.200 --> 00:03:02.147
+The total is one hundred and twenty, shared over ten values. The estimated mean is twelve.
+
+31
+00:03:02.147 --> 00:03:09.246
+Exam style. The goals again, but one frequency is hidden as x. The mean is one point eight. Find x.
+
+32
+00:03:09.246 --> 00:03:15.876
+The total of value times frequency is seventeen plus two x. The number of matches is ten plus x.
+
+33
+00:03:15.876 --> 00:03:20.692
+The mean is the total over the number of matches, and it equals one point eight.
+
+34
+00:03:20.692 --> 00:03:28.154
+Multiply both sides by ten plus x. Seventeen plus two x equals eighteen plus one point eight x.
+
+35
+00:03:28.154 --> 00:03:33.824
+Collect the x terms and the numbers: nought point two x equals one. So x is five.
+
+36
+00:03:33.824 --> 00:03:42.331
+Check: with x equal to five, the table is the one from before, and its mean was twenty seven over fifteen, one point eight. It works.
+
+37
+00:03:42.331 --> 00:03:50.497
+Quartiles split ordered data into four equal parts. The interquartile range, Q three minus Q one, measures the spread.
+
+38
+00:03:50.497 --> 00:03:56.849
+With a frequency table, fill both calculator lists, and count along the running totals to find positions.
+
+39
+00:03:56.849 --> 00:04:01.815
+For grouped data, use the midpoints, and remember the mean is only an estimate.

@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.379
+Paper three algebra gives you four tools: the modulus, dividing polynomials, partial fractions and the binomial series.
+
+2
+00:00:08.379 --> 00:00:14.027
+They work as a team. Partial fractions split one hard fraction into two simple ones.
+
+3
+00:00:14.027 --> 00:00:18.033
+Then the binomial series turns each one into powers of x.
+
+4
+00:00:18.033 --> 00:00:24.684
+The modulus is distance from zero, so never negative. Start with y equals two x minus three.
+
+5
+00:00:24.684 --> 00:00:31.890
+The modulus flips the part below the axis upwards: a V, with its corner where two x minus three is zero.
+
+6
+00:00:31.890 --> 00:00:37.858
+Add a second V: y equals the modulus of x plus one. Where do the two graphs cross?
+
+7
+00:00:37.858 --> 00:00:43.805
+Both sides are never negative, so squaring is safe: equal moduli means equal squares.
+
+8
+00:00:43.805 --> 00:00:49.901
+Expand, collect and factorise. x is two thirds or four: exactly where the graphs cross.
+
+9
+00:00:49.901 --> 00:00:56.104
+Between the crossings the yellow V is lower. So two thirds is less than x is less than four.
+
+10
+00:00:56.104 --> 00:01:04.142
+Divide x cubed plus two x squared minus five x plus one by x minus two. Remove the highest power each time.
+
+11
+00:01:04.142 --> 00:01:12.009
+x squared lots of x minus two removes the x cubed. Then four x lots, then three lots. Seven is left over.
+
+12
+00:01:12.009 --> 00:01:17.167
+So the quotient is x squared plus four x plus three, and the remainder is seven.
+
+13
+00:01:17.167 --> 00:01:23.839
+Put x equals two: the bracket vanishes, so f of two is the remainder. That is the remainder theorem.
+
+14
+00:01:23.839 --> 00:01:28.399
+If f of a is zero, x minus a is a factor: the factor theorem.
+
+15
+00:01:28.399 --> 00:01:33.386
+Your turn. What is the remainder when f of x is divided by x plus two?
+
+16
+00:01:40.386 --> 00:01:46.696
+Put x equals minus two: minus eight plus eight plus ten plus one. The remainder is eleven.
+
+17
+00:01:46.696 --> 00:01:53.091
+Partial fractions undo adding fractions. Give each factor of the denominator its own fraction.
+
+18
+00:01:53.091 --> 00:01:58.206
+Multiply through by the denominator. This identity is true for every x.
+
+19
+00:01:58.206 --> 00:02:03.684
+Put x equals one, and the B term vanishes: six equals three A, so A is two.
+
+20
+00:02:03.684 --> 00:02:09.012
+Put x equals minus two: minus nine equals minus three B, so B is three.
+
+21
+00:02:09.012 --> 00:02:13.786
+Other denominators: a repeated factor needs a fraction for each power.
+
+22
+00:02:13.786 --> 00:02:19.477
+A quadratic factor that will not factorise gets a linear numerator: B x plus C.
+
+23
+00:02:19.477 --> 00:02:27.344
+For any rational n, one plus x to the n has an endless series, valid only when the modulus of x is less than one.
+
+24
+00:02:27.344 --> 00:02:33.056
+With n equals minus one, and minus x in place of x, every coefficient is one.
+
+25
+00:02:33.056 --> 00:02:39.174
+Four terms of the series, in pink, follow the curve closely near zero, inside the shaded band.
+
+26
+00:02:39.174 --> 00:02:47.126
+Towards the edges of the band they drift apart, and outside it they part company. So every expansion must say where it is valid.
+
+27
+00:02:47.126 --> 00:02:53.521
+Your turn. Use n equals one half to expand the square root of one plus x, up to x squared.
+
+28
+00:03:01.521 --> 00:03:08.897
+n times n minus one, over two, is minus an eighth. So: one plus a half x, minus an eighth x squared.
+
+29
+00:03:08.897 --> 00:03:15.100
+Exam style. Expand our f of x in ascending powers of x, up to the term in x squared.
+
+30
+00:03:15.100 --> 00:03:21.580
+Each bracket must start with one. The first is minus two, times one minus x, to the minus one.
+
+31
+00:03:21.580 --> 00:03:27.058
+For the second, take out the two. Raised to the power minus one, it becomes one half.
+
+32
+00:03:27.058 --> 00:03:32.813
+Its series is one minus a half x plus a quarter x squared. Times three halves gives this.
+
+33
+00:03:32.813 --> 00:03:39.123
+Add the two series: minus a half, minus eleven quarters x, minus thirteen eighths x squared.
+
+34
+00:03:39.123 --> 00:03:46.371
+The first series needs the modulus of x below one, the second below two. So the answer is valid below one.
+
+35
+00:03:46.371 --> 00:03:53.406
+A classic trap: two x plus five is less than the modulus of x plus one. Why not square both sides?
+
+36
+00:03:53.406 --> 00:03:58.777
+Squaring gives minus four is less than x is less than minus two. But that is wrong.
+
+37
+00:03:58.777 --> 00:04:05.449
+The graphs show the truth: the line is below the V for every x less than minus two, even minus six.
+
+38
+00:04:05.449 --> 00:04:12.996
+Squaring is only safe when both sides are non-negative. At minus four the line is at minus three, not plus three.
+
+39
+00:04:12.996 --> 00:04:18.559
+To recap. Two moduli: square both sides. Otherwise, use cases or a sketch.
+
+40
+00:04:18.559 --> 00:04:26.277
+Dividing by x minus a leaves f of a. Partial fractions give each factor, and each power, its own fraction.
+
+41
+00:04:26.277 --> 00:04:32.736
+Take the constant out with its power, and state where each series is valid. Now try the practice questions.

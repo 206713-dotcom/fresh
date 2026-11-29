@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.376
+Right-angled triangles only give angles below ninety degrees. For any angle, use a circle of radius one.
+
+2
+00:00:07.376 --> 00:00:15.520
+Turn a radius through an angle theta, from the positive x axis. Where it lands, P is the point cos theta, sin theta.
+
+3
+00:00:15.520 --> 00:00:19.312
+So cosine is the distance across, and sine is the height.
+
+4
+00:00:19.312 --> 00:00:22.550
+Now keep turning, to one hundred and fifty degrees.
+
+5
+00:00:22.550 --> 00:00:29.628
+P is above the axis, so sine is positive. But it is left of the origin, so cosine is negative.
+
+6
+00:00:29.628 --> 00:00:37.388
+The angle to the x axis, the reference angle, is thirty degrees. So cos one fifty is minus root three over two.
+
+7
+00:00:37.388 --> 00:00:43.719
+In the same way, sine is positive in the top half, cosine on the right, and tangent where they agree.
+
+8
+00:00:43.719 --> 00:00:50.434
+For exact values, take an equilateral triangle with sides of two. Every angle is sixty degrees.
+
+9
+00:00:50.434 --> 00:00:55.442
+Cut it in half: hypotenuse two, base one, and by Pythagoras, height root three.
+
+10
+00:00:55.442 --> 00:01:02.200
+From thirty degrees: sine is one half, cosine root three over two, and tangent one over root three.
+
+11
+00:01:02.200 --> 00:01:08.766
+From sixty, the shorter sides swap: sine root three over two, cosine one half, tangent root three.
+
+12
+00:01:08.766 --> 00:01:17.870
+Half a unit square gives forty five degrees. The diagonal is root two, so sine and cosine are one over root two, and tangent is one.
+
+13
+00:01:17.870 --> 00:01:23.220
+In radians, these angles are pi over six, pi over four and pi over three.
+
+14
+00:01:23.220 --> 00:01:31.236
+Plot the height as the angle turns: the sine wave. It peaks at one at ninety degrees, and dips to minus one at two seventy.
+
+15
+00:01:31.236 --> 00:01:38.335
+Cosine is the same wave, moved ninety degrees left. Both repeat every three hundred and sixty degrees.
+
+16
+00:01:38.335 --> 00:01:46.565
+Tangent is sine over cosine, so it has asymptotes where cosine is zero. It repeats every one hundred and eighty degrees.
+
+17
+00:01:46.565 --> 00:01:49.568
+Now let us transform y equals cos x.
+
+18
+00:01:49.568 --> 00:01:55.024
+Two x makes it run twice as fast: the period halves, to one hundred and eighty degrees.
+
+19
+00:01:55.024 --> 00:01:57.920
+A minus sign reflects it in the x axis.
+
+20
+00:01:57.920 --> 00:02:02.736
+Adding one lifts it up: one minus cos two x runs from zero to two.
+
+21
+00:02:02.736 --> 00:02:09.280
+Solve sine x equals minus a half, from zero to three sixty degrees. Draw the graph and the line.
+
+22
+00:02:09.280 --> 00:02:17.232
+The calculator gives minus thirty degrees, the principal value. It is outside the interval, but the reference angle is thirty.
+
+23
+00:02:17.232 --> 00:02:24.331
+In the interval, the line crosses twice. By symmetry: one eighty plus thirty, and three sixty minus thirty.
+
+24
+00:02:24.331 --> 00:02:28.401
+So x is two hundred and ten, or three hundred and thirty degrees.
+
+25
+00:02:28.401 --> 00:02:36.588
+Harder: two sin two x equals root three, for x from zero to three sixty. So sin two x is root three over two.
+
+26
+00:02:36.588 --> 00:02:42.023
+Let u be two x. Then u runs from zero to seven twenty: two full cycles.
+
+27
+00:02:42.023 --> 00:02:50.189
+Sine u is root three over two at sixty and one twenty. Halving gives thirty and sixty. Stopping here is the classic mistake.
+
+28
+00:02:50.189 --> 00:02:56.691
+The second cycle adds three sixty: four twenty and four eighty, so x is two ten and two forty.
+
+29
+00:02:56.691 --> 00:02:59.289
+Four answers, one for each crossing.
+
+30
+00:02:59.289 --> 00:03:05.535
+Your turn. Solve two cos x plus one equals zero, from zero to three sixty degrees.
+
+31
+00:03:05.535 --> 00:03:06.938
+Have a go now.
+
+32
+00:03:14.938 --> 00:03:24.362
+Cos x is minus a half. The reference angle is sixty, and cosine is negative in the second and third quadrants: one twenty and two forty.
+
+33
+00:03:24.362 --> 00:03:31.610
+Two identities hold for every angle. In the circle, the triangle has sides one, cos theta and sin theta.
+
+34
+00:03:31.610 --> 00:03:38.517
+Pythagoras gives sin squared plus cos squared equals one. And tan theta is sin theta over cos theta.
+
+35
+00:03:38.517 --> 00:03:43.653
+For example, sin theta over tan theta simplifies to just cos theta.
+
+36
+00:03:43.653 --> 00:03:52.096
+Exam style. Solve three sin squared theta minus five cos theta minus one equals zero, from zero to three sixty.
+
+37
+00:03:52.096 --> 00:03:57.232
+Replace sin squared by one minus cos squared, so only cos theta is left.
+
+38
+00:03:57.232 --> 00:04:00.406
+Tidy up, and you have a quadratic in cos theta.
+
+39
+00:04:00.406 --> 00:04:05.606
+It factorises: three cos theta minus one, times cos theta plus two.
+
+40
+00:04:05.606 --> 00:04:10.529
+So cos theta is one third, or minus two. Minus two is impossible.
+
+41
+00:04:10.529 --> 00:04:19.292
+Inverse cos of one third is seventy point five degrees. The partner is three sixty minus that: two hundred and eighty nine point five.
+
+42
+00:04:19.292 --> 00:04:25.090
+To recap. Exact values come from the special triangles, with the sign from the quadrant.
+
+43
+00:04:25.090 --> 00:04:31.592
+To solve, find the principal value, then use symmetry and the period. Stretch the interval for two x.
+
+44
+00:04:31.592 --> 00:04:38.222
+Use sin squared plus cos squared equals one to make a quadratic. Now try the practice questions.

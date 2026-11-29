@@ -4,6 +4,7 @@
    the checklist, games and progress stay in the Business app. */
 (function () {
   'use strict';
+  if (window.BizDeepLinks) window.BizDeepLinks.redirectIfNeeded();
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const { esc, md, icon } = window.Sheets;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
@@ -16,7 +17,7 @@
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const SEC_ICON = ['briefcase', 'users', 'megaphone', 'factory', 'coins', 'globe'];
   const points = (amount, label, claim) => { try { if (window.FreshPoints) return window.FreshPoints.earn('Business', amount, label, claim); } catch (e) { } };
-  const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.']];
+  const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.'], ['#pastpapers', 'Verified past papers', 'Real Cambridge questions, mark schemes and links to the original PDFs.']];
 
   /* ---------- which content belongs to which lesson ----------
      The lessons, revision summaries, compare notes and syllabus points use the 2027 syllabus numbering. The
@@ -49,9 +50,25 @@
     SECS.forEach(T => TOP[T.hash] = T);
   }
   const getJSON = f => fetch(DATA + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
-  function loadVideos() { return VIDEOS || (VIDEOS = getJSON('videos_manifest.json').then(m => (m.videos || []).map(v => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [] }))).catch(e => { VIDEOS = null; throw e; })); }
+  const toVideo = (v, syl) => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [], syl: !!syl });
+  /* The concept videos and the syllabus-point videos are merged once into one view model. A missing syllabus
+     file must never take the whole library down, so it degrades to the manifest alone. */
+  function loadVideos() {
+    return VIDEOS || (VIDEOS = Promise.all([
+      getJSON('videos_manifest.json'),
+      getJSON('syllabus_videos.json').catch(() => ({ videos: [] }))
+    ]).then(([m, s]) => [...(m.videos || []).map(v => toVideo(v, false)), ...((s && s.videos) || []).map(v => toVideo(v, true))]).catch(e => { VIDEOS = null; throw e; }));
+  }
+  const paintVideoCounts = () => loadVideos().then(V => {
+    const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+    set('#vidCount', V.length.toLocaleString('en-GB'));
+    set('#vidTopicCount', V.filter(v => !v.syl).length.toLocaleString('en-GB'));
+    set('#vidSyllabusCount', V.filter(v => v.syl).length.toLocaleString('en-GB'));
+    set('#toolsVideoCount', V.length.toLocaleString('en-GB'));
+    set('#hmVideoCount', (Models.count + V.length).toLocaleString('en-GB'));
+  }).catch(() => { });
   const watch = v => `#films`;
-  const lessonVideos = (V, L) => V.filter(v => L.old.includes(v.code) && String(v.unit) === L.sec.n);
+  const lessonVideos = (V, L) => V.filter(v => (L.old.includes(v.code) || L.old.some(c => String(v.code).startsWith(c + '.'))) && String(v.unit) === L.sec.n);
 
   /* ---------- the question bank: one section file at a time, only when needed ---------- */
   const QB = {};
@@ -109,13 +126,19 @@
     } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; }
   }
   let hmHit = null;
-  async function hmWritten() { const box = $('#hmPractice'); if (!box) return; try { const LP = await loadLessonPractice(), ids = Object.keys(LP), lid = ids[Math.random() * ids.length | 0], sc = LP[lid][Math.random() * LP[lid].length | 0], q = sc.questions[Math.random() * 3 | 0] || sc.questions[0], L = LESSONS.find(x => x.num === lid); hmHit = [sc, q, 1]; box.innerHTML = `<p class="hm-q-from">Paper 1 · ${L ? 'Lesson ' + L.num + ' · ' + esc(L.title) : esc(sc.unit)}</p>` + BizPractice.caseHtml(sc, 1) + BizPractice.questionHtml(sc, q, 1); if (!box.dataset.wired) { box.dataset.wired = 1; BizPractice.wire(box, () => hmHit, writtenDone); } } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; } }
+  async function hmWritten() { const box = $('#hmPractice'); if (!box) return; try { const LP = await loadLessonPractice(), ids = Object.keys(LP), lid = ids[Math.random() * ids.length | 0], sc = LP[lid][Math.random() * LP[lid].length | 0], q = sc.questions[Math.random() * 3 | 0] || sc.questions[0], L = LESSONS.find(x => x.num === lid); hmHit = [sc, q, 1]; box.innerHTML = `<p class="hm-q-from">Paper 1 · ${L ? 'Lesson ' + L.num + ' · ' + esc(L.title) : esc(sc.unit)}</p>` + BizPractice.caseHtml(sc, 1) + BizPractice.questionHtml(sc, q, 1); if (!box.dataset.wired) { box.dataset.wired = 1; BizPractice.wire(box, () => hmHit, writtenDone); if (window.BizFlagBookmark) window.BizFlagBookmark.mount(box); } } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; } }
   function hmTerm() { const g = D.glossary[Math.random() * D.glossary.length | 0]; $('#hmTerm').innerHTML = `<div class="hm-term"><span class="term-badge" aria-hidden="true">${icon('lightbulb')}</span><div><h3>${esc(g.term)}</h3><p>${esc(g.definition)}</p>${g.examAdvice ? `<p class="hm-note" style="margin-top:8px"><b>Exam advice:</b> ${esc(g.examAdvice)}</p>` : ''}</div></div>`; }
   function homeMore() {
-    const host = $('#homeMore'); if (homeBuilt) { labMount(); homeProgress(); return; } homeBuilt = true;
+    const host = $('#homeMore'); if (homeBuilt) {
+      labMount(); homeProgress();
+      if (window.BizHomeBanners && typeof window.BizHomeBanners.mount === 'function') {
+        window.BizHomeBanners.mount(host);   // idempotent: refreshes points + review count only
+      }
+      return;
+    } homeBuilt = true;
     const nConcepts = LESSONS.reduce((a, L) => a + L.raw.concepts.length, 0), nSheets = LESSONS.reduce((a, L) => a + L.sheets.length, 0);
     host.innerHTML = `
-      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [SECS.length, 'sections, in syllabus order'], [nConcepts, 'key ideas explained'], [D.glossary.length, 'key terms'], ['12,000', 'multiple-choice questions'], [Models.count + 25, 'live models and videos']].map(f => `<div><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
+      <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [SECS.length, 'sections, in syllabus order'], [nConcepts, 'key ideas explained'], [D.glossary.length, 'key terms'], ['12,000', 'multiple-choice questions'], ['…', 'live models and videos']].map((f, i) => `<div><b${i === 5 ? ' id="hmVideoCount"' : ''}>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
       <section class="hm-sec hm-practice"><header><p class="kicker">Exam practice · marked by local AI</p><h2>Answer a real exam question. Get it marked now.</h2><p>Write your answer below. The local AI marks it on your device with the Cambridge rules for knowledge, application, analysis and evaluation, and tells you how to reach full marks. 6,000 Paper 1 cases and 3,000 Paper 2 case studies are waiting in Practice.</p></header>
         <div id="hmPractice"><p class="def-wait">Finding a question…</p></div><div class="hm-row"><a class="btn small" href="#practice">Open all practice questions ${ARROW}</a><button type="button" class="chip" data-hm="w">Another question</button></div></section>
       <section class="hm-sec"><header><p class="kicker">Live models</p><h2>Do not just read the formula. Run the business.</h2><p>Every model below is running now. Change a price, a cost or a payment date and watch the numbers and the chart respond.</p></header>
@@ -131,13 +154,16 @@
         <div class="toolrow">${TOOLS.map(t => `<a class="toolcard panel" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></section>
       <section class="hm-sec"><header><p class="kicker">Six sections, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div><div class="hm-stages" id="hmStages"></div></section>
       <footer class="hm-foot"><a href="#practice">Exam practice</a><a href="#business">All sections</a><a href="#models">Live models</a><a href="#films">Videos</a><a href="#terms">Key terms</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quick quiz</a><a href="#record">Your record</a>${TOOLS.map(t => `<a href="${t[0]}">${t[1]}</a>`).join('')}<a href="../../">All Fresh subjects</a></footer>`;
+    if (window.BizHomeBanners && typeof window.BizHomeBanners.mount === 'function') {
+      window.BizHomeBanners.mount(host);
+    }
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Models.clear(); labMount(); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else if (hm.dataset.hm === 's') { sheetAt++; sheetMount(); } else hmTerm(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo; markOpts($('#hmQ'), q, pick); }
     });
     $('#hmPractice').insertAdjacentHTML('beforebegin', BizPractice.panelHtml()); BizPractice.mountPanel($('.hm-practice')); hmWritten();
-    sheetAt = Math.random() * 40 | 0; labMount(); sheetMount(); hmQuestion(); hmTerm(); homeProgress();
+    sheetAt = Math.random() * 40 | 0; labMount(); sheetMount(); hmQuestion(); hmTerm(); homeProgress(); paintVideoCounts();
   }
   function homeProgress() {
     const last = BY[store.get('biz.last', '')];
@@ -223,11 +249,19 @@
     deckWire(view, L.cards.map(g => [g.term, g.definition]));
     $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
     loadVideos().then(V => { if (!CUR || CUR.L !== L) return; const vs = lessonVideos(V, L); $('#lessonFilms').innerHTML = vs.map(videoCard).join(''); }).catch(() => { });
-    loadLessonPractice().then(LP => { if (!CUR || CUR.L !== L) return; const sets = LP[L.num] || [], host = $('#lessonCaseBody'); if (!sets.length) { $('#lessonCase').hidden = true; return; } let at = 0; const draw = () => { host.querySelector('.lc-body').innerHTML = BizPractice.setHtml(sets[at], 1); $$('[data-lc]', host).forEach((b, i) => b.classList.toggle('is-on', i === at)); }; host.innerHTML = BizPractice.panelHtml() + `<div class="case-nav"><span class="seg">${sets.map((s, i) => `<button type="button" data-lc="${i}">Case ${i + 1}</button>`).join('')}</span></div><div class="lc-body"></div>`; cleanups.push(BizPractice.mountPanel(host)); host.addEventListener('click', e => { const b = e.target.closest('[data-lc]'); if (b) { at = +b.dataset.lc; draw(); } }); BizPractice.wire(host, id => { for (const s of sets) for (const q of s.questions) if (BizPractice.qid(s, q) === id) return [s, q, 1]; }, writtenDone); draw(); }).catch(() => { $('#lessonCaseBody').innerHTML = '<p class="def-wait">The cases did not load. Check your connection.</p>'; });
+    loadLessonPractice().then(LP => { if (!CUR || CUR.L !== L) return; const sets = LP[L.num] || [], host = $('#lessonCaseBody'); if (!sets.length) { $('#lessonCase').hidden = true; return; } let at = 0; const draw = () => { host.querySelector('.lc-body').innerHTML = BizPractice.setHtml(sets[at], 1); $$('[data-lc]', host).forEach((b, i) => b.classList.toggle('is-on', i === at)); }; host.innerHTML = BizPractice.panelHtml() + `<div class="case-nav"><span class="seg">${sets.map((s, i) => `<button type="button" data-lc="${i}">Case ${i + 1}</button>`).join('')}</span></div><div class="lc-body"></div>`; cleanups.push(BizPractice.mountPanel(host)); host.addEventListener('click', e => { const b = e.target.closest('[data-lc]'); if (b) { at = +b.dataset.lc; draw(); } }); BizPractice.wire(host, id => { for (const s of sets) for (const q of s.questions) if (BizPractice.qid(s, q) === id) return [s, q, 1]; }, writtenDone); if (window.BizFlagBookmark) cleanups.push(window.BizFlagBookmark.mount(host)); draw(); }).catch(() => { $('#lessonCaseBody').innerHTML = '<p class="def-wait">The cases did not load. Check your connection.</p>'; });
     Promise.all([loadSection(T.n)]).then(([Q]) => { if (!CUR || CUR.L !== L) return; CUR.qs = seeded(Q.filter(q => L.mcqCodes.includes(q.code)), hashNum(L.id)); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
+    if (window.BizLessonExtras) {
+      const stopLE = window.BizLessonExtras.mount(view, { mode: 'lesson', lesson: L.raw, lessonId: L.id });
+      if (typeof stopLE === 'function') cleanups.push(stopLE);
+    }
+    if (window.BizCommandCoach) {
+      const stopCC = window.BizCommandCoach.mount(view, { scope: 'lessons' });
+      if (typeof stopCC === 'function') cleanups.push(stopCC);
+    }
   }
-  const videoCard = v => `<a class="vid panel" href="${watch(v)}" data-vid="${esc(v.id)}"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-main"><small>Concept video · ${Math.round(v.secs / 60)} min · ${v.scenes.length} animated scenes</small><b>${esc(v.title)}</b><span>${v.goals.map(esc).join(' · ')}</span></span><span class="vid-go">Watch ${ARROW}</span></a>`;
+  const videoCard = v => `<a class="vid panel" href="${watch(v)}" data-vid="${esc(v.id)}"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-main"><small>${v.syl ? 'Syllabus point video' : 'Concept video'} · ${Math.round(v.secs / 60)} min · ${v.scenes.length} animated scenes</small><b>${esc(v.title)}</b><span>${v.goals.map(esc).join(' · ')}</span></span><span class="vid-go">Watch ${ARROW}</span></a>`;
   function moreQs() { if (!CUR) return; const box = $('#lessonQuiz'), slice = CUR.qs.slice(CUR.page * 5, CUR.page * 5 + 5); if (!slice.length) { box.insertAdjacentHTML('beforeend', '<p class="def-wait">That is every question for this part of the syllabus.</p>'); $('[data-more]', view).disabled = true; return; } if (CUR.page === 0) box.innerHTML = `<p class="hm-note" style="margin-bottom:10px">${plural(CUR.qs.length, 'question')} for this lesson. Five at a time.</p>`; box.insertAdjacentHTML('beforeend', mcqHtml(slice)); CUR.page++; }
 
   let LPRAC = null; const PAPER = {};
@@ -238,13 +272,22 @@
     document.title = 'Exam practice · EcBiz Business';
     const P = Object.assign({ unit: '1', at: {}, q: '' }, store.get('biz.pr', {}));
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
+      <div id="prBank">
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · 6,000 cases</a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · 3,000 case studies</a></span><span class="quiz-score" id="prCount"></span></div>
       ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit">${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : ''}
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"></div>
       <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? '6,000 Paper 1 cases' : '3,000 Paper 2 case studies'}… The first time takes a few seconds.</p></div>
-      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div></div>`;
+      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div>
+      </div></div>`;
     $('#prAi').innerHTML = BizPractice.panelHtml(); cleanups.push(BizPractice.mountPanel($('#prAi')));
+    if (paper === 1 && window.BizPastPapersMode) {
+      cleanups.push(window.BizPastPapersMode.mount($('#prBank'), {
+        mode: 'practice',
+        paper: 1,
+        onMarked: writtenDone     // same points hook main practice uses at line 252
+      }));
+    }
     loadPaper(paper).then(ALL => {
       if (!location.hash.startsWith('#practice')) return;
       let list = [], cur = null; const key = paper === 1 ? 'p1-' + P.unit : 'p2';
@@ -253,13 +296,20 @@
       function draw() {
         const k = paper === 1 ? 'p1-' + P.unit : 'p2'; let i = Math.min(P.at[k] || 0, Math.max(0, list.length - 1)); P.at[k] = i; save();
         cur = list[i]; const doneN = Object.keys(store.get('biz.written', {})).length;
-        $('#prCount').innerHTML = list.length ? `Case <b>${i + 1}</b> of ${list.length.toLocaleString('en-GB')} · ${doneN} answers marked` : '';
+        /* Paper 2's lazy bank only holds one section until loadAll() runs, so its length is not the
+           real bank size. Show the full total until the case is actually filtered. */
+        const q = (P.q || '').toLowerCase().trim();
+        const total = paper === 2 && !q && ALL && ALL.total ? ALL.total : list.length;
+        $('#prCount').innerHTML = list.length ? `Case <b>${i + 1}</b> of ${Number(total).toLocaleString('en-GB')} · ${doneN} answers marked` : '';
         $('#prCase').innerHTML = cur ? `<div class="case-box panel"><div class="case-head"><h2>${paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1)}</h2><span class="code-chip">${esc(cur.scenario_id)}</span></div>${BizPractice.setHtml(cur, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
       }
-      const step = d => { const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!list.length) return; P.at[k] = d === 'r' ? Math.random() * list.length | 0 : (((P.at[k] || 0) + d) % list.length + list.length) % list.length; draw(); window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 }); };
+      const step = d => { const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!list.length) return; P.at[k] = d === 'r' ? Math.random() * list.length | 0 : Math.max(0, Math.min(list.length - 1, (P.at[k] || 0) + d)); draw(); window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 }); };
       $('.page', view).addEventListener('click', e => { const n = e.target.closest('[data-nav]'); if (n) step(n.dataset.nav === 'r' ? 'r' : +n.dataset.nav); const u = e.target.closest('#prUnit button'); if (u) { P.unit = u.dataset.v; $$('#prUnit button').forEach(b => b.classList.toggle('is-on', b === u)); filter(); draw(); } });
-      let tmr = 0; $('#prFind').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; P.at[k] = 0; filter(); draw(); }, 250); });
+      /* A lazy-bank finish calls p2Redraw(), which fires a synthetic #prFind input event. Read the
+         flag now (before the debounce) so the redraw keeps the position the navigation just set. */
+      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!redo) P.at[k] = 0; filter(); draw(); }, 250); });
       BizPractice.wire($('#prCase'), id => { if (!cur) return; const q = cur.questions.find(x => BizPractice.qid(cur, x) === id); return q && [cur, q, paper]; }, writtenDone);
+      if (window.BizFlagBookmark) cleanups.push(window.BizFlagBookmark.mount($('#prCase')));
       filter(); draw();
     }).catch(() => { $('#prCase').innerHTML = `<p class="def-wait">The cases did not load. Check your connection, or try again in a moment.</p>`; });
   }
@@ -272,28 +322,121 @@
     const L = (window.BizTools && window.BizTools.list) || [], groups = [...new Set(L.map(t => t[3]))];
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1><p>Everything else for revision: progress, the syllabus checklist, mocks, the AI marker, past papers, quizzes and games. Everything is saved on this device.</p></header>
       ${groups.map(g => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${L.filter(t => t[3] === g).map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}
-      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms"><b>Glossary</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films"><b>Concept videos</b><span>25 narrated videos.</span></a></div></section></div>`;
+      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms"><b>Glossary</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films"><b>Concept videos</b><span><span id="toolsVideoCount">…</span> narrated videos.</span></a><a class="toolcard panel" href="#pastpapers"><b>Verified past papers</b><span>Real Cambridge questions, mark schemes and links to the original PDFs.</span></a></div></section></div>`;
+    paintVideoCounts();
+  }
+  /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
+  const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
+  const TOOL_ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
+  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'boss', 'focus', 'themes', 'avatar', 'info', 'export', 'sources', 'help'];
+  function knownTool(name) {
+    if (!name) return false;
+    if (name === 'pastpapers' || OLD_TOOL[name]) return true;
+    const n = TOOL_ALIAS[name] || name;
+    if (TOOL_NAMES.includes(n)) return true;
+    try { const T = window.BizTools && window.BizTools.list, L = typeof T === 'function' ? T() : (Array.isArray(T) ? T : []); return L.some(t => t[0] === n); } catch (e) { return false; }
   }
   function vTool(rest) {
-    // old links looked like "open=checklist&section=3"; new ones are "checklist/3"
-    let name = rest, arg = '';
-    if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); name = q.get('open') || 'progress'; arg = q.get('section') || q.get('unit') || q.get('paper') || ''; }
-    else { const k = rest.indexOf('/'); if (k > -1) { name = rest.slice(0, k); arg = rest.slice(k + 1); } }
+    const name = toolName(rest); let arg = '';
+    if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); arg = q.get('section') || q.get('unit') || q.get('paper') || q.get('theme') || ''; }
+    else { const k = rest.indexOf('/'); if (k > -1) arg = rest.slice(k + 1); }
+    if (name === 'pastpapers') { vPastPapers(); return; }
+    if (name === 'themes' && window.BizThemeShop && typeof window.BizThemeShop.mount === 'function') {
+      document.title = 'Site themes · EcBiz Business';
+      const stop = window.BizThemeShop.mount(view);
+      if (typeof stop === 'function') cleanups.push(stop);
+      return;
+    }
+    if (name === 'avatar' && window.BizAvatarStudio && typeof window.BizAvatarStudio.mount === 'function') {
+      document.title = 'Avatar studio · EcBiz Business';
+      const stop = window.BizAvatarStudio.mount(view);
+      if (typeof stop === 'function') cleanups.push(stop);
+      return;
+    }
+    if (window.BizInfoPages && window.BizInfoPages.isPage(name)) {
+      const stopInfo = window.BizInfoPages.mount(view, name);
+      if (typeof stopInfo === 'function') cleanups.push(stopInfo);
+      return;
+    }
     if (OLD_TOOL[name]) { location.replace(OLD_TOOL[name]); return; }
     if (!window.BizTools) { view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools']])}<p class="def-wait">The tools did not load. Reload the page to try again.</p></div>`; return; }
-    const stop = window.BizTools.render(name, view, arg); if (typeof stop === 'function') cleanups.push(stop);
+    const stop = (name === 'boss' && window.BizBossCanvas && typeof window.BizBossCanvas.mount === 'function')
+      ? window.BizBossCanvas.mount(view, { section: arg })
+      : window.BizTools.render(name, view, arg);
+    if (typeof stop === 'function') cleanups.push(stop);
+  }
+
+  /* Verified Cambridge past papers: the shared reader fetches its own question files, so the route itself
+     stays fetch-free. render() returns a cleanup function, which belongs to the router's cleanup list. */
+  function vPastPapers() {
+    document.title = 'Verified past papers · EcBiz Business';
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', 'Verified past papers']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Verified past papers</h1><p>Real Cambridge questions with their official mark schemes. Browse by paper and session, then open a question for the case context and links to the original PDFs.</p></header><div id="pastPapers"><p class="def-wait">Loading the past papers…</p></div></div>`;
+    if (window.BizPastPapers && typeof window.BizPastPapers.render === 'function') {
+      const stop = window.BizPastPapers.render($('#pastPapers'));
+      if (typeof stop === 'function') cleanups.push(stop);
+    } else {
+      $('#pastPapers').innerHTML = `<div class="bt-empty panel"><h2>Past papers are not available yet</h2><p>The verified past-paper reader has not loaded on this page. Reload to try again, or open the <a href="#tool/papers">past-paper archive in Tools</a>.</p><a class="btn small" href="#tools">Back to tools</a></div>`;
+    }
+  }
+
+  /* 404: the same hero markup and classes as learn/404.html, inlined so no page is fetched at runtime. */
+  function v404() {
+    document.title = 'Page not found — EcBiz Business';
+    view.innerHTML = `<section class="start nf-404" aria-label="Page not found">
+      <nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+        <a class="fresh-subject-logo" href="../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../fresh-bright.svg" width="36" height="36" alt=""></a>
+        <a class="fresh-subject-title" href="#start">EcBiz Business</a>
+      </nav>
+      <div class="hero">
+        <div class="start-top">
+          <span class="made-by">Made by <b>Jayden Tan</b></span>
+          <span class="grow" style="flex:1"></span>
+          <a class="tool on-sky" href="#practice">Practice</a>
+          <a class="tool on-sky" href="#films">Videos</a>
+          <a class="tool on-sky" href="#business">Lessons</a>
+        </div>
+        <div class="start-main"><div class="start-copy">
+          <p class="eyebrow">404 · Page not found</p>
+          <h1>That page isn't <em>here.</em></h1>
+          <p class="lede">That address doesn't lead to a lesson. The link may have moved, or the page may have been renamed — everything is still where you left it.</p>
+          <div class="start-cta">
+            <a class="btn" href="#business">Back to lessons ${ARROW}</a>
+            <a class="btn ghost" href="#films">Concept videos</a>
+            <a class="btn ghost" href="#practice">Exam practice</a>
+          </div>
+        </div></div>
+      </div>
+    </section>`;
   }
   function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p>25 narrated, animated videos, one for each topic, with captions and quick questions inside. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
-    loadVideos().then(V => { $('#vidList').innerHTML = SECS.map(T => { const vs = V.filter(v => String(v.unit) === T.n); return vs.length ? `<section class="vid-sec" style="${hue(T)}"><h2><span class="chap-ico">${icon(SEC_ICON[T.i])}</span>Section ${T.n} · ${esc(T.short)}</h2>${vs.map(v => { const L = LESSONS.find(x => x.sec === T && lessonVideos([v], x).length); return videoCard(v) + (L ? `<p class="hm-note vid-in">Notes: <a href="#${L.id}">${L.num} · ${esc(L.title)}</a></p>` : ''); }).join('')}</section>` : ''; }).join(''); }).catch(() => { $('#vidList').innerHTML = `<p class="def-wait">The video list did not load. <a href="#films">Open the videos in the Business workspace</a>.</p>`; });
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p><span id="vidCount">…</span> narrated, animated videos: <span id="vidTopicCount">…</span> topic videos and <span id="vidSyllabusCount">…</span> syllabus point videos, with narration and quick questions inside. Captions are available on the topic videos. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
+    paintVideoCounts();
+    loadVideos().then(V => {
+      if (!location.hash.startsWith('#films')) return;
+      $('#vidList').innerHTML = SECS.map(T => {
+        const vs = V.filter(v => String(v.unit) === T.n);
+        if (!vs.length) return '';
+        const rows = list => list.map(v => { const L = LESSONS.find(x => x.sec === T && lessonVideos([v], x).length); return videoCard(v) + (L ? `<p class="hm-note vid-in">Notes: <a href="#${L.id}">${L.num} · ${esc(L.title)}</a></p>` : ''); }).join('');
+        const topic = vs.filter(v => !v.syl), syl = vs.filter(v => v.syl);
+        return `<section class="vid-sec" style="${hue(T)}"><h2><span class="chap-ico">${icon(SEC_ICON[T.i])}</span>Section ${T.n} · ${esc(T.short)} <small>(${vs.length} videos)</small></h2>${rows(topic)}${syl.length ? `<h3 class="kicker" style="margin:20px 0 10px">Syllabus point videos <span class="hm-note" style="display:inline">${syl.length} in this section</span></h3>${rows(syl)}` : ''}</section>`;
+      }).join('');
+    }).catch(() => { if (location.hash.startsWith('#films')) $('#vidList').innerHTML = `<p class="def-wait">The video list did not load. <a href="#films">Open the videos in the Business workspace</a>.</p>`; });
   }
   function vTerms() {
     document.title = 'Key terms · EcBiz Business';
     const rows = D.glossary.slice().sort((a, b) => a.term.localeCompare(b.term)), home = g => LESSONS.find(L => L.cards.includes(g));
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>All ${rows.length} glossary terms, with exam advice. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(g => { const L = home(g); return `<a class="def-item panel" href="${L ? '#' + L.id : '#terms'}" data-t="${esc((g.term + ' ' + g.definition).toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span>${g.examAdvice ? `<span class="def-tip">${esc(g.examAdvice)}</span>` : ''}<i>${L ? L.num + ' · ' + esc(L.title) : esc(g.syllabusRef || g.unit || '')}</i></a>`; }).join('')}</div></div>`;
-    const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} terms`; }; f.addEventListener('input', apply); apply();
+    const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} ${n === 1 ? 'term' : 'terms'}`; }; f.addEventListener('input', apply); apply();
+    if (window.BizLessonExtras) {
+      const stopLE = window.BizLessonExtras.mount(view, { mode: 'glossary', glossary: true, sort: true });
+      if (typeof stopLE === 'function') cleanups.push(stopLE);
+    }
+    if (window.BizCommandCoach) {
+      const stopCC = window.BizCommandCoach.mount(view, { scope: 'terms' });
+      if (typeof stopCC === 'function') cleanups.push(stopCC);
+    }
   }
   function cardList() {
     const seen = new Set(), out = [];
@@ -352,8 +495,28 @@
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
-    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
-    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else vBoard();
+    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
+    else if (h === 'export' || h === 'sources' || h === 'help' || h.indexOf('info/') === 0) {
+      const page = h.indexOf('info/') === 0 ? h.slice(5) : h;
+      if (window.BizInfoPages && window.BizInfoPages.isPage(page)) {
+        const stopInfo = window.BizInfoPages.mount(view, page);
+        if (typeof stopInfo === 'function') cleanups.push(stopInfo);
+      } else v404();
+    }
+    else if (h.startsWith('video/')) {
+      const vid = decodeURIComponent(h.slice(6));
+      const stop = window.BizVideoBridge && window.BizVideoBridge.route(view, vid, {
+        postId: vid,
+        onClose: () => { location.hash = '#films'; }
+      });
+      if (typeof stop === 'function') cleanups.push(stop);
+    }
+    else if (window.BizQuizAliases && window.BizQuizAliases.isAlias(h)) {
+      const stop = window.BizQuizAliases.apply(view, { alias: h });
+      if (typeof stop === 'function') cleanups.push(stop);
+    }
+    else if (h.startsWith('tool/')) { const rest = h.slice(5); if (knownTool(toolName(rest))) vTool(rest); else v404(); }
+    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else v404();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + (BY[h] ? BY[h].sec.hash : h)));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('tool/') ? 'tools' : h.split('/')[0])));
     window.scrollTo(0, 0);
@@ -382,12 +545,25 @@
 
   /* ---------- boot: load the Business app's data, then draw ---------- */
   function fail(e) { console.error(e); dispatchEvent(new Event('fresh-science-error')); }
-  Promise.all(['lessons.json', 'one-page-sheets.json', 'revision-summaries.json', 'compare-notes-static.json', 'glossary.json', 'syllabus-static.json'].map(getJSON)).then(([lessons, sheets, rev, cmp, glossary, syl]) => {
+  const BOOT_NAMES = ['lessons', 'one-page-sheets', 'revision-summaries', 'compare-notes-static', 'glossary', 'syllabus-static'];
+  const bootData = window.BizBootLoader
+    ? window.BizBootLoader.boot(BOOT_NAMES)
+    : Promise.all(BOOT_NAMES.map(n => getJSON(n + '.json')));
+  bootData.then(([lessons, sheets, rev, cmp, glossary, syl]) => {
+    if (window.BizStorageBridge && typeof window.BizStorageBridge.migrateOnce === 'function') {
+      window.BizStorageBridge.migrateOnce();
+    }
     build({ lessons, sheets, rev, cmp, glossary, syl });
     SEARCH = LESSONS.flatMap(L => [{ L, t: L.title, k: 0 }, ...L.raw.concepts.map(c => ({ L, t: c.lead + ': ' + plain(c.text).slice(0, 90) + '…', k: 1 })), ...L.cards.map(g => ({ L, t: g.term, k: 2 }))]).map(x => ({ ...x, hay: (x.t + ' ' + x.L.num + ' ' + x.L.sec.short).toLowerCase() }));
     $('#stagePick').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}"><b>Section ${T.n}</b><i>${esc(T.short)}</i></a>`).join('');
     $('#tabs').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}" title="${esc(T.title)}">${T.n}</a>`).join('');
     addEventListener('hashchange', route); route();
+    try {
+      if (window.BizChrome && typeof window.BizChrome.mount === 'function') window.BizChrome.mount();
+      if (window.BizChrome && typeof window.BizChrome.renderFooter === 'function') window.BizChrome.renderFooter();
+      if (window.BizFeedbackLink) window.BizFeedbackLink.inject();
+      if (window.BizDialogKeys) window.BizDialogKeys.mount(document, {});
+    } catch (e) { }
     dispatchEvent(new Event('fresh-science-ready'));
     window.BIZ = { LESSONS, BY, SECS, loadSection, loadVideos };
   }).catch(fail);

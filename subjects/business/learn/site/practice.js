@@ -14,9 +14,206 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-2'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-4'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
+  /* marking-view.js is a separate, optional script: every call is guarded. */
+  const mv = (method, ...args) => { const M = window.BizMarkingView; return M && typeof M[method] === 'function' ? M[method](...args) : ''; };
+
+  /* ---------- Phase 1 practice UX: layout, timers, draft autosave ----------
+     All three use the site's raw store: no ecbiz_ keys are read or written. */
+  const LAYOUT_KEY = 'biz.practice_layout', DRAFTS_KEY = 'biz.drafts';
+  const draftTimers = Object.create(null), setCache = Object.create(null);
+  const pad2 = n => String(n).padStart(2, '0');
+  const hhmm = at => { const d = new Date(at); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); };
+  const dayKey = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+  function ensureCss() {
+    if (document.querySelector('link[href*="practice.css"]')) return;
+    const l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'site/practice.css?v=biz-10'; l.setAttribute('data-biz-practice-css', '');
+    (document.head || document.documentElement).appendChild(l);
+  }
+  ensureCss();
+  function getLayout() { const v = store.get(LAYOUT_KEY, 'stacked'); return v === 'split' ? 'split' : 'stacked'; }
+  function setLayout(v) { if (v !== 'stacked' && v !== 'split') return false; store.set(LAYOUT_KEY, v); return true; }
+
+  function drafts() { const v = store.get(DRAFTS_KEY, {}); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+  function cancelDraft(id) { if (draftTimers[id]) { clearTimeout(draftTimers[id]); delete draftTimers[id]; } }
+  function saveDraftNow(id, text) {
+    if (!id) return;
+    const all = drafts(), t = String(text == null ? '' : text);
+    if (t.trim()) all[id] = { text: t, at: Date.now() }; else delete all[id];
+    store.set(DRAFTS_KEY, all);
+  }
+  function clearDraft(card, explicitId) {
+    const id = explicitId || (card && card.dataset.wq); if (!id) return;
+    cancelDraft(id);
+    const all = drafts(); delete all[id]; store.set(DRAFTS_KEY, all);
+    if (card) { const ta = card.querySelector('textarea'); if (ta) ta.value = ''; paintDraftHint(card); }
+  }
+  function paintDraftHint(card) {
+    if (!card) return; const d = drafts()[card.dataset.wq];
+    const hint = card.querySelector('.wq-draft-hint'), btn = card.querySelector('[data-bp-clear-draft]');
+    if (hint) { hint.textContent = d && d.at ? 'draft saved ' + hhmm(d.at) : ''; hint.hidden = !(d && d.at); }
+    if (btn) btn.hidden = !d;
+  }
+  function queueDraft(card, text) {
+    if (!card || !card.dataset.wq) return; const id = card.dataset.wq;
+    cancelDraft(id);
+    draftTimers[id] = setTimeout(() => { delete draftTimers[id]; saveDraftNow(id, text); paintDraftHint(card); }, 300);
+  }
+  let ticker = null;
+  function paintClock(t) {
+    if (!t) return; const s = +t.dataset.bpElapsed || 0, running = t.dataset.bpRunning === '1';
+    const c = t.querySelector('.bp-t-clock'), b = t.querySelector('[data-bp-timer-toggle]');
+    if (c) c.textContent = pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+    if (b) { b.textContent = running ? 'Pause' : 'Start'; b.setAttribute('aria-label', (running ? 'Pause' : 'Start') + ' timer'); }
+  }
+  function ensureTicker() {
+    if (ticker) return;
+    ticker = setInterval(() => {
+      let live = 0; const all = document.querySelectorAll('[data-bp-timer]');
+      for (let i = 0; i < all.length; i++) {
+        const t = all[i]; if (!document.body || !document.body.contains(t)) continue;
+        live++;
+        if (t.dataset.bpRunning === '1') { t.dataset.bpElapsed = String((+t.dataset.bpElapsed || 0) + 1); paintClock(t); }
+      }
+      if (!live) { clearInterval(ticker); ticker = null; }
+    }, 1000);
+  }
+  const timerOf = card => card && card.querySelector ? card.querySelector('[data-bp-timer]') : null;
+  function elapsedOf(card) {
+    let t = null;
+    if (typeof card === 'string') {
+      const all = document.querySelectorAll('[data-wq]');
+      for (let i = 0; i < all.length; i++) if (all[i].dataset.wq === card) { t = timerOf(all[i]); break; }
+    } else t = timerOf(card);
+    return t ? (+t.dataset.bpElapsed || 0) : 0;
+  }
+  function resetTimers(root) {
+    const all = (root || document).querySelectorAll ? (root || document).querySelectorAll('[data-bp-timer]') : [];
+    for (let i = 0; i < all.length; i++) { all[i].dataset.bpElapsed = '0'; all[i].dataset.bpRunning = '1'; paintClock(all[i]); }
+  }
+  const timerHtml = () => `<span class="wq-timer" data-bp-timer data-bp-elapsed="0" data-bp-running="1"><button type="button" class="bp-t-btn" data-bp-timer-toggle aria-label="Pause timer">Pause</button><span class="bp-t-clock">00:00</span><button type="button" class="bp-t-btn" data-bp-timer-reset aria-label="Reset timer">Reset</button></span>`;
+  function layoutBarHtml(layout) {
+    const opt = (v, title, label) => `<button type="button" class="bp-layout-btn" data-bp-layout-set="${v}" aria-pressed="${layout === v ? 'true' : 'false'}" title="${title}" aria-label="${title}">${label}</button>`;
+    return `<div class="bp-layout-bar"><span class="bp-layout-label">Layout</span><span class="bp-seg" role="group" aria-label="Case study layout">${opt('stacked', 'Text at top, questions below', 'Stacked')}${opt('split', 'Case at the side, questions beside it', 'Split')}</span></div>`;
+  }
+  /* Rebuild only the .bp-layout wrapper when the preference changes, carrying
+     live answer text, draft hints and elapsed timer values across. */
+  function relayout(root, layoutEl) {
+    if (!layoutEl) return;
+    const ctx = setCache[layoutEl.dataset.bpScenario + ':' + layoutEl.dataset.bpPaper];
+    if (!ctx) return;
+    const times = Object.create(null);
+    Array.prototype.forEach.call(layoutEl.querySelectorAll('[data-wq]'), card => {
+      const ta = card.querySelector('textarea'); if (ta) saveDraftNow(card.dataset.wq, ta.value);
+      const t = timerOf(card); if (t) times[card.dataset.wq] = { e: t.dataset.bpElapsed || '0', r: t.dataset.bpRunning || '1' };
+    });
+    const tmp = document.createElement('div'); tmp.innerHTML = setHtml(ctx.sc, ctx.paper);
+    const fresh = tmp.firstElementChild; if (!fresh || !layoutEl.parentNode) return;
+    const find = root && root._bpFind;
+    Array.prototype.forEach.call(fresh.querySelectorAll('[data-wq]'), card => {
+      const t = timerOf(card), old = times[card.dataset.wq];
+      if (t && old) { t.dataset.bpElapsed = old.e; t.dataset.bpRunning = old.r; paintClock(t); }
+      wireAos(card, find);
+    });
+    unwireAos(layoutEl); unwireHist(layoutEl);
+    layoutEl.parentNode.replaceChild(fresh, layoutEl);
+    if (window.BizExaminerPanel && typeof window.BizExaminerPanel.mount === 'function') {
+      if (epStop) { try { epStop(); } catch (e) { } epStop = null; }
+      epStop = window.BizExaminerPanel.mount(root, { find });
+    }
+  }
+  function notifyMarked(detail) {
+    const H = window.BizHistory;
+    if (H) {
+      try {
+        if (typeof H.add === 'function') H.add({ id: detail.id, paper: detail.paper, marks: detail.marks, answer: detail.answer, result: detail.result, elapsed: detail.elapsed });
+        else if (typeof H.record === 'function') H.record(detail);
+        else if (typeof H.capture === 'function') H.capture(detail);
+      } catch (e) { }
+    }
+    const M = window.BizMarkingView;
+    if (M && typeof M.onMarked === 'function') { try { M.onMarked(detail); } catch (e) { } }
+    try { if (typeof CustomEvent === 'function') document.dispatchEvent(new CustomEvent('bizpractice:marked', { detail: detail })); } catch (e) { }
+  }
+
+  /* ---------- H2: collapsed, per-question history + self-assessment ----------
+     Only the published BizHistory API is used (history / forQuestion / render /
+     renderOverride / wireOverride / add happens in wireOverride). The markup
+     reuses the learn classes panel / chip / kicker / wr-sec / btn small. */
+  const histOvUnwires = new WeakMap(); /* question card -> wireOverride cleanup */
+  function historyHtml(id) {
+    let n = 0; const H = window.BizHistory;
+    if (H && typeof H.forQuestion === 'function') { try { n = H.forQuestion(id).length; } catch (e) { n = 0; } }
+    return `<div class="bp-hist panel" data-bp-hist data-qid="${esc(id)}" style="margin-top:10px;padding:10px 12px">
+      <div class="bp-hist-top" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <p class="kicker" style="margin:0">Past attempts</p>
+        <span class="chip${n ? ' is-on' : ''}" data-bp-hist-count>${n} ${n === 1 ? 'attempt' : 'attempts'}</span>
+        <button type="button" class="chip" data-bp-hist-toggle aria-expanded="false">Show history</button>
+      </div>
+      <div class="wr-sec bp-hist-body" data-bp-hist-body hidden style="margin-top:8px">
+        <div data-bp-hist-list></div>
+        <div class="bp-hist-actions" style="margin-top:8px"><button type="button" class="btn small" data-bp-hist-self>Self-assess latest attempt</button></div>
+        <div data-bp-hist-ov></div>
+        <p class="def-wait" data-bp-hist-saved hidden></p>
+      </div></div>`;
+  }
+  function unwireHist(root) {
+    if (!root || typeof root.querySelectorAll !== 'function') return;
+    const cards = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[data-wq]')));
+    cards.forEach(card => {
+      const u = histOvUnwires.get(card);
+      if (u) { histOvUnwires.delete(card); try { u(); } catch (e) { } }
+    });
+  }
+  function paintHist(card, find) {
+    if (!card || !card.querySelector) return;
+    const box = card.querySelector('[data-bp-hist-list]'); if (!box) return;
+    const H = window.BizHistory, id = card.dataset.wq;
+    if (!H || typeof H.render !== 'function') { box.innerHTML = '<p class="def-wait">Past attempts are not available on this device.</p>'; return; }
+    try { box.innerHTML = H.render(card, id); } catch (e) { box.innerHTML = ''; }
+    const count = card.querySelector('[data-bp-hist-count]');
+    if (count && H && typeof H.forQuestion === 'function') {
+      let n = 0; try { n = H.forQuestion(id).length; } catch (e) { n = 0; }
+      count.textContent = n + ' ' + (n === 1 ? 'attempt' : 'attempts');
+      count.classList.toggle('is-on', n > 0);
+    }
+  }
+  function openOverride(card, find) {
+    const H = window.BizHistory, id = card.dataset.wq;
+    const host = card.querySelector('[data-bp-hist-ov]');
+    if (!H || typeof H.renderOverride !== 'function' || typeof H.wireOverride !== 'function' || !host) return;
+    const hit = typeof find === 'function' && find(id), q = (hit && hit[1]) || {}, paper = hit && hit[2];
+    const written = saved()[id];
+    let past = []; try { if (typeof H.forQuestion === 'function') past = H.forQuestion(id); } catch (e) { past = []; }
+    const last = past.length ? past[past.length - 1] : null;
+    if (!last && !(written && written.score != null)) { host.innerHTML = '<p class="def-wait">Mark an answer first — then you can self-assess it.</p>'; return; }
+    const marks = Math.max(0, +q.mark_value || (last && +last.marks) || (written && +written.score) || 0);
+    const answer = last ? last.answer : String((written && written.answer) || '');
+    const total = last ? +last.total || 0 : (+written.score || 0);
+    const elapsed = (last && +last.elapsed) || elapsedOf(card);
+    /* the exact result of the attempt just marked, when it is still the latest one */
+    const live = card._bpLastResult && last && card._bpLastAt === last.at ? card._bpLastResult : null;
+    const result = live || { totalScore: total, maxMarks: marks, answer: answer };
+    const previous = histOvUnwires.get(card);
+    if (previous) { histOvUnwires.delete(card); try { previous(); } catch (e) { } }
+    host.innerHTML = H.renderOverride(q, result, elapsed, { id: id, paper: paper, marks: marks, answer: answer });
+    const ov = host.querySelector('[data-bh-ov]'); if (!ov) return;
+    const unwire = H.wireOverride(ov, {
+      onSaved(entry, mark) {
+        paintHist(card, find);
+        const note = card.querySelector('[data-bp-hist-saved]');
+        if (note) { note.hidden = false; note.textContent = 'Self-assessment saved: you awarded ' + mark + '/' + marks + '. It is recorded in Past attempts; the original mark is kept.'; }
+      },
+      onCancel() {
+        host.innerHTML = '';
+        const note = card.querySelector('[data-bp-hist-saved]'); if (note) note.hidden = true;
+      }
+    });
+    if (typeof unwire === 'function') histOvUnwires.set(card, unwire);
+  }
 
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
@@ -66,24 +263,88 @@
     }
     return String(q.question_text || '');
   };
+  /* F6a: wire the optional AO legend chips for one question card. Chips start
+     off (marking-view owns that state); the wireAoChips teardown is retained so
+     a layout rebuild can detach the old card's chip/input listeners. */
+  const aoUnwires = new WeakMap();
+  let epStop = null; /* per-host cleanup for the optional examiner panel */
+  function wireAos(card, find) {
+    if (!card || typeof card.querySelector !== 'function' || aoUnwires.has(card)) return;
+    const M = window.BizMarkingView;
+    if (!M || typeof M.wireAoChips !== 'function') return;
+    const ta = card.querySelector('textarea'); if (!ta) return;
+    const hit = typeof find === 'function' && find(card.dataset.wq);
+    const sc = hit && hit[0], q = hit && hit[1], paper = hit && hit[2];
+    const keys = (q && q.qwen_marking_keys) || {};
+    const unwire = M.wireAoChips(card, {
+      source: ta,
+      appWords: keys.valid_app_words || [],
+      caseText: paper === 2 ? p2Context(sc || {}) : ((sc && sc.scenario_stem) || '')
+    });
+    if (typeof unwire === 'function') aoUnwires.set(card, unwire);
+  }
+  function unwireAos(root) {
+    if (!root || typeof root.querySelectorAll !== 'function') return;
+    const cards = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[data-wq]')));
+    cards.forEach(card => {
+      const u = aoUnwires.get(card);
+      if (u) { aoUnwires.delete(card); try { u(); } catch (e) { } }
+    });
+  }
+  /* Views render their cards after wire() is called (and re-render on case
+     navigation), so wire each card as it appears and tear it down on removal. */
+  function observeAos(root, find) {
+    if (!root || typeof MutationObserver !== 'function') return null;
+    const scan = node => {
+      if (!node || node.nodeType !== 1 || typeof node.querySelectorAll !== 'function') return;
+      if (node.getAttribute && node.getAttribute('data-wq') !== null) wireAos(node, find);
+      Array.prototype.forEach.call(node.querySelectorAll('[data-wq]'), card => wireAos(card, find));
+    };
+    const mo = new MutationObserver(records => {
+      records.forEach(rec => {
+        Array.prototype.forEach.call(rec.addedNodes, scan);
+        Array.prototype.forEach.call(rec.removedNodes, node => {
+          if (node && node.nodeType === 1) { unwireAos(node); unwireHist(node); }
+        });
+      });
+    });
+    try { mo.observe(root, { childList: true, subtree: true }); } catch (e) { return null; }
+    return mo;
+  }
   const saved = () => store.get('biz.written', {});
   function questionHtml(sc, q, paper) {
-    const id = qid(sc, q), prev = saved()[id], label = paper === 1 ? `(${q.part})` : q.number;
-    return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
-      <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>
-      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
-      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div></div>`;
+    const id = qid(sc, q), prev = saved()[id], draft = drafts()[id], label = paper === 1 ? `(${q.part})` : q.number;
+    const text = draft ? draft.text : prev ? prev.answer : '';
+    const hint = draft && draft.at ? `<span class="wq-draft-hint">draft saved ${hhmm(draft.at)}</span>` : `<span class="wq-draft-hint" hidden></span>`;
+    return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
+      <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
+      <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}
+      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
+      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
-  function setHtml(sc, paper) { return `${caseHtml(sc, paper)}${(sc.questions || []).map(q => questionHtml(sc, q, paper)).join('')}`; }
+  function setHtml(sc, paper) {
+    const key = String((sc && sc.scenario_id) || '') + ':' + paper;
+    const cached = Object.keys(setCache); if (cached.length > 80) delete setCache[cached[0]];
+    setCache[key] = { sc: sc, paper: paper };
+    const layout = getLayout(), cy = caseHtml(sc, paper), qs = (sc.questions || []).map(q => questionHtml(sc, q, paper)).join('');
+    const attrs = `data-bp-scenario="${esc(sc.scenario_id)}" data-bp-paper="${esc(paper)}"`;
+    if (layout === 'split') {
+      return `<div class="bp-layout bp-split" ${attrs}>${layoutBarHtml(layout)}<div class="bp-grid"><aside class="bp-case" aria-label="Case study"><div class="bp-case-head"><b>Case study</b><button type="button" data-bp-case-toggle aria-expanded="false">Show case</button></div><div class="bp-case-body">${cy}</div></aside><div class="bp-questions">${qs}</div></div></div>`;
+    }
+    return `<div class="bp-layout bp-stacked" ${attrs}>${layoutBarHtml(layout)}${cy}${qs}</div>`;
+  }
   const AO = { ao1: 'Knowledge', ao2: 'Application', ao3: 'Analysis', ao4: 'Evaluation' };
   function resultHtml(r, q) {
     const max = r.maxMarks || q.mark_value, pct = Math.round((r.totalScore || 0) / max * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>
+    const st = ai() && typeof ai().state === 'function' ? ai().state() : null;
+    const localRequested = !!(st && st.localAiRequested === true);
+    const localNote = !r.isAiEvaluated && localRequested
+      ? `<p style="margin:0"><small>Marked by the Instant Examiner — local AI: ${esc(r.localAiNote || '')}</small></p>` : '';
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localNote}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
-      <details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || q.model_answer)}</details></div>`;
+      <details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || q.model_answer)}</details>${mv('auditHtml', r)}</div>`;
   }
   function payload(sc, q, paper, answer) {
     const keys = q.qwen_marking_keys || {}, stem = paper === 2 ? p2Context(sc) : sc.scenario_stem;
@@ -91,18 +352,80 @@
   }
   // wire the questions inside root; find(id) returns [scenario, question, paper]
   function wire(root, find, onMarked) {
+    ensureTicker();
+    root._bpFind = find; /* relayout uses the same question lookup for new AO chips */
+    if (root._bpAoObserver) { try { root._bpAoObserver.disconnect(); } catch (e) { } }
+    root._bpAoObserver = observeAos(root, find);
+    Array.prototype.forEach.call(root.querySelectorAll('[data-wq]'), card => { paintDraftHint(card); wireAos(card, find); });
+    if (window.BizExaminerPanel && typeof window.BizExaminerPanel.mount === 'function') {
+      if (epStop) { try { epStop(); } catch (e) { } }
+      epStop = window.BizExaminerPanel.mount(root, { find });
+    }
+    root.addEventListener('input', e => {
+      const ta = e.target && e.target.tagName === 'TEXTAREA' ? e.target : null;
+      const card = ta && ta.closest && ta.closest('[data-wq]');
+      if (card && root.contains(card)) queueDraft(card, ta.value);
+    });
     root.addEventListener('click', async e => {
-      const card = e.target.closest('[data-wq]'); if (!card) return; const hit = find(card.dataset.wq); if (!hit) return; const [sc, q, paper] = hit;
+      const lb = e.target.closest && e.target.closest('[data-bp-layout-set]');
+      if (lb) { setLayout(lb.dataset.bpLayoutSet); relayout(root, lb.closest('.bp-layout')); return; }
+      const ct = e.target.closest && e.target.closest('[data-bp-case-toggle]');
+      if (ct) {
+        const aside = ct.closest('.bp-case');
+        if (aside) { const open = !aside.classList.contains('is-open'); aside.classList.toggle('is-open', open); ct.setAttribute('aria-expanded', open ? 'true' : 'false'); ct.textContent = open ? 'Hide case' : 'Show case'; }
+        return;
+      }
+      const card = e.target.closest && e.target.closest('[data-wq]'); if (!card || !root.contains(card)) return;
+      if (e.target.closest('[data-bp-clear-draft]')) { clearDraft(card); return; }
+      if (e.target.closest('[data-bp-hist-toggle]')) {
+        const body = card.querySelector('[data-bp-hist-body]'), btn = e.target.closest('[data-bp-hist-toggle]');
+        if (body) {
+          body.hidden = !body.hidden;
+          btn.setAttribute('aria-expanded', body.hidden ? 'false' : 'true');
+          btn.textContent = body.hidden ? 'Show history' : 'Hide history';
+          if (!body.hidden) paintHist(card, find);
+        }
+        return;
+      }
+      if (e.target.closest('[data-bp-hist-self]')) { openOverride(card, find); return; }
+      const tt = e.target.closest('[data-bp-timer-toggle]');
+      if (tt) { const t = timerOf(card); if (t) { t.dataset.bpRunning = t.dataset.bpRunning === '1' ? '0' : '1'; paintClock(t); } return; }
+      if (e.target.closest('[data-bp-timer-reset]')) { const t = timerOf(card); if (t) { t.dataset.bpElapsed = '0'; t.dataset.bpRunning = '1'; paintClock(t); } return; }
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
       if (!e.target.closest('[data-wq-mark]')) return;
+      const hit = find(card.dataset.wq); if (!hit) return; const [sc, q, paper] = hit;
       const ta = card.querySelector('textarea'), btn = card.querySelector('[data-wq-mark]'), st = card.querySelector('.wq-status'), answer = ta.value.trim();
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
+      cancelDraft(card.dataset.wq);
       const all = saved(); all[card.dataset.wq] = { answer, at: Date.now() }; store.set('biz.written', all);
       btn.disabled = true; st.textContent = ai() && ai().isReady() && ai().getMode() !== 'instant' ? 'The local AI is marking your answer… this can take a minute.' : 'Marking…';
-      try { await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.'); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; const a2 = saved(); a2[card.dataset.wq] = { answer, score: r.totalScore, at: Date.now() }; store.set('biz.written', a2); if (onMarked) onMarked(card.dataset.wq, r); }
-      catch (er) { st.textContent = (er && er.message) || 'The answer couldn’t be marked. Try again.'; }
+      try {
+        await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.');
+        card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = '';
+        if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
+          window.BizExaminerPanel.update(Object.assign({}, r, { questionId: card.dataset.wq }));
+        }
+        const a2 = saved(); a2[card.dataset.wq] = { answer, score: r.totalScore, at: Date.now(), day: dayKey() }; store.set('biz.written', a2);
+        const d2 = drafts(); delete d2[card.dataset.wq]; store.set(DRAFTS_KEY, d2);
+        paintDraftHint(card);
+        const elapsed = elapsedOf(card);
+        const detail = { id: card.dataset.wq, questionId: card.dataset.wq, paper, marks: q.mark_value || r.maxMarks || 0, answer, result: r, elapsed, elapsedSeconds: elapsed, scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, questionText: questionText(q), markedAt: Date.now(), at: Date.now() };
+        notifyMarked(detail);
+        /* H2: keep the collapsed panel's count/list in step with the new attempt */
+        card._bpLastResult = r; card._bpLastAt = detail.at;
+        paintHist(card, find);
+        if (onMarked) onMarked(card.dataset.wq, r, detail);
+      }
+      catch (er) { saveDraftNow(card.dataset.wq, ta.value); paintDraftHint(card); st.textContent = (er && er.message) || 'The answer couldn’t be marked. Try again.'; }
       finally { btn.disabled = false; }
     });
+    /* teardown for the optional AO chip listeners (returned unwire functions) */
+    return () => {
+      if (root._bpAoObserver) { try { root._bpAoObserver.disconnect(); } catch (e) { } root._bpAoObserver = null; }
+      unwireAos(root); unwireHist(root);
+      if (epStop) { try { epStop(); } catch (e) { } epStop = null; }
+      if (window.BizExaminerPanel && typeof window.BizExaminerPanel.unmount === 'function') window.BizExaminerPanel.unmount();
+    };
   }
   /* ------------------------------------------------------------------ *
    * Lazy Paper 2 bank for the study site. app.js fetches paper2.json
@@ -154,6 +477,8 @@
   function LazyPaper2(index) {
     this.sections = Array.isArray(index.sections) ? index.sections : [];
     this.total = index.total || 3000;
+    this.sectionSize = index.sectionSize || 500;
+    this.section = 1;
     this.all = [];
     this.loading = null;
     this.full = false;
@@ -195,7 +520,9 @@
       p2ActiveBank = bank;
       let q = '';
       try { q = String((store.get('biz.pr', {}) || {}).q || ''); } catch (e) { }
-      const first = p2Section(p2InitialSection(idx));
+      const firstNo = p2InitialSection(idx);
+      bank.section = firstNo;
+      const first = p2Section(firstNo);
       return (q.trim() ? first.then(() => bank.loadAll()) : first).then(() => {
         bank.rebuild();
         /* app.js only reads .ok and .json() from the fetch response. */
@@ -238,5 +565,15 @@
     }, true);
   }
 
-  window.BizPractice = { panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper2: p2LazyBank };
+  window.BizPractice = {
+    panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper2: p2LazyBank,
+    payload, resultHtml,
+    /* new optional hooks for the history / marking-view modules */
+    getLayout, setLayout, relayout,
+    historyHtml, paintHistory: paintHist, openSelfAssessment: openOverride,
+    layoutKey: LAYOUT_KEY, draftKey: DRAFTS_KEY,
+    drafts, saveDraft: saveDraftNow, clearDraft: id => clearDraft(null, id),
+    timers: { seconds: elapsedOf, reset: resetTimers },
+    notifyMarked
+  };
 })();

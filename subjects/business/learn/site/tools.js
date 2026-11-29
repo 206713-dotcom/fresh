@@ -75,10 +75,17 @@
   const aiBusyText = () => { const A = window.EC && window.EC.ai; return A && A.isReady && A.isReady() && A.getMode && A.getMode() !== 'instant' ? 'The local AI is marking… this can take a minute an answer.' : 'Marking…'; };
   const AO = { ao1: 'Knowledge', ao2: 'Application', ao3: 'Analysis', ao4: 'Evaluation' };
   /* the same result card practice.js draws */
+  const localFailNote = r => {
+    const A = window.EC && window.EC.ai;
+    const st = A && typeof A.state === 'function' ? A.state() : null;
+    if (!r || r.isAiEvaluated || !st || st.localAiRequested !== true) return '';
+    const reason = r.localAiNote;
+    return `<p class="bt-muted">Marked by the Instant Examiner — local AI: ${esc(reason || '')}</p>`;
+  };
   function resultHtml(r, max, model) {
     max = r.maxMarks || max; const pct = Math.round(num(r.totalScore) / Math.max(1, max) * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localFailNote(r)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(num(ao[k].score) / num(ao[k].max) * 100)}%"></i></span><b>${num(ao[k].score)}/${num(ao[k].max)}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       ${(r.modelAnswerSnippet || model) ? `<details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || model)}</details>` : ''}</div>`;
@@ -120,9 +127,11 @@
     ['sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 'Revision'],
     ['boss', 'Boss battle', 'Beat six Business bosses with the question bank and earn GIS Points.', 'Play and focus'],
     ['focus', 'Study space', 'A focus timer and a calm study room with ambient sound.', 'Play and focus'],
+    ['themes', 'Theme shop', 'Five site themes; unlock with GIS Points.', 'Play and focus'],
+    ['avatar', 'Avatar studio', 'Dress your scholar with unlocked cosmetics.', 'Play and focus'],
   ];
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mocks', marker: 'AI marker', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', boss: 'Boss battle', focus: 'Study space' };
-  const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
+  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mocks', marker: 'AI marker', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
+  const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review', 'avatar-studio': 'avatar' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
   const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}" href="#tool/${t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
@@ -143,6 +152,24 @@
     catch (err) { console.error(err); fail(body, err); }
     return () => { cleans.splice(0).forEach(f => { try { f(); } catch (e) { } }); };
   }
+
+  /* information pages — G10: export / sources / help rendered through the
+     shared info-pages module (also reachable as #info/<name> in app.js). */
+  ['export', 'sources', 'help'].forEach(name => {
+    PAGES[name] = ({ body, cleanup }) => {
+      if (!window.BizInfoPages) { body.innerHTML = '<div class="bt-empty panel"><p>The information pages did not load. Reload to try again.</p></div>'; return; }
+      const stop = window.BizInfoPages.mount(body, name);
+      if (typeof stop === 'function') cleanup(stop);
+      return stop;
+    };
+  });
+  PAGES.info = ({ body, arg, cleanup }) => {
+    const name = String(arg || '').split('/')[0] || 'help';
+    if (!window.BizInfoPages || !window.BizInfoPages.isPage(name)) { body.innerHTML = '<div class="bt-empty panel"><p>Page not found.</p></div>'; return; }
+    const stop = window.BizInfoPages.mount(body, name);
+    if (typeof stop === 'function') cleanup(stop);
+    return stop;
+  };
 
   /* ================================================================ */
   /* progress — My progress (js/views/progress.js)                     */
@@ -293,9 +320,9 @@
   const RATINGS_KEY = 'subpoint_ratings_v2';
   const RATE = [['hard', 'Hard'], ['moderate', 'Moderate'], ['easy', 'Easy']];
   const FILTERS = [['all', 'All points'], ['unrated', 'Unrated'], ['hard', 'Hard'], ['moderate', 'Moderate'], ['easy', 'Easy']];
-  PAGES.checklist = ({ body, arg, alive }) => {
+  PAGES.checklist = ({ body, arg, alive, cleanup }) => {
     const st = { section: SECS.includes(arg) ? arg : 'all', filter: 'all', query: '', expanded: { '1.1': true }, ratings: S.obj(RATINGS_KEY), drill: null, answers: {}, summary: false };
-    let all = [], groups = [], byId = {}, gloss = []; const vids = new Map();
+    let all = [], groups = [], byId = {}, gloss = [], svData = null; const vids = new Map();
     const ticked = new Set(N.get('biz.syl', []) || []);
     const ratingOf = id => st.ratings[id] || 'unrated';
     const counts = l => { const o = { all: l.length, unrated: 0, hard: 0, moderate: 0, easy: 0 }; l.forEach(p => o[ratingOf(p.id)]++); return o; };
@@ -329,6 +356,7 @@
       const topics = [...new Set(v.vis.map(p => p.topicCode))], allOpen = topics.length && topics.every(t => { const k = (searching ? 'f-' : '') + t; return has(st.expanded, k) ? st.expanded[k] : searching; });
       body.querySelector('.bt-cl-status').innerHTML = `<p role="status">${plural(v.vis.length, 'matching point')}</p><div class="hm-row">${topics.length ? `<button type="button" class="chip" data-bt="${allOpen ? 'collapse' : 'expand'}">${allOpen ? 'Collapse topics' : 'Expand topics'}</button>` : ''}${rated ? '<button type="button" class="chip bt-danger" data-bt="reset">Reset ratings</button>' : ''}<button type="button" class="chip" data-bt="csv">Export CSV</button><button type="button" class="btn small" data-bt="launch"${v.vis.length ? '' : ' disabled'}>Start recall</button></div>`;
       body.querySelector('.bt-cl-list').innerHTML = v.vis.length ? groups.map(s => sectionHtml(s, ids, searching)).join('') : '<div class="bt-empty panel"><h2>No matching points</h2><p>Try a different search, section or confidence filter.</p><button type="button" class="chip" data-bt="clearf">Clear filters</button></div>';
+      if (window.BizChecklistVideo) window.BizChecklistVideo.mount(body, { videos: svData });
     }
     function startRecall(points) { if (!points.length) return; st.drill = { points: points.slice(), index: 0 }; st.answers = {}; st.summary = false; drawDialog(); }
     function rate(id, v) { if (!byId[id]) return; if (st.ratings[id] === v) delete st.ratings[id]; else { st.ratings[id] = v; earn(2, 'Checklist topic rated', 'checklist:' + id); } S.set(RATINGS_KEY, st.ratings); }
@@ -354,7 +382,7 @@
     body.addEventListener('input', e => { if (e.target.matches('.bt-cl-search input')) { st.query = e.target.value; draw(); } else if (e.target.matches('[data-bt-ans]') && st.drill) { const p = st.drill.points[st.drill.index]; st.answers[p.id] = e.target.value; } });
     body.addEventListener('change', e => { if (e.target.matches('.bt-cl-select')) { st.section = e.target.value; draw(); } });
     return Promise.all([getJSON('syllabus-static.json'), getJSON('glossary.json').catch(() => []), getJSON('syllabus_videos.json').catch(() => null)]).then(([data, g, sv]) => {
-      if (!alive()) return; gloss = Array.isArray(g) ? g : []; ((sv && sv.videos) || []).forEach(v => { if (v && v.chapter_code && !vids.has(v.chapter_code)) vids.set(v.chapter_code, v.video_title || 'Video'); });
+      if (!alive()) return; svData = sv; gloss = Array.isArray(g) ? g : []; ((sv && sv.videos) || []).forEach(v => { if (v && v.chapter_code && !vids.has(v.chapter_code)) vids.set(v.chapter_code, v.video_title || 'Video'); });
       all = (data || []).map(p => ({ ...p, search: [p.sectionTitle, p.topicCode, p.topicTitle, p.subtopicCode, p.subtopicTitle, p.text].join(' ').toLowerCase() })); byId = {}; all.forEach(p => byId[p.id] = p);
       const si = {}, ti = {}, sti = {}; groups = [];
       all.forEach(p => { let s = si[p.sectionCode]; if (!s) { s = si[p.sectionCode] = { code: p.sectionCode, title: p.sectionTitle, label: p.sectionTitle.replace(/^\d+\.\s*/, ''), topics: [], ids: [] }; groups.push(s); } s.ids.push(p.id); const tk = p.sectionCode + '/' + p.topicCode; let t = ti[tk]; if (!t) { t = ti[tk] = { code: p.topicCode, title: p.topicTitle, subtopics: [], points: [] }; s.topics.push(t); } t.points.push(p); const sk = p.sectionCode + '/' + p.subtopicCode; let sub = sti[sk]; if (!sub) { sub = sti[sk] = { code: p.subtopicCode, title: p.subtopicTitle, points: [] }; t.subtopics.push(sub); } sub.points.push(p); });
@@ -364,6 +392,8 @@
         <div class="bt-cl-main"><div class="bt-cl-tools panel"><label class="bt-cl-search"><span class="sr">Search the syllabus</span><input type="search" placeholder="Search terms or topic codes" autocomplete="off"></label><div class="bt-cl-filters" role="group" aria-label="Filter by confidence"></div><div class="bt-cl-status"></div></div><div class="bt-cl-list"></div></div></div><dialog class="bt-dlg" aria-label="Active recall"></dialog>`;
       const dlg = body.querySelector('dialog.bt-dlg'); dlg.addEventListener('close', () => { if (st.drill) { st.drill = null; st.summary = false; } }); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
       draw();
+      if (window.BizChecklistVideo) window.BizChecklistVideo.mount(body, { videos: svData, label: '▶ Video' });
+      if (window.BizChecklistVideo && cleanup) cleanup(() => window.BizChecklistVideo.unmount());
     });
   };
 
@@ -837,8 +867,11 @@
   const isoWeekKey = () => { const n = new Date(), d = new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())), day = d.getUTCDay() || 7; d.setUTCDate(d.getUTCDate() + 4 - day); const y = new Date(Date.UTC(d.getUTCFullYear(), 0, 1)); return d.getUTCFullYear() + '-W' + pad2(Math.ceil(((d - y) / 864e5 + 1) / 7)); };
   const REWARD = { daily: 10, weekly: 20 }, CH_SECS = 60;
   PAGES.quiz = ({ body, alive, cleanup }) => {
-    let items = [], timer = 0; const st = { type: 'daily', q: null, id: '', secs: CH_SECS, running: false, revealed: false, submitted: false, sel: null, sound: S.get('boss_sound', true) !== false, streak: 0, rounds: 0, right: 0 };
+    const _qa = window.BizQuizAliases;
+    const _aliasMode = _qa && typeof _qa.takeMode === 'function' ? _qa.takeMode() : '';
+    let items = [], timer = 0, bmMounted = false; const st = { type: _aliasMode === 'practice' ? 'practice' : 'daily', q: null, id: '', secs: CH_SECS, running: false, revealed: false, submitted: false, sel: null, sound: S.get('boss_sound', true) !== false, streak: 0, rounds: 0, right: 0 };
     cleanup(() => clearInterval(timer));
+    cleanup(() => { if (window.BizFlagBookmark) window.BizFlagBookmark.unmount(); });
     const hist = () => { const h = S.get('challenge_history', {}); return isObj(h) ? h : {}; };
     const tone = f => { if (st.sound) beep(f[0], f[1]); };
     function build() {
@@ -872,12 +905,13 @@
       if (!q) card = '<div class="bt-empty"><p>No questions available.</p></div>';
       else if (done) card = `<div class="bt-ch-done"><span class="bt-ch-badge${rec.isCorrect ? ' is-ok' : ''}">${rec.isCorrect ? TICK : '✕'}</span><h3>${st.type === 'daily' ? 'Today’s' : 'This week’s'} challenge is done</h3><p>${rec.isCorrect ? `You solved it with ${rec.timeRemainingSeconds}s to spare and earned ${rec.bonusCoinsEarned} GIS Points.` : rec.selectedOption === 'TIME_EXPIRED' ? 'The clock ran out this time.' : 'Not this time.'} A new ${st.type} challenge arrives ${st.type === 'daily' ? 'tomorrow (UTC)' : 'next week'}.</p><div class="hm-row bt-center"><button type="button" class="chip" data-bt="review">Review the question</button><button type="button" class="btn small" data-bt="type" data-v="practice">Play practice rounds ${ARROW}</button></div></div>`;
       else if (!st.revealed && !st.submitted) card = `<div class="bt-ch-ready"><p class="kicker">${st.type === 'practice' ? 'Practice round' : st.type === 'daily' ? 'Daily challenge · ' + todayUTC() : 'Weekly challenge · ' + isoWeekKey()}</p><h3>${st.type === 'practice' ? 'One question. Sixty seconds. No pressure.' : `One question. Sixty seconds. +${REWARD[st.type]} GIS Points.`}</h3><p>${st.type === 'practice' ? 'Practice rounds never run out. Keep a streak going.' : 'You get one attempt. The question appears when you start the clock.'}</p><button type="button" class="btn" data-bt="reveal">Start the clock ${ARROW}</button></div>`;
-      else card = `<div class="bt-ch-q"><div class="bt-tbar"><i class="bt-tbar-i${barTone(st.secs)}" data-bt-tbar style="width:${Math.round(st.secs / CH_SECS * 100)}%"></i></div><div class="bt-row-between"><span class="bt-q-meta">Section ${esc(q.target.section)} · ${esc(q.target.chapter)}</span><b class="bt-ttext${barTone(st.secs)}" data-bt-ttext>${clock(st.secs)}</b></div><h3 class="bt-q-text">${esc(q.target.question)}</h3><div class="bt-opts">${q.options.map((o, i) => { const ok = o === q.correct, me = o === st.sel, cls = st.submitted ? (ok ? ' is-right' : me ? ' is-wrong' : ' is-dim') : ''; return `<button type="button" class="bt-opt${cls}" data-bt="opt" data-i="${i}"${st.submitted ? ' disabled' : ''}><i>${st.submitted && ok ? TICK : st.submitted && me ? '✕' : LETTERS[i]}</i><span>${esc(o)}</span></button>`; }).join('')}</div>${st.submitted ? `<div class="fb ${st.sel === q.correct ? 'ok' : 'no'}"><b>${st.sel === q.correct ? 'Correct.' : st.sel === 'TIME_EXPIRED' ? 'Time’s up.' : 'Not quite.'}</b> ${esc((q.target.explanation && q.target.explanation.correct_reason) || '')}</div>${st.type === 'practice' ? `<div class="hm-row bt-center"><button type="button" class="btn small" data-bt="again">Next round ${ARROW}</button></div>` : ''}` : ''}</div>`;
+      else card = `<div class="bt-ch-q" data-qid="${esc(q.target.id)}"><div class="bt-tbar"><i class="bt-tbar-i${barTone(st.secs)}" data-bt-tbar style="width:${Math.round(st.secs / CH_SECS * 100)}%"></i></div><div class="bt-row-between"><span class="bt-q-meta">Section ${esc(q.target.section)} · ${esc(q.target.chapter)}</span><b class="bt-ttext${barTone(st.secs)}" data-bt-ttext>${clock(st.secs)}</b></div><h3 class="bt-q-text">${esc(q.target.question)}</h3><div class="bt-opts">${q.options.map((o, i) => { const ok = o === q.correct, me = o === st.sel, cls = st.submitted ? (ok ? ' is-right' : me ? ' is-wrong' : ' is-dim') : ''; return `<button type="button" class="bt-opt${cls}" data-bt="opt" data-i="${i}"${st.submitted ? ' disabled' : ''}><i>${st.submitted && ok ? TICK : st.submitted && me ? '✕' : LETTERS[i]}</i><span>${esc(o)}</span></button>`; }).join('')}</div>${st.submitted ? `<div class="fb ${st.sel === q.correct ? 'ok' : 'no'}"><b>${st.sel === q.correct ? 'Correct.' : st.sel === 'TIME_EXPIRED' ? 'Time’s up.' : 'Not quite.'}</b> ${esc((q.target.explanation && q.target.explanation.correct_reason) || '')}</div>${st.type === 'practice' ? `<div class="hm-row bt-center"><button type="button" class="btn small" data-bt="again">Next round ${ARROW}</button></div>` : ''}` : ''}</div>`;
       body.innerHTML = `<p class="bt-lede">Test your recall under a 60-second clock. The daily and weekly challenges are the same for everyone and reset in UTC, worth +${REWARD.daily} and +${REWARD.weekly} GIS Points. Practice rounds are unlimited.</p>
         <div class="bt-row-between bt-gap"><div class="seg" role="group" aria-label="Challenge">${[['daily', 'Daily'], ['weekly', 'Weekly'], ['practice', 'Practice rounds']].map(([k, l]) => `<button type="button" data-bt="type" data-v="${k}" class="${st.type === k ? 'is-on' : ''}">${l}${k !== 'practice' && H[k === 'daily' ? 'daily-' + todayUTC() : 'weekly-' + isoWeekKey()] ? ' ✓' : ''}</button>`).join('')}</div><div class="hm-row">${st.type === 'practice' ? `<span class="bt-pill">${st.right}/${st.rounds} right · streak ${st.streak}</span>` : ''}<button type="button" class="chip" data-bt="sound" aria-pressed="${st.sound}">${st.sound ? 'Sound on' : 'Sound off'}</button></div></div>
         <section class="bt-ch panel">${card}</section>
         <section class="panel bt-pad bt-gap"><div class="bt-row-between"><h2 class="bt-h3">Challenge history</h2><span class="bt-muted">${plural(days, 'daily challenge')} solved</span></div>${histRows.length ? `<div class="bt-hist">${histRows.map(r => `<div class="bt-hist-row"><div><b>${esc(String(r.challengeId).replace(/^daily-/, 'Daily · ').replace(/^weekly-/, 'Weekly · '))}</b><small>${esc(dateLabel(r.dateCompleted))}${r.selectedOption === 'TIME_EXPIRED' ? ' · time ran out' : ' · ' + num(r.timeRemainingSeconds) + 's left'}</small></div><span>${r.bonusCoinsEarned ? '+' + r.bonusCoinsEarned + ' pts' : ''}</span><i class="bt-grade" data-g="${r.isCorrect ? 'A' : 'U'}">${r.isCorrect ? TICK : '✕'}</i></div>`).join('')}</div>` : '<p class="hm-note">No challenges yet. Start with today’s.</p>'}</section>
         <div class="hm-row bt-gap"><a class="chip" href="#tool/drill">Chapter drills ${ARROW}</a><a class="chip" href="#tool/review">Review mistakes</a><a class="chip" href="#flashcards">Flashcards</a></div>`;
+      if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(body, { selector: '[data-qid]' }); }
     }
     body.addEventListener('click', e => {
       const b = e.target.closest('[data-bt]'); if (!b || b.disabled) return; const a = b.dataset.bt;
@@ -895,8 +929,10 @@
   /* ================================================================ */
   /* drill — Chapter active-recall drills (quiz.js "drill")            */
   /* ================================================================ */
-  PAGES.drill = ({ body, arg, alive }) => {
+  PAGES.drill = ({ body, arg, alive, cleanup }) => {
     const d0 = (() => { const d = S.get('quickquiz_state', null); return isObj(d) && Array.isArray(d.questions) && d.questions.length ? d : null; })();
+    cleanup(() => { if (window.BizFlagBookmark) window.BizFlagBookmark.unmount(); });
+    let bmMounted = false;
     const st = { section: SECS.includes(arg) ? arg : (d0 && typeof d0.selectedSection === 'string' && !arg ? d0.selectedSection : '1'), chapter: 'all', size: 3, wrong: arg === 'wrong', qs: [], i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' };
     let items = [], token = 0;
     const saveDraft = () => { if (st.done || !st.qs.length || !st.hist.length) return; S.set('quickquiz_state', { questions: st.qs, currentIndex: st.i, score: st.score, streak: st.streak, maxStreak: st.best, answersHistory: st.hist, quizSize: st.size, selectedSection: st.section, selectedSubTopic: st.chapter }); };
@@ -930,7 +966,8 @@
         ${mcqCard(q, st.answered ? st.sel : null, { meta: `Question #${q.questionNumber || q.id} · ${q.chapter}` })}
         ${st.answered ? `<div class="fb ${st.sel === q.correctOption ? 'ok' : 'no'}"><b>${st.sel === q.correctOption ? 'Correct option.' : 'Incorrect. Added to your Wrong Only bank.'}</b>${st.notice ? ' ' + esc(st.notice) : ''}</div>` : ''}
         <div class="bt-row-between"><span class="bt-muted">${st.answered ? 'Read the explanations before moving on.' : 'Choose one of the four options. Keys 1–4 or A–D work too.'}</span>${st.answered ? `<button type="button" class="btn small" data-bt="next">${st.i < st.qs.length - 1 ? 'Next question' : 'Finish and see results'} ${ARROW}</button>` : ''}</div>`;
-      main.innerHTML = head + `<div class="bt-dr-card">${inner}</div>`;
+      main.innerHTML = head + `<div class="bt-dr-card" data-qid="${esc(q ? (q.id || '') : '')}">${inner}</div>`;
+      if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(main, { selector: '[data-qid]' }); }
     }
     function answer(k) {
       if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted();

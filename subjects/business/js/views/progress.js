@@ -10,6 +10,14 @@
   var SUBMISSION_HINT = /submission|result|response/i;
   var ANSWER_HINT = /answer|draft/i;
   var RATING_HINT = /rating/i;
+  /* Question banks, settings and study-state are NOT exam submissions. In
+   * particular ecbiz_mcq_wrong entries carry `question` fields, so the generic
+   * looksLikeRecord() probe would otherwise count them as "Questions Practiced"
+   * (and as 0/0-mark saved answers / CSV rows). Mirrors the learn-site filter. */
+  var NOT_SUBMISSION = /^ecbiz_(mcq_wrong|mcq_review|mcq_completed|boss_wrong_questions|question_flags|flagged_question_ids|quickquiz_state|challenge_history|finance_exam_draft|recall_ratings|claimed_achievements|avatar_customization|bookmarked_questions|boss_filters|interactive_lessons_progress_v1)$/;
+  /* Companion review bank of the wrong-question bank: a Clear History that only
+   * removed ecbiz_mcq_wrong would leave stale review entries behind. */
+  var WRONG_BANK_KEYS = ['ecbiz_mcq_wrong', 'ecbiz_mcq_review'];
   var RECORD_FIELDS = [
     'studentAnswer', 'answer', 'questionTitle', 'question', 'prompt',
     'result', 'totalScore', 'aoBreakdown', 'maxMarks', 'marks',
@@ -211,6 +219,7 @@
     var seen = {};
 
     eachEcKey(function (key) {
+      if (NOT_SUBMISSION.test(key)) return;
       var raw = readRaw(key);
       if (raw === null) return;
       var value = parseValue(raw);
@@ -257,6 +266,17 @@
       ratings: ratings,
       submissionKeys: submissionKeys
     };
+  }
+
+  /* Wrong-bank data is not a submission, but it is still local history. Detect
+   * it so Clear History is offered (and does something) when it is the only
+   * data present, without counting it in the exam stats above. */
+  function hasWrongBankData() {
+    for (var i = 0; i < WRONG_BANK_KEYS.length; i++) {
+      var value = EC.store.get(WRONG_BANK_KEYS[i].slice('ecbiz_'.length), null);
+      if (value && typeof value === 'object' && Object.keys(value).length > 0) return true;
+    }
+    return false;
   }
 
   /* ---------- CSV export ---------- */
@@ -799,7 +819,7 @@
               'Clearing site data removes it. Use the same browser and device to continue.</p>' +
           '</div>' +
           '<button type="button" class="study-action btn-primary" id="ec-progress-export">Export progress CSV</button>' +
-          (records.length > 0
+          (records.length > 0 || hasWrongBankData()
             ? '<button type="button" class="text-xs text-rose-700 dark:text-rose-400 hover:text-rose-900 dark:hover:text-rose-300 font-semibold" id="ec-progress-clear">Clear History</button>'
             : '') +
         '</div>' +
@@ -894,8 +914,14 @@
         clearButton.addEventListener('click', function () {
           if (!window.confirm('Are you sure you want to clear your local submission history?')) return;
           /* The original cleared only ecbiz_submissions (by writing "[]"); do
-           * not delete unrelated ...result.../...response... keys. */
-          data.submissionKeys.forEach(function (key) {
+           * not delete unrelated progress/achievement/GIS-point keys. The
+           * wrong-question bank (and its review companion) is local history
+           * too, so remove it here rather than leaving a no-op. */
+          var clearKeys = data.submissionKeys.slice();
+          WRONG_BANK_KEYS.forEach(function (key) {
+            if (clearKeys.indexOf(key) === -1) clearKeys.push(key);
+          });
+          clearKeys.forEach(function (key) {
             try {
               if (key === 'ecbiz_submissions') localStorage.setItem(key, '[]');
               else localStorage.removeItem(key);

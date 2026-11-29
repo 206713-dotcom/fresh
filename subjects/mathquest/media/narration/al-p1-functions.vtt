@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.718
+A function gives exactly one output for each input. Here is f of x equals x minus two, squared, plus one.
+
+2
+00:00:07.718 --> 00:00:13.025
+The domain is the set of inputs. Here it is every real number: the whole x axis.
+
+3
+00:00:13.025 --> 00:00:20.999
+The range is the set of outputs. The lowest point is at two, one, so the least output is one, and f of x is at least one.
+
+4
+00:00:20.999 --> 00:00:28.162
+Now restrict the domain to x from zero to three. The outputs run from one, at the vertex, up to five.
+
+5
+00:00:28.162 --> 00:00:33.981
+Careful: the end points give five and two, but the vertex gives one. Always sketch the graph.
+
+6
+00:00:33.981 --> 00:00:42.061
+A composite chains two functions. Take f of x equals two x plus three, and g of x equals x squared minus one.
+
+7
+00:00:42.061 --> 00:00:47.837
+f g of two means f of g of two. The g is next to the two, so g acts first.
+
+8
+00:00:47.837 --> 00:00:52.248
+g of two is two squared minus one: three. That three goes into f.
+
+9
+00:00:52.248 --> 00:00:55.678
+f of three is two times three, plus three: nine.
+
+10
+00:00:55.678 --> 00:01:03.588
+Swap the order. g f of two puts two into f first, giving seven, and g of seven is forty eight. Order matters.
+
+11
+00:01:03.588 --> 00:01:09.044
+And g f only exists if the range of f lies inside the domain of g.
+
+12
+00:01:09.044 --> 00:01:13.391
+Your turn. Using the same f and g, find g f of x.
+
+13
+00:01:21.391 --> 00:01:28.661
+f acts first: two x plus three, squared, minus one. That is four x squared plus twelve x plus eight.
+
+14
+00:01:28.661 --> 00:01:35.739
+To undo a function, it must be one-one. The line y equals three meets this U shape twice, so it is many-one.
+
+15
+00:01:35.739 --> 00:01:42.219
+Every horizontal line meets y equals two x plus one just once, so this function is one-one.
+
+16
+00:01:42.219 --> 00:01:50.150
+For the inverse, write y equals two x plus one, and make x the subject: x equals y minus one, over two.
+
+17
+00:01:50.150 --> 00:01:55.222
+Then swap the letters: f inverse of x equals x minus one, over two.
+
+18
+00:01:55.222 --> 00:02:00.572
+The inverse swaps inputs and outputs, so the point two, five becomes five, two.
+
+19
+00:02:00.572 --> 00:02:05.858
+So the graph of f inverse is the reflection of f in the line y equals x.
+
+20
+00:02:05.858 --> 00:02:12.082
+Careful: f inverse is not one over f of x. The minus one means inverse, not a power.
+
+21
+00:02:12.082 --> 00:02:20.397
+Exam style. f of x is x squared minus four x plus five, for x at least k. Find the least k, and f inverse.
+
+22
+00:02:20.397 --> 00:02:25.576
+Complete the square: x minus two, squared, plus one. The vertex is two, one.
+
+23
+00:02:25.576 --> 00:02:31.438
+The curve falls, then rises. Keep only the right half, and f is one-one. So k is two.
+
+24
+00:02:31.438 --> 00:02:38.729
+Now invert. Write y equals f of x, and rearrange: x minus two, squared, equals y minus one.
+
+25
+00:02:38.729 --> 00:02:44.228
+Here x is at least two, so x minus two is not negative: take the positive root.
+
+26
+00:02:44.228 --> 00:02:50.858
+So f inverse of x is two plus the root of x minus one, for x at least one: the range of f.
+
+27
+00:02:50.858 --> 00:02:54.565
+Check: f of three is two, and f inverse of two is three.
+
+28
+00:02:54.565 --> 00:03:01.685
+Now transformations. Here is y equals f of x, with turning points at zero, two and two, minus two.
+
+29
+00:03:01.685 --> 00:03:07.163
+Add two outside: y equals f of x, plus two. Every output goes up two.
+
+30
+00:03:07.163 --> 00:03:13.771
+Now add the two inside instead: y equals f of x plus two. The graph moves two to the left.
+
+31
+00:03:13.771 --> 00:03:20.870
+Why left? At x equals minus two, the new graph gives f of zero. Inside the bracket, things work backwards.
+
+32
+00:03:20.870 --> 00:03:25.516
+So not two to the right, despite the plus sign: plus two inside means left.
+
+33
+00:03:25.516 --> 00:03:33.938
+Multiply outside: y equals two f of x doubles every output. That is a stretch parallel to the y axis, factor two.
+
+34
+00:03:33.938 --> 00:03:42.744
+Multiply inside: y equals f of two x squashes the graph sideways. A stretch parallel to the x axis, factor one half.
+
+35
+00:03:42.744 --> 00:03:49.160
+A minus sign outside, minus f of x, flips every output: a reflection in the x axis.
+
+36
+00:03:49.160 --> 00:03:54.552
+A minus sign inside, f of minus x, is a reflection in the y axis.
+
+37
+00:03:54.552 --> 00:04:00.712
+Combine them step by step. Two f of x plus one: one to the left, then a stretch, factor two.
+
+38
+00:04:00.712 --> 00:04:07.256
+To recap. Sketch the graph over the domain to find the range. And in f g of x, g acts first.
+
+39
+00:04:07.256 --> 00:04:15.336
+An inverse needs a one-one function: make x the subject, then swap. Its graph is the reflection in y equals x.
+
+40
+00:04:15.336 --> 00:04:21.752
+Outside the f acts on y; inside acts on x, backwards. Now try the practice questions.

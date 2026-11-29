@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.054
+Thirty students. Fourteen play tennis, eleven swim, and five do both. How many do neither?
+
+2
+00:00:06.054 --> 00:00:13.601
+Quick guess: fourteen plus eleven is twenty five, so five do neither. Wrong! The five who do both were counted twice.
+
+3
+00:00:13.601 --> 00:00:19.441
+A Venn diagram puts every student in exactly one region, so nobody is counted twice.
+
+4
+00:00:19.441 --> 00:00:24.897
+A set is a collection of things, called its elements. We list them inside curly brackets.
+
+5
+00:00:24.897 --> 00:00:30.588
+Each element is listed once. n of A is the number of elements in A: here, five.
+
+6
+00:00:30.588 --> 00:00:38.092
+A rule works too: the set of x such that x is a factor of twelve. That is one, two, three, four, six and twelve.
+
+7
+00:00:38.092 --> 00:00:43.463
+For whole numbers, this rule includes three but not seven: three, four, five and six.
+
+8
+00:00:43.463 --> 00:00:49.837
+The universal set, a curly E, holds everything in the question. Here, the numbers one to ten.
+
+9
+00:00:49.837 --> 00:00:55.891
+Let us draw a Venn diagram. A is the even numbers and B the multiples of three, up to ten.
+
+10
+00:00:55.891 --> 00:01:00.707
+The rectangle is the universal set, and each set is a circle inside it.
+
+11
+00:01:00.707 --> 00:01:06.825
+Start with the overlap. Six is even and a multiple of three, so it goes where the circles cross.
+
+12
+00:01:06.825 --> 00:01:13.369
+The rest of A goes in the rest of circle A: two, four, eight and ten. The rest of B: three and nine.
+
+13
+00:01:13.369 --> 00:01:19.060
+One, five and seven are in neither set. They go in the rectangle, outside both circles.
+
+14
+00:01:19.060 --> 00:01:26.202
+Every number appears exactly once. Two circles make four regions: A only, both, B only, and neither.
+
+15
+00:01:26.202 --> 00:01:29.845
+Same diagram. Now let us read the set symbols from it.
+
+16
+00:01:31.102 --> 00:01:36.814
+A intersection B means in both sets: the overlap. So A intersection B is just six.
+
+17
+00:01:36.814 --> 00:01:43.486
+A union B means in A or B, or both: the two whole circles. Six is listed once, not twice.
+
+18
+00:01:43.486 --> 00:01:50.926
+A dash, the complement of A, is everything not in A. That includes one, five and seven, outside both circles.
+
+19
+00:01:50.926 --> 00:01:57.321
+Symbols combine. A intersection B dash means in A, and not in B: two, four, eight and ten.
+
+20
+00:01:57.321 --> 00:02:03.439
+And the complement of A union B is everything outside both circles: one, five and seven.
+
+21
+00:02:03.439 --> 00:02:08.767
+Your turn, with the same diagram. List the elements of A dash intersection B.
+
+22
+00:02:16.767 --> 00:02:21.242
+Not in A, but in B: that is the rest of circle B. Three and nine.
+
+23
+00:02:21.242 --> 00:02:24.074
+One more. How many elements are in B dash?
+
+24
+00:02:31.074 --> 00:02:35.976
+Everything outside circle B. That is ten take away the three in B: seven.
+
+25
+00:02:35.976 --> 00:02:40.707
+Back to the thirty students. Now each region shows how many students it holds.
+
+26
+00:02:40.707 --> 00:02:43.795
+Always start with the overlap: five do both.
+
+27
+00:02:43.795 --> 00:02:51.257
+Fourteen play tennis, but five of those are in the overlap. So tennis only is fourteen take away five: nine.
+
+28
+00:02:51.257 --> 00:02:54.644
+Swimming only is eleven take away five: six.
+
+29
+00:02:54.644 --> 00:03:01.594
+That is twenty inside the circles, so the other ten do neither. Check: nine, five, six and ten make thirty.
+
+30
+00:03:01.594 --> 00:03:07.818
+Why was the quick guess wrong? Fourteen is the whole tennis circle; eleven is the whole swimming circle.
+
+31
+00:03:07.818 --> 00:03:13.381
+Adding them counts the overlap twice, once in each circle. Look: it is shaded twice.
+
+32
+00:03:13.381 --> 00:03:17.771
+So take the overlap away once: twenty students do at least one sport.
+
+33
+00:03:17.771 --> 00:03:24.742
+For any two sets: n of A union B is n of A plus n of B, minus n of A intersection B.
+
+34
+00:03:24.742 --> 00:03:32.908
+The same slip on a diagram: writing fourteen in tennis only. But fourteen includes the overlap, so tennis only is nine.
+
+35
+00:03:32.908 --> 00:03:41.138
+Exam style. Forty students: twenty five study French, twenty one study Spanish, and three study neither. How many study both?
+
+36
+00:03:41.138 --> 00:03:43.906
+We do not know the overlap, so call it x.
+
+37
+00:03:43.906 --> 00:03:51.005
+So French only is twenty five minus x, Spanish only is twenty one minus x, and three go outside.
+
+38
+00:03:51.005 --> 00:03:53.773
+The four regions make all forty students.
+
+39
+00:03:53.773 --> 00:03:58.717
+Collect like terms: forty nine minus x equals forty. So x is nine.
+
+40
+00:03:58.717 --> 00:04:03.725
+Check: sixteen, nine, twelve and three make forty. Nine students study both.
+
+41
+00:04:03.725 --> 00:04:10.419
+To recap. Intersection: in both sets. Union: in either set, or both. Complement: not in the set.
+
+42
+00:04:10.419 --> 00:04:17.198
+With numbers, fill in the overlap first, then subtract it from each total. The four regions make the total.
+
+43
+00:04:17.198 --> 00:04:19.433
+Now try the practice questions.

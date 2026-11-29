@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.486
+Degrees come from the number three hundred and sixty, chosen long ago. Mathematicians prefer a unit that comes from the circle itself.
+
+2
+00:00:08.486 --> 00:00:13.665
+Take a piece of string as long as the radius, and bend it along the edge of the circle.
+
+3
+00:00:13.665 --> 00:00:17.393
+The angle that this arc makes at the centre is one radian.
+
+4
+00:00:17.393 --> 00:00:26.177
+Lay more strings round the edge: about six of them fit, with a little left over, because the full turn is two pi, about six point two eight.
+
+5
+00:00:26.177 --> 00:00:33.319
+So a full turn is two pi radians, and a half turn is pi radians. That is the only conversion you need.
+
+6
+00:00:33.319 --> 00:00:40.909
+To change degrees into radians, multiply by pi over one hundred and eighty. Try a hundred and fifty degrees.
+
+7
+00:00:40.909 --> 00:00:44.765
+Cancel the common factor of thirty: five pi over six.
+
+8
+00:00:44.765 --> 00:00:54.275
+To go back, multiply by one hundred and eighty over pi. Two point four radians is about one hundred and thirty seven point five degrees.
+
+9
+00:00:54.275 --> 00:01:03.806
+Learn the friendly ones. Thirty degrees is pi over six, forty five is pi over four, sixty is pi over three, ninety is pi over two.
+
+10
+00:01:03.806 --> 00:01:07.876
+Your turn. Change three pi over four radians into degrees.
+
+11
+00:01:14.876 --> 00:01:21.783
+The pi cancels, leaving three times a hundred and eighty, over four. That is a hundred and thirty five degrees.
+
+12
+00:01:21.783 --> 00:01:29.778
+This slice of circle is a sector. The radius is four centimetres, and the angle at the centre is one point five radians.
+
+13
+00:01:29.778 --> 00:01:38.029
+One radian gives an arc as long as the radius. So one point five radians gives an arc one point five times as long.
+
+14
+00:01:38.029 --> 00:01:44.552
+In general, the arc length is r times theta, with theta in radians. Here that is six centimetres.
+
+15
+00:01:44.552 --> 00:01:51.075
+For the area, take the same fraction of the whole circle: theta over two pi, times pi r squared.
+
+16
+00:01:51.075 --> 00:01:54.889
+The pi cancels, and we are left with half r squared theta.
+
+17
+00:01:54.889 --> 00:01:59.663
+Half, times sixteen, times one point five: twelve square centimetres.
+
+18
+00:01:59.663 --> 00:02:06.549
+The perimeter includes both straight radii too: six plus four plus four, which is fourteen centimetres.
+
+19
+00:02:06.549 --> 00:02:14.267
+A common slip is using degrees in these formulas. A sector has radius five centimetres and angle sixty degrees.
+
+20
+00:02:14.267 --> 00:02:23.606
+Convert first. Sixty degrees is pi over three radians, so the arc is five pi over three: about five point two four centimetres.
+
+21
+00:02:23.606 --> 00:02:31.004
+Sense check: the whole circle is only about thirty one centimetres round, so an arc of three hundred was never possible.
+
+22
+00:02:31.004 --> 00:02:35.692
+Now a segment: the sliver between a chord and its arc. Here it is in pink.
+
+23
+00:02:35.692 --> 00:02:39.762
+The whole sector is too big. It is the segment plus a triangle.
+
+24
+00:02:39.762 --> 00:02:47.074
+The sector is half r squared theta. The triangle is half r squared sine theta, from half a b sine C.
+
+25
+00:02:47.074 --> 00:02:51.293
+Subtract, and take out half r squared: theta minus sine theta.
+
+26
+00:02:51.293 --> 00:02:55.533
+Remember: your calculator must be in radian mode for sine theta.
+
+27
+00:02:55.533 --> 00:03:03.891
+Exam style. The radius is ten centimetres, and the angle is one point two radians. Find the segment area, and its perimeter.
+
+28
+00:03:03.891 --> 00:03:06.510
+Quick check first. What is the arc length?
+
+29
+00:03:11.510 --> 00:03:14.620
+Ten times one point two: twelve centimetres.
+
+30
+00:03:14.620 --> 00:03:23.404
+The segment area is half, times a hundred, times one point two minus sine one point two. About thirteen point four square centimetres.
+
+31
+00:03:23.404 --> 00:03:31.506
+For the perimeter we need the chord. Split the triangle in two: the chord is two r sine of half theta, about eleven point three.
+
+32
+00:03:31.506 --> 00:03:37.005
+Add the arc: twelve plus eleven point three is twenty three point three centimetres.
+
+33
+00:03:37.005 --> 00:03:42.269
+To recap. Pi radians is a hundred and eighty degrees, and that converts anything.
+
+34
+00:03:42.269 --> 00:03:48.792
+With theta in radians, the arc length is r theta, and the sector area is half r squared theta.
+
+35
+00:03:48.792 --> 00:03:54.995
+A segment is a sector minus a triangle. Always check that your calculator is in radians.

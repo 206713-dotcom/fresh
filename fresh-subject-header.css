@@ -14,6 +14,22 @@
   font-family: system-ui, sans-serif;
   line-height: 1.2;
 }
+.fresh-subject-bar:has(> .fresh-subject-return) {
+  grid-template-columns: minmax(96px, 1fr) minmax(0, auto) minmax(96px, 1fr);
+}
+.fresh-subject-bar .fresh-subject-return {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  color: inherit;
+  font-size: clamp(.75rem, 2.2vw, .95rem);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  white-space: nowrap;
+}
+.fresh-subject-bar .fresh-subject-return:hover { color: #446a4e; }
 .fresh-subject-bar .fresh-subject-logo {
   display: grid;
   place-items: center;

@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.608
+A biscuit maker cannot weigh every biscuit. So she weighs a sample, and learns about the whole population.
+
+2
+00:00:06.608 --> 00:00:14.304
+A good sample is random: every biscuit has the same chance of being picked. Volunteers, or the first few, are biased.
+
+3
+00:00:14.304 --> 00:00:17.904
+To pick fairly, number the members and use random numbers.
+
+4
+00:00:17.904 --> 00:00:24.128
+Suppose biscuit masses follow a bell curve, with mean fifty grams and standard deviation ten.
+
+5
+00:00:24.128 --> 00:00:30.160
+Weigh four biscuits and find their mean. That is one number, and a different sample gives a different mean.
+
+6
+00:00:30.160 --> 00:00:36.790
+Repeat again and again. The means cluster around the same centre, but more tightly than single biscuits.
+
+7
+00:00:36.790 --> 00:00:43.313
+So the sample mean is itself a random variable, and its average is mu, the same as the population.
+
+8
+00:00:43.313 --> 00:00:50.775
+Its variance is sigma squared over n. The standard deviation, sigma over root n, is called the standard error.
+
+9
+00:00:50.775 --> 00:00:55.698
+Take four times as many biscuits, sixteen, and the curve is half as wide.
+
+10
+00:00:55.698 --> 00:01:02.882
+Not every population is a bell. This one is skewed: lots of small values and a long tail of large ones.
+
+11
+00:01:02.882 --> 00:01:06.632
+Take many samples of twenty five from it, and find each mean.
+
+12
+00:01:06.632 --> 00:01:10.872
+The means form a bell, centred on the population mean, which is two.
+
+13
+00:01:10.872 --> 00:01:19.230
+That is the central limit theorem: for a large sample, the sample mean is approximately normal, whatever the population looks like.
+
+14
+00:01:19.230 --> 00:01:29.124
+Bag masses are normal: mean five hundred grams, standard deviation twelve. Find the chance that nine bags have a mean below four hundred and ninety four.
+
+15
+00:01:29.124 --> 00:01:36.436
+The sample mean has variance one hundred and forty four over nine, which is sixteen. So the standard error is four.
+
+16
+00:01:36.436 --> 00:01:40.292
+Mark four hundred and ninety four, and shade everything below it.
+
+17
+00:01:40.292 --> 00:01:48.138
+Standardise with the standard error. Six below the mean is one and a half standard errors, so z is minus one point five.
+
+18
+00:01:48.138 --> 00:01:56.069
+The tables give point nine three three two for one point five. By symmetry, one minus that: point zero six six eight.
+
+19
+00:01:56.069 --> 00:02:04.021
+Your turn. The population standard deviation is twenty, and the sample size is one hundred. What is the standard error?
+
+20
+00:02:11.021 --> 00:02:14.685
+Twenty over root one hundred is twenty over ten: two.
+
+21
+00:02:14.685 --> 00:02:22.424
+Usually mu and sigma are unknown, so we estimate them. The sample mean x bar is an unbiased estimate of mu.
+
+22
+00:02:22.424 --> 00:02:31.806
+For the variance, divide by n minus one, not n. A sample sits closer to its own mean than the true one, so dividing by n is too small.
+
+23
+00:02:31.806 --> 00:02:37.753
+Example. Eight values, with total ninety six, and sum of squares twelve hundred and sixty four.
+
+24
+00:02:37.753 --> 00:02:45.577
+The mean is ninety six over eight, which is twelve. Then twelve sixty four, minus eight times twelve squared, over seven.
+
+25
+00:02:45.577 --> 00:02:49.049
+That is one hundred and twelve over seven: sixteen.
+
+26
+00:02:49.049 --> 00:02:55.124
+The common slip is dividing by eight. That gives fourteen: too small, a biased estimate.
+
+27
+00:02:55.124 --> 00:03:03.695
+A confidence interval is a range of believable values for mu. Start with the curve of the sample mean, measured in standard errors.
+
+28
+00:03:03.695 --> 00:03:09.450
+Ninety five percent of the area lies within one point nine six standard errors of the middle.
+
+29
+00:03:09.450 --> 00:03:17.765
+So x bar is usually within one point nine six standard errors of mu. Turn that round: mu is within that distance of x bar.
+
+30
+00:03:17.765 --> 00:03:26.165
+Other levels use other z values: one point six four five for ninety percent, two point five seven six for ninety nine.
+
+31
+00:03:26.165 --> 00:03:31.003
+Example. Sigma is six, thirty six readings, mean forty one point five.
+
+32
+00:03:31.003 --> 00:03:37.270
+The standard error is six over six, one. So the margin is one point nine six times one.
+
+33
+00:03:37.270 --> 00:03:42.406
+The interval runs from thirty nine point five four to forty three point four six.
+
+34
+00:03:42.406 --> 00:03:45.836
+Here is the true mean, mu. It is fixed, but unknown.
+
+35
+00:03:45.836 --> 00:03:49.500
+Each sample gives its own interval. Here are the first five.
+
+36
+00:03:49.500 --> 00:03:54.274
+Five more. Again most catch mu. Only the pink one from before missed it.
+
+37
+00:03:54.274 --> 00:04:01.096
+So ninety five percent describes the method: in the long run, nineteen in twenty such intervals catch mu.
+
+38
+00:04:01.096 --> 00:04:10.179
+Recap. The sample mean has mean mu and standard error sigma over root n, and is normal for large samples or a normal population.
+
+39
+00:04:10.179 --> 00:04:13.694
+Estimate the variance by dividing by n minus one.
+
+40
+00:04:13.694 --> 00:04:18.361
+A confidence interval goes z standard errors either side of x bar.
+
+41
+00:04:18.361 --> 00:04:25.076
+For a proportion, use p hat, plus or minus z root p hat times one minus p hat, over n.

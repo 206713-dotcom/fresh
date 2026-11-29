@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.891
+A culture of bacteria is counted every hour. Two hundred cells at the start, three hundred after one hour, four hundred and fifty after two.
+
+2
+00:00:08.891 --> 00:00:15.905
+How many cells after three hours? To predict, we need a rule that fits the data. That rule is called a model.
+
+3
+00:00:15.905 --> 00:00:22.769
+Good modelling follows one cycle: choose a model, fit it, test it against real data, and use it with care.
+
+4
+00:00:22.769 --> 00:00:29.847
+Look at how the values change. Five, nine, thirteen, seventeen. The same amount is added every time.
+
+5
+00:00:29.847 --> 00:00:37.565
+A constant difference means a linear model. It starts at five and adds four each step: y equals five plus four t.
+
+6
+00:00:37.565 --> 00:00:45.453
+Now two hundred, three hundred, four hundred and fifty. The differences are a hundred, then a hundred and fifty. Not constant.
+
+7
+00:00:45.453 --> 00:00:54.088
+Try dividing instead. Three hundred over two hundred is one point five, and four fifty over three hundred is also one point five.
+
+8
+00:00:54.088 --> 00:01:01.592
+A constant multiplier means an exponential model: N equals two hundred times one point five to the power t.
+
+9
+00:01:01.592 --> 00:01:07.048
+Plot the model on the same axes as the data. The curve passes through all three points.
+
+10
+00:01:07.048 --> 00:01:13.464
+Now predict. After three hours, t is three, so N is two hundred times one point five cubed.
+
+11
+00:01:13.464 --> 00:01:20.392
+One point five cubed is three point three seven five. The model predicts six hundred and seventy five cells.
+
+12
+00:01:20.392 --> 00:01:28.366
+Three hours is beyond our data, which stopped at two. Going outside the data is extrapolation, so we must test the answer.
+
+13
+00:01:28.366 --> 00:01:35.166
+We count the culture after three hours and find seven hundred and fifty cells. That is the observed value.
+
+14
+00:01:35.166 --> 00:01:43.225
+The residual is observed minus predicted. Seven hundred and fifty minus six hundred and seventy five is seventy five.
+
+15
+00:01:43.225 --> 00:01:52.351
+A positive residual means the model predicted too low. Seventy five out of seven hundred and fifty is ten percent, so the fit is fair.
+
+16
+00:01:52.351 --> 00:01:58.682
+Your turn. A model predicts forty two. The observed value is forty seven. Find the residual.
+
+17
+00:02:05.682 --> 00:02:11.928
+Forty seven minus forty two is five. Observed minus predicted, never the other way round.
+
+18
+00:02:11.928 --> 00:02:20.094
+An exam question. A tank drains. Measurements in the first eight minutes fit the model V equals sixty minus five t litres.
+
+19
+00:02:20.094 --> 00:02:26.980
+At six minutes the model says sixty minus thirty, which is thirty litres. The tank actually held thirty three.
+
+20
+00:02:26.980 --> 00:02:34.612
+The residual is thirty three minus thirty, which is three litres. That is small, so the model fits well inside the data.
+
+21
+00:02:34.612 --> 00:02:42.180
+When does the model say the tank is empty? Set sixty minus five t equal to zero. That gives t equals twelve.
+
+22
+00:02:42.180 --> 00:02:49.556
+Twelve minutes lies beyond our data, so it is extrapolation. It is an estimate, because the flow might slow down.
+
+23
+00:02:49.556 --> 00:02:57.530
+Push on to fifteen minutes and the model gives minus fifteen litres. A tank cannot hold negative water, so the model has failed.
+
+24
+00:02:57.530 --> 00:03:04.053
+Always say why. The model assumes a steady flow, which stops once the tank is empty at twelve minutes.
+
+25
+00:03:04.053 --> 00:03:12.389
+Three slips to avoid. First, flipping the residual. Predicted minus observed gives minus five, which has the wrong sign.
+
+26
+00:03:12.389 --> 00:03:20.789
+Second, using a linear model when values multiply. Eighty, a hundred and twenty, a hundred and eighty add forty, then sixty.
+
+27
+00:03:20.789 --> 00:03:27.547
+Third, trusting a prediction far outside the data. A model is only tested where measurements exist.
+
+28
+00:03:27.547 --> 00:03:33.174
+To recap. Constant difference means linear. Constant multiplier means exponential.
+
+29
+00:03:33.174 --> 00:03:37.222
+Test the model: the residual is observed minus predicted.
+
+30
+00:03:37.222 --> 00:03:45.708
+Finally, inside the data is interpolation and safe. Outside it is extrapolation, so name the limit that could make it fail.

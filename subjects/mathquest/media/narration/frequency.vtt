@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.950
+Here is a spinner with five sections, one of them red. Is it fair? You cannot tell by looking. You have to test it.
+
+2
+00:00:06.950 --> 00:00:10.358
+Spin it thirty times. Red comes up twelve times.
+
+3
+00:00:10.358 --> 00:00:14.726
+The fraction of trials where red happened is called the relative frequency.
+
+4
+00:00:14.726 --> 00:00:21.057
+Twelve out of thirty. Divide top and bottom by six, and that is two fifths, or zero point four.
+
+5
+00:00:21.057 --> 00:00:28.945
+If it were fair, one in five would be red, which is zero point two. So is zero point four a worry? Thirty spins is not many.
+
+6
+00:00:28.945 --> 00:00:36.001
+Let us keep spinning and plot the relative frequency as we go. After ten spins it is zero point five.
+
+7
+00:00:36.001 --> 00:00:41.607
+After twenty spins, zero point three five. After fifty, zero point three four.
+
+8
+00:00:41.607 --> 00:00:47.725
+After a hundred, two hundred and five hundred spins, it hardly moves: about zero point three.
+
+9
+00:00:47.725 --> 00:00:55.763
+The points wobble at first, then settle near zero point three. So this spinner is biased towards red: not the fair one in five.
+
+10
+00:00:55.763 --> 00:01:01.134
+That is the key idea. The more trials, the better the estimate of the probability.
+
+11
+00:01:01.134 --> 00:01:09.833
+Now trust that the probability of red is zero point three. Picture ten spins as ten boxes. On average, three of them are red.
+
+12
+00:01:09.833 --> 00:01:15.012
+Three hundred spins is thirty groups of ten. Thirty groups, with three reds in each.
+
+13
+00:01:15.012 --> 00:01:21.471
+So we expect thirty times three, which is ninety reds. That is zero point three times three hundred.
+
+14
+00:01:21.471 --> 00:01:26.586
+The rule: expected frequency is the probability times the number of trials.
+
+15
+00:01:26.586 --> 00:01:34.240
+Example. A spinner lands on purple twenty seven times in ninety spins. Estimate the purples in three hundred spins.
+
+16
+00:01:34.240 --> 00:01:41.275
+Step one, use the experiment to estimate the probability. Twenty seven over ninety is zero point three.
+
+17
+00:01:41.275 --> 00:01:47.585
+Step two, multiply by the new number of spins. Zero point three times three hundred is ninety.
+
+18
+00:01:47.585 --> 00:01:54.876
+Your turn. A bus was late on eighteen of seventy two days. Estimate the late days in one hundred and eighty days.
+
+19
+00:02:06.876 --> 00:02:13.100
+Eighteen over seventy two is a quarter. A quarter of a hundred and eighty is forty five days.
+
+20
+00:02:13.100 --> 00:02:18.300
+Expected does not mean certain. We expected ninety reds in three hundred spins.
+
+21
+00:02:18.300 --> 00:02:23.372
+Spin them for real and you might get eighty four. Close to ninety, but not equal.
+
+22
+00:02:23.372 --> 00:02:29.063
+Chance always wobbles a little. Expected frequency is an average over many repeats.
+
+23
+00:02:29.063 --> 00:02:34.071
+A fair spinner gives every outcome the same chance. A biased one favours some.
+
+24
+00:02:34.071 --> 00:02:39.442
+A random sample gives everyone in the population the same chance of being chosen.
+
+25
+00:02:39.442 --> 00:02:50.146
+Exam style. A factory tests a random sample of a hundred and fifty bulbs. Six are faulty. It makes eight thousand bulbs. Estimate how many are not faulty.
+
+26
+00:02:50.146 --> 00:02:57.032
+First, the relative frequency of faulty bulbs: six over a hundred and fifty, which is zero point oh four.
+
+27
+00:02:57.032 --> 00:03:03.512
+Expected faulty bulbs: zero point oh four times eight thousand, which is three hundred and twenty.
+
+28
+00:03:03.512 --> 00:03:08.584
+But the question asks for bulbs that are not faulty. Subtract from eight thousand.
+
+29
+00:03:08.584 --> 00:03:12.547
+Always reread the question, so you answer the one that was asked.
+
+30
+00:03:12.547 --> 00:03:20.883
+Mistake one: dividing the wrong way round. Thirty over twelve gives two point five, but a probability is never bigger than one.
+
+31
+00:03:20.883 --> 00:03:24.121
+Trials go on the bottom: twelve over thirty.
+
+32
+00:03:24.121 --> 00:03:30.900
+Mistake two: averaging two batches. Fourteen of fifty and twenty two of seventy have different sizes.
+
+33
+00:03:30.900 --> 00:03:36.911
+Add the successes, add the trials: thirty six over a hundred and twenty is zero point three.
+
+34
+00:03:36.911 --> 00:03:42.879
+To recap. Relative frequency is the number of successes divided by the number of trials.
+
+35
+00:03:42.879 --> 00:03:46.501
+The more trials, the better it estimates the probability.
+
+36
+00:03:46.501 --> 00:03:50.720
+Expected frequency is probability times the number of trials.
+
+37
+00:03:50.720 --> 00:03:54.918
+And it is an estimate, not a promise. Now try some for yourself.

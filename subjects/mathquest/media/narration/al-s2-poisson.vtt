@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.928
+Calls reach a help line at random, about two an hour. Some hours there are none, some hours there are five.
+
+2
+00:00:06.928 --> 00:00:13.920
+Record the number of calls in lots of hours and a pattern appears. These bars show how likely each count is.
+
+3
+00:00:13.920 --> 00:00:19.803
+This is the Poisson distribution. It counts how many random events fall in a fixed interval.
+
+4
+00:00:19.803 --> 00:00:25.963
+It needs three conditions. Events happen singly, independently, and at a constant average rate.
+
+5
+00:00:25.963 --> 00:00:31.398
+A strict timetable fails the test, and so does a rush hour where the rate keeps changing.
+
+6
+00:00:31.398 --> 00:00:38.710
+The chance of exactly r events is e to the minus lambda, times lambda to the r, all over r factorial.
+
+7
+00:00:38.710 --> 00:00:47.196
+Take lambda equal to two and r equal to zero. Anything to the power zero is one, so the answer is just e to the minus two.
+
+8
+00:00:47.196 --> 00:00:53.911
+Now r equals two. Two squared over two factorial is two, so the chance is two e to the minus two.
+
+9
+00:00:53.911 --> 00:00:59.410
+Here is a neat fact. For a Poisson variable, the mean and the variance are both lambda.
+
+10
+00:00:59.410 --> 00:01:03.821
+Lambda must match the interval. Two an hour means six in three hours.
+
+11
+00:01:03.821 --> 00:01:10.557
+Compared with mean two, these bars sit further right and are more spread out, because the variance is six as well.
+
+12
+00:01:10.557 --> 00:01:16.163
+So the first job in every question is to find lambda for the interval you are asked about.
+
+13
+00:01:16.163 --> 00:01:22.750
+Cars pass a camera at random, four an hour. Find the probability that at least two pass in thirty minutes.
+
+14
+00:01:22.750 --> 00:01:25.860
+Thirty minutes is half an hour, so lambda is two.
+
+15
+00:01:25.860 --> 00:01:30.570
+At least two means two, three, four, and on for ever. Far too many terms.
+
+16
+00:01:30.570 --> 00:01:34.938
+So use the complement. One, minus the chance of zero or one.
+
+17
+00:01:34.938 --> 00:01:40.032
+P of zero is e to the minus two. P of one is two e to the minus two.
+
+18
+00:01:40.032 --> 00:01:48.624
+Together, three e to the minus two, which is about zero point four zero six. One minus that is zero point five nine four.
+
+19
+00:01:48.624 --> 00:01:53.120
+Your turn. Lambda is three. Find the chance of exactly one event.
+
+20
+00:02:01.120 --> 00:02:07.451
+Lambda to the one is three, so the answer is three e to the minus three: zero point one four nine.
+
+21
+00:02:07.451 --> 00:02:15.339
+Take a binomial with a hundred trials and chance zero point zero two of success. These blue bars are its probabilities.
+
+22
+00:02:15.339 --> 00:02:22.225
+Now lay a Poisson with the same mean, np equals two, beside it. The pink bars are almost identical.
+
+23
+00:02:22.225 --> 00:02:28.001
+This works when n is large, over fifty, and p is small, so that n p is under five.
+
+24
+00:02:28.001 --> 00:02:34.183
+Then the binomial is close to a Poisson with mean np. Use n p, never p on its own.
+
+25
+00:02:34.183 --> 00:02:39.405
+When lambda is large, over fifteen, the bars form a bell. Here lambda is twenty.
+
+26
+00:02:39.405 --> 00:02:43.325
+A normal curve with mean twenty and variance twenty fits it well.
+
+27
+00:02:43.325 --> 00:02:50.808
+To find the chance that X is more than twenty five, count from the edge of the bar for twenty six, at twenty five and a half.
+
+28
+00:02:50.808 --> 00:02:58.227
+Two independent Poisson counts add to a Poisson. Calls with mean two plus emails with mean three give mean five.
+
+29
+00:02:58.227 --> 00:03:07.822
+So the chance of exactly four in total is five to the four over four factorial, times e to the minus five. About zero point one seven five.
+
+30
+00:03:07.822 --> 00:03:14.580
+Two percent of bolts are faulty. A box has a hundred and fifty. Estimate the chance of at most two faulty.
+
+31
+00:03:14.580 --> 00:03:20.698
+The number of trials is large and p is small, so use a Poisson with mean np, which is three.
+
+32
+00:03:20.698 --> 00:03:25.621
+At most two means zero, one or two. Take out the common e to the minus three.
+
+33
+00:03:25.621 --> 00:03:30.032
+Eight and a half e to the minus three: about zero point four two three.
+
+34
+00:03:30.032 --> 00:03:35.958
+Mistake one: forgetting to scale. Two an hour is not lambda equals two for three hours.
+
+35
+00:03:35.958 --> 00:03:41.606
+Mistake two: an off by one slip. At least three is one minus the chance of at most two.
+
+36
+00:03:41.606 --> 00:03:46.614
+Mistake three: using p as the mean. The Poisson mean is n times p.
+
+37
+00:03:46.614 --> 00:03:54.716
+Recap. Random, single, independent events at a constant rate give a Poisson count. Find lambda for the interval first.
+
+38
+00:03:54.716 --> 00:03:59.191
+Mean and variance are both lambda. For at least, use the complement.
+
+39
+00:03:59.191 --> 00:04:06.247
+Independent Poissons add, and a binomial with n large and p small is close to Poisson with mean n p.

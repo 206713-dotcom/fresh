@@ -68,6 +68,9 @@
       ".ecv-unit{margin-bottom:26px}",
       ".ecv-unit-head{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;border-bottom:2px solid var(--ecv-line);padding-bottom:8px}",
       ".ecv-unit-head h2{font-size:17px;font-weight:800}.ecv-unit-head span{font:700 11px ui-monospace,monospace;color:#64748b}",
+      ".ecv-subhead{display:flex;align-items:baseline;gap:8px;margin:18px 0 10px;border-bottom:1px solid var(--ecv-line);padding-bottom:6px}",
+      ".ecv-subhead h3{font-size:14px;font-weight:800;color:var(--surface-text,#192e28)}",
+      ".ecv-subhead span{font:700 11px ui-monospace,monospace;color:#64748b}",
       ".ecv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}",
       ".ecv-card{border:1px solid var(--ecv-line);border-radius:16px;background:var(--surface-panel,#fff);padding:15px;display:flex;flex-direction:column;gap:9px;box-shadow:0 2px 8px rgba(15,23,42,.04)}",
       ".dark .ecv-card{background:#131e18;border-color:#2c3d34}",
@@ -83,6 +86,7 @@
       ".ecv-watch{width:100%;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:800;padding:9px;cursor:pointer}",
       ".ecv-watch:hover{background:#1e40af}.ecv-watch[data-done=\"1\"]{background:#0f766e}",
       ".ecv-overlay{position:fixed;inset:0;z-index:9999;background:rgba(4,9,20,.92);display:flex;align-items:center;justify-content:center;padding:16px}",
+      ".ecv-overlay [hidden]{display:none!important}",
       ".ecv-player{width:min(1180px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#0d1729;border:1px solid #273a56;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55);color:#f1f5f9}",
       ".ecv-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #22334c}",
       ".ecv-player-head strong{font-size:14px}.ecv-player-head small{display:block;color:#94a3b8;font-size:10px;margin-top:2px}",
@@ -101,6 +105,7 @@
       ".ecv-scenes i{flex:1;background:#243449;border-radius:3px;cursor:pointer;display:block}",
       ".ecv-scenes i[data-cur=\"1\"]{background:#38bdf8}.ecv-scenes i[data-seen=\"1\"]{background:#0e7490}",
       ".ecv-quiz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,12,24,.9);line-height:1.5;padding:24px}",
+      ".ecv-quiz[hidden]{display:none}",
       ".ecv-quiz-box{width:min(620px,100%);background:#101d31;border:1px solid #2a3f5c;border-radius:16px;padding:20px;text-align:center}",
       ".ecv-quiz-box h4{font-size:17px;margin-bottom:12px}",
       ".ecv-opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border-radius:9px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:12px;cursor:pointer;font-weight:650}",
@@ -118,6 +123,55 @@
 
   /* ------------------------------------------------------- library rendering */
   function progressFor(id) { return state.progress[id] || {}; }
+
+  /* The old library used to be built from videos_manifest.json alone (25).
+     Merge the syllabus-point catalogue in once, originals FIRST so existing
+     ids / chapter matches keep priority, and tag the added 61 with a syl flag.
+     This mirrors learn/site/app.js toVideo(v, true) + loadVideos(). EC.load
+     caches, so build a fresh view model instead of mutating the cached manifest. */
+  function adoptCatalogues(manifest, syllabus) {
+    var originals = (manifest && manifest.videos) || [];
+    var points = (syllabus && syllabus.videos) || [];
+    var merged = originals.filter(function (v) { return !v.syl; }).slice();
+    points.forEach(function (v) {
+      var copy = {};
+      Object.keys(v).forEach(function (k) { copy[k] = v[k]; });
+      copy.syl = true;
+      merged.push(copy);
+    });
+    var view = {};
+    Object.keys(manifest || {}).forEach(function (k) { view[k] = manifest[k]; });
+    view.videos = merged;
+    view.topic_count = originals.length;
+    view.syllabus_count = points.length;
+    state.manifest = view;
+    state.byId = {};
+    merged.forEach(function (v) { state.byId[v.video_id] = v; });
+    syncNavCount();
+    return view;
+  }
+  /* A missing syllabus file must degrade to the manifest, never kill the tab. */
+  function loadCatalogues() {
+    return Promise.all([
+      EC.load("videos_manifest"),
+      EC.load("syllabus_videos").catch(function () { return { videos: [] }; })
+    ]).then(function (files) { return adoptCatalogues(files[0], files[1]); });
+  }
+  function catalogueCount() { return state.manifest && state.manifest.videos ? state.manifest.videos.length : 0; }
+  function chapterCompare(a, b) {
+    var x = String((a && a.chapter_code) || "").split(".");
+    var y = String((b && b.chapter_code) || "").split(".");
+    for (var i = 0; i < Math.max(x.length, y.length); i++) {
+      var d = (Number(x[i]) || 0) - (Number(y[i]) || 0);
+      if (d) return d;
+    }
+    return String((a && a.video_id) || "").localeCompare(String((b && b.video_id) || ""));
+  }
+  function syncNavCount() {
+    $$('.site-mobile-navigation [data-nav="videos"]').forEach(function (btn) {
+      btn.textContent = "▶ Concept videos (" + catalogueCount() + ")";
+    });
+  }
   function buildFilters() {
     var out = ['<div class="ecv-filters" role="group" aria-label="Filter videos by unit">'];
     out.push('<button type="button" class="ecv-chip" data-unit="0" data-on="' + (state.filter === 0 ? 1 : 0) + '">All 6 units</button>');
@@ -130,11 +184,12 @@
 
   function card(v) {
     var pr = progressFor(v.video_id);
-    var tags = (v.scenes[0] && v.scenes[0].syllabus_concepts_tagged || []).slice(0, 3);
+    var scenes = v.scenes || [];
+    var tags = (scenes[0] && scenes[0].syllabus_concepts_tagged || []).slice(0, 3);
     var obj = (v.learning_objectives || [])[0] || "";
     return '<article class="ecv-card" data-video="' + esc(v.video_id) + '">' +
-      '<div class="ecv-card-top"><span class="ecv-code">' + esc(v.video_id) + ' · ' + esc(v.chapter_code) + '</span>' +
-      '<span class="ecv-dur">' + v.target_duration_sec + 's · ' + v.scenes.length + ' scenes</span></div>' +
+      '<div class="ecv-card-top"><span class="ecv-code">' + esc(v.video_id) + ' · ' + esc(v.chapter_code) + (v.syl ? ' · point' : '') + '</span>' +
+      '<span class="ecv-dur">' + v.target_duration_sec + 's · ' + scenes.length + ' scenes</span></div>' +
       '<h3>' + esc(v.video_title) + '</h3>' +
       '<p class="ecv-obj">' + esc(obj) + '</p>' +
       '<div class="ecv-tags">' + tags.map(function (t) { return '<span class="ecv-tag">' + esc(t) + '</span>'; }).join("") + '</div>' +
@@ -144,7 +199,9 @@
 
   function libraryHTML() {
     var vids = state.manifest.videos || [];
-    var shown = state.filter ? vids.filter(function (v) { return v.unit_number === state.filter; }) : vids;
+    var originals = vids.filter(function (v) { return !v.syl; }).length;
+    var points = vids.length - originals;
+    var shown = state.filter ? vids.filter(function (v) { return Number(v.unit_number) === state.filter; }) : vids;
     var done = vids.filter(function (v) { return progressFor(v.video_id).completed; }).length;
     var out = [];
     out.push('<section class="ecv-root">');
@@ -152,7 +209,7 @@
       '<h1>Concept-visualization video library</h1>' +
       '<p>Abstract textbook definitions become animated business simulations: cost pipes, break-even crosshairs, org-chart collapses, product-life-cycle curves and cash-flow streams. Every package passed the syllabus, visual/math and deterministic gatekeeper audits.</p>' +
       '<div class="ecv-stats"><span class="ecv-stat">' + vids.length + ' videos</span>' +
-      '<span class="ecv-stat">6 units · 25 chapters</span>' +
+      '<span class="ecv-stat">6 units · ' + originals + ' topic videos · ' + points + ' syllabus point videos</span>' +
       '<span class="ecv-stat">3–5 min each</span>' +
       '<span class="ecv-stat">' + done + ' completed</span></div></div>');
     out.push(buildFilters());
@@ -160,11 +217,21 @@
       out.push('<div class="ecv-empty">No videos in this unit yet.</div>');
     } else {
       for (var u = 1; u <= 6; u++) {
-        var group = shown.filter(function (v) { return v.unit_number === u; });
+        var group = shown.filter(function (v) { return Number(v.unit_number) === u; });
         if (!group.length) continue;
+        /* Originals first, then the syllabus point videos in chapter order —
+           the same grouping/count labels as learn/site/app.js vFilms(). */
+        var topic = group.filter(function (v) { return !v.syl; });
+        var syl = group.filter(function (v) { return !!v.syl; }).sort(chapterCompare);
         out.push('<div class="ecv-unit"><div class="ecv-unit-head"><h2>Unit ' + u + ': ' + esc(UNIT_TITLES[u]) + '</h2>' +
           '<span>' + group.length + ' videos</span></div><div class="ecv-grid">' +
-          group.map(card).join("") + '</div></div>');
+          topic.map(card).join("") + '</div>');
+        if (syl.length) {
+          out.push('<div class="ecv-subhead"><h3>Syllabus point videos</h3>' +
+            '<span>' + syl.length + ' in this unit</span></div><div class="ecv-grid">' +
+            syl.map(card).join("") + '</div>');
+        }
+        out.push('</div>');
       }
     }
     out.push('</section>');
@@ -2816,6 +2883,7 @@
       ".ecv-watch{width:100%;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-size:12px;font-weight:800;padding:9px;cursor:pointer}",
       ".ecv-watch:hover{background:#1e40af}.ecv-watch[data-done=\"1\"]{background:#0f766e}",
       ".ecv-overlay{position:fixed;inset:0;z-index:9999;background:rgba(4,9,20,.92);display:flex;align-items:center;justify-content:center;padding:16px}",
+      ".ecv-overlay [hidden]{display:none!important}",
       ".ecv-player{width:min(1180px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:#0d1729;border:1px solid #273a56;border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.55);color:#f1f5f9}",
       ".ecv-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid #22334c}",
       ".ecv-player-head strong{font-size:14px}.ecv-player-head small{display:block;color:#94a3b8;font-size:10px;margin-top:2px}",
@@ -2834,6 +2902,7 @@
       ".ecv-scenes i{flex:1;background:#243449;border-radius:3px;cursor:pointer;display:block}",
       ".ecv-scenes i[data-cur=\"1\"]{background:#38bdf8}.ecv-scenes i[data-seen=\"1\"]{background:#0e7490}",
       ".ecv-quiz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,12,24,.9);line-height:1.5;padding:24px}",
+      ".ecv-quiz[hidden]{display:none}",
       ".ecv-quiz-box{width:min(620px,100%);background:#101d31;border:1px solid #2a3f5c;border-radius:16px;padding:20px;text-align:center}",
       ".ecv-quiz-box h4{font-size:17px;margin-bottom:12px}",
       ".ecv-opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border-radius:9px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:12px;cursor:pointer;font-weight:650}",
@@ -4805,7 +4874,20 @@
     if (audioEl.readyState >= 1 && isFinite(audioEl.duration)) applySeek();
     else audioEl.onloadedmetadata = applySeek;
   }
+  /* Progress used to be hydrated only by the videos-view render(). Entry paths
+     that bypass render() (checklist ECBizVideo.open/openObject, the lesson
+     button, an early deep link) opened the player with the in-memory {} and a
+     later saveProgress() wrote that {} back, wiping stored watch progress.
+     Hydrate at the entry point and again at the write point so no save can ever
+     clobber the store. */
+  function hydrateProgress() {
+    function asMap(v) { return (v && typeof v === "object" && !Array.isArray(v)) ? v : {}; }
+    if (asMap(state.progress) === state.progress && Object.keys(state.progress).length) return;
+    state.progress = asMap(EC.store.get(PROGRESS_KEY, {}));
+  }
+
   function saveProgress(video, t, completed) {
+    hydrateProgress();
     var pr = progressFor(video.video_id);
     pr.watched_sec = Math.max(pr.watched_sec || 0, Math.round(t));
     if (completed) pr.completed = true;
@@ -4816,6 +4898,7 @@
 
   function openPlayer(video) {
     if (!video) return;
+    hydrateProgress();
     closePlayer();
     ensureStyles();
     var overlay = document.createElement("div");
@@ -5074,12 +5157,19 @@
   function videoForLesson(lesson) {
     if (!lesson || !state.manifest) return null;
     var codes = (lesson.syllabusCodes || [lesson.id]);
+    var vids = state.manifest.videos || [];
     for (var i = 0; i < codes.length; i++) {
       var code = String(codes[i]);
       var id = LESSON_VIDEO_MAP[code] || ("VID_U" + code.split(".")[0] + "_" + code.split(".")[1]);
       if (state.byId[id]) return state.byId[id];
-      var byChapter = state.manifest.videos.filter(function (v) { return v.chapter_code === code; })[0];
+      var byChapter = vids.filter(function (v) { return v.chapter_code === code; })[0];
       if (byChapter) return byChapter;
+      /* Point videos carry three-level codes (e.g. 1.1.2) belonging to a
+         lesson's two-level chapter — the new site uses the same prefix match. */
+      var byPrefix = vids.filter(function (v) {
+        return !!v.syl && String(v.chapter_code || "").indexOf(code + ".") === 0;
+      }).sort(chapterCompare)[0];
+      if (byPrefix) return byPrefix;
     }
     return null;
   }
@@ -5124,7 +5214,7 @@
       m.type = "button";
       m.className = "w-full text-left px-3 py-2 rounded-lg text-xs font-bold text-[#0F2042] dark:text-sky-300";
       m.setAttribute("data-nav", "videos");
-      m.textContent = "▶ Concept videos (25)";
+      m.textContent = "▶ Concept videos (" + catalogueCount() + ")";
       mobile.insertBefore(m, mobile.firstChild);
     }
   }
@@ -5158,10 +5248,7 @@
       title: "Concept videos",
       render: function (main, params) {
         installNav();
-        return EC.load("videos_manifest").then(function (manifest) {
-          state.manifest = manifest;
-          state.byId = {};
-          (manifest.videos || []).forEach(function (v) { state.byId[v.video_id] = v; });
+        return loadCatalogues().then(function () {
           state.progress = EC.store.get(PROGRESS_KEY, {}) || {};
           drawLibrary(main);
           var id = params && params.get ? params.get("id") : null;
@@ -5185,12 +5272,9 @@
       };
     }
     installNav();
-    /* Prefetch the manifest so the chapter study view can show its "watch
-       video" action without first visiting the library. */
-    EC.load("videos_manifest").then(function (manifest) {
-      state.manifest = manifest;
-      state.byId = {};
-      (manifest.videos || []).forEach(function (v) { state.byId[v.video_id] = v; });
+    /* Prefetch both catalogues so the chapter study view can show its "watch
+       video" action (including point videos) without first visiting the library. */
+    loadCatalogues().then(function () {
       var main = document.getElementById("main");
       if (main && EC.current().name === "lessons") {
         try { injectLessonButton(main); } catch (e) {}
@@ -5199,13 +5283,25 @@
   }
 
   /* Expose the player so the checklist can open a point video in place. */
+  function findVideo(id) {
+    var v = state.byId[id];
+    if (v) return v;
+    var vids = (state.manifest && state.manifest.videos) || [];
+    for (var i = 0; i < vids.length; i++) {
+      if (vids[i].video_id === id) return vids[i];
+    }
+    return null;
+  }
   window.ECBizVideo = {
     open: function (id) {
-      var v = state.byId[id];
-      if (!v && state.manifest) {
-        (state.manifest.videos || []).forEach(function (x) { if (x.video_id === id) v = x; });
-      }
-      if (v) openPlayer(v);
+      var v = findVideo(id);
+      if (v) { openPlayer(v); return; }
+      /* Cold entry before the merged catalogue arrives (e.g. a checklist or
+         standalone deep link): load it, then retry against the merged 86. */
+      loadCatalogues().then(function () {
+        var found = findVideo(id);
+        if (found) openPlayer(found);
+      }).catch(function () {});
     },
     openObject: function (video) {
       if (video) openPlayer(video);

@@ -45,9 +45,20 @@ function loadMarker() {
     store: { get: () => false, set: () => {}, del: () => {} },
     aiCacheKey: () => 'test-cache',
   };
+  const windowObj = { location: { protocol: 'https:' }, EC };
   const sandbox = {
-    window: { location: { protocol: 'https:' }, EC },
-    document: { getElementById: () => null },
+    window: windowObj,
+    document: {
+      getElementById: () => null,
+      createElement: () => ({ style: {}, setAttribute() {}, textContent: '', parentNode: null }),
+      head: {
+        appendChild(el) {
+          const m = /window\["([^"]+)"\]/.exec(String(el && el.textContent || ''));
+          if (m && typeof windowObj[m[1]] === 'function') windowObj[m[1]]({ Wllama: FakeWllama });
+        }
+      },
+      body: { appendChild() {}, removeChild() {} }
+    },
     navigator: { gpu: { requestAdapter: () => Promise.resolve({}) }, userAgent: 'test' },
     localStorage: { setItem: () => {}, getItem: () => null },
     Blob: FakeBlob,
@@ -132,4 +143,24 @@ test('header and mobile model loaders also select the local engine', () => {
   assert.match(app, /EC\.ai\.setMode\('local'\)/);
   assert.match(app, /closest\('#mobileAiLoad'\)[\s\S]{0,120}loadLocalEngine\(\)/);
   assert.match(app, /closest\('#aiLoadBtn'\)[\s\S]{0,160}loadLocalEngine\(\)/);
+});
+
+/* Part 1 additions: case-copy strictness (instant path, no model load needed). */
+test('case restatement is capped and annotated with the Case-Copy Rule', () => {
+  const { EC } = loadMarker();
+  EC.ai.setMode('instant');
+  const copy = paper2Info.caseMainStem + ' ' + paper2Info.caseMainStem;
+  const r = EC.autoMark(copy, paper2Info);
+  assert.ok(r.totalScore <= 2, 'pure case copy must not reach a high band on 8 marks');
+  assert.ok(r.ruleEnforcement.ruleNotes.some(n => n.includes('[Case-Copy Rule]')));
+  assert.ok(/restating/.test(r.requirementToLevel3 || ''), 'Level 3 requirement explains the copy fix');
+});
+
+test('case-copy cap also holds when the AI claims full credit', () => {
+  const { EC } = loadMarker();
+  EC.ai.setMode('instant');
+  const copy = paper2Info.caseMainStem + ' ' + paper2Info.caseMainStem;
+  const rows = [{ paragraph_number: 1, role: 'body_point', isolated_quote: copy, k_score: 1, app_score: 1, an_score: 1, eval_score: 1 }];
+  const r = EC.autoMark(copy, paper2Info, rows);
+  assert.ok(r.totalScore <= 2, 'AI k/app/an=1 on copied case text must still be capped');
 });

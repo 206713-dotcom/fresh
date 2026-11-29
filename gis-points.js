@@ -2,10 +2,7 @@
   "use strict";
   const key = "fresh:gis-points:v1";
   const changeEvent = "fresh:gis-points-change";
-  /* Deferred-safe lookup: document.currentScript is not reliable with defer. */
-  const script = document.getElementById("gis-points-boot") ||
-                 document.querySelector('script[src*="gis-points.js"]') ||
-                 document.currentScript;
+  const script = document.currentScript;
   const home = new URL("./", script.src);
   const points = value => {
     const amount = Number(value);
@@ -27,6 +24,7 @@
     ["sociology", "Sociology", "sociology.html", "Mark a lecture done"],
     ["economics", "Economics", "economics.html#practice", "Answer a practice question"],
     ["business-studies", "Business Studies", "business.html?open=checklist", "Rate a checklist item", "Business"],
+    ["sat", "SAT", "sat/", "Answer an SAT practice question", "Digital SAT"],
   ];
   const subjectIds = new Map();
   for (const [id, name, url, activity, ...aliases] of subjects) {

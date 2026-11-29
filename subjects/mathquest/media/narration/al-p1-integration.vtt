@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.094
+Differentiation turns a curve into its gradient. Integration goes backwards.
+
+2
+00:00:05.094 --> 00:00:11.937
+How big is the area under this curve, from zero to four? Its top is curved, so no shape formula fits.
+
+3
+00:00:11.937 --> 00:00:17.756
+Integration finds such areas exactly, and volumes of solids made by spinning curves.
+
+4
+00:00:17.756 --> 00:00:22.850
+x squared differentiates to two x, so two x integrates back to x squared.
+
+5
+00:00:22.850 --> 00:00:30.120
+But x squared plus two, or minus two, has the same gradient everywhere. Constants differentiate to zero.
+
+6
+00:00:30.120 --> 00:00:34.787
+So we add C, the constant of integration: a whole family of curves.
+
+7
+00:00:34.787 --> 00:00:42.057
+The rule: add one to the power, then divide by the new power. Never for minus one: that would divide by zero.
+
+8
+00:00:42.057 --> 00:00:48.367
+Integrate six x squared plus four over x cubed. First, write each term as a power of x.
+
+9
+00:00:48.367 --> 00:00:53.695
+Six x squared: the power rises to three, so divide by three. Two x cubed.
+
+10
+00:00:53.695 --> 00:01:01.391
+Four x to the minus three: the power rises to minus two, so divide by minus two. Minus two over x squared.
+
+11
+00:01:01.391 --> 00:01:04.821
+Add C. Differentiating your answer is a quick check.
+
+12
+00:01:04.821 --> 00:01:11.216
+Now a bracket: two x plus three, to the fourth. A first guess: power five, divided by five.
+
+13
+00:01:11.216 --> 00:01:15.883
+Differentiate it: the chain rule brings out a factor of two. Twice too big.
+
+14
+00:01:15.883 --> 00:01:22.854
+So divide by two as well. In general, divide by the new power and by a. The inside must be linear.
+
+15
+00:01:22.854 --> 00:01:29.121
+A curve has gradient root two x plus one, and passes through four, five. Find its equation.
+
+16
+00:01:29.121 --> 00:01:36.028
+That is two x plus one, to the half. The power rises to three halves; divide by three halves and by two.
+
+17
+00:01:36.028 --> 00:01:39.970
+Each value of C gives a curve with this gradient. Here are three.
+
+18
+00:01:39.970 --> 00:01:47.240
+At four, two x plus one is nine, and nine to the three halves is twenty seven. So five equals nine plus C.
+
+19
+00:01:47.240 --> 00:01:52.056
+C is minus four. Slide the curve down four, and it passes through the point.
+
+20
+00:01:52.056 --> 00:02:00.136
+A definite integral has limits. Integrate, then take the bottom value from the top value. No C is needed: it cancels.
+
+21
+00:02:00.136 --> 00:02:05.955
+For the area from zero to four, integrate: two x squared minus x cubed over three.
+
+22
+00:02:05.955 --> 00:02:12.179
+At four: thirty two minus sixty four thirds. At zero, nothing. Area: thirty two thirds.
+
+23
+00:02:12.179 --> 00:02:18.595
+From four to five the curve is below the axis, so that integral is negative: minus seven thirds.
+
+24
+00:02:18.595 --> 00:02:23.582
+Areas are never negative, so split at the root and add the sizes: thirteen.
+
+25
+00:02:23.582 --> 00:02:27.950
+Your turn. Find the area under the same curve, from zero to three.
+
+26
+00:02:35.950 --> 00:02:40.169
+At three: eighteen minus nine. The area is nine square units.
+
+27
+00:02:40.169 --> 00:02:49.060
+Exam style. Find the area enclosed by the curve y equals six x minus x squared, and the line y equals x plus four.
+
+28
+00:02:49.060 --> 00:02:55.924
+Set them equal: x squared minus five x plus four is zero, so they meet at x equals one and four.
+
+29
+00:02:55.924 --> 00:03:00.186
+Between them the curve is on top, so integrate the curve minus the line.
+
+30
+00:03:00.186 --> 00:03:06.176
+Integrate term by term. At four this is eight thirds, and at one, minus eleven sixths.
+
+31
+00:03:06.176 --> 00:03:11.035
+Eight thirds plus eleven sixths is nine halves: four and a half square units.
+
+32
+00:03:11.035 --> 00:03:18.902
+Spin the region under y equals root x, from zero to four, a full turn about the x axis. It sweeps out a solid.
+
+33
+00:03:18.902 --> 00:03:26.449
+Cut a thin slice at x. It is a disc of radius y, so its volume is about pi y squared times its thickness.
+
+34
+00:03:26.449 --> 00:03:33.015
+Add up the slices and make them thinner: the volume is pi times the integral of y squared, d x.
+
+35
+00:03:33.015 --> 00:03:39.389
+Here y squared is just x. Pi times x squared over two, from zero to four, is eight pi.
+
+36
+00:03:39.389 --> 00:03:44.973
+Spinning about the y axis instead? Use x squared, and integrate with respect to y.
+
+37
+00:03:44.973 --> 00:03:51.475
+A common mistake. If the region does not touch the axis, each slice is a ring: a disc with a hole.
+
+38
+00:03:51.475 --> 00:03:58.339
+Its area is the big disc minus the small one: pi times the integral of R squared minus r squared.
+
+39
+00:03:58.339 --> 00:04:04.051
+Not R minus r, squared. With R three and r two, the ring is five pi, not pi.
+
+40
+00:04:04.051 --> 00:04:12.835
+To recap: write terms as powers, add one to the power, divide by the new power, add C. For a linear bracket, also divide by a.
+
+41
+00:04:12.835 --> 00:04:17.950
+For areas, split at the roots; between two graphs, integrate top minus bottom.
+
+42
+00:04:17.950 --> 00:04:24.324
+For volumes, pi times the integral of y squared, d x. Now try the practice questions.

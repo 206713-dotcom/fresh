@@ -1,7 +1,8 @@
 /* EcBiz Business: the native concept-video player.
- * window.BizVideo.mount(host, videoId, opts) plays one of the 25 Business concept videos inline in `host`,
- * drawn on a canvas by this file (no iframe, no js/views/videos.js). Content is read from
- * ../data/videos_manifest.json (scenes, labels, scripts, recap quiz) and ../data/video_audio_index.json
+ * window.BizVideo.mount(host, videoId, opts) plays one of the 86 Business videos inline in `host`
+ * (25 topic videos + 61 syllabus-point videos), drawn on a canvas by this file (no iframe, no js/views/videos.js).
+ * Content is read from ../data/videos_manifest.json and ../data/syllabus_videos.json (same schema:
+ * scenes, labels, scripts, recap quiz) and ../data/video_audio_index.json
  * (one recorded narration clip per scene). The scene diagrams keep the numbers and labels of the workspace
  * player's teaching diagrams; the look is EcBiz Business's own (forest green, lime and gold).
  * Returns a cleanup function that stops the video and removes the player.
@@ -1075,9 +1076,32 @@
     VID_U5_05: ["doc", "chartF", "coinF"], VID_U6_01: ["gearF", "chartF", "factory"], VID_U6_02: ["field", "factory", "globeF"],
     VID_U6_03: ["gearF", "globeF", "truckF"]
   };
+  /* The 61 syllabus-point videos have no hand-picked artwork. Derive a stable trio from the point code
+     and the first scene's labels (same idea as the workspace player) so each has its own visual identity. */
+  var ART_POOL = ["shop", "factory", "people", "chartF", "coinF", "doc", "globeF", "truckF", "pin", "clock", "gearF", "shieldF", "field", "bankF", "scale", "bulbF"];
+  function hashStr(s) {
+    var h = 2166136261, i;
+    for (i = 0; i < String(s).length; i++) { h ^= String(s).charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function episodeArt(video) {
+    if (EPISODE_ART[video.video_id]) return EPISODE_ART[video.video_id];
+    var labels = (video.scenes && video.scenes[0] && video.scenes[0].on_screen_labels) || [];
+    var out = [];
+    labels.forEach(function (l) { var k = autoIcon(l, out.length); if (out.indexOf(k) < 0) out.push(k); });
+    out = out.slice(0, 3);
+    var h = hashStr(video.chapter_code || video.video_id), n = 0;
+    while (out.length < 3 && n < ART_POOL.length * 2) {
+      var k = ART_POOL[(h + n * 7) % ART_POOL.length];
+      if (out.indexOf(k) < 0) out.push(k);
+      n++;
+    }
+    while (out.length < 3) out.push(ART_POOL[out.length % ART_POOL.length]);
+    return out;
+  }
   function makeBackdrop(video) {
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var c = cv.getContext("2d"), art = EPISODE_ART[video.video_id] || ["shop", "chartF", "people"];
+    var c = cv.getContext("2d"), art = episodeArt(video);
     var g = c.createLinearGradient(0, 0, W * .4, H * 1.2);
     g.addColorStop(0, "#0b1c16"); g.addColorStop(.55, "#11291f"); g.addColorStop(1, "#1d3b30");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -1135,13 +1159,20 @@
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
   function loadData(root) {
     if (dataPromise) return dataPromise;
+    /* Captions exist only for the 25 topic videos. Keep the captions index on its own promise so a missing
+       or slow track can never hold up the manifest, syllabus videos or narration. */
+    var captionsP = getJSON(root + "data/video_captions_index.json").catch(function () { return null; });
     dataPromise = Promise.all([
       getJSON(root + "data/videos_manifest.json"),
+      getJSON(root + "data/syllabus_videos.json").catch(function () { return { videos: [] }; }),
       getJSON(root + "data/video_audio_index.json").catch(function () { return null; })
     ]).then(function (res) {
-      var by = {};
-      (res[0].videos || []).forEach(function (v) { by[v.video_id] = v; });
-      return { by: by, audio: res[1] };
+      var by = {}, i, list;
+      for (i = 0; i < res.length - 1; i++) {
+        list = (res[i] && res[i].videos) || [];
+        list.forEach(function (v) { if (v && v.video_id && !by[v.video_id]) by[v.video_id] = v; });
+      }
+      return { by: by, audio: res[2], captionsP: captionsP };
     });
     dataPromise.catch(function () { dataPromise = null; });
     return dataPromise;
@@ -1198,6 +1229,9 @@
     replay: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>',
     back: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7 6 12l5 5"/><path d="M18 7l-5 5 5 5"/></svg>',
     fwd: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 7 5 5-5 5"/><path d="m6 7 5 5-5 5"/></svg>',
+    /* Previous / next *video* (not the ±5 s chevrons above). */
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-6 6 6 6"/><path d="M6 6v12"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6"/><path d="M18 6v12"/></svg>',
     full: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     exit: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
     close: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
@@ -1228,6 +1262,8 @@
           '<button type="button" class="bv-btn bv-icon bv-fwd" aria-label="Forward 5 seconds" title="Forward 5 seconds (right arrow)">' + SVG.fwd + '</button>' +
           '<span class="bv-time">0:00 / 0:00</span><span class="bv-scene"></span></div>' +
         '<div class="bv-grp bv-grp-r">' +
+          '<button type="button" class="bv-btn bv-icon bv-prev" aria-label="Previous video" title="Previous video ([ or Up arrow)" style="display:none">' + SVG.prev + '</button>' +
+          '<button type="button" class="bv-btn bv-icon bv-next" aria-label="Next video" title="Next video (] or Down arrow)" style="display:none">' + SVG.next + '</button>' +
           '<button type="button" class="bv-btn bv-voice" aria-pressed="true">Voice: on</button>' +
           '<button type="button" class="bv-btn bv-cc" aria-pressed="true" aria-label="Captions" title="Captions">CC</button>' +
           '<button type="button" class="bv-btn bv-speed" aria-label="Playback speed" title="Playback speed">1×</button>' +
@@ -1241,6 +1277,7 @@
     var stageEl = q(".bv-stage"), msgEl = q(".bv-msg"), bigBtn = q(".bv-big"), capEl = q(".bv-cap"), quizEl = q(".bv-quiz");
     var seekEl = q(".bv-seek"), fillEl = q(".bv-fill"), thumbEl = q(".bv-thumb"), marksEl = q(".bv-marks"), tipEl = q(".bv-tip");
     var playBtn = q(".bv-play"), voiceBtn = q(".bv-voice"), ccBtn = q(".bv-cc"), speedBtn = q(".bv-speed"), fullBtn = q(".bv-full"), timeEl = q(".bv-time"), sceneEl = q(".bv-scene");
+    var prevBtn = q(".bv-prev"), nextBtn = q(".bv-next");
     var aud = new Audio(); aud.preload = "auto";
     try { aud.preservesPitch = true; } catch (e) {}
 
@@ -1250,13 +1287,16 @@
       return { video: video && video.video_id, scene: idx + 1, local: +local.toFixed(2), sceneLength: L[idx] && +L[idx].toFixed(2), position: video ? +pos().toFixed(2) : 0, total: +total.toFixed(2),
         playing: playing, ended: ended, voice: voiceOn, speed: speed, narration: narr.mode + ":" + narr.state, audioTime: +aud.currentTime.toFixed(2), audioPaused: aud.paused, caption: capText };
     };
+    /* Resume / playlist state. `currentId` changes when Next/Previous swaps the video in place, so the
+       cleanup returned to the caller stays valid (we never re-mount a second player). */
+    var currentId = videoId, loadToken = 0, neighbours = { prev: null, next: null }, resumeCtl = null, saveTimer = 0;
     var dead = false, video = null, audioIndex = null, bg = null, scenes = [], sents = [], weights = [];
     var idx = 0, local = 0, playing = false, ended = false, endStart = 0, visible = true, scrubbing = false;
     var L = [], O = [], total = 0, measured = {}, clipBad = {}, blobs = {}, fadeAt = 0;
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
     var narr = { token: 0, idx: -1, mode: "none", state: "idle", sent: 0, waitStart: 0, src: "", guard: 0 };
     var pxW = 0, pxH = 0, cssW = 0, cssH = 0;
-    var voiceOn = prefs.voice, ccOn = prefs.cc, speed = prefs.speed;
+    var voiceOn = prefs.voice, ccOn = prefs.cc, speed = prefs.speed, ccAllowed = true;
 
     /* ---------- clips ---------- */
     function clipMeta(i) {
@@ -1411,7 +1451,7 @@
       return weights.length - 1;
     }
     function updateCaption() {
-      var t = ended ? "" : (sents[captionIdx()] || "");
+      var t = (!ccOn || ended) ? "" : (sents[captionIdx()] || "");
       if (t !== capText) { capText = t; capEl.textContent = t; }
       return t;
     }
@@ -1609,7 +1649,16 @@
       if (playing) startNarr(local);
       render();
     }
-    function setCC(on) { ccOn = on; prefs.cc = on; savePrefs(); ccBtn.setAttribute("aria-pressed", String(on)); el.classList.toggle("bv-nocc", !on); }
+    function setCC(on) {
+      ccOn = !!on && ccAllowed;
+      ccBtn.hidden = !ccAllowed; ccBtn.disabled = !ccAllowed;
+      ccBtn.style.display = ccAllowed ? "" : "none";   /* .bv-btn sets display, so hide explicitly too */
+      ccBtn.setAttribute("aria-pressed", String(ccOn));
+      ccBtn.setAttribute("aria-label", ccAllowed ? "Captions" : "Captions not available for this video");
+      if (ccAllowed) { prefs.cc = ccOn; savePrefs(); }
+      el.classList.toggle("bv-nocc", !ccOn);
+      if (!ccOn) { capText = ""; capEl.textContent = ""; }
+    }
     function setSpeed(s) {
       speed = s; prefs.speed = s; savePrefs(); speedBtn.textContent = (s === 1 ? "1" : String(s)) + "×";
       speedBtn.setAttribute("aria-label", "Playback speed " + s + "×");
@@ -1621,6 +1670,8 @@
     canvas.addEventListener("click", function () { toggle(); el.focus({ preventScroll: true }); });
     q(".bv-back").addEventListener("click", function () { nudge(-5); });
     q(".bv-fwd").addEventListener("click", function () { nudge(5); });
+    prevBtn.addEventListener("click", function () { goAdjacent(-1); });
+    nextBtn.addEventListener("click", function () { goAdjacent(1); });
     voiceBtn.addEventListener("click", function () { setVoice(!voiceOn); });
     ccBtn.addEventListener("click", function () { setCC(!ccOn); });
     speedBtn.addEventListener("click", function () { var list = [0.75, 1, 1.25, 1.5]; setSpeed(list[(list.indexOf(speed) + 1) % list.length]); });
@@ -1660,11 +1711,15 @@
 
     el.addEventListener("keydown", function (e) {
       if (!video || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.target.closest && e.target.closest(".bv-quiz")) return;
+      if (e.target.closest && e.target.closest(".bv-quiz, .bv-resume")) return;
       var k = e.key;
       if (k === " " || k === "Spacebar" || k === "k" || k === "K") { e.preventDefault(); if (!e.repeat) toggle(); }
       else if (k === "ArrowRight") { e.preventDefault(); if (e.shiftKey) jumpScene(1); else nudge(5); }
       else if (k === "ArrowLeft") { e.preventDefault(); if (e.shiftKey) jumpScene(-1); else nudge(-5); }
+      /* '[' / ']' and Up/Down are free: the existing keys above use Space/K, Left/Right, PageUp/Down,
+         Home/End, F and Escape, and Left/Right with Shift already jumps scenes. */
+      else if (k === "[" || k === "ArrowUp") { e.preventDefault(); if (!e.repeat) goAdjacent(-1); }
+      else if (k === "]" || k === "ArrowDown") { e.preventDefault(); if (!e.repeat) goAdjacent(1); }
       else if (k === "PageDown") { e.preventDefault(); jumpScene(1); }
       else if (k === "PageUp") { e.preventDefault(); jumpScene(-1); }
       else if (k === "Home") { e.preventDefault(); seekTo(0); }
@@ -1672,7 +1727,7 @@
       else if (k === "f" || k === "F") { e.preventDefault(); toggleFull(); }
       else if (k === "Escape" && el.classList.contains("bv-fs")) { e.preventDefault(); toggleFull(); }
     });
-    el.addEventListener("keyup", function (e) { if ((e.key === " " || e.key === "Spacebar") && !(e.target.closest && e.target.closest(".bv-quiz"))) e.preventDefault(); });
+    el.addEventListener("keyup", function (e) { if ((e.key === " " || e.key === "Spacebar") && !(e.target.closest && e.target.closest(".bv-quiz, .bv-resume"))) e.preventDefault(); });
 
     /* fullscreen, with a CSS fallback for phones that cannot full-screen an element (iPhone Safari) */
     function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
@@ -1720,33 +1775,127 @@
       }, { threshold: [0, .3, .6] });
       io.observe(el);
     }
-    function onVis() { if (document.hidden && playing) pause(); }
+    function onVis() { if (document.hidden && playing) { saveNow(); pause(); } }
     document.addEventListener("visibilitychange", onVis);
     if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (!dead && fitCanvas() && !playing) render(); }); ro.observe(stageEl); }
     else window.addEventListener("resize", render);
 
-    /* ---------- load ---------- */
-    PLAYERS.push(self);
-    loadData(root).then(function (d) {
+    /* ---------- progress (additive: existing saveProgress() on scene change/finish is untouched) ---------- */
+    function saveNow() {
+      if (!video || dead) return;
+      var payload = { seconds: pos(), scene: (scenes[idx] && scenes[idx].scene_number) || idx + 1, completed: !!ended };
+      if (window.BizVideoResume && typeof window.BizVideoResume.write === "function") {
+        try { window.BizVideoResume.write(currentId, payload); return; } catch (e) {}
+      }
+      saveProgress(video, payload.scene, payload.seconds, payload.completed);  /* fallback keeps the same re-read-and-merge path */
+    }
+
+    /* Show the inline chooser only for a real, unfinished watch position. It blocks autoplay until the
+       viewer picks; no stored value is changed here. */
+    function offerResume() {
+      var R = window.BizVideoResume;
+      if (!R || typeof R.read !== "function" || typeof R.shouldOffer !== "function" || typeof R.choice !== "function") return false;
+      var rec;
+      try { rec = R.read(currentId); } catch (e) { return false; }
+      if (!R.shouldOffer(rec)) return false;
+      var at = Math.max(0, Math.min(rec.watched_sec, Math.max(0, total - .02)));
+      resumeCtl = R.choice(el, rec, {
+        before: q(".bv-bar"),
+        onPick: function (seconds) {
+          if (dead || !video) return;
+          seekTo(seconds);
+          play();
+          el.focus({ preventScroll: true });
+        }
+      });
+      resumeCtl.show();
+      return true;
+    }
+
+    /* ---------- next / previous video in the same unit ---------- */
+    function showAdjacent(nb) {
+      [[prevBtn, nb.prev], [nextBtn, nb.next]].forEach(function (pair) {
+        var btn = pair[0], other = pair[1];
+        btn.disabled = !other;
+        btn.style.display = other ? "" : "none";   /* .bv-icon sets display, so [hidden] is not enough */
+        if (other) btn.setAttribute("aria-label", (other === nb.prev ? "Previous" : "Next") + " video: " + (other.video_title || other.video_id || other.id || ""));
+      });
+    }
+    function localNeighbours(id, list, unit) {
+      var scoped = list.filter(function (v) { return v && (v.unit_number || v.unit) === unit; }), i;
+      for (i = 0; i < scoped.length; i++) if ((scoped[i].video_id || scoped[i].id) === id) break;
+      if (i >= scoped.length) return { prev: null, next: null };
+      return { prev: i > 0 ? scoped[i - 1] : null, next: i < scoped.length - 1 ? scoped[i + 1] : null };
+    }
+    function goAdjacent(dir) {
       if (dead) return;
-      video = d.by[videoId];
-      if (!video) { msgEl.textContent = "That video was not found."; return; }
-      audioIndex = d.audio;
-      scenes = video.scenes || [];
-      el.setAttribute("aria-label", "Concept video: " + video.video_title);
-      q(".bv-kicker").textContent = "Unit " + video.unit_number + " · " + video.chapter_code + " · " + (video.chapter_title || "");
-      q(".bv-title").textContent = video.video_title;
-      setUnit(video.unit_number);
-      el.style.setProperty("--bv-accent", P.accent);
-      bg = makeBackdrop(video);
-      computeTimeline(); setScene(0); local = 0;
-      msgEl.hidden = true;
-      setPlayUI(); render();
-      if (opts.autoplay !== false) play();
-    }).catch(function () { if (!dead) msgEl.textContent = "The video did not load. Check your connection and try again."; });
+      var other = dir < 0 ? neighbours.prev : neighbours.next;
+      if (!other) return;
+      var id = other.video_id || other.id;
+      if (id && id !== currentId) { saveNow(); loadInto(id); }   /* switching is a close for the old video */
+    }
+
+    /* ---------- load / reload the merged 86-video list ---------- */
+    function loadInto(id) {
+      currentId = id;
+      var tok = ++loadToken;
+      stopNarr();
+      try { aud.removeAttribute("src"); aud.load(); } catch (e) {}
+      Object.keys(blobs).forEach(function (k) { blobs[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
+      blobs = {}; measured = {}; clipBad = {};
+      playing = false; ended = false; started = false; seenOnScreen = false;
+      idx = 0; local = 0; capText = null; uiPos = -1; uiScene = -1; fadeAt = 0; playStart = 0; endStart = 0;
+      quizHide();
+      if (resumeCtl) { resumeCtl.destroy(); resumeCtl = null; }
+      showAdjacent({ prev: null, next: null });
+      ccAllowed = true; setCC(ccOn);
+      msgEl.textContent = "Loading the video…"; msgEl.hidden = false;
+      setPlayUI();
+
+      loadData(root).then(function (d) {
+        if (dead || tok !== loadToken) return;
+        video = d.by[currentId];
+        if (!video) { msgEl.textContent = "That video was not found."; return; }
+        audioIndex = d.audio;
+        var list = Object.keys(d.by).map(function (k) { return d.by[k]; });   /* manifest first, then syllabus points */
+        if (opts.playlist && opts.playlist.length) {
+          list = opts.playlist.map(function (x) { return (typeof x === "string" && d.by[x]) ? d.by[x] : x; });
+        }
+        var group = opts.group != null ? opts.group : video.unit_number;
+        var R = window.BizVideoResume;
+        neighbours = (R && typeof R.neighbours === "function")
+          ? R.neighbours(currentId, list, group)
+          : localNeighbours(currentId, list, group);
+        showAdjacent(neighbours);
+        /* Only the 25 topic videos have an indexed caption track. A syllabus-point video stays fully playable:
+           narration comes from the audio index (all 86), and the CC control is hidden rather than left waiting. */
+        d.captionsP.then(function (capIdx) {
+          if (dead || tok !== loadToken || !video) return;
+          ccAllowed = !!(capIdx && capIdx[video.video_id]);
+          setCC(ccOn);
+        }).catch(function () { });
+        scenes = video.scenes || [];
+        el.setAttribute("aria-label", "Concept video: " + video.video_title);
+        q(".bv-kicker").textContent = "Unit " + video.unit_number + " · " + video.chapter_code + " · " + (video.chapter_title || "");
+        q(".bv-title").textContent = video.video_title;
+        setUnit(video.unit_number);
+        el.style.setProperty("--bv-accent", P.accent);
+        bg = makeBackdrop(video);
+        computeTimeline(); setScene(0); local = 0;
+        msgEl.hidden = true;
+        setPlayUI(); render();
+        if (!offerResume() && opts.autoplay !== false) play();
+      }).catch(function () { if (!dead && tok === loadToken) msgEl.textContent = "The video did not load. Check your connection and try again."; });
+    }
+
+    PLAYERS.push(self);
+    saveTimer = setInterval(saveNow, 10000);
+    loadInto(videoId);
 
     return function cleanup() {
       if (dead) return;
+      saveNow();   /* final position on close/cleanup */
+      if (saveTimer) { clearInterval(saveTimer); saveTimer = 0; }
       dead = true; playing = false;
       if (raf) cancelAnimationFrame(raf);
       stopNarr();

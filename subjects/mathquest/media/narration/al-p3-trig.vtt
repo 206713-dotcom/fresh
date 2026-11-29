@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.752
+Two waves: three sine x, and four cos x. What happens when you add them?
+
+2
+00:00:04.752 --> 00:00:09.675
+One perfect wave, exactly five high: a sine wave, shifted to the left.
+
+3
+00:00:09.675 --> 00:00:14.107
+Identities like this make hard equations easy. Here is the toolkit.
+
+4
+00:00:14.107 --> 00:00:18.518
+Secant, written sec, is one over cos. Here is cos x, in blue.
+
+5
+00:00:18.518 --> 00:00:25.404
+Where cos x is one, so is sec x. As cos x shrinks to zero, sec x shoots off to infinity.
+
+6
+00:00:25.404 --> 00:00:32.290
+Cos x is zero at ninety and two hundred and seventy degrees, so sec x has vertical asymptotes there.
+
+7
+00:00:32.290 --> 00:00:39.112
+Cos x never goes above one or below minus one, so sec x never lies between minus one and one.
+
+8
+00:00:39.112 --> 00:00:44.590
+Likewise, cosec x is one over sine x, and cot x is one over tan x.
+
+9
+00:00:44.590 --> 00:00:50.068
+Take sine squared plus cos squared equals one, and divide every term by cos squared.
+
+10
+00:00:50.068 --> 00:00:56.548
+Sine over cos is tan, and one over cos is sec. So tan squared plus one equals sec squared.
+
+11
+00:00:56.548 --> 00:01:01.642
+Divide by sine squared instead: one plus cot squared equals cosec squared.
+
+12
+00:01:01.642 --> 00:01:06.501
+So if tan x is minus three, sec squared x is one plus nine: ten.
+
+13
+00:01:06.501 --> 00:01:11.723
+Is cos of A plus B just cos A plus cos B? Test it with thirty plus thirty.
+
+14
+00:01:11.723 --> 00:01:18.310
+On a circle of radius one, the point at sixty degrees has x coordinate cos sixty: one half.
+
+15
+00:01:18.310 --> 00:01:24.748
+But cos thirty plus cos thirty is about one point seven three: outside the circle. Impossible.
+
+16
+00:01:24.748 --> 00:01:31.207
+The true formulas mix sines and cosines. Watch the sign: cos of A plus B has a minus.
+
+17
+00:01:31.207 --> 00:01:36.343
+And tan of A plus B is tan A plus tan B, over one minus tan A tan B.
+
+18
+00:01:36.343 --> 00:01:43.506
+Find the exact value of cos seventy five degrees. Seventy five is forty five plus thirty, so expand.
+
+19
+00:01:43.506 --> 00:01:48.493
+Substitute the exact values: root six minus root two, all over four.
+
+20
+00:01:48.493 --> 00:01:52.456
+Your turn. Find the exact value of sine fifteen degrees.
+
+21
+00:02:00.456 --> 00:02:08.216
+Sine forty five cos thirty, minus cos forty five sine thirty. Again, root six minus root two, over four.
+
+22
+00:02:08.216 --> 00:02:13.587
+Put B equal to A in the sine formula: sine two A is two sine A cos A.
+
+23
+00:02:13.587 --> 00:02:20.622
+It is not two sine A. Two sine x, in pink, is twice as tall. Sine two x repeats twice as often.
+
+24
+00:02:20.622 --> 00:02:28.766
+Cos two A is cos squared minus sine squared. Swap in sine squared plus cos squared equals one for two more versions.
+
+25
+00:02:28.766 --> 00:02:32.900
+And tan two A is two tan A, over one minus tan squared A.
+
+26
+00:02:32.900 --> 00:02:37.716
+Solve sine two x equals sine x, from nought to three sixty degrees.
+
+27
+00:02:37.716 --> 00:02:43.172
+Replace sine two x with two sine x cos x, and take everything to one side.
+
+28
+00:02:43.172 --> 00:02:47.839
+Never divide by sine x: it can be zero. Factorise instead.
+
+29
+00:02:47.839 --> 00:02:54.469
+Sine x is zero at nought, one eighty and three sixty. Cos x is a half at sixty and three hundred.
+
+30
+00:02:54.469 --> 00:02:59.563
+Five solutions: the graphs cross five times. Dividing would have lost three.
+
+31
+00:02:59.563 --> 00:03:06.342
+Exam style. Express three sine x plus four cos x in the form R sine of x plus alpha.
+
+32
+00:03:06.342 --> 00:03:11.265
+Expand the right side, and match the coefficients of sine x and cos x.
+
+33
+00:03:11.265 --> 00:03:18.940
+Square and add: R is five. Divide: tan alpha is four thirds, so alpha is fifty three point one three degrees.
+
+34
+00:03:18.940 --> 00:03:23.351
+One wave of height five: greatest value five, least minus five.
+
+35
+00:03:23.351 --> 00:03:29.213
+Now solve it equal to two and a half. Divide by five: the sine of the bracket is a half.
+
+36
+00:03:29.213 --> 00:03:35.565
+As x goes from nought to three sixty, the bracket goes from about fifty three to four hundred and thirteen.
+
+37
+00:03:35.565 --> 00:03:41.832
+There, sine is a half at one hundred and fifty and three hundred and ninety degrees. Thirty is too small.
+
+38
+00:03:41.832 --> 00:03:48.248
+Subtract alpha: x is ninety six point nine, or three hundred and thirty six point nine degrees.
+
+39
+00:03:48.248 --> 00:03:55.134
+Your turn. Find the greatest value of thirty, divided by three sine x plus four cos x plus ten.
+
+40
+00:04:04.134 --> 00:04:10.742
+The fraction is greatest when the bottom is least: ten minus five is five. Thirty over five is six.
+
+41
+00:04:10.742 --> 00:04:17.329
+To recap. Swap sec squared for one plus tan squared, and cosec squared for one plus cot squared.
+
+42
+00:04:17.329 --> 00:04:22.956
+Expand compound and double angles with the formulas, and never divide by sine x.
+
+43
+00:04:22.956 --> 00:04:31.292
+And a sine x plus b cos x is one wave, R sine of x plus alpha, with R the root of a squared plus b squared.

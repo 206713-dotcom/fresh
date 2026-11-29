@@ -9,16 +9,6 @@ const textLibrary = {
       ["The monkeys become a public problem","Compare how different groups react to the monkeys. Desai’s shifting attention makes a problem at the orchard expose competing priorities across Shahkot."]
     ]
   },
-  pride:{
-    author:"Jane Austen", type:"Prose", years:[2026,2027,2028],
-    overview:"Elizabeth Bennet’s changing judgements of Darcy and others make the novel an inquiry into how people read social behaviour.",
-    characters:"Elizabeth is quick to interpret others and capable of reconsidering. Darcy’s reserve affects how people read him. Charlotte Lucas’s choices offer a different perspective on marriage.",
-    themes:"First impressions, class and reputation, marriage, and the relationship between judgement and self-knowledge.",
-    moments:[
-      ["Elizabeth reads Darcy’s letter","The letter gives Darcy sustained room to explain his actions. Follow how the narration then returns to Elizabeth’s reading and rereading, making the revision of her judgement part of the drama."],
-      ["Lady Catherine visits Elizabeth","Track who asks the questions and who controls what is disclosed. The exchange dramatises the limits of Lady Catherine’s social authority."]
-    ]
-  },
   midsummer:{
     author:"William Shakespeare", type:"Drama", years:[2026,2027],
     overview:"Lovers, fairies and amateur actors cross paths in the forest, where mistakes about love and identity become visible to the audience.",
@@ -32,22 +22,36 @@ const textLibrary = {
 };
 
 const skillPaths = [
-  {title:"Poetry", icon:"book", color:"blue", desc:"Trace imagery, sound and changes in tone.", lessons:["poetry-sound","poetry-structure"], practice:"poetry"},
-  {title:"Prose", icon:"eye", color:"purple", desc:"Follow perspective, character and setting.", lessons:["prose-perspective","prose-setting"], practice:"hullabaloo"},
-  {title:"Drama", icon:"type", color:"green", desc:"Read dialogue as something an audience hears and sees.", lessons:["stagecraft","dramatic-irony"], practice:"midsummer"},
-  {title:"Unseen", icon:"map", color:"amber", desc:"Build a reading of a passage you have just met.", lessons:["inference","unseen-shifts"], practice:"unseen"}
+  {id:"poetry",title:"Poetry",icon:"book",color:"blue",desc:"Trace imagery, sound and changes in tone.",lessons:["poetry-sound","poetry-structure"],practice:"poetry"},
+  {id:"prose",title:"Prose",icon:"eye",color:"purple",desc:"Follow perspective, character and setting.",lessons:["prose-perspective","prose-setting"],practice:"hullabaloo"},
+  {id:"drama",title:"Drama",icon:"type",color:"green",desc:"Read dialogue as something an audience hears and sees.",lessons:["stagecraft","dramatic-irony"],practice:"midsummer"},
+  {id:"unseen",title:"Unseen",icon:"map",color:"amber",desc:"Build a reading of a passage you have just met.",lessons:["inference","unseen-shifts"],practice:"unseen"}
 ];
 
 function skillsCards() {
-  return '<div class="cards">'+skillPaths.map((path,i)=>
-    '<a class="card" href="#skills/'+i+'"><span class="tile '+path.color+'">'+icon(path.icon)+'</span><h3>'+path.title+'</h3><p>'+path.desc+'</p></a>'
+  return '<div class="cards">'+skillPaths.map(path=>
+    '<a class="card" href="#skills/'+path.id+'"><span class="tile '+path.color+'">'+icon(path.icon)+'</span><h3>'+path.title+'</h3><p>'+path.desc+'</p></a>'
   ).join("")+'</div>';
 }
 
+function skillCard(path) {
+  const lessons = path.lessons.map(id=>link("#lesson/"+id,lesson(id)[2]));
+  return `<section class="skill-path skill-${path.color}">
+    <header><span class="tile ${path.color}" aria-hidden="true">${icon(path.icon)}</span><h2>${path.title}</h2></header>
+    <p>${path.desc}</p>
+    ${list(lessons)}
+    <div class="actions">
+      <a class="primary" href="#timed/${path.practice}">Practise ${path.title.toLowerCase()}</a>
+      ${Object.hasOwn(timedTopics,"bank-"+path.id) ? link("#timed/bank-"+path.id,"Essay bank") : ""}
+    </div>
+  </section>`;
+}
+
 function skillsView(id) {
-  const path = Object.hasOwn(skillPaths,id) && /^\d$/.test(id) ? skillPaths[id] : null;
-  if (!path) return skillsCards()+panel("Essay technique",'<p>Build and support an argument across a response.</p>'+list(["literary-essay","essay-structure"].map(id=>link("#lesson/"+id,lesson(id)[2])))+'<p>'+link("#lessons","Browse all lessons")+'</p>');
-  return panel(path.title,list(path.lessons.map(id=>link("#lesson/"+id,lesson(id)[2])))+'<a class="primary" href="#timed/'+path.practice+'">Practise '+path.title.toLowerCase()+'</a>');
+  const path = /^\d$/.test(id) ? skillPaths[Number(id)] : skillPaths.find(item=>item.id===id);
+  if (path) return '<p>'+link("#skills","All skills")+'</p>'+skillCard(path);
+  return '<div class="skill-paths">'+skillPaths.map(skillCard).join("")+'</div>'+
+    panel("Essay technique",'<p>Build and support an argument across a response.</p>'+list(["literary-essay","essay-structure"].map(id=>link("#lesson/"+id,lesson(id)[2])))+'<p>'+link("#lessons","Browse all lessons")+" · "+link("#reference","Essay reference")+'</p>');
 }
 
 function textsView(id) {
@@ -57,7 +61,7 @@ function textsView(id) {
     return panel(topic.title,"<p>"+book.author+" · "+book.type+"</p><p>"+book.overview+"</p>"+textEligibility(book))+
       panel("Characters","<p>"+book.characters+"</p>")+panel("Themes","<p>"+book.themes+"</p>")+
       panel("Key moments",book.moments.map(([title,analysis])=>"<h3>"+title+"</h3><p>"+analysis+"</p>").join(""))+
-      panel("Practice questions",list(topic.questions.map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
+      panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
   }
   return '<div class="cards text-library">'+Object.entries(textLibrary).map(([key,book])=>
     '<a class="card" href="#texts/'+key+'"><span class="tile blue">'+icon("book")+'</span><h3>'+timedTopics[key].title+'</h3><p>'+book.author+' · '+book.type+'</p>'+textEligibility(book)+'</a>'

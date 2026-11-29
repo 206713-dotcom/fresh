@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.352
+Square numbers don't go up by a fixed amount. Picture them as growing squares: one tile to start.
+
+2
+00:00:06.352 --> 00:00:10.742
+Add an L shape of three tiles to make a two by two square. That's four.
+
+3
+00:00:10.742 --> 00:00:15.473
+The next L has five tiles, making nine. Then seven more make sixteen.
+
+4
+00:00:15.692 --> 00:00:22.706
+The differences are three, five, seven: each L is two tiles bigger than the last. So the second difference is two.
+
+5
+00:00:22.706 --> 00:00:27.565
+A constant second difference means a quadratic sequence, with an n squared term.
+
+6
+00:00:27.565 --> 00:00:33.427
+Now the method. Find the nth term of four, thirteen, twenty six, forty three, sixty four.
+
+7
+00:00:33.427 --> 00:00:41.230
+First differences: nine, thirteen, seventeen, twenty one. Second differences: four every time, so it's quadratic.
+
+8
+00:00:41.230 --> 00:00:46.217
+Halve the second difference to get the number in front of n squared: half of four is two.
+
+9
+00:00:46.217 --> 00:00:52.847
+Subtract two n squared from every term. Two n squared gives two, eight, eighteen, thirty two, fifty.
+
+10
+00:00:52.847 --> 00:00:59.007
+What's left is two, five, eight, eleven, fourteen: going up in threes, so three n minus one.
+
+11
+00:00:59.007 --> 00:01:03.269
+Put the two parts together: two n squared plus three n minus one.
+
+12
+00:01:03.269 --> 00:01:08.171
+Check with n equals three: eighteen plus nine minus one is twenty six.
+
+13
+00:01:08.171 --> 00:01:13.542
+Your turn. Find the nth term of six, eleven, eighteen, twenty seven, thirty eight.
+
+14
+00:01:23.542 --> 00:01:32.198
+The second difference is two, so start with n squared. Subtracting it leaves five, seven, nine, eleven, thirteen: two n plus three.
+
+15
+00:01:32.198 --> 00:01:37.782
+So it's n squared plus two n plus three. Check: n equals five gives thirty eight.
+
+16
+00:01:37.782 --> 00:01:43.580
+Exam style. Diagrams one, two and three of a pattern have three, eight and fifteen dots.
+
+17
+00:01:45.932 --> 00:01:51.900
+Diagram four has twenty four. Find an expression for the number of dots in diagram n.
+
+18
+00:01:51.900 --> 00:01:57.698
+The differences are five, seven, nine, so the second difference is two. Start with n squared.
+
+19
+00:01:57.698 --> 00:02:05.010
+Take away n squared: two, four, six, eight is two n. So diagram n has n squared plus two n dots.
+
+20
+00:02:05.010 --> 00:02:11.106
+The picture agrees: a blue square of n squared dots, plus two green columns of n dots.
+
+21
+00:02:11.106 --> 00:02:17.629
+Which diagram has one hundred and forty three dots? Set the expression equal to that, and rearrange.
+
+22
+00:02:17.629 --> 00:02:25.901
+Factorise: n plus thirteen, times n minus eleven. A diagram number can't be negative, so it's diagram eleven.
+
+23
+00:02:25.901 --> 00:02:31.272
+When the second differences aren't constant, go one row further. Here are the cube numbers.
+
+24
+00:02:31.272 --> 00:02:37.219
+Differences, then second differences, then third differences: six and six. Constant at last.
+
+25
+00:02:37.219 --> 00:02:42.931
+A cubic sequence has a constant third difference: six times the number in front of n cubed.
+
+26
+00:02:42.931 --> 00:02:50.990
+Try three, ten, twenty nine, sixty six, one hundred and twenty seven. Third difference six again: start with n cubed.
+
+27
+00:02:50.990 --> 00:02:55.614
+Subtract n cubed, and two is left every time: n cubed plus two.
+
+28
+00:02:55.614 --> 00:03:01.028
+Now a different pattern: three, six, twelve, twenty four, forty eight. Each term doubles.
+
+29
+00:03:01.028 --> 00:03:07.978
+It's geometric. Divide a term by the one before to get the common ratio: six divided by three, two.
+
+30
+00:03:07.978 --> 00:03:13.840
+The first term is three. The second is three times two, and the third is three times two squared.
+
+31
+00:03:13.840 --> 00:03:19.339
+Term n has n minus one twos, so it's three times two to the power n minus one.
+
+32
+00:03:19.339 --> 00:03:26.075
+Read the bars backwards and the ratio is one half: forty eight, twenty four, twelve, six. The terms shrink.
+
+33
+00:03:26.075 --> 00:03:34.155
+A negative ratio makes the signs alternate. Two, minus six, eighteen, minus fifty four has ratio minus three.
+
+34
+00:03:34.155 --> 00:03:39.697
+Watch out for these mistakes. A second difference of four does not mean four n squared.
+
+35
+00:03:39.697 --> 00:03:44.705
+Four n squared has a second difference of eight. Always halve: two n squared.
+
+36
+00:03:44.705 --> 00:03:51.548
+For three, six, twelve, is the nth term three times two to the n? Test n equals one: six, not three.
+
+37
+00:03:51.548 --> 00:03:59.927
+The first term has no doublings, so the power is n minus one. And it isn't six to the n minus one: only the two is powered.
+
+38
+00:03:59.927 --> 00:04:04.893
+Your turn. Find the nth term of five, twenty, eighty, three hundred and twenty.
+
+39
+00:04:12.893 --> 00:04:18.221
+The ratio is four, so the nth term is five times four to the power n minus one.
+
+40
+00:04:18.221 --> 00:04:27.901
+To recap: halve a constant second difference for the n squared coefficient; for a cubic, divide the third difference by six. Then subtract that part.
+
+41
+00:04:27.901 --> 00:04:35.533
+If every term is multiplied by the same number, it's geometric: first term times r to the power n minus one.
+
+42
+00:04:35.533 --> 00:04:37.768
+Now try the practice questions.

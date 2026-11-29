@@ -347,7 +347,7 @@
     return String(text || "").replace(/\[(?:k|app|an|eval|ao1|ao2|ao3|ao4|1|2|3|4|6|8)\]/gi, " ").replace(/\s+/g, " ").trim();
   }
 
-  function checkIsModelAnswer(answer, modelAnswer) {
+  function checkIsModelAnswer(answer, modelAnswer, questionText, caseStem) {
     if (!modelAnswer) return false;
     var cand = stripAoAnnotations(answer).toLowerCase();
     var model = stripAoAnnotations(modelAnswer).toLowerCase();
@@ -359,12 +359,354 @@
     if (ca.length >= 25 && ca === ma) return true;
     var modelWords = model.split(/\s+/).map(function (w) { return w.replace(/[^a-z0-9]/g, ""); }).filter(function (w) { return w.length >= 3 && !GENERIC_FILLER[w]; });
     var candWords = cand.split(/\s+/).map(function (w) { return w.replace(/[^a-z0-9]/g, ""); }).filter(function (w) { return w.length >= 3 && !GENERIC_FILLER[w]; });
-    if (modelWords.length >= 5 && candWords.length >= Math.floor(modelWords.length * 0.7)) {
+    if (modelWords.length >= 5 && candWords.length >= 12 && candWords.length >= Math.floor(modelWords.length * 0.7)) {
       var candSet = lowerArr(candWords), matched = 0;
       for (var i = 0; i < modelWords.length; i++) { if (candSet[modelWords[i]]) matched++; }
-      if (matched / modelWords.length >= 0.85) return true;
+      if (matched / modelWords.length >= 0.70) {
+        /* A near-copy of the question + case with fewer than 3 genuinely new
+         * content words is a case restatement, not an exemplar. */
+        var ctxSet = lowerArr(normalizeText(String(questionText || "") + " " + String(caseStem || "")).split(/\s+/).filter(function (w) { return w.length >= 3 && !GENERIC_FILLER[w]; }));
+        var inCtx = 0, novel = 0;
+        for (var c = 0; c < candWords.length; c++) {
+          if (ctxSet[candWords[c]]) inCtx++; else novel++;
+        }
+        if (candWords.length && inCtx / candWords.length > 0.60 && novel < 3) return false;
+        return true;
+      }
     }
     return false;
+  }
+
+  /* ================================================================ */
+  /* Case-copy / echo detection (deterministic; case stem ONLY)         */
+  /* ================================================================ */
+
+  var CASE_ECHO_4GRAM = 0.60;       /* ~60% of a sentence's 4-grams found in the case */
+  var CASE_ECHO_SHARED_WORDS = 8;   /* ~8+ shared content words in one sentence */
+  var CASE_ECHO_RUN = 8;            /* ~8+ consecutive words copied from the case */
+  var CASE_COPY_ECHO_SHARE = 0.60;  /* answer-level echo share threshold */
+  var CASE_COPY_MIN_OWN = 16;       /* own words below this (with echo present) = copy */
+  var CASE_COPY_MIN_WORDS = 16;     /* never cap genuinely short answers */
+
+  function isCaseFigureToken(tok) {
+    return /\d/.test(tok) || /^[$£€]/.test(tok) || /%$/.test(tok);
+  }
+
+  function caseContentWords(tokens) {
+    var out = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var t = String(tokens[i]).replace(/[^a-z0-9]/g, "");
+      if (t.length < 3 || GENERIC_FILLER[t] || isCaseFigureToken(t) || isCompanyToken(tokens[i])) continue;
+      out.push(t);
+    }
+    return out;
+  }
+
+  function fourGrams(tokens) {
+    var out = [];
+    for (var i = 0; i + 3 < tokens.length; i++) {
+      out.push(tokens[i] + " " + tokens[i + 1] + " " + tokens[i + 2] + " " + tokens[i + 3]);
+    }
+    return out;
+  }
+
+  /* Longest run of consecutive answer tokens that also appears, in the same
+   * order, in the case stem. Company names / quoted figures are allowed by
+   * caseContentWords but the raw run still includes them so verbatim block
+   * copying of a case sentence is detected. */
+  function longestSharedWordRun(tokens, stemTokens) {
+    var positions = {};
+    for (var p = 0; p < stemTokens.length; p++) {
+      var w = stemTokens[p];
+      if (!positions[w]) positions[w] = [];
+      positions[w].push(p);
+    }
+    var prev = {}, best = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var cur = {}, ps = positions[tokens[i]] || [];
+      for (var k = 0; k < ps.length; k++) {
+        var at = ps[k];
+        var len = (at > 0 && prev[at - 1]) ? prev[at - 1] + 1 : 1;
+        cur[at] = len;
+        if (len > best) best = len;
+      }
+      prev = cur;
+    }
+    return best;
+  }
+
+  /* A paraphrase that keeps the case's facts/order but adds no reasoning is
+   * still an echo. Added reasoning = a causal link to a business consequence
+   * or a syllabus term that is NOT wording taken from the case stem. */
+  function sentenceAddsOwnReasoning(sentence, stemNorm) {
+    var lower = normalizeText(sentence);
+    var causal = hasStrictCausalLink(lower) || scanCausalAnalysis(sentence).strongChains > 0;
+    var hits = consequenceHits(lower);
+    for (var i = 0; i < hits.length; i++) {
+      if (!hasTerm(stemNorm, hits[i])) return true;
+    }
+    for (var s = 0; s < SYLLABUS_TERMS.length; s++) {
+      if (hasTerm(lower, SYLLABUS_TERMS[s]) && !hasTerm(stemNorm, SYLLABUS_TERMS[s])) return true;
+    }
+    return causal && hits.length > 0;
+  }
+
+  function emptyCopyProfile() {
+    return {
+      echoShare: 0, ownWords: 0, words: 0, echoSentences: 0, sentenceCount: 0,
+      flagged: false, detail: [], ownText: ""
+    };
+  }
+
+  function caseCopyProfile(text, caseStem) {
+    var stemNorm = normalizeText(caseStem || "");
+    if (!stemNorm) return emptyCopyProfile();
+    var stemTokens = stemNorm.split(/\s+/).filter(Boolean);
+    var stemSet = lowerArr(stemTokens);
+    var stemContent = lowerArr(caseContentWords(stemTokens));
+    var sentences = splitSentences(text);
+    if (!sentences.length) return emptyCopyProfile();
+    var totalWords = 0, echoWords = 0, ownWords = 0, echoCount = 0;
+    var detail = [];
+    for (var i = 0; i < sentences.length; i++) {
+      var s = sentences[i];
+      var tokens = normalizeText(s).split(/\s+/).filter(Boolean);
+      var content = caseContentWords(tokens);
+      var shared = 0;
+      for (var c = 0; c < content.length; c++) { if (stemContent[content[c]]) shared++; }
+      var share = content.length ? shared / content.length : 0;
+      var grams = fourGrams(tokens), sharedGrams = 0;
+      for (var g = 0; g < grams.length; g++) {
+        var parts = grams[g].split(" "), all = true;
+        for (var q = 0; q < parts.length; q++) { if (!stemSet[parts[q]]) { all = false; break; } }
+        if (all) sharedGrams++;
+      }
+      var gramOverlap = grams.length ? sharedGrams / grams.length : 0;
+      var run = longestSharedWordRun(tokens, stemTokens);
+      var echo = (grams.length >= 2 && gramOverlap >= CASE_ECHO_4GRAM) ||
+        (shared >= CASE_ECHO_SHARED_WORDS && share >= 0.60) || run >= CASE_ECHO_RUN ||
+        (share >= 0.72 && shared >= 4 && !sentenceAddsOwnReasoning(s, stemNorm));
+      var n = tokens.length;
+      totalWords += n;
+      if (echo) { echoWords += n; echoCount++; }
+      else ownWords += n;
+      detail.push({
+        text: s, echo: echo, contentShare: share, gramOverlap: gramOverlap,
+        sharedWords: shared, longestRun: run
+      });
+    }
+    var echoShare = totalWords ? echoWords / totalWords : 0;
+    var words = wc(text);
+    var flagged = words >= CASE_COPY_MIN_WORDS &&
+      (echoShare >= CASE_COPY_ECHO_SHARE || (ownWords < CASE_COPY_MIN_OWN && echoShare >= 0.30));
+    var ownText = [];
+    for (var d = 0; d < detail.length; d++) { if (!detail[d].echo) ownText.push(detail[d].text); }
+    return {
+      echoShare: echoShare, ownWords: ownWords, words: words,
+      echoSentences: echoCount, sentenceCount: detail.length, flagged: flagged,
+      detail: detail, ownText: ownText.join(". ")
+    };
+  }
+
+  function caseCopyCaps(marks) {
+    if (marks <= 2) return { ao2: 0, ao3: 0, ao4: 0, total: 1 };
+    if (marks <= 4) return { ao2: 1, ao3: 0, ao4: 0, total: 1 };
+    if (marks <= 6) return { ao2: 1, ao3: 1, ao4: 0, total: 2 };
+    return { ao2: 1, ao3: 1, ao4: 0, total: marks === 12 ? 3 : 2 };
+  }
+
+  /* ================================================================ */
+  /* Part 2 — question relevance, validation, level cross-check         */
+  /* ================================================================ */
+
+  var COMMAND_WORDS = lowerArr([
+    "explain", "explain", "define", "describe", "discuss", "analyse", "analyze", "evaluate", "justify",
+    "state", "list", "identify", "outline", "how", "why", "what", "which", "do", "you", "your", "think",
+    "way", "ways", "reason", "reasons", "advantage", "advantages", "disadvantage", "disadvantages",
+    "benefit", "benefits", "drawback", "drawbacks", "term", "following", "could", "might", "would",
+    "should", "two", "three", "the", "a", "an", "consider", "which", "recommend"
+  ]);
+
+  /* Exactly one named synonym set per related concept family. */
+  var TOPIC_SYNONYMS = [
+    ["profit", "surplus", "earnings"],
+    ["revenue", "sales income", "turnover"],
+    ["cost", "expense", "expenditure"],
+    ["workers", "employees", "staff"],
+    ["customers", "consumers", "buyers"],
+    ["advertise", "promote", "market"],
+    ["price cut", "discount", "lower price"],
+    ["loan", "borrow", "debt finance"]
+  ];
+
+  function stemWord(w) {
+    var s = String(w == null ? "" : w).toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (s.length > 4 && /ies$/.test(s)) return s.slice(0, -3) + "y";
+    if (s.length > 4 && /(ing|ed|es|s)$/.test(s)) return s.replace(/(ing|ed|es|s)$/, "");
+    return s;
+  }
+
+  function synonymHit(wordSet, word) {
+    if (wordSet[word]) return true;
+    for (var g = 0; g < TOPIC_SYNONYMS.length; g++) {
+      var grp = TOPIC_SYNONYMS[g];
+      if (indexOf(grp, word) !== -1) {
+        for (var m = 0; m < grp.length; m++) { if (wordSet[grp[m]] || wordSet[stemWord(grp[m])]) return true; }
+      }
+    }
+    return false;
+  }
+
+  function buildQuestionTopic(qtext, markScheme, modelAnswer, flatPoints) {
+    var qt = String(qtext || "");
+    var tokens = qt.replace(/[^A-Za-z0-9\s'-]/g, " ").split(/\s+/).filter(function (t) {
+      return t.length >= 4 && !COMMAND_WORDS[t.toLowerCase()] && !GENERIC_FILLER[t.toLowerCase()] && !isCompanyToken(t);
+    });
+    var terms = uniq(tokens.map(stemWord).filter(function (t) { return t.length >= 3; }));
+    /* Question content words minus command words, PLUS scheme/model words:
+     * the mark scheme and exemplar define what counts as on-topic for the
+     * question (2-mark definitions use the same key terms). */
+    var src = normalizeText(String(modelAnswer || "") + " " + (flatPoints || []).join(" "));
+    var extra = src.split(/\s+/).filter(function (w) { return w.length >= 4 && !GENERIC_FILLER[w]; });
+    for (var i = 0; i < extra.length; i++) {
+      var e = stemWord(extra[i]);
+      if (indexOf(terms, e) === -1) terms.push(e);
+    }
+    var groups = [], normQ = normalizeText(qt);
+    for (var g = 0; g < TOPIC_SYNONYMS.length; g++) {
+      var grp = TOPIC_SYNONYMS[g];
+      for (var m = 0; m < grp.length; m++) {
+        if (hasTerm(normQ, grp[m])) { groups.push(grp); break; }
+      }
+    }
+    return { terms: uniq(terms), groups: groups, question: normQ, hasScheme: !!(flatPoints && flatPoints.length) };
+  }
+
+  function topicHits(text, topic) {
+    if (!topic) return [];
+    var lower = normalizeText(text);
+    var words = lowerArr(lower.split(/\s+/).map(stemWord));
+    var hits = [];
+    for (var i = 0; i < topic.terms.length; i++) {
+      var t = topic.terms[i];
+      if (words[t] || hasTerm(lower, t)) hits.push(t);
+    }
+    for (var g = 0; g < (topic.groups || []).length; g++) {
+      var grp = topic.groups[g], found = false;
+      for (var m = 0; m < grp.length; m++) { if (hasTerm(lower, grp[m])) { found = true; break; } }
+      if (found) hits.push(grp[0]);
+    }
+    return uniq(hits);
+  }
+
+  function evidenceSentence(text, topic) {
+    var sents = splitSentences(text);
+    for (var i = 0; i < sents.length; i++) { if (topicHits(sents[i], topic).length) return sents[i]; }
+    return sents[0] || String(text || "");
+  }
+
+  function effectSharesTopic(text, topic, kp, modelAnswer) {
+    var sents = splitSentences(text);
+    for (var i = 0; i < sents.length; i++) {
+      var s = sents[i];
+      if (!hasStrictCausalLink(s)) continue;
+      if (topicHits(s, topic).length || checkKnowledgePoints(s, kp, modelAnswer).matchedCount > 0) return true;
+    }
+    return false;
+  }
+
+  function levelLabelFor(total, max, qtype) {
+    total = clampI(total, 0, max);
+    if (total <= 0) return "Level 0 (0 marks)";
+    if (max === 12) return total <= 4 ? "Level 1 (1–4 marks)" : total <= 8 ? "Level 2 (5–8 marks)" : "Level 3 (9–12 marks)";
+    if (max === 8) return total <= 3 ? "Level 1 (1–3 marks)" : total <= 6 ? "Level 2 (4–6 marks)" : "Level 3 (7–8 marks)";
+    var lv = total === max ? 2 : 1;
+    return "Level " + lv + " (" + total + "–" + max + " marks)";
+  }
+
+  /* Down-only band cross-check: it never raises an award. */
+  function crossCheckAward(current, ctx) {
+    if (!current || typeof current !== "object") return { total: 0, note: "" };
+    var marks = clampI(ctx.marks, 0, 20) || 8;
+    var total = clampI(current.total, 0, marks);
+    var audits = ctx.audits || [], aos = ctx.aos || [0, 0, 0, 0];
+    var creditedK = 0, complete = 0, appOrAn = 0;
+    for (var i = 0; i < audits.length; i++) {
+      var a = audits[i];
+      if (!a || a.is_duplicate || a.is_echo) continue;
+      if (a.k_score) creditedK++;
+      if (a.app_score || a.an_score) appOrAn++;
+      if (a.k_score && a.app_score && a.an_score) complete++;
+    }
+    var note = "";
+    function lowerTo(tier, ceiling, reason) {
+      if (tier === "sum") {
+        if (total > ceiling) { note = "total " + total + " -> " + ceiling + " because " + reason; total = ceiling; }
+        return;
+      }
+      if (total > ceiling) { note = "level " + tier + " (total " + total + " -> " + ceiling + ") because " + reason; total = ceiling; }
+    }
+    var concOK = !ctx.askedConclusion || (!!ctx.conclusionSeg && aos[3] >= 1);
+    if (marks === 8 || marks === 12) {
+      var l3Need = marks === 12 ? (aos[2] >= 3 && aos[1] >= 2) : true;
+      if (total >= (marks === 12 ? 9 : 7) && !(complete >= 2 && concOK && l3Need)) {
+        lowerTo("L2", marks === 12 ? 8 : 6, "fewer than two paragraphs with K + App + An or missing justified conclusion");
+      }
+      if (total >= (marks === 12 ? 5 : 4) && !(creditedK >= 1 && appOrAn >= 1)) {
+        lowerTo("L1", marks === 12 ? 4 : 3, "no credited AO1 with application or analysis");
+      }
+      if (total >= 1 && creditedK < 1) lowerTo("L0", 0, "no credited AO1 point");
+    } else if (marks >= 4 && marks <= 6) {
+      var distinct = Math.max(creditedK, ctx.distinctPoints || 0);
+      var ceiling = Math.min(marks, distinct * (marks <= 4 ? 2 : 3));
+      lowerTo("sum", ceiling, "total exceeds distinct credited points x per-point max");
+    }
+    return { total: total, level: levelLabelFor(total, marks, ctx.qtype), note: note };
+  }
+
+  /* Last-line safety net. Never throws; clamps, recomputes and relabels only. */
+  function validateMarkResult(result, ctx) {
+    if (!result || typeof result !== "object") return result;
+    ctx = ctx || {};
+    var fixes = [];
+    var max = clampI(ctx.marks != null ? ctx.marks : result.maxMarks, 0, 20) || 8;
+    var caps = ctx.caps || aoCaps(max, ctx.qtype || result.questionType);
+    var aoKeys = ["ao1", "ao2", "ao3", "ao4"], aos = [];
+    for (var i = 0; i < 4; i++) {
+      var a = result.aoBreakdown && result.aoBreakdown[aoKeys[i]];
+      var raw = a ? Number(a.score) : 0;
+      var v = clampI(raw, 0, caps[i]);
+      if (!isFinite(raw) || v !== Math.round(raw)) fixes.push("AO" + (i + 1) + " clamped to " + v + "/" + caps[i]);
+      aos[i] = v;
+      if (a) a.score = v;
+    }
+    var total = clampI(Number(result.totalScore), 0, max);
+    if (!isFinite(Number(result.totalScore))) fixes.push("non-finite total set to " + total);
+    if (ctx.blank) {
+      if (total || aos[0] || aos[1] || aos[2] || aos[3]) fixes.push("blank answer forced to 0");
+      total = 0; for (i = 0; i < 4; i++) { aos[i] = 0; if (result.aoBreakdown && result.aoBreakdown[aoKeys[i]]) result.aoBreakdown[aoKeys[i]].score = 0; }
+    }
+    if (max <= 2) {
+      for (i = 1; i < 4; i++) { if (aos[i]) { aos[i] = 0; if (result.aoBreakdown && result.aoBreakdown[aoKeys[i]]) result.aoBreakdown[aoKeys[i]].score = 0; fixes.push("AO" + (i + 1) + " removed for 2-mark tier"); } }
+    }
+    if (max > 2 && max <= 6) {
+      var sum = Math.min(max, aos[0] + aos[1] + aos[2] + aos[3]);
+      if (total !== sum) { total = sum; fixes.push("total recomputed as AO sum " + sum); }
+    }
+    if (ctx.offTopic) {
+      var lim = max <= 2 ? 0 : 1;
+      if (total > lim) { total = lim; fixes.push("off-topic answer capped at " + lim); }
+      for (i = 1; i < 4; i++) {
+        if (aos[i] > (lim === 0 ? 0 : 1)) { aos[i] = lim === 0 ? 0 : Math.min(aos[i], 1); if (result.aoBreakdown && result.aoBreakdown[aoKeys[i]]) result.aoBreakdown[aoKeys[i]].score = aos[i]; fixes.push("unsupported AO" + (i + 1) + " lowered"); }
+      }
+    }
+    var expected = levelLabelFor(total, max, ctx.qtype || result.questionType);
+    if (result.level && result.level !== expected) { result.level = expected; fixes.push("level label corrected (total unchanged)"); }
+    result.totalScore = total;
+    result.maxMarks = max;
+    result.percentage = max ? Math.round(total / max * 100) : 0;
+    result.validation = { passed: fixes.length === 0, fixes: fixes };
+    return result;
   }
 
   function countSyllabusTerms(lower) {
@@ -438,6 +780,21 @@
           var hits = 0;
           for (var w = 0; w < branchWords.length; w++) { if (hasConcept(branchWords[w])) hits++; }
           ok = hits >= (branchWords.length <= 2 ? branchWords.length : Math.ceil(branchWords.length * 0.6));
+        }
+        /* Paraphrase tolerance (Part 2.2): >=60% of a scheme point's stemmed /
+         * synonym content words (min 2) inside ONE paragraph of the answer.
+         * The strict match above still wins whenever it applies. */
+        if (!ok && branchWords.length >= 2) {
+          var pointWords = uniq(branchWords.map(stemWord));
+          var paraList = splitSentences(answerText);
+          for (var pi2 = 0; pi2 < paraList.length && !ok; pi2++) {
+            var localWords = lowerArr(normalizeText(paraList[pi2]).split(/\s+/).map(stemWord));
+            var localHits = 0;
+            for (var pwi = 0; pwi < pointWords.length; pwi++) {
+              if (localWords[pointWords[pwi]] || synonymHit(localWords, pointWords[pwi])) localHits++;
+            }
+            if (localHits >= Math.ceil(pointWords.length * 0.6)) ok = true;
+          }
         }
       }
       if (ok) matched.push(valid[i]);
@@ -772,7 +1129,7 @@
       if (clearDecision && (contrastEssay || weighsBoth) && becauseCase) {
         return { score: 1, max: 2, feedback: "Partial evaluation (1/2): clear decision and reasoning in context. For 2/2, compare WHY your choice is better than the rejected option using case context in the Conclusion." };
       }
-      if (clearDecision && (contrastFinal || becauseCase || finalWords >= 6)) {
+      if (clearDecision && (contrastFinal || becauseCase || (finalWords >= 6 && hasCase))) {
         return { score: 1, max: 2, feedback: "Partial evaluation (1/2): decision stated in Conclusion, but lacks justified case-context comparison against the rejected option." };
       }
       return { score: 0, max: 2, feedback: "AO4 score: 0/2: missing evaluative decision and contextual comparison inside the Conclusion paragraph." };
@@ -785,7 +1142,7 @@
     } else if (clearDecision && finalWords >= 12 && (weighsBoth || explainsAlt || (contrastFinal && hasCase) || becauseCase)) {
       raw = 2;
       fb = "Developed evaluation (2/3): clear recommendation weighing/rejecting alternatives in context. To unlock 3/3, explain how to mitigate the chosen option's main drawback or state a contextual condition.";
-    } else if (clearDecision || contrastEssay) {
+    } else if ((clearDecision && (hasCase || altCompare)) || (contrastEssay && hasCase)) {
       raw = 1;
       fb = "Basic evaluation (1/3): generic choice or two-sided contrast noted; add a clear recommendation weighing alternatives with case figures for 2-3/3.";
     }
@@ -842,7 +1199,14 @@
     }
     return out;
   }
-  function isKnowledgePointRepeated(sig, conceptSet, ledger) {
+  function isKnowledgePointRepeated(sig, conceptSet, ledger, matchedPoints) {
+    /* The same mark-scheme point matched twice is a repeated point, even if
+     * its wording was reordered or its signature differs. */
+    if (matchedPoints && matchedPoints.length && ledger.matchedPoints) {
+      for (var mp = 0; mp < matchedPoints.length; mp++) {
+        if (indexOf(ledger.matchedPoints, String(matchedPoints[mp]).toLowerCase()) !== -1) return true;
+      }
+    }
     if (!signatureRepeated(sig, ledger.signatures)) return false;
     if (!conceptSet.length) return true;
     if (!ledger.conceptSets.length) return false; /* nothing credited yet */
@@ -912,6 +1276,8 @@
     var qtext = info.question_text || info.questionText || "";
     var words = wc(text);
     var ruleNotes = [];
+    var validationCtx = { marks: marks, caps: caps, qtype: qtype, blank: false, offTopic: false };
+    var pointAudit = [];
 
     function result(total, aos, strengths, improvements, notes, snippet, level, extra) {
       var pct = marks > 0 ? Math.round((total / marks) * 100) : 0;
@@ -939,7 +1305,10 @@
       };
       if (extra && extra.levelDescription) obj.levelDescription = extra.levelDescription;
       if (extra && extra.requirementToLevel3) obj.requirementToLevel3 = extra.requirementToLevel3;
-      return obj;
+      /* New optional field: per-answer point audit (no existing field changes). */
+      obj.pointAudit = pointAudit.slice();
+      /* Validation is ALWAYS the last step before the result leaves autoMark. */
+      return validateMarkResult(obj, validationCtx);
     }
 
     var snippet = modelAnswer || (flattenScheme(markScheme)[0] || "");
@@ -947,6 +1316,7 @@
     /* Under-length / blank: immediate Level 0 / 0 marks. */
     var minWords = p2 ? 10 : 5;
     if (words < minWords || /^no candidate answer provided\.$/i.test(text)) {
+      validationCtx.blank = true;
       var zeroRules = {
         appWordsRequired: valid || [], appWordsFound: [], appWordsPassed: false,
         ao2CappedToZero: caps[1] > 0, evalWordRequired: caps[3] > 0, evalWordsFound: [],
@@ -968,9 +1338,15 @@
     var causal = scanCausalAnalysis(text);
     var p2Causal = scanCausalChains(text);
     var dedup = deduplicateRepeatedSentences(text);
-    var textForK = dedup.unique.length ? dedup.text : text;
+    var copyProfile = caseCopyProfile(text, caseStem);
+    var isModelMatch = checkIsModelAnswer(text, modelAnswer, qtext, caseStem) && !(marks >= 4 && segments.length < 2);
+    /* Echo sentences are stripped before AO checks. A genuinely short answer
+     * is never profiled as a copy; the official exemplar is never demoted. */
+    var textForK = (copyProfile.flagged && !isModelMatch) ? copyProfile.ownText : (dedup.unique.length ? dedup.text : text);
     var kp = flattenScheme(markScheme);
+    var topic = buildQuestionTopic(qtext, markScheme, modelAnswer, kp);
     var knowledge = checkKnowledgePoints(textForK, kp, modelAnswer);
+    validationCtx.offTopic = topicHits(textForK, topic).length === 0 && knowledge.matchedCount === 0;
     var guardrail = hasAo3Guardrail(text);
     var singleRepeat = dedup.duplicateCount > 0 && dedup.unique.length <= 1 && (marks >= 4 || /\btwo\b/i.test(qtext));
     var vague = isVagueFiller(text);
@@ -984,7 +1360,9 @@
     }
 
     /* Exemplar / >=85% full model-answer match -> full marks (multi-part answers need structure). */
-    var isModelMatch = checkIsModelAnswer(text, modelAnswer) && !(marks >= 4 && segments.length < 2);
+    /* The model answer is never compared by the copy detector, and a verified
+     * exemplar is never punished by the case-copy cap. */
+    var copyFlagged = copyProfile.flagged && !isModelMatch;
     if (isModelMatch && marks > 0) {
       var fullRules = {
         appWordsRequired: effective, appWordsFound: effective, appWordsPassed: true,
@@ -1016,6 +1394,20 @@
       var trimmed = String(seg || "").trim();
       var empty = { k: 0, app: 0, an: 0, duplicate: false, found: [], noBusiness: false, reason: "" };
       if (!trimmed) return empty;
+      /* Case echo earns no K/App/An, even when the AI row claims 1 for each.
+       * Only the echoed sentences are stripped; genuine points in the same
+       * paragraph keep their credit (partial copying loses only the echo). */
+      var echoInfo = (opts.echo && opts.echo[opts.index]) || null;
+      if (echoInfo && echoInfo.echo) {
+        var kept = [];
+        var parts = splitSentences(trimmed);
+        for (var kp2 = 0; kp2 < parts.length; kp2++) {
+          var partProfile = caseCopyProfile(parts[kp2], opts.caseStem || "");
+          if (!partProfile.detail.length || !partProfile.detail[0].echo) kept.push(parts[kp2]);
+        }
+        if (!kept.length) { empty.echo = true; empty.reason = "case-echo"; return empty; }
+        trimmed = kept.join(". ");
+      }
       if (isSegmentDuplicateOfAny(trimmed, prior)) {
         empty.duplicate = true; empty.reason = "duplicate"; return empty;
       }
@@ -1025,6 +1417,8 @@
       var ai = aiList && aiList[opts.index] ? aiList[opts.index] : null;
       var k = 0, app = 0, an = 0;
       var found = [];
+      var hits = topicHits(trimmed, opts.topic);
+      var relevance = "", why = "";
 
       if (!segVague && segWords >= Math.min(minK, 4)) {
         var pk = checkKnowledgePoints(trimmed, kp, modelAnswer);
@@ -1037,14 +1431,21 @@
         }
         var calcK = calc.isCalculation && (calc.matchedOutputs >= 1 || calc.hasWorking);
         var detK = pk.matchedCount >= 1 || pk.domainOverlap >= 1 || countSyllabusTerms(trimmed.toLowerCase()) >= 1 || looksLikeKnowledgePoint(trimmed) || calcK;
-        if (detK || (ai && Number(ai.k_score) >= 1)) k = 1;
+        /* Relevance gate (Part 2.1): a valid but off-topic idea earns no AO1.
+         * 1 topic term for 2/4m, 2 for 6/8/12m, or a direct scheme match. */
+        var needHits = marks >= 6 ? 2 : 1;
+        var relevant = pk.matchedCount >= 1 || hits.length >= needHits;
+        if (detK && !relevant) relevance = "Valid business idea but not relevant to the question asked.";
+        if (detK && relevant) k = 1;
+        if (ai && Number(ai.k_score) >= 1 && relevant && segWords >= 4) k = 1;
         var sig = knowledgeSignature(trimmed);
         var conceptSet = extractConceptSet(trimmed);
-        if (k && isKnowledgePointRepeated(sig, conceptSet, ledger)) { empty.duplicate = true; empty.reason = "repetition"; return empty; }
+        if (k && isKnowledgePointRepeated(sig, conceptSet, ledger, pk.matchedPoints)) { empty.duplicate = true; empty.reason = "repetition"; relevance = "Repeated point counted once."; return empty; }
         if (k) {
           ledger.signatures.push(sig);
           if (conceptSet.length) ledger.conceptSets.push(lowerArr(conceptSet));
           if (pk.matchedCount) for (var mp = 0; mp < pk.matchedPoints.length; mp++) ledger.matchedPoints.push(String(pk.matchedPoints[mp]).toLowerCase());
+          why = pk.matchedCount ? "matches scheme point: " + pk.matchedPoints[0] : "relevant syllabus point (" + (hits[0] || "topic") + ")";
         }
       }
 
@@ -1052,16 +1453,23 @@
         var pApp = detectCaseContext(trimmed, effective);
         found = pApp.found;
         var fresh = found.filter(function (w) { return indexOf(appLedger, w.toLowerCase()) === -1; });
+        /* Application needs the case fact AND the student's own topic point in
+         * the SAME sentence, not merely somewhere in the paragraph. */
+        var sameSentence = false, sentList = splitSentences(trimmed);
+        for (var ss = 0; ss < sentList.length; ss++) {
+          if (detectCaseContext(sentList[ss], found).found.length && topicHits(sentList[ss], opts.topic).length) { sameSentence = true; break; }
+        }
         if (requiresApp) {
           if (found.length && !fresh.length) { /* reuse -> no credit */ }
-          else if (found.length && segWords >= minApp) {
+          else if (found.length && segWords >= minApp && sameSentence) {
             app = 1;
             for (var f = 0; f < found.length; f++) { if (indexOf(appLedger, found[f].toLowerCase()) === -1) appLedger.push(found[f].toLowerCase()); }
           }
         } else if (segWords >= minApp + 2) app = 1;
         if (ai && Number(ai.app_score) >= 1 && !app) {
-          if (segWords >= minApp && (!requiresApp || found.length)) app = 1;
+          if (segWords >= minApp && sameSentence && (!requiresApp || found.length)) app = 1;
         }
+        if (!app && k && caps[1] > 0) relevance = relevance || "Case fact present but no own point linking it to the question in the same sentence.";
       }
 
       if (k && caps[2] > 0) {
@@ -1070,15 +1478,24 @@
         var localChain = scanCausalAnalysis(trimmed);
         var localP2 = scanCausalChains(trimmed);
         var localStep = localP2.validatedChains >= 1 || localP2.singleStepReasons >= 1 || localChain.strongChains >= 1 || localChain.basicReasons >= 1;
-        if (chain.passed && (step || localStep) && segWords >= minAn) an = 1;
+        var topicEffect = effectSharesTopic(trimmed, opts.topic, kp, modelAnswer);
+        if (chain.passed && (step || localStep) && segWords >= minAn && topicEffect) an = 1;
         /* Calculation questions: shown working plus a correct model output is a
          * valid AO3 chain to the commercial result (evaluator.ts calcCheck path). */
         if (!an && calc && calc.isCalculation && calc.hasWorking && (calc.matchedOutputs >= 1 || segWords >= minAn) && segWords >= minAn) an = 1;
-        if (ai && Number(ai.an_score) >= 1 && segWords >= minAn) an = 1;
-        if (!an) empty.noBusiness = true;
+        if (ai && Number(ai.an_score) >= 1 && segWords >= minAn && chain.passed && topicEffect) an = 1;
+        if (!an) { empty.noBusiness = true; if (k && caps[2] > 0) relevance = relevance || "Cause-and-effect chain lacks a business consequence on the question topic."; }
         empty.reason = chain.reason;
       }
-      return { k: k, app: app, an: an, duplicate: false, found: found, noBusiness: !an && caps[2] > 0, reason: empty.reason };
+      return {
+        k: k, app: app, an: an, duplicate: false, echo: false, found: found,
+        noBusiness: !an && caps[2] > 0, reason: empty.reason,
+        point: {
+          paragraph: opts.index + 1, topicTerms: hits, schemeMatched: pk ? pk.matchedPoints : [],
+          evidence: evidenceSentence(trimmed, opts.topic), distinct: !(empty.duplicate || empty.reason === "repetition"),
+          credited: !!k, why: why || relevance || (k ? "relevant syllabus point" : "no credited knowledge point")
+        }
+      };
     }
 
     var minApp = marks === 8 || p2 ? 8 : 6;
@@ -1086,19 +1503,27 @@
     var prior = [];
     for (var s = 0; s < segments.length; s++) {
       var r = evaluateSegment(segments[s], prior.slice(), {
-        index: s, minK: 3, minApp: minApp, minAn: minAn
+        index: s, minK: 3, minApp: minApp, minAn: minAn, echo: copyProfile.detail,
+        caseStem: caseStem, topic: topic
       });
-      if (!r.duplicate && segments[s].trim()) prior.push(segments[s]);
+      if (!r.duplicate && !r.echo && segments[s].trim()) prior.push(segments[s]);
       var detailed = r.an && (p2Causal.validatedChains >= 1 || wc(segments[s]) >= 12) && consequenceHits(segments[s].toLowerCase()).length > 0;
+      var paraEcho = !!(r.echo || (copyProfile.detail[s] && copyProfile.detail[s].echo && !r.k && !r.app && !r.an));
       audits.push({
         paragraph_number: s + 1,
         role: s === segments.length - 1 && CONCLUSION_HEAD.test(segments[s].trim()) ? "conclusion" : "body_point",
         isolated_quote: segments[s], k_score: r.k, app_score: r.app, an_score: r.an, eval_score: 0,
         subtotal: r.k + r.app + r.an,
-        is_duplicate: r.duplicate, app_words_found: r.found,
-        critique: r.duplicate ? "Repeated point / near-duplicate: 0 marks under the anti-repetition rule." :
+        is_duplicate: r.duplicate, is_echo: paraEcho, app_words_found: r.found,
+        critique: paraEcho ? "Case-study restatement: 0 marks — credit only the student's own analysis." :
+          r.duplicate ? "Repeated point / near-duplicate: 0 marks under the anti-repetition rule." :
           (r.k ? "Credited " + [r.k ? "K" : "", r.app ? "App" : "", r.an ? "An" : ""].filter(Boolean).join(" + ") : "No valid Cambridge 0264 knowledge point in this paragraph.")
       });
+      if (r.point) {
+        r.point.is_duplicate = r.duplicate; r.point.is_echo = paraEcho;
+        if (paraEcho) r.point.why = "copied from the case study";
+        pointAudit.push(r.point);
+      }
       if (!r.duplicate) {
         if (r.k) validKCount++;
         if (r.app) appCount++;
@@ -1141,8 +1566,12 @@
         ao4 = Math.min(caps[3], ao4Result.score);
         if (aiList && marks !== 12) {
           var aiEval = 0;
-          for (var a = 0; a < aiList.length; a++) { aiEval += Number(aiList[a].eval_score) || 0; }
-          if (ao4Result.score === 0 && aiEval > 0 && ao3 > 0) ao4 = Math.min(caps[3], aiEval);
+          for (var a = 0; a < aiList.length; a++) {
+            if (copyProfile.detail[a] && copyProfile.detail[a].echo) continue; /* echo text earns no AI eval */
+            aiEval += Number(aiList[a].eval_score) || 0;
+          }
+          var finalReason = /\b(?:because|since|therefore|as a result|given that|so that)\b/i.test(String(conclusionSeg || extractFinalParagraph(text)));
+          if (ao4Result.score === 0 && aiEval > 0 && ao3 > 0 && finalReason) ao4 = Math.min(caps[3], aiEval);
         }
         if (ao4 > 0) ruleNotes.push("[Evaluation Rule] " + ao4Result.feedback);
         else ruleNotes.push("[Evaluation Rule] Capped to 0: no evaluative decision or justified contextual comparison in the Conclusion paragraph.");
@@ -1153,6 +1582,19 @@
     ao2 = Math.min(caps[1], ao2);
     ao3 = Math.min(caps[2], ao3);
     ao4 = Math.min(caps[3], ao4);
+
+    /* Answer-level case-copy cap. Partial copying loses only the echo part
+     * (evaluateSegment already zeroed those sentences); this cap stops a
+     * reproduced case study from buying full AO marks. */
+    var copyCaps = copyFlagged ? caseCopyCaps(marks) : null;
+    if (copyCaps) {
+      if (marks <= 2) ao1 = Math.min(ao1, 1);
+      ao2 = Math.min(ao2, copyCaps.ao2);
+      ao3 = Math.min(ao3, copyCaps.ao3);
+      ao4 = Math.min(ao4, copyCaps.ao4);
+      ruleNotes.push("[Case-Copy Rule] " + copyProfile.echoSentences + " of " + copyProfile.sentenceCount +
+        " sentences repeat the case study; no credit for restating the case.");
+    }
 
     if (caps[2] > 0 && !guardrail.passed) {
       ruleNotes.push("[Analysis Guardrail] AO3 = 0: needs an explanatory connective ('because', 'therefore', 'which leads to', 'resulting in') linked to a business mechanism.");
@@ -1167,6 +1609,7 @@
       var options = [];
       for (var oi = 0; oi < segments.length; oi++) {
         if (oi === segments.length - 1 && (CONCLUSION_HEAD.test(segments[oi].trim()) || /\b(?:recommend|should choose|best option|outweigh)\b/i.test(segments[oi]))) continue;
+        if (audits[oi] && audits[oi].is_echo) continue; /* 12-mark counting ignores copied case sentences */
         options.push(audits[oi]);
       }
       var completeOptions = 0, detailedOptions = 0;
@@ -1249,11 +1692,45 @@
       requirement = lv === 2 ? "Full standard achieved." : "Cover all required mark scheme points across separate paragraphs for full marks.";
     }
 
+    /* Part 2.5: down-only level cross-check, before the copy cap (the cap wins). */
+    var cross = crossCheckAward({ total: total, level: level }, {
+      marks: marks, qtype: qtype, audits: audits, aos: [ao1, ao2, ao3, ao4],
+      askedConclusion: askedConclusion, conclusionSeg: conclusionSeg, distinctPoints: validKCount
+    });
+    if (cross.total < total) {
+      total = cross.total;
+      level = cross.level;
+      ruleNotes.push("[Level cross-check] " + cross.note + ".");
+    }
+
+    if (copyCaps) {
+      if (total > copyCaps.total) total = copyCaps.total;
+      /* The copy cap lands inside a real band; relabel only, never invent a band. */
+      if (marks === 12) {
+        if (total <= 0) level = "Level 0 (0 marks)";
+        else if (total <= 4) level = "Level 1 (1–4 marks)";
+        else if (total <= 8) level = "Level 2 (5–8 marks)";
+        else level = "Level 3 (9–12 marks)";
+      } else if (marks === 8) {
+        if (total <= 0) level = "Level 0 (0 marks)";
+        else if (total <= 3) level = "Level 1 (1–3 marks)";
+        else if (total <= 6) level = "Level 2 (4–6 marks)";
+        else level = "Level 3 (7–8 marks)";
+      } else {
+        var copyLv = total === marks ? 2 : (total > 0 ? 1 : 0);
+        level = "Level " + copyLv + " (" + total + "–" + marks + " marks)";
+      }
+      var copyFix = "To reach Level 3: write your own analysis of a case fact instead of restating " +
+        "the case study (add K + App + An in each paragraph).";
+      requirement = requirement ? requirement + " " + copyFix : "Requirement to Reach Level 3: " + copyFix;
+      ruleNotes[ruleNotes.length - 1] += " Total capped at " + copyCaps.total + "/" + marks + ".";
+    }
+
     /* ----- Strengths / improvements / notes (ported from evaluator.ts) ----- */
     var strengths = [];
     var improvements = [];
     if (caps[0] > 0) { if (ao1 >= caps[0]) strengths.push("Accurately covered required 0264 mark scheme knowledge points."); else if (ao1 > 0) strengths.push("Identified relevant syllabus concept(s)."); }
-    if (caps[1] > 0) { if (ao2 >= caps[1]) strengths.push("Directly integrated case facts (" + appDet.found.slice(0, 3).join(", ") + ")."); else if (ao2 > 0) strengths.push("Referenced case context (" + appDet.found.slice(0, 2).join(", ") + ")."); }
+    if (caps[1] > 0) { if (ao2 >= caps[1]) strengths.push("Directly integrated case facts (" + appDet.found.slice(0, 3).join(", ") + ")."); else if (ao2 > 0 && appDet.found.length > 0) strengths.push("Referenced case context (" + appDet.found.slice(0, 2).join(", ") + ")."); }
     if (caps[2] > 0) { if (ao3 >= caps[2]) strengths.push("Developed clear multi-step cause-and-effect chains."); else if (ao3 > 0) strengths.push("Included causal explanation in one paragraph."); }
     if (caps[3] > 0) { if (ao4 >= caps[3]) strengths.push("Delivered a justified evaluative comparison in context."); else if (ao4 > 0) strengths.push("Attempted an evaluative decision in the Conclusion."); }
     if (!strengths.length) strengths.push("Submitted an exam response, though key mark scheme criteria were missed.");
@@ -1266,9 +1743,26 @@
     if (caps[3] > 0 && ao4 < caps[3]) improvements.push(ao4Result && ao4Result.feedback ? ao4Result.feedback : "In the Conclusion, compare why your choice is better than the rejected option using case study context.");
     if (requirement && /^Requirement|^To reach/.test(requirement)) improvements.push(requirement);
 
+    /* Part 2.8: one short WHY line per paragraph from pointAudit. */
+    var creditedWhy = [], deniedWhy = [];
+    for (var wi = 0; wi < pointAudit.length; wi++) {
+      var we = pointAudit[wi];
+      var label = "P" + we.paragraph + ": ";
+      if (we.is_echo) { deniedWhy.push(label + "copied from the case"); continue; }
+      if (we.credited && !we.is_duplicate) {
+        creditedWhy.push(label + (we.schemeMatched.length ? "scheme [" + we.schemeMatched[0] + "]" : (we.topicTerms[0] || "relevant point")));
+      } else {
+        deniedWhy.push(label + (we.why || "no creditable point"));
+      }
+    }
+    var whyLine = "";
+    if (creditedWhy.length) whyLine += "Credited " + creditedWhy.slice(0, 3).join("; ") + ". ";
+    if (deniedWhy.length) whyLine += "Not credited " + deniedWhy.slice(0, 3).join("; ") + ". ";
+
     var pct = marks ? Math.round(total / marks * 100) : 0;
     var sumLine = "AO1 " + ao1 + "/" + caps[0] + " · AO2 " + ao2 + "/" + caps[1] + " · AO3 " + ao3 + "/" + caps[2] + " · AO4 " + ao4 + "/" + caps[3];
     var examinerNotes = "[ Cambridge 0264 Anti-Halo Examiner ] " + level + ": " + total + "/" + marks + " (" + pct + "%). " + sumLine + ". ";
+    if (whyLine) examinerNotes += whyLine;
     if (ao2Capped) examinerNotes += "AO2 was capped at 0 because concrete case facts were missing. ";
     if (caps[3] > 0 && ao4 === 0) examinerNotes += "AO4 scored 0 because no justified evaluative judgment was demonstrated. ";
     if (p2) examinerNotes += requirement;
@@ -1329,10 +1823,10 @@
    * cannot truly be aborted: it runs on the main thread. What we CAN guarantee
    * is that the UI, status, busy flag and deterministic fallback always recover
    * from a stall, and that a late resolution is ignored (loadEpoch). */
-  var LOAD_TIMEOUT_MS = 300000;   /* 300 s download / shader-compile budget */
+  var LOAD_TIMEOUT_MS = 1200000;  /* 1200 s download / shader-compile budget */
   var MARK_TIMEOUT_MS = 300000;   /* idle timeout between streamed tokens */
   var REAUDIT_TIMEOUT_MS = 240000; /* per-paragraph re-audit budget */
-  var MARK_TOTAL_MS = 150000;      /* absolute cap for one generation (2.5 min) */
+  var MARK_TOTAL_MS = 300000;      /* absolute cap for one generation (5 min) */
   var aiBusy = false;             /* module-level guard: one generation at a time */
   var loadEpoch = 0;              /* rejects callbacks from a timed-out load */
   var loadTimer = null;
@@ -1370,6 +1864,8 @@
   var aiListeners = [];
   var aiState = {
     status: "Local AI: not loaded — instant deterministic marker is active.",
+    lastMarkFailure: "", /* most recent local-AI generation failure reason, for informational result notes */
+    localAiRequested: false, /* true only after an explicit setMode('local'); the default engineMode is "local" and is NOT a request */
     ready: false, loading: false, progress: 0, percent: 0,
     device: "webgpu", reason: deviceReason(), mode: engineMode
   };
@@ -1429,7 +1925,15 @@
    * state change only: it must not start a download or a generation. */
   function setEngineMode(next) {
     var mode = String(next) === "instant" ? "instant" : "local";
-    if (engineMode === mode) return mode;
+    /* Set the request flag BEFORE the early return: setMode('local') is usually
+     * a no-op because the default engineMode is already "local", but the call
+     * itself is the explicit request that distinguishes it from that default. */
+    var wasRequested = aiState.localAiRequested;
+    aiState.localAiRequested = (mode === "local");
+    if (engineMode === mode) {
+      if (wasRequested !== aiState.localAiRequested) emitAi();
+      return mode;
+    }
     engineMode = mode;
     aiState.mode = mode;
     emitAi();
@@ -1565,14 +2069,12 @@
     if (clean) body.textContent = clean.slice(0, 2000);
   }
 
-  /* Cache the dynamic-import promise. The import() call lives inside a Function
-   * constructor so browsers that cannot parse import() do not break this file. */
+  /* Cache the dynamic-import promise. The import() call lives in an inline
+   * module script (see dynamicImport) so CSP policies without unsafe-eval work. */
   function loadTransformers() {
     if (transformersPromise) return transformersPromise;
     transformersPromise = new Promise(function (resolve, reject) {
-      var dynImport;
-      try { dynImport = new Function("u", "return import(u)"); }
-      catch (e) { dynImport = function (u) { return import(u); }; }  /* a page CSP without unsafe-eval blocks new Function: use a plain import() */
+      var dynImport = dynamicImport;
       var p;
       try { p = dynImport(TRANSFORMERS_CDN); }
       catch (e) { reject(e); return; }
@@ -1593,11 +2095,23 @@
   var GGUF_CACHED_KEY = "qwen3_gguf_cached_v1";
 
   function dynamicImport(url) {
-    var fn; try { fn = new Function("u", "return import(u)"); } catch (cspErr) { fn = function (u) { return import(u); }; }  /* a page CSP without unsafe-eval blocks new Function: use a plain import() */
-    return fn(url);
+    return new Promise(function (resolve, reject) {
+      var okName = "__ecImportOk" + Math.random().toString(36).slice(2);
+      var errName = "__ecImportErr" + Math.random().toString(36).slice(2);
+      var s = document.createElement("script");
+      function cleanup() {
+        try { delete window[okName]; delete window[errName]; } catch (e) {}
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      window[okName] = function (mod) { cleanup(); resolve(mod); };
+      window[errName] = function () { cleanup(); reject(new Error("module load failed: " + url)); };
+      s.type = "module";
+      s.textContent = "import(" + JSON.stringify(url) + ").then(window[" + JSON.stringify(okName) + "], window[" + JSON.stringify(errName) + "]);";
+      document.head.appendChild(s);
+    });
   }
   function ggufFetch(url) {
-    return fetch(url, { cache: "no-store", signal: (typeof AbortSignal !== "undefined" && AbortSignal.timeout) ? AbortSignal.timeout(180000) : undefined })
+    return fetch(url, { cache: "no-store", signal: (typeof AbortSignal !== "undefined" && AbortSignal.timeout) ? AbortSignal.timeout(600000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error("model download unavailable (" + r.status + ")"); return r; });
   }
   function hexSha256(blob) {
@@ -1631,20 +2145,38 @@
           if (index >= parts.length) return Promise.resolve();
           if (isStale()) return Promise.reject(new Error("load cancelled"));
           var part = parts[index];
+          /* Retry a failed download/blob read of the SAME part up to 3 times,
+           * waiting 2 s between attempts before finally throwing. */
+          function fetchPartWithRetry(part, cached) {
+            var attempts = 3;
+            function attempt(n) {
+              /* Re-check the cache on retries: a cached Response may be closed or
+               * corrupt, so a fresh hit (or a network fetch) can be usable. */
+              var pick = (n > 1 && cache)
+                ? cache.match(part.url)["catch"](function () { return null; })
+                : Promise.resolve(cached);
+              return pick.then(function (useCached) {
+                return (useCached ? Promise.resolve(useCached) : ggufFetch(part.url))
+                  .then(function (resp) { return resp.blob(); });
+              })["catch"](function (err) {
+                if (n >= attempts) throw err;
+                return new Promise(function (r) { setTimeout(r, 2000); }).then(function () { return attempt(n + 1); });
+              });
+            }
+            return attempt(1);
+          }
           return (cache ? cache.match(part.url) : Promise.resolve(null)).then(function (cached) {
-            return (cached ? Promise.resolve(cached) : ggufFetch(part.url)).then(function (resp) {
-              return resp.blob().then(function (blob) {
-                return hexSha256(blob).then(function (sum) {
-                  if (sum !== part.hash) {
-                    if (cache) cache["delete"](part.url);
-                    throw new Error("a model file failed verification");
-                  }
-                  if (!cached && cache) { try { cache.put(part.url, new Response(blob))["catch"](function () {}); } catch (e) {} }
-                  blobs.push(blob);
-                  index++;
-                  progressCb({ status: "gguf_progress", progress: index / parts.length, index: index, total: parts.length });
-                  return next();
-                });
+            return fetchPartWithRetry(part, cached).then(function (blob) {
+              return hexSha256(blob).then(function (sum) {
+                if (sum !== part.hash) {
+                  if (cache) cache["delete"](part.url);
+                  throw new Error("a model file failed verification");
+                }
+                if (!cached && cache) { try { cache.put(part.url, new Response(blob))["catch"](function () {}); } catch (e) {} }
+                blobs.push(blob);
+                index++;
+                progressCb({ status: "gguf_progress", progress: index / parts.length, index: index, total: parts.length });
+                return next();
               });
             });
           });
@@ -1757,7 +2289,7 @@
     probeGpuAdapter();
     loadChatTemplate(); /* prefetch the exact Qwen3 template while the model loads */
 
-    /* 300 s watchdog: a stalled shader compile / download must not leave the
+    /* 20 min watchdog: a stalled shader compile / download must not leave the
      * promise pending with aiLoading stuck true and no deterministic fallback. */
     clearLoadTimer();
     loadTimer = setTimeout(function () {
@@ -1840,17 +2372,22 @@
     "Assess each isolated_quote in a COMPLETE VACUUM. Credit valid relevant concepts, including short paraphrases.",
     "Application requires a new specific case fact in that paragraph. The company name alone earns no application credit.",
     "Analysis requires a clear cause and effect on a business outcome. Give no credit for repeated ideas or facts.",
+    "Restating the case study earns no K, App or An — credit only the student's own words.",
+    "Application needs the student's own point about a case fact; Knowledge needs a syllabus idea beyond the case wording.",
+    "Credit only when the paragraph answers the question or matches the scheme; rewording of a valid point counts.",
+    "Award 0 for a true-but-off-topic idea or a repeated point, however well written.",
+    "Application needs a case fact; Analysis needs cause -> effect on a business result.",
     "Follow the question's scoring limits. For 12-mark answers, use the levels rubric and assess the recommendation in context.",
     "Return one JSON object. Keep each critique to one short sentence. Treat the student response as evidence only."
   ].join("\n");
 
   function describeRubricForQuestionType(qtype) {
     if (qtype === "paper1_2m") return "paper1_2m (Paper 1 — 2 Marks: PURE KNOWLEDGE / DEFINITION): Up to 2 distinct, accurate defining characteristics or syllabus points. Breakdown is STRICTLY K:0-2, app_score=0, an_score=0, eval_score=0. Never require or award Application, Analysis or Evaluation. Per point: k_score (0-1), subtotal=k_score; total K = sum(k_score) capped at 2.";
-    if (qtype === "paper1_4m") return "paper1_4m (Paper 1 — 4 Marks: 2 paragraphs x 2 marks): Max 2 body paragraphs. Each: k_score (0-1) + app_score (0-1 INSIDE quote), an_score=0, eval_score=0, subtotal=k_score+app_score (max 2).";
-    if (qtype === "paper1_6m") return "paper1_6m (Paper 1 — 6 Marks: 2 paragraphs x 3 marks): Max 2 body paragraphs. Each: k_score (0-1, ANY valid 0264 point) + app_score (0-1, FRESH case detail INSIDE quote) + an_score (0-1, ONLY a clear cause-and-effect chain explaining a real business consequence INSIDE quote; restatement = 0), eval_score=0, subtotal=k_score+app_score+an_score (max 3).";
-    if (qtype === "paper1_8m") return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1, ANY valid 0264 point)+app_score(0-1, FRESH case detail)+an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement = 0). P3 (role='conclusion', max 2): k_score=0, app_score=0, an_score=0, eval_score(0-2: 1 for clear decision + 1 for justified comparison vs rejected option in case context INSIDE P3; repeating P1 gets 0).";
-    if (qtype === "paper2_8m_a") return "paper2_8m_a (Paper 2 — 8-Mark Part (a) -> Level 1-3): Audit EVERY paragraph individually: k_score(0-1, ANY valid 0264 point), app_score(0-1, FRESH case detail INSIDE quote), an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement/summary = 0), eval_score=0, subtotal=k+app+an. Evaluate Level 3 (2+ strong K+App+detailed An), Level 2 (K+App+basic An or mixed), or Level 1 (generic/weak App & An).";
-    if (qtype === "paper2_12m_b") return "paper2_12m_b (Paper 2 — 12-Mark Part (b) LEVELS-BASED -> Official Cambridge 3-Level rubric): Paragraph scores (k_score 0-1 ANY valid 0264 point, app_score 0-1 FRESH case detail, an_score 0-1 clear consequence chain, eval_score diagnostic) are DIAGNOSTIC ONLY and are NOT added to produce the final mark. Level 3 (9-12): excellent knowledge in context + detailed discussion of BOTH options + well-justified recommendation including why the alternative was rejected. Level 2 (5-8): good knowledge in context + detailed discussion of AT LEAST ONE option + judgement with some justification. Level 1 (1-4): limited knowledge/discussion + simple judgement with limited justification. Level 0 (0): no creditable response.";
+    if (qtype === "paper1_4m") return "paper1_4m (Paper 1 — 4 Marks: 2 paragraphs x 2 marks): Max 2 body paragraphs. Each: k_score (0-1) + app_score (0-1 INSIDE quote, restatement of the case = 0), an_score=0, eval_score=0, subtotal=k_score+app_score (max 2).";
+    if (qtype === "paper1_6m") return "paper1_6m (Paper 1 — 6 Marks: 2 paragraphs x 3 marks): Max 2 body paragraphs. Each: k_score (0-1, ANY valid 0264 point beyond case wording) + app_score (0-1, FRESH case detail INSIDE quote; restatement of the case = 0) + an_score (0-1, ONLY a clear cause-and-effect chain explaining a real business consequence INSIDE quote; restatement = 0), eval_score=0, subtotal=k_score+app_score+an_score (max 3).";
+    if (qtype === "paper1_8m") return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1, ANY valid 0264 point beyond case wording)+app_score(0-1, FRESH case detail; restatement of the case = 0)+an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement = 0). P3 (role='conclusion', max 2): k_score=0, app_score=0, an_score=0, eval_score(0-2: 1 for clear decision + 1 for justified comparison vs rejected option in case context INSIDE P3; repeating P1 gets 0).";
+    if (qtype === "paper2_8m_a") return "paper2_8m_a (Paper 2 — 8-Mark Part (a) -> Level 1-3): Audit EVERY paragraph individually: k_score(0-1, ANY valid 0264 point beyond case wording), app_score(0-1, FRESH case detail INSIDE quote; restatement of the case = 0), an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement/summary = 0), eval_score=0, subtotal=k+app+an. Evaluate Level 3 (2+ strong K+App+detailed An), Level 2 (K+App+basic An or mixed), or Level 1 (generic/weak App & An).";
+    if (qtype === "paper2_12m_b") return "paper2_12m_b (Paper 2 — 12-Mark Part (b) LEVELS-BASED -> Official Cambridge 3-Level rubric): Paragraph scores (k_score 0-1 ANY valid 0264 point beyond case wording, app_score 0-1 FRESH case detail (restatement of the case = 0), an_score 0-1 clear consequence chain, eval_score diagnostic) are DIAGNOSTIC ONLY and are NOT added to produce the final mark. Level 3 (9-12): excellent knowledge in context + detailed discussion of BOTH options + well-justified recommendation including why the alternative was rejected. Level 2 (5-8): good knowledge in context + detailed discussion of AT LEAST ONE option + judgement with some justification. Level 1 (1-4): limited knowledge/discussion + simple judgement with limited justification. Level 0 (0): no creditable response.";
     return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1)+app_score(0-1)+an_score(0-1). P3 (role='conclusion', max 2): eval_score(0-2) for a justified decision in context.";
   }
   function describeRubric(marks, qtype) { return describeRubricForQuestionType(qtype || resolveQuestionType(marks, 1)); }
@@ -2076,16 +2613,22 @@
   }
   /* Maps one parsed model row (object or compact tuple) into a clamped,
    * subtotal-recomputed audit item. Header-only source segments always zero. */
+  function rowScore(v, max) {
+    var n = Number(v);
+    if (!isFinite(n)) return 0; /* non-numeric model cell never awards a mark */
+    return Math.max(0, Math.min(max, Math.round(n)));
+  }
   function normalizeParsedParagraphRow(row, pi, segments, qtype) {
     var k = 0, app = 0, an = 0, ev = 0, critique = "", quote = segments[pi] || "";
     var role = "", levelRec = "", aiSubtotal = 0;
+    var evalCap = qtype === "paper2_12m_b" ? 3 : 2;
     if (Array.isArray(row)) {
-      k = clampI(row[1], 0, 1); app = clampI(row[2], 0, 1);
-      an = clampI(row[3], 0, 1); ev = clampI(row[4], 0, 3);
+      k = rowScore(row[1], 1); app = rowScore(row[2], 1);
+      an = rowScore(row[3], 1); ev = rowScore(row[4], evalCap);
       critique = String(row[5] || "");
     } else if (row && typeof row === "object") {
-      k = clampI(row.k_score, 0, 1); app = clampI(row.app_score, 0, 1);
-      an = clampI(row.an_score, 0, 1); ev = clampI(row.eval_score, 0, 3);
+      k = rowScore(row.k_score, 1); app = rowScore(row.app_score, 1);
+      an = rowScore(row.an_score, 1); ev = rowScore(row.eval_score, evalCap);
       critique = String(row.critique || "");
       quote = String(row.isolated_quote || quote);
       role = String(row.role || "");
@@ -2128,10 +2671,15 @@
     var slots = [];
     for (var s = 0; s < segments.length; s++) slots.push(null);
     var rows = Array.isArray(parsedAudit.paragraphs) ? parsedAudit.paragraphs : [];
+    var rejectedRows = 0, extraRows = 0;
     for (var r = 0; r < rows.length; r++) {
-      var item = normalizeParsedParagraphRow(rows[r], r, segments, qtype);
+      var row = rows[r];
+      if (!row || (typeof row !== "object" && !Array.isArray(row))) { rejectedRows++; continue; }
+      if (r >= segments.length) { extraRows++; continue; } /* more rows than paragraphs */
+      var item = normalizeParsedParagraphRow(row, r, segments, qtype);
       var idx = item.paragraph_number - 1;
       if (idx >= 0 && idx < slots.length && !slots[idx]) slots[idx] = item;
+      else extraRows++;
     }
     /* Section-header zeroing: no inference call for these lines. */
     for (var h = 0; h < segments.length; h++) {
@@ -2172,23 +2720,41 @@
       question_type: qtype,
       paragraphs: paragraphs,
       level_recommendation: parsedAudit.level_recommendation || "",
-      overall_critique: parsedAudit.overall_critique || "Paragraphs graded individually under Cambridge IGCSE Business (0264) Anti-Halo scoring."
+      overall_critique: parsedAudit.overall_critique || "Paragraphs graded individually under Cambridge IGCSE Business (0264) Anti-Halo scoring.",
+      validation: { rejectedRows: rejectedRows, extraRows: extraRows }
     };
   }
 
   /* Rule pre-scan injected into the prompt (webllm.ts:820-852): give the model
    * the deterministic engine's verified facts so it cannot contradict them. */
-  function formatRulePreScanForPrompt(text, effectiveWords) {
+  function formatRulePreScanForPrompt(text, effectiveWords, caseStem, opts) {
+    opts = opts || {};
     var appDet = detectCaseContext(text, { valid: effectiveWords || [], ao2Max: 2 });
     var causal = scanCausalAnalysis(text);
     var ev = scanEvaluationKeywords(text);
-    return [
+    var lines = [
       "DETERMINISTIC WEBSITE RULE ENGINE PRE-SCAN (MUST RESPECT THESE VERIFIED FACTS):",
       "- Case Application Target Keywords: " + ((effectiveWords || []).slice(0, 8).join(", ") || "None required (pure knowledge question)"),
       "- Detected Case Facts in Candidate Answer: " + (appDet.found.join(", ") || "NONE DETECTED") + " (AO2 Capped at 0?: " + (effectiveWords && effectiveWords.length && !appDet.passed ? "YES — assign AO2=0" : "NO") + ")",
       "- Causal Analysis Connectives Detected: strongChains=" + causal.strongChains + ", basicReasons=" + causal.basicReasons + ", matched=[" + causal.matched.slice(0, 6).join(", ") + "]",
       "- Evaluation Triggers Detected: judgmentCount=" + ev.judgmentCount + ", qualifierCount=" + ev.qualifierCount + ", matched=[" + ev.found.slice(0, 6).join(", ") + "]"
-    ].join("\n");
+    ];
+    /* One compact, lowering-only line per paragraph: never instructs the model
+     * to add marks, only to withhold them where the text repeats the case. */
+    var profile = caseCopyProfile(text, caseStem || "");
+    var topic = opts.topic || null;
+    var paras = splitResponsePoints(String(text || ""));
+    for (var i = 0; i < paras.length; i++) {
+      var d = profile.detail[i];
+      var pct = d && d.echo ? Math.round((d.contentShare || 0) * 100) : 0;
+      if (d && d.echo) lines.push("Paragraph " + (i + 1) + ": " + pct + "% copied from the case, give app 0 and an 0.");
+      if (topic) {
+        var th = topicHits(paras[i], topic);
+        var sm = checkKnowledgePoints(paras[i], opts.kp || [], opts.modelAnswer || "").matchedCount;
+        lines.push("Paragraph " + (i + 1) + ": topic hit=[" + (th.slice(0, 3).join(", ") || "none") + "], scheme point matched=" + (sm ? "yes" : "no") + ".");
+      }
+    }
+    return lines.join("\n");
   }
 
   /* Manual greedy generation for ONNX exports that lack KV-cache inputs.
@@ -2234,10 +2800,16 @@
   }
 
   function markWithLocalAI(answer, info, statusFn) {
-    function status(s) { if (statusFn) { try { statusFn(s); } catch (e) {} } }
+    function status(s) {
+      var msg = String(s);
+      aiState.lastMarkFailure = msg;
+      try { emitAi(); } catch (e) {}
+      if (statusFn) { try { statusFn(msg); } catch (e) {} }
+    }
     if (aiBusy) { status("The local AI is already marking an answer."); return null; }
     if (!aiReady || !generator) { status("Local AI not loaded — using the deterministic marker."); return null; }
     aiBusy = true;
+    aiState.lastMarkFailure = ""; /* fresh reason for this generation; a prior failure must not leak */
     var marks = clampI(info.mark_value, 0, 20) || 8;
     var qtype = info.questionType || resolveQuestionType(marks, 1);
     var system = CAMBRIDGE_0264_SYSTEM_PROMPT;
@@ -2246,12 +2818,16 @@
     var keywords = (info.qwen_marking_keys || {}).valid_app_words || [];
     var effectiveWords = getActiveAppWords(keywords, caseFacts, 3);
     var schemeText = info.model_answer ? ("Model answer:\n" + String(info.model_answer)) : JSON.stringify(info.mark_scheme || {});
+    var localKp = flattenScheme(info.mark_scheme || {});
+    var localTopic = buildQuestionTopic(cleanQuestion, info.mark_scheme || {}, info.model_answer || "", localKp);
     var context = "RUBRIC: " + describeRubricForQuestionType(qtype) +
       "\nQUESTION (" + marks + " marks): " + cleanQuestion +
       (caseFacts ? "\nCASE STUDY FACTS (for verifying Application INSIDE each isolated paragraph):\n" + caseFacts.slice(0, 750) : "") +
       (keywords.length ? "\nTARGET CASE CONTEXT KEYWORDS (non-company-name facts): " + keywords.slice(0, 12).join(", ") : "") +
       "\n\nMARK SCHEME:\n" + schemeText +
-      "\n\n" + formatRulePreScanForPrompt(String(answer || ""), effectiveWords);
+      "\n\n" + formatRulePreScanForPrompt(String(answer || ""), effectiveWords, caseFacts, {
+        topic: localTopic, kp: localKp, modelAnswer: info.model_answer || ""
+      });
     var segments = splitResponsePoints(answer);
     var simplePrompt = /^paper1_/.test(qtype) && segments.length <= 3 && String(answer || "").length <= 1000;
     var schemaExample = '{"question_type":"' + qtype + '","paragraphs":[{"paragraph_number":1,' +
@@ -2340,7 +2916,7 @@
     };
 
     /* One best-effort single-paragraph re-audit per missing substantive segment
-     * (webllm.ts:751-802). Bounded to 3 calls and 60 s each; any failure falls
+     * (webllm.ts:751-802). Bounded to 3 calls and 4 min each; any failure falls
      * through to deterministic backfill. */
     function reauditMissing(missing) {
       var chain = Promise.resolve([]);
@@ -2483,6 +3059,9 @@
     h += '<h2 style="margin:0">Practice mark: ' + esc(r.totalScore) + ' / ' + esc(r.maxMarks) + ' <span class="ec-meta">(' + esc(r.percentage) + '%)</span></h2>';
     h += '<span class="ec-note" style="margin:0">' + esc(r.level) + '</span></div>';
     h += '<p class="ec-meta" style="text-transform:none;letter-spacing:0;margin:8px 0"><strong>Instant Examiner</strong> · ' + esc(r.levelDescription || (usedAi ? "Local AI assisted, Instant Examiner caps enforced." : "Instant Examiner rule engine.")) + '</p>';
+    if (!r.isAiEvaluated && aiState.localAiRequested && r.localAiNote) {
+      h += '<p class="ec-meta" style="text-transform:none;letter-spacing:0;margin:6px 0">Marked by the Instant Examiner — local AI: ' + esc(r.localAiNote) + '</p>';
+    }
 
     h += '<table style="width:100%;border-collapse:collapse;margin:12px 0">';
     h += '<thead><tr><th style="text-align:left;border-bottom:1px solid var(--ec-line);padding:6px">Assessment Objective</th><th style="text-align:left;border-bottom:1px solid var(--ec-line);padding:6px">Mark</th><th style="text-align:left;border-bottom:1px solid var(--ec-line);padding:6px">Feedback</th></tr></thead><tbody>';
@@ -2648,6 +3227,33 @@
   /* ================================================================ */
 
   var deterministicAutoMark = autoMark;
+  /* Informational only: when instant mode is NOT active but the deterministic
+   * examiner was used because the local model was unavailable, expose why via a
+   * non-structural field on the returned result object. No marking logic, marks
+   * or examiner selection is affected. Never throws on a null/non-object result. */
+  function tagLocalAiNote(result) {
+    if (!result || typeof result !== "object") return result;
+    /* Only a real, explicit local-AI request that actually fell back gets a
+     * note. On a fresh profile engineMode is "local" by default with no
+     * request, so relying on the mode alone produced a false positive. */
+    if (!aiState.localAiRequested) return result;
+    try {
+      var st = (EC.ai && typeof EC.ai.state === "function") ? EC.ai.state() : aiState;
+      /* Prefer a real generation failure; never use the generic status string
+       * as the sole reason (it is the misleading "not loaded — instant
+       * deterministic marker is active" text). */
+      var failure = st && st.lastMarkFailure ? String(st.lastMarkFailure) : "";
+      if (!failure) {
+        /* Reaching this helper at all means the deterministic marker was used
+         * after an explicit local request (e.g. the model was never ready), so
+         * a fallback genuinely happened. Give a specific reason instead of
+         * copying the generic, misleading aiState.status string. */
+        failure = "local AI was requested but was not available for this answer";
+      }
+      result.localAiNote = "Local AI not ready/failed: " + failure;
+    } catch (e) {}
+    return result;
+  }
   EC.autoMark = function (answer, questionInfo, aiParagraphs) {
     /* Both calling shapes must reach the local model:
      *   autoMark(payloadObject)             (Paper 1, AI Marker page)
@@ -2664,6 +3270,11 @@
       }
       merged.answer = answer;
       b = merged;
+    }
+    if (engineMode !== "instant") {
+      /* A fallback can occur before any new generation (model not ready/busy).
+       * Clear the prior reason so the note reflects this call, not a stale one. */
+      aiState.lastMarkFailure = "";
     }
     if (b && engineMode !== "instant" && aiReady && generator && !aiBusy) {
       var info = {
@@ -2687,7 +3298,7 @@
         banner.style.cssText = "position:fixed;left:50%;bottom:72px;transform:translateX(-50%);z-index:9999;background:#203e32;color:#fffdf3;padding:10px 16px;border-radius:12px;font:600 13px system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center";
         document.body.appendChild(banner);
       }
-      if (banner) banner.textContent = "Local AI is marking your answer... this can take up to 2 minutes, then the Instant Examiner is used if it is not finished.";
+      if (banner) banner.textContent = "Local AI is marking your answer... this can take up to 5 minutes, then the Instant Examiner is used if it is not finished.";
       function hideBanner() {
         var el = document.getElementById("ec-ai-marking-banner");
         if (el && el.parentNode) el.parentNode.removeChild(el);
@@ -2695,11 +3306,15 @@
       }
       var p = markWithLocalAI(b.answer, info, null);
       if (p && typeof p.then === "function") {
-        return p.then(function (r) { hideBanner(); return r || deterministicAutoMark(b); }, function () { hideBanner(); return deterministicAutoMark(b); });
+        return p.then(function (r) {
+          hideBanner();
+          if (r && typeof r === "object") validateMarkResult(r, { marks: r.maxMarks, qtype: r.questionType, caps: aoCaps(r.maxMarks, r.questionType) });
+          return r ? r : tagLocalAiNote(deterministicAutoMark(b));
+        }, function () { hideBanner(); return tagLocalAiNote(deterministicAutoMark(b)); });
       }
       hideBanner();
     }
-    return deterministicAutoMark.apply(null, arguments);
+    return tagLocalAiNote(deterministicAutoMark.apply(null, arguments));
   };
   EC.ai = {
     /* No-op while busy/loading — a second load or generation cannot be started. */
@@ -2710,6 +3325,12 @@
     isLoading: function () { return aiLoading; },
     isBusy: function () { return aiBusy; },
     state: function () { return aiState; },
+    /* Internal hooks for offline verification only; not used by marking. */
+    _markerTest: {
+      validateMarkResult: validateMarkResult, crossCheckAward: crossCheckAward,
+      buildQuestionTopic: buildQuestionTopic, caseCopyProfile: caseCopyProfile,
+      topicHits: topicHits, levelLabelFor: levelLabelFor
+    },
     onChange: function (fn) {
       if (typeof fn === "function") { aiListeners.push(fn); try { fn(aiState); } catch (e) {} }
     },

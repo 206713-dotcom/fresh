@@ -1,6 +1,6 @@
 /* Shared simulation layout, with a palette for each world. */
 #game-root {
-  width: min(1320px, calc(100% - 40px));
+  width: 100%;
   min-height: 70vh;
 }
 .simulation-frame {
@@ -151,7 +151,7 @@
 .sim-console label :is(select, input[type=number]) { display: block; width: 100%; margin-top: 5px; }
 .sim-console .feedback { border-inline-start: 3px solid var(--scene-accent); }
 .sim-console #storage-status:empty { display: none; }
-body[data-phase=finished] .sim-console { grid-column: 1 / -1; }
+#game-root[data-phase=finished] .sim-console { grid-column: 1 / -1; }
 #game-root > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); }
 #game-root article[data-game-card] { padding: 0 18px 18px; overflow: hidden; box-shadow: 0 8px 22px #1638490d; }
 .sim-card-art { align-self: stretch; margin: 0 -18px 16px; background: #142f43; }
@@ -164,7 +164,7 @@ body[data-phase=finished] .sim-console { grid-column: 1 / -1; }
   .simulation-frame { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  #game-root { width: calc(100% - 24px); padding-top: 16px; }
+  #game-root { padding-top: 8px; }
   .sim-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-hotspots { position: static; display: flex; flex-wrap: wrap; gap: 6px; padding: 10px; background: #263b4d; pointer-events: auto; }
   .sim-hotspots button { position: static; transform: none; box-shadow: none; flex: 1 1 auto; }
@@ -186,7 +186,7 @@ body[data-phase=finished] .sim-console { grid-column: 1 / -1; }
 #game-root > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr)); }
 #game-root .hero { background: linear-gradient(120deg,#142f43 25%,#21505b); }
 #game-root .simulation-frame > .hero { padding-block: clamp(18px,3.5vw,34px); }
-body[data-phase=playing] #game-root .simulation-frame > .hero h1 { font-size: clamp(1.85rem,3.7vw,3.2rem); }
+#game-root[data-phase=playing] .simulation-frame > .hero h1 { font-size: clamp(1.85rem,3.7vw,3.2rem); }
 #game-root article[data-game-card] { transition: border-color .18s, box-shadow .18s; }
 #game-root article[data-game-card]:focus-within,
 #game-root article[data-game-card]:hover { border-color:#708d95; box-shadow:0 10px 26px #16384919; }

@@ -4,13 +4,13 @@
 <link rel="stylesheet" href="../../gis-points.css?v=3">
 <script src="../../gis-points.js?v=5"></script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quilio Chemistry | Fresh</title>
 <link rel="stylesheet" href="fonts.css?v=quilio-2711">
 <link rel="stylesheet" href="katex-core.css">
-<link rel="stylesheet" href="app.css?v=quilio-2911i">
+<link rel="stylesheet" href="app.css?v=quilio-2911t">
 <script>
 /* The entrance film plays when you open Chemistry from Fresh (#enter), or on the first visit of a session with no address. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -145,10 +145,11 @@
 <script defer src="js/diagrams.js?v=3"></script>
 <script defer src="js/revise.js?v=quilio-2911p"></script>
 <script defer src="js/sync-config.js?v=1"></script>
-<script defer src="js/classroom.js?v=quilio-2911r"></script>
+<script defer src="js/classroom.js?v=quilio-2911t"></script>
 <script defer src="js/dict-igcse.js?v=1"></script>
 <script defer src="js/dict-as.js?v=1"></script>
 <script defer src="js/dict-a2.js?v=1"></script>
 <script defer src="js/dict.js?v=1"></script>
+<script defer src="js/local-tutor.js?v=4"></script>
 </body>
 </html>

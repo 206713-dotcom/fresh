@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.187
+In Paper one you integrated powers of x. Paper three brings exponentials, logs, trig functions, fractions and products.
+
+2
+00:00:08.187 --> 00:00:10.550
+The power rule can’t do any of these.
+
+3
+00:00:10.550 --> 00:00:17.073
+You need five tools: standard results, rewriting, logs, integration by parts, and substitution.
+
+4
+00:00:17.073 --> 00:00:23.575
+Differentiate e to the three x, and the chain rule brings out a three. So integrating divides by three.
+
+5
+00:00:23.575 --> 00:00:29.031
+Here’s a picture of why. The area under cos x, from zero to a half pi, is one.
+
+6
+00:00:29.031 --> 00:00:33.762
+Cos two x has the same height, but half the width. So its area is a half.
+
+7
+00:00:33.762 --> 00:00:37.490
+Squash by a factor a, and the area divides by a.
+
+8
+00:00:37.490 --> 00:00:44.162
+The same one over a appears for e to the a x plus b, one over a x plus b, and sec squared.
+
+9
+00:00:44.162 --> 00:00:52.392
+From the formula list: one over x squared plus a squared integrates to one over a, times inverse tan of x over a.
+
+10
+00:00:52.392 --> 00:01:00.984
+Sine squared x is not a chain rule integral. Sine cubed over three is wrong: it differentiates to sine squared x cos x.
+
+11
+00:01:00.984 --> 00:01:07.230
+Look at its graph instead. Sine squared x rises and falls about the line y equals a half.
+
+12
+00:01:07.230 --> 00:01:14.073
+In fact it is exactly a half, minus a half cos two x. That’s the double angle formula, rearranged.
+
+13
+00:01:14.073 --> 00:01:19.743
+Now each term is standard: x over two, minus sine two x over four, plus C.
+
+14
+00:01:19.743 --> 00:01:25.946
+From zero to pi, the ups and downs cancel, so the area is half the rectangle: pi over two.
+
+15
+00:01:25.946 --> 00:01:30.912
+When the top is a multiple of the derivative of the bottom, the answer is a log.
+
+16
+00:01:30.912 --> 00:01:38.032
+Six x over x squared plus four. The bottom differentiates to two x, and six x is three lots of that.
+
+17
+00:01:38.032 --> 00:01:42.080
+So the answer is three ln of x squared plus four, plus C.
+
+18
+00:01:42.080 --> 00:01:47.408
+With factors underneath, split into partial fractions first. Each piece gives a log.
+
+19
+00:01:47.408 --> 00:01:52.651
+That’s five ln of x plus two, minus two ln of x plus one, plus C.
+
+20
+00:01:52.651 --> 00:01:58.129
+Careful. One over x squared plus nine is not a log: there’s no two x on top.
+
+21
+00:01:58.129 --> 00:02:00.087
+It’s the inverse tan result.
+
+22
+00:02:00.829 --> 00:02:07.437
+Integration by parts undoes the product rule. Picture a curve, and a rectangle u wide and v tall.
+
+23
+00:02:07.437 --> 00:02:14.344
+The area under the curve is the integral of v d u. The area to its left is the integral of u d v.
+
+24
+00:02:14.344 --> 00:02:21.806
+Together they fill the rectangle, u v. So the integral of u d v is u v minus the integral of v d u.
+
+25
+00:02:21.806 --> 00:02:29.993
+Try x cos two x. Take u equals x, which differentiates to one, and d v by d x equals cos two x.
+
+26
+00:02:29.993 --> 00:02:35.172
+So it’s x times a half sine two x, minus the integral of a half sine two x.
+
+27
+00:02:35.172 --> 00:02:42.335
+That last integral is standard. Answer: a half x sine two x, plus a quarter cos two x, plus C.
+
+28
+00:02:42.335 --> 00:02:47.706
+Your turn. Use integration by parts to find the integral of x e to the x.
+
+29
+00:02:55.706 --> 00:03:02.186
+With u equals x, v is e to the x. So it’s x e to the x, minus e to the x, plus C.
+
+30
+00:03:02.186 --> 00:03:08.325
+Exam style. Find the exact value of this blue area, using u equals two x plus one.
+
+31
+00:03:08.325 --> 00:03:15.317
+Everything changes into u. Rearrange for x. d u by d x is two, so d x is a half d u.
+
+32
+00:03:15.317 --> 00:03:20.816
+Change the limits too. When x is zero, u is one. When x is four, u is nine.
+
+33
+00:03:20.816 --> 00:03:27.894
+Substitute, and tidy up: a quarter times the bracket, root u minus one over root u, from one to nine.
+
+34
+00:03:27.894 --> 00:03:34.630
+Here’s the new area, plotted against u. Twice as wide and half as tall, so exactly the same size.
+
+35
+00:03:34.630 --> 00:03:39.169
+Integrate the powers: two thirds u to the three halves, minus two root u.
+
+36
+00:03:39.169 --> 00:03:46.012
+At nine, the bracket is twelve. At one, it is minus four thirds. A quarter of the difference is ten thirds.
+
+37
+00:03:46.012 --> 00:03:50.124
+Both areas are ten thirds, and you never had to go back to x.
+
+38
+00:03:50.124 --> 00:03:59.527
+To recap. Look for a standard result first, dividing by a for a linear inside. Otherwise, rewrite with an identity or partial fractions.
+
+39
+00:03:59.527 --> 00:04:07.138
+For a product, use parts, with a u that gets simpler. With a substitution, change everything into u, limits included.
+
+40
+00:04:07.138 --> 00:04:11.464
+Always check by differentiating. Now try the practice questions.
