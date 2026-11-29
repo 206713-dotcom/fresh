@@ -254,13 +254,22 @@
     document.title = 'Exam practice · EcBiz Business';
     const P = Object.assign({ unit: '1', at: {}, q: '' }, store.get('biz.pr', {}));
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
+      <div id="prBank">
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prPaper"><a class="${paper === 1 ? 'is-on' : ''}" href="#practice">Paper 1 · 6,000 cases</a><a class="${paper === 2 ? 'is-on' : ''}" href="#practice/p2">Paper 2 · 3,000 case studies</a></span><span class="quiz-score" id="prCount"></span></div>
       ${paper === 1 ? `<div class="quiz-top"><span class="seg" id="prUnit">${SECS.map(T => `<button type="button" data-v="${T.n}" class="${T.n === P.unit ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span></div>` : ''}
       <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous</button><button type="button" class="chip" data-nav="1">Next →</button><button type="button" class="chip" data-nav="r">Random case</button><span class="grow"></span><input type="search" id="prFind" placeholder="Find a case: a word or topic" aria-label="Find a case" value="${esc(P.q || '')}"></div>
       <div id="prCase"><p class="def-wait">Loading ${paper === 1 ? '6,000 Paper 1 cases' : '3,000 Paper 2 case studies'}… The first time takes a few seconds.</p></div>
-      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div></div>`;
+      <div class="case-nav"><button type="button" class="chip" data-nav="-1">← Previous case</button><button type="button" class="chip" data-nav="1">Next case →</button><span class="grow"></span><a class="chip" href="#tool/mocks">Timed mock exams ${ARROW}</a></div>
+      </div></div>`;
     $('#prAi').innerHTML = BizPractice.panelHtml(); cleanups.push(BizPractice.mountPanel($('#prAi')));
+    if (paper === 1 && window.BizPastPapersMode) {
+      cleanups.push(window.BizPastPapersMode.mount($('#prBank'), {
+        mode: 'practice',
+        paper: 1,
+        onMarked: writtenDone     // same points hook main practice uses at line 252
+      }));
+    }
     loadPaper(paper).then(ALL => {
       if (!location.hash.startsWith('#practice')) return;
       let list = [], cur = null; const key = paper === 1 ? 'p1-' + P.unit : 'p2';
@@ -288,7 +297,7 @@
 
   /* ---------- tools from the old workspace, running inside this site ---------- */
   /* ---------- tools: built into this site (site/tools.js), nothing from the old workspace ---------- */
-  const OLD_TOOL = { glossary: '#terms', flashcards: '#flashcards', sections: '#business', videos: '#films', practice: '#practice', paper1: '#practice', paper2: '#practice/p2', lessons: '#business', themes: '#tool/focus' };
+  const OLD_TOOL = { glossary: '#terms', flashcards: '#flashcards', sections: '#business', videos: '#films', practice: '#practice', paper1: '#practice', paper2: '#practice/p2', lessons: '#business' };
   function vTools() {
     document.title = 'Tools · EcBiz Business';
     const L = (window.BizTools && window.BizTools.list) || [], groups = [...new Set(L.map(t => t[3]))];
@@ -300,7 +309,7 @@
   /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
   const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
   const TOOL_ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
-  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'boss', 'focus'];
+  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'boss', 'focus', 'themes', 'avatar'];
   function knownTool(name) {
     if (!name) return false;
     if (name === 'pastpapers' || OLD_TOOL[name]) return true;
@@ -310,12 +319,15 @@
   }
   function vTool(rest) {
     const name = toolName(rest); let arg = '';
-    if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); arg = q.get('section') || q.get('unit') || q.get('paper') || ''; }
+    if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); arg = q.get('section') || q.get('unit') || q.get('paper') || q.get('theme') || ''; }
     else { const k = rest.indexOf('/'); if (k > -1) arg = rest.slice(k + 1); }
     if (name === 'pastpapers') { vPastPapers(); return; }
     if (OLD_TOOL[name]) { location.replace(OLD_TOOL[name]); return; }
     if (!window.BizTools) { view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools']])}<p class="def-wait">The tools did not load. Reload the page to try again.</p></div>`; return; }
-    const stop = window.BizTools.render(name, view, arg); if (typeof stop === 'function') cleanups.push(stop);
+    const stop = (name === 'boss' && window.BizBossCanvas && typeof window.BizBossCanvas.mount === 'function')
+      ? window.BizBossCanvas.mount(view, { section: arg })
+      : window.BizTools.render(name, view, arg);
+    if (typeof stop === 'function') cleanups.push(stop);
   }
 
   /* Verified Cambridge past papers: the shared reader fetches its own question files, so the route itself

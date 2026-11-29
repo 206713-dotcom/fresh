@@ -83,7 +83,7 @@
     ['6', 'Economy, ethics, global trade']
   ];
   var THEMES = [
-    ['daylight', 'Daylight'], ['midnight', 'Midnight'], ['vintage', 'Vintage Scholar'],
+    ['daylight', 'Daylight'], ['midnight', 'Midnight'], ['sepia', 'Vintage Scholar'],
     ['blueprint', 'Blueprint'], ['sakura', 'Sakura']
   ];
 

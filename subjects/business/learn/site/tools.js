@@ -127,9 +127,11 @@
     ['sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 'Revision'],
     ['boss', 'Boss battle', 'Beat six Business bosses with the question bank and earn GIS Points.', 'Play and focus'],
     ['focus', 'Study space', 'A focus timer and a calm study room with ambient sound.', 'Play and focus'],
+    ['themes', 'Theme shop', 'Five site themes; unlock with GIS Points.', 'Play and focus'],
+    ['avatar', 'Avatar studio', 'Dress your scholar with unlocked cosmetics.', 'Play and focus'],
   ];
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mocks', marker: 'AI marker', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', boss: 'Boss battle', focus: 'Study space' };
-  const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
+  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mocks', marker: 'AI marker', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
+  const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review', 'avatar-studio': 'avatar' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
   const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}" href="#tool/${t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
@@ -300,9 +302,9 @@
   const RATINGS_KEY = 'subpoint_ratings_v2';
   const RATE = [['hard', 'Hard'], ['moderate', 'Moderate'], ['easy', 'Easy']];
   const FILTERS = [['all', 'All points'], ['unrated', 'Unrated'], ['hard', 'Hard'], ['moderate', 'Moderate'], ['easy', 'Easy']];
-  PAGES.checklist = ({ body, arg, alive }) => {
+  PAGES.checklist = ({ body, arg, alive, cleanup }) => {
     const st = { section: SECS.includes(arg) ? arg : 'all', filter: 'all', query: '', expanded: { '1.1': true }, ratings: S.obj(RATINGS_KEY), drill: null, answers: {}, summary: false };
-    let all = [], groups = [], byId = {}, gloss = []; const vids = new Map();
+    let all = [], groups = [], byId = {}, gloss = [], svData = null; const vids = new Map();
     const ticked = new Set(N.get('biz.syl', []) || []);
     const ratingOf = id => st.ratings[id] || 'unrated';
     const counts = l => { const o = { all: l.length, unrated: 0, hard: 0, moderate: 0, easy: 0 }; l.forEach(p => o[ratingOf(p.id)]++); return o; };
@@ -336,6 +338,7 @@
       const topics = [...new Set(v.vis.map(p => p.topicCode))], allOpen = topics.length && topics.every(t => { const k = (searching ? 'f-' : '') + t; return has(st.expanded, k) ? st.expanded[k] : searching; });
       body.querySelector('.bt-cl-status').innerHTML = `<p role="status">${plural(v.vis.length, 'matching point')}</p><div class="hm-row">${topics.length ? `<button type="button" class="chip" data-bt="${allOpen ? 'collapse' : 'expand'}">${allOpen ? 'Collapse topics' : 'Expand topics'}</button>` : ''}${rated ? '<button type="button" class="chip bt-danger" data-bt="reset">Reset ratings</button>' : ''}<button type="button" class="chip" data-bt="csv">Export CSV</button><button type="button" class="btn small" data-bt="launch"${v.vis.length ? '' : ' disabled'}>Start recall</button></div>`;
       body.querySelector('.bt-cl-list').innerHTML = v.vis.length ? groups.map(s => sectionHtml(s, ids, searching)).join('') : '<div class="bt-empty panel"><h2>No matching points</h2><p>Try a different search, section or confidence filter.</p><button type="button" class="chip" data-bt="clearf">Clear filters</button></div>';
+      if (window.BizChecklistVideo) window.BizChecklistVideo.mount(body, { videos: svData });
     }
     function startRecall(points) { if (!points.length) return; st.drill = { points: points.slice(), index: 0 }; st.answers = {}; st.summary = false; drawDialog(); }
     function rate(id, v) { if (!byId[id]) return; if (st.ratings[id] === v) delete st.ratings[id]; else { st.ratings[id] = v; earn(2, 'Checklist topic rated', 'checklist:' + id); } S.set(RATINGS_KEY, st.ratings); }
@@ -361,7 +364,7 @@
     body.addEventListener('input', e => { if (e.target.matches('.bt-cl-search input')) { st.query = e.target.value; draw(); } else if (e.target.matches('[data-bt-ans]') && st.drill) { const p = st.drill.points[st.drill.index]; st.answers[p.id] = e.target.value; } });
     body.addEventListener('change', e => { if (e.target.matches('.bt-cl-select')) { st.section = e.target.value; draw(); } });
     return Promise.all([getJSON('syllabus-static.json'), getJSON('glossary.json').catch(() => []), getJSON('syllabus_videos.json').catch(() => null)]).then(([data, g, sv]) => {
-      if (!alive()) return; gloss = Array.isArray(g) ? g : []; ((sv && sv.videos) || []).forEach(v => { if (v && v.chapter_code && !vids.has(v.chapter_code)) vids.set(v.chapter_code, v.video_title || 'Video'); });
+      if (!alive()) return; svData = sv; gloss = Array.isArray(g) ? g : []; ((sv && sv.videos) || []).forEach(v => { if (v && v.chapter_code && !vids.has(v.chapter_code)) vids.set(v.chapter_code, v.video_title || 'Video'); });
       all = (data || []).map(p => ({ ...p, search: [p.sectionTitle, p.topicCode, p.topicTitle, p.subtopicCode, p.subtopicTitle, p.text].join(' ').toLowerCase() })); byId = {}; all.forEach(p => byId[p.id] = p);
       const si = {}, ti = {}, sti = {}; groups = [];
       all.forEach(p => { let s = si[p.sectionCode]; if (!s) { s = si[p.sectionCode] = { code: p.sectionCode, title: p.sectionTitle, label: p.sectionTitle.replace(/^\d+\.\s*/, ''), topics: [], ids: [] }; groups.push(s); } s.ids.push(p.id); const tk = p.sectionCode + '/' + p.topicCode; let t = ti[tk]; if (!t) { t = ti[tk] = { code: p.topicCode, title: p.topicTitle, subtopics: [], points: [] }; s.topics.push(t); } t.points.push(p); const sk = p.sectionCode + '/' + p.subtopicCode; let sub = sti[sk]; if (!sub) { sub = sti[sk] = { code: p.subtopicCode, title: p.subtopicTitle, points: [] }; t.subtopics.push(sub); } sub.points.push(p); });
@@ -371,6 +374,8 @@
         <div class="bt-cl-main"><div class="bt-cl-tools panel"><label class="bt-cl-search"><span class="sr">Search the syllabus</span><input type="search" placeholder="Search terms or topic codes" autocomplete="off"></label><div class="bt-cl-filters" role="group" aria-label="Filter by confidence"></div><div class="bt-cl-status"></div></div><div class="bt-cl-list"></div></div></div><dialog class="bt-dlg" aria-label="Active recall"></dialog>`;
       const dlg = body.querySelector('dialog.bt-dlg'); dlg.addEventListener('close', () => { if (st.drill) { st.drill = null; st.summary = false; } }); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
       draw();
+      if (window.BizChecklistVideo) window.BizChecklistVideo.mount(body, { videos: svData, label: '▶ Video' });
+      if (window.BizChecklistVideo && cleanup) cleanup(() => window.BizChecklistVideo.unmount());
     });
   };
 
