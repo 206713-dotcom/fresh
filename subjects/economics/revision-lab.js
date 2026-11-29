@@ -136,23 +136,13 @@ function revisionNotesLinks(code) {
   return syllabusTopicLessons(code).map(lesson => link(lesson.title, '#lesson/' + lesson.id)).join('');
 }
 
-function revisionHeading(label, title, description) {
-  return '<header class="revision-heading"><p class="eyebrow">' + label + '</p><h1>' + title +
-    '</h1><p>' + description + '</p></header>';
+function revisionHeading(_label, title, description) {
+  return '<header class="page-head revision-heading"><h1>' + title + '</h1>' +
+    (description ? '<p>' + description + '</p>' : '') + '</header>';
 }
 
 function renderRevisionTool(page, id) {
-  if (page === 'revision') return revisionHub();
-  const icons = {
-    'revision-history': '▤', 'revision-diagrams': '◩', 'revision-review': '↻',
-    'revision-corrections': '↺', 'revision-diagram-draw': '◩', 'revision-examples': '✎',
-    'revision-checklist': '✓', 'revision-topics': '▤', 'revision-test': '◷', 'revision-papers': '↗',
-    'revision-mistakes': '↺', 'revision-retry': '↺', 'revision-writing': '✎'
-  };
-  return '<div class="revision-workspace" data-tool="' + page + '">' +
-    '<div class="revision-toolbar">' + link('← Revision Tools', '#revision', 'revision-back') +
-    '<span class="revision-workspace-icon" aria-hidden="true">' + icons[page] + '</span></div>' +
-    revisionRoutes[page](id) + '</div>';
+  return '<div class="revision-workspace" data-tool="' + page + '">' + revisionRoutes[page](id) + '</div>';
 }
 
 function revisionHub() {
@@ -359,8 +349,8 @@ function revisionMockPicker(mode, title, timing, original, completed) {
     : 'All ' + mockPaperCount + ' numbered mocks completed.') + '</p>';
   const options = remaining.map(paper => '<option value="' + paper + '">Mock ' + pad(paper) + '</option>');
   if (!completed.has(fixedMockKey({mode, paper:0}))) options.push('<option value="0">' + original + '</option>');
-  if (!options.length) return '<section class="revision-mock-picker">' + header + '</section>';
-  return '<form class="revision-mock-picker" data-revision-mock="' + mode + '">' + header +
+  if (!options.length) return '<section class="panel revision-mock-picker">' + header + '</section>';
+  return '<form class="panel revision-mock-picker" data-revision-mock="' + mode + '">' + header +
     '<label class="field">Choose a paper<select name="paper">' + options.join('') +
     '</select></label><button class="primary">Start ' + title + '</button></form>';
 }
@@ -376,16 +366,16 @@ function revisionTest() {
   const state = revisionState('test', null);
   if (state) return revisionAttempt(state);
   const completed = completedFixedMocks();
-  return revisionHeading('Exam practice', 'Test builder and original mocks', 'Answers and the timer are saved in this browser.') +
-    '<div class="row">' + link('View mock exam history', '#revision-history') +
+  return revisionHeading('Exam practice', 'Mock exams', '') +
+    '<div class="row mock-actions">' + link('Mock history', '#revision-history') +
     link('Mock corrections', '#revision-corrections') + '</div>' +
     '<p id="revision-save-status" role="status"></p>' +
-    '<div class="revision-columns revision-test-columns"><section class="panel revision-mocks"><h2>2027 mock papers</h2><p>Completed mocks appear in Mock Exam History. Paper 2 uses on-device AI marking.</p>' +
+    '<div class="revision-test-columns"><section class="revision-mocks" aria-label="2027 mock papers">' +
     '<div class="mock-picker-grid">' +
     revisionMockPicker('p1', 'Paper 1', '40 marks · 60 minutes', 'Original · Random selection', completed) +
     revisionMockPicker('p2', 'Paper 2', '80 marks · 120 minutes', 'Original · Water and farming in Ardin', completed) +
     '</div></section>' +
-    '<form class="panel" id="revision-test-builder"><h2>Custom practice</h2><div class="row">' +
+    '<form class="panel" id="revision-test-builder"><h2>Build a custom test</h2><div class="row">' +
     '<label class="field">Topic<select name="topic"><option value="">All topics</option>' +
     revisionLab.topics.map(topic => '<option value="' + topic.code + '">' + escapeHtml(topic.title) + '</option>').join('') +
     '</select></label><label class="field">Format<select name="format"><option value="mcq">Multiple choice</option><option value="written">Structured</option></select></label>' +

@@ -1,0 +1,159 @@
+/* Current EcBiz layout for revision, exam and game routes. */
+.native-tool {
+  --economics-nav-height: var(--bar);
+  --tool-accent: var(--fresh);
+  --tool-soft: var(--lime-2, #f2f7da);
+  --tool-dark: var(--ink);
+  min-width: 0;
+}
+.native-tool .revision-workspace {
+  --tool-accent: var(--fresh);
+  --tool-soft: var(--lime-2, #f2f7da);
+  --tool-dark: var(--ink);
+}
+.native-tool :is(.page-head, .game-heading) { margin: 0 0 18px; }
+.native-tool .revision-heading { padding: 0; border-radius: 0; background: none; color: var(--ink); }
+.native-tool .revision-heading h1 { margin: 0 0 8px; font: 400 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--display); }
+.native-tool .revision-heading p { color: var(--ink-2); }
+.native-tool :is(.revision-workspace .panel, .revision-workspace .group, .progress-panel, .progress-stat, #game-root .panel) {
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: #fff;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.native-tool :is(.revision-workspace .panel, .revision-workspace .group) h2 { font-family: var(--display); }
+.native-tool :is(.row, .actions, .stats, .section-head, .progress-shortcuts) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.native-tool .section-head { justify-content: space-between; }
+.native-tool :is(button:not(.btn, .chip, .flash, .progress-stat), .button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font: 500 15px/1.3 var(--display);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+}
+.native-tool :is(button, a, input, select, textarea, summary):focus-visible { outline: 2px solid var(--fresh); outline-offset: 3px; }
+.native-tool :is(button:not(.btn, .chip, .flash), .button):hover { border-color: var(--fresh); }
+.native-tool :is(button, .button).primary { margin-top: 0; background: var(--fresh); color: #fff; border-color: var(--fresh); }
+.native-tool button:disabled { opacity: .55; cursor: default; }
+.native-tool :is(textarea, select, input:not([type="radio"], [type="checkbox"], [type="range"], [type="file"])) {
+  max-width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  padding: 8px 10px;
+  font: inherit;
+}
+.native-tool textarea { width: 100%; min-height: 125px; resize: vertical; }
+.native-tool input { accent-color: var(--fresh); }
+.native-tool fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 12px; }
+.native-tool .field { display: grid; gap: 5px; }
+.native-tool .choice { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 9px 12px; cursor: pointer; }
+.native-tool .choice input { margin: 0; }
+.native-tool .choice[data-outcome="correct"] { background: #e6f4e9; border-color: #52826a; }
+.native-tool .choice[data-outcome="incorrect"] { background: #f9e8e6; border-color: #aa6c64; }
+.native-tool .mark-scheme { white-space: pre-wrap; overflow-wrap: anywhere; }
+.native-tool table { width: 100%; border-collapse: collapse; }
+.native-tool :is(th, td) { padding: .45em .65em; border-bottom: 1px solid var(--line); text-align: left; }
+.native-tool :is(.table-scroll, .mock-source, .mock-data-table) { overflow-x: auto; }
+.native-tool .text-link, .native-tool .coverage-link { color: var(--fresh); text-decoration: underline; text-underline-offset: 3px; }
+.native-tool [hidden] { display: none !important; }
+.native-tool :is(.progress-panel, .workbook-chapter, .lesson-link) { scroll-margin-top: calc(var(--economics-nav-height) + 18px); }
+#lesson-flashcards { scroll-margin-top: calc(var(--bar) + 20px); }
+
+/* Mock selection and attempts. */
+.native-tool .mock-actions { margin-bottom: 18px; }
+.native-tool .revision-test-columns { display: grid; gap: 20px; }
+.native-tool .mock-picker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.native-tool .revision-mock-picker { height: 100%; min-width: 0; display: grid; align-content: start; gap: 8px; }
+.native-tool .revision-mock-picker h3 { margin: 0; }
+.native-tool .revision-mock-picker .primary, .native-tool #revision-test-builder .primary { justify-self: start; margin-top: 10px; }
+.native-tool #revision-test-builder .row { margin-bottom: 8px; }
+.native-tool #revision-clock { background: var(--fresh); }
+.native-tool #revision-attempt > .panel { margin-bottom: 14px; }
+.native-tool .mock-source { position: static; max-height: none; }
+@media (min-width: 1000px) {
+  .native-tool .mock-source { position: sticky; top: calc(var(--economics-nav-height) + 16px); max-height: calc(100vh - var(--economics-nav-height) - 25px); }
+}
+
+/* Revision index and checklist. */
+.native-tool .revision-hero { margin: 0 0 18px; }
+.native-tool .revision-hero h1 { margin: 0; font: 400 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--display); }
+.native-tool .revision-tool-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 14px; }
+.native-tool .revision-tool-group { display: grid; row-gap: 10px; }
+.native-tool .revision-tool-group h2 { margin: 0; font: 400 22px var(--display); }
+.native-tool .revision-tool-card { display: grid; align-content: start; gap: 6px; padding: 15px; border: 1px solid var(--line); border-radius: var(--r); background: #fff; }
+.native-tool .revision-tool-card :is(h3, p) { margin: 0; }
+.native-tool .revision-tool-card:hover { border-color: var(--fresh); }
+.native-tool .workbook-wording { white-space: pre-wrap; }
+.native-tool .checklist-jump .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+
+/* Progress, sources and flashcard review. */
+.native-tool :is(.progress-heading, .progress-stat-grid, .progress-chapters) { display: grid; gap: 14px; margin-bottom: 16px; }
+.native-tool :is(.progress-stat-grid, .progress-chapters) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr)); }
+.native-tool .progress-heading h1 { margin: 0; font: 400 clamp(2.2rem, 5vw, 3.6rem)/1.05 var(--display); }
+.native-tool .progress-panel, .native-tool .progress-stat, .native-tool .coverage-row { margin-bottom: 14px; padding: 16px; }
+.native-tool .progress-stat { display: grid; gap: 5px; text-align: left; cursor: pointer; }
+.native-tool .progress-stat strong { font: 400 30px var(--display); }
+.native-tool :is(.progress-answer-list a, .progress-chapters a, .lesson-link, .coverage-row) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.native-tool .progress-answer-list small { display: block; }
+.native-tool progress { width: 100%; accent-color: var(--fresh); }
+.native-tool .fx-daily-review .flash {
+  width: 100%;
+  min-height: 170px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  color: var(--ink);
+  background: var(--lime-2, #f2f7da);
+  font: 400 23px var(--display);
+  cursor: pointer;
+}
+.native-tool .flash small { display: block; margin-bottom: 8px; color: var(--ink-2); }
+.native-tool .flash.reveal { background: #fff; }
+
+/* Game list and in-page simulations. */
+#game-root > .grid, #game-root .board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr));
+  gap: 14px;
+}
+#game-root .card { display: flex; flex-direction: column; gap: 8px; }
+#game-root .card > a { margin-top: auto; }
+#game-root .panel { padding: clamp(14px, 2vw, 22px); }
+#game-root label { display: block; margin: .35em 0; }
+#game-root canvas { display: block; width: 100%; max-width: 520px; height: auto; }
+#game-root .page-head { color: var(--ink); }
+#game-root .simulation-frame > .page-head { margin: 0; padding: 10px 0 14px; }
+#game-root :is(.game-topic, .game-records, .stats) { margin: 0; }
+#game-root [data-game-card] > :is(h2, p, a, small, dl) { margin-inline: 0; }
+
+@media (max-width: 1180px) {
+  .native-tool { --economics-nav-height: 120px; }
+  #lesson-flashcards { scroll-margin-top: 140px; }
+}
+@media (max-width: 620px) {
+  .native-tool { --economics-nav-height: 146px; }
+  .native-tool .mock-picker-grid, .native-tool #revision-test-builder .row { grid-template-columns: minmax(0, 1fr); }
+  #lesson-flashcards { scroll-margin-top: 165px; }
+}
