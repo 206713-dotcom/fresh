@@ -120,10 +120,28 @@ textarea { font-family:var(--study-font,system-ui,sans-serif); font-size:var(--s
 .room-rotation {
   position:absolute;
   inset:1rem 1rem auto auto;
+  min-height:44px;
+  width:44px;
+  display:grid;
+  place-items:center;
+  padding:0;
   background:#132a23;
   border-color:#c8d3cb;
   color:#fff;
-  font-size:.875rem;
+}
+.room-rotation::before {
+  content:"";
+  box-sizing:border-box;
+  width:12px;
+  height:15px;
+  border-inline:4px solid currentColor;
+}
+.room-rotation[data-paused]::before {
+  width:0;
+  height:0;
+  border:0;
+  border-block:7px solid transparent;
+  border-inline-start:11px solid currentColor;
 }
 .room-rotation:focus-visible { outline-color:#fff; }
 @media (prefers-reduced-motion:reduce) {
