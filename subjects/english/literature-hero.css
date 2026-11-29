@@ -49,13 +49,31 @@
   position: absolute;
   inset: 1rem 1rem auto auto;
   min-height: 44px;
-  padding: .45rem .75rem;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
   border: 1px solid #c7a594;
   border-radius: .45rem;
   background: #281923;
   color: #fff6ed;
-  font: 650 .875rem system-ui, sans-serif;
   cursor: pointer;
+}
+
+.literature-hero .room-rotation::before {
+  content: "";
+  box-sizing: border-box;
+  width: 12px;
+  height: 15px;
+  border-inline: 4px solid currentColor;
+}
+
+.literature-hero .room-rotation[data-paused]::before {
+  width: 0;
+  height: 0;
+  border: 0;
+  border-block: 7px solid transparent;
+  border-inline-start: 11px solid currentColor;
 }
 
 .literature-hero .room-rotation:focus-visible {
