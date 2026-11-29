@@ -19,7 +19,8 @@ const timedTopics = {
         passage: "Tick, tap, the rain began,\nthen rattled down the drain.\nIt stopped. Across the yard\na blackbird tried one note.",
         prompt: "How do sound and rhythm make the change in the scene vivid?",
         hint: "Compare the repeated hard sounds with the short sentence ‘It stopped.’ Consider how the final sound differs from the opening."
-      }
+      },
+      {skill:"Extended metaphor",text:"Love Armed by Aphra Behn",prompt:"How does Behn strikingly present love as a source of power and suffering in Love Armed?",hint:"Love is personified as an armed ruler. Consider how the martial imagery and the contrasting contributions of the speaker and the beloved shape the ending."}
     ]
   },
   unseen: {
@@ -34,7 +35,8 @@ const timedTopics = {
     questions: [
       {skill:"Character and setting",prompt:"How does Kiran Desai make Sampath’s move to the orchard seem both liberating and complicated?",hint:"Contrast his earlier life in Shahkot with his life in the tree. Consider how visitors and publicity change the meaning of the orchard."},
       {skill:"Satire and characterisation",prompt:"How does Desai use the townspeople’s responses to Sampath to satirise the way reputations are made?",hint:"Select moments when people interpret his behaviour or words as signs of wisdom. Explain how the difference between their interpretations and yours creates comedy."},
-      {skill:"Plot and competing perspectives",prompt:"How does Desai use the monkeys to turn the orchard into a place of conflict?",hint:"Compare reactions to the monkeys. Look at how the escalating responses reveal the competing interests of people around Sampath."}
+      {skill:"Plot and competing perspectives",prompt:"How does Desai use the monkeys to turn the orchard into a place of conflict?",hint:"Compare reactions to the monkeys. Look at how the escalating responses reveal the competing interests of people around Sampath."},
+      {skill:"Narrative perspective and character",prompt:"How does Desai make Sampath’s distress vivid when officials and townspeople argue about the monkeys in Chapter 19?",hint:"The orchard was Sampath’s refuge. Focus on how the argument reaches the reader through his perceptions, and how the crowd’s intrusion changes what the setting means to him."}
     ]
   },
   pride: {
@@ -50,7 +52,8 @@ const timedTopics = {
     questions: [
       {skill:"Stagecraft and dramatic irony",prompt:"How does Shakespeare make the confusion over the love potion entertaining on stage?",hint:"Choose a moment when the audience knows something a character lacks. Explain how the actors’ movement, reactions or timing can heighten the comedy."},
       {skill:"Setting and structure",prompt:"How does Shakespeare use the contrast between Athens and the forest to explore control and freedom?",hint:"Compare the pressures on the lovers in Athens with what happens to them in the forest. Consider how the return to Athens affects your reading."},
-      {skill:"Comedy and performance",prompt:"How does Shakespeare make the mechanicals’ performance of Pyramus and Thisbe memorable?",hint:"Consider how the actors explain the staging and how their onstage audience responds. Explain how these choices create comedy out of the tragic story."}
+      {skill:"Comedy and performance",prompt:"How does Shakespeare make the mechanicals’ performance of Pyramus and Thisbe memorable?",hint:"Consider how the actors explain the staging and how their onstage audience responds. Explain how these choices create comedy out of the tragic story."},
+      {skill:"Stagecraft and conflict",prompt:"How does Shakespeare make Titania and Oberon’s confrontation in Act 2 Scene 1 dramatically powerful?",hint:"The two fairy leaders enter with their followers from opposite sides. Consider how their competitive exchanges set up the conflict and how Titania’s account of disturbed weather enlarges its consequences."}
     ]
   }
 };
@@ -59,7 +62,8 @@ const timedModels = {
   poetry:[
     "The lights ‘blinked’, making the station seem only intermittently visible. The cup and train are both in motion, yet neither brings company. The final ‘black’ turns the train’s departure into the disappearance of the speaker’s last point of interest.",
     "At first, the plural ‘we’ makes the shouting feel like a shared game. The valley replies with ‘only wind’, which makes their expectation seem misplaced. The shift to ‘I’ makes the quiet ending feel more solitary.",
-    "The short sounds of ‘Tick, tap’ establish a pattern that grows louder in ‘rattled’. The brief sentence ‘It stopped’ breaks that movement. The bird’s single note makes the stillness feel newly audible."
+    "The short sounds of ‘Tick, tap’ establish a pattern that grows louder in ‘rattled’. The brief sentence ‘It stopped’ breaks that movement. The bird’s single note makes the stillness feel newly audible.",
+    "By personifying Love as a ruler equipped for combat, Behn gives an emotion the power to act on the people who experience it. The speaker and beloved both supply parts of Love’s armoury, but the resulting power falls unevenly: the speaker suffers while the beloved remains free. That imbalance makes Love’s triumph feel unjust."
   ],
   unseen:[
     "The lit kitchen suggests warmth, but Mae can see the laughter without hearing its cause. The key gives her a way in, yet the decision to knock makes entering seem like a request. The writer lets a small action carry the uncertainty.",
@@ -68,7 +72,8 @@ const timedModels = {
   hullabaloo:[
     "The move to the tree makes Sampath’s escape visible. Its distance from the town offers a physical image of freedom. As visitors gather, the tree becomes a place where other people assign him a role, giving the retreat a new set of expectations.",
     "People read wisdom into Sampath’s remarks because they expect the man in the tree to be wise. Desai lets readers recognise a gap between those readings and the origins of his remarks, making the believers’ certainty part of the joke.",
-    "The monkeys give the orchard’s growing public attention something to turn against. Compare the reactions to the animals and the proposed responses. The escalation shows how little agreement there is about whom the orchard serves."
+    "The monkeys give the orchard’s growing public attention something to turn against. Compare the reactions to the animals and the proposed responses. The escalation shows how little agreement there is about whom the orchard serves.",
+    "Desai filters the argument through Sampath’s perceptions. The crowd experiences the monkeys as a problem to solve, but to Sampath the argument itself feels like an assault on his retreat. The clash between the officials’ practical concerns and his experience of invasion makes the orchard’s loss of privacy feel personal."
   ],
   pride:[
     "Darcy’s letter interrupts Elizabeth’s confident reading of events by giving him a sustained account of his own. Her reconsideration matters because the reader has spent so much time close to her judgement. Pemberley tests that revised reading through behaviour.",
@@ -78,7 +83,8 @@ const timedModels = {
   midsummer:[
     "The audience sees Puck’s intervention before the lovers can recognise its effects. The actors can make the sudden change in attention exaggerated and immediate. That contrast lets the audience enjoy a mistake that the characters take seriously.",
     "In Athens, Hermia’s father tries to enlist public authority in a private choice. The forest loosens that authority while exposing the lovers to the fairies’ control. The return to Athens lets the audience measure how those pressures have changed.",
-    "The mechanicals explain devices such as Wall so carefully that the audience notices the effort behind the illusion. The court’s comments add a second performance around the first. Shakespeare lets the tragedy become comedy through its staging and reception."
+    "The mechanicals explain devices such as Wall so carefully that the audience notices the effort behind the illusion. The court’s comments add a second performance around the first. Shakespeare lets the tragedy become comedy through its staging and reception.",
+    "The opposing entrances let the audience see a rivalry before either fairy speaks. Titania’s replies sustain that visual balance by challenging Oberon’s claim to authority. Her account of disrupted weather then widens the effects of their dispute, so the audience sees a private quarrel unsettling the world beyond the stage."
   ]
 };
 
