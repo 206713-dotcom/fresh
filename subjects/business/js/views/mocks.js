@@ -133,6 +133,7 @@
   var layout = "stacked"; // "stacked" | "columns" — on-screen exam layout
   var caseTab = "narrative"; // mirrors the original draft's case-tab / open flag
   var draftNotice = null;    // recent draft surfaced on the select screen
+  var restoreNotice = "";    // small notice when a saved paper could not be rebuilt verbatim
   var migratedLegacy = false;
 
   // In-progress exam autosave. EC.store.get/set/del add the "ecbiz_" prefix,
@@ -286,6 +287,33 @@
     return left > 0 ? Math.floor(left) : 0;
   }
 
+  // The learn-site mocks page records its bank sections under bt.secs. Write
+  // the same field/shape here so a draft resumes on either site: Paper 1 ids
+  // carry their section (P1_U3_SET_...), while Paper 2 uses all six sections.
+  function secsForScenarios(scenarios, paper) {
+    if (paper === 2) return [1, 2, 3, 4, 5, 6];
+    var nums = [], seen = {};
+    scenarios.forEach(function (scenario) {
+      var m = /^P1_U([1-6])_/.exec(String(scenario && scenario.scenario_id));
+      if (m && !seen[m[1]]) { seen[m[1]] = true; nums.push(Number(m[1])); }
+    });
+    return nums.length ? nums.sort(function (a, b) { return a - b; }) : [1, 2, 3, 4, 5, 6];
+  }
+  function withSource(exam, scenarios, paper, picks) {
+    exam.src = { secs: secsForScenarios(scenarios, paper), picks: picks };
+    return exam;
+  }
+  // Used only when a saved pick cannot be found: keep answers whose part id
+  // still belongs to the freshly generated paper, discard the rest.
+  function survivingAnswers(map, freshExam) {
+    var valid = {}, out = {};
+    freshExam.questions.forEach(function (q) {
+      q.parts.forEach(function (p) { valid[p.id] = true; });
+    });
+    Object.keys(map).forEach(function (k) { if (valid[k]) out[k] = map[k]; });
+    return out;
+  }
+
   // Convert a legacy React draft into the static snapshot shape in place.
   // The React app's raw key is exactly the one EC.store writes for this key,
   // so migration rewrites the same localStorage entry. A snapshot we wrote
@@ -334,7 +362,8 @@
       caseTab: caseTab,
       examId: exam.id,
       showCaseStudy: showCaseStudy,
-      savedAt: Date.now()
+      savedAt: Date.now(),
+      bt: exam.src
     });
   }
   function clearDraft() {
@@ -489,6 +518,111 @@
     return q;
   }
 
+  // One place for the fixed per-paper metadata, shared by fresh papers and by
+  // papers rebuilt from a saved draft.
+  function examMeta(id) {
+    if (id === "paper1") return { paper: 1, title: "Paper 1 Mock Exam", durationSeconds: 30 * 60 };
+    if (id === "paper1_full_exam") return { paper: 1, title: "Full Paper 1 exam", durationSeconds: 90 * 60 };
+    if (id === "paper2_full") return { paper: 2, title: "Paper 2 Full Mock Exam", durationSeconds: 60 * 60 };
+    if (id === "paper2_full_exam") return { paper: 2, title: "Full Paper 2 exam", durationSeconds: 90 * 60 };
+    return { paper: 2, title: "Paper 2 Short Mock Exam", durationSeconds: 30 * 60 };
+  }
+
+  function assembleExam(id, paper, title, durationSeconds, questions, fields) {
+    var built = {
+      id: id, paper: paper, title: title, durationSeconds: durationSeconds,
+      totalMarks: questions.reduce(function (s, q) { return s + q.marks; }, 0),
+      questions: questions
+    };
+    Object.keys(fields).forEach(function (k) { built[k] = fields[k]; });
+    return built;
+  }
+
+  // Question construction for both Paper 1 formats lives here so a restored
+  // paper is byte-for-byte the same object as the paper that was saved.
+  function p1FullQuestion(scenario, q, scenarioIndex) {
+    var id = scenario.scenario_id + "-" + q.part;
+    return makeQuestion(
+      id,
+      "Question " + (scenarioIndex + 1) + "(" + q.part + ")",
+      q.mark_value,
+      [{ id: id, label: "(" + q.part + ")", marks: q.mark_value,
+         questionText: q.question_text || "", modelAnswer: q.model_answer || "" }],
+      flattenMarkScheme(q.mark_scheme),
+      {
+        caseStem: scenario.scenario_stem,
+        caseLabel: "Case " + (scenarioIndex + 1) + " · " + scenario.scenario_id,
+        scenarioId: scenario.scenario_id,
+        unit: scenario.unit,
+        appendices: [],
+        doneId: scenario.scenario_id + "_" + q.part
+      }
+    );
+  }
+  function p1ShortQuestion(scenario, q, index) {
+    var id = scenario.scenario_id + "-" + q.part;
+    return makeQuestion(
+      id,
+      "Question " + (index + 1) + " (" + q.part + ")",
+      q.mark_value,
+      [{ id: id, label: "", marks: q.mark_value,
+         questionText: q.question_text || "", modelAnswer: q.model_answer || "" }],
+      flattenMarkScheme(q.mark_scheme),
+      { scenarioId: scenario.scenario_id, unit: scenario.unit, appendices: [],
+        doneId: scenario.scenario_id + "_" + q.part }
+    );
+  }
+
+  // Rebuild the identical paper from [scenario_id, part-or-number] picks using
+  // the same bank and the same question builders as a fresh paper. Return null
+  // when a saved pick no longer resolves, so restoreExam can fall back safely.
+  function buildFromPicks(id, picks, data) {
+    if (Object.prototype.toString.call(picks) !== "[object Array]" || !picks.length ||
+        Object.prototype.toString.call(data) !== "[object Array]") return null;
+    var by = {};
+    data.forEach(function (scenario) {
+      if (scenario && scenario.scenario_id) by[scenario.scenario_id] = scenario;
+    });
+    var distinct = [], seen = {};
+    picks.forEach(function (pick) {
+      var sid = pick && pick[0];
+      if (sid && !seen[sid]) { seen[sid] = true; distinct.push(sid); }
+    });
+    var scenarios = [], questions = [], i;
+    for (i = 0; i < picks.length; i += 1) {
+      var key = picks[i] && picks[i][1];
+      var scenario = by[picks[i] && picks[i][0]];
+      if (!scenario) return null;
+      var found = null;
+      (scenario.questions || []).forEach(function (q) {
+        if (!found && (q.part || q.number) === key) found = q;
+      });
+      if (!found) return null;
+      scenarios.push(scenario);
+      var meta = examMeta(id);
+      if (id === "paper1_full_exam") questions.push(p1FullQuestion(scenario, found, distinct.indexOf(picks[i][0])));
+      else if (meta.paper === 1) questions.push(p1ShortQuestion(scenario, found, i));
+      else questions.push(normaliseP2Question(scenario, found));
+    }
+    var first = scenarios[0], meta = examMeta(id), fields;
+    if (id === "paper1_full_exam") {
+      fields = {
+        scenarioId: "4 cases · Full Paper 1", unit: "Cambridge IGCSE Business 0264",
+        caseStem: "Four compulsory data-response questions. Each question shows the stimulus material for its own case above the question.",
+        appendices: []
+      };
+    } else if (meta.paper === 1) {
+      fields = { scenarioId: first.scenario_id, unit: first.unit,
+        caseStem: first.scenario_stem, appendices: [] };
+    } else {
+      var insert = first.case_study_insert || {};
+      fields = { scenarioId: first.scenario_id, unit: first.unit,
+        caseStem: insert.main_stem, appendices: buildAppendices(insert) };
+    }
+    return withSource(assembleExam(id, meta.paper, meta.title, meta.durationSeconds, questions, fields),
+      scenarios, meta.paper, picks);
+  }
+
   function createPaper1Exam(data, mode, doneIds) {
     var full = mode === "full_exam";
     var isDone = function (scenarioId, question) {
@@ -520,7 +654,7 @@
       if (pool.length < 4) pool = data;
 
       var scenarios = pickRandom(pool, 4);
-      var questions = [];
+      var questions = [], picks = [];
       scenarios.forEach(function (scenario, scenarioIndex) {
         parts.forEach(function (part) {
           var found = null;
@@ -534,33 +668,15 @@
             });
           }
           if (!found) return;
-          var id = scenario.scenario_id + "-" + found.part;
-          questions.push(makeQuestion(
-            id,
-            "Question " + (scenarioIndex + 1) + "(" + part + ")",
-            found.mark_value,
-            [{ id: id, label: "(" + part + ")", marks: found.mark_value,
-               questionText: found.question_text || "", modelAnswer: found.model_answer || "" }],
-            flattenMarkScheme(found.mark_scheme),
-            {
-              caseStem: scenario.scenario_stem,
-              caseLabel: "Case " + (scenarioIndex + 1) + " · " + scenario.scenario_id,
-              scenarioId: scenario.scenario_id,
-              unit: scenario.unit,
-              appendices: [],
-              doneId: scenario.scenario_id + "_" + found.part
-            }
-          ));
+          picks.push([scenario.scenario_id, found.part]);
+          questions.push(p1FullQuestion(scenario, found, scenarioIndex));
         });
       });
-      return {
-        id: "paper1_full_exam", paper: 1, title: "Full Paper 1 exam",
-        durationSeconds: 90 * 60,
-        totalMarks: questions.reduce(function (s, q) { return s + q.marks; }, 0),
+      return withSource(assembleExam("paper1_full_exam", 1, "Full Paper 1 exam", 90 * 60, questions, {
         scenarioId: "4 cases · Full Paper 1", unit: "Cambridge IGCSE Business 0264",
         caseStem: "Four compulsory data-response questions. Each question shows the stimulus material for its own case above the question.",
-        appendices: [], questions: questions
-      };
+        appendices: []
+      }), scenarios, 1, picks);
     }
 
     // Short Paper 1: one case study with one question of each mark value.
@@ -579,26 +695,12 @@
     });
     var undone = scenario.questions.filter(function (q) { return !isDone(scenario.scenario_id, q); });
     var source = picked.length === 4 ? picked : (undone.length ? undone : scenario.questions);
-    var shortQuestions = source.map(function (q, index) {
-      var id = scenario.scenario_id + "-" + q.part;
-      return makeQuestion(
-        id,
-        "Question " + (index + 1) + " (" + q.part + ")",
-        q.mark_value,
-        [{ id: id, label: "", marks: q.mark_value,
-           questionText: q.question_text || "", modelAnswer: q.model_answer || "" }],
-        flattenMarkScheme(q.mark_scheme),
-        { scenarioId: scenario.scenario_id, unit: scenario.unit, appendices: [],
-          doneId: scenario.scenario_id + "_" + q.part }
-      );
-    });
-    return {
-      id: "paper1", paper: 1, title: "Paper 1 Mock Exam",
-      durationSeconds: 30 * 60,
-      totalMarks: shortQuestions.reduce(function (s, q) { return s + q.marks; }, 0),
+    var picks = source.map(function (q) { return [scenario.scenario_id, q.part]; });
+    var shortQuestions = source.map(function (q, index) { return p1ShortQuestion(scenario, q, index); });
+    return withSource(assembleExam("paper1", 1, "Paper 1 Mock Exam", 30 * 60, shortQuestions, {
       scenarioId: scenario.scenario_id, unit: scenario.unit,
-      caseStem: scenario.scenario_stem, appendices: [], questions: shortQuestions
-    };
+      caseStem: scenario.scenario_stem, appendices: []
+    }), [scenario], 1, picks);
   }
 
   function normaliseP2Question(scenario, q) {
@@ -670,22 +772,21 @@
     var chosenNumbers = {};
     chosen.forEach(function (pair) { pair.forEach(function (q) { chosenNumbers[q.number] = true; }); });
 
-    var questions = [];
+    var questions = [], picks = [];
     scenario.questions.forEach(function (q) {
-      if (chosenNumbers[q.number]) questions.push(normaliseP2Question(scenario, q));
+      if (chosenNumbers[q.number]) {
+        questions.push(normaliseP2Question(scenario, q));
+        picks.push([scenario.scenario_id, q.number]);
+      }
     });
 
-    return {
-      id: isFullExam ? "paper2_full_exam" : (mode === "full" ? "paper2_full" : "paper2_short"),
-      paper: 2,
-      title: isFullExam ? "Full Paper 2 exam" : (mode === "full" ? "Paper 2 Full Mock Exam" : "Paper 2 Short Mock Exam"),
-      durationSeconds: isFullExam ? 90 * 60 : (mode === "full" ? 60 * 60 : 30 * 60),
-      totalMarks: questions.reduce(function (s, q) { return s + q.marks; }, 0),
+    var id = isFullExam ? "paper2_full_exam" : (mode === "full" ? "paper2_full" : "paper2_short");
+    var meta = examMeta(id);
+    return withSource(assembleExam(id, 2, meta.title, meta.durationSeconds, questions, {
       scenarioId: scenario.scenario_id, unit: scenario.unit,
       caseStem: scenario.case_study_insert.main_stem,
-      appendices: buildAppendices(scenario.case_study_insert),
-      questions: questions
-    };
+      appendices: buildAppendices(scenario.case_study_insert)
+    }), [scenario], 2, picks);
   }
 
   function createExam(id) {
@@ -928,6 +1029,7 @@
   // ------------------------------------------------------------------
   function renderSelect(main) {
     stage = "select";
+    restoreNotice = "";
     setExamMode(false);
     var cards = EXAM_CONFIGS.map(function (c) {
       var accent = c.accent;
@@ -1097,8 +1199,12 @@
         "</aside>";
     }
 
+    // A small, non-blocking note when a draft had to fall back to a fresh paper.
+    var noticeHtml = restoreNotice
+      ? '<p data-ec-restore-notice class="mb-4 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50/70 dark:bg-amber-950/20 px-3 py-2 text-[11px] leading-snug text-amber-900 dark:text-amber-200">' + esc(restoreNotice) + "</p>"
+      : "";
     main.innerHTML = '<div data-ec-mocks-root class="' + ROOT_CLS + '">' + header +
-      '<main class="' + workspaceClass + '">' + body + "</main></div>";
+      '<main class="' + workspaceClass + '">' + noticeHtml + body + "</main></div>";
     bindEvents(main);
   }
 
@@ -1421,6 +1527,7 @@
       answers = {};
       selfMarks = {};
       currentIndex = 0;
+      restoreNotice = "";
       lastRecordId = null;
       ranOutOfTime = false;
       showCaseStudy = true;
@@ -1440,8 +1547,10 @@
 
   // Restore a saved paper: reload the bank, reapply the snapshot fields and
   // recompute the deadline from the remaining seconds so the clock carries on
-  // from where the student left it. The draft is refreshed, not cleared, so a
-  // second reload still resumes.
+  // from where the student left it. When bt.picks is present the very same
+  // questions are rebuilt; an old draft without picks keeps the previous
+  // re-randomising behaviour. The draft is refreshed, not cleared, so a second
+  // reload still resumes.
   function restoreExam() {
     var d = draftNotice || readDraft();
     if (!d) return renderSelect(mainEl);
@@ -1452,9 +1561,32 @@
     var load = isPaper1 ? EC.load("paper1") : EC.load("paper2");
     load.then(function (data) {
       if (isPaper1) p1Data = data; else p2Data = data;
-      exam = createExam(id);
       // Answers are keyed by part id, exactly as in the original draft shape.
-      answers = normaliseAnswers(d.answers);
+      var saved = normaliseAnswers(d.answers);
+      var src = d.bt;
+      var picks = src && Object.prototype.toString.call(src.picks) === "[object Array]" ? src.picks : null;
+      restoreNotice = "";
+      if (picks && picks.length) {
+        exam = buildFromPicks(id, picks, data);
+        if (exam) {
+          answers = saved;
+          // Keep the section list written by whichever site saved the draft.
+          if (Object.prototype.toString.call(src.secs) === "[object Array]" && src.secs.length) {
+            exam.src.secs = src.secs;
+          }
+        } else {
+          // A saved scenario or question is no longer in the bank: prepare a
+          // fresh paper, keep only answers whose part ids still exist and say
+          // so quietly on the exam screen.
+          exam = createExam(id);
+          answers = survivingAnswers(saved, exam);
+          restoreNotice = "Some saved questions are no longer available, so a fresh paper was prepared. Answers that still matched were kept.";
+        }
+      } else {
+        // Legacy draft (no picks): the original behaviour, with no throw.
+        exam = createExam(id);
+        answers = saved;
+      }
       selfMarks = {};
       currentIndex = clampIndex(d.currentIndex, exam.questions.length);
       caseTab = d.caseTab || "narrative";
