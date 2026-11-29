@@ -1,0 +1,746 @@
+{
+  "video_id": "VID_U3_0201",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.2.1",
+  "chapter_title": "Methods of market research",
+  "video_title": "Visualising Market Research From Crowd To Evidence",
+  "target_duration_sec": 278,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain why businesses use market research",
+    "Compare primary and secondary research methods, including sampling",
+    "Explain factors affecting the accuracy of market research",
+    "Analyse simple market research data"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 28,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Bramble Bay Bakes Has a Problem",
+      "on_screen_labels": [
+        "Bramble Bay Bakes",
+        "£8,000 ingredient spend at risk",
+        "Will buyers want a low sugar cake?",
+        "Evidence beats a guess"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_shop_right_crowd",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bakery",
+            "label": "Bramble Bay Bakes",
+            "color": "#7B4B2A"
+          },
+          {
+            "type": "crowd_grid",
+            "id": "shoppers",
+            "label": "Potential cake buyers",
+            "color": "#123B5E"
+          },
+          {
+            "type": "animated_counter",
+            "id": "budget",
+            "label": "Budget at risk",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 8000,
+            "prefix": "£",
+            "suffix": " at risk"
+          },
+          {
+            "type": "highlight_box",
+            "id": "question",
+            "label": "Will anyone buy it?",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_bakery_counter_into_shopper_crowd",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a small bakery counter with a stack of unfilled cake boxes"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Crowd silhouettes fade in and split into curious and indifferent groups"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Budget counter climbs to eight thousand pounds while Will anyone buy it? flashes above the crowd"
+          }
+        ]
+      },
+      "voiceover_script": "Bramble Bay Bakes is about to launch a low sugar cake. The owner has spent eight thousand pounds on ingredients, but nobody knows whether customers want it. Guessing could waste the whole budget. So the bakery asks a simple question first: what do buyers actually think? Market research collects evidence about customers and rivals, so a business can decide with facts rather than hope. Watch the crowd turn into answers.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "market research",
+        "why businesses use market research",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 28,
+      "end_sec": 54,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Why Research Comes First",
+      "on_screen_labels": [
+        "Risk rises without evidence",
+        "Find what customers value",
+        "Check what rivals offer",
+        "Spot gaps in the local market"
+      ],
+      "animation_directives": {
+        "layout": "four_step_risk_chain_left_to_right",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "risk",
+            "label": "Launch without research",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_node",
+            "id": "value",
+            "label": "Customer value",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "flow_node",
+            "id": "rivals",
+            "label": "Rival products",
+            "color": "#123B5E"
+          },
+          {
+            "type": "highlight_box",
+            "id": "gaps",
+            "label": "Local market gap",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_along_the_risk_chain",
+        "visual_beats": [
+          {
+            "at_sec": 28,
+            "directive": "Place a red risk node on the left with a dashed arrow toward a launch date"
+          },
+          {
+            "at_sec": 36,
+            "directive": "Customer value icons pop into the second node"
+          },
+          {
+            "at_sec": 45,
+            "directive": "Rival product cards slide in and a gap highlight appears"
+          }
+        ]
+      },
+      "voiceover_script": "Businesses use market research to cut risk. A new cake might fail if nobody wants it, so the owner sets a clear question before spending more. Research finds out what customers value, shows what rivals offer, and reveals gaps in the local market. That evidence guides the recipe, the price and the launch date. Decisions based on evidence are safer than decisions based on a hunch.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "why businesses use market research",
+        "market research",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 54,
+      "end_sec": 78,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Primary or Secondary?",
+      "on_screen_labels": [
+        "Primary: collect it yourself",
+        "Questionnaires, interviews, focus groups, observation",
+        "Secondary: already gathered",
+        "Websites, government, reports, magazines"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_primary_right_secondary",
+        "elements": [
+          {
+            "type": "product_card",
+            "id": "primary",
+            "label": "Primary: your own data",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "product_card",
+            "id": "secondary",
+            "label": "Secondary: existing data",
+            "color": "#123B5E"
+          },
+          {
+            "type": "highlight_box",
+            "id": "methods",
+            "label": "Four methods each",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "dolly_out_from_split_panels_to_two_source_stacks",
+        "visual_beats": [
+          {
+            "at_sec": 54,
+            "directive": "Two empty panels slide apart with Primary and Secondary headings"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Questionnaire and interview icons fill the left panel"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Website, government, report and magazine cards fill the right panel"
+          }
+        ]
+      },
+      "voiceover_script": "Primary research is data you collect yourself, first hand, for your own question. Questionnaires, interviews, focus groups and observation all give fresh evidence. Secondary research uses information someone else has already gathered, such as competitor websites, government sources, market reports and trade magazines. The bakery can read those sources before paying for its own survey. Both kinds support the same decision.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "primary research",
+        "secondary research",
+        "primary methods",
+        "secondary sources"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Sampling: Asking Fewer People",
+      "on_screen_labels": [
+        "Whole market: every possible buyer",
+        "Sample: smaller chosen group",
+        "Random selection gives a fair chance",
+        "Representative sample, useful results"
+      ],
+      "animation_directives": {
+        "layout": "funnel_from_market_to_sample_with_result_card",
+        "elements": [
+          {
+            "type": "funnel",
+            "id": "market",
+            "label": "All possible buyers",
+            "color": "#123B5E"
+          },
+          {
+            "type": "flow_node",
+            "id": "sample",
+            "label": "Chosen sample",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "sample_size",
+            "label": "Sample size",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 80,
+            "suffix": " replies"
+          },
+          {
+            "type": "highlight_box",
+            "id": "fair",
+            "label": "Random selection",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "push_into_the_funnel_then_pull_back_to_result_card",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Crowd of buyer dots pours into the wide funnel mouth"
+          },
+          {
+            "at_sec": 86,
+            "directive": "A thin stream exits as a smaller sample grid with eighty dots"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Random tick marks appear on sampled dots and the result card grows"
+          }
+        ]
+      },
+      "voiceover_script": "A survey cannot ask every customer, so the bakery chooses a sample. A sample is a smaller group selected from the whole market. If it represents the market, the answers give a useful picture. Random selection helps, because every customer has a chance of being picked. A bigger sample usually gives a more reliable result, but it costs more time and money.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "sampling",
+        "sample",
+        "random selection",
+        "representative sample"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 130,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Four Primary Methods",
+      "on_screen_labels": [
+        "Questionnaire: many, same questions",
+        "Interview: one, detailed views",
+        "Focus group: small discussion",
+        "Observation: watch real behaviour"
+      ],
+      "animation_directives": {
+        "layout": "four_branch_methods_diagram",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "method",
+            "label": "Pick a method",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "flow_node",
+            "id": "questionnaire",
+            "label": "Questionnaire",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "interview",
+            "label": "Interview",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_node",
+            "id": "focus_group",
+            "label": "Focus group",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "observation",
+            "label": "Observation",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_pan_across_the_four_method_branches",
+        "visual_beats": [
+          {
+            "at_sec": 104,
+            "directive": "Central method node pulses and four arrows shoot outward"
+          },
+          {
+            "at_sec": 112,
+            "directive": "A stack of identical question sheets grows on the questionnaire branch"
+          },
+          {
+            "at_sec": 121,
+            "directive": "Speech bubbles expand for the focus group and an eye icon tracks a shopper"
+          }
+        ]
+      },
+      "voiceover_script": "There are four common primary methods. A questionnaire asks the same questions to many people, cheaply. An interview gives one person's detailed views, but takes time. A focus group lets a small group discuss ideas, although one voice can dominate. Observation watches real behaviour in a shop, so it sees what people do rather than what they say. Each method answers a different question.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "questionnaires",
+        "interviews",
+        "focus groups",
+        "observation"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 154,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Primary Data: Strengths and Costs",
+      "on_screen_labels": [
+        "Specific to your own question",
+        "Fresh and up to date",
+        "Costs time and money",
+        "Small samples can mislead"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Tailored and current",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Time, money, effort",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Match method to question",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_benefit_and_limit_panels",
+        "visual_beats": [
+          {
+            "at_sec": 130,
+            "directive": "Green panel fills with a custom question sheet and a fresh date stamp"
+          },
+          {
+            "at_sec": 138,
+            "directive": "Red panel fills with a clock, a cost tag and a small sample grid"
+          },
+          {
+            "at_sec": 147,
+            "directive": "Balance scale tilts as Match method to question appears"
+          }
+        ]
+      },
+      "voiceover_script": "Primary data is specific to your business and up to date, because you collect it now. You control the questions and can dig into answers. The costs are time, money and effort. Surveys need enough respondents to be useful, and interviews cover only a few people. Answers can also be biased if questions lead respondents or the sample is not representative.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "advantages of primary research",
+        "disadvantages of primary research",
+        "sample size"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 154,
+      "end_sec": 178,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Secondary Sources in Sequence",
+      "on_screen_labels": [
+        "Competitor websites: prices",
+        "Government sources: population data",
+        "Market reports: sector view",
+        "Trade magazines: industry views"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_four_source_cards_timeline",
+        "elements": [
+          {
+            "type": "product_card",
+            "id": "websites",
+            "label": "Competitor websites",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "government",
+            "label": "Government sources",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "product_card",
+            "id": "reports",
+            "label": "Market reports",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "product_card",
+            "id": "magazines",
+            "label": "Trade magazines",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_source_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 154,
+            "directive": "First source card slides in showing rival product prices"
+          },
+          {
+            "at_sec": 162,
+            "directive": "Government card adds population bars, then a market report card opens"
+          },
+          {
+            "at_sec": 171,
+            "directive": "Trade magazine card lands and all four feed into one evidence folder"
+          }
+        ]
+      },
+      "voiceover_script": "Secondary research starts with existing sources. Competitor websites show products and prices. Government sources provide population and spending data. Market reports summarise a whole sector, and trade magazines share industry views. The bakery opens each source card and files useful facts beside the survey results. These sources are quick to reach, but they were collected for someone else's purpose.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "secondary research",
+        "competitor websites",
+        "government sources",
+        "market reports",
+        "trade magazines"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 178,
+      "end_sec": 204,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Secondary Data: Strengths and Limits",
+      "on_screen_labels": [
+        "Cheap and quick to access",
+        "Covers a wide market",
+        "May be out of date",
+        "Not tailored to your question"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "fast",
+            "label": "Cheap and fast",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "dated",
+            "label": "Old or off target",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "check",
+            "label": "Check date and publisher",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_dolly_from_benefits_to_limitations",
+        "visual_beats": [
+          {
+            "at_sec": 178,
+            "directive": "Green panel grows a clock at zero and a wide market map"
+          },
+          {
+            "at_sec": 186,
+            "directive": "Red panel stamps an old date and a mismatched question mark"
+          },
+          {
+            "at_sec": 195,
+            "directive": "Balance scale settles on a Check date and publisher tag"
+          }
+        ]
+      },
+      "voiceover_script": "Secondary data is usually cheap and fast, because someone else has done the collecting. It can cover a wide market that a small bakery could never survey alone. But it may be out of date, and it may not answer your exact question. Reliability varies between sources, and rivals can read the same report. Check the date and the publisher before you trust a figure.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "advantages of secondary research",
+        "disadvantages of secondary research",
+        "reliability of sources"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 204,
+      "end_sec": 228,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "What Can Make Research Misleading?",
+      "on_screen_labels": [
+        "Leading questions push answers",
+        "Neutral wording gets honesty",
+        "Biased samples distort results",
+        "Check date and publisher"
+      ],
+      "animation_directives": {
+        "layout": "four_cause_effect_chain_vertical",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "wording",
+            "label": "Leading question",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_node",
+            "id": "neutral",
+            "label": "Neutral wording",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_node",
+            "id": "bias",
+            "label": "Biased sample",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "check",
+            "label": "Check source and date",
+            "color": "#123B5E"
+          }
+        ],
+        "camera_motion": "smooth_pan_down_the_cause_and_effect_chain",
+        "visual_beats": [
+          {
+            "at_sec": 204,
+            "directive": "A leading question card pushes a smiling answer bubble upward"
+          },
+          {
+            "at_sec": 212,
+            "directive": "Neutral wording replaces it and the answer bubbles vary"
+          },
+          {
+            "at_sec": 221,
+            "directive": "Small sample dots distort a pie, then a date stamp and publisher badge flash"
+          }
+        ]
+      },
+      "voiceover_script": "Accuracy depends on several things. A leading question, such as asking how delicious the cake is, pushes people to agree. Neutral wording gets honest answers. Interviewers must not hint at a preferred reply. Respondents may exaggerate, and a small or unrepresentative sample distorts results. Old secondary figures can mislead too. Match the method to the question, and check every source.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "factors affecting accuracy",
+        "leading questions",
+        "biased sample",
+        "source checking"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 228,
+      "end_sec": 254,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Turning Replies Into Percentages",
+      "on_screen_labels": [
+        "80 questionnaire replies",
+        "48 mid price, 24 cheaper, 8 premium",
+        "48 out of 80 is 60 percent",
+        "Mid price recipe goes ahead"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_percentage_counter",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "replies",
+            "label": "Survey replies",
+            "color": "#1F6FEB",
+            "series": [
+              48,
+              24,
+              8
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "percent",
+            "label": "Mid price percent",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 60,
+            "suffix": " percent"
+          },
+          {
+            "type": "formula_panel",
+            "id": "calculation",
+            "label": "48 divided by 80 times 100",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "highlight_box",
+            "id": "decision",
+            "label": "Mid price recipe",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_zoom_into_the_tallest_bar_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 228,
+            "directive": "Eighty reply dots sort into three coloured bars: forty eight, twenty four and eight"
+          },
+          {
+            "at_sec": 236,
+            "directive": "Formula panel writes forty eight over eighty, times one hundred"
+          },
+          {
+            "at_sec": 245,
+            "directive": "Counter grows to sixty percent and the mid price bar lights up"
+          }
+        ]
+      },
+      "voiceover_script": "Now analyse the tally. Eighty customers answered the bakery's questionnaire. Forty eight preferred a mid price cake, twenty four preferred a cheaper one, and eight wanted premium. Add them and you get eighty. Divide each count by eighty and multiply by one hundred: sixty percent, thirty percent and ten percent. The bars show a clear winner, so the mid price recipe goes ahead.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "analyse market research data",
+        "percentages",
+        "survey results"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 254,
+      "end_sec": 278,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Calculate the Percentage",
+      "on_screen_labels": [
+        "48 of 80 chose mid price",
+        "Calculate 48 out of 80 as a percentage",
+        "Pick the matching percentage",
+        "Primary or secondary?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "48 of 80 chose mid price",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four percentage options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Correct answer",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 60,
+            "suffix": " percent"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 254,
+            "directive": "Quiz card shows the tally of forty eight, twenty four and eight"
+          },
+          {
+            "at_sec": 262,
+            "directive": "Four options appear and the sixty percent option pulses green"
+          },
+          {
+            "at_sec": 271,
+            "directive": "Counter reaches sixty percent and a small Primary or Secondary badge appears"
+          }
+        ]
+      },
+      "voiceover_script": "Quick recap. Primary research is first hand; secondary research already exists. Samples make research affordable, but they must represent the market. Clear questions and careful checks protect accuracy. Percentages turn a tally into a share of respondents. In the bakery survey, forty eight of eighty customers chose mid price. What percent is that? Pick the option that matches the calculation.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "primary research",
+        "secondary research",
+        "sampling",
+        "accuracy",
+        "market research data"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bay Bakes asked 80 customers: 48 chose a mid price cake, 24 chose a cheaper cake and 8 chose premium. What percentage chose mid price?",
+    "options": [
+      "48 percent",
+      "60 percent",
+      "24 percent",
+      "80 percent"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "A bar chart grows to 48 of 80, then 48 divided by 80 times 100 animates into a highlighted 60 percent bar while the other bars stay at 30 percent and 10 percent."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

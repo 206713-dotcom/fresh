@@ -1,0 +1,702 @@
+{
+  "video_id": "VID_U4_0102",
+  "unit_number": 4,
+  "unit_title": "Unit 4: Operations management",
+  "chapter_code": "4.1.2",
+  "chapter_title": "The main methods of production",
+  "video_title": "Job, Batch and Flow: Three Ways to Make It",
+  "target_duration_sec": 255,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe job, batch and flow production and where each is used",
+    "Explain the advantages and disadvantages of each method of production",
+    "Compare the three methods using volume, standardisation and cost per unit",
+    "Recommend and justify a suitable method of production in a given situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Three Orders, Three Ways to Bake",
+      "on_screen_labels": [
+        "One custom wedding cake",
+        "120 cupcakes per batch",
+        "6,000 rolls every day",
+        "Ember Lane Bakery"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bakery",
+            "label": "Ember Lane Bakery",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "cake",
+            "label": "One wedding cake",
+            "color": "#6C3483"
+          },
+          {
+            "type": "product_card",
+            "id": "cupcakes",
+            "label": "120 cupcakes",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "rolls",
+            "label": "6,000 rolls a day",
+            "color": "#16A085",
+            "from": 1,
+            "to": 6000,
+            "suffix": " rolls"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_shop_front_to_three_orders",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a small bakery and a counter with three order slips"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Fly in the cake, cupcake and roll order cards one by one"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Run the roll counter up to six thousand and flash a question mark"
+          }
+        ]
+      },
+      "voiceover_script": "Monday morning at Ember Lane Bakery and three orders are on the counter. One customer wants a single wedding cake built to her own design. A coffee shop wants one hundred twenty vanilla cupcakes today and chocolate ones tomorrow. A supermarket wants six thousand identical rolls every day. No single way of making goods suits all three orders, so operations management must decide how each product will be produced.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "methods of production",
+        "customer specification"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Job Production: One Job at a Time",
+      "on_screen_labels": [
+        "One complete product at a time",
+        "Same skilled worker start to finish",
+        "High quality, high cost per unit",
+        "No unsold finished stock"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_job_route_with_five_stations",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "spec",
+            "label": "Customer specification",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "work_station",
+            "id": "mix",
+            "label": "Skilled maker mixes",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "build",
+            "label": "Shapes and stacks tiers",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_station",
+            "id": "ice",
+            "label": "Finishes and decorates",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "handover",
+            "label": "One unit delivered",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_job_route",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Drop the customer specification card at the start of the route"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Move one worker icon through all three making stations"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Light up a single finished cake and tag it one unit"
+          }
+        ]
+      },
+      "voiceover_script": "Job production makes one complete product at a time. Ember Lane assigns one skilled cake maker to the wedding cake from mixing to final icing. The customer gives a detailed specification, so the job is fully customised and quality can be high. Because nothing is repeated, there is no unsold finished stock. The drawbacks are a high unit cost, slow output and heavy reliance on scarce skilled workers.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "job production",
+        "customisation",
+        "customer specification",
+        "unit cost"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 76,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Batch Production: Groups and Changeovers",
+      "on_screen_labels": [
+        "120 vanilla, then changeover",
+        "Pipes and trays re-set",
+        "120 chocolate next",
+        "Part-completed batches wait in store"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_day_sequence_timeline_with_batch_blocks",
+        "elements": [
+          {
+            "type": "batch_block",
+            "id": "vanilla",
+            "label": "Batch of 120 vanilla",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "changeover_gap",
+            "id": "change1",
+            "label": "Changeover time lost",
+            "color": "#C0392B"
+          },
+          {
+            "type": "batch_block",
+            "id": "chocolate",
+            "label": "Batch of 120 chocolate",
+            "color": "#6C3483"
+          },
+          {
+            "type": "storage_rack",
+            "id": "store",
+            "label": "Batches waiting",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_batch_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 51,
+            "directive": "Fill the first batch block with one hundred twenty cupcakes"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Open a red changeover gap and shake the pipes being cleaned"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Slide a partly finished batch onto the storage rack"
+          }
+        ]
+      },
+      "voiceover_script": "Batch production makes a set quantity of identical units, then switches equipment to the next batch. Ember Lane bakes one hundred twenty vanilla cupcakes, re-sets the pipes and trays, then runs one hundred twenty chocolate ones. Changeover costs time and partly finished batches must wait in store. The reward is lower cost than job production, flexible output and specialist equipment shared across batches.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "batch production",
+        "changeover time",
+        "specialist equipment"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Flow Production: A Non-Stop Line",
+      "on_screen_labels": [
+        "Mixer, oven, wrapper in sequence",
+        "6,000 rolls every day",
+        "Lowest cost per unit",
+        "One breakdown stops the line"
+      ],
+      "animation_directives": {
+        "layout": "chain_flow_linking_stations_to_consequences",
+        "elements": [
+          {
+            "type": "work_station",
+            "id": "mixer",
+            "label": "Mixer",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "oven",
+            "label": "Tunnel oven",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_station",
+            "id": "wrapper",
+            "label": "Wrapper",
+            "color": "#16A085"
+          },
+          {
+            "type": "animated_counter",
+            "id": "line_output",
+            "label": "Rolls per day",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 6000,
+            "suffix": " rolls"
+          },
+          {
+            "type": "highlight_box",
+            "id": "breakdown",
+            "label": "Breakdown halts everything",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "steady_dolly_along_the_continuous_line",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Thread rolls continuously through mixer, oven and wrapper"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Run the output counter up to six thousand"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Flash one station red and freeze the whole line"
+          }
+        ]
+      },
+      "voiceover_script": "Flow production, also called mass production, runs units continuously through a sequence of stations. On the Ember Lane line, rolls move non-stop from mixer to oven to wrapper, six thousand a day. Machines do most of the work, staff need less training and steady volume pushes cost per unit down. Yet one breakdown can stop the whole line, the work is repetitive, and changing the product is costly.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "flow production",
+        "mass production",
+        "capital-intensive line",
+        "cost per unit"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 127,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Job, Batch and Flow Side by Side",
+      "on_screen_labels": [
+        "Job: one off, made to order",
+        "Batch: groups of 120 units",
+        "Flow: continuous standard units",
+        "More volume, less customisation"
+      ],
+      "animation_directives": {
+        "layout": "three_column_comparison_job_batch_flow",
+        "elements": [
+          {
+            "type": "comparison_column",
+            "id": "job_col",
+            "label": "Job: 1 unit, high skill",
+            "color": "#6C3483"
+          },
+          {
+            "type": "comparison_column",
+            "id": "batch_col",
+            "label": "Batch: 120 units, changeover",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "comparison_column",
+            "id": "flow_col",
+            "label": "Flow: 6,000 units, non-stop",
+            "color": "#16A085"
+          },
+          {
+            "type": "arrow_indicator",
+            "id": "tradeoff",
+            "label": "Customisation falls, cost per unit falls",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "pull_back_to_reveal_all_three_columns",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Raise the job column with one cake icon"
+          },
+          {
+            "at_sec": 110,
+            "directive": "Raise the batch column with two stacked groups of cupcakes"
+          },
+          {
+            "at_sec": 119,
+            "directive": "Raise the flow column and slide the trade-off arrow underneath"
+          }
+        ]
+      },
+      "voiceover_script": "Put the three methods side by side. Job production gives one unit at a time, fully customised, with skilled workers and the highest cost per unit. Batch production gives groups of identical units, machines re-set between groups, and a moderate cost. Flow production gives continuous output of standard units at the lowest cost per unit and almost no variety. As volume rises, customisation and flexibility fall.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "job production",
+        "batch production",
+        "flow production",
+        "flexibility"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 127,
+      "end_sec": 152,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Why Longer Runs Cost Less Per Unit",
+      "on_screen_labels": [
+        "Cake: £55 + £84 = £139",
+        "Batch: £108 / 120 = £0.90",
+        "Flow: £1,260 / 6,000 = £0.21",
+        "Set-up cost shared across units"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cost_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "job_sum",
+            "label": "6 x 14 = 84, plus 55 = 139",
+            "color": "#6C3483"
+          },
+          {
+            "type": "formula_panel",
+            "id": "batch_sum",
+            "label": "48 + 60 = 108, divided by 120",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "formula_panel",
+            "id": "flow_sum",
+            "label": "1,200 + 60 = 1,260, divided by 6,000",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_bar",
+            "id": "unit_cost_bars",
+            "label": "Cost per unit",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_each_division_then_the_bars",
+        "visual_beats": [
+          {
+            "at_sec": 127,
+            "directive": "Build the cake total and show one unit only"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Divide one hundred eight by one hundred twenty and reveal ninety pence"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Divide one thousand two hundred sixty by six thousand and reveal twenty-one pence"
+          }
+        ]
+      },
+      "voiceover_script": "One wedding cake takes six hours at fourteen pounds, eighty-four, plus fifty-five of ingredients. That is one hundred thirty-nine pounds for a single unit. A batch of one hundred twenty cupcakes costs forty-eight in ingredients and sixty to re-set. Dividing one hundred eight by one hundred twenty gives ninety pence each. Flow production spends one thousand two hundred sixty pounds on six thousand rolls, giving twenty-one pence each.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "cost per unit",
+        "job production",
+        "batch production",
+        "flow production"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 152,
+      "end_sec": 177,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Plotting the Order: Volume Against Customisation",
+      "on_screen_labels": [
+        "Customisation up the side",
+        "Volume of demand along the bottom",
+        "Job, batch and flow zones",
+        "Let the order pick the method"
+      ],
+      "animation_directives": {
+        "layout": "two_axis_graph_building_three_method_zones",
+        "elements": [
+          {
+            "type": "graph_axis",
+            "id": "x_axis",
+            "label": "Volume of demand",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "graph_zone",
+            "id": "job_zone",
+            "label": "Job zone: low volume",
+            "color": "#6C3483"
+          },
+          {
+            "type": "graph_zone",
+            "id": "batch_zone",
+            "label": "Batch zone: medium volume",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "graph_zone",
+            "id": "flow_zone",
+            "label": "Flow zone: high volume",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "build_axes_then_sweep_across_the_three_zones",
+        "visual_beats": [
+          {
+            "at_sec": 152,
+            "directive": "Draw both axes and label the volume and customisation scales"
+          },
+          {
+            "at_sec": 161,
+            "directive": "Shade the three method zones in order from top left to bottom right"
+          },
+          {
+            "at_sec": 170,
+            "directive": "Drop three order pins onto the map as each order is mentioned"
+          }
+        ]
+      },
+      "voiceover_script": "Picture a graph: customisation up the side, volume of demand along the bottom. One-off work sits in the job zone. Repeated groups of identical units sit in the batch zone. Standard units in huge volumes sit in the flow zone. Ember Lane plots every new order on this map first, because the product and the level of demand should choose the method, not the equipment it already owns.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "methods of production",
+        "volume of demand",
+        "standardisation",
+        "flexibility"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 177,
+      "end_sec": 203,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is the Moving Line Worth It?",
+      "on_screen_labels": [
+        "Advantage: lowest cost per unit",
+        "Advantage: consistent quality at high volume",
+        "Risk: set-up cost and breakdowns",
+        "Risk: boring work, hard to change product"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_risks",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Cheap, fast, consistent output",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Pricey line, breakdown risk",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh it against demand",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 177,
+            "directive": "Fill the green panel with falling unit-cost bars"
+          },
+          {
+            "at_sec": 187,
+            "directive": "Fill the red panel with a price tag, a warning light and a bored worker"
+          },
+          {
+            "at_sec": 197,
+            "directive": "Tilt the balance scale towards steady demand"
+          }
+        ]
+      },
+      "voiceover_script": "Should Ember Lane run a flow line for the supermarket contract? On one side, continuous output gives the lowest cost per unit, consistent quality and the volume to fill a large order. On the other side, the line is expensive to set up, a breakdown stops everything, repetitive work can raise absence and turnover, and changing the product is hard. If demand fell, that capital would be a burden.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "flow production",
+        "advantages",
+        "disadvantages",
+        "breakdown risk"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 203,
+      "end_sec": 229,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Recommend and Justify: Four Checks",
+      "on_screen_labels": [
+        "How standardised is the product?",
+        "How many units each day?",
+        "Is demand steady?",
+        "Can the set-up cost be afforded?"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_funnel_narrowing_to_one_recommendation",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "stage1",
+            "label": "Check 1: standardisation",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage2",
+            "label": "Check 2: daily volume",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage3",
+            "label": "Check 3: steady demand",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage4",
+            "label": "Check 4: set-up cost",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "verdict",
+            "label": "Flow production, because volume is high",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "push_down_the_funnel_to_the_verdict",
+        "visual_beats": [
+          {
+            "at_sec": 203,
+            "directive": "Pour the roll order into the top of the funnel"
+          },
+          {
+            "at_sec": 212,
+            "directive": "Light each of the four check stages in turn as they are asked"
+          },
+          {
+            "at_sec": 222,
+            "directive": "Drop the flow production verdict card out of the funnel base"
+          }
+        ]
+      },
+      "voiceover_script": "To recommend a method, put the case through four checks. How standardised is the product? How many units does the customer need each day? Is demand steady? Can the business afford the set-up cost? For six thousand identical rolls every day, flow production wins, because volume is high, the product is standard and demand is reliable. Job production cannot reach that volume, and batch runs cost more per unit.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "recommend and justify",
+        "methods of production",
+        "volume of demand",
+        "set-up cost"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 229,
+      "end_sec": 255,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Method Fits Which Order?",
+      "on_screen_labels": [
+        "6,000 identical rolls daily",
+        "Which method is cheapest per unit?",
+        "Flow, batch or job?",
+        "Justify with volume and demand"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "6,000 standard rolls a day",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Flow, batch or job",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer_cost",
+            "label": "Cost per unit falls",
+            "color": "#2E8B57",
+            "from": 90,
+            "to": 21,
+            "prefix": "£0."
+          },
+          {
+            "type": "highlight_box",
+            "id": "reason",
+            "label": "Set-up spread over many units",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 229,
+            "directive": "Show the daily roll order and the three method cards"
+          },
+          {
+            "at_sec": 238,
+            "directive": "Light up flow production and drop its cost bar to twenty-one pence"
+          },
+          {
+            "at_sec": 248,
+            "directive": "Replay the three order pins landing in their zones"
+          }
+        ]
+      },
+      "voiceover_script": "Quick check. Ember Lane must supply six thousand identical rolls every day and demand looks steady. Which method normally gives the lowest cost per unit? Flow production, because continuous output spreads the set-up cost over thousands of units. Job production suits the one-off wedding cake, and batch production suits the cupcakes that share ovens between flavours. Say the method, then back it with volume, standardisation and demand.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "job production",
+        "batch production",
+        "flow production",
+        "recommend and justify"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Ember Lane must supply 6,000 identical bread rolls every day and demand is steady. Which recommendation is best justified?",
+    "options": [
+      "Flow production, because continuous output spreads set-up costs over many units",
+      "Job production, because skilled workers finish each roll faster than machines",
+      "Batch production, because changeover time between batches is saved",
+      "Batch production, because it needs no specialist equipment"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A £1,260 cost bar for 6,000 rolls divides into £0.21 slices while the flow line animates continuously, then the job and batch cards grey out with a red changeover gap and a single cake icon to show neither can reach that volume at that cost."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

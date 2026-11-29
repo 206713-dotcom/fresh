@@ -1,0 +1,700 @@
+{
+  "video_id": "VID_U2_0201",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.2.1",
+  "chapter_title": "Simple organisational structures",
+  "video_title": "Who Does What at Kite & Kettle?",
+  "target_duration_sec": 240,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify the main functional areas: operations, marketing, finance and HRM",
+    "Explain tall and flat structures, long and short chains of command, and wide and narrow spans of control",
+    "Interpret a simple organisational chart",
+    "Compare flexible working with part-time and full-time employees"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "A Refund Goes Missing at Kite & Kettle",
+      "on_screen_labels": [
+        "Kite & Kettle Cafés, three shops",
+        "Refund passed between staff",
+        "Nobody knows who is responsible",
+        "Four jobs, no clear structure"
+      ],
+      "animation_directives": {
+        "layout": "animated_cafe_scene_with_side_label_stack",
+        "elements": [
+          {
+            "type": "icon_cafe",
+            "id": "cafe",
+            "label": "Kite & Kettle Cafés",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "role_icons",
+            "id": "staff",
+            "label": "Barista, supervisor, owner",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "complaint",
+            "label": "Refund with no owner",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_arrows",
+            "id": "pass_along",
+            "label": "Passed along the line",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "fast_push_in_from_the_counter_to_the_confused_owner",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Open on a busy café counter with a customer waiting for a refund"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Animate the complaint token moving from barista to supervisor to owner"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Flash four empty job slots above the owner and hold the question who does what"
+          }
+        ]
+      },
+      "voiceover_script": "Kite and Kettle runs three busy cafés. This morning a customer asked for a refund, but the barista sent her to the supervisor, who sent her to the owner. Nobody knew who was responsible. Owner Amir looks at his team and sees four jobs muddled together. He needs a clear structure before the next rush.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "organisational structure",
+        "responsibility",
+        "functional areas"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Four Functional Areas",
+      "on_screen_labels": [
+        "Operations: prepare and serve",
+        "Marketing: find and keep customers",
+        "Finance: track money in and out",
+        "HRM: recruit, train and support",
+        "All four serve the customer"
+      ],
+      "animation_directives": {
+        "layout": "owner_node_feeding_four_function_columns",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "owner",
+            "label": "Amir, owner",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "icon_workshop",
+            "id": "operations",
+            "label": "Operations, kitchen and counter",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "marketing",
+            "label": "Marketing, offers and posters",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "finance",
+            "label": "Finance, cash and invoices",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "role_icons",
+            "id": "hrm",
+            "label": "HRM, rotas and training",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_pan_across_the_four_columns_then_zoom_out_to_the_owner",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Build the owner node and grow four empty columns beneath it"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Drop one work icon into each column as its function is named"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Merge the four columns into a single arrow pointing at the customer"
+          }
+        ]
+      },
+      "voiceover_script": "A business splits work into four functional areas. Operations makes the product or delivers the service, so our cafés prepare food and serve customers. Marketing finds customers and promotes the offer. Finance tracks money coming in and going out. Human resources, or HRM, recruits, trains and looks after staff. Each area has a job, and together they serve the customer.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "operations",
+        "marketing",
+        "finance",
+        "human resource management"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 72,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "How to Read an Organisation Chart",
+      "on_screen_labels": [
+        "Top: most authority",
+        "Lines show who reports to whom",
+        "Same row, same level",
+        "Follow a line to find your manager",
+        "Lines down show your team"
+      ],
+      "animation_directives": {
+        "layout": "layered_org_chart_with_highlighted_reporting_lines",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "top",
+            "label": "Owner at the top",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "org_node",
+            "id": "middle",
+            "label": "Two shop managers",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "bottom",
+            "label": "Baristas on the same row",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "line",
+            "label": "Reporting line",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_zoom_in_on_one_reporting_line_then_pull_back_to_whole_chart",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Build the three layers from the top down"
+          },
+          {
+            "at_sec": 56,
+            "directive": "Highlight one vertical line and trace a path upward to the manager"
+          },
+          {
+            "at_sec": 64,
+            "directive": "Pulse the bottom row together to show identical status"
+          }
+        ]
+      },
+      "voiceover_script": "Read an organisation chart from the top. The person at the top has the most authority. Lines going down show who reports to whom. People on the same row are at the same level, even if their jobs differ. Follow a line upward to find your manager, then downward to see who reports to you. That is how you read the chart.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "organisation chart",
+        "authority",
+        "levels of hierarchy",
+        "reporting lines"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 72,
+      "end_sec": 96,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Tall Versus Flat Structures",
+      "on_screen_labels": [
+        "Tall: many layers",
+        "Flat: few layers",
+        "Tall: slow messages, clear promotion",
+        "Flat: quick decisions, wide workloads"
+      ],
+      "animation_directives": {
+        "layout": "side_by_side_chart_comparison",
+        "elements": [
+          {
+            "type": "org_chart_stack",
+            "id": "tall",
+            "label": "Tall, five layers",
+            "color": "#C0392B"
+          },
+          {
+            "type": "org_chart_stack",
+            "id": "flat",
+            "label": "Flat, two layers",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "flow_arrows",
+            "id": "message",
+            "label": "Message route",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "tradeoff",
+            "label": "Speed against control",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_pan_left_to_right_between_the_two_charts",
+        "visual_beats": [
+          {
+            "at_sec": 72,
+            "directive": "Grow the tall chart with five stacked layers on the left"
+          },
+          {
+            "at_sec": 80,
+            "directive": "Grow the flat chart with two stacked layers on the right"
+          },
+          {
+            "at_sec": 88,
+            "directive": "Race two message arrows up the charts and highlight the shorter route"
+          }
+        ]
+      },
+      "voiceover_script": "A tall structure has many layers of management. Each manager has few staff, so control is close and promotion steps are clear, but messages travel slowly. A flat structure has few layers. Decisions are quicker and communication is simpler, but managers have more people to oversee and promotion may be limited.",
+      "word_count": 51,
+      "syllabus_concepts_tagged": [
+        "tall structure",
+        "flat structure",
+        "layers of hierarchy",
+        "communication speed"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 96,
+      "end_sec": 120,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Long and Short Chains of Command",
+      "on_screen_labels": [
+        "Long chain: supervisor, manager, owner",
+        "Short chain: straight to owner",
+        "Each link adds delay",
+        "Fewer links, clearer responsibility"
+      ],
+      "animation_directives": {
+        "layout": "two_parallel_chains_of_command_with_step_counters",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "barista",
+            "label": "Barista with the request",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "chain_node",
+            "id": "supervisor",
+            "label": "Supervisor and manager",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "owner",
+            "label": "Owner decides",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "links",
+            "label": "Number of links",
+            "color": "#C0392B",
+            "from": 3,
+            "to": 1,
+            "suffix": " links"
+          }
+        ],
+        "camera_motion": "tracking_along_the_long_chain_then_cutting_to_the_short_chain",
+        "visual_beats": [
+          {
+            "at_sec": 96,
+            "directive": "Show the request token starting at the barista"
+          },
+          {
+            "at_sec": 104,
+            "directive": "Move it through supervisor and manager, counting each link"
+          },
+          {
+            "at_sec": 112,
+            "directive": "Cut to a direct line to the owner and shrink the link counter"
+          }
+        ]
+      },
+      "voiceover_script": "The chain of command is the line of authority from the top down. In a long chain, a request from a barista passes through a supervisor, a manager and then the owner. Each step takes time and the message can change. In a short chain, it reaches the owner directly. Fewer links mean faster decisions and clearer responsibility.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "chain of command",
+        "authority",
+        "long chain",
+        "short chain"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 120,
+      "end_sec": 144,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Building a Span of Control",
+      "on_screen_labels": [
+        "Narrow span: two direct reports",
+        "Wide span: six direct reports",
+        "Count direct report lines",
+        "Wide shares work, supports less"
+      ],
+      "animation_directives": {
+        "layout": "two_manager_boxes_with_growing_report_lines",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "manager",
+            "label": "One manager",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "narrow",
+            "label": "Narrow span",
+            "color": "#16A085",
+            "from": 0,
+            "to": 2,
+            "suffix": " reports"
+          },
+          {
+            "type": "animated_counter",
+            "id": "wide",
+            "label": "Wide span",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 6,
+            "suffix": " reports"
+          },
+          {
+            "type": "highlight_box",
+            "id": "shared_work",
+            "label": "More shared work",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_two_report_nodes_out_to_six_report_nodes",
+        "visual_beats": [
+          {
+            "at_sec": 120,
+            "directive": "Place one manager box and attach two staff lines"
+          },
+          {
+            "at_sec": 128,
+            "directive": "Add four more staff lines and run the wide span counter to six"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Tag the narrow span as close control and the wide span as shared work"
+          }
+        ]
+      },
+      "voiceover_script": "Span of control means the number of people a manager is directly responsible for. Draw one box for a manager, then attach staff lines. Two staff is a narrow span, so the manager can supervise closely. Six staff is a wide span, so staff take on more work, but support is thinner. Count the lines, not the people below them.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "span of control",
+        "narrow span",
+        "wide span",
+        "supervision"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 144,
+      "end_sec": 168,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Flexible Working at Kite & Kettle",
+      "on_screen_labels": [
+        "Home working: work away from site",
+        "Flexible hours: choose start and finish",
+        "Benefit: less travel, better balance",
+        "Risk: harder to supervise and coordinate"
+      ],
+      "animation_directives": {
+        "layout": "horizon_timeline_with_home_and_cafe_lanes",
+        "elements": [
+          {
+            "type": "timeline_bar",
+            "id": "day",
+            "label": "One working day",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_home",
+            "id": "home",
+            "label": "Home working lane",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_cafe",
+            "id": "cafe_shift",
+            "label": "Flexible café shift",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "risk",
+            "label": "Supervision and cover",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_track_along_the_day_timeline_switching_lanes",
+        "visual_beats": [
+          {
+            "at_sec": 144,
+            "directive": "Draw the day timeline with a home lane and a café lane"
+          },
+          {
+            "at_sec": 152,
+            "directive": "Slide a staff marker between home tasks and a later café shift"
+          },
+          {
+            "at_sec": 160,
+            "directive": "Show the benefit icons, then flash the supervision and cover warning"
+          }
+        ]
+      },
+      "voiceover_script": "Flexible working changes when and where people work. Home working means staff work away from the café, perhaps preparing orders or doing paperwork. It can cut travel time and help parents, but it is harder to supervise and teamwork can suffer. Flexible hours let staff start earlier or finish later, matching busy periods, though covering the counter can get tricky.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "flexible working",
+        "home working",
+        "flexible hours"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 168,
+      "end_sec": 192,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Part-time or Full-time Staff?",
+      "on_screen_labels": [
+        "Part-time: peak cover, lower cost",
+        "Part-time: less commitment",
+        "Full-time: continuity and training",
+        "Full-time: higher cost",
+        "Balance cost against continuity"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_with_two_staff_profile_columns",
+        "elements": [
+          {
+            "type": "role_icons",
+            "id": "part_time",
+            "label": "Part-time team",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "role_icons",
+            "id": "full_time",
+            "label": "Full-time team",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "plus",
+            "label": "Advantages",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "minus",
+            "label": "Disadvantages",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "alternating_zoom_between_the_plus_and_minus_boxes",
+        "visual_beats": [
+          {
+            "at_sec": 168,
+            "directive": "Show two staff profile columns with empty advantage and disadvantage slots"
+          },
+          {
+            "at_sec": 176,
+            "directive": "Fill part-time pros and cons, then full-time pros and cons"
+          },
+          {
+            "at_sec": 184,
+            "directive": "Slide both columns onto a balance scale labelled cost against continuity"
+          }
+        ]
+      },
+      "voiceover_script": "Part-time staff work fewer hours. They give cover at peak times and cost less, but they may be less committed and need training too. Full-time staff know the business better and are easier to develop, yet they cost more and are less flexible. Kite and Kettle uses both, so Amir must weigh cost against continuity.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "part-time employees",
+        "full-time employees",
+        "flexibility",
+        "staff commitment"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 192,
+      "end_sec": 216,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Amir Rebuilds the Structure",
+      "on_screen_labels": [
+        "Remove a layer, shorten the chain",
+        "Two managers, three baristas each",
+        "Flexible hours cover the rush",
+        "Complaint reaches the right person"
+      ],
+      "animation_directives": {
+        "layout": "funnel_filtering_four_options_into_one_clear_chart",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "layers",
+            "label": "Too many layers?",
+            "color": "#C0392B"
+          },
+          {
+            "type": "decision_node",
+            "id": "span",
+            "label": "Six reports for one manager?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "org_chart_stack",
+            "id": "new_chart",
+            "label": "Owner, two managers, six baristas",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "flow_arrows",
+            "id": "complaint",
+            "label": "Complaint to the right manager",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "smooth_pull_back_from_the_funnel_neck_to_the_finished_chart",
+        "visual_beats": [
+          {
+            "at_sec": 192,
+            "directive": "Drop four option cards into the funnel top"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Filter out extra layers and add a second manager with three baristas"
+          },
+          {
+            "at_sec": 208,
+            "directive": "Animate the complaint token reaching the correct manager in one step"
+          }
+        ]
+      },
+      "voiceover_script": "Amir filters his options. Too many layers? Remove a level to shorten the chain. One manager coping with six baristas? Add a second manager so each has three. Need evening cover? Offer flexible hours and a part-time shift. Now every worker knows their manager, and a complaint reaches the right person quickly.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "chain of command",
+        "span of control",
+        "flexible hours",
+        "part-time employees"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 216,
+      "end_sec": 240,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Count the Span of Control",
+      "on_screen_labels": [
+        "Two shop managers",
+        "Six baristas, three per shop",
+        "Each reports to own manager",
+        "Span of control: direct reports",
+        "One answer fits the chart"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Six baristas, two managers",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "org_chart_stack",
+            "id": "chart",
+            "label": "Three baristas under each manager",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "One, three, six or eight",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Span of control: three",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_full_chart",
+        "visual_beats": [
+          {
+            "at_sec": 216,
+            "directive": "Display the two managers and their three baristas in each shop"
+          },
+          {
+            "at_sec": 225,
+            "directive": "Light up the three direct report lines and run the counter to three"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Fade the other options and replay the full chain from barista to manager"
+          }
+        ]
+      },
+      "voiceover_script": "Let's check your understanding. Kite and Kettle has two shop managers and six baristas, three in each shop. Every barista reports to the manager of their own shop. What is each manager's span of control? Is it one, three, six or eight? Count only the staff reporting directly to one manager, then choose the option that matches.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "span of control",
+        "organisation chart",
+        "chain of command"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Kite & Kettle has two shop managers and six baristas, three in each shop. Every barista reports to the manager of their own shop. What is each manager's span of control?",
+    "options": [
+      "One",
+      "Three",
+      "Six",
+      "Eight"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "Two manager nodes appear with three barista nodes attached to each one. A counter under each manager runs to three, while the other numbers fade. Only direct reports are counted, so three is the single defensible answer."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

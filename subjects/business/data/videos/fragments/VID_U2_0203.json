@@ -1,0 +1,678 @@
+{
+  "video_id": "VID_U2_0203",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.2.3",
+  "chapter_title": "Leadership styles",
+  "video_title": "Three Leadership Styles, One Busy Workshop",
+  "target_duration_sec": 248,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe the autocratic, democratic and laissez-faire leadership styles",
+    "Compare how decisions and instructions flow under each leadership style",
+    "Judge when each leadership style may suit a business and its staff"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "One Deadline, Three Ways to Lead",
+      "on_screen_labels": [
+        "Kestrel Kitchens: 15 staff",
+        "Three days to fit out a coffee shop",
+        "Three leadership styles",
+        "Fit the style to the task"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "workshop",
+            "label": "Kestrel Kitchens",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "label_chip",
+            "id": "autocratic",
+            "label": "Boss the team",
+            "color": "#C0392B"
+          },
+          {
+            "type": "label_chip",
+            "id": "democratic",
+            "label": "Ask the team",
+            "color": "#16A085"
+          },
+          {
+            "type": "label_chip",
+            "id": "laissez",
+            "label": "Leave them to it",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_workshop_floor_to_three_style_chips",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a small cabinet workshop and a deadline board"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Pop up three style chips beside the owner"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Flash the words people, task, clock under the chips"
+          }
+        ]
+      },
+      "voiceover_script": "Fifteen staff at Kestrel Kitchens have three days to fit out a coffee shop. The owner could boss everyone around, ask the team what they think, or simply leave the experienced makers alone. All three are real leadership styles. Which one fits depends on the people, the task and the clock. Watch how each style moves the same workshop in a different direction.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "leadership styles",
+        "autocratic leadership",
+        "democratic leadership",
+        "laissez-faire leadership"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 49,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What a Leadership Style Actually Does",
+      "on_screen_labels": [
+        "Style: how a manager guides staff",
+        "Style decides who chooses",
+        "How staff respond follows the style",
+        "Same 15 workers throughout"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_three_stage_flow_with_return_arrow",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "manager",
+            "label": "Manager behaviour",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "staff",
+            "label": "How staff respond",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "result",
+            "label": "Decisions backed, jobs on time",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "arrow_path",
+            "id": "loop",
+            "label": "Feedback back to the manager",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_flow_then_lift_to_the_loop",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Build the manager node and push an arrow to staff"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Light the staff node then the result node"
+          },
+          {
+            "at_sec": 41,
+            "directive": "Draw the feedback arrow curving back to the manager"
+          }
+        ]
+      },
+      "voiceover_script": "A leadership style is the way a manager guides and influences the staff who report to them. It shapes who makes the decisions and how instructions travel. Manager behaviour flows into how staff respond, and that response flows into whether jobs finish on time. Kestrel Kitchens keeps the same fifteen workers in every example, so any change you see comes from the style, not the staff.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "leadership styles",
+        "when each style may suit"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 49,
+      "end_sec": 73,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Autocratic: Authority Stays at the Top",
+      "on_screen_labels": [
+        "Manager decides alone",
+        "Instructions flow one way, downwards",
+        "Staff are told, not asked",
+        "Fast and clear, little staff input"
+      ],
+      "animation_directives": {
+        "layout": "org_chart_morphing_from_flat_team_to_top_down_pyramid",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "owner",
+            "label": "Owner, all authority",
+            "color": "#C0392B"
+          },
+          {
+            "type": "org_node",
+            "id": "fitter",
+            "label": "Fitters",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "org_node",
+            "id": "designer",
+            "label": "Designers",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "arrow_path",
+            "id": "down",
+            "label": "One-way instructions",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_then_pull_the_chart_into_a_pyramid",
+        "visual_beats": [
+          {
+            "at_sec": 49,
+            "directive": "Show the team chart, then lift the owner to the top"
+          },
+          {
+            "at_sec": 57,
+            "directive": "Grow straight downward arrows to every worker row"
+          },
+          {
+            "at_sec": 65,
+            "directive": "Fade the side arrows between workers to show no upward flow"
+          }
+        ]
+      },
+      "voiceover_script": "Start with autocratic leadership. The manager keeps authority at the top and makes the decisions alone. At Kestrel Kitchens the owner sets the plan, fixes the order of jobs and tells each worker exactly what to do. Messages flow one way, downwards. Staff are told, not asked. That gives clear instructions and fast decisions, yet skilled workers often resent being left out.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "autocratic leadership",
+        "leadership styles"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 73,
+      "end_sec": 99,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Autocratic Versus Democratic",
+      "on_screen_labels": [
+        "Left: one person decides",
+        "Right: team consulted first",
+        "Two-way flow of ideas upwards",
+        "Better commitment, slower choice"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_one_way_arrows_right_two_way_arrows",
+        "elements": [
+          {
+            "type": "comparison_panel",
+            "id": "left",
+            "label": "Autocratic: decide then tell",
+            "color": "#C0392B"
+          },
+          {
+            "type": "comparison_panel",
+            "id": "right",
+            "label": "Democratic: consult then decide",
+            "color": "#16A085"
+          },
+          {
+            "type": "arrow_path",
+            "id": "up",
+            "label": "Ideas from fitters to owner",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "tradeoff",
+            "label": "Time against agreement",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "slow_pan_from_left_panel_to_right_panel_then_hold_on_tradeoff",
+        "visual_beats": [
+          {
+            "at_sec": 73,
+            "directive": "Fill the left panel with single downward arrows"
+          },
+          {
+            "at_sec": 82,
+            "directive": "Build the right panel with arrows going up and down"
+          },
+          {
+            "at_sec": 92,
+            "directive": "Drop a stopwatch icon onto the democratic side"
+          }
+        ]
+      },
+      "voiceover_script": "Compare that with democratic leadership. On the left, one person decides and the team carries it out. On the right, the manager consults staff before choosing, so ideas travel up as well as down. Kestrel's owner asks the fitters which kitchen design will install fastest, then the group agrees a plan together. Democratic leadership builds commitment and better ideas, but consulting fifteen people takes time.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "democratic leadership",
+        "autocratic leadership",
+        "when each style may suit"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 99,
+      "end_sec": 123,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Laissez-Faire: Hands-Off Leadership",
+      "on_screen_labels": [
+        "Manager sets the goal only",
+        "Staff choose the method",
+        "Suits skilled, self-motivated staff",
+        "Risk: nobody checks the detail"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_with_two_branch_outcomes",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "goal",
+            "label": "Owner states the target",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "freedom",
+            "label": "Designers plan their work",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "outcome_node",
+            "id": "good",
+            "label": "Ideas used, staff feel trusted",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "outcome_node",
+            "id": "bad",
+            "label": "Slipped deadlines, unclear blame",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "dolly_forward_then_split_into_the_two_branches",
+        "visual_beats": [
+          {
+            "at_sec": 99,
+            "directive": "Place the goal node and step back from it"
+          },
+          {
+            "at_sec": 108,
+            "directive": "Grow the freedom node with loose circles around it"
+          },
+          {
+            "at_sec": 116,
+            "directive": "Branch into the green and red outcomes"
+          }
+        ]
+      },
+      "voiceover_script": "Now the third style, laissez-faire. The manager sets the overall target, then leaves staff to decide how to reach it. This suits Kestrel's two senior designers, who know the machines and have worked there for years. Their own ideas get used and they take ownership of the finish. Yet if staff lack the skill or the self-discipline, nobody checks the details and deadlines slip.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "laissez-faire leadership",
+        "leadership styles",
+        "when each style may suit"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 123,
+      "end_sec": 148,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "When Autocratic Is the Right Call",
+      "on_screen_labels": [
+        "09:00 pipe bursts over the finishing bay",
+        "09:05 machines covered, work moved",
+        "09:10 two fitters sent to clear up",
+        "Emergency and new staff favour direction"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_three_clock_stamps",
+        "elements": [
+          {
+            "type": "timeline_step",
+            "id": "burst",
+            "label": "Water leaks in the bay",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_step",
+            "id": "cover",
+            "label": "Owner covers machines, moves the job",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_step",
+            "id": "clear",
+            "label": "Two fitters sent to help",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "lesson",
+            "label": "Ten minutes, one decision-maker",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "steady_side-tracking_along_the_timeline_then_zoom_on_the_lesson",
+        "visual_beats": [
+          {
+            "at_sec": 123,
+            "directive": "Start the timeline at nine o'clock with the burst pipe"
+          },
+          {
+            "at_sec": 132,
+            "directive": "Slide the work trolley from the wet bay to the dry bay"
+          },
+          {
+            "at_sec": 141,
+            "directive": "Stamp ten past nine and ring the lesson box"
+          }
+        ]
+      },
+      "voiceover_script": "Here is when each style earns its place. A water pipe bursts above the finishing bay on Tuesday morning. The owner does not hold a meeting. Within ten minutes the machines are covered, the wet work moves to the dry bay and two fitters help with the clearing up. In an emergency, or with brand new staff, autocratic direction is the quickest safe answer.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "autocratic leadership",
+        "when each style may suit"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 148,
+      "end_sec": 172,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Kestrel's Decision Log: Time Spent Deciding",
+      "on_screen_labels": [
+        "Autocratic: 12 decisions, 1 hour each",
+        "Democratic: 4 decisions, 6 hours each",
+        "12 x 1 = 12 hours",
+        "4 x 6 = 24 hours",
+        "Slower, far better accepted"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_two_grouped_bars_and_totals",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "autocratic_bars",
+            "label": "Autocratic hours",
+            "color": "#C0392B",
+            "series": [
+              12
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "democratic_bars",
+            "label": "Democratic hours",
+            "color": "#16A085",
+            "series": [
+              24
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "counter_hours",
+            "label": "Hours spent deciding",
+            "color": "#1F6FEB",
+            "from": 12,
+            "to": 24,
+            "suffix": " hours"
+          },
+          {
+            "type": "formula_panel",
+            "id": "log_formula",
+            "label": "Decisions x hours per decision",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_rising_bars_then_zoom_to_the_total",
+        "visual_beats": [
+          {
+            "at_sec": 148,
+            "directive": "Draw the twelve-hour autocratic bar and tag twelve decisions"
+          },
+          {
+            "at_sec": 157,
+            "directive": "Grow the twenty-four-hour democratic bar beside it"
+          },
+          {
+            "at_sec": 165,
+            "directive": "Show the two multiplications under the bars"
+          }
+        ]
+      },
+      "voiceover_script": "Look at Kestrel's own decision log for one month. Under autocratic direction the owner made twelve decisions, and each took about one hour, so twelve hours in total. Switching to democratic consultation, the team made four decisions but each took six hours, that is twenty-four hours. Speed is not the same as quality, and the fitters accepted the slower decisions far more readily.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "autocratic leadership",
+        "democratic leadership",
+        "when each style may suit"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 172,
+      "end_sec": 198,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is One Style Always Best?",
+      "on_screen_labels": [
+        "Democratic and laissez-faire draw out ideas",
+        "Staff back a decision they helped make",
+        "Both need time and capable staff",
+        "Judge the situation, not the habit"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limits_with_centre_scales",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Ideas used, decision backed",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Time lost, details unchecked",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Style must fit the situation",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_panels_then_settle_on_the_scales",
+        "visual_beats": [
+          {
+            "at_sec": 172,
+            "directive": "Fill the green benefits panel with talking staff icons"
+          },
+          {
+            "at_sec": 181,
+            "directive": "Fill the red limits panel with an hourglass and a shrug"
+          },
+          {
+            "at_sec": 190,
+            "directive": "Tilt the scales as a deadline card drops on the right"
+          }
+        ]
+      },
+      "voiceover_script": "So is one style always best? Look at both sides. Democratic and laissez-faire approaches draw ideas out of experienced staff and win their backing for the decision, which keeps the workshop moving smoothly. Against that, both need time and willing, capable people. If the team is new, or a customer wants a quote this afternoon, more discussion simply means delay and confusion about who decides.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "democratic leadership",
+        "laissez-faire leadership",
+        "when each style may suit"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 198,
+      "end_sec": 222,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Three Filters That Pick the Style",
+      "on_screen_labels": [
+        "Filter 1: staff skill and self-motivation",
+        "Filter 2: urgency of the decision",
+        "Filter 3: agreement needed from staff",
+        "Output: the style that fits"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_funnel_dropping_into_three_style_outputs",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "skill",
+            "label": "How skilled are the staff?",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "urgency",
+            "label": "How urgent is it?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "agreement",
+            "label": "How much agreement is needed?",
+            "color": "#16A085"
+          },
+          {
+            "type": "outcome_node",
+            "id": "output",
+            "label": "Autocratic, democratic or laissez-faire",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "top_down_zoom_following_each_filter_through_the_funnel",
+        "visual_beats": [
+          {
+            "at_sec": 198,
+            "directive": "Drop the staff skill card into the funnel mouth"
+          },
+          {
+            "at_sec": 207,
+            "directive": "Push the urgency card through the middle stage"
+          },
+          {
+            "at_sec": 215,
+            "directive": "Emit one of the three style chips from the base"
+          }
+        ]
+      },
+      "voiceover_script": "Use three filters before you choose a style. First, how skilled and self-motivated are the staff? Experienced makers can handle freedom, new starters need guidance. Second, how urgent is the decision? A flooded workshop needs one voice. Third, how much agreement will you need from the team? A change everyone must carry out works better when they advise on it first. The filters reveal the fitting style.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "leadership styles",
+        "when each style may suit",
+        "autocratic leadership",
+        "democratic leadership",
+        "laissez-faire leadership"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 222,
+      "end_sec": 248,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Match the Style to the Staff",
+      "on_screen_labels": [
+        "2 experienced, self-motivated designers",
+        "6 new apprentices in week one",
+        "Pick a style for each group",
+        "Why that pairing fits"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_two_staff_groups_and_animated_answer_row",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Designers and apprentices",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four style pairings",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Laissez-faire for designers, autocratic for apprentices",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "reason",
+            "label": "Skill, urgency, agreement",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_funnel",
+        "visual_beats": [
+          {
+            "at_sec": 222,
+            "directive": "Show the two staff groups on either side of the question"
+          },
+          {
+            "at_sec": 231,
+            "directive": "Light up the correct pairing and slide the others away"
+          },
+          {
+            "at_sec": 240,
+            "directive": "Rebuild the three filters under the answer"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test yourself. Kestrel Kitchens employs two highly experienced designers who are self-motivated, and six new apprentices in their first week. The owner must choose a leadership style for each group. Laissez-faire suits the designers, autocratic direction suits the apprentices. Which pairing is right, and why? Hold your answer while the funnel rebuilds, then check the reasoning on screen.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "leadership styles",
+        "autocratic leadership",
+        "laissez-faire leadership",
+        "when each style may suit"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Kestrel Kitchens has two highly experienced, self-motivated designers and six new apprentices in their first week. Which leadership pairing suits the two groups best?",
+    "options": [
+      "Laissez-faire for the designers, autocratic for the apprentices",
+      "Autocratic for the designers, laissez-faire for the apprentices",
+      "Laissez-faire for both groups to save the manager's time",
+      "Democratic for both groups because consultation is always quickest"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The three-filter funnel rebuilds: skilled and self-motivated designers pass through and a laissez-faire chip drops out, while the week-one apprentices fail the skill filter and an autocratic chip drops out. A red cross then appears on option four because consultation costs time, using Kestrel's log of four decisions taking six hours each, twenty-four hours in all."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

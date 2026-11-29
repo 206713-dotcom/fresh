@@ -1,0 +1,748 @@
+{
+  "video_id": "VID_U2_0103",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.1.3",
+  "chapter_title": "Training",
+  "video_title": "Three Ways to Train a New Starter",
+  "target_duration_sec": 240,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the importance of training to a business and to its employees",
+    "Describe induction, on-the-job and off-the-job training",
+    "Compare the advantages and disadvantages of each training method",
+    "Match a suitable training method to a given task"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 21,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Monday Without Training",
+      "on_screen_labels": [
+        "Nova's first shift, no training",
+        "Grinder set wrong, machine jams",
+        "Two orders late, one customer lost",
+        "The fix: train the team"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_shop",
+            "id": "ferngate",
+            "label": "Ferngate Coffee Roasters",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "worker_card",
+            "id": "nova",
+            "label": "Nova, new starter",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "alert_chip",
+            "id": "jam",
+            "label": "Grinder jammed",
+            "color": "#C0392B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "late_orders",
+            "label": "Late orders",
+            "color": "#6C3483",
+            "from": 0,
+            "to": 2,
+            "suffix": " orders"
+          }
+        ],
+        "camera_motion": "quick_push_in_past_the_counter_to_the_jammed_grinder",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a busy counter and one nervous new starter"
+          },
+          {
+            "at_sec": 7,
+            "directive": "Flash the red grinder alert and stop the machine"
+          },
+          {
+            "at_sec": 14,
+            "directive": "Run the late order counter from zero to two and cross out a ticket"
+          }
+        ]
+      },
+      "voiceover_script": "Monday morning at Ferngate Coffee Roasters. Nova is the new starter. Nobody showed her how the grinder works, so she sets it wrong and the machine jams. Two orders go late and a customer walks out. The owner Zainab loses money, not because Nova is careless, but because nobody trained her. Training turns a nervous newcomer into a skilled hand.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "training",
+        "employees",
+        "importance of training"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 21,
+      "end_sec": 43,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Why Training Pays the Business",
+      "on_screen_labels": [
+        "Fewer mistakes to correct",
+        "Less wasted coffee, fewer refunds",
+        "Every cup the same",
+        "New machines and menus possible"
+      ],
+      "animation_directives": {
+        "layout": "labelled_steps_horizontal_chain",
+        "elements": [
+          {
+            "type": "step_node",
+            "id": "trained",
+            "label": "Workers know the job",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "step_node",
+            "id": "mistakes",
+            "label": "Mistakes and refunds fall",
+            "color": "#C0392B"
+          },
+          {
+            "type": "step_node",
+            "id": "standard",
+            "label": "Output stays consistent",
+            "color": "#16A085"
+          },
+          {
+            "type": "step_node",
+            "id": "grow",
+            "label": "New equipment is usable",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_chain_then_widen_to_the_whole_flow",
+        "visual_beats": [
+          {
+            "at_sec": 21,
+            "directive": "Light up the first step labelled workers know the job"
+          },
+          {
+            "at_sec": 29,
+            "directive": "Grow the arrow to the falling mistake node and slide refunds off it"
+          },
+          {
+            "at_sec": 37,
+            "directive": "Trace the chain on to the new equipment node and highlight it"
+          }
+        ]
+      },
+      "voiceover_script": "Training matters to the business. Workers who know the job make fewer mistakes, so there is less wasted coffee and fewer refunds. Tasks finish faster and every cup tastes the same. The supervisor spends less time correcting errors and more time serving customers. Trained staff also let Ferngate bring in a new roaster or a new drinks menu without the whole morning falling apart.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "importance of training to business",
+        "training"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 43,
+      "end_sec": 65,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Two Sides of Training",
+      "on_screen_labels": [
+        "Business: work done properly",
+        "Business: staff cover more tasks",
+        "Employee: knows what to do",
+        "Employee: confident on a busy morning"
+      ],
+      "animation_directives": {
+        "layout": "split_columns_business_left_employee_right",
+        "elements": [
+          {
+            "type": "column_panel",
+            "id": "business",
+            "label": "What the business gains",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "column_panel",
+            "id": "employee",
+            "label": "What the employee gains",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "wider_tasks",
+            "label": "A wider range of tasks",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "confidence",
+            "label": "Confidence and new skills",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_across_the_two_columns_then_hold",
+        "visual_beats": [
+          {
+            "at_sec": 43,
+            "directive": "Slide in the business column and stack two gain cards"
+          },
+          {
+            "at_sec": 51,
+            "directive": "Slide in the employee column and stack two gain cards"
+          },
+          {
+            "at_sec": 59,
+            "directive": "Highlight both columns together to show training pays twice"
+          }
+        ]
+      },
+      "voiceover_script": "Training matters to the employee as well. Look at both sides of the board. For Ferngate, trained staff work safely, cover a wider range of tasks and need less correcting. For Nova, training means she knows exactly what to do and feels confident doing it. She picks up skills she can use anywhere, she wastes less coffee, and a busy morning stops feeling frightening.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "importance of training to employees",
+        "importance of training to business"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 65,
+      "end_sec": 87,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Induction: Day One at Ferngate",
+      "on_screen_labels": [
+        "Tour and fire exits",
+        "Meet the team",
+        "Duties, hours and uniform",
+        "Till login and house rules"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_labelled_steps",
+        "elements": [
+          {
+            "type": "timeline_step",
+            "id": "safety",
+            "label": "Tour of the roastery, fire exits",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_step",
+            "id": "team",
+            "label": "Meeting the team",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_step",
+            "id": "duties",
+            "label": "Duties, hours, uniform",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_step",
+            "id": "systems",
+            "label": "Till login and house rules",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_stopping_on_each_morning_step",
+        "visual_beats": [
+          {
+            "at_sec": 65,
+            "directive": "Draw the timeline and drop in the safety tour step"
+          },
+          {
+            "at_sec": 73,
+            "directive": "Grow the team and duties steps in order"
+          },
+          {
+            "at_sec": 81,
+            "directive": "Highlight the last step and tag the whole line induction training"
+          }
+        ]
+      },
+      "voiceover_script": "The first method is induction training, given when someone joins. At Ferngate, Monday begins with a tour of the roastery and a walk to the fire exits. Nova meets the team, learns her duties and her hours, collects her uniform and gets a login for the till. Induction turns a stranger into someone who knows where everything is and who to ask for help.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "induction training",
+        "employees"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 87,
+      "end_sec": 109,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Induction Weighed Up",
+      "on_screen_labels": [
+        "Advantage: settled and safe fast",
+        "Advantage: other staff keep working",
+        "Disadvantage: manager's time is used",
+        "Disadvantage: day one information overload"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_green_left_red_right",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "settled",
+            "label": "New starter settles and works safely",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "undisturbed",
+            "label": "Colleagues are not interrupted later",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "manager_time",
+            "label": "Managers give up their own time",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "overload",
+            "label": "Too much information on day one",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_panels_then_pull_back_to_the_whole_split",
+        "visual_beats": [
+          {
+            "at_sec": 87,
+            "directive": "Fill the left advantage panel with two cards"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Fill the right disadvantage panel with two cards"
+          },
+          {
+            "at_sec": 103,
+            "directive": "Balance a scale icon above both panels"
+          }
+        ]
+      },
+      "voiceover_script": "Weigh up induction. It settles a new starter quickly, makes her feel welcome and gets the rules and safety across before any real work starts, so other staff are not disrupted. The drawbacks are real too. It pulls managers away from their own jobs, and day one brings so much information that Nova may forget most of it before Wednesday.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "induction training",
+        "advantages of training",
+        "disadvantages of training"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 109,
+      "end_sec": 131,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Learning by Doing",
+      "on_screen_labels": [
+        "Ben demonstrates the routine",
+        "Nova tries it on shift",
+        "Corrections as she goes",
+        "Serving customers by lunchtime"
+      ],
+      "animation_directives": {
+        "layout": "four_step_causal_chain_at_the_machine",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "demonstrate",
+            "label": "Experienced worker demonstrates",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "attempt",
+            "label": "Trainee tries the real job",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "correct",
+            "label": "Feedback during the task",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "working_alone",
+            "label": "Working alone on shift",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "orbit_around_the_espresso_machine_following_each_handover",
+        "visual_beats": [
+          {
+            "at_sec": 109,
+            "directive": "Show Ben demonstrating and grow the first chain node"
+          },
+          {
+            "at_sec": 117,
+            "directive": "Slide the second and third nodes on as Nova tries and is corrected"
+          },
+          {
+            "at_sec": 125,
+            "directive": "Trace the completed chain and highlight the serving alone node"
+          }
+        ]
+      },
+      "voiceover_script": "Now on-the-job training. Nova learns beside Ben, an experienced roaster, at the machine she will use every day. Ben demonstrates the cleaning routine, Nova tries it herself, and he corrects her as she goes. This is learning by doing, often called coaching. The real work carries on while she learns, and by lunchtime she is serving customers on her own.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "on-the-job training",
+        "training"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 131,
+      "end_sec": 153,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "On-the-Job Training Weighed Up",
+      "on_screen_labels": [
+        "Advantage: no fees, no time away",
+        "Advantage: real machine, real pace",
+        "Disadvantage: bad habits are copied",
+        "Disadvantage: Ben's own work waits",
+        "Disadvantage: early mistakes spoil batches"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_green_left_red_right",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "no_fees",
+            "label": "No fees and no time off site",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "real_gear",
+            "label": "Practice on the actual machine",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "bad_habits",
+            "label": "Bad habits pass to the trainee",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "trainer_time",
+            "label": "The experienced worker is delayed",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "dolly_in_on_the_advantage_panel_then_swipe_to_the_disadvantage_panel",
+        "visual_beats": [
+          {
+            "at_sec": 131,
+            "directive": "Stack the two advantage cards in the green panel"
+          },
+          {
+            "at_sec": 139,
+            "directive": "Stack the two disadvantage cards in the red panel"
+          },
+          {
+            "at_sec": 147,
+            "directive": "Shake the copied bad habit card to show the risk"
+          }
+        ]
+      },
+      "voiceover_script": "Weigh up on-the-job training. The advantages are strong: no course fees, no time away from work, practice on the actual equipment, and the business keeps trading while the trainee learns. The disadvantages are just as clear. Nova might copy one of Ben's bad habits, Ben loses time he needs for his own work, and early mistakes can spoil batches of roasted coffee.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "on-the-job training",
+        "advantages of training",
+        "disadvantages of training"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 153,
+      "end_sec": 175,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Off-the-Job Training: The Cost",
+      "on_screen_labels": [
+        "4 staff x £90 course fee",
+        "Course fees: £360",
+        "Travel: £60",
+        "Cash out: £420",
+        "No work while in class"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cost_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Fees plus travel, away from the workplace",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "cost_bar",
+            "id": "fees",
+            "label": "Course fees £360",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 360,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "travel",
+            "label": "Travel £60",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 60,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "total",
+            "label": "Total cash out",
+            "color": "#6C3483",
+            "from": 0,
+            "to": 420,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_substitution_then_the_rising_total_counter",
+        "visual_beats": [
+          {
+            "at_sec": 153,
+            "directive": "Show four staff cards leaving the counter for a college room"
+          },
+          {
+            "at_sec": 161,
+            "directive": "Substitute 4 x £90 and grow the fee bar to £360"
+          },
+          {
+            "at_sec": 169,
+            "directive": "Add the £60 travel bar and run the counter to £420"
+          }
+        ]
+      },
+      "voiceover_script": "Off-the-job training takes people away from the workplace, usually to a college or a training centre. Let us cost it for Ferngate. Four staff attend a coffee grading course at ninety pounds each, so the fees come to three hundred and sixty pounds. Travel adds another sixty pounds. Four hundred and twenty pounds leaves the till, and none of those four is behind the counter while they sit in class.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "off-the-job training",
+        "disadvantages of training"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 175,
+      "end_sec": 197,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Off-the-Job Training Weighed Up",
+      "on_screen_labels": [
+        "Advantage: specialist outside teacher",
+        "Advantage: fresh methods, quiet room",
+        "Disadvantage: fees plus travel",
+        "Disadvantage: hours away from work",
+        "Disadvantage: may not fit your machines"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_green_left_red_right",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "expert",
+            "label": "Specialist teacher and outside ideas",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "quiet",
+            "label": "Learning away from the rush",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cash",
+            "label": "Fees, travel and lost working hours",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "mismatch",
+            "label": "Course may not match the firm's kit",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_crossfade_from_the_classroom_scene_back_to_the_counter",
+        "visual_beats": [
+          {
+            "at_sec": 175,
+            "directive": "Build the classroom card and light the two advantage panels"
+          },
+          {
+            "at_sec": 183,
+            "directive": "Slide the fee and travel receipts into the red panel"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Highlight Nova applying a new method at her own machine"
+          }
+        ]
+      },
+      "voiceover_script": "Weigh up off-the-job training. The advantages: a specialist teacher, methods borrowed from other businesses, and a quiet room far from the morning rush. Nova comes back with ideas Ferngate has never used. The disadvantages: fees and travel, hours lost away from work, and a course that may not match your own machines. Somebody still has to turn those bright ideas into daily practice.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "off-the-job training",
+        "advantages of training",
+        "disadvantages of training"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 197,
+      "end_sec": 219,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Matching Method to Task",
+      "on_screen_labels": [
+        "Induction first, then on-the-job",
+        "On-the-job builds daily skill",
+        "Off-the-job brings new methods",
+        "The task picks the method"
+      ],
+      "animation_directives": {
+        "layout": "labelled_steps_three_stage_path",
+        "elements": [
+          {
+            "type": "step_node",
+            "id": "stage_induction",
+            "label": "Day one: induction",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "step_node",
+            "id": "stage_onjob",
+            "label": "Weeks two to eight: on-the-job",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "step_node",
+            "id": "stage_offjob",
+            "label": "Month four: off-the-job course",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "task_choice",
+            "label": "Routine task or new technique",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "pull_back_to_reveal_the_whole_training_path_then_zoom_to_the_choice_box",
+        "visual_beats": [
+          {
+            "at_sec": 197,
+            "directive": "Grow the three stage cards in order along the path"
+          },
+          {
+            "at_sec": 205,
+            "directive": "Slide a routine task card under the on-the-job stage"
+          },
+          {
+            "at_sec": 213,
+            "directive": "Slide a safety certificate card under the off-the-job stage and flash the choice box"
+          }
+        ]
+      },
+      "voiceover_script": "The three methods work best as one plan. Induction first, so Nova is safe and settled. Then on-the-job coaching builds her skill at the machine, week after week. Later, an off-the-job course brings something genuinely new back through the door. Match the method to the task. A routine job suits learning by doing, while a new technique or a formal safety certificate suits the classroom.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "induction training",
+        "on-the-job training",
+        "off-the-job training"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 219,
+      "end_sec": 240,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Name the Method",
+      "on_screen_labels": [
+        "Induction: people, place, rules",
+        "On-the-job: learning by doing",
+        "Off-the-job: outside teacher plus fees",
+        "Which sentence is correct?"
+      ],
+      "animation_directives": {
+        "layout": "recap_panel_with_quiz_option_row",
+        "elements": [
+          {
+            "type": "recap_panel",
+            "id": "three_methods",
+            "label": "Three training methods",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Ben on shift, then one day at college",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four sentences to judge",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "On-the-job and off-the-job, both",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_in_on_the_option_row_then_settle_on_the_lit_answer",
+        "visual_beats": [
+          {
+            "at_sec": 219,
+            "directive": "Reappear the three recap chips one after another"
+          },
+          {
+            "at_sec": 227,
+            "directive": "Display the quiz card and grow the four option rows"
+          },
+          {
+            "at_sec": 235,
+            "directive": "Light the correct option green and fade the other three"
+          }
+        ]
+      },
+      "voiceover_script": "Quick recap. Induction introduces a new employee to the people, the place and the rules. On-the-job training is learning by doing at the real job, so it costs nothing extra but bad habits can be copied. Off-the-job training brings in an outside teacher and costs fees plus lost working time. Now your question: Ben teaches Nova during a shift, and later Nova spends one day at college.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "induction training",
+        "on-the-job training",
+        "off-the-job training"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Ben, an experienced roaster at Ferngate Coffee Roasters, teaches Nova to use the grinder while they both work the morning shift. Two months later Nova spends one whole day at a college coffee grading course. Which sentence is correct?",
+    "options": [
+      "Both are off-the-job training, because a worker and a college teacher both instruct her",
+      "Teaching by Ben is on-the-job training, and the college day is off-the-job training",
+      "Teaching by Ben is induction training, and the college day is on-the-job training",
+      "Both are induction training, because Nova is a new employee at Ferngate"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "The three recap chips sit along the top. A card of Ben and Nova at the machine slides under the on-the-job chip and lights green, then a college day card slides under the off-the-job chip and lights green too, while a small note reminds viewers that induction only happens when someone joins the business."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

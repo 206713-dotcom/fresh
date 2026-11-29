@@ -9,6 +9,22 @@
  * and anything on hover/focus of a navigation control (user intent).
  *
  * The original core.js, app.js, view scripts and data files are NOT modified.
+ *
+ * CACHING NOTE — all files under ./data/gz/*.json.gz and every versioned asset
+ * (any URL carrying ?v=) are immutable: their content never changes for a given
+ * URL. Hosts should serve them with
+ *   Cache-Control: public, max-age=31536000, immutable
+ * i.e. a year-long cache. No hosting migration is required or planned:
+ *   - Cloudflare Pages/CDN: add a Cache Rule for /data/gz/* (and /*?v=*) →
+ *     "Edge TTL: 1 year, Browser TTL: 1 year", or rely on the _headers file.
+ *   - Netlify: append to _headers:
+ *       /data/gz/*
+ *         Cache-Control: public, max-age=31536000, immutable
+ *   - Vercel: vercel.json routes/headers:
+ *       { "source": "/data/gz/(.*)", "headers": [{ "key": "Cache-Control",
+ *         "value": "public, max-age=31536000, immutable" }] }
+ * Cache busting = changing the ?v= query on the referring URL only. Never
+ * edit a .gz file in place under the same name.
  */
 (function () {
   "use strict";
@@ -87,11 +103,15 @@
     "other-paper2-cases", "skin-tones", "hair-designs", "top-designs",
     "bottom-designs", "shoe-designs"
   ];
-  var BIG = ["paper1", "paper2"].concat(MCQ);
+  /* Paper banks are split per syllabus section. Warm only the tiny index and
+     the first section; the full legacy banks must never be prefetched. */
+  var BIG = MCQ.slice();
 
   var NAV_DATA = {
-    practice: ["paper1"], paper1: ["paper1"], "paper2": ["paper2"],
-    mocks: ["paper1", "paper2"], quiz: MCQ, drill: MCQ,
+    practice: ["paper1-index", "paper1.sections/paper1-section-1"],
+    paper1: ["paper1-index", "paper1.sections/paper1-section-1"],
+    paper2: ["paper2-index", "paper2.sections/paper2-section-1"],
+    mocks: ["paper1-index", "paper2-index"], quiz: MCQ, drill: MCQ,
     challenge: MCQ, "quick-quiz": MCQ, boss: MCQ,
     checklist: ["syllabus-static", "glossary"], glossary: ["glossary"],
     lessons: ["lessons"], compare: ["compare-notes-static", "revision-summaries"],

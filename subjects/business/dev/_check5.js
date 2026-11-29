@@ -1,0 +1,15 @@
+const fs=require('fs');const vm=require('vm');
+const h=fs.readFileSync('C:/Users/jayde/Documents/GitHub/fresh/subjects/business/videos/1.5.2-role-of-stakeholder-groups.html','utf8');
+const script=h.split('<script>')[1];
+const ctx={};vm.createContext(ctx);
+vm.runInContext(script.split('\n(function(){')[0]+'\nglobalThis.O={V:VIDEO};',ctx);
+const ids=new Set([...h.matchAll(/id="([^"]+)"/g)].map(x=>x[1]));
+const s=ctx.O.V.scenes.find(x=>x.example);
+const targets=new Set();
+s.example.steps.forEach(st=>{[...st.draw.toString().matchAll(/querySelector\('#([A-Za-z0-9_-]+)'\)/g)].forEach(m=>targets.add(m[1]));});
+console.log('draw query targets:',[...targets].join(','));
+console.log('all resolve to real ids:',[...targets].every(t=>ids.has(t)));
+console.log('missing:',[...targets].filter(t=>!ids.has(t)));
+console.log('example svg text ids present:',[...s.svg.matchAll(/id="([^"]+)"/g)].map(m=>m[1]).join(','));
+const refs=[...new Set([...script.matchAll(/url\(#([^)]+)\)/g)].map(x=>x[1]))];
+console.log('marker refs:',refs.join(','),'resolved:',refs.every(r=>ids.has(r)));

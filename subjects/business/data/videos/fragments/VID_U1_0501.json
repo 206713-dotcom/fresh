@@ -1,0 +1,800 @@
+{
+  "video_id": "VID_U1_0501",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.5.1",
+  "chapter_title": "Business objectives",
+  "video_title": "Survive, Profit, Grow, Compete: Four Goals on the Counter",
+  "target_duration_sec": 284,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Recall that businesses can have several objectives, such as survival, growth, profit and market share",
+    "Explain what each of these four objectives means for a business",
+    "Assess the importance of business objectives for direction, decisions and measurement"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Four Goals, One Worried Owner",
+      "on_screen_labels": [
+        "Bramble Bakehouse: one small shop",
+        "Weekly sales have slipped for the first time",
+        "Stay open, keep a surplus, get bigger",
+        "Win more of the market"
+      ],
+      "animation_directives": {
+        "layout": "shop_scene_with_four_objective_cards",
+        "elements": [
+          {
+            "type": "icon_shop",
+            "id": "bakehouse",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "sales_slide",
+            "label": "Weekly sales slipping",
+            "color": "#C0392B",
+            "from": 1700,
+            "to": 1300,
+            "prefix": "£"
+          },
+          {
+            "type": "objective_card",
+            "id": "survival",
+            "label": "Survival",
+            "color": "#C0392B"
+          },
+          {
+            "type": "objective_card",
+            "id": "profit",
+            "label": "Profit",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "objective_card",
+            "id": "growth",
+            "label": "Growth",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "objective_card",
+            "id": "share",
+            "label": "Market share",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "fast_push_in_from_shop_front_to_the_counter_cards",
+        "visual_beats": [
+          {
+            "at_sec": 1,
+            "directive": "Slide the shop front in and light the oven window"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Drop the weekly sales counter from 1700 to 1300 in red"
+          },
+          {
+            "at_sec": 15,
+            "directive": "Slap four objective cards onto the counter one by one"
+          },
+          {
+            "at_sec": 21,
+            "directive": "Highlight a question mark over the four cards"
+          }
+        ]
+      },
+      "voiceover_script": "Bramble Bakehouse sells bread and cakes from one small shop, and weekly sales have just slipped for the first time. Owner Mira has four goals written on cards: stay open, keep a surplus, get bigger, and win more of the market. These are business objectives, the targets a business works towards. Most businesses have several of them at once, so which one should lead?",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "business objectives",
+        "survival",
+        "profit",
+        "growth",
+        "market share"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Why Objectives Matter",
+      "on_screen_labels": [
+        "A goal is a target to aim at",
+        "Direction: effort goes one way",
+        "Sorts several goals into order",
+        "Turns wishes into a checkable target"
+      ],
+      "animation_directives": {
+        "layout": "labelled_steps_with_arrows",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "goal",
+            "label": "Objective set",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "direction",
+            "label": "Direction and focus",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_node",
+            "id": "priority",
+            "label": "Priorities among goals",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "checkable",
+            "label": "Target to work to",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_left_to_right_as_arrows_fire",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Pop up step one and pulse an arrow forward"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Grow step two as four scattered arrows align into one"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Stack the four goal cards into a ranked order"
+          },
+          {
+            "at_sec": 47,
+            "directive": "Trace a check mark on step four"
+          }
+        ]
+      },
+      "voiceover_script": "A business objective is a target the business works towards, and objectives matter for three reasons. They give the whole shop direction, so effort goes one way instead of scattering. They put several goals in order when survival, profit, growth and market share all want attention today. They also turn a vague wish into a target you can work to and check later.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "business objectives",
+        "importance of business objectives"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 77,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Survival Versus Profit",
+      "on_screen_labels": [
+        "Survival: cover costs, stay open",
+        "Profit: a surplus after costs",
+        "Falling sales push survival up",
+        "Profit wants more left each month"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_two_columns",
+        "elements": [
+          {
+            "type": "comparison_panel",
+            "id": "survival_panel",
+            "label": "Survival objective",
+            "color": "#C0392B"
+          },
+          {
+            "type": "comparison_panel",
+            "id": "profit_panel",
+            "label": "Profit objective",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_shop",
+            "id": "open_door",
+            "label": "Doors stay open",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "versus",
+            "label": "Same shop, different lead goal",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "quick_left_to_right_sweep_across_the_columns",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Slide in the red column with a shop shutter rising"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Slide in the green column with a coin stack growing"
+          },
+          {
+            "at_sec": 68,
+            "directive": "Flash the falling sales icon onto the red column"
+          },
+          {
+            "at_sec": 74,
+            "directive": "Bind both columns under one bakery signboard"
+          }
+        ]
+      },
+      "voiceover_script": "Two objectives, two very different moods. Survival is the goal of covering the bakery's costs so it stays open, and it leads when sales fall and losses pile up. Profit is the goal of keeping a surplus once those costs are paid. A bakery fighting to survive watches every bill closely, while a bakery chasing profit wants a bigger amount left each month.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "survival",
+        "profit",
+        "business objectives"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 77,
+      "end_sec": 102,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "When the Line Falls, Survival Leads",
+      "on_screen_labels": [
+        "Two steady years, then a drop",
+        "Customers come in far less often",
+        "Goal now: enough to cover costs",
+        "Bills wait, waste is cut, doors open"
+      ],
+      "animation_directives": {
+        "layout": "revealed_curve_with_objective_badge",
+        "elements": [
+          {
+            "type": "axis_pair",
+            "id": "axes",
+            "label": "Sales over time",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "curve_line",
+            "id": "sales_curve",
+            "label": "Bramble Bakehouse sales",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "dip",
+            "label": "Losses build in this dip",
+            "color": "#C0392B"
+          },
+          {
+            "type": "objective_badge",
+            "id": "badge",
+            "label": "Objective now: survive",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "trace_the_curve_downward_then_hold_on_the_badge",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Trace a flat sales line across two years"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Drop the line sharply and shade the dip red"
+          },
+          {
+            "at_sec": 93,
+            "directive": "Stamp the survive badge onto the lowest point"
+          },
+          {
+            "at_sec": 99,
+            "directive": "Fade the coin stack on the right down to a thin line"
+          }
+        ]
+      },
+      "voiceover_script": "Mira's sales line tells the story. Two years looked steady, then customers came in far less often while the shop's bills stayed the same size. When the line falls like that, profit stops being the goal and survival takes over. The aim becomes bringing in enough to cover costs, so new spending waits, waste is trimmed, and the doors stay open.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "survival",
+        "business objectives"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 128,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "A Target You Can Measure",
+      "on_screen_labels": [
+        "Last year's sales: £71,000",
+        "This year's target: £80,000",
+        "Actual sales: £86,000",
+        "Target beaten by £6,000"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_target_line",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "last_year",
+            "label": "Last year £71,000",
+            "color": "#7FB3D5",
+            "series": [
+              71000
+            ]
+          },
+          {
+            "type": "target_line",
+            "id": "target",
+            "label": "Target £80,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "bar_chart",
+            "id": "this_year",
+            "label": "Actual £86,000",
+            "color": "#16A085",
+            "series": [
+              86000
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "Over the target",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 6000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_out_from_the_target_line_to_both_bars",
+        "visual_beats": [
+          {
+            "at_sec": 103,
+            "directive": "Grow the pale blue bar upward to seventy one thousand"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Trace the amber target line across at eighty thousand"
+          },
+          {
+            "at_sec": 118,
+            "directive": "Grow the green bar past the line to eighty six thousand"
+          },
+          {
+            "at_sec": 124,
+            "directive": "Count the green gap upward to six thousand pounds"
+          }
+        ]
+      },
+      "voiceover_script": "Objectives earn their place because you can measure them. Last year Bramble Bakehouse took seventy one thousand pounds in sales, so Mira sets a target of eighty thousand. This year the real figure lands at eighty six thousand, which beats the target by six thousand pounds. Without a written goal she would have a sales number and nothing to compare it with.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "importance of business objectives",
+        "business objectives"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 128,
+      "end_sec": 154,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Growth Year by Year",
+      "on_screen_labels": [
+        "Year one: one shop, three staff",
+        "Year three: two shops, six staff",
+        "Sales climb every year",
+        "Twenty three thousand pounds more"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_growing_icons",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "year_one",
+            "label": "Year one",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "year_two",
+            "label": "Year two",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "year_three",
+            "label": "Year three",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "sales_climb",
+            "label": "Sales value",
+            "color": "#2E8B57",
+            "from": 48000,
+            "to": 71000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "pan_right_along_the_timeline_as_icons_multiply",
+        "visual_beats": [
+          {
+            "at_sec": 129,
+            "directive": "Place one shop icon and three worker icons at year one"
+          },
+          {
+            "at_sec": 137,
+            "directive": "Duplicate the shop icon and add three workers at year three"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Run the sales counter from forty eight to seventy one thousand"
+          },
+          {
+            "at_sec": 150,
+            "directive": "Underline the label showing twenty three thousand pounds more"
+          }
+        ]
+      },
+      "voiceover_script": "Growth is the objective of the business becoming bigger over time. On the timeline, year one had one shop, three staff and forty eight thousand pounds of sales. By year three there are two shops, six staff and sales of seventy one thousand pounds, so twenty three thousand pounds more. For Mira, growth is a goal she writes down and checks against last year.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "growth",
+        "business objectives"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 154,
+      "end_sec": 180,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Market Share as an Objective",
+      "on_screen_labels": [
+        "The city's cake sales, one bar",
+        "Bramble Bakehouse holds one slice",
+        "Rival bakeries hold the rest",
+        "A wider slice means more market sales"
+      ],
+      "animation_directives": {
+        "layout": "stacked_market_bar_building_slice_by_slice",
+        "elements": [
+          {
+            "type": "market_bar",
+            "id": "market",
+            "label": "Total market sales",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "market_slice",
+            "id": "bramble",
+            "label": "Bramble Bakehouse slice",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "market_slice",
+            "id": "rival_a",
+            "label": "Rival bakery slice",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "market_slice",
+            "id": "rival_b",
+            "label": "Other sellers",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "dolly_back_to_watch_the_green_slice_widen",
+        "visual_beats": [
+          {
+            "at_sec": 155,
+            "directive": "Build one long bar for every cake sold in the city"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Cut the bar into bakery slices and highlight the green one"
+          },
+          {
+            "at_sec": 170,
+            "directive": "Stretch the green slice while the whole bar holds its size"
+          },
+          {
+            "at_sec": 176,
+            "directive": "Grow a share flag above the widened slice"
+          }
+        ]
+      },
+      "voiceover_script": "Market share is the part of total market sales one business holds. Picture every cake sold in the city as one long bar, then divide that bar between the bakeries. Bramble Bakehouse owns one slice of it. When the slice grows while the whole market stays the same size, Mira is winning a bigger share, so many firms chase this objective.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "market share",
+        "business objectives"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 180,
+      "end_sec": 206,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "An Objective Filters Decisions",
+      "on_screen_labels": [
+        "Ideas pour in from all sides",
+        "One question: does this fit the goal?",
+        "While survival leads, saving ideas pass",
+        "Big new bills are held back"
+      ],
+      "animation_directives": {
+        "layout": "funnel_with_pass_and_hold_lanes",
+        "elements": [
+          {
+            "type": "funnel_top",
+            "id": "ideas",
+            "label": "Four ideas waiting",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_neck",
+            "id": "test",
+            "label": "Fits the lead objective?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_outlet",
+            "id": "pass",
+            "label": "Go ahead",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_outlet",
+            "id": "hold",
+            "label": "Not now",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "drop_into_the_funnel_mouth_then_split_at_the_outlets",
+        "visual_beats": [
+          {
+            "at_sec": 181,
+            "directive": "Drop four idea chips into the funnel mouth"
+          },
+          {
+            "at_sec": 189,
+            "directive": "Flash the question card at the narrow neck"
+          },
+          {
+            "at_sec": 196,
+            "directive": "Slide two chips down the green pass lane"
+          },
+          {
+            "at_sec": 202,
+            "directive": "Bounce two chips back into the red hold lane"
+          }
+        ]
+      },
+      "voiceover_script": "An objective also saves Mira from chasing everything at once. Ideas pour into a funnel that asks one question: does this fit the goal leading right now? While survival leads, ideas that trim what the shop spends slide through, and ideas that add a large new bill bounce back. That single filter turns a long argument into a fast yes or no.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "importance of business objectives",
+        "survival",
+        "business objectives"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 206,
+      "end_sec": 232,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Do Objectives Always Help?",
+      "on_screen_labels": [
+        "Direction, a filter, a measurable target",
+        "Goals can pull in opposite ways",
+        "A far-off target gets ignored",
+        "Old goals can outlive their use"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_with_balance_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Objectives give focus",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Objectives can clash",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Review the goals regularly",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_panels_then_tilt_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 207,
+            "directive": "Fill the green panel with three target icons"
+          },
+          {
+            "at_sec": 216,
+            "directive": "Grow two arrows tugging one goal card apart"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Tilt the scale and stamp a review date on it"
+          }
+        ]
+      },
+      "voiceover_script": "Do objectives always help? On the useful side, they give direction, they filter decisions and they provide a target to measure against. On the tricky side, several objectives can pull apart, because chasing a bigger size this year can leave a smaller surplus. A target set far out of reach simply gets ignored, and a goal written years ago may no longer fit today.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "business objectives",
+        "importance of business objectives",
+        "growth",
+        "profit"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 232,
+      "end_sec": 258,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "The Lead Goal Moves On",
+      "on_screen_labels": [
+        "Small and shaky, so survive first",
+        "Costs covered, so a surplus next",
+        "Steady, so become bigger",
+        "Bigger, so win more of the market"
+      ],
+      "animation_directives": {
+        "layout": "four_step_causal_chain_with_arrow_pulses",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "link_one",
+            "label": "Survive",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "link_two",
+            "label": "Surplus",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "chain_node",
+            "id": "link_three",
+            "label": "Grow",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "link_four",
+            "label": "Gain market share",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "step_forward_link_by_link_as_arrows_pulse",
+        "visual_beats": [
+          {
+            "at_sec": 233,
+            "directive": "Light the survive link and dim the other three"
+          },
+          {
+            "at_sec": 241,
+            "directive": "Slide the surplus card up to the front of the chain"
+          },
+          {
+            "at_sec": 249,
+            "directive": "Grow the third link wider and pulse its arrow"
+          },
+          {
+            "at_sec": 255,
+            "directive": "Reveal all four links as one moving chain"
+          }
+        ]
+      },
+      "voiceover_script": "Watch the lead goal move along a chain. A small bakery with falling sales puts survival first. Once the shop covers its costs, keeping a steady surplus becomes the aim. Comfortable with that, Mira wants the business to get bigger, so growth leads. A larger bakery then wants a bigger part of the market, so share takes the front of the board.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "business objectives",
+        "survival",
+        "profit",
+        "growth",
+        "market share"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 258,
+      "end_sec": 284,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Goal Leads Now?",
+      "on_screen_labels": [
+        "Four objectives: survive, profit, grow, share",
+        "They give direction, a filter and a measure",
+        "Eight months of losses at Mill Lane Cakes",
+        "The shop must not close"
+      ],
+      "animation_directives": {
+        "layout": "recap_panel_with_quiz_options",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Losses for eight months, must stay open",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "objective_card",
+            "id": "opt_growth",
+            "label": "Growth",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "objective_card",
+            "id": "opt_survival",
+            "label": "Survival",
+            "color": "#C0392B"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four objectives to choose from",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Cover costs, stay open",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_onto_the_case_card_then_pull_back_to_the_options",
+        "visual_beats": [
+          {
+            "at_sec": 259,
+            "directive": "Restack the four objective cards beside three benefit tags"
+          },
+          {
+            "at_sec": 268,
+            "directive": "Animate eight monthly loss bars stepping downward"
+          },
+          {
+            "at_sec": 276,
+            "directive": "Highlight the survival card and grow its answer bar"
+          }
+        ]
+      },
+      "voiceover_script": "Quick recap. A business can have several objectives: survival, profit, growth and market share, and objectives matter because they give direction, filter decisions and provide targets you can measure. Now a case. Mill Lane Cakes has lost money for eight months and must not close down. Which objective should lead? Hold your answer, then watch the panel light up.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "business objectives",
+        "survival",
+        "importance of business objectives"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Mill Lane Cakes has lost money for eight months and must avoid closing down. Which objective should it place first?",
+    "options": [
+      "Growth, becoming bigger than it was last year",
+      "Survival, covering its costs so it stays open",
+      "Market share, holding a bigger part of market sales",
+      "Profit, keeping a bigger surplus than last year"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "Eight red monthly bars step downward, then the survival card lifts to the front of the four objective cards and glows green while growth, market share and profit slide back, with a caption that survival means covering costs so the business stays open."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

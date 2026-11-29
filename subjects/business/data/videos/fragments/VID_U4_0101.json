@@ -1,0 +1,704 @@
+{
+  "video_id": "VID_U4_0101",
+  "unit_number": 4,
+  "unit_title": "Unit 4: Operations management",
+  "chapter_code": "4.1.1",
+  "chapter_title": "Production processes",
+  "video_title": "Measuring and Raising Efficiency on the Line",
+  "target_duration_sec": 255,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Calculate labour productivity by dividing output for a period by the number of employees",
+    "Explain why efficiency is important to a business",
+    "Assess how automation, technology, improved labour skills, lean production, just-in-time inventory control and Kaizen increase efficiency",
+    "Explain why businesses hold inventory and the factors that affect how much is held"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Same Workers, More Bikes",
+      "on_screen_labels": [
+        "Bramley: 1,050 bikes a week",
+        "Sister plant: 1,260 bikes a week",
+        "Both employ 15 people",
+        "210 extra bikes from the same labour"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_factory_right_counters",
+        "elements": [
+          {
+            "type": "icon_factory",
+            "id": "bramley",
+            "label": "Bramley Bike Works",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_factory",
+            "id": "sister",
+            "label": "Sister plant, same staff",
+            "color": "#16A085"
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "Extra bikes each week",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 210,
+            "suffix": " bikes"
+          },
+          {
+            "type": "highlight_box",
+            "id": "efficiency",
+            "label": "Output per worker differs",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_dolly_between_the_two_factory_floor",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show two similar factories side by side"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Label both with 15 employees to stress the equal input"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Run the counter up to 210 extra bikes at the right hand plant"
+          }
+        ]
+      },
+      "voiceover_script": "Bramley Bike Works employs fifteen people and builds one thousand and fifty bikes every week. A sister factory has the same fifteen workers and a similar workshop, yet it finishes one thousand two hundred and sixty bikes. That gap is not longer hours. It is efficiency, and efficiency can be measured and then improved.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "efficiency",
+        "output",
+        "labour"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Inputs, Process, Waste",
+      "on_screen_labels": [
+        "Inputs: labour, materials, machines",
+        "Process: cut, weld, paint, assemble",
+        "Waste: waiting, scrap, rework, idle stock",
+        "Efficiency: same inputs, more output"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_flow_three_nodes_with_waste_tray_below",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "inputs",
+            "label": "Labour, materials, machines",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "flow_node",
+            "id": "process",
+            "label": "Cut, weld, paint, assemble",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "output",
+            "label": "Bikes customers buy",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "waste",
+            "label": "Waste tray: scrap and waiting",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tracking_shot_left_to_right_along_the_flow",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Build the three flow nodes in order from left to right"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Drop scrap and idle stock icons into the waste tray"
+          },
+          {
+            "at_sec": 41,
+            "directive": "Fade the waste tray and widen the output node"
+          }
+        ]
+      },
+      "voiceover_script": "Efficiency means getting more useful output from the same inputs, or the same output from fewer inputs. The inputs here are labour, materials and machines. The process cuts, welds, paints and assembles. Waste is anything that uses those inputs without producing more that a customer wants to buy, such as waiting, scrap metal, rework and idle stock. Cutting that waste is the heart of lean production.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "efficiency",
+        "lean production",
+        "waste"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 77,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "The Labour Productivity Formula",
+      "on_screen_labels": [
+        "Labour productivity = output / employees",
+        "Output: 1,050 bikes a week",
+        "Employees: 15",
+        "Result: 70 bikes per employee"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Output per period divided by employees",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "price_bar",
+            "id": "output_bar",
+            "label": "1,050 bikes a week",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 1050,
+            "suffix": " bikes"
+          },
+          {
+            "type": "cost_bar",
+            "id": "staff_bar",
+            "label": "15 employees",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 15,
+            "suffix": " staff"
+          },
+          {
+            "type": "animated_counter",
+            "id": "result",
+            "label": "Bikes per employee",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 70,
+            "suffix": " bikes"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_division_then_the_result",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Type the formula across the panel"
+          },
+          {
+            "at_sec": 59,
+            "directive": "Grow the output bar to one thousand and fifty bikes"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Split the bar by fifteen and land the counter on seventy"
+          }
+        ]
+      },
+      "voiceover_script": "The main measure is labour productivity. Take output for a period and divide it by the number of employees. At Bramley that is one thousand and fifty bikes divided by fifteen employees, which gives seventy bikes for every employee each week. Report it as output per person per week, because a number without its units loses the mark.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "labour productivity",
+        "output",
+        "employees"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 77,
+      "end_sec": 102,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Why Efficiency Matters",
+      "on_screen_labels": [
+        "Bramley: 70 bikes per employee",
+        "Sister plant: 84 bikes per employee",
+        "14 more bikes from each worker",
+        "Less labour cost in every bike"
+      ],
+      "animation_directives": {
+        "layout": "two_column_comparison_with_rising_productivity_bars",
+        "elements": [
+          {
+            "type": "product_card",
+            "id": "bramley",
+            "label": "Bramley: 70 per employee",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "sister",
+            "label": "Sister plant: 84 per employee",
+            "color": "#16A085"
+          },
+          {
+            "type": "animated_counter",
+            "id": "lift",
+            "label": "Bikes per employee",
+            "color": "#E8A33D",
+            "from": 70,
+            "to": 84,
+            "suffix": " bikes"
+          },
+          {
+            "type": "highlight_box",
+            "id": "cost",
+            "label": "Lower labour cost per bike",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "crossfade_between_columns_then_push_in_on_the_gap",
+        "visual_beats": [
+          {
+            "at_sec": 77,
+            "directive": "Raise the left bar to seventy and the right bar to eighty four"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Bracket the fourteen bike gap between the two columns"
+          },
+          {
+            "at_sec": 94,
+            "directive": "Swap the gap label for a price tag to show competitive pricing"
+          }
+        ]
+      },
+      "voiceover_script": "Now compare the two plants. The sister factory has the same fifteen employees, but newer machines and trained staff produce one thousand two hundred and sixty bikes a week. Divide that by fifteen and productivity is eighty four bikes per employee, fourteen more than Bramley. Higher efficiency means less labour cost in every bike, so the business can charge a lower price and win orders.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "efficiency",
+        "labour productivity",
+        "output"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 127,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Raising Efficiency: The Chain",
+      "on_screen_labels": [
+        "Automation and new technology",
+        "Training improves labour skills",
+        "Output rises, waste falls",
+        "Competitive prices and higher profit"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_lighting_in_sequence",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "tech",
+            "label": "Automate repetitive tasks",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "skills",
+            "label": "Train the workforce",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "chain_node",
+            "id": "output",
+            "label": "More output, less waste",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "chain_node",
+            "id": "price",
+            "label": "More competitive price",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "pan_along_the_chain_as_each_link_pulls_the_next",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Light the automation link and show a machine taking over a repetitive task"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Light the training link beside a worker using new equipment"
+          },
+          {
+            "at_sec": 120,
+            "directive": "Chain through to higher output and a lower price tag"
+          }
+        ]
+      },
+      "voiceover_script": "How does a business close the gap? Automation replaces repetitive tasks, so the line moves faster and makes fewer mistakes. Training improves labour skills, so workers operate new equipment confidently and fix problems as they appear. Better skills plus technology lifts output, cuts waste and reduces the cost of each bike. Every link in that chain pulls the next one along.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "efficiency",
+        "automation",
+        "training",
+        "labour productivity"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 127,
+      "end_sec": 153,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Just-in-Time Inventory Control",
+      "on_screen_labels": [
+        "Parts arrive as production needs them",
+        "Little or no stock held",
+        "Storage costs fall, cash is freed",
+        "A late supplier can stop the line"
+      ],
+      "animation_directives": {
+        "layout": "supplier_to_line_flow_with_empty_warehouse_bay",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "supplier",
+            "label": "Supplier delivers to the line",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "line",
+            "label": "Assembly starts at once",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "empty_bay",
+            "label": "Empty warehouse bay",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "risk",
+            "label": "One late delivery stops output",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "follow_the_truck_from_gate_to_building_line",
+        "visual_beats": [
+          {
+            "at_sec": 127,
+            "directive": "Roll a delivery van straight to the assembly line"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Empty the warehouse bay and show cash released"
+          },
+          {
+            "at_sec": 146,
+            "directive": "Flash a missed delivery and halt the line"
+          }
+        ]
+      },
+      "voiceover_script": "Just-in-time inventory control means materials arrive exactly when production needs them, never weeks early. Instead of a warehouse full of frames, deliveries go straight to the line. That saves storage costs, releases cash tied up in stock and reduces the risk of parts becoming out of date. The trade-off is dependence: one late delivery or one faulty batch can stop the whole line.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "just-in-time inventory control",
+        "lean production",
+        "inventory"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 153,
+      "end_sec": 178,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Kaizen: Small Changes, Weekly",
+      "on_screen_labels": [
+        "Week 1: spot one problem",
+        "Week 2: test a small change",
+        "Week 3: adopt it and standardise",
+        "Then review and repeat forever"
+      ],
+      "animation_directives": {
+        "layout": "four_step_timeline_closing_into_a_loop",
+        "elements": [
+          {
+            "type": "timeline_step",
+            "id": "spot",
+            "label": "Team spots a problem",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_step",
+            "id": "test",
+            "label": "Test a small improvement",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_step",
+            "id": "adopt",
+            "label": "Adopt the new method",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "timeline_step",
+            "id": "repeat",
+            "label": "Review and repeat",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_then_rotate_into_a_loop",
+        "visual_beats": [
+          {
+            "at_sec": 153,
+            "directive": "Draw the timeline and reveal week one with a worker raising an idea"
+          },
+          {
+            "at_sec": 162,
+            "directive": "Show a simpler jig saving three minutes per frame"
+          },
+          {
+            "at_sec": 171,
+            "directive": "Bend the last step back to the first to form a loop"
+          }
+        ]
+      },
+      "voiceover_script": "Kaizen means continuous improvement. Every week the team finds one small problem and suggests a fix. A simpler jig saves three minutes on each frame. A better painting order cuts wasted paint. Nobody waits for an expensive new factory, because many small changes, reviewed and repeated, add up over months into far more output per employee.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "Kaizen",
+        "lean production",
+        "efficiency"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 178,
+      "end_sec": 204,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Lean Production: Both Sides",
+      "on_screen_labels": [
+        "Advantage: less waste, lower storage cost",
+        "Advantage: staff solve problems",
+        "Disadvantage: heavy reliance on suppliers",
+        "Disadvantage: training and change cost time"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro_waste",
+            "label": "Less waste and storage cost",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "pro_staff",
+            "label": "Motivated problem solvers",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con_supplier",
+            "label": "Supplier failure stops output",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con_change",
+            "label": "Training and change costs",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 178,
+            "directive": "Fill the green panel with the two lean advantages"
+          },
+          {
+            "at_sec": 187,
+            "directive": "Fill the red panel with supplier and change-over risks"
+          },
+          {
+            "at_sec": 197,
+            "directive": "Tilt the scale to show the balance depends on suppliers"
+          }
+        ]
+      },
+      "voiceover_script": "Lean production has two sides. The advantages are strong: less waste, much lower storage costs, output that matches real customer orders, and a trained workforce that solves problems on the line. The disadvantages matter too. Skilled, empowered staff cost more. Just-in-time relies on dependable suppliers, so a strike or delay halts production. Becoming lean also takes time and money before savings arrive.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "lean production",
+        "just-in-time inventory control",
+        "efficiency"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 204,
+      "end_sec": 230,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Why and How Much Inventory",
+      "on_screen_labels": [
+        "Tyres: 5 days of stock",
+        "Frames: 30 days of stock",
+        "Spring peak: 25 days of bikes",
+        "Storage cost caps the total"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_factor_toggle_panel",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "stock_days",
+            "label": "Days of stock held",
+            "color": "#1F6FEB",
+            "series": [
+              5,
+              30,
+              25
+            ]
+          },
+          {
+            "type": "lever_panel",
+            "id": "factors",
+            "label": "Product, supplier, lead time, cost",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "buffer",
+            "label": "Buffer for sudden demand",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "holding",
+            "label": "Warehouse and insurance bills",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_rising_stock_bars",
+        "visual_beats": [
+          {
+            "at_sec": 204,
+            "directive": "Grow the short tyre bar to five days"
+          },
+          {
+            "at_sec": 213,
+            "directive": "Raise the frames bar to thirty days and tag the long lead time"
+          },
+          {
+            "at_sec": 222,
+            "directive": "Add the seasonal bar and shade the storage cost band"
+          }
+        ]
+      },
+      "voiceover_script": "Why hold inventory at all? To meet sudden demand, to keep producing when a supplier is late, to avoid running out of a best seller and sometimes to gain a bulk discount. How much is held depends on the product, how reliable suppliers are, lead time and storage cost. Bramley keeps five days of tyres but thirty days of frames, six times as much, because frames arrive slowly.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "inventory",
+        "reasons for holding inventory",
+        "factors affecting inventory levels"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 230,
+      "end_sec": 255,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Work Out Productivity",
+      "on_screen_labels": [
+        "Output: 2,340 bikes a week",
+        "Employees: 18",
+        "Divide output by employees",
+        "Careful: 117 and 234 are traps"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "2,340 bikes, 18 employees",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "130, 117, 234 or 1,170",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Bikes per employee",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 130,
+            "suffix": " bikes"
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Output divided by employees",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 230,
+            "directive": "Show the weekly output bar above the eighteen worker icons"
+          },
+          {
+            "at_sec": 239,
+            "directive": "Split the bar into eighteen equal parts and land on 130"
+          },
+          {
+            "at_sec": 248,
+            "directive": "Replay two lean advantages and one lean disadvantage"
+          }
+        ]
+      },
+      "voiceover_script": "Now test the calculation. Bramley grows and eighteen employees build two thousand three hundred and forty bikes in a week. Divide output by the number of employees to get productivity per employee per week. If you divide by twenty instead, you land on one hundred and seventeen, which is one of the traps. Pick the right option, then recall two advantages and one disadvantage of lean production.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "labour productivity",
+        "lean production",
+        "output"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramley Bike Works employs 18 people who build 2,340 bikes in one week. What is its labour productivity?",
+    "options": [
+      "130 bikes per employee per week",
+      "117 bikes per employee per week",
+      "234 bikes per employee per week",
+      "1,170 bikes per employee per week"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The 2,340 bike output bar is split into 18 equal employee blocks, each one lighting up at 130 bikes, while a small note reminds you that dividing by 20 gives the 117 distractor and dividing by 10 gives 234."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

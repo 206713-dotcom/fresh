@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcBiz British voice audition</title>
+<style>
+body{margin:0;background:#0b1220;color:#e8eef8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:28px}
+h1{font-size:26px;margin:0 0 6px}
+p.lead{color:#9fb4cc;margin:0 0 22px;line-height:1.5;max-width:900px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;max-width:1200px}
+.card{background:#13233a;border:1px solid #273a56;border-radius:14px;padding:14px 16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.card small{color:#94a3b8;font-size:11px}
+audio{width:100%;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>Choose your British narration voice</h1>
+<p class="lead">All 8 Kokoro British voices read the same one-minute passage about business activity, the factors of production, added value and opportunity cost. Play a few and tell me the voice id you want for all 86 videos.</p>
+<div class="grid" id="grid"></div>
+<div class="grid" id="gridUs" style="margin-top:18px"></div>
+<script>
+const UK = [
+  ['bf_isabella','Isabella - female (chosen voice)'], ['bf_emma','Emma - female'],
+  ['bf_alice','Alice - female'], ['bf_lily','Lily - female'],
+  ['bm_george','George - male'], ['bm_lewis','Lewis - male'],
+  ['bm_daniel','Daniel - male'], ['bm_fable','Fable - male']
+];
+const COMPARE = [['af_heart','Heart - US female (old voice)']];
+function render(list, target) {
+  const grid = document.getElementById(target);
+  list.forEach(function (v) {
+    const d = document.createElement('div'); d.className = 'card';
+    const h = document.createElement('h2'); h.textContent = v[0];
+    const s = document.createElement('small'); s.textContent = v[1];
+    const a = document.createElement('audio'); a.controls = true; a.preload = 'none';
+    a.src = './assets/videos/audio/_voice_samples/' + v[0] + '.wav?v=4';
+    d.appendChild(h); d.appendChild(s); d.appendChild(a); grid.appendChild(d);
+  });
+}
+render(UK, 'grid');
+render(COMPARE, 'gridUs');
+</script>
+</body>
+</html>

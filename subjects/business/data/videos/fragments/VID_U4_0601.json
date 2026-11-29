@@ -1,0 +1,346 @@
+{
+  "video_id": "VID_U4_0601",
+  "unit_number": 4,
+  "unit_title": "Unit 4: Operations management",
+  "chapter_code": "4.6.1",
+  "chapter_title": "Main factors which influence location decisions",
+  "video_title": "Where to Build? Location Decisions in Motion",
+  "target_duration_sec": 246,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe the main factors influencing the location of manufacturing businesses",
+    "Explain the factors influencing the location of services",
+    "Compare the factors for choosing which country to operate in",
+    "Recommend and justify a suitable location for a given business"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "A Big Decision: Where to Locate?",
+      "on_screen_labels": [
+        "Location: where the business produces or trades",
+        "Kestrel Bikes needs a new factory",
+        "Moving later is costly",
+        "Manufacturing versus service factors"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          { "type": "icon_factory", "id": "kestrel", "label": "Kestrel Bikes new plant", "color": "#1F6FEB" },
+          { "type": "map_pin_set", "id": "pins", "label": "Three candidate sites", "color": "#E8A33D" },
+          { "type": "highlight_box", "id": "locked", "label": "Location locks in costs", "color": "#C0392B" }
+        ],
+        "camera_motion": "smooth_zoom_from_bicycle_workshop_to_region_map",
+        "visual_beats": [
+          { "at_sec": 0, "directive": "Show the growing bike workshop and a full order book" },
+          { "at_sec": 9, "directive": "Pull back to a map with three candidate site pins" },
+          { "at_sec": 17, "directive": "Flash a price tag on the cost of moving later" }
+        ]
+      },
+      "voiceover_script": "Kestrel Bikes is doubling in size, and the owners face a big question: where should the new factory go? Location means the place where a business chooses to produce or trade. A poor location raises costs for years, and moving is expensive. So getting it right from the start matters. Let's see what businesses weigh up.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": ["location decisions", "manufacturing", "costs"]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Location Factors for Manufacturing",
+      "on_screen_labels": [
+        "Close to bulky raw materials",
+        "Labour: cost, skills and supply",
+        "Strong road, rail and sea links",
+        "Reliable energy supply",
+        "Government grants and support"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_factor_flow_into_factory",
+        "elements": [
+          { "type": "material_card", "id": "steel", "label": "Bulky steel tubing nearby", "color": "#1F6FEB" },
+          { "type": "worker_panel", "id": "labour", "label": "Skilled, affordable labour", "color": "#16A085" },
+          { "type": "transport_link", "id": "links", "label": "Road and rail freight", "color": "#E8A33D" },
+          { "type": "energy_icon", "id": "power", "label": "Reliable power", "color": "#6C3483" },
+          { "type": "grant_icon", "id": "grants", "label": "Government grants", "color": "#2E8B57" }
+        ],
+        "camera_motion": "tracking_shot_along_factor_flow_to_factory",
+        "visual_beats": [
+          { "at_sec": 26, "directive": "Draw the raw materials arrow into the factory node" },
+          { "at_sec": 33, "directive": "Add the labour and energy arrows in turn" },
+          { "at_sec": 41, "directive": "Complete the flow with transport and grant arrows" }
+        ]
+      },
+      "voiceover_script": "First, a manufacturer like Kestrel Bikes. Key factors: staying close to suppliers of bulky steel tubing, the cost and skills of local labour, reliable energy, good road and rail links, and government help such as grants. Firms compare these factors across sites, because each one changes running costs.",
+      "word_count": 48,
+      "syllabus_concepts_tagged": ["manufacturing location", "raw materials", "labour costs", "transport links", "government grants"]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 74,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Location Factors for Services",
+      "on_screen_labels": [
+        "High footfall of passing customers",
+        "Dense population and local incomes",
+        "Access, opening hours and parking",
+        "Busy site can cover higher rent"
+      ],
+      "animation_directives": {
+        "layout": "causal_chain_links_into_revenue_node",
+        "elements": [
+          { "type": "footfall_counter", "id": "footfall", "label": "Footfall on the pavement", "color": "#E8A33D", "from": 1000, "to": 8000, "suffix": " passers-by" },
+          { "type": "population_icon", "id": "population", "label": "Nearby residents and incomes", "color": "#1F6FEB" },
+          { "type": "access_icon", "id": "access", "label": "Access, hours and parking", "color": "#16A085" },
+          { "type": "revenue_node", "id": "sales", "label": "Weekly sales revenue", "color": "#2E8B57" }
+        ],
+        "camera_motion": "slow_push_through_causal_chain_to_sales_node",
+        "visual_beats": [
+          { "at_sec": 50, "directive": "Light the footfall link and raise the passers-by counter" },
+          { "at_sec": 60, "directive": "Chain in population and access links one by one" },
+          { "at_sec": 68, "directive": "Pulse the sales node as the chain completes" }
+        ]
+      },
+      "voiceover_script": "Services think differently. Cedar and Steam, a coffee bar, needs customers on the pavement. High footfall, a dense local population and incomes that cover a four pound coffee lift sales. Easy access, long opening hours and parking widen the customer base. So a busy unit with higher rent can beat a cheap quiet one.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": ["service location", "footfall", "customer income", "access"]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 74,
+      "end_sec": 98,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Factory Logic versus Service Logic",
+      "on_screen_labels": [
+        "Factory: chase cheap reliable inputs",
+        "Service: chase the customers",
+        "Materials, labour and transport first",
+        "Footfall, access and hours first"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_factory_right_service",
+        "elements": [
+          { "type": "factory_panel", "id": "factory", "label": "Kestrel Bikes site check", "color": "#1F6FEB" },
+          { "type": "service_panel", "id": "cafe", "label": "Cedar and Steam unit check", "color": "#E8A33D" },
+          { "type": "versus_badge", "id": "versus", "label": "Inputs versus customers", "color": "#C0392B" }
+        ],
+        "camera_motion": "alternating_focus_between_the_two_panels",
+        "visual_beats": [
+          { "at_sec": 74, "directive": "Reveal the factory panel with input icons" },
+          { "at_sec": 84, "directive": "Reveal the service panel with customer icons" },
+          { "at_sec": 92, "directive": "Stamp the inputs versus customers badge between them" }
+        ]
+      },
+      "voiceover_script": "Compare the two directly. A factory asks: where are my materials, my workers, my energy and my transport cheapest and most reliable? A service asks: where are my customers? Kestrel can accept a longer commute to town if the site cuts costs. Cedar and Steam cannot survive where nobody walks past.",
+      "word_count": 51,
+      "syllabus_concepts_tagged": ["manufacturing location", "service location", "customers"]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 98,
+      "end_sec": 122,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Stacking Up Two Factory Sites",
+      "on_screen_labels": [
+        "Site A: rent £140,000, labour £260,000",
+        "Site A total: £400,000",
+        "Site B: rent, labour and £60,000 freight",
+        "Site B total: £340,000",
+        "Site B saves £60,000 a year"
+      ],
+      "animation_directives": {
+        "layout": "stacked_bar_chart_building_two_sites",
+        "elements": [
+          { "type": "bar_segment", "id": "a_rent", "label": "Site A rent £140,000", "color": "#1F6FEB", "from": 0, "to": 140, "prefix": "£", "suffix": "k" },
+          { "type": "bar_segment", "id": "a_labour", "label": "Site A labour £260,000", "color": "#7FB3D5", "from": 0, "to": 260, "prefix": "£", "suffix": "k" },
+          { "type": "bar_segment", "id": "b_total", "label": "Site B all costs £340,000", "color": "#16A085", "from": 0, "to": 340, "prefix": "£", "suffix": "k" },
+          { "type": "savings_counter", "id": "gap", "label": "Yearly saving at Site B", "color": "#2E8B57", "from": 0, "to": 60, "prefix": "£", "suffix": "k" }
+        ],
+        "camera_motion": "zoom_between_the_two_stacked_bars_then_the_gap",
+        "visual_beats": [
+          { "at_sec": 98, "directive": "Grow the rent segment on both site bars" },
+          { "at_sec": 107, "directive": "Stack the labour segments and the freight segment on Site B" },
+          { "at_sec": 115, "directive": "Highlight the sixty thousand gap and light the counter" }
+        ]
+      },
+      "voiceover_script": "Now watch the costs stack up. Site A, an industrial estate by the port, charges one hundred forty thousand pounds a year in rent and two hundred sixty thousand for labour: four hundred thousand total. Site B costs ninety thousand in rent and one hundred ninety in labour, plus sixty thousand extra freight. That is three hundred forty thousand, so Site B saves sixty thousand.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": ["rent costs", "labour costs", "transport costs", "location comparison"]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 122,
+      "end_sec": 146,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Choosing a Country to Operate In",
+      "on_screen_labels": [
+        "Labour costs and skills",
+        "Business taxes and grants",
+        "Transport and power infrastructure",
+        "Size of the home market",
+        "Legal rules and language"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_timeline_of_country_screening",
+        "elements": [
+          { "type": "timeline_stage", "id": "wages", "label": "Stage 1: wage levels", "color": "#1F6FEB" },
+          { "type": "timeline_stage", "id": "tax", "label": "Stage 2: taxes and grants", "color": "#E8A33D" },
+          { "type": "timeline_stage", "id": "infra", "label": "Stage 3: infrastructure", "color": "#16A085" },
+          { "type": "timeline_stage", "id": "rules", "label": "Stage 4: laws and market size", "color": "#6C3483" }
+        ],
+        "camera_motion": "glide_along_timeline_then_reveal_three_countries",
+        "visual_beats": [
+          { "at_sec": 122, "directive": "Draw the four timeline stages left to right" },
+          { "at_sec": 132, "directive": "Populate three country cards with factor ratings icons" },
+          { "at_sec": 140, "directive": "Circle country two as the strongest overall profile" }
+        ]
+      },
+      "voiceover_script": "Some firms compare whole countries. Kestrel screens three. Country one offers low wages but weak roads. Country two offers training grants, fast rail freight and reliable power. Country three has a huge home market but strict laws. Labour costs, taxes, incentives, infrastructure and market size all pull the decision in different directions.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": ["choosing a country", "labour costs", "taxes", "infrastructure", "market size"]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 146,
+      "end_sec": 172,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Overseas or Home: Weigh the Location",
+      "on_screen_labels": [
+        "Lower pay cuts cost per bike",
+        "Tax breaks and grants attract plants",
+        "Shipping adds time and cost",
+        "Legal and language differences",
+        "Judge it business by business"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          { "type": "benefit_panel", "id": "pro", "label": "Lower unit costs abroad", "color": "#2E8B57" },
+          { "type": "cost_panel", "id": "con", "label": "Longer, costlier supply line", "color": "#C0392B" },
+          { "type": "balance_scale", "id": "judgement", "label": "Weigh both sides", "color": "#E8A33D" }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          { "at_sec": 146, "directive": "Fill the green panel with wage and grant icons" },
+          { "at_sec": 157, "directive": "Fill the red panel with shipping and legal icons" },
+          { "at_sec": 165, "directive": "Tilt the balance scale to show priorities decide" }
+        ]
+      },
+      "voiceover_script": "Is producing abroad always cheaper? On the plus side, lower pay and tax breaks cut the cost per bike, and grants can fund the new plant. On the minus side, shipping adds time and cost, language barriers complicate management, and legal rules differ. There is no universal answer, so the business must judge its own priorities.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": ["choosing a country", "labour costs", "transport costs", "evaluation"]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 172,
+      "end_sec": 196,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Shortlist to One Site",
+      "on_screen_labels": [
+        "Three sites, one choice",
+        "Filter 1: road and rail links",
+        "Filter 2: pool of skilled welders",
+        "Filter 3: rent under £150,000",
+        "Meadow Park passes all three"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_funnel_filtering_three_sites",
+        "elements": [
+          { "type": "site_card", "id": "harbour", "label": "Harbour Side", "color": "#1F6FEB" },
+          { "type": "site_card", "id": "meadow", "label": "Meadow Park", "color": "#2E8B57" },
+          { "type": "site_card", "id": "oldmill", "label": "Old Mill", "color": "#7FB3D5" },
+          { "type": "funnel_stage", "id": "filters", "label": "Transport, skills, rent tests", "color": "#E8A33D" }
+        ],
+        "camera_motion": "descend_through_funnel_stages_to_survivor",
+        "visual_beats": [
+          { "at_sec": 172, "directive": "Drop three site cards into the funnel mouth" },
+          { "at_sec": 181, "directive": "Eject sites that fail each filter in turn" },
+          { "at_sec": 189, "directive": "Land Meadow Park at the base with a tick" }
+        ]
+      },
+      "voiceover_script": "Back home, Kestrel shortlists three sites near Bristol: Harbour Side, Meadow Park and Old Mill. The funnel tests each factor. Only sites with road and rail links pass stage one. Stage two demands a pool of welders. Stage three needs a rent under one hundred fifty thousand. Meadow Park is the only survivor.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": ["transport links", "labour supply", "rent", "recommend and justify"]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 196,
+      "end_sec": 220,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "The Coffee Bar Trade-Off",
+      "on_screen_labels": [
+        "Unit 1: rent £24,000, 8,000 daily passers",
+        "Unit 2: rent £15,000, quiet street",
+        "Rent difference: £9,000 a year",
+        "Services pay for customers, not space"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_busy_unit_right_quiet_unit",
+        "elements": [
+          { "type": "unit_card", "id": "unit1", "label": "Station-side unit", "color": "#E8A33D" },
+          { "type": "unit_card", "id": "unit2", "label": "Side-street unit", "color": "#7FB3D5" },
+          { "type": "footfall_counter", "id": "crowd", "label": "Passers-by per day", "color": "#16A085", "from": 3000, "to": 8000 },
+          { "type": "rent_badge", "id": "rentgap", "label": "£9,000 extra rent", "color": "#C0392B" }
+        ],
+        "camera_motion": "side_to_side_pan_between_the_two_units",
+        "visual_beats": [
+          { "at_sec": 196, "directive": "Show the busy station-side unit with a crowd loop" },
+          { "at_sec": 205, "directive": "Cut to the empty side street and its lower rent tag" },
+          { "at_sec": 213, "directive": "Reveal the nine thousand rent gap beside the footfall counter" }
+        ]
+      },
+      "voiceover_script": "The coffee bar faces the same logic in reverse. Unit one sits beside the station: twenty four thousand a year, eight thousand passers by a day. Unit two hides in a quiet street at fifteen thousand. The extra nine thousand of rent buys thousands of potential customers every day, so for a service, that trade off can be worth it.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": ["service location", "footfall", "rent", "trade-off"]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 220,
+      "end_sec": 246,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: What Leads a Location Choice?",
+      "on_screen_labels": [
+        "Manufacturing: inputs and transport",
+        "Services: customers and footfall",
+        "Country: taxes, incentives, infrastructure",
+        "Which factor leads for a coffee bar?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          { "type": "quiz_card", "id": "question", "label": "Cedar and Steam picks a new unit", "color": "#0B1F3A" },
+          { "type": "option_row", "id": "options", "label": "Four answer options", "color": "#7FB3D5" },
+          { "type": "recap_panel", "id": "recap", "label": "Inputs, customers, country factors", "color": "#16A085" }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          { "at_sec": 220, "directive": "Rebuild the three recap strips one by one" },
+          { "at_sec": 230, "directive": "Display the coffee bar question with four options" },
+          { "at_sec": 239, "directive": "Light up the high footfall option" }
+        ]
+      },
+      "voiceover_script": "Let's recap. Manufacturing locations chase cheap, reliable inputs: materials, labour, energy, transport and government support. Service locations chase customers: footfall, population, income and access. Choosing a country adds taxes, incentives and infrastructure to the mix. Quick check: when Cedar and Steam picks its next unit, which factor should lead the decision? Weigh it up, then answer.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": ["location decisions", "manufacturing location", "service location", "choosing a country"]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Cedar and Steam is choosing a site for a new coffee bar. Which location factor should usually matter most?",
+    "options": [
+      "A busy location with high customer footfall",
+      "Closest distance to bulky raw-material suppliers",
+      "The lowest rent available in a quiet side street",
+      "Proximity to a cluster of manufacturing factories"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The station-side unit card animates beside a rising footfall counter, while the other three option cards fade; a caption reminds learners that services chase customers, whereas factories chase cheap reliable inputs."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

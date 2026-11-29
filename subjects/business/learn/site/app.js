@@ -268,7 +268,7 @@
   const TOOLBOX = [
     ['Your progress', [['open=progress', 'My progress', 'Marks, skills breakdown, saved answers and CSV download.', 1], ['open=checklist', 'Syllabus checklist', 'Rate every syllabus point and quiz yourself on the weak ones.', 1], ['open=review', 'Review', 'Answers and questions to revisit.', 1], ['open=achievements', 'Achievements', 'Badges you have earned.', 0]]],
     ['Exams and marking', [['open=mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.', 1], ['open=ai-marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.', 1], ['open=archive', 'Past papers and archive', 'Cambridge past papers and specimen materials.', 0], ['open=quiz', 'MCQ challenge', 'Timed multiple-choice rounds.', 0], ['open=drill', 'MCQ drill', 'Drill multiple-choice questions by topic.', 0]]],
-    ['Revision', [['open=compare', 'Advantages and disadvantages', 'Every method side by side.', 1], ['open=sections', 'Sections and chapters', 'The syllabus, section by section.', 0], ['open=chapter-sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 0], ['open=flashcards', 'Spaced flashcards', 'Flashcards with spaced review.', 0]]],
+    ['Revision', [['open=compare', 'Advantages and disadvantages', 'Every method side by side.', 1], ['open=sections', 'Sections and chapters', 'The syllabus, section by section.', 0], ['open=chapter-sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 0], ['open=flashcards', 'Spaced flashcards', 'Flashcards with spaced review.', 0], ['open=glossary', 'Full glossary (filters & flashcards)', 'Unit filter, mastered toggle, flashcards and quick quiz.', 1]]],
     ['Play and focus', [['open=boss-battle', 'Boss battle', 'Fight with Business questions and earn GIS Points.', 1], ['open=study-space', 'Study space', 'A focus timer and calm study room.', 0], ['open=avatar', 'Avatar', 'Dress your study avatar.', 0], ['open=themes', 'Themes', 'Change how the workspace looks.', 0]]],
   ];
   const toolSrc = rest => '../Business.html?' + rest;
@@ -292,6 +292,34 @@
       if (h && location.hash !== h) { try { history.replaceState(null, '', h); } catch (er) { } const t = toolInfo(h.slice(6)); if (t) { document.title = `${t[1]} · EcBiz Business`; const h1 = $('.tool-head h1', view); if (h1) h1.textContent = t[1]; $$('.tool-jump a', view).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#tool/' + t[0])); } }
     }
   });
+  /* ---------- full-screen mocks: hide this site while an exam runs in the iframe ---------- */
+  const EXAM_CLASS = 'ec-parent-exam-mode';
+  function injectExamStyle() {
+    if ($('#ec-parent-exam-style')) return;
+    const s = document.createElement('style');
+    s.id = 'ec-parent-exam-style';
+    s.textContent = `
+      html.ec-parent-exam-mode, html.ec-parent-exam-mode body { width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+      html.ec-parent-exam-mode body > *:not(#view) { display: none !important; }
+      html.ec-parent-exam-mode #view { display: block !important; position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+      html.ec-parent-exam-mode #view > *:not(.tool-page) { display: none !important; }
+      html.ec-parent-exam-mode .tool-page { display: block !important; width: 100% !important; height: 100% !important; max-width: none !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; }
+      html.ec-parent-exam-mode .tool-page > *:not(.tool-wrap) { display: none !important; }
+      html.ec-parent-exam-mode .tool-wrap { display: block !important; position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; overflow: hidden !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; z-index: 2147483647 !important; }
+      html.ec-parent-exam-mode .tool-frame { display: block !important; width: 100% !important; height: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+    `;
+    document.head.appendChild(s);
+  }
+  function parentExamMode(on) {
+    if (on) injectExamStyle();
+    document.documentElement.classList.toggle(EXAM_CLASS, !!on);
+  }
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'ecbiz-exam-mode') return;
+    parentExamMode(!!e.data.on);
+  });
+  addEventListener('pagehide', () => parentExamMode(false));
+  addEventListener('beforeunload', () => parentExamMode(false));
   function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';

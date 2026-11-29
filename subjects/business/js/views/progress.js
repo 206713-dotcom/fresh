@@ -22,6 +22,22 @@
     { key: 'ao4', name: 'Evaluation', desc: 'Justified Recommendations' }
   ];
 
+  /* Syllabus unit titles (0264), in syllabus order. Used for the six Unit
+   * strength rows; EC.load('syllabus-static') refines point/MCQ joins later. */
+  var UNIT_TITLES = [
+    '',
+    'Understanding business activity',
+    'People in business',
+    'Marketing',
+    'Operations management',
+    'Financial information and decisions',
+    'External influences on business activity'
+  ];
+  var US_BANKS = [
+    'mcq-section1', 'mcq-section2', 'mcq-section3',
+    'mcq-section4', 'mcq-section5', 'mcq-section6'
+  ];
+
   /* ---------- small helpers ---------- */
 
   function num(value) {
@@ -386,6 +402,244 @@
     setTimeout(function () { URLApi.revokeObjectURL(url); }, 1000);
   }
 
+  /* ---------- Unit strength (additive: no existing card is altered) ---------- */
+
+  /* Accept "Unit 3: Marketing", "3", sectionCode "3" or "3. Marketing". */
+  function usSection(value) {
+    var text = String(value == null ? '' : value);
+    var match = /(?:unit|section)\s*([1-6])\b/i.exec(text);
+    if (!match) match = /^\s*([1-6])(?:[\s.:-]|$)/.exec(text);
+    if (!match) return 0;
+    var code = Number(match[1]);
+    return (code >= 1 && code <= 6) ? code : 0;
+  }
+
+  /* Fallback used before the async data files resolve: real point ids look
+   * like "3.1.1-pt-4" and MCQ ids like "P1_U3_MCQ_001". */
+  function usSectionFromId(id) {
+    var text = String(id == null ? '' : id);
+    var match = /^\s*([1-6])(?:\.|\s|$)/.exec(text);
+    if (!match) match = /(?:^|_)U([1-6])(?:_|$)/i.exec(text);
+    if (!match) match = /(?:^|_)S(?:EC(?:TION)?)?([1-6])(?:_|$)/i.exec(text);
+    if (!match) return 0;
+    var code = Number(match[1]);
+    return (code >= 1 && code <= 6) ? code : 0;
+  }
+
+  /* EC.load('syllabus-static') fields id + sectionCode -> syllabus section. */
+  function usPointMap(points) {
+    var map = {};
+    (Array.isArray(points) ? points : []).forEach(function (point) {
+      if (!point || point.id == null) return;
+      var code = usSection(point.sectionCode != null ? point.sectionCode : point.sectionTitle);
+      if (!code) code = usSectionFromId(point.id);
+      if (code) map[String(point.id)] = code;
+    });
+    return map;
+  }
+
+  /* The MCQ banks carry id + section/unit/chapter. Bank order also maps to
+   * sections 1..6 because they are loaded as mcq-section1..mcq-section6. */
+  function usMcqMap(banks) {
+    var map = {};
+    (Array.isArray(banks) ? banks : []).forEach(function (bank, bankIndex) {
+      (Array.isArray(bank) ? bank : []).forEach(function (question) {
+        if (!question || question.id == null) return;
+        var code = usSection(question.section != null ? question.section :
+          (question.unit != null ? question.unit : question.chapter));
+        if (!code) code = usSectionFromId(question.id);
+        if (!code && bankIndex >= 0 && bankIndex < 6) code = bankIndex + 1;
+        if (code) map[String(question.id)] = code;
+      });
+    });
+    return map;
+  }
+
+  /* Stored accuracy: result.percentage, else totalScore / maxMarks. Returns
+   * null when there is no real number to avoid inventing a score. */
+  function usRecordPercentage(record) {
+    if (!record || typeof record !== 'object') return null;
+    var result = (record.result && typeof record.result === 'object') ? record.result : record;
+    var hasPct = result.percentage != null || record.percentage != null;
+    var pct = hasPct ? num(result.percentage != null ? result.percentage : record.percentage) : NaN;
+    if (!hasPct) {
+      var max = num(result.maxMarks != null ? result.maxMarks :
+        (record.maxMarks != null ? record.maxMarks : record.marks));
+      var score = num(result.totalScore != null ? result.totalScore : record.totalScore);
+      if (max > 0) pct = Math.round(score / max * 100);
+    }
+    if (!isFinite(pct)) return null;
+    return Math.max(0, Math.min(100, Math.round(pct)));
+  }
+
+  function usDedupeKey(record) {
+    if (record.id != null && String(record.id)) return 'id:' + String(record.id);
+    if (record.timestamp != null && String(record.timestamp)) {
+      return 'qts:' + String(record.questionId || '') + '|' + String(record.timestamp);
+    }
+    try { return 'json:' + JSON.stringify(record); } catch (err) { return ''; }
+  }
+
+  /* Evidence blend: for each unit, rating strength (hard=0, moderate=50,
+   * easy=100) and marked-answer accuracy (0-100) are averaged and weighted by
+   * their own evidence counts: (sum of rating scores + sum of result scores)
+   * / (rating count + result count). MCQ wrong-answer entries contribute one
+   * miss plus one data point per distinct correct day, scored correct/(total).
+   * Attempts = ratings + marked answers + MCQ questions attempted. */
+  function usCollect(pointMap, mcqMap) {
+    var units = [];
+    for (var i = 1; i <= 6; i++) {
+      units.push({
+        unit: i, title: UNIT_TITLES[i],
+        ratingSum: 0, ratingCount: 0,
+        resultSum: 0, resultCount: 0,
+        attempts: 0, evidence: 0, percentage: null, label: '', hasData: false
+      });
+    }
+
+    var seen = {};
+    function addRecords(list) {
+      (Array.isArray(list) ? list : []).forEach(function (record) {
+        if (!record || typeof record !== 'object') return;
+        var key = usDedupeKey(record);
+        if (!key || has(seen, key)) return;
+        seen[key] = 1;
+        var code = usSection(record.unit != null ? record.unit :
+          (record.sectionCode != null ? record.sectionCode : record.section));
+        if (!code) return;
+        var pct = usRecordPercentage(record);
+        if (pct == null) return;
+        var bucket = units[code - 1];
+        bucket.resultSum += pct;
+        bucket.resultCount++;
+        bucket.attempts++;
+      });
+    }
+    addRecords(EC.store.get('submissions', []));
+    addRecords(EC.store.get('mocks_results', []));
+
+    var ratings = EC.store.get('subpoint_ratings_v2', {});
+    if (ratings && typeof ratings === 'object') {
+      Object.keys(ratings).forEach(function (id) {
+        var raw = ratings[id];
+        var value = (raw && typeof raw === 'object') ? raw.rating : raw;
+        value = String(value == null ? '' : value).toLowerCase();
+        var score = (value === 'easy') ? 100 : (value === 'moderate') ? 50 :
+          (value === 'hard') ? 0 : null;
+        if (score == null) return;
+        var code = pointMap[id] || usSectionFromId(id);
+        if (!code) return;
+        var bucket = units[code - 1];
+        bucket.ratingSum += score;
+        bucket.ratingCount++;
+        bucket.attempts++;
+      });
+    }
+
+    var wrong = EC.store.get('mcq_wrong', {});
+    if (wrong && typeof wrong === 'object') {
+      Object.keys(wrong).forEach(function (id) {
+        var code = mcqMap[id] || usSectionFromId(id);
+        if (!code) return;
+        var entry = wrong[id] || {};
+        var correct = Array.isArray(entry.correctDates) ? entry.correctDates.length : 0;
+        var attempted = 1 + correct; /* one recorded miss + distinct correct days */
+        var bucket = units[code - 1];
+        bucket.resultSum += Math.round(100 * correct / attempted);
+        bucket.resultCount++;
+        bucket.attempts += attempted;
+      });
+    }
+
+    units.forEach(function (bucket) {
+      bucket.evidence = bucket.ratingCount + bucket.resultCount;
+      bucket.hasData = bucket.evidence > 0;
+      if (bucket.hasData) {
+        bucket.percentage = Math.max(0, Math.min(100,
+          Math.round((bucket.ratingSum + bucket.resultSum) / bucket.evidence)));
+        bucket.label = bucket.percentage >= 80 ? 'Strong' :
+          (bucket.percentage >= 50 ? 'Getting there' : 'Needs work');
+      }
+    });
+    return units;
+  }
+
+  function usHtml(units) {
+    var evidenced = units.filter(function (bucket) { return bucket.hasData; });
+    var strongest = null;
+    var weakest = null;
+    evidenced.forEach(function (bucket) {
+      if (!strongest || bucket.percentage > strongest.percentage ||
+          (bucket.percentage === strongest.percentage && bucket.attempts > strongest.attempts)) {
+        strongest = bucket;
+      }
+      if (!weakest || bucket.percentage < weakest.percentage ||
+          (bucket.percentage === weakest.percentage && bucket.attempts < weakest.attempts)) {
+        weakest = bucket;
+      }
+    });
+    var showBadge = evidenced.length >= 2;
+
+    var html = '<h3 class="font-academic-serif text-lg font-bold text-[#0F2042] dark:text-white mb-1">Unit strength</h3>' +
+      '<p class="text-[11px] text-[#57534E] dark:text-neutral-400 mb-3">' +
+        'Based on your marked answers, checklist ratings and quiz results. Shown in syllabus order.</p>';
+
+    if (showBadge) {
+      html += '<p class="text-xs text-[#57534E] dark:text-neutral-400 mb-3">' +
+        'Needs work: Unit ' + weakest.unit + ' ' + e(weakest.title) +
+        ' / Strongest: Unit ' + strongest.unit + ' ' + e(strongest.title) +
+        '</p>';
+    }
+
+    html += '<div class="space-y-1">';
+    units.forEach(function (bucket) {
+      var pct = bucket.hasData ? bucket.percentage : 0;
+      html += '<div class="flex items-center gap-3 py-2 border-b border-[#E7E5E4] dark:border-neutral-800 last:border-0">' +
+        '<span class="shrink-0 w-7 h-7 flex items-center justify-center rounded bg-[#FAF9F6] dark:bg-black border border-[#E7E5E4] dark:border-neutral-800 font-mono font-bold text-[#0F2042] dark:text-[#38BDF8] text-xs">' +
+          bucket.unit + '</span>' +
+        '<div class="min-w-0 flex-1">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<span class="font-semibold text-[#0F2042] dark:text-white text-xs">Unit ' + bucket.unit + ': ' + e(bucket.title) + '</span>' +
+            (showBadge && bucket === strongest
+              ? '<span class="px-2 py-0.5 rounded border border-emerald-200 bg-emerald-50 text-emerald-700 font-mono font-bold text-[10px]">Strongest unit</span>'
+              : '') +
+          '</div>' +
+          '<div class="' + AO_TRACK + ' mt-2">' +
+            '<div class="' + AO_FILL + '" style="width:' + (bucket.hasData ? pct : 0) + '%"></div>' +
+          '</div>' +
+          '<span class="' + AO_FOOT + '">' +
+            (bucket.hasData
+              ? e(bucket.attempts) + ' attempts · ' + e(bucket.label)
+              : 'No data yet · 0 attempts') +
+          '</span>' +
+        '</div>' +
+        '<span class="shrink-0 font-mono font-bold text-xs text-[#0F2042] dark:text-[#38BDF8]">' +
+          (bucket.hasData ? pct + '%' : '—') +
+        '</span>' +
+      '</div>';
+    });
+    return html + '</div>';
+  }
+
+  /* Render six rows synchronously from EC.store evidence, then refine the
+   * point/MCQ joins once the cached data files resolve. Nothing else on the
+   * progress view is re-rendered by this helper. */
+  function usRefresh(main) {
+    var host = main.querySelector('#ec-unit-strength');
+    if (!host) return;
+    var wrong = EC.store.get('mcq_wrong', {});
+    var needBanks = !!(wrong && typeof wrong === 'object' && Object.keys(wrong).length > 0);
+    var loads = [safeLoad('syllabus-static')];
+    /* Big banks are only needed when quiz wrong-answer ids exist. */
+    if (needBanks) US_BANKS.forEach(function (name) { loads.push(safeLoad(name)); });
+    Promise.all(loads).then(function (loaded) {
+      if (host.isConnected === false) return;
+      var pointMap = usPointMap(loaded[0]);
+      var mcqMap = needBanks ? usMcqMap(loaded.slice(1)) : {};
+      host.innerHTML = usHtml(usCollect(pointMap, mcqMap));
+    });
+  }
+
   /* ---------- rendering ---------- */
 
   /* Class strings mirror ProgressDashboard.tsx verbatim so the markup uses the
@@ -581,6 +835,11 @@
               return aoCard(meta, aoTotals[meta.key].score, aoTotals[meta.key].max);
             }).join('') +
           '</div>' +
+          /* Additive sub-section: unit strength keeps the existing light
+           * progress styling and its own host so nothing else is touched. */
+          '<div class="mt-6 pt-5 border-t border-[#E7E5E4] dark:border-neutral-800" id="ec-unit-strength">' +
+            usHtml(usCollect({}, {})) +
+          '</div>' +
         '</section>' +
 
         '<section id="progress-history" tabindex="-1" aria-labelledby="progress-history-title" class="' + SECTION_CARD + '">' +
@@ -603,6 +862,8 @@
 
       html += '</section></div>';
       main.innerHTML = html;
+      /* Only the unit-strength host is refreshed (async data joins). */
+      usRefresh(main);
 
       var errorNode = main.querySelector('#ec-progress-export-error');
       var exportButton = main.querySelector('#ec-progress-export');

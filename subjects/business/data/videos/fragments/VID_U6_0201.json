@@ -1,0 +1,575 @@
+{
+  "video_id": "VID_U6_0201",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.2.1",
+  "chapter_title": "The importance of globalisation",
+  "video_title": "How Globalisation Shrank the World for Business",
+  "target_duration_sec": 240,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the reasons for globalisation, including improved transport, technological change, free trade agreements and newly industrialised countries",
+    "Assess the opportunities and threats globalisation creates for businesses",
+    "Describe import tariffs and import quotas and their effects on businesses"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The World Feels Smaller",
+      "on_screen_labels": [
+        "Meridian Roasters, a UK coffee firm",
+        "Beans arrive from Brazil",
+        "Finished coffee ships worldwide",
+        "Economies growing ever closer"
+      ],
+      "animation_directives": {
+        "layout": "animated_world_map_with_travelling_crate",
+        "elements": [
+          {
+            "type": "icon_crate",
+            "id": "beans",
+            "label": "Crate of green coffee beans",
+            "color": "#8B5A2B"
+          },
+          {
+            "type": "route_line",
+            "id": "route",
+            "label": "Brazil to Bristol to the world",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "global",
+            "label": "Globalisation",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_crate_to_spinning_globe",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a crate leaving a Brazilian coffee farm"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Track the crate across the ocean on a container ship"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Reveal arrows radiating from Bristol to world markets"
+          }
+        ]
+      },
+      "voiceover_script": "Picture a wooden crate of green coffee beans. It leaves a farm in Brazil, crosses the ocean in a huge container ship, and lands at Meridian Roasters in Bristol. The company roasts the beans and sells the coffee to customers across the world. Goods, services and ideas now move between countries faster and cheaper than ever. This deep connection of economies is called globalisation.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "globalisation",
+        "world markets",
+        "trade flows"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What Globalisation Means",
+      "on_screen_labels": [
+        "Growing interdependence of economies",
+        "Goods and services cross borders",
+        "Capital and ideas move too",
+        "National markets merge worldwide"
+      ],
+      "animation_directives": {
+        "layout": "country_nodes_with_cross_border_flows",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "uk",
+            "label": "United Kingdom",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "brazil",
+            "label": "Brazil",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "org_node",
+            "id": "vietnam",
+            "label": "Vietnam",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_line",
+            "id": "flows",
+            "label": "Flows of goods, services and capital",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_connecting_flow_lines",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Place the three country nodes in a loose triangle"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Draw animated lines linking each country to the others"
+          },
+          {
+            "at_sec": 45,
+            "directive": "Blend the separate markets into one glowing world market"
+          }
+        ]
+      },
+      "voiceover_script": "Globalisation is the growing interdependence of economies around the world. It means businesses, goods, services, capital and ideas connect far beyond their own borders. A firm in the UK can buy inputs from one country, produce in another and sell to many more. National markets slowly merge into a single world market, so events in one place are felt in another.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "globalisation",
+        "interdependence",
+        "world market"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 80,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Why Globalisation Grew Faster",
+      "on_screen_labels": [
+        "Better transport: ships and jets",
+        "Cheaper freight lowers costs",
+        "Internet and video calls connect teams",
+        "Communication becomes instant"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_transport_right_communication",
+        "elements": [
+          {
+            "type": "icon_ship",
+            "id": "ship",
+            "label": "Container ship and aircraft",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "bar_growth",
+            "id": "cost",
+            "label": "Freight costs fall over time",
+            "color": "#C0392B"
+          },
+          {
+            "type": "icon_network",
+            "id": "net",
+            "label": "Internet and video calls",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "crossfade_from_cargo_deck_to_video_call_grid",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Fill the left panel with ships, aircraft and ports"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Shrink the freight-cost bar to show falling transport costs"
+          },
+          {
+            "at_sec": 72,
+            "directive": "Fill the right panel with screens linking global teams"
+          }
+        ]
+      },
+      "voiceover_script": "Two big forces pushed globalisation forward. First, improved transport links. Giant container ships, faster aircraft and modern ports move goods more cheaply and reliably, so a company can source materials from far away. Second, technological change in communication. The internet, email and video calls let a firm coordinate suppliers, factories and customers across time zones instantly and at low cost.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "improved transport links",
+        "technological change",
+        "communication"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 80,
+      "end_sec": 106,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Trade Deals and Rising Economies",
+      "on_screen_labels": [
+        "Free trade agreements cut barriers",
+        "Fewer tariffs and quotas",
+        "Newly industrialised countries grow",
+        "They add supply and new demand"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_of_growing_trade_links",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "fta",
+            "label": "Free trade agreement signed",
+            "color": "#6C3483"
+          },
+          {
+            "type": "bar_growth",
+            "id": "nic",
+            "label": "Newly industrialised country output",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_line",
+            "id": "barrier",
+            "label": "Trade barriers fall",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_advancing_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 80,
+            "directive": "Show two countries signing a free trade deal"
+          },
+          {
+            "at_sec": 89,
+            "directive": "Lower the tariff and quota barrier icons along the line"
+          },
+          {
+            "at_sec": 98,
+            "directive": "Grow a bar for newly industrialised output and demand"
+          }
+        ]
+      },
+      "voiceover_script": "Two more forces deepened the links. Free trade agreements are deals between countries to reduce barriers such as tariffs and quotas. With fewer barriers, goods and services flow more freely and trade expands. At the same time, newly industrialised countries built up factories and rising incomes. They offer low-cost production and, just as importantly, huge new markets full of eager customers.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "free trade agreements",
+        "newly industrialised countries",
+        "trade barriers"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 106,
+      "end_sec": 134,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Opportunities and Threats",
+      "on_screen_labels": [
+        "Opportunity: reach new buyers abroad",
+        "Opportunity: cheaper imported inputs",
+        "Threat: fierce global rivals",
+        "Threat: cheap imports undercut price"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_opportunities_right_red_threats",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "opp",
+            "label": "New markets and inputs",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "threat",
+            "label": "Global rivals and imports",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "weigh",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_panels",
+        "visual_beats": [
+          {
+            "at_sec": 106,
+            "directive": "Fill the green opportunities panel with new markets"
+          },
+          {
+            "at_sec": 116,
+            "directive": "Fill the red threats panel with rival flags and imports"
+          },
+          {
+            "at_sec": 126,
+            "directive": "Rock the balance scale to show both are real"
+          }
+        ]
+      },
+      "voiceover_script": "Globalisation brings both opportunities and threats. For Meridian Roasters the chances are clear. It can sell to millions of new customers abroad, buy cheaper inputs to lift its margins, and spread risk across many markets. The threats are real too. Strong international rivals can steal sales, and cheap imported coffee can undercut its prices, forcing Meridian to compete harder on quality and brand.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "opportunities",
+        "threats",
+        "global competition"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 134,
+      "end_sec": 162,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Import Tariffs and Their Effects",
+      "on_screen_labels": [
+        "Tariff: a tax on imports",
+        "Import price rises",
+        "Home producers become more competitive",
+        "Consumers pay more, rivals may retaliate"
+      ],
+      "animation_directives": {
+        "layout": "four_step_causal_chain_with_rising_price_bar",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "tax",
+            "label": "Government adds a tariff",
+            "color": "#C0392B"
+          },
+          {
+            "type": "price_bar",
+            "id": "price",
+            "label": "Import price £100 to £110",
+            "color": "#1F6FEB",
+            "from": 100,
+            "to": 110,
+            "prefix": "£"
+          },
+          {
+            "type": "flow_line",
+            "id": "effect",
+            "label": "Cheaper home goods, pricier imports",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "retaliate",
+            "label": "Other countries may retaliate",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "step_forward_along_the_chain_to_the_price_bar",
+        "visual_beats": [
+          {
+            "at_sec": 134,
+            "directive": "Reveal the government node imposing a ten percent tariff"
+          },
+          {
+            "at_sec": 144,
+            "directive": "Grow the import price bar from one hundred to one hundred ten pounds"
+          },
+          {
+            "at_sec": 154,
+            "directive": "Flash the retaliation arrow turning back on exporters"
+          }
+        ]
+      },
+      "voiceover_script": "Governments sometimes protect home businesses with a tariff, a tax charged on imports. Suppose a country adds a ten percent tariff to a shipment of roasted coffee costing one hundred pounds. The import price jumps to one hundred ten pounds. Now Meridian's rival home roasters can compete more easily, but customers pay more, and other countries may hit back with tariffs on the country's exports.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "import tariffs",
+        "effects on businesses",
+        "competitiveness"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 162,
+      "end_sec": 188,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Import Quotas and Their Effects",
+      "on_screen_labels": [
+        "Quota: a limit on quantity",
+        "Only a set amount gets in",
+        "Home sellers face less competition",
+        "Prices rise and choice narrows"
+      ],
+      "animation_directives": {
+        "layout": "import_funnel_narrowing_to_a_capped_volume",
+        "elements": [
+          {
+            "type": "funnel",
+            "id": "cap",
+            "label": "Quota caps imports at five thousand tonnes",
+            "color": "#6C3483"
+          },
+          {
+            "type": "animated_counter",
+            "id": "tonnes",
+            "label": "Allowed tonnes",
+            "color": "#1F6FEB",
+            "from": 9000,
+            "to": 5000,
+            "suffix": " tonnes"
+          },
+          {
+            "type": "bar_growth",
+            "id": "qprice",
+            "label": "Price level rises",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 30
+          }
+        ],
+        "camera_motion": "push_in_on_the_narrowing_funnel_neck",
+        "visual_beats": [
+          {
+            "at_sec": 162,
+            "directive": "Pour a wide stream of coffee sacks into the funnel"
+          },
+          {
+            "at_sec": 171,
+            "directive": "Clamp the neck and drop the counter to five thousand tonnes"
+          },
+          {
+            "at_sec": 180,
+            "directive": "Rise the price bar as fewer imports get through"
+          }
+        ]
+      },
+      "voiceover_script": "A quota works differently. Instead of taxing imports, a government sets a limit on the quantity allowed in. Imagine a country caps imported coffee at just five thousand tonnes a year. Once that limit is reached, no more can enter, so supply shrinks and the price rises. Home roasters gain protection and market share, yet customers face higher prices and less choice.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "import quotas",
+        "effects on businesses",
+        "supply and price"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 188,
+      "end_sec": 214,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Tariff or Quota, Same Message",
+      "on_screen_labels": [
+        "Both reduce import competition",
+        "Both tend to raise prices",
+        "Tariff adds tax, quota caps volume",
+        "Businesses must still compete globally"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_tariff_right_quota",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "tariff",
+            "label": "Tariff: tax on each import",
+            "color": "#C0392B"
+          },
+          {
+            "type": "formula_panel",
+            "id": "quota",
+            "label": "Quota: maximum quantity allowed",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "same",
+            "label": "Both protect home producers",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_tariff_side_to_quota_side",
+        "visual_beats": [
+          {
+            "at_sec": 188,
+            "directive": "Show a tax stamp landing on the tariff panel imports"
+          },
+          {
+            "at_sec": 197,
+            "directive": "Show a stop line capping the quota panel volume"
+          },
+          {
+            "at_sec": 206,
+            "directive": "Merge both panels under one shared protection message"
+          }
+        ]
+      },
+      "voiceover_script": "Compare the two tools. A tariff puts a tax on imports, while a quota caps how many can come in. Both reduce foreign competition and protect home producers, and both usually push prices up for consumers. The effect on business is the same: Meridian faces a smaller, pricier import threat, but the wider world market still rewards firms that compete well on cost and quality.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "import tariffs",
+        "import quotas",
+        "effects on businesses"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 214,
+      "end_sec": 240,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Globalisation and Trade Barriers",
+      "on_screen_labels": [
+        "Globalisation: closer world economies",
+        "Drivers: transport, tech, deals, NICs",
+        "Tariff taxes, quota caps quantity",
+        "Spot the true statement"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which one is an import quota?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Quota: a limit on quantity",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 214,
+            "directive": "Reassemble the four driver icons around a globe"
+          },
+          {
+            "at_sec": 223,
+            "directive": "Show the tariff stamp and the quota stop line again"
+          },
+          {
+            "at_sec": 232,
+            "directive": "Light up the correct option and grow its bar"
+          }
+        ]
+      },
+      "voiceover_script": "Let's check your understanding. Globalisation is the growing interdependence of economies, driven by better transport, new technology, free trade agreements and rising newly industrialised countries. It creates opportunities like new markets, but threats like global rivals. A tariff taxes imports and a quota limits their quantity. Now, which statement about globalisation is correct? Take a moment to choose before the answer appears.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "globalisation",
+        "import tariffs",
+        "import quotas"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Which one describes an import quota?",
+    "options": [
+      "A tax added to the value of each imported good",
+      "A limit on the quantity of a good that can be imported",
+      "A deal between countries to remove trade barriers",
+      "A fall in the price of imported goods"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "A wide stream of coffee sacks pours toward a funnel that clamps shut at a five thousand tonne line, while a red tax-stamp icon on the left stays greyed out; a green label confirms that a quota limits quantity, whereas a tariff is the tax on imports."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

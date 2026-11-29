@@ -3499,7 +3499,7 @@
       "risks customer churn and revenue contraction"
      ],
      "evaluation_max_2": [
-      "weighs internal operational efficiency against market demand elasticity and revenue risks"
+      "weighs internal overhead savings against the revenue risk of losing clients to rivals"
      ]
     },
     "qwen_marking_keys": {
@@ -4636,11 +4636,11 @@
     "part": "b",
     "mark_value": 4,
     "question_text": "Explain two conditions under which price skimming would be successful for this robotic vacuum manufacturer.",
-    "model_answer": "Condition 1: High product innovation and uniqueness [k], as ultra-thin robotic vacuums with wet-mopping offer unique AI mapping technology [app]. Condition 2: Presence of inelastic early adopters [k] willing to pay $900 per unit to own cutting-edge cleaning appliances [app].",
+    "model_answer": "Condition 1: High product innovation and uniqueness [k], as ultra-thin robotic vacuums with wet-mopping offer unique AI mapping technology [app]. Condition 2: Early adopters who value new technology and pay a premium [k], willing to pay $900 per unit to own cutting-edge cleaning appliances [app].",
     "mark_scheme": {
      "knowledge_max_2": [
       "high product innovation/lack of immediate competitors",
-      "presence of price-inelastic early adopters"
+      "early adopters who value novelty and pay a premium"
      ],
      "application_max_2": [
       "ultra-thin robotic vacuums",
@@ -7129,7 +7129,7 @@
     "mark_scheme": {
      "knowledge_max_2": [
       "cost reduction improves margins but risks quality",
-      "price increase boosts revenue and cash flow if demand is inelastic"
+      "price increase boosts revenue and cash flow if specialty customers keep buying"
      ],
      "application_max_2": [
       "$2,600,000 cost of sales",
@@ -7142,7 +7142,7 @@
       "risks long-term brand equity destruction"
      ],
      "evaluation_max_2": [
-      "weighs brand identity and price elasticity against cost-reduction risks in specialty market context"
+      "weighs brand identity and customer willingness to pay against cost-reduction risks in specialty market context"
      ]
     },
     "qwen_marking_keys": {
@@ -13653,7 +13653,7 @@
       "risks contract loss and revenue contraction"
      ],
      "evaluation_max_2": [
-      "weighs internal operational efficiency gains against market demand elasticity and buyer power"
+      "weighs internal operational efficiency gains against the risk of losing supermarket contracts"
      ]
     },
     "qwen_marking_keys": {
@@ -15097,7 +15097,7 @@
       "risks supermarket contract loss and revenue reduction"
      ],
      "evaluation_max_2": [
-      "weighs internal supply chain savings against supermarket buyer power elasticity"
+      "weighs internal supply chain savings against the risk of losing supermarket contracts"
      ]
     },
     "qwen_marking_keys": {
@@ -20761,7 +20761,7 @@
       "risks sales drop if retail buyers switch to competitors"
      ],
      "evaluation_max_2": [
-      "weighs price elasticity risks against capital expenditure in beverage bottling sector"
+      "weighs sales volume risks against capital expenditure in beverage bottling sector"
      ]
     },
     "qwen_marking_keys": {
@@ -21471,7 +21471,7 @@
     "mark_scheme": {
      "knowledge_max_2": [
       "restores unit contribution / maintains break-even point",
-      "lowers fixed overheads / avoids price elasticity demand loss"
+      "lowers fixed overheads / avoids losing installation contracts"
      ],
      "application_max_2": [
       "$330 selling price",
@@ -32561,7 +32561,7 @@
       "References the 4 shops, 52 staff or the promise of lower inflation"
      ],
      "analysis_max_2": [
-      "Explains why a tax-driven demand fall is not cured by lowering prices (elasticity/diagnosis logic)",
+      "Explains why a tax-driven demand fall is not cured by lowering prices (diagnosis logic)",
       "Explains how a cut could raise volume and loyalty enough to stabilise profit"
      ],
      "evaluation_max_2": [
@@ -37910,12 +37910,12 @@
    {
     "part": "a",
     "mark_value": 2,
-    "question_text": "Define 'price-inelastic demand'.",
-    "model_answer": "Price-inelastic demand is when demand for a product changes proportionately less than its price; customers are not very responsive to price changes, often because they see few close substitutes [2].",
+    "question_text": "Define 'price skimming'.",
+    "model_answer": "Price skimming is setting a high initial price for a new product to earn high margins from early adopters before lowering the price later [2].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "demand changes proportionately less than price",
-      "customers are not very responsive, often due to few substitutes"
+      "setting a high initial price for a new product",
+      "high margins from early adopters before the price is lowered"
      ]
     },
     "qwen_marking_keys": {
@@ -40803,17 +40803,17 @@
  {
   "scenario_id": "P1_U3_SET_57",
   "unit": "Unit 3: Marketing",
-  "scenario_stem": "Hartley & Rye Artisan Bakery runs 2 shops in a market town, with 14 bakers and 1,100 loyal weekly customers. It sells a staple cottage loaf at $3.20 and a premium heritage-grain sourdough at $5.50.\n\nLast year, 10% on the staple cut sales 2%, but 10% on the premium loaf cut them 14%. As sourdough makes 38% of revenue, the owner must choose between raising all prices 10% or only the staple.",
+  "scenario_stem": "Hartley & Rye Artisan Bakery runs 2 shops in a market town, with 14 bakers and 1,100 loyal weekly customers. It sells a staple cottage loaf at $3.20 and a premium heritage-grain sourdough at $5.50.\n\nNext month the bakery launches a new filled focaccia range. Ingredients and packaging cost $1.80 per focaccia, and the owner wants a 50% markup on cost. A nearby cafe already sells similar focaccia at $4.20, and a new supermarket bakery opens in the town soon. The owner must decide between cost-plus, penetration and skimming pricing for the launch.",
   "questions": [
    {
     "part": "a",
     "mark_value": 2,
-    "question_text": "Define 'price elasticity of demand'.",
-    "model_answer": "Price elasticity of demand describes how responsive demand for a product is to a change in its price: demand is price-elastic when a price change leads to a proportionately larger change in quantity demanded, and price-inelastic when quantity changes proportionately less [2].",
+    "question_text": "Define 'cost-plus pricing'.",
+    "model_answer": "Cost-plus pricing is setting the price by adding a fixed percentage markup to the unit cost of making the product [2].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "describes how responsive demand is to a change in price",
-      "elastic = quantity changes proportionately more than price; inelastic = proportionately less"
+      "calculating the unit cost and adding a set percentage markup",
+      "the markup on top of cost gives the selling price"
      ]
     },
     "qwen_marking_keys": {
@@ -40823,95 +40823,93 @@
    {
     "part": "b",
     "mark_value": 4,
-    "question_text": "Explain two reasons why demand for Hartley & Rye's staple cottage loaf is price-inelastic.",
-    "model_answer": "Reason 1: Bread is a necessity [k], as everyday bread is a staple bought weekly by around 1,100 loyal customers, so the 10% price rise last year cut sales by only 2% [app]. Reason 2: Limited local choice [k], as with only 2 shops in the market town, weekly routines kept shoppers buying despite the rise [app].",
+    "question_text": "Explain two reasons why penetration pricing might help Hartley & Rye's focaccia launch succeed.",
+    "model_answer": "Reason 1: A low launch price encourages first-time trial [k], as a nearby cafe already sells similar focaccia at $4.20, so launching below that price wins over curious shoppers [app]. Reason 2: It builds market share quickly [k], as the bakery's 1,100 loyal weekly customers would spread the word, giving the new range regular buyers before the supermarket bakery opens [app].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "everyday bread is a necessity or habit purchase",
-      "limited local substitutes keep customers buying"
+      "a low launch price encourages customers to try the product",
+      "it builds market share quickly"
      ],
      "application_max_2": [
-      "10% rise last year cut staple sales by only 2%",
-      "around 1,100 loyal weekly customers; 2 shops in the market town"
+      "nearby cafe sells similar focaccia at $4.20",
+      "1,100 loyal weekly customers; supermarket bakery opening soon"
      ]
     },
     "qwen_marking_keys": {
      "valid_app_words": [
-      "staple",
-      "cottage loaf",
-      "10%",
-      "2%",
+      "$4.20",
+      "cafe",
       "1,100",
-      "2 shops",
-      "$3.20"
+      "supermarket",
+      "focaccia",
+      "2 shops"
      ]
     }
    },
    {
     "part": "c",
     "mark_value": 6,
-    "question_text": "Explain two reasons why demand for the premium heritage-grain sourdough is price-elastic.",
-    "model_answer": "Reason 1: It is a luxury, not a necessity [k], as the $5.50 heritage-grain loaf is a premium choice, so buyers are more price-aware than cottage-loaf buyers [app], making demand fall sharply when price rises [an]. Reason 2: Substitutes are close at hand [k], as shoppers can switch to the $3.20 cottage loaf or other bread options [app], so the 10% rise cut premium unit sales by 14% [an].",
+    "question_text": "Explain two disadvantages to Hartley & Rye of using price skimming for the focaccia launch.",
+    "model_answer": "Disadvantage 1: A high launch price puts off mainstream buyers [k], as focaccia buyers can already pay $4.20 at the cafe, so a skimming price far above the $2.70 cost-plus level would limit early sales [app], slowing the build-up of regular customers for the new range [an]. Disadvantage 2: High margins attract competitors [k], as a supermarket bakery opens in the town soon and a visibly high price invites it to undercut the launch [app], forcing Hartley & Rye to cut prices and losing the premium image the high price was meant to create [an].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "premium products are luxuries that customers cut back on when prices rise",
-      "close substitutes make switching easy"
+      "a high launch price puts off price-sensitive customers and limits sales volume",
+      "high prices and margins attract competitors"
      ],
      "application_max_2": [
-      "$5.50 heritage-grain premium loaf",
-      "10% rise cut premium sales by 14%; cottage loaf at $3.20"
+      "cafe sells similar focaccia at $4.20; $2.70 cost-plus level",
+      "supermarket bakery opening in the town soon"
      ],
      "analysis_max_2": [
-      "premium spend is discretionary and drops sharply with price rises",
-      "easy substitution drives the 14% fall in sales"
+      "slows the build-up of regular customers for the new range",
+      "invites undercutting, forcing price cuts and damaging the premium image"
      ]
     },
     "qwen_marking_keys": {
      "valid_app_words": [
-      "$5.50",
-      "premium",
-      "$3.20",
-      "14%",
-      "sourdough",
-      "10%",
-      "heritage-grain"
+      "$4.20",
+      "cafe",
+      "$2.70",
+      "$1.80",
+      "supermarket",
+      "focaccia",
+      "50%"
      ]
     }
    },
    {
     "part": "d",
     "mark_value": 8,
-    "question_text": "Do you think Hartley & Rye should raise all bread prices by 10% rather than only the staple loaf? Justify your answer.",
-    "model_answer": "Raising everything rides on the inelastic staple [k]: cottage-loaf sales fell just 2% on a 10% rise last year, so lifting $3.20 to $3.52 would hold volume and lift revenue from around 1,100 weekly customers [app], protecting margin on the highest-volume line [an]. However, lifting the premium sourdough ignores its elasticity [k]: the premium loaf generates 38% of revenue and its sales already fell 14% on the last 10% rise, so a further rise risks steeper losses on the line that matters most [app], eroding revenue despite the higher unit price [an]. Overall, Hartley & Rye should raise only the staple loaf and leave the premium sourdough at $5.50 [eval], because the data shows a price-inelastic staple and a price-elastic premium line, exactly the opposite of what an across-the-board rise needs [eval].",
+    "question_text": "Do you think Hartley & Rye should launch the focaccia range with penetration pricing rather than price skimming? Justify your answer.",
+    "model_answer": "Penetration pricing fits a launch into a market that already exists [k]: the nearby cafe sells similar focaccia at $4.20, so a low launch price undercuts it and converts the bakery's 1,100 weekly customers into trial buyers [app], building market share before the supermarket bakery opens [an]. Price skimming, on the other hand, would protect margin and image [k]: the bakery has a premium reputation from its $5.50 heritage-grain sourdough, so a high focaccia price could signal artisan quality and recover launch costs from fewer sales [app], while leaving room to lower the price later [an]. Overall, Hartley & Rye should use penetration pricing [eval], because the focaccia is a new, easy-to-copy product entering a market with an established $4.20 rival and an incoming supermarket, where winning volume fast matters more than a high launch margin [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "inelastic demand allows price rises with little volume loss",
-      "elastic demand means price rises cause steep volume losses"
+      "penetration pricing sets a low launch price to win market share quickly",
+      "skimming sets a high launch price to maximise early margin and signal quality"
      ],
      "application_max_2": [
-      "staple fell 2% on a 10% rise; $3.20 to $3.52",
-      "premium loaf generates 38% of revenue; sales fell 14% on the last 10% rise"
+      "nearby cafe sells similar focaccia at $4.20; 1,100 weekly customers",
+      "premium reputation from the $5.50 heritage-grain sourdough; supermarket bakery opening soon"
      ],
      "analysis_max_2": [
-      "staple rise protects margin on the highest-volume line",
-      "premium rise erodes revenue and risks losing the line generating 38% of revenue"
+      "penetration builds share and beats the new competitor into the market",
+      "skimming trades volume for margin and keeps the option to cut the price later"
      ],
      "evaluation_max_2": [
-      "recommends staple-only increase, leaving the premium sourdough at $5.50",
-      "grounds the recommendation in the opposite elasticities shown by the sales data"
+      "recommends penetration pricing for the launch",
+      "justifies it because the product is easy to copy and the market already has a rival with a new entrant coming"
      ]
     },
     "qwen_marking_keys": {
      "valid_app_words": [
-      "staple",
-      "cottage loaf",
-      "2%",
-      "14%",
-      "38%",
-      "$5.50",
-      "$3.20",
+      "$4.20",
+      "cafe",
       "1,100",
-      "premium"
+      "supermarket",
+      "$5.50",
+      "sourdough",
+      "focaccia",
+      "$1.80"
      ],
      "deterministic_rules": {
       "if_app_words_missing": "Cap AO2 Application score at 0",
@@ -84069,17 +84067,17 @@
  {
   "scenario_id": "P1_U3_SET_117",
   "unit": "Unit 3: Marketing",
-  "scenario_stem": "Copperhill Pharmacy is a private limited company in Country X run by Ade and Ruth Boateng, with 2 branches, 11 staff and $1.1 million revenue, of which $600,000 is prescription medicines. A supermarket pharmacy operates 500 metres from the main branch.\n\nPrescription pain relief is price-inelastic, while vitamins with many substitutes are price-elastic. Ruth wants to raise a prescription medicine from $12.50 to $13.50, an 8% rise; Ade prefers discounting vitamins 10%, from $9.00 to $8.10.",
+  "scenario_stem": "Copperhill Pharmacy is a private limited company in Country X run by Ade and Ruth Boateng, with 2 branches, 11 staff and $1.1 million revenue, of which $600,000 is prescription medicines. A supermarket pharmacy operates 500 metres from the main branch.\n\nRuth wants to launch an own-brand vitamin range costing $5.00 per bottle to make and package, with a planned 40% markup. The supermarket sells similar vitamins at $8.50, and two online pharmacies discount the same products to $6.50. Ruth must decide between cost-plus, competitive and penetration pricing for the launch.",
   "questions": [
    {
     "part": "a",
     "mark_value": 2,
-    "question_text": "Define 'price-elastic demand'.",
-    "model_answer": "Price-elastic demand is when demand for a product is sensitive to price changes: a small rise in price leads to a relatively large fall in quantity demanded, and a small fall leads to a relatively large rise in demand [2].",
+    "question_text": "Define 'competitive pricing'.",
+    "model_answer": "Competitive pricing is setting the price at or near the level charged by rival businesses for similar products [2].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "Demand is sensitive to price changes",
-      "Small price rise causes a larger fall in quantity demanded (and vice versa)"
+      "setting the price at or near what competitors charge",
+      "based on rival prices for similar products rather than only on costs"
      ]
     },
     "qwen_marking_keys": {
@@ -84089,94 +84087,92 @@
    {
     "part": "b",
     "mark_value": 4,
-    "question_text": "Explain two reasons why demand for prescription medicines at Copperhill Pharmacy is price-inelastic.",
-    "model_answer": "Prescription medicines are necessities for patients [k], so customers must fill their prescriptions even if Copperhill raises a common pain relief from $12.50 to $13.50 [app]. There are few close substitutes for many prescribed drugs [k], so the 2 branches lose very few of the $600,000 in prescription sales when prices rise slightly [app].",
+    "question_text": "Explain two advantages to Copperhill of using cost-plus pricing for the vitamin range.",
+    "model_answer": "Advantage 1: It guarantees a margin on every bottle [k], as the $5.00 cost with a 40% markup gives a $7.00 price, so each sale covers cost and adds $2.00 towards the launch costs [app]. Advantage 2: It is simple to set and manage [k], as with 11 staff across 2 branches a fixed markup rule needs no market research or constant re-pricing [app].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "Prescription medicines are necessities",
-      "Few close substitutes for prescribed drugs"
+      "the price always covers unit cost plus a set profit margin",
+      "it is simple and quick to calculate and apply"
      ],
      "application_max_2": [
-      "$12.50 to $13.50 rise (8%) on a common pain relief",
-      "Little risk to the $600,000 of prescription revenue across the 2 branches"
+      "$5.00 cost with a 40% markup gives a $7.00 price",
+      "11 staff across 2 branches"
      ]
     },
     "qwen_marking_keys": {
      "valid_app_words": [
-      "prescription",
-      "$12.50",
-      "$13.50",
-      "$600,000",
+      "$5.00",
+      "40%",
+      "$7.00",
       "2 branches",
-      "price-inelastic",
-      "8%"
+      "11 staff",
+      "vitamin"
      ]
     }
    },
    {
     "part": "c",
     "mark_value": 6,
-    "question_text": "Explain two factors that make demand for the vitamins sold by Copperhill Pharmacy price-elastic.",
-    "model_answer": "Vitamins have many close substitutes available [k], since supermarkets and the large chain 500 metres away also sell competing brands [app], so a small price rise can send Copperhill's vitamin customers elsewhere [an]. Vitamins are also non-essential purchases that customers cut back on easily [k], so a 10% discount from $9.00 to $8.10 would likely draw in price-sensitive shoppers [app], increasing vitamin sales volume and footfall into the 2 branches [an].",
+    "question_text": "Explain two disadvantages to Copperhill of using penetration pricing for the vitamin range.",
+    "model_answer": "Disadvantage 1: Low launch prices squeeze margins [k], as undercutting the $6.50 online price means selling below the $7.00 cost-plus level, leaving little above the $5.00 cost per bottle [app], so the range takes longer to recover its launch costs [an]. Disadvantage 2: Low prices can signal low quality for health products [k], as customers choosing vitamins may distrust a bottle priced far below the supermarket's $8.50 [app], and Ruth may struggle to raise prices later without losing the customers the low price attracted [an].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "Many close substitutes exist for vitamins",
-      "Vitamins are non-essential / customers can postpone or switch purchases"
+      "low launch prices squeeze profit margins",
+      "low prices can suggest low quality and are hard to raise later"
      ],
      "application_max_2": [
-      "Supermarket and the large chain 500 metres from the main branch sell competing brands",
-      "Proposed 10% discount from $9.00 to $8.10 to win price-sensitive shoppers"
+      "online pharmacies at $6.50; $7.00 cost-plus level; $5.00 cost per bottle",
+      "supermarket sells similar vitamins at $8.50"
      ],
      "analysis_max_2": [
-      "Small price change shifts demand to rivals, so volume falls sharply",
-      "Discounting pulls in shoppers, lifting vitamin sales and store footfall"
+      "the range takes longer to recover its launch costs",
+      "later price rises risk losing the customers the low price attracted"
      ]
     },
     "qwen_marking_keys": {
      "valid_app_words": [
-      "vitamins",
-      "500 metres",
-      "10%",
-      "$9.00",
-      "$8.10",
-      "prescription",
-      "$1.1 million"
+      "$6.50",
+      "$7.00",
+      "$5.00",
+      "$8.50",
+      "supermarket",
+      "vitamin",
+      "online"
      ]
     }
    },
    {
     "part": "d",
     "mark_value": 8,
-    "question_text": "Do you think Copperhill Pharmacy should raise the price of the common prescription medicine to $13.50, or hold prescription prices and discount vitamins to $8.10? Justify your answer.",
-    "model_answer": "Raising the prescription price to $13.50 (an 8% rise) would raise revenue without losing many customers [k], because essential prescription demand is price-inelastic and few patients will change pharmacy over a $1.00 rise [app], lifting the $600,000 prescription line across the 2 branches [an]. However, holding prescription prices and cutting vitamins by 10% to $8.10 would attract price-sensitive shoppers from the competing chain 500 metres away [k], competing on a range where demand is price-elastic [app], lifting footfall and the chance that customers buy higher-margin over-the-counter goods as well [an]. Overall, the stronger position is to hold prescription prices and discount the vitamins [eval], because an 8% rise on an inelastic essential risks customer trust and community goodwill, while winning elastic, everyday shoppers defends Copperhill's total $1.1 million revenue across both branches [eval].",
+    "question_text": "Do you think Copperhill should use competitive pricing or penetration pricing for the vitamin range? Justify your answer.",
+    "model_answer": "Competitive pricing keeps the range credible [k]: pricing near the supermarket's $8.50 and the $6.50 online offers keeps Copperhill's price believable for a health product while staying close to the $7.00 cost-plus level [app], protecting both margin and the pharmacy's trusted image [an]. Penetration pricing would win share faster [k]: undercutting $6.50 would pull price-sensitive shoppers from the supermarket 500 metres away and from the online sellers [app], quickly building a customer base for the new range [an]. Overall, Copperhill should use competitive pricing [eval], because vitamins are a trust-sensitive health product and the pharmacy has $600,000 of prescription revenue to protect, so a believable price matters more than the fastest possible gain in market share [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "Inelastic essentials can bear a price rise without losing many customers",
-      "Elastic goods respond to discounts, attracting price-sensitive shoppers"
+      "competitive pricing matches or stays close to rival prices",
+      "penetration pricing sets a low launch price to win market share quickly"
      ],
      "application_max_2": [
-      "$12.50 to $13.50, an 8% rise; $600,000 prescription revenue across 2 branches",
-      "Vitamins cut 10% from $9.00 to $8.10; supermarket chain 500 metres away"
+      "supermarket at $8.50 and online sellers at $6.50; $7.00 cost-plus level",
+      "supermarket pharmacy 500 metres away; $600,000 prescription revenue"
      ],
      "analysis_max_2": [
-      "Price rise lifts the protected prescription revenue with minimal volume loss",
-      "Discounting lifts footfall and cross-selling of higher-margin goods"
+      "competitive pricing protects margin and the trusted image",
+      "penetration pricing builds a customer base for the new range quickly"
      ],
      "evaluation_max_2": [
-      "Justified recommendation weighting trust on an inelastic essential against elastic everyday shoppers",
-      "Weighs $1.1 million total revenue across both branches, not just the prescription line"
+      "recommends competitive pricing for the vitamin range",
+      "justifies it because health products are trust-sensitive and the existing prescription revenue matters more than fast share gain"
      ]
     },
     "qwen_marking_keys": {
      "valid_app_words": [
-      "$13.50",
-      "$12.50",
-      "$8.10",
-      "$9.00",
+      "$8.50",
+      "$6.50",
+      "$7.00",
+      "supermarket",
       "500 metres",
       "$600,000",
-      "$1.1 million",
-      "8%"
+      "vitamin"
      ],
      "deterministic_rules": {
       "if_app_words_missing": "Cap AO2 Application score at 0",
@@ -119543,7 +119539,7 @@
     "mark_scheme": {
      "knowledge_max_2": [
       "Rising input costs should be addressed at source where possible",
-      "Price increases must be weighed against demand elasticity"
+      "Price increases must be weighed against losing buyers to competitors"
      ],
      "application_max_2": [
       "Compost and substrate rise cut margin from 40% to 30%",
@@ -274673,7 +274669,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Corran Outdoor Gear Ltd should cut its price by 12% to $75.24 rather than spend $10,240 on the promotion. Do you think the directors should cut the price? Justify your answer.",
-    "model_answer": "For: A cut to $75.24 is visible immediately and narrows the gap with the rival at $72.67 [k]. Extra units would spread fixed costs over a larger output of waterproof jackets [app]. If demand is elastic, extra contribution can exceed the $8,721 given away on the current 850 units [an].\n\nAgainst: The cut gives away $8,721 on existing sales before any new buyer appears [k], whereas the $10,240 promotion keeps $85.50 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Corran Outdoor Gear Ltd with less cash [an].\n\nConclusion: Overall, Corran Outdoor Gear Ltd should spend the $10,240 on promotion and hold $85.50 [eval]. A 12% cut is easy to copy, while advertising supports the 6.6% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $75.24 is visible immediately and narrows the gap with the rival at $72.67 [k]. Extra units would spread fixed costs over a larger output of waterproof jackets [app]. Extra sales at the lower price could add enough contribution to exceed the $8,721 given away on the current 850 units [an].\n\nAgainst: The cut gives away $8,721 on existing sales before any new buyer appears [k], whereas the $10,240 promotion keeps $85.50 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Corran Outdoor Gear Ltd with less cash [an].\n\nConclusion: Overall, Corran Outdoor Gear Ltd should spend the $10,240 on promotion and hold $85.50 [eval]. A 12% cut is easy to copy, while advertising supports the 6.6% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut is immediately visible to customers",
@@ -274684,7 +274680,7 @@
       "$8,721 given away versus $10,240 promotion at $85.50"
      ],
      "analysis_max_2": [
-      "Elastic demand could create enough contribution to cover the give-away",
+      "Extra sales at the lower price could create enough contribution to cover the give-away",
       "The rival can respond, leaving both with lower margins"
      ],
      "evaluation_max_2": [
@@ -275155,7 +275151,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Garthwell Ceramics should cut its price by 10% to $20.03 rather than spend $4,490 on the promotion. Do you think the partners should cut the price? Justify your answer.",
-    "model_answer": "For: A cut to $20.03 is visible immediately and narrows the gap with the rival at $20.91 [k]. Extra units would spread fixed costs over a larger output of glazed wall tiles [app]. If demand is elastic, extra contribution can exceed the $3,108 given away on the current 1,400 units [an].\n\nAgainst: The cut gives away $3,108 on existing sales before any new buyer appears [k], whereas the $4,490 promotion keeps $22.25 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Garthwell Ceramics with less cash [an].\n\nConclusion: Overall, Garthwell Ceramics should spend the $4,490 on promotion and hold $22.25 [eval]. A 10% cut is easy to copy, while advertising supports the 8.0% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $20.03 is visible immediately and narrows the gap with the rival at $20.91 [k]. Extra units would spread fixed costs over a larger output of glazed wall tiles [app]. Extra sales at the lower price could add enough contribution to exceed the $3,108 given away on the current 1,400 units [an].\n\nAgainst: The cut gives away $3,108 on existing sales before any new buyer appears [k], whereas the $4,490 promotion keeps $22.25 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Garthwell Ceramics with less cash [an].\n\nConclusion: Overall, Garthwell Ceramics should spend the $4,490 on promotion and hold $22.25 [eval]. A 10% cut is easy to copy, while advertising supports the 8.0% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut is immediately visible to customers",
@@ -275166,7 +275162,7 @@
       "$3,108 given away versus $4,490 promotion at $22.25"
      ],
      "analysis_max_2": [
-      "Elastic demand could create enough contribution to cover the give-away",
+      "Extra sales at the lower price could create enough contribution to cover the give-away",
       "The rival can respond, leaving both with lower margins"
      ],
      "evaluation_max_2": [
@@ -275637,7 +275633,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Kestrel Optics Ltd should cut its price by 15% to $80.75 rather than spend $23,200 on the promotion. Do you think the directors should cut the price? Justify your answer.",
-    "model_answer": "For: A cut to $80.75 is visible immediately and narrows the gap with the rival at $77.90 [k]. Extra units would spread fixed costs over a larger output of field binoculars [app]. If demand is elastic, extra contribution can exceed the $28,500 given away on the current 2,000 units [an].\n\nAgainst: The cut gives away $28,500 on existing sales before any new buyer appears [k], whereas the $23,200 promotion keeps $95 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Kestrel Optics Ltd with less cash [an].\n\nConclusion: Overall, Kestrel Optics Ltd should spend the $23,200 on promotion and hold $95 [eval]. A 15% cut is easy to copy, while advertising supports the 9.4% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $80.75 is visible immediately and narrows the gap with the rival at $77.90 [k]. Extra units would spread fixed costs over a larger output of field binoculars [app]. Extra sales at the lower price could add enough contribution to exceed the $28,500 given away on the current 2,000 units [an].\n\nAgainst: The cut gives away $28,500 on existing sales before any new buyer appears [k], whereas the $23,200 promotion keeps $95 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Kestrel Optics Ltd with less cash [an].\n\nConclusion: Overall, Kestrel Optics Ltd should spend the $23,200 on promotion and hold $95 [eval]. A 15% cut is easy to copy, while advertising supports the 9.4% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut is immediately visible to customers",
@@ -275648,7 +275644,7 @@
       "$28,500 given away versus $23,200 promotion at $95"
      ],
      "analysis_max_2": [
-      "Elastic demand could create enough contribution to cover the give-away",
+      "Extra sales at the lower price could create enough contribution to cover the give-away",
       "The rival can respond, leaving both with lower margins"
      ],
      "evaluation_max_2": [
@@ -276119,7 +276115,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Oakhaven Interiors Ltd should cut its price by 8% to $42.78 rather than spend $14,530 on the promotion. Do you think the directors should cut the price? Justify your answer.",
-    "model_answer": "For: A cut to $42.78 is visible immediately and narrows the gap with the rival at $42.32 [k]. Extra units would spread fixed costs over a larger output of designer table lamps [app]. If demand is elastic, extra contribution can exceed the $9,858 given away on the current 2,650 units [an].\n\nAgainst: The cut gives away $9,858 on existing sales before any new buyer appears [k], whereas the $14,530 promotion keeps $46.50 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Oakhaven Interiors Ltd with less cash [an].\n\nConclusion: Overall, Oakhaven Interiors Ltd should spend the $14,530 on promotion and hold $46.50 [eval]. An 8% cut is easy to copy, while advertising supports the 10.8% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $42.78 is visible immediately and narrows the gap with the rival at $42.32 [k]. Extra units would spread fixed costs over a larger output of designer table lamps [app]. Extra sales at the lower price could add enough contribution to exceed the $9,858 given away on the current 2,650 units [an].\n\nAgainst: The cut gives away $9,858 on existing sales before any new buyer appears [k], whereas the $14,530 promotion keeps $46.50 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Oakhaven Interiors Ltd with less cash [an].\n\nConclusion: Overall, Oakhaven Interiors Ltd should spend the $14,530 on promotion and hold $46.50 [eval]. An 8% cut is easy to copy, while advertising supports the 10.8% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut is immediately visible to customers",
@@ -276130,7 +276126,7 @@
       "$9,858 given away versus $14,530 promotion at $46.50"
      ],
      "analysis_max_2": [
-      "Elastic demand could create enough contribution to cover the give-away",
+      "Extra sales at the lower price could create enough contribution to cover the give-away",
       "The rival can respond, leaving both with lower margins"
      ],
      "evaluation_max_2": [
@@ -276601,7 +276597,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Selwood Garden Tools should cut its price by 14% to $21.11 rather than spend $8,360 on the promotion. Do you think the owner should cut the price? Justify your answer.",
-    "model_answer": "For: A cut to $21.11 is visible immediately and narrows the gap with the rival at $19.39 [k]. Extra units would spread fixed costs over a larger output of steel digging spades [app]. If demand is elastic, extra contribution can exceed the $11,696 given away on the current 3,400 units [an].\n\nAgainst: The cut gives away $11,696 on existing sales before any new buyer appears [k], whereas the $8,360 promotion keeps $24.55 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Selwood Garden Tools with less cash [an].\n\nConclusion: Overall, Selwood Garden Tools should spend the $8,360 on promotion and hold $24.55 [eval]. A 14% cut is easy to copy, while advertising supports the 12.2% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $21.11 is visible immediately and narrows the gap with the rival at $19.39 [k]. Extra units would spread fixed costs over a larger output of steel digging spades [app]. Extra sales at the lower price could add enough contribution to exceed the $11,696 given away on the current 3,400 units [an].\n\nAgainst: The cut gives away $11,696 on existing sales before any new buyer appears [k], whereas the $8,360 promotion keeps $24.55 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Selwood Garden Tools with less cash [an].\n\nConclusion: Overall, Selwood Garden Tools should spend the $8,360 on promotion and hold $24.55 [eval]. A 14% cut is easy to copy, while advertising supports the 12.2% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut is immediately visible to customers",
@@ -276612,7 +276608,7 @@
       "$11,696 given away versus $8,360 promotion at $24.55"
      ],
      "analysis_max_2": [
-      "Elastic demand could create enough contribution to cover the give-away",
+      "Extra sales at the lower price could create enough contribution to cover the give-away",
       "The rival can respond, leaving both with lower margins"
      ],
      "evaluation_max_2": [
@@ -277083,7 +277079,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Wrenbury Footwear Ltd should cut its price by 11% to $67.64 rather than spend $29,120 on the promotion. Do you think the directors should cut the price? Justify your answer.",
-    "model_answer": "For: A cut to $67.64 is visible immediately and narrows the gap with the rival at $66.88 [k]. Extra units would spread fixed costs over a larger output of leather walking boots [app]. If demand is elastic, extra contribution can exceed the $35,112 given away on the current 4,200 units [an].\n\nAgainst: The cut gives away $35,112 on existing sales before any new buyer appears [k], whereas the $29,120 promotion keeps $76 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Wrenbury Footwear Ltd with less cash [an].\n\nConclusion: Overall, Wrenbury Footwear Ltd should spend the $29,120 on promotion and hold $76 [eval]. An 11% cut is easy to copy, while advertising supports the 13.6% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $67.64 is visible immediately and narrows the gap with the rival at $66.88 [k]. Extra units would spread fixed costs over a larger output of leather walking boots [app]. Extra sales at the lower price could add enough contribution to exceed the $35,112 given away on the current 4,200 units [an].\n\nAgainst: The cut gives away $35,112 on existing sales before any new buyer appears [k], whereas the $29,120 promotion keeps $76 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Wrenbury Footwear Ltd with less cash [an].\n\nConclusion: Overall, Wrenbury Footwear Ltd should spend the $29,120 on promotion and hold $76 [eval]. An 11% cut is easy to copy, while advertising supports the 13.6% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut is immediately visible to customers",
@@ -277094,7 +277090,7 @@
       "$35,112 given away versus $29,120 promotion at $76"
      ],
      "analysis_max_2": [
-      "Elastic demand could create enough contribution to cover the give-away",
+      "Extra sales at the lower price could create enough contribution to cover the give-away",
       "The rival can respond, leaving both with lower margins"
      ],
      "evaluation_max_2": [
@@ -277565,7 +277561,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Cobblewright Tiles should cut its price by 9% to $19.20 rather than spend $8,050 on the promotion. Do you think the owner should cut the price? Justify your answer.",
-    "model_answer": "For: A cut to $19.20 is visible immediately and narrows the gap with the rival at $16.04 [k]. Extra units would spread fixed costs over a larger output of porcelain floor tiles [app]. If demand is elastic, extra contribution can exceed the $9,500 given away on the current 5,000 units [an].\n\nAgainst: The cut gives away $9,500 on existing sales before any new buyer appears [k], whereas the $8,050 promotion keeps $21.10 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Cobblewright Tiles with less cash [an].\n\nConclusion: Overall, Cobblewright Tiles should spend the $8,050 on promotion and hold $21.10 [eval]. A 9% cut is easy to copy, while advertising supports the 15.0% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $19.20 is visible immediately and narrows the gap with the rival at $16.04 [k]. Extra units would spread fixed costs over a larger output of porcelain floor tiles [app]. Extra sales at the lower price could add enough contribution to exceed the $9,500 given away on the current 5,000 units [an].\n\nAgainst: The cut gives away $9,500 on existing sales before any new buyer appears [k], whereas the $8,050 promotion keeps $21.10 and can build lasting awareness [app]. The rival can cut again, leaving both firms with lower margins and Cobblewright Tiles with less cash [an].\n\nConclusion: Overall, Cobblewright Tiles should spend the $8,050 on promotion and hold $21.10 [eval]. A 9% cut is easy to copy, while advertising supports the 15.0% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut is immediately visible to customers",
@@ -277576,7 +277572,7 @@
       "$9,500 given away versus $8,050 promotion at $21.10"
      ],
      "analysis_max_2": [
-      "Elastic demand could create enough contribution to cover the give-away",
+      "Extra sales at the lower price could create enough contribution to cover the give-away",
       "The rival can respond, leaving both with lower margins"
      ],
      "evaluation_max_2": [
@@ -278046,7 +278042,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Glendon Printworks should cut its price by 20% to $3.60 or spend $2,874 on the promotion before the main selling season. Do you think the owner should go ahead with the price cut? Justify your answer.",
-    "model_answer": "For: A cut to $3.60 is visible immediately and narrows the gap with the rival at $3.82 [k]. Extra units would spread fixed costs over a larger output [app]. If demand is elastic, the extra contribution can exceed the $5,220 given away on the current 5,800 units [an].\n\nAgainst: The cut gives away $5,220 on existing sales before any new customer appears [k], whereas the $2,874 promotion keeps $4.50 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Glendon Printworks with less cash for future promotion [an].\n\nConclusion: Overall, Glendon Printworks should spend the $2,874 on promotion and hold $4.50 [eval]. The market is already price-led and a 20% cut is easy to copy, while advertising and display support the 16.4% share in a way rivals cannot instantly match [eval].",
+    "model_answer": "For: A cut to $3.60 is visible immediately and narrows the gap with the rival at $3.82 [k]. Extra units would spread fixed costs over a larger output [app]. Extra sales at the lower price could add enough contribution to exceed the $5,220 given away on the current 5,800 units [an].\n\nAgainst: The cut gives away $5,220 on existing sales before any new customer appears [k], whereas the $2,874 promotion keeps $4.50 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Glendon Printworks with less cash for future promotion [an].\n\nConclusion: Overall, Glendon Printworks should spend the $2,874 on promotion and hold $4.50 [eval]. The market is already price-led and a 20% cut is easy to copy, while advertising and display support the 16.4% share in a way rivals cannot instantly match [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A lower price can attract price-sensitive customers and close the gap with a rival",
@@ -278057,7 +278053,7 @@
       "The $2,874 promotion keeps $4.50 and protects the 16.4% share"
      ],
      "analysis_max_2": [
-      "If demand is elastic, extra volume at $3.60 spreads fixed costs over more units",
+      "Extra volume at $3.60 spreads fixed costs over more units",
       "A further rival cut leaves both firms with lower margins and less cash for promotion"
      ],
      "evaluation_max_2": [
@@ -278520,7 +278516,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Kirkstone Climbing Gear should cut its price by 13% to $78.95 or spend $55,940 on the promotion. Do you think the partners should go ahead with the price cut? Justify your answer.",
-    "model_answer": "For: A cut to $78.95 is visible immediately and narrows the gap with the rival at $85.30 [k]. Extra units would spread fixed costs over a larger output [app]. If demand is elastic, the extra contribution can exceed the $77,880 given away on the current 6,600 units [an].\n\nAgainst: The cut gives away $77,880 on existing sales before any new customer appears [k], whereas the $55,940 promotion keeps $90.75 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Kirkstone Climbing Gear with less cash for future promotion [an].\n\nConclusion: Overall, Kirkstone Climbing Gear should spend the $55,940 on promotion and hold $90.75 [eval]. The market is already price-led and a 13% cut is easy to copy, while advertising and display support the 17.8% share [eval].",
+    "model_answer": "For: A cut to $78.95 is visible immediately and narrows the gap with the rival at $85.30 [k]. Extra units would spread fixed costs over a larger output [app]. Extra sales at the lower price could add enough contribution to exceed the $77,880 given away on the current 6,600 units [an].\n\nAgainst: The cut gives away $77,880 on existing sales before any new customer appears [k], whereas the $55,940 promotion keeps $90.75 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Kirkstone Climbing Gear with less cash for future promotion [an].\n\nConclusion: Overall, Kirkstone Climbing Gear should spend the $55,940 on promotion and hold $90.75 [eval]. The market is already price-led and a 13% cut is easy to copy, while advertising and display support the 17.8% share [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A price cut narrows the gap with the rival and can win volume quickly",
@@ -278531,7 +278527,7 @@
       "The $55,940 promotion keeps $90.75 and supports the 17.8% share"
      ],
      "analysis_max_2": [
-      "If demand is elastic, extra contribution exceeds the $77,880 given away on current sales",
+      "Extra contribution from higher volume could exceed the $77,880 given away on current sales",
       "A further rival cut leaves both firms with lower margins and less cash for future promotion"
      ],
      "evaluation_max_2": [
@@ -278994,7 +278990,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Orchardgate Cider should cut its price by 16% to $5.80 or spend $5,670 on the promotion. Do you think the partners should go ahead with the price cut? Justify your answer.",
-    "model_answer": "For: A cut to $5.80 is visible immediately and narrows the gap with the rival at $5.66 [k]. Extra units would spread fixed costs over a larger output [app]. If demand is elastic, the extra contribution can exceed the $8,140 given away on the current 7,400 units [an].\n\nAgainst: The cut gives away $8,140 on existing sales before any new customer appears [k], whereas the $5,670 promotion keeps $6.90 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Orchardgate Cider with less cash for future promotion [an].\n\nConclusion: Overall, Orchardgate Cider should spend the $5,670 on promotion and hold $6.90 [eval]. The market is already price-led and a 16% cut is easy to copy, while advertising and display support the 19.2% share [eval].",
+    "model_answer": "For: A cut to $5.80 is visible immediately and narrows the gap with the rival at $5.66 [k]. Extra units would spread fixed costs over a larger output [app]. Extra sales at the lower price could add enough contribution to exceed the $8,140 given away on the current 7,400 units [an].\n\nAgainst: The cut gives away $8,140 on existing sales before any new customer appears [k], whereas the $5,670 promotion keeps $6.90 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Orchardgate Cider with less cash for future promotion [an].\n\nConclusion: Overall, Orchardgate Cider should spend the $5,670 on promotion and hold $6.90 [eval]. The market is already price-led and a 16% cut is easy to copy, while advertising and display support the 19.2% share [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A cut to $5.80 closes the gap with the rival at $5.66",
@@ -279005,7 +279001,7 @@
       "The $5,670 promotion keeps $6.90 and supports the 19.2% share"
      ],
      "analysis_max_2": [
-      "Extra volume at $5.80 spreads fixed costs over more cases if demand is elastic",
+      "Extra volume at $5.80 spreads fixed costs over more cases",
       "The rival can cut again, leaving lower margins and less cash for future promotion"
      ],
      "evaluation_max_2": [
@@ -279468,7 +279464,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Tarnbrook Cheese should cut its price by 7% to $26.04 or spend $23,480 on the promotion. Do you think the partners should go ahead with the price cut? Justify your answer.",
-    "model_answer": "For: A cut to $26.04 is visible immediately and narrows the gap with the rival at $25.48 [k]. Extra units would spread fixed costs over a larger output [app]. If demand is elastic, the extra contribution can exceed the $16,072 given away on the current 8,200 units [an].\n\nAgainst: The cut gives away $16,072 on existing sales before any new customer appears [k], whereas the $23,480 promotion keeps $28 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Tarnbrook Cheese with less cash for future promotion [an].\n\nConclusion: Overall, Tarnbrook Cheese should spend the $23,480 on promotion and hold $28 [eval]. The market is already price-led and a 7% cut is easy to copy, while advertising and display support the 20.6% share [eval].",
+    "model_answer": "For: A cut to $26.04 is visible immediately and narrows the gap with the rival at $25.48 [k]. Extra units would spread fixed costs over a larger output [app]. Extra sales at the lower price could add enough contribution to exceed the $16,072 given away on the current 8,200 units [an].\n\nAgainst: The cut gives away $16,072 on existing sales before any new customer appears [k], whereas the $23,480 promotion keeps $28 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Tarnbrook Cheese with less cash for future promotion [an].\n\nConclusion: Overall, Tarnbrook Cheese should spend the $23,480 on promotion and hold $28 [eval]. The market is already price-led and a 7% cut is easy to copy, while advertising and display support the 20.6% share [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A cut to $26.04 closes the gap with the rival at $25.48",
@@ -279479,7 +279475,7 @@
       "The $23,480 promotion holds $28 and supports the 20.6% share"
      ],
      "analysis_max_2": [
-      "Extra volume at $26.04 spreads fixed costs if demand is elastic",
+      "Extra volume at $26.04 spreads fixed costs over more units",
       "A rival cut would leave lower margins and less cash for promotion"
      ],
      "evaluation_max_2": [
@@ -279942,7 +279938,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Yewfield Bathrooms should cut its price by 10% to $52.88 or spend $36,800 on the promotion. Do you think the partners should go ahead with the price cut? Justify your answer.",
-    "model_answer": "For: A cut to $52.88 is visible immediately and narrows the gap with the rival at $46.41 [k]. Extra units would spread fixed costs over a larger output [app]. If demand is elastic, the extra contribution can exceed the $52,830 given away on the current 9,000 units [an].\n\nAgainst: The cut gives away $52,830 on existing sales before any new customer appears [k], whereas the $36,800 promotion keeps $58.75 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Yewfield Bathrooms with less cash for future promotion [an].\n\nConclusion: Overall, Yewfield Bathrooms should spend the $36,800 on promotion and hold $58.75 [eval]. The market is already price-led and a 10% cut is easy to copy, while advertising and display support the 22.0% share [eval].",
+    "model_answer": "For: A cut to $52.88 is visible immediately and narrows the gap with the rival at $46.41 [k]. Extra units would spread fixed costs over a larger output [app]. Extra sales at the lower price could add enough contribution to exceed the $52,830 given away on the current 9,000 units [an].\n\nAgainst: The cut gives away $52,830 on existing sales before any new customer appears [k], whereas the $36,800 promotion keeps $58.75 and can build lasting awareness [app]. The rival can respond with a further cut, leaving both firms with lower margins and Yewfield Bathrooms with less cash for future promotion [an].\n\nConclusion: Overall, Yewfield Bathrooms should spend the $36,800 on promotion and hold $58.75 [eval]. The market is already price-led and a 10% cut is easy to copy, while advertising and display support the 22.0% share [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "A cut to $52.88 closes the gap with the rival at $46.41",
@@ -279953,7 +279949,7 @@
       "The $36,800 promotion holds $58.75 and supports 22.0% share"
      ],
      "analysis_max_2": [
-      "Extra volume at $52.88 spreads fixed costs if demand is elastic",
+      "Extra volume at $52.88 spreads fixed costs over more units",
       "A rival cut leaves lower margins and less cash for promotion"
      ],
      "evaluation_max_2": [
@@ -281123,7 +281119,7 @@
     "part": "c",
     "mark_value": 6,
     "question_text": "Explain two reasons why price skimming may suit Larkmere's new kitchen range.",
-    "model_answer": "Point 1: Demand for a new design is likely to be inelastic among buyers who want quartz worktops before others have them, so a $14,500 price can earn a high margin on each of the 40 kitchens [an]. That margin helps recover the design and tooling costs of the range.\n\nPoint 2: Skimming leaves room to cut the price later. Once early buyers have paid $14,500, Larkmere can drop to $11,800 to attract customers who compare it with rivals at $12,200, extending the life of the range without a redesign [an].",
+    "model_answer": "Point 1: Early buyers who want quartz worktops before others have them will pay a premium for the new design, so a $14,500 price can earn a high margin on each of the 40 kitchens [an]. That margin helps recover the design and tooling costs of the range.\n\nPoint 2: Skimming leaves room to cut the price later. Once early buyers have paid $14,500, Larkmere can drop to $11,800 to attract customers who compare it with rivals at $12,200, extending the life of the range without a redesign [an].",
     "mark_scheme": {
      "knowledge_max_2": [
       "Early buyers may pay a premium for novelty",
@@ -398035,7 +398031,7 @@
     "part": "d",
     "mark_value": 8,
     "question_text": "Consider whether Pemberly Confectionery Ltd should raise the price of each bar to $1.35. Do you think it should? Justify your answer.",
-    "model_answer": "For: Rising input costs push firms to raise prices [k]. Cocoa is up 18% and inflation is 7.4%, so $1.35 protects the margin on 4,000,000 bars [app], and chocolate is fairly price inelastic so many shoppers will pay 15 cents more [an].\n\nAgainst: Powerful retailers can block price rises [k]. Two supermarkets want unchanged $1.20 shelf prices and rivals may hold $1.20 [app], so a 12.5% rise could cut volume and lose shelf space [an].\n\nConclusion: Raise the price only if both supermarkets accept it [eval]. Losing shelf space would cost more than the extra margin from $1.35 bars [eval].",
+    "model_answer": "For: Rising input costs push firms to raise prices [k]. Cocoa is up 18% and inflation is 7.4%, so $1.35 protects the margin on 4,000,000 bars [app], and strong brand loyalty means many shoppers will accept the 15 cents rise [an].\n\nAgainst: Powerful retailers can block price rises [k]. Two supermarkets want unchanged $1.20 shelf prices and rivals may hold $1.20 [app], so a 12.5% rise could cut volume and lose shelf space [an].\n\nConclusion: Raise the price only if both supermarkets accept it [eval]. Losing shelf space would cost more than the extra margin from $1.35 bars [eval].",
     "mark_scheme": {
      "knowledge_max_2": [
       "Rising input costs justify a higher price.",
@@ -398046,7 +398042,7 @@
       "Two supermarkets press for unchanged $1.20 shelf prices."
      ],
      "analysis_max_2": [
-      "Chocolate is fairly inelastic so many shoppers accept a small rise.",
+      "Brand loyalty means many shoppers accept a small price rise.",
       "A 12.5% rise risks losing listings to rivals."
      ],
      "evaluation_max_2": [
@@ -424448,7 +424444,7 @@
       "12 camps and 280 staff"
      ],
      "analysis_max_2": [
-      "Demand elasticity determines revenue",
+      "Price rises may reduce bookings and revenue",
       "Ethical reputation affects repeat bookings"
      ]
     },
@@ -440028,7 +440024,7 @@
     "model_answer": "Point 1: Demand for luxury goods falls sharply [k]. A 2.4% fall in income per head and 13% lower jewellery sales show buyers postponing discretionary purchases [app], so each of the four shops sells fewer high-value rings [an].\n\nPoint 2: Fixed salaries become harder to cover [k]. Revenue has dropped $624,000 while 18 staff remain on fixed pay [app], so labour costs take a larger share of a smaller turnover [an].",
     "mark_scheme": {
      "knowledge_max_2": [
-      "Luxury demand is income-elastic",
+      "Demand for luxury goods falls when incomes fall",
       "Fixed costs weigh more when revenue falls"
      ],
      "application_max_2": [

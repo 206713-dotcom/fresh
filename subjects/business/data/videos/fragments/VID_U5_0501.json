@@ -1,0 +1,772 @@
+{
+  "video_id": "VID_U5_0501",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.5.1",
+  "chapter_title": "Profitability",
+  "video_title": "Bigger Profit Is Not Better Profitability",
+  "target_duration_sec": 260,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the concept of profitability and why profit figures alone cannot compare businesses",
+    "Calculate gross profit margin, profit margin and return on capital employed",
+    "Interpret changes in profitability ratios over time and between businesses of different size"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Ninety Thousand Pounds, Good Or Bad?",
+      "on_screen_labels": [
+        "Alderleaf Tea Co., nine staff",
+        "Profit: £90,000 this year",
+        "Brackwell Markets profit: £240,000",
+        "Bigger profit, better business?",
+        "Profitability compares profit with scale"
+      ],
+      "animation_directives": {
+        "layout": "animated_shop_scene_with_side_question_stack",
+        "elements": [
+          {
+            "type": "icon_tea_works",
+            "id": "alderleaf",
+            "label": "Alderleaf Tea Co.",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "profit_small",
+            "label": "Alderleaf profit",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 90000,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "profit_big",
+            "label": "Brackwell profit",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 240000,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "question",
+            "label": "Is a small profit worse?",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_push_in_from_tea_packing_line_to_the_two_profit_counters",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Open on the packing room as the last tea tins are sealed"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Run Alderleaf's profit counter up to ninety thousand pounds"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Drop Brackwell's two hundred forty thousand beside it and flash a question mark"
+          }
+        ]
+      },
+      "voiceover_script": "Nadia runs Alderleaf Tea Co., a tea packer with nine staff. This year it made ninety thousand pounds of profit. She is proud, until she hears that Brackwell Markets made two hundred and forty thousand pounds. Is her result better or worse? Profit on its own cannot answer that. Profitability compares profit with the size of the business.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "profitability",
+        "profit"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Profit Size Against Business Size",
+      "on_screen_labels": [
+        "Alderleaf: £90,000 profit, £480,000 sales",
+        "Brackwell: £240,000 profit, £2,400,000 sales",
+        "Alderleaf keeps 18.75p per £1",
+        "Brackwell keeps 10p per £1",
+        "Ratios strip out the size"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_two_business_columns",
+        "elements": [
+          {
+            "type": "price_bar",
+            "id": "alder_sales",
+            "label": "Alderleaf sales £480,000",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 480000,
+            "prefix": "£"
+          },
+          {
+            "type": "profit_bar",
+            "id": "alder_profit",
+            "label": "Profit slice £90,000",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 90000,
+            "prefix": "£"
+          },
+          {
+            "type": "price_bar",
+            "id": "brackwell_sales",
+            "label": "Brackwell sales £2,400,000",
+            "color": "#6C3483",
+            "from": 0,
+            "to": 2400000,
+            "prefix": "£"
+          },
+          {
+            "type": "profit_bar",
+            "id": "brackwell_profit",
+            "label": "Profit slice £240,000",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 240000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_across_the_two_columns_then_zoom_the_profit_slices",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Grow the two sales bars to very different heights"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Mark the profit slice inside each sales bar"
+          },
+          {
+            "at_sec": 45,
+            "directive": "Shrink both bars to the same width so only the slices differ"
+          }
+        ]
+      },
+      "voiceover_script": "Look at both businesses side by side. Alderleaf Tea earns ninety thousand pounds from sales of four hundred and eighty thousand. Brackwell Markets earns two hundred and forty thousand from sales of two point four million. Brackwell's profit is nearly three times bigger. Yet Alderleaf keeps eighteen point seven five pence in every pound of sales, while Brackwell keeps only ten pence.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "profitability",
+        "profit",
+        "revenue"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "One Funnel, Two Different Profits",
+      "on_screen_labels": [
+        "Revenue £480,000",
+        "Cost of sales £180,000",
+        "Gross profit £300,000",
+        "Expenses £210,000",
+        "Profit £90,000"
+      ],
+      "animation_directives": {
+        "layout": "vertical_funnel_with_five_stages",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "revenue",
+            "label": "Revenue £480,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "cost_of_sales",
+            "label": "Less cost of sales £180,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "gross_profit",
+            "label": "Gross profit £300,000",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "expenses",
+            "label": "Less expenses £210,000",
+            "color": "#6C3483"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "profit",
+            "label": "Profit £90,000",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "follow_the_funnel_downward_and_settle_on_the_profit_stage",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Pour the revenue band into the top of the funnel"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Scoop out cost of sales and label what is left gross profit"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Scoop out expenses and catch the profit of ninety thousand below"
+          }
+        ]
+      },
+      "voiceover_script": "Both ratios come from the same funnel of numbers. Alderleaf's revenue is four hundred and eighty thousand pounds. Take away cost of sales, the tea, tins and cartons worth one hundred and eighty thousand, and gross profit of three hundred thousand remains. Then expenses such as rent, wages and advertising, two hundred and ten thousand, leave profit of ninety thousand.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "gross profit",
+        "profit",
+        "revenue",
+        "cost of sales"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Gross Profit Margin",
+      "on_screen_labels": [
+        "Gross profit / revenue x 100",
+        "£300,000 / £480,000 x 100",
+        "Gross profit margin = 62.5%",
+        "62.5p per £1 before expenses"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_value_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "gpm_formula",
+            "label": "Gross profit / revenue x 100",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "price_bar",
+            "id": "gpm_gross",
+            "label": "Gross profit £300,000",
+            "color": "#16A085",
+            "from": 0,
+            "to": 300000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "gpm_revenue",
+            "label": "Revenue £480,000",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 480000,
+            "prefix": "£"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "gpm_result",
+            "label": "Gross profit margin",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 62.5,
+            "suffix": "%"
+          }
+        ],
+        "camera_motion": "zoom_into_the_division_then_track_the_dial_to_its_answer",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Type the formula with gross profit above revenue"
+          },
+          {
+            "at_sec": 87,
+            "directive": "Substitute three hundred thousand over four hundred and eighty thousand"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Spin the dial to sixty two point five per cent and ring it"
+          }
+        ]
+      },
+      "voiceover_script": "First ratio: the gross profit margin. Divide gross profit by revenue, then multiply by one hundred. Three hundred thousand divided by four hundred and eighty thousand is zero point six two five. Multiply by one hundred and the margin is sixty two point five per cent. So Alderleaf keeps sixty two and a half pence from every pound of sales before expenses.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "gross profit margin",
+        "gross profit",
+        "revenue"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 130,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Profit Margin",
+      "on_screen_labels": [
+        "Profit / revenue x 100",
+        "£90,000 / £480,000 x 100",
+        "Profit margin = 18.75%",
+        "Always below the 62.5% gross margin"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_stacked_margin_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "pm_formula",
+            "label": "Profit / revenue x 100",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "price_bar",
+            "id": "pm_profit",
+            "label": "Profit £90,000",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 90000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "pm_revenue",
+            "label": "Revenue £480,000",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 480000,
+            "prefix": "£"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "pm_result",
+            "label": "Profit margin",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 18.75,
+            "suffix": "%"
+          }
+        ],
+        "camera_motion": "crossfade_from_the_gross_margin_dial_then_zoom_the_new_dial",
+        "visual_beats": [
+          {
+            "at_sec": 104,
+            "directive": "Swap gross profit for profit in the formula panel"
+          },
+          {
+            "at_sec": 113,
+            "directive": "Substitute ninety thousand over four hundred and eighty thousand"
+          },
+          {
+            "at_sec": 122,
+            "directive": "Show the dial stopping at eighteen point seven five per cent under the old sixty two point five"
+          }
+        ]
+      },
+      "voiceover_script": "Second ratio: the profit margin. Divide profit by revenue and multiply by one hundred. Ninety thousand divided by four hundred and eighty thousand, times one hundred, gives eighteen point seven five per cent. Notice the drop. Expenses consumed the difference between sixty two point five and eighteen point seven five, so the profit margin is always the smaller figure.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "profit margin",
+        "profit",
+        "expenses"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 156,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Return On Capital Employed",
+      "on_screen_labels": [
+        "ROCE = profit / capital employed x 100",
+        "Alderleaf: £90,000 / £360,000 = 25%",
+        "Brackwell: £240,000 / £1,200,000 = 20%",
+        "Return earned on every £100 invested"
+      ],
+      "animation_directives": {
+        "layout": "paired_column_chart_with_formula_strip",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "roce_formula",
+            "label": "Profit / capital employed x 100",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "bar_chart",
+            "id": "roce_bars",
+            "label": "ROCE by business",
+            "color": "#1F6FEB",
+            "series": [
+              25,
+              20
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "roce_alderleaf",
+            "label": "Alderleaf ROCE",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 25,
+            "suffix": "%"
+          },
+          {
+            "type": "animated_counter",
+            "id": "roce_brackwell",
+            "label": "Brackwell ROCE",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 20,
+            "suffix": "%"
+          },
+          {
+            "type": "highlight_box",
+            "id": "roce_meaning",
+            "label": "£25 a year per £100 employed",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "grow_both_columns_then_zoom_onto_the_taller_alderleaf_bar",
+        "visual_beats": [
+          {
+            "at_sec": 130,
+            "directive": "Lay the ROCE formula across the top of the chart"
+          },
+          {
+            "at_sec": 139,
+            "directive": "Build Alderleaf's column from ninety thousand over three hundred sixty thousand to twenty five per cent"
+          },
+          {
+            "at_sec": 148,
+            "directive": "Build Brackwell's column from two hundred forty thousand over one point two million to twenty per cent"
+          }
+        ]
+      },
+      "voiceover_script": "Third ratio: return on capital employed, or ROCE. Profit is ninety thousand and the capital tied up in the business is three hundred and sixty thousand. Ninety thousand divided by three hundred and sixty thousand, times one hundred, equals twenty five per cent. Brackwell earns twenty per cent. Small Alderleaf actually gets a bigger return from every pound invested.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "return on capital employed",
+        "profit",
+        "capital employed"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 156,
+      "end_sec": 182,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Year Two: Profit Up, ROCE Down",
+      "on_screen_labels": [
+        "Year 2 revenue: £500,000",
+        "Profit £90,000 to £110,000",
+        "Profit margin 18.75% to 22%",
+        "Capital employed £360,000 to £550,000",
+        "ROCE 25% to 20%"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_year_timeline_with_moving_ratio_tags",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "year_one",
+            "label": "Year 1",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "new_packing_room",
+            "label": "New packing room bought",
+            "color": "#6C3483"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "year_two",
+            "label": "Year 2",
+            "color": "#16A085"
+          },
+          {
+            "type": "animated_counter",
+            "id": "profit_trend",
+            "label": "Profit",
+            "color": "#2E8B57",
+            "from": 90000,
+            "to": 110000,
+            "prefix": "£"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "roce_trend",
+            "label": "ROCE falls",
+            "color": "#C0392B",
+            "from": 25,
+            "to": 20,
+            "suffix": "%"
+          }
+        ],
+        "camera_motion": "track_right_along_the_years_then_drop_to_the_roce_dial",
+        "visual_beats": [
+          {
+            "at_sec": 156,
+            "directive": "Stand the Year 1 tags at eighteen point seven five and twenty five per cent"
+          },
+          {
+            "at_sec": 165,
+            "directive": "Plant the packing room marker and push capital employed to five hundred fifty thousand"
+          },
+          {
+            "at_sec": 174,
+            "directive": "Lift the profit margin tag to twenty two while the ROCE dial slides to twenty"
+          }
+        ]
+      },
+      "voiceover_script": "Now watch Alderleaf's next year, because interpretation matters more than the calculation. Sales rise to five hundred thousand and profit climbs to one hundred and ten thousand, so the profit margin improves from eighteen point seven five to twenty two per cent. Yet capital employed jumps to five hundred and fifty thousand after a new packing room. ROCE now reads only twenty per cent.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "profit margin",
+        "return on capital employed",
+        "capital employed",
+        "profitability"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 182,
+      "end_sec": 208,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Three Ratios, Two Businesses",
+      "on_screen_labels": [
+        "Gross margin: 62.5% against 45%",
+        "Profit margin: 18.75% against 10%",
+        "ROCE: 25% against 20%",
+        "One scale, two very different businesses"
+      ],
+      "animation_directives": {
+        "layout": "percentage_axis_with_two_revealed_ratio_lines",
+        "elements": [
+          {
+            "type": "curve_line",
+            "id": "alderleaf_line",
+            "label": "Alderleaf 62.5, 18.75, 25",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "curve_line",
+            "id": "brackwell_line",
+            "label": "Brackwell 45, 10, 20",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "axis_label",
+            "id": "axis_gross",
+            "label": "Gross profit margin",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "axis_label",
+            "id": "axis_profit",
+            "label": "Profit margin",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "axis_label",
+            "id": "axis_roce",
+            "label": "ROCE",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "draw_both_lines_left_to_right_then_pull_back_to_the_full_shape",
+        "visual_beats": [
+          {
+            "at_sec": 182,
+            "directive": "Rule a percentage axis from zero to seventy"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Reveal Alderleaf's line dipping then rising across the three ratios"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Draw Brackwell's lower line and shade the gap between the two"
+          }
+        ]
+      },
+      "voiceover_script": "Plot all three ratios on one set of axes and the story is clear. Alderleaf's gross profit margin of sixty two point five per cent beats Brackwell's forty five. Its profit margin of eighteen point seven five is nearly double Brackwell's ten. Even ROCE favours Alderleaf, twenty five against twenty. Ratios make a tiny firm and a chain comparable.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "gross profit margin",
+        "profit margin",
+        "return on capital employed",
+        "profitability"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 208,
+      "end_sec": 234,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Reading The Ratios",
+      "on_screen_labels": [
+        "Profit margin up: 18.75% to 22%",
+        "Gross margin down: 62.5% to 60%",
+        "ROCE down to 20% on new capital",
+        "Read the trend, then ask why"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_gain_right_red_warning",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "gain",
+            "label": "Profit margin rises to 22%",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "warning",
+            "label": "Gross margin slips to 60%",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "roce_watch",
+            "label": "ROCE 25% to 20%",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Judge all three together",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "fill_the_green_panel_then_swipe_to_the_red_panel_and_widen_to_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 208,
+            "directive": "Fill the green panel with the rising profit margin"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Fill the red panel with the slipping gross margin and the higher cost of tea"
+          },
+          {
+            "at_sec": 226,
+            "directive": "Tilt the scale as the ROCE tag drops to twenty per cent"
+          }
+        ]
+      },
+      "voiceover_script": "So is year two good or bad? On the plus side, the profit margin rises to twenty two per cent, so more of every pound of sales reaches the bottom line. On the caution side, the gross profit margin slipped from sixty two point five to sixty, and ROCE fell to twenty. Read the pattern and ask why each ratio moved.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "profit margin",
+        "gross profit margin",
+        "return on capital employed"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 234,
+      "end_sec": 260,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Match The Three Ratios",
+      "on_screen_labels": [
+        "Pemberley Pet Foods: revenue £200,000",
+        "Gross profit £60,000",
+        "Profit £16,000",
+        "Capital employed £80,000",
+        "Which ratio statement is correct?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bars",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Four figures, three ratios",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "quiz_pm",
+            "label": "Profit margin",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 8,
+            "suffix": "%"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "quiz_gpm",
+            "label": "Gross profit margin",
+            "color": "#16A085",
+            "from": 0,
+            "to": 30,
+            "suffix": "%"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "quiz_roce",
+            "label": "ROCE",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 20,
+            "suffix": "%"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_three_dials",
+        "visual_beats": [
+          {
+            "at_sec": 234,
+            "directive": "Deal the four Pemberley figures onto the quiz card"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Spin the three dials to thirty, eight and twenty per cent"
+          },
+          {
+            "at_sec": 252,
+            "directive": "Light up the option that matches all three dials"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test yourself. Pemberley Pet Foods has revenue of two hundred thousand, gross profit of sixty thousand, profit of sixteen thousand and capital employed of eighty thousand. Its gross profit margin is thirty per cent, its profit margin is eight and ROCE is twenty. Pick the statement that matches those three figures.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "gross profit margin",
+        "profit margin",
+        "return on capital employed",
+        "capital employed"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Pemberley Pet Foods has revenue £200,000, gross profit £60,000, profit £16,000 and capital employed £80,000. Which statement is correct?",
+    "options": [
+      "Its profit margin is 8% and its ROCE is 20%",
+      "Its gross profit margin is 16% and its ROCE is 8%",
+      "Its profit margin is 20% and its gross profit margin is 80%",
+      "Its ROCE is 30% and its profit margin is 30%"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "Pemberley's four figures line the top of the panel. The profit of £16,000 drops onto the £200,000 revenue bar and the profit margin dial stops at 8%, lighting green. The same £16,000 then slides onto the £80,000 capital employed bar, where the ROCE dial stops at 20%. Each wrong option flashes red as its mismatched figure is highlighted, and the gross profit margin dial is shown at 30% so all three ratios sit side by side."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

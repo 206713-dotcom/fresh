@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcBiz full voiceover script</title>
+<style>
+body{margin:0;background:#0b1220;color:#e8eef8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
+h1{font-size:24px;margin:0 0 6px}
+p{color:#9fb4cc;margin:0 0 14px;font-size:13px}
+input{width:100%;max-width:520px;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#13233a;color:#e8eef8;font-size:14px}
+pre{white-space:pre-wrap;word-wrap:break-word;background:#101b2e;border:1px solid #273a56;border-radius:14px;padding:18px;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:calc(100vh - 150px);overflow:auto}
+</style>
+</head>
+<body>
+<h1>Full voiceover script</h1>
+<p>Every spoken line for all 86 videos. Type a video id or a word to filter.</p>
+<input id="q" placeholder="Search e.g. VID_U1_0101 or opportunity cost">
+<pre id="out">Loading…</pre>
+<script>
+fetch('./dev/FULL_SCRIPT.md').then(r=>r.text()).then(t=>{
+  const out=document.getElementById('out'), q=document.getElementById('q');
+  out.textContent=t;
+  q.addEventListener('input',function(){
+    const s=q.value.toLowerCase().trim();
+    if(!s){out.textContent=t;return;}
+    const blocks=t.split(/\n(?=## VID_)/);
+    out.textContent=blocks.filter(b=>b.toLowerCase().includes(s)).join('\n\n');
+  });
+}).catch(e=>{document.getElementById('out').textContent='Could not load script: '+e.message});
+</script>
+</body>
+</html>

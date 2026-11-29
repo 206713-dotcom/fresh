@@ -1,0 +1,694 @@
+{
+  "video_id": "VID_U3_0303",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.3.3",
+  "chapter_title": "Distribution channels: direct to customers, through retailers, wholesalers, agents; advantages/disadvantages; recommend and justify",
+  "video_title": "Getting the Lamp to the Customer",
+  "target_duration_sec": 255,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe direct and indirect distribution channels for a product",
+    "Explain the advantages and disadvantages of retailers, wholesalers and agents",
+    "Calculate a final shop price from a producer price and retailer margin",
+    "Recommend and justify a distribution channel for a given situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Harbour Lamps Has a Delivery Problem",
+      "on_screen_labels": [
+        "Harbour Lamps, Bristol workshop",
+        "Orders from across the country",
+        "Problem: packing and posting",
+        "Choose a distribution channel"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "workshop",
+            "label": "Harbour Lamps workshop",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "parcels",
+            "label": "Parcels to pack",
+            "color": "#E8A33D",
+            "from": 2,
+            "to": 20,
+            "suffix": " parcels"
+          },
+          {
+            "type": "decision_node",
+            "id": "route",
+            "label": "Route to customer",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_workshop_to_growing_parcel_pile",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the small Bristol workshop making ceramic lamps"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Run the parcel counter up and scatter order slips across the map"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Flash the choice node and label the distribution channel decision"
+          }
+        ]
+      },
+      "voiceover_script": "Meet Harbour Lamps, a small Bristol workshop making ceramic table lamps. Orders are arriving from all over the country, but the owner cannot pack and post every parcel herself. Shop buyers like the lamps but will not stock an unknown name. Her problem is simple: how does the lamp reach the customer? She must choose a distribution channel before the busy season starts.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "distribution channel",
+        "producer",
+        "customer",
+        "intermediary"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Four Routes from Maker to Customer",
+      "on_screen_labels": [
+        "Direct: producer to customer",
+        "Retailer: buys and sells to public",
+        "Wholesaler: buys in bulk, breaks bulk",
+        "Agent: arranges sales, no ownership"
+      ],
+      "animation_directives": {
+        "layout": "central_producer_with_four_branch_paths",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "producer",
+            "label": "Harbour Lamps",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "direct",
+            "label": "Direct to customer",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_node",
+            "id": "retailer",
+            "label": "Retailer",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "wholesaler",
+            "label": "Wholesaler then retailer",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "flow_node",
+            "id": "agent",
+            "label": "Agent",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_pan_along_the_four_branching_channel_paths",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Place Harbour Lamps at the centre and draw the short direct path"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Grow the retailer and wholesaler paths with shop and warehouse icons"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Add the agent path and fade in the no ownership label"
+          }
+        ]
+      },
+      "voiceover_script": "A distribution channel is the route a product takes from producer to customer. The shortest route is direct, from maker to customer. Longer routes use intermediaries. A retailer buys goods and sells them to the public. A wholesaler buys in bulk and breaks bulk into smaller orders for shops. An agent arranges sales for a producer without owning the goods. The right route affects cost, control and customer reach.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "distribution channel",
+        "direct to customers",
+        "retailer",
+        "wholesaler",
+        "agent"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 77,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Direct to Customers: Control Versus Workload",
+      "on_screen_labels": [
+        "Direct: maker to customer",
+        "Advantage: full margin and control",
+        "Advantage: direct customer feedback",
+        "Disadvantage: packing and delivery load"
+      ],
+      "animation_directives": {
+        "layout": "causal_chain_from_direct_path_to_two_outcome_boxes",
+        "elements": [
+          {
+            "type": "path_node",
+            "id": "direct_path",
+            "label": "Website or market stall",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "control",
+            "label": "Full margin and control",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "feedback",
+            "label": "First hand feedback",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "workload",
+            "label": "Packing, posting and returns",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_direct_path_into_the_outcome_boxes",
+        "visual_beats": [
+          {
+            "at_sec": 51,
+            "directive": "Draw the direct arrow from the workshop to the customer"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Fill the green control and feedback boxes one after the other"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Pile parcels into the red workload box and slow the arrow"
+          }
+        ]
+      },
+      "voiceover_script": "Selling direct means the maker deals with the customer, often through a website or at a market stall. The big advantage is control. Harbour Lamps sets the price, keeps the full margin and hears feedback first hand. It also avoids paying a retailer or wholesaler. The disadvantage is workload. Packing, delivery, returns and customer questions all land on the workshop, and reaching distant buyers can be slow and costly.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "direct to customers",
+        "margin",
+        "customer feedback",
+        "workload"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 77,
+      "end_sec": 102,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Through a Retailer: Reach Versus Margin",
+      "on_screen_labels": [
+        "Retailer buys and sells to the public",
+        "Advantage: reach and display",
+        "Disadvantage: retailer adds a margin",
+        "Risk: shop may drop the line"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "shopfront_icon",
+            "id": "shop",
+            "label": "High street shop",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "reach",
+            "label": "Regular customers and display",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "margin",
+            "label": "Retailer takes a margin",
+            "color": "#C0392B"
+          },
+          {
+            "type": "warning_flag",
+            "id": "delist",
+            "label": "Slow seller may be dropped",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_from_shopfront_to_margin_panel",
+        "visual_beats": [
+          {
+            "at_sec": 77,
+            "directive": "Draw the shopfront and a flow of shoppers into the shop"
+          },
+          {
+            "at_sec": 86,
+            "directive": "Fill the green reach panel with regular customer icons"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Slice a margin from the price bar and raise the warning flag"
+          }
+        ]
+      },
+      "voiceover_script": "Through a retailer, the workshop sells to a shop which then sells to the public. The shop takes a margin, but it displays the stools and reaches shoppers the maker cannot. The producer loses some control over presentation. For mass-market furniture, that reach is usually worth the margin.",
+      "word_count": 48,
+      "syllabus_concepts_tagged": [
+        "retailer",
+        "intermediary",
+        "margin",
+        "customer reach"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 128,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Through a Wholesaler: Bulk Breaking",
+      "on_screen_labels": [
+        "Wholesaler buys a large order",
+        "Breaks bulk into shop-sized orders",
+        "Advantage: storage, fewer deliveries",
+        "Disadvantage: another margin"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_warehouse_right_delivery_comparison",
+        "elements": [
+          {
+            "type": "warehouse_icon",
+            "id": "warehouse",
+            "label": "Bulk store",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "break_bulk_arrows",
+            "id": "split",
+            "label": "One crate to many shop orders",
+            "color": "#16A085"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "few_deliveries",
+            "label": "Few large deliveries",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "extra_margin",
+            "label": "Wholesaler margin",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_warehouse_racks_to_the_split_delivery_van",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Show one large crate arriving at the warehouse"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Split the crate into many small shop parcels and load a van"
+          },
+          {
+            "at_sec": 120,
+            "directive": "Trim the producer price bar by the wholesaler margin"
+          }
+        ]
+      },
+      "voiceover_script": "A wholesaler sits between the maker and the retailer. It buys a large order, stores it, then breaks it into smaller lots for many shops. The maker saves time and storage. A wholesaler takes its own margin, and the maker sits further from the final customer.",
+      "word_count": 46,
+      "syllabus_concepts_tagged": [
+        "wholesaler",
+        "bulk breaking",
+        "storage",
+        "margin"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 128,
+      "end_sec": 153,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Through an Agent: Contacts Versus Control",
+      "on_screen_labels": [
+        "Agent arranges sales, owns no goods",
+        "Advantage: contacts, commission on sale",
+        "Advantage: no sales staff employed",
+        "Disadvantage: less control and attention"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "person_node",
+            "id": "agent",
+            "label": "Sales agent",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "handshake_icon",
+            "id": "contacts",
+            "label": "Shop and overseas contacts",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "commission",
+            "label": "Commission on sale",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 4,
+            "suffix": " pounds"
+          },
+          {
+            "type": "control_meter",
+            "id": "control",
+            "label": "Producer control falls",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_agent_handshake_to_falling_control_meter",
+        "visual_beats": [
+          {
+            "at_sec": 128,
+            "directive": "Place the agent between Harbour Lamps and a cluster of shops"
+          },
+          {
+            "at_sec": 137,
+            "directive": "Light up the contacts icon and run the commission counter"
+          },
+          {
+            "at_sec": 146,
+            "directive": "Slide the control meter down and show other clients around the agent"
+          }
+        ]
+      },
+      "voiceover_script": "An agent acts for the producer and arranges sales, often to shops or overseas buyers, but does not own the lamps. The advantage is local knowledge and contacts without employing sales staff. Harbour Lamps pays commission only when a sale is made, which helps cash flow. The disadvantage is weaker control. The agent represents several clients and cannot give the lamps full attention, and commission cuts income on each sale.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "agent",
+        "commission",
+        "control",
+        "intermediary"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 153,
+      "end_sec": 179,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Worked Example: From Producer Price to Shop Price",
+      "on_screen_labels": [
+        "Producer price: £40",
+        "Retailer margin: £10",
+        "Shop price: £50",
+        "£40 + £10 = £50"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cash_bars_right",
+        "elements": [
+          {
+            "type": "price_bar",
+            "id": "producer_price",
+            "label": "Producer price £40",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 40,
+            "prefix": "£"
+          },
+          {
+            "type": "margin_bar",
+            "id": "retailer_margin",
+            "label": "Retailer margin £10",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 10,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "shop_price",
+            "label": "Shop price",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 50,
+            "prefix": "£"
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Producer price plus retailer margin",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_addition_and_final_price_counter",
+        "visual_beats": [
+          {
+            "at_sec": 153,
+            "directive": "Grow the blue producer price bar to forty pounds"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Stack the ten pound retailer margin on top of the bar"
+          },
+          {
+            "at_sec": 172,
+            "directive": "Reveal the formula and run the shop price counter to fifty pounds"
+          }
+        ]
+      },
+      "voiceover_script": "Let us follow one lamp through a retailer. Harbour Lamps sells it to the shop for forty pounds. The retailer adds a margin of ten pounds to cover costs and profit. Shop price equals producer price plus retailer margin: forty plus ten equals fifty pounds. The customer pays fifty pounds, the producer gets forty, and the shop keeps ten. No wholesaler is used here, so there is only one margin.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "producer price",
+        "retailer margin",
+        "shop price",
+        "distribution channel"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 179,
+      "end_sec": 204,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Weighing Up Cost, Control and Coverage",
+      "on_screen_labels": [
+        "Compare cost, control and coverage",
+        "Direct: high control, heavy work",
+        "Retailers and wholesalers: reach, margin",
+        "Agents: contacts, weaker control"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_benefits_right_limitations_with_balance_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "benefits",
+            "label": "Control, reach and contacts",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "limitations",
+            "label": "Margins, workload and weaker control",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh the trade off",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 179,
+            "directive": "Fill the green panel with control, reach and contact icons"
+          },
+          {
+            "at_sec": 189,
+            "directive": "Fill the red panel with margin, parcel and low control icons"
+          },
+          {
+            "at_sec": 197,
+            "directive": "Tilt the balance scale towards intermediaries for a small workshop"
+          }
+        ]
+      },
+      "voiceover_script": "So how do you choose? Compare cost, control and coverage. Direct selling keeps the full margin but needs a website and delivery system. Retailers bring reach at the cost of a margin. Wholesalers help with many small shops. Agents bring local knowledge for a commission.",
+      "word_count": 45,
+      "syllabus_concepts_tagged": [
+        "distribution channel",
+        "advantages and disadvantages",
+        "control",
+        "coverage"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 204,
+      "end_sec": 230,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Recommendation for Harbour Lamps",
+      "on_screen_labels": [
+        "Twenty shops, small orders",
+        "No van, no spare staff",
+        "Recommendation: use a wholesaler",
+        "Justification: bulk and storage"
+      ],
+      "animation_directives": {
+        "layout": "scenario_card_left_with_recommendation_highlight_right",
+        "elements": [
+          {
+            "type": "scenario_card",
+            "id": "situation",
+            "label": "Twenty small shop orders",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "warehouse_icon",
+            "id": "chosen",
+            "label": "Wholesaler chosen",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "deliveries",
+            "label": "Workshop deliveries",
+            "color": "#E8A33D",
+            "from": 20,
+            "to": 2,
+            "suffix": " trips"
+          },
+          {
+            "type": "highlight_box",
+            "id": "reason",
+            "label": "Bulk breaking and storage",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "zoom_into_the_wholesaler_recommendation_then_pull_back_to_the_workshop",
+        "visual_beats": [
+          {
+            "at_sec": 204,
+            "directive": "Show twenty order slips and a crossed out delivery van"
+          },
+          {
+            "at_sec": 213,
+            "directive": "Drop one bulk crate into the warehouse and run deliveries down to two trips"
+          },
+          {
+            "at_sec": 222,
+            "directive": "Highlight the wholesaler option and list the justification"
+          }
+        ]
+      },
+      "voiceover_script": "Now apply it. Harbour Lamps has twenty shops asking for small orders and no delivery van. My recommendation is a wholesaler. It will buy in bulk, store the lamps and break bulk into shop-sized orders, so the workshop makes a few large deliveries. That costs a margin, but it frees the owner to make more lamps. Direct selling would overload her, and an agent adds another layer for little gain.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "wholesaler",
+        "bulk breaking",
+        "recommend and justify",
+        "distribution channel"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 230,
+      "end_sec": 255,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Price and Channel Choice",
+      "on_screen_labels": [
+        "Producer £40, retailer margin £10",
+        "Shop price £50",
+        "Choose the right channel",
+        "Name the intermediary"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Producer £40, margin £10",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four channel options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Shop price £50",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 50,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_channel_map",
+        "visual_beats": [
+          {
+            "at_sec": 230,
+            "directive": "Display the price and margin figures beside the four options"
+          },
+          {
+            "at_sec": 239,
+            "directive": "Run the shop price counter to fifty pounds"
+          },
+          {
+            "at_sec": 248,
+            "directive": "Light up the wholesaler option and dim the other three"
+          }
+        ]
+      },
+      "voiceover_script": "Quick check. A producer sells a lamp to a shop for forty pounds, and the shop adds a ten pound margin. What is the shop price? Yes, fifty pounds, because forty plus ten equals fifty. Now think about the channel. Which route gives a small maker bulk orders and storage without employing delivery staff? Choose the option that names the intermediary, then watch the channel light up.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "shop price",
+        "retailer margin",
+        "wholesaler",
+        "distribution channel"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Harbour Lamps has twenty shops wanting small orders, no delivery van and no spare staff. Which distribution channel should it choose?",
+    "options": [
+      "A wholesaler",
+      "Direct selling only",
+      "An agent only",
+      "No intermediary at all"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "One large crate moves from the workshop to a warehouse, then splits into twenty small parcels for the shops. The van and packing icons fade out, and the wholesaler option lights up green while the other three options dim."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

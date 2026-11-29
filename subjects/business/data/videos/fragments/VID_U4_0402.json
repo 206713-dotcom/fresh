@@ -1,0 +1,711 @@
+{
+  "video_id": "VID_U4_0402",
+  "unit_number": 4,
+  "unit_title": "Unit 4: Operations management",
+  "chapter_code": "4.4.2",
+  "chapter_title": "Economies and diseconomies of scale",
+  "video_title": "The Growing Bakery Cost Curve",
+  "target_duration_sec": 264,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain how economies of scale can reduce cost per unit as output expands",
+    "Describe purchasing, marketing, financial, managerial and technical economies of scale",
+    "Explain how poor communication, lack of commitment or loyalty, weak coordination and lack of control create diseconomies of scale"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Sunrise Bakery Faces a Cost Problem",
+      "on_screen_labels": [
+        "Sunrise Bakery, Bristol",
+        "Orders from shops rise",
+        "Small purchases cost more",
+        "Owner handles every job"
+      ],
+      "animation_directives": {
+        "layout": "bakery_shop_front_with_rising_order_cards",
+        "elements": [
+          {
+            "type": "bakery_scene",
+            "id": "bakery",
+            "label": "Sunrise Bakery",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "order_card",
+            "id": "orders",
+            "label": "Rising orders",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cost_chip",
+            "id": "unit_cost",
+            "label": "High cost per loaf",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "push_in_from_shop_front_to_kitchen",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Open on a small Bristol bakery at dawn"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Slide order cards across the counter as demand rises"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Flash flour sacks and a single busy owner"
+          }
+        ]
+      },
+      "voiceover_script": "Sunrise Bakery in Bristol bakes fresh loaves each morning. Orders from local shops keep rising, but each loaf still costs a lot. The owner buys tiny sacks of flour, advertises on a tight budget and handles every job personally. Expansion may reduce cost per loaf, yet it could also create serious problems.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "economies of scale",
+        "diseconomies of scale"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Scale Can Lower Unit Cost",
+      "on_screen_labels": [
+        "Output expands",
+        "Cost per unit falls",
+        "Economies of scale",
+        "Management still matters"
+      ],
+      "animation_directives": {
+        "layout": "graph_panel_with_selected_output_and_cost_labels",
+        "elements": [
+          {
+            "type": "axis_panel",
+            "id": "axes",
+            "label": "Output and unit cost",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "curve_segment",
+            "id": "falling_cost",
+            "label": "Falling cost segment",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "term_marker",
+            "id": "economies_label",
+            "label": "Economies zone",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "draw_graph_left_to_right_then_pause",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Build the output axis from left to right"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Trace a downward cost segment as output expands"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Attach a marker saying economies of scale"
+          }
+        ]
+      },
+      "voiceover_script": "Economies of scale are cost savings that occur as a business expands its output. The graph shows the idea simply: as the scale of production rises, cost per unit falls, because resources are used more fully. Bigger is not automatically cheaper, though. The savings depend on whether the business can manage the larger operation well.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "economies of scale",
+        "scale of production"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 72,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Purchasing Economies",
+      "on_screen_labels": [
+        "Larger orders",
+        "Negotiated supplier price",
+        "Trade discount possible",
+        "Lower cost per loaf"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_flow_from_supplier_to_product",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "supplier",
+            "label": "Supplier",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "bulk_order",
+            "label": "Bulk order",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "discount",
+            "label": "Discount",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_node",
+            "id": "loaf",
+            "label": "Cheaper loaf",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "track_right_through_each_flow_node",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Show small sacks leaving the supplier area"
+          },
+          {
+            "at_sec": 56,
+            "directive": "Expand the order card into bulk deliveries"
+          },
+          {
+            "at_sec": 64,
+            "directive": "Light the discount node and lower the loaf cost chip"
+          }
+        ]
+      },
+      "voiceover_script": "Purchasing economies happen when a business buys materials in larger quantities and negotiates lower supplier prices. Sunrise Bakery can switch from small sacks to bulk deliveries of flour, butter and packaging. Larger orders improve bargaining power and may earn trade discounts. The result is a lower materials cost for every loaf produced.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "purchasing economies",
+        "economies of scale"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 72,
+      "end_sec": 96,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Marketing Economies",
+      "on_screen_labels": [
+        "One advert",
+        "More units sold",
+        "Advertising spread",
+        "Wider reach possible"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_small_shop_versus_wider_distribution",
+        "elements": [
+          {
+            "type": "comparison_panel",
+            "id": "small_shop",
+            "label": "One shop",
+            "color": "#C0392B"
+          },
+          {
+            "type": "comparison_panel",
+            "id": "large_outlets",
+            "label": "More outlets",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "advertising_chip",
+            "id": "advert",
+            "label": "Same advert",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "spread_chip",
+            "id": "spread",
+            "label": "Cost spread",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "wipe_between_panels_and_highlight_spread",
+        "visual_beats": [
+          {
+            "at_sec": 72,
+            "directive": "Show one advert aimed at a single shop"
+          },
+          {
+            "at_sec": 80,
+            "directive": "Open the right panel with many outlets receiving orders"
+          },
+          {
+            "at_sec": 88,
+            "directive": "Animate the advertising cost spreading across units"
+          }
+        ]
+      },
+      "voiceover_script": "Marketing economies come from spreading advertising costs across more units of output. A local advert costs roughly the same whether one small shop or many larger outlets sell the bread. When sales are higher, that advertising expense supports more products. A larger business may also access better marketing expertise and wider reach.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "marketing economies",
+        "economies of scale"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 96,
+      "end_sec": 120,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Financial Economies",
+      "on_screen_labels": [
+        "Steady sales",
+        "Lender confidence",
+        "Better loan terms",
+        "Cheaper finance"
+      ],
+      "animation_directives": {
+        "layout": "vertical_funnel_from_business_size_to_interest",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "sales",
+            "label": "Steady sales",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "confidence",
+            "label": "Lender confidence",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "terms",
+            "label": "Better terms",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "result_panel",
+            "id": "interest",
+            "label": "Lower interest",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "descend_through_funnel_then_zoom_to_result",
+        "visual_beats": [
+          {
+            "at_sec": 96,
+            "directive": "Pour sales cards into the funnel"
+          },
+          {
+            "at_sec": 104,
+            "directive": "Light the lender confidence stage"
+          },
+          {
+            "at_sec": 112,
+            "directive": "Reveal better terms and lower interest at the base"
+          }
+        ]
+      },
+      "voiceover_script": "Financial economies arise because lenders often view a larger business with steady sales as less risky. Sunrise Bakery may gain access to better loan terms and lower interest charges. Cheaper finance reduces the cost of borrowing across all output. Lower interest payments help the business invest in equipment while keeping cost per unit down.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "financial economies",
+        "economies of scale"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 120,
+      "end_sec": 144,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Managerial Economies",
+      "on_screen_labels": [
+        "Owner overloaded",
+        "Specialist managers hired",
+        "Better planning",
+        "Salaries spread"
+      ],
+      "animation_directives": {
+        "layout": "single_owner_chart_morphing_into_specialist_branches",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "owner",
+            "label": "Owner",
+            "color": "#C0392B"
+          },
+          {
+            "type": "org_node",
+            "id": "finance",
+            "label": "Finance expert",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "marketing",
+            "label": "Marketing lead",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "org_node",
+            "id": "production",
+            "label": "Production supervisor",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "branch_chart_outward_from_owner_then_balance",
+        "visual_beats": [
+          {
+            "at_sec": 120,
+            "directive": "Show one owner holding many task icons"
+          },
+          {
+            "at_sec": 128,
+            "directive": "Morph the chart into three specialist branches"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Move task icons to the specialist branches"
+          }
+        ]
+      },
+      "voiceover_script": "Managerial economies appear when a growing business can employ specialist managers instead of relying on the owner for every decision. A finance expert, a marketing lead and a production supervisor can improve planning, reduce waste and support better decisions. Their salaries are spread over larger output, so the managerial cost per unit falls.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "managerial economies",
+        "economies of scale"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 144,
+      "end_sec": 168,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Technical Economies",
+      "on_screen_labels": [
+        "Industrial equipment",
+        "Higher capacity",
+        "Labour time used well",
+        "Cost spread over loaves"
+      ],
+      "animation_directives": {
+        "layout": "production_line_flow_with_capacity_output",
+        "elements": [
+          {
+            "type": "work_station",
+            "id": "mixer",
+            "label": "Automatic mixer",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "oven",
+            "label": "Industrial oven",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_station",
+            "id": "slicer",
+            "label": "Slicer",
+            "color": "#8E44AD"
+          },
+          {
+            "type": "output_panel",
+            "id": "loaves",
+            "label": "Many loaves",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_automated_line",
+        "visual_beats": [
+          {
+            "at_sec": 144,
+            "directive": "Replace hand mixing icons with machinery stations"
+          },
+          {
+            "at_sec": 152,
+            "directive": "Speed up the line and raise the capacity panel"
+          },
+          {
+            "at_sec": 160,
+            "directive": "Spread the machinery cost across a row of loaves"
+          }
+        ]
+      },
+      "voiceover_script": "Technical economies come from using more productive equipment and methods. A small bakery may rely on hand mixing, while a larger one can install an industrial oven, automatic mixer and slicer. Such machinery raises capacity, uses labour time more effectively and spreads its cost over many loaves. The result can be lower cost per unit.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "technical economies",
+        "economies of scale"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 168,
+      "end_sec": 192,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "When Size Raises Costs",
+      "on_screen_labels": [
+        "Costs were falling",
+        "Curve turns upward",
+        "Diseconomies appear",
+        "Management becomes harder"
+      ],
+      "animation_directives": {
+        "layout": "cost_curve_revealing_turning_point",
+        "elements": [
+          {
+            "type": "curve_segment",
+            "id": "falling",
+            "label": "Falling costs",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "turning_point",
+            "id": "limit",
+            "label": "Turning point",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "curve_segment",
+            "id": "rising",
+            "label": "Rising costs",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "follow_curve_to_turning_point_then_rise",
+        "visual_beats": [
+          {
+            "at_sec": 168,
+            "directive": "Reveal the earlier downward curve"
+          },
+          {
+            "at_sec": 176,
+            "directive": "Pulse a marker at the turning point"
+          },
+          {
+            "at_sec": 184,
+            "directive": "Draw the upward curve and tag diseconomies"
+          }
+        ]
+      },
+      "voiceover_script": "Expansion creates savings only up to a point. When a business grows too large for its management structure, diseconomies of scale can appear. Costs that were falling begin to rise because size creates delay, confusion and weaker supervision. The curve turns upward, showing that larger output no longer guarantees lower cost per unit.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "diseconomies of scale",
+        "scale of production"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 192,
+      "end_sec": 216,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Communication and Coordination",
+      "on_screen_labels": [
+        "Many layers",
+        "Messages delayed",
+        "Separate plans",
+        "Waste and missed orders"
+      ],
+      "animation_directives": {
+        "layout": "chain_from_size_to_cost_with_two_branches",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "size",
+            "label": "Very large business",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "chain_node",
+            "id": "communication",
+            "label": "Poor communication",
+            "color": "#C09A3C"
+          },
+          {
+            "type": "chain_node",
+            "id": "coordination",
+            "label": "Weak coordination",
+            "color": "#E07B39"
+          },
+          {
+            "type": "chain_node",
+            "id": "cost",
+            "label": "Higher unit cost",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "sweep_through_branches_then_merge_on_cost",
+        "visual_beats": [
+          {
+            "at_sec": 192,
+            "directive": "Grow layers between manager and staff icons"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Show a message arriving late and distorted"
+          },
+          {
+            "at_sec": 208,
+            "directive": "Split plans into separate paths and merge them into a cost card"
+          }
+        ]
+      },
+      "voiceover_script": "Poor communication is a major diseconomy. In a very large business, instructions pass through several layers and may arrive late or distorted. Weak coordination is closely related. Different parts of the business may follow separate plans, causing delays, duplicated effort and missed orders. Both problems increase cost per unit.",
+      "word_count": 49,
+      "syllabus_concepts_tagged": [
+        "poor communication",
+        "weak coordination",
+        "diseconomies of scale"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 216,
+      "end_sec": 240,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Commitment, Loyalty and Control",
+      "on_screen_labels": [
+        "Staff feel anonymous",
+        "Loyalty weakens",
+        "Managers monitor less",
+        "Weigh size against savings"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_staff_effects_right_control_effects",
+        "elements": [
+          {
+            "type": "employee_panel",
+            "id": "anonymous",
+            "label": "Anonymous staff",
+            "color": "#D1495B"
+          },
+          {
+            "type": "loyalty_panel",
+            "id": "loyalty",
+            "label": "Lower commitment",
+            "color": "#C09A3C"
+          },
+          {
+            "type": "control_panel",
+            "id": "control",
+            "label": "Weak control",
+            "color": "#8E44AD"
+          },
+          {
+            "type": "balance_panel",
+            "id": "decision",
+            "label": "Judge the scale",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "crossfade_between_panels_then_zoom_to_scale",
+        "visual_beats": [
+          {
+            "at_sec": 216,
+            "directive": "Fill the staff panel with dispersed employee icons"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Fill the control panel with distant manager icons"
+          },
+          {
+            "at_sec": 232,
+            "directive": "Tilt the balance between savings and problems"
+          }
+        ]
+      },
+      "voiceover_script": "Lack of commitment and loyalty can also raise costs. Employees in a huge organisation may feel anonymous, so motivation weakens and errors increase. Lack of control appears when managers cannot monitor performance, spending and delivery deadlines closely. A business must weigh these risks against the savings from economies.",
+      "word_count": 48,
+      "syllabus_concepts_tagged": [
+        "lack of commitment or loyalty",
+        "lack of control",
+        "diseconomies of scale"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 240,
+      "end_sec": 264,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Spot the Diseconomy",
+      "on_screen_labels": [
+        "Purchasing: lower input cost",
+        "Technical: machinery capacity",
+        "Poor communication: rising cost",
+        "Which is a diseconomy?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_option_grid_with_cost_curve_backdrop",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Find the diseconomy",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "answer_marker",
+            "id": "correct",
+            "label": "Poor communication",
+            "color": "#C0392B"
+          },
+          {
+            "type": "curve_segment",
+            "id": "cost_line",
+            "label": "Unit cost direction",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "zoom_to_correct_option_then_pull_back_to_curve",
+        "visual_beats": [
+          {
+            "at_sec": 240,
+            "directive": "Display the four options as cards"
+          },
+          {
+            "at_sec": 248,
+            "directive": "Dim purchasing, marketing and technical cards"
+          },
+          {
+            "at_sec": 256,
+            "directive": "Highlight poor communication and draw the cost line upward"
+          }
+        ]
+      },
+      "voiceover_script": "Now check your understanding. A growing bakery may benefit from purchasing, marketing, financial, managerial and technical economies. But poor communication, weak coordination, low loyalty and weak control can all produce diseconomies. Which option correctly identifies a diseconomy of scale? Choose the one that raises cost per unit.",
+      "word_count": 47,
+      "syllabus_concepts_tagged": [
+        "economies of scale",
+        "diseconomies of scale",
+        "poor communication"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Which option is a diseconomy of scale for a business that has grown too large?",
+    "options": [
+      "Purchasing economies",
+      "Marketing economies",
+      "Poor communication",
+      "Technical economies"
+    ],
+    "correct_index": 2,
+    "visual_explanation": "The cost curve animates downward beside the three economy options and upward beside poor communication, while the correct option turns red to show rising cost per unit."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

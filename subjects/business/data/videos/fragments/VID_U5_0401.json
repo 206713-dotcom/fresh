@@ -1,0 +1,648 @@
+{
+  "video_id": "VID_U5_0401",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.4.1",
+  "chapter_title": "The main elements of a statement of financial position",
+  "video_title": "What the Business Owns and Owes",
+  "target_duration_sec": 227,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify non-current assets such as property and machinery, and current assets such as inventory, trade receivables and cash",
+    "Distinguish non-current liabilities such as bank loans from current liabilities such as trade payables and an overdraft",
+    "Calculate total assets, total liabilities, working capital and capital employed from a simple statement of financial position",
+    "Make decisions about a business using figures from a simple statement of financial position"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "A Snapshot of Pennine Pedals",
+      "on_screen_labels": [
+        "Owns enough to cover what it owes?",
+        "Statement of financial position: a snapshot",
+        "Assets: what the business owns",
+        "Liabilities: what the business owes",
+        "Pennine Pedals, Sheffield"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "ebikes",
+            "label": "Pennine Pedals workshop",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "paired_icons",
+            "id": "owns_owes",
+            "label": "Owns versus owes",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "snapshot_frame",
+            "label": "One point in time",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_workshop_to_frozen_snapshot_frame",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the e-bike workshop with frames and a delivery van"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Freeze the scene inside a snapshot frame"
+          },
+          {
+            "at_sec": 15,
+            "directive": "Split into an owns column and an owes column"
+          }
+        ]
+      },
+      "voiceover_script": "Meet Pennine Pedals, a busy e-bike workshop in Sheffield. The owner has one big question this month: does the business own enough to cover what it owes? A statement of financial position answers by freezing the business at one point in time. It lists everything the business owns, called assets, and everything it owes, called liabilities.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "statement of financial position",
+        "assets",
+        "liabilities"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 49,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Four Buckets for Every Item",
+      "on_screen_labels": [
+        "Bucket 1: non-current assets",
+        "Bucket 2: current assets",
+        "Bucket 3: non-current liabilities",
+        "Bucket 4: current liabilities"
+      ],
+      "animation_directives": {
+        "layout": "four_bucket_sorting_flow",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "item_stream",
+            "label": "Items at Pennine Pedals",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "bucket",
+            "id": "nca",
+            "label": "Non-current assets",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "bucket",
+            "id": "ca",
+            "label": "Current assets",
+            "color": "#16A085"
+          },
+          {
+            "type": "bucket",
+            "id": "ncl",
+            "label": "Non-current liabilities",
+            "color": "#C0392B"
+          },
+          {
+            "type": "bucket",
+            "id": "cl",
+            "label": "Current liabilities",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "gentle_pan_across_the_four_buckets",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Drop a property icon into the non-current assets bucket"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Drop inventory and cash icons into the current assets bucket"
+          },
+          {
+            "at_sec": 39,
+            "directive": "Drop a long loan icon into the non-current liabilities bucket"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Drop a supplier bill icon into the current liabilities bucket"
+          }
+        ]
+      },
+      "voiceover_script": "Every item at Pennine Pedals lands in one of four buckets. Property and machinery are non-current assets. Inventory, money customers owe and cash are current assets. The six year bank loan is a non-current liability. Amounts due within twelve months, like supplier bills and an overdraft, are current liabilities.",
+      "word_count": 49,
+      "syllabus_concepts_tagged": [
+        "non-current assets",
+        "current assets",
+        "non-current liabilities",
+        "current liabilities"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 49,
+      "end_sec": 74,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Two Kinds of Assets",
+      "on_screen_labels": [
+        "Non-current: used beyond a year",
+        "Property £60,000, machinery £25,000",
+        "Current: cash within a year",
+        "Inventory £18,000, receivables £12,000, cash £5,000"
+      ],
+      "animation_directives": {
+        "layout": "split_columns_non_current_left_current_right",
+        "elements": [
+          {
+            "type": "asset_card",
+            "id": "property",
+            "label": "Property £60,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "asset_card",
+            "id": "machinery",
+            "label": "Machinery £25,000",
+            "color": "#6C3483"
+          },
+          {
+            "type": "asset_card",
+            "id": "inventory",
+            "label": "Inventory £18,000",
+            "color": "#16A085"
+          },
+          {
+            "type": "asset_card",
+            "id": "receivables",
+            "label": "Trade receivables £12,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "asset_card",
+            "id": "cash",
+            "label": "Cash £5,000",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "slow_push_in_on_the_two_column_totals",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Build the left column with property and machinery cards"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Build the right column with inventory, receivables and cash cards"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Tag the left column used beyond a year and the right column cash within a year"
+          }
+        ]
+      },
+      "voiceover_script": "Non-current assets are kept and used for longer than a year. Pennine Pedals owns its workshop property for sixty thousand pounds and fitting machinery for twenty five thousand pounds. Current assets turn into cash within a year. There is eighteen thousand pounds of inventory, twelve thousand owed by cycle shops and five thousand pounds of cash.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "non-current assets",
+        "current assets",
+        "inventory",
+        "trade receivables",
+        "cash"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 74,
+      "end_sec": 99,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Two Kinds of Liabilities",
+      "on_screen_labels": [
+        "Due beyond a year: non-current",
+        "Bank loan £40,000 over six years",
+        "Due within a year: current",
+        "Trade payables £9,000, overdraft £4,000"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_due_date_timeline_with_two_zones",
+        "elements": [
+          {
+            "type": "timeline_zone",
+            "id": "short_term",
+            "label": "Within twelve months",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_zone",
+            "id": "long_term",
+            "label": "Beyond twelve months",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "debt_marker",
+            "id": "loan",
+            "label": "Bank loan £40,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "debt_marker",
+            "id": "payables",
+            "label": "Trade payables £9,000",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "debt_marker",
+            "id": "overdraft",
+            "label": "Overdraft £4,000",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_left_to_right_along_the_due_date_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 75,
+            "directive": "Draw the timeline and split it at the twelve month mark"
+          },
+          {
+            "at_sec": 83,
+            "directive": "Place payables and overdraft markers inside the twelve month zone"
+          },
+          {
+            "at_sec": 91,
+            "directive": "Stretch the bank loan bar out to the six year mark"
+          }
+        ]
+      },
+      "voiceover_script": "Liabilities are sorted by when payment is due. Trade payables of nine thousand pounds and an overdraft of four thousand pounds are both due within twelve months, so they are current liabilities. The forty thousand pound bank loan runs for six years, so it is a non-current liability. Long deadlines sit far along the timeline.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "non-current liabilities",
+        "current liabilities",
+        "bank loans",
+        "trade payables",
+        "overdraft"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 99,
+      "end_sec": 127,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Working Capital in One Subtraction",
+      "on_screen_labels": [
+        "Working capital = current assets minus current liabilities",
+        "Current assets: £35,000",
+        "Current liabilities: £13,000",
+        "Working capital: £22,000"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_amount_stacks_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "wc_formula",
+            "label": "Current assets minus current liabilities",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "amount_stack",
+            "id": "ca_stack",
+            "label": "£18,000 + £12,000 + £5,000",
+            "color": "#16A085"
+          },
+          {
+            "type": "amount_stack",
+            "id": "cl_stack",
+            "label": "£9,000 + £4,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "wc_result",
+            "label": "Working capital",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 22000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_subtraction_and_result_counter",
+        "visual_beats": [
+          {
+            "at_sec": 100,
+            "directive": "Stack the three current asset amounts to £35,000"
+          },
+          {
+            "at_sec": 109,
+            "directive": "Stack the two current liability amounts to £13,000"
+          },
+          {
+            "at_sec": 117,
+            "directive": "Subtract and run the working capital counter to £22,000"
+          }
+        ]
+      },
+      "voiceover_script": "Now a key calculation. Working capital equals current assets minus current liabilities. Add the current assets: eighteen thousand, twelve thousand and five thousand make thirty five thousand pounds. The current liabilities, nine thousand plus four thousand, come to thirteen thousand pounds. Subtract: thirty five thousand minus thirteen thousand equals twenty two thousand pounds.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "working capital",
+        "current assets",
+        "current liabilities"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 127,
+      "end_sec": 152,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Total Assets Versus Total Liabilities",
+      "on_screen_labels": [
+        "Total assets: £120,000",
+        "Total liabilities: £53,000",
+        "£85,000 non-current + £35,000 current",
+        "£40,000 long-term + £13,000 short-term"
+      ],
+      "animation_directives": {
+        "layout": "two_stacked_bars_building_side_by_side",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "assets_bar",
+            "label": "Total assets",
+            "color": "#1F6FEB",
+            "series": [
+              85000,
+              35000
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "liabilities_bar",
+            "label": "Total liabilities",
+            "color": "#C0392B",
+            "series": [
+              40000,
+              13000
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "assets_total",
+            "label": "Assets total",
+            "color": "#16A085",
+            "from": 0,
+            "to": 120000,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "liabilities_total",
+            "label": "Liabilities total",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 53000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "slow_pan_up_the_growing_stacked_bars",
+        "visual_beats": [
+          {
+            "at_sec": 128,
+            "directive": "Grow the assets bar from £85,000 then add the £35,000 segment"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Grow the liabilities bar from £40,000 then add the £13,000 segment"
+          },
+          {
+            "at_sec": 144,
+            "directive": "Reveal both counters and compare the bar heights"
+          }
+        ]
+      },
+      "voiceover_script": "How big is the whole picture? Total assets are non-current assets of eighty five thousand plus current assets of thirty five thousand, giving one hundred twenty thousand pounds. Total liabilities are forty thousand of long term borrowing plus thirteen thousand of short term debts. Add those and total liabilities reach fifty three thousand pounds.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "total assets",
+        "total liabilities",
+        "non-current assets",
+        "current assets"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 152,
+      "end_sec": 177,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Capital Employed: The Long-Term Backbone",
+      "on_screen_labels": [
+        "Capital employed = total assets minus current liabilities",
+        "£120,000 minus £13,000",
+        "Capital employed: £107,000",
+        "Only current liabilities come off"
+      ],
+      "animation_directives": {
+        "layout": "three_link_causal_chain_with_result_node",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "assets_node",
+            "label": "Total assets £120,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "cl_node",
+            "label": "Current liabilities £13,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_link",
+            "id": "minus_link",
+            "label": "Subtract",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "highlight_box",
+            "id": "ce_result",
+            "label": "Capital employed £107,000",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "flow_along_the_chain_to_the_result_node",
+        "visual_beats": [
+          {
+            "at_sec": 153,
+            "directive": "Show the assets node and the current liabilities node side by side"
+          },
+          {
+            "at_sec": 161,
+            "directive": "Link them with a subtraction arrow"
+          },
+          {
+            "at_sec": 169,
+            "directive": "Light up the capital employed result at £107,000"
+          }
+        ]
+      },
+      "voiceover_script": "Capital employed is the total money tied up in the business by its owners and long-term lenders. The calculation is total assets minus current liabilities. One hundred twenty thousand minus thirteen thousand equals one hundred seven thousand pounds at Pennine Pedals. Notice only current liabilities come off. The long-term bank loan stays in, because it helps fund the business.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "capital employed",
+        "total assets",
+        "current liabilities",
+        "bank loans"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 177,
+      "end_sec": 202,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "From Figures to Decisions",
+      "on_screen_labels": [
+        "£22,000 working capital: bills covered",
+        "If current liabilities hit £41,000",
+        "Working capital falls to minus £6,000",
+        "Owner's move: sell inventory, collect debts, cut overdraft"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_healthy_case_left_stressed_case_right",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "healthy",
+            "label": "Positive £22,000",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "stressed",
+            "label": "Minus £6,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "decision_node",
+            "id": "owner_decision",
+            "label": "Owner's next move",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "scale",
+            "label": "Weigh both positions",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_decision_panels",
+        "visual_beats": [
+          {
+            "at_sec": 178,
+            "directive": "Fill the green panel with the positive working capital case"
+          },
+          {
+            "at_sec": 186,
+            "directive": "Switch the current liabilities figure to £41,000 and watch the counter turn negative"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Show the owner icon weighing the two panels"
+          }
+        ]
+      },
+      "voiceover_script": "These figures drive real decisions. Working capital of twenty two thousand pounds says Pennine Pedals can pay its short-term bills. Now change the story. If current liabilities rose to forty one thousand pounds against the same thirty five thousand of current assets, working capital would fall to minus six thousand pounds. The owner would then decide to sell inventory faster, collect debts and rely less on the overdraft.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "working capital",
+        "current liabilities",
+        "decisions from a statement of financial position"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 202,
+      "end_sec": 227,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Find the Capital Employed",
+      "on_screen_labels": [
+        "Total assets: £120,000",
+        "Current liabilities: £13,000",
+        "Capital employed = ?",
+        "Subtract, do not add"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Assets £120,000, current liabilities £13,000",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Capital employed",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 107000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 203,
+            "directive": "Display the two figures from the snapshot"
+          },
+          {
+            "at_sec": 211,
+            "directive": "Flash the formula: total assets minus current liabilities"
+          },
+          {
+            "at_sec": 219,
+            "directive": "Light up £107,000 and grow its answer bar"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your reading. Pennine Pedals has total assets of one hundred twenty thousand pounds and current liabilities of thirteen thousand pounds. Capital employed is total assets minus current liabilities. Subtract carefully rather than add, and pick the right figure from the four options on screen. What is the capital employed?",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "capital employed",
+        "total assets",
+        "current liabilities"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Pennine Pedals has total assets of £120,000 and current liabilities of £13,000. What is its capital employed?",
+    "options": [
+      "£107,000",
+      "£67,000",
+      "£133,000",
+      "£80,000"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The £120,000 assets bar animates in, then the £13,000 current liabilities segment is subtracted and the remaining £107,000 lights up green. A small reminder flashes that the £40,000 bank loan, a non-current liability, is not taken away, and £67,000 came from wrongly subtracting all liabilities."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

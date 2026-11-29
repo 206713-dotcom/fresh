@@ -1,0 +1,799 @@
+{
+  "video_id": "VID_U1_0303",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.3.3",
+  "chapter_title": "Why some businesses grow and others remain small",
+  "video_title": "Grow or Stay Small: Kestrel Cycles Decides",
+  "target_duration_sec": 264,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain why owners may want a business to grow",
+    "Distinguish internal growth from external growth, mergers and takeovers",
+    "Identify horizontal and vertical integration in business examples",
+    "Assess the problems of growth and why some businesses remain small"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Grow or Stay Small?",
+      "on_screen_labels": [
+        "Kestrel Cycles, one Sheffield workshop",
+        "Forty bikes a week",
+        "Waiting list of three months",
+        "Grow, or stay small on purpose"
+      ],
+      "animation_directives": {
+        "layout": "workshop_scene_left_labels_right",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "kestrel",
+            "label": "Kestrel Cycles workshop",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "output_now",
+            "label": "Bikes built per week",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 40,
+            "suffix": " bikes"
+          },
+          {
+            "type": "paired_icons",
+            "id": "choice",
+            "label": "Grow or stay small",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "term_growth",
+            "label": "Growth: scale of operations rises",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "push_in_from_the_workshop_door_to_a_fork_in_the_road",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Appear: Maya at one bench, order slips piling up"
+          },
+          {
+            "at_sec": 7,
+            "directive": "Counter runs from zero to forty bikes a week"
+          },
+          {
+            "at_sec": 14,
+            "directive": "Slide a three-month waiting list card over the bench"
+          },
+          {
+            "at_sec": 19,
+            "directive": "Highlight the word growth, then split the road in two"
+          }
+        ]
+      },
+      "voiceover_script": "Kestrel Cycles builds forty bikes a week in one Sheffield workshop, and its waiting list runs three months long. Owner Maya faces a real problem: turn that list into growth, or keep the firm small on purpose. Growth means the scale of its operations rises over time. Staying small is not failure. So why do owners push to grow, and why do so many choose to stay small?",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "growth",
+        "why owners may want growth",
+        "why some businesses remain small"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Why Owners Want Growth",
+      "on_screen_labels": [
+        "More sales, more profit",
+        "More of the market",
+        "Risk spread over products",
+        "Greater recognition for the owner"
+      ],
+      "animation_directives": {
+        "layout": "four_labelled_growth_aim_steps_in_a_row",
+        "elements": [
+          {
+            "type": "goal_step",
+            "id": "profit",
+            "label": "More sales and profit",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "goal_step",
+            "id": "market",
+            "label": "More of the market",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "goal_step",
+            "id": "risk",
+            "label": "Risk spread across products",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "goal_step",
+            "id": "recognition",
+            "label": "Recognition and aims met",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "step_right_box_by_box_as_each_aim_lights",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Appear: first aim box slides in with a coin icon"
+          },
+          {
+            "at_sec": 31,
+            "directive": "Grow a market bar inside the second aim box"
+          },
+          {
+            "at_sec": 38,
+            "directive": "Trace links from the third box to three product icons"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Highlight all four boxes together as reasons to grow"
+          }
+        ]
+      },
+      "voiceover_script": "Start with the reasons Maya might grow. More bikes usually means more sales, and more sales can mean more profit for the owners. A larger firm holds more of the market, so rivals find it harder to persuade her customers away. Selling a wider range to different buyers spreads risk, because one bad year no longer threatens the whole business. Growth can also bring owners greater recognition.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "why owners may want growth",
+        "spreading risk",
+        "growth"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 72,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Two Routes: Internal or External",
+      "on_screen_labels": [
+        "Internal growth from own operations",
+        "New products and new markets",
+        "External growth with another firm",
+        "Merger or a takeover"
+      ],
+      "animation_directives": {
+        "layout": "split_columns_internal_left_external_right",
+        "elements": [
+          {
+            "type": "comparison_column",
+            "id": "internal",
+            "label": "Internal growth, own workshop",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "comparison_column",
+            "id": "products",
+            "label": "New products, new markets",
+            "color": "#16A085"
+          },
+          {
+            "type": "comparison_column",
+            "id": "external",
+            "label": "External growth, another firm",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "comparison_column",
+            "id": "routes",
+            "label": "Merger or takeover",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "build_both_columns_side_by_side_then_hold_on_the_gap",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Appear: the two internal columns rise from the floor"
+          },
+          {
+            "at_sec": 56,
+            "directive": "Slide the two external columns in from the right"
+          },
+          {
+            "at_sec": 64,
+            "directive": "Trace a wall between internal and external, then tag the wall as pace and cost"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Highlight the internal pair as slower and easier to control"
+          }
+        ]
+      },
+      "voiceover_script": "There are two routes. Internal growth comes from the firm's own operations: a second shift, new products or new markets. Nothing is bought from anyone else, so Maya keeps her staff, her habits and her pace. External growth comes from combining with another business, through a merger or a takeover. It can change the size of the firm almost overnight, and it costs far more than growing slowly.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "internal growth",
+        "external growth",
+        "mergers",
+        "takeovers"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 72,
+      "end_sec": 96,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Internal Growth, Step by Step",
+      "on_screen_labels": [
+        "Forty bikes a week to start",
+        "New product adds fifteen",
+        "New market adds fifteen",
+        "Seventy bikes a week now"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_two_internal_growth_steps",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "output_bars",
+            "label": "Bikes built each week",
+            "color": "#1F6FEB",
+            "series": [
+              40,
+              55,
+              70
+            ]
+          },
+          {
+            "type": "lever_panel",
+            "id": "levers",
+            "label": "New product and new market",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "no_purchase",
+            "label": "Nothing bought from another firm",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "tracking_the_bars_as_each_step_lifts_them_higher",
+        "visual_beats": [
+          {
+            "at_sec": 72,
+            "directive": "Grow the first bar to forty and label it"
+          },
+          {
+            "at_sec": 80,
+            "directive": "Light the new product lever and raise the second bar to fifty-five"
+          },
+          {
+            "at_sec": 87,
+            "directive": "Light the new market lever and raise the third bar to seventy"
+          },
+          {
+            "at_sec": 92,
+            "directive": "Highlight the whole chart as internal growth, nothing bought"
+          }
+        ]
+      },
+      "voiceover_script": "Watch internal growth happen. Kestrel builds forty bikes a week. Maya launches a cargo e-bike for delivery riders, and that new product adds fifteen bikes a week, so output reaches fifty-five. Then she sells to courier firms in Leeds, a new market for the very same bikes. Those orders add another fifteen. Forty plus fifteen plus fifteen gives seventy bikes a week, and she bought no other business.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "internal growth",
+        "new products",
+        "new markets"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 96,
+      "end_sec": 120,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Mergers and Takeovers",
+      "on_screen_labels": [
+        "Merger: both firms agree",
+        "Takeover: the buyer takes control",
+        "Sellers may not want to agree",
+        "Extra finance is needed"
+      ],
+      "animation_directives": {
+        "layout": "company_blocks_merging_then_one_absorbing_another",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "kestrel_card",
+            "label": "Kestrel Cycles",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "pedal_card",
+            "label": "Pedal Forge, another bike maker",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "org_node",
+            "id": "combined",
+            "label": "One firm after the deal",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "finance_note",
+            "label": "Extra finance to pay for it",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "zoom_in_as_two_blocks_fuse_then_one_block_swallow_another",
+        "visual_beats": [
+          {
+            "at_sec": 96,
+            "directive": "Appear: two separate company blocks side by side"
+          },
+          {
+            "at_sec": 103,
+            "directive": "Slide them together inside a green agreement ring"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Reset, then have one block absorb the other and keep its own label"
+          },
+          {
+            "at_sec": 117,
+            "directive": "Highlight the finance note under the merged block"
+          }
+        ]
+      },
+      "voiceover_script": "External growth brings in another business. A merger happens when two firms agree to join up and trade as one new company. A takeover happens when one firm buys another and controls it, keeping its own name. The sellers may not even want to agree. Both routes mean paying a large sum, so extra finance is needed, and two sets of staff must learn to work as one team.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "external growth",
+        "mergers",
+        "takeovers"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 120,
+      "end_sec": 144,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Horizontal: Same Stage, Vertical: Different Stage",
+      "on_screen_labels": [
+        "Gear supplier, one stage back",
+        "Kestrel builds the bikes",
+        "Rival Pedal Forge, same stage",
+        "Bike shops, one stage forward",
+        "Riders at the end"
+      ],
+      "animation_directives": {
+        "layout": "production_chain_of_stages_with_a_same_stage_rival",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "supplier",
+            "label": "Gear supplier components",
+            "color": "#6C3483"
+          },
+          {
+            "type": "chain_node",
+            "id": "maker",
+            "label": "Kestrel production",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "rival",
+            "label": "Pedal Forge, same stage",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "shops",
+            "label": "Retail bike shops",
+            "color": "#16A085"
+          },
+          {
+            "type": "chain_node",
+            "id": "riders",
+            "label": "Customers on bikes",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_along_the_chain_then_dip_to_the_rival",
+        "visual_beats": [
+          {
+            "at_sec": 120,
+            "directive": "Trace the chain stage by stage from supplier to riders"
+          },
+          {
+            "at_sec": 128,
+            "directive": "Grow the rival block level with Kestrel and link them sideways"
+          },
+          {
+            "at_sec": 135,
+            "directive": "Draw a backward arrow to the supplier box"
+          },
+          {
+            "at_sec": 140,
+            "directive": "Draw a forward arrow to the shops box and highlight both arrows"
+          }
+        ]
+      },
+      "voiceover_script": "Integration has two directions. Horizontal integration joins firms at the same stage of production in the same trade, so Kestrel buying its bike-making rival Pedal Forge is horizontal. Vertical integration joins firms at different stages of the chain. Buying the firm that supplies its gears is a step backwards, while buying a chain of bike shops is a step forwards, closer to the customers.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "horizontal integration",
+        "vertical integration",
+        "external growth"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 144,
+      "end_sec": 168,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is Bigger Better?",
+      "on_screen_labels": [
+        "Growth gains: more sales and profit",
+        "Growth gains: risk spread wider",
+        "Growth costs: paying a large sum",
+        "Growth costs: staff clash and leavers"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_gains_right_red_costs",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "gains_sales",
+            "label": "Sales and profit gains",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "gains_risk",
+            "label": "Risk spread over products",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cost_price",
+            "label": "Costs of the purchase finance",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cost_people",
+            "label": "Staff clash, workers leave",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh both sides",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "swing_between_the_two_panels_as_the_scale_tilts",
+        "visual_beats": [
+          {
+            "at_sec": 144,
+            "directive": "Appear: fill the two green gain panels first"
+          },
+          {
+            "at_sec": 151,
+            "directive": "Fill the two red cost panels with price and people icons"
+          },
+          {
+            "at_sec": 158,
+            "directive": "Tilt the scale and count the panels on each side"
+          },
+          {
+            "at_sec": 164,
+            "directive": "Highlight the judgement line: bigger is not always better"
+          }
+        ]
+      },
+      "voiceover_script": "Now weigh it up. Growing can bring more sales and profit, a name more riders recognise, more of the market and less dependence on one bike or one type of buyer. Growing also charges a price. A rival may cost far more than it is worth, staff from two firms can clash, good managers may leave, and customers who liked choosing between two suppliers may switch away.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "advantages of growth",
+        "disadvantages of growth",
+        "takeovers"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 168,
+      "end_sec": 192,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "The Problems of Growth",
+      "on_screen_labels": [
+        "More finance, more managers, bigger premises",
+        "Messages travel a longer route",
+        "Decisions slow down",
+        "Standards slip as workers drift"
+      ],
+      "animation_directives": {
+        "layout": "funnel_of_bottlenecks_narrowing_downward",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "finance_gate",
+            "label": "Finance and managers needed",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "comms_gate",
+            "label": "Messages take longer",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "speed_gate",
+            "label": "Decisions slow down",
+            "color": "#6C3483"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "quality_gate",
+            "label": "Standards slip as layers grow",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "follow_the_orders_down_the_narrowing_funnel",
+        "visual_beats": [
+          {
+            "at_sec": 168,
+            "directive": "Pour order slips into the wide top of the funnel"
+          },
+          {
+            "at_sec": 175,
+            "directive": "Grow the finance gate and pile slips behind it"
+          },
+          {
+            "at_sec": 182,
+            "directive": "Narrow each lower gate in turn and slow the slips"
+          },
+          {
+            "at_sec": 188,
+            "directive": "Highlight a thin trickle leaving the bottom as lost quality"
+          }
+        ]
+      },
+      "voiceover_script": "Problems arrive with size. A bigger firm needs more finance, more managers and larger premises. As extra layers appear, messages from Maya take longer to reach the benches and answers take longer to return, so decisions slow down. Workers drift away from her plan and standards slip. Seventy bikes a week may force a second workshop, and the personal touch sold the first forty.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "problems of growth",
+        "disadvantages of growth",
+        "growth"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 192,
+      "end_sec": 216,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Why Many Firms Stay Small",
+      "on_screen_labels": [
+        "Hand-built frames need personal skill",
+        "A tiny group of local buyers",
+        "Owner wants a different life",
+        "Finance for growth cannot be found"
+      ],
+      "animation_directives": {
+        "layout": "four_columns_of_reasons_for_staying_small",
+        "elements": [
+          {
+            "type": "comparison_column",
+            "id": "craft",
+            "label": "Hand-built workshop product",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "comparison_column",
+            "id": "small_market",
+            "label": "Tiny local market, sales capped",
+            "color": "#16A085"
+          },
+          {
+            "type": "comparison_column",
+            "id": "lifestyle",
+            "label": "Owner aims at lifestyle",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "comparison_column",
+            "id": "nofinance",
+            "label": "Finance cannot be found",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "glide_across_the_four_reason_columns_then_settle",
+        "visual_beats": [
+          {
+            "at_sec": 192,
+            "directive": "Appear: raise a hand-brushed frame in the first column"
+          },
+          {
+            "at_sec": 199,
+            "directive": "Grow a short sales bar in the second column and stop it flat"
+          },
+          {
+            "at_sec": 206,
+            "directive": "Slide a clock and family icon into the third column"
+          },
+          {
+            "at_sec": 212,
+            "directive": "Highlight the fourth column and stamp it as held small"
+          }
+        ]
+      },
+      "voiceover_script": "Why do so many firms stay small? Some build frames by hand, and buyers pay for the maker's own skill, so a bigger output would spoil the appeal. Some serve a tiny group of riders in one area, and that demand cannot support expansion. Others stay small because Maya wants time for her family and a life she controls. Sometimes the finance for growth simply cannot be found.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "why some businesses remain small",
+        "problems of growth",
+        "owner's lifestyle"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 216,
+      "end_sec": 240,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Maya's Plan, Year by Year",
+      "on_screen_labels": [
+        "Year one: new product, internal",
+        "Year two: new market, internal",
+        "Year three: buys the shops, external",
+        "Three routes, three different reasons"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_three_growth_markers_and_a_reason_strip",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "year_one",
+            "label": "Cargo e-bike and a second shift",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "year_two",
+            "label": "Courier firms in Leeds",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "year_three",
+            "label": "Buys the retail bike shops",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "route_tag",
+            "label": "Internal, internal, then external",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "dolly_right_along_the_timeline_stopping_hard_at_each_marker",
+        "visual_beats": [
+          {
+            "at_sec": 216,
+            "directive": "Trace the timeline and pop the year one marker"
+          },
+          {
+            "at_sec": 223,
+            "directive": "Slide the year two marker in and tag both as internal"
+          },
+          {
+            "at_sec": 230,
+            "directive": "Grow the year three marker and link it forward to customers"
+          },
+          {
+            "at_sec": 236,
+            "directive": "Highlight the reason strip under all three markers"
+          }
+        ]
+      },
+      "voiceover_script": "Put the routes in order. Year one, the cargo e-bike and a second shift, which is internal growth through a new product. Year two, selling to courier firms in Leeds, which is internal growth through a new market. Year three, buying the bike shops that already stock her frames, which is external growth at a different stage of the chain. Same firm, three different reasons behind three choices.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "internal growth",
+        "external growth",
+        "vertical integration"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 240,
+      "end_sec": 264,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Name the Route",
+      "on_screen_labels": [
+        "Reasons to grow: profit, risk",
+        "Internal: own products and markets",
+        "External: mergers and takeovers",
+        "Same stage joining: horizontal"
+      ],
+      "animation_directives": {
+        "layout": "recap_panel_with_quiz_and_option_row",
+        "elements": [
+          {
+            "type": "recap_chip",
+            "id": "recap_reasons",
+            "label": "Growth aims: profit, risk",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "recap_chip",
+            "id": "recap_problems",
+            "label": "Growth problems: finance, control",
+            "color": "#C0392B"
+          },
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Two rival bike makers join as one",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four routes to choose from",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_wide",
+        "visual_beats": [
+          {
+            "at_sec": 240,
+            "directive": "Appear: four recap chips drop into two rows"
+          },
+          {
+            "at_sec": 248,
+            "directive": "Slide the quiz card up and reveal four option bars"
+          },
+          {
+            "at_sec": 255,
+            "directive": "Highlight horizontal integration and dim the other three"
+          },
+          {
+            "at_sec": 260,
+            "directive": "Grow a small chain diagram beside the lit answer"
+          }
+        ]
+      },
+      "voiceover_script": "Quick recap. Owners grow for more profit, more of the market and to spread risk. Internal growth uses new products and new markets. External growth uses mergers, takeovers, horizontal and vertical integration, and every route brings problems of its own. Here is your question: two rival bike makers at the same stage of production agree to join as one firm. Name that route to growth.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "internal growth",
+        "external growth",
+        "horizontal integration",
+        "problems of growth"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Two rival bike makers at the same stage of production agree to join together as one firm. Which route to growth is this?",
+    "options": [
+      "Horizontal integration",
+      "Vertical integration",
+      "Internal growth through a new product",
+      "Internal growth through a new market"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "Two company blocks standing side by side at the same height on a production line slide together inside a green ring and become one wider block, while the gear supplier block to the left and the bike shop block to the right stay apart and dim, showing the move is sideways at one stage rather than up or down the chain or from the firm's own resources."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

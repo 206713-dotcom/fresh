@@ -1,0 +1,701 @@
+{
+  "video_id": "VID_U1_0304",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.3.4",
+  "chapter_title": "Why some businesses succeed and others fail",
+  "video_title": "Two Bakeries, One Street: Success and Failure",
+  "target_duration_sec": 264,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain why some businesses succeed and others fail",
+    "Identify reasons for failure such as management skills, availability of finance, suitability of product, demand for products, changes in the economy and level of competition",
+    "Judge which reason is most serious for a business in a given situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Two Bakeries On The Same Street",
+      "on_screen_labels": [
+        "Bramble Bakehouse: queues at eight",
+        "Copper Kettle Bakery: boarded up",
+        "Same street, same flour prices",
+        "Why did only one stay open?"
+      ],
+      "animation_directives": {
+        "layout": "split_street_two_shopfronts_with_problem_card",
+        "elements": [
+          {
+            "type": "icon_shopfront_open",
+            "id": "bramble",
+            "label": "Bramble Bakehouse trading",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_shopfront_closed",
+            "id": "copper",
+            "label": "Copper Kettle Bakery closed",
+            "color": "#C0392B"
+          },
+          {
+            "type": "street_marker",
+            "id": "street",
+            "label": "Wharf Road",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "problem_card",
+            "id": "question",
+            "label": "Why did one fail?",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "fast_dolly_down_the_street_then_snap_to_the_boarded_door",
+        "visual_beats": [
+          {
+            "at_sec": 1,
+            "directive": "Slide both shopfronts in from the edges of the street"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Grow a queue of customer dots outside Bramble Bakehouse"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Grey out Copper Kettle and stack boards across its window"
+          },
+          {
+            "at_sec": 24,
+            "directive": "Flash the problem card between the two doors"
+          }
+        ]
+      },
+      "voiceover_script": "On Wharf Road, two bakeries stood thirty metres apart. Bramble Bakehouse had queues every morning. Copper Kettle Bakery shut within a year, its windows boarded, its ovens sold. Same street, same flour prices, same customers, so what went wrong? Businesses succeed or fail for six common reasons, and those early warning signs appear long before the doors close for good.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "business success",
+        "business failure"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What Success And Failure Actually Mean",
+      "on_screen_labels": [
+        "Success: takings cover bills, trade continues",
+        "Failure: cannot pay bills, must close",
+        "Warning signs: unsold stock, late payments",
+        "Six common reasons to check"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_warning_to_outcome_flow_steps",
+        "elements": [
+          {
+            "type": "flow_step",
+            "id": "signs",
+            "label": "Warning signs",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_step",
+            "id": "gap",
+            "label": "Bills unpaid",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_step",
+            "id": "failure",
+            "label": "Business fails",
+            "color": "#C0392B"
+          },
+          {
+            "type": "outcome_panel",
+            "id": "success",
+            "label": "Business keeps trading",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "steady_track_left_to_right_following_the_arrows",
+        "visual_beats": [
+          {
+            "at_sec": 27,
+            "directive": "Pop up the warning signs step first"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Draw arrows into the unpaid bills step and pulse it red"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Split the path: one branch closes, one branch keeps trading"
+          },
+          {
+            "at_sec": 50,
+            "directive": "Highlight the six reason slots underneath the flow"
+          }
+        ]
+      },
+      "voiceover_script": "Start with the meaning of failure. A business fails when it cannot pay the bills it owes, so it stops trading and closes. Success is not a shiny shopfront or a famous name; it means sales bring in enough money to keep trading week after week. Copper Kettle showed warning signs for months: unsold loaves, late supplier payments and an empty till.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "business failure",
+        "business success"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Reason One: Management Skills",
+      "on_screen_labels": [
+        "Skilled management: keeps written records",
+        "Weak management: bakes by guesswork",
+        "Skilled management: checks stock daily",
+        "Weak management: ignores unpaid bills"
+      ],
+      "animation_directives": {
+        "layout": "split_columns_left_green_right_red",
+        "elements": [
+          {
+            "type": "compare_column",
+            "id": "records",
+            "label": "Written sales record",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "compare_column",
+            "id": "guesswork",
+            "label": "No records at all",
+            "color": "#C0392B"
+          },
+          {
+            "type": "compare_column",
+            "id": "stock_check",
+            "label": "Flour counted daily",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "compare_column",
+            "id": "invoices",
+            "label": "Invoices ignored",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "hard_cut_between_columns_then_zoom_onto_the_record_book",
+        "visual_beats": [
+          {
+            "at_sec": 53,
+            "directive": "Raise the green column and tick each record line"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Slide the blank red column in beside it"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Grow a flour sack icon as the stock is counted out"
+          },
+          {
+            "at_sec": 76,
+            "directive": "Stack unpaid invoices on the red column until it tips"
+          }
+        ]
+      },
+      "voiceover_script": "Management skills come first. Nadia writes down everything that sells, counts the flour every morning and checks tomorrow's order list before she locks up. Liam recorded nothing. He baked by guesswork, let invoices pile up and never checked why sales dropped. Weak management is a reason for failure you can watch arriving, because decisions get made far too late or not at all.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "management skills",
+        "business failure"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 106,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Reason Two: Availability Of Finance",
+      "on_screen_labels": [
+        "Money in: £12,000 a month",
+        "Bills to pay: £14,000",
+        "Short by £2,000 monthly",
+        "£10,000 saved means five months"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_countdown_cash_bars_right",
+        "elements": [
+          {
+            "type": "money_bar",
+            "id": "money_in",
+            "label": "Money in £12,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "money_bar",
+            "id": "bills",
+            "label": "Bills £14,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "formula_panel",
+            "id": "gap_line",
+            "label": "£14,000 minus £12,000 = £2,000",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "months",
+            "label": "Months of payments left",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 5,
+            "suffix": " months"
+          }
+        ],
+        "camera_motion": "zoom_into_the_shortfall_then_pull_back_to_the_cash_bar",
+        "visual_beats": [
+          {
+            "at_sec": 79,
+            "directive": "Grow the money in bar to twelve thousand pounds"
+          },
+          {
+            "at_sec": 87,
+            "directive": "Overlay the taller bills bar and mark the two thousand gap"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Reveal the subtraction line in the formula panel"
+          },
+          {
+            "at_sec": 103,
+            "directive": "Run the months counter to five and drain the cash bar"
+          }
+        ]
+      },
+      "voiceover_script": "Now availability of finance. Copper Kettle took in twelve thousand pounds a month from sales, while its bills reached fourteen thousand, so it was two thousand pounds short every single month. Its bank account held only ten thousand pounds. Ten thousand divided by two thousand leaves five whole months to change course, and no lender would add more money. The clock simply ran out.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "availability of finance",
+        "business failure"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 106,
+      "end_sec": 132,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Reason Three: Demand For Products Moves",
+      "on_screen_labels": [
+        "Weekly sales: 400 loaves in spring",
+        "Summer 300, autumn 250",
+        "Winter sales: 200 loaves",
+        "Demand halved within one year"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_season_by_season",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "loaf_sales",
+            "label": "Loaves sold each week",
+            "color": "#1F6FEB",
+            "series": [
+              400,
+              300,
+              250,
+              200
+            ]
+          },
+          {
+            "type": "axis_marker",
+            "id": "seasons",
+            "label": "Spring to winter",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "half",
+            "label": "400 down to 200 loaves",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "pan_right_across_the_falling_bars_then_tilt_to_the_gap",
+        "visual_beats": [
+          {
+            "at_sec": 107,
+            "directive": "Draw the spring bar up to four hundred loaves"
+          },
+          {
+            "at_sec": 115,
+            "directive": "Grow the summer and autumn bars lower than the last"
+          },
+          {
+            "at_sec": 123,
+            "directive": "Drop the winter bar to two hundred and shade it red"
+          },
+          {
+            "at_sec": 130,
+            "directive": "Trace a dashed line from spring to winter and label it halved"
+          }
+        ]
+      },
+      "voiceover_script": "Demand for products moves whether owners like it or not. Copper Kettle sold four hundred loaves a week in spring, three hundred in summer, two hundred and fifty in autumn and two hundred in winter. That is half of its best week gone. Customers wanted lighter bread, yet every oven still ran the old recipe and the surplus loaves went straight in the bin.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "demand for products",
+        "business failure"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 132,
+      "end_sec": 158,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Reason Four: Suitability Of Product",
+      "on_screen_labels": [
+        "Suitable product: buyers want it",
+        "Unsuitable: dry pastry, no returns",
+        "Chain: no repeats, takings fall",
+        "Closures often start with the product"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_left_to_right",
+        "elements": [
+          {
+            "type": "chain_link",
+            "id": "product",
+            "label": "Product buyers want",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "chain_link",
+            "id": "repeat",
+            "label": "Repeat customers return",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_link",
+            "id": "dry",
+            "label": "Dry pastry, no returns",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_link",
+            "id": "closure",
+            "label": "Bills unpaid, closure",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "whip_pan_link_by_link_then_freeze_on_the_broken_link",
+        "visual_beats": [
+          {
+            "at_sec": 133,
+            "directive": "Click the first two links together in green and blue"
+          },
+          {
+            "at_sec": 141,
+            "directive": "Swap in the dry pastry link and crack its joint"
+          },
+          {
+            "at_sec": 149,
+            "directive": "Slide the falling takings card under the broken joint"
+          },
+          {
+            "at_sec": 156,
+            "directive": "Pulse the closure link and underline the product link"
+          }
+        ]
+      },
+      "voiceover_script": "Suitability of product links straight back to that waste. A suitable product is one buyers actually want. Nadia samples every batch, bakes small runs so nothing dries out and keeps the loaves regulars reach for. Liam sold dry pastries nobody ordered, so shoppers stopped returning. Follow the chain: unwanted product, no repeat sales, falling takings, bills still due, then the notice on the door.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "suitability of product",
+        "business failure"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 158,
+      "end_sec": 184,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Reason Five: Changes In The Economy",
+      "on_screen_labels": [
+        "February: plant closes, shoppers gone",
+        "March: customers buy fewer treats",
+        "April: ovens run the old schedule",
+        "July: unsold loaves turn into debt"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_timeline_with_sliding_month_markers",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "february",
+            "label": "Plant shuts",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_node",
+            "id": "march",
+            "label": "Spending falls",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_node",
+            "id": "april",
+            "label": "Output unchanged",
+            "color": "#6C3483"
+          },
+          {
+            "type": "timeline_node",
+            "id": "july",
+            "label": "Debt builds",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_then_dip_below_to_the_rising_debt_line",
+        "visual_beats": [
+          {
+            "at_sec": 159,
+            "directive": "Light the February marker and drop the factory icon grey"
+          },
+          {
+            "at_sec": 167,
+            "directive": "Shrink the customer dots passing the bakery door in March"
+          },
+          {
+            "at_sec": 175,
+            "directive": "Keep the oven icon running at full height into April"
+          },
+          {
+            "at_sec": 182,
+            "directive": "Draw the debt line climbing while the stock crate fills"
+          }
+        ]
+      },
+      "voiceover_script": "Changes in the economy arrive without warning. In February the packing plant beside the bakery closed, so hundreds of regular customers had less money to spend. They stopped buying morning pastries, while rent and deliveries stayed exactly the same. Liam baked to his old schedule for three more months. When local spending falls, demand falls with it, and unsold loaves turn into debt.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "changes in the economy",
+        "demand for products",
+        "business failure"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 184,
+      "end_sec": 212,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Reason Six: Level Of Competition",
+      "on_screen_labels": [
+        "Four bakeries chase one street",
+        "Prices cut to win customers",
+        "Queue shrinks, bills unchanged",
+        "Weakest bakery leaves the street"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_competition_funnel_narrowing_down",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "sellers",
+            "label": "Four bakeries",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "price_cut",
+            "label": "Prices cut",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "spread",
+            "label": "Customers spread out",
+            "color": "#6C3483"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "exit",
+            "label": "One bakery exits",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "top_down_zoom_through_the_funnel_then_snap_to_the_exit_stage",
+        "visual_beats": [
+          {
+            "at_sec": 185,
+            "directive": "Drop four bakery icons into the wide mouth of the funnel"
+          },
+          {
+            "at_sec": 193,
+            "directive": "Slide price tags downward on the second stage"
+          },
+          {
+            "at_sec": 201,
+            "directive": "Split the customer stream across all four shops"
+          },
+          {
+            "at_sec": 209,
+            "directive": "Narrow to the exit stage and fade one bakery icon out"
+          }
+        ]
+      },
+      "voiceover_script": "Finally, the level of competition. When Rolling Ovens opened two outlets nearby, loaves became cheaper along the street and customers spread across four shops instead of two. Copper Kettle held its old prices while its queue shrank, so the same bills now had to come from far fewer sales. Fierce competition pushes the weakest business out, and price cuts only work while the money lasts.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "level of competition",
+        "business failure"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 212,
+      "end_sec": 238,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Do These Reasons Act Alone?",
+      "on_screen_labels": [
+        "One weakness can be corrected in time",
+        "Spare cash buys time to change",
+        "Risk: reasons arrive together",
+        "Costly mix: weak skills and falling demand",
+        "Judge which reason bites hardest first"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_green_side_red_side_with_judgement_bar",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "fixable",
+            "label": "One weakness is fixable",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "risk_panel",
+            "id": "stacking",
+            "label": "Reasons stack up",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh the reasons",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_panels_then_tilt_the_beam_to_the_heavier_side",
+        "visual_beats": [
+          {
+            "at_sec": 213,
+            "directive": "Fill the green panel with a single wrench icon turning"
+          },
+          {
+            "at_sec": 221,
+            "directive": "Stack three red reason tiles on the opposite panel"
+          },
+          {
+            "at_sec": 229,
+            "directive": "Tilt the beam toward the stacked side and hold it"
+          },
+          {
+            "at_sec": 236,
+            "directive": "Reveal the judgement bar under the scale"
+          }
+        ]
+      },
+      "voiceover_script": "Do these reasons act alone? Rarely. On the plus side, one weakness can be put right, because capable management and spare finance buy time to change a product or a price. On the other hand, failures usually stack. Liam ignored falling demand, so his money drained before he noticed it. With six reasons working at once, nothing saved that bakery. Judge which reason bites hardest first.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "management skills",
+        "availability of finance",
+        "demand for products"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 238,
+      "end_sec": 264,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Count The Months That Are Left",
+      "on_screen_labels": [
+        "Cash left: £6,000",
+        "Still £2,000 short monthly",
+        "How many months remain?",
+        "Which reason does this show?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_cash_slices",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "£6,000 left, £2,000 short monthly",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Three, four, six or eight months",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "cash_bar",
+            "label": "Cash remaining",
+            "color": "#16A085",
+            "from": 6000,
+            "to": 0,
+            "prefix": "£",
+            "suffix": " left"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_empty_jar",
+        "visual_beats": [
+          {
+            "at_sec": 239,
+            "directive": "Show the cash jar at six thousand pounds"
+          },
+          {
+            "at_sec": 247,
+            "directive": "Cut the jar into three equal two thousand slices"
+          },
+          {
+            "at_sec": 255,
+            "directive": "Grey out one slice per beat until the jar is empty"
+          },
+          {
+            "at_sec": 262,
+            "directive": "Light up three months as the correct option"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. Two months later, Copper Kettle has six thousand pounds left in the bank and is still two thousand pounds short every month. How many months of payments remain? Six thousand divided by two thousand is three. That shortage is availability of finance, not demand or competition. Choose your answer for yourself, then watch the slices vanish.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "availability of finance",
+        "reasons for failure"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Copper Kettle Bakery has £6,000 in the bank and is £2,000 short on its bills every month. How many months of payments are left?",
+    "options": [
+      "Three months",
+      "Four months",
+      "Six months",
+      "Eight months"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A £6,000 cash bar animates in, splits into three equal £2,000 slices and greys out one slice per month until none are left, while a side card labels the shortage as availability of finance and reminds you that three months, not six, remain."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

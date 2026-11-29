@@ -1,0 +1,673 @@
+{
+  "video_id": "VID_U6_0204",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.2.4",
+  "chapter_title": "Exchange rates",
+  "video_title": "When the Pound Moves: Winners, Losers and Competitiveness",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain appreciation and depreciation of an exchange rate",
+    "Describe how exchange rate changes affect businesses which import and export products and services",
+    "Analyse the directional effects on price, costs and competitiveness without calculations"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The Exchange Rate Between Two Currencies",
+      "on_screen_labels": [
+        "Exchange rate: value of one currency against another",
+        "Overseas customer, seller paid in pounds",
+        "Direction decides winners and losers",
+        "Merrison Cycles, Manchester"
+      ],
+      "animation_directives": {
+        "layout": "customer_scene_left_currency_bridge_right",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "merrison",
+            "label": "Merrison Cycles workshop",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_customer",
+            "id": "buyer",
+            "label": "Overseas customer",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "currency_bridge",
+            "id": "bridge",
+            "label": "The exchange rate",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "tag_row",
+            "id": "effects",
+            "label": "Prices, costs, competitiveness",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "slow_zoom_from_customer_to_currency_bridge",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show an overseas customer ordering a British bicycle"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Draw the exchange rate bridge linking the two currencies"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Pulse the bridge and reveal the three effect tags"
+          }
+        ]
+      },
+      "voiceover_script": "Picture a customer in Canada ordering a British-built bicycle. She pays in her own money, and the seller receives pounds. The exchange rate is the value of one currency expressed against another. It quietly touches every business that imports or exports. When a currency moves up or down, prices, costs and competitiveness shift with it. The direction of that movement, not the arithmetic, decides which businesses gain and which lose.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "exchange rate",
+        "imports",
+        "exports",
+        "competitiveness"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Appreciation and Depreciation Defined",
+      "on_screen_labels": [
+        "Appreciation: currency rises in value",
+        "Depreciation: currency falls in value",
+        "Measured against another currency",
+        "Rising pound buys more abroad"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_up_arrow_left_down_arrow_right",
+        "elements": [
+          {
+            "type": "arrow_up_panel",
+            "id": "appreciation",
+            "label": "Appreciation",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "arrow_down_panel",
+            "id": "depreciation",
+            "label": "Depreciation",
+            "color": "#C0392B"
+          },
+          {
+            "type": "currency_badge",
+            "id": "pound",
+            "label": "The pound",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "currency_badge",
+            "id": "foreign",
+            "label": "Another currency",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_definition_panels",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Build the left panel with a rising pound arrow"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Build the right panel with a falling pound arrow"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Flash the buys more and buys less captions under each panel"
+          }
+        ]
+      },
+      "voiceover_script": "Two words describe exchange rate movements. Appreciation means a currency rises in value against another currency. The pound buys more abroad, and overseas goods need fewer pounds. Depreciation means a currency falls in value. The pound buys less abroad, and overseas goods cost more pounds. Watch the direction of these arrows, because up or down decides who gains and who loses.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "appreciation",
+        "depreciation",
+        "exchange rate"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "A Stronger Pound Helps the Importer",
+      "on_screen_labels": [
+        "Pound appreciates",
+        "Foreign frames need fewer pounds",
+        "Import costs fall",
+        "Lower prices or bigger margin"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_four_nodes",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "rise",
+            "label": "Pound appreciates",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "chain_node",
+            "id": "frames",
+            "label": "Imported frames cheaper in pounds",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "costs",
+            "label": "Import costs fall",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "choice_branch",
+            "id": "choice",
+            "label": "Cut price or keep margin",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_causal_chain",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Light the appreciating pound node first"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Slide imported frames across with a shrinking cost tag"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Branch the chain into two choices for the importer"
+          }
+        ]
+      },
+      "voiceover_script": "Now follow a business that imports. Merrison Cycles in Manchester buys carbon fibre frames from overseas suppliers. When the pound appreciates, each pound is worth more foreign currency, so those frames arrive cheaper in pound terms. Import costs fall. The business can cut its selling prices and win more customers, or keep prices unchanged and enjoy a bigger margin on every bicycle sold.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "appreciation",
+        "imports",
+        "costs",
+        "selling price"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 102,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "A Stronger Pound Squeezes the Exporter",
+      "on_screen_labels": [
+        "Pound appreciates",
+        "Overseas buyers pay more of their money",
+        "British bikes look dearer abroad",
+        "Demand and competitiveness fall"
+      ],
+      "animation_directives": {
+        "layout": "causal_chain_into_pressure_panel",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "rise",
+            "label": "Pound appreciates",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "chain_node",
+            "id": "money",
+            "label": "Foreign buyers need more money",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "dearer",
+            "label": "Exports dearer abroad",
+            "color": "#C0392B"
+          },
+          {
+            "type": "pressure_panel",
+            "id": "pressure",
+            "label": "Sales and profits under pressure",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "push_in_on_the_pressure_panel_at_chain_end",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Repeat the appreciating pound node for continuity"
+          },
+          {
+            "at_sec": 86,
+            "directive": "Show foreign wallets shrinking beside the same pound price"
+          },
+          {
+            "at_sec": 94,
+            "directive": "Fill the pressure panel as demand and competitiveness drop"
+          }
+        ]
+      },
+      "voiceover_script": "Next, trace the same strong pound through a business that exports. Merrison also sells finished bicycles abroad. When the pound appreciates, overseas customers need more of their own money to pay the same pound price. British bikes look dearer in their shops, so demand may fall. Exporters become less competitive against local manufacturers, and sales and profits come under pressure.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "appreciation",
+        "exports",
+        "competitiveness",
+        "demand"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 128,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "One Movement, Two Opposite Signals",
+      "on_screen_labels": [
+        "Importer costs bar slides down",
+        "Export prices abroad bar slides up",
+        "Same movement, opposite signals",
+        "Direction, not calculation"
+      ],
+      "animation_directives": {
+        "layout": "twin_bar_panel_with_opposing_arrows",
+        "elements": [
+          {
+            "type": "indicator_bar",
+            "id": "import_costs",
+            "label": "Costs of a business that imports",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "indicator_bar",
+            "id": "export_prices",
+            "label": "Prices paid abroad for exports",
+            "color": "#C0392B"
+          },
+          {
+            "type": "down_arrow",
+            "id": "down",
+            "label": "Falling",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "up_arrow",
+            "id": "up",
+            "label": "Rising",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_pan_from_left_bar_to_right_bar",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Raise the two bars to their starting levels"
+          },
+          {
+            "at_sec": 110,
+            "directive": "Slide the importer costs bar down as the pound rises"
+          },
+          {
+            "at_sec": 119,
+            "directive": "Slide the export prices abroad bar up to complete the contrast"
+          }
+        ]
+      },
+      "voiceover_script": "Let's place both effects on one chart. On the left, the costs of a business that imports. When the pound appreciates, this bar slides down. On the right, the price overseas buyers pay for British exports. That bar slides up. One currency movement, two opposite signals. A stronger pound lowers what we pay to bring goods in, and raises what foreign customers pay to take goods out.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "appreciation",
+        "imports",
+        "exports",
+        "costs",
+        "price"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 128,
+      "end_sec": 154,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "One Year of a Rising Pound at Merrison Cycles",
+      "on_screen_labels": [
+        "Spring: the pound appreciates",
+        "Import costs fall",
+        "Summer: export orders drop",
+        "Hit twice, in opposite directions"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_seasonal_timeline_with_two_lanes",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "spring",
+            "label": "Spring: pound appreciates",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "lane_card",
+            "id": "import_lane",
+            "label": "Frames arrive cheaper",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "lane_card",
+            "id": "export_lane",
+            "label": "Overseas orders dry up",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_node",
+            "id": "summer",
+            "label": "Summer: sales team worries",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_then_split_into_two_lanes",
+        "visual_beats": [
+          {
+            "at_sec": 128,
+            "directive": "Draw the timeline and plant the spring appreciation node"
+          },
+          {
+            "at_sec": 137,
+            "directive": "Light the cheaper frames card in the import lane"
+          },
+          {
+            "at_sec": 146,
+            "directive": "Fade the export orders card and pulse both lanes together"
+          }
+        ]
+      },
+      "voiceover_script": "Follow one eventful year at Merrison Cycles. In spring the pound appreciates sharply. Imported frames cost less, and the finance team celebrates. By summer, orders from Canada and Europe dry up, and the sales team worries. This business imports components and exports finished bikes, so the same currency movement strikes it twice, from two directions. Exchange rate changes rarely hit a trading business on only one side.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "appreciation",
+        "imports",
+        "exports",
+        "exchange rate"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 154,
+      "end_sec": 180,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Depreciation Flips Every Effect",
+      "on_screen_labels": [
+        "Pound depreciates",
+        "Import costs rise",
+        "Exports cheaper abroad",
+        "Competitiveness improves"
+      ],
+      "animation_directives": {
+        "layout": "two_branch_flow_diagram_reversed_arrows",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "fall",
+            "label": "Pound depreciates",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_box",
+            "id": "importers",
+            "label": "Foreign inputs cost more pounds",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_box",
+            "id": "exporters",
+            "label": "British goods look cheaper abroad",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "flow_box",
+            "id": "absorb",
+            "label": "Absorb cost or raise price",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_decision_node_along_both_branches",
+        "visual_beats": [
+          {
+            "at_sec": 154,
+            "directive": "Drop the depreciating pound node at the top"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Grow the importer branch with rising cost arrows"
+          },
+          {
+            "at_sec": 172,
+            "directive": "Grow the exporter branch with rising demand arrows"
+          }
+        ]
+      },
+      "voiceover_script": "Now reverse the arrows. The pound depreciates. Foreign goods need more pounds, so import costs rise. Merrison either absorbs the higher cost of frames and accepts thinner profit, or raises selling prices and risks losing customers. Meanwhile overseas buyers find British bikes cheaper in their own money. Exports become more competitive and demand may rise. Depreciation flips every effect you have seen.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "depreciation",
+        "imports",
+        "exports",
+        "competitiveness",
+        "costs"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 180,
+      "end_sec": 206,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "The Winners and Losers Grid",
+      "on_screen_labels": [
+        "Appreciation: importer gains",
+        "Appreciation: exporter loses",
+        "Depreciation: exporter gains",
+        "Depreciation: importer loses"
+      ],
+      "animation_directives": {
+        "layout": "two_columns_morphing_into_four_cell_grid",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "appreciate_importer",
+            "label": "Appreciation, importer gains",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "org_node",
+            "id": "appreciate_exporter",
+            "label": "Appreciation, exporter loses",
+            "color": "#C0392B"
+          },
+          {
+            "type": "org_node",
+            "id": "depreciate_exporter",
+            "label": "Depreciation, exporter gains",
+            "color": "#16A085"
+          },
+          {
+            "type": "org_node",
+            "id": "depreciate_importer",
+            "label": "Depreciation, importer loses",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_as_two_columns_merge_into_a_grid",
+        "visual_beats": [
+          {
+            "at_sec": 180,
+            "directive": "Build one column for appreciation and one for depreciation"
+          },
+          {
+            "at_sec": 189,
+            "directive": "Morph the columns into a four cell winners and losers grid"
+          },
+          {
+            "at_sec": 198,
+            "directive": "Flash each cell green or red in turn"
+          }
+        ]
+      },
+      "voiceover_script": "Sort the results into a simple grid. Pound appreciates: importers gain because their costs fall, while exporters lose because overseas buyers pay more. Pound depreciates: exporters gain because their goods look cheaper abroad, while importers lose because overseas inputs cost more. Nothing here needs a calculator. Direction is everything: which way prices and costs move, and who becomes more or less competitive.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "appreciation",
+        "depreciation",
+        "imports",
+        "exports",
+        "competitiveness"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 206,
+      "end_sec": 226,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "How Much Does the Movement Matter?",
+      "on_screen_labels": [
+        "Local firm barely notices",
+        "Trading firm feels it twice",
+        "Prices, products and markets can shift",
+        "Bigger movement, bigger effect"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_low_exposure_left_high_exposure_right",
+        "elements": [
+          {
+            "type": "exposure_panel",
+            "id": "local",
+            "label": "Buys and sells locally",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "exposure_panel",
+            "id": "trading",
+            "label": "Imports parts, exports bikes",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "scale",
+            "label": "Weigh the exposure",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "slow_zoom_from_dial_to_high_exposure_panel",
+        "visual_beats": [
+          {
+            "at_sec": 206,
+            "directive": "Fill the calm local market panel first"
+          },
+          {
+            "at_sec": 213,
+            "directive": "Fill the busy trading panel with two-way arrows"
+          },
+          {
+            "at_sec": 219,
+            "directive": "Tilt the scale towards the trade exposed business"
+          }
+        ]
+      },
+      "voiceover_script": "How badly is a business affected? It depends on how much it relies on other countries. A firm that buys locally and sells only to nearby customers barely notices. A business with imported components and overseas customers feels the movement twice, and in opposite directions. Large swings can even change what a business sells, what it charges, and which countries it trades with.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "exchange rate",
+        "imports",
+        "exports",
+        "price"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 226,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Way Do Sales Move?",
+      "on_screen_labels": [
+        "The pound appreciates",
+        "Merrison exports most bicycles",
+        "Which way do sales move?",
+        "Pick the directional answer"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_lighting_causal_chain",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Rising pound, exporting business",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "chain_preview",
+            "id": "chain",
+            "label": "Pound up, exports dearer, demand down",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 226,
+            "directive": "Display the quiz card with the appreciating pound tag"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Light up the correct option row"
+          },
+          {
+            "at_sec": 242,
+            "directive": "Complete the chain: dearer abroad, demand falls"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. The pound appreciates against other currencies, and Merrison Cycles exports most of its bicycles. Which way do sales move? A stronger pound makes British goods dearer for overseas buyers, so competitiveness and demand tend to fall. A business that imports would gain. Choose the option that points in that direction, and watch the chain light up.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "appreciation",
+        "exports",
+        "competitiveness",
+        "demand"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "The pound appreciates against other currencies. Merrison Cycles exports most of its bicycles. What is the most likely effect?",
+    "options": [
+      "British bikes become cheaper abroad, so sales rise",
+      "British bikes become more expensive for overseas buyers, so demand may fall",
+      "The cost of imported frames rises, squeezing profit",
+      "Nothing changes, because exchange rates only affect holidaymakers"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "The four cell grid returns and the appreciation and exporter cell turns red as the chain lights up: pound appreciates, overseas buyers pay more of their own money, exports look dearer, demand and competitiveness fall. The appreciation and importer cell glows green beside it to remind viewers that importers gain from the same movement."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

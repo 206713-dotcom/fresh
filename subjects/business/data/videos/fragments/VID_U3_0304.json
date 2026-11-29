@@ -1,0 +1,749 @@
+{
+  "video_id": "VID_U3_0304",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.3.4",
+  "chapter_title": "Promotion",
+  "video_title": "The Shelf Nobody Noticed: Promotion In Motion",
+  "target_duration_sec": 280,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the reasons why a business promotes its products",
+    "Describe sales promotion methods: vouchers, reward schemes, competitions and special offers",
+    "Compare advertising methods: social media, direct or targeted emails, leaflets and billboards",
+    "Recommend and justify suitable promotion for a product and its target customers"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "A Shelf Nobody Notices",
+      "on_screen_labels": [
+        "Nimbus One on an empty shelf",
+        "Promotion: tell, remind, persuade",
+        "Launch price $120",
+        "Buyers cannot buy what they do not know"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_shelf",
+            "id": "shelf",
+            "label": "Nimbus One on a quiet shelf",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_customer",
+            "id": "walkby",
+            "label": "Shoppers walk past",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "tool_stack",
+            "id": "tools",
+            "label": "Tell, remind, persuade",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "price_tag",
+            "id": "tag",
+            "label": "$120 launch price",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "slow_zoom_from_shelf_to_passing_shoppers",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the headphone on an unlit shelf in a quiet store"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Move three shoppers past the shelf without stopping"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Stack three promotion tool tiles beside the shelf"
+          }
+        ]
+      },
+      "voiceover_script": "Auralis Audio has a new headphone, the Nimbus One, and it sits on a shelf that nobody notices. A good product stays unsold unless buyers know it exists. Promotion is how a business communicates with its customers: telling, reminding and persuading them so that sales rise. This launch needs all three, so watch the tools stack up.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "promotion",
+        "new product",
+        "sales"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Reasons For Promoting",
+      "on_screen_labels": [
+        "Announce a new product",
+        "Remind existing customers",
+        "Lift sales before a rival",
+        "Reward loyal buyers",
+        "Reason first, then the tool"
+      ],
+      "animation_directives": {
+        "layout": "central_reason_node_with_four_branch_paths",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "reason",
+            "label": "Why promote?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "branch_card",
+            "id": "announce",
+            "label": "Tell buyers about the launch",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "branch_card",
+            "id": "remind",
+            "label": "Remind, or buyers switch",
+            "color": "#16A085"
+          },
+          {
+            "type": "branch_card",
+            "id": "attack",
+            "label": "Answer a rival's campaign",
+            "color": "#6C3483"
+          },
+          {
+            "type": "branch_card",
+            "id": "loyal",
+            "label": "Keep loyal customers returning",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "pan_across_the_branches_then_settle_on_the_tool_row",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Place the reason node at the centre of the frame"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Grow the announce and remind branches one after another"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Add the rival and loyalty branches and underline the reason"
+          }
+        ]
+      },
+      "voiceover_script": "Businesses promote for plain reasons. A new product must be announced, so customers learn it exists. An older product needs reminding, or buyers forget it and switch to a rival. A business may want to lift sales before a competitor does, or reward loyal customers so they keep coming back. Start with the reason, then pick the tool.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "reasons for promotion",
+        "new product",
+        "sales"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Two Promotion Families",
+      "on_screen_labels": [
+        "Sales promotion: vouchers, rewards, competitions, offers",
+        "Short term increase in sales",
+        "Advertising: paid for communication",
+        "Social media, emails, leaflets, billboards"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_sales_promotion_right_advertising",
+        "elements": [
+          {
+            "type": "offer_card",
+            "id": "voucher",
+            "label": "Voucher",
+            "color": "#16A085"
+          },
+          {
+            "type": "offer_card",
+            "id": "reward",
+            "label": "Reward scheme",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "offer_card",
+            "id": "comp",
+            "label": "Competition",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "media_card",
+            "id": "social",
+            "label": "Social media ad",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "media_card",
+            "id": "email",
+            "label": "Targeted email",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "media_card",
+            "id": "leaflet",
+            "label": "Leaflet",
+            "color": "#6C3483"
+          },
+          {
+            "type": "media_card",
+            "id": "billboard",
+            "label": "Billboard",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_columns_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Build the sales promotion column card by card"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Build the advertising column with four media cards"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Tag the left column short term and the right column awareness"
+          }
+        ]
+      },
+      "voiceover_script": "Promotion comes in two families. Sales promotions are incentives such as vouchers, reward schemes, competitions and special offers, aimed at consumers to achieve short term increases in sales. Advertising is paid for communication with potential customers about a product to encourage them to buy it. One pushes a decision this week, the other builds awareness over months. Launches usually need both.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "sales promotion",
+        "advertising",
+        "vouchers",
+        "special offers"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "One Email Campaign In Numbers",
+      "on_screen_labels": [
+        "4,000 targeted emails sent",
+        "800 opened the message",
+        "120 clicked through",
+        "30 ordered with a voucher",
+        "Measurable, yet easy to ignore"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_funnel_with_counting_bands",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "sent",
+            "label": "Sent 4,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "opened",
+            "label": "Opened 800",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "clicked",
+            "label": "Clicked 120",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "bought",
+            "label": "Bought 30",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "vertical_tracking_down_the_funnel_stages",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Pour four thousand envelope icons into the wide funnel mouth"
+          },
+          {
+            "at_sec": 86,
+            "directive": "Narrow to eight hundred opened icons and dim the rest"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Drop one hundred and twenty clicks down to thirty voucher orders"
+          }
+        ]
+      },
+      "voiceover_script": "Here is one email campaign in numbers. Auralis Audio sent four thousand targeted emails to customers who had already bought earpads. Eight hundred opened the message, one hundred and twenty clicked through, and thirty placed an order using a voucher code. Targeted emails are cheap and measurable, so the business learns what worked. The catch: ignored mail reaches nobody.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "targeted emails",
+        "advertising",
+        "vouchers"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 134,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Discount Maths On The Nimbus One",
+      "on_screen_labels": [
+        "Price $120",
+        "15% off = $18 off",
+        "Discounted price $102",
+        "300 x $120 = $36,000",
+        "400 x $102 = $40,800"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_price_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "discount",
+            "label": "$120 x 15% = $18",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "price_bar",
+            "id": "old_price",
+            "label": "List price $120",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 120,
+            "prefix": "$"
+          },
+          {
+            "type": "animated_counter",
+            "id": "new_price",
+            "label": "New price",
+            "color": "#16A085",
+            "from": 120,
+            "to": 102,
+            "prefix": "$"
+          },
+          {
+            "type": "cost_bar",
+            "id": "off",
+            "label": "$18 off each unit",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 18,
+            "prefix": "$"
+          }
+        ],
+        "camera_motion": "zoom_into_the_percentage_step_then_the_revenue_bars",
+        "visual_beats": [
+          {
+            "at_sec": 104,
+            "directive": "Grow the full price bar to one hundred and twenty"
+          },
+          {
+            "at_sec": 114,
+            "directive": "Peel off an eighteen dollar red slice and read the new price"
+          },
+          {
+            "at_sec": 125,
+            "directive": "Show revenue moving from thirty six thousand to forty thousand eight hundred"
+          }
+        ]
+      },
+      "voiceover_script": "Now the maths behind a special offer. The Nimbus One sells for one hundred and twenty dollars. A fifteen per cent discount takes eighteen dollars off, leaving one hundred and two. If sales rise from three hundred units to four hundred, revenue moves from thirty six thousand dollars to forty thousand eight hundred, an extra four thousand eight hundred. Yet each unit now brings in eighteen dollars less.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "special offers",
+        "discounts",
+        "sales promotion"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 134,
+      "end_sec": 160,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "The Discount Spike Fades",
+      "on_screen_labels": [
+        "Week 1: 300 units",
+        "Week 2: 480 units",
+        "Week 3: 620 units",
+        "Week 4: 360 units",
+        "Week 5: 300 units"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_week_timeline_with_rising_and_falling_bars",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "start",
+            "label": "Week 1 normal sales",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "bar_chart",
+            "id": "spike",
+            "label": "Offer weeks 2 and 3",
+            "color": "#E8A33D",
+            "series": [
+              300,
+              480,
+              620,
+              360,
+              300
+            ]
+          },
+          {
+            "type": "voucher_chip",
+            "id": "voucher",
+            "label": "Discount live",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "fallback",
+            "label": "Sales fall back to 300",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "track_right_along_the_weeks_then_hold_on_the_fall",
+        "visual_beats": [
+          {
+            "at_sec": 134,
+            "directive": "Draw five week markers and the flat three hundred baseline"
+          },
+          {
+            "at_sec": 143,
+            "directive": "Raise the week two and week three bars as the voucher chip turns on"
+          },
+          {
+            "at_sec": 152,
+            "directive": "Switch the chip off and drop the last two bars back down"
+          }
+        ]
+      },
+      "voiceover_script": "Follow five weeks of one discount. Sales start at three hundred units a week. The offer launches, and week two reaches four hundred and eighty, then week three peaks at six hundred and twenty. The voucher expires, week four slips to three hundred and sixty, and week five returns to three hundred. Buyers learn to wait, so a special offer can buy a spike rather than a habit.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "special offers",
+        "short term sales",
+        "sales promotion"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 160,
+      "end_sec": 190,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Cost Per Thousand People Reached",
+      "on_screen_labels": [
+        "Social media: $600, 60,000 accounts",
+        "Emails: $200, 5,000 inboxes",
+        "Leaflets: $800, 5,000 homes",
+        "Billboards: $2,700, 45,000 cars",
+        "Per thousand: $10, $40, $160, $60"
+      ],
+      "animation_directives": {
+        "layout": "grouped_bar_chart_building_one_method_at_a_time",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "social_cost",
+            "label": "Social media $10",
+            "color": "#1F6FEB",
+            "series": [
+              10
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "email_cost",
+            "label": "Emails $40",
+            "color": "#7FB3D5",
+            "series": [
+              40
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "billboard_cost",
+            "label": "Billboards $60",
+            "color": "#E8A33D",
+            "series": [
+              60
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "leaflet_cost",
+            "label": "Leaflets $160",
+            "color": "#C0392B",
+            "series": [
+              160
+            ]
+          },
+          {
+            "type": "axis_panel",
+            "id": "axis",
+            "label": "Dollars per thousand reached",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "rise_up_the_bars_in_order_of_cost_then_pan_across_the_axis",
+        "visual_beats": [
+          {
+            "at_sec": 160,
+            "directive": "Place the axis and build the social media bar at ten"
+          },
+          {
+            "at_sec": 170,
+            "directive": "Add the email bar at forty and the billboard bar at sixty"
+          },
+          {
+            "at_sec": 181,
+            "directive": "Grow the leaflet bar to one hundred and sixty and flash it"
+          }
+        ]
+      },
+      "voiceover_script": "Compare the advertising methods by cost per thousand people reached. Social media spends six hundred dollars to reach sixty thousand accounts, so ten dollars a thousand. Emails spend two hundred for five thousand inboxes, so forty. Leaflets cost eight hundred for five thousand homes, so one hundred and sixty. Billboards cost two thousand seven hundred for forty five thousand passing cars, so sixty.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "advertising",
+        "social media",
+        "leaflets",
+        "billboards"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 190,
+      "end_sec": 220,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Rewards And Prizes: Worth It?",
+      "on_screen_labels": [
+        "Reward scheme: $5 per $100 spent",
+        "Competition: $400 prize and admin",
+        "Repeat buys and customer names",
+        "Prize hunters may never buy",
+        "Monthly offers can cheapen a premium brand"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro_reward",
+            "label": "Reward scheme brings repeat visits",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "pro_comp",
+            "label": "Competition builds attention fast",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con_cost",
+            "label": "Prizes and credits cost cash",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con_image",
+            "label": "Frequent offers make a premium item look cheap",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh cost against lasting sales",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "fill_the_green_panel_then_swing_to_the_red_panel",
+        "visual_beats": [
+          {
+            "at_sec": 190,
+            "directive": "Fill the benefits side with the reward and competition panels"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Fill the limitations side with the cash cost and cheap image panels"
+          },
+          {
+            "at_sec": 211,
+            "directive": "Tilt the balance scale and hold on the judgement label"
+          }
+        ]
+      },
+      "voiceover_script": "Judge the incentive tools. A reward scheme gives five dollars credit for every hundred spent, so regular buyers return and the business learns who they are. A competition with a four hundred dollar prize and admin cost draws attention quickly and feels fun. On the other side, both cost cash, and prize hunters may never buy. A premium brand looks cheap when offers arrive every month.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "reward schemes",
+        "competitions",
+        "sales promotion",
+        "special offers"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 220,
+      "end_sec": 250,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Recommend And Justify",
+      "on_screen_labels": [
+        "Target: buyers aged 18 to 30",
+        "Choice: social media plus one voucher",
+        "Reason: $10 per thousand, clicks tracked",
+        "Older local buyers: billboard and leaflets",
+        "Match the method to the customers"
+      ],
+      "animation_directives": {
+        "layout": "three_link_causal_chain_with_branch_to_a_second_buyer_group",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "who",
+            "label": "Who buys the Nimbus One?",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "therefore",
+            "label": "So use social media ads",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "because",
+            "label": "Because reach is cheap and measured",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "branch_card",
+            "id": "alt",
+            "label": "Older local shoppers: leaflets, billboard",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "step_forward_through_the_chain_then_pan_to_the_branch",
+        "visual_beats": [
+          {
+            "at_sec": 220,
+            "directive": "Light the who node and the age range beside it"
+          },
+          {
+            "at_sec": 230,
+            "directive": "Connect the therefore and because nodes in sequence"
+          },
+          {
+            "at_sec": 241,
+            "directive": "Split a branch path to the older shopper media cards"
+          }
+        ]
+      },
+      "voiceover_script": "Now recommend and justify. The Nimbus One targets buyers aged eighteen to thirty who search and scroll online. Because leaflets rarely reach them, Auralis Audio chooses social media ads plus one launch voucher. The reason is reach: ten dollars per thousand is cheap, and every click is measured. For a hardware chain aimed at older local shoppers, a billboard on a busy road and leaflets would fit better.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "recommend and justify",
+        "social media",
+        "billboards",
+        "leaflets"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 250,
+      "end_sec": 280,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Family Is It In?",
+      "on_screen_labels": [
+        "Billboard: paid space, advertising",
+        "Buy one get one: sales promotion",
+        "Voucher, reward, competition, offer",
+        "Targeted email and leaflet: advertising"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_two_sorting_columns",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Road poster or earpad bundle?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four statements to judge",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "column_panel",
+            "id": "ad_col",
+            "label": "Advertising column",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "column_panel",
+            "id": "sp_col",
+            "label": "Sales promotion column",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_statement_then_pull_back_to_both_columns",
+        "visual_beats": [
+          {
+            "at_sec": 250,
+            "directive": "Show the road poster and the bundle tag side by side"
+          },
+          {
+            "at_sec": 260,
+            "directive": "Slide each example into its column and light the correct statement"
+          },
+          {
+            "at_sec": 271,
+            "directive": "Fade the cost and timing labels that mislead"
+          }
+        ]
+      },
+      "voiceover_script": "Quick check. A road poster is advertising, because the business pays for space to send a message to potential customers. A buy one get one free earpad deal is a sales promotion, because it is an incentive aimed at a short term rise in sales. The eighteen dollar price cut and the reward scheme are incentives. Sort each example into the right family before the panel reveals the answer.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "advertising",
+        "sales promotion",
+        "special offers"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Auralis Audio pays for space on a busy road to show the Nimbus One, and separately runs a buy one get one free deal on earpads. Which statement is correct?",
+    "options": [
+      "The road poster is advertising, the earpad deal is sales promotion",
+      "Both are advertising, because both cost the business money",
+      "Both are sales promotions, because both raise short term sales",
+      "The road poster is sales promotion, the earpad deal is advertising"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A billboard tile slides into the blue advertising column while a buy-one-get-one tag slides into the green sales promotion column, then the cost and timing labels fade to show that paying money or lifting short term sales does not decide which family an example belongs to."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

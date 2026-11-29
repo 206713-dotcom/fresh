@@ -1,0 +1,903 @@
+{
+  "video_id": "VID_U3_0101",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.1.1",
+  "chapter_title": "The role of marketing",
+  "video_title": "From Missed Need To Lasting Loyalty",
+  "target_duration_sec": 270,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify customer needs and satisfy them with a suitable product",
+    "Build customer relationships and maintain customer loyalty over time",
+    "Anticipate changes in customer needs and respond before sales fall"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The Bottle That Went Back",
+      "on_screen_labels": [
+        "Marketing starts with the customer",
+        "Terra Tumbler: £18 bottle",
+        "Nadia cycles, bottle will not fit",
+        "Missed need, missed sale"
+      ],
+      "animation_directives": {
+        "layout": "market_stall_scene_with_lost_sale_panel",
+        "elements": [
+          {
+            "type": "icon_stall",
+            "id": "stall",
+            "label": "Terra Tumbler market stall",
+            "color": "#123B5E"
+          },
+          {
+            "type": "icon_person",
+            "id": "nadia",
+            "label": "Nadia, cycling commuter",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "product_card",
+            "id": "bottle",
+            "label": "£18 bottle too wide",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "highlight_box",
+            "id": "missed",
+            "label": "Missed need, missed sale",
+            "color": "#D64550"
+          }
+        ],
+        "camera_motion": "slow_push_in_from_stall_to_empty_shelf",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show Nadia lifting the wide bottle at the stall"
+          },
+          {
+            "at_sec": 8,
+            "directive": "She shakes her head and sets it back on the shelf"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Ada's notepad highlights the words ask the customer"
+          },
+          {
+            "at_sec": 22,
+            "directive": "Freeze on the returned bottle and its price tag"
+          }
+        ]
+      },
+      "voiceover_script": "At a Bristol market stall, Nadia picks up an eighteen pound Terra Tumbler bottle, then puts it back. It is too wide for her bike cage. Owner Ada never asked what cyclists needed. Marketing begins with that lost sale: identifying what customers actually need. Everything a business sells lives or dies on how well it fits real needs, and on what happens after the payment.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "role of marketing",
+        "customer needs"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Identifying Customer Needs",
+      "on_screen_labels": [
+        "Ask buyers simple questions",
+        "Watch what sells and what stays",
+        "Write the need down clearly",
+        "Make an offer that fits"
+      ],
+      "animation_directives": {
+        "layout": "four_step_flow_with_return_loop",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "ask",
+            "label": "Ask the buyer",
+            "color": "#123B5E"
+          },
+          {
+            "type": "flow_node",
+            "id": "watch",
+            "label": "Watch what sells",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "flow_node",
+            "id": "write",
+            "label": "Write the need down",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "flow_node",
+            "id": "fit",
+            "label": "Make the offer fit",
+            "color": "#6C5CE7"
+          }
+        ],
+        "camera_motion": "tracking_left_to_right_along_the_four_steps",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Build the ask and watch nodes in sequence"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Pop a speech bubble: a wide bottle rattles on a bike"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Type the need onto the notepad node"
+          },
+          {
+            "at_sec": 47,
+            "directive": "Arrow loops back from the fit tile to the buyer"
+          }
+        ],
+        "flow_nodes": [
+          "Ask the buyer",
+          "Watch what sells",
+          "Write the need down",
+          "Make the offer fit"
+        ]
+      },
+      "voiceover_script": "Identifying customer needs is the first job of marketing. Ada asks buyers simple questions at the stall, and she watches which bottles sell out and which ones stay on the shelf. Nadia tells her that a wide bottle rattles on a bike. So Ada writes the need down: slim, leak proof, easy to drink from while cycling. A need written down clearly tells the business what to build.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "customer needs",
+        "identifying needs"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 74,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Satisfying Needs, Or Missing Them",
+      "on_screen_labels": [
+        "Need: slim, leak proof, cycling friendly",
+        "New shape fits the bike cage",
+        "Ignored need leaves goods unsold",
+        "Satisfied customers pay and return"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_need_met_right_need_ignored",
+        "elements": [
+          {
+            "type": "product_card",
+            "id": "slim",
+            "label": "Slim leak proof bottle",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "icon_bike",
+            "id": "cage",
+            "label": "Fits the bike cage",
+            "color": "#123B5E"
+          },
+          {
+            "type": "product_card",
+            "id": "wide",
+            "label": "Wide original bottle",
+            "color": "#4A5A6A"
+          },
+          {
+            "type": "highlight_box",
+            "id": "nosale",
+            "label": "No sale, no profit",
+            "color": "#D64550"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_shelf_sides",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Left panel shows the slim bottle sliding into a cage"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Nadia pays eighteen pounds and holds two bottles"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Right panel keeps the wide bottle gathering dust"
+          },
+          {
+            "at_sec": 72,
+            "directive": "Tag both panels: need met versus need ignored"
+          }
+        ]
+      },
+      "voiceover_script": "Satisfying customer needs turns a discovered need into a product people actually buy. Terra Tumbler narrows the bottle, adds a seal that stops leaks and a lid you can open with one hand. Nadia checks it against her bike cage, pays eighteen pounds and buys two. On the other side, the old wide shape stays unsold. Marketing only works when the offer matches the need.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "satisfying customer needs",
+        "customer needs",
+        "sales"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 74,
+      "end_sec": 99,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "From One Sale To Loyalty",
+      "on_screen_labels": [
+        "Repeat buying builds loyalty",
+        "Loyalty card rewards regular buyers",
+        "Good service after the sale",
+        "One bad fix can lose them"
+      ],
+      "animation_directives": {
+        "layout": "loyalty_funnel_narrowing_five_stages",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "first",
+            "label": "First purchase",
+            "color": "#123B5E"
+          },
+          {
+            "type": "flow_node",
+            "id": "works",
+            "label": "Experience that works",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "flow_node",
+            "id": "again",
+            "label": "Second purchase",
+            "color": "#6C5CE7"
+          },
+          {
+            "type": "icon_heart",
+            "id": "card",
+            "label": "Loyalty card",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "flow_node",
+            "id": "regular",
+            "label": "Regular for years",
+            "color": "#D64550"
+          }
+        ],
+        "camera_motion": "zoom_down_the_funnel_stage_by_stage",
+        "visual_beats": [
+          {
+            "at_sec": 74,
+            "directive": "Wide funnel mouth fills with first-time buyers"
+          },
+          {
+            "at_sec": 82,
+            "directive": "A cracked lid appears, then a free spare seal fixes it"
+          },
+          {
+            "at_sec": 90,
+            "directive": "The loyalty card stage lights up gold"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Nadia points to her cycling club at the narrow end"
+          }
+        ],
+        "flow_nodes": [
+          "First purchase",
+          "Experience that works",
+          "Second purchase",
+          "Loyalty card",
+          "Regular for years"
+        ]
+      },
+      "voiceover_script": "Loyalty is earned in steps. Nadia buys once, and the bottle survives a year of commutes. When the lid cracks, Terra Tumbler posts a free spare, so she trusts the firm. She joins the loyalty card that rewards repeat buyers, then recommends it to her cycling club. Each stage narrows the funnel: browsers become buyers, and buyers become regulars who keep coming back.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "maintaining customer loyalty",
+        "customer needs",
+        "repeat purchases"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 99,
+      "end_sec": 123,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Repeat Buyers At The Stall",
+      "on_screen_labels": [
+        "Repeat buyers within eight weeks",
+        "Month 1: 6, month 4: 28",
+        "Loyalty card launched in month 2",
+        "Terra Tumbler's own stall records"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_month_by_month",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "repeat_bars",
+            "label": "Repeat buyers each month",
+            "color": "#2E8B6B",
+            "series": [
+              6,
+              11,
+              19,
+              28
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "repeat_counter",
+            "label": "Repeat buyers",
+            "color": "#123B5E",
+            "from": 6,
+            "to": 28,
+            "suffix": " buyers"
+          },
+          {
+            "type": "icon_card",
+            "id": "card_launch",
+            "label": "Loyalty card starts",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "highlight_box",
+            "id": "gain",
+            "label": "22 more regulars",
+            "color": "#6C5CE7"
+          }
+        ],
+        "camera_motion": "pan_across_the_rising_bars_then_hold_on_the_last",
+        "visual_beats": [
+          {
+            "at_sec": 99,
+            "directive": "Draw the axis line and the first bar at six"
+          },
+          {
+            "at_sec": 107,
+            "directive": "Drop the loyalty card marker over month two"
+          },
+          {
+            "at_sec": 115,
+            "directive": "Grow bars to eleven, nineteen and twenty eight"
+          },
+          {
+            "at_sec": 120,
+            "directive": "Run the counter from six to twenty eight buyers"
+          }
+        ]
+      },
+      "voiceover_script": "Watch the graph build with Terra Tumbler's own stall counts. In month one, six customers return within eight weeks. Ada launches the loyalty card and starts calling people when a new colour arrives. Repeat buyers climb to eleven, then nineteen, then twenty eight. That is twenty two extra regulars in four months, all won by remembering what customers wanted.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "maintaining customer loyalty",
+        "repeat purchases",
+        "customer relationships"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 123,
+      "end_sec": 147,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Loyalty Climbs Slowly, Drops Fast",
+      "on_screen_labels": [
+        "Year 1: 1 bottle",
+        "Year 2: 3 bottles",
+        "Year 3 falls to 1",
+        "Year 4: back up to 5",
+        "Fault and slow reply caused the dip"
+      ],
+      "animation_directives": {
+        "layout": "coordinate_grid_with_repeat_purchase_curve",
+        "elements": [
+          {
+            "type": "axes",
+            "id": "graph",
+            "label": "Years and bottles bought",
+            "color": "#4A5A6A"
+          },
+          {
+            "type": "curve",
+            "id": "loyalty_curve",
+            "label": "Nadia's yearly purchases",
+            "color": "#123B5E"
+          },
+          {
+            "type": "stage_marker",
+            "id": "fault",
+            "label": "Faulty lid, slow reply",
+            "color": "#D64550"
+          },
+          {
+            "type": "icon_wrench",
+            "id": "fix",
+            "label": "Replacement and callback",
+            "color": "#2E8B6B"
+          }
+        ],
+        "camera_motion": "trace_the_line_from_left_to_right",
+        "visual_beats": [
+          {
+            "at_sec": 123,
+            "directive": "Axes draw in and the line starts at one bottle"
+          },
+          {
+            "at_sec": 131,
+            "directive": "Line climbs to three bottles in year two"
+          },
+          {
+            "at_sec": 139,
+            "directive": "Line falls sharply to one and flashes red"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Line recovers to five after the replacement fix"
+          }
+        ],
+        "axes": {
+          "x": {
+            "label": "Year",
+            "min": 1,
+            "max": 4,
+            "tick": 1
+          },
+          "y": {
+            "label": "Bottles bought",
+            "min": 0,
+            "max": 6,
+            "tick": 1
+          }
+        },
+        "lines": [
+          {
+            "id": "rise",
+            "label": "Trust builds",
+            "color": "#2E8B6B",
+            "from": [
+              1,
+              1
+            ],
+            "to": [
+              2,
+              3
+            ]
+          },
+          {
+            "id": "drop",
+            "label": "One bad fix",
+            "color": "#D64550",
+            "from": [
+              2,
+              3
+            ],
+            "to": [
+              3,
+              1
+            ]
+          },
+          {
+            "id": "recovery",
+            "label": "Service recovery",
+            "color": "#123B5E",
+            "from": [
+              3,
+              1
+            ],
+            "to": [
+              4,
+              5
+            ]
+          }
+        ],
+        "highlight_intersection": {
+          "x": 3,
+          "y": 1,
+          "color": "#D64550",
+          "label": "Year 3: nearly lost"
+        }
+      },
+      "voiceover_script": "Follow Nadia's repeat purchases across four years. Year one, she buys one bottle. Year two, she buys three, because every one worked. Year three falls to one: a faulty lid, a slow reply, and she nearly left. Ada sends a free replacement and calls back, so year four rises to five. Loyalty climbs through small wins and can drop fast after one bad fix.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "maintaining customer loyalty",
+        "customer relationships",
+        "repeat purchases"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 147,
+      "end_sec": 172,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Building Customer Relationships",
+      "on_screen_labels": [
+        "Learn names, sizes and colours",
+        "Keep in touch when stock arrives",
+        "Feeling known builds trust",
+        "Trust turns shoppers into regulars"
+      ],
+      "animation_directives": {
+        "layout": "causal_chain_flow_five_links",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "notes",
+            "label": "Names and sizes noted",
+            "color": "#123B5E"
+          },
+          {
+            "type": "flow_node",
+            "id": "touch",
+            "label": "Message when stock lands",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "flow_node",
+            "id": "known",
+            "label": "Customer feels known",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "flow_node",
+            "id": "trust",
+            "label": "Trust grows",
+            "color": "#6C5CE7"
+          },
+          {
+            "type": "highlight_box",
+            "id": "first",
+            "label": "Terra is the first brand thought of",
+            "color": "#D64550"
+          }
+        ],
+        "camera_motion": "step_forward_link_by_link_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 147,
+            "directive": "Place the notes tile and connect it to a message tile"
+          },
+          {
+            "at_sec": 155,
+            "directive": "Ada greets Nadia by name at the stall"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Chain lights up through trust to the first-brand box"
+          },
+          {
+            "at_sec": 169,
+            "directive": "A broken link greys out to warn about neglect"
+          }
+        ],
+        "flow_nodes": [
+          "Names and sizes noted",
+          "Message when stock lands",
+          "Customer feels known",
+          "Trust grows",
+          "Chosen first"
+        ]
+      },
+      "voiceover_script": "Relationships are the bridge between one sale and a lifetime of them. Ada writes down names, bottle sizes and colours, so returning customers are greeted properly. When a delivery lands, she messages the people who asked for it. Because the customer feels known, therefore trust grows, so Terra Tumbler becomes the first brand they think of, and conversations at the stall go on for minutes rather than seconds.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "building customer relationships",
+        "customer needs",
+        "customer loyalty"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 172,
+      "end_sec": 197,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Needs Move, So Must The Range",
+      "on_screen_labels": [
+        "2022: hot drinks on a long commute",
+        "2024: slim shape for cyclists",
+        "2026: far less plastic waste",
+        "Next: refill stops and repairs"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_four_turning_points",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "y2022",
+            "label": "Keep coffee hot",
+            "color": "#123B5E"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y2024",
+            "label": "Fit a bike cage",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y2026",
+            "label": "Use less plastic",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "timeline_node",
+            "id": "next",
+            "label": "Refill and repair",
+            "color": "#6C5CE7"
+          }
+        ],
+        "camera_motion": "glide_right_along_the_timeline_and_peek_past_now",
+        "visual_beats": [
+          {
+            "at_sec": 172,
+            "directive": "Draw the timeline and pin the 2022 hot drink need"
+          },
+          {
+            "at_sec": 180,
+            "directive": "Slide to 2024 and swap in the slim bottle"
+          },
+          {
+            "at_sec": 188,
+            "directive": "Stack of single-use bottles shrinks at 2026"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Dashed arrow points to a refill station beyond today"
+          }
+        ],
+        "flow_nodes": [
+          "2022 hot drinks",
+          "2024 bike friendly",
+          "2026 less plastic",
+          "Next refill and repair"
+        ]
+      },
+      "voiceover_script": "Customer needs never stand still, so marketing has to look ahead. In twenty twenty two, buyers wanted a bottle that kept coffee hot on a long commute. By twenty twenty four they wanted one that fitted a bike cage. Now more people want far less plastic waste, so Ada is testing refill stops and a repair service. Anticipating change means acting before the need shifts.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "anticipating changes in customer needs",
+        "customer needs",
+        "responding to change"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 197,
+      "end_sec": 222,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is All That Loyalty Worth It?",
+      "on_screen_labels": [
+        "Regulars buy again and again",
+        "They mention the firm to friends",
+        "Cards, free fixes and calls cost money",
+        "Needs can still shift away"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_costs",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "steady",
+            "label": "Steadier repeat income",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "word",
+            "label": "Customers tell their friends",
+            "color": "#123B5E"
+          },
+          {
+            "type": "cost_panel",
+            "id": "scheme",
+            "label": "Loyalty rewards cost money",
+            "color": "#D64550"
+          },
+          {
+            "type": "cost_panel",
+            "id": "drift",
+            "label": "Loyal base can still drift",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Weigh loyalty against new buyers",
+            "color": "#6C5CE7"
+          }
+        ],
+        "camera_motion": "fill_the_green_panel_then_the_red_panel",
+        "visual_beats": [
+          {
+            "at_sec": 197,
+            "directive": "Stack the two benefit tiles on the left"
+          },
+          {
+            "at_sec": 206,
+            "directive": "Stack the two cost tiles on the right"
+          },
+          {
+            "at_sec": 214,
+            "directive": "Tilt the scale as new customers are added"
+          },
+          {
+            "at_sec": 220,
+            "directive": "Judge: keep both loyalty and fresh buyers in view"
+          }
+        ]
+      },
+      "voiceover_script": "Is all this effort on loyalty worth it? On the plus side, regular customers buy again and again, so income is steadier, and they mention Terra Tumbler to friends without being asked. On the minus side, loyalty cards, free replacements and phone calls cost money, and a loyal base can still vanish if needs shift and the range stops fitting them. Good marketing keeps asking what new customers need.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "maintaining customer loyalty",
+        "customer relationships",
+        "anticipating changes in customer needs"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 222,
+      "end_sec": 246,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "The Five Jobs Of Marketing",
+      "on_screen_labels": [
+        "Identify customer needs",
+        "Satisfy customer needs",
+        "Build customer relationships",
+        "Maintain customer loyalty",
+        "Anticipate changes in needs"
+      ],
+      "animation_directives": {
+        "layout": "five_node_chart_morphing_into_a_loop",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "identify",
+            "label": "Identify needs",
+            "color": "#123B5E"
+          },
+          {
+            "type": "org_node",
+            "id": "satisfy",
+            "label": "Satisfy needs",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "org_node",
+            "id": "relate",
+            "label": "Build relationships",
+            "color": "#6C5CE7"
+          },
+          {
+            "type": "org_node",
+            "id": "loyal",
+            "label": "Maintain loyalty",
+            "color": "#F2C14E"
+          },
+          {
+            "type": "org_node",
+            "id": "anticipate",
+            "label": "Anticipate change",
+            "color": "#D64550"
+          }
+        ],
+        "camera_motion": "zoom_out_from_chart_to_a_closed_circle",
+        "visual_beats": [
+          {
+            "at_sec": 222,
+            "directive": "Raise the five org nodes one by one"
+          },
+          {
+            "at_sec": 230,
+            "directive": "Bend the row into a circle with no end"
+          },
+          {
+            "at_sec": 238,
+            "directive": "Send a pulse from anticipate back to identify"
+          },
+          {
+            "at_sec": 244,
+            "directive": "Drop a question mark over the circle for the quiz"
+          }
+        ]
+      },
+      "voiceover_script": "Step back and the whole role of marketing is five connected jobs. First, identify what customers need. Second, satisfy that need with a product or service they are willing to pay for. Third, build relationships by listening and remembering. Fourth, maintain loyalty so purchases repeat. Fifth, anticipate the changes coming next, because a business that only serves today's needs will not serve tomorrow's.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "role of marketing",
+        "customer needs",
+        "customer loyalty",
+        "customer relationships"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 246,
+      "end_sec": 270,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Job Is It?",
+      "on_screen_labels": [
+        "Spare seal so bottles never leak",
+        "New shape after the complaints",
+        "Refill stops ahead of the shift",
+        "Thank-you note on the tenth order",
+        "Which one looks forward?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_four_option_tiles",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which shows anticipating change?",
+            "color": "#123B5E"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four Terra Tumbler actions",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "icon_target",
+            "id": "answer",
+            "label": "Looking forward, not reacting",
+            "color": "#2E8B6B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "why",
+            "label": "The others serve needs today",
+            "color": "#F2C14E"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_tile_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 246,
+            "directive": "Deal the four action tiles face up"
+          },
+          {
+            "at_sec": 254,
+            "directive": "Slide the arrow forward to the refill station tile"
+          },
+          {
+            "at_sec": 262,
+            "directive": "Tag the other tiles satisfy, identify and loyalty"
+          },
+          {
+            "at_sec": 268,
+            "directive": "Lock the green ring on the future-looking tile"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test the five jobs. Terra Tumbler adds a spare seal so bottles never leak. It redesigns a shape after complaints about the old one. It sends a thank-you note after a tenth order. And it builds refill stops before shoppers turn away from single-use plastic. Which one is anticipating change? The last one: it looks forward, while the other three serve needs customers already have.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "anticipating changes in customer needs",
+        "satisfying customer needs",
+        "maintaining customer loyalty"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Terra Tumbler does four things. Which one best shows marketing anticipating a change in customer needs?",
+    "options": [
+      "Adding a spare seal so no bottle leaks",
+      "Redrawing the bottle after complaints about the old shape",
+      "Building refill stops before shoppers turn away from single-use plastic",
+      "Sending a thank-you note after a customer's tenth order"
+    ],
+    "correct_index": 2,
+    "visual_explanation": "Four action tiles sit under a horizontal arrow. The refill-station tile slides the arrow past today into a dashed future zone and lights green, while the other three tiles are tagged 'solve a leak now', 'answer today's complaints' and 'reward loyalty' and fade back."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

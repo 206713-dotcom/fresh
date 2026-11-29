@@ -1,0 +1,34 @@
+const FILE='file:///C:/Users/jayde/Documents/GitHub/fresh/subjects/business/videos/1.5.2-role-of-stakeholder-groups.html';
+const HOST='http://127.0.0.1:9223';
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const r0=await fetch(HOST+'/json/new?'+encodeURIComponent('about:blank'),{method:'PUT'});
+const tg=await r0.json();
+const ws=new WebSocket(tg.webSocketDebuggerUrl);
+let msgId=0;const pend=new Map();const errs=[];
+ws.addEventListener('message',ev=>{const m=JSON.parse(ev.data);
+  if(m.id&&pend.has(m.id)){const{res,rej}=pend.get(m.id);pend.delete(m.id);m.error?rej(new Error('e')):res(m.result);}
+  else if(m.method==='Runtime.exceptionThrown')errs.push(JSON.stringify(m.params.exceptionDetails).slice(0,300));});
+await new Promise(r=>ws.addEventListener('open',r));
+const send=(method,params={})=>new Promise((res,rej)=>{const n=++msgId;pend.set(n,{res,rej});ws.send(JSON.stringify({id:n,method,params}));});
+const evl=async(e)=>{const r=await send('Runtime.evaluate',{expression:e,returnByValue:true});if(r.exceptionDetails)throw new Error('EVAL '+(r.exceptionDetails.exception||{}).description);return r.result.value;};
+await send('Runtime.enable');await send('Page.enable');
+await send('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
+await send('Page.navigate',{url:FILE});await sleep(1800);await send('Page.bringToFront');await sleep(400);
+console.log('label count',await evl('document.querySelectorAll(".mlabel").length'));
+console.log('label9 text',await evl('document.querySelectorAll(".mlabel")[9] && document.querySelectorAll(".mlabel")[9].textContent'));
+console.log('before: active idx',await evl('[...document.querySelectorAll("#scenes .scene")].findIndex(s=>s.classList.contains("active"))'));
+console.log('click result',await evl('(()=>{try{document.querySelectorAll(".mlabel")[9].click();return "ok";}catch(e){return "ERR "+e.message;}})()'));
+await sleep(300);
+console.log('after: active idx',await evl('[...document.querySelectorAll("#scenes .scene")].findIndex(s=>s.classList.contains("active"))'));
+console.log('after: counter',await evl('document.getElementById("counter").textContent'));
+console.log('after: sceneName',await evl('document.getElementById("sceneName").textContent'));
+console.log('after: playing state via fill',await evl('document.getElementById("fill").style.width'));
+await sleep(1500);
+console.log('2s later counter',await evl('document.getElementById("counter").textContent'),'fill',await evl('document.getElementById("fill").style.width'));
+// now recap interaction
+console.log('qhead',await evl('document.querySelector("#scenes .scene:last-child .qhead").textContent'));
+await evl('document.querySelectorAll("#scenes .scene:last-child .qopt")[1].click()');await sleep(250);
+console.log('after click qfb',await evl('document.querySelector("#scenes .scene:last-child .qfb").className'));
+console.log('after click qhead',await evl('document.querySelector("#scenes .scene:last-child .qhead").textContent'));
+console.log('exceptions:',errs.slice(0,3));
+ws.close();process.exit(0);

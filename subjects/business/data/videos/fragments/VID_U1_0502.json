@@ -1,0 +1,659 @@
+{
+  "video_id": "VID_U1_0502",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.5.2",
+  "chapter_title": "The role of stakeholder groups",
+  "video_title": "Who Has a Stake in the Bakery?",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify internal stakeholders: owners, managers and employees",
+    "Identify external stakeholders: customers, suppliers, lenders, government and the local community",
+    "Describe the objectives that each stakeholder group pursues",
+    "Explain how stakeholder objectives may conflict"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Who Has a Stake in Bramble Bakehouse?",
+      "on_screen_labels": [
+        "Bramble Bakehouse Ltd",
+        "Owners are not the only voices",
+        "Anyone with a stake is a stakeholder",
+        "The town's busy bakery"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bakery",
+            "label": "Bramble Bakehouse Ltd",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "stake",
+            "label": "A stake in the business",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "paired_icons",
+            "id": "voices",
+            "label": "Many voices around one till",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_sunrise_bakery_to_the_till",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the bakery opening at dawn with its owners"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Fade in circles for staff, customers, supplier, bank and neighbours"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Tag every circle with the word stakeholder"
+          }
+        ]
+      },
+      "voiceover_script": "A small town runs on one bakery. Bramble Bakehouse Limited opens before dawn, and its owners want it to prosper. Yet the business answers to more than its owners. Managers, staff, customers, suppliers, the bank and the neighbourhood all have a stake in what it does. Anyone with a stake in a business is called a stakeholder.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "stakeholders",
+        "customers",
+        "suppliers",
+        "lenders",
+        "local community"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 50,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Internal and External Stakeholders",
+      "on_screen_labels": [
+        "Internal: owners, managers, employees",
+        "External: customers, suppliers, banks",
+        "External: government, local community",
+        "Shareholders own a limited company"
+      ],
+      "animation_directives": {
+        "layout": "org_chart_branching_into_internal_and_external_columns",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "firm",
+            "label": "Bramble Bakehouse Ltd",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "org_node",
+            "id": "internal",
+            "label": "Internal stakeholders",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "external",
+            "label": "External stakeholders",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_firm_node_to_two_branch_columns",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Place the firm node and grow two branches"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Drop owner, manager and employee chips into the internal column"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Drop five external chips into the outer column"
+          }
+        ]
+      },
+      "voiceover_script": "Stakeholders fall into two families. Internal stakeholders are inside the business: owners, including shareholders in a limited company, managers and employees. External stakeholders sit outside but are still affected: customers, suppliers, banks, government and the local community. Watch the map sort the bakery family into these two groups.",
+      "word_count": 48,
+      "syllabus_concepts_tagged": [
+        "internal stakeholders",
+        "external stakeholders",
+        "shareholders"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 75,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What the Internal Groups Want",
+      "on_screen_labels": [
+        "Owners: profit, dividends, share price",
+        "Managers: salary and status",
+        "Employees: pay, safety, job security",
+        "Three wish lists, one bakery"
+      ],
+      "animation_directives": {
+        "layout": "three_lane_flow_from_groups_to_objective_cards",
+        "elements": [
+          {
+            "type": "flow_card",
+            "id": "owners",
+            "label": "Owners and shareholders: returns",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_card",
+            "id": "managers",
+            "label": "Managers: salary and status",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_card",
+            "id": "staff",
+            "label": "Employees: pay and security",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "wishlists",
+            "label": "Objectives differ inside",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_three_objective_lanes",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Build the owners lane and light its objective cards"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Build the managers lane beside it"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Build the employees lane and flash all three lists"
+          }
+        ]
+      },
+      "voiceover_script": "Each internal group wants something different. Owners and shareholders provide capital, so they expect profit, regular dividends and a rising share price. Managers want a strong salary, status and recognition for a job well done. Employees want fair pay, safe conditions and job security. Same bakery, three separate wish lists.",
+      "word_count": 50,
+      "syllabus_concepts_tagged": [
+        "owners",
+        "managers",
+        "employees",
+        "objectives"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 75,
+      "end_sec": 100,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Customers on One Side, Suppliers on the Other",
+      "on_screen_labels": [
+        "Customers: quality at low prices",
+        "Suppliers: steady orders, paid on time",
+        "Low prices can squeeze suppliers",
+        "One decision, opposite winners"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_customers_left_suppliers_right_with_tension_line",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "customers",
+            "label": "Customers: low prices",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "suppliers",
+            "label": "Suppliers: fair prices",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "tension",
+            "label": "Price tension between them",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_push_in_on_the_tension_line_between_panels",
+        "visual_beats": [
+          {
+            "at_sec": 75,
+            "directive": "Fill the customer panel with price and quality chips"
+          },
+          {
+            "at_sec": 84,
+            "directive": "Fill the supplier panel with order and payment chips"
+          },
+          {
+            "at_sec": 92,
+            "directive": "Stretch the red tension line as the price lever moves"
+          }
+        ]
+      },
+      "voiceover_script": "The external groups have wishes too. Customers want quality goods at low prices, with choice and good service. Suppliers want steady orders, fair prices and payment on time. Feel the pull: cheap bread delights customers, yet squeezing the flour supplier price does the opposite. One decision can reward one group and punish another.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "customers",
+        "suppliers",
+        "objectives",
+        "conflict"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 100,
+      "end_sec": 125,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Banks, Government and the Community",
+      "on_screen_labels": [
+        "Banks: interest repaid on time",
+        "Government: tax, law, jobs",
+        "Community: jobs, less noise and congestion",
+        "Each group can reward or block"
+      ],
+      "animation_directives": {
+        "layout": "three_lane_flow_from_external_groups_to_power_cards",
+        "elements": [
+          {
+            "type": "flow_card",
+            "id": "bank",
+            "label": "Bank: loans, interest, repayment",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_card",
+            "id": "gov",
+            "label": "Government: tax and legal rules",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_card",
+            "id": "community",
+            "label": "Community: jobs, less congestion",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "power",
+            "label": "Reward or block the business",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "pan_across_the_three_lanes_then_rise_to_the_power_card",
+        "visual_beats": [
+          {
+            "at_sec": 100,
+            "directive": "Light the bank lane and its repayment cards"
+          },
+          {
+            "at_sec": 109,
+            "directive": "Light the government lane with tax and jobs chips"
+          },
+          {
+            "at_sec": 118,
+            "directive": "Light the community lane, then merge into the power card"
+          }
+        ]
+      },
+      "voiceover_script": "Three more external voices complete the picture. Banks want interest and repayment on time, so they watch profits closely. Government wants taxes paid, laws obeyed and jobs created locally. The community wants jobs, but little noise, litter or congestion from trading. Each group can reward the bakery, or block it.",
+      "word_count": 50,
+      "syllabus_concepts_tagged": [
+        "lenders",
+        "government",
+        "local community",
+        "objectives"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 125,
+      "end_sec": 150,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "A Clash in Numbers: Pay or Dividends?",
+      "on_screen_labels": [
+        "8 staff x £1,000 = £8,000",
+        "Wage costs up by £8,000",
+        "Shareholders claim £8,000 as dividends",
+        "Profit falls £8,000 if prices hold"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_showing_the_same_eight_thousand_claimed_twice",
+        "elements": [
+          {
+            "type": "cost_bar",
+            "id": "wages",
+            "label": "Extra wages £8,000",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 8000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "dividends",
+            "label": "Dividends wanted: £8,000",
+            "color": "#6C3483"
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "£8,000 gap between claims",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 8000,
+            "prefix": "£"
+          },
+          {
+            "type": "formula_panel",
+            "id": "sum",
+            "label": "8 x £1,000 = £8,000",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_two_claimed_segments_then_the_falling_counter",
+        "visual_beats": [
+          {
+            "at_sec": 125,
+            "directive": "Grow the wage claim bar from zero to eight thousand"
+          },
+          {
+            "at_sec": 135,
+            "directive": "Overlay the dividend claim in the same space"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Grow the gap counter to eight thousand to show one claim must lose"
+          }
+        ]
+      },
+      "voiceover_script": "Here is a clash in numbers. Bramble Bakehouse employs eight staff and pays each of them one thousand pounds a year more, so wage costs rise by eight thousand pounds. Shareholders want that eight thousand as dividends instead. If prices and sales stay the same, profit must fall by eight thousand pounds. Both sides cannot win.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "owners",
+        "employees",
+        "conflict",
+        "objectives"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 150,
+      "end_sec": 175,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "When Staff Are Ignored, Everyone Feels It",
+      "on_screen_labels": [
+        "Pay rise refused",
+        "Two bakers resign",
+        "Quality slips, customers drift",
+        "Profit and dividends fall"
+      ],
+      "animation_directives": {
+        "layout": "left_to_right_chain_of_four_linked_cause_nodes",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "refusal",
+            "label": "Pay rise refused",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_card",
+            "id": "resign",
+            "label": "Two bakers resign",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_card",
+            "id": "quality",
+            "label": "Quality slips, customers drift",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit",
+            "label": "Revenue and profit fall",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "steady_dolly_along_the_chain_as_each_node_ignites",
+        "visual_beats": [
+          {
+            "at_sec": 150,
+            "directive": "Ignite the refusal node and link it to the resignations"
+          },
+          {
+            "at_sec": 160,
+            "directive": "Run the chain into the quality and customer node"
+          },
+          {
+            "at_sec": 169,
+            "directive": "Complete the chain at the falling profit node"
+          }
+        ]
+      },
+      "voiceover_script": "When a stakeholder is ignored, the effects ripple outwards. The bakery refuses a pay rise, so two skilled bakers resign. With fewer hands, loaves arrive late and quality slips. Regular customers drift to a rival cafe and revenue falls. Shareholders then take home less profit. One staff grievance became a customer and owner problem.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "employees",
+        "customers",
+        "owners",
+        "conflict"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 175,
+      "end_sec": 200,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Can a Business Please Everyone?",
+      "on_screen_labels": [
+        "Owners steer, but others have votes",
+        "Push staff down and they leave",
+        "Ignore the community and expansion stalls",
+        "Trade-offs everywhere"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_strengths_right_red_costs",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "lead",
+            "label": "Owners weigh profit first",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "costs",
+            "label": "Other groups push back",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Weigh every objective",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 175,
+            "directive": "Fill the green panel with the owner steering wheel"
+          },
+          {
+            "at_sec": 185,
+            "directive": "Fill the red panel with staff, supplier and community chips"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Rock the balance scale to show the trade-offs"
+          }
+        ]
+      },
+      "voiceover_script": "Can one business please every stakeholder? Rarely. Owners control the purse, so profit objectives often lead. Still, push wages down and staff leave; squeeze suppliers and quality drops; ignore the community and permission for expansion stalls. A wise owner weighs the groups, because satisfying one objective usually trades off against another.",
+      "word_count": 51,
+      "syllabus_concepts_tagged": [
+        "stakeholders",
+        "objectives",
+        "conflict"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 200,
+      "end_sec": 225,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "One Month of Competing Objectives",
+      "on_screen_labels": [
+        "Monday: owners announce the hub",
+        "Staff and supplier move",
+        "Bank readies a loan, neighbours object",
+        "Month end: the council decides"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_month_timeline_with_daily_stakeholder_cards",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "mon",
+            "label": "Owners: grow the business",
+            "color": "#6C3483"
+          },
+          {
+            "type": "timeline_node",
+            "id": "wed",
+            "label": "Staff and supplier see gains",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "timeline_node",
+            "id": "fri",
+            "label": "Bank lends, neighbours object",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "plan",
+            "label": "Local authority weighs it",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "glide_left_to_right_along_the_month_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 200,
+            "directive": "Place the Monday announcement card on the timeline"
+          },
+          {
+            "at_sec": 210,
+            "directive": "Add the staff, supplier and bank cards through the week"
+          },
+          {
+            "at_sec": 219,
+            "directive": "Land on the council decision card at month end"
+          }
+        ]
+      },
+      "voiceover_script": "Watch one month at the bakery. On Monday, the owners announce a larger out of town bakehouse. Staff hope for promotion, and a supplier books bigger flour orders. The bank prepares a loan, while neighbours object to extra delivery traffic. By month end, the local authority weighs the plan. Every stakeholder acted, so each one shaped the outcome.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "owners",
+        "employees",
+        "suppliers",
+        "lenders",
+        "local community"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 225,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Name the Groups, Spot the Clash",
+      "on_screen_labels": [
+        "Internal: owners, managers, staff",
+        "External: customers, suppliers, banks, government, community",
+        "Hub clash: jobs against traffic",
+        "Who wants less congestion?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_row",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Hub: jobs against traffic",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four stakeholder pairs",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "flow_card",
+            "id": "answer",
+            "label": "Community: less congestion",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_map",
+        "visual_beats": [
+          {
+            "at_sec": 225,
+            "directive": "Show the recap map of all stakeholder groups"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Display the quiz card and the four options"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Light up the community option and grow its tick"
+          }
+        ]
+      },
+      "voiceover_script": "Quick recap. Internal stakeholders are owners, managers and employees. External stakeholders include customers, suppliers, banks, government and the local community. Each group holds its own objectives, and those objectives clash. Now your check: the new hub creates staff jobs, but neighbours complain about congestion. Which group wants the traffic reduced?",
+      "word_count": 50,
+      "syllabus_concepts_tagged": [
+        "stakeholders",
+        "objectives",
+        "conflict"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse plans a larger out of town delivery hub. Staff support the jobs it brings, neighbours object to the extra traffic, and a bank is ready to lend. Which pair is matched to a correct stakeholder objective?",
+    "options": [
+      "The local community: less congestion on its streets",
+      "The bank: cheaper bread for shoppers",
+      "The employees: bigger dividends for shareholders",
+      "The government: fewer jobs in the town"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The hub grows from the bakery icon; four stakeholder cards fan out, the community card lifts and shows a green tick and a crossed out traffic jam, while the other three cards dim and shake."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1.3.2 Measuring business size · Cambridge IGCSE Business 0264</title>
+<style>
+/* Fresh EcBiz — solid, opaque lesson-video system. No glass, no alpha surfaces. */
+:root{
+  --bg:#16121F;--panel:#211B30;--panel2:#2B2440;--ink:#F2EEFA;--muted:#A99FC2;
+  --line:#372E4E;--brand:#8B3DFF;--brandSoft:#6A2DBD;--ok:#3DD68C;--warn:#F5A623;--danger:#FF5C7A;
+  --a1:#8B3DFF;--t1:#2A1F45;--a2:#C084FC;--t2:#33224A;--a3:#EC4899;--t3:#3B1E3A;
+  --a4:#38BDF8;--t4:#17324A;--a5:#FBBF24;--t5:#3A2F17;--a6:#34D399;--t6:#16352B;
+  --sec:var(--a1);--secTint:var(--t1);
+  --r1:8px;--r2:12px;--r3:16px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink)}
+body{display:grid;place-items:center}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#app{position:relative;width:min(100vw,177.7778vh);aspect-ratio:16/9;background:var(--bg);container-type:inline-size;overflow:hidden;box-shadow:0 16px 48px #0C0913}
+#scenes{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease;padding:4cqw 5cqw 12cqw;font-size:2.05cqw;background:var(--bg);display:flex;flex-direction:column;gap:1.6cqw;overflow:hidden}
+.scene.active{opacity:1;visibility:visible}
+
+/* Corner branding — solid badges only */
+#brandmark{position:absolute;top:2.2cqw;right:3cqw;z-index:25;display:flex;align-items:center;gap:.6cqw;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r1);padding:.45cqw .8cqw;box-shadow:0 4px 12px #100C19;pointer-events:none;font-size:1.05cqw;letter-spacing:.03em;color:var(--muted)}
+#brandmark .bm-dot{width:.85cqw;height:.85cqw;background:var(--brand);border-radius:2px}
+#brandmark .bm-main{color:var(--ink);font-weight:800}
+#brandmark .bm-sep{width:1px;height:1.3cqw;background:var(--line)}
+#brandmark .bm-tag{background:var(--secTint);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);padding:.15cqw .55cqw}
+
+/* Shared type + controls */
+.chip{display:inline-block;font-size:1.15cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--sec);border-radius:var(--r1);padding:.4cqw 1.1cqw;background:var(--secTint);font-weight:700}
+h1,h2{margin:0}
+.bigtitle{font-size:5.6cqw;line-height:1.02;margin-top:1.6cqw;font-weight:800;letter-spacing:-.02em}
+.bigtitle .num{color:var(--sec);display:block;font-size:4.6cqw;margin-bottom:.5cqw}
+.subtitle{font-size:2.15cqw;color:var(--muted);margin-top:1.6cqw;max-width:74%;line-height:1.35}
+.scene-title{font-size:3cqw;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.frame-head{display:flex;align-items:center;gap:1.4cqw;flex-wrap:wrap}
+.frame-head .rule{flex:1;min-width:2cqw;height:2px;background:var(--line)}
+.line{font-size:1.95cqw;line-height:1.32;color:var(--ink)}
+.line.key{color:var(--warn);font-weight:700}
+.small{font-size:1.45cqw;color:var(--muted);line-height:1.35}
+.anim{opacity:0;transform:translateY(1cqw);transition:opacity .45s ease-out,transform .45s ease-out}
+.anim.shown{opacity:1;transform:translateY(0)}
+.sv{opacity:0;transition:opacity .55s ease-out}
+.sv.shown{opacity:1}
+.st{fill:var(--ink);font-family:inherit;font-weight:700}
+.sm{fill:var(--muted);font-family:inherit}
+.dk{fill:var(--bg);font-family:inherit;font-weight:700}
+.flowline{stroke:var(--sec);stroke-width:4;fill:none}
+.flow{stroke-dasharray:11 9;animation:march 1.2s ease-in-out infinite}
+@keyframes march{to{stroke-dashoffset:-40}}
+#app.paused .flow{animation-play-state:paused}
+.art{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw}
+.art svg.diagram{width:100%;max-height:100%;overflow:visible}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);font:inherit;min-height:44px;cursor:pointer;padding:.6cqw 1.2cqw;font-size:1.6cqw;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.btn:hover{border-color:var(--sec);background:var(--panel)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* Archetype 1 — title card */
+.a-titlecard .arch-title{position:relative;display:flex;flex-direction:column;justify-content:center;height:100%;padding-left:2.4cqw;animation:none}
+.a-titlecard .arch-title::before{content:"";position:absolute;left:0;top:16%;bottom:16%;width:.6cqw;background:var(--sec)}
+.a-titlecard .arch-title::after{content:"";position:absolute;left:0;bottom:6%;width:14cqw;height:2px;background:var(--line)}
+.a-titlecard .tickrow{position:absolute;right:0;top:0;display:flex;gap:.5cqw}
+.a-titlecard .tickrow i{display:block;width:1.4cqw;height:.35cqw;background:var(--line)}
+.a-titlecard .tickrow i.on{background:var(--sec)}
+.a-titlecard .bigtitle.shown{animation:titleIn .7s cubic-bezier(.2,.8,.2,1) both}
+.a-titlecard .subtitle.shown{animation:titleIn .7s ease-out both}
+.a-titlecard .diag.shown{animation:titleArt .8s ease-out both}
+@keyframes titleIn{from{opacity:0;transform:translateX(3cqw)}to{opacity:1;transform:none}}
+@keyframes titleArt{from{opacity:0;transform:translateY(2cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 2 — definition spotlight */
+.a-definition .arch-def{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6cqw;flex:1;min-height:0}
+.def-main{position:relative;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--sec);border-radius:var(--r3);padding:2.4cqw;animation:defIn .55s ease-out both}
+.def-main::before{content:"\201C";position:absolute;top:-1.6cqw;left:1.2cqw;font-size:6cqw;color:var(--secTint);font-weight:800;line-height:1}
+.def-copy{display:flex;flex-direction:column;gap:1.3cqw;margin-top:2cqw}
+.def-rule{height:2px;background:var(--line);margin-top:1.6cqw}
+.def-emblem{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;display:grid;place-items:center;animation:emblemIn .65s .1s ease-out both}
+@keyframes defIn{from{opacity:0;transform:translateX(-3cqw)}to{opacity:1;transform:none}}
+@keyframes emblemIn{from{opacity:0;transform:scale(.9) translateX(3cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 3 — split comparison */
+.a-split .arch-split{display:grid;grid-template-columns:1fr auto 1fr;gap:1.6cqw;flex:1;min-height:0}
+.split-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1.8cqw;min-width:0;display:flex;flex-direction:column;gap:1cqw;overflow:hidden}
+.split-side.a{border-top:4px solid var(--sec);animation:slideL .55s ease-out both}
+.split-side.b{border-top:4px solid var(--a6);animation:slideR .55s .08s ease-out both}
+.split-tag{font-size:1.1cqw;letter-spacing:.15em;font-weight:800;color:var(--muted)}
+.split-div{display:grid;place-items:center;color:var(--muted);font-size:1.05cqw;font-weight:800;letter-spacing:.16em}
+.split-div span{border:1px solid var(--line);border-radius:var(--r1);padding:.7cqw;background:var(--panel2)}
+@keyframes slideL{from{opacity:0;transform:translateX(-3cqw)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(3cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 4 — numbered process */
+.a-process .arch-process{display:flex;flex-direction:column;gap:1.5cqw;flex:1;min-height:0}
+.proc-rail{position:relative;height:2px;background:var(--line);margin:.4cqw 1cqw}
+.proc-rail::after{content:"";position:absolute;inset:0;background:var(--sec);transform-origin:left;animation:railDraw 1.1s ease-out both}
+@keyframes railDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.proc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15cqw,1fr));gap:1.1cqw;align-content:start;flex:1;min-height:0}
+.proc-step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1.3cqw;font-size:1.65cqw;line-height:1.3}
+.proc-step.shown{animation:stepPop .5s ease-out both}
+.proc-step .pn{display:inline-grid;place-items:center;width:2.5cqw;height:2.5cqw;border-radius:var(--r1);background:var(--secTint);border:1px solid var(--sec);color:var(--sec);font-weight:800;font-size:1.15cqw;margin-bottom:.8cqw}
+.proc-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r3);padding:1cqw;max-height:13cqw;overflow:hidden}
+@keyframes stepPop{from{opacity:0;transform:translateY(1.4cqw) scale(.97)}to{opacity:1;transform:none}}
+
+/* Archetype 5 — graph / dashboard panel family (one archetype) */
+.a-graphpanel .arch-graph{display:grid;grid-template-columns:1.2fr .8fr;gap:2cqw;flex:1;min-height:0}
+.graph-main{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.4cqw;animation:defIn .55s ease-out both}
+.graph-bars{display:flex;align-items:flex-end;gap:1.2cqw;height:12cqw;border-bottom:2px solid var(--line);padding:0 1cqw}
+.graph-bars i{flex:1;background:var(--secTint);border:1px solid var(--sec);border-bottom:0;border-radius:var(--r1) var(--r1) 0 0;transform-origin:bottom;transform:scaleY(.08);transition:transform .7s ease-out}
+.graph-bars i.shown{transform:scaleY(1)}
+.graph-lines{display:flex;flex-direction:column;gap:1cqw}
+.graph-side{display:flex;flex-direction:column;gap:1.2cqw;min-width:0}
+.graph-art{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;overflow:hidden;flex:1;min-height:0}
+.graph-foot{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;font-size:1.2cqw;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+
+/* Archetype 6 — formula walkthrough */
+.a-formula .arch-formula{display:grid;grid-template-columns:.95fr 1.05fr;gap:2cqw;flex:1;min-height:0}
+.formula-board{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.2cqw;overflow:hidden}
+.formula-board::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--sec)}
+.formula-eq{display:flex;align-items:center;gap:.8cqw;flex-wrap:wrap;font-family:Consolas,"Courier New",monospace;font-size:1.9cqw;animation:eqIn .45s ease-out both}
+.formula-eq b{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r1);padding:.5cqw .9cqw;font-weight:800}
+.formula-eq span{color:var(--warn);font-weight:800}
+.formula-lines{display:flex;flex-direction:column;gap:1.1cqw;margin-top:.6cqw}
+.formula-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r3);padding:1.2cqw;min-height:0;overflow:hidden}
+@keyframes eqIn{from{opacity:0;transform:translateX(-1.6cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 7 — worked example / workshop */
+.a-example .arch-example{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:1;min-height:0}
+.ex-lead{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.2cqw;animation:caseIn .55s ease-out both}
+.ex-index{font-size:5.6cqw;line-height:1;color:var(--secTint);font-weight:800;letter-spacing:-.04em}
+.ex-lines{display:flex;flex-direction:column;gap:1cqw}
+.ex-art{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;min-height:0;overflow:hidden}
+
+/* Archetype 8 — advantage / disadvantage ledger */
+.a-ledger .arch-ledger{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:1.4cqw;flex:1;min-height:0}
+.ledger-col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column}
+.ledger-head{padding:1.2cqw 1.6cqw;font-weight:800;font-size:1.7cqw;border-bottom:2px solid var(--line)}
+.ledger-col.plus .ledger-head{background:var(--t6);color:var(--ok)}
+.ledger-col.minus .ledger-head{background:var(--t3);color:var(--a3)}
+.ledger-row{padding:1cqw 1.6cqw;border-bottom:1px solid var(--line);font-size:1.7cqw;line-height:1.3}
+.ledger-row.shown{animation:rowIn .45s ease-out both}
+.ledger-foot{grid-column:1/-1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:.8cqw 1.2cqw;max-height:12cqw;overflow:hidden}
+@keyframes rowIn{from{opacity:0;transform:translateX(-1.2cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 9 — timeline */
+.a-timeline .arch-timeline{display:flex;flex-direction:column;gap:1.5cqw;flex:1;min-height:0}
+.tl-rail{position:relative;height:2px;background:var(--line);margin:3.2cqw 2cqw 1cqw}
+.tl-rail::after{content:"";position:absolute;inset:0;background:var(--sec);transform-origin:left;animation:railDraw 1.1s ease-out both}
+.tl-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13cqw,1fr));gap:1cqw;align-content:start}
+.tl-node{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1.3cqw;font-size:1.6cqw;line-height:1.3}
+.tl-node.shown{animation:nodeIn .5s ease-out both}
+.tl-node::before{content:"";position:absolute;top:-3.4cqw;left:1.3cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--sec);border:2px solid var(--bg)}
+.tl-node .tn{display:block;font-size:1.05cqw;letter-spacing:.12em;color:var(--muted);font-weight:800;margin-bottom:.6cqw}
+.tl-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:11cqw;overflow:hidden}
+@keyframes nodeIn{from{opacity:0;transform:translateY(-1.6cqw) scale(.96)}to{opacity:1;transform:none}}
+
+/* Archetype 10 — flow ribbon */
+.a-flow .arch-flow{display:flex;flex-direction:column;gap:1.8cqw;flex:1;min-height:0}
+.flow-ribbon{display:flex;align-items:center;gap:.7cqw;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:1.4cqw}
+.flow-pill{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r2);padding:.8cqw 1.1cqw;font-weight:700;font-size:1.5cqw}
+.flow-pill.shown{animation:pillIn .5s ease-out both}
+.flow-arrow{color:var(--sec);font-weight:800;font-size:1.8cqw}
+.flow-lines{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2cqw;align-content:start}
+.flow-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:11cqw;overflow:hidden}
+@keyframes pillIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* Archetype 11 — case study splash */
+.a-case .arch-case{display:grid;grid-template-columns:1.05fr .95fr;gap:2cqw;flex:1;min-height:0}
+.case-stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;overflow:hidden;animation:caseIn .6s ease-out both}
+.case-stage::before{content:"";position:absolute;width:18cqw;height:18cqw;border:2px solid var(--sec);border-radius:50%;right:-6cqw;top:-6cqw;animation:caseRing 6s ease-in-out infinite alternate}
+.case-stage::after{content:"";position:absolute;width:10cqw;height:10cqw;border:2px solid var(--line);border-radius:50%;right:-2cqw;bottom:-4cqw}
+.case-lines{display:flex;flex-direction:column;gap:1.1cqw}
+.case-art{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;min-height:0;overflow:hidden}
+@keyframes caseIn{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+@keyframes caseRing{to{transform:scale(1.12)}}
+
+/* Archetype 12 — big number / stat focus */
+.a-bignum .arch-bignum{display:grid;grid-template-columns:.9fr 1.1fr;gap:2cqw;flex:1;min-height:0}
+.bignum-hero{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;justify-content:center;gap:1cqw;animation:emblemIn .6s ease-out both}
+.bignum-kicker{font-size:1.1cqw;letter-spacing:.16em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.bignum-value{font-size:8cqw;line-height:.95;font-weight:800;color:var(--sec);letter-spacing:-.04em}
+.bignum-caption{font-size:1.5cqw;color:var(--muted);border-top:2px solid var(--line);padding-top:1cqw}
+.bignum-side{display:flex;flex-direction:column;gap:1.2cqw;min-height:0}
+.bignum-lines{display:flex;flex-direction:column;gap:1cqw}
+.bignum-art{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:13cqw;overflow:hidden}
+
+/* Archetype 13 — recap grid */
+.a-recapgrid .arch-recap{display:grid;grid-template-columns:.8fr 1.2fr;gap:2cqw;flex:1;min-height:0}
+.recap-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.4cqw;animation:slideL .55s ease-out both}
+.recap-score{font-size:5cqw;color:var(--sec);font-weight:800;line-height:1}
+.recap-dots{display:flex;gap:.6cqw;flex-wrap:wrap}
+.recap-dots i{width:1.2cqw;height:1.2cqw;border-radius:3px;background:var(--line)}
+.recap-dots i.on{background:var(--sec)}
+.recap-main{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r3);padding:1.8cqw;overflow:auto;animation:slideR .55s .08s ease-out both}
+
+/* Archetype 14 — checkpoint pause frame */
+.a-quizpause .arch-quiz{display:grid;grid-template-columns:auto 1fr;gap:2cqw;align-items:center;flex:1;min-height:0}
+.quiz-badge{width:14cqw;height:14cqw;border:2px solid var(--sec);border-radius:var(--r3);background:var(--secTint);display:grid;place-items:center;font-size:8cqw;font-weight:800;color:var(--sec);animation:pillIn .5s ease-out both}
+.quiz-lines{display:flex;flex-direction:column;gap:1.1cqw}
+.quiz-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:10cqw;overflow:hidden}
+
+/* Quiz, checkpoints, examples, captions, player */
+.expanel{position:absolute;right:4%;bottom:16.5%;width:40%;background:var(--panel2);border:1px solid var(--sec);border-radius:var(--r3);padding:1.4cqw;display:flex;flex-direction:column;gap:.9cqw;z-index:5;box-shadow:0 10px 28px #100C19}
+.exq{font-size:1.65cqw;color:var(--warn);font-weight:800}
+.expanel .rev{align-self:flex-start;background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+.steps{display:flex;flex-direction:column;gap:.6cqw;font-size:1.5cqw;line-height:1.3}
+.step{border-left:3px solid var(--a4);padding-left:.8cqw;animation:fadeIn .45s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(.8cqw)}to{opacity:1;transform:none}}
+.sliderbox{width:100%;display:flex;flex-direction:column;gap:.7cqw;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw 1.2cqw}
+.slrow{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:1cqw;font-size:1.5cqw}
+input[type=range]{width:100%;height:44px;accent-color:var(--brand);touch-action:pan-y}
+output{font-weight:800;color:var(--sec);min-width:4cqw;text-align:right}
+.cp{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;z-index:40;padding:4%}
+.cpcard{background:var(--panel);border:2px solid var(--brand);border-radius:var(--r3);padding:2.4cqw;width:min(72%,780px);display:flex;flex-direction:column;gap:1.4cqw;box-shadow:0 12px 40px #0C0913}
+.cpq{font-size:2.3cqw;font-weight:800;line-height:1.25}
+.opts{display:flex;flex-direction:column;gap:.8cqw}
+.opt{background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:var(--r1);min-height:44px;padding:.9cqw 1.2cqw;font:inherit;font-size:1.75cqw;text-align:left;cursor:pointer;transition:background .3s ease,border-color .3s ease}
+.opt:hover{border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--t6)}
+.opt.no{border-color:var(--danger);background:var(--t3)}
+.opt.dim{opacity:.45}
+.fb,.qfb{font-size:1.65cqw;line-height:1.35;padding:.9cqw 1.1cqw;border-radius:var(--r1);background:var(--panel2);border:1px solid var(--line)}
+.oktxt{color:var(--ok);border-left:4px solid var(--ok)}
+.notxt{color:var(--danger);border-left:4px solid var(--danger)}
+.cont{align-self:flex-end;background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+.quizroot{display:flex;flex-direction:column;gap:1.3cqw;font-size:1.75cqw}
+.qhead{color:var(--sec);font-size:1.4cqw;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.qtext{font-size:2.05cqw;font-weight:800;line-height:1.3}
+.qopts{display:flex;flex-direction:column;gap:.7cqw}
+.qopt{text-align:left}
+.qnext{align-self:flex-start;background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+.result{background:var(--panel);border:2px solid var(--ok);border-radius:var(--r2);padding:2cqw}
+.rscore{font-size:2.8cqw;color:var(--sec);font-weight:800}
+.rsug{font-size:1.7cqw;color:var(--muted);margin:.8cqw 0 1.4cqw}
+.hint{font-size:1.45cqw;color:var(--muted)}
+#caption{position:absolute;left:4%;right:4%;bottom:10%;z-index:16;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:var(--r1);padding:.7cqw 1.4cqw;opacity:0;transition:opacity .3s ease;pointer-events:none}
+#caption.on{opacity:1}
+#caption .cs{display:block;font-size:1.05cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);margin-bottom:.25cqw;font-weight:800}
+#caption .ct{display:block;font-size:1.7cqw;line-height:1.3;color:var(--ink);text-align:center}
+#controls{position:absolute;left:0;right:0;bottom:0;height:8.5%;min-height:56px;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;gap:1.1cqw;padding:0 2.2cqw;z-index:30}
+#controls .btn{min-width:44px;min-height:44px;width:4.4cqw;height:4.4cqw;display:grid;place-items:center;padding:0;font-size:1.7cqw}
+#play{background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+#track{position:relative;flex:1;height:1cqw;min-height:8px;background:var(--line);border-radius:var(--r1);cursor:pointer}
+#fill{height:100%;width:0;background:var(--brand);border-radius:var(--r1);transition:width .12s linear}
+#marks{position:absolute;inset:0;pointer-events:none}
+.mark{position:absolute;top:-.45cqw;width:2px;height:1.9cqw;background:var(--muted)}
+#labels{position:absolute;left:0;right:0;bottom:calc(100% + .2cqw);height:3.4cqw;pointer-events:none}
+.mlabel{position:absolute;transform:translateX(-50%);background:none;border:0;color:var(--muted);font:inherit;font-size:1.05cqw;white-space:nowrap;pointer-events:auto;cursor:pointer;padding:1.2cqw .6cqw;min-height:44px;line-height:1;display:flex;align-items:center}
+.mlabel:hover{color:var(--sec)}
+#sceneName{font-size:1.3cqw;color:var(--sec);white-space:nowrap;max-width:16cqw;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+#counter{font-size:1.25cqw;color:var(--muted);white-space:nowrap;min-width:10cqw;text-align:right}
+
+@media (max-width:700px) and (orientation:portrait){
+  #app{width:100vw;height:100dvh;aspect-ratio:auto}
+  .scene{padding:56px 16px 126px;font-size:16px;gap:10px}
+  .chip{font-size:11px;padding:6px 10px}
+  .bigtitle{font-size:38px}
+  .subtitle{font-size:17px;max-width:100%}
+  .scene-title{font-size:25px}
+  #brandmark{top:8px;right:8px;font-size:10px;padding:5px 7px}
+  .frame-head .rule{display:none}
+  .a-definition .arch-def,.a-graphpanel .arch-graph,.a-formula .arch-formula,
+  .a-example .arch-example,.a-case .arch-case,.a-bignum .arch-bignum,
+  .a-recapgrid .arch-recap,.a-split .arch-split,.a-ledger .arch-ledger{grid-template-columns:1fr;grid-template-rows:auto;gap:10px;overflow:auto}
+  .split-div{display:none}
+  .proc-steps,.tl-nodes,.flow-lines{grid-template-columns:1fr 1fr}
+  .ledger-foot{grid-column:auto}
+  .art svg.diagram{max-height:180px}
+  .line{font-size:16px}
+  .small{font-size:14px}
+  .btn{font-size:14px}
+  .expanel{position:relative;right:auto;bottom:auto;width:100%;max-height:38%;overflow:auto;font-size:14px;padding:12px;flex:0 0 auto}
+  .exq{font-size:14px}.steps{font-size:14px}
+  .sliderbox{font-size:13px;padding:8px}
+  .slrow{grid-template-columns:1fr 1.6fr auto;gap:6px;font-size:13px}
+  .cpcard{width:100%;padding:18px;gap:12px}
+  .cpq{font-size:19px}
+  .opt{font-size:15px;padding:12px}
+  .fb,.qfb{font-size:14px}
+  .quizroot{font-size:15px;gap:10px}
+  .qtext{font-size:18px}
+  .rscore{font-size:28px}.rsug{font-size:15px}
+  .hint{font-size:14px}
+  #caption{left:16px;right:16px;bottom:84px;padding:8px 10px}
+  #caption .cs{font-size:10px}
+  #caption .ct{font-size:14px}
+  #controls{height:74px;padding:0 12px;gap:6px}
+  #controls .btn{width:44px;height:44px;min-width:44px;font-size:15px}
+  #track{height:10px}
+  #labels{display:none}
+  #sceneName{font-size:11px;max-width:80px}
+  #counter{font-size:11px;min-width:54px}
+  .quiz-badge{width:70px;height:70px;font-size:36px}
+}
+</style>
+</head>
+<body>
+<div id="app" class="paused">
+  <div id="brandmark" aria-hidden="true">
+    <span class="bm-dot"></span><span class="bm-main">Fresh EcBiz</span>
+    <span class="bm-sep"></span><span>IGCSE Business</span>
+    <span class="bm-sep"></span><span class="bm-tag">0264 Business</span>
+  </div>
+  <div id="scenes"></div>
+  <div id="caption" hidden><span class="cs">Narration</span><span class="ct"></span></div>
+  <div id="controls">
+   <button class="btn" id="prev" type="button" aria-label="Previous scene">&#9664;&#9664;</button>
+   <button class="btn" id="play" type="button" aria-label="Play or pause">&#9654;</button>
+   <button class="btn" id="next" type="button" aria-label="Next scene">&#9654;&#9654;</button>
+   <div id="track" aria-label="Timeline"><div id="labels"></div><div id="fill"></div><div id="marks"></div></div>
+   <span id="sceneName"></span><span id="counter"></span>
+  </div>
+</div>
+<script>
+/* ===== DATA START ===== */
+const VIDEO = {
+  id:'1.3.2',
+  live:{price:6.5,staff:300},
+  _syncing:false,
+  firms:[
+    {id:'A',emp:25,units:20000,price:2.5,cap:200000},
+    {id:'B',emp:8,units:8000,price:0,cap:80000},
+    {id:'C',emp:0,units:10000,price:3,cap:400000}
+  ],
+  num:function(n){return Math.round(n).toLocaleString('en-GB');},
+  money:function(n){return '£'+Math.round(n).toLocaleString('en-GB');},
+  calc:function(v){
+    return VIDEO.firms.map(function(f){
+      var price=(f.id==='B')?v.price:f.price;
+      var emp=(f.id==='C')?v.staff:f.emp;
+      return {id:f.id,emp:emp,vol:f.units,sales:f.units*price,cap:f.cap};
+    });
+  },
+  rank:function(f,key,label,isMoney){
+    var top=Math.max.apply(null,f.map(function(x){return x[key];}));
+    var win=f.filter(function(x){return x[key]===top;});
+    var names=win.map(function(x){return 'Firm '+x.id;}).join(' and ');
+    var val=isMoney?VIDEO.money(top):VIDEO.num(top);
+    return label+' leader: '+names+' '+val+(win.length>1?' each':'')+'.';
+  },
+  sync:function(v,el){
+    VIDEO.live.price=v.price; VIDEO.live.staff=v.staff;
+    if(VIDEO._syncing) return;
+    VIDEO._syncing=true;
+    var root=document.getElementById('scenes');
+    root.querySelectorAll('input[type=range]').forEach(function(inp){
+      if(inp.dataset.cid==='price') inp.value=v.price;
+      if(inp.dataset.cid==='staff') inp.value=v.staff;
+    });
+    root.querySelectorAll('output[data-o]').forEach(function(o){
+      if(o.dataset.o==='price') o.textContent=v.price;
+      if(o.dataset.o==='staff') o.textContent=v.staff;
+    });
+    VIDEO.scenes.forEach(function(s){
+      if(s.slider && s.slider.paint) s.slider.paint(VIDEO.live,s._el);
+    });
+    VIDEO._syncing=false;
+  },
+  paint5:function(v,el){
+    var f=VIDEO.calc(v);
+    var set=function(id,txt){var n=el.querySelector('#'+id); if(n) n.textContent=txt;};
+    set('s5-a-emp',VIDEO.num(f[0].emp));
+    set('s5-b-emp',VIDEO.num(f[1].emp));
+    set('s5-c-emp',VIDEO.num(f[2].emp));
+    set('s5-a-vol',VIDEO.num(f[0].vol));
+    set('s5-b-vol',VIDEO.num(f[1].vol));
+    set('s5-c-vol',VIDEO.num(f[2].vol));
+    set('s5-a-sales',VIDEO.money(f[0].sales));
+    set('s5-b-sales',VIDEO.money(f[1].sales));
+    set('s5-c-sales',VIDEO.money(f[2].sales));
+    set('s5-a-cap',VIDEO.money(f[0].cap));
+    set('s5-b-cap',VIDEO.money(f[1].cap));
+    set('s5-c-cap',VIDEO.money(f[2].cap));
+    set('s5-rank-sales',VIDEO.rank(f,'sales','Sales value',true));
+    set('s5-rank-vol',VIDEO.rank(f,'vol','Volume',false));
+    set('s5-rank-cap',VIDEO.rank(f,'cap','Capital employed',true));
+    set('s5-rank-emp',VIDEO.rank(f,'emp','Employees',false));
+    set('s5-bprice','£'+v.price.toFixed(2));
+    set('s5-cstaff',VIDEO.num(v.staff));
+  },
+  paint6:function(v,el){
+    var f=VIDEO.calc(v);
+    var keys=[['sales','Sales value'],['vol','Volume'],['cap','Capital employed'],['emp','Employees']];
+    var colours={A:'#6CB4FF',B:'#FFC63D',C:'#7BD88F'};
+    keys.forEach(function(pair){
+      var key=pair[0];
+      var max=Math.max.apply(null,f.map(function(x){return x[key];}))||1;
+      f.forEach(function(x){
+        var w=Math.max(2,(x[key]/max)*300);
+        var bar=el.querySelector('#s6-bar-'+key+'-'+x.id);
+        if(bar){bar.setAttribute('width',w.toFixed(1)); bar.setAttribute('fill',colours[x.id]);}
+        var t=el.querySelector('#s6-val-'+key+'-'+x.id);
+        if(t){
+          t.textContent=(key==='sales'||key==='cap')?VIDEO.money(x[key]):VIDEO.num(x[key]);
+          t.setAttribute('x',(158+w).toFixed(1));
+        }
+      });
+    });
+  },
+  scenes:[
+    {kind:'title',name:'Title',dur:9000,html:`<div class="chip">Cambridge IGCSE Business 0264 · 1.3.2</div>
+      <div class="bigtitle"><span class="num">1.3.2</span>Measuring business size</div>
+      <div class="subtitle">What you'll learn: four methods of measuring size, the problems behind them, and why "biggest" depends on the measure.</div>`},
+
+    {kind:'teach',name:'Why size',title:'Why measure size?',dur:13000,
+      lines:[
+        [0,'Firms need to compare themselves with rivals.'],
+        [1300,'Size helps track growth over time.'],
+        [2600,'It also affects buying power and economies of scale.',1],
+        [4000,'Four methods are used in this topic.'],
+        [5300,'People employed.'],
+        [6300,'Value of output or sales.'],
+        [7300,'Volume of output or sales.'],
+        [8300,'Capital employed.',1]
+      ],
+      svg:`<svg class="diagram" viewBox="0 0 640 420" role="img" aria-label="Three reasons for measuring size feeding into business size">
+        <defs><marker id="m2-ah" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#FFC63D"/></marker></defs>
+        <rect x="30" y="50" width="170" height="70" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="115" y="92" text-anchor="middle" class="st" font-size="18">Compare firms</text>
+        <rect x="30" y="175" width="170" height="70" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="115" y="217" text-anchor="middle" class="st" font-size="18">Track growth</text>
+        <rect x="30" y="300" width="170" height="70" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="115" y="342" text-anchor="middle" class="st" font-size="18">Economies of scale</text>
+        <line x1="200" y1="85" x2="262" y2="180" stroke="#FFC63D" stroke-width="3" marker-end="url(#m2-ah)"/>
+        <line x1="200" y1="210" x2="262" y2="205" stroke="#FFC63D" stroke-width="3" marker-end="url(#m2-ah)"/>
+        <line x1="200" y1="335" x2="262" y2="230" stroke="#FFC63D" stroke-width="3" marker-end="url(#m2-ah)"/>
+        <rect x="265" y="165" width="190" height="85" rx="14" fill="#151D33" stroke="#FFC63D" stroke-width="3"/>
+        <text x="360" y="213" text-anchor="middle" class="st" font-size="24">Business size</text>
+        <text x="320" y="398" text-anchor="middle" class="sm" font-size="16">Different questions need different measures.</text>
+      </svg>`},
+
+    {kind:'teach',name:'Four methods',title:'Four ways to measure size',dur:14000,
+      lines:[
+        [0,'The syllabus lists four methods.'],
+        [1200,'Each one highlights a different part of the business.',1],
+        [2600,'Notice what is missing.'],
+        [3800,'Profit is not a method of measuring size.',1]
+      ],
+      svg:`<svg class="diagram" viewBox="0 0 640 500" role="img" aria-label="Four method cards and a warning that profit is not a method">
+        <rect x="20" y="20" width="290" height="190" rx="12" fill="#151D33" stroke="#FFC63D" stroke-width="2"/>
+        <text x="40" y="62" class="st" font-size="22">People employed</text>
+        <text x="40" y="104" class="sm" font-size="17">Count of workers on the payroll</text>
+        <text x="40" y="136" class="sm" font-size="17">Part-time staff still count</text>
+        <rect x="330" y="20" width="290" height="190" rx="12" fill="#151D33" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="350" y="62" class="st" font-size="22">Value of sales</text>
+        <text x="350" y="104" class="sm" font-size="17">Money value of output</text>
+        <text x="350" y="136" class="sm" font-size="17">Sold in a given period</text>
+        <rect x="20" y="235" width="290" height="190" rx="12" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+        <text x="40" y="277" class="st" font-size="22">Volume of sales</text>
+        <text x="40" y="319" class="sm" font-size="17">Number of units sold</text>
+        <text x="40" y="351" class="sm" font-size="17">Ignores the unit price</text>
+        <rect x="330" y="235" width="290" height="190" rx="12" fill="#151D33" stroke="#FFC63D" stroke-width="2"/>
+        <text x="350" y="277" class="st" font-size="22">Capital employed</text>
+        <text x="350" y="319" class="sm" font-size="17">Funds used in the business</text>
+        <text x="350" y="351" class="sm" font-size="17">Long-term investment</text>
+        <rect x="20" y="445" width="600" height="45" rx="10" fill="#1C2742" stroke="#FF7A90" stroke-width="2"/>
+        <text x="320" y="474" text-anchor="middle" fill="#FF7A90" font-size="18" font-weight="700">Profit is NOT a method of measuring size.</text>
+      </svg>`},
+
+    {kind:'teach',name:'Problems',title:'Problems with the measures',dur:16000,
+      lines:[
+        [0,'Each method has weaknesses.'],
+        [1200,'Staff counts miss part-time and variable hours.',1],
+        [2600,'Sales value changes when prices change.'],
+        [4000,'Labour-intensive and capital-intensive firms differ.'],
+        [5400,'Firms in different industries are hard to compare.'],
+        [6800,'Private firms may not publish their figures.'],
+        [8200,'One measure alone gives an incomplete picture.',1]
+      ],
+      svg:`<svg class="diagram" viewBox="0 0 640 420" role="img" aria-label="Labour intensive and capital intensive firms compared">
+        <rect x="30" y="55" width="250" height="205" rx="12" fill="#151D33" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="155" y="100" text-anchor="middle" class="st" font-size="20">Labour intensive</text>
+        <text x="155" y="150" text-anchor="middle" class="sm" font-size="17">Many workers</text>
+        <text x="155" y="185" text-anchor="middle" class="sm" font-size="17">Few machines</text>
+        <text x="155" y="225" text-anchor="middle" fill="#6CB4FF" font-size="16" font-weight="700">High staff count</text>
+        <text x="320" y="165" text-anchor="middle" class="sm" font-size="18">versus</text>
+        <rect x="360" y="55" width="250" height="205" rx="12" fill="#151D33" stroke="#FFC63D" stroke-width="2"/>
+        <text x="485" y="100" text-anchor="middle" class="st" font-size="20">Capital intensive</text>
+        <text x="485" y="150" text-anchor="middle" class="sm" font-size="17">Few workers</text>
+        <text x="485" y="185" text-anchor="middle" class="sm" font-size="17">Many machines</text>
+        <text x="485" y="225" text-anchor="middle" fill="#FFC63D" font-size="16" font-weight="700">High capital employed</text>
+        <text x="320" y="315" text-anchor="middle" class="sm" font-size="16">Staff count favours the first; capital employed favours the second.</text>
+        <text x="320" y="355" text-anchor="middle" class="sm" font-size="16">Check prices and industry too before judging size.</text>
+      </svg>`,
+      checkpoint:{at:9000,q:'True or false: sales value can rise even when output is unchanged, because prices have risen.',opts:['True','False'],correct:0,right:'Correct. Higher prices lift sales value without any extra units being made.',wrong:'Not quite. A price rise increases the money value of sales even with the same output.'}},
+
+    {kind:'teach',name:'Compare firms',title:'Two sliders, three firms',dur:18000,
+      lines:[
+        [0,'Three fictional firms: A, B and C.'],
+        [1200,"Move the sliders to change B's price and C's staff."],
+        [2400,'Every figure and ranking is calculated live.',1],
+        [3600,'<span id="s5-rank-sales"></span>'],
+        [4600,'<span id="s5-rank-vol"></span>'],
+        [5600,'<span id="s5-rank-cap"></span>'],
+        [6600,'<span id="s5-rank-emp"></span>']
+      ],
+      svg:`<svg class="diagram" viewBox="0 0 640 360" role="img" aria-label="Live table of employees, volume, sales value and capital employed for firms A, B and C">
+        <text x="20" y="28" class="sm" font-size="16">Measure</text>
+        <text x="300" y="28" class="sm" font-size="16">Firm A</text>
+        <text x="410" y="28" class="sm" font-size="16">Firm B</text>
+        <text x="520" y="28" class="sm" font-size="16">Firm C</text>
+        <line x1="20" y1="42" x2="620" y2="42" stroke="#A9B8D6" stroke-width="1.5"/>
+        <text x="20" y="82" class="sm" font-size="16">Employees</text>
+        <text id="s5-a-emp" x="300" y="82" class="st" font-size="17">...</text>
+        <text id="s5-b-emp" x="410" y="82" class="st" font-size="17">...</text>
+        <text id="s5-c-emp" x="520" y="82" class="st" font-size="17">...</text>
+        <line x1="20" y1="92" x2="620" y2="92" stroke="#27314C" stroke-width="1"/>
+        <text x="20" y="122" class="sm" font-size="16">Volume (units)</text>
+        <text id="s5-a-vol" x="300" y="122" class="st" font-size="17">...</text>
+        <text id="s5-b-vol" x="410" y="122" class="st" font-size="17">...</text>
+        <text id="s5-c-vol" x="520" y="122" class="st" font-size="17">...</text>
+        <line x1="20" y1="132" x2="620" y2="132" stroke="#27314C" stroke-width="1"/>
+        <text x="20" y="162" class="sm" font-size="16">Sales value</text>
+        <text id="s5-a-sales" x="300" y="162" class="st" font-size="17">...</text>
+        <text id="s5-b-sales" x="410" y="162" class="st" font-size="17">...</text>
+        <text id="s5-c-sales" x="520" y="162" class="st" font-size="17">...</text>
+        <line x1="20" y1="172" x2="620" y2="172" stroke="#27314C" stroke-width="1"/>
+        <text x="20" y="202" class="sm" font-size="16">Capital employed</text>
+        <text id="s5-a-cap" x="300" y="202" class="st" font-size="17">...</text>
+        <text id="s5-b-cap" x="410" y="202" class="st" font-size="17">...</text>
+        <text id="s5-c-cap" x="520" y="202" class="st" font-size="17">...</text>
+        <line x1="20" y1="212" x2="620" y2="212" stroke="#A9B8D6" stroke-width="1.5"/>
+        <text x="20" y="260" class="sm" font-size="16">B unit price:</text>
+        <text id="s5-bprice" x="170" y="260" class="st" font-size="17">...</text>
+        <text x="330" y="260" class="sm" font-size="16">C staff:</text>
+        <text id="s5-cstaff" x="430" y="260" class="st" font-size="17">...</text>
+        <text x="320" y="320" text-anchor="middle" class="sm" font-size="16">All values are calculated from the current inputs.</text>
+      </svg>`,
+      slider:{controls:[
+        {id:'price',label:'B unit price (£)',min:5,max:8,step:0.5,value:6.5},
+        {id:'staff',label:'C staff',min:250,max:500,step:10,value:300}
+      ],paint:(v,el)=>VIDEO.paint5(v,el),draw:(v,el)=>VIDEO.sync(v,el)}},
+
+    {kind:'teach',name:'Live chart',title:'Rankings on the move',dur:18000,
+      lines:[
+        [0,'Each chart scales to the largest firm for that measure.'],
+        [1300,'A longer bar means a larger value.',1],
+        [2600,'Move the sliders and watch the leaders change.']
+      ],
+      svg:`<svg class="diagram" viewBox="0 0 640 510" role="img" aria-label="Live bar chart comparing three firms across four measures">
+        <text x="320" y="26" text-anchor="middle" class="st" font-size="20">Relative size by measure</text>
+        <text transform="translate(18,250) rotate(-90)" text-anchor="middle" class="sm" font-size="14">Measure</text>
+        <text x="130" y="90" text-anchor="end" class="sm" font-size="15">Sales value</text>
+        <text x="142" y="73" text-anchor="end" class="st" font-size="13">A</text>
+        <rect id="s6-bar-sales-A" x="150" y="60" width="0" height="16" fill="#6CB4FF"/>
+        <text id="s6-val-sales-A" x="158" y="73" class="st" font-size="13">...</text>
+        <text x="142" y="95" text-anchor="end" class="st" font-size="13">B</text>
+        <rect id="s6-bar-sales-B" x="150" y="82" width="0" height="16" fill="#FFC63D"/>
+        <text id="s6-val-sales-B" x="158" y="95" class="st" font-size="13">...</text>
+        <text x="142" y="117" text-anchor="end" class="st" font-size="13">C</text>
+        <rect id="s6-bar-sales-C" x="150" y="104" width="0" height="16" fill="#7BD88F"/>
+        <text id="s6-val-sales-C" x="158" y="117" class="st" font-size="13">...</text>
+        <text x="130" y="195" text-anchor="end" class="sm" font-size="15">Volume</text>
+        <text x="142" y="178" text-anchor="end" class="st" font-size="13">A</text>
+        <rect id="s6-bar-vol-A" x="150" y="165" width="0" height="16" fill="#6CB4FF"/>
+        <text id="s6-val-vol-A" x="158" y="178" class="st" font-size="13">...</text>
+        <text x="142" y="200" text-anchor="end" class="st" font-size="13">B</text>
+        <rect id="s6-bar-vol-B" x="150" y="187" width="0" height="16" fill="#FFC63D"/>
+        <text id="s6-val-vol-B" x="158" y="200" class="st" font-size="13">...</text>
+        <text x="142" y="222" text-anchor="end" class="st" font-size="13">C</text>
+        <rect id="s6-bar-vol-C" x="150" y="209" width="0" height="16" fill="#7BD88F"/>
+        <text id="s6-val-vol-C" x="158" y="222" class="st" font-size="13">...</text>
+        <text x="130" y="300" text-anchor="end" class="sm" font-size="15">Capital employed</text>
+        <text x="142" y="283" text-anchor="end" class="st" font-size="13">A</text>
+        <rect id="s6-bar-cap-A" x="150" y="270" width="0" height="16" fill="#6CB4FF"/>
+        <text id="s6-val-cap-A" x="158" y="283" class="st" font-size="13">...</text>
+        <text x="142" y="305" text-anchor="end" class="st" font-size="13">B</text>
+        <rect id="s6-bar-cap-B" x="150" y="292" width="0" height="16" fill="#FFC63D"/>
+        <text id="s6-val-cap-B" x="158" y="305" class="st" font-size="13">...</text>
+        <text x="142" y="327" text-anchor="end" class="st" font-size="13">C</text>
+        <rect id="s6-bar-cap-C" x="150" y="314" width="0" height="16" fill="#7BD88F"/>
+        <text id="s6-val-cap-C" x="158" y="327" class="st" font-size="13">...</text>
+        <text x="130" y="405" text-anchor="end" class="sm" font-size="15">Employees</text>
+        <text x="142" y="388" text-anchor="end" class="st" font-size="13">A</text>
+        <rect id="s6-bar-emp-A" x="150" y="375" width="0" height="16" fill="#6CB4FF"/>
+        <text id="s6-val-emp-A" x="158" y="388" class="st" font-size="13">...</text>
+        <text x="142" y="410" text-anchor="end" class="st" font-size="13">B</text>
+        <rect id="s6-bar-emp-B" x="150" y="397" width="0" height="16" fill="#FFC63D"/>
+        <text id="s6-val-emp-B" x="158" y="410" class="st" font-size="13">...</text>
+        <text x="142" y="432" text-anchor="end" class="st" font-size="13">C</text>
+        <rect id="s6-bar-emp-C" x="150" y="419" width="0" height="16" fill="#7BD88F"/>
+        <text id="s6-val-emp-C" x="158" y="432" class="st" font-size="13">...</text>
+        <line x1="150" y1="455" x2="470" y2="455" stroke="#A9B8D6" stroke-width="2"/>
+        <text x="150" y="475" text-anchor="middle" class="sm" font-size="13">zero</text>
+        <text x="470" y="475" text-anchor="middle" class="sm" font-size="13">largest</text>
+        <text x="310" y="500" text-anchor="middle" class="sm" font-size="14">Bar length scaled within each measure.</text>
+      </svg>`,
+      slider:{controls:[
+        {id:'price',label:'B unit price (£)',min:5,max:8,step:0.5,value:6.5},
+        {id:'staff',label:'C staff',min:250,max:500,step:10,value:300}
+      ],paint:(v,el)=>VIDEO.paint6(v,el),draw:(v,el)=>VIDEO.sync(v,el)}},
+
+    {kind:'example',name:'Worked example',title:'Worked example: who is biggest?',dur:18000,
+      lines:[
+        [0,'Use the base figures before moving any slider.'],
+        [1200,'Sales value is price multiplied by volume.'],
+        [2400,'Now compare the measures.',1],
+        [3600,'Value is sensitive to price.'],
+        [4800,'Staff ignores hours worked.'],
+        [6000,'Volume ignores price.'],
+        [7200,'Capital ignores efficiency.',1]
+      ],
+      example:{q:'Who is biggest?',steps:[
+        {q:'Tap to reveal step 1',html:'Firm A: 20,000 units × £2.50 = £50,000.'},
+        {q:'Tap to reveal next step',html:'Firm B: 8,000 units × £6.50 = £52,000.'},
+        {q:'Tap to reveal final step',html:'By sales value B leads. By staff, C leads with 300 employees. So "biggest" depends on the measure.'}
+      ]}},
+
+    {kind:'teach',name:'Checkpoint',title:'Check your understanding',dur:14000,
+      lines:[
+        [0,'Pause and predict before moving on.'],
+        [1400,'Think about the four listed methods.'],
+        [2800,'One common trap is treating profit as a method.',1]
+      ],
+      checkpoint:{at:4500,q:'True or false: profit is a valid method of measuring business size.',opts:['True','False'],correct:1,right:'Correct. Profit is an outcome, not a size measure, and the syllabus excludes it.',wrong:'Not quite. The syllabus lists four methods and profit is not one of them.'}},
+
+    {kind:'teach',name:'Choose a measure',title:'Match the question to the method',dur:15000,
+      lines:[
+        [0,'Match the method to your question.'],
+        [1300,'One measure can mislead.'],
+        [2600,'Combine two or more for a fairer view.',1]
+      ],
+      svg:`<svg class="diagram" viewBox="0 0 640 430" role="img" aria-label="Questions linked to the four measurement methods">
+        <defs><marker id="s9-ah" viewBox="0 0 8 6" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#FFC63D"/></marker></defs>
+        <rect x="30" y="30" width="240" height="64" rx="10" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="150" y="68" text-anchor="middle" class="st" font-size="17">How many people?</text>
+        <line x1="270" y1="62" x2="350" y2="62" stroke="#FFC63D" stroke-width="3" marker-end="url(#s9-ah)"/>
+        <rect x="350" y="30" width="260" height="64" rx="10" fill="#151D33" stroke="#FFC63D" stroke-width="2"/>
+        <text x="480" y="68" text-anchor="middle" class="st" font-size="17">People employed</text>
+        <rect x="30" y="120" width="240" height="64" rx="10" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="150" y="158" text-anchor="middle" class="st" font-size="17">What is the money value?</text>
+        <line x1="270" y1="152" x2="350" y2="152" stroke="#FFC63D" stroke-width="3" marker-end="url(#s9-ah)"/>
+        <rect x="350" y="120" width="260" height="64" rx="10" fill="#151D33" stroke="#FFC63D" stroke-width="2"/>
+        <text x="480" y="158" text-anchor="middle" class="st" font-size="17">Value of sales</text>
+        <rect x="30" y="210" width="240" height="64" rx="10" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="150" y="248" text-anchor="middle" class="st" font-size="17">How many units?</text>
+        <line x1="270" y1="242" x2="350" y2="242" stroke="#FFC63D" stroke-width="3" marker-end="url(#s9-ah)"/>
+        <rect x="350" y="210" width="260" height="64" rx="10" fill="#151D33" stroke="#FFC63D" stroke-width="2"/>
+        <text x="480" y="248" text-anchor="middle" class="st" font-size="17">Volume of sales</text>
+        <rect x="30" y="300" width="240" height="64" rx="10" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+        <text x="150" y="338" text-anchor="middle" class="st" font-size="17">How much capital?</text>
+        <line x1="270" y1="332" x2="350" y2="332" stroke="#FFC63D" stroke-width="3" marker-end="url(#s9-ah)"/>
+        <rect x="350" y="300" width="260" height="64" rx="10" fill="#151D33" stroke="#FFC63D" stroke-width="2"/>
+        <text x="480" y="338" text-anchor="middle" class="st" font-size="17">Capital employed</text>
+        <text x="320" y="405" text-anchor="middle" class="sm" font-size="16">Use more than one measure for a fair comparison.</text>
+      </svg>`},
+
+    {kind:'recap',name:'Recap',dur:30000,
+      quiz:[
+        {q:'Which method counts the people working in a firm?',opts:['Number of people employed','Value of sales','Volume of output','Capital employed'],correct:0,right:'Correct. The number of people employed counts workers.',wrong:'Not quite. Counting people is the employees method.'},
+        {q:'Which of these is NOT a method of measuring business size?',opts:['Value of output or sales','Profit','Number of people employed','Capital employed'],correct:1,right:'Correct. Profit is an outcome and is not in the list of methods.',wrong:'Not quite. Profit is the one that is not a method of measuring size.'},
+        {q:'True or false: two different firms can each be the biggest under different measures.',opts:['True','False'],correct:0,right:'Correct. A firm can lead on staff while another leads on sales value.',wrong:'Not quite. Different measures can produce different leaders.'}
+      ],
+      suggestion:'Rewatch the comparison scenes and move both sliders to see how the leaders change.'}
+  ]
+};
+
+const NARRATION = [
+  'Business size can be measured in four different ways. Each one tells you something different.',
+  'Size matters when you compare firms, track growth or think about economies of scale. The four methods are people employed, value of sales, volume of sales and capital employed.',
+  'Here are those four methods. Profit is not one of them. It is an outcome, not a measure of size.',
+  'Each method has limits. Hours worked vary. Prices change. Industries differ. Private firms may not publish figures. One measure is never enough.',
+  'Meet three fictional firms. Move the sliders to change firm B price and firm C staff. Every figure and ranking is calculated from those inputs.',
+  'These bars show relative size within each measure. Watch how the leaders change when you move the sliders.',
+  'Using the base figures, firm A sells fifty thousand pounds of output and firm B sells fifty-two thousand. But firm C has three hundred staff. The leader depends on the measure.',
+  'Pause and think. Is profit a valid method of measuring business size? No. It is an outcome and it is not in the syllabus.',
+  'Match the question to the method. Counting people, money, units or capital all answer different questions. Combine them for a fairer comparison.',
+  'Let us recap. Count people for employees. Do not pick profit. And remember, two firms can both be biggest under different measures.'
+];
+;
+/* ===== DATA END ===== */
+
+/* ===== ENGINE START (copy verbatim, do not edit) ===== */
+(function(){
+  const app=document.getElementById('app'), root=document.getElementById('scenes');
+  const fill=document.getElementById('fill'), nameEl=document.getElementById('sceneName');
+  const counter=document.getElementById('counter'), playBtn=document.getElementById('play');
+  const track=document.getElementById('track'), marks=document.getElementById('marks');
+  const labelsEl=document.getElementById('labels'), scenes=VIDEO.scenes;
+  const capEl=document.getElementById('caption'), capTxt=capEl.querySelector('.ct');
+  const durs=scenes.map(s=>s.dur||12000), start=[]; let total=0;
+  durs.forEach(d=>{start.push(total); total+=d;});
+  let cur=0, t=0, playing=false, last=performance.now(), finished=false;
+  let clip=null, clipReady=false, usingTTS=false, audioFailed=false;
+
+  /* Section accent from the first digit of VIDEO.id */
+  const secNum=Math.max(1,Math.min(6,parseInt(VIDEO.id,10)||1));
+  app.style.setProperty('--sec','var(--a'+secNum+')');
+  app.style.setProperty('--secTint','var(--t'+secNum+')');
+
+  /* ===== ARCHETYPE SELECTOR START ===== */
+  function chooseArchetypes(scenes){
+    /* Deterministic: scene kind + text content picks a preference, index rotates the rest. */
+    const CYCLE=['definition','process','split','formula','ledger','timeline','flow','case','bignum','graphpanel','quizpause','definition','process','split'];
+    function prefer(s){
+      if(s.kind==='title') return 'titlecard';
+      if(s.kind==='recap') return 'recapgrid';
+      if(s.kind==='example') return 'example';
+      if(s.slider) return 'graphpanel';
+      if(s.checkpoint) return 'quizpause';
+      const txt=((s.title||'')+' '+(s.name||'')+' '+((s.lines||[]).map(l=>l[1]).join(' '))).toLowerCase();
+      const has=function(re){ return re.test(txt); };
+      if(has(/advantage|disadvantage|benefit|cost|risk|pros|cons|positive|negative|impact/)) return 'ledger';
+      if(has(/formula|calculat|ratio|break.?even|margin|profit|percentage|forecast|equation|value of/)) return 'formula';
+      if(has(/stage|step|process|sequence|how to|route|method/)) return 'process';
+      if(has(/compare|versus|different|types|kinds|two ways|either/)) return 'split';
+      if(has(/cycle|trend|growth|over time|history|timeline/)) return 'timeline';
+      if(has(/case|scenario|study/)) return 'case';
+      if(has(/definition|means|refers to|is the/)) return 'definition';
+      return null;
+    }
+    const out=[], used=new Set();
+    scenes.forEach(function(s,i){
+      let a=prefer(s), alt=CYCLE[i%CYCLE.length], prev=out[out.length-1];
+      if(!a || a===prev || (used.has(a) && used.size<5)) a=alt;
+      if(a===prev) a=CYCLE[(i+1)%CYCLE.length];
+      if(a===prev) a=CYCLE[(i+2)%CYCLE.length];
+      out.push(a); used.add(a);
+    });
+    return out;
+  }
+  /* ===== ARCHETYPE SELECTOR END ===== */
+
+  const arches=chooseArchetypes(scenes);
+  scenes.forEach(function(s,i){ s._arch=arches[i]; });
+
+  function clipURL(i){ return 'audio/'+VIDEO.id+'/'+(i+1)+'.wav'; }
+  function audioLeads(){ return !!clip && clipReady && !usingTTS && !audioFailed; }
+
+  function unloadClip(){
+    if(clip){ try{ clip.onended=null; clip.onerror=null; clip.oncanplay=null; clip.pause(); clip.removeAttribute('src'); clip.load(); }catch(e){} }
+    clip=null; clipReady=false; usingTTS=false; audioFailed=false;
+  }
+  function loadClip(i){
+    unloadClip();
+    const url=clipURL(i);
+    const a=new Audio(); a.preload='auto';
+    a.addEventListener('canplay',function(){ clipReady=true; if(playing) playClip(); });
+    a.addEventListener('loadedmetadata',function(){ clipReady=true; });
+    a.addEventListener('error',function(){
+      audioFailed=true; clipReady=false;
+      console.warn('Narration clip missing: '+url);
+      showCaption(); speakFallback();
+    });
+    a.addEventListener('ended',function(){ if(playing) onSceneEnd(); });
+    a.src=url; clip=a;
+    try{ a.load(); }catch(e){}
+  }
+  function showCaption(){
+    const line=NARRATION[cur]||'';
+    if(!line){ hideCaption(); return; }
+    capTxt.textContent=line; capEl.hidden=false; capEl.classList.add('on');
+  }
+  function hideCaption(){ capEl.classList.remove('on'); capEl.hidden=true; }
+  function speakFallback(){
+    if(usingTTS || !('speechSynthesis' in window)) return;
+    const line=(NARRATION[cur]||'').trim(); if(!line) return;
+    usingTTS=true;
+    try{
+      const u=new SpeechSynthesisUtterance(line);
+      u.onend=function(){ usingTTS=false; };
+      u.onerror=function(){ usingTTS=false; };
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+    }catch(e){ usingTTS=false; }
+  }
+  function playClip(){
+    if(!clip || !playing || audioFailed) return;
+    const p=clip.play();
+    if(p && p.catch) p.catch(function(){ console.warn('Narration clip blocked: '+clipURL(cur)); showCaption(); speakFallback(); });
+  }
+  function pauseMedia(){
+    if(clip){ try{ clip.pause(); }catch(e){} }
+    if(window.speechSynthesis){ try{ window.speechSynthesis.pause(); }catch(e){} }
+  }
+  function resumeMedia(){
+    if(audioLeads()) playClip(); else speakFallback();
+  }
+  function checkpointOpen(){ const s=scenes[cur]; return !!(s.checkpoint && s._cpShown && !s._cpDone); }
+
+  function sliderHTML(s,i){
+    return '<div class="sliderbox">'+s.slider.controls.map(c=>
+      '<div class="slrow"><label for="sl'+i+'_'+c.id+'">'+c.label+'</label>'+
+      '<input id="sl'+i+'_'+c.id+'" data-cid="'+c.id+'" type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.value+'">'+
+      '<output data-o="'+c.id+'">'+c.value+'</output></div>').join('')+'</div>';
+  }
+  function linesHTML(s){
+    return (s.lines||[]).map(function(l){
+      return '<div class="line'+(l[2]?' key':'')+' anim" data-delay="'+l[0]+'">'+l[1]+'</div>';
+    }).join('');
+  }
+  function artHTML(s,i){
+    return '<div class="art">'+(s.svg||'')+(s.slider?sliderHTML(s,i):'')+'</div>';
+  }
+  function frameHead(s){
+    return '<div class="frame-head"><span class="chip">'+VIDEO.id+' · '+s.name+'</span>'+
+      '<h2 class="scene-title">'+(s.title||s.name)+'</h2><span class="rule"></span></div>';
+  }
+  function linesAs(cls,s,prefix){
+    return (s.lines||[]).map(function(l,k){
+      return '<div class="'+cls+(l[2]?' key':'')+'" data-delay="'+l[0]+'">'+
+        (prefix?prefix(k,l):'')+l[1]+'</div>';
+    }).join('');
+  }
+  function bigNumber(s,i){
+    const src=(s.title||s.name||'')+' '+((s.lines||[]).map(l=>l[1]).join(' '));
+    const m=src.match(/[£%]?\s?\d[\d,]*(?:\.\d+)?/);
+    return m?m[0].replace(/\s/g,''):String(i+1);
+  }
+  function short(s,n){ const t=(s.title||s.name||''); return t.length>n?t.slice(0,n)+'…':t; }
+
+  function renderArch(s,i){
+    const head=frameHead(s), lines=linesHTML(s), art=artHTML(s,i);
+    switch(s._arch){
+      case 'titlecard': {
+        const ticks=[0,1,2,3,4].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
+        return '<div class="arch-title"><div class="tickrow">'+ticks+'</div>'+s.html+'</div>';
+      }
+      case 'definition':
+        return head+'<div class="arch-def"><div class="def-main"><div class="def-copy">'+lines+'</div><div class="def-rule"></div></div><div class="def-emblem">'+art+'</div></div>';
+      case 'split':
+        return head+'<div class="arch-split"><div class="split-side a"><span class="split-tag">01 · IDEA</span>'+lines+'</div>'+
+          '<div class="split-div"><span>VS</span></div><div class="split-side b"><span class="split-tag">02 · VIEW</span>'+art+'</div></div>';
+      case 'process':
+        return head+'<div class="arch-process"><div class="proc-rail"></div><div class="proc-steps">'+
+          linesAs('proc-step anim ',s,function(k){ return '<span class="pn">'+String(k+1).padStart(2,'0')+'</span>'; })+'</div>'+art+'</div>';
+      case 'graphpanel':
+        return head+'<div class="arch-graph"><div class="graph-main"><div class="graph-bars">'+
+          [0,1,2,3,4].map(function(k){ return '<i data-delay="'+(400+k*700)+'"></i>'; }).join('')+'</div>'+
+          '<div class="graph-lines">'+lines+'</div></div><div class="graph-side"><div class="graph-art">'+art+'</div>'+
+          '<div class="graph-foot">'+short(s,34)+'</div></div></div>';
+      case 'formula':
+        return head+'<div class="arch-formula"><div class="formula-board">'+
+          '<div class="formula-eq"><b>'+short(s,22)+'</b><span>=</span><b>'+bigNumber(s,i)+'</b></div>'+
+          '<div class="formula-lines">'+lines+'</div></div><div class="formula-art">'+art+'</div></div>';
+      case 'example':
+        return head+'<div class="arch-example"><div class="ex-lead"><span class="ex-index">'+String(i+1).padStart(2,'0')+'</span>'+
+          '<div class="ex-lines">'+lines+'</div></div><div class="ex-art">'+art+'</div></div>';
+      case 'ledger': {
+        const half=Math.ceil((s.lines||[]).length/2);
+        const l=(s.lines||[]), pfx=function(k){ return '<strong style="color:var(--ok)">+ </strong>'; };
+        const mpfx=function(k){ return '<strong style="color:var(--a3)">− </strong>'; };
+        const col=function(arr,off,cls,pf){ return '<div class="ledger-col '+cls+'"><div class="ledger-head">'+
+          (cls==='plus'?'Advantages / benefits':'Costs / risks')+'</div>'+arr.map(function(l,k){
+            return '<div class="ledger-row anim" data-delay="'+l[0]+'">'+pf()+l[1]+'</div>'; }).join('')+'</div>'; };
+        return head+'<div class="arch-ledger">'+col(l.slice(0,half),0,'plus',pfx)+col(l.slice(half),half,'minus',mpfx)+
+          '<div class="ledger-foot">'+art+'</div></div>';
+      }
+      case 'timeline':
+        return head+'<div class="arch-timeline"><div class="tl-rail"></div><div class="tl-nodes">'+
+          linesAs('tl-node anim ',s,function(k){ return '<span class="tn">STEP '+String(k+1).padStart(2,'0')+'</span>'; })+'</div>'+art+'</div>';
+      case 'flow':
+        return head+'<div class="arch-flow"><div class="flow-ribbon">'+
+          (s.lines||[]).map(function(l,k){ return (k?'<span class="flow-arrow">▸</span>':'')+
+            '<span class="flow-pill" data-delay="'+l[0]+'">'+l[1]+'</span>'; }).join('')+'</div>'+
+          '<div class="flow-lines">'+lines+'</div><div class="flow-art">'+art+'</div></div>';
+      case 'case':
+        return head+'<div class="arch-case"><div class="case-stage"><div class="case-lines">'+lines+'</div></div><div class="case-art">'+art+'</div></div>';
+      case 'bignum':
+        return head+'<div class="arch-bignum"><div class="bignum-hero"><span class="bignum-kicker">Key figure</span>'+
+          '<strong class="bignum-value">'+bigNumber(s,i)+'</strong><span class="bignum-caption">'+short(s,42)+'</span></div>'+
+          '<div class="bignum-side"><div class="bignum-lines">'+lines+'</div><div class="bignum-art">'+art+'</div></div></div>';
+      case 'quizpause':
+        return head+'<div class="arch-quiz"><div class="quiz-badge">?</div><div class="quiz-lines">'+
+          linesAs('line anim ',s)+'</div></div><div class="quiz-art">'+art+'</div>';
+      case 'recapgrid':
+        return '<div class="arch-recap"><div class="recap-side"><span class="chip">'+VIDEO.id+' · Recap</span>'+
+          '<h2 class="scene-title">Quick recap</h2><div class="recap-score">'+s.quiz.length+'</div>'+
+          '<div class="recap-dots">'+s.quiz.map(function(){ return '<i class="on"></i>'; }).join('')+'</div>'+
+          '<div class="hint">Tap an answer, or press 1 to '+s.quiz.length+'. Your score updates as you go.</div></div>'+
+          '<div class="recap-main"><div class="quizroot"></div></div></div>';
+      default:
+        return head+'<div class="arch-def"><div class="def-main"><div class="def-copy">'+lines+'</div></div><div class="def-emblem">'+art+'</div></div>';
+    }
+  }
+
+  scenes.forEach(function(s,i){
+    const el=document.createElement('section');
+    el.className='scene a-'+s._arch;
+    el.innerHTML=renderArch(s,i);
+    if(s._arch==='titlecard') el.querySelectorAll('.bigtitle,.subtitle,.diag').forEach(function(n,k){
+      n.classList.add('anim'); n.dataset.delay=String(k*350);
+    });
+    if(s.example){
+      const p=document.createElement('div'); p.className='expanel';
+      p.innerHTML='<div class="exq">'+(s.example.q||'What happens next?')+'</div>'+
+        '<button class="btn rev" type="button">Tap to reveal step 1</button><div class="steps"></div>';
+      p.querySelector('.rev').addEventListener('click',function(){ revealStep(s,p); });
+      s._p=p; el.appendChild(p);
+    }
+    if(s.checkpoint){
+      const c=s.checkpoint, ov=document.createElement('div'); ov.className='cp'; ov.hidden=true;
+      ov.innerHTML='<div class="cpcard"><div class="chip">Pause and predict</div>'+
+        '<div class="cpq">'+c.q+'</div><div class="opts">'+ c.opts.map(function(o,k){
+          return '<button class="opt" type="button" data-k="'+k+'">'+(k+1)+'. '+o+'</button>';
+        }).join('')+'</div>'+
+        '<div class="fb" hidden></div><button class="btn cont" type="button" hidden>Continue ▶</button></div>';
+      ov.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answerCp(s,+b.dataset.k); }); });
+      ov.querySelector('.cont').addEventListener('click',function(){ continueCp(s); });
+      s._cp=ov; el.appendChild(ov);
+    }
+    root.appendChild(el); s._el=el;
+    if(s.kind==='recap') buildQuiz(s,el);
+    if(s.slider) s._el.querySelectorAll('input[type=range]').forEach(function(inp){
+      inp.addEventListener('input',function(){ drawSliders(s); });
+    });
+  });
+  start.forEach(function(v,i){
+    const mk=document.createElement('div'); mk.className='mark'; mk.style.left=(v/total*100)+'%'; marks.appendChild(mk);
+    const lb=document.createElement('button'); lb.className='mlabel'; lb.type='button';
+    lb.style.left=(v/total*100)+'%'; lb.textContent=scenes[i].name; lb.title=scenes[i].name;
+    lb.addEventListener('click',function(e){ e.stopPropagation(); go(i); });
+    labelsEl.appendChild(lb);
+  });
+  function drawSliders(s){
+    const v={}; s._el.querySelectorAll('input[type=range]').forEach(function(inp){ v[inp.dataset.cid]=+inp.value; });
+    s._el.querySelectorAll('output[data-o]').forEach(function(o){ o.textContent=v[o.dataset.o]; });
+    s.slider.draw(v,s._el);
+  }
+  function revealStep(s,p){
+    const st=s.example.steps, n=s._step||0; if(n>=st.length) return;
+    const step=st[n], d=document.createElement('div'); d.className='step'; d.innerHTML=step.html;
+    p.querySelector('.steps').appendChild(d);
+    if(step.draw) step.draw(s._el);
+    s._step=n+1;
+    const btn=p.querySelector('.rev');
+    btn.textContent=s._step<st.length ? (st[s._step].q||'Tap to reveal next step') : 'All steps revealed';
+    if(s._step>=st.length) btn.disabled=true;
+  }
+  function answerCp(s,k){
+    if(s._cpAns) return; s._cpAns=true;
+    const c=s.checkpoint, ok=k===c.correct;
+    s._cp.querySelectorAll('.opt').forEach(function(b,j){ b.classList.add(j===c.correct?'ok':(j===k?'no':'dim')); });
+    const fb=s._cp.querySelector('.fb'); fb.hidden=false; fb.className='fb '+(ok?'oktxt':'notxt');
+    fb.textContent=ok?c.right:c.wrong;
+    s._cp.querySelector('.cont').hidden=false;
+    pauseMedia();
+  }
+  function continueCp(s){
+    s._cp.hidden=true; s._cpDone=true;
+    playing=true; app.classList.remove('paused'); playBtn.textContent='❚❚'; last=performance.now();
+    resumeMedia();
+  }
+  function buildQuiz(s,el){ s._qi=0; s._score=0; s._ans=false; s._root=el.querySelector('.quizroot'); renderQuiz(s); }
+  function renderQuiz(s){
+    const q=s.quiz[s._qi], r=s._root;
+    if(!q){
+      r.innerHTML='<div class="result"><div class="rscore">You got '+s._score+'/'+s.quiz.length+'</div>'+
+        '<div class="rsug">'+(s.suggestion||'')+'</div><button class="btn" id="qreplay" type="button">Watch again from the start</button></div>';
+      r.querySelector('#qreplay').addEventListener('click',function(){ go(0); }); return;
+    }
+    r.innerHTML='<div class="qhead">Question '+(s._qi+1)+' of '+s.quiz.length+' · Score '+s._score+'</div>'+
+      '<div class="qtext">'+q.q+'</div><div class="qopts">'+ q.opts.map(function(o,k){
+        return '<button class="btn qopt" type="button" data-k="'+k+'">'+String.fromCharCode(65+k)+'. '+o+'</button>';
+      }).join('')+'</div>'+
+      '<div class="qfb" hidden></div><button class="btn qnext" type="button" hidden>Next question ▶</button>';
+    r.querySelectorAll('.qopt').forEach(function(b){ b.addEventListener('click',function(){ answerQuiz(s,+b.dataset.k); }); });
+    r.querySelector('.qnext').addEventListener('click',function(){ s._qi++; s._ans=false; renderQuiz(s); });
+    s._ans=false;
+  }
+  function answerQuiz(s,k){
+    if(s._ans || k>=s.quiz[s._qi].opts.length) return; s._ans=true;
+    const q=s.quiz[s._qi], ok=k===q.correct; if(ok) s._score++;
+    s._root.querySelectorAll('.qopt').forEach(function(b,j){ b.classList.add(j===q.correct?'ok':(j===k?'no':'dim')); });
+    const fb=s._root.querySelector('.qfb'); fb.hidden=false; fb.className='qfb '+(ok?'oktxt':'notxt');
+    fb.textContent=ok?q.right:q.wrong;
+    s._root.querySelector('.qnext').hidden=false;
+  }
+  function resetScene(s){
+    s._el.querySelectorAll('.shown').forEach(function(el){ el.classList.remove('shown'); });
+    if(s.example){
+      s._step=0; const p=s._p; p.querySelector('.steps').innerHTML='';
+      const btn=p.querySelector('.rev'); btn.disabled=false;
+      btn.textContent=(s.example.steps[0]&&s.example.steps[0].q)||'Tap to reveal step 1';
+    }
+    if(s.checkpoint){
+      s._cp.hidden=true; s._cpShown=false; s._cpDone=false; s._cpAns=false;
+      s._cp.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('ok','no','dim'); });
+      const fb=s._cp.querySelector('.fb'); fb.hidden=true; fb.textContent='';
+      s._cp.querySelector('.cont').hidden=true;
+    }
+    if(s.kind==='recap') buildQuiz(s,s._el);
+  }
+  function activate(i){
+    scenes.forEach(function(s){ s._el.classList.remove('active'); });
+    scenes[i]._el.classList.add('active');
+    resetScene(scenes[i]);
+    if(scenes[i].slider) drawSliders(scenes[i]);
+    t=0; finished=false; loadClip(i);
+  }
+  function go(i){
+    cur=Math.max(0,Math.min(scenes.length-1,i));
+    playing=true; app.classList.remove('paused'); playBtn.textContent='❚❚'; last=performance.now();
+    activate(cur); showCaption(); playClip();
+  }
+  function onSceneEnd(){
+    pauseMedia(); hideCaption();
+    if(cur===scenes.length-1){ playing=false; finished=true; app.classList.add('paused'); playBtn.textContent='▶'; }
+    else go(cur+1);
+  }
+  function toggle(){
+    if(checkpointOpen()) return;
+    if(finished && cur===scenes.length-1){ go(0); return; }
+    playing=!playing;
+    if(playing){
+      app.classList.remove('paused'); playBtn.textContent='❚❚'; last=performance.now();
+      showCaption(); resumeMedia();
+    } else {
+      app.classList.add('paused'); playBtn.textContent='▶'; pauseMedia();
+    }
+  }
+  function seek(frac){
+    if(checkpointOpen()) return;
+    const target=Math.max(0,Math.min(total-1,frac*total)); let i=scenes.length-1;
+    for(let k=0;k<start.length;k++){ if(target>=start[k] && target<start[k]+durs[k]){ i=k; break; } }
+    go(i);
+    const into=target-start[i];
+    if(clip && isFinite(clip.duration) && clip.duration>0 && durs[i]>0){
+      try{ clip.currentTime=Math.min(clip.duration-0.05, into/durs[i]*clip.duration); }catch(e){}
+    }
+    t=into;
+  }
+  document.getElementById('prev').addEventListener('click',function(){ if(!checkpointOpen()) go(cur-1); });
+  document.getElementById('next').addEventListener('click',function(){ if(!checkpointOpen()) go(cur+1); });
+  playBtn.addEventListener('click',toggle);
+  track.addEventListener('click',function(e){
+    if(e.target && e.target.classList.contains('mlabel')) return;
+    const r=track.getBoundingClientRect(); seek((e.clientX-r.left)/r.width);
+  });
+  document.addEventListener('keydown',function(e){
+    const active=document.activeElement, onRange=active && active.tagName==='RANGE';
+    const s=scenes[cur];
+    if(e.code==='Space'){ e.preventDefault(); toggle(); }
+    else if(e.code==='ArrowRight' || e.code==='ArrowLeft'){
+      if(onRange) return;
+      e.preventDefault(); if(checkpointOpen()) return;
+      go(e.code==='ArrowRight'?cur+1:cur-1);
+    }
+    else if(/^[1-9]$/.test(e.key)){
+      const k=+e.key-1;
+      if(s.checkpoint && s._cpShown && !s._cpAns) answerCp(s,k);
+      else if(s.kind==='recap' && s._ans===false && s.quiz[s._qi]) answerQuiz(s,k);
+    }
+    else if(e.code==='Enter'){
+      if(s.checkpoint && s._cpAns && !s._cpDone){ e.preventDefault(); continueCp(s); }
+      else if(s.example && (s._step||0)<s.example.steps.length){ e.preventDefault(); revealStep(s,s._p); }
+      else if(s.kind==='recap' && s._ans && active && active.classList.contains('qnext')){
+        e.preventDefault(); active.blur(); s._qi++; s._ans=false; renderQuiz(s);
+      }
+    }
+  });
+  function loop(now){
+    const dt=Math.min(now-last,120); last=now; const s=scenes[cur];
+    if(playing){
+      if(audioLeads()){
+        const ms=clip.duration*1000;
+        t=(clip.currentTime/ms)*durs[cur];
+      } else if(!checkpointOpen()){
+        t+=dt;
+      }
+      if(s.checkpoint && !s._cpDone && !s._cpShown && t>=s.checkpoint.at){
+        s._cpShown=true; s._cp.hidden=false;
+        playing=false; app.classList.add('paused'); playBtn.textContent='▶'; pauseMedia();
+      }
+      if(!audioLeads() && t>=durs[cur]){
+        if(cur===scenes.length-1){ t=durs[cur]; playing=false; finished=true; app.classList.add('paused'); playBtn.textContent='▶'; hideCaption(); }
+        else onSceneEnd();
+      }
+    }
+    s._el.querySelectorAll('[data-delay]').forEach(function(el){
+      if(!el.classList.contains('shown') && t>=+el.dataset.delay) el.classList.add('shown');
+    });
+    fill.style.width=Math.max(0,Math.min(100,(start[cur]+t)/total*100)).toFixed(2)+'%';
+    nameEl.textContent=s.name; counter.textContent='Scene '+(cur+1)+' / '+scenes.length;
+    requestAnimationFrame(loop);
+  }
+  if(NARRATION.length!==scenes.length) console.warn('NARRATION length '+NARRATION.length+' does not match '+scenes.length+' scenes');
+  activate(0); requestAnimationFrame(loop);
+})();
+/* ===== ENGINE END ===== */
+
+</script>
+</body>
+</html>

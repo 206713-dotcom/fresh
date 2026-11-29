@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-11-29T05:49:55.915Z",
+  "finishedAt": "2026-11-29T05:51:42.217Z",
+  "ffmpeg": "C:\\Users\\jayde\\Documents\\GitHub\\fresh\\subjects\\business\\node_modules\\ffmpeg-static\\ffmpeg.exe",
+  "settings": {
+    "codec": "libopus",
+    "bitrate": "56k",
+    "container": "webm",
+    "sourceSampleRateKept": true,
+    "maxDurationDeltaSeconds": 0.05,
+    "concurrency": 4
+  },
+  "audioDir": "C:\\Users\\jayde\\Documents\\GitHub\\fresh\\subjects\\business\\assets\\videos\\audio",
+  "expectedClips": 825,
+  "discoveredClips": 825,
+  "counts": {
+    "converted": 825,
+    "skipped": 0,
+    "reencoded": 0,
+    "verified": 825,
+    "failed": 0
+  },
+  "totals": {
+    "wavBytes": 989432700,
+    "webmBytes": 164203963,
+    "wavMiB": 943.6,
+    "webmMiB": 156.6,
+    "ratioWavToWebm": 6.026
+  },
+  "failures": [],
+  "samples": [
+    "VID_U1_0101/1.webm",
+    "VID_U1_0101/10.webm",
+    "VID_U1_0101/2.webm",
+    "VID_U1_0101/3.webm",
+    "VID_U1_0101/4.webm"
+  ],
+  "pass": true
+}

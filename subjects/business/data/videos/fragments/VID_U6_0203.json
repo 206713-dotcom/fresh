@@ -1,0 +1,707 @@
+{
+  "video_id": "VID_U6_0203",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.2.3",
+  "chapter_title": "External costs and benefits",
+  "video_title": "The Costs and Benefits That Land On Somebody Else",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Define external costs and external benefits of business decisions",
+    "Identify which third parties carry external costs and which receive external benefits",
+    "Use worked examples to compare external costs with the business's own costs",
+    "Weigh external costs against external benefits when judging a business decision"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "One Decision, A Whole Town Affected",
+      "on_screen_labels": [
+        "Sunridge Crisps opens in Fenwick Green",
+        "Costs that land on outsiders",
+        "Benefits that reach outsiders",
+        "External costs and external benefits"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_factory",
+            "id": "factory",
+            "label": "Sunridge Crisps factory",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_high_street",
+            "id": "town",
+            "label": "Fenwick Green high street",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "paired_icons",
+            "id": "spill",
+            "label": "Cost out, benefit out",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "outsiders",
+            "label": "People in neither business",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_pull_back_from_factory_gate_to_whole_town",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Rise a new factory on the edge of the town map"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Highlight shopkeepers, residents and the council as unconnected figures"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Send amber arrows outward from the factory to both groups"
+          }
+        ]
+      },
+      "voiceover_script": "Fenwick Green is a small market town. Sunridge Crisps is about to open a factory there. That one decision will make money for the business. It will also change life for people who never buy a bag of crisps. The town carries some of the costs and enjoys some of the benefits for free.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "external benefits",
+        "third parties",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Two Ledgers For One Decision",
+      "on_screen_labels": [
+        "Sunridge pays: potatoes, wages, rent",
+        "Café loses trade it never chose",
+        "Third parties carry the spill-over",
+        "External cost: cost outside the deal"
+      ],
+      "animation_directives": {
+        "layout": "two_column_ledger_flow_with_spill_over_arrow",
+        "elements": [
+          {
+            "type": "ledger_column",
+            "id": "own_costs",
+            "label": "The business's own costs",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "ledger_column",
+            "id": "other_costs",
+            "label": "Costs on others",
+            "color": "#C0392B"
+          },
+          {
+            "type": "arrow_node",
+            "id": "cafe",
+            "label": "Café on Cross Street",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "no_deal",
+            "label": "No deal, no payment, still a cost",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_own_ledger_to_third_party_ledger",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Fill the left ledger with potato, wage and rent tiles"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Draw a spill-over arrow leaving the factory boundary"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Stack a red lost-trade tile on the café column"
+          }
+        ]
+      },
+      "voiceover_script": "Every decision creates costs for the business itself. Sunridge pays for potatoes, wages and factory rent. Some costs spill onto people outside the transaction. Delivery lorries block the high street, so a café loses trade. The café owner agreed to nothing, yet she pays. That spill-over is an external cost.",
+      "word_count": 50,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "third parties",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 75,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "External Cost Versus External Benefit",
+      "on_screen_labels": [
+        "Cost carried by an uninvolved third party",
+        "Benefit gained by an uninvolved third party",
+        "Cleanup bill falls on the town",
+        "Trained staff move to other firms"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_red_costs_right_green_benefits",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "neg",
+            "label": "External cost to others",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "pos",
+            "label": "External benefit to others",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_council",
+            "id": "council",
+            "label": "Council pays cleanup",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_workers",
+            "id": "skills",
+            "label": "Other employers gain skills",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "split_screen_wipe_then_zoom_to_centre_definition",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Open the red cost panel on the left half"
+          },
+          {
+            "at_sec": 59,
+            "directive": "Open the green benefit panel on the right half"
+          },
+          {
+            "at_sec": 68,
+            "directive": "Flash the shared phrase: nobody was asked"
+          }
+        ]
+      },
+      "voiceover_script": "An external cost is a cost carried by a third party who is not part of the transaction. An external benefit is a gain handed to a third party for nothing. Sunridge's river cleanup lands on the town. Its trained apprentices drift to other employers, who get the skill without paying. Nobody agreed to it.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "external benefits",
+        "third parties"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 75,
+      "end_sec": 100,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "How A Route Choice Spills Outward",
+      "on_screen_labels": [
+        "Cheapest route through the centre",
+        "Lorries block the parking",
+        "Shoppers drive to the retail park",
+        "Café loses £150 a week",
+        "£150 for 52 weeks is £7,800"
+      ],
+      "animation_directives": {
+        "layout": "five_step_arrow_chain_ending_in_a_cost_card",
+        "elements": [
+          {
+            "type": "arrow_node",
+            "id": "route",
+            "label": "Route choice",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "arrow_node",
+            "id": "blocked",
+            "label": "Blocked parking and slow traffic",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "arrow_node",
+            "id": "moved",
+            "label": "Shoppers go elsewhere",
+            "color": "#6C3483"
+          },
+          {
+            "type": "cost_card",
+            "id": "weekly_loss",
+            "label": "Café loses £150 a week",
+            "color": "#C0392B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "year_loss",
+            "label": "Loss over the year",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 7800,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_five_step_arrow_chain",
+        "visual_beats": [
+          {
+            "at_sec": 75,
+            "directive": "Light the route node and draw a lorry along the high street"
+          },
+          {
+            "at_sec": 84,
+            "directive": "Chain the blocked parking and moved shoppers nodes in order"
+          },
+          {
+            "at_sec": 93,
+            "directive": "Run the counter from nought to seven thousand eight hundred pounds"
+          }
+        ]
+      },
+      "voiceover_script": "Watch one chain. Sunridge picks the cheapest delivery route straight through the centre. Lorries arrive every few minutes. Parking is blocked and traffic crawls. Shoppers drive to the retail park instead. The café on Cross Street loses one hundred and fifty pounds a week, so seven thousand eight hundred a year.",
+      "word_count": 51,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "third parties",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 100,
+      "end_sec": 125,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "The Bill The Town Pays",
+      "on_screen_labels": [
+        "River cleanup: £26,000",
+        "All lost high street trade: £14,000",
+        "Road repairs: £10,000",
+        "Total external cost: £50,000",
+        "Sunridge pays none of it"
+      ],
+      "animation_directives": {
+        "layout": "stacked_bar_chart_building_to_a_total",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "cleanup_bar",
+            "label": "Cleanup £26,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "bar_chart",
+            "id": "trade_bar",
+            "label": "Lost trade £14,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "bar_chart",
+            "id": "road_bar",
+            "label": "Roads £10,000",
+            "color": "#6C3483"
+          },
+          {
+            "type": "animated_counter",
+            "id": "total_external",
+            "label": "Total carried by the town",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 50000,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "zero_firm",
+            "label": "Sunridge's share: £0",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "step_zoom_onto_each_rising_bar_then_the_total",
+        "visual_beats": [
+          {
+            "at_sec": 100,
+            "directive": "Grow the cleanup bar to twenty six thousand"
+          },
+          {
+            "at_sec": 109,
+            "directive": "Stack the lost trade and road repair bars on top"
+          },
+          {
+            "at_sec": 118,
+            "directive": "Run the total counter to fifty thousand pounds and flash Sunridge's zero"
+          }
+        ]
+      },
+      "voiceover_script": "Now add up what the town carries. River cleanup costs the council twenty-six thousand pounds a year. Lost shop and café trade adds fourteen thousand. Extra road repairs from loaded lorries cost ten thousand. The bars climb to fifty thousand pounds. Sunridge pays none of it. That is the price of an external cost.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "third parties"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 125,
+      "end_sec": 150,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Benefits That Reach Outsiders",
+      "on_screen_labels": [
+        "Month 1: 40 new jobs",
+        "£4,000 a month spent in existing shops",
+        "£4,000 for 12 months is £48,000",
+        "Month 9: bus shelter and lighting, £15,000",
+        "Benefits third parties receive free"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_year_timeline_with_three_benefit_milestones",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "m1",
+            "label": "Month 1: jobs",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "spend",
+            "label": "Extra high street trade",
+            "color": "#16A085",
+            "from": 0,
+            "to": 48000,
+            "prefix": "£"
+          },
+          {
+            "type": "timeline_node",
+            "id": "m9",
+            "label": "Month 9: shelter and lighting",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_residents",
+            "id": "residents",
+            "label": "Residents use the footpath",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "glide_left_to_right_along_the_year_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 125,
+            "directive": "Place the month one node with forty worker icons"
+          },
+          {
+            "at_sec": 134,
+            "directive": "Run the trade counter from nought to forty eight thousand pounds"
+          },
+          {
+            "at_sec": 143,
+            "directive": "Drop the shelter, lighting and footpath icons onto public users"
+          }
+        ]
+      },
+      "voiceover_script": "Decisions spill benefits along the same year. In month one, Sunridge employs forty people who had no work, and they spend four thousand pounds a month in shops already on the high street. In month nine the firm pays fifteen thousand pounds for a bus shelter, lighting and a footpath residents use for free.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "external benefits",
+        "third parties",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 150,
+      "end_sec": 175,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Cost Moved Outside The Gate",
+      "on_screen_labels": [
+        "Waste treatment: £18,000 a year",
+        "Town cleanup: £26,000 a year",
+        "Gap: £8,000 a year",
+        "One decision, two very different bills"
+      ],
+      "animation_directives": {
+        "layout": "two_line_cost_curves_with_a_shaded_gap",
+        "elements": [
+          {
+            "type": "cost_curve",
+            "id": "firm_line",
+            "label": "Cost the firm avoids",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cost_curve",
+            "id": "town_line",
+            "label": "Cost the town takes on",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "gap",
+            "label": "Gap of £8,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap_counter",
+            "label": "Extra cost to others",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 8000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_shaded_gap_between_the_two_curves",
+        "visual_beats": [
+          {
+            "at_sec": 150,
+            "directive": "Reveal the firm curve at eighteen thousand pounds"
+          },
+          {
+            "at_sec": 159,
+            "directive": "Reveal the higher town curve at twenty six thousand pounds"
+          },
+          {
+            "at_sec": 168,
+            "directive": "Shade the gap and run its counter to eight thousand pounds"
+          }
+        ]
+      },
+      "voiceover_script": "Here is one decision in full. Treating waste water would cost Sunridge eighteen thousand pounds a year. Skipping that treatment leaves the town paying twenty-six thousand pounds to clean the river. The business saves and the town pays more. The gap of eight thousand pounds is cost moved outside the factory gate.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "third parties",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 175,
+      "end_sec": 200,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is An Unpaid Cost Ever Reasonable?",
+      "on_screen_labels": [
+        "Unpaid costs keep the firm's own costs low",
+        "Cheaper crisps and jobs preserved",
+        "Cutting an external cost raises the firm's bills",
+        "Here the town's benefits outweigh its costs"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_case_right_red_case_with_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "firm_case",
+            "label": "Case for the business",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "town_case",
+            "label": "Case for the town",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "scale",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "net",
+            "label": "Benefits £63,000, costs £50,000",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_panels_then_tilt_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 175,
+            "directive": "Fill the green panel with low cost and job icons"
+          },
+          {
+            "at_sec": 184,
+            "directive": "Fill the red panel with a rising treatment bill"
+          },
+          {
+            "at_sec": 193,
+            "directive": "Tip the scale towards the benefit side"
+          }
+        ]
+      },
+      "voiceover_script": "Should anyone care? External costs stay unpaid, so Sunridge keeps its own costs low and its crisps cheap. Cutting an external cost raises the business's bills, and customers may reject a higher price. Yet the town gains large external benefits here too, worth more than the costs it carries. Weigh both sides.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "external benefits",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 200,
+      "end_sec": 225,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Sorting Every Spill-Over",
+      "on_screen_labels": [
+        "Benefits to outsiders: £63,000",
+        "Costs to outsiders: £50,000",
+        "Net gain to the town: £13,000",
+        "Some effects are still unpriced"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_funnel_sorting_benefits_and_costs",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "stage_one",
+            "label": "Who receives it",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage_two",
+            "label": "Were they part of the deal",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage_three",
+            "label": "Cost or benefit",
+            "color": "#16A085"
+          },
+          {
+            "type": "animated_counter",
+            "id": "net_gain",
+            "label": "Net position for the town",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 13000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "follow_items_down_the_three_stage_funnel",
+        "visual_beats": [
+          {
+            "at_sec": 200,
+            "directive": "Pour benefit and cost cards into the funnel mouth"
+          },
+          {
+            "at_sec": 209,
+            "directive": "Sort the cards at the second stage into involved and uninvolved"
+          },
+          {
+            "at_sec": 218,
+            "directive": "Set sixty three thousand of benefits against fifty thousand of costs and show a thirteen thousand net gain"
+          }
+        ]
+      },
+      "voiceover_script": "Put both sides on one chart. External benefits to third parties come to about sixty-three thousand pounds: forty-eight thousand of extra shop trade and fifteen thousand of street works. External costs come to fifty thousand pounds. The town gains thirteen thousand pounds more than it loses, and some effects are still left unpriced.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "external benefits",
+        "external costs",
+        "third parties"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 225,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Who Carries The Cost?",
+      "on_screen_labels": [
+        "Filter not bought: £7,000",
+        "Households' extra costs: £22,000",
+        "Which figure is the external cost",
+        "Ask who carries it"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Filter avoided £7,000, household costs £22,000",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "External cost",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 22000,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "trap",
+            "label": "£7,000 is a cost the firm avoided",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 225,
+            "directive": "Show the avoided filter figure beside the household cost figure"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Light up twenty two thousand pounds as the cost falling on third parties"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Fade the seven thousand option and tag it as the firm's avoided cost"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check. Sunridge avoids spending seven thousand pounds on an odour filter. Households near the factory report twenty-two thousand pounds of extra cleaning and health costs. What is the external cost? It is twenty-two thousand pounds, the amount third parties carry. The seven thousand is a cost the business avoided.",
+      "word_count": 51,
+      "syllabus_concepts_tagged": [
+        "external costs",
+        "third parties",
+        "business decisions"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Sunridge Crisps avoids spending £7,000 a year on an odour filter. Households near the factory face £22,000 of extra cleaning costs. Which figure is the external cost?",
+    "options": [
+      "£7,000, the cost the business avoided",
+      "£22,000, the cost carried by third parties",
+      "£15,000, the difference between the two figures",
+      "£29,000, the two figures added together"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "A row of houses appears beside the factory, and a red £22,000 bar grows over them while a grey £7,000 card marked 'avoided by Sunridge' stays inside the factory fence; the two wrong options, £15,000 and £29,000, fade out, and a small caption reminds viewers that an external cost is carried by a third party who was not part of the decision."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

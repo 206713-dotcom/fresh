@@ -1,6 +1,8 @@
 /* EcBiz Paper 1 topical practice studio — plain ES5 browser JavaScript.
-   Registers the "practice" view (the Paper 1 nav item). Data: data/paper1.json
-   (6,000 case-study sets / 24,000 questions). Only one set is rendered at a time.
+   Registers the "practice" view (the Paper 1 nav item). Data: data/paper1-index.json
+   plus six lazily loaded section banks in data/paper1.sections/ (6,000 case-study
+   sets / 24,000 questions). Only one set is rendered at a time. The original
+   data/paper1.json is kept as a fallback when the split index cannot be loaded.
    Presentation mirrors the original PracticeStudio React component: the
    study-page / study-hero / study-studio / study-workspace / study-columns shell. */
 (function () {
@@ -11,14 +13,31 @@
   var esc = EC.esc;
   var store = EC.store;
 
-  var SECTIONS = [
-    { n: "1", label: "Business Activity" },
-    { n: "2", label: "People in Business" },
-    { n: "3", label: "Marketing" },
-    { n: "4", label: "Operations" },
-    { n: "5", label: "Finance" },
-    { n: "6", label: "External Influences" }
+  var SECTION_NAMES = [
+    "Understanding business activity", "People in business", "Marketing",
+    "Operations management", "Financial information and decisions",
+    "External influences on business activity"
   ];
+  /* Replaced by paper1-index.json on first render; this is only used if the
+     split index is unavailable (then the original paper1.json is loaded). */
+  var FALLBACK_SECTIONS = SECTION_NAMES.map(function (title, i) {
+    var code = String(i + 1);
+    return { n: code, label: title, count: 0, file: "paper1-section-" + code };
+  });
+  var sections = FALLBACK_SECTIONS;
+  var sectionMeta = Object.create(null);
+  var sectionCache = Object.create(null);       // section code -> scenario array (memory only)
+  var sectionLoading = Object.create(null);     // section code -> in-flight load promise
+  var topicByScenario = Object.create(null);    // scenario_id -> best-effort topic code
+  var topicCounts = Object.create(null);        // topic code -> number of scenarios
+  var indexLoaded = false;
+  var fallbackMode = false;
+  var loadStatusText = "";
+  var topicNoteText = "";
+  var loadToken = 0;                            // cancels a stale background search sweep
+  var allExpanded = false;                      // "All" has fetched every section
+  var seenOrder = Object.create(null);          // stable order for unknown scenario ids
+  var seenCounter = 0;
 
   /* AO3 / AO4 signal language — verbatim from the original AOHighlightViewer. */
   var ANALYSIS_WORDS = [
@@ -91,8 +110,9 @@
   };
   var AO_LABEL = { ao1: "AO1 K", ao2: "AO2 APP", ao3: "AO3 AN", ao4: "AO4 EVAL" };
 
-  var data = null;       // full 6000-set array (kept in JS memory only)
-  var units = [];        // distinct unit strings from the data
+  var data = [];         // loaded sections, merged in original set order (memory only)
+  var units = [];        // distinct unit strings seen in the loaded data
+  var unitsByCode = Object.create(null); // section code -> verbatim unit string
   var mainEl = null;
   var AI_MODEL_LABEL = "Qwen 3 0.6B";
   var aiUnsubscribe = null;  // EC.ai.onChange handle (installed once on bind)
@@ -109,6 +129,7 @@
     mode: "paper1",        // "paper1" | "verified" | "paper2"
     unit: "all",
     search: "",
+    topicCode: "",         // topic/section code from ?topic= / ?topics= (checklist links)
     shuffle: false,
     ranks: null,
     list: [],
@@ -183,6 +204,269 @@
   }
 
   function qs(selector) { return mainEl ? mainEl.querySelector(selector) : null; }
+
+  /* ------------------------------------------------------------------ */
+  /* Lazy section bank + topic-code filtering                             */
+  /* paper1-index.json is tiny; each section bank is fetched only when a   */
+  /* student opens that section (or when a whole-bank search needs it).    */
+  /* ------------------------------------------------------------------ */
+  var topicBySection = Object.create(null); // section code -> topic codes aligned with its scenarios
+
+  function installIndex(json) {
+    var arr = json && Array.isArray(json.sections) ? json.sections : [];
+    var out = [], i, s, code, meta;
+    for (i = 0; i < arr.length; i++) {
+      s = arr[i] || {};
+      code = String(s.code || "");
+      if (!/^[1-6]$/.test(code)) continue;
+      meta = {
+        n: code, label: String(s.title || ""), count: num(s.count, 0),
+        file: String(s.file || ("paper1-section-" + code))
+      };
+      out.push(meta);
+      sectionMeta[code] = meta;
+    }
+    if (out.length) sections = out;
+    var topics = json && json.topics;
+    if (topics && typeof topics === "object") {
+      for (code in topics) {
+        if (topics.hasOwnProperty(code) && Array.isArray(topics[code])) topicBySection[code] = topics[code];
+      }
+    }
+    var counts = json && (json.topic_counts || json.topicCounts);
+    if (counts && typeof counts === "object") {
+      for (code in counts) {
+        if (counts.hasOwnProperty(code)) topicCounts[code] = num(counts[code], 0);
+      }
+    }
+    indexLoaded = true;
+  }
+
+  /* Original set order is encoded in the scenario id: the first 1,200 sets
+     are interleaved as P1_U<section>_SET_<round>, the rest are P1_SET_<n>. */
+  function globalPos(sc) {
+    var id = String((sc && sc.scenario_id) || "");
+    var m = /^P1_U(\d)_SET_(\d+)$/i.exec(id);
+    if (m) return (num(m[2], 0) - 1) * 6 + num(m[1], 0);
+    m = /^P1_SET_(\d+)$/i.exec(id);
+    if (m) return num(m[1], 0);
+    if (seenOrder[id] == null) seenOrder[id] = ++seenCounter + 1000000;
+    return seenOrder[id];
+  }
+
+  function refreshUnits() {
+    units = [];
+    for (var i = 0; i < sections.length; i++) {
+      var u = unitsByCode[sections[i].n];
+      if (u && units.indexOf(u) < 0) units.push(u);
+    }
+  }
+
+  function unitLabel(code) {
+    var meta = sectionMeta[code] || {};
+    return unitsByCode[code] || ("Unit " + code + ": " + (meta.label || ""));
+  }
+
+  function recordSection(code, arr) {
+    var topics = topicBySection[String(code)] || [], i, sc, c, topic;
+    for (i = 0; i < arr.length; i++) {
+      sc = arr[i];
+      if (!sc || !sc.scenario_id) continue;
+      c = /^[1-6]$/.test(String(code)) ? String(code) : unitNumber(sc.unit);
+      if (c && sc.unit && !unitsByCode[c]) unitsByCode[c] = String(sc.unit);
+      topic = String(topics[i] || "");
+      if (!topic) {
+        var cm = /^\s*(\d+\.\d+)/.exec(String(sc.chapter || ""));
+        topic = cm ? cm[1] : ((c || "0") + ".0");
+      }
+      topicByScenario[sc.scenario_id] = topic;
+      if (fallbackMode) topicCounts[topic] = num(topicCounts[topic], 0) + 1;
+    }
+    refreshUnits();
+  }
+
+  function rebuildData() {
+    if (fallbackMode) return;
+    var all = [], i, j, arr;
+    for (i = 0; i < sections.length; i++) {
+      arr = sectionCache[sections[i].n];
+      if (!arr) continue;
+      for (j = 0; j < arr.length; j++) all.push(arr[j]);
+    }
+    all.sort(function (a, b) { return globalPos(a) - globalPos(b); });
+    data = all;
+  }
+
+  function afterBankChange() {
+    if (!mainEl || state.mode !== "paper1") return;
+    recomputeList();
+    renderContent();
+    updateCount();
+  }
+
+  function loadSection(code) {
+    code = String(code);
+    if (fallbackMode || sectionCache[code]) return Promise.resolve(sectionCache[code] || data);
+    if (sectionLoading[code]) return sectionLoading[code];
+    var meta = sectionMeta[code] || { file: "paper1-section-" + code };
+    /* fast-load.js maps this name to ./data/gz/<name>.json.gz, and falls back
+       to ./data/<name>.json when gzip is unavailable. */
+    var name = "paper1.sections/" + meta.file;
+    sectionLoading[code] = EC.load(name).then(function (json) {
+      delete sectionLoading[code];
+      var arr = Array.isArray(json) ? json : [];
+      sectionCache[code] = arr;
+      recordSection(code, arr);
+      rebuildData();
+      afterBankChange();
+      return arr;
+    }, function (err) {
+      delete sectionLoading[code];
+      sectionCache[code] = [];
+      throw err;
+    });
+    return sectionLoading[code];
+  }
+
+  /* Whole-bank search: fetch one section at a time, keeping results correct
+     and visible after every arrival. The progress marker is inline only. */
+  function ensureAllSections() {
+    var token = ++loadToken, i = 0;
+    function next() {
+      if (token !== loadToken || !mainEl) return Promise.resolve();
+      while (i < sections.length && sectionCache[sections[i].n]) i++;
+      if (i >= sections.length) {
+        allExpanded = true;
+        setLoadStatus("");
+        return Promise.resolve();
+      }
+      var code = sections[i].n;
+      setLoadStatus("Searching all sections… " + Object.keys(sectionCache).length + "/" + sections.length);
+      return loadSection(code).then(next, next);
+    }
+    return next();
+  }
+
+  function paintInlineNotes() {
+    var host = qs("#p1-content");
+    if (!host) return;
+    var p = host.querySelector("[data-inline-loading]");
+    if (loadStatusText) {
+      if (!p) {
+        p = document.createElement("p");
+        p.setAttribute("data-inline-loading", "1");
+        p.className = "px-4 py-3 text-xs font-mono text-[var(--muted)]";
+        host.insertBefore(p, host.firstChild);
+      }
+      p.textContent = loadStatusText;
+    } else if (p && p.parentNode) p.parentNode.removeChild(p);
+    var note = host.querySelector("[data-inline-note]");
+    if (topicNoteText) {
+      if (!note) {
+        note = document.createElement("p");
+        note.setAttribute("data-inline-note", "1");
+        note.className = "px-4 py-2 text-xs font-mono text-amber-700 dark:text-amber-300";
+        host.insertBefore(note, host.firstChild);
+      }
+      note.textContent = topicNoteText;
+    } else if (note && note.parentNode) note.parentNode.removeChild(note);
+  }
+
+  function setLoadStatus(text) { loadStatusText = text || ""; paintInlineNotes(); }
+  function setTopicNote(text) { topicNoteText = text || ""; paintInlineNotes(); }
+
+  function isTopicCode(value) { return /^\d\.\d{1,2}(?:\.\d+)?$/.test(String(value || "").trim()); }
+  function topicCount(code) { return num(topicCounts[code], 0); }
+
+  /* A syllabus topic code is a filter, not a free-text search. If a subtopic
+     has no sets of its own, walk up to its parent topic and say so inline. */
+  function topicFilterInfo() {
+    var raw = String(state.search || "").trim();
+    if (!isTopicCode(raw)) {
+      var t = String(state.topicCode || "").trim();
+      if (isTopicCode(t)) raw = t;
+    }
+    if (!isTopicCode(raw)) return null;
+    var code = raw, note = "";
+    if (!topicCount(code)) {
+      var parts = code.split(".");
+      while (parts.length > 2) {
+        parts.pop();
+        code = parts.join(".");
+        if (topicCount(code)) break;
+      }
+      if (!topicCount(code) || !/^[1-6]$/.test(parts[0])) {
+        return { requested: raw, code: "", section: "all", note: "Topic " + raw + " has no question sets — showing all sections.", suppressText: true };
+      }
+      note = "Topic " + raw + " has no dedicated question sets — showing " + code + " sets instead.";
+    }
+    return { requested: raw, code: code, section: code.charAt(0), note: note, suppressText: false };
+  }
+
+  function initialSection() {
+    var tf = topicFilterInfo();
+    if (tf && /^[1-6]$/.test(tf.section)) return tf.section;
+    if (/^[1-6]$/.test(state.unit)) return state.unit;
+    var m = /^P1_U([1-6])_SET_/i.exec(String(state.activeId || ""));
+    if (m) return m[1];
+    var pos = store.get("p1_last_position", null);
+    if (pos && /^[1-6]$/.test(String(pos.sectionCode))) return String(pos.sectionCode);
+    return "1";
+  }
+
+  function setUnit(unit, clearTopic) {
+    unit = unit || "all";
+    if (clearTopic) { state.search = ""; state.topicCode = ""; }
+    var tf = topicFilterInfo();
+    if (tf && tf.code && !clearTopic) {
+      state.search = tf.requested;
+      state.topicCode = tf.requested;
+      unit = tf.section;
+    }
+    state.unit = unit;
+    state.activeId = "";
+    ++loadToken;
+    allExpanded = false;
+    setLoadStatus("");
+    var code = unit === "all" ? initialSection() : unit;
+    loadSection(code).then(function () {
+      recomputeList();
+      renderToolbar();
+      renderContent();
+      updateCount();
+      persistState();
+      /* Do NOT eagerly load all six banks on first paint. The index already
+         knows the global count; the rest are fetched only when searched or
+         when the student taps another section. */
+      if (unit === "all" && !state.search) {
+        setLoadStatus("Showing section " + code + " of " + sections.length + " · " + totalCount() + " sets available. Search to load other sections.");
+      }
+    }, function () {
+      setLoadStatus("Could not load section " + code + " — try again.");
+    });
+  }
+
+  function totalCount() {
+    var n = 0;
+    for (var i = 0; i < sections.length; i++) n += num(sections[i].count, 0);
+    return n || data.length;
+  }
+
+  function useFallback(json, params) {
+    fallbackMode = true;
+    data = Array.isArray(json) ? json : [];
+    sections = FALLBACK_SECTIONS.map(function (s) {
+      return { n: s.n, label: s.label, count: 0, file: s.file };
+    });
+    sections.forEach(function (s) { sectionMeta[s.n] = s; });
+    recordSection("fallback", data);
+    initState();
+    applyParams(params);
+    bind();
+    recomputeList();
+    render();
+    persistState();
+  }
 
   /* ------------------------------------------------------------------ */
   /* Marking engine — mirrors PracticeStudio.tsx:1019-1052. The primary
@@ -516,15 +800,26 @@
   /* ------------------------------------------------------------------ */
   function recomputeList() {
     var q = String(state.search || "").toLowerCase();
-    var out = [], i, j, s, qs, hay;
+    var tf = topicFilterInfo();
+    setTopicNote(tf ? tf.note : "");
+    var out = [], i, j, s, qs, hay, topic;
     for (i = 0; i < data.length; i++) {
       s = data[i];
-      if (state.unit !== "all" && unitNumber(s.unit) !== state.unit) continue;
-      if (q) {
-        hay = String(s.scenario_stem || "") + " " + String(s.unit || "") + " " + String(s.scenario_id || "");
-        qs = s.questions || [];
-        for (j = 0; j < qs.length; j++) hay += " " + String(qs[j].question_text || "");
-        if (hay.toLowerCase().indexOf(q) < 0) continue;
+      if (tf) {
+        /* A topic code carries its own section, so it overrides a conflicting
+           unit filter instead of silently returning zero results. */
+        if (tf.code) {
+          topic = String(topicByScenario[s.scenario_id] || "");
+          if (topic !== tf.code && topic.indexOf(tf.code + ".") !== 0) continue;
+        }
+      } else {
+        if (state.unit !== "all" && unitNumber(s.unit) !== state.unit) continue;
+        if (q) {
+          hay = String(s.scenario_stem || "") + " " + String(s.unit || "") + " " + String(s.scenario_id || "");
+          qs = s.questions || [];
+          for (j = 0; j < qs.length; j++) hay += " " + String(qs[j].question_text || "");
+          if (hay.toLowerCase().indexOf(q) < 0) continue;
+        }
       }
       out.push(s);
     }
@@ -1177,10 +1472,11 @@
   /* ------------------------------------------------------------------ */
   /* HTML rendering — original PracticeStudio presentation classes       */
   /* ------------------------------------------------------------------ */
-  function sectionButton(value, label) {
+  function sectionButton(value, label, count) {
     var numLabel = value === "all" ? "All" : (value.length === 1 ? "0" + value : value);
     return '<button type="button" class="study-section-button" data-action="set-unit" data-unit="' + esc(value) +
-      '" aria-pressed="' + (state.unit === value ? 'true' : 'false') + '"><span>' + esc(numLabel) +
+      '" aria-pressed="' + (state.unit === value ? 'true' : 'false') + '"' +
+      (count ? ' title="' + esc(count) + ' question sets"' : '') + '><span>' + esc(numLabel) +
       '</span>' + esc(label) + '</button>';
   }
 
@@ -1908,7 +2204,7 @@
   function renderVerifiedToolbar() {
     var sections = '<div><h2 class="study-panel-kicker">Topical filter</h2>' +
       '<div role="group" aria-label="Official past papers topical filter" class="study-sections">';
-    var topics = [{ n: "all", label: "All Topics" }].concat(SECTIONS);
+    var topics = [{ n: "all", label: "All Topics" }].concat(sections);
     for (var s = 0; s < topics.length; s++) {
       var t = topics[s];
       sections += '<button type="button" class="study-section-button" data-action="set-unit" data-unit="' + esc(t.n) +
@@ -1974,23 +2270,24 @@
     if (state.mode === "verified") { renderVerifiedToolbar(); updateCount(); return; }
     if (state.mode === "paper2") { renderP2Toolbar(); updateCount(); return; }
     var i;
-    /* Section rail — matches the original <aside class="study-section-rail">. */
-    var sections = '<div><h2 class="study-panel-kicker">Syllabus sections</h2>' +
+    /* Section rail — built from paper1-index.json, before any bank is fetched. */
+    var rail = '<div><h2 class="study-panel-kicker">Syllabus sections</h2>' +
       '<div role="group" aria-label="Syllabus sections" class="study-sections">';
-    sections += sectionButton("all", "Sections");
-    for (i = 0; i < SECTIONS.length; i++) {
-      sections += sectionButton(SECTIONS[i].n, SECTIONS[i].label);
+    rail += sectionButton("all", "Sections", totalCount());
+    for (i = 0; i < sections.length; i++) {
+      rail += sectionButton(sections[i].n, sections[i].label, sections[i].count);
     }
-    sections += '</div></div>';
-    qs("#p1-sections").innerHTML = sections;
+    rail += '</div></div>';
+    qs("#p1-sections").innerHTML = rail;
 
     /* Filter bar — chapter / unit, search, shuffle and set jump. */
     var html = '<div class="flex flex-wrap items-center gap-2 px-4 py-3 text-xs border-b border-[var(--line)]">';
     html += '<label class="font-semibold">Chapter / unit: <select data-action="chapter" class="boss-filter-select" style="max-width:190px">';
     html += '<option value="all"' + (state.unit === "all" ? ' selected' : '') + '>All chapters</option>';
-    for (i = 0; i < units.length; i++) {
-      html += '<option value="' + esc(unitNumber(units[i])) + '"' +
-        (state.unit === unitNumber(units[i]) ? ' selected' : '') + '>' + esc(units[i]) + '</option>';
+    for (i = 0; i < sections.length; i++) {
+      var code = sections[i].n;
+      html += '<option value="' + esc(code) + '"' +
+        (state.unit === code ? ' selected' : '') + '>' + esc(unitLabel(code)) + '</option>';
     }
     html += '</select></label>';
     html += '<label class="font-semibold">Search: <input type="search" data-action="search" value="' + esc(state.search) +
@@ -2000,8 +2297,11 @@
     html += '<label class="font-semibold">Jump to set #: <input type="number" min="1" value="' + (activeIndex() + 1) +
       '" data-action="jump-num" style="width:72px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)"></label>';
     html += '<button type="button" class="study-action btn-primary" data-action="jump">Go</button>';
+    html += '<span data-load-status class="font-mono text-[10px] text-[var(--muted)]"></span>';
     html += '</div>';
     qs("#p1-filters").innerHTML = html;
+    var status = qs("[data-load-status]");
+    if (status) status.textContent = loadStatusText;
     updateCount();
   }
 
@@ -2384,6 +2684,7 @@
         '<div class="study-paper-one-editor"><section class="study-answer">' +
         '<p class="text-sm text-slate-600 dark:text-slate-400">Try another section or a different search term.</p>' +
         '</section></div>';
+      paintInlineNotes();
       updateCount();
       return;
     }
@@ -2444,11 +2745,12 @@
     html += '</section></div>';
 
     el.innerHTML = html;
+    paintInlineNotes();
     updateCount();
   }
 
   function render() {
-    if (!data) return;
+    if (!mainEl) return;
     mainEl.innerHTML =
       '<div class="study-page">' +
         '<header class="study-hero">' +
@@ -2602,12 +2904,7 @@
     var id = btn.getAttribute("data-qid");
     if (!action || action === "answer" || action === "mark-select") return;
     if (action === "set-unit") {
-      state.unit = btn.getAttribute("data-unit") || "all";
-      state.activeId = "";
-      recomputeList();
-      renderToolbar();
-      renderContent();
-      persistState();
+      setUnit(btn.getAttribute("data-unit") || "all", true);
     } else if (action === "shuffle") {
       state.shuffle = !state.shuffle;
       recomputeList();
@@ -2807,10 +3104,27 @@
     var action = t.getAttribute("data-action");
     if (action === "search") {
       state.search = t.value;
+      if (!String(state.search).trim()) state.topicCode = "";
+      var tf0 = topicFilterInfo();
+      if (tf0 && /^[1-6]$/.test(tf0.section)) state.unit = tf0.section;
       recomputeList();
       renderContent();
       updateCount();
       persistState();
+      if (tf0 && /^[1-6]$/.test(tf0.section) && !sectionCache[tf0.section] && !fallbackMode) {
+        setLoadStatus("Loading topic " + tf0.requested + "…");
+        loadSection(tf0.section).then(function () {
+          recomputeList();
+          renderContent();
+          updateCount();
+          ensureAllSections();
+        }, function () { setLoadStatus(""); });
+      } else if (tf0 || String(state.search).trim()) {
+        ensureAllSections();
+      } else {
+        ++loadToken;
+        setLoadStatus("");
+      }
     } else if (action === "answer") {
       var id = t.getAttribute("data-qid");
       store.set("draft_" + id, t.value);
@@ -2868,12 +3182,7 @@
     var t = event.target;
     if (!t || !t.getAttribute) return;
     if (t.getAttribute("data-action") === "chapter") {
-      state.unit = t.value || "all";
-      state.activeId = "";
-      recomputeList();
-      renderToolbar();
-      renderContent();
-      persistState();
+      setUnit(t.value || "all", true);
     }
   }
 
@@ -2906,8 +3215,21 @@
     if (!params) return;
     var u = params.get ? params.get("unit") : null;
     if (u && (/^[1-6]$/.test(u) || u === "all")) state.unit = u;
+    /* Checklist / progress / summaries also pass topic or topics explicitly. */
+    var topic = params.get ? params.get("topic") : null;
+    if (topic && isTopicCode(topic)) state.topicCode = String(topic).trim();
+    else {
+      var topics = params.get ? params.get("topics") : null;
+      if (topics) {
+        var first = String(topics).split(",")[0].trim();
+        if (isTopicCode(first)) state.topicCode = first;
+      }
+    }
     var q = params.get ? params.get("q") : null;
-    if (q != null) state.search = q;
+    if (q != null) {
+      state.search = q;
+      if (isTopicCode(q)) state.topicCode = ""; /* q wins when it is a topic code */
+    }
     var set = params.get ? params.get("set") : null;
     if (set) state.activeId = set;
     var part = params.get ? params.get("part") : null;
@@ -2935,19 +3257,39 @@
     title: "Paper 1",
     render: function (main, params) {
       mainEl = main;
-      if (!data) {
-        return EC.load("paper1").then(function (json) {
-          data = Array.isArray(json) ? json : [];
-          var i, seen = {};
-          for (i = 0; i < data.length; i++) {
-            if (!seen[data[i].unit]) { seen[data[i].unit] = 1; units.push(data[i].unit); }
-          }
+      if (!indexLoaded) {
+        return EC.load("paper1-index").then(function (json) {
+          installIndex(json);
           initState();
           applyParams(params);
           bind();
-          recomputeList();
-          render();
-          persistState();
+          render(); /* shell + section rails come from the index alone */
+          var code = initialSection();
+          setLoadStatus("Loading section " + code + "…");
+          return loadSection(code).then(function () {
+            setLoadStatus("");
+            var tf = topicFilterInfo();
+            var hasSet = false, i;
+            for (i = 0; i < state.list.length; i++) {
+              if (state.list[i].scenario_id === state.activeId) { hasSet = true; break; }
+            }
+            if (tf || state.search || (state.activeId && !hasSet)) {
+              ensureAllSections(); /* topic/search/deep-linked set needs the bank */
+            } else if (params && params.get && params.get("unit") === "all") {
+              /* Index knows the global total; keep only the first section in
+                 memory until the student taps another one or searches. */
+              allExpanded = true;
+              setLoadStatus("Showing section " + code + " of " + sections.length + " · " + totalCount() + " sets available. Search to load other sections.");
+            } else {
+              recomputeList();
+              renderContent();
+              updateCount();
+            }
+            persistState();
+          });
+        })["catch"](function () {
+          /* Last resort: keep the original monolithic bank usable. */
+          return EC.load("paper1").then(function (json) { useFallback(json, params); });
         });
       }
       applyParams(params);

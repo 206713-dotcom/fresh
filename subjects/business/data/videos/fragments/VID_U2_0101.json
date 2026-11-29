@@ -1,0 +1,622 @@
+{
+  "video_id": "VID_U2_0101",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.1.1",
+  "chapter_title": "Recruiting and selecting employees",
+  "video_title": "From Empty Apron to the Right Person",
+  "target_duration_sec": 230,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe the stages of recruitment, from job descriptions to job advertisements",
+    "Compare selection methods such as CVs, application forms, references, tests and interviews",
+    "Weigh the advantages and disadvantages of internal and external recruitment",
+    "Recommend and justify who a business should employ"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The Head Baker Has Gone",
+      "on_screen_labels": [
+        "Bright Loaf Bakery, Manchester",
+        "Head baker leaves tomorrow",
+        "Recruit: attract suitable people",
+        "Select: choose the best one"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bakery",
+            "label": "Bright Loaf Bakery",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "decision_node",
+            "id": "vacancy",
+            "label": "Head baker leaves",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "recruit",
+            "label": "Recruit: attract suitable people",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "select",
+            "label": "Select: choose the best one",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_push_in_on_the_busy_morning_counter",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a busy bakery counter and the head baker removing an apron"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Pop up an empty role card labelled head baker leaving"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Split the right side into recruit and select boxes that flash in turn"
+          }
+        ]
+      },
+      "voiceover_script": "Bright Loaf Bakery in Manchester is packed every morning, and its head baker is leaving tomorrow. Owner Amina must find the right replacement fast. Recruiting is how a business attracts suitable people for a vacancy, and selecting is how it then chooses the best one. Get this wrong and you pay twice, in wasted training and lost sales.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "recruitment",
+        "selection"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Stages of the Process",
+      "on_screen_labels": [
+        "Write the job description",
+        "Build the person specification",
+        "Advertise the vacancy",
+        "Shortlist and then select",
+        "Appoint the new worker"
+      ],
+      "animation_directives": {
+        "layout": "labelled_steps_flow_with_five_stage_nodes",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "jd",
+            "label": "Write job description",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "decision_node",
+            "id": "person_spec",
+            "label": "Person specification",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "decision_node",
+            "id": "advertise",
+            "label": "Advertise the vacancy",
+            "color": "#16A085"
+          },
+          {
+            "type": "decision_node",
+            "id": "shortlist",
+            "label": "Shortlist and select",
+            "color": "#6C3483"
+          },
+          {
+            "type": "decision_node",
+            "id": "appoint",
+            "label": "Appoint the worker",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_left_to_right_along_the_stage_arrows",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Pop up the first stage node and draw each arrow in turn"
+          },
+          {
+            "at_sec": 37,
+            "directive": "Grow small applicant icons under the advertise node"
+          },
+          {
+            "at_sec": 47,
+            "directive": "Chain the last two nodes and stamp a hired badge on appoint"
+          }
+        ]
+      },
+      "voiceover_script": "Every hire follows the same sequence of stages. First you decide what the role needs, then you write a job description and a person specification. Next you advertise the vacancy to attract applicants. You shortlist the strongest candidates, run them through selection methods such as interviews and tests, then make an offer and appoint the new employee.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "job descriptions",
+        "person specifications",
+        "job advertisements",
+        "selection methods"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Job Description Versus Person Specification",
+      "on_screen_labels": [
+        "Job description = the work",
+        "Tasks, duties and responsibilities",
+        "Person specification = the person",
+        "Skills, qualifications and experience"
+      ],
+      "animation_directives": {
+        "layout": "split_columns_left_job_right_person_two_cards",
+        "elements": [
+          {
+            "type": "product_card",
+            "id": "jd_card",
+            "label": "Job description",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "jd_list",
+            "label": "Tasks, duties and responsibilities",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "product_card",
+            "id": "ps_card",
+            "label": "Person specification",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "ps_list",
+            "label": "Skills, qualifications and experience",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "crossfade_focus_from_left_card_to_right_card",
+        "visual_beats": [
+          {
+            "at_sec": 51,
+            "directive": "Slide the job description card in and reveal its duty lines"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Slide the person specification card in and reveal its quality lines"
+          },
+          {
+            "at_sec": 72,
+            "directive": "Highlight the words work and person to lock in the contrast"
+          }
+        ]
+      },
+      "voiceover_script": "Two papers start the process, and candidates often mix them up. A job description explains the job itself, the main tasks, duties and responsibilities the role involves. A person specification describes the ideal applicant, the qualifications, skills, experience and personal qualities they should bring. One sets out the work, the other sets out the kind of person who fits it.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "job description",
+        "person specification"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 101,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Where to Advertise the Job",
+      "on_screen_labels": [
+        "Draft the job advertisement",
+        "Internal notice board or intranet",
+        "Employment agency for a fee",
+        "Online recruitment reaches many",
+        "Result: a bigger applicant pool"
+      ],
+      "animation_directives": {
+        "layout": "causal_chain_advert_to_channels_to_applicant_pool",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "draft",
+            "label": "Write the job advert",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "decision_node",
+            "id": "internal",
+            "label": "Internal notice board",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "decision_node",
+            "id": "agency",
+            "label": "Employment agency",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "decision_node",
+            "id": "online",
+            "label": "Online recruitment site",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "pool",
+            "label": "Bigger pool of applicants",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "cascade_arrows_from_the_advert_into_the_applicant_pool",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Grow the advert node, then branch three channel arrows from it"
+          },
+          {
+            "at_sec": 88,
+            "directive": "Trace applicants flowing from the agency and online nodes"
+          },
+          {
+            "at_sec": 98,
+            "directive": "Fill the applicant pool box and pulse its head count up"
+          }
+        ]
+      },
+      "voiceover_script": "With both papers ready, Amina advertises the vacancy. Internally she could post it on the staff notice board or the intranet. Externally she has choices. She might use an employment agency that screens applicants for a fee, or place an online advert that reaches thousands quickly and cheaply. The wider the reach, the larger the pool of candidates she can choose from.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "job advertisements",
+        "employment agencies",
+        "online recruitment"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 101,
+      "end_sec": 127,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Recruit Inside Or Hire From Outside",
+      "on_screen_labels": [
+        "Internal: quick, cheap, lifts morale",
+        "Internal: fewer applicants, rivalry",
+        "External: fresh ideas, wider talent",
+        "External: costlier, slower to settle"
+      ],
+      "animation_directives": {
+        "layout": "split_columns_internal_versus_external_advantages_disadvantages",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "int_pro",
+            "label": "Quick, cheap, boosts morale",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "int_con",
+            "label": "Fewer choices, office rivalry",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "ext_pro",
+            "label": "Fresh ideas, wider talent pool",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cost_panel",
+            "id": "ext_con",
+            "label": "Costlier, slower to learn the job",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "balance_pan_across_the_two_recruitment_routes",
+        "visual_beats": [
+          {
+            "at_sec": 101,
+            "directive": "Fill the internal benefit panel, then its drawback below"
+          },
+          {
+            "at_sec": 112,
+            "directive": "Fill the external benefit panel, then its drawback below"
+          },
+          {
+            "at_sec": 123,
+            "directive": "Trace both columns to show neither route wins every time"
+          }
+        ]
+      },
+      "voiceover_script": "Should she promote from inside or hire from outside? Internal recruitment is quick and cheap, and the candidate already knows the business, which also lifts staff morale. The downside is a smaller choice, and it can spark rivalry among colleagues. External recruitment brings fresh ideas and a much wider talent pool, but it costs more to advertise and the newcomer needs time to settle in.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "internal recruitment",
+        "external recruitment"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 127,
+      "end_sec": 153,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "From Forty Applications To Four",
+      "on_screen_labels": [
+        "Forty applications arrive",
+        "Screen CVs and application forms",
+        "Check references from employers",
+        "Four invited to interview"
+      ],
+      "animation_directives": {
+        "layout": "vertical_shortlisting_funnel_with_three_filters",
+        "elements": [
+          {
+            "type": "funnel_stream",
+            "id": "applications",
+            "label": "Forty applications",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stream",
+            "id": "cv_forms",
+            "label": "CVs and application forms",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_node",
+            "id": "references",
+            "label": "References checked",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "product_card",
+            "id": "shortlist",
+            "label": "Four shortlisted",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "steady_zoom_down_the_filtering_funnel",
+        "visual_beats": [
+          {
+            "at_sec": 127,
+            "directive": "Pour forty application icons into the wide funnel top"
+          },
+          {
+            "at_sec": 138,
+            "directive": "Drop unsuitable icons at the CV and references filters"
+          },
+          {
+            "at_sec": 149,
+            "directive": "Release four shortlisted cards from the funnel mouth"
+          }
+        ]
+      },
+      "voiceover_script": "Now the applications arrive, and the sifting begins. Forty people apply. Amina reads each curriculum vitae and application form, comparing them against the person specification to rule out unsuitable applicants. She then checks references with previous employers. Step by step the pile shrinks until only the four best matches reach the interview stage.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "CV/resume",
+        "application forms",
+        "references",
+        "selection methods"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 153,
+      "end_sec": 179,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Selection Methods At Work",
+      "on_screen_labels": [
+        "References confirmed",
+        "Assessment centre skills test",
+        "Panel interview face to face",
+        "Compare notes and decide"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_of_selection_steps_with_four_stages",
+        "elements": [
+          {
+            "type": "timeline_stage",
+            "id": "references",
+            "label": "References confirmed",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "test",
+            "label": "Assessment centre test",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "interview",
+            "label": "Panel interview",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "decide",
+            "label": "Compare and decide",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "glide_left_to_right_along_the_selection_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 153,
+            "directive": "Place the references stage and tick its confirmed cards"
+          },
+          {
+            "at_sec": 164,
+            "directive": "Chain in the assessment centre and interview stages in turn"
+          },
+          {
+            "at_sec": 175,
+            "directive": "Highlight the decide stage as test scores and notes merge"
+          }
+        ]
+      },
+      "voiceover_script": "The final stage uses stronger selection methods. Amina invites the four shortlisted people to an assessment centre, where a practical baking test reveals real skill rather than confident talk. Then a panel interview lets her question each candidate face to face and judge how they fit the team. Combining test results with interview notes gives a fairer, more reliable choice.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "selection methods",
+        "testing/assessment centres",
+        "interviews"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 179,
+      "end_sec": 204,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Who Should Amina Employ?",
+      "on_screen_labels": [
+        "Head baker role is vacant",
+        "Priya, proven external baker",
+        "Leo, internal sous chef",
+        "Hire Priya: proven skill"
+      ],
+      "animation_directives": {
+        "layout": "vacant_org_node_morphing_with_two_candidate_cards",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "vacancy",
+            "label": "Head baker, vacant",
+            "color": "#C0392B"
+          },
+          {
+            "type": "product_card",
+            "id": "priya",
+            "label": "Priya, external baker",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "product_card",
+            "id": "leo",
+            "label": "Leo, internal sous chef",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "pick",
+            "label": "Chosen for proven skill",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "morph_two_candidate_cards_into_one_filled_org_node",
+        "visual_beats": [
+          {
+            "at_sec": 179,
+            "directive": "Show the vacant head baker node high in the chart"
+          },
+          {
+            "at_sec": 190,
+            "directive": "Slide the two candidate cards up against the gap"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Merge Priya into the node and tag the justified choice"
+          }
+        ]
+      },
+      "voiceover_script": "So who should Amina employ? Priya is an experienced external baker with strong test results and excellent references, but she expects a higher wage. Leo is an internal sous chef who already knows the shop and needs less time to adjust, yet his test scores were weaker. For a head baker who must perform from day one, Priya's proven skill makes her the safer choice.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "internal recruitment",
+        "external recruitment",
+        "recommend and justify"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 204,
+      "end_sec": 230,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Document Is It?",
+      "on_screen_labels": [
+        "Lists tasks, duties and responsibilities",
+        "Job description, not person spec",
+        "Person spec = the ideal applicant",
+        "Which one lists the work?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_options",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Tasks, duties and responsibilities",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Job description",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "product_card",
+            "id": "not_ps",
+            "label": "Not person specification",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 204,
+            "directive": "Display the list of duties as a question card"
+          },
+          {
+            "at_sec": 214,
+            "directive": "Light up the job description option and grow its bar"
+          },
+          {
+            "at_sec": 226,
+            "directive": "Fade the person specification card to confirm the contrast"
+          }
+        ]
+      },
+      "voiceover_script": "Quick check before you go. Bright Loaf Bakery writes down the main tasks, duties and responsibilities of the head baker role. Is that its job description or its person specification? A job description covers the work itself, while a person specification covers the qualities of the ideal applicant. So the correct choice is the job description. Pick it and watch the panel confirm.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "job description",
+        "person specification"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bright Loaf Bakery lists the main tasks, duties and responsibilities of the head baker job in one document. Which recruitment document is this?",
+    "options": [
+      "Job description",
+      "Person specification",
+      "Job advertisement",
+      "Application form"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A blue Job Description card grows a list of tasks, duties and responsibilities, while an amber Person Specification card fades out to show it lists skills and qualifications instead, and a green tick locks onto the Job Description card."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

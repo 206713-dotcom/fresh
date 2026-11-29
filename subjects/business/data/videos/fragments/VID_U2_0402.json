@@ -1,0 +1,686 @@
+{
+  "video_id": "VID_U2_0402",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.4.2",
+  "chapter_title": "Methods of motivation",
+  "video_title": "The Motivation Toolbox: Pay, Perks and Purpose",
+  "target_duration_sec": 262,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify financial methods of motivation: time-based pay, piece-rate, salary, bonus, commission, profit sharing and fringe benefits",
+    "Identify non-financial methods of motivation: job enrichment, job rotation, training, promotion opportunities, praise and employee of the month",
+    "Explain how a method raises motivation and what it costs the business",
+    "Recommend and justify a suitable method of motivation for a given business situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Two Families of Motivation Methods",
+      "on_screen_labels": [
+        "Marsh Lane Cycles, Bristol workshop",
+        "Big order, six weeks, tight budget",
+        "Financial methods: money and perks",
+        "Non-financial methods: better job design",
+        "Recommend and justify one method"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_workshop_right_method_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bike_shop",
+            "label": "Marsh Lane Cycles",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "paired_icons",
+            "id": "fin_nonfin",
+            "label": "Financial versus non-financial",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "choice",
+            "label": "Nia must choose a method",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_push_in_from_workshop_to_choice_board",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the Bristol bike workshop and its three benches"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Drop a six-week order clipboard on the bench, then split into a money column and a job-design column"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Flash the prompt: recommend and justify one method"
+          }
+        ]
+      },
+      "voiceover_script": "Marsh Lane Cycles builds custom touring bikes in a Bristol workshop. A large order has just landed, and manager Nia needs her small team to keep pushing for six weeks. She cannot afford rises for everyone. Financial methods reward workers with money or perks. Non-financial methods make the job itself more satisfying. Let's meet each method, then pick the right one for this workshop.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "methods of motivation",
+        "financial methods",
+        "non-financial methods"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Motivation Methods Map",
+      "on_screen_labels": [
+        "Financial: time-based, piece-rate, salary",
+        "Financial: bonus, commission, profit sharing",
+        "Financial: fringe benefits",
+        "Non-financial: enrichment, rotation, training",
+        "Non-financial: promotion, praise, recognition"
+      ],
+      "animation_directives": {
+        "layout": "central_node_splitting_into_two_method_branches",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "root",
+            "label": "Methods of motivation",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "branch_node",
+            "id": "financial",
+            "label": "Financial methods",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "branch_node",
+            "id": "non_financial",
+            "label": "Non-financial methods",
+            "color": "#16A085"
+          },
+          {
+            "type": "chip_row",
+            "id": "chips",
+            "label": "Seven money methods, six others",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_root_to_full_method_map",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Place the single root node labelled methods of motivation"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Grow the financial branch and light each money method chip"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Grow the non-financial branch and light its chips"
+          }
+        ]
+      },
+      "voiceover_script": "Here is the map. Financial methods include time-based pay, piece-rate, salary, bonus payments, commission, profit sharing and fringe benefits. Non-financial methods include job enrichment, job rotation, training, promotion opportunities, praise and employee of the month. Keep the two lists apart in your answer, and always say which one you are using.",
+      "word_count": 51,
+      "syllabus_concepts_tagged": [
+        "financial methods",
+        "non-financial methods",
+        "motivation"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Time-Based Pay, Salary and Piece-Rate",
+      "on_screen_labels": [
+        "Time-based: £14 x 40 hours = £560",
+        "Salary: £31,200 / 12 = £2,600 a month",
+        "Piece-rate: £7 x 90 frames = £630",
+        "Piece-rate is pay per unit made"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_three_substitution_rows",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "time_formula",
+            "label": "Hours worked x hourly rate",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "week_pay",
+            "label": "Weekly time-based pay",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 560,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "month_salary",
+            "label": "Monthly salary",
+            "color": "#6C3483",
+            "from": 0,
+            "to": 2600,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "piece_pay",
+            "label": "Piece-rate pay",
+            "color": "#16A085",
+            "from": 0,
+            "to": 630,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "smooth_tracking_down_the_three_substitution_rows",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Substitute fourteen and forty into the time-based formula"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Divide the annual salary by twelve and grow its counter"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Multiply ninety frames by seven pounds and flash £630"
+          }
+        ]
+      },
+      "voiceover_script": "Start with the pay methods. Time-based pay is hours worked times the hourly rate: fourteen pounds for forty hours is five hundred sixty pounds a week. A salary is a fixed amount per year, whatever the hours: thirty-one thousand two hundred pounds works out at two thousand six hundred a month. Piece-rate pays seven pounds per frame, so ninety frames earn six hundred thirty.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "time-based pay",
+        "piece-rate",
+        "salary"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Where Piece-Rate Overtakes Time-Based Pay",
+      "on_screen_labels": [
+        "Time-based: £560 whatever the output",
+        "Piece-rate: £7 per frame",
+        "60 frames = £420",
+        "80 frames = £560",
+        "100 frames = £700"
+      ],
+      "animation_directives": {
+        "layout": "axis_build_with_two_rising_earnings_bars",
+        "elements": [
+          {
+            "type": "graph_axis",
+            "id": "axes",
+            "label": "Frames built per week",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "flat_line",
+            "id": "time_line",
+            "label": "Time-based pay stays at £560",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "bar_chart",
+            "id": "piece_bars",
+            "label": "Piece-rate earnings",
+            "color": "#16A085",
+            "series": [
+              420,
+              560,
+              700
+            ]
+          },
+          {
+            "type": "highlight_box",
+            "id": "cross",
+            "label": "Equal at 80 frames",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "pan_right_along_the_output_axis_then_hold_on_the_crossing_point",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Draw the flat time-based line at £560"
+          },
+          {
+            "at_sec": 87,
+            "directive": "Raise piece-rate bars at 420, then 560, then 700"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Circle the crossing point at eighty frames and tag slow weeks"
+          }
+        ]
+      },
+      "voiceover_script": "Now compare two pay lines on the graph. Time-based pay stays flat at five hundred sixty pounds a week, whatever the output. Piece-rate pay climbs with every frame: sixty frames earn four hundred twenty pounds, eighty earn five hundred sixty, and one hundred earn seven hundred. Past eighty frames the piece-rate pays more, but a slow week cuts the worker's pay.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "piece-rate",
+        "time-based pay",
+        "financial methods"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 130,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Bonus, Commission and Profit Sharing",
+      "on_screen_labels": [
+        "Bonus: £500 for hitting a target",
+        "Commission: 5% of £4,800 = £240",
+        "Profit sharing: £10,000 / 20 staff = £500",
+        "All three tie pay to results"
+      ],
+      "animation_directives": {
+        "layout": "three_column_split_with_summary_band",
+        "elements": [
+          {
+            "type": "method_card",
+            "id": "bonus",
+            "label": "Bonus for a target",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "method_card",
+            "id": "commission",
+            "label": "Commission on own sales",
+            "color": "#16A085"
+          },
+          {
+            "type": "method_card",
+            "id": "profit_share",
+            "label": "Profit sharing for all staff",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "band",
+            "label": "Pay linked to performance",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "step_pan_across_the_three_columns_then_lift_to_the_summary_band",
+        "visual_beats": [
+          {
+            "at_sec": 104,
+            "directive": "Slide the bonus card in with a £500 counter"
+          },
+          {
+            "at_sec": 113,
+            "directive": "Show five per cent of £4,800 resolving to £240"
+          },
+          {
+            "at_sec": 122,
+            "directive": "Split the £10,000 pool between twenty staff cards"
+          }
+        ]
+      },
+      "voiceover_script": "Three methods link extra cash to results. A bonus is a lump sum, say five hundred pounds when the whole workshop hits its monthly target. Commission is a percentage of the sales a worker makes: five per cent of four thousand eight hundred pounds is two hundred and forty pounds. Profit sharing divides a pool across staff; ten thousand pounds between twenty people pays five hundred each.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "bonus",
+        "commission",
+        "profit sharing"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 156,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Fringe Benefits: The Perks on Top of Pay",
+      "on_screen_labels": [
+        "Company car and free bus pass",
+        "Health insurance and gym access",
+        "Free meals, extra days off",
+        "Perks cost the business money",
+        "Valued perks help keep skilled staff"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_of_five_benefit_nodes",
+        "elements": [
+          {
+            "type": "benefit_node",
+            "id": "car",
+            "label": "Company car, bus pass",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_node",
+            "id": "health",
+            "label": "Health insurance, gym",
+            "color": "#16A085"
+          },
+          {
+            "type": "benefit_node",
+            "id": "time",
+            "label": "Meals, extra days off",
+            "color": "#6C3483"
+          },
+          {
+            "type": "arrow_link",
+            "id": "cost_arrow",
+            "label": "Costs the business",
+            "color": "#C0392B"
+          },
+          {
+            "type": "arrow_link",
+            "id": "stay_arrow",
+            "label": "The worker wants to stay",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_benefit_chain",
+        "visual_beats": [
+          {
+            "at_sec": 130,
+            "directive": "Stack the three fringe benefit nodes left to right"
+          },
+          {
+            "at_sec": 139,
+            "directive": "Run the red cost arrow under the stack"
+          },
+          {
+            "at_sec": 148,
+            "directive": "Run the green retention arrow into the workshop door"
+          }
+        ]
+      },
+      "voiceover_script": "Fringe benefits are extras on top of pay or salary. For Marsh Lane that might mean a company car for the delivery driver, free bus passes, health insurance, gym access, a meal on a long shift or extra days off. These perks cost the business real money. Still, a benefit a worker genuinely values can keep a skilled mechanic when a rival opens a shop nearby.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "fringe benefits",
+        "financial methods"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 156,
+      "end_sec": 182,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Non-Financial Methods: Changing the Job",
+      "on_screen_labels": [
+        "Job enrichment: more responsibility",
+        "Job rotation: change the bench",
+        "Training: skills and confidence",
+        "Promotion: a visible ladder"
+      ],
+      "animation_directives": {
+        "layout": "org_chart_morphing_into_enrichment_and_rotation_paths",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "wheel",
+            "label": "Wheel builder",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "org_node",
+            "id": "enriched",
+            "label": "Same role, wider task",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "rotation_loop",
+            "id": "rotate",
+            "label": "Frame, build and service benches",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "org_node",
+            "id": "supervisor",
+            "label": "Workshop supervisor vacancy",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "rise_up_the_chart_then_swing_across_the_rotation_loop",
+        "visual_beats": [
+          {
+            "at_sec": 156,
+            "directive": "Build the chart with one wheel-builder node at the base"
+          },
+          {
+            "at_sec": 165,
+            "directive": "Widen that node to show job enrichment, not a promotion"
+          },
+          {
+            "at_sec": 174,
+            "directive": "Loop the rotation arrows and light the supervisor vacancy"
+          }
+        ]
+      },
+      "voiceover_script": "Non-financial methods change the work itself. Job enrichment adds responsibility and variety, so a wheel-builder also fits gears and checks the finished bike. Job rotation moves staff between the frame, build and service benches to break the boredom of repeating one task. Training raises skill and confidence. Promotion opportunities give people a ladder they can actually see themselves climbing.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "job enrichment",
+        "job rotation",
+        "training",
+        "promotion opportunities"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 182,
+      "end_sec": 208,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Praise and Employee of the Month",
+      "on_screen_labels": [
+        "Monday: specific praise, same day",
+        "Week 2: short one-to-one chat",
+        "Week 4: team names the month's builder",
+        "Recognition must be fair and sincere"
+      ],
+      "animation_directives": {
+        "layout": "four_stop_monthly_timeline_with_recognition_cards",
+        "elements": [
+          {
+            "type": "timeline_stop",
+            "id": "day_one",
+            "label": "Same-day praise",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_stop",
+            "id": "week_two",
+            "label": "One-to-one chat",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_stop",
+            "id": "week_four",
+            "label": "Employee of the month",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "fair",
+            "label": "Unfair praise backfires",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_then_zoom_into_the_final_card",
+        "visual_beats": [
+          {
+            "at_sec": 182,
+            "directive": "Draw the month as a four-stop timeline"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Pop a praise card on the first stop and a chat card on the second"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Reveal the employee of the month board and flag fairness"
+          }
+        ]
+      },
+      "voiceover_script": "The cheapest methods run on a rhythm. Praise someone the same day and say exactly what was good, so they do it again. A short one-to-one chat each week shows the workforce that you are listening. Employee of the month puts a name on the board and gives the team a reason to compete kindly. Recognition must be fair and sincere, or it backfires.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "praise",
+        "employee of the month",
+        "non-financial methods"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 208,
+      "end_sec": 234,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Recommend and Justify a Method",
+      "on_screen_labels": [
+        "Problem: builders rush, frames fail inspection",
+        "Piece-rate would reward the rushing",
+        "Choose: time-based pay plus job enrichment",
+        "Justify from the situation and the cost"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_rejected_option_right_chosen_option",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "reject",
+            "label": "Reject piece-rate pay",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "choose",
+            "label": "Time-based pay plus enrichment",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "bonus_quality",
+            "label": "Small bonus on pass rates",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "balance_scale",
+            "id": "justify",
+            "label": "Situation, cost, type of worker",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_from_the_rejected_panel_to_the_chosen_panel",
+        "visual_beats": [
+          {
+            "at_sec": 208,
+            "directive": "Show frames failing inspection and stamp the piece-rate card rejected"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Build the chosen panel: flat pay, quality bonus, wider job"
+          },
+          {
+            "at_sec": 226,
+            "directive": "Tilt the scale to weigh the situation and the cost"
+          }
+        ]
+      },
+      "voiceover_script": "Now recommend and justify. Suppose Marsh Lane's frames keep failing inspection because builders rush. Throwing money at the problem would make it worse, so piece-rate pay is the wrong choice. Instead, keep time-based pay, add a small bonus tied to inspection pass rates, and enrich the job so builders check their own work. Always justify from the situation and the cost.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "piece-rate",
+        "job enrichment",
+        "recommend and justify"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 234,
+      "end_sec": 262,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Name the Method and Its Risk",
+      "on_screen_labels": [
+        "£7 paid per frame completed",
+        "Name the method",
+        "Name its main risk",
+        "Commission is a share of sales value"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_option_rows",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "£7 for every frame completed",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four methods, one correct",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Piece-rate, and quality may fall",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_map",
+        "visual_beats": [
+          {
+            "at_sec": 234,
+            "directive": "Display the £7 per frame question card"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Light the piece-rate option and shade the other three"
+          },
+          {
+            "at_sec": 253,
+            "directive": "Shrink back to the full method map from scene two"
+          }
+        ]
+      },
+      "voiceover_script": "Time for your check. A frame builder at Marsh Lane is paid seven pounds for every frame completed. Name the method and its main risk. Piece-rate is the answer, and the risk is rushing, which damages quality; commission, remember, is a share of sales value, not units made. Pause, choose your option, then watch the panel explain it.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "piece-rate",
+        "commission",
+        "methods of motivation"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "A frame builder at Marsh Lane Cycles is paid £7 for every frame completed. Which method of motivation is this, and what is its main risk?",
+    "options": [
+      "Piece-rate pay, because it rewards speed and quality may fall",
+      "Time-based pay, because the business cannot predict the wage bill",
+      "Commission, because it is paid only on the price of bikes sold",
+      "Job rotation, because moving benches removes any financial reward"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A row of frames animates at £7 each, so the £630 for ninety frames counter proves the pay follows units made, not hours or sales value. A rushed builder then joins a frame badly and a red quality tag appears, while labels for time-based pay, commission and job rotation fade out."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

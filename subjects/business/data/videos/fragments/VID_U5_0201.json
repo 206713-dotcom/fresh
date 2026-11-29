@@ -1,0 +1,710 @@
+{
+  "video_id": "VID_U5_0201",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.2.1",
+  "chapter_title": "The importance of cash and cash flow forecasts",
+  "video_title": "Watch the Balance Turn Red",
+  "target_duration_sec": 270,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain why cash is important to a business",
+    "Use cash inflow, cash outflow, net cash flow, opening balance and closing balance correctly",
+    "Complete, amend and interpret a simple cash flow forecast",
+    "Suggest how a short-term cash problem may be overcome"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Sold Out, But Broke by Tuesday",
+      "on_screen_labels": [
+        "Cash pays bills on the day",
+        "Sales today, receipts later",
+        "Bramble Bakehouse, Saturday sourdough",
+        "Timing of money matters"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bakery",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "till",
+            "label": "Cash in the till",
+            "color": "#C0392B",
+            "from": 900,
+            "to": 40,
+            "prefix": "£"
+          },
+          {
+            "type": "paired_icons",
+            "id": "order_vs_receipt",
+            "label": "Order taken versus cash received",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "bill_due",
+            "label": "Flour invoice due Tuesday",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_full_shelf_to_empty_till",
+        "visual_beats": [
+          {
+            "at_sec": 2,
+            "directive": "Show the bakery selling out of sourdough on Saturday"
+          },
+          {
+            "at_sec": 12,
+            "directive": "Cut to Tuesday and run the till counter down to forty pounds"
+          },
+          {
+            "at_sec": 20,
+            "directive": "Flash the flour invoice with a due date stamp"
+          }
+        ]
+      },
+      "voiceover_script": "Bramble Bakehouse sells out of sourdough every Saturday, yet on Tuesday the owner cannot pay the flour supplier. Sales bring money in, but not this week. Cash is what pays wages, rent and suppliers on the day they fall due. A business can be busy and still fail when cash arrives late. So the timing of money matters more than the number of orders.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "importance of cash",
+        "cash inflow",
+        "paying day-to-day costs"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Two Lists: Inflows and Outflows",
+      "on_screen_labels": [
+        "Cash inflow: money coming in",
+        "Cash outflow: money going out",
+        "Suppliers, wages, rent, loan repayments",
+        "Net cash flow = inflows - outflows"
+      ],
+      "animation_directives": {
+        "layout": "central_balance_node_with_inflow_and_outflow_branches",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "bank_account",
+            "label": "Bakery bank account",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "flow_node",
+            "id": "inflows",
+            "label": "Receipts from customers",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "flow_node",
+            "id": "outflows",
+            "label": "Payments to suppliers and staff",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "net",
+            "label": "Net cash flow for the month",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_from_inflow_branch_through_account_to_outflow_branch",
+        "visual_beats": [
+          {
+            "at_sec": 28,
+            "directive": "Draw the bank account node at the centre of the forecast month"
+          },
+          {
+            "at_sec": 38,
+            "directive": "Pulse green arrows into the account for every inflow"
+          },
+          {
+            "at_sec": 47,
+            "directive": "Pulse red arrows out and tag the difference as net cash flow"
+          }
+        ]
+      },
+      "voiceover_script": "A cash flow forecast sorts expected money movements into two lists. Cash inflow is money coming in: mainly receipts from customers, plus any other money received. Cash outflow is money going out, such as paying suppliers, wages, rent, energy and loan repayments. Net cash flow is total inflows minus total outflows for one month, and it can be negative.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "cash flow forecast",
+        "cash inflow",
+        "cash outflow",
+        "net cash flow"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 80,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Profit on Paper, Cash in Hand",
+      "on_screen_labels": [
+        "Profit counts sales made",
+        "Cash counts money received",
+        "Bakery shops pay after 60 days",
+        "Healthy profit, shrinking bank balance"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_profit_right_cash_with_time_lag",
+        "elements": [
+          {
+            "type": "balance_panel",
+            "id": "profit_side",
+            "label": "Sales recorded this month",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "balance_panel",
+            "id": "cash_side",
+            "label": "Cash actually received",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "timeline_node",
+            "id": "credit_period",
+            "label": "60 days before the invoice is paid",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "Cash still owed to the bakery",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 3200,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "slow_push_in_on_the_cash_side_then_pull_back_to_show_the_lag",
+        "visual_beats": [
+          {
+            "at_sec": 54,
+            "directive": "Fill the profit side with loaves leaving the bakery"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Hold the cash side low and stretch the sixty day link"
+          },
+          {
+            "at_sec": 75,
+            "directive": "Count the unpaid invoices up to three thousand two hundred pounds"
+          }
+        ]
+      },
+      "voiceover_script": "Here is the trap. Profit counts sales made, whether or not the money has arrived. Cash counts only the money actually received. Bakery shops collect their loaves today and pay the invoice in sixty days. So the profit figure looks healthy while the bank balance shrinks. Cash is what settles bills, which is why owners watch cash flow as closely as profit.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "importance of cash",
+        "cash inflow"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 80,
+      "end_sec": 107,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "The Two Formulas That Hold It Together",
+      "on_screen_labels": [
+        "Net cash flow = inflows - outflows",
+        "Closing balance = opening + net",
+        "April inflows: £9,500",
+        "April outflows: £8,000",
+        "April closing balance: £3,500"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cash_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula_one",
+            "label": "Inflows minus outflows equals net cash flow",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula_two",
+            "label": "Opening balance plus net cash flow equals closing balance",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "april_net",
+            "label": "April net cash flow",
+            "color": "#16A085",
+            "from": 0,
+            "to": 1500,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "april_closing",
+            "label": "April closing balance",
+            "color": "#2E8B57",
+            "from": 2000,
+            "to": 3500,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_each_substitution_then_the_result_counters",
+        "visual_beats": [
+          {
+            "at_sec": 82,
+            "directive": "Type nine thousand five hundred minus eight thousand into the first formula"
+          },
+          {
+            "at_sec": 92,
+            "directive": "Reveal the April net cash flow as one thousand five hundred pounds"
+          },
+          {
+            "at_sec": 101,
+            "directive": "Slide the two thousand pound opening bar across and grow the closing bar to three thousand five hundred"
+          }
+        ]
+      },
+      "voiceover_script": "Two simple formulas hold the forecast together. Net cash flow equals total cash inflows minus total cash outflows. Closing balance equals opening balance plus net cash flow. In April, inflows of nine thousand five hundred pounds minus outflows of eight thousand pounds give a net cash flow of one thousand five hundred pounds. Add the two thousand pound opening balance and April closes at three thousand five hundred pounds.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "net cash flow",
+        "opening balance",
+        "closing balance",
+        "cash flow forecast"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 107,
+      "end_sec": 135,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Three Months of Balances Take Shape",
+      "on_screen_labels": [
+        "April closing: £3,500",
+        "May inflows: £8,200",
+        "May outflows: £10,600",
+        "May net cash flow: -£2,400",
+        "May closing: £1,100"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_month_by_month_with_selectable_bars",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "closing_bars",
+            "label": "Closing balance by month",
+            "color": "#1F6FEB",
+            "series": [
+              3500,
+              1100
+            ]
+          },
+          {
+            "type": "cost_bar",
+            "id": "may_outflow",
+            "label": "May outflows £10,600",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 10600,
+            "prefix": "£"
+          },
+          {
+            "type": "product_card",
+            "id": "oven",
+            "label": "New oven bought in May £1,800",
+            "color": "#6C3483"
+          },
+          {
+            "type": "animated_counter",
+            "id": "may_net",
+            "label": "May net cash flow",
+            "color": "#E8A33D",
+            "from": 1500,
+            "to": -2400,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_bars_then_tilt_down_to_may",
+        "visual_beats": [
+          {
+            "at_sec": 109,
+            "directive": "Raise the April closing bar to three thousand five hundred"
+          },
+          {
+            "at_sec": 120,
+            "directive": "Stack the oven cost onto the May outflow bar"
+          },
+          {
+            "at_sec": 130,
+            "directive": "Drop the May closing bar to one thousand one hundred"
+          }
+        ]
+      },
+      "voiceover_script": "Watch the balances move across the quarter. May inflows fall to eight thousand two hundred pounds, while outflows jump to ten thousand six hundred pounds because the owner buys a new oven for eighteen hundred pounds. Net cash flow is therefore minus two thousand four hundred pounds. Take the April closing balance of three thousand five hundred and May ends with one thousand one hundred pounds.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "cash outflow",
+        "net cash flow",
+        "closing balance",
+        "opening balance"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 135,
+      "end_sec": 162,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "The Month the Balance Turns Negative",
+      "on_screen_labels": [
+        "June opening balance: £1,100",
+        "June inflows: £7,400",
+        "June outflows: £9,900",
+        "June closing: -£1,400"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_month_timeline_with_running_balance_line",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "june_open",
+            "label": "Opens with £1,100",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "price_bar",
+            "id": "june_in",
+            "label": "Inflows £7,400",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 7400,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "june_out",
+            "label": "Outflows £9,900",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 9900,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "june_close",
+            "label": "Closing balance -£1,400",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_timeline_then_dip_below_the_zero_line",
+        "visual_beats": [
+          {
+            "at_sec": 137,
+            "directive": "Run the balance line forward from the May closing point"
+          },
+          {
+            "at_sec": 147,
+            "directive": "Show outflow arrows outweighing inflow arrows through June"
+          },
+          {
+            "at_sec": 156,
+            "directive": "Cross the zero line and light the shortfall in red"
+          }
+        ]
+      },
+      "voiceover_script": "June is where the plan breaks. The opening balance is only one thousand one hundred pounds. Inflows of seven thousand four hundred are beaten by outflows of nine thousand nine hundred, so net cash flow is minus two thousand five hundred pounds. That leaves a closing balance of minus one thousand four hundred pounds, which means the bakery needs an overdraft.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "opening balance",
+        "net cash flow",
+        "closing balance",
+        "bank overdraft"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 162,
+      "end_sec": 188,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Why Bother Forecasting, and What It Cannot Do",
+      "on_screen_labels": [
+        "Warns before the gap bites",
+        "Lenders ask to see the forecast",
+        "Every figure is an estimate",
+        "Late payment can break the plan"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Time to plan borrowing and spending",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Forecast rests on guesses about customers",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Useful, then check it again",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 164,
+            "directive": "Fill the green panel with early warning icons"
+          },
+          {
+            "at_sec": 175,
+            "directive": "Fill the red panel with question marks over the inflow row"
+          },
+          {
+            "at_sec": 183,
+            "directive": "Tilt the scale and label the forecast a plan, not a promise"
+          }
+        ]
+      },
+      "voiceover_script": "A forecast is worth making because it turns a surprise into notice. Spotting the June shortfall now gives the owner time to arrange borrowing, chase invoices or cut spending. Lenders also ask to see it before they agree anything. The catch is that every figure is an estimate. If customers pay late or sales disappoint, the real balance can be worse than the plan.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "importance of cash flow forecast",
+        "cash inflow",
+        "interpreting a cash flow forecast"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 188,
+      "end_sec": 216,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Four Ways to Close a Short-Term Gap",
+      "on_screen_labels": [
+        "Bank overdraft, plus interest and fees",
+        "Delay paying suppliers",
+        "Ask customers to pay more quickly",
+        "Delay buying non-current assets"
+      ],
+      "animation_directives": {
+        "layout": "four_step_causal_chain_with_effect_cards",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "overdraft",
+            "label": "Overdraft covers £1,400",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "pay_later",
+            "label": "Supplier payment moves to July",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_node",
+            "id": "collect_faster",
+            "label": "Receipts arrive sooner",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "flow_node",
+            "id": "delay_assets",
+            "label": "Oven purchase postponed",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "risk",
+            "label": "Each fix carries a cost or risk",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "step_pan_along_the_chain_lighting_each_effect_card",
+        "visual_beats": [
+          {
+            "at_sec": 190,
+            "directive": "Grow the first chain from overdraft to covered shortfall"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Extend the chain for supplier delay and faster customer payment"
+          },
+          {
+            "at_sec": 210,
+            "directive": "Attach a risk tag under every effect card"
+          }
+        ]
+      },
+      "voiceover_script": "Four moves can close a short-term cash gap. A bank overdraft covers the missing money, though interest and fees add to costs. Delaying supplier payments keeps cash in the account, but suppliers may hold back deliveries. Asking customers to pay more quickly brings receipts forward. Delaying the purchase of non-current assets, such as the oven, removes a large outflow this month.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "bank overdraft",
+        "delaying supplier payments",
+        "asking customers to pay more quickly",
+        "delaying purchase of non-current assets"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 216,
+      "end_sec": 243,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Amend the Forecast: Move the Oven",
+      "on_screen_labels": [
+        "Oven £1,800 moved to July",
+        "May outflows: £10,600 to £8,800",
+        "May closing: £1,100 becomes £2,900",
+        "June closing: -£1,400 becomes £400"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_before_and_after_forecast_columns",
+        "elements": [
+          {
+            "type": "forecast_column",
+            "id": "before",
+            "label": "Original forecast, June ends overdrawn",
+            "color": "#C0392B"
+          },
+          {
+            "type": "forecast_column",
+            "id": "after",
+            "label": "Amended forecast, June ends in credit",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "new_june_close",
+            "label": "Revised June closing balance",
+            "color": "#16A085",
+            "from": -1400,
+            "to": 400,
+            "prefix": "£"
+          },
+          {
+            "type": "product_card",
+            "id": "oven_july",
+            "label": "Oven bought in July instead",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "wipe_between_the_before_and_after_columns_then_zoom_to_the_new_june_cell",
+        "visual_beats": [
+          {
+            "at_sec": 218,
+            "directive": "Show the original forecast on the left with the red June cell"
+          },
+          {
+            "at_sec": 228,
+            "directive": "Lift the oven card out of May and drop the May outflow to eight thousand eight hundred"
+          },
+          {
+            "at_sec": 238,
+            "directive": "Carry the higher opening balance into June and count the closing cell up to four hundred"
+          }
+        ]
+      },
+      "voiceover_script": "Now amend the forecast instead of accepting it. Move the oven to July and May outflows drop from ten thousand six hundred pounds to eight thousand eight hundred. May net cash flow becomes minus six hundred pounds and the May closing balance rises to two thousand nine hundred. June starts from that higher opening balance and closes at four hundred pounds, positive rather than overdrawn.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "amending a cash flow forecast",
+        "cash outflow",
+        "closing balance",
+        "delaying purchase of non-current assets"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 243,
+      "end_sec": 270,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Find the July Closing Balance",
+      "on_screen_labels": [
+        "July opening: £400",
+        "July inflows: £6,900",
+        "July outflows: £7,650",
+        "Work out the closing balance",
+        "Then choose one fix"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "£400 opening, £6,900 in, £7,650 out",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four possible closing balances",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "July closing balance",
+            "color": "#C0392B",
+            "from": 400,
+            "to": -350,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 245,
+            "directive": "Display the opening, inflow and outflow figures for July"
+          },
+          {
+            "at_sec": 255,
+            "directive": "Reveal net cash flow of minus seven hundred and fifty, then light the correct option"
+          },
+          {
+            "at_sec": 264,
+            "directive": "Drop the answer bar below zero and tag it a small overdraft"
+          }
+        ]
+      },
+      "voiceover_script": "Final check on July. Bramble Bakehouse opens with four hundred pounds, receives six thousand nine hundred and pays out seven thousand six hundred and fifty. Inflows minus outflows gives a net cash flow of minus seven hundred and fifty pounds. Add that to the opening balance and July closes at minus three hundred and fifty pounds. What would you suggest first, and why?",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "net cash flow",
+        "closing balance",
+        "cash flow forecast"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "In July, Bramble Bakehouse has an opening balance of £400, cash inflows of £6,900 and cash outflows of £7,650. What is its closing balance?",
+    "options": [
+      "-£750",
+      "£350",
+      "-£350",
+      "£7,300"
+    ],
+    "correct_index": 2,
+    "visual_explanation": "The £6,900 inflow bar and the £7,650 outflow bar build side by side, the £750 gap between them is highlighted red as negative net cash flow, then the £400 opening balance bar slides in so the combined bar lands £350 below the zero line. A label reminds viewers that -£750 is the net cash flow, not the closing balance, and that the bakery must cover the shortfall, for example with an overdraft."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

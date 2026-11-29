@@ -1,0 +1,344 @@
+{
+  "video_id": "VID_U5_0503",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.5.3",
+  "chapter_title": "Users of accounts",
+  "video_title": "Six Readers of One Set of Accounts",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify internal users of accounts (owners, managers, employees) and external users (suppliers, government, lenders/banks)",
+    "Explain how users apply financial information to decide whether to lend or invest",
+    "Assess the limitations of accounts and ratio analysis"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Six Readers, One Set of Accounts",
+      "on_screen_labels": [
+        "Bramble Bakehouse year-end accounts",
+        "Owners: fair return?",
+        "Suppliers: paid on time?",
+        "Staff: jobs and pay safe?",
+        "Bank: can it repay?"
+      ],
+      "animation_directives": {
+        "layout": "bakery_centre_with_six_reader_cards",
+        "elements": [
+          { "type": "icon_bakery", "id": "bakery", "label": "Bramble Bakehouse", "color": "#E8A33D" },
+          { "type": "icon_document", "id": "accounts", "label": "Year-end accounts", "color": "#0B1F3A" },
+          { "type": "user_avatar", "id": "owners", "label": "Owners", "color": "#1F6FEB" },
+          { "type": "user_avatar", "id": "bank", "label": "Bank", "color": "#C0392B" },
+          { "type": "animated_counter", "id": "readers", "label": "Readers of one file", "color": "#7FB3D5", "from": 1, "to": 6, "suffix": " readers" }
+        ],
+        "camera_motion": "slow_push_in_from_bakery_to_accounts_then_split_to_reader_cards",
+        "visual_beats": [
+          { "at_sec": 0, "directive": "Show the bakery with a glowing file of year-end accounts" },
+          { "at_sec": 8, "directive": "Pop up the six reader cards one by one around the file" },
+          { "at_sec": 17, "directive": "Run the counter from one reader to six readers" }
+        ]
+      },
+      "voiceover_script": "A single set of accounts can start six different conversations. At Bramble Bakehouse owners study whether their money is earning a decent return. Managers hunt for costs that slipped. Staff wonder whether their jobs and pay are safe. Suppliers ask whether to deliver now and get paid later. The bank weighs a loan. Government checks the tax. Same numbers, six different questions.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": ["users of accounts", "internal users", "external users"]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Internal Users and Their Questions",
+      "on_screen_labels": [
+        "Owners: return on capital invested",
+        "Managers: plan, control, review budgets",
+        "Employees: job security and pay",
+        "They help run the business"
+      ],
+      "animation_directives": {
+        "layout": "statement_node_branching_to_three_internal_questions",
+        "elements": [
+          { "type": "decision_node", "id": "statement", "label": "The accounts", "color": "#0B1F3A" },
+          { "type": "flow_node", "id": "owner_q", "label": "Owners: is my money earning?", "color": "#1F6FEB" },
+          { "type": "flow_node", "id": "manager_q", "label": "Managers: which costs drifted?", "color": "#16A085" },
+          { "type": "flow_node", "id": "employee_q", "label": "Employees: is my job safe?", "color": "#6C3483" }
+        ],
+        "camera_motion": "pan_along_branches_from_statement_to_each_question",
+        "visual_beats": [
+          { "at_sec": 26, "directive": "Place the accounts node and grow three branch paths" },
+          { "at_sec": 33, "directive": "Light the owners branch and flash profit and return icons" },
+          { "at_sec": 40, "directive": "Light the managers branch and show a budget line drifting" },
+          { "at_sec": 46, "directive": "Light the employees branch with a payslip and padlock icon" }
+        ]
+      },
+      "voiceover_script": "Internal users work inside the business. Owners put their money in, so they study profit to judge the return on their investment and the risk they carry. Managers use the figures to plan, control costs and check whether last year's budgets worked. Employees look at profit and the business's prospects to judge job security and to back pay claims.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": ["internal users", "owners", "managers", "employees"]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "External Users Look In from Outside",
+      "on_screen_labels": [
+        "Suppliers: trade credit risk",
+        "Government: tax and rules",
+        "Lenders and banks: repay a £12,000 loan"
+      ],
+      "animation_directives": {
+        "layout": "three_column_external_users_with_delivery_van_taxes_and_loan",
+        "elements": [
+          { "type": "comparison_panel", "id": "suppliers", "label": "Suppliers", "color": "#16A085" },
+          { "type": "comparison_panel", "id": "government", "label": "Government", "color": "#6C3483" },
+          { "type": "comparison_panel", "id": "lenders", "label": "Lenders and banks", "color": "#C0392B" },
+          { "type": "icon_document", "id": "published", "label": "Published figures", "color": "#0B1F3A" }
+        ],
+        "camera_motion": "crossfade_across_the_three_columns_then_zoom_to_the_shared_file",
+        "visual_beats": [
+          { "at_sec": 51, "directive": "Build the suppliers column with a flour delivery van" },
+          { "at_sec": 59, "directive": "Build the government column with a tax form and a rulebook" },
+          { "at_sec": 67, "directive": "Build the lenders column with a £12,000 loan note" }
+        ]
+      },
+      "voiceover_script": "External users stand outside the bakery. Suppliers check whether they will be paid before offering trade credit. Government uses the figures to calculate tax owed and to check the business follows the rules. Lenders and banks study the accounts to judge whether it can repay a loan plus interest. Unlike owners, they rely on published figures.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": ["external users", "suppliers", "government", "lenders/banks", "trade credit"]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 101,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Every Reader Filters the Same Numbers",
+      "on_screen_labels": [
+        "Whole accounts pass through each filter",
+        "Owners keep profit and return",
+        "Bank keeps debts and repayments",
+        "Government keeps revenue and tax lines"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_funnel_narrowing_to_decision_droplets",
+        "elements": [
+          { "type": "funnel_stage", "id": "all_lines", "label": "All statement lines", "color": "#0B1F3A" },
+          { "type": "funnel_stage", "id": "user_filter", "label": "The user's question", "color": "#E8A33D" },
+          { "type": "funnel_stage", "id": "kept_lines", "label": "Key lines kept", "color": "#1F6FEB" },
+          { "type": "highlight_box", "id": "decision", "label": "One focused decision", "color": "#2E8B57" }
+        ],
+        "camera_motion": "tilt_down_the_funnel_following_a_number_to_the_outlet",
+        "visual_beats": [
+          { "at_sec": 76, "directive": "Pour every statement line into the wide funnel top" },
+          { "at_sec": 84, "directive": "Swap the middle filter to the bank's question on repayment" },
+          { "at_sec": 92, "directive": "Drop the kept lines into a single green decision card" }
+        ]
+      },
+      "voiceover_script": "Every reader filters the same statements differently. Owners keep the profit line and the return. Managers watch costs that drifted from budget. The bank holds debts and repayments in view. Government measures revenue and profit to check the tax paid. Each user pours the same numbers through a narrower funnel of personal questions, so one report answers a reader or raises doubts in another.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": ["users of accounts", "financial information", "decisions"]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 101,
+      "end_sec": 126,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Deciding to Invest in a Rising Curve",
+      "on_screen_labels": [
+        "Year 1 profit £8,000",
+        "Year 2 profit £11,000",
+        "Year 3 profit £15,000",
+        "Rising profit invites investment"
+      ],
+      "animation_directives": {
+        "layout": "profit_bar_chart_building_with_investor_dock",
+        "elements": [
+          { "type": "bar_chart", "id": "profit_bars", "label": "Profit by year", "color": "#1F6FEB", "series": [8000, 11000, 15000] },
+          { "type": "animated_counter", "id": "growth", "label": "Profit gain over three years", "color": "#2E8B57", "from": 0, "to": 7000, "prefix": "£" },
+          { "type": "user_avatar", "id": "investor", "label": "Potential investor", "color": "#E8A33D" },
+          { "type": "decision_node", "id": "invest_call", "label": "Invest or not?", "color": "#0B1F3A" }
+        ],
+        "camera_motion": "rise_with_the_bars_then_track_the_investor_to_the_decision_node",
+        "visual_beats": [
+          { "at_sec": 101, "directive": "Grow the first profit bar to eight thousand pounds" },
+          { "at_sec": 109, "directive": "Grow the second bar to eleven thousand and the third to fifteen thousand" },
+          { "at_sec": 117, "directive": "Run the gain counter from zero to seven thousand pounds" }
+        ]
+      },
+      "voiceover_script": "Now watch owners and investors decide. Bramble Bakehouse reports profit of eight thousand, eleven thousand and fifteen thousand pounds over three years. Rising profit suggests the business rewards the money put into it. An investor asks whether extra funds could grow the bakehouse and return more. Owners weigh the same question before adding capital. That is how accounts turn into a decision to invest.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": ["owners", "investors", "profit", "decide to invest"]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 126,
+      "end_sec": 151,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "The Bank's Lending Chain",
+      "on_screen_labels": [
+        "Request: £12,000 oven loan",
+        "Check: profit covers repayments?",
+        "Check: existing debts and security",
+        "Outcome: lend, refuse or shrink"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_from_application_to_verdict",
+        "elements": [
+          { "type": "flow_node", "id": "request", "label": "Loan request £12,000", "color": "#E8A33D" },
+          { "type": "flow_node", "id": "profit_check", "label": "Profit and repayment check", "color": "#1F6FEB" },
+          { "type": "flow_node", "id": "debt_check", "label": "Debts and security check", "color": "#6C3483" },
+          { "type": "decision_node", "id": "verdict", "label": "Lend, refuse or shrink", "color": "#2E8B57" }
+        ],
+        "camera_motion": "tracking_shot_left_to_right_along_the_chain",
+        "visual_beats": [
+          { "at_sec": 126, "directive": "Place the oven card and the £12,000 request at the chain start" },
+          { "at_sec": 134, "directive": "Light the profit check node as repayment bars stack up" },
+          { "at_sec": 142, "directive": "Light the debts and security node, then branch to the verdict" }
+        ]
+      },
+      "voiceover_script": "Follow the chain when Bramble Bakehouse asks the bank for twelve thousand pounds to buy a new oven. The bank reads the accounts and asks two things. Can the business afford the repayments plus interest? What happens if sales fall? Rising profit supports the loan. Weak or falling profit may kill it, or push the bank to demand security. The accounts turn one request into a clear decision.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": ["lenders/banks", "decide to lend", "profit", "risk"]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 151,
+      "end_sec": 176,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Limitation: Accounts Are a Snapshot",
+      "on_screen_labels": [
+        "30 April: year ends",
+        "11 months until statements are read",
+        "Bank decides on 11-month-old figures",
+        "Customer lost in the gap"
+      ],
+      "animation_directives": {
+        "layout": "calendar_timeline_with_stretching_gap_between_two_events",
+        "elements": [
+          { "type": "timeline_flag", "id": "year_end", "label": "Year ends 30 April", "color": "#1F6FEB" },
+          { "type": "timeline_flag", "id": "read_day", "label": "Statements read in March", "color": "#16A085" },
+          { "type": "animated_counter", "id": "age", "label": "Age of the data", "color": "#C0392B", "from": 0, "to": 11, "suffix": " months" },
+          { "type": "highlight_box", "id": "lost_customer", "label": "Supermarket customer gone", "color": "#E8A33D" }
+        ],
+        "camera_motion": "glide_along_the_timeline_then_pause_over_the_gap",
+        "visual_beats": [
+          { "at_sec": 151, "directive": "Plant the 30 April flag and run the months counter to eleven" },
+          { "at_sec": 159, "directive": "Drop a faded accounts page at the March flag" },
+          { "at_sec": 167, "directive": "Fade out a supermarket icon inside the gap and flash stale data" }
+        ]
+      },
+      "voiceover_script": "Here is the timing problem. Bramble Bakehouse closes its financial year on the thirtieth of April. The final statement may not be read until eleven months later. So when the bank decides in March, it judges figures nearly a year old. By then the biggest supermarket customer has left. Accounts are historical: they show the past, not this month, and never next year.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": ["limitations of accounts", "historical data", "lenders/banks"]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 176,
+      "end_sec": 201,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Limitation: Window Dressing",
+      "on_screen_labels": [
+        "Reported profit £15,000",
+        "Unrecorded bills £3,500",
+        "Honest profit £11,500",
+        "Window dressing fools every reader"
+      ],
+      "animation_directives": {
+        "layout": "profit_curve_revealing_a_hidden_adjustment",
+        "elements": [
+          { "type": "curve_panel", "id": "reported", "label": "Reported £15,000", "color": "#1F6FEB" },
+          { "type": "cost_panel", "id": "hidden_bills", "label": "Missed bills £3,500", "color": "#C0392B" },
+          { "type": "animated_counter", "id": "honest", "label": "Honest profit", "color": "#2E8B57", "from": 15000, "to": 11500, "prefix": "£" },
+          { "type": "highlight_box", "id": "ratio_flaw", "label": "Ratios inherit the flaw", "color": "#E8A33D" }
+        ],
+        "camera_motion": "zoom_into_the_curve_kink_then_pull_back_over_the_dropping_counter",
+        "visual_beats": [
+          { "at_sec": 176, "directive": "Draw the smooth rising profit curve up to fifteen thousand pounds" },
+          { "at_sec": 184, "directive": "Slide an unmarked December bill worth three thousand five hundred into view" },
+          { "at_sec": 192, "directive": "Drop the counter to eleven thousand five hundred and flash window dressing" }
+        ]
+      },
+      "voiceover_script": "One more trap. The reported fifteen thousand pounds looks strong, but look closer. Three thousand five hundred pounds of December flour bills went unpaid and unrecorded. Add them back and honest profit is eleven thousand five hundred pounds. That is window dressing: making accounts look better than the truth. Ratios calculated from these figures inherit the flaw. A careful reader compares years, checks debts and asks about unusual jumps.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": ["window dressing", "limitations of accounts", "limitations of ratio analysis"]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 201,
+      "end_sec": 226,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Trust the Numbers, Test Them Too",
+      "on_screen_labels": [
+        "Accounts: past figures only",
+        "Inflation, window dressing, no morale",
+        "Ratios inherit bad data",
+        "Test numbers against other evidence"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_value_right_limits_with_balance_scale",
+        "elements": [
+          { "type": "benefit_panel", "id": "value", "label": "The shared hard summary", "color": "#2E8B57" },
+          { "type": "cost_panel", "id": "limits", "label": "Age, inflation, dressing, gaps", "color": "#C0392B" },
+          { "type": "balance_scale", "id": "judgement", "label": "Judge with wider evidence", "color": "#E8A33D" }
+        ],
+        "camera_motion": "crossfade_between_the_two_panels_then_settle_on_the_scale",
+        "visual_beats": [
+          { "at_sec": 201, "directive": "Fill the green panel with the six user icons checking accounts" },
+          { "at_sec": 209, "directive": "Fill the red panel with a clock, a price tag and a hidden bill" },
+          { "at_sec": 217, "directive": "Tilt the scale to show numbers plus judgement beat either side alone" }
+        ]
+      },
+      "voiceover_script": "So do accounts deserve trust? Yes. They are the only hard summary of trading, and six groups of users rely on them. No. They look backwards, rising prices can distort comparisons, and they say nothing about staff morale or new rivals. The judgement: read the numbers, then test them against other evidence before lending, investing or supplying on credit. Accounts inform a decision. They should never make it alone.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": ["limitations of accounts", "limitations of ratio analysis", "qualitative factors"]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 226,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Who Reads, and Why",
+      "on_screen_labels": [
+        "Six users, six questions",
+        "Limitations: age and honesty",
+        "Profit £15,000 vs £11,500 truth",
+        "Pick the true limitation"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_options_and_reveal",
+        "elements": [
+          { "type": "quiz_card", "id": "question", "label": "Which is a limitation?", "color": "#0B1F3A" },
+          { "type": "option_row", "id": "options", "label": "Four options", "color": "#7FB3D5" },
+          { "type": "user_strip", "id": "users", "label": "Owners, managers, staff, suppliers, government, banks", "color": "#16A085" },
+          { "type": "highlight_box", "id": "reveal", "label": "Past data can be dressed up", "color": "#2E8B57" }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_user_strip",
+        "visual_beats": [
+          { "at_sec": 226, "directive": "Replay the six user icons around the accounts file" },
+          { "at_sec": 234, "directive": "Flash the four quiz options in a row" },
+          { "at_sec": 242, "directive": "Light up the correct option showing the dated, dressed curve" }
+        ]
+      },
+      "voiceover_script": "Last check. Bramble Bakehouse publishes accounts showing fifteen thousand pounds of profit. Name each reader and their question: owners want return, managers want control, staff want security, suppliers and banks want repayment, government wants tax. Now the quiz question. Which option is a limitation of accounts and ratio analysis? Think about the age and honesty of the figures before you choose.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": ["users of accounts", "limitations of accounts", "limitations of ratio analysis"]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse publishes accounts showing £15,000 profit, read by six different groups. Which statement about those accounts is a genuine limitation?",
+    "options": [
+      "They look backwards and could have been window-dressed",
+      "They can never be useful to external users",
+      "They measure staff morale and brand strength directly",
+      "They are always prepared on time for every reader"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The timeline strip replays the eleven-month gap and the profit curve bends from £15,000 down to £11,500 as the unrecorded £3,500 of bills returns, while the first option lights up green and the other three fade, each labelled with why it fails."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

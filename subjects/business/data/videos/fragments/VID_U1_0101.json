@@ -1,0 +1,680 @@
+{
+  "video_id": "VID_U1_0101",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.1.1",
+  "chapter_title": "The nature of business activity",
+  "video_title": "Scarce Resources, Bold Choices and Added Value",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify the four factors of production: land, labour, capital and enterprise",
+    "Define opportunity cost as the next best alternative given up when a choice is made",
+    "Calculate added value from selling price and bought-in costs",
+    "Explain how a business can increase its added value"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The Baker's Impossible Friday",
+      "on_screen_labels": [
+        "Fern & Flour, Sheffield bakery",
+        "Flour delivery halved, one oven only",
+        "Wedding order lands the same night",
+        "Maya must choose what to bake"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bakery",
+            "label": "Fern & Flour",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "flour_stock",
+            "label": "Flour bags left",
+            "color": "#C0392B",
+            "from": 20,
+            "to": 6,
+            "suffix": " bags"
+          },
+          {
+            "type": "product_card",
+            "id": "wedding_order",
+            "label": "Wedding cake order",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "fast_zoom_from_street_to_packed_oven",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Reveal a Sheffield street at dawn, bakery lights flick on"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Drop the flour counter from twenty bags to six, flash a shortage stamp"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Slide the wedding order card onto the counter beside one glowing oven"
+          }
+        ]
+      },
+      "voiceover_script": "Fern and Flour is a small bakery in Sheffield. Friday brings a disaster: a halved flour delivery, one oven and a sudden wedding order. Maya cannot do everything, so she must choose what to bake and what to give up. Running this bakery shows how business activity combines limited resources into products people pay for, and why every choice has a cost.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "factors of production",
+        "opportunity cost",
+        "added value"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Limited Resources Force Choice",
+      "on_screen_labels": [
+        "Land, labour and capital are limited",
+        "Limits force Maya to choose",
+        "Opportunity cost: next best alternative forgone",
+        "The chosen option is not the cost"
+      ],
+      "animation_directives": {
+        "layout": "three_step_flow_limits_to_choice_to_cost",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "limited",
+            "label": "Limited factors of production",
+            "color": "#C0392B"
+          },
+          {
+            "type": "decision_node",
+            "id": "choice",
+            "label": "Maya must choose",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "oppcost",
+            "label": "Next best alternative forgone",
+            "color": "#16A085"
+          },
+          {
+            "type": "arrow_chain",
+            "id": "chain",
+            "label": "Limits to choice to cost",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_three_step_flow",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Pop up the limits node with flour, clock and oven icons"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Grow the arrow into the choice node and pause on it"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Highlight the opportunity cost box and underline the word forgone"
+          }
+        ]
+      },
+      "voiceover_script": "The factors of production are limited. Fern and Flour has only so much flour, only so much staff time and one oven, so it cannot bake everything. When Maya picks one option, she gives up the next best alternative. That forgone alternative is the opportunity cost of her decision. Opportunity cost is never the thing you chose, it is the value of what you gave up.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "opportunity cost",
+        "factors of production"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "One Oven Slot, Two Options",
+      "on_screen_labels": [
+        "Sourdough batch: £240 revenue",
+        "Ciabatta batch: £150 revenue",
+        "Chosen: sourdough",
+        "Opportunity cost = £150"
+      ],
+      "animation_directives": {
+        "layout": "central_choice_node_with_two_branch_paths",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "oven_slot",
+            "label": "One late oven slot",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "product_card",
+            "id": "sourdough",
+            "label": "Sourdough batch £240",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "ciabatta",
+            "label": "Ciabatta batch £150",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "forgone",
+            "label": "Forgone value £150",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_choice_node_to_chosen_branch",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Show the single oven slot at the centre of the screen"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Grow the two revenue cards on the branching paths"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Fade the ciabatta card and stamp it as the opportunity cost"
+          }
+        ]
+      },
+      "voiceover_script": "Look at one oven slot on a busy Friday night. Maya could bake sourdough loaves that bring in two hundred forty pounds, or ciabatta that brings in one hundred fifty pounds. She chooses the sourdough. The ciabatta batch is the next best alternative she gave up, so the opportunity cost of her choice is one hundred fifty pounds, not the two hundred forty she earned.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "opportunity cost",
+        "capital",
+        "enterprise"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "The Four Factors of Production",
+      "on_screen_labels": [
+        "Land: natural resources",
+        "Labour: human effort",
+        "Capital: man-made resources",
+        "Enterprise: risk taking and organising"
+      ],
+      "animation_directives": {
+        "layout": "four_column_org_chart_morphing_into_bakery",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "land",
+            "label": "Wheat fields and the site",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "org_node",
+            "id": "labour",
+            "label": "Maya and two bakers",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "org_node",
+            "id": "capital",
+            "label": "Ovens, mixers and funds",
+            "color": "#6C3483"
+          },
+          {
+            "type": "org_node",
+            "id": "enterprise",
+            "label": "Owner organises and risks",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_bakery_to_four_factor_chart",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Build the four org chart columns one by one"
+          },
+          {
+            "at_sec": 86,
+            "directive": "Drop wheat, worker, oven and plan icons into each column"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Merge all four columns into a finished loaf"
+          }
+        ]
+      },
+      "voiceover_script": "Business activity combines four factors of production. Land covers natural resources, like the wheat fields that grew Maya's flour. Labour is the human effort of Maya and her two bakers. Capital means man-made resources, such as the ovens, the mixers and the money that bought them. Enterprise is the risk-taking skill that organises the other three factors into one productive plan.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "factors of production",
+        "land",
+        "labour",
+        "capital",
+        "enterprise"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 130,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Enterprise Combines the Inputs",
+      "on_screen_labels": [
+        "Land, labour and capital flow in",
+        "Enterprise directs the mix",
+        "Inputs become saleable loaves",
+        "Bread buyers leave satisfied"
+      ],
+      "animation_directives": {
+        "layout": "funnel_with_four_input_streams_one_output",
+        "elements": [
+          {
+            "type": "funnel_stream",
+            "id": "stream_land",
+            "label": "Ingredients and premises",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_stream",
+            "id": "stream_labour",
+            "label": "Baking skill and hours",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stream",
+            "id": "stream_capital",
+            "label": "Ovens and equipment",
+            "color": "#6C3483"
+          },
+          {
+            "type": "funnel_node",
+            "id": "enterprise_gate",
+            "label": "Enterprise sets the plan",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "product_card",
+            "id": "loaf_out",
+            "label": "Fresh artisan loaf",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "steady_zoom_down_the_funnel_to_the_output",
+        "visual_beats": [
+          {
+            "at_sec": 104,
+            "directive": "Open the three input streams at the top of the funnel"
+          },
+          {
+            "at_sec": 114,
+            "directive": "Pulse the enterprise gate as it shapes the mix"
+          },
+          {
+            "at_sec": 122,
+            "directive": "Release the finished loaf card into a waiting customer's hands"
+          }
+        ]
+      },
+      "voiceover_script": "Watch enterprise pull the other factors together. Land supplies the ingredients and the premises. Labour brings the baking skill and the long early hours. Capital provides the ovens and equipment. Enterprise sets the plan and carries the risk. Fern and Flour transforms all these inputs into warm artisan loaves, and the cycle only works when every factor is combined deliberately.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "factors of production",
+        "enterprise",
+        "land",
+        "labour",
+        "capital"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 160,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Worked Example: Added Value",
+      "on_screen_labels": [
+        "100 loaves at £3.00 = £300 revenue",
+        "Bought-in ingredients: £60",
+        "Added value = £240",
+        "Wages are not deducted"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cash_bars_right",
+        "elements": [
+          {
+            "type": "price_bar",
+            "id": "revenue",
+            "label": "Batch revenue £300",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 300,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "inputs",
+            "label": "Bought-in ingredients £60",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 60,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "added",
+            "label": "Added value",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 240,
+            "prefix": "£"
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Selling price minus bought-in materials",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_subtraction_and_result_counter",
+        "visual_beats": [
+          {
+            "at_sec": 130,
+            "directive": "Grow the revenue bar to three hundred pounds"
+          },
+          {
+            "at_sec": 140,
+            "directive": "Overlay the bought-in ingredients bar at sixty pounds"
+          },
+          {
+            "at_sec": 150,
+            "directive": "Subtract and reveal the added value counter at two hundred forty"
+          }
+        ]
+      },
+      "voiceover_script": "Now for added value, the heart of what a business creates. Fern and Flour bakes a batch of one hundred loaves and sells each for three pounds, so batch revenue is three hundred pounds. Flour, yeast and packaging bought in from suppliers cost sixty pounds. Added value is selling price minus the cost of bought-in materials, so three hundred minus sixty leaves two hundred forty pounds. Wages are not deducted.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "added value",
+        "bought-in materials",
+        "selling price"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 160,
+      "end_sec": 186,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Five Ways to Raise Added Value",
+      "on_screen_labels": [
+        "Stronger brand of Fern & Flour",
+        "Better quality artisan recipe",
+        "Price rises to £3.20 per loaf",
+        "Added value £240 to £260"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_five_selectable_levers",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "value_bars",
+            "label": "Added value per batch",
+            "color": "#1F6FEB",
+            "series": [
+              240,
+              260
+            ]
+          },
+          {
+            "type": "lever_panel",
+            "id": "levers",
+            "label": "Five value levers",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "new_added",
+            "label": "Added value rises",
+            "color": "#2E8B57",
+            "from": 240,
+            "to": 260,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_rising_bar_chart",
+        "visual_beats": [
+          {
+            "at_sec": 160,
+            "directive": "Light up each of the five levers in turn"
+          },
+          {
+            "at_sec": 169,
+            "directive": "Raise the price label from three pounds to three pounds twenty"
+          },
+          {
+            "at_sec": 178,
+            "directive": "Grow the added value bar from two hundred forty to two hundred sixty"
+          }
+        ]
+      },
+      "voiceover_script": "How can Maya increase added value? A stronger brand and a better quality recipe let her charge more, so each loaf now sells for three pounds twenty. Batch revenue climbs to three hundred twenty pounds, while bought-in costs stay at sixty, so added value rises from two hundred forty to two hundred sixty pounds. Nicer packaging and cheaper suppliers push the same gap even wider.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "added value",
+        "enterprise",
+        "bought-in materials"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 186,
+      "end_sec": 210,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Added Value Is Not Profit",
+      "on_screen_labels": [
+        "Added value funds wages and rent",
+        "Limitation: not the same as profit",
+        "Heavy running costs shrink the reward",
+        "Useful for weighing each decision"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Value created by the bakery",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Added value is not profit",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 186,
+            "directive": "Fill the green benefit panel with the £260 bar"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Fill the red panel with wage, rent and energy icons"
+          },
+          {
+            "at_sec": 202,
+            "directive": "Tilt the balance scale to show both sides matter"
+          }
+        ]
+      },
+      "voiceover_script": "Be careful with the idea. Added value is not profit. The two hundred sixty pounds must still pay wages, rent, energy and insurance before anything is left for Maya. A bakery can earn a large added value and a tiny profit if running costs are heavy. Even so, the concept is powerful, because it shows exactly where value is created and where it can be increased.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "added value",
+        "enterprise"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 210,
+      "end_sec": 230,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "One Day of Business Activity",
+      "on_screen_labels": [
+        "Dawn: an opportunity cost accepted",
+        "Morning: four factors combined",
+        "Afternoon: baked, branded, priced",
+        "Evening: added value realised"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_day_timeline_with_four_stations",
+        "elements": [
+          {
+            "type": "timeline_stage",
+            "id": "dawn",
+            "label": "Forgone ciabatta batch",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "morning",
+            "label": "Factors of production mix",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "afternoon",
+            "label": "Loaves branded and priced",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "evening",
+            "label": "Added value banked",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "glide_left_to_right_along_the_day_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 210,
+            "directive": "Place the dawn station with the forgone ciabatta card"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Grow the timeline links through the morning and afternoon stations"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Close the day at the evening station with the value bar full"
+          }
+        ]
+      },
+      "voiceover_script": "Follow one day at the bakery. At dawn, Maya weighs her limited options, chooses a bake and accepts its opportunity cost. Through the morning she combines land, labour, capital and enterprise. By afternoon the loaves are baked, branded and priced. At closing, the takings show the added value she created. That single day is business activity from start to finish.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "opportunity cost",
+        "factors of production",
+        "added value"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 230,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Calculate and Apply Added Value",
+      "on_screen_labels": [
+        "Special loaf price: £3.60",
+        "Bought-in ingredients: £1.50",
+        "Added value = £2.10",
+        "Name one lever to raise it further"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Loaf sells £3.60, ingredients £1.50",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Added value £2.10",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 2.1,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 230,
+            "directive": "Display the price and ingredient figures side by side"
+          },
+          {
+            "at_sec": 238,
+            "directive": "Light up the correct option and grow its bar"
+          },
+          {
+            "at_sec": 244,
+            "directive": "Flash the levers panel reminding viewers value can be raised"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. A special loaf sells for three pounds sixty, and the bought-in ingredients cost one pound fifty. Added value is selling price minus bought-in materials, so the answer is two pounds ten. Do not subtract wages, they come out of added value later. Which factor of production organised that bake, and can you name one way to lift added value again?",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "added value",
+        "bought-in materials",
+        "enterprise"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "A special loaf at Fern & Flour sells for £3.60. The bought-in ingredients cost £1.50 per loaf. What is the added value per loaf?",
+    "options": [
+      "£2.10",
+      "£3.60",
+      "£1.50",
+      "£5.10"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A £3.60 price bar animates in, a £1.50 red bought-in-materials segment is carved off it, and the remaining £2.10 segment lights up green while a small label reminds viewers that wages and rent are not deducted from added value."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

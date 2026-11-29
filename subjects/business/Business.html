@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en" class="h-full antialiased scroll-smooth">
 <head>
-<script src="../fresh-embed.js?v=2" data-site="business"></script>
-<link rel="stylesheet" href="../../gis-points.css?v=3">
-<script src="../../gis-points.js?v=5"></script>
+<script id="fresh-embed-boot" defer src="../fresh-embed.js?v=2" data-site="business"></script>
+<link rel="stylesheet" href="../../gis-points.css?v=3" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="../../gis-points.css?v=3"></noscript>
+<script id="gis-points-boot" defer src="../../gis-points.js?v=6"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EcBiz | IGCSE Business</title>
@@ -16,7 +17,7 @@
   <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Source+Serif+4:opsz,wght@8..60,400..700&display=swap" rel="stylesheet">
   <script>
     (function () {
       try {
@@ -29,24 +30,10 @@
     })();
   </script>
   <link rel="stylesheet" href="./style.css">
-  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./site.css?v=ecbizfix1">
   <script defer src="./js/core.js?v=balanced"></script>
-  <script defer src="./js/views/quiz.js?v=balanced"></script>
-  <script defer src="./js/views/paper1.js?v=balanced"></script>
-  <script defer src="./js/views/paper2.js?v=balanced"></script>
-  <script defer src="./js/views/checklist.js?v=balanced"></script>
-  <script defer src="./js/views/glossary.js"></script>
-  <script defer src="./js/views/lessons.js?v=balanced"></script>
-  <script defer src="./js/views/progress.js"></script>
-  <script defer src="./js/views/compare.js"></script>
-  <script defer src="./js/views/boss.js?v=balanced"></script>
-  <script defer src="./js/views/mocks.js"></script>
-  <script defer src="./js/views/misc.js?v=balanced"></script>
-  <script defer src="./js/views/extras.js"></script>
-  <script defer src="./js/views/ai-marker.js"></script>
-  <script defer src="./js/fast-load.js"></script>
-  <script defer src="./js/app.js?v=subject-header"></script>
-  <script defer src="./js/views/videos.js?v=13"></script>
+  <script defer src="./js/fast-load.js?v=ecbizlazy2"></script>
+  <script defer src="./js/app.js?v=ecbizlazy3"></script>
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
 </head>
 <body class="ecbiz-ledger min-h-full flex flex-col bg-[#FAF9F6] dark:bg-black text-[#1C1917] dark:text-white selection:bg-[#E2E8F0] selection:text-[#0F172A] transition-colors">

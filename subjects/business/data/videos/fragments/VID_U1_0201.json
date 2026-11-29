@@ -1,0 +1,597 @@
+{
+  "video_id": "VID_U1_0201",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.2.1",
+  "chapter_title": "Types of economic sector",
+  "video_title": "From Bean to Cafe: Mapping the Sectors of an Economy",
+  "target_duration_sec": 240,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Define the primary, secondary and tertiary sectors and classify firms into each one",
+    "Distinguish the private sector from the public sector by ownership and main aim",
+    "Explain that a single business may operate in more than one sector"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 27,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Bellgrove Needs Sorting",
+      "on_screen_labels": [
+        "Amara must record every firm",
+        "Similar work forms one sector",
+        "Farm, roastery and cafe",
+        "Three sectors in one town"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_town_hall",
+            "id": "hall",
+            "label": "Bellgrove town office",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_farm",
+            "id": "farm",
+            "label": "Hillside coffee farm",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_factory",
+            "id": "plant",
+            "label": "Roasting plant",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_cup",
+            "id": "cafe",
+            "label": "High street cafe",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_town_map_to_three_buildings",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show Amara spreading a town map on a desk"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Slide three glowing buildings into view one by one"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Highlight each building as the word sector stamps over it"
+          }
+        ]
+      },
+      "voiceover_script": "Meet Amara, who plans the town of Bellgrove. Every street holds different firms, and the council needs each one recorded by the kind of work it does. Businesses that do similar work form an economic sector. A coffee farm, a roasting plant and a busy cafe are three different sectors, and sorting them this way is the first step to planning roads, shops and work for the town.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "economic sector",
+        "primary sector",
+        "secondary sector",
+        "tertiary sector"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 27,
+      "end_sec": 53,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Three Sectors of Work",
+      "on_screen_labels": [
+        "Primary takes resources from nature",
+        "Secondary makes and builds",
+        "Tertiary sells and serves",
+        "Resources to finished product"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_three_stage_flow_chain",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "primary",
+            "label": "Primary sector",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "flow_node",
+            "id": "secondary",
+            "label": "Secondary sector",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "tertiary",
+            "label": "Tertiary sector",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_arrow",
+            "id": "path",
+            "label": "Follows the chain",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_three_stage_chain",
+        "visual_beats": [
+          {
+            "at_sec": 27,
+            "directive": "Grow the primary node and pop farm icons on it"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Slide the secondary node in and flash a factory"
+          },
+          {
+            "at_sec": 45,
+            "directive": "Trace the arrow to the tertiary node and light a till"
+          }
+        ]
+      },
+      "voiceover_script": "Think of production as a chain of three links. The primary sector extracts or harvests natural resources, like coffee beans, fish, coal and timber. The secondary sector manufactures and builds, turning raw materials into finished goods, such as roasting beans or constructing a factory. The tertiary sector sells products and provides services, from serving coffee in a cafe to running banks and transport.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "primary sector",
+        "secondary sector",
+        "tertiary sector"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 53,
+      "end_sec": 79,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Sort Bellgrove into Three Columns",
+      "on_screen_labels": [
+        "Farm, boats and quarry: primary",
+        "Roastery, bakery, builders: secondary",
+        "Shops, bank and cafe: tertiary",
+        "Judge each by its main work"
+      ],
+      "animation_directives": {
+        "layout": "unsorted_cards_morphing_into_three_labelled_columns",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "primary_col",
+            "label": "Primary column",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "org_node",
+            "id": "secondary_col",
+            "label": "Secondary column",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "tertiary_col",
+            "label": "Tertiary column",
+            "color": "#6C3483"
+          },
+          {
+            "type": "activity_card",
+            "id": "cards",
+            "label": "Business cards to sort",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_drop_of_each_card_into_its_column",
+        "visual_beats": [
+          {
+            "at_sec": 53,
+            "directive": "Scatter blank business cards across the top"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Slide the farm, boat and quarry cards into primary"
+          },
+          {
+            "at_sec": 72,
+            "directive": "Drop the factory and shop cards into secondary and tertiary"
+          }
+        ]
+      },
+      "voiceover_script": "Let us sort Bellgrove into three groups. Any business that takes resources from nature is primary, so the hillside coffee farm, the fishing boats and the quarry all belong here. Firms that make or build things are secondary, like the roastery, the bakery and the builders raising new flats. Everything left sells goods or gives a service, so the shops, the bank and the cafe are tertiary.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "primary sector",
+        "secondary sector",
+        "tertiary sector"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 79,
+      "end_sec": 107,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Private or Public: Who Owns It?",
+      "on_screen_labels": [
+        "Private owned by individuals",
+        "Public owned by the government",
+        "Private usually aims at profit",
+        "Public aims to provide services"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_private_right_public",
+        "elements": [
+          {
+            "type": "owner_icon",
+            "id": "private",
+            "label": "Private owners",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "owner_icon",
+            "id": "public",
+            "label": "Council owners",
+            "color": "#16A085"
+          },
+          {
+            "type": "aim_panel",
+            "id": "profit",
+            "label": "Aim: profit",
+            "color": "#C0392B"
+          },
+          {
+            "type": "aim_panel",
+            "id": "service",
+            "label": "Aim: service",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "slow_split_reveal_left_panel_then_right_panel",
+        "visual_beats": [
+          {
+            "at_sec": 79,
+            "directive": "Paint the left panel with a cafe and brewery"
+          },
+          {
+            "at_sec": 89,
+            "directive": "Slide the right panel in with a school and fire engine"
+          },
+          {
+            "at_sec": 99,
+            "directive": "Highlight the profit tag left and the service tag right"
+          }
+        ]
+      },
+      "voiceover_script": "Now split the town by who owns each business. The private sector is owned by individuals or shareholders, like the family cafe or a big brewery, and its usual aim is profit. The public sector is owned by central or local government, like the state school, the library and the fire service, and it exists to provide services paid for through taxation.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "private sector",
+        "public sector"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 107,
+      "end_sec": 135,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "One Bean Down Three Sectors",
+      "on_screen_labels": [
+        "Picked on the farm: primary",
+        "Roasted and packed: secondary",
+        "Served by a barista: tertiary",
+        "Same bean, all three sectors"
+      ],
+      "animation_directives": {
+        "layout": "three_layer_funnel_showing_one_product",
+        "elements": [
+          {
+            "type": "funnel_band",
+            "id": "farm",
+            "label": "Primary farm",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_band",
+            "id": "plant",
+            "label": "Secondary plant",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_band",
+            "id": "cafe",
+            "label": "Tertiary cafe",
+            "color": "#6C3483"
+          },
+          {
+            "type": "product_icon",
+            "id": "bean",
+            "label": "One coffee bean",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "vertical_scroll_following_the_bean_down",
+        "visual_beats": [
+          {
+            "at_sec": 107,
+            "directive": "Drop the glowing bean onto the top farm band"
+          },
+          {
+            "at_sec": 117,
+            "directive": "Grow the plant band as the bean is roasted and packed"
+          },
+          {
+            "at_sec": 127,
+            "directive": "Slide the bean into the cafe band and light the till"
+          }
+        ]
+      },
+      "voiceover_script": "Follow one coffee bean through all three sectors at Meridian Roasters. It begins in the soil, picked on the farm, which is primary. Next it is roasted, ground and packed in the plant, which is secondary. Finally a barista serves it in the cafe, which is tertiary. The same bean passes through every sector before it reaches your cup.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "primary sector",
+        "secondary sector",
+        "tertiary sector"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 135,
+      "end_sec": 163,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "One Firm That Spans All Three",
+      "on_screen_labels": [
+        "Two thousand sixteen: farm only",
+        "Two thousand nineteen: adds plant",
+        "Two thousand twenty two: adds cafes",
+        "One firm, three sectors"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_three_growth_stages",
+        "elements": [
+          {
+            "type": "timeline_step",
+            "id": "step1",
+            "label": "Farm years",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "timeline_step",
+            "id": "step2",
+            "label": "Plant years",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_step",
+            "id": "step3",
+            "label": "Cafe years",
+            "color": "#6C3483"
+          },
+          {
+            "type": "brand_badge",
+            "id": "meridian",
+            "label": "Meridian Roasters",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "steady_dolly_right_along_the_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 135,
+            "directive": "Draw the timeline and place the farm badge at start"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Grow a plant icon at the middle stage"
+          },
+          {
+            "at_sec": 155,
+            "directive": "Pop a cafe icon at the last stage and stack the three tags"
+          }
+        ]
+      },
+      "voiceover_script": "Here is the same firm as it grows over time. In two thousand sixteen Meridian only ran the hillside farm, a primary business. By two thousand nineteen it had opened a roasting plant, so it moved into secondary work. By two thousand twenty two its high street cafes added a service, making it tertiary as well. A single business can span all three sectors.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "primary sector",
+        "secondary sector",
+        "tertiary sector",
+        "economic sector"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 163,
+      "end_sec": 189,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is the Sector Model Enough?",
+      "on_screen_labels": [
+        "Helpful: shows what a firm does",
+        "Yet firms often cross sectors",
+        "It ignores private or public ownership",
+        "Use both divisions together"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Clear classification",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Firms cross sectors",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Weigh both divisions",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_panels",
+        "visual_beats": [
+          {
+            "at_sec": 163,
+            "directive": "Fill the green benefit panel with a tick"
+          },
+          {
+            "at_sec": 172,
+            "directive": "Fill the red limits panel and slide a crossing arrow"
+          },
+          {
+            "at_sec": 181,
+            "directive": "Tilt the balance scale to combine both sides"
+          }
+        ]
+      },
+      "voiceover_script": "So is sorting businesses into sectors helpful? Yes, it shows quickly what a firm mainly does and how it makes its money. But real businesses rarely fit one neat box, as Meridian proved. And the three sector model says nothing about ownership, so it cannot tell you whether a firm is private or public. Always combine both divisions when you describe a business.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "economic sector",
+        "private sector",
+        "public sector"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 189,
+      "end_sec": 215,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Why the State Supplies Services",
+      "on_screen_labels": [
+        "Some services matter to everyone",
+        "Private firms make little profit",
+        "Government steps in to supply",
+        "Funded through taxation for all"
+      ],
+      "animation_directives": {
+        "layout": "four_step_causal_chain_flow",
+        "elements": [
+          {
+            "type": "chain_step",
+            "id": "need",
+            "label": "Everyone needs it",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_step",
+            "id": "gap",
+            "label": "Low profit",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_step",
+            "id": "state",
+            "label": "State supplies",
+            "color": "#16A085"
+          },
+          {
+            "type": "chain_step",
+            "id": "tax",
+            "label": "Paid by tax",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "step_by_step_build_of_the_causal_chain",
+        "visual_beats": [
+          {
+            "at_sec": 189,
+            "directive": "Show a glowing street lamp and fire engine icon"
+          },
+          {
+            "at_sec": 198,
+            "directive": "Flash a low-profit tag that deters a private firm"
+          },
+          {
+            "at_sec": 207,
+            "directive": "Add the state and tax links to close the chain"
+          }
+        ]
+      },
+      "voiceover_script": "Why does the state run some businesses at all? Follow the chain. Some services matter to everyone, like street lighting and the fire service. Private firms may ignore them, because they make little profit. So the government steps in and supplies them to all, funded by taxation. That is exactly why these businesses sit in the public sector rather than the private one.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "public sector",
+        "private sector"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 215,
+      "end_sec": 240,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Name the Sector and Owner",
+      "on_screen_labels": [
+        "Making bars: secondary sector",
+        "Family-owned: private sector",
+        "Growing crops: primary sector",
+        "Selling to customers: tertiary"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Family chocolate factory",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four sector and owner pairs",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Secondary and private",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 215,
+            "directive": "Show a chocolate bar on a factory line"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Highlight the secondary and private option in green"
+          },
+          {
+            "at_sec": 233,
+            "directive": "Fade the other three options away"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test your understanding. Picture a family-owned factory in Bellgrove that makes chocolate bars. Making the bars is a manufacturing job, so it sits in the secondary sector, and because a family owns it, the firm is private. So which pair of labels is correct, sector and ownership? Decide, then watch the right answer light up.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "secondary sector",
+        "private sector",
+        "public sector"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "A family owns a factory in Bellgrove that makes chocolate bars. Which sector is this, and is the firm private or public?",
+    "options": [
+      "Secondary sector, private firm",
+      "Primary sector, private firm",
+      "Secondary sector, public firm",
+      "Tertiary sector, public firm"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A chocolate bar moves along a factory line, a green secondary-sector tag drops onto it, then a private-ownership icon lights beside a family label, while a small note reminds viewers that growing cocoa would be primary and a council-run factory would be public."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

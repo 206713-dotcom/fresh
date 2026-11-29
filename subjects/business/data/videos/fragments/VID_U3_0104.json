@@ -1,0 +1,793 @@
+{
+  "video_id": "VID_U3_0104",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.1.4",
+  "chapter_title": "Market segmentation",
+  "video_title": "One Market, Many Groups: Segmentation in Motion",
+  "target_duration_sec": 280,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Define market segmentation and name its bases: age, income, location, gender and lifestyle",
+    "Sort a customer market into segments using each of the five bases",
+    "Explain the advantages of segmenting a market for a business",
+    "Evaluate the disadvantages and extra costs of market segmentation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "One Jacket, Very Different Buyers",
+      "on_screen_labels": [
+        "Kestrel Kit outdoor wear",
+        "20,000 customers",
+        "One jacket, many different wants",
+        "Split the market into groups"
+      ],
+      "animation_directives": {
+        "layout": "shop_scene_left_with_animated_counter_right",
+        "elements": [
+          {
+            "type": "icon_shop",
+            "id": "shop",
+            "label": "Kestrel Kit outdoor wear",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "customers",
+            "label": "Customers",
+            "color": "#0B1F3A",
+            "from": 0,
+            "to": 20000,
+            "suffix": " buyers"
+          },
+          {
+            "type": "product_card",
+            "id": "jacket",
+            "label": "One waterproof jacket",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "paired_icons",
+            "id": "needs",
+            "label": "Bright and cheap versus warm and long",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "slow_push_in_from_crowd_to_single_jacket",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the Kestrel Kit shop and one jacket on a rail"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Run the customer counter up to twenty thousand buyers"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Split the crowd into two blocks of different wants"
+          }
+        ]
+      },
+      "voiceover_script": "Kestrel Kit sells one waterproof jacket to twenty thousand customers. Ask those customers what they want, and you hear twenty thousand answers. Teenagers want bright colours and a low price. Retired walkers want warmth and a longer cut. No single design pleases everyone, so the business splits its market into groups of similar buyers.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segment"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Five Bases of Segmentation",
+      "on_screen_labels": [
+        "Segmentation divides a market into groups",
+        "Similar needs inside each segment",
+        "Five bases: age, income, location, gender, lifestyle",
+        "Groups guide what is sold and how"
+      ],
+      "animation_directives": {
+        "layout": "whole_market_row_above_five_stacked_segment_rows",
+        "elements": [
+          {
+            "type": "segment_row",
+            "id": "age",
+            "label": "Age: 16 to 60 and over",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "segment_row",
+            "id": "income",
+            "label": "Income: what buyers can spend",
+            "color": "#16A085"
+          },
+          {
+            "type": "segment_row",
+            "id": "location",
+            "label": "Location: region, city, climate",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "segment_row",
+            "id": "gender",
+            "label": "Gender: men and women",
+            "color": "#6C3483"
+          },
+          {
+            "type": "segment_row",
+            "id": "lifestyle",
+            "label": "Lifestyle: how people live",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "steady_tilt_down_the_five_base_rows",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Place the whole market bar at the top of the frame"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Drop in the age, income and location rows one by one"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Add the gender and lifestyle rows and flash similar needs"
+          }
+        ]
+      },
+      "voiceover_script": "Market segmentation means dividing a market into groups of customers with similar needs or characteristics. Kestrel Kit uses five common bases. Age sorts buyers from sixteen to over sixty. Income measures what people earn and can spend. Location covers region, city or countryside and climate. Gender guides fit and sizing. Lifestyle looks at how people spend free time.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segmentation bases",
+        "segment"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 74,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Segmenting by Age",
+      "on_screen_labels": [
+        "16 to 24: 4,000 buyers",
+        "25 to 39: 7,000 buyers",
+        "40 to 59: 6,000 buyers",
+        "60 and over: 3,000 buyers",
+        "All four bands total 20,000"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_life_timeline_with_four_age_stations",
+        "elements": [
+          {
+            "type": "timeline_step",
+            "id": "band_16_24",
+            "label": "16 to 24: 4,000 buyers",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_step",
+            "id": "band_25_39",
+            "label": "25 to 39: 7,000 buyers",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_step",
+            "id": "band_40_59",
+            "label": "40 to 59: 6,000 buyers",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_step",
+            "id": "band_60_plus",
+            "label": "60 and over: 3,000 buyers",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "band_total",
+            "label": "Total 20,000 customers",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "lateral_track_along_the_age_timeline_left_to_right",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Draw the timeline and raise the first two age stations"
+          },
+          {
+            "at_sec": 57,
+            "directive": "Raise the third and fourth stations with their counts"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Add the four counts and close the total box at twenty thousand"
+          }
+        ]
+      },
+      "voiceover_script": "Age is the simplest base to read. Kestrel Kit counts four thousand customers aged sixteen to twenty four, seven thousand aged twenty five to thirty nine, six thousand aged forty to fifty nine and three thousand sixty and over. Each band buys differently. Younger buyers chase bright, cheap shells. Older walkers pay for warmth and easy zips.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segmentation by age"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 74,
+      "end_sec": 96,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Segmenting by Gender",
+      "on_screen_labels": [
+        "Women: 12,000 buyers",
+        "Men: 8,000 buyers",
+        "Same job to do: stay dry",
+        "Different cut, length and sizing",
+        "A few unisex designs remain"
+      ],
+      "animation_directives": {
+        "layout": "two_column_gender_comparison_with_shared_need_band",
+        "elements": [
+          {
+            "type": "comparison_column",
+            "id": "women",
+            "label": "Women: 12,000 buyers",
+            "color": "#6C3483"
+          },
+          {
+            "type": "comparison_column",
+            "id": "men",
+            "label": "Men: 8,000 buyers",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "shared_bar",
+            "id": "same_need",
+            "label": "Same need: keep dry",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "product_card",
+            "id": "unisex",
+            "label": "Unisex designs kept",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "split_wipe_from_women_column_to_men_column",
+        "visual_beats": [
+          {
+            "at_sec": 74,
+            "directive": "Build the two gender columns with their customer counts"
+          },
+          {
+            "at_sec": 82,
+            "directive": "Stretch the green need band across both columns"
+          },
+          {
+            "at_sec": 90,
+            "directive": "Swap two jacket blocks to show different fit and sizing"
+          }
+        ]
+      },
+      "voiceover_script": "Gender segmentation divides a market into men and women. Kestrel Kit sells to twelve thousand women and eight thousand men, which is the whole market of twenty thousand. Both groups want the same dryness in the rain. They want different cut, sleeve length and sizing, so the pattern team drafts two blocks. A few unisex designs stay in the range.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segmentation by gender"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 96,
+      "end_sec": 122,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Segmenting by Income",
+      "on_screen_labels": [
+        "Budget: 11,000 x £35 = £385,000",
+        "Mid tier: 6,000 x £75 = £450,000",
+        "Premium: 3,000 x £160 = £480,000",
+        "Three tiers total 20,000 buyers",
+        "Smallest group, biggest revenue"
+      ],
+      "animation_directives": {
+        "layout": "three_bar_revenue_chart_building_left_to_right",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "income_bars",
+            "label": "Revenue by income tier",
+            "color": "#1F6FEB",
+            "series": [
+              385000,
+              450000,
+              480000
+            ]
+          },
+          {
+            "type": "product_card",
+            "id": "budget_tier",
+            "label": "Budget: 11,000 x £35",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "product_card",
+            "id": "mid_tier",
+            "label": "Mid tier: 6,000 x £75",
+            "color": "#16A085"
+          },
+          {
+            "type": "product_card",
+            "id": "premium_tier",
+            "label": "Premium: 3,000 x £160",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "richest_bar",
+            "label": "3,000 buyers bring £480,000",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "rise_with_each_bar_then_hold_on_the_tallest",
+        "visual_beats": [
+          {
+            "at_sec": 96,
+            "directive": "Grow the budget bar to three hundred eighty five thousand"
+          },
+          {
+            "at_sec": 105,
+            "directive": "Grow the mid tier bar to four hundred fifty thousand"
+          },
+          {
+            "at_sec": 114,
+            "directive": "Grow the premium bar past both and tag it the richest"
+          }
+        ]
+      },
+      "voiceover_script": "Income segmentation groups buyers by what they earn and can afford. Three bars show it. Eleven thousand budget customers spend thirty five pounds each, so three hundred eighty five thousand pounds. Six thousand mid tier customers spend seventy five pounds each, giving four hundred fifty thousand. Three thousand premium customers spend one hundred sixty pounds each, giving four hundred eighty thousand. The smallest bar is the richest.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segmentation by income",
+        "segment size"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 122,
+      "end_sec": 146,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Segmenting by Location",
+      "on_screen_labels": [
+        "Group customers by where they live",
+        "Wet west: waterproof shells",
+        "Dry east: light windbreakers",
+        "City trips need packable jackets",
+        "Each branch stocks differently"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_with_region_cards",
+        "elements": [
+          {
+            "type": "cause_node",
+            "id": "place",
+            "label": "Where customers live",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cause_arrow",
+            "id": "conditions",
+            "label": "Weather, terrain and travel differ",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "product_card",
+            "id": "wet_west",
+            "label": "Wet west: waterproof shells",
+            "color": "#16A085"
+          },
+          {
+            "type": "product_card",
+            "id": "dry_east",
+            "label": "Dry east: light windbreakers",
+            "color": "#6C3483"
+          },
+          {
+            "type": "outcome_node",
+            "id": "branch_stock",
+            "label": "Branch stock mix changes",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "step_forward_along_the_chain_link_by_link",
+        "visual_beats": [
+          {
+            "at_sec": 122,
+            "directive": "Light the location node and grow two region cards"
+          },
+          {
+            "at_sec": 130,
+            "directive": "Run rain over the west card and wind over the east card"
+          },
+          {
+            "at_sec": 138,
+            "directive": "Flow both cards into the branch stock outcome node"
+          }
+        ]
+      },
+      "voiceover_script": "Location segmentation groups customers by where they live. Follow the chain of causes. Wet western Scotland needs heavy waterproof shells. Dry, flat eastern counties need light windbreakers. City buyers take short trips and want jackets that pack away. Because weather, terrain and travel differ by place, each branch receives a different stock mix.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segmentation by location"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 146,
+      "end_sec": 172,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Segmenting by Lifestyle",
+      "on_screen_labels": [
+        "Weekend walkers: 8,000",
+        "Daily runners: 7,000",
+        "Commuter cyclists: 5,000",
+        "Three columns total 20,000",
+        "Same rain, different priorities"
+      ],
+      "animation_directives": {
+        "layout": "single_customer_node_morphing_into_three_lifestyle_columns",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "all_buyers",
+            "label": "20,000 buyers",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "org_node",
+            "id": "walkers",
+            "label": "Weekend walkers: 8,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "runners",
+            "label": "Daily runners: 7,000",
+            "color": "#16A085"
+          },
+          {
+            "type": "org_node",
+            "id": "cyclists",
+            "label": "Commuter cyclists: 5,000",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_out_as_one_node_splays_into_three_branches",
+        "visual_beats": [
+          {
+            "at_sec": 146,
+            "directive": "Hold the single buyer node at the top of the chart"
+          },
+          {
+            "at_sec": 155,
+            "directive": "Morph it into three lifestyle columns with counts"
+          },
+          {
+            "at_sec": 164,
+            "directive": "Hang a fabric, hem and pocket icon on each column"
+          }
+        ]
+      },
+      "voiceover_script": "Lifestyle segmentation groups people by how they live and use their free time. Kestrel Kit sorts twenty thousand buyers into three columns. Eight thousand walk at weekends. Seven thousand run most days. Five thousand cycle to work. Runners want the lightest fabric, cyclists want reflective hems, and walkers want big pockets. Overlapping groups, different wants.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segmentation by lifestyle"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 172,
+      "end_sec": 198,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Combining Bases Into One Segment",
+      "on_screen_labels": [
+        "Start: 20,000 customers",
+        "Age 25 to 39: 7,000 left",
+        "City dwellers: 4,600 left",
+        "Daily runners: 2,800 left",
+        "2,800 is 14 per cent of the market"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_funnel_narrowing_to_one_segment",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "stage_market",
+            "label": "20,000 customers",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage_age",
+            "label": "Aged 25 to 39: 7,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage_location",
+            "label": "City dwellers: 4,600",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage_lifestyle",
+            "label": "Daily runners: 2,800",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "stage_share",
+            "label": "14 per cent of the market",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "descend_through_the_funnel_and_settle_on_the_final_band",
+        "visual_beats": [
+          {
+            "at_sec": 172,
+            "directive": "Pour the twenty thousand band into the wide funnel mouth"
+          },
+          {
+            "at_sec": 181,
+            "directive": "Sieve out the age band, then the city band"
+          },
+          {
+            "at_sec": 190,
+            "directive": "Drop the runner band and stamp fourteen per cent beside it"
+          }
+        ]
+      },
+      "voiceover_script": "Bases work best when combined. Start with twenty thousand customers. Keep the age group twenty five to thirty nine, and seven thousand remain. Keep the city dwellers, and four thousand six hundred are left. Keep those who run most days, and two thousand eight hundred remain. That is fourteen per cent of the market, defined by three bases at once.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segmentation bases",
+        "segment size"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 198,
+      "end_sec": 224,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Does the Segment Pay for Itself?",
+      "on_screen_labels": [
+        "Segment revenue = buyers x average spend",
+        "2,800 x £95 = £266,000",
+        "Separate range and stock: £190,000",
+        "Revenue above extra cost: £76,000"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_revenue_and_cost_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "segment_formula",
+            "label": "Buyers x average spend",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "segment_revenue",
+            "label": "Segment revenue",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 266000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "segment_cost",
+            "label": "Extra range and stock £190,000",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 190000,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "segment_surplus",
+            "label": "Revenue above extra cost",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 76000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "tight_zoom_onto_the_substitution_then_the_surplus_counter",
+        "visual_beats": [
+          {
+            "at_sec": 198,
+            "directive": "Show the formula panel and drop in two thousand eight hundred"
+          },
+          {
+            "at_sec": 207,
+            "directive": "Multiply by ninety five and run the revenue counter to two hundred sixty six thousand"
+          },
+          {
+            "at_sec": 216,
+            "directive": "Slide the cost bar under the revenue bar and reveal the seventy six thousand gap"
+          }
+        ]
+      },
+      "voiceover_script": "Before a business chases a segment, it tests whether the group pays. The runner segment spends ninety five pounds each. Two thousand eight hundred multiplied by ninety five equals two hundred sixty six thousand pounds of revenue. A separate lightweight range and the extra stock cost one hundred ninety thousand pounds. Revenue exceeds that cost by seventy six thousand pounds, so the segment pays.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "segment size",
+        "disadvantages of market segmentation"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 224,
+      "end_sec": 254,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Advantages and Disadvantages of Segmentation",
+      "on_screen_labels": [
+        "Advantage: marketing aimed at similar buyers",
+        "Advantage: products fit the group better",
+        "Disadvantage: research, design and stock costs",
+        "Disadvantage: one group is risky if needs change",
+        "Judge size of segment against its cost"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_advantages_right_red_disadvantages",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pros",
+            "label": "Focused marketing, better fit",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cons",
+            "label": "Research, design and stock costs",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "risk",
+            "label": "One segment, one big risk",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh segment size against cost",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "crossfade_between_panels_then_pull_back_to_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 224,
+            "directive": "Fill the green advantage panel with two short cards"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Fill the red disadvantage panel with three cost icons"
+          },
+          {
+            "at_sec": 244,
+            "directive": "Tilt the balance scale to show the extra revenue winning"
+          }
+        ]
+      },
+      "voiceover_script": "Now weigh both sides. Segmentation lets Kestrel Kit aim its marketing at people with similar needs, so less budget is wasted, and its products fit those buyers better. It also highlights a small group that spends heavily. The catch is cost. Each segment needs separate research, its own designs and extra stock, and betting on one group is risky if their needs change.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "advantages of market segmentation",
+        "disadvantages of market segmentation",
+        "market segmentation"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 254,
+      "end_sec": 280,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Bases, Benefits and Costs",
+      "on_screen_labels": [
+        "Five bases: age, income, location, gender, lifestyle",
+        "Advantage: marketing focus",
+        "Disadvantage: extra costs",
+        "Which option is the disadvantage?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_option_rows",
+        "elements": [
+          {
+            "type": "highlight_box",
+            "id": "recap_bases",
+            "label": "Age, income, location, gender, lifestyle",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "20,000 customers, five bases",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four options to sort",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "pro_tag",
+            "label": "Tag the advantages green",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con_tag",
+            "label": "Tag the cost row red",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "zoom_into_the_selected_option_row_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 254,
+            "directive": "Replay the five base rows as a compact recap strip"
+          },
+          {
+            "at_sec": 263,
+            "directive": "Show the four quiz options and tag three of them green"
+          },
+          {
+            "at_sec": 272,
+            "directive": "Light the remaining red option and grow its cost bar"
+          }
+        ]
+      },
+      "voiceover_script": "Quick check. Kestrel Kit sells to twenty thousand customers and sorts them by age, income, location, gender and lifestyle. That is market segmentation. The advantages are sharper marketing and products that fit. The disadvantages are extra research, design and stock costs. Read the four options and choose the one that names a disadvantage, not an advantage.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "market segmentation",
+        "advantages of market segmentation",
+        "disadvantages of market segmentation"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Kestrel Kit sells to 20,000 customers and is thinking about splitting them into segments by age, income, location, gender and lifestyle. Which option is a disadvantage of market segmentation?",
+    "options": [
+      "Each segment needs its own research, designs and extra stock",
+      "Marketing can be aimed at customers with similar needs",
+      "Products can be designed to fit one group better",
+      "It reveals smaller groups the business can serve well"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The four options appear as rows. Row one grows three red cost icons, a magnifier for research, a pencil for designs and a box for stock, and its cost bar rises while a tag reads adds cost. Rows two to four light up green one at a time and are tagged advantage. A balance scale tips towards the red row, and a closing caption repeats that the segment only pays if the extra revenue beats the extra cost, as it did for the 2,800 runner segment."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

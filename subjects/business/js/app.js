@@ -3,6 +3,85 @@
   "use strict";
   var EC = window.EC;
 
+  /* ------------------------------------------------------------------
+     Lazy view loader. Only core.js, app.js and fast-load.js are loaded
+     up front; each view script is fetched on first visit to that view
+     and cached. Hovering a nav tab warms the script early. The overview
+     stays baked into this file so first paint remains instant.
+     ------------------------------------------------------------------ */
+  var VIEW_SCRIPTS = {
+    quiz: './js/views/quiz.js?v=balanced', drill: './js/views/quiz.js?v=balanced',
+    challenge: './js/views/quiz.js?v=balanced', 'quick-quiz': './js/views/quiz.js?v=balanced',
+    practice: './js/views/paper1.js?v=ecbizfix3', paper1: './js/views/paper1.js?v=ecbizfix3',
+    paper2: './js/views/paper2.js?v=ecbizfix2',
+    checklist: './js/views/checklist.js?v=videos6',
+    glossary: './js/views/glossary.js',
+    lessons: './js/views/lessons.js?v=balanced',
+    progress: './js/views/progress.js?v=ecbizunit2',
+    compare: './js/views/compare.js',
+    'boss-battle': './js/views/boss.js?v=ecbizfix1', boss: './js/views/boss.js?v=ecbizfix1',
+    mocks: './js/views/mocks.js', 'ai-marker': './js/views/ai-marker.js',
+    videos: './js/views/videos.js?v=45',
+    misc: './js/views/misc.js?v=ecbizposter4', review: './js/views/misc.js?v=ecbizposter4',
+    sections: './js/views/misc.js?v=ecbizposter4', 'chapter-sheets': './js/views/misc.js?v=ecbizposter4',
+    archive: './js/views/misc.js?v=ecbizposter4', 'study-space': './js/views/misc.js?v=ecbizposter4',
+    achievements: './js/views/misc.js?v=ecbizposter4', avatar: './js/views/misc.js?v=ecbizposter4',
+    themes: './js/views/misc.js?v=ecbizposter4', flashcards: './js/views/misc.js?v=ecbizposter4',
+    extras: './js/views/extras.js', sources: './js/views/extras.js',
+    help: './js/views/extras.js', export: './js/views/extras.js',
+    dashboard: './js/views/progress.js?v=ecbizunit2', signin: './js/views/progress.js?v=ecbizunit2',
+    'sign-in': './js/views/progress.js?v=ecbizunit2', signup: './js/views/progress.js?v=ecbizunit2',
+    'sign-up': './js/views/progress.js?v=ecbizunit2', studyspace: './js/views/misc.js?v=ecbizposter3'
+  };
+  var loadedScripts = Object.create(null);
+  function loadViewScript(name) {
+    var url = VIEW_SCRIPTS[name];
+    if (!url) return Promise.resolve();
+    if (loadedScripts[name]) return loadedScripts[name];
+    var p = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = url; s.async = false;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { reject(new Error('Failed to load ' + name)); };
+      document.head.appendChild(s);
+    });
+    loadedScripts[name] = p;
+    p.catch(function () { delete loadedScripts[name]; });
+    return p;
+  }
+  function ensureView(name) {
+    if (EC.views[name] || !VIEW_SCRIPTS[name]) return;
+    loadViewScript(name).catch(function () {});
+  }
+  var SPINNER_HTML = '<div class="ec-view-loading p-8 flex items-center gap-3 text-[#57534E]" role="status" aria-live="polite">' +
+    '<span class="inline-block w-4 h-4 rounded-full border-2 border-current border-t-transparent animate-spin"></span>' +
+    '<span class="text-sm">Loading section…</span></div>';
+  var renderOriginal = EC.render;
+  EC.render = function () {
+    var target = EC.current();
+    if (EC.views[target.name] || !VIEW_SCRIPTS[target.name]) return renderOriginal.apply(EC, arguments);
+    var main = document.getElementById('main');
+    if (main) main.innerHTML = SPINNER_HTML;
+    loadViewScript(target.name).then(function () {
+      if (EC.current().name !== target.name) return;
+      renderOriginal.apply(EC, arguments);
+    }).catch(function (err) {
+      if (main && EC.current().name === target.name) {
+        main.innerHTML = '<div class="p-8 text-red-700">Could not load this section: ' + EC.esc(err.message) +
+          ' <button type="button" class="underline" onclick="location.reload()">Retry</button></div>';
+      }
+    });
+  };
+  EC.ensureView = ensureView;
+  document.addEventListener('pointerover', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('[data-nav], [data-ec-nav]');
+    if (t) ensureView(t.getAttribute('data-nav') || t.getAttribute('data-ec-nav'));
+  }, { passive: true });
+  document.addEventListener('focusin', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('[data-nav], [data-ec-nav]');
+    if (t) ensureView(t.getAttribute('data-nav') || t.getAttribute('data-ec-nav'));
+  });
+
   /* lucide-style icons, identical paths to the original bundle */
   var P = {
     bookOpen: '<path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>',
@@ -263,9 +342,16 @@
         var kind = overlayBtn.getAttribute('data-overlay');
         var api = kind === 'study-space' ? 'openStudySpaceWidget'
           : (kind === 'avatar' ? 'openAvatarCustomizer' : 'openAchievementsOverlay');
-        if (typeof EC[api] === 'function') {
-          try { EC[api](); return; } catch (e) {}
+        if (typeof EC[api] !== 'function') {
+          ensureView(kind);
+          var p = loadViewScript(kind);
+          p.then(function () {
+            if (typeof EC[api] === 'function') { try { EC[api](); return; } catch (e) {} }
+            EC.navigate(kind); window.scrollTo(0, 0);
+          }).catch(function () { EC.navigate(kind); window.scrollTo(0, 0); });
+          return;
         }
+        try { EC[api](); return; } catch (e) {}
         EC.navigate(kind);
         window.scrollTo(0, 0);
         return;
@@ -365,7 +451,9 @@
       });
       if (resourcesBtn) {
         var resourcesActive = ['glossary', 'archive', 'progress'].indexOf(name) >= 0;
-        resourcesBtn.classList.toggle('bg-[#0F2042]/10', resourcesActive);
+        /* Keep the Resources control light on desktop even while Progress is
+           the active view; the old translucent dark pill looked broken. */
+        resourcesBtn.classList.remove('bg-[#0F2042]/10');
         resourcesBtn.classList.toggle('text-[#0F2042]', resourcesActive);
         resourcesBtn.classList.toggle('font-semibold', resourcesActive);
       }
@@ -397,6 +485,10 @@
      (added by other builders) wins; otherwise the sections view is opened with
      the selected section so the breakdown is scoped correctly. */
   function openSectionDiagram(code, opener) {
+    if (typeof EC.openSectionDiagram !== 'function') {
+      ensureView('misc');
+      loadViewScript('misc').catch(function () {});
+    }
     if (typeof EC.openSectionDiagram === 'function') {
       try { EC.openSectionDiagram(code); return; } catch (e) {}
     }
@@ -516,6 +608,10 @@
     });
   }
   function openChapterSheet(code, opener) {
+    if (typeof EC.openChapterSheetOverlay !== 'function') {
+      ensureView('chapter-sheets');
+      loadViewScript('chapter-sheets').catch(function () {});
+    }
     if (typeof EC.openChapterSheetOverlay === 'function') {
       try { EC.openChapterSheetOverlay(code); return; } catch (e) {}
     }

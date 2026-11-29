@@ -1,0 +1,685 @@
+{
+  "video_id": "VID_U2_0301",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.3.1",
+  "chapter_title": "Why communication is important",
+  "video_title": "When the Message Has to Land",
+  "target_duration_sec": 230,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain why communication is important to a business",
+    "Describe methods of communication, including internal and external communication",
+    "Compare advantages and disadvantages of different methods of communication",
+    "Recommend and justify a suitable method of communication for a situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 23,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "A Busy Friday at Bramble Bakehouse",
+      "on_screen_labels": [
+        "Passing information and understanding",
+        "Two shops, fourteen staff",
+        "Every message must land on time",
+        "Bramble Bakehouse"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_bakery",
+            "id": "bakehouse",
+            "label": "Bramble Bakehouse kitchen",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "message_bubble",
+            "id": "order",
+            "label": "Wedding cake due at noon",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_route",
+            "id": "delivery",
+            "label": "Delivery van to the hotel",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "definition",
+            "label": "Communication: passing information and understanding",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_bakery_front_desk_to_busy_kitchen",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the bakery, its two shops and fourteen staff icons"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Fly a wedding-cake order note toward the kitchen and a van icon"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Light the definition box as message icons reach the right staff"
+          }
+        ]
+      },
+      "voiceover_script": "Priya owns Bramble Bakehouse, with fourteen employees across two shops. One busy Friday morning, a large wedding cake order must reach a hotel by noon, and two shifts must swap. Priya needs every message to reach the right person quickly. Communication means passing information and understanding from one person to another. Without it, orders slip and customers complain.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "communication",
+        "why communication is important"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 23,
+      "end_sec": 45,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Why Communication Matters",
+      "on_screen_labels": [
+        "Clear instructions, fewer mistakes",
+        "Shops coordinate deliveries",
+        "Customers get orders on time",
+        "Shared targets build teamwork"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_with_four_linking_nodes",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "instructions",
+            "label": "Clear instructions",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "mistakes",
+            "label": "Fewer wasted ingredients",
+            "color": "#16A085"
+          },
+          {
+            "type": "chain_node",
+            "id": "coordination",
+            "label": "Shops and vans coordinated",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "outcome",
+            "label": "Happy customers, motivated staff",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_pulling_the_chain_from_left_to_right",
+        "visual_beats": [
+          {
+            "at_sec": 23,
+            "directive": "Pop the first chain node and dim the rest"
+          },
+          {
+            "at_sec": 31,
+            "directive": "Light each arrow as mistakes fall and deliveries sync"
+          },
+          {
+            "at_sec": 39,
+            "directive": "Grow a teamwork bar joining staff icons to the target"
+          }
+        ]
+      },
+      "voiceover_script": "Good communication drives everything at Bramble Bakehouse. Clear instructions mean staff finish the right jobs, so fewer mistakes waste ingredients. Fast updates help the two shops coordinate deliveries, so customers receive orders on time. When Priya listens to her bakers' ideas, problems get solved sooner. Sharing targets also motivates staff, because people understand what the business is aiming for.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "why communication is important",
+        "instructions",
+        "coordination",
+        "teamwork"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 45,
+      "end_sec": 69,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Internal Communication Inside the Business",
+      "on_screen_labels": [
+        "Internal: inside the business",
+        "Owner to managers to staff",
+        "Staff update the manager",
+        "Colleagues coordinate daily"
+      ],
+      "animation_directives": {
+        "layout": "org_chart_morphing_into_two_way_message_arrows",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "owner",
+            "label": "Priya, the owner",
+            "color": "#6C3483"
+          },
+          {
+            "type": "org_node",
+            "id": "managers",
+            "label": "Two shop managers",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "team",
+            "label": "Bakers, drivers and counter staff",
+            "color": "#16A085"
+          },
+          {
+            "type": "message_arrow",
+            "id": "messages",
+            "label": "Targets, tasks and stock updates",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_org_chart_to_glowing_message_arrows",
+        "visual_beats": [
+          {
+            "at_sec": 45,
+            "directive": "Build the three-level org chart one row at a time"
+          },
+          {
+            "at_sec": 54,
+            "directive": "Morph static lines into pulsing message arrows both ways"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Add a same-level arrow from a driver to a shop counter"
+          }
+        ]
+      },
+      "voiceover_script": "Internal communication happens between people inside the business. Priya shares weekly targets with her two shop managers. The managers explain tasks to bakers and drivers, and staff tell managers when stock runs low. Colleagues also speak to each other, like a driver checking with a shop before leaving. Internal communication links everyone who works in the business.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "internal communication",
+        "communication methods"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 69,
+      "end_sec": 91,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Internal Versus External Communication",
+      "on_screen_labels": [
+        "Internal: employees and managers",
+        "External: customers, suppliers, bank",
+        "Emails, calls and letters outward",
+        "Advertising reaches new buyers"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_two_columns_with_central_business_badge",
+        "elements": [
+          {
+            "type": "column_panel",
+            "id": "internal",
+            "label": "Internal: inside the team",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "column_panel",
+            "id": "external",
+            "label": "External: beyond the business",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_row",
+            "id": "external_parties",
+            "label": "Customer, supplier, bank, food guide",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "badge",
+            "label": "Bramble Bakehouse at the centre",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "gentle_dolly_back_to_frame_both_columns_and_the_centre_badge",
+        "visual_beats": [
+          {
+            "at_sec": 69,
+            "directive": "Drop staff icons into the blue internal column"
+          },
+          {
+            "at_sec": 77,
+            "directive": "Send message icons outward from the badge to the gold column"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Flash a small advertisement card inside the external column"
+          }
+        ]
+      },
+      "voiceover_script": "External communication involves people outside the business. Bramble Bakehouse emails suppliers about flour deliveries, texts customers when a custom order is ready, and writes to the bank about a loan for a new oven. Advertising in a local food guide is external too. Internal communication runs the team. External communication builds every relationship beyond it.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "external communication",
+        "internal communication",
+        "communication methods"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 91,
+      "end_sec": 115,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Methods on Offer",
+      "on_screen_labels": [
+        "Face-to-face and phone",
+        "Email and letter",
+        "Memo and notice board",
+        "Video conference"
+      ],
+      "animation_directives": {
+        "layout": "central_hub_with_six_method_spokes",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "message",
+            "label": "The message to send",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "method_card",
+            "id": "spoken",
+            "label": "Face-to-face talk or phone call",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "method_card",
+            "id": "written",
+            "label": "Email or letter",
+            "color": "#16A085"
+          },
+          {
+            "type": "method_card",
+            "id": "group",
+            "label": "Memo or notice board",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "method_card",
+            "id": "screen",
+            "label": "Video conference",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "slow_orbit_around_the_hub_as_spokes_light_up",
+        "visual_beats": [
+          {
+            "at_sec": 91,
+            "directive": "Place the message hub at the centre of the bakery icon"
+          },
+          {
+            "at_sec": 100,
+            "directive": "Grow each method spoke with a matching sound-wave or page icon"
+          },
+          {
+            "at_sec": 108,
+            "directive": "Tag each card with speed, cost or record in small chips"
+          }
+        ]
+      },
+      "voiceover_script": "Businesses choose from many methods of communication. Face-to-face talks and phone calls are quick and allow instant feedback. Emails and letters leave a written record. Memos and notice boards pass simple messages to many staff at once. Video conferences connect people in different places without travel costs. The right choice depends on speed, cost and the message.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "methods of communication",
+        "feedback",
+        "written record"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 115,
+      "end_sec": 139,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Email Versus Face-to-Face",
+      "on_screen_labels": [
+        "Email: fast, cheap, recorded",
+        "Email: easy to ignore or misread",
+        "Face-to-face: trust and feedback",
+        "Face-to-face: nothing written down"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "email_pro",
+            "label": "Email: cheap, quick, keeps a record",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "email_con",
+            "label": "Email: can be ignored, tone lost",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "f2f_pro",
+            "label": "Face-to-face: instant questions",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "f2f_con",
+            "label": "Face-to-face: needs both people free",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_method_panels",
+        "visual_beats": [
+          {
+            "at_sec": 115,
+            "directive": "Slide an email card across with a green tick and a record icon"
+          },
+          {
+            "at_sec": 124,
+            "directive": "Grey the card in an unread inbox to show the drawback"
+          },
+          {
+            "at_sec": 132,
+            "directive": "Swap to two staff talking, with question bubbles and a missing page icon"
+          }
+        ]
+      },
+      "voiceover_script": "Take two common methods. Email is cheap, fast and leaves a record the reader can check later, but it can be ignored or misread, and tone is easily lost. A face-to-face conversation builds trust, allows instant questions and suits sensitive topics like a performance concern. Yet nothing is written down unless notes are taken.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "email",
+        "face-to-face communication",
+        "advantages",
+        "disadvantages"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 139,
+      "end_sec": 161,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Phone Call Versus Video Conference",
+      "on_screen_labels": [
+        "Phone: instant and simple",
+        "Phone: no documents on screen",
+        "Video call: faces and shared files",
+        "Judge the message, then the tool"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_with_judgement_scale_below",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "phone_side",
+            "label": "Phone: seconds to connect, two-way",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cost_panel",
+            "id": "phone_limit",
+            "label": "Phone: nothing to show or share",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "video_side",
+            "label": "Video: faces, documents, teamwork",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh speed, cost and the message",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tilt_down_from_the_two_panels_to_the_balance_scale",
+        "visual_beats": [
+          {
+            "at_sec": 139,
+            "directive": "Ring a phone icon and connect it to a supplier card"
+          },
+          {
+            "at_sec": 147,
+            "directive": "Swap to a video screen splitting faces and a shared document"
+          },
+          {
+            "at_sec": 155,
+            "directive": "Rock the scale until the message type tips the choice"
+          }
+        ]
+      },
+      "voiceover_script": "Now weigh two methods for distance. A phone call connects two people in seconds and suits quick checks with suppliers, but there are no visuals. A video conference adds faces and shared documents, helping teams in different cities solve problems together, yet it needs devices and a stable connection. Neither method is best always. Judge the message first.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "phone call",
+        "video conference",
+        "advantages",
+        "disadvantages"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 161,
+      "end_sec": 185,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "One Friday, Many Methods",
+      "on_screen_labels": [
+        "8 a.m. emails and a reply",
+        "9 a.m. supplier phone call",
+        "10 a.m. team face-to-face chat",
+        "2 p.m. bank report by email"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_day_timeline_with_four_method_markers",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "morning_email",
+            "label": "8 a.m. reading and replying to emails",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "supplier_call",
+            "label": "9 a.m. call to the flour supplier",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "team_chat",
+            "label": "10 a.m. five-minute kitchen chat",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "bank_report",
+            "label": "2 p.m. weekly report emailed to the bank",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "steady_left_to_right_tracking_along_the_day_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 161,
+            "directive": "Draw the day line from 8 a.m. to 2 p.m."
+          },
+          {
+            "at_sec": 168,
+            "directive": "Pop the inbox marker, then the supplier phone marker"
+          },
+          {
+            "at_sec": 175,
+            "directive": "Cluster staff icons at the kitchen chat marker"
+          },
+          {
+            "at_sec": 181,
+            "directive": "Fly the report email toward a bank icon at the day's end"
+          }
+        ]
+      },
+      "voiceover_script": "Watch one Friday at Bramble Bakehouse. At eight in the morning Priya reads overnight emails and replies to a customer complaint. At nine she phones a flour supplier about tomorrow's delivery. At ten the team gathers for a five-minute chat about the wedding cake. At two she emails a weekly report to the bank. One day, many methods.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "methods of communication",
+        "internal communication",
+        "external communication"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 185,
+      "end_sec": 207,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Choosing Under Pressure",
+      "on_screen_labels": [
+        "Urgent and needs discussion",
+        "Letter ruled out: too slow",
+        "Notice board ruled out: no reply",
+        "Meeting first, then a supplier call"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_method_funnel_with_ruled_out_cards",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "urgency",
+            "label": "Is it urgent?",
+            "color": "#C0392B"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "record",
+            "label": "Is a written record needed?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "discussion",
+            "label": "Does it need two-way discussion?",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "result_card",
+            "id": "choice",
+            "label": "Kitchen meeting, then a phone call",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_down_the_funnel_as_options_drop_away",
+        "visual_beats": [
+          {
+            "at_sec": 185,
+            "directive": "Pour four method cards into the funnel mouth"
+          },
+          {
+            "at_sec": 193,
+            "directive": "Eject the letter card at the urgency stage, too slow"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Eject the notice board at the discussion stage, then reveal the choice card"
+          }
+        ]
+      },
+      "voiceover_script": "Suppose a supplier phones at nine: tomorrow's flour delivery is cancelled. Priya must tell fourteen staff and find a new plan. She narrows her options. The message is urgent, so a letter is too slow. It needs discussion, so a notice board fails. She calls a quick meeting in the kitchen, then phones another supplier.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "recommend and justify a method",
+        "methods of communication",
+        "urgent messages"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 207,
+      "end_sec": 230,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Pick the Right Method",
+      "on_screen_labels": [
+        "Change a hotel delivery today",
+        "Letter: too slow",
+        "Notice board: internal only",
+        "Phone: instant, two-way, agreed"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Urgent hotel call: which method?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Letter, memo, email, phone call",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Phone call: instant and two-way",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_row",
+            "id": "criteria",
+            "label": "Speed, audience, feedback",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 207,
+            "directive": "Show the van, the cake and the hotel with a clock at noon"
+          },
+          {
+            "at_sec": 216,
+            "directive": "Grey out the letter, memo and email options one by one"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Light the phone option green as both parties confirm the change"
+          }
+        ]
+      },
+      "voiceover_script": "Time for the recap question. Bramble Bakehouse must move a cake delivery to a hotel this afternoon. Which method should Priya use to contact the hotel manager? A letter is too slow. A notice board only reaches her own staff. A phone call is instant and lets both sides agree the change, so it is the best choice. Weigh speed, audience and feedback before you pick a method.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "methods of communication",
+        "recommend and justify a method",
+        "external communication"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse must urgently rearrange a cake delivery with a hotel manager this afternoon. Which method of communication best suits this message?",
+    "options": [
+      "A phone call, because it is instant and allows immediate two-way discussion",
+      "A formal letter, because it keeps a written record",
+      "A memo pinned to the staff notice board",
+      "An email to the hotel's shared inbox, checked once a day"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The day timeline replays. A letter icon fades with the tag too slow, the memo and notice board icons grey out with the tag internal only, the email icon shows an unread badge with the tag may not be seen in time, and the phone icon lights up green with the tag instant and two-way as Priya and the hotel manager confirm the new delivery slot."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

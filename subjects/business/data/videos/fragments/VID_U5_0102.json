@@ -1,0 +1,668 @@
+{
+  "video_id": "VID_U5_0102",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.1.2",
+  "chapter_title": "The main sources of finance",
+  "video_title": "Where Does The Money Come From?",
+  "target_duration_sec": 278,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Sort the main sources of finance into internal and external",
+    "Compare the advantages and disadvantages of each source",
+    "Weigh the factors to consider when selecting a source",
+    "Recommend and justify a suitable source for a given business"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 28,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Where Will The Money Come From?",
+      "on_screen_labels": [
+        "New deck oven to buy",
+        "Internal: from inside the business",
+        "External: from outside the business",
+        "Cost, speed and risk differ"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_choice_node",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bakery",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "oven",
+            "label": "Deck oven",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "paired_icons",
+            "id": "inside_outside",
+            "label": "Internal versus external",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_bakery_to_fork_in_the_road",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a small bakery and a shiny new deck oven"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Split the screen into an inside-money icon and an outside-money icon"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Tag each side with cost, speed and risk labels"
+          }
+        ]
+      },
+      "voiceover_script": "Bramble Bakehouse wants to raise money for a new deck oven. Before choosing, ask one question. Should the cash come from inside the business, or from outside it? Every source fits one of these two families, and each carries its own cost, speed and risk. Let us map the main sources of finance and see which suit a growing bakery.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "sources of finance",
+        "internal sources",
+        "external sources"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 28,
+      "end_sec": 56,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Internal Sources Of Finance",
+      "on_screen_labels": [
+        "Owner's investment",
+        "Retained profit",
+        "Sale of unwanted assets",
+        "Releasing working capital",
+        "No interest, limited amounts"
+      ],
+      "animation_directives": {
+        "layout": "central_hub_branching_into_four_internal_paths",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "internal",
+            "label": "From inside the business",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "product_card",
+            "id": "owner",
+            "label": "Owner's investment",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "retained",
+            "label": "Retained profit",
+            "color": "#16A085"
+          },
+          {
+            "type": "product_card",
+            "id": "assets",
+            "label": "Sale of unwanted assets",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_hub_across_the_four_branches",
+        "visual_beats": [
+          {
+            "at_sec": 28,
+            "directive": "Place the internal hub at the centre of the board"
+          },
+          {
+            "at_sec": 37,
+            "directive": "Grow four branch cards one by one around the hub"
+          },
+          {
+            "at_sec": 46,
+            "directive": "Add a no-interest, limited-amount note across the bottom"
+          }
+        ]
+      },
+      "voiceover_script": "Internal sources come from within the business. First, the owner's own investment, injecting personal savings. Second, retained profit, earnings kept back instead of paid out. Third, selling unwanted assets, like an idle delivery van. Fourth, releasing working capital by cutting inventory or chasing receivables. These cost no interest, yet the amounts are limited by what the business already holds.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "internal sources",
+        "owner's investment",
+        "retained profit",
+        "sale of assets",
+        "working capital"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 56,
+      "end_sec": 84,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "External Sources Of Finance",
+      "on_screen_labels": [
+        "Long-term: shares, loans, leasing",
+        "Short-term: overdraft, trade credit",
+        "Venture capital and grants",
+        "Borrowed money must be repaid"
+      ],
+      "animation_directives": {
+        "layout": "two_tier_org_chart_morphing_external_sources",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "external",
+            "label": "From outside the business",
+            "color": "#6C3483"
+          },
+          {
+            "type": "org_node",
+            "id": "longterm",
+            "label": "Long-term sources",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "shortterm",
+            "label": "Short-term sources",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "repay",
+            "label": "Interest on borrowed money",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_top_node_to_both_tiers",
+        "visual_beats": [
+          {
+            "at_sec": 56,
+            "directive": "Build the external root node at the top"
+          },
+          {
+            "at_sec": 65,
+            "directive": "Drop long-term cards under the left tier and short-term cards under the right"
+          },
+          {
+            "at_sec": 74,
+            "directive": "Wrap a repayment note around the borrowed-money cards"
+          }
+        ]
+      },
+      "voiceover_script": "External sources come from outside. Long-term options include issuing shares, venture capital, a bank loan, hire purchase, leasing and government grants. Short-term options include a bank overdraft and trade credit from suppliers. Crowdfunding raises many small amounts online. Borrowed money must be repaid with interest, while share finance does not, but it can mean sharing ownership and control.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "external sources",
+        "share capital",
+        "venture capital",
+        "bank loan",
+        "crowdfunding"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 84,
+      "end_sec": 111,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Quick Short-Term External Fixes",
+      "on_screen_labels": [
+        "Bank overdraft: interest on what you use",
+        "Trade credit: pay suppliers later",
+        "Overdraft flexible but costly",
+        "Trade credit often free",
+        "Delay too long, upset suppliers"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_overdraft_right_trade_credit",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "overdraft",
+            "label": "Bank overdraft",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "trade_credit",
+            "label": "Trade credit",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "risk",
+            "label": "Cost and relationship risk",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_short_term_panels",
+        "visual_beats": [
+          {
+            "at_sec": 84,
+            "directive": "Fill the left overdraft panel with a flexible limit bar"
+          },
+          {
+            "at_sec": 93,
+            "directive": "Fill the right trade credit panel with a delayed invoice"
+          },
+          {
+            "at_sec": 102,
+            "directive": "Flash a red risk strip under both panels"
+          }
+        ]
+      },
+      "voiceover_script": "Meet the two quickest external fixes. A bank overdraft lets you spend past your balance up to a limit, paying interest only on what you use; it is flexible but expensive if it lasts. Trade credit means paying suppliers later than the invoice date, so it is often free, yet stretch it too far and you lose discounts and upset the supplier.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "bank overdraft",
+        "trade credit",
+        "short-term finance"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 111,
+      "end_sec": 139,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Hire Purchase Or Leasing?",
+      "on_screen_labels": [
+        "Cash price: £9,600",
+        "Hire purchase: 24 x £450 = £10,800, own it",
+        "Leasing: 24 x £320 = £7,680, return it",
+        "Hire purchase costs more, buys ownership"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cost_bars_right",
+        "elements": [
+          {
+            "type": "animated_counter",
+            "id": "hp_total",
+            "label": "Hire purchase total",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 10800,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "lease_total",
+            "label": "Leasing total",
+            "color": "#16A085",
+            "from": 0,
+            "to": 7680,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "cash",
+            "label": "Cash price £9,600",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Monthly payment x number of months",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_two_total_cost_counters",
+        "visual_beats": [
+          {
+            "at_sec": 111,
+            "directive": "Show the cash price bar for the oven at nine thousand six hundred"
+          },
+          {
+            "at_sec": 120,
+            "directive": "Grow the hire purchase counter to ten thousand eight hundred and tag own it"
+          },
+          {
+            "at_sec": 129,
+            "directive": "Grow the leasing counter to seven thousand six hundred eighty and tag return it"
+          }
+        ]
+      },
+      "voiceover_script": "Now compare two ways to get the oven without paying the full cash price. Hire purchase: twenty-four payments of four hundred fifty pounds each totals ten thousand eight hundred pounds, and you own the oven at the end. Leasing: twenty-four payments of three hundred twenty pounds totals seven thousand six hundred eighty pounds, but you hand the oven back. Leasing is cheaper each month, yet buys you nothing.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "hire purchase",
+        "leasing",
+        "external sources",
+        "cost of finance"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 139,
+      "end_sec": 167,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Debt Costs Interest, Equity Costs Control",
+      "on_screen_labels": [
+        "Bank loan: pay interest and repay",
+        "Bank loan: owner keeps control",
+        "Shares: no forced repayments",
+        "Shares: dividends and shared control"
+      ],
+      "animation_directives": {
+        "layout": "two_horizontal_causal_chains_side_by_side",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "debt",
+            "label": "Borrow money",
+            "color": "#C0392B"
+          },
+          {
+            "type": "decision_node",
+            "id": "equity",
+            "label": "Sell shares",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "interest",
+            "label": "Interest and repayments",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "control",
+            "label": "Ownership and control",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_both_chains_to_their_outcomes",
+        "visual_beats": [
+          {
+            "at_sec": 139,
+            "directive": "Start the left debt chain from a bank loan node"
+          },
+          {
+            "at_sec": 148,
+            "directive": "Link the left chain to interest and kept control"
+          },
+          {
+            "at_sec": 157,
+            "directive": "Run the right share chain to dividends and shared control"
+          }
+        ]
+      },
+      "voiceover_script": "Follow the consequences of the two big external routes. Borrowing, say a bank loan, means paying interest and repaying on schedule, but the owner keeps full control. Issuing shares avoids mandatory repayments, because there is no loan to service, but new shareholders expect dividends and a say in decisions. So debt costs interest, while equity can cost a slice of ownership.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "bank loan",
+        "share capital",
+        "interest",
+        "control"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 167,
+      "end_sec": 194,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Crowdfunding: Weigh It Up",
+      "on_screen_labels": [
+        "Cash from many people online",
+        "Tests demand, builds loyal customers",
+        "Platform fees and heavy promotion",
+        "Funds released only if target is hit"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Advantages of crowdfunding",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Disadvantages of crowdfunding",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 167,
+            "directive": "Fill the green benefit panel with cash and customer icons"
+          },
+          {
+            "at_sec": 176,
+            "directive": "Fill the red limitation panel with fee and target icons"
+          },
+          {
+            "at_sec": 185,
+            "directive": "Tilt the balance scale to show both sides matter"
+          }
+        ]
+      },
+      "voiceover_script": "Crowdfunding raises small amounts from many people online, often before a product even launches. The advantages are real: it brings in cash, tests demand and builds a community of loyal customers at once. The disadvantages bite too. You pay platform fees, you must promote the campaign hard, and most sites only release the money if you hit your target.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "crowdfunding",
+        "advantages",
+        "disadvantages"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 194,
+      "end_sec": 222,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Factors To Consider When Selecting",
+      "on_screen_labels": [
+        "Amount needed and for how long",
+        "Total cost: interest and fees",
+        "Speed of receiving the cash",
+        "Risk to assets and control",
+        "Existing debt levels"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_five_weighting_levers",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "factor_bars",
+            "label": "Factor weights",
+            "color": "#1F6FEB",
+            "series": [
+              5,
+              4,
+              3,
+              4,
+              2
+            ]
+          },
+          {
+            "type": "lever_panel",
+            "id": "levers",
+            "label": "Selection factors",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "match",
+            "label": "Best fit for the situation",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_rising_weight_bars",
+        "visual_beats": [
+          {
+            "at_sec": 194,
+            "directive": "Light up each selection-factor lever in turn"
+          },
+          {
+            "at_sec": 203,
+            "directive": "Raise the weight bars as each factor is ranked"
+          },
+          {
+            "at_sec": 212,
+            "directive": "Highlight the source that best fits the weighted factors"
+          }
+        ]
+      },
+      "voiceover_script": "How do you choose? Weigh the factors that matter. How much do you need, and for how long? What is the total cost, including interest or fees? How quickly must the cash arrive? Will it put assets or control at risk? Does the business already carry heavy debt? Rank these factors, then the best source for your situation usually stands out.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "factors to consider",
+        "cost of finance",
+        "risk",
+        "selecting a source"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 222,
+      "end_sec": 250,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Recommending A Mix For Bramble",
+      "on_screen_labels": [
+        "Need: £9,600 for the oven",
+        "Retained profit £3,500 + owner £2,000",
+        "Sale of old fridge £1,100",
+        "Gap £3,000 filled by a bank loan"
+      ],
+      "animation_directives": {
+        "layout": "funnel_narrowing_from_all_sources_to_one_plan",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "internal_free",
+            "label": "Use free internal money first",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "keep_control",
+            "label": "Avoid losing control",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "match_length",
+            "label": "Match long-term need",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "plan",
+            "label": "Loan tops up internal cash",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_zoom_down_the_funnel_to_the_final_plan",
+        "visual_beats": [
+          {
+            "at_sec": 222,
+            "directive": "Pour every possible source into the wide funnel mouth"
+          },
+          {
+            "at_sec": 231,
+            "directive": "Filter out share finance and overdrafts as each rule triggers"
+          },
+          {
+            "at_sec": 240,
+            "directive": "Drop the chosen mix at the base with running totals"
+          }
+        ]
+      },
+      "voiceover_script": "Apply this to Bramble Bakehouse, which needs nine thousand six hundred pounds for the oven. Start with free internal money: retained profit of three thousand five hundred, plus the owner's two thousand, plus eleven hundred from selling an old fridge, giving six thousand six hundred. That leaves a three thousand gap. A small bank loan fills it over several years, cheaper than an overdraft, so Bramble keeps full control.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "recommend and justify",
+        "retained profit",
+        "bank loan",
+        "internal sources"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 250,
+      "end_sec": 278,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Internal Or External?",
+      "on_screen_labels": [
+        "Two families: internal and external",
+        "Retained profit is internal",
+        "Overdraft, trade credit, grant are external",
+        "Which one is internal?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_row",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which source is internal?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Retained profit",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 250,
+            "directive": "Sort all the named sources into two internal and external columns"
+          },
+          {
+            "at_sec": 259,
+            "directive": "Reveal the four quiz options in a single row"
+          },
+          {
+            "at_sec": 268,
+            "directive": "Light up retained profit as the only internal choice"
+          }
+        ]
+      },
+      "voiceover_script": "Quick check. Sources sit in two families: internal, from inside the business, and external, from outside. Owner's investment, retained profit, selling assets and releasing working capital are internal. Shares, venture capital, loans, overdrafts, leasing, hire purchase, trade credit, grants and crowdfunding are external. Here is the question: Bramble lists four sources, and one of them is internal. Which one? Think, then watch the answer glow.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "internal sources",
+        "external sources",
+        "retained profit"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse lists four sources of finance. Which one is an internal source?",
+    "options": [
+      "Bank overdraft",
+      "Retained profit",
+      "Trade credit",
+      "Government grant"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "Two columns build side by side, internal on the left and external on the right. Bank overdraft, trade credit and government grant slide into the external column, then retained profit lifts into the internal column and glows green, reminding viewers it is profit kept back inside the business rather than paid to owners."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

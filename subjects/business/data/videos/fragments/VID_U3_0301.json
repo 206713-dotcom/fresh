@@ -1,0 +1,722 @@
+{
+  "video_id": "VID_U3_0301",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.3.1",
+  "chapter_title": "Product",
+  "video_title": "Visualising Brand, Packaging and the Product Life Cycle",
+  "target_duration_sec": 268,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the importance of brand image and the role of packaging",
+    "Weigh the advantages and disadvantages of developing new products",
+    "Interpret a product life cycle diagram and identify its four stages",
+    "Recommend and justify an extension strategy for a product in maturity"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Orchard Fizz Has Stalled",
+      "on_screen_labels": [
+        "Wrenfield Drinks: Orchard Fizz",
+        "Brown glass bottle, three years old",
+        "Sales stalled, rival can winning",
+        "Brand, packaging and life cycle"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_drink_scene_right_problem_labels",
+        "elements": [
+          {
+            "type": "icon_bottle",
+            "id": "orchard",
+            "label": "Orchard Fizz brown bottle",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "shelf_row",
+            "id": "shelf",
+            "label": "Rival cans on the shelf",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "sales",
+            "label": "Sales this year",
+            "color": "#C0392B",
+            "from": 100,
+            "to": 86,
+            "suffix": " index"
+          },
+          {
+            "type": "warning_box",
+            "id": "problem",
+            "label": "Shoppers walk past",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_push_from_the_bottle_to_the_crowded_shelf",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the Wrenfield Drinks workbench and the finished brown bottle"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Slide in three bright rival cans and drop the sales counter from one hundred to eighty-six"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Freeze on a shopper reaching past Orchard Fizz and flash the problem label"
+          }
+        ]
+      },
+      "voiceover_script": "Meet Wrenfield Drinks, a small maker of Orchard Fizz, a sparkling apple drink in a brown glass bottle. For three years it sold well. Now sales have stalled. Shoppers pick a rival's bright can, and Orchard Fizz looks tired on the shelf. The owner faces a real problem: keep the product relevant or watch it fade. Brand image, packaging and the product life cycle hold the clues.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "product",
+        "brand image",
+        "packaging",
+        "product life cycle"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 53,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Why Brand Image Matters",
+      "on_screen_labels": [
+        "Brand image: what buyers think",
+        "Strong: trust, loyalty, premium",
+        "Weak: lost on the shelf",
+        "Built by quality and identity"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_strong_brand_right_weak_brand",
+        "elements": [
+          {
+            "type": "brand_badge",
+            "id": "strong",
+            "label": "Trusted brand badge",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "brand_badge",
+            "id": "weak",
+            "label": "Faded unknown badge",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "customer_row",
+            "id": "loyal",
+            "label": "Repeat buyers return",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "identity",
+            "label": "Quality and clear identity",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "dolly_out_from_the_two_badges_to_show_shelf_position",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Grow a bright trusted badge on the left and a faded badge on the right"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Send repeat buyer icons back to the trusted badge"
+          },
+          {
+            "at_sec": 45,
+            "directive": "Show the faded badge disappearing among louder rivals"
+          }
+        ]
+      },
+      "voiceover_script": "Brand image is what customers think and feel about a brand. A strong image built on quality, reliability and a clear identity makes Orchard Fizz easy to spot and easy to trust. Buyers pay again and recommend it to friends. A weak image leaves the drink invisible beside louder rivals. That is why image matters: it shapes loyalty, supports a premium price and keeps repeat sales when competition grows.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "brand image",
+        "customer loyalty",
+        "brand identity"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 53,
+      "end_sec": 80,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Three Jobs for the Packaging",
+      "on_screen_labels": [
+        "Protect the drink",
+        "Stand out on the shelf",
+        "Inform the shopper",
+        "Build image and value"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_three_stage_packaging_flow",
+        "elements": [
+          {
+            "type": "icon_bottle",
+            "id": "bottle",
+            "label": "Sealed brown bottle",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "shelf_spotlight",
+            "id": "spotlight",
+            "label": "Colour and shape stand out",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "label_card",
+            "id": "label",
+            "label": "Name and product information",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "value",
+            "label": "Image and perceived value",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_three_packaging_jobs",
+        "visual_beats": [
+          {
+            "at_sec": 53,
+            "directive": "Place the sealed bottle at the start of the flow and shield it from a spill icon"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Move the bottle under a shelf spotlight and compare it with a bright rival can"
+          },
+          {
+            "at_sec": 72,
+            "directive": "Zoom into the label, then connect all three jobs to the image and value box"
+          }
+        ]
+      },
+      "voiceover_script": "Packaging does more than hold the drink. First, a strong, sealed bottle protects Orchard Fizz from damage and spills. Second, colour and shape make it recognisable at a glance on a crowded shelf. Third, the label carries the brand name and the information shoppers need. These jobs build image and add perceived value. Wrenfield's brown bottle fails the second job, because the rival's can is easier to notice.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "packaging",
+        "brand image",
+        "product differentiation"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 80,
+      "end_sec": 107,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Should Wrenfield Develop a New Product?",
+      "on_screen_labels": [
+        "Advantage: replace a fading product",
+        "Advantage: new sales and markets",
+        "Risk: high cost before sales",
+        "Risk: steals existing buyers"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_gains_right_red_risks_with_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "gains",
+            "label": "New markets and higher sales",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "riskspread",
+            "label": "Risk spread, ahead of rivalry",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "costs",
+            "label": "Research and launch costs",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "failure",
+            "label": "Failure and lost buyers",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh opportunity against cost",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "crossfade_between_gain_and_risk_panels_then_settle_on_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 80,
+            "directive": "Fill the green gains panel with a new market map and rising sales bars"
+          },
+          {
+            "at_sec": 90,
+            "directive": "Fill the red risks panel with cost icons and a crossed out failed drink"
+          },
+          {
+            "at_sec": 100,
+            "directive": "Tilt the scale to show that opportunity is not certainty"
+          }
+        ]
+      },
+      "voiceover_script": "Developing new products can replace a fading line, open fresh markets and lift sales and profit. It also spreads risk and keeps a business ahead of changing tastes. The other side costs money. Research, design, equipment and launch campaigns must be paid before a single sale. Many new products fail, and a new drink could steal buyers from Orchard Fizz instead of adding them. Innovation brings opportunity, not certainty.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "new product development",
+        "advantages and disadvantages",
+        "risk"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 107,
+      "end_sec": 135,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "The Four Product Life Cycle Stages",
+      "on_screen_labels": [
+        "Introduction: low sales, high costs",
+        "Growth: sales rise fast",
+        "Maturity: sales peak, rivals fight",
+        "Decline: sales and profit fall"
+      ],
+      "animation_directives": {
+        "layout": "single_sales_curve_revealed_across_four_stage_bands",
+        "elements": [
+          {
+            "type": "life_cycle_curve",
+            "id": "curve",
+            "label": "Product life cycle curve",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "stage_band",
+            "id": "intro",
+            "label": "Introduction band",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "stage_band",
+            "id": "growth",
+            "label": "Growth band",
+            "color": "#16A085"
+          },
+          {
+            "type": "stage_band",
+            "id": "maturity",
+            "label": "Maturity band",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "stage_band",
+            "id": "decline",
+            "label": "Decline band",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "travel_along_the_curve_as_each_stage_band_ignites",
+        "visual_beats": [
+          {
+            "at_sec": 107,
+            "directive": "Draw the curve rising slowly through the introduction band"
+          },
+          {
+            "at_sec": 117,
+            "directive": "Steepen the line through growth, then flatten it across maturity"
+          },
+          {
+            "at_sec": 127,
+            "directive": "Bend the curve down into decline and label the falling sales and profit"
+          }
+        ]
+      },
+      "voiceover_script": "Every product has a life cycle. In introduction, sales start low and costs are high because buyers must be told about the drink. In growth, sales climb quickly and profit begins to arrive. In maturity, sales peak, competition is fierce and profit starts to slip. In decline, sales and profit fall as tastes change or rivals win over customers. The curve rises, flattens, then drops.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "product life cycle",
+        "introduction",
+        "growth",
+        "maturity",
+        "decline"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 135,
+      "end_sec": 162,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Read the Shape, Not Just the Labels",
+      "on_screen_labels": [
+        "X axis: time in years",
+        "Y axis: sales volume",
+        "Steep rise: growth",
+        "Flat top: maturity",
+        "Fall: decline"
+      ],
+      "animation_directives": {
+        "layout": "graph_axes_build_with_moving_stage_marker",
+        "elements": [
+          {
+            "type": "line_graph",
+            "id": "plc_graph",
+            "label": "Sales over time",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "axis_label",
+            "id": "time_axis",
+            "label": "Time in years",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "axis_label",
+            "id": "sales_axis",
+            "label": "Sales volume",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "stage_marker",
+            "id": "marker",
+            "label": "Where is Orchard Fizz?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "reading",
+            "label": "Slope tells you the stage",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "pan_from_the_axes_to_the_flat_top_then_zoom_into_the_marker",
+        "visual_beats": [
+          {
+            "at_sec": 135,
+            "directive": "Draw the time and sales axes, then plot the four stage curve"
+          },
+          {
+            "at_sec": 144,
+            "directive": "Move the marker up the steep growth slope and stop it on the flat maturity top"
+          },
+          {
+            "at_sec": 154,
+            "directive": "Trace the falling slope with a red arrow and flash the slope-reading rule"
+          }
+        ]
+      },
+      "voiceover_script": "Now read the diagram, not just the labels. The horizontal axis is time; the vertical axis is sales. Watch the curve. A steep upward slope means growth, so Orchard Fizz was there in year two. A flat top means maturity, where it sits now. A sustained downward slope means decline, which comes next if nothing changes. You read the shape first, then choose the response.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "product life cycle diagram",
+        "interpretation",
+        "maturity",
+        "decline"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 162,
+      "end_sec": 189,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Four Extension Routes",
+      "on_screen_labels": [
+        "New markets: gyms and cafes",
+        "New uses: a mixer",
+        "Adapt product or packaging",
+        "More advertising and promotion"
+      ],
+      "animation_directives": {
+        "layout": "four_route_funnel_narrowing_back_to_one_product",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "markets",
+            "label": "Route one: new markets",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "uses",
+            "label": "Route two: new uses",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "adapt",
+            "label": "Route three: adapt product or pack",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "promotion",
+            "label": "Route four: more promotion",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "lift",
+            "label": "Sales lift again",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "descending_zoom_through_the_four_routes_to_the_lift_box",
+        "visual_beats": [
+          {
+            "at_sec": 162,
+            "directive": "Drop four labelled route cards into the top of the funnel"
+          },
+          {
+            "at_sec": 171,
+            "directive": "Light each route in turn and draw icons for gyms, a mixer, a can and an advert"
+          },
+          {
+            "at_sec": 181,
+            "directive": "Merge the routes at the funnel outlet and push the sales line upwards"
+          }
+        ]
+      },
+      "voiceover_script": "An extension strategy delays decline without inventing a brand new drink. Wrenfield has four routes. It can sell Orchard Fizz in new markets, such as gyms and cafes. It can promote a new use, perhaps as a mixer. It can adapt the product or its packaging, swapping the brown bottle for a bright recyclable can. Or it can increase advertising and sales promotion. Each route aims to lift sales.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "extension strategies",
+        "new markets",
+        "new uses",
+        "packaging adaptation",
+        "sales promotion"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 189,
+      "end_sec": 216,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Do Extensions Really Work?",
+      "on_screen_labels": [
+        "Advantage: reuse a known brand",
+        "Advantage: cheaper than a launch",
+        "Limit: gains may be temporary",
+        "Limit: copies and extra cost"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "known",
+            "label": "Existing brand awareness",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "cheaper",
+            "label": "Cheaper than a new launch",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "temporary",
+            "label": "Temporary sales lift",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "copies",
+            "label": "Rivals copy, relaunch costs",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "verdict",
+            "label": "Buys time, not a cure",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_benefit_and_limit_panels",
+        "visual_beats": [
+          {
+            "at_sec": 189,
+            "directive": "Fill the green panels with a familiar badge and a small cost bar"
+          },
+          {
+            "at_sec": 198,
+            "directive": "Fill the red panels with a sales bump that fades and a rival copying the can"
+          },
+          {
+            "at_sec": 208,
+            "directive": "Tilt the scale and stamp the phrase buys time, not a cure"
+          }
+        ]
+      },
+      "voiceover_script": "Extensions look attractive because they reuse a known brand, cost less than a full launch and buy time while a new product is developed. They can push the curve back up and keep sales steady. But the gain may be temporary, and a relaunch costs money. Rivals copy the idea, and forced promotion can weaken the brand. An extension buys time, not a permanent cure.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "extension strategies",
+        "advantages and disadvantages",
+        "evaluation"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 216,
+      "end_sec": 242,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Recommend and Justify a Route",
+      "on_screen_labels": [
+        "Problem: flat sales, dull bottle",
+        "Choose: new can and new use",
+        "Why: shelf appeal, lower cost",
+        "Check: rivals may copy"
+      ],
+      "animation_directives": {
+        "layout": "four_link_chain_from_problem_to_monitored_outcome",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "problem",
+            "label": "Flat sales at maturity",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "choice",
+            "label": "Bright can and mixer use",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "reason",
+            "label": "Known brand, lower cost",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "chain_node",
+            "id": "check",
+            "label": "Monitor copied designs",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "recommendation",
+            "label": "Recommended extension",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "follow_the_chain_left_to_right_then_pull_back_to_the_recommendation",
+        "visual_beats": [
+          {
+            "at_sec": 216,
+            "directive": "Link the flat sales node to the dull brown bottle image"
+          },
+          {
+            "at_sec": 225,
+            "directive": "Swap the bottle for a bright recyclable can and add a mixer glass beside it"
+          },
+          {
+            "at_sec": 235,
+            "directive": "Show the lower cost bar, then add a monitor icon as rivals appear"
+          }
+        ]
+      },
+      "voiceover_script": "So what should Wrenfield do? Its sales have flattened at maturity and the brown bottle is the visible problem. Recommend adapting the packaging into a bright recyclable can, then promote the drink's new use as a mixer, supported by more advertising. This attacks the shelf problem directly, keeps the existing brand name and costs far less than a new product. Monitor sales, because rivals may copy.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "extension strategies",
+        "recommend and justify",
+        "product life cycle",
+        "brand image"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 242,
+      "end_sec": 268,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Read the Stage, Choose the Action",
+      "on_screen_labels": [
+        "Sales high but flat",
+        "Rivals have copied",
+        "Profit beginning to fall",
+        "Stage plus action?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_curve_marker_and_option_row",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Flat sales, copied bottle, falling profit",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "life_cycle_curve",
+            "id": "curve",
+            "label": "Curve with a maturity marker",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four stage and action options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Maturity with an extension",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_maturity_marker_then_pull_back_to_the_options",
+        "visual_beats": [
+          {
+            "at_sec": 242,
+            "directive": "Display Orchard Fizz figures and the four stage and action options"
+          },
+          {
+            "at_sec": 251,
+            "directive": "Place the marker on the flat top of the curve and light the maturity with extension option"
+          },
+          {
+            "at_sec": 261,
+            "directive": "Fade the three wrong options and draw a small upward extension bump"
+          }
+        ]
+      },
+      "voiceover_script": "Final check. Orchard Fizz still sells well, but its sales have stopped growing and rivals have copied the bottle. Profit has begun to fall. Which stage is it in, and what should Wrenfield do? Read the shape of the curve, then pick the option that fits. Is it a new introduction, growth, maturity with an extension, or decline with a price rise?",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "product life cycle",
+        "maturity",
+        "extension strategies",
+        "recommend and justify"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Orchard Fizz has high but flat sales, rivals have copied its bottle and profit has started to fall. Which product life cycle stage is it in, and which response fits?",
+    "options": [
+      "Maturity; use an extension strategy such as adapting the packaging or promoting a new use",
+      "Introduction; cut advertising and wait for sales to grow",
+      "Growth; withdraw the product and launch a completely new drink",
+      "Decline; raise the price to restore profit on each bottle"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The sales curve rises, then flattens at a high plateau where the Orchard Fizz marker sits, with a small profit line starting to dip. The maturity with extension option lights green and a bright new can gives the flat curve a small upward bump. The introduction option fades because sales are already high, the growth option fades because sales are not climbing, and the decline with a price rise option fades because sales have not begun to fall and a price rise is not an extension strategy."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

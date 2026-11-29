@@ -1,0 +1,710 @@
+{
+  "video_id": "VID_U4_0403",
+  "unit_number": 4,
+  "unit_title": "Unit 4: Operations management",
+  "chapter_code": "4.4.3",
+  "chapter_title": "Break-even analysis",
+  "video_title": "Finding the Break-even Point in Motion",
+  "target_duration_sec": 260,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the concept of break-even where total revenue equals total costs",
+    "Complete and interpret a simple break-even chart",
+    "Calculate break-even output and the margin of safety",
+    "Use break-even for decisions and recognise its limitations"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "How Many Bottles Before We Break Even?",
+      "on_screen_labels": [
+        "Costs land even at zero sales",
+        "Break-even: revenue equals total costs",
+        "Below it a loss, above it a profit",
+        "Highland Flask Co"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "flask_line",
+            "label": "Highland Flask Co",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "paired_icons",
+            "id": "cost_vs_sales",
+            "label": "Costs land at zero sales",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "be_question",
+            "label": "How many bottles to break even?",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_workshop_to_cost_invoices",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the Flask workshop beside an empty order desk"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Drop rent, insurance and lease invoices onto the desk"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Reveal the break-even question card beside a bottle counter"
+          }
+        ]
+      },
+      "voiceover_script": "A small bottle maker faces a monthly worry. Highland Flask Co pays rent, insurance and machine leases whether it sells one bottle or none. Those costs land even at zero sales. So how many bottles must the team sell each month to cover every single cost? That number is the break-even output. Below it the business loses money, above it it earns a profit.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "break-even",
+        "fixed costs",
+        "profit",
+        "loss"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Where Break-even Comes From",
+      "on_screen_labels": [
+        "Total costs = fixed + variable",
+        "Fixed costs stay flat with output",
+        "Variable costs rise each bottle",
+        "Break-even: revenue = total costs"
+      ],
+      "animation_directives": {
+        "layout": "three_step_flow_costs_to_break_even",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "fixed_costs",
+            "label": "Fixed costs stay flat",
+            "color": "#C0392B"
+          },
+          {
+            "type": "decision_node",
+            "id": "variable_costs",
+            "label": "Variable costs rise per bottle",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "decision_node",
+            "id": "total_costs",
+            "label": "Total costs = fixed + variable",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "be_node",
+            "label": "Break-even: revenue = total costs",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_cost_flow",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Pop the fixed cost node with a rent icon"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Add the variable cost node with steel and labour icons"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Merge into total costs and light the break-even box"
+          }
+        ]
+      },
+      "voiceover_script": "Break-even is the level of output where total revenue exactly equals total costs, so the firm makes neither profit nor loss. Total costs come from two places. Fixed costs stay the same whatever the output, like monthly rent. Variable costs rise with each extra bottle, like steel and labour. Add them for total costs, then find where revenue matches.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "break-even",
+        "fixed costs",
+        "variable costs",
+        "total costs"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 80,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Building a Simple Break-even Chart",
+      "on_screen_labels": [
+        "Flat fixed cost line",
+        "Total cost line slopes upward",
+        "Revenue line rises from the origin",
+        "Break-even point at 4,000 bottles"
+      ],
+      "animation_directives": {
+        "layout": "break_even_chart_build_axes_and_three_lines",
+        "elements": [
+          {
+            "type": "chart_axis",
+            "id": "axes",
+            "label": "Output on the bottom, money up the side",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "line",
+            "id": "fixed_cost_line",
+            "label": "Fixed cost line",
+            "color": "#C0392B"
+          },
+          {
+            "type": "line",
+            "id": "total_cost_line",
+            "label": "Total cost line",
+            "color": "#6C3483"
+          },
+          {
+            "type": "line",
+            "id": "revenue_line",
+            "label": "Revenue line",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "be_point",
+            "label": "Break-even point: 4,000 bottles",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "slow_build_cam_across_the_forming_chart",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Draw the output axis and the money axis"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Lay the flat fixed cost line, then slope the total cost line up from it"
+          },
+          {
+            "at_sec": 68,
+            "directive": "Grow the revenue line from the origin at a steeper angle"
+          },
+          {
+            "at_sec": 74,
+            "directive": "Drop a marker where the two lines cross at four thousand bottles"
+          }
+        ]
+      },
+      "voiceover_script": "Watch a simple break-even chart build itself step by step. The flat horizontal line is fixed costs. The total cost line begins on that fixed cost line and slopes upward as variable costs add on with every bottle. The revenue line starts at the origin and rises more steeply. Where revenue crosses total cost is the break-even point, here at four thousand bottles.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "break-even chart",
+        "total costs",
+        "revenue",
+        "break-even output"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 80,
+      "end_sec": 106,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Calculating Break-even Output",
+      "on_screen_labels": [
+        "Break-even output = fixed costs / contribution",
+        "Contribution = £15 - £9 = £6",
+        "£24,000 / £6 = 4,000 bottles",
+        "Quicker than reading the chart"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cash_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "be_formula",
+            "label": "Break-even = fixed costs / contribution per unit",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "price_bar",
+            "id": "price",
+            "label": "Selling price £15",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 15,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "vcost",
+            "label": "Variable cost £9",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 9,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "contribution",
+            "label": "Contribution per unit",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 6,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "be_output",
+            "label": "Break-even output",
+            "color": "#16A085",
+            "from": 0,
+            "to": 4000,
+            "suffix": " bottles"
+          }
+        ],
+        "camera_motion": "zoom_into_the_division_and_result_counter",
+        "visual_beats": [
+          {
+            "at_sec": 80,
+            "directive": "Show the break-even formula panel"
+          },
+          {
+            "at_sec": 88,
+            "directive": "Subtract the nine pound cost bar from the fifteen pound price bar to reveal six"
+          },
+          {
+            "at_sec": 97,
+            "directive": "Divide twenty four thousand by six and run the counter to four thousand"
+          }
+        ]
+      },
+      "voiceover_script": "There is a quicker route than reading the chart. Break-even output equals fixed costs divided by contribution per unit. Contribution per unit is the selling price minus the variable cost per unit. Here that is fifteen pounds minus nine pounds, giving six pounds each. Divide twenty four thousand pounds of fixed costs by six, and the break-even output is four thousand bottles.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "break-even output",
+        "contribution per unit",
+        "fixed costs",
+        "selling price"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 106,
+      "end_sec": 132,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Reading the Loss and Profit Zones",
+      "on_screen_labels": [
+        "Left of the point: cost above revenue",
+        "Right of the point: revenue above cost",
+        "Shaded loss zone",
+        "Shaded profit zone"
+      ],
+      "animation_directives": {
+        "layout": "break_even_chart_loss_and_profit_zones_reveal",
+        "elements": [
+          {
+            "type": "line",
+            "id": "revenue_line",
+            "label": "Revenue line",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "line",
+            "id": "total_cost_line",
+            "label": "Total cost line",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "loss_zone",
+            "label": "Loss zone left of the point",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit_zone",
+            "label": "Profit zone right of the point",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "glide_across_the_revealed_zones",
+        "visual_beats": [
+          {
+            "at_sec": 106,
+            "directive": "Redraw both lines crossing at the break-even point"
+          },
+          {
+            "at_sec": 114,
+            "directive": "Shade the loss triangle to the left of the point"
+          },
+          {
+            "at_sec": 123,
+            "directive": "Shade the profit wedge to the right and widen it as output grows"
+          }
+        ]
+      },
+      "voiceover_script": "Now read the chart you have built. To the left of the break-even point, the total cost line sits above revenue, and the gap between them is the loss. To the right, revenue overtakes total cost, and that widening gap is profit. The steeper the revenue line is compared with the total cost line, the faster profit grows once break-even is passed.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "break-even chart",
+        "total costs",
+        "revenue",
+        "profit"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 132,
+      "end_sec": 158,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Margin of Safety: Your Cushion",
+      "on_screen_labels": [
+        "Margin of safety = actual - break-even",
+        "5,500 - 4,000 = 1,500 bottles",
+        "Cushion before losses begin"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cash_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "mos_formula",
+            "label": "Margin of safety = actual sales - break-even sales",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "actual_sales",
+            "label": "Actual sales",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 5500,
+            "suffix": " bottles"
+          },
+          {
+            "type": "animated_counter",
+            "id": "be_sales",
+            "label": "Break-even sales",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 4000,
+            "suffix": " bottles"
+          },
+          {
+            "type": "animated_counter",
+            "id": "mos_value",
+            "label": "Margin of safety",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 1500,
+            "suffix": " bottles"
+          }
+        ],
+        "camera_motion": "zoom_into_the_subtraction_and_cushion_counter",
+        "visual_beats": [
+          {
+            "at_sec": 132,
+            "directive": "Show the margin of safety formula panel"
+          },
+          {
+            "at_sec": 142,
+            "directive": "Run the actual sales counter to five thousand five hundred bottles"
+          },
+          {
+            "at_sec": 150,
+            "directive": "Subtract four thousand and reveal a cushion of one thousand five hundred"
+          }
+        ]
+      },
+      "voiceover_script": "The next idea is the margin of safety. It equals actual sales minus break-even sales. Suppose Highland Flask plans to sell five thousand five hundred bottles and it breaks even at four thousand. The margin of safety is one thousand five hundred bottles. That cushion shows how far sales could fall before the business slides back into loss.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "margin of safety",
+        "break-even output",
+        "actual sales",
+        "loss"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 158,
+      "end_sec": 184,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Big Cushion Versus Small Cushion",
+      "on_screen_labels": [
+        "Large margin: safe and flexible",
+        "Small margin: a fall brings loss",
+        "Actual sales versus break-even sales",
+        "Judge extra marketing spend"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_risks",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "large_mos",
+            "label": "Large margin absorbs a demand fall",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "small_mos",
+            "label": "Small margin risks a quick loss",
+            "color": "#C0392B"
+          },
+          {
+            "type": "product_card",
+            "id": "actual_vs_be",
+            "label": "Actual sales versus break-even",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh the extra marketing spend",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_margin_panels",
+        "visual_beats": [
+          {
+            "at_sec": 158,
+            "directive": "Split the screen into a large margin panel and a small margin panel"
+          },
+          {
+            "at_sec": 168,
+            "directive": "Drop a falling demand line past break-even on the risky side"
+          },
+          {
+            "at_sec": 178,
+            "directive": "Tilt the balance scale to frame the marketing decision"
+          }
+        ]
+      },
+      "voiceover_script": "Compare two firms on screen. A large margin of safety gives a comfortable cushion and more time to react if demand falls. A small margin is risky, because even a slight drop in sales pushes the business below break-even into loss. So the owner can judge whether extra marketing spend is worth it, simply by watching how wide that gap is.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "margin of safety",
+        "break-even",
+        "loss",
+        "decision making"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 184,
+      "end_sec": 210,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Testing Decisions on the Chart",
+      "on_screen_labels": [
+        "Price to £21: break-even 2,000",
+        "Fixed costs to £18,000: break-even 3,000",
+        "Lower variable cost lifts contribution",
+        "Each choice moves the lines"
+      ],
+      "animation_directives": {
+        "layout": "break_even_chart_three_lever_shifts",
+        "elements": [
+          {
+            "type": "chart_marker",
+            "id": "base_point",
+            "label": "Base break-even: 4,000 bottles",
+            "color": "#6C3483"
+          },
+          {
+            "type": "chart_marker",
+            "id": "price_point",
+            "label": "Price £21 gives 2,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chart_marker",
+            "id": "fc_point",
+            "label": "Fixed costs £18,000 gives 3,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "lever_panel",
+            "id": "levers",
+            "label": "Price, fixed cost and variable cost levers",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_shifting_break_even_points",
+        "visual_beats": [
+          {
+            "at_sec": 184,
+            "directive": "Reset the chart to the base break-even of four thousand bottles"
+          },
+          {
+            "at_sec": 192,
+            "directive": "Pull the price lever and rotate the revenue line to break-even two thousand"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Drop the fixed cost line and slide break-even to three thousand"
+          }
+        ]
+      },
+      "voiceover_script": "Break-even also tests decisions before you commit money. Raise the selling price to twenty one pounds and contribution jumps to twelve, dropping break-even to two thousand bottles. Cut fixed costs to eighteen thousand pounds and break-even falls to three thousand. Negotiate cheaper materials to lower the variable cost per unit, and contribution rises again. Each change moves the lines on your chart.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "break-even output",
+        "selling price",
+        "fixed costs",
+        "variable cost per unit"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 210,
+      "end_sec": 236,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "The Limits of Break-even Analysis",
+      "on_screen_labels": [
+        "Assumes all output is sold",
+        "Costs split cleanly into fixed and variable",
+        "Constant price and straight revenue line",
+        "A useful guide, not a guarantee"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "uses",
+            "label": "Useful for planning and pricing",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "limit_sales",
+            "label": "Assumes every bottle is sold",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "limit_costs",
+            "label": "Costs may not split cleanly",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "verdict",
+            "label": "A guide, not a guarantee",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 210,
+            "directive": "Fill the green panel showing break-even guiding a pricing choice"
+          },
+          {
+            "at_sec": 219,
+            "directive": "Stack the red limitation cards one after another"
+          },
+          {
+            "at_sec": 229,
+            "directive": "Tilt the scale to weigh the analysis as a guide only"
+          }
+        ]
+      },
+      "voiceover_script": "But break-even analysis has limits you must know. It assumes every bottle produced is sold, ignoring any change in inventory. It assumes costs split neatly into fixed and variable, which is often difficult in real firms. It assumes a constant price and a straight revenue line, yet businesses sometimes cut prices to sell more. Fixed costs can also step up. So treat break-even as a useful guide, not a guarantee.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "break-even analysis",
+        "fixed costs",
+        "variable costs",
+        "limitations"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 236,
+      "end_sec": 260,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Find the Margin of Safety",
+      "on_screen_labels": [
+        "Fixed costs: £18,000",
+        "Selling price £15, variable cost £9",
+        "Contribution £6, break-even 3,000",
+        "Actual sales 5,000 bottles"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Fixed costs £18,000, price £15, variable cost £9",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four margin of safety options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Margin of safety 2,000",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 2000,
+            "suffix": " bottles"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 236,
+            "directive": "Display the fixed cost, price and variable cost figures"
+          },
+          {
+            "at_sec": 244,
+            "directive": "Highlight break-even at three thousand bottles on the chart"
+          },
+          {
+            "at_sec": 252,
+            "directive": "Light up the correct two thousand bottle margin of safety option"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test your skills. Highland Flask now has fixed costs of eighteen thousand pounds. Each bottle sells for fifteen pounds and costs nine pounds in variable costs, so contribution is six pounds. Break-even output is three thousand bottles. If the firm actually sells five thousand bottles, what is its margin of safety? Work it out, then choose your answer.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "margin of safety",
+        "break-even output",
+        "contribution per unit"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Highland Flask Co has fixed costs of £18,000. Each bottle sells for £15 with a variable cost of £9 per unit. If it actually sells 5,000 bottles, what is its margin of safety in units?",
+    "options": [
+      "2,000 bottles",
+      "3,000 bottles",
+      "5,000 bottles",
+      "1,000 bottles"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The revenue and total cost lines animate onto a break-even chart, a marker drops at the break-even output of 3,000 bottles, and the horizontal gap between 3,000 and actual sales of 5,000 lights up green as the 2,000-bottle margin of safety, while a small label reminds viewers it equals actual sales minus break-even sales."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

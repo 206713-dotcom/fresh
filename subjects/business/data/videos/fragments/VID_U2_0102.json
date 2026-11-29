@@ -1,0 +1,837 @@
+{
+  "video_id": "VID_U2_0102",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.1.2",
+  "chapter_title": "Employment contracts and legal controls over employment issues",
+  "video_title": "The Signed Contract And The Laws Above It",
+  "target_duration_sec": 286,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Outline the main contents of an employment contract: duties and responsibilities, working hours, holiday entitlement and sick pay",
+    "Explain the benefits for employers and employees of a written employment contract",
+    "Identify the legal controls over unfair dismissal, discrimination, health and safety and the legal minimum wage",
+    "Assess the effects of these legal controls on employers and on employees"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Nothing In Writing",
+      "on_screen_labels": [
+        "Aisha joins Bramble Bakehouse",
+        "Nadeem works for a coffee van, no paperwork",
+        "No hours, no holiday, no sick pay",
+        "A contract is a legal agreement"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_scene_left_problem_cards_right",
+        "elements": [
+          {
+            "type": "icon_bakery",
+            "id": "bakery",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "document_card",
+            "id": "contract",
+            "label": "Employment contract signed today",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "empty_page_card",
+            "id": "blank",
+            "label": "Nadeem has no written terms",
+            "color": "#C0392B"
+          },
+          {
+            "type": "paired_icons",
+            "id": "two_sides",
+            "label": "Employee and employer each keep a copy",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "fast_dolly_from_shop_front_down_to_the_signing_desk",
+        "visual_beats": [
+          {
+            "at_sec": 2,
+            "directive": "Slide in the bakery and Aisha walking through the door"
+          },
+          {
+            "at_sec": 10,
+            "directive": "Flash a blank page beside the coffee van, then stamp no contract"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Grow the signed contract card and duplicate it for both sides"
+          },
+          {
+            "at_sec": 23,
+            "directive": "Highlight the words employee and employer in the agreement"
+          }
+        ]
+      },
+      "voiceover_script": "Aisha starts at Bramble Bakehouse on Monday, and today she signs an employment contract. Her friend Nadeem is annoyed. He works for a coffee van with nothing in writing, so nobody will tell him his hours, his holiday or his sick pay. An employment contract is the legal agreement between an employee and an employer, and it sets out what each side promises to do.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "employment contract",
+        "employee",
+        "employer",
+        "working hours"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Four Main Contents",
+      "on_screen_labels": [
+        "Duties and responsibilities",
+        "Working hours",
+        "Holiday entitlement",
+        "Sick pay",
+        "Each clause names one promise"
+      ],
+      "animation_directives": {
+        "layout": "central_document_node_branching_into_four_clause_columns",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "contract",
+            "label": "Employment contract",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "clause_card",
+            "id": "duties",
+            "label": "Duties and responsibilities",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "clause_card",
+            "id": "hours",
+            "label": "Working hours",
+            "color": "#16A085"
+          },
+          {
+            "type": "clause_card",
+            "id": "holiday",
+            "label": "Holiday entitlement",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "clause_card",
+            "id": "sick",
+            "label": "Sick pay",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "zoom_out_from_document_seal_then_step_along_each_branch",
+        "visual_beats": [
+          {
+            "at_sec": 28,
+            "directive": "Build the parent contract node at the top centre"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Branch four clause cards out one after another"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Drop a small icon onto each clause as it is named"
+          },
+          {
+            "at_sec": 49,
+            "directive": "Trace the four branches back into the single document"
+          }
+        ]
+      },
+      "voiceover_script": "Four clauses sit at the heart of an employment contract. Duties and responsibilities describe the job Aisha will do and what the bakery must provide. Working hours state the start time and the length of a shift. Holiday entitlement records her paid days off each year. Sick pay sets what she receives when illness keeps her away.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "employment contract",
+        "duties and responsibilities",
+        "working hours",
+        "holiday entitlement",
+        "sick pay"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "The Numbers On The Page",
+      "on_screen_labels": [
+        "40 hours x £12.50 = £500 a week",
+        "Holiday: 4 weeks x 5 days = 20 days",
+        "Sick pay rate written in pounds",
+        "Numbers end the argument"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_substitution_steps_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "weekly",
+            "label": "Hours x hourly rate = weekly pay",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "weekly_pay",
+            "label": "Weekly pay",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 500,
+            "prefix": "£"
+          },
+          {
+            "type": "formula_panel",
+            "id": "holiday",
+            "label": "Weeks of holiday x days a week",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "holiday_days",
+            "label": "Paid days a year",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 20,
+            "suffix": " days"
+          }
+        ],
+        "camera_motion": "snap_zoom_into_each_substitution_line_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 54,
+            "directive": "Type forty hours and twelve pounds fifty into the first formula"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Run the weekly pay counter up to five hundred pounds"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Swap the holiday clause in and grow the day counter to twenty"
+          },
+          {
+            "at_sec": 75,
+            "directive": "Highlight the sick pay line in the corner of the page"
+          }
+        ]
+      },
+      "voiceover_script": "Read the numbers on Aisha's page. Working hours are forty a week and the rate is twelve pounds fifty an hour, so forty times twelve point fifty equals five hundred pounds a week. The holiday clause gives four paid weeks, and four weeks of five days equals twenty days a year. Written figures mean nobody argues about pay or time off later.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "working hours",
+        "holiday entitlement",
+        "sick pay",
+        "employment contract"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Why Writing It Down Helps",
+      "on_screen_labels": [
+        "Employer: duties are clear",
+        "Employer: standards easy to enforce",
+        "Employee: proof of pay and hours",
+        "Signed page becomes the evidence"
+      ],
+      "animation_directives": {
+        "layout": "split_columns_left_employer_benefits_right_employee_benefits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "employer",
+            "label": "Benefits for the employer",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "employee",
+            "label": "Benefits for the employee",
+            "color": "#16A085"
+          },
+          {
+            "type": "document_card",
+            "id": "evidence",
+            "label": "Signed contract as evidence",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "disputes",
+            "label": "Fewer disagreements about terms",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "whip_pan_between_the_two_columns_then_settle_on_the_evidence_card",
+        "visual_beats": [
+          {
+            "at_sec": 80,
+            "directive": "Fill the blue employer panel with two benefit chips"
+          },
+          {
+            "at_sec": 87,
+            "directive": "Fill the green employee panel with pay and holiday chips"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Slide the signed contract across the centre line and ring it"
+          },
+          {
+            "at_sec": 101,
+            "directive": "Fade a crossed-out argument icon to show disputes falling"
+          }
+        ]
+      },
+      "voiceover_script": "Why put it in writing? For the employer, clear duties reduce disagreements, standards are easier to enforce and staff know exactly what is expected. For the employee, Aisha can prove her pay, her hours and her holiday rights. If a dispute ever reaches a tribunal, the signed document is the evidence both sides must answer to.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "written employment contract",
+        "duties and responsibilities",
+        "benefits for employers",
+        "benefits for employees"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 130,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Four Legal Controls Above It",
+      "on_screen_labels": [
+        "Unfair dismissal rules",
+        "Discrimination law",
+        "Health and safety law",
+        "Legal minimum wage",
+        "Law beats any clause"
+      ],
+      "animation_directives": {
+        "layout": "legal_layer_flow_into_one_contract_box",
+        "elements": [
+          {
+            "type": "law_node",
+            "id": "dismissal",
+            "label": "Unfair dismissal",
+            "color": "#C0392B"
+          },
+          {
+            "type": "law_node",
+            "id": "discrimination",
+            "label": "Discrimination",
+            "color": "#6C3483"
+          },
+          {
+            "type": "law_node",
+            "id": "safety",
+            "label": "Health and safety",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "law_node",
+            "id": "wage",
+            "label": "Legal minimum wage",
+            "color": "#16A085"
+          },
+          {
+            "type": "document_card",
+            "id": "contract",
+            "label": "Employment contract",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "top_down_tracking_flow_from_the_legal_layer_to_the_shop_floor",
+        "visual_beats": [
+          {
+            "at_sec": 106,
+            "directive": "Stack four law nodes in a row above the contract box"
+          },
+          {
+            "at_sec": 113,
+            "directive": "Draw an arrow down from each law onto the contract"
+          },
+          {
+            "at_sec": 121,
+            "directive": "Shake a clause that breaks a law and cross it out"
+          },
+          {
+            "at_sec": 126,
+            "directive": "Relight the four arrows to show the law always wins"
+          }
+        ]
+      },
+      "voiceover_script": "Above every contract sit legal controls, the employment laws a business must obey. Four matter here. Unfair dismissal rules control how a worker can be sacked. Discrimination law controls the reasons behind decisions. Health and safety law controls the working environment. The legal minimum wage controls the lowest hourly rate. If a clause clashes with the law, the law wins.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "legal controls",
+        "unfair dismissal",
+        "discrimination",
+        "health and safety",
+        "legal minimum wage"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 156,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Unfair Dismissal Chain",
+      "on_screen_labels": [
+        "No fair reason or no fair process",
+        "Worker complains to a tribunal",
+        "Business pays compensation",
+        "Manager hours lost to the case",
+        "Fair steps break the chain"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_five_links_with_break_point",
+        "elements": [
+          {
+            "type": "chain_link",
+            "id": "sack",
+            "label": "Worker dismissed unfairly",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_link",
+            "id": "claim",
+            "label": "Claim taken to a tribunal",
+            "color": "#6C3483"
+          },
+          {
+            "type": "chain_link",
+            "id": "award",
+            "label": "Compensation paid out",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_link",
+            "id": "time",
+            "label": "Owner time lost",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "cut",
+            "label": "Fair procedure breaks the chain",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "walk_the_chain_link_by_link_then_cut_at_the_green_link",
+        "visual_beats": [
+          {
+            "at_sec": 132,
+            "directive": "Latch the first red link onto the screen"
+          },
+          {
+            "at_sec": 139,
+            "directive": "Snap three more links into a chain moving right"
+          },
+          {
+            "at_sec": 146,
+            "directive": "Grow a compensation counter on the third link"
+          },
+          {
+            "at_sec": 152,
+            "directive": "Slide the green fair procedure bar across and cut the chain"
+          }
+        ]
+      },
+      "voiceover_script": "Unfair dismissal means sacking someone without a good reason or without following a fair procedure. Follow the chain. Bramble Bakehouse dismisses a worker for a reason the law does not accept. The worker takes the business to a tribunal. The business loses, pays compensation and spends weeks on the case instead of baking.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "unfair dismissal",
+        "legal controls",
+        "effects on employers"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 156,
+      "end_sec": 182,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "The Wage Floor Moves",
+      "on_screen_labels": [
+        "8 staff, 40 hours a week",
+        "At £12.50 the bill is £4,000",
+        "Floor rises by £0.50 an hour",
+        "New bill £4,160, up £160"
+      ],
+      "animation_directives": {
+        "layout": "payroll_bar_chart_building_as_the_wage_floor_rises",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "payroll",
+            "label": "Weekly wage bill",
+            "color": "#1F6FEB",
+            "series": [
+              4000,
+              4160
+            ]
+          },
+          {
+            "type": "wage_floor_line",
+            "id": "floor",
+            "label": "Legal minimum wage floor",
+            "color": "#C0392B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "rise",
+            "label": "Extra cost a week",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 160,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "pass_on",
+            "label": "Costs to cover or pass on",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "rise_with_the_floor_line_then_pan_across_the_growing_bar",
+        "visual_beats": [
+          {
+            "at_sec": 158,
+            "directive": "Raise the first payroll bar to four thousand pounds"
+          },
+          {
+            "at_sec": 166,
+            "directive": "Lift the red floor line by fifty pence an hour"
+          },
+          {
+            "at_sec": 174,
+            "directive": "Grow the second bar to four thousand one hundred sixty"
+          },
+          {
+            "at_sec": 179,
+            "directive": "Flash the one hundred sixty pound difference above the old bar"
+          }
+        ]
+      },
+      "voiceover_script": "The legal minimum wage sets a floor under hourly pay. Bramble Bakehouse employs eight staff, each working forty hours a week at twelve pounds fifty, a weekly wage bill of four thousand pounds. Now imagine the legal floor rising by fifty pence an hour. Eight times forty times thirteen gives four thousand one hundred sixty pounds, so the bill climbs by one hundred sixty.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "legal minimum wage",
+        "effects on employers",
+        "working hours"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 182,
+      "end_sec": 208,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Merit Only Down The Funnel",
+      "on_screen_labels": [
+        "Blocked: age, gender, race",
+        "Blocked: religion, disability",
+        "Allowed: what the job requires",
+        "Unlawful filters invite claims"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_funnel_sorting_merit_from_personal_characteristics",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "top",
+            "label": "Decisions about pay, hours and dismissal",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "blocked_chip",
+            "id": "age",
+            "label": "Age, gender, race",
+            "color": "#C0392B"
+          },
+          {
+            "type": "blocked_chip",
+            "id": "religion",
+            "label": "Religion, disability",
+            "color": "#7B241C"
+          },
+          {
+            "type": "pass_chip",
+            "id": "merit",
+            "label": "Job requirements only",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "push_down_the_funnel_and_bounce_the_blocked_chips_off_the_side",
+        "visual_beats": [
+          {
+            "at_sec": 184,
+            "directive": "Drop four decision tokens into the mouth of the funnel"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Bounce the personal characteristic chips off a red wall"
+          },
+          {
+            "at_sec": 198,
+            "directive": "Let only job requirement chips slide through to the bottom"
+          },
+          {
+            "at_sec": 203,
+            "directive": "Stamp a claim risk icon on the blocked side"
+          }
+        ]
+      },
+      "voiceover_script": "Discrimination means treating someone unfairly at work because of personal characteristics such as age, gender, race, religion or disability. Legal controls make that unlawful in pay, in working hours and in dismissal decisions. Watch the funnel. Pay, shifts and dismissal should pass only through what the job actually requires.",
+      "word_count": 49,
+      "syllabus_concepts_tagged": [
+        "discrimination",
+        "legal controls",
+        "working hours",
+        "effects on employees"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 208,
+      "end_sec": 234,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "A Week Of Safety Checks",
+      "on_screen_labels": [
+        "Monday: oven guard inspected",
+        "Wednesday: fire exits kept clear",
+        "Friday: heavy loads shared by two",
+        "Cost: checking time each week",
+        "Gain: fewer accidents and claims"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_week_timeline_with_safety_checkpoints",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "mon",
+            "label": "Monday: guard checked",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_node",
+            "id": "wed",
+            "label": "Wednesday: exits clear",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_node",
+            "id": "fri",
+            "label": "Friday: loads shared",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cost",
+            "label": "Time spent checking",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "gain",
+            "label": "Fewer accidents and claims",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "glide_along_the_week_then_dip_to_the_cost_and_gain_panels",
+        "visual_beats": [
+          {
+            "at_sec": 210,
+            "directive": "Draw the Monday to Friday timeline and pin three checkpoints"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Grow the red cost panel as clock icons stack up"
+          },
+          {
+            "at_sec": 225,
+            "directive": "Slide the green panel in and drop the accident counter"
+          },
+          {
+            "at_sec": 231,
+            "directive": "Trace a line from each checkpoint to the safety gain"
+          }
+        ]
+      },
+      "voiceover_script": "Health and safety law says a business must give its workers a safe working environment and safe working conditions. Follow Aisha's week. Monday: the oven guard is inspected. Wednesday: fire exits stay clear and cables are covered. Friday: heavy flour trays move by two people, not one. Checks cost time, yet fewer accidents mean fewer claims.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "health and safety",
+        "legal controls",
+        "effects on employers",
+        "effects on employees"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 234,
+      "end_sec": 260,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Protection At A Price",
+      "on_screen_labels": [
+        "Employees: pay floor and safety",
+        "Employees: protection from unfair dismissal",
+        "Employers: higher costs and checks",
+        "Higher prices may pass cost on",
+        "Judge both sides of the law"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_green_worker_gains_against_red_business_costs",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "gains",
+            "label": "Gains for employees",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "costs",
+            "label": "Costs for employers",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "scale",
+            "label": "Weigh protection against cost",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "small",
+            "label": "Small firms carry it hardest",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "tilt_the_balance_scale_side_to_side_then_zoom_onto_the_judgement",
+        "visual_beats": [
+          {
+            "at_sec": 236,
+            "directive": "Fill the green gains panel with three chips"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Fill the red costs panel with wage and admin chips"
+          },
+          {
+            "at_sec": 251,
+            "directive": "Tip the scale and float a higher price tag above it"
+          },
+          {
+            "at_sec": 257,
+            "directive": "Highlight the small firm note as the final judgement"
+          }
+        ]
+      },
+      "voiceover_script": "Weigh both sides now. For employees, legal controls bring a pay you cannot be pushed below, a safer workplace and protection against unfair dismissal. For employers, the same rules raise wage costs, add checks and eat into management time. A business may pass some of that cost to customers through higher prices.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "legal controls",
+        "effects on employers",
+        "effects on employees",
+        "legal minimum wage"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 260,
+      "end_sec": 286,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: The New Wage Bill",
+      "on_screen_labels": [
+        "8 staff, 40 hours each",
+        "Old rate £12.50 an hour",
+        "New rate £13.00 an hour",
+        "Work out the weekly bill"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Eight staff, forty hours, thirteen pounds",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four possible wage bills",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Weekly wage bill",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 4160,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "why",
+            "label": "Cost of a legal control",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_over_the_whole_bill",
+        "visual_beats": [
+          {
+            "at_sec": 262,
+            "directive": "Slide the staff, hours and new rate figures into the quiz panel"
+          },
+          {
+            "at_sec": 269,
+            "directive": "Grow bars for all four options side by side"
+          },
+          {
+            "at_sec": 276,
+            "directive": "Light up four thousand one hundred sixty and run the counter"
+          },
+          {
+            "at_sec": 282,
+            "directive": "Highlight the answer as a cost of the legal minimum wage"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test the numbers. Bramble Bakehouse employs eight staff working forty hours each week at twelve pounds fifty an hour. The legal minimum wage now rises by fifty pence. What is the new weekly wage bill? Eight times forty times thirteen equals four thousand one hundred sixty pounds, and that rise is a cost, not a contract clause.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "legal minimum wage",
+        "effects on employers",
+        "employment contract"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse employs eight staff, each working 40 hours a week at £12.50 an hour. The legal minimum wage rises by £0.50 an hour. What is the new weekly wage bill?",
+    "options": [
+      "£4,000",
+      "£4,080",
+      "£4,160",
+      "£4,320"
+    ],
+    "correct_index": 2,
+    "visual_explanation": "Two payroll bars build side by side: 8 x 40 x £12.50 = £4,000 and 8 x 40 x £13.00 = £4,160. A red floor line lifts by fifty pence, the £4,160 bar lights green and a small label shows the £160 weekly rise, while the other bars fade."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

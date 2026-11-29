@@ -1,0 +1,617 @@
+{
+  "video_id": "VID_U6_0401",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.4.1",
+  "chapter_title": "Ethical issues",
+  "video_title": "When Low Prices Cost Someone Else",
+  "target_duration_sec": 232,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify ethical issues in business decisions, including child labour, paying fair wages to employees, paying fair prices to suppliers and using suppliers who do not damage the environment",
+    "Explain how businesses may respond to these ethical issues",
+    "Evaluate the advantages and disadvantages of a business being ethical"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The Choices Behind One Hoodie",
+      "on_screen_labels": [
+        "Hartley Hoodies, a small UK brand",
+        "A customer email: who made this?",
+        "Were those workers treated fairly?",
+        "Ethical issue: right or wrong?"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_product_scene_right_questions",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "brand",
+            "label": "Hartley Hoodies workshop",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "message_card",
+            "id": "customer_email",
+            "label": "Email asking who made it",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "paired_icons",
+            "id": "hidden_people",
+            "label": "People and places behind the product",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "ethical_flag",
+            "label": "A decision with right and wrong sides",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_finished_hoodie_back_to_farm_and_workshop",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a finished hoodie on a rail and a customer typing an email"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Pull back along the chain to a cotton field, a mill and a sewing room"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Flash the words right or wrong over each stage in turn"
+          }
+        ]
+      },
+      "voiceover_script": "Meet Hartley Hoodies, a small British clothing brand. Every hoodie starts as cotton, becomes cloth, then gets stitched. This week a customer email asks one sharp question: who made my hoodie, and were they treated fairly? Behind each stage are people and places. Who grew that cotton? Were the workers old enough to work? These are ethical issues, questions about right and wrong in what a business does.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "ethical issues",
+        "fair wages",
+        "child labour",
+        "suppliers"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Child Labour in the Supply Chain",
+      "on_screen_labels": [
+        "Cotton grown on a farm",
+        "Cloth spun at a mill",
+        "Hoodies stitched in a workshop",
+        "Child labour: school-age workers",
+        "The brand is exposed"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_supply_chain_flow_with_hidden_risk_node",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "farm",
+            "label": "Cotton farm",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "flow_node",
+            "id": "mill",
+            "label": "Spinning and weaving mill",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "flow_node",
+            "id": "workshop",
+            "label": "Sewing workshop",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "child_labour",
+            "label": "Under-age workers discovered",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_supply_chain_then_hold_on_the_risk_node",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Build the farm, mill and workshop stages in order"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Reveal children at the sewing workshop benches"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Send a warning line back along the chain to the brand"
+          }
+        ]
+      },
+      "voiceover_script": "One ethical issue is child labour. That means employing children who should be at school, often for long hours and very little pay. Follow the chain. Cotton is grown, spun into cloth, then stitched into hoodies. Hartley Hoodies learns that one sewing workshop uses children. The garments look ordinary, but the human cost is real. Customers would be horrified, so the firm must decide what to do.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "child labour",
+        "ethical issues",
+        "suppliers"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Paying Fair Wages to Employees",
+      "on_screen_labels": [
+        "Option A: £7 an hour",
+        "Option B: £9 fair wage",
+        "Difference: £2 per hour",
+        "Better morale, fewer leavers",
+        "Costs rise immediately"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_low_wage_right_fair_wage_with_cost_gap",
+        "elements": [
+          {
+            "type": "wage_card",
+            "id": "low_wage",
+            "label": "£7 per hour",
+            "color": "#C0392B"
+          },
+          {
+            "type": "wage_card",
+            "id": "fair_wage",
+            "label": "£9 per hour fair wage",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "wage_gap",
+            "label": "Extra cost per hour",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 2,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "trade_off",
+            "label": "Higher costs now, loyalty later",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "slow_push_in_on_the_two_wage_cards_then_pan_to_the_gap",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Show the two hourly wage options side by side"
+          },
+          {
+            "at_sec": 59,
+            "directive": "Animate the two pound gap opening between the cards"
+          },
+          {
+            "at_sec": 68,
+            "directive": "Add morale and retention icons beneath the fair wage card"
+          }
+        ]
+      },
+      "voiceover_script": "Next, fair wages for employees. Hartley Hoodies pays its machinists either seven pounds or nine pounds an hour. The lower rate saves money. The fair rate gives workers enough to live on and shows they are valued. But nine pounds costs two pounds more per hour, a genuine trade-off for a small firm. Paying fairly can lift morale and reduce staff turnover, yet it raises costs.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "fair wages",
+        "employees",
+        "ethical issues",
+        "disadvantages of being ethical"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Paying a Fair Price to Suppliers",
+      "on_screen_labels": [
+        "Cheapest quote: £4 a metre",
+        "Fair quote: £5 a metre",
+        "Gap: £1 per metre",
+        "Cheapest protects profit today",
+        "Fair price secures reliable supply"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_cheapest_quote_right_fair_quote_on_a_scale",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "cheap_quote",
+            "label": "Cheapest supplier at £4",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "fair_quote",
+            "label": "Fair supplier at £5",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Short-run profit against trust",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_supplier_panels_then_zoom_onto_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Place the cheapest and the fair quote on opposite sides"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Mark the one pound per metre difference between them"
+          },
+          {
+            "at_sec": 94,
+            "directive": "Tilt the scale as long-term trust grows on the fair side"
+          }
+        ]
+      },
+      "voiceover_script": "Suppliers face the same pressure. Hartley Hoodies can pay four pounds a metre for cloth, or five pounds to a supplier that pays its own workers properly. The cheapest quote protects profit today. The fair price helps that supplier survive and treat its staff well. It also builds a dependable relationship. So the ethical choice may cost more now but reduce risk later.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "fair prices to suppliers",
+        "suppliers",
+        "ethical issues"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 128,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Selecting Suppliers Who Do Not Harm the Environment",
+      "on_screen_labels": [
+        "Many candidate mills",
+        "Check each environmental record",
+        "Reject the mill that dumps waste",
+        "Shortlist cleaner producers",
+        "This is ethical sourcing"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_sourcing_funnel_narrowing_to_approved_suppliers",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "long_list",
+            "label": "Many candidate mills",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "record_check",
+            "label": "Environmental record check",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "rejected",
+            "label": "Polluting mill rejected",
+            "color": "#C0392B"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "approved",
+            "label": "Cleaner mills approved",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "descending_camera_through_the_funnel_then_holding_on_the_shortlist",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Open the wide top of the funnel with many candidate mills"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Narrow the funnel as environmental records are checked"
+          },
+          {
+            "at_sec": 120,
+            "directive": "Drop the polluting mill out of the base and keep the clean ones"
+          }
+        ]
+      },
+      "voiceover_script": "Another ethical issue is the environment. A business can choose suppliers that damage rivers, soil and air, or suppliers that avoid that damage. Hartley Hoodies reviews each candidate. It rejects the mill that dumps waste into the river, then shortlists mills using cleaner methods. This is ethical sourcing. It may narrow the choice and cost more, but it avoids supporting harmful practice.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "suppliers who do not damage the environment",
+        "ethical issues",
+        "how businesses may respond"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 128,
+      "end_sec": 154,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "How Businesses May Respond",
+      "on_screen_labels": [
+        "Write a code of conduct",
+        "Visit and audit suppliers",
+        "Use fair-trade certification",
+        "Change supplier if standards fail",
+        "Tell customers what changed"
+      ],
+      "animation_directives": {
+        "layout": "five_link_response_chain_from_policy_to_customer_notice",
+        "elements": [
+          {
+            "type": "chain_link",
+            "id": "policy",
+            "label": "Code of conduct",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_link",
+            "id": "audit",
+            "label": "Supplier audits",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "chain_link",
+            "id": "certify",
+            "label": "Fair-trade label",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_link",
+            "id": "switch",
+            "label": "Change supplier",
+            "color": "#16A085"
+          },
+          {
+            "type": "chain_link",
+            "id": "inform",
+            "label": "Inform customers",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "step_by_step_build_from_left_to_right_along_the_chain",
+        "visual_beats": [
+          {
+            "at_sec": 128,
+            "directive": "Light the policy link first and label it code of conduct"
+          },
+          {
+            "at_sec": 138,
+            "directive": "Snap the audit, fair-trade label and supplier change links into place"
+          },
+          {
+            "at_sec": 147,
+            "directive": "Complete the chain at a shop window notice to customers"
+          }
+        ]
+      },
+      "voiceover_script": "How can the business respond? First, write a code of conduct that sets out the standards it expects. Second, visit and audit suppliers to check that the standards are met. Third, use fair-trade certification, so a fair price is verified by someone outside the firm. Fourth, change supplier if standards still fail, even when that costs more. Finally, tell customers honestly what changed.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "how businesses may respond",
+        "code of conduct",
+        "supplier audits",
+        "fair trade"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 154,
+      "end_sec": 180,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Advantages of Being Ethical",
+      "on_screen_labels": [
+        "Stronger reputation and trust",
+        "Loyal customers who come back",
+        "Proud staff who stay",
+        "Dependable, fairly paid suppliers",
+        "Less risk of a damaging story"
+      ],
+      "animation_directives": {
+        "layout": "four_column_benefit_split_with_rising_loyalty_line",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "reputation",
+            "label": "Reputation and trust",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "customers",
+            "label": "Customer loyalty",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "staff",
+            "label": "Staff pride and retention",
+            "color": "#16A085"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "suppliers",
+            "label": "Reliable suppliers",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_split_open_then_rising_loyalty_line_above_the_panels",
+        "visual_beats": [
+          {
+            "at_sec": 154,
+            "directive": "Open the four benefit panels one at a time"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Draw a rising line of repeat custom above the panels"
+          },
+          {
+            "at_sec": 172,
+            "directive": "Loop the reputation panel back into that rising line"
+          }
+        ]
+      },
+      "voiceover_script": "What does the business gain? A clear ethical stance can improve reputation. Customers who care about fairness may choose its hoodies and return. Workers are prouder of their employer, so morale improves and fewer staff leave. Suppliers treated fairly are less likely to fail without warning. Openness also reduces the risk of a damaging story. Together these benefits can support sales even when costs are higher.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "advantages of being ethical",
+        "ethical issues",
+        "suppliers"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 180,
+      "end_sec": 206,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Disadvantages of Being Ethical",
+      "on_screen_labels": [
+        "Fair pay raises costs",
+        "Profit falls unless prices rise",
+        "Less ethical rivals can undercut",
+        "Fewer approved suppliers",
+        "Audits cost time and money"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_extra_costs_right_competitive_risk",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "wage_cost",
+            "label": "£2 more per hour",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cloth_cost",
+            "label": "£1 more per metre",
+            "color": "#C0392B"
+          },
+          {
+            "type": "risk_panel",
+            "id": "rivals",
+            "label": "Cheaper competitors",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "weighing",
+            "label": "Weigh costs against reputation",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "stack_the_red_cost_panels_then_tilt_the_judgement_scale",
+        "visual_beats": [
+          {
+            "at_sec": 180,
+            "directive": "Stack the hourly and per metre cost panels on the left"
+          },
+          {
+            "at_sec": 190,
+            "directive": "Slide a cheaper rival price line below the firm on the right"
+          },
+          {
+            "at_sec": 199,
+            "directive": "Add an audit clock, then hold on the balance scale"
+          }
+        ]
+      },
+      "voiceover_script": "There are drawbacks. Fair wages and fair prices push costs up straight away. If the fair wage adds two pounds an hour and fair cloth adds one pound a metre, profit falls unless selling prices rise. Less ethical rivals can undercut the business. There may also be fewer approved suppliers, and audits take time and money. Ethical behaviour has a price that managers must weigh.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "disadvantages of being ethical",
+        "fair wages",
+        "fair prices to suppliers",
+        "supplier audits"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 206,
+      "end_sec": 232,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Weigh Up an Ethical Decision",
+      "on_screen_labels": [
+        "Fair wages and fair prices",
+        "Costs rise at once",
+        "Reputation may grow later",
+        "Choose the strongest evaluation"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_balance_of_cost_and_reputation",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Best evaluation of the decision",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "balance_scale",
+            "id": "answer",
+            "label": "Higher costs, stronger reputation",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 206,
+            "directive": "Show the decision card and its cost and reputation panels"
+          },
+          {
+            "at_sec": 215,
+            "directive": "Light the option that considers both sides of the choice"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Settle the balance scale to confirm that answer"
+          }
+        ]
+      },
+      "voiceover_script": "Let's check your understanding. Hartley Hoodies now pays fair wages and fair prices to its suppliers, so its costs rise. Which evaluation is strongest: that profit must always fall, that customers never notice, or that higher costs can be balanced by a better reputation and more loyal customers? Weigh both sides before you choose, then watch the scale settle.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "ethical issues",
+        "advantages of being ethical",
+        "disadvantages of being ethical"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Hartley Hoodies pays fair wages to its employees and fair prices to its suppliers, which raises its costs. Which is the strongest evaluation of this decision?",
+    "options": [
+      "Costs rise, but a better reputation may win loyal customers",
+      "Profit must always fall, because ethical businesses cannot charge higher prices",
+      "It has no effect on the business, as suppliers set their own pay",
+      "Customers never notice ethical choices, so the firm should stop"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The panel splits into a red costs side and a green reputation side. A balance scale tilts towards neither side, then a highlight box marks the first option as the only answer that considers both the higher costs and the possible gain in reputation and customer loyalty, while the other three each deny one side."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

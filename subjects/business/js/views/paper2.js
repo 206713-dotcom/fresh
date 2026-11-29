@@ -20,8 +20,15 @@
   var AI_MODEL_LABEL = 'Qwen 3 0.6B';      // short label used by the local-AI engine UI
 
   var state = {
-    data: [],
-    index: 0,
+    data: [],                // cases of the currently loaded section only
+    index: 0,                // local index inside that section (set numbers stay global)
+    section: 1,
+    sections: [],            // section metadata from paper2-index.json
+    totalCases: 3000,
+    sectionCache: {},        // section number -> verbatim case array
+    sectionPending: {},      // section number -> in-flight load promise
+    indexPending: null,
+    loadingAll: null,
     qidx: 0,
     tab: 'main',
     mode: 'step',            // 'step' | 'all'
@@ -116,6 +123,120 @@
       if (state.bookmarks[keyFor(sc.scenario_id, qs[i].number)]) return true;
     }
     return false;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Lazy section bank. The small index is loaded first; each 500-case    *
+   * section is fetched (and cached) only when it is needed. Set numbers, *
+   * saved positions and URLs remain global across all six sections.      *
+   * ------------------------------------------------------------------ */
+  function sectionCount() { return state.sections.length || 6; }
+  function totalCases() { return state.totalCases || 3000; }
+  function sectionMeta(n) {
+    for (var i = 0; i < state.sections.length; i++) {
+      if (state.sections[i].n === n) return state.sections[i];
+    }
+    return { n: n, title: 'Section ' + n, file: 'paper2.sections/section-' + n + '.json',
+      loadName: 'paper2.sections/paper2-section-' + n, count: 500,
+      start: (n - 1) * 500 + 1, end: n * 500 };
+  }
+  function sectionStart(n) { return sectionMeta(n).start - 1; }
+  function sectionForGlobal(g) {
+    for (var i = 0; i < state.sections.length; i++) {
+      var m = state.sections[i];
+      if (g >= m.start - 1 && g <= m.end - 1) return m.n;
+    }
+    return Math.max(1, Math.min(sectionCount(), Math.floor(g / 500) + 1));
+  }
+  function globalIndexOfId(id) {
+    var m = /^P2_SET_(\d+)$/.exec(s(id));
+    return m ? parseInt(m[1], 10) - 1 : -1;
+  }
+  function globalIndexOf(sc) {
+    if (!sc) return 0;
+    var direct = globalIndexOfId(sc.scenario_id);
+    if (direct >= 0) return clampI(direct, 0, totalCases() - 1);
+    for (var n = 1; n <= sectionCount(); n++) {
+      var arr = state.sectionCache[n];
+      if (!arr) continue;
+      var k = idxOfScenario(arr, sc.scenario_id);
+      if (k >= 0) return sectionStart(n) + k;
+    }
+    return sectionStart(state.section) + state.index;
+  }
+  function allCases() {
+    var out = [];
+    for (var n = 1; n <= sectionCount(); n++) {
+      var arr = state.sectionCache[n];
+      if (arr) out = out.concat(arr);
+    }
+    return out;
+  }
+  function sectionsMissing() {
+    var missing = [];
+    for (var n = 1; n <= sectionCount(); n++) if (!state.sectionCache[n]) missing.push(n);
+    return missing;
+  }
+  function fetchSectionRaw(n) {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
+    return fetch('./data/' + sectionMeta(n).file, { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('Cannot load section ' + n + ' (' + r.status + ')');
+      return r.json();
+    });
+  }
+  function loadSection(n) {
+    if (state.sectionCache[n]) return Promise.resolve(state.sectionCache[n]);
+    if (state.sectionPending[n]) return state.sectionPending[n];
+    var p = null;
+    try {
+      /* fast-load.js resolves this name to
+         ./data/gz/paper2.sections/paper2-section-N.json.gz */
+      p = EC.load(sectionMeta(n).loadName);
+    } catch (e) { p = null; }
+    if (!p || typeof p.then !== 'function') p = fetchSectionRaw(n);
+    state.sectionPending[n] = Promise.resolve(p).then(function (data) {
+      delete state.sectionPending[n];
+      if (!Array.isArray(data) || !data.length) throw new Error('Empty section ' + n);
+      state.sectionCache[n] = data;
+      return data;
+    }, function () {
+      delete state.sectionPending[n];
+      return fetchSectionRaw(n).then(function (data) {
+        if (!Array.isArray(data) || !data.length) throw new Error('Empty section ' + n);
+        state.sectionCache[n] = data;
+        return data;
+      });
+    });
+    return state.sectionPending[n];
+  }
+  function updateInlineStatus() {
+    var el = mainEl && mainEl.querySelector('[data-p2-inline-status]');
+    if (!el) return;
+    el.hidden = !state.loadingAll;
+    el.textContent = state.loadingAll ? 'Searching all ' + totalCases().toLocaleString('en-GB') + ' sets…' : '';
+  }
+  function ensureAllSections() {
+    if (state.loadingAll) return state.loadingAll;
+    var missing = sectionsMissing();
+    if (!missing.length) return Promise.resolve();
+    state.loadingAll = Promise.all(missing.map(function (n) { return loadSection(n); })).then(function () {
+      state.loadingAll = null;
+      updateInlineStatus();
+      if (state.pickerOpen) refreshPickerList();
+    }, function () {
+      state.loadingAll = null;
+      var el = mainEl && mainEl.querySelector('[data-p2-inline-status]');
+      if (el) { el.hidden = false; el.textContent = 'Some sections could not be loaded.'; }
+    });
+    updateInlineStatus();
+    return state.loadingAll;
+  }
+  function showSectionLoading(show, msg) {
+    var el = mainEl && mainEl.querySelector('[data-p2-section-status]');
+    if (!el) return;
+    el.hidden = !show;
+    if (msg) el.textContent = msg;
+    else if (show) el.textContent = 'Opening section…';
   }
 
   /* ------------------------------------------------------------------ *
@@ -244,6 +365,43 @@
     return q && q.mark_value === 12 && score >= 9;
   }
 
+  /* 181 questions carry only sub_parts. Render them as readable, numbered
+     question text (the same shape the mock bank uses) instead of a blank
+     prompt. The stored data itself is never rewritten. */
+  function questionPrompt(q) {
+    if (!q) return '';
+    var parts = q.sub_parts;
+    if (Object.prototype.toString.call(parts) === '[object Array]' && parts.length) {
+      var lines = [];
+      for (var i = 0; i < parts.length; i++) {
+        var sp = parts[i] || {};
+        var label = s(sp.part || ('(' + (i + 1) + ')'));
+        var marks = sp.marks != null ? ' [' + sp.marks + ' marks]' : '';
+        lines.push(label + ' ' + s(sp.question_text || '') + marks);
+      }
+      return lines.join('\n');
+    }
+    return s(q.question_text);
+  }
+  function questionModelAnswer(q) {
+    if (!q) return '';
+    if (s(q.model_answer).trim()) return s(q.model_answer);
+    var parts = q.sub_parts;
+    if (Object.prototype.toString.call(parts) === '[object Array]' && parts.length) {
+      var lines = [];
+      for (var i = 0; i < parts.length; i++) {
+        var sp = parts[i] || {};
+        if (!s(sp.model_answer).trim()) continue;
+        lines.push(s(sp.part || ('(' + (i + 1) + ')')) + ' ' + s(sp.model_answer));
+      }
+      return lines.join('\n');
+    }
+    return '';
+  }
+  function promptHtml(q) {
+    return '<h2 class="study-prompt">' + esc(questionPrompt(q)).replace(/\r?\n/g, '<br>') + '</h2>';
+  }
+
   /* Appendix values may be strings or objects; produce readable case text. */
   function appendixTextValue(v) {
     if (v == null) return '';
@@ -273,48 +431,68 @@
     return lines.join('\n');
   }
 
-  /* Navigation list honours the unit/section filter and the saved filter. */
+  /* Navigation list honours the saved filter inside the active section. */
   function navList() {
     var out = [];
     for (var i = 0; i < state.data.length; i++) {
       var sc = state.data[i];
-      if (state.filterUnit && sc.unit !== state.filterUnit) continue;
       if (state.onlySaved && !caseHasBookmark(sc)) continue;
       out.push(sc);
     }
     return out;
   }
+  function pickerSource() {
+    /* Search and saved-only browsing span all six sections; those sections are
+       loaded on demand and then cached. */
+    return (s(state.search).trim() || state.onlySaved) ? allCases() : state.data;
+  }
+  function questionMatches(sc, q) {
+    var qs = sc.questions || [];
+    for (var i = 0; i < qs.length; i++) {
+      if (s(questionPrompt(qs[i])).toLowerCase().indexOf(q) >= 0) return true;
+    }
+    return false;
+  }
   function filtered() {
-    var list = navList();
+    var list = pickerSource();
     var q = s(state.search).trim().toLowerCase();
-    if (!q) return list;
+    var secFilter = /^section-(\d+)$/.exec(state.filterUnit);
     var out = [];
     for (var i = 0; i < list.length; i++) {
       var sc = list[i];
+      if (secFilter && sectionForGlobal(globalIndexOf(sc)) !== parseInt(secFilter[1], 10)) continue;
+      if (state.onlySaved && !caseHasBookmark(sc)) continue;
+      if (!q) { out.push(sc); continue; }
       var stem = sc.case_study_insert ? sc.case_study_insert.main_stem : '';
       if (s(sc.scenario_id).toLowerCase().indexOf(q) >= 0 ||
           s(stem).toLowerCase().indexOf(q) >= 0 ||
-          s(sc.unit).toLowerCase().indexOf(q) >= 0) {
-        out.push(sc);
-      }
+          s(sc.unit).toLowerCase().indexOf(q) >= 0 ||
+          questionMatches(sc, q)) out.push(sc);
     }
     return out;
   }
-  function units() {
-    var seen = {}, out = [];
-    for (var i = 0; i < state.data.length; i++) {
-      var u = state.data[i].unit;
-      if (u && !seen[u]) { seen[u] = 1; out.push(u); }
-    }
+  function unitOptions() {
+    var out = [['', 'All sections / units']];
+    for (var n = 1; n <= sectionCount(); n++) out.push(['section-' + n, sectionMeta(n).title]);
     return out;
+  }
+  function savedGlobals() {
+    var out = [];
+    for (var key in state.bookmarks) {
+      if (!Object.prototype.hasOwnProperty.call(state.bookmarks, key) || !state.bookmarks[key]) continue;
+      var id = key.indexOf('case|') === 0 ? key.slice(5) : key.split('|')[0];
+      var g = globalIndexOfId(id);
+      if (g >= 0 && out.indexOf(g) < 0) out.push(g);
+    }
+    return out.sort(function (a, b) { return a - b; });
   }
   function savePosition() {
-    EC.store.set(K_POS, { index: state.index, qidx: state.qidx });
+    EC.store.set(K_POS, { index: globalIndexOf(scenario()), qidx: state.qidx });
   }
   function syncUrl() {
     try {
       history.replaceState(null, '', location.pathname +
-        '?open=paper2&case=' + (state.index + 1) + '&q=' + (state.qidx + 1));
+        '?open=paper2&case=' + (globalIndexOf(scenario()) + 1) + '&q=' + (state.qidx + 1));
     } catch (e) { /* file:// or restricted context */ }
   }
 
@@ -448,12 +626,12 @@
       paper: 2,
       mark_value: q.mark_value,
       markValue: q.mark_value,
-      question_text: q.question_text,
-      questionText: q.question_text,
+      question_text: questionPrompt(q),
+      questionText: questionPrompt(q),
       caseMainStem: fullCase,
       scenario_stem: fullCase,
       case_stem: fullCase,
-      model_answer: q.model_answer || '',
+      model_answer: questionModelAnswer(q),
       mark_scheme: q.mark_scheme || {},
       qwen_marking_keys: keys,
       validAppWords: keys.valid_app_words || []
@@ -1346,7 +1524,7 @@
     }
     h += '</div>';
 
-    h += '<h2 class="study-prompt">' + esc(q.question_text) + '</h2>';
+    h += promptHtml(q);
     h += '<div class="space-y-1.5">' +
       '<div class="study-answer-meta">' +
         '<label for="' + inputId + '">Your response</label>' +
@@ -1401,7 +1579,7 @@
           '</span>' +
           '<span class="text-[11px] font-mono text-blue-700 dark:text-blue-400">Max: ' + esc(q.mark_value) + ' Marks</span>' +
         '</div>' +
-        '<p class="text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 whitespace-pre-line leading-relaxed font-sans">' + esc(q.model_answer) + '</p>' +
+        '<p class="text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 whitespace-pre-line leading-relaxed font-sans">' + esc(questionModelAnswer(q)) + '</p>' +
       '</div>';
     }
     h += renderExaminer(i);
@@ -1483,8 +1661,17 @@
     var sc = scenario();
     if (!sc) { mainEl.innerHTML = '<div class="study-page"><p>No case studies available.</p></div>'; return; }
     var csi = sc.case_study_insert || {};
+    var g = globalIndexOf(sc);
     var list = navList();
-    var navPos = idxOfScenario(list, sc.scenario_id);
+    var navPos, navTotal;
+    if (state.onlySaved) {
+      var gs = savedGlobals();
+      navPos = gs.indexOf(g); navTotal = gs.length;
+    } else if (state.filterUnit) {
+      navPos = idxOfScenario(list, sc.scenario_id); navTotal = list.length;
+    } else {
+      navPos = g; navTotal = totalCases();
+    }
     var markedInCase = 0;
     for (var mi = 0; mi < sc.questions.length; mi++) {
       if (state.bookmarks[keyFor(sc.scenario_id, sc.questions[mi].number)]) markedInCase++;
@@ -1495,7 +1682,7 @@
     h += '<header class="study-hero"><div class="study-hero-content">' +
       '<p class="study-hero-kicker">Cambridge IGCSE Business Studies · 0264</p>' +
       '<h1 class="study-title">Paper 2 <span>Case studies</span></h1>' +
-      '<p class="study-description">Work through ' + state.data.length + ' case studies with appendices and step-by-step questions.</p>' +
+      '<p class="study-description">Work through ' + totalCases().toLocaleString('en-GB') + ' case studies with appendices and step-by-step questions.</p>' +
       '</div><div class="study-hero-image" aria-hidden="true"></div></header>';
 
     /* Navigator */
@@ -1503,18 +1690,19 @@
       '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
         '<div class="flex items-center gap-2.5 min-w-0">' +
           '<div class="text-xs truncate">' +
-            '<span class="font-bold text-[#0F2042] dark:text-white mr-1.5 font-mono">Set ' + (state.index + 1) + '</span>' +
+            '<span class="font-bold text-[#0F2042] dark:text-white mr-1.5 font-mono">Set ' + (g + 1) + '</span>' +
             '<span class="text-neutral-500 dark:text-neutral-400 hidden sm:inline truncate">— ' + esc(s(csi.main_stem).slice(0, 65)) + '...</span>' +
           '</div>' +
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">' +
           '<button type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-black text-xs font-semibold hover:bg-[#F5F5F4] dark:hover:bg-neutral-800 text-[#1C1917] dark:text-white cursor-pointer transition-colors active:scale-95" data-act="prev-case" title="Previous Set (Set 1–100)">← Prev</button>' +
-          '<span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-black border border-slate-200 dark:border-neutral-800 text-[#0F2042] dark:text-white min-w-[76px] text-center shadow-2xs">' + (navPos + 1) + ' / ' + list.length + '</span>' +
+          '<span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-black border border-slate-200 dark:border-neutral-800 text-[#0F2042] dark:text-white min-w-[76px] text-center shadow-2xs">' + (navPos + 1) + ' / ' + navTotal.toLocaleString('en-GB') + '</span>' +
           '<button type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-black text-xs font-semibold hover:bg-[#F5F5F4] dark:hover:bg-neutral-800 text-[#1C1917] dark:text-white cursor-pointer transition-colors active:scale-95" data-act="next-case" title="Next Set (Set 1–100)">Next →</button>' +
           '<button type="button" class="px-2.5 py-1.5 rounded-lg border border-purple-200 dark:border-purple-800/80 bg-purple-50/70 hover:bg-purple-100 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300 text-xs font-semibold transition cursor-pointer flex items-center gap-1" data-act="random-case" title="Jump to a random Case Study Set"><span>🎲 Random</span></button>' +
-          '<button type="button" class="p-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-black text-neutral-600 dark:text-neutral-300 hover:bg-[#F5F5F4] dark:hover:bg-neutral-800 cursor-pointer" data-act="open-picker" title="Search and browse all ' + state.data.length + ' sets">' + ico(ICON.search, 'w-4 h-4') + '</button>' +
+          '<button type="button" class="p-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-black text-neutral-600 dark:text-neutral-300 hover:bg-[#F5F5F4] dark:hover:bg-neutral-800 cursor-pointer" data-act="open-picker" title="Search and browse all ' + totalCases() + ' sets">' + ico(ICON.search, 'w-4 h-4') + '</button>' +
           renderLayoutPicker() +
           '<span class="text-xs text-neutral-500 dark:text-neutral-400">' + state.submissions.length + ' marks saved · ' + markedInCase + ' bookmarked</span>' +
+          '<span class="text-[11px] text-neutral-500 dark:text-neutral-400" role="status" data-p2-section-status hidden>Switching section…</span>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -1529,7 +1717,7 @@
           '<div class="p-5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">' +
             '<div>' +
               '<h3 class="font-academic-serif text-xl font-bold text-neutral-900 dark:text-white">Cambridge 0264 Paper 2 Case Studies</h3>' +
-              '<p class="text-xs text-neutral-500">Select from ' + state.data.length + ' comprehensive case study sets with full 8-question sequences.</p>' +
+              '<p class="text-xs text-neutral-500">Select from ' + totalCases().toLocaleString('en-GB') + ' comprehensive case study sets with full 8-question sequences.</p>' +
             '</div>' +
             '<button type="button" class="p-1.5 rounded-lg text-neutral-500 hover:bg-neutral-100 dark:hover:bg-neutral-800 cursor-pointer" data-act="close-picker" aria-label="Close">✕</button>' +
           '</div>' +
@@ -1539,18 +1727,19 @@
             '</div>' +
           '</div>' +
           '<div class="flex flex-wrap items-center gap-2 p-4 border-b border-neutral-200 dark:border-neutral-800 bg-[#FAF9F6] dark:bg-neutral-950">' +
-            '<select id="p2-unit" class="px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white"><option value="">All sections / units</option>';
-      var us = units();
-      for (var ui = 0; ui < us.length; ui++) {
-        h += '<option value="' + esc(us[ui]) + '"' + (us[ui] === state.filterUnit ? ' selected' : '') + '>' + esc(us[ui]) + '</option>';
+            '<select id="p2-unit" class="px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white">';
+      var opts = unitOptions();
+      for (var ui = 0; ui < opts.length; ui++) {
+        h += '<option value="' + esc(opts[ui][0]) + '"' + (opts[ui][0] === state.filterUnit ? ' selected' : '') + '>' + esc(opts[ui][1]) + '</option>';
       }
       h += '</select>' +
         '<label class="flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400"><input type="checkbox" id="p2-onlysaved"' + (state.onlySaved ? ' checked' : '') + '> Bookmarked only</label>' +
       '</div>' +
       '<div class="flex flex-wrap items-center gap-2 p-4 border-b border-neutral-200 dark:border-neutral-800">' +
-        '<input type="number" id="p2-jump" min="1" max="' + state.data.length + '" placeholder="Jump to set number (1–' + state.data.length + ')" value="' + esc(state.jumpValue) + '" class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white">' +
+        '<input type="number" id="p2-jump" min="1" max="' + totalCases() + '" placeholder="Jump to set number (1–' + totalCases() + ')" value="' + esc(state.jumpValue) + '" class="flex-1 min-w-[200px] px-3 py-2 text-xs rounded-xl border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white">' +
         '<button type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer" data-act="jump-go">Jump</button>' +
         '<span class="text-xs text-neutral-500" id="p2-picker-count"></span>' +
+        '<span class="text-[11px] text-neutral-500 dark:text-neutral-400" role="status" data-p2-inline-status hidden></span>' +
       '</div>' +
       '<div class="p-4 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3" id="p2-picker-list"></div>' +
       '</div>' +
@@ -1564,7 +1753,7 @@
           '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
             '<h2 id="paper-two-case-title" class="study-panel-title">Case study insert</h2>' +
             '<a class="study-answer-jump" href="#paper-two-response">Go to your answer ↓</a>' +
-            '<button type="button" class="text-[11px] font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 underline cursor-pointer" data-act="open-picker">All ' + state.data.length + ' Sets ↗</button>' +
+            '<button type="button" class="text-[11px] font-semibold text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200 underline cursor-pointer" data-act="open-picker">All ' + totalCases().toLocaleString('en-GB') + ' Sets ↗</button>' +
           '</div>' +
           '<div class="grid grid-cols-2 min-[360px]:grid-cols-4 gap-1 p-1 bg-neutral-200/60 dark:bg-neutral-800 rounded-lg">';
     var tabs = [
@@ -1653,6 +1842,7 @@
 
     mainEl.innerHTML = h;
     if (state.pickerOpen) refreshPickerList();
+    updateInlineStatus();
     updateTimerDisplay();
   }
 
@@ -1663,7 +1853,7 @@
     var max = 60, html = '';
     for (var i = 0; i < Math.min(list.length, max); i++) {
       var sc = list[i];
-      var n = idxOfScenario(state.data, sc.scenario_id) + 1;
+      var n = globalIndexOf(sc) + 1;
       var stem = s(sc.case_study_insert && sc.case_study_insert.main_stem).slice(0, 130);
       var currentSc = scenario();
       var isCurrent = !!(currentSc && sc.scenario_id === currentSc.scenario_id);
@@ -1672,10 +1862,10 @@
         : 'bg-white dark:bg-neutral-800/40 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-700 hover:border-neutral-400';
       var numCls = isCurrent ? 'text-blue-200' : 'text-[#0F2042] dark:text-[#38BDF8]';
       var snipCls = isCurrent ? 'text-neutral-200' : 'text-neutral-600 dark:text-neutral-400';
-      html += '<button type="button" class="p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ' + cardCls + '" data-act="select-case" data-idx="' + idxOfScenario(state.data, sc.scenario_id) + '">' +
+      html += '<button type="button" class="p-3.5 rounded-xl border text-left transition-all cursor-pointer flex flex-col justify-between ' + cardCls + '" data-act="select-case" data-idx="' + (n - 1) + '">' +
         '<div>' +
           '<div class="flex items-center justify-between mb-1">' +
-            '<span class="text-[11px] font-mono font-bold ' + numCls + '">Set ' + n + ' (' + n + ' / ' + state.data.length + ') · 8 questions' + (caseHasBookmark(sc) ? ' ★' : '') + '</span>' +
+            '<span class="text-[11px] font-mono font-bold ' + numCls + '">Set ' + n + ' (' + n + ' / ' + totalCases() + ') · 8 questions' + (caseHasBookmark(sc) ? ' ★' : '') + '</span>' +
             '<span class="text-[10px] opacity-75 font-mono">8 questions</span>' +
           '</div>' +
           '<p class="text-xs line-clamp-3 leading-relaxed ' + snipCls + '">' + esc(stem) + '...</p>' +
@@ -1717,9 +1907,8 @@
     var n = mainEl && mainEl.querySelector('#p2-timer-val');
     if (n) n.textContent = fmtTime(state.timerSeconds);
   }
-  function selectCase(idx) {
-    idx = clampI(idx, 0, state.data.length - 1);
-    state.index = idx;
+  function applyGlobalCase(idx) {
+    state.index = clampI(idx - sectionStart(state.section), 0, state.data.length - 1);
     state.qidx = 0;
     state.tab = 'main';
     resetTransientUI();
@@ -1732,22 +1921,53 @@
     syncUrl();
     renderAll();
   }
+  /* idx is a global set number (0-based) — cross a section boundary on demand. */
+  function selectCase(idx) {
+    idx = clampI(idx, 0, totalCases() - 1);
+    var n = sectionForGlobal(idx);
+    if (n === state.section && state.sectionCache[n]) { applyGlobalCase(idx); return; }
+    showSectionLoading(true);
+    loadSection(n).then(function (data) {
+      showSectionLoading(false);
+      state.section = n;
+      state.data = data;
+      applyGlobalCase(idx);
+    }, function () {
+      showSectionLoading(false, 'That section could not be loaded. Try again.');
+    });
+  }
   function stepCase(delta) {
-    var list = navList();
-    var currentSc = scenario();
-    if (!list.length || !currentSc) return;
-    var pos = idxOfScenario(list, currentSc.scenario_id);
-    var next = pos < 0 ? 0 : (pos + delta + list.length) % list.length;
-    selectCase(idxOfScenario(state.data, list[next].scenario_id));
+    var current = scenario();
+    if (!current) return;
+    var g = globalIndexOf(current);
+    var target;
+    if (state.onlySaved) {
+      var gs = savedGlobals();
+      if (!gs.length) return;
+      var p = gs.indexOf(g);
+      if (p < 0) p = 0;
+      target = gs[((p + delta) % gs.length + gs.length) % gs.length];
+    } else {
+      target = ((g + delta) % totalCases() + totalCases()) % totalCases();
+    }
+    selectCase(target);
   }
   function randomCase() {
-    var list = navList();
-    var currentSc = scenario();
-    if (list.length <= 1 || !currentSc) return;
-    var pos = idxOfScenario(list, currentSc.scenario_id);
-    var next = Math.floor(Math.random() * list.length);
-    if (next === pos) next = (next + 1) % list.length;
-    selectCase(idxOfScenario(state.data, list[next].scenario_id));
+    var current = scenario();
+    if (!current) return;
+    var g = globalIndexOf(current);
+    var target;
+    if (state.onlySaved) {
+      var gs = savedGlobals();
+      if (gs.length <= 1) return;
+      target = gs[Math.floor(Math.random() * gs.length)];
+      if (target === g) target = gs[(gs.indexOf(g) + 1) % gs.length];
+    } else {
+      if (totalCases() <= 1) return;
+      target = Math.floor(Math.random() * totalCases());
+      if (target === g) target = (g + 1) % totalCases();
+    }
+    selectCase(target);
   }
   function gotoQuestion(i) {
     var qs = questions();
@@ -1891,7 +2111,7 @@
       case 'jump-go': {
         var raw = main.querySelector('#p2-jump');
         var num = parseInt(raw ? raw.value : '', 10);
-        if (!isNaN(num) && num >= 1 && num <= state.data.length) selectCase(num - 1);
+        if (!isNaN(num) && num >= 1 && num <= totalCases()) selectCase(num - 1);
         break;
       }
       case 'set-tab': state.tab = n.getAttribute('data-tab'); renderAll(); break;
@@ -1979,6 +2199,10 @@
     } else if (t.getAttribute('id') === 'p2-search') {
       state.search = t.value;
       refreshPickerList();
+      /* A cross-section search only fetches the sections it still needs. The
+         small inline status in the picker reports progress — no full-screen
+         loading view replaces the workspace while the student is searching. */
+      if (s(state.search).trim() && !state.filterUnit) ensureAllSections();
     } else if (t.getAttribute('id') === 'p2-jump') {
       state.jumpValue = t.value;
     } else if (t.getAttribute('data-note')) {
@@ -1989,8 +2213,20 @@
     var t = e.target;
     if (!t || !t.getAttribute) return;
     var id = t.getAttribute('id');
-    if (id === 'p2-unit') { state.filterUnit = t.value; refreshPickerList(); renderAll(); }
-    else if (id === 'p2-onlysaved') { state.onlySaved = !!t.checked; refreshPickerList(); }
+    if (id === 'p2-unit') {
+      var val = t.value;
+      var sm = /^section-(\d+)$/.exec(val);
+      if (sm) {
+        state.filterUnit = val;
+        selectCase(sectionStart(parseInt(sm[1], 10)));
+      } else {
+        state.filterUnit = val;
+        renderAll();
+        refreshPickerList();
+        ensureAllSections();
+      }
+    }
+    else if (id === 'p2-onlysaved') { state.onlySaved = !!t.checked; refreshPickerList(); ensureAllSections(); }
   }
   function bind(main) {
     if (main.__p2Click) main.removeEventListener('click', main.__p2Click);
@@ -2030,12 +2266,92 @@
    * ------------------------------------------------------------------ */
   var loadWatchdog = null;
 
-  function initFromData(main, params, data) {
+  function fetchIndexRaw() {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
+    return fetch('./data/paper2-index.json', { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('Cannot load paper2-index.json (' + r.status + ')');
+      return r.json();
+    });
+  }
+  function fetchFullRaw() {
+    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
+    return fetch('./data/paper2.json', { cache: 'force-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('Cannot load paper2.json (' + r.status + ')');
+      return r.json();
+    });
+  }
+  function applyIndex(idx) {
+    if (!idx || !Array.isArray(idx.sections) || !idx.sections.length) throw new Error('Empty Paper 2 index');
+    state.sections = idx.sections;
+    state.totalCases = idx.total || idx.sections.reduce(function (a, sec) { return a + (sec.count || 0); }, 0);
+  }
+  /* The untouched full bank remains the last-resort fallback. */
+  function applyFullBank(data) {
+    if (!Array.isArray(data) || !data.length) throw new Error('Empty Paper 2 bank');
+    state.sections = [];
+    state.totalCases = data.length;
+    for (var n = 1; n <= 6; n++) {
+      var start = (n - 1) * 500;
+      var arr = data.slice(start, start + 500);
+      state.sectionCache[n] = arr;
+      state.sections.push({ n: n, title: 'Section ' + n,
+        file: 'paper2.sections/section-' + n + '.json',
+        loadName: 'paper2.sections/paper2-section-' + n,
+        count: arr.length, start: start + 1, end: start + arr.length });
+    }
+  }
+  function fallbackFull() {
+    var p = null;
+    try { p = EC.load('paper2'); } catch (e) { p = null; }
+    if (!p || typeof p.then !== 'function') p = fetchFullRaw();
+    return Promise.resolve(p).then(function (data) {
+      applyFullBank(data);
+    }, function () {
+      return fetchFullRaw().then(function (data) { applyFullBank(data); });
+    });
+  }
+  function loadIndex() {
+    if (state.sections.length) return Promise.resolve();
+    if (state.indexPending) return state.indexPending;
+    var p = null;
+    try {
+      /* fast-load.js resolves this to ./data/gz/paper2-index.json.gz */
+      p = EC.load('paper2-index');
+    } catch (e) { p = null; }
+    if (!p || typeof p.then !== 'function') p = fetchIndexRaw();
+    state.indexPending = Promise.resolve(p).then(function (idx) {
+      delete state.indexPending;
+      applyIndex(idx);
+    }, function () {
+      delete state.indexPending;
+      return fallbackFull();
+    });
+    return state.indexPending;
+  }
+  function initialGlobal(params) {
+    if (params) {
+      var c = parseInt(params.get('case'), 10);
+      if (!isNaN(c) && c >= 1 && c <= totalCases()) return c - 1;
+      var u = params.get('unit');
+      if (u) {
+        var sm = /^section-(\d+)$/.exec(u);
+        if (sm) return sectionStart(clampI(parseInt(sm[1], 10), 1, sectionCount()));
+        return 0;
+      }
+    }
+    var pos = EC.store.get(K_POS, null);
+    if (pos && typeof pos.index === 'number') return clampI(pos.index, 0, totalCases() - 1);
+    return 0;
+  }
+
+  function initFromData(main, params, data, sectionN, globalCase) {
+    state.section = sectionN;
     state.data = Array.isArray(data) ? data : [];
     if (!state.data.length) {
       main.innerHTML = '<div class="study-page"><h1>Paper 2</h1><p>No case studies available.</p></div>';
       return;
     }
+    state.index = clampI(globalCase - sectionStart(sectionN), 0, state.data.length - 1);
     state.drafts = EC.store.get(K_DRAFTS, {}) || {};
     state.bookmarks = EC.store.get(K_MARKS, {}) || {};
     state.submissions = EC.store.get(K_SUBS, []) || [];
@@ -2046,16 +2362,13 @@
     state.layout = loadLayout();
     loadFlags();
     var pos = EC.store.get(K_POS, null);
-    if (pos && typeof pos.index === 'number') state.index = clampI(pos.index, 0, state.data.length - 1);
     if (pos && typeof pos.qidx === 'number') state.qidx = clampI(pos.qidx, 0, 7);
 
     if (params) {
-      var c = parseInt(params.get('case'), 10);
-      if (!isNaN(c) && c >= 1 && c <= state.data.length) state.index = c - 1;
       var q = parseInt(params.get('q'), 10);
       if (!isNaN(q) && q >= 1) state.qidx = q - 1;
       var u = params.get('unit');
-      if (u) state.filterUnit = u;
+      if (u) state.filterUnit = /^section-\d+$/.test(u) ? u : '';
       var se = params.get('search');
       if (se) state.search = se;
     }
@@ -2066,6 +2379,7 @@
     state.timerRunning = false;
     state.ready = true;
     renderAll();
+    if (state.search) { state.pickerOpen = true; renderAll(); ensureAllSections(); }
   }
 
   function showLoading(main) {
@@ -2074,7 +2388,7 @@
       '<header class="study-hero"><div class="study-hero-content">' +
       '<p class="study-hero-kicker">Cambridge IGCSE Business Studies · 0264</p>' +
       '<h1 class="study-title">Paper 2 <span>Case studies</span></h1>' +
-      '<p class="study-description">Loading the 3,000 case studies and appendices…</p>' +
+      '<p class="study-description">Loading the case-study index and your section…</p>' +
       '</div></div>' +
       '<div class="study-panel" style="display:flex;align-items:center;gap:.75rem;padding:1.25rem">' +
       '<span aria-hidden="true" style="width:1.5rem;height:1.5rem;border:2px solid currentColor;border-top-color:transparent;border-radius:9999px;display:inline-block;animation:p2-spin .8s linear infinite"></span>' +
@@ -2107,35 +2421,43 @@
       function clearWatchdog() {
         if (loadWatchdog) { clearTimeout(loadWatchdog); loadWatchdog = null; }
       }
-      function complete(data, isFallback) {
+      function fail(err) {
         if (finished) return;
-        if (!Array.isArray(data) || !data.length) {
-          if (!isFallback) { freshFetch(); return; }
-          showLoadError(main, null); finish(); return;
-        }
         finished = true;
         clearWatchdog();
-        initFromData(main, params, data);
+        showLoadError(main, err);
         finish();
       }
-      /* Bypass core.js's module-level EC.load cache: a fetch that stalled during
-       * an earlier render (or a rejected cached promise) must not leave this
-       * view showing "Loading…" forever. */
-      function freshFetch() {
+      function complete(sectionN, globalCase, data) {
+        if (finished) return;
+        if (!Array.isArray(data) || !data.length) { fail(null); return; }
+        finished = true;
+        clearWatchdog();
+        initFromData(main, params, data, sectionN, globalCase);
+        finish();
+      }
+      /* Only the small index and the one tapped section are requested on boot.
+       * If either fails, the original full bank is the fallback. */
+      function boot() {
         try {
-          if (typeof fetch !== 'function') { showLoadError(main, null); finish(); return; }
-          fetch('./data/paper2.json').then(function (r) {
-            if (!r.ok) throw new Error('Cannot load paper2.json (' + r.status + ')');
-            return r.json();
-          }).then(function (data) { complete(data, true); }, function (err) {
-            showLoadError(main, err); finish();
+          var g = initialGlobal(params);
+          var n = sectionForGlobal(g);
+          loadIndex().then(function () { return loadSection(n); }).then(function (data) {
+            complete(n, g, data);
+          }, function () {
+            if (finished) return;
+            fallbackFull().then(function () { return loadSection(n); }).then(function (data) {
+              complete(n, g, data);
+            }, fail);
           });
-        } catch (err) { showLoadError(main, err); finish(); }
+        } catch (err) { fail(err); }
       }
 
       clearWatchdog();
-      loadWatchdog = setTimeout(function () { if (!finished) freshFetch(); }, 3000);
-      EC.load('paper2').then(function (data) { complete(data, false); }, function () { freshFetch(); });
+      loadWatchdog = setTimeout(function () {
+        fail(new Error('The case-study data took too long to load.'));
+      }, 30000);
+      boot();
       return donePromise;
     }
   });

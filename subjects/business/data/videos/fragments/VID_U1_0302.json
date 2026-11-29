@@ -1,0 +1,685 @@
+{
+  "video_id": "VID_U1_0302",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.3.2",
+  "chapter_title": "The methods and problems of measuring business size",
+  "video_title": "Four Rulers for Business Size",
+  "target_duration_sec": 258,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify the main methods of measuring business size: number of employees, value of output or sales, volume of output or sales, and capital employed",
+    "Explain why profit is not a method of measuring business size",
+    "Analyse the problems that arise when measuring and comparing the size of businesses"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Which Business Is Bigger?",
+      "on_screen_labels": [
+        "Coffee stall versus gear factory",
+        "220,000 cups versus 300,000 gears",
+        "6 staff versus 60 staff",
+        "Bigger by which measure?"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_stall_right_factory",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "stall",
+            "label": "Copperfield Coffee stall",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_workshop",
+            "id": "factory",
+            "label": "Granite Gear Works factory",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "paired_icons",
+            "id": "units",
+            "label": "Cups against gears",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "question",
+            "label": "Bigger by which measure?",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_pan_across_stall_then_pull_back_to_reveal_factory",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the small coffee stall with a queue of customers"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Slide in the busy gear factory beside it"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Flash the unit counts and staff counts, then the question box"
+          }
+        ]
+      },
+      "voiceover_script": "Picture a tiny coffee stall and a busy gear factory in Sheffield. Which business is bigger? The stall sells almost as many units as the factory, yet the factory employs ten times the staff and owns far more equipment. Bigger by what measure? Let's line up the four methods of measuring business size and spot where each one misleads you.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "business size",
+        "number of employees",
+        "volume of sales"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Four Accepted Methods, One Rejected",
+      "on_screen_labels": [
+        "Number of employees",
+        "Value of output or sales",
+        "Volume of output or sales",
+        "Capital employed",
+        "Profit is not a method"
+      ],
+      "animation_directives": {
+        "layout": "central_node_branched_into_four_method_cards",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "size",
+            "label": "How big is the business?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "product_card",
+            "id": "employees",
+            "label": "Number of employees",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "value",
+            "label": "Value of output or sales",
+            "color": "#16A085"
+          },
+          {
+            "type": "product_card",
+            "id": "volume",
+            "label": "Volume of output or sales",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "product_card",
+            "id": "capital",
+            "label": "Capital employed",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "zoom_out_from_central_node_to_all_four_cards",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Build the four method cards one branch at a time"
+          },
+          {
+            "at_sec": 38,
+            "directive": "Slide a profit card in from the side"
+          },
+          {
+            "at_sec": 45,
+            "directive": "Strike the profit card through with a red line"
+          }
+        ]
+      },
+      "voiceover_script": "Businesses measure size in four main ways. The number of employees is the most common. Value of output or sales multiplies price by units. Volume counts physical units alone. Capital employed totals the money tied up in the business. Now notice what is missing from this list: profit.",
+      "word_count": 48,
+      "syllabus_concepts_tagged": [
+        "number of employees",
+        "value of sales",
+        "volume of output",
+        "capital employed",
+        "profit"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 77,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Employees and Capital Compared",
+      "on_screen_labels": [
+        "Staff: 6 versus 60",
+        "Capital employed: £8,000 versus £4 million",
+        "Copperfield Coffee stall",
+        "Granite Gear Works"
+      ],
+      "animation_directives": {
+        "layout": "two_axis_bar_chart_building_pair_by_pair",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "staff_bars",
+            "label": "Employees per business",
+            "color": "#1F6FEB",
+            "series": [6, 60]
+          },
+          {
+            "type": "bar_chart",
+            "id": "capital_bars",
+            "label": "Capital employed",
+            "color": "#6C3483",
+            "series": [8000, 4000000]
+          },
+          {
+            "type": "animated_counter",
+            "id": "capital_jump",
+            "label": "Factory capital",
+            "color": "#E8A33D",
+            "from": 8000,
+            "to": 4000000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "slow_tracking_left_to_right_as_the_bars_grow",
+        "visual_beats": [
+          {
+            "at_sec": 51,
+            "directive": "Raise the two staff bars from 6 to 60"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Grow the capital bars and run the counter up to £4 million"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Tag both gaps with the label ten times bigger"
+          }
+        ]
+      },
+      "voiceover_script": "Start with headcount and capital employed. Copperfield Coffee runs on six people, while Granite Gear Works employs sixty on two shifts. The stall owns a coffee machine and a trailer worth eight thousand pounds. The factory owns machines and buildings worth four million pounds. On both rulers the factory dwarfs the stall.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "number of employees",
+        "capital employed"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 77,
+      "end_sec": 103,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Working Out Value of Sales",
+      "on_screen_labels": [
+        "Value = price x units sold",
+        "£2.50 x 220,000 = £550,000",
+        "£20 x 300,000 = £6,000,000",
+        "Over ten times bigger"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_value_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Price times units sold",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "price_bar",
+            "id": "stall_value",
+            "label": "Copperfield £550,000",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 550000,
+            "prefix": "£"
+          },
+          {
+            "type": "price_bar",
+            "id": "factory_value",
+            "label": "Granite £6,000,000",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 6000000,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "ratio",
+            "label": "6,000,000 / 550,000 = about 11",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_each_substitution_in_turn",
+        "visual_beats": [
+          {
+            "at_sec": 77,
+            "directive": "Show the formula, then slot in £2.50 and 220,000"
+          },
+          {
+            "at_sec": 88,
+            "directive": "Grow the stall value bar to £550,000"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Slot in £20 and 300,000, then grow the factory bar to £6 million"
+          }
+        ]
+      },
+      "voiceover_script": "Now value of sales: price times quantity sold. Copperfield sells two hundred twenty thousand cups at two pounds fifty, giving five hundred fifty thousand pounds a year. Granite sells three hundred thousand gears at twenty pounds each, so that is six million. On this ruler the factory is over ten times bigger than the stall.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "value of sales",
+        "business size"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 103,
+      "end_sec": 129,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Same Pair, Different Rankings",
+      "on_screen_labels": [
+        "Staff: Granite 10 times bigger",
+        "Sales value: nearly 11 times bigger",
+        "Volume: 220,000 versus 300,000 units",
+        "The ranking flips with the ruler"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_comparison_with_three_stacked_rulers",
+        "elements": [
+          {
+            "type": "comparison_table",
+            "id": "rulers",
+            "label": "Staff, value, volume",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "bar_chart",
+            "id": "volume_gap",
+            "label": "Cups versus gears",
+            "color": "#16A085",
+            "series": [220000, 300000]
+          },
+          {
+            "type": "highlight_box",
+            "id": "flip",
+            "label": "Giant on one ruler, modest on another",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "vertical_scroll_down_the_three_rulers",
+        "visual_beats": [
+          {
+            "at_sec": 103,
+            "directive": "Reveal the staff row with a wide bar gap"
+          },
+          {
+            "at_sec": 112,
+            "directive": "Reveal the sales value row, gap nearly as wide"
+          },
+          {
+            "at_sec": 121,
+            "directive": "Reveal the volume row with bars almost level"
+          }
+        ]
+      },
+      "voiceover_script": "Compare the two side by side now. Granite has ten times the staff and nearly eleven times the sales value. Yet look at volume: two hundred twenty thousand cups against three hundred thousand gears. The stall is almost as big as the factory in units sold. So one method can make a business look giant while another calls it modest.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "business size",
+        "value of sales",
+        "volume of sales",
+        "number of employees"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 129,
+      "end_sec": 154,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "The Profit Trap",
+      "on_screen_labels": [
+        "Copperfield: sales £550,000, profit £10,000",
+        "Driftwood Deli: sales £300,000, profit £45,000",
+        "Bigger by sales, smaller by profit",
+        "Profit is not a size measure"
+      ],
+      "animation_directives": {
+        "layout": "two_curves_revealed_over_sales_scale",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "sales_curve",
+            "label": "Sales scale",
+            "color": "#1F6FEB",
+            "series": [550000, 300000]
+          },
+          {
+            "type": "bar_chart",
+            "id": "profit_curve",
+            "label": "Profit scale",
+            "color": "#2E8B57",
+            "series": [10000, 45000]
+          },
+          {
+            "type": "highlight_box",
+            "id": "trap",
+            "label": "Big profit can sit in a small business",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "draw_the_sales_curve_first_then_overlay_the_profit_curve",
+        "visual_beats": [
+          {
+            "at_sec": 129,
+            "directive": "Draw the sales curve with Copperfield ahead"
+          },
+          {
+            "at_sec": 138,
+            "directive": "Overlay the profit curve with Driftwood ahead"
+          },
+          {
+            "at_sec": 146,
+            "directive": "Cross out the word profit as a size ruler"
+          }
+        ]
+      },
+      "voiceover_script": "Here is a common trap: profit is not a method of measuring business size. Driftwood Deli sells three hundred thousand pounds of food a year and keeps forty five thousand in profit. Copperfield sells five hundred fifty thousand pounds worth but makes only ten. The larger business by sales earned the smaller profit.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "business size",
+        "value of sales"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 154,
+      "end_sec": 180,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Problem One: Different Industries",
+      "on_screen_labels": [
+        "Games studio: 40 staff",
+        "Supermarket: 40,000 staff",
+        "Headcount flatters the store",
+        "Machine-run factory: few staff, huge value"
+      ],
+      "animation_directives": {
+        "layout": "causal_chain_with_industry_nodes",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "start",
+            "label": "Compare across industries",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "product_card",
+            "id": "studio",
+            "label": "Games studio, 40 staff",
+            "color": "#6C3483"
+          },
+          {
+            "type": "product_card",
+            "id": "store",
+            "label": "Supermarket, 40,000 staff",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "effect",
+            "label": "One ruler ranks them wrongly",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "pan_along_the_chain_then_zoom_into_the_effect_node",
+        "visual_beats": [
+          {
+            "at_sec": 154,
+            "directive": "Place the studio and supermarket nodes on the chain"
+          },
+          {
+            "at_sec": 164,
+            "directive": "Grow the staff gap arrow to 1,000 times"
+          },
+          {
+            "at_sec": 172,
+            "directive": "Drop in a robot factory node with a tall value bar"
+          }
+        ]
+      },
+      "voiceover_script": "Each measure works best within one industry, so comparing across industries misleads. A computer games studio with forty staff may earn more than a supermarket with forty thousand, so headcount flatters the store. A capital intensive factory looks tiny by staff yet enormous by value.",
+      "word_count": 45,
+      "syllabus_concepts_tagged": [
+        "number of employees",
+        "business size",
+        "industries"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 180,
+      "end_sec": 206,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Problem Two: The Measures Move Apart",
+      "on_screen_labels": [
+        "Staff: 60 down to 35",
+        "Output: 300,000 up to 360,000 gears",
+        "Sales value: £6m up to £7.2m",
+        "Bigger or smaller?"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_three_tracking_lines",
+        "elements": [
+          {
+            "type": "animated_counter",
+            "id": "staff_line",
+            "label": "Staff",
+            "color": "#1F6FEB",
+            "from": 60,
+            "to": 35,
+            "suffix": " staff"
+          },
+          {
+            "type": "animated_counter",
+            "id": "volume_line",
+            "label": "Output volume",
+            "color": "#16A085",
+            "from": 300000,
+            "to": 360000,
+            "suffix": " gears"
+          },
+          {
+            "type": "animated_counter",
+            "id": "value_line",
+            "label": "Sales value",
+            "color": "#E8A33D",
+            "from": 6000000,
+            "to": 7200000,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "robots",
+            "label": "Automation event",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "steady_dolly_along_the_timeline_marking_the_automation_event",
+        "visual_beats": [
+          {
+            "at_sec": 180,
+            "directive": "Draw the three lines from their old levels"
+          },
+          {
+            "at_sec": 190,
+            "directive": "Mark the automation event with a robot icon"
+          },
+          {
+            "at_sec": 198,
+            "directive": "Send staff down and volume and value up"
+          }
+        ]
+      },
+      "voiceover_script": "Watch what automation does to the rankings. Granite fits new robots. Output climbs from three hundred thousand gears to three hundred sixty thousand, and sales value rises to seven million two hundred thousand pounds, yet staff fall from sixty to thirty five. Is the business bigger or smaller? Different methods now tell opposite stories.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "number of employees",
+        "volume of output",
+        "value of sales"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 206,
+      "end_sec": 232,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Problem Three: Counting the Wrong Thing",
+      "on_screen_labels": [
+        "Output need not equal sales",
+        "Seasonal staff swing headcount",
+        "A merger doubles the numbers",
+        "Global totals hide one country"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_with_stock_and_worker_and_merger_panels",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "stocks",
+            "label": "Unsold stock in the yard",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "seasonal",
+            "label": "Part-time and seasonal staff",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "merger",
+            "label": "Merger or takeover effect",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Check which figures you compare",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_three_problem_panels_then_rest_on_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 206,
+            "directive": "Show output bars taller than sales bars, stock in between"
+          },
+          {
+            "at_sec": 215,
+            "directive": "Animate a summer spike and winter dip in headcount"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Fuse two company cards into one and double the totals"
+          }
+        ]
+      },
+      "voiceover_script": "Three more problems to remember. Output and sales can differ when stocks pile up or sell out. Seasonal and part time workers make headcount jump around, and a takeover or merger can double the numbers overnight without any real growth. Global figures also hide how small a business is in one country.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "business size",
+        "value of output",
+        "number of employees",
+        "problems measuring size"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 232,
+      "end_sec": 258,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Pick the Value-of-Sales Measure",
+      "on_screen_labels": [
+        "4,000 sofas at £500 each",
+        "Value of sales = £2,000,000",
+        "Four methods, profit is not one",
+        "Spot the value measure"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Sable Sofa Works figures",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "25 staff, 4,000 sofas, £500, £2,000,000",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Value of sales",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 2000000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 232,
+            "directive": "Display the four figures on the quiz card"
+          },
+          {
+            "at_sec": 242,
+            "directive": "Light up the £2,000,000 option and grow its bar"
+          },
+          {
+            "at_sec": 250,
+            "directive": "Stamp the other three as headcount, volume and price"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check. Sable Sofa Works employs twenty five people and sells four thousand sofas a year at five hundred pounds each. Its value of sales is four thousand times five hundred, or two million pounds. Headcount, volume, capital employed and value are the four methods, and profit is not one. Which figure measures size by value of sales?",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "value of sales",
+        "business size",
+        "capital employed",
+        "profit"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Sable Sofa Works employs 25 people and sells 4,000 sofas a year at £500 each. Which figure shows its size measured by value of sales?",
+    "options": [
+      "£2,000,000 of sales",
+      "4,000 sofas sold",
+      "25 employees",
+      "£500 per sofa"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A £500 price tag and a 4,000-sofa counter animate into a multiplication panel, the product £2,000,000 grows as a green bar, and a small reminder appears that profit is never a size measure."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

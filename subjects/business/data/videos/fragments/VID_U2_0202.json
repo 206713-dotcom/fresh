@@ -1,0 +1,722 @@
+{
+  "video_id": "VID_U2_0202",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.2.2",
+  "chapter_title": "The functions of management",
+  "video_title": "The Five Jobs Every Manager Must Do",
+  "target_duration_sec": 258,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify the functions of management: planning, organising, coordinating, commanding and controlling",
+    "Apply each function of management to a business situation and explain how they link together",
+    "Explain the advantages and disadvantages of delegation",
+    "Use a planned versus actual comparison to show the controlling function in action"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Six A.M. at Bramble Bakehouse",
+      "on_screen_labels": [
+        "18 staff, one busy bakery",
+        "Last Friday the order ran late",
+        "This Friday: 900 loaves, one manager",
+        "Five jobs she cannot skip"
+      ],
+      "animation_directives": {
+        "layout": "animated_workshop_scene_with_side_label_stack",
+        "elements": [
+          {
+            "type": "icon_bakery",
+            "id": "bakery",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "order",
+            "label": "Loaves to bake",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 900,
+            "suffix": " loaves"
+          },
+          {
+            "type": "role_icons",
+            "id": "staff",
+            "label": "18 staff on shift",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "five_jobs",
+            "label": "Five jobs, one manager",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "fast_push_in_from_the_late_van_to_the_managers_desk",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Open on a van pulling away late while customers wait"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Grow a new order ticket and run its counter to nine hundred"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Flash five empty job slots above the manager"
+          }
+        ]
+      },
+      "voiceover_script": "Priya runs Bramble Bakehouse, a bakery with eighteen staff. Last Friday a nine hundred loaf order arrived late, and two customers went elsewhere. This Friday she must get it right, and that means five different jobs. She plans, organises, coordinates, commands and controls. These are the functions of management.",
+      "word_count": 49,
+      "syllabus_concepts_tagged": [
+        "functions of management",
+        "planning",
+        "organising",
+        "coordinating",
+        "controlling"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "One Loop, Five Functions",
+      "on_screen_labels": [
+        "Plan: set the targets and steps",
+        "Organise: arrange people and resources",
+        "Coordinate: link the parts together",
+        "Command: lead the team into action",
+        "Control: compare results with the plan"
+      ],
+      "animation_directives": {
+        "layout": "five_node_closed_loop_flow_diagram",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "planning",
+            "label": "Planning",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "organising",
+            "label": "Organising",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_node",
+            "id": "coordinating",
+            "label": "Coordinating",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "commanding",
+            "label": "Commanding",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_node",
+            "id": "controlling",
+            "label": "Controlling",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "orbit_the_loop_clockwise_then_zoom_out_to_the_return_arrow",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Light the five nodes one at a time in order"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Draw arrows linking each node to the next"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Curve an arrow from controlling back to planning"
+          }
+        ]
+      },
+      "voiceover_script": "Think of the five functions as a loop, not a list. Planning sets the targets and decides what to do next. Organising arranges the people, equipment and money needed. Coordinating links everyone so the parts fit together. Commanding gets the team moving in that direction. Controlling checks results against the plan, and the loop starts again.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "planning",
+        "organising",
+        "coordinating",
+        "commanding",
+        "controlling"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Planning: Decide Before You Start",
+      "on_screen_labels": [
+        "Target: 900 loaves by Friday",
+        "Forecast demand for the week",
+        "450 kg of flour ordered early",
+        "Planning looks forward, not back"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_week_timeline_with_target_marker",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "target",
+            "label": "Target: 900 loaves",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_step",
+            "id": "forecast",
+            "label": "Week 1: forecast demand",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_step",
+            "id": "order_flour",
+            "label": "Week 2: order 450 kg flour",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "flour",
+            "label": "Flour in the store",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 450,
+            "suffix": " kg"
+          },
+          {
+            "type": "timeline_step",
+            "id": "bake_week",
+            "label": "Week 3: bake and deliver",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "track_right_along_the_timeline_then_dock_on_the_flour_counter",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Plant the target flag at the end of the timeline"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Step forward through forecast then flour order"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Fill the flour counter to four hundred fifty kilograms"
+          }
+        ]
+      },
+      "voiceover_script": "Planning means deciding in advance what the business aims to achieve and the steps to get there. Priya sets one clear target: nine hundred loaves by Friday. She forecasts demand, checks that each loaf needs half a kilogram of flour, so she orders four hundred fifty kilograms a week ahead. Because she planned early, the flour arrives before the ovens are needed.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "planning",
+        "functions of management"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Organising: Matching People to Tasks",
+      "on_screen_labels": [
+        "Rota written, both ovens booked",
+        "3 bakers early, 2 late",
+        "No rota: loaves wait, ovens cool",
+        "Same plan, different organising"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_organised_shift_rota_against_chaos",
+        "elements": [
+          {
+            "type": "rota_panel",
+            "id": "rota_on",
+            "label": "Shift rota in place",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "worker_group",
+            "id": "early_shift",
+            "label": "3 bakers, early shift",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "worker_group",
+            "id": "late_shift",
+            "label": "2 bakers, late shift",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "idle_panel",
+            "id": "rota_off",
+            "label": "No rota, orders stuck",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "split_wipe_open_then_cut_between_the_two_sides_twice",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Build the rota panel and drop bakers into shifts"
+          },
+          {
+            "at_sec": 86,
+            "directive": "Wipe to the right side with an empty rota"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Cool the ovens on the right while loaves pile up"
+          }
+        ]
+      },
+      "voiceover_script": "Organising is putting the resources in place so the plan can actually happen. On the left, Priya has written a shift rota: three bakers on the early shift, two on the late one, and she has booked both ovens. On the right, nobody was rostered, so loaves wait while the ovens cool. Same plan, different organising, completely different result.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "organising",
+        "functions of management"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 128,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Coordinating: Keeping the Parts in Step",
+      "on_screen_labels": [
+        "One shared weekly plan",
+        "Baking, delivery and buyers aligned",
+        "Less duplication and waiting",
+        "One clash becomes a late delivery"
+      ],
+      "animation_directives": {
+        "layout": "causal_chain_from_shared_plan_to_on_time_delivery",
+        "elements": [
+          {
+            "type": "document_node",
+            "id": "plan",
+            "label": "Shared weekly plan",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "baking",
+            "label": "Baking team",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "delivery",
+            "label": "Delivery drivers",
+            "color": "#16A085"
+          },
+          {
+            "type": "chain_node",
+            "id": "shops",
+            "label": "Coffee shop buyers",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "outcome_node",
+            "id": "ontime",
+            "label": "Orders out on time",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "follow_the_chain_left_to_right_then_flash_the_broken_link",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Copy the shared plan into all three chain nodes"
+          },
+          {
+            "at_sec": 112,
+            "directive": "Pulse the arrows to show timing being matched"
+          },
+          {
+            "at_sec": 121,
+            "directive": "Briefly break one link to show a clash delaying orders"
+          }
+        ]
+      },
+      "voiceover_script": "Coordinating brings all the parts of the business together so they work as one. Priya sends the same weekly plan to the baking team, her delivery drivers and the coffee shops that buy from her. Now the vans arrive when the bread leaves the ovens, and nobody bakes an order that is already cancelled. Good coordination removes duplication and stops small clashes becoming late deliveries.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "coordinating",
+        "functions of management"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 128,
+      "end_sec": 152,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Commanding: Turning the Plan into Action",
+      "on_screen_labels": [
+        "Clear instructions in the right order",
+        "Explain why the deadline matters",
+        "Answer questions as the shift runs",
+        "Commanding puts the plan to work"
+      ],
+      "animation_directives": {
+        "layout": "management_levels_morphing_into_instruction_and_feedback_flow",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "manager",
+            "label": "Priya, manager",
+            "color": "#6C3483"
+          },
+          {
+            "type": "org_node",
+            "id": "supervisor",
+            "label": "Shift supervisor",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "team",
+            "label": "Bakers and drivers",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "instruction_arrow",
+            "id": "instructions",
+            "label": "Instructions and explanations",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "feedback_arrow",
+            "id": "feedback",
+            "label": "Questions and feedback back up",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "descend_the_levels_with_the_instructions_then_rise_with_the_feedback",
+        "visual_beats": [
+          {
+            "at_sec": 128,
+            "directive": "Show the manager node above supervisor and team"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Send instruction cards downward in sequence"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Send question cards back up to close the loop"
+          }
+        ]
+      },
+      "voiceover_script": "Commanding is how a manager gets people to actually carry out the plan. Priya tells each shift exactly what to bake and in what order, explains why the coffee shop deadline matters, and answers questions as the shift goes on. She keeps instructions clear and repeats them when the kitchen gets busy. Without commanding, even the best written plan stays on the wall.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "commanding",
+        "functions of management"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 152,
+      "end_sec": 178,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Delegation: Handing Work Down",
+      "on_screen_labels": [
+        "Task plus authority go together",
+        "Hand over: flour order and rota",
+        "Keep: targets and big spending",
+        "Manager stays answerable"
+      ],
+      "animation_directives": {
+        "layout": "task_funnel_sorting_manager_tasks_into_handed_over_and_kept",
+        "elements": [
+          {
+            "type": "task_stream",
+            "id": "desk",
+            "label": "Everything on the manager desk",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "funnel_filter",
+            "id": "choice",
+            "label": "Which tasks can be handed over?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "output_card",
+            "id": "delegated",
+            "label": "Delegated: flour order, rota",
+            "color": "#16A085"
+          },
+          {
+            "type": "output_card",
+            "id": "retained",
+            "label": "Kept: targets, big spending",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "badge",
+            "id": "answerable",
+            "label": "Still answerable for the result",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tilt_down_through_the_funnel_and_split_at_the_outlet",
+        "visual_beats": [
+          {
+            "at_sec": 152,
+            "directive": "Drop a stack of task cards into the funnel"
+          },
+          {
+            "at_sec": 162,
+            "directive": "Sort cards into two outlets as the filter glows"
+          },
+          {
+            "at_sec": 171,
+            "directive": "Stamp the answerable badge back on the manager"
+          }
+        ]
+      },
+      "voiceover_script": "Priya cannot do everything, so she delegates. Delegation means a manager gives a subordinate the task and the authority to make the decisions it needs. She hands over the weekly flour order and the shift rota, but keeps the targets and major spending choices for herself. Notice the key point: she passes down the work, yet she is still answerable if it goes wrong.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "delegation",
+        "functions of management"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 178,
+      "end_sec": 206,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is Delegation Worth It?",
+      "on_screen_labels": [
+        "Advantage: manager has time to lead",
+        "Advantage: faster decisions, staff grow",
+        "Disadvantage: weaker decisions, less control",
+        "Disadvantage: mistakes still land on the manager"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_advantages_against_disadvantages_with_balance_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pros",
+            "label": "Advantages of delegation",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cons",
+            "label": "Disadvantages of delegation",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_item",
+            "id": "time",
+            "label": "Time for key decisions",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_item",
+            "id": "dump",
+            "label": "Mistakes still land on the manager",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh both sides",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "fill_the_green_panel_then_the_red_panel_and_tilt_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 178,
+            "directive": "Stack the two advantage cards on the left panel"
+          },
+          {
+            "at_sec": 188,
+            "directive": "Stack the two disadvantage cards on the right panel"
+          },
+          {
+            "at_sec": 199,
+            "directive": "Rock the scale to show delegation depends on the task"
+          }
+        ]
+      },
+      "voiceover_script": "Delegation has clear advantages. Priya gains time for the decisions only she can make, problems are settled quickly instead of waiting for her, and her staff gain experience and feel trusted. The disadvantages matter too. A junior worker may decide less well, mistakes still reflect on Priya, and she loses some control. Push work down without authority and the team feels unloaded.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "delegation",
+        "advantages of delegation",
+        "disadvantages of delegation"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 206,
+      "end_sec": 232,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Controlling: Plan Against Actual",
+      "on_screen_labels": [
+        "Planned: 900 loaves",
+        "Actual: 780 loaves",
+        "Gap: 120 loaves",
+        "One shift makes 60 loaves",
+        "Correction: 2 extra shifts"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_build_with_deviation_gap_and_correction_step",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "plan_vs_actual",
+            "label": "Planned against actual",
+            "color": "#1F6FEB",
+            "series": [
+              900,
+              780
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "Shortfall",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 120,
+            "suffix": " loaves"
+          },
+          {
+            "type": "standard_line",
+            "id": "standard",
+            "label": "Standard: 900 loaves",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "action_card",
+            "id": "fix",
+            "label": "Add 2 shifts at 60 loaves",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "grow_both_bars_then_zoom_into_the_gap_between_their_tops",
+        "visual_beats": [
+          {
+            "at_sec": 206,
+            "directive": "Draw the standard line at nine hundred loaves"
+          },
+          {
+            "at_sec": 215,
+            "directive": "Grow the actual bar to seven hundred eighty and mark the gap"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Add two shift blocks of sixty loaves to close the gap"
+          }
+        ]
+      },
+      "voiceover_script": "Controlling closes the loop. Priya compares actual results with the plan. The target was nine hundred loaves; the team baked seven hundred eighty, so she is one hundred twenty short. She investigates, finds one oven was out of service, and since one baker shift makes sixty loaves, two extra shifts fill the gap exactly. That is controlling: measure, find the cause, correct it.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "controlling",
+        "functions of management"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 232,
+      "end_sec": 258,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Function Is It?",
+      "on_screen_labels": [
+        "900 planned, 780 baked",
+        "Gap of 120 loaves",
+        "Two extra shifts added",
+        "Name the function of management"
+      ],
+      "animation_directives": {
+        "layout": "recap_quiz_panel_with_animated_option_rows",
+        "elements": [
+          {
+            "type": "recap_panel",
+            "id": "five_recall",
+            "label": "Plan, organise, coordinate, command, control",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Compare 900 with 780, then correct",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four function options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Controlling",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_onto_the_correct_option_then_pull_back_to_the_five_node_loop",
+        "visual_beats": [
+          {
+            "at_sec": 232,
+            "directive": "Replay the five function nodes as a quiet strip"
+          },
+          {
+            "at_sec": 242,
+            "directive": "Show the plan and actual figures side by side"
+          },
+          {
+            "at_sec": 251,
+            "directive": "Light the controlling node and the matching option"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test yourself. Bramble Bakehouse planned nine hundred loaves and baked seven hundred eighty. Priya compares those figures with her plan and adds two extra shifts to close the gap. Which function of management is that? Think about planning, organising, coordinating, commanding and controlling before you answer. Then watch the bars light up the correct choice.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "controlling",
+        "functions of management"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse planned 900 loaves and baked 780. Priya compares the two figures with her plan and adds two extra shifts to close the gap. Which function of management is she carrying out?",
+    "options": [
+      "Coordinating",
+      "Controlling",
+      "Planning",
+      "Commanding"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "The planned bar at 900 and the actual bar at 780 return, the 120-loaf gap flashes red, and two shift blocks of 60 loaves slide in to fill it. The Controlling option lights up green while Coordinating stays dim, with a reminder line: coordinating links the parts of the business, controlling compares results with the plan and corrects them."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

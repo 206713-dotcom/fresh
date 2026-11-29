@@ -3,7 +3,7 @@
 Tier 3 deterministic asset compiler for the approved video manifest.
 
 Produces, for every APPROVED video:
-  * assets/videos/captions/<VIDEO_ID>.vtt          — WebVTT captions (one cue per scene)
+  * assets/videos/captions/<VIDEO_ID>.vtt          — WebVTT captions (one cue per spoken sentence)
   * assets/videos/render/<VIDEO_ID>.render.json    — platform-neutral rendering manifest
                                                      (canvas primitives + Remotion/Manim/FFmpeg mapping)
   * data/video_captions_index.json                 — lookup table used by the browser player
@@ -16,6 +16,7 @@ the browser player renders the same manifest natively with Canvas 2D + Web Speec
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -46,15 +47,44 @@ def stamp(seconds: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d}.{ms:03d}"
 
 
+def sentences(text: str) -> list[str]:
+    """Split narration exactly like the browser player does."""
+    return [s.strip() for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s.strip()]
+
+
+def scene_captions(sc: dict) -> list[dict]:
+    """Word-weighted sentence timings on the scene timeline.
+
+    The player time-fits each narration clip to its scene, so a sentence's share
+    of speaking time is proportional to its word count. Using the same rule here
+    keeps the WebVTT cues, the render manifests and the on-screen captions in
+    step with the voice.
+    """
+    start, end = sc["start_sec"], sc["end_sec"]
+    scene_dur = max(1, end - start)
+    parts = sentences(sc["voiceover_script"])
+    words = [max(1, len(p.split())) for p in parts]
+    total = sum(words) or len(parts) or 1
+    cues = []
+    acc = 0
+    for i, part in enumerate(parts):
+        cue_in = start + acc / total * scene_dur
+        acc += words[i]
+        cue_out = start + acc / total * scene_dur if i < len(parts) - 1 else end
+        cues.append({"in": round(cue_in, 3), "out": round(cue_out, 3), "text": part})
+    return cues
+
+
 def vtt(video: dict) -> str:
     lines = ["WEBVTT", ""]
     for sc in video["scenes"]:
-        lines += [
-            f"cue-{video['video_id']}-{sc['scene_number']}",
-            f"{stamp(sc['start_sec'])} --> {stamp(sc['end_sec'])}",
-            sc["voiceover_script"].strip(),
-            "",
-        ]
+        for i, cue in enumerate(scene_captions(sc), start=1):
+            lines += [
+                f"cue-{video['video_id']}-{sc['scene_number']}-{i}",
+                f"{stamp(cue['in'])} --> {stamp(cue['out'])}",
+                cue["text"],
+                "",
+            ]
     return "\n".join(lines) + "\n"
 
 
@@ -78,6 +108,7 @@ def render_manifest(video: dict, caption_rel: str) -> dict:
                 "text": sc["voiceover_script"],
                 "words": sc["word_count"],
                 "wpm": round(sc["word_count"] / (sc["end_sec"] - sc["start_sec"]) * 60, 1),
+                "captions": scene_captions(sc),
             },
         })
     return {

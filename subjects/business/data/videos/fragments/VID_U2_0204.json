@@ -1,0 +1,695 @@
+{
+  "video_id": "VID_U2_0204",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.2.4",
+  "chapter_title": "Why reducing the size of the workforce may be necessary",
+  "video_title": "Fewer Hands, Same Orders: Downsizing and Redundancy",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the concept of downsizing",
+    "Analyse why reducing the size of the workforce may be necessary, including automation, reduced demand for products and the need to lower costs",
+    "Define the concept of redundancy",
+    "Recommend and justify which employee or employees to make redundant in a given situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Trenton Tote Has Too Many Hands",
+      "on_screen_labels": [
+        "Trenton Tote: 120 employees",
+        "Supermarket order halves",
+        "New automated cutting table",
+        "Wages still due every week"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_factory_right_problem_cards",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "tote_factory",
+            "label": "Trenton Tote, 120 staff",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "order_card",
+            "id": "order_drop",
+            "label": "Supermarket order halves",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "machine_icon",
+            "id": "auto_cutter",
+            "label": "Automated cutting table",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "wage_pressure",
+            "label": "Wages still due weekly",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "fast_dolly_down_the_line_then_halt_on_idle_staff",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Build a busy bag factory with 120 worker icons at cutting and sewing stations"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Slide in the supermarket order card and shrink it to half its size"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Drop the automated cutting table into the line and dim ten work stations"
+          }
+        ]
+      },
+      "voiceover_script": "Trenton Tote makes canvas bags for supermarkets and employs one hundred twenty people. Then its biggest customer cuts its order in half, and a new automated cutting table arrives that does the work of several operators. The owner now faces an uncomfortable question: how can the business afford the wages it has to pay? That question leads to downsizing.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "downsizing",
+        "reduced demand for products",
+        "automation"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What Downsizing Means",
+      "on_screen_labels": [
+        "Downsizing: fewer employees",
+        "The work to be done falls",
+        "Jobs are removed, not filled",
+        "The business spends less"
+      ],
+      "animation_directives": {
+        "layout": "four_step_labelled_flow_with_term_flag",
+        "elements": [
+          {
+            "type": "step_node",
+            "id": "step_one",
+            "label": "Work to be done falls",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "step_node",
+            "id": "step_two",
+            "label": "Fewer jobs are needed",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "step_node",
+            "id": "step_three",
+            "label": "Jobs are removed",
+            "color": "#C0392B"
+          },
+          {
+            "type": "step_node",
+            "id": "step_four",
+            "label": "Business spends less",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "term_flag",
+            "label": "Smaller workforce",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_chasing_each_new_arrow",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Pop up step one and flash it twice"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Draw an arrow and slide step two in from the right"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Chain steps three and four, then box the term flag around step three"
+          }
+        ]
+      },
+      "voiceover_script": "Downsizing means a business deliberately reduces the size of its workforce, so it operates with fewer people. Follow the flow: the work to be done falls, so fewer jobs are needed. Those jobs are removed and the business spends less. Downsizing is planned, often in stages. At Trenton Tote it means fewer staff making fewer bags on fewer machines.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "downsizing",
+        "size of the workforce",
+        "need to lower costs"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 76,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Reason One: Falling Demand",
+      "on_screen_labels": [
+        "Customer halves its order",
+        "Fewer bags to make",
+        "Sewing lines finish early",
+        "Workforce shrinks to fit demand"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "customer_cut",
+            "label": "Order cut in half",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "fewer_bags",
+            "label": "Fewer bags to make",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "idle_time",
+            "label": "Lines finish early",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "chain_node",
+            "id": "smaller_team",
+            "label": "Smaller workforce",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "zoom_out_to_reveal_the_whole_chain",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Grow the customer node and stamp half on its order card"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Trace the arrow to fewer bags and shrink the bag stack"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Light the idle line node, then slide the smaller workforce node into place"
+          }
+        ]
+      },
+      "voiceover_script": "Start with the first reason: reduced demand for the product. Trenton Tote's biggest customer orders half as many bags, so the factory has less work to do. Sewing lines that once ran all week now finish early. Staff are paid for hours the orders no longer need, so the workforce shrinks to match real demand.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "reduced demand for products",
+        "downsizing",
+        "size of the workforce"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 100,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Reasons Two And Three",
+      "on_screen_labels": [
+        "Automation replaces manual cutting",
+        "12 cutters become 2",
+        "Need to lower costs",
+        "Both mean fewer employees"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_machines_right_costs",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "automation_side",
+            "label": "Automation on the left",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "machine_icon",
+            "id": "auto_table",
+            "label": "12 operator jobs become 2",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "cost_side",
+            "label": "Lower costs on the right",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "both_point_same_way",
+            "label": "Same answer: fewer staff",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crack_the_frame_in_two_then_push_into_each_panel",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Split the screen and build the automation panel first"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Count twelve manual cutters down to two beside the automated table"
+          },
+          {
+            "at_sec": 94,
+            "directive": "Fill the cost panel with weekly wage slips, then flash the shared conclusion box"
+          }
+        ]
+      },
+      "voiceover_script": "Two further reasons sit on either side of this screen. On the left, automation. Twelve people once ran manual cutters; the automated table needs only two, so ten operator jobs go. On the right, the need to lower costs. Wages are money paid out every single week, so cutting jobs is one clear way to spend less.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "automation",
+        "need to lower costs",
+        "downsizing"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 100,
+      "end_sec": 126,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Counting The Cost Saving",
+      "on_screen_labels": [
+        "15% of 120 = 18 jobs",
+        "10 cutters, 5 sewing, 3 packing",
+        "18 × £340 = £6,120 a week",
+        "Employees after: 102"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_step_counters",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "headcount_bars",
+            "label": "Headcount before and after",
+            "color": "#1F6FEB",
+            "series": [
+              120,
+              102
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "jobs_cut",
+            "label": "Jobs removed",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 18,
+            "suffix": " jobs"
+          },
+          {
+            "type": "animated_counter",
+            "id": "weekly_saving",
+            "label": "Weekly wage saving",
+            "color": "#16A085",
+            "from": 0,
+            "to": 6120,
+            "prefix": "£"
+          },
+          {
+            "type": "formula_panel",
+            "id": "calc_panel",
+            "label": "15% of 120, then times £340",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "rise_with_the_bars_then_zoom_into_the_saving_counter",
+        "visual_beats": [
+          {
+            "at_sec": 100,
+            "directive": "Grow the 120 bar, then drop the 102 bar beside it"
+          },
+          {
+            "at_sec": 109,
+            "directive": "Run the jobs counter from zero to eighteen and stack 10, 5 and 3 role chips"
+          },
+          {
+            "at_sec": 118,
+            "directive": "Trace the multiplication and drive the saving counter up to £6,120"
+          }
+        ]
+      },
+      "voiceover_script": "Now the numbers. Trenton Tote removes fifteen per cent of its one hundred twenty jobs. Fifteen per cent of one hundred twenty is eighteen jobs: ten cutting operators, five sewing operators and three packing staff. At an average wage of three hundred forty pounds a week, eighteen times three hundred forty equals six thousand one hundred twenty pounds saved each week, leaving one hundred two employees.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "need to lower costs",
+        "size of the workforce",
+        "downsizing"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 126,
+      "end_sec": 150,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Redundancy: The Job Has Gone",
+      "on_screen_labels": [
+        "Less work, or machines instead",
+        "The job is no longer needed",
+        "So the role closes",
+        "Redundancy is about the job"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_funnel_with_definition_card",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "stage_work",
+            "label": "Work to do shrinks",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage_need",
+            "label": "Job not needed",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "stage_close",
+            "label": "Role closes",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "definition_card",
+            "label": "Redundancy, not conduct",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "descend_through_the_funnel_and_settle_on_the_card",
+        "visual_beats": [
+          {
+            "at_sec": 126,
+            "directive": "Pour eighteen job tiles into the wide top of the funnel"
+          },
+          {
+            "at_sec": 135,
+            "directive": "Squeeze the funnel at the middle stage and label it no longer needed"
+          },
+          {
+            "at_sec": 144,
+            "directive": "Drop the tiles out as closed roles and raise the definition card"
+          }
+        ]
+      },
+      "voiceover_script": "Now the key term: redundancy. An employee is made redundant when the job itself is no longer needed, perhaps because the business has less work or uses machines instead of people. Redundancy is about the job, not about how well someone behaves. Eighteen roles at Trenton Tote have disappeared, so eighteen people leave through redundancy.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "redundancy",
+        "making employees redundant",
+        "downsizing"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 150,
+      "end_sec": 176,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Two Operators, One Job Left",
+      "on_screen_labels": [
+        "Priya: 9 years, runs the new table",
+        "Danny: 3 years, manual cutters",
+        "One cutting role survives",
+        "Both want that last job"
+      ],
+      "animation_directives": {
+        "layout": "two_employee_columns_facing_one_job_slot",
+        "elements": [
+          {
+            "type": "employee_card",
+            "id": "priya",
+            "label": "Priya, 9 years, automated table",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "employee_card",
+            "id": "danny",
+            "label": "Danny, 3 years, manual cutters",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "job_node",
+            "id": "last_job",
+            "label": "1 cutting job remains",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "choose_box",
+            "label": "Decide, then justify",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "track_from_both_cards_slowly_into_the_single_job_slot",
+        "visual_beats": [
+          {
+            "at_sec": 150,
+            "directive": "Slide Priya's card in and pin a machine-skill badge to it"
+          },
+          {
+            "at_sec": 159,
+            "directive": "Slide Danny's card in and tag his skills as manual only"
+          },
+          {
+            "at_sec": 169,
+            "directive": "Shrink the ten old cutting jobs to one glowing slot and light the decide box"
+          }
+        ]
+      },
+      "voiceover_script": "Downsizing forces a hard choice. Ten cutting jobs vanish, and only one cutting role survives on the automated table. Priya Raman has nine years' service and already runs that machine. Danny Whitfield has three years and is dependable, but he has only ever used the old manual cutters. Two people, one job. The owner must decide and justify it.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "making employees redundant",
+        "redundancy",
+        "downsizing"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 176,
+      "end_sec": 200,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Choosing Who Goes, And Why",
+      "on_screen_labels": [
+        "Match people to work that remains",
+        "Priya can run the surviving machine",
+        "Danny matched jobs that closed",
+        "Justify with the job, not loyalty"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_green_case_against_red_case",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "priya_case",
+            "label": "Fits the job that is left",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "danny_case",
+            "label": "Skills matched closed jobs",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge_scale",
+            "label": "Weigh the job, not service",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tilt_the_scale_as_each_panel_fills",
+        "visual_beats": [
+          {
+            "at_sec": 176,
+            "directive": "Fill the green panel with the surviving machine and Priya's badge"
+          },
+          {
+            "at_sec": 185,
+            "directive": "Fill the red panel with crossed-out manual job tiles, not a conduct note"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Tip the scale towards the green side and stamp the word justify"
+          }
+        ]
+      },
+      "voiceover_script": "So who is kept? Judge against the work that still exists, not loyalty or length of service on its own. The job left is on the automated table, and Priya can run it now, so keeping her fits the work that remains. Danny has done nothing wrong at all. His skills matched the manual jobs that have closed, and that is what redundancy is about.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "making employees redundant",
+        "redundancy",
+        "downsizing"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 200,
+      "end_sec": 224,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "The Smaller Team That Is Left",
+      "on_screen_labels": [
+        "Workforce morphs: 120 to 102",
+        "Redundancy pay is a one-off cost",
+        "Fewer people cover the orders",
+        "Experience leaves with the jobs"
+      ],
+      "animation_directives": {
+        "layout": "org_chart_reshaping_from_larger_to_smaller_team",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "before_chart",
+            "label": "120 employees before",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "after_chart",
+            "label": "102 employees after",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "redundancy_pay",
+            "label": "Redundancy pay now",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_panel",
+            "id": "cover_load",
+            "label": "More cover for stayers",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "skills_out",
+            "label": "Experience walks out",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "pull_back_as_rows_merge_and_nodes_vanish",
+        "visual_beats": [
+          {
+            "at_sec": 200,
+            "directive": "Show the full 120 node chart, then fade eighteen nodes out"
+          },
+          {
+            "at_sec": 209,
+            "directive": "Grow a redundancy pay chip under the empty nodes"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Re-stack the remaining 102 nodes and thicken their workload lines"
+          }
+        ]
+      },
+      "voiceover_script": "Watch the workforce reshape itself from one hundred twenty down to one hundred two. Three consequences follow a downsizing. The business may pay redundancy money, so the savings arrive slowly. The people who stay cover more work for a while. And experience walks out of the door with every job that closes. Downsizing only works if the smaller team can still meet demand.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "downsizing",
+        "redundancy",
+        "need to lower costs"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 224,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Downsizing And Redundancy",
+      "on_screen_labels": [
+        "15% of 120 jobs cut",
+        "How many employees remain?",
+        "What term fits the closed jobs?",
+        "Give two reasons to downsize"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question_card",
+            "label": "120 staff, 15% cut",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "remaining",
+            "label": "Employees remaining",
+            "color": "#2E8B57",
+            "from": 120,
+            "to": 102,
+            "suffix": " staff"
+          },
+          {
+            "type": "highlight_box",
+            "id": "term_box",
+            "label": "18 redundancies",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 224,
+            "directive": "Display the question card and the four options"
+          },
+          {
+            "at_sec": 233,
+            "directive": "Light up option one and run the counter from 120 down to 102"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Flash the eighteen redundancy chips and list two reasons beside them"
+          }
+        ]
+      },
+      "voiceover_script": "Check your understanding. Trenton Tote employs one hundred twenty people and removes fifteen per cent of those jobs. Fifteen per cent of one hundred twenty is eighteen, so one hundred two employees remain, and the eighteen closed jobs are redundancies. Now name two reasons a business reduces the size of its workforce. Automation and lower costs both earn marks.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "downsizing",
+        "redundancy",
+        "automation",
+        "reduced demand for products",
+        "need to lower costs"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Trenton Tote employs 120 people and removes 15% of its jobs. How many employees remain, and what is the term for the jobs that are no longer needed?",
+    "options": [
+      "102 remain; the closed jobs are redundancies",
+      "108 remain; the closed jobs are redundancies",
+      "102 remain; the workers were dismissed for poor performance",
+      "18 remain; the closed jobs are resignations"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The 120 node chart rebuilds in two steps: 15% of 120 is 18, so eighteen nodes fade out and each one gains a red redundancy chip, leaving 102 nodes lit green. A caption strip repeats that redundancy describes the closed job, not the worker's conduct, so the two options that use 102 but talk about dismissal or the wrong headcount both fall away."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

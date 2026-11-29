@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>6.2.3 External costs and benefits</title>
+<style>
+/* Fresh EcBiz — solid, opaque lesson-video system. No glass, no alpha surfaces. */
+:root{
+  --bg:#16121F;--panel:#211B30;--panel2:#2B2440;--ink:#F2EEFA;--muted:#A99FC2;
+  --line:#372E4E;--brand:#8B3DFF;--brandSoft:#6A2DBD;--ok:#3DD68C;--warn:#F5A623;--danger:#FF5C7A;
+  --a1:#8B3DFF;--t1:#2A1F45;--a2:#C084FC;--t2:#33224A;--a3:#EC4899;--t3:#3B1E3A;
+  --a4:#38BDF8;--t4:#17324A;--a5:#FBBF24;--t5:#3A2F17;--a6:#34D399;--t6:#16352B;
+  --sec:var(--a1);--secTint:var(--t1);
+  --r1:8px;--r2:12px;--r3:16px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--s16:64px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;font-family:"Segoe UI",Arial,Helvetica,sans-serif;color:var(--ink)}
+body{display:grid;place-items:center}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+#app{position:relative;width:min(100vw,177.7778vh);aspect-ratio:16/9;background:var(--bg);container-type:inline-size;overflow:hidden;box-shadow:0 16px 48px #0C0913}
+#scenes{position:absolute;inset:0}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease;padding:4cqw 5cqw 12cqw;font-size:2.05cqw;background:var(--bg);display:flex;flex-direction:column;gap:1.6cqw;overflow:hidden}
+.scene.active{opacity:1;visibility:visible}
+
+/* Corner branding — solid badges only */
+#brandmark{position:absolute;top:2.2cqw;right:3cqw;z-index:25;display:flex;align-items:center;gap:.6cqw;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r1);padding:.45cqw .8cqw;box-shadow:0 4px 12px #100C19;pointer-events:none;font-size:1.05cqw;letter-spacing:.03em;color:var(--muted)}
+#brandmark .bm-dot{width:.85cqw;height:.85cqw;background:var(--brand);border-radius:2px}
+#brandmark .bm-main{color:var(--ink);font-weight:800}
+#brandmark .bm-sep{width:1px;height:1.3cqw;background:var(--line)}
+#brandmark .bm-tag{background:var(--secTint);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);padding:.15cqw .55cqw}
+
+/* Shared type + controls */
+.chip{display:inline-block;font-size:1.15cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);border:1px solid var(--sec);border-radius:var(--r1);padding:.4cqw 1.1cqw;background:var(--secTint);font-weight:700}
+h1,h2{margin:0}
+.bigtitle{font-size:5.6cqw;line-height:1.02;margin-top:1.6cqw;font-weight:800;letter-spacing:-.02em}
+.bigtitle .num{color:var(--sec);display:block;font-size:4.6cqw;margin-bottom:.5cqw}
+.subtitle{font-size:2.15cqw;color:var(--muted);margin-top:1.6cqw;max-width:74%;line-height:1.35}
+.scene-title{font-size:3cqw;line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.frame-head{display:flex;align-items:center;gap:1.4cqw;flex-wrap:wrap}
+.frame-head .rule{flex:1;min-width:2cqw;height:2px;background:var(--line)}
+.line{font-size:1.95cqw;line-height:1.32;color:var(--ink)}
+.line.key{color:var(--warn);font-weight:700}
+.small{font-size:1.45cqw;color:var(--muted);line-height:1.35}
+.anim{opacity:0;transform:translateY(1cqw);transition:opacity .45s ease-out,transform .45s ease-out}
+.anim.shown{opacity:1;transform:translateY(0)}
+.sv{opacity:0;transition:opacity .55s ease-out}
+.sv.shown{opacity:1}
+.st{fill:var(--ink);font-family:inherit;font-weight:700}
+.sm{fill:var(--muted);font-family:inherit}
+.dk{fill:var(--bg);font-family:inherit;font-weight:700}
+.flowline{stroke:var(--sec);stroke-width:4;fill:none}
+.flow{stroke-dasharray:11 9;animation:march 1.2s ease-in-out infinite}
+@keyframes march{to{stroke-dashoffset:-40}}
+#app.paused .flow{animation-play-state:paused}
+.art{min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw}
+.art svg.diagram{width:100%;max-height:100%;overflow:visible}
+.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:var(--r1);font:inherit;min-height:44px;cursor:pointer;padding:.6cqw 1.2cqw;font-size:1.6cqw;transition:background .25s ease,border-color .25s ease,transform .25s ease}
+.btn:hover{border-color:var(--sec);background:var(--panel)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:default}
+
+/* Archetype 1 — title card */
+.a-titlecard .arch-title{position:relative;display:flex;flex-direction:column;justify-content:center;height:100%;padding-left:2.4cqw;animation:none}
+.a-titlecard .arch-title::before{content:"";position:absolute;left:0;top:16%;bottom:16%;width:.6cqw;background:var(--sec)}
+.a-titlecard .arch-title::after{content:"";position:absolute;left:0;bottom:6%;width:14cqw;height:2px;background:var(--line)}
+.a-titlecard .tickrow{position:absolute;right:0;top:0;display:flex;gap:.5cqw}
+.a-titlecard .tickrow i{display:block;width:1.4cqw;height:.35cqw;background:var(--line)}
+.a-titlecard .tickrow i.on{background:var(--sec)}
+.a-titlecard .bigtitle.shown{animation:titleIn .7s cubic-bezier(.2,.8,.2,1) both}
+.a-titlecard .subtitle.shown{animation:titleIn .7s ease-out both}
+.a-titlecard .diag.shown{animation:titleArt .8s ease-out both}
+@keyframes titleIn{from{opacity:0;transform:translateX(3cqw)}to{opacity:1;transform:none}}
+@keyframes titleArt{from{opacity:0;transform:translateY(2cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 2 — definition spotlight */
+.a-definition .arch-def{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6cqw;flex:1;min-height:0}
+.def-main{position:relative;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--sec);border-radius:var(--r3);padding:2.4cqw;animation:defIn .55s ease-out both}
+.def-main::before{content:"\201C";position:absolute;top:-1.6cqw;left:1.2cqw;font-size:6cqw;color:var(--secTint);font-weight:800;line-height:1}
+.def-copy{display:flex;flex-direction:column;gap:1.3cqw;margin-top:2cqw}
+.def-rule{height:2px;background:var(--line);margin-top:1.6cqw}
+.def-emblem{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;display:grid;place-items:center;animation:emblemIn .65s .1s ease-out both}
+@keyframes defIn{from{opacity:0;transform:translateX(-3cqw)}to{opacity:1;transform:none}}
+@keyframes emblemIn{from{opacity:0;transform:scale(.9) translateX(3cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 3 — split comparison */
+.a-split .arch-split{display:grid;grid-template-columns:1fr auto 1fr;gap:1.6cqw;flex:1;min-height:0}
+.split-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1.8cqw;min-width:0;display:flex;flex-direction:column;gap:1cqw;overflow:hidden}
+.split-side.a{border-top:4px solid var(--sec);animation:slideL .55s ease-out both}
+.split-side.b{border-top:4px solid var(--a6);animation:slideR .55s .08s ease-out both}
+.split-tag{font-size:1.1cqw;letter-spacing:.15em;font-weight:800;color:var(--muted)}
+.split-div{display:grid;place-items:center;color:var(--muted);font-size:1.05cqw;font-weight:800;letter-spacing:.16em}
+.split-div span{border:1px solid var(--line);border-radius:var(--r1);padding:.7cqw;background:var(--panel2)}
+@keyframes slideL{from{opacity:0;transform:translateX(-3cqw)}to{opacity:1;transform:none}}
+@keyframes slideR{from{opacity:0;transform:translateX(3cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 4 — numbered process */
+.a-process .arch-process{display:flex;flex-direction:column;gap:1.5cqw;flex:1;min-height:0}
+.proc-rail{position:relative;height:2px;background:var(--line);margin:.4cqw 1cqw}
+.proc-rail::after{content:"";position:absolute;inset:0;background:var(--sec);transform-origin:left;animation:railDraw 1.1s ease-out both}
+@keyframes railDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.proc-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15cqw,1fr));gap:1.1cqw;align-content:start;flex:1;min-height:0}
+.proc-step{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1.3cqw;font-size:1.65cqw;line-height:1.3}
+.proc-step.shown{animation:stepPop .5s ease-out both}
+.proc-step .pn{display:inline-grid;place-items:center;width:2.5cqw;height:2.5cqw;border-radius:var(--r1);background:var(--secTint);border:1px solid var(--sec);color:var(--sec);font-weight:800;font-size:1.15cqw;margin-bottom:.8cqw}
+.proc-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r3);padding:1cqw;max-height:13cqw;overflow:hidden}
+@keyframes stepPop{from{opacity:0;transform:translateY(1.4cqw) scale(.97)}to{opacity:1;transform:none}}
+
+/* Archetype 5 — graph / dashboard panel family (one archetype) */
+.a-graphpanel .arch-graph{display:grid;grid-template-columns:1.2fr .8fr;gap:2cqw;flex:1;min-height:0}
+.graph-main{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.4cqw;animation:defIn .55s ease-out both}
+.graph-bars{display:flex;align-items:flex-end;gap:1.2cqw;height:12cqw;border-bottom:2px solid var(--line);padding:0 1cqw}
+.graph-bars i{flex:1;background:var(--secTint);border:1px solid var(--sec);border-bottom:0;border-radius:var(--r1) var(--r1) 0 0;transform-origin:bottom;transform:scaleY(.08);transition:transform .7s ease-out}
+.graph-bars i.shown{transform:scaleY(1)}
+.graph-lines{display:flex;flex-direction:column;gap:1cqw}
+.graph-side{display:flex;flex-direction:column;gap:1.2cqw;min-width:0}
+.graph-art{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;overflow:hidden;flex:1;min-height:0}
+.graph-foot{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;font-size:1.2cqw;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+
+/* Archetype 6 — formula walkthrough */
+.a-formula .arch-formula{display:grid;grid-template-columns:.95fr 1.05fr;gap:2cqw;flex:1;min-height:0}
+.formula-board{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.2cqw;overflow:hidden}
+.formula-board::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--sec)}
+.formula-eq{display:flex;align-items:center;gap:.8cqw;flex-wrap:wrap;font-family:Consolas,"Courier New",monospace;font-size:1.9cqw;animation:eqIn .45s ease-out both}
+.formula-eq b{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r1);padding:.5cqw .9cqw;font-weight:800}
+.formula-eq span{color:var(--warn);font-weight:800}
+.formula-lines{display:flex;flex-direction:column;gap:1.1cqw;margin-top:.6cqw}
+.formula-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r3);padding:1.2cqw;min-height:0;overflow:hidden}
+@keyframes eqIn{from{opacity:0;transform:translateX(-1.6cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 7 — worked example / workshop */
+.a-example .arch-example{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;flex:1;min-height:0}
+.ex-lead{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.2cqw;animation:caseIn .55s ease-out both}
+.ex-index{font-size:5.6cqw;line-height:1;color:var(--secTint);font-weight:800;letter-spacing:-.04em}
+.ex-lines{display:flex;flex-direction:column;gap:1cqw}
+.ex-art{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;min-height:0;overflow:hidden}
+
+/* Archetype 8 — advantage / disadvantage ledger */
+.a-ledger .arch-ledger{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:1.4cqw;flex:1;min-height:0}
+.ledger-col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);overflow:hidden;display:flex;flex-direction:column}
+.ledger-head{padding:1.2cqw 1.6cqw;font-weight:800;font-size:1.7cqw;border-bottom:2px solid var(--line)}
+.ledger-col.plus .ledger-head{background:var(--t6);color:var(--ok)}
+.ledger-col.minus .ledger-head{background:var(--t3);color:var(--a3)}
+.ledger-row{padding:1cqw 1.6cqw;border-bottom:1px solid var(--line);font-size:1.7cqw;line-height:1.3}
+.ledger-row.shown{animation:rowIn .45s ease-out both}
+.ledger-foot{grid-column:1/-1;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:.8cqw 1.2cqw;max-height:12cqw;overflow:hidden}
+@keyframes rowIn{from{opacity:0;transform:translateX(-1.2cqw)}to{opacity:1;transform:none}}
+
+/* Archetype 9 — timeline */
+.a-timeline .arch-timeline{display:flex;flex-direction:column;gap:1.5cqw;flex:1;min-height:0}
+.tl-rail{position:relative;height:2px;background:var(--line);margin:3.2cqw 2cqw 1cqw}
+.tl-rail::after{content:"";position:absolute;inset:0;background:var(--sec);transform-origin:left;animation:railDraw 1.1s ease-out both}
+.tl-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(13cqw,1fr));gap:1cqw;align-content:start}
+.tl-node{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1.3cqw;font-size:1.6cqw;line-height:1.3}
+.tl-node.shown{animation:nodeIn .5s ease-out both}
+.tl-node::before{content:"";position:absolute;top:-3.4cqw;left:1.3cqw;width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--sec);border:2px solid var(--bg)}
+.tl-node .tn{display:block;font-size:1.05cqw;letter-spacing:.12em;color:var(--muted);font-weight:800;margin-bottom:.6cqw}
+.tl-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:11cqw;overflow:hidden}
+@keyframes nodeIn{from{opacity:0;transform:translateY(-1.6cqw) scale(.96)}to{opacity:1;transform:none}}
+
+/* Archetype 10 — flow ribbon */
+.a-flow .arch-flow{display:flex;flex-direction:column;gap:1.8cqw;flex:1;min-height:0}
+.flow-ribbon{display:flex;align-items:center;gap:.7cqw;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:1.4cqw}
+.flow-pill{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r2);padding:.8cqw 1.1cqw;font-weight:700;font-size:1.5cqw}
+.flow-pill.shown{animation:pillIn .5s ease-out both}
+.flow-arrow{color:var(--sec);font-weight:800;font-size:1.8cqw}
+.flow-lines{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2cqw;align-content:start}
+.flow-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:11cqw;overflow:hidden}
+@keyframes pillIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+
+/* Archetype 11 — case study splash */
+.a-case .arch-case{display:grid;grid-template-columns:1.05fr .95fr;gap:2cqw;flex:1;min-height:0}
+.case-stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;overflow:hidden;animation:caseIn .6s ease-out both}
+.case-stage::before{content:"";position:absolute;width:18cqw;height:18cqw;border:2px solid var(--sec);border-radius:50%;right:-6cqw;top:-6cqw;animation:caseRing 6s ease-in-out infinite alternate}
+.case-stage::after{content:"";position:absolute;width:10cqw;height:10cqw;border:2px solid var(--line);border-radius:50%;right:-2cqw;bottom:-4cqw}
+.case-lines{display:flex;flex-direction:column;gap:1.1cqw}
+.case-art{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:1.2cqw;min-height:0;overflow:hidden}
+@keyframes caseIn{from{opacity:0;transform:translateY(3cqw)}to{opacity:1;transform:none}}
+@keyframes caseRing{to{transform:scale(1.12)}}
+
+/* Archetype 12 — big number / stat focus */
+.a-bignum .arch-bignum{display:grid;grid-template-columns:.9fr 1.1fr;gap:2cqw;flex:1;min-height:0}
+.bignum-hero{background:var(--secTint);border:1px solid var(--sec);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;justify-content:center;gap:1cqw;animation:emblemIn .6s ease-out both}
+.bignum-kicker{font-size:1.1cqw;letter-spacing:.16em;color:var(--muted);font-weight:800;text-transform:uppercase}
+.bignum-value{font-size:8cqw;line-height:.95;font-weight:800;color:var(--sec);letter-spacing:-.04em}
+.bignum-caption{font-size:1.5cqw;color:var(--muted);border-top:2px solid var(--line);padding-top:1cqw}
+.bignum-side{display:flex;flex-direction:column;gap:1.2cqw;min-height:0}
+.bignum-lines{display:flex;flex-direction:column;gap:1cqw}
+.bignum-art{background:var(--panel);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:13cqw;overflow:hidden}
+
+/* Archetype 13 — recap grid */
+.a-recapgrid .arch-recap{display:grid;grid-template-columns:.8fr 1.2fr;gap:2cqw;flex:1;min-height:0}
+.recap-side{background:var(--panel);border:1px solid var(--line);border-radius:var(--r3);padding:2cqw;display:flex;flex-direction:column;gap:1.4cqw;animation:slideL .55s ease-out both}
+.recap-score{font-size:5cqw;color:var(--sec);font-weight:800;line-height:1}
+.recap-dots{display:flex;gap:.6cqw;flex-wrap:wrap}
+.recap-dots i{width:1.2cqw;height:1.2cqw;border-radius:3px;background:var(--line)}
+.recap-dots i.on{background:var(--sec)}
+.recap-main{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r3);padding:1.8cqw;overflow:auto;animation:slideR .55s .08s ease-out both}
+
+/* Archetype 14 — checkpoint pause frame */
+.a-quizpause .arch-quiz{display:grid;grid-template-columns:auto 1fr;gap:2cqw;align-items:center;flex:1;min-height:0}
+.quiz-badge{width:14cqw;height:14cqw;border:2px solid var(--sec);border-radius:var(--r3);background:var(--secTint);display:grid;place-items:center;font-size:8cqw;font-weight:800;color:var(--sec);animation:pillIn .5s ease-out both}
+.quiz-lines{display:flex;flex-direction:column;gap:1.1cqw}
+.quiz-art{background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw;max-height:10cqw;overflow:hidden}
+
+/* Quiz, checkpoints, examples, captions, player */
+.expanel{position:absolute;right:4%;bottom:16.5%;width:40%;background:var(--panel2);border:1px solid var(--sec);border-radius:var(--r3);padding:1.4cqw;display:flex;flex-direction:column;gap:.9cqw;z-index:5;box-shadow:0 10px 28px #100C19}
+.exq{font-size:1.65cqw;color:var(--warn);font-weight:800}
+.expanel .rev{align-self:flex-start;background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+.steps{display:flex;flex-direction:column;gap:.6cqw;font-size:1.5cqw;line-height:1.3}
+.step{border-left:3px solid var(--a4);padding-left:.8cqw;animation:fadeIn .45s ease-out}
+@keyframes fadeIn{from{opacity:0;transform:translateY(.8cqw)}to{opacity:1;transform:none}}
+.sliderbox{width:100%;display:flex;flex-direction:column;gap:.7cqw;background:var(--panel2);border:1px solid var(--line);border-radius:var(--r2);padding:1cqw 1.2cqw}
+.slrow{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:1cqw;font-size:1.5cqw}
+input[type=range]{width:100%;height:44px;accent-color:var(--brand);touch-action:pan-y}
+output{font-weight:800;color:var(--sec);min-width:4cqw;text-align:right}
+.cp{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;z-index:40;padding:4%}
+.cpcard{background:var(--panel);border:2px solid var(--brand);border-radius:var(--r3);padding:2.4cqw;width:min(72%,780px);display:flex;flex-direction:column;gap:1.4cqw;box-shadow:0 12px 40px #0C0913}
+.cpq{font-size:2.3cqw;font-weight:800;line-height:1.25}
+.opts{display:flex;flex-direction:column;gap:.8cqw}
+.opt{background:var(--panel2);color:var(--ink);border:2px solid var(--line);border-radius:var(--r1);min-height:44px;padding:.9cqw 1.2cqw;font:inherit;font-size:1.75cqw;text-align:left;cursor:pointer;transition:background .3s ease,border-color .3s ease}
+.opt:hover{border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--t6)}
+.opt.no{border-color:var(--danger);background:var(--t3)}
+.opt.dim{opacity:.45}
+.fb,.qfb{font-size:1.65cqw;line-height:1.35;padding:.9cqw 1.1cqw;border-radius:var(--r1);background:var(--panel2);border:1px solid var(--line)}
+.oktxt{color:var(--ok);border-left:4px solid var(--ok)}
+.notxt{color:var(--danger);border-left:4px solid var(--danger)}
+.cont{align-self:flex-end;background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+.quizroot{display:flex;flex-direction:column;gap:1.3cqw;font-size:1.75cqw}
+.qhead{color:var(--sec);font-size:1.4cqw;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.qtext{font-size:2.05cqw;font-weight:800;line-height:1.3}
+.qopts{display:flex;flex-direction:column;gap:.7cqw}
+.qopt{text-align:left}
+.qnext{align-self:flex-start;background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+.result{background:var(--panel);border:2px solid var(--ok);border-radius:var(--r2);padding:2cqw}
+.rscore{font-size:2.8cqw;color:var(--sec);font-weight:800}
+.rsug{font-size:1.7cqw;color:var(--muted);margin:.8cqw 0 1.4cqw}
+.hint{font-size:1.45cqw;color:var(--muted)}
+#caption{position:absolute;left:4%;right:4%;bottom:10%;z-index:16;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:var(--r1);padding:.7cqw 1.4cqw;opacity:0;transition:opacity .3s ease;pointer-events:none}
+#caption.on{opacity:1}
+#caption .cs{display:block;font-size:1.05cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);margin-bottom:.25cqw;font-weight:800}
+#caption .ct{display:block;font-size:1.7cqw;line-height:1.3;color:var(--ink);text-align:center}
+#controls{position:absolute;left:0;right:0;bottom:0;height:8.5%;min-height:56px;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;gap:1.1cqw;padding:0 2.2cqw;z-index:30}
+#controls .btn{min-width:44px;min-height:44px;width:4.4cqw;height:4.4cqw;display:grid;place-items:center;padding:0;font-size:1.7cqw}
+#play{background:var(--brand);color:#FFFFFF;border-color:var(--brand);font-weight:800}
+#track{position:relative;flex:1;height:1cqw;min-height:8px;background:var(--line);border-radius:var(--r1);cursor:pointer}
+#fill{height:100%;width:0;background:var(--brand);border-radius:var(--r1);transition:width .12s linear}
+#marks{position:absolute;inset:0;pointer-events:none}
+.mark{position:absolute;top:-.45cqw;width:2px;height:1.9cqw;background:var(--muted)}
+#labels{position:absolute;left:0;right:0;bottom:calc(100% + .2cqw);height:3.4cqw;pointer-events:none}
+.mlabel{position:absolute;transform:translateX(-50%);background:none;border:0;color:var(--muted);font:inherit;font-size:1.05cqw;white-space:nowrap;pointer-events:auto;cursor:pointer;padding:1.2cqw .6cqw;min-height:44px;line-height:1;display:flex;align-items:center}
+.mlabel:hover{color:var(--sec)}
+#sceneName{font-size:1.3cqw;color:var(--sec);white-space:nowrap;max-width:16cqw;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+#counter{font-size:1.25cqw;color:var(--muted);white-space:nowrap;min-width:10cqw;text-align:right}
+
+@media (max-width:700px) and (orientation:portrait){
+  #app{width:100vw;height:100dvh;aspect-ratio:auto}
+  .scene{padding:56px 16px 126px;font-size:16px;gap:10px}
+  .chip{font-size:11px;padding:6px 10px}
+  .bigtitle{font-size:38px}
+  .subtitle{font-size:17px;max-width:100%}
+  .scene-title{font-size:25px}
+  #brandmark{top:8px;right:8px;font-size:10px;padding:5px 7px}
+  .frame-head .rule{display:none}
+  .a-definition .arch-def,.a-graphpanel .arch-graph,.a-formula .arch-formula,
+  .a-example .arch-example,.a-case .arch-case,.a-bignum .arch-bignum,
+  .a-recapgrid .arch-recap,.a-split .arch-split,.a-ledger .arch-ledger{grid-template-columns:1fr;grid-template-rows:auto;gap:10px;overflow:auto}
+  .split-div{display:none}
+  .proc-steps,.tl-nodes,.flow-lines{grid-template-columns:1fr 1fr}
+  .ledger-foot{grid-column:auto}
+  .art svg.diagram{max-height:180px}
+  .line{font-size:16px}
+  .small{font-size:14px}
+  .btn{font-size:14px}
+  .expanel{position:relative;right:auto;bottom:auto;width:100%;max-height:38%;overflow:auto;font-size:14px;padding:12px;flex:0 0 auto}
+  .exq{font-size:14px}.steps{font-size:14px}
+  .sliderbox{font-size:13px;padding:8px}
+  .slrow{grid-template-columns:1fr 1.6fr auto;gap:6px;font-size:13px}
+  .cpcard{width:100%;padding:18px;gap:12px}
+  .cpq{font-size:19px}
+  .opt{font-size:15px;padding:12px}
+  .fb,.qfb{font-size:14px}
+  .quizroot{font-size:15px;gap:10px}
+  .qtext{font-size:18px}
+  .rscore{font-size:28px}.rsug{font-size:15px}
+  .hint{font-size:14px}
+  #caption{left:16px;right:16px;bottom:84px;padding:8px 10px}
+  #caption .cs{font-size:10px}
+  #caption .ct{font-size:14px}
+  #controls{height:74px;padding:0 12px;gap:6px}
+  #controls .btn{width:44px;height:44px;min-width:44px;font-size:15px}
+  #track{height:10px}
+  #labels{display:none}
+  #sceneName{font-size:11px;max-width:80px}
+  #counter{font-size:11px;min-width:54px}
+  .quiz-badge{width:70px;height:70px;font-size:36px}
+}
+</style>
+</head>
+<body>
+<div id="app" class="paused">
+  <div id="brandmark" aria-hidden="true">
+    <span class="bm-dot"></span><span class="bm-main">Fresh EcBiz</span>
+    <span class="bm-sep"></span><span>IGCSE Business</span>
+    <span class="bm-sep"></span><span class="bm-tag">0264 Business</span>
+  </div>
+  <div id="scenes"></div>
+  <div id="caption" hidden><span class="cs">Narration</span><span class="ct"></span></div>
+  <div id="controls">
+   <button class="btn" id="prev" type="button" aria-label="Previous scene">&#9664;&#9664;</button>
+   <button class="btn" id="play" type="button" aria-label="Play or pause">&#9654;</button>
+   <button class="btn" id="next" type="button" aria-label="Next scene">&#9654;&#9654;</button>
+   <div id="track" aria-label="Timeline"><div id="labels"></div><div id="fill"></div><div id="marks"></div></div>
+   <span id="sceneName"></span><span id="counter"></span>
+  </div>
+</div>
+<script>
+/* ===== DATA START ===== */
+const VIDEO = {
+  id:'6.2.3',
+  scenes:[
+    {kind:'title', name:'Title', dur:10000, html:`<div class="chip">Cambridge IGCSE Business 0264 · 6.2.3</div>
+      <div class="bigtitle"><span class="num">6.2.3</span>External costs and benefits</div>
+      <div class="subtitle">What you'll learn: how business activity creates costs and benefits for people outside the business, and who ends up carrying them.</div>
+      <div class="diag" style="position:absolute;right:4%;top:15%;width:42%;height:70%">
+        <svg class="diagram" viewBox="0 0 440 470" role="img" aria-label="Business activity pushing costs and benefits outward">
+          <rect x="150" y="185" width="140" height="100" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="3"/>
+          <text class="st" x="220" y="228" text-anchor="middle" font-size="18">Business</text>
+          <text class="st" x="220" y="254" text-anchor="middle" font-size="18">activity</text>
+          <rect class="sv" data-delay="500" x="172" y="148" width="20" height="40" fill="#6CB4FF"/>
+          <g class="sv" data-delay="700">
+            <path class="flow" d="M176,150 C172,130 186,124 182,106" stroke="#FF7A90" stroke-width="3" fill="none"/>
+            <circle cx="182" cy="96" r="9" fill="#FF7A90" opacity=".5"/>
+            <circle cx="196" cy="84" r="7" fill="#FF7A90" opacity=".35"/>
+          </g>
+          <g class="sv" data-delay="900">
+            <path class="flow" d="M182,185 L108,120" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR1)"/>
+            <rect x="16" y="44" width="140" height="66" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+            <text class="st" x="86" y="72" text-anchor="middle" font-size="15" fill="#FF7A90">Neighbours</text>
+            <text class="sm" x="86" y="94" text-anchor="middle" font-size="12">bear noise, fumes</text>
+          </g>
+          <g class="sv" data-delay="1200">
+            <path class="flow" d="M288,192 L352,128" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR1)"/>
+            <rect x="288" y="52" width="136" height="66" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+            <text class="st" x="356" y="80" text-anchor="middle" font-size="15" fill="#FF7A90">Environment</text>
+            <text class="sm" x="356" y="102" text-anchor="middle" font-size="12">rivers, air, land</text>
+          </g>
+          <g class="sv" data-delay="1500">
+            <path class="flow" d="M182,285 L108,350" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG1)"/>
+            <rect x="16" y="342" width="140" height="66" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+            <text class="st" x="86" y="370" text-anchor="middle" font-size="15" fill="#7BD88F">Local shops</text>
+            <text class="sm" x="86" y="392" text-anchor="middle" font-size="12">gain customers</text>
+          </g>
+          <g class="sv" data-delay="1800">
+            <path class="flow" d="M288,278 L352,344" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG1)"/>
+            <rect x="288" y="336" width="136" height="66" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+            <text class="st" x="356" y="364" text-anchor="middle" font-size="15" fill="#7BD88F">Suppliers</text>
+            <text class="sm" x="356" y="386" text-anchor="middle" font-size="12">win new orders</text>
+          </g>
+          <text class="sm sv" data-delay="2200" x="220" y="452" text-anchor="middle" font-size="14">Red arrows show external costs, green arrows show external benefits.</text>
+          <defs>
+            <marker id="eb-ahR1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A90"/></marker>
+            <marker id="eb-ahG1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7BD88F"/></marker>
+          </defs>
+        </svg>
+      </div>`},
+    {kind:'teach', name:'Definitions', title:'What are external costs and benefits?', dur:15000,
+      lines:[[0,'An external cost is the negative effect of business activity on people outside the business.',1],[1700,'The firm does not pay for this harm, so outsiders carry it.'],[3300,'An external benefit is a positive effect on people outside the business.',1],[5000,'The firm is not rewarded for it, so outsiders enjoy it for free.'],[6600,'Both are side effects, or spillovers, of production and trade.']],
+      svg:`<svg class="diagram" viewBox="0 0 640 450" role="img" aria-label="Definitions of external cost and external benefit">
+        <text class="st" x="320" y="28" text-anchor="middle" font-size="19">Two side effects on outsiders</text>
+        <rect x="205" y="185" width="230" height="80" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="3"/>
+        <text class="st" x="320" y="222" text-anchor="middle" font-size="19">Business activity</text>
+        <text class="sm" x="320" y="248" text-anchor="middle" font-size="13">production and trade</text>
+        <g class="sv" data-delay="700">
+          <path class="flow" d="M245,185 L172,118" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR2)"/>
+          <rect x="22" y="52" width="210" height="100" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+          <text class="st" x="127" y="84" text-anchor="middle" font-size="17" fill="#FF7A90">External cost</text>
+          <text class="sm" x="127" y="112" text-anchor="middle" font-size="13">harm to outsiders</text>
+          <text class="sm" x="127" y="134" text-anchor="middle" font-size="13">the firm does not pay</text>
+        </g>
+        <g class="sv" data-delay="1700">
+          <path class="flow" d="M395,185 L468,118" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG2)"/>
+          <rect x="408" y="52" width="210" height="100" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+          <text class="st" x="513" y="84" text-anchor="middle" font-size="17" fill="#7BD88F">External benefit</text>
+          <text class="sm" x="513" y="112" text-anchor="middle" font-size="13">gain to outsiders</text>
+          <text class="sm" x="513" y="134" text-anchor="middle" font-size="13">the firm is not rewarded</text>
+        </g>
+        <rect class="sv" data-delay="3300" x="115" y="316" width="410" height="76" rx="10" fill="#1C2742" stroke="#FFC63D" stroke-width="2"/>
+        <text class="st sv" data-delay="3400" x="320" y="349" text-anchor="middle" font-size="15" fill="#FFC63D">Key idea: the effect lands on third parties,</text>
+        <text class="st sv" data-delay="3550" x="320" y="374" text-anchor="middle" font-size="15" fill="#FFC63D">not on the business itself.</text>
+        <text class="sm sv" data-delay="4100" x="320" y="428" text-anchor="middle" font-size="13">outsiders bear the costs and enjoy the benefits.</text>
+        <defs>
+          <marker id="eb-ahR2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A90"/></marker>
+          <marker id="eb-ahG2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7BD88F"/></marker>
+        </defs>
+      </svg>`},
+    {kind:'teach', name:'External costs', title:'Examples of external costs', dur:16000,
+      lines:[[0,'Pollution is the classic example: dirty air, polluted rivers and constant noise.'],[1700,'Delivery vans and lorries add congestion on local roads.',1],[3400,'New factories and quarries can spoil the open landscape.'],[5100,'Breathing dirty air harms the health of residents, so they pay a hidden price.'],[6800,'The firm that causes all of this pays none of it.']],
+      svg:`<svg class="diagram" viewBox="0 0 640 460" role="img" aria-label="Four examples of external costs around a firm">
+        <text class="st" x="320" y="28" text-anchor="middle" font-size="19">Who pays for the harm?</text>
+        <rect x="225" y="180" width="190" height="90" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="3"/>
+        <text class="st" x="320" y="218" text-anchor="middle" font-size="18">Business</text>
+        <text class="st" x="320" y="244" text-anchor="middle" font-size="18">activity</text>
+        <g class="sv" data-delay="800">
+          <path class="flow" d="M248,180 L182,128" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR3)"/>
+          <rect x="20" y="48" width="205" height="84" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+          <text class="st" x="122" y="82" text-anchor="middle" font-size="15" fill="#FF7A90">Pollution</text>
+          <text class="sm" x="122" y="106" text-anchor="middle" font-size="13">air, water and noise</text>
+        </g>
+        <g class="sv" data-delay="1600">
+          <path class="flow" d="M392,180 L458,128" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR3)"/>
+          <rect x="415" y="48" width="205" height="84" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+          <text class="st" x="517" y="82" text-anchor="middle" font-size="15" fill="#FF7A90">Congestion</text>
+          <text class="sm" x="517" y="106" text-anchor="middle" font-size="13">from delivery traffic</text>
+        </g>
+        <g class="sv" data-delay="2400">
+          <path class="flow" d="M248,270 L182,324" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR3)"/>
+          <rect x="20" y="310" width="205" height="84" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+          <text class="st" x="122" y="344" text-anchor="middle" font-size="15" fill="#FF7A90">Landscape damage</text>
+          <text class="sm" x="122" y="368" text-anchor="middle" font-size="13">buildings spoil the view</text>
+        </g>
+        <g class="sv" data-delay="3200">
+          <path class="flow" d="M392,270 L458,324" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR3)"/>
+          <rect x="415" y="310" width="205" height="84" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+          <text class="st" x="517" y="344" text-anchor="middle" font-size="15" fill="#FF7A90">Health impacts</text>
+          <text class="sm" x="517" y="368" text-anchor="middle" font-size="13">residents fall ill sooner</text>
+        </g>
+        <text class="sm sv" data-delay="4200" x="320" y="442" text-anchor="middle" font-size="13">every cost here is real, but the firm does not pay for it.</text>
+        <defs>
+          <marker id="eb-ahR3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A90"/></marker>
+        </defs>
+      </svg>`},
+    {kind:'teach', name:'External benefits', title:'Examples of external benefits', dur:16000,
+      lines:[[0,'A firm may build a new road that the public uses for free.'],[1600,'Training makes staff more employable, even elsewhere.'],[3200,'Local suppliers win orders and prosper alongside the firm.',1],[4800,'Jobs support families, and shops gain custom.'],[6400,'Parks and green space improve the whole neighbourhood.'],[7900,'None of these rewards flow back to the business.']],
+      svg:`<svg class="diagram" viewBox="0 0 640 460" role="img" aria-label="Four examples of external benefits around a firm">
+        <text class="st" x="320" y="28" text-anchor="middle" font-size="19">Who gains for free?</text>
+        <rect x="225" y="180" width="190" height="90" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="3"/>
+        <text class="st" x="320" y="218" text-anchor="middle" font-size="18">Business</text>
+        <text class="st" x="320" y="244" text-anchor="middle" font-size="18">activity</text>
+        <g class="sv" data-delay="800">
+          <path class="flow" d="M248,180 L182,128" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG4)"/>
+          <rect x="20" y="48" width="205" height="84" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+          <text class="st" x="122" y="82" text-anchor="middle" font-size="15" fill="#7BD88F">New road</text>
+          <text class="sm" x="122" y="106" text-anchor="middle" font-size="13">used by everyone</text>
+        </g>
+        <g class="sv" data-delay="1600">
+          <path class="flow" d="M392,180 L458,128" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG4)"/>
+          <rect x="415" y="48" width="205" height="84" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+          <text class="st" x="517" y="82" text-anchor="middle" font-size="15" fill="#7BD88F">Staff training</text>
+          <text class="sm" x="517" y="106" text-anchor="middle" font-size="13">more employable people</text>
+        </g>
+        <g class="sv" data-delay="2400">
+          <path class="flow" d="M248,270 L182,324" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG4)"/>
+          <rect x="20" y="310" width="205" height="84" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+          <text class="st" x="122" y="344" text-anchor="middle" font-size="15" fill="#7BD88F">Thriving suppliers</text>
+          <text class="sm" x="122" y="368" text-anchor="middle" font-size="13">local firms win orders</text>
+        </g>
+        <g class="sv" data-delay="3200">
+          <path class="flow" d="M392,270 L458,324" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG4)"/>
+          <rect x="415" y="310" width="205" height="84" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+          <text class="st" x="517" y="344" text-anchor="middle" font-size="15" fill="#7BD88F">Jobs and green space</text>
+          <text class="sm" x="517" y="368" text-anchor="middle" font-size="13">a stronger community</text>
+        </g>
+        <text class="sm sv" data-delay="4200" x="320" y="442" text-anchor="middle" font-size="13">outsiders gain these benefits without the firm being paid.</text>
+        <defs>
+          <marker id="eb-ahG4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7BD88F"/></marker>
+        </defs>
+      </svg>`},
+    {kind:'teach', name:'Spillover map', title:'One business, many effects', dur:15000,
+      lines:[[0,'Picture the firm at the centre of everything around it.'],[1500,'Red arrows are costs pushed onto others.',1],[3100,'Green arrows are benefits that others enjoy.',1],[4700,'The community feels both sides of the story.'],[6200,'None of this appears in the accounts of the business.',1]],
+      svg:`<svg class="diagram" viewBox="0 0 640 470" role="img" aria-label="Map of external costs and benefits flowing from a business">
+        <text class="st" x="320" y="28" text-anchor="middle" font-size="19">External costs and benefits at a glance</text>
+        <rect x="58" y="48" width="10" height="10" fill="#FF7A90"/>
+        <text class="sm" x="76" y="58" font-size="13">external cost</text>
+        <rect x="188" y="48" width="10" height="10" fill="#7BD88F"/>
+        <text class="sm" x="206" y="58" font-size="13">external benefit</text>
+        <rect x="215" y="185" width="210" height="90" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="3"/>
+        <text class="st" x="320" y="224" text-anchor="middle" font-size="19">Business activity</text>
+        <text class="sm" x="320" y="250" text-anchor="middle" font-size="13">the factory at work</text>
+        <rect x="12" y="150" width="170" height="160" rx="12" fill="#151D33" stroke="#A9B8D6" stroke-width="2"/>
+        <text class="st" x="97" y="182" text-anchor="middle" font-size="16">Local community</text>
+        <text class="sm" x="97" y="210" text-anchor="middle" font-size="12">residents, workers</text>
+        <text class="sm" x="97" y="232" text-anchor="middle" font-size="12">shops, schools</text>
+        <rect x="12" y="330" width="170" height="86" rx="12" fill="#151D33" stroke="#A9B8D6" stroke-width="2"/>
+        <text class="st" x="97" y="362" text-anchor="middle" font-size="16">Environment</text>
+        <text class="sm" x="97" y="388" text-anchor="middle" font-size="12">air, rivers, landscape</text>
+        <g class="sv" data-delay="900">
+          <path class="flow" d="M215,208 L182,200" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR5)"/>
+          <text class="sm" x="198" y="196" text-anchor="end" font-size="13" fill="#FF7A90">noise, congestion</text>
+        </g>
+        <g class="sv" data-delay="1600">
+          <path class="flow" d="M215,262 L182,278" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR5)"/>
+          <text class="sm" x="208" y="272" text-anchor="end" font-size="13" fill="#FF7A90">health costs</text>
+        </g>
+        <g class="sv" data-delay="2300">
+          <path class="flow" d="M252,275 L142,328" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR5)"/>
+          <text class="sm" x="208" y="318" text-anchor="middle" font-size="13" fill="#FF7A90">pollution</text>
+        </g>
+        <g class="sv" data-delay="3000">
+          <path class="flow" d="M320,185 L97,118" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG5)"/>
+          <text class="sm" x="212" y="140" text-anchor="middle" font-size="13" fill="#7BD88F">jobs, roads, spending</text>
+        </g>
+        <rect x="452" y="170" width="176" height="130" rx="12" fill="#1C2742" stroke="#FFC63D" stroke-width="2"/>
+        <text class="st" x="540" y="204" text-anchor="middle" font-size="16" fill="#FFC63D">The firm itself</text>
+        <text class="sm" x="540" y="234" text-anchor="middle" font-size="13">pays nothing for</text>
+        <text class="sm" x="540" y="254" text-anchor="middle" font-size="13">the damage</text>
+        <text class="sm" x="540" y="278" text-anchor="middle" font-size="13">gains nothing for the help</text>
+        <path class="flow sv" data-delay="3700" d="M425,236 L452,236" stroke="#FFC63D" stroke-width="4" fill="none" marker-end="url(#eb-ahY5)"/>
+        <text class="sm sv" data-delay="4300" x="320" y="452" text-anchor="middle" font-size="13">red arrows are unpaid costs on others, green arrows are unrewarded gains.</text>
+        <defs>
+          <marker id="eb-ahR5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A90"/></marker>
+          <marker id="eb-ahG5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7BD88F"/></marker>
+          <marker id="eb-ahY5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFC63D"/></marker>
+        </defs>
+      </svg>`},
+    {kind:'example', name:'Worked example', title:'Worked example: Riverside Factory', dur:26000,
+      lines:[[0,'Riverside Ltd builds a new plant and hires local workers, but it pollutes the river.',1],[1800,'Sort the effects: what costs outsiders, what gains they get, and who carries it.'],[3600,'Tap the yellow button to reveal one step at a time.']],
+      svg:`<svg class="diagram" viewBox="0 0 640 470" role="img" aria-label="Riverside factory spillover map revealed step by step">
+        <text class="st" x="320" y="28" text-anchor="middle" font-size="19">Riverside Ltd and its neighbours</text>
+        <rect x="230" y="180" width="180" height="86" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="3"/>
+        <text class="st" x="320" y="216" text-anchor="middle" font-size="17">Riverside Ltd</text>
+        <text class="sm" x="320" y="242" text-anchor="middle" font-size="13">new factory plant</text>
+        <g class="sv" data-delay="900">
+          <rect x="286" y="140" width="18" height="42" fill="#6CB4FF"/>
+          <path class="flow" d="M295,140 C291,124 303,120 299,106" stroke="#A9B8D6" stroke-width="3" fill="none"/>
+          <circle cx="299" cy="96" r="8" fill="#FF7A90" opacity=".45"/>
+          <circle cx="312" cy="82" r="6" fill="#FF7A90" opacity=".3"/>
+        </g>
+        <rect x="18" y="72" width="180" height="88" rx="10" fill="#151D33" stroke="#A9B8D6" stroke-width="2"/>
+        <text class="st" x="108" y="102" text-anchor="middle" font-size="15">River users</text>
+        <text class="sm" x="108" y="126" text-anchor="middle" font-size="12">fishermen and the council</text>
+        <rect x="442" y="72" width="180" height="88" rx="10" fill="#151D33" stroke="#A9B8D6" stroke-width="2"/>
+        <text class="st" x="532" y="102" text-anchor="middle" font-size="15">Workers and shops</text>
+        <text class="sm" x="532" y="126" text-anchor="middle" font-size="12">wages spent on the high street</text>
+        <rect x="18" y="322" width="180" height="88" rx="10" fill="#151D33" stroke="#A9B8D6" stroke-width="2"/>
+        <text class="st" x="108" y="352" text-anchor="middle" font-size="15">Society</text>
+        <text class="sm" x="108" y="376" text-anchor="middle" font-size="12">outsiders who feel it all</text>
+        <rect x="442" y="322" width="180" height="88" rx="10" fill="#151D33" stroke="#A9B8D6" stroke-width="2"/>
+        <text class="st" x="532" y="352" text-anchor="middle" font-size="15">Government</text>
+        <text class="sm" x="532" y="376" text-anchor="middle" font-size="12">laws that step in</text>
+        <g class="sv" id="eb-g-cost">
+          <path d="M230,196 L198,160" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR6)"/>
+          <text class="st" x="108" y="184" text-anchor="middle" font-size="14" fill="#FF7A90">river pollution</text>
+        </g>
+        <g class="sv" id="eb-g-benefit">
+          <path d="M410,196 L448,160" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG6)"/>
+          <text class="st" x="532" y="184" text-anchor="middle" font-size="14" fill="#7BD88F">wages and trade</text>
+        </g>
+        <g class="sv" id="eb-g-bear">
+          <path d="M252,264 L196,330" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR6)"/>
+          <text class="st" x="108" y="308" text-anchor="middle" font-size="14" fill="#FF7A90">they bear it</text>
+          <text id="eb-total" class="st" x="108" y="432" text-anchor="middle" font-size="15" fill="#FF7A90"></text>
+        </g>
+        <g class="sv" id="eb-g-gov">
+          <path d="M388,264 L444,330" stroke="#FFC63D" stroke-width="4" fill="none" marker-end="url(#eb-ahY6)"/>
+          <text class="st" x="532" y="308" text-anchor="middle" font-size="14" fill="#FFC63D">the law acts</text>
+        </g>
+        <text class="sm" x="320" y="456" text-anchor="middle" font-size="13">reveal each step to see who pays, who gains and who steps in.</text>
+        <defs>
+          <marker id="eb-ahR6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A90"/></marker>
+          <marker id="eb-ahG6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7BD88F"/></marker>
+          <marker id="eb-ahY6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFC63D"/></marker>
+        </defs>
+      </svg>`,
+      example:{q:'A factory hires local workers, boosts shops, and pollutes the river. What do we call each effect?', steps:[
+        {q:'Tap to reveal step 1: external costs',html:'<strong>Step 1: external costs.</strong> The river is polluted, so the council pays <strong>£80,000</strong> a year to clean it and fishermen lose <strong>£20,000</strong> a year in income. Riverside Ltd pays neither.',
+          draw:(el)=>{const g=el.querySelector('#eb-g-cost');if(g)g.classList.add('shown');}},
+        {q:'Tap to reveal step 2: external benefits',html:'<strong>Step 2: external benefits.</strong> The plant employs <strong>50</strong> local workers, and their wages lift trade in nearby shops. Local suppliers win orders too. The firm is not rewarded for any of this.',
+          draw:(el)=>{const g=el.querySelector('#eb-g-benefit');if(g)g.classList.add('shown');}},
+        {q:'Tap to reveal step 3: who bears them',html:'<strong>Step 3: who bears the cost.</strong> The total external cost is <strong>£100,000</strong> a year, carried by society, not by the firm.',
+          draw:(el)=>{const council=80000,loss=20000;const g=el.querySelector('#eb-g-bear');if(g)g.classList.add('shown');const t=el.querySelector('#eb-total');if(t)t.textContent='External cost to society: £'+(council+loss).toLocaleString('en-GB')+' a year';}},
+        {q:'Tap to reveal step 4: the government response',html:'<strong>Step 4: how government responds.</strong> Environmental laws, such as pollution controls, force the firm to clean up or pay for the damage. The external cost becomes a private cost.',
+          draw:(el)=>{const g=el.querySelector('#eb-g-gov');if(g)g.classList.add('shown');}}
+      ]}},
+    {kind:'teach', name:'Checkpoint 1', title:'Pause and predict', dur:14000,
+      lines:[[0,'Before the lesson moves on, classify this effect.'],[1500,'Ask yourself: does it help outsiders, and is the firm paid for it?',1]],
+      svg:`<svg class="diagram" viewBox="0 0 560 320" role="img" aria-label="Factory with job and shop icons and a question mark">
+        <text class="st" x="280" y="30" text-anchor="middle" font-size="19">Cost, or benefit?</text>
+        <rect x="210" y="115" width="140" height="80" rx="12" fill="#1C2742" stroke="#6CB4FF" stroke-width="3"/>
+        <text class="st" x="280" y="150" text-anchor="middle" font-size="16">New factory</text>
+        <text class="sm" x="280" y="176" text-anchor="middle" font-size="13">jobs created</text>
+        <g class="sv" data-delay="600">
+          <path class="flow" d="M350,150 L420,150" stroke="#7BD88F" stroke-width="4" fill="none" marker-end="url(#eb-ahG7)"/>
+          <rect x="418" y="118" width="122" height="64" rx="10" fill="#151D33" stroke="#7BD88F" stroke-width="2"/>
+          <text class="st" x="479" y="148" text-anchor="middle" font-size="14">Local shops</text>
+          <text class="sm" x="479" y="168" text-anchor="middle" font-size="12">busier streets</text>
+        </g>
+        <text class="st sv" data-delay="1400" x="280" y="252" text-anchor="middle" font-size="32" fill="#FFC63D">?</text>
+        <text class="sm sv" data-delay="1500" x="280" y="288" text-anchor="middle" font-size="13">name the type of effect before you tap an answer.</text>
+        <defs>
+          <marker id="eb-ahG7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7BD88F"/></marker>
+        </defs>
+      </svg>`,
+      checkpoint:{at:5000,q:'A factory creates local jobs for workers and boosts trade for nearby shops. This is mainly an...',opts:['external cost','external benefit','variable cost','private cost'],correct:1,right:'Correct. Jobs and extra shop trade are positive effects on outsiders, and the firm is not rewarded for them, so this is an external benefit.',wrong:'Not quite. Jobs and busier shops are positive effects on people outside the firm, so they are an external benefit.'}},
+    {kind:'teach', name:'Checkpoint 2', title:'Pause and predict again', dur:14000,
+      lines:[[0,'Now classify the flip side of the same story.'],[1500,'Ask yourself: who suffers, and does the firm pay them?',1]],
+      svg:`<svg class="diagram" viewBox="0 0 560 320" role="img" aria-label="Delivery truck beside houses and a question mark">
+        <text class="st" x="280" y="30" text-anchor="middle" font-size="19">Cost, or benefit?</text>
+        <g class="sv" data-delay="400">
+          <rect x="52" y="140" width="120" height="52" rx="8" fill="#151D33" stroke="#6CB4FF" stroke-width="2"/>
+          <text class="st" x="112" y="172" text-anchor="middle" font-size="14">Lorry</text>
+          <circle cx="82" cy="200" r="10" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+          <circle cx="142" cy="200" r="10" fill="#1C2742" stroke="#6CB4FF" stroke-width="2"/>
+          <path d="M180,152 C196,146 196,166 212,158" stroke="#FF7A90" stroke-width="3" fill="none"/>
+          <path d="M182,168 C198,162 198,182 214,174" stroke="#FF7A90" stroke-width="3" fill="none"/>
+        </g>
+        <g class="sv" data-delay="1000">
+          <path class="flow" d="M222,164 L308,164" stroke="#FF7A90" stroke-width="4" fill="none" marker-end="url(#eb-ahR8)"/>
+          <rect x="310" y="120" width="120" height="76" rx="10" fill="#151D33" stroke="#FF7A90" stroke-width="2"/>
+          <text class="st" x="370" y="150" text-anchor="middle" font-size="14">Homes</text>
+          <text class="sm" x="370" y="174" text-anchor="middle" font-size="12">distressed neighbours</text>
+        </g>
+        <text class="st sv" data-delay="1700" x="280" y="260" text-anchor="middle" font-size="32" fill="#FFC63D">?</text>
+        <text class="sm sv" data-delay="1800" x="280" y="296" text-anchor="middle" font-size="13">the firm causes the noise but pays the neighbours nothing.</text>
+        <defs>
+          <marker id="eb-ahR8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF7A90"/></marker>
+        </defs>
+      </svg>`,
+      checkpoint:{at:5000,q:'Loud delivery trucks cause distress to neighbours day after day. This is an...',opts:['external benefit','external cost','reward for the community','fixed cost of the firm'],correct:1,right:'Correct. The distress is a negative effect on outsiders, and the firm does not pay for it, so this is an external cost.',wrong:'Not quite. Neighbours suffer the noise without being compensated, so it is an external cost.'}},
+    {kind:'recap', name:'Recap', dur:30000, quiz:[
+      {q:'What is an external cost?',opts:['A negative effect of business activity on others that the firm does not pay for','A tax the firm pays on its profits','A cost of raw materials paid to suppliers','A fine paid only by public limited companies'],correct:0,right:'Correct. Outsiders suffer the effect while the firm bears no cost for it.',wrong:'Not quite. An external cost harms outsiders and is not paid for by the business that causes it.'},
+      {q:'Which of these is an external benefit?',opts:['Smoke and fumes from a factory chimney','A new road built by a firm that the public also uses','Congestion caused by delivery vans','Noise heard by neighbours at night'],correct:1,right:'Correct. The road is a free gain to outsiders, so it is an external benefit.',wrong:'Not quite. Only the new road is a positive effect enjoyed by people outside the firm.'},
+      {q:'Who usually bears an external cost?',opts:['The business that caused it','Its customers through lower prices','Third parties such as the council and residents','Its owners through dividends'],correct:2,right:'Correct. Society carries external costs, for example councils cleaning a polluted river.',wrong:'Not quite. The firm does not pay, so third parties such as the council and residents carry the cost.'}
+    ], suggestion:'Rewatch the Definitions scene if the wording felt slippery, and revisit the Worked example to practise naming who bears each cost.'}
+  ]
+};
+const NARRATION = [
+  "Every business affects people beyond its own customers and owners. Those side effects are called externalities.",
+  "An external cost is a negative effect of business activity on people outside the business, and the firm does not pay for it. An external benefit is a positive effect on outsiders that the firm is not rewarded for.",
+  "Factories give off dirty air and dump waste in rivers. Delivery traffic clogs the roads. New buildings spoil the landscape. Pollution can even damage the health of residents.",
+  "A firm might build a road the public uses for free. Training makes staff more employable. Local suppliers win orders. Jobs and green space support the whole community.",
+  "Picture the business at the centre. Red arrows are costs pushed onto the community and the environment. Green arrows are benefits that outsiders enjoy at no cost to themselves.",
+  "Riverside Ltd employs fifty local workers and lifts trade in nearby shops, but it pollutes the river. Tap through the four steps to classify every effect.",
+  "Pause and decide. Ask yourself whether jobs and extra shop trade help outsiders, and whether the firm is paid for creating them.",
+  "One more call. Think about who suffers from the noise, and whether the firm ever compensates the neighbours.",
+  "Three quick questions to wrap up. Name the definitions, spot a real example, and say who carries the cost."
+];
+;
+/* ===== DATA END ===== */
+
+/* ===== ENGINE START (copy verbatim, do not edit) ===== */
+(function(){
+  const app=document.getElementById('app'), root=document.getElementById('scenes');
+  const fill=document.getElementById('fill'), nameEl=document.getElementById('sceneName');
+  const counter=document.getElementById('counter'), playBtn=document.getElementById('play');
+  const track=document.getElementById('track'), marks=document.getElementById('marks');
+  const labelsEl=document.getElementById('labels'), scenes=VIDEO.scenes;
+  const capEl=document.getElementById('caption'), capTxt=capEl.querySelector('.ct');
+  const durs=scenes.map(s=>s.dur||12000), start=[]; let total=0;
+  durs.forEach(d=>{start.push(total); total+=d;});
+  let cur=0, t=0, playing=false, last=performance.now(), finished=false;
+  let clip=null, clipReady=false, usingTTS=false, audioFailed=false;
+
+  /* Section accent from the first digit of VIDEO.id */
+  const secNum=Math.max(1,Math.min(6,parseInt(VIDEO.id,10)||1));
+  app.style.setProperty('--sec','var(--a'+secNum+')');
+  app.style.setProperty('--secTint','var(--t'+secNum+')');
+
+  /* ===== ARCHETYPE SELECTOR START ===== */
+  function chooseArchetypes(scenes){
+    /* Deterministic: scene kind + text content picks a preference, index rotates the rest. */
+    const CYCLE=['definition','process','split','formula','ledger','timeline','flow','case','bignum','graphpanel','quizpause','definition','process','split'];
+    function prefer(s){
+      if(s.kind==='title') return 'titlecard';
+      if(s.kind==='recap') return 'recapgrid';
+      if(s.kind==='example') return 'example';
+      if(s.slider) return 'graphpanel';
+      if(s.checkpoint) return 'quizpause';
+      const txt=((s.title||'')+' '+(s.name||'')+' '+((s.lines||[]).map(l=>l[1]).join(' '))).toLowerCase();
+      const has=function(re){ return re.test(txt); };
+      if(has(/advantage|disadvantage|benefit|cost|risk|pros|cons|positive|negative|impact/)) return 'ledger';
+      if(has(/formula|calculat|ratio|break.?even|margin|profit|percentage|forecast|equation|value of/)) return 'formula';
+      if(has(/stage|step|process|sequence|how to|route|method/)) return 'process';
+      if(has(/compare|versus|different|types|kinds|two ways|either/)) return 'split';
+      if(has(/cycle|trend|growth|over time|history|timeline/)) return 'timeline';
+      if(has(/case|scenario|study/)) return 'case';
+      if(has(/definition|means|refers to|is the/)) return 'definition';
+      return null;
+    }
+    const out=[], used=new Set();
+    scenes.forEach(function(s,i){
+      let a=prefer(s), alt=CYCLE[i%CYCLE.length], prev=out[out.length-1];
+      if(!a || a===prev || (used.has(a) && used.size<5)) a=alt;
+      if(a===prev) a=CYCLE[(i+1)%CYCLE.length];
+      if(a===prev) a=CYCLE[(i+2)%CYCLE.length];
+      out.push(a); used.add(a);
+    });
+    return out;
+  }
+  /* ===== ARCHETYPE SELECTOR END ===== */
+
+  const arches=chooseArchetypes(scenes);
+  scenes.forEach(function(s,i){ s._arch=arches[i]; });
+
+  function clipURL(i){ return 'audio/'+VIDEO.id+'/'+(i+1)+'.wav'; }
+  function audioLeads(){ return !!clip && clipReady && !usingTTS && !audioFailed; }
+
+  function unloadClip(){
+    if(clip){ try{ clip.onended=null; clip.onerror=null; clip.oncanplay=null; clip.pause(); clip.removeAttribute('src'); clip.load(); }catch(e){} }
+    clip=null; clipReady=false; usingTTS=false; audioFailed=false;
+  }
+  function loadClip(i){
+    unloadClip();
+    const url=clipURL(i);
+    const a=new Audio(); a.preload='auto';
+    a.addEventListener('canplay',function(){ clipReady=true; if(playing) playClip(); });
+    a.addEventListener('loadedmetadata',function(){ clipReady=true; });
+    a.addEventListener('error',function(){
+      audioFailed=true; clipReady=false;
+      console.warn('Narration clip missing: '+url);
+      showCaption(); speakFallback();
+    });
+    a.addEventListener('ended',function(){ if(playing) onSceneEnd(); });
+    a.src=url; clip=a;
+    try{ a.load(); }catch(e){}
+  }
+  function showCaption(){
+    const line=NARRATION[cur]||'';
+    if(!line){ hideCaption(); return; }
+    capTxt.textContent=line; capEl.hidden=false; capEl.classList.add('on');
+  }
+  function hideCaption(){ capEl.classList.remove('on'); capEl.hidden=true; }
+  function speakFallback(){
+    if(usingTTS || !('speechSynthesis' in window)) return;
+    const line=(NARRATION[cur]||'').trim(); if(!line) return;
+    usingTTS=true;
+    try{
+      const u=new SpeechSynthesisUtterance(line);
+      u.onend=function(){ usingTTS=false; };
+      u.onerror=function(){ usingTTS=false; };
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+    }catch(e){ usingTTS=false; }
+  }
+  function playClip(){
+    if(!clip || !playing || audioFailed) return;
+    const p=clip.play();
+    if(p && p.catch) p.catch(function(){ console.warn('Narration clip blocked: '+clipURL(cur)); showCaption(); speakFallback(); });
+  }
+  function pauseMedia(){
+    if(clip){ try{ clip.pause(); }catch(e){} }
+    if(window.speechSynthesis){ try{ window.speechSynthesis.pause(); }catch(e){} }
+  }
+  function resumeMedia(){
+    if(audioLeads()) playClip(); else speakFallback();
+  }
+  function checkpointOpen(){ const s=scenes[cur]; return !!(s.checkpoint && s._cpShown && !s._cpDone); }
+
+  function sliderHTML(s,i){
+    return '<div class="sliderbox">'+s.slider.controls.map(c=>
+      '<div class="slrow"><label for="sl'+i+'_'+c.id+'">'+c.label+'</label>'+
+      '<input id="sl'+i+'_'+c.id+'" data-cid="'+c.id+'" type="range" min="'+c.min+'" max="'+c.max+'" step="'+(c.step||1)+'" value="'+c.value+'">'+
+      '<output data-o="'+c.id+'">'+c.value+'</output></div>').join('')+'</div>';
+  }
+  function linesHTML(s){
+    return (s.lines||[]).map(function(l){
+      return '<div class="line'+(l[2]?' key':'')+' anim" data-delay="'+l[0]+'">'+l[1]+'</div>';
+    }).join('');
+  }
+  function artHTML(s,i){
+    return '<div class="art">'+(s.svg||'')+(s.slider?sliderHTML(s,i):'')+'</div>';
+  }
+  function frameHead(s){
+    return '<div class="frame-head"><span class="chip">'+VIDEO.id+' · '+s.name+'</span>'+
+      '<h2 class="scene-title">'+(s.title||s.name)+'</h2><span class="rule"></span></div>';
+  }
+  function linesAs(cls,s,prefix){
+    return (s.lines||[]).map(function(l,k){
+      return '<div class="'+cls+(l[2]?' key':'')+'" data-delay="'+l[0]+'">'+
+        (prefix?prefix(k,l):'')+l[1]+'</div>';
+    }).join('');
+  }
+  function bigNumber(s,i){
+    const src=(s.title||s.name||'')+' '+((s.lines||[]).map(l=>l[1]).join(' '));
+    const m=src.match(/[£%]?\s?\d[\d,]*(?:\.\d+)?/);
+    return m?m[0].replace(/\s/g,''):String(i+1);
+  }
+  function short(s,n){ const t=(s.title||s.name||''); return t.length>n?t.slice(0,n)+'…':t; }
+
+  function renderArch(s,i){
+    const head=frameHead(s), lines=linesHTML(s), art=artHTML(s,i);
+    switch(s._arch){
+      case 'titlecard': {
+        const ticks=[0,1,2,3,4].map(k=>'<i class="'+(k<=i?'on':'')+'"></i>').join('');
+        return '<div class="arch-title"><div class="tickrow">'+ticks+'</div>'+s.html+'</div>';
+      }
+      case 'definition':
+        return head+'<div class="arch-def"><div class="def-main"><div class="def-copy">'+lines+'</div><div class="def-rule"></div></div><div class="def-emblem">'+art+'</div></div>';
+      case 'split':
+        return head+'<div class="arch-split"><div class="split-side a"><span class="split-tag">01 · IDEA</span>'+lines+'</div>'+
+          '<div class="split-div"><span>VS</span></div><div class="split-side b"><span class="split-tag">02 · VIEW</span>'+art+'</div></div>';
+      case 'process':
+        return head+'<div class="arch-process"><div class="proc-rail"></div><div class="proc-steps">'+
+          linesAs('proc-step anim ',s,function(k){ return '<span class="pn">'+String(k+1).padStart(2,'0')+'</span>'; })+'</div>'+art+'</div>';
+      case 'graphpanel':
+        return head+'<div class="arch-graph"><div class="graph-main"><div class="graph-bars">'+
+          [0,1,2,3,4].map(function(k){ return '<i data-delay="'+(400+k*700)+'"></i>'; }).join('')+'</div>'+
+          '<div class="graph-lines">'+lines+'</div></div><div class="graph-side"><div class="graph-art">'+art+'</div>'+
+          '<div class="graph-foot">'+short(s,34)+'</div></div></div>';
+      case 'formula':
+        return head+'<div class="arch-formula"><div class="formula-board">'+
+          '<div class="formula-eq"><b>'+short(s,22)+'</b><span>=</span><b>'+bigNumber(s,i)+'</b></div>'+
+          '<div class="formula-lines">'+lines+'</div></div><div class="formula-art">'+art+'</div></div>';
+      case 'example':
+        return head+'<div class="arch-example"><div class="ex-lead"><span class="ex-index">'+String(i+1).padStart(2,'0')+'</span>'+
+          '<div class="ex-lines">'+lines+'</div></div><div class="ex-art">'+art+'</div></div>';
+      case 'ledger': {
+        const half=Math.ceil((s.lines||[]).length/2);
+        const l=(s.lines||[]), pfx=function(k){ return '<strong style="color:var(--ok)">+ </strong>'; };
+        const mpfx=function(k){ return '<strong style="color:var(--a3)">− </strong>'; };
+        const col=function(arr,off,cls,pf){ return '<div class="ledger-col '+cls+'"><div class="ledger-head">'+
+          (cls==='plus'?'Advantages / benefits':'Costs / risks')+'</div>'+arr.map(function(l,k){
+            return '<div class="ledger-row anim" data-delay="'+l[0]+'">'+pf()+l[1]+'</div>'; }).join('')+'</div>'; };
+        return head+'<div class="arch-ledger">'+col(l.slice(0,half),0,'plus',pfx)+col(l.slice(half),half,'minus',mpfx)+
+          '<div class="ledger-foot">'+art+'</div></div>';
+      }
+      case 'timeline':
+        return head+'<div class="arch-timeline"><div class="tl-rail"></div><div class="tl-nodes">'+
+          linesAs('tl-node anim ',s,function(k){ return '<span class="tn">STEP '+String(k+1).padStart(2,'0')+'</span>'; })+'</div>'+art+'</div>';
+      case 'flow':
+        return head+'<div class="arch-flow"><div class="flow-ribbon">'+
+          (s.lines||[]).map(function(l,k){ return (k?'<span class="flow-arrow">▸</span>':'')+
+            '<span class="flow-pill" data-delay="'+l[0]+'">'+l[1]+'</span>'; }).join('')+'</div>'+
+          '<div class="flow-lines">'+lines+'</div><div class="flow-art">'+art+'</div></div>';
+      case 'case':
+        return head+'<div class="arch-case"><div class="case-stage"><div class="case-lines">'+lines+'</div></div><div class="case-art">'+art+'</div></div>';
+      case 'bignum':
+        return head+'<div class="arch-bignum"><div class="bignum-hero"><span class="bignum-kicker">Key figure</span>'+
+          '<strong class="bignum-value">'+bigNumber(s,i)+'</strong><span class="bignum-caption">'+short(s,42)+'</span></div>'+
+          '<div class="bignum-side"><div class="bignum-lines">'+lines+'</div><div class="bignum-art">'+art+'</div></div></div>';
+      case 'quizpause':
+        return head+'<div class="arch-quiz"><div class="quiz-badge">?</div><div class="quiz-lines">'+
+          linesAs('line anim ',s)+'</div></div><div class="quiz-art">'+art+'</div>';
+      case 'recapgrid':
+        return '<div class="arch-recap"><div class="recap-side"><span class="chip">'+VIDEO.id+' · Recap</span>'+
+          '<h2 class="scene-title">Quick recap</h2><div class="recap-score">'+s.quiz.length+'</div>'+
+          '<div class="recap-dots">'+s.quiz.map(function(){ return '<i class="on"></i>'; }).join('')+'</div>'+
+          '<div class="hint">Tap an answer, or press 1 to '+s.quiz.length+'. Your score updates as you go.</div></div>'+
+          '<div class="recap-main"><div class="quizroot"></div></div></div>';
+      default:
+        return head+'<div class="arch-def"><div class="def-main"><div class="def-copy">'+lines+'</div></div><div class="def-emblem">'+art+'</div></div>';
+    }
+  }
+
+  scenes.forEach(function(s,i){
+    const el=document.createElement('section');
+    el.className='scene a-'+s._arch;
+    el.innerHTML=renderArch(s,i);
+    if(s._arch==='titlecard') el.querySelectorAll('.bigtitle,.subtitle,.diag').forEach(function(n,k){
+      n.classList.add('anim'); n.dataset.delay=String(k*350);
+    });
+    if(s.example){
+      const p=document.createElement('div'); p.className='expanel';
+      p.innerHTML='<div class="exq">'+(s.example.q||'What happens next?')+'</div>'+
+        '<button class="btn rev" type="button">Tap to reveal step 1</button><div class="steps"></div>';
+      p.querySelector('.rev').addEventListener('click',function(){ revealStep(s,p); });
+      s._p=p; el.appendChild(p);
+    }
+    if(s.checkpoint){
+      const c=s.checkpoint, ov=document.createElement('div'); ov.className='cp'; ov.hidden=true;
+      ov.innerHTML='<div class="cpcard"><div class="chip">Pause and predict</div>'+
+        '<div class="cpq">'+c.q+'</div><div class="opts">'+ c.opts.map(function(o,k){
+          return '<button class="opt" type="button" data-k="'+k+'">'+(k+1)+'. '+o+'</button>';
+        }).join('')+'</div>'+
+        '<div class="fb" hidden></div><button class="btn cont" type="button" hidden>Continue ▶</button></div>';
+      ov.querySelectorAll('.opt').forEach(function(b){ b.addEventListener('click',function(){ answerCp(s,+b.dataset.k); }); });
+      ov.querySelector('.cont').addEventListener('click',function(){ continueCp(s); });
+      s._cp=ov; el.appendChild(ov);
+    }
+    root.appendChild(el); s._el=el;
+    if(s.kind==='recap') buildQuiz(s,el);
+    if(s.slider) s._el.querySelectorAll('input[type=range]').forEach(function(inp){
+      inp.addEventListener('input',function(){ drawSliders(s); });
+    });
+  });
+  start.forEach(function(v,i){
+    const mk=document.createElement('div'); mk.className='mark'; mk.style.left=(v/total*100)+'%'; marks.appendChild(mk);
+    const lb=document.createElement('button'); lb.className='mlabel'; lb.type='button';
+    lb.style.left=(v/total*100)+'%'; lb.textContent=scenes[i].name; lb.title=scenes[i].name;
+    lb.addEventListener('click',function(e){ e.stopPropagation(); go(i); });
+    labelsEl.appendChild(lb);
+  });
+  function drawSliders(s){
+    const v={}; s._el.querySelectorAll('input[type=range]').forEach(function(inp){ v[inp.dataset.cid]=+inp.value; });
+    s._el.querySelectorAll('output[data-o]').forEach(function(o){ o.textContent=v[o.dataset.o]; });
+    s.slider.draw(v,s._el);
+  }
+  function revealStep(s,p){
+    const st=s.example.steps, n=s._step||0; if(n>=st.length) return;
+    const step=st[n], d=document.createElement('div'); d.className='step'; d.innerHTML=step.html;
+    p.querySelector('.steps').appendChild(d);
+    if(step.draw) step.draw(s._el);
+    s._step=n+1;
+    const btn=p.querySelector('.rev');
+    btn.textContent=s._step<st.length ? (st[s._step].q||'Tap to reveal next step') : 'All steps revealed';
+    if(s._step>=st.length) btn.disabled=true;
+  }
+  function answerCp(s,k){
+    if(s._cpAns) return; s._cpAns=true;
+    const c=s.checkpoint, ok=k===c.correct;
+    s._cp.querySelectorAll('.opt').forEach(function(b,j){ b.classList.add(j===c.correct?'ok':(j===k?'no':'dim')); });
+    const fb=s._cp.querySelector('.fb'); fb.hidden=false; fb.className='fb '+(ok?'oktxt':'notxt');
+    fb.textContent=ok?c.right:c.wrong;
+    s._cp.querySelector('.cont').hidden=false;
+    pauseMedia();
+  }
+  function continueCp(s){
+    s._cp.hidden=true; s._cpDone=true;
+    playing=true; app.classList.remove('paused'); playBtn.textContent='❚❚'; last=performance.now();
+    resumeMedia();
+  }
+  function buildQuiz(s,el){ s._qi=0; s._score=0; s._ans=false; s._root=el.querySelector('.quizroot'); renderQuiz(s); }
+  function renderQuiz(s){
+    const q=s.quiz[s._qi], r=s._root;
+    if(!q){
+      r.innerHTML='<div class="result"><div class="rscore">You got '+s._score+'/'+s.quiz.length+'</div>'+
+        '<div class="rsug">'+(s.suggestion||'')+'</div><button class="btn" id="qreplay" type="button">Watch again from the start</button></div>';
+      r.querySelector('#qreplay').addEventListener('click',function(){ go(0); }); return;
+    }
+    r.innerHTML='<div class="qhead">Question '+(s._qi+1)+' of '+s.quiz.length+' · Score '+s._score+'</div>'+
+      '<div class="qtext">'+q.q+'</div><div class="qopts">'+ q.opts.map(function(o,k){
+        return '<button class="btn qopt" type="button" data-k="'+k+'">'+String.fromCharCode(65+k)+'. '+o+'</button>';
+      }).join('')+'</div>'+
+      '<div class="qfb" hidden></div><button class="btn qnext" type="button" hidden>Next question ▶</button>';
+    r.querySelectorAll('.qopt').forEach(function(b){ b.addEventListener('click',function(){ answerQuiz(s,+b.dataset.k); }); });
+    r.querySelector('.qnext').addEventListener('click',function(){ s._qi++; s._ans=false; renderQuiz(s); });
+    s._ans=false;
+  }
+  function answerQuiz(s,k){
+    if(s._ans || k>=s.quiz[s._qi].opts.length) return; s._ans=true;
+    const q=s.quiz[s._qi], ok=k===q.correct; if(ok) s._score++;
+    s._root.querySelectorAll('.qopt').forEach(function(b,j){ b.classList.add(j===q.correct?'ok':(j===k?'no':'dim')); });
+    const fb=s._root.querySelector('.qfb'); fb.hidden=false; fb.className='qfb '+(ok?'oktxt':'notxt');
+    fb.textContent=ok?q.right:q.wrong;
+    s._root.querySelector('.qnext').hidden=false;
+  }
+  function resetScene(s){
+    s._el.querySelectorAll('.shown').forEach(function(el){ el.classList.remove('shown'); });
+    if(s.example){
+      s._step=0; const p=s._p; p.querySelector('.steps').innerHTML='';
+      const btn=p.querySelector('.rev'); btn.disabled=false;
+      btn.textContent=(s.example.steps[0]&&s.example.steps[0].q)||'Tap to reveal step 1';
+    }
+    if(s.checkpoint){
+      s._cp.hidden=true; s._cpShown=false; s._cpDone=false; s._cpAns=false;
+      s._cp.querySelectorAll('.opt').forEach(function(b){ b.classList.remove('ok','no','dim'); });
+      const fb=s._cp.querySelector('.fb'); fb.hidden=true; fb.textContent='';
+      s._cp.querySelector('.cont').hidden=true;
+    }
+    if(s.kind==='recap') buildQuiz(s,s._el);
+  }
+  function activate(i){
+    scenes.forEach(function(s){ s._el.classList.remove('active'); });
+    scenes[i]._el.classList.add('active');
+    resetScene(scenes[i]);
+    if(scenes[i].slider) drawSliders(scenes[i]);
+    t=0; finished=false; loadClip(i);
+  }
+  function go(i){
+    cur=Math.max(0,Math.min(scenes.length-1,i));
+    playing=true; app.classList.remove('paused'); playBtn.textContent='❚❚'; last=performance.now();
+    activate(cur); showCaption(); playClip();
+  }
+  function onSceneEnd(){
+    pauseMedia(); hideCaption();
+    if(cur===scenes.length-1){ playing=false; finished=true; app.classList.add('paused'); playBtn.textContent='▶'; }
+    else go(cur+1);
+  }
+  function toggle(){
+    if(checkpointOpen()) return;
+    if(finished && cur===scenes.length-1){ go(0); return; }
+    playing=!playing;
+    if(playing){
+      app.classList.remove('paused'); playBtn.textContent='❚❚'; last=performance.now();
+      showCaption(); resumeMedia();
+    } else {
+      app.classList.add('paused'); playBtn.textContent='▶'; pauseMedia();
+    }
+  }
+  function seek(frac){
+    if(checkpointOpen()) return;
+    const target=Math.max(0,Math.min(total-1,frac*total)); let i=scenes.length-1;
+    for(let k=0;k<start.length;k++){ if(target>=start[k] && target<start[k]+durs[k]){ i=k; break; } }
+    go(i);
+    const into=target-start[i];
+    if(clip && isFinite(clip.duration) && clip.duration>0 && durs[i]>0){
+      try{ clip.currentTime=Math.min(clip.duration-0.05, into/durs[i]*clip.duration); }catch(e){}
+    }
+    t=into;
+  }
+  document.getElementById('prev').addEventListener('click',function(){ if(!checkpointOpen()) go(cur-1); });
+  document.getElementById('next').addEventListener('click',function(){ if(!checkpointOpen()) go(cur+1); });
+  playBtn.addEventListener('click',toggle);
+  track.addEventListener('click',function(e){
+    if(e.target && e.target.classList.contains('mlabel')) return;
+    const r=track.getBoundingClientRect(); seek((e.clientX-r.left)/r.width);
+  });
+  document.addEventListener('keydown',function(e){
+    const active=document.activeElement, onRange=active && active.tagName==='RANGE';
+    const s=scenes[cur];
+    if(e.code==='Space'){ e.preventDefault(); toggle(); }
+    else if(e.code==='ArrowRight' || e.code==='ArrowLeft'){
+      if(onRange) return;
+      e.preventDefault(); if(checkpointOpen()) return;
+      go(e.code==='ArrowRight'?cur+1:cur-1);
+    }
+    else if(/^[1-9]$/.test(e.key)){
+      const k=+e.key-1;
+      if(s.checkpoint && s._cpShown && !s._cpAns) answerCp(s,k);
+      else if(s.kind==='recap' && s._ans===false && s.quiz[s._qi]) answerQuiz(s,k);
+    }
+    else if(e.code==='Enter'){
+      if(s.checkpoint && s._cpAns && !s._cpDone){ e.preventDefault(); continueCp(s); }
+      else if(s.example && (s._step||0)<s.example.steps.length){ e.preventDefault(); revealStep(s,s._p); }
+      else if(s.kind==='recap' && s._ans && active && active.classList.contains('qnext')){
+        e.preventDefault(); active.blur(); s._qi++; s._ans=false; renderQuiz(s);
+      }
+    }
+  });
+  function loop(now){
+    const dt=Math.min(now-last,120); last=now; const s=scenes[cur];
+    if(playing){
+      if(audioLeads()){
+        const ms=clip.duration*1000;
+        t=(clip.currentTime/ms)*durs[cur];
+      } else if(!checkpointOpen()){
+        t+=dt;
+      }
+      if(s.checkpoint && !s._cpDone && !s._cpShown && t>=s.checkpoint.at){
+        s._cpShown=true; s._cp.hidden=false;
+        playing=false; app.classList.add('paused'); playBtn.textContent='▶'; pauseMedia();
+      }
+      if(!audioLeads() && t>=durs[cur]){
+        if(cur===scenes.length-1){ t=durs[cur]; playing=false; finished=true; app.classList.add('paused'); playBtn.textContent='▶'; hideCaption(); }
+        else onSceneEnd();
+      }
+    }
+    s._el.querySelectorAll('[data-delay]').forEach(function(el){
+      if(!el.classList.contains('shown') && t>=+el.dataset.delay) el.classList.add('shown');
+    });
+    fill.style.width=Math.max(0,Math.min(100,(start[cur]+t)/total*100)).toFixed(2)+'%';
+    nameEl.textContent=s.name; counter.textContent='Scene '+(cur+1)+' / '+scenes.length;
+    requestAnimationFrame(loop);
+  }
+  if(NARRATION.length!==scenes.length) console.warn('NARRATION length '+NARRATION.length+' does not match '+scenes.length+' scenes');
+  activate(0); requestAnimationFrame(loop);
+})();
+/* ===== ENGINE END ===== */
+
+</script>
+</body>
+</html>

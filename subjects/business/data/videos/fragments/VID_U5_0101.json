@@ -1,0 +1,755 @@
+{
+  "video_id": "VID_U5_0101",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.1.1",
+  "chapter_title": "The need for business finance",
+  "video_title": "Why a Business Always Needs Money",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain why businesses need finance: start-up capital, expansion, replacing non-current assets, new technology and working capital",
+    "Distinguish short-term needs for finance from long-term needs",
+    "Define working capital and explain its importance to a business",
+    "Identify which need for finance applies in a given business situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Follow the Money at Bramble Bakehouse",
+      "on_screen_labels": [
+        "Priya opens a bakery in Leeds",
+        "Four jobs for finance",
+        "Long-term and short-term needs",
+        "Money is needed before day one"
+      ],
+      "animation_directives": {
+        "layout": "bakery_scene_left_four_need_tiles_right",
+        "elements": [
+          {
+            "type": "icon_bakery",
+            "id": "bakery",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "need_tile",
+            "id": "startup",
+            "label": "Start-up capital",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "need_tile",
+            "id": "growth",
+            "label": "Expansion and new technology",
+            "color": "#16A085"
+          },
+          {
+            "type": "need_tile",
+            "id": "replace",
+            "label": "Replacing non-current assets",
+            "color": "#6C3483"
+          },
+          {
+            "type": "need_tile",
+            "id": "working",
+            "label": "Working capital",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_shopfront_to_four_glowing_tiles",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show Priya unlocking the door of an empty bakery"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Fade in the start-up tile first, then the other three"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Pulse all four tiles to signal a repeated need"
+          }
+        ]
+      },
+      "voiceover_script": "Priya is opening Bramble Bakehouse, a bakery in Leeds. Before a single loaf is sold, she needs money to buy ovens and rent a shop. After opening day, money keeps being needed in different ways. Finance pays for starting up, for growing, for replacing worn-out equipment, and for the everyday running of the business. Watch each need appear.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "finance",
+        "start-up capital",
+        "working capital",
+        "non-current assets"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Start-up Capital: Getting the Doors Open",
+      "on_screen_labels": [
+        "Deposit on the shop rent £6,000",
+        "Ovens and mixer £11,000",
+        "Licences, insurance, first stock £5,000",
+        "Total start-up capital £22,000"
+      ],
+      "animation_directives": {
+        "layout": "three_cost_lanes_flow_into_one_opening_tile",
+        "elements": [
+          {
+            "type": "cost_card",
+            "id": "rent",
+            "label": "Rent deposit £6,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cost_card",
+            "id": "equipment",
+            "label": "Ovens and mixer £11,000",
+            "color": "#6C3483"
+          },
+          {
+            "type": "cost_card",
+            "id": "stock",
+            "label": "Licences, insurance, stock £5,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "total",
+            "label": "Start-up capital",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 22000,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "before",
+            "label": "Needed before trading begins",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "tracking_shot_from_three_cost_cards_into_the_total_tile",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Drop the three cost cards into the flow one by one"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Run the arrows into the total counter at twenty-two thousand"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Light the shopfront only once the total is complete"
+          }
+        ]
+      },
+      "voiceover_script": "Start-up capital is the money needed before trading begins. Priya pays a six thousand pound deposit on the shop rent, eleven thousand for two ovens and a mixer, and five thousand for licences, insurance and the first bags of flour. That adds up to twenty-two thousand pounds of start-up capital. Without it the bakery never opens, so this is the first need for finance.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "start-up capital",
+        "finance",
+        "trading"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Long-Term Needs and Short-Term Needs",
+      "on_screen_labels": [
+        "Long-term: more than a year",
+        "Growth, equipment, new technology",
+        "Short-term: less than a year",
+        "Stock, wages, supplier bills"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_long_term_clock_right_short_term_calendar",
+        "elements": [
+          {
+            "type": "time_column",
+            "id": "long",
+            "label": "Long-term needs",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "need_tile",
+            "id": "unit",
+            "label": "Second unit, van, new oven",
+            "color": "#6C3483"
+          },
+          {
+            "type": "time_column",
+            "id": "short",
+            "label": "Short-term needs",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "need_tile",
+            "id": "bills",
+            "label": "Flour, wages, supplier bills",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "clock",
+            "label": "Length of the need decides its type",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "slow_push_in_on_the_central_clock_then_split_into_two_columns",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Build a one-year clock dividing the screen"
+          },
+          {
+            "at_sec": 59,
+            "directive": "Stack long-term tiles above the line and short-term below"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Flash the second unit against the weekly wage bills"
+          }
+        ]
+      },
+      "voiceover_script": "Needs for finance come in two lengths. A long-term need lasts more than a year: opening a second unit, buying a delivery van or installing new baking technology. A short-term need lasts less than a year: buying flour, paying weekly wages and settling supplier bills. Long-term needs are usually large and planned. Short-term needs are smaller but arrive every single week.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "long-term finance",
+        "short-term finance",
+        "expansion",
+        "working capital"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Finance Follows the Bakery Along Its Timeline",
+      "on_screen_labels": [
+        "Year 0: start-up capital",
+        "Year 1: working capital",
+        "Year 3: replace the worn-out oven",
+        "Year 4: online ordering technology",
+        "Year 5: expansion to a second unit"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_business_timeline_with_five_stage_markers",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "y0",
+            "label": "Year 0 start-up £22,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y1",
+            "label": "Year 1 working capital",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y3",
+            "label": "Year 3 new oven £14,000",
+            "color": "#6C3483"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y4",
+            "label": "Year 4 ordering system",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y5",
+            "label": "Year 5 second unit £30,000",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "lateral_dolly_along_the_timeline_stopping_at_each_need",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Draw the timeline and place the year zero marker"
+          },
+          {
+            "at_sec": 86,
+            "directive": "Reveal the working capital and replacement oven markers"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Extend the line to the technology and expansion markers"
+          }
+        ]
+      },
+      "voiceover_script": "Follow Priya's bakery along its timeline. In year zero she needs start-up capital. In year one she needs working capital to keep trading while customers pay late. In year three the first oven wears out and must be replaced. In year four she invests in an online ordering system. In year five she expands to a second unit. The need for finance never stops.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "start-up capital",
+        "working capital",
+        "non-current assets",
+        "expansion",
+        "new technology"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 127,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Growth and New Technology: Widening the Funnel",
+      "on_screen_labels": [
+        "Orders arrive faster than one oven can bake",
+        "Second unit and delivery van",
+        "Automatic mixer and online ordering",
+        "Equipment is paid for up front",
+        "Growth brings bigger bills too"
+      ],
+      "animation_directives": {
+        "layout": "order_funnel_squeezed_by_capacity_then_widened_by_finance",
+        "elements": [
+          {
+            "type": "order_stream",
+            "id": "orders",
+            "label": "Orders from cafes and shops",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_neck",
+            "id": "neck",
+            "label": "One oven limits what she can bake",
+            "color": "#C0392B"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "asset",
+            "label": "New oven and second unit",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "tech",
+            "label": "Online ordering system",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "bills",
+            "label": "Bigger sales, bigger costs",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "camera_falls_down_the_funnel_then_widens_with_each_new_asset",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Pour order icons into a narrow funnel neck"
+          },
+          {
+            "at_sec": 112,
+            "directive": "Widen the neck as the new oven and van snap in"
+          },
+          {
+            "at_sec": 121,
+            "directive": "Open the technology layer and grow the lower mouth"
+          }
+        ]
+      },
+      "voiceover_script": "Here is the growth and technology need. Orders pour in faster than one oven can bake them. Finance widens the funnel: a second unit, a delivery van, an automatic mixer and an online ordering system. Investing in new technology means paying for equipment before the extra sales arrive. Growth brings bigger bills as well as bigger sales, so the money has to be there first.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "expansion",
+        "growth",
+        "new technology",
+        "finance"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 127,
+      "end_sec": 153,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Working Capital: The Money Tied Up in Trading",
+      "on_screen_labels": [
+        "Current assets £8,000",
+        "Flour and stock £4,200, owed £2,600, cash £1,200",
+        "Current liabilities £3,500",
+        "Working capital = £4,500"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_three_asset_rows_and_one_liability_row",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Working capital = current assets - current liabilities",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "ledger_row",
+            "id": "inv",
+            "label": "Flour and stock £4,200",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "ledger_row",
+            "id": "rec",
+            "label": "Shops owe Priya £2,600",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "ledger_row",
+            "id": "cash",
+            "label": "Cash £1,200",
+            "color": "#16A085"
+          },
+          {
+            "type": "animated_counter",
+            "id": "wc",
+            "label": "Working capital",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 4500,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_subtraction_then_the_result_counter",
+        "visual_beats": [
+          {
+            "at_sec": 127,
+            "directive": "Stack the three current asset rows to £8,000"
+          },
+          {
+            "at_sec": 137,
+            "directive": "Slide the £3,500 supplier row beneath the line"
+          },
+          {
+            "at_sec": 147,
+            "directive": "Subtract and reveal the £4,500 working capital counter"
+          }
+        ]
+      },
+      "voiceover_script": "Working capital is the money tied up in day-to-day trading. Bramble Bakehouse holds four thousand two hundred pounds of flour and stock, is owed two thousand six hundred pounds by shops and has one thousand two hundred pounds of cash. Those current assets total eight thousand pounds. Subtract three thousand five hundred pounds owed to suppliers. Priya has four thousand five hundred pounds of working capital.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "working capital",
+        "current assets",
+        "current liabilities",
+        "finance"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 153,
+      "end_sec": 179,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "One Big Sum or Many Small Ones",
+      "on_screen_labels": [
+        "Second unit £30,000",
+        "Replace the oven £14,000",
+        "Ordering system £6,000",
+        "Working capital at any moment £4,500",
+        "Short-term sums recur every week"
+      ],
+      "animation_directives": {
+        "layout": "four_bar_needs_chart_with_a_recurring_weekly_band",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "growth_bar",
+            "label": "Second unit £30,000",
+            "color": "#1F6FEB",
+            "series": [
+              30000
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "oven_bar",
+            "label": "New oven £14,000",
+            "color": "#6C3483",
+            "series": [
+              14000
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "tech_bar",
+            "label": "Ordering system £6,000",
+            "color": "#16A085",
+            "series": [
+              6000
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "wc_bar",
+            "label": "Working capital £4,500",
+            "color": "#C0392B",
+            "series": [
+              4500
+            ]
+          },
+          {
+            "type": "highlight_box",
+            "id": "repeat",
+            "label": "Needed again every week",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "build_the_bars_left_to_right_then_repeat_the_short_bar_four_times",
+        "visual_beats": [
+          {
+            "at_sec": 153,
+            "directive": "Grow the three tall one-off bars in order"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Raise the short working capital bar to £4,500"
+          },
+          {
+            "at_sec": 172,
+            "directive": "Clone the short bar across four weeks to show recurrence"
+          }
+        ]
+      },
+      "voiceover_script": "Put the numbers on one chart. Replacing the worn-out oven costs fourteen thousand pounds. A second unit costs thirty thousand. An online ordering system costs six thousand. Keeping the bakery trading needs about four thousand five hundred pounds of working capital, and it must be there every week. Long-term sums are large and occasional. Short-term sums are smaller but constant.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "long-term finance",
+        "short-term finance",
+        "working capital",
+        "non-current assets"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 179,
+      "end_sec": 205,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Why Working Capital Matters So Much",
+      "on_screen_labels": [
+        "No money for flour",
+        "The ovens stay cold",
+        "Cafes buy bread elsewhere",
+        "Supplier bills arrive anyway",
+        "Planning the finance avoids the chain"
+      ],
+      "animation_directives": {
+        "layout": "left_to_right_causal_chain_with_five_linking_nodes",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "gap",
+            "label": "Working capital runs out",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "cold",
+            "label": "No flour, ovens idle",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "lost",
+            "label": "Customers switch supplier",
+            "color": "#6C3483"
+          },
+          {
+            "type": "chain_node",
+            "id": "bills",
+            "label": "Bills still fall due",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "fix",
+            "label": "Importance of planning finance",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "step_shot_along_the_chain_then_reverse_it_into_the_planning_box",
+        "visual_beats": [
+          {
+            "at_sec": 179,
+            "directive": "Open the gap node and switch the oven icon off"
+          },
+          {
+            "at_sec": 189,
+            "directive": "Send lost customers and unpaid bills along the chain"
+          },
+          {
+            "at_sec": 199,
+            "directive": "Run the chain backwards into the planning box"
+          }
+        ]
+      },
+      "voiceover_script": "Why does working capital matter so much? Follow the chain. If Priya has no money for flour, the ovens stay cold. Missed orders mean the cafes she supplies buy from someone else. Supplier bills pile up and get paid late, so trust falls. A busy bakery can still get into trouble when money is not there on the day a bill falls due. That is why working capital matters.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "working capital",
+        "importance of working capital",
+        "finance"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 205,
+      "end_sec": 228,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is Finance Only a Growth Question?",
+      "on_screen_labels": [
+        "Growth, technology and start-up are planned",
+        "Equipment wears out whether or not you grow",
+        "Working capital is needed every week",
+        "Verdict: the need for finance is continuous"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_growth_arguments_right_running_arguments_with_verdict_bar",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "growth_case",
+            "label": "Owners plan growth and technology",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "running_case",
+            "label": "Replacing assets cannot be postponed",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "weekly_case",
+            "label": "Weekly stock and wage bills",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "verdict",
+            "label": "Finance is a continuous need",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_panels_then_settle_the_balance_scale",
+        "visual_beats": [
+          {
+            "at_sec": 205,
+            "directive": "Fill the green growth panel with planned projects"
+          },
+          {
+            "at_sec": 213,
+            "directive": "Fill the red panel with the worn oven and weekly bills"
+          },
+          {
+            "at_sec": 222,
+            "directive": "Level the scale on the continuous-need verdict"
+          }
+        ]
+      },
+      "voiceover_script": "Some owners think finance only matters when a business wants to grow. Weigh both sides. Growth, new technology and start-up costs are real needs, and owners usually plan them in advance. On the other side, equipment wears out whether or not the business expands, and working capital is needed every week just to keep trading. So the verdict is clear: the need for finance is continuous, not occasional.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "finance",
+        "expansion",
+        "non-current assets",
+        "working capital"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 228,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Need for Finance Is It?",
+      "on_screen_labels": [
+        "Bakery trading for two years",
+        "Shops pay thirty days later",
+        "£4,500 needed for flour and wages",
+        "Name the need for finance"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_four_fading_need_tiles",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "£4,500 while customers pay late",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four need tiles to choose from",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "hint",
+            "label": "Short-term need, not a new asset",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Working capital £4,500",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 4500,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_tile_then_pull_back_to_the_full_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 228,
+            "directive": "Show the two-year timeline marker and the £4,500 gap"
+          },
+          {
+            "at_sec": 236,
+            "directive": "Fade start-up, expansion and technology tiles out"
+          },
+          {
+            "at_sec": 244,
+            "directive": "Light the working capital tile and grow its counter"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check. Bramble Bakehouse has traded for two years. Shops that buy its bread pay thirty days later, so Priya needs four thousand five hundred pounds to cover flour and wages in the meantime. Which need for finance is that: start-up capital, expansion, new technology or working capital? Think about the length of the need, then watch the answer light up.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "working capital",
+        "short-term finance",
+        "finance"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse has traded for two years. Shops that buy its bread pay thirty days later, so Priya needs £4,500 to cover flour and wages in the meantime. Which need for finance is this?",
+    "options": [
+      "Working capital",
+      "Start-up capital",
+      "Finance for expansion or growth",
+      "Investment in new technology"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The £4,500 tile slides into the short-term lane of the bakery timeline while the start-up, expansion and technology tiles fade out, and a small loop animates cash into flour, flour into sales on credit and credit back into cash, labelled: working capital is the money tied up in day-to-day trading."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

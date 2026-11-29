@@ -56,11 +56,21 @@
     return `<div class="wq-case">${para(c.main_stem)}${c.appendix_1_marketing_ops ? `<h6>Appendix 1</h6>${para(caseText(c.appendix_1_marketing_ops))}` : ''}${c.appendix_2_financial_data ? `<h6>Appendix 2</h6>${table(c.appendix_2_financial_data)}` : ''}${c.appendix_3_external_environment ? `<h6>Appendix 3</h6>${para(caseText(c.appendix_3_external_environment))}` : ''}</div>`;
   }
   const qid = (sc, q) => sc.scenario_id + ':' + (q.part || q.number);
+  /* 181 Paper 2 questions store only sub_parts — show them as numbered text
+     rather than a blank prompt. The source data is never rewritten. */
+  const questionText = q => {
+    if (!q) return '';
+    const parts = q.sub_parts;
+    if (Array.isArray(parts) && parts.length) {
+      return parts.map((sp, i) => `${sp.part || '(' + (i + 1) + ')'} ${sp.question_text || ''}${sp.marks != null ? ' [' + sp.marks + ' marks]' : ''}`).join('\n');
+    }
+    return String(q.question_text || '');
+  };
   const saved = () => store.get('biz.written', {});
   function questionHtml(sc, q, paper) {
     const id = qid(sc, q), prev = saved()[id], label = paper === 1 ? `(${q.part})` : q.number;
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
-      <p class="wq-q"><b>${esc(label)}</b> ${esc(q.question_text)} <span class="mk">[${q.mark_value}]</span></p>
+      <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>
       <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div></div>`;
@@ -77,7 +87,7 @@
   }
   function payload(sc, q, paper, answer) {
     const keys = q.qwen_marking_keys || {}, stem = paper === 2 ? p2Context(sc) : sc.scenario_stem;
-    return { questionId: qid(sc, q), scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, paper, markValue: q.mark_value, mark_value: q.mark_value, questionText: q.question_text, question_text: q.question_text, caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || [] };
+    return { questionId: qid(sc, q), scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, paper, markValue: q.mark_value, mark_value: q.mark_value, questionText: questionText(q), question_text: questionText(q), caseStem: stem, caseMainStem: stem, scenario_stem: stem, case_stem: stem, answer, markScheme: q.mark_scheme || {}, mark_scheme: q.mark_scheme || {}, validAppWords: keys.valid_app_words || [], qwen_marking_keys: keys, modelAnswer: q.model_answer || '', model_answer: q.model_answer || '', indicativeKnowledgePoints: (q.mark_scheme || {}).knowledge_max_2 || [] };
   }
   // wire the questions inside root; find(id) returns [scenario, question, paper]
   function wire(root, find, onMarked) {
@@ -94,5 +104,139 @@
       finally { btn.disabled = false; }
     });
   }
-  window.BizPractice = { panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load };
+  /* ------------------------------------------------------------------ *
+   * Lazy Paper 2 bank for the study site. app.js fetches paper2.json
+   * directly; serve that request from paper2-index.json plus one 500-case
+   * section, then pull the remaining sections only for cross-section search
+   * or navigation. Sections are cached in memory for the tab. The small
+   * status line is inline beside the case — never a full-screen overlay.
+   * ------------------------------------------------------------------ */
+  const P2_DATA = '../data/';
+  const nativeFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
+  const p2Cache = Object.create(null), p2Pending = Object.create(null);
+  let p2IndexP = null, p2BankP = null, p2ActiveBank = null;
+
+  function p2JSON(url) {
+    const f = nativeFetch || window.fetch;
+    return f(url, { cache: 'force-cache' }).then(r => {
+      if (!r.ok) throw new Error(url + ' ' + r.status);
+      return r.json();
+    });
+  }
+  function p2Index() {
+    return p2IndexP || (p2IndexP = p2JSON(P2_DATA + 'paper2-index.json').catch(e => { p2IndexP = null; throw e; }));
+  }
+  function p2Section(n) {
+    if (p2Cache[n]) return Promise.resolve(p2Cache[n]);
+    if (p2Pending[n]) return p2Pending[n];
+    p2Pending[n] = p2JSON(P2_DATA + 'paper2.sections/section-' + n + '.json').then(arr => {
+      delete p2Pending[n];
+      if (!Array.isArray(arr) || !arr.length) throw new Error('empty section ' + n);
+      p2Cache[n] = arr;
+      return arr;
+    }, e => { delete p2Pending[n]; throw e; });
+    return p2Pending[n];
+  }
+  function p2Status(text) {
+    let el = document.getElementById('p2-inline-status');
+    if (!el) {
+      const anchor = document.getElementById('prCase');
+      if (!anchor || !anchor.parentNode) return;
+      el = document.createElement('span');
+      el.id = 'p2-inline-status';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#78716C;margin:6px 0';
+      anchor.parentNode.insertBefore(el, anchor.nextSibling);
+    }
+    el.textContent = text || '';
+    el.hidden = !text;
+  }
+  function LazyPaper2(index) {
+    this.sections = Array.isArray(index.sections) ? index.sections : [];
+    this.total = index.total || 3000;
+    this.all = [];
+    this.loading = null;
+    this.full = false;
+  }
+  LazyPaper2.prototype.rebuild = function () {
+    const out = [];
+    this.sections.forEach(sec => { const arr = p2Cache[sec.n]; if (arr) out.push.apply(out, arr); });
+    this.all = out;
+    this.full = this.sections.length > 0 && this.sections.every(sec => !!p2Cache[sec.n]);
+  };
+  LazyPaper2.prototype.filter = function (fn) { return Array.prototype.filter.call(this.all, fn); };
+  LazyPaper2.prototype.forEach = function (fn) { return Array.prototype.forEach.call(this.all, fn); };
+  LazyPaper2.prototype.map = function (fn) { return Array.prototype.map.call(this.all, fn); };
+  LazyPaper2.prototype.find = function (fn) { return Array.prototype.find.call(this.all, fn); };
+  Object.defineProperty(LazyPaper2.prototype, 'length', { get() { return this.all.length; } });
+  LazyPaper2.prototype.loadAll = function () {
+    if (this.loading) return this.loading;
+    if (this.full) return Promise.resolve(this);
+    const missing = this.sections.map(sec => sec.n).filter(n => !p2Cache[n]);
+    if (!missing.length) { this.rebuild(); return Promise.resolve(this); }
+    p2Status('Searching all ' + Number(this.total).toLocaleString('en-GB') + ' case studies…');
+    this.loading = Promise.all(missing.map(p2Section)).then(() => {
+      this.loading = null; this.rebuild(); p2Status(''); return this;
+    }, () => {
+      this.loading = null; this.rebuild(); p2Status('Some sections could not be loaded.'); return this;
+    });
+    return this.loading;
+  };
+  function p2InitialSection(index) {
+    let at = 0;
+    try { const P = store.get('biz.pr', {}); at = +((P.at || {}).p2 || 0) || 0; } catch (e) { }
+    const size = index.sectionSize || 500;
+    return Math.min(Math.max(1, Math.floor(at / size) + 1), index.sections.length || 6);
+  }
+  function p2LazyBank() {
+    if (p2BankP) return p2BankP;
+    p2BankP = p2Index().then(idx => {
+      const bank = new LazyPaper2(idx);
+      p2ActiveBank = bank;
+      let q = '';
+      try { q = String((store.get('biz.pr', {}) || {}).q || ''); } catch (e) { }
+      const first = p2Section(p2InitialSection(idx));
+      return (q.trim() ? first.then(() => bank.loadAll()) : first).then(() => {
+        bank.rebuild();
+        /* app.js only reads .ok and .json() from the fetch response. */
+        return { ok: true, status: 200, json: () => Promise.resolve(bank) };
+      });
+    }).catch(() => {
+      p2BankP = null;
+      /* Untouched original bank remains the fallback. */
+      return nativeFetch ? nativeFetch(P2_DATA + 'paper2.json') : window.fetch(P2_DATA + 'paper2.json');
+    });
+    return p2BankP;
+  }
+  function p2Redraw(target) {
+    const input = document.getElementById('prFind');
+    if (!input) return;
+    const ev = (typeof Event === 'function') ? new Event('input', { bubbles: true }) : document.createEvent('Event');
+    if (typeof Event !== 'function') ev.initEvent('input', true, false);
+    ev.__p2redo = true;
+    input.dispatchEvent(ev);
+  }
+  if (nativeFetch) {
+    window.fetch = function (input, init) {
+      const url = typeof input === 'string' ? input : (input && input.url) || '';
+      if (/(?:^|\/)data\/paper2\.json(?:\?|$)/.test(url)) return p2LazyBank();
+      return nativeFetch(input, init);
+    };
+    /* Cross-section search / navigation: load the rest on demand, then let
+       app.js redraw with the complete list. No full-screen loader is used. */
+    document.addEventListener('input', e => {
+      if (!e.target || e.target.id !== 'prFind' || e.__p2redo) return;
+      const bank = p2ActiveBank;
+      if (!bank || bank.full || bank.loading || !String(e.target.value || '').trim()) return;
+      bank.loadAll().then(() => { p2Status(''); p2Redraw(e.target); });
+    }, true);
+    document.addEventListener('click', e => {
+      const bank = p2ActiveBank;
+      if (!bank || bank.full || bank.loading || !e.target || !e.target.closest) return;
+      if (!e.target.closest('.case-nav [data-nav]')) return;
+      bank.loadAll().then(() => { p2Status(''); p2Redraw(e.target); });
+    }, true);
+  }
+
+  window.BizPractice = { panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper2: p2LazyBank };
 })();

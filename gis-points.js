@@ -2,7 +2,10 @@
   "use strict";
   const key = "fresh:gis-points:v1";
   const changeEvent = "fresh:gis-points-change";
-  const script = document.currentScript;
+  /* Deferred-safe lookup: document.currentScript is not reliable with defer. */
+  const script = document.getElementById("gis-points-boot") ||
+                 document.querySelector('script[src*="gis-points.js"]') ||
+                 document.currentScript;
   const home = new URL("./", script.src);
   const points = value => {
     const amount = Number(value);

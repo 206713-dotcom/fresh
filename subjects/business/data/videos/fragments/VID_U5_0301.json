@@ -1,0 +1,694 @@
+{
+  "video_id": "VID_U5_0301",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.3.1",
+  "chapter_title": "What is profit and why it is important",
+  "video_title": "Profit: The Money That Survives the Costs",
+  "target_duration_sec": 248,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Define profit as total revenue minus total costs",
+    "Apply the profit formula to a simple worked example",
+    "Explain why profit is important to private sector businesses",
+    "Evaluate profit as a measure of business success"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Did the Month Make Money?",
+      "on_screen_labels": [
+        "Priya runs the Bramley Bakehouse",
+        "The shop was busy all month",
+        "Profit is what survives the costs",
+        "Reward for the risk she took"
+      ],
+      "animation_directives": {
+        "layout": "animated_bakery_counter_with_rising_sales_icons",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "bakehouse",
+            "label": "Bramley Bakehouse",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "loaves",
+            "label": "Loaves and cakes sold",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 3600,
+            "suffix": " items"
+          },
+          {
+            "type": "highlight_box",
+            "id": "leftover",
+            "label": "What is left after costs",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_busy_counter_to_small_leftover",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show Priya serving a packed bakery counter"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Run the items-sold counter up to three thousand six hundred"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Fade the sales icons and reveal a small leftover pile"
+          }
+        ]
+      },
+      "voiceover_script": "Priya runs the Bramley Bakehouse. In March she sold bread and cakes to a full shop, and every shelf cleared by evening. But was it a good month? Being busy is not the same as making money. Profit is what remains after every cost is paid. It is the reward for everything Priya risked. Let us see what profit really means.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "revenue",
+        "costs"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 50,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Profit Equals Revenue Minus Total Costs",
+      "on_screen_labels": [
+        "Total revenue: £18,000",
+        "Total costs: £14,500",
+        "Profit = £3,500",
+        "Every single cost is subtracted"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_revenue_and_cost_bars",
+        "elements": [
+          {
+            "type": "price_bar",
+            "id": "revenue",
+            "label": "Total revenue £18,000",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 18000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "costs",
+            "label": "Total costs £14,500",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 14500,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "profit",
+            "label": "Profit",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 3500,
+            "prefix": "£"
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Total revenue minus total costs",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_subtraction_and_profit_counter",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Grow the revenue bar to eighteen thousand pounds"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Overlay the total cost bar at fourteen thousand five hundred"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Subtract and reveal the profit counter at three thousand five hundred"
+          }
+        ]
+      },
+      "voiceover_script": "Profit has a simple formula. Total revenue minus total costs equals profit. At the bakehouse, sales bring in eighteen thousand pounds of revenue. Flour, butter, staff wages, rent and energy add up to fourteen thousand five hundred pounds of total costs. Subtract every cost from revenue, and three thousand five hundred pounds of profit remains. That leftover is the profit.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "total revenue",
+        "total costs"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 74,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Same Revenue, Different Result",
+      "on_screen_labels": [
+        "Both months revenue £18,000",
+        "March costs £14,500, profit £3,500",
+        "April costs £21,000, loss £3,000",
+        "Costs decide the difference"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_profit_right_loss",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "march",
+            "label": "March profit £3,500",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "april",
+            "label": "April loss £3,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "bar_chart",
+            "id": "revenue",
+            "label": "Equal revenue",
+            "color": "#1F6FEB",
+            "series": [
+              18000,
+              18000
+            ]
+          },
+          {
+            "type": "highlight_box",
+            "id": "costs",
+            "label": "Different total costs",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_month_panels",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Show two equal revenue bars side by side"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Deduct the lower March costs to light up profit"
+          },
+          {
+            "at_sec": 68,
+            "directive": "Deduct the higher April costs to flash a loss"
+          }
+        ]
+      },
+      "voiceover_script": "Revenue alone never tells the whole story. Compare two months with identical sales of eighteen thousand pounds. In March costs are fourteen thousand five hundred, so Priya keeps three thousand five hundred pounds of profit. In April a butter shortage pushes costs up to twenty-one thousand pounds. The same revenue now gives a loss of three thousand pounds. Costs, not sales, decide the result.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "loss",
+        "revenue",
+        "total costs"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 74,
+      "end_sec": 100,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Profit Is the Last Link in the Chain",
+      "on_screen_labels": [
+        "Sales revenue arrives first",
+        "It must pay every cost",
+        "Then it settles with lenders",
+        "Profit is the final link"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_four_links",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "revenue",
+            "label": "Sales revenue",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "costs",
+            "label": "Pay running costs",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_station",
+            "id": "lenders",
+            "label": "Settle with lenders",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit",
+            "label": "Profit comes last",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_chain_left_to_right",
+        "visual_beats": [
+          {
+            "at_sec": 74,
+            "directive": "Light the revenue node to start the flow"
+          },
+          {
+            "at_sec": 84,
+            "directive": "Pass through the costs and lenders links in turn"
+          },
+          {
+            "at_sec": 93,
+            "directive": "Reveal the profit box at the very end of the chain"
+          }
+        ]
+      },
+      "voiceover_script": "Think of profit as the last link in a chain. Sales revenue arrives first. It must pay suppliers, staff, rent and energy before anything else. If the business borrowed, it also settles with its lenders. Only after every earlier link is satisfied does profit appear. Break one link, and Priya earns nothing at all. That is exactly why profit sits at the end.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "total revenue",
+        "total costs"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 100,
+      "end_sec": 124,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Importance 1: Reward for Risk-Taking",
+      "on_screen_labels": [
+        "Priya invested her own savings",
+        "She could have lost it all",
+        "Profit repays that risk",
+        "No profit means risk unrewarded"
+      ],
+      "animation_directives": {
+        "layout": "flow_diagram_risk_to_reward",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "risk",
+            "label": "Owner savings at risk",
+            "color": "#C0392B"
+          },
+          {
+            "type": "work_station",
+            "id": "venture",
+            "label": "Start the business",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "org_node",
+            "id": "trading",
+            "label": "Trade the bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "reward",
+            "label": "Profit rewards the risk",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "pan_from_risk_node_to_the_reward_panel",
+        "visual_beats": [
+          {
+            "at_sec": 100,
+            "directive": "Show Priya placing her savings at risk"
+          },
+          {
+            "at_sec": 109,
+            "directive": "Flow through opening and trading the bakehouse"
+          },
+          {
+            "at_sec": 117,
+            "directive": "Land on the green profit reward panel"
+          }
+        ]
+      },
+      "voiceover_script": "Starting a business means risking your own money. Priya put her savings into ovens, a lease and ingredients, knowing she might lose it all. Most people would not take that gamble for nothing. Profit is the reward that makes the risk worth carrying. When the bakehouse earns a profit, it tells Priya the gamble paid off and keeps her willing to try again.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "risk-taking",
+        "private sector business"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 124,
+      "end_sec": 150,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Importance 2: A Source of Finance",
+      "on_screen_labels": [
+        "Profit of £3,500 kept back",
+        "It buys a second oven",
+        "Cheaper than a bank loan",
+        "Growth funded from inside"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_as_profit_funds_a_new_asset",
+        "elements": [
+          {
+            "type": "animated_counter",
+            "id": "profit_pool",
+            "label": "Profit kept back",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 3500,
+            "prefix": "£"
+          },
+          {
+            "type": "product_card",
+            "id": "oven",
+            "label": "Second oven bought",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "bar_chart",
+            "id": "growth",
+            "label": "Output after the oven",
+            "color": "#1F6FEB",
+            "series": [
+              1,
+              2
+            ]
+          },
+          {
+            "type": "highlight_box",
+            "id": "no_interest",
+            "label": "No interest to pay",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "slow_rise_following_the_funding_bar",
+        "visual_beats": [
+          {
+            "at_sec": 124,
+            "directive": "Fill the profit pool counter to three thousand five hundred"
+          },
+          {
+            "at_sec": 134,
+            "directive": "Convert that profit into a brand new second oven"
+          },
+          {
+            "at_sec": 143,
+            "directive": "Raise the output bar as the bakehouse grows"
+          }
+        ]
+      },
+      "voiceover_script": "Profit is also one of the cheapest ways to finance growth. Rather than borrowing and paying interest, Priya can keep some profit back and spend it. Here the three thousand five hundred pounds pays for a second oven. This internal source of finance costs nothing in interest and needs no permission from a bank. That kept profit lets the bakehouse grow from within.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "source of finance",
+        "growth"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 150,
+      "end_sec": 176,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Importance 3: A Measure of Success",
+      "on_screen_labels": [
+        "Rising profit signals success",
+        "Falling profit warns of trouble",
+        "One figure can still mislead",
+        "Compare it with last year"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "benefit",
+            "label": "Rising profit equals success",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "limit",
+            "label": "A single figure can mislead",
+            "color": "#C0392B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "trend",
+            "label": "Profit trend",
+            "color": "#1F6FEB",
+            "from": 1200,
+            "to": 3500,
+            "prefix": "£"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tilt_from_benefit_to_limitation_panel",
+        "visual_beats": [
+          {
+            "at_sec": 150,
+            "directive": "Fill the green benefit panel first"
+          },
+          {
+            "at_sec": 160,
+            "directive": "Fill the red limitation panel with a warning note"
+          },
+          {
+            "at_sec": 169,
+            "directive": "Tip the balance scale toward comparing with last year"
+          }
+        ]
+      },
+      "voiceover_script": "Profit gives owners a clear scorecard. A rising profit shows the business is doing well, and a falling one warns of trouble, so Priya can spot problems early. Yet a single profit figure can mislead. If costs and revenue both jumped, profit may look steady while the business weakens. So profit is a strong measure of success only when compared with last year.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "measure of success",
+        "evaluation"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 176,
+      "end_sec": 200,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Importance 4: Attracting Investors",
+      "on_screen_labels": [
+        "Investors look for profit first",
+        "Steady profit builds trust",
+        "New money funds new ideas",
+        "No profit means no investors"
+      ],
+      "animation_directives": {
+        "layout": "timeline_of_profit_drawing_investors",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "year_one",
+            "label": "Year one profit",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "org_node",
+            "id": "year_two",
+            "label": "Year two profit",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "decision_node",
+            "id": "investor",
+            "label": "New investor",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "funds",
+            "label": "Fresh funds arrive",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_as_investors_arrive",
+        "visual_beats": [
+          {
+            "at_sec": 176,
+            "directive": "Place profit markers along the timeline"
+          },
+          {
+            "at_sec": 185,
+            "directive": "Bring an investor node close to the rising profits"
+          },
+          {
+            "at_sec": 193,
+            "directive": "Show new funds flowing into the bakehouse"
+          }
+        ]
+      },
+      "voiceover_script": "Businesses often need to raise money from outside. Owners, banks and investors all watch profit before they commit their funds. When the bakehouse reports steady profits, it looks like a safe place to put money, and Priya finds it far easier to raise cash for a second shop. A business that never earns profit struggles to convince anyone to invest.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "attract investors",
+        "investors"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 200,
+      "end_sec": 224,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "What Happens Without Profit",
+      "on_screen_labels": [
+        "Revenue pours into the funnel",
+        "Costs take a slice each level",
+        "Nothing left means a loss",
+        "Losses cannot last forever"
+      ],
+      "animation_directives": {
+        "layout": "funnel_narrowing_revenue_through_each_cost_layer",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "top",
+            "label": "Revenue pours in",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "ingredients",
+            "label": "Ingredient costs",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_station",
+            "id": "wages_rent",
+            "label": "Wages and rent",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "base",
+            "label": "Profit at the base",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "follow_revenue_down_through_the_narrowing_funnel",
+        "visual_beats": [
+          {
+            "at_sec": 200,
+            "directive": "Pour revenue into the wide top of the funnel"
+          },
+          {
+            "at_sec": 209,
+            "directive": "Peel off ingredients, wages and rent layer by layer"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Reveal what reaches the base, or show it running empty"
+          }
+        ]
+      },
+      "voiceover_script": "Every private sector business needs profit to survive. Picture revenue pouring into the wide top of a funnel. Costs take a slice at every level: ingredients first, then wages, then rent and bills. If nothing survives the journey, the bakehouse makes a loss. Priya cannot cover losses forever, because her savings run out. So profit is essential, not optional.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "loss",
+        "revenue",
+        "total costs"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 224,
+      "end_sec": 248,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: What Profit Is and Why It Matters",
+      "on_screen_labels": [
+        "Profit equals revenue minus total costs",
+        "It rewards risk-taking",
+        "It funds growth and shows success",
+        "It attracts investors"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which is a reason profit matters?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Bakehouse profit",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 3500,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 224,
+            "directive": "Show the profit formula and the four importance points"
+          },
+          {
+            "at_sec": 233,
+            "directive": "Light up the correct option and grow its bar"
+          },
+          {
+            "at_sec": 241,
+            "directive": "Fade back to reveal the whole recap panel"
+          }
+        ]
+      },
+      "voiceover_script": "Let us check what you remember. Profit is the revenue left after every cost is paid. At the bakehouse, eighteen thousand pounds of revenue minus fourteen thousand five hundred pounds of costs leaves three thousand five hundred pounds. Priya values that profit for four reasons: it rewards her risk, funds growth, measures success and attracts investors. Now answer the question that follows.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "revenue",
+        "total costs",
+        "importance of profit"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Which one of the following is a reason profit is important to a private sector business?",
+    "options": [
+      "It acts as a source of finance for growth",
+      "It is the same figure as total sales revenue",
+      "It guarantees the business will grow every year",
+      "It removes the need to pay any costs"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "Four importance cards appear: reward for risk-taking, source of finance, measure of success and attract investors. The source of finance card lights up green while the other three options fade red, each with a short note explaining why a profit is not the same as revenue, cannot guarantee growth and does not remove the need to pay costs."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

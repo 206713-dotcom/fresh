@@ -1,0 +1,737 @@
+{
+  "video_id": "VID_U4_0501",
+  "unit_number": 4,
+  "unit_title": "Unit 4: Operations management",
+  "chapter_code": "4.5.1",
+  "chapter_title": "Why quality is important and how quality may be achieved",
+  "video_title": "Detect or Prevent: Quality Control and Assurance in Motion",
+  "target_duration_sec": 254,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain what quality means and why it matters to a business",
+    "Describe how quality control and quality assurance achieve quality",
+    "Weigh up the advantages and disadvantages of each method",
+    "Recommend and justify which quality method a business should use"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Quality Means Meeting Expectations",
+      "on_screen_labels": [
+        "Quality: meeting what customers expect",
+        "Works properly, every single time",
+        "Consistent from batch to batch",
+        "Kestrel Bottle Co., Sheffield",
+        "One leaky lid, one lost customer"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "kestrel_line",
+            "label": "Kestrel Bottle Co.",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_card",
+            "id": "flask",
+            "label": "Insulated flask, £18",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "defect_icon",
+            "id": "leak",
+            "label": "Lid seal fails",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "standard",
+            "label": "The agreed standard",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_customer_kitchen_to_flask_lid",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a cyclist filling a Kestrel flask in a Sheffield kitchen"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Flash the leaking lid and the ruined laptop bag"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Stamp the words meets expectations across the screen"
+          }
+        ]
+      },
+      "voiceover_script": "Quality means a product does what the customer expects, properly, every single time. Aisha buys a Kestrel Bottle flask in Sheffield for her morning coffee. She expects it to stay sealed and keep her drink hot. Tonight the lid leaks and her laptop bag is ruined. For Kestrel, quality is not a badge on the box. It is every bottle matching the standard customers paid for.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "quality",
+        "customer expectations",
+        "defects"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 50,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Why Quality Is Important",
+      "on_screen_labels": [
+        "Faulty bottle, complaint and refund",
+        "Bad reviews push buyers away",
+        "Consistent quality earns repeat sales",
+        "A higher price instead of discounting",
+        "Protects reputation and customer loyalty"
+      ],
+      "animation_directives": {
+        "layout": "two_branch_causal_chain_with_outcome_cards",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "fault",
+            "label": "Fault reaches customer",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "refund",
+            "label": "Complaint, refund, replacement",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "reviews",
+            "label": "Reviews and lost loyalty",
+            "color": "#6C3483"
+          },
+          {
+            "type": "chain_node",
+            "id": "repeat",
+            "label": "Repeat sales at a premium",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_following_the_chain_links",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Light the red fault node and grow the complaint card"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Dim the review card and flash an angry customer icon"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Flip the chain to the green loyalty branch with a price tag"
+          }
+        ]
+      },
+      "voiceover_script": "Poor quality is expensive. One faulty bottle brings a complaint, a refund and a replacement, then an angry review that pushes new customers away. Consistent quality does the opposite. It builds loyalty, wins repeat orders and lets a business charge a higher price instead of cutting it. So quality protects revenue and reputation, and it keeps Kestrel out of price wars.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "quality",
+        "customer loyalty",
+        "returns",
+        "reputation"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "The Cost of One Bad Week",
+      "on_screen_labels": [
+        "1,000 bottles made a week",
+        "4% faulty = 40 bottles",
+        "40 x £7 materials = £280 wasted",
+        "40 x £18 price = £720 lost",
+        "Rework time adds to the cost"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cash_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "fault_formula",
+            "label": "Faulty units = 4% of 1,000 = 40",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "faulty_units",
+            "label": "Faulty bottles",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 40,
+            "suffix": " bottles"
+          },
+          {
+            "type": "cost_bar",
+            "id": "waste_bar",
+            "label": "£280 materials wasted",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 280,
+            "prefix": "£"
+          },
+          {
+            "type": "price_bar",
+            "id": "revenue_bar",
+            "label": "£720 revenue not earned",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 720,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_counter_then_the_two_bars",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Show one thousand bottle icons and ring four in every hundred"
+          },
+          {
+            "at_sec": 59,
+            "directive": "Stack £7 of material on each of the 40 rings"
+          },
+          {
+            "at_sec": 68,
+            "directive": "Grow the waste bar to £280 and the lost revenue bar to £720"
+          }
+        ]
+      },
+      "voiceover_script": "Look at the waste in one week at Kestrel. The factory makes one thousand bottles, and the inspectors find four per cent faulty, which is forty bottles. Each faulty bottle has already used seven pounds of steel, plastic and rubber, so two hundred and eighty pounds of material goes in the bin. Those forty bottles cannot be sold at eighteen pounds either.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "defects",
+        "waste",
+        "rework",
+        "inspection"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Quality Control: Inspect at the End",
+      "on_screen_labels": [
+        "Set a standard and tolerance",
+        "Inspect finished goods at the end",
+        "Test every unit, or a sample",
+        "Rework or scrap the failures",
+        "Detection, not prevention"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_production_line_with_end_inspection_gate",
+        "elements": [
+          {
+            "type": "work_station",
+            "id": "press",
+            "label": "Shell press",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "seal",
+            "label": "Fitting the seal",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "check_station",
+            "id": "inspector",
+            "label": "Final inspection gate",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "decision_node",
+            "id": "sort",
+            "label": "Pass, rework or scrap",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "tolerance",
+            "label": "Lid holds 60 seconds",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_line_stopping_at_the_gate",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Run bottles along the line toward one glowing gate"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Freeze the line and test a bottle under pressure for 60 seconds"
+          },
+          {
+            "at_sec": 94,
+            "directive": "Split the flow into pass, rework and scrap arrows"
+          }
+        ]
+      },
+      "voiceover_script": "Quality control is inspection. The business sets a standard, such as a lid that must hold pressure for sixty seconds. Then, at the end of the line, an inspector tests every bottle, or a sample of them. Faulty bottles are reworked or scrapped. This catches defects before customers do, but notice what it cannot do: the fault has already been made.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "quality control",
+        "inspection",
+        "standards",
+        "defects"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 126,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Quality Control: Pros and Cons",
+      "on_screen_labels": [
+        "Simple to organise and understand",
+        "Workers need little training",
+        "One inspector suits small orders",
+        "Waste and rework still happen",
+        "Sample checks let faults escape"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "qc_pro_1",
+            "label": "Faults caught before sale",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "qc_pro_2",
+            "label": "Low training, simple routine",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "qc_con_1",
+            "label": "Material already wasted",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "qc_con_2",
+            "label": "Sampled faults reach buyers",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "qc_judge",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Fill the green panel with inspector and clipboard icons"
+          },
+          {
+            "at_sec": 110,
+            "directive": "Fill the red panel with a bin of scrapped bottles"
+          },
+          {
+            "at_sec": 118,
+            "directive": "Tilt the scale and label detection costs"
+          }
+        ]
+      },
+      "voiceover_script": "Quality control has clear benefits. Customers can trust that faults get caught, and workers need little training because checking follows a simple routine. One careful inspector suits a small or one-off order. The costs are real though. Waste and rework still happen, and if only a sample is tested, some faulty goods still reach customers. Nobody on the line feels responsible for quality.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "quality control",
+        "inspection",
+        "advantages",
+        "disadvantages"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 126,
+      "end_sec": 152,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Quality Assurance: Prevention at Every Stage",
+      "on_screen_labels": [
+        "Design tested before production",
+        "Supplier materials checked on arrival",
+        "Workers sign off their own stage",
+        "Managers audit the process monthly",
+        "Standards built in, not bolted on"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_timeline_lighting_up_in_sequence",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "design",
+            "label": "Stage 1: design tested",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_node",
+            "id": "inputs",
+            "label": "Stage 2: seals inspected",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_node",
+            "id": "own_checks",
+            "label": "Stage 3: worker signs off",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_node",
+            "id": "audit",
+            "label": "Stage 4: monthly audit",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_then_pull_back_to_the_whole_process",
+        "visual_beats": [
+          {
+            "at_sec": 126,
+            "directive": "Draw the timeline and light stage one and stage two"
+          },
+          {
+            "at_sec": 135,
+            "directive": "Show a worker stamping their own check card at stage three"
+          },
+          {
+            "at_sec": 144,
+            "directive": "Fade the old end gate and drop the fault rate to one per cent"
+          }
+        ]
+      },
+      "voiceover_script": "Quality assurance prevents faults instead of hunting for them. It runs along the whole process. Designers test drawings before any steel is cut. Kestrel checks every delivery of rubber seals from its supplier. Each worker signs off their own stage, so a fault is caught where it starts. Managers audit the process monthly. Standards are built in, so far fewer bottles fail.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "quality assurance",
+        "prevention",
+        "standards",
+        "process checks"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 152,
+      "end_sec": 176,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Quality Assurance: Pros and Cons",
+      "on_screen_labels": [
+        "Less waste, fewer returns and refunds",
+        "Stronger brand, premium price possible",
+        "Workers take responsibility and pride",
+        "High set-up and training cost first",
+        "Needs commitment from everyone"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "qa_pro_1",
+            "label": "Fewer defects and less waste",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "qa_pro_2",
+            "label": "Loyalty and brand reputation",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "qa_con_1",
+            "label": "Costly training and redesign",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "qa_con_2",
+            "label": "Slow to pay back",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "qa_judge",
+            "label": "Short run versus long run",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "push_in_on_the_scale_then_widen_to_both_panels",
+        "visual_beats": [
+          {
+            "at_sec": 152,
+            "directive": "Shrink the bin of scrapped bottles inside the green panel"
+          },
+          {
+            "at_sec": 160,
+            "directive": "Rise a training cost bar and a clock icon in the red panel"
+          },
+          {
+            "at_sec": 168,
+            "directive": "Label the scale short run costs, long run savings"
+          }
+        ]
+      },
+      "voiceover_script": "Quality assurance pays, but not immediately. Fewer defects means less wasted material, fewer returns and a stronger brand, and workers often take more pride when they control their own quality. The drawbacks are heavier too. Training every worker and rewriting procedures costs money before any saving arrives, and it demands commitment from everyone. One missed fault can still spoil a whole batch.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "quality assurance",
+        "advantages",
+        "disadvantages",
+        "training"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 176,
+      "end_sec": 202,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Detect Versus Prevent, Year One",
+      "on_screen_labels": [
+        "QC: detect faults at the end",
+        "QA: prevent faults at every stage",
+        "QC waste: £14,000 a year",
+        "QA waste £3,500 plus £6,000 checks",
+        "Net saving with QA: £4,500"
+      ],
+      "animation_directives": {
+        "layout": "two_comparison_columns_with_growing_cost_bars",
+        "elements": [
+          {
+            "type": "compare_column",
+            "id": "qc_column",
+            "label": "Quality control",
+            "color": "#C0392B"
+          },
+          {
+            "type": "compare_column",
+            "id": "qa_column",
+            "label": "Quality assurance",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_bar",
+            "id": "qc_waste",
+            "label": "£14,000 wasted material",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 14000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "qa_total",
+            "label": "£3,500 waste plus £6,000 set-up",
+            "color": "#16A085",
+            "from": 0,
+            "to": 9500,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "Annual saving",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 4500,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "slow_dolly_between_the_two_columns_ending_on_the_gap",
+        "visual_beats": [
+          {
+            "at_sec": 176,
+            "directive": "Raise the red QC column and its £14,000 waste bar"
+          },
+          {
+            "at_sec": 185,
+            "directive": "Raise the green QA column split into £3,500 and £6,000 blocks"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Draw a bracket between the totals and count £4,500"
+          }
+        ]
+      },
+      "voiceover_script": "Put them side by side. Quality control detects, quality assurance prevents. Checking is paid for by the hour, so its cost grows with output. Over fifty production weeks, Kestrel's faults waste fourteen thousand pounds of material a year. Quality assurance costs six thousand a year in training, and drops the waste to three thousand five hundred, so it saves four thousand five hundred pounds net.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "quality control",
+        "quality assurance",
+        "costs",
+        "waste"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 202,
+      "end_sec": 228,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Choosing Which Method to Use",
+      "on_screen_labels": [
+        "Could a fault injure a customer?",
+        "Is output large and repetitive?",
+        "Can the business fund the training?",
+        "One-off jobs suit final inspection",
+        "Kestrel picks quality assurance plus sampling"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_funnel_filtering_options_to_a_recommendation",
+        "elements": [
+          {
+            "type": "funnel_step",
+            "id": "risk",
+            "label": "Risk if it fails",
+            "color": "#C0392B"
+          },
+          {
+            "type": "funnel_step",
+            "id": "volume",
+            "label": "Size of output",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_step",
+            "id": "finance",
+            "label": "Cash for training",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "decision_node",
+            "id": "answer",
+            "label": "QA plus sample checks",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "top_down_move_through_the_funnel_to_the_outcome_card",
+        "visual_beats": [
+          {
+            "at_sec": 202,
+            "directive": "Drop four method cards into the mouth of the funnel"
+          },
+          {
+            "at_sec": 211,
+            "directive": "Squeeze out one-off work and no-training options at each step"
+          },
+          {
+            "at_sec": 220,
+            "directive": "Land the recommendation card with a small inspection sample"
+          }
+        ]
+      },
+      "voiceover_script": "Which method should you use? Run the questions through a filter. If a fault could injure someone, every unit must be checked. If output is large and repetitive, prevention is cheaper per unit. If cash is tight, a big training bill is out of reach, so end inspection suits a one-off job. Kestrel has volume, safety and a brand to protect, so quality assurance plus a sample check wins.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "quality control",
+        "quality assurance",
+        "recommendation"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 228,
+      "end_sec": 254,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Detect or Prevent?",
+      "on_screen_labels": [
+        "QC detects, QA prevents",
+        "1,000 bottles, 4% fail, £7 each",
+        "What is the wasted material cost?",
+        "QA suits large repeated output",
+        "Prevention beats detection at volume"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "1,000 bottles, 4% faulty, £7 each",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "£280 wasted",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 280,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "recall",
+            "label": "Prevention beats detection",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 228,
+            "directive": "Show the two summary cards QC detects, QA prevents"
+          },
+          {
+            "at_sec": 237,
+            "directive": "Display the output, fault rate and material cost figures"
+          },
+          {
+            "at_sec": 246,
+            "directive": "Light the £280 option and grow its bar"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. Quality control detects faults in finished goods; quality assurance prevents them at every stage. Now the maths. Kestrel makes one thousand bottles a week and four per cent fail the final check, with seven pounds of material wasted on each. Work it out before the answer animates. That is the two hundred and eighty pounds. Prevention beats detection at this volume.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "quality control",
+        "quality assurance",
+        "defects",
+        "waste"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Kestrel Bottle Co. makes 1,000 bottles a week. Four per cent fail the final inspection, and each faulty bottle has already used £7 of materials. What is the wasted material cost each week?",
+    "options": [
+      "£280",
+      "£70",
+      "£40",
+      "£2,800"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A bar of 1,000 bottle icons splits into 960 green and 40 red bottles. £7 of material stacks onto each red bottle, a counter runs from £0 to £280, and a side caption shows £70 as the cost of only 10 faulty bottles, which is what quality assurance aims for."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

@@ -1,0 +1,734 @@
+{
+  "video_id": "VID_U5_0302",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.3.2",
+  "chapter_title": "Statement of profit or loss",
+  "video_title": "Five Lines, One Profit Figure",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify the main features of a statement of profit or loss: revenue, cost of sales, gross profit, expenses and profit",
+    "Calculate revenue, gross profit and profit using the exact formulas",
+    "Interpret a simple statement of profit or loss",
+    "Make decisions from simple statements of profit or loss"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Where Did The Money Go?",
+      "on_screen_labels": [
+        "Marlow Mugs, June: 1,500 mugs sold",
+        "Revenue: £12,000 through the till",
+        "Profit left for Priya: £700",
+        "Where did £11,300 go?"
+      ],
+      "animation_directives": {
+        "layout": "animated_pottery_counter_with_till_and_small_profit_sliver",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "pottery",
+            "label": "Marlow Mugs pottery",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "mugs",
+            "label": "Mugs sold",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 1500,
+            "suffix": " mugs"
+          },
+          {
+            "type": "price_bar",
+            "id": "till",
+            "label": "Cash in the till £12,000",
+            "color": "#16A085",
+            "from": 0,
+            "to": 12000,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit",
+            "label": "£700 left as profit",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_the_busy_pottery_bench_to_the_till_drawer",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show Priya packing mug orders as customers queue at the counter"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Run the mug counter to one thousand five hundred and fill the till bar to twelve thousand pounds"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Fade the tall till bar and light up only a small seven hundred pound sliver"
+          }
+        ]
+      },
+      "voiceover_script": "June was a busy month at Marlow Mugs. Priya sold one thousand five hundred handmade mugs and twelve thousand pounds came through the till. She felt pleased, until she worked out what was left for her. Just seven hundred pounds. Where did the other eleven thousand three hundred pounds go? A statement of profit or loss lays it out in five clear lines.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "statement of profit or loss",
+        "revenue",
+        "profit"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Five Lines In Order",
+      "on_screen_labels": [
+        "Revenue: price per unit x units sold",
+        "less Cost of sales",
+        "Gross profit = revenue - cost of sales",
+        "less Expenses",
+        "Profit = gross profit - expenses"
+      ],
+      "animation_directives": {
+        "layout": "vertical_five_line_statement_flow",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "revenue",
+            "label": "Revenue at the top",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "cos",
+            "label": "Cost of sales deducted",
+            "color": "#C0392B"
+          },
+          {
+            "type": "value_step",
+            "id": "gross",
+            "label": "Gross profit",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_station",
+            "id": "expenses",
+            "label": "Expenses deducted",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit",
+            "label": "Profit at the bottom",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "slow_slide_down_the_five_line_statement",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Drop the revenue line in at the top of the statement"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Add the cost of sales deduction and reveal the gross profit line"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Add the expenses deduction and light up profit at the foot"
+          }
+        ]
+      },
+      "voiceover_script": "Read a statement of profit or loss from the top. Revenue is what the business earns from selling its goods. Cost of sales is deducted next. The answer is gross profit. Expenses such as rent, wages and electricity are deducted after that. The final figure is profit. You only need to read and calculate from a simple statement, not construct one.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "statement of profit or loss",
+        "revenue",
+        "cost of sales",
+        "gross profit",
+        "expenses"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 73,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Step One: Calculate Revenue",
+      "on_screen_labels": [
+        "Selling price per mug: £8",
+        "Mugs sold: 1,500",
+        "Revenue = £8 x 1,500 = £12,000",
+        "Selling price per unit x units sold"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_units_and_money_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "revenue_formula",
+            "label": "Selling price per unit x units sold",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "product_card",
+            "id": "mug",
+            "label": "One mug sells for £8",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "units",
+            "label": "Mugs sold",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 1500,
+            "suffix": " mugs"
+          },
+          {
+            "type": "price_bar",
+            "id": "revenue_bar",
+            "label": "Revenue £12,000",
+            "color": "#16A085",
+            "from": 0,
+            "to": 12000,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_substitution_then_pull_back_to_the_top_line",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Place one eight pound mug beside the formula panel"
+          },
+          {
+            "at_sec": 56,
+            "directive": "Stack one thousand five hundred mug icons and grow the revenue bar"
+          },
+          {
+            "at_sec": 65,
+            "directive": "Write eight times one thousand five hundred equals twelve thousand on the top line"
+          }
+        ]
+      },
+      "voiceover_script": "Here is the worked example, step by step. Marlow Mugs sells each mug for eight pounds and sold one thousand five hundred in June. Revenue equals selling price per unit multiplied by units sold. Eight multiplied by one thousand five hundred gives twelve thousand pounds. That twelve thousand pounds is the top line of the statement.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "revenue",
+        "selling price per unit",
+        "units sold",
+        "statement of profit or loss"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 73,
+      "end_sec": 98,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Cost Of Sales Or Expense?",
+      "on_screen_labels": [
+        "Cost of sales: £7,000, the mugs sold",
+        "Expenses: £4,300, running the pottery",
+        "Rent £1,800 and wages £2,000",
+        "Electricity £350 and insurance £150"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_cost_of_sales_right_expenses",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "cost_col",
+            "label": "Cost of sales £7,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "work_station",
+            "id": "mugs_sold",
+            "label": "Mugs sold to customers",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "expense_col",
+            "label": "Expenses £4,300",
+            "color": "#6C3483"
+          },
+          {
+            "type": "product_card",
+            "id": "bills",
+            "label": "Rent, wages, electricity, insurance",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_across_the_two_columns_then_hold_the_split",
+        "visual_beats": [
+          {
+            "at_sec": 73,
+            "directive": "Fill the left column with the seven thousand pound cost of the mugs sold"
+          },
+          {
+            "at_sec": 82,
+            "directive": "Drop rent, wages, electricity and insurance tiles into the right column"
+          },
+          {
+            "at_sec": 90,
+            "directive": "Total the four expense tiles to four thousand three hundred pounds"
+          }
+        ]
+      },
+      "voiceover_script": "Next, the two deductions. Cost of sales is seven thousand pounds, the cost of the mugs that were actually sold. Expenses are the costs of running the pottery for the month: one thousand eight hundred rent, two thousand wages, three hundred fifty electricity and one hundred fifty insurance. Add those and expenses total four thousand three hundred pounds.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "cost of sales",
+        "expenses",
+        "statement of profit or loss"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 98,
+      "end_sec": 124,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Step Two And Three: The Two Subtractions",
+      "on_screen_labels": [
+        "Revenue £12,000",
+        "less Cost of sales £7,000",
+        "Gross profit = £12,000 - £7,000 = £5,000",
+        "Profit = £5,000 - £4,300 = £700",
+        "Two deductions, two answers"
+      ],
+      "animation_directives": {
+        "layout": "funnel_narrowing_revenue_through_two_labelled_deductions",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "top",
+            "label": "Revenue pours in at £12,000",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "cos_gate",
+            "label": "Cost of sales takes £7,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "value_step",
+            "id": "gross",
+            "label": "Gross profit £5,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "work_station",
+            "id": "exp_gate",
+            "label": "Expenses take £4,300",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit",
+            "label": "Profit £700 at the base",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "follow_the_money_down_through_the_narrowing_statement",
+        "visual_beats": [
+          {
+            "at_sec": 98,
+            "directive": "Pour twelve thousand pounds into the wide top of the funnel"
+          },
+          {
+            "at_sec": 107,
+            "directive": "Peel away seven thousand and show gross profit of five thousand"
+          },
+          {
+            "at_sec": 116,
+            "directive": "Peel away four thousand three hundred and catch seven hundred pounds at the base"
+          }
+        ]
+      },
+      "voiceover_script": "Now the arithmetic. Gross profit equals revenue minus cost of sales. Twelve thousand minus seven thousand is five thousand pounds. Profit equals gross profit minus expenses. Five thousand minus four thousand three hundred is seven hundred pounds. That seven hundred pounds matches the cash Priya could keep at the end of June.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "gross profit",
+        "profit",
+        "cost of sales",
+        "expenses"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 124,
+      "end_sec": 149,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "The Finished June Statement",
+      "on_screen_labels": [
+        "Five labelled lines, one money column",
+        "Revenue £12,000 and gross profit £5,000",
+        "Expenses £4,300 and profit £700",
+        "One month of trading in June"
+      ],
+      "animation_directives": {
+        "layout": "statement_table_building_row_by_row_with_side_bars",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "line_sizes",
+            "label": "Size of each statement line",
+            "color": "#1F6FEB",
+            "series": [
+              12000,
+              7000,
+              5000,
+              4300,
+              700
+            ]
+          },
+          {
+            "type": "value_step",
+            "id": "gross_row",
+            "label": "Gross profit row £5,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit_row",
+            "label": "Profit row £700",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "period",
+            "label": "Days in June",
+            "color": "#16A085",
+            "from": 1,
+            "to": 30,
+            "suffix": " days"
+          }
+        ],
+        "camera_motion": "pan_down_the_statement_as_each_row_lights_up",
+        "visual_beats": [
+          {
+            "at_sec": 124,
+            "directive": "Build the five rows of the statement in order, one at a time"
+          },
+          {
+            "at_sec": 133,
+            "directive": "Raise the side bar beside each row to show how small profit looks"
+          },
+          {
+            "at_sec": 141,
+            "directive": "Stamp the heading with the one month trading period"
+          }
+        ]
+      },
+      "voiceover_script": "Here is June as Priya would see it. Revenue twelve thousand, cost of sales seven thousand, gross profit five thousand, expenses four thousand three hundred, profit seven hundred. Each figure sits beside its label, and each deduction appears before the line it changes. The heading tells you this covers one month of trading.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "statement of profit or loss",
+        "revenue",
+        "gross profit",
+        "profit"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 149,
+      "end_sec": 174,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Change One Figure, Watch Profit Move",
+      "on_screen_labels": [
+        "July price rises from £8 to £9",
+        "Mugs sold fall to 1,200",
+        "Revenue = £9 x 1,200 = £10,800",
+        "Gross profit = £10,800 - £5,600 = £5,200",
+        "Profit = £5,200 - £4,300 = £900"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_of_four_linked_calculations",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "price",
+            "label": "New price £9",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "price_bar",
+            "id": "revenue",
+            "label": "Revenue £10,800",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 10800,
+            "prefix": "£"
+          },
+          {
+            "type": "value_step",
+            "id": "gross",
+            "label": "Gross profit £5,200",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "profit",
+            "label": "Profit £900",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_chain_of_linked_calculations",
+        "visual_beats": [
+          {
+            "at_sec": 149,
+            "directive": "Flash the price tag changing from eight pounds to nine"
+          },
+          {
+            "at_sec": 158,
+            "directive": "Grow revenue to ten thousand eight hundred, then deduct five thousand six hundred"
+          },
+          {
+            "at_sec": 167,
+            "directive": "Hold expenses at four thousand three hundred and light up nine hundred of profit"
+          }
+        ]
+      },
+      "voiceover_script": "Priya considers charging nine pounds in July. She expects one thousand two hundred sales. Revenue is nine times one thousand two hundred, which is ten thousand eight hundred pounds. Cost of sales is five thousand six hundred pounds, so gross profit is five thousand two hundred. Expenses stay at four thousand three hundred, leaving nine hundred pounds of profit.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "revenue",
+        "gross profit",
+        "profit",
+        "decisions from simple statements"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 174,
+      "end_sec": 199,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Should Priya Raise The Price?",
+      "on_screen_labels": [
+        "June: £12,000 revenue, £700 profit",
+        "July: £10,800 revenue, £900 profit",
+        "A dearer mug may put customers off",
+        "Compare the final profit line",
+        "Revenue alone can mislead"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_gain_right_risk_with_balance_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "july_gain",
+            "label": "July profit £900",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "risk",
+            "label": "Three hundred fewer mugs",
+            "color": "#C0392B"
+          },
+          {
+            "type": "bar_chart",
+            "id": "profit_bars",
+            "label": "Profit in June and July",
+            "color": "#1F6FEB",
+            "series": [
+              700,
+              900
+            ]
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Will customers still buy?",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tilt_from_the_gain_panel_to_the_risk_panel",
+        "visual_beats": [
+          {
+            "at_sec": 174,
+            "directive": "Raise the July price tag and grow the green profit bar to nine hundred"
+          },
+          {
+            "at_sec": 183,
+            "directive": "Show the three hundred lost sales in the red risk panel"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Tip the balance scale while both profit bars stay on screen"
+          }
+        ]
+      },
+      "voiceover_script": "Which month is better? June brings in more revenue, twelve thousand pounds against ten thousand eight hundred. But July ends with nine hundred pounds of profit, two hundred more than June's seven hundred. On the other hand, if customers buy even fewer mugs, that advantage disappears. Compare the profit line, not the revenue line alone.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "revenue",
+        "profit",
+        "decisions from simple statements"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 199,
+      "end_sec": 225,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Two Months On One Timeline",
+      "on_screen_labels": [
+        "June: 1,500 mugs, £700 profit",
+        "July: 1,200 mugs, £900 profit",
+        "Same £4,300 expenses in both months",
+        "Fewer sales can still mean more profit"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_two_point_timeline_with_profit_bars",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "june",
+            "label": "June: £8, 1,500 mugs",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_node",
+            "id": "july",
+            "label": "July: £9, 1,200 mugs",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "bar_chart",
+            "id": "profits",
+            "label": "Profit by month",
+            "color": "#2E8B57",
+            "series": [
+              700,
+              900
+            ]
+          },
+          {
+            "type": "highlight_box",
+            "id": "fixed_expenses",
+            "label": "Expenses unchanged at £4,300",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_dolly_along_the_timeline_from_june_to_july",
+        "visual_beats": [
+          {
+            "at_sec": 199,
+            "directive": "Place June and July on the timeline with their selling prices"
+          },
+          {
+            "at_sec": 208,
+            "directive": "Raise the July profit bar above the June bar"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Pin the unchanged expenses label between the two months"
+          }
+        ]
+      },
+      "voiceover_script": "Put the two months on a timeline. June sells three hundred more mugs but earns seven hundred pounds. July sells fewer, yet earns nine hundred, because each mug brings nine pounds instead of eight. The expenses bar is unchanged at four thousand three hundred. A simple statement lets Priya see the trade-off and choose with evidence.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "profit",
+        "expenses",
+        "decisions from simple statements"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 225,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Find The Profit",
+      "on_screen_labels": [
+        "Revenue £10,000",
+        "Cost of sales £6,400",
+        "Expenses £2,500",
+        "Find gross profit, then profit",
+        "One defensible answer"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_statement_rows",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Revenue £10,000, cost of sales £6,400, expenses £2,500",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "value_step",
+            "id": "gross_row",
+            "label": "Gross profit £3,600",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Profit",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 1100,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 225,
+            "directive": "Show the three given figures and an empty gross profit row"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Deduct cost of sales, fill gross profit and light up the correct option"
+          },
+          {
+            "at_sec": 242,
+            "directive": "Deduct expenses and run the profit counter to one thousand one hundred pounds"
+          }
+        ]
+      },
+      "voiceover_script": "One last check. A statement shows revenue of ten thousand pounds, cost of sales of six thousand four hundred, and expenses of two thousand five hundred. Gross profit is ten thousand minus six thousand four hundred, which is three thousand six hundred. Subtract expenses and profit is one thousand one hundred pounds. Pick the matching option.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "statement of profit or loss",
+        "gross profit",
+        "profit",
+        "expenses"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "A statement of profit or loss shows revenue of £10,000, cost of sales of £6,400 and expenses of £2,500. What is the profit?",
+    "options": [
+      "£1,100",
+      "£3,600",
+      "£7,500",
+      "£900"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A £10,000 revenue bar grows at the top, a £6,400 cost of sales segment is deducted to leave a £3,600 gross profit row, and a £2,500 expenses segment is then removed to light up £1,100 of profit. The £3,600 option stops at gross profit, £7,500 wrongly ignores cost of sales, and £900 is an arithmetic slip."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

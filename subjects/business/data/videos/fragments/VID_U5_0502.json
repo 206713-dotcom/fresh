@@ -1,0 +1,756 @@
+{
+  "video_id": "VID_U5_0502",
+  "unit_number": 5,
+  "unit_title": "Unit 5: Financial information and decisions",
+  "chapter_code": "5.5.2",
+  "chapter_title": "Liquidity",
+  "video_title": "Can It Pay on Friday? Liquidity in Motion",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain liquidity as the ability to pay short-term debts as they fall due",
+    "Calculate and interpret the current ratio",
+    "Calculate and interpret the acid test ratio by removing inventory",
+    "Compare the two ratios to judge a business's short-term position"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Wages Due at Rillside Cycles",
+      "on_screen_labels": [
+        "Rillside Cycles, Bristol",
+        "Current assets £80,000",
+        "Short-term debts £50,000",
+        "Wages due Friday morning"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_shop_scene_right_money_boxes",
+        "elements": [
+          {
+            "type": "icon_shop",
+            "id": "bike_shop",
+            "label": "Rillside Cycles",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "till",
+            "label": "Cash in the till",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 10000,
+            "prefix": "£"
+          },
+          {
+            "type": "asset_box",
+            "id": "current_assets",
+            "label": "Current assets £80,000",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "liability_box",
+            "id": "current_liabilities",
+            "label": "Short-term debts £50,000",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_zoom_from_hangar_clock_to_empty_till",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the hangar showroom and a calendar flipping to Friday"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Stack a green box of assets beside a red box of debts"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Count the till up to ten thousand pounds, then freeze the payroll note"
+          }
+        ]
+      },
+      "voiceover_script": "Rillside Cycles in Bristol owns eighty thousand pounds of assets due within a year, and owes fifty thousand pounds to suppliers and its bank. On Friday morning wages are still due, and the till is quiet. Having assets is not the same as having money ready to pay. That difference is called liquidity.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "liquidity",
+        "current assets",
+        "current liabilities"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Two Lists Behind Liquidity",
+      "on_screen_labels": [
+        "Liquidity: paying debts on time",
+        "Current assets: £80,000",
+        "Current liabilities: £50,000",
+        "Cash, receivables, inventory"
+      ],
+      "animation_directives": {
+        "layout": "two_input_panels_meeting_at_a_comparison_node",
+        "elements": [
+          {
+            "type": "asset_card",
+            "id": "cash",
+            "label": "Cash £10,000",
+            "color": "#16A085"
+          },
+          {
+            "type": "asset_card",
+            "id": "receivables",
+            "label": "Trade receivables £28,000",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "asset_card",
+            "id": "inventory",
+            "label": "Inventory £42,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "liability_card",
+            "id": "payables",
+            "label": "Bills due within a year £50,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "compare_node",
+            "id": "scale",
+            "label": "Short-term view",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "pan_across_the_asset_cards_then_lift_to_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Define liquidity in a banner over the showroom"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Drop three asset cards into the left column"
+          },
+          {
+            "at_sec": 41,
+            "directive": "Drop liability cards into the right column"
+          },
+          {
+            "at_sec": 47,
+            "directive": "Tilt the scale node and reveal the two totals"
+          }
+        ]
+      },
+      "voiceover_script": "Liquidity is how easily a business pays its short-term debts as they fall due. Two totals decide it. Current assets are cash, money customers owe and inventory waiting to be sold. Current liabilities are the bills to be paid within the year, such as amounts owed to trade. Rillside has eighty thousand pounds of current assets and fifty thousand pounds of current liabilities.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "liquidity",
+        "current assets",
+        "current liabilities",
+        "inventory"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 78,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Current Ratio: 1.6 to 1",
+      "on_screen_labels": [
+        "Current ratio = current assets : current liabilities",
+        "£80,000 : £50,000",
+        "Result: 1.6 : 1",
+        "Above 1 : 1 means cover"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_two_money_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Current assets divided by current liabilities",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "asset_bar",
+            "id": "assets_bar",
+            "label": "Current assets £80,000",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 80000,
+            "prefix": "£"
+          },
+          {
+            "type": "liability_bar",
+            "id": "liabilities_bar",
+            "label": "Current liabilities £50,000",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 50000,
+            "prefix": "£"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "ratio",
+            "label": "Current ratio 1.6 : 1",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 1.6,
+            "suffix": " : 1"
+          }
+        ],
+        "camera_motion": "push_in_on_the_division_then_pull_back_to_the_dial",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Type the formula with current assets over current liabilities"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Substitute eighty thousand over fifty thousand"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Sweep the dial to one point six and stamp the ratio 1.6 : 1"
+          },
+          {
+            "at_sec": 73,
+            "directive": "Highlight the one pound sixty sitting behind each pound owed"
+          }
+        ]
+      },
+      "voiceover_script": "The current ratio compares those two totals. Current assets divided by current liabilities: eighty thousand pounds divided by fifty thousand pounds equals one point six. We write it as one point six to one. Because the answer is above one, the business owns more short-term resources than it owes. Rillside covers every pound of debt with one pound sixty of current assets.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "current ratio",
+        "current assets",
+        "current liabilities"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 103,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "How Fast Each Asset Turns to Cash",
+      "on_screen_labels": [
+        "Cash: usable today",
+        "Receivables: about 30 days",
+        "Inventory: about 90 days",
+        "Slower to cash means less liquid"
+      ],
+      "animation_directives": {
+        "layout": "rising_three_step_liquid_curve_on_a_days_axis",
+        "elements": [
+          {
+            "type": "curve_axis",
+            "id": "axis",
+            "label": "Days needed to become cash",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "curve_step",
+            "id": "cash_step",
+            "label": "Cash today",
+            "color": "#16A085"
+          },
+          {
+            "type": "curve_step",
+            "id": "receivable_step",
+            "label": "Receivables in 30 days",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "curve_step",
+            "id": "inventory_step",
+            "label": "Inventory in about 90 days",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "climb_the_curve_step_by_step_then_pause_on_the_highest_step",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Draw the days axis and place cash flat at the start"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Rise to the receivables step at thirty days"
+          },
+          {
+            "at_sec": 92,
+            "directive": "Climb steeply to the inventory step at ninety days"
+          },
+          {
+            "at_sec": 99,
+            "directive": "Flash the inventory step and label it the least liquid"
+          }
+        ]
+      },
+      "voiceover_script": "Those two totals hide a problem. Cash pays wages today. Money owed by trade customers usually arrives in about thirty days. Inventory of bikes and frames may take ninety days to sell, and the price drops if it must be sold quickly. Assets differ in how fast they become cash. That speed is what the word liquidity really measures.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "liquidity",
+        "inventory",
+        "trade receivables",
+        "cash"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 103,
+      "end_sec": 131,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Acid Test: 0.76 to 1",
+      "on_screen_labels": [
+        "Acid test: current assets minus inventory, over current liabilities",
+        "(£80,000 - £42,000) : £50,000",
+        "£38,000 : £50,000",
+        "Result: 0.76 : 1"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_with_inventory_block_being_lifted_out",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "acid_formula",
+            "label": "Current assets minus inventory, divided by current liabilities",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "asset_stack",
+            "id": "stack",
+            "label": "Current assets £80,000",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "lift_block",
+            "id": "inventory_block",
+            "label": "Remove inventory £42,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "liability_bar",
+            "id": "liabilities_bar",
+            "label": "Divide by £50,000",
+            "color": "#C0392B"
+          },
+          {
+            "type": "ratio_dial",
+            "id": "acid_dial",
+            "label": "Acid test 0.76 : 1",
+            "color": "#6C3483",
+            "from": 0,
+            "to": 0.76,
+            "suffix": " : 1"
+          }
+        ],
+        "camera_motion": "follow_the_lifted_inventory_block_then_zoom_into_the_new_dial",
+        "visual_beats": [
+          {
+            "at_sec": 103,
+            "directive": "Build the asset stack at eighty thousand pounds"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Lift the forty-two thousand inventory block out of the stack"
+          },
+          {
+            "at_sec": 119,
+            "directive": "Show thirty-eight thousand over fifty thousand and sweep the dial"
+          },
+          {
+            "at_sec": 127,
+            "directive": "Light a red warning band below one to one"
+          }
+        ]
+      },
+      "voiceover_script": "So remove inventory and look again. That gives the acid test ratio: current assets minus inventory, then divided by current liabilities. Rillside takes eighty thousand minus forty-two thousand, leaving thirty-eight thousand, and divides by fifty thousand. The result is zero point seven six to one. Below one, Rillside must sell inventory before it can pay everything it owes.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "acid test ratio",
+        "current assets",
+        "inventory",
+        "current liabilities"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 131,
+      "end_sec": 156,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Same Comfort, Different Cash",
+      "on_screen_labels": [
+        "Rillside: 1.6 : 1 current ratio",
+        "Rillside: 0.76 : 1 acid test",
+        "Pine Line: 1.8 : 1 current ratio",
+        "Pine Line: 1.4 : 1 acid test",
+        "Inventory drives the gap"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_two_businesses_with_paired_ratio_gauges",
+        "elements": [
+          {
+            "type": "business_panel",
+            "id": "rillside",
+            "label": "Rillside Cycles: £42,000 inventory",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "business_panel",
+            "id": "pine",
+            "label": "Pine Line Coffee: £6,000 inventory",
+            "color": "#16A085"
+          },
+          {
+            "type": "ratio_gauge",
+            "id": "rillside_gap",
+            "label": "Rillside gap 0.84",
+            "color": "#C0392B",
+            "from": 1.6,
+            "to": 0.76
+          },
+          {
+            "type": "ratio_gauge",
+            "id": "pine_gap",
+            "label": "Pine Line gap 0.4",
+            "color": "#2E8B57",
+            "from": 1.8,
+            "to": 1.4
+          }
+        ],
+        "camera_motion": "side_to_side_sweep_between_the_two_gauge_pairs",
+        "visual_beats": [
+          {
+            "at_sec": 131,
+            "directive": "Show both storefronts with their inventory shelves"
+          },
+          {
+            "at_sec": 138,
+            "directive": "Raise the two current ratio gauges together"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Drop both needles to the acid test values"
+          },
+          {
+            "at_sec": 151,
+            "directive": "Outline the deeper fall on the Rillside side"
+          }
+        ]
+      },
+      "voiceover_script": "Compare two neighbours. Rillside Cycles holds forty-two thousand pounds of inventory, so its current ratio of one point six to one drops to zero point seven six on the acid test. Pine Line Coffee keeps little inventory and holds mostly cash. Its current ratio of one point eight to one falls only to one point four.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "current ratio",
+        "acid test ratio",
+        "inventory",
+        "liquidity"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 156,
+      "end_sec": 182,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Clearing Inventory Moves One Ratio",
+      "on_screen_labels": [
+        "£12,000 of inventory becomes cash",
+        "Inventory £42,000 to £30,000",
+        "Cash £10,000 to £22,000",
+        "Current assets stay £80,000",
+        "Acid test 0.76 : 1 to 1 : 1"
+      ],
+      "animation_directives": {
+        "layout": "asset_block_moving_into_cash_then_two_ratio_bars_rebuilding",
+        "elements": [
+          {
+            "type": "moving_block",
+            "id": "stock_block",
+            "label": "£12,000 of frames",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "cash_counter",
+            "label": "Cash balance",
+            "color": "#16A085",
+            "from": 10000,
+            "to": 22000,
+            "prefix": "£"
+          },
+          {
+            "type": "ratio_bar",
+            "id": "current_bar",
+            "label": "Current ratio stays 1.6",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "ratio_bar",
+            "id": "acid_bar",
+            "label": "Acid test rises to 1.0",
+            "color": "#2E8B57",
+            "from": 0.76,
+            "to": 1.0
+          }
+        ],
+        "camera_motion": "track_the_stock_block_into_the_till_then_rise_up_the_two_bars",
+        "visual_beats": [
+          {
+            "at_sec": 156,
+            "directive": "Slide twelve thousand pounds of frames off the shelf"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Land the block in the cash counter and raise it to twenty-two thousand"
+          },
+          {
+            "at_sec": 170,
+            "directive": "Hold the current ratio bar flat at one point six"
+          },
+          {
+            "at_sec": 177,
+            "directive": "Grow the acid test bar from zero point seven six to one point zero"
+          }
+        ]
+      },
+      "voiceover_script": "Now watch Rillside act. A clearance event turns twelve thousand pounds of last year's frames into twelve thousand pounds of cash. Only the mix of assets changes, so current assets stay at eighty thousand pounds. The current ratio holds at one point six to one. The acid test climbs from zero point seven six to one point zero.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "acid test ratio",
+        "current ratio",
+        "inventory",
+        "cash"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 182,
+      "end_sec": 210,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "A Better Ratio, An Emptier Till",
+      "on_screen_labels": [
+        "Clear inventory: 1.6 : 1 and 1 : 1",
+        "Pay £10,000 in cash: 1.75 : 1",
+        "Acid test falls to 0.7 : 1",
+        "Cash left: £0",
+        "Judge both ratios together"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_option_right_red_option_on_a_balance_scale",
+        "elements": [
+          {
+            "type": "option_panel",
+            "id": "clear_stock",
+            "label": "Sell inventory for cash",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "option_panel",
+            "id": "pay_cash",
+            "label": "Pay payables with cash",
+            "color": "#C0392B"
+          },
+          {
+            "type": "ratio_pair",
+            "id": "pair_b",
+            "label": "1.75 : 1 current, 0.7 : 1 acid",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Read both ratios",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_option_panels_then_tilt_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 182,
+            "directive": "Show the payables invoice being settled with ten thousand pounds of cash"
+          },
+          {
+            "at_sec": 190,
+            "directive": "Raise the current ratio marker to one point seven five"
+          },
+          {
+            "at_sec": 198,
+            "directive": "Fall the acid test marker to zero point seven and empty the till"
+          },
+          {
+            "at_sec": 206,
+            "directive": "Tilt the scale toward the option that keeps cash free"
+          }
+        ]
+      },
+      "voiceover_script": "Consider the other option: paying ten thousand pounds of trade payables with cash from the original position. Current assets drop to seventy thousand and liabilities to forty thousand, so the current ratio improves to one point seven five to one. Yet the acid test slips to zero point seven, and the till is empty. A higher current ratio is not always better liquidity.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "current ratio",
+        "acid test ratio",
+        "liquidity",
+        "trade payables"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 210,
+      "end_sec": 230,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Why Liquidity Decides Survival",
+      "on_screen_labels": [
+        "Late payment, paused deliveries",
+        "Sales fall, credit tightens",
+        "Assets are not cash",
+        "Illiquidity can close a firm"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_closing_on_a_locked_door",
+        "elements": [
+          {
+            "type": "chain_link",
+            "id": "unpaid",
+            "label": "A bill goes unpaid",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_link",
+            "id": "delivery",
+            "label": "Suppliers pause deliveries",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_link",
+            "id": "sales",
+            "label": "Sales and customers fall",
+            "color": "#6C3483"
+          },
+          {
+            "type": "chain_link",
+            "id": "closure",
+            "label": "The business may close",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "pull_back_along_the_chain_as_each_link_locks",
+        "visual_beats": [
+          {
+            "at_sec": 210,
+            "directive": "Stamp an overdue invoice and connect the first link"
+          },
+          {
+            "at_sec": 216,
+            "directive": "Turn the delivery van away from the hangar"
+          },
+          {
+            "at_sec": 222,
+            "directive": "Dim the sales board and tighten the credit icon"
+          },
+          {
+            "at_sec": 227,
+            "directive": "Close the showroom door while the asset boxes stay behind it"
+          }
+        ]
+      },
+      "voiceover_script": "Why worry? Miss payments and suppliers pause deliveries, sales fall and the bank tightens what it will lend. A business can own valuable assets and still be forced to close because it cannot pay its debts this month. Liquidity is about timing, and the acid test gives the honest warning.",
+      "word_count": 50,
+      "syllabus_concepts_tagged": [
+        "liquidity",
+        "acid test ratio",
+        "current liabilities"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 230,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Find the Acid Test",
+      "on_screen_labels": [
+        "Cobble and Kith: inventory £9,000",
+        "Receivables £6,000, cash £6,000",
+        "Current liabilities £12,000",
+        "Find the acid test ratio"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_three_asset_blocks_and_an_answer_scale",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Cobble and Kith year-end figures",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "asset_block",
+            "id": "blocks",
+            "label": "£9,000 + £6,000 + £6,000",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "formula_hint",
+            "id": "hint",
+            "label": "Remove inventory, then divide",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four ratio options",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_inventory_block_then_settle_on_the_option_row",
+        "visual_beats": [
+          {
+            "at_sec": 230,
+            "directive": "Stack the three candle business asset blocks and show twenty-one thousand"
+          },
+          {
+            "at_sec": 237,
+            "directive": "Put a question mark over the nine thousand inventory block"
+          },
+          {
+            "at_sec": 244,
+            "directive": "Reveal four ratio options and start a short timer"
+          },
+          {
+            "at_sec": 248,
+            "directive": "Dim the panel and hand over to the end quiz"
+          }
+        ]
+      },
+      "voiceover_script": "Here is your turn. Cobble and Kith Candle Co. reports year-end figures: inventory of nine thousand pounds, trade receivables of six thousand and cash of six thousand. Current liabilities are twelve thousand pounds, so current assets total twenty-one thousand. Remove inventory first, then divide. What is the acid test ratio?",
+      "word_count": 50,
+      "syllabus_concepts_tagged": [
+        "acid test ratio",
+        "current assets",
+        "inventory",
+        "liquidity"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Cobble and Kith Candle Co. has inventory worth £9,000, trade receivables of £6,000, cash of £6,000 and current liabilities of £12,000. What is its acid test ratio?",
+    "options": [
+      "1.25 to 1",
+      "1 to 1",
+      "1.75 to 1",
+      "0.75 to 1"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "Three blocks build a current assets bar of £21,000: inventory £9,000, trade receivables £6,000 and cash £6,000. The £9,000 inventory block slides out and fades, leaving £12,000 over a £12,000 liabilities bar, and the dial settles at 1 to 1. Grey tags stay beside the traps: 1.75 to 1 is the current ratio, 1.25 to 1 removes cash instead of inventory, and 0.75 to 1 divides only the inventory."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

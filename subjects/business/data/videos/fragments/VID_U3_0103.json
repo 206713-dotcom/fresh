@@ -1,0 +1,693 @@
+{
+  "video_id": "VID_U3_0103",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.1.3",
+  "chapter_title": "Mass markets and niche markets",
+  "video_title": "Selling To Everyone Or Selling To A Few",
+  "target_duration_sec": 240,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the concepts of a mass market and a niche market",
+    "Analyse the advantages of selling into a mass market and into a niche market",
+    "Analyse the disadvantages of a mass market and of a niche market",
+    "Judge whether a business should target a mass market or a niche market"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Two Sock Makers, Two Markets",
+      "on_screen_labels": [
+        "Two sock makers, one mill town",
+        "Brightline: 60,000 plain pairs monthly",
+        "Cairn Edge: 1,200 specialist pairs monthly",
+        "Selling to everyone or to a few"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "brightline",
+            "label": "Brightline Socks",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_workshop",
+            "id": "cairn_edge",
+            "label": "Cairn Edge Socks",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "volume_gap",
+            "label": "Pairs knitted per month",
+            "color": "#E8A33D",
+            "from": 1200,
+            "to": 60000,
+            "suffix": " pairs"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_mill_town_to_two_factory_doors",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show a mill town street with two factory doors"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Reveal pallets of plain white socks leaving the first factory"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Reveal one crate of thick wool socks leaving the second factory"
+          }
+        ]
+      },
+      "voiceover_script": "Two sock makers share one mill town. Brightline Socks runs huge machines and packs sixty thousand pairs of plain white socks every month for supermarket shelves. Cairn Edge Socks knits twelve hundred pairs of waterproof wool hiking socks built wide across the foot. Same product, two completely different markets. One sells to everyone, one sells to a few.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "niche market"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What Is A Mass Market?",
+      "on_screen_labels": [
+        "Mass market: all potential buyers",
+        "One standardised product",
+        "Shelves in supermarkets everywhere",
+        "High volume at a low price"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_factory_to_nation_flow",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "standard_sock",
+            "label": "One standardised sock",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "work_station",
+            "id": "bulk_output",
+            "label": "Huge output",
+            "color": "#6C3483"
+          },
+          {
+            "type": "product_card",
+            "id": "shelves",
+            "label": "Shelves nationwide",
+            "color": "#16A085"
+          },
+          {
+            "type": "arrow_chain",
+            "id": "reach",
+            "label": "Reaches every household",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_factory_to_nation_flow",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Place the standardised sock node at the start of the flow"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Extend the arrow through bulk output to supermarket shelves"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Fade in shopper icons across the whole country"
+          }
+        ]
+      },
+      "voiceover_script": "A mass market is the whole market rather than one particular group of buyers. Brightline designs one standardised sock, so it can produce enormous volumes and sell through supermarkets in every region of the country. Everyday items like plain socks work this way, because nearly every household buys them and demand stays steady all year.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "standardised product",
+        "high volume"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Mass Market Versus Niche Market",
+      "on_screen_labels": [
+        "Mass: many buyers, standard product",
+        "Mass: low price, huge volume",
+        "Niche: narrow group, specific needs",
+        "Niche: specialised product, higher price"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_mass_right_niche",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "mass_side",
+            "label": "Mass market: everyone",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cost_panel",
+            "id": "niche_side",
+            "label": "Niche market: a few",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "price_tag",
+            "id": "mass_price",
+            "label": "£2.50 a pair",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "price_tag",
+            "id": "niche_price",
+            "label": "£14.00 a pair",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_dolly_across_the_two_halves",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Split the screen and fill the mass market half"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Fill the niche half with the specialist waterproof sock"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Raise both price tags so the contrast is obvious"
+          }
+        ]
+      },
+      "voiceover_script": "Set the two side by side. A mass market aims at all consumers with a standardised product, a low price per unit and very high volume. A niche market aims at a narrow group of buyers with specific needs, a specialised product, a higher price and much lower volume. Broad and cheap, or small and specialised. Neither choice is automatically better.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "niche market",
+        "volume",
+        "price"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Volume And Price Trade-Off",
+      "on_screen_labels": [
+        "Brightline: 60,000 pairs at £2.50",
+        "Revenue: £150,000 a month",
+        "Cairn Edge: 1,200 pairs at £14.00",
+        "Revenue: £16,800 a month"
+      ],
+      "animation_directives": {
+        "layout": "paired_bar_chart_volume_and_revenue",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "revenue_bars",
+            "label": "Monthly sales revenue",
+            "color": "#1F6FEB",
+            "series": [
+              150000,
+              16800
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "brightline_revenue",
+            "label": "Brightline revenue",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 150000,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "cairn_revenue",
+            "label": "Cairn Edge revenue",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 16800,
+            "prefix": "£"
+          },
+          {
+            "type": "comparison_panel",
+            "id": "revenue_rule",
+            "label": "Price per pair and pairs sold",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_rising_bars",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Grow the Brightline bar to one hundred fifty thousand pounds"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Grow the much shorter Cairn Edge bar"
+          },
+          {
+            "at_sec": 95,
+            "directive": "Tag both bars with volume and price per pair"
+          }
+        ]
+      },
+      "voiceover_script": "Build the bars and watch the trade-off. Brightline sells sixty thousand pairs at two pounds fifty, so monthly sales revenue is one hundred fifty thousand pounds. Cairn Edge sells twelve hundred pairs at fourteen pounds, giving sixteen thousand eight hundred pounds. Brightline shifts fifty times the volume, while Cairn Edge charges more than five times as much for each pair.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "niche market",
+        "volume",
+        "price"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 126,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Advantages Of A Mass Market",
+      "on_screen_labels": [
+        "Standard product enables high output",
+        "High output lowers cost per pair",
+        "Low price widens the customer base",
+        "No reliance on one customer"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_lighting_in_sequence",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "link_one",
+            "label": "One standard product",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "decision_node",
+            "id": "link_two",
+            "label": "Huge output",
+            "color": "#6C3483"
+          },
+          {
+            "type": "cost_bar",
+            "id": "link_three",
+            "label": "Low cost per pair",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "link_four",
+            "label": "Millions of scattered buyers",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "arrow_chain",
+            "id": "chain",
+            "label": "Each link drives the next",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "glide_left_to_right_along_the_causal_chain",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Light the first two links and draw the arrow between them"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Drop the cost bar to show cost per pair falling"
+          },
+          {
+            "at_sec": 119,
+            "directive": "Sprinkle shopper icons widely to show no single customer matters"
+          }
+        ]
+      },
+      "voiceover_script": "Trace the chain of advantages. One standard product allows very high output, and producing sixty thousand identical pairs keeps the cost of each pair low. Lower costs let Brightline charge two pounds fifty and still earn, and a low price pulls in even more shoppers. Because buyers are scattered across the country, losing one customer means almost nothing.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "advantages of a mass market",
+        "volume",
+        "price"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 126,
+      "end_sec": 150,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Disadvantages Of A Mass Market",
+      "on_screen_labels": [
+        "Crowded market, fierce price competition",
+        "Thin profit on each pair",
+        "Enormous finance needed to enter",
+        "A standard sock ignores specific needs"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "scale_pro",
+            "label": "Scale brings steady volume",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "scale_con",
+            "label": "Price wars squeeze margins",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_bar",
+            "id": "entry_cost",
+            "label": "Machinery and stock costs",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh scale against flexibility",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 126,
+            "directive": "Fill the red panel with rival sellers cutting prices"
+          },
+          {
+            "at_sec": 135,
+            "directive": "Grow the entry-cost bar for machinery and stock"
+          },
+          {
+            "at_sec": 144,
+            "directive": "Tilt the scale to show scale traded against flexibility"
+          }
+        ]
+      },
+      "voiceover_script": "Now weigh the drawbacks. A mass market is crowded, so price competition is intense and the profit on each pair is thin. A standardised sock cannot satisfy specific needs, and buyers switch to whichever seller is cheapest. Setting up the machinery and stocking the whole country needs enormous finance. A business aimed at everyone is also slow to react when tastes change.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "disadvantages of a mass market",
+        "competition",
+        "price"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 150,
+      "end_sec": 174,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Narrowing Down To A Niche",
+      "on_screen_labels": [
+        "All sock wearers",
+        "Hill walkers in wet weather",
+        "Buyers needing a wide waterproof sock",
+        "Small loyal group paying £14.00"
+      ],
+      "animation_directives": {
+        "layout": "funnel_three_layers_ending_in_loyal_group",
+        "elements": [
+          {
+            "type": "funnel_stream",
+            "id": "stream_all",
+            "label": "Every sock wearer",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stream",
+            "id": "stream_walkers",
+            "label": "People who walk in rain",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_node",
+            "id": "niche_gate",
+            "label": "Wide waterproof wool sock",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "product_card",
+            "id": "loyal_buyers",
+            "label": "Loyal buyers at £14.00",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "steady_zoom_down_the_funnel_to_the_niche",
+        "visual_beats": [
+          {
+            "at_sec": 150,
+            "directive": "Open the widest funnel layer with every sock wearer"
+          },
+          {
+            "at_sec": 159,
+            "directive": "Narrow through hill walkers in wet weather"
+          },
+          {
+            "at_sec": 168,
+            "directive": "Collect the small loyal group under the price tag"
+          }
+        ]
+      },
+      "voiceover_script": "Now narrow the funnel. Cairn Edge starts with every sock wearer, filters down to people who walk in wet hills, and keeps the smaller group who need a waterproof wool sock built wide across the foot. That group is tiny but loyal, and it gladly pays fourteen pounds. Big manufacturers ignore such a small demand, so competition stays light.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "niche market",
+        "advantages of a niche market",
+        "competition",
+        "price"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 174,
+      "end_sec": 198,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "The Risks Of A Small Market",
+      "on_screen_labels": [
+        "Small buyer base caps sales",
+        "Growth flattens quickly",
+        "A large rival enters the niche",
+        "Sales dip when tastes change"
+      ],
+      "animation_directives": {
+        "layout": "sales_curve_rising_then_flattening_then_dipping",
+        "elements": [
+          {
+            "type": "curve",
+            "id": "niche_curve",
+            "label": "Niche sales over time",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "ceiling",
+            "label": "Limited number of buyers",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "cost_panel",
+            "id": "rival",
+            "label": "Large firm copies the product",
+            "color": "#C0392B"
+          },
+          {
+            "type": "price_tag",
+            "id": "undercut",
+            "label": "Rival charges less",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "draw_the_curve_left_to_right_then_dip",
+        "visual_beats": [
+          {
+            "at_sec": 174,
+            "directive": "Draw the rising part of the niche sales curve"
+          },
+          {
+            "at_sec": 183,
+            "directive": "Flatten the curve and stamp the buyer ceiling label"
+          },
+          {
+            "at_sec": 192,
+            "directive": "Drop the curve as the rival product card enters"
+          }
+        ]
+      },
+      "voiceover_script": "Reveal the curve and the risks appear with it. Because the buyer group is small, sales soon stop growing, and every extra customer is hard to find. Then a large national firm launches its own waterproof hiking sock and charges less. The curve dips sharply. A niche rests on so few buyers that one change in fashion or one large entrant can undo years of work.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "niche market",
+        "disadvantages of a niche market",
+        "competition"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 198,
+      "end_sec": 220,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Which Market Suits Which Business?",
+      "on_screen_labels": [
+        "Year 1: specialists trust the fit",
+        "Year 2: a large firm copies it",
+        "Year 3: sharpen the niche again",
+        "Niche needs skills, mass needs scale"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_year_timeline_with_choice_panel",
+        "elements": [
+          {
+            "type": "timeline_stage",
+            "id": "year_one",
+            "label": "Loyal specialist buyers",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "year_two",
+            "label": "Rival copies the product",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_stage",
+            "id": "year_three",
+            "label": "Deeper specialism, higher price",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "balance_scale",
+            "id": "choice",
+            "label": "Skills and finance decide",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "glide_along_the_three_year_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 198,
+            "directive": "Place the year one stage with repeat specialist buyers"
+          },
+          {
+            "at_sec": 205,
+            "directive": "Slide in the year two rival card beside the curve dip"
+          },
+          {
+            "at_sec": 213,
+            "directive": "Close on the choice panel weighing skills against finance"
+          }
+        ]
+      },
+      "voiceover_script": "Three years sharpen the judgement. In year one, Cairn Edge thrives because specialists trust its fit. In year two, a large firm copies the idea, and Cairn Edge has no spare cash to fight back. In year three, it deepens the specialism instead of chasing volume. A niche suits skill and closeness to customers, while a mass market needs scale and finance.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "niche market",
+        "advantages of a niche market",
+        "disadvantages of a niche market"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 220,
+      "end_sec": 240,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Mass Or Niche?",
+      "on_screen_labels": [
+        "Mass aims at everyone",
+        "Niche aims at a narrow group",
+        "Niche: lower volume, higher price",
+        "Choose the one correct statement"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which statement is a niche?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Few buyers, higher price",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "price_tag",
+            "id": "reminder",
+            "label": "£14.00 and 1,200 pairs",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 220,
+            "directive": "Display the four statements as option rows"
+          },
+          {
+            "at_sec": 229,
+            "directive": "Light up the correct row and fade the mass market one"
+          },
+          {
+            "at_sec": 236,
+            "directive": "Flash the price tag and volume as the final reminder"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. Someone claims that a niche market sells a standardised product to everyone at a low price. That describes a mass market instead. A real niche targets a narrow group of buyers, accepts a smaller volume and charges a higher price for each unit. Pick the single correct statement from the four on screen.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "mass market",
+        "niche market",
+        "volume",
+        "price"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Which statement about a niche market is correct?",
+    "options": [
+      "It aims at a narrow group of buyers, with lower volume at a higher price",
+      "It aims at the whole market with a standardised product at a low price",
+      "It guarantees high sales volume because the buyers are loyal",
+      "It needs the business to produce a very large volume of identical units"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The funnel animation replays and narrows to one small shaded group, a £14.00 price tag rises beside a short volume bar of 1,200 pairs while the mass market bar of 60,000 pairs at £2.50 fades out to the left, and the correct option row lights green."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

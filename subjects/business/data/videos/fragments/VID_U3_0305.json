@@ -1,0 +1,690 @@
+{
+  "video_id": "VID_U3_0305",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.3.5",
+  "chapter_title": "Ecommerce",
+  "video_title": "The Shop That Never Closes",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Give examples of ecommerce such as online shopping, online ticketing and mobile or internet banking",
+    "Explain the advantages of ecommerce for businesses and for customers",
+    "Explain the disadvantages of ecommerce for businesses and for customers",
+    "Use the advantages and disadvantages to judge how far ecommerce suits a business"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Ecommerce: Selling While The Town Sleeps",
+      "on_screen_labels": [
+        "Ecommerce: buying and selling online",
+        "Goods and services over the internet",
+        "Problem: counter shuts at 22:00",
+        "Tickets sold with no staff on duty"
+      ],
+      "animation_directives": {
+        "layout": "night_scene_left_with_definition_labels_right",
+        "elements": [
+          {
+            "type": "icon_building",
+            "id": "cinema",
+            "label": "Aurora Picturehouse",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "phone_card",
+            "id": "night_order",
+            "label": "Ticket order at 02:00",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "definition",
+            "label": "Buying and selling over the internet",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "midnight_tickets",
+            "label": "Tickets sold overnight",
+            "color": "#16A085",
+            "from": 0,
+            "to": 12,
+            "suffix": " tickets"
+          }
+        ],
+        "camera_motion": "slow_zoom_from_empty_lobby_to_glowing_phone_screen",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the dark cinema lobby with no queue"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Brighten one phone screen buying two seats"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Grow the overnight ticket counter and flash the definition"
+          }
+        ]
+      },
+      "voiceover_script": "Aurora Picturehouse has a problem. Its box office closes at ten, yet customers want tickets in the middle of the night. So the owner moves sales online. That is ecommerce, the buying and selling of goods and services over the internet. On a phone or computer, shoppers browse, choose and pay, and orders keep arriving around the clock. Here is one midnight order, step by step.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "ecommerce",
+        "online shopping",
+        "online ticketing"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Click To Seat: Online Ticketing",
+      "on_screen_labels": [
+        "Choose film and showtime",
+        "Pick two seats on the screen map",
+        "Pay by card in the app",
+        "E-ticket with a code to scan"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_flow_with_four_connected_steps",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "select",
+            "label": "Film and showtime",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "seats",
+            "label": "Seat map choice",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "flow_node",
+            "id": "pay",
+            "label": "Card payment",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "eticket",
+            "label": "E-ticket code",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_four_flow_steps",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Light up the film and showtime node first"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Animate two seats turning green on the screen map"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Pass through payment and pop the e-ticket code on the phone"
+          }
+        ]
+      },
+      "voiceover_script": "Online ticketing is one of the clearest examples of ecommerce. A customer opens the Aurora app, chooses tonight's film and showtime, then picks two seats on the screen map. Payment goes through by card. An e-ticket arrives at once with a code a scanner reads at the door. Aurora sells seats before the box office opens, with no queue and no member of staff on the counter.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "online ticketing",
+        "ecommerce",
+        "customer convenience"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Three Faces Of Ecommerce",
+      "on_screen_labels": [
+        "Online shopping: goods from a website",
+        "Online ticketing: seats and travel passes",
+        "Internet banking: check and pay on a computer",
+        "Mobile banking: the same jobs on a phone"
+      ],
+      "animation_directives": {
+        "layout": "three_column_split_with_icons_and_bottom_panel",
+        "elements": [
+          {
+            "type": "column_panel",
+            "id": "shopping",
+            "label": "Online shopping",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "column_panel",
+            "id": "ticketing",
+            "label": "Online ticketing",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "column_panel",
+            "id": "banking",
+            "label": "Mobile and internet banking",
+            "color": "#16A085"
+          },
+          {
+            "type": "highlight_box",
+            "id": "common",
+            "label": "All trade over the internet",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "pan_across_the_three_columns_then_settle_on_banking",
+        "visual_beats": [
+          {
+            "at_sec": 51,
+            "directive": "Rise the shopping column with a gift card and popcorn bucket"
+          },
+          {
+            "at_sec": 60,
+            "directive": "Rise the ticketing column with cinema and coach seats"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Rise the banking column showing a balance and a supplier payment"
+          }
+        ]
+      },
+      "voiceover_script": "Ecommerce takes several shapes, so learn three examples. First, online shopping, where customers order goods from a website, such as Aurora's shop selling popcorn buckets and gift cards. Second, online ticketing for cinema seats, coaches or events. Third is banking online. Internet banking means using a computer to check a balance and pay bills, while mobile banking does the same jobs on a phone.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "online shopping",
+        "online ticketing",
+        "mobile banking",
+        "internet banking"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 101,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "A Full Day Of Trading",
+      "on_screen_labels": [
+        "02:00 midnight ticket sale",
+        "07:30 owner pays a supplier in the app",
+        "12:00 gift card order placed",
+        "20:40 seats booked from two towns away"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_24_hour_timeline_with_four_event_markers",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "early",
+            "label": "02:00 ticket sold",
+            "color": "#6C3483"
+          },
+          {
+            "type": "timeline_node",
+            "id": "morning",
+            "label": "07:30 banking app payment",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_node",
+            "id": "midday",
+            "label": "12:00 online shop order",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_node",
+            "id": "evening",
+            "label": "20:40 seats booked",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "steady_left_to_right_scan_along_the_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Draw the timeline from midnight to midnight"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Pop the two night markers while the lobby stays dark"
+          },
+          {
+            "at_sec": 94,
+            "directive": "Pop the banking payment marker and a small balance tick"
+          }
+        ]
+      },
+      "voiceover_script": "Follow one ordinary day. At two in the morning tickets sell. By half past seven, Aurora's manager has checked the bank balance on a phone and paid a supplier in the banking app. At noon a gift card order lands. In the evening, seats are booked from two towns away. Ecommerce trading never pauses for a break.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "ecommerce",
+        "online ticketing",
+        "mobile banking",
+        "online shopping"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 101,
+      "end_sec": 126,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Why Businesses Like It",
+      "on_screen_labels": [
+        "Counter open: 12 x 7 = 84 hours",
+        "App open: 24 x 7 = 168 hours",
+        "Extra trading hours: 84",
+        "Reach beyond the town"
+      ],
+      "animation_directives": {
+        "layout": "two_bar_comparison_with_running_hour_counters",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "counter_bar",
+            "label": "Box office hours",
+            "color": "#7FB3D5",
+            "series": [
+              84
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "app_bar",
+            "label": "App hours",
+            "color": "#1F6FEB",
+            "series": [
+              168
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "extra_hours",
+            "label": "Extra trading hours",
+            "color": "#2E8B57",
+            "from": 84,
+            "to": 168,
+            "suffix": " hours"
+          },
+          {
+            "type": "map_pin_cluster",
+            "id": "reach",
+            "label": "Buyers from other towns",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tilt_up_the_rising_app_bar_then_pull_back_to_both_bars",
+        "visual_beats": [
+          {
+            "at_sec": 101,
+            "directive": "Build the grey counter bar to eighty-four hours"
+          },
+          {
+            "at_sec": 110,
+            "directive": "Grow the blue app bar to one hundred sixty-eight hours"
+          },
+          {
+            "at_sec": 119,
+            "directive": "Shade the gap as eighty-four extra hours and scatter map pins"
+          }
+        ]
+      },
+      "voiceover_script": "Now the business case, and it starts with hours. A counter open twelve hours a day trades for eighty-four hours a week, because twelve times seven is eighty-four. An app is open every hour, so twenty-four times seven gives one hundred sixty-eight. The website adds eighty-four trading hours without staffing a counter. Aurora also reaches buyers well beyond the town, because a screen has no doorway.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "ecommerce advantages",
+        "wider market",
+        "trading hours",
+        "lower costs"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 126,
+      "end_sec": 151,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Businesses: Upsides And Pitfalls",
+      "on_screen_labels": [
+        "Trade around the clock, wider market",
+        "Less rent and fewer counter staff",
+        "Secure website build and upkeep cost money",
+        "Crashes, data loss and fierce price comparison"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Always open and wider reach",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Website, security and downtime costs",
+            "color": "#C0392B"
+          },
+          {
+            "type": "rival_icons",
+            "id": "competition",
+            "label": "Rivals one click away",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh both sides",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 126,
+            "directive": "Fill the green panel with a clock and map pins"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Fill the red panel with a hosting bill and a warning icon"
+          },
+          {
+            "at_sec": 145,
+            "directive": "Tilt the balance scale as rival shop icons appear"
+          }
+        ]
+      },
+      "voiceover_script": "Ecommerce is not all good news. On the plus side, a business trades around the clock, reaches customers far from its town and saves on rent and counter staff for some sales. On the minus side, building and maintaining a secure website costs money. If the seat map crashes during a big release, those orders vanish. Card details attract hackers, and a rival shop is one click away.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "ecommerce advantages",
+        "ecommerce disadvantages",
+        "competition",
+        "business costs"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 151,
+      "end_sec": 176,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Why Customers Click",
+      "on_screen_labels": [
+        "Search from the sofa at any hour",
+        "Compare prices and showtimes in seconds",
+        "Order and pay in a few taps",
+        "Code or parcel arrives, no journey"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_funnel_narrowing_top_to_bottom",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "browse",
+            "label": "Browse any time",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "compare",
+            "label": "Compare choice and price",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "order",
+            "label": "Order and pay",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "receive",
+            "label": "Instant code or delivery",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "vertical_dolly_down_through_the_funnel_stages",
+        "visual_beats": [
+          {
+            "at_sec": 151,
+            "directive": "Open the wide funnel top with a sofa and phone"
+          },
+          {
+            "at_sec": 161,
+            "directive": "Narrow to two rival price cards being compared"
+          },
+          {
+            "at_sec": 170,
+            "directive": "Close at the funnel mouth with a ticket code and a parcel"
+          }
+        ]
+      },
+      "voiceover_script": "Customers have their own reasons. Convenience comes first, because buying from the sofa at any hour saves travel and parking. Choice comes second, since a website lists far more films, seats and products than a shelf. Comparison comes third, because two rival prices are a few taps apart. Reviews left by other buyers add confidence, and the code or parcel arrives without a journey.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "ecommerce advantages",
+        "customer convenience",
+        "choice",
+        "price comparison"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 176,
+      "end_sec": 201,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Customers: Pleasure And Risk",
+      "on_screen_labels": [
+        "No chance to touch or try first",
+        "Delivery charge and a day of waiting",
+        "Card details shared with a website",
+        "Nobody there to ask for advice"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_easy_right_frustrating",
+        "elements": [
+          {
+            "type": "comparison_card",
+            "id": "easy",
+            "label": "Quick, any time, wide choice",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "comparison_card",
+            "id": "try",
+            "label": "Cannot examine the goods",
+            "color": "#C0392B"
+          },
+          {
+            "type": "comparison_card",
+            "id": "delivery",
+            "label": "Postage wait and cost",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "comparison_card",
+            "id": "security",
+            "label": "Payment security worries",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "split_slide_from_the_green_side_to_the_red_side",
+        "visual_beats": [
+          {
+            "at_sec": 176,
+            "directive": "Show the happy left side with a quick checkout"
+          },
+          {
+            "at_sec": 186,
+            "directive": "Slide in a parcel arriving a day late and too small"
+          },
+          {
+            "at_sec": 195,
+            "directive": "Flash a padlock icon and an empty shop floor with no assistant"
+          }
+        ]
+      },
+      "voiceover_script": "Yet customers meet frustration online too. Goods cannot be touched, tried on or examined before ordering, so what arrives may disappoint. Delivery adds a charge and a day of waiting, and a parcel may go missing. Some shoppers hesitate to share card details with a website. Finally, no assistant stands there to answer a question or show the item in another colour.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "ecommerce disadvantages",
+        "delivery",
+        "payment security",
+        "customer service"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 201,
+      "end_sec": 226,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Break The Chain Of Disappointment",
+      "on_screen_labels": [
+        "Seat map freezes at peak time",
+        "Impatient customer books at a rival app",
+        "Lost sale and damaged reputation",
+        "Fix: test the site, secure payments, fast replies"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_with_a_repair_branch",
+        "elements": [
+          {
+            "type": "chain_link",
+            "id": "fault",
+            "label": "Website freezes",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_link",
+            "id": "switch",
+            "label": "Customer switches rival",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_link",
+            "id": "loss",
+            "label": "Sales and trust fall",
+            "color": "#6C3483"
+          },
+          {
+            "type": "repair_node",
+            "id": "fix",
+            "label": "Testing, security, fast support",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "follow_the_chain_links_then_swivel_to_the_repair_branch",
+        "visual_beats": [
+          {
+            "at_sec": 201,
+            "directive": "Snap the first chain link as the seat map stops"
+          },
+          {
+            "at_sec": 211,
+            "directive": "Run the customer icon across to a rival app"
+          },
+          {
+            "at_sec": 220,
+            "directive": "Grow the green repair branch and re-link the chain"
+          }
+        ]
+      },
+      "voiceover_script": "These downsides form chains worth breaking. If Aurora's seat map freezes at the busiest hour, an impatient customer books at a rival app instead. The sale is lost and trust slips with it. So a business tests its site before a big release, uses a secure payment system and answers online queries fast. Customers who are helped quickly often return, and the chain runs the other way.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "ecommerce disadvantages",
+        "technical problems",
+        "payment security",
+        "customer trust"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 226,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Count The Extra Hours",
+      "on_screen_labels": [
+        "Three examples: shopping, ticketing, banking",
+        "Advantage: trade 24 hours, wider reach",
+        "Drawback: cost, crashes, security, no advice",
+        "Question: 12 x 7 or 24 x 7?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Counter 12 hours a day, app open always",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Extra hours each week",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 84,
+            "suffix": " hours"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 226,
+            "directive": "Display the two trading hour totals"
+          },
+          {
+            "at_sec": 235,
+            "directive": "Light up the correct option and grow its bar"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Restate the three ecommerce example columns"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test the numbers. Aurora's box office is open twelve hours a day, seven days a week, so the counter trades for eighty-four hours. Its app sells tickets around the clock, so it is open one hundred sixty-eight hours. That is eighty-four extra hours a week. Name the three examples of ecommerce, one advantage for a customer and one drawback for the business, before you lock in.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "ecommerce",
+        "trading hours",
+        "ecommerce advantages"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Aurora Picturehouse's box office is open twelve hours a day, seven days a week, while its app sells tickets around the clock. How many extra trading hours a week does the app give the business?",
+    "options": [
+      "84 hours",
+      "168 hours",
+      "12 hours",
+      "24 hours"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A grey bar labelled twelve times seven rises to eighty-four hours beside a blue bar labelled twenty-four times seven rising to one hundred sixty-eight hours. The gap above the grey bar then fills green and is labelled the extra eighty-four hours, with a small note reminding viewers that an app trades around the clock without staff at a counter."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

@@ -1,0 +1,698 @@
+{
+  "video_id": "VID_U4_0301",
+  "unit_number": 4,
+  "unit_title": "Unit 4: Operations management",
+  "chapter_code": "4.3.1",
+  "chapter_title": "Methods of sustainable production of goods and services",
+  "video_title": "Going Green on the Production Line",
+  "target_duration_sec": 240,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify the methods of sustainable production of goods and services: renewable energy, using fewer resources and producing less waste, reusing, recycling, environmentally friendly products and environmentally friendly packaging",
+    "Explain how each method changes the way a business produces its goods and services",
+    "Distinguish reusing from recycling in a production context",
+    "Assess the advantages and disadvantages for a business of becoming more sustainable"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "What Sustainable Production Means",
+      "on_screen_labels": [
+        "Terra Roast: roastery and two cafes",
+        "Problem: rising bills, 25 bins a month",
+        "Fewer resources, less waste",
+        "Five methods to examine"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "roastery",
+            "label": "Terra Roast roastery and cafes",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "paired_icons",
+            "id": "goods_services",
+            "label": "Coffee bags and cafe service",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "problem",
+            "label": "Rising energy bill, 25 bins a month",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_street_frontage_to_roasting_drum",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the roastery and a busy cafe counter"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Grow the bill bar and stack 25 landfill bins"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Flash the definition box and the five method chips"
+          }
+        ]
+      },
+      "voiceover_script": "Meet Terra Roast, a coffee roastery with two busy cafes. Its electricity bill and its landfill bins keep climbing, so the owner has changed how she produces. Sustainable production means making goods and services while using fewer resources and creating less waste. You'll see five methods, then decide whether they paid off.",
+      "word_count": 52,
+      "syllabus_concepts_tagged": [
+        "sustainable production",
+        "goods",
+        "services",
+        "methods of sustainable production"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Method 1: Renewable Energy",
+      "on_screen_labels": [
+        "Electricity: £1,200 a month",
+        "Solar panels plus renewable electricity",
+        "Bill cut by a third to £800",
+        "Saves £400 a month"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_energy_flow_from_source_to_output",
+        "elements": [
+          {
+            "type": "energy_node",
+            "id": "sun",
+            "label": "Sunlight and wind",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_arrow",
+            "id": "to_roaster",
+            "label": "Power to the roaster and cafes",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "cost_bar",
+            "id": "old_bill",
+            "label": "Grid bill £1,200 a month",
+            "color": "#C0392B",
+            "from": 1200,
+            "to": 1200,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "new_bill",
+            "label": "New monthly bill",
+            "color": "#2E8B57",
+            "from": 1200,
+            "to": 800,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_energy_flow_then_down_to_the_bill",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Light the sun node and grow panels across the roof"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Run energy along the arrow to the roasting drum"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Drop the bill counter from 1,200 to 800"
+          }
+        ]
+      },
+      "voiceover_script": "Method one is renewable energy. The roastery and its two cafes spend one thousand two hundred pounds a month on electricity. Terra Roast fits solar panels on the roof and switches to renewable electricity. The bill falls by a third, to eight hundred pounds, saving four hundred a month. Power now comes from sunlight and wind rather than fuel that runs out.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "renewable energy",
+        "sustainable production",
+        "energy costs"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 72,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Reusing Is Not Recycling",
+      "on_screen_labels": [
+        "Reusing: same item used again",
+        "Deposit cup washed and refilled",
+        "Recycling: material broken down and remade",
+        "Cardboard pulped into new boxes"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_two_closed_loops_side_by_side",
+        "elements": [
+          {
+            "type": "loop_cycle",
+            "id": "reuse_loop",
+            "label": "Cup, wash, refill, return",
+            "color": "#16A085"
+          },
+          {
+            "type": "product_card",
+            "id": "deposit_cup",
+            "label": "Reusable cup with £1 deposit",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "loop_cycle",
+            "id": "recycle_loop",
+            "label": "Box, pulp, press, new box",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "key_test",
+            "label": "Recycling destroys the old shape",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "split_wipe_from_left_loop_to_right_loop_then_hold_both",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Spin the left cup loop and label it reusing"
+          },
+          {
+            "at_sec": 57,
+            "directive": "Spin the right loop and melt the box shape at the mill"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Underline the test: broken down and remade"
+          }
+        ]
+      },
+      "voiceover_script": "Methods two and three sound alike but they differ. Reusing means using the same item again with little change: a customer pays a one pound deposit on a sturdy cup, drinks, then returns it to be washed and refilled. Recycling is different, because the material is broken down and made anew. Torn cardboard boxes go to a mill, are pulped and pressed into fresh boxes.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "reusing",
+        "recycling",
+        "sustainable production"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 72,
+      "end_sec": 98,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Method 4: Fewer Resources, Less Waste",
+      "on_screen_labels": [
+        "Weigh the waste first",
+        "Spillage and stale food are the losses",
+        "Smaller bean lots, grind per shift",
+        "Landfill bins: 25 a month to 10"
+      ],
+      "animation_directives": {
+        "layout": "four_step_causal_chain_with_measuring_scale_and_bins",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "measure",
+            "label": "Weigh waste weekly",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "flow_arrow",
+            "id": "cause",
+            "label": "Find spillage and stale stock",
+            "color": "#6C3483"
+          },
+          {
+            "type": "work_station",
+            "id": "change",
+            "label": "Smaller lots, grind per shift",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "bins",
+            "label": "Landfill bins each month",
+            "color": "#C0392B",
+            "from": 25,
+            "to": 10,
+            "suffix": " bins"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_along_the_chain_then_zoom_the_falling_bin_counter",
+        "visual_beats": [
+          {
+            "at_sec": 72,
+            "directive": "Place the scale and show a weekly waste tally"
+          },
+          {
+            "at_sec": 82,
+            "directive": "Link cause to the two changes in method"
+          },
+          {
+            "at_sec": 92,
+            "directive": "Empty fifteen bins and shrink the counter to ten"
+          }
+        ]
+      },
+      "voiceover_script": "Method four is using fewer resources and producing less waste. Terra Roast weighs what it throws away each week, and spilled coffee grounds and stale bakery items turn out to be the biggest losses. So it orders beans in smaller lots and grinds only what the shift needs. Waste sent to landfill falls from twenty five bins a month to ten.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "fewer resources",
+        "less waste",
+        "sustainable production"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 98,
+      "end_sec": 122,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Method 5: Environmentally Friendly Products",
+      "on_screen_labels": [
+        "Fewer materials used?",
+        "Repairable or refillable?",
+        "Packaging recyclable?",
+        "Will customers buy it?"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_filter_funnel_with_rejected_and_accepted_ideas",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "materials",
+            "label": "Uses fewer materials",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "refill",
+            "label": "Repairable or refillable",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "pack",
+            "label": "Packaging recyclable",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "product_card",
+            "id": "bottle",
+            "label": "Refillable glass bottle passes",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "top_down_follow_through_the_funnel_stages",
+        "visual_beats": [
+          {
+            "at_sec": 98,
+            "directive": "Drop four product ideas into the funnel mouth"
+          },
+          {
+            "at_sec": 107,
+            "directive": "Reject two ideas at the stages they fail"
+          },
+          {
+            "at_sec": 115,
+            "directive": "Release the glass bottle and a refill service at the base"
+          }
+        ]
+      },
+      "voiceover_script": "Method five is producing environmentally friendly goods and services. Each new idea passes a design funnel: does it use fewer materials, can it be repaired or refilled, can its packaging be recycled, and will customers pay for it? Ideas that fail a test are rejected. So Terra Roast sells cold coffee in a refillable glass bottle and fills customers' own containers on subscription.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "environmentally friendly products",
+        "sustainable production",
+        "services"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 122,
+      "end_sec": 148,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Environmentally Friendly Packaging",
+      "on_screen_labels": [
+        "Step 1: drop foil lined bags",
+        "Step 2: single material pouch",
+        "Step 3: cafe refill station, 50p off",
+        "Step 4: boxes collected and reused"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_packaging_roadmap_with_four_time_markers",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "t1",
+            "label": "Foil lined bag removed",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "t2",
+            "label": "Recyclable single material pouch",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "t3",
+            "label": "Refill station in both cafes",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "t4",
+            "label": "Delivery boxes taken back",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "steady_side_tracking_along_the_roadmap",
+        "visual_beats": [
+          {
+            "at_sec": 122,
+            "directive": "Cross out the foil lined bag at marker one"
+          },
+          {
+            "at_sec": 132,
+            "directive": "Snap the new pouch into place and tag it recyclable"
+          },
+          {
+            "at_sec": 142,
+            "directive": "Show a customer filling her own jar and saving fifty pence"
+          }
+        ]
+      },
+      "voiceover_script": "Packaging gets its own makeover in four steps. First, Terra Roast drops foil lined bags, whose layers are hard to separate. Second, it switches to a single material pouch that household recycling accepts. Third, both cafes open a refill station where customers bring a jar and save fifty pence. Fourth, online orders travel in boxes that staff collect back and reuse.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "environmentally friendly packaging",
+        "reusing",
+        "recycling"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 148,
+      "end_sec": 172,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Cost Now, Savings Later",
+      "on_screen_labels": [
+        "Solar panels: £4,800 up front",
+        "Savings grow £400 a month",
+        "Lines meet at month 12",
+        "After month 12 the saving is kept"
+      ],
+      "animation_directives": {
+        "layout": "two_line_chart_revealed_over_twelve_months",
+        "elements": [
+          {
+            "type": "line_chart",
+            "id": "spend",
+            "label": "One-off spend of £4,800",
+            "color": "#C0392B",
+            "series": [
+              4800,
+              4800
+            ]
+          },
+          {
+            "type": "line_chart",
+            "id": "savings",
+            "label": "Cumulative savings",
+            "color": "#2E8B57",
+            "series": [
+              0,
+              4800
+            ]
+          },
+          {
+            "type": "highlight_box",
+            "id": "cross",
+            "label": "Savings match spend at month 12",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "axis",
+            "id": "months",
+            "label": "Months 1 to 12",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "draw_along_the_time_axis_then_lift_to_the_crossing_point",
+        "visual_beats": [
+          {
+            "at_sec": 148,
+            "directive": "Jump the red spend line straight to 4,800"
+          },
+          {
+            "at_sec": 157,
+            "directive": "Draw the green savings line upward by 400 each month"
+          },
+          {
+            "at_sec": 166,
+            "directive": "Ring the crossing point at month 12"
+          }
+        ]
+      },
+      "voiceover_script": "The money problem? Panels and installation cost four thousand eight hundred pounds up front, so costs jump on day one. Savings arrive slowly at four hundred pounds a month. Watch the lines meet: after twelve months cumulative savings reach four thousand eight hundred pounds, exactly what was spent. From month thirteen, Terra Roast keeps that four hundred.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "sustainable production",
+        "renewable energy",
+        "disadvantages of becoming more sustainable"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 172,
+      "end_sec": 198,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Advantages Versus Disadvantages",
+      "on_screen_labels": [
+        "Advantage: lower resource and waste costs",
+        "Advantage: better image, loyal customers",
+        "Disadvantage: heavy outlay and retraining",
+        "Disadvantage: greener materials cost more"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Cheaper to run, less waste billed",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "pro_image",
+            "label": "Image improves, loyalty grows",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Heavy outlay, retraining, lost selling time",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh both sides for this business",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_panels_then_zoom_onto_the_balance_scale",
+        "visual_beats": [
+          {
+            "at_sec": 172,
+            "directive": "Stack the two green advantage panels"
+          },
+          {
+            "at_sec": 182,
+            "directive": "Stack the two red disadvantage panels"
+          },
+          {
+            "at_sec": 192,
+            "directive": "Tilt the scale and show neither side is empty"
+          }
+        ]
+      },
+      "voiceover_script": "Weigh both sides. Advantages: Terra Roast buys less energy and fewer materials, pays less for waste collection, so running costs fall, and a responsible image builds loyalty. Disadvantages: the outlay is heavy, change takes time and training, and greener materials often cost more than plain plastic. A higher price may push some buyers to a cheaper rival.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "advantages of becoming more sustainable",
+        "disadvantages of becoming more sustainable",
+        "sustainable production"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 198,
+      "end_sec": 220,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Terra Roast One Year On",
+      "on_screen_labels": [
+        "Landfill bins 25 to 10 a month",
+        "Electricity £1,200 to £800 a month",
+        "Six in ten cafe drinks refillable",
+        "Goods and services both changed"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_with_three_switchable_measures",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "bins",
+            "label": "Landfill bins",
+            "color": "#C0392B",
+            "series": [
+              25,
+              10
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "power",
+            "label": "Monthly electricity",
+            "color": "#1F6FEB",
+            "series": [
+              1200,
+              800
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "cups",
+            "label": "Cafe drinks on refill",
+            "color": "#16A085",
+            "from": 0,
+            "to": 6,
+            "suffix": " in 10"
+          },
+          {
+            "type": "lever_panel",
+            "id": "levers",
+            "label": "Five sustainable methods",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_three_bars_as_each_measure_settles",
+        "visual_beats": [
+          {
+            "at_sec": 198,
+            "directive": "Build the bins pair and shrink the second bar"
+          },
+          {
+            "at_sec": 206,
+            "directive": "Build the electricity pair from 1,200 to 800"
+          },
+          {
+            "at_sec": 214,
+            "directive": "Count six refill cups lighting up in the cafe"
+          }
+        ]
+      },
+      "voiceover_script": "One year on, the scorecard shows landfill bins falling from twenty five to ten a month, the electricity bill from one thousand two hundred to eight hundred pounds, and six in ten drinks sold in the cafes leaving in a reusable cup or a customer's own container. Both goods and services are produced differently now, and savings have covered the spend.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "less waste",
+        "renewable energy",
+        "reusing",
+        "sustainable production"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 220,
+      "end_sec": 240,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Reusing Or Recycling?",
+      "on_screen_labels": [
+        "Recycling breaks material down",
+        "Reusing keeps the item",
+        "Boxes pulped into new boxes",
+        "Cups washed and refilled"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which action is recycling?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four Terra Roast actions",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "loop_cycle",
+            "id": "answer_loop",
+            "label": "Box to pulp to new box",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "reason",
+            "label": "Old shape destroyed",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_all_four",
+        "visual_beats": [
+          {
+            "at_sec": 220,
+            "directive": "Display the four action cards in a row"
+          },
+          {
+            "at_sec": 228,
+            "directive": "Dim the three reusing or energy cards"
+          },
+          {
+            "at_sec": 235,
+            "directive": "Light the box card and run its pulping loop"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. Which Terra Roast action is recycling rather than reusing? Keep the test in mind: recycling breaks material down and makes something new, while reusing keeps the item almost as it was. So discount the cup, the bottle and the panels, and pick the action that destroys the old shape.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "recycling",
+        "reusing",
+        "sustainable production"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Which action by Terra Roast is the clearest example of recycling rather than reusing?",
+    "options": [
+      "Washing deposit cups and refilling them in the cafes",
+      "Pulping torn cardboard boxes and pressing them into new boxes",
+      "Serving cold coffee in a refillable glass bottle",
+      "Fitting solar panels so the roaster runs on sunlight"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "The winning card animates into a mill: a box opens, is pulped into grey fibres and pressed into a brand new box while a green Recycling tag appears. The cup and bottle cards fade out with a 'Reusing: same item again' label, and the panel card fades with a 'Renewable energy' label, so only one action shows material broken down and remade."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

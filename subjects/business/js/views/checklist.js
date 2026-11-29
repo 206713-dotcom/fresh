@@ -327,6 +327,9 @@
         (visualLabel
           ? button(icon("image", 16) + " " + EC.esc(visualLabel), "open-visual", "checklist-secondary", 'data-section="' + EC.esc(section.code) + '"')
           : "") +
+        (section.code === "1"
+          ? button(icon("image", 16) + " Factors of production diagram", "open-factors", "checklist-secondary")
+          : "") +
         button("Practise exam questions " + icon("arrowRight", 15), "practice-section", "checklist-secondary", 'data-section="' + EC.esc(section.code) + '"') +
       "</div>";
 
@@ -345,9 +348,6 @@
       html += '<div id="' + topicId + '" class="checklist-topic-body"' + (isOpen ? "" : " hidden") + ">";
       if (isOpen) {
         html += '<div class="checklist-topic-actions">' +
-          (topic.code === "1.1"
-            ? button(icon("image", 15) + " Factors of production diagram", "open-factors", "checklist-secondary")
-            : "") +
           button("Practise exam questions " + icon("arrowRight", 15), "practice-topic", "checklist-secondary",
             'data-section="' + EC.esc(section.code) + '" data-topic="' + EC.esc(topic.code) + '"') +
         "</div>";
@@ -355,7 +355,15 @@
           var points = subtopic.points.filter(function (p) { return visibleIds.hasOwnProperty(p.id); });
           if (!points.length) return;
           html += '<div class="checklist-subtopic">' +
-            "<h4><span>" + EC.esc(subtopic.code) + "</span>" + EC.esc(subtopic.title) + "</h4><ul>";
+            "<h4><span>" + EC.esc(subtopic.code) + "</span>" + EC.esc(subtopic.title) + "</h4>";
+          var vc = String(subtopic.code || "").split(".");
+          if (vc.length === 3 && /^\d+$/.test(vc[0]) && /^\d+$/.test(vc[1]) && /^\d+$/.test(vc[2])) {
+            var vid = "VID_U" + vc[0] + "_" + ("0" + vc[1]).slice(-2) + ("0" + vc[2]).slice(-2);
+            html += '<div class="checklist-video-link mt-2 mb-2" style="margin:8px 0 12px">' +
+              '<button type="button" data-act="watch-point-video" data-id="' + EC.esc(vid) + '" style="border:1px solid #0F2042;border-radius:.6rem;padding:7px 12px;font:650 .78rem/1 var(--font-mono,monospace);color:#0F2042;background:transparent;cursor:pointer">Watch concept video</button>' +
+              "</div>";
+          }
+          html += "<ul>";
           points.forEach(function (p) {
             html += '<li class="checklist-point">' +
               "<p>" + EC.esc(p.text) + "</p>" +
@@ -1545,7 +1553,13 @@
       var act = target.getAttribute("data-act");
       var id = target.getAttribute("data-id");
       var value = target.getAttribute("data-value");
-      if (act === "rate") {
+      if (act === "watch-point-video") {
+        EC.load("syllabus_videos").then(function (data) {
+          var found = null;
+          ((data && data.videos) || []).forEach(function (v) { if (v.video_id === id) found = v; });
+          if (found && window.ECBizVideo && ECBizVideo.openObject) ECBizVideo.openObject(found);
+        }).catch(function () {});
+      } else if (act === "rate") {
         rate(id, value);
       } else if (act === "recall") {
         if (byId[id]) startRecall([byId[id]]);

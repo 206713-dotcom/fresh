@@ -1,0 +1,714 @@
+{
+  "video_id": "VID_U6_0301",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.3.1",
+  "chapter_title": "Environmental issues",
+  "video_title": "When the Lake Began to Fall",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe how business activity can negatively affect the environment, including pollution and depletion of resources",
+    "Explain why businesses may respond to the environmental damage they cause, such as improved reputation and increased sales",
+    "Outline how businesses may respond to the environmental effects of their activity",
+    "Assess the effects of legal controls on how, what and where to produce or sell, and on costs"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 25,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "A Bottling Plant and a Shrinking Lake",
+      "on_screen_labels": [
+        "Tarnside Spring Water",
+        "60,000 litres drawn a week",
+        "Fumes from diesel lorries",
+        "Plastic filling landfill"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_lake",
+            "id": "lake",
+            "label": "Tarnside lake",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "abstraction",
+            "label": "Litres drawn this week",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 60000,
+            "suffix": " litres"
+          },
+          {
+            "type": "icon_lorry",
+            "id": "fleet",
+            "label": "Diesel delivery fleet",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_landfill",
+            "id": "waste",
+            "label": "Bottles sent to landfill",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "slow_drone_descent_from_hills_onto_the_bottling_plant",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Reveal the hill lake and the plant beside it"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Drop the waterline and run the abstraction counter upward"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Slide a fume trail from the lorries and stack landfill bottles"
+          }
+        ]
+      },
+      "voiceover_script": "Tarnside Spring Water bottles water from a lake in the hills. It draws sixty thousand litres of that lake water every week, and the waterline is falling. Empty bottles pile up in landfill, rinse water runs into the stream and diesel lorries trail fumes down the valley. Every stage of making and delivering the water leaves the environment worse. This is how business activity can negatively affect the environment.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "business activity",
+        "pollution",
+        "depletion of resources"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 25,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Three Ways Business Activity Damages the Environment",
+      "on_screen_labels": [
+        "Pollution of water, air and land",
+        "Depletion of finite resources",
+        "Waste from packaging",
+        "Damage from transport"
+      ],
+      "animation_directives": {
+        "layout": "central_business_activity_node_with_three_branch_paths",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "activity",
+            "label": "Business activity",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "outcome_card",
+            "id": "pollution",
+            "label": "Pollution",
+            "color": "#C0392B"
+          },
+          {
+            "type": "outcome_card",
+            "id": "depletion",
+            "label": "Depletion of resources",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "outcome_card",
+            "id": "waste",
+            "label": "Waste and transport fumes",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "steady_pull_back_from_the_node_to_the_three_branches",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Place the business activity node at the centre"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Grow the pollution branch with river, chimney and landfill icons"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Grow the depletion and waste branches, then underline both headings"
+          }
+        ]
+      },
+      "voiceover_script": "Business activity damages the environment in three main ways. First is pollution. Dirty water can enter rivers, smoke and fumes foul the air and waste piles up on land. Second is the depletion of resources. Pumping lake water and using up oil, timber and minerals consumes resources that cannot be replaced quickly. Third is waste, because packaging is often thrown away after a single use.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "pollution",
+        "depletion of resources",
+        "waste"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 75,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Depletion in Numbers: Output Doubles",
+      "on_screen_labels": [
+        "Output: 20,000 to 40,000 bottles a week",
+        "1.5 litres of lake water per bottle",
+        "30,000 to 60,000 litres a week",
+        "Lake level falling"
+      ],
+      "animation_directives": {
+        "layout": "twin_bar_chart_with_falling_line_overlay",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "output_bars",
+            "label": "Bottles per week",
+            "color": "#1F6FEB",
+            "series": [
+              20000,
+              40000
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "water_bars",
+            "label": "Litres drawn per week",
+            "color": "#16A085",
+            "series": [
+              30000,
+              60000
+            ]
+          },
+          {
+            "type": "line_overlay",
+            "id": "lake_line",
+            "label": "Lake level",
+            "color": "#C0392B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "plastic_tonnes",
+            "label": "Tonnes of plastic a week",
+            "color": "#E8A33D",
+            "from": 1.5,
+            "to": 3,
+            "suffix": " tonnes"
+          }
+        ],
+        "camera_motion": "pan_right_along_the_rising_bars_then_tilt_down_the_lake_line",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Build the two output bars at twenty and forty thousand"
+          },
+          {
+            "at_sec": 59,
+            "directive": "Stack the water bars at thirty and sixty thousand litres"
+          },
+          {
+            "at_sec": 68,
+            "directive": "Slide the lake level line down as the plastic counter reaches three"
+          }
+        ]
+      },
+      "voiceover_script": "Watch depletion at Tarnside. Weekly output doubled from twenty thousand bottles to forty thousand. Each bottle takes one point five litres, so abstraction jumped from thirty thousand litres to sixty thousand litres a week. The bars climb as the lake level slides down, and plastic use rose from one and a half tonnes to three tonnes a week. Growing sales meant using far more of the lake.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "depletion of resources",
+        "business activity",
+        "environment"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 75,
+      "end_sec": 100,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Pollution Rises With the Delivery Fleet",
+      "on_screen_labels": [
+        "Fleet: 4 diesel lorries to 8",
+        "1.2 tonnes of gases per lorry a month",
+        "4.8 to 9.6 tonnes of gases a month",
+        "3 tonnes of plastic a week to landfill"
+      ],
+      "animation_directives": {
+        "layout": "rising_curve_with_rolling_fleet_icons",
+        "elements": [
+          {
+            "type": "curve",
+            "id": "fumes_curve",
+            "label": "Tonnes of gases a month",
+            "color": "#C0392B"
+          },
+          {
+            "type": "icon_lorry",
+            "id": "lorry_four",
+            "label": "Four lorries",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_lorry",
+            "id": "lorry_eight",
+            "label": "Eight lorries",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "landfill",
+            "label": "Three tonnes of plastic a week",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "glide_up_the_curve_as_extra_lorries_roll_in",
+        "visual_beats": [
+          {
+            "at_sec": 75,
+            "directive": "Draw axes for fleet size and tonnes of gases"
+          },
+          {
+            "at_sec": 84,
+            "directive": "Reveal the curve climbing from four point eight to nine point six tonnes"
+          },
+          {
+            "at_sec": 93,
+            "directive": "Anchor a landfill block at three plastic tonnes a week"
+          }
+        ]
+      },
+      "voiceover_script": "Now follow the pollution. When output doubled, so did deliveries. The fleet grew from four diesel lorries to eight, and each lorry releases about one point two tonnes of harmful gases a month. Four point eight tonnes a month becomes nine point six tonnes. About three tonnes of plastic leaves the plant every week too, and most of it is buried on a landfill site.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "pollution",
+        "waste",
+        "environmental damage"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 100,
+      "end_sec": 125,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "How a Business May Respond: Same Plant, Two Methods",
+      "on_screen_labels": [
+        "Before: raw discharge, new plastic",
+        "After: water filtered and returned",
+        "After: recycled bottles, reused crates",
+        "After: electric vans replace diesel"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_before_right_after",
+        "elements": [
+          {
+            "type": "compare_panel",
+            "id": "before",
+            "label": "The old method",
+            "color": "#C0392B"
+          },
+          {
+            "type": "compare_panel",
+            "id": "after",
+            "label": "The changed method",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_pipe",
+            "id": "pipe",
+            "label": "Filtered outlet",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "icon_van",
+            "id": "van",
+            "label": "Electric van",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "wipe_from_the_left_panel_to_the_right_panel",
+        "visual_beats": [
+          {
+            "at_sec": 100,
+            "directive": "Show the old line with an open discharge pipe and new plastic"
+          },
+          {
+            "at_sec": 109,
+            "directive": "Wipe to the changed line and light up the filter and return pipe"
+          },
+          {
+            "at_sec": 118,
+            "directive": "Swap a diesel lorry for an electric van and stack reused crates"
+          }
+        ]
+      },
+      "voiceover_script": "Here is the same plant, changed. On the left, Tarnside draws raw lake water, moulds new plastic and runs diesel lorries. On the right, it filters water before returning it to the stream, bottles in recycled plastic, reuses its delivery crates and swaps two lorries for electric vans. Nothing about the drink changed, yet less water, plastic and fuel is used and far less pollution leaves the site.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "business response",
+        "pollution",
+        "depletion of resources"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 125,
+      "end_sec": 150,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Why Businesses May Respond",
+      "on_screen_labels": [
+        "Bad news spreads online",
+        "Reputation suffers",
+        "Shoppers switch, sales fall",
+        "Clean up, win sales back, avoid fines"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_with_five_linking_nodes",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "report",
+            "label": "Newspaper report on the lake",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "chain_node",
+            "id": "reputation",
+            "label": "Reputation falls",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "sales",
+            "label": "Sales fall",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "response",
+            "label": "Business changes methods",
+            "color": "#16A085"
+          },
+          {
+            "type": "chain_node",
+            "id": "recovered",
+            "label": "Reputation and sales recover",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_left_to_right_along_the_chain_then_looping_back",
+        "visual_beats": [
+          {
+            "at_sec": 125,
+            "directive": "Light the report node and scatter shared post icons"
+          },
+          {
+            "at_sec": 134,
+            "directive": "Run the chain through falling reputation to a falling sales bar"
+          },
+          {
+            "at_sec": 143,
+            "directive": "Complete the chain through the response node to recovered sales"
+          }
+        ]
+      },
+      "voiceover_script": "Why spend good money cleaning up? Follow the chain. A local paper reports the dropping lake and shoppers share it online. Reputation suffers, some shoppers switch to rival brands and sales fall. Responding can improve reputation, win those customers back and increase sales. It also reduces the risk of heavy fines. Looking after the environment protects the brand and the profit.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "why businesses respond",
+        "improved reputation",
+        "increased sales"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 150,
+      "end_sec": 176,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Legal Controls Change How, What and Where",
+      "on_screen_labels": [
+        "Waste water rules change how it produces",
+        "Plastic charge changes what it sells",
+        "Sales rules limit where it may sell",
+        "Protected catchment limits where it produces",
+        "Every rule adds to costs"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_law_timeline_with_four_effect_cards",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "rule_one",
+            "label": "Waste water rules",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "rule_two",
+            "label": "Charge on plastic",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "rule_three",
+            "label": "Rules on where to sell",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "rule_four",
+            "label": "Protected catchment",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "costs",
+            "label": "Higher costs",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "steady_horizontal_dolly_along_the_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 150,
+            "directive": "Unroll the timeline and plant the waste water marker"
+          },
+          {
+            "at_sec": 158,
+            "directive": "Drop the plastic charge marker and flip single use bottles to refillables"
+          },
+          {
+            "at_sec": 165,
+            "directive": "Pin the sales rule marker and grey out two blocked outlets"
+          },
+          {
+            "at_sec": 171,
+            "directive": "Shade the protected catchment and stamp a refused borehole permit"
+          }
+        ]
+      },
+      "voiceover_script": "Laws force change as well. Walk along this timeline. Waste water rules make Tarnside treat its discharge before releasing it, changing how it produces. A charge on plastic pushes it towards refillable bottles, changing what it sells. Rules on where goods may be sold limit its outlets, and a protected catchment refuses a new borehole, changing where it can produce. Each rule adds to costs.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "legal controls",
+        "how to produce",
+        "what to produce",
+        "where to produce",
+        "where to sell"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 176,
+      "end_sec": 202,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Effect of a Legal Control on Costs",
+      "on_screen_labels": [
+        "Charge: £400 per tonne of plastic",
+        "3 tonnes = £1,200 a week",
+        "£1,200 / 40,000 = 3p per bottle",
+        "Cost per bottle 42p to 45p",
+        "£62,400 a year"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cost_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "weekly_charge",
+            "label": "Tonnes used times charge per tonne",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "animated_counter",
+            "id": "charge_total",
+            "label": "Extra charge a week",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 1200,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "old_cost",
+            "label": "Cost per bottle 42p",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 42,
+            "suffix": "p"
+          },
+          {
+            "type": "cost_bar",
+            "id": "new_cost",
+            "label": "Cost per bottle 45p",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 45,
+            "suffix": "p"
+          },
+          {
+            "type": "highlight_box",
+            "id": "annual",
+            "label": "£62,400 across a year",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_substitution_then_track_the_rising_cost_bar",
+        "visual_beats": [
+          {
+            "at_sec": 176,
+            "directive": "Type three tonnes times four hundred pounds and run the counter to twelve hundred"
+          },
+          {
+            "at_sec": 186,
+            "directive": "Divide twelve hundred by forty thousand and reveal three pence"
+          },
+          {
+            "at_sec": 195,
+            "directive": "Grow the cost bar from forty two to forty five pence and stamp the annual figure"
+          }
+        ]
+      },
+      "voiceover_script": "Then the bill arrives. The law charges four hundred pounds for every tonne of plastic used. Three tonnes a week costs one thousand two hundred pounds, or sixty two thousand four hundred pounds across a fifty two week year. Spread over forty thousand bottles it adds three pence each, so cost per bottle rises from forty two pence to forty five pence. Higher costs squeeze profit.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "legal controls",
+        "costs"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 202,
+      "end_sec": 226,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Do Environmental Laws Treat Business Fairly?",
+      "on_screen_labels": [
+        "Every producer must change, not just willing ones",
+        "A cleaner catchment protects the lake it needs",
+        "Filters, treated water and charges raise costs",
+        "A dearer bottle may send shoppers elsewhere"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_costs",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Rules work for every firm",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Rules raise costs",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "weigh",
+            "label": "Protection against higher costs",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_panels_then_settle_on_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 202,
+            "directive": "Fill the green panel with rival firms and a healthy lake"
+          },
+          {
+            "at_sec": 211,
+            "directive": "Fill the red panel with filter, bill and price tag icons"
+          },
+          {
+            "at_sec": 219,
+            "directive": "Tilt the scale and flash the words passed on in price"
+          }
+        ]
+      },
+      "voiceover_script": "Do these laws treat business fairly? On one side, rules make every producer cut its damage, not only the willing ones, and a cleaner catchment protects the very lake Tarnside needs. On the other side, filters, treated water and plastic charges all raise costs. Some of that can be passed on in price, but a dearer bottle may push shoppers towards a cheaper rival brand.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "legal controls",
+        "costs",
+        "business response"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 226,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Damage, Response, Law and Cost",
+      "on_screen_labels": [
+        "Pollution and depletion",
+        "Reputation and sales",
+        "How, what, where and cost",
+        "Find the extra weekly cost"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "£400 a tonne, 3 tonnes, 40,000 bottles",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Extra cost a week",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 1200,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_recap_chips",
+        "visual_beats": [
+          {
+            "at_sec": 226,
+            "directive": "Assemble three recap chips: damage, response, law"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Display the tonnage charge and the weekly bottle figure"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Light the correct option and grow its bar to twelve hundred pounds"
+          }
+        ]
+      },
+      "voiceover_script": "Quick recap. Business activity can pollute water, air and land, and it can use up finite resources. Businesses respond to improve reputation and increase sales, while laws change how, what and where they produce or sell, plus their costs. Now your turn. A charge of four hundred pounds a tonne applies to three tonnes a week, for forty thousand bottles. What is the extra cost each week?",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "pollution",
+        "depletion of resources",
+        "legal controls",
+        "costs"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "A new law charges Tarnside Spring Water £400 for every tonne of plastic it uses. The plant uses 3 tonnes of plastic a week to make 40,000 bottles. What is the extra cost?",
+    "options": [
+      "£1,200 a week, which is 3p per bottle",
+      "£1,200 a week, which is 30p per bottle",
+      "£400 a week, which is 1p per bottle",
+      "£4,000 a week, which is 10p per bottle"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A grey panel types 3 x £400 = £1,200, then £1,200 / 40,000 = £0.03. The first option bar grows to £1,200 and a green tag reads 3p per bottle, while the 30p, 1p and 10p tags fade out and a note reminds viewers the charge applies to every tonne used."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

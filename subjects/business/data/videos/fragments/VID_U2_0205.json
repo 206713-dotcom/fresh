@@ -1,0 +1,722 @@
+{
+  "video_id": "VID_U2_0205",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.2.5",
+  "chapter_title": "The role of trade unions",
+  "video_title": "Strength in Numbers: What a Trade Union Does for You",
+  "target_duration_sec": 240,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe what a trade union is and how subscriptions fund it",
+    "Explain why a union gives employees greater bargaining power than negotiating alone",
+    "Identify the benefits to employees of being a trade union member",
+    "Weigh the benefits of membership against the cost of the subscription"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Priya Signs the Union Card",
+      "on_screen_labels": [
+        "Ribble Valley Sauces: 240 employees",
+        "Two years with no pay rise",
+        "180 packing staff sign up",
+        "One request is easy to ignore"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_factory",
+            "id": "sauces",
+            "label": "Ribble Valley Sauces",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "worker_card",
+            "id": "priya",
+            "label": "Priya, packing line",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "members",
+            "label": "Union members",
+            "color": "#16A085",
+            "from": 1,
+            "to": 180,
+            "suffix": " members"
+          }
+        ],
+        "camera_motion": "slow_tracking_shot_along_the_bottling_line_then_push_in_on_the_sign_up_sheet",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show bottles moving and one worker pausing"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Flash the pay card frozen at two years"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Run the member counter from one to one hundred eighty"
+          }
+        ]
+      },
+      "voiceover_script": "Priya packs bottles at Ribble Valley Sauces, a firm with two hundred and forty employees. Her pay has not moved for two years, and the night shift feels unsafe. Asking for a rise on her own is awkward, and she might simply be ignored. So she signs the union card alongside one hundred and eighty of her workmates.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "trade union",
+        "union membership",
+        "working conditions"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What a Trade Union Is",
+      "on_screen_labels": [
+        "An organisation of workers",
+        "Members pay a regular subscription",
+        "Subscriptions fund paid union officials",
+        "The union bargains for all members"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_flow_workers_to_union_to_employer",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "workers",
+            "label": "Workers join voluntarily",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "flow_node",
+            "id": "union",
+            "label": "Trade union of their industry",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "employer",
+            "label": "Employer at the negotiating table",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "purpose",
+            "label": "Protect and promote members' interests",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_following_the_arrows_then_settle_on_the_purpose_box",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Draw worker dots gathering into one union block"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Show coins flowing from members into the officials fund"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Grow the arrow from the union block to the employer"
+          }
+        ]
+      },
+      "voiceover_script": "A trade union is an organisation of workers, formed to protect and promote the interests of its members. Members pay a regular subscription, and that money funds paid officials. Instead of every worker bargaining alone, the union bargains for the whole workforce at once. Ribble Valley members elect a workplace representative, their shop steward.",
+      "word_count": 54,
+      "syllabus_concepts_tagged": [
+        "trade union",
+        "subscription",
+        "shop steward",
+        "collective bargaining"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 72,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Who Speaks for the Members",
+      "on_screen_labels": [
+        "Members at the base",
+        "Elected shop steward",
+        "Paid union officials",
+        "Employer and management"
+      ],
+      "animation_directives": {
+        "layout": "four_level_org_chart_morphing_into_a_negotiating_table",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "base",
+            "label": "180 union members",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "org_node",
+            "id": "steward",
+            "label": "Shop steward in the workplace",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "org_node",
+            "id": "officials",
+            "label": "Paid officials and legal advice",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "mgmt",
+            "label": "Ribble Valley management",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "build_the_chart_bottom_up_then_collapse_it_sideways_into_one_table",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Stack the four levels from members up to management"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Send grievance slips upward from members to the steward"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Morph the chart into a single negotiating table"
+          }
+        ]
+      },
+      "voiceover_script": "Look at the shape of a union. Members stand at the base and elect a shop steward at their workplace. The steward takes grievances to management and calls the head office when a matter is bigger than one shift. Paid officials handle negotiation and legal advice. Finally, the members vote on any deal the employer offers.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "trade union",
+        "shop steward",
+        "union officials",
+        "grievance"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 72,
+      "end_sec": 96,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "One Voice Against Many",
+      "on_screen_labels": [
+        "Alone: one ask, easy to refuse",
+        "Alone: fear of being singled out",
+        "Union: one claim for 180 staff",
+        "Union: backing no manager can dismiss"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_single_worker_right_union_block",
+        "elements": [
+          {
+            "type": "worker_card",
+            "id": "alone",
+            "label": "Priya negotiating alone",
+            "color": "#C0392B"
+          },
+          {
+            "type": "member_block",
+            "id": "together",
+            "label": "180 members behind one claim",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "power_meter",
+            "id": "meter",
+            "label": "Bargaining power",
+            "color": "#E8A33D",
+            "from": 1,
+            "to": 180
+          },
+          {
+            "type": "highlight_box",
+            "id": "term",
+            "label": "Collective bargaining",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "hold_both_panels_then_slide_the_meter_needle_to_the_right_panel",
+        "visual_beats": [
+          {
+            "at_sec": 72,
+            "directive": "Show one small worker facing a closed door"
+          },
+          {
+            "at_sec": 80,
+            "directive": "Fill the right panel with the packed member block"
+          },
+          {
+            "at_sec": 90,
+            "directive": "Raise the bargaining power meter and label the term"
+          }
+        ]
+      },
+      "voiceover_script": "Compare the two sides of the screen. On the left, one worker asks for higher pay. The firm can say no, and she may worry about being singled out. On the right, the union puts a single claim for one hundred and eighty employees. Turning down a whole packing hall is far harder than turning down one person. That difference is bargaining power.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "collective bargaining",
+        "bargaining power",
+        "trade union",
+        "pay claim"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 96,
+      "end_sec": 120,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "From Complaint to Agreement",
+      "on_screen_labels": [
+        "Members' complaints become a claim",
+        "Claim covers pay, hours and safety",
+        "Agreement applies to every member",
+        "Talks can fail: industrial action",
+        "Members are not paid while striking"
+      ],
+      "animation_directives": {
+        "layout": "five_link_causal_chain_with_a_branch_at_the_last_link",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "grievances",
+            "label": "Members raise grievances",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "chain_node",
+            "id": "claim",
+            "label": "Union sets the claim",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "talks",
+            "label": "Negotiation with the employer",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "deal",
+            "label": "Collective agreement signed",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "chain_node",
+            "id": "action",
+            "label": "Industrial action if talks fail",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "walk_the_chain_left_to_right_then_split_at_the_negotiation_node",
+        "visual_beats": [
+          {
+            "at_sec": 96,
+            "directive": "Light grievance slips one after another"
+          },
+          {
+            "at_sec": 106,
+            "directive": "Fuse the slips into one bold claim card"
+          },
+          {
+            "at_sec": 114,
+            "directive": "Split the path into a green deal and a red stoppage"
+          }
+        ]
+      },
+      "voiceover_script": "Follow the chain. Members pass on their complaints, and the union turns them into a claim about pay, hours and safety. Officials then negotiate with the employer. When both sides agree, the deal is signed and every member receives it. If talks break down, the union may call industrial action, and members are not paid while they are on strike.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "collective bargaining",
+        "industrial action",
+        "grievance",
+        "trade union"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 120,
+      "end_sec": 146,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "The Numbers Behind the Deal",
+      "on_screen_labels": [
+        "Pay: £12.00 to £13.20 an hour",
+        "Gain of £1.20 each hour",
+        "£1.20 x 30 hours = £36.00",
+        "Subscription: £2.50 a week",
+        "Net gain: £33.50 a week"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_pay_bars_right",
+        "elements": [
+          {
+            "type": "price_bar",
+            "id": "old_pay",
+            "label": "Old pay £12.00",
+            "color": "#7FB3D5",
+            "from": 0,
+            "to": 12,
+            "prefix": "£"
+          },
+          {
+            "type": "price_bar",
+            "id": "new_pay",
+            "label": "New pay £13.20",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 13.2,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "weekly_gain",
+            "label": "Weekly gain",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 36,
+            "prefix": "£",
+            "decimals": 2
+          },
+          {
+            "type": "cost_bar",
+            "id": "fee",
+            "label": "Subscription £2.50",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 2.5,
+            "prefix": "£",
+            "decimals": 2
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Hourly gain x hours, minus the fee",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "zoom_into_each_term_as_it_is_substituted_then_pull_back_to_the_result",
+        "visual_beats": [
+          {
+            "at_sec": 120,
+            "directive": "Grow the old pay bar to twelve and the new bar to thirteen point two"
+          },
+          {
+            "at_sec": 130,
+            "directive": "Multiply the one point twenty gain by thirty hours"
+          },
+          {
+            "at_sec": 140,
+            "directive": "Cut two point fifty for the subscription and show thirty three point fifty"
+          }
+        ]
+      },
+      "voiceover_script": "Now the numbers. The claim wins a rise from twelve pounds to thirteen pounds twenty an hour, so Priya gains one pound twenty for every hour she works. She works thirty hours a week. Thirty times one pound twenty is thirty six pounds. Her subscription is two pounds fifty, so she keeps thirty three pounds fifty.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "collective bargaining",
+        "pay rise",
+        "subscription",
+        "union membership"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 146,
+      "end_sec": 168,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "The Benefit Stack for a Member",
+      "on_screen_labels": [
+        "Negotiated pay and working conditions",
+        "A rep to press your grievance",
+        "Advice on your own terms",
+        "Safety cover on the shop floor"
+      ],
+      "animation_directives": {
+        "layout": "four_layer_funnel_narrowing_to_one_member_card",
+        "elements": [
+          {
+            "type": "funnel_layer",
+            "id": "pay",
+            "label": "Pay and working conditions",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_layer",
+            "id": "rep",
+            "label": "Representation in a dispute",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_layer",
+            "id": "advice",
+            "label": "Advice on your terms",
+            "color": "#6C3483"
+          },
+          {
+            "type": "funnel_layer",
+            "id": "safety",
+            "label": "Safety cover at work",
+            "color": "#16A085"
+          },
+          {
+            "type": "member_card",
+            "id": "member",
+            "label": "One member, all four benefits",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tilt_down_the_funnel_layers_then_stop_on_the_member_card",
+        "visual_beats": [
+          {
+            "at_sec": 146,
+            "directive": "Drop each benefit layer into the wide funnel mouth"
+          },
+          {
+            "at_sec": 156,
+            "directive": "Narrow the funnel as the four layers combine"
+          },
+          {
+            "at_sec": 164,
+            "directive": "Deliver the merged benefits onto Priya's member card"
+          }
+        ]
+      },
+      "voiceover_script": "Think of the union as a funnel of benefits aimed at each member. First, it negotiates pay and working conditions. Second, a representative presses your grievance for you. Third, you get advice on your own terms at work. Fourth, safety cover on the shop floor. Together, these are the benefits of union membership.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "union membership",
+        "representation",
+        "collective bargaining",
+        "working conditions"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 168,
+      "end_sec": 192,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Priya's First Year as a Member",
+      "on_screen_labels": [
+        "Week 1: subscription and steward",
+        "Month 3: guards on the night line",
+        "Month 6: pay claim settled",
+        "Month 9: weekend dispute resolved",
+        "Month 12: two extra holiday days"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_year_timeline_with_five_stopping_points",
+        "elements": [
+          {
+            "type": "timeline_mark",
+            "id": "week1",
+            "label": "Week 1: joins and meets the steward",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_mark",
+            "id": "month3",
+            "label": "Month 3: safety guard fitted",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_mark",
+            "id": "month6",
+            "label": "Month 6: pay claim settled",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_mark",
+            "id": "month9",
+            "label": "Month 9: weekend dispute resolved",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_mark",
+            "id": "month12",
+            "label": "Month 12: holiday up two days",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_stopping_at_each_flag",
+        "visual_beats": [
+          {
+            "at_sec": 168,
+            "directive": "Draw the year line and raise the first two flags"
+          },
+          {
+            "at_sec": 178,
+            "directive": "Raise the pay and dispute flags in sequence"
+          },
+          {
+            "at_sec": 186,
+            "directive": "Grow the holiday bar by two extra days"
+          }
+        ]
+      },
+      "voiceover_script": "Watch one year of membership. In week one Priya pays her subscription and meets her shop steward. In month three a safety complaint is raised, and guards go on the night line. In month six the pay claim is settled. In month nine a weekend shift dispute is resolved. By month twelve the union wins two extra days of holiday.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "union membership",
+        "shop steward",
+        "representation",
+        "working conditions"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 192,
+      "end_sec": 214,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Is Membership Worth the Fee?",
+      "on_screen_labels": [
+        "Gain: £33.50 a week, plus cover",
+        "Benefits a lone worker rarely wins",
+        "Cost: a weekly subscription",
+        "Members' vote sets the union's course",
+        "Judge pooled strength against the fee"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_costs_with_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Pay, representation, advice, safety",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Subscription each week",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con2",
+            "label": "Collective decisions bind members",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh the pooled strength",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "crossfade_between_panels_then_focus_on_the_tilting_scale",
+        "visual_beats": [
+          {
+            "at_sec": 192,
+            "directive": "Fill the green benefits panel first"
+          },
+          {
+            "at_sec": 201,
+            "directive": "Add the fee and the binding vote to the red panel"
+          },
+          {
+            "at_sec": 210,
+            "directive": "Tilt the scale toward the benefits side"
+          }
+        ]
+      },
+      "voiceover_script": "Weigh both sides before joining. The benefits are real: a pay rise Priya could never win alone, a representative to handle complaints, safety cover and advice. Against that, the subscription costs money every week, and members vote on what the union does, so an individual may disagree with the result. On balance, pooled strength achieves far more than a single voice.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "union membership",
+        "subscription",
+        "benefits of a trade union",
+        "bargaining power"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 214,
+      "end_sec": 240,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: What a Union Gives a Member",
+      "on_screen_labels": [
+        "Union: workers bargaining together",
+        "£1.20 x 30 hours = £36.00",
+        "£36.00 - £2.50 = £33.50",
+        "Name one benefit besides pay"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Gain £1.20 an hour, 30 hours, fee £2.50",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Net weekly gain",
+            "color": "#2E8B57",
+            "from": 36,
+            "to": 33.5,
+            "prefix": "£",
+            "decimals": 2
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_union_definition",
+        "visual_beats": [
+          {
+            "at_sec": 214,
+            "directive": "Show the hourly gain, the hours and the fee"
+          },
+          {
+            "at_sec": 224,
+            "directive": "Light up the correct option and grow its bar"
+          },
+          {
+            "at_sec": 234,
+            "directive": "Return to the funnel of member benefits"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check. A trade union is an organisation of workers that bargains with employers to protect its members, funded by their subscriptions. Priya's union lifted her pay by one pound twenty an hour across a thirty hour week, then took two pounds fifty for the fee. What is her net weekly gain, and name one benefit besides pay.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "trade union",
+        "subscription",
+        "collective bargaining",
+        "union membership"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Priya's trade union wins her a pay rise of £1.20 an hour. She works 30 hours a week and pays a union subscription of £2.50 a week. What is her net weekly gain?",
+    "options": [
+      "£33.50",
+      "£36.00",
+      "£38.50",
+      "£2.50"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A green bar grows to £36.00 for the weekly pay gain, a red slice of £2.50 is lifted off it for the subscription, and the remaining £33.50 lights up while a small note reminds viewers that the other benefits, such as representation and advice, come with membership too."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

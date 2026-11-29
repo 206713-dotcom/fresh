@@ -1,0 +1,740 @@
+{
+  "video_id": "VID_U6_0102",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.1.2",
+  "chapter_title": "Effects of government policy",
+  "video_title": "Three Dials a Business Cannot Turn",
+  "target_duration_sec": 260,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe the effects of changes in taxes on business profit and on people's income",
+    "Explain the effects of changes in government spending on a business",
+    "Explain the effects of changes in interest rates on costs and on demand",
+    "Evaluate how a business may respond to changes in taxes and interest rates"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Three Dials a Business Cannot Turn",
+      "on_screen_labels": [
+        "Fernbrook Fitness: treadmills and bikes",
+        "Dial 1: taxes",
+        "Dial 2: government spending",
+        "Dial 3: interest rates",
+        "She sets prices, not the dials"
+      ],
+      "animation_directives": {
+        "layout": "three_control_dials_above_workshop_floor",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "fernbrook",
+            "label": "Fernbrook Fitness",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "dial",
+            "id": "tax_dial",
+            "label": "Taxes",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "dial",
+            "id": "spend_dial",
+            "label": "Government spending",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "dial",
+            "id": "rate_dial",
+            "label": "Interest rates",
+            "color": "#C0392B"
+          },
+          {
+            "type": "warning_tag",
+            "id": "problem",
+            "label": "A £120,000 order hangs on one dial",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "slow_push_in_from_dials_to_treadmill_line",
+        "visual_beats": [
+          {
+            "at_sec": 1,
+            "directive": "Light the three dials in a control panel above the workshop"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Jerk each dial in turn and make the workshop flicker with it"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Zoom to Mara's hands on the assembly line below the turning dials"
+          }
+        ]
+      },
+      "voiceover_script": "Fernbrook Fitness builds treadmills and exercise bikes in three small workshops. Mara sets her own prices and chooses her suppliers. Still, three dials she does not control change what the business earns. One dial is taxes, one is government spending, one is interest rates. Watch each one move, and watch what Fernbrook does about it.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "taxes",
+        "government spending",
+        "interest rates"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 51,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Three Taxes, Three Routes",
+      "on_screen_labels": [
+        "Corporation tax: charged on profit",
+        "Income tax: taken from earnings",
+        "VAT: added to the price",
+        "Three routes, one destination: demand or profit"
+      ],
+      "animation_directives": {
+        "layout": "three_lanes_fanning_into_one_profit_tile",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "corp",
+            "label": "Corporation tax hits profit directly",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_node",
+            "id": "income",
+            "label": "Income tax hits customers' spending power",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_node",
+            "id": "vat",
+            "label": "VAT hits the price on the tag",
+            "color": "#16A085"
+          },
+          {
+            "type": "profit_tile",
+            "id": "target",
+            "label": "Fernbrook's profit and order book",
+            "color": "#C0392B"
+          },
+          {
+            "type": "arrow_flow",
+            "id": "pipes",
+            "label": "Each tax travels its own pipe",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_along_the_three_lanes",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Draw the corporation tax lane straight into the profit tile"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Route the income tax lane through a crowd of customers first"
+          },
+          {
+            "at_sec": 43,
+            "directive": "Stack the VAT lane onto a price tag before it reaches the tile"
+          }
+        ]
+      },
+      "voiceover_script": "Three taxes reach the business by different routes. Corporation tax is charged on profit itself. Income tax is taken from what people earn, so it changes what they have left to spend. Value Added Tax is added to the price of what they buy. Move any one of these three and demand or profit moves with it.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "corporation tax",
+        "income tax",
+        "indirect tax",
+        "business profit"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 51,
+      "end_sec": 79,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Corporation Tax and Profit After Tax",
+      "on_screen_labels": [
+        "Profit before tax: £80,000",
+        "Tax at 25% = £20,000",
+        "Profit after tax: £60,000",
+        "Tax at 19% = £15,200",
+        "Profit after tax: £64,800"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_two_rate_bars_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Profit after tax = profit before tax - corporation tax",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "profit_bar",
+            "id": "before",
+            "label": "£80,000 before tax",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 80000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "tax25",
+            "label": "£20,000 at 25%",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 20000,
+            "prefix": "£"
+          },
+          {
+            "type": "animated_counter",
+            "id": "after",
+            "label": "Profit after tax",
+            "color": "#2E8B57",
+            "from": 60000,
+            "to": 64800,
+            "prefix": "£"
+          },
+          {
+            "type": "tax_stamp",
+            "id": "rate_switch",
+            "label": "25% to 19%",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_substitution_then_the_rising_result",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Grow the profit bar to eighty thousand pounds"
+          },
+          {
+            "at_sec": 62,
+            "directive": "Stamp 25% and subtract a twenty thousand pound tax bar"
+          },
+          {
+            "at_sec": 71,
+            "directive": "Flip the stamp to 19% and slide the result counter to £64,800"
+          }
+        ]
+      },
+      "voiceover_script": "Take corporation tax. Fernbrook earns eighty thousand pounds of profit before tax. At twenty-five per cent the bill is twenty thousand pounds, leaving sixty thousand after tax. Now the rate falls to nineteen per cent. The bill drops to fifteen thousand two hundred, and profit after tax climbs to sixty-four thousand eight hundred pounds. That extra four thousand eight hundred stays in the business to buy new machines.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "corporation tax",
+        "profit after tax",
+        "business profit"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 79,
+      "end_sec": 105,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "From Pay Slip to Order Book",
+      "on_screen_labels": [
+        "Pay: £30,000 a year",
+        "Income tax 20% = £6,000",
+        "Disposable income: £24,000 to £25,500",
+        "Gyms order more treadmills"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_pay_slip_to_order_book",
+        "elements": [
+          {
+            "type": "icon_wages",
+            "id": "pay",
+            "label": "£30,000 earned",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "tax_stamp",
+            "id": "cut",
+            "label": "Income tax taken",
+            "color": "#C0392B"
+          },
+          {
+            "type": "icon_wallet",
+            "id": "disposable",
+            "label": "Disposable income rises £1,500",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_building",
+            "id": "gyms",
+            "label": "Gym memberships, then treadmill orders",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_arrow",
+            "id": "chain",
+            "label": "One link pulls the next",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "track_along_the_chain_left_to_right_then_loop_back",
+        "visual_beats": [
+          {
+            "at_sec": 80,
+            "directive": "Show the payslip splitting into tax and take-home piles"
+          },
+          {
+            "at_sec": 89,
+            "directive": "Shrink the tax pile to fifteen per cent and grow the wallet"
+          },
+          {
+            "at_sec": 98,
+            "directive": "Pulse the arrows along all four links in sequence"
+          }
+        ]
+      },
+      "voiceover_script": "Income tax works through your customers. A trainer earning thirty thousand pounds pays twenty per cent, that is six thousand, leaving twenty-four thousand to spend. Cut income tax to fifteen per cent and she now pays four thousand five hundred, so disposable income rises to twenty-five thousand five hundred. Some of that extra money buys gym memberships, and gyms order more treadmills.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "income tax",
+        "disposable income",
+        "consumer spending",
+        "demand"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 105,
+      "end_sec": 130,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "A VAT Rise: Who Pays?",
+      "on_screen_labels": [
+        "£600 before VAT",
+        "VAT 20%: customer pays £720",
+        "VAT 25%: price becomes £750",
+        "Or hold the price, take less profit"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_price_tag_right_two_choices",
+        "elements": [
+          {
+            "type": "price_tag",
+            "id": "old",
+            "label": "£720 with VAT at 20%",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "price_tag",
+            "id": "new",
+            "label": "£750 with VAT at 25%",
+            "color": "#C0392B"
+          },
+          {
+            "type": "icon_people",
+            "id": "walk",
+            "label": "Some customers wait or trade down",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "profit_tile",
+            "id": "absorb",
+            "label": "Absorb part of the tax",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_tags_then_pull_back_to_both",
+        "visual_beats": [
+          {
+            "at_sec": 106,
+            "directive": "Build the left tag: six hundred plus one hundred and twenty VAT"
+          },
+          {
+            "at_sec": 115,
+            "directive": "Rebuild the right tag at seven hundred and fifty and flash the thirty pound jump"
+          },
+          {
+            "at_sec": 123,
+            "directive": "Split the right panel into the pass-on and absorb choices"
+          }
+        ]
+      },
+      "voiceover_script": "Indirect tax moves the price tag. A treadmill costs six hundred pounds before tax, so with VAT at twenty per cent the customer pays seven hundred and twenty. Raise VAT to twenty-five per cent and the same machine costs seven hundred and fifty, thirty pounds dearer. Some customers wait or pick a cheaper model. Fernbrook can hold her price instead and accept less profit on every machine.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "indirect tax",
+        "VAT",
+        "selling price",
+        "demand"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 158,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "One Tenth of the Order Book",
+      "on_screen_labels": [
+        "Annual revenue: £1,200,000",
+        "Public leisure-centre orders: £120,000",
+        "Cut: revenue falls to £1,080,000",
+        "Boost: new centres, contracts return",
+        "Roads and rail cut delivery costs"
+      ],
+      "animation_directives": {
+        "layout": "stacked_revenue_bar_with_two_spending_policy_buttons",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "revenue",
+            "label": "Revenue with the public slice",
+            "color": "#1F6FEB",
+            "series": [
+              1200000,
+              1080000
+            ]
+          },
+          {
+            "type": "revenue_tile",
+            "id": "public_slice",
+            "label": "£120,000 of public orders",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "lever_panel",
+            "id": "policy",
+            "label": "Cut spending or boost spending",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "icon_road",
+            "id": "infra",
+            "label": "Better roads, lower running costs",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "raise_the_bar_then_drop_the_public_segment",
+        "visual_beats": [
+          {
+            "at_sec": 131,
+            "directive": "Grow the revenue bar to one point two million pounds"
+          },
+          {
+            "at_sec": 141,
+            "directive": "Highlight the green public slice and count it as one tenth"
+          },
+          {
+            "at_sec": 151,
+            "directive": "Press the cut button, lift the slice away and let the bar settle at £1,080,000"
+          }
+        ]
+      },
+      "voiceover_script": "Government spending is direct income for some firms. One tenth of Fernbrook's revenue, one hundred twenty thousand pounds, comes from public leisure centres. If that budget is cut, the orders disappear and revenue falls to one million eighty thousand. If spending rises, new centres open and contracts return. Spending on roads and rail lowers everyone's delivery costs too, so the effect reaches wider than one contract.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "government spending",
+        "revenue",
+        "demand"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 158,
+      "end_sec": 184,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "The Interest Rate Dial",
+      "on_screen_labels": [
+        "Loan: £200,000",
+        "5% = £10,000 a year",
+        "8% = £16,000 a year",
+        "Credit purchases fall, saving looks better"
+      ],
+      "animation_directives": {
+        "layout": "rate_lever_with_transmission_chain",
+        "elements": [
+          {
+            "type": "gauge",
+            "id": "rate",
+            "label": "Rate 5% to 8%",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_pipe",
+            "id": "interest",
+            "label": "Interest bill rises £6,000",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_curve",
+            "id": "demand",
+            "label": "Demand for expensive machines falls",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "saving_bar",
+            "id": "saving",
+            "label": "Reward for saving rises",
+            "color": "#16A085"
+          },
+          {
+            "type": "chart_axes",
+            "id": "axes",
+            "label": "Rate against quantity bought",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "swing_the_gauge_needle_then_follow_both_curves",
+        "visual_beats": [
+          {
+            "at_sec": 159,
+            "directive": "Sweep the gauge needle from five to eight per cent"
+          },
+          {
+            "at_sec": 168,
+            "directive": "Widen the interest pipe from ten to sixteen thousand pounds"
+          },
+          {
+            "at_sec": 177,
+            "directive": "Reveal the demand curve sliding down as the saving bar climbs"
+          }
+        ]
+      },
+      "voiceover_script": "Now the interest rate dial. Fernbrook has borrowed two hundred thousand pounds. At five per cent the interest is ten thousand pounds a year. When the rate rises to eight per cent the bill becomes sixteen thousand, six thousand pounds more. Higher rates bite twice: fewer customers buy an expensive machine on credit, and saving looks more attractive than spending. Costs rise while demand falls.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "interest rates",
+        "cost of borrowing",
+        "consumer spending",
+        "business profit"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 184,
+      "end_sec": 208,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Responding, Quarter by Quarter",
+      "on_screen_labels": [
+        "Q1: postpone new machines, borrow less",
+        "Q2: repay part of the loan early",
+        "Q3: launch a cheaper model",
+        "Q4: chase private gyms and online orders"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_four_response_cards",
+        "elements": [
+          {
+            "type": "timeline_bar",
+            "id": "year",
+            "label": "Four quarters after the change",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "stage_marker",
+            "id": "q1",
+            "label": "Delay the machine purchase",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "stage_marker",
+            "id": "q2",
+            "label": "Cut the loan and the interest bill",
+            "color": "#C0392B"
+          },
+          {
+            "type": "stage_marker",
+            "id": "q3",
+            "label": "Add a value model",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "stage_marker",
+            "id": "q4",
+            "label": "Spread customers beyond one budget",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "glide_along_the_timeline_lighting_each_card",
+        "visual_beats": [
+          {
+            "at_sec": 185,
+            "directive": "Lay the timeline and drop a rate-rise marker at the start"
+          },
+          {
+            "at_sec": 193,
+            "directive": "Pop up the Q1 and Q2 cards and shrink the loan tile"
+          },
+          {
+            "at_sec": 201,
+            "directive": "Pop up the Q3 and Q4 cards and fan out new customer tiles"
+          }
+        ]
+      },
+      "voiceover_script": "Fernbrook does not simply wait. When rates or taxes rise, she postpones plans to buy new machines, so she borrows less. She repays part of the loan early to shrink the interest bill. She launches a cheaper model for customers watching their spending. And she chases private gyms and online orders, so no single government budget controls her sales.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "response to changes in interest rates",
+        "response to changes in taxes",
+        "investment decisions"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 208,
+      "end_sec": 235,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Same Dial, Different Business",
+      "on_screen_labels": [
+        "Depends on the size of the change",
+        "Depends on debt and customer mix",
+        "Depends on the response",
+        "A tax cut helps profitable firms only"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_pro_con_with_vertical_divider",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "helps",
+            "label": "Tax cuts and spending boosts help",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "hurts",
+            "label": "Rate rises and spending cuts hurt",
+            "color": "#C0392B"
+          },
+          {
+            "type": "company_block",
+            "id": "firm_a",
+            "label": "Profitable, indebted, public-sector supplier",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "company_block",
+            "id": "firm_b",
+            "label": "Debt-free online seller",
+            "color": "#6C3483"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Weigh size, firm and response",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "split_the_frame_then_focus_on_the_tilting_scale",
+        "visual_beats": [
+          {
+            "at_sec": 209,
+            "directive": "Fill the green panel with the two helping dials"
+          },
+          {
+            "at_sec": 218,
+            "directive": "Fill the red panel and dim the debt-free company block"
+          },
+          {
+            "at_sec": 227,
+            "directive": "Tilt the scale and tag the outcome as firm-specific"
+          }
+        ]
+      },
+      "voiceover_script": "Is a tax cut always good news? A corporation tax cut helps a profitable firm and does nothing for one making no profit at all. An income tax cut lifts demand, yet customers still decide how much to spend. A rate rise crushes a heavily borrowed business and barely touches a firm with no loan. The size of the change, the firm and its response decide the effect.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "tax changes",
+        "interest rates",
+        "government spending",
+        "evaluation"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 235,
+      "end_sec": 260,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Figure Is Right?",
+      "on_screen_labels": [
+        "Profit before tax: £80,000",
+        "Corporation tax 25% to 19%",
+        "Tax bill: £20,000 to £15,200",
+        "Which option is profit after tax?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "£80,000 taxed at 19%",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "answer",
+            "label": "Profit after tax",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 64800,
+            "prefix": "£"
+          },
+          {
+            "type": "tax_stamp",
+            "id": "stamp",
+            "label": "19%",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 236,
+            "directive": "Show the £80,000 bar and the 25% to 19% stamp"
+          },
+          {
+            "at_sec": 245,
+            "directive": "Light the £64,800 option and grow its bar"
+          },
+          {
+            "at_sec": 253,
+            "directive": "Fade the three wrong options and re-flash the tax subtraction"
+          }
+        ]
+      },
+      "voiceover_script": "Test yourself. Fernbrook earns eighty thousand pounds before tax, and corporation tax falls from twenty-five per cent to nineteen. Which option gives the new profit after tax? Subtract nineteen per cent of eighty thousand, fifteen thousand two hundred, and you get sixty-four thousand eight hundred. Choose carefully, then watch the bar settle on the right answer.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "corporation tax",
+        "profit after tax",
+        "business profit"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Fernbrook Fitness earns £80,000 of profit before tax. Corporation tax falls from 25% to 19%. What is profit after tax, and why does the cut help?",
+    "options": [
+      "£64,800, because the bill falls from £20,000 to £15,200, leaving more money in the business",
+      "£15,200, because the firm now keeps only the amount charged at the lower rate",
+      "£60,000, because a change in the tax rate does not change the tax paid",
+      "£84,800, because a tax cut is added to profit instead of taken from it"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The £80,000 profit bar stays fixed while the red tax segment shrinks from £20,000 to £15,200, so the green after-tax segment stretches from £60,000 to £64,800. A small label reminds viewers that a lower rate raises profit after tax only for a firm that makes a profit in the first place."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

@@ -1,0 +1,705 @@
+{
+  "video_id": "VID_U2_0401",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.4.1",
+  "chapter_title": "The importance of a well-motivated workforce",
+  "video_title": "Why Keen Hands Make Better Bread",
+  "target_duration_sec": 262,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the importance of a well-motivated workforce to a business",
+    "Link workforce motivation to productivity and the quality of output",
+    "Describe how a well-motivated workforce affects staff turnover, labour absence and customer service",
+    "Judge how far motivation alone explains a business's performance"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Same Ovens, Different Attitude",
+      "on_screen_labels": [
+        "Same ovens, same recipes",
+        "Team A: early, tidy, friendly",
+        "Team B: missed orders, silence",
+        "Motivation drives the results"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_bakehouse_right_two_team_cards",
+        "elements": [
+          {
+            "type": "icon_bakery",
+            "id": "bakehouse",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "team_card",
+            "id": "team_a",
+            "label": "Team A keen and busy",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "team_card",
+            "id": "team_b",
+            "label": "Team B flat and slow",
+            "color": "#C0392B"
+          },
+          {
+            "type": "paired_icons",
+            "id": "mood",
+            "label": "Same tools, different motivation",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "slow_push_in_from_the_front_door_to_the_two_teams",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the bakehouse glowing at dawn with three ovens"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Split the screen and build the keen Team A card"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Fade in the flat Team B card and tag the word motivation"
+          }
+        ]
+      },
+      "voiceover_script": "Two Saturday mornings at Bramble Bakehouse. Same ovens, same recipes, two teams of twelve. On one morning Team A arrive early, tidy as they work and greet regulars by name. On the other, Team B start slowly, miss orders and let an angry customer walk out. That difference is motivation, and it shapes productivity, quality, turnover, absence and the service customers remember.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "well-motivated workforce",
+        "productivity",
+        "quality",
+        "customer service"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Five Results of a Keen Team",
+      "on_screen_labels": [
+        "Workers want to do the job well",
+        "Higher productivity",
+        "Better quality",
+        "Lower turnover and less absence",
+        "Better customer service"
+      ],
+      "animation_directives": {
+        "layout": "central_source_node_with_five_chained_outcome_cards",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "motivation",
+            "label": "Well-motivated workforce",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "outcome_card",
+            "id": "productivity",
+            "label": "Output per worker rises",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "outcome_card",
+            "id": "quality",
+            "label": "Fewer loaves sent back",
+            "color": "#16A085"
+          },
+          {
+            "type": "outcome_card",
+            "id": "turnover",
+            "label": "Fewer staff resign",
+            "color": "#6C3483"
+          },
+          {
+            "type": "outcome_card",
+            "id": "absence",
+            "label": "Fewer shifts lost",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "steady_pan_along_the_chain_from_left_to_right",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Place the motivation node at the head of the chain"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Draw arrows to the productivity and quality cards"
+          },
+          {
+            "at_sec": 45,
+            "directive": "Light the turnover, absence and service cards in turn"
+          }
+        ]
+      },
+      "voiceover_script": "A well-motivated workforce is one where employees want to do their job well and stay doing it. That single fact pulls five results. Output per worker rises, so productivity improves. Careful hands mean better quality. People rarely resign, so turnover falls. Fewer shifts are lost to absence. Happy staff give customers a reason to come back.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "well-motivated workforce",
+        "productivity",
+        "quality",
+        "staff turnover",
+        "labour absence"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 79,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Two Teams of Twelve Bakers",
+      "on_screen_labels": [
+        "Team A: 216 trays a shift",
+        "Team B: 180 trays a shift",
+        "Rejects: Team A 8, Team B 30",
+        "Leavers: Team A 0, Team B 4"
+      ],
+      "animation_directives": {
+        "layout": "two_column_comparison_with_counted_result_rows",
+        "elements": [
+          {
+            "type": "team_card",
+            "id": "keen_column",
+            "label": "Team A, twelve keen bakers",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "team_card",
+            "id": "flat_column",
+            "label": "Team B, twelve flat bakers",
+            "color": "#C0392B"
+          },
+          {
+            "type": "stat_row",
+            "id": "trays",
+            "label": "Trays finished per shift",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "stat_row",
+            "id": "rejects",
+            "label": "Trays rejected",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "stat_row",
+            "id": "leavers",
+            "label": "Bakers who resigned",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "cross_dissolve_between_columns_then_zoom_to_the_gap",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Show two identical teams beside three ovens"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Count trays up in each column, 216 and 180"
+          },
+          {
+            "at_sec": 71,
+            "directive": "Reveal the reject and leaver figures and ring them"
+          }
+        ]
+      },
+      "voiceover_script": "Put two teams side by side. Bramble Bakehouse runs two production teams of twelve bakers. The keen team finishes two hundred sixteen trays a shift, rejects eight, and nobody has resigned all year. The flat team finishes one hundred eighty trays, rejects thirty, and lost four bakers. Same building, same ovens, different attitude, very different numbers.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "well-motivated workforce",
+        "productivity",
+        "quality",
+        "staff turnover"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 79,
+      "end_sec": 106,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Output per Shift, Same Resources",
+      "on_screen_labels": [
+        "Twelve bakers and three ovens",
+        "216 trays versus 180 trays",
+        "Gap = 36 trays a shift",
+        "No extra staff, no longer hours"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_axis_then_two_bars_with_gap_marker",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "team_a_bar",
+            "label": "Team A: 216 trays",
+            "color": "#2E8B57",
+            "series": [
+              216
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "team_b_bar",
+            "label": "Team B: 180 trays",
+            "color": "#C0392B",
+            "series": [
+              180
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "Extra trays from motivation",
+            "color": "#E8A33D",
+            "from": 180,
+            "to": 216,
+            "suffix": " trays"
+          },
+          {
+            "type": "highlight_box",
+            "id": "same_inputs",
+            "label": "Same people, same ovens",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "build_the_axes_then_lift_the_taller_bar_into_focus",
+        "visual_beats": [
+          {
+            "at_sec": 79,
+            "directive": "Draw the axes and label trays per shift"
+          },
+          {
+            "at_sec": 88,
+            "directive": "Grow both bars from zero to 180 and 216"
+          },
+          {
+            "at_sec": 98,
+            "directive": "Mark the 36 tray gap and flash the same inputs box"
+          }
+        ]
+      },
+      "voiceover_script": "Look at the graph. Both teams start with twelve people and three ovens. The keen team's bar climbs to two hundred sixteen trays. The other bar stops at one hundred eighty. That gap of thirty-six trays comes from workers who care, not from extra staff or longer hours. More output from the same resources is what motivation buys.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "productivity",
+        "well-motivated workforce",
+        "output"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 106,
+      "end_sec": 132,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Shifts Lost to Absence",
+      "on_screen_labels": [
+        "Team B: 144 shifts lost a year",
+        "Team B: 12 shifts per baker",
+        "Team A: 36 shifts lost a year",
+        "Team A: 3 shifts per baker"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_year_axis_with_two_absence_lines",
+        "elements": [
+          {
+            "type": "timeline_axis",
+            "id": "year",
+            "label": "January to December",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "line_series",
+            "id": "flat_line",
+            "label": "Team B shifts missed",
+            "color": "#C0392B"
+          },
+          {
+            "type": "line_series",
+            "id": "keen_line",
+            "label": "Team A shifts missed",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "saved",
+            "label": "Shifts kept in the bakehouse",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 108,
+            "suffix": " shifts"
+          }
+        ],
+        "camera_motion": "track_right_along_the_year_axis_then_lift_the_gap",
+        "visual_beats": [
+          {
+            "at_sec": 106,
+            "directive": "Lay out the twelve months as a running timeline"
+          },
+          {
+            "at_sec": 115,
+            "directive": "Plot Team B at 144 shifts lost, 12 each"
+          },
+          {
+            "at_sec": 125,
+            "directive": "Plot Team A at 36 shifts lost, 3 each, and count the gap"
+          }
+        ]
+      },
+      "voiceover_script": "Now follow the absence line across the year. The flat team's twelve bakers missed one hundred forty-four shifts in twelve months, twelve shifts each. The keen team's twelve bakers missed only thirty-six, just three each. People who value their work turn up. Every shift saved keeps output and saves the cost of cover.",
+      "word_count": 53,
+      "syllabus_concepts_tagged": [
+        "labour absence",
+        "well-motivated workforce",
+        "productivity"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 132,
+      "end_sec": 158,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "One Thousand Loaves Through the Funnel",
+      "on_screen_labels": [
+        "Team A: 960 sold, 40 rejected",
+        "Team A: 12 loaves returned",
+        "Team B: 800 sold, 200 rejected",
+        "Team B: 90 loaves returned"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_quality_funnel_replayed_for_two_teams",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "baked",
+            "label": "1,000 loaves baked",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "checked",
+            "label": "Checked at the bench",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "rejected",
+            "label": "Rejected in the bakehouse",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "returned",
+            "label": "Sent back by customers",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "follow_the_loaves_downward_then_compare_the_two_funnels",
+        "visual_beats": [
+          {
+            "at_sec": 132,
+            "directive": "Pour one thousand loaves into the top of the funnel"
+          },
+          {
+            "at_sec": 141,
+            "directive": "Split the funnel: 960 sold and 40 rejected for Team A"
+          },
+          {
+            "at_sec": 151,
+            "directive": "Replay it flat: 800 sold, 200 rejected, 90 returned"
+          }
+        ]
+      },
+      "voiceover_script": "Run one thousand loaves through the quality funnel. With the keen team, nine hundred sixty leave the shelf, forty are rejected in the bakehouse, and just twelve come back from customers. With the flat team, eight hundred sell, two hundred are rejected and ninety return. Fewer rejects protect the price, the reputation and the customer.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "quality",
+        "customer service",
+        "reputation",
+        "well-motivated workforce"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 158,
+      "end_sec": 185,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What One Resignation Costs",
+      "on_screen_labels": [
+        "Six weeks with an empty bench",
+        "Eleven bakers cover the rounds",
+        "Overtime: £1,200",
+        "New hands reach full output slowly"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_vacancy_flow_with_cost_badge",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "resignation",
+            "label": "A skilled baker resigns",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "vacancy",
+            "label": "Bench empty for six weeks",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "chain_node",
+            "id": "new_starter",
+            "label": "New starter finds their pace",
+            "color": "#6C3483"
+          },
+          {
+            "type": "highlight_box",
+            "id": "cover",
+            "label": "Overtime and late deliveries",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "step_along_the_flow_and_settle_on_the_cost_badge",
+        "visual_beats": [
+          {
+            "at_sec": 158,
+            "directive": "Pop an empty apron hook where the baker stood"
+          },
+          {
+            "at_sec": 167,
+            "directive": "Spread eleven bakers across the rounds for six weeks"
+          },
+          {
+            "at_sec": 177,
+            "directive": "Stamp the £1,200 overtime badge and a late delivery"
+          }
+        ]
+      },
+      "voiceover_script": "Trace what one resignation costs. A skilled baker walks out of Bramble Bakehouse and the bench stays empty for six weeks. The eleven remaining bakers cover the rounds, and overtime costs one thousand two hundred pounds. New hands then take months to reach the old output, and regular customers notice the gaps. Keeping staff is far cheaper than replacing them.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "staff turnover",
+        "costs",
+        "customer service",
+        "productivity"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 185,
+      "end_sec": 211,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "How Far Does Motivation Explain It?",
+      "on_screen_labels": [
+        "Lifts output, quality, attendance, service",
+        "Keeps hard-won experience in the business",
+        "Cannot fix a broken oven",
+        "A relaxed team may let deadlines slip"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_amber_limits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Why a keen team pays off",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "What motivation cannot do",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Judge it against other inputs",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "fill_the_left_panel_then_slide_to_the_right_and_tilt_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 185,
+            "directive": "Stack the four benefits on the green side"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Add the broken oven, poor site and slipped deadlines"
+          },
+          {
+            "at_sec": 204,
+            "directive": "Tilt the scale to show motivation works with other inputs"
+          }
+        ]
+      },
+      "voiceover_script": "Weigh both sides. A motivated workforce lifts productivity, quality, attendance and service, and it keeps hard-won experience inside the business. Yet motivation is not magic. Keen bakers cannot fix a broken oven, a poor location or a loaf nobody wants. A relaxed team may also let deadlines slip. Motivation matters, but it works alongside good equipment and sound management.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "well-motivated workforce",
+        "quality",
+        "customer service",
+        "evaluation"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 211,
+      "end_sec": 237,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "Motivation Travels to the Counter",
+      "on_screen_labels": [
+        "Repeat orders: 160 to 220 a week",
+        "Cafe club: 20 trays to 40 trays",
+        "Fewer complaints to answer",
+        "Word of mouth brings sales back"
+      ],
+      "animation_directives": {
+        "layout": "rising_curve_reveal_with_counter_service_markers",
+        "elements": [
+          {
+            "type": "curve_axis",
+            "id": "weeks",
+            "label": "Weeks of trading",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "line_series",
+            "id": "repeat_customers",
+            "label": "Repeat customers per week",
+            "color": "#16A085"
+          },
+          {
+            "type": "animated_counter",
+            "id": "cafe_order",
+            "label": "Cafe club standing order",
+            "color": "#1F6FEB",
+            "from": 20,
+            "to": 40,
+            "suffix": " trays"
+          },
+          {
+            "type": "highlight_box",
+            "id": "service_link",
+            "label": "Keen staff, friendly counter",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "trace_the_curve_upward_then_zoom_to_the_last_marker",
+        "visual_beats": [
+          {
+            "at_sec": 211,
+            "directive": "Draw the axes and mark weeks of trading"
+          },
+          {
+            "at_sec": 220,
+            "directive": "Reveal the curve from 160 to 220 repeat customers"
+          },
+          {
+            "at_sec": 230,
+            "directive": "Lift the cafe club counter from 20 to 40 trays"
+          }
+        ]
+      },
+      "voiceover_script": "Finally, follow the customer curve. Motivated staff greet people warmly, remember orders and fix a mistake before it becomes a complaint. At Bramble Bakehouse, weekly orders from repeat customers rose from one hundred sixty to two hundred twenty, and the cafe club's standing order climbed from twenty trays to forty. Good service brings customers back.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "customer service",
+        "sales",
+        "reputation",
+        "well-motivated workforce"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 237,
+      "end_sec": 262,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Why a Keen Team Matters",
+      "on_screen_labels": [
+        "Choose the motivated-team result",
+        "Output per worker rises",
+        "Fewer staff resign",
+        "Absence and rejects fall"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_option_row",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "What does a well-motivated workforce bring?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four possible result sets",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Output up, turnover down",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "stat_row",
+            "id": "evidence",
+            "label": "216 trays, 36 shifts lost, 0 leavers",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_five_results",
+        "visual_beats": [
+          {
+            "at_sec": 237,
+            "directive": "Display the question card and the four options"
+          },
+          {
+            "at_sec": 246,
+            "directive": "Cross out the options that mix in rising absence or turnover"
+          },
+          {
+            "at_sec": 255,
+            "directive": "Light the correct option and replay the five result cards"
+          }
+        ]
+      },
+      "voiceover_script": "Check your understanding. Bramble Bakehouse wants to know what a keen team delivers. Which result is most likely when a workforce is well motivated? Think through output per worker, rejected loaves, shifts lost to absence, and how many bakers resign. Choose the option where every part is true, then watch the panel reveal the answer.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "well-motivated workforce",
+        "productivity",
+        "staff turnover",
+        "labour absence"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Bramble Bakehouse employs a well-motivated workforce. Which set of results is most likely?",
+    "options": [
+      "Output per baker rises and fewer staff resign",
+      "Labour absence rises and more loaves are rejected",
+      "Customer service improves and staff turnover increases",
+      "Workers stay longer and each shift produces fewer trays"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The five result cards replay in a chain. A green tick lands on output per baker rising and on fewer leavers, while the other three cards flash red because each one contains a result a motivated workforce does not produce: higher absence, more rejects, or rising turnover."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

@@ -1,0 +1,718 @@
+{
+  "video_id": "VID_U6_0501",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.5.1",
+  "chapter_title": "The role of pressure groups",
+  "video_title": "Three Routes to the Manager's Desk",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain how pressure groups can influence business decisions",
+    "Identify the methods pressure groups use, such as boycotts, petitions, publicity, protests and lobbying",
+    "Judge how much influence a pressure group is likely to have in a given business situation",
+    "Decide how a business may respond when it becomes the target of a campaign"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Who Are These People Outside Brewline?",
+      "on_screen_labels": [
+        "Pressure group: campaigning to change decisions",
+        "Not owners, staff or suppliers",
+        "No legal power over the business",
+        "Clear Waters Coalition",
+        "Brewline Coffee high street cafe"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_crowd",
+            "id": "crowd",
+            "label": "Clear Waters Coalition",
+            "color": "#16A085"
+          },
+          {
+            "type": "icon_storefront",
+            "id": "cafe",
+            "label": "Brewline Coffee",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "nopower",
+            "label": "No legal power",
+            "color": "#C0392B"
+          },
+          {
+            "type": "animated_counter",
+            "id": "signs",
+            "label": "Campaigners on the pavement",
+            "color": "#E8A33D",
+            "from": 4,
+            "to": 40,
+            "suffix": " people"
+          }
+        ],
+        "camera_motion": "slow_zoom_from_pavement_crowd_to_cafe_door",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the queue outside Brewline and the small crowd with signs"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Run the counter upward as more campaigners arrive"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Stamp a red no legal power badge over the crowd, then flash the group name"
+          }
+        ]
+      },
+      "voiceover_script": "Outside Brewline Coffee, a crowd holds signs about the chain's single-use cups. Nobody there owns the chain, works in it or supplies it. This is a pressure group: an organised group of people campaigning to change business decisions. It has no legal power over Brewline. Its power comes from persuading other people to act. Watch how that pressure reaches the manager's desk.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "pressure group",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Three Routes: Sales, Reputation, Law",
+      "on_screen_labels": [
+        "Route 1: boycott cuts sales",
+        "Route 2: publicity damages reputation",
+        "Route 3: lobbying changes the rules",
+        "Petitions, protests and news stories"
+      ],
+      "animation_directives": {
+        "layout": "three_lane_flow_from_group_to_decision",
+        "elements": [
+          {
+            "type": "source_node",
+            "id": "group",
+            "label": "Pressure group",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_lane",
+            "id": "sales",
+            "label": "Boycott -> lower sales",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_lane",
+            "id": "reputation",
+            "label": "Publicity -> weaker brand",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_lane",
+            "id": "law",
+            "label": "Lobbying -> new rules",
+            "color": "#6C3483"
+          },
+          {
+            "type": "decision_node",
+            "id": "decision",
+            "label": "Brewline's decision",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_along_the_three_lanes",
+        "visual_beats": [
+          {
+            "at_sec": 25,
+            "directive": "Place the group node and grow the sales lane first"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Grow the reputation lane with news and petition icons"
+          },
+          {
+            "at_sec": 41,
+            "directive": "Grow the law lane into a parliament icon, then merge all three lanes into the decision node"
+          }
+        ]
+      },
+      "voiceover_script": "A pressure group works through three routes. First, sales: a boycott asks customers to stop buying. Second, reputation: news stories, social media posts, petitions and peaceful protests make the issue visible, and a brand seen as careless can lose customers for years. Third, the law: lobbying means trying to persuade government to change the rules. At Brewline, the group uses all three routes.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "boycott",
+        "lobbying",
+        "publicity",
+        "pressure group"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Tools Aimed at the Public, Tools Aimed at Decision-Makers",
+      "on_screen_labels": [
+        "Public: boycott and petition",
+        "Public: social media and protest",
+        "Decision-makers: lobbying government",
+        "Decision-makers: direct talks with managers"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_two_columns_four_tool_cards",
+        "elements": [
+          {
+            "type": "tool_card",
+            "id": "boycott",
+            "label": "Boycott",
+            "color": "#C0392B"
+          },
+          {
+            "type": "tool_card",
+            "id": "petition",
+            "label": "Petition and social media",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "tool_card",
+            "id": "lobby",
+            "label": "Lobbying government",
+            "color": "#6C3483"
+          },
+          {
+            "type": "tool_card",
+            "id": "talks",
+            "label": "Direct talks with managers",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "crossfade_between_the_two_columns_then_hold_both",
+        "visual_beats": [
+          {
+            "at_sec": 51,
+            "directive": "Build the left column card by card with a crowd icon on each"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Build the right column with a parliament icon and a meeting table icon"
+          },
+          {
+            "at_sec": 69,
+            "directive": "Draw a dotted line from each column to one decision card"
+          }
+        ]
+      },
+      "voiceover_script": "Sort the tools into two sets. On the left, methods aimed at the public: a boycott, an online petition, social media posts and a protest outside the shops. These only work if many people respond. On the right, methods aimed at decision-makers: lobbying government, and direct talks with managers, where the group states exactly which change it wants.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "boycott",
+        "petition",
+        "lobbying",
+        "pressure group"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "The Chain That Ends in a Decision",
+      "on_screen_labels": [
+        "Campaign video about cups in the river",
+        "News coverage reaches regular customers",
+        "Sales fall: 4,000 to 3,520 cups a week",
+        "Managers must decide on the cups"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_with_four_linking_nodes",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "post",
+            "label": "Video posted",
+            "color": "#16A085"
+          },
+          {
+            "type": "chain_node",
+            "id": "news",
+            "label": "News and social media pick it up",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "chain_node",
+            "id": "switch",
+            "label": "Customers try a rival cafe",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "chain_node",
+            "id": "fall",
+            "label": "Weekly sales fall",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "choice",
+            "label": "Decision on the cups",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_chain_then_zoom_into_the_last_node",
+        "visual_beats": [
+          {
+            "at_sec": 77,
+            "directive": "Light the first node and link it to the news node"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Show cafe icons dimming one by one as customers switch"
+          },
+          {
+            "at_sec": 93,
+            "directive": "Drop a 3,520 cups tag onto the sales node, then open the decision card"
+          }
+        ]
+      },
+      "voiceover_script": "Follow the chain at Brewline. Clear Waters Coalition posts a video of its cups turning up in the river. Local news and social media carry the story. Regular customers hear it and start trying the cafe round the corner. Cups sold each week fall from four thousand to three thousand five hundred and twenty. Managers now face a decision, not a debate.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "pressure group",
+        "publicity",
+        "sales",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 130,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Putting Numbers on the Pressure",
+      "on_screen_labels": [
+        "4,500 of 30,000 members sign = 15%",
+        "12% sales fall = 480 cups a week",
+        "480 x £2.50 = £1,200 lost sales",
+        "Recyclable cups cost £800 a week",
+        "Changing is £400 a week cheaper"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_left_with_two_compared_cost_bars_right",
+        "elements": [
+          {
+            "type": "animated_counter",
+            "id": "signatures",
+            "label": "Share of loyalty members",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 15,
+            "suffix": "%"
+          },
+          {
+            "type": "bar_chart",
+            "id": "cups",
+            "label": "Cups sold per week",
+            "color": "#1F6FEB",
+            "series": [
+              4000,
+              3520
+            ]
+          },
+          {
+            "type": "cost_bar",
+            "id": "lost",
+            "label": "Lost sales £1,200 a week",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 1200,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "upgrade",
+            "label": "New cups £800 a week",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 800,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_out_from_the_falling_cup_bars_to_the_two_compared_bars",
+        "visual_beats": [
+          {
+            "at_sec": 103,
+            "directive": "Fill the signature counter to fifteen per cent"
+          },
+          {
+            "at_sec": 112,
+            "directive": "Drop the cup bar from 4,000 to 3,520 and tag the gap as 480 cups"
+          },
+          {
+            "at_sec": 121,
+            "directive": "Grow the lost sales bar to one thousand two hundred and the upgrade bar to eight hundred"
+          }
+        ]
+      },
+      "voiceover_script": "Now put numbers on the pressure. Four thousand five hundred of Brewline's thirty thousand loyalty members sign the petition, which is fifteen per cent. The twelve per cent fall in sales is four hundred and eighty cups a week. At two pounds fifty a cup, that is twelve hundred pounds of lost sales, against eight hundred pounds a week extra for recyclable cups. Changing costs less than resisting.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "petition",
+        "sales",
+        "business decisions",
+        "pressure group"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 156,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Five Filters That Decide Influence",
+      "on_screen_labels": [
+        "Issue easy to explain",
+        "Media carries the story",
+        "Public knows the brand",
+        "Customers can switch easily",
+        "Change asked for is affordable"
+      ],
+      "animation_directives": {
+        "layout": "vertical_five_stage_funnel_narrowing_to_influence",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "simple",
+            "label": "Simple issue",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "media",
+            "label": "Media attention",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "brand",
+            "label": "Brand known to the public",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "switch",
+            "label": "Easy to switch",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "cost",
+            "label": "Affordable change",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "steady_push_down_the_funnel_to_the_output",
+        "visual_beats": [
+          {
+            "at_sec": 131,
+            "directive": "Stack the top two funnel stages and show a campaign passing through"
+          },
+          {
+            "at_sec": 140,
+            "directive": "Add the brand and switching stages, widening the output stream"
+          },
+          {
+            "at_sec": 149,
+            "directive": "Add the affordability stage and reveal a strong influence output"
+          }
+        ]
+      },
+      "voiceover_script": "Why do some campaigns win and others fade? Picture five filters. The issue must be easy to explain. The media must carry it. The business must be known to the public and sell to them directly. Customers must be able to switch easily. The change asked for must be affordable. Each filter adds influence, so a small group often struggles against a firm selling only to other businesses.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "pressure group",
+        "publicity",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 156,
+      "end_sec": 182,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "How Much Real Power Has the Group Got?",
+      "on_screen_labels": [
+        "Limit: no votes and no legal power",
+        "Limit: loyal customers may stay",
+        "Strength: a boycott bites quickly",
+        "Strength: lobbying changes the whole industry"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_strengths_right_red_limits",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "quick",
+            "label": "Boycott hits sales fast",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "industry",
+            "label": "New rules bind every rival too",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "legal",
+            "label": "Cannot order the firm to change",
+            "color": "#C0392B"
+          },
+          {
+            "type": "cost_panel",
+            "id": "loyal",
+            "label": "Few alternatives, customers stay",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judge",
+            "label": "Weigh the campaign",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_evaluation_panels",
+        "visual_beats": [
+          {
+            "at_sec": 157,
+            "directive": "Fill the strengths panel with the sales and industry icons"
+          },
+          {
+            "at_sec": 166,
+            "directive": "Fill the limits panel with a crossed-out court badge and a loyal customer icon"
+          },
+          {
+            "at_sec": 175,
+            "directive": "Tilt the balance scale toward the strengths side for a consumer brand"
+          }
+        ]
+      },
+      "voiceover_script": "Evaluate the pressure honestly. Clear Waters has no votes and no legal power, so Brewline could ignore it, and a business with loyal customers and no easy alternative often does. A complicated issue attracts little coverage. On the other side, a boycott bites quickly, social media spreads the story for free, and if lobbying succeeds, every cafe must change, not just one.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "pressure group",
+        "boycott",
+        "lobbying",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 182,
+      "end_sec": 208,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Twelve Weeks From Protest to Praise",
+      "on_screen_labels": [
+        "Week 1: protest and video",
+        "Week 4: sales fall, board meets",
+        "Week 8: recyclable cups announced",
+        "Week 10: the group praises Brewline"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_four_marker_timeline_with_event_cards",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "w1",
+            "label": "Protest outside cafes",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "w4",
+            "label": "Board meeting on the cups",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "w8",
+            "label": "Recyclable cups announced",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "w10",
+            "label": "Group praises the change",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "dolly_along_the_timeline_and_pause_on_each_marker",
+        "visual_beats": [
+          {
+            "at_sec": 183,
+            "directive": "Draw the timeline and raise the week one protest card"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Raise the week four card with a falling sales spark and a meeting table"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Swap the cup icon to green at week eight, then light a praise badge at week ten"
+          }
+        ]
+      },
+      "voiceover_script": "Here is how the twelve weeks ran. Week one, the protest and the video. Week two, the petition and the news coverage. Week four, falling sales and an urgent board meeting. Week six, talks with the group. Week eight, recyclable cups announced. Week ten, Clear Waters praises Brewline in its own newsletter and visitors return. A pressure group can be a critic today and an advert tomorrow.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "pressure group",
+        "business decisions",
+        "publicity"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 208,
+      "end_sec": 230,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Which Decisions Come Under Pressure",
+      "on_screen_labels": [
+        "What to produce: drop an ingredient",
+        "How to produce: cleaner equipment",
+        "Where to locate: move the site",
+        "Which suppliers to use: switch supplier"
+      ],
+      "animation_directives": {
+        "layout": "four_column_decisions_under_pressure",
+        "elements": [
+          {
+            "type": "option_column",
+            "id": "produce",
+            "label": "What to produce",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "option_column",
+            "id": "method",
+            "label": "How to produce",
+            "color": "#16A085"
+          },
+          {
+            "type": "option_column",
+            "id": "site",
+            "label": "Where to locate",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "option_column",
+            "id": "suppliers",
+            "label": "Which suppliers to use",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "left_to_right_sweep_stopping_on_each_demand_card",
+        "visual_beats": [
+          {
+            "at_sec": 208,
+            "directive": "Open four decision columns: what, how, where and who supplies"
+          },
+          {
+            "at_sec": 216,
+            "directive": "Drop a campaign demand card into each column as it lights up"
+          },
+          {
+            "at_sec": 223,
+            "directive": "Merge the four columns into one decision card on a manager's desk"
+          }
+        ]
+      },
+      "voiceover_script": "Pressure lands on different decisions, not only packaging. A campaign about an ingredient can change what a business produces. A campaign about river waste can change how it produces, adding cleaner equipment. Local residents opposing a new site can change where it locates. A campaign naming a wasteful supplier can change which suppliers it uses. Each route ends in a decision on the manager's desk.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "pressure group",
+        "business decisions"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 230,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Which Option Fits the Numbers?",
+      "on_screen_labels": [
+        "Sales: 3,520 cups, not 4,000",
+        "£2.50 a cup means £1,200 lost",
+        "Recyclable cups: £800 a week",
+        "Boycott, lobbying or direct talks?"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "480 cups lost vs £800 upgrade",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "gap",
+            "label": "Weekly gap",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 400,
+            "prefix": "£"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_all_four",
+        "visual_beats": [
+          {
+            "at_sec": 231,
+            "directive": "Show the cup figures and the two weekly money bars"
+          },
+          {
+            "at_sec": 238,
+            "directive": "Light up the correct option and run the gap counter to four hundred"
+          },
+          {
+            "at_sec": 244,
+            "directive": "Label the boycott, lobbying and talks cards under the answer"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check. Brewline now sells three thousand five hundred and twenty cups a week instead of four thousand, at two pounds fifty each, so sales are down twelve hundred pounds a week. The cups the group wants cost eight hundred pounds a week more. Which option best fits those numbers, and is it a boycott, lobbying or direct talks doing the work?",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "pressure group",
+        "boycott",
+        "lobbying",
+        "business decisions"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Brewline Coffee sells 3,520 cups a week instead of 4,000, at £2.50 each. The pressure group wants recyclable cups costing £800 more a week. Which statement is best supported?",
+    "options": [
+      "The campaign removes £1,200 of weekly sales, more than the £800 cost of the new cups, so changing them is the cheaper option.",
+      "The campaign removes only £480 of weekly sales, so ignoring the group saves money.",
+      "The campaign has no effect because a pressure group cannot change what customers buy.",
+      "The campaign must succeed because lobbying forces every cafe to buy recyclable cups."
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A blue bar drops from 4,000 to 3,520 cups and tags the gap as 480 cups. That gap multiplies by £2.50 to fill a red £1,200 bar, while a shorter green £800 bar grows beside it, leaving a labelled £400 weekly gap. The word boycott glows under the red bar, and grey lobbying and talks cards stay unlit to show no new rule was involved."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

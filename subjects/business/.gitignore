@@ -1,0 +1,9 @@
+# Dependencies (Kokoro / ONNX)
+node_modules/
+
+# Intermediate narration chunks. Final clips are exactly <scene>.wav (no underscore).
+assets/videos/audio/*/*_*.wav
+
+# Render resume state and local audition clips
+assets/videos/audio/_hashes_v*.json
+assets/videos/audio/_voice_samples/

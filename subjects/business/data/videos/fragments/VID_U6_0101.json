@@ -1,0 +1,676 @@
+{
+  "video_id": "VID_U6_0101",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.1.1",
+  "chapter_title": "Business cycle",
+  "video_title": "Riding the Wave of the Business Cycle",
+  "target_duration_sec": 260,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Describe the main stages of the business cycle: growth, boom, recession and slump",
+    "Explain how each stage of the business cycle may affect a business",
+    "Analyse the effects of changes in employment, inflation and economic growth on a business"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Same Cart, Four Different Years",
+      "on_screen_labels": [
+        "Brew and Bean, Rivamouth waterfront",
+        "One year the queue never ends",
+        "The next, the regulars vanish",
+        "The business cycle is the cause"
+      ],
+      "animation_directives": {
+        "layout": "waterfront_scene_with_busy_and_empty_panels",
+        "elements": [
+          {
+            "type": "icon_cart",
+            "id": "coffee_cart",
+            "label": "Brew and Bean cart",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "paired_icons",
+            "id": "busy_quiet",
+            "label": "Busy queue versus empty beat",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "cycle_ring",
+            "id": "cycle_preview",
+            "label": "Four stage cycle ring",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "smooth_push_in_on_the_cart_then_ring",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the coffee cart in a long busy queue"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Crossfade to an empty waterfront and a worried owner"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Fade in a ring labelled growth, boom, recession and slump"
+          }
+        ]
+      },
+      "voiceover_script": "The same street, the same coffee cart, four very different years. Meet Brew and Bean at the Rivamouth waterfront. One year the queue stretches around the corner. The next, regulars vanish and the owner wonders whether to keep the van. What changed is not the coffee. It is the business cycle, the pattern of growth, boom, recession and slump in economic activity over time.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "business cycle",
+        "economic activity"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 52,
+      "visual_type": "curve_reveal",
+      "on_screen_title": "The Business Cycle Wave",
+      "on_screen_labels": [
+        "Growth: output is rising",
+        "Boom: activity at its peak",
+        "Recession: output is falling",
+        "Slump: a severe, long downturn"
+      ],
+      "animation_directives": {
+        "layout": "rising_wave_curve_with_four_stage_nodes",
+        "elements": [
+          {
+            "type": "wave_curve",
+            "id": "cycle_wave",
+            "label": "Economic activity over time",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "stage_node",
+            "id": "node_growth",
+            "label": "Growth stage",
+            "color": "#16A085"
+          },
+          {
+            "type": "stage_node",
+            "id": "node_boom",
+            "label": "Boom at the peak",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "stage_node",
+            "id": "node_recession",
+            "label": "Recession on the way down",
+            "color": "#C0392B"
+          },
+          {
+            "type": "stage_node",
+            "id": "node_slump",
+            "label": "Slump at the trough",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "draw_the_wave_left_to_right_then_label_each_turn",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Draw the wave curve from left to right"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Light the growth node, then the boom at the peak"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Drop the recession node down the slope and the slump at the trough"
+          }
+        ]
+      },
+      "voiceover_script": "Picture the cycle as a wave. The economy's total output of goods and services rises through a period of growth. It reaches a peak, the boom, when activity is at its highest. Then output starts to fall, and that downturn is a recession. If the fall is severe and long lasting, the economy slides into a slump. The slump is the lowest point of the wave.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "business cycle",
+        "growth",
+        "boom",
+        "recession",
+        "slump"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Four Stages in Order",
+      "on_screen_labels": [
+        "Growth: confidence and hiring build",
+        "Boom: full capacity, prices rising",
+        "Recession: spending slows, stocks pile up",
+        "Slump: very high unemployment"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_four_stage_timeline",
+        "elements": [
+          {
+            "type": "timeline_step",
+            "id": "step_growth",
+            "label": "Growth",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_step",
+            "id": "step_boom",
+            "label": "Boom",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_step",
+            "id": "step_recession",
+            "label": "Recession",
+            "color": "#C0392B"
+          },
+          {
+            "type": "timeline_step",
+            "id": "step_slump",
+            "label": "Slump",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_across_the_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Start the timeline and reveal the growth step"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Step forward to the boom and recession cards"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Land on the slump card and replay the full line"
+          }
+        ]
+      },
+      "voiceover_script": "Let us look at each stage in order. During growth, confidence builds, people spend more and businesses hire. At the boom, demand is strong, factories work flat out and prices often start to rise. In a recession, spending slows, stocks pile up and firms cut jobs. In a slump, unemployment is very high, many businesses fail and the weakest ones close. Each stage asks something different of a manager.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "growth",
+        "boom",
+        "recession",
+        "slump",
+        "unemployment"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Boom Versus Slump Decisions",
+      "on_screen_labels": [
+        "Boom: raise prices and hire",
+        "Boom: wages and costs climb",
+        "Slump: cut hours and trim the menu",
+        "Slump: protect cash to survive"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_boom_right_slump",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "boom_demand",
+            "label": "Boom: queues and price rises",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "boom_costs",
+            "label": "Boom: wage costs rise",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "cost_panel",
+            "id": "slump_sales",
+            "label": "Slump: footfall and sales fall",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "slump_cash",
+            "label": "Slump: cut hours, guard cash",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "split_wipe_from_boom_to_slump_then_compare_rows",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Fill the green boom column row by row"
+          },
+          {
+            "at_sec": 87,
+            "directive": "Fill the red slump column with opposite decisions"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Draw arrows linking each boom row to its slump twin"
+          }
+        ]
+      },
+      "voiceover_script": "Compare the two extremes. On the boom side, customers queue, so Brew and Bean raises prices, hires two more baristas and orders a second van. Profit is high, but so are wage costs. On the slump side, footfall dries up. The owner cuts opening hours, trims the menu and worries about paying rent. Same business, same coffee, opposite decisions in every column.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "boom",
+        "slump",
+        "sales",
+        "costs"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 130,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Sales Follow the Cycle",
+      "on_screen_labels": [
+        "Growth: 400 cups a week",
+        "Boom: 520 cups a week",
+        "Recession: 340 cups a week",
+        "Slump: 260 cups a week"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_growing_with_cycle_curve_overlay",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "sales_bars",
+            "label": "Cups sold each week",
+            "color": "#1F6FEB",
+            "series": [400, 520, 340, 260]
+          },
+          {
+            "type": "curve_overlay",
+            "id": "mini_cycle",
+            "label": "Cycle curve behind the bars",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "drop_label",
+            "label": "Boom to recession sales",
+            "color": "#C0392B",
+            "from": 520,
+            "to": 340,
+            "suffix": " cups"
+          }
+        ],
+        "camera_motion": "rise_with_the_bars_then_zoom_into_the_drop",
+        "visual_beats": [
+          {
+            "at_sec": 104,
+            "directive": "Raise the growth bar to four hundred and the boom bar to five hundred twenty"
+          },
+          {
+            "at_sec": 113,
+            "directive": "Shrink the recession bar to three hundred forty as the counter runs down"
+          },
+          {
+            "at_sec": 122,
+            "directive": "Settle the slump bar at two hundred sixty and trace the wave outline"
+          }
+        ]
+      },
+      "voiceover_script": "Now watch the numbers. In the growth years, Brew and Bean sells around four hundred cups a week. The boom lifts that to five hundred and twenty. When recession hits, sales drop by one hundred and eighty cups, landing at three hundred and forty. In the slump they slide further to two hundred and sixty. The bars trace the exact shape of the cycle.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "business cycle",
+        "sales",
+        "recession",
+        "slump"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 156,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "How Employment Changes Bite",
+      "on_screen_labels": [
+        "Growth: more people employed",
+        "Boom: staff hard to find",
+        "Recession: unemployment climbs",
+        "Slump: demand collapses"
+      ],
+      "animation_directives": {
+        "layout": "four_link_causal_chain_with_reverse_play",
+        "elements": [
+          {
+            "type": "flow_step",
+            "id": "jobs",
+            "label": "Jobs created or cut",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_step",
+            "id": "incomes",
+            "label": "Wage incomes move",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_step",
+            "id": "spending",
+            "label": "Consumer spending follows",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "flow_step",
+            "id": "sales_answer",
+            "label": "Your sales answer back",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "trace_the_chain_left_to_right_then_reverse_it",
+        "visual_beats": [
+          {
+            "at_sec": 130,
+            "directive": "Build the chain forward from jobs to sales"
+          },
+          {
+            "at_sec": 139,
+            "directive": "Highlight the boom side: staff shortages and rising wages"
+          },
+          {
+            "at_sec": 148,
+            "directive": "Run the chain backwards for recession and slump"
+          }
+        ]
+      },
+      "voiceover_script": "First, employment. When the economy grows, unemployment falls and more workers earn a wage, so your customer base expands. A boom can push unemployment so low that you cannot find staff, and wages rise to attract them. In a recession, unemployment climbs. Fewer wages being earned means less spending, especially on luxuries. A slump brings very high unemployment and demand collapses. Watch the chain run both ways.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "employment",
+        "unemployment",
+        "consumer demand"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 156,
+      "end_sec": 182,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Inflation Across the Cycle",
+      "on_screen_labels": [
+        "Boom: the price level rises",
+        "Costs: beans, milk and fuel dearer",
+        "Pass it on, or squeeze your margin",
+        "Slump: prices may fall"
+      ],
+      "animation_directives": {
+        "layout": "inflation_cost_price_margin_flow",
+        "elements": [
+          {
+            "type": "flow_step",
+            "id": "price_level",
+            "label": "Price level rises",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "cost_panel",
+            "id": "input_costs",
+            "label": "Beans, milk and fuel dearer",
+            "color": "#C0392B"
+          },
+          {
+            "type": "decision_node",
+            "id": "pass_or_absorb",
+            "label": "Raise price or take the hit",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "highlight_box",
+            "id": "margin",
+            "label": "Absorb it and margins shrink",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "flow_along_the_cost_then_split_at_the_choice",
+        "visual_beats": [
+          {
+            "at_sec": 156,
+            "directive": "Rise the price level and input cost boxes together"
+          },
+          {
+            "at_sec": 165,
+            "directive": "Split the flow into pass on and absorb paths"
+          },
+          {
+            "at_sec": 174,
+            "directive": "Converge both paths on the margin box and flash it"
+          }
+        ]
+      },
+      "voiceover_script": "Next, inflation. In a boom, strong demand pushes the general price level up. Your own costs rise too: coffee beans, milk, fuel. If you pass the rise on in prices, some customers trade down or cut back. If you absorb it, your margin shrinks. Mild inflation during steady growth is manageable. Rapid inflation in a boom or falling prices in a slump are the dangerous corners.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "inflation",
+        "prices",
+        "costs",
+        "profit margin"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 182,
+      "end_sec": 208,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What Economic Growth Brings",
+      "on_screen_labels": [
+        "National output and incomes rise",
+        "The market gets bigger",
+        "Sales grow without stealing customers",
+        "New rivals and cost pressure arrive"
+      ],
+      "animation_directives": {
+        "layout": "growth_to_market_size_chain",
+        "elements": [
+          {
+            "type": "flow_step",
+            "id": "output",
+            "label": "National output rises",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_step",
+            "id": "incomes",
+            "label": "Incomes rise with it",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "market_panel",
+            "id": "market",
+            "label": "Markets get bigger",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "cost_panel",
+            "id": "rivals",
+            "label": "New rivals, rising costs",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "build_the_chain_upwards_then_shade_the_risk_box",
+        "visual_beats": [
+          {
+            "at_sec": 182,
+            "directive": "Light the output and income steps in sequence"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Expand the market panel and lift a sales arrow"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Slide rival icons in and tick a cost gauge up"
+          }
+        ]
+      },
+      "voiceover_script": "Finally, economic growth. When a country's output rises year after year, national income rises with it. Higher incomes mean consumers buy more, and the market your business sells into gets bigger. Growth lets you increase sales without stealing a single customer from a rival. Firms invest, employ and expand. But growth also attracts new competitors, and an overheated boom sends costs climbing fast.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "economic growth",
+        "market size",
+        "sales",
+        "competition"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 208,
+      "end_sec": 234,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Not Every Business Is Hit Alike",
+      "on_screen_labels": [
+        "Luxuries suffer most in a downturn",
+        "Basic goods keep selling",
+        "Cash reserves fund survival",
+        "Judge product, costs and cash"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_threat_right_opportunity",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "luxury_hit",
+            "label": "Luxuries take the biggest hit",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "basics_hold",
+            "label": "Basic goods keep selling",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "cash_strength",
+            "label": "Cash reserves fund survival",
+            "color": "#16A085"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Judge product, costs and cash",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "fill_both_panels_then_tilt_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 208,
+            "directive": "Fill the red threat panel first"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Fill the green opportunity panel"
+          },
+          {
+            "at_sec": 226,
+            "directive": "Tilt the balance scale under three judgement cards"
+          }
+        ]
+      },
+      "voiceover_script": "So does the cycle hurt every business equally? No. Luxury sellers suffer most in a recession, while sellers of basics keep selling. A business holding cash reserves can survive a slump and expand again early. Low demand can also mean cheaper inputs for the survivors. Judge a business by what it sells, its costs and its cash. Then decide if the downturn is a threat or an opportunity.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "recession",
+        "slump",
+        "consumer demand",
+        "business survival"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 234,
+      "end_sec": 260,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: The Recession Effect",
+      "on_screen_labels": [
+        "Recession: unemployment rises sharply",
+        "Boom sales: 520 cups a week",
+        "Recession sales: 340 cups a week",
+        "Pick the effect on sales"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_recession_curve",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Rising unemployment hits the cart",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four possible effects",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "animated_counter",
+            "id": "sales_counter",
+            "label": "Weekly sales cup count",
+            "color": "#C0392B",
+            "from": 520,
+            "to": 340,
+            "suffix": " cups"
+          }
+        ],
+        "camera_motion": "zoom_into_the_recession_slope_then_reveal_the_correct_option",
+        "visual_beats": [
+          {
+            "at_sec": 234,
+            "directive": "Show the question card over the recession slope"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Run the sales counter from five hundred twenty to three hundred forty"
+          },
+          {
+            "at_sec": 252,
+            "directive": "Light up the falling demand option and pulse the wave"
+          }
+        ]
+      },
+      "voiceover_script": "Time for the recap question. During a recession, unemployment in Rivamouth rises sharply. What is the most likely effect on Brew and Bean? Think before the answer reveals. A recession does not change the coffee, it changes the customers. With fewer people earning a wage, spending falls, and weekly sales drop from five hundred and twenty cups towards three hundred and forty. Choose the option showing falling demand.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "recession",
+        "unemployment",
+        "consumer demand"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "During a recession, unemployment in Rivamouth rises sharply. What is the most likely effect on Brew and Bean, a waterfront coffee cart?",
+    "options": [
+      "Sales fall because consumers have less income to spend",
+      "Sales rise because coffee becomes a need, not a want",
+      "Nothing, because the business cycle only affects large manufacturers",
+      "Fixed costs fall because fewer customers visit each week"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The cycle curve redraws and the recession slope glows red. An unemployment counter climbs while the sales bar falls from 520 to 340 cups a week, and the first option about falling consumer spending lights up green."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

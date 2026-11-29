@@ -1,0 +1,721 @@
+{
+  "video_id": "VID_U2_0302",
+  "unit_number": 2,
+  "unit_title": "Unit 2: People in business",
+  "chapter_code": "2.3.2",
+  "chapter_title": "Communication barriers",
+  "video_title": "Sixty Buns Ordered, Six Baked",
+  "target_duration_sec": 260,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Give examples of communication barriers, such as jargon, noise, distance, language differences and information overload",
+    "Explain the reasons why communication barriers arise in a business",
+    "Analyse the problems caused by ineffective communication",
+    "Recommend how particular communication barriers can be reduced or removed"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 27,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The Order That Shrank",
+      "on_screen_labels": [
+        "Bramble Bakehouse, two shops",
+        "Sixty buns asked for, six baked",
+        "Barrier: a message not understood",
+        "Noise, distance, jargon, overload"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_kitchen_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_bakery",
+            "id": "bakehouse",
+            "label": "Bramble Bakehouse kitchen",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "animated_counter",
+            "id": "tray_count",
+            "label": "Buns out of the oven",
+            "color": "#C0392B",
+            "from": 60,
+            "to": 6,
+            "suffix": " buns"
+          },
+          {
+            "type": "message_bubble",
+            "id": "shouted_order",
+            "label": "Shouted over a running mixer",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "definition",
+            "label": "Barrier: the message is not received or understood as intended",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_quiet_front_desk_into_the_loud_kitchen",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the bakery, its second shop across town and the mixer spinning up"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Fly the shouted order at the new starter and drop the tray counter from sixty to six"
+          },
+          {
+            "at_sec": 19,
+            "directive": "Light the definition box as the café van leaves with a half-empty shelf"
+          }
+        ]
+      },
+      "voiceover_script": "Priya runs Bramble Bakehouse, with two shops across town. On a loud Friday morning she shouts an order over the mixer: sixty almond buns for the café by eleven. A new starter hears six. Six buns come out of the oven, and the café order goes out fifty-four short. A communication barrier is anything that stops a message reaching the receiver, or being understood as the sender intended.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "communication barriers",
+        "noise",
+        "distance"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 27,
+      "end_sec": 52,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Five Places a Message Breaks",
+      "on_screen_labels": [
+        "Sender: no quantity or deadline",
+        "Message: technical words",
+        "Place: loud kitchen, two sites",
+        "Receiver: not listening",
+        "Overload: too many messages"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_flow_with_five_break_points",
+        "elements": [
+          {
+            "type": "flow_node",
+            "id": "sender",
+            "label": "Sender in a hurry",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "message",
+            "label": "Message full of jargon",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_node",
+            "id": "place",
+            "label": "Noise and distance",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_node",
+            "id": "receiver",
+            "label": "Receiver distracted",
+            "color": "#16A085"
+          },
+          {
+            "type": "flow_node",
+            "id": "overload",
+            "label": "Too many messages",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_flow_stopping_at_each_break_point",
+        "visual_beats": [
+          {
+            "at_sec": 27,
+            "directive": "Build the five flow nodes left to right as the message dot travels"
+          },
+          {
+            "at_sec": 35,
+            "directive": "Flash red crosses on the sender and message nodes"
+          },
+          {
+            "at_sec": 44,
+            "directive": "Shake the noise node, dim the receiver and pile chat bubbles on the overload node"
+          }
+        ]
+      },
+      "voiceover_script": "Barriers can sit in five places. At the sender: an instruction given too fast, with no quantity or deadline. In the message itself: technical words a new starter has never heard. In the place: mixers, hot ovens and two shops across town. At the receiver: someone icing doughnuts who is not listening. And in sheer volume: about ninety messages a week, so the important one is never read.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "examples of communication barriers",
+        "unclear message",
+        "noise",
+        "poor listening"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 52,
+      "end_sec": 78,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Jargon Versus Plain Words",
+      "on_screen_labels": [
+        "Jargon: lame, crumb, hydration",
+        "Plain: cut the tops, chill, inspect",
+        "Same job, two vocabularies",
+        "New starter reads only the plain note"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_jargon_note_right_plain_note",
+        "elements": [
+          {
+            "type": "message_card",
+            "id": "jargon_note",
+            "label": "Lame it, check the crumb and hydration",
+            "color": "#C0392B"
+          },
+          {
+            "type": "message_card",
+            "id": "plain_note",
+            "label": "Cut the tops, chill them, look inside one bun",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "worker_icon",
+            "id": "new_starter",
+            "label": "New starter, confused face",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "jargon_label",
+            "label": "Jargon: technical language of one trade",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "slow_push_in_on_the_left_note_then_crossfade_to_the_right",
+        "visual_beats": [
+          {
+            "at_sec": 52,
+            "directive": "Pin both notes on the board side by side"
+          },
+          {
+            "at_sec": 61,
+            "directive": "Circle lame, crumb and hydration in red question marks"
+          },
+          {
+            "at_sec": 70,
+            "directive": "Move the new starter icon to the plain note and light it green"
+          }
+        ]
+      },
+      "voiceover_script": "Compare two notes pinned in the kitchen. The first says: lame the almond batch, then check the crumb and the hydration. The second says: cut the tops, chill them, and look inside one bun. The left-hand words are jargon, technical language only experienced bakers share. If receivers do not know the words, the message never arrives, no matter how neatly it is written.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "technical language",
+        "examples of communication barriers",
+        "language differences"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 78,
+      "end_sec": 104,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Ninety Messages, One That Matters",
+      "on_screen_labels": [
+        "About 90 messages a week",
+        "Most are never opened",
+        "The closing-time notice sinks",
+        "No feedback means no check"
+      ],
+      "animation_directives": {
+        "layout": "three_stage_message_funnel_with_filtered_cards",
+        "elements": [
+          {
+            "type": "animated_counter",
+            "id": "inbox_load",
+            "label": "Messages in the group chat",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 90,
+            "suffix": " a week"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "opened",
+            "label": "Opened",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "remembered",
+            "label": "Remembered",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "acted",
+            "label": "Acted on",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "lost_notice",
+            "label": "New Friday closing time, unread",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "zoom_down_the_funnel_as_message_cards_pile_up_and_spill_over",
+        "visual_beats": [
+          {
+            "at_sec": 78,
+            "directive": "Pour a stack of chat bubbles into the funnel mouth and run the counter to ninety"
+          },
+          {
+            "at_sec": 87,
+            "directive": "Eject most bubbles unread at the opened stage"
+          },
+          {
+            "at_sec": 96,
+            "directive": "Let the closing-time card sink past the acted-on stage and highlight it red"
+          }
+        ]
+      },
+      "voiceover_script": "The next barriers come from volume and attention. Every worker sits in one group chat holding about ninety messages a week. Most are never opened, so the notice about the new Friday closing time sinks to the bottom. Information overload means too many messages arrive to be read. Poor listening makes it worse, and when nobody repeats the instruction back, silence looks like agreement.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "information overload",
+        "poor listening",
+        "lack of feedback",
+        "examples of communication barriers"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 104,
+      "end_sec": 130,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Why the Barriers Grew",
+      "on_screen_labels": [
+        "January: one shop, six staff",
+        "May: second shop opens with four more",
+        "August: new starters, limited English",
+        "Growth spreads people and messages"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_year_timeline_with_three_growth_markers",
+        "elements": [
+          {
+            "type": "timeline_marker",
+            "id": "january",
+            "label": "One bench, everyone in earshot",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "may",
+            "label": "Two sites, shifts no longer overlap",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_marker",
+            "id": "august",
+            "label": "New starters and messages on the phone",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "staff_count",
+            "label": "Staff",
+            "color": "#6C3483",
+            "from": 6,
+            "to": 14,
+            "suffix": " people"
+          }
+        ],
+        "camera_motion": "steady_left_to_right_tracking_along_the_year_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 104,
+            "directive": "Draw the year line and place the January bench with six staff icons"
+          },
+          {
+            "at_sec": 113,
+            "directive": "Pop the second shop icon and stretch a gap between the two teams"
+          },
+          {
+            "at_sec": 122,
+            "directive": "Raise the staff counter to fourteen and stack phone messages between the sites"
+          }
+        ]
+      },
+      "voiceover_script": "Why did these barriers appear? Follow the bakery's year. In January, one shop, six staff, every instruction shouted across a single bench. By May, a second shop opens with four more staff, so the teams stop seeing each other. By August, four new starters join, two with limited English, and messages move to the phone. As a business grows, people spread out, messages multiply and checking time shrinks.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "reasons for barriers",
+        "language differences",
+        "distance",
+        "communication barriers"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 130,
+      "end_sec": 156,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "What One Barrier Costs",
+      "on_screen_labels": [
+        "Six baked instead of sixty",
+        "Fifty-four buns short",
+        "54 x £2.50 = £135 lost sales",
+        "Second batch baked on overtime",
+        "Late delivery and a complaint"
+      ],
+      "animation_directives": {
+        "layout": "chain_of_five_cause_and_effect_nodes",
+        "elements": [
+          {
+            "type": "chain_node",
+            "id": "misheard",
+            "label": "Sixty heard as six",
+            "color": "#C0392B"
+          },
+          {
+            "type": "chain_node",
+            "id": "short",
+            "label": "Order fifty-four short",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "formula_panel",
+            "id": "lost_revenue",
+            "label": "54 x £2.50 = £135",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "chain_node",
+            "id": "rework",
+            "label": "Overtime for the second batch",
+            "color": "#6C3483"
+          },
+          {
+            "type": "chain_node",
+            "id": "customer",
+            "label": "Complaint and a late delivery",
+            "color": "#1F6FEB"
+          }
+        ],
+        "camera_motion": "pull_back_to_reveal_the_full_chain_then_step_through_it",
+        "visual_beats": [
+          {
+            "at_sec": 130,
+            "directive": "Light the first two chain nodes as the empty shelf is loaded"
+          },
+          {
+            "at_sec": 139,
+            "directive": "Build the money panel: fifty-four times two pounds fifty equals one hundred thirty-five pounds"
+          },
+          {
+            "at_sec": 148,
+            "directive": "Grow a rework bar and flash an angry customer card at the chain's end"
+          }
+        ]
+      },
+      "voiceover_script": "Now trace the damage from that one shouted order. Six buns are baked instead of sixty, so the café receives fifty-four fewer than it asked for. Each bun sells for two pounds fifty, so one hundred and thirty-five pounds of sales is lost. Priya pays staff overtime to bake a second batch before lunch. The café complains, and a delivery to another customer runs late.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "problems caused by barriers",
+        "rework and overtime",
+        "lost sales",
+        "customer complaints"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 156,
+      "end_sec": 183,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Fix a Barrier, Count the Effect",
+      "on_screen_labels": [
+        "March: 40 wrong orders",
+        "Clear instructions: 22",
+        "Daily briefings: 14",
+        "Pictures and feedback: 5"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_bar_by_bar_with_switch_panel",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "error_bars",
+            "label": "Wrong orders each month",
+            "color": "#1F6FEB",
+            "series": [
+              40,
+              22,
+              14,
+              5
+            ]
+          },
+          {
+            "type": "lever_panel",
+            "id": "fix_switches",
+            "label": "Four barrier fixes",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "errors_now",
+            "label": "Wrong orders a month",
+            "color": "#2E8B57",
+            "from": 40,
+            "to": 5,
+            "suffix": " orders"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_falling_bars_then_zoom_in_on_the_last_bar",
+        "visual_beats": [
+          {
+            "at_sec": 156,
+            "directive": "Raise the March bar to forty and tag it with the shouted-order problem"
+          },
+          {
+            "at_sec": 166,
+            "directive": "Click the plain-instruction switch and drop the next bar to twenty-two"
+          },
+          {
+            "at_sec": 175,
+            "directive": "Add the briefing and picture-card switches, then run the counter down to five"
+          }
+        ]
+      },
+      "voiceover_script": "Priya counts her own kitchen records, month by month. In March, forty orders come out wrong. She writes every instruction with a number, a time and a named person, and errors fall to twenty-two. She adds a two-minute briefing at each shop: fourteen. She puts picture cards by the ovens and asks staff to repeat orders back: five. Same staff, same ovens, fewer barriers, fewer mistakes.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "how barriers can be reduced",
+        "checking understanding",
+        "feedback"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 183,
+      "end_sec": 208,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Match Each Barrier to a Fix",
+      "on_screen_labels": [
+        "Jargon: plain words plus feedback",
+        "Distance: brief each shop daily",
+        "Noise: talk somewhere quiet",
+        "Language: translate and add pictures",
+        "Overload: shorter, targeted lists"
+      ],
+      "animation_directives": {
+        "layout": "two_column_barrier_and_fix_matching_grid",
+        "elements": [
+          {
+            "type": "barrier_card",
+            "id": "b_jargon",
+            "label": "Jargon",
+            "color": "#C0392B"
+          },
+          {
+            "type": "fix_card",
+            "id": "f_plain",
+            "label": "Simple words, check understanding",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "barrier_card",
+            "id": "b_distance",
+            "label": "Distance between shops",
+            "color": "#C0392B"
+          },
+          {
+            "type": "fix_card",
+            "id": "f_brief",
+            "label": "Daily briefing at both ends, then confirm in writing",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "fix_card",
+            "id": "f_translate",
+            "label": "Translated cards with pictures",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "arc_between_the_two_columns_as_matching_lines_are_drawn",
+        "visual_beats": [
+          {
+            "at_sec": 183,
+            "directive": "Deal the barrier cards down the left column"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Draw a matching line from jargon to plain words and feedback"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Join distance to the daily briefing and language to the translated picture cards"
+          }
+        ]
+      },
+      "voiceover_script": "Match each barrier to the right fix. Jargon calls for plain words and a check on understanding. Distance between the shops calls for a short daily briefing at each end, plus written confirmation. Noise calls for quiet conversations, or notes fixed where the work happens. Limited English calls for translation and picture cards. Information overload calls for fewer messages, sent only to people who must act.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "how barriers can be removed",
+        "plain language",
+        "checking understanding"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 208,
+      "end_sec": 234,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Removing Barriers Is Not Free",
+      "on_screen_labels": [
+        "Gain: less waste and rework",
+        "Gain: fewer complaints, faster decisions",
+        "Cost: printing, translation, briefing time",
+        "Cost: checks slow a busy morning",
+        "Judge which barriers matter most"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_costs_with_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Fewer wrong orders and refunds",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Time and cost of briefings and translated cards",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Fix the costliest barriers first",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "judgement_note",
+            "label": "Barriers differ in cost, so fixes should too",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "tilt_down_from_the_two_panels_to_the_balance_scale",
+        "visual_beats": [
+          {
+            "at_sec": 208,
+            "directive": "Fill the green panel with falling waste and refund icons"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Fill the red panel with a clock and a printing bill"
+          },
+          {
+            "at_sec": 227,
+            "directive": "Rock the scale until the costliest barrier tips it"
+          }
+        ]
+      },
+      "voiceover_script": "Is removing every barrier worth it? The gains are real. Fewer wrong orders mean less waste and fewer refunds, staff spend less time redoing jobs, and customers get what they asked for. The costs are real too. Translating cards, printing instructions and holding two briefings a day take time and money. Checking every message slows a busy morning. So Priya tackles the barriers causing the costliest mistakes first.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "how barriers can be reduced",
+        "problems caused by barriers",
+        "evaluation"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 234,
+      "end_sec": 260,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Clear the Barrier",
+      "on_screen_labels": [
+        "14 staff, one long message",
+        "Half get the price wrong",
+        "Price rises from £2.50 to £3.00",
+        "Fix: plain words and feedback"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Jargon message, half the team wrong",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four actions to choose from",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Plain words, price card, repeat back",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "animated_counter",
+            "id": "confused_staff",
+            "label": "Staff who got it wrong",
+            "color": "#C0392B",
+            "from": 7,
+            "to": 0,
+            "suffix": " people"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_board",
+        "visual_beats": [
+          {
+            "at_sec": 234,
+            "directive": "Show the long message on fourteen phone screens with seven crossed out"
+          },
+          {
+            "at_sec": 243,
+            "directive": "Grey out resending, adding detail and copying more people one by one"
+          },
+          {
+            "at_sec": 252,
+            "directive": "Light the plain-words option green and run the confused counter to zero"
+          }
+        ]
+      },
+      "voiceover_script": "Test the idea. Priya wants all fourteen staff to know the almond bun price rises from two pounds fifty to three pounds on Monday. She sends one long message full of technical words, and half get it wrong. Which action most directly removes that barrier? Plain words, a printed price card, and shift leaders repeating the message back. Resending the long message would not help.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "communication barriers",
+        "how barriers can be removed",
+        "checking understanding"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Priya needs all fourteen staff at Bramble Bakehouse to know that the almond bun price rises from £2.50 to £3.00 on Monday. She sends one long group message full of technical bakery words, and half the team gets it wrong. Which action most directly reduces this communication barrier?",
+    "options": [
+      "Sends the same long message again on Sunday evening",
+      "Rewrites it in plain words, prints a price card for each shop and asks shift leaders to repeat the message back",
+      "Adds more technical detail so every possible question is answered",
+      "Copies the message to more people so that somebody will read it"
+    ],
+    "correct_index": 1,
+    "visual_explanation": "The long jargon message on the left fades and its seven crossed-out screens stay red, while on the right a short plain-word card and a printed £3.00 price card appear beside a shift leader repeating the message back. The crossed-out counter runs from seven to zero, option two lights up green, and the other three options grey out with the tags more messages, more jargon and wider distribution."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

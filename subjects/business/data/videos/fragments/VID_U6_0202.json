@@ -1,0 +1,736 @@
+{
+  "video_id": "VID_U6_0202",
+  "unit_number": 6,
+  "unit_title": "Unit 6: External influences on business activity",
+  "chapter_code": "6.2.2",
+  "chapter_title": "Multinational companies (MNCs)",
+  "video_title": "Inside a Multinational: Gains for the Business, Trade-offs for Host Countries",
+  "target_duration_sec": 256,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the advantages to a business of becoming a multinational company",
+    "Describe the advantages for the host country of having a multinational company",
+    "Explain the disadvantages for the host country of having a multinational company",
+    "Weigh up the overall effect of a multinational company on a host country"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 26,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "A Flat Sales Problem with a Global Solution?",
+      "on_screen_labels": [
+        "Flat sales at home",
+        "Rising costs in Bristol",
+        "Choice: build a factory abroad",
+        "MNC: operations in many countries"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_workshop",
+            "id": "bristol",
+            "label": "Kestrel Bikes, Bristol",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flat_sales_line",
+            "id": "sales",
+            "label": "UK sales flat",
+            "color": "#C0392B"
+          },
+          {
+            "type": "decision_node",
+            "id": "choice",
+            "label": "Stay at home or build abroad",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "animated_counter",
+            "id": "countries",
+            "label": "Countries it operates in",
+            "color": "#16A085",
+            "from": 1,
+            "to": 3,
+            "suffix": " countries"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_bristol_workshop_to_world_map",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the Bristol workshop with a flat sales line and a rising cost bar"
+          },
+          {
+            "at_sec": 9,
+            "directive": "Split the screen into two choice cards: stay at home, build in Malaysia"
+          },
+          {
+            "at_sec": 17,
+            "directive": "Drop a new factory pin on Malaysia and an office pin on Spain"
+          },
+          {
+            "at_sec": 22,
+            "directive": "Run the countries counter from one to three and stamp the words it is an MNC"
+          }
+        ]
+      },
+      "voiceover_script": "Sales of e-bikes by Kestrel Bikes are flat in the UK, and costs at its Bristol workshop keep rising. The owner faces a hard choice: stay at home or build a factory abroad. She chooses Malaysia, and as soon as that factory opens, Kestrel owns operations in more than one country. It has become a multinational company.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "multinational company",
+        "operations in more than one country"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 26,
+      "end_sec": 50,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Home Country and Host Countries",
+      "on_screen_labels": [
+        "Home country: UK headquarters",
+        "Host country: factory in Malaysia",
+        "Host country: office in Spain",
+        "One business, many countries"
+      ],
+      "animation_directives": {
+        "layout": "three_column_org_chart_morphing_into_country_map",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "hq",
+            "label": "Headquarters, UK",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "plant",
+            "label": "Production plant, Malaysia",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "org_node",
+            "id": "office",
+            "label": "Sales office, Spain",
+            "color": "#16A085"
+          },
+          {
+            "type": "connector_arrow",
+            "id": "reporting",
+            "label": "Branches report to headquarters",
+            "color": "#7FB3D5"
+          }
+        ],
+        "camera_motion": "slow_push_in_from_map_to_the_three_org_nodes",
+        "visual_beats": [
+          {
+            "at_sec": 26,
+            "directive": "Build the UK headquarters node at the top of the chart"
+          },
+          {
+            "at_sec": 33,
+            "directive": "Grow two branch nodes downwards and link them with reporting arrows"
+          },
+          {
+            "at_sec": 41,
+            "directive": "Tag the UK node as home country in blue"
+          },
+          {
+            "at_sec": 46,
+            "directive": "Flash the Malaysia and Spain nodes as host countries in green"
+          }
+        ]
+      },
+      "voiceover_script": "Every multinational company has a home, and the words for it matter. The home country is where the headquarters sit and where the main decisions are made. A host country is any country where the business owns factories, shops or offices. Kestrel Bikes is based in the UK, so the UK is its home country. Malaysia and Spain are host countries.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "multinational company",
+        "home country",
+        "host country"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "The Steps That Make an MNC",
+      "on_screen_labels": [
+        "Year 1: UK sales only",
+        "Year 3: exporting, still not an MNC",
+        "Year 4: its own office abroad",
+        "Year 6: its own factory abroad"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_four_staging_stations",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "y1",
+            "label": "Year 1: one country",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y3",
+            "label": "Year 3: exports only",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y4",
+            "label": "Year 4: own sales office",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_node",
+            "id": "y6",
+            "label": "Year 6: own factory",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_timeline_then_zoom_to_year_six",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Draw the timeline and light the year one UK shop icon"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Send export crates to Spain and mark them as not yet an MNC"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Raise a Madrid office building on the timeline"
+          },
+          {
+            "at_sec": 72,
+            "directive": "Raise the Malaysian factory and turn the whole line green"
+          }
+        ]
+      },
+      "voiceover_script": "Watch the steps that turn a home market business into a multinational. In year one, Kestrel Bikes sells only in the UK. In year three, it exports to Spain through a local shop. In year four, it opens its own office in Madrid. In year six, it builds a factory in Malaysia. Owning operations abroad is what makes it an MNC.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "multinational company",
+        "host country",
+        "operations abroad"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Advantage to the Business: Lower Costs",
+      "on_screen_labels": [
+        "Cost per bike at home: $90",
+        "Cost per bike in Malaysia: $60",
+        "Selling price: $150",
+        "Profit per bike: $60 to $90",
+        "20,000 bikes: $600,000 extra"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_animated_cost_bars_right",
+        "elements": [
+          {
+            "type": "price_bar",
+            "id": "price",
+            "label": "Selling price $150",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 150,
+            "prefix": "$"
+          },
+          {
+            "type": "cost_bar",
+            "id": "home_cost",
+            "label": "Home cost $90",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 90,
+            "prefix": "$"
+          },
+          {
+            "type": "cost_bar",
+            "id": "host_cost",
+            "label": "Malaysia cost $60",
+            "color": "#16A085",
+            "from": 0,
+            "to": 60,
+            "prefix": "$"
+          },
+          {
+            "type": "animated_counter",
+            "id": "profit",
+            "label": "Profit per bike",
+            "color": "#2E8B57",
+            "from": 60,
+            "to": 90,
+            "prefix": "$"
+          },
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Selling price minus cost per bike",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_zoom_into_the_substitution_then_the_profit_counter",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Grow the $150 selling price bar across the top"
+          },
+          {
+            "at_sec": 84,
+            "directive": "Drop the $90 home cost bar under it and show $150 minus $90 equals $60"
+          },
+          {
+            "at_sec": 92,
+            "directive": "Slide in the $60 Malaysia cost bar and show $150 minus $60 equals $90"
+          },
+          {
+            "at_sec": 98,
+            "directive": "Flash the $30 gap and multiply it by 20,000 bikes for $600,000"
+          }
+        ]
+      },
+      "voiceover_script": "One big reason to become an MNC is lower costs. At home one e-bike costs ninety dollars to make. In Malaysia, labour and materials cost sixty dollars, with the selling price still one hundred fifty dollars. Home profit is one hundred fifty minus ninety, so sixty dollars. Profit in Malaysia is ninety dollars. That is thirty more on every bike, and on twenty thousand bikes, six hundred thousand dollars extra.",
+      "word_count": 70,
+      "syllabus_concepts_tagged": [
+        "advantages of becoming an MNC",
+        "lower costs",
+        "profit"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 128,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "New Markets and Spread Risk",
+      "on_screen_labels": [
+        "Home market: crowded, sales flat",
+        "New country market: sales growing",
+        "One weak country, another strong",
+        "More sales, more profit"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_home_market_right_new_market",
+        "elements": [
+          {
+            "type": "market_panel",
+            "id": "home_market",
+            "label": "UK market, many rivals",
+            "color": "#C0392B"
+          },
+          {
+            "type": "market_panel",
+            "id": "new_market",
+            "label": "New country demand",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "sales_line",
+            "id": "revenue",
+            "label": "Combined sales line rising",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "risk_badge",
+            "id": "risk",
+            "label": "Risk spread over countries",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "pan_left_to_right_then_pull_back_to_see_both_markets_together",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Pack the left panel with rival shops and a flat sales line"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Open the right panel with new riders and a rising sales line"
+          },
+          {
+            "at_sec": 119,
+            "directive": "Dip the UK line while the overseas line climbs, then lift the combined sales line"
+          }
+        ]
+      },
+      "voiceover_script": "Becoming an MNC does more than cut costs. Look left: the UK market is crowded and sales are flat. Look right: riders in new countries want e-bikes, so Kestrel Bikes grows its sales and its revenue. There is another advantage. If demand falls in one country, sales in another country may still rise, so the business spreads its risk across markets.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "advantages of becoming an MNC",
+        "new markets",
+        "sales revenue",
+        "spreading risk"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 128,
+      "end_sec": 154,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Advantages for the Host Country",
+      "on_screen_labels": [
+        "Investment: money for factories",
+        "Jobs and training for local people",
+        "Exports sold to other countries",
+        "More choice for local shoppers"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_funnel_filtering_investment_into_benefits",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "invest",
+            "label": "Investment arrives",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "jobs",
+            "label": "Jobs and training",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "exports",
+            "label": "Exports earned",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "choice",
+            "label": "Wider customer choice",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "top_down_follow_of_the_flow_through_each_funnel_stage",
+        "visual_beats": [
+          {
+            "at_sec": 128,
+            "directive": "Pour money coins and machine crates into the top of the funnel"
+          },
+          {
+            "at_sec": 136,
+            "directive": "Light the jobs stage as worker icons appear and a training badge pops"
+          },
+          {
+            "at_sec": 144,
+            "directive": "Send bike crates out sideways to other countries at the exports stage"
+          },
+          {
+            "at_sec": 150,
+            "directive": "Fill a local shop shelf with more models at the choice stage"
+          }
+        ]
+      },
+      "voiceover_script": "Now turn the picture around and look at the host country, the country where the factory is built. Money coming in builds factories and machines. That is investment the host country did not have to pay for itself. The plant creates jobs, and local workers learn new skills. Bikes made there are sold to other countries, so exports rise. Local shoppers gain more choice.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "advantages for the host country",
+        "investment",
+        "jobs",
+        "exports",
+        "increased choice"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 154,
+      "end_sec": 180,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "The Benefits In Numbers",
+      "on_screen_labels": [
+        "Jobs created: 2,000",
+        "Bikes made at the plant: 20,000",
+        "Bikes exported each year: 15,000",
+        "Local suppliers used: 80",
+        "Example figures for Kestrel Bikes"
+      ],
+      "animation_directives": {
+        "layout": "benefit_panel_chart_building_one_bar_at_a_time",
+        "elements": [
+          {
+            "type": "animated_counter",
+            "id": "jobs_bar",
+            "label": "Local jobs",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 2000,
+            "suffix": " jobs"
+          },
+          {
+            "type": "animated_counter",
+            "id": "output_bar",
+            "label": "Bikes made a year",
+            "color": "#1F6FEB",
+            "from": 0,
+            "to": 20000,
+            "suffix": " bikes"
+          },
+          {
+            "type": "animated_counter",
+            "id": "export_bar",
+            "label": "Bikes exported",
+            "color": "#16A085",
+            "from": 0,
+            "to": 15000,
+            "suffix": " bikes"
+          },
+          {
+            "type": "animated_counter",
+            "id": "supplier_bar",
+            "label": "Local supplier firms",
+            "color": "#E8A33D",
+            "from": 0,
+            "to": 80,
+            "suffix": " firms"
+          }
+        ],
+        "camera_motion": "slow_pan_across_the_growing_bars_then_zoom_to_the_export_bar",
+        "visual_beats": [
+          {
+            "at_sec": 154,
+            "directive": "Draw the axis and lift the local jobs bar to two thousand"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Raise the plant output bar to twenty thousand, then shade off fifteen thousand as exports"
+          },
+          {
+            "at_sec": 171,
+            "directive": "Grow the supplier bar to eighty firms and link them to the plant"
+          },
+          {
+            "at_sec": 177,
+            "directive": "Stamp the words example figures on the chart"
+          }
+        ]
+      },
+      "voiceover_script": "Let's put example figures on these benefits. Kestrel Bikes employs two thousand people at its Malaysian plant. Every year fifteen thousand of the twenty thousand bikes it makes are shipped to other countries, so the host country's exports rise. Eighty local firms supply parts, and shops sell more models than before. Each bar stands for a different advantage flowing into the host country.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "advantages for the host country",
+        "jobs",
+        "exports",
+        "investment"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 180,
+      "end_sec": 206,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Disadvantages for the Host Country",
+      "on_screen_labels": [
+        "Stronger competition squeezes local firms",
+        "Pollution of air and rivers",
+        "Natural resources used up faster",
+        "Profits repatriated to the home country"
+      ],
+      "animation_directives": {
+        "layout": "central_mnc_node_with_four_outward_problem_flows",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "mnc",
+            "label": "MNC plant in the host country",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "flow_node",
+            "id": "competition",
+            "label": "Local firm loses sales",
+            "color": "#C0392B"
+          },
+          {
+            "type": "flow_node",
+            "id": "environment",
+            "label": "Pollution and damaged land",
+            "color": "#6C3483"
+          },
+          {
+            "type": "flow_node",
+            "id": "resources",
+            "label": "Resources used up",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "money_flow",
+            "id": "repatriation",
+            "label": "Profits sent to headquarters",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "radial_sweep_clockwise_around_the_four_problem_flows",
+        "visual_beats": [
+          {
+            "at_sec": 180,
+            "directive": "Place the MNC plant node at the centre of the host country map"
+          },
+          {
+            "at_sec": 187,
+            "directive": "Grow an arrow to a local shop closing as competition rises"
+          },
+          {
+            "at_sec": 194,
+            "directive": "Darken smoke over the river and shrink a raw resource pile"
+          },
+          {
+            "at_sec": 200,
+            "directive": "Draw a thick profit arrow leaving for the UK headquarters"
+          }
+        ]
+      },
+      "voiceover_script": "Now follow the money and the harm. The MNC competes hard against local makers, so some lose sales or close: that is increased competition. Factories and delivery trucks pollute the air and rivers. Natural resources, like timber and minerals, are used up faster. Not all the profit stays local: some is sent back to the headquarters abroad. That is repatriation of profits.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "disadvantages for the host country",
+        "increased competition",
+        "environmental damage",
+        "exploitation of natural resources",
+        "repatriation of profits"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 206,
+      "end_sec": 232,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Does the Host Country Come out Ahead?",
+      "on_screen_labels": [
+        "Gains: jobs, investment, exports, choice",
+        "Costs: competition, damage, repatriation",
+        "Same business, mixed outcomes",
+        "Judge the balance of effects"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_costs_with_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Jobs and investment gained",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Competition and repatriation",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh both sides",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_panels_then_zoom_onto_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 206,
+            "directive": "Stack the green cards: jobs, factories, exports, choice"
+          },
+          {
+            "at_sec": 215,
+            "directive": "Stack the red cards: closed firms, pollution, resources, profit outflow"
+          },
+          {
+            "at_sec": 225,
+            "directive": "Let the scale tilt slowly as each card is counted"
+          }
+        ]
+      },
+      "voiceover_script": "So does a multinational help the host country more than it harms it? Look at the gains: two thousand jobs, new factories, exports and wider choice for shoppers. Now look at the costs: local firms pushed out, pollution, resources used up and profits flowing back home. There is no single right answer, but the balance of these effects decides your judgement.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "advantages for the host country",
+        "disadvantages for the host country",
+        "repatriation of profits"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 232,
+      "end_sec": 256,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Who Wins And Who Pays?",
+      "on_screen_labels": [
+        "MNC: operations in many countries",
+        "Business gain: lower costs",
+        "Host gain: jobs and exports",
+        "Spot the host-country disadvantage"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_four_option_cards",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which is a host country disadvantage?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four answer options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "money_flow",
+            "id": "answer",
+            "label": "Profits sent back home",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_map",
+        "visual_beats": [
+          {
+            "at_sec": 232,
+            "directive": "Line up the three recap cards, then raise the question card"
+          },
+          {
+            "at_sec": 241,
+            "directive": "Show all four option cards and fade the three benefits to grey"
+          },
+          {
+            "at_sec": 249,
+            "directive": "Light the repatriation card and animate its arrow to the UK"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. A multinational company owns operations in more than one country. For the business, that can cut costs and open new markets. For the host country, it brings jobs, investment, exports and more choice. But local firms can lose sales to tougher competition, and profits may be sent back home. Which option is a disadvantage for the host country?",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "multinational company",
+        "advantages for the host country",
+        "disadvantages for the host country"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Which one is a disadvantage for the host country of a multinational company?",
+    "options": [
+      "It creates jobs and trains local workers",
+      "It brings investment in new factories",
+      "It sends its profits back to its home country",
+      "It gives local customers more choice"
+    ],
+    "correct_index": 2,
+    "visual_explanation": "Three green benefit cards lift gently away while a thick red arrow animates from the Malaysian plant to the UK headquarters and the words repatriation of profits flash. The third option card then lights up as correct, with a small label reminding learners that jobs, investment and wider choice are all advantages for the host country."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "video_id": "VID_U3_0307",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.3.7",
+  "chapter_title": "Entering new markets in other countries as a method of growth",
+  "video_title": "Growing Across Borders: Sales, Risk and Reality",
+  "target_duration_sec": 230,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain how entering new country markets can increase sales and spread risk",
+    "Describe how cultural differences and lack of knowledge can create problems abroad",
+    "Explain why legal requirements must be checked before entering another country",
+    "Evaluate whether overseas market entry is a worthwhile growth option"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "One Country, One Growth Choice",
+      "on_screen_labels": [
+        "Meadow Mills oat bars",
+        "One country today",
+        "New country growth option",
+        "Extra sales and spread risk",
+        "Problems to check first"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "product_card",
+            "id": "oat_bars",
+            "label": "Meadow Mills oat bars",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "map_pin",
+            "id": "home",
+            "label": "Selling in one country",
+            "color": "#16A085"
+          },
+          {
+            "type": "growth_arrow",
+            "id": "overseas",
+            "label": "Consider another country",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "warning_icon",
+            "id": "checks",
+            "label": "Benefits and problems",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_the_product_card_to_the_new_map_pin",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show Meadow Mills oat bars on shelves in one country"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Drop a second map pin overseas and draw a growth arrow"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Split the screen into benefit and problem labels"
+          }
+        ]
+      },
+      "voiceover_script": "Meadow Mills sells oat bars in one country. The owner wants the business to grow, but more customers at home are hard to find. One option is to sell the same bars in another country. That means entering a new overseas market. It can bring extra sales and spread risk, but it also brings problems the business must understand before it commits.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "entering new markets",
+        "growth",
+        "increase sales",
+        "spread risk"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 50,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Two Benefits of Going Overseas",
+      "on_screen_labels": [
+        "New country, new customers",
+        "Sales can rise",
+        "Home demand may fall",
+        "Overseas orders may hold up",
+        "Risk spread across markets"
+      ],
+      "animation_directives": {
+        "layout": "four_step_arrow_chain_with_two_outcome_branches",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "new_country",
+            "label": "Enter another country",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "customer_crowd",
+            "id": "new_customers",
+            "label": "New customers reached",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "sales_bar",
+            "id": "extra_sales",
+            "label": "Extra sales",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "shield_icon",
+            "id": "risk_spread",
+            "label": "Risk spread",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_arrow_chain_then_across_both_branches",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Place the new country decision node at the left"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Grow the new customer crowd and the extra sales bar"
+          },
+          {
+            "at_sec": 41,
+            "directive": "Branch to a shield labelled risk spread across markets"
+          }
+        ]
+      },
+      "voiceover_script": "Entering another country can increase sales because the business reaches customers who never saw the product before. It also spreads risk. Demand at home may fall, while demand in the new country may hold up. The business is not relying on one market for all its orders. Those are the two main advantages: more sales and risk spread across markets.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "entering new markets",
+        "increase sales",
+        "spread risk",
+        "growth"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 50,
+      "end_sec": 76,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Spreading Risk in Practice",
+      "on_screen_labels": [
+        "Home orders slow",
+        "Overseas orders continue",
+        "Both markets together",
+        "Less dependent on one market",
+        "Risk spread, not removed"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_home_market_right_overseas_market",
+        "elements": [
+          {
+            "type": "order_row",
+            "id": "home_orders",
+            "label": "Home orders slowing",
+            "color": "#C0392B"
+          },
+          {
+            "type": "order_row",
+            "id": "overseas_orders",
+            "label": "Overseas orders continuing",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "combined_bar",
+            "id": "together",
+            "label": "Both markets combined",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "shield_icon",
+            "id": "less_dependence",
+            "label": "Less dependence on one market",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_market_panels_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 50,
+            "directive": "Show home order cards slowing on the left"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Show overseas order cards continuing on the right"
+          },
+          {
+            "at_sec": 67,
+            "directive": "Merge both panels into one steadier combined bar"
+          }
+        ]
+      },
+      "voiceover_script": "Picture two markets. In the home market, orders slow down for a while. In the overseas market, customers are still buying. Because Meadow Mills sells in both places, a dip in one place does not stop the whole business. That is what spreading risk means. It does not remove risk, but it makes the business less dependent on one set of customers.",
+      "word_count": 62,
+      "syllabus_concepts_tagged": [
+        "spread risk",
+        "entering new markets",
+        "growth"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 76,
+      "end_sec": 102,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Cultural Differences Can Hurt Sales",
+      "on_screen_labels": [
+        "Different tastes",
+        "Local words and symbols differ",
+        "Different buying habits",
+        "Wrong product, weak sales",
+        "Entry money wasted"
+      ],
+      "animation_directives": {
+        "layout": "four_step_arrow_chain_with_warning_overlay",
+        "elements": [
+          {
+            "type": "arrow_node",
+            "id": "tastes",
+            "label": "Different local tastes",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "arrow_node",
+            "id": "words",
+            "label": "Local words misunderstood",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "arrow_node",
+            "id": "habits",
+            "label": "Different buying habits",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "warning_icon",
+            "id": "weak_sales",
+            "label": "Weak sales and wasted costs",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_cultural_difference_chain",
+        "visual_beats": [
+          {
+            "at_sec": 76,
+            "directive": "Build the local tastes node and link it to local wording"
+          },
+          {
+            "at_sec": 85,
+            "directive": "Add buying habits and fade the home market product"
+          },
+          {
+            "at_sec": 94,
+            "directive": "Flash the weak sales warning and show wasted entry costs"
+          }
+        ]
+      },
+      "voiceover_script": "Now the other side. Customers in another country may have different tastes and shopping habits. A flavour that sells well at home may not appeal there. Local words and symbols may be understood differently, and buying routines may not match yours. If the business misses these cultural differences, sales can disappoint and entry costs may be wasted.",
+      "word_count": 57,
+      "syllabus_concepts_tagged": [
+        "cultural differences",
+        "disadvantage of new markets",
+        "entering new markets"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 102,
+      "end_sec": 128,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "The Knowledge Gap",
+      "on_screen_labels": [
+        "Local customers",
+        "Local habits",
+        "Local rules",
+        "Local language",
+        "Knowledge gap to close"
+      ],
+      "animation_directives": {
+        "layout": "funnel_narrowing_four_unknowns_into_one_gap",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "customers",
+            "label": "Unknown local customers",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "habits",
+            "label": "Unknown local habits",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "rules",
+            "label": "Unknown local rules",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "gap",
+            "label": "Knowledge gap",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_down_the_funnel_towards_the_knowledge_gap",
+        "visual_beats": [
+          {
+            "at_sec": 102,
+            "directive": "Drop customer and habit question marks into the funnel"
+          },
+          {
+            "at_sec": 111,
+            "directive": "Add local rules and language to the narrowing funnel"
+          },
+          {
+            "at_sec": 120,
+            "directive": "Highlight the knowledge gap at the funnel exit"
+          }
+        ]
+      },
+      "voiceover_script": "A second disadvantage is lack of knowledge. Managers may understand their home market well, but know little about local customers, local habits or local rules overseas. That gap makes decisions harder. They may misjudge demand or costs, and mistakes can be expensive. Before entering, the business needs to find out what it does not know and get reliable local advice.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "lack of knowledge",
+        "disadvantage of new markets",
+        "entering new markets"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 128,
+      "end_sec": 154,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Legal Requirements Abroad",
+      "on_screen_labels": [
+        "Product standards",
+        "Labelling rules",
+        "Selling permissions",
+        "Check before shipping",
+        "Non-compliance costs"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_timeline_with_compliance_checkpoints",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "standards",
+            "label": "Check product standards",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_node",
+            "id": "labels",
+            "label": "Check labelling rules",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_node",
+            "id": "permissions",
+            "label": "Check selling permissions",
+            "color": "#16A085"
+          },
+          {
+            "type": "warning_icon",
+            "id": "costs",
+            "label": "Delays, stops or returns",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_four_compliance_checkpoints",
+        "visual_beats": [
+          {
+            "at_sec": 128,
+            "directive": "Draw the timeline and light the product standards checkpoint"
+          },
+          {
+            "at_sec": 137,
+            "directive": "Move to labelling rules and selling permissions"
+          },
+          {
+            "at_sec": 146,
+            "directive": "Show the warning for goods delayed, stopped or sent back"
+          }
+        ]
+      },
+      "voiceover_script": "Legal requirements are another disadvantage. Each country can set its own product standards, labelling rules and permissions for selling. Meadow Mills must check what is allowed before it sends bars overseas. If labels are wrong or standards are not met, goods may be stopped, delayed or returned. Checking the rules takes time and money, but skipping them can cost far more.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "legal requirements",
+        "disadvantage of new markets",
+        "entering new markets"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 154,
+      "end_sec": 180,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Growth Gain or Growth Risk?",
+      "on_screen_labels": [
+        "Gain: more sales",
+        "Gain: risk spread",
+        "Risk: cultural differences",
+        "Risk: knowledge and law",
+        "Weigh both sides"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_gains_right_risks_with_balance_scale",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "gains",
+            "label": "Extra sales and risk spread",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "risks",
+            "label": "Culture, knowledge and law",
+            "color": "#C0392B"
+          },
+          {
+            "type": "balance_scale",
+            "id": "judgement",
+            "label": "Weigh gains against risks",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "verdict_card",
+            "id": "decision",
+            "label": "Compare before choosing",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_gain_and_risk_panels_then_tilt_scale",
+        "visual_beats": [
+          {
+            "at_sec": 154,
+            "directive": "Fill the green gain panel with sales and risk spread icons"
+          },
+          {
+            "at_sec": 163,
+            "directive": "Fill the red risk panel with culture, knowledge and law icons"
+          },
+          {
+            "at_sec": 172,
+            "directive": "Tilt the balance scale and reveal the compare before choosing card"
+          }
+        ]
+      },
+      "voiceover_script": "So should Meadow Mills enter the new country? On one side, it may win extra sales and stop depending on one market. On the other side, cultural differences, lack of knowledge and legal requirements can turn growth into a costly mistake. The gain is real, but so are the risks. A careful business compares both sides before choosing whether overseas growth is worthwhile.",
+      "word_count": 63,
+      "syllabus_concepts_tagged": [
+        "increase sales",
+        "spread risk",
+        "cultural differences",
+        "lack of knowledge",
+        "legal requirements"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 180,
+      "end_sec": 206,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Decision Funnel: Ready to Enter?",
+      "on_screen_labels": [
+        "Extra sales?",
+        "Adapt to culture?",
+        "Know the market?",
+        "Meet legal rules?",
+        "Only enter if all pass"
+      ],
+      "animation_directives": {
+        "layout": "vertical_funnel_with_four_gate_questions",
+        "elements": [
+          {
+            "type": "funnel_gate",
+            "id": "sales_gate",
+            "label": "Enough extra sales?",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "funnel_gate",
+            "id": "culture_gate",
+            "label": "Adapt to culture?",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_gate",
+            "id": "knowledge_gate",
+            "label": "Know the market?",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_gate",
+            "id": "law_gate",
+            "label": "Meet legal rules?",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_down_through_each_funnel_gate",
+        "visual_beats": [
+          {
+            "at_sec": 180,
+            "directive": "Draw the funnel and highlight the extra sales gate"
+          },
+          {
+            "at_sec": 189,
+            "directive": "Pass down through culture and knowledge gates"
+          },
+          {
+            "at_sec": 198,
+            "directive": "Reach the legal rules gate and light the final verdict"
+          }
+        ]
+      },
+      "voiceover_script": "Use a simple funnel before committing. First, ask whether the new country brings enough extra sales. Next, ask whether the business can adapt to local culture. Then check whether managers understand the market well enough, and whether they can meet the legal requirements. If any stage fails, pause and fix the gap. Entering a country is growth only when the benefits outweigh the problems.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "increase sales",
+        "cultural differences",
+        "lack of knowledge",
+        "legal requirements"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 206,
+      "end_sec": 230,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Spot the Advantage",
+      "on_screen_labels": [
+        "New country market",
+        "Spreading risk",
+        "Culture and law remain",
+        "No guaranteed profit",
+        "Pick the advantage"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_two_market_bars_and_answer_row",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which answer is an advantage?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four possible answers",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "market_bar",
+            "id": "home_market",
+            "label": "Home demand changes",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "market_bar",
+            "id": "new_market",
+            "label": "New market still trading",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_both_market_bars",
+        "visual_beats": [
+          {
+            "at_sec": 206,
+            "directive": "Display two market bars and the four answer options"
+          },
+          {
+            "at_sec": 215,
+            "directive": "Light up the spreading risk option and grow its answer bar"
+          },
+          {
+            "at_sec": 223,
+            "directive": "Show both markets continuing side by side"
+          }
+        ]
+      },
+      "voiceover_script": "Quick check. Meadow Mills is considering selling its oat bars in another country. Which answer is an advantage of entering that new market? Is it spreading risk, removing cultural differences, removing legal requirements, or guaranteeing higher profit? Think about what happens when demand at home changes. Choose the benefit that comes from selling in more than one market.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "spread risk",
+        "cultural differences",
+        "legal requirements",
+        "entering new markets"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Which of these is an advantage of entering a new market in another country?",
+    "options": [
+      "It can spread risk across markets",
+      "It removes cultural differences",
+      "It removes all legal requirements",
+      "It guarantees higher profit"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "Two market bars appear. The home market bar dips while the new country bar keeps trading, so the combined sales bar stays steadier. The spreading risk option lights up, while the culture, law and guaranteed profit options fade because those problems still remain."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

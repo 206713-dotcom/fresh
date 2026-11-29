@@ -371,29 +371,89 @@
   var ROOT_CLS = "min-h-screen bg-[#FAF9F6] dark:bg-black text-[#1C1917] dark:text-white flex flex-col transition-colors";
 
   // ------------------------------------------------------------------
-  // Distraction-free mode: add a body class and inject a tiny style sheet
-  // that hides the site header, footer and skip link while the clock runs.
-  // All appearance rules now come from the original compiled CSS, so this
-  // sheet only contains the nav-hiding behaviour that CSS cannot express.
+  // Distraction-free mode. While the clock is actually running, the injected
+  // style sheet removes every piece of non-exam site chrome (header, nav,
+  // footer, utility buttons, overlay hosts, skip links, floating widgets) and
+  // lets the mock root own the whole viewport. Exam markup, state and logic
+  // are untouched — this is presentation only.
+  //
+  // NOTE: the host app's EC.onRender (js/app.js) toggles `ec-exam-active` for
+  // every mocks view, including the picker and review stages, and it runs
+  // *after* this view renders. A class-sync observer below re-asserts the class
+  // from this module's real stage so those stages keep the normal chrome.
   // ------------------------------------------------------------------
   function ensureExamStyles() {
     if (document.getElementById("ec-mocks-exam-style")) return;
     var style = document.createElement("style");
     style.id = "ec-mocks-exam-style";
-    style.textContent =
-      "body.ec-exam-active > header,body.ec-exam-active > nav,body.ec-exam-active > footer," +
-      "body.ec-exam-active .site-header,body.ec-exam-active .ec-header," +
-      "body.ec-exam-active .business-nav,body.ec-exam-active .ec-footer," +
-      "body.ec-exam-active .ec-site-header,body.ec-exam-active .ec-site-footer," +
+    style.textContent = [
+      // 1. Hide all non-exam chrome at every viewport. The blanket child rule
+      //    catches index.html, Business.html and the learn/index.html embed
+      //    regardless of how their chrome is nested; the explicit selectors
+      //    also catch chrome that lives beside the view inside #main/#view.
+      "body.ec-exam-active > :not(#main):not(#view):not([data-ec-mocks-root]){display:none !important;margin:0 !important;padding:0 !important;}",
+      "body.ec-exam-active header.site-header,body.ec-exam-active header.economics-nav," +
+      "body.ec-exam-active .site-header,body.ec-exam-active .site-header-inner," +
+      "body.ec-exam-active .ec-header,body.ec-exam-active .ec-site-header," +
+      "body.ec-exam-active .fresh-subject-bar,body.ec-exam-active .fresh-subject-course," +
+      "body.ec-exam-active .business-nav,body.ec-exam-active .business-nav-inner," +
+      "body.ec-exam-active .business-nav-tools,body.ec-exam-active .site-utilities," +
+      "body.ec-exam-active .site-mobile-navigation,body.ec-exam-active #mobileNavBtn," +
+      "body.ec-exam-active #bar,body.ec-exam-active .bar," +
+      "body.ec-exam-active #science-loading,body.ec-exam-active #air,body.ec-exam-active .start," +
+      "body.ec-exam-active footer,body.ec-exam-active .ec-footer,body.ec-exam-active .ec-site-footer," +
       "body.ec-exam-active .skip,body.ec-exam-active .business-skip-link," +
-      "body.ec-exam-active .site-mobile-navigation," +
-      "body.ec-exam-active #ecbiz-global-overlay-host{display:none !important;}" +
-      "body.ec-exam-active #main{max-width:none;padding-left:0;padding-right:0;}";
+      "body.ec-exam-active #ecbiz-global-overlay-host,body.ec-exam-active .ecv-overlay," +
+      "body.ec-exam-active .gisp-floating,body.ec-exam-active .sticker-badge," +
+      "body.ec-exam-active [class*=\"floating\"],body.ec-exam-active [class*=\"chat\"]," +
+      "body.ec-exam-active [class*=\"feedback\"],body.ec-exam-active [class*=\"help-widget\"]," +
+      "body.ec-exam-active [id*=\"chat\"],body.ec-exam-active [id*=\"feedback\"]" +
+      "{display:none !important;}",
+      // 2. The exam fills the viewport. Exam cards, textareas, the sticky
+      //    header and the status strip keep their own inner padding.
+      "html:has(body.ec-exam-active){overflow-x:hidden !important;}",
+      "body.ec-exam-active{margin:0 !important;padding:0 !important;overflow-x:hidden !important;}",
+      "body.ec-exam-active #main,body.ec-exam-active #view,body.ec-exam-active [data-ec-mocks-root]" +
+      "{width:100vw !important;max-width:none !important;min-height:100vh !important;margin:0 !important;padding:0 !important;}",
+      "body.ec-exam-active [data-ec-mocks-root] > main,body.ec-exam-active [data-ec-mocks-root] > .study-page," +
+      "body.ec-exam-active [data-ec-mocks-root] .max-w-6xl," +
+      "body.ec-exam-active [data-ec-mocks-root] .max-w-\\[1600px\\]" +
+      "{width:100% !important;max-width:none !important;margin-left:0 !important;margin-right:0 !important;padding-left:0 !important;padding-right:0 !important;}",
+      // 3. Hide only the non-essential layout toggles (both the md+ header
+      //    copy and the md:hidden status-strip copy).
+      "body.ec-exam-active [data-ec-action=\"layout\"]," +
+      "body.ec-exam-active [role=\"group\"][aria-label=\"Exam layout\"]{display:none !important;}",
+      // Exit stays clickable (handler untouched) but visually quiet.
+      "body.ec-exam-active [data-ec-action=\"exit\"]{opacity:.45 !important;background:transparent !important;border-color:transparent !important;}",
+      "body.ec-exam-active [data-ec-action=\"exit\"]:hover," +
+      "body.ec-exam-active [data-ec-action=\"exit\"]:focus-visible{opacity:1 !important;}"
+    ].join("");
     document.head.appendChild(style);
   }
+  // Tell the learn-site host when an exam starts/ends so it can hide its own
+  // chrome. Announce only actual boolean changes to avoid message storms, and
+  // do nothing when this document is the top-level page.
+  var examModeAnnounced = null;
+  function announceExamMode(on) {
+    on = !!on;
+    if (examModeAnnounced === on) return;
+    examModeAnnounced = on;
+    if (window.parent === window) return;
+    try {
+      window.parent.postMessage({ type: "ecbiz-exam-mode", on: on }, window.location.origin);
+    } catch (e) {}
+  }
   function setExamMode(on) {
-    if (on) { ensureExamStyles(); document.body.classList.add("ec-exam-active"); }
-    else document.body.classList.remove("ec-exam-active");
+    if (on) ensureExamStyles();
+    document.body.classList.toggle("ec-exam-active", !!on);
+    announceExamMode(on);
+  }
+  // Re-assert the class from the authoritative module stage. This also clears
+  // a stale class if the mocks view is replaced while the exam is running.
+  function syncExamClass() {
+    var want = stage === "active" && !!mainEl && !!mainEl.querySelector("[data-ec-mocks-root]");
+    document.body.classList.toggle("ec-exam-active", want);
+    announceExamMode(want);
   }
 
   // ------------------------------------------------------------------
@@ -1107,6 +1167,7 @@
   }
 
   function renderFinished(main) {
+    setExamMode(false); // review stage always restores normal site chrome
     var total = selfScore();
     var pct = exam.totalMarks ? Math.round((total / exam.totalMarks) * 100) : 0;
     var grade = getGrade(pct);
@@ -1460,7 +1521,7 @@
       if (action === "exit") { handleExit(); return; }
       if (action === "choose") { stopTimer(); clearDraft(); exam = null; answers = {}; selfMarks = {}; currentIndex = 0; setExamMode(false); renderSelect(main); window.scrollTo(0, 0); return; }
       if (action === "retake") { startExam(exam.id); return; }
-      if (action === "home") { EC.navigate("overview"); return; }
+      if (action === "home") { stopTimer(); setExamMode(false); EC.navigate("overview"); return; }
       if (action === "band") {
         var part = node.getAttribute("data-part");
         selfMarks[part] = parseInt(node.getAttribute("data-mark"), 10) || 0;
@@ -1522,6 +1583,8 @@
       ensureExamStyles();
       if (!migratedLegacy) { migratedLegacy = true; migrateLegacyDraft(); }
       layout = loadExamLayout();
+      // Never leave a timer running (or a stale class) on a non-exam render.
+      if (stage !== "active") stopTimer();
       // If an exam is still running (e.g. a popstate re-render), resume it.
       if (stage === "active" && exam) {
         setExamMode(true);
@@ -1536,8 +1599,19 @@
       } else {
         renderSelect(main);
       }
+      // One announcement per render (deduplicated by announceExamMode) so a
+      // resumed/restored exam also tells the host on its initial render.
+      announceExamMode(stage === "active");
     }
   };
+  // The host app re-adds `ec-exam-active` for every mocks render via its
+  // onRender hook. Keep the body class aligned with the real exam stage (and
+  // clear it if this view is swapped out while the clock is running).
+  if (typeof window.MutationObserver === "function") {
+    new window.MutationObserver(function () { syncExamClass(); })
+      .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  }
+
   window.EC.register("mocks", definition);
   if (!window.ECViews) window.ECViews = {};
   window.ECViews.mocks = definition;

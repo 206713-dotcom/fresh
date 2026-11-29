@@ -1,0 +1,619 @@
+{
+  "video_id": "VID_U3_0401",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.4.1",
+  "chapter_title": "Legal controls related to marketing",
+  "video_title": "Legal Controls: Keep the Claim Honest",
+  "target_duration_sec": 222,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Explain the purpose of legal controls that protect customers from misleading promotion and faulty goods",
+    "Distinguish misleading promotion from faulty goods using a business example",
+    "Describe the effects of legal controls on marketing claims, product checks and customer remedies"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "When an Advert Misleads",
+      "on_screen_labels": [
+        "Storm Blender advert: two litre jug",
+        "Delivered jug holds one litre",
+        "Legal controls protect customers",
+        "Harbour Home Goods"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "advert_card",
+            "id": "claim",
+            "label": "Advert says two litres",
+            "color": "#C0392B"
+          },
+          {
+            "type": "product_card",
+            "id": "delivered",
+            "label": "Real jug is one litre",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "shield_icon",
+            "id": "protection",
+            "label": "Protection for customers",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "highlight_box",
+            "id": "conflict",
+            "label": "Claim does not match goods",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_advert_card_to_protection_shield",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the Storm Blender advert with a two litre claim"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Slide in the delivered one litre jug beside the advert"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Raise the customer protection shield and flash the mismatch"
+          }
+        ]
+      },
+      "voiceover_script": "Harbour Home Goods advertises the Storm Blender with a two litre jug. A customer orders it for forty pounds, but the jug that arrives holds one litre. The advert is not accurate. Legal controls exist to protect customers from exactly this problem. They also protect customers when goods are faulty. Watch how those rules work and how they change marketing decisions.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "legal controls",
+        "misleading promotion",
+        "faulty goods",
+        "customer protection"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "What Legal Controls Are For",
+      "on_screen_labels": [
+        "Stop misleading promotion",
+        "Cover faulty goods",
+        "Give customers a remedy",
+        "Build confidence when buying"
+      ],
+      "animation_directives": {
+        "layout": "central_shield_with_three_outcome_paths",
+        "elements": [
+          {
+            "type": "shield_icon",
+            "id": "law",
+            "label": "Legal controls",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "truth_panel",
+            "id": "accurate",
+            "label": "Truthful adverts and labels",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "product_panel",
+            "id": "quality",
+            "label": "Satisfactory quality goods",
+            "color": "#16A085"
+          },
+          {
+            "type": "remedy_card",
+            "id": "redress",
+            "label": "Repair, replace or refund",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_central_shield_across_three_outcome_paths",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Place the legal controls shield at the centre"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Grow the truthful advert and satisfactory quality paths"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Reveal the remedy card and a confidence badge"
+          }
+        ]
+      },
+      "voiceover_script": "Legal controls protect customers in three ways. First, they stop misleading promotion, so adverts and labels must be truthful. Second, they cover faulty goods, meaning products should be of satisfactory quality and fit for purpose. Third, they give customers a remedy when something goes wrong. That protection gives people more confidence when they spend their money.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "legal controls",
+        "misleading promotion",
+        "faulty goods",
+        "satisfactory quality",
+        "customer remedies"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 74,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Misleading Promotion Versus Honest Promotion",
+      "on_screen_labels": [
+        "Claim: two litre jug",
+        "Delivered: one litre jug",
+        "Honest adverts match the product",
+        "Check every claim before publishing"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_false_claim_right_honest_claim",
+        "elements": [
+          {
+            "type": "claim_card",
+            "id": "false_claim",
+            "label": "False two litre claim",
+            "color": "#C0392B"
+          },
+          {
+            "type": "product_card",
+            "id": "real_product",
+            "label": "One litre jug supplied",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "claim_card",
+            "id": "honest_claim",
+            "label": "Honest one litre claim",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "checklist_panel",
+            "id": "checklist",
+            "label": "Check claims before publication",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_misleading_and_honest_advert_panels",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Show the false two litre claim on the left"
+          },
+          {
+            "at_sec": 56,
+            "directive": "Reveal the delivered one litre jug underneath"
+          },
+          {
+            "at_sec": 65,
+            "directive": "Crossfade to the honest claim and tick the checklist"
+          }
+        ]
+      },
+      "voiceover_script": "Misleading promotion happens when a claim is false or leaves customers confused. Harbour Home Goods says two litres, but supplies one litre. That is not a small detail, because the customer chose the product using that claim. The honest version says one litre clearly. So marketing teams must check every claim before an advert goes live.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "misleading promotion",
+        "accurate information",
+        "customer protection",
+        "legal controls on marketing"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 74,
+      "end_sec": 98,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "From False Claim to Customer Harm",
+      "on_screen_labels": [
+        "Claim attracts buyer",
+        "Product does not match claim",
+        "Customer complains",
+        "Legal controls require accurate promotion"
+      ],
+      "animation_directives": {
+        "layout": "four_step_arrow_chain_with_feedback_loop",
+        "elements": [
+          {
+            "type": "arrow_node",
+            "id": "claim",
+            "label": "Eye catching claim",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "arrow_node",
+            "id": "purchase",
+            "label": "Customer buys",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "arrow_node",
+            "id": "mismatch",
+            "label": "Product does not match",
+            "color": "#C0392B"
+          },
+          {
+            "type": "arrow_node",
+            "id": "complaint",
+            "label": "Complaint and legal risk",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_four_step_arrow_chain",
+        "visual_beats": [
+          {
+            "at_sec": 74,
+            "directive": "Build the claim node and draw an arrow to the purchase"
+          },
+          {
+            "at_sec": 82,
+            "directive": "Flash the mismatch node in red"
+          },
+          {
+            "at_sec": 90,
+            "directive": "Loop back from the complaint to accurate promotion"
+          }
+        ]
+      },
+      "voiceover_script": "Follow the chain. A bold claim catches your eye. You buy the blender because of it. Then the product does not match the claim, so you feel cheated. You complain, and the business faces a legal problem. Legal controls break this chain by requiring accurate promotion. Honest wording may sell fewer blenders, but it avoids complaints and protects customers.",
+      "word_count": 59,
+      "syllabus_concepts_tagged": [
+        "misleading promotion",
+        "customer protection",
+        "legal controls on marketing",
+        "accurate information"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 98,
+      "end_sec": 124,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Faulty Goods: What Protection Means",
+      "on_screen_labels": [
+        "Blender stops after two days",
+        "Not of satisfactory quality",
+        "Repair, replace or refund",
+        "Keep proof of purchase"
+      ],
+      "animation_directives": {
+        "layout": "product_node_into_three_remedy_paths",
+        "elements": [
+          {
+            "type": "product_card",
+            "id": "blender",
+            "label": "Storm Blender in normal use",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "warning_icon",
+            "id": "fault",
+            "label": "Stops after two days",
+            "color": "#C0392B"
+          },
+          {
+            "type": "remedy_row",
+            "id": "remedies",
+            "label": "Repair, replace or refund",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "receipt_card",
+            "id": "receipt",
+            "label": "Proof of purchase retained",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_fault_warning_to_three_remedy_icons",
+        "visual_beats": [
+          {
+            "at_sec": 98,
+            "directive": "Show the blender working, then freeze on a fault symbol"
+          },
+          {
+            "at_sec": 107,
+            "directive": "Display the satisfactory quality and fit for purpose labels"
+          },
+          {
+            "at_sec": 116,
+            "directive": "Grow the repair, replace and refund row with a receipt"
+          }
+        ]
+      },
+      "voiceover_script": "Now look at faulty goods. A customer uses the blender normally, and it stops working after two days. It is not of satisfactory quality and it is not fit for purpose. Consumer law gives that customer a remedy, usually a repair, a replacement or a refund. Keeping the receipt helps, because it shows where and when the product was bought.",
+      "word_count": 60,
+      "syllabus_concepts_tagged": [
+        "faulty goods",
+        "satisfactory quality",
+        "fit for purpose",
+        "customer remedies"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 124,
+      "end_sec": 148,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Who Bears the Cost?",
+      "on_screen_labels": [
+        "Customer: time and trust lost",
+        "Business: returns and refund costs",
+        "Marketing: check claims and labels",
+        "Accurate promotion keeps trust"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_customer_left_business_right",
+        "elements": [
+          {
+            "type": "customer_panel",
+            "id": "customer",
+            "label": "Customer loses time and trust",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "cost_panel",
+            "id": "business",
+            "label": "Returns, repairs and refunds",
+            "color": "#C0392B"
+          },
+          {
+            "type": "checklist_panel",
+            "id": "marketing",
+            "label": "Check advert claims and labels",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "trust_badge",
+            "id": "trust",
+            "label": "Trust is hard to rebuild",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_customer_and_business_cost_panels",
+        "visual_beats": [
+          {
+            "at_sec": 124,
+            "directive": "Fill the customer panel with lost time and trust icons"
+          },
+          {
+            "at_sec": 132,
+            "directive": "Fill the business panel with return and refund icons"
+          },
+          {
+            "at_sec": 140,
+            "directive": "Slide in the marketing checklist and trust badge"
+          }
+        ]
+      },
+      "voiceover_script": "Faulty goods cost more than the product. The customer loses time and trust. The business pays for returns, repairs and refunds. Marketing also feels the effect, because every claim and label must be checked before publication. Prevention is cheaper than fixing complaints later, and accurate promotion helps customers trust the business when they buy again.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "faulty goods",
+        "legal controls on marketing",
+        "customer remedies",
+        "customer confidence"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 148,
+      "end_sec": 174,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Legal Controls: Cost or Benefit?",
+      "on_screen_labels": [
+        "Cost: checks, testing and advice",
+        "Cost: refunds or compensation",
+        "Benefit: fewer complaints and returns",
+        "Benefit: confident repeat buyers"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_costs_right_benefits_with_balance_scale",
+        "elements": [
+          {
+            "type": "cost_panel",
+            "id": "costs",
+            "label": "Checks, testing and compensation",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "benefits",
+            "label": "Fewer complaints, repeat buyers",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "balance_scale",
+            "id": "balance",
+            "label": "Weigh costs against benefits",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "verdict_card",
+            "id": "verdict",
+            "label": "Honest marketing costs less",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_cost_and_benefit_panels_then_tilt_scale",
+        "visual_beats": [
+          {
+            "at_sec": 148,
+            "directive": "Fill the red cost panel with check, test and compensation icons"
+          },
+          {
+            "at_sec": 157,
+            "directive": "Fill the green benefit panel with complaints falling and repeat buyers"
+          },
+          {
+            "at_sec": 166,
+            "directive": "Tilt the balance scale towards the honest marketing verdict"
+          }
+        ]
+      },
+      "voiceover_script": "Do legal controls hurt marketing? There is a cost. Harbour Home Goods must check adverts, test products and sometimes pay compensation. That takes time and money. But the benefits matter too. Fewer complaints, fewer returns and more confident repeat buyers. On balance, honest marketing costs less than misleading marketing once refunds and lost trust are counted.",
+      "word_count": 56,
+      "syllabus_concepts_tagged": [
+        "legal controls on marketing",
+        "misleading promotion",
+        "customer confidence",
+        "customer remedies"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 174,
+      "end_sec": 198,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Building Compliance into the Campaign",
+      "on_screen_labels": [
+        "Before launch: verify claims",
+        "Before launch: test the product",
+        "At sale: match labels to goods",
+        "After sale: handle complaints fast"
+      ],
+      "animation_directives": {
+        "layout": "four_stage_timeline_with_checkpoints",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "verify",
+            "label": "Verify every claim",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_node",
+            "id": "test",
+            "label": "Test goods before sale",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_node",
+            "id": "labels",
+            "label": "Match labels to goods",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_node",
+            "id": "complaints",
+            "label": "Resolve complaints quickly",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_four_stage_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 174,
+            "directive": "Draw the timeline and light the claim verification checkpoint"
+          },
+          {
+            "at_sec": 182,
+            "directive": "Move along to product testing and matching labels"
+          },
+          {
+            "at_sec": 190,
+            "directive": "Finish at the after sale complaint checkpoint"
+          }
+        ]
+      },
+      "voiceover_script": "So legal controls change the marketing process. Before launch, check every claim against the real product. Test the goods, so faulty items do not reach customers. At the point of sale, make sure labels and descriptions match what is delivered. After sale, deal with complaints quickly. These steps turn legal rules into everyday marketing habits.",
+      "word_count": 55,
+      "syllabus_concepts_tagged": [
+        "legal controls on marketing",
+        "misleading promotion",
+        "faulty goods",
+        "customer remedies"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 198,
+      "end_sec": 222,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Spot the Consumer Protection Issue",
+      "on_screen_labels": [
+        "Blender stops after two days",
+        "The advert was accurate",
+        "Faulty goods or misleading promotion",
+        "Pick the legal issue in the quiz"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Accurate advert, blender fails",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four possible answers",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "warning_icon",
+            "id": "fault",
+            "label": "Fault after two days",
+            "color": "#C0392B"
+          },
+          {
+            "type": "remedy_row",
+            "id": "remedies",
+            "label": "Repair, replace or refund",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_the_remedy_row",
+        "visual_beats": [
+          {
+            "at_sec": 198,
+            "directive": "Display the accurate advert and the failed blender"
+          },
+          {
+            "at_sec": 207,
+            "directive": "Light up the faulty goods option and grow its answer bar"
+          },
+          {
+            "at_sec": 216,
+            "directive": "Reveal the repair, replace and refund row"
+          }
+        ]
+      },
+      "voiceover_script": "Time to check your understanding. A customer buys the Storm Blender. The advert is accurate, but the blender stops working after two days of normal use. Is this misleading promotion, or faulty goods? Think about whether the problem is the claim or the product itself. Choose the answer that names the legal issue, then watch the remedies appear.",
+      "word_count": 58,
+      "syllabus_concepts_tagged": [
+        "faulty goods",
+        "misleading promotion",
+        "legal controls",
+        "customer remedies"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Harbour Home Goods sends a Storm Blender that stops working after two days of normal use, and the advert was accurate. Which consumer protection issue does this illustrate?",
+    "options": [
+      "Faulty goods",
+      "Misleading promotion",
+      "The customer changed their mind",
+      "A competitor complaint"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "The advert card stays green because the claim was accurate. A blender icon spins, stops and shows a fault warning. The faulty goods option lights up while a repair, replacement and refund row appears, showing the remedy for goods that are not of satisfactory quality. The other three options stay grey."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

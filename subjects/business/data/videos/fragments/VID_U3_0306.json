@@ -1,0 +1,718 @@
+{
+  "video_id": "VID_U3_0306",
+  "unit_number": 3,
+  "unit_title": "Unit 3: Marketing",
+  "chapter_code": "3.3.6",
+  "chapter_title": "Marketing strategy",
+  "video_title": "Four Elements That Have To Agree",
+  "target_duration_sec": 250,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify the four elements of the marketing mix and explain the importance of each",
+    "Explain why the elements of the marketing mix must support one another",
+    "Recommend and justify an appropriate marketing mix for a given business situation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "The Bottle Nobody Reached For",
+      "on_screen_labels": [
+        "Fen & Fizz: returnable glass bottle",
+        "Premium lemonade at £2.50",
+        "Bottom shelf of a bargain aisle",
+        "Product, price, place, promotion never agreed"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_bottle",
+            "id": "bottle",
+            "label": "Fen & Fizz glass bottle",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "price_tag",
+            "id": "tag",
+            "label": "£2.50 tag",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "shelf_row",
+            "id": "rivals",
+            "label": "£1.00 soft drinks",
+            "color": "#C0392B"
+          },
+          {
+            "type": "dial_panel",
+            "id": "dials",
+            "label": "Four mix dials",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "slow_dolly_down_the_aisle_to_the_ignored_shelf",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the glass bottle alone on a bottom shelf"
+          },
+          {
+            "at_sec": 8,
+            "directive": "Slide the £1.00 rival drinks in beside it"
+          },
+          {
+            "at_sec": 16,
+            "directive": "Flash four unturned dials labelled product, price, place, promotion"
+          }
+        ]
+      },
+      "voiceover_script": "A glass bottle of Fen and Fizz lemonade sits on the bottom shelf of a bargain aisle, surrounded by one pound soft drinks. The recipe is premium, the bottle is returnable glass, and the price is two pounds fifty. Nobody reaches for it. Product, price, place and promotion were each decided on their own, and none of them agree.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "product",
+        "price",
+        "place",
+        "promotion"
+      ],
+      "word_count": 59
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "The Marketing Mix: Four Elements",
+      "on_screen_labels": [
+        "Product: what the business sells",
+        "Price: what customers pay",
+        "Place: how and where buyers get it",
+        "Promotion: how the business communicates",
+        "The mix is the whole blend"
+      ],
+      "animation_directives": {
+        "layout": "central_customer_node_with_four_feeding_branches",
+        "elements": [
+          {
+            "type": "decision_node",
+            "id": "customer",
+            "label": "Target customer",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "product_card",
+            "id": "product",
+            "label": "Product",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "price_tag",
+            "id": "price",
+            "label": "Price",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "storefront_node",
+            "id": "place",
+            "label": "Place",
+            "color": "#16A085"
+          },
+          {
+            "type": "megaphone_node",
+            "id": "promotion",
+            "label": "Promotion",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "gentle_zoom_out_from_customer_to_the_complete_four_branch_map",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Place the target customer node at the centre"
+          },
+          {
+            "at_sec": 32,
+            "directive": "Grow the product and price branches into the centre"
+          },
+          {
+            "at_sec": 40,
+            "directive": "Grow the place and promotion branches, then ring all four"
+          }
+        ]
+      },
+      "voiceover_script": "The marketing mix is the set of marketing tools a business blends together to reach its target customers. Product is what it sells. Price is what those customers pay. Place covers how and where buyers obtain the good. Promotion is how the business communicates with them. Every element carries weight on its own, and every one shifts the others.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "product",
+        "price",
+        "place",
+        "promotion"
+      ],
+      "word_count": 59
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 74,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "How One Mismatch Pulls The Rest Down",
+      "on_screen_labels": [
+        "Discount aisle draws price hunters",
+        "£2.50 looks wrong in that aisle",
+        "Promotion spend buys no trials",
+        "Sales slid from 400 to 300 bottles a week"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_with_four_linking_arrows",
+        "elements": [
+          {
+            "type": "storefront_node",
+            "id": "place_link",
+            "label": "Place: bargain aisle",
+            "color": "#C0392B"
+          },
+          {
+            "type": "price_tag",
+            "id": "price_link",
+            "label": "Price mismatch",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "megaphone_node",
+            "id": "promo_link",
+            "label": "Promotion wasted",
+            "color": "#6C3483"
+          },
+          {
+            "type": "animated_counter",
+            "id": "sales_link",
+            "label": "Bottles a week",
+            "color": "#0B1F3A",
+            "from": 400,
+            "to": 300,
+            "suffix": " bottles"
+          }
+        ],
+        "camera_motion": "steady_tracking_shot_left_to_right_along_the_chain",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Light the place link and the price link first"
+          },
+          {
+            "at_sec": 57,
+            "directive": "Send the arrow into the promotion link and dim its megaphone"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Run the counter down to three hundred bottles a week"
+          }
+        ]
+      },
+      "voiceover_script": "Follow the damage along the chain. Selling in a discount store placed the lemonade in front of shoppers hunting the cheapest option. Its two pound fifty price looked wrong there, so they walked past. The promotion money spent on posts targeting bargain hunters bought almost no trials, and weekly sales slid from four hundred bottles to three hundred. A single mismatched element dragged the other three down with it.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "place",
+        "price",
+        "promotion"
+      ],
+      "word_count": 69
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 74,
+      "end_sec": 98,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Clashing Mix Versus Consistent Mix",
+      "on_screen_labels": [
+        "Clashing mix: supermarket aisle, bargain shoppers",
+        "Consistent mix: cafes, delis, food fairs",
+        "Same bottle, same £2.50",
+        "Place and promotion were rebuilt"
+      ],
+      "animation_directives": {
+        "layout": "two_column_comparison_with_shared_product_and_price_row",
+        "elements": [
+          {
+            "type": "comparison_column",
+            "id": "clash",
+            "label": "Clashing mix",
+            "color": "#C0392B"
+          },
+          {
+            "type": "comparison_column",
+            "id": "match",
+            "label": "Consistent mix",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "icon_bottle",
+            "id": "shared_product",
+            "label": "Product and price kept",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "check_mark",
+            "id": "tick",
+            "label": "All four agree",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "crossfade_from_left_column_then_split_the_screen_cleanly",
+        "visual_beats": [
+          {
+            "at_sec": 74,
+            "directive": "Fill the red column with the old place and promotion"
+          },
+          {
+            "at_sec": 83,
+            "directive": "Fill the green column with cafes, delis and food fairs"
+          },
+          {
+            "at_sec": 91,
+            "directive": "Lock the shared product and price row, then tick the green side"
+          }
+        ]
+      },
+      "voiceover_script": "Now split the screen. On the left, the clashing mix: a premium glass bottle at a premium price, stacked in a supermarket aisle and posted at bargain hunters. On the right, the consistent mix: the identical bottle and the identical two pounds fifty, sold in independent cafes and delis, with tastings at local food fairs. Nothing about the drink changed, only the blend around it.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "consistency",
+        "place",
+        "promotion"
+      ],
+      "word_count": 65
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 98,
+      "end_sec": 124,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Which Element Matters Most?",
+      "on_screen_labels": [
+        "Case for promotion: nobody tastes it",
+        "Case for product: flat taste fails",
+        "Cost check: heavy ads push the price up",
+        "Judge it by the customer served"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "promo_weight",
+            "label": "Promotion builds the trial",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "product_panel",
+            "id": "product_weight",
+            "label": "Product earns the repeat",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "balance_scale",
+            "id": "scale",
+            "label": "Weigh both against costs",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "price_tag",
+            "id": "fund",
+            "label": "Who pays for the ads?",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "slow_push_in_on_the_balance_scale_as_panels_fill",
+        "visual_beats": [
+          {
+            "at_sec": 98,
+            "directive": "Fill the green panel with the tasting and social posts"
+          },
+          {
+            "at_sec": 108,
+            "directive": "Fill the blue panel with the recipe and glass bottle"
+          },
+          {
+            "at_sec": 117,
+            "directive": "Tilt the scale and flag the cost of heavy advertising"
+          }
+        ]
+      },
+      "voiceover_script": "Should Fen and Fizz lean hardest on one element? There is a case for promotion: without tastings nobody discovers the difference, so a fine drink stays hidden. There is a case for product: if the lemonade tastes flat, no shelf or advert rescues it. Weigh both against cost, because heavy advertising pushes the price up and the cafes may refuse it. The strongest element depends on the customer.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "promotion",
+        "product",
+        "price"
+      ],
+      "word_count": 68
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 124,
+      "end_sec": 148,
+      "visual_type": "interactive_graph_build",
+      "on_screen_title": "Same Price, Better Mix, More Revenue",
+      "on_screen_labels": [
+        "Before: 300 x £2.50 = £750",
+        "After: 900 x £2.50 = £2,250",
+        "Revenue up by £1,500 a week",
+        "Price and recipe unchanged"
+      ],
+      "animation_directives": {
+        "layout": "bar_chart_building_in_two_stages_with_revenue_labels",
+        "elements": [
+          {
+            "type": "bar_chart",
+            "id": "before_bar",
+            "label": "Clashing mix week",
+            "color": "#C0392B",
+            "series": [
+              750
+            ]
+          },
+          {
+            "type": "bar_chart",
+            "id": "after_bar",
+            "label": "Consistent mix week",
+            "color": "#2E8B57",
+            "series": [
+              2250
+            ]
+          },
+          {
+            "type": "animated_counter",
+            "id": "gain",
+            "label": "Revenue climbs",
+            "color": "#1F6FEB",
+            "from": 750,
+            "to": 2250,
+            "prefix": "£"
+          },
+          {
+            "type": "axis_panel",
+            "id": "axis",
+            "label": "Weekly revenue",
+            "color": "#0B1F3A"
+          }
+        ],
+        "camera_motion": "tilt_up_the_rising_green_bar_then_pan_across_both",
+        "visual_beats": [
+          {
+            "at_sec": 124,
+            "directive": "Draw the axis and grow the red bar to seven hundred fifty"
+          },
+          {
+            "at_sec": 133,
+            "directive": "Grow the green bar to two thousand two hundred fifty"
+          },
+          {
+            "at_sec": 141,
+            "directive": "Stamp the price label £2.50 on both bars"
+          }
+        ]
+      },
+      "voiceover_script": "Watch the numbers climb. While the mix clashed, Fen and Fizz sold three hundred bottles a week at two pounds fifty, which is seven hundred and fifty pounds of revenue. After the move to cafes and food fairs, that same price sold nine hundred bottles, so revenue reached two thousand two hundred and fifty pounds. The price held, the recipe held, and only the mix was rebuilt.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "price",
+        "place",
+        "promotion"
+      ],
+      "word_count": 67
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 148,
+      "end_sec": 174,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "One Customer, Four Agreed Elements",
+      "on_screen_labels": [
+        "Promotion: she sees the market tasting stand",
+        "Product: the taste convinces her",
+        "Price: £2.50 feels fair in a cafe",
+        "Place: the cafe is where she shops",
+        "Result: she buys it again"
+      ],
+      "animation_directives": {
+        "layout": "five_stage_funnel_narrowing_with_element_tags",
+        "elements": [
+          {
+            "type": "funnel_stage",
+            "id": "see",
+            "label": "Notices the tasting",
+            "color": "#6C3483"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "try",
+            "label": "Tries the product",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "value",
+            "label": "Accepts the price",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "buy",
+            "label": "Buys at the cafe",
+            "color": "#16A085"
+          },
+          {
+            "type": "funnel_stage",
+            "id": "repeat",
+            "label": "Buys it again",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "vertical_tracking_down_the_funnel_following_one_shopper",
+        "visual_beats": [
+          {
+            "at_sec": 148,
+            "directive": "Open the wide top of the funnel at the market stall"
+          },
+          {
+            "at_sec": 158,
+            "directive": "Narrow through product and price stages with her thought bubbles"
+          },
+          {
+            "at_sec": 167,
+            "directive": "Close at the base of the funnel with her second order"
+          }
+        ]
+      },
+      "voiceover_script": "Look at a single customer moving through a consistent mix. She spots the tasting stand at a Saturday market, and that is promotion. The flavour does the selling, and that is product. Two pounds fifty feels reasonable for a glass bottle poured at a cafe, so price matches the moment. The cafe is where she already buys coffee, so place makes the repeat purchase simple.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "promotion",
+        "product",
+        "price",
+        "place"
+      ],
+      "word_count": 65
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 174,
+      "end_sec": 198,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "Building A Mix For A New Drink",
+      "on_screen_labels": [
+        "Step 1: choose the customer",
+        "Step 2: raspberry in returnable glass",
+        "Step 3: price beside the lemonade",
+        "Step 4: place, then promotion",
+        "One buyer at every step"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_timeline_with_four_stepped_decision_markers",
+        "elements": [
+          {
+            "type": "timeline_step",
+            "id": "who",
+            "label": "Decide the buyer",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "timeline_step",
+            "id": "what",
+            "label": "Design the product",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "timeline_step",
+            "id": "how_much",
+            "label": "Set the price",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_step",
+            "id": "where_how",
+            "label": "Choose place and promotion",
+            "color": "#16A085"
+          }
+        ],
+        "camera_motion": "glide_right_along_the_timeline_lighting_each_marker",
+        "visual_beats": [
+          {
+            "at_sec": 174,
+            "directive": "Anchor the first marker with a cafe owner and market shopper"
+          },
+          {
+            "at_sec": 183,
+            "directive": "Place the raspberry bottle and its price card at markers two and three"
+          },
+          {
+            "at_sec": 191,
+            "directive": "Light marker four and draw arrows back to the first buyer"
+          }
+        ]
+      },
+      "voiceover_script": "Fen and Fizz now plans a raspberry lemonade, and the order of work matters. First settle who it is for: cafe owners and market shoppers who already buy the lemonade. Then agree the product, a raspberry flavour in the same returnable glass bottle. Then a price close to the lemonade so the shelf still makes sense. Place and promotion come last, aimed at that very same buyer.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "product",
+        "price",
+        "place",
+        "promotion"
+      ],
+      "word_count": 67
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 198,
+      "end_sec": 224,
+      "visual_type": "formula_substitution",
+      "on_screen_title": "Justifying The Mix With Numbers",
+      "on_screen_labels": [
+        "Revenue = price per unit x units sold",
+        "£2.50 x 1,200 = £3,000",
+        "£1.50 x 1,800 = £2,700",
+        "£300 less revenue, costs unchanged"
+      ],
+      "animation_directives": {
+        "layout": "formula_panel_left_with_two_substitution_rows_right",
+        "elements": [
+          {
+            "type": "formula_panel",
+            "id": "formula",
+            "label": "Revenue = price x units",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "price_bar",
+            "id": "premium_row",
+            "label": "Cafe mix: £3,000",
+            "color": "#2E8B57",
+            "from": 0,
+            "to": 3000,
+            "prefix": "£"
+          },
+          {
+            "type": "cost_bar",
+            "id": "discount_row",
+            "label": "Discount mix: £2,700",
+            "color": "#C0392B",
+            "from": 0,
+            "to": 2700,
+            "prefix": "£"
+          },
+          {
+            "type": "highlight_box",
+            "id": "gap",
+            "label": "£300 gap",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "push_in_on_the_substitution_then_widen_to_both_bars",
+        "visual_beats": [
+          {
+            "at_sec": 198,
+            "directive": "Type the revenue formula across the panel"
+          },
+          {
+            "at_sec": 208,
+            "directive": "Substitute £2.50 and 1,200 bottles, grow the green bar"
+          },
+          {
+            "at_sec": 217,
+            "directive": "Substitute £1.50 and 1,800 bottles, then flag the £300 gap"
+          }
+        ]
+      },
+      "voiceover_script": "Use numbers to justify the mix. Revenue equals selling price per unit multiplied by the number of units sold. At two pounds fifty, twelve hundred bottles bring in three thousand pounds. Cut the price to one pound fifty to chase supermarket volume, and even eighteen hundred bottles bring only two thousand seven hundred pounds. That is three hundred pounds less, with glass, fruit and delivery costs unchanged.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "price",
+        "recommend and justify"
+      ],
+      "word_count": 67
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 224,
+      "end_sec": 250,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Pick The Consistent Mix",
+      "on_screen_labels": [
+        "Four options, one question",
+        "Would this reach the right buyer?",
+        "A discount aisle breaks the blend",
+        "Choose where all four elements agree"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_option_rows",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Fen & Fizz, £2.50 glass bottle",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four mix options",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "dial_panel",
+            "id": "dials",
+            "label": "Product, price, place, promotion",
+            "color": "#6C3483"
+          },
+          {
+            "type": "check_mark",
+            "id": "answer",
+            "label": "Cafes and food fairs",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back_to_four_agreeing_dials",
+        "visual_beats": [
+          {
+            "at_sec": 224,
+            "directive": "Show the bottle and the four options stacked"
+          },
+          {
+            "at_sec": 233,
+            "directive": "Fade the three options that clash with the £2.50 bottle"
+          },
+          {
+            "at_sec": 242,
+            "directive": "Turn all four dials to the same customer and tick the answer"
+          }
+        ]
+      },
+      "voiceover_script": "Time to test your judgement. Fen and Fizz sells a two pound fifty lemonade in returnable glass bottles. Ask one question about each option: would this put the bottle in front of buyers who value it? A discount aisle, a doubled price and silent shelves all break the blend. Choose the option that makes the four elements agree, then watch the dials turn.",
+      "syllabus_concepts_tagged": [
+        "marketing mix",
+        "recommend",
+        "justify"
+      ],
+      "word_count": 63
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Fen & Fizz sells a premium lemonade in returnable glass bottles for £2.50. Which change makes its marketing mix most consistent?",
+    "options": [
+      "Sell it through independent cafes and food fairs that attract its target customers",
+      "Move every bottle to a discount supermarket aisle",
+      "Double the price and keep promoting to the same bargain hunters",
+      "Stop all promotion and let the shelf sell the drink"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "Four mix dials sit above the bottle. Option one is chosen, so the place dial turns to a cafe icon and the promotion dial to a tasting stand; the price stays at £2.50 and the product dial keeps the glass bottle, so all four line up on one green band. Each rejected option rotates a dial toward a red clash marker, reminding viewers that one mismatched element drags the others down."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}

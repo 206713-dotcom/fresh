@@ -1,0 +1,731 @@
+{
+  "video_id": "VID_U1_0401",
+  "unit_number": 1,
+  "unit_title": "Unit 1: Understanding business activity",
+  "chapter_code": "1.4.1",
+  "chapter_title": "1.4.1 Different types of business organisation",
+  "video_title": "Choosing the Right Business Structure",
+  "target_duration_sec": 266,
+  "status": "APPROVED",
+  "learning_objectives": [
+    "Identify sole traders, partnerships, private limited companies and public limited companies",
+    "Explain the advantages and disadvantages of franchises, joint ventures and social enterprises",
+    "Recommend and justify a suitable type of business organisation"
+  ],
+  "scenes": [
+    {
+      "scene_number": 1,
+      "start_sec": 0,
+      "end_sec": 24,
+      "visual_type": "animated_scenario_hook",
+      "on_screen_title": "Amara Faces a Big Decision",
+      "on_screen_labels": [
+        "Bramble Bakehouse",
+        "Biggest order yet",
+        "One owner: Amara",
+        "Choose a legal form"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_scene_right_labels",
+        "elements": [
+          {
+            "type": "icon_bakery",
+            "id": "bakery",
+            "label": "Bramble Bakehouse",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "decision_node",
+            "id": "choice",
+            "label": "Choose a legal form",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "balance_scale",
+            "id": "liability",
+            "label": "Who carries the risk?",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_from_bakery_to_decision_node",
+        "visual_beats": [
+          {
+            "at_sec": 0,
+            "directive": "Show the bakery and a huge new order arriving"
+          },
+          {
+            "at_sec": 10,
+            "directive": "Raise the decision node with four possible forms"
+          },
+          {
+            "at_sec": 18,
+            "directive": "Tip the balance scale towards risk and reward"
+          }
+        ]
+      },
+      "voiceover_script": "Bramble Bakehouse has just landed its biggest order yet. As it grows, owner Amara must choose a legal form for the business. Will she stay a sole trader, take on partners, or become a limited company? That choice decides who keeps the profits, who carries the risks, and how much money the business can raise. Every business starts somewhere on this ladder of ownership.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "sole trader",
+        "partnership",
+        "limited company",
+        "business organisation"
+      ]
+    },
+    {
+      "scene_number": 2,
+      "start_sec": 24,
+      "end_sec": 48,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Sole Trader: Control Versus Risk",
+      "on_screen_labels": [
+        "One owner, full control",
+        "Keeps all the profit",
+        "Unlimited liability",
+        "Personal assets at risk"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_left_green_benefits_right_red_limitations",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro",
+            "label": "Keeps all the profit",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con",
+            "label": "Unlimited liability",
+            "color": "#C0392B"
+          },
+          {
+            "type": "highlight_box",
+            "id": "risk",
+            "label": "Home and savings at risk",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_the_two_comparison_panels",
+        "visual_beats": [
+          {
+            "at_sec": 24,
+            "directive": "Fill the green panel with profit and control icons"
+          },
+          {
+            "at_sec": 34,
+            "directive": "Fill the red panel with an unlimited liability stamp"
+          },
+          {
+            "at_sec": 42,
+            "directive": "Show the owner's home and savings behind the risk label"
+          }
+        ]
+      },
+      "voiceover_script": "A sole trader is a business owned and run by one person. Amara keeps all the profit and makes every decision quickly. Setting up is easy and the accounts stay private. But there is unlimited liability. The business and the owner are the same in law, so if the bakery cannot pay its debts, Amara's own savings and home are at risk. She also carries every cost alone.",
+      "word_count": 68,
+      "syllabus_concepts_tagged": [
+        "sole trader",
+        "unlimited liability",
+        "single owner",
+        "advantages and disadvantages"
+      ]
+    },
+    {
+      "scene_number": 3,
+      "start_sec": 48,
+      "end_sec": 72,
+      "visual_type": "flow_diagram",
+      "on_screen_title": "Partnership: Joining Forces",
+      "on_screen_labels": [
+        "Two or more owners",
+        "Shared capital and skills",
+        "Partnership deed",
+        "Unlimited liability remains"
+      ],
+      "animation_directives": {
+        "layout": "two_owner_nodes_flowing_into_one_shared_business",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "amara",
+            "label": "Amara",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "partner",
+            "label": "Second partner",
+            "color": "#16A085"
+          },
+          {
+            "type": "join_node",
+            "id": "capital",
+            "label": "Pooled capital and skills",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "deed",
+            "label": "Partnership deed",
+            "color": "#6C3483"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_owner_nodes_into_the_merged_business",
+        "visual_beats": [
+          {
+            "at_sec": 48,
+            "directive": "Build the two owner nodes side by side"
+          },
+          {
+            "at_sec": 58,
+            "directive": "Merge their capital and skill paths into one flow"
+          },
+          {
+            "at_sec": 66,
+            "directive": "Stamp the partnership deed and flag unlimited liability"
+          }
+        ]
+      },
+      "voiceover_script": "When Amara invites her brother to join, the bakery becomes a partnership, a business owned by two or more people. Partners bring together extra capital and skills, and they share the work and the profit. A written partnership deed records each partner's rights and share. The main drawback is that partners usually still face unlimited liability, and disagreements can slow decisions.",
+      "word_count": 61,
+      "syllabus_concepts_tagged": [
+        "partnership",
+        "unlimited liability",
+        "partnership deed",
+        "shared capital"
+      ]
+    },
+    {
+      "scene_number": 4,
+      "start_sec": 72,
+      "end_sec": 98,
+      "visual_type": "org_chart_morph",
+      "on_screen_title": "Private Limited Company: A Separate Legal Person",
+      "on_screen_labels": [
+        "Separate legal entity",
+        "Shareholders own the firm",
+        "Limited liability",
+        "Shares not sold publicly"
+      ],
+      "animation_directives": {
+        "layout": "four_column_org_chart_morphing_into_a_company_shield",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "company",
+            "label": "Ltd company",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "shareholders",
+            "label": "Shareholders",
+            "color": "#16A085"
+          },
+          {
+            "type": "shield_node",
+            "id": "limited",
+            "label": "Limited liability shield",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "filing_box",
+            "id": "accounts",
+            "label": "Accounts filed publicly",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_zoom_out_from_shareholders_to_the_company_shield",
+        "visual_beats": [
+          {
+            "at_sec": 72,
+            "directive": "Build the shareholder nodes around the company"
+          },
+          {
+            "at_sec": 82,
+            "directive": "Raise the limited liability shield around personal assets"
+          },
+          {
+            "at_sec": 91,
+            "directive": "Slide out a public filing box labelled filed accounts"
+          }
+        ]
+      },
+      "voiceover_script": "Now Amara registers the bakery as a private limited company, shown as Ltd. The company becomes a separate legal entity that can own property and make contracts in its own name. Owners are shareholders whose liability is limited to what they invested, so personal assets are protected. Shares can only be sold privately, keeping control inside a small circle, but the accounts are filed in public.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "private limited company",
+        "separate legal entity",
+        "limited liability",
+        "shareholders"
+      ]
+    },
+    {
+      "scene_number": 5,
+      "start_sec": 98,
+      "end_sec": 122,
+      "visual_type": "timeline_animation",
+      "on_screen_title": "The Ladder of Ownership",
+      "on_screen_labels": [
+        "Sole trader",
+        "Partnership",
+        "Private ltd, shown as Ltd",
+        "Public ltd, shown as PLC",
+        "More capital as it grows"
+      ],
+      "animation_directives": {
+        "layout": "rising_four_step_timeline_with_growth_arrows",
+        "elements": [
+          {
+            "type": "timeline_node",
+            "id": "sole",
+            "label": "Sole trader",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "timeline_node",
+            "id": "partnership",
+            "label": "Partnership",
+            "color": "#16A085"
+          },
+          {
+            "type": "timeline_node",
+            "id": "ltd",
+            "label": "Private ltd",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "timeline_node",
+            "id": "plc",
+            "label": "Public ltd",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tracking_shot_climbing_the_rising_timeline",
+        "visual_beats": [
+          {
+            "at_sec": 98,
+            "directive": "Light the sole trader and partnership steps in turn"
+          },
+          {
+            "at_sec": 106,
+            "directive": "Raise the private limited company step with a shield"
+          },
+          {
+            "at_sec": 115,
+            "directive": "Reveal the PLC step with public share icons"
+          }
+        ]
+      },
+      "voiceover_script": "Watch how a business can change form as it grows. The bakery starts as a sole trader, becomes a partnership, then a private limited company. To raise a lot of capital it converts into a public limited company, or PLC, and sells shares to the general public on a stock exchange. A PLC can grow very large with limited liability, but it faces costly setup and strict public disclosure.",
+      "word_count": 69,
+      "syllabus_concepts_tagged": [
+        "public limited company",
+        "share capital",
+        "limited liability",
+        "stock exchange"
+      ]
+    },
+    {
+      "scene_number": 6,
+      "start_sec": 122,
+      "end_sec": 146,
+      "visual_type": "funnel_animation",
+      "on_screen_title": "Franchising: Lending a Proven Brand",
+      "on_screen_labels": [
+        "Franchisor: national coffee chain",
+        "Licence to use the brand",
+        "Initial fee and royalty",
+        "Franchisee starts with customers"
+      ],
+      "animation_directives": {
+        "layout": "brand_funnel_flowing_into_local_outlets_with_fee_return",
+        "elements": [
+          {
+            "type": "brand_node",
+            "id": "franchisor",
+            "label": "Franchisor brand",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "licence_gate",
+            "id": "licence",
+            "label": "Brand licence",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "payment_flow",
+            "id": "royalty",
+            "label": "Fee plus royalty",
+            "color": "#C0392B"
+          },
+          {
+            "type": "outlet_node",
+            "id": "franchisee",
+            "label": "Local franchise outlet",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "smooth_pan_down_the_funnel_then_back_along_the_fee_flow",
+        "visual_beats": [
+          {
+            "at_sec": 122,
+            "directive": "Show the franchisor brand at the top of the funnel"
+          },
+          {
+            "at_sec": 131,
+            "directive": "Pass the licence down and grow local outlets"
+          },
+          {
+            "at_sec": 140,
+            "directive": "Animate the fee and royalty flowing back to the franchisor"
+          }
+        ]
+      },
+      "voiceover_script": "A franchise is a licence to run a business using someone else's proven brand. The franchisor, like a national coffee chain, lets the franchisee use its name, training and methods. In return the franchisee pays an initial fee, then an ongoing royalty, a percentage of sales. The chain grows fast without spending its own capital, while the franchisee starts with customers who already trust the brand.",
+      "word_count": 66,
+      "syllabus_concepts_tagged": [
+        "franchise",
+        "franchisor",
+        "franchisee",
+        "royalty"
+      ]
+    },
+    {
+      "scene_number": 7,
+      "start_sec": 146,
+      "end_sec": 170,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Franchising: Who Gains and Who Gives?",
+      "on_screen_labels": [
+        "Franchisor: fast growth, steady fees",
+        "Risk: brand damage",
+        "Franchisee: proven methods, training",
+        "Disadvantage: fees and strict rules"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_franchisor_versus_franchisee_with_gain_and_cost_panels",
+        "elements": [
+          {
+            "type": "benefit_panel",
+            "id": "pro_franchisor",
+            "label": "Fast growth and fees",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con_franchisor",
+            "label": "Brand damage risk",
+            "color": "#C0392B"
+          },
+          {
+            "type": "benefit_panel",
+            "id": "pro_franchisee",
+            "label": "Training and brand",
+            "color": "#16A085"
+          },
+          {
+            "type": "cost_panel",
+            "id": "con_franchisee",
+            "label": "Fees and strict rules",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_crossfade_between_franchisor_and_franchisee_panels",
+        "visual_beats": [
+          {
+            "at_sec": 146,
+            "directive": "Fill the franchisor gain and cost panels"
+          },
+          {
+            "at_sec": 155,
+            "directive": "Crossfade to the franchisee gain and cost panels"
+          },
+          {
+            "at_sec": 164,
+            "directive": "Slide in a balance scale that tilts as it weighs both viewpoints"
+          }
+        ]
+      },
+      "voiceover_script": "Should Amara franchise her bakery or join one? For the franchisor, the advantages are rapid growth and a steady flow of fees, but the disadvantage is that a poor franchisee can damage the whole brand. For the franchisee, the advantage is proven methods, training and instant brand recognition, while the disadvantages are high fees and strict rules that leave little freedom to make changes.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "franchisor advantages",
+        "franchisor disadvantages",
+        "franchisee advantages",
+        "franchisee disadvantages"
+      ]
+    },
+    {
+      "scene_number": 8,
+      "start_sec": 170,
+      "end_sec": 194,
+      "visual_type": "split_screen_comparison",
+      "on_screen_title": "Joint Venture: Two Firms, One Project",
+      "on_screen_labels": [
+        "Two firms, one shared project",
+        "Costs and skills combined",
+        "Advantage: shared expertise",
+        "Disadvantage: shared control"
+      ],
+      "animation_directives": {
+        "layout": "split_screen_two_parent_firms_merging_into_a_shared_venture",
+        "elements": [
+          {
+            "type": "org_node",
+            "id": "bakery_jv",
+            "label": "Amara's bakery",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "org_node",
+            "id": "cafe_jv",
+            "label": "Cafe chain",
+            "color": "#16A085"
+          },
+          {
+            "type": "join_node",
+            "id": "venture",
+            "label": "Shared new outlet",
+            "color": "#E8A33D"
+          },
+          {
+            "type": "highlight_box",
+            "id": "conflict",
+            "label": "Shared control and profits",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "smooth_pan_from_two_parents_to_the_shared_outlet",
+        "visual_beats": [
+          {
+            "at_sec": 170,
+            "directive": "Place the two parent businesses on either side"
+          },
+          {
+            "at_sec": 179,
+            "directive": "Merge their contributions into one new outlet"
+          },
+          {
+            "at_sec": 188,
+            "directive": "Split the control and profit symbols in two"
+          }
+        ]
+      },
+      "voiceover_script": "In a joint venture, two separate businesses agree to set up and run one new project together, sharing the cost, the skills and the risk. Amara could team up with a local cafe chain to open a shared outlet. The advantage is access to the other firm's expertise and spread financial risk. The disadvantages are shared control and profits, and partners who may fall out.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "joint venture",
+        "shared risk",
+        "shared control",
+        "advantages and disadvantages"
+      ]
+    },
+    {
+      "scene_number": 9,
+      "start_sec": 194,
+      "end_sec": 218,
+      "visual_type": "causal_chain_flow",
+      "on_screen_title": "Social Enterprise: Profit With a Purpose",
+      "on_screen_labels": [
+        "Trades to meet a social goal",
+        "Surplus reinvested",
+        "Trains young people",
+        "Loyal community support"
+      ],
+      "animation_directives": {
+        "layout": "horizontal_causal_chain_from_trading_to_social_impact",
+        "elements": [
+          {
+            "type": "trade_node",
+            "id": "trading",
+            "label": "Bakery trading",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "surplus_node",
+            "id": "surplus",
+            "label": "Surplus reinvested",
+            "color": "#16A085"
+          },
+          {
+            "type": "mission_node",
+            "id": "mission",
+            "label": "Social mission",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "cost_node",
+            "id": "cost",
+            "label": "Higher costs to manage",
+            "color": "#C0392B"
+          }
+        ],
+        "camera_motion": "tracking_shot_along_the_chain_from_trade_to_impact",
+        "visual_beats": [
+          {
+            "at_sec": 194,
+            "directive": "Start the chain with the bakery trading"
+          },
+          {
+            "at_sec": 203,
+            "directive": "Flow the surplus into the training mission"
+          },
+          {
+            "at_sec": 212,
+            "directive": "Flag the higher costs that challenge the mission"
+          }
+        ]
+      },
+      "voiceover_script": "A social enterprise is a business that trades to reach a social or environmental goal, not only to maximise profit for owners. Any surplus is mainly reinvested back into the mission. Amara could run her bakery to train and employ young people leaving care. The strength is that it serves the community and wins loyal support. The challenge is that social goals can raise costs.",
+      "word_count": 65,
+      "syllabus_concepts_tagged": [
+        "social enterprise",
+        "social objective",
+        "reinvested surplus",
+        "community"
+      ]
+    },
+    {
+      "scene_number": 10,
+      "start_sec": 218,
+      "end_sec": 244,
+      "visual_type": "evaluation_split",
+      "on_screen_title": "Which Form Should Amara Choose?",
+      "on_screen_labels": [
+        "Small risk: stay sole trader",
+        "Protect assets: private ltd",
+        "Need public capital: PLC",
+        "Match form to the goal"
+      ],
+      "animation_directives": {
+        "layout": "evaluation_split_with_three_option_cards_and_a_judgement_scale",
+        "elements": [
+          {
+            "type": "option_card",
+            "id": "sole",
+            "label": "Sole trader",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "option_card",
+            "id": "ltd",
+            "label": "Private limited company",
+            "color": "#2E8B57"
+          },
+          {
+            "type": "option_card",
+            "id": "plc",
+            "label": "Public limited company",
+            "color": "#1F6FEB"
+          },
+          {
+            "type": "balance_scale",
+            "id": "match",
+            "label": "Match goals, risk and capital",
+            "color": "#E8A33D"
+          }
+        ],
+        "camera_motion": "smooth_pan_across_the_option_cards_then_zoom_to_the_scale",
+        "visual_beats": [
+          {
+            "at_sec": 218,
+            "directive": "Display the three business form cards"
+          },
+          {
+            "at_sec": 228,
+            "directive": "Highlight sole trader and private ltd for low and medium risk"
+          },
+          {
+            "at_sec": 238,
+            "directive": "Lift the PLC card for large capital needs and settle the scale"
+          }
+        ]
+      },
+      "voiceover_script": "So which form suits your business? If you want to keep every decision and all the profit, and the risks are small, stay a sole trader. If protecting your personal assets matters, a private limited company gives limited liability. If you must raise very large sums from the public, a PLC fits. The best structure matches the owners' goals, the level of risk, and the money needed.",
+      "word_count": 67,
+      "syllabus_concepts_tagged": [
+        "limited liability",
+        "sole trader",
+        "private limited company",
+        "recommend and justify"
+      ]
+    },
+    {
+      "scene_number": 11,
+      "start_sec": 244,
+      "end_sec": 266,
+      "visual_type": "recap_quiz",
+      "on_screen_title": "Recap: Pick the Right Structure",
+      "on_screen_labels": [
+        "Limited liability protects owners",
+        "Ltd keeps shares private",
+        "PLC sells shares publicly",
+        "Choose the right structure"
+      ],
+      "animation_directives": {
+        "layout": "quiz_panel_with_animated_answer_bar",
+        "elements": [
+          {
+            "type": "quiz_card",
+            "id": "question",
+            "label": "Which form protects assets?",
+            "color": "#0B1F3A"
+          },
+          {
+            "type": "option_row",
+            "id": "options",
+            "label": "Four business forms",
+            "color": "#7FB3D5"
+          },
+          {
+            "type": "highlight_box",
+            "id": "answer",
+            "label": "Limited liability, no public shares",
+            "color": "#2E8B57"
+          }
+        ],
+        "camera_motion": "zoom_into_the_correct_option_then_pull_back",
+        "visual_beats": [
+          {
+            "at_sec": 244,
+            "directive": "Show the scenario and the four form options"
+          },
+          {
+            "at_sec": 252,
+            "directive": "Light up the private limited company option"
+          },
+          {
+            "at_sec": 260,
+            "directive": "Display the limited liability shield beside the answer"
+          }
+        ]
+      },
+      "voiceover_script": "Let's recap the main forms of business organisation. A sole trader and a partnership usually face unlimited liability, so owners risk their personal assets. A private limited company and a public limited company give shareholders limited liability. Only a PLC sells shares to the general public. A franchise and a joint venture help firms grow by sharing brands, costs or skills. Now test yourself.",
+      "word_count": 64,
+      "syllabus_concepts_tagged": [
+        "unlimited liability",
+        "limited liability",
+        "public limited company",
+        "franchise"
+      ]
+    }
+  ],
+  "end_of_video_recap_quiz": {
+    "question": "Amara wants to protect her personal savings if the bakery fails, and she does not need to sell shares to the public. Which business type suits her best?",
+    "options": [
+      "Private limited company",
+      "Sole trader",
+      "Partnership",
+      "Public limited company"
+    ],
+    "correct_index": 0,
+    "visual_explanation": "A shield labelled limited liability rises around Amara's personal savings, while a small sign shows that shares stay private. The private limited company option glows green; the sole trader and partnership cards are crossed out with an unlimited liability stamp, and the PLC card is dimmed because it sells shares to the public."
+  },
+  "audits": {
+    "syllabus": "APPROVED_BY_SYL_AUD",
+    "visual_math_render": "APPROVED_BY_VIS_AUD",
+    "gatekeeper": "PASS"
+  }
+}
