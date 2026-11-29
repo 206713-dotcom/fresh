@@ -22,6 +22,7 @@ The directory covers **13 subjects**. Some pages offer short worked examples. Th
 | Draft an exam answer and get feedback | [Business Studies](https://gisfresh.me/subjects/business.html?open=overview) · [Economics](https://gisfresh.me/subjects/economics.html#practice) |
 | Review your shared rewards | **GIS Points** on the [Fresh homepage](https://gisfresh.me/) · [How to earn points](https://gisfresh.me/points.html) |
 | Learn sociology from KS3 to A Level, with key studies, live models and films | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) |
+| Prepare for the Digital SAT, with lessons, adaptive mocks and 2,000 practice questions | [Fresh SAT](https://gisfresh.me/subjects/sat/) |
 | Learn about Fresh or get in touch | [About Us & Contacts](https://gisfresh.me/contacts.html) · [Subject contacts](https://gisfresh.me/contacts.html#subjects) |
 
 ## How AI helped
@@ -32,7 +33,7 @@ Business Studies and Economics also offer **AI feedback for written exam practic
 
 ## Subjects
 
-[Mathematics](#mathematics-0580) · [First Language English](#first-language-english-0500) · [Literature in English](#literature-in-english-0475) · [Biology](#biology-0610) · [Chemistry](#chemistry-0620) · [Physics](#physics-0625) · [Computer Science](#computer-science-0478) · [Design and Technology](#design-and-technology-0445) · [Geography](#geography-0460) · [History](#history-0470) · [Sociology](#sociology-0495-and-9699) · [Economics](#economics-0455) · [Business Studies](#business-studies-0264)
+[Mathematics](#mathematics-0580) · [First Language English](#first-language-english-0500) · [Literature in English](#literature-in-english-0475) · [Biology](#biology-0610) · [Chemistry](#chemistry-0620) · [Physics](#physics-0625) · [Computer Science](#computer-science-0478) · [Design and Technology](#design-and-technology-0445) · [Geography](#geography-0460) · [History](#history-0470) · [Sociology](#sociology-0495-and-9699) · [Economics](#economics-0455) · [Business Studies](#business-studies-0264) · [SAT](#sat-digital-sat)
 
 ### Mathematics (0580)
 
@@ -163,3 +164,9 @@ node --test tests/biology/integration.test.mjs tests/biology/study.test.mjs
 ## Contribute
 
 Fresh grows through student contributions. To report an issue, include the subject, page or question, and what you expected. For a content fix, link the source that supports it. If you used AI while preparing a change, describe the part it helped with and how you checked the result. This makes it easier for the next student to review and build on your work. [Fresh GitHub issues](https://github.com/206713-dotcom/fresh/issues)
+
+### SAT (Digital SAT)
+
+Fresh SAT follows the College Board's Digital SAT syllabus: 8 content domains and 30 skills, with the most practice on Reading and Writing. It has 2,001 original practice questions (1,300 Reading and Writing, 701 Math), 38 narrated lessons, adaptive mock exams up to full length with rough score estimates, a printable practice test, vocabulary flashcards, a daily challenge, badges and two quick games. Correct answers, lessons, mocks and games earn GIS Points. Progress is saved in the browser. [Open Fresh SAT](https://gisfresh.me/subjects/sat/)
+
+**How AI helped.** AI agents wrote the questions to a shared style guide, and a second set of agents answered every question without seeing the key to catch ambiguous items. Math answers were also computed in code. The questions are original practice in the SAT style, not official College Board questions. SAT® is a trademark of the College Board, which does not endorse Fresh.

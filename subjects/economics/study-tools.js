@@ -118,7 +118,7 @@ function suggestStudy(requestedTopic) {
   for (const q of questions) {
     const saved = attempts[q.id];
     if (saved?.answer) seen.add(q.id);
-    if (q.options && (mistakes[q.id] || (saved?.feedback && saved.answer!==String(q.answer)))) add(q.topic,1);
+    if (q.options && (mistakes[q.id] || ((Number.isInteger(saved?.score) || saved?.feedback) && saved.answer!==String(q.answer)))) add(q.topic,1);
     if (!q.options && Number.isInteger(saved?.score)) add(q.topic,q.marks-saved.score);
   }
   for (const id of Object.keys(mistakes)) if (id.startsWith('topic-')) add(id.slice(6),1);

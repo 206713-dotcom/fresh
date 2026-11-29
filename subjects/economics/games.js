@@ -6,7 +6,8 @@ const games = {
   trade: ['Trade Tycoon','','Choose export contracts and calculate import costs and the trade balance.','6.1–6.4'],
   escape: ['Economics Escape Room','','Solve questions using clues to unlock each room.','Units 1–6']
 };
-const root = document.querySelector('#game-root');
+const root = document.createElement('section');
+root.id = 'game-root';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const prefix = 'ecbiz-arcade-v1-';
 const load = (key, fallback) => { try { return JSON.parse(localStorage.getItem(prefix + key)) ?? fallback; } catch { return fallback; } };
@@ -16,7 +17,7 @@ function save(key, value) {
 }
 const topics = ['Basic economic problem','Allocation of resources','Microeconomic decision-makers','Government and the macroeconomy','Economic development','International trade'];
 const integer = (value, min, max) => Math.max(min, Math.min(max, Math.round(Number(value) || 0)));
-const link = (title, href) => '<a class="button" href="' + href + '">' + escape(title) + '</a>';
+const gameLink = (title, href) => '<a class="button" href="' + href + '">' + escape(title) + '</a>';
 const input = (name, label, min, max, value, step = 'any') => '<label>' + label + ' <input name="' + name + '" type="number" step="' + step + '" min="' + min + '" max="' + max + '" value="' + value + '" required></label>';
 const select = (name, label, options, required = true) => '<label>' + label + ' <select name="' + name + '"' + (required?' required':'') + '>' + options.map(([id, title]) => '<option value="' + id + '">' + escape(title) + '</option>').join('') + '</select></label>';
 const stats = entries => '<div class="stats">' + entries.map(([name, value]) => '<span>' + escape(name) + ' <strong>' + escape(value) + '</strong></span>').join('') + '</div>';
@@ -262,13 +263,11 @@ function validSession(value) {
   return value && ['practice','challenge'].includes(value.mode) && Number.isInteger(value.round) &&
     value.round>=0 && value.round<roundCount(value) && Array.isArray(value.history) && Number.isInteger(value.seed);
 }
-function changePage() {
-  const [,slug] = location.hash.split('/');
+function changeGame(slug) {
   activeGame=Object.hasOwn(games,slug) ? slug : null;
   savedSession=activeGame ? load(activeGame,null) : null;
   state=null;
-  render();
-  window.scrollTo(0,0);
+  renderGame();
 }
 
 /* Presentation reads the same models and current form choices as gameplay. */
@@ -304,7 +303,7 @@ function simulationSnapshot() {
   return {...common,topic,name,clue,hint,prompt,sequence:Array.isArray(key),unlocked:s.feedback?.points===2};
 }
 
-function render() {
+function renderGame() {
   renderGameContent();
   window.renderGameGui(activeGame, simulationSnapshot());
 }
@@ -331,7 +330,7 @@ function checkList(feedback) {
 
 function renderGameContent() {
   if (!activeGame) {
-    root.innerHTML='<div class="hero"><h1>Economics games</h1></div><div class="grid">'+
+    root.innerHTML='<header class="page-head game-heading"><h1>Economics games</h1></header><div class="grid">'+
       Object.entries(games).map(([slug,[name,,description,tag]])=>{
         const records = ['practice','challenge','campaign'].map(mode => [mode,load(slug+'-best-'+mode,null)])
           .filter(([,value]) => value !== null);
@@ -340,15 +339,15 @@ function renderGameContent() {
         const legacy = best===null && campaignBest===null?'':
           '<small>' + (best===null?'':'Best: '+best+'%') + (best!==null&&campaignBest!==null?' · ':'') +
           (campaignBest===null?'':'Campaign: '+campaignBest+'%') + '</small>';
-        return '<article class="card"><h2>'+name+'</h2><p>'+description+'</p><p class="game-topic">Syllabus '+tag+'</p>' +
+        return '<article class="card panel"><h2>'+name+'</h2><p>'+description+'</p><p class="game-topic">Syllabus '+tag+'</p>' +
           (records.length ? '<dl class="game-records">'+records.map(([mode,value])=>'<div><dt>'+mode+'</dt><dd>'+value+'%</dd></div>').join('')+'</dl>' : legacy) +
-          link('Play '+name,'#games/'+slug)+'</article>';
+          gameLink('Play '+name,'#tool/games/'+slug)+'</article>';
       }).join('')+'</div>';
     return;
   }
   const [name,,description,tag]=games[activeGame];
   const engine=state ? gameEngine(state) : missionEngines[activeGame];
-  const title='<div class="actions">'+link('All simulations','#games')+'</div><header class="hero"><h1>'+name+'</h1><p>'+description+'</p></header>';
+  const title='<div class="actions">'+gameLink('All simulations','#tool/games')+'</div><header class="page-head game-heading"><h1>'+name+'</h1><p>'+description+'</p></header>';
   const status='<p id="storage-status" role="status"></p>';
   if (!state) {
     root.innerHTML=title+'<section class="panel"><h2>How to play</h2><p>'+engine.help+'</p><p>Syllabus '+tag+'</p><p><strong>Campaign</strong> · '+campaignBriefs[activeGame]+'</p>'+
@@ -372,8 +371,8 @@ function renderGameContent() {
       '<div class="game-round-review"><h3>Review your decisions</h3>'+state.history.map((row,index)=>
         '<details><summary><span>' + escape(row.title??'Round '+(index+1)) + '</span><strong>' + row.points + '/' +
         roundMaximum(state) + (row.assisted?' · Solution viewed':'') + '</strong></summary><p>' + escape(row.explanation) +
-        '</p>' + checkList(row) + link('Revise '+row.topic,'economics.html#revision-topics/'+row.topic)+'</details>').join('')+
-      '</div><div class="actions"><button id="game-replay" class="primary">Play again</button>'+link('Choose another game','#games')+'</div></section>'+status;
+        '</p>' + checkList(row) + gameLink('Revise '+row.topic,'economics.html#revision-topics/'+row.topic)+'</details>').join('')+
+      '</div><div class="actions"><button id="game-replay" class="primary">Play again</button>'+gameLink('Choose another game','#tool/games')+'</div></section>'+status;
     return;
   }
   const max = roundMaximum(state);
@@ -461,7 +460,7 @@ root.addEventListener('submit',event=>{
   } else {
     return;
   }
-  render();
+  renderGame();
   save(activeGame,state);
   const destination = root.querySelector('.feedback') ?? root.querySelector('#game-turn legend');
   destination?.setAttribute('tabindex','-1');
@@ -531,13 +530,18 @@ root.addEventListener('click',event=>{
     }
     default: return;
   }
-  render();
+  renderGame();
   save(activeGame,state??savedSession);
   const nextFocus = root.querySelector('#game-continue') ?? root.querySelector('.game-turn-actions .primary') ??
     root.querySelector('#game-turn legend') ?? root.querySelector('#simulation-title');
   nextFocus?.setAttribute('tabindex','-1');
   nextFocus?.focus();
 });
-window.addEventListener('hashchange',changePage);
-document.addEventListener('DOMContentLoaded', changePage, {once:true});
+window.EconGames = {
+  root,
+  show(host, slug) {
+    host.replaceChildren(root);
+    changeGame(slug);
+  }
+};
 

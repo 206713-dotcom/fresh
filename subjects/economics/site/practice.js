@@ -33,7 +33,7 @@
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
       <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div></div>
-      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><small>About 506 MiB, once. Shared with the Economics workspace.</small></div></section>`;
+      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><small>About 506 MiB. Download once per browser.</small></div></section>`;
   }
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return;
@@ -46,11 +46,29 @@
   function mountPanel(root) { paint(root); const f = () => paint(root); subs.add(f); root.addEventListener('click', e => { if (e.target.closest('[data-ai-download]')) download(); }); return () => subs.delete(f); }
 
   /* ---------- one written question with an answer box ---------- */
-  const saved = () => store.get('econ.written', {});
+  const answersKey = 'ecbiz-economics-practice-answers';
+  const saved = () => ({ ...store.get('econ.written', {}), ...store.get(answersKey, {}) });
+  function saveAttempt(id, answer, score) {
+    const answers = store.get(answersKey, {}) || {};
+    answers[id] = { answer, score, at: Date.now() };
+    store.set(answersKey, answers);
+  }
+  function withMarker(operation) {
+    return enqueue(async () => {
+      const model = await getMarker();
+      try { return await operation(model); }
+      finally { if (model.isModelReady()) set('ready', 'The marker is ready. Your answers stay on this device.'); }
+    });
+  }
+  function sourceHtml(q) {
+    const source = q.reference;
+    if (!source?.label || !/^https:\/\//i.test(source.url)) return '';
+    return `<p class="hm-note"><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a></p>`;
+  }
   function cardHtml(q, i) {
     const prev = saved()[q.id];
     return `<div class="wq panel" data-wq="${esc(q.id)}"><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
-      ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>
+      ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div></div>`;
@@ -75,13 +93,13 @@
       if (answer.length > 8000) { st.textContent = 'That answer is too long to mark.'; return; }
       if (state === 'unsupported') { st.textContent = 'This browser can’t run the marker. Use the mark scheme to check your answer.'; card.querySelector('.wq-scheme').hidden = false; return; }
       if (state === 'missing' || state === 'error' || state === 'checking') { st.innerHTML = 'Download the local AI first (the button at the top of Practice).'; const p = document.querySelector('[data-ai]'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      const all = saved(); all[q.id] = { answer, at: Date.now() }; store.set('econ.written', all);
+      saveAttempt(q.id, answer);
       btn.disabled = true; ta.readOnly = true; st.textContent = 'Marking on your device…';
-      try { const r = await mark(q, answer, m => { st.textContent = m; }); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; const a2 = saved(); a2[q.id] = { answer, score: r.score, at: Date.now() }; store.set('econ.written', a2); if (onMarked) onMarked(q, r); }
+      try { const r = await mark(q, answer, m => { st.textContent = m; }); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
       catch (er) { st.textContent = (er && er.message) || 'The answer couldn’t be marked. Try again.'; }
       finally { btn.disabled = false; ta.readOnly = false; }
     });
   }
   check();
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, wire, download, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, wire, download, saved, saveAttempt, withMarker, state: () => state };
 })();

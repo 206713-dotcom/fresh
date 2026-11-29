@@ -1,7 +1,7 @@
 /* Model-driven scenes. Every scene control updates an existing gameplay input. */
 (() => {
   'use strict';
-  const root = document.getElementById('game-root');
+  const root = window.EconGames.root;
   if (!root) return;
   const kinds = {island:'Resource management',market:'Market laboratory',policy:'Economic strategy',trade:'Port simulation',escape:'Archive adventure'};
   let active, view;
@@ -190,8 +190,8 @@
   window.updateGameScene=update;
   window.renderGameGui=(game,s) => {
     active=game;view=s;
-    document.body.dataset.game=game??'hub';
-    document.body.dataset.phase=s?.phase??'hub';
+    root.dataset.game=game??'hub';
+    root.dataset.phase=s?.phase??'hub';
     if(!game){
       root.querySelectorAll('article.card').forEach(card=>{const slug=card.querySelector('a')?.getAttribute('href').split('/').pop();if(!art[slug])return;card.dataset.gameCard=slug;card.querySelector('.symbol')?.remove();const preview=document.createElement('div');preview.className='sim-card-art';preview.innerHTML=art[slug](null);card.prepend(preview);const label=document.createElement('p');label.className='sim-card-kind';label.textContent=kinds[slug];card.insertBefore(label,card.querySelector('h2'));});
       return;
