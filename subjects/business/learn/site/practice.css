@@ -1,0 +1,45 @@
+/* EcBiz Business — practice UX: stacked/split case layout, question timers and draft hints.
+   Mobile first; uses the Fresh palette from base.css and the practice classes in biz.css. */
+
+.bp-layout { display: grid; gap: 10px; min-width: 0; }
+.bp-layout [hidden], .wq [hidden] { display: none !important; }
+
+/* layout toggle */
+.bp-layout-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bp-layout-label { font: 600 10.5px var(--display, sans-serif); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3, #6b7a70); }
+.bp-seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line, #dce3d8); border-radius: 999px; background: #f6f9e8; }
+.bp-layout-btn { border: 0; background: none; min-height: 26px; padding: 0 11px; border-radius: 999px; cursor: pointer; font: 500 12.5px var(--display, sans-serif); color: var(--ink-2, #35503f); }
+.bp-layout-btn:hover { background: #fff; }
+.bp-layout-btn[aria-pressed="true"] { background: var(--fresh, #203e32); color: #e4eeb2; box-shadow: 0 1px 3px rgba(10, 50, 40, .18); }
+
+/* cards grid — one column on phones */
+.bp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; min-width: 0; }
+.bp-questions { min-width: 0; display: grid; gap: 0; }
+
+/* case panel: collapsible sticky bar on phones */
+.bp-case { position: sticky; top: 0; z-index: 30; align-self: start; min-width: 0; padding: 10px 12px; border: 1px solid var(--line, #dce3d8); border-radius: 14px; background: #fff; box-shadow: 0 8px 22px -16px rgba(19, 44, 39, .6); }
+.bp-case-head { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.bp-case-head b { font: 600 12.5px var(--display, sans-serif); letter-spacing: .04em; color: var(--ink, #132c27); }
+.bp-case-head button { border: 1px solid var(--line, #dce3d8); border-radius: 999px; background: #f6f9e8; color: var(--ink-2, #35503f); cursor: pointer; min-height: 28px; padding: 0 12px; font: 500 12px var(--display, sans-serif); }
+.bp-case-head button:hover { border-color: var(--hue, #3f8f5f); }
+.bp-case-body { display: none; max-height: 62vh; overflow: auto; margin-top: 8px; }
+.bp-case.is-open .bp-case-body { display: block; }
+.bp-case .wq-case { max-height: none; overflow: visible; padding: 10px 12px; }
+
+/* per-question count-up timer — passive, never blocks Mark */
+.wq-timer { display: inline-flex; align-items: center; gap: 3px; padding: 2px 4px; border: 1px solid var(--line, #dce3d8); border-radius: 999px; background: #fff; margin-left: auto; }
+.bp-t-clock { min-width: 40px; text-align: center; font: 600 12.5px var(--display, sans-serif); color: var(--ink-2, #35503f); font-variant-numeric: tabular-nums; }
+.bp-t-btn { border: 0; border-radius: 999px; background: none; color: var(--ink-3, #6b7a70); cursor: pointer; padding: 2px 6px; font: 600 10.5px var(--display, sans-serif); }
+.bp-t-btn:hover { background: #f6f9e8; color: var(--ink, #132c27); }
+
+/* draft autosave hint and clear affordance */
+.wq-draft-hint { font: 400 12px var(--display, sans-serif); color: var(--hue, #3f8f5f); white-space: nowrap; }
+.wq-row .chip[data-bp-clear-draft] { height: 26px; min-height: 26px; padding: 0 10px; font-size: 12px; }
+
+/* side-by-side from tablets up: case ~42%, questions ~58% */
+@media (min-width: 900px) {
+  .bp-grid { grid-template-columns: minmax(0, 42%) minmax(0, 58%); gap: 14px; }
+  .bp-case { top: 12px; max-height: calc(100vh - 24px); overflow: auto; align-self: start; }
+  .bp-case-head { display: none; }
+  .bp-case-body { display: block; margin-top: 0; max-height: none; overflow: visible; }
+}

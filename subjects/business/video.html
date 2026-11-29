@@ -8,7 +8,12 @@
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <!-- Plays one of the Business workspace's concept videos on its own, so EcBiz Business (learn/) can embed it.
      It runs the workspace's own player (js/views/videos.js) unchanged; this page lives beside Business.html so
-     the player's ./data and ./assets paths resolve the same way. Usage: video.html?id=VID_U1_01 -->
+     the player's ./data and ./assets paths resolve the same way.
+     Usage: video.html?id=<manifest id|syllabus id|chapter code|short id>
+       manifest id   VID_U1_01   -> existing 25-film player path (unchanged)
+       syllabus id   VID_U1_0101 -> resolved by video-id-resolver.js
+       chapter code  1.1.1       -> resolved by video-id-resolver.js
+       short id      VID_U1_01   -> VID_U1_0101 (only when no manifest film matched) -->
 <style>
   html, body { margin: 0; height: 100%; background: #08111f; overflow: hidden; font-family: system-ui, sans-serif; }
   #main { display: none; }
@@ -44,7 +49,24 @@
         var main = document.getElementById('main');
         Promise.resolve(views.videos.render(main, params)).then(function () {
           var w = document.getElementById('wait'); if (w) w.remove();
-          if (!document.querySelector('.ecv-overlay')) document.getElementById('wait') || document.body.insertAdjacentHTML('beforeend', '<p class="wait">That video was not found.</p>');
+          if (document.querySelector('.ecv-overlay')) return;
+          var raw = params && params.get ? params.get('id') : null;
+          if (!raw) return;
+          /* The 25-film manifest path above is unchanged. Only if it did not open
+             a player do we resolve the 61 syllabus-point videos additively. */
+          return EC.load('syllabus_videos').then(function (data) {
+            var R = window.ECBizVideoIdResolver, B = window.ECBizVideo;
+            if (!R || !B || typeof B.openObject !== 'function') return false;
+            var hit = R.resolve(raw, data);
+            if (!hit) return false;
+            B.openObject(hit.video);
+            var stale = document.querySelector('.wait'); if (stale) stale.remove();
+            return true;
+          }).catch(function () { return false; }).then(function (opened) {
+            if (!opened && !document.querySelector('.ecv-overlay')) {
+              document.body.insertAdjacentHTML('beforeend', '<p class="wait">That video was not found.</p>');
+            }
+          });
         });
       }
     };
@@ -55,6 +77,7 @@
     }).observe(document.body, { childList: true });
   })();
 </script>
+<script src="video-id-resolver.js?v=1"></script>
 <script src="js/views/videos.js?v=45"></script>
 </body>
 </html>
