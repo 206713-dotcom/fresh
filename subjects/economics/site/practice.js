@@ -1,4 +1,4 @@
-/* Fresh Economics: exam practice inside the study site, marked on this device by the Economics workspace's own
+/* EcBiz Economics: exam practice inside the study site, marked on this device by the Economics workspace's own
    local AI (trained-marker.js and marking-model-cache.js, loaded unchanged). The model is downloaded once
    (about 506 MiB) into the browser cache and shared with the Economics workspace. */
 (function () {

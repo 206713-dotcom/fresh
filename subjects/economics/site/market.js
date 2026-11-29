@@ -1,4 +1,4 @@
-/* Fresh Economics: the live market on the start screen. A supply and demand diagram drawn large, with buyers and
+/* EcBiz Economics: the live market on the start screen. A supply and demand diagram drawn large, with buyers and
    sellers meeting at the price; the curves move to show one idea at a time. */
 (function () {
   'use strict';

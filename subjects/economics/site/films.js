@@ -1,4 +1,4 @@
-/* Fresh Economics: short films (the same player as Fresh Sociology). Each film is drawn live on a canvas from a script of scenes, so it stays sharp at any size,
+/* EcBiz Economics: short films (the same player as Fresh Sociology). Each film is drawn live on a canvas from a script of scenes, so it stays sharp at any size,
    can be scrubbed like a video, and costs nothing to load. Every frame is a pure function of the time, which is what makes
    scrubbing possible. Captions are real text under the picture, and the whole script is in "Read the script".
    Voice uses the browser's own speech, if it has one. */

@@ -1,4 +1,4 @@
-/* Fresh Economics: live models. Each M.<name>(root) fills one .fig element. The diagrams use straight-line
+/* EcBiz Economics: live models. Each M.<name>(root) fills one .fig element. The diagrams use straight-line
    demand and supply in simple units, the way the IGCSE diagrams are drawn, so the numbers are illustrative. */
 (function () {
   'use strict';

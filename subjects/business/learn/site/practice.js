@@ -1,4 +1,4 @@
-/* Fresh Business: exam practice inside the study site, marked on this device by the Business workspace's own
+/* EcBiz Business: exam practice inside the study site, marked on this device by the Business workspace's own
    marker (js/views/ai-marker.js, loaded unchanged). It marks instantly with the Cambridge 0264 examiner rules;
    "Download local AI" adds the Qwen 3 0.6B model, the same download the workspace uses. */
 (function () {

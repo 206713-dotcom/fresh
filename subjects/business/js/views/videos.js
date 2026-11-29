@@ -391,6 +391,7 @@
     var local = Math.max(0, t - scene.start_sec);
     var dur = Math.max(1, scene.end_sec - scene.start_sec);
     var seed = (scene.scene_number - 1) + Math.min(.4, (local / dur) * .4) + (REDUCED_MOTION ? 0 : t * .006);
+    if (!isFinite(seed) || seed < 0) seed = 0;   // guard: a missing scene number or a time before the scene must not stop the player
     var base = Math.floor(seed) % BACKDROP_STYLES.length;
     var next = (base + 1) % BACKDROP_STYLES.length;
     var m = ease(seed - Math.floor(seed));

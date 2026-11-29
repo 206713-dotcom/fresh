@@ -2,7 +2,7 @@
    Loaded first in each workspace page. Opened on its own, the page sends the reader to the matching place in
    the new site. Opened inside the new site (an iframe from the same origin), it hides its own header, footer
    and points button, opens links to other pages in the whole window, and reports where it is so the new
-   site's address stays in step. Usage: <script src="fresh-embed.js" data-site="economics|business|games"></script> */
+   site's address stays in step. Usage: <script src="fresh-embed.js" data-site="economics|business|games|biology"></script> */
 (function () {
   'use strict';
   var me = document.currentScript, site = me && me.getAttribute('data-site');
@@ -12,6 +12,12 @@
 
   function target() {
     if (site === 'games') return new URL('economics/index.html#tool/games', base).href;
+    if (site === 'biology') {
+      var b = decodeURIComponent(location.hash.slice(1)), lm = /^\/(?:learn|lesson)\/([\w-]+)/.exec(b), tm = /^\/topics\/(t\d+)/.exec(b);
+      var bmap = { '': 'start', '/': 'start', '/topics': 'biology', '/practice': 'practice', '/flashcards': 'flashcards', '/glossary': 'terms' };
+      var bto = lm ? lm[1] : tm ? tm[1] : Object.prototype.hasOwnProperty.call(bmap, b) ? bmap[b] : /^\//.test(b) ? 'tool/' + b : 'biology';
+      return new URL('biology/index.html#' + bto, base).href;
+    }
     if (site === 'economics') {
       var h = decodeURIComponent(location.hash.slice(1));
       var lesson = /^lesson\/(\d+)/.exec(h);
@@ -31,7 +37,8 @@
   var css = document.createElement('style');
   css.textContent = [
     'html.fresh-embed .fresh-subject-bar, html.fresh-embed header.site-header, html.fresh-embed header.economics-nav,',
-    'html.fresh-embed body > footer, html.fresh-embed .gisp-floating, html.fresh-embed .business-skip-link, html.fresh-embed body > a.skip { display: none !important; }',
+    'html.fresh-embed body > footer, html.fresh-embed .gisp-floating, html.fresh-embed .business-skip-link, html.fresh-embed body > a.skip,',
+    'html.fresh-embed main.biology-host > a.back, html.fresh-embed main.biology-host > p { display: none !important; }',
     'html.fresh-embed body { padding-top: 0 !important; }',
     'html.fresh-embed main#main { margin-top: 0 !important; }'
   ].join('\n');

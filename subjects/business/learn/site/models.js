@@ -1,4 +1,4 @@
-/* Fresh Business: live models. Each M.<name>(root) fills one .fig element. The numbers are made up to show how
+/* EcBiz Business: live models. Each M.<name>(root) fills one .fig element. The numbers are made up to show how
    the IGCSE formulas behave; change a control and the chart and the working update together. */
 (function () {
   'use strict';

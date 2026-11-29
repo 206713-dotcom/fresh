@@ -1,4 +1,4 @@
-/* Fresh Business: the live scene on the start screen. One big idea at a time: the chain of production, cash
+/* EcBiz Business: the live scene on the start screen. One big idea at a time: the chain of production, cash
    flowing in and out, break-even, the product life cycle, stakeholders and global trade. */
 (function () {
   'use strict';
@@ -14,7 +14,10 @@
   };
   const ORDER = ['chain', 'cash', 'breakeven', 'plc', 'stakeholders', 'trade'];
 
+  // Business uses a light start screen, so the scene is drawn in deeper colours
+  const LIGHT = { lime: '#2f6b4f', gold: '#b8860b', peach: '#c8642f', cream: '#203e32', lav: '#6a4fc4', mint: '#2b8a7a', dim: '#7f9c8c', red: '#c0392b', sky: '#2f6fa8' };
   function View(canvas, opts) {
+    if (opts && opts.light) Object.assign(K, LIGHT);
     const g = canvas.getContext('2d'), reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     let W = 0, H = 0, box = {}, wide = true, idea = 'chain', on = false, raf = 0, last = 0, t0 = 0;
     const A = {}; ORDER.forEach(k => A[k] = 0);

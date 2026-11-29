@@ -1,4 +1,4 @@
-/* Fresh Business: the Fresh palette (base.css) with Business' own touches: a colour per section, gold for money. */
+/* EcBiz Business: the Fresh palette (base.css) with Business' own touches: a colour per section, gold for money. */
 :root {
   --ch0: #3f8f5f; --ch1: #c8742f; --ch2: #b3546a; --ch3: #4f86c6; --ch4: #b08a1e; --ch5: #2b8a7a;
   --hue: #3f8f5f;
@@ -308,3 +308,49 @@
 .fcx-tile small { font: 400 12px var(--display); color: var(--ink-3); margin-top: auto; }
 @media (max-width: 860px) { .fcx-progress { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .fcx-deck { grid-template-columns: minmax(0, 1fr) auto; } .fcx-bar { grid-column: 1 / -1; grid-row: 2; } .fcx-big p { font-size: 18px; } }
+
+/* toggle groups inside a live model's controls wrap into tidy rows instead of squashing into a pill */
+.ctl .seg { display: flex; flex-wrap: wrap; border-radius: 14px; padding: 4px; gap: 4px; background: rgba(19, 44, 39, .05); }
+.ctl .seg button { height: auto; min-height: 32px; padding: 6px 12px; border-radius: 10px; white-space: normal; text-align: left; line-height: 1.3; background: #fff; border: 1px solid var(--line); }
+.ctl .seg button.is-on { background: var(--fresh, #203e32); color: #e4eeb2; border-color: transparent; }
+
+/* ---------- EcBiz Business's own layout: a light start screen, section rows and a lesson stepper ---------- */
+.start { background: linear-gradient(180deg, #c9e0a2 0%, #e4eeb2 34%, #f2f7da 66%, #fffdf3 100%); }
+.start::before { display: block; background: radial-gradient(70vmax 70vmax at 92% -20%, rgba(255, 247, 224, .9), rgba(255, 247, 224, 0) 60%); }
+.hero { background: none; }
+.start h1 { font-weight: 400; color: #132c27; text-shadow: none; }
+.start h1 em { color: #2f6b4f; }
+.start .lede { color: #2c4a3c; }
+.start .eyebrow { color: #203e32; background: rgba(255, 255, 255, .55); border-color: rgba(255, 255, 255, .8); }
+.start .eyebrow::before { background: #c99a1e; box-shadow: 0 0 10px #c99a1e; }
+.start .btn { background: #203e32; border-color: #203e32; color: #fbfde9; } .start .btn:hover { background: #132c27; color: #e4eeb2; }
+.start .btn.ghost { background: rgba(255, 255, 255, .72); border-color: rgba(255, 255, 255, .92); color: #132c27; } .start .btn.ghost:hover { background: #fff; color: #132c27; }
+.start .stage-pick a { background: rgba(255, 255, 255, .85); border-color: rgba(255, 255, 255, .95); }
+.tool.on-sky { color: #132c27; background: rgba(255, 255, 255, .55); border-color: rgba(255, 255, 255, .8); } .tool.on-sky:hover { background: #fff; color: #132c27; }
+.start .orb-chips { background: rgba(255, 255, 255, .6); border-color: rgba(255, 255, 255, .85); }
+.start .orb-chips button { color: #2c4a3c; } .start .orb-chips button:hover { color: #132c27; } .start .orb-chips button.is-on { background: #203e32; color: #e4eeb2; }
+.start .orb-name, .start .orb-key, .start .live-note { color: #2c4a3c; } .start .orb-name b { color: #132c27; } .start .live-note summary { color: #203e32; }
+.start .live-note div { background: rgba(255, 255, 255, .92); color: var(--ink); border-color: rgba(255, 255, 255, .95); }
+.sec-rows { display: grid; gap: 12px; }
+.sec-row { display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 2fr); gap: 14px; padding: 14px; border-left: 5px solid var(--hue); align-items: center; }
+.sec-row-head { display: grid; grid-template-columns: 52px minmax(0, 1fr) 56px; gap: 12px; align-items: center; color: var(--ink); }
+.sec-num { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font: 500 24px var(--display); color: #fff; background: linear-gradient(140deg, var(--hue), color-mix(in srgb, var(--hue) 55%, #fff)); }
+.sec-row-head small { display: block; font: 600 11px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hue); }
+.sec-row-head b { display: block; font: 400 19px/1.2 var(--display); } .sec-row-head em { display: block; font: 400 13px/1.4 var(--body); font-style: normal; color: var(--ink-3); margin-top: 2px; }
+.sec-ring { --p: 0; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(closest-side, #fff 76%, transparent 77%), conic-gradient(var(--hue) calc(var(--p) * 1%), rgba(19, 44, 39, .1) 0); }
+.sec-ring i { font: 500 12px var(--display); font-style: normal; color: var(--ink-2); }
+.sec-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.sec-tile { position: relative; display: grid; gap: 4px; align-content: start; padding: 12px; min-height: 92px; border-radius: 14px; background: color-mix(in srgb, var(--hue) 7%, #fff); border: 1px solid var(--line); color: var(--ink); transition: transform .15s, box-shadow .15s; }
+.sec-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 20px -14px rgba(19, 44, 39, .5); }
+.sec-tile b { font: 500 13px var(--display); color: var(--hue); } .sec-tile span { font: 400 14.5px/1.3 var(--display); }
+.sec-tile i { position: absolute; top: 10px; right: 10px; font-style: normal; font-size: 10.5px; }
+.sec-tile.is-done { background: #ecf6ee; }
+.lecture.biz-lecture { grid-template-columns: minmax(0, 820px) 220px; justify-content: center; }
+.lecture.biz-lecture .rail.side { display: none; }
+.lesson-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: -4px 0 14px; }
+.lesson-steps a { display: grid; gap: 2px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font: 400 12.5px/1.3 var(--display); position: relative; }
+.lesson-steps a b { font: 600 12px var(--display); color: var(--hue); }
+.lesson-steps a.is-on { background: var(--fresh, #203e32); border-color: transparent; color: #fbfde9; } .lesson-steps a.is-on b { color: #e4eeb2; }
+.lesson-steps a.is-done::after { content: "✓"; position: absolute; top: 7px; right: 9px; color: #2f7d4f; font-size: 12px; }
+.lesson-steps span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 900px) { .sec-row { grid-template-columns: minmax(0, 1fr); } .sec-tiles, .lesson-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lecture.biz-lecture { grid-template-columns: minmax(0, 1fr); } }

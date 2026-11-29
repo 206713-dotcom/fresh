@@ -1,4 +1,4 @@
-/* Fresh Business: the study site. It reads the Business app's own content (lessons, one-page sheets, revision
+/* EcBiz Business: the study site. It reads the Business app's own content (lessons, one-page sheets, revision
    summaries, compare notes, the glossary, the syllabus points, the concept videos and the multiple-choice banks)
    and shows it in the Quilio / Fresh Sociology layout. Paper 1 and Paper 2 practice, mocks, the local AI marker,
    the checklist, games and progress stay in the Business app. */
@@ -88,7 +88,7 @@
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
     if (!tw) {
-      tw = new Town.View($('#town'), { onChange: twLabel });
+      tw = new Town.View($('#town'), { onChange: twLabel, light: true });
       $('#twChips').innerHTML = Town.ORDER.map(k => `<button type="button" data-v="${k}">${esc(Town.IDEAS[k].label)}</button>`).join('');
       $('#twChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; twHold = Date.now() + 40000; tw.set(b.dataset.v); });
       tw.set('chain', true);
@@ -150,15 +150,15 @@
   const hue = T => `--hue:var(--ch${T.i})`;
   const badge = L => done.has(L.id) ? '' : Models.has(L.id) ? '<i class="live-dot">Live</i>' : '';
   function vBoard() {
-    document.title = 'Fresh Business';
+    document.title = 'EcBiz Business';
     const last = BY[store.get('biz.last', '')];
     view.innerHTML = `<div class="page"><header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Six sections, one straight path.</h1><p>Pick a section, then a lesson. Every lesson has the notes, a one-page sheet, key points, the arguments for and against, key terms and questions for its part of the syllabus.</p></header>
       ${last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>${last.num} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : ''}
-      <div class="chap-grid">${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<section class="chap panel" style="${hue(T)}"><a class="chap-head" href="#${T.hash}"><span class="chap-ico">${icon(SEC_ICON[T.i])}</span><span><small>Section ${T.n}</small><b>${esc(T.title)}</b></span></a><p class="chap-desc">${esc(T.desc)}</p><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div><ol>${T.lessons.map(L => `<li><a href="#${L.id}" class="${done.has(L.id) ? 'is-done' : ''}"><span class="tick">${TICK}</span><span><b class="ln">${L.num}</b> ${esc(L.title)}</span>${badge(L)}</a></li>`).join('')}</ol></section>`; }).join('')}</div>
+      <div class="sec-rows">${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<section class="sec-row panel" style="${hue(T)}"><a class="sec-row-head" href="#${T.hash}"><span class="sec-num">${T.n}</span><span><small>Section ${T.n}</small><b>${esc(T.title)}</b><em>${esc(T.desc)}</em></span><span class="sec-ring" style="--p:${Math.round(d / T.lessons.length * 100)}"><i>${d}/${T.lessons.length}</i></span></a><div class="sec-tiles">${T.lessons.map(L => `<a class="sec-tile${done.has(L.id) ? ' is-done' : ''}" href="#${L.id}"><b>${L.num}</b><span>${esc(L.title)}</span>${done.has(L.id) ? `<i class="tick is-done">${TICK}</i>` : Models.has(L.id) ? '<i class="live-dot">Live</i>' : ''}</a>`).join('')}</div></section>`; }).join('')}</div>
       <div class="toolrow" style="margin-top:22px">${TOOLS.map(t => `<a class="toolcard panel" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></div>`;
   }
   function vSection(T) {
-    document.title = `${T.title} · Fresh Business`; const i = SECS.indexOf(T), prev = SECS[i - 1], next = SECS[i + 1];
+    document.title = `${T.title} · EcBiz Business`; const i = SECS.indexOf(T), prev = SECS[i - 1], next = SECS[i + 1];
     const strap = (D.sheets.find(s => s.code === T.n) || {}).strap;
     view.innerHTML = `<div class="page" style="${hue(T)}">${crumbs([['#business', 'Business'], ['', 'Section ' + T.n]])}
       <header class="page-head"><p class="kicker">Section ${T.n}</p><h1>${esc(T.title)}</h1><p>${esc(strap || T.desc)}</p></header>
@@ -195,12 +195,12 @@
   }
   function vLesson(L) {
     const T = L.sec, k = LESSONS.indexOf(L), prev = LESSONS[k - 1], next = LESSONS[k + 1], l = L.raw; store.set('biz.last', L.id);
-    document.title = `${L.title} · Fresh Business`;
+    document.title = `${L.title} · EcBiz Business`;
     const secs = [...l.concepts.map(c => c.lead), L.sheets.length && 'On one page', L.rev.length && 'Key points', L.cmp.length && 'Weigh it up', 'Exam tip', L.syl.length && 'What the syllabus asks'].filter(Boolean);
     let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(t)}</span></h2>`;
     const isDone = done.has(L.id);
-    view.innerHTML = `<div class="lecture" style="${hue(T)}"><aside class="rail side" aria-label="Lessons in this section"><div class="rail-box panel"><h4>Section ${T.n}</h4>${T.lessons.map(x => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Section overview</a><a href="#business" style="grid-template-columns:1fr">All sections</a></div></aside>
-      <article class="sheet">${crumbs([['#business', 'Business'], ['#' + T.hash, T.short], ['', L.num]])}
+    view.innerHTML = `<div class="lecture biz-lecture" style="${hue(T)}"><aside class="rail side" hidden aria-label="Lessons in this section"><div class="rail-box panel"><h4>Section ${T.n}</h4>${T.lessons.map(x => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Section overview</a><a href="#business" style="grid-template-columns:1fr">All sections</a></div></aside>
+      <article class="sheet"><nav class="lesson-steps" aria-label="Lessons in Section ${T.n}">${T.lessons.map((x, i) => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}</nav>${crumbs([['#business', 'Business'], ['#' + T.hash, T.short], ['', L.num]])}
       <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">Lesson ${L.num}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min</span><span>${esc(l.chapter || '')}</span>${Models.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">By the end</span>${esc(l.objective)}</div></header>
       <div class="sec-chips" role="group" aria-label="Jump to a section">${secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(s)}</button>`).join('')}</div>
       <div id="lessonFilms"></div>${Models.list(L.id).map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}
@@ -235,7 +235,7 @@
   const loadPaper = n => PAPER[n] || (PAPER[n] = getJSON(`paper${n}.json`).catch(e => { delete PAPER[n]; throw e; }));
   function writtenDone(id, r) { if (r && r.totalScore > 0) points(5, 'Written answer marked', 'biz-written:' + id); }
   function vPractice(paper) {
-    document.title = 'Exam practice · Fresh Business';
+    document.title = 'Exam practice · EcBiz Business';
     const P = Object.assign({ unit: '1', at: {}, q: '' }, store.get('biz.pr', {}));
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Exam practice</h1><p>Every practice case, in one place. Write your answers and the local AI marks them on your device using the Cambridge rules for knowledge, application, analysis and evaluation, then shows you how to reach full marks.</p></header>
       <div id="prAi"></div>
@@ -274,14 +274,14 @@
   const toolSrc = rest => '../Business.html?' + rest;
   const toolInfo = rest => TOOLBOX.flatMap(g => g[1]).find(t => rest === t[0] || rest.startsWith(t[0] + '&') || rest.startsWith(t[0] + '/')) || null;
   function vTools() {
-    document.title = 'Tools · Fresh Business';
+    document.title = 'Tools · EcBiz Business';
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1><p>Everything else for revision: progress, checklists, mocks, reviews and games. They all open here, inside this site.</p></header>
       ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
   }
   let toolFrame = null;
   function vTool(rest) {
     const t = toolInfo(rest) || [rest, 'Tool', ''];
-    document.title = `${t[1]} · Fresh Business`;
+    document.title = `${t[1]} · EcBiz Business`;
     view.innerHTML = `<div class="page tool-page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', t[1]]])}<div class="tool-head"><h1>${esc(t[1])}</h1><div class="tool-jump">${TOOLBOX.flatMap(g => g[1]).filter(x => x[3]).map(x => `<a class="chip${x === t ? ' is-on' : ''}" href="#tool/${x[0]}">${esc(x[1])}</a>`).join('')}</div></div><div class="tool-wrap panel"><iframe class="tool-frame" src="${esc(toolSrc(rest))}" title="${esc(t[1])}" allow="autoplay; fullscreen; clipboard-write"></iframe></div></div>`;
     toolFrame = $('.tool-frame', view);
   }
@@ -289,17 +289,17 @@
     if (e.origin !== location.origin || !e.data) return;
     if (e.data.type === 'fresh-embed-nav' && toolFrame && e.source === toolFrame.contentWindow) {
       const h = '#tool/' + ((e.data.search || '').slice(1) || 'open=progress');
-      if (h && location.hash !== h) { try { history.replaceState(null, '', h); } catch (er) { } const t = toolInfo(h.slice(6)); if (t) { document.title = `${t[1]} · Fresh Business`; const h1 = $('.tool-head h1', view); if (h1) h1.textContent = t[1]; $$('.tool-jump a', view).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#tool/' + t[0])); } }
+      if (h && location.hash !== h) { try { history.replaceState(null, '', h); } catch (er) { } const t = toolInfo(h.slice(6)); if (t) { document.title = `${t[1]} · EcBiz Business`; const h1 = $('.tool-head h1', view); if (h1) h1.textContent = t[1]; $$('.tool-jump a', view).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#tool/' + t[0])); } }
     }
   });
-  function vModels() { document.title = 'Live models · Fresh Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
+  function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
   function vFilms() {
-    document.title = 'Videos · Fresh Business';
+    document.title = 'Videos · EcBiz Business';
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p>25 narrated, animated videos, one for each topic, with captions and quick questions inside. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
     loadVideos().then(V => { $('#vidList').innerHTML = SECS.map(T => { const vs = V.filter(v => String(v.unit) === T.n); return vs.length ? `<section class="vid-sec" style="${hue(T)}"><h2><span class="chap-ico">${icon(SEC_ICON[T.i])}</span>Section ${T.n} · ${esc(T.short)}</h2>${vs.map(v => { const L = LESSONS.find(x => x.sec === T && lessonVideos([v], x).length); return videoCard(v) + (L ? `<p class="hm-note vid-in">Notes: <a href="#${L.id}">${L.num} · ${esc(L.title)}</a></p>` : ''); }).join('')}</section>` : ''; }).join(''); }).catch(() => { $('#vidList').innerHTML = `<p class="def-wait">The video list did not load. <a href="#tool/open=videos">Open the videos in the Business workspace</a>.</p>`; });
   }
   function vTerms() {
-    document.title = 'Key terms · Fresh Business';
+    document.title = 'Key terms · EcBiz Business';
     const rows = D.glossary.slice().sort((a, b) => a.term.localeCompare(b.term)), home = g => LESSONS.find(L => L.cards.includes(g));
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>All ${rows.length} glossary terms, with exam advice. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(g => { const L = home(g); return `<a class="def-item panel" href="${L ? '#' + L.id : '#terms'}" data-t="${esc((g.term + ' ' + g.definition).toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span>${g.examAdvice ? `<span class="def-tip">${esc(g.examAdvice)}</span>` : ''}<i>${L ? L.num + ' · ' + esc(L.title) : esc(g.syllabusRef || g.unit || '')}</i></a>`; }).join('')}</div></div>`;
     const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} terms`; }; f.addEventListener('input', apply); apply();
@@ -310,13 +310,13 @@
     return out;
   }
   function vCards() {
-    document.title = 'Flashcards · Fresh Business';
+    document.title = 'Flashcards · EcBiz Business';
     cleanups.push(FreshCards.mount(view, { storeKey: 'biz.cards', kicker: 'Cambridge IGCSE Business Studies', crumbs: crumbs([['#business', 'Business'], ['', 'Flashcards']]), cards: cardList(),
       decks: SECS.map(T => ({ key: 's' + T.n, label: T.title, short: 'Section ' + T.n, hue: `var(--ch${T.i})` })),
       onRecall: (c, before) => { if (before === 'new') points(1, 'Flashcard recalled', 'biz-card:' + c.id); } }));
   }
   function vQuiz() {
-    document.title = 'Quick quiz · Fresh Business'; let s = store.get('biz.qz', 0);
+    document.title = 'Quick quiz · EcBiz Business'; let s = store.get('biz.qz', 0);
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Quick quiz']])}<header class="page-head"><h1>Quick quiz</h1><p>Ten multiple-choice questions from the Business question bank, one section at a time.</p></header><div class="quiz-top"><span class="seg" id="qzCh">${SECS.map(T => `<button type="button" data-v="${T.i}" class="${T.i === s ? 'is-on' : ''}">Section ${T.n}</button>`).join('')}</span><button type="button" class="chip" id="qzNew">New quiz</button><span class="quiz-score" id="qzScore"></span></div><div class="quiz panel" style="padding:18px" id="qzBox"><p class="def-wait">Choosing questions…</p></div></div>`;
     let Q = [], right = 0, n = 0;
     const make = () => { $('#qzBox').innerHTML = '<p class="def-wait">Choosing questions…</p>'; loadSection(SECS[s].n).then(all => { Q = seeded(all, Date.now() % 100000).slice(0, 10); right = n = 0; $('#qzScore').textContent = ''; $('#qzBox').innerHTML = mcqHtml(Q); }).catch(() => { $('#qzBox').innerHTML = '<p class="def-wait">The questions did not load.</p>'; }); };
@@ -326,7 +326,7 @@
     make();
   }
   function vRecord() {
-    document.title = 'Your record · Fresh Business'; const syl = store.get('biz.syl', []).length;
+    document.title = 'Your record · EcBiz Business'; const syl = store.get('biz.syl', []).length;
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Your record']])}<header class="page-head"><h1>Your record</h1><p>What you have done on this device in the study site. Saved answers, mock results and checklist ratings are in <a href="#tool/open=progress">your Business progress</a>.</p></header><div class="rec-grid">${SECS.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}"><span class="kicker">Section ${T.n}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div><div class="rec-card panel" style="--hue:var(--ch4)"><span class="kicker">Syllabus points</span><b>${syl} / ${D.syl.length}</b><span>ticked as known</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('biz.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}</div></div>`;
   }
 

@@ -1,4 +1,4 @@
-/* Fresh Business: draws the Business app's one-page revision sheets (data/one-page-sheets.json) as visuals:
+/* EcBiz Business: draws the Business app's one-page revision sheets (data/one-page-sheets.json) as visuals:
    formulas, flows, comparisons, tables, Maslow's pyramid, an organisation chart and more. The words are the
    sheets' own; only the drawing is new. */
 (function () {

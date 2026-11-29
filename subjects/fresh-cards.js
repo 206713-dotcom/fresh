@@ -1,6 +1,6 @@
 /* Fresh flashcards: the Fresh Biology way of revising cards (recall, flip, rate Again / Hard / Good / Easy, and
    the card comes back when it is due), plus a gallery of every card that shows your progress at a glance.
-   Shared by Fresh Economics and Fresh Business. FreshCards.mount(host, options) fills one page. */
+   Shared by EcBiz Economics and EcBiz Business. FreshCards.mount(host, options) fills one page. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -24,8 +24,9 @@
   }
 
   function mount(host, o) {
-    const get = () => { try { return JSON.parse(localStorage.getItem(o.storeKey) || '{}') || {}; } catch (e) { return {}; } };
-    const put = v => { try { localStorage.setItem(o.storeKey, JSON.stringify(v)); } catch (e) { } };
+    // o.load / o.save let a subject keep its ratings in its own saved state (Biology keeps them in fresh-biology-v1)
+    const get = o.load || (() => { try { return JSON.parse(localStorage.getItem(o.storeKey) || '{}') || {}; } catch (e) { return {}; } });
+    const put = o.save || (v => { try { localStorage.setItem(o.storeKey, JSON.stringify(v)); } catch (e) { } });
     let R = get(), deck = o.startDeck || 'all', at = 0, revealed = false, filter = 'all', query = '', shown = 60;
     const cards = o.cards, byId = new Map(cards.map(c => [c.id, c]));
     const inDeck = (c, d) => d === 'all' ? true : d === 'due' ? isDue(R[c.id]) : d === 'new' ? !R[c.id] : d === 'learning' ? status(R[c.id]) === 'learning' : c.deck === d;
@@ -99,7 +100,7 @@
   }
   // progress figures for other pages (a record or dashboard)
   function summary(storeKey, ids) {
-    let R = {}; try { R = JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { }
+    let R = {}; try { R = typeof storeKey === 'function' ? storeKey() : JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { }
     const n = { new: 0, learning: 0, mastered: 0, due: 0 }; ids.forEach(id => { n[status(R[id])]++; if (isDue(R[id])) n.due++; }); return n;
   }
   const cardId = s => { let h = 5381; for (const ch of String(s)) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return 'c' + h.toString(36); };
