@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.736
+A kite flies on a forty metre string, at an angle of fifty degrees to the ground. How high is the kite?
+
+2
+00:00:06.736 --> 00:00:13.942
+String, ground and height make a right-angled triangle. But Pythagoras needs two sides, and we only know one.
+
+3
+00:00:13.942 --> 00:00:20.977
+Trigonometry links the angles of a right-angled triangle to its sides. By the end, this takes one line.
+
+4
+00:00:20.977 --> 00:00:28.097
+First, name the sides. The hypotenuse is opposite the right angle: the longest side, as in Pythagoras.
+
+5
+00:00:28.097 --> 00:00:34.471
+Now mark the angle we’re using, theta. The side across from theta, not touching it, is the opposite.
+
+6
+00:00:34.471 --> 00:00:40.930
+The side touching theta that is not the hypotenuse is the adjacent. Adjacent means next to.
+
+7
+00:00:40.930 --> 00:00:47.261
+Careful: these depend on the angle. Move theta to the top corner, and opposite and adjacent swap.
+
+8
+00:00:47.261 --> 00:00:53.400
+The hypotenuse never moves. So always mark the angle first, then label the other two sides.
+
+9
+00:00:53.400 --> 00:00:58.878
+Here is a right-angled triangle with sides three, four and five, and an angle theta.
+
+10
+00:00:58.878 --> 00:01:04.121
+Opposite divided by hypotenuse is three over five, which is nought point six.
+
+11
+00:01:04.121 --> 00:01:12.948
+Now enlarge it by scale factor two. The angles do not change, so theta stays the same, but the sides become six, eight and ten.
+
+12
+00:01:12.948 --> 00:01:21.028
+Opposite over hypotenuse is now six over ten: nought point six again. Same angle, same ratio, whatever the size.
+
+13
+00:01:21.028 --> 00:01:27.786
+So the ratio depends only on the angle. It is called the sine of theta: opposite over hypotenuse.
+
+14
+00:01:27.786 --> 00:01:34.373
+There are two more. Cosine is adjacent over hypotenuse. Tangent is opposite over adjacent.
+
+15
+00:01:34.373 --> 00:01:37.952
+To remember them, take the first letters: soh, cah, toa.
+
+16
+00:01:37.952 --> 00:01:45.158
+Let’s find a side. This triangle has a hypotenuse of twelve centimetres and an angle of thirty five degrees.
+
+17
+00:01:45.158 --> 00:01:51.446
+From thirty five degrees, x is opposite and twelve is the hypotenuse. That’s soh, so use sine.
+
+18
+00:01:51.446 --> 00:01:56.028
+x is divided by twelve, so multiply both sides by twelve.
+
+19
+00:01:56.028 --> 00:02:04.514
+The calculator gives six point eight eight two and so on. So x is six point eight eight centimetres, to three significant figures.
+
+20
+00:02:04.514 --> 00:02:10.696
+Now x is the hypotenuse. We know the side next to the forty degree angle: eight centimetres.
+
+21
+00:02:10.696 --> 00:02:16.494
+Adjacent and hypotenuse: cah, so cosine. Cos forty equals eight over x.
+
+22
+00:02:16.494 --> 00:02:22.782
+This time x is on the bottom. Multiply both sides by x, then divide by cos forty.
+
+23
+00:02:22.782 --> 00:02:30.500
+So x is ten point four centimetres, to three significant figures: longer than eight, as a hypotenuse must be.
+
+24
+00:02:30.500 --> 00:02:38.538
+A common slip is to multiply: eight cos forty is six point one three. Shorter than eight, so it cannot be the hypotenuse.
+
+25
+00:02:38.538 --> 00:02:44.848
+Now the other way: two sides give the angle. Here the opposite is seven and the adjacent is nine.
+
+26
+00:02:44.848 --> 00:02:50.198
+Opposite and adjacent: toa, so tangent. Tan theta is seven over nine.
+
+27
+00:02:50.198 --> 00:02:55.590
+To undo tan, use inverse tan. On most calculators, that is shift, then tan.
+
+28
+00:02:55.590 --> 00:02:59.937
+Theta is thirty seven point nine degrees, to one decimal place.
+
+29
+00:02:59.937 --> 00:03:04.689
+Check your calculator is in degrees: sine of thirty should give nought point five.
+
+30
+00:03:04.689 --> 00:03:11.255
+Your turn. Back to the kite: a forty metre string, at fifty degrees to the ground. Find the height, h.
+
+31
+00:03:11.255 --> 00:03:16.370
+Which ratio links the string and the height? Give h to three significant figures.
+
+32
+00:03:25.370 --> 00:03:33.173
+The string is the hypotenuse and h is opposite, so use sine. h is forty sine fifty: thirty point six metres.
+
+33
+00:03:33.173 --> 00:03:43.237
+Exam style. A boat sails from harbour H on a bearing of zero five zero degrees, until it is nine kilometres east of H. How far has it sailed?
+
+34
+00:03:43.237 --> 00:03:49.696
+Bearings are measured clockwise from north. So the fifty degrees is between the north line and the boat’s path.
+
+35
+00:03:49.696 --> 00:03:57.307
+A line due east from the north line to the boat makes a right angle. It is nine kilometres, opposite the fifty degrees.
+
+36
+00:03:57.307 --> 00:04:04.577
+The path, d, is the hypotenuse. Opposite and hypotenuse: sine. So sine fifty is nine over d.
+
+37
+00:04:04.577 --> 00:04:13.233
+d is on the bottom, so d is nine divided by sine fifty: eleven point seven kilometres, to three significant figures.
+
+38
+00:04:13.233 --> 00:04:19.009
+To recap. Mark the angle, then label the sides: hypotenuse, opposite and adjacent.
+
+39
+00:04:19.009 --> 00:04:26.663
+Choose the ratio with the side you know and the side you want. Unknown on top: multiply. On the bottom: divide.
+
+40
+00:04:26.663 --> 00:04:32.930
+For an angle, use inverse sine, cos or tan, in degrees. Now try the practice questions.

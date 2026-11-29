@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.728
+How quickly can you add the whole numbers from one to one hundred?
+
+2
+00:00:03.728 --> 00:00:07.734
+Here is a trick. Write the same sum again underneath, backwards.
+
+3
+00:00:07.734 --> 00:00:15.046
+Add straight down. One plus one hundred is one hundred and one. Two plus ninety nine is one hundred and one again.
+
+4
+00:00:15.046 --> 00:00:19.478
+Every column gives one hundred and one, and there are one hundred columns.
+
+5
+00:00:19.478 --> 00:00:26.662
+That counted everything twice, so halve it: five thousand and fifty. That idea drives every arithmetic sum.
+
+6
+00:00:26.662 --> 00:00:35.041
+An arithmetic progression adds the same amount each time. Three, five, seven, nine, eleven. The common difference, d, is two.
+
+7
+00:00:35.041 --> 00:00:38.215
+Copy it upside down and fit the copy on top.
+
+8
+00:00:38.215 --> 00:00:44.589
+Every column is now the same height: the first term plus the last. Three plus eleven is fourteen.
+
+9
+00:00:44.589 --> 00:00:51.923
+Five columns of fourteen make seventy. That is two copies of the sum, so the sum itself is half: thirty five.
+
+10
+00:00:51.923 --> 00:00:56.035
+In general, the last term is a plus n minus one lots of d.
+
+11
+00:00:56.035 --> 00:01:02.217
+Put that into n over two times a plus l for the other form. Use whichever suits the facts you have.
+
+12
+00:01:02.217 --> 00:01:07.780
+Your turn. First term four, common difference three. Find the sum of the first ten terms.
+
+13
+00:01:17.780 --> 00:01:24.772
+Ten over two, times, eight plus nine threes. Five times thirty five is one hundred and seventy five.
+
+14
+00:01:24.772 --> 00:01:33.855
+A geometric progression multiplies by the same number each time. One, two, four, eight, sixteen. The common ratio, r, is two.
+
+15
+00:01:33.855 --> 00:01:41.359
+To find r, divide a term by the one before it. Sixteen over eight is two. For an arithmetic one, you subtract.
+
+16
+00:01:41.359 --> 00:01:47.967
+The third term has had r multiplied in twice. So the nth term has r to the power n minus one.
+
+17
+00:01:47.967 --> 00:01:51.653
+Check the fifth term: one times two to the four is sixteen.
+
+18
+00:01:51.653 --> 00:01:56.021
+To add a geometric progression, use a shifting trick. Write the sum.
+
+19
+00:01:56.021 --> 00:02:00.475
+Multiply everything by r. Each term slides one place along.
+
+20
+00:02:00.475 --> 00:02:05.398
+Subtract. Nearly everything cancels, leaving a minus a r to the n.
+
+21
+00:02:05.398 --> 00:02:09.318
+Factorise both sides, then divide by one minus r.
+
+22
+00:02:09.318 --> 00:02:13.708
+That is the formula for n terms. It works for any r except one.
+
+23
+00:02:13.708 --> 00:02:18.396
+What if a geometric progression never stops? Start with one, then a half.
+
+24
+00:02:18.396 --> 00:02:23.788
+Then a quarter, an eighth, a sixteenth, and on and on. Each piece is half of the last.
+
+25
+00:02:23.788 --> 00:02:29.436
+The pieces creep towards two but never pass it. The total, the sum to infinity, is two.
+
+26
+00:02:29.436 --> 00:02:36.023
+When r is between minus one and one, r to the n shrinks to nothing, leaving a over one minus r.
+
+27
+00:02:36.023 --> 00:02:43.037
+If r is bigger than one, or less than minus one, the terms do not shrink. Then there is no sum to infinity.
+
+28
+00:02:43.037 --> 00:02:51.459
+Exam style. A geometric progression has second term twelve and fifth term ninety six. Find the sum of the first eight terms.
+
+29
+00:02:51.459 --> 00:02:56.809
+Divide the fifth term by the second. The a cancels, and one r, leaving r cubed.
+
+30
+00:02:56.809 --> 00:03:01.135
+So r is two. The second term is a times two, so a is six.
+
+31
+00:03:01.135 --> 00:03:04.074
+Now the sum formula with n equal to eight.
+
+32
+00:03:04.074 --> 00:03:11.941
+Two to the eight is two hundred and fifty six. Six times two hundred and fifty five is one thousand, five hundred and thirty.
+
+33
+00:03:11.941 --> 00:03:17.781
+Your turn. Find the sum to infinity of twenty four, plus twelve, plus six, and so on.
+
+34
+00:03:27.781 --> 00:03:32.896
+The ratio is a half, so it converges. Twenty four over a half is forty eight.
+
+35
+00:03:32.896 --> 00:03:38.587
+Three slips to avoid. First, the twentieth term needs nineteen lots of d, not twenty.
+
+36
+00:03:38.587 --> 00:03:44.662
+Second, only r is raised to the power. Two times three to the four is not six to the four.
+
+37
+00:03:44.662 --> 00:03:50.289
+Third, never use a over one minus r unless r is between minus one and one.
+
+38
+00:03:50.289 --> 00:03:59.756
+Recap. Arithmetic progressions add d. The nth term is a plus n minus one lots of d, and the sum is n over two times a plus l.
+
+39
+00:03:59.756 --> 00:04:05.874
+Geometric progressions multiply by r. The nth term is a r to the n minus one.
+
+40
+00:04:05.874 --> 00:04:11.672
+And when r is between minus one and one, the sum to infinity is a over one minus r.

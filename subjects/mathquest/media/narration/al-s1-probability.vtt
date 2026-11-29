@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.456
+Forty students. Twenty-four play football, and twenty play tennis. Nine play both.
+
+2
+00:00:05.456 --> 00:00:11.232
+Tennis players are green. In the football column, nine of them. In the other column, eleven.
+
+3
+00:00:11.232 --> 00:00:16.006
+Now we are told: this student plays football. Everyone else is irrelevant.
+
+4
+00:00:16.006 --> 00:00:19.969
+Only twenty-four students remain, and nine of them play tennis.
+
+5
+00:00:19.969 --> 00:00:24.145
+That is three eighths. The condition shrinks the group we count inside.
+
+6
+00:00:24.145 --> 00:00:30.839
+Divide both counts by forty and they become probabilities. Nine forties, over twenty-four forties.
+
+7
+00:00:30.839 --> 00:00:35.677
+So the probability of both, divided by the probability of what we are given.
+
+8
+00:00:35.677 --> 00:00:41.987
+Order matters. Given tennis instead, the group is twenty players, so the answer is nine twentieths.
+
+9
+00:00:41.987 --> 00:00:48.233
+The classic slip is dividing by the wrong total. We are given football, so football goes underneath.
+
+10
+00:00:48.233 --> 00:00:53.817
+A bag holds five red and three blue counters. Take two, without replacing the first.
+
+11
+00:00:53.817 --> 00:00:58.100
+First draw. Red has probability five eighths, and blue three eighths.
+
+12
+00:00:58.100 --> 00:01:04.772
+After a red, four reds are left among seven counters. So red is four sevenths, and blue three sevenths.
+
+13
+00:01:04.772 --> 00:01:10.783
+After a blue, all five reds are still there, among seven counters. So red is five sevenths.
+
+14
+00:01:10.783 --> 00:01:15.770
+Multiply along a path. Red then blue is five eighths times three sevenths.
+
+15
+00:01:15.770 --> 00:01:19.818
+Blue then red is three eighths times five sevenths. The same.
+
+16
+00:01:19.818 --> 00:01:24.784
+Both paths give exactly one red, and they cannot happen together. So add them.
+
+17
+00:01:24.784 --> 00:01:31.542
+Now a conditional question. Given that exactly one counter was red, what is the chance the first was red?
+
+18
+00:01:31.542 --> 00:01:38.044
+The top is both things together: first red, and exactly one red. That can only be red then blue.
+
+19
+00:01:38.044 --> 00:01:43.543
+We found both of those from the tree. Fifteen fifty-sixths, over thirty fifty-sixths.
+
+20
+00:01:43.543 --> 00:01:48.786
+That is one half. Given one red and one blue, either order is equally likely.
+
+21
+00:01:48.786 --> 00:01:57.080
+Your turn. The probability of A and B is zero point one two, and of B is zero point four. Find A given B.
+
+22
+00:02:04.080 --> 00:02:08.662
+Zero point one two over zero point four. That is zero point three.
+
+23
+00:02:08.662 --> 00:02:15.590
+Independent means knowing one event tells you nothing about the other. Here is fifty students. Thirty play football.
+
+24
+00:02:15.590 --> 00:02:22.476
+Tennis is two fifths of the football column, and two fifths of the other column too. The cut runs straight across.
+
+25
+00:02:22.476 --> 00:02:28.295
+So even given football, tennis is still two fifths. Knowing about football changed nothing.
+
+26
+00:02:28.295 --> 00:02:34.626
+The same fact in product form. Both events is football probability times tennis probability.
+
+27
+00:02:34.626 --> 00:02:41.000
+Check. Three fifths times two fifths is six twenty-fifths, which is twelve fiftieths. It matches.
+
+28
+00:02:41.000 --> 00:02:48.056
+Mutually exclusive is a different idea. Two events that can never happen together. The circles do not overlap.
+
+29
+00:02:48.056 --> 00:02:50.504
+So the probability of both is zero.
+
+30
+00:02:50.504 --> 00:02:58.030
+If they were independent, this would equal the product. But two positive probabilities multiply to something positive.
+
+31
+00:02:58.030 --> 00:03:03.572
+So exclusive events are never independent. If A has happened, you know B has not.
+
+32
+00:03:03.572 --> 00:03:14.020
+An exam question. P of A is zero point five. P of B is zero point three. P of A or B is zero point six five. Are they independent?
+
+33
+00:03:14.020 --> 00:03:18.751
+First find the overlap. The addition rule subtracts what was counted twice.
+
+34
+00:03:18.751 --> 00:03:25.722
+Zero point six five is zero point eight minus the overlap. So the overlap is zero point one five.
+
+35
+00:03:25.722 --> 00:03:33.056
+Now compare with the product. Zero point five times zero point three is also zero point one five.
+
+36
+00:03:33.056 --> 00:03:38.832
+They match, so A and B are independent. Always compare the numbers. Never just assume.
+
+37
+00:03:38.832 --> 00:03:49.259
+Three slips to avoid. Dividing by the wrong total. Mixing up exclusive and independent. And forgetting that, without replacement, the second branch changes.
+
+38
+00:03:49.259 --> 00:03:56.827
+Remember. Given means a smaller group: divide by its probability. Multiply along a path, and add across paths.
+
+39
+00:03:56.827 --> 00:04:01.238
+And independent events are the ones where the overlap equals the product.

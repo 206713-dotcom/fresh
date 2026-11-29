@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.334
+An experiment gives data that curves upwards. Is the rule a square, a cube, something else? Hard to tell by eye.
+
+2
+00:00:07.334 --> 00:00:13.516
+A straight line is far easier. We can read its gradient, and where it crosses the vertical axis.
+
+3
+00:00:13.516 --> 00:00:20.146
+So the plan is to change what we plot, until the points lie on a line. Then the line gives us the constants.
+
+4
+00:00:20.146 --> 00:00:25.858
+Here is y equals a half x squared, plus one. Let capital X stand for x squared.
+
+5
+00:00:25.858 --> 00:00:30.696
+Then y equals a half X, plus one. That is a straight line in X and y.
+
+6
+00:00:30.696 --> 00:00:37.326
+Test it. When x is four, X is sixteen, and y is nine. That point sits exactly on the line.
+
+7
+00:00:37.326 --> 00:00:43.209
+The gradient is the half, and the intercept is the one. They are the numbers sitting in the equation.
+
+8
+00:00:43.209 --> 00:00:50.628
+Every linearisation follows one recipe. Match your equation to capital Y equals m, capital X, plus c.
+
+9
+00:00:50.628 --> 00:00:56.767
+Step one: rearrange the equation so it has that shape. Step two: say what Y and X are.
+
+10
+00:00:56.767 --> 00:01:03.098
+Step three: the gradient is m, the vertical intercept is c. Read them off, then undo any logs.
+
+11
+00:01:03.098 --> 00:01:09.344
+Now a power law, y equals A x to the n. No rearranging helps, but logarithms do.
+
+12
+00:01:09.344 --> 00:01:13.222
+Take logs of both sides. The log of a product is a sum.
+
+13
+00:01:13.222 --> 00:01:18.678
+The power comes down in front, so log y equals n times log x, plus log A.
+
+14
+00:01:18.678 --> 00:01:28.060
+Compare with Y equals m X plus c. The vertical axis is log y, the horizontal axis is log x. The gradient is n.
+
+15
+00:01:28.060 --> 00:01:32.898
+The intercept is log A. Here the line starts at one, so log A is one.
+
+16
+00:01:32.898 --> 00:01:39.101
+Gradient two means n is two. And log A equals one means A is ten to the one, which is ten.
+
+17
+00:01:39.101 --> 00:01:44.771
+Your turn. A graph of log y against log x has this equation. Find n and A.
+
+18
+00:01:52.771 --> 00:01:59.955
+The gradient is three, so n is three. The intercept is two, which is log A, so A is ten squared: one hundred.
+
+19
+00:01:59.955 --> 00:02:10.019
+Check with x equals ten. Log x is one, so log y is three plus two, which is five. Then y is a hundred thousand: one hundred times a thousand.
+
+20
+00:02:10.019 --> 00:02:16.435
+Growth like y equals A times b to the x has the unknown in the power, so we use logs again.
+
+21
+00:02:16.435 --> 00:02:23.385
+Take logs. Now x sits on its own, multiplying log b. So we plot log y against plain x.
+
+22
+00:02:23.385 --> 00:02:27.604
+Suppose the line passes through two, one point four, and six, three.
+
+23
+00:02:27.604 --> 00:02:33.146
+The gradient is three minus one point four, over six minus two. That is nought point four.
+
+24
+00:02:33.146 --> 00:02:37.194
+So b is ten to the nought point four, about two point five one.
+
+25
+00:02:37.194 --> 00:02:46.341
+Run the line back to x equals zero: the intercept is nought point six. So A is ten to the nought point six, about three point nine eight.
+
+26
+00:02:46.341 --> 00:02:52.757
+Two slips to avoid. Here log y equals two log x plus three. Do not say that A is three.
+
+27
+00:02:52.757 --> 00:02:56.507
+The three is log A. So A is ten cubed, one thousand.
+
+28
+00:02:56.507 --> 00:03:05.739
+Second slip: for y equals A b to the x, the gradient is not b. Logs turn the power into a multiplier, so the gradient is log b.
+
+29
+00:03:05.739 --> 00:03:15.035
+An exam favourite: y equals a plus b over x. Write it as b times one over x, plus a, and plot y against one over x.
+
+30
+00:03:15.035 --> 00:03:20.150
+The line passes through nought point two, four point two, and nought point five, six.
+
+31
+00:03:20.150 --> 00:03:27.740
+The gradient is six minus four point two, over nought point five minus nought point two. That is six, so b is six.
+
+32
+00:03:27.740 --> 00:03:34.007
+Substitute a point: four point two equals six times nought point two, plus a. So a is three.
+
+33
+00:03:34.007 --> 00:03:37.799
+The relationship is y equals three plus six over x.
+
+34
+00:03:37.799 --> 00:03:44.194
+To recap. Rearrange into capital Y equals m X plus c, and name what Y and X are.
+
+35
+00:03:44.194 --> 00:03:50.525
+For powers, plot log y against log x. For exponentials, plot log y against x.
+
+36
+00:03:50.525 --> 00:03:56.109
+Read the gradient and intercept, then undo the logs. Remember the intercept is log A.

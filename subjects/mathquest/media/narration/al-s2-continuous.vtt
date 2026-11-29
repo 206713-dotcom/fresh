@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.168
+How long does a process take, or how long is a piece of wire? Any value at all, not just whole numbers. That is a continuous random variable.
+
+2
+00:00:09.168 --> 00:00:15.968
+We describe it with a curve called the probability density function, f of x. It never dips below the axis.
+
+3
+00:00:15.968 --> 00:00:25.307
+Here is the big idea. Probability is area. The area under the curve from one to three is the probability that X lands between one and three.
+
+4
+00:00:25.307 --> 00:00:30.529
+And the whole area under the curve is exactly one, because X has to take some value.
+
+5
+00:00:30.529 --> 00:00:36.625
+Suppose the density is k times x, for x from zero to four, and we do not know k yet.
+
+6
+00:00:36.625 --> 00:00:41.548
+The total area must be one. So integrate the density across its whole range.
+
+7
+00:00:41.548 --> 00:00:48.007
+The integral is k x squared over two, between zero and four. Put in the limits and we get eight k.
+
+8
+00:00:48.007 --> 00:00:51.010
+Eight k equals one, so k is one eighth.
+
+9
+00:00:51.010 --> 00:00:58.130
+Check with the picture. A triangle, base four, height a half. Its area is half times four times a half: one.
+
+10
+00:00:58.130 --> 00:01:04.845
+Now find the probability that X is between one and three. Shade that area, and integrate x over eight.
+
+11
+00:01:04.845 --> 00:01:11.411
+The integral is x squared over sixteen. At three that is nine sixteenths, at one it is one sixteenth.
+
+12
+00:01:11.411 --> 00:01:14.307
+The difference is eight sixteenths: one half.
+
+13
+00:01:14.307 --> 00:01:24.563
+Notice we never worried about less than or equal to. The probability that X equals exactly two is zero: a single point has no width, so no area.
+
+14
+00:01:24.563 --> 00:01:28.355
+Your turn. Find the probability that X is less than two.
+
+15
+00:01:36.355 --> 00:01:41.982
+Integrate from zero to two. x squared over sixteen gives four sixteenths: a quarter.
+
+16
+00:01:41.982 --> 00:01:48.292
+The median splits the area in half. Call it m. The area from zero to m must be one half.
+
+17
+00:01:48.292 --> 00:01:55.050
+That gives m squared over sixteen equals a half, so m squared is eight, and m is about two point eight three.
+
+18
+00:01:55.050 --> 00:02:00.144
+The mean uses x times the density. Multiply by x, then integrate.
+
+19
+00:02:00.144 --> 00:02:06.240
+That is x cubed over twenty four. At four, sixty four over twenty four: eight thirds.
+
+20
+00:02:06.240 --> 00:02:13.979
+The mean is a little below the median. The density is skewed towards the lower values, which pulls the mean below the median.
+
+21
+00:02:13.979 --> 00:02:19.094
+For the variance we need E of X squared. Integrate x squared times the density.
+
+22
+00:02:19.094 --> 00:02:25.873
+That is x to the fourth over thirty two, which at four is two hundred and fifty six over thirty two: eight.
+
+23
+00:02:25.873 --> 00:02:31.799
+The variance is E of X squared, minus the mean squared. Eight, minus eight thirds, squared.
+
+24
+00:02:31.799 --> 00:02:36.829
+Sixty four over nine is about seven point one, so the variance is eight ninths.
+
+25
+00:02:36.829 --> 00:02:46.360
+Exam style. The density is three over x to the fourth, for x at least one. Show it is valid, then find the probability that X exceeds two.
+
+26
+00:02:46.360 --> 00:02:51.774
+Write it as three x to the minus four. Its integral is minus one over x cubed.
+
+27
+00:02:51.774 --> 00:03:00.964
+As x gets huge, one over x cubed tends to zero. So the total is zero minus minus one: exactly one. A valid density.
+
+28
+00:03:00.964 --> 00:03:06.975
+Now the probability that X is above two. Same antiderivative, limits two to infinity.
+
+29
+00:03:06.975 --> 00:03:11.343
+Zero, minus minus one eighth. The probability is one eighth.
+
+30
+00:03:11.343 --> 00:03:18.250
+Mistake one. For the mean, integrating the density without the x. That just gives the total area: one.
+
+31
+00:03:18.250 --> 00:03:23.152
+The mean needs x times f of x. Multiply first, then integrate.
+
+32
+00:03:23.152 --> 00:03:29.376
+Mistake two. Subtracting the mean without squaring it. Eight minus eight thirds is not the variance.
+
+33
+00:03:29.376 --> 00:03:33.979
+Square the mean: eight minus sixty four over nine, which is eight ninths.
+
+34
+00:03:33.979 --> 00:03:42.230
+Mistake three. Thinking the height of the curve is a probability. P of X equals two is zero. Only areas are probabilities.
+
+35
+00:03:42.230 --> 00:03:47.174
+Recap. A density is never negative, and the total area under it is one.
+
+36
+00:03:47.174 --> 00:03:51.350
+Probabilities are areas, found by integrating between the limits.
+
+37
+00:03:51.350 --> 00:03:54.780
+The median is where the area below reaches one half.
+
+38
+00:03:54.780 --> 00:04:02.007
+The mean integrates x times f. The variance integrates x squared times f, then subtracts the mean squared.

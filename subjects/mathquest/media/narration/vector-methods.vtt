@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.398
+A drone takes off and flies four metres east, then three metres north. That whole journey can be drawn as one arrow.
+
+2
+00:00:07.398 --> 00:00:12.726
+An arrow like this is a vector. It records a size and a direction, and nothing more.
+
+3
+00:00:12.726 --> 00:00:18.673
+We write it as a column. The top number is how far across, the bottom number is how far up.
+
+4
+00:00:18.673 --> 00:00:25.089
+Left or down is negative. This second arrow goes two left and one up, so it is minus two, one.
+
+5
+00:00:25.089 --> 00:00:30.503
+Now two points: A at one, one, and B at five, four. How do we get from A to B?
+
+6
+00:00:30.503 --> 00:00:34.551
+Four across and three up. So the vector A B is four, three.
+
+7
+00:00:34.551 --> 00:00:39.175
+The rule is end minus start. Take A’s coordinates away from B’s.
+
+8
+00:00:39.175 --> 00:00:47.853
+Going back from B to A reverses everything. Both signs flip. And a vector can be drawn anywhere: only size and direction count.
+
+9
+00:00:47.853 --> 00:00:52.819
+To add vectors, follow one after another. First a: three across, one up.
+
+10
+00:00:52.819 --> 00:00:56.249
+Then b, starting where a finished: two across, two up.
+
+11
+00:00:56.249 --> 00:00:59.679
+The arrow from the very start to the very end is the sum.
+
+12
+00:00:59.679 --> 00:01:02.639
+In numbers, add the tops and add the bottoms.
+
+13
+00:01:02.639 --> 00:01:10.250
+Multiplying by a number stretches the arrow. Two a is twice as long, pointing the same way, so it is parallel to a.
+
+14
+00:01:10.250 --> 00:01:15.792
+How long is the arrow four, three? The column already gives us a right-angled triangle.
+
+15
+00:01:15.792 --> 00:01:22.144
+Across and up are the two shorter sides, so Pythagoras gives the length. Square, add, square root.
+
+16
+00:01:22.144 --> 00:01:28.411
+Sixteen plus nine is twenty five, and the root is five. The bars mean magnitude: the length.
+
+17
+00:01:28.411 --> 00:01:31.691
+Your turn. Find the magnitude of five, twelve.
+
+18
+00:01:38.691 --> 00:01:47.091
+Twenty five plus a hundred and forty four is a hundred and sixty nine. The root is thirteen. Minus signs would vanish when squared.
+
+19
+00:01:47.091 --> 00:01:54.958
+Exam style. O A is a, O B is b, and M is the midpoint of A B. Find O M in terms of a and b.
+
+20
+00:01:54.958 --> 00:01:58.025
+Choose a route: from O to A, then from A to M.
+
+21
+00:01:58.025 --> 00:02:03.268
+First, A B. Go back along a, then forward along b. That is b minus a.
+
+22
+00:02:03.268 --> 00:02:06.314
+M is halfway, so A M is half of A B.
+
+23
+00:02:06.314 --> 00:02:11.642
+Put it together: a plus half of b minus a. That tidies to half a plus half b.
+
+24
+00:02:11.642 --> 00:02:15.221
+A good check: the midpoint is the average of the two ends.
+
+25
+00:02:15.221 --> 00:02:20.720
+Do the points P at one, one, Q at three, two and R at five, three lie on one line?
+
+26
+00:02:20.720 --> 00:02:24.278
+Find P Q: two, one. Then P R: four, two.
+
+27
+00:02:24.278 --> 00:02:29.393
+P R is exactly twice P Q, so they are parallel. And both start at P.
+
+28
+00:02:29.393 --> 00:02:35.148
+Parallel, with a shared point, means one straight line. So P, Q and R are collinear.
+
+29
+00:02:35.148 --> 00:02:43.164
+A classic slip. Find the magnitude of three, four plus five, twelve. Many students add the two lengths: five plus thirteen.
+
+30
+00:02:43.164 --> 00:02:49.943
+The arrows point in different directions, so the lengths do not just add. Add the vectors first: eight, sixteen.
+
+31
+00:02:49.943 --> 00:02:56.594
+Then the magnitude: the root of sixty four plus two hundred and fifty six. About seventeen point nine.
+
+32
+00:02:56.594 --> 00:03:00.344
+Shorter than eighteen, because the direct route cuts the corner.
+
+33
+00:03:00.344 --> 00:03:06.739
+To recap. End minus start gives the vector between two points. Add and scale entry by entry.
+
+34
+00:03:06.739 --> 00:03:13.795
+The magnitude comes from Pythagoras. Multiples are parallel, and parallel plus a shared point means collinear.
+
+35
+00:03:13.795 --> 00:03:21.235
+And in a geometry question, choose a route along known vectors, reversing the sign whenever you travel against an arrow.

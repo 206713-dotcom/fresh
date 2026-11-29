@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.742
+A drone starts at the point two, one. Every second it moves three metres east and two north. Where will it be, and how fast is it flying?
+
+2
+00:00:08.742 --> 00:00:13.665
+After one second it has moved by the vector three, two. So it is at five, three.
+
+3
+00:00:13.665 --> 00:00:21.255
+After two seconds, two lots of the velocity. After three seconds, three lots. The positions fall on a straight line.
+
+4
+00:00:21.255 --> 00:00:29.485
+This video gives you three tools: unit vectors for direction, ratios for dividing lines, and position equations for motion.
+
+5
+00:00:29.485 --> 00:00:33.149
+Here is the vector three, four: three across and four up.
+
+6
+00:00:33.149 --> 00:00:39.672
+Pythagoras gives its length. Three squared plus four squared is twenty five, and the square root is five.
+
+7
+00:00:39.672 --> 00:00:46.750
+To keep the direction but make the length one, divide every component by the length. The result is a unit vector.
+
+8
+00:00:46.750 --> 00:00:53.102
+Check it. Nine twenty fifths plus sixteen twenty fifths is one. The yellow arrow really has length one.
+
+9
+00:00:53.102 --> 00:00:59.028
+A common slip is dividing by twenty five, or by seven. Only the length, five, works.
+
+10
+00:00:59.028 --> 00:01:03.098
+Your turn. Find the unit vector in the direction five, twelve.
+
+11
+00:01:11.098 --> 00:01:16.021
+The length is thirteen, so the unit vector is five thirteenths, twelve thirteenths.
+
+12
+00:01:16.021 --> 00:01:20.859
+The points A and B have position vectors a and b, drawn from the origin.
+
+13
+00:01:20.859 --> 00:01:27.958
+To travel from A to B, go back along a, then out along b. So A B is b minus a: end minus start.
+
+14
+00:01:27.958 --> 00:01:36.828
+Now P lies on A B, with A P to P B in the ratio one to three. That makes four equal parts, and P is one part along.
+
+15
+00:01:36.828 --> 00:01:41.772
+So P is one quarter of the way. Start at a, and add a quarter of A B.
+
+16
+00:01:41.772 --> 00:01:47.911
+Beware: one to three does not mean one third. The parts add up to four, so the fraction is a quarter.
+
+17
+00:01:47.911 --> 00:01:53.325
+In general, for the ratio m to n, add m over m plus n of A B to a.
+
+18
+00:01:53.325 --> 00:01:59.592
+Back to the drone. After t seconds, its position is the start plus t lots of the velocity.
+
+19
+00:01:59.592 --> 00:02:04.280
+At four seconds: two plus twelve is fourteen, and one plus eight is nine.
+
+20
+00:02:04.280 --> 00:02:13.043
+Speed is the size of the velocity. Root of three squared plus two squared is root thirteen, about three point six metres per second.
+
+21
+00:02:13.043 --> 00:02:20.419
+A boat sails at ten metres per second on a bearing of zero six zero. Bearings are measured clockwise from north.
+
+22
+00:02:20.419 --> 00:02:27.731
+Drop lines to make a right-angled triangle. The north part is next to the sixty degree angle, so it uses cosine.
+
+23
+00:02:27.731 --> 00:02:33.849
+The east part is opposite the angle, so it uses sine: ten sine sixty, eight point six six.
+
+24
+00:02:33.849 --> 00:02:41.076
+From north, cosine goes north and sine goes east. The velocity is the vector eight point six six, five.
+
+25
+00:02:41.076 --> 00:02:48.858
+Now add a current of two east and one south. Velocities compose by adding components: ten point six six, four.
+
+26
+00:02:48.858 --> 00:02:54.805
+Its speed over the ground is the length of that vector: about eleven point four metres per second.
+
+27
+00:02:54.805 --> 00:03:05.531
+Exam style. Particle P starts at one, two with velocity three, one. Particle Q starts at thirteen, minus four, with velocity minus one, three. Do they collide?
+
+28
+00:03:05.531 --> 00:03:10.539
+Write each position after t seconds: start plus t lots of the velocity.
+
+29
+00:03:10.539 --> 00:03:18.875
+To collide, they must be in the same place at the same time. Start with the i parts: one plus three t equals thirteen minus t.
+
+30
+00:03:18.875 --> 00:03:28.577
+The vital check: do the j parts agree at t equals three? P gives two plus three, which is five. Q gives minus four plus nine, also five.
+
+31
+00:03:28.577 --> 00:03:33.863
+They match, so the particles collide when t equals three, at the point ten, five.
+
+32
+00:03:33.863 --> 00:03:40.407
+If the j parts had not matched, the paths would cross at different times, and the particles would miss each other.
+
+33
+00:03:40.407 --> 00:03:45.117
+Recap. For direction, divide a vector by its length to get a unit vector.
+
+34
+00:03:45.117 --> 00:03:51.917
+For a point on a line in the ratio m to n, start at A and add m over m plus n of A B.
+
+35
+00:03:51.917 --> 00:03:59.699
+For motion, position is start plus t times velocity. To collide, every component must match at the same time.

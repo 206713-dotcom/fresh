@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.902
+Every point on a circle is the same distance from one fixed point, the centre.
+
+2
+00:00:04.902 --> 00:00:10.337
+Take any point P on the circle. Its distance from the centre is the radius, five.
+
+3
+00:00:10.337 --> 00:00:16.092
+Go across from the centre, then up to P. The gaps are x minus three, and y minus two.
+
+4
+00:00:16.092 --> 00:00:23.298
+That is a right-angled triangle with the radius as hypotenuse, so Pythagoras gives the equation of this circle.
+
+5
+00:00:23.298 --> 00:00:30.098
+With centre a, b and radius r, we get this general form. Notice the right side is r squared.
+
+6
+00:00:30.098 --> 00:00:36.344
+Now work backwards. Here, x plus two squared, plus y minus three squared, equals sixteen.
+
+7
+00:00:36.344 --> 00:00:42.995
+The signs flip. x plus two is x minus minus two, so the centre’s x coordinate is minus two.
+
+8
+00:00:42.995 --> 00:00:48.451
+And y minus three gives a y coordinate of three. The centre is minus two, three.
+
+9
+00:00:48.451 --> 00:00:54.206
+Sixteen is r squared, not r. The radius is the square root of sixteen, which is four.
+
+10
+00:00:54.206 --> 00:01:00.174
+Check: the point two, three should be on the circle. Four squared plus zero is sixteen. It is.
+
+11
+00:01:00.174 --> 00:01:05.396
+Often the equation arrives expanded. To find the centre, we complete the square.
+
+12
+00:01:05.396 --> 00:01:09.338
+Group the x terms and the y terms, and move the number across.
+
+13
+00:01:09.338 --> 00:01:14.154
+Half of minus six is minus three. Half of four is two. Complete each square.
+
+14
+00:01:14.154 --> 00:01:19.248
+Move the nine and the four across. Twelve plus nine plus four is twenty five.
+
+15
+00:01:19.248 --> 00:01:22.891
+The centre is three, minus two, and the radius is five.
+
+16
+00:01:22.891 --> 00:01:29.051
+A common slip is forgetting the nine and the four, and getting twelve. Always balance both sides.
+
+17
+00:01:29.051 --> 00:01:40.673
+For x squared plus y squared plus two g x plus two f y plus c, the centre is minus g, minus f. And r squared is g squared plus f squared minus c.
+
+18
+00:01:40.673 --> 00:01:43.612
+Your turn. Find the centre and the radius.
+
+19
+00:01:51.612 --> 00:01:58.988
+The centre is one, four. And r squared is one plus sixteen minus eight, which is nine. So the radius is three.
+
+20
+00:01:58.988 --> 00:02:06.812
+Where does the line y equals x minus one meet the circle x squared plus y squared equals twenty five? Here are both.
+
+21
+00:02:06.812 --> 00:02:12.098
+At a crossing point both equations are true, so substitute the line into the circle.
+
+22
+00:02:12.098 --> 00:02:15.250
+Expand, collect terms, and divide by two.
+
+23
+00:02:15.250 --> 00:02:21.432
+It factorises as x minus four, times x plus three. So x is four, or minus three.
+
+24
+00:02:21.432 --> 00:02:29.128
+Put those into the line to find y: three, and minus four. So the points are four, three and minus three, minus four.
+
+25
+00:02:29.128 --> 00:02:37.592
+Two solutions mean a chord. One repeated solution means a tangent. None means the line misses. The discriminant decides.
+
+26
+00:02:37.592 --> 00:02:42.878
+A tangent touches the circle at one point, and it is perpendicular to the radius there.
+
+27
+00:02:42.878 --> 00:02:49.038
+From the centre, three, two, to P, seven, five, the radius goes up three while going across four.
+
+28
+00:02:49.038 --> 00:02:55.412
+Perpendicular gradients multiply to minus one, so the tangent’s gradient is minus four thirds.
+
+29
+00:02:55.412 --> 00:03:01.167
+Use the point P: y minus five equals minus four thirds, times x minus seven.
+
+30
+00:03:01.167 --> 00:03:06.389
+Multiply by three and tidy up: four x plus three y equals forty three.
+
+31
+00:03:06.389 --> 00:03:13.467
+Exam style. Show that y equals two x minus ten is a tangent to this circle, and find where it touches.
+
+32
+00:03:13.467 --> 00:03:15.787
+Substitute the line into the circle.
+
+33
+00:03:15.787 --> 00:03:18.683
+Expand, collect, and divide by five.
+
+34
+00:03:18.683 --> 00:03:26.827
+That is x minus four, squared, equals zero. One repeated solution: the line touches just once, so it is a tangent.
+
+35
+00:03:26.827 --> 00:03:34.673
+So x is four, and y is two times four minus ten, which is minus two. The point of contact is four, minus two.
+
+36
+00:03:34.673 --> 00:03:41.303
+Two circles. One is at the origin with radius five. The other is at eight, zero with radius three.
+
+37
+00:03:41.303 --> 00:03:47.805
+The distance between the centres is eight, and five plus three is eight. So they touch at exactly one point.
+
+38
+00:03:47.805 --> 00:03:56.120
+Make the second circle bigger and it cuts the first at two points. That happens when d is between the difference and the sum of the radii.
+
+39
+00:03:56.120 --> 00:04:04.840
+To find where two circles cross, subtract one equation from the other. The squared terms cancel, leaving a straight line, the common chord.
+
+40
+00:04:04.840 --> 00:04:12.003
+Recap. A circle with centre a, b and radius r has this equation. The signs in the brackets flip.
+
+41
+00:04:12.003 --> 00:04:17.993
+Expanded form? Complete the square. Line and circle? Substitute, then use the discriminant.
+
+42
+00:04:17.993 --> 00:04:25.071
+Tangent? It is perpendicular to the radius. Two circles? Compare the distance between centres with the radii.

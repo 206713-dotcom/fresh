@@ -1,53 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB" data-theme="light">
 <head>
-<link rel="stylesheet" href="../../gis-points.css?v=3">
-<script src="../../gis-points.js?v=5"></script>
-  <meta charset="utf-8">
-  <!-- Math geometry photograph-style illustration generated with the built-in image tool. -->
-
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6fb">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="MathQuest • IGCSE &amp; A Level Maths">
-  <meta property="og:description" content="Study Cambridge IGCSE and A Level maths with lessons and course-specific level tests.">
-  <meta property="og:url" content="https://gisfresh.me/subjects/mathquest/">
-  <link rel="canonical" href="https://gisfresh.me/subjects/mathquest/">
-  <meta name="description" content="Study Cambridge IGCSE and A Level maths with worked lessons, course-specific level tests, an adaptive study path and locally saved progress.">
-  <title>MathQuest • IGCSE &amp; A Level Maths</title>
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="../fresh-home-link.css">
-<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="../../gis-points.css?v=3"><script src="../../gis-points.js?v=5"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MathQuest • IGCSE &amp; A Level Maths</title>
+<meta name="description" content="Cambridge IGCSE and A Level maths revision: animated video explanations, worked examples, practice that checks typed answers, and an adaptive level test.">
+<meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1020" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>(function(){var d=document.documentElement,t='system';try{var s=JSON.parse(localStorage.getItem('mathquest.v2')||'null');if(s&&s.settings){if(/^(light|dark|system)$/.test(s.settings.theme))t=s.settings.theme;if(s.settings.reduceMotion===true)d.classList.add('reduce-motion');}}catch(e){}var k=t==='dark'||(t==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);d.setAttribute('data-theme',k?'dark':'light');d.setAttribute('data-theme-pref',t);d.style.colorScheme=k?'dark':'light';})();</script>
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fresh-home-link.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="css/video.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="vendor/katex/katex.min.js" defer></script>
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
-
-<nav class="fresh-subject-bar" aria-label="Fresh navigation">
-  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
-  <a class="fresh-subject-title" href="#home">MathQuest</a>
-</nav>
-<div class="shell">
-    <button class="nav-scrim" type="button" data-action="close-menu" aria-label="Close navigation" tabindex="-1"></button>
-    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation"></aside>
-    <div class="workspace">
-      <header class="topbar" id="topbar"></header>
-      <main id="content" class="page" tabindex="-1"></main>
-      <footer class="footer">
-        <section class="support-panel" id="website-help" aria-labelledby="support-title" tabindex="-1">
-          <div>
-            <h2 id="support-title">MathQuest Help</h2>
-            <p>If you have any problems with the website, contact <strong>Linze Li</strong> at <a class="support-email" href="mailto:206882@gardenschool.edu.my">206882@gardenschool.edu.my</a>.</p>
-            <p>Download or restore a progress backup and find your course’s syllabus in your local profile.</p>
-          </div>
-          <a class="btn secondary" href="#profile">Open local profile</a>
-        </section>
-        <span>MathQuest · Cambridge IGCSE &amp; A Level maths</span>
-      </footer>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="route-progress" id="route-progress" aria-hidden="true"></div>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main menu">
+    <div class="sb-top">
+      <a class="logo" href="#/" aria-label="MathQuest home">
+        <svg class="logo-mark" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="#141938"/><path d="M.5 13.5h39M.5 26.5h39M13.5.5v39M26.5.5v39" stroke="#fff" stroke-opacity=".07"/><path d="M6.5 32h27" stroke="#8b90b0" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/><path d="M8.5 9Q20 47 31.5 9" fill="none" stroke="#7cc4ff" stroke-width="2.6" stroke-linecap="round"/><path d="M19.6 31.6 30.4 16" stroke="#ffd166" stroke-width="1.7" stroke-linecap="round"/><circle cx="25.06" cy="24.33" r="3.3" fill="#ffd166" stroke="#141938" stroke-width="1.5"/></svg>
+        <span class="logo-word">Math<span>Quest</span></span>
+      </a>
+      <button type="button" class="btn-icon sb-close" id="sb-close" aria-label="Close menu"><svg data-icon="x" width="20" height="20" aria-hidden="true"></svg></button>
     </div>
+    <nav class="sb-nav" aria-label="Sections">
+      <a href="#/" data-nav="home"><svg data-icon="home" width="20" height="20" aria-hidden="true"></svg><span>Home</span></a>
+      <a href="#/topics" data-nav="topics"><svg data-icon="book" width="20" height="20" aria-hidden="true"></svg><span>Topics</span></a>
+      <a href="#/test" data-nav="test"><svg data-icon="target" width="20" height="20" aria-hidden="true"></svg><span>Level test</span></a>
+      <a href="#/path" data-nav="path"><svg data-icon="route" width="20" height="20" aria-hidden="true"></svg><span>My path</span></a>
+      <a href="#/review" data-nav="review"><svg data-icon="refresh" width="20" height="20" aria-hidden="true"></svg><span>Review</span><span class="nav-badge" id="review-badge" hidden>0</span></a>
+      <a href="#/formulas" data-nav="formulas"><svg data-icon="sigma" width="20" height="20" aria-hidden="true"></svg><span>Formulas</span></a>
+      <a href="#/me" data-nav="me"><svg data-icon="user" width="20" height="20" aria-hidden="true"></svg><span>Me</span></a>
+    </nav>
+    <div class="sb-foot">
+      <button type="button" class="course-chip" id="course-chip" aria-haspopup="dialog">
+        <span class="cc-text"><span class="cc-label" id="course-label">Your course</span><span class="cc-name" id="course-name">Choose a course</span></span>
+        <svg data-icon="chevron" width="18" height="18" aria-hidden="true"></svg>
+      </button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="main-col" id="main-col">
+    <header class="topbar" id="topbar">
+      <button type="button" class="btn-icon tb-menu" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><svg data-icon="menu" width="22" height="22" aria-hidden="true"></svg></button>
+      <a class="tb-logo" href="#/" aria-label="MathQuest home"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x=".5" y=".5" width="39" height="39" rx="10.5" fill="#141938"/><path d="M6.5 32h27" stroke="#8b90b0" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/><path d="M8.5 9Q20 47 31.5 9" fill="none" stroke="#7cc4ff" stroke-width="2.9" stroke-linecap="round"/><path d="M19.6 31.6 30.4 16" stroke="#ffd166" stroke-width="1.8" stroke-linecap="round"/><circle cx="25.06" cy="24.33" r="3.5" fill="#ffd166" stroke="#141938" stroke-width="1.5"/></svg></a>
+      <div class="tb-title" id="tb-title"><nav aria-label="Breadcrumb"><ol class="crumbs"><li aria-current="page"><span>MathQuest</span></li></ol></nav></div>
+      <div class="tb-search" id="tb-search"></div>
+      <div class="tb-actions">
+        <button type="button" class="btn-icon tb-search-btn" id="search-btn" aria-label="Search topics"><svg data-icon="search" width="20" height="20" aria-hidden="true"></svg></button>
+        <a class="fresh-home-link" href="../../" aria-label="Fresh homepage"><img src="../../fresh.svg" width="22" height="22" alt=""><span>Fresh home</span></a>
+        <button type="button" class="mq-wallet" data-gis-points-trigger><span aria-hidden="true">✦</span> <strong data-gisp-count>0</strong> <span>GIS Points</span></button>
+        <button type="button" class="btn-icon" id="theme-btn" aria-label="Theme"><svg data-icon="monitor" width="20" height="20" aria-hidden="true"></svg></button>
+      </div>
+    </header>
+    <div class="subbar" id="subbar"><nav aria-label="You are here"><ol class="crumbs"><li aria-current="page"><span>MathQuest</span></li></ol></nav></div>
+    <div class="offline" id="offline" role="status" hidden><svg data-icon="wifi" width="18" height="18" aria-hidden="true"></svg><span>You’re offline. Topics you have opened before still work.</span></div>
+    <main id="main" class="main" tabindex="-1"></main>
+    <footer class="footer">
+      <div class="footer-in">
+        <p><strong>MathQuest</strong> helps you revise Cambridge IGCSE and A Level maths: watch, learn, practise, review. Your progress is saved in this browser — download a backup from <a href="#/me">Me</a>.<span id="footer-support"></span></p>
+        <p class="muted small"><span id="footer-version">MathQuest v2</span> · rebuilt with narrated videos, typed answers and an adaptive level test.</p>
+      </div>
+    </footer>
   </div>
-  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="app.js?v=subject-header"></script>
+</div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">MathQuest needs JavaScript to run. Please turn it on and reload the page.</p></noscript>
+<script src="../../fresh-back.js" defer></script>
 </body>
 </html>

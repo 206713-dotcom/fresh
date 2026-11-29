@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.990
+No real number squares to minus one. So we invent one: i, whose square is minus one.
+
+2
+00:00:05.990 --> 00:00:10.337
+Three plus two i has real part three and imaginary part two.
+
+3
+00:00:10.337 --> 00:00:15.793
+An Argand diagram shows it as a point: real part across, imaginary part up.
+
+4
+00:00:15.793 --> 00:00:20.716
+Its conjugate, three minus two i, is the reflection in the real axis.
+
+5
+00:00:20.716 --> 00:00:26.300
+Add and subtract part by part: real with real, imaginary with imaginary.
+
+6
+00:00:26.300 --> 00:00:35.468
+To multiply, expand as usual: two plus three i, times one minus i, is two minus two i plus three i minus three i squared.
+
+7
+00:00:35.468 --> 00:00:41.799
+Since i squared is minus one, minus three i squared is plus three. The product is five plus i.
+
+8
+00:00:41.799 --> 00:00:49.879
+To divide, multiply top and bottom by the conjugate of the bottom. A number times its conjugate is always real.
+
+9
+00:00:49.879 --> 00:00:55.378
+The top is minus five plus ten i. The bottom is one plus four, which is five.
+
+10
+00:00:55.378 --> 00:00:59.149
+Divide each part by five: minus one plus two i.
+
+11
+00:00:59.149 --> 00:01:07.571
+If a real polynomial has a root one plus two i, its conjugate is a root too. Together they make a real quadratic factor.
+
+12
+00:01:07.571 --> 00:01:12.985
+Polar form uses distance and angle. Take z equals minus two plus two i.
+
+13
+00:01:12.985 --> 00:01:19.785
+Its modulus is its distance from the origin. By Pythagoras, root of four plus four: two root two.
+
+14
+00:01:19.785 --> 00:01:25.433
+Its argument is the angle from the positive real axis, between minus pi and pi.
+
+15
+00:01:25.433 --> 00:01:32.617
+The trap: inverse tan of two over minus two gives minus pi over four. That points into the wrong quadrant.
+
+16
+00:01:32.617 --> 00:01:40.249
+So sketch first. z is pi over four short of the negative real axis: its argument is three pi over four.
+
+17
+00:01:40.249 --> 00:01:46.729
+In polar form, z is r times cos theta plus i sine theta, or r e to the i theta.
+
+18
+00:01:46.729 --> 00:01:52.676
+In polar form, multiplying is simple: multiply the moduli and add the arguments.
+
+19
+00:01:52.676 --> 00:02:00.159
+Take z equals two plus i. Multiplying by i gives two i plus i squared: minus one plus two i.
+
+20
+00:02:00.159 --> 00:02:06.618
+i has modulus one and argument pi over two: it keeps the length and turns z a quarter turn.
+
+21
+00:02:06.618 --> 00:02:14.101
+Multiplying by one plus i instead stretches by root two and turns by pi over four: one plus three i.
+
+22
+00:02:14.101 --> 00:02:19.173
+Check: root five times root two is root ten, the length of one plus three i.
+
+23
+00:02:19.173 --> 00:02:23.925
+Division undoes this: divide the moduli and subtract the arguments.
+
+24
+00:02:23.925 --> 00:02:29.125
+Your turn. Here is z equals minus three minus three i, in the third quadrant.
+
+25
+00:02:29.125 --> 00:02:32.299
+Find its modulus and its principal argument.
+
+26
+00:02:40.299 --> 00:02:49.809
+Modulus: root eighteen, three root two. It is pi over four below the negative real axis, so the argument is minus three pi over four.
+
+27
+00:02:49.809 --> 00:02:55.585
+Exam style. Find the square roots of five plus twelve i, in exact Cartesian form.
+
+28
+00:02:55.585 --> 00:03:02.343
+Let x plus i y be a root. Squaring gives x squared minus y squared, plus two x y i.
+
+29
+00:03:02.343 --> 00:03:07.501
+Compare parts: x squared minus y squared is five, and x y is six.
+
+30
+00:03:07.501 --> 00:03:11.848
+The moduli match too, so x squared plus y squared is thirteen.
+
+31
+00:03:11.848 --> 00:03:17.752
+Adding, two x squared is eighteen: x is plus or minus three, and y is six over x.
+
+32
+00:03:17.752 --> 00:03:21.566
+The roots are three plus two i, and minus three minus two i.
+
+33
+00:03:21.566 --> 00:03:25.678
+The modulus of z minus a is the distance from z to a.
+
+34
+00:03:25.678 --> 00:03:32.756
+So the modulus of z minus two minus i equals two is a circle, centre two plus i, radius two.
+
+35
+00:03:32.756 --> 00:03:37.146
+Less than or equal to two fills in the inside of the circle as well.
+
+36
+00:03:37.146 --> 00:03:44.501
+Careful with signs: the modulus of z plus one minus i equals three has centre minus one plus i.
+
+37
+00:03:44.501 --> 00:03:52.709
+Back to the first disc. The greatest modulus is at the far end of the line from the origin through its centre: root five plus two.
+
+38
+00:03:52.709 --> 00:03:58.293
+Equal distances from two points give the perpendicular bisector of the line joining them.
+
+39
+00:03:58.293 --> 00:04:06.032
+An argument gives a half-line. Arg of z plus one equals pi over four starts at minus one, which is excluded.
+
+40
+00:04:06.032 --> 00:04:12.918
+To recap. In Cartesian form, replace i squared with minus one, and divide using the conjugate.
+
+41
+00:04:12.918 --> 00:04:19.420
+Sketch before finding an argument. In polar form, multiply the moduli and add the arguments.
+
+42
+00:04:19.420 --> 00:04:24.492
+Read loci as distances and directions. Now try the practice questions.

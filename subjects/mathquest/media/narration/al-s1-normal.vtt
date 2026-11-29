@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.094
+Heights, loaf masses, measurement errors: collect enough and the same shape appears.
+
+2
+00:00:05.094 --> 00:00:08.502
+It is symmetrical about the middle, the mean, written mu.
+
+3
+00:00:08.502 --> 00:00:12.358
+Values near the mean are common. Further out, they get rarer.
+
+4
+00:00:12.358 --> 00:00:17.793
+The spread is the standard deviation, sigma. Double it, and the curve spreads and sinks.
+
+5
+00:00:17.793 --> 00:00:22.652
+Shrink it again. Whatever the spread, the area under the curve is exactly one.
+
+6
+00:00:22.652 --> 00:00:28.983
+Area is the key idea: the area between two values is the probability of landing between them.
+
+7
+00:00:28.983 --> 00:00:35.719
+The standard normal, Z, has mean zero and standard deviation one. Tables are written for this curve.
+
+8
+00:00:35.719 --> 00:00:41.047
+The table gives the area to the left of a value z. It is called capital phi of z.
+
+9
+00:00:41.047 --> 00:00:44.754
+For the area on the right, take the left area away from one.
+
+10
+00:00:44.754 --> 00:00:48.952
+By symmetry, the left tail below minus one is the same size.
+
+11
+00:00:48.952 --> 00:00:53.555
+Between two values, take the bigger left area and subtract the smaller one.
+
+12
+00:00:53.555 --> 00:01:02.105
+That is point nine seven seven two, minus point one five eight seven. Always sketch and shade first: it tells you when to subtract.
+
+13
+00:01:02.105 --> 00:01:08.457
+Real problems are not standard, so we convert. X is normal, mean fifty, variance sixteen.
+
+14
+00:01:08.457 --> 00:01:14.041
+Careful. Sixteen is the variance, so the standard deviation is its square root: four.
+
+15
+00:01:14.041 --> 00:01:17.471
+We want the probability that X is more than fifty four.
+
+16
+00:01:17.471 --> 00:01:22.927
+Subtract the mean to centre the curve on zero, then divide by the standard deviation.
+
+17
+00:01:22.927 --> 00:01:27.167
+Fifty four is exactly one standard deviation above the mean.
+
+18
+00:01:27.167 --> 00:01:31.279
+So the question is the right tail beyond one, which we already found.
+
+19
+00:01:31.279 --> 00:01:38.335
+Now the other way round. The mean is eighty, and the chance of beating ninety two is point zero six six eight.
+
+20
+00:01:38.335 --> 00:01:45.498
+Turn it into a left tail, then look inside the table for that area. It belongs to z equals one point five.
+
+21
+00:01:45.498 --> 00:01:48.586
+Write z as a formula, and solve for sigma.
+
+22
+00:01:48.586 --> 00:01:56.218
+Your turn. Mean fifty, standard deviation four. Which value has probability point nine three three two below it?
+
+23
+00:02:04.218 --> 00:02:11.253
+The z value is one point five again, so x is fifty plus one point five lots of four: fifty six.
+
+24
+00:02:11.253 --> 00:02:20.485
+Exam style. Masses are normal. Below thirty has probability point zero six six eight, below forty five, point eight four one three.
+
+25
+00:02:20.485 --> 00:02:25.301
+The first is below one half, so z is negative: minus one point five.
+
+26
+00:02:25.301 --> 00:02:29.285
+The second is above a half, and the table gives z equals one.
+
+27
+00:02:29.285 --> 00:02:32.651
+Two unknowns, two equations. Clear the fractions.
+
+28
+00:02:32.651 --> 00:02:38.726
+Subtract the first from the second. Mu cancels, leaving fifteen equals two point five sigma.
+
+29
+00:02:38.726 --> 00:02:44.950
+Then mu is forty five minus six, which is thirty nine. Check: thirty nine minus nine is thirty.
+
+30
+00:02:44.950 --> 00:02:53.030
+Binomial counts are whole numbers, but the normal is continuous. Here are twenty coin tosses, with the curve over the bars.
+
+31
+00:02:53.030 --> 00:03:00.086
+Each bar is centred on its whole number. So the bar for fourteen runs from thirteen and a half to fourteen and a half.
+
+32
+00:03:00.086 --> 00:03:04.689
+Suppose we want fourteen or more. Those bars are the ones shaded pink.
+
+33
+00:03:04.689 --> 00:03:11.767
+On the curve, the shaded area must begin at the left edge of the fourteen bar: thirteen point five, not fourteen.
+
+34
+00:03:11.767 --> 00:03:17.181
+The rule is half a unit. For at least or at most, move outwards to take in the whole bar.
+
+35
+00:03:17.181 --> 00:03:23.981
+For more than or fewer than, move inwards. The approximation needs n p and n q both above five.
+
+36
+00:03:23.981 --> 00:03:29.629
+A fair coin is tossed one hundred times. Find the probability of at least fifty eight heads.
+
+37
+00:03:29.629 --> 00:03:33.805
+The mean is fifty, the variance is twenty five, so sigma is five.
+
+38
+00:03:33.805 --> 00:03:40.051
+At least fifty eight becomes more than fifty seven point five, and that standardises to one point five.
+
+39
+00:03:40.051 --> 00:03:45.721
+The right tail: one minus point nine three three two, which is point zero six six eight.
+
+40
+00:03:45.721 --> 00:03:50.623
+Two classic slips. First, dividing by the variance. Take the square root.
+
+41
+00:03:50.623 --> 00:03:55.973
+Second, forgetting the table gives the left area. Above a value, subtract from one.
+
+42
+00:03:55.973 --> 00:04:00.000
+And in a binomial approximation, never forget the half unit.
+
+43
+00:04:00.000 --> 00:04:05.435
+Recap. Standardise: subtract the mean and divide by the standard deviation.
+
+44
+00:04:05.435 --> 00:04:10.827
+Subtract from one for a right tail. For a binomial, move the boundary half a unit.

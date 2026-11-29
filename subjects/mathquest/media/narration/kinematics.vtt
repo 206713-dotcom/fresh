@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.248
+A particle moves along a straight line. This graph shows its displacement s, its position, against time t.
+
+2
+00:00:07.248 --> 00:00:14.304
+Where the graph climbs steeply, the particle moves fast. So velocity is the gradient: the derivative of s.
+
+3
+00:00:14.304 --> 00:00:19.014
+Differentiate each term: three t squared, minus twelve t, plus nine.
+
+4
+00:00:19.014 --> 00:00:25.964
+The gradient is zero at t equals one and t equals three. There the particle is at rest, and turns round.
+
+5
+00:00:25.964 --> 00:00:32.402
+Differentiate again for acceleration, how quickly the velocity changes: six t minus twelve.
+
+6
+00:00:32.402 --> 00:00:37.218
+So we differentiate to go from displacement to velocity to acceleration.
+
+7
+00:00:37.218 --> 00:00:44.125
+To go backwards, integrate. But every integration adds a constant, so you need a starting condition to find it.
+
+8
+00:00:44.125 --> 00:00:50.285
+Suppose acceleration is six t. At the start, velocity is two and displacement is one.
+
+9
+00:00:50.285 --> 00:00:56.531
+Integrate once: three t squared, plus C. Velocity is two when t is zero, so C is two.
+
+10
+00:00:56.531 --> 00:01:03.225
+Integrate again: t cubed, plus two t, plus D. Displacement is one at the start, so D is one.
+
+11
+00:01:03.225 --> 00:01:09.428
+Now a velocity time graph. The velocity is four t minus eight, for the first three seconds.
+
+12
+00:01:09.428 --> 00:01:16.783
+It crosses zero at t equals two. Before that the velocity is negative: moving backwards. After, forwards.
+
+13
+00:01:16.783 --> 00:01:24.479
+Area under the graph is change in displacement. This triangle below the axis has area eight: eight metres backwards.
+
+14
+00:01:24.479 --> 00:01:28.677
+The triangle above the axis has area two: two metres forwards.
+
+15
+00:01:28.677 --> 00:01:33.685
+Displacement adds the signs: minus eight, plus two, is minus six metres.
+
+16
+00:01:33.685 --> 00:01:39.525
+Distance travelled ignores direction, so add the sizes: eight plus two is ten metres.
+
+17
+00:01:39.525 --> 00:01:44.981
+Back to our curve, for the first four seconds. How far does the particle travel altogether?
+
+18
+00:01:44.981 --> 00:01:52.571
+First find where it turns round. Velocity is zero when three, t minus one, times t minus three, is zero.
+
+19
+00:01:52.571 --> 00:01:56.299
+Now work out s at the start, at each turn, and at the end.
+
+20
+00:01:56.299 --> 00:02:00.859
+Out four, back four, out four again. Add the sizes: twelve metres.
+
+21
+00:02:00.859 --> 00:02:05.334
+It finishes only four metres from the start, but it has travelled twelve.
+
+22
+00:02:05.334 --> 00:02:13.713
+Sometimes x changes by a tiny amount, and we want the change in y. Take y equals x squared, at x equals five.
+
+23
+00:02:13.713 --> 00:02:19.553
+Close to the point, the curve and its tangent almost coincide. So we can use the gradient.
+
+24
+00:02:19.553 --> 00:02:26.225
+Step along by a small amount, delta x. The tangent rises by the gradient times delta x.
+
+25
+00:02:26.225 --> 00:02:32.151
+That gives the rule: delta y is approximately dy by dx, times delta x.
+
+26
+00:02:32.151 --> 00:02:40.082
+Example: x goes from five to five point oh two. The gradient, two x, is ten, so y rises by about point two.
+
+27
+00:02:40.082 --> 00:02:46.370
+Now rates over time. A ripple spreads out, and its radius grows at three centimetres per second.
+
+28
+00:02:46.370 --> 00:02:51.634
+How fast is the area growing when the radius is four? The area is pi r squared.
+
+29
+00:02:51.634 --> 00:02:58.050
+The chain rule links the rates. dA by dt equals dA by dr, times dr by dt.
+
+30
+00:02:58.050 --> 00:03:04.296
+dA by dr is two pi r. Put in r equals four, and dr by dt equals three.
+
+31
+00:03:04.296 --> 00:03:10.350
+So the area grows at twenty four pi square centimetres per second: about seventy five point four.
+
+32
+00:03:10.350 --> 00:03:17.982
+Your turn. A cube has an edge growing at two centimetres per second. How fast is its volume growing when the edge is three?
+
+33
+00:03:27.982 --> 00:03:36.105
+dV by dx is three x squared, which is twenty seven. Times two gives fifty four cubic centimetres per second.
+
+34
+00:03:36.105 --> 00:03:45.316
+Exam style. Gas fills a spherical balloon at one hundred cubic centimetres per second. How fast does the radius grow when r is five?
+
+35
+00:03:45.316 --> 00:03:53.119
+dV by dr is four pi r squared. The chain rule says dV by dt is that, times dr by dt.
+
+36
+00:03:53.119 --> 00:03:59.471
+Substitute r equals five. One hundred equals one hundred pi, times dr by dt.
+
+37
+00:03:59.471 --> 00:04:05.311
+So dr by dt is one over pi: about point three one eight centimetres per second.
+
+38
+00:04:05.311 --> 00:04:11.535
+A common slip: stopping at dA by dr. That is area per centimetre, not area per second.
+
+39
+00:04:11.535 --> 00:04:16.671
+Always multiply by the rate of the other quantity. Here that gives twenty four pi.
+
+40
+00:04:16.671 --> 00:04:21.786
+The other trap is distance. Always split the journey where the velocity is zero.
+
+41
+00:04:21.786 --> 00:04:29.994
+To recap: differentiate for velocity and acceleration, integrate with a constant to go back, and use the chain rule for rates.

@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.966
+Here is a rule: x plus y is at most six. Which points on the grid obey it?
+
+2
+00:00:04.966 --> 00:00:09.932
+Two, three: two plus three is five, which is at most six. It obeys the rule.
+
+3
+00:00:09.932 --> 00:00:14.748
+Five, four: five plus four is nine, more than six. It breaks the rule.
+
+4
+00:00:14.748 --> 00:00:20.844
+Test lots more, and a pattern appears: the green points all sit on one side of a straight line.
+
+5
+00:00:20.844 --> 00:00:26.727
+That line is x plus y equals six, where the total is exactly six: the boundary.
+
+6
+00:00:26.727 --> 00:00:32.482
+In the exam, shade the side you don’t want. The clear region is the one you want, called R.
+
+7
+00:00:32.482 --> 00:00:39.432
+Is the boundary included? For at most six, yes: two, four adds to exactly six. So the line is solid.
+
+8
+00:00:39.432 --> 00:00:46.638
+For x plus y less than six, exactly six is not allowed. No point on the line counts, so draw it broken.
+
+9
+00:00:46.638 --> 00:00:52.478
+It is like a number line: a filled circle for included, an open circle for not included.
+
+10
+00:00:52.478 --> 00:00:58.937
+Boundaries can be upright too. x less than two is everything left of the broken line x equals two.
+
+11
+00:00:58.937 --> 00:01:06.164
+And y at least five is on or above the solid line y equals five. Only the top left corner stays clear.
+
+12
+00:01:06.164 --> 00:01:13.476
+Now the method, on two x plus three y is at least twelve. First, the boundary: where the two sides are equal.
+
+13
+00:01:13.476 --> 00:01:19.252
+When x is zero, three y is twelve, so y is four. When y is zero, x is six.
+
+14
+00:01:19.252 --> 00:01:23.599
+At least includes equal to, so join the points with a solid line.
+
+15
+00:01:23.599 --> 00:01:31.359
+Then test a point off the line, like the origin. Two zeros plus three zeros is zero. Is zero at least twelve? No.
+
+16
+00:01:31.359 --> 00:01:37.455
+False, so the origin’s side is unwanted. Shade it. R is the clear side, above the line.
+
+17
+00:01:37.455 --> 00:01:42.527
+Never guess from the sign. Test a point: true, keep its side; false, shade it.
+
+18
+00:01:42.527 --> 00:01:48.389
+Now three at once: x at least one, y greater than x, and x plus y at most six.
+
+19
+00:01:48.389 --> 00:01:53.141
+x at least one: a solid vertical line. Keep the right, so shade the left.
+
+20
+00:01:53.141 --> 00:01:58.789
+y greater than x: a broken line through the origin. We want above it, so shade below.
+
+21
+00:01:58.789 --> 00:02:05.675
+x plus y at most six: a solid line. The origin passes the test, so shade the side away from it.
+
+22
+00:02:05.675 --> 00:02:10.214
+The triangle left clear is R, the only place where all three are true.
+
+23
+00:02:10.214 --> 00:02:16.545
+Which points with whole number coordinates are in R? At x equals one: two, three, four and five.
+
+24
+00:02:16.545 --> 00:02:22.748
+At x equals two: three and four. One, one and three, three are on the broken line, so they don’t count.
+
+25
+00:02:22.748 --> 00:02:24.962
+That makes six points altogether.
+
+26
+00:02:24.962 --> 00:02:31.890
+Your turn. The region R is unshaded, and its boundary is the broken line y equals x plus one.
+
+27
+00:02:31.890 --> 00:02:34.680
+Write down the inequality that describes R.
+
+28
+00:02:41.680 --> 00:02:48.267
+R is above the line, so y is greater than x plus one: strictly greater, because the line is broken.
+
+29
+00:02:48.267 --> 00:02:53.446
+Exam style. Find the three inequalities that define the unshaded region R.
+
+30
+00:02:53.446 --> 00:02:59.521
+The bottom edge is the solid line y equals one. R is above it, so y is at least one.
+
+31
+00:02:59.521 --> 00:03:06.001
+The right edge is the broken line x equals three. R is to its left, so x is less than three.
+
+32
+00:03:06.001 --> 00:03:13.420
+The sloping edge crosses the y axis at one and goes up two for every one across: y equals two x plus one.
+
+33
+00:03:13.420 --> 00:03:20.028
+Test a point inside R, like two, two: two is at most five. So y is at most two x plus one.
+
+34
+00:03:20.028 --> 00:03:25.655
+So R is: y at least one, x less than three, and y at most two x plus one.
+
+35
+00:03:25.655 --> 00:03:31.069
+Watch out for two x minus y is at least four. Its boundary is a solid line.
+
+36
+00:03:31.069 --> 00:03:35.949
+At least sounds like above. But test the origin: zero is not at least four.
+
+37
+00:03:35.949 --> 00:03:41.469
+The origin is above the line, so above is unwanted. Shade it, and R is below.
+
+38
+00:03:41.469 --> 00:03:48.397
+Rearranging shows why. Making y the subject means dividing by minus one, which flips the sign.
+
+39
+00:03:48.397 --> 00:03:53.512
+And remember: shade the unwanted side, unless the question tells you otherwise.
+
+40
+00:03:53.512 --> 00:03:59.886
+To recap. Draw each boundary: solid when the sign includes equal to, broken when it is strict.
+
+41
+00:03:59.886 --> 00:04:03.721
+Test a point to choose the side, and shade the side you don’t want.
+
+42
+00:04:03.721 --> 00:04:09.391
+The clear region R is where every inequality is true. Now try the practice questions.

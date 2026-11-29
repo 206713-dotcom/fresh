@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.142
+Here is a row of squares made from matchsticks. How many sticks for a hundred squares? Let’s find out without counting them all.
+
+2
+00:00:07.142 --> 00:00:14.689
+One square: four sticks. Add a second square. It shares a side, so it needs only three new sticks. Seven altogether.
+
+3
+00:00:14.689 --> 00:00:18.588
+Three squares need ten sticks. Four squares need thirteen.
+
+4
+00:00:18.588 --> 00:00:23.234
+Put the counts in a table, in order. Now the pattern is much easier to see.
+
+5
+00:00:23.234 --> 00:00:29.117
+Our goal is a rule that gives the number of sticks for any n, whether that is ten squares, or a hundred.
+
+6
+00:00:29.117 --> 00:00:34.125
+Look at the jumps from one count to the next. Plus three, plus three, plus three.
+
+7
+00:00:34.125 --> 00:00:40.797
+The same jump every time means a straight-line rule. The jump is three, so the rule starts with three n.
+
+8
+00:00:40.797 --> 00:00:45.997
+Test n equals one. Three n gives three, but we need four. So we add one.
+
+9
+00:00:45.997 --> 00:00:52.989
+The rule is three n plus one. Check n equals two: three twos are six, plus one is seven. Correct.
+
+10
+00:00:52.989 --> 00:01:00.899
+A rule from four cases is still only a guess. So test it on a new case. Five squares: the rule predicts sixteen sticks.
+
+11
+00:01:00.899 --> 00:01:08.126
+Count them: four, seven, ten, thirteen, sixteen. The prediction was right. That is evidence, but not yet a proof.
+
+12
+00:01:08.126 --> 00:01:14.969
+To justify the rule, use the structure. The first square needs four sticks, and every extra square adds three.
+
+13
+00:01:14.969 --> 00:01:21.663
+Four, plus three lots of n minus one. Multiply out, and we get three n plus one, for every n.
+
+14
+00:01:21.663 --> 00:01:24.901
+So a hundred squares need three hundred and one sticks.
+
+15
+00:01:24.901 --> 00:01:30.144
+Your turn. A pattern has five, nine, thirteen, seventeen sticks. Find the rule.
+
+16
+00:01:37.144 --> 00:01:44.008
+The jump is four, so four n. At n equals one that gives four, and we need five. So four n plus one.
+
+17
+00:01:44.008 --> 00:01:54.051
+Always test it on a new case. At n equals five, four times five is twenty, plus one is twenty one. The pattern really does continue by adding four.
+
+18
+00:01:54.051 --> 00:02:02.579
+Now an exam question. A square pond has a border of square tiles. Here the pond is three by three, and sixteen tiles surround it.
+
+19
+00:02:02.579 --> 00:02:08.014
+Try ponds of side one, two and three. The tiles needed are eight, twelve, and sixteen.
+
+20
+00:02:08.014 --> 00:02:15.006
+The jump is four, and at n equals one, four n gives four, so we add four. The rule is four n plus four.
+
+21
+00:02:15.006 --> 00:02:22.276
+Now justify it from the picture. The top and bottom rows each hold n plus two tiles, corners included.
+
+22
+00:02:22.276 --> 00:02:26.282
+The two sides sit between the corners, so each holds n tiles.
+
+23
+00:02:26.282 --> 00:02:32.549
+Add them: two n plus four, plus two n, is four n plus four. The picture matches the table.
+
+24
+00:02:32.549 --> 00:02:40.587
+A border of one hundred tiles? Four n plus four equals one hundred. So four n is ninety six, and n is twenty four.
+
+25
+00:02:40.587 --> 00:02:49.499
+Two mistakes to avoid. A pattern has eight, thirteen, eighteen. Do not write five n plus eight, using the first count as the constant.
+
+26
+00:02:49.499 --> 00:02:56.171
+Test n equals one. Five n plus eight gives thirteen, not eight. The rule is five n plus three.
+
+27
+00:02:56.171 --> 00:03:05.638
+Second mistake: assuming a pattern continues because it fits so far. Joining points on a circle makes one, two, four, eight, sixteen regions.
+
+28
+00:03:05.638 --> 00:03:13.633
+Doubling predicts thirty two next, but the real count is thirty one. One counterexample is enough to disprove a conjecture.
+
+29
+00:03:13.633 --> 00:03:18.961
+That is why we justify a rule from the structure, not just from a few matching cases.
+
+30
+00:03:18.961 --> 00:03:22.092
+Recap. Step one: build a table, in order.
+
+31
+00:03:22.092 --> 00:03:28.807
+Step two: find the constant jump. That is the number in front of n. Then adjust using the first count.
+
+32
+00:03:28.807 --> 00:03:32.151
+Step three: test the rule on a case you did not use.
+
+33
+00:03:32.151 --> 00:03:38.034
+Step four: justify it from the structure. The first case, plus the same extra each time.
+
+34
+00:03:38.034 --> 00:03:41.677
+Do all four, and you can predict any case with confidence.

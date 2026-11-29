@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.318
+A function is a rule that gives exactly one output for each input. Two questions matter: which inputs are allowed, and which outputs can come out?
+
+2
+00:00:09.318 --> 00:00:15.884
+Here is x squared. Minus two goes to four, two goes to four, minus one and one both go to one.
+
+3
+00:00:15.884 --> 00:00:23.431
+Different inputs can share an output. That is many-one, and it is still a function, because every input has just one arrow.
+
+4
+00:00:23.431 --> 00:00:29.847
+If every output also comes from just one input, as with double and add one, the function is one-one.
+
+5
+00:00:29.847 --> 00:00:36.135
+Now run it backwards. The input four would go to two and to minus two: one input, two outputs.
+
+6
+00:00:36.135 --> 00:00:42.978
+One-many is not a function. On a graph, a vertical line that hits the curve twice gives the same warning.
+
+7
+00:00:42.978 --> 00:00:49.565
+Here is f of x equals x squared minus four x plus three, but only for x from zero to five.
+
+8
+00:00:49.565 --> 00:00:56.280
+The domain is the set of inputs, the x values we allow. Along the x axis, that is zero to five.
+
+9
+00:00:56.280 --> 00:01:04.787
+The range is the set of outputs, the y values the curve reaches. The two ends give three and eight. So is the range three to eight?
+
+10
+00:01:04.787 --> 00:01:11.886
+Not quite. The curve dips below three in the middle. Completing the square gives x minus two, squared, minus one.
+
+11
+00:01:11.886 --> 00:01:20.308
+The lowest point is minus one, at x equals two, which is inside the domain. So the outputs run from minus one up to eight.
+
+12
+00:01:20.308 --> 00:01:26.554
+For a straight line there is no turning point, so the least and greatest values are simply at the two ends.
+
+13
+00:01:26.554 --> 00:01:32.181
+So for a curve, check both ends, and check any turning point that falls inside the domain.
+
+14
+00:01:32.181 --> 00:01:41.925
+Some inputs are not allowed. The square root of a negative number is not real, so for root of x minus four, x minus four must be at least zero.
+
+15
+00:01:41.925 --> 00:01:47.488
+The graph starts at four, and a square root is never negative, so the range starts at zero.
+
+16
+00:01:47.488 --> 00:01:54.267
+The other danger is dividing by zero. Two over x minus three cannot have x equal to three.
+
+17
+00:01:54.267 --> 00:01:59.766
+The curve gets close to that dashed line and never touches it. There is a gap in the domain.
+
+18
+00:01:59.766 --> 00:02:08.060
+Two more to remember. The exponential, e to the x, is always positive. And the natural log of x needs x above zero.
+
+19
+00:02:08.060 --> 00:02:14.711
+Your turn. The function f of x equals x plus four, squared, minus seven, for all real x.
+
+20
+00:02:14.711 --> 00:02:16.263
+Find its range.
+
+21
+00:02:23.263 --> 00:02:32.495
+The lowest point is at minus four, minus seven. The range reads the y value, so f of x is at least minus seven. Not minus four.
+
+22
+00:02:32.495 --> 00:02:41.109
+Exam style. f of x equals x squared plus six x plus two, for x at least minus three. Find the range and the inverse.
+
+23
+00:02:41.109 --> 00:02:44.944
+Complete the square: x plus three, squared, minus seven.
+
+24
+00:02:44.944 --> 00:02:53.622
+The graph starts at its turning point, minus three, minus seven, and only rises. So the range is f of x at least minus seven.
+
+25
+00:02:53.622 --> 00:02:59.889
+Why the restriction? Without it, the left branch would give each output twice, and there would be no inverse.
+
+26
+00:02:59.889 --> 00:03:05.921
+For the inverse, write y for f of x, and make x the subject. Add seven to both sides.
+
+27
+00:03:05.921 --> 00:03:13.297
+Take the square root. Since x is at least minus three, x plus three is not negative, so we take the positive root.
+
+28
+00:03:13.297 --> 00:03:22.273
+So x is minus three plus the root of y plus seven. Swap the letters: f inverse of x is minus three plus root of x plus seven.
+
+29
+00:03:22.273 --> 00:03:26.428
+Its graph is the reflection of f in the line y equals x.
+
+30
+00:03:26.428 --> 00:03:37.218
+Inputs and outputs swap. So the domain of the inverse is the range of f: x at least minus seven. Its range is the domain of f: at least minus three.
+
+31
+00:03:37.218 --> 00:03:47.688
+To recap. A function gives one output for each input. The domain is the inputs, along the x axis. The range is the outputs, up the y axis.
+
+32
+00:03:47.688 --> 00:03:57.411
+Complete the square to find the least or greatest value. Check the ends of any restricted domain, and never divide by zero or root a negative.
+
+33
+00:03:57.411 --> 00:04:02.057
+An inverse swaps domain and range. Now try the practice questions.

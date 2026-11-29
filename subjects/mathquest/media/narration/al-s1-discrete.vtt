@@ -1,0 +1,161 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.678
+A random variable, called X, is a number decided by chance. Here X counts faulty bulbs in a box: nought, one, two or three.
+
+2
+00:00:08.678 --> 00:00:13.729
+Each bar is a probability: point two, point three, point four, and point one.
+
+3
+00:00:13.729 --> 00:00:20.103
+Every outcome is covered, so the probabilities always add up to one. That is how you find a missing one.
+
+4
+00:00:20.103 --> 00:00:26.647
+The expected value is the long-run average. Multiply each value by its probability, then add.
+
+5
+00:00:26.647 --> 00:00:29.735
+Nought, then point three, then point eight, then point three.
+
+6
+00:00:29.735 --> 00:00:37.389
+The mean is one point four. X is never one point four: an expected value is an average, not a likely outcome.
+
+7
+00:00:37.389 --> 00:00:42.248
+For the variance, find the average of x squared, then subtract the mean squared.
+
+8
+00:00:42.248 --> 00:00:48.216
+Square each value: nought, one, four, nine. Times the probabilities, that gives two point eight.
+
+9
+00:00:48.216 --> 00:00:54.739
+Subtract one point four squared, which is one point nine six. The variance is nought point eight four.
+
+10
+00:00:54.739 --> 00:01:02.606
+Your turn. X is one, two or three, with probabilities point five, point three and point two. Find the expected value.
+
+11
+00:01:10.606 --> 00:01:16.617
+Point five, plus point six, plus point six. The expected value is one point seven.
+
+12
+00:01:16.617 --> 00:01:22.009
+Toss a fair coin four times and count the heads. X can be anything from nought to four.
+
+13
+00:01:22.009 --> 00:01:28.788
+Count the ways. There are sixteen equally likely outcomes, and exactly two heads can happen in six of them.
+
+14
+00:01:28.788 --> 00:01:33.540
+Those counts come from choosing which tosses are heads: four choose two is six.
+
+15
+00:01:33.540 --> 00:01:39.914
+Each particular order has probability one half, to the power four. So six lots of one sixteenth.
+
+16
+00:01:39.914 --> 00:01:47.888
+This model needs four things: a fixed number of trials, success or failure, the same probability each time, and independence.
+
+17
+00:01:47.888 --> 00:01:50.400
+Then we write X follows B of n, p.
+
+18
+00:01:50.400 --> 00:01:57.776
+In general, each order has r successes and n minus r failures. Multiply by the number of orders.
+
+19
+00:01:57.776 --> 00:02:04.811
+Example. One packet in five has a prize, and you buy six. Here are the chances of nought to six prizes.
+
+20
+00:02:04.811 --> 00:02:11.142
+For exactly two: fifteen ways to choose the winners, two wins at point two, four losses at point eight.
+
+21
+00:02:11.142 --> 00:02:18.668
+Fifteen times point oh four times point four oh nine six is point two four six, to three significant figures.
+
+22
+00:02:18.668 --> 00:02:26.471
+The mean and variance need no table: n p is one point two, and n p times one minus p is point nine six.
+
+23
+00:02:26.471 --> 00:02:30.775
+Your turn. X follows B of ten, point three. Find the variance.
+
+24
+00:02:37.775 --> 00:02:41.610
+Ten times point three times point seven is two point one.
+
+25
+00:02:41.610 --> 00:02:49.264
+Exam style. Ten percent of bulbs are faulty. A box holds twelve. Find the probability that at least one is faulty.
+
+26
+00:02:49.264 --> 00:02:55.894
+At least one means one up to twelve: far too many terms. Instead, take away the single case of none.
+
+27
+00:02:55.894 --> 00:03:00.305
+None faulty means all twelve are fine: point nine to the power twelve.
+
+28
+00:03:00.305 --> 00:03:04.375
+One minus point two eight two four is nought point seven one eight.
+
+29
+00:03:04.375 --> 00:03:09.895
+First slip: calling two point eight the variance. That is only the average of x squared.
+
+30
+00:03:09.895 --> 00:03:13.922
+Always subtract the mean squared. That gives nought point eight four.
+
+31
+00:03:13.922 --> 00:03:19.208
+Second slip: leaving out the choose number. That is the probability of just one order.
+
+32
+00:03:19.208 --> 00:03:23.896
+The two wins can be in fifteen places, so multiply by six choose two.
+
+33
+00:03:23.896 --> 00:03:31.806
+Sometimes you do not fix the number of trials. You carry on until the first success. That is the geometric distribution.
+
+34
+00:03:31.806 --> 00:03:36.601
+First success on trial r means r minus one failures, then a success.
+
+35
+00:03:36.601 --> 00:03:43.913
+Roll a die until a six. The chance the first six is on the third roll is five sixths squared, times one sixth.
+
+36
+00:03:43.913 --> 00:03:47.663
+On average you wait one over p rolls. Here that is six.
+
+37
+00:03:47.663 --> 00:03:53.247
+Recap. A distribution table adds to one. The mean is the sum of x times p.
+
+38
+00:03:53.247 --> 00:03:57.295
+The variance is the mean of the squares, minus the square of the mean.
+
+39
+00:03:57.295 --> 00:04:07.210
+Binomial: fixed trials, the same probability, independent. Choose, p to the r, q to the n minus r. Mean n p, variance n p q.
+
+40
+00:04:07.210 --> 00:04:11.941
+Geometric: wait for the first success. The mean is one over p.

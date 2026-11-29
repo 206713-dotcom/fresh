@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.923
+Doubling is fast. Start at one and double five times: you reach thirty two.
+
+2
+00:00:04.923 --> 00:00:09.611
+Now turn the question round. How many doublings does it take to reach thirty two?
+
+3
+00:00:09.611 --> 00:00:14.747
+That missing power has a name. It is the logarithm of thirty two, to base two.
+
+4
+00:00:14.747 --> 00:00:18.497
+So a logarithm is simply an index: the power you need.
+
+5
+00:00:18.497 --> 00:00:25.191
+Here is the rule. Log to base a of b equals c means exactly that a to the power c equals b.
+
+6
+00:00:25.191 --> 00:00:31.053
+Check it with ten. Log base ten of a thousand is three, because ten cubed is a thousand.
+
+7
+00:00:31.053 --> 00:00:38.109
+Logs can be negative. Log base three of one ninth is minus two, since three to the minus two is one ninth.
+
+8
+00:00:38.109 --> 00:00:43.949
+Two results to remember. The log of one is zero, and the log of the base itself is one.
+
+9
+00:00:43.949 --> 00:00:51.645
+Two bases have buttons. L g means base ten, and l n means base e, which is about two point seven one eight.
+
+10
+00:00:51.645 --> 00:00:58.317
+Graph y equals e to the x. It stays above the x axis, getting closer and closer on the left.
+
+11
+00:00:58.317 --> 00:01:03.859
+That closeness is called an asymptote. Here the asymptote is the x axis itself.
+
+12
+00:01:03.859 --> 00:01:09.721
+Now l n x. It is the same curve reflected in the dashed line y equals x.
+
+13
+00:01:09.721 --> 00:01:15.647
+That is what inverse means. L n undoes e to the x, and e to the x undoes l n.
+
+14
+00:01:15.647 --> 00:01:24.303
+Notice l n x only exists for x above zero. The y axis is its asymptote, and it crosses the x axis at one.
+
+15
+00:01:24.303 --> 00:01:32.213
+Logs are indices, so index laws become log laws. Multiplying adds powers, so the log of a product is a sum.
+
+16
+00:01:32.213 --> 00:01:36.517
+Dividing subtracts powers, so the log of a quotient is a difference.
+
+17
+00:01:36.517 --> 00:01:39.499
+And a power comes out of the log as a multiplier.
+
+18
+00:01:39.499 --> 00:01:44.699
+To change base, divide. Log base a of b is l n b over l n a.
+
+19
+00:01:44.699 --> 00:01:52.033
+A quick use. Log base six of four plus log base six of nine is log base six of thirty six, which is two.
+
+20
+00:01:52.033 --> 00:01:58.727
+Now solve three to the two x equals seven. The bases cannot be matched, so take l n of both sides.
+
+21
+00:01:58.727 --> 00:02:02.775
+The power law brings the two x down in front, where we can reach it.
+
+22
+00:02:02.775 --> 00:02:07.847
+Divide by two l n three. A calculator gives zero point eight eight six.
+
+23
+00:02:07.847 --> 00:02:13.154
+Your turn. Solve four to the x equals thirty. Give three significant figures.
+
+24
+00:02:22.154 --> 00:02:27.760
+Take logs: x is l n thirty over l n four, which is two point four five.
+
+25
+00:02:27.760 --> 00:02:34.006
+Now solve l g x plus l g of x plus three equals one. Combine the logs first.
+
+26
+00:02:34.006 --> 00:02:40.678
+Here is the left side as a graph. It only exists for x above zero. Nothing is drawn to the left.
+
+27
+00:02:40.678 --> 00:02:44.833
+Ten to the one is ten, so x times x plus three equals ten.
+
+28
+00:02:44.833 --> 00:02:51.036
+That factorises: x plus five, times x minus two. So x is minus five, or two.
+
+29
+00:02:51.036 --> 00:02:58.284
+But minus five is outside the domain, and the graph agrees. The line meets the curve once, at x equals two.
+
+30
+00:02:58.284 --> 00:03:06.087
+An exam question. Two thousand pounds earns four percent a year. After how many whole years is it worth more than three thousand?
+
+31
+00:03:06.087 --> 00:03:11.650
+Divide by two thousand. One point oh four to the n is more than one point five.
+
+32
+00:03:11.650 --> 00:03:15.293
+Take l n of both sides. The power n comes down.
+
+33
+00:03:15.293 --> 00:03:24.333
+Divide by l n one point oh four, which is positive, so the inequality keeps its direction. n is more than ten point three four.
+
+34
+00:03:24.333 --> 00:03:31.709
+The years must be whole, so round up: eleven. After ten years it is only about two thousand nine hundred and sixty.
+
+35
+00:03:31.709 --> 00:03:36.739
+Three slips to avoid. First: the log of a sum is not the sum of the logs.
+
+36
+00:03:36.739 --> 00:03:43.198
+Test it. Log base two of eight is three, but two plus two is four. Only products turn into sums.
+
+37
+00:03:43.198 --> 00:03:50.617
+Second: a quotient of logs is a change of base, not a log of a quotient. Subtracting logs is the quotient law.
+
+38
+00:03:50.617 --> 00:03:57.460
+Third: always check answers against the domain. A log of zero or a negative number does not exist.
+
+39
+00:03:57.460 --> 00:04:01.700
+To recap: log base a of b is the power of a that gives b.
+
+40
+00:04:01.700 --> 00:04:07.882
+Use the three laws to combine logs, and take logs of both sides to solve for an unknown power.
+
+41
+00:04:07.882 --> 00:04:14.832
+And always check the domain. E to the x and l n x are mirror images in the line y equals x.
