@@ -1572,7 +1572,7 @@
     transformersPromise = new Promise(function (resolve, reject) {
       var dynImport;
       try { dynImport = new Function("u", "return import(u)"); }
-      catch (e) { reject(new Error("dynamic import not supported")); return; }
+      catch (e) { dynImport = function (u) { return import(u); }; }  /* a page CSP without unsafe-eval blocks new Function: use a plain import() */
       var p;
       try { p = dynImport(TRANSFORMERS_CDN); }
       catch (e) { reject(e); return; }
@@ -1593,7 +1593,7 @@
   var GGUF_CACHED_KEY = "qwen3_gguf_cached_v1";
 
   function dynamicImport(url) {
-    var fn = new Function("u", "return import(u)");
+    var fn; try { fn = new Function("u", "return import(u)"); } catch (cspErr) { fn = function (u) { return import(u); }; }  /* a page CSP without unsafe-eval blocks new Function: use a plain import() */
     return fn(url);
   }
   function ggufFetch(url) {

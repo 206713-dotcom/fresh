@@ -1,0 +1,60 @@
+{
+  "topic": "t17",
+  "subtopics": {
+    "17.1": {
+      "points": [
+        { "t": "Chromosomes are made of DNA, which contains genetic information in the form of genes.", "tier": "core", "obj": ["17.1.1"] },
+        { "t": "A gene is a length of DNA that codes for a protein.", "tier": "core", "obj": ["17.1.2"] },
+        { "t": "An allele is an alternative form of a gene.", "tier": "core", "obj": ["17.1.3"] },
+        { "t": "Females have two X chromosomes (XX) and males have one X and one Y (XY); every egg carries an X, while half of sperm carry X and half carry Y.", "tier": "core", "obj": ["17.1.4"] },
+        { "t": "So the sperm decides the sex of a child, and each pregnancy has an equal chance of producing a boy or a girl.", "tier": "core", "obj": ["17.1.4"] },
+        { "t": "The sequence of bases in a gene determines the sequence of amino acids in a specific protein; different amino acid sequences give proteins different shapes.", "tier": "supplement", "obj": ["17.1.5", "17.1.6"] },
+        { "t": "DNA controls cell function by controlling the production of proteins, including enzymes, membrane carriers and receptors for neurotransmitters.", "tier": "supplement", "obj": ["17.1.7"] },
+        { "t": "To make a protein, the gene stays in the nucleus; an mRNA copy of the gene is made there, moves to the cytoplasm and passes through a ribosome.", "tier": "supplement", "obj": ["17.1.8"] },
+        { "t": "The ribosome assembles amino acids in the order set by the mRNA base sequence. Most body cells contain the same genes, but each expresses only those it needs.", "tier": "supplement", "obj": ["17.1.8", "17.1.9"] },
+        { "t": "A haploid nucleus contains a single set of chromosomes; a diploid nucleus contains two sets, a pair of each type, which is 23 pairs in a human diploid cell.", "tier": "supplement", "obj": ["17.1.10", "17.1.11", "17.1.12"] }
+      ],
+      "terms": ["chromosomes", "gene", "allele", "amino acids", "mRNA", "ribosome", "haploid", "diploid"],
+      "watch": "A gene is not a protein: it codes for one. The gene never leaves the nucleus; only its mRNA copy travels to the ribosomes."
+    },
+    "17.2": {
+      "points": [
+        { "t": "Mitosis is nuclear division giving rise to genetically identical cells.", "tier": "supplement", "obj": ["17.2.1"] },
+        { "t": "Mitosis is used for growth, repair of damaged tissues, replacement of cells and asexual reproduction.", "tier": "supplement", "obj": ["17.2.2"] },
+        { "t": "Before mitosis, each chromosome is replicated exactly, so it is made of two identical copies.", "tier": "supplement", "obj": ["17.2.3"] },
+        { "t": "During mitosis the copies of each chromosome separate, one to each new nucleus, so every daughter cell keeps the same chromosome number as the parent cell.", "tier": "supplement", "obj": ["17.2.4"] },
+        { "t": "A human body cell with 46 chromosomes divides by mitosis into two diploid daughter cells, each with 46 chromosomes.", "tier": "supplement", "obj": ["17.2.4"] },
+        { "t": "Stem cells are unspecialised cells that divide by mitosis to produce daughter cells that can become specialised for specific functions.", "tier": "supplement", "obj": ["17.2.5"] }
+      ],
+      "terms": ["mitosis", "genetically identical", "replicated", "daughter cell", "chromosome number", "stem cells"],
+      "watch": "Mitosis does not make gametes and does not halve the chromosome number: one diploid cell gives two genetically identical diploid cells."
+    },
+    "17.3": {
+      "points": [
+        { "t": "Meiosis is involved in the production of gametes: in the testes and ovaries of humans, and in the anthers and ovules of flowering plants.", "tier": "supplement", "obj": ["17.3.1"] },
+        { "t": "Meiosis is a reduction division in which the chromosome number is halved from diploid to haploid, resulting in genetically different cells.", "tier": "supplement", "obj": ["17.3.2"] },
+        { "t": "In humans, meiosis turns a diploid cell with 46 chromosomes into haploid gametes with 23 chromosomes, one from each pair.", "tier": "supplement", "obj": ["17.3.2"] },
+        { "t": "Because gametes are haploid, fertilisation restores the diploid number in the zygote, keeping the chromosome number constant from generation to generation.", "tier": "supplement", "obj": ["17.3.1", "17.3.2"] },
+        { "t": "The cells made by meiosis are genetically different from each other, which is a source of variation among offspring.", "tier": "supplement", "obj": ["17.3.2"] }
+      ],
+      "terms": ["meiosis", "gametes", "reduction division", "haploid", "diploid", "genetically different"],
+      "watch": "Meiosis gives haploid, genetically different cells; mitosis gives diploid, genetically identical cells. Do not swap the two names in an answer."
+    },
+    "17.4": {
+      "points": [
+        { "t": "Inheritance is the transmission of genetic information from generation to generation. Genotype is the genetic make-up, the alleles present; phenotype is the observable features.", "tier": "core", "obj": ["17.4.1", "17.4.2", "17.4.3"] },
+        { "t": "Homozygous means two identical alleles of a gene, and identical homozygous parents are pure-breeding; heterozygous means two different alleles, and heterozygous individuals are not pure-breeding.", "tier": "core", "obj": ["17.4.4", "17.4.5", "17.4.6", "17.4.7"] },
+        { "t": "A dominant allele is expressed if it is present in the genotype; a recessive allele is only expressed when no dominant allele of the gene is present.", "tier": "core", "obj": ["17.4.8", "17.4.9"] },
+        { "t": "In a pedigree diagram, squares are males and circles females; if two unaffected parents have an affected child, the condition is caused by a recessive allele.", "tier": "core", "obj": ["17.4.10"] },
+        { "t": "A Punnett square of Tt × Tt gives TT, Tt, Tt and tt: a 3 : 1 phenotypic ratio. Tt × tt gives Tt and tt, 1 : 1.", "tier": "core", "obj": ["17.4.11", "17.4.12"] },
+        { "t": "A test cross breeds an individual showing the dominant phenotype with a homozygous recessive; any recessive offspring prove it is heterozygous, while all dominant offspring suggest homozygous dominant.", "tier": "supplement", "obj": ["17.4.13"] },
+        { "t": "Codominance is when both alleles in a heterozygote contribute to the phenotype. Blood group alleles Iᴬ and Iᴮ are codominant and both dominant to Iᵒ, so IᴬIᴮ gives group AB.", "tier": "supplement", "obj": ["17.4.14", "17.4.15"] },
+        { "t": "Group A is IᴬIᴬ or IᴬIᵒ, group B is IᴮIᴮ or IᴮIᵒ, and group O is IᵒIᵒ; parents IᴬIᵒ × IᴮIᵒ can have children of all four groups.", "tier": "supplement", "obj": ["17.4.15", "17.4.18"] },
+        { "t": "A sex-linked characteristic is controlled by a gene on a sex chromosome, making it more common in one sex; red-green colour blindness is an example, carried on the X chromosome.", "tier": "supplement", "obj": ["17.4.16", "17.4.17"] },
+        { "t": "Males have only one X, so XⁿY is colour blind; a carrier mother XᴺXⁿ and a normal father XᴺY have a 1 in 4 chance of a colour-blind son.", "tier": "supplement", "obj": ["17.4.17", "17.4.18"] }
+      ],
+      "terms": ["genotype", "phenotype", "homozygous", "heterozygous", "dominant", "recessive", "codominance", "sex-linked"],
+      "watch": "A 3 : 1 ratio is a probability, not a promise for each family. Show the full genetic diagram: parental genotypes, gametes, offspring genotypes and phenotypes."
+    }
+  }
+}

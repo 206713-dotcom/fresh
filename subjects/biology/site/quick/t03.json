@@ -1,0 +1,45 @@
+{
+  "topic": "t03",
+  "subtopics": {
+    "3.1": {
+      "points": [
+        { "t": "Diffusion is the net movement of particles from a region of their higher concentration to a region of their lower concentration (down a concentration gradient), as a result of their random movement.", "tier": "core", "obj": ["3.1.1"] },
+        { "t": "The energy for diffusion comes from the kinetic energy of random movement of molecules and ions; no energy from respiration is needed.", "tier": "core", "obj": ["3.1.2"] },
+        { "t": "Some substances, such as oxygen and carbon dioxide, move into and out of cells by diffusion through the cell membrane.", "tier": "core", "obj": ["3.1.3"] },
+        { "t": "Diffusion of gases: oxygen diffuses from the alveoli into the blood, and carbon dioxide diffuses into leaves through the stomata for photosynthesis.", "tier": "core", "obj": ["3.1.4"] },
+        { "t": "Diffusion of solutes: digested food such as glucose diffuses from the small intestine into the blood, and urea diffuses from cells into the blood.", "tier": "core", "obj": ["3.1.4"] },
+        { "t": "The rate of diffusion increases with a larger surface area, a higher temperature, a steeper concentration gradient and a shorter distance to travel.", "tier": "core", "obj": ["3.1.5"] },
+        { "t": "A higher temperature gives particles more kinetic energy, so they move faster and diffuse more quickly; agar blocks containing an indicator can be used to investigate these factors.", "tier": "core", "obj": ["3.1.2", "3.1.5"] }
+      ],
+      "terms": ["diffusion", "concentration gradient", "random movement", "kinetic energy", "cell membrane", "surface area", "distance"],
+      "watch": "Say net movement down a concentration gradient. Diffusion is passive: never say it uses energy from respiration."
+    },
+    "3.2": {
+      "points": [
+        { "t": "Water is a solvent: digestion happens in solution, urea is excreted dissolved in urine, and dissolved substances are transported in blood plasma and phloem sap.", "tier": "core", "obj": ["3.2.1"] },
+        { "t": "Water diffuses through partially permeable membranes by osmosis; this is how water moves into and out of cells through the cell membrane.", "tier": "core", "obj": ["3.2.2", "3.2.3"] },
+        { "t": "Dialysis tubing filled with sugar solution and placed in water gains mass, and liquid rises up an attached tube, as water enters by osmosis.", "tier": "core", "obj": ["3.2.4"] },
+        { "t": "Potato strips gain mass and become firm in water or dilute solution, and lose mass and become soft in concentrated sugar or salt solution.", "tier": "core", "obj": ["3.2.5"] },
+        { "t": "Plants are supported by the pressure of water inside the cells pressing outwards on the cell wall; without enough water, plants wilt.", "tier": "core", "obj": ["3.2.6"] },
+        { "t": "Osmosis is the net movement of water molecules from a region of higher water potential (dilute solution) to a region of lower water potential (concentrated solution), through a partially permeable membrane.", "tier": "supplement", "obj": ["3.2.7"] },
+        { "t": "In a dilute solution, water enters a plant cell by osmosis and pushes the cytoplasm against the wall, creating turgor pressure, so the cell becomes turgid.", "tier": "supplement", "obj": ["3.2.8"] },
+        { "t": "In a concentrated solution, water leaves by osmosis and the cell becomes flaccid; with more loss the membrane pulls away from the wall, which is plasmolysis.", "tier": "supplement", "obj": ["3.2.8"] },
+        { "t": "Root hair cells take in water by osmosis because soil water has a higher water potential than the cell sap inside them.", "tier": "supplement", "obj": ["3.2.9"] },
+        { "t": "Animal cells have no wall, so in pure water they swell and may burst, and in concentrated solutions they shrink; the water potential of body fluids must be controlled.", "tier": "supplement", "obj": ["3.2.9"] }
+      ],
+      "terms": ["solvent", "osmosis", "partially permeable", "water potential", "turgor pressure", "turgid", "flaccid", "plasmolysis"],
+      "watch": "Osmosis is the movement of water molecules only: never say sugar or salt moves by osmosis. Plant cells do not burst in water because the cell wall resists."
+    },
+    "3.3": {
+      "points": [
+        { "t": "Active transport is the movement of particles through a cell membrane from a region of lower concentration to a region of higher concentration (against a concentration gradient), using energy from respiration.", "tier": "core", "obj": ["3.3.1"] },
+        { "t": "Cells that carry out a lot of active transport have many mitochondria; anything that stops respiration, such as a lack of oxygen, stops active transport.", "tier": "core", "obj": ["3.3.1"] },
+        { "t": "Active transport lets cells take in molecules or ions even when their concentration outside the cell is lower than inside, which diffusion cannot do.", "tier": "supplement", "obj": ["3.3.2"] },
+        { "t": "Root hair cells absorb mineral ions such as nitrate from the soil by active transport, because the ion concentration in soil water is usually lower than in the cell.", "tier": "supplement", "obj": ["3.3.2"] },
+        { "t": "Protein carriers in the cell membrane move molecules or ions across the membrane during active transport, using energy from respiration.", "tier": "supplement", "obj": ["3.3.3"] }
+      ],
+      "terms": ["active transport", "concentration gradient", "energy from respiration", "mitochondria", "root hair cells", "protein carriers"],
+      "watch": "Active transport moves particles against the gradient, from lower to higher concentration. Name respiration as the source of energy, not just energy."
+    }
+  }
+}

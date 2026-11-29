@@ -1,0 +1,371 @@
+{
+  "topic": "t06",
+  "objectives": {
+    "6.1.1": ["lesson-t06", "lesson-t06-detail-photosynthesis", "lesson-gis-y10-photosynthesis"],
+    "6.1.2": ["lesson-t06", "lesson-t06-detail-photosynthesis", "lesson-gis-y10-photosynthesis"],
+    "6.1.3": ["lesson-t06-detail-photosynthesis", "lesson-gis-y10-photosynthesis"],
+    "6.1.4": ["lesson-t06-detail-photosynthesis", "lesson-gis-y10-photosynthesis"],
+    "6.1.5": ["lesson-t06-detail-photosynthesis", "lesson-gis-y10-photosynthesis"],
+    "6.1.6": ["lesson-t06-detail-photosynthesis", "lesson-gis-y10-photosynthesis"],
+    "6.1.7": ["lesson-t06-detail-investigations", "lesson-gis-y10-photosynthesis"],
+    "6.1.8": ["lesson-t06-detail-investigations", "lesson-gis-y10-limiting-factors"],
+    "6.1.9": ["lesson-t06-detail-investigations", "lesson-gis-y10-photosynthesis"],
+    "6.1.10": ["lesson-t06-detail-limiting", "lesson-gis-y10-photosynthesis"],
+    "6.1.11": ["lesson-t06-detail-limiting", "lesson-gis-y10-limiting-factors"],
+    "6.2.1": ["lesson-gis-y10-leaf-structure", "lesson-t06-detail-photosynthesis"],
+    "6.2.2": ["lesson-gis-y10-leaf-structure", "lesson-t06-detail-investigations"],
+    "6.2.3": ["lesson-gis-y10-leaf-structure", "lesson-t06-detail-photosynthesis"]
+  },
+  "notes": {
+    "lesson-t06-detail-investigations": [
+      {
+        "h": "Matching each experiment to its control",
+        "p": [
+          "Each starch-test experiment compares a leaf, or part of a leaf, that lacks one requirement with a control that has everything it needs. Start with a destarched plant so that any starch found must have been made during the experiment. To show that light is needed, cover part of a leaf with an opaque strip, such as foil, and leave the plant in the light; the uncovered part of the same leaf is the control. To show that chlorophyll is needed, use a variegated leaf; its green areas are the control for the white areas.",
+          "To show that carbon dioxide is needed, enclose one leaf, or a whole plant, in a clear sealed bag containing soda lime, which absorbs carbon dioxide. The control is an identical bag without soda lime, kept in the same light and temperature for the same time. After several hours, test both leaves with iodine. Only the leaf that had carbon dioxide available should turn blue-black."
+        ],
+        "tier": "core",
+        "obj": ["6.1.7"]
+      }
+    ],
+    "lesson-gis-y10-limiting-factors": [
+      {
+        "h": "Investigating the effect of temperature",
+        "p": [
+          "To investigate temperature, stand a boiling tube containing pondweed in sodium hydrogencarbonate solution inside a beaker of water at a chosen temperature, for example 10, 20, 30, 40 or 50 °C. Keep the lamp at a fixed distance so that light intensity stays the same, and use the same concentration of sodium hydrogencarbonate so that the carbon dioxide supply is constant. Let the pondweed adjust for a few minutes at each temperature, then collect the oxygen produced in a fixed time, such as five minutes, and repeat.",
+          "Typical results show the rate of oxygen production increasing as the temperature rises, reaching a maximum, and then decreasing at higher temperatures. Photosynthesis depends on enzymes, so it is slow at low temperatures, and high temperatures denature the enzymes involved. Because high temperatures can damage the plant permanently, test the highest temperatures last or use a fresh, similar piece of pondweed for them."
+        ],
+        "tier": "core",
+        "obj": ["6.1.8"]
+      }
+    ],
+    "lesson-gis-y10-leaf-structure": [
+      {
+        "h": "Guard cells, stomata and a trade-off",
+        "p": [
+          "Each stoma is a pore between two guard cells in the epidermis, mostly in the lower epidermis. Guard cells change shape to open or close the pore. In the light, stomata are usually open, so carbon dioxide can diffuse into the air spaces of the leaf for photosynthesis and oxygen can diffuse out. Unlike most other epidermal cells, guard cells contain chloroplasts.",
+          "Open stomata also let water vapour escape, so the leaf faces a trade-off. Closing the stomata, for example in the dark or when the plant is short of water, reduces water loss but also reduces the uptake of carbon dioxide, so photosynthesis slows. Having most stomata on the lower surface, which is usually shaded and cooler, helps to reduce water loss while still allowing gas exchange. The waxy cuticle covers the rest of the surface, so most gas exchange happens through the stomata."
+        ],
+        "tier": "core",
+        "obj": ["6.2.3"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t06": [
+      {
+        "title": "Photosynthesis and aerobic respiration compared",
+        "headers": ["Feature", "Photosynthesis", "Aerobic respiration"],
+        "rows": [
+          ["Raw materials", "carbon dioxide and water", "glucose and oxygen"],
+          ["Products", "glucose and oxygen", "carbon dioxide and water"],
+          ["Energy", "light energy stored as chemical energy", "chemical energy released"],
+          ["Where", "cells with chloroplasts", "all living cells"],
+          ["When", "only in the light", "all the time"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t06-detail-photosynthesis": [
+      {
+        "title": "Uses of the carbohydrate made",
+        "headers": ["Carbohydrate", "Use", "Where"],
+        "rows": [
+          ["Glucose", "respiration to release energy", "all cells"],
+          ["Starch", "energy store", "leaves and storage organs, e.g. potato tubers"],
+          ["Cellulose", "building cell walls", "growing cells"],
+          ["Sucrose", "transport", "phloem"],
+          ["Nectar", "attracting insects for pollination", "flowers"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Two important mineral ions",
+        "headers": ["Ion", "Needed to make", "Why it matters"],
+        "rows": [
+          ["Nitrate", "amino acids, then proteins", "growth, new cells and enzymes"],
+          ["Magnesium", "chlorophyll", "absorbing light for photosynthesis"]
+        ],
+        "tier": "core",
+        "note": "Both ions are absorbed from the soil by root hair cells; neither is an energy source."
+      }
+    ],
+    "lesson-t06-detail-investigations": [
+      {
+        "title": "Investigations and their controls",
+        "headers": ["Factor tested", "How it is removed", "Control", "Result with iodine"],
+        "rows": [
+          ["Light", "foil strip over part of a leaf", "uncovered part of the same leaf", "only uncovered part blue-black"],
+          ["Chlorophyll", "white areas of a variegated leaf", "green areas of the same leaf", "only green areas blue-black"],
+          ["Carbon dioxide", "sealed bag with soda lime", "identical bag without soda lime", "only control leaf blue-black"]
+        ],
+        "tier": "core",
+        "note": "Every investigation starts with a destarched plant."
+      },
+      {
+        "title": "Steps of the leaf starch test",
+        "headers": ["Step", "Reason"],
+        "rows": [
+          ["Boil leaf in water", "kills cells and stops reactions"],
+          ["Warm in ethanol in a water bath", "removes chlorophyll; no flame near ethanol"],
+          ["Dip in warm water", "softens the brittle leaf"],
+          ["Spread on tile, add iodine", "blue-black where starch is present"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t06-detail-limiting": [
+      {
+        "title": "Identifying the limiting factor",
+        "headers": ["Situation", "Likely limiting factor", "Reason"],
+        "rows": [
+          ["Dawn", "light intensity", "light is still dim"],
+          ["Bright, cold morning", "temperature", "enzymes work slowly"],
+          ["Sealed, sunny glasshouse", "carbon dioxide concentration", "used up by photosynthesis"],
+          ["Shaded lower leaves", "light intensity", "upper leaves block light"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Checking the balanced equation",
+        "headers": ["Atom", "Left side", "Right side"],
+        "rows": [
+          ["Carbon", "6 (in 6CO₂)", "6 (in C₆H₁₂O₆)"],
+          ["Hydrogen", "12 (in 6H₂O)", "12 (in C₆H₁₂O₆)"],
+          ["Oxygen", "12 + 6 = 18", "6 + 12 = 18"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-leaf-structure": [
+      {
+        "title": "Leaf structures and how they help",
+        "headers": ["Structure", "Feature", "How it helps photosynthesis"],
+        "rows": [
+          ["Cuticle", "waxy, transparent", "reduces water loss, lets light through"],
+          ["Upper epidermis", "thin, transparent", "lets light reach the palisade"],
+          ["Palisade mesophyll", "tightly packed, many chloroplasts", "absorbs most light near the top"],
+          ["Spongy mesophyll", "loosely packed, air spaces", "gases diffuse to and from cells"],
+          ["Stomata and guard cells", "pores, mainly in lower epidermis", "carbon dioxide in, oxygen out"],
+          ["Xylem", "in vascular bundles", "brings water and mineral ions"],
+          ["Phloem", "in vascular bundles", "carries sucrose and amino acids away"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Leaf shape",
+        "headers": ["Feature", "Adaptation"],
+        "rows": [
+          ["Large surface area", "absorbs more light and takes in more carbon dioxide"],
+          ["Thin", "short diffusion distance for gases"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-photosynthesis": [
+      {
+        "title": "What the starch tests show",
+        "headers": ["Experiment", "Result", "Conclusion"],
+        "rows": [
+          ["Variegated leaf", "only green parts blue-black", "chlorophyll is needed"],
+          ["Foil strip on leaf", "covered part orange-brown", "light is needed"],
+          ["Leaf in bag with soda lime", "whole leaf orange-brown", "carbon dioxide is needed"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Example results: hydrogencarbonate indicator",
+        "headers": ["Tube", "Conditions", "Colour after a few hours", "Explanation"],
+        "rows": [
+          ["A", "pondweed, bright light", "purple", "photosynthesis faster than respiration"],
+          ["B", "pondweed, darkness", "yellow", "respiration only, carbon dioxide added"],
+          ["C", "indicator only, bright light", "orange-red", "control: no change"]
+        ],
+        "tier": "core",
+        "note": "Example results; the indicator starts orange-red at atmospheric carbon dioxide level."
+      }
+    ],
+    "lesson-gis-y10-limiting-factors": [
+      {
+        "title": "Example data: lamp distance and oxygen",
+        "headers": ["Lamp distance / cm", "Oxygen in 5 min / cm³", "Rate / cm³ per min"],
+        "rows": [
+          ["10", "6.0", "1.2"],
+          ["20", "4.0", "0.8"],
+          ["30", "2.5", "0.5"],
+          ["40", "1.5", "0.3"]
+        ],
+        "tier": "core",
+        "note": "Example data: the closer the lamp, the higher the light intensity and the faster the rate."
+      },
+      {
+        "title": "Varying one factor at a time",
+        "headers": ["Factor tested", "How to vary it", "Keep constant"],
+        "rows": [
+          ["Light intensity", "lamp distance", "temperature, carbon dioxide"],
+          ["Carbon dioxide", "sodium hydrogencarbonate concentration", "light intensity, temperature"],
+          ["Temperature", "water-bath temperature", "light intensity, carbon dioxide"]
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t06": [
+      {
+        "kind": "equation",
+        "title": "Photosynthesis word equation",
+        "caption": "The raw materials, products and conditions of photosynthesis.",
+        "tier": "core",
+        "lhs": ["carbon dioxide", "water"],
+        "rhs": ["glucose", "oxygen"],
+        "over": "light, chlorophyll"
+      }
+    ],
+    "lesson-t06-detail-photosynthesis": [
+      {
+        "kind": "cell",
+        "title": "Where photosynthesis happens",
+        "caption": "A plant cell, with the chloroplasts that hold chlorophyll highlighted.",
+        "tier": "core",
+        "cellType": "plant",
+        "labels": ["Chloroplast", "Cell wall", "Vacuole"]
+      },
+      {
+        "kind": "flow",
+        "title": "Following a carbon atom",
+        "caption": "One route a carbon atom can take from the air into a stored molecule.",
+        "tier": "core",
+        "steps": ["CO₂ in air", "Through a stoma", "Into a chloroplast", "Part of glucose", "Sucrose in phloem", "Starch in tuber"]
+      }
+    ],
+    "lesson-t06-detail-investigations": [
+      {
+        "kind": "flow",
+        "title": "Testing a leaf for starch",
+        "caption": "The steps used to show whether a leaf contains starch.",
+        "tier": "core",
+        "steps": ["Boil in water", "Warm ethanol, water bath", "Rinse in warm water", "Add iodine", "Blue-black: starch"]
+      }
+    ],
+    "lesson-t06-detail-limiting": [
+      {
+        "kind": "graph",
+        "title": "Light intensity and rate",
+        "caption": "Light limits the rate on the rising part; another factor limits it on the plateau.",
+        "tier": "supplement",
+        "x": "Light intensity",
+        "y": "Rate of photosynthesis",
+        "shape": "rise-plateau",
+        "marks": [[0.2, "Light limiting"], [0.8, "CO₂ or temperature limiting"]]
+      },
+      {
+        "kind": "equation",
+        "title": "Balanced equation",
+        "caption": "The balanced chemical equation for photosynthesis.",
+        "tier": "supplement",
+        "lhs": ["6CO₂", "6H₂O"],
+        "rhs": ["C₆H₁₂O₆", "6O₂"],
+        "over": "light, chlorophyll"
+      }
+    ],
+    "lesson-gis-y10-leaf-structure": [
+      {
+        "kind": "gis",
+        "key": "leaf",
+        "title": "Leaf cross-section",
+        "caption": "The tissues of a dicotyledonous leaf, from cuticle to lower epidermis.",
+        "tier": "core"
+      },
+      {
+        "kind": "compare",
+        "title": "Palisade and spongy mesophyll",
+        "caption": "How the two mesophyll layers differ in shape, packing and role.",
+        "tier": "core",
+        "left": { "title": "Palisade mesophyll", "items": ["Tall, tightly packed", "Many chloroplasts", "Near upper surface"] },
+        "right": { "title": "Spongy mesophyll", "items": ["Rounded, loosely arranged", "Fewer chloroplasts", "Large air spaces"] }
+      }
+    ],
+    "lesson-gis-y10-photosynthesis": [
+      {
+        "kind": "compare",
+        "title": "Aquatic plant in light and dark",
+        "caption": "How hydrogencarbonate indicator shows net gas exchange in light and darkness.",
+        "tier": "core",
+        "left": { "title": "Bright light", "items": ["Photosynthesis faster than respiration", "CO₂ removed", "Indicator purple"] },
+        "right": { "title": "Darkness", "items": ["Respiration only", "CO₂ added", "Indicator yellow"] }
+      }
+    ],
+    "lesson-gis-y10-limiting-factors": [
+      {
+        "kind": "bars",
+        "title": "Example data: rate and lamp distance",
+        "caption": "Example data showing the rate of oxygen production falling as the lamp moves away.",
+        "tier": "core",
+        "items": [["10 cm", 1.2], ["20 cm", 0.8], ["30 cm", 0.5], ["40 cm", 0.3]],
+        "unit": "cm³ per min"
+      },
+      {
+        "kind": "graph",
+        "title": "Temperature and photosynthesis",
+        "caption": "The rate rises to a maximum, then falls as enzymes are denatured.",
+        "tier": "core",
+        "x": "Temperature",
+        "y": "Rate of photosynthesis",
+        "shape": "peak",
+        "marks": [[0.55, "Maximum rate"], [0.85, "Enzymes denatured"]]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t06": ["photosynthesis", "light energy", "carbohydrates", "carbon dioxide", "water", "oxygen", "chlorophyll", "producers", "respiration", "stomata", "xylem", "phloem"],
+    "lesson-t06-detail-photosynthesis": ["chlorophyll", "chloroplasts", "light energy", "chemical energy", "glucose", "starch", "cellulose", "sucrose", "nectar", "nitrate ions", "magnesium ions", "amino acids", "phloem", "stomata"],
+    "lesson-t06-detail-investigations": ["destarch", "starch", "iodine", "ethanol", "water bath", "variegated leaf", "chlorophyll", "soda lime", "carbon dioxide", "hydrogencarbonate indicator", "respiration", "control"],
+    "lesson-t06-detail-limiting": ["balanced equation", "limiting factor", "light intensity", "carbon dioxide", "temperature", "plateau", "enzymes", "denaturation", "crop yield"],
+    "lesson-gis-y10-leaf-structure": ["large surface area", "diffusion distance", "cuticle", "upper epidermis", "palisade mesophyll", "spongy mesophyll", "air spaces", "stomata", "guard cells", "xylem", "phloem", "chloroplasts", "vascular bundle", "lower epidermis"],
+    "lesson-gis-y10-photosynthesis": ["photosynthesis", "chlorophyll", "chloroplasts", "glucose", "starch", "cellulose", "sucrose", "nectar", "nitrate ions", "magnesium ions", "de-starch", "variegated leaf", "soda lime", "indicator"],
+    "lesson-gis-y10-limiting-factors": ["light intensity", "carbon dioxide", "temperature", "limiting factor", "lamp", "pondweed", "heat filter", "water bath", "sodium hydrogencarbonate", "plateau", "rate"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-t06-detail-investigations",
+      "title": "What does a leaf need?",
+      "scenes": [
+        { "kind": "title", "title": "What does a leaf need?", "sub": "Starch tests with controls", "say": "How can we show that a plant needs light, chlorophyll and carbon dioxide to photosynthesise? We test leaves for starch and compare each one with a control." },
+        { "kind": "flow", "steps": ["Keep plant in dark", "Stored starch used", "Test one leaf", "No starch: begin"], "say": "First, destarch the plant by keeping it in darkness for about two days. Test one leaf with iodine to check that no starch remains before you begin." },
+        { "kind": "flow", "steps": ["Boil in water", "Warm ethanol", "Rinse", "Add iodine"], "say": "To test a leaf, boil it in water to kill the cells, remove the chlorophyll with ethanol warmed in a water bath, rinse it, then add iodine solution." },
+        { "kind": "compare", "left": { "title": "Covered by foil", "items": ["No light", "Orange-brown"] }, "right": { "title": "Uncovered", "items": ["Light", "Blue-black"] }, "say": "Cover part of a leaf with foil and leave the plant in the light. Only the uncovered part turns blue-black, so light is needed. The uncovered part is the control." },
+        { "kind": "compare", "left": { "title": "White areas", "items": ["No chlorophyll", "Orange-brown"] }, "right": { "title": "Green areas", "items": ["Chlorophyll", "Blue-black"] }, "say": "In a variegated leaf, only the green areas, which contain chlorophyll, turn blue-black. The white areas stay orange-brown, showing that chlorophyll is needed." },
+        { "kind": "compare", "left": { "title": "Bag with soda lime", "items": ["No carbon dioxide", "No starch"] }, "right": { "title": "Bag without soda lime", "items": ["Carbon dioxide present", "Starch made"] }, "say": "Soda lime absorbs carbon dioxide. A leaf sealed in a bag with soda lime makes no starch, while a leaf in an identical bag without soda lime does." },
+        { "kind": "title", "title": "Always compare", "sub": "One factor, one control", "say": "In every case the control is the same in all ways except the one factor being tested, so any difference in starch must be caused by that factor." }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-leaf-structure",
+      "title": "Inside a leaf",
+      "scenes": [
+        { "kind": "title", "title": "Inside a leaf", "sub": "Built for photosynthesis", "say": "A leaf is an organ adapted for photosynthesis. Let's travel from its upper surface to its lower surface and see how each layer helps." },
+        { "kind": "list", "items": ["Broad: large surface area", "Thin: short distance", "Many chloroplasts"], "say": "Most leaves are broad, giving a large surface area to absorb light. They are also thin, so carbon dioxide has only a short distance to diffuse to the cells." },
+        { "kind": "flow", "steps": ["Cuticle", "Upper epidermis", "Palisade mesophyll", "Spongy mesophyll", "Lower epidermis"], "say": "From top to bottom: the waxy cuticle, the upper epidermis, the palisade mesophyll, the spongy mesophyll with its air spaces, and the lower epidermis with its stomata." },
+        { "kind": "cell", "cellType": "plant", "labels": ["Chloroplast"], "say": "Palisade mesophyll cells are packed with chloroplasts and lie near the upper surface, where they receive the most light, so most photosynthesis happens in this layer." },
+        { "kind": "particles", "mode": "diffusion", "left": "Outside: more CO₂", "right": "Air spaces: less CO₂", "say": "Carbon dioxide diffuses through open stomata into the air spaces, from a higher to a lower concentration, and then into the mesophyll cells. Oxygen diffuses out the opposite way." },
+        { "kind": "compare", "left": { "title": "Stomata open", "items": ["CO₂ enters", "O₂ leaves"] }, "right": { "title": "Stomata closed", "items": ["Less water lost", "Less CO₂ enters"] }, "say": "Guard cells control the size of each stoma. When stomata are open, gases are exchanged; when they close, less water is lost, but less carbon dioxide can enter." },
+        { "kind": "compare", "left": { "title": "Xylem", "items": ["Brings water", "Brings mineral ions"] }, "right": { "title": "Phloem", "items": ["Carries sucrose away", "Carries amino acids away"] }, "say": "Vascular bundles in the veins contain xylem and phloem. Xylem brings water and mineral ions to the leaf; phloem carries sucrose and amino acids away." },
+        { "kind": "title", "title": "Structure fits function", "sub": "Name it, then explain it", "say": "For full marks, name each structure and then explain how it helps photosynthesis. For example, air spaces allow carbon dioxide to diffuse to the mesophyll cells." }
+      ]
+    },
+    {
+      "lessonId": "lesson-t06-detail-limiting",
+      "title": "Which factor is limiting?",
+      "scenes": [
+        { "kind": "title", "title": "Limiting factors", "sub": "What holds the rate back?", "say": "Photosynthesis needs light, carbon dioxide and a suitable temperature. At any moment, the factor in shortest supply limits the rate. That factor is the limiting factor." },
+        { "kind": "equation", "lhs": ["6CO₂", "6H₂O"], "rhs": ["C₆H₁₂O₆", "6O₂"], "over": "light, chlorophyll", "say": "First, the balanced equation: six carbon dioxide plus six water gives one glucose plus six oxygen, using light energy absorbed by chlorophyll." },
+        { "kind": "graph", "x": "Light intensity", "y": "Rate", "shape": "rise-plateau", "marks": [[0.2, "Light limiting"], [0.8, "Another factor limiting"]], "say": "As light intensity increases, the rate rises, so light is limiting. Then the curve levels off: light is no longer limiting, and another factor holds the rate back." },
+        { "kind": "compare", "left": { "title": "0.04% CO₂", "items": ["Lower plateau", "CO₂ limiting"] }, "right": { "title": "0.1% CO₂", "items": ["Higher plateau", "Temperature may limit"] }, "say": "At a higher carbon dioxide concentration the plateau is higher. So on the lower curve's plateau, carbon dioxide was limiting. On the higher plateau, another factor, such as temperature, limits." },
+        { "kind": "list", "items": ["Dawn: light", "Cold morning: temperature", "Sunny glasshouse: CO₂", "Shaded leaves: light"], "say": "The limiting factor changes. At dawn it is usually light; on a bright, cold morning, temperature; in a sealed, sunny glasshouse, carbon dioxide; for shaded lower leaves, light again." },
+        { "kind": "flow", "steps": ["Find limiting factor", "Increase that factor", "Rate increases", "New factor limits"], "say": "Growers can add lighting, heating or extra carbon dioxide, but raising a factor only helps if it is the one limiting the rate. Then another factor takes over." },
+        { "kind": "title", "title": "Read the graph", "sub": "Rising part, flat part", "say": "Remember: where the line rises, the factor on the x-axis is limiting. Where it is flat, another factor is limiting, and photosynthesis has not stopped." }
+      ]
+    }
+  ]
+}

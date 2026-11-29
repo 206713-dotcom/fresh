@@ -1,0 +1,341 @@
+{
+  "topic": "t21",
+  "objectives": {
+    "21.1.1": ["lesson-gis-y10-biotech-intro", "lesson-t21-detail-biotechnology", "lesson-t21"],
+    "21.1.2": ["lesson-t21-detail-industrial", "lesson-gis-y10-biotech-intro"],
+    "21.2.1": ["lesson-gis-y10-biotech-intro", "lesson-t21-detail-biotechnology", "lesson-t21"],
+    "21.2.2": ["lesson-gis-y10-biotech-intro", "lesson-t21-detail-biotechnology", "lesson-t21"],
+    "21.2.3": ["lesson-gis-y10-biotech-intro", "lesson-t21-detail-biotechnology"],
+    "21.2.4": ["lesson-gis-y10-biotech-intro", "lesson-t21-detail-biotechnology"],
+    "21.2.5": ["lesson-gis-y10-biotech-intro", "lesson-t21-detail-industrial"],
+    "21.2.6": ["lesson-gis-y10-fermenters", "lesson-t21-detail-industrial"],
+    "21.2.7": ["lesson-gis-y10-fermenters", "lesson-t21-detail-industrial"],
+    "21.3.1": ["lesson-gis-y10-genetic-modification", "lesson-t21-detail-biotechnology"],
+    "21.3.2": ["lesson-gis-y10-genetic-modification", "lesson-t21-detail-biotechnology"],
+    "21.3.3": ["lesson-t21-detail-gm", "lesson-gis-y10-genetic-modification"],
+    "21.3.4": ["lesson-t21-detail-gm", "lesson-gis-y10-genetic-modification"]
+  },
+  "notes": {
+    "lesson-t21-detail-industrial": [
+      {
+        "h": "Why bacteria suit genetic modification: ethics and plasmids",
+        "tier": "supplement",
+        "obj": ["21.1.2"],
+        "p": [
+          "Bacteria raise few ethical concerns over their manipulation and growth. Each is a single cell with no nervous system, so most people do not consider that it can feel pain or suffer. Huge numbers can be grown in a fermenter, modified and then destroyed with far fewer objections than would arise if animals were used to make the same product.",
+          "Bacteria also contain plasmids: small circular pieces of DNA, separate from the main circular chromosome. A plasmid can be cut open, have a new gene inserted and then be taken back into a bacterium, so it acts as a carrier, or vector, for the gene. Each time the bacterium divides, its plasmids are copied too, so every cell in the growing population carries the new gene. Together with rapid reproduction and the ability to make complex molecules, these features make bacteria the usual choice for producing human proteins."
+        ]
+      }
+    ],
+    "lesson-gis-y10-fermenters": [
+      {
+        "h": "From empty vessel to finished product",
+        "tier": "supplement",
+        "obj": ["21.2.6"],
+        "p": [
+          "Large-scale production in a fermenter follows the same outline whatever the product. First the vessel and all its pipes are sterilised, usually with steam. A sterile nutrient medium, containing a carbon source such as glucose and a nitrogen source, is added. The vessel is then inoculated with a pure culture of the chosen microorganism: genetically modified bacteria for insulin, the fungus Penicillium for penicillin, or the fungus Fusarium for mycoprotein.",
+          "While the culture grows, probes monitor the conditions and the control systems keep them near the optimum. When enough product has formed, it is harvested. Insulin is extracted from the bacterial culture and purified; penicillin is released by the fungus into the liquid, which is filtered and the antibiotic purified; and for mycoprotein the fungal hyphae themselves are the product, so they are filtered off, dried and processed into food."
+        ]
+      }
+    ],
+    "lesson-gis-y10-genetic-modification": [
+      {
+        "h": "Weighing up GM soya, maize and rice",
+        "tier": "supplement",
+        "obj": ["21.3.4"],
+        "p": [
+          "Each GM crop brings particular benefits. Herbicide-resistant soya can be sprayed with one herbicide that kills the weeds but not the crop, so competition falls and yield rises. Insect-resistant maize makes its own insecticidal protein, so less of the crop is damaged and farmers need fewer insecticide sprays, saving money and reducing harm to other insects from spraying. Golden rice provides beta-carotene, which the body converts to vitamin A, in diets that rely heavily on rice.",
+          "Each also raises concerns. Heavy reliance on one herbicide can select for resistant weeds, and genes might pass in pollen to wild relatives. Pests feeding on insect-resistant maize may evolve resistance to the toxin, and the toxin could affect insects that are not pests. GM seed is often expensive and may have to be bought each season. Growing a few GM varieties over huge areas can reduce biodiversity. Golden rice improves one nutrient but does not fix a poor diet. A good discussion gives both sides and reaches a reasoned conclusion."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t21": [
+      {
+        "title": "Biotechnology products in this topic",
+        "headers": ["Product", "Organism or enzyme", "What it does"],
+        "rows": [
+          ["Bread", "Yeast", "Carbon dioxide makes dough rise"],
+          ["Ethanol biofuel", "Yeast", "Anaerobic respiration makes ethanol"],
+          ["Clear fruit juice", "Pectinase", "Breaks down pectin"],
+          ["Biological washing powder", "Proteases and lipases", "Digest protein and fat stains"],
+          ["Human protein", "Genetically modified bacteria", "Express an inserted human gene"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t21-detail-biotechnology": [
+      {
+        "title": "Example data: biological and non-biological washing powder",
+        "headers": ["Temperature (°C)", "Stain left, biological (%)", "Stain left, non-biological (%)"],
+        "rows": [
+          ["20", "60", "85"],
+          ["30", "35", "80"],
+          ["40", "15", "75"],
+          ["60", "45", "65"],
+          ["80", "55", "55"]
+        ],
+        "tier": "core",
+        "note": "Example data: the biological powder works best near 40 °C; at 80 °C its enzymes are denatured."
+      },
+      {
+        "title": "Yeast in bread-making and biofuel production",
+        "headers": ["Feature", "Bread-making", "Biofuel production"],
+        "rows": [
+          ["Type of respiration", "Anaerobic", "Anaerobic"],
+          ["Useful product", "Carbon dioxide", "Ethanol"],
+          ["What the product does", "Bubbles make dough rise", "Burned as a fuel"],
+          ["Other product", "Ethanol evaporates on baking", "Carbon dioxide released"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t21-detail-industrial": [
+      {
+        "title": "Products made in fermenters",
+        "headers": ["Product", "Microorganism", "Type", "Use"],
+        "rows": [
+          ["Insulin", "Genetically modified bacteria", "Bacterium", "Treating type 1 diabetes"],
+          ["Penicillin", "Penicillium", "Fungus", "Antibiotic"],
+          ["Mycoprotein", "Fusarium", "Fungus", "Protein-rich food"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Why bacteria are useful in biotechnology",
+        "headers": ["Feature", "Why it helps", "Tier"],
+        "rows": [
+          ["Rapid reproduction", "Large populations quickly", "Core"],
+          ["Make complex molecules", "Can produce proteins", "Core"],
+          ["Few ethical concerns", "Grown and destroyed in bulk", "Supplement"],
+          ["Plasmids", "Carry new genes, copied on division", "Supplement"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-biotech-intro": [
+      {
+        "title": "Enzymes used in biotechnology",
+        "headers": ["Enzyme", "Breaks down", "Into", "Used for"],
+        "rows": [
+          ["Pectinase", "Pectin in cell walls", "Smaller soluble molecules", "More, clearer fruit juice"],
+          ["Protease", "Protein stains", "Amino acids", "Biological washing powder"],
+          ["Lipase", "Fat and oil stains", "Fatty acids and glycerol", "Biological washing powder"],
+          ["Amylase", "Starch stains", "Simple sugars", "Biological washing powder"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Lactase and lactose-free milk",
+        "headers": ["Question", "Answer"],
+        "rows": [
+          ["Substrate", "Lactose, the sugar in milk"],
+          ["Products", "Glucose and galactose"],
+          ["Who benefits", "People who are lactose intolerant"],
+          ["Why it tastes sweeter", "Glucose and galactose are sweeter"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-fermenters": [
+      {
+        "title": "Conditions controlled in a fermenter",
+        "headers": ["Condition", "How it is controlled", "Why"],
+        "rows": [
+          ["Temperature", "Water jacket, probe", "Optimum for enzymes; respiration releases heat"],
+          ["pH", "Probe, acid or alkali added", "Optimum for enzyme activity"],
+          ["Oxygen", "Sterile air bubbled in", "Aerobic respiration for growth"],
+          ["Nutrient supply", "Medium added", "Energy and materials for growth"],
+          ["Waste products", "Removed", "Can be toxic or change pH"],
+          ["Contamination", "Steam sterilisation", "No competing microorganisms"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-t21-detail-gm": [
+      {
+        "title": "The tools of genetic modification",
+        "headers": ["Tool", "What it is", "Its job"],
+        "rows": [
+          ["Restriction enzyme", "Enzyme that cuts DNA", "Cuts out gene, opens plasmid"],
+          ["Sticky ends", "Short single-stranded DNA ends", "Complementary ends pair up"],
+          ["Plasmid", "Small circle of bacterial DNA", "Carries gene into bacterium"],
+          ["DNA ligase", "Enzyme that joins DNA", "Seals gene into plasmid"],
+          ["Recombinant plasmid", "Plasmid containing human gene", "Inserted into bacteria"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-genetic-modification": [
+      {
+        "title": "Examples of genetic modification",
+        "headers": ["Organism", "Gene inserted gives", "Benefit"],
+        "rows": [
+          ["Bacteria", "A human gene, such as insulin", "Human protein made"],
+          ["Soya", "Herbicide resistance", "Weeds sprayed, crop survives"],
+          ["Maize", "Resistance to insect pests", "Less crop damage"],
+          ["Rice", "Beta-carotene in grains", "Improved nutritional quality"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "GM crops: advantages and disadvantages",
+        "headers": ["Crop", "Possible advantage", "Possible disadvantage"],
+        "rows": [
+          ["Herbicide-resistant soya", "Better weed control, higher yield", "Herbicide-resistant weeds"],
+          ["Insect-resistant maize", "Fewer insecticide sprays", "Pests evolve resistance"],
+          ["Golden rice", "Source of vitamin A", "Does not fix poor diet"],
+          ["GM crops in general", "Higher yields", "Costly seed, lower biodiversity"]
+        ],
+        "tier": "supplement"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t21": [
+      {
+        "kind": "equation",
+        "title": "Anaerobic respiration in yeast",
+        "caption": "The word equation behind both bread-making and the production of ethanol for biofuel.",
+        "tier": "core",
+        "lhs": ["Glucose"],
+        "rhs": ["Ethanol", "Carbon dioxide"],
+        "over": "yeast, no oxygen"
+      }
+    ],
+    "lesson-t21-detail-biotechnology": [
+      {
+        "kind": "flow",
+        "title": "How yeast makes bread rise",
+        "caption": "Anaerobic respiration by yeast produces carbon dioxide bubbles that make dough rise.",
+        "tier": "core",
+        "steps": ["Mix flour, water, yeast", "Leave somewhere warm", "Yeast respires anaerobically", "Carbon dioxide bubbles trapped", "Dough rises", "Baking kills yeast"]
+      },
+      {
+        "kind": "graph",
+        "title": "Pectinase and temperature",
+        "caption": "A sketch of juice volume rising to an optimum temperature, then falling as the enzyme is denatured.",
+        "tier": "core",
+        "x": "Temperature",
+        "y": "Volume of juice",
+        "shape": "peak",
+        "marks": [[0.5, "Optimum"], [0.85, "Enzyme denatured"]]
+      }
+    ],
+    "lesson-t21-detail-industrial": [
+      {
+        "kind": "equation",
+        "title": "Making lactose-free milk",
+        "caption": "Lactase breaks lactose down into two simpler sugars, so the milk no longer contains lactose.",
+        "tier": "supplement",
+        "lhs": ["Lactose"],
+        "rhs": ["Glucose", "Galactose"],
+        "over": "lactase"
+      },
+      {
+        "kind": "cell",
+        "title": "Features of a bacterium used in biotechnology",
+        "caption": "A bacterial cell, highlighting the plasmids used to carry new genes.",
+        "tier": "supplement",
+        "cellType": "bacterium",
+        "labels": ["Plasmid", "Circular DNA", "Cell wall", "Cell membrane"]
+      }
+    ],
+    "lesson-gis-y10-biotech-intro": [
+      {
+        "kind": "compare",
+        "title": "Biological and non-biological washing powders",
+        "caption": "Enzymes let biological powders digest stains at lower temperatures.",
+        "tier": "core",
+        "left": { "title": "Biological", "items": ["Contains enzymes", "Digests protein, fat stains", "Works at lower temperatures"] },
+        "right": { "title": "Non-biological", "items": ["No enzymes", "Detergent only", "Needs hotter wash"] }
+      }
+    ],
+    "lesson-gis-y10-fermenters": [
+      {
+        "kind": "gis",
+        "title": "An industrial fermenter",
+        "caption": "Labelled fermenter showing the water jacket, stirrer, air supply, probes and inlets.",
+        "tier": "supplement",
+        "key": "fermenter"
+      },
+      {
+        "kind": "flow",
+        "title": "Making a product in a fermenter",
+        "caption": "The outline of a production run, from sterilising the vessel to purifying the product.",
+        "tier": "supplement",
+        "steps": ["Sterilise with steam", "Add sterile nutrients", "Add chosen microorganism", "Control conditions", "Extract and purify product"]
+      }
+    ],
+    "lesson-t21-detail-gm": [
+      {
+        "kind": "flow",
+        "title": "Bacteria making a human protein",
+        "caption": "The six stages of genetic modification required by the syllabus, in order.",
+        "tier": "supplement",
+        "steps": ["Cut out gene: restriction enzyme", "Cut plasmid, same enzyme", "Join with DNA ligase", "Insert into bacteria", "Bacteria multiply", "Gene expressed, protein made"]
+      }
+    ],
+    "lesson-gis-y10-genetic-modification": [
+      {
+        "kind": "compare",
+        "title": "Selective breeding and genetic modification",
+        "caption": "Both change the features of organisms, but genetic modification works on individual genes.",
+        "tier": "core",
+        "left": { "title": "Selective breeding", "items": ["Many generations", "Genes within one species", "Many genes together"] },
+        "right": { "title": "Genetic modification", "items": ["Faster", "Genes from other species", "Individual genes"] }
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t21": ["biotechnology", "microorganisms", "yeast", "anaerobic respiration", "genetic modification", "ethanol", "carbon dioxide", "bacteria", "complex molecules", "reproduce rapidly", "pectinase", "insulin"],
+    "lesson-t21-detail-biotechnology": ["anaerobic respiration", "ethanol", "biofuel", "carbon dioxide", "pectinase", "pectin", "biological washing powders", "proteases", "lipases", "genetic modification", "control", "optimum temperature"],
+    "lesson-t21-detail-industrial": ["lactase", "lactose", "glucose and galactose", "plasmids", "ethical concerns", "fermenter", "insulin", "penicillin", "mycoprotein", "denature", "vector"],
+    "lesson-gis-y10-biotech-intro": ["reproduce rapidly", "complex molecules", "plasmids", "anaerobic respiration", "biofuels", "pectinase", "proteases", "lipases", "lactase", "lactose-free milk", "lactose intolerant", "amylases"],
+    "lesson-gis-y10-fermenters": ["fermenters", "insulin", "penicillin", "mycoprotein", "temperature", "pH", "oxygen", "nutrient supply", "waste products", "sterile", "aerobic respiration", "water jacket"],
+    "lesson-t21-detail-gm": ["restriction enzymes", "sticky ends", "plasmid", "DNA ligase", "recombinant", "complementary", "expressed", "soya", "maize", "rice"],
+    "lesson-gis-y10-genetic-modification": ["genetic modification", "restriction enzyme", "sticky ends", "plasmid", "DNA ligase", "recombinant plasmid", "herbicides", "insect pests", "golden rice", "vitamin A", "soya", "maize", "selective breeding"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y10-fermenters",
+      "title": "Inside a fermenter",
+      "scenes": [
+        { "kind": "title", "say": "A fermenter is a huge sealed vessel for growing microorganisms. Keeping conditions just right lets bacteria and fungi make useful products in enormous quantities.", "title": "Fermenters", "sub": "Extended content" },
+        { "kind": "list", "say": "Three products in the syllabus come from fermenters: insulin from genetically modified bacteria, the antibiotic penicillin from a fungus, and mycoprotein, a protein-rich food made from a fungus.", "items": ["Insulin: bacteria", "Penicillin: fungus", "Mycoprotein: fungus"] },
+        { "kind": "graph", "say": "Temperature is controlled with a water jacket. Respiring cells release heat, and if the temperature rises too far above the optimum, their enzymes are denatured.", "x": "Temperature", "y": "Rate of growth", "shape": "peak", "marks": [[0.5, "Optimum"], [0.85, "Enzymes denatured"]] },
+        { "kind": "list", "say": "A probe monitors pH, and acid or alkali is added to keep it at the optimum for enzymes. Waste products that could change the pH are removed.", "items": ["pH probe", "Acid or alkali added", "Waste removed"] },
+        { "kind": "list", "say": "Sterile air is bubbled in to supply oxygen for aerobic respiration, and a stirrer spreads oxygen, nutrients and heat evenly through the whole culture.", "items": ["Sterile air in", "Oxygen for respiration", "Stirrer mixes contents"] },
+        { "kind": "list", "say": "The nutrient supply provides glucose for energy and a nitrogen source for making proteins. Without fresh nutrients, growth would slow and then stop.", "items": ["Glucose for energy", "Nitrogen source", "Growth continues"] },
+        { "kind": "flow", "say": "Everything starts sterile. Steam cleans the vessel, so no other microorganisms compete for nutrients or contaminate the product, which is finally extracted and purified.", "steps": ["Sterilise", "Add nutrients", "Add microorganism", "Control conditions", "Extract product"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t21-detail-biotechnology",
+      "title": "Yeast and enzymes at work",
+      "scenes": [
+        { "kind": "title", "say": "Some of the oldest biotechnology happens in a kitchen. Yeast makes bread rise, and enzymes help to produce fruit juice and clean our clothes.", "title": "Yeast and useful enzymes", "sub": "Cambridge IGCSE Biology, topic 21" },
+        { "kind": "equation", "say": "Without oxygen, yeast respires anaerobically. It breaks glucose down into ethanol and carbon dioxide, releasing a little energy for the yeast to live and reproduce.", "lhs": ["Glucose"], "rhs": ["Ethanol", "Carbon dioxide"], "over": "yeast, no oxygen" },
+        { "kind": "flow", "say": "In bread-making, carbon dioxide is the useful product. Its bubbles are trapped in the dough, which rises. Baking then kills the yeast and evaporates the ethanol.", "steps": ["Dough kept warm", "Yeast respires", "Gas bubbles trapped", "Dough rises", "Baked"] },
+        { "kind": "flow", "say": "For biofuel, ethanol is the useful product. Yeast ferments sugar from crops such as sugar cane or maize, and the ethanol is separated and burned as fuel.", "steps": ["Sugar from crops", "Yeast added", "Ethanol made", "Ethanol separated", "Used as fuel"] },
+        { "kind": "compare", "say": "Pectinase breaks down pectin in plant cell walls. Fruit pulp treated with pectinase releases a larger volume of juice, and the juice is clearer.", "left": { "title": "No pectinase", "items": ["Less juice", "Cloudy juice"] }, "right": { "title": "With pectinase", "items": ["More juice", "Clearer juice"] } },
+        { "kind": "list", "say": "Biological washing powders contain enzymes. Proteases digest protein stains and lipases digest fat stains into small soluble molecules that wash away.", "items": ["Proteases: protein stains", "Lipases: fat stains", "Products wash away"] },
+        { "kind": "graph", "say": "To investigate, wash identical stained cloths at a range of temperatures. Stain removal improves to an optimum, then falls as the enzymes are denatured.", "x": "Temperature", "y": "Stain removed", "shape": "peak", "marks": [[0.45, "Optimum"], [0.85, "Denatured"]] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t21-detail-gm",
+      "title": "Teaching bacteria to make a human protein",
+      "scenes": [
+        { "kind": "title", "say": "Bacteria can be given a human gene and then make the human protein it codes for. This film follows the six stages, using insulin as the example.", "title": "Genetic modification of bacteria", "sub": "Extended content" },
+        { "kind": "flow", "say": "First, the DNA of the human insulin gene is isolated. A restriction enzyme cuts it out, leaving short single-stranded sections called sticky ends.", "steps": ["Human DNA", "Restriction enzyme cuts", "Gene with sticky ends"] },
+        { "kind": "cell", "say": "Next, a plasmid, a small circle of DNA from a bacterium, is cut open with the same restriction enzyme. This gives sticky ends complementary to the gene's.", "cellType": "bacterium", "labels": ["Plasmid", "Circular DNA"] },
+        { "kind": "equation", "say": "The complementary sticky ends pair up, and DNA ligase joins the gene into the plasmid. The result is a recombinant plasmid containing human DNA.", "lhs": ["Human gene", "Cut plasmid"], "rhs": ["Recombinant plasmid"], "over": "DNA ligase" },
+        { "kind": "flow", "say": "The recombinant plasmids are inserted into bacteria. Each bacterium that takes one up now carries the human insulin gene.", "steps": ["Recombinant plasmids", "Inserted into bacteria", "Bacteria carry gene"] },
+        { "kind": "bars", "say": "The bacteria multiply rapidly, and their plasmids are copied each time they divide. Numbers double each generation, and every new cell carries the gene.", "items": [["Start", 1], ["Generation 5", 32], ["Generation 10", 1024]], "unit": "bacteria" },
+        { "kind": "flow", "say": "Finally the bacteria express the human gene, making human insulin. Grown in a fermenter, they produce large amounts that are extracted and purified to treat diabetes.", "steps": ["Gene expressed", "Insulin made", "Extracted and purified"] }
+      ]
+    }
+  ]
+}

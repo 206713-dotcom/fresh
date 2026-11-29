@@ -1,0 +1,97 @@
+{
+  "topic": "t10",
+  "subtopics": {
+    "10.1": {
+      "points": [
+        {
+          "t": "A pathogen is a disease-causing organism; a transmissible disease is one in which the pathogen can be passed from one host to another.",
+          "tier": "core",
+          "obj": [
+            "10.1.1",
+            "10.1.2"
+          ]
+        },
+        {
+          "t": "Pathogens are transmitted by direct contact, including through blood and other body fluids, or indirectly from contaminated surfaces, food, animals and air.",
+          "tier": "core",
+          "obj": [
+            "10.1.3"
+          ]
+        },
+        {
+          "t": "Body defences include skin as a barrier, hairs in the nose and mucus to trap pathogens, stomach acid to kill them, and white blood cells.",
+          "tier": "core",
+          "obj": [
+            "10.1.4"
+          ]
+        },
+        {
+          "t": "A clean water supply, hygienic food preparation, good personal hygiene, waste disposal and sewage treatment all reduce contact with pathogens and so control the spread of disease.",
+          "tier": "core",
+          "obj": [
+            "10.1.5"
+          ]
+        },
+        {
+          "t": "Active immunity is defence against a pathogen by antibody production in the body, gained after an infection or by vaccination; vaccinating most of a population controls the spread of disease.",
+          "tier": "supplement",
+          "obj": [
+            "10.1.6",
+            "10.1.10",
+            "10.1.12"
+          ]
+        },
+        {
+          "t": "Each pathogen has its own antigens with specific shapes; specific antibodies have complementary shapes that fit them, then destroy the pathogen directly or mark it for phagocytes.",
+          "tier": "supplement",
+          "obj": [
+            "10.1.7",
+            "10.1.8",
+            "10.1.9"
+          ]
+        },
+        {
+          "t": "In vaccination, weakened pathogens or their antigens are put into the body; lymphocytes respond by producing antibodies, and memory cells give long-term immunity.",
+          "tier": "supplement",
+          "obj": [
+            "10.1.11"
+          ]
+        },
+        {
+          "t": "Passive immunity is a short-term defence by antibodies acquired from another individual, including across the placenta and in breast milk; memory cells are not produced.",
+          "tier": "supplement",
+          "obj": [
+            "10.1.13",
+            "10.1.15"
+          ]
+        },
+        {
+          "t": "Breast-feeding matters because a newborn has met few pathogens and makes few antibodies of its own, so antibodies in breast milk protect it while its immune system develops.",
+          "tier": "supplement",
+          "obj": [
+            "10.1.14"
+          ]
+        },
+        {
+          "t": "Cholera is caused by a bacterium in contaminated water; its toxin causes chloride ion secretion into the small intestine, so water follows by osmosis, causing diarrhoea, dehydration and ion loss.",
+          "tier": "supplement",
+          "obj": [
+            "10.1.16",
+            "10.1.17"
+          ]
+        }
+      ],
+      "terms": [
+        "pathogen",
+        "transmissible disease",
+        "antigens",
+        "antibodies",
+        "active immunity",
+        "memory cells",
+        "passive immunity",
+        "cholera"
+      ],
+      "watch": "Antibodies are proteins, not cells. Passive immunity is short-term because no memory cells are made, and vaccines contain antigens, not antibodies."
+    }
+  }
+}

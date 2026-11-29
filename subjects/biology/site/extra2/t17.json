@@ -1,0 +1,416 @@
+{
+  "topic": "t17",
+  "objectives": {
+    "17.1.1": ["lesson-t17-detail-genes", "lesson-gis-y11-dna-protein", "lesson-t17"],
+    "17.1.2": ["lesson-t17-detail-genes", "lesson-gis-y11-dna-protein", "lesson-t17"],
+    "17.1.3": ["lesson-t17-detail-genes", "lesson-gis-y11-dna-protein", "lesson-t17"],
+    "17.1.4": ["lesson-t17", "lesson-t17-detail-extended-genetics", "lesson-gis-y11-genetic-diagrams"],
+    "17.1.5": ["lesson-gis-y11-dna-protein", "lesson-t17-detail-extended-genetics"],
+    "17.1.6": ["lesson-gis-y11-dna-protein", "lesson-t17-detail-extended-genetics"],
+    "17.1.7": ["lesson-gis-y11-dna-protein", "lesson-t17-detail-extended-genetics"],
+    "17.1.8": ["lesson-gis-y11-dna-protein", "lesson-t17-detail-extended-genetics"],
+    "17.1.9": ["lesson-gis-y11-dna-protein", "lesson-t17-detail-extended-genetics"],
+    "17.1.10": ["lesson-t17-detail-genes", "lesson-gis-y11-mitosis-meiosis"],
+    "17.1.11": ["lesson-t17-detail-genes", "lesson-gis-y11-mitosis-meiosis"],
+    "17.1.12": ["lesson-t17-detail-genes", "lesson-gis-y11-mitosis-meiosis"],
+    "17.2.1": ["lesson-gis-y11-mitosis-meiosis", "lesson-t17-detail-genes"],
+    "17.2.2": ["lesson-gis-y11-mitosis-meiosis", "lesson-t17-detail-genes"],
+    "17.2.3": ["lesson-gis-y11-mitosis-meiosis", "lesson-t17-detail-genes"],
+    "17.2.4": ["lesson-gis-y11-mitosis-meiosis", "lesson-t17-detail-genes"],
+    "17.2.5": ["lesson-gis-y11-mitosis-meiosis"],
+    "17.3.1": ["lesson-gis-y11-mitosis-meiosis", "lesson-t17-detail-genes"],
+    "17.3.2": ["lesson-gis-y11-mitosis-meiosis", "lesson-t17-detail-genes"],
+    "17.4.1": ["lesson-gis-y11-genetic-diagrams", "lesson-t17"],
+    "17.4.2": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes", "lesson-t17"],
+    "17.4.3": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes", "lesson-t17"],
+    "17.4.4": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes", "lesson-t17"],
+    "17.4.5": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes"],
+    "17.4.6": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes", "lesson-t17"],
+    "17.4.7": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes"],
+    "17.4.8": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes", "lesson-t17"],
+    "17.4.9": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-genes", "lesson-t17"],
+    "17.4.10": ["lesson-t17-detail-crosses", "lesson-gis-y11-genetic-diagrams"],
+    "17.4.11": ["lesson-t17-detail-crosses", "lesson-gis-y11-genetic-diagrams"],
+    "17.4.12": ["lesson-t17-detail-crosses", "lesson-gis-y11-genetic-diagrams", "lesson-t17"],
+    "17.4.13": ["lesson-gis-y11-genetic-diagrams", "lesson-t17-detail-extended-genetics"],
+    "17.4.14": ["lesson-gis-y11-codominance", "lesson-t17-detail-extended-genetics"],
+    "17.4.15": ["lesson-gis-y11-codominance", "lesson-t17-detail-extended-genetics"],
+    "17.4.16": ["lesson-gis-y11-codominance", "lesson-t17-detail-extended-genetics"],
+    "17.4.17": ["lesson-gis-y11-codominance", "lesson-t17-detail-extended-genetics"],
+    "17.4.18": ["lesson-gis-y11-codominance", "lesson-t17-detail-extended-genetics"]
+  },
+  "notes": {
+    "lesson-t17-detail-extended-genetics": [
+      {
+        "h": "Worked cross: colour blindness in a family",
+        "tier": "supplement",
+        "obj": ["17.4.18", "17.4.17"],
+        "p": [
+          "Let Xᴺ be an X chromosome carrying the allele for normal vision and Xⁿ an X chromosome carrying the allele for red-green colour blindness; the Y chromosome carries neither. A carrier mother, XᴺXⁿ, has normal vision. A father with normal vision is XᴺY. The mother's eggs are Xᴺ or Xⁿ; the father's sperm are Xᴺ or Y.",
+          "Combining the gametes gives XᴺXᴺ (girl, normal vision), XᴺXⁿ (girl, normal vision, carrier), XᴺY (boy, normal vision) and XⁿY (boy, colour blind). The phenotypic ratio is 3 normal vision : 1 colour blind, and every affected child is a son. Each son has a 1 in 2 chance of being colour blind, but no daughter is affected.",
+          "Now reverse it: a colour-blind father, XⁿY, and a mother who is homozygous for normal vision, XᴺXᴺ. All the sons are XᴺY with normal vision, because a son receives his X chromosome from his mother. All the daughters are XᴺXⁿ carriers. This sex-linked pattern explains why the condition can seem to skip a generation."
+        ]
+      }
+    ],
+    "lesson-gis-y11-codominance": [
+      {
+        "h": "Worked crosses with codominant alleles",
+        "tier": "supplement",
+        "obj": ["17.4.18", "17.4.15", "17.4.14"],
+        "p": [
+          "A man with blood group AB has the genotype IᴬIᴮ, and a woman with blood group O must be IᵒIᵒ. His gametes carry Iᴬ or Iᴮ; hers all carry Iᵒ. The offspring are IᴬIᵒ and IᴮIᵒ in equal numbers, so the phenotypic ratio is 1 group A : 1 group B. None of their children can have group AB or group O, which is the kind of conclusion examiners ask you to justify with a genetic diagram.",
+          "If two group AB parents (IᴬIᴮ × IᴬIᴮ) have children, the Punnett square gives IᴬIᴬ, IᴬIᴮ, IᴬIᴮ and IᴮIᴮ. The phenotypic ratio is 1 group A : 2 group AB : 1 group B. A 1:2:1 phenotypic ratio from two heterozygous parents is a sign of codominance: because both alleles contribute to the phenotype, the heterozygote has its own phenotype instead of looking like one of the homozygotes."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t17": [
+      {
+        "title": "How sex is inherited",
+        "headers": ["Mother's egg", "Father's sperm: X", "Father's sperm: Y"],
+        "rows": [
+          ["X", "XX (girl)", "XY (boy)"],
+          ["X", "XX (girl)", "XY (boy)"]
+        ],
+        "tier": "core",
+        "note": "Each child has a 1 in 2 (50%) chance of being a boy."
+      }
+    ],
+    "lesson-t17-detail-genes": [
+      {
+        "title": "Chromosome, DNA, gene and allele",
+        "headers": ["Term", "Meaning", "Example"],
+        "rows": [
+          ["Chromosome", "Long DNA molecule carrying many genes", "46 in a human body cell"],
+          ["DNA", "Molecule that holds genetic information", "Found in the nucleus"],
+          ["Gene", "Length of DNA that codes for a protein", "The ABO blood group gene"],
+          ["Allele", "Alternative form of a gene", "Iᴬ, Iᴮ or Iᵒ"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Haploid and diploid nuclei",
+        "headers": ["Feature", "Haploid", "Diploid"],
+        "rows": [
+          ["Sets of chromosomes", "One", "Two"],
+          ["Human number", "23", "46 (23 pairs)"],
+          ["Found in", "Gametes", "Body cells and the zygote"],
+          ["Fruit fly number", "4", "8"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-t17-detail-crosses": [
+      {
+        "title": "Which cross gives which ratio",
+        "headers": ["Parents", "Offspring genotypes", "Phenotype ratio"],
+        "rows": [
+          ["AA × aa", "All Aa", "All dominant"],
+          ["Aa × Aa", "1 AA : 2 Aa : 1 aa", "3 dominant : 1 recessive"],
+          ["Aa × aa", "1 Aa : 1 aa", "1 dominant : 1 recessive"],
+          ["AA × Aa", "1 AA : 1 Aa", "All dominant"],
+          ["aa × aa", "All aa", "All recessive"]
+        ],
+        "tier": "core",
+        "note": "Work backwards from offspring ratios to find parent genotypes."
+      },
+      {
+        "title": "Punnett square for Aa × Aa",
+        "headers": ["Gametes", "A", "a"],
+        "rows": [
+          ["A", "AA", "Aa"],
+          ["a", "Aa", "aa"]
+        ],
+        "tier": "core",
+        "note": "Three genotypes appear: AA, Aa and aa."
+      }
+    ],
+    "lesson-t17-detail-extended-genetics": [
+      {
+        "title": "Test cross outcomes",
+        "headers": ["Unknown parent", "Cross", "Expected offspring"],
+        "rows": [
+          ["Homozygous dominant (AA)", "AA × aa", "All dominant phenotype"],
+          ["Heterozygous (Aa)", "Aa × aa", "1 dominant : 1 recessive"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "How a protein is made",
+        "headers": ["Stage", "Where"],
+        "rows": [
+          ["The gene stays put", "Nucleus"],
+          ["mRNA copy of the gene is made", "Nucleus"],
+          ["mRNA moves out", "Nucleus to cytoplasm"],
+          ["mRNA passes through a ribosome", "Cytoplasm"],
+          ["Amino acids joined in the order set by mRNA bases", "Ribosome"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-mitosis-meiosis": [
+      {
+        "title": "Mitosis and meiosis compared",
+        "headers": ["Feature", "Mitosis", "Meiosis"],
+        "rows": [
+          ["Type of division", "Nuclear division", "Reduction division"],
+          ["Chromosome number", "Kept the same", "Halved: diploid to haploid"],
+          ["Daughter cells", "Genetically identical", "Genetically different"],
+          ["Used for", "Growth, repair, replacement, asexual reproduction", "Producing gametes"],
+          ["Where in humans", "Throughout the body", "Testes and ovaries"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Roles of mitosis",
+        "headers": ["Role", "Example"],
+        "rows": [
+          ["Growth", "Cells dividing at root and shoot tips"],
+          ["Repair of damaged tissues", "A cut in the skin healing"],
+          ["Replacement of cells", "New blood cells from bone marrow stem cells"],
+          ["Asexual reproduction", "A potato tuber growing a new plant"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-dna-protein": [
+      {
+        "title": "Proteins through which DNA controls the cell",
+        "headers": ["Protein type", "Example", "Job"],
+        "rows": [
+          ["Enzymes", "Amylase", "Catalyse reactions"],
+          ["Membrane carriers", "Carriers in active transport", "Move substances across membranes"],
+          ["Receptors", "Neurotransmitter receptors at a synapse", "Bind the neurotransmitter"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Same genes, different proteins",
+        "headers": ["Cell", "Gene expressed", "Gene present but not expressed"],
+        "rows": [
+          ["Salivary gland cell", "Amylase", "Haemoglobin"],
+          ["Developing red blood cell", "Haemoglobin", "Amylase"],
+          ["Insulin-secreting pancreas cell", "Insulin", "Haemoglobin"]
+        ],
+        "tier": "supplement",
+        "note": "Each cell makes only the proteins it needs."
+      }
+    ],
+    "lesson-gis-y11-genetic-diagrams": [
+      {
+        "title": "Genetic terms with examples",
+        "headers": ["Term", "Meaning", "Example"],
+        "rows": [
+          ["Genotype", "The alleles present", "Tt"],
+          ["Phenotype", "The observable features", "Tall"],
+          ["Homozygous", "Two identical alleles", "TT or tt"],
+          ["Heterozygous", "Two different alleles", "Tt"],
+          ["Dominant", "Expressed if present", "T"],
+          ["Recessive", "Expressed only if no dominant allele", "t"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Test crosses on two tall plants (example data)",
+        "headers": ["Tall plant tested", "Tall offspring", "Short offspring", "Conclusion"],
+        "rows": [
+          ["Plant X", "48", "0", "Probably homozygous (TT)"],
+          ["Plant Y", "26", "23", "Heterozygous (Tt)"]
+        ],
+        "tier": "supplement",
+        "note": "Example data. Each tall plant was crossed with a short (tt) plant."
+      }
+    ],
+    "lesson-gis-y11-codominance": [
+      {
+        "title": "ABO blood groups",
+        "headers": ["Blood group (phenotype)", "Possible genotypes"],
+        "rows": [
+          ["A", "IᴬIᴬ or IᴬIᵒ"],
+          ["B", "IᴮIᴮ or IᴮIᵒ"],
+          ["AB", "IᴬIᴮ"],
+          ["O", "IᵒIᵒ"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Carrier mother × father with normal vision",
+        "headers": ["Mother's egg", "Father's sperm: Xᴺ", "Father's sperm: Y"],
+        "rows": [
+          ["Xᴺ", "XᴺXᴺ girl, normal", "XᴺY boy, normal"],
+          ["Xⁿ", "XᴺXⁿ girl, carrier", "XⁿY boy, colour blind"]
+        ],
+        "tier": "supplement",
+        "note": "Xⁿ carries the recessive allele for red-green colour blindness."
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t17": [
+      {
+        "kind": "compare",
+        "title": "Sex chromosomes",
+        "caption": "Females are XX and males are XY, so the sperm decides the sex of the child.",
+        "tier": "core",
+        "left": { "title": "Female", "items": ["XX", "Every egg carries X"] },
+        "right": { "title": "Male", "items": ["XY", "Half of sperm X", "Half of sperm Y"] }
+      }
+    ],
+    "lesson-t17-detail-genes": [
+      {
+        "kind": "flow",
+        "title": "From nucleus to protein",
+        "caption": "How chromosomes, DNA, genes and proteins are related.",
+        "tier": "core",
+        "steps": ["Nucleus contains chromosomes", "Chromosome is DNA", "DNA contains genes", "Gene codes for protein"]
+      }
+    ],
+    "lesson-t17-detail-crosses": [
+      {
+        "kind": "flow",
+        "title": "Setting out a genetic diagram",
+        "caption": "The stages examiners expect to see in every monohybrid cross.",
+        "tier": "core",
+        "steps": ["Parent phenotypes", "Parent genotypes", "Gametes, circled", "Punnett square", "Offspring ratio"]
+      },
+      {
+        "kind": "bars",
+        "title": "Expected offspring of Aa × Aa",
+        "caption": "On average, one AA, two Aa and one aa in every four offspring.",
+        "tier": "core",
+        "items": [["AA", 1], ["Aa", 2], ["aa", 1]],
+        "unit": "offspring out of 4"
+      }
+    ],
+    "lesson-t17-detail-extended-genetics": [
+      {
+        "kind": "flow",
+        "title": "Making a protein",
+        "caption": "The gene stays in the nucleus while an mRNA copy is used at a ribosome.",
+        "tier": "supplement",
+        "steps": ["Gene in nucleus", "mRNA copy made", "mRNA to cytoplasm", "Passes through ribosome", "Amino acids joined"]
+      }
+    ],
+    "lesson-gis-y11-mitosis-meiosis": [
+      {
+        "kind": "compare",
+        "title": "Mitosis v meiosis",
+        "caption": "Mitosis keeps the chromosome number; meiosis halves it to make gametes.",
+        "tier": "supplement",
+        "left": { "title": "Mitosis", "items": ["Two identical cells", "Diploid stays diploid", "Growth and repair"] },
+        "right": { "title": "Meiosis", "items": ["Four different cells", "Diploid to haploid", "Makes gametes"] }
+      },
+      {
+        "kind": "flow",
+        "title": "What happens in mitosis",
+        "caption": "Chromosomes are copied exactly, then the copies separate into two nuclei.",
+        "tier": "supplement",
+        "steps": ["Chromosomes copied exactly", "Copies separate", "Two nuclei form", "Identical daughter cells"]
+      }
+    ],
+    "lesson-gis-y11-dna-protein": [
+      {
+        "kind": "gis",
+        "key": "dna",
+        "title": "The DNA double helix",
+        "caption": "Two strands held together by pairs of bases: A with T, C with G.",
+        "tier": "supplement"
+      },
+      {
+        "kind": "flow",
+        "title": "From bases to function",
+        "caption": "The base sequence of a gene decides what the protein can do.",
+        "tier": "supplement",
+        "steps": ["Base sequence of gene", "Amino acid sequence", "Protein shape", "Protein function"]
+      }
+    ],
+    "lesson-gis-y11-genetic-diagrams": [
+      {
+        "kind": "flow",
+        "title": "Pure-breeding parents to the F2",
+        "caption": "A hidden recessive allele reappears when two heterozygotes are crossed.",
+        "tier": "core",
+        "steps": ["TT × tt", "F1: all Tt, tall", "Tt × Tt", "3 tall : 1 short"]
+      },
+      {
+        "kind": "compare",
+        "title": "Reading a test cross",
+        "caption": "Crossing with tt reveals whether a tall plant is TT or Tt.",
+        "tier": "supplement",
+        "left": { "title": "Unknown is TT", "items": ["TT × tt", "All Tt", "All tall"] },
+        "right": { "title": "Unknown is Tt", "items": ["Tt × tt", "Tt and tt", "1 tall : 1 short"] }
+      }
+    ],
+    "lesson-gis-y11-codominance": [
+      {
+        "kind": "bars",
+        "title": "Expected offspring of IᴬIᴮ × IᴬIᴮ",
+        "caption": "Codominance gives a 1 : 2 : 1 ratio of blood groups A, AB and B.",
+        "tier": "supplement",
+        "items": [["Group A", 1], ["Group AB", 2], ["Group B", 1]],
+        "unit": "offspring out of 4"
+      },
+      {
+        "kind": "compare",
+        "title": "Why more males are colour blind",
+        "caption": "Males have one X chromosome, so a single recessive allele is expressed.",
+        "tier": "supplement",
+        "left": { "title": "Males (XY)", "items": ["One X chromosome", "One recessive allele enough", "Affected more often"] },
+        "right": { "title": "Females (XX)", "items": ["Two X chromosomes", "Need two recessive alleles", "Often carriers"] }
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t17": ["genes", "alleles", "DNA", "X chromosome", "genotype", "phenotype", "homozygous", "heterozygous", "dominant", "recessive", "genetic diagram"],
+    "lesson-t17-detail-genes": ["chromosomes", "DNA", "gene", "allele", "diploid", "haploid", "mitosis", "meiosis", "genotype", "phenotype", "pure-breeding", "homozygous", "heterozygous"],
+    "lesson-t17-detail-crosses": ["Punnett square", "gametes", "genotypic ratio", "phenotypic ratio", "probability", "pedigree", "carriers", "heterozygous", "recessive", "dominant", "genotype"],
+    "lesson-t17-detail-extended-genetics": ["mRNA", "ribosome", "amino acids", "bases", "heterozygote", "homozygous recessive", "codominance", "sex-linked", "carrier", "phenotypic ratio", "enzymes", "expressed"],
+    "lesson-gis-y11-mitosis-meiosis": ["mitosis", "meiosis", "genetically identical", "reduction division", "haploid", "diploid", "stem cells", "gametes", "growth", "repair", "unspecialised"],
+    "lesson-gis-y11-dna-protein": ["chromosome", "DNA", "gene", "allele", "double helix", "bases", "amino acids", "mRNA", "ribosome", "protein", "expressed", "enzymes", "receptors"],
+    "lesson-gis-y11-genetic-diagrams": ["inheritance", "genotype", "phenotype", "homozygous", "heterozygous", "dominant", "recessive", "pure-breeding", "Punnett square", "test cross", "gametes", "F1"],
+    "lesson-gis-y11-codominance": ["codominance", "heterozygous", "ABO blood groups", "phenotype", "sex-linked", "sex chromosome", "red-green colour blindness", "X chromosome", "recessive", "carrier", "genetic diagram", "Punnett square"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-t17-detail-crosses",
+      "title": "Reading a family tree",
+      "scenes": [
+        { "kind": "title", "say": "Pedigree diagrams show how a characteristic passes through a family. In this film we learn to read the symbols and work out genotypes, step by step.", "title": "Reading a pedigree", "sub": "Genotypes from family trees" },
+        { "kind": "list", "say": "First, the key. Squares are usually males and circles females. Shaded symbols show affected individuals. A horizontal line joins parents, and a vertical line leads down to their children.", "items": ["Square: male", "Circle: female", "Shaded: affected", "Lines: parents, children"] },
+        { "kind": "flow", "say": "Look for two unaffected parents with an affected child. The allele causing the condition must be recessive, and both parents must be heterozygous, carrying it without showing it.", "steps": ["Two unaffected parents", "Affected child", "Condition is recessive", "Both parents heterozygous"] },
+        { "kind": "compare", "say": "Anyone affected by a recessive condition must be dd. An unaffected person could be DD or Dd, so check their parents and children before deciding.", "left": { "title": "Affected", "items": ["Genotype dd", "Always certain"] }, "right": { "title": "Unaffected", "items": ["DD or Dd", "Check relatives"] } },
+        { "kind": "bars", "say": "For two heterozygous parents, Dd crossed with Dd, each child has a one in four chance of DD, two in four of Dd, and one in four of dd.", "items": [["DD", 1], ["Dd", 2], ["dd", 1]], "unit": "chances in 4" },
+        { "kind": "list", "say": "So each child of these parents has a one in four, or 25 percent, chance of being affected. Each fertilisation is independent, so earlier children do not change this.", "items": ["Affected: 1 in 4", "Unaffected: 3 in 4", "Each child independent"] },
+        { "kind": "flow", "say": "To finish any pedigree question, read the key, find the telling family, decide which allele is recessive, write the certain genotypes first, then check every individual fits.", "steps": ["Read the key", "Find telling family", "Decide which is recessive", "Write certain genotypes", "Check every individual"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-genetic-diagrams",
+      "title": "Hidden alleles: pure-breeding and the test cross",
+      "scenes": [
+        { "kind": "title", "say": "A tall pea plant could be TT or Tt, and you cannot tell just by looking. This film shows how breeding experiments reveal the hidden alleles.", "title": "Hidden alleles", "sub": "Pure-breeding and test crosses" },
+        { "kind": "compare", "say": "Identical homozygous individuals bred together are pure-breeding: all their offspring look the same. Heterozygous individuals are not pure-breeding, because they pass on two different alleles.", "left": { "title": "Pure-breeding", "items": ["Homozygous", "TT or tt", "Offspring alike"] }, "right": { "title": "Not pure-breeding", "items": ["Heterozygous", "Tt", "Offspring vary"] } },
+        { "kind": "flow", "say": "Cross a pure-breeding tall plant, TT, with a pure-breeding short plant, tt. Every gamete combination gives Tt, so the whole first generation is tall.", "steps": ["TT × tt", "Gametes T and t", "F1 all Tt", "All tall"] },
+        { "kind": "bars", "say": "Now cross two of these Tt plants. The offspring are TT, Tt, Tt and tt, giving three tall to one short. The short feature reappears because its allele was hidden.", "items": [["Tall", 3], ["Short", 1]], "unit": "expected ratio" },
+        { "kind": "flow", "say": "That idea is behind the test cross. Cross the unknown tall plant with a homozygous recessive short plant, tt, then look at the phenotypes of the offspring.", "steps": ["Unknown tall plant", "Cross with tt", "Count offspring", "Compare phenotypes"] },
+        { "kind": "compare", "say": "If the unknown is TT, every offspring is Tt and tall. If it is Tt, about half the offspring are short, a one to one ratio.", "left": { "title": "If TT", "items": ["All offspring Tt", "All tall"] }, "right": { "title": "If Tt", "items": ["Half Tt, half tt", "1 tall : 1 short"] } },
+        { "kind": "list", "say": "Even one short offspring proves the tall parent is heterozygous. If all are tall, it is probably TT, but you need many offspring to be confident.", "items": ["Any short: Tt", "All tall: probably TT", "Use many offspring"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-codominance",
+      "title": "Blood groups and colour blindness",
+      "scenes": [
+        { "kind": "title", "say": "Not every gene follows simple dominance. In this film we work through two kinds of cross: codominant blood group alleles, and colour blindness carried on the X chromosome.", "title": "Beyond simple dominance", "sub": "Codominance and sex linkage" },
+        { "kind": "list", "say": "The ABO gene has three alleles. I A and I B are codominant, so both show in a heterozygote, and both are dominant to I O. This gives four blood groups.", "items": ["Iᴬ and Iᴮ codominant", "Iᵒ recessive", "Four blood groups"] },
+        { "kind": "compare", "say": "Group A can be I A I A or I A I O. Group AB has only one genotype, I A I B, and group O is always I O I O.", "left": { "title": "Group A", "items": ["IᴬIᴬ", "IᴬIᵒ"] }, "right": { "title": "Group AB", "items": ["IᴬIᴮ only"] } },
+        { "kind": "bars", "say": "Cross two group AB parents. The offspring are one A, two AB and one B, a one to two to one ratio, because the heterozygote shows both alleles.", "items": [["Group A", 1], ["Group AB", 2], ["Group B", 1]], "unit": "chances in 4" },
+        { "kind": "compare", "say": "Red-green colour blindness is sex-linked: the recessive allele is on the X chromosome. A male has only one X, so one recessive allele makes him colour blind.", "left": { "title": "Male XY", "items": ["One X", "One allele decides"] }, "right": { "title": "Female XX", "items": ["Two X", "Can be a carrier"] } },
+        { "kind": "list", "say": "Take a carrier mother and a father with normal vision. The mother makes eggs carrying either allele; the father makes sperm carrying either a normal X or a Y.", "items": ["XᴺXⁿ: carrier mother", "XᴺY: normal father", "Eggs: Xᴺ or Xⁿ", "Sperm: Xᴺ or Y"] },
+        { "kind": "bars", "say": "The offspring are two girls with normal vision, one of them a carrier, one boy with normal vision and one colour-blind boy. Only the sons can be affected.", "items": [["Normal girl", 2], ["Normal boy", 1], ["Colour-blind boy", 1]], "unit": "chances in 4" },
+        { "kind": "list", "say": "In sex-linkage crosses, write the alleles as superscripts on the X, leave the Y without one, and state both the sex and the phenotype of each offspring.", "items": ["Define the symbols", "Alleles on X only", "Give sex and phenotype"] }
+      ]
+    }
+  ]
+}

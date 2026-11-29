@@ -1,0 +1,75 @@
+{
+  "topic": "t07",
+  "subtopics": {
+    "7.1": {
+      "points": [
+        { "t": "A balanced diet provides all the nutrients in the right amounts and proportions, and enough energy, to meet a person's needs, which depend on age, sex and activity.", "tier": "core", "obj": ["7.1.1"] },
+        { "t": "Carbohydrates, from bread, rice, pasta and potatoes, are the main source of energy for respiration.", "tier": "core", "obj": ["7.1.2"] },
+        { "t": "Fats and oils, from butter, cooking oil, nuts and cheese, are a concentrated energy store, provide insulation and are used to build cell membranes.", "tier": "core", "obj": ["7.1.2"] },
+        { "t": "Proteins, from meat, fish, eggs and beans, provide amino acids for growth and repair of tissues and for making enzymes and antibodies.", "tier": "core", "obj": ["7.1.2"] },
+        { "t": "Vitamin C, from citrus fruit, is needed to make collagen for skin and connective tissue; vitamin D, from oily fish and sunlight on skin, helps the body absorb calcium.", "tier": "core", "obj": ["7.1.2"] },
+        { "t": "Calcium, from milk and cheese, is needed for strong bones and teeth; iron, from red meat and spinach, is needed to make haemoglobin in red blood cells.", "tier": "core", "obj": ["7.1.2"] },
+        { "t": "Fibre (roughage), from vegetables and wholegrain cereals, adds bulk so food moves along the gut and prevents constipation; water is a solvent and transport medium.", "tier": "core", "obj": ["7.1.2"] },
+        { "t": "Scurvy is caused by a lack of vitamin C; rickets is caused by a lack of vitamin D or calcium, making growing bones soft and weak.", "tier": "core", "obj": ["7.1.3"] }
+      ],
+      "terms": ["balanced diet", "carbohydrates", "proteins", "vitamin C", "vitamin D", "iron", "fibre", "rickets"],
+      "watch": "A balanced diet means correct proportions, not simply eating lots. Rickets comes from lack of vitamin D or calcium; scurvy from lack of vitamin C."
+    },
+    "7.2": {
+      "points": [
+        { "t": "The alimentary canal runs: mouth, oesophagus, stomach, small intestine (duodenum then ileum), large intestine (colon then rectum) and anus.", "tier": "core", "obj": ["7.2.1"] },
+        { "t": "The associated organs are the salivary glands, pancreas, liver and gall bladder; they release secretions into the canal, but food does not pass through them.", "tier": "core", "obj": ["7.2.1"] },
+        { "t": "Ingestion is the taking of substances, e.g. food and drink, into the body; digestion is the breakdown of food.", "tier": "core", "obj": ["7.2.2"] },
+        { "t": "Absorption is the movement of nutrients from the intestines into the blood; assimilation is the uptake and use of nutrients by cells.", "tier": "core", "obj": ["7.2.2"] },
+        { "t": "Egestion is the removal of undigested food from the body as faeces.", "tier": "core", "obj": ["7.2.2"] },
+        { "t": "The mouth ingests and chews food; the salivary glands release saliva containing amylase; the oesophagus carries food to the stomach by peristalsis.", "tier": "core", "obj": ["7.2.2"] },
+        { "t": "The stomach digests protein in acid; the pancreas secretes enzymes into the duodenum; the liver makes bile, which is stored in the gall bladder.", "tier": "core", "obj": ["7.2.2"] },
+        { "t": "The small intestine completes digestion and absorbs nutrients; the colon absorbs some water; the rectum stores faeces until egestion through the anus.", "tier": "core", "obj": ["7.2.2"] }
+      ],
+      "terms": ["alimentary canal", "ingestion", "digestion", "absorption", "assimilation", "egestion", "faeces", "peristalsis"],
+      "watch": "Egestion of faeces is not excretion: undigested food was never made by metabolism. Food never passes through the liver or pancreas."
+    },
+    "7.3": {
+      "points": [
+        { "t": "Physical digestion is the breakdown of food into smaller pieces without chemical change to the food molecules.", "tier": "core", "obj": ["7.3.1"] },
+        { "t": "Physical digestion increases the surface area of food for the action of enzymes in chemical digestion.", "tier": "core", "obj": ["7.3.2"] },
+        { "t": "Incisors are chisel-shaped front teeth for biting and cutting; canines are pointed teeth for gripping and tearing food.", "tier": "core", "obj": ["7.3.3", "7.3.5"] },
+        { "t": "Premolars and molars are broad back teeth with ridged surfaces that crush and grind food.", "tier": "core", "obj": ["7.3.3", "7.3.5"] },
+        { "t": "Enamel is the hard outer layer of the crown; beneath it lies dentine, then the pulp cavity containing nerves and blood vessels.", "tier": "core", "obj": ["7.3.4"] },
+        { "t": "Teeth are embedded in the jawbone and the gums, and cement covering the root helps hold each tooth in place.", "tier": "core", "obj": ["7.3.4"] },
+        { "t": "The muscular wall of the stomach contracts to churn food, breaking it into smaller pieces and mixing it with gastric juice.", "tier": "core", "obj": ["7.3.6"] },
+        { "t": "Bile emulsifies fats and oils, breaking large droplets into many small droplets, which increases the surface area for lipase in chemical digestion.", "tier": "supplement", "obj": ["7.3.7"] }
+      ],
+      "terms": ["physical digestion", "surface area", "incisors", "canines", "molars", "enamel", "dentine", "emulsifies"],
+      "watch": "Emulsification by bile is physical digestion: bile contains no enzymes and does not change fat molecules. Chewing does not change food molecules either."
+    },
+    "7.4": {
+      "points": [
+        { "t": "Chemical digestion is the breakdown of large insoluble molecules into small soluble molecules.", "tier": "core", "obj": ["7.4.1"] },
+        { "t": "Chemical digestion produces small soluble molecules that can be absorbed into the blood.", "tier": "core", "obj": ["7.4.2"] },
+        { "t": "Amylase breaks down starch to simple reducing sugars; proteases break down protein to amino acids; lipase breaks down fats and oils to fatty acids and glycerol.", "tier": "core", "obj": ["7.4.3"] },
+        { "t": "Amylase is secreted by the salivary glands and the pancreas, and acts in the mouth and the small intestine.", "tier": "core", "obj": ["7.4.4"] },
+        { "t": "Protease is secreted by the stomach and pancreas and acts in the stomach and small intestine; lipase is secreted by the pancreas and acts in the small intestine.", "tier": "core", "obj": ["7.4.4"] },
+        { "t": "Hydrochloric acid in gastric juice kills harmful microorganisms in food and provides an acidic pH for optimum enzyme activity.", "tier": "core", "obj": ["7.4.5"] },
+        { "t": "Amylase breaks down starch to maltose; maltase then breaks down maltose to glucose on the membranes of the epithelium lining the small intestine.", "tier": "supplement", "obj": ["7.4.6"] },
+        { "t": "Pepsin breaks down protein in the acidic conditions of the stomach; trypsin breaks down protein in the alkaline conditions of the small intestine.", "tier": "supplement", "obj": ["7.4.7"] },
+        { "t": "Bile is an alkaline mixture that neutralises the acidic mixture of food and gastric juices entering the duodenum, providing a suitable pH for enzyme action.", "tier": "supplement", "obj": ["7.4.8"] }
+      ],
+      "terms": ["chemical digestion", "amylase", "proteases", "lipase", "hydrochloric acid", "maltase", "pepsin", "trypsin"],
+      "watch": "Bile is not an enzyme: it emulsifies fats and neutralises stomach acid. Amylase produces maltose, not glucose; maltase finishes the job."
+    },
+    "7.5": {
+      "points": [
+        { "t": "The small intestine is the region where nutrients are absorbed into the blood.", "tier": "core", "obj": ["7.5.1"] },
+        { "t": "Most water is absorbed from the small intestine, but some is also absorbed from the colon.", "tier": "core", "obj": ["7.5.2"] },
+        { "t": "Villi are finger-like projections of the small intestine lining and microvilli are tiny folds on their epithelial cells; both greatly increase the internal surface area for absorption.", "tier": "supplement", "obj": ["7.5.3"] },
+        { "t": "A villus is covered by a single layer of epithelial cells with microvilli, and contains a network of blood capillaries around a central lacteal.", "tier": "supplement", "obj": ["7.5.4"] },
+        { "t": "The epithelium of a villus is only one cell thick, giving nutrients a short distance to diffuse into the blood.", "tier": "supplement", "obj": ["7.5.4"] },
+        { "t": "Capillaries absorb glucose and amino acids and carry them to the liver; the flowing blood maintains a steep concentration gradient for absorption.", "tier": "supplement", "obj": ["7.5.5"] },
+        { "t": "The lacteal absorbs fatty acids and glycerol, which are carried away in the lymph.", "tier": "supplement", "obj": ["7.5.5"] }
+      ],
+      "terms": ["small intestine", "colon", "villi", "microvilli", "surface area", "capillaries", "lacteal"],
+      "watch": "Nutrients are absorbed mainly in the small intestine, not the stomach. The lacteal takes up the products of fat digestion; capillaries take up glucose and amino acids."
+    }
+  }
+}

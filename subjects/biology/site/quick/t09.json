@@ -1,0 +1,65 @@
+{
+  "topic": "t09",
+  "subtopics": {
+    "9.1": {
+      "points": [
+        { "t": "The circulatory system is a system of blood vessels with a pump and valves to ensure one-way flow of blood.", "tier": "core", "obj": ["9.1.1"] },
+        { "t": "In the single circulation of a fish, blood passes through the heart once per complete circuit: heart, gills, body, then back to the heart.", "tier": "supplement", "obj": ["9.1.2"] },
+        { "t": "In a fish, blood loses pressure in the gill capillaries, so it flows to the rest of the body at low pressure.", "tier": "supplement", "obj": ["9.1.2"] },
+        { "t": "In the double circulation of a mammal, blood passes through the heart twice per complete circuit: once through the pulmonary circuit and once through the systemic circuit.", "tier": "supplement", "obj": ["9.1.3"] },
+        { "t": "The right side of the heart pumps deoxygenated blood to the lungs; the left side pumps oxygenated blood to the rest of the body.", "tier": "supplement", "obj": ["9.1.3"] },
+        { "t": "Double circulation lets blood return to the heart after the lungs to be pumped again, so it reaches the body at high pressure and flows faster.", "tier": "supplement", "obj": ["9.1.4"] },
+        { "t": "Lower pressure to the lungs protects the delicate lung capillaries, while high pressure to the body delivers oxygen and glucose quickly to respiring cells.", "tier": "supplement", "obj": ["9.1.4"] },
+        { "t": "Keeping oxygenated and deoxygenated blood separate means blood reaching the body tissues carries as much oxygen as possible.", "tier": "supplement", "obj": ["9.1.4"] }
+      ],
+      "terms": ["circulatory system", "valves", "one-way flow", "single circulation", "double circulation", "pulmonary", "systemic"],
+      "watch": "In double circulation blood passes through the heart twice in one complete circuit of the body, not because the heart beats twice."
+    },
+    "9.2": {
+      "points": [
+        { "t": "The mammalian heart has a muscular wall, a septum, left and right atria, left and right ventricles, one-way valves and coronary arteries on its surface.", "tier": "core", "obj": ["9.2.1"] },
+        { "t": "Blood is pumped away from the heart in arteries and returns to the heart in veins.", "tier": "core", "obj": ["9.2.2"] },
+        { "t": "Heart activity can be monitored by an ECG, by measuring pulse rate, and by listening to the sounds of the valves closing with a stethoscope.", "tier": "core", "obj": ["9.2.3"] },
+        { "t": "Physical activity increases heart rate; after exercise the rate gradually returns to the resting rate. Investigate by measuring pulse rate before, during and after exercise.", "tier": "core", "obj": ["9.2.4"] },
+        { "t": "Coronary heart disease is blockage of the coronary arteries, so heart muscle gets less oxygen. Risk factors: diet, lack of exercise, stress, smoking, genetic predisposition, age and sex.", "tier": "core", "obj": ["9.2.5"] },
+        { "t": "A diet low in saturated fat and salt, plus regular exercise, reduces the risk of coronary heart disease by lowering fatty deposits, blood pressure and body mass.", "tier": "core", "obj": ["9.2.6"] },
+        { "t": "Atrioventricular valves lie between the atria and ventricles; semilunar valves lie at the bases of the aorta and pulmonary artery. Both prevent backflow of blood.", "tier": "supplement", "obj": ["9.2.7"] },
+        { "t": "The left ventricle wall is thicker than the right because it pumps blood at higher pressure all round the body; atria have thinner walls than ventricles, pumping only into ventricles.", "tier": "supplement", "obj": ["9.2.8"] },
+        { "t": "The septum separates oxygenated blood in the left side from deoxygenated blood in the right side, so they do not mix.", "tier": "supplement", "obj": ["9.2.9"] },
+        { "t": "Atria contract to push blood into the ventricles; ventricles contract, closing atrioventricular valves and opening semilunar valves. Exercise raises heart rate to supply more oxygen and remove carbon dioxide.", "tier": "supplement", "obj": ["9.2.10", "9.2.11"] }
+      ],
+      "terms": ["septum", "atria", "ventricles", "coronary arteries", "coronary heart disease", "atrioventricular", "semilunar"],
+      "watch": "The left ventricle wall is thicker because it pumps blood all round the body at high pressure, not because it holds more blood."
+    },
+    "9.3": {
+      "points": [
+        { "t": "Arteries have thick, muscular, elastic walls and a narrow lumen; veins have thin walls, a wide lumen and valves; capillaries have walls one cell thick.", "tier": "core", "obj": ["9.3.1"] },
+        { "t": "Capillaries exchange substances between blood and tissues: they deliver oxygen and glucose to cells and remove carbon dioxide and other wastes.", "tier": "core", "obj": ["9.3.2"] },
+        { "t": "The vena cava brings blood back to the heart from the body; the aorta carries blood from the heart to the body.", "tier": "core", "obj": ["9.3.3"] },
+        { "t": "The pulmonary artery carries blood from the heart to the lungs; the pulmonary vein returns blood from the lungs to the heart.", "tier": "core", "obj": ["9.3.3"] },
+        { "t": "The renal artery carries blood to the kidney and the renal vein carries blood away from it.", "tier": "core", "obj": ["9.3.3"] },
+        { "t": "Arteries carry blood at high pressure, so thick muscular and elastic walls withstand it and recoil to keep blood flowing.", "tier": "supplement", "obj": ["9.3.4"] },
+        { "t": "Veins carry blood at low pressure, so thin walls are enough; a wide lumen reduces resistance and valves prevent backflow.", "tier": "supplement", "obj": ["9.3.4"] },
+        { "t": "Capillary walls are one cell thick, giving a short diffusion distance; capillaries are numerous and narrow, giving a large surface area close to every cell.", "tier": "supplement", "obj": ["9.3.5"] },
+        { "t": "The hepatic artery brings oxygenated blood to the liver, the hepatic portal vein brings blood from the gut, and hepatic veins carry blood away.", "tier": "supplement", "obj": ["9.3.6"] }
+      ],
+      "terms": ["arteries", "veins", "capillaries", "lumen", "valves", "aorta", "vena cava", "hepatic portal vein"],
+      "watch": "Name vessels by direction, not oxygen: the pulmonary artery carries deoxygenated blood away from the heart, and the pulmonary vein carries oxygenated blood to it."
+    },
+    "9.4": {
+      "points": [
+        { "t": "Blood consists of red blood cells, white blood cells, platelets and plasma.", "tier": "core", "obj": ["9.4.1"] },
+        { "t": "In photomicrographs, red blood cells are numerous, small and have no nucleus; white blood cells are fewer, larger and have a nucleus.", "tier": "core", "obj": ["9.4.2"] },
+        { "t": "Red blood cells transport oxygen: haemoglobin in them combines with oxygen in the lungs and releases it in respiring tissues.", "tier": "core", "obj": ["9.4.3"] },
+        { "t": "White blood cells defend the body by phagocytosis and antibody production; platelets are involved in blood clotting.", "tier": "core", "obj": ["9.4.3"] },
+        { "t": "Plasma transports blood cells, ions, nutrients, urea, hormones and carbon dioxide.", "tier": "core", "obj": ["9.4.3"] },
+        { "t": "Blood clotting prevents blood loss and the entry of pathogens through a wound.", "tier": "core", "obj": ["9.4.4"] },
+        { "t": "Lymphocytes have a large, round nucleus filling most of the cell; phagocytes have a lobed nucleus and more cytoplasm.", "tier": "supplement", "obj": ["9.4.5"] },
+        { "t": "Lymphocytes produce antibodies; phagocytes engulf pathogens by phagocytosis.", "tier": "supplement", "obj": ["9.4.6"] },
+        { "t": "Clotting involves the conversion of the soluble protein fibrinogen to insoluble fibrin, which forms a mesh that traps blood cells and seals the wound.", "tier": "supplement", "obj": ["9.4.7"] }
+      ],
+      "terms": ["haemoglobin", "plasma", "platelets", "lymphocytes", "phagocytes", "fibrinogen", "fibrin"],
+      "watch": "Lymphocytes make antibodies; phagocytes engulf pathogens. Do not say white blood cells 'eat' bacteria vaguely or mix up which type does which."
+    }
+  }
+}

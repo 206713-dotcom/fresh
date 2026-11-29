@@ -50,7 +50,7 @@
           "Extended candidates must explain, not just list, the effects of deforestation. Biodiversity falls and species may become extinct because trees provide food, shelter and breeding sites, and many forest species cannot survive elsewhere. Soil is lost because there are no roots to hold it and no leaves to shelter it from heavy rain, so it is washed away by rain or blown away by wind.",
           "Without leaf fall and decomposition, mineral ions are no longer returned to the soil, so the land becomes less fertile. Flooding increases because less rainwater is taken up by roots and transpired, so more runs off into rivers, which may also fill with eroded soil."
         ],
-        "tier": "supplement"
+        "tier": "core"
       }
     ],
     "lesson-t20-detail-pollution": [
@@ -107,30 +107,6 @@
     ],
     "lesson-t20-detail-conservation": [
       {
-        "h": "Conserving fossil fuels",
-        "p": [
-          "Coal, oil and natural gas are non-renewable: they formed over millions of years and are being used far faster than they can form, so supplies will run out. Burning them also releases carbon dioxide, adding to the enhanced greenhouse effect, so using less of them has two benefits.",
-          "Fossil fuels can be conserved by reducing energy use, for example by insulating buildings and using public transport, and by replacing them with renewable energy sources such as wind, solar and hydroelectric power, or with biofuels such as ethanol made by yeast (topic 21). The syllabus asks you to explain the need to conserve fossil fuels, so give the reason they will run out, not only the methods."
-        ],
-        "tier": "core"
-      },
-      {
-        "h": "Reuse and recycling",
-        "p": [
-          "Products made of paper, glass, plastic and metal can be reused or recycled. Reusing means using an item again, such as refilling glass bottles or using plastic bags many times. Recycling means processing waste into new material: paper is pulped to make new paper, glass and metals are melted down and remade, and some plastics are melted and reformed.",
-          "Both reduce the need for new raw materials, so fewer trees are felled and less ore is mined, which means less habitat destruction. They usually save energy, reduce the waste sent to landfill and reduce litter, including plastics that harm wildlife because they are non-biodegradable."
-        ],
-        "tier": "core"
-      },
-      {
-        "h": "Treating sewage",
-        "p": [
-          "Sewage is treated so that the water it contains is safe to return to rivers and the sea, or to use again. In outline, large objects are first removed by screens, and then solids settle out in tanks to form sludge. The remaining liquid is mixed with air so that aerobic bacteria and other microorganisms break down the dissolved organic matter.",
-          "The sludge can be broken down by anaerobic bacteria, producing methane that can be used as a fuel. Before water is supplied for human use, it is treated further, for example with chlorine, to kill any remaining pathogens. Treatment prevents the oxygen depletion, eutrophication and spread of disease caused by untreated sewage."
-        ],
-        "tier": "core"
-      },
-      {
         "h": "Why species become endangered",
         "p": [
           "The syllabus lists six causes, and each works by increasing deaths or reducing births. Climate change alters temperature and rainfall faster than some species can adapt or move. Habitat destruction removes food, shelter and breeding sites. Hunting and overharvesting remove individuals faster than they reproduce. Pollution can poison organisms or make habitats unsuitable.",
@@ -140,14 +116,6 @@
       }
     ],
     "lesson-t20-detail-conservation-extended": [
-      {
-        "h": "Sustainable development",
-        "p": [
-          "Sustainable development means providing for the needs of an increasing human population without harming the environment. It requires the management of conflicting demands: the same land might be wanted for housing, farming, forestry, roads or a nature reserve, and each use has benefits and costs.",
-          "It also requires planning and co-operation at local, national and international levels. A local council may plan where housing goes and protect green spaces; a national government may pass laws on pollution or create protected areas; and international agreements are needed because fish stocks, migrating species, rivers and the atmosphere cross national borders. Exam answers should name the level and give an example of action at it."
-        ],
-        "tier": "supplement"
-      },
       {
         "h": "Education, quotas and restocking",
         "p": [
@@ -324,98 +292,205 @@
   },
   "questions": [
     {
-      "id": "x-t20-01", "lessonId": "lesson-t20", "type": "mcq", "tier": "core",
+      "id": "x-t20-01",
+      "lessonId": "lesson-t20",
+      "type": "mcq",
+      "tier": "core",
       "stem": "What is meant by biodiversity?",
-      "options": ["The total number of organisms in an area", "The number of different species living in an area", "The mass of living material in an area", "The number of trophic levels in a food chain"],
+      "options": [
+        "The total number of organisms in an area",
+        "The number of different species living in an area",
+        "The mass of living material in an area",
+        "The number of trophic levels in a food chain"
+      ],
       "correct": 1,
       "explanation": "Biodiversity is the number of different species living in an area. The total number of organisms ignores how many species there are, and biomass measures mass."
     },
     {
-      "id": "x-t20-02", "lessonId": "lesson-t20-detail-food-habitat", "type": "mcq", "tier": "core",
+      "id": "x-t20-02",
+      "lessonId": "lesson-t20-detail-food-habitat",
+      "type": "mcq",
+      "tier": "core",
       "stem": "How do herbicides increase crop yield?",
-      "options": ["They kill insect pests that eat the crop", "They supply nitrate ions to the crop", "They kill weeds that compete with the crop for light, water and mineral ions", "They make the crop resistant to disease"],
+      "options": [
+        "They kill insect pests that eat the crop",
+        "They supply nitrate ions to the crop",
+        "They kill weeds that compete with the crop for light, water and mineral ions",
+        "They make the crop resistant to disease"
+      ],
       "correct": 2,
       "explanation": "Herbicides kill weeds, reducing competition for light, water and mineral ions. Insecticides kill insect pests and fertilisers supply mineral ions."
     },
     {
-      "id": "x-t20-03", "lessonId": "lesson-t20-detail-food-habitat", "type": "mcq", "tier": "core",
+      "id": "x-t20-03",
+      "lessonId": "lesson-t20-detail-food-habitat",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Which is a reason for habitat destruction?",
-      "options": ["Extraction of natural resources such as metal ores", "Planting new hedgerows", "Creating nature reserves", "Releasing young fish from hatcheries"],
+      "options": [
+        "Extraction of natural resources such as metal ores",
+        "Planting new hedgerows",
+        "Creating nature reserves",
+        "Releasing young fish from hatcheries"
+      ],
       "correct": 0,
       "explanation": "The syllabus names clearing land for crops, livestock and housing, extraction of natural resources, and freshwater and marine pollution. The other options are conservation measures."
     },
     {
-      "id": "x-t20-04", "lessonId": "lesson-t20-detail-food-habitat", "type": "mcq", "tier": "supplement",
+      "id": "x-t20-04",
+      "lessonId": "lesson-t20-detail-food-habitat",
+      "type": "mcq",
+      "tier": "supplement",
       "stem": "Why does deforestation often lead to loss of soil?",
-      "options": ["Trees release acids that dissolve soil", "Without roots to hold the soil, it is washed away by rain or blown away by wind", "Decomposers eat the soil when trees are removed", "More photosynthesis takes place on bare ground"],
+      "options": [
+        "Trees release acids that dissolve soil",
+        "Without roots to hold the soil, it is washed away by rain or blown away by wind",
+        "Decomposers eat the soil when trees are removed",
+        "More photosynthesis takes place on bare ground"
+      ],
       "correct": 1,
       "explanation": "Tree roots bind soil and the leaves shelter it from heavy rain. Once the trees are removed, soil is easily eroded by rain and wind."
     },
     {
-      "id": "x-t20-05", "lessonId": "lesson-gis-y10-food-supply", "type": "mcq", "tier": "core",
+      "id": "x-t20-05",
+      "lessonId": "lesson-gis-y10-food-supply",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Which is a negative impact of a large-scale monoculture?",
-      "options": ["It is easy to harvest with machinery", "It gives a high yield of one crop", "Pests and diseases of that crop can spread easily", "It needs fewer workers"],
+      "options": [
+        "It is easy to harvest with machinery",
+        "It gives a high yield of one crop",
+        "Pests and diseases of that crop can spread easily",
+        "It needs fewer workers"
+      ],
       "correct": 2,
       "explanation": "Growing one crop over a large area lets its pests and pathogens spread from plant to plant, and it reduces biodiversity. The other options are advantages."
     },
     {
-      "id": "x-t20-06", "lessonId": "lesson-gis-y10-food-supply", "type": "mcq", "tier": "core",
+      "id": "x-t20-06",
+      "lessonId": "lesson-gis-y10-food-supply",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Why are antibiotics often used in intensive livestock production?",
-      "options": ["Animals kept close together catch and spread diseases easily", "Antibiotics make animals grow without food", "Antibiotics kill viruses in the animals' food", "Antibiotics reduce methane production"],
+      "options": [
+        "Animals kept close together catch and spread diseases easily",
+        "Antibiotics make animals grow without food",
+        "Antibiotics kill viruses in the animals' food",
+        "Antibiotics reduce methane production"
+      ],
       "correct": 0,
       "explanation": "Crowded conditions let bacterial diseases spread quickly, so antibiotics may be used routinely. This can lead to antibiotic-resistant bacteria. Antibiotics do not kill viruses."
     },
     {
-      "id": "x-t20-07", "lessonId": "lesson-gis-y10-pollution-air", "type": "mcq", "tier": "core",
+      "id": "x-t20-07",
+      "lessonId": "lesson-gis-y10-pollution-air",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Which of these is a source of methane?",
-      "options": ["Photosynthesis in leaves", "Digestion in cattle", "Evaporation from oceans", "Respiration in human muscles"],
+      "options": [
+        "Photosynthesis in leaves",
+        "Digestion in cattle",
+        "Evaporation from oceans",
+        "Respiration in human muscles"
+      ],
       "correct": 1,
       "explanation": "Microorganisms in the digestive systems of cattle and other ruminants produce methane. Other sources include rice paddy fields and landfill sites."
     },
     {
-      "id": "x-t20-08", "lessonId": "lesson-gis-y10-pollution-air", "type": "mcq", "tier": "core",
+      "id": "x-t20-08",
+      "lessonId": "lesson-gis-y10-pollution-air",
+      "type": "mcq",
+      "tier": "core",
       "stem": "How do increased concentrations of greenhouse gases cause the enhanced greenhouse effect?",
-      "options": ["They destroy the ozone layer, letting in more ultraviolet light", "They reflect more sunlight back into space", "They absorb more of the infrared radiation emitted from the Earth's surface", "They release heat by reacting with oxygen"],
+      "options": [
+        "They destroy the ozone layer, letting in more ultraviolet light",
+        "They reflect more sunlight back into space",
+        "They absorb more of the infrared radiation emitted from the Earth's surface",
+        "They release heat by reacting with oxygen"
+      ],
       "correct": 2,
       "explanation": "Greenhouse gases absorb infrared radiation emitted by the warm surface and re-emit some back towards the Earth, so less heat escapes. Ozone depletion is a separate issue."
     },
     {
-      "id": "x-t20-09", "lessonId": "lesson-t20-detail-pollution", "type": "mcq", "tier": "core",
+      "id": "x-t20-09",
+      "lessonId": "lesson-t20-detail-pollution",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Measurements of atmospheric carbon dioxide show a small fall every northern hemisphere summer. What is the best explanation?",
-      "options": ["Less fossil fuel is burned in summer", "Respiration stops in summer", "Rates of photosynthesis are higher in summer", "Decomposers produce more carbon dioxide in summer"],
+      "options": [
+        "Less fossil fuel is burned in summer",
+        "Respiration stops in summer",
+        "Rates of photosynthesis are higher in summer",
+        "Decomposers produce more carbon dioxide in summer"
+      ],
       "correct": 2,
       "explanation": "In spring and summer plants photosynthesise rapidly, removing carbon dioxide faster than respiration and decomposition return it. Respiration does not stop."
     },
     {
-      "id": "x-t20-10", "lessonId": "lesson-t20-detail-pollution", "type": "mcq", "tier": "core",
+      "id": "x-t20-10",
+      "lessonId": "lesson-t20-detail-pollution",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Why does untreated sewage entering a river reduce the concentration of dissolved oxygen?",
-      "options": ["Sewage contains chemicals that react with oxygen", "Bacteria feeding on the organic matter respire aerobically", "Sewage blocks oxygen from entering the water", "Fish in the river breathe faster"],
+      "options": [
+        "Sewage contains chemicals that react with oxygen",
+        "Bacteria feeding on the organic matter respire aerobically",
+        "Sewage blocks oxygen from entering the water",
+        "Fish in the river breathe faster"
+      ],
       "correct": 1,
       "explanation": "The organic matter in sewage is food for bacteria, which increase in number and use up dissolved oxygen in aerobic respiration."
     },
     {
-      "id": "x-t20-11", "lessonId": "lesson-gis-y10-pollution-land-water", "type": "mcq", "tier": "core",
+      "id": "x-t20-11",
+      "lessonId": "lesson-gis-y10-pollution-land-water",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Why do non-biodegradable plastics stay in the environment for a long time?",
-      "options": ["They cannot be broken down by decomposers", "They are too heavy to move", "They dissolve slowly in water", "They are eaten only by fish"],
+      "options": [
+        "They cannot be broken down by decomposers",
+        "They are too heavy to move",
+        "They dissolve slowly in water",
+        "They are eaten only by fish"
+      ],
       "correct": 0,
       "explanation": "Non-biodegradable means decomposers cannot digest the material, so it persists. Plastic may break into smaller pieces, but these are not decomposed."
     },
     {
-      "id": "x-t20-12", "lessonId": "lesson-gis-y10-pollution-land-water", "type": "mcq", "tier": "core",
+      "id": "x-t20-12",
+      "lessonId": "lesson-gis-y10-pollution-land-water",
+      "type": "mcq",
+      "tier": "core",
       "stem": "How can swallowing plastic cause a seabird to starve?",
-      "options": ["The plastic digests the bird's food", "The plastic fills or blocks the gut, so the bird stops eating", "The plastic makes the bird too heavy to fly", "The plastic stops the bird breathing"],
+      "options": [
+        "The plastic digests the bird's food",
+        "The plastic fills or blocks the gut, so the bird stops eating",
+        "The plastic makes the bird too heavy to fly",
+        "The plastic stops the bird breathing"
+      ],
       "correct": 1,
       "explanation": "Plastic in the gut cannot be digested; it can block the gut or make the bird feel full, so it eats less and may starve."
     },
     {
-      "id": "x-t20-13", "lessonId": "lesson-gis-y10-eutrophication", "type": "mcq", "tier": "core",
+      "id": "x-t20-13",
+      "lessonId": "lesson-gis-y10-eutrophication",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Just downstream of a sewage outlet, which changes are most likely?",
-      "options": ["Bacteria decrease and dissolved oxygen increases", "Bacteria increase and dissolved oxygen increases", "Bacteria decrease and dissolved oxygen decreases", "Bacteria increase and dissolved oxygen decreases"],
+      "options": [
+        "Bacteria decrease and dissolved oxygen increases",
+        "Bacteria increase and dissolved oxygen increases",
+        "Bacteria decrease and dissolved oxygen decreases",
+        "Bacteria increase and dissolved oxygen decreases"
+      ],
       "correct": 3,
       "explanation": "Organic matter in the sewage is food for bacteria, which multiply and use up dissolved oxygen by aerobic respiration. Further downstream both recover."
     },
     {
-      "id": "x-t20-14", "lessonId": "lesson-t20-detail-eutrophication", "type": "mcq", "tier": "supplement",
+      "id": "x-t20-14",
+      "lessonId": "lesson-t20-detail-eutrophication",
+      "type": "mcq",
+      "tier": "supplement",
       "stem": "Which sequence shows eutrophication in the correct order?",
       "options": [
         "Algae die → nitrate increases → bacteria respire → oxygen falls",
@@ -427,63 +502,70 @@
       "explanation": "Extra ions cause rapid growth of producers; when they die, decomposers increase and their aerobic respiration reduces dissolved oxygen, so animals that need oxygen die."
     },
     {
-      "id": "x-t20-15", "lessonId": "lesson-t20-detail-conservation", "type": "mcq", "tier": "core",
+      "id": "x-t20-15",
+      "lessonId": "lesson-t20-detail-conservation",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Which is the definition of a sustainable resource?",
-      "options": ["A resource that will never be used", "A resource found only in protected areas", "A resource that is produced as rapidly as it is removed from the environment, so that it does not run out", "A resource that is formed over millions of years"],
+      "options": [
+        "A resource that will never be used",
+        "A resource found only in protected areas",
+        "A resource that is produced as rapidly as it is removed from the environment, so that it does not run out",
+        "A resource that is formed over millions of years"
+      ],
       "correct": 2,
       "explanation": "A sustainable resource is replaced as fast as it is used, so it does not run out. Sustainable use still allows harvesting."
     },
     {
-      "id": "x-t20-16", "lessonId": "lesson-t20-detail-conservation", "type": "mcq", "tier": "core",
-      "stem": "Why do fossil fuels need to be conserved?",
-      "options": ["They are non-renewable and will run out because they form far more slowly than they are used", "They can be recycled after burning", "They are produced by plants each year", "They do not release carbon dioxide"],
-      "correct": 0,
-      "explanation": "Coal, oil and natural gas take millions of years to form, so they are being used up much faster than they are replaced."
-    },
-    {
-      "id": "x-t20-17", "lessonId": "lesson-t20-detail-conservation", "type": "mcq", "tier": "core",
-      "stem": "During sewage treatment, why is air bubbled through the liquid?",
-      "options": ["To kill all bacteria", "So that aerobic bacteria can break down the organic matter", "To make methane", "To cool the sewage"],
-      "correct": 1,
-      "explanation": "Aerobic bacteria and other microorganisms need oxygen to respire while they break down dissolved organic matter. Methane is produced when sludge is broken down anaerobically."
-    },
-    {
-      "id": "x-t20-18", "lessonId": "lesson-gis-y10-conservation", "type": "mcq", "tier": "core",
+      "id": "x-t20-18",
+      "lessonId": "lesson-gis-y10-conservation",
+      "type": "mcq",
+      "tier": "core",
       "stem": "Which is a method of conserving an endangered plant species?",
-      "options": ["Planting a monoculture of a crop", "Introducing a new herbivore", "Storing its seeds in a seed bank", "Spraying herbicide on its habitat"],
+      "options": [
+        "Planting a monoculture of a crop",
+        "Introducing a new herbivore",
+        "Storing its seeds in a seed bank",
+        "Spraying herbicide on its habitat"
+      ],
       "correct": 2,
       "explanation": "Seed banks store seeds so that plants can be grown again in future, conserving the species and its genetic variation. The other actions would harm it."
     },
     {
-      "id": "x-t20-19", "lessonId": "lesson-gis-y10-conservation", "type": "mcq", "tier": "supplement",
+      "id": "x-t20-19",
+      "lessonId": "lesson-gis-y10-conservation",
+      "type": "mcq",
+      "tier": "supplement",
       "stem": "Why is a species with very low genetic variation at greater risk of extinction?",
-      "options": ["It reproduces faster", "It is less likely that any individuals have alleles that help them survive a new disease or environmental change", "It has more predators", "Its individuals are larger"],
+      "options": [
+        "It reproduces faster",
+        "It is less likely that any individuals have alleles that help them survive a new disease or environmental change",
+        "It has more predators",
+        "Its individuals are larger"
+      ],
       "correct": 1,
       "explanation": "With few different alleles, the population is less able to adapt, so one new disease or change in conditions could kill most individuals."
     },
     {
-      "id": "x-t20-20", "lessonId": "lesson-gis-y10-conservation", "type": "mcq", "tier": "supplement",
-      "stem": "What is meant by restocking a fish population?",
-      "options": ["Banning all fishing for ever", "Using nets with smaller mesh", "Releasing young fish bred in hatcheries into the water", "Moving fish to a different lake"],
-      "correct": 2,
-      "explanation": "Restocking replaces fish that have been removed by releasing young fish bred in captivity. Smaller mesh would catch more young fish, which is not sustainable."
-    },
-    {
-      "id": "x-t20-21", "lessonId": "lesson-t20-detail-conservation-extended", "type": "mcq", "tier": "supplement",
-      "stem": "What is sustainable development?",
-      "options": ["Building as many houses as possible", "Providing for the needs of an increasing human population without harming the environment", "Stopping all use of natural resources", "Increasing food production using monocultures"],
-      "correct": 1,
-      "explanation": "Sustainable development meets human needs without harming the environment; it requires managing conflicting demands and planning and co-operation at local, national and international levels."
-    },
-    {
-      "id": "x-t20-22", "lessonId": "lesson-gis-y11-ivf", "type": "mcq", "tier": "supplement",
+      "id": "x-t20-22",
+      "lessonId": "lesson-gis-y11-ivf",
+      "type": "mcq",
+      "tier": "supplement",
       "stem": "Which is an advantage of artificial insemination in a captive breeding programme?",
-      "options": ["Semen can be frozen and transported, so unrelated animals in different zoos can breed without moving them", "It always produces twins", "It increases the size of the habitat", "It produces offspring that are genetically identical to the male"],
+      "options": [
+        "Semen can be frozen and transported, so unrelated animals in different zoos can breed without moving them",
+        "It always produces twins",
+        "It increases the size of the habitat",
+        "It produces offspring that are genetically identical to the male"
+      ],
       "correct": 0,
       "explanation": "Transporting semen instead of animals is cheaper and less stressful, and lets breeders choose unrelated parents to maintain genetic variation. Offspring are not identical to either parent."
     },
     {
-      "id": "x-t20-23", "lessonId": "lesson-t20-detail-food-habitat", "type": "written", "tier": "core",
+      "id": "x-t20-23",
+      "lessonId": "lesson-t20-detail-food-habitat",
+      "type": "written",
+      "tier": "core",
       "stem": "Explain how chemical fertilisers and insecticides increase crop yields. [4]",
       "max": 4,
       "rubric": [
@@ -495,7 +577,10 @@
       "explanation": "Fertilisers supply mineral ions such as nitrate, which plants use to make amino acids and proteins for growth. Insecticides kill insect pests, so less of the crop is eaten or damaged and more is harvested."
     },
     {
-      "id": "x-t20-24", "lessonId": "lesson-t20-detail-food-habitat", "type": "written", "tier": "supplement",
+      "id": "x-t20-24",
+      "lessonId": "lesson-t20-detail-food-habitat",
+      "type": "written",
+      "tier": "supplement",
       "stem": "Explain how deforestation can lead to loss of soil and reduced soil fertility. [3]",
       "max": 3,
       "rubric": [
@@ -506,7 +591,10 @@
       "explanation": "When the trees are removed there are no roots to bind the soil, so it is eroded by rain and wind. Without fallen leaves decomposing, mineral ions are no longer returned to the soil, and those that remain are easily washed out, so the soil becomes less fertile."
     },
     {
-      "id": "x-t20-25", "lessonId": "lesson-gis-y10-food-supply", "type": "written", "tier": "core",
+      "id": "x-t20-25",
+      "lessonId": "lesson-gis-y10-food-supply",
+      "type": "written",
+      "tier": "core",
       "stem": "Waste from an intensive livestock unit leaks into a river. Describe how this could cause the death of fish. [3]",
       "max": 3,
       "rubric": [
@@ -517,7 +605,10 @@
       "explanation": "The animal waste adds organic matter and mineral ions to the water. Bacteria feed on the organic matter, increase in number and use up dissolved oxygen in aerobic respiration, and the extra ions can cause algal growth that adds further dead material. With less dissolved oxygen, fish die."
     },
     {
-      "id": "x-t20-26", "lessonId": "lesson-gis-y10-pollution-air", "type": "written", "tier": "core",
+      "id": "x-t20-26",
+      "lessonId": "lesson-gis-y10-pollution-air",
+      "type": "written",
+      "tier": "core",
       "stem": "Explain how an increase in carbon dioxide in the atmosphere leads to global warming. [3]",
       "max": 3,
       "rubric": [
@@ -528,7 +619,10 @@
       "explanation": "Carbon dioxide is a greenhouse gas. It absorbs infrared radiation given off by the warm surface of the Earth and re-emits some of it back towards the Earth. With more carbon dioxide, less heat escapes into space, so the mean global temperature rises; this is the enhanced greenhouse effect."
     },
     {
-      "id": "x-t20-27", "lessonId": "lesson-gis-y10-pollution-land-water", "type": "written", "tier": "core",
+      "id": "x-t20-27",
+      "lessonId": "lesson-gis-y10-pollution-land-water",
+      "type": "written",
+      "tier": "core",
       "stem": "Describe the effects of non-biodegradable plastics on aquatic ecosystems. [4]",
       "max": 4,
       "rubric": [
@@ -540,7 +634,10 @@
       "explanation": "Non-biodegradable plastics are not broken down by decomposers, so they build up in water. Animals such as turtles and seabirds can become entangled and injured or drown, or swallow plastic, which blocks the gut so they starve. Tiny pieces of microplastic are taken in by small animals and passed along food chains."
     },
     {
-      "id": "x-t20-28", "lessonId": "lesson-t20-detail-eutrophication", "type": "written", "tier": "supplement",
+      "id": "x-t20-28",
+      "lessonId": "lesson-t20-detail-eutrophication",
+      "type": "written",
+      "tier": "supplement",
       "stem": "In a lake, the concentration of dissolved oxygen fell sharply about two weeks after an algal bloom, not during it. Explain why. [3]",
       "max": 3,
       "rubric": [
@@ -551,7 +648,10 @@
       "explanation": "While the algae are alive they photosynthesise and release oxygen into the water. When they die, the dead material is food for decomposer bacteria, whose population increases. The aerobic respiration of these decomposers uses up the dissolved oxygen, so oxygen falls after the bloom rather than during it."
     },
     {
-      "id": "x-t20-29", "lessonId": "lesson-t20-detail-conservation", "type": "written", "tier": "core",
+      "id": "x-t20-29",
+      "lessonId": "lesson-t20-detail-conservation",
+      "type": "written",
+      "tier": "core",
       "stem": "The mass of a fish stock fell from 48 000 tonnes to 36 000 tonnes over five years. Calculate the percentage decrease. [2]",
       "max": 2,
       "rubric": [
@@ -561,7 +661,10 @@
       "explanation": "The decrease is 48 000 − 36 000 = 12 000 tonnes. Percentage decrease = 12 000 ÷ 48 000 × 100 = 25%. Always divide by the original value."
     },
     {
-      "id": "x-t20-30", "lessonId": "lesson-t20-detail-conservation-extended", "type": "written", "tier": "supplement",
+      "id": "x-t20-30",
+      "lessonId": "lesson-t20-detail-conservation-extended",
+      "type": "written",
+      "tier": "supplement",
       "stem": "Explain why international co-operation is needed to conserve fish stocks in the sea. [3]",
       "max": 3,
       "rubric": [
@@ -572,7 +675,10 @@
       "explanation": "Fish do not stay within one country's waters, and boats from several countries may fish the same stock. If one country sets quotas or closed seasons but others do not, overfishing continues, so countries must agree on and enforce the same measures."
     },
     {
-      "id": "x-t20-31", "lessonId": "lesson-gis-y11-ivf", "type": "written", "tier": "supplement",
+      "id": "x-t20-31",
+      "lessonId": "lesson-gis-y11-ivf",
+      "type": "written",
+      "tier": "supplement",
       "stem": "Explain how artificial insemination can help to maintain genetic variation in a captive population of an endangered species. [3]",
       "max": 3,
       "rubric": [
@@ -595,18 +701,43 @@
       {
         "kind": "list",
         "say": "Modern farming produces far more food. Machinery works large areas quickly, fertilisers supply mineral ions, insecticides and herbicides reduce pests and weeds, and selective breeding gives more productive crops and animals.",
-        "items": ["Machinery", "Chemical fertilisers", "Insecticides and herbicides", "Selective breeding"]
+        "items": [
+          "Machinery",
+          "Chemical fertilisers",
+          "Insecticides and herbicides",
+          "Selective breeding"
+        ]
       },
       {
         "kind": "compare",
         "say": "But large monocultures have costs. One crop over a huge area is efficient to manage, yet it reduces biodiversity, lets pests and diseases spread quickly, and often needs more pesticides.",
-        "left": { "title": "Benefits", "items": ["Easy to plant", "Easy to harvest", "High yield"] },
-        "right": { "title": "Costs", "items": ["Lower biodiversity", "Pests spread easily", "More pesticides"] }
+        "left": {
+          "title": "Benefits",
+          "items": [
+            "Easy to plant",
+            "Easy to harvest",
+            "High yield"
+          ]
+        },
+        "right": {
+          "title": "Costs",
+          "items": [
+            "Lower biodiversity",
+            "Pests spread easily",
+            "More pesticides"
+          ]
+        }
       },
       {
         "kind": "list",
         "say": "Clearing forests for farming, housing and resources destroys habitats. The results include reduced biodiversity, extinction, loss of soil, flooding, and more carbon dioxide in the atmosphere.",
-        "items": ["Reduced biodiversity", "Extinction", "Loss of soil", "Flooding", "More carbon dioxide"]
+        "items": [
+          "Reduced biodiversity",
+          "Extinction",
+          "Loss of soil",
+          "Flooding",
+          "More carbon dioxide"
+        ]
       },
       {
         "kind": "graph",
@@ -614,29 +745,58 @@
         "x": "Time",
         "y": "Carbon dioxide",
         "shape": "rise",
-        "marks": [[0.3, "More combustion"], [0.8, "Climate change"]]
+        "marks": [
+          [
+            0.3,
+            "More combustion"
+          ],
+          [
+            0.8,
+            "Climate change"
+          ]
+        ]
       },
       {
         "kind": "flow",
         "say": "In water, excess fertiliser or sewage can cause eutrophication. Producers grow rapidly and then die, decomposers increase and respire aerobically, dissolved oxygen falls, and fish and other animals die.",
-        "steps": ["Extra nitrate", "Algae grow", "Producers die", "Decomposers respire", "Oxygen falls", "Fish die"]
+        "steps": [
+          "Extra nitrate",
+          "Algae grow",
+          "Producers die",
+          "Decomposers respire",
+          "Oxygen falls",
+          "Fish die"
+        ]
       },
       {
         "kind": "list",
         "say": "Endangered species can be conserved by monitoring and protecting them and their habitats, through education, through captive breeding programmes, and by storing seeds in seed banks.",
-        "items": ["Monitor and protect", "Education", "Captive breeding", "Seed banks"]
+        "items": [
+          "Monitor and protect",
+          "Education",
+          "Captive breeding",
+          "Seed banks"
+        ]
       },
       {
         "kind": "compare",
         "say": "Forests and fish stocks can be sustainable resources if they are produced as rapidly as they are removed. Quotas, protected areas, replanting and restocking all help keep harvests sustainable.",
-        "left": { "title": "Fish stocks", "items": ["Quotas", "Closed seasons", "Larger mesh nets"] },
-        "right": { "title": "Forests", "items": ["Replanting", "Protected areas", "Felling quotas"] }
-      },
-      {
-        "kind": "title",
-        "say": "The goal is sustainable development: providing for a growing human population without harming the environment. That needs planning and co-operation at local, national and international levels.",
-        "title": "Sustainable development",
-        "sub": "Meeting needs without harming the environment"
+        "left": {
+          "title": "Fish stocks",
+          "items": [
+            "Quotas",
+            "Closed seasons",
+            "Larger mesh nets"
+          ]
+        },
+        "right": {
+          "title": "Forests",
+          "items": [
+            "Replanting",
+            "Protected areas",
+            "Felling quotas"
+          ]
+        }
       }
     ]
   }

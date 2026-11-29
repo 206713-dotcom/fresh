@@ -151,3 +151,30 @@ test('the extra Biology notes, questions and films pass the format checks', asyn
   assert.match(out, /No problems\./);
   assert.doesNotMatch(out, /not written yet/);
 });
+
+test('the Biology syllabus audit, tables, diagrams, key words and lesson films pass their checks', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, [path.join(root, 'scripts/check-biology-extra2.mjs')], { encoding: 'utf8' });
+  assert.match(out, /No problems\./);
+  assert.doesNotMatch(out, /not written yet/);
+  const syl = JSON.parse(read('subjects/biology/site/extra/syllabus.json'));
+  assert.ok(syl.objectives.length > 380, 'the syllabus objectives are all there');
+});
+
+test('Biology opens with its own entrance film, which can be skipped and respects reduced motion', () => {
+  const html = read('subjects/biology/index.html');
+  assert.match(html, /<div id="intro"/);
+  assert.match(html, /prefers-reduced-motion/);
+  assert.match(html, /site\/intro\.js/);
+  const js = read('subjects/biology/site/intro.js');
+  assert.match(js, /fresh-science-ready/);
+  assert.match(js, /finish\(true\), 9000/);
+});
+
+test('every Biology subtopic has quick revision notes that cover its objectives', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, [path.join(root, 'scripts/check-biology-quick.mjs')], { encoding: 'utf8' });
+  assert.match(out, /No problems\./);
+  assert.doesNotMatch(out, /not written yet/);
+  assert.match(read('subjects/biology/site/app.js'), /id="quick"/);
+});

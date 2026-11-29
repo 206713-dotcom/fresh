@@ -1,0 +1,455 @@
+{
+  "topic": "t18",
+  "objectives": {
+    "18.1.1": ["lesson-t18-detail-variation", "lesson-gis-y11-variation", "lesson-t18"],
+    "18.1.2": ["lesson-t18-detail-variation", "lesson-gis-y11-variation"],
+    "18.1.3": ["lesson-t18-detail-variation", "lesson-gis-y11-variation"],
+    "18.1.4": ["lesson-t18-detail-variation", "lesson-gis-y11-variation", "lesson-t18"],
+    "18.1.5": ["lesson-t18-detail-variation", "lesson-gis-y11-variation"],
+    "18.1.6": ["lesson-gis-y11-variation", "lesson-t18-detail-variation"],
+    "18.1.7": ["lesson-gis-y11-variation", "lesson-t18-detail-variation"],
+    "18.1.8": ["lesson-gis-y11-variation", "lesson-t18-detail-variation"],
+    "18.1.9": ["lesson-gis-y11-variation"],
+    "18.1.10": ["lesson-gis-y11-variation", "lesson-t18"],
+    "18.2.1": ["lesson-gis-y11-adaptive-features", "lesson-t18-detail-variation"],
+    "18.2.2": ["lesson-gis-y11-adaptive-features"],
+    "18.2.3": ["lesson-gis-y11-adaptive-features", "lesson-t18-detail-variation"],
+    "18.3.1": ["lesson-gis-y11-natural-selection", "lesson-t18-detail-selection", "lesson-t18"],
+    "18.3.2": ["lesson-gis-y11-selective-breeding", "lesson-t18-detail-selection"],
+    "18.3.3": ["lesson-gis-y11-selective-breeding", "lesson-t18-detail-selection"],
+    "18.3.4": ["lesson-gis-y11-natural-selection", "lesson-t18-detail-resistance"],
+    "18.3.5": ["lesson-t18-detail-resistance", "lesson-gis-y11-natural-selection"],
+    "18.3.6": ["lesson-t18-detail-resistance", "lesson-gis-y11-selective-breeding"]
+  },
+  "notes": {
+    "lesson-t18-detail-selection": [
+      {
+        "h": "Applying selective breeding to a new context",
+        "tier": "core",
+        "obj": ["18.3.3", "18.3.2"],
+        "p": [
+          "Exam questions often describe an unfamiliar crop or animal and ask how it could be improved by selective breeding, which is artificial selection. Use the same steps every time. First, name the desirable feature and select the individuals that show it most strongly. Next, cross these individuals so that they produce offspring. Then select the offspring that show the feature best and use only those as parents for the next generation. Repeat this over many generations.",
+          "Worked example: a farmer wants a wheat variety that has a high yield and is also resistant to a fungal disease, but each feature is found in a different variety. The farmer crosses a high-yield plant with a resistant plant, grows the seeds, and selects the offspring that show both features. These are crossed with each other, and selection is repeated over many generations until the plants reliably show both. The same method applies to animals, for example selecting hens that lay more eggs."
+        ]
+      }
+    ],
+    "lesson-gis-y11-adaptive-features": [
+      {
+        "h": "How xerophyte features reduce water loss",
+        "tier": "supplement",
+        "obj": ["18.2.3"],
+        "p": [
+          "Water vapour diffuses out of a leaf through open stomata, from the moist air spaces inside to the drier air outside. The steeper this concentration gradient, the faster water is lost. Many xerophyte features work by making the gradient smaller. Sunken stomata, hairs on the leaf and rolled leaves all trap a layer of still, moist air next to the stomata, so the difference in water vapour concentration is reduced and less water diffuses out.",
+          "Other features reduce the area or the routes for loss. A thick waxy cuticle is waterproof, so little water evaporates through the epidermis. Spines or very small leaves have a small surface area. Having fewer stomata, or closing them during the hottest part of the day, also cuts transpiration. Marram grass on sand dunes rolls its leaves with the stomata on the inside; a cactus has spines, a swollen stem that stores water and widespread shallow roots that absorb rainwater quickly."
+        ]
+      },
+      {
+        "h": "How hydrophyte features suit life in water",
+        "tier": "supplement",
+        "obj": ["18.2.3"],
+        "p": [
+          "Hydrophytes such as water lilies have plenty of water, so they do not need to reduce water loss. Their problems are getting enough light and gases. The leaves and stems contain large air spaces, which make the leaves buoyant so that they float at the surface in the light, and which allow oxygen to diffuse down to roots and stems under water, where oxygen is scarce.",
+          "The stomata are on the upper surface of floating leaves, which is in contact with the air, so carbon dioxide can diffuse in for photosynthesis; a lower surface touching the water could not exchange gases with the air. The cuticle is thin or absent because water loss is not a risk. The surrounding water supports the plant, so there is little xylem and little supporting tissue, and the stems are often flexible, bending with water currents rather than breaking."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t18": [
+      {
+        "title": "Genes, environment or both?",
+        "headers": ["Characteristic", "Main cause", "Type of variation"],
+        "rows": [
+          ["ABO blood group", "Genes only", "Discontinuous"],
+          ["Seed shape in peas", "Genes only", "Discontinuous"],
+          ["Body mass", "Genes and environment", "Continuous"],
+          ["Body length", "Genes and environment", "Continuous"],
+          ["A scar", "Environment only", "Not inherited"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Sources of genetic variation",
+        "headers": ["Source", "How it creates variation"],
+        "rows": [
+          ["Mutation", "Forms new alleles"],
+          ["Meiosis", "Gametes get different combinations of alleles"],
+          ["Random mating", "Any two individuals may breed"],
+          ["Random fertilisation", "Any male gamete may fuse with any female gamete"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-t18-detail-variation": [
+      {
+        "title": "Continuous and discontinuous variation",
+        "headers": ["Feature", "Continuous", "Discontinuous"],
+        "rows": [
+          ["Phenotypes", "A range between two extremes", "A limited number of categories"],
+          ["Intermediates", "Yes", "No"],
+          ["Usually caused by", "Genes and environment", "Genes only"],
+          ["Syllabus examples", "Body length, body mass", "ABO blood group; pea seed shape and colour"],
+          ["Graph", "Histogram, bars touching", "Bar chart, gaps between bars"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Hand span in a class (example data)",
+        "headers": ["Hand span (cm)", "Number of students"],
+        "rows": [
+          ["16.0–16.9", "2"],
+          ["17.0–17.9", "5"],
+          ["18.0–18.9", "9"],
+          ["19.0–19.9", "11"],
+          ["20.0–20.9", "6"],
+          ["21.0–21.9", "2"]
+        ],
+        "tier": "core",
+        "note": "Example data: equal class intervals, plotted as a histogram."
+      }
+    ],
+    "lesson-t18-detail-selection": [
+      {
+        "title": "Natural selection, step by step",
+        "headers": ["Step", "Example: fur thickness in rabbits"],
+        "rows": [
+          ["Genetic variation", "Fur thickness varies because of different alleles"],
+          ["Many offspring", "More young born than can survive"],
+          ["Struggle for survival", "Cold winters; competition for food"],
+          ["Better adapted reproduce", "Thick-furred rabbits more likely to survive and breed"],
+          ["Alleles passed on", "Young inherit alleles for thick fur"],
+          ["Over many generations", "Thick fur becomes more common"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Examples of selective breeding",
+        "headers": ["Organism", "Desirable feature", "Benefit to humans"],
+        "rows": [
+          ["Dairy cattle", "High milk yield", "More milk per cow"],
+          ["Wheat", "High yield", "More grain per field"],
+          ["Wheat", "Disease resistance", "Fewer crops lost"],
+          ["Wheat", "Short, strong stems", "Less likely to fall over"],
+          ["Dogs", "Gentle temperament", "Safer pets"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t18-detail-resistance": [
+      {
+        "title": "Natural and artificial selection compared",
+        "headers": ["Feature", "Natural selection", "Artificial selection"],
+        "rows": [
+          ["What selects", "The environment", "Humans"],
+          ["Features selected", "Help survival and reproduction", "Useful to humans"],
+          ["Speed", "Usually slow", "Usually faster"],
+          ["Needs genetic variation", "Yes", "Yes"],
+          ["Example", "Antibiotic-resistant bacteria", "High-yield wheat"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Antibiotic resistance as natural selection",
+        "headers": ["Stage", "In a bacterial population"],
+        "rows": [
+          ["Variation", "A random mutation gives some bacteria resistance"],
+          ["Many offspring", "Rapid binary fission; huge populations"],
+          ["Selection pressure", "The antibiotic kills susceptible bacteria"],
+          ["Survival and reproduction", "Resistant bacteria survive and divide"],
+          ["Alleles passed on", "Daughter cells inherit resistance"],
+          ["Result", "A resistant strain, such as MRSA"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-variation": [
+      {
+        "title": "Mutation: key facts",
+        "headers": ["Idea", "What to remember"],
+        "rows": [
+          ["Mutation", "A genetic change"],
+          ["New alleles", "Formed by mutation"],
+          ["Ionising radiation", "e.g. X-rays and gamma rays increase the rate"],
+          ["Some chemicals", "e.g. some in tobacco smoke increase the rate"],
+          ["Inherited only if", "It is in cells that form gametes"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Possible effects of a gene mutation",
+        "headers": ["Level", "What may happen"],
+        "rows": [
+          ["Base sequence of DNA", "Changes at random"],
+          ["Amino acid sequence", "May change"],
+          ["Protein shape", "May change"],
+          ["Protein function", "Same, less effective or lost"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-natural-selection": [
+      {
+        "title": "The struggle for survival",
+        "headers": ["Cause of death", "Example"],
+        "rows": [
+          ["Competition for resources", "Too little food, water, light or space"],
+          ["Predation", "Prey eaten by predators"],
+          ["Disease", "Pathogens kill some individuals"],
+          ["Harsh conditions", "Drought or extreme cold"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Dark beetles on dark soil (example data)",
+        "headers": ["Generation", "Percentage of beetles that are dark"],
+        "rows": [
+          ["0", "10"],
+          ["5", "25"],
+          ["10", "50"],
+          ["15", "75"],
+          ["20", "90"]
+        ],
+        "tier": "supplement",
+        "note": "Example data: predators find dark beetles harder to see on dark soil."
+      }
+    ],
+    "lesson-gis-y11-adaptive-features": [
+      {
+        "title": "Interpreting adaptive features",
+        "headers": ["Organism", "Feature", "How it helps survival"],
+        "rows": [
+          ["Arctic fox", "Thick white winter fur", "Insulation; camouflage on snow"],
+          ["Arctic fox", "Small ears", "Less surface for heat loss"],
+          ["Fennec (desert) fox", "Very large ears", "More heat lost to the air"],
+          ["Camel", "Wide, flat feet", "Do not sink into sand"],
+          ["Cactus", "Spines instead of leaves", "Less water loss; deters grazers"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Xerophyte features explained",
+        "headers": ["Feature", "How it helps"],
+        "rows": [
+          ["Thick waxy cuticle", "Waterproof; less evaporation"],
+          ["Sunken stomata", "Trap moist air; smaller gradient"],
+          ["Hairs on leaves", "Trap moist air near stomata"],
+          ["Rolled leaves", "Stomata enclosed in humid air"],
+          ["Spines or small leaves", "Small surface area"],
+          ["Deep or widespread roots", "Absorb more water"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-selective-breeding": [
+      {
+        "title": "Breeding disease-resistant wheat",
+        "headers": ["Step", "What the breeder does"],
+        "rows": [
+          ["Select", "Choose plants least affected by the disease"],
+          ["Cross", "Transfer pollen between the chosen plants"],
+          ["Grow and test", "Grow the seeds and expose them to the disease"],
+          ["Select again", "Keep the most resistant offspring"],
+          ["Repeat", "Continue over many generations"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Benefits and drawbacks of selective breeding",
+        "headers": ["Benefit", "Drawback"],
+        "rows": [
+          ["Higher yields of crops and milk", "Less genetic variation"],
+          ["Disease-resistant varieties", "Few alleles to resist a new disease"],
+          ["Features useful to humans", "Harmful recessive features more likely"],
+          ["Uniform crops, easy to harvest", "Some animals may suffer welfare problems"]
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t18": [
+      {
+        "kind": "compare",
+        "title": "Genetic v environmental variation",
+        "caption": "Only variation caused by alleles can be passed on to offspring.",
+        "tier": "core",
+        "left": { "title": "Genetic", "items": ["Caused by alleles", "Can be inherited", "e.g. blood group"] },
+        "right": { "title": "Environmental", "items": ["Caused by surroundings", "Not inherited", "e.g. a scar"] }
+      }
+    ],
+    "lesson-t18-detail-variation": [
+      {
+        "kind": "bars",
+        "title": "Hand span histogram",
+        "caption": "Example data: continuous variation, with most students near the middle.",
+        "tier": "core",
+        "items": [["16–17", 2], ["17–18", 5], ["18–19", 9], ["19–20", 11], ["20–21", 6], ["21–22", 2]],
+        "unit": "students"
+      },
+      {
+        "kind": "compare",
+        "title": "Two kinds of variation",
+        "caption": "Continuous variation has intermediates; discontinuous variation does not.",
+        "tier": "core",
+        "left": { "title": "Continuous", "items": ["Range of values", "Genes and environment", "Body mass"] },
+        "right": { "title": "Discontinuous", "items": ["Distinct categories", "Genes only", "ABO blood group"] }
+      }
+    ],
+    "lesson-t18-detail-selection": [
+      {
+        "kind": "flow",
+        "title": "Natural selection",
+        "caption": "The chain of events that changes a population over generations.",
+        "tier": "core",
+        "steps": ["Genetic variation", "Many offspring", "Struggle for survival", "Better adapted reproduce", "Alleles passed on"]
+      },
+      {
+        "kind": "cycle",
+        "title": "Selective breeding",
+        "caption": "Humans repeat selection and crossing over many generations.",
+        "tier": "core",
+        "steps": ["Select desired parents", "Cross them", "Select best offspring", "Breed again"]
+      }
+    ],
+    "lesson-t18-detail-resistance": [
+      {
+        "kind": "flow",
+        "title": "How resistance develops",
+        "caption": "Antibiotic use selects resistant bacteria, which then multiply.",
+        "tier": "supplement",
+        "steps": ["Mutation gives resistance", "Antibiotic used", "Susceptible bacteria die", "Resistant ones reproduce", "Resistant strain spreads"]
+      },
+      {
+        "kind": "graph",
+        "title": "Rise of a resistant strain",
+        "caption": "The proportion of resistant bacteria rises with repeated antibiotic use, then levels off.",
+        "tier": "supplement",
+        "x": "Repeated antibiotic use",
+        "y": "Percentage resistant",
+        "shape": "sigmoid",
+        "marks": [[0.1, "Few resistant"], [0.9, "Resistant strain"]]
+      }
+    ],
+    "lesson-gis-y11-variation": [
+      {
+        "kind": "bars",
+        "title": "Blood groups in a class",
+        "caption": "Example data: discontinuous variation shown as a bar chart of separate categories.",
+        "tier": "core",
+        "items": [["A", 9], ["B", 3], ["AB", 1], ["O", 12]],
+        "unit": "students"
+      },
+      {
+        "kind": "flow",
+        "title": "Effect of a gene mutation",
+        "caption": "A change in the base sequence can change a protein's shape and function.",
+        "tier": "supplement",
+        "steps": ["Base sequence changes", "New allele", "Amino acid sequence changes", "Protein shape changes"]
+      }
+    ],
+    "lesson-gis-y11-natural-selection": [
+      {
+        "kind": "graph",
+        "title": "Adaptation over generations",
+        "caption": "Example data: the dark form becomes more common over many generations.",
+        "tier": "supplement",
+        "x": "Generations",
+        "y": "Percentage dark beetles",
+        "shape": "sigmoid",
+        "marks": [[0.5, "Half dark"]]
+      },
+      {
+        "kind": "cycle",
+        "title": "Selection continues",
+        "caption": "Each generation is varied again, so selection repeats as long as the pressure lasts.",
+        "tier": "core",
+        "steps": ["Variation in population", "Struggle for survival", "Better adapted reproduce", "Alleles passed on"]
+      }
+    ],
+    "lesson-gis-y11-adaptive-features": [
+      {
+        "kind": "compare",
+        "title": "Xerophyte v hydrophyte",
+        "caption": "Plants of dry places save water; plants of water float and exchange gases with air.",
+        "tier": "supplement",
+        "left": { "title": "Xerophyte", "items": ["Thick waxy cuticle", "Sunken stomata", "Spines, small leaves", "Deep roots"] },
+        "right": { "title": "Hydrophyte", "items": ["Thin or no cuticle", "Stomata on upper surface", "Large air spaces", "Little xylem"] }
+      },
+      {
+        "kind": "parts",
+        "title": "A cactus",
+        "caption": "Features of a cactus and how each helps it survive in a desert.",
+        "tier": "supplement",
+        "items": [["Spines", "reduce surface area"], ["Swollen stem", "stores water"], ["Thick waxy cuticle", "reduces evaporation"], ["Wide shallow roots", "absorb rain quickly"], ["Few stomata", "less water vapour lost"]]
+      }
+    ],
+    "lesson-gis-y11-selective-breeding": [
+      {
+        "kind": "cycle",
+        "title": "The selective breeding cycle",
+        "caption": "Selection and crossing are repeated over many generations.",
+        "tier": "core",
+        "steps": ["Select parents", "Cross them", "Select best offspring", "Repeat"]
+      },
+      {
+        "kind": "bars",
+        "title": "Milk yield over generations",
+        "caption": "Example data: average yield rises as high-yield cows are bred from.",
+        "tier": "core",
+        "items": [["Gen 1", 20], ["Gen 3", 23], ["Gen 5", 26], ["Gen 7", 28]],
+        "unit": "litres per cow per day"
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t18": ["variation", "genes", "environment", "alleles", "discontinuous variation", "continuous variation", "mutation", "meiosis", "random mating", "random fertilisation", "natural selection"],
+    "lesson-t18-detail-variation": ["variation", "continuous variation", "discontinuous variation", "histogram", "bar chart", "ABO blood groups", "mutation", "ionising radiation", "adaptive feature", "xerophytes", "hydrophytes", "body mass", "body length", "class intervals"],
+    "lesson-t18-detail-selection": ["natural selection", "variation", "competition", "selection pressures", "alleles", "artificial selection", "many generations", "milk yield", "disease resistance", "struggle for survival", "selective breeding", "desirable feature"],
+    "lesson-t18-detail-resistance": ["adaptation", "natural selection", "antibiotic", "resistant", "susceptible", "generations", "MRSA", "selection pressure", "artificial selection", "binary fission", "mutation"],
+    "lesson-gis-y11-variation": ["variation", "continuous variation", "discontinuous variation", "histogram", "bar chart", "mutation", "new alleles", "ionising radiation", "chemicals", "gene mutation", "base sequence", "random mating", "random fertilisation", "meiosis"],
+    "lesson-gis-y11-natural-selection": ["natural selection", "genetic variation", "offspring", "competition", "resources", "struggle for survival", "better adapted", "alleles", "adaptation", "many generations", "resistant bacteria"],
+    "lesson-gis-y11-adaptive-features": ["adaptive feature", "inherited", "survive", "reproduce", "xerophytes", "hydrophytes", "cuticle", "sunken stomata", "air spaces", "rolled leaves", "spines", "camouflage", "concentration gradient", "transpiration"],
+    "lesson-gis-y11-selective-breeding": ["selective breeding", "artificial selection", "desirable features", "cross", "offspring", "many generations", "milk yield", "yield", "disease resistance", "genetic variation", "natural selection"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y11-variation",
+      "title": "Where new alleles come from",
+      "scenes": [
+        { "kind": "title", "say": "Every allele that exists today began as a mutation. In this film we see what a mutation is, what makes mutations more likely, and why they matter.", "title": "Mutation", "sub": "The source of new alleles" },
+        { "kind": "compare", "say": "Variation means differences between individuals of the same species. Some is continuous, with a range between two extremes; some is discontinuous, with a few distinct categories.", "left": { "title": "Continuous", "items": ["Range of values", "Genes and environment"] }, "right": { "title": "Discontinuous", "items": ["Distinct categories", "Usually genes only"] } },
+        { "kind": "list", "say": "A mutation is a genetic change. It is the way new alleles are formed. Mutations happen at random, and most have no effect or are harmful.", "items": ["Mutation: genetic change", "Forms new alleles", "Happens at random"] },
+        { "kind": "list", "say": "Some things increase the rate of mutation. Ionising radiation, such as X-rays and gamma rays, does this, and so do some chemicals, including some in tobacco smoke.", "items": ["Ionising radiation", "X-rays, gamma rays", "Some chemicals"] },
+        { "kind": "flow", "say": "A gene mutation is a random change in the base sequence of DNA. This may change the amino acid sequence, and so the shape and function of the protein.", "steps": ["Base sequence changes", "Amino acids change", "Protein shape changes", "Protein may not work"] },
+        { "kind": "compare", "say": "Only mutations in cells that form gametes can be passed to offspring. A mutation in a skin cell may affect that person, but it is not inherited.", "left": { "title": "Body cell", "items": ["Not passed on", "Affects that individual"] }, "right": { "title": "Gamete-forming cell", "items": ["Can be inherited", "New allele in offspring"] } },
+        { "kind": "flow", "say": "Occasionally a new allele is an advantage in a particular environment. Individuals with it are more likely to survive and reproduce, so natural selection can make it more common.", "steps": ["Mutation makes new allele", "Allele gives advantage", "Carriers survive, reproduce", "Allele becomes common"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-adaptive-features",
+      "title": "Plants at the extremes",
+      "scenes": [
+        { "kind": "title", "say": "Plants cannot move to find water, so their features must suit where they grow. This film compares plants of dry deserts with plants living in ponds.", "title": "Plants at the extremes", "sub": "Xerophytes and hydrophytes" },
+        { "kind": "list", "say": "An adaptive feature is an inherited feature that helps an organism to survive and reproduce in its environment. To explain one, link the feature to the problem it solves.", "items": ["Inherited", "Helps survival", "Helps reproduction"] },
+        { "kind": "particles", "say": "In dry air, water vapour diffuses quickly out of a leaf through its stomata, because the concentration inside the leaf is much higher than outside. Xerophytes must reduce this loss.", "mode": "diffusion", "left": "Leaf air spaces", "right": "Dry outside air" },
+        { "kind": "list", "say": "A thick waxy cuticle waterproofs the leaf. Sunken stomata, hairs and rolled leaves trap moist air near the stomata, so the gradient is smaller and less water vapour escapes.", "items": ["Thick waxy cuticle", "Sunken stomata", "Hairs trap moist air", "Rolled leaves"] },
+        { "kind": "compare", "say": "A cactus has spines instead of broad leaves, reducing surface area, and stores water in its swollen stem. Marram grass rolls its leaves, enclosing its stomata in humid air.", "left": { "title": "Cactus", "items": ["Spines", "Water-storing stem", "Wide shallow roots"] }, "right": { "title": "Marram grass", "items": ["Rolled leaves", "Sunken stomata", "Long roots"] } },
+        { "kind": "list", "say": "Hydrophytes such as water lilies face different problems. Their stomata are on the upper surface of floating leaves, in contact with the air, and large air spaces keep the leaves afloat.", "items": ["Stomata on upper surface", "Large air spaces", "Thin cuticle", "Little xylem"] },
+        { "kind": "compare", "say": "Water supports hydrophytes, so they need little xylem or support tissue. Xerophytes conserve water, while hydrophytes float and exchange gases with the air. Each suits its own environment.", "left": { "title": "Xerophyte", "items": ["Conserves water", "Thick cuticle"] }, "right": { "title": "Hydrophyte", "items": ["Floats, exchanges gases", "Little support tissue"] } }
+      ]
+    },
+    {
+      "lessonId": "lesson-t18-detail-resistance",
+      "title": "How bacteria beat antibiotics",
+      "scenes": [
+        { "kind": "title", "say": "Antibiotics are vital medicines, but some strains of bacteria are no longer killed by them. This film explains antibiotic resistance as natural selection in action.", "title": "Beating antibiotics", "sub": "Resistance by natural selection" },
+        { "kind": "cell", "say": "A bacterial population is huge and genetically varied. By chance, a random mutation in the DNA of one bacterium may make it resistant to a particular antibiotic.", "cellType": "bacterium", "labels": ["Circular DNA", "Cell wall"] },
+        { "kind": "flow", "say": "When the antibiotic is used, susceptible bacteria are killed or stop growing. The resistant bacteria survive, now with less competition, and reproduce by binary fission.", "steps": ["Antibiotic used", "Susceptible bacteria die", "Resistant bacteria survive", "They reproduce"] },
+        { "kind": "bars", "say": "Each resistant bacterium divides into two genetically identical cells that inherit the resistance. In ideal conditions numbers double every generation, so a resistant population builds up quickly.", "items": [["Generation 1", 1], ["Generation 2", 2], ["Generation 3", 4], ["Generation 4", 8]], "unit": "resistant bacteria" },
+        { "kind": "graph", "say": "With each use of the antibiotic, the proportion of resistant bacteria rises. Eventually most of the population is resistant: a resistant strain, such as MRSA, has developed.", "x": "Repeated antibiotic use", "y": "Percentage resistant", "shape": "sigmoid", "marks": [[0.1, "Few resistant"], [0.9, "Resistant strain"]] },
+        { "kind": "compare", "say": "This is natural selection: the antibiotic is the selection pressure. In artificial selection, by contrast, humans choose which individuals breed, selecting features that are useful to people.", "left": { "title": "Natural selection", "items": ["Environment selects", "Survival features"] }, "right": { "title": "Artificial selection", "items": ["Humans select", "Useful features"] } },
+        { "kind": "list", "say": "To slow resistance, use antibiotics only when they are really needed, never for viral infections such as colds, and take them exactly as prescribed. Fewer uses means less selection.", "items": ["Only when needed", "Not for viral infections", "Use as prescribed"] }
+      ]
+    }
+  ]
+}

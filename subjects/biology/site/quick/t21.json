@@ -1,0 +1,46 @@
+{
+  "topic": "t21",
+  "subtopics": {
+    "21.1": {
+      "points": [
+        { "t": "Bacteria are useful in biotechnology and genetic modification due to their rapid reproduction rate and their ability to make complex molecules.", "tier": "core", "obj": ["21.1.1"] },
+        { "t": "Because of their rapid reproduction, huge numbers of bacteria, and large amounts of their products, can be produced in a short time.", "tier": "core", "obj": ["21.1.1"] },
+        { "t": "Bacteria can make complex molecules such as proteins, including enzymes and, when genetically modified, human insulin.", "tier": "core", "obj": ["21.1.1"] },
+        { "t": "There are few ethical concerns over the manipulation and growth of bacteria, unlike genetic work with animals.", "tier": "supplement", "obj": ["21.1.2"] },
+        { "t": "Bacteria contain plasmids, small circles of DNA that can be cut open, given a new gene and put back into bacteria.", "tier": "supplement", "obj": ["21.1.2"] }
+      ],
+      "terms": ["bacteria", "biotechnology", "genetic modification", "rapid reproduction", "complex molecules", "ethical concerns", "plasmids"],
+      "watch": "Plasmids are small loops of DNA separate from the main bacterial chromosome. Bacteria have no nucleus, so never describe a plasmid as one."
+    },
+    "21.2": {
+      "points": [
+        { "t": "For biofuels, yeast respires anaerobically, converting sugars from crops such as maize or sugar cane into ethanol and carbon dioxide; the ethanol is used as fuel.", "tier": "core", "obj": ["21.2.1"] },
+        { "t": "In bread-making, yeast respires anaerobically in the dough; carbon dioxide bubbles make the bread rise, and the ethanol evaporates during baking.", "tier": "core", "obj": ["21.2.2"] },
+        { "t": "Pectinase breaks down pectin in fruit cell walls, so more juice is released from the fruit and the juice is clearer.", "tier": "core", "obj": ["21.2.3"] },
+        { "t": "Biological washing powders contain enzymes such as proteases and lipases, which digest protein and fat stains into small soluble molecules that wash away.", "tier": "core", "obj": ["21.2.4"] },
+        { "t": "Biological washing powders work at lower temperatures, saving energy, but very hot washes denature the enzymes; investigate by timing stain removal at different temperatures.", "tier": "core", "obj": ["21.2.4"] },
+        { "t": "Lactase breaks down lactose into glucose and galactose; milk treated with lactase is lactose-free and suitable for people who are lactose intolerant.", "tier": "supplement", "obj": ["21.2.5"] },
+        { "t": "Fermenters are large vessels in which bacteria or fungi grow in controlled conditions to make useful products on a large scale, such as insulin, penicillin and mycoprotein.", "tier": "supplement", "obj": ["21.2.6"] },
+        { "t": "A water jacket keeps the temperature at the optimum: too low slows growth, too high denatures enzymes. Probes monitor pH so it stays at the optimum.", "tier": "supplement", "obj": ["21.2.7"] },
+        { "t": "Sterile air supplies oxygen for aerobic respiration, a steady nutrient supply such as glucose provides energy for growth, and waste products are removed before they build up.", "tier": "supplement", "obj": ["21.2.7"] }
+      ],
+      "terms": ["yeast", "anaerobically", "ethanol", "pectinase", "biological washing powders", "lactase", "fermenters", "mycoprotein"],
+      "watch": "In bread, carbon dioxide makes the dough rise and the ethanol evaporates. Enzymes in washing powder are denatured at high temperatures, not killed."
+    },
+    "21.3": {
+      "points": [
+        { "t": "Genetic modification is changing the genetic material of an organism by removing, changing or inserting individual genes.", "tier": "core", "obj": ["21.3.1"] },
+        { "t": "Human genes, such as the gene for insulin, are inserted into bacteria so that the bacteria produce human proteins.", "tier": "core", "obj": ["21.3.2"] },
+        { "t": "Genes inserted into crop plants can give resistance to herbicides, so fields can be sprayed to kill weeds without harming the crop.", "tier": "core", "obj": ["21.3.2"] },
+        { "t": "Other inserted genes give crops resistance to insect pests, or improve nutritional qualities, as in Golden Rice, which makes a substance the body converts to vitamin A.", "tier": "core", "obj": ["21.3.2"] },
+        { "t": "Restriction enzymes cut the human gene out of its DNA, leaving sticky ends; the same restriction enzymes cut bacterial plasmid DNA, forming complementary sticky ends.", "tier": "supplement", "obj": ["21.3.3"] },
+        { "t": "DNA ligase joins the human gene into the plasmid DNA, forming a recombinant plasmid, which is then inserted into bacteria.", "tier": "supplement", "obj": ["21.3.3"] },
+        { "t": "The bacteria multiply, copying the recombinant plasmid, and express the human gene to make the human protein, which is collected and purified.", "tier": "supplement", "obj": ["21.3.3"] },
+        { "t": "Advantages of GM crops such as soya, maize and rice: higher yields, less insecticide spraying, easier weed control and, in rice, better nutrition.", "tier": "supplement", "obj": ["21.3.4"] },
+        { "t": "Disadvantages: GM seed can be expensive, inserted genes may spread to wild relatives, pests or weeds may become resistant, and some worry about safety and reduced biodiversity.", "tier": "supplement", "obj": ["21.3.4"] }
+      ],
+      "terms": ["genetic modification", "herbicides", "insect pests", "restriction enzymes", "sticky ends", "DNA ligase", "recombinant plasmid"],
+      "watch": "The same restriction enzyme must cut both the human DNA and the plasmid so the sticky ends match. DNA ligase joins DNA; it does not cut it."
+    }
+  }
+}

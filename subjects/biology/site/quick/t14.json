@@ -1,0 +1,77 @@
+{
+  "topic": "t14",
+  "subtopics": {
+    "14.1": {
+      "points": [
+        { "t": "Electrical impulses travel along neurones.", "tier": "core", "obj": ["14.1.1"] },
+        { "t": "The central nervous system (CNS) is the brain and spinal cord; the peripheral nervous system (PNS) is the nerves outside the brain and spinal cord.", "tier": "core", "obj": ["14.1.2"] },
+        { "t": "The role of the nervous system is the coordination and regulation of body functions.", "tier": "core", "obj": ["14.1.3"] },
+        { "t": "Sensory neurones carry impulses from receptors to the CNS, relay neurones connect neurones within the CNS, and motor neurones carry impulses from the CNS to effectors.", "tier": "core", "obj": ["14.1.4"] },
+        { "t": "A simple reflex arc runs: receptor, sensory neurone, relay neurone, motor neurone, effector.", "tier": "core", "obj": ["14.1.5"] },
+        { "t": "A reflex action is a means of automatically and rapidly integrating and coordinating stimuli with the responses of effectors (muscles and glands).", "tier": "core", "obj": ["14.1.6"] },
+        { "t": "A synapse is a junction between two neurones.", "tier": "core", "obj": ["14.1.7"] },
+        { "t": "A synapse has vesicles containing neurotransmitter molecules in the first neurone, a synaptic gap, and receptor proteins on the membrane of the next neurone.", "tier": "supplement", "obj": ["14.1.8"] },
+        { "t": "An impulse stimulates release of neurotransmitter from vesicles into the synaptic gap; it diffuses across, binds with receptor proteins on the next neurone, and an impulse is stimulated there.", "tier": "supplement", "obj": ["14.1.9"] },
+        { "t": "Synapses ensure that impulses travel in one direction only, because only the first neurone releases neurotransmitter and only the next neurone has receptor proteins.", "tier": "supplement", "obj": ["14.1.10"] }
+      ],
+      "terms": ["neurones", "central nervous system", "reflex arc", "relay neurone", "effector", "synapse", "neurotransmitter", "receptor proteins"],
+      "watch": "Impulses cross the synaptic gap chemically: neurotransmitter diffuses across it. Do not say the electrical impulse jumps across the gap."
+    },
+    "14.2": {
+      "points": [
+        { "t": "Sense organs are groups of receptor cells responding to specific stimuli: light, sound, touch, temperature and chemicals.", "tier": "core", "obj": ["14.2.1"] },
+        { "t": "The eye contains the cornea, iris, pupil, lens, retina, optic nerve and blind spot, where the optic nerve leaves the eye and there are no receptors.", "tier": "core", "obj": ["14.2.2"] },
+        { "t": "The cornea refracts light; the iris controls how much light enters the pupil; the lens focuses light on to the retina.", "tier": "core", "obj": ["14.2.3"] },
+        { "t": "The retina contains light receptors, some sensitive to light of different colours; the optic nerve carries impulses to the brain.", "tier": "core", "obj": ["14.2.3"] },
+        { "t": "Pupil reflex: in bright light the pupil diameter decreases to protect the retina; in dim light the pupil diameter increases to let more light in.", "tier": "core", "obj": ["14.2.4"] },
+        { "t": "Circular and radial muscles of the iris are antagonistic: in bright light circular muscles contract and radial relax, so the pupil narrows; in dim light the reverse widens it.", "tier": "supplement", "obj": ["14.2.5"] },
+        { "t": "Near object: ciliary muscles contract, suspensory ligaments slacken, the lens becomes fatter and refracts light more. Distant object: ciliary muscles relax, ligaments tighten, the lens becomes thinner.", "tier": "supplement", "obj": ["14.2.6"] },
+        { "t": "Cones are packed most densely at the fovea; rods are found over the rest of the retina but none at the fovea, and neither occurs at the blind spot.", "tier": "supplement", "obj": ["14.2.7"] },
+        { "t": "Rods are more sensitive to light, so give night vision; three different kinds of cones absorb light of different colours, giving colour vision.", "tier": "supplement", "obj": ["14.2.8"] },
+        { "t": "The fovea is a small pit in the retina, almost opposite the lens; it gives sharp, detailed colour vision because its cones are tightly packed.", "tier": "supplement", "obj": ["14.2.9"] }
+      ],
+      "terms": ["cornea", "retina", "pupil reflex", "ciliary muscles", "suspensory ligaments", "rods", "cones", "fovea"],
+      "watch": "For near objects the ciliary muscles contract and the suspensory ligaments slacken. Many students reverse this and say the ligaments tighten."
+    },
+    "14.3": {
+      "points": [
+        { "t": "A hormone is a chemical substance, produced by a gland and carried by the blood, which alters the activity of one or more specific target organs.", "tier": "core", "obj": ["14.3.1"] },
+        { "t": "Endocrine glands and their hormones: adrenal glands secrete adrenaline, the pancreas secretes insulin, the testes secrete testosterone and the ovaries secrete oestrogen.", "tier": "core", "obj": ["14.3.2"] },
+        { "t": "Adrenaline is secreted in 'fight or flight' situations; it increases breathing rate, heart rate and pupil diameter.", "tier": "core", "obj": ["14.3.3"] },
+        { "t": "Nervous control is faster and its effects are short-lived; hormonal control is slower but its effects last longer.", "tier": "core", "obj": ["14.3.4"] },
+        { "t": "Glucagon is secreted by the pancreas.", "tier": "supplement", "obj": ["14.3.5"] },
+        { "t": "Adrenaline controls metabolic activity by increasing the blood glucose concentration and increasing heart rate, so more glucose and oxygen reach muscles for respiration.", "tier": "supplement", "obj": ["14.3.6"] }
+      ],
+      "terms": ["hormone", "target organs", "adrenaline", "insulin", "testosterone", "oestrogen", "glucagon"],
+      "watch": "Hormones travel in the blood, not along nerves, and they reach all of the body but affect only their specific target organs."
+    },
+    "14.4": {
+      "points": [
+        { "t": "Homeostasis is the maintenance of a constant internal environment.", "tier": "core", "obj": ["14.4.1"] },
+        { "t": "Insulin decreases blood glucose concentration.", "tier": "core", "obj": ["14.4.2"] },
+        { "t": "In negative feedback, a change away from the set point is detected and responses bring the condition back towards the set point.", "tier": "supplement", "obj": ["14.4.3"] },
+        { "t": "When blood glucose rises, the pancreas secretes insulin and the liver converts glucose to glycogen; when it falls, the pancreas secretes glucagon and the liver converts glycogen to glucose.", "tier": "supplement", "obj": ["14.4.4"] },
+        { "t": "Type 1 diabetes is treated by insulin injections, regular monitoring of blood glucose concentration, and controlling the diet, especially carbohydrate intake, and exercise.", "tier": "supplement", "obj": ["14.4.5"] },
+        { "t": "The skin contains hairs, hair erector muscles, sweat glands, receptors, sensory neurones, blood vessels and fatty tissue.", "tier": "supplement", "obj": ["14.4.6"] },
+        { "t": "The brain monitors blood temperature and coordinates responses. When too hot, sweat glands release sweat, which evaporates and cools the skin; fatty tissue provides insulation.", "tier": "supplement", "obj": ["14.4.7"] },
+        { "t": "When too cold, shivering muscles contract rapidly to release heat from respiration, and hair erector muscles raise hairs to trap an insulating layer of air.", "tier": "supplement", "obj": ["14.4.7"] },
+        { "t": "When too hot, vasodilation of arterioles sends more blood to skin surface capillaries, so more heat is lost; when cold, vasoconstriction reduces this flow and heat loss.", "tier": "supplement", "obj": ["14.4.8"] }
+      ],
+      "terms": ["homeostasis", "negative feedback", "set point", "glucagon", "glycogen", "vasodilation", "vasoconstriction", "shivering"],
+      "watch": "Arterioles widen or narrow; capillaries do not move up or down through the skin. Also glycogen is a stored carbohydrate, glucagon is the hormone."
+    },
+    "14.5": {
+      "points": [
+        { "t": "Gravitropism is a response in which parts of a plant grow towards or away from gravity.", "tier": "core", "obj": ["14.5.1"] },
+        { "t": "Phototropism is a response in which parts of a plant grow towards or away from the direction of the light source.", "tier": "core", "obj": ["14.5.2"] },
+        { "t": "Shoots show positive phototropism and negative gravitropism; roots show positive gravitropism. Investigate with seedlings given one-sided light or laid on their side.", "tier": "core", "obj": ["14.5.3"] },
+        { "t": "Phototropism and gravitropism of a shoot are examples of the chemical control of plant growth by the plant hormone auxin.", "tier": "supplement", "obj": ["14.5.4"] },
+        { "t": "Auxin is made in the shoot tip and diffuses through the plant from the shoot tip.", "tier": "supplement", "obj": ["14.5.5"] },
+        { "t": "Auxin is unequally distributed in response to light and gravity, collecting on the shaded side of a shoot and on its lower side when horizontal.", "tier": "supplement", "obj": ["14.5.5"] },
+        { "t": "Auxin stimulates cell elongation, so the side with more auxin grows longer and the shoot bends towards light and away from gravity.", "tier": "supplement", "obj": ["14.5.4", "14.5.5"] }
+      ],
+      "terms": ["gravitropism", "phototropism", "auxin", "shoot tip", "cell elongation"],
+      "watch": "Auxin makes cells on the shaded side elongate; it does not make cells divide, and light does not destroy auxin on the lit side."
+    }
+  }
+}

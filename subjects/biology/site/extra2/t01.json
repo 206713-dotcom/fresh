@@ -1,0 +1,1698 @@
+{
+ "topic": "t01",
+ "objectives": {
+  "1.1.1": [
+   "lesson-t01",
+   "lesson-t01-detail-life",
+   "lesson-t01-batch-life-processes",
+   "lesson-t01-batch-metabolism",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.2.1": [
+   "lesson-t01",
+   "lesson-t01-detail-classification",
+   "lesson-t01-batch-species-names",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.2.2": [
+   "lesson-t01-detail-classification",
+   "lesson-t01-batch-species-names",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.2.3": [
+   "lesson-t01-detail-classification",
+   "lesson-t01-batch-species-names",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.2.4": [
+   "lesson-t01-batch-keys",
+   "lesson-t01-detail-classification",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.2.5": [
+   "lesson-t01-detail-evolution",
+   "lesson-t01-batch-dna-relatedness",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.2.6": [
+   "lesson-t01-detail-evolution",
+   "lesson-t01-batch-dna-relatedness",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.2.7": [
+   "lesson-t01-detail-evolution",
+   "lesson-t01-batch-dna-relatedness",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.3.1": [
+   "lesson-t01-batch-vertebrates",
+   "lesson-t01-detail-classification",
+   "lesson-gis-y10-plant-classification"
+  ],
+  "1.3.2": [
+   "lesson-t01-batch-vertebrates",
+   "lesson-t01-batch-arthropods",
+   "lesson-t01-detail-classification",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.3.3": [
+   "lesson-t01-batch-vertebrates",
+   "lesson-t01-batch-arthropods",
+   "lesson-t01-detail-classification",
+   "lesson-gis-y10-classification-animals"
+  ],
+  "1.3.4": [
+   "lesson-t01-batch-kingdoms",
+   "lesson-t01-detail-evolution",
+   "lesson-gis-y10-five-kingdoms"
+  ],
+  "1.3.5": [
+   "lesson-t01-batch-plant-groups",
+   "lesson-t01-detail-evolution",
+   "lesson-gis-y10-plant-classification"
+  ],
+  "1.3.6": [
+   "lesson-t01-batch-kingdoms",
+   "lesson-t01-batch-plant-groups",
+   "lesson-gis-y10-five-kingdoms",
+   "lesson-gis-y10-plant-classification"
+  ],
+  "1.3.7": [
+   "lesson-t01-batch-dna-relatedness",
+   "lesson-t01-detail-evolution",
+   "lesson-gis-y10-five-kingdoms"
+  ]
+ },
+ "notes": {
+  "lesson-t01-batch-keys": [
+   {
+    "h": "Two ways to set out a key",
+    "tier": "core",
+    "obj": [
+     "1.2.4"
+    ],
+    "p": [
+     "Dichotomous keys come in two layouts, and exam questions use both. A branching key is drawn like a tree. It starts with the whole group at the top, and every fork has two labelled branches, such as 'wings present' and 'wings absent', until each branch ends at one named organism. A numbered key writes the same choices as pairs of statements. Each statement ends either with a name or with the number of the next pair to go to, for example '1a Wings present, go to 2'.",
+     "The two layouts hold the same information, so you may be asked to turn one into the other. Every fork in a branching key becomes one numbered pair, and every end point becomes a name. When you have finished, count the end points: there should be exactly one for each organism, and no organism should appear twice."
+    ]
+   },
+   {
+    "h": "Worked example: a key for four leaves",
+    "tier": "core",
+    "obj": [
+     "1.2.4"
+    ],
+    "p": [
+     "Suppose you are given four leaves, labelled A to D, and asked to construct a key. First record the visible features in a table. Leaf A is divided into several leaflets, while B, C and D are each a single blade. Leaf B has a toothed edge, while C and D have smooth edges. Leaf C has parallel veins and leaf D has branching veins.",
+     "Now turn the table into pairs of statements. 1a Leaf divided into leaflets: A. 1b Leaf a single blade: go to 2. 2a Edge toothed: B. 2b Edge smooth: go to 3. 3a Veins parallel: C. 3b Veins branching: D. Four leaves need three pairs of statements. Each statement describes something that can be seen and checked, so another person using the key would reach the same answers."
+    ]
+   }
+  ]
+ },
+ "tables": {
+  "lesson-t01": [
+   {
+    "title": "The seven characteristics at a glance",
+    "tier": "core",
+    "headers": [
+     "Characteristic",
+     "Key words in the definition",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Movement",
+      "change of position or place",
+      "a shoot bending towards light"
+     ],
+     [
+      "Respiration",
+      "reactions in cells release energy",
+      "muscle cells respiring glucose"
+     ],
+     [
+      "Sensitivity",
+      "detect and respond to changes",
+      "pupil narrowing in bright light"
+     ],
+     [
+      "Growth",
+      "permanent increase in size and dry mass",
+      "a seedling forming new leaves"
+     ],
+     [
+      "Reproduction",
+      "make more of the same kind",
+      "a plant producing seeds"
+     ],
+     [
+      "Excretion",
+      "remove metabolic waste and excess",
+      "lungs removing carbon dioxide"
+     ],
+     [
+      "Nutrition",
+      "take in materials for energy, growth, development",
+      "a plant absorbing nitrate ions"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-detail-life": [
+   {
+    "title": "The characteristics in a plant and a mammal",
+    "tier": "core",
+    "headers": [
+     "Characteristic",
+     "Flowering plant",
+     "Mammal"
+    ],
+    "rows": [
+     [
+      "Movement",
+      "shoot bends, flowers open",
+      "muscles move limbs"
+     ],
+     [
+      "Respiration",
+      "in every living cell, day and night",
+      "in every living cell"
+     ],
+     [
+      "Sensitivity",
+      "shoot grows towards light",
+      "eyes, ears and skin detect stimuli"
+     ],
+     [
+      "Growth",
+      "at root and shoot tips",
+      "mainly while young"
+     ],
+     [
+      "Reproduction",
+      "flowers and seeds, or runners",
+      "sexual, young fed on milk"
+     ],
+     [
+      "Excretion",
+      "oxygen and carbon dioxide",
+      "carbon dioxide and urea"
+     ],
+     [
+      "Nutrition",
+      "photosynthesis, mineral ions",
+      "eats and digests food"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-detail-classification": [
+   {
+    "title": "Writing a binomial name",
+    "tier": "core",
+    "headers": [
+     "Written as",
+     "Correct?",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Homo sapiens (in italics)",
+      "Yes",
+      "genus capital, species lower case"
+     ],
+     [
+      "Homo Sapiens",
+      "No",
+      "species name must be lower case"
+     ],
+     [
+      "homo sapiens",
+      "No",
+      "genus must start with a capital"
+     ],
+     [
+      "sapiens",
+      "No",
+      "only one of the two parts"
+     ],
+     [
+      "H. sapiens",
+      "Yes",
+      "genus shortened after first use"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-detail-evolution": [
+   {
+    "title": "The five kingdoms compared",
+    "tier": "supplement",
+    "headers": [
+     "Kingdom",
+     "Nucleus",
+     "Cell wall",
+     "Nutrition",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "Animal",
+      "Yes",
+      "None",
+      "feeds on organic substances",
+      "insects, mammals"
+     ],
+     [
+      "Plant",
+      "Yes",
+      "Cellulose",
+      "photosynthesis",
+      "ferns, flowering plants"
+     ],
+     [
+      "Fungus",
+      "Yes",
+      "Chitin",
+      "extracellular digestion, absorption",
+      "mushrooms, yeast"
+     ],
+     [
+      "Prokaryote",
+      "No",
+      "Present, not cellulose",
+      "varied",
+      "bacteria"
+     ],
+     [
+      "Protoctist",
+      "Yes",
+      "Some have one",
+      "photosynthesis or feeding",
+      "Amoeba, algae"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-life-processes": [
+   {
+    "title": "Dry mass of germinating seedlings (example data)",
+    "tier": "core",
+    "headers": [
+     "Day",
+     "Mean dry mass per seedling / mg"
+    ],
+    "rows": [
+     [
+      "0",
+      "50"
+     ],
+     [
+      "2",
+      "46"
+     ],
+     [
+      "4",
+      "44"
+     ],
+     [
+      "6",
+      "47"
+     ],
+     [
+      "8",
+      "55"
+     ],
+     [
+      "10",
+      "64"
+     ]
+    ],
+    "note": "Example data, not real measurements: dry mass falls while stored food is respired, then rises once the leaves photosynthesise."
+   }
+  ],
+  "lesson-t01-batch-metabolism": [
+   {
+    "title": "Excretory products in humans",
+    "tier": "core",
+    "headers": [
+     "Substance",
+     "Where it comes from",
+     "Removed by"
+    ],
+    "rows": [
+     [
+      "Carbon dioxide",
+      "respiration in cells",
+      "lungs"
+     ],
+     [
+      "Urea",
+      "liver, from excess amino acids",
+      "kidneys, in urine"
+     ],
+     [
+      "Excess water",
+      "more taken in than needed",
+      "kidneys, in urine"
+     ],
+     [
+      "Excess ions",
+      "more taken in than needed",
+      "kidneys, in urine"
+     ]
+    ]
+   },
+   {
+    "title": "Excretion or egestion?",
+    "tier": "core",
+    "headers": [
+     "Substance leaving the body",
+     "Made by metabolism?",
+     "Process"
+    ],
+    "rows": [
+     [
+      "Urea in urine",
+      "Yes",
+      "excretion"
+     ],
+     [
+      "Carbon dioxide in exhaled air",
+      "Yes",
+      "excretion"
+     ],
+     [
+      "Undigested fibre in faeces",
+      "No",
+      "egestion"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-species-names": [
+   {
+    "title": "Same species or not? (examples)",
+    "tier": "core",
+    "headers": [
+     "Cross",
+     "Offspring produced?",
+     "Offspring fertile?",
+     "Same species?"
+    ],
+    "rows": [
+     [
+      "Terrier × sheepdog",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Horse × donkey",
+      "Yes, a mule",
+      "Usually not",
+      "No"
+     ],
+     [
+      "Two very similar plants that cannot interbreed",
+      "No",
+      "None produced",
+      "No"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-keys": [
+   {
+    "title": "Feature table used to build a key (example)",
+    "tier": "core",
+    "headers": [
+     "Organism",
+     "Backbone",
+     "Feathers",
+     "Fins",
+     "Legs"
+    ],
+    "rows": [
+     [
+      "Spider",
+      "No",
+      "No",
+      "No",
+      "8"
+     ],
+     [
+      "Butterfly",
+      "No",
+      "No",
+      "No",
+      "6"
+     ],
+     [
+      "Salmon",
+      "Yes",
+      "No",
+      "Yes",
+      "0"
+     ],
+     [
+      "Pigeon",
+      "Yes",
+      "Yes",
+      "No",
+      "2"
+     ]
+    ],
+    "note": "Record features in a table first; then choose the features that split the group into two."
+   }
+  ],
+  "lesson-t01-batch-vertebrates": [
+   {
+    "title": "The five vertebrate groups",
+    "tier": "core",
+    "headers": [
+     "Group",
+     "Body covering",
+     "Gas exchange",
+     "Eggs or young",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Fish",
+      "scales, with fins",
+      "gills",
+      "eggs without shells, in water",
+      "salmon"
+     ],
+     [
+      "Amphibians",
+      "moist skin, no scales",
+      "lungs and skin; larvae use gills",
+      "eggs in water",
+      "frog"
+     ],
+     [
+      "Reptiles",
+      "dry scales",
+      "lungs",
+      "soft-shelled eggs on land",
+      "lizard"
+     ],
+     [
+      "Birds",
+      "feathers",
+      "lungs",
+      "hard-shelled eggs",
+      "pigeon"
+     ],
+     [
+      "Mammals",
+      "hair or fur",
+      "lungs",
+      "most born live, fed on milk",
+      "dolphin"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-arthropods": [
+   {
+    "title": "The four arthropod groups",
+    "tier": "core",
+    "headers": [
+     "Group",
+     "Legs",
+     "Body",
+     "Antennae",
+     "Examples"
+    ],
+    "rows": [
+     [
+      "Insects",
+      "3 pairs",
+      "head, thorax, abdomen",
+      "1 pair",
+      "butterfly, ant"
+     ],
+     [
+      "Arachnids",
+      "4 pairs",
+      "2 body regions",
+      "none",
+      "spider, scorpion"
+     ],
+     [
+      "Crustaceans",
+      "more than 4 pairs",
+      "hard exoskeleton, often gills",
+      "2 pairs",
+      "crab, woodlouse"
+     ],
+     [
+      "Myriapods",
+      "many pairs",
+      "many similar segments",
+      "1 pair",
+      "centipede, millipede"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-kingdoms": [
+   {
+    "title": "Which kingdom? Worked examples",
+    "tier": "supplement",
+    "headers": [
+     "Organism",
+     "Key evidence",
+     "Kingdom"
+    ],
+    "rows": [
+     [
+      "Mushroom",
+      "hyphae, chitin walls, absorbs food",
+      "Fungus"
+     ],
+     [
+      "Yeast",
+      "single cell with nucleus and wall, no chloroplasts",
+      "Fungus"
+     ],
+     [
+      "Bacterium",
+      "no nucleus, circular DNA",
+      "Prokaryote"
+     ],
+     [
+      "Amoeba",
+      "single cell with nucleus, no wall",
+      "Protoctist"
+     ],
+     [
+      "Seaweed",
+      "large alga, nucleus, photosynthesises",
+      "Protoctist"
+     ],
+     [
+      "Moss",
+      "multicellular, cellulose walls, chloroplasts",
+      "Plant"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-plant-groups": [
+   {
+    "title": "Monocotyledons and dicotyledons",
+    "tier": "supplement",
+    "headers": [
+     "Feature",
+     "Monocotyledon",
+     "Dicotyledon"
+    ],
+    "rows": [
+     [
+      "Cotyledons in seed",
+      "one",
+      "two"
+     ],
+     [
+      "Leaf veins",
+      "parallel",
+      "branching"
+     ],
+     [
+      "Flower parts",
+      "in threes",
+      "in fours or fives"
+     ],
+     [
+      "Root system",
+      "usually fibrous",
+      "usually a taproot"
+     ],
+     [
+      "Examples",
+      "grass, maize, lily",
+      "bean, pea, sunflower"
+     ]
+    ]
+   },
+   {
+    "title": "Ferns and flowering plants",
+    "tier": "supplement",
+    "headers": [
+     "Feature",
+     "Fern",
+     "Flowering plant"
+    ],
+    "rows": [
+     [
+      "Roots, stems, leaves",
+      "yes",
+      "yes"
+     ],
+     [
+      "Flowers",
+      "no",
+      "yes"
+     ],
+     [
+      "Reproduces by",
+      "spores",
+      "seeds in fruits"
+     ],
+     [
+      "Leaves",
+      "fronds",
+      "varied"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-dna-relatedness": [
+   {
+    "title": "Base differences in one DNA region (example data)",
+    "tier": "supplement",
+    "headers": [
+     "Species pair",
+     "Base differences out of 200"
+    ],
+    "rows": [
+     [
+      "W and X",
+      "3"
+     ],
+     [
+      "W and Y",
+      "18"
+     ],
+     [
+      "X and Y",
+      "17"
+     ],
+     [
+      "W and Z",
+      "41"
+     ],
+     [
+      "X and Z",
+      "40"
+     ],
+     [
+      "Y and Z",
+      "39"
+     ]
+    ],
+    "note": "Invented example data: W and X share the most recent common ancestor; Z separated from the others earliest."
+   }
+  ],
+  "lesson-gis-y10-plant-classification": [
+   {
+    "title": "Plant or animal?",
+    "tier": "core",
+    "headers": [
+     "Feature",
+     "Plants",
+     "Animals"
+    ],
+    "rows": [
+     [
+      "Body",
+      "multicellular",
+      "multicellular"
+     ],
+     [
+      "Cell wall",
+      "cellulose",
+      "none"
+     ],
+     [
+      "Chloroplasts",
+      "in green parts",
+      "none"
+     ],
+     [
+      "Nutrition",
+      "photosynthesis",
+      "feed on organic substances"
+     ]
+    ]
+   },
+   {
+    "title": "Identifying plant specimens (examples)",
+    "tier": "supplement",
+    "headers": [
+     "Specimen",
+     "Features seen",
+     "Group"
+    ],
+    "rows": [
+     [
+      "Lily",
+      "six petals, parallel veins",
+      "monocotyledon"
+     ],
+     [
+      "Bean",
+      "five petals, branching veins",
+      "dicotyledon"
+     ],
+     [
+      "Bracken",
+      "fronds, spore clusters, no flowers",
+      "fern"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-five-kingdoms": [
+   {
+    "title": "Bacteria and viruses compared",
+    "tier": "supplement",
+    "headers": [
+     "Feature",
+     "Bacterium",
+     "Virus"
+    ],
+    "rows": [
+     [
+      "A cell?",
+      "yes",
+      "no"
+     ],
+     [
+      "Genetic material",
+      "circular DNA, often plasmids",
+      "DNA or RNA"
+     ],
+     [
+      "Outer layer",
+      "cell wall and membrane",
+      "protein coat"
+     ],
+     [
+      "Ribosomes",
+      "yes",
+      "no"
+     ],
+     [
+      "Reproduces",
+      "by dividing",
+      "only inside a host cell"
+     ],
+     [
+      "Antibiotics",
+      "many kill bacteria",
+      "no effect"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-classification-animals": [
+   {
+    "title": "Classifying unfamiliar animals (worked examples)",
+    "tier": "core",
+    "headers": [
+     "Animal and features",
+     "Group",
+     "Evidence to quote"
+    ],
+    "rows": [
+     [
+      "Newt: smooth moist skin",
+      "amphibian",
+      "moist skin, no scales"
+     ],
+     [
+      "Lizard: dry scaly skin",
+      "reptile",
+      "dry scales"
+     ],
+     [
+      "Bat: fur, external ears",
+      "mammal",
+      "fur and external ears"
+     ],
+     [
+      "Woodlouse: 7 pairs of legs",
+      "crustacean",
+      "2 pairs of antennae"
+     ],
+     [
+      "Centipede: many segments",
+      "myriapod",
+      "legs on every segment"
+     ],
+     [
+      "Scorpion: 8 legs, no antennae",
+      "arachnid",
+      "4 pairs of legs"
+     ]
+    ]
+   }
+  ]
+ },
+ "diagrams": {
+  "lesson-t01": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "Classifying an organism",
+    "caption": "The order of thinking used to place an organism in its group.",
+    "steps": [
+     "Observe visible features",
+     "Compare with group features",
+     "Choose the kingdom",
+     "Narrow to smaller groups",
+     "Name genus and species"
+    ]
+   }
+  ],
+  "lesson-t01-detail-life": [
+   {
+    "kind": "compare",
+    "tier": "core",
+    "title": "Respiration is not breathing",
+    "caption": "Respiration is chemical reactions in cells; breathing is the movement of air.",
+    "left": {
+     "title": "Respiration",
+     "items": [
+      "Reactions in cells",
+      "Releases energy",
+      "Every living cell",
+      "Plants and microbes too"
+     ]
+    },
+    "right": {
+     "title": "Breathing",
+     "items": [
+      "Body movements",
+      "Air in and out",
+      "Lungs in mammals",
+      "Not all organisms"
+     ]
+    }
+   }
+  ],
+  "lesson-t01-detail-classification": [
+   {
+    "kind": "compare",
+    "tier": "core",
+    "title": "Animal kingdom and plant kingdom",
+    "caption": "The main features used to place an organism in the animal or plant kingdom.",
+    "left": {
+     "title": "Animals",
+     "items": [
+      "Multicellular",
+      "No cell walls",
+      "No chloroplasts",
+      "Feed on organic substances"
+     ]
+    },
+    "right": {
+     "title": "Plants",
+     "items": [
+      "Multicellular",
+      "Cellulose cell walls",
+      "Chloroplasts",
+      "Photosynthesise"
+     ]
+    }
+   }
+  ],
+  "lesson-t01-detail-evolution": [
+   {
+    "kind": "flow",
+    "tier": "supplement",
+    "title": "Using DNA to classify",
+    "caption": "How base sequence comparisons show which species are most closely related.",
+    "steps": [
+     "Sequence same DNA region",
+     "Line up the bases",
+     "Count base differences",
+     "Fewest differences: closest relatives",
+     "More recent common ancestor"
+    ]
+   }
+  ],
+  "lesson-t01-batch-life-processes": [
+   {
+    "kind": "bars",
+    "tier": "core",
+    "title": "Seedling dry mass over ten days",
+    "caption": "Example data showing dry mass falling then rising as a seedling grows.",
+    "items": [
+     [
+      "Day 0",
+      50
+     ],
+     [
+      "Day 2",
+      46
+     ],
+     [
+      "Day 4",
+      44
+     ],
+     [
+      "Day 6",
+      47
+     ],
+     [
+      "Day 8",
+      55
+     ],
+     [
+      "Day 10",
+      64
+     ]
+    ],
+    "unit": "mg"
+   }
+  ],
+  "lesson-t01-batch-metabolism": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "From food to excretion",
+    "caption": "How nutrition, respiration and excretion link in a human.",
+    "steps": [
+     "Food digested and absorbed",
+     "Cells respire glucose",
+     "Energy released, carbon dioxide made",
+     "Blood carries carbon dioxide",
+     "Lungs excrete it"
+    ]
+   }
+  ],
+  "lesson-t01-batch-species-names": [
+   {
+    "kind": "equation",
+    "tier": "core",
+    "title": "The two parts of a binomial",
+    "caption": "A scientific name is the genus followed by the species name.",
+    "lhs": [
+     "Genus: Panthera",
+     "species: leo"
+    ],
+    "rhs": [
+     "Panthera leo"
+    ],
+    "over": "together"
+   }
+  ],
+  "lesson-t01-batch-keys": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "Constructing a dichotomous key",
+    "caption": "The steps used to turn a set of organisms into a working key.",
+    "steps": [
+     "List visible features",
+     "Pick a dividing feature",
+     "Write opposite statements",
+     "Split until one remains",
+     "Test every organism"
+    ]
+   }
+  ],
+  "lesson-t01-batch-vertebrates": [
+   {
+    "kind": "compare",
+    "tier": "core",
+    "title": "Bat or bird?",
+    "caption": "Body features, not flight, decide that a bat is a mammal.",
+    "left": {
+     "title": "Bat: mammal",
+     "items": [
+      "Fur",
+      "External ears",
+      "Mammary glands"
+     ]
+    },
+    "right": {
+     "title": "Pigeon: bird",
+     "items": [
+      "Feathers",
+      "Beak",
+      "Hard-shelled eggs"
+     ]
+    }
+   }
+  ],
+  "lesson-t01-batch-arthropods": [
+   {
+    "kind": "parts",
+    "tier": "core",
+    "title": "Features shared by all arthropods",
+    "caption": "The structures that place an animal among the arthropods, with their roles.",
+    "items": [
+     [
+      "Exoskeleton",
+      "Support and protection"
+     ],
+     [
+      "Jointed legs",
+      "Movement"
+     ],
+     [
+      "Segmented body",
+      "Repeated body sections"
+     ],
+     [
+      "Antennae",
+      "Detect touch and chemicals"
+     ]
+    ]
+   }
+  ],
+  "lesson-t01-batch-kingdoms": [
+   {
+    "kind": "flow",
+    "tier": "supplement",
+    "title": "Kingdom decision steps",
+    "caption": "A sequence of questions that places an organism in one of the five kingdoms.",
+    "steps": [
+     "No nucleus: prokaryote",
+     "Chitin walls: fungus",
+     "Cellulose walls, chloroplasts: plant",
+     "No walls, multicellular: animal",
+     "Otherwise: protoctist"
+    ]
+   }
+  ],
+  "lesson-t01-batch-plant-groups": [
+   {
+    "kind": "compare",
+    "tier": "supplement",
+    "title": "Ferns and flowering plants",
+    "caption": "How ferns differ from flowering plants within the plant kingdom.",
+    "left": {
+     "title": "Ferns",
+     "items": [
+      "Fronds",
+      "Spores under fronds",
+      "No flowers or seeds"
+     ]
+    },
+    "right": {
+     "title": "Flowering plants",
+     "items": [
+      "Flowers",
+      "Seeds inside fruits",
+      "Monocots and dicots"
+     ]
+    }
+   }
+  ],
+  "lesson-t01-batch-dna-relatedness": [
+   {
+    "kind": "bars",
+    "tier": "supplement",
+    "title": "Differences from species W",
+    "caption": "Example data: fewer base differences mean a more recent common ancestor.",
+    "items": [
+     [
+      "X",
+      3
+     ],
+     [
+      "Y",
+      18
+     ],
+     [
+      "Z",
+      41
+     ]
+    ],
+    "unit": "base differences"
+   }
+  ],
+  "lesson-gis-y10-plant-classification": [
+   {
+    "kind": "parts",
+    "tier": "core",
+    "title": "Labelling a leaf drawing",
+    "caption": "The parts to label on a drawing of a simple leaf.",
+    "items": [
+     [
+      "Lamina (blade)",
+      "Main photosynthetic surface"
+     ],
+     [
+      "Midrib",
+      "Main central vein"
+     ],
+     [
+      "Veins",
+      "Carry water and sugars"
+     ],
+     [
+      "Petiole",
+      "Joins leaf to stem"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-five-kingdoms": [
+   {
+    "kind": "parts",
+    "tier": "supplement",
+    "title": "Five kingdoms, one feature each",
+    "caption": "A single key feature to remember for each kingdom.",
+    "items": [
+     [
+      "Animal",
+      "No cell wall"
+     ],
+     [
+      "Plant",
+      "Cellulose wall, chloroplasts"
+     ],
+     [
+      "Fungus",
+      "Chitin wall, hyphae"
+     ],
+     [
+      "Prokaryote",
+      "No nucleus"
+     ],
+     [
+      "Protoctist",
+      "Nucleus, mostly single-celled"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-classification-animals": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "Classifying an animal",
+    "caption": "The route from first look to a named group with evidence.",
+    "steps": [
+     "Backbone or exoskeleton?",
+     "Vertebrate: check body covering",
+     "Arthropod: count legs",
+     "Name the group",
+     "Quote visible evidence"
+    ]
+   }
+  ]
+ },
+ "keywords": {
+  "lesson-t01": [
+   "movement",
+   "respiration",
+   "sensitivity",
+   "growth",
+   "reproduction",
+   "excretion",
+   "nutrition",
+   "dry mass",
+   "kingdom",
+   "genus",
+   "species",
+   "dichotomous key"
+  ],
+  "lesson-t01-detail-life": [
+   "metabolism",
+   "respiration",
+   "sensitivity",
+   "permanent increase",
+   "dry mass",
+   "excretion",
+   "egestion",
+   "nutrition",
+   "breathing",
+   "photosynthesis"
+  ],
+  "lesson-t01-detail-classification": [
+   "species",
+   "fertile offspring",
+   "binomial",
+   "genus",
+   "cellulose",
+   "vertebrates",
+   "exoskeleton",
+   "jointed",
+   "dichotomous key",
+   "mutually exclusive",
+   "common names"
+  ],
+  "lesson-t01-detail-evolution": [
+   "common ancestor",
+   "base sequences",
+   "chitin",
+   "hyphae",
+   "prokaryotes",
+   "protoctists",
+   "spores",
+   "monocots",
+   "dicots",
+   "protein coat",
+   "genetic material",
+   "morphology"
+  ],
+  "lesson-t01-batch-life-processes": [
+   "movement",
+   "sensitivity",
+   "stimulus",
+   "response",
+   "growth",
+   "dry mass",
+   "fresh mass",
+   "cell division",
+   "reproduction",
+   "receptors"
+  ],
+  "lesson-t01-batch-metabolism": [
+   "nutrition",
+   "respiration",
+   "metabolism",
+   "excretion",
+   "metabolic wastes",
+   "urea",
+   "carbon dioxide",
+   "faeces",
+   "kidneys",
+   "mineral ions"
+  ],
+  "lesson-t01-batch-species-names": [
+   "species",
+   "fertile offspring",
+   "sterile",
+   "binomial",
+   "genus",
+   "specific epithet",
+   "italics",
+   "common names",
+   "interbreeding"
+  ],
+  "lesson-t01-batch-keys": [
+   "dichotomous key",
+   "mutually exclusive",
+   "observable",
+   "statements",
+   "branching key",
+   "numbered key",
+   "identification",
+   "end point"
+  ],
+  "lesson-t01-batch-vertebrates": [
+   "vertebrates",
+   "backbone",
+   "mammals",
+   "birds",
+   "reptiles",
+   "amphibians",
+   "fish",
+   "mammary glands",
+   "feathers",
+   "gills",
+   "scales",
+   "moist skin",
+   "lungs"
+  ],
+  "lesson-t01-batch-arthropods": [
+   "arthropods",
+   "exoskeleton",
+   "jointed",
+   "insects",
+   "arachnids",
+   "crustaceans",
+   "myriapods",
+   "antennae",
+   "thorax",
+   "abdomen",
+   "moulting"
+  ],
+  "lesson-t01-batch-kingdoms": [
+   "fungi",
+   "chitin",
+   "hyphae",
+   "extracellular digestion",
+   "mycelium",
+   "prokaryotes",
+   "nucleus",
+   "protoctists",
+   "eukaryotes",
+   "unicellular",
+   "yeast",
+   "Amoeba"
+  ],
+  "lesson-t01-batch-plant-groups": [
+   "ferns",
+   "fronds",
+   "spores",
+   "flowering plants",
+   "cotyledon",
+   "monocotyledons",
+   "dicotyledons",
+   "parallel",
+   "branching",
+   "seeds",
+   "endosperm"
+  ],
+  "lesson-t01-batch-dna-relatedness": [
+   "evolutionary relationships",
+   "base sequences",
+   "common ancestor",
+   "mutations",
+   "branching tree",
+   "virus",
+   "protein coat",
+   "genetic material",
+   "host cells",
+   "ribosomes"
+  ],
+  "lesson-gis-y10-plant-classification": [
+   "multicellular",
+   "cellulose",
+   "chloroplasts",
+   "photosynthesise",
+   "ferns",
+   "fronds",
+   "spores",
+   "cotyledon",
+   "monocotyledons",
+   "dicotyledons",
+   "parallel",
+   "midrib",
+   "petiole"
+  ],
+  "lesson-gis-y10-five-kingdoms": [
+   "five kingdoms",
+   "prokaryotes",
+   "fungi",
+   "protoctists",
+   "chitin",
+   "hyphae",
+   "saprotrophic",
+   "circular DNA",
+   "viruses",
+   "protein coat",
+   "genetic material",
+   "host cell",
+   "antibiotics"
+  ],
+  "lesson-gis-y10-classification-animals": [
+   "species",
+   "fertile offspring",
+   "binomial",
+   "genus",
+   "vertebrates",
+   "invertebrates",
+   "arthropods",
+   "exoskeleton",
+   "mammary glands",
+   "antennae",
+   "backbone",
+   "common ancestor"
+  ]
+ },
+ "films": [
+  {
+   "lessonId": "lesson-t01-batch-keys",
+   "title": "Building a dichotomous key",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Building a dichotomous key",
+     "sub": "Pairs of choices, one name at the end",
+     "say": "A dichotomous key identifies an organism through a series of choices. Each choice has exactly two options, and following them in order leads to a single name."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Visible features",
+      "Fixed features, like legs",
+      "Not size or colour",
+      "Not habitat"
+     ],
+     "say": "Good keys use features you can see and check, such as the number of legs or whether feathers are present. Avoid size, colour and habitat, which vary or are shared."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Record features in a table",
+      "Choose a dividing feature",
+      "Write two opposite statements",
+      "Repeat until one remains"
+     ],
+     "say": "To construct a key, first record the features of each organism in a table. Then pick a feature that splits the group, and write it as two opposite statements."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Backbone present",
+      "items": [
+       "Salmon",
+       "Pigeon"
+      ]
+     },
+     "right": {
+      "title": "Backbone absent",
+      "items": [
+       "Spider",
+       "Butterfly"
+      ]
+     },
+     "say": "For a salmon, a pigeon, a spider and a butterfly, a strong first pair is backbone present or backbone absent. This splits the four animals into two groups of two."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Feathers present",
+      "items": [
+       "Pigeon"
+      ]
+     },
+     "right": {
+      "title": "No feathers, fins",
+      "items": [
+       "Salmon"
+      ]
+     },
+     "say": "Next, split each group again. Among the animals with a backbone, feathers identify the pigeon, while fins and no feathers identify the salmon."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Three pairs of legs",
+      "items": [
+       "Butterfly"
+      ]
+     },
+     "right": {
+      "title": "Four pairs of legs",
+      "items": [
+       "Spider"
+      ]
+     },
+     "say": "Among the animals without a backbone, count the legs. Three pairs of legs means the butterfly, and four pairs of legs means the spider."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Four organisms",
+      "Three pairs of statements",
+      "One end point each",
+      "Test every route"
+     ],
+     "say": "Four organisms need three pairs of statements, one fewer than the number of organisms. Finally, test the key by working through it for every organism in turn."
+    }
+   ]
+  },
+  {
+   "lessonId": "lesson-t01-batch-vertebrates",
+   "title": "Five groups of vertebrates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Five groups of vertebrates",
+     "sub": "Fish, amphibians, reptiles, birds, mammals",
+     "say": "Vertebrates are animals with a backbone. The syllabus divides them into five groups, and each group is identified by a few key features that you can learn."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Fins",
+      "Scales",
+      "Gills"
+     ],
+     "say": "Fish live in water. They have fins for swimming, scales covering the body, and gills that take in oxygen from the water."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Amphibians",
+      "items": [
+       "Moist skin, no scales",
+       "Eggs laid in water",
+       "Larvae with gills"
+      ]
+     },
+     "right": {
+      "title": "Reptiles",
+      "items": [
+       "Dry scaly skin",
+       "Soft-shelled eggs on land",
+       "Lungs"
+      ]
+     },
+     "say": "Amphibians, such as frogs, have moist skin without scales and lay eggs in water. Reptiles, such as lizards, have dry scaly skin and lay soft-shelled eggs on land."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Feathers",
+      "Beak",
+      "Wings",
+      "Hard-shelled eggs"
+     ],
+     "say": "Birds have feathers and a beak, and their front limbs are wings. They lay eggs with a hard shell. A penguin cannot fly, but its feathers make it a bird."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Hair or fur",
+      "External ears",
+      "Mammary glands",
+      "Milk for young"
+     ],
+     "say": "Mammals have hair or fur, external ears, and mammary glands that make milk for their young. Most mammals give birth to live young rather than laying eggs."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Dolphin: mammal",
+      "items": [
+       "Lungs",
+       "Mammary glands",
+       "Feeds young milk"
+      ]
+     },
+     "right": {
+      "title": "Shark: fish",
+      "items": [
+       "Gills",
+       "Fins",
+       "No mammary glands"
+      ]
+     },
+     "say": "Habitat can mislead. A dolphin and a shark both swim in the sea, but the dolphin breathes with lungs and feeds its young on milk, so it is a mammal."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Look at body covering",
+      "Check two features",
+      "Name the group",
+      "Quote the evidence"
+     ],
+     "say": "To classify an unfamiliar vertebrate, look at its body covering first, check at least two features, then name the group and quote the features you used as evidence."
+    }
+   ]
+  },
+  {
+   "lessonId": "lesson-t01-batch-dna-relatedness",
+   "title": "Reading relationships in DNA",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Reading relationships in DNA",
+     "sub": "Supplement: base sequences and ancestors",
+     "say": "Classification aims to reflect evolutionary relationships. In this film we see how comparing the sequence of bases in DNA shows which species are most closely related."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Common ancestor",
+      "Populations separate",
+      "Mutations build up",
+      "Sequences differ more"
+     ],
+     "say": "When a population splits into groups that no longer interbreed, random mutations build up separately in each group. The longer they stay apart, the more their base sequences differ."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Same DNA region",
+      "Line up the bases",
+      "Count the differences"
+     ],
+     "say": "To compare species fairly, biologists use the same region of DNA from each one, line the base sequences up, and count the positions where the bases differ."
+    },
+    {
+     "kind": "bars",
+     "items": [
+      [
+       "W and X",
+       3
+      ],
+      [
+       "W and Y",
+       18
+      ],
+      [
+       "W and Z",
+       41
+      ]
+     ],
+     "unit": "base differences",
+     "say": "In this example data, species W differs from X at three bases, from Y at eighteen, and from Z at forty-one, all in the same stretch of DNA."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Fewest differences",
+      "Most recent common ancestor",
+      "Most closely related"
+     ],
+     "say": "W and X have the most similar sequences, so they share the most recent common ancestor. Z shares only a distant ancestor with W, so it is less closely related."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Body shape",
+      "items": [
+       "Can evolve separately",
+       "May mislead"
+      ]
+     },
+     "right": {
+      "title": "DNA evidence",
+      "items": [
+       "Inherited from ancestors",
+       "Independent evidence"
+      ]
+     },
+     "say": "Similar body shapes can evolve separately in unrelated groups, as in dolphins and sharks. DNA is inherited from ancestors, so it gives independent evidence of how closely groups are related."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Virus",
+      "items": [
+       "Protein coat",
+       "Genetic material",
+       "Not a cell"
+      ]
+     },
+     "right": {
+      "title": "Bacterium",
+      "items": [
+       "Cell wall",
+       "Cytoplasm and ribosomes",
+       "Circular DNA"
+      ]
+     },
+     "say": "Viruses are not placed in any kingdom. A virus is not a cell: it is just genetic material inside a protein coat, and it reproduces only inside a host cell."
+    }
+   ]
+  }
+ ]
+}

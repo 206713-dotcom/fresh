@@ -1,0 +1,34 @@
+{
+  "topic": "t02",
+  "subtopics": {
+    "2.1": {
+      "points": [
+        { "t": "Plant and animal cells both have a cell membrane, cytoplasm, nucleus, ribosomes and mitochondria; plant cells also have a cellulose cell wall, chloroplasts and a large permanent vacuole.", "tier": "core", "obj": ["2.1.1", "2.1.3"] },
+        { "t": "A bacterial cell has a cell wall, cell membrane, cytoplasm and ribosomes but no nucleus; its DNA is one circular chromosome, often with small rings called plasmids.", "tier": "core", "obj": ["2.1.2", "2.1.3"] },
+        { "t": "The cell membrane controls what enters and leaves the cell; the cell wall supports the cell and stops it bursting; most chemical reactions happen in the cytoplasm.", "tier": "core", "obj": ["2.1.4"] },
+        { "t": "The nucleus contains DNA that controls the cell's activities; bacteria have no nucleus, so their circular DNA and plasmids lie free in the cytoplasm.", "tier": "core", "obj": ["2.1.4"] },
+        { "t": "Mitochondria are the site of aerobic respiration, releasing energy; ribosomes make proteins; chloroplasts absorb light for photosynthesis; the vacuole stores cell sap and keeps the cell firm.", "tier": "core", "obj": ["2.1.4"] },
+        { "t": "New cells are produced by division of existing cells.", "tier": "core", "obj": ["2.1.5"] },
+        { "t": "Specialised cells: ciliated cells move mucus in the trachea and bronchi; root hair cells absorb water and mineral ions; palisade mesophyll cells carry out photosynthesis.", "tier": "core", "obj": ["2.1.6"] },
+        { "t": "Neurones conduct electrical impulses; red blood cells transport oxygen; sperm and egg cells (gametes) are specialised for reproduction.", "tier": "core", "obj": ["2.1.6"] },
+        { "t": "A tissue is a group of cells with similar structures working together to perform a shared function; an organ is a group of tissues working together to perform specific functions.", "tier": "core", "obj": ["2.1.7"] },
+        { "t": "An organ system is a group of organs with related functions working together, for example neurone (cell), nervous tissue, brain (organ), nervous system (organ system), human (organism).", "tier": "core", "obj": ["2.1.7"] }
+      ],
+      "terms": ["cell membrane", "cytoplasm", "mitochondria", "ribosomes", "plasmids", "specialised", "tissue", "organ system"],
+      "watch": "Animal cells have no cell wall, and not every plant cell has chloroplasts: root cells lack them. Bacteria contain DNA but have no nucleus."
+    },
+    "2.2": {
+      "points": [
+        { "t": "magnification = image size ÷ actual size", "tier": "core", "obj": ["2.2.1"] },
+        { "t": "Rearranging the formula gives actual size = image size ÷ magnification, and image size = actual size × magnification.", "tier": "core", "obj": ["2.2.1", "2.2.2"] },
+        { "t": "Measure the image with a ruler in millimetres, and make sure image size and actual size are in the same units before dividing.", "tier": "core", "obj": ["2.2.2"] },
+        { "t": "Magnification has no units: write it with a times sign, for example ×400, never with mm.", "tier": "core", "obj": ["2.2.2"] },
+        { "t": "Worked example: an image 30 mm long drawn at ×100 magnification shows an actual size of 30 ÷ 100 = 0.3 mm.", "tier": "core", "obj": ["2.2.2"] },
+        { "t": "1 mm = 1000 μm, so multiply millimetres by 1000 to give micrometres, and divide micrometres by 1000 to give millimetres.", "tier": "supplement", "obj": ["2.2.3"] },
+        { "t": "Cells are usually measured in micrometres: for example, an actual size of 0.3 mm is 300 μm.", "tier": "supplement", "obj": ["2.2.3"] }
+      ],
+      "terms": ["magnification", "image size", "actual size", "millimetres", "micrometres"],
+      "watch": "Convert both measurements to the same unit before dividing, and never give magnification a unit such as mm."
+    }
+  }
+}

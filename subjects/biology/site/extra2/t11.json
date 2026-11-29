@@ -1,0 +1,302 @@
+{
+  "topic": "t11",
+  "objectives": {
+    "11.1.1": ["lesson-gis-y11-breathing-system", "lesson-t11-detail-exchange", "lesson-t11"],
+    "11.1.2": ["lesson-gis-y11-breathing-system", "lesson-t11-detail-exchange", "lesson-t11"],
+    "11.1.3": ["lesson-t11-detail-exchange", "lesson-gis-y11-ventilation"],
+    "11.1.4": ["lesson-gis-y11-ventilation", "lesson-t11-detail-exchange"],
+    "11.1.5": ["lesson-gis-y11-exercise", "lesson-t11-detail-exchange"],
+    "11.1.6": ["lesson-gis-y11-breathing-system", "lesson-t11-detail-ventilation"],
+    "11.1.7": ["lesson-gis-y11-breathing-system", "lesson-t11-detail-ventilation"],
+    "11.1.8": ["lesson-t11-detail-ventilation", "lesson-gis-y11-ventilation"],
+    "11.1.9": ["lesson-gis-y11-ventilation", "lesson-t11-detail-ventilation"],
+    "11.1.10": ["lesson-gis-y11-exercise", "lesson-t11-detail-ventilation"],
+    "11.1.11": ["lesson-gis-y11-breathing-system", "lesson-t11-detail-ventilation"]
+  },
+  "notes": {
+    "lesson-gis-y11-breathing-system": [
+      {
+        "h": "Telling the intercostal muscles apart",
+        "p": [
+          "Between each pair of neighbouring ribs there are two layers of intercostal muscle. The external intercostal muscles form the outer layer, closer to the skin, and the internal intercostal muscles form the inner layer, closer to the lungs. Seen from the side, the fibres of the two layers slope in opposite directions, so they cross each other like the two strokes of an X. In a section through the chest wall, look for two separate bands of muscle between the cut ends of the ribs.",
+          "Exam diagrams usually label the layers with lines that end on the outer or the inner band, so check exactly where each label line finishes. Linking structure to function helps you remember which is which: the external intercostal muscles contract to raise the ribs when you breathe in, and the internal intercostal muscles contract to pull the ribs down during forced breathing out."
+        ],
+        "tier": "supplement",
+        "obj": ["11.1.6"]
+      }
+    ],
+    "lesson-t11-detail-exchange": [
+      {
+        "h": "Reading the limewater result and testing for water vapour",
+        "p": [
+          "Limewater shows that carbon dioxide is present by turning cloudy, or milky, and the faster it turns cloudy, the more carbon dioxide the air contains. It does not measure the exact amount, so either record the time taken for each tube to turn cloudy, or pass the same number of breaths through each tube and compare how cloudy each becomes.",
+          "Water vapour can be shown in other ways. Breathing onto a cold mirror or tile makes it mist over, because water vapour in expired air condenses on the cold surface. Blue cobalt chloride paper turns pink when it absorbs water, so it changes colour quickly when held near the mouth during breathing out. These simple tests do not show the fall in oxygen, so learn the approximate figures: about 21% oxygen in inspired air and about 16% in expired air."
+        ],
+        "tier": "core",
+        "obj": ["11.1.3", "11.1.4"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t11": [
+      {
+        "title": "Ventilation, gas exchange and respiration",
+        "headers": ["Term", "What it is", "Where it happens"],
+        "rows": [
+          ["Ventilation (breathing)", "Movement of air into and out of the lungs", "Airways and lungs"],
+          ["Gas exchange", "Diffusion of oxygen into blood and carbon dioxide out", "Alveoli"],
+          ["Respiration", "Chemical reactions that release energy", "Every living cell"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t11-detail-exchange": [
+      {
+        "title": "Tests on breath",
+        "headers": ["Substance", "Test", "Result with expired air"],
+        "rows": [
+          ["Carbon dioxide", "Limewater", "Turns cloudy (milky) quickly"],
+          ["Carbon dioxide", "Hydrogencarbonate indicator", "Red towards yellow"],
+          ["Water vapour", "Blue cobalt chloride paper", "Turns pink"],
+          ["Water vapour", "Cold mirror", "Mists over"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Limewater comparison",
+        "headers": ["Trial", "Inspired air: time to turn cloudy / s", "Expired air: time to turn cloudy / s"],
+        "rows": [
+          ["1", "No change in 300", "25"],
+          ["2", "No change in 300", "28"],
+          ["3", "No change in 300", "22"],
+          ["Mean", "Over 300", "25"]
+        ],
+        "tier": "core",
+        "note": "Example data for equal volumes of limewater."
+      }
+    ],
+    "lesson-t11-detail-ventilation": [
+      {
+        "title": "Breathing in and breathing out",
+        "headers": ["Feature", "Breathing in", "Breathing out (at rest)"],
+        "rows": [
+          ["External intercostal muscles", "Contract", "Relax"],
+          ["Internal intercostal muscles", "Relax", "Relax (contract when forced)"],
+          ["Ribs", "Move up and out", "Move down and in"],
+          ["Diaphragm", "Contracts and flattens", "Relaxes and domes"],
+          ["Volume of thorax", "Increases", "Decreases"],
+          ["Pressure in lungs", "Falls below atmospheric", "Rises above atmospheric"],
+          ["Air movement", "Into lungs", "Out of lungs"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "The bell jar model",
+        "headers": ["Part of model", "What it represents"],
+        "rows": [
+          ["Bell jar", "Thorax (chest wall)"],
+          ["Balloons", "Lungs"],
+          ["Glass tubes", "Trachea and bronchi"],
+          ["Rubber sheet", "Diaphragm"]
+        ],
+        "tier": "supplement",
+        "note": "The model cannot show the ribs or intercostal muscles moving."
+      }
+    ],
+    "lesson-gis-y11-breathing-system": [
+      {
+        "title": "Features of gas exchange surfaces",
+        "headers": ["Feature", "How it is achieved in the lungs", "Why it helps"],
+        "rows": [
+          ["Large surface area", "Millions of alveoli", "More gas diffuses at once"],
+          ["Thin surface", "Walls one cell thick", "Short diffusion distance"],
+          ["Good blood supply", "Capillary network round alveoli", "Keeps concentration gradient steep"],
+          ["Good ventilation with air", "Breathing replaces alveolar air", "Keeps concentration gradient steep"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Protecting the airways",
+        "headers": ["Structure", "Function"],
+        "rows": [
+          ["Cartilage in trachea", "Keeps the trachea open"],
+          ["Goblet cells", "Secrete mucus"],
+          ["Mucus", "Traps pathogens and particles"],
+          ["Ciliated cells", "Cilia beat to move mucus to the throat"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-ventilation": [
+      {
+        "title": "Inspired and expired air",
+        "headers": ["Component", "Inspired air", "Expired air"],
+        "rows": [
+          ["Oxygen", "About 21%", "About 16%"],
+          ["Carbon dioxide", "About 0.04%", "About 4%"],
+          ["Water vapour", "Varies", "More (saturated)"],
+          ["Nitrogen", "About 78%", "About 78%"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Explaining the differences",
+        "headers": ["Difference", "Explanation"],
+        "rows": [
+          ["Less oxygen", "Diffuses into blood; used in aerobic respiration"],
+          ["More carbon dioxide", "Made in respiration; diffuses out of blood"],
+          ["More water vapour", "Evaporates from moist alveolar lining"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-exercise": [
+      {
+        "title": "Breathing during activity",
+        "headers": ["Activity", "Breathing rate / breaths per minute", "Volume per breath / dm³"],
+        "rows": [
+          ["At rest", "14", "0.5"],
+          ["After walking", "20", "1.0"],
+          ["After running", "30", "2.0"]
+        ],
+        "tier": "core",
+        "note": "Example data for one student."
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t11": [
+      {
+        "kind": "flow",
+        "title": "From alveolus to cell",
+        "caption": "Oxygen dissolves, diffuses into the blood and is carried to cells that use it in respiration.",
+        "tier": "core",
+        "steps": ["Air in alveolus", "Dissolves in moist lining", "Diffuses into capillary", "Carried by red cells", "Used in respiring cells"]
+      }
+    ],
+    "lesson-t11-detail-exchange": [
+      {
+        "kind": "flow",
+        "title": "Comparing inspired and expired air",
+        "caption": "One mouthpiece sends inspired air through one limewater tube and expired air through the other.",
+        "tier": "core",
+        "steps": ["Two limewater tubes", "Breathe in through one", "Breathe out through other", "Compare cloudiness", "Expired air: more CO₂"]
+      }
+    ],
+    "lesson-t11-detail-ventilation": [
+      {
+        "kind": "flow",
+        "title": "Breathing in",
+        "caption": "Muscle contraction increases thorax volume, lowering pressure so that air flows in.",
+        "tier": "supplement",
+        "steps": ["Muscles contract", "Ribs up, diaphragm flattens", "Thorax volume increases", "Pressure falls", "Air flows in"]
+      },
+      {
+        "kind": "flow",
+        "title": "Breathing out",
+        "caption": "Muscle relaxation decreases thorax volume, raising pressure so that air flows out.",
+        "tier": "supplement",
+        "steps": ["Muscles relax", "Ribs down, diaphragm domes", "Thorax volume decreases", "Pressure rises", "Air flows out"]
+      }
+    ],
+    "lesson-gis-y11-breathing-system": [
+      {
+        "kind": "gis",
+        "title": "The breathing system",
+        "caption": "The labelled parts of the breathing system, from the larynx down to the alveoli and diaphragm.",
+        "tier": "core",
+        "key": "lungs"
+      },
+      {
+        "kind": "parts",
+        "title": "How the airways are protected",
+        "caption": "Structures in the trachea and bronchi that keep the airways open and clean.",
+        "tier": "supplement",
+        "items": [
+          ["Cartilage", "Keeps trachea open"],
+          ["Goblet cells", "Secrete mucus"],
+          ["Mucus", "Traps dust and pathogens"],
+          ["Cilia", "Sweep mucus to throat"]
+        ]
+      }
+    ],
+    "lesson-gis-y11-ventilation": [
+      {
+        "kind": "bars",
+        "title": "Oxygen and carbon dioxide in breath",
+        "caption": "Approximate percentages of oxygen and carbon dioxide in inspired and expired air.",
+        "tier": "core",
+        "items": [["Oxygen in", 21], ["Oxygen out", 16], ["CO₂ in", 0.04], ["CO₂ out", 4]],
+        "unit": "%"
+      }
+    ],
+    "lesson-gis-y11-exercise": [
+      {
+        "kind": "graph",
+        "title": "Breathing rate and exercise",
+        "caption": "Breathing rate rises during exercise and returns gradually to the resting rate afterwards.",
+        "tier": "core",
+        "x": "Time",
+        "y": "Breathing rate",
+        "shape": "peak",
+        "marks": [[0.2, "Exercise starts"], [0.55, "Exercise stops"], [0.9, "Resting rate"]]
+      },
+      {
+        "kind": "flow",
+        "title": "Why breathing speeds up",
+        "caption": "A rise in blood carbon dioxide, detected by the brain, leads to faster and deeper breathing.",
+        "tier": "supplement",
+        "steps": ["Muscles respire faster", "Blood CO₂ rises", "Brain detects rise", "Impulses to breathing muscles", "Faster, deeper breathing"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t11": ["alveoli", "surface area", "diffusion", "net diffusion", "ventilation", "gas exchange", "respiration", "haemoglobin", "trachea", "bronchioles", "capillary", "blood supply"],
+    "lesson-t11-detail-exchange": ["trachea", "bronchi", "bronchioles", "alveoli", "thin walls", "capillary", "limewater", "carbon dioxide", "water vapour", "hydrogencarbonate indicator", "cobalt chloride", "breathing rate", "spirometer"],
+    "lesson-t11-detail-ventilation": ["external intercostal muscles", "internal intercostal muscles", "diaphragm", "ribs", "volume", "pressure", "atmospheric pressure", "forced exhalation", "cartilage", "goblet cells", "mucus", "cilia", "brain"],
+    "lesson-gis-y11-breathing-system": ["larynx", "trachea", "bronchi", "bronchioles", "alveoli", "diaphragm", "intercostal muscles", "large surface area", "thin surface", "good blood supply", "cartilage", "goblet cells", "ciliated cells", "mucus"],
+    "lesson-gis-y11-ventilation": ["inspired", "expired", "limewater", "oxygen", "carbon dioxide", "water vapour", "external intercostal", "diaphragm", "volume", "pressure", "diffuses", "respiration", "evaporates"],
+    "lesson-gis-y11-exercise": ["physical activity", "rate and depth", "breaths per minute", "spirometer", "carbon dioxide", "brain", "diaphragm", "intercostal muscles", "respire", "heart rate", "pulse", "oxygen debt"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y11-ventilation",
+      "title": "Breathing in and out",
+      "scenes": [
+        { "kind": "title", "say": "Your lungs have no muscles of their own, so they cannot pull air in. In Extended content, breathing depends on muscles changing the volume of the thorax.", "title": "Ventilation", "sub": "Muscles, volume, pressure" },
+        { "kind": "flow", "say": "To breathe in, the external intercostal muscles contract, lifting the ribs up and out, and the diaphragm contracts and flattens. Thorax volume increases, pressure falls, and air flows in.", "steps": ["External intercostals contract", "Ribs up and out", "Diaphragm flattens", "Volume increases", "Pressure falls, air in"] },
+        { "kind": "flow", "say": "To breathe out, these muscles relax. The ribs move down and in, and the diaphragm domes upwards. Volume decreases, pressure rises above atmospheric, and air flows out.", "steps": ["Muscles relax", "Ribs down and in", "Diaphragm domes", "Volume decreases", "Pressure rises, air out"] },
+        { "kind": "list", "say": "During forced breathing out, for example in vigorous exercise, the internal intercostal muscles contract, pulling the ribs down and in more strongly to push extra air out.", "items": ["Internal intercostals contract", "Ribs pulled down", "Extra air forced out"] },
+        { "kind": "compare", "say": "Compared with inspired air, expired air contains less oxygen, more carbon dioxide and more water vapour. It still contains plenty of oxygen, about sixteen per cent.", "left": { "title": "Inspired air", "items": ["More oxygen", "Less carbon dioxide", "Less water vapour"] }, "right": { "title": "Expired air", "items": ["Less oxygen", "More carbon dioxide", "More water vapour"] } },
+        { "kind": "particles", "say": "Carbon dioxide made in respiration is carried to the lungs in the blood, where it diffuses into the alveoli. That is why expired air contains much more of it.", "mode": "diffusion", "left": "Blood", "right": "Alveolus" },
+        { "kind": "list", "say": "Expired air has less oxygen because oxygen diffuses into the blood to be used in respiration, and more water vapour because water evaporates from the moist alveolar lining.", "items": ["Oxygen diffuses into blood", "Carbon dioxide diffuses out", "Water evaporates from lining"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-exercise",
+      "title": "Exercise and breathing",
+      "scenes": [
+        { "kind": "title", "say": "When you exercise, your breathing changes in two ways: it gets faster, and each breath gets deeper. Let's see how to measure this and why it happens.", "title": "Exercise and breathing", "sub": "Faster and deeper" },
+        { "kind": "list", "say": "To investigate, count breaths per minute at rest, then after a fixed activity. Let breathing return to normal, repeat, and calculate a mean. Keep the activity the same each time.", "items": ["Count breaths at rest", "Do a set activity", "Count again", "Repeat and find a mean"] },
+        { "kind": "bars", "say": "These example results show breathing rate rising from fourteen breaths per minute at rest to thirty after running. A spirometer could show that each breath becomes deeper too.", "items": [["At rest", 14], ["After walking", 20], ["After running", 30]], "unit": "breaths per minute" },
+        { "kind": "graph", "say": "During exercise the breathing rate rises. When exercise stops, it does not drop at once; it stays raised for a while and returns gradually to the resting rate.", "x": "Time", "y": "Breathing rate", "shape": "peak", "marks": [[0.2, "Exercise starts"], [0.55, "Exercise stops"]] },
+        { "kind": "flow", "say": "In Extended content, working muscles respire faster and release more carbon dioxide into the blood. The brain detects this increased concentration and sends impulses to the breathing muscles.", "steps": ["Muscles respire faster", "More carbon dioxide", "Brain detects rise", "Impulses to muscles"] },
+        { "kind": "list", "say": "The diaphragm and intercostal muscles then contract more often and more strongly. Faster, deeper breathing removes carbon dioxide more quickly and supplies more oxygen to respiring muscles.", "items": ["Faster breathing", "Deeper breathing", "Carbon dioxide removed", "More oxygen absorbed"] },
+        { "kind": "list", "say": "Remember that both rate and depth increase, and that the stimulus in the syllabus is the rise in carbon dioxide concentration in the blood, detected by the brain.", "items": ["Rate and depth", "Carbon dioxide rises", "Detected by the brain"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t11-detail-exchange",
+      "title": "Testing your breath",
+      "scenes": [
+        { "kind": "title", "say": "Is the air you breathe out different from the air you breathe in? A simple test with limewater lets you compare the carbon dioxide in each.", "title": "Testing breath", "sub": "Inspired versus expired air" },
+        { "kind": "flow", "say": "Two tubes of limewater are joined to one mouthpiece. Breathing in draws room air through one tube, and breathing out bubbles expired air through the other.", "steps": ["Two limewater tubes", "Breathe in through one", "Breathe out through other", "Watch for cloudiness"] },
+        { "kind": "compare", "say": "The limewater in the expired-air tube turns cloudy first. Limewater goes milky with carbon dioxide, so expired air must contain more carbon dioxide than inspired air.", "left": { "title": "Inspired air", "items": ["Stays clear longer"] }, "right": { "title": "Expired air", "items": ["Turns cloudy faster"] } },
+        { "kind": "list", "say": "For a fair comparison, use the same volume of limewater in each tube and pass similar amounts of air through. Breathe gently so that no limewater reaches the mouth.", "items": ["Same volume of limewater", "Similar amounts of air", "Breathe gently", "Repeat the test"] },
+        { "kind": "list", "say": "Hydrogencarbonate indicator can be used instead of limewater. It changes from red towards yellow as carbon dioxide concentration rises, so it can reveal smaller differences.", "items": ["Red at first", "Yellow with more CO₂", "Shows small differences"] },
+        { "kind": "list", "say": "Expired air also contains more water vapour. Breathing onto a cold mirror makes it mist over, and blue cobalt chloride paper turns pink when it absorbs water.", "items": ["Cold mirror mists", "Cobalt chloride paper", "Blue turns pink"] },
+        { "kind": "particles", "say": "These differences come from gas exchange in the alveoli, where oxygen diffuses into the blood and carbon dioxide diffuses out, across walls only one cell thick.", "mode": "diffusion", "left": "Alveolus", "right": "Blood" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,522 @@
+{
+  "topic": "t05",
+  "objectives": {
+    "5.1.1": ["lesson-t05", "lesson-t05-basics", "lesson-gis-y9-enzymes-intro"],
+    "5.1.2": ["lesson-t05", "lesson-t05-basics", "lesson-gis-y9-enzymes-intro"],
+    "5.1.3": ["lesson-t05-basics", "lesson-gis-y9-enzymes-intro"],
+    "5.1.4": ["lesson-t05", "lesson-t05-action", "lesson-gis-y9-lock-and-key"],
+    "5.1.5": ["lesson-t05", "lesson-t05-conditions", "lesson-t05-investigation", "lesson-gis-y9-enzyme-investigation", "lesson-gis-y9-enzymes-temperature", "lesson-gis-y9-enzymes-ph"],
+    "5.1.6": ["lesson-t05-specificity", "lesson-gis-y9-lock-and-key"],
+    "5.1.7": ["lesson-t05-specificity", "lesson-gis-y9-lock-and-key"],
+    "5.1.8": ["lesson-enzyme", "lesson-t05-temperature", "lesson-gis-y9-enzymes-temperature"],
+    "5.1.9": ["lesson-enzyme", "lesson-t05-ph", "lesson-gis-y9-enzymes-ph"]
+  },
+  "notes": {
+    "lesson-t05-basics": [
+      {
+        "h": "Enzymes compared with other catalysts",
+        "p": [
+          "Catalysts are not found only in living things. Chemists use many non-biological catalysts, often metals or metal compounds, to speed up industrial reactions. Every catalyst fits the same definition: it increases the rate of a chemical reaction and is not changed by the reaction, so the same catalyst is still present at the end and can be used again.",
+          "Enzymes are biological catalysts, and they differ from most laboratory catalysts in three ways. They are proteins, made by living cells. They work at the moderate temperatures and pH found inside organisms, and they can be denatured if conditions become too extreme. Each enzyme also catalyses only one reaction, or a small group of very similar reactions. Because a cell carries out a very large number of different metabolic reactions, it needs many different enzymes, and the separate steps of a process such as respiration each have their own enzyme."
+        ],
+        "tier": "core",
+        "obj": ["5.1.1", "5.1.2"]
+      }
+    ],
+    "lesson-gis-y9-enzyme-investigation": [
+      {
+        "h": "Investigating temperature with catalase",
+        "p": [
+          "Catalase can be used to investigate how temperature affects enzyme activity. Cut identical potato cylinders with a cork borer and trim them to the same length. Set up water baths at, for example, 10, 20, 30, 40 and 50 °C. Stand a tube of hydrogen peroxide solution and a tube containing a potato cylinder in each bath for several minutes so that both reach the bath temperature. Then add the hydrogen peroxide to the potato, connect a gas syringe straight away and record the volume of oxygen collected in the first 60 seconds.",
+          "Keep the volume and concentration of hydrogen peroxide, the size of the potato pieces and the collection time the same, and repeat each temperature to calculate a mean. Expect the volume of oxygen collected to rise as the temperature increases towards the optimum, then to fall at higher temperatures as the catalase is denatured. A tube with boiled and cooled potato is a useful control. Wear eye protection throughout."
+        ],
+        "tier": "core",
+        "obj": ["5.1.5"]
+      }
+    ],
+    "lesson-enzyme": [
+      {
+        "h": "A model answer for a temperature graph",
+        "p": [
+          "Questions often show a graph of rate against temperature and ask you to explain its shape. A full answer has two halves. For the rise: as the temperature increases towards the optimum, enzyme and substrate molecules gain kinetic energy and move faster, so the frequency of effective collisions increases and more enzyme–substrate complexes form per unit time. The rate is at its maximum at the optimum.",
+          "For the fall: above the optimum, the bonds that hold the enzyme in its three-dimensional shape are disrupted, so the shape of the active site changes. The active site is no longer complementary to the substrate, the substrate no longer fits, and fewer enzyme–substrate complexes form. The enzyme has been denatured, so the rate falls, and the activity does not return on cooling. Before finishing, check that your answer uses kinetic energy, effective collisions, shape and fit, and denaturation."
+        ],
+        "tier": "supplement",
+        "obj": ["5.1.8"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t05": [
+      {
+        "title": "Key terms for enzymes",
+        "headers": ["Term", "Meaning"],
+        "rows": [
+          ["Catalyst", "speeds up a reaction and is not changed by it"],
+          ["Enzyme", "a protein that acts as a biological catalyst"],
+          ["Substrate", "the molecule an enzyme acts on"],
+          ["Active site", "the region where the substrate binds"],
+          ["Product", "the molecule made by the reaction"],
+          ["Optimum", "the temperature or pH giving the fastest rate"],
+          ["Denaturation", "a change in enzyme shape that stops it working"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "What Extended answers add",
+        "headers": ["Idea", "Core answer", "Extended answer adds"],
+        "rows": [
+          ["Enzyme action", "substrate fits a complementary active site", "enzyme–substrate complex forms"],
+          ["Specificity", "each enzyme fits its own substrate", "explained by complementary shape and fit"],
+          ["Temperature", "optimum, then denaturation", "kinetic energy and effective collisions"],
+          ["pH", "optimum, then denaturation", "shape and fit of the active site"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-enzyme": [
+      {
+        "title": "Explaining the temperature curve",
+        "headers": ["Part of curve", "Molecules", "Enzyme–substrate complexes", "Rate"],
+        "rows": [
+          ["Low temperature", "little kinetic energy, move slowly", "few form per second", "low"],
+          ["Rising to optimum", "more kinetic energy, move faster", "more frequent effective collisions", "increases"],
+          ["At optimum", "active site still fits", "most form per second", "maximum"],
+          ["Above optimum", "active site changes shape", "fewer form, enzyme denatured", "falls"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Temperature and pH explained differently",
+        "headers": ["Factor", "Below the optimum", "Above the optimum"],
+        "rows": [
+          ["Temperature", "less kinetic energy, fewer effective collisions", "denaturation, active site no longer fits"],
+          ["pH", "active site shape changes, poorer fit", "active site shape changes, poorer fit"]
+        ],
+        "tier": "supplement",
+        "note": "Extreme pH on either side, or high temperature, can denature an enzyme."
+      }
+    ],
+    "lesson-t05-basics": [
+      {
+        "title": "Examples of enzymes",
+        "headers": ["Enzyme", "Substrate", "Products", "Where it works"],
+        "rows": [
+          ["Amylase", "starch", "maltose", "mouth, small intestine"],
+          ["Protease", "protein", "amino acids", "stomach, small intestine"],
+          ["Lipase", "fats and oils", "fatty acids and glycerol", "small intestine"],
+          ["Catalase", "hydrogen peroxide", "water and oxygen", "many cells, e.g. liver, potato"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t05-action": [
+      {
+        "title": "Breaking down and building up",
+        "headers": ["Enzyme", "Substrate", "Product(s)", "Type of reaction"],
+        "rows": [
+          ["Amylase", "starch", "maltose", "breaking down"],
+          ["Catalase", "hydrogen peroxide", "water and oxygen", "breaking down"],
+          ["Lactase", "lactose", "glucose and galactose", "breaking down"],
+          ["Enzymes in plant cells", "glucose", "starch", "building up"]
+        ],
+        "tier": "core",
+        "note": "Enzymes can split one substrate into smaller products or join substrates into a larger product."
+      }
+    ],
+    "lesson-t05-specificity": [
+      {
+        "title": "Example results: testing specificity",
+        "headers": ["Tube", "Contents", "Iodine after 10 min", "Conclusion"],
+        "rows": [
+          ["A", "amylase + starch", "orange-brown", "starch digested"],
+          ["B", "protease + starch", "blue-black", "starch not digested"],
+          ["C", "water + starch", "blue-black", "no change without enzyme"]
+        ],
+        "tier": "supplement",
+        "note": "Example results at 37 °C: only the enzyme with a complementary active site digests starch."
+      },
+      {
+        "title": "Enzymes and their specific substrates",
+        "headers": ["Enzyme", "Specific substrate", "Products"],
+        "rows": [
+          ["Amylase", "starch", "maltose"],
+          ["Maltase", "maltose", "glucose"],
+          ["Protease", "protein", "amino acids"],
+          ["Lipase", "fats and oils", "fatty acids and glycerol"],
+          ["Lactase", "lactose", "glucose and galactose"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-t05-conditions": [
+      {
+        "title": "Typical optimum conditions",
+        "headers": ["Enzyme", "Where it works", "Optimum pH (approx.)", "Optimum temperature (approx.)"],
+        "rows": [
+          ["Pepsin (a protease)", "stomach", "about 2", "about 37 °C"],
+          ["Salivary amylase", "mouth", "about 7", "about 37 °C"],
+          ["Enzymes in the small intestine", "small intestine", "about 7–8", "about 37 °C"]
+        ],
+        "tier": "core",
+        "note": "Approximate values for human enzymes; always read the optimum from the data given."
+      },
+      {
+        "title": "Cold, hot and extreme pH",
+        "headers": ["Condition", "Effect on the enzyme", "Activity", "Recovers?"],
+        "rows": [
+          ["Cold", "molecules slow, shape unchanged", "low", "yes, on warming"],
+          ["Well above optimum temperature", "active site changes shape: denatured", "falls to zero", "usually not"],
+          ["Extreme pH", "active site changes shape: denatured", "low or zero", "often not"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t05-temperature": [
+      {
+        "title": "Example data: rate and temperature",
+        "headers": ["Temperature / °C", "Rate / units per minute", "Explanation"],
+        "rows": [
+          ["20", "2", "little kinetic energy, few effective collisions"],
+          ["30", "5", "more kinetic energy, more frequent effective collisions"],
+          ["40", "9", "highest measured rate"],
+          ["60", "1", "active site changed shape: denatured"]
+        ],
+        "tier": "supplement",
+        "note": "Example data from the lesson's worked example; the true optimum may lie between the values tested."
+      }
+    ],
+    "lesson-t05-ph": [
+      {
+        "title": "Example data: rate and pH",
+        "headers": ["pH", "Relative rate", "Explanation"],
+        "rows": [
+          ["3", "0.1", "far from optimum, active site shape changed"],
+          ["5", "0.6", "active site fits substrate less well"],
+          ["7", "1.0", "highest measured rate"],
+          ["9", "0.5", "active site fits substrate less well"],
+          ["11", "0.1", "enzyme may be denatured"]
+        ],
+        "tier": "supplement",
+        "note": "Example data from the lesson's worked example."
+      }
+    ],
+    "lesson-t05-investigation": [
+      {
+        "title": "Example data: amylase and temperature",
+        "headers": ["Temperature / °C", "Mean time for starch to disappear / s", "Rate (1 ÷ time) / s⁻¹"],
+        "rows": [
+          ["20", "200", "0.005"],
+          ["30", "100", "0.010"],
+          ["40", "50", "0.020"],
+          ["50", "125", "0.008"],
+          ["60", "no endpoint after 600 s", "less than 0.0017"]
+        ],
+        "tier": "core",
+        "note": "Example data: report an endpoint that was not reached rather than inventing a time."
+      },
+      {
+        "title": "Variables in the temperature investigation",
+        "headers": ["Variable", "In this investigation"],
+        "rows": [
+          ["Independent", "water-bath temperature"],
+          ["Dependent", "time until iodine stays yellow-brown"],
+          ["Controlled", "volumes and concentrations, pH buffer, sampling interval"],
+          ["Control tube", "starch with water instead of amylase"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-enzymes-intro": [
+      {
+        "title": "The three main digestive enzymes",
+        "headers": ["Enzyme", "Substrate", "Products", "Secreted by", "Acts in"],
+        "rows": [
+          ["Amylase", "starch", "simple reducing sugars (maltose)", "salivary glands, pancreas", "mouth, small intestine"],
+          ["Protease", "protein", "amino acids", "stomach, pancreas", "stomach, small intestine"],
+          ["Lipase", "fats and oils", "fatty acids and glycerol", "pancreas", "small intestine"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-lock-and-key": [
+      {
+        "title": "The lock-and-key model",
+        "headers": ["In the model", "In a real enzyme", "Where the model falls short"],
+        "rows": [
+          ["Lock", "enzyme with its active site", "heat or extreme pH can change its shape"],
+          ["Key", "substrate", "a real substrate is changed into products"],
+          ["Only one key fits", "only a complementary substrate fits", "a good match"],
+          ["Lock unchanged after use", "enzyme can be reused", "a good match"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-enzyme-investigation": [
+      {
+        "title": "Example data: oxygen from catalase",
+        "headers": ["Time / s", "Total oxygen collected / cm³"],
+        "rows": [
+          ["0", "0"],
+          ["30", "14"],
+          ["60", "24"],
+          ["90", "30"],
+          ["120", "33"],
+          ["150", "34"],
+          ["180", "34"]
+        ],
+        "tier": "core",
+        "note": "Example data: mean rate over the first 60 s = 24 ÷ 60 = 0.4 cm³ per second."
+      },
+      {
+        "title": "Ways to measure the rate",
+        "headers": ["Method", "What is measured", "Drawback"],
+        "rows": [
+          ["Gas syringe", "volume of oxygen over time", "needs an airtight connection"],
+          ["Upturned measuring cylinder", "volume of oxygen displacing water", "scale harder to read precisely"],
+          ["Counting bubbles", "bubbles per minute", "bubbles differ in size"],
+          ["Height of foam", "foam height after a set time", "hard to measure accurately"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-enzymes-temperature": [
+      {
+        "title": "Low, optimum and high temperature",
+        "headers": ["Temperature", "What happens to the enzyme", "Rate", "Reversible?"],
+        "rows": [
+          ["Low", "molecules move slowly; not denatured", "slow", "yes, on warming"],
+          ["Optimum (about 37 °C for human enzymes)", "substrate fits the active site", "fastest", "not applicable"],
+          ["High", "active site changes shape; denatured", "falls to zero", "no"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-enzymes-ph": [
+      {
+        "title": "pH along the alimentary canal",
+        "headers": ["Region", "Conditions", "Enzymes acting there", "Optimum pH (approx.)"],
+        "rows": [
+          ["Mouth", "near neutral", "amylase", "about 7"],
+          ["Stomach", "acidic (hydrochloric acid)", "protease (pepsin)", "about 2"],
+          ["Small intestine", "near neutral to slightly alkaline", "amylase, protease, lipase", "about 7–8"]
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t05": [
+      {
+        "kind": "compare",
+        "title": "Shape decides the rate",
+        "caption": "An enzyme works only while its active site keeps the shape that fits the substrate.",
+        "tier": "core",
+        "left": { "title": "Shape kept", "items": ["Substrate fits", "Products form", "Fast rate"] },
+        "right": { "title": "Shape changed", "items": ["Substrate cannot fit", "Few products", "Slow rate"] }
+      }
+    ],
+    "lesson-enzyme": [
+      {
+        "kind": "graph",
+        "title": "Why temperature affects rate",
+        "caption": "Kinetic energy explains the rise; denaturation explains the steep fall.",
+        "tier": "supplement",
+        "x": "Temperature",
+        "y": "Rate of reaction",
+        "shape": "peak",
+        "marks": [[0.2, "Low kinetic energy"], [0.6, "Optimum"], [0.85, "Denaturation"]]
+      }
+    ],
+    "lesson-t05-basics": [
+      {
+        "kind": "compare",
+        "title": "Why life needs enzymes",
+        "caption": "Enzymes make metabolic reactions fast enough at body temperature to sustain life.",
+        "tier": "core",
+        "left": { "title": "Without enzymes", "items": ["Reactions far too slow", "Life not sustained"] },
+        "right": { "title": "With enzymes", "items": ["Fast enough rate", "Enzyme unchanged, reused"] }
+      }
+    ],
+    "lesson-t05-action": [
+      {
+        "kind": "gis",
+        "key": "enzyme",
+        "title": "Enzyme action",
+        "caption": "A substrate fits the complementary active site and leaves as products.",
+        "tier": "core"
+      }
+    ],
+    "lesson-t05-specificity": [
+      {
+        "kind": "equation",
+        "title": "The enzyme–substrate complex",
+        "caption": "Enzyme and substrate form a temporary complex, which separates into enzyme and products.",
+        "tier": "supplement",
+        "lhs": ["enzyme", "substrate"],
+        "rhs": ["enzyme", "products"],
+        "over": "enzyme–substrate complex"
+      }
+    ],
+    "lesson-t05-conditions": [
+      {
+        "kind": "graph",
+        "title": "Temperature and activity",
+        "caption": "Activity rises to the optimum temperature, then falls steeply as the enzyme denatures.",
+        "tier": "core",
+        "x": "Temperature",
+        "y": "Enzyme activity",
+        "shape": "peak",
+        "marks": [[0.6, "Optimum"], [0.85, "Denatured"]]
+      },
+      {
+        "kind": "graph",
+        "title": "pH and activity",
+        "caption": "Activity is highest at the optimum pH and falls on either side.",
+        "tier": "core",
+        "x": "pH",
+        "y": "Enzyme activity",
+        "shape": "peak",
+        "marks": [[0.5, "Optimum pH"]]
+      }
+    ],
+    "lesson-t05-temperature": [
+      {
+        "kind": "compare",
+        "title": "Two sides of the optimum",
+        "caption": "Below the optimum the rate depends on collisions; above it, on active-site shape.",
+        "tier": "supplement",
+        "left": { "title": "Below optimum", "items": ["More kinetic energy", "More effective collisions", "Rate rises"] },
+        "right": { "title": "Above optimum", "items": ["Active site changes", "Substrate cannot fit", "Rate falls"] }
+      }
+    ],
+    "lesson-t05-ph": [
+      {
+        "kind": "flow",
+        "title": "How pH changes the rate",
+        "caption": "The chain of cause and effect when pH moves away from the optimum.",
+        "tier": "supplement",
+        "steps": ["pH moves from optimum", "Active site changes shape", "Substrate fits less well", "Fewer complexes form", "Rate decreases"]
+      }
+    ],
+    "lesson-t05-investigation": [
+      {
+        "kind": "flow",
+        "title": "Amylase temperature method",
+        "caption": "The order of steps for timing starch digestion by amylase at one temperature.",
+        "tier": "core",
+        "steps": ["Equilibrate solutions separately", "Mix and start timing", "Sample into iodine", "First yellow-brown result", "Rate = 1 ÷ time"]
+      }
+    ],
+    "lesson-gis-y9-enzymes-intro": [
+      {
+        "kind": "compare",
+        "title": "Physical and chemical digestion",
+        "caption": "Physical digestion increases surface area; enzymes then carry out chemical digestion.",
+        "tier": "core",
+        "left": { "title": "Physical digestion", "items": ["Teeth and churning", "No chemical change", "More surface area"] },
+        "right": { "title": "Chemical digestion", "items": ["Enzymes", "Large to small molecules", "Soluble products absorbed"] }
+      }
+    ],
+    "lesson-gis-y9-lock-and-key": [
+      {
+        "kind": "cycle",
+        "title": "The enzyme is reused",
+        "caption": "One enzyme molecule repeats the same cycle with many substrate molecules.",
+        "tier": "core",
+        "steps": ["Active site free", "Substrate fits", "Reaction happens", "Products leave"]
+      }
+    ],
+    "lesson-gis-y9-enzyme-investigation": [
+      {
+        "kind": "graph",
+        "title": "Oxygen collected over time",
+        "caption": "The curve is steepest at first and levels off when the substrate runs out.",
+        "tier": "core",
+        "x": "Time",
+        "y": "Oxygen collected",
+        "shape": "rise-plateau",
+        "marks": [[0.15, "Fast initial rate"], [0.8, "Substrate used up"]]
+      }
+    ],
+    "lesson-gis-y9-enzymes-temperature": [
+      {
+        "kind": "bars",
+        "title": "Example data: rate at six temperatures",
+        "caption": "Example data showing a rise to an optimum near 40 °C and a fall to zero.",
+        "tier": "core",
+        "items": [["10 °C", 2], ["20 °C", 4], ["30 °C", 7], ["40 °C", 9], ["50 °C", 5], ["60 °C", 0]],
+        "unit": "rate (arbitrary units)"
+      }
+    ],
+    "lesson-gis-y9-enzymes-ph": [
+      {
+        "kind": "compare",
+        "title": "Two enzymes, two optima",
+        "caption": "The stomach protease and intestinal enzymes work best at very different pH values.",
+        "tier": "core",
+        "left": { "title": "Pepsin (stomach)", "items": ["Optimum about pH 2", "Little activity near neutral"] },
+        "right": { "title": "Intestinal enzymes", "items": ["Optimum about pH 7–8", "Little activity in acid"] }
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t05": ["protein", "biological catalyst", "active site", "complementary", "substrate", "products", "optimum", "denaturation", "enzyme–substrate complex", "kinetic energy", "effective collisions"],
+    "lesson-enzyme": ["kinetic energy", "optimum", "active site", "collide", "effective collisions", "enzyme–substrate complexes", "denaturation", "shape and fit", "three-dimensional shape"],
+    "lesson-t05-basics": ["catalyst", "rate", "unchanged", "proteins", "metabolism", "metabolic reactions", "sustain life", "biological catalysts", "amylase", "catalase", "respiration"],
+    "lesson-t05-action": ["substrate", "active site", "complementary", "products", "reused", "amylase", "maltose", "catalase", "hydrogen peroxide"],
+    "lesson-t05-specificity": ["enzyme–substrate complex", "specificity", "complementary", "active site", "substrate", "products", "amylase", "protease", "maltase", "shape"],
+    "lesson-t05-conditions": ["optimum", "denaturation", "temperature", "pH", "activity", "active site", "acidic", "alkaline", "neutral", "boiled", "pepsin"],
+    "lesson-t05-temperature": ["kinetic energy", "effective collisions", "enzyme–substrate complexes", "optimum", "active site", "complementary", "three-dimensional shape", "denaturation", "percentage change", "frequency"],
+    "lesson-t05-ph": ["pH", "optimum", "active site", "denature", "three-dimensional shape", "enzyme–substrate complexes", "buffer solutions", "pepsin", "bile"],
+    "lesson-t05-investigation": ["independent variable", "dependent variable", "iodine", "spotting tile", "water bath", "buffer", "mean", "relative rate", "endpoint", "no-enzyme control"],
+    "lesson-gis-y9-enzymes-intro": ["catalyst", "proteins", "biological catalysts", "metabolic reactions", "chemical digestion", "physical digestion", "amylase", "protease", "lipase", "maltose", "soluble", "absorbed"],
+    "lesson-gis-y9-lock-and-key": ["active site", "substrate", "complementary", "products", "enzyme–substrate complex", "specific", "lock-and-key model", "lactase", "lactose", "reused"],
+    "lesson-gis-y9-enzyme-investigation": ["catalase", "hydrogen peroxide", "oxygen", "gas syringe", "surface area", "initial rate", "water bath", "cork borer", "denatured", "optimum"],
+    "lesson-gis-y9-enzymes-temperature": ["optimum temperature", "denatured", "active site", "kinetic energy", "effective collisions", "enzyme–substrate complexes", "permanent", "biological washing powders"],
+    "lesson-gis-y9-enzymes-ph": ["optimum pH", "pepsin", "hydrochloric acid", "stomach", "small intestine", "active site", "denatures", "enzyme–substrate complexes", "neutral"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-t05-specificity",
+      "title": "One enzyme, one substrate",
+      "scenes": [
+        { "kind": "title", "title": "One enzyme, one substrate", "sub": "Explaining specificity", "say": "Why does amylase digest starch but not protein? The answer lies in the shape of its active site. This film explains specificity using shape and fit." },
+        { "kind": "flow", "steps": ["Substrate collides", "Binds active site", "Enzyme–substrate complex", "Products formed", "Products released"], "say": "A substrate molecule collides with the enzyme and binds to its active site, forming an enzyme–substrate complex. The substrate is converted into products, which are then released." },
+        { "kind": "equation", "lhs": ["enzyme", "substrate"], "rhs": ["enzyme", "products"], "over": "E–S complex", "say": "In summary, enzyme plus substrate forms an enzyme–substrate complex, which separates into the enzyme and the products. The enzyme is unchanged and can bind another substrate." },
+        { "kind": "compare", "left": { "title": "Complementary shape", "items": ["Substrate fits", "Complex forms", "Reaction occurs"] }, "right": { "title": "Wrong shape", "items": ["Cannot fit", "No complex", "No reaction"] }, "say": "Specificity depends on shape. A substrate with a complementary shape fits the active site and forms a complex. A molecule of the wrong shape cannot fit, so no complex forms." },
+        { "kind": "list", "items": ["Tube A: amylase + starch", "Tube B: protease + starch", "Tube C: water + starch"], "say": "To test this, set up three tubes of starch at thirty-seven degrees: one with amylase, one with a protease, and a control with water instead of an enzyme." },
+        { "kind": "compare", "left": { "title": "Tube A", "items": ["Iodine orange-brown", "Starch digested"] }, "right": { "title": "Tubes B and C", "items": ["Iodine blue-black", "Starch remains"] }, "say": "After ten minutes, only tube A has lost its starch. The protease's active site is complementary to proteins, not to starch, so starch cannot bind and stays undigested." },
+        { "kind": "title", "title": "Shape and fit", "sub": "The key to specificity", "say": "In your answer, link specificity to the complementary shapes of the active site and the substrate, and name the enzyme–substrate complex. Naming the enzyme alone is not enough." }
+      ]
+    },
+    {
+      "lessonId": "lesson-t05-temperature",
+      "title": "Heat, collisions and shape",
+      "scenes": [
+        { "kind": "title", "title": "Heat and enzymes", "sub": "Collisions and denaturation", "say": "Temperature changes the rate of an enzyme reaction in two different ways. Below the optimum the explanation is about movement; above the optimum it is about shape." },
+        { "kind": "graph", "x": "Temperature", "y": "Rate", "shape": "peak", "marks": [[0.3, "Kinetic energy rises"], [0.6, "Optimum"], [0.85, "Denaturation"]], "say": "The rate rises gradually to a maximum at the optimum temperature, then falls steeply. Each part of this curve has its own explanation." },
+        { "kind": "flow", "steps": ["More kinetic energy", "Faster movement", "More effective collisions", "More complexes per second"], "say": "Below the optimum, warming gives enzyme and substrate molecules more kinetic energy. They move faster, so effective collisions are more frequent and more enzyme–substrate complexes form each second." },
+        { "kind": "flow", "steps": ["Bonds disrupted", "Active site changes shape", "Substrate no longer fits", "Fewer complexes form"], "say": "Above the optimum, the bonds holding the enzyme's shape are disrupted. The active site changes shape, the substrate no longer fits, and fewer complexes form. The enzyme is denatured." },
+        { "kind": "bars", "items": [["20 °C", 2], ["30 °C", 5], ["40 °C", 9], ["60 °C", 1]], "unit": "units per minute", "say": "In this example data, the rate rises from two to nine units per minute between twenty and forty degrees, then drops to one unit per minute at sixty degrees." },
+        { "kind": "equation", "lhs": ["(1 − 9) ÷ 9 × 100"], "rhs": ["−88.9%"], "over": "percentage change", "say": "The percentage change from forty to sixty degrees is one minus nine, divided by nine, times one hundred. That is a decrease of about eighty-nine per cent." },
+        { "kind": "list", "items": ["Kinetic energy", "Effective collisions", "Shape and fit", "Denaturation"], "say": "A full answer uses four ideas: kinetic energy, the frequency of effective collisions, the shape and fit of the active site, and denaturation above the optimum." },
+        { "kind": "title", "title": "Movement, then shape", "sub": "Two halves, two reasons", "say": "Remember: the rise is explained by faster-moving molecules colliding effectively more often, and the fall by a denatured active site that no longer fits the substrate." }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y9-enzyme-investigation",
+      "title": "Catalase at work",
+      "scenes": [
+        { "kind": "title", "title": "Catalase at work", "sub": "Measuring an enzyme's rate", "say": "Catalase is found in almost all living cells, including potato and liver. It gives us an easy way to measure how fast an enzyme is working." },
+        { "kind": "equation", "lhs": ["hydrogen peroxide"], "rhs": ["water", "oxygen"], "over": "catalase", "say": "Catalase breaks down hydrogen peroxide into water and oxygen. Because oxygen is a gas, we can collect it and measure its volume over time." },
+        { "kind": "flow", "steps": ["Potato in tube", "Add hydrogen peroxide", "Collect oxygen", "Read volume every 30 s"], "say": "Place potato pieces in a tube, add hydrogen peroxide, and collect the oxygen in a gas syringe or an upturned measuring cylinder, reading the volume every thirty seconds." },
+        { "kind": "graph", "x": "Time", "y": "Oxygen collected", "shape": "rise-plateau", "marks": [[0.15, "Fast initial rate"], [0.8, "Substrate used up"]], "say": "The volume rises steeply at first, then levels off. The enzyme is not used up: the curve flattens because all the hydrogen peroxide has been broken down." },
+        { "kind": "equation", "lhs": ["24 cm³ ÷ 60 s"], "rhs": ["0.4 cm³ per s"], "over": "rate", "say": "To find the initial rate, divide the volume by the time. Twenty-four cubic centimetres in sixty seconds gives a rate of zero point four cubic centimetres per second." },
+        { "kind": "list", "items": ["Same potato mass", "Same surface area", "Same peroxide volume", "Same peroxide concentration", "Same temperature"], "say": "For a fair test, keep the mass and surface area of potato, the volume and concentration of hydrogen peroxide, and the temperature the same, using a water bath." },
+        { "kind": "compare", "left": { "title": "Smaller pieces", "items": ["More surface area", "Faster rate"] }, "right": { "title": "One large piece", "items": ["Less surface area", "Slower rate"] }, "say": "Cutting the same mass of potato into smaller pieces exposes more surface area, so more catalase meets substrate and the rate increases. That is why surface area must be controlled." },
+        { "kind": "title", "title": "Safety and units", "sub": "Eye protection, specific variables", "say": "Hydrogen peroxide is an irritant, so wear eye protection. Name your control variables specifically, and give every rate with its units." }
+      ]
+    }
+  ]
+}

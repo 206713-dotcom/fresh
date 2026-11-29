@@ -1,0 +1,261 @@
+{
+  "topic": "t12",
+  "objectives": {
+    "12.1.1": ["lesson-gis-y10-aerobic-respiration", "lesson-t12-detail-respiration", "lesson-t12"],
+    "12.1.2": ["lesson-gis-y10-aerobic-respiration", "lesson-t12-detail-respiration"],
+    "12.2.1": ["lesson-gis-y10-aerobic-respiration", "lesson-t12-detail-respiration", "lesson-gis-y11-respiration-recap", "lesson-t12"],
+    "12.2.2": ["lesson-gis-y10-aerobic-respiration", "lesson-t12-detail-respiration", "lesson-gis-y11-respiration-recap"],
+    "12.2.3": ["lesson-gis-y10-aerobic-respiration", "lesson-t12-detail-oxygen-debt"],
+    "12.3.1": ["lesson-gis-y10-anaerobic-respiration", "lesson-t12-detail-respiration", "lesson-gis-y11-respiration-recap"],
+    "12.3.2": ["lesson-gis-y10-anaerobic-respiration", "lesson-t12-detail-respiration", "lesson-gis-y11-respiration-recap", "lesson-t12"],
+    "12.3.3": ["lesson-gis-y10-anaerobic-respiration", "lesson-t12-detail-respiration"],
+    "12.3.4": ["lesson-gis-y10-anaerobic-respiration", "lesson-t12-detail-respiration", "lesson-gis-y11-respiration-recap"],
+    "12.3.5": ["lesson-gis-y10-anaerobic-respiration", "lesson-t12-detail-oxygen-debt"],
+    "12.3.6": ["lesson-gis-y10-anaerobic-respiration", "lesson-t12-detail-oxygen-debt", "lesson-gis-y11-respiration-recap"],
+    "12.3.7": ["lesson-gis-y10-anaerobic-respiration", "lesson-t12-detail-oxygen-debt", "lesson-gis-y11-respiration-recap"]
+  },
+  "notes": {
+    "lesson-t12-detail-respiration": [
+      {
+        "h": "Describing what temperature does to yeast",
+        "p": [
+          "When you describe the results, cover the whole range of temperatures. At a low temperature, such as 10 °C, yeast respires slowly and little carbon dioxide is released. As the temperature rises, the rate increases until it reaches a maximum at the optimum temperature. Above the optimum the rate falls quickly, and at a high enough temperature no gas is released at all.",
+          "A useful extension shows that cold and heat have different effects. If a tube kept at 10 °C is moved into a warm water bath, the yeast soon respires faster again, because the cold slowed the reactions but did not damage the enzymes. If a tube that has been heated to 70 °C is cooled, the rate does not recover, because the enzymes have been denatured and the yeast cells have been killed. The control tube without yeast should release no gas at any temperature, which shows that the gas comes from respiration by the yeast."
+        ],
+        "tier": "core",
+        "obj": ["12.1.2"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t12": [
+      {
+        "title": "Uses of energy in living organisms",
+        "headers": ["Use of energy", "Example"],
+        "rows": [
+          ["Muscle contraction", "Moving the body"],
+          ["Protein synthesis", "Making enzymes from amino acids"],
+          ["Cell division", "New cells for growth and repair"],
+          ["Active transport", "Ion uptake by root hair cells"],
+          ["Growth", "Increase in size of an organism"],
+          ["Passage of nerve impulses", "Messages carried along neurones"],
+          ["Constant body temperature", "Mammals and birds keeping warm"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t12-detail-respiration": [
+      {
+        "title": "Yeast respiration at different temperatures",
+        "headers": ["Temperature / °C", "Mean rate / bubbles of carbon dioxide per minute"],
+        "rows": [["10", "3"], ["20", "8"], ["30", "18"], ["40", "24"], ["50", "9"], ["60", "0"]],
+        "tier": "core",
+        "note": "Example data, means of three repeats."
+      },
+      {
+        "title": "Variables in the yeast investigation",
+        "headers": ["Variable", "In this investigation"],
+        "rows": [
+          ["Independent", "Temperature of the water bath"],
+          ["Dependent", "Rate of carbon dioxide release"],
+          ["Controlled", "Yeast mass, glucose concentration, volume, time"],
+          ["Control", "Tube with glucose solution but no yeast"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t12-detail-oxygen-debt": [
+      {
+        "title": "Checking the balanced equations",
+        "headers": ["Atom", "Aerobic: left", "Aerobic: right", "Yeast: left", "Yeast: right"],
+        "rows": [
+          ["Carbon", "6", "6", "6", "6"],
+          ["Hydrogen", "12", "12", "12", "12"],
+          ["Oxygen", "18", "18", "6", "6"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Removing the oxygen debt",
+        "headers": ["What continues after exercise", "What it does"],
+        "rows": [
+          ["Fast heart rate", "Transports lactic acid in the blood from muscles to liver"],
+          ["Deeper and faster breathing", "Supplies oxygen for aerobic respiration of lactic acid"],
+          ["Aerobic respiration in the liver", "Breaks down the lactic acid"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-aerobic-respiration": [
+      {
+        "title": "Reactants and products of aerobic respiration",
+        "headers": ["Substance", "Reactant or product", "Where it comes from or goes"],
+        "rows": [
+          ["Glucose", "Reactant", "Digested food or photosynthesis"],
+          ["Oxygen", "Reactant", "Lungs, or air spaces in plants"],
+          ["Carbon dioxide", "Product", "Removed by blood to lungs"],
+          ["Water", "Product", "Joins the water in the cell"]
+        ],
+        "tier": "core",
+        "note": "Energy is released, not made, in the reaction."
+      }
+    ],
+    "lesson-gis-y10-anaerobic-respiration": [
+      {
+        "title": "Anaerobic respiration in yeast and muscle",
+        "headers": ["Feature", "Yeast", "Muscle cells"],
+        "rows": [
+          ["Products", "Alcohol (ethanol) and carbon dioxide", "Lactic acid"],
+          ["Carbon dioxide made?", "Yes", "No"],
+          ["When it happens", "When oxygen is lacking", "During vigorous exercise"],
+          ["Energy per glucose", "Much less than aerobic", "Much less than aerobic"],
+          ["Use or effect", "Bread, alcoholic drinks, biofuel", "Short bursts of intense activity"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y11-respiration-recap": [
+      {
+        "title": "Aerobic and anaerobic respiration compared",
+        "headers": ["Feature", "Aerobic", "Anaerobic"],
+        "rows": [
+          ["Oxygen used", "Yes", "No"],
+          ["Energy per glucose molecule", "Much more", "Much less"],
+          ["Products in human muscle", "Carbon dioxide and water", "Lactic acid"],
+          ["Products in yeast", "Carbon dioxide and water", "Alcohol and carbon dioxide"],
+          ["Breakdown of glucose", "Complete", "Partial"]
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t12": [
+      {
+        "kind": "flow",
+        "title": "Where the energy comes from",
+        "caption": "Energy captured from light in photosynthesis is later released by respiration and used by cells.",
+        "tier": "core",
+        "steps": ["Light energy", "Stored in glucose", "Respiration releases energy", "Cell processes use it", "Some lost as heat"]
+      }
+    ],
+    "lesson-t12-detail-respiration": [
+      {
+        "kind": "graph",
+        "title": "Temperature and yeast respiration",
+        "caption": "The rate of respiration in yeast rises to an optimum temperature and then falls.",
+        "tier": "core",
+        "x": "Temperature / °C",
+        "y": "Rate of respiration",
+        "shape": "peak",
+        "marks": [[0.5, "Optimum"], [0.85, "Enzymes denatured"]]
+      }
+    ],
+    "lesson-t12-detail-oxygen-debt": [
+      {
+        "kind": "equation",
+        "title": "Balanced equation for aerobic respiration",
+        "caption": "One glucose molecule reacts with six oxygen molecules to give six carbon dioxide and six water molecules.",
+        "tier": "supplement",
+        "lhs": ["C₆H₁₂O₆", "6O₂"],
+        "rhs": ["6CO₂", "6H₂O"]
+      },
+      {
+        "kind": "flow",
+        "title": "Paying back the oxygen debt",
+        "caption": "Lactic acid from vigorous exercise is carried to the liver and respired aerobically.",
+        "tier": "supplement",
+        "steps": ["Lactic acid builds up", "Fast heart rate continues", "Lactic acid to liver", "Deep, fast breathing continues", "Liver respires lactic acid"]
+      }
+    ],
+    "lesson-gis-y10-aerobic-respiration": [
+      {
+        "kind": "equation",
+        "title": "Aerobic respiration word equation",
+        "caption": "Glucose and oxygen react in cells to give carbon dioxide and water, releasing energy.",
+        "tier": "core",
+        "lhs": ["glucose", "oxygen"],
+        "rhs": ["carbon dioxide", "water"],
+        "over": "aerobic respiration"
+      }
+    ],
+    "lesson-gis-y10-anaerobic-respiration": [
+      {
+        "kind": "compare",
+        "title": "Yeast and muscle without oxygen",
+        "caption": "Anaerobic respiration gives different products in yeast and in human muscle.",
+        "tier": "core",
+        "left": { "title": "Yeast", "items": ["glucose → alcohol + CO₂", "Bread and drinks"] },
+        "right": { "title": "Muscle", "items": ["glucose → lactic acid", "No carbon dioxide made"] }
+      },
+      {
+        "kind": "equation",
+        "title": "Balanced equation for yeast",
+        "caption": "One glucose molecule gives two ethanol molecules and two carbon dioxide molecules.",
+        "tier": "supplement",
+        "lhs": ["C₆H₁₂O₆"],
+        "rhs": ["2C₂H₅OH", "2CO₂"],
+        "over": "yeast, no oxygen"
+      }
+    ],
+    "lesson-gis-y11-respiration-recap": [
+      {
+        "kind": "compare",
+        "title": "Aerobic or anaerobic?",
+        "caption": "The two types of respiration differ in oxygen use, energy released and products.",
+        "tier": "core",
+        "left": { "title": "Aerobic", "items": ["Uses oxygen", "Much more energy", "Carbon dioxide and water"] },
+        "right": { "title": "Anaerobic", "items": ["No oxygen used", "Much less energy", "Lactic acid in muscle"] }
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t12": ["respiration", "energy", "aerobic", "anaerobic", "glucose", "muscle contraction", "protein synthesis", "cell division", "active transport", "nerve impulses", "body temperature", "photosynthesis", "released"],
+    "lesson-t12-detail-respiration": ["aerobic respiration", "oxygen", "carbon dioxide", "ethanol", "lactic acid", "yeast", "temperature", "optimum", "enzyme denaturation", "control", "mean", "gas syringe", "independent variable"],
+    "lesson-t12-detail-oxygen-debt": ["aerobic respiration", "anaerobic respiration", "balanced", "lactic acid", "oxygen debt", "vigorous exercise", "liver", "heart rate", "breathing rate", "blood", "recovery"],
+    "lesson-gis-y10-aerobic-respiration": ["respiration", "aerobic respiration", "nutrient molecules", "energy", "glucose", "oxygen", "carbon dioxide", "muscle contraction", "protein synthesis", "active transport", "nerve impulses", "optimum", "enzymes", "yeast"],
+    "lesson-gis-y10-anaerobic-respiration": ["anaerobic respiration", "without using oxygen", "much less energy", "glucose molecule", "yeast", "alcohol", "ethanol", "carbon dioxide", "lactic acid", "vigorous exercise", "oxygen debt", "liver", "bread"],
+    "lesson-gis-y11-respiration-recap": ["aerobic respiration", "anaerobic", "oxygen", "energy", "glucose molecule", "lactic acid", "liver", "photosynthesis", "heart rate", "enzymes", "carbon cycle"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y10-anaerobic-respiration",
+      "title": "Respiring without oxygen",
+      "scenes": [
+        { "kind": "title", "say": "Anaerobic respiration is the chemical reactions in cells that break down nutrient molecules to release energy without using oxygen. Yeast and muscle cells can both do it.", "title": "Anaerobic respiration", "sub": "Energy without oxygen" },
+        { "kind": "equation", "say": "In yeast, the word equation is glucose gives alcohol plus carbon dioxide. The alcohol is ethanol, and the carbon dioxide gas is what makes bread dough rise.", "lhs": ["glucose"], "rhs": ["alcohol", "carbon dioxide"], "over": "yeast" },
+        { "kind": "equation", "say": "In muscles during vigorous exercise, the word equation is simply glucose gives lactic acid. No carbon dioxide is made, and no alcohol either.", "lhs": ["glucose"], "rhs": ["lactic acid"], "over": "muscle" },
+        { "kind": "compare", "say": "Anaerobic respiration releases much less energy per glucose molecule than aerobic respiration, because the glucose is only partly broken down. Its products still contain a lot of chemical energy.", "left": { "title": "Aerobic", "items": ["Complete breakdown", "Much more energy"] }, "right": { "title": "Anaerobic", "items": ["Partial breakdown", "Much less energy"] } },
+        { "kind": "equation", "say": "In Extended content, the balanced equation for yeast shows one glucose molecule, C6H12O6, giving two molecules of ethanol and two molecules of carbon dioxide.", "lhs": ["C₆H₁₂O₆"], "rhs": ["2C₂H₅OH", "2CO₂"] },
+        { "kind": "list", "say": "People use anaerobic respiration in yeast to make bread rise, to produce alcoholic drinks and to make ethanol that can be used as a fuel.", "items": ["Bread rises", "Alcoholic drinks", "Ethanol fuel"] },
+        { "kind": "list", "say": "Avoid common errors: muscles make no carbon dioxide in anaerobic respiration, respiration releases energy rather than making it, and anaerobic respiration releases less energy, not none.", "items": ["Muscles make no CO₂", "Energy released, not made", "Less energy, not none"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t12-detail-respiration",
+      "title": "Yeast and temperature",
+      "scenes": [
+        { "kind": "title", "say": "Yeast respires sugar and releases carbon dioxide gas. Measuring how fast the gas is released lets us investigate how temperature affects the rate of respiration.", "title": "Yeast and temperature", "sub": "A respiration investigation" },
+        { "kind": "flow", "say": "Place yeast in glucose solution in a water bath, wait for it to reach the temperature of the bath, then collect the carbon dioxide released in a fixed time.", "steps": ["Yeast in glucose solution", "Set water bath", "Wait to reach temperature", "Collect carbon dioxide", "Calculate rate"] },
+        { "kind": "list", "say": "Temperature is the independent variable. Keep the yeast mass, glucose concentration and volume the same, and set up a tube without yeast as a control.", "items": ["Change: temperature", "Measure: gas per minute", "Keep: yeast, glucose, volume", "Control: no yeast"] },
+        { "kind": "bars", "say": "These example results show the rate rising from three bubbles per minute at ten degrees to twenty-four at forty degrees, then falling sharply at higher temperatures.", "items": [["10 °C", 3], ["20 °C", 8], ["30 °C", 18], ["40 °C", 24], ["50 °C", 9], ["60 °C", 0]], "unit": "bubbles per minute" },
+        { "kind": "graph", "say": "Plotted as a graph, the rate rises to an optimum and then falls. Respiration is controlled by enzymes, so the curve has the same shape as an enzyme activity graph.", "x": "Temperature", "y": "Rate of respiration", "shape": "peak", "marks": [[0.5, "Optimum"]] },
+        { "kind": "compare", "say": "Cold yeast respires slowly, but warming it restores the rate. Above the optimum, enzymes become denatured, so the rate falls and does not recover when the yeast is cooled.", "left": { "title": "Too cold", "items": ["Slow reactions", "Enzymes undamaged", "Recovers if warmed"] }, "right": { "title": "Too hot", "items": ["Enzymes denatured", "Rate falls", "Damage is permanent"] } },
+        { "kind": "list", "say": "To improve the investigation, measure gas volume with a gas syringe instead of counting bubbles, repeat each temperature to calculate a mean, and test more temperatures near the optimum.", "items": ["Use a gas syringe", "Repeat and find a mean", "More temperatures near optimum"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t12-detail-oxygen-debt",
+      "title": "Repaying the oxygen debt",
+      "scenes": [
+        { "kind": "title", "say": "In Extended content, we look at what happens when muscles work so hard that oxygen cannot be delivered fast enough, and how the body recovers afterwards.", "title": "The oxygen debt", "sub": "Recovering after exercise" },
+        { "kind": "equation", "say": "Normally muscles respire aerobically. In the balanced equation, one glucose molecule and six oxygen molecules give six carbon dioxide molecules and six water molecules.", "lhs": ["C₆H₁₂O₆", "6O₂"], "rhs": ["6CO₂", "6H₂O"] },
+        { "kind": "flow", "say": "During vigorous exercise, oxygen cannot reach the muscles fast enough, so they also respire anaerobically. Lactic acid builds up in the muscles and blood, causing an oxygen debt.", "steps": ["Vigorous exercise", "Oxygen supply too slow", "Anaerobic respiration added", "Lactic acid builds up"] },
+        { "kind": "list", "say": "The debt is removed after exercise in three ways: the heart keeps beating fast, breathing stays deep and fast, and the liver breaks down lactic acid by aerobic respiration.", "items": ["Fast heart rate continues", "Deep, fast breathing continues", "Liver respires lactic acid"] },
+        { "kind": "flow", "say": "The fast heart rate transports lactic acid in the blood from the muscles to the liver, while deeper, faster breathing supplies the extra oxygen needed to respire it.", "steps": ["Lactic acid in muscle", "Carried in blood", "Reaches the liver", "Respired with oxygen"] },
+        { "kind": "graph", "say": "On a graph, oxygen uptake stays above the resting level for a while after exercise ends. The extra oxygen taken in during recovery repays the oxygen debt.", "x": "Time", "y": "Oxygen uptake", "shape": "peak", "marks": [[0.2, "Exercise starts"], [0.55, "Exercise ends"], [0.85, "Debt repaid"]] },
+        { "kind": "list", "say": "Remember that lactic acid is not breathed out and is not broken down in the lungs. It is carried to the liver and respired aerobically there.", "items": ["Not breathed out", "Not broken down in lungs", "Respired in the liver"] }
+      ]
+    }
+  ]
+}

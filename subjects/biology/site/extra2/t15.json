@@ -1,0 +1,194 @@
+{
+  "topic": "t15",
+  "objectives": {
+    "15.1.1": ["lesson-t15", "lesson-t15-detail-drugs", "lesson-gis-y10-antibiotics"],
+    "15.1.2": ["lesson-t15", "lesson-t15-detail-drugs", "lesson-gis-y10-antibiotics"],
+    "15.1.3": ["lesson-gis-y10-antibiotics", "lesson-t15-detail-drugs", "lesson-t15"],
+    "15.1.4": ["lesson-gis-y10-antibiotics", "lesson-t15-detail-drugs", "lesson-t15"],
+    "15.1.5": ["lesson-gis-y10-antibiotics", "lesson-t15-detail-drugs"]
+  },
+  "notes": {
+    "lesson-t15": [
+      {
+        "h": "Using an antibiotic to treat an infection",
+        "p": [
+          "When a patient has an infection, a doctor first decides whether it is likely to be caused by bacteria. If it is, an antibiotic is prescribed. Different antibiotics act against different types of bacteria, so the choice matters, and a sample from the patient may be grown in a laboratory to find out which antibiotics those bacteria are sensitive to. The patient then takes the stated dose, at regular times, for the stated number of days.",
+          "The antibiotic kills the bacteria or stops them multiplying, and the patient's immune system removes the rest. If the bacteria turn out to be resistant to the first antibiotic, the infection does not clear and a different antibiotic has to be used. This is why resistance matters: each time an antibiotic stops working against a type of bacterium, doctors have fewer effective treatments left to choose from."
+        ],
+        "tier": "core",
+        "obj": ["15.1.2", "15.1.3"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t15": [
+      {
+        "title": "Drugs: medicine or not?",
+        "headers": ["Substance", "A drug?", "A medicine?", "Why"],
+        "rows": [
+          ["Penicillin", "Yes", "Yes", "An antibiotic that treats bacterial infections"],
+          ["Insulin injection", "Yes", "Yes", "Treats Type 1 diabetes"],
+          ["Caffeine in coffee", "Yes", "No", "Affects chemical reactions but does not treat disease"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Will an antibiotic help?",
+        "headers": ["Infection", "Caused by", "Antibiotic helps?"],
+        "rows": [
+          ["Tuberculosis", "Bacterium", "Yes, unless the bacteria are resistant"],
+          ["Cholera", "Bacterium", "Yes, alongside rehydration"],
+          ["Common cold", "Virus", "No"],
+          ["Influenza", "Virus", "No"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t15-detail-drugs": [
+      {
+        "title": "Bacteria compared with viruses",
+        "headers": ["Feature", "Bacterium", "Virus"],
+        "rows": [
+          ["A living cell?", "Yes", "No"],
+          ["Cell wall", "Present", "Absent"],
+          ["Ribosomes", "Present", "Absent"],
+          ["Genetic material", "Circular DNA, often plasmids", "Inside a protein coat"],
+          ["Reproduces", "On its own", "Only inside a host cell"],
+          ["Affected by antibiotics?", "Yes, unless resistant", "No"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Example data: clear zones around antibiotic discs",
+        "headers": ["Disc", "Diameter of clear zone / mm", "Conclusion"],
+        "rows": [
+          ["Antibiotic A", "24", "Most effective against these bacteria"],
+          ["Antibiotic B", "12", "Less effective"],
+          ["Antibiotic C", "0", "Bacteria are resistant to it"],
+          ["Control (no antibiotic)", "0", "The disc alone does not stop growth"]
+        ],
+        "tier": "core",
+        "note": "Example data only, for practising interpretation."
+      }
+    ],
+    "lesson-gis-y10-antibiotics": [
+      {
+        "title": "Antibiotics: true or false?",
+        "headers": ["Statement", "True or false"],
+        "rows": [
+          ["Antibiotics are used to treat bacterial infections", "True"],
+          ["Antibiotics kill viruses", "False"],
+          ["Some bacteria are resistant to antibiotics", "True"],
+          ["Resistance makes antibiotics less effective", "True"],
+          ["The patient becomes resistant", "False: the bacteria do"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Limiting the development of resistant bacteria",
+        "headers": ["Action", "Why it helps"],
+        "rows": [
+          ["Use antibiotics only when essential", "Bacteria are exposed less often, so less selection for resistance"],
+          ["Do not use them for viral infections", "No benefit to the patient; only exposes bacteria"],
+          ["Complete the prescribed course", "Kills as many bacteria as possible, so fewer survive to multiply"]
+        ],
+        "tier": "supplement"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t15": [
+      {
+        "kind": "compare",
+        "title": "Why antibiotics work on bacteria only",
+        "caption": "Bacteria have cell structures for antibiotics to act on; viruses do not.",
+        "tier": "core",
+        "left": { "title": "Bacteria", "items": ["Living cells", "Cell wall, ribosomes", "Affected by antibiotics"] },
+        "right": { "title": "Viruses", "items": ["Not cells", "Protein coat", "Not affected"] }
+      }
+    ],
+    "lesson-t15-detail-drugs": [
+      {
+        "kind": "cell",
+        "cellType": "bacterium",
+        "labels": ["Cell wall", "Cell membrane", "Ribosomes", "Circular DNA", "Plasmids"],
+        "title": "A bacterial cell",
+        "caption": "The structures of a bacterium, such as the cell wall and ribosomes, that antibiotics can affect.",
+        "tier": "core"
+      },
+      {
+        "kind": "flow",
+        "title": "Testing antibiotics on agar",
+        "caption": "The main steps in comparing antibiotics using discs on an agar plate.",
+        "tier": "core",
+        "steps": ["Spread bacteria on agar", "Add antibiotic discs", "Incubate at 25 °C", "Measure clear zones"]
+      }
+    ],
+    "lesson-gis-y10-antibiotics": [
+      {
+        "kind": "flow",
+        "title": "How resistance spreads",
+        "caption": "Natural selection increases the proportion of resistant bacteria when an antibiotic is used.",
+        "tier": "supplement",
+        "steps": ["Random mutation gives resistance", "Antibiotic kills non-resistant", "Resistant bacteria survive", "Reproduce, pass on allele", "Resistant population grows"]
+      },
+      {
+        "kind": "graph",
+        "title": "Resistant bacteria over time",
+        "caption": "With repeated antibiotic use, the percentage of resistant bacteria in a population rises over many generations.",
+        "tier": "supplement",
+        "x": "Generations of antibiotic use",
+        "y": "Percentage resistant bacteria",
+        "shape": "sigmoid",
+        "marks": [[0.1, "Mutation arises"], [0.9, "Mostly resistant"]]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t15": ["drug", "chemical reactions", "antibiotics", "bacterial infections", "viruses", "medicines", "penicillin", "immune system", "resistant", "MRSA", "natural selection"],
+    "lesson-t15-detail-drugs": ["drug", "antibiotics", "bacteria", "viruses", "cell wall", "protein synthesis", "resistant variants", "selection pressure", "clear zone", "agar plate", "MRSA", "full course"],
+    "lesson-gis-y10-antibiotics": ["drug", "antibiotics", "bacterial infections", "viruses", "resistant", "MRSA", "mutation", "natural selection", "allele", "selection pressure", "antibodies", "course"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-t15",
+      "title": "What is a drug?",
+      "scenes": [
+        { "kind": "title", "say": "A drug is any substance taken into the body that modifies or affects chemical reactions in the body. That definition covers far more than medicines.", "title": "What is a drug?", "sub": "Medicines and more" },
+        { "kind": "compare", "say": "Some drugs are medicines, used to treat disease or relieve symptoms. Others, such as caffeine in coffee, affect the body but are not medicines.", "left": { "title": "Medicines", "items": ["Penicillin", "Insulin"] }, "right": { "title": "Not medicines", "items": ["Caffeine"] } },
+        { "kind": "list", "say": "Antibiotics are medicines used to treat infections caused by bacteria. They either kill the bacteria or stop them from multiplying.", "items": ["Treat bacterial infections", "Kill bacteria", "Stop them multiplying"] },
+        { "kind": "compare", "say": "A doctor must decide what caused an infection. Cholera and tuberculosis are bacterial, so antibiotics can help. Colds and influenza are viral, so antibiotics cannot.", "left": { "title": "Bacterial", "items": ["Cholera", "Tuberculosis"] }, "right": { "title": "Viral", "items": ["Common cold", "Influenza"] } },
+        { "kind": "flow", "say": "If the infection is bacterial, the doctor prescribes an antibiotic. The patient takes it as instructed, and the immune system clears the remaining bacteria.", "steps": ["Bacterial infection diagnosed", "Antibiotic prescribed", "Taken as instructed", "Infection clears"] },
+        { "kind": "list", "say": "Some bacteria are resistant to antibiotics. Resistant bacteria survive the treatment, which reduces how effective the antibiotic is, so a different one may be needed.", "items": ["Some bacteria resistant", "Antibiotic less effective", "Another antibiotic needed"] },
+        { "kind": "list", "say": "So drugs modify chemical reactions in the body, antibiotics kill bacteria but do not affect viruses, and resistance makes antibiotics less effective.", "items": ["Drugs change reactions", "Bacteria, not viruses", "Resistance reduces effect"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t15-detail-drugs",
+      "title": "Testing antibiotics on agar",
+      "scenes": [
+        { "kind": "title", "say": "How can we tell which antibiotic works best against a type of bacterium? One way is to grow the bacteria on agar and test several antibiotics.", "title": "Testing antibiotics", "sub": "The agar plate method" },
+        { "kind": "cell", "say": "A bacterial cell has a cell wall, a membrane, ribosomes and circular DNA. Some antibiotics stop the cell wall being made; others affect protein synthesis.", "cellType": "bacterium", "labels": ["Cell wall", "Ribosomes", "Circular DNA"] },
+        { "kind": "compare", "say": "Viruses are not tested this way. They are not cells and have no cell wall or ribosomes of their own, so antibiotics do not affect them.", "left": { "title": "Bacteria", "items": ["Cells", "Cell wall", "Ribosomes"] }, "right": { "title": "Viruses", "items": ["Not cells", "Protein coat", "No ribosomes"] } },
+        { "kind": "flow", "say": "Bacteria are spread evenly over sterile agar. Paper discs soaked in different antibiotics are placed on top, and the sealed plate is incubated at about twenty-five degrees Celsius.", "steps": ["Spread bacteria", "Add antibiotic discs", "Seal and incubate", "Measure clear zones"] },
+        { "kind": "bars", "say": "In this example data, disc A has the widest clear zone, so it is the most effective. Disc C has no clear zone, so these bacteria are resistant to it.", "items": [["A", 24], ["B", 12], ["C", 0]], "unit": "mm clear zone (example)" },
+        { "kind": "equation", "say": "To compare zones more precisely, calculate their areas. Halve the measured diameter to find the radius, then use area equals pi times the radius squared.", "lhs": ["Diameter ÷ 2 = r"], "rhs": ["Area = πr²"], "over": "then" },
+        { "kind": "list", "say": "A disc with no antibiotic is the control. It shows the disc itself does not stop growth. Keep disc size, bacteria and incubation time the same.", "items": ["Control disc", "Same disc size", "Same incubation time"] },
+        { "kind": "list", "say": "So a larger clear zone means a more effective antibiotic against those bacteria, and no clear zone means the bacteria are resistant to it.", "items": ["Larger zone: more effective", "No zone: resistant"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "title": "How resistant bacteria spread",
+      "scenes": [
+        { "kind": "title", "say": "Some bacteria are resistant to antibiotics, which reduces how well antibiotics work. Extended learners must explain how resistance spreads and how to limit it.", "title": "Antibiotic resistance", "sub": "Natural selection in bacteria" },
+        { "kind": "list", "say": "A population of bacteria shows variation. By chance, a random mutation can give one bacterium an allele that makes it resistant to an antibiotic.", "items": ["Variation", "Random mutation", "Resistance allele"] },
+        { "kind": "flow", "say": "When the antibiotic is used, non-resistant bacteria are killed. The resistant bacterium survives, reproduces and passes the resistance allele on to its offspring.", "steps": ["Antibiotic used", "Non-resistant killed", "Resistant survive", "Reproduce"] },
+        { "kind": "graph", "say": "With repeated use of the antibiotic, the proportion of resistant bacteria rises over many generations, until most of the population is resistant.", "x": "Generations", "y": "Percentage resistant", "shape": "sigmoid", "marks": [[0.1, "Mutation arises"], [0.9, "Mostly resistant"]] },
+        { "kind": "list", "say": "MRSA is a strain of Staphylococcus aureus that is resistant to several common antibiotics. Its infections are harder to treat because the usual antibiotics no longer work.", "items": ["MRSA", "Resists several antibiotics", "Harder to treat"] },
+        { "kind": "compare", "say": "Using antibiotics only when essential means bacteria meet them less often. Using them for every minor or viral infection gives resistant bacteria more chances to be selected.", "left": { "title": "Only when essential", "items": ["Less selection", "Resistance spreads slowly"] }, "right": { "title": "Overuse", "items": ["More selection", "Resistance spreads faster"] } },
+        { "kind": "list", "say": "So use antibiotics only when essential, never for viral infections, and complete the course, so that fewer resistant bacteria survive and multiply.", "items": ["Only when essential", "Not for viruses", "Complete the course"] }
+      ]
+    }
+  ]
+}

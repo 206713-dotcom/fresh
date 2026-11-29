@@ -1,0 +1,451 @@
+{
+  "topic": "t19",
+  "objectives": {
+    "19.1.1": ["lesson-t19", "lesson-t19-detail-energy", "lesson-gis-y10-food-chains"],
+    "19.1.2": ["lesson-t19", "lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.1": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.2": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.3": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.4": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.5": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.6": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.7": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.8": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.9": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.10": ["lesson-gis-y10-food-chains", "lesson-t19-detail-energy"],
+    "19.2.11": ["lesson-gis-y10-pyramids", "lesson-t19-detail-cycles"],
+    "19.2.12": ["lesson-gis-y10-pyramids"],
+    "19.2.13": ["lesson-gis-y10-pyramids", "lesson-t19-detail-energy"],
+    "19.2.14": ["lesson-gis-y10-pyramids", "lesson-t19-detail-energy", "lesson-gis-y10-food-chains"],
+    "19.2.15": ["lesson-t19-detail-cycles", "lesson-gis-y10-pyramids"],
+    "19.2.16": ["lesson-t19-detail-cycles", "lesson-gis-y10-pyramids"],
+    "19.2.17": ["lesson-gis-y10-pyramids", "lesson-t19-detail-energy", "lesson-t19-detail-cycles"],
+    "19.2.18": ["lesson-gis-y10-pyramids", "lesson-t19-detail-energy"],
+    "19.2.19": ["lesson-gis-y10-pyramids"],
+    "19.3.1": ["lesson-gis-y10-carbon-cycle", "lesson-t19-detail-cycles"],
+    "19.3.2": ["lesson-gis-y10-nitrogen-cycle", "lesson-t19-detail-cycles"],
+    "19.3.3": ["lesson-gis-y10-nitrogen-cycle", "lesson-t19-detail-cycles"],
+    "19.4.1": ["lesson-gis-y10-populations", "lesson-t19-detail-population"],
+    "19.4.2": ["lesson-gis-y10-populations", "lesson-t19-detail-population"],
+    "19.4.3": ["lesson-gis-y10-populations", "lesson-t19-detail-population"],
+    "19.4.4": ["lesson-gis-y10-populations", "lesson-t19-detail-population"],
+    "19.4.5": ["lesson-gis-y10-populations", "lesson-t19-detail-population"],
+    "19.4.6": ["lesson-gis-y10-populations", "lesson-t19-detail-population"],
+    "19.4.7": ["lesson-t19-detail-growth-limit", "lesson-gis-y10-populations"]
+  },
+  "notes": {
+    "lesson-t19-detail-energy": [
+      {
+        "h": "Following the energy that never reaches the next level",
+        "tier": "supplement",
+        "obj": ["19.2.17", "19.2.18"],
+        "p": [
+          "Only the energy built into new biomass, through growth and reproduction, can be passed on when an organism is eaten. Most of the energy an animal takes in never becomes biomass. Respiration releases energy from food for movement, for keeping warm and for active processes, and this energy ends up as heat in the surroundings. Parts of the food organism, such as roots, wood, bones or fur, are often not eaten at all. Of what is eaten, some cannot be digested and leaves the body as faeces, and some is lost in excretory products such as urea.",
+          "Because a similar fraction is lost at every transfer, the energy left shrinks quickly. With an example efficiency of 10%, producers holding 100 000 kJ pass 10 000 kJ to primary consumers, 1 000 kJ to secondary, 100 kJ to tertiary and only 10 kJ to quaternary consumers. That is too little to support a breeding population at a fifth level, so food chains usually have fewer than five trophic levels."
+        ]
+      }
+    ],
+    "lesson-gis-y10-pyramids": [
+      {
+        "h": "Drawing and reading a pyramid of energy",
+        "tier": "supplement",
+        "obj": ["19.2.15"],
+        "p": [
+          "To draw a pyramid of energy, represent each trophic level by a horizontal bar, producers at the bottom, with the bars centred one above another. The width of each bar must be proportional to the energy transferred to that level, using the same scale throughout, and the units must be stated, for example kJ per m² per year. Values often fall so steeply that the top bars are very narrow; label each bar with its value so the reader does not have to measure it.",
+          "When interpreting a pyramid of energy, compare neighbouring bars and calculate the percentage efficiency of each transfer. A pyramid of energy is always upright, because a trophic level can never receive more energy than the level below supplied. If a question shows the top bars shrinking to almost nothing, link this to energy losses by respiration, egestion and excretion, and to the shortness of food chains."
+        ]
+      }
+    ],
+    "lesson-gis-y10-nitrogen-cycle": [
+      {
+        "h": "Lightning and deamination: two steps that are often confused",
+        "tier": "supplement",
+        "obj": ["19.3.2"],
+        "p": [
+          "Nitrogen fixation is not carried out only by bacteria. The very high energy of a lightning strike makes nitrogen and oxygen in the air react, forming nitrogen oxides. These dissolve in rainwater and reach the soil, where they form nitrate ions that plants can absorb. Lightning therefore adds a small amount of usable nitrogen without any living organism being involved.",
+          "Deamination happens inside animals, not in the soil. When an animal digests protein, the amino acids are absorbed and used to make its own proteins. Amino acids that are not needed are deaminated in the liver: the nitrogen-containing part is removed and converted into urea, which is excreted in urine. Later, decomposers in the soil break down the urea, along with faeces and the proteins of dead plants and animals, releasing ammonium ions. Keeping these two processes separate avoids a common error in nitrogen cycle answers."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t19": [
+      {
+        "title": "Energy compared with carbon and nitrogen",
+        "headers": ["Feature", "Energy", "Carbon and nitrogen"],
+        "rows": [
+          ["Enters the ecosystem as", "Light from the Sun", "Already present on Earth"],
+          ["Passes between organisms by", "Feeding, as chemical energy", "Feeding, in organic compounds"],
+          ["Leaves organisms as", "Heat to the surroundings", "Carbon dioxide, ammonium ions"],
+          ["Used again by producers?", "No, heat is lost", "Yes, recycled"],
+          ["Decomposers", "Release it as heat", "Return it to air and soil"]
+        ],
+        "tier": "core",
+        "note": "Energy flows through an ecosystem; chemical elements cycle."
+      }
+    ],
+    "lesson-t19-detail-energy": [
+      {
+        "title": "Feeding roles in an ecosystem",
+        "headers": ["Term", "How it gets its energy", "Example"],
+        "rows": [
+          ["Producer", "Makes organic nutrients by photosynthesis", "Grass, algae"],
+          ["Consumer", "Feeds on other organisms", "Rabbit, fox"],
+          ["Herbivore", "Eats plants", "Rabbit"],
+          ["Carnivore", "Eats other animals", "Fox"],
+          ["Decomposer", "Feeds on dead or waste organic material", "Bacteria, fungi"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t19-detail-cycles": [
+      {
+        "title": "Example data: energy transfer along a food chain",
+        "headers": ["Trophic level", "Energy (kJ per m² per year)", "Efficiency of transfer (%)"],
+        "rows": [
+          ["Producers", "20 000", "–"],
+          ["Primary consumers", "2 000", "10"],
+          ["Secondary consumers", "150", "7.5"],
+          ["Tertiary consumers", "12", "8"]
+        ],
+        "tier": "supplement",
+        "note": "Example data. Efficiency = energy at this level ÷ energy at level below × 100."
+      },
+      {
+        "title": "Which pyramid to use?",
+        "headers": ["Pyramid", "Each bar shows", "Can it be inverted?", "Main weakness"],
+        "rows": [
+          ["Numbers", "Number of organisms", "Yes", "Ignores size of organisms"],
+          ["Biomass", "Dry mass of organisms", "Rarely", "A snapshot at one time"],
+          ["Energy", "Energy transferred per area per time", "Never", "Hard to measure"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-pyramids": [
+      {
+        "title": "Example data: an oak tree food chain",
+        "headers": ["Trophic level", "Organism", "Number", "Dry biomass (kg)"],
+        "rows": [
+          ["Producer", "Oak tree", "1", "2 000"],
+          ["Primary consumer", "Caterpillars", "20 000", "2"],
+          ["Secondary consumer", "Blue tits", "20", "0.06"]
+        ],
+        "tier": "core",
+        "note": "Example data: the numbers give a narrow base, but the biomass gives an upright pyramid."
+      },
+      {
+        "title": "Where the energy goes at each transfer",
+        "headers": ["Loss", "Why it does not reach the next level"],
+        "rows": [
+          ["Respiration", "Released energy ends up as heat"],
+          ["Movement", "Energy used, then lost as heat"],
+          ["Parts not eaten", "Roots, bones or wood left behind"],
+          ["Egestion", "Undigested food leaves as faeces"],
+          ["Excretion", "Energy lost in urea and other wastes"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-carbon-cycle": [
+      {
+        "title": "The processes of the carbon cycle",
+        "headers": ["Process", "Carried out by", "Carbon moves from", "Carbon moves to"],
+        "rows": [
+          ["Photosynthesis", "Plants and algae", "Carbon dioxide in air", "Carbohydrates in producers"],
+          ["Feeding", "Consumers", "Food organism", "Consumer's body"],
+          ["Respiration", "All organisms", "Organic compounds", "Carbon dioxide in air"],
+          ["Decomposition", "Bacteria and fungi", "Dead material and waste", "Decomposers, then air"],
+          ["Fossil fuel formation", "Burial, heat, pressure", "Undecayed remains", "Coal, oil, natural gas"],
+          ["Combustion", "Burning", "Fossil fuels and wood", "Carbon dioxide in air"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-nitrogen-cycle": [
+      {
+        "title": "Microorganisms in the nitrogen cycle",
+        "headers": ["Microorganisms", "Change", "Conditions"],
+        "rows": [
+          ["Decomposers", "Protein and urea → ammonium ions", "Dead matter and waste"],
+          ["Nitrifying bacteria", "Ammonium ions → nitrate ions", "Need oxygen"],
+          ["Nitrogen-fixing bacteria", "Nitrogen gas → nitrogen compounds", "Soil, root nodules"],
+          ["Denitrifying bacteria", "Nitrate ions → nitrogen gas", "Waterlogged, little oxygen"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Steps that do not need microorganisms",
+        "headers": ["Step", "What happens"],
+        "rows": [
+          ["Lightning", "Fixes nitrogen gas as nitrate"],
+          ["Absorption", "Roots take up nitrate ions"],
+          ["Protein synthesis", "Plants make amino acids, proteins"],
+          ["Feeding and digestion", "Animals digest protein to amino acids"],
+          ["Deamination", "Liver turns excess amino acids to urea"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-t19-detail-population": [
+      {
+        "title": "Example data: yeast grown in a flask",
+        "headers": ["Day", "Yeast cells (millions per cm³)", "Phase"],
+        "rows": [
+          ["0", "1", "Lag"],
+          ["2", "2", "Lag"],
+          ["4", "8", "Exponential"],
+          ["6", "32", "Exponential"],
+          ["8", "60", "Slowing"],
+          ["10", "64", "Stationary"],
+          ["12", "63", "Stationary"],
+          ["14", "40", "Death"]
+        ],
+        "tier": "core",
+        "note": "Example data for practising graph interpretation."
+      },
+      {
+        "title": "Population, community and ecosystem in a wood",
+        "headers": ["Term", "Meaning", "Example in a wood"],
+        "rows": [
+          ["Population", "One species, same area, same time", "All the grey squirrels"],
+          ["Community", "All populations of different species", "Trees, squirrels, birds, fungi"],
+          ["Ecosystem", "Community and environment interacting", "Organisms plus soil, light, water"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t19-detail-growth-limit": [
+      {
+        "title": "Explaining each phase of the sigmoid curve",
+        "headers": ["Phase", "Births and deaths", "Reason"],
+        "rows": [
+          ["Lag", "Few births", "Few individuals, still adjusting"],
+          ["Exponential", "Births far exceed deaths", "No factor limiting"],
+          ["Stationary", "Births equal deaths", "Food, space or oxygen limiting"],
+          ["Death", "Deaths exceed births", "Resources used up, toxic waste"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-populations": [
+      {
+        "title": "Factors affecting the rate of population growth",
+        "headers": ["Factor", "Main effect", "Example"],
+        "rows": [
+          ["Food supply", "More food allows more births", "Rabbits in a good grass year"],
+          ["Competition", "Fewer births, more deaths", "Plants competing for light"],
+          ["Predation", "More deaths", "Foxes eating rabbits"],
+          ["Disease", "More deaths, spreads when crowded", "Infection in a dense colony"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-food-chains": [
+      {
+        "title": "Naming the trophic levels in one food chain",
+        "headers": ["Organism", "Trophic level", "Feeding type"],
+        "rows": [
+          ["Grass", "Producer", "Photosynthesis"],
+          ["Grasshopper", "Primary consumer", "Herbivore"],
+          ["Frog", "Secondary consumer", "Carnivore"],
+          ["Snake", "Tertiary consumer", "Carnivore"],
+          ["Hawk", "Quaternary consumer", "Carnivore"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "How human actions can change a food web",
+        "headers": ["Human action", "Organism affected", "Possible effect"],
+        "rows": [
+          ["Overharvesting a fish", "Its predators", "Decline, or switch prey"],
+          ["Overharvesting a fish", "Its prey", "May increase"],
+          ["Introducing a predator", "Native prey", "Eaten, may decline"],
+          ["Introducing a herbivore", "Native plants and herbivores", "Plants eaten, competition"]
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t19": [
+      {
+        "kind": "flow",
+        "title": "Energy flow through an ecosystem",
+        "caption": "Light energy becomes chemical energy in producers, passes along food chains and is finally transferred to the surroundings as heat.",
+        "tier": "core",
+        "steps": ["Light from the Sun", "Chemical energy in producers", "Passed to consumers", "Passed to decomposers", "Heat to surroundings"]
+      }
+    ],
+    "lesson-t19-detail-energy": [
+      {
+        "kind": "compare",
+        "title": "Food chain and food web",
+        "caption": "A food chain is a single feeding route, while a food web links many chains together.",
+        "tier": "core",
+        "left": { "title": "Food chain", "items": ["One route", "Starts with producer", "Arrows show energy transfer"] },
+        "right": { "title": "Food web", "items": ["Many linked chains", "Alternative food sources", "Shows knock-on effects"] }
+      }
+    ],
+    "lesson-t19-detail-cycles": [
+      {
+        "kind": "bars",
+        "title": "Example pyramid of energy",
+        "caption": "Example data showing how the energy reaching each trophic level falls steeply along a food chain.",
+        "tier": "supplement",
+        "items": [["Producers", 20000], ["Primary", 2000], ["Secondary", 150], ["Tertiary", 12]],
+        "unit": "kJ per m² per year"
+      }
+    ],
+    "lesson-gis-y10-pyramids": [
+      {
+        "kind": "compare",
+        "title": "Pyramids of numbers and biomass",
+        "caption": "A pyramid of biomass allows for the size of organisms, so it gives a better picture than a pyramid of numbers.",
+        "tier": "core",
+        "left": { "title": "Pyramid of numbers", "items": ["Counts organisms", "Ignores their size", "Can be inverted"] },
+        "right": { "title": "Pyramid of biomass", "items": ["Dry mass per level", "Allows for size", "Usually upright"] }
+      },
+      {
+        "kind": "flow",
+        "title": "Why food chains are short",
+        "caption": "With an example efficiency of 10% per transfer, very little energy is left after four transfers.",
+        "tier": "supplement",
+        "steps": ["Producers: 100%", "Primary consumers: 10%", "Secondary consumers: 1%", "Tertiary consumers: 0.1%", "Too little left"]
+      }
+    ],
+    "lesson-gis-y10-carbon-cycle": [
+      {
+        "kind": "gis",
+        "title": "The carbon cycle",
+        "caption": "Labelled diagram of how carbon moves between the air, living organisms and fossil fuels.",
+        "tier": "core",
+        "key": "carbon"
+      },
+      {
+        "kind": "flow",
+        "title": "How fossil fuels form and release carbon",
+        "caption": "Carbon locked in undecayed remains is stored for millions of years until combustion releases it.",
+        "tier": "core",
+        "steps": ["Dead organisms buried", "Little oxygen, no decay", "Heat and pressure", "Coal, oil and gas", "Combustion releases CO₂"]
+      }
+    ],
+    "lesson-gis-y10-nitrogen-cycle": [
+      {
+        "kind": "gis",
+        "title": "The nitrogen cycle",
+        "caption": "Labelled diagram of fixation, nitrification, absorption, decomposition and denitrification.",
+        "tier": "supplement",
+        "key": "nitrogen"
+      },
+      {
+        "kind": "flow",
+        "title": "From soil nitrate to animal protein",
+        "caption": "Nitrate ions absorbed by roots become plant protein, which passes to animals by feeding and digestion.",
+        "tier": "supplement",
+        "steps": ["Nitrate ions in soil", "Absorbed by root hairs", "Amino acids made", "Plant proteins", "Eaten and digested"]
+      }
+    ],
+    "lesson-t19-detail-population": [
+      {
+        "kind": "flow",
+        "title": "From population to ecosystem",
+        "caption": "Each ecological level includes the one before it, ending with organisms and environment interacting.",
+        "tier": "core",
+        "steps": ["Population: one species", "Community: all populations", "Plus non-living environment", "Ecosystem: all interacting"]
+      },
+      {
+        "kind": "bars",
+        "title": "Example yeast population",
+        "caption": "Example data for yeast in a flask, showing lag, exponential, stationary and death phases.",
+        "tier": "core",
+        "items": [["Day 0", 1], ["Day 2", 2], ["Day 4", 8], ["Day 6", 32], ["Day 8", 60], ["Day 10", 64], ["Day 12", 63], ["Day 14", 40]],
+        "unit": "million cells per cm³"
+      }
+    ],
+    "lesson-t19-detail-growth-limit": [
+      {
+        "kind": "graph",
+        "title": "Births and deaths along the sigmoid curve",
+        "caption": "The balance of births and deaths changes as a resource becomes limiting.",
+        "tier": "supplement",
+        "x": "Time",
+        "y": "Number of individuals",
+        "shape": "sigmoid",
+        "marks": [[0.1, "Few reproducing"], [0.45, "Births exceed deaths"], [0.85, "Births equal deaths"]]
+      }
+    ],
+    "lesson-gis-y10-populations": [
+      {
+        "kind": "gis",
+        "title": "Sigmoid population growth curve",
+        "caption": "The lag, exponential, stationary and death phases of a population with limited resources.",
+        "tier": "core",
+        "key": "growth-curve"
+      }
+    ],
+    "lesson-gis-y10-food-chains": [
+      {
+        "kind": "flow",
+        "title": "A food chain with five trophic levels",
+        "caption": "Arrows point from the organism eaten to the one that eats it, the direction of energy transfer.",
+        "tier": "core",
+        "steps": ["Grass: producer", "Grasshopper: primary", "Frog: secondary", "Snake: tertiary", "Hawk: quaternary"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t19": ["food chain", "producer", "consumer", "trophic level", "respiration", "light energy", "chemical energy", "heat", "photosynthesis", "decomposers", "energy transfer"],
+    "lesson-t19-detail-energy": ["producer", "consumer", "herbivore", "carnivore", "decomposer", "food web", "trophic level", "overharvesting", "introducing a foreign species", "primary consumer", "faeces", "respiration"],
+    "lesson-t19-detail-cycles": ["pyramid of energy", "pyramid of biomass", "pyramid of numbers", "per unit area per unit time", "efficiency", "inverted", "nitrogen fixation", "nitrifying bacteria", "denitrifying bacteria"],
+    "lesson-gis-y10-pyramids": ["trophic level", "pyramid of numbers", "pyramid of biomass", "pyramid of energy", "inverted", "dry mass", "respiration", "egestion", "excretion", "fewer than five trophic levels"],
+    "lesson-gis-y10-carbon-cycle": ["photosynthesis", "respiration", "feeding", "decomposition", "combustion", "fossil fuels", "fossilisation", "carbon dioxide", "decomposers", "enhanced greenhouse effect"],
+    "lesson-gis-y10-nitrogen-cycle": ["nitrogen fixation", "nitrifying bacteria", "denitrifying bacteria", "nitrate ions", "ammonium ions", "amino acids", "deamination", "lightning", "root nodules", "urea", "decomposers"],
+    "lesson-t19-detail-population": ["population", "community", "ecosystem", "lag phase", "exponential phase", "stationary phase", "death phase", "competition", "predation", "disease", "births", "deaths"],
+    "lesson-t19-detail-growth-limit": ["lag phase", "exponential", "stationary phase", "birth rate", "death rate", "limiting", "toxic", "carrying capacity", "nutrients"],
+    "lesson-gis-y10-populations": ["population", "community", "ecosystem", "food supply", "competition", "predation", "disease", "lag phase", "exponential", "stationary phase", "death phase", "limiting"],
+    "lesson-gis-y10-food-chains": ["food chain", "food web", "producer", "consumer", "herbivore", "carnivore", "decomposer", "primary consumer", "secondary consumer", "tertiary consumer", "quaternary consumer", "overharvesting"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y10-pyramids",
+      "title": "Building ecological pyramids",
+      "scenes": [
+        { "kind": "title", "say": "Ecological pyramids turn a food chain into a picture. Each bar is a trophic level, with producers at the bottom and the top consumer at the peak.", "title": "Ecological pyramids", "sub": "Numbers, biomass and energy" },
+        { "kind": "bars", "say": "A pyramid of numbers simply counts organisms. Here one oak tree feeds twenty thousand caterpillars, so the producer bar is narrow and the pyramid looks inverted at its base.", "items": [["Oak tree", 1], ["Caterpillars", 20000], ["Blue tits", 20]], "unit": "organisms (example data)" },
+        { "kind": "bars", "say": "Measure dry biomass instead and the same food chain becomes upright. The huge tree outweighs all the caterpillars, which in turn outweigh the birds that eat them.", "items": [["Oak tree", 2000], ["Caterpillars", 2], ["Blue tits", 0.06]], "unit": "kg dry mass (example data)" },
+        { "kind": "compare", "say": "That is the advantage of biomass. Numbers ignore the size of organisms, but biomass takes size into account, so it usually gives a truer picture of the food chain.", "left": { "title": "Numbers", "items": ["Easy to count", "Ignores size", "Often inverted"] }, "right": { "title": "Biomass", "items": ["Dry mass", "Allows for size", "Usually upright"] } },
+        { "kind": "bars", "say": "Extended candidates also study pyramids of energy. These show energy transferred to each level per square metre per year, so they can never be inverted.", "items": [["Producers", 20000], ["Primary", 2000], ["Secondary", 150], ["Tertiary", 12]], "unit": "kJ per m² per year (example)" },
+        { "kind": "list", "say": "Energy is lost at every step. Much is released by respiration and lost as heat, some parts are never eaten, and some energy leaves in faeces and urine.", "items": ["Heat from respiration", "Parts not eaten", "Faeces", "Excretion"] },
+        { "kind": "flow", "say": "So the energy shrinks quickly up the chain. After four transfers so little remains that food chains usually have fewer than five trophic levels.", "steps": ["Producers", "Primary", "Secondary", "Tertiary", "Too little left"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-nitrogen-cycle",
+      "title": "Nitrogen's round trip",
+      "scenes": [
+        { "kind": "title", "say": "Every protein contains nitrogen, and the air is mostly nitrogen gas. Yet plants and animals cannot use that gas directly. Microorganisms make the nitrogen cycle work.", "title": "The nitrogen cycle", "sub": "Extended content" },
+        { "kind": "flow", "say": "Nitrogen fixation turns nitrogen gas into compounds that plants can use. Nitrogen-fixing bacteria do this in soil and in root nodules, and lightning fixes some too.", "steps": ["Nitrogen gas", "Bacteria or lightning", "Nitrogen compounds in soil"] },
+        { "kind": "flow", "say": "Root hair cells absorb nitrate ions from the soil. The plant uses them to make amino acids, which are joined together to build its proteins.", "steps": ["Nitrate ions", "Root hairs absorb", "Amino acids", "Plant proteins"] },
+        { "kind": "flow", "say": "Animals eat plants and digest their proteins to amino acids. Excess amino acids are deaminated in the liver, and the nitrogen leaves the body in urea.", "steps": ["Plant protein eaten", "Digested to amino acids", "Deamination in liver", "Urea excreted"] },
+        { "kind": "equation", "say": "Decomposers break down dead plants and animals, faeces and urea. Their action releases the nitrogen from proteins as ammonium ions in the soil.", "lhs": ["Protein and urea"], "rhs": ["Ammonium ions"], "over": "decomposers" },
+        { "kind": "equation", "say": "Nitrifying bacteria then convert ammonium ions into nitrate ions. They need oxygen, so this step works best in well-aerated soil.", "lhs": ["Ammonium ions"], "rhs": ["Nitrate ions"], "over": "nitrifying bacteria" },
+        { "kind": "equation", "say": "In waterlogged soil with little oxygen, denitrifying bacteria turn nitrate ions back into nitrogen gas, which returns to the air and completes the cycle.", "lhs": ["Nitrate ions"], "rhs": ["Nitrogen gas"], "over": "denitrifying bacteria" },
+        { "kind": "list", "say": "Learn the four roles of microorganisms: decomposition, nitrification, nitrogen fixation and denitrification. Mixing up nitrifying and nitrogen-fixing bacteria is the commonest mistake.", "items": ["Decomposition", "Nitrification", "Nitrogen fixation", "Denitrification"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t19-detail-growth-limit",
+      "title": "Why populations stop growing",
+      "scenes": [
+        { "kind": "title", "say": "Put a few yeast cells into a flask of sugar solution and count them each day. Their numbers follow an S-shaped curve. This film explains why.", "title": "Explaining the sigmoid curve", "sub": "Limiting factors and population growth" },
+        { "kind": "graph", "say": "In the lag phase numbers rise slowly. There are only a few cells, and they are adjusting to their new conditions before they reproduce quickly.", "x": "Time", "y": "Number of cells", "shape": "sigmoid", "marks": [[0.1, "Lag"]] },
+        { "kind": "graph", "say": "In the exponential phase nothing is limiting. Food and space are plentiful, so the birth rate is far greater than the death rate and numbers climb steeply.", "x": "Time", "y": "Number of cells", "shape": "sigmoid", "marks": [[0.45, "Exponential"]] },
+        { "kind": "bars", "say": "Growth is steep because every new cell can also divide. One cell dividing every twenty minutes could become five hundred and twelve cells in three hours.", "items": [["Start", 1], ["1 hour", 8], ["2 hours", 64], ["3 hours", 512]], "unit": "cells" },
+        { "kind": "graph", "say": "In the stationary phase a factor such as food, space or oxygen becomes limiting, and waste builds up. Births and deaths are now about equal.", "x": "Time", "y": "Number of cells", "shape": "sigmoid", "marks": [[0.85, "Stationary"]] },
+        { "kind": "graph", "say": "If the sugar runs out and toxic waste such as ethanol accumulates, the death rate exceeds the birth rate. The population falls in the death phase.", "x": "Time", "y": "Number of cells", "shape": "peak", "marks": [[0.5, "Stationary"], [0.85, "Death"]] },
+        { "kind": "compare", "say": "In exam answers, name the limiting factor and then state the balance of births and deaths. Stationary does not mean that reproduction has stopped.", "left": { "title": "Name the cause", "items": ["Food used up", "Space limited", "Toxic waste"] }, "right": { "title": "State the balance", "items": ["Births exceed deaths", "Births equal deaths", "Deaths exceed births"] } }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "topic": "t10",
+  "objectives": {
+    "10.1.1": ["lesson-gis-y10-disease-intro", "lesson-t10-detail-defences", "lesson-t10"],
+    "10.1.2": ["lesson-gis-y10-disease-intro", "lesson-t10-detail-defences", "lesson-t10"],
+    "10.1.3": ["lesson-gis-y10-disease-intro", "lesson-t10-detail-defences"],
+    "10.1.4": ["lesson-gis-y10-disease-intro", "lesson-t10-detail-defences", "lesson-t10"],
+    "10.1.5": ["lesson-gis-y10-disease-intro", "lesson-t10-detail-defences"],
+    "10.1.6": ["lesson-gis-y10-active-immunity", "lesson-t10-detail-immunity"],
+    "10.1.7": ["lesson-gis-y10-active-immunity", "lesson-t10-detail-immunity"],
+    "10.1.8": ["lesson-gis-y10-active-immunity", "lesson-t10-detail-immunity"],
+    "10.1.9": ["lesson-gis-y10-active-immunity", "lesson-t10-detail-immunity"],
+    "10.1.10": ["lesson-gis-y10-active-immunity", "lesson-t10-detail-immunity"],
+    "10.1.11": ["lesson-gis-y10-vaccination", "lesson-t10-detail-immunity"],
+    "10.1.12": ["lesson-gis-y10-vaccination", "lesson-t10-detail-immunity"],
+    "10.1.13": ["lesson-gis-y10-vaccination", "lesson-t10-detail-immunity"],
+    "10.1.14": ["lesson-gis-y10-vaccination"],
+    "10.1.15": ["lesson-gis-y10-vaccination", "lesson-t10-detail-immunity"],
+    "10.1.16": ["lesson-gis-y10-cholera", "lesson-t10-detail-defences"],
+    "10.1.17": ["lesson-gis-y10-cholera", "lesson-t10-detail-immunity"]
+  },
+  "notes": {
+    "lesson-gis-y10-disease-intro": [
+      {
+        "h": "Why waste disposal and sewage treatment matter",
+        "p": [
+          "Sewage is waste water that contains human faeces and urine, and the faeces of an infected person can carry very large numbers of pathogens, such as the cholera bacterium. If untreated sewage reaches rivers, lakes or groundwater, those pathogens can get into drinking water, onto crops watered with it and into people who wash or swim in it. Sewage treatment removes or kills most of the pathogens before the water is returned to rivers, so the route from the gut of one person to the mouth of another is broken.",
+          "Household and food waste left in the open rots and attracts animals such as flies and rats. Flies that land on rubbish or faeces can carry pathogens on their bodies and legs to uncovered food. Collecting rubbish regularly, keeping bins covered and disposing of waste in managed landfill sites or by burning it removes the places where pathogens, and the animals that carry them, can multiply."
+        ],
+        "tier": "core",
+        "obj": ["10.1.5"]
+      }
+    ],
+    "lesson-gis-y10-active-immunity": [
+      {
+        "h": "What happens after an antibody binds",
+        "p": [
+          "An antibody is a protein made by a lymphocyte. Its binding sites have a shape complementary to one particular antigen, so it attaches only to pathogens that carry that antigen. Binding on its own is not the end of the story: the syllabus describes two ways in which it leads to the pathogen being removed.",
+          "Some antibodies lead to direct destruction of the pathogen. For example, they can stop a pathogen from infecting cells, or lead to bacterial cells being broken open. Other antibodies act as markers. A pathogen coated with antibodies is recognised much more easily by phagocytes, which engulf it and digest it with enzymes. Antibodies can also stick several pathogens together in a clump, which stops them spreading and makes them easier to engulf. In an answer, first say that the antibody binds to the antigen, then say what follows: direct destruction, or marking the pathogen for destruction by phagocytes."
+        ],
+        "tier": "supplement",
+        "obj": ["10.1.8"]
+      }
+    ],
+    "lesson-gis-y10-vaccination": [
+      {
+        "h": "Why breast-feeding protects babies",
+        "p": [
+          "A newborn baby has met very few pathogens, so its own lymphocytes have not yet made antibodies or memory cells against them. Before birth, some of the mother's antibodies cross the placenta into the blood of the fetus, so the baby is born with a short-term supply. After birth, breast milk continues to deliver antibodies, especially the first milk made in the days after birth. These antibodies were made against pathogens the mother has met, which are likely to be the ones in the baby's surroundings.",
+          "This is passive immunity, so the antibodies act straight away but are gradually broken down, and no memory cells are made. Regular breast-feeding keeps topping up the supply while the infant's own immune system develops and before it has completed its vaccinations. Many of the antibodies in milk work in the baby's gut, where they help to stop pathogens swallowed in food and drink from causing infections."
+        ],
+        "tier": "supplement",
+        "obj": ["10.1.13", "10.1.14", "10.1.15"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t10": [
+      {
+        "title": "Pathogens and how they spread",
+        "headers": ["Type of pathogen", "Example disease", "Main route of transmission"],
+        "rows": [
+          ["Bacterium", "Cholera", "Contaminated water"],
+          ["Virus", "Influenza", "Droplets in the air"],
+          ["Virus", "HIV infection", "Blood and other body fluids"],
+          ["Fungus", "Athlete's foot", "Contact with skin or damp surfaces"],
+          ["Protoctist", "Malaria", "Mosquitoes (an animal)"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Antibodies and antibiotics",
+        "headers": ["Feature", "Antibodies", "Antibiotics"],
+        "rows": [
+          ["What they are", "Proteins", "Drugs (medicines)"],
+          ["Where they come from", "Made by white blood cells", "Taken as medicine"],
+          ["What they act on", "One specific pathogen", "Bacteria only"],
+          ["Effect on viruses", "Can help destroy them", "None"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t10-detail-defences": [
+      {
+        "title": "Control measures and the routes they block",
+        "headers": ["Measure", "Route it blocks", "Example disease"],
+        "rows": [
+          ["Clean water supply", "Pathogens in drinking water", "Cholera"],
+          ["Hygienic food preparation", "Pathogens in food", "Salmonella food poisoning"],
+          ["Good personal hygiene", "Pathogens on hands and surfaces", "Food poisoning, influenza"],
+          ["Waste disposal", "Flies and rats carrying pathogens", "Diarrhoeal diseases"],
+          ["Sewage treatment", "Faeces reaching rivers and wells", "Cholera"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Bacteria in warm food",
+        "headers": ["Time / min", "Number of bacteria"],
+        "rows": [["0", "100"], ["20", "200"], ["40", "400"], ["60", "800"], ["80", "1600"], ["100", "3200"], ["120", "6400"]],
+        "tier": "core",
+        "note": "Example data, assuming the population doubles every 20 minutes."
+      }
+    ],
+    "lesson-t10-detail-immunity": [
+      {
+        "title": "First and second responses to the same pathogen",
+        "headers": ["Feature", "First response", "Second response"],
+        "rows": [
+          ["Delay before antibodies appear", "Several days", "Much shorter"],
+          ["Peak antibody concentration", "Lower", "Much higher"],
+          ["How long antibodies stay high", "Short time", "Longer"],
+          ["Symptoms", "Often develop", "Usually none"],
+          ["Memory cells", "Made for the first time", "Already present"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-disease-intro": [
+      {
+        "title": "Direct and indirect transmission",
+        "headers": ["Route", "Direct or indirect", "Example"],
+        "rows": [
+          ["Blood", "Direct", "HIV from a shared needle"],
+          ["Other body fluids", "Direct", "HIV during sexual intercourse"],
+          ["Contaminated surfaces", "Indirect", "Cold viruses on door handles"],
+          ["Contaminated food", "Indirect", "Salmonella bacteria"],
+          ["Animals", "Indirect", "Malaria carried by mosquitoes"],
+          ["Air", "Indirect", "Influenza in droplets"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Body defences",
+        "headers": ["Defence", "Type", "How it protects"],
+        "rows": [
+          ["Skin", "Mechanical barrier", "Continuous layer blocks entry"],
+          ["Hairs in the nose", "Mechanical barrier", "Filter particles from air"],
+          ["Mucus", "Chemical barrier", "Sticky; traps pathogens"],
+          ["Stomach acid", "Chemical barrier", "Kills pathogens in food"],
+          ["White blood cells", "Cells", "Phagocytosis and antibody production"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-cholera": [
+      {
+        "title": "From toxin to dehydration",
+        "headers": ["Step", "What happens", "Result"],
+        "rows": [
+          ["1", "Bacteria swallowed in contaminated water", "Bacteria multiply in small intestine"],
+          ["2", "Bacteria produce a toxin", "Toxin acts on intestine lining"],
+          ["3", "Chloride ions secreted into gut", "Water potential of gut contents falls"],
+          ["4", "Water leaves blood by osmosis", "Watery diarrhoea"],
+          ["5", "Water and ions lost in faeces", "Dehydration; loss of ions from blood"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Oral rehydration therapy",
+        "headers": ["Ingredient", "Why it is included"],
+        "rows": [
+          ["Water", "Replaces water lost in diarrhoea"],
+          ["Salts", "Replace ions lost from the blood"],
+          ["Glucose", "Helps the gut absorb salts and water"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-active-immunity": [
+      {
+        "title": "Phagocytes and lymphocytes",
+        "headers": ["Feature", "Phagocyte", "Lymphocyte"],
+        "rows": [
+          ["Main job", "Engulfs and digests pathogens", "Produces antibodies"],
+          ["Process", "Phagocytosis", "Antibody production"],
+          ["Nucleus", "Lobed", "Large and round"],
+          ["Memory cells", "Not formed", "Some become memory cells"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Key terms in active immunity",
+        "headers": ["Term", "Meaning"],
+        "rows": [
+          ["Antigen", "Molecule with a specific shape on a pathogen"],
+          ["Antibody", "Protein that binds to one antigen"],
+          ["Complementary", "Shapes fit together exactly"],
+          ["Memory cell", "Lymphocyte that allows a faster later response"],
+          ["Active immunity", "Defence by your own antibody production"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-vaccination": [
+      {
+        "title": "Active and passive immunity",
+        "headers": ["Feature", "Active immunity", "Passive immunity"],
+        "rows": [
+          ["Antibodies made by", "The person's own lymphocytes", "Another individual"],
+          ["How it is gained", "Infection or vaccination", "Placenta, breast milk or injection"],
+          ["Memory cells", "Produced", "Not produced"],
+          ["Speed of protection", "Develops slowly", "Immediate"],
+          ["How long it lasts", "Long-term", "Short-term"]
+        ],
+        "tier": "supplement"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t10": [
+      {
+        "kind": "compare",
+        "title": "Transmissible or not?",
+        "caption": "Only diseases caused by a pathogen can be passed from one host to another.",
+        "tier": "core",
+        "left": { "title": "Transmissible disease", "items": ["Caused by a pathogen", "Passes host to host", "e.g. cholera, influenza"] },
+        "right": { "title": "Non-transmissible disease", "items": ["No pathogen involved", "Cannot be caught", "e.g. scurvy"] }
+      }
+    ],
+    "lesson-t10-detail-defences": [
+      {
+        "kind": "parts",
+        "title": "Five ways to control spread",
+        "caption": "Each control measure in the syllabus breaks a different route of transmission.",
+        "tier": "core",
+        "items": [
+          ["Clean water supply", "Keeps drinking water safe"],
+          ["Hygienic food preparation", "Stops pathogens entering food"],
+          ["Personal hygiene", "Removes pathogens from hands"],
+          ["Waste disposal", "Fewer flies and rats"],
+          ["Sewage treatment", "Removes pathogens from faeces"]
+        ]
+      },
+      {
+        "kind": "graph",
+        "title": "Bacteria in warm food",
+        "caption": "Example data: bacteria in food left in a warm room increase faster and faster as the population keeps doubling.",
+        "tier": "core",
+        "x": "Time in warm room",
+        "y": "Number of bacteria",
+        "shape": "rise",
+        "marks": [[0.2, "Food left out"], [0.85, "Unsafe to eat"]]
+      }
+    ],
+    "lesson-t10-detail-immunity": [
+      {
+        "kind": "compare",
+        "title": "First and second responses",
+        "caption": "Memory cells made in the first response make the second response faster and larger.",
+        "tier": "supplement",
+        "left": { "title": "First exposure", "items": ["Delay of days", "Fewer antibodies", "Symptoms likely"] },
+        "right": { "title": "Second exposure", "items": ["Memory cells respond", "Many more antibodies", "Usually no symptoms"] }
+      }
+    ],
+    "lesson-gis-y10-disease-intro": [
+      {
+        "kind": "flow",
+        "title": "Defence in layers",
+        "caption": "A pathogen must get past barriers, then chemicals, then white blood cells to cause disease.",
+        "tier": "core",
+        "steps": ["Skin blocks entry", "Nose hairs filter air", "Mucus traps pathogens", "Stomach acid kills", "White blood cells attack"]
+      },
+      {
+        "kind": "compare",
+        "title": "Direct and indirect transmission",
+        "caption": "Direct transmission passes a pathogen straight between people; indirect transmission uses something in between.",
+        "tier": "core",
+        "left": { "title": "Direct contact", "items": ["Blood", "Other body fluids"] },
+        "right": { "title": "Indirect", "items": ["Contaminated surfaces", "Contaminated food", "Animals", "Air"] }
+      }
+    ],
+    "lesson-gis-y10-cholera": [
+      {
+        "kind": "flow",
+        "title": "How cholera causes dehydration",
+        "caption": "The cholera toxin starts a chain that ends with water and ions leaving the blood.",
+        "tier": "supplement",
+        "steps": ["Toxin released", "Chloride ions into gut", "Water follows by osmosis", "Diarrhoea", "Dehydration and ion loss"]
+      },
+      {
+        "kind": "particles",
+        "title": "Water leaves the blood",
+        "caption": "Chloride ions in the gut lower its water potential, so water moves by osmosis from the blood into the gut.",
+        "tier": "supplement",
+        "mode": "osmosis",
+        "left": "Blood",
+        "right": "Small intestine contents"
+      }
+    ],
+    "lesson-gis-y10-active-immunity": [
+      {
+        "kind": "parts",
+        "title": "The cells and molecules of immunity",
+        "caption": "The main structures in active immunity and what each one does.",
+        "tier": "supplement",
+        "items": [
+          ["Antigen", "Specific shape on pathogen"],
+          ["Antibody", "Protein that binds antigen"],
+          ["Lymphocyte", "Produces antibodies"],
+          ["Phagocyte", "Engulfs marked pathogens"],
+          ["Memory cell", "Gives long-term immunity"]
+        ]
+      }
+    ],
+    "lesson-gis-y10-vaccination": [
+      {
+        "kind": "flow",
+        "title": "How a vaccine works",
+        "caption": "Vaccination produces antibodies and memory cells without the person having the disease.",
+        "tier": "supplement",
+        "steps": ["Weakened pathogen or antigens", "Lymphocytes respond", "Antibodies produced", "Memory cells made", "Long-term immunity"]
+      },
+      {
+        "kind": "flow",
+        "title": "Passive immunity from breast milk",
+        "caption": "Breast milk passes the mother's antibodies to the baby, giving short-term protection with no memory cells.",
+        "tier": "supplement",
+        "steps": ["Mother's antibodies", "Passed in breast milk", "Protect baby at once", "Gradually broken down", "Topped up by feeding"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t10": ["pathogen", "transmissible", "bacterium", "virus", "fungus", "protoctist", "skin", "mucus", "stomach acid", "white blood cells", "phagocytosis", "antibodies", "antibiotics"],
+    "lesson-t10-detail-defences": ["pathogen", "transmissible disease", "direct contact", "body fluids", "contaminated", "mucus", "stomach acid", "clean water", "hygienic food preparation", "personal hygiene", "sewage treatment", "waste disposal", "fibrin"],
+    "lesson-t10-detail-immunity": ["antigen", "lymphocytes", "antibodies", "complementary", "phagocytes", "active immunity", "passive immunity", "memory cells", "vaccination", "breast milk", "chloride ions", "osmosis", "dehydration"],
+    "lesson-gis-y10-disease-intro": ["pathogen", "transmissible disease", "direct contact", "body fluids", "indirect", "droplets", "vectors", "mechanical barriers", "chemical barriers", "mucus", "stomach acid", "phagocytosis", "sewage treatment", "waste disposal"],
+    "lesson-gis-y10-cholera": ["Vibrio cholerae", "bacterium", "contaminated", "toxin", "chloride ions", "small intestine", "water potential", "osmosis", "diarrhoea", "dehydration", "oral rehydration therapy", "salts"],
+    "lesson-gis-y10-active-immunity": ["active immunity", "antibody production", "antigens", "specific shapes", "antibodies", "proteins", "complementary shapes", "phagocytes", "lymphocytes", "memory cells", "vaccination", "phagocytosis"],
+    "lesson-gis-y10-vaccination": ["vaccines", "weakened pathogens", "antigens", "lymphocytes", "antibodies", "memory cells", "long-term immunity", "herd immunity", "passive immunity", "placenta", "breast milk", "booster", "short-term"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y10-disease-intro",
+      "title": "How pathogens spread",
+      "scenes": [
+        { "kind": "title", "say": "A pathogen is a disease-causing organism. When a pathogen can be passed from one host to another, the illness it causes is called a transmissible disease.", "title": "Pathogens", "sub": "How disease spreads" },
+        { "kind": "list", "say": "Pathogens include bacteria, such as the one that causes cholera, viruses such as influenza, fungi such as athlete's foot, and protoctists such as the one that causes malaria.", "items": ["Bacteria", "Viruses", "Fungi", "Protoctists"] },
+        { "kind": "compare", "say": "Direct transmission passes the pathogen straight from one person to another, through blood or other body fluids. Indirect transmission uses something in between: surfaces, food, animals or the air.", "left": { "title": "Direct", "items": ["Blood", "Body fluids"] }, "right": { "title": "Indirect", "items": ["Surfaces", "Food", "Animals", "Air"] } },
+        { "kind": "flow", "say": "The body defends itself in layers. Skin is a barrier, nose hairs filter the air, mucus traps pathogens, stomach acid kills them, and white blood cells attack those that get in.", "steps": ["Skin blocks", "Nose hairs filter", "Mucus traps", "Acid kills", "White cells attack"] },
+        { "kind": "list", "say": "We control the spread of disease by breaking transmission routes, using a clean water supply, hygienic food preparation, good personal hygiene, waste disposal and sewage treatment.", "items": ["Clean water", "Hygienic food", "Personal hygiene", "Waste disposal", "Sewage treatment"] },
+        { "kind": "flow", "say": "Sewage treatment matters because faeces can carry huge numbers of pathogens. Treating sewage removes or kills them before the water returns to rivers that may supply drinking water.", "steps": ["Faeces carry pathogens", "Sewage treated", "Pathogens removed", "Safer rivers", "Safe drinking water"] },
+        { "kind": "list", "say": "In an exam answer, identify the transmission route first, then name a measure that blocks that route, and explain how it stops the pathogen reaching a new host.", "items": ["Name the route", "Name the measure", "Explain how it blocks"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-vaccination",
+      "title": "How vaccines protect",
+      "scenes": [
+        { "kind": "title", "say": "In Extended content, vaccination gives active immunity without the person having to suffer the disease. Let's see how a vaccine prepares the immune system in advance.", "title": "Vaccination", "sub": "Memory without illness" },
+        { "kind": "flow", "say": "A vaccine puts weakened pathogens or their antigens into the body. The antigens stimulate lymphocytes to produce antibodies, and memory cells are made that give long-term immunity.", "steps": ["Weakened pathogen or antigens", "Lymphocytes respond", "Antibodies made", "Memory cells made"] },
+        { "kind": "graph", "say": "After the vaccine, antibody concentration rises slowly, reaches a peak and then falls. The memory cells stay in the body even when antibody levels become low.", "x": "Time", "y": "Antibody concentration", "shape": "peak", "marks": [[0.15, "Vaccine given"], [0.45, "Peak"], [0.85, "Memory cells remain"]] },
+        { "kind": "compare", "say": "If the real pathogen enters later, memory cells allow antibodies to be made much faster and in greater quantity, so the pathogen is usually destroyed before symptoms appear.", "left": { "title": "After vaccine", "items": ["Slow response", "Fewer antibodies"] }, "right": { "title": "Later infection", "items": ["Fast response", "Many more antibodies", "No illness"] } },
+        { "kind": "list", "say": "Vaccination also controls the spread of disease. When most people are immune, the pathogen struggles to find new hosts, which protects people who cannot be vaccinated.", "items": ["Fewer people susceptible", "Transmission chains broken", "Unvaccinated people protected"] },
+        { "kind": "compare", "say": "Passive immunity is different. Antibodies come from another individual, across the placenta or in breast milk. They act at once, but no memory cells are made, so protection is short-term.", "left": { "title": "Active", "items": ["Own antibodies", "Memory cells made", "Long-term"] }, "right": { "title": "Passive", "items": ["Antibodies from another", "No memory cells", "Short-term"] } },
+        { "kind": "flow", "say": "Breast-feeding matters because a newborn's immune system is still developing. Antibodies in the milk give immediate protection, and regular feeds replace antibodies as they are broken down.", "steps": ["Mother's antibodies", "Passed in milk", "Protect baby at once", "Broken down", "Topped up by feeds"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-active-immunity",
+      "title": "Antigens and antibodies",
+      "scenes": [
+        { "kind": "title", "say": "In Extended content, active immunity is defence against a pathogen by antibody production in your own body. It depends on molecular shapes fitting together.", "title": "Active immunity", "sub": "Antibodies made by you" },
+        { "kind": "list", "say": "Each pathogen carries its own antigens, which have specific shapes. Antibodies are proteins made by lymphocytes, and each type has a shape complementary to one antigen.", "items": ["Pathogens have antigens", "Antigens have specific shapes", "Antibodies are proteins", "Shapes are complementary"] },
+        { "kind": "flow", "say": "When a pathogen enters, only the lymphocytes that make the complementary antibody respond. They release antibodies, which bind to the antigens on the surface of the pathogen.", "steps": ["Pathogen enters", "Matching lymphocytes respond", "Antibodies released", "Antibodies bind antigens"] },
+        { "kind": "compare", "say": "Binding can lead to direct destruction of the pathogen, or it can mark the pathogen so that phagocytes recognise it, engulf it and digest it.", "left": { "title": "Direct destruction", "items": ["Pathogen disabled", "Bacteria broken open"] }, "right": { "title": "Marking", "items": ["Pathogen coated", "Phagocytes recognise it", "Engulfed and digested"] } },
+        { "kind": "compare", "say": "Active immunity is gained in two ways: after an infection by the pathogen, when the person usually becomes ill first, or by vaccination, which avoids the illness.", "left": { "title": "Infection", "items": ["Illness first", "Memory cells made"] }, "right": { "title": "Vaccination", "items": ["No illness", "Memory cells made"] } },
+        { "kind": "graph", "say": "Memory cells make a second response to the same pathogen much faster and larger, which is why active immunity gives long-lasting protection.", "x": "Time after second exposure", "y": "Antibody concentration", "shape": "rise", "marks": [[0.1, "Pathogen returns"], [0.6, "Rapid rise"]] },
+        { "kind": "list", "say": "In exam answers, use the words specific and complementary, and remember that antibodies bind to antigens, while phagocytes, not antibodies, do the engulfing.", "items": ["Specific", "Complementary", "Antigen on pathogen", "Phagocytes engulf"] }
+      ]
+    }
+  ]
+}

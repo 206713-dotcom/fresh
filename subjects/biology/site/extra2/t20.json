@@ -1,0 +1,529 @@
+{
+  "topic": "t20",
+  "objectives": {
+    "20.1.1": ["lesson-gis-y10-food-supply", "lesson-t20-detail-food-habitat"],
+    "20.1.2": ["lesson-gis-y10-food-supply", "lesson-t20-detail-food-habitat"],
+    "20.1.3": ["lesson-gis-y10-food-supply", "lesson-t20-detail-food-habitat"],
+    "20.2.1": ["lesson-gis-y10-food-supply", "lesson-t20-detail-food-habitat", "lesson-t20"],
+    "20.2.2": ["lesson-gis-y10-food-supply", "lesson-t20-detail-food-habitat"],
+    "20.2.3": ["lesson-gis-y10-food-supply", "lesson-t20-detail-food-habitat", "lesson-t20"],
+    "20.2.4": ["lesson-gis-y10-food-supply", "lesson-t20-detail-food-habitat"],
+    "20.3.1": ["lesson-gis-y10-pollution-land-water", "lesson-t20-detail-pollution", "lesson-gis-y10-eutrophication"],
+    "20.3.2": ["lesson-gis-y10-pollution-land-water", "lesson-t20-detail-pollution"],
+    "20.3.3": ["lesson-gis-y10-pollution-air", "lesson-t20-detail-pollution"],
+    "20.3.4": ["lesson-t20-detail-eutrophication", "lesson-gis-y10-eutrophication"],
+    "20.4.1": ["lesson-t20-detail-conservation", "lesson-gis-y10-conservation"],
+    "20.4.2": ["lesson-t20-detail-conservation", "lesson-gis-y10-conservation"],
+    "20.4.3": ["lesson-t20-detail-conservation", "lesson-gis-y10-conservation"],
+    "20.4.4": ["lesson-t20-detail-conservation", "lesson-gis-y10-conservation"],
+    "20.4.5": ["lesson-t20-detail-conservation-extended", "lesson-gis-y10-conservation"],
+    "20.4.6": ["lesson-gis-y10-conservation", "lesson-t20-detail-conservation-extended"],
+    "20.4.7": ["lesson-t20-detail-conservation-extended", "lesson-gis-y10-conservation"],
+    "20.4.8": ["lesson-gis-y11-ivf", "lesson-t20-detail-conservation-extended", "lesson-gis-y10-conservation"],
+    "20.4.9": ["lesson-t20-detail-conservation-extended", "lesson-gis-y10-conservation"]
+  },
+  "notes": {
+    "lesson-gis-y10-food-supply": [
+      {
+        "h": "The case for monocultures",
+        "tier": "core",
+        "obj": ["20.1.2"],
+        "p": [
+          "A large-scale monoculture grows a single crop variety over a very large area, and this has real advantages. Every plant in the field needs the same treatment at the same time, so sowing, spraying, fertilising and harvesting can each be done in one operation by machinery designed for that crop. Fewer workers are needed and the work is quick, which lowers the cost of producing each tonne of food.",
+          "The variety grown can be chosen for high yield in local conditions, and the crop ripens together, so it can be harvested, stored and sold in bulk. A farmer can also specialise, building up knowledge and equipment for one crop. These are the reasons monocultures produce large amounts of cheap food. A balanced answer then weighs them against the disadvantages: lower biodiversity, easy spread of pests and disease, and heavy use of pesticides and fertilisers."
+        ]
+      },
+      {
+        "h": "Why intensive livestock production is used",
+        "tier": "core",
+        "obj": ["20.1.3"],
+        "p": [
+          "Intensive livestock production keeps large numbers of animals, such as chickens, pigs or cattle, in a small space with controlled feeding. Its main advantage is that it produces a large amount of meat, eggs or milk from a small area of land, at a low cost, so food is cheaper for consumers.",
+          "The animals are often kept indoors in warm conditions and their movement is restricted. This means less of the energy in their food is released by respiration for movement and keeping warm, so more of it goes into growth. Feed can be measured and balanced, so animals grow quickly and reach market size sooner, and it is easier to check them and give treatment. Against this, crowding raises welfare concerns, spreads disease, concentrates waste that can pollute water and increases the use of antibiotics."
+        ]
+      },
+      {
+        "h": "Deforestation: cause and effect",
+        "tier": "core",
+        "obj": ["20.2.4"],
+        "p": [
+          "Deforestation is the clearing of large areas of forest, and its effects follow from what trees do. A forest provides food, shelter and breeding sites for very many species, so clearing it reduces biodiversity. Species that live only in that forest, and cannot move elsewhere, may become extinct.",
+          "Tree roots hold the soil together, and leaves and leaf litter shield it from heavy rain. Without them, rain and wind carry the topsoil away, so the land loses soil and becomes infertile. Trees also take up large amounts of rainwater through their roots and lose it by transpiration. When they are removed, more water runs straight off the land into rivers, which may already be clogged with eroded soil, so flooding increases.",
+          "Finally, fewer trees means less carbon dioxide is removed from the air by photosynthesis, and burning or decomposing the cleared wood releases its stored carbon as carbon dioxide, increasing the concentration in the atmosphere."
+        ]
+      }
+    ],
+    "lesson-t20-detail-conservation-extended": [
+      {
+        "h": "How each forest conservation method works",
+        "tier": "supplement",
+        "obj": ["20.4.5"],
+        "p": [
+          "Each method keeps the rate at which trees are removed no greater than the rate at which they are replaced. Education helps local people, businesses and shoppers understand the long-term value of forests, so they support sustainable logging, choose timber from managed forests and are less likely to clear or log land illegally.",
+          "Protected areas, such as national parks and forest reserves, are places where felling and clearing are banned or strictly limited, so the habitat and its food webs stay intact. Quotas set the maximum number or volume of trees that may be felled in an area each year, matched to how fast the forest regrows. Replanting replaces the trees that are felled, ideally with the same native species, so that the forest regenerates and can be harvested again in future. Monitoring of the forest shows whether these methods are working."
+        ]
+      },
+      {
+        "h": "Biodiversity, vulnerable ecosystems and nutrient cycling",
+        "tier": "supplement",
+        "obj": ["20.4.7"],
+        "p": [
+          "Conservation programmes aim to maintain or increase biodiversity. An ecosystem with many species has more complex food webs, so if one food source declines, consumers can switch to another, and the community is more stable. Reducing extinction matters because once the last individual of a species dies, it can never be replaced.",
+          "Some ecosystems, such as coral reefs, rainforests and wetlands, contain many species found nowhere else and are easily damaged by pollution, climate change or clearing, so they are protected as vulnerable ecosystems. Conservation also maintains ecosystem functions that people depend on. Decomposers, producers and consumers keep carbon, nitrogen and other elements cycling, so soils stay fertile and plants keep growing. Ecosystems also provide resources: food, drugs, fuel and genes that could improve crops in the future."
+        ]
+      }
+    ],
+    "lesson-gis-y10-conservation": [
+      {
+        "h": "How each fish stock method works",
+        "tier": "supplement",
+        "obj": ["20.4.6"],
+        "p": [
+          "Fish stocks stay sustainable only if enough fish survive to breed. Closed seasons ban fishing at certain times of year, usually the breeding season, so adults can spawn and young fish can grow. Protected areas, such as marine reserves, ban fishing in places where fish breed or young fish feed, and fish from these areas can spread to surrounding waters.",
+          "Controlled net types and mesh size reduce damage. A larger mesh lets young, small fish escape, so they can reach breeding age before they can be caught; banning certain nets reduces the catch of other species. Quotas set the maximum mass of each species that may be landed in a year. Monitoring, by surveying catches and population sizes, shows whether stocks are rising or falling, so quotas can be adjusted. Education helps fishers and consumers understand these rules and choose fish from sustainable sources."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t20": [
+      {
+        "title": "Human activities and the ecology behind them",
+        "headers": ["Human activity", "Main effect", "Ecological idea"],
+        "rows": [
+          ["Overfishing", "Removes a food species", "Food webs"],
+          ["Introducing a species", "Native species eaten or outcompeted", "Food webs, competition"],
+          ["Deforestation", "Less carbon dioxide absorbed", "Carbon cycle"],
+          ["Excess fertiliser", "Eutrophication", "Nitrogen cycle, decomposers"],
+          ["Feeding crops to livestock", "Less food energy for people", "Energy loss between levels"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t20-detail-food-habitat": [
+      {
+        "title": "How humans increase food production",
+        "headers": ["Method", "What it does", "How it raises production"],
+        "rows": [
+          ["Agricultural machinery", "Ploughs, sows, harvests quickly", "Larger areas farmed efficiently"],
+          ["Chemical fertilisers", "Supply mineral ions such as nitrate", "Better growth, higher yields"],
+          ["Insecticides", "Kill insect pests", "Less damage, better quality and yield"],
+          ["Herbicides", "Kill weeds", "Less competition for light, water, ions"],
+          ["Selective breeding", "Breeds best crops and livestock", "More productive varieties"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Reasons for habitat destruction",
+        "headers": ["Reason", "Example"],
+        "rows": [
+          ["Housing", "Building on farmland or woodland"],
+          ["Crop production", "Clearing forest for fields"],
+          ["Livestock production", "Clearing land for grazing"],
+          ["Extracting natural resources", "Mining, quarrying, logging"],
+          ["Freshwater and marine pollution", "Sewage or fertiliser in rivers"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-food-supply": [
+      {
+        "title": "Monocultures and intensive livestock: for and against",
+        "headers": ["System", "Advantages", "Disadvantages"],
+        "rows": [
+          ["Large-scale monoculture", "Efficient machinery use, high yield, cheap food", "Low biodiversity, pests spread, more chemicals"],
+          ["Intensive livestock", "Much food from little land, fast growth", "Disease spreads, welfare, waste pollution, antibiotics"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Effects of deforestation",
+        "headers": ["Effect", "Reason"],
+        "rows": [
+          ["Reduced biodiversity", "Food, shelter and breeding sites lost"],
+          ["Extinction", "Species found only there die out"],
+          ["Loss of soil", "No roots to hold soil"],
+          ["Flooding", "Less water taken up, more run-off"],
+          ["More atmospheric carbon dioxide", "Less photosynthesis, wood burned"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t20-detail-pollution": [
+      {
+        "title": "Pollutants and their effects",
+        "headers": ["Pollutant", "Where", "Main effect"],
+        "rows": [
+          ["Untreated sewage", "Rivers and lakes", "Less dissolved oxygen, pathogens"],
+          ["Excess fertiliser", "Rivers and lakes", "Algal growth, eutrophication"],
+          ["Non-biodegradable plastics", "Sea and land", "Entanglement, swallowed, persist"],
+          ["Carbon dioxide", "Air", "Enhanced greenhouse effect"],
+          ["Methane", "Air", "Enhanced greenhouse effect"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-pollution-air": [
+      {
+        "title": "Carbon dioxide and methane",
+        "headers": ["Gas", "Main sources", "Ways to reduce"],
+        "rows": [
+          ["Carbon dioxide", "Burning fossil fuels, deforestation", "Renewable energy, protect forests"],
+          ["Methane", "Cattle, rice paddy fields, landfill", "Less landfill, collect methane"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Effects of climate change on ecosystems",
+        "headers": ["Change", "Possible effect on organisms"],
+        "rows": [
+          ["Higher mean temperature", "Species move or decline"],
+          ["Melting ice", "Cold habitats lost"],
+          ["Rising sea level", "Coastal habitats flooded"],
+          ["Droughts and floods", "Crops and habitats damaged"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t20-detail-eutrophication": [
+      {
+        "title": "Example data: a lake after fertiliser run-off",
+        "headers": ["Week", "Nitrate (arbitrary units)", "Algal cover (%)", "Dissolved oxygen (mg per dm³)"],
+        "rows": [
+          ["0", "2", "5", "9"],
+          ["2", "10", "30", "10"],
+          ["4", "8", "80", "8"],
+          ["6", "4", "40", "4"],
+          ["8", "3", "10", "2"]
+        ],
+        "tier": "supplement",
+        "note": "Example data: oxygen falls after the algae die and decomposers increase."
+      },
+      {
+        "title": "The eutrophication sequence",
+        "headers": ["Step", "What happens"],
+        "rows": [
+          ["1", "More nitrate and other ions"],
+          ["2", "Producers grow rapidly"],
+          ["3", "Producers die, more decomposition"],
+          ["4", "More aerobic respiration by decomposers"],
+          ["5", "Dissolved oxygen falls"],
+          ["6", "Organisms needing oxygen die"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-eutrophication": [
+      {
+        "title": "Untreated sewage and excess fertiliser compared",
+        "headers": ["Feature", "Untreated sewage", "Excess fertiliser"],
+        "rows": [
+          ["Adds mineral ions", "Yes, nitrate and phosphate", "Yes, nitrate and others"],
+          ["Adds organic matter", "Yes", "No"],
+          ["Adds pathogens", "Yes", "No"],
+          ["Usual source", "Drains and outflows", "Run-off from farmland"],
+          ["Effect on fish", "Die from lack of oxygen", "Die from lack of oxygen"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-pollution-land-water": [
+      {
+        "title": "Effects of non-biodegradable plastics",
+        "headers": ["Ecosystem", "Effect", "How organisms are harmed"],
+        "rows": [
+          ["Aquatic", "Entanglement in nets and rings", "Injury, drowning, cannot feed"],
+          ["Aquatic", "Plastic swallowed", "Gut blocked, starvation"],
+          ["Aquatic", "Microplastics", "Pass along food chains"],
+          ["Terrestrial", "Landfill", "Land lost as habitat"],
+          ["Terrestrial", "Litter", "Animals trapped or eat it"],
+          ["Terrestrial", "Chemicals leach out", "Toxins in soil and water"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t20-detail-conservation": [
+      {
+        "title": "Why species become endangered",
+        "headers": ["Cause", "How it reduces the population"],
+        "rows": [
+          ["Climate change", "Conditions change faster than adaptation"],
+          ["Habitat destruction", "Food, shelter, breeding sites lost"],
+          ["Hunting", "Individuals killed faster than replaced"],
+          ["Overharvesting", "Too many removed to breed"],
+          ["Pollution", "Poisons organisms, spoils habitats"],
+          ["Introduced species", "Predation or competition with natives"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t20-detail-conservation-extended": [
+      {
+        "title": "Conserving forests",
+        "headers": ["Method", "How it works"],
+        "rows": [
+          ["Education", "People value forests, buy managed timber"],
+          ["Protected areas", "Felling banned or limited"],
+          ["Quotas", "Felling limited to regrowth rate"],
+          ["Replanting", "Felled trees replaced"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Reasons for conservation programmes",
+        "headers": ["Reason", "Example"],
+        "rows": [
+          ["Maintain biodiversity", "Stable food webs"],
+          ["Reduce extinction", "Extinct species cannot return"],
+          ["Protect vulnerable ecosystems", "Coral reefs, wetlands"],
+          ["Nutrient cycling", "Fertile soils for producers"],
+          ["Resource provision", "Food, drugs, fuel, genes"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-conservation": [
+      {
+        "title": "Conserving endangered species",
+        "headers": ["Method", "What it involves", "How it helps"],
+        "rows": [
+          ["Monitoring and protecting", "Counting; laws; reserves", "Detects decline, keeps habitat"],
+          ["Education", "Teaching locals and visitors", "Less harmful behaviour"],
+          ["Captive breeding", "Breeding in zoos or centres", "Numbers rise, release to wild"],
+          ["Seed banks", "Storing seeds cold and dry", "Plants regrown if lost"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Conserving fish stocks",
+        "headers": ["Method", "How it works"],
+        "rows": [
+          ["Closed seasons", "No fishing in breeding season"],
+          ["Protected areas", "No fishing in breeding grounds"],
+          ["Net types and mesh size", "Young fish escape to breed"],
+          ["Quotas", "Limit mass of fish landed"],
+          ["Monitoring", "Surveys guide quotas"],
+          ["Education", "Fishers and shoppers choose sustainably"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-ivf": [
+      {
+        "title": "AI and IVF in captive breeding",
+        "headers": ["Feature", "Artificial insemination", "IVF"],
+        "rows": [
+          ["Where fertilisation happens", "Inside the female", "Outside the body, in a dish"],
+          ["What is collected", "Semen from a male", "Eggs and sperm"],
+          ["What can be frozen", "Semen", "Embryos"],
+          ["Main benefit", "Unrelated male, no transport", "More offspring, surrogate possible"]
+        ],
+        "tier": "supplement"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t20": [
+      {
+        "kind": "flow",
+        "title": "From human activity to lost biodiversity",
+        "caption": "Human activities damage habitats, and the effects spread through food webs until biodiversity falls.",
+        "tier": "core",
+        "steps": ["Human activity", "Habitat lost or polluted", "Species decline", "Food webs change", "Biodiversity falls"]
+      }
+    ],
+    "lesson-t20-detail-food-habitat": [
+      {
+        "kind": "compare",
+        "title": "Insecticides and herbicides",
+        "caption": "Insecticides and herbicides both raise yields, but they target different organisms.",
+        "tier": "core",
+        "left": { "title": "Insecticides", "items": ["Kill insect pests", "Less crop damage", "Better quality and yield"] },
+        "right": { "title": "Herbicides", "items": ["Kill weeds", "Less competition", "More light, water, ions"] }
+      }
+    ],
+    "lesson-gis-y10-food-supply": [
+      {
+        "kind": "flow",
+        "title": "Deforestation, soil loss and flooding",
+        "caption": "Removing trees leaves soil unprotected, and eroded soil and extra run-off increase flooding.",
+        "tier": "core",
+        "steps": ["Trees cut down", "No roots hold soil", "Rain washes soil away", "Rivers fill with soil", "Flooding increases"]
+      },
+      {
+        "kind": "compare",
+        "title": "Monoculture: for and against",
+        "caption": "A large-scale monoculture is efficient, but it reduces biodiversity and needs more chemicals.",
+        "tier": "core",
+        "left": { "title": "Advantages", "items": ["One treatment for all", "Machinery works efficiently", "Cheap food"] },
+        "right": { "title": "Disadvantages", "items": ["Low biodiversity", "Pests spread easily", "More pesticides, fertiliser"] }
+      }
+    ],
+    "lesson-t20-detail-pollution": [
+      {
+        "kind": "flow",
+        "title": "The enhanced greenhouse effect",
+        "caption": "More greenhouse gas means more infrared radiation is absorbed, so the Earth's mean temperature rises.",
+        "tier": "core",
+        "steps": ["Sunlight warms surface", "Surface emits infrared", "More carbon dioxide, methane", "More infrared absorbed", "Mean temperature rises"]
+      }
+    ],
+    "lesson-gis-y10-pollution-air": [
+      {
+        "kind": "compare",
+        "title": "Sources of carbon dioxide and methane",
+        "caption": "The main human sources of the two greenhouse gases named in the syllabus.",
+        "tier": "core",
+        "left": { "title": "Carbon dioxide", "items": ["Burning fossil fuels", "Deforestation", "Burning cleared trees"] },
+        "right": { "title": "Methane", "items": ["Cattle digestion", "Rice paddy fields", "Landfill sites"] }
+      },
+      {
+        "kind": "graph",
+        "title": "Atmospheric carbon dioxide over many years",
+        "caption": "A sketch of the long-term rise in carbon dioxide concentration as combustion and deforestation increase.",
+        "tier": "core",
+        "x": "Year",
+        "y": "Carbon dioxide concentration",
+        "shape": "rise",
+        "marks": [[0.3, "More combustion"], [0.8, "Enhanced greenhouse effect"]]
+      }
+    ],
+    "lesson-t20-detail-eutrophication": [
+      {
+        "kind": "graph",
+        "title": "Dissolved oxygen after nutrient enrichment",
+        "caption": "A sketch of dissolved oxygen falling once producers die and decomposer respiration increases.",
+        "tier": "supplement",
+        "x": "Time after nutrients enter",
+        "y": "Dissolved oxygen",
+        "shape": "fall",
+        "marks": [[0.2, "Algal bloom"], [0.55, "Decomposers increase"], [0.9, "Fish die"]]
+      },
+      {
+        "kind": "flow",
+        "title": "Eutrophication in six steps",
+        "caption": "The six steps of eutrophication, in the order mark schemes expect.",
+        "tier": "supplement",
+        "steps": ["More nitrate ions", "Producers grow rapidly", "Producers die", "Decomposers respire aerobically", "Dissolved oxygen falls", "Fish and animals die"]
+      }
+    ],
+    "lesson-gis-y10-eutrophication": [
+      {
+        "kind": "flow",
+        "title": "What excess nutrients do to a lake",
+        "caption": "The core outline: nutrients cause algal growth, plants die and bacteria decomposing them use up oxygen.",
+        "tier": "core",
+        "steps": ["Sewage or fertiliser enters", "Algae grow, block light", "Plants below die", "Bacteria decompose them", "Oxygen used up, fish die"]
+      }
+    ],
+    "lesson-gis-y10-pollution-land-water": [
+      {
+        "kind": "compare",
+        "title": "Plastics on land and in water",
+        "caption": "Non-biodegradable plastics persist and harm organisms in both aquatic and terrestrial ecosystems.",
+        "tier": "core",
+        "left": { "title": "Aquatic", "items": ["Entanglement", "Swallowed, animals starve", "Microplastics in food chains"] },
+        "right": { "title": "Terrestrial", "items": ["Landfill uses land", "Litter eaten by animals", "Toxins leach into soil"] }
+      }
+    ],
+    "lesson-t20-detail-conservation": [
+      {
+        "kind": "flow",
+        "title": "From pressure to extinction",
+        "caption": "Human pressures reduce a population until the species is endangered and, if nothing changes, extinct.",
+        "tier": "core",
+        "steps": ["Habitat loss, hunting, pollution", "Population falls", "Species endangered", "No individuals left", "Species extinct"]
+      }
+    ],
+    "lesson-t20-detail-conservation-extended": [
+      {
+        "kind": "cycle",
+        "title": "Sustainable forestry",
+        "caption": "Felling within a quota and replanting lets a forest regrow as fast as it is harvested.",
+        "tier": "supplement",
+        "steps": ["Quota of trees felled", "Area replanted", "Young trees grow", "Forest matures"]
+      }
+    ],
+    "lesson-gis-y10-conservation": [
+      {
+        "kind": "flow",
+        "title": "A captive breeding programme",
+        "caption": "Captive breeding increases numbers, but release only works where the habitat is protected.",
+        "tier": "core",
+        "steps": ["Breed in captivity", "Numbers increase", "Habitat protected", "Release into wild", "Monitor population"]
+      },
+      {
+        "kind": "compare",
+        "title": "Ways to conserve fish stocks",
+        "caption": "Some methods limit how many fish are caught; others protect stocks and check on them.",
+        "tier": "supplement",
+        "left": { "title": "Limit the catch", "items": ["Quotas", "Closed seasons", "Larger mesh size"] },
+        "right": { "title": "Protect and check", "items": ["Protected areas", "Monitoring", "Education"] }
+      }
+    ],
+    "lesson-gis-y11-ivf": [
+      {
+        "kind": "flow",
+        "title": "IVF in a captive breeding programme",
+        "caption": "The main stages of in vitro fertilisation used to breed an endangered species.",
+        "tier": "supplement",
+        "steps": ["Hormones mature several eggs", "Eggs collected", "Mixed with sperm in dish", "Embryos form", "Transferred to female or surrogate"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t20": ["biodiversity", "habitats", "pollution", "overharvesting", "introduced species", "climate change", "conservation", "food webs", "deforestation", "extinction"],
+    "lesson-t20-detail-food-habitat": ["biodiversity", "agricultural machinery", "fertilisers", "insecticides", "herbicides", "selective breeding", "monoculture", "intensive livestock production", "habitat destruction", "extraction", "deforestation", "erosion"],
+    "lesson-t20-detail-pollution": ["untreated sewage", "excess fertiliser", "non-biodegradable plastics", "dissolved oxygen", "methane", "carbon dioxide", "enhanced greenhouse effect", "infrared radiation", "climate change", "pathogens"],
+    "lesson-t20-detail-eutrophication": ["nitrate", "producers", "decomposers", "aerobic respiration", "dissolved oxygen", "algae", "decomposition", "organic matter", "fertiliser"],
+    "lesson-gis-y10-eutrophication": ["untreated sewage", "excess fertiliser", "eutrophication", "algae", "decomposition", "aerobic respiration", "dissolved oxygen", "algal bloom", "bacteria", "nitrate"],
+    "lesson-gis-y10-pollution-land-water": ["non-biodegradable", "decomposers", "entangled", "microplastics", "landfill", "food chains", "aquatic", "terrestrial", "pathogens", "eutrophication"],
+    "lesson-gis-y10-pollution-air": ["greenhouse gases", "carbon dioxide", "methane", "enhanced greenhouse effect", "climate change", "fossil fuels", "deforestation", "rice paddy fields", "landfill", "global warming"],
+    "lesson-gis-y10-food-supply": ["chemical fertilisers", "insecticides", "herbicides", "selective breeding", "monoculture", "intensive livestock production", "biodiversity", "natural resources", "deforestation", "flooding", "transpiration", "extinct"],
+    "lesson-t20-detail-conservation": ["sustainable resource", "fish stocks", "endangered", "extinction", "habitat destruction", "overharvesting", "introduced species", "captive breeding", "seed banks", "monitoring", "education"],
+    "lesson-t20-detail-conservation-extended": ["education", "protected areas", "quotas", "replanting", "closed seasons", "mesh sizes", "genetic variation", "biodiversity", "nutrient cycling", "artificial insemination", "vulnerable ecosystems"],
+    "lesson-gis-y10-conservation": ["sustainable resource", "endangered", "captive breeding", "seed banks", "monitoring", "closed seasons", "mesh size", "quotas", "protected areas", "genetic variation", "IVF"],
+    "lesson-gis-y11-ivf": ["artificial insemination", "in vitro fertilisation", "captive breeding", "surrogate", "embryos", "genetic variation", "semen", "endangered"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-t20-detail-eutrophication",
+      "title": "How a lake loses its oxygen",
+      "scenes": [
+        { "kind": "title", "say": "Fertiliser that helps a crop grow can kill the fish in a nearby lake. This film follows the chain of events called eutrophication, one step at a time.", "title": "Eutrophication", "sub": "Extended content" },
+        { "kind": "list", "say": "It starts when nitrate and other ions reach the water. They come from fertiliser washed off fields by rain, or from untreated sewage.", "items": ["Fertiliser run-off", "Untreated sewage", "More nitrate ions"] },
+        { "kind": "graph", "say": "With extra mineral ions, producers such as algae grow rapidly. While they are alive and in the light, they photosynthesise and release oxygen into the water.", "x": "Time", "y": "Algae", "shape": "peak", "marks": [[0.4, "Algal bloom"]] },
+        { "kind": "flow", "say": "Dense algae block light from plants below. Producers then die in large numbers, providing a huge supply of dead organic matter for decomposers.", "steps": ["Algae block light", "Producers die", "Dead organic matter"] },
+        { "kind": "graph", "say": "Decomposer bacteria multiply. Their aerobic respiration uses dissolved oxygen faster than it can be replaced, so the oxygen concentration in the water falls.", "x": "Time", "y": "Dissolved oxygen", "shape": "fall", "marks": [[0.5, "Decomposers increase"]] },
+        { "kind": "list", "say": "Fish and other animals that need dissolved oxygen die. Their bodies add even more dead material, and the number of species in the lake falls.", "items": ["Fish die", "More decomposition", "Fewer species"] },
+        { "kind": "flow", "say": "For full marks, give all six steps in order, and make clear that it is respiration by decomposers that removes the oxygen, not the algae.", "steps": ["More ions", "Producers grow", "Producers die", "Decomposers respire", "Oxygen falls", "Animals die"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-food-supply",
+      "title": "Feeding the world, at a cost",
+      "scenes": [
+        { "kind": "title", "say": "Modern farming feeds billions of people, but the methods that raise food production also change habitats. This film weighs up the benefits and the costs.", "title": "Food production and habitats", "sub": "Cambridge IGCSE Biology, topic 20" },
+        { "kind": "list", "say": "Five methods have increased food production: machinery, chemical fertilisers, insecticides, herbicides that reduce competition from weeds, and selective breeding of crops and livestock.", "items": ["Machinery", "Fertilisers", "Insecticides", "Herbicides", "Selective breeding"] },
+        { "kind": "compare", "say": "A large monoculture is efficient, because one crop can be sown, sprayed and harvested by machine. But it lowers biodiversity and lets pests and disease spread.", "left": { "title": "Advantages", "items": ["Efficient", "High yield", "Cheap food"] }, "right": { "title": "Disadvantages", "items": ["Low biodiversity", "Pests spread", "More chemicals"] } },
+        { "kind": "compare", "say": "Intensive livestock production gives a lot of food from little land, partly because animals lose less energy moving and keeping warm. Crowding, though, spreads disease and raises welfare concerns.", "left": { "title": "Advantages", "items": ["Much food, little land", "Fast growth", "Low cost"] }, "right": { "title": "Disadvantages", "items": ["Disease spreads", "Welfare concerns", "Waste pollutes water"] } },
+        { "kind": "list", "say": "Habitats are destroyed to make room for housing, crops and livestock, to extract natural resources, and by pollution of rivers, lakes and seas.", "items": ["Housing and farming", "Extracting resources", "Water pollution"] },
+        { "kind": "flow", "say": "Deforestation shows the damage clearly. Without tree roots, rain washes soil away, more water runs off the land, and rivers flood more often.", "steps": ["Trees removed", "Soil washed away", "More run-off", "Flooding"] },
+        { "kind": "list", "say": "Deforestation also reduces biodiversity, can cause extinction, and increases carbon dioxide in the atmosphere, because fewer trees photosynthesise and burned wood releases carbon.", "items": ["Lower biodiversity", "Extinction", "More carbon dioxide"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t20-detail-conservation-extended",
+      "title": "Forests and fish that never run out",
+      "scenes": [
+        { "kind": "title", "say": "A sustainable resource is produced as rapidly as it is removed, so it does not run out. Forests and fish stocks can both be managed this way.", "title": "Managing resources sustainably", "sub": "Extended content" },
+        { "kind": "cycle", "say": "In a sustainable forest, quotas limit how many trees are felled, the cleared area is replanted, and young trees grow until the forest can be harvested again.", "steps": ["Quota felled", "Replant", "Trees grow", "Forest matures"] },
+        { "kind": "list", "say": "Protected areas keep some forests untouched, and education helps people choose timber from managed forests instead of supporting illegal clearing.", "items": ["Protected areas", "Education", "Quotas", "Replanting"] },
+        { "kind": "list", "say": "Fish stocks need enough adults to survive and breed. Closed seasons stop fishing during breeding, and protected areas shelter the places where fish spawn.", "items": ["Closed seasons", "Protected areas", "Breeding adults survive"] },
+        { "kind": "compare", "say": "Net mesh size matters too. A larger mesh lets young fish escape, so they can grow and breed before they are big enough to be caught.", "left": { "title": "Small mesh", "items": ["Catches young fish", "Fewer breeders"] }, "right": { "title": "Larger mesh", "items": ["Young fish escape", "Stocks recover"] } },
+        { "kind": "list", "say": "Quotas cap the mass of fish that can be landed. Monitoring the population shows whether stocks are rising or falling, so quotas can be adjusted.", "items": ["Quotas", "Monitoring", "Adjust each year"] },
+        { "kind": "list", "say": "Why bother? Conservation maintains biodiversity, reduces extinction, protects vulnerable ecosystems and keeps nutrient cycling and resources such as food, drugs, fuel and genes.", "items": ["Biodiversity", "Fewer extinctions", "Nutrient cycling", "Food, drugs, fuel, genes"] }
+      ]
+    }
+  ]
+}

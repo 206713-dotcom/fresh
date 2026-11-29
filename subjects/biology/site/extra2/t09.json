@@ -1,0 +1,442 @@
+{
+  "topic": "t09",
+  "objectives": {
+    "9.1.1": ["lesson-gis-y11-circulatory-systems", "lesson-t09-detail-circulation"],
+    "9.1.2": ["lesson-gis-y11-circulatory-systems", "lesson-t09-detail-double"],
+    "9.1.3": ["lesson-gis-y11-circulatory-systems", "lesson-t09-detail-double", "lesson-t09"],
+    "9.1.4": ["lesson-gis-y11-circulatory-systems", "lesson-t09-detail-double"],
+    "9.2.1": ["lesson-gis-y11-heart", "lesson-t09-detail-circulation"],
+    "9.2.2": ["lesson-gis-y11-heart", "lesson-t09-detail-circulation", "lesson-t09"],
+    "9.2.3": ["lesson-gis-y11-cardiac-cycle", "lesson-t09-detail-circulation"],
+    "9.2.4": ["lesson-gis-y11-cardiac-cycle", "lesson-t09-detail-double"],
+    "9.2.5": ["lesson-gis-y11-chd", "lesson-t09-detail-double"],
+    "9.2.6": ["lesson-gis-y11-chd"],
+    "9.2.7": ["lesson-gis-y11-heart"],
+    "9.2.8": ["lesson-gis-y11-heart", "lesson-t09-detail-double"],
+    "9.2.9": ["lesson-gis-y11-heart", "lesson-t09-detail-circulation"],
+    "9.2.10": ["lesson-gis-y11-cardiac-cycle", "lesson-t09-detail-circulation"],
+    "9.2.11": ["lesson-gis-y11-cardiac-cycle", "lesson-t09-detail-double"],
+    "9.3.1": ["lesson-gis-y11-blood-vessels", "lesson-t09-detail-circulation"],
+    "9.3.2": ["lesson-gis-y11-blood-vessels", "lesson-t09-detail-circulation"],
+    "9.3.3": ["lesson-gis-y11-blood-vessels", "lesson-t09-detail-circulation"],
+    "9.3.4": ["lesson-gis-y11-blood-vessels"],
+    "9.3.5": ["lesson-gis-y11-blood-vessels"],
+    "9.3.6": ["lesson-gis-y11-blood-vessels"],
+    "9.4.1": ["lesson-gis-y11-blood"],
+    "9.4.2": ["lesson-gis-y11-blood"],
+    "9.4.3": ["lesson-gis-y11-blood", "lesson-t09-detail-double"],
+    "9.4.4": ["lesson-gis-y11-blood", "lesson-t09-detail-double"],
+    "9.4.5": ["lesson-gis-y11-blood"],
+    "9.4.6": ["lesson-gis-y11-blood", "lesson-t09-detail-double"],
+    "9.4.7": ["lesson-gis-y11-blood", "lesson-t09-detail-double"]
+  },
+  "notes": {
+    "lesson-gis-y11-heart": [
+      {
+        "h": "Why the septum matters",
+        "tier": "supplement",
+        "obj": ["9.2.9"],
+        "p": [
+          "The septum is the muscular wall that divides the heart into a left side and a right side. The right side receives deoxygenated blood from the body and pumps it to the lungs; the left side receives oxygenated blood from the lungs and pumps it to the body. Because the septum keeps these two streams apart, the blood leaving in the aorta is highly oxygenated and is not diluted by deoxygenated blood.",
+          "This matters because body cells need a large, steady supply of oxygen for aerobic respiration. If the two kinds of blood mixed, each volume of blood pumped to the body would carry less oxygen, so the tissues would receive less. Keeping the two sides separate also means the left and right ventricles can pump at different pressures: high pressure to the body, and lower pressure to the delicate capillaries of the lungs."
+        ]
+      }
+    ],
+    "lesson-gis-y11-cardiac-cycle": [
+      {
+        "h": "How pressure opens and closes the valves",
+        "tier": "supplement",
+        "obj": ["9.2.10"],
+        "p": [
+          "Heart valves have no muscles of their own. They open and close because of differences in blood pressure on either side of them. While the heart muscle is relaxed, blood flows from the veins into the atria and through the open atrioventricular valves into the ventricles. The atria then contract, pushing more blood into the ventricles.",
+          "Next the ventricles contract. The pressure inside them rises above the pressure in the atria, so the atrioventricular valves are pushed shut, which stops blood flowing back into the atria. When the pressure in the ventricles rises above that in the arteries, the semilunar valves are pushed open and blood is forced into the aorta and the pulmonary artery. As the ventricles relax, their pressure falls below that in the arteries, the semilunar valves close and blood cannot flow back into the ventricles. The cycle then begins again."
+        ]
+      }
+    ],
+    "lesson-gis-y11-chd": [
+      {
+        "h": "Diet and exercise: discussing how they reduce risk",
+        "tier": "core",
+        "obj": ["9.2.6"],
+        "p": [
+          "Diet and exercise are risk factors that a person can control. A diet low in saturated fat reduces the build-up of fatty deposits in the walls of the coronary arteries, so the arteries are less likely to become narrow or blocked. Eating less salt helps to keep blood pressure down. Taking in no more energy than the body uses avoids obesity, which itself increases the risk of heart disease. Replacing fatty and sugary foods with vegetables, fruit and wholegrain foods helps with all of these.",
+          "Regular exercise strengthens the heart muscle, helps to keep body mass and blood pressure down, and can reduce stress. A good discussion also recognises the limits. A healthy diet and regular exercise lower the risk but cannot remove it, because age, sex and genetic predisposition still play a part, and other risk factors such as smoking must be tackled too. The best answers give the change, explain why it helps, and mention a limitation."
+        ]
+      }
+    ],
+    "lesson-gis-y11-blood": [
+      {
+        "h": "Haemoglobin: how red blood cells carry oxygen",
+        "tier": "core",
+        "obj": ["9.4.3"],
+        "p": [
+          "Red blood cells are packed with haemoglobin, a red protein that contains iron. In the lungs, where the concentration of oxygen is high, haemoglobin combines with oxygen to form oxyhaemoglobin, and the blood carries this oxygen around the body. In respiring tissues, where the oxygen concentration is low, oxyhaemoglobin releases its oxygen, which diffuses out of the capillaries into the cells for aerobic respiration.",
+          "Red blood cells have features that suit this job. They have no nucleus, which leaves more room for haemoglobin, and their biconcave disc shape gives a large surface area for oxygen to diffuse in and out. They are also small and flexible enough to squeeze through narrow capillaries. Because iron is needed to make haemoglobin, a diet short of iron means less oxygen can be carried, which links this topic to human nutrition."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t09": [
+      {
+        "title": "Main blood vessels",
+        "tier": "core",
+        "headers": ["Vessel", "Carries blood from", "Carries blood to", "Oxygenated?"],
+        "rows": [
+          ["Vena cava", "Body", "Right atrium", "No"],
+          ["Pulmonary artery", "Right ventricle", "Lungs", "No"],
+          ["Pulmonary vein", "Lungs", "Left atrium", "Yes"],
+          ["Aorta", "Left ventricle", "Body", "Yes"],
+          ["Renal artery", "Aorta", "Kidney", "Yes"],
+          ["Renal vein", "Kidney", "Vena cava", "No"]
+        ]
+      }
+    ],
+    "lesson-t09-detail-circulation": [
+      {
+        "title": "One trip through the heart",
+        "tier": "core",
+        "headers": ["Step", "Structure", "Blood is"],
+        "rows": [
+          ["1", "Vena cava", "Deoxygenated"],
+          ["2", "Right atrium", "Deoxygenated"],
+          ["3", "Right ventricle", "Deoxygenated"],
+          ["4", "Pulmonary artery", "Deoxygenated"],
+          ["5", "Lungs", "Becomes oxygenated"],
+          ["6", "Pulmonary vein", "Oxygenated"],
+          ["7", "Left atrium", "Oxygenated"],
+          ["8", "Left ventricle", "Oxygenated"],
+          ["9", "Aorta", "Oxygenated"]
+        ]
+      }
+    ],
+    "lesson-t09-detail-double": [
+      {
+        "title": "Single and double circulation compared",
+        "tier": "supplement",
+        "headers": ["Feature", "Fish", "Mammal"],
+        "rows": [
+          ["Passes through heart per circuit", "Once", "Twice"],
+          ["Route", "Heart, gills, body, heart", "Heart, lungs, heart, body, heart"],
+          ["Heart chambers", "One atrium, one ventricle", "Two atria, two ventricles"],
+          ["Pressure of blood to body", "Low, after the gills", "High, pumped again"],
+          ["Suits", "Lower metabolic rate", "High metabolic rate"]
+        ]
+      }
+    ],
+    "lesson-gis-y11-circulatory-systems": [
+      {
+        "title": "Parts of a circulatory system",
+        "tier": "core",
+        "headers": ["Part", "What it is", "Job"],
+        "rows": [
+          ["Pump", "The heart", "Creates pressure to move blood"],
+          ["Blood vessels", "Arteries, capillaries, veins", "Carry blood to tissues and back"],
+          ["Valves", "In the heart and veins", "Prevent backflow; one-way flow"]
+        ]
+      }
+    ],
+    "lesson-gis-y11-heart": [
+      {
+        "title": "Structures of the heart",
+        "tier": "core",
+        "headers": ["Structure", "Function"],
+        "rows": [
+          ["Muscular wall", "Contracts to pump blood"],
+          ["Septum", "Separates left and right sides"],
+          ["Right atrium", "Receives blood from vena cava"],
+          ["Right ventricle", "Pumps blood to the lungs"],
+          ["Left atrium", "Receives blood from pulmonary vein"],
+          ["Left ventricle", "Pumps blood to the body"],
+          ["One-way valves", "Prevent backflow"],
+          ["Coronary arteries", "Supply heart muscle with oxygen, glucose"]
+        ]
+      },
+      {
+        "title": "Wall thickness explained",
+        "tier": "supplement",
+        "headers": ["Comparison", "Thicker wall", "Reason"],
+        "rows": [
+          ["Left v right ventricle", "Left ventricle", "Pumps at higher pressure, all round the body"],
+          ["Ventricles v atria", "Ventricles", "Pump blood out of heart; atria only fill ventricles"]
+        ]
+      }
+    ],
+    "lesson-gis-y11-cardiac-cycle": [
+      {
+        "title": "Monitoring heart activity",
+        "tier": "core",
+        "headers": ["Method", "What it detects"],
+        "rows": [
+          ["ECG", "Electrical activity of the heart"],
+          ["Pulse rate", "Beats per minute, felt at an artery"],
+          ["Listening (stethoscope)", "Sounds of valves closing"]
+        ]
+      },
+      {
+        "title": "Example data: pulse rate and exercise",
+        "tier": "core",
+        "headers": ["Time (min)", "Stage", "Pulse rate (beats per min)"],
+        "rows": [
+          ["0", "Rest", "72"],
+          ["3", "End of exercise", "128"],
+          ["5", "Recovery", "100"],
+          ["8", "Recovery", "78"],
+          ["10", "Recovery", "72"]
+        ],
+        "note": "Example data for illustration only."
+      }
+    ],
+    "lesson-gis-y11-blood-vessels": [
+      {
+        "title": "Arteries, veins and capillaries",
+        "tier": "core",
+        "headers": ["Feature", "Artery", "Vein", "Capillary"],
+        "rows": [
+          ["Wall", "Thick, muscular, elastic", "Thin", "One cell thick"],
+          ["Lumen", "Narrow", "Wide", "Very narrow"],
+          ["Valves", "No", "Yes", "No"],
+          ["Blood pressure", "High", "Low", "Falling"],
+          ["Job", "Away from heart", "Back to heart", "Exchange with tissues"]
+        ]
+      },
+      {
+        "title": "Vessels of the liver",
+        "tier": "supplement",
+        "headers": ["Vessel", "Brings blood from", "Takes blood to", "Blood carried"],
+        "rows": [
+          ["Hepatic artery", "Aorta", "Liver", "Oxygenated"],
+          ["Hepatic portal vein", "Stomach and intestines", "Liver", "Rich in absorbed nutrients"],
+          ["Hepatic veins", "Liver", "Vena cava", "Deoxygenated"]
+        ]
+      }
+    ],
+    "lesson-gis-y11-chd": [
+      {
+        "title": "Risk factors for coronary heart disease",
+        "tier": "core",
+        "headers": ["Risk factor", "Can it be changed?", "Link to the disease"],
+        "rows": [
+          ["Diet high in saturated fat", "Yes", "Fatty deposits in coronary arteries"],
+          ["Lack of exercise", "Yes", "Weight gain, higher blood pressure"],
+          ["Stress", "Partly", "Raises heart rate and blood pressure"],
+          ["Smoking", "Yes", "Damages artery lining; carbon monoxide"],
+          ["Genetic predisposition", "No", "Inherited tendency"],
+          ["Age", "No", "Risk rises with age"],
+          ["Sex", "No", "Generally higher in men"]
+        ]
+      }
+    ],
+    "lesson-gis-y11-blood": [
+      {
+        "title": "Components of blood",
+        "tier": "core",
+        "headers": ["Component", "Key feature", "Function"],
+        "rows": [
+          ["Red blood cells", "No nucleus; haemoglobin", "Transport oxygen"],
+          ["White blood cells", "Have a nucleus", "Phagocytosis; antibody production"],
+          ["Platelets", "Tiny cell fragments", "Blood clotting"],
+          ["Plasma", "Liquid, mostly water", "Transports cells, ions, nutrients, urea, hormones, carbon dioxide"]
+        ]
+      },
+      {
+        "title": "Phagocytes and lymphocytes",
+        "tier": "supplement",
+        "headers": ["Feature", "Phagocyte", "Lymphocyte"],
+        "rows": [
+          ["Nucleus", "Lobed", "Large, round, fills most of cell"],
+          ["Function", "Engulfs pathogens", "Produces antibodies"],
+          ["How", "Phagocytosis, then digestion", "Antibodies fit specific antigens"]
+        ]
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t09": [
+      {
+        "kind": "cycle",
+        "title": "The double circulation",
+        "caption": "Blood passes through the heart twice in each complete circuit of the body.",
+        "tier": "supplement",
+        "steps": ["Right ventricle", "Lungs", "Left atrium", "Left ventricle", "Body", "Right atrium"]
+      }
+    ],
+    "lesson-t09-detail-circulation": [
+      {
+        "kind": "gis",
+        "key": "heart",
+        "title": "The mammalian heart",
+        "caption": "The four chambers, septum, valves and main vessels of the heart.",
+        "tier": "core"
+      },
+      {
+        "kind": "flow",
+        "title": "From body to lungs and back",
+        "caption": "The route of blood from the vena cava through the heart and lungs to the aorta.",
+        "tier": "core",
+        "steps": ["Vena cava", "Right side of heart", "Pulmonary artery", "Lungs", "Pulmonary vein", "Left side, then aorta"]
+      }
+    ],
+    "lesson-t09-detail-double": [
+      {
+        "kind": "compare",
+        "title": "Fish and mammal circulation",
+        "caption": "How a single circulation in a fish differs from the double circulation of a mammal.",
+        "tier": "supplement",
+        "left": { "title": "Fish: single", "items": ["Through heart once", "Heart, gills, body", "Low pressure to body"] },
+        "right": { "title": "Mammal: double", "items": ["Through heart twice", "Lung and body circuits", "High pressure to body"] }
+      }
+    ],
+    "lesson-gis-y11-circulatory-systems": [
+      {
+        "kind": "parts",
+        "title": "A circulatory system",
+        "caption": "The parts of a circulatory system and the job of each.",
+        "tier": "core",
+        "items": [["Heart", "Pump that moves blood"], ["Arteries", "Carry blood away"], ["Capillaries", "Exchange with tissues"], ["Veins", "Return blood to heart"], ["Valves", "Keep flow one-way"]]
+      },
+      {
+        "kind": "flow",
+        "title": "Single circulation of a fish",
+        "caption": "In a fish, blood passes through the heart once for each circuit.",
+        "tier": "supplement",
+        "steps": ["Heart", "Gills", "Body", "Back to heart"]
+      }
+    ],
+    "lesson-gis-y11-heart": [
+      {
+        "kind": "gis",
+        "key": "heart",
+        "title": "Structures of the heart",
+        "caption": "A section of the heart showing the chambers, septum, valves and the vessels attached to it.",
+        "tier": "core"
+      },
+      {
+        "kind": "compare",
+        "title": "Left and right ventricles",
+        "caption": "Why the left ventricle has a thicker muscle wall than the right.",
+        "tier": "supplement",
+        "left": { "title": "Left ventricle", "items": ["Thicker muscle wall", "Pumps to whole body", "Higher pressure"] },
+        "right": { "title": "Right ventricle", "items": ["Thinner muscle wall", "Pumps to lungs only", "Lower pressure"] }
+      }
+    ],
+    "lesson-gis-y11-cardiac-cycle": [
+      {
+        "kind": "graph",
+        "title": "Heart rate and exercise",
+        "caption": "The general pattern of heart rate before, during and after exercise.",
+        "tier": "core",
+        "x": "Time",
+        "y": "Heart rate",
+        "shape": "peak",
+        "marks": [[0.1, "Rest"], [0.5, "End of exercise"], [0.9, "Recovery"]]
+      },
+      {
+        "kind": "flow",
+        "title": "One heartbeat",
+        "caption": "The order of contraction and valve action in one cardiac cycle.",
+        "tier": "supplement",
+        "steps": ["Atria contract", "Ventricles contract", "AV valves close", "Semilunar valves open", "Ventricles relax", "Semilunar valves close"]
+      }
+    ],
+    "lesson-gis-y11-blood-vessels": [
+      {
+        "kind": "gis",
+        "key": "vessels",
+        "title": "Three types of blood vessel",
+        "caption": "Sections of an artery, a vein and a capillary showing wall thickness, lumen and valves.",
+        "tier": "core"
+      },
+      {
+        "kind": "particles",
+        "mode": "diffusion",
+        "title": "Exchange at a capillary",
+        "caption": "Oxygen and glucose diffuse from the blood in a capillary into nearby tissue cells.",
+        "tier": "core",
+        "left": "Blood in capillary",
+        "right": "Tissue cells"
+      }
+    ],
+    "lesson-gis-y11-chd": [
+      {
+        "kind": "flow",
+        "title": "How coronary heart disease develops",
+        "caption": "The chain of events from fatty deposits in a coronary artery to damage of heart muscle.",
+        "tier": "core",
+        "steps": ["Fatty deposits build up", "Coronary artery narrows", "Less blood to muscle", "Less oxygen and glucose", "Muscle cells die"]
+      }
+    ],
+    "lesson-gis-y11-blood": [
+      {
+        "kind": "parts",
+        "title": "The components of blood",
+        "caption": "The four components of blood and the main function of each.",
+        "tier": "core",
+        "items": [["Red blood cells", "Carry oxygen"], ["White blood cells", "Fight pathogens"], ["Platelets", "Help blood clot"], ["Plasma", "Transports dissolved substances"]]
+      },
+      {
+        "kind": "equation",
+        "title": "Forming a clot",
+        "caption": "At a wound, soluble fibrinogen is converted into insoluble fibrin, which forms a mesh.",
+        "tier": "supplement",
+        "lhs": ["Fibrinogen (soluble)"],
+        "rhs": ["Fibrin mesh (insoluble)"],
+        "over": "at a wound"
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t09": ["double circulation", "right side", "left side", "lungs", "arteries", "heart", "diffusion", "capillary", "oxygen", "circulatory system", "surface area"],
+    "lesson-t09-detail-circulation": ["valves", "one-way flow", "right atrium", "vena cava", "right ventricle", "pulmonary artery", "pulmonary veins", "left ventricle", "aorta", "septum", "coronary arteries", "capillaries", "pulse"],
+    "lesson-t09-detail-double": ["single circulation", "double circulation", "gills", "pulmonary", "systemic", "left ventricle", "fibrinogen", "fibrin", "haemoglobin", "phagocytes", "lymphocytes", "antibodies"],
+    "lesson-gis-y11-circulatory-systems": ["pump", "valves", "one-way flow", "backflow", "pulmonary circulation", "systemic circulation", "gills", "high pressure", "metabolic rate", "figure of eight"],
+    "lesson-gis-y11-heart": ["right atrium", "left ventricle", "septum", "vena cava", "aorta", "pulmonary artery", "pulmonary vein", "coronary arteries", "atrioventricular valves", "semilunar valves", "oxygenated", "deoxygenated", "backflow"],
+    "lesson-gis-y11-cardiac-cycle": ["ECG", "pulse rate", "valves closing", "atria contract", "ventricles contract", "atrioventricular valves", "semilunar valves", "respire", "carbon dioxide", "lactic acid", "recovery"],
+    "lesson-gis-y11-blood-vessels": ["arteries", "veins", "capillaries", "lumen", "valves", "one cell thick", "diffusion distance", "renal artery", "renal vein", "hepatic portal vein", "hepatic artery", "elastic"],
+    "lesson-gis-y11-chd": ["coronary arteries", "fatty deposits", "heart muscle", "oxygen", "saturated fat", "smoking", "stress", "genetic predisposition", "exercise", "blood pressure", "heart attack", "salt"],
+    "lesson-gis-y11-blood": ["red blood cells", "haemoglobin", "white blood cells", "phagocytosis", "antibody", "platelets", "plasma", "clotting", "fibrinogen", "fibrin", "lymphocytes", "phagocytes", "pathogens"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y11-heart",
+      "title": "Inside the heart",
+      "scenes": [
+        { "kind": "title", "say": "The heart is really two pumps side by side, divided by a wall of muscle. Let's trace the blood through all four chambers.", "title": "Inside the heart", "sub": "The mammalian heart" },
+        { "kind": "list", "say": "The heart has four chambers. The two atria at the top receive blood, and the two ventricles below pump it out of the heart.", "items": ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"] },
+        { "kind": "flow", "say": "Deoxygenated blood from the vena cava enters the right atrium, passes into the right ventricle, and is pumped through the pulmonary artery to the lungs.", "steps": ["Vena cava", "Right atrium", "Right ventricle", "Pulmonary artery", "Lungs"] },
+        { "kind": "flow", "say": "Oxygenated blood returns in the pulmonary vein to the left atrium, passes into the left ventricle, and is pumped out through the aorta to the body.", "steps": ["Pulmonary vein", "Left atrium", "Left ventricle", "Aorta", "Body"] },
+        { "kind": "compare", "say": "Two sets of valves stop backflow. Atrioventricular valves lie between the atria and ventricles; semilunar valves guard the bases of the aorta and pulmonary artery.", "left": { "title": "Atrioventricular", "items": ["Atrium to ventricle", "Stop backflow to atria"] }, "right": { "title": "Semilunar", "items": ["Base of arteries", "Stop backflow to ventricles"] } },
+        { "kind": "compare", "say": "The left ventricle has the thickest wall, because it pumps blood at high pressure all round the body. The right ventricle pumps only to the nearby lungs.", "left": { "title": "Left ventricle", "items": ["Thickest wall", "Whole body", "High pressure"] }, "right": { "title": "Right ventricle", "items": ["Thinner wall", "Lungs only", "Lower pressure"] } },
+        { "kind": "list", "say": "The septum keeps oxygenated and deoxygenated blood apart, so the blood sent out to the body carries as much oxygen as possible.", "items": ["Left: oxygenated", "Right: deoxygenated", "No mixing"] },
+        { "kind": "list", "say": "The heart muscle needs its own blood supply. Coronary arteries branch from the aorta and bring oxygen and glucose to the working muscle.", "items": ["Branch from aorta", "Supply heart muscle", "Oxygen and glucose"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-chd",
+      "title": "Coronary heart disease",
+      "scenes": [
+        { "kind": "title", "say": "Heart muscle never stops working, so it needs a constant supply of oxygen. Coronary heart disease cuts that supply.", "title": "Coronary heart disease", "sub": "Causes and prevention" },
+        { "kind": "flow", "say": "Fatty deposits build up in the walls of the coronary arteries. The lumen narrows, so less blood reaches the heart muscle beyond the blockage.", "steps": ["Fatty deposits form", "Lumen narrows", "Less blood flows"] },
+        { "kind": "flow", "say": "With less blood, the muscle gets less oxygen and glucose for respiration. If the supply is cut off, muscle cells can die, causing a heart attack.", "steps": ["Less oxygen", "Less respiration", "Muscle cells die", "Heart attack"] },
+        { "kind": "compare", "say": "Some risk factors can be changed: diet, lack of exercise, stress and smoking. Others cannot: genetic predisposition, age and sex.", "left": { "title": "Can change", "items": ["Diet", "Lack of exercise", "Stress", "Smoking"] }, "right": { "title": "Cannot change", "items": ["Genes", "Age", "Sex"] } },
+        { "kind": "list", "say": "A diet low in saturated fat slows the build-up of fatty deposits, and eating less salt helps keep blood pressure down.", "items": ["Less saturated fat", "Less salt", "No excess energy"] },
+        { "kind": "list", "say": "Regular exercise strengthens the heart muscle, helps control body mass and blood pressure, and can reduce stress.", "items": ["Stronger heart muscle", "Healthy body mass", "Lower blood pressure", "Less stress"] },
+        { "kind": "list", "say": "A healthy lifestyle lowers the risk of coronary heart disease but cannot remove it, because age, sex and inherited factors still play a part.", "items": ["Lowers the risk", "Cannot remove it", "Genes and age remain"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-cardiac-cycle",
+      "title": "One heartbeat",
+      "scenes": [
+        { "kind": "title", "say": "Each heartbeat is a timed sequence of contractions, with valves opening and closing to keep the blood moving in one direction.", "title": "One heartbeat", "sub": "The cardiac cycle" },
+        { "kind": "flow", "say": "First, the muscular walls of both atria contract, pushing blood through the open atrioventricular valves into the ventricles.", "steps": ["Atria contract", "AV valves open", "Ventricles fill"] },
+        { "kind": "flow", "say": "Then the ventricles contract. The atrioventricular valves close to stop backflow into the atria, and blood is forced out through the semilunar valves into the arteries.", "steps": ["Ventricles contract", "AV valves close", "Semilunar valves open", "Blood into arteries"] },
+        { "kind": "flow", "say": "As the ventricles relax, the semilunar valves close, so blood cannot flow back from the arteries. Meanwhile the atria fill again from the veins.", "steps": ["Ventricles relax", "Semilunar valves close", "Atria refill"] },
+        { "kind": "list", "say": "Heart activity can be monitored in three ways: an ECG records electrical activity, the pulse rate is counted, and valve sounds are heard with a stethoscope.", "items": ["ECG", "Pulse rate", "Valve sounds"] },
+        { "kind": "bars", "say": "In this example data, a resting pulse of seventy-two beats per minute rose to one hundred and twenty-eight after exercise, then fell during recovery.", "items": [["Rest", 72], ["After exercise", 128], ["2 min later", 100], ["5 min later", 78]], "unit": "bpm" },
+        { "kind": "list", "say": "During exercise, muscles respire faster. They need more oxygen and glucose and must get rid of more carbon dioxide, so the heart beats faster and harder.", "items": ["Faster respiration", "More oxygen and glucose", "Remove carbon dioxide"] },
+        { "kind": "graph", "say": "Heart rate stays raised for a while after exercise, as extra blood carries lactic acid to the liver, then it falls back to the resting rate.", "x": "Time", "y": "Heart rate", "shape": "peak", "marks": [[0.1, "Rest"], [0.5, "Exercise"], [0.9, "Recovery"]] }
+      ]
+    }
+  ]
+}

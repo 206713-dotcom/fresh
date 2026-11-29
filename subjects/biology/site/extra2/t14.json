@@ -1,0 +1,616 @@
+{
+  "topic": "t14",
+  "objectives": {
+    "14.1.1": ["lesson-gis-y11-nervous-system", "lesson-t14-detail-nerves", "lesson-t14"],
+    "14.1.2": ["lesson-gis-y11-nervous-system", "lesson-t14-detail-nerves"],
+    "14.1.3": ["lesson-gis-y11-nervous-system"],
+    "14.1.4": ["lesson-gis-y11-nervous-system", "lesson-t14-detail-nerves"],
+    "14.1.5": ["lesson-gis-y11-reflex-synapse", "lesson-t14-detail-nerves"],
+    "14.1.6": ["lesson-gis-y11-reflex-synapse", "lesson-t14-detail-nerves"],
+    "14.1.7": ["lesson-gis-y11-reflex-synapse"],
+    "14.1.8": ["lesson-gis-y11-reflex-synapse"],
+    "14.1.9": ["lesson-gis-y11-reflex-synapse", "lesson-t14-detail-feedback"],
+    "14.1.10": ["lesson-gis-y11-reflex-synapse", "lesson-t14-detail-feedback"],
+    "14.2.1": ["lesson-gis-y11-eye", "lesson-t14-detail-nerves"],
+    "14.2.2": ["lesson-gis-y11-eye"],
+    "14.2.3": ["lesson-gis-y11-eye", "lesson-t14-detail-nerves"],
+    "14.2.4": ["lesson-gis-y11-pupil-accommodation", "lesson-t14-detail-nerves"],
+    "14.2.5": ["lesson-gis-y11-pupil-accommodation", "lesson-t14-detail-nerves"],
+    "14.2.6": ["lesson-gis-y11-pupil-accommodation", "lesson-t14-detail-feedback"],
+    "14.2.7": ["lesson-gis-y11-eye"],
+    "14.2.8": ["lesson-gis-y11-eye"],
+    "14.2.9": ["lesson-gis-y11-eye"],
+    "14.3.1": ["lesson-gis-y11-hormones", "lesson-t14-detail-hormones"],
+    "14.3.2": ["lesson-gis-y11-hormones", "lesson-t14-detail-hormones"],
+    "14.3.3": ["lesson-gis-y11-hormones", "lesson-t14-detail-hormones"],
+    "14.3.4": ["lesson-gis-y11-hormones", "lesson-t14-detail-hormones"],
+    "14.3.5": ["lesson-gis-y11-blood-glucose", "lesson-gis-y11-hormones"],
+    "14.3.6": ["lesson-gis-y11-hormones"],
+    "14.4.1": ["lesson-gis-y11-thermoregulation", "lesson-t14-detail-hormones", "lesson-t14"],
+    "14.4.2": ["lesson-gis-y11-blood-glucose", "lesson-t14-detail-hormones"],
+    "14.4.3": ["lesson-gis-y11-thermoregulation", "lesson-t14-detail-feedback"],
+    "14.4.4": ["lesson-gis-y11-blood-glucose", "lesson-t14-detail-feedback"],
+    "14.4.5": ["lesson-gis-y11-blood-glucose", "lesson-t14-detail-feedback"],
+    "14.4.6": ["lesson-gis-y11-thermoregulation"],
+    "14.4.7": ["lesson-gis-y11-thermoregulation", "lesson-t14-detail-feedback"],
+    "14.4.8": ["lesson-gis-y11-thermoregulation", "lesson-t14-detail-feedback"],
+    "14.5.1": ["lesson-gis-y10-auxins", "lesson-t14-detail-hormones"],
+    "14.5.2": ["lesson-gis-y10-auxins", "lesson-t14-detail-hormones"],
+    "14.5.3": ["lesson-gis-y10-auxins", "lesson-t14-detail-hormones"],
+    "14.5.4": ["lesson-gis-y10-auxins", "lesson-t14-detail-feedback"],
+    "14.5.5": ["lesson-gis-y10-auxins", "lesson-t14-detail-feedback"]
+  },
+  "notes": {
+    "lesson-gis-y11-eye": [
+      {
+        "h": "Where rods and cones are found",
+        "p": [
+          "Rods and cones are not spread evenly across the retina. Cones are most densely packed in the fovea, a small pit in the retina that lies almost directly opposite the lens, so that light from whatever you look straight at is focused onto it. Away from the fovea the number of cones falls quickly, and towards the edges of the retina there are very few. Rods follow the opposite pattern: there are none in the fovea, and they are the main receptor cells over the rest of the retina. Neither rods nor cones are present at the blind spot.",
+          "The function of the fovea is to give sharp, detailed colour vision, because its cones are packed so closely together. When you read, you move your eyes so that the image of each word falls on the fovea. On a diagram, label the fovea on the retina in line with the centre of the lens, and the blind spot a little to one side of it, where the optic nerve leaves the eye."
+        ],
+        "tier": "supplement",
+        "obj": ["14.2.7", "14.2.9"]
+      }
+    ],
+    "lesson-gis-y11-thermoregulation": [
+      {
+        "h": "The brain as the control centre",
+        "p": [
+          "Body temperature is controlled by a region of the brain called the hypothalamus. It contains receptors that monitor the temperature of the blood flowing through it, and it also receives impulses along sensory neurones from temperature receptors in the skin. The brain compares this information with the set point, which is about 37 °C in humans.",
+          "If the temperature is too high or too low, the brain sends impulses along motor neurones to the effectors: the sweat glands, the muscle in the walls of the skin arterioles, the hair erector muscles and the skeletal muscles used in shivering. Several responses happen together, all acting in the same direction. Insulation works in a slightly different way: fatty tissue under the skin reduces heat loss all the time, and a layer of air trapped by raised hairs adds to it when the body is cold."
+        ],
+        "tier": "supplement",
+        "obj": ["14.4.7", "14.4.3"]
+      },
+      {
+        "h": "How arterioles change blood flow in the skin",
+        "p": [
+          "Vasodilation and vasoconstriction happen in the arterioles that supply the capillaries near the skin surface. Arterioles have muscle in their walls. When this muscle relaxes, the arteriole widens: this is vasodilation. More blood flows into the surface capillaries, so more heat is lost from the blood through the skin surface, and the skin looks redder. When the muscle contracts, the arteriole narrows: this is vasoconstriction. Less blood reaches the surface capillaries, more stays deeper in the body, less heat is lost and the skin looks paler.",
+          "The capillaries themselves do not change width, and no blood vessels move up or down in the skin. In exam answers, name the arterioles, say whether they widen or narrow, and link this to the amount of blood flowing near the surface and so to the amount of heat lost."
+        ],
+        "tier": "supplement",
+        "obj": ["14.4.8"]
+      }
+    ],
+    "lesson-gis-y10-auxins": [
+      {
+        "h": "Investigating roots as well as shoots",
+        "p": [
+          "The syllabus asks you to investigate both shoots and roots. For gravitropism in roots, soak bean or pea seeds and let them germinate until the roots are about 1 cm long. Pin several seedlings to damp cotton wool in a dish so that their roots point in different directions: down, sideways and up. Keep the dish in the dark so that light cannot affect the result. After a day or two, every root has curved to grow downwards, whatever direction it started in.",
+          "For phototropism, grow seedlings in a box with a slit on one side, so that light comes from one direction, and compare them with seedlings lit evenly from above. The shoots curve towards the slit. Roots that are exposed to one-sided light usually grow away from it, but this response is weaker than their response to gravity. Record the direction of growth for each seedling, or measure the angle of curvature, and use several seedlings in each group."
+        ],
+        "tier": "core",
+        "obj": ["14.5.3"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t14": [
+      {
+        "title": "Stimulus to response: examples",
+        "headers": ["Stimulus", "Receptor", "Coordinator", "Effector", "Response"],
+        "rows": [
+          ["Hot object touched", "Temperature receptors in skin", "Spinal cord", "Arm muscles", "Hand pulled away"],
+          ["Bright light", "Light receptors in retina", "Brain", "Iris muscles", "Pupil narrows"],
+          ["Food in the mouth", "Chemical receptors on tongue", "Brain", "Salivary glands", "Saliva secreted"],
+          ["Ball thrown towards you", "Light receptors in retina", "Brain", "Arm muscles", "Ball caught"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t14-detail-nerves": [
+      {
+        "title": "A withdrawal reflex, step by step",
+        "headers": ["Part of reflex arc", "In a hand-withdrawal reflex"],
+        "rows": [
+          ["Stimulus", "Heat from a hot object"],
+          ["Receptor", "Temperature receptors in the skin"],
+          ["Sensory neurone", "Carries impulses from skin to spinal cord"],
+          ["Relay neurone", "Passes impulses on inside the spinal cord"],
+          ["Motor neurone", "Carries impulses to the arm muscle"],
+          ["Effector", "Arm muscle contracts"],
+          ["Response", "Hand is pulled away"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Sense organs and their stimuli",
+        "headers": ["Sense organ", "Stimulus detected"],
+        "rows": [
+          ["Eye", "Light"],
+          ["Ear", "Sound"],
+          ["Skin", "Touch and temperature"],
+          ["Tongue", "Chemicals"],
+          ["Nose", "Chemicals"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t14-detail-hormones": [
+      {
+        "title": "Endocrine glands and their hormones",
+        "headers": ["Gland", "Position", "Hormone"],
+        "rows": [
+          ["Adrenal glands", "On top of the kidneys", "Adrenaline"],
+          ["Pancreas", "Below the stomach", "Insulin (and glucagon, Supplement)"],
+          ["Testes", "In the scrotum", "Testosterone"],
+          ["Ovaries", "Lower abdomen, beside the uterus", "Oestrogen"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Tropisms of shoots and roots",
+        "headers": ["Plant part", "Response to light", "Response to gravity"],
+        "rows": [
+          ["Shoot", "Grows towards it (positive phototropism)", "Grows away (negative gravitropism)"],
+          ["Root", "Usually grows away (negative phototropism)", "Grows towards it (positive gravitropism)"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t14-detail-feedback": [
+      {
+        "title": "Insulin and glucagon compared",
+        "headers": ["Feature", "Insulin", "Glucagon"],
+        "rows": [
+          ["Secreted by", "Pancreas", "Pancreas"],
+          ["Secreted when blood glucose is", "Too high", "Too low"],
+          ["Effect in the liver", "Glucose converted to glycogen", "Glycogen converted to glucose"],
+          ["Effect on blood glucose", "Decreases it", "Increases it"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Muscles in the eye",
+        "headers": ["Muscles", "Where", "What they control"],
+        "rows": [
+          ["Circular muscles", "Iris", "Narrowing the pupil when they contract"],
+          ["Radial muscles", "Iris", "Widening the pupil when they contract"],
+          ["Ciliary muscles", "Ring around the lens", "Lens shape, for focusing"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-auxins": [
+      {
+        "title": "Example data: seedlings on a clinostat",
+        "headers": ["Seedlings laid on their side", "Root growth", "Shoot growth"],
+        "rows": [
+          ["Stationary support", "Curves downwards", "Curves upwards"],
+          ["Rotating clinostat", "Grows straight out sideways", "Grows straight out sideways"]
+        ],
+        "tier": "core",
+        "note": "Example results; seedlings kept in the dark so that light has no effect."
+      },
+      {
+        "title": "Example data: shoot tips and one-sided light",
+        "headers": ["Treatment", "Light", "Mean bending towards light / degrees"],
+        "rows": [
+          ["Intact shoot", "From one side", "40"],
+          ["Intact shoot", "Even, from above", "0"],
+          ["Tip removed", "From one side", "0"],
+          ["Tip covered by opaque cap", "From one side", "0"]
+        ],
+        "tier": "supplement",
+        "note": "Example data only; explain each result in terms of auxin made in the tip."
+      }
+    ],
+    "lesson-gis-y11-nervous-system": [
+      {
+        "title": "The two parts of the nervous system",
+        "headers": ["Part", "Made of", "Role"],
+        "rows": [
+          ["Central nervous system (CNS)", "Brain and spinal cord", "Coordinates: links receptors to effectors"],
+          ["Peripheral nervous system (PNS)", "Nerves outside brain and spinal cord", "Carries impulses to and from the CNS"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Identifying neurones on a diagram",
+        "headers": ["Neurone", "Cell body", "Impulses travel"],
+        "rows": [
+          ["Sensory", "Part-way along the fibre, outside the CNS", "From receptor towards CNS"],
+          ["Relay", "Inside the CNS", "From sensory to motor neurone"],
+          ["Motor", "At one end, inside the CNS", "From CNS to effector"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y11-reflex-synapse": [
+      {
+        "title": "Examples of reflex actions",
+        "headers": ["Reflex", "Stimulus", "Effector", "Response"],
+        "rows": [
+          ["Hand withdrawal", "Hot or sharp object", "Arm muscles", "Hand pulled away"],
+          ["Blinking", "Object close to the eye", "Eyelid muscles", "Eye closes"],
+          ["Pupil reflex", "Bright light", "Iris muscles", "Pupil narrows"],
+          ["Salivation", "Food in the mouth", "Salivary glands", "Saliva secreted"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Events at a synapse",
+        "headers": ["Step", "What happens"],
+        "rows": [
+          ["1", "An impulse arrives at the end of the first neurone"],
+          ["2", "Vesicles release neurotransmitter into the synaptic gap"],
+          ["3", "Neurotransmitter molecules diffuse across the gap"],
+          ["4", "They bind with receptor proteins on the next neurone"],
+          ["5", "An impulse is stimulated in the next neurone"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-eye": [
+      {
+        "title": "Parts of the eye and their functions",
+        "headers": ["Part", "Function"],
+        "rows": [
+          ["Cornea", "Refracts light"],
+          ["Iris", "Controls how much light enters the pupil"],
+          ["Pupil", "Hole through which light enters"],
+          ["Lens", "Focuses light on to the retina"],
+          ["Retina", "Contains light receptors, some sensitive to different colours"],
+          ["Optic nerve", "Carries impulses to the brain"],
+          ["Blind spot", "No receptors; where the optic nerve leaves"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Rods and cones",
+        "headers": ["Feature", "Rods", "Cones"],
+        "rows": [
+          ["Sensitivity to light", "High: work in dim light", "Lower: need bright light"],
+          ["Colour vision", "No", "Yes: three kinds, absorbing different colours"],
+          ["Main use", "Night vision", "Colour and detailed vision"],
+          ["At the fovea", "None", "Most densely packed"],
+          ["Rest of retina", "Most numerous", "Fewer, very few at edges"],
+          ["At the blind spot", "None", "None"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-pupil-accommodation": [
+      {
+        "title": "The pupil reflex",
+        "headers": ["Light intensity", "Pupil diameter", "Circular muscles (Supplement)", "Radial muscles (Supplement)", "Why it helps"],
+        "rows": [
+          ["Bright", "Decreases (constricts)", "Contract", "Relax", "Protects the retina"],
+          ["Dim", "Increases (dilates)", "Relax", "Contract", "More light reaches the retina"]
+        ],
+        "tier": "core",
+        "note": "The muscle columns are Supplement content."
+      },
+      {
+        "title": "Accommodation",
+        "headers": ["Feature", "Near object", "Distant object"],
+        "rows": [
+          ["Ciliary muscles", "Contract", "Relax"],
+          ["Suspensory ligaments", "Slacken", "Tighten"],
+          ["Lens shape", "Thicker, more rounded", "Thinner"],
+          ["Refraction of light", "More", "Less"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-thermoregulation": [
+      {
+        "title": "Responses to changes in body temperature",
+        "headers": ["Response", "Too hot", "Too cold"],
+        "rows": [
+          ["Skin arterioles", "Vasodilation: widen", "Vasoconstriction: narrow"],
+          ["Sweating", "Increases", "Decreases"],
+          ["Shivering", "None", "Muscles contract, respiration releases heat"],
+          ["Hair erector muscles", "Relax, hairs lie flat", "Contract, hairs raised, trap air"],
+          ["Fatty tissue", "Insulates at all times", "Insulates at all times"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Skin structures in temperature control",
+        "headers": ["Structure", "Role"],
+        "rows": [
+          ["Hairs", "Trap a layer of air when raised"],
+          ["Hair erector muscles", "Raise the hairs"],
+          ["Sweat glands", "Secrete sweat"],
+          ["Receptors", "Detect temperature"],
+          ["Sensory neurones", "Carry impulses to the brain"],
+          ["Blood vessels", "Change blood flow near the surface"],
+          ["Fatty tissue", "Insulation"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-blood-glucose": [
+      {
+        "title": "Controlling blood glucose",
+        "headers": ["Blood glucose", "Hormone from pancreas", "Effect in liver", "Result"],
+        "rows": [
+          ["Too high", "Insulin", "Glucose converted to glycogen", "Concentration decreases"],
+          ["Too low", "Glucagon", "Glycogen converted to glucose", "Concentration increases"]
+        ],
+        "tier": "supplement",
+        "note": "Core: insulin decreases blood glucose concentration."
+      },
+      {
+        "title": "Treating Type 1 diabetes",
+        "headers": ["Measure", "Why"],
+        "rows": [
+          ["Insulin injections", "Replace the insulin the pancreas does not make"],
+          ["Monitoring blood glucose", "Shows how much insulin is needed"],
+          ["Controlling carbohydrate in the diet", "Limits rises in blood glucose"],
+          ["Planning exercise", "Exercise lowers blood glucose"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-hormones": [
+      {
+        "title": "Nervous and hormonal control compared",
+        "headers": ["Feature", "Nervous control", "Hormonal control"],
+        "rows": [
+          ["Signal", "Electrical impulses", "Chemicals (hormones)"],
+          ["Carried", "Along neurones", "In the blood"],
+          ["Speed of action", "Faster", "Slower"],
+          ["Duration of effect", "Shorter-lasting", "Longer-lasting"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Effects of adrenaline",
+        "headers": ["Effect", "How it helps in fight or flight", "Tier"],
+        "rows": [
+          ["Increased breathing rate", "More oxygen into the blood", "Core"],
+          ["Increased heart rate", "Oxygen and glucose reach muscles faster", "Core"],
+          ["Increased pupil diameter", "More light enters the eyes", "Core"],
+          ["Increased blood glucose concentration", "More glucose for muscle respiration", "Supplement"]
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t14": [
+      {
+        "kind": "flow",
+        "title": "The response pathway",
+        "caption": "The general sequence by which a stimulus leads to a response.",
+        "tier": "core",
+        "steps": ["Stimulus", "Receptor", "Coordinator", "Effector", "Response"]
+      }
+    ],
+    "lesson-t14-detail-nerves": [
+      {
+        "kind": "gis",
+        "key": "reflex",
+        "title": "A reflex arc",
+        "caption": "The receptor, sensory, relay and motor neurones and effector in a simple reflex arc.",
+        "tier": "core"
+      },
+      {
+        "kind": "compare",
+        "title": "Reflex and voluntary actions",
+        "caption": "How a reflex action differs from a voluntary action.",
+        "tier": "core",
+        "left": { "title": "Reflex action", "items": ["Automatic", "Rapid", "No conscious decision"] },
+        "right": { "title": "Voluntary action", "items": ["Conscious decision", "Slower", "Can vary"] }
+      }
+    ],
+    "lesson-t14-detail-hormones": [
+      {
+        "kind": "compare",
+        "title": "Nervous and hormonal control",
+        "caption": "Nervous control is faster and shorter-lasting; hormonal control is slower and longer-lasting.",
+        "tier": "core",
+        "left": { "title": "Nervous", "items": ["Electrical impulses", "Along neurones", "Fast", "Short-lasting"] },
+        "right": { "title": "Hormonal", "items": ["Chemicals in blood", "Slower", "Longer-lasting"] }
+      }
+    ],
+    "lesson-t14-detail-feedback": [
+      {
+        "kind": "cycle",
+        "title": "Negative feedback",
+        "caption": "A change away from the set point is detected and reversed, returning the level to normal.",
+        "tier": "supplement",
+        "steps": ["Change from set point", "Change detected", "Effectors respond", "Change reversed", "Back to set point"]
+      },
+      {
+        "kind": "gis",
+        "key": "synapse",
+        "title": "A synapse",
+        "caption": "Vesicles of neurotransmitter, the synaptic gap and receptor proteins on the next neurone.",
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-auxins": [
+      {
+        "kind": "compare",
+        "title": "Tropisms of shoots and roots",
+        "caption": "The usual directions of growth of shoots and roots in response to light and gravity.",
+        "tier": "core",
+        "left": { "title": "Shoot", "items": ["Towards light", "Away from gravity"] },
+        "right": { "title": "Root", "items": ["Towards gravity", "Usually away from light"] }
+      },
+      {
+        "kind": "flow",
+        "title": "How auxin bends a shoot",
+        "caption": "Auxin made in the tip collects on the shaded side and stimulates cell elongation there.",
+        "tier": "supplement",
+        "steps": ["Auxin made in tip", "Diffuses from tip", "Collects on shaded side", "Cells elongate more", "Shoot bends to light"]
+      }
+    ],
+    "lesson-gis-y11-nervous-system": [
+      {
+        "kind": "parts",
+        "title": "Parts of the nervous system",
+        "caption": "The main parts of the mammalian nervous system and the job of each.",
+        "tier": "core",
+        "items": [
+          ["Brain", "Coordinates and regulates"],
+          ["Spinal cord", "Links brain and nerves"],
+          ["Nerves", "Bundles of neurones"],
+          ["Sensory neurone", "Receptor to CNS"],
+          ["Relay neurone", "Links neurones in CNS"],
+          ["Motor neurone", "CNS to effector"]
+        ]
+      }
+    ],
+    "lesson-gis-y11-reflex-synapse": [
+      {
+        "kind": "flow",
+        "title": "The reflex arc",
+        "caption": "The pathway of impulses in a simple reflex arc.",
+        "tier": "core",
+        "steps": ["Receptor", "Sensory neurone", "Relay neurone", "Motor neurone", "Effector"]
+      },
+      {
+        "kind": "gis",
+        "key": "synapse",
+        "title": "Structure of a synapse",
+        "caption": "A synapse with vesicles, neurotransmitter, the synaptic gap and receptor proteins.",
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-eye": [
+      {
+        "kind": "gis",
+        "key": "eye",
+        "title": "The human eye",
+        "caption": "The cornea, iris, pupil, lens, retina, fovea, optic nerve and blind spot.",
+        "tier": "core"
+      },
+      {
+        "kind": "graph",
+        "title": "Cones across the retina",
+        "caption": "Cones are most densely packed at the fovea and become fewer towards the edges of the retina.",
+        "tier": "supplement",
+        "x": "Position across retina",
+        "y": "Number of cones",
+        "shape": "peak",
+        "marks": [[0.5, "Fovea"], [0.05, "Edge of retina"]]
+      }
+    ],
+    "lesson-gis-y11-pupil-accommodation": [
+      {
+        "kind": "graph",
+        "title": "Pupil diameter and light",
+        "caption": "As light intensity increases, the pupil reflex makes the pupil diameter smaller.",
+        "tier": "core",
+        "x": "Light intensity",
+        "y": "Pupil diameter",
+        "shape": "fall",
+        "marks": [[0.15, "Dim: dilated"], [0.85, "Bright: constricted"]]
+      },
+      {
+        "kind": "compare",
+        "title": "Accommodation",
+        "caption": "Changes in the ciliary muscles, suspensory ligaments and lens for near and distant objects.",
+        "tier": "supplement",
+        "left": { "title": "Near object", "items": ["Ciliary muscles contract", "Ligaments slacken", "Lens thicker", "More refraction"] },
+        "right": { "title": "Distant object", "items": ["Ciliary muscles relax", "Ligaments tighten", "Lens thinner", "Less refraction"] }
+      }
+    ],
+    "lesson-gis-y11-thermoregulation": [
+      {
+        "kind": "gis",
+        "key": "skin",
+        "title": "Section through the skin",
+        "caption": "Hairs, hair erector muscles, sweat glands, receptors, sensory neurones, blood vessels and fatty tissue.",
+        "tier": "supplement"
+      },
+      {
+        "kind": "cycle",
+        "title": "Cooling down by negative feedback",
+        "caption": "When body temperature rises, the brain triggers responses that bring it back to the set point.",
+        "tier": "supplement",
+        "steps": ["Temperature rises", "Brain detects rise", "Sweating and vasodilation", "Temperature falls", "Back to 37 °C"]
+      }
+    ],
+    "lesson-gis-y11-blood-glucose": [
+      {
+        "kind": "graph",
+        "title": "Blood glucose after a meal",
+        "caption": "Blood glucose rises after a meal and insulin brings it back down towards normal.",
+        "tier": "core",
+        "x": "Time after meal",
+        "y": "Blood glucose concentration",
+        "shape": "peak",
+        "marks": [[0.3, "Insulin secreted"], [0.85, "Back to normal"]]
+      },
+      {
+        "kind": "flow",
+        "title": "Lowering high blood glucose",
+        "caption": "The sequence by which insulin and the liver reduce a high blood glucose concentration.",
+        "tier": "supplement",
+        "steps": ["Blood glucose rises", "Pancreas secretes insulin", "Liver: glucose to glycogen", "Blood glucose falls"]
+      }
+    ],
+    "lesson-gis-y11-hormones": [
+      {
+        "kind": "flow",
+        "title": "Adrenaline in fight or flight",
+        "caption": "How adrenaline from the adrenal glands prepares the body for action.",
+        "tier": "core",
+        "steps": ["Fright or danger", "Adrenal glands secrete adrenaline", "Carried in blood", "Heart and breathing faster", "Pupils widen"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t14": ["stimulus", "receptor", "coordinator", "effector", "electrical impulses", "neurones", "hormones", "homeostasis", "tropisms", "internal environment"],
+    "lesson-t14-detail-nerves": ["central nervous system", "spinal cord", "receptor", "effector", "electrical impulses", "reflex", "sensory neurone", "relay neurone", "motor neurone", "sense organs", "voluntary", "optic nerve"],
+    "lesson-t14-detail-hormones": ["hormone", "gland", "target organs", "adrenaline", "adrenal glands", "insulin", "pancreas", "testosterone", "oestrogen", "homeostasis", "tropism", "positive phototropism", "negative gravitropism"],
+    "lesson-t14-detail-feedback": ["synapse", "neurotransmitter", "accommodation", "ciliary muscles", "suspensory ligaments", "negative feedback", "set point", "glucagon", "glycogen", "Type 1 diabetes", "vasoconstriction", "auxin", "cell elongation"],
+    "lesson-gis-y10-auxins": ["gravitropism", "phototropism", "auxin", "shoot tip", "cell elongation", "shaded side", "clinostat", "positive phototropism", "negative gravitropism", "positive gravitropism", "chemical control"],
+    "lesson-gis-y11-nervous-system": ["electrical impulses", "neurones", "central nervous system", "peripheral nervous system", "brain", "spinal cord", "sensory neurones", "relay neurones", "motor neurones", "effectors", "coordinates", "regulates"],
+    "lesson-gis-y11-reflex-synapse": ["reflex action", "automatically", "rapidly", "receptor", "sensory neurone", "relay neurone", "motor neurone", "effector", "synapse", "vesicles", "neurotransmitter", "synaptic gap", "receptor proteins", "one direction"],
+    "lesson-gis-y11-eye": ["sense organs", "receptor cells", "cornea", "iris", "pupil", "lens", "retina", "optic nerve", "blind spot", "rods", "cones", "fovea"],
+    "lesson-gis-y11-pupil-accommodation": ["pupil reflex", "pupil diameter", "light intensity", "circular muscles", "radial muscles", "antagonistic", "accommodation", "ciliary muscles", "suspensory ligaments", "refraction", "constricts", "dilates"],
+    "lesson-gis-y11-thermoregulation": ["homeostasis", "negative feedback", "set point", "hypothalamus", "sweat glands", "evaporates", "vasodilation", "vasoconstriction", "arterioles", "shivering", "hair erector muscles", "fatty tissue", "insulation"],
+    "lesson-gis-y11-blood-glucose": ["insulin", "glucagon", "glycogen", "pancreas", "liver", "blood glucose concentration", "Type 1 diabetes", "injecting insulin", "monitoring blood glucose", "carbohydrate", "respiration"],
+    "lesson-gis-y11-hormones": ["hormone", "gland", "target organs", "adrenaline", "adrenal glands", "pancreas", "insulin", "testosterone", "oestrogen", "fight or flight", "heart rate", "breathing rate", "pupil diameter", "blood glucose concentration"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y11-eye",
+      "title": "How the eye detects light",
+      "scenes": [
+        { "kind": "title", "say": "The eye is a sense organ: a group of receptor cells that respond to one specific stimulus, which is light.", "title": "The eye", "sub": "From light to impulses" },
+        { "kind": "flow", "say": "Light passes through the cornea, which refracts it, and then through the pupil. The lens focuses the light on to the retina at the back of the eye.", "steps": ["Cornea", "Pupil", "Lens", "Retina"] },
+        { "kind": "list", "say": "The iris controls how much light enters through the pupil. The retina contains the light receptors, and the optic nerve carries impulses to the brain.", "items": ["Iris: controls light entry", "Retina: light receptors", "Optic nerve: to brain"] },
+        { "kind": "list", "say": "Where the optic nerve leaves the eye there are no light receptors at all. Light falling there cannot be detected, so this place is the blind spot.", "items": ["Optic nerve leaves", "No receptors", "Light not detected"] },
+        { "kind": "compare", "say": "Extended learners compare the two receptors. Rods are more sensitive to light and give night vision. Three kinds of cones absorb different colours and give colour vision.", "left": { "title": "Rods", "items": ["Very sensitive", "Night vision", "No colour"] }, "right": { "title": "Cones", "items": ["Three kinds", "Colour vision", "Need bright light"] } },
+        { "kind": "graph", "say": "Cones are most densely packed at the fovea and become fewer away from it. Rods are absent from the fovea but common over the rest of the retina.", "x": "Position across retina", "y": "Number of cones", "shape": "peak", "marks": [[0.5, "Fovea"]] },
+        { "kind": "list", "say": "The fovea lies almost opposite the lens. Its tightly packed cones give the sharpest, most detailed colour vision, so we turn our eyes to place images there.", "items": ["Opposite the lens", "Most cones, no rods", "Sharpest colour vision"] },
+        { "kind": "list", "say": "So the cornea and lens refract light, the retina detects it, and the optic nerve carries impulses to the brain, which interprets them.", "items": ["Cornea and lens refract", "Retina detects", "Optic nerve to brain"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-thermoregulation",
+      "title": "Keeping body temperature steady",
+      "scenes": [
+        { "kind": "title", "say": "Mammals keep their internal body temperature close to a set point. In humans this is about thirty-seven degrees Celsius, which suits the body's enzymes.", "title": "Keeping body temperature steady", "sub": "Homeostasis in the skin" },
+        { "kind": "cycle", "say": "Temperature control uses negative feedback. A rise or fall away from the set point is detected by the brain, and responses bring the temperature back.", "steps": ["Change from set point", "Brain detects", "Effectors respond", "Back to set point"] },
+        { "kind": "list", "say": "The skin contains the structures that do the work: sweat glands, hair erector muscles, blood vessels, fatty tissue, and receptors with their sensory neurones.", "items": ["Sweat glands", "Hair erector muscles", "Blood vessels", "Fatty tissue", "Receptors"] },
+        { "kind": "flow", "say": "When the body is too hot, sweat glands secrete more sweat. As the sweat evaporates from the skin, it transfers heat away and cools the body.", "steps": ["Too hot", "More sweat secreted", "Sweat evaporates", "Skin cooled"] },
+        { "kind": "compare", "say": "Arterioles supplying the skin capillaries change width. Vasodilation sends more blood near the surface, so more heat is lost. Vasoconstriction reduces that flow, so less heat is lost.", "left": { "title": "Vasodilation", "items": ["Arterioles widen", "More blood near surface", "More heat lost"] }, "right": { "title": "Vasoconstriction", "items": ["Arterioles narrow", "Less blood near surface", "Less heat lost"] } },
+        { "kind": "list", "say": "When the body is too cold, muscles shiver, and their respiration releases heat. Raised hairs trap a layer of air, and fatty tissue insulates the body.", "items": ["Shivering", "Hairs raised", "Fatty tissue insulates"] },
+        { "kind": "graph", "say": "During exercise, body temperature rises a little above the set point. Sweating and vasodilation then bring it back, so the line rises and falls back towards normal.", "x": "Time", "y": "Body temperature", "shape": "peak", "marks": [[0.2, "Exercise starts"], [0.5, "Sweating increases"]] },
+        { "kind": "list", "say": "So the brain detects changes, sweating and vasodilation cool the body, and shivering, vasoconstriction and insulation keep heat in.", "items": ["Brain detects", "Cooling responses", "Warming responses"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-auxins",
+      "title": "Plants that bend",
+      "scenes": [
+        { "kind": "title", "say": "Plants cannot move towards light, but they can grow towards it. Growth responses to the direction of a stimulus are called tropisms.", "title": "Plants that bend", "sub": "Tropisms and auxin" },
+        { "kind": "compare", "say": "Phototropism is a response to the direction of light, and gravitropism is a response to gravity. Shoots grow towards light and away from gravity; roots grow towards gravity.", "left": { "title": "Shoot", "items": ["Towards light", "Away from gravity"] }, "right": { "title": "Root", "items": ["Towards gravity"] } },
+        { "kind": "list", "say": "To investigate phototropism, grow seedlings in a box lit from one side, with a control group lit evenly. Keep the species, water and temperature the same.", "items": ["Light from one side", "Evenly lit control", "Other variables constant"] },
+        { "kind": "compare", "say": "For gravitropism, a clinostat slowly rotates seedlings so that gravity acts on all sides equally. These seedlings grow straight, while stationary ones bend.", "left": { "title": "Stationary", "items": ["Root bends down", "Shoot bends up"] }, "right": { "title": "Clinostat", "items": ["Grows straight", "No bending"] } },
+        { "kind": "flow", "say": "Extended learners explain the mechanism. Auxin is made in the shoot tip and diffuses back through the shoot. Light from one side makes it collect on the shaded side.", "steps": ["Auxin made in tip", "Diffuses from tip", "Collects on shaded side"] },
+        { "kind": "flow", "say": "Auxin stimulates cell elongation. Cells on the shaded side grow longer than cells on the lit side, so the shoot curves towards the light.", "steps": ["More auxin", "Cells elongate more", "Shoot bends to light"] },
+        { "kind": "bars", "say": "In this example data, intact shoots bent strongly towards one-sided light, but shoots with the tip removed or covered did not bend at all.", "items": [["Intact", 40], ["Tip removed", 0], ["Tip covered", 0]], "unit": "degrees of bending (example)" },
+        { "kind": "list", "say": "So tropisms show chemical control of plant growth: auxin is made in the tip, becomes unequally distributed, and stimulates cells to elongate.", "items": ["Made in tip", "Unequal distribution", "Cell elongation"] }
+      ]
+    }
+  ]
+}

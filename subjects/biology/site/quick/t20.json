@@ -1,0 +1,62 @@
+{
+  "topic": "t20",
+  "subtopics": {
+    "20.1": {
+      "points": [
+        { "t": "Agricultural machinery lets farmers use larger areas of land and work more efficiently.", "tier": "core", "obj": ["20.1.1"] },
+        { "t": "Chemical fertilisers supply mineral ions such as nitrate to improve yields; insecticides kill insect pests to improve quality and yield.", "tier": "core", "obj": ["20.1.1"] },
+        { "t": "Herbicides kill weeds to reduce competition with crops for light, water and ions; selective breeding improves production by crop plants and livestock.", "tier": "core", "obj": ["20.1.1"] },
+        { "t": "A monoculture is a large area growing a single crop: it is efficient to plant, treat and harvest by machine, giving high yields and cheaper food.", "tier": "core", "obj": ["20.1.2"] },
+        { "t": "Monocultures reduce biodiversity, let pests and diseases spread quickly, use up particular soil minerals and often need heavy use of pesticides and fertilisers.", "tier": "core", "obj": ["20.1.2"] },
+        { "t": "Intensive livestock production keeps many animals indoors in limited space with controlled food and temperature, so meat, eggs or milk are produced cheaply and efficiently.", "tier": "core", "obj": ["20.1.3"] },
+        { "t": "Its disadvantages include poor animal welfare, rapid spread of disease, heavy antibiotic use, pollution from animal waste, and large amounts of crop food and energy used.", "tier": "core", "obj": ["20.1.3"] }
+      ],
+      "terms": ["fertilisers", "insecticides", "herbicides", "selective breeding", "monoculture", "intensive livestock production", "biodiversity"],
+      "watch": "Herbicides kill weeds and insecticides kill insects: do not mix them up. Fertilisers add mineral ions; they are not food for the plant."
+    },
+    "20.2": {
+      "points": [
+        { "t": "Biodiversity is the number of different species that live in an area.", "tier": "core", "obj": ["20.2.1"] },
+        { "t": "Habitats are destroyed to provide more land for housing, crop plant production and livestock production.", "tier": "core", "obj": ["20.2.2"] },
+        { "t": "Extraction of natural resources, such as timber, metal ores and fossil fuels, and freshwater and marine pollution also destroy habitats.", "tier": "core", "obj": ["20.2.2"] },
+        { "t": "Through altering food webs and food chains, for example by removing or adding a species, humans can have a negative impact on habitats.", "tier": "core", "obj": ["20.2.3"] },
+        { "t": "Deforestation reduces biodiversity and can cause extinction, because many species lose their habitat and food sources.", "tier": "core", "obj": ["20.2.4"] },
+        { "t": "Without tree roots to hold it, soil is washed or blown away (loss of soil), and less water is absorbed, so flooding becomes more likely.", "tier": "core", "obj": ["20.2.4"] },
+        { "t": "Deforestation increases carbon dioxide in the atmosphere, because fewer trees remove it by photosynthesis and burning or decaying wood releases it.", "tier": "core", "obj": ["20.2.4"] }
+      ],
+      "terms": ["biodiversity", "habitat", "food webs", "deforestation", "extinction", "soil", "flooding", "carbon dioxide"],
+      "watch": "Deforestation raises carbon dioxide for two reasons, less photosynthesis and release from burning or decay. Give both, not just one."
+    },
+    "20.3": {
+      "points": [
+        { "t": "Untreated sewage and excess fertiliser washed into rivers and lakes add nitrates and phosphates, causing rapid growth of algae and a loss of oxygen.", "tier": "core", "obj": ["20.3.1"] },
+        { "t": "Untreated sewage also carries pathogens and organic matter; bacteria decomposing it use up the oxygen, so fish and other animals die.", "tier": "core", "obj": ["20.3.1"] },
+        { "t": "Non-biodegradable plastics are not broken down by decomposers, so they persist in the environment for a very long time.", "tier": "core", "obj": ["20.3.2"] },
+        { "t": "In water, animals get tangled in plastic or swallow it and starve; on land, plastic litter harms animals, fills landfill and can release toxic chemicals.", "tier": "core", "obj": ["20.3.2"] },
+        { "t": "Carbon dioxide comes from burning fossil fuels and from deforestation; methane comes from cattle, rice fields and decaying waste in landfill.", "tier": "core", "obj": ["20.3.3"] },
+        { "t": "These greenhouse gases trap more heat in the atmosphere, causing the enhanced greenhouse effect, global warming and climate change.", "tier": "core", "obj": ["20.3.3"] },
+        { "t": "Climate change can melt ice caps, raise sea levels, cause more extreme weather, floods and droughts, and change where species can live.", "tier": "core", "obj": ["20.3.3"] },
+        { "t": "Eutrophication: increased availability of nitrate and other ions causes increased growth of producers such as algae, which block light so plants below die.", "tier": "supplement", "obj": ["20.3.4"] },
+        { "t": "Dead producers mean increased decomposition; increased aerobic respiration by decomposers reduces dissolved oxygen, so organisms requiring dissolved oxygen in the water, such as fish, die.", "tier": "supplement", "obj": ["20.3.4"] }
+      ],
+      "terms": ["untreated sewage", "fertiliser", "non-biodegradable", "methane", "enhanced greenhouse effect", "climate change", "eutrophication", "dissolved oxygen"],
+      "watch": "In eutrophication the oxygen is used up by decomposers respiring, not by the living algae, which actually produce oxygen by photosynthesis."
+    },
+    "20.4": {
+      "points": [
+        { "t": "A sustainable resource is one which is produced as rapidly as it is removed from the environment so that it does not run out.", "tier": "core", "obj": ["20.4.1"] },
+        { "t": "Some resources, such as forests and fish stocks, can be conserved and managed sustainably.", "tier": "core", "obj": ["20.4.2"] },
+        { "t": "Organisms become endangered or extinct because of climate change, habitat destruction, hunting, overharvesting, pollution and introduced species.", "tier": "core", "obj": ["20.4.3"] },
+        { "t": "Endangered species are conserved by monitoring and protecting species and their habitats, and by education so people understand why they matter.", "tier": "core", "obj": ["20.4.4"] },
+        { "t": "Captive breeding programmes breed animals in zoos to release into the wild; seed banks store plant seeds so species can be regrown if lost.", "tier": "core", "obj": ["20.4.4"] },
+        { "t": "Forests are conserved by education, protected areas where logging is banned, quotas limiting how much timber is cut, and replanting trees to replace those felled.", "tier": "supplement", "obj": ["20.4.5"] },
+        { "t": "Fish stocks are conserved by education, closed seasons during breeding, protected areas, quotas, monitoring, and controlled net types and mesh sizes so young fish escape.", "tier": "supplement", "obj": ["20.4.6"] },
+        { "t": "Conservation programmes maintain or increase biodiversity, reduce extinction, protect vulnerable ecosystems and maintain ecosystem functions such as nutrient cycling and providing food, drugs, fuel and genes.", "tier": "supplement", "obj": ["20.4.7"] },
+        { "t": "Artificial insemination (AI) puts sperm from a chosen male into a female; in vitro fertilisation (IVF) fertilises eggs outside the body and places the embryos in a female.", "tier": "supplement", "obj": ["20.4.8"] },
+        { "t": "If a population becomes very small, genetic variation is reduced, so the species is less able to adapt to change or survive a new disease.", "tier": "supplement", "obj": ["20.4.9"] }
+      ],
+      "terms": ["sustainable resource", "endangered", "captive breeding", "seed banks", "quotas", "biodiversity", "artificial insemination", "genetic variation"],
+      "watch": "A larger mesh size, not a smaller one, conserves fish because young fish escape to breed. Captive breeding fails unless released animals have a protected habitat."
+    }
+  }
+}

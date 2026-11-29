@@ -1,0 +1,1265 @@
+{
+ "topic": "t03",
+ "objectives": {
+  "3.1.1": [
+   "lesson-t03",
+   "lesson-t03-detail-diffusion",
+   "lesson-gis-y10-diffusion"
+  ],
+  "3.1.2": [
+   "lesson-t03-detail-diffusion",
+   "lesson-gis-y10-diffusion"
+  ],
+  "3.1.3": [
+   "lesson-t03-detail-diffusion",
+   "lesson-gis-y10-diffusion",
+   "lesson-t03"
+  ],
+  "3.1.4": [
+   "lesson-t03-detail-diffusion",
+   "lesson-gis-y10-diffusion"
+  ],
+  "3.1.5": [
+   "lesson-t03-detail-diffusion",
+   "lesson-gis-y10-diffusion"
+  ],
+  "3.2.1": [
+   "lesson-t03-detail-osmosis-core",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.2.2": [
+   "lesson-t03",
+   "lesson-t03-detail-osmosis-core",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.2.3": [
+   "lesson-t03-detail-osmosis-core",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.2.4": [
+   "lesson-t03-detail-osmosis-core",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.2.5": [
+   "lesson-t03-detail-osmosis-core",
+   "lesson-gis-y10-osmosis",
+   "lesson-osmosis"
+  ],
+  "3.2.6": [
+   "lesson-t03-detail-osmosis-core",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.2.7": [
+   "lesson-osmosis",
+   "lesson-t03-detail-water-potential",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.2.8": [
+   "lesson-osmosis",
+   "lesson-t03-detail-water-potential",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.2.9": [
+   "lesson-t03-detail-water-potential",
+   "lesson-osmosis",
+   "lesson-gis-y10-osmosis"
+  ],
+  "3.3.1": [
+   "lesson-t03",
+   "lesson-t03-detail-active",
+   "lesson-gis-y10-active-transport"
+  ],
+  "3.3.2": [
+   "lesson-t03-detail-carriers",
+   "lesson-t03-detail-active",
+   "lesson-gis-y10-active-transport"
+  ],
+  "3.3.3": [
+   "lesson-t03-detail-carriers",
+   "lesson-gis-y10-active-transport"
+  ]
+ },
+ "notes": {
+  "lesson-t03-detail-osmosis-core": [
+   {
+    "h": "Water as a solvent in digestion, excretion and transport",
+    "tier": "core",
+    "obj": [
+     "3.2.1"
+    ],
+    "p": [
+     "Many substances dissolve in water, and this makes water essential for three processes named in the syllabus. In digestion, enzymes act on food in solution, and the small, soluble products, such as glucose and amino acids, can be absorbed into the blood only once they are dissolved. Digestive juices, such as saliva, are mostly water.",
+     "In excretion, water dissolves urea and excess ions so that the kidneys can remove them from the body in urine. In transport, blood plasma is mostly water and carries dissolved glucose, amino acids, mineral ions, hormones, urea and carbon dioxide around the body. In plants, xylem carries water with dissolved mineral ions up from the roots, and phloem carries dissolved sucrose and amino acids. In each case a substance can be moved only because it is dissolved in water."
+    ]
+   }
+  ],
+  "lesson-gis-y10-diffusion": [
+   {
+    "h": "Investigating concentration gradient and distance",
+    "tier": "core",
+    "obj": [
+     "3.1.5"
+    ],
+    "p": [
+     "Temperature and surface area are the factors most often tested, but concentration gradient and distance can be investigated with the same agar method. The agar is made up with a dilute alkali and an indicator such as phenolphthalein, which is pink in alkali and colourless in acid. When a block of this agar is placed in dilute hydrochloric acid, the acid diffuses in and the agar loses its colour.",
+     "To test concentration gradient, place identical cubes in a range of acid concentrations and time how long each takes to become colourless: the more concentrated the acid, the steeper the gradient and the shorter the time. To test distance, set the agar in a long tube, add acid at one end and record when the colour change reaches marks at measured distances. Each extra millimetre takes longer than the one before, which is why diffusion is fast only over short distances. Keep the temperature, the volume of acid and the agar recipe the same."
+    ]
+   }
+  ],
+  "lesson-t03-detail-diffusion": [
+   {
+    "h": "Diffusion of dissolved substances",
+    "tier": "core",
+    "obj": [
+     "3.1.3",
+     "3.1.4"
+    ],
+    "p": [
+     "Diffusion moves dissolved substances, called solutes, as well as gases. Glucose diffuses from blood plasma into respiring cells, such as muscle cells, because these cells use glucose and keep its concentration inside them low. Urea, made in liver cells, diffuses out of them into the blood, where its concentration is lower, and is carried to the kidneys. In the small intestine, digested food molecules such as glucose diffuse into the blood in the villi while their concentration in the gut is higher.",
+     "In the placenta, oxygen and glucose diffuse from the blood of the mother into the blood of the fetus, while carbon dioxide and urea diffuse the other way. All of these movements are passive: no energy from respiration is used. The direction depends only on where each substance is more concentrated, and blood flow helps to keep the gradient steep by carrying substances away."
+    ]
+   }
+  ],
+  "lesson-gis-y10-osmosis": [
+   {
+    "h": "Observing plant cells in different solutions",
+    "tier": "core",
+    "obj": [
+     "3.2.5"
+    ],
+    "p": [
+     "The effect of solutions on plant tissue can be seen under a microscope as well as by weighing. Thin strips of red onion epidermis work well, because the coloured cell sap shows the size of the vacuole. Mount one strip in distilled water and another in a concentrated salt or sucrose solution, then observe both after a few minutes.",
+     "Cells in water look full: the coloured vacuole is large and the cytoplasm is pressed against the cell wall. Cells in the concentrated solution have lost water by osmosis, so the coloured vacuole becomes smaller and darker, and in many cells the cytoplasm and membrane shrink away from the wall, leaving a gap. The cell walls keep roughly the same shape throughout. Draw one cell from each slide and label the wall, the membrane and the vacuole. If a shrunken cell is then placed back in water, it can take up water and look full again."
+    ]
+   }
+  ],
+  "lesson-t03-detail-water-potential": [
+   {
+    "h": "Osmosis and water balance in animals",
+    "tier": "supplement",
+    "obj": [
+     "3.2.9"
+    ],
+    "p": [
+     "Water potential differences also control the movement of water in animals. The small intestine and the colon absorb water from the gut contents into the blood by osmosis, because dissolved nutrients and ions are absorbed too, lowering the water potential of the tissues and blood. In the kidneys, much of the water filtered out of the blood is reabsorbed into the blood by osmosis, so that it is not lost in urine.",
+     "Body cells are surrounded by tissue fluid formed from blood plasma, so the water potential of plasma must stay close to that of the cells. If it rose too high, water would enter the cells by osmosis and they could swell and burst; if it fell too low, cells would lose water and shrink. Water gained by drinking and water lost in urine and sweat are balanced to prevent this. Animal cells have no cell wall, so they cannot resist swelling as plant cells do."
+    ]
+   }
+  ]
+ },
+ "tables": {
+  "lesson-t03": [
+   {
+    "title": "Three ways substances cross membranes",
+    "tier": "core",
+    "headers": [
+     "Process",
+     "What moves",
+     "Direction",
+     "Energy from respiration?",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Diffusion",
+      "particles, such as gases and solutes",
+      "higher to lower concentration",
+      "No",
+      "oxygen into the blood"
+     ],
+     [
+      "Osmosis",
+      "water, through a partially permeable membrane",
+      "dilute to concentrated solution",
+      "No",
+      "water into a root hair cell"
+     ],
+     [
+      "Active transport",
+      "particles, such as mineral ions",
+      "lower to higher concentration",
+      "Yes",
+      "nitrate into a root hair cell"
+     ]
+    ]
+   }
+  ],
+  "lesson-osmosis": [
+   {
+    "title": "Potato cylinders in sucrose solutions (example data)",
+    "tier": "supplement",
+    "headers": [
+     "Sucrose concentration / mol per dm³",
+     "Initial mass / g",
+     "Final mass / g",
+     "Change in mass / %"
+    ],
+    "rows": [
+     [
+      "0.0",
+      "5.0",
+      "5.5",
+      "+10.0"
+     ],
+     [
+      "0.2",
+      "5.0",
+      "5.2",
+      "+4.0"
+     ],
+     [
+      "0.4",
+      "5.0",
+      "4.9",
+      "−2.0"
+     ],
+     [
+      "0.6",
+      "5.0",
+      "4.6",
+      "−8.0"
+     ],
+     [
+      "0.8",
+      "5.0",
+      "4.3",
+      "−14.0"
+     ]
+    ],
+    "note": "Example data: no net change at about 0.33 mol per dm³, where the solution and the cells have the same water potential."
+   }
+  ],
+  "lesson-t03-detail-diffusion": [
+   {
+    "title": "Surface area and volume of cubes",
+    "tier": "core",
+    "headers": [
+     "Side / cm",
+     "Surface area / cm²",
+     "Volume / cm³",
+     "Surface area : volume"
+    ],
+    "rows": [
+     [
+      "1",
+      "6",
+      "1",
+      "6 : 1"
+     ],
+     [
+      "2",
+      "24",
+      "8",
+      "3 : 1"
+     ],
+     [
+      "3",
+      "54",
+      "27",
+      "2 : 1"
+     ],
+     [
+      "4",
+      "96",
+      "64",
+      "1.5 : 1"
+     ]
+    ]
+   },
+   {
+    "title": "Factors that affect the rate of diffusion",
+    "tier": "core",
+    "headers": [
+     "Factor",
+     "Change that speeds diffusion",
+     "Reason"
+    ],
+    "rows": [
+     [
+      "Surface area",
+      "larger",
+      "more particles can cross at once"
+     ],
+     [
+      "Temperature",
+      "higher",
+      "particles have more kinetic energy"
+     ],
+     [
+      "Concentration gradient",
+      "steeper",
+      "bigger difference in movement each way"
+     ],
+     [
+      "Distance",
+      "shorter",
+      "less far for particles to travel"
+     ]
+    ]
+   }
+  ],
+  "lesson-t03-detail-osmosis-core": [
+   {
+    "title": "Water as a solvent",
+    "tier": "core",
+    "headers": [
+     "Process",
+     "Dissolved substances",
+     "Why being dissolved matters"
+    ],
+    "rows": [
+     [
+      "Digestion",
+      "enzymes, soluble food products",
+      "products absorbed into blood"
+     ],
+     [
+      "Excretion",
+      "urea, excess ions",
+      "removed by kidneys in urine"
+     ],
+     [
+      "Transport in blood",
+      "glucose, ions, urea, carbon dioxide",
+      "carried in plasma"
+     ],
+     [
+      "Transport in plants",
+      "mineral ions; sucrose, amino acids",
+      "carried in xylem and phloem"
+     ]
+    ]
+   },
+   {
+    "title": "Dialysis tubing in water (example data)",
+    "tier": "core",
+    "headers": [
+     "Tubing contains",
+     "Start mass / g",
+     "End mass / g",
+     "Change / g"
+    ],
+    "rows": [
+     [
+      "Sugar solution",
+      "10.0",
+      "11.2",
+      "+1.2"
+     ],
+     [
+      "Water (control)",
+      "10.0",
+      "10.0",
+      "0.0"
+     ]
+    ],
+    "note": "Example data: net movement of water into the tubing containing sugar solution, by osmosis."
+   }
+  ],
+  "lesson-t03-detail-water-potential": [
+   {
+    "title": "A plant cell in different solutions",
+    "tier": "supplement",
+    "headers": [
+     "Solution outside the cell",
+     "Net water movement",
+     "State of the cell",
+     "Turgor pressure"
+    ],
+    "rows": [
+     [
+      "Higher water potential, e.g. pure water",
+      "into the cell",
+      "turgid",
+      "high"
+     ],
+     [
+      "Same water potential",
+      "no net movement",
+      "unchanged",
+      "unchanged"
+     ],
+     [
+      "Slightly lower water potential",
+      "out of the cell",
+      "flaccid",
+      "low"
+     ],
+     [
+      "Much lower water potential",
+      "out of the cell",
+      "plasmolysed",
+      "none"
+     ]
+    ]
+   }
+  ],
+  "lesson-t03-detail-active": [
+   {
+    "title": "Ion uptake by roots at different oxygen levels (example data)",
+    "tier": "core",
+    "headers": [
+     "Oxygen concentration / %",
+     "Rate of ion uptake / arbitrary units"
+    ],
+    "rows": [
+     [
+      "0",
+      "2"
+     ],
+     [
+      "5",
+      "9"
+     ],
+     [
+      "10",
+      "16"
+     ],
+     [
+      "15",
+      "21"
+     ],
+     [
+      "20",
+      "23"
+     ],
+     [
+      "25",
+      "23"
+     ]
+    ],
+    "note": "Example data: more oxygen allows more aerobic respiration, releasing more energy for active transport, until uptake levels off."
+   }
+  ],
+  "lesson-t03-detail-carriers": [
+   {
+    "title": "Active transport in different places",
+    "tier": "supplement",
+    "headers": [
+     "Where",
+     "Substance moved",
+     "Why it is needed"
+    ],
+    "rows": [
+     [
+      "Root hair cells",
+      "mineral ions, such as nitrate",
+      "soil solution is more dilute than the cell"
+     ],
+     [
+      "Small intestine lining",
+      "glucose",
+      "absorb glucose when little is left in the gut"
+     ],
+     [
+      "Nerve cells",
+      "ions",
+      "needed for nerve impulses"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-diffusion": [
+   {
+    "title": "Diffusion in organisms",
+    "tier": "core",
+    "headers": [
+     "Where",
+     "Substance",
+     "From",
+     "To"
+    ],
+    "rows": [
+     [
+      "Alveoli",
+      "oxygen",
+      "air in alveoli",
+      "blood"
+     ],
+     [
+      "Alveoli",
+      "carbon dioxide",
+      "blood",
+      "air in alveoli"
+     ],
+     [
+      "Leaf",
+      "carbon dioxide",
+      "air, through stomata",
+      "mesophyll cells"
+     ],
+     [
+      "Small intestine",
+      "digested food",
+      "gut",
+      "blood"
+     ],
+     [
+      "Body tissues",
+      "urea",
+      "cells",
+      "blood"
+     ]
+    ]
+   },
+   {
+    "title": "Agar cubes in acid at different temperatures (example data)",
+    "tier": "core",
+    "headers": [
+     "Temperature / °C",
+     "Mean time to lose colour / s"
+    ],
+    "rows": [
+     [
+      "20",
+      "120"
+     ],
+     [
+      "30",
+      "95"
+     ],
+     [
+      "40",
+      "75"
+     ],
+     [
+      "50",
+      "60"
+     ]
+    ],
+    "note": "Example data: a shorter time means faster diffusion at higher temperature."
+   }
+  ],
+  "lesson-gis-y10-active-transport": [
+   {
+    "title": "A root hair cell takes in two things",
+    "tier": "core",
+    "headers": [
+     "Substance",
+     "Process",
+     "Gradient",
+     "Energy from respiration?"
+    ],
+    "rows": [
+     [
+      "Water",
+      "osmosis",
+      "soil water more dilute than cell contents",
+      "No"
+     ],
+     [
+      "Mineral ions, such as nitrate",
+      "active transport",
+      "lower concentration in soil than in cell",
+      "Yes"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-osmosis": [
+   {
+    "title": "Potato cylinder lengths (example data)",
+    "tier": "core",
+    "headers": [
+     "Solution",
+     "Start length / mm",
+     "End length / mm",
+     "Texture"
+    ],
+    "rows": [
+     [
+      "Distilled water",
+      "50",
+      "53",
+      "firm"
+     ],
+     [
+      "Dilute sucrose",
+      "50",
+      "50",
+      "unchanged"
+     ],
+     [
+      "Concentrated sucrose",
+      "50",
+      "46",
+      "soft, bends easily"
+     ]
+    ]
+   },
+   {
+    "title": "Plant and animal cells compared",
+    "tier": "supplement",
+    "headers": [
+     "Solution",
+     "Plant cell",
+     "Red blood cell"
+    ],
+    "rows": [
+     [
+      "Pure water",
+      "turgid; the wall prevents bursting",
+      "swells and bursts"
+     ],
+     [
+      "Same water potential as cell",
+      "no change",
+      "no change"
+     ],
+     [
+      "Concentrated solution",
+      "flaccid, then plasmolysed",
+      "shrinks"
+     ]
+    ]
+   }
+  ]
+ },
+ "diagrams": {
+  "lesson-t03": [
+   {
+    "kind": "particles",
+    "tier": "core",
+    "mode": "diffusion",
+    "left": "Higher concentration",
+    "right": "Lower concentration",
+    "title": "Net movement by diffusion",
+    "caption": "Particles spread from where they are more concentrated to where they are less concentrated."
+   }
+  ],
+  "lesson-osmosis": [
+   {
+    "kind": "graph",
+    "tier": "supplement",
+    "x": "Sucrose concentration",
+    "y": "Change in mass / %",
+    "shape": "fall",
+    "marks": [
+     [
+      0.1,
+      "Gain: water enters"
+     ],
+     [
+      0.4,
+      "No net change"
+     ],
+     [
+      0.85,
+      "Loss: water leaves"
+     ]
+    ],
+    "title": "Potato mass change and sucrose concentration",
+    "caption": "Percentage change in mass falls as the water potential of the solution falls."
+   }
+  ],
+  "lesson-t03-detail-diffusion": [
+   {
+    "kind": "graph",
+    "tier": "core",
+    "x": "Concentration gradient",
+    "y": "Rate of diffusion",
+    "shape": "rise",
+    "marks": [
+     [
+      0.2,
+      "Shallow gradient: slow"
+     ],
+     [
+      0.8,
+      "Steep gradient: fast"
+     ]
+    ],
+    "title": "Steeper gradient, faster diffusion",
+    "caption": "The rate of diffusion increases as the concentration gradient becomes steeper."
+   }
+  ],
+  "lesson-t03-detail-osmosis-core": [
+   {
+    "kind": "particles",
+    "tier": "core",
+    "mode": "osmosis",
+    "left": "Water (dilute)",
+    "right": "Sugar solution (concentrated)",
+    "title": "Osmosis across dialysis tubing",
+    "caption": "Water molecules pass through the partially permeable tubing but sugar molecules do not."
+   }
+  ],
+  "lesson-t03-detail-water-potential": [
+   {
+    "kind": "compare",
+    "tier": "supplement",
+    "title": "Turgid and plasmolysed cells",
+    "caption": "How a plant cell looks after gaining water and after losing a lot of water.",
+    "left": {
+     "title": "Turgid",
+     "items": [
+      "Vacuole large",
+      "Membrane against wall",
+      "High turgor pressure",
+      "Firm cell"
+     ]
+    },
+    "right": {
+     "title": "Plasmolysed",
+     "items": [
+      "Vacuole shrunken",
+      "Membrane pulled from wall",
+      "No turgor pressure",
+      "Solution fills gap"
+     ]
+    }
+   }
+  ],
+  "lesson-t03-detail-active": [
+   {
+    "kind": "graph",
+    "tier": "core",
+    "x": "Oxygen concentration",
+    "y": "Rate of ion uptake",
+    "shape": "rise-plateau",
+    "marks": [
+     [
+      0.25,
+      "More respiration, more energy"
+     ],
+     [
+      0.85,
+      "Uptake levels off"
+     ]
+    ],
+    "title": "Oxygen and ion uptake by roots",
+    "caption": "Ion uptake rises with oxygen because respiration supplies the energy for active transport."
+   },
+   {
+    "kind": "particles",
+    "tier": "core",
+    "mode": "active",
+    "left": "Soil: fewer ions",
+    "right": "Root cell: more ions",
+    "title": "Uptake against the gradient",
+    "caption": "Mineral ions move into a root cell from a lower to a higher concentration."
+   }
+  ],
+  "lesson-t03-detail-carriers": [
+   {
+    "kind": "flow",
+    "tier": "supplement",
+    "title": "How a carrier protein moves an ion",
+    "caption": "The sequence by which a membrane carrier protein moves an ion against its gradient.",
+    "steps": [
+     "Ion binds to carrier",
+     "Energy from respiration used",
+     "Carrier changes shape",
+     "Ion released inside cell"
+    ]
+   }
+  ],
+  "lesson-gis-y10-diffusion": [
+   {
+    "kind": "graph",
+    "tier": "core",
+    "x": "Temperature",
+    "y": "Time to lose colour",
+    "shape": "fall",
+    "marks": [
+     [
+      0.2,
+      "Cool: slower diffusion"
+     ],
+     [
+      0.8,
+      "Warm: faster diffusion"
+     ]
+    ],
+    "title": "Agar cubes at different temperatures",
+    "caption": "Example data trend: the time for colour loss falls as temperature rises."
+   }
+  ],
+  "lesson-gis-y10-active-transport": [
+   {
+    "kind": "parts",
+    "tier": "core",
+    "title": "Root hair cell features",
+    "caption": "The features of a root hair cell that help it absorb water and mineral ions.",
+    "items": [
+     [
+      "Long extension",
+      "Large surface area"
+     ],
+     [
+      "Mitochondria",
+      "Release energy for uptake"
+     ],
+     [
+      "Cell membrane",
+      "Controls what enters"
+     ],
+     [
+      "Large vacuole",
+      "Holds cell sap"
+     ],
+     [
+      "No chloroplasts",
+      "Underground, no light"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-osmosis": [
+   {
+    "kind": "compare",
+    "tier": "core",
+    "title": "Potato tissue in two solutions",
+    "caption": "What happens to potato tissue in distilled water and in concentrated sucrose solution.",
+    "left": {
+     "title": "In distilled water",
+     "items": [
+      "Water enters by osmosis",
+      "Gains mass",
+      "Becomes firm"
+     ]
+    },
+    "right": {
+     "title": "In concentrated sucrose",
+     "items": [
+      "Water leaves by osmosis",
+      "Loses mass",
+      "Becomes soft"
+     ]
+    }
+   }
+  ]
+ },
+ "keywords": {
+  "lesson-t03": [
+   "diffusion",
+   "concentration gradient",
+   "random movement",
+   "osmosis",
+   "partially permeable",
+   "active transport",
+   "energy from respiration",
+   "net movement",
+   "root hair cell",
+   "nitrate ions"
+  ],
+  "lesson-osmosis": [
+   "water potential",
+   "partially permeable",
+   "net flow",
+   "turgid",
+   "plasmolysed",
+   "cell membrane",
+   "dilute",
+   "concentrated",
+   "solute",
+   "percentage",
+   "red blood cell"
+  ],
+  "lesson-t03-detail-diffusion": [
+   "diffusion",
+   "net movement",
+   "concentration gradient",
+   "random movement",
+   "kinetic energy",
+   "equilibrium",
+   "surface area",
+   "temperature",
+   "distance",
+   "alveoli",
+   "solutes",
+   "passive"
+  ],
+  "lesson-t03-detail-osmosis-core": [
+   "solvent",
+   "osmosis",
+   "partially permeable",
+   "dialysis tubing",
+   "sucrose",
+   "percentage change",
+   "independent variable",
+   "dependent variable",
+   "urea",
+   "plasma",
+   "cell wall",
+   "wilting"
+  ],
+  "lesson-t03-detail-water-potential": [
+   "water potential",
+   "turgid",
+   "turgor pressure",
+   "flaccid",
+   "plasmolysis",
+   "partially permeable",
+   "cell wall",
+   "vacuole",
+   "root hair cells",
+   "transpiration",
+   "wilts",
+   "tissue fluid"
+  ],
+  "lesson-t03-detail-active": [
+   "active transport",
+   "lower concentration",
+   "higher concentration",
+   "against the concentration gradient",
+   "energy released by respiration",
+   "mineral ions",
+   "diffusion",
+   "osmosis",
+   "mitochondria",
+   "aerobic respiration"
+  ],
+  "lesson-t03-detail-carriers": [
+   "carrier proteins",
+   "active transport",
+   "energy from respiration",
+   "concentration gradient",
+   "nitrate ions",
+   "root hair cells",
+   "amino acid",
+   "waterlogged",
+   "glucose",
+   "mitochondria",
+   "limiting"
+  ],
+  "lesson-gis-y10-diffusion": [
+   "diffusion",
+   "net movement",
+   "concentration gradient",
+   "random movement",
+   "kinetic energy",
+   "passive",
+   "alveoli",
+   "stomata",
+   "surface area",
+   "temperature",
+   "distance",
+   "agar",
+   "independent variable",
+   "control variables"
+  ],
+  "lesson-gis-y10-active-transport": [
+   "active transport",
+   "against a concentration gradient",
+   "energy from respiration",
+   "root hair cells",
+   "mineral ions",
+   "nitrate",
+   "protein carriers",
+   "mitochondria",
+   "surface area",
+   "diffusion",
+   "waterlogged",
+   "small intestine"
+  ],
+  "lesson-gis-y10-osmosis": [
+   "osmosis",
+   "net movement",
+   "water potential",
+   "partially permeable",
+   "dissolves",
+   "dialysis tubing",
+   "sucrose",
+   "turgid",
+   "flaccid",
+   "plasmolysis",
+   "turgor pressure",
+   "cell wall",
+   "red blood cell",
+   "cell sap"
+  ]
+ },
+ "films": [
+  {
+   "lessonId": "lesson-t03-detail-diffusion",
+   "title": "What speeds up diffusion?",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "What speeds up diffusion?",
+     "sub": "Four factors and cube size",
+     "say": "Diffusion is the net movement of particles down a concentration gradient, as a result of their random movement. Four factors decide how fast it happens."
+    },
+    {
+     "kind": "particles",
+     "mode": "diffusion",
+     "left": "Higher concentration",
+     "right": "Lower concentration",
+     "say": "Particles move randomly in all directions, but more move from the crowded side to the less crowded side than the other way, so there is a net movement down the gradient."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Larger surface area",
+      "Higher temperature",
+      "Steeper concentration gradient",
+      "Shorter distance"
+     ],
+     "say": "Diffusion is faster with a larger surface area, a higher temperature, a steeper concentration gradient and a shorter distance to travel. These are the four factors in the syllabus."
+    },
+    {
+     "kind": "graph",
+     "x": "Temperature",
+     "y": "Rate of diffusion",
+     "shape": "rise",
+     "marks": [
+      [
+       0.2,
+       "Less kinetic energy"
+      ],
+      [
+       0.8,
+       "More kinetic energy"
+      ]
+     ],
+     "say": "Raising the temperature gives particles more kinetic energy, so they move faster and the rate of diffusion increases. No energy from respiration is involved."
+    },
+    {
+     "kind": "bars",
+     "items": [
+      [
+       "1 cm cube",
+       6
+      ],
+      [
+       "2 cm cube",
+       3
+      ],
+      [
+       "4 cm cube",
+       1.5
+      ]
+     ],
+     "unit": "surface area to volume",
+     "say": "Bigger cubes have less surface area for each unit of volume. A one centimetre cube has a ratio of six to one, but a four centimetre cube only one and a half."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Small agar cube",
+      "items": [
+       "Large ratio",
+       "Centre near surface",
+       "Colour changes quickly"
+      ]
+     },
+     "right": {
+      "title": "Large agar cube",
+      "items": [
+       "Small ratio",
+       "Centre far away",
+       "Colour changes slowly"
+      ]
+     },
+     "say": "In an agar cube experiment, acid reaches the centre of a small cube quickly. A large cube takes longer, because its centre is further from the surface."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Large surface area",
+      "Thin surface",
+      "Steep gradients"
+     ],
+     "say": "Exchange surfaces such as the alveoli speed up diffusion with a large surface area and a thin surface. Breathing and blood flow keep the concentration gradients steep."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Change one factor",
+      "Control the others",
+      "Repeat and average",
+      "Plot the results"
+     ],
+     "say": "When you investigate a factor, change only that one, keep the others the same, repeat each test, calculate a mean, and plot the time or rate against the factor."
+    }
+   ]
+  },
+  {
+   "lessonId": "lesson-t03-detail-water-potential",
+   "title": "Turgid, flaccid, plasmolysed",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Turgid, flaccid, plasmolysed",
+     "sub": "Supplement: plant cells and water potential",
+     "say": "Plant cells respond to the solution around them in different ways. Water potential explains which way water moves, and four key terms describe what happens to the cell."
+    },
+    {
+     "kind": "particles",
+     "mode": "osmosis",
+     "left": "Higher water potential",
+     "right": "Lower water potential",
+     "say": "Osmosis is the net movement of water molecules from a region of higher water potential to a region of lower water potential, through a partially permeable membrane."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Pure water: highest",
+      "More solute: lower",
+      "Dilute beats concentrated"
+     ],
+     "say": "Pure water has the highest water potential. Dissolving solutes lowers it, so a dilute solution has a higher water potential than a concentrated one."
+    },
+    {
+     "kind": "cell",
+     "cellType": "plant",
+     "labels": [
+      "vacuole",
+      "cell membrane",
+      "cell wall"
+     ],
+     "say": "In pure water, water enters the cell by osmosis and the vacuole swells. The membrane presses against the cell wall, turgor pressure rises, and the cell becomes turgid."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Wall resists expansion",
+      "Turgor pressure builds",
+      "No further net entry"
+     ],
+     "say": "The strong cell wall stretches very little, so turgor pressure builds until there is no further net entry of water. The cell becomes firm but does not burst."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Flaccid",
+      "items": [
+       "Water lost",
+       "Turgor pressure low",
+       "Membrane touches wall"
+      ]
+     },
+     "right": {
+      "title": "Plasmolysed",
+      "items": [
+       "More water lost",
+       "Membrane pulls away",
+       "Solution fills gap"
+      ]
+     },
+     "say": "In a more concentrated solution, water leaves. The cell becomes flaccid as turgor pressure falls. If enough water leaves, the membrane pulls away from the wall: the cell is plasmolysed."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Turgid cells support plants",
+      "Flaccid cells: wilting"
+     ],
+     "say": "Plants are supported by turgid cells pressing on their walls. When cells become flaccid, for example on a hot, dry day, the leaves and stem droop and the plant wilts."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Plant cell in water",
+      "items": [
+       "Turgid",
+       "Wall prevents bursting"
+      ]
+     },
+     "right": {
+      "title": "Red blood cell",
+      "items": [
+       "Swells in water",
+       "Bursts, no wall"
+      ]
+     },
+     "say": "An animal cell has no wall. In pure water a red blood cell swells and bursts, which is why the water potential of blood plasma must be kept fairly constant."
+    }
+   ]
+  },
+  {
+   "lessonId": "lesson-t03-detail-active",
+   "title": "Evidence for active transport",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Evidence for active transport",
+     "sub": "Moving against the gradient",
+     "say": "Active transport moves particles through a cell membrane from a region of lower concentration to a region of higher concentration, against a concentration gradient, using energy from respiration."
+    },
+    {
+     "kind": "particles",
+     "mode": "active",
+     "left": "Soil: fewer ions",
+     "right": "Root cell: more ions",
+     "say": "Root hair cells absorb mineral ions, such as nitrate, even when there are fewer ions in the soil water than inside the cell. Diffusion could not do this."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Diffusion and osmosis",
+      "items": [
+       "Down a gradient",
+       "No respiratory energy",
+       "Passive"
+      ]
+     },
+     "right": {
+      "title": "Active transport",
+      "items": [
+       "Against a gradient",
+       "Energy from respiration",
+       "Needs living cells"
+      ]
+     },
+     "say": "Diffusion and osmosis are passive and need no energy from respiration. Active transport works against the gradient, so it needs energy released by respiration in living cells."
+    },
+    {
+     "kind": "graph",
+     "x": "Oxygen concentration",
+     "y": "Rate of ion uptake",
+     "shape": "rise-plateau",
+     "marks": [
+      [
+       0.25,
+       "More aerobic respiration"
+      ],
+      [
+       0.85,
+       "Uptake levels off"
+      ]
+     ],
+     "say": "In this example, ion uptake rises with oxygen, because more aerobic respiration releases more energy for active transport. At high oxygen, uptake levels off as another factor limits it."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "No oxygen",
+      "Cold roots",
+      "Respiration slows",
+      "Uptake falls"
+     ],
+     "say": "Anything that slows respiration also slows active transport. Roots kept without oxygen, or kept cold, release less energy, so their uptake of mineral ions falls sharply."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Water",
+      "items": [
+       "Enters by osmosis",
+       "No energy needed"
+      ]
+     },
+     "right": {
+      "title": "Mineral ions",
+      "items": [
+       "Active transport",
+       "Energy from respiration"
+      ]
+     },
+     "say": "A root hair cell uses two processes at once. Water enters by osmosis, while mineral ions are taken in by active transport. Both benefit from the large surface area."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Mitochondria release energy",
+      "Waterlogged soil: little oxygen",
+      "Fewer ions absorbed"
+     ],
+     "say": "Root hair cells contain mitochondria that release energy for active transport. In waterlogged soil there is little oxygen, so roots respire less and absorb fewer mineral ions."
+    }
+   ]
+  }
+ ]
+}

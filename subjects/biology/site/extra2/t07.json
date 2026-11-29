@@ -1,0 +1,464 @@
+{
+  "topic": "t07",
+  "objectives": {
+    "7.1.1": ["lesson-gis-y9-food-groups-1", "lesson-gis-y9-balanced-diet", "lesson-t07-detail-diet"],
+    "7.1.2": ["lesson-gis-y9-food-groups-1", "lesson-gis-y9-food-groups-2", "lesson-t07-detail-diet"],
+    "7.1.3": ["lesson-gis-y9-food-groups-2", "lesson-t07-detail-diet"],
+    "7.2.1": ["lesson-gis-y9-digestive-system", "lesson-t07-detail-digestion"],
+    "7.2.2": ["lesson-gis-y9-digestive-system", "lesson-t07-detail-digestion", "lesson-t07"],
+    "7.3.1": ["lesson-gis-y9-teeth", "lesson-t07-detail-digestion"],
+    "7.3.2": ["lesson-gis-y9-teeth", "lesson-t07-detail-digestion"],
+    "7.3.3": ["lesson-gis-y9-teeth", "lesson-t07-detail-digestion"],
+    "7.3.4": ["lesson-gis-y9-teeth", "lesson-t07-detail-digestion"],
+    "7.3.5": ["lesson-gis-y9-teeth", "lesson-t07-detail-digestion"],
+    "7.3.6": ["lesson-gis-y9-teeth", "lesson-t07-detail-digestion"],
+    "7.3.7": ["lesson-gis-y9-teeth", "lesson-gis-y9-stomach-liver", "lesson-t07-detail-digestion"],
+    "7.4.1": ["lesson-gis-y9-stomach-liver", "lesson-t07-detail-digestion"],
+    "7.4.2": ["lesson-gis-y9-stomach-liver", "lesson-gis-y9-absorption"],
+    "7.4.3": ["lesson-gis-y9-stomach-liver", "lesson-t07-detail-digestion"],
+    "7.4.4": ["lesson-gis-y9-stomach-liver", "lesson-t07-detail-digestion"],
+    "7.4.5": ["lesson-gis-y9-stomach-liver", "lesson-t07-detail-digestion", "lesson-t07-detail-absorption"],
+    "7.4.6": ["lesson-gis-y9-stomach-liver", "lesson-t07-detail-absorption"],
+    "7.4.7": ["lesson-gis-y9-stomach-liver", "lesson-t07-detail-absorption"],
+    "7.4.8": ["lesson-gis-y9-stomach-liver", "lesson-t07-detail-absorption"],
+    "7.5.1": ["lesson-gis-y9-absorption", "lesson-t07"],
+    "7.5.2": ["lesson-gis-y9-absorption", "lesson-t07-detail-absorption"],
+    "7.5.3": ["lesson-gis-y9-absorption", "lesson-t07-detail-absorption"],
+    "7.5.4": ["lesson-gis-y9-absorption", "lesson-t07-detail-absorption"],
+    "7.5.5": ["lesson-gis-y9-absorption", "lesson-t07-detail-absorption"]
+  },
+  "notes": {
+    "lesson-gis-y9-digestive-system": [
+      {
+        "h": "Matching each organ to the five processes",
+        "tier": "core",
+        "obj": ["7.2.2"],
+        "p": [
+          "Exam questions often name a process and ask which organ carries it out, so it helps to sort the organs by process. Ingestion happens at the mouth, where food and drink are taken in. Digestion happens in the mouth (chewing and salivary amylase), in the stomach (churning, protease and acid) and in the small intestine, where enzymes from the pancreas and bile from the liver act in the duodenum. The salivary glands, pancreas, liver and gall bladder help digestion by supplying saliva, enzymes and bile, even though food never passes through them.",
+          "Absorption of digested nutrients happens in the small intestine, mainly in the ileum, and some water is also absorbed in the colon. Assimilation happens in body cells after the blood has delivered the nutrients to them; the liver is the first organ to receive the absorbed nutrients. Egestion is the job of the rectum, which stores faeces, and the anus, through which the faeces leave the body."
+        ]
+      }
+    ],
+    "lesson-gis-y9-stomach-liver": [
+      {
+        "h": "Chemical digestion: why food must be made soluble",
+        "tier": "core",
+        "obj": ["7.4.1", "7.4.2"],
+        "p": [
+          "Chemical digestion is the breakdown of large, insoluble food molecules into small, soluble molecules. Unlike chewing or churning, it changes the molecules themselves: enzymes break bonds inside starch, protein and fat molecules and produce new, smaller substances. Starch becomes simple reducing sugars, proteins become amino acids, and fats and oils become fatty acids and glycerol.",
+          "The reason for this is absorption. The lining of the small intestine lets small, soluble molecules pass through into the blood, but large molecules such as starch and proteins are too big to cross it. Food that had only been physically digested would still be made of large molecules, so it could not be absorbed. Chemical digestion therefore finishes the job that physical digestion starts: physical digestion gives the enzymes a larger surface area to work on, and chemical digestion produces molecules small enough to be absorbed and then used by cells."
+        ]
+      },
+      {
+        "h": "Pepsin and trypsin: two proteases, two pH values",
+        "tier": "supplement",
+        "obj": ["7.4.7"],
+        "p": [
+          "Protein is digested in two places, and each place has its own protease suited to the conditions there. Pepsin is secreted in gastric juice by the stomach wall. Hydrochloric acid in the same juice makes the stomach contents acidic, and pepsin works best at this low pH, so it begins breaking down protein while the food is churned in the stomach.",
+          "Trypsin is secreted by the pancreas in pancreatic juice, which reaches the duodenum through a duct. Here the conditions are alkaline, partly because bile neutralises the acid arriving from the stomach. Trypsin works best in these alkaline conditions and continues the breakdown of protein in the small intestine. If you are asked why pepsin stops working once food reaches the duodenum, link your answer to pH: every enzyme has an optimum pH, and once the acid has been neutralised the conditions are far from the optimum for pepsin."
+        ]
+      }
+    ],
+    "lesson-gis-y9-absorption": [
+      {
+        "h": "Capillaries and lacteals: two routes out of a villus",
+        "tier": "supplement",
+        "obj": ["7.5.4", "7.5.5"],
+        "p": [
+          "Each villus contains two kinds of vessel, and they collect different products of digestion. In the centre of the villus is a lacteal, a small vessel of the lymphatic system. Fatty acids and glycerol are absorbed by the epithelial cells and pass into the lacteal, which carries them away in lymph; the lymph later drains into the blood.",
+          "Around the lacteal, just beneath the epithelium, is a dense network of blood capillaries. Glucose and amino acids pass into these capillaries, and the flowing blood carries them away into the hepatic portal vein and on to the liver. Because absorbed molecules are removed as soon as they arrive, their concentration in the blood stays lower than in the intestine, so a steep concentration gradient is maintained and absorption stays fast. A full answer names both vessels and says which nutrients each one takes away."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t07": [
+      {
+        "title": "The five processes of human nutrition",
+        "tier": "core",
+        "headers": ["Process", "What it means", "Main place"],
+        "rows": [
+          ["Ingestion", "Taking food and drink into the body", "Mouth"],
+          ["Digestion", "Breakdown of food, physical and chemical", "Mouth, stomach, small intestine"],
+          ["Absorption", "Nutrients move from the intestines into the blood", "Small intestine"],
+          ["Assimilation", "Cells take up and use nutrients", "Body cells"],
+          ["Egestion", "Undigested food removed as faeces", "Rectum and anus"]
+        ]
+      }
+    ],
+    "lesson-t07-detail-diet": [
+      {
+        "title": "Deficiency diseases",
+        "tier": "core",
+        "headers": ["Condition", "Cause", "Main signs"],
+        "rows": [
+          ["Scurvy", "Lack of vitamin C", "Bleeding gums, poor wound healing"],
+          ["Rickets", "Lack of vitamin D or calcium", "Soft, weak bones that may bend"],
+          ["Anaemia", "Lack of iron", "Tiredness; less oxygen carried"],
+          ["Constipation", "Too little fibre", "Hard faeces, difficult to egest"]
+        ],
+        "note": "The syllabus names scurvy and rickets; anaemia and constipation are useful links."
+      }
+    ],
+    "lesson-gis-y9-food-groups-1": [
+      {
+        "title": "The three main nutrients",
+        "tier": "core",
+        "headers": ["Nutrient", "Elements", "Built from", "Main importance", "Example sources"],
+        "rows": [
+          ["Carbohydrate", "C, H, O", "Glucose units (starch)", "Energy for respiration", "Rice, bread, potatoes"],
+          ["Fats and oils", "C, H, O", "Fatty acids and glycerol", "Energy store, insulation", "Butter, oil, nuts"],
+          ["Protein", "C, H, O, N", "Amino acids", "Growth and repair", "Meat, fish, beans"]
+        ]
+      }
+    ],
+    "lesson-gis-y9-food-groups-2": [
+      {
+        "title": "Vitamins, minerals, fibre and water",
+        "tier": "core",
+        "headers": ["Nutrient", "Example sources", "Why it is needed", "If lacking"],
+        "rows": [
+          ["Vitamin C", "Citrus fruit, peppers", "Collagen for skin, gums, vessels", "Scurvy"],
+          ["Vitamin D", "Oily fish, eggs", "Calcium absorption for bones", "Rickets"],
+          ["Calcium", "Milk, cheese", "Bones and teeth; clotting", "Rickets"],
+          ["Iron", "Red meat, spinach, beans", "Making haemoglobin", "Anaemia"],
+          ["Fibre", "Wholemeal bread, vegetables", "Bulk for peristalsis", "Constipation"],
+          ["Water", "Drinks and food", "Solvent; transport; cooling", "Dehydration"]
+        ],
+        "note": "Vitamin D is also made in the skin in sunlight."
+      }
+    ],
+    "lesson-gis-y9-balanced-diet": [
+      {
+        "title": "How dietary needs change",
+        "tier": "core",
+        "headers": ["Person", "Needs more", "Reason"],
+        "rows": [
+          ["Growing teenager", "Energy and protein", "Growth of new tissues"],
+          ["Very active person", "Energy, mainly carbohydrate", "More respiration in muscles"],
+          ["Pregnant woman", "Protein, iron, calcium", "Growth of fetus, its blood and bones"],
+          ["Breast-feeding mother", "Energy, protein, calcium", "Making milk"],
+          ["Older, less active adult", "Less energy than before", "Less activity and growth"]
+        ]
+      }
+    ],
+    "lesson-gis-y9-digestive-system": [
+      {
+        "title": "Organs of the digestive system",
+        "tier": "core",
+        "headers": ["Organ", "Type", "Main role"],
+        "rows": [
+          ["Mouth", "Alimentary canal", "Ingestion; chewing; starch digestion starts"],
+          ["Salivary glands", "Associated organ", "Secrete saliva containing amylase"],
+          ["Oesophagus", "Alimentary canal", "Carries food to stomach by peristalsis"],
+          ["Stomach", "Alimentary canal", "Churns food; protease and acid"],
+          ["Liver", "Associated organ", "Makes bile"],
+          ["Gall bladder", "Associated organ", "Stores bile; releases it to duodenum"],
+          ["Pancreas", "Associated organ", "Secretes amylase, protease, lipase"],
+          ["Small intestine", "Alimentary canal", "Digestion (duodenum); absorption (ileum)"],
+          ["Colon", "Alimentary canal", "Absorbs some water"],
+          ["Rectum and anus", "Alimentary canal", "Store and egest faeces"]
+        ]
+      }
+    ],
+    "lesson-t07-detail-digestion": [
+      {
+        "title": "Physical and chemical digestion compared",
+        "tier": "core",
+        "headers": ["Feature", "Physical digestion", "Chemical digestion"],
+        "rows": [
+          ["What happens", "Food broken into smaller pieces", "Large molecules broken into small ones"],
+          ["Molecules changed?", "No", "Yes"],
+          ["Carried out by", "Teeth, stomach muscles", "Enzymes"],
+          ["Result", "Larger surface area", "Small soluble molecules"],
+          ["Examples", "Chewing, churning", "Starch to simple sugars"]
+        ]
+      }
+    ],
+    "lesson-t07-detail-absorption": [
+      {
+        "title": "Conditions along the gut",
+        "tier": "supplement",
+        "headers": ["Region", "Conditions", "Why", "Enzymes suited"],
+        "rows": [
+          ["Mouth", "About neutral", "Saliva", "Salivary amylase"],
+          ["Stomach", "Strongly acidic", "Hydrochloric acid", "Pepsin"],
+          ["Duodenum", "Alkaline", "Bile neutralises the acid", "Trypsin, amylase, lipase"],
+          ["Small intestine lining", "Alkaline", "Bile and intestinal secretions", "Maltase on epithelium"]
+        ],
+        "note": "Conditions are described in words; exact pH values vary."
+      }
+    ],
+    "lesson-gis-y9-teeth": [
+      {
+        "title": "Types of human teeth",
+        "tier": "core",
+        "headers": ["Tooth", "Shape", "Function"],
+        "rows": [
+          ["Incisor", "Chisel-shaped, sharp edge", "Biting and cutting"],
+          ["Canine", "Pointed", "Holding and tearing"],
+          ["Premolar", "Broad, ridged surface", "Crushing and grinding"],
+          ["Molar", "Broadest, ridged surface", "Crushing and grinding"]
+        ]
+      },
+      {
+        "title": "Structure of a tooth",
+        "tier": "core",
+        "headers": ["Part", "Where it is", "Role"],
+        "rows": [
+          ["Enamel", "Outer layer of crown", "Hard surface for biting and grinding"],
+          ["Dentine", "Under the enamel", "Forms most of the tooth"],
+          ["Pulp", "Centre of tooth", "Holds nerves and blood vessels"],
+          ["Nerves", "In the pulp", "Make the tooth sensitive"],
+          ["Blood vessels", "In the pulp", "Supply the living tissue"],
+          ["Cement", "Covers the root", "Helps fix tooth in jaw bone"],
+          ["Gum", "Around the neck", "Covers the jaw bone"]
+        ]
+      }
+    ],
+    "lesson-gis-y9-stomach-liver": [
+      {
+        "title": "Digestive enzymes",
+        "tier": "core",
+        "headers": ["Enzyme", "Substrate", "Products", "Secreted by", "Acts in"],
+        "rows": [
+          ["Amylase", "Starch", "Simple reducing sugars", "Salivary glands, pancreas", "Mouth, small intestine"],
+          ["Protease", "Protein", "Amino acids", "Stomach, pancreas", "Stomach, small intestine"],
+          ["Lipase", "Fats and oils", "Fatty acids and glycerol", "Pancreas", "Small intestine"]
+        ]
+      },
+      {
+        "title": "Named enzymes and their conditions",
+        "tier": "supplement",
+        "headers": ["Enzyme", "Breaks down", "Where it acts", "Conditions there"],
+        "rows": [
+          ["Amylase", "Starch to maltose", "Mouth, small intestine", "Near neutral or alkaline"],
+          ["Maltase", "Maltose to glucose", "Epithelium membranes, small intestine", "Alkaline"],
+          ["Pepsin", "Protein", "Stomach", "Acidic"],
+          ["Trypsin", "Protein", "Small intestine", "Alkaline"]
+        ]
+      }
+    ],
+    "lesson-gis-y9-absorption": [
+      {
+        "title": "Where water and nutrients are absorbed",
+        "tier": "core",
+        "headers": ["Region", "What is absorbed"],
+        "rows": [
+          ["Small intestine", "Nutrients and most of the water"],
+          ["Colon", "Some water"],
+          ["Rectum", "Little; stores faeces"]
+        ]
+      },
+      {
+        "title": "Villus features and absorption",
+        "tier": "supplement",
+        "headers": ["Feature", "How it helps absorption"],
+        "rows": [
+          ["Villi", "Large internal surface area"],
+          ["Microvilli", "Increase surface area even more"],
+          ["Epithelium one cell thick", "Short diffusion distance"],
+          ["Capillary network", "Removes glucose and amino acids; keeps gradient steep"],
+          ["Lacteal", "Takes up fatty acids and glycerol"]
+        ]
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t07": [
+      {
+        "kind": "flow",
+        "title": "From food to faeces",
+        "caption": "The five processes of nutrition in the order they happen to a meal.",
+        "tier": "core",
+        "steps": ["Ingestion", "Digestion", "Absorption", "Assimilation", "Egestion"]
+      }
+    ],
+    "lesson-t07-detail-diet": [
+      {
+        "kind": "bars",
+        "title": "Energy per gram of nutrient",
+        "caption": "Approximate energy released per gram, showing fat gives about twice as much as carbohydrate or protein.",
+        "tier": "core",
+        "items": [["Carbohydrate", 17], ["Protein", 17], ["Fat", 37]],
+        "unit": "kJ/g"
+      }
+    ],
+    "lesson-gis-y9-food-groups-1": [
+      {
+        "kind": "parts",
+        "title": "What the main nutrients do",
+        "caption": "Each of the three main nutrients matched to its main importance in the body.",
+        "tier": "core",
+        "items": [["Carbohydrate", "Energy for respiration"], ["Fats and oils", "Energy store, insulation"], ["Protein", "Growth and repair"], ["Fats and oils", "Making cell membranes"]]
+      }
+    ],
+    "lesson-gis-y9-food-groups-2": [
+      {
+        "kind": "compare",
+        "title": "Scurvy and rickets",
+        "caption": "The causes and signs of the two deficiency diseases named in the syllabus.",
+        "tier": "core",
+        "left": { "title": "Scurvy", "items": ["Lack of vitamin C", "Bleeding gums", "Slow wound healing"] },
+        "right": { "title": "Rickets", "items": ["Lack of vitamin D", "Or lack of calcium", "Soft, bent bones"] }
+      }
+    ],
+    "lesson-gis-y9-balanced-diet": [
+      {
+        "kind": "compare",
+        "title": "Energy balance",
+        "caption": "What happens to body mass when energy intake is more or less than energy used.",
+        "tier": "core",
+        "left": { "title": "Intake more than use", "items": ["Extra stored as fat", "Body mass rises", "Risk of obesity"] },
+        "right": { "title": "Intake less than use", "items": ["Stores are used", "Body mass falls", "Risk of deficiency"] }
+      }
+    ],
+    "lesson-gis-y9-digestive-system": [
+      {
+        "kind": "gis",
+        "key": "digestive",
+        "title": "The human digestive system",
+        "caption": "The alimentary canal from mouth to anus with the liver, gall bladder, pancreas and salivary glands.",
+        "tier": "core"
+      }
+    ],
+    "lesson-t07-detail-digestion": [
+      {
+        "kind": "flow",
+        "title": "The route through the alimentary canal",
+        "caption": "The order in which food passes along the alimentary canal.",
+        "tier": "core",
+        "steps": ["Mouth", "Oesophagus", "Stomach", "Small intestine", "Large intestine", "Anus"]
+      }
+    ],
+    "lesson-t07-detail-absorption": [
+      {
+        "kind": "flow",
+        "title": "The fate of starch",
+        "caption": "Starch is digested in two enzyme steps, then the glucose is absorbed and used by cells.",
+        "tier": "supplement",
+        "steps": ["Starch", "Maltose (by amylase)", "Glucose (by maltase)", "Into villus capillaries", "Used by cells"]
+      }
+    ],
+    "lesson-gis-y9-teeth": [
+      {
+        "kind": "gis",
+        "key": "tooth",
+        "title": "Section through a tooth",
+        "caption": "The enamel, dentine, pulp, cement, gum and jaw bone of a tooth.",
+        "tier": "core"
+      },
+      {
+        "kind": "parts",
+        "title": "The four types of teeth",
+        "caption": "Each type of human tooth and its job in physical digestion.",
+        "tier": "core",
+        "items": [["Incisors", "Bite and cut"], ["Canines", "Hold and tear"], ["Premolars", "Crush and grind"], ["Molars", "Crush and grind"]]
+      }
+    ],
+    "lesson-gis-y9-stomach-liver": [
+      {
+        "kind": "equation",
+        "title": "Amylase",
+        "caption": "Amylase breaks starch down into simple reducing sugars.",
+        "tier": "core",
+        "lhs": ["Starch"],
+        "rhs": ["Simple reducing sugars"],
+        "over": "amylase"
+      },
+      {
+        "kind": "equation",
+        "title": "Protease",
+        "caption": "Proteases break proteins down into amino acids.",
+        "tier": "core",
+        "lhs": ["Protein"],
+        "rhs": ["Amino acids"],
+        "over": "protease"
+      },
+      {
+        "kind": "equation",
+        "title": "Lipase",
+        "caption": "Lipase breaks fats and oils down into fatty acids and glycerol.",
+        "tier": "core",
+        "lhs": ["Fats and oils"],
+        "rhs": ["Fatty acids", "Glycerol"],
+        "over": "lipase"
+      }
+    ],
+    "lesson-gis-y9-absorption": [
+      {
+        "kind": "gis",
+        "key": "villus",
+        "title": "Structure of a villus",
+        "caption": "A villus with its thin epithelium, capillary network and central lacteal.",
+        "tier": "supplement"
+      },
+      {
+        "kind": "particles",
+        "mode": "diffusion",
+        "title": "Absorption into the blood",
+        "caption": "Small soluble molecules move from the intestine into the blood down a concentration gradient.",
+        "tier": "core",
+        "left": "Small intestine",
+        "right": "Blood capillary"
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t07": ["balanced diet", "digestion", "absorption", "insoluble", "soluble", "enzyme", "small intestine", "diffusion", "amino acids", "fatty acids and glycerol"],
+    "lesson-t07-detail-diet": ["balanced diet", "carbohydrates", "proteins", "vitamins", "fibre", "scurvy", "rickets", "anaemia", "haemoglobin", "malnutrition", "cellulose"],
+    "lesson-gis-y9-food-groups-1": ["carbohydrates", "starch", "glucose", "fatty acids and glycerol", "amino acids", "growth and repair", "energy store", "insulation", "respiration", "glycogen"],
+    "lesson-gis-y9-food-groups-2": ["vitamins C and D", "vitamin D", "calcium", "iron", "haemoglobin", "scurvy", "rickets", "fibre", "peristalsis", "constipation", "collagen", "solvent"],
+    "lesson-gis-y9-balanced-diet": ["energy", "activity", "pregnant", "growth", "obesity", "deficiency", "saturated fat", "body mass", "coronary heart disease", "protein"],
+    "lesson-gis-y9-digestive-system": ["alimentary canal", "ingestion", "digestion", "absorption", "assimilation", "egestion", "oesophagus", "duodenum", "ileum", "colon", "rectum", "pancreas", "gall bladder", "bile"],
+    "lesson-t07-detail-digestion": ["physical digestion", "chemical digestion", "surface area", "peristalsis", "amylase", "protease", "lipase", "bile", "emulsifies", "gastric juice", "egestion"],
+    "lesson-t07-detail-absorption": ["maltose", "maltase", "epithelial", "pepsin", "trypsin", "alkaline", "neutralise", "microvilli", "capillary", "lacteals", "hepatic portal vein", "assimilation"],
+    "lesson-gis-y9-teeth": ["physical digestion", "surface area", "incisors", "canines", "premolars", "molars", "enamel", "dentine", "pulp", "cement", "jaw bone", "emulsification"],
+    "lesson-gis-y9-stomach-liver": ["amylase", "protease", "lipase", "hydrochloric acid", "optimum", "maltase", "pepsin", "trypsin", "bile", "neutralises", "pancreatic juice", "chemical digestion"],
+    "lesson-gis-y9-absorption": ["small intestine", "colon", "villi", "microvilli", "surface area", "one cell thick", "diffusion distance", "capillaries", "lacteal", "concentration gradient", "hepatic portal vein", "assimilate"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y9-teeth",
+      "title": "Teeth and physical digestion",
+      "scenes": [
+        { "kind": "title", "say": "Digestion starts before you swallow. Your teeth break food into small pieces, and that gives enzymes far more surface to work on.", "title": "Teeth and physical digestion", "sub": "Human nutrition" },
+        { "kind": "compare", "say": "Physical digestion breaks food into smaller pieces without changing its molecules. Chemical digestion is different: enzymes break the large molecules themselves into smaller ones.", "left": { "title": "Physical", "items": ["Smaller pieces", "Same molecules", "Teeth, churning"] }, "right": { "title": "Chemical", "items": ["Smaller molecules", "New substances", "Enzymes"] } },
+        { "kind": "bars", "say": "Cut a two centimetre cube into eight smaller cubes and its total surface area doubles, from twenty-four to forty-eight square centimetres, while its volume stays the same.", "items": [["One 2 cm cube", 24], ["Eight 1 cm cubes", 48]], "unit": "cm²" },
+        { "kind": "list", "say": "Humans have four types of teeth. Incisors bite and cut, canines hold and tear, and premolars and molars crush and grind the food.", "items": ["Incisors: cut", "Canines: tear", "Premolars: grind", "Molars: grind"] },
+        { "kind": "flow", "say": "From the outside in, a tooth has hard enamel, then dentine, then the pulp, which contains the nerves and blood vessels.", "steps": ["Enamel", "Dentine", "Pulp", "Nerves and blood vessels"] },
+        { "kind": "list", "say": "Each tooth is embedded in the jaw bone and the gums. Cement around the root helps to hold it firmly in place.", "items": ["Root in jaw bone", "Cement fixes root", "Gum covers bone"] },
+        { "kind": "list", "say": "Physical digestion continues in the stomach. Muscles in the stomach wall contract to churn the food and mix it with gastric juice.", "items": ["Muscular stomach wall", "Churns the food", "Mixes in gastric juice"] },
+        { "kind": "equation", "say": "In the small intestine, bile emulsifies fats, breaking large droplets into many small ones. This is still physical digestion, and it gives lipase a larger surface area.", "lhs": ["Large fat droplet"], "rhs": ["Many small droplets"], "over": "bile" }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y9-stomach-liver",
+      "title": "Where enzymes work",
+      "scenes": [
+        { "kind": "title", "say": "Three groups of enzymes digest our food. Each is made in particular places and works best in the conditions it meets there.", "title": "Where enzymes work", "sub": "Chemical digestion" },
+        { "kind": "equation", "say": "Amylase breaks starch down into simple reducing sugars. It is secreted by the salivary glands and the pancreas, and acts in the mouth and small intestine.", "lhs": ["Starch"], "rhs": ["Simple sugars"], "over": "amylase" },
+        { "kind": "equation", "say": "Proteases break protein down into amino acids. They are secreted by the stomach and the pancreas, and act in the stomach and the small intestine.", "lhs": ["Protein"], "rhs": ["Amino acids"], "over": "protease" },
+        { "kind": "equation", "say": "Lipase breaks fats and oils down into fatty acids and glycerol. It is secreted by the pancreas and acts in the small intestine.", "lhs": ["Fats and oils"], "rhs": ["Fatty acids", "Glycerol"], "over": "lipase" },
+        { "kind": "list", "say": "Hydrochloric acid in gastric juice has two jobs. It kills harmful microorganisms in food, and it gives the acidic pH that suits the stomach's protease.", "items": ["Kills microorganisms", "Acidic pH for protease", "Does not digest protein"] },
+        { "kind": "graph", "say": "Every enzyme has an optimum pH. Pepsin works best in the acid of the stomach, while trypsin works best in the alkaline small intestine.", "x": "pH", "y": "Enzyme activity", "shape": "peak", "marks": [[0.5, "Optimum pH"]] },
+        { "kind": "flow", "say": "Starch digestion takes two steps. Amylase breaks starch into maltose, then maltase on the membranes of the intestinal lining breaks maltose into glucose.", "steps": ["Starch", "Amylase", "Maltose", "Maltase", "Glucose"] },
+        { "kind": "list", "say": "Bile is made in the liver and stored in the gall bladder. It is alkaline, so it neutralises the acid arriving from the stomach.", "items": ["Made in liver", "Stored in gall bladder", "Alkaline", "Neutralises stomach acid"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y9-food-groups-2",
+      "title": "Small amounts, big effects",
+      "scenes": [
+        { "kind": "title", "say": "Some nutrients release no energy at all, yet you cannot stay healthy without them. Meet vitamins, minerals, fibre and water.", "title": "Small amounts, big effects", "sub": "Vitamins, minerals, fibre, water" },
+        { "kind": "compare", "say": "Vitamin C, from citrus fruit and peppers, keeps skin and gums healthy. Vitamin D, from oily fish and eggs, helps the gut absorb calcium.", "left": { "title": "Vitamin C", "items": ["Citrus fruit, peppers", "Skin and gums", "Lack: scurvy"] }, "right": { "title": "Vitamin D", "items": ["Oily fish, eggs", "Calcium absorption", "Lack: rickets"] } },
+        { "kind": "list", "say": "A lack of vitamin C causes scurvy. The gums bleed and wounds heal slowly, because the body cannot make enough collagen.", "items": ["Cause: no vitamin C", "Bleeding gums", "Slow wound healing"] },
+        { "kind": "list", "say": "Rickets is caused by a lack of vitamin D or calcium. Growing bones become soft and weak, so the legs can bend under the body's weight.", "items": ["Cause: vitamin D or calcium", "Soft, weak bones", "Bent legs"] },
+        { "kind": "flow", "say": "Iron is needed to make haemoglobin, which carries oxygen in red blood cells. Too little iron causes anaemia, and the person feels tired.", "steps": ["Iron", "Haemoglobin", "Carries oxygen"] },
+        { "kind": "flow", "say": "Fibre is cellulose that we cannot digest. It adds bulk, so the gut muscles can push food along by peristalsis, which helps prevent constipation.", "steps": ["Fibre", "Adds bulk", "Peristalsis", "No constipation"] },
+        { "kind": "list", "say": "Water is a solvent. It carries dissolved substances in blood plasma, removes wastes in urine and helps cool the body through sweating.", "items": ["Solvent", "Transport in plasma", "Removes waste", "Cooling by sweat"] },
+        { "kind": "list", "say": "So remember the pairs: scurvy means too little vitamin C, rickets means too little vitamin D or calcium, and fibre gives humans no energy.", "items": ["Scurvy: vitamin C", "Rickets: vitamin D, calcium", "Fibre: no energy"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,684 @@
+{
+  "topic": "t16",
+  "objectives": {
+    "16.1.1": ["lesson-t16", "lesson-t16-detail-reproduction", "lesson-gis-y10-plant-reproduction", "lesson-gis-y10-microbe-reproduction"],
+    "16.1.2": ["lesson-t16-detail-reproduction", "lesson-gis-y10-plant-reproduction", "lesson-gis-y10-microbe-reproduction"],
+    "16.1.3": ["lesson-t16-detail-reproduction", "lesson-gis-y10-plant-reproduction"],
+    "16.2.1": ["lesson-t16", "lesson-t16-detail-reproduction", "lesson-gis-y10-plant-reproduction"],
+    "16.2.2": ["lesson-t16", "lesson-t16-detail-reproduction", "lesson-gis-y10-plant-reproduction"],
+    "16.2.3": ["lesson-t16", "lesson-t16-detail-flower-fertilisation", "lesson-gis-y10-plant-reproduction"],
+    "16.2.4": ["lesson-t16-detail-reproduction", "lesson-gis-y10-plant-reproduction"],
+    "16.3.1": ["lesson-t16-detail-flower", "lesson-gis-y10-plant-reproduction"],
+    "16.3.2": ["lesson-t16-detail-flower", "lesson-gis-y10-plant-reproduction"],
+    "16.3.3": ["lesson-t16-detail-flower", "lesson-gis-y10-pollination"],
+    "16.3.4": ["lesson-t16-detail-flower", "lesson-gis-y10-pollination"],
+    "16.3.5": ["lesson-t16-detail-flower", "lesson-gis-y10-pollination"],
+    "16.3.6": ["lesson-t16-detail-flower-fertilisation", "lesson-gis-y10-pollination"],
+    "16.3.7": ["lesson-t16-detail-flower", "lesson-gis-y10-pollination"],
+    "16.3.8": ["lesson-t16-detail-flower", "lesson-gis-y10-germination"],
+    "16.3.9": ["lesson-t16-detail-flower-fertilisation", "lesson-gis-y10-pollination"],
+    "16.3.10": ["lesson-t16-detail-flower-fertilisation", "lesson-gis-y10-pollination"],
+    "16.3.11": ["lesson-t16-detail-flower-fertilisation", "lesson-gis-y10-pollination"],
+    "16.3.12": ["lesson-t16-detail-flower-fertilisation", "lesson-gis-y10-pollination"],
+    "16.4.1": ["lesson-t16-detail-human", "lesson-gis-y11-reproductive-systems"],
+    "16.4.2": ["lesson-t16-detail-human", "lesson-gis-y11-reproductive-systems"],
+    "16.4.3": ["lesson-gis-y11-reproductive-systems", "lesson-t16"],
+    "16.4.4": ["lesson-gis-y11-reproductive-systems", "lesson-t16-detail-human"],
+    "16.4.5": ["lesson-gis-y11-reproductive-systems", "lesson-t16-detail-human"],
+    "16.4.6": ["lesson-gis-y11-reproductive-systems", "lesson-t16-detail-human"],
+    "16.4.7": ["lesson-gis-y11-pregnancy", "lesson-t16-detail-human"],
+    "16.4.8": ["lesson-gis-y11-pregnancy", "lesson-t16-detail-human"],
+    "16.4.9": ["lesson-gis-y11-pregnancy", "lesson-t16-detail-human"],
+    "16.4.10": ["lesson-gis-y11-pregnancy", "lesson-t16-detail-human"],
+    "16.5.1": ["lesson-gis-y11-reproductive-systems", "lesson-t16-detail-human"],
+    "16.5.2": ["lesson-gis-y11-menstrual-cycle", "lesson-t16-detail-cycle", "lesson-t16-detail-human"],
+    "16.5.3": ["lesson-t16-detail-cycle", "lesson-gis-y11-menstrual-cycle"],
+    "16.5.4": ["lesson-t16-detail-cycle", "lesson-gis-y11-menstrual-cycle"],
+    "16.6.1": ["lesson-gis-y10-stis", "lesson-t16-detail-human"],
+    "16.6.2": ["lesson-gis-y10-stis", "lesson-t16-detail-human"],
+    "16.6.3": ["lesson-gis-y10-stis", "lesson-t16-detail-human"],
+    "16.6.4": ["lesson-gis-y10-stis", "lesson-t16-detail-human"],
+    "16.6.5": ["lesson-gis-y10-stis", "lesson-t16-detail-human"]
+  },
+  "notes": {
+    "lesson-t16-detail-reproduction": [
+      {
+        "h": "Spotting asexual reproduction in unfamiliar examples",
+        "tier": "core",
+        "obj": ["16.1.2"],
+        "p": [
+          "Exam questions often show an organism you have not studied and ask whether it is reproducing asexually. Look for three clues: only one parent is involved, no gametes or flowers take part, and the new individual grows from a part of the parent's body or from a single cell that divides. If all three apply, the offspring will be genetically identical to the parent.",
+          "Learn a spread of examples. Bacteria split in two by binary fission. Yeast cells and the small freshwater animal Hydra form buds that grow and break away. Onion and daffodil bulbs divide into new bulbs underground. Spider plants and strawberries grow plantlets on long side shoots, and some plants, such as Bryophyllum, grow tiny plantlets along their leaf edges. Fungi such as bread mould release spores made without gametes. Seeds, by contrast, normally come from fertilisation, so a plant grown from a seed is usually the product of sexual reproduction."
+        ]
+      }
+    ],
+    "lesson-gis-y10-plant-reproduction": [
+      {
+        "h": "What each flower part does",
+        "tier": "core",
+        "obj": ["16.3.2", "16.3.1"],
+        "p": [
+          "Sepals are the green, leaf-like structures on the outside that protect the flower while it is a bud. Petals are often large and brightly coloured, and attract the insects that carry pollen. The stamen is the male part: its anther makes pollen grains, and its filament is the stalk that holds the anther up where insects or the wind can pick up the pollen.",
+          "The carpel is the female part. The stigma at the top receives pollen grains during pollination. The style holds the stigma up, and later a pollen tube grows down through it. The ovary at the base contains and protects the ovules. Each ovule contains a female gamete, and after fertilisation the ovule develops into a seed. Be careful with wording: a pollen grain is not itself the male gamete; it contains the male gamete nucleus."
+        ]
+      }
+    ],
+    "lesson-t16-detail-flower": [
+      {
+        "h": "Anthers and stigmas of a wind-pollinated flower",
+        "tier": "core",
+        "obj": ["16.3.3", "16.3.7"],
+        "p": [
+          "In a wind-pollinated flower, such as a grass, the anthers and stigmas are the easiest parts to recognise because they hang outside the flower. The anthers are large and sit on long, thin, flexible filaments. They are often attached to the filament near their middle, so they swing loosely and shake out pollen whenever the wind blows.",
+          "The stigmas are large, branched and feathery, rather like tiny brushes. Their many fine branches give a large surface area that acts like a net, trapping pollen grains carried in the air. Compare an insect-pollinated flower, where the anthers are firmly fixed inside the petals and the stigma is small, sticky and enclosed. On a diagram, look for dangling sacs (the anthers) and feathery structures (the stigmas) outside a small, dull flower with no large petals."
+        ]
+      }
+    ],
+    "lesson-gis-y10-germination": [
+      {
+        "h": "Investigating the effect of temperature",
+        "tier": "core",
+        "obj": ["16.3.8"],
+        "p": [
+          "The standard four-tube experiment shows whether a condition is needed, but you can also investigate how much temperature matters. Place equal numbers of the same type of seed on moist cotton wool in identical dishes, and keep each dish at a different temperature, for example 5 °C, 15 °C, 25 °C and 35 °C, using a refrigerator, the laboratory and incubators. Every dish needs the same volume of water and access to air.",
+          "After the same number of days, count the seeds whose radicles have emerged in each dish and calculate the percentage germination. Germination is usually slow at low temperatures, because enzymes work slowly, and becomes faster as the temperature rises towards the optimum. At high temperatures it falls again, because enzymes begin to denature. Repeat each temperature and calculate a mean to make the results more reliable."
+        ]
+      }
+    ],
+    "lesson-gis-y11-pregnancy": [
+      {
+        "h": "Why the placenta is good at exchange",
+        "tier": "supplement",
+        "obj": ["16.4.9"],
+        "p": [
+          "The placenta has many small, finger-like projections called villi that grow into the wall of the uterus, giving a very large surface area. The fetus's capillaries run inside the villi, which are surrounded by pools of the mother's blood, so the barrier between the two bloods is thin and substances have only a short distance to travel.",
+          "Gases such as oxygen and carbon dioxide cross by diffusion. The mother's blood has a higher oxygen concentration than the fetus's blood, so oxygen diffuses into the fetus's blood, and carbon dioxide diffuses the other way. Blood flowing on both sides keeps carrying substances away, so the concentration gradients stay steep. The umbilical cord links the two: its blood vessels carry the fetus's blood, with its carbon dioxide and urea, to the placenta, and return it to the fetus carrying oxygen and dissolved nutrients such as glucose and amino acids."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t16": [
+      {
+        "title": "Matching stages in flowering plants and humans",
+        "headers": ["Stage", "Flowering plant", "Human"],
+        "rows": [
+          ["Male gametes made in", "Anthers (inside pollen grains)", "Testes"],
+          ["Female gametes found in", "Ovules inside the ovary", "Ovaries (egg cells)"],
+          ["Male gamete reaches female", "Pollination, then a pollen tube", "Sexual intercourse; sperm swim"],
+          ["Fertilisation happens in", "The ovule", "The oviduct"],
+          ["Embryo develops in", "The seed", "The uterus"]
+        ],
+        "tier": "core",
+        "note": "The structures differ, but the stages are the same in both."
+      }
+    ],
+    "lesson-t16-detail-reproduction": [
+      {
+        "title": "Asexual and sexual reproduction compared",
+        "headers": ["Feature", "Asexual", "Sexual"],
+        "rows": [
+          ["Number of parents", "One", "Usually two"],
+          ["Gametes", "None", "Nuclei of two gametes fuse"],
+          ["Offspring", "Genetically identical", "Genetically different"],
+          ["Source of variation", "Mutation only", "Gametes, fertilisation, mutation"],
+          ["Speed", "Usually fast", "Usually slower"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Advantages and disadvantages in the wild and in crops",
+        "headers": ["Type", "In a wild population", "In crop production"],
+        "rows": [
+          ["Asexual: advantage", "No mate needed; colonises fast", "Good features copied to every plant"],
+          ["Asexual: disadvantage", "One disease can affect all", "Whole crop vulnerable to one disease"],
+          ["Sexual: advantage", "Variation helps survive change", "Breeders can create new varieties"],
+          ["Sexual: disadvantage", "Needs a mate; slower", "Offspring vary; features may be lost"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-t16-detail-flower": [
+      {
+        "title": "Insect-pollinated and wind-pollinated flowers",
+        "headers": ["Feature", "Insect-pollinated", "Wind-pollinated"],
+        "rows": [
+          ["Petals", "Large, brightly coloured", "Small, dull or absent"],
+          ["Scent and nectar", "Usually present", "Absent"],
+          ["Anthers", "Inside the flower, firmly fixed", "Hang outside, swing freely"],
+          ["Stigma", "Inside, small and sticky", "Outside, large and feathery"],
+          ["Pollen grains", "Fewer, larger, sticky or spiky", "Many, small, light, smooth"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Germination of cress seeds (example data)",
+        "headers": ["Tube", "Condition missing", "Seeds germinated out of 20"],
+        "rows": [
+          ["A: moist, warm, air", "None (control)", "18"],
+          ["B: dry cotton wool", "Water", "0"],
+          ["C: boiled water, oil layer", "Oxygen", "0"],
+          ["D: moist, in a fridge", "Suitable temperature", "0"]
+        ],
+        "tier": "core",
+        "note": "Example data: only the control has all three conditions."
+      }
+    ],
+    "lesson-t16-detail-flower-fertilisation": [
+      {
+        "title": "Self-pollination and cross-pollination",
+        "headers": ["Feature", "Self-pollination", "Cross-pollination"],
+        "rows": [
+          ["Pollen comes from", "Same flower or same plant", "Another plant of the same species"],
+          ["Pollinator needed", "Not always", "Yes: insects or wind"],
+          ["Genetic variation", "Less", "More"],
+          ["Coping with environmental change", "Less able", "More able"],
+          ["Pollen wasted", "Less", "More"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-t16-detail-human": [
+      {
+        "title": "The male reproductive system",
+        "headers": ["Structure", "Function"],
+        "rows": [
+          ["Testes", "Make sperm and testosterone"],
+          ["Scrotum", "Holds the testes outside the body"],
+          ["Sperm ducts", "Carry sperm from testes to urethra"],
+          ["Prostate gland", "Adds fluid to sperm to make semen"],
+          ["Urethra", "Carries semen (or urine) out of the body"],
+          ["Penis", "Deposits semen in the vagina"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "The female reproductive system",
+        "headers": ["Structure", "Function"],
+        "rows": [
+          ["Ovaries", "Contain eggs; release one each cycle; make oestrogen"],
+          ["Oviducts", "Carry the egg; usual site of fertilisation"],
+          ["Uterus", "Embryo implants; fetus develops"],
+          ["Cervix", "Ring of muscle at the base of the uterus"],
+          ["Vagina", "Receives the penis and sperm; birth canal"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t16-detail-cycle": [
+      {
+        "title": "Hormones of the menstrual cycle",
+        "headers": ["Hormone", "Made in", "Main effect"],
+        "rows": [
+          ["FSH", "Pituitary gland", "Stimulates a follicle and egg to develop"],
+          ["Oestrogen", "Ovary (developing follicle)", "Repairs and thickens the uterus lining"],
+          ["LH", "Pituitary gland", "Surge triggers ovulation"],
+          ["Progesterone", "Corpus luteum; later the placenta", "Maintains the uterus lining"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-plant-reproduction": [
+      {
+        "title": "Parts of an insect-pollinated flower",
+        "headers": ["Part", "Male or female", "Function"],
+        "rows": [
+          ["Sepal", "Neither", "Protects the flower in bud"],
+          ["Petal", "Neither", "Attracts insects"],
+          ["Anther", "Male (stamen)", "Makes pollen grains"],
+          ["Filament", "Male (stamen)", "Holds the anther up"],
+          ["Stigma", "Female (carpel)", "Receives pollen"],
+          ["Style", "Female (carpel)", "Holds up the stigma"],
+          ["Ovary", "Female (carpel)", "Contains and protects ovules"],
+          ["Ovule", "Female (carpel)", "Contains the female gamete"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-pollination": [
+      {
+        "title": "Pollination is not fertilisation",
+        "headers": ["", "Pollination", "Fertilisation"],
+        "rows": [
+          ["What happens", "Pollen grains are transferred", "Two gamete nuclei fuse"],
+          ["Where", "Anther to stigma", "Inside the ovule"],
+          ["Result", "Pollen on the stigma", "A zygote"],
+          ["Order", "First", "Second, after the pollen tube grows"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Pollen grains compared",
+        "headers": ["Feature", "Insect-pollinated", "Wind-pollinated"],
+        "rows": [
+          ["Size", "Larger", "Smaller"],
+          ["Surface", "Sticky, spiky or hooked", "Smooth"],
+          ["Mass", "Heavier", "Very light"],
+          ["Number made", "Fewer", "Very large numbers"],
+          ["Why", "Clings to an insect's body", "Carried far by moving air"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-germination": [
+      {
+        "title": "Percentage germination (example data)",
+        "headers": ["Tube", "Conditions", "Germinated", "Percentage germination"],
+        "rows": [
+          ["1", "Moist, air, 20 °C", "19 of 20", "95%"],
+          ["2", "Dry, air, 20 °C", "0 of 20", "0%"],
+          ["3", "Boiled water, oil layer, 20 °C", "0 of 20", "0%"],
+          ["4", "Moist, air, 4 °C", "0 of 20", "0%"]
+        ],
+        "tier": "core",
+        "note": "Example data. Percentage = germinated ÷ total × 100."
+      },
+      {
+        "title": "Why each condition is needed",
+        "headers": ["Condition", "Why it is needed", "How it is removed in the test"],
+        "rows": [
+          ["Water", "Seed swells; enzymes activated", "Dry cotton wool"],
+          ["Oxygen", "Aerobic respiration releases energy", "Boiled, cooled water under oil"],
+          ["Suitable temperature", "Enzymes work at a good rate", "Refrigerator at about 4 °C"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-microbe-reproduction": [
+      {
+        "title": "Binary fission every 20 minutes (example)",
+        "headers": ["Time (minutes)", "Generations", "Number of bacteria"],
+        "rows": [
+          ["0", "0", "1"],
+          ["20", "1", "2"],
+          ["40", "2", "4"],
+          ["60", "3", "8"],
+          ["80", "4", "16"],
+          ["100", "5", "32"]
+        ],
+        "tier": "core",
+        "note": "Example: ideal conditions, one division every 20 minutes."
+      },
+      {
+        "title": "How microbes reproduce",
+        "headers": ["Microbe", "Method", "Offspring"],
+        "rows": [
+          ["Bacteria", "Binary fission", "Genetically identical"],
+          ["Fungi, e.g. bread mould", "Spores from sporangia", "Genetically identical"],
+          ["Viruses", "Copied inside a host cell", "New virus particles"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-stis": [
+      {
+        "title": "Controlling the spread of STIs",
+        "headers": ["Method", "How it reduces spread"],
+        "rows": [
+          ["Condoms", "Barrier to body fluids during sex"],
+          ["Fewer sexual partners", "Lower chance of an infected partner"],
+          ["Testing and treatment", "Infected people found and treated"],
+          ["Informing partners", "Partners can be tested too"],
+          ["Not sharing needles", "Infected blood is not passed on"],
+          ["Screening donated blood", "Infected blood is not used"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "How HIV is and is not transmitted",
+        "headers": ["Route", "Example"],
+        "rows": [
+          ["Sexual contact", "Unprotected sex with an infected person"],
+          ["Infected blood", "Shared needles; unscreened transfusions"],
+          ["Mother to baby", "Pregnancy, birth or breast milk"],
+          ["Not a route", "Hugging, shaking hands, sharing cups"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y11-reproductive-systems": [
+      {
+        "title": "Sperm and egg cells compared",
+        "headers": ["Feature", "Sperm", "Egg cell"],
+        "rows": [
+          ["Size", "Very small", "Much larger"],
+          ["Structure", "Head, mid-piece, flagellum", "Large cytoplasm, jelly coat"],
+          ["Motility", "Swims using its flagellum", "Cannot move by itself"],
+          ["Numbers", "Millions per ejaculation", "Usually one per cycle"],
+          ["Made in", "Testes", "Ovaries"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Adaptive features of the gametes",
+        "headers": ["Feature", "Cell", "How it helps"],
+        "rows": [
+          ["Flagellum", "Sperm", "Swims towards the egg"],
+          ["Many mitochondria", "Sperm", "Release energy for swimming"],
+          ["Enzymes in acrosome", "Sperm", "Digest the jelly coat"],
+          ["Energy stores", "Egg", "Supply the early embryo"],
+          ["Jelly coat that changes", "Egg", "Only one sperm can enter"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y11-menstrual-cycle": [
+      {
+        "title": "A typical 28-day cycle",
+        "headers": ["Days (typical)", "In the ovary", "In the uterus lining"],
+        "rows": [
+          ["1 to 5", "A new follicle starts to develop", "Breaks down: menstruation"],
+          ["6 to 13", "Follicle grows; egg matures", "Repaired and thickens"],
+          ["About 14", "Ovulation: egg released", "Thick"],
+          ["15 to 28", "No new egg matures", "Stays thick, ready for an embryo"]
+        ],
+        "tier": "core",
+        "note": "Cycle length varies; day 14 is typical of a 28-day cycle."
+      },
+      {
+        "title": "Where oestrogen and progesterone are made",
+        "headers": ["Hormone", "In the menstrual cycle", "In pregnancy"],
+        "rows": [
+          ["Oestrogen", "Ovary (developing follicle)", "Ovary at first, then the placenta"],
+          ["Progesterone", "Corpus luteum in the ovary", "Corpus luteum at first, then the placenta"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-pregnancy": [
+      {
+        "title": "Structures that support the fetus",
+        "headers": ["Structure", "Function"],
+        "rows": [
+          ["Placenta", "Exchange between mother's and fetus's blood"],
+          ["Umbilical cord", "Carries fetal blood to and from the placenta"],
+          ["Amniotic sac", "Membrane enclosing the fetus and fluid"],
+          ["Amniotic fluid", "Cushions and protects the fetus"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Exchange across the placenta",
+        "headers": ["Substance", "Direction", "Why"],
+        "rows": [
+          ["Oxygen", "Mother to fetus", "Aerobic respiration"],
+          ["Glucose", "Mother to fetus", "Respiration, releasing energy"],
+          ["Amino acids", "Mother to fetus", "Making proteins for growth"],
+          ["Antibodies", "Mother to fetus", "Some protection from disease"],
+          ["Carbon dioxide", "Fetus to mother", "Waste of respiration"],
+          ["Urea", "Fetus to mother", "Excreted by mother's kidneys"]
+        ],
+        "tier": "supplement"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t16": [
+      {
+        "kind": "flow",
+        "title": "Stages of sexual reproduction",
+        "caption": "The same sequence happens in flowering plants and in humans.",
+        "tier": "core",
+        "steps": ["Gametes are made", "Gametes brought together", "Nuclei fuse", "Zygote forms", "Embryo develops"]
+      },
+      {
+        "kind": "equation",
+        "title": "Chromosome numbers at fertilisation",
+        "caption": "Two haploid human gamete nuclei fuse to give a diploid zygote nucleus.",
+        "tier": "supplement",
+        "lhs": ["Sperm nucleus: 23", "Egg nucleus: 23"],
+        "rhs": ["Zygote nucleus: 46"],
+        "over": "fertilisation"
+      }
+    ],
+    "lesson-t16-detail-reproduction": [
+      {
+        "kind": "compare",
+        "title": "Two ways to reproduce",
+        "caption": "Asexual reproduction gives identical offspring; sexual reproduction gives varied offspring.",
+        "tier": "core",
+        "left": { "title": "Asexual", "items": ["One parent", "No gametes", "Identical offspring", "Usually fast"] },
+        "right": { "title": "Sexual", "items": ["Two gametes", "Nuclei fuse", "Varied offspring", "Usually slower"] }
+      }
+    ],
+    "lesson-t16-detail-flower": [
+      {
+        "kind": "gis",
+        "key": "wind-flower",
+        "title": "A wind-pollinated flower",
+        "caption": "Anthers and feathery stigmas hang outside a small, dull flower.",
+        "tier": "core"
+      },
+      {
+        "kind": "compare",
+        "title": "Insect v wind pollination",
+        "caption": "Each type of flower is adapted to the way its pollen is carried.",
+        "tier": "core",
+        "left": { "title": "Insect-pollinated", "items": ["Bright petals", "Scent and nectar", "Sticky stigma inside", "Sticky, spiky pollen"] },
+        "right": { "title": "Wind-pollinated", "items": ["Small dull petals", "No nectar", "Feathery stigma outside", "Light, smooth pollen"] }
+      }
+    ],
+    "lesson-t16-detail-flower-fertilisation": [
+      {
+        "kind": "flow",
+        "title": "From pollen grain to fertilisation",
+        "caption": "A pollen tube carries the male nucleus from the stigma to the ovule.",
+        "tier": "supplement",
+        "steps": ["Pollen lands on stigma", "Pollen tube grows out", "Tube grows down style", "Tube enters ovule", "Nuclei fuse"]
+      }
+    ],
+    "lesson-t16-detail-human": [
+      {
+        "kind": "gis",
+        "key": "male",
+        "title": "Male reproductive system",
+        "caption": "The testes, sperm ducts, prostate gland, urethra and penis.",
+        "tier": "core"
+      },
+      {
+        "kind": "gis",
+        "key": "female",
+        "title": "Female reproductive system",
+        "caption": "The ovaries, oviducts, uterus, cervix and vagina.",
+        "tier": "core"
+      }
+    ],
+    "lesson-t16-detail-cycle": [
+      {
+        "kind": "cycle",
+        "title": "Hormones through one cycle",
+        "caption": "The order in which the four hormones act during a menstrual cycle.",
+        "tier": "supplement",
+        "steps": ["FSH: follicle grows", "Oestrogen: lining thickens", "LH surge: ovulation", "Progesterone: lining kept", "Hormones fall: menstruation"]
+      },
+      {
+        "kind": "graph",
+        "title": "The LH surge",
+        "caption": "LH concentration rises to a sharp peak just before ovulation.",
+        "tier": "supplement",
+        "x": "Day of cycle",
+        "y": "LH concentration",
+        "shape": "peak",
+        "marks": [[0.5, "Ovulation"]]
+      }
+    ],
+    "lesson-gis-y10-plant-reproduction": [
+      {
+        "kind": "gis",
+        "key": "flower",
+        "title": "An insect-pollinated flower",
+        "caption": "A half-flower showing sepals, petals, stamens and the carpel.",
+        "tier": "core"
+      },
+      {
+        "kind": "parts",
+        "title": "Flower parts and their jobs",
+        "caption": "Each labelled part of a flower with its function.",
+        "tier": "core",
+        "items": [["Sepal", "protects the bud"], ["Petal", "attracts insects"], ["Anther", "makes pollen"], ["Filament", "holds up anther"], ["Stigma", "receives pollen"], ["Style", "holds up stigma"], ["Ovary", "contains ovules"], ["Ovule", "contains female gamete"]]
+      }
+    ],
+    "lesson-gis-y10-pollination": [
+      {
+        "kind": "flow",
+        "title": "How an insect pollinates",
+        "caption": "An insect feeding on nectar carries pollen from one flower to another.",
+        "tier": "core",
+        "steps": ["Insect attracted by colour", "Feeds on nectar", "Pollen sticks to body", "Visits another flower", "Pollen rubs onto stigma"]
+      },
+      {
+        "kind": "compare",
+        "title": "Self- and cross-pollination",
+        "caption": "Where the pollen comes from and what that means for variation.",
+        "tier": "supplement",
+        "left": { "title": "Self-pollination", "items": ["Same flower or plant", "No pollinator needed", "Less variation"] },
+        "right": { "title": "Cross-pollination", "items": ["Different plant, same species", "Needs insects or wind", "More variation"] }
+      }
+    ],
+    "lesson-gis-y10-germination": [
+      {
+        "kind": "bars",
+        "title": "Germination results",
+        "caption": "Example data: seeds germinate only when water, oxygen and warmth are all present.",
+        "tier": "core",
+        "items": [["Control", 95], ["No water", 0], ["No oxygen", 0], ["Too cold", 0]],
+        "unit": "% germinated"
+      },
+      {
+        "kind": "graph",
+        "title": "Temperature and germination",
+        "caption": "The rate of germination rises to an optimum temperature, then falls as enzymes denature.",
+        "tier": "core",
+        "x": "Temperature",
+        "y": "Rate of germination",
+        "shape": "peak",
+        "marks": [[0.55, "Optimum"]]
+      }
+    ],
+    "lesson-gis-y10-microbe-reproduction": [
+      {
+        "kind": "flow",
+        "title": "Binary fission",
+        "caption": "A bacterium copies its DNA and splits into two identical cells.",
+        "tier": "core",
+        "steps": ["Bacterium grows", "DNA is copied", "Cell divides in two", "Two identical cells"]
+      },
+      {
+        "kind": "gis",
+        "key": "growth-curve",
+        "title": "Growth of a bacterial culture",
+        "caption": "Lag, exponential, stationary and death phases of a population.",
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y10-stis": [
+      {
+        "kind": "flow",
+        "title": "From HIV infection to AIDS",
+        "caption": "Without treatment, HIV gradually weakens the immune system.",
+        "tier": "core",
+        "steps": ["HIV enters the blood", "Infects immune cells", "Immune cells destroyed", "Immune system weakened", "Other infections: AIDS"]
+      }
+    ],
+    "lesson-gis-y11-reproductive-systems": [
+      {
+        "kind": "parts",
+        "title": "A sperm cell",
+        "caption": "The parts of a sperm cell and how each helps it fertilise an egg.",
+        "tier": "core",
+        "items": [["Acrosome", "enzymes digest jelly coat"], ["Nucleus", "carries genetic information"], ["Mid-piece mitochondria", "energy for swimming"], ["Flagellum", "swims towards egg"]]
+      },
+      {
+        "kind": "compare",
+        "title": "Sperm v egg",
+        "caption": "Male and female gametes compared for size, motility and numbers.",
+        "tier": "core",
+        "left": { "title": "Sperm", "items": ["Tiny", "Swims", "Millions released"] },
+        "right": { "title": "Egg cell", "items": ["Large", "Cannot move", "One per cycle"] }
+      }
+    ],
+    "lesson-gis-y11-menstrual-cycle": [
+      {
+        "kind": "cycle",
+        "title": "The uterus lining in one cycle",
+        "caption": "The lining is shed, rebuilt and kept thick, then shed again if there is no pregnancy.",
+        "tier": "core",
+        "steps": ["Menstruation: lining lost", "Lining rebuilds", "Ovulation: egg released", "Lining kept thick"]
+      }
+    ],
+    "lesson-gis-y11-pregnancy": [
+      {
+        "kind": "gis",
+        "key": "fetus",
+        "title": "The fetus in the uterus",
+        "caption": "The placenta, umbilical cord, amniotic sac and amniotic fluid.",
+        "tier": "core"
+      },
+      {
+        "kind": "flow",
+        "title": "From zygote to fetus",
+        "caption": "Early development from fertilisation to implantation and beyond.",
+        "tier": "core",
+        "steps": ["Fertilisation in oviduct", "Zygote divides", "Ball of cells: embryo", "Implants in uterus lining", "Fetus develops"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t16": ["asexual reproduction", "sexual reproduction", "gametes", "fertilisation", "zygote", "haploid", "diploid", "pollination", "embryo", "meiosis", "mitosis"],
+    "lesson-t16-detail-reproduction": ["genetically identical", "clones", "mutation", "fertilisation", "zygote", "variation", "binary fission", "runners", "tubers", "mate", "disease"],
+    "lesson-t16-detail-flower": ["sepals", "petals", "stamens", "filament", "anther", "stigma", "style", "ovary", "ovules", "pollination", "nectar", "feathery stigmas", "pollen grains", "aerobic respiration"],
+    "lesson-t16-detail-flower-fertilisation": ["pollen tube", "style", "ovule", "male gamete", "fertilised ovule", "self-pollination", "cross-pollination", "haploid", "diploid", "micropyle", "variation"],
+    "lesson-t16-detail-human": ["testes", "scrotum", "sperm ducts", "prostate gland", "semen", "urethra", "ovaries", "oviducts", "uterus", "cervix", "vagina", "placenta", "umbilical cord", "amniotic fluid"],
+    "lesson-t16-detail-cycle": ["FSH", "LH", "oestrogen", "progesterone", "pituitary", "follicle", "ovulation", "corpus luteum", "uterus lining", "menstruation", "placenta"],
+    "lesson-gis-y10-plant-reproduction": ["asexual reproduction", "sexual reproduction", "genetically identical", "zygote", "haploid", "diploid", "sepals", "petals", "anther", "filament", "stigma", "style", "ovules", "tubers"],
+    "lesson-gis-y10-pollination": ["pollination", "anther", "stigma", "self-pollination", "cross-pollination", "variation", "pollinators", "pollen tube", "feathery stigmas", "nectar", "fertilisation"],
+    "lesson-gis-y10-germination": ["water", "oxygen", "suitable temperature", "enzymes", "aerobic respiration", "control", "percentage germination", "testa", "oil layer", "optimum", "denature"],
+    "lesson-gis-y10-microbe-reproduction": ["binary fission", "spores", "genetically identical", "lag phase", "exponential", "stationary phase", "death phase", "host cell", "hyphae", "sporangia"],
+    "lesson-gis-y10-stis": ["sexually transmitted infection", "HIV", "AIDS", "pathogen", "condoms", "sexual partners", "needles", "breast milk", "screening", "body fluids"],
+    "lesson-gis-y11-reproductive-systems": ["testes", "scrotum", "sperm ducts", "prostate gland", "urethra", "ovaries", "oviducts", "flagellum", "mitochondria", "acrosome", "jelly coat", "testosterone", "oestrogen", "secondary sexual characteristics"],
+    "lesson-gis-y11-menstrual-cycle": ["menstrual cycle", "ovulation", "menstruation", "uterus lining", "follicle", "FSH", "LH", "oestrogen", "progesterone", "corpus luteum", "pituitary gland", "placenta"],
+    "lesson-gis-y11-pregnancy": ["embryo", "implants", "placenta", "umbilical cord", "amniotic sac", "amniotic fluid", "fetus", "urea", "carbon dioxide", "rubella", "nicotine", "diffusion", "villi", "pathogens"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-t16-detail-cycle",
+      "title": "Four hormones, one cycle",
+      "scenes": [
+        { "kind": "title", "say": "The menstrual cycle is controlled by four hormones. In this film we follow FSH, oestrogen, LH and progesterone through one cycle, and see what changes in pregnancy.", "title": "Four hormones, one cycle", "sub": "FSH, LH, oestrogen, progesterone" },
+        { "kind": "list", "say": "First, where they are made. The pituitary gland at the base of the brain secretes FSH and LH. The ovary secretes oestrogen, and the corpus luteum secretes progesterone.", "items": ["FSH: pituitary gland", "LH: pituitary gland", "Oestrogen: ovary", "Progesterone: corpus luteum"] },
+        { "kind": "flow", "say": "Early in the cycle, FSH stimulates a follicle in the ovary to develop around an egg. The follicle secretes oestrogen, which repairs and thickens the lining of the uterus.", "steps": ["FSH released", "Follicle develops", "Oestrogen secreted", "Lining thickens"] },
+        { "kind": "graph", "say": "When oestrogen is high, around the middle of the cycle, the pituitary releases a surge of LH. This sharp peak of LH triggers ovulation, the release of the egg.", "x": "Day of cycle", "y": "LH concentration", "shape": "peak", "marks": [[0.5, "Ovulation"]] },
+        { "kind": "flow", "say": "The empty follicle becomes the corpus luteum, which secretes progesterone. Progesterone keeps the uterus lining thick and, with oestrogen, inhibits FSH and LH, so no new egg matures.", "steps": ["Corpus luteum forms", "Progesterone secreted", "Lining maintained", "FSH and LH inhibited"] },
+        { "kind": "compare", "say": "If there is no pregnancy, the corpus luteum breaks down, progesterone falls and the lining is shed. In pregnancy, progesterone stays high, so the lining is kept.", "left": { "title": "No pregnancy", "items": ["Corpus luteum breaks down", "Progesterone falls", "Menstruation"] }, "right": { "title": "Pregnancy", "items": ["Corpus luteum stays", "Progesterone stays high", "Lining kept"] } },
+        { "kind": "list", "say": "Later in pregnancy the placenta takes over, secreting progesterone and oestrogen. The uterus lining is maintained, so menstruation does not happen and no further eggs are released.", "items": ["Placenta takes over", "Secretes progesterone", "Secretes oestrogen", "No menstruation"] },
+        { "kind": "cycle", "say": "So the cycle repeats: FSH, then oestrogen, then the LH surge, then progesterone. When progesterone falls, FSH is no longer inhibited and a new cycle begins.", "steps": ["FSH", "Oestrogen", "LH surge", "Progesterone", "Hormones fall"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-reproductive-systems",
+      "title": "Sperm and egg: built for the job",
+      "scenes": [
+        { "kind": "title", "say": "Sperm and egg cells are both gametes, yet they look completely different. Each is adapted for its own job in fertilisation. Let us see how.", "title": "Sperm and egg", "sub": "Gametes adapted for fertilisation" },
+        { "kind": "flow", "say": "Sperm are made in the testes. They travel along the sperm ducts, the prostate gland adds fluid to make semen, and the urethra carries semen out through the penis.", "steps": ["Testes make sperm", "Sperm ducts", "Fluid added: semen", "Urethra", "Out through penis"] },
+        { "kind": "list", "say": "A sperm cell has three key adaptations. Its flagellum lets it swim. Many mitochondria release energy for swimming. The acrosome holds enzymes that digest the egg's jelly coat.", "items": ["Flagellum: swimming", "Mitochondria: energy", "Acrosome: enzymes"] },
+        { "kind": "list", "say": "The egg cell is much larger. Its cytoplasm contains energy stores for the early embryo, and its jelly coat changes once one sperm enters, so no others can get in.", "items": ["Energy stores", "Jelly coat", "Changes after fertilisation"] },
+        { "kind": "compare", "say": "Compare them for size, structure, motility and numbers. Sperm are tiny, have a flagellum, swim and are released in millions. Eggs are large, cannot move, and usually one is released each cycle.", "left": { "title": "Sperm", "items": ["Tiny", "Swims", "Millions released"] }, "right": { "title": "Egg cell", "items": ["Large", "Cannot move", "One per cycle"] } },
+        { "kind": "flow", "say": "Each cycle an ovary releases an egg into the oviduct. If a sperm reaches it there, the sperm nucleus fuses with the egg nucleus. That fusion is fertilisation, forming a zygote.", "steps": ["Ovary releases egg", "Egg enters oviduct", "Sperm reaches egg", "Nuclei fuse", "Zygote formed"] },
+        { "kind": "compare", "say": "At puberty, testosterone from the testes and oestrogen from the ovaries cause secondary sexual characteristics, such as a deeper voice in boys and breast development in girls.", "left": { "title": "Testosterone", "items": ["Made in testes", "Facial hair", "Deeper voice"] }, "right": { "title": "Oestrogen", "items": ["Made in ovaries", "Breasts develop", "Cycle begins"] } }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-pregnancy",
+      "title": "The placenta: life support for the fetus",
+      "scenes": [
+        { "kind": "title", "say": "After fertilisation, a single cell grows into a baby over about nine months. This film follows the embryo into the uterus and shows how the placenta keeps it supplied.", "title": "The placenta", "sub": "Supplying the fetus" },
+        { "kind": "flow", "say": "The zygote divides by mitosis as it moves along the oviduct, forming a ball of cells called an embryo. The embryo then implants into the thick lining of the uterus.", "steps": ["Zygote divides", "Ball of cells", "Embryo implants", "Placenta forms"] },
+        { "kind": "list", "say": "Four structures support the fetus. The placenta is the exchange surface, the umbilical cord carries blood to and from it, and the amniotic sac holds fluid that cushions the fetus.", "items": ["Placenta: exchange", "Umbilical cord: blood vessels", "Amniotic sac: encloses fetus", "Amniotic fluid: cushions"] },
+        { "kind": "particles", "say": "In the placenta the two bloods come very close but do not mix. Oxygen and dissolved nutrients such as glucose pass from the mother's blood into the fetus's blood.", "mode": "diffusion", "left": "Mother's blood", "right": "Fetus's blood" },
+        { "kind": "compare", "say": "Exchange works in both directions. Oxygen, glucose, amino acids and water reach the fetus, while carbon dioxide and urea pass to the mother, to be removed by her lungs and kidneys.", "left": { "title": "To the fetus", "items": ["Oxygen", "Glucose", "Amino acids", "Water"] }, "right": { "title": "To the mother", "items": ["Carbon dioxide", "Urea"] } },
+        { "kind": "list", "say": "The placenta suits exchange well. Its villi give a large surface area, the barrier between the bloods is thin, and flowing blood on both sides keeps concentration gradients steep.", "items": ["Large surface area", "Thin barrier", "Blood flow on both sides"] },
+        { "kind": "list", "say": "The placenta is not a perfect barrier. Some pathogens, such as the rubella virus, and toxins, such as nicotine and alcohol, can cross it and harm the developing fetus.", "items": ["Rubella virus", "Nicotine", "Alcohol"] }
+      ]
+    }
+  ]
+}

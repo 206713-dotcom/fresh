@@ -1,0 +1,342 @@
+{
+  "topic": "t08",
+  "objectives": {
+    "8.1.1": ["lesson-gis-y10-xylem-phloem", "lesson-t08-detail-vascular", "lesson-t08"],
+    "8.1.2": ["lesson-gis-y10-xylem-phloem"],
+    "8.1.3": ["lesson-gis-y10-xylem-phloem", "lesson-t08-detail-translocation"],
+    "8.2.1": ["lesson-t08-detail-vascular"],
+    "8.2.2": ["lesson-t08-detail-vascular"],
+    "8.2.3": ["lesson-gis-y10-xylem-phloem", "lesson-t08-detail-vascular"],
+    "8.2.4": ["lesson-gis-y10-xylem-phloem"],
+    "8.3.1": ["lesson-gis-y10-transpiration", "lesson-t08-detail-vascular"],
+    "8.3.2": ["lesson-gis-y10-transpiration", "lesson-t08-detail-vascular"],
+    "8.3.3": ["lesson-gis-y10-measuring-transpiration", "lesson-t08-detail-vascular"],
+    "8.3.4": ["lesson-gis-y10-transpiration"],
+    "8.3.5": ["lesson-gis-y10-transpiration", "lesson-t08-detail-translocation"],
+    "8.3.6": ["lesson-gis-y10-measuring-transpiration"],
+    "8.3.7": ["lesson-gis-y10-transpiration", "lesson-t08-detail-translocation"],
+    "8.4.1": ["lesson-gis-y10-translocation", "lesson-t08-detail-translocation"],
+    "8.4.2": ["lesson-gis-y10-translocation", "lesson-t08-detail-translocation"],
+    "8.4.3": ["lesson-gis-y10-translocation", "lesson-t08-detail-translocation"]
+  },
+  "notes": {
+    "lesson-gis-y10-measuring-transpiration": [
+      {
+        "h": "Describing the effects of temperature and wind",
+        "tier": "core",
+        "obj": ["8.3.3"],
+        "p": [
+          "When you investigate a factor with a potometer, describe the pattern in your results before you try to explain it. As the temperature rises, the air bubble moves further in the same time, so the rate of transpiration increases. As the wind speed increases, for example when a fan is moved closer to the shoot, the rate of transpiration also increases. In still, cool air the bubble moves slowly.",
+          "At Core level the reasons can be kept simple. Warmth makes water evaporate faster from the wet surfaces of the cells inside the leaf. Moving air carries water vapour away from the leaf surface, so more can diffuse out through the stomata. A good description quotes figures from the results with units, such as millimetres per minute, and uses comparative words such as higher temperature, faster rate. Remember that a potometer measures water uptake, which is close to, but not exactly the same as, water loss."
+        ]
+      }
+    ],
+    "lesson-gis-y10-transpiration": [
+      {
+        "h": "Size and number of stomata",
+        "tier": "supplement",
+        "obj": ["8.3.4"],
+        "p": [
+          "The stomata are the exits for water vapour, so their size and number strongly affect how fast a leaf loses water. A leaf with more stomata per unit area has more pores through which vapour can diffuse, so it loses water faster. When the guard cells open the stomata wider, each pore gives a larger area for diffusion and the rate of loss rises; when the stomata close, water vapour can hardly escape and the loss falls sharply.",
+          "Stomata usually open in the light, when carbon dioxide is needed for photosynthesis, and close in the dark or when the plant is short of water. This is why transpiration is usually much faster by day than at night. Plants from dry places often have fewer or smaller stomata, which reduces their water loss. In an answer, always link the feature to the area available for water vapour to diffuse out of the leaf."
+        ]
+      },
+      {
+        "h": "How and why wilting happens",
+        "tier": "supplement",
+        "obj": ["8.3.7"],
+        "p": [
+          "Wilting starts when a plant loses water by transpiration faster than its roots can take water up. This can happen on a hot, dry or windy day, when transpiration is fast, or when the soil is dry so that little water is available to the roots. Water then moves out of the cells by osmosis and their vacuoles shrink.",
+          "As the cells lose water, they stop pressing outwards against their cell walls. They become flaccid instead of turgid, so they can no longer hold up the soft tissues of the leaves and stem, and the plant droops. Wilting has a side effect that helps the plant: drooping leaves are less exposed to direct sunlight, and the stomata close when water is short, so water loss is reduced. If water becomes available again before the cells are damaged, they take water back in by osmosis, become turgid and the plant recovers."
+        ]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t08": [
+      {
+        "title": "Xylem and phloem compared",
+        "tier": "core",
+        "headers": ["Feature", "Xylem", "Phloem"],
+        "rows": [
+          ["Carries", "Water and mineral ions", "Sucrose and amino acids"],
+          ["Direction", "Upwards from the roots", "Source to sink, up or down"],
+          ["In a root", "Centre, star-shaped", "Between the xylem arms"],
+          ["In a stem bundle", "Inner side", "Outer side"]
+        ]
+      }
+    ],
+    "lesson-t08-detail-vascular": [
+      {
+        "title": "The pathway of water",
+        "tier": "core",
+        "headers": ["Stage", "Where", "What happens"],
+        "rows": [
+          ["Root hair cell", "Root surface", "Water enters from soil by osmosis"],
+          ["Root cortex cells", "Inside the root", "Water passes from cell to cell"],
+          ["Xylem", "Root, stem, leaf veins", "Water flows up in vessels"],
+          ["Mesophyll cells", "Leaf", "Water enters cells from the veins"],
+          ["Air spaces", "Leaf", "Water evaporates from cell surfaces"],
+          ["Stomata", "Leaf surface", "Water vapour diffuses out"]
+        ]
+      }
+    ],
+    "lesson-t08-detail-translocation": [
+      {
+        "title": "Xylem vessel structure and function",
+        "tier": "supplement",
+        "headers": ["Feature", "How it helps"],
+        "rows": [
+          ["Thick walls with lignin", "Strong; vessels do not collapse; support"],
+          ["No cell contents", "Nothing blocks the flow of water"],
+          ["Cells end to end, no cross walls", "Long, continuous tube for a water column"]
+        ]
+      },
+      {
+        "title": "Water transport and translocation compared",
+        "tier": "supplement",
+        "headers": ["Feature", "Water in xylem", "Translocation in phloem"],
+        "rows": [
+          ["What moves", "Water and mineral ions", "Sucrose and amino acids"],
+          ["Direction", "Upwards only", "Source to sink, up or down"],
+          ["Starts at", "Roots", "Sources, e.g. leaves"],
+          ["Ends at", "Leaves, lost as vapour", "Sinks, e.g. roots, fruits"]
+        ]
+      }
+    ],
+    "lesson-gis-y10-xylem-phloem": [
+      {
+        "title": "Where xylem and phloem are found",
+        "tier": "core",
+        "headers": ["Organ", "Xylem", "Phloem"],
+        "rows": [
+          ["Root", "Centre, star-shaped", "Between the arms of the xylem"],
+          ["Stem", "Inner side of each bundle", "Outer side of each bundle"],
+          ["Leaf", "Upper side of each vein", "Lower side of each vein"]
+        ],
+        "note": "In the stem of a non-woody dicotyledon the vascular bundles form a ring."
+      }
+    ],
+    "lesson-gis-y10-transpiration": [
+      {
+        "title": "The two steps of transpiration",
+        "tier": "core",
+        "headers": ["Step", "Where", "Process", "State of water"],
+        "rows": [
+          ["1", "Surfaces of mesophyll cells", "Evaporation", "Liquid becomes vapour"],
+          ["2", "Air spaces, out through stomata", "Diffusion", "Water vapour"]
+        ]
+      },
+      {
+        "title": "Leaf features and water vapour loss",
+        "tier": "supplement",
+        "headers": ["Feature", "Effect on loss", "Reason"],
+        "rows": [
+          ["Large internal surface area", "Increases", "More wet surface for evaporation"],
+          ["Interconnecting air spaces", "Increases", "Vapour reaches stomata easily"],
+          ["More stomata", "Increases", "More pores for diffusion"],
+          ["Wider-open stomata", "Increases", "Larger area for diffusion"],
+          ["Closed stomata", "Decreases", "Vapour cannot escape easily"]
+        ]
+      }
+    ],
+    "lesson-gis-y10-measuring-transpiration": [
+      {
+        "title": "Example data: potometer readings",
+        "tier": "core",
+        "headers": ["Condition", "Distance moved in 5 min (mm)", "Rate (mm per min)"],
+        "rows": [
+          ["Still air, 20 °C", "20", "4.0"],
+          ["Fan, 20 °C", "35", "7.0"],
+          ["Still air, 30 °C", "30", "6.0"]
+        ],
+        "note": "Example data for illustration only; rate = distance ÷ time."
+      },
+      {
+        "title": "Explaining the factors",
+        "tier": "supplement",
+        "headers": ["Factor increased", "Effect on rate", "Explanation"],
+        "rows": [
+          ["Temperature", "Faster", "More kinetic energy; faster evaporation and diffusion"],
+          ["Wind speed", "Faster", "Vapour removed from leaf; steep gradient kept"],
+          ["Humidity", "Slower", "Smaller water vapour concentration gradient"]
+        ]
+      }
+    ],
+    "lesson-gis-y10-translocation": [
+      {
+        "title": "Sources and sinks",
+        "tier": "supplement",
+        "headers": ["Plant part", "When", "Source or sink", "Why"],
+        "rows": [
+          ["Mature leaf", "In the light", "Source", "Photosynthesis makes sugars"],
+          ["Growing root tip", "Growing season", "Sink", "Uses sucrose in respiration"],
+          ["Developing fruit", "Summer", "Sink", "Stores sugars"],
+          ["Potato tuber", "Summer", "Sink", "Stores sucrose as starch"],
+          ["Potato tuber", "Spring", "Source", "Starch converted to sucrose"],
+          ["Young expanding leaf", "Spring", "Sink", "Uses sugars to grow"]
+        ]
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t08": [
+      {
+        "kind": "compare",
+        "title": "Two transport tissues",
+        "caption": "What xylem and phloem each carry, and which way.",
+        "tier": "core",
+        "left": { "title": "Xylem", "items": ["Water", "Mineral ions", "Support", "Upwards only"] },
+        "right": { "title": "Phloem", "items": ["Sucrose", "Amino acids", "Source to sink"] }
+      }
+    ],
+    "lesson-t08-detail-vascular": [
+      {
+        "kind": "flow",
+        "title": "Water from soil to air",
+        "caption": "The route water takes from the soil, through the plant, to the air outside the leaf.",
+        "tier": "core",
+        "steps": ["Root hair cell", "Root cortex cells", "Xylem", "Mesophyll cells", "Air spaces", "Out through stomata"]
+      },
+      {
+        "kind": "particles",
+        "mode": "osmosis",
+        "title": "Water entering a root hair",
+        "caption": "Water moves by osmosis from the soil into a root hair cell through its partially permeable membrane.",
+        "tier": "core",
+        "left": "Soil water",
+        "right": "Root hair cell"
+      }
+    ],
+    "lesson-t08-detail-translocation": [
+      {
+        "kind": "parts",
+        "title": "A xylem vessel",
+        "caption": "The three features of xylem vessels in the syllabus and what each one does.",
+        "tier": "supplement",
+        "items": [["Thick lignified walls", "Strength; resist collapse"], ["No cell contents", "Clear path for water"], ["No cross walls", "Continuous water column"]]
+      },
+      {
+        "kind": "flow",
+        "title": "The transpiration pull",
+        "caption": "How loss of water vapour from leaves pulls a column of water up the xylem.",
+        "tier": "supplement",
+        "steps": ["Vapour lost from leaf", "Mesophyll takes xylem water", "Column pulled upwards", "Cohesion holds column", "Roots take in water"]
+      }
+    ],
+    "lesson-gis-y10-xylem-phloem": [
+      {
+        "kind": "gis",
+        "key": "root-stem",
+        "title": "Xylem and phloem in root and stem",
+        "caption": "Transverse sections showing where xylem and phloem lie in a root and a stem.",
+        "tier": "core"
+      },
+      {
+        "kind": "flow",
+        "title": "Tracing water with a stain",
+        "caption": "The steps of the stain investigation that shows the position of the xylem.",
+        "tier": "core",
+        "steps": ["Stand shoot in dye", "Leave several hours", "Cut thin sections", "See stained xylem"]
+      }
+    ],
+    "lesson-gis-y10-transpiration": [
+      {
+        "kind": "gis",
+        "key": "leaf",
+        "title": "Inside a leaf",
+        "caption": "A leaf section showing mesophyll cells, air spaces and stomata where water vapour is lost.",
+        "tier": "core"
+      },
+      {
+        "kind": "particles",
+        "mode": "diffusion",
+        "title": "Water vapour leaving a leaf",
+        "caption": "Water vapour diffuses from the moist air spaces out through the stomata into drier air.",
+        "tier": "core",
+        "left": "Moist air spaces",
+        "right": "Drier outside air"
+      }
+    ],
+    "lesson-gis-y10-measuring-transpiration": [
+      {
+        "kind": "bars",
+        "title": "Example data: potometer rates",
+        "caption": "Example data showing faster water uptake with wind and with higher temperature.",
+        "tier": "core",
+        "items": [["Still, 20 °C", 4], ["Fan, 20 °C", 7], ["Still, 30 °C", 6]],
+        "unit": "mm/min"
+      },
+      {
+        "kind": "graph",
+        "title": "Humidity and transpiration",
+        "caption": "The general shape of the relationship: as humidity rises, the rate of transpiration falls.",
+        "tier": "supplement",
+        "x": "Humidity",
+        "y": "Transpiration rate",
+        "shape": "fall",
+        "marks": [[0.15, "Dry air: fast"], [0.85, "Humid air: slow"]]
+      }
+    ],
+    "lesson-gis-y10-translocation": [
+      {
+        "kind": "cycle",
+        "title": "A potato tuber through the year",
+        "caption": "How a potato tuber acts as a sink in summer and a source in spring.",
+        "tier": "supplement",
+        "steps": ["Summer: tuber is sink", "Starch stored", "Spring: starch to sucrose", "Tuber is source", "New shoots grow"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t08": ["xylem", "phloem", "mineral ions", "sucrose", "amino acids", "stomata", "mesophyll", "diffusion", "osmosis", "photosynthesis", "root hair cells"],
+    "lesson-t08-detail-vascular": ["xylem", "phloem", "root hair", "cortex", "transpiration", "evaporates", "stomata", "potometer", "humidity", "osmosis", "active transport", "surface area"],
+    "lesson-t08-detail-translocation": ["lignin", "no end walls", "cohesion", "transpiration pull", "translocation", "source", "sink", "wilt", "turgor", "aphids"],
+    "lesson-gis-y10-xylem-phloem": ["xylem", "phloem", "vascular bundles", "lignin", "no cross walls", "root cortex", "mesophyll", "support", "midrib", "dye", "sucrose"],
+    "lesson-gis-y10-transpiration": ["transpiration", "water vapour", "evaporates", "air spaces", "stomata", "diffuses", "xylem", "cohesion", "wilting", "flaccid", "turgid", "surface area"],
+    "lesson-gis-y10-measuring-transpiration": ["potometer", "water uptake", "air bubble", "temperature", "wind", "humidity", "kinetic energy", "concentration gradient", "mean", "rate"],
+    "lesson-gis-y10-translocation": ["translocation", "sucrose", "amino acids", "phloem", "source", "sink", "starch", "potato tuber", "respiration", "storage organs"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y10-xylem-phloem",
+      "title": "Finding xylem and phloem",
+      "scenes": [
+        { "kind": "title", "say": "Xylem and phloem run through every root, stem and leaf. Knowing exactly where to find them in a section is a key exam skill.", "title": "Finding xylem and phloem", "sub": "Plant transport" },
+        { "kind": "compare", "say": "Xylem carries water and mineral ions and helps to support the plant. Phloem carries sucrose and amino acids to the parts that need them.", "left": { "title": "Xylem", "items": ["Water", "Mineral ions", "Support"] }, "right": { "title": "Phloem", "items": ["Sucrose", "Amino acids"] } },
+        { "kind": "list", "say": "In a root, the xylem sits in the centre, often shaped like a star, with the phloem tucked in between its arms.", "items": ["Xylem: central star", "Phloem: between arms", "Root hairs outside"] },
+        { "kind": "list", "say": "In the stem of a non-woody dicotyledon, the vascular bundles form a ring. In each bundle, xylem is on the inside and phloem on the outside.", "items": ["Bundles in a ring", "Xylem: inner side", "Phloem: outer side"] },
+        { "kind": "list", "say": "In a leaf, the veins are vascular bundles. The xylem lies towards the upper surface and the phloem towards the lower surface.", "items": ["Veins are bundles", "Xylem: upper side", "Phloem: lower side"] },
+        { "kind": "flow", "say": "Water travels from root hair cells, through the root cortex cells, into the xylem, up the stem, and into the mesophyll cells of the leaf.", "steps": ["Root hair cells", "Root cortex", "Xylem", "Mesophyll cells"] },
+        { "kind": "flow", "say": "To see the pathway, stand a cut celery stalk in coloured dye for a few hours, then cut thin sections. The stained areas show the xylem.", "steps": ["Stand stalk in dye", "Wait some hours", "Cut thin sections", "Find stained xylem"] },
+        { "kind": "list", "say": "Xylem vessels are long tubes of cells joined end to end, with no cross walls and no cell contents. Lignin in their thick walls makes them strong.", "items": ["No cross walls", "No cell contents", "Lignin in walls"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t08-detail-translocation",
+      "title": "Pulled from the top",
+      "scenes": [
+        { "kind": "title", "say": "A plant has no pump for water. Instead, water is pulled up the xylem from the leaves, as one unbroken column.", "title": "Pulled from the top", "sub": "The transpiration pull" },
+        { "kind": "list", "say": "Xylem vessels suit this job. They are long, hollow tubes with no cross walls or cell contents, and lignin in their walls stops them collapsing.", "items": ["Hollow tubes", "No cross walls", "Lignin: no collapse"] },
+        { "kind": "particles", "say": "In the leaf, water evaporates from the surfaces of the mesophyll cells into the air spaces, and water vapour diffuses out through the stomata.", "mode": "diffusion", "left": "Air spaces", "right": "Outside air" },
+        { "kind": "flow", "say": "The mesophyll cells replace the water they lose by drawing water from the xylem in the leaf veins. This pulls on the water below: the transpiration pull.", "steps": ["Water vapour lost", "Mesophyll takes xylem water", "Pull on water column"] },
+        { "kind": "list", "say": "Water molecules are attracted to each other. These forces hold the column together, so the pull is passed all the way down to the roots.", "items": ["Molecules attract", "Column held together", "Pull reaches roots"] },
+        { "kind": "list", "say": "An air bubble breaks the water column. That is why a shoot for a potometer must be cut, and fitted to the apparatus, under water.", "items": ["Air breaks column", "Cut under water", "Fit under water"] },
+        { "kind": "compare", "say": "If water is lost faster than it is taken up, cells lose water by osmosis and become flaccid instead of turgid, so the plant wilts.", "left": { "title": "Turgid cells", "items": ["Full vacuoles", "Press on walls", "Leaves firm"] }, "right": { "title": "Flaccid cells", "items": ["Shrunken vacuoles", "No outward pressure", "Plant droops"] } }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y10-translocation",
+      "title": "Sources and sinks",
+      "scenes": [
+        { "kind": "title", "say": "Sugar made in the leaves must reach roots, buds and fruits. The phloem carries it there, in a process called translocation.", "title": "Sources and sinks", "sub": "Translocation in phloem" },
+        { "kind": "list", "say": "Translocation is the movement of sucrose and amino acids in the phloem, from the parts of the plant called sources to the parts called sinks.", "items": ["Sucrose", "Amino acids", "In phloem", "Source to sink"] },
+        { "kind": "compare", "say": "A source releases sucrose or amino acids, like a photosynthesising leaf. A sink uses or stores them, like a growing root, a fruit or a tuber.", "left": { "title": "Source", "items": ["Releases sucrose", "Mature leaf"] }, "right": { "title": "Sink", "items": ["Uses or stores", "Roots, buds, fruits"] } },
+        { "kind": "flow", "say": "In a leaf, glucose made in photosynthesis is converted into sucrose. The sucrose enters the phloem and is carried to a sink.", "steps": ["Photosynthesis", "Glucose", "Sucrose", "Phloem", "Sink"] },
+        { "kind": "cycle", "say": "A potato tuber changes role. In summer it is a sink, storing starch. In spring it becomes a source, as starch is converted to sucrose for new shoots.", "steps": ["Summer: tuber is sink", "Starch stored", "Spring: starch to sucrose", "Tuber is source", "New shoots grow"] },
+        { "kind": "list", "say": "A young leaf is a sink while it is still growing. Once it is fully grown and photosynthesising well, the same leaf becomes a source.", "items": ["Young leaf: sink", "Mature leaf: source"] },
+        { "kind": "compare", "say": "Do not confuse the two tissues. Water in the xylem moves only upwards, but sucrose in the phloem can travel up or down, to wherever the sinks are.", "left": { "title": "Xylem", "items": ["Water", "Upwards only"] }, "right": { "title": "Phloem", "items": ["Sucrose", "Up or down"] } }
+      ]
+    }
+  ]
+}

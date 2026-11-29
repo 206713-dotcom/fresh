@@ -1,0 +1,262 @@
+{
+  "topic": "t13",
+  "objectives": {
+    "13.1.1": ["lesson-t13", "lesson-t13-detail-urinary", "lesson-gis-y11-excretion-liver"],
+    "13.1.2": ["lesson-t13", "lesson-t13-detail-urinary", "lesson-gis-y11-excretion-liver"],
+    "13.1.3": ["lesson-t13-detail-urinary", "lesson-gis-y11-kidney"],
+    "13.1.4": ["lesson-gis-y11-kidney"],
+    "13.1.5": ["lesson-t13-detail-nephron", "lesson-gis-y11-kidney"],
+    "13.1.6": ["lesson-gis-y11-excretion-liver"],
+    "13.1.7": ["lesson-gis-y11-excretion-liver", "lesson-t13-detail-nephron"],
+    "13.1.8": ["lesson-gis-y11-excretion-liver", "lesson-t13-detail-nephron"],
+    "13.1.9": ["lesson-gis-y11-excretion-liver", "lesson-t13-detail-urinary"]
+  },
+  "notes": {
+    "lesson-t13-detail-nephron": [
+      {
+        "h": "Comparing plasma, filtrate and urine",
+        "p": [
+          "A common data question gives the concentrations of several substances in blood plasma, in the filtrate in the Bowman's capsule and in urine. Work through the substances one at a time. Protein is present in plasma but absent from the filtrate, because protein molecules are too large to pass out of the glomerulus. Glucose has the same concentration in plasma and filtrate, which shows that it is filtered freely, but there is none in the urine, so all of it has been reabsorbed.",
+          "Urea is usually far more concentrated in urine than in the filtrate. This is not because extra urea is added; it is because most of the water in the filtrate has been reabsorbed, leaving the urea dissolved in a much smaller volume. Ion concentrations in urine vary, because only some ions are reabsorbed and the amount excreted depends on how much the body has taken in. When you explain any result, name the process, filtration or reabsorption, and say where it happens."
+        ],
+        "tier": "supplement",
+        "obj": ["13.1.5"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t13": [
+      {
+        "title": "Excretion, egestion and secretion",
+        "headers": ["Term", "Meaning", "Example", "Is it excretion?"],
+        "rows": [
+          ["Excretion", "Removing waste of metabolism and excess substances", "Carbon dioxide breathed out", "Yes"],
+          ["Egestion", "Removing undigested food", "Faeces through the anus", "No"],
+          ["Secretion", "Releasing a useful substance made by cells", "Enzymes, hormones", "No"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t13-detail-urinary": [
+      {
+        "title": "Structures of the urinary system",
+        "headers": ["Structure", "Function", "How many"],
+        "rows": [
+          ["Kidney", "Removes urea, excess water and excess ions from blood", "2"],
+          ["Ureter", "Carries urine from kidney to bladder", "2"],
+          ["Bladder", "Stores urine", "1"],
+          ["Urethra", "Carries urine out of the body", "1"],
+          ["Renal artery", "Brings blood to the kidney", "1 per kidney"],
+          ["Renal vein", "Takes blood away from the kidney", "1 per kidney"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Excretory organs and what they remove",
+        "headers": ["Organ", "Substance excreted", "Where it comes from"],
+        "rows": [
+          ["Lungs", "Carbon dioxide", "Respiration in all cells"],
+          ["Kidneys", "Urea", "Made in the liver"],
+          ["Kidneys", "Excess water and excess ions", "Food and drink"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t13-detail-nephron": [
+      {
+        "title": "Plasma, filtrate and urine in a healthy person",
+        "headers": ["Substance", "In plasma?", "In filtrate?", "In urine?"],
+        "rows": [
+          ["Blood cells", "Yes", "No", "No"],
+          ["Large proteins", "Yes", "No", "No"],
+          ["Glucose", "Yes", "Yes", "No (all reabsorbed)"],
+          ["Water", "Yes", "Yes", "Yes (most reabsorbed)"],
+          ["Ions", "Yes", "Yes", "Yes (excess only)"],
+          ["Urea", "Yes", "Yes", "Yes (more concentrated)"]
+        ],
+        "tier": "supplement"
+      },
+      {
+        "title": "Example data: concentrations in g per dm³",
+        "headers": ["Substance", "Plasma", "Filtrate", "Urine"],
+        "rows": [
+          ["Protein", "80", "0", "0"],
+          ["Glucose", "1.0", "1.0", "0"],
+          ["Urea", "0.3", "0.3", "20"],
+          ["Sodium ions", "3.2", "3.2", "6.0"]
+        ],
+        "tier": "supplement",
+        "note": "Example data only, rounded for practice; real values vary from person to person."
+      }
+    ],
+    "lesson-gis-y11-excretion-liver": [
+      {
+        "title": "Two routes of excretion",
+        "headers": ["Waste", "Produced by", "Carried in", "Excreted by"],
+        "rows": [
+          ["Carbon dioxide", "Respiration in all cells", "Blood", "Lungs"],
+          ["Urea", "The liver", "Blood plasma", "Kidneys"],
+          ["Excess water and ions", "Taken in with food and drink", "Blood", "Kidneys"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "What the liver does with amino acids",
+        "headers": ["Amino acids", "Process in the liver", "Result"],
+        "rows": [
+          ["Needed by the body", "Assimilation: built into proteins", "Plasma proteins such as fibrinogen"],
+          ["In excess", "Deamination: nitrogen-containing part removed", "Urea formed"],
+          ["Remaining part", "Used or stored", "Respiration, glycogen or fat"]
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y11-kidney": [
+      {
+        "title": "Parts of a nephron and its blood supply",
+        "headers": ["Part", "Region of kidney", "Role"],
+        "rows": [
+          ["Glomerulus", "Cortex", "Filters blood under high pressure"],
+          ["Bowman's capsule", "Cortex", "Collects the filtrate"],
+          ["First part of tubule", "Cortex", "Reabsorbs all glucose, some ions and water"],
+          ["Loop and collecting duct", "Medulla", "Reabsorb more water; carry urine"],
+          ["Capillaries round tubule", "Cortex and medulla", "Take reabsorbed substances back"]
+        ],
+        "tier": "supplement",
+        "note": "Details of how each region works are not required by the syllabus."
+      },
+      {
+        "title": "Blood entering and leaving the kidney",
+        "headers": ["Substance", "Renal artery", "Renal vein"],
+        "rows": [
+          ["Urea", "Higher", "Lower"],
+          ["Oxygen", "Higher", "Lower"],
+          ["Carbon dioxide", "Lower", "Higher"],
+          ["Water and ions", "As taken in", "Adjusted to body's needs"]
+        ],
+        "tier": "supplement"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t13": [
+      {
+        "kind": "compare",
+        "title": "Excretion or egestion?",
+        "caption": "Excretion removes substances made in cells or in excess, while egestion removes undigested food.",
+        "tier": "core",
+        "left": { "title": "Excretion", "items": ["Waste of metabolism", "Carbon dioxide, urea", "Lungs and kidneys"] },
+        "right": { "title": "Egestion", "items": ["Undigested food", "Faeces", "Through the anus"] }
+      }
+    ],
+    "lesson-t13-detail-urinary": [
+      {
+        "kind": "gis",
+        "key": "urinary",
+        "title": "The urinary system",
+        "caption": "The kidneys, ureters, bladder and urethra, with the renal blood vessels.",
+        "tier": "core"
+      },
+      {
+        "kind": "flow",
+        "title": "The path of urine",
+        "caption": "Urine made in each kidney passes down a ureter, is stored in the bladder and leaves through the urethra.",
+        "tier": "core",
+        "steps": ["Kidney makes urine", "Ureter", "Bladder stores urine", "Urethra", "Out of body"]
+      }
+    ],
+    "lesson-t13-detail-nephron": [
+      {
+        "kind": "flow",
+        "title": "From blood to urine",
+        "caption": "The main stages in a nephron: filtration at the glomerulus, then reabsorption, leaving urine.",
+        "tier": "supplement",
+        "steps": ["High pressure in glomerulus", "Small molecules filtered", "All glucose reabsorbed", "Most water reabsorbed", "Urine: urea, water, ions"]
+      },
+      {
+        "kind": "bars",
+        "title": "Urea concentration (example data)",
+        "caption": "Example data showing urea far more concentrated in urine because most filtered water is reabsorbed.",
+        "tier": "supplement",
+        "items": [["Plasma", 0.3], ["Filtrate", 0.3], ["Urine", 20]],
+        "unit": "g per dm³"
+      }
+    ],
+    "lesson-gis-y11-excretion-liver": [
+      {
+        "kind": "flow",
+        "title": "From excess amino acids to urine",
+        "caption": "Excess amino acids are deaminated in the liver to form urea, which the kidneys excrete.",
+        "tier": "supplement",
+        "steps": ["Excess amino acids", "Liver: deamination", "Urea formed", "Carried in plasma", "Kidneys excrete urea"]
+      }
+    ],
+    "lesson-gis-y11-kidney": [
+      {
+        "kind": "gis",
+        "key": "nephron",
+        "title": "A nephron and its blood vessels",
+        "caption": "A nephron with its glomerulus, Bowman's capsule, tubule and surrounding capillaries.",
+        "tier": "supplement"
+      },
+      {
+        "kind": "compare",
+        "title": "Cortex and medulla",
+        "caption": "The two regions seen in a kidney cut lengthways and the parts of the nephron found in each.",
+        "tier": "supplement",
+        "left": { "title": "Cortex", "items": ["Outer region", "Glomeruli", "Bowman's capsules"] },
+        "right": { "title": "Medulla", "items": ["Inner region", "Loops of nephrons", "Collecting ducts"] }
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t13": ["excretion", "egestion", "metabolic waste", "urea", "carbon dioxide", "kidneys", "lungs", "excess water", "excess ions", "undigested food", "secretion", "faeces"],
+    "lesson-t13-detail-urinary": ["kidneys", "ureters", "bladder", "urethra", "renal artery", "renal vein", "urine", "urea", "carbon dioxide", "excess water", "toxic", "dilute"],
+    "lesson-t13-detail-nephron": ["glomerulus", "Bowman's capsule", "filtrate", "selective reabsorption", "deaminates", "urea", "glucose", "high pressure", "urine", "reabsorbed"],
+    "lesson-gis-y11-excretion-liver": ["excretion", "deamination", "assimilation", "amino acids", "urea", "liver", "plasma proteins", "toxic", "carbon dioxide", "nitrogen-containing part", "kidneys"],
+    "lesson-gis-y11-kidney": ["cortex", "medulla", "ureter", "glomerulus", "Bowman's capsule", "filtrate", "selective reabsorption", "urine", "renal vein", "active transport", "osmosis"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y11-kidney",
+      "title": "Inside a nephron",
+      "scenes": [
+        { "kind": "title", "say": "Each kidney is packed with tiny tubes called nephrons. Every nephron filters the blood and then takes back the substances that the body still needs.", "title": "Inside a nephron", "sub": "Filtration and reabsorption" },
+        { "kind": "compare", "say": "Cut a kidney lengthways and you see two regions: the outer cortex and the inner medulla. The ureter leaves from the inner, curved side.", "left": { "title": "Cortex", "items": ["Outer region", "Glomeruli here"] }, "right": { "title": "Medulla", "items": ["Inner region", "Loops and ducts"] } },
+        { "kind": "flow", "say": "Blood arrives at the glomerulus under high pressure. Water, glucose, urea and ions are forced out into the Bowman's capsule, forming the filtrate.", "steps": ["Blood at high pressure", "Glomerulus filters", "Filtrate in capsule"] },
+        { "kind": "compare", "say": "Filtration sorts by size only. Small molecules pass into the filtrate, but blood cells and large proteins are too big, so they stay in the blood.", "left": { "title": "Filtered", "items": ["Water", "Glucose", "Urea", "Ions"] }, "right": { "title": "Stays in blood", "items": ["Blood cells", "Large proteins"] } },
+        { "kind": "list", "say": "As the filtrate flows along the tubule, useful substances return to the blood: all of the glucose, some of the ions and most of the water.", "items": ["All glucose", "Some ions", "Most water"] },
+        { "kind": "bars", "say": "In this example data, urea is much more concentrated in urine than in filtrate. No urea is added; most of the water has simply been reabsorbed.", "items": [["Filtrate urea", 0.3], ["Urine urea", 20]], "unit": "g per dm³ (example)" },
+        { "kind": "flow", "say": "What remains is urine, containing urea, excess water and excess ions. It drains through collecting ducts into the ureter and down to the bladder.", "steps": ["Collecting duct", "Ureter", "Bladder"] },
+        { "kind": "list", "say": "So remember: the glomerulus filters, the tubule reabsorbs, and urine is what is left over, urea plus the water and ions the body does not need.", "items": ["Glomerulus filters", "Tubule reabsorbs", "Urine is left over"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y11-excretion-liver",
+      "title": "From protein to urea",
+      "scenes": [
+        { "kind": "title", "say": "Excretion is the removal of waste products of metabolism and substances in excess of requirements. Here we follow what happens to amino acids in the body.", "title": "From protein to urea", "sub": "The role of the liver" },
+        { "kind": "flow", "say": "Proteins in food are digested to amino acids. These are absorbed in the small intestine and carried to the liver in the hepatic portal vein.", "steps": ["Protein digested", "Amino acids absorbed", "Hepatic portal vein", "Liver"] },
+        { "kind": "list", "say": "Extended learners need the next steps. The liver uses the amino acids the body needs to build proteins, such as plasma proteins. This is assimilation.", "items": ["Assimilation", "Amino acids to proteins", "Plasma proteins"] },
+        { "kind": "flow", "say": "Excess amino acids cannot be stored. In deamination, the liver removes their nitrogen-containing part, and this part is used to form urea.", "steps": ["Excess amino acids", "Nitrogen part removed", "Urea formed"] },
+        { "kind": "compare", "say": "The two parts of each excess amino acid go different ways. The nitrogen-containing part becomes urea. The rest can be used in respiration or stored.", "left": { "title": "Nitrogen part", "items": ["Forms urea", "Excreted"] }, "right": { "title": "Remaining part", "items": ["Used in respiration", "Stored as glycogen or fat"] } },
+        { "kind": "flow", "say": "Urea dissolves in the blood plasma and is carried to the kidneys, which remove it in urine. Urea is toxic, so it must not build up.", "steps": ["Urea in plasma", "Kidneys", "Urine"] },
+        { "kind": "compare", "say": "Remember the two excretory organs. The lungs excrete carbon dioxide from respiration. The kidneys excrete urea, together with excess water and excess ions.", "left": { "title": "Lungs", "items": ["Carbon dioxide"] }, "right": { "title": "Kidneys", "items": ["Urea", "Excess water", "Excess ions"] } },
+        { "kind": "list", "say": "So the liver makes urea by deamination, the kidneys excrete it, and excretion matters because urea is toxic if it is allowed to accumulate.", "items": ["Liver makes urea", "Kidneys excrete it", "Urea is toxic"] }
+      ]
+    },
+    {
+      "lessonId": "lesson-t13-detail-urinary",
+      "title": "The urinary system",
+      "scenes": [
+        { "kind": "title", "say": "The urinary system removes urea, excess water and excess ions from the blood. Let us trace the route from the blood to urine leaving the body.", "title": "The urinary system", "sub": "Kidneys, ureters, bladder, urethra" },
+        { "kind": "list", "say": "There are four structures to identify: two kidneys, two ureters, one bladder and one urethra. Learn the name and the job of each one.", "items": ["Kidneys", "Ureters", "Bladder", "Urethra"] },
+        { "kind": "flow", "say": "Blood carrying urea reaches each kidney in a renal artery. The cleaned blood, now containing less urea, leaves the kidney in a renal vein.", "steps": ["Renal artery", "Kidney", "Renal vein"] },
+        { "kind": "flow", "say": "Urine made in the kidney flows down a ureter to the bladder, where it is stored, and then leaves the body through the urethra.", "steps": ["Kidney", "Ureter", "Bladder", "Urethra"] },
+        { "kind": "compare", "say": "Ureter and urethra are easy to confuse. Each ureter links a kidney to the bladder. The single urethra carries urine from the bladder out of the body.", "left": { "title": "Ureter", "items": ["Kidney to bladder", "Two of them"] }, "right": { "title": "Urethra", "items": ["Bladder to outside", "Only one"] } },
+        { "kind": "compare", "say": "The kidneys also regulate water. After drinking a lot, urine is large in volume and dilute. After heavy sweating, urine is small in volume and concentrated.", "left": { "title": "Drank a lot", "items": ["Large volume", "Pale, dilute urine"] }, "right": { "title": "Sweated a lot", "items": ["Small volume", "Dark, concentrated urine"] } },
+        { "kind": "list", "say": "Avoid the classic mistakes: the bladder stores urine but does not make it, the liver makes urea, and ureter must be spelled carefully.", "items": ["Bladder only stores", "Liver makes urea", "Spell ureter carefully"] }
+      ]
+    }
+  ]
+}

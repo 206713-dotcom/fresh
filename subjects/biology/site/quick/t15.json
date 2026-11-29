@@ -1,0 +1,20 @@
+{
+  "topic": "t15",
+  "subtopics": {
+    "15.1": {
+      "points": [
+        { "t": "A drug is any substance taken into the body that modifies or affects chemical reactions in the body.", "tier": "core", "obj": ["15.1.1"] },
+        { "t": "Antibiotics are drugs used to treat bacterial infections: they kill bacteria, or stop them growing, inside the body.", "tier": "core", "obj": ["15.1.2"] },
+        { "t": "A course of antibiotics should be taken exactly as prescribed and finished, so that all the bacteria causing the infection are killed.", "tier": "core", "obj": ["15.1.2"] },
+        { "t": "Some bacteria are resistant to antibiotics, which reduces the effectiveness of antibiotics in treating infections.", "tier": "core", "obj": ["15.1.3"] },
+        { "t": "Antibiotics kill bacteria but do not affect viruses, because viruses are not cells and lack the structures that antibiotics target.", "tier": "core", "obj": ["15.1.4"] },
+        { "t": "Antibiotics are therefore no use against viral infections such as colds and flu.", "tier": "core", "obj": ["15.1.4"] },
+        { "t": "Each use of an antibiotic kills the susceptible bacteria, but any resistant bacteria survive and reproduce, so resistant strains become more common.", "tier": "supplement", "obj": ["15.1.5"] },
+        { "t": "Using antibiotics only when essential gives resistant bacteria fewer chances to be selected, limiting the development of resistant strains such as MRSA.", "tier": "supplement", "obj": ["15.1.5"] },
+        { "t": "MRSA is a strain of the bacterium Staphylococcus aureus that is resistant to many antibiotics, so its infections are very hard to treat.", "tier": "supplement", "obj": ["15.1.5"] }
+      ],
+      "terms": ["drug", "antibiotics", "bacterial infections", "resistant", "viruses", "MRSA"],
+      "watch": "Antibiotics do not teach bacteria to become resistant: resistance arises by chance mutation and resistant bacteria are then selected. Antibiotics never treat viral infections."
+    }
+  }
+}

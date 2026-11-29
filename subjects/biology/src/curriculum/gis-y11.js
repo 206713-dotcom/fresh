@@ -354,8 +354,8 @@ export const y11 = [
     body: 'Codominance is a situation in which both alleles in heterozygous organisms contribute to the phenotype.',
     sections: [
       ['ABO blood groups', 'Three alleles: Iᴬ, Iᴮ and Iᴼ. Iᴬ and Iᴮ are codominant; both are dominant to Iᴼ. Group A: IᴬIᴬ or IᴬIᴼ. Group B: IᴮIᴮ or IᴮIᴼ. Group AB: IᴬIᴮ. Group O: IᴼIᴼ.'],
-      ['Sex linkage', 'A sex-linked characteristic is one for which the gene responsible is on a sex chromosome, so it is more common in one sex. Red-green colour blindness is recessive on the X chromosome: Xᴮ (normal), Xᵇ (colour blind). Males (XᵇY) need only one recessive allele, so they are affected more often.'],
-      ['Crosses', 'Show the X and Y chromosomes with the alleles as superscripts, e.g. XᴮXᵇ × XᴮY → ¼ chance of a colour-blind son.']
+      ['Sex linkage', 'A sex-linked characteristic is one for which the gene responsible is on a sex chromosome, so it is more common in one sex. Red-green colour blindness is recessive on the X chromosome: Xᴺ (normal), Xⁿ (colour blind). Males (XⁿY) need only one recessive allele, so they are affected more often.'],
+      ['Crosses', 'Show the X and Y chromosomes with the alleles as superscripts, e.g. XᴺXⁿ × XᴺY → ¼ chance of a colour-blind son.']
     ],
     markScheme: ['Use the correct allele symbols', 'Explain why males are affected more often'],
     mistakes: ['Putting an allele on the Y chromosome.']

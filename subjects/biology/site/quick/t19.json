@@ -1,0 +1,64 @@
+{
+  "topic": "t19",
+  "subtopics": {
+    "19.1": {
+      "points": [
+        { "t": "The Sun is the principal source of energy input to biological systems.", "tier": "core", "obj": ["19.1.1"] },
+        { "t": "Producers absorb light energy and transfer it to chemical energy in organic compounds by photosynthesis.", "tier": "core", "obj": ["19.1.2"] },
+        { "t": "Chemical energy passes along food chains when animals eat plants or other animals.", "tier": "core", "obj": ["19.1.2"] },
+        { "t": "At each stage some energy is transferred to the environment, mainly as heat from respiration, until eventually all of it has left the living organisms.", "tier": "core", "obj": ["19.1.2"] },
+        { "t": "Energy flows through an ecosystem in one direction and is not recycled, unlike chemical elements such as carbon and nitrogen.", "tier": "core", "obj": ["19.1.2"] }
+      ],
+      "terms": ["Sun", "light energy", "chemical energy", "photosynthesis", "respiration", "heat"],
+      "watch": "Energy is not recycled, used up or made: it is transferred, finally to the surroundings as heat. Only nutrients such as carbon are recycled."
+    },
+    "19.2": {
+      "points": [
+        { "t": "A food chain shows the transfer of energy from one organism to the next, beginning with a producer; each arrow points in the direction the energy flows.", "tier": "core", "obj": ["19.2.1", "19.2.2"] },
+        { "t": "A food web is a network of interconnected food chains; it shows that most animals eat, and are eaten by, more than one species.", "tier": "core", "obj": ["19.2.3"] },
+        { "t": "A producer makes its own organic nutrients, usually using energy from sunlight, through photosynthesis; a consumer gets its energy by feeding on other organisms.", "tier": "core", "obj": ["19.2.4", "19.2.5"] },
+        { "t": "A herbivore gets its energy by eating plants, a carnivore by eating other animals, and a decomposer from dead or waste organic material.", "tier": "core", "obj": ["19.2.7", "19.2.8", "19.2.9"] },
+        { "t": "A trophic level is the position of an organism in a food chain, food web or pyramid: producers, then primary, secondary, tertiary and quaternary consumers.", "tier": "core", "obj": ["19.2.6", "19.2.13", "19.2.14"] },
+        { "t": "Overharvesting a species or introducing a foreign species alters food webs: predators of the removed species lose food, and an introduced species may outcompete or eat native species.", "tier": "core", "obj": ["19.2.10"] },
+        { "t": "A pyramid of numbers ignores the size of organisms, so a single tree distorts it; a pyramid of biomass allows for size and is usually pyramid-shaped.", "tier": "core", "obj": ["19.2.11", "19.2.12"] },
+        { "t": "A pyramid of energy shows the energy passing through each trophic level over time; it is never inverted, allows for seasonal changes and lets food chains be compared fairly.", "tier": "supplement", "obj": ["19.2.15", "19.2.16"] },
+        { "t": "Energy transfer between trophic levels is only about 10% efficient: energy is lost as heat from respiration, in uneaten parts and in faeces, so food chains usually have fewer than five levels.", "tier": "supplement", "obj": ["19.2.17", "19.2.18"] },
+        { "t": "It is more energy efficient for humans to eat crop plants than livestock fed on crops, because the extra trophic level loses energy, so crops feed more people.", "tier": "supplement", "obj": ["19.2.19"] }
+      ],
+      "terms": ["food chain", "food web", "producer", "consumer", "decomposer", "trophic level", "pyramid of biomass", "pyramid of energy"],
+      "watch": "Arrows in a food chain point from the organism eaten to the one that eats it, showing energy flow. Never draw arrows towards the producer."
+    },
+    "19.3": {
+      "points": [
+        { "t": "Photosynthesis removes carbon dioxide from the air and fixes the carbon into organic compounds in plants.", "tier": "core", "obj": ["19.3.1"] },
+        { "t": "Feeding passes carbon compounds along food chains; respiration by plants, animals and decomposers returns carbon dioxide to the air.", "tier": "core", "obj": ["19.3.1"] },
+        { "t": "In decomposition, decomposers break down dead organisms and waste and release carbon dioxide by respiration.", "tier": "core", "obj": ["19.3.1"] },
+        { "t": "Where decay is prevented, for example in waterlogged or acidic conditions, dead remains can form fossil fuels such as coal, oil and natural gas over millions of years.", "tier": "core", "obj": ["19.3.1"] },
+        { "t": "Combustion of fossil fuels and wood releases carbon dioxide into the atmosphere.", "tier": "core", "obj": ["19.3.1"] },
+        { "t": "Nitrogen fixation: lightning and nitrogen-fixing bacteria in soil or root nodules convert nitrogen gas into nitrogen compounds that plants can use.", "tier": "supplement", "obj": ["19.3.2", "19.3.3"] },
+        { "t": "Plants absorb nitrate ions and use them to make amino acids and proteins; animals obtain proteins by feeding and digest them into amino acids.", "tier": "supplement", "obj": ["19.3.2"] },
+        { "t": "Excess amino acids are broken down by deamination in the liver, and the nitrogen is excreted as urea.", "tier": "supplement", "obj": ["19.3.2"] },
+        { "t": "Decomposers break down protein in dead organisms and waste to ammonium ions; in nitrification, nitrifying bacteria convert ammonium ions to nitrite and then nitrate ions.", "tier": "supplement", "obj": ["19.3.2", "19.3.3"] },
+        { "t": "In denitrification, denitrifying bacteria, especially in waterlogged soil lacking oxygen, convert nitrate ions back into nitrogen gas.", "tier": "supplement", "obj": ["19.3.2", "19.3.3"] }
+      ],
+      "terms": ["photosynthesis", "respiration", "decomposition", "fossil fuels", "combustion", "nitrogen fixation", "nitrification", "denitrification"],
+      "watch": "Plants cannot use nitrogen gas directly; they absorb nitrate ions. Keep nitrogen fixation, nitrification and denitrification separate: each is a different process."
+    },
+    "19.4": {
+      "points": [
+        { "t": "A population is a group of organisms of one species, living in the same area, at the same time.", "tier": "core", "obj": ["19.4.1"] },
+        { "t": "A community is all of the populations of different species in an ecosystem.", "tier": "core", "obj": ["19.4.2"] },
+        { "t": "An ecosystem is a unit containing the community of organisms and their environment, interacting together.", "tier": "core", "obj": ["19.4.3"] },
+        { "t": "The rate of population growth is affected by food supply, competition, predation and disease.", "tier": "core", "obj": ["19.4.4"] },
+        { "t": "A sigmoid curve of population growth with limited resources shows a lag phase, an exponential (log) phase, a stationary phase and finally a death phase.", "tier": "core", "obj": ["19.4.5", "19.4.6"] },
+        { "t": "On population graphs, a steep rise means births far exceed deaths, a flat line means births equal deaths, and a fall means deaths exceed births.", "tier": "core", "obj": ["19.4.6"] },
+        { "t": "Lag phase: the few individuals are adjusting to conditions and starting to breed, so numbers rise slowly.", "tier": "supplement", "obj": ["19.4.7"] },
+        { "t": "Exponential phase: resources are plentiful and there are few limiting factors, so numbers increase very rapidly as the births greatly outnumber deaths.", "tier": "supplement", "obj": ["19.4.7"] },
+        { "t": "Stationary phase: limiting factors such as food shortage, competition, predation or disease make the birth rate equal to the death rate.", "tier": "supplement", "obj": ["19.4.7"] },
+        { "t": "Death phase: resources run out or toxic waste builds up, so the death rate exceeds the birth rate and the population falls.", "tier": "supplement", "obj": ["19.4.7"] }
+      ],
+      "terms": ["population", "community", "ecosystem", "sigmoid", "lag phase", "exponential", "stationary phase", "limiting factors"],
+      "watch": "In the stationary phase organisms are still being born and dying; numbers stay level because the birth rate equals the death rate."
+    }
+  }
+}

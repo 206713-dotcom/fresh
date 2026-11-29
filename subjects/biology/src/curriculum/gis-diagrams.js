@@ -342,6 +342,6 @@ export function renderGisDiagram(d, {hidden = false, extended = true} = {}) {
     return `<g class="gis-label"><path d="M${ax} ${ay}L${lx} ${ly}" stroke="currentColor" stroke-width="1" opacity=".55"/><circle cx="${ax}" cy="${ay}" r="2.6" fill="#176b52"/>`
       + `<text x="${tx}" y="${ly + 4}" font-size="${hidden ? 14 : 12.5}" font-weight="${hidden ? 800 : 500}" text-anchor="${side === 'l' ? 'end' : 'start'}" fill="currentColor">${wrap(shown).map((t, k, all) => `<tspan x="${tx}" dy="${k ? 14 : -(all.length - 1) * 7}">${t}</tspan>`).join('')}</text></g>`;
   }).join('');
-  return `<div class="gis-diagram-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><svg class="diagram gis-diagram" viewBox="-70 0 780 ${d.h}" role="img" aria-label="${esc(d.name + '. ' + d.description)}" style="width:100%;min-width:620px;height:auto;max-width:760px;display:block;margin:0 auto">${d.shapes}${parts}</svg></div>`;
+  return `<div class="gis-diagram-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch"><svg class="diagram gis-diagram" viewBox="-80 0 820 ${d.h}" role="img" aria-label="${esc(d.name + '. ' + d.description)}" style="width:100%;min-width:620px;height:auto;max-width:760px;display:block;margin:0 auto">${d.shapes}${parts}</svg></div>`;
 }
 export const gisDiagramByKey = Object.fromEntries(gisDiagrams.map(d => [d.key, d]));

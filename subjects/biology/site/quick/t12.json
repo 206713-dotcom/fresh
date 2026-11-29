@@ -1,0 +1,40 @@
+{
+  "topic": "t12",
+  "subtopics": {
+    "12.1": {
+      "points": [
+        { "t": "Living organisms use energy for muscle contraction, protein synthesis, cell division, active transport, growth, the passage of nerve impulses and maintaining a constant body temperature.", "tier": "core", "obj": ["12.1.1"] },
+        { "t": "Respiration releases energy from nutrient molecules in every living cell; it is a chemical reaction controlled by enzymes, not the same as breathing.", "tier": "core", "obj": ["12.1.1"] },
+        { "t": "The effect of temperature on respiration in yeast can be investigated by measuring the rate of carbon dioxide production, such as counting bubbles, at different temperatures.", "tier": "core", "obj": ["12.1.2"] },
+        { "t": "Raising the temperature increases the rate of respiration in yeast up to an optimum; above it the rate falls as enzymes become denatured.", "tier": "core", "obj": ["12.1.2"] },
+        { "t": "In the yeast investigation, keep the type and mass of yeast, the sugar solution and its volume the same, and use a water bath to control temperature.", "tier": "core", "obj": ["12.1.2"] }
+      ],
+      "terms": ["energy", "respiration", "active transport", "yeast", "temperature", "enzymes"],
+      "watch": "Respiration releases energy; it never produces or makes energy. Do not confuse respiration with breathing, which is ventilation of the lungs."
+    },
+    "12.2": {
+      "points": [
+        { "t": "Aerobic respiration is the chemical reactions in cells that use oxygen to break down nutrient molecules to release energy.", "tier": "core", "obj": ["12.2.1"] },
+        { "t": "The word equation for aerobic respiration is: glucose + oxygen → carbon dioxide + water.", "tier": "core", "obj": ["12.2.2"] },
+        { "t": "Aerobic respiration releases a large amount of energy per glucose molecule because glucose is broken down completely to carbon dioxide and water.", "tier": "core", "obj": ["12.2.1"] },
+        { "t": "The balanced chemical equation for aerobic respiration is: C6H12O6 + 6O2 → 6CO2 + 6H2O.", "tier": "supplement", "obj": ["12.2.3"] }
+      ],
+      "terms": ["aerobic respiration", "oxygen", "glucose", "carbon dioxide", "water"],
+      "watch": "Do not write energy as a product in the word equation, and do not forget the 6s when balancing the symbol equation."
+    },
+    "12.3": {
+      "points": [
+        { "t": "Anaerobic respiration is the chemical reactions in cells that break down nutrient molecules to release energy without using oxygen.", "tier": "core", "obj": ["12.3.1"] },
+        { "t": "Anaerobic respiration releases much less energy per glucose molecule than aerobic respiration.", "tier": "core", "obj": ["12.3.2"] },
+        { "t": "The word equation for anaerobic respiration in yeast is: glucose → alcohol + carbon dioxide.", "tier": "core", "obj": ["12.3.3"] },
+        { "t": "The word equation for anaerobic respiration in muscles during vigorous exercise is: glucose → lactic acid.", "tier": "core", "obj": ["12.3.4"] },
+        { "t": "The balanced chemical equation for anaerobic respiration in yeast is: C6H12O6 → 2C2H5OH + 2CO2.", "tier": "supplement", "obj": ["12.3.5"] },
+        { "t": "Lactic acid builds up in muscles and blood during vigorous exercise, causing an oxygen debt.", "tier": "supplement", "obj": ["12.3.6"] },
+        { "t": "After exercise, a continued fast heart rate transports lactic acid in the blood from the muscles to the liver.", "tier": "supplement", "obj": ["12.3.7"] },
+        { "t": "Deeper and faster breathing continues to supply oxygen for the aerobic respiration of lactic acid, which takes place in the liver.", "tier": "supplement", "obj": ["12.3.7"] }
+      ],
+      "terms": ["anaerobic respiration", "alcohol", "lactic acid", "oxygen debt", "liver"],
+      "watch": "Anaerobic respiration in muscles makes only lactic acid, with no carbon dioxide; only yeast produces alcohol and carbon dioxide."
+    }
+  }
+}

@@ -1,0 +1,1140 @@
+{
+ "topic": "t02",
+ "objectives": {
+  "2.1.1": [
+   "lesson-t02",
+   "lesson-t02-detail-cells",
+   "lesson-gis-y10-cell-structure"
+  ],
+  "2.1.2": [
+   "lesson-t02",
+   "lesson-t02-detail-cells",
+   "lesson-gis-y10-cell-structure"
+  ],
+  "2.1.3": [
+   "lesson-t02-detail-cells",
+   "lesson-gis-y10-cell-structure",
+   "lesson-gis-y10-microscopes"
+  ],
+  "2.1.4": [
+   "lesson-t02-detail-cells",
+   "lesson-gis-y10-cell-structure"
+  ],
+  "2.1.5": [
+   "lesson-t02-detail-cells",
+   "lesson-gis-y10-cell-structure"
+  ],
+  "2.1.6": [
+   "lesson-t02-detail-organisation",
+   "lesson-gis-y10-specialised-cells"
+  ],
+  "2.1.7": [
+   "lesson-t02-detail-organisation",
+   "lesson-gis-y10-specialised-cells"
+  ],
+  "2.2.1": [
+   "lesson-magnification",
+   "lesson-t02-detail-organisation",
+   "lesson-gis-y9-magnification",
+   "lesson-gis-y10-microscopes",
+   "lesson-gis-y9-drawing"
+  ],
+  "2.2.2": [
+   "lesson-magnification",
+   "lesson-t02-detail-organisation",
+   "lesson-gis-y9-magnification",
+   "lesson-gis-y10-microscopes",
+   "lesson-gis-y9-drawing"
+  ],
+  "2.2.3": [
+   "lesson-t02-detail-units",
+   "lesson-magnification",
+   "lesson-gis-y9-magnification"
+  ]
+ },
+ "notes": {
+  "lesson-gis-y10-cell-structure": [
+   {
+    "h": "What each part of a bacterial cell does",
+    "tier": "core",
+    "obj": [
+     "2.1.2",
+     "2.1.4"
+    ],
+    "p": [
+     "The structures in a bacterial cell do the same basic jobs as similar structures in plant and animal cells. The cell wall keeps the cell's shape and stops it bursting when water enters, but it is not made of cellulose. The cell membrane is partially permeable and controls which substances enter and leave. The cytoplasm is where most of the cell's chemical reactions take place, and the ribosomes in it make proteins, including enzymes.",
+     "The circular DNA is the main genetic material of the bacterium. It carries the genes that control the activities of the cell, which is the job the nucleus does in plant and animal cells, but it is not enclosed by a membrane. Plasmids are small extra rings of DNA that carry a few additional genes. In an exam answer, name the circular DNA and the plasmids as separate structures, and never say that a bacterium has a nucleus."
+    ]
+   }
+  ],
+  "lesson-t02-detail-cells": [
+   {
+    "h": "Identifying structures in diagrams and micrographs",
+    "tier": "core",
+    "obj": [
+     "2.1.3"
+    ],
+    "p": [
+     "Exam questions show cells as labelled diagrams, photographs taken with a light microscope, or electron micrographs. Identify each structure by its shape and position. The cell wall is drawn as a thick outer layer with the thin cell membrane just inside it; an animal cell has only the membrane. The nucleus is usually the largest rounded structure and often stains darkly. Chloroplasts are oval bodies in the cytoplasm, green in a colour photograph. The large permanent vacuole fills the centre of a plant cell and pushes the cytoplasm into a thin layer around the edge.",
+     "In electron micrographs, mitochondria appear as small sausage-shaped bodies with a folded inner membrane, and ribosomes appear as tiny dots in the cytoplasm. A bacterium has no nucleus, so its circular DNA is shown as a region of DNA lying in the cytoplasm, and plasmids, when drawn, are small separate rings."
+    ]
+   }
+  ]
+ },
+ "tables": {
+  "lesson-t02": [
+   {
+    "title": "Structures in three cell types",
+    "tier": "core",
+    "headers": [
+     "Structure",
+     "Animal cell",
+     "Plant cell",
+     "Bacterial cell"
+    ],
+    "rows": [
+     [
+      "Cell membrane",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Cytoplasm",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Ribosomes",
+      "Yes",
+      "Yes",
+      "Yes"
+     ],
+     [
+      "Nucleus",
+      "Yes",
+      "Yes",
+      "No"
+     ],
+     [
+      "Mitochondria",
+      "Yes",
+      "Yes",
+      "No"
+     ],
+     [
+      "Cell wall",
+      "No",
+      "Yes, cellulose",
+      "Yes, not cellulose"
+     ],
+     [
+      "Chloroplasts",
+      "No",
+      "In green cells",
+      "No"
+     ],
+     [
+      "Large permanent vacuole",
+      "No",
+      "Yes",
+      "No"
+     ],
+     [
+      "Circular DNA and plasmids",
+      "No",
+      "No",
+      "Yes"
+     ]
+    ]
+   }
+  ],
+  "lesson-magnification": [
+   {
+    "title": "Three versions of the magnification formula",
+    "tier": "core",
+    "headers": [
+     "To find",
+     "Use",
+     "Example"
+    ],
+    "rows": [
+     [
+      "Magnification",
+      "image size ÷ actual size",
+      "40 mm ÷ 0.2 mm = ×200"
+     ],
+     [
+      "Actual size",
+      "image size ÷ magnification",
+      "30 mm ÷ 150 = 0.2 mm"
+     ],
+     [
+      "Image size",
+      "actual size × magnification",
+      "0.05 mm × 400 = 20 mm"
+     ]
+    ]
+   }
+  ],
+  "lesson-t02-detail-cells": [
+   {
+    "title": "Cell structures and their functions",
+    "tier": "core",
+    "headers": [
+     "Structure",
+     "Function",
+     "Found in"
+    ],
+    "rows": [
+     [
+      "Cell membrane",
+      "controls what enters and leaves",
+      "all cells"
+     ],
+     [
+      "Cytoplasm",
+      "site of many chemical reactions",
+      "all cells"
+     ],
+     [
+      "Ribosomes",
+      "protein synthesis",
+      "all cells"
+     ],
+     [
+      "Nucleus",
+      "contains DNA, controls the cell",
+      "plant and animal cells"
+     ],
+     [
+      "Mitochondria",
+      "aerobic respiration releases energy",
+      "plant and animal cells"
+     ],
+     [
+      "Cell wall",
+      "strength, stops bursting",
+      "plant and bacterial cells"
+     ],
+     [
+      "Chloroplasts",
+      "photosynthesis",
+      "green plant cells"
+     ],
+     [
+      "Large permanent vacuole",
+      "stores cell sap, keeps cell firm",
+      "plant cells"
+     ],
+     [
+      "Circular DNA",
+      "genes that control the cell",
+      "bacterial cells"
+     ],
+     [
+      "Plasmids",
+      "a few extra genes",
+      "bacterial cells"
+     ]
+    ]
+   }
+  ],
+  "lesson-t02-detail-organisation": [
+   {
+    "title": "Levels of organisation: two examples",
+    "tier": "core",
+    "headers": [
+     "Level",
+     "Animal example",
+     "Plant example"
+    ],
+    "rows": [
+     [
+      "Cell",
+      "ciliated cell",
+      "palisade mesophyll cell"
+     ],
+     [
+      "Tissue",
+      "ciliated lining of airways",
+      "palisade mesophyll"
+     ],
+     [
+      "Organ",
+      "trachea",
+      "leaf"
+     ],
+     [
+      "Organ system",
+      "gas exchange system",
+      "shoot system"
+     ],
+     [
+      "Organism",
+      "human",
+      "sunflower"
+     ]
+    ]
+   }
+  ],
+  "lesson-t02-detail-units": [
+   {
+    "title": "Converting millimetres and micrometres",
+    "tier": "supplement",
+    "headers": [
+     "Millimetres (mm)",
+     "Micrometres (µm)",
+     "Typical object"
+    ],
+    "rows": [
+     [
+      "1",
+      "1000",
+      "a grain of coarse sand"
+     ],
+     [
+      "0.1",
+      "100",
+      "human egg cell"
+     ],
+     [
+      "0.05",
+      "50",
+      "a typical plant cell"
+     ],
+     [
+      "0.008",
+      "8",
+      "red blood cell"
+     ],
+     [
+      "0.002",
+      "2",
+      "a bacterium"
+     ]
+    ],
+    "note": "mm to µm: multiply by 1000; µm to mm: divide by 1000. Sizes are approximate."
+   }
+  ],
+  "lesson-gis-y9-drawing": [
+   {
+    "title": "Biological drawing checklist",
+    "tier": "core",
+    "headers": [
+     "Do",
+     "Avoid"
+    ],
+    "rows": [
+     [
+      "Sharp pencil",
+      "pen or felt tip"
+     ],
+     [
+      "Clear, continuous single lines",
+      "sketchy or broken lines"
+     ],
+     [
+      "No shading",
+      "shading or colouring"
+     ],
+     [
+      "Large drawing filling the space",
+      "a small drawing in a corner"
+     ],
+     [
+      "Correct proportions",
+      "guessed sizes"
+     ],
+     [
+      "Ruled label lines touching the part",
+      "arrows or crossing lines"
+     ],
+     [
+      "Labels outside the drawing",
+      "words written on the drawing"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y9-magnification": [
+   {
+    "title": "Worked calculations from this lesson",
+    "tier": "core",
+    "headers": [
+     "Image size",
+     "Actual size",
+     "Magnification"
+    ],
+    "rows": [
+     [
+      "45 mm",
+      "0.15 mm",
+      "×300"
+     ],
+     [
+      "60 mm",
+      "0.15 mm",
+      "×400"
+     ],
+     [
+      "24 mm",
+      "0.04 mm",
+      "×600"
+     ],
+     [
+      "20 mm",
+      "0.05 mm",
+      "×400"
+     ],
+     [
+      "96 mm",
+      "32 mm",
+      "×3"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-cell-structure": [
+   {
+    "title": "Clues for identifying cells in images",
+    "tier": "core",
+    "headers": [
+     "What you see",
+     "What it points to"
+    ],
+    "rows": [
+     [
+      "Regular, box-like outline with thick wall",
+      "plant cell"
+     ],
+     [
+      "Small green oval bodies",
+      "chloroplasts, so a plant cell"
+     ],
+     [
+      "Large clear central region",
+      "large permanent vacuole"
+     ],
+     [
+      "Irregular outline, no wall",
+      "animal cell"
+     ],
+     [
+      "Large dark rounded body",
+      "nucleus"
+     ],
+     [
+      "Very small cell, no nucleus",
+      "bacterium"
+     ]
+    ]
+   },
+   {
+    "title": "Bacterial cell structures",
+    "tier": "core",
+    "headers": [
+     "Structure",
+     "Function"
+    ],
+    "rows": [
+     [
+      "Cell wall (not cellulose)",
+      "keeps shape, stops bursting"
+     ],
+     [
+      "Cell membrane",
+      "controls entry and exit"
+     ],
+     [
+      "Cytoplasm",
+      "site of chemical reactions"
+     ],
+     [
+      "Ribosomes",
+      "make proteins"
+     ],
+     [
+      "Circular DNA",
+      "genes controlling the cell"
+     ],
+     [
+      "Plasmids",
+      "a few extra genes"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-specialised-cells": [
+   {
+    "title": "Six specialised cells",
+    "tier": "core",
+    "headers": [
+     "Cell",
+     "Function",
+     "Key feature",
+     "How it helps"
+    ],
+    "rows": [
+     [
+      "Ciliated cell",
+      "moves mucus in trachea and bronchi",
+      "cilia",
+      "cilia beat to sweep mucus"
+     ],
+     [
+      "Root hair cell",
+      "absorption",
+      "long extension",
+      "large surface area"
+     ],
+     [
+      "Palisade mesophyll cell",
+      "photosynthesis",
+      "many chloroplasts",
+      "absorbs more light"
+     ],
+     [
+      "Neurone",
+      "conducts electrical impulses",
+      "long fibres",
+      "carries impulses long distances"
+     ],
+     [
+      "Red blood cell",
+      "transports oxygen",
+      "haemoglobin",
+      "carries oxygen"
+     ],
+     [
+      "Sperm and egg cells",
+      "reproduction",
+      "gametes",
+      "fuse at fertilisation"
+     ]
+    ]
+   }
+  ],
+  "lesson-gis-y10-microscopes": [
+   {
+    "title": "Stains used on slides",
+    "tier": "core",
+    "headers": [
+     "Stain",
+     "Used for",
+     "Effect"
+    ],
+    "rows": [
+     [
+      "Iodine solution",
+      "plant cells, such as onion epidermis",
+      "nuclei show more clearly; starch blue-black"
+     ],
+     [
+      "Methylene blue",
+      "animal cells, such as cheek cells",
+      "nuclei show up clearly"
+     ]
+    ]
+   },
+   {
+    "title": "Total magnification of a light microscope",
+    "tier": "core",
+    "headers": [
+     "Eyepiece",
+     "Objective",
+     "Total magnification"
+    ],
+    "rows": [
+     [
+      "×10",
+      "×4",
+      "×40"
+     ],
+     [
+      "×10",
+      "×10",
+      "×100"
+     ],
+     [
+      "×10",
+      "×40",
+      "×400"
+     ]
+    ]
+   }
+  ]
+ },
+ "diagrams": {
+  "lesson-t02": [
+   {
+    "kind": "cell",
+    "tier": "core",
+    "cellType": "plant",
+    "title": "A plant cell",
+    "caption": "A plant cell with the eight structures named in the syllabus.",
+    "labels": [
+     "cell wall",
+     "cell membrane",
+     "nucleus",
+     "cytoplasm",
+     "chloroplasts",
+     "vacuole",
+     "mitochondria",
+     "ribosomes"
+    ]
+   }
+  ],
+  "lesson-magnification": [
+   {
+    "kind": "equation",
+    "tier": "core",
+    "title": "The magnification formula",
+    "caption": "Magnification is image size divided by actual size, both in the same unit.",
+    "lhs": [
+     "image size",
+     "÷ actual size"
+    ],
+    "rhs": [
+     "magnification"
+    ],
+    "over": "same units"
+   }
+  ],
+  "lesson-t02-detail-cells": [
+   {
+    "kind": "parts",
+    "tier": "core",
+    "title": "Cell parts and their jobs",
+    "caption": "Six key cell structures, each with its main function.",
+    "items": [
+     [
+      "Nucleus",
+      "Controls the cell"
+     ],
+     [
+      "Cell membrane",
+      "Controls entry and exit"
+     ],
+     [
+      "Mitochondria",
+      "Aerobic respiration"
+     ],
+     [
+      "Ribosomes",
+      "Protein synthesis"
+     ],
+     [
+      "Chloroplasts",
+      "Photosynthesis"
+     ],
+     [
+      "Cell wall",
+      "Strength and support"
+     ]
+    ]
+   }
+  ],
+  "lesson-t02-detail-organisation": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "From cell to organism",
+    "caption": "Each level of organisation is built from units of the level before.",
+    "steps": [
+     "Muscle cell",
+     "Muscle tissue",
+     "Heart",
+     "Circulatory system",
+     "Human"
+    ]
+   }
+  ],
+  "lesson-t02-detail-units": [
+   {
+    "kind": "flow",
+    "tier": "supplement",
+    "title": "Using a scale bar",
+    "caption": "How a scale bar gives the magnification and then the actual size.",
+    "steps": [
+     "Measure bar in mm",
+     "Convert to µm",
+     "Divide by bar label",
+     "This is the magnification",
+     "Actual = image ÷ magnification"
+    ]
+   }
+  ],
+  "lesson-gis-y9-drawing": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "Making a biological drawing",
+    "caption": "The order of work for a drawing that earns full marks.",
+    "steps": [
+     "Observe the specimen",
+     "Draw a large outline",
+     "Add visible structures only",
+     "Rule label lines",
+     "Add title and magnification"
+    ]
+   }
+  ],
+  "lesson-gis-y9-magnification": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "The three-line method",
+    "caption": "Setting out a magnification calculation so method marks are clear.",
+    "steps": [
+     "Write the formula",
+     "Substitute values in mm",
+     "Calculate the answer",
+     "Add × or unit"
+    ]
+   }
+  ],
+  "lesson-gis-y10-cell-structure": [
+   {
+    "kind": "cell",
+    "tier": "core",
+    "cellType": "bacterium",
+    "title": "A bacterial cell",
+    "caption": "A bacterial cell with the six structures named in the syllabus.",
+    "labels": [
+     "cell wall",
+     "cell membrane",
+     "cytoplasm",
+     "ribosomes",
+     "circular DNA",
+     "plasmids"
+    ]
+   }
+  ],
+  "lesson-gis-y10-specialised-cells": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "Levels of organisation",
+    "caption": "Cells form tissues, tissues form organs, and organs form organ systems.",
+    "steps": [
+     "Cell",
+     "Tissue",
+     "Organ",
+     "Organ system",
+     "Organism"
+    ]
+   }
+  ],
+  "lesson-gis-y10-microscopes": [
+   {
+    "kind": "flow",
+    "tier": "core",
+    "title": "Preparing and viewing a slide",
+    "caption": "The steps from specimen to a focused image at high power.",
+    "steps": [
+     "Thin specimen on slide",
+     "Add water or stain",
+     "Lower cover slip at angle",
+     "Focus on low power",
+     "Switch to higher power"
+    ]
+   }
+  ]
+ },
+ "keywords": {
+  "lesson-t02": [
+   "cytoplasm",
+   "cell membrane",
+   "ribosomes",
+   "mitochondria",
+   "nucleus",
+   "cellulose",
+   "permanent vacuole",
+   "chloroplasts",
+   "circular DNA",
+   "plasmids",
+   "cell sap"
+  ],
+  "lesson-magnification": [
+   "magnification",
+   "image size",
+   "actual size",
+   "micrometres",
+   "eyepiece",
+   "objective",
+   "same unit",
+   "significant figures"
+  ],
+  "lesson-t02-detail-cells": [
+   "eukaryotic",
+   "nucleus",
+   "cell membrane",
+   "cytoplasm",
+   "ribosomes",
+   "mitochondria",
+   "aerobic respiration",
+   "cellulose",
+   "chloroplasts",
+   "chlorophyll",
+   "cell sap",
+   "plasmids",
+   "circular DNA",
+   "division of existing cells"
+  ],
+  "lesson-t02-detail-organisation": [
+   "specialised cells",
+   "root hair cells",
+   "palisade",
+   "ciliated cells",
+   "neurones",
+   "red blood cells",
+   "haemoglobin",
+   "tissue",
+   "organ",
+   "organ system",
+   "organism",
+   "magnification"
+  ],
+  "lesson-t02-detail-units": [
+   "micrometres",
+   "millimetre",
+   "multiply by 1000",
+   "divide by 1000",
+   "scale bar",
+   "magnification",
+   "actual size",
+   "convert"
+  ],
+  "lesson-gis-y9-drawing": [
+   "pencil",
+   "continuous",
+   "shading",
+   "proportions",
+   "label lines",
+   "title",
+   "magnification",
+   "field of view"
+  ],
+  "lesson-gis-y9-magnification": [
+   "magnification",
+   "image size",
+   "actual size",
+   "same unit",
+   "formula",
+   "ruler",
+   "micrometres",
+   "method marks"
+  ],
+  "lesson-gis-y10-cell-structure": [
+   "cell membrane",
+   "partially permeable",
+   "cytoplasm",
+   "nucleus",
+   "mitochondria",
+   "ribosomes",
+   "cellulose",
+   "permanent vacuole",
+   "cell sap",
+   "chloroplasts",
+   "circular DNA",
+   "plasmids",
+   "division of existing cells"
+  ],
+  "lesson-gis-y10-specialised-cells": [
+   "ciliated cells",
+   "mucus",
+   "root hair cells",
+   "palisade mesophyll",
+   "neurones",
+   "electrical impulses",
+   "red blood cells",
+   "gametes",
+   "tissue",
+   "organ",
+   "organ system",
+   "organism",
+   "haemoglobin",
+   "surface area"
+  ],
+  "lesson-gis-y10-microscopes": [
+   "light microscope",
+   "magnification",
+   "slide",
+   "cover slip",
+   "stain",
+   "iodine",
+   "methylene blue",
+   "objective",
+   "eyepiece",
+   "fine focus",
+   "coarse focus",
+   "field of view"
+  ]
+ },
+ "films": [
+  {
+   "lessonId": "lesson-gis-y10-microscopes",
+   "title": "Using a light microscope",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Using a light microscope",
+     "sub": "From slide to focused image",
+     "say": "A light microscope lets us see cells that are far too small for the naked eye. Here is how to prepare a slide and bring the cells into focus."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Thin specimen on slide",
+      "Add a drop of stain",
+      "Lower cover slip at angle"
+     ],
+     "say": "Place a thin specimen on a slide so that light can pass through it. Add a drop of stain, then lower a cover slip at an angle to avoid air bubbles."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Iodine solution",
+      "items": [
+       "Plant cells",
+       "Onion epidermis",
+       "Shows nuclei"
+      ]
+     },
+     "right": {
+      "title": "Methylene blue",
+      "items": [
+       "Animal cells",
+       "Cheek cells",
+       "Shows nuclei"
+      ]
+     },
+     "say": "Most cells are almost colourless, so stains help. Iodine solution is used for plant cells such as onion epidermis, and methylene blue for animal cells such as cheek cells."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Lowest power objective",
+      "Coarse focus",
+      "Fine focus",
+      "Centre the cells",
+      "Higher power, fine focus"
+     ],
+     "say": "Start with the lowest power objective and focus with the coarse focus knob. Sharpen with the fine focus, centre the cells, then switch to higher power and use only fine focus."
+    },
+    {
+     "kind": "equation",
+     "lhs": [
+      "eyepiece ×10",
+      "objective ×40"
+     ],
+     "rhs": [
+      "total ×400"
+     ],
+     "over": "multiply",
+     "say": "Total magnification is the eyepiece magnification multiplied by the objective magnification. A times ten eyepiece with a times forty objective gives a total magnification of four hundred."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Low power",
+      "items": [
+       "Larger area seen",
+       "More cells",
+       "Brighter image"
+      ]
+     },
+     "right": {
+      "title": "High power",
+      "items": [
+       "Smaller area seen",
+       "More detail",
+       "Dimmer image"
+      ]
+     },
+     "say": "Higher power shows more detail of each cell, but you see a smaller area and fewer cells, and the image is dimmer, so you may need more light."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Wall, membrane, nucleus",
+      "Cytoplasm, vacuole, chloroplasts",
+      "Not ribosomes"
+     ],
+     "say": "With a school light microscope you can see the cell wall, membrane, nucleus, cytoplasm, vacuole and chloroplasts. Ribosomes are far too small and are seen only with an electron microscope."
+    }
+   ]
+  },
+  {
+   "lessonId": "lesson-gis-y9-drawing",
+   "title": "Drawing what you see",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Drawing what you see",
+     "sub": "Biological drawing skills",
+     "say": "Biological drawings are marked on accuracy, not artistic skill. A short checklist of rules earns the marks, so it pays to learn them and use them every time."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Sharp pencil",
+      "Clear continuous lines",
+      "No shading",
+      "Large drawing"
+     ],
+     "say": "Use a sharp pencil and draw clear, continuous single lines, with no sketching or shading. Make the drawing large, so that it fills most of the space you are given."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Keep proportions",
+      "Only what you see",
+      "A few cells"
+     ],
+     "say": "Keep the proportions of the specimen, and draw only what you can actually see. For a slide, draw just a few cells touching each other, not the whole field of view."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Good labels",
+      "items": [
+       "Ruled lines",
+       "Touch the part",
+       "Outside the drawing"
+      ]
+     },
+     "right": {
+      "title": "Poor labels",
+      "items": [
+       "Arrowheads",
+       "Crossing lines",
+       "Words on drawing"
+      ]
+     },
+     "say": "Label lines are drawn with a ruler and touch the structure. They should not cross, and the labels sit outside the drawing. Do not use arrows instead of label lines."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Line across specimen",
+      "Matching line on drawing",
+      "Measure both in mm",
+      "Drawing ÷ specimen"
+     ],
+     "say": "To find the magnification of your drawing, measure a line across the specimen and the matching line on your drawing, both in millimetres, then divide the drawing length by the specimen length."
+    },
+    {
+     "kind": "equation",
+     "lhs": [
+      "96 mm drawing",
+      "÷ 32 mm specimen"
+     ],
+     "rhs": [
+      "×3"
+     ],
+     "over": "magnification",
+     "say": "For example, if the line on the drawing is ninety-six millimetres and the same line on the specimen is thirty-two millimetres, the magnification is times three."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Title",
+      "Magnification if asked",
+      "Units in working"
+     ],
+     "say": "Finish with a title and, if asked, the magnification. Show both measurements with units in your working, and give the magnification with a times sign and no unit."
+    }
+   ]
+  },
+  {
+   "lessonId": "lesson-t02-detail-units",
+   "title": "Micrometres and scale bars",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Micrometres and scale bars",
+     "sub": "Supplement: working in micrometres",
+     "say": "Cells are tiny, so their sizes are often given in micrometres. Extended candidates must convert between millimetres and micrometres and use scale bars to find real sizes."
+    },
+    {
+     "kind": "equation",
+     "lhs": [
+      "1 mm"
+     ],
+     "rhs": [
+      "1000 µm"
+     ],
+     "over": "equals",
+     "say": "One millimetre equals one thousand micrometres. To change millimetres to micrometres, multiply by a thousand. To change micrometres to millimetres, divide by a thousand."
+    },
+    {
+     "kind": "bars",
+     "items": [
+      [
+       "Bacterium",
+       2
+      ],
+      [
+       "Red blood cell",
+       8
+      ],
+      [
+       "Plant cell",
+       50
+      ],
+      [
+       "Human egg",
+       100
+      ]
+     ],
+     "unit": "µm",
+     "say": "Typical sizes help you check answers. Bacteria are a few micrometres long, a red blood cell about eight, many cells tens of micrometres, and a human egg about a hundred."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Image: 40 mm",
+      "Cell: 80 µm",
+      "Convert: 0.080 mm",
+      "40 ÷ 0.080 = ×500"
+     ],
+     "say": "Always put both lengths in the same unit before dividing. A cell eighty micrometres long is 0.080 millimetres, so if its image is forty millimetres, the magnification is times five hundred."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Bar shows real length",
+      "Resized with the image",
+      "Stays correct"
+     ],
+     "say": "A scale bar shows a known real length on the image. Because it is resized along with the image, it stays correct even when the picture is enlarged or shrunk."
+    },
+    {
+     "kind": "flow",
+     "steps": [
+      "Bar measures 20 mm",
+      "Equals 20 000 µm",
+      "Label reads 50 µm",
+      "Magnification ×400"
+     ],
+     "say": "To find magnification, measure the bar and divide by its label. A fifty micrometre bar measuring twenty millimetres, which is twenty thousand micrometres, gives times four hundred."
+    },
+    {
+     "kind": "equation",
+     "lhs": [
+      "image size",
+      "÷ magnification"
+     ],
+     "rhs": [
+      "actual size"
+     ],
+     "over": "then",
+     "say": "With the magnification known, find the actual size of any structure in the image: actual size equals image size divided by magnification. Give the answer in the unit asked for."
+    }
+   ]
+  }
+ ]
+}

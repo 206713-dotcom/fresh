@@ -1,0 +1,48 @@
+{
+  "topic": "t18",
+  "subtopics": {
+    "18.1": {
+      "points": [
+        { "t": "Variation is the differences between individuals of the same species.", "tier": "core", "obj": ["18.1.1"] },
+        { "t": "Continuous variation results in a range of phenotypes between two extremes; examples include body length and body mass.", "tier": "core", "obj": ["18.1.2"] },
+        { "t": "Discontinuous variation results in a limited number of phenotypes with no intermediates; examples include ABO blood groups, seed shape in peas and seed colour in peas.", "tier": "core", "obj": ["18.1.3"] },
+        { "t": "Discontinuous variation is usually caused by genes only; continuous variation is caused by both genes and the environment.", "tier": "core", "obj": ["18.1.4"] },
+        { "t": "To investigate, record a feature in many individuals: continuous data such as height go on a histogram, discontinuous data such as blood group on a bar chart with gaps.", "tier": "core", "obj": ["18.1.5"] },
+        { "t": "Mutation is genetic change, and mutation is the way in which new alleles are formed.", "tier": "core", "obj": ["18.1.6", "18.1.7"] },
+        { "t": "Ionising radiation, such as X-rays and gamma rays, and some chemicals, such as those in tobacco smoke, increase the rate of mutation.", "tier": "core", "obj": ["18.1.8"] },
+        { "t": "A gene mutation is a random change in the base sequence of DNA, which may change the protein the gene codes for.", "tier": "supplement", "obj": ["18.1.9"] },
+        { "t": "Mutation, meiosis, random mating and random fertilisation are sources of genetic variation in populations.", "tier": "supplement", "obj": ["18.1.10"] }
+      ],
+      "terms": ["variation", "continuous variation", "discontinuous variation", "mutation", "alleles", "ionising radiation", "base sequence"],
+      "watch": "Mutations are not always harmful: most have no effect and a few are useful. Continuous variation is affected by the environment as well as by genes."
+    },
+    "18.2": {
+      "points": [
+        { "t": "An adaptive feature is an inherited feature that helps an organism to survive and reproduce in its environment.", "tier": "core", "obj": ["18.2.1"] },
+        { "t": "To describe adaptive features from an image, name the feature and explain how it helps survival, for example thick fur reducing heat loss in a cold habitat.", "tier": "core", "obj": ["18.2.2"] },
+        { "t": "A polar bear has white fur for camouflage and a thick layer of fat for insulation; a desert fox has large ears that help it lose heat.", "tier": "core", "obj": ["18.2.2"] },
+        { "t": "Xerophytes are plants adapted to dry habitats: thick waxy cuticles, few or sunken stomata, rolled leaves, hairs trapping moist air and spines instead of leaves reduce water loss.", "tier": "supplement", "obj": ["18.2.3"] },
+        { "t": "Xerophytes also have deep or widespread roots to reach water, and swollen stems that store water, as in cacti.", "tier": "supplement", "obj": ["18.2.3"] },
+        { "t": "Hydrophytes are plants adapted to living in water: large air spaces keep leaves floating, and stomata are on the upper surface of floating leaves for gas exchange.", "tier": "supplement", "obj": ["18.2.3"] },
+        { "t": "Hydrophytes have little or no cuticle and little xylem or supporting tissue, because water is plentiful and the surrounding water supports the plant.", "tier": "supplement", "obj": ["18.2.3"] }
+      ],
+      "terms": ["adaptive feature", "inherited", "xerophytes", "hydrophytes", "stomata", "cuticle", "air spaces"],
+      "watch": "Adaptive features are inherited, not developed during a lifetime. Explain each feature: say how sunken stomata reduce water loss, do not just list them."
+    },
+    "18.3": {
+      "points": [
+        { "t": "Natural selection: there is genetic variation within a population, and organisms produce many more offspring than the environment can support.", "tier": "core", "obj": ["18.3.1"] },
+        { "t": "There is a struggle for survival, including competition for resources such as food, water, space and mates, so many individuals die.", "tier": "core", "obj": ["18.3.1"] },
+        { "t": "Individuals better adapted to the environment have a greater chance of surviving and reproducing, and they pass on their alleles to the next generation.", "tier": "core", "obj": ["18.3.1"] },
+        { "t": "Selective breeding: humans select individuals with desirable features, cross them to produce the next generation, then select the offspring showing the desirable features.", "tier": "core", "obj": ["18.3.2"] },
+        { "t": "This artificial selection is repeated over many generations, for example to give crops with higher yields or disease resistance, or cattle that produce more milk.", "tier": "core", "obj": ["18.3.3"] },
+        { "t": "Adaptation is the process, resulting from natural selection, by which populations become more suited to their environment over many generations.", "tier": "supplement", "obj": ["18.3.4"] },
+        { "t": "A mutation makes some bacteria resistant; the antibiotic kills the others, resistant bacteria survive and reproduce, and a resistant strain spreads: natural selection in action.", "tier": "supplement", "obj": ["18.3.5"] },
+        { "t": "In natural selection the environment does the selecting and favours features that aid survival; in artificial selection humans select features that are useful to people.", "tier": "supplement", "obj": ["18.3.6"] },
+        { "t": "Artificial selection usually produces change faster than natural selection, and it can reduce genetic variation in the bred population.", "tier": "supplement", "obj": ["18.3.6"] }
+      ],
+      "terms": ["natural selection", "genetic variation", "competition", "alleles", "selective breeding", "artificial selection", "adaptation"],
+      "watch": "Organisms do not change because they need to or try to adapt. The variation already exists, and the environment selects individuals with useful alleles."
+    }
+  }
+}

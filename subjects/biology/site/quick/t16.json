@@ -1,0 +1,95 @@
+{
+  "topic": "t16",
+  "subtopics": {
+    "16.1": {
+      "points": [
+        { "t": "Asexual reproduction is a process resulting in the production of genetically identical offspring from one parent.", "tier": "core", "obj": ["16.1.1"] },
+        { "t": "No gametes and no fertilisation are involved, so the offspring, called clones, carry exactly the same genes as the parent.", "tier": "core", "obj": ["16.1.1"] },
+        { "t": "Examples include binary fission in bacteria, budding in yeast, potato tubers, strawberry runners and bulbs such as onions.", "tier": "core", "obj": ["16.1.2"] },
+        { "t": "To spot asexual reproduction in a diagram, look for one parent producing new individuals without gametes, such as plantlets growing along a runner.", "tier": "core", "obj": ["16.1.2"] },
+        { "t": "Advantage in the wild: only one parent is needed and many offspring are made quickly, so a well-adapted plant can colonise a good area rapidly.", "tier": "supplement", "obj": ["16.1.3"] },
+        { "t": "Disadvantage in the wild: there is little variation, so a new disease or a change in the environment could kill the whole population.", "tier": "supplement", "obj": ["16.1.3"] },
+        { "t": "Disadvantage in the wild: offspring grow close to the parent, so they may compete with it for light, water and mineral ions.", "tier": "supplement", "obj": ["16.1.3"] },
+        { "t": "Advantage for crops: every plant keeps the desirable features of a good variety, and the crop is uniform, quick to produce and ready at the same time.", "tier": "supplement", "obj": ["16.1.3"] },
+        { "t": "Disadvantage for crops: genetically identical plants are all equally vulnerable, so a single pathogen could destroy a whole field.", "tier": "supplement", "obj": ["16.1.3"] }
+      ],
+      "terms": ["asexual reproduction", "genetically identical", "one parent", "clones", "variation", "runner"],
+      "watch": "Asexual reproduction involves no gametes and no fertilisation. Lack of variation is a disadvantage when the environment changes, not an advantage."
+    },
+    "16.2": {
+      "points": [
+        { "t": "Sexual reproduction is a process involving the fusion of the nuclei of two gametes to form a zygote and the production of offspring that are genetically different from each other.", "tier": "core", "obj": ["16.2.1"] },
+        { "t": "Fertilisation is the fusion of the nuclei of gametes.", "tier": "core", "obj": ["16.2.2"] },
+        { "t": "Gametes are sex cells: sperm and egg cells in humans, and the male nucleus in a pollen grain and the female nucleus in an ovule in flowering plants.", "tier": "core", "obj": ["16.2.1"] },
+        { "t": "Usually two parents are involved and each offspring receives a different mix of alleles, so sexual reproduction produces variation.", "tier": "core", "obj": ["16.2.1"] },
+        { "t": "The nuclei of gametes are haploid, with one set of chromosomes; the nucleus of a zygote is diploid, with two sets.", "tier": "supplement", "obj": ["16.2.3"] },
+        { "t": "Advantage in the wild: variation means some individuals may survive a new disease or environmental change, so the population can adapt by natural selection.", "tier": "supplement", "obj": ["16.2.4"] },
+        { "t": "Disadvantage in the wild: two parents usually have to meet, and reproduction is slower and uses more time and energy than asexual reproduction.", "tier": "supplement", "obj": ["16.2.4"] },
+        { "t": "Advantage for crops: new varieties combining useful features, such as disease resistance and high yield, can be bred, and seeds can be stored.", "tier": "supplement", "obj": ["16.2.4"] },
+        { "t": "Disadvantage for crops: offspring are not uniform, so the good features of a parent variety may not all appear, and growing from seed is slower.", "tier": "supplement", "obj": ["16.2.4"] }
+      ],
+      "terms": ["sexual reproduction", "gametes", "zygote", "fertilisation", "haploid", "diploid", "variation"],
+      "watch": "Fertilisation is the fusion of the gamete nuclei, not just the meeting of gametes or a sperm touching an egg."
+    },
+    "16.3": {
+      "points": [
+        { "t": "Sepals protect the flower in bud, petals attract insects, and in each stamen the anther makes pollen while the filament holds the anther up.", "tier": "core", "obj": ["16.3.1", "16.3.2"] },
+        { "t": "The carpel is the female part: the stigma receives pollen, the style holds up the stigma, and the ovary contains ovules, which contain the female gametes.", "tier": "core", "obj": ["16.3.1", "16.3.2"] },
+        { "t": "Pollination is the transfer of pollen grains from an anther to a stigma; fertilisation occurs when a pollen nucleus fuses with a nucleus in an ovule.", "tier": "core", "obj": ["16.3.5", "16.3.6"] },
+        { "t": "Wind-pollinated flowers have anthers hanging outside the flower on long filaments, large feathery stigmas outside the flower to catch pollen, and small dull petals.", "tier": "core", "obj": ["16.3.3", "16.3.7"] },
+        { "t": "Insect-pollinated flowers have bright, scented petals, nectar, anthers and stigma inside the flower, and fewer, larger, sticky or spiky pollen grains; wind pollen is small, light, smooth and plentiful.", "tier": "core", "obj": ["16.3.7", "16.3.4"] },
+        { "t": "Seeds need water, oxygen and a suitable temperature to germinate. Investigate by removing one condition at a time from otherwise identical sets of seeds.", "tier": "core", "obj": ["16.3.8"] },
+        { "t": "Self-pollination is the transfer of pollen grains from the anther of a flower to the stigma of the same flower or a different flower on the same plant.", "tier": "supplement", "obj": ["16.3.9"] },
+        { "t": "Cross-pollination is the transfer of pollen grains from the anther of a flower to the stigma of a flower on a different plant of the same species.", "tier": "supplement", "obj": ["16.3.10"] },
+        { "t": "Self-pollination reduces variation, so a population is less able to respond to environmental change, but needs no pollinators; cross-pollination increases variation but relies on pollinators or wind.", "tier": "supplement", "obj": ["16.3.11"] },
+        { "t": "A pollen tube grows from the pollen grain through the style to the ovary, enters the ovule through the micropyle, and the pollen nucleus fuses with the ovule nucleus.", "tier": "supplement", "obj": ["16.3.12"] }
+      ],
+      "terms": ["anther", "stigma", "ovule", "pollination", "cross-pollination", "pollen tube", "germinate"],
+      "watch": "Pollination and fertilisation are different: pollination moves pollen to a stigma; fertilisation is the fusion of nuclei inside the ovule. Seeds do not need light to germinate."
+    },
+    "16.4": {
+      "points": [
+        { "t": "Testes make sperm and testosterone; the scrotum holds the testes outside the body, keeping them cooler; sperm ducts carry sperm from the testes to the urethra.", "tier": "core", "obj": ["16.4.1"] },
+        { "t": "The prostate gland adds fluid that helps sperm swim; the urethra carries semen or urine out through the penis, which becomes erect to place semen in the vagina.", "tier": "core", "obj": ["16.4.1"] },
+        { "t": "Ovaries release egg cells and make hormones; oviducts carry eggs to the uterus and are where fertilisation happens; the fetus develops in the uterus.", "tier": "core", "obj": ["16.4.2"] },
+        { "t": "The cervix is a ring of muscle at the base of the uterus that keeps the fetus in place; the vagina receives sperm and is the birth canal.", "tier": "core", "obj": ["16.4.2"] },
+        { "t": "Fertilisation is the fusion of the nuclei from a sperm and an egg cell. Sperm swim with a flagellum, using energy from many mitochondria.", "tier": "core", "obj": ["16.4.3", "16.4.4"] },
+        { "t": "Enzymes in the sperm's acrosome digest the egg's jelly coat; egg cells have energy stores for the early embryo, and the jelly coat changes after fertilisation so no more sperm enter.", "tier": "core", "obj": ["16.4.4", "16.4.5"] },
+        { "t": "Compared with egg cells, sperm are much smaller, have a flagellum and acrosome, can swim while eggs cannot move themselves, and are made in far greater numbers.", "tier": "core", "obj": ["16.4.6"] },
+        { "t": "The zygote divides to form an embryo, a ball of cells that implants into the lining of the uterus. The amniotic sac holds amniotic fluid, which cushions the fetus.", "tier": "core", "obj": ["16.4.7", "16.4.8"] },
+        { "t": "The placenta is where materials are exchanged between the blood of the mother and fetus, which do not mix; the umbilical cord carries fetal blood to and from the placenta.", "tier": "core", "obj": ["16.4.8"] },
+        { "t": "Glucose, amino acids and oxygen pass from mother's blood to fetal blood; carbon dioxide and urea pass back. Some pathogens and toxins can also cross the placenta.", "tier": "supplement", "obj": ["16.4.9", "16.4.10"] }
+      ],
+      "terms": ["testes", "oviducts", "acrosome", "jelly coat", "embryo", "placenta", "umbilical cord", "amniotic fluid"],
+      "watch": "The blood of the mother and fetus does not mix in the placenta: substances diffuse between them. Fertilisation happens in the oviduct, not the uterus."
+    },
+    "16.5": {
+      "points": [
+        { "t": "At puberty, testosterone from the testes causes male secondary sexual characteristics, such as growth of facial and body hair, a deeper voice and more muscle.", "tier": "core", "obj": ["16.5.1"] },
+        { "t": "Oestrogen from the ovaries causes female secondary sexual characteristics, such as breast development, wider hips and the start of the menstrual cycle.", "tier": "core", "obj": ["16.5.1"] },
+        { "t": "The menstrual cycle lasts about 28 days and begins with menstruation, the breakdown and loss of the uterus lining over the first few days.", "tier": "core", "obj": ["16.5.2"] },
+        { "t": "After menstruation, an egg matures inside a follicle in the ovary while the lining of the uterus thickens again.", "tier": "core", "obj": ["16.5.2"] },
+        { "t": "Ovulation, the release of an egg from an ovary, happens about halfway through the cycle; the lining stays thick for implantation, then breaks down if no fertilisation occurs.", "tier": "core", "obj": ["16.5.2"] },
+        { "t": "Oestrogen is made by the developing follicle and progesterone by the corpus luteum after ovulation; in pregnancy the placenta takes over making both hormones.", "tier": "supplement", "obj": ["16.5.3"] },
+        { "t": "FSH from the pituitary gland causes a follicle to develop in the ovary and stimulates the ovary to make oestrogen.", "tier": "supplement", "obj": ["16.5.4"] },
+        { "t": "Oestrogen thickens the uterus lining; rising oestrogen inhibits FSH and triggers a surge of LH from the pituitary gland, which causes ovulation.", "tier": "supplement", "obj": ["16.5.4"] },
+        { "t": "Progesterone maintains the thick uterus lining; if there is no pregnancy, progesterone falls, the lining breaks down and menstruation begins.", "tier": "supplement", "obj": ["16.5.4"] },
+        { "t": "In pregnancy, progesterone stays high, from the corpus luteum and then the placenta, keeping the lining in place and preventing further ovulation.", "tier": "supplement", "obj": ["16.5.3", "16.5.4"] }
+      ],
+      "terms": ["testosterone", "oestrogen", "menstrual cycle", "ovulation", "FSH", "LH", "progesterone", "corpus luteum"],
+      "watch": "LH, not FSH, triggers ovulation. FSH and LH come from the pituitary gland; oestrogen and progesterone come from the ovaries or, in pregnancy, the placenta."
+    },
+    "16.6": {
+      "points": [
+        { "t": "A sexually transmitted infection (STI) is an infection that is transmitted through sexual contact.", "tier": "core", "obj": ["16.6.1"] },
+        { "t": "Human immunodeficiency virus (HIV) is a pathogen that causes an STI, and HIV infection may lead to AIDS.", "tier": "core", "obj": ["16.6.2", "16.6.3"] },
+        { "t": "HIV attacks lymphocytes, so over time the immune system fails and the person suffers other infections; this condition is called AIDS.", "tier": "core", "obj": ["16.6.3"] },
+        { "t": "HIV is spread in body fluids: by unprotected sexual intercourse, shared needles, transfusion of infected blood, and from mother to baby across the placenta, at birth or in breast milk.", "tier": "core", "obj": ["16.6.4"] },
+        { "t": "The spread of STIs is controlled by using condoms, which form a barrier to body fluids, and by having fewer sexual partners.", "tier": "core", "obj": ["16.6.5"] },
+        { "t": "Testing and treating infected people and their partners, education about the risks, not sharing needles and screening donated blood also limit the spread.", "tier": "core", "obj": ["16.6.5"] }
+      ],
+      "terms": ["sexually transmitted infection", "HIV", "pathogen", "AIDS", "body fluids", "condoms"],
+      "watch": "HIV is the virus; AIDS is the condition it may lead to. HIV is not spread by touching, kissing or sharing cups."
+    }
+  }
+}

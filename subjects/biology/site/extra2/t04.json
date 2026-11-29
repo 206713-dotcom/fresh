@@ -1,0 +1,391 @@
+{
+  "topic": "t04",
+  "objectives": {
+    "4.1.1": ["lesson-t04", "lesson-t04-detail-molecules", "lesson-gis-y9-big-molecules"],
+    "4.1.2": ["lesson-t04", "lesson-t04-detail-molecules", "lesson-gis-y9-big-molecules"],
+    "4.1.3": ["lesson-t04", "lesson-t04-detail-food-tests", "lesson-gis-y9-food-tests-1", "lesson-gis-y9-food-tests-2", "lesson-gis-y9-vitamin-c", "lesson-gis-y9-practical-skills"],
+    "4.1.4": ["lesson-t04-detail-dna"]
+  },
+  "notes": {
+    "lesson-t04-detail-molecules": [
+      {
+        "h": "How fats and oils are built",
+        "p": [
+          "A typical fat or oil molecule is made from one molecule of glycerol joined to three fatty acids. Unlike starch or a protein, it is not a long chain of many repeating units, but it is still a large molecule built from smaller ones, which is the idea the syllabus asks you to state. When fats are digested, lipase breaks the links, releasing fatty acids and glycerol that can be absorbed (Topic 7).",
+          "Fats and oils are both lipids, and both contain only carbon, hydrogen and oxygen. The main difference is their state at room temperature: fats, such as butter, are solid, while oils, such as olive oil, are liquid. Gram for gram, lipids store more energy than carbohydrates, which is why many seeds and animals use them as long-term energy stores."
+        ],
+        "tier": "core",
+        "obj": ["4.1.2", "4.1.1"]
+      }
+    ],
+    "lesson-gis-y9-food-tests-1": [
+      {
+        "h": "Why a positive emulsion test looks cloudy",
+        "p": [
+          "The ethanol emulsion test works because fats and oils dissolve in ethanol but not in water. When a food is shaken with ethanol, any fat in it dissolves. Pouring that ethanol into water mixes the ethanol with the water, but the fat can no longer stay dissolved, so it separates out as a huge number of tiny droplets spread through the liquid. The droplets scatter light, which makes the mixture look cloudy white. Tiny droplets of one liquid spread through another liquid form an emulsion.",
+          "If the food contains no fat, the ethanol simply mixes with the water and the liquid stays clear. Using a clean, dry tube and shaking the food with ethanol before any water is involved gives the fat the best chance to dissolve, so a fatty food is less likely to give a misleading negative result."
+        ],
+        "tier": "core",
+        "obj": ["4.1.3"]
+      }
+    ],
+    "lesson-t04-detail-dna": [
+      {
+        "h": "Picturing the double helix",
+        "p": [
+          "A helpful picture of DNA is a ladder that has been twisted into a spiral. The two long sides of the ladder are the two strands. Each rung is a pair of bases, one base from each strand, and the bonds between the two bases in the middle of each rung hold the strands together. Twisting the whole ladder gives the double helix.",
+          "When you label a diagram, point to one side of the ladder for 'strand', to half of a rung for 'base', and to the join in the middle of a rung for 'bonds between bases'. The same picture explains copying. The bonds between bases can be broken so that the two strands separate, and each strand then acts as a template, because only a complementary base can pair with each exposed base. This is why the copies carry the same base sequence as the original molecule."
+        ],
+        "tier": "supplement",
+        "obj": ["4.1.4"]
+      }
+    ]
+  },
+  "tables": {
+    "lesson-t04": [
+      {
+        "title": "Topic 4 at a glance",
+        "headers": ["Nutrient", "Elements", "Made from", "Test", "Positive result"],
+        "rows": [
+          ["Starch", "C, H, O", "glucose", "iodine solution", "orange-brown to blue-black"],
+          ["Reducing sugars", "C, H, O", "small sugars themselves", "Benedict's, heated", "blue to brick-red"],
+          ["Proteins", "C, H, O, N", "amino acids", "biuret", "blue to purple"],
+          ["Fats and oils", "C, H, O", "fatty acids and glycerol", "ethanol emulsion", "cloudy white emulsion"],
+          ["Vitamin C", "not required", "not required", "DCPIP", "blue to colourless"]
+        ],
+        "tier": "core",
+        "note": "The five food tests and the building blocks you must be able to state."
+      }
+    ],
+    "lesson-t04-detail-molecules": [
+      {
+        "title": "Large molecules and their roles",
+        "headers": ["Molecule", "Made from", "Found in", "Main role"],
+        "rows": [
+          ["Starch", "glucose", "plant cells, e.g. potato", "energy store"],
+          ["Glycogen", "glucose", "liver and muscle cells", "energy store in animals"],
+          ["Cellulose", "glucose", "plant cell walls", "strength and support"],
+          ["Proteins", "amino acids", "all cells", "enzymes, antibodies, structure"],
+          ["Fats and oils", "fatty acids and glycerol", "seeds, under the skin, membranes", "energy store, insulation"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Which elements?",
+        "headers": ["Molecule", "Carbon", "Hydrogen", "Oxygen", "Nitrogen"],
+        "rows": [
+          ["Carbohydrates", "yes", "yes", "yes", "no"],
+          ["Fats and oils", "yes", "yes", "yes", "no"],
+          ["Proteins", "yes", "yes", "yes", "yes"]
+        ],
+        "tier": "core",
+        "note": "Nitrogen is the element that marks out proteins; some proteins also contain sulfur."
+      }
+    ],
+    "lesson-t04-detail-food-tests": [
+      {
+        "title": "The five food tests",
+        "headers": ["Nutrient", "Reagent", "Key step", "Negative", "Positive"],
+        "rows": [
+          ["Starch", "iodine solution", "add a few drops", "orange-brown", "blue-black"],
+          ["Reducing sugar", "Benedict's solution", "heat in a water bath", "stays blue", "green, yellow, orange or brick-red"],
+          ["Protein", "biuret solution", "add to a food solution", "stays blue", "lilac or purple"],
+          ["Fats and oils", "ethanol, then water", "shake with ethanol first", "clear", "cloudy white emulsion"],
+          ["Vitamin C", "DCPIP", "add sample dropwise", "stays blue", "colourless"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Example data: results for three foods",
+        "headers": ["Food", "Iodine", "Benedict's", "Biuret", "Emulsion", "Conclusion"],
+        "rows": [
+          ["P", "blue-black", "blue", "blue", "clear", "starch only"],
+          ["Q", "orange-brown", "brick-red", "purple", "clear", "reducing sugar and protein"],
+          ["R", "orange-brown", "blue", "purple", "cloudy white", "protein and fat"]
+        ],
+        "tier": "core",
+        "note": "Example data, not real foods: always quote the colour before giving the conclusion."
+      }
+    ],
+    "lesson-t04-detail-dna": [
+      {
+        "title": "Base pairing rules",
+        "headers": ["Base", "Letter", "Always pairs with"],
+        "rows": [
+          ["Adenine", "A", "thymine (T)"],
+          ["Thymine", "T", "adenine (A)"],
+          ["Cytosine", "C", "guanine (G)"],
+          ["Guanine", "G", "cytosine (C)"]
+        ],
+        "tier": "supplement",
+        "note": "Full names are not required by the syllabus, but the letters and pairs are."
+      },
+      {
+        "title": "Example: base percentages in double-stranded DNA",
+        "headers": ["Given", "% A", "% T", "% C", "% G"],
+        "rows": [
+          ["A = 30%", "30", "30", "20", "20"],
+          ["C = 35%", "15", "15", "35", "35"],
+          ["T = 24%", "24", "24", "26", "26"]
+        ],
+        "tier": "supplement",
+        "note": "Example values: %A = %T and %C = %G, and the four add up to 100."
+      }
+    ],
+    "lesson-gis-y9-food-tests-1": [
+      {
+        "title": "Starch, protein and fat tests",
+        "headers": ["Nutrient", "What you do", "Negative", "Positive"],
+        "rows": [
+          ["Starch", "add iodine solution", "orange-brown", "blue-black"],
+          ["Protein", "add biuret to a food solution", "blue", "purple"],
+          ["Fats and oils", "shake with ethanol, pour into water", "clear", "cloudy white emulsion"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Choosing a test for a food",
+        "headers": ["Food", "Main nutrient", "Test", "Expected result"],
+        "rows": [
+          ["Potato slice", "starch", "iodine solution", "blue-black"],
+          ["Egg white", "protein", "biuret", "purple"],
+          ["Cooking oil", "fat (oil)", "ethanol emulsion", "cloudy white emulsion"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-food-tests-2": [
+      {
+        "title": "Example data: Benedict's colour standards",
+        "headers": ["Glucose concentration / %", "Colour after heating"],
+        "rows": [
+          ["0", "blue"],
+          ["0.25", "green"],
+          ["0.5", "yellow"],
+          ["1", "orange"],
+          ["2", "brick red"]
+        ],
+        "tier": "core",
+        "note": "Example data: the exact colours depend on volumes, heating time and the reagent used."
+      },
+      {
+        "title": "Reducing sugar or not?",
+        "headers": ["Sugar", "Reducing sugar?", "Benedict's result"],
+        "rows": [
+          ["Glucose", "yes", "positive"],
+          ["Fructose", "yes", "positive"],
+          ["Maltose", "yes", "positive"],
+          ["Sucrose", "no", "stays blue"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-practical-skills": [
+      {
+        "title": "Types of variable",
+        "headers": ["Variable", "Meaning", "Example (amylase investigation)"],
+        "rows": [
+          ["Independent", "what you change", "water-bath temperature"],
+          ["Dependent", "what you measure", "time until iodine stays orange-brown"],
+          ["Control", "what you keep the same", "volume of amylase solution"]
+        ],
+        "tier": "core"
+      },
+      {
+        "title": "Example data: a well-laid-out results table",
+        "headers": ["Temperature / °C", "Time 1 / s", "Time 2 / s", "Time 3 / s", "Mean time / s"],
+        "rows": [
+          ["20", "210", "195", "204", "203"],
+          ["30", "98", "104", "100", "101"],
+          ["40", "52", "48", "50", "50"]
+        ],
+        "tier": "core",
+        "note": "Example data: units sit in the headings and each column uses the same precision."
+      }
+    ],
+    "lesson-gis-y9-vitamin-c": [
+      {
+        "title": "Example data: comparing juices with DCPIP",
+        "headers": ["Juice", "Mean volume to decolourise DCPIP / cm³", "Vitamin C v fresh juice"],
+        "rows": [
+          ["Freshly squeezed", "2.0", "100%"],
+          ["Carton", "5.0", "40%"],
+          ["Fresh, heated 15 minutes", "8.0", "25%"]
+        ],
+        "tier": "core",
+        "note": "Example data: a smaller volume means a higher vitamin C concentration."
+      },
+      {
+        "title": "Sources of error and fixes",
+        "headers": ["Problem", "Effect", "Improvement"],
+        "rows": [
+          ["End point hard to see", "volume over- or under-estimated", "judge against a white tile"],
+          ["Drops of different sizes", "volumes not comparable", "use a graduated syringe"],
+          ["Juice left standing", "vitamin C lost", "test fresh samples"]
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-gis-y9-big-molecules": [
+      {
+        "title": "Building up and breaking down",
+        "headers": ["Process", "Example", "What happens"],
+        "rows": [
+          ["Digestion", "starch to simple sugars", "large insoluble molecules become small soluble ones"],
+          ["Digestion", "fats to fatty acids and glycerol", "small molecules can be absorbed"],
+          ["Building up", "amino acids to body proteins", "small units joined in a new order"],
+          ["Storage", "glucose to glycogen", "stored in liver and muscles"]
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "diagrams": {
+    "lesson-t04": [
+      {
+        "kind": "compare",
+        "title": "Small units, large molecules",
+        "caption": "Each group of large molecules is built from its own smaller units.",
+        "tier": "core",
+        "left": { "title": "Small units", "items": ["Glucose", "Amino acids", "Fatty acids and glycerol"] },
+        "right": { "title": "Large molecules", "items": ["Starch, glycogen, cellulose", "Proteins", "Fats and oils"] }
+      }
+    ],
+    "lesson-t04-detail-molecules": [
+      {
+        "kind": "equation",
+        "title": "Building a fat",
+        "caption": "One glycerol molecule joins three fatty acids to make a fat or oil.",
+        "tier": "core",
+        "lhs": ["glycerol", "three fatty acids"],
+        "rhs": ["fat or oil"],
+        "over": "joined"
+      }
+    ],
+    "lesson-t04-detail-food-tests": [
+      {
+        "kind": "flow",
+        "title": "A reliable food test",
+        "caption": "The steps that make a food-test result trustworthy and comparable.",
+        "tier": "core",
+        "steps": ["Prepare a food solution", "Add equal reagent volumes", "Heat if Benedict's", "Compare with controls", "Record the colour seen"]
+      }
+    ],
+    "lesson-t04-detail-dna": [
+      {
+        "kind": "gis",
+        "key": "dna",
+        "title": "DNA double helix",
+        "caption": "Two strands coiled into a double helix, held together by paired bases.",
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y9-food-tests-1": [
+      {
+        "kind": "flow",
+        "title": "Ethanol emulsion test",
+        "caption": "Fat dissolves in ethanol, then forms tiny droplets when poured into water.",
+        "tier": "core",
+        "steps": ["Crush food", "Shake with ethanol", "Pour into water", "Cloudy white: fat present"]
+      }
+    ],
+    "lesson-gis-y9-food-tests-2": [
+      {
+        "kind": "flow",
+        "title": "Benedict's test",
+        "caption": "The Benedict's method for reducing sugars, including the essential heating step.",
+        "tier": "core",
+        "steps": ["Food solution", "Add equal Benedict's volume", "Heat in water bath", "Observe colour"]
+      }
+    ],
+    "lesson-gis-y9-practical-skills": [
+      {
+        "kind": "flow",
+        "title": "From plan to evaluation",
+        "caption": "The order in which a practical investigation is planned, recorded and judged.",
+        "tier": "core",
+        "steps": ["Identify variables", "Write numbered method", "Record in table", "Plot labelled graph", "Evaluate and improve"]
+      }
+    ],
+    "lesson-gis-y9-vitamin-c": [
+      {
+        "kind": "flow",
+        "title": "DCPIP method",
+        "caption": "Juice is added drop by drop until a fixed volume of DCPIP turns colourless.",
+        "tier": "core",
+        "steps": ["1 cm³ DCPIP", "Add juice dropwise", "Shake after each drop", "Blue to colourless", "Record volume added"]
+      },
+      {
+        "kind": "graph",
+        "title": "Heating destroys vitamin C",
+        "caption": "The predicted trend: longer heating leaves less vitamin C in the juice.",
+        "tier": "core",
+        "x": "Heating time",
+        "y": "Vitamin C remaining",
+        "shape": "fall",
+        "marks": [[0.1, "Fresh juice"], [0.85, "Long heating"]]
+      }
+    ],
+    "lesson-gis-y9-big-molecules": [
+      {
+        "kind": "flow",
+        "title": "From food to body molecules",
+        "caption": "Large food molecules are digested, absorbed and rebuilt into the body's own molecules.",
+        "tier": "core",
+        "steps": ["Large food molecules", "Digested by enzymes", "Small soluble molecules", "Absorbed into blood", "Built into new molecules"]
+      }
+    ]
+  },
+  "keywords": {
+    "lesson-t04": ["carbohydrates", "proteins", "nitrogen", "glucose", "starch", "glycogen", "cellulose", "amino acids", "fatty acids and glycerol", "DCPIP", "reducing sugars", "food tests"],
+    "lesson-t04-detail-molecules": ["carbon", "hydrogen", "nitrogen", "sulfur", "glucose", "starch", "glycogen", "cellulose", "amino acids", "fatty acids", "glycerol", "insoluble", "energy store"],
+    "lesson-t04-detail-food-tests": ["iodine solution", "Benedict's solution", "biuret", "ethanol emulsion", "DCPIP", "reducing sugar", "blue-black", "brick-red", "lilac", "negative control", "water bath", "eye protection"],
+    "lesson-t04-detail-dna": ["double helix", "strands", "bases", "adenine", "thymine", "cytosine", "guanine", "complementary", "base sequence", "template", "gene"],
+    "lesson-gis-y9-food-tests-1": ["iodine solution", "blue-black", "orange-brown", "biuret", "purple", "ethanol", "emulsion", "negative control", "eye protection", "protein"],
+    "lesson-gis-y9-food-tests-2": ["reducing sugars", "glucose", "fructose", "maltose", "sucrose", "Benedict's solution", "water bath", "brick red", "semi-quantitative", "standards"],
+    "lesson-gis-y9-practical-skills": ["independent variable", "dependent variable", "control variables", "mean", "anomalous", "repeats", "reliable", "x-axis", "best-fit line", "bar chart", "units"],
+    "lesson-gis-y9-vitamin-c": ["DCPIP", "vitamin C", "decolourised", "colourless", "end point", "mean", "scurvy", "syringe", "concentration"],
+    "lesson-gis-y9-big-molecules": ["glucose", "starch", "glycogen", "cellulose", "amino acids", "fatty acids", "glycerol", "digestion", "assimilation", "insoluble", "soluble", "nitrogen"]
+  },
+  "films": [
+    {
+      "lessonId": "lesson-gis-y9-food-tests-2",
+      "title": "Testing for sugar",
+      "scenes": [
+        { "kind": "title", "title": "Testing for sugar", "sub": "Benedict's solution", "say": "Benedict's solution tests for reducing sugars, such as glucose. In this film we follow the method, read the colours, and see which sugars give a positive result." },
+        { "kind": "list", "items": ["Glucose", "Fructose", "Maltose", "Not sucrose"], "say": "Glucose, fructose and maltose are reducing sugars. Sucrose, ordinary table sugar, is not, so a pure sucrose solution gives a negative result and stays blue." },
+        { "kind": "flow", "steps": ["Food solution", "Add Benedict's", "Heat in water bath", "Observe colour"], "say": "Add an equal volume of blue Benedict's solution to a solution of the food. Heat the tube in a hot water bath for a few minutes, then look at the colour." },
+        { "kind": "list", "items": ["Blue: none", "Green: a little", "Orange: more", "Brick red: most"], "say": "The more reducing sugar present, the further the colour moves, from blue through green, yellow and orange to brick red. That makes the test semi-quantitative." },
+        { "kind": "compare", "left": { "title": "Not heated", "items": ["Stays blue", "Test invalid"] }, "right": { "title": "Heated", "items": ["Colour can change", "Test valid"] }, "say": "Heating is essential. Without it, even a sugary solution stays blue, so a method must include heating, using a water bath rather than a direct flame." },
+        { "kind": "flow", "steps": ["Same volumes", "Same bath temperature", "Same heating time", "Compare with standards"], "say": "To compare two foods fairly, keep the volumes, water-bath temperature and heating time the same, then match each colour against standards of known glucose concentration." },
+        { "kind": "title", "title": "Two tests together", "sub": "Starch gone, sugar made", "say": "When amylase digests starch, iodine shows the starch disappearing while Benedict's turns positive, because the product, maltose, is a reducing sugar." }
+      ]
+    },
+    {
+      "lessonId": "lesson-t04-detail-dna",
+      "title": "The double helix",
+      "scenes": [
+        { "kind": "title", "title": "The double helix", "sub": "The structure of DNA", "say": "DNA carries genetic information in the cells of living organisms. Its structure is easy to describe once you know four ideas, and all four appear in mark schemes." },
+        { "kind": "list", "items": ["Two strands", "Coiled into double helix", "Bases on each strand", "Bonds join base pairs"], "say": "A DNA molecule has two strands coiled together to form a double helix. Each strand contains bases, and bonds between pairs of bases hold the two strands together." },
+        { "kind": "compare", "left": { "title": "A with T", "items": ["Adenine", "Thymine"] }, "right": { "title": "C with G", "items": ["Cytosine", "Guanine"] }, "say": "The bases always pair in the same way. Adenine pairs with thymine, and cytosine pairs with guanine. Pairs that always match like this are called complementary." },
+        { "kind": "flow", "steps": ["Strand: A C T G", "Pair each base", "Strand: T G A C"], "say": "To write the complementary strand, work one base at a time. The sequence A C T G on one strand pairs with T G A C on the other." },
+        { "kind": "bars", "items": [["A", 30], ["T", 30], ["C", 20], ["G", 20]], "unit": "%", "say": "In double-stranded DNA, adenine equals thymine and cytosine equals guanine. If adenine is thirty per cent, thymine is thirty, leaving twenty per cent each for cytosine and guanine." },
+        { "kind": "flow", "steps": ["Base sequence", "Gene", "Amino acid order", "Protein shape"], "say": "The order of the bases carries the information. The base sequence of a gene sets the order of amino acids in a protein, and so the protein's shape and function." },
+        { "kind": "title", "title": "Four ideas", "sub": "Strands, helix, bases, pairs", "say": "For a full description, mention two strands in a double helix, bases on each strand, bonds between base pairs, and the pairing rule: A with T, C with G." }
+      ]
+    },
+    {
+      "lessonId": "lesson-gis-y9-vitamin-c",
+      "title": "Vitamin C and DCPIP",
+      "scenes": [
+        { "kind": "title", "title": "Vitamin C and DCPIP", "sub": "Comparing fruit juices", "say": "DCPIP is a blue dye that loses its colour when vitamin C is added. We can use it to compare how much vitamin C different juices contain." },
+        { "kind": "flow", "steps": ["1 cm³ DCPIP", "Add juice dropwise", "Shake each drop", "Colourless: stop", "Record volume"], "say": "Place one cubic centimetre of DCPIP in a tube. Add juice drop by drop from a syringe, shaking after each drop, and record the volume needed to make it colourless." },
+        { "kind": "compare", "left": { "title": "Small volume needed", "items": ["More vitamin C", "Higher concentration"] }, "right": { "title": "Large volume needed", "items": ["Less vitamin C", "Lower concentration"] }, "say": "The result works backwards. A juice that decolourises the DCPIP in only a small volume has a high vitamin C concentration. Needing more juice means a lower concentration." },
+        { "kind": "bars", "items": [["Fresh", 2.0], ["Carton", 5.0], ["Heated", 8.0]], "unit": "cm³", "say": "In this example data, fresh juice needs two cubic centimetres, carton juice five, and heated juice eight. So the heated juice contains the least vitamin C." },
+        { "kind": "list", "items": ["Same DCPIP volume", "Same DCPIP concentration", "Same shaking", "White tile for end point"], "say": "Keep the volume and concentration of DCPIP the same, shake in the same way, and judge the end point against a white tile. Repeat each juice and calculate a mean." },
+        { "kind": "graph", "x": "Heating time", "y": "Vitamin C left", "shape": "fall", "marks": [[0.1, "Fresh"], [0.85, "Long heating"]], "say": "Vitamin C is destroyed by heating. The longer a juice is heated, the less vitamin C remains, so a larger volume is needed to decolourise the DCPIP." },
+        { "kind": "title", "title": "Why it matters", "sub": "Vitamin C and scurvy", "say": "A diet lacking vitamin C causes scurvy, with bleeding gums and poor healing of wounds. That is why the vitamin C content of foods is worth measuring." }
+      ]
+    }
+  ]
+}
