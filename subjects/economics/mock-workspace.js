@@ -322,13 +322,14 @@ function freeDiagramPractice(id) {
       link(exercise.name,'#revision-diagram-draw/'+id,id===key?'button primary':'button')).join('') +
     link('Back to diagram exercises','#revision-diagrams') + '</nav><section class="panel" id="free-drawing">' +
     diagramEditor(key) + '<div class="row"><button type="button" class="primary" id="compare-ppc">Check drawing</button></div>' +
-    '<div id="free-comparison" aria-live="polite"></div></section>';
+    '<div id="free-comparison" aria-live="polite"></div></section>' + diagramExplanation(key);
 }
 
 function setupFreeDiagramPractice(id) {
   const root=document.querySelector('#free-drawing'), key=freeDrawingKey(id), task=freeDrawingTasks[key];
   const drawings=revisionState('free-diagrams',{});
   const feedback=root.querySelector('#free-comparison');
+  const revealExplanation=setupDiagramExplanation();
   setupDiagramEditors(root,drawings, (id,diagram)=>{
     if(!saveRevisionState('free-diagrams',{...drawings,[id]:diagram}))return false;
     drawings[id]=diagram;
@@ -336,8 +337,11 @@ function setupFreeDiagramPractice(id) {
     return true;
   });
   root.querySelector('#compare-ppc').onclick=()=>{
-    feedback.innerHTML=drawings[key]?.shapes.length
-      ? examDiagramPreview(drawings[key],null,task,task.kind)
-      : '<p>Draw and label your curves before checking.</p>';
+    if (!drawings[key]?.shapes.length) {
+      feedback.textContent='Draw and label your curves before checking.';
+      return;
+    }
+    feedback.innerHTML=examDiagramPreview(drawings[key],null,task,task.kind);
+    revealExplanation();
   };
 }

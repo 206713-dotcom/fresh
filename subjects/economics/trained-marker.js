@@ -708,7 +708,31 @@ function exactModelDefinition(question, answer) {
   }
 }
 
+function diagramDirectionConflicts(point, answer) {
+  const expected = /^The PPC shifts (inwards|outwards)$/.exec(point)?.[1];
+  if (!expected) return false;
+  const shifts = [...answer.matchAll(/\b(?:ppc|ppf|production possibility (?:curve|frontier))\s+(?:(?:would|will|then|therefore)\s+)*(?:shifts?|moves?)\s+(inward|outward)s?\b/gi)]
+    .map(match => match[1].toLowerCase() + 's');
+  return shifts.length > 0 && !shifts.includes(expected);
+}
+
+async function markDiagramExplanation(question, answer, report) {
+  engine ??= await openModel(report);
+  report('Checking each written marking point…');
+  const earned = [];
+  const missing = [];
+  for (const [index, point] of question.diagramExplanationPoints.entries()) {
+    const reasonRubric = index === 0 && question.diagramReasonRubric;
+    const rubric = reasonRubric || ('Award 1 only if the answer correctly expresses this specific point: ' + point + '. ' +
+      'Accept equivalent wording in the question context. Award 0 if the point is absent, reversed, or contradicted.');
+    const credit = !diagramDirectionConflicts(point, answer) && await discussionAssessment(question, answer, rubric, 1, true);
+    (credit ? earned : missing).push(point);
+  }
+  return pointResult(earned, missing.length ? 'Review this point: ' + missing[0] + '.' : '', answer);
+}
+
 async function mark(question, answer, report, checkingModel = false) {
+  if (question?.diagramExplanationPoints) return markDiagramExplanation(question, answer, report);
   if (question?.marks === 8) {
     engine ??= await openModel(report);
     if (checkingModel) {
@@ -1114,5 +1138,5 @@ export async function review(question, answer, grade, report) {
 
 export async function evaluate(question, answer, report) {
   const grade = await mark(question, answer, report);
-  return question ? review(question, answer, grade, report) : grade;
+  return question && !question.diagramExplanationPoints ? review(question, answer, grade, report) : grade;
 }
