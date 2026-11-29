@@ -3,8 +3,10 @@
    - Homework (#hw=...): the student page a homework link opens. Finishing it gives a completion code.
    - Mistakes (#mistakes): every question answered wrongly, to retry or print.
    - Mark scheme feedback: after a written answer is marked, the key words examiners look for, and the ones the answer used.
-   Fresh has no server, so nothing is uploaded. A homework link carries the whole homework; a completion code carries a
-   student's results. The teacher pastes the class's codes into Class results to see the dashboard. */
+   A homework link carries the whole homework; a completion code carries a student's results.
+   Results hand-in: if js/sync-config.js gives a results address (a Google Apps Script web app on a Google Sheet),
+   a homework gets a teacher code (QT1-...). Students' results are handed in automatically, and the teacher types the
+   one teacher code into Class results to see everyone. Without an address, students hand in codes and the teacher pastes them. */
 (function () {
   'use strict';
   const GC = window.GC, RV = window.Revise; if (!GC || !RV || !RV.card) return;
@@ -25,10 +27,33 @@
   const mins = s => s < 60 ? '< 1 min' : Math.round(s / 60) + ' min';
   const pc = (a, b) => b ? Math.round(a / b * 100) : 0;
   const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  /* ---------- results hand-in (optional; see js/sync-config.js) ---------- */
+  const SYNC = () => String(window.QUILIO_SYNC || '').trim();
+  async function sha(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  async function apiPost(body) { const r = await fetch(SYNC(), { method: 'POST', body: JSON.stringify(body) }); return r.json(); }
+  async function apiGet(q) { const r = await fetch(SYNC() + (SYNC().includes('?') ? '&' : '?') + new URLSearchParams(q)); return r.json(); }
+  const TC_RE = /QT1-([a-z0-9]{6,24})-([a-z0-9]{6,24})/gi, TC_ONE = /^QT1-([a-z0-9]{6,24})-([a-z0-9]{6,24})$/i;
+  // one teacher code per teacher, kept in this browser: the same code covers every homework they set
+  const myTC = () => store.get('gc.teach.tc', '');
+
+  const tcParts = c => { const m = TC_ONE.exec(String(c || '').trim()); return m ? { t: m[1].toLowerCase(), k: m[2].toLowerCase() } : null; };
+  const signInBox = () => { const c = myTC(), nm = store.get('gc.teach.name', '');
+    return c && nm ? `<div class="panel t-tc is-in"><p>✓ Signed in as <b>${esc(nm)}</b> with teacher code <b class="t-tcode">${esc(c)}</b>. Every homework you set goes to this code.</p><button type="button" class="chip" data-t="tcchange">Use a different code</button></div>`
+      : `<div class="panel t-tc"><h2><i>0</i>Type your teacher code</h2><p>You got it by email. It starts with <b>QT1-</b>. You only do this once on each device.</p><div class="t-link"><input id="tcUse" type="text" placeholder="QT1-…" spellcheck="false" autocomplete="off" aria-label="Your teacher code" value="${esc(c)}"><button type="button" class="btn small" data-t="tcsave">Save my code</button></div><p class="t-msg" id="tcUseMsg"></p></div>`; };
+  async function saveTC(v, msgEl) {
+    const p = tcParts(v); if (!p) { msgEl.innerHTML = '<b class="t-warn">That is not a teacher code. It looks like QT1- then two groups of letters and numbers.</b>'; return false; }
+    msgEl.textContent = 'Checking…';
+    try { const j = await apiGet({ a: 'who', t: p.t, k: p.k });
+      if (j && j.ok) { store.set('gc.teach.tc', `QT1-${p.t}-${p.k}`); store.set('gc.teach.name', j.name || ''); return true; }
+      msgEl.innerHTML = `<b class="t-warn">${j && j.err === 'wrong teacher code' ? 'The second half of the code is wrong. Copy it again from the email.' : 'This code is not on the list. Copy it again from the email, or ask for a new one.'}</b>`; }
+    catch (e) { msgEl.innerHTML = '<b class="t-warn">Could not check the code. Check the internet connection and try again.</b>'; }
+    return false;
+  }
   async function copy(text, btn) {
     let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (e) { }
     if (!ok) { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e) { } t.remove(); }
     if (btn) { const was = btn.dataset.label || btn.textContent; btn.dataset.label = was; btn.textContent = ok ? 'Copied ✓' : 'Select and copy it'; setTimeout(() => { if (btn.isConnected) btn.textContent = was; }, 1800); }
+    return ok;
   }
   // a question reference is "lecture~kind~index"; it resolves to the card item revise.js understands
   const ref = it => `${it.src}~${it.k}~${it.i}`;
@@ -42,12 +67,15 @@
   const marksOf = it => it.k === 'n' || it.k === 'q' ? it.q.k : 1;
   const qText = it => GC.plain(it.q.q).replace(/\s+/g, ' ').trim();
   const isMC = it => it.k === 'c' || (it.k === 'lt' && it.q.o);
-  // read the result of an answered card off the page: [marks scored, marks available, extra (the option picked)]
+  // read the result of an answered card off the page: [marks scored, marks available, extra, what they wrote]
+  // extra: the option picked (multiple choice), 's' (looked at the answer first), or 'p' + one 0/1 per mark-scheme point (written)
   function readCard(el, it) {
     const res = el.dataset.res, m = marksOf(it);
     if (isMC(it)) { const btns = $$('.opts button', el), pick = btns.findIndex(b => b.classList.contains('is-wrong')); return [res === '1' ? 1 : 0, 1, res === '1' ? it.q.a : pick]; }
-    if (it.k === 'q' && res !== 's') { const hits = $$('.fb .pts li.hit', el).length; return [Math.min(m, hits), m, '']; }
-    return [res === '1' ? m : 0, m, res === 's' ? 's' : ''];
+    if (it.k === 'q' && res !== 's') { const li = $$('.fb .pts li', el), hit = li.map(x => x.classList.contains('hit') ? 1 : 0);
+      return [Math.min(m, hit.reduce((a, b) => a + b, 0)), m, 'p' + hit.join(''), (($('textarea', el) || {}).value || '').trim().slice(0, 600)]; }
+    const typed = it.k === 'n' ? ((($('.q-in input', el) || {}).value) || '').trim().slice(0, 40) : '';
+    return [res === '1' ? m : 0, m, res === 's' ? 's' : '', typed];
   }
 
   /* ---------- the little tab bar shared by Tracker pages ---------- */
@@ -121,37 +149,64 @@
     const P = readHW(code); document.title = 'Homework · Quilio';
     if (!P) { v.innerHTML = `<div class="page cr"><div class="panel cr-empty"><h2>This homework link is broken</h2><p>Part of the link is missing. Copy the whole link from your teacher again.</p><a class="btn" href="#chemistry">Go to the lectures ${ARROW}</a></div></div>`; return; }
     document.title = P.t + ' · Quilio';
-    const KEY = 'gc.hw.' + P.id, S = store.get(KEY, null) || { start: Date.now(), r: {} }; if (!S.start) S.start = Date.now(); store.set(KEY, S);
+    const KEY = 'gc.hw.' + P.id, S = store.get(KEY, null) || { r: {} };
     const due = P.due, late = due && today() > due;
     v.innerHTML = `<div class="page cr hw"><header class="hw-head panel"><p class="kicker">Homework${P.cl ? ' · ' + esc(P.cl) : ''}${P.by ? ' · from ' + esc(P.by) : ''}</p><h1>${esc(P.t)}</h1>
       <div class="hw-meta">${due ? `<span class="hw-due${late ? ' is-late' : ''}">${late ? 'Was due' : 'Due'} ${fmtDay(due)}</span>` : ''}<span>${plural(P.it.length, 'question')}</span><span>about ${Math.max(5, Math.round(P.it.length * 2.5))} min</span></div>
-      <p class="hw-how">Answer every question. Your <b>first try</b> is what counts, but you can keep trying afterwards to learn. At the end you get a <b>completion code</b>: hand it in where your teacher asked.</p>
-      <div class="hw-bar" aria-hidden="true"><i></i></div><p class="hw-count" aria-live="polite"></p></header>
-      <div id="hwBody"><p class="cr-wait">Loading the questions…</p></div><div id="hwEnd"></div></div>`;
-    const items = await resolve(P.it); if (!$('#hwBody')) return;
-    HW = { P, S, KEY, items };
+      <p class="hw-how">Answer every question. Your <b>first try</b> is what counts, but you can keep trying afterwards to learn. ${P.sy && SYNC() ? 'When you have answered them all, press <b>Hand in</b>: your teacher gets your results straight away.' : 'When you have answered them all, press <b>Hand in</b>. Your code is copied for you: paste it as your answer on Google Classroom.'}</p>
+      <div id="hwWho"></div><div class="hw-bar" aria-hidden="true"><i></i></div><p class="hw-count" aria-live="polite"></p></header>
+      <div id="hwBody"></div><div id="hwEnd"></div></div>`;
+    HW = { P, S, KEY, items: null };
+    if (!S.name) { hwWho(true); return; }
+    hwWho(false); await hwLoad();
+  }
+  // the student's name comes first, so Hand in is one press at the end
+  function hwWho(ask) {
+    const box = $('#hwWho'); if (!box || !HW) return; const { S } = HW;
+    box.innerHTML = ask ? `<div class="hw-who is-ask"><label for="hwName"><b>Your name</b>, as your teacher knows you</label><div class="t-link"><input id="hwName" type="text" autocomplete="name" placeholder="e.g. Semin Cheon" value="${esc(S.name || store.get('gc.name', ''))}"><button type="button" class="btn" data-hw="start">${S.name ? 'Save' : 'Start the homework'} ${ARROW}</button></div></div>`
+      : `<div class="hw-who"><span>👤 Answering as <b>${esc(S.name)}</b></span><button type="button" class="chip" data-hw="rename">Not you? Change the name</button></div>`;
+    if (ask) setTimeout(() => { const i = $('#hwName'); if (i && !i.value) i.focus(); }, 30);
+  }
+  async function hwStart() {
+    const i = $('#hwName'), name = ((i && i.value) || '').trim(); if (!name) { if (i) { i.focus(); i.classList.add('is-bad'); } return; }
+    const { S } = HW, changed = S.name && S.name !== name; S.name = name; store.set('gc.name', name);
+    if (!S.start) S.start = Date.now(); store.set(HW.KEY, S); hwWho(false);
+    if (!HW.items) await hwLoad(); else if (changed && S.code) { S.code = ''; S.sent = ''; store.set(HW.KEY, S); hwTally(); }
+  }
+  async function hwLoad() {
+    const { P, S } = HW; $('#hwBody').innerHTML = '<p class="cr-wait">Loading the questions…</p>';
+    const items = await resolve(P.it); if (!$('#hwBody') || !HW) return; HW.items = items;
     $('#hwBody').innerHTML = `<div class="quiz">${items.map((it, n) => it ? `<div class="hw-item" data-n="${n}">${RV.card(it, 'Q' + (n + 1))}${S.r[n] ? `<p class="hw-first">First try saved: ${S.r[n][0]} of ${S.r[n][1]} ${S.r[n][1] === 1 ? 'mark' : 'marks'}</p>` : ''}</div>` : `<div class="panel cr-miss">Q${n + 1}: this question is no longer on Quilio. Skip it.</div>`).join('')}</div>`;
     hwTally();
   }
   function hwTally() {
-    if (!HW || !$('#hwBody')) return; const { P, S, items } = HW, total = items.filter(Boolean).length, done = Object.keys(S.r).length;
+    if (!HW || !HW.items || !$('#hwBody')) return; const { P, S, items } = HW, total = items.filter(Boolean).length, done = Object.keys(S.r).length;
     $('.hw-bar i').style.width = pc(done, total) + '%'; $('.hw-count').innerHTML = `<b>${done}</b> of ${total} answered`;
     const end = $('#hwEnd'); if (done < total) { end.innerHTML = ''; return; }
     const got = Object.values(S.r).reduce((a, r) => a + r[0], 0), max = Object.values(S.r).reduce((a, r) => a + r[1], 0);
     if (!S.fin) { S.fin = Date.now(); store.set(HW.KEY, S); }
-    const name = S.name || store.get('gc.name', '');
-    end.innerHTML = `<section class="hw-end panel"><p class="kicker">All done</p><h2>${got} out of ${max} <small>(${pc(got, max)}%)</small></h2><p>Time taken: ${mins((S.fin - S.start) / 1000)}.</p>
-      <label class="hw-name">Your name, as your teacher knows you<input id="hwName" type="text" autocomplete="name" value="${esc(name)}" placeholder="e.g. Semin Cheon"></label>
-      <button type="button" class="btn" data-hw="code">Get my completion code ${ARROW}</button><div id="hwCode">${S.code ? codeBox(S.code) : ''}</div>
+    end.innerHTML = `<section class="hw-end panel"><p class="kicker">All done</p><h2>${got} out of ${max} <small>(${pc(got, max)}%)</small></h2><p>Time taken: ${mins((S.fin - S.start) / 1000)} · as <b>${esc(S.name)}</b>.</p>
+      <button type="button" class="btn hw-handin" data-hw="code">Hand in my homework ${ARROW}</button><div id="hwSend">${S.sent ? sentBox() : ''}</div><div id="hwCode">${S.code ? codeBox(S.code) : ''}</div>
       ${got < max ? `<p class="hw-next">The ones you got wrong are now in your <a href="#mistakes">Mistakes notebook</a>, ready to try again.</p>` : ''}</section>`;
   }
-  const codeBox = c => `<div class="hw-code"><p>Your completion code. Copy it and hand it in, for example as a private comment on the Google Classroom assignment.</p><code>${esc(c)}</code><div class="hw-code-btns"><button type="button" class="btn small" data-hw="copy">Copy code</button></div></div>`;
+  const sentBox = () => `<div class="hw-sent"><b>Handed in ✓</b><span>Your teacher can see your results now. You can close this page.</span></div>`;
+  const codeBox = (c, copied) => HW && HW.P.sy && SYNC() ? `<div class="hw-code"><p>Backup code. You only need this if your teacher asks for it.</p><code>${esc(c)}</code><div class="hw-code-btns"><button type="button" class="btn small" data-hw="copy">Copy code</button></div></div>`
+    : `<div class="hw-code hw-paste"><p class="hw-big">${copied ? '✓ Your code is copied.' : 'Copy your code with the button below.'}</p>
+      <ol class="hw-steps"><li>Go back to <b>Google Classroom</b>.</li><li>Click in the <b>answer box</b> under the question.</li><li>Press <kbd>Ctrl</kbd> + <kbd>V</kbd> (on a Mac <kbd>⌘</kbd> + <kbd>V</kbd>) to paste it.</li><li>Press <b>Turn in</b>. Done! 🎉</li></ol>
+      <code>${esc(c)}</code><div class="hw-code-btns"><button type="button" class="btn small" data-hw="copy">${copied ? 'Copy it again' : 'Copy my code'}</button></div></div>`;
   function makeCode() {
-    const { P, S, items } = HW, name = ($('#hwName').value || '').trim(); if (!name) { $('#hwName').focus(); $('#hwName').classList.add('is-bad'); return; }
-    store.set('gc.name', name); S.name = name;
+    const { P, S, items } = HW, name = S.name; if (!name) { hwWho(true); $('#hwWho').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const body = { h: P.id, ti: P.t, cl: P.cl || '', due: P.due || '', n: name, s: Math.round((S.fin - S.start) / 1000), f: Math.round(S.fin / 60000), it: P.it, r: items.map((it, n) => S.r[n] || null) };
     const data = b64(JSON.stringify(body)); S.code = `QH1.${data}.${sum4(data)}`; store.set(HW.KEY, S);
-    $('#hwCode').innerHTML = codeBox(S.code); copy(S.code);
+    if (P.sy && SYNC()) { $('#hwCode').innerHTML = codeBox(S.code); sendCode(); }
+    else copy(S.code).then(ok => { $('#hwCode').innerHTML = codeBox(S.code, ok); $('#hwCode').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  }
+  async function sendCode() {
+    const { P, S } = HW, box = $('#hwSend'); if (!box) return; box.innerHTML = '<p class="hw-sending">Handing in…</p>';
+    const got = Object.values(S.r).reduce((a, r) => a + r[0], 0);
+    let ok = false; try { const j = await apiPost({ t: 'sub', h: P.id, n: S.name, sc: got, code: S.code }); ok = !!(j && j.ok); } catch (e) { }
+    if (ok) { S.sent = S.code; store.set(HW.KEY, S); }
+    if ($('#hwSend')) $('#hwSend').innerHTML = ok ? sentBox() : `<div class="hw-sent is-bad"><b>Could not hand it in</b><span>Check the internet connection and try again. If it still fails, copy the code below and give it to your teacher.</span><button type="button" class="btn small" data-hw="resend">Try again</button></div>`;
   }
   // answers in a homework card: keep the first try
   view.addEventListener('rv-answer', e => {
@@ -170,8 +225,9 @@
     if (!T.stage) T.stage = (STAGE_ORDER().find(S => S.id === 'igcse') || STAGE_ORDER()[0]).id;
     const prof = store.get('gc.teach.me', {});
     v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers'])}${teachNav('teach')}
-      <header class="page-head"><p class="kicker">For teachers · no sign-up</p><h1>Set homework in three steps</h1><p>Pick the lectures, choose the questions, and send one link. Students answer on any device and hand back a code; paste the codes into <a href="#teach-results">Class results</a> to see the whole class.</p></header>
+      <header class="page-head"><p class="kicker">For teachers · no sign-up</p><h1>Set homework in three steps</h1><p>Pick the lectures, choose the questions, and send one link. ${SYNC() ? 'Students answer on any device and press Hand in. You get one <b>teacher code</b>: type it into <a href="#teach-results">Class results</a> to see the whole class.' : 'Students answer on any device and hand back a code; paste the codes into <a href="#teach-results">Class results</a> to see the whole class.'}</p></header>
       ${tutBtn(0, 'How to choose questions, send the link on Google Classroom, collect the codes and read the results. Every click explained.')}
+      ${SYNC() ? signInBox() : ''}
       <ol class="t-steps">
         <li class="panel t-step"><h2><i>1</i>Choose the lectures</h2>
           <div class="filterbar"><input id="tSearch" type="search" placeholder="Search lectures" aria-label="Search lectures" autocomplete="off" value="${esc(T.q)}">${STAGE_ORDER().map(S => `<button type="button" class="chip${T.stage === S.id ? ' is-on' : ''}" data-t="stage" data-v="${S.id}">${S.label}</button>`).join('')}</div>
@@ -186,7 +242,7 @@
             <label>Due date<input id="tDue" type="date" min="${today()}"></label></div>
           <button type="button" class="btn" data-t="make">Make the homework link ${ARROW}</button><div id="tOut"></div></li></ol>
       ${myHW().length ? `<section class="t-mine"><h2>Homework you have set</h2><p class="sub">Saved in this browser.</p><div class="t-mine-list">${myHW().slice().reverse().map(h => `<div class="panel t-mine-row"><div><b>${esc(h.P.t)}</b><small>${h.P.cl ? esc(h.P.cl) + ' · ' : ''}${plural(h.P.it.length, 'question')}${h.P.due ? ' · due ' + fmtDay(h.P.due) : ''}</small></div><button type="button" class="chip" data-t="copylink" data-id="${h.P.id}">Copy link</button><a class="chip" href="#teach-results" data-t="results" data-id="${h.P.id}">Results</a><button type="button" class="chip" data-t="print" data-id="${h.P.id}">Print</button></div>`).join('')}</div></section>` : ''}
-      <details class="panel t-help"><summary>How does it work without accounts?</summary><p>The homework link holds the whole homework, so there is nothing to set up. When a student finishes, Quilio gives them a completion code that holds their answers and time. They hand the code in (a private comment on the Google Classroom assignment works well). You paste all the codes into <b>Class results</b>, and Quilio shows the class at a glance and every question's results. Nothing is stored on a server. The code is checked for tampering, but it is not exam-proof security: use it for homework, not for tests that count.</p></details></div>`;
+      ${SYNC() ? `<details class="panel t-help"><summary>How does it work?</summary><p>Your teacher code keeps your homework together. The homework link holds the questions, so students need no accounts. When a student presses Hand in, their answers, score and time are saved to one Google Sheet under your homework. You type your teacher code into <b>Class results</b> to see every class, every homework and every student's report. It is not exam-proof security: use it for homework and practice, not for tests that count.</p></details>` : `<details class="panel t-help"><summary>How does it work without accounts?</summary><p>The homework link holds the whole homework, so there is nothing to set up. When a student finishes, Quilio gives them a completion code that holds their answers and time. They hand the code in (a private comment on the Google Classroom assignment works well). You paste all the codes into <b>Class results</b>, and Quilio shows the class at a glance and every question's results. Nothing is stored on a server. The code is checked for tampering, but it is not exam-proof security: use it for homework, not for tests that count.</p></details>`}</div>`;
     renderLec(); await renderQ();
     if (!store.get('gc.tut.auto', 0)) { store.set('gc.tut.auto', 1); setTimeout(() => { if (location.hash === '#teach' && !$('.tut')) openTut(0); }, 600); }
   }
@@ -219,13 +275,26 @@
       const out = []; let more = true; while (out.length < T.n && more) { more = false; pools.forEach(p => { if (p.length && out.length < T.n) { out.push(p.shift()); more = true; } }); } refs = out.map(ref); }
     const Ls = [...T.lec].map(id => GC.BY[id]), t = $('#tTitle').value.trim() || (Ls.length === 1 ? `${Ls[0].stage.label} ${Ls[0].code} ${Ls[0].title}` : `${Ls[0].stage.label} ${Ls[0].code} to ${Ls[Ls.length - 1].code}`) + ' homework';
     const P = { v: 1, id: rid(), t, by: $('#tBy').value.trim(), cl: $('#tClass').value.trim(), due: $('#tDue').value || '', it: refs };
-    store.set('gc.teach.me', { by: P.by, cl: P.cl }); const mine = myHW(); mine.push({ P, made: Date.now() }); store.set('gc.teach.hw', mine.slice(-60));
+    let tc = '', regErr = '';
+    if (SYNC()) { const tp = tcParts(myTC());
+      if (!tp || !store.get('gc.teach.name', '')) { $('#tOut').innerHTML = '<p class="t-err">First type your teacher code at the top of this page (step 0), then press this button again.</p>'; const t0 = $('#tcUse'); if (t0) { t0.scrollIntoView({ behavior: 'smooth', block: 'center' }); t0.focus(); } return; }
+      $('#tOut').innerHTML = '<p class="cr-wait">Making the homework…</p>'; P.id = rid() + rid();
+      try { const j = await apiPost({ t: 'reg', h: P.id, tid: tp.t, k: tp.k, ti: P.t, cl: P.cl, by: P.by, due: P.due, it: P.it });
+        if (j && j.ok) { P.sy = 1; tc = myTC(); } else regErr = j && j.err === 'wrong teacher code' ? 'Your saved teacher code is not right any more. Press “Use a different code” at the top and type it again.' : ''; } catch (e) { } }
+    store.set('gc.teach.me', { by: P.by, cl: P.cl }); const mine = myHW(); mine.push({ P, made: Date.now(), tc }); store.set('gc.teach.hw', mine.slice(-60));
     const link = hwLink(P), share = 'https://classroom.google.com/share?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(P.t);
     $('#tOut').innerHTML = `<div class="t-done"><p class="kicker">Ready ✓</p><h3>${esc(P.t)}</h3><p>${plural(refs.length, 'question')}${P.due ? ' · due ' + fmtDay(P.due) : ''}. Send this link to your class:</p>
       <div class="t-link"><input type="text" readonly value="${esc(link)}" aria-label="Homework link"><button type="button" class="btn small" data-t="copyout">Copy link</button></div>
       <div class="t-share"><a class="btn small ghost" href="${esc(share)}" target="_blank" rel="noopener">Share to Google Classroom</a><a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener">Preview as a student</a><button type="button" class="btn small ghost" data-t="print" data-id="${P.id}">Print a paper copy</button></div>
-      <p class="t-tell">Tell the class: <i>“Do the questions, then hand in your completion code as a private comment.”</i> Then open <a href="#teach-results">Class results</a>.</p></div>`;
+      ${tc ? `<p class="t-tell">Tell the class: <i>“Do the questions and press <b>Hand in</b> at the end.”</i> Their results arrive by themselves.</p>
+        <p class="t-tell">To see them, open <a href="#teach-results">Class results</a> and type your teacher code. This homework will be under <b>${esc(P.cl || 'No class name')}</b>.</p>`
+      : `<div class="t-howto"><h4>Post it on Google Classroom as a <u>Question</u></h4>
+          <ol class="do"><li>Press <b>Share to Google Classroom</b>, choose your class, then choose <b>Ask question</b> (or in Classroom: <b>Create → Question</b>, type <b>Short answer</b>).</li>
+          <li>Paste this as the question (it has the link in it):<div class="say"><span>${esc(qText2(P, link))}</span><button type="button" class="btn small" data-t="copyq">Copy the question text</button></div></li>
+          <li>Students do the homework, press <b>Hand in</b>, and paste their code as their answer.</li>
+          <li>To see the results: in Classroom open the question, go to <b>Student answers</b>, press <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>Ctrl</kbd>+<kbd>C</kbd>, and paste it all into <a href="#teach-results">Class results</a>. One paste for the whole class.</li></ol></div>${SYNC() ? `<p class="t-err">${regErr || 'The results hand-in could not be reached, so this homework uses completion codes instead.'}</p>` : ''}`}</div>`;
   }
+  const qText2 = (P, link) => `${P.t}: open this link, type your name, answer every question, then press Hand in. Paste the code you get as your answer here and press Turn in. ${link}`;
   async function printHW(id) { const h = myHW().find(x => x.P.id === id); if (!h) return; const items = (await resolve(h.P.it)).filter(Boolean); printSheet(h.P.t, `${h.P.cl ? h.P.cl + ' · ' : ''}${plural(items.length, 'question')}${h.P.due ? ' · due ' + fmtDay(h.P.due) : ''}${h.P.by ? ' · ' + h.P.by : ''}`, items); }
 
   /* =====================================================================
@@ -237,26 +306,170 @@
       try { const o = JSON.parse(unb64(d)); if (sum4(d) !== s) { bad.push(o.n || '?'); return; } out.push(o); } catch (e) { bad.push('?'); } });
     return { out, bad, found: (text.match(/QH1\./g) || []).length };
   }
+  /* ---------- Class results: teacher code → classes → homework → report ---------- */
+  let RC = null, pendingOpen = null; // RC: { name, hw: [...] } from the last fetch or the pasted codes
   function vResults(v) {
     document.title = 'Class results · Quilio';
-    const mine = myHW(), saved = store.get('gc.teach.codes', '');
+    const saved = store.get('gc.teach.codes', ''), tc = myTC();
     v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers', 'Class results'])}${teachNav('teach-results')}
-      <header class="page-head"><p class="kicker">For teachers</p><h1>Class results</h1><p>Paste every completion code your students handed in. You can paste a whole column from a spreadsheet or all the Classroom comments at once: Quilio finds the codes in the text.</p></header>
+      <header class="page-head"><p class="kicker">For teachers</p><h1>Class results</h1><p>${SYNC() ? 'Type the <b>teacher code</b> from your email. You will see all your classes, every homework you set, and each student’s report.' : 'Copy everything from the question’s <b>Student answers</b> page on Google Classroom (<kbd>Ctrl</kbd>+<kbd>A</kbd>, <kbd>Ctrl</kbd>+<kbd>C</kbd>) and paste it below. Quilio picks out the codes and ignores the rest. Everything you paste stays here, so you can open any old homework again.'}</p></header>
+      ${SYNC() ? `<div class="panel t-open"><label for="rcIn">Your teacher code</label><div class="t-link"><input id="rcIn" type="text" placeholder="QT1-…" spellcheck="false" autocomplete="off" value="${esc(tc)}"><button type="button" class="btn" data-r="open">Open my classes ${ARROW}</button></div><p class="t-msg" id="rcMsg"></p></div><div id="rcOut"></div>` : ''}
+      ${SYNC() ? '<details class="panel t-alt"><summary>Some students gave you a completion code (QH1.…) instead? Paste those here</summary>' : ''}
       ${tutBtn(6, 'How to collect the codes from Google Classroom or a Google Form, and what every part of the results means.')}
-      <div class="panel t-paste"><textarea id="rsIn" placeholder="Paste the codes here (they start with QH1.)" spellcheck="false">${esc(saved)}</textarea><div class="t-paste-row"><button type="button" class="btn" data-r="go">Show the results ${ARROW}</button><button type="button" class="chip" data-r="clear">Clear</button><span id="rsMsg" class="t-msg"></span></div></div>
-      <div id="rsOut"></div></div>`;
-    if (saved) showResults();
+      ${SYNC() ? `<div class="t-paste"><textarea id="rsIn" placeholder="Paste the codes here (they start with QH1.)" spellcheck="false">${esc(saved)}</textarea><div class="t-paste-row"><button type="button" class="btn" data-r="go">Show the results ${ARROW}</button><button type="button" class="chip" data-r="clear">Clear</button><span id="rsMsg" class="t-msg"></span></div></div></details><div id="rsOut"></div>`
+      : `<div class="panel t-paste t-paste-big"><label for="rsIn"><b>Paste here</b> <span>click in the box, then <kbd>Ctrl</kbd>+<kbd>V</kbd> (on a Mac <kbd>⌘</kbd>+<kbd>V</kbd>)</span></label><textarea id="rsIn" placeholder="On Google Classroom: open the question → Student answers → Ctrl+A → Ctrl+C. Then paste here." spellcheck="false"></textarea><div class="t-paste-row"><button type="button" class="btn" data-r="add">Add to my results ${ARROW}</button><span id="rsMsg" class="t-msg" aria-live="polite"></span><button type="button" class="chip t-forget" data-r="forget">Forget everything</button></div></div><div id="rcOut"></div>`}</div>`;
+    if (SYNC() && tcParts(tc)) openClasses(); else if (!SYNC()) { localClasses(pendingOpen); pendingOpen = null; }
   }
-  async function showResults() {
+  const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  // without the hand-in service, every code the teacher pastes is kept in this browser, so old homework can be opened again
+  const CODE_RE = /QH1\.[A-Za-z0-9_-]+\.[0-9a-f]{4}/g;
+  function bank() { let b = store.get('gc.teach.bank', null); if (!b) { b = [...new Set(String(store.get('gc.teach.codes', '')).match(CODE_RE) || [])]; store.set('gc.teach.bank', b); } return b; }
+  function localClasses(openId) {
+    const { out } = parseCodes(bank().join('\n')), g = {}; out.forEach(o => { (g[o.h] = g[o.h] || []).push(o); });
+    RC = { local: true, name: (store.get('gc.teach.me', {}) || {}).by || '', hw: Object.entries(g).map(([h, list]) => ({ h, ti: list[0].ti, cl: list[0].cl, due: list[0].due, by: '', it: list[0].it, created: new Date(Math.min(...list.map(o => o.f)) * 60000).toISOString(), S: latestPer(list) })) };
+    if (openId && RC.hw.some(x => x.h === openId)) openHW(openId); else drawClasses();
+  }
+  let forgetArmed = false;
+  function addPasted() {
+    const ta = $('#rsIn'), msg = $('#rsMsg'); if (!ta) return; const text = ta.value; if (!text.trim()) { msg.textContent = 'Nothing pasted yet.'; return; }
+    const { out, bad } = parseCodes(text);
+    if (!out.length) { msg.innerHTML = `<b class="t-warn">No codes found in what you pasted.${bad.length ? ` ${plural(bad.length, 'code')} had been changed by hand and left out.` : ' Codes start with QH1.'}</b>`; return; }
+    const b = bank(), have = new Set(b), good = new Set();
+    (text.match(CODE_RE) || []).forEach(c => { const [, d, s2] = c.split('.'); if (sum4(d) === s2) good.add(c); });
+    const added = [...good].filter(c => !have.has(c)); store.set('gc.teach.bank', b.concat(added)); ta.value = '';
+    const hws = [...new Set(out.map(o => o.h))], names = new Set(out.map(o => o.n.trim().toLowerCase()));
+    msg.innerHTML = `✓ ${added.length ? `Added ${plural(added.length, 'new code')}` : 'Nothing new: these were already here'} · ${plural(names.size, 'student')}${bad.length ? ` · <b class="t-warn">${plural(bad.length, 'code')} changed by hand, left out</b>` : ''}`;
+    localClasses(hws.length === 1 ? hws[0] : null);
+  }
+  const dmy = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  function latestPer(out) { const m = new Map(); out.forEach(o => { const k = o.n.trim().toLowerCase(), was = m.get(k); if (!was || o.f > was.f) m.set(k, o); }); return [...m.values()]; }
+  async function openClasses() {
+    const box = $('#rcOut'), msg = $('#rcMsg'); if (!box) return; const p = tcParts($('#rcIn').value);
+    if (!p) { msg.innerHTML = '<b class="t-warn">That is not a teacher code. It looks like QT1- then two groups of letters and numbers. Copy it from your email.</b>'; box.innerHTML = ''; return; }
+    msg.textContent = 'Opening your classes…'; let j = null;
+    try { j = await apiGet({ a: 'get', t: p.t, k: p.k }); } catch (e) { msg.innerHTML = '<b class="t-warn">Could not reach the results. Check the internet connection and try again.</b>'; return; }
+    if (!j || !j.ok) { msg.innerHTML = `<b class="t-warn">${j && j.err === 'wrong teacher code' ? 'The second half of the code is wrong. Copy it again from the email.' : 'This teacher code is not on the list. Copy it again from the email.'}</b>`; box.innerHTML = ''; return; }
+    store.set('gc.teach.tc', `QT1-${p.t}-${p.k}`); store.set('gc.teach.name', j.name || '');
+    RC = { name: j.name || '', hw: (j.hw || []).map(h => { const { out } = parseCodes((h.codes || []).join('\n')); return Object.assign({}, h, { S: latestPer(out) }); }) };
+    msg.textContent = ''; drawClasses();
+  }
+  async function drawClasses() {
+    const box = $('#rcOut'); if (!box || !RC) return; const hw = RC.hw.slice().sort((a, b) => String(b.created).localeCompare(String(a.created)));
+    // class average for each homework (needs the questions' marks)
+    await Promise.all(hw.map(async h => { if (h.avg != null || !h.S.length) return; const items = await resolve(h.S[0].it), max = items.reduce((a, it) => a + (it ? marksOf(it) : 0), 0);
+      h.avg = Math.round(h.S.reduce((a, o) => a + pc(o.r.reduce((x, r) => x + (r ? r[0] : 0), 0), max), 0) / h.S.length); }));
+    const cls = {}; hw.forEach(h => { const c = (h.cl || '').trim() || 'No class name'; (cls[c] = cls[c] || []).push(h); });
+    const names = Object.keys(cls).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+    if (RC.local && !hw.length) { box.innerHTML = '<div class="panel cr-empty"><h2>No results yet</h2><p>When your students have answered on Google Classroom, copy their answers and paste them in the box above. Each homework then appears here, sorted by class.</p></div>'; return; }
+    box.innerHTML = `<div class="rc-hello"><h2>${RC.local ? 'Your homework' : `Hello${RC.name ? ', ' + esc(RC.name) : ''} 👋`}</h2><p>${hw.length ? `${pl(names.length, 'class', 'classes')} · ${pl(hw.length, 'homework', 'homework')}. <b>Press a homework</b> to see its report.` : 'You have not set any homework with this code yet. Go to <a href="#teach">Set homework</a> to make your first one.'}</p>${RC.local ? '' : '<button type="button" class="chip" data-r="open">↻ Refresh</button>'}</div>
+      <div class="rc-classes">${names.map(c => `<section class="panel rc-class"><header><h3>${esc(c)}</h3><span>${pl(cls[c].length, 'homework', 'homework')}</span></header>
+        <ul class="rc-hw">${cls[c].map(h => `<li><button type="button" class="rc-row" data-r="hwopen" data-v="${esc(h.h)}"><span class="rc-t"><b>${esc(h.ti || 'Homework')}</b><small>${RC.local ? 'First hand-in' : 'Set'} ${dmy(h.created)}${h.due ? ' · due ' + fmtDay(h.due) : ''}</small></span>
+          <span class="rc-n">${h.S.length ? plural(h.S.length, 'student') + ' handed in' : 'No one yet'}</span>${h.S.length ? `<span class="r-pcb ${h.avg >= 70 ? 'ok' : h.avg >= 40 ? 'mid' : 'no'}">${h.avg}%</span>` : '<span class="r-pcb none">–</span>'}<span class="rc-go">Open report ${ARROW}</span></button></li>`).join('')}</ul></section>`).join('')}</div>`;
+  }
+  async function openHW(id) {
+    const box = $('#rcOut'), h = RC && RC.hw.find(x => x.h === id); if (!box || !h) return;
+    const P = { v: 1, id: h.h, t: h.ti, by: h.by || '', cl: h.cl || '', due: h.due || '', it: h.it || [] }; if (!RC.local) P.sy = 1;
+    box.innerHTML = `<div class="rc-bar"><button type="button" class="chip" data-r="back">← All my classes</button><div><b>${esc(h.ti || 'Homework')}</b><small>${esc(h.cl || 'No class name')} · ${RC.local ? 'first hand-in' : 'set'} ${dmy(h.created)}${h.due ? ' · due ' + fmtDay(h.due) : ''}</small></div>${P.it.length ? `<button type="button" class="chip" data-r="hwlink" data-v="${esc(h.h)}">Copy the homework link</button>` : ''}</div><div id="rcRep"></div>`;
+    window.scrollTo({ top: box.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' });
+    if (!h.S.length) { $('#rcRep').innerHTML = '<div class="panel cr-empty"><h2>No one has handed in yet</h2><p>Students press <b>Hand in</b> at the end of the homework, and their results appear here straight away. Press ↻ Refresh on your classes to check again.</p></div>'; return; }
+    await showResults({ out: h.S, box: $('#rcRep') });
+  }
+  /* ---------- detailed report: what each student lost, and the class evaluation ---------- */
+  const L8 = j => String.fromCharCode(65 + j);
+  const short = (t, n) => { t = String(t || ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
+  const ptsOf = r => r && typeof r[2] === 'string' && r[2][0] === 'p' ? r[2].slice(1).split('').map(Number) : null;
+  // every mark a student did not get, with the reason
+  function lostOf(o, items) {
+    const out = [];
+    items.forEach((it, k) => { if (!it) return; const r = o.r[k], m = marksOf(it), q = it.q, tag = `<b>Q${k + 1}</b>`;
+      if (!r) { out.push({ k, m, h: `${tag} Not answered <em>−${m}</em>` }); return; }
+      if (r[0] >= r[1]) return; const lost = r[1] - r[0];
+      if (r[2] === 's') { out.push({ k, m: lost, h: `${tag} Looked at the answer before trying <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>` }); return; }
+      if (isMC(it)) { const pick = typeof r[2] === 'number' && r[2] >= 0 ? r[2] : -1;
+        out.push({ k, m: lost, h: `${tag} Chose ${pick >= 0 ? `<b>${L8(pick)}</b> “${il(q.o[pick])}”` : 'the wrong option'}; the answer is <b>${L8(q.a)}</b> “${il(q.o[q.a])}” <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>${q.y ? `<small class="r-why">Why: ${il(q.y)}</small>` : ''}` }); return; }
+      if (it.k === 'n') { const ans = Array.isArray(q.a) ? q.a[0] : q.a;
+        out.push({ k, m: lost, h: `${tag} Calculation: ${r[3] ? `wrote <b>${esc(r[3])}</b>` : 'wrong answer'}; the answer is <b>${esc(String(ans))}</b> <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>` }); return; }
+      if (it.k === 'q') { const pts = ptsOf(r), miss = pts ? q.p.filter((p, j) => !pts[j]).map(p => il(p[0])) : [];
+        out.push({ k, m: lost, h: `${tag} Written answer: ${r[0]} of ${r[1]} <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>${miss.length ? `<span class="r-miss">Missed: ${miss.map(x => `<i>${x}</i>`).join('')}</span>` : pts ? '' : '<small>(This code is from before mark-scheme points were recorded.)</small>'}${r[3] ? `<blockquote class="r-ans">${esc(short(r[3], 400))}</blockquote>` : ''}` }); return; }
+      out.push({ k, m: lost, h: `${tag} <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>` }); });
+    return out;
+  }
+  function studentsHtml(rows, items, max, got, med, late) {
+    return `<section class="r-stu"><div class="r-head"><h2>Each student</h2><p class="sub">Open a name to see exactly where every mark went.</p></div>
+      ${rows.map(o => { const L = lostOf(o, items), p = pc(got(o), max), fast = med && o.s < med * 0.4, slow = med && o.s > med * 2;
+        return `<details class="panel r-st"><summary><b>${esc(o.n)}</b><span class="r-pcb ${p >= 70 ? 'ok' : p >= 40 ? 'mid' : 'no'}">${p}%</span><span>${got(o)}/${max}</span><span>${mins(o.s)}${fast ? ' <em class="r-flag">very quick</em>' : slow ? ' <em class="r-flag">long</em>' : ''}</span>${late(o) ? '<em class="r-late">late</em>' : ''}<span class="r-lostn">${L.length ? `lost ${L.reduce((a, x) => a + x.m, 0)} ${L.reduce((a, x) => a + x.m, 0) === 1 ? 'mark' : 'marks'}` : 'full marks'}</span></summary>
+          ${L.length ? `<ul class="r-lost">${L.map(x => `<li>${x.h}</li>`).join('')}</ul>` : '<p class="r-note">Every mark scored. 🎉</p>'}
+          <p class="r-note">Handed in ${new Date(o.f * 60000).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · time taken ${mins(o.s)}${med ? ` (class median ${mins(med)})` : ''}.</p></details>`; }).join('')}</section>`;
+  }
+  function evalHtml(S, items, Q, max, got, late, med) {
+    if (!S.length) return '';
+    const ps = S.map(o => pc(got(o), max)).sort((a, b) => a - b), n = ps.length, mean = Math.round(ps.reduce((a, b) => a + b, 0) / n), median = n % 2 ? ps[n >> 1] : Math.round((ps[n / 2 - 1] + ps[n / 2]) / 2);
+    const sd = Math.round(Math.sqrt(ps.reduce((a, b) => a + (b - mean) ** 2, 0) / n)), names = f => S.filter(f).map(o => esc(o.n));
+    const band = [names(o => pc(got(o), max) >= 80), names(o => pc(got(o), max) >= 50 && pc(got(o), max) < 80), names(o => pc(got(o), max) < 50)];
+    // by question type (marks-weighted)
+    const byK = {}; Q.forEach(x => { if (!x) return; const k = x.it.k === 'lt' ? 'c' : x.it.k, m = marksOf(x.it), b = byK[k] = byK[k] || { got: 0, max: 0 }; S.forEach(o => { const r = o.r[x.k]; b.max += m; b.got += r ? r[0] : 0; }); });
+    const kinds = Object.entries(byK).map(([k, b]) => [k, pc(b.got, b.max)]).sort((a, b) => b[1] - a[1]);
+    // by lecture
+    const byL = {}; Q.forEach(x => { if (!x) return; const m = marksOf(x.it), b = byL[x.it.src] = byL[x.it.src] || { got: 0, max: 0 }; S.forEach(o => { const r = o.r[x.k]; b.max += m; b.got += r ? r[0] : 0; }); });
+    const lecs = Object.entries(byL).map(([id, b]) => [id, pc(b.got, b.max)]).sort((a, b) => a[1] - b[1]);
+    // hardest questions and what went wrong
+    const hard = Q.filter(x => x && x.p < 60).sort((a, b) => a.p - b.p).slice(0, 4);
+    const hardHtml = hard.map(x => { const q = x.it.q, t = esc(short(qText(x.it), 110));
+      if (x.picks) { const w = x.picks.map((c, j) => [c, j]).filter(([c, j]) => j !== q.a && c).sort((a, b) => b[0] - a[0])[0];
+        return `<li><b>Q${x.k + 1}</b> (${x.p}% right) ${t}${w ? `<span>${plural(w[0], 'student')} chose <b>${L8(w[1])}</b> “${il(q.o[w[1]])}” instead of <b>${L8(q.a)}</b> “${il(q.o[q.a])}”. ${q.y ? 'Key idea: ' + il(q.y) : ''}</span>` : ''}</li>`; }
+      if (x.it.k === 'q') { const miss = q.p.map((p, j) => [p[0], S.filter(o => { const b = ptsOf(o.r[x.k]); return b && !b[j]; }).length]).filter(z => z[1]).sort((a, b) => b[1] - a[1]);
+        return `<li><b>Q${x.k + 1}</b> (${x.p}% of the marks) ${t}${miss.length ? `<span>Most missed point: “${il(miss[0][0])}” (${plural(miss[0][1], 'student')}).</span>` : ''}</li>`; }
+      if (x.it.k === 'n') { const wr = {}; S.forEach(o => { const r = o.r[x.k]; if (r && r[0] < r[1] && r[3]) wr[r[3]] = (wr[r[3]] || 0) + 1; }); const top = Object.entries(wr).sort((a, b) => b[1] - a[1])[0];
+        return `<li><b>Q${x.k + 1}</b> (${x.p}% of the marks) ${t}<span>Answer: <b>${esc(String(Array.isArray(q.a) ? q.a[0] : q.a))}</b>.${top && top[1] > 1 ? ` ${top[1]} students wrote <b>${esc(top[0])}</b>: look for a shared slip in the method.` : ''}</span></li>`; }
+      return `<li><b>Q${x.k + 1}</b> (${x.p}%) ${t}</li>`; }).join('');
+    // mark-scheme points missed across the written questions
+    const missAll = []; Q.forEach(x => { if (!x || x.it.k !== 'q') return; x.it.q.p.forEach((p, j) => { const had = S.filter(o => ptsOf(o.r[x.k])), c = had.filter(o => !ptsOf(o.r[x.k])[j]).length; if (had.length && c) missAll.push([x.k, p[0], c, had.length]); }); });
+    missAll.sort((a, b) => b[2] / b[3] - a[2] / a[3]);
+    // time
+    const ts = S.map(o => o.s).sort((a, b) => a - b), rushed = names(o => med && o.s < med * 0.4 && pc(got(o), max) < mean), stuck = names(o => med && o.s > med * 1.8 && pc(got(o), max) < 50);
+    const peek = S.filter(o => o.r.some(r => r && r[2] === 's')), lateN = names(late), none = names(o => o.r.some(r => !r));
+    const KN = { c: 'multiple choice', n: 'calculations', q: 'written answers' };
+    const verdict = mean >= 80 ? 'The class has this topic secure.' : mean >= 60 ? 'Most of the class understands the topic, with some clear gaps to close.' : mean >= 40 ? 'Understanding is patchy: a good part of the class needs the key ideas again.' : 'Most of the class has not got hold of this topic yet; reteach it before moving on.';
+    const spread = sd >= 25 ? 'Scores are very spread out, so the class is working at quite different levels.' : sd >= 12 ? 'Scores are moderately spread.' : 'Scores are close together: the class is at a similar level.';
+    const steps = [];
+    if (lecs.length && lecs[0][1] < 60) steps.push(`Reteach <b>${GC.BY[lecs[0][0]].stage.label} ${GC.BY[lecs[0][0]].code} ${esc(GC.BY[lecs[0][0]].title)}</b> (${lecs[0][1]}% of the marks).`);
+    if (hard[0]) steps.push(`Go through <b>Q${hard[0].k + 1}</b> together and ask why the wrong answer looks right.`);
+    if (missAll[0]) steps.push(`Model a full-mark answer for Q${missAll[0][0] + 1}, showing the point “${il(missAll[0][1])}”.`);
+    if (kinds.length > 1 && kinds[kinds.length - 1][1] < 60 && kinds[0][1] - kinds[kinds.length - 1][1] >= 10) steps.push(`Practise <b>${KN[kinds[kinds.length - 1][0]]}</b>: the weakest question type (${kinds[kinds.length - 1][1]}%).`);
+    if (band[2].length) steps.push(`Check in with ${band[2].join(', ')}.`);
+    if (band[0].length && band[0].length < n) steps.push(`Give ${band[0].join(', ')} a harder follow-up (for example the next lecture's questions).`);
+    if (rushed.length) steps.push(`${rushed.join(', ')} finished very quickly with a below-average score: ask them to slow down and read each question twice.`);
+    const follow = Q.filter(x => x && x.p < 60).map(x => ref(x.it));
+    return `<section class="panel r-eval"><p class="kicker">Overall class evaluation</p><h2>${verdict}</h2>
+      <p>${plural(n, 'student')} handed in. Class average <b>${mean}%</b>, median <b>${median}%</b>, range <b>${ps[0]}%</b> to <b>${ps[n - 1]}%</b>. ${spread}</p>
+      <div class="r-bands"><div class="ok"><b>${band[0].length}</b><span>secure (80%+)</span><small>${band[0].join(', ') || '–'}</small></div><div class="mid"><b>${band[1].length}</b><span>developing (50–79%)</span><small>${band[1].join(', ') || '–'}</small></div><div class="no"><b>${band[2].length}</b><span>need support (below 50%)</span><small>${band[2].join(', ') || '–'}</small></div></div>
+      ${kinds.length ? `<h3>By question type</h3><p>${kinds.map(([k, p]) => `${KN[k]} <b>${p}%</b>`).join(' · ')}.${kinds.length > 1 ? (kinds[0][1] - kinds[kinds.length - 1][1] < 10 ? ' About the same across the question types.' : ` Strongest: ${KN[kinds[0][0]]}. Weakest: ${KN[kinds[kinds.length - 1][0]]}.`) : ''}</p>` : ''}
+      ${lecs.length > 1 ? `<h3>By lecture</h3><p>${lecs.map(([id, p]) => `${GC.BY[id].stage.label} ${GC.BY[id].code} ${esc(GC.BY[id].title)} <b>${p}%</b>`).join(' · ')}</p>` : ''}
+      ${hardHtml ? `<h3>Where the class lost the most marks</h3><ul class="r-hard">${hardHtml}</ul>` : '<h3>Where the class lost marks</h3><p>No question fell below 60%. 👏</p>'}
+      ${missAll.length ? `<h3>Mark-scheme points most often missed</h3><ul class="r-hard">${missAll.slice(0, 4).map(([k, t, c, h]) => `<li><b>Q${k + 1}</b> “${il(t)}”: missed by ${c} of ${h}</li>`).join('')}</ul>` : ''}
+      <h3>Time</h3><p>Median time <b>${mins(med)}</b>; fastest ${mins(ts[0])}, slowest ${mins(ts[ts.length - 1])}.${stuck.length ? ` ${stuck.join(', ')} spent a long time and still scored below 50%: they may be stuck rather than careless.` : ''}${peek.length ? ` ${plural(peek.length, 'student')} looked at an answer before trying at least once.` : ''}${lateN.length ? ` Late: ${lateN.join(', ')}.` : ''}${none.length ? ` Left questions unanswered: ${none.join(', ')}.` : ''}</p>
+      ${steps.length ? `<h3>Suggested next steps</h3><ol class="r-steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}
+      ${follow.length ? `<button type="button" class="btn" data-r="follow" data-v="${follow.join(',')}">Set a follow-up on the ${plural(follow.length, 'question')} below 60% ${ARROW}</button>` : ''}</section>`;
+  }
+  async function showResults(given) {
+    if (given) return drawReport(given.out, given.box, given.out.length ? given.out[0].h : null);
     const text = $('#rsIn').value; store.set('gc.teach.codes', text);
-    const { out, bad, found } = parseCodes(text), msg = $('#rsMsg'), box = $('#rsOut');
-    if (!found) { msg.textContent = 'No codes found yet. They start with QH1.'; box.innerHTML = ''; return; }
+    const msg = $('#rsMsg'), box = $('#rsOut'), tcs = [...text.matchAll(TC_RE)], fromTC = [], tcErr = [];
+    if (tcs.length) {
+      if (!SYNC()) tcErr.push('teacher codes need the results hand-in, which is not set up on this site');
+      else { msg.textContent = 'Fetching the results…';
+        await Promise.all(tcs.map(async m => { try { const j = await apiGet({ a: 'get', t: m[1].toLowerCase(), k: m[2].toLowerCase() }); if (j && j.ok) fromTC.push(...(j.codes || [])); else tcErr.push(j && j.err === 'wrong teacher code' ? 'that teacher code is not right; check every character' : 'no homework has been set with that teacher code yet'); } catch (e) { tcErr.push('could not reach the results; check the internet connection'); } })); } }
+    const { out, bad, found } = parseCodes(text + '\n' + fromTC.join('\n'));
+    if (!found) { msg.innerHTML = tcErr.length ? `<b class="t-warn">${esc(tcErr[0][0].toUpperCase() + tcErr[0].slice(1))}.</b>` : tcs.length ? 'Nobody has handed in yet. Check again later.' : 'No codes found yet. They start with QH1.'; box.innerHTML = ''; return; }
     const groups = {}; out.forEach(o => { (groups[o.h] = groups[o.h] || []).push(o); });
     const ids = Object.keys(groups); if (!RS.hw || !groups[RS.hw]) RS.hw = ids.sort((a, b) => groups[b].length - groups[a].length)[0];
-    msg.innerHTML = `${plural(out.length, 'code')} read${bad.length ? ` · <b class="t-warn">${plural(bad.length, 'code')} edited by hand, left out${bad.filter(n => n !== '?').length ? ': ' + bad.filter(n => n !== '?').map(esc).join(', ') : ''}</b>` : ''}`;
+    msg.innerHTML = `${tcs.length ? `${plural(fromTC.length, 'hand-in')} fetched · <button type="button" class="chip" data-r="go">Refresh</button> · ` : ''}${tcErr.length ? `<b class="t-warn">${esc(tcErr[0])}</b> · ` : ''}${plural(out.length, 'code')} read${bad.length ? ` · <b class="t-warn">${plural(bad.length, 'code')} edited by hand, left out${bad.filter(n => n !== '?').length ? ': ' + bad.filter(n => n !== '?').map(esc).join(', ') : ''}</b>` : ''}`;
+    return drawReport(groups[RS.hw], box, RS.hw, ids, groups);
+  }
+  async function drawReport(list, box, hwId, ids, groups) {
+    ids = ids || [hwId]; groups = groups || { [hwId]: list };
     // latest code per student wins
-    const byName = new Map(); groups[RS.hw].forEach(o => { const k = o.n.trim().toLowerCase(), was = byName.get(k); if (!was || o.f > was.f) byName.set(k, o); });
-    const S = [...byName.values()], P = S[0], items = await resolve(P.it), nQ = items.length;
+    const S = latestPer(list), P = S[0], items = await resolve(P.it), nQ = items.length;
     const got = o => o.r.reduce((a, r) => a + (r ? r[0] : 0), 0), max = items.reduce((a, it) => a + (it ? marksOf(it) : 0), 0);
     const late = o => o.due && new Date(o.f * 60000).toISOString().slice(0, 10) > o.due;
     const avg = S.length ? Math.round(S.reduce((a, o) => a + pc(got(o), max), 0) / S.length) : 0, times = S.map(o => o.s).sort((a, b) => a - b), med = times[times.length >> 1] || 0;
@@ -277,6 +490,7 @@
         <tbody>${rows.map(o => `<tr><th>${esc(o.n)}${late(o) ? ' <em class="r-late">late</em>' : ''}</th><td class="r-score"><b>${pc(got(o), max)}%</b><small>${got(o)}/${max}</small></td><td>${mins(o.s)}</td>${items.map((it, k) => it ? cell(o.r[k], it) : '<td class="c-x">–</td>').join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><th>Class</th><td></td><td></td>${Q.map(x => x ? `<td class="r-pc ${x.p >= 70 ? 'ok' : x.p >= 40 ? 'mid' : 'no'}">${x.p}%</td>` : '<td></td>').join('')}</tr></tfoot></table></div>
         <p class="r-key"><span class="c-ok">✓</span> right first time <span class="c-no">✗</span> wrong (a letter is the option they chose) <span class="c-part">1/3</span> some marks <span class="c-s">👁</span> looked at the answer first</p></section>
+      ${studentsHtml(rows, items, max, got, med, late)}
       <section class="r-qs"><div class="r-head"><h2>Question by question</h2><div class="cr-seg">${[['order', 'In order'], ['hard', 'Hardest first']].map(([k, l]) => `<button type="button" class="chip${RS.qsort === k ? ' is-on' : ''}" data-r="qsort" data-v="${k}">${l}</button>`).join('')}</div></div>
         ${qOrder.map(x => { const L = GC.BY[x.it.src], q = x.it.q, top = x.picks ? x.picks.map((c, j) => [c, j]).filter(([c, j]) => j !== q.a).sort((a, b) => b[0] - a[0])[0] : null;
           return `<article class="panel r-q" id="rq-${x.k}" style="${hue(L)}"><header><b>Q${x.k + 1}</b><span class="tag">${L.stage.label} ${L.code}</span><span class="t-kind k-${x.it.k}">${KIND[x.it.k]}</span><span class="r-qp ${x.p >= 70 ? 'ok' : x.p >= 40 ? 'mid' : 'no'}">${x.p}% ${x.it.k === 'q' ? 'of the marks' : 'right'}</span></header>
@@ -284,7 +498,8 @@
             ${x.picks ? `<ul class="r-opts">${q.o.map((o, j) => `<li class="${j === q.a ? 'is-right' : top && j === top[1] && top[0] ? 'is-trap' : ''}"><span class="r-l">${String.fromCharCode(65 + j)}</span><span class="r-ot">${il(o)}</span><span class="r-bar"><i style="width:${pc(x.picks[j], x.n)}%"></i></span><b>${x.picks[j]}</b></li>`).join('')}</ul>
               ${top && top[0] ? `<p class="r-note"><b>Most common wrong answer: ${String.fromCharCode(65 + top[1])}</b> (${plural(top[0], 'student')}). Worth talking through why it is tempting.</p>` : ''}`
             : x.it.k === 'q' ? `<p class="r-note">Mark scheme points: ${q.p.map(p => il(p[0])).join(' · ')}</p>` : `<p class="r-note">Answer: <b>${esc(String(x.it.k === 'lt' ? q.a : q.a[0]))}</b>. ${x.right} of ${x.n} got it on the first try.</p>`}
-            ${x.peeked ? `<p class="r-note r-peek">👁 ${plural(x.peeked, 'student')} looked at the working before answering.</p>` : ''}</article>`; }).join('')}</section>`;
+            ${x.peeked ? `<p class="r-note r-peek">👁 ${plural(x.peeked, 'student')} looked at the working before answering.</p>` : ''}</article>`; }).join('')}</section>
+      ${evalHtml(S, items, Q, max, got, late, med)}`;
     RS.data = { S: rows, items, max, got, P, late };
   }
   function csv() {
@@ -298,20 +513,28 @@
   view.addEventListener('click', async e => {
     const b = e.target.closest('[data-mk],[data-hw],[data-t],[data-r]'); if (!b) return;
     if (b.dataset.mk) { const a = b.dataset.mk; if (a === 'f') { mkFilter = b.dataset.v; vMistakes(view); } else if (a === 's') { mkStage = b.dataset.v; vMistakes(view); } else if (a === 'print') printMistakes(); return; }
-    if (b.dataset.hw) { if (b.dataset.hw === 'code') makeCode(); else if (b.dataset.hw === 'copy') copy(HW.S.code, b); return; }
+    if (b.dataset.hw) { if (b.dataset.hw === 'start') hwStart(); else if (b.dataset.hw === 'rename') hwWho(true); else if (b.dataset.hw === 'code') makeCode(); else if (b.dataset.hw === 'copy') copy(HW.S.code, b); else if (b.dataset.hw === 'resend') sendCode(); return; }
     if (b.dataset.t) { const a = b.dataset.t;
       if (a === 'stage') { T.stage = b.dataset.v; T.q = ''; $('#tSearch').value = ''; $$('[data-t="stage"]').forEach(x => x.classList.toggle('is-on', x === b)); renderLec(); }
       else if (a === 'unlec') { T.lec.delete(b.dataset.v); renderLec(); renderQ(); }
       else if (a === 'mode') { T.mode = b.dataset.v; $$('[data-t="mode"]').forEach(x => x.classList.toggle('is-on', x === b)); renderQ(); }
       else if (a === 'make') makeHW();
       else if (a === 'copyout') copy($('.t-link input').value, b);
+      else if (a === 'copyq') copy($('.t-howto .say span').textContent, b);
+      else if (a === 'tcsave') { if (await saveTC($('#tcUse').value, $('#tcUseMsg'))) vTeach(view); }
+      else if (a === 'tcchange') { store.set('gc.teach.name', ''); vTeach(view); setTimeout(() => { const t = $('#tcUse'); if (t) { t.select(); t.focus(); } }, 50); }
       else if (a === 'copylink') { const h = myHW().find(x => x.P.id === b.dataset.id); if (h) copy(hwLink(h.P), b); }
-      else if (a === 'results') RS.hw = b.dataset.id;
+      else if (a === 'results') { RS.hw = b.dataset.id; pendingOpen = b.dataset.id; }
       else if (a === 'print') printHW(b.dataset.id);
       return; }
     if (b.dataset.r) { const a = b.dataset.r;
-      if (a === 'go') showResults(); else if (a === 'clear') { $('#rsIn').value = ''; store.set('gc.teach.codes', ''); $('#rsOut').innerHTML = ''; $('#rsMsg').textContent = ''; }
+      if (a === 'open') (RC && RC.local ? localClasses() : openClasses()); else if (a === 'hwopen') openHW(b.dataset.v); else if (a === 'back') { if (RC && RC.local) localClasses(); else drawClasses(); const o = $('#rcOut'); if (o) window.scrollTo({ top: o.getBoundingClientRect().top + scrollY - 90, behavior: 'smooth' }); }
+      else if (a === 'hwlink') { const h = RC && RC.hw.find(x => x.h === b.dataset.v); if (h) copy(hwLink(Object.assign({ v: 1, id: h.h, t: h.ti, by: h.by || '', cl: h.cl || '', due: h.due || '', it: h.it || [] }, RC.local ? {} : { sy: 1 })), b); }
+      else if (a === 'add') addPasted();
+      else if (a === 'forget') { if (!forgetArmed) { forgetArmed = true; b.textContent = `Press again to forget all ${bank().length} codes`; setTimeout(() => { forgetArmed = false; if (b.isConnected) b.textContent = 'Forget everything'; }, 4000); } else { forgetArmed = false; store.set('gc.teach.bank', []); store.set('gc.teach.codes', ''); vResults(view); } }
+      else if (a === 'go') showResults(); else if (a === 'clear') { $('#rsIn').value = ''; store.set('gc.teach.codes', ''); $('#rsOut').innerHTML = ''; $('#rsMsg').textContent = ''; }
       else if (a === 'sort') { RS.sort = b.dataset.v; showResults(); } else if (a === 'qsort') { RS.qsort = b.dataset.v; showResults(); } else if (a === 'hw') { RS.hw = b.dataset.v; showResults(); }
+      else if (a === 'follow') { const refs = b.dataset.v.split(',').filter(Boolean); T.mode = 'pick'; T.pick = new Set(refs); T.lec = new Set(refs.map(r => r.split('~')[0])); T.stage = (GC.BY[refs[0].split('~')[0]] || {}).stage ? GC.BY[refs[0].split('~')[0]].stage.id : T.stage; location.hash = '#teach'; }
       else if (a === 'csv') csv(); else if (a === 'jump') { e.preventDefault(); RS.qsort = 'order'; const t = $('#rq-' + b.dataset.v); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
   });
@@ -319,7 +542,64 @@
     if (t.dataset.t === 'lec') { t.checked ? T.lec.add(t.value) : T.lec.delete(t.value); [...T.pick].forEach(r => { if (!T.lec.has(r.split('~')[0])) T.pick.delete(r); }); renderLec(); renderQ(); }
     else if (t.dataset.t === 'pick') { t.checked ? T.pick.add(t.value) : T.pick.delete(t.value); const n = $('#tPickN'); if (n) n.textContent = T.pick.size; }
     else if (t.id === 'tN') T.n = +t.value; });
+  view.addEventListener('paste', e => { if (e.target.id === 'rsIn' && !SYNC()) setTimeout(addPasted, 30); });
+  view.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const id = e.target.id; if (id === 'rcIn') openClasses(); else if (id === 'tcUse') $('[data-t="tcsave"]').click(); else if (id === 'hwName') hwStart(); });
   view.addEventListener('input', e => { if (e.target.id === 'tSearch') { T.q = e.target.value; renderLec(); } if (e.target.id === 'hwName') e.target.classList.remove('is-bad'); });
+
+
+  /* =====================================================================
+     ADMIN (#teach-admin): make a teacher code for each teacher, ready to email. Not linked from anywhere.
+     ===================================================================== */
+  const SITE = () => location.origin + location.pathname;
+  const mailOf = (nm, code) => ({ subject: 'Your Quilio teacher code', body: `Hello ${nm},
+
+Here is your Quilio teacher code:
+
+${code}
+
+It is yours and stays the same, so please keep it private.
+
+SET HOMEWORK
+1. Open ${SITE()}#teach
+2. Type your teacher code at the top and press "Save my code" (only the first time on each computer).
+3. Tick the lectures, choose the questions, give it a title and class name, and press "Make the homework link".
+4. Send the link to your class (the "Share to Google Classroom" button does it for you).
+Students answer the questions and press "Hand in". That is all they need to do.
+
+SEE THE RESULTS
+1. Open ${SITE()}#teach-results
+2. Type the same teacher code and press "Open my classes".
+3. You will see each class and every homework you set. Press a homework to see every student's score, time, the exact marks they lost, and an overall evaluation of the class.
+
+Any questions, just reply to this email.` });
+  function vAdmin(v) {
+    document.title = 'Teacher codes · Quilio';
+    v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers', 'Teacher codes'])}<header class="page-head"><p class="kicker">Admin</p><h1>Teacher codes</h1><p>Make a teacher code for each teacher and email it to them. Teachers use it to set homework and to see their classes' results.</p></header>
+      ${SYNC() ? `<div class="panel t-tc"><label for="adKey"><b>Admin key</b> (the one you wrote in the Google Sheet script)</label><div class="t-link"><input id="adKey" type="password" autocomplete="off" value="${esc(store.get('gc.admin.key', ''))}"><button type="button" class="btn small ghost" data-ad="list">Show my teachers</button></div><p class="t-msg" id="adMsg"></p></div>
+      <div class="panel t-step"><h2><i>+</i>New teacher</h2><div class="t-form"><label>Teacher's name<input id="adName" type="text" placeholder="e.g. Mr Lee"></label><label>Email<input id="adMail" type="email" placeholder="e.g. lee@school.edu"></label></div><button type="button" class="btn" data-ad="make">Make a teacher code ${ARROW}</button><div id="adOut"></div></div>
+      <section class="ad-list" id="adList"></section>` : '<div class="panel cr-empty"><h2>The results hand-in is not set up</h2><p>Put the Google Apps Script address in js/sync-config.js first.</p></div>'}</div>`;
+    if (SYNC() && store.get('gc.admin.key', '')) adList();
+  }
+  const adMailBtns = (nm, mail, code) => { const m = mailOf(nm, code); return `<a class="btn small" href="mailto:${encodeURIComponent(mail || '')}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}">Write the email</a><button type="button" class="btn small ghost" data-ad="copymail" data-n="${esc(nm)}" data-c="${esc(code)}">Copy the email text</button><button type="button" class="chip" data-ad="copy" data-c="${esc(code)}">Copy code</button>`; };
+  async function adMake() {
+    const ak = $('#adKey').value.trim(), nm = $('#adName').value.trim(), mail = $('#adMail').value.trim(), out = $('#adOut');
+    if (!ak) { out.innerHTML = '<p class="t-err">Type the admin key first.</p>'; return; } if (!nm) { out.innerHTML = '<p class="t-err">Type the teacher’s name.</p>'; return; }
+    store.set('gc.admin.key', ak); out.innerHTML = '<p class="cr-wait">Making the code…</p>';
+    const tid = rid() + rid(), k = rid() + rid(), code = `QT1-${tid}-${k}`; let j = null;
+    try { j = await apiPost({ t: 'addteacher', ak, tid, k, name: nm, email: mail }); } catch (e) { }
+    if (!j || !j.ok) { out.innerHTML = `<p class="t-err">${j && j.err === 'wrong admin key' ? 'The admin key is wrong.' : j && j.err === 'set the admin key' ? 'Set ADMIN_KEY in the Google Sheet script first (then deploy a new version).' : 'Could not reach the Google Sheet. Check the internet connection.'}</p>`; return; }
+    out.innerHTML = `<div class="t-done"><p class="kicker">Ready ✓</p><h3>${esc(nm)}</h3><div class="t-link"><input type="text" readonly value="${code}" aria-label="Teacher code"></div><div class="t-share">${adMailBtns(nm, mail, code)}</div><p class="t-tell">“Write the email” opens your email app with everything filled in. Check it and press send.</p></div>`;
+    $('#adName').value = ''; $('#adMail').value = ''; adList();
+  }
+  async function adList() {
+    const ak = ($('#adKey') || {}).value, box = $('#adList'), msg = $('#adMsg'); if (!ak || !box) return; store.set('gc.admin.key', ak.trim());
+    let j = null; try { j = await apiGet({ a: 'teachers', ak: ak.trim() }); } catch (e) { }
+    if (!j || !j.ok) { msg.innerHTML = `<b class="t-warn">${j && j.err === 'wrong admin key' ? 'The admin key is wrong.' : 'Could not load the teachers.'}</b>`; box.innerHTML = ''; return; }
+    msg.textContent = ''; const T = j.teachers || [];
+    box.innerHTML = `<h2>Your teachers (${T.length})</h2>${T.length ? `<div class="panel r-grid-wrap"><table class="r-grid ad-t"><thead><tr><th>Teacher</th><th>Email</th><th>Teacher code</th><th>Homework</th><th>Hand-ins</th><th></th></tr></thead><tbody>${T.map(t => `<tr><th>${esc(t.name)}</th><td>${esc(t.email || '')}</td><td><code>${esc(t.code)}</code></td><td>${t.hw}</td><td>${t.subs}</td><td class="ad-act">${adMailBtns(t.name, t.email, t.code)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="r-note">No teachers yet. Make the first code above.</p>'}`;
+  }
+  view.addEventListener('click', e => { const b = e.target.closest('[data-ad]'); if (!b) return; const a = b.dataset.ad;
+    if (a === 'make') adMake(); else if (a === 'list') adList(); else if (a === 'copy') copy(b.dataset.c, b); else if (a === 'copymail') { const m = mailOf(b.dataset.n, b.dataset.c); copy(`Subject: ${m.subject}\n\n${m.body}`, b); } });
 
   /* =====================================================================
      MARK SCHEME FEEDBACK: after a written answer is marked, show what examiners look for
@@ -376,7 +656,7 @@
      THE TEACHER TUTORIAL
      ===================================================================== */
   const ui = s => `<span class="ui">${s}</span>`, uil = s => `<span class="ui l">${s}</span>`;
-  const SAY = 'Do the questions in the link. When you finish, Quilio gives you a completion code starting with QH1. Copy it and paste it as a private comment on this assignment. Your first try is what counts.';
+  const SAY = 'Open the link, type your name and answer every question. Then press Hand in: your code is copied for you. Paste it as your answer to this question and press Turn in. Your first try is what counts.';
   const TUT = [
     { t: 'What this does', h: `<h3>Homework in one link, results in one paste</h3><p class="lead">Quilio's teacher tools let you set homework from any lecture, send it as a single link, and see how every student did on every question. There are no accounts, no class lists to type in and nothing to install. It works on laptops, tablets and phones.</p>
       <div class="tut-mock"><div class="tut-flow"><div><span>📚</span><b>1. You pick</b>lectures and questions</div><div><span>🔗</span><b>2. One link</b>made for you</div><div><span>🧑‍🎓</span><b>3. Students answer</b>marked instantly, with mark-scheme feedback</div><div><span>🧾</span><b>4. They hand in a code</b>a private comment on Classroom</div><div><span>📊</span><b>5. You paste the codes</b>class results, question by question</div></div></div>
@@ -453,6 +733,58 @@
       <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
       <p class="lead" style="margin-top:16px">You are ready. Close this tour and start with step 1. 🎉</p>` }
   ];
+  // without the hand-in service: homework goes out as a Classroom Question, and one paste brings back the whole class
+  if (!SYNC()) {
+    const swap0 = (t, o) => { const k = TUT.findIndex(x => x.t === t); if (k >= 0) TUT[k] = o; };
+    swap0('What this does', { t: 'What this does', h: `<h3>Homework in one link, results in one paste</h3><p class="lead">Quilio's teacher tools let you set homework from any lecture, send it as one link on Google Classroom, and see how every student did on every question. No accounts, no class lists and nothing to install. It works on laptops, tablets and phones.</p>
+      <div class="tut-mock"><div class="tut-flow"><div><span>📚</span><b>1. You pick</b>lectures and questions</div><div><span>🔗</span><b>2. One link</b>posted as a Classroom Question</div><div><span>🧑‍🎓</span><b>3. Students answer</b>type their name, answer, press Hand in</div><div><span>📋</span><b>4. They paste their code</b>as their answer on Classroom</div><div><span>📊</span><b>5. You paste once</b>the whole class's report</div></div></div>
+      <h4>What you get</h4><ul class="tips"><li>Every student's score and time, and who handed in late.</li><li>Exactly which marks each student lost and why: the option they chose, the number they wrote, the mark-scheme points they missed.</li><li>The most common mistakes, an overall class evaluation and suggested next steps.</li><li>All your homework, sorted by class, kept in this browser to open again later.</li></ul>
+      <p class="lead" style="margin-top:14px">The whole tour takes about 4 minutes. Use <kbd>→</kbd> and <kbd>←</kbd> on your keyboard, or the buttons below.</p>` });
+    swap0('Sending it on Google Classroom', { t: 'Sending it on Google Classroom', h: `<h3>Sending it through Google Classroom</h3><p class="lead">Post it as a <b>Question</b>, not an assignment: then all the students' answers appear on one page, and you can copy them all at once.</p>
+      <ol class="do"><li>Click ${uil('Share to Google Classroom')}. Classroom opens in a new tab (sign in with your school account if asked).</li>
+        <li>Choose your <b>class</b>, then choose <b>Ask question</b>. Make sure the answer type is <b>Short answer</b>.</li>
+        <li>Paste the question text from the green box (press ${ui('Copy the question text')}): it already has the link in it. Set a due date if you want, then click <b>Ask</b>.</li></ol>
+      <div class="say"><b>Or paste these instructions yourself:</b><span>${esc(SAY)}</span><button type="button" class="btn small" data-tut="copysay">Copy these instructions</button></div>
+      <h4>Prefer to do it by hand?</h4><ol class="do"><li>Click ${ui('Copy link')}.</li><li>In Classroom, click <b>Create → Question</b>, choose <b>Short answer</b>, paste the instructions and the link.</li></ol>` });
+    swap0('What students see', { t: 'What students see', h: `<h3>What your students see</h3><p class="lead">The link opens a homework page with your title, class and due date at the top.</p>
+      <ol class="do"><li>First they type their <b>name</b> and press ${ui('Start the homework')}. The questions appear.</li><li>They answer each question. Each answer is marked straight away, with an explanation. <b>Only their first try counts.</b></li><li>At the end they press ${ui('Hand in my homework')}. Their code is <b>copied automatically</b>.</li><li>They go back to Classroom, paste it in the answer box (<kbd>Ctrl</kbd>+<kbd>V</kbd>) and press <b>Turn in</b>.</li></ol>
+      <ul class="tips"><li>No login and nothing to install. It works on a phone.</li><li>If they close the page halfway, opening the link again on the same device carries on where they stopped.</li><li>Every question they got wrong goes into their Mistakes notebook.</li></ul>` });
+    swap0('Collecting the codes', { t: 'Collecting the codes', h: `<h3>Collecting the results: one paste</h3><ol class="do"><li>In Classroom, open the question and click <b>Student answers</b>. Every student's code is listed on that page.</li><li>Click anywhere on the page, press <kbd>Ctrl</kbd>+<kbd>A</kbd> (select all), then <kbd>Ctrl</kbd>+<kbd>C</kbd> (copy). On a Mac use <kbd>⌘</kbd>.</li><li>Open ${uil('2 · Class results')}, click in the big box and press <kbd>Ctrl</kbd>+<kbd>V</kbd>. That's it.</li></ol>
+      <ul class="tips"><li>Names, dates and other text get copied too. That is fine: Quilio picks out only the codes.</li><li>Late students? Copy and paste the page again later. Quilio adds only the new codes, and if a student hands in twice it keeps the latest.</li><li>Each code already contains the student's name, score, time and every answer.</li></ul>` });
+    swap0('Reading the results', { t: 'Reading the results', show: '.t-paste-big', h: `<h3>Reading the results</h3><ol class="do"><li>After you paste, the report for that homework opens by itself.</li><li>Press ${ui('← All my classes')} to see <b>all your homework</b>, sorted by class, with how many handed in and the class average. Press any homework to open its report again, even weeks later.</li></ol>
+      <h4>What the report shows, top to bottom</h4><ul class="tips"><li><b>Cards</b>: how many handed in, the class average, the typical time, how many were late.</li><li><b>Reteach first</b>: the lectures the class found hardest.</li><li><b>The grid</b>: ✓ right · a letter = the wrong option chosen · 1/3 = some marks · 👁 = looked at the answer first.</li><li><b>Each student</b>: press a name to see their time and every mark they lost, with their written answers.</li><li><b>Question by question</b>: how the class answered each one.</li><li><b>Overall class evaluation</b>: a summary, who needs support, the common mistakes, next steps, and a button to set a follow-up.</li></ul>` });
+    swap0('Questions and limits', { t: 'Questions and limits', h: `<h3>Good to know</h3><ul class="tips">
+      <li><b>Where is the data?</b> Only in Google Classroom (the codes students paste) and in your own browser (the codes you paste into Quilio). Quilio has no server and no database.</li>
+      <li><b>Can I use another computer?</b> Yes: copy the Student answers page again and paste it there. Your homework list is kept in each browser separately.</li>
+      <li><b>Forget everything</b> on Class results deletes the pasted codes from this browser. The codes are still on Classroom.</li>
+      <li><b>Can a student cheat?</b> Codes are checked, and hand-edited ones are rejected, but this is not exam security. Use it for homework and practice, not for tests that count.</li>
+      <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li></ul>
+      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1. 🎉</p>` });
+  }
+  // with the results hand-in switched on, the tour explains the teacher code instead of collecting codes by hand
+  if (SYNC()) {
+    const swap = (t, o) => { const k = TUT.findIndex(x => x.t === t); if (k >= 0) TUT[k] = o; };
+    swap('What this does', { t: 'What this does', h: `<h3>Homework in one link, results in one place</h3><p class="lead">Quilio's teacher tools let you set homework from any lecture, send it as one link, and see how every student did on every question. Students need no accounts and nothing to install. It works on laptops, tablets and phones.</p>
+      <div class="tut-mock"><div class="tut-flow"><div><span>🔑</span><b>0. Your teacher code</b>from your email, typed once</div><div><span>📚</span><b>1. You pick</b>lectures and questions</div><div><span>🔗</span><b>2. One link</b>made for you</div><div><span>🧑‍🎓</span><b>3. Students answer</b>and press Hand in</div><div><span>📊</span><b>4. You open Class results</b>every class, every homework, every student</div></div></div>
+      <h4>What you get</h4><ul class="tips"><li>Your classes, each with every homework you set and how many have handed in.</li><li>For each homework: every student's score and time, the exact marks each one lost and why.</li><li>The most common wrong answers, the mark-scheme points the class missed, and an overall evaluation with next steps.</li></ul>
+      <p class="lead" style="margin-top:14px">The whole tour takes about 4 minutes. Use <kbd>→</kbd> and <kbd>←</kbd> on your keyboard, or the buttons below.</p>` });
+    swap('What students see', { t: 'What students see', h: `<h3>What your students see</h3><p class="lead">The link opens a homework page with your title, class and due date at the top, and a progress bar that fills as they go.</p>
+      <ol class="do"><li>They answer each question. Each answer is marked straight away, with an explanation.</li><li><b>Only their first try counts.</b> They can keep trying afterwards to learn.</li><li>At the end they type their name and press ${ui('Hand in my homework →')}.</li><li>They see <b>Handed in ✓</b>. That is all: their results are already with you.</li></ol>
+      <ul class="tips"><li>No login and nothing to install. It works on a phone.</li><li>If they close the page halfway, opening the link again on the same device carries on where they stopped.</li><li>Every question they got wrong goes into their Mistakes notebook, ready to try again.</li></ul>` });
+    swap('Collecting the codes', { t: 'Your teacher code', h: `<h3>Your teacher code</h3><p class="lead">Your teacher code came by email. It looks like <code>QT1-ab12cd34ef56-gh78ij90kl12</code>. It is yours, it never changes, and it keeps your classes separate from other teachers'.</p>
+      <ol class="do"><li>On ${uil('1 · Set homework')}, type it in the box at the top (step 0) and press ${ui('Save my code')}. You do this once on each computer.</li><li>Every homework you make from then on is saved under your code.</li><li>On ${uil('2 · Class results')}, type the same code and press ${ui('Open my classes →')}.</li></ol>
+      <ul class="tips"><li>Keep it private: anyone with your code can see your students' results.</li><li>Lost it? Ask whoever emailed it to you to send it again.</li></ul>` });
+    swap('Questions and limits', { t: 'Questions and limits', h: `<h3>Good to know</h3><ul class="tips">
+      <li><b>Where are the results kept?</b> In one Google Sheet run by the person who gave you your teacher code. Each hand-in stores the student's name, score and answers. Only someone with your teacher code (or the Sheet's owner) can see your classes.</li>
+      <li><b>Can I use another computer?</b> Yes. Type your teacher code on that computer too. Your classes, homework and reports are all there.</li>
+      <li><b>A student says they handed in, but I can't see it.</b> Press ↻ Refresh. If it is still missing, ask them to open the link again on the same device and press Hand in again; if their internet failed, they can give you the backup code (QH1.…) shown under it, and you paste it in the box at the bottom of Class results.</li>
+      <li><b>Can a student cheat?</b> Results are checked, but this is not exam security: a student could ask a friend or redo it on another device. Use it for homework and practice, not for tests that count.</li>
+      <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working and stays in your class list.</li>
+      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
+      <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 0. 🎉</p>` });
+    swap('Reading the results', { t: 'Reading the results', show: '.t-open', h: `<h3>Reading the results</h3><ol class="do"><li>Open ${uil('2 · Class results')} and type your teacher code. You see <b>Hello, your name</b> and a box for each class.</li><li>Inside each class is every homework you set, newest first, with how many handed in and the class average.</li><li>Press a homework. Its report opens. Press ${ui('← All my classes')} to go back, and ${ui('↻ Refresh')} to fetch new hand-ins.</li></ol>
+      <h4>What the report shows, top to bottom</h4><ul class="tips"><li><b>Cards</b>: how many handed in, the class average, the typical time, how many were late.</li><li><b>Reteach first</b>: the lectures the class found hardest.</li><li><b>The grid</b>: ✓ right · a letter = the wrong option chosen · 1/3 = some marks · 👁 = looked at the answer first.</li><li><b>Each student</b>: press a name to see every mark they lost: the option they chose, the number they wrote, or the mark-scheme points they missed, with their written answer.</li><li><b>Question by question</b>: how the class answered each one.</li><li><b>Overall class evaluation</b>: a summary, who needs support, the common mistakes, and suggested next steps, with a button to set a follow-up on the questions below 60%.</li></ul>` });
+  }
   let tutAt = 0;
   function openTut(at) {
     tutAt = at || 0; const done = new Set(store.get('gc.tut.seen', []));
@@ -480,7 +812,7 @@
   const tutBtn = (at, sub) => `<button type="button" class="t-tut-btn" data-tutopen="${at || 0}"><span class="pl"><svg viewBox="0 0 24 24" fill="#0a2440" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="tx"><small>New here? Start with this</small><b>Watch the step-by-step tutorial</b><span>${sub}</span></span><span class="dur">10 short steps · 4 min</span></button>`;
   document.addEventListener('click', e => { const b = e.target.closest('[data-tutopen]'); if (b) openTut(+b.dataset.tutopen); });
 
-  window.Classroom = { teach: (v, h) => h === 'teach-results' ? vResults(v) : vTeach(v), hw: vHW, mistakes: vMistakes, leave: () => { HW = null; } };
+  window.Classroom = { teach: (v, h) => h === 'teach-results' ? vResults(v) : h === 'teach-admin' ? vAdmin(v) : vTeach(v), hw: vHW, mistakes: vMistakes, leave: () => { HW = null; } };
   // the router may have run before this file loaded: if the address is one of these pages, show it now
   if (/^#(teach|teach-results|mistakes|hw=)/.test(location.hash) && GC.IDX) window.dispatchEvent(new HashChangeEvent('hashchange'));
 })();
