@@ -483,7 +483,7 @@ await Promise.all(topics.map(t => fetch(`site/extra/${t.id}.json?v=2`).then(r =>
 await Promise.all([fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json() : null).then(d => { if (d) { SYLLABUS = d.objectives || []; SUBTOPICS = d.subtopics || null; } }).catch(() => { }),
   ...topics.map(t => fetch(`site/extra2/${t.id}.json?v=1`).then(r => r.ok ? r.json() : null).then(d => { if (d && d.topic === t.id) EXTRA2[t.id] = d; }).catch(() => { }))]);
 mergeExtra();
-try { const m = await import('./tools.js?v=3'); TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
+try { const m = await import('./tools.js?v=4'); TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
 stagePick();
 $('#tabs').innerHTML = `<a href="#biology" data-tier="core" style="--hue:var(--ch0)">Core</a><a href="#biology" data-tier="extended" style="--hue:var(--ch2)">Extended</a>`;
 document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-tier], #stagePick [data-tier]'); if (!t) return; S = loadState(); S.prefs.tier = t.dataset.tier; saveState(S); if (location.hash === '#biology') { e.preventDefault(); route(); } });

@@ -58,13 +58,19 @@ export function createTools(ctx) {
   const SAFE_ID = /^[\w.:-]{1,120}$/;
   function cleanImport(d) {
     const num = v => (Number.isFinite(+v) ? +v : 0);
-    const walk = (v, depth) => {
-      if (depth > 8) return null;
-      if (Array.isArray(v)) return v.map(x => walk(x, depth + 1));
-      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) { if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue; o[k] = walk(x, depth + 1); } return o; }
+    // numbers stay numbers wherever they are; text can never carry markup (< > " become look-alike characters)
+    const NUM = new Set(['score', 'max', 'minutes', 'started', 'finished', 'paper', 'best', 'last', 'tries', 'at', 'due', 'ease', 'interval', 'reps', 'lapses', 'doneAt', 'marks', 'mark', 'total', 'percent', 'seconds', 'count', 'n', 'time', 'points', 'level', 'year']);
+    const walk = (v, depth, key) => {
+      if (depth > 10) return null;
+      if (Array.isArray(v)) return v.map(x => walk(x, depth + 1, key === 'ticks' ? 'ticks' : ''));
+      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) { if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue; o[k] = walk(x, depth + 1, key === 'marks' || key === 'ticks' ? key : k); } return o; }
+      if (key === 'ticks' || key === 'marks' || NUM.has(key)) return typeof v === 'boolean' ? v : (v == null ? v : num(v));
+      if (typeof v === 'string') return v.replace(/</g, '‹').replace(/>/g, '›').replace(/"/g, '”');
+      if (typeof v === 'number') return Number.isFinite(v) ? v : 0;
       return v;
     };
-    for (const k of Object.keys(d)) d[k] = walk(d[k], 0);
+    for (const k of Object.keys(d)) d[k] = walk(d[k], 0, k === 'last' ? '' : k);   // the top-level 'last' is a lesson id
+    if (d.last != null && !SAFE_ID.test(String(d.last))) d.last = null;
     d.attempts = (Array.isArray(d.attempts) ? d.attempts : []).filter(a => a && SAFE_ID.test(String(a.id))).map(a => { for (const f of ['score', 'max', 'minutes', 'started', 'finished', 'paper']) if (a[f] != null) a[f] = num(a[f]); return a; });
     if (Array.isArray(d.tasks)) d.tasks = d.tasks.filter(t => t && SAFE_ID.test(String(t.id || 'x'))).map(t => { if (t.href != null && !/^#[\w./:=-]*$/.test(String(t.href))) delete t.href; if (t.topicId != null && !SAFE_ID.test(String(t.topicId))) delete t.topicId; return t; });
     for (const key of ['read', 'mistakes', 'reviews', 'diagrams']) if (d[key] && typeof d[key] === 'object' && !Array.isArray(d[key])) for (const id of Object.keys(d[key])) if (!SAFE_ID.test(id)) delete d[key][id];
@@ -365,7 +371,7 @@ export function createTools(ctx) {
     const root = paint('diagrams', [['', 'Diagrams']], `${head('Label the syllabus diagrams', 'Diagrams', `${list.length} labelled diagrams of the structures the 0610 syllabus asks you to identify. Study one with its labels, then hide them and test yourself: reveal them one by one, type them, or pick them from a list.`)}
       <div class="filterbar"><input type="search" id="dgQ" placeholder="Find a diagram" aria-label="Find a diagram" autocomplete="off"><select id="dgT" class="pr-select" aria-label="Topic"><option value="">All topics</option>${tops.map(t => `<option value="${t.id}">${t.n} · ${esc(t.name)}</option>`).join('')}</select><span class="seg" role="group" aria-label="Show" id="dgF">${[['', 'All'], ['new', 'Not tried'], ['part', 'Not yet 100%'], ['full', '100%']].map(([v, n], i) => `<button type="button" data-v="${v}" class="${i ? '' : 'is-on'}" aria-pressed="${!i}">${n}</button>`).join('')}</span><span class="hm-note" id="dgN" aria-live="polite"></span></div>
       <p class="hm-note">${full} of ${list.length} labelled perfectly.</p>
-      <div class="cards bt-dgrid">${list.map(d => { const t = TOPIC[d.topicId], r = rec[d.key], n = visibleLabels(d, ext()).length; return `<a class="lcard panel bt-dcard" href="${R('diagrams', d.key)}" style="${hue(t)}" data-key="${d.key}" data-t="${d.topicId}" data-s="${!r ? 'new' : r.best === 100 ? 'full' : 'part'}" data-q="${esc((d.name + ' ' + d.description + ' ' + (t ? t.name : '')).toLowerCase())}"><div class="bt-thumb" aria-hidden="true">${renderGisDiagram(d, { hidden: true, extended: ext() })}</div><div class="lcard-top"><span class="kicker">Topic ${t ? t.n : ''}</span>${d.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}${r ? `<span class="code-chip${r.best === 100 ? ' bt-full' : ''}">Best ${r.best}%</span>` : ''}</div><h3>${esc(d.name)}</h3><div class="lcard-foot"><span>${plural(n, 'label')}</span><span>${esc(t ? t.name : '')}</span></div></a>`; }).join('')}</div>`);
+      <div class="cards bt-dgrid">${list.map(d => { const t = TOPIC[d.topicId], r = rec[d.key], n = visibleLabels(d, ext()).length; return `<a class="lcard panel bt-dcard" href="${R('diagrams', d.key)}" style="${hue(t)}" data-key="${d.key}" data-t="${d.topicId}" data-s="${!r ? 'new' : r.best === 100 ? 'full' : 'part'}" data-q="${esc((d.name + ' ' + d.description + ' ' + (t ? t.name : '')).toLowerCase())}"><div class="bt-thumb" aria-hidden="true">${renderGisDiagram(d, { hidden: true, extended: ext() })}</div><div class="lcard-top"><span class="kicker">Topic ${t ? t.n : ''}</span>${d.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}${r ? `<span class="code-chip${r.best === 100 ? ' bt-full' : ''}">Best ${Number(r.best) || 0}%</span>` : ''}</div><h3>${esc(d.name)}</h3><div class="lcard-foot"><span>${plural(n, 'label')}</span><span>${esc(t ? t.name : '')}</span></div></a>`; }).join('')}</div>`);
     const f = { q: '', t: '', s: '' };
     const apply = () => { let n = 0; $$('.bt-dcard', root).forEach(c => { const show = (!f.q || c.dataset.q.includes(f.q)) && (!f.t || c.dataset.t === f.t) && (!f.s || c.dataset.s === f.s || (f.s === 'part' && c.dataset.s !== 'full')); c.hidden = !show; if (show) n++; }); $('#dgN', root).textContent = plural(n, 'diagram'); };
     $('#dgQ', root).addEventListener('input', e => { f.q = e.target.value.trim().toLowerCase(); apply(); });
@@ -584,7 +590,7 @@ export function createTools(ctx) {
       </section>
       <div id="plBody"></div>`);
     const body = $('#plBody', root);
-    const taskRow = t => `<li class="bt-task${t.done ? ' is-done' : ''}" data-tid="${esc(t.id)}"><label><input type="checkbox" data-task${t.done ? ' checked' : ''}><span>${esc(t.title)}</span></label><span class="bt-min">${t.minutes ? t.minutes + ' min' : ''}</span>${t.href ? `<a class="chip" href="${esc(t.href)}"${t.kind === 'practice' && t.topicId ? ` data-prtopic="${esc(t.topicId)}"` : ''}${t.kind === 'cards' && t.topicId ? ` data-fctopic="${esc(t.topicId)}"` : ''}>Open</a>` : ''}${!t.auto ? `<button type="button" class="chip" data-del aria-label="Remove ${esc(t.title)}">Remove</button>` : ''}</li>`;
+    const taskRow = t => `<li class="bt-task${t.done ? ' is-done' : ''}" data-tid="${esc(t.id)}"><label><input type="checkbox" data-task${t.done ? ' checked' : ''}><span>${esc(t.title)}</span></label><span class="bt-min">${Number(t.minutes) ? Number(t.minutes) + ' min' : ''}</span>${t.href ? `<a class="chip" href="${esc(t.href)}"${t.kind === 'practice' && t.topicId ? ` data-prtopic="${esc(t.topicId)}"` : ''}${t.kind === 'cards' && t.topicId ? ` data-fctopic="${esc(t.topicId)}"` : ''}>Open</a>` : ''}${!t.auto ? `<button type="button" class="chip" data-del aria-label="Remove ${esc(t.title)}">Remove</button>` : ''}</li>`;
     const draw = () => {
       S = L(); const T = S.tasks || [], dated = T.filter(t => isDay(t.date)), undated = T.filter(t => !isDay(t.date));
       const todays = dated.filter(t => t.date === today), missed = dated.filter(t => t.date < today && !t.done), future = dated.filter(t => t.date > today).sort((a, b) => a.date < b.date ? -1 : 1);
