@@ -45,9 +45,20 @@ function loadMarker() {
     store: { get: () => false, set: () => {}, del: () => {} },
     aiCacheKey: () => 'test-cache',
   };
+  const windowObj = { location: { protocol: 'https:' }, EC };
   const sandbox = {
-    window: { location: { protocol: 'https:' }, EC },
-    document: { getElementById: () => null },
+    window: windowObj,
+    document: {
+      getElementById: () => null,
+      createElement: () => ({ style: {}, setAttribute() {}, textContent: '', parentNode: null }),
+      head: {
+        appendChild(el) {
+          const m = /window\["([^"]+)"\]/.exec(String(el && el.textContent || ''));
+          if (m && typeof windowObj[m[1]] === 'function') windowObj[m[1]]({ Wllama: FakeWllama });
+        }
+      },
+      body: { appendChild() {}, removeChild() {} }
+    },
     navigator: { gpu: { requestAdapter: () => Promise.resolve({}) }, userAgent: 'test' },
     localStorage: { setItem: () => {}, getItem: () => null },
     Blob: FakeBlob,
