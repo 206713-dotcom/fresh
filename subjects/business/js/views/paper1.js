@@ -537,6 +537,121 @@
   }
 
   /* ------------------------------------------------------------------ */
+  /* Local AI engine bootstrap                                            */
+  /* The workspace lazy-loads view scripts: on ?open=practice only         */
+  /* paper1.js is fetched, so EC.ai (defined in js/views/ai-marker.js) is   */
+  /* NOT present when this view mounts. Load that engine through the very   */
+  /* same lazy loader app.js uses, then reuse its unchanged Qwen 3 0.6B     */
+  /* GGUF / Cache Storage path — no URL, SHA, cache key, prompt or marking   */
+  /* logic is duplicated or changed here. The model itself is downloaded   */
+  /* only when the student clicks Enable/Load (the engine's own opt-in).   */
+  /* ------------------------------------------------------------------ */
+  var aiEnginePromise = null;
+
+  function aiEngineReady() {
+    return !!(EC.ai && typeof EC.ai.load === "function");
+  }
+
+  function ensureAiEngine() {
+    if (aiEngineReady()) return Promise.resolve(true);
+    if (aiEnginePromise) return aiEnginePromise;
+    if (typeof EC.loadViewScript === "function") {
+      aiEnginePromise = EC.loadViewScript("ai-marker").then(function () {
+        aiEnginePromise = null;
+        if (!aiEngineReady()) throw new Error("The local AI engine did not initialise.");
+        return true;
+      }, function (err) {
+        aiEnginePromise = null;
+        throw err || new Error("Could not load the local AI engine.");
+      });
+      /* A failed preload must not poison later clicks: reusing the rejected
+         promise would make the retry a no-op. Clear it once rejected. */
+      aiEnginePromise["catch"](function () { aiEnginePromise = null; });
+    } else if (typeof EC.ensureView === "function") {
+      /* Older bootstraps expose only the fire-and-forget variant. */
+      EC.ensureView("ai-marker");
+      aiEnginePromise = new Promise(function (resolve, reject) {
+        var tries = 0;
+        var timer = setInterval(function () {
+          if (aiEngineReady()) {
+            clearInterval(timer); aiEnginePromise = null; resolve(true);
+          } else if (++tries >= 120) {
+            clearInterval(timer); aiEnginePromise = null;
+            reject(new Error("The local AI engine did not load. Check your connection and reload."));
+          }
+        }, 100);
+      });
+    } else {
+      return Promise.reject(new Error("The local AI engine is unavailable."));
+    }
+    return aiEnginePromise;
+  }
+
+  function subscribeAi() {
+    if (typeof aiUnsubscribe === "function" || !(EC.ai && typeof EC.ai.onChange === "function")) return;
+    aiUnsubscribe = EC.ai.onChange(function () { refreshEngine(); });
+  }
+
+  function setAiStatus(text) {
+    var host = qs("[data-ai-engine-host]");
+    if (!host) return;
+    var note = host.querySelector("[data-ai-engine-error]");
+    if (!text) {
+      if (note && note.parentNode) note.parentNode.removeChild(note);
+      return;
+    }
+    if (!note) {
+      note = document.createElement("div");
+      note.setAttribute("data-ai-engine-error", "1");
+      note.setAttribute("role", "alert");
+      note.className = "mt-2 px-3 py-2 rounded-xl border text-xs bg-rose-50/80 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200";
+      host.appendChild(note);
+    }
+    note.textContent = text + " You can still submit answers for assessment.";
+  }
+
+  function showAiLoader() {
+    setAiStatus("");
+    var label = qs('[data-action="enable-local-ai"] span');
+    if (label) label.textContent = "Loading local AI…";
+    var host = qs("[data-ai-engine-host]");
+    var note = host && host.querySelector("[data-ai-engine-loading]");
+    if (host && !note) {
+      note = document.createElement("div");
+      note.setAttribute("data-ai-engine-loading", "1");
+      note.setAttribute("role", "status");
+      note.className = "mt-2 px-3 py-2 rounded-xl border text-xs bg-sky-50/80 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200";
+      note.textContent = "Preparing the local AI engine…";
+      host.appendChild(note);
+    }
+  }
+
+  function enableLocalAi() {
+    showAiLoader();
+    ensureAiEngine().then(function () {
+      if (EC.ai && typeof EC.ai.setMode === "function") EC.ai.setMode("local");
+      EC.ai.load();
+      subscribeAi();
+      refreshEngine();
+    }, function (err) {
+      /* Render the engine row first: refreshEngine() replaces its innerHTML. */
+      refreshEngine();
+      setAiStatus((err && err.message) || "Could not load the local AI engine.");
+    });
+  }
+
+  function selectInstantExaminer() {
+    ensureAiEngine().then(function () {
+      if (EC.ai && typeof EC.ai.setMode === "function") EC.ai.setMode("instant");
+      subscribeAi();
+      refreshEngine();
+    }, function (err) {
+      refreshEngine();
+      setAiStatus((err && err.message) || "Could not load the local AI engine.");
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Inline Lucide-style icons (same markup as the original components)  */
   /* ------------------------------------------------------------------ */
   function icon(path, cls) {
@@ -3097,14 +3212,13 @@
       EC.navigate("sections");
     } else if (action === "enable-local-ai") {
       /* Select the local engine, then load the model in place — the original
-         loads it in the background rather than navigating away to AI Marker. */
-      if (EC.ai && typeof EC.ai.setMode === "function") EC.ai.setMode("local");
-      if (EC.ai && typeof EC.ai.load === "function") EC.ai.load();
-      refreshEngine();
+         loads it in the background rather than navigating away to AI Marker.
+         ensureAiEngine() fetches ai-marker.js on the lazy workspace path so
+         this is never a silent no-op when EC.ai is not there yet. */
+      enableLocalAi();
     } else if (action === "instant-examiner") {
       /* This button had no data-action/handler, so it never switched engines. */
-      if (EC.ai && typeof EC.ai.setMode === "function") EC.ai.setMode("instant");
-      refreshEngine();
+      selectInstantExaminer();
     } else if (action === "open-ai-marker") {
       /* Kept only for the optional secondary "Open AI Marker ↗" link. */
       EC.navigate("ai-marker");
@@ -3209,11 +3323,15 @@
     mainEl.addEventListener("click", onClick);
     mainEl.addEventListener("input", onInput);
     mainEl.addEventListener("change", onChange);
-    /* Keep the primary button label/state in sync with the model loader. */
+    /* Keep the primary button label/state in sync with the model loader.
+       The engine may still be loading on the ?open=practice path; when it
+       arrives, subscribe and repaint so the button becomes live. */
     if (typeof aiUnsubscribe === "function") { aiUnsubscribe(); aiUnsubscribe = null; }
-    if (EC.ai && typeof EC.ai.onChange === "function") {
-      aiUnsubscribe = EC.ai.onChange(function () { refreshEngine(); });
-    }
+    subscribeAi();
+    ensureAiEngine().then(function () {
+      subscribeAi();
+      refreshEngine();
+    })["catch"](function () { /* the click handler surfaces a visible error */ });
     /* Escape closes any open dialog and restores background scrolling. */
     if (!window.__p1EscapeBound) {
       window.__p1EscapeBound = true;
@@ -3274,6 +3392,10 @@
     title: "Paper 1",
     render: function (main, params) {
       mainEl = main;
+      /* On the workspace practice path only this view's script is lazy-loaded,
+         so load the (unchanged) local AI engine alongside it. This fetches the
+         engine script only — the model download stays an explicit user action. */
+      ensureAiEngine()["catch"](function () { /* the click handler shows the error */ });
       if (!indexLoaded) {
         return EC.load("paper1-index").then(function (json) {
           installIndex(json);
