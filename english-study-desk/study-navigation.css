@@ -1,0 +1,99 @@
+.skill-paths,
+.poem-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.skill-paths {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  margin-block: 1.5rem;
+}
+
+.skill-path {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--skill-accent, var(--blue));
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+.skill-blue { --skill-accent: #4d82bc; }
+.skill-purple { --skill-accent: #9065b2; }
+.skill-green { --skill-accent: #498875; }
+.skill-amber { --skill-accent: #ae7735; }
+
+.skill-path header,
+.anthology-volume header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.skill-path h2,
+.anthology-volume h2 { margin: 0; }
+.skill-path p { color: var(--muted); }
+.skill-path ul { margin-block: 0 1.25rem; padding-inline-start: 1.25rem; }
+.skill-path li + li { margin-top: .45rem; }
+.skill-path .actions { margin-top: auto; }
+.skill-path li a,
+.skill-path .actions a:not(.primary),
+.anthology-resources a,
+.anthology-volume header a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.anthology-tools {
+  display: grid;
+  grid-template-columns: auto minmax(12rem, 1fr) auto;
+  align-items: end;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--white);
+}
+
+.anthology-tools label { display: grid; gap: .4rem; font-weight: 700; }
+.anthology-tools :is(input, select) {
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .7rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+.anthology-tools .anthology-resources { grid-column: 1 / -1; margin: 0; }
+#poem-count,
+#poem-empty { color: var(--muted); }
+.anthology-volume { margin-block: 1.75rem; }
+.anthology-volume header { justify-content: space-between; }
+
+.poem-cards {
+  list-style: none;
+  padding: 0;
+}
+.poem-cards a {
+  display: grid;
+  align-content: center;
+  gap: .35rem;
+  min-height: 100%;
+  padding: .9rem 1rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--blue);
+  border-radius: .65rem;
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+.poem-cards a:hover { border-color: var(--blue); }
+.poem-cards a:hover strong { text-decoration: underline; }
+.poem-cards span { color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 650px) {
+  .anthology-tools { grid-template-columns: minmax(0, 1fr); }
+}
