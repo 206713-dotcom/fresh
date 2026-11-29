@@ -74,8 +74,25 @@
     return `<div class="q xq" data-src="${it.src}" data-k="${it.k}" data-i="${it.i}">${src}<div class="q-top"><p>${il(q.q)}</p><i>${plural(marks, 'mark')}</i></div>${body}<div class="fb" hidden></div></div>`;
   }
   function reward(it, amount, label) { try { if (window.FreshPoints && it.k !== 'lt') void window.FreshPoints.earn('Chemistry', amount, label, 'practice:' + it.src + ':' + it.k + ':' + it.i); } catch (e) { } }
+  // homework mode: the answer is saved and marked for the teacher, but nothing tells the student whether it was right
+  function quietCard(e, el, it) {
+    const q = it.q, fb = $('.fb', el), o = e.target.closest('[data-o]'), act = e.target.closest('[data-rv]'), a = act && act.dataset.rv;
+    if (el.dataset.res) return; const note = t => { fb.hidden = false; fb.className = 'fb'; fb.innerHTML = t; };
+    let ok = null;
+    if (o && !o.disabled) { const pick = +o.dataset.o; ok = pick === q.a; el.dataset.pick = pick; $$('.opts button', el).forEach(b => { b.disabled = true; }); o.classList.add('is-picked'); }
+    else if (a === 'check' && (it.k === 'n' || it.k === 'lt')) { const inp = $('input', el), v = inp.value;
+      if (isNaN(GC.num(v))) { note('Type a number first, for example 0.25 or 2.4 × 10^3.'); return; }
+      if (it.k === 'n') { const u = GC.num(v); ok = q.a.some(x => { const w = GC.num(x); return Math.abs(u - w) <= Math.abs(w) * 0.011 + 1e-12; }); } else ok = window.LevelTest.isRight(q, v);
+      inp.readOnly = true; act.disabled = true; act.textContent = 'Saved ✓'; }
+    else if (a === 'mark' && it.k === 'q') { const ta = $('textarea', el), txt = ta.value.trim(); if (!txt) { note('Write your answer first.'); return; }
+      const hits = q.p.map(p => GC.hit(GC.norm(txt), p[1])); ok = Math.min(q.k, hits.filter(Boolean).length) === q.k; el.dataset.pts = hits.map(h => h ? 1 : 0).join('');
+      ta.readOnly = true; act.disabled = true; act.textContent = 'Saved ✓'; }
+    if (ok === null) return; fb.hidden = true; el.dataset.res = ok ? '1' : '0'; el.classList.add('is-saved');
+    el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true }));
+  }
   function onCard(e) {
     const el = e.target.closest('.q[data-src]'), it = REG.get(el.dataset.src + '|' + el.dataset.k + '|' + el.dataset.i); if (!it) return;
+    if (el.closest('.hw-quiet')) return quietCard(e, el, it);
     const q = it.q, fb = $('.fb', el), o = e.target.closest('[data-o]'), act = e.target.closest('[data-rv]'), a = act && act.dataset.rv;
     const show = (cls, h) => { fb.hidden = false; fb.className = 'fb' + (cls ? ' ' + cls : ''); fb.innerHTML = h; };
     let ok = null, seen = false;
