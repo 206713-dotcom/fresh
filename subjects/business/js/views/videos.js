@@ -101,6 +101,7 @@
       ".ecv-scenes i{flex:1;background:#243449;border-radius:3px;cursor:pointer;display:block}",
       ".ecv-scenes i[data-cur=\"1\"]{background:#38bdf8}.ecv-scenes i[data-seen=\"1\"]{background:#0e7490}",
       ".ecv-quiz{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,12,24,.9);line-height:1.5;padding:24px}",
+      ".ecv-quiz[hidden]{display:none}",
       ".ecv-quiz-box{width:min(620px,100%);background:#101d31;border:1px solid #2a3f5c;border-radius:16px;padding:20px;text-align:center}",
       ".ecv-quiz-box h4{font-size:17px;margin-bottom:12px}",
       ".ecv-opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border-radius:9px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:12px;cursor:pointer;font-weight:650}",

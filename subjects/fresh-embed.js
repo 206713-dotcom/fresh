@@ -5,12 +5,7 @@
    site's address stays in step. Usage: <script src="fresh-embed.js" data-site="economics|business|games|biology"></script> */
 (function () {
   'use strict';
-  /* Works with a sync or deferred tag: with defer, document.currentScript can
-     be null at execution time, so prefer an explicit id/data attribute. */
-  var me = document.getElementById('fresh-embed-boot') ||
-           document.querySelector('script[src*="fresh-embed.js"]') ||
-           document.currentScript;
-  var site = me && me.getAttribute('data-site');
+  var me = document.currentScript, site = me && me.getAttribute('data-site');
   var base = new URL('./', me.src);   // the subjects/ folder
   var framed = false;
   try { framed = window.top !== window && window.parent.location.origin === location.origin; } catch (e) { framed = false; }

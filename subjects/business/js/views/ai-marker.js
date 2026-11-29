@@ -1329,7 +1329,7 @@
    * cannot truly be aborted: it runs on the main thread. What we CAN guarantee
    * is that the UI, status, busy flag and deterministic fallback always recover
    * from a stall, and that a late resolution is ignored (loadEpoch). */
-  var LOAD_TIMEOUT_MS = 300000;   /* 300 s download / shader-compile budget */
+  var LOAD_TIMEOUT_MS = 1200000;  /* 1200 s download / shader-compile budget */
   var MARK_TIMEOUT_MS = 300000;   /* idle timeout between streamed tokens */
   var REAUDIT_TIMEOUT_MS = 240000; /* per-paragraph re-audit budget */
   var MARK_TOTAL_MS = 150000;      /* absolute cap for one generation (2.5 min) */
@@ -1565,14 +1565,12 @@
     if (clean) body.textContent = clean.slice(0, 2000);
   }
 
-  /* Cache the dynamic-import promise. The import() call lives inside a Function
-   * constructor so browsers that cannot parse import() do not break this file. */
+  /* Cache the dynamic-import promise. The import() call lives in an inline
+   * module script (see dynamicImport) so CSP policies without unsafe-eval work. */
   function loadTransformers() {
     if (transformersPromise) return transformersPromise;
     transformersPromise = new Promise(function (resolve, reject) {
-      var dynImport;
-      try { dynImport = new Function("u", "return import(u)"); }
-      catch (e) { dynImport = function (u) { return import(u); }; }  /* a page CSP without unsafe-eval blocks new Function: use a plain import() */
+      var dynImport = dynamicImport;
       var p;
       try { p = dynImport(TRANSFORMERS_CDN); }
       catch (e) { reject(e); return; }
@@ -1593,11 +1591,23 @@
   var GGUF_CACHED_KEY = "qwen3_gguf_cached_v1";
 
   function dynamicImport(url) {
-    var fn; try { fn = new Function("u", "return import(u)"); } catch (cspErr) { fn = function (u) { return import(u); }; }  /* a page CSP without unsafe-eval blocks new Function: use a plain import() */
-    return fn(url);
+    return new Promise(function (resolve, reject) {
+      var okName = "__ecImportOk" + Math.random().toString(36).slice(2);
+      var errName = "__ecImportErr" + Math.random().toString(36).slice(2);
+      var s = document.createElement("script");
+      function cleanup() {
+        try { delete window[okName]; delete window[errName]; } catch (e) {}
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }
+      window[okName] = function (mod) { cleanup(); resolve(mod); };
+      window[errName] = function () { cleanup(); reject(new Error("module load failed: " + url)); };
+      s.type = "module";
+      s.textContent = "import(" + JSON.stringify(url) + ").then(window[" + JSON.stringify(okName) + "], window[" + JSON.stringify(errName) + "]);";
+      document.head.appendChild(s);
+    });
   }
   function ggufFetch(url) {
-    return fetch(url, { cache: "no-store", signal: (typeof AbortSignal !== "undefined" && AbortSignal.timeout) ? AbortSignal.timeout(180000) : undefined })
+    return fetch(url, { cache: "no-store", signal: (typeof AbortSignal !== "undefined" && AbortSignal.timeout) ? AbortSignal.timeout(600000) : undefined })
       .then(function (r) { if (!r.ok) throw new Error("model download unavailable (" + r.status + ")"); return r; });
   }
   function hexSha256(blob) {
@@ -1631,20 +1641,32 @@
           if (index >= parts.length) return Promise.resolve();
           if (isStale()) return Promise.reject(new Error("load cancelled"));
           var part = parts[index];
-          return (cache ? cache.match(part.url) : Promise.resolve(null)).then(function (cached) {
-            return (cached ? Promise.resolve(cached) : ggufFetch(part.url)).then(function (resp) {
-              return resp.blob().then(function (blob) {
-                return hexSha256(blob).then(function (sum) {
-                  if (sum !== part.hash) {
-                    if (cache) cache["delete"](part.url);
-                    throw new Error("a model file failed verification");
-                  }
-                  if (!cached && cache) { try { cache.put(part.url, new Response(blob))["catch"](function () {}); } catch (e) {} }
-                  blobs.push(blob);
-                  index++;
-                  progressCb({ status: "gguf_progress", progress: index / parts.length, index: index, total: parts.length });
-                  return next();
+          /* Retry a failed download/blob read of the SAME part up to 3 times,
+           * waiting 1 s between attempts before finally throwing. */
+          function fetchPartWithRetry(part, cached) {
+            var attempts = 3;
+            function attempt(n) {
+              return (cached ? Promise.resolve(cached) : ggufFetch(part.url))
+                .then(function (resp) { return resp.blob(); })
+                ["catch"](function (err) {
+                  if (n >= attempts) throw err;
+                  return new Promise(function (r) { setTimeout(r, 1000); }).then(function () { return attempt(n + 1); });
                 });
+            }
+            return attempt(1);
+          }
+          return (cache ? cache.match(part.url) : Promise.resolve(null)).then(function (cached) {
+            return fetchPartWithRetry(part, cached).then(function (blob) {
+              return hexSha256(blob).then(function (sum) {
+                if (sum !== part.hash) {
+                  if (cache) cache["delete"](part.url);
+                  throw new Error("a model file failed verification");
+                }
+                if (!cached && cache) { try { cache.put(part.url, new Response(blob))["catch"](function () {}); } catch (e) {} }
+                blobs.push(blob);
+                index++;
+                progressCb({ status: "gguf_progress", progress: index / parts.length, index: index, total: parts.length });
+                return next();
               });
             });
           });

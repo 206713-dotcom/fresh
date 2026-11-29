@@ -154,6 +154,8 @@
   function LazyPaper2(index) {
     this.sections = Array.isArray(index.sections) ? index.sections : [];
     this.total = index.total || 3000;
+    this.sectionSize = index.sectionSize || 500;
+    this.section = 1;
     this.all = [];
     this.loading = null;
     this.full = false;
@@ -195,7 +197,9 @@
       p2ActiveBank = bank;
       let q = '';
       try { q = String((store.get('biz.pr', {}) || {}).q || ''); } catch (e) { }
-      const first = p2Section(p2InitialSection(idx));
+      const firstNo = p2InitialSection(idx);
+      bank.section = firstNo;
+      const first = p2Section(firstNo);
       return (q.trim() ? first.then(() => bank.loadAll()) : first).then(() => {
         bank.rebuild();
         /* app.js only reads .ok and .json() from the fetch response. */

@@ -73,6 +73,19 @@
     });
   };
   EC.ensureView = ensureView;
+  /* core.js's navigate() calls its PRIVATE render(), which bypasses the lazy
+     wrapper above and falls back to the baked-in overview. Re-apply the same
+     URL update here, then render through the wrapped EC.render so the view
+     script is fetched on first visit and cached thereafter. */
+  EC.navigate = function (name, params) {
+    var query = "?open=" + encodeURIComponent(name);
+    Object.keys(params || {}).forEach(function (k) {
+      query += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+    });
+    try { history.replaceState(null, "", location.pathname + query); }
+    catch (e) { location.search = query; return; }
+    EC.render();
+  };
   document.addEventListener('pointerover', function (e) {
     var t = e.target && e.target.closest && e.target.closest('[data-nav], [data-ec-nav]');
     if (t) ensureView(t.getAttribute('data-nav') || t.getAttribute('data-ec-nav'));
