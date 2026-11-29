@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.672
+A car pulls away, cruises, then brakes to a stop. This velocity time graph tells the whole story.
+
+2
+00:00:06.672 --> 00:00:14.816
+The gradient is the acceleration. At first, the velocity rises four for every two seconds: two metres per second squared.
+
+3
+00:00:14.816 --> 00:00:18.694
+The last stage has gradient minus two: a deceleration.
+
+4
+00:00:18.694 --> 00:00:26.518
+The area underneath is the displacement. This trapezium gives half of six plus fourteen, times eight: eighty metres.
+
+5
+00:00:26.518 --> 00:00:31.782
+Here’s the same journey as a displacement time graph. It levels off at eighty metres.
+
+6
+00:00:31.782 --> 00:00:38.369
+Here, the gradient is the velocity: thirty two metres in four seconds is eight metres per second.
+
+7
+00:00:38.369 --> 00:00:43.143
+At both ends the graph is flat: zero gradient, so the car is at rest.
+
+8
+00:00:43.143 --> 00:00:48.557
+A straight line has two directions. Choose one as positive: here, to the right of O.
+
+9
+00:00:48.557 --> 00:00:52.371
+A particle moves five metres right, then three metres back.
+
+10
+00:00:52.371 --> 00:00:59.129
+Its displacement is plus two metres, measured from the start. Displacement is a vector: it has a sign.
+
+11
+00:00:59.129 --> 00:01:04.713
+But the distance travelled is eight metres. Distance is a scalar, so it’s never negative.
+
+12
+00:01:04.713 --> 00:01:12.303
+Velocity has a sign too. Moving left at four metres per second is a velocity of minus four, but a speed of four.
+
+13
+00:01:12.303 --> 00:01:19.018
+With constant acceleration, the velocity time graph is a straight line, from u to v, over a time t.
+
+14
+00:01:19.018 --> 00:01:25.200
+Its gradient is the acceleration, v minus u over t. So v equals u plus a t.
+
+15
+00:01:25.200 --> 00:01:30.806
+The area is a trapezium, so the displacement s is half of u plus v, times t.
+
+16
+00:01:30.806 --> 00:01:38.438
+Combining them gives s equals u t plus a half a t squared, and v squared equals u squared plus two a s.
+
+17
+00:01:38.438 --> 00:01:45.260
+Each equation leaves out one of s, u, v, a and t. Pick the one without the quantity you don’t need.
+
+18
+00:01:45.260 --> 00:01:53.127
+A car at six metres per second accelerates at two metres per second squared over forty metres. Find its final speed.
+
+19
+00:01:53.127 --> 00:01:59.927
+We know s, u and a, and want v. There’s no t, so use v squared equals u squared plus two a s.
+
+20
+00:01:59.927 --> 00:02:06.813
+Thirty six plus one hundred and sixty is one hundred and ninety six, so v is fourteen metres per second.
+
+21
+00:02:06.813 --> 00:02:10.947
+Your turn. How long did the car take to cover those forty metres?
+
+22
+00:02:17.947 --> 00:02:24.299
+Use v equals u plus a t. Fourteen equals six plus two t, so t is four seconds.
+
+23
+00:02:24.299 --> 00:02:30.715
+A ball is thrown up at fifteen metres per second. With up as positive, gravity makes a minus ten.
+
+24
+00:02:30.715 --> 00:02:37.643
+Its velocity time graph has gradient minus ten. It crosses zero at one and a half seconds: the top.
+
+25
+00:02:37.643 --> 00:02:45.979
+At the top v is zero, so zero equals fifteen squared minus twenty s. The greatest height is eleven point two five metres.
+
+26
+00:02:45.979 --> 00:02:54.209
+A common slip is using plus ten: after two seconds, thirty five metres per second, speeding up as it rises. Impossible.
+
+27
+00:02:54.209 --> 00:02:59.281
+Correctly, v is minus five: the ball is falling at five metres per second.
+
+28
+00:02:59.281 --> 00:03:06.849
+If v is three t squared, the graph curves. The acceleration changes, so the constant acceleration equations fail.
+
+29
+00:03:06.849 --> 00:03:11.836
+A trapezium gives twelve metres: the area under the dashed line, not the curve.
+
+30
+00:03:11.836 --> 00:03:18.935
+Integrate instead: from zero to two, three t squared integrates to eight metres, the area under the curve.
+
+31
+00:03:18.935 --> 00:03:25.671
+Differentiate to go from s to v to a. Integrate to go back, using a starting value for the constant.
+
+32
+00:03:25.671 --> 00:03:34.903
+Exam style. From O, a particle’s velocity is t squared minus six t plus eight. Find the distance travelled in the first four seconds.
+
+33
+00:03:34.903 --> 00:03:42.002
+When is it at rest? v factorises to t minus two, times t minus four: so at two and four seconds.
+
+34
+00:03:42.002 --> 00:03:49.826
+Integrate: s is a third t cubed, minus three t squared, plus eight t. There’s no constant, because it starts at O.
+
+35
+00:03:49.826 --> 00:03:56.498
+At two seconds, s is twenty over three; at four, sixteen over three. It went forwards, then came back.
+
+36
+00:03:56.498 --> 00:04:02.808
+So the distance is twenty over three plus four over three: eight metres, not just the displacement.
+
+37
+00:04:02.808 --> 00:04:13.000
+To recap. On a velocity time graph, gradient is acceleration and area is displacement. On a displacement time graph, gradient is velocity.
+
+38
+00:04:13.000 --> 00:04:19.950
+With constant acceleration, choose a positive direction, list s, u, v, a and t, and pick an equation.
+
+39
+00:04:19.950 --> 00:04:24.980
+When the acceleration varies, use calculus. Now try the practice questions.

@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.819
+Eighty people were timed on a puzzle. What is a typical time, and how spread out are the times?
+
+2
+00:00:05.819 --> 00:00:12.747
+The times are grouped, so we can not see each one. But a cumulative frequency graph lets us estimate both anyway.
+
+3
+00:00:12.747 --> 00:00:16.795
+Everything comes from one curve. First, the table that builds it.
+
+4
+00:00:16.795 --> 00:00:21.761
+Here are the times in ten minute classes, with how many people fell in each class.
+
+5
+00:00:21.761 --> 00:00:28.348
+Cumulative frequency is a running total. It counts how many people had finished by the end of each class.
+
+6
+00:00:28.348 --> 00:00:32.524
+The first class has six people, so six had finished by ten minutes.
+
+7
+00:00:32.524 --> 00:00:38.940
+Now add the next class. Six plus fourteen is twenty. By twenty minutes, twenty people had finished.
+
+8
+00:00:38.940 --> 00:00:43.287
+Keep adding. Thirty, then fifty, then seventy, and finally eighty.
+
+9
+00:00:43.287 --> 00:00:48.509
+The last total must equal everyone: eighty. That is a handy check on your adding.
+
+10
+00:00:48.509 --> 00:00:54.029
+Now plot it. Time goes along the bottom, and cumulative frequency goes up the side.
+
+11
+00:00:54.029 --> 00:00:58.440
+At zero minutes nobody has finished, so the graph starts at the origin.
+
+12
+00:00:58.440 --> 00:01:05.816
+By ten minutes, six people. We plot at the end of the class, the upper boundary, because only then has the whole class finished.
+
+13
+00:01:05.816 --> 00:01:12.083
+Twenty minutes, twenty people. Thirty, thirty. Forty, fifty. Fifty, seventy. Sixty, eighty.
+
+14
+00:01:12.083 --> 00:01:21.742
+Join the points. Straight lines here for clarity; in an exam you draw a smooth curve. It only ever climbs, because a running total never goes down.
+
+15
+00:01:21.742 --> 00:01:27.113
+There are eighty people, so the median is the middle one: halfway up the axis, at forty.
+
+16
+00:01:27.113 --> 00:01:33.316
+Go across from forty to the curve, then straight down. The median time is about thirty five minutes.
+
+17
+00:01:33.316 --> 00:01:42.079
+A quarter of the people finished faster than the lower quartile, so it sits a quarter of the way up: twenty. Across and down gives twenty minutes.
+
+18
+00:01:42.079 --> 00:01:47.727
+The upper quartile is three quarters of the way up: sixty. That reads forty five minutes.
+
+19
+00:01:47.727 --> 00:01:55.743
+The interquartile range is the upper quartile minus the lower quartile. Forty five minus twenty is twenty five minutes.
+
+20
+00:01:55.743 --> 00:01:59.599
+So the middle half of the people were spread over just twenty five minutes.
+
+21
+00:01:59.599 --> 00:02:05.994
+Your turn. Estimate the ninetieth percentile. First work out which cumulative frequency to read at.
+
+22
+00:02:13.994 --> 00:02:20.624
+Ninety percent of eighty is seventy two. Across from seventy two, the curve is at about fifty two minutes.
+
+23
+00:02:20.624 --> 00:02:25.184
+Exam style. Estimate how many people took more than forty five minutes.
+
+24
+00:02:25.184 --> 00:02:30.022
+Go up from forty five on the bottom axis to the curve, then across to the side.
+
+25
+00:02:30.022 --> 00:02:36.182
+That reads sixty. So sixty people finished within forty five minutes. But we want longer than that.
+
+26
+00:02:36.182 --> 00:02:41.276
+Subtract from the total, eighty. Twenty people took more than forty five minutes.
+
+27
+00:02:41.276 --> 00:02:45.132
+As a percentage, twenty out of eighty is twenty five percent.
+
+28
+00:02:45.132 --> 00:02:51.228
+Mistake one. Plotting a class at its middle. For the class twenty to thirty, that would be twenty five.
+
+29
+00:02:51.228 --> 00:02:56.471
+The whole class is only counted by its end, so plot at the upper boundary, thirty.
+
+30
+00:02:56.471 --> 00:03:02.397
+Mistake two. Reading the median halfway along the time axis, instead of halfway up the total.
+
+31
+00:03:02.397 --> 00:03:07.747
+The median needs half of the people below it, so read at forty on the vertical axis.
+
+32
+00:03:07.747 --> 00:03:12.499
+Mistake three. Saying the median is forty. Forty is only where you look.
+
+33
+00:03:12.499 --> 00:03:17.742
+Go across to the curve and down. The answer is a time: about thirty five minutes.
+
+34
+00:03:17.742 --> 00:03:23.390
+To recap. Add the frequencies to make running totals, and check the last one is the total.
+
+35
+00:03:23.390 --> 00:03:27.332
+Plot at the upper boundaries, start at zero, and join the points.
+
+36
+00:03:27.332 --> 00:03:32.916
+Read across at a quarter, a half and three quarters of the total. Then go down for the answer.
+
+37
+00:03:32.916 --> 00:03:38.394
+The interquartile range is the upper quartile minus the lower quartile. Well done.

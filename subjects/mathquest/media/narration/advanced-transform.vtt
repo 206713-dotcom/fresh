@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.886
+A normal enlargement pushes a shape away from its centre. So what could a negative scale factor possibly do?
+
+2
+00:00:06.886 --> 00:00:13.281
+Take this triangle, with the origin as the centre. We enlarge it by scale factor minus two.
+
+3
+00:00:13.281 --> 00:00:19.740
+Start with one corner, at one, one. A negative factor sends it the opposite way, through the centre.
+
+4
+00:00:19.740 --> 00:00:25.452
+It lands at minus two, minus two. That is twice as far from the centre, on the other side.
+
+5
+00:00:25.452 --> 00:00:27.836
+Do the same for the other two corners.
+
+6
+00:00:27.836 --> 00:00:31.778
+Join them up. The image is twice as big, and upside down.
+
+7
+00:00:31.778 --> 00:00:37.896
+So the size comes from the two, and the minus sign sends the image to the opposite side of the centre.
+
+8
+00:00:37.896 --> 00:00:42.776
+Here is a rule that always works, wherever the centre is. It has three steps.
+
+9
+00:00:42.776 --> 00:00:48.979
+First, find the journey from the centre to the point. Then multiply that journey by the scale factor.
+
+10
+00:00:48.979 --> 00:00:54.713
+Finally, start again from the centre and follow the new journey. That step is easy to forget.
+
+11
+00:00:54.713 --> 00:01:03.135
+Now the centre is not the origin. Point P is at three, two, and the centre C is at one, one. The scale factor is minus two.
+
+12
+00:01:03.135 --> 00:01:05.669
+From C to P is two right and one up.
+
+13
+00:01:05.669 --> 00:01:10.741
+Multiply by minus two. That is four left and two down, starting from C.
+
+14
+00:01:10.741 --> 00:01:15.749
+Add that to the centre, one, one. The image lands at minus three, minus one.
+
+15
+00:01:15.749 --> 00:01:22.357
+Forget to add the centre and you get minus four, minus two. That is the wrong place, nowhere near the centre.
+
+16
+00:01:22.357 --> 00:01:27.749
+Your turn. Enlarge four, three by scale factor minus two, with centre two, one.
+
+17
+00:01:35.749 --> 00:01:43.211
+The journey is two right, two up. Times minus two is four left, four down. Add the centre: minus two, minus three.
+
+18
+00:01:43.211 --> 00:01:49.243
+Now reflections. The line y equals x runs at forty five degrees through the origin.
+
+19
+00:01:49.243 --> 00:01:57.707
+Reflect the point four, one. The line joining the point and its image meets the mirror at right angles, and they are the same distance away.
+
+20
+00:01:57.707 --> 00:02:01.222
+The image is at one, four. The coordinates have swapped.
+
+21
+00:02:01.222 --> 00:02:04.673
+Now the other diagonal, y equals minus x.
+
+22
+00:02:04.673 --> 00:02:10.833
+Reflect four, one here. It lands at minus one, minus four. Swap, and change both signs.
+
+23
+00:02:10.833 --> 00:02:17.143
+Check it. The midpoint of the two points is one and a half, minus one and a half, which is on the mirror line.
+
+24
+00:02:17.143 --> 00:02:26.183
+A common slip is to change both signs but forget to swap. That gives minus four, minus one, which is a half turn, not a reflection.
+
+25
+00:02:26.183 --> 00:02:31.490
+For a mirror like x equals two, count distances. Reflect the point five, three.
+
+26
+00:02:31.490 --> 00:02:35.944
+Five is three to the right of the mirror, so the image is three to the left of it.
+
+27
+00:02:35.944 --> 00:02:42.339
+That is minus one. As a formula, the new x is two times the mirror value, minus the old x.
+
+28
+00:02:42.339 --> 00:02:54.430
+Exam style. Line P Q has P at five, four and Q at five, two. It maps to P dash, Q dash, at minus one, minus two and minus one, two. Describe the transformation.
+
+29
+00:02:54.430 --> 00:03:01.017
+Lengths first. P Q is two and P dash Q dash is four, so the size of the scale factor is two.
+
+30
+00:03:01.017 --> 00:03:08.201
+P Q points down but P dash Q dash points up. The direction reversed, so the scale factor is negative.
+
+31
+00:03:08.201 --> 00:03:13.487
+For the centre, join each point to its image. These lines must cross at the centre.
+
+32
+00:03:13.487 --> 00:03:19.285
+They cross at three, two. So it is an enlargement, scale factor minus two, centre three, two.
+
+33
+00:03:19.285 --> 00:03:26.896
+Check it. From the centre to P is two right, two up. Times minus two is four left, four down, which lands on P dash.
+
+34
+00:03:26.896 --> 00:03:32.416
+To recap. A negative scale factor puts the image on the opposite side of the centre.
+
+35
+00:03:32.416 --> 00:03:36.763
+Multiply the journey from the centre by k, then add the centre back.
+
+36
+00:03:36.763 --> 00:03:43.670
+In y equals x, swap the coordinates. In y equals minus x, swap and change both signs.
+
+37
+00:03:43.670 --> 00:03:50.278
+For vertical or horizontal mirrors, count the distance to the line, then go the same distance beyond.

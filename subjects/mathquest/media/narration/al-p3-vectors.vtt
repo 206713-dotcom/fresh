@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.326
+Picture two straight paths in space, like these two edges of a box.
+
+2
+00:00:04.600 --> 00:00:07.432
+They are not parallel, and yet they never meet.
+
+3
+00:00:07.432 --> 00:00:13.699
+On a flat page that is impossible, but in space it is common. Such lines are called skew.
+
+4
+00:00:13.699 --> 00:00:19.795
+In three dimensions, i, j and k are unit vectors along the x, y and z axes.
+
+5
+00:00:19.795 --> 00:00:23.865
+To reach P, go two along x, three along y, then six up.
+
+6
+00:00:23.865 --> 00:00:29.215
+So the position vector of P is two i plus three j plus six k, or this column.
+
+7
+00:00:29.215 --> 00:00:36.463
+Its magnitude is Pythagoras in three dimensions: the root of four plus nine plus thirty six, which is seven.
+
+8
+00:00:36.463 --> 00:00:40.597
+To travel from A to B, go back to the origin, then out to B.
+
+9
+00:00:40.597 --> 00:00:47.077
+So A B is b minus a: end minus start. The midpoint of A B is a half of a plus b.
+
+10
+00:00:47.077 --> 00:00:50.443
+A line is fixed by one point on it and a direction.
+
+11
+00:00:50.443 --> 00:00:54.683
+Here, A is on the line, and the line is parallel to the vector b.
+
+12
+00:00:54.683 --> 00:01:01.782
+Start at A, then travel t lots of b. When t is one, you reach this point. When t is two, twice as far.
+
+13
+00:01:01.782 --> 00:01:08.284
+Negative t goes the other way. Every real value of t gives exactly one point on the line.
+
+14
+00:01:08.284 --> 00:01:14.338
+So the vector equation of the line is r equals a plus t b, and t is called the parameter.
+
+15
+00:01:14.338 --> 00:01:20.946
+Through two points? Use the vector between them as the direction, here two i plus four j minus k.
+
+16
+00:01:20.946 --> 00:01:26.530
+The scalar product of two vectors is a number: multiply matching components, then add.
+
+17
+00:01:26.530 --> 00:01:32.093
+It also equals the two lengths multiplied, times the cosine of the angle between them.
+
+18
+00:01:32.093 --> 00:01:39.149
+So it finds angles. Take a equals i plus two j plus two k, and b equals four i plus three k.
+
+19
+00:01:39.149 --> 00:01:44.648
+A dot b is four plus zero plus six, which is ten. The lengths are three and five.
+
+20
+00:01:44.648 --> 00:01:50.766
+So cos theta is ten fifteenths, or two thirds, and theta is forty eight point two degrees.
+
+21
+00:01:50.766 --> 00:01:56.244
+When the scalar product is zero, cos theta is zero: the vectors are perpendicular.
+
+22
+00:01:56.244 --> 00:02:02.980
+Your turn. Are three i minus j plus two k, and i plus five j plus k, perpendicular?
+
+23
+00:02:10.980 --> 00:02:14.858
+Three, minus five, plus two makes zero. So yes, they are.
+
+24
+00:02:14.858 --> 00:02:19.568
+Back to the box. These two edges point the same way, so they are parallel.
+
+25
+00:02:19.568 --> 00:02:22.230
+These two meet at a corner: they intersect.
+
+26
+00:02:22.230 --> 00:02:23.953
+And these two are skew.
+
+27
+00:02:25.030 --> 00:02:31.297
+With vectors, compare the directions first. If one is a multiple of the other, the lines are parallel.
+
+28
+00:02:31.297 --> 00:02:36.647
+If not, give each line its own parameter, t and s, and set the coordinates equal.
+
+29
+00:02:36.647 --> 00:02:43.234
+That gives three equations. Solve two, then check the third: if it works, they meet; if not, they are skew.
+
+30
+00:02:43.234 --> 00:02:48.157
+Do these lines meet? The directions are not multiples, so they are not parallel.
+
+31
+00:02:48.157 --> 00:02:52.696
+Set the coordinates equal, with t for the first line and s for the second.
+
+32
+00:02:52.696 --> 00:03:00.008
+The z equation gives s equals three minus t. Then the x equation gives t equals one, so s is two.
+
+33
+00:03:00.008 --> 00:03:04.568
+Now the vital check in the y equation: two on both sides. It works.
+
+34
+00:03:04.568 --> 00:03:09.918
+So the lines meet. Put t equals one into line l: the point is three, two, two.
+
+35
+00:03:09.918 --> 00:03:15.204
+Never stop after two equations: they can always be solved. The third one decides.
+
+36
+00:03:15.204 --> 00:03:21.535
+Exam style. Find the foot of the perpendicular from P, eight, one, minus one, to the line l.
+
+37
+00:03:21.535 --> 00:03:27.226
+The foot, H, is the point of l closest to P, where P H meets l at a right angle.
+
+38
+00:03:27.226 --> 00:03:31.914
+H is on l, so write it using t. Then P H is H minus P.
+
+39
+00:03:31.914 --> 00:03:40.357
+P H is perpendicular to the direction, so their scalar product is zero: nine t minus eighteen is zero, and t is two.
+
+40
+00:03:40.357 --> 00:03:44.853
+So H is four, minus one, three, and the distance P H is six.
+
+41
+00:03:44.853 --> 00:03:50.501
+To recap: A B is b minus a, and a magnitude is the root of the sum of the squares.
+
+42
+00:03:50.501 --> 00:03:58.368
+A line is r equals a plus t b. For two lines, compare directions, then solve two equations and check the third.
+
+43
+00:03:58.368 --> 00:04:05.467
+The scalar product finds angles, and is zero for perpendicular vectors. Now try the practice questions.

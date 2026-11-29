@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.286
+A bag holds eight counters: five red and three blue. You take one out without looking.
+
+2
+00:00:05.286 --> 00:00:09.420
+Suppose it is red, and you keep it out. Now the bag has changed.
+
+3
+00:00:09.420 --> 00:00:15.964
+Seven counters are left, and only four are red. So the chance that the next is red is four sevenths.
+
+4
+00:00:15.964 --> 00:00:20.994
+That is conditional probability: the chance of something, given what we already know.
+
+5
+00:00:20.994 --> 00:00:26.898
+Draw it as a tree. The first pick is red with probability five eighths, blue with three eighths.
+
+6
+00:00:26.898 --> 00:00:32.546
+After a red, four reds are left in seven. After a blue, five reds are left in seven.
+
+7
+00:00:32.546 --> 00:00:37.298
+For two reds, multiply along the route: five eighths times four sevenths.
+
+8
+00:00:37.298 --> 00:00:41.688
+That is twenty over fifty six, which simplifies to five fourteenths.
+
+9
+00:00:41.688 --> 00:00:48.190
+One of each colour has two routes, red then blue and blue then red. Both are fifteen fifty sixths.
+
+10
+00:00:48.190 --> 00:00:52.388
+Two routes, so we add. Thirty fifty sixths is fifteen twenty eighths.
+
+11
+00:00:52.388 --> 00:00:58.591
+Forty students. Twelve study only French, eight study both, ten only Spanish, and ten neither.
+
+12
+00:00:58.591 --> 00:01:03.279
+Choose one at random. The chance they study Spanish is eighteen out of forty.
+
+13
+00:01:03.279 --> 00:01:09.226
+That is the chance before we know anything else. The next piece of information is going to change it.
+
+14
+00:01:09.226 --> 00:01:14.981
+Now we are told the student studies Spanish. Everyone outside the Spanish circle is ruled out.
+
+15
+00:01:14.981 --> 00:01:19.925
+The sample space is now just those eighteen. Eight of them also study French.
+
+16
+00:01:19.925 --> 00:01:24.741
+That is four ninths. We divide by the group we know about, not by all forty.
+
+17
+00:01:24.741 --> 00:01:30.368
+Tables work the same way. Thirty children: boys and girls, walking or on the bus.
+
+18
+00:01:30.368 --> 00:01:35.696
+Given that the child is a girl, only the girl row matters. Five of her fifteen walk.
+
+19
+00:01:35.696 --> 00:01:39.979
+Your turn. Given that the child walks, what is the chance it is a girl?
+
+20
+00:01:47.979 --> 00:01:52.902
+The walking column has thirteen children, and five are girls. Five thirteenths.
+
+21
+00:01:52.902 --> 00:02:02.390
+Now an exam question. It is wet with probability point two five. If wet, Maya is late with probability point four. If dry, point one.
+
+22
+00:02:02.390 --> 00:02:08.614
+Notice the second branches are different. Late is more likely after wet weather than after dry.
+
+23
+00:02:08.614 --> 00:02:13.452
+Two routes end in late. Wet then late is point two five times point four.
+
+24
+00:02:13.452 --> 00:02:18.610
+Dry then late is point seven five times point one: point zero seven five.
+
+25
+00:02:18.610 --> 00:02:22.850
+Add the routes. The chance of being late is point one seven five.
+
+26
+00:02:22.850 --> 00:02:27.432
+Now work backwards. Given that she is late, what is the chance it was wet?
+
+27
+00:02:27.432 --> 00:02:34.211
+Divide the wet and late route by that total. Point one over point one seven five is four sevenths.
+
+28
+00:02:34.211 --> 00:02:38.963
+That is more than point two five. Knowing she is late makes rain more likely.
+
+29
+00:02:38.963 --> 00:02:46.147
+Two slips to avoid. First, forgetting the bag changed: five eighths times five eighths puts the counter back.
+
+30
+00:02:46.147 --> 00:02:50.899
+The second fraction is four sevenths: one fewer red, one fewer counter.
+
+31
+00:02:50.899 --> 00:02:58.425
+Second, swapping the condition. French given Spanish is eight eighteenths, but Spanish given French is eight twentieths.
+
+32
+00:02:58.425 --> 00:03:04.692
+Before you finish, check that every answer is between zero and one, and that it makes sense for the story.
+
+33
+00:03:04.692 --> 00:03:09.167
+The words after given name the group that goes on the bottom of the fraction.
+
+34
+00:03:09.167 --> 00:03:15.029
+Without replacement, after each pick the total drops by one, and so does the kind you took.
+
+35
+00:03:15.029 --> 00:03:19.888
+Given that means shrink to the group you know about, then count how many of them fit.
+
+36
+00:03:19.888 --> 00:03:26.496
+On a tree, multiply along routes and add routes. Working backwards, divide one route by the total.

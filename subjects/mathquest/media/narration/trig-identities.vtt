@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.094
+Cambridge loves to give you something messy and ask you to show that it is really simple.
+
+2
+00:00:05.094 --> 00:00:10.273
+Today you meet three new ratios, and one identity that makes messy trig collapse.
+
+3
+00:00:10.273 --> 00:00:14.300
+By the end, that fraction will take you one line. First, the tools.
+
+4
+00:00:14.300 --> 00:00:18.583
+Draw a circle of radius one, and a point on it at angle theta.
+
+5
+00:00:18.583 --> 00:00:22.034
+Drop a line straight down. Its height is sine theta.
+
+6
+00:00:22.034 --> 00:00:24.781
+The distance across is cosine theta.
+
+7
+00:00:24.781 --> 00:00:30.963
+That is a right-angled triangle with hypotenuse one. So Pythagoras gives us the identity.
+
+8
+00:00:30.963 --> 00:00:39.897
+It holds for every angle, however big, because sine and cosine are the coordinates of a point on the circle and the squares always add to one.
+
+9
+00:00:39.897 --> 00:00:43.135
+You already know that tangent is sine over cosine.
+
+10
+00:00:43.135 --> 00:00:45.434
+Secant is one over cosine.
+
+11
+00:00:45.434 --> 00:00:48.565
+Cosecant, written cosec, is one over sine.
+
+12
+00:00:48.565 --> 00:00:53.189
+Cotangent is one over tangent, which is also cosine over sine.
+
+13
+00:00:53.189 --> 00:00:59.541
+Watch the pairing. Secant goes with cosine, and cosec goes with sine. The letters do not match.
+
+14
+00:00:59.541 --> 00:01:06.576
+Each is undefined where its bottom line is zero. Secant of ninety degrees, for example, does not exist.
+
+15
+00:01:06.576 --> 00:01:11.243
+Now a bigger angle. Find the secant of one hundred and twenty degrees.
+
+16
+00:01:11.243 --> 00:01:15.441
+Drop a line to the axis. The reference angle is sixty degrees.
+
+17
+00:01:15.441 --> 00:01:22.241
+Cosine measures across, and across is negative here. So cosine of one twenty is minus a half.
+
+18
+00:01:22.241 --> 00:01:25.841
+Now flip it. One over minus a half is minus two.
+
+19
+00:01:25.841 --> 00:01:29.697
+A reciprocal always keeps the sign of the ratio it comes from.
+
+20
+00:01:29.697 --> 00:01:34.599
+Your turn. Find the exact value of cosec of two hundred and ten degrees.
+
+21
+00:01:42.599 --> 00:01:49.954
+Two ten is in the third quadrant, with reference angle thirty. Sine is minus a half, so cosec is minus two.
+
+22
+00:01:49.954 --> 00:01:54.130
+Take that triangle again, with sides cosine, sine, and one.
+
+23
+00:01:54.130 --> 00:01:58.626
+Divide every side by cosine theta, and the triangle scales up.
+
+24
+00:01:58.626 --> 00:02:04.616
+The base becomes one, the upright becomes tan theta, and the hypotenuse becomes sec theta.
+
+25
+00:02:04.616 --> 00:02:09.496
+Pythagoras on this triangle gives one plus tan squared equals sec squared.
+
+26
+00:02:09.496 --> 00:02:15.038
+Divide by sine squared instead, and you get one plus cot squared equals cosec squared.
+
+27
+00:02:15.038 --> 00:02:20.857
+Back to the start. One minus cos squared is sine squared, so the fraction is just sine x.
+
+28
+00:02:20.857 --> 00:02:28.276
+Exam style. Show that one minus cos over sine, plus sine over one minus cos, equals two cosec theta.
+
+29
+00:02:28.276 --> 00:02:33.242
+Work on the left side only. Combine the fractions over a common denominator.
+
+30
+00:02:33.242 --> 00:02:37.354
+Expand the squared bracket on top. Do not forget the middle term.
+
+31
+00:02:37.354 --> 00:02:42.618
+Cos squared plus sin squared is one, so the top becomes two minus two cos theta.
+
+32
+00:02:42.618 --> 00:02:46.538
+Factorise the top as two lots of one minus cos theta.
+
+33
+00:02:46.538 --> 00:02:51.077
+The brackets cancel, leaving two over sine, which is two cosec theta.
+
+34
+00:02:51.077 --> 00:02:56.661
+That is the right side, so the identity is proved. Never work on both sides at once.
+
+35
+00:02:56.661 --> 00:03:02.629
+A tempting slip. Sine squared plus cosine squared is one, so sine plus cosine is one.
+
+36
+00:03:02.629 --> 00:03:09.088
+Test forty five degrees. Both are about zero point seven one, and they add to one point four one.
+
+37
+00:03:09.088 --> 00:03:13.926
+Another slip is saying cosec is one over cosine. It is one over sine.
+
+38
+00:03:13.926 --> 00:03:18.956
+And with an obtuse angle, cosine is negative, so take the negative square root.
+
+39
+00:03:18.956 --> 00:03:25.372
+Secant, cosec and cot are the reciprocals of cos, sin and tan, and each keeps the same sign.
+
+40
+00:03:25.372 --> 00:03:34.220
+Three identities: sin squared plus cos squared is one, one plus tan squared is sec squared, one plus cot squared is cosec squared.
+
+41
+00:03:34.220 --> 00:03:39.378
+To prove an identity, pick one side, use the identities, and finish on the other.

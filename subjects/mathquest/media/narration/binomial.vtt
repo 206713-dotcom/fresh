@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.971
+How would you expand x plus two, to the power ten? Ten brackets is far too slow. A pattern does the work.
+
+2
+00:00:06.971 --> 00:00:13.857
+Take a plus b. To the power zero, the answer is one. To the power one, the coefficients are one, one.
+
+3
+00:00:13.857 --> 00:00:18.737
+To the power two, the coefficients are one, two, one. Then one, three, three, one.
+
+4
+00:00:18.737 --> 00:00:26.455
+Each number is the sum of the two above it. Then one, four, six, four, one, and one, five, ten, ten, five, one.
+
+5
+00:00:26.455 --> 00:00:34.258
+This is Pascal's triangle. Row n gives the coefficients for the power n, but row ten is slow. We want a formula.
+
+6
+00:00:34.258 --> 00:00:39.373
+Why does it work? Take x plus two, cubed: three brackets multiplied together.
+
+7
+00:00:39.373 --> 00:00:44.467
+Pick x from every bracket and you get x cubed. There is only one way to do that.
+
+8
+00:00:44.467 --> 00:00:52.355
+Now pick the two from just one bracket. It could be the first, the second or the third. Three ways, each giving two x squared.
+
+9
+00:00:52.355 --> 00:00:58.046
+The three counts the ways to choose which bracket gives the two. That is what n choose r counts.
+
+10
+00:00:58.046 --> 00:01:04.398
+Here is row five, with each entry written as n choose r. Five choose one is five, and so on.
+
+11
+00:01:04.398 --> 00:01:11.070
+Five choose two is five times four, over two times one. Ten. Your calculator has a button for it.
+
+12
+00:01:11.070 --> 00:01:19.001
+Now the formula. The term with r lots of b is n choose r, times a to the n minus r, times b to the r.
+
+13
+00:01:19.001 --> 00:01:23.796
+The powers of a go down, the powers of b go up, and they always add to n.
+
+14
+00:01:23.796 --> 00:01:29.594
+The general term uses r. It is term number r plus one, because r starts at zero.
+
+15
+00:01:29.594 --> 00:01:34.581
+Let's find the coefficient of x cubed in two x minus three, to the power five.
+
+16
+00:01:34.581 --> 00:01:43.621
+Call two x the first part and minus three the second. For x cubed we need two x three times, so minus three twice. So r is two.
+
+17
+00:01:43.621 --> 00:01:48.139
+Substitute, keeping brackets: two x cubed, and minus three squared.
+
+18
+00:01:48.139 --> 00:01:53.681
+Ten, times eight x cubed, times nine. That is seven hundred and twenty x cubed.
+
+19
+00:01:53.681 --> 00:01:58.007
+The sign is positive because minus three, squared, is positive.
+
+20
+00:01:58.007 --> 00:02:03.015
+Now find the term without x in two x minus one over x, to the power six.
+
+21
+00:02:03.015 --> 00:02:10.093
+Look only at the powers of x. Two x gives x to the six minus r, and one over x takes away r more.
+
+22
+00:02:10.093 --> 00:02:14.035
+Plot that power against r. It falls by two with every step.
+
+23
+00:02:14.035 --> 00:02:18.873
+No x means the power is zero. The line reaches zero when r is three.
+
+24
+00:02:18.873 --> 00:02:24.628
+So the term is six choose three, times two x cubed, times minus one over x, cubed.
+
+25
+00:02:24.628 --> 00:02:32.644
+Twenty, times eight x cubed, times minus one over x cubed. The x cancels, leaving minus one hundred and sixty.
+
+26
+00:02:32.644 --> 00:02:38.186
+Your turn. Find the coefficient of x squared in one plus three x, to the power five.
+
+27
+00:02:46.186 --> 00:02:50.597
+Five choose two is ten, times three squared, nine. That makes ninety.
+
+28
+00:02:50.597 --> 00:03:00.725
+Now an exam question. The coefficient of x squared in three plus k x, to the power four, is two hundred and sixteen. Find k, positive.
+
+29
+00:03:00.725 --> 00:03:07.440
+Two copies of k x means r is two. Four choose two is six, times nine, times k squared.
+
+30
+00:03:07.440 --> 00:03:14.262
+Set that equal to two hundred and sixteen. Then k squared is four, and k is positive, so k is two.
+
+31
+00:03:14.262 --> 00:03:19.761
+The most common slip is to write x plus two, cubed, as x cubed plus two cubed.
+
+32
+00:03:19.761 --> 00:03:25.303
+Test it with x equal to one. The bracket is three, and three cubed is twenty-seven.
+
+33
+00:03:25.303 --> 00:03:29.778
+But one cubed plus two cubed is only nine, far short of twenty-seven.
+
+34
+00:03:29.778 --> 00:03:36.984
+The middle terms were missing. The correct expansion is x cubed, plus six x squared, plus twelve x, plus eight.
+
+35
+00:03:36.984 --> 00:03:43.464
+To recap. Pascal's triangle suits small powers, but n choose r finds any coefficient directly.
+
+36
+00:03:43.464 --> 00:03:49.006
+The general term is n choose r, times a to the n minus r, times b to the r.
+
+37
+00:03:49.006 --> 00:03:55.870
+Remember: r counts the copies of b and starts at zero. Keep brackets round coefficients and negatives.
+
+38
+00:03:55.870 --> 00:04:01.390
+For a constant term, find the power of x in terms of r, set it to zero, and solve.

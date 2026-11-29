@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.184
+A cup of tea at one hundred degrees is left in a room at twenty degrees. It cools quickly at first, then more slowly.
+
+2
+00:00:07.184 --> 00:00:14.176
+The gradient of the curve is the rate of cooling. At the start it is steep: the tea is eighty degrees above the room.
+
+3
+00:00:14.176 --> 00:00:20.678
+At forty degrees it is only twenty degrees above the room. The curve is flatter: it cools more slowly.
+
+4
+00:00:20.678 --> 00:00:29.462
+The rule: the rate of cooling is proportional to the gap between tea and room. That is a differential equation, and its solution is the curve.
+
+5
+00:00:29.462 --> 00:00:37.308
+The rate of increase of N is proportional to N. Rate means d N by d t, and proportional means k times.
+
+6
+00:00:37.308 --> 00:00:44.471
+V decreases at a rate proportional to root V. Decreasing means a minus sign, with k kept positive.
+
+7
+00:00:44.471 --> 00:00:52.061
+Inversely proportional means divide: a gradient inversely proportional to x squared is k over x squared.
+
+8
+00:00:52.061 --> 00:00:59.203
+Here is a simpler one: d y by d x equals two x y. At the point one, one, the gradient is two.
+
+9
+00:00:59.203 --> 00:01:03.422
+Draw a short gradient line at lots of points, and a pattern appears.
+
+10
+00:01:04.503 --> 00:01:10.301
+Any curve that follows these lines is a solution. Together they make the general solution.
+
+11
+00:01:10.301 --> 00:01:15.587
+Knowing one point, here zero, two, picks out one curve: a particular solution.
+
+12
+00:01:15.587 --> 00:01:21.193
+Now find those curves with algebra. Divide by y, so every y is on the left.
+
+13
+00:01:21.193 --> 00:01:27.801
+Integrate both sides with respect to x. The chain rule turns the left side into an integral in y.
+
+14
+00:01:27.801 --> 00:01:33.428
+That gives the log of y on the left, and x squared on the right. One constant is enough.
+
+15
+00:01:33.428 --> 00:01:39.972
+Undo the log with e. Adding powers means multiplying: e to the c, times e to the x squared.
+
+16
+00:01:39.972 --> 00:01:46.602
+e to the c is a constant: call it A. The general solution is y equals A e to the x squared.
+
+17
+00:01:46.602 --> 00:01:52.976
+A common slip is writing e to the x squared, plus c. The constant multiplies; it does not add.
+
+18
+00:01:52.976 --> 00:02:00.139
+Now use the point: y is two when x is zero. So two equals A times e to the zero, and A is two.
+
+19
+00:02:00.139 --> 00:02:07.537
+Your turn. Solve d y by d x equals three x squared y, given that y is five when x is zero.
+
+20
+00:02:15.537 --> 00:02:24.065
+Separate: the log of y is x cubed plus c, so y is A e to the x cubed. At zero, y is five, so A is five.
+
+21
+00:02:24.065 --> 00:02:31.697
+Check by differentiating: three x squared, times five e to the x cubed, is three x squared y. It fits.
+
+22
+00:02:31.697 --> 00:02:38.668
+Exam style. The tea starts at one hundred degrees, and is at sixty after five minutes. When does it reach thirty?
+
+23
+00:02:38.668 --> 00:02:44.636
+Separate the variables: one over T minus twenty, d T, equals minus k, d t.
+
+24
+00:02:44.636 --> 00:02:52.098
+T stays above twenty, so no modulus is needed: the log of T minus twenty is minus k t plus c.
+
+25
+00:02:52.098 --> 00:02:59.560
+At the start T is one hundred, so c is the log of eighty. So T is twenty plus eighty e to the minus k t.
+
+26
+00:02:59.560 --> 00:03:06.403
+After five minutes T is sixty, so e to the minus five k is a half. k is a fifth of the log of two.
+
+27
+00:03:06.403 --> 00:03:11.518
+So the gap above the room halves every five minutes: eighty, forty, twenty, ten.
+
+28
+00:03:11.518 --> 00:03:17.529
+Thirty is ten above the room: an eighth of eighty. That is three halvings, so t is fifteen minutes.
+
+29
+00:03:17.529 --> 00:03:25.503
+In the long run, e to the minus k t tends to zero. The tea approaches room temperature, but never drops below it.
+
+30
+00:03:25.503 --> 00:03:34.671
+Watch out. You cannot integrate two y with respect to x, because y depends on x. So y equals two x y plus c is wrong.
+
+31
+00:03:34.671 --> 00:03:40.597
+Separate first: the log of y is two x plus c, so y equals A e to the two x.
+
+32
+00:03:40.597 --> 00:03:48.955
+Only products separate. e to the x plus y is e to the x times e to the y, so it separates. x plus y does not.
+
+33
+00:03:48.955 --> 00:03:57.270
+To recap. Turn words into an equation: rate means a derivative, proportional means k times, decreasing means minus.
+
+34
+00:03:57.270 --> 00:04:04.540
+Separate the variables, integrate both sides, and add one constant: the general solution, a family of curves.
+
+35
+00:04:04.540 --> 00:04:10.764
+A given point fixes the constant and picks out one curve. Then answer the question in context.
+
+36
+00:04:10.764 --> 00:04:12.999
+Now try the practice questions.

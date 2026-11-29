@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.507
+The profit of a shop, the height of a ball, the area of a pen. Each follows a quadratic, and we want its highest or lowest value.
+
+2
+00:00:08.507 --> 00:00:13.195
+That value sits at the turning point. On this curve, it is the lowest point.
+
+3
+00:00:13.195 --> 00:00:18.097
+Today we find that point exactly, and then count the roots using the discriminant.
+
+4
+00:00:18.097 --> 00:00:25.004
+Take y equals x squared minus six x plus eleven. Complete the square: halve the six to get three.
+
+5
+00:00:25.004 --> 00:00:28.732
+Tidy up. That is x minus three, all squared, plus two.
+
+6
+00:00:28.732 --> 00:00:34.423
+A square is never negative, so it is smallest when it is zero. That happens when x is three.
+
+7
+00:00:34.423 --> 00:00:40.946
+So the lowest y is two, at the point three, two. The bracket gives you x; the number on the end is y.
+
+8
+00:00:40.946 --> 00:00:47.874
+Put a minus sign in front of the bracket and the curve flips over. Now two is the highest point: a maximum.
+
+9
+00:00:47.874 --> 00:00:55.250
+Now restrict x. Let f of x be x squared minus six x plus eleven, for x from nought to five.
+
+10
+00:00:55.250 --> 00:01:00.941
+The turning point, at x equals three, is inside the domain. So the least value is two.
+
+11
+00:01:00.941 --> 00:01:08.253
+The curve is highest at an end. At nought it is eleven; at five it is six. So the greatest value is eleven.
+
+12
+00:01:08.253 --> 00:01:11.213
+The range is f of x from two up to eleven.
+
+13
+00:01:11.213 --> 00:01:16.691
+Now try x from four to seven. The turning point, at three, is outside the domain.
+
+14
+00:01:16.691 --> 00:01:23.726
+Here the curve only climbs. The least value is at four, which is three. The greatest is at seven, which is eighteen.
+
+15
+00:01:23.726 --> 00:01:29.481
+Where does a curve cross the x axis? Where a x squared plus b x plus c equals zero.
+
+16
+00:01:29.481 --> 00:01:36.580
+Look under the square root in the quadratic formula. That part, b squared minus four a c, is the discriminant.
+
+17
+00:01:36.580 --> 00:01:44.340
+When D is positive, the square root has a real value, so there are two different roots. The curve crosses the axis twice.
+
+18
+00:01:44.340 --> 00:01:50.735
+Slide the curve up until it just touches the axis. Now D is zero, and there is one repeated root.
+
+19
+00:01:50.735 --> 00:01:59.349
+Lift it higher still. It floats above the axis. D is negative, and you cannot take the square root of a negative. No real roots.
+
+20
+00:01:59.349 --> 00:02:05.936
+For what values of k does two x squared plus four x plus k equal zero have no real roots?
+
+21
+00:02:05.936 --> 00:02:11.691
+No real roots means D is less than zero. Here a is two, b is four, and c is k.
+
+22
+00:02:11.691 --> 00:02:16.977
+That is sixteen minus eight k, less than zero. So sixteen is less than eight k.
+
+23
+00:02:16.977 --> 00:02:22.113
+Divide by eight, a positive number, so the sign stays. k is greater than two.
+
+24
+00:02:22.113 --> 00:02:28.977
+Your turn. For what value of k does x squared plus ten x plus k equal zero have a repeated root?
+
+25
+00:02:36.977 --> 00:02:43.329
+Repeated root means D is zero. A hundred minus four k is zero, so k is twenty five.
+
+26
+00:02:43.329 --> 00:02:52.903
+Exam question. The line y equals two x plus k is a tangent to the curve y equals x squared minus two x plus three. Find k.
+
+27
+00:02:52.903 --> 00:02:57.570
+Where they meet, the y values are equal. So set the two expressions equal.
+
+28
+00:02:57.570 --> 00:03:03.965
+Collect everything on one side. x squared minus four x, plus three minus k, equals zero.
+
+29
+00:03:03.965 --> 00:03:08.675
+Watch the line slide down. First it cuts twice, then it just touches.
+
+30
+00:03:08.675 --> 00:03:16.094
+Touching means one repeated root, so D is zero. Sixteen, minus four times three minus k, equals zero.
+
+31
+00:03:16.094 --> 00:03:20.356
+That is four plus four k equals zero. So k is minus one.
+
+32
+00:03:20.356 --> 00:03:26.111
+The line touches where x is two, and there y is three. The point of contact is two, three.
+
+33
+00:03:26.111 --> 00:03:33.039
+A classic slip. Find the least value of x squared minus four x plus one, for x from three to six.
+
+34
+00:03:33.039 --> 00:03:40.053
+Do not just say minus three. That is the lowest point of the whole curve, at x equals two, outside the domain.
+
+35
+00:03:40.053 --> 00:03:45.637
+Work out f at each end instead. At three it is minus two. At six it is thirteen.
+
+36
+00:03:45.637 --> 00:03:49.408
+The least value is minus two, and the greatest is thirteen.
+
+37
+00:03:49.408 --> 00:03:54.886
+Complete the square. A bracket squared plus q has its turning point at minus p, q.
+
+38
+00:03:54.886 --> 00:04:00.470
+For a range, check whether the turning point is inside the domain. If not, use the ends.
+
+39
+00:04:00.470 --> 00:04:07.718
+The discriminant: positive, two roots. Zero, one repeated root, or a tangent. Negative, no real roots.

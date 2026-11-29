@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.776
+What power of two makes ten? Here’s y equals two to the x, and the line y equals ten.
+
+2
+00:00:05.776 --> 00:00:10.827
+Two cubed is eight and two to the four is sixteen, so x is between three and four.
+
+3
+00:00:10.827 --> 00:00:16.134
+Logarithms find it: x is log base two of ten, about three point three two.
+
+4
+00:00:16.134 --> 00:00:22.038
+A logarithm is a power. Log base a of b is the power you raise a to, to get b.
+
+5
+00:00:22.038 --> 00:00:25.830
+So log base two of eight is three, because two cubed is eight.
+
+6
+00:00:25.830 --> 00:00:31.372
+The l n button is log base e, about two point seven one eight: the natural log.
+
+7
+00:00:31.372 --> 00:00:38.471
+Multiplying powers adds indices, so logs turn multiplying into adding, and dividing into subtracting.
+
+8
+00:00:38.471 --> 00:00:43.117
+The power law brings a power down: l n of a to the n is n l n a.
+
+9
+00:00:43.117 --> 00:00:45.459
+But there’s no law for the log of a sum.
+
+10
+00:00:45.459 --> 00:00:52.046
+Here’s y equals e to the x. It passes through nought, one, since any number to the power nought is one.
+
+11
+00:00:52.046 --> 00:00:58.377
+Leftwards, it creeps towards the x axis but never reaches it: e to the x is always positive.
+
+12
+00:00:58.377 --> 00:01:04.132
+A negative k reflects it in the y axis: e to the minus x falls towards zero.
+
+13
+00:01:04.132 --> 00:01:09.503
+Reflect e to the x in the line y equals x to get l n x, its inverse.
+
+14
+00:01:09.503 --> 00:01:14.298
+l n x passes through one, nought, and exists only for positive x.
+
+15
+00:01:14.298 --> 00:01:20.608
+Solve five to the x equals thirty. The unknown is in the power, so take l n of both sides.
+
+16
+00:01:20.608 --> 00:01:24.678
+The power law brings x down. Then divide by l n five.
+
+17
+00:01:24.678 --> 00:01:28.726
+Check: five squared is twenty five, so just over two makes sense.
+
+18
+00:01:28.726 --> 00:01:33.564
+With a number in front, divide first: two to the x is four, so x is two.
+
+19
+00:01:33.564 --> 00:01:38.530
+Don’t merge it into six to the x. Six squared is thirty six, not twelve.
+
+20
+00:01:38.530 --> 00:01:46.376
+Different bases? Take logs anyway. Solve three to the power x plus one equals four to the power two x minus one.
+
+21
+00:01:46.376 --> 00:01:50.360
+Each bracket comes down whole, giving a linear equation in x.
+
+22
+00:01:50.360 --> 00:01:53.491
+Expand, then collect the x terms on one side.
+
+23
+00:01:53.491 --> 00:01:57.945
+Divide: x is one point four eight, to three significant figures.
+
+24
+00:01:57.945 --> 00:02:02.996
+Your turn. Solve two to the power x plus one equals three to the power x.
+
+25
+00:02:11.996 --> 00:02:18.370
+x plus one, times l n two, equals x l n three. So x is one point seven one.
+
+26
+00:02:18.370 --> 00:02:24.189
+One trap with inequalities. Solve nought point six to the x is less than nought point two.
+
+27
+00:02:24.189 --> 00:02:28.749
+Taking logs keeps the sign, because l n is an increasing function.
+
+28
+00:02:28.749 --> 00:02:34.504
+But l n nought point six is negative, so dividing by it reverses the inequality.
+
+29
+00:02:34.504 --> 00:02:40.344
+So x is greater than three point one five. The curve is below the line only on the right.
+
+30
+00:02:40.344 --> 00:02:46.782
+Experiments often suggest a rule like y equals K x to the n, with K and n unknown.
+
+31
+00:02:46.782 --> 00:02:51.086
+Take logs: l n y equals l n K plus n l n x.
+
+32
+00:02:51.086 --> 00:02:57.908
+So plot l n y against l n x. It’s a straight line: gradient n, intercept l n K.
+
+33
+00:02:57.908 --> 00:03:04.196
+This line passes through these two points. The gradient, n, is three over two: one point five.
+
+34
+00:03:04.196 --> 00:03:08.820
+Substitute a point to find the intercept: l n K is one point two.
+
+35
+00:03:08.820 --> 00:03:14.511
+But that’s l n K, not K. So K is e to the one point two: three point three two.
+
+36
+00:03:14.511 --> 00:03:21.845
+Exam style. y equals A b to the x, and the graph of l n y against x passes through these two points.
+
+37
+00:03:21.845 --> 00:03:26.853
+Here x is the power, so l n y equals l n A plus x l n b.
+
+38
+00:03:26.853 --> 00:03:32.032
+The gradient is l n b: one point two over three, which is nought point four.
+
+39
+00:03:32.032 --> 00:03:36.592
+Your turn. Find A and b, correct to three significant figures.
+
+40
+00:03:45.592 --> 00:03:51.902
+l n A is one point nine. So A is six point six nine, and b is one point four nine.
+
+41
+00:03:51.902 --> 00:03:57.444
+To recap. Isolate the power, take logs, and let the power law bring the unknown down.
+
+42
+00:03:57.444 --> 00:04:04.884
+Dividing by a negative log flips an inequality. And a log graph’s intercept is a log: undo it with e.
+
+43
+00:04:04.884 --> 00:04:07.119
+Now try the practice questions.
