@@ -128,3 +128,26 @@ test('flashcards use the Fresh Biology spacing rules', async () => {
   assert.ok(bio.includes('export function schedule'));
   for (const f of ['subjects/economics/index.html', 'subjects/business/learn/index.html']) assert.match(read(f), /fresh-cards\.js\?v=\d+/, `${f} loads the flashcards`);
 });
+
+test('the new Biology site reads Biology content and replaces the old page', async () => {
+  assetsExist('subjects/biology/index.html');
+  const app = read('subjects/biology/site/app.js');
+  for (const m of ["'../src/content.js'", "'../src/state.js'", "'../src/curriculum/lesson-visuals.js'"]) assert.ok(app.includes(m), `imports ${m}`);
+  const { topics, lessons } = await import(new URL('../subjects/biology/src/content.js', import.meta.url));
+  const OFFICIAL = vm.runInNewContext('(' + /const OFFICIAL = (\[.*?\]);/s.exec(app)[1] + ')');
+  assert.equal(OFFICIAL.length, topics.length, 'one official Cambridge 0610 name for each of the 21 topics');
+  assert.equal(OFFICIAL[0], 'Characteristics and classification of living organisms');
+  assert.equal(OFFICIAL[20], 'Biotechnology and genetic modification');
+  assert.ok(lessons.length > 150);
+  const old = read('subjects/biology.html');
+  assert.ok(old.slice(old.indexOf('<head'), old.indexOf('<head') + 200).includes('data-site="biology"'), 'the old page loads the guard first');
+  assert.match(read('index.html'), /href="subjects\/biology\/index\.html#enter"/);
+  assert.match(read('subjects/biology/integration.js'), /localNavigation:!framed/);
+});
+
+test('the extra Biology notes, questions and films pass the format checks', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = execFileSync(process.execPath, [path.join(root, 'scripts/check-biology-extra.mjs')], { encoding: 'utf8' });
+  assert.match(out, /No problems\./);
+  assert.doesNotMatch(out, /not written yet/);
+});

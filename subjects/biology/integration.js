@@ -3,7 +3,9 @@ import {createRouter,createLessonReward} from './bridge.js?v=balanced';
 const host=document.querySelector('#biology-section');
 const loading=document.querySelector('#biology-loading');
 try {
- const bio=mountBiology(host,{router:createRouter(window),localNavigation:true,localHeader:true,onLessonCompleted:createLessonReward(()=>window.FreshPoints),
+ // inside the new Fresh Biology site (subjects/biology/index.html) the site provides the navigation
+const framed=document.documentElement.classList.contains('fresh-embed');
+ const bio=mountBiology(host,{router:createRouter(window),localNavigation:!framed,localHeader:!framed,onLessonCompleted:createLessonReward(()=>window.FreshPoints),
    onPracticeCorrect: id => window.FreshPoints?.earn('Biology',3,'Correct practice answer','question:'+id),
    onCardRecalled: id => window.FreshPoints?.earn('Biology',2,'Flashcard recalled','flashcard:'+id)});
  loading?.remove();

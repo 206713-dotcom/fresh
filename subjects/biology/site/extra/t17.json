@@ -1,0 +1,317 @@
+{
+  "topic": "t17",
+  "notes": {
+    "lesson-t17": [
+      { "h": "How sex is inherited", "tier": "core", "p": [
+        "Humans have one pair of sex chromosomes: females are XX and males are XY. When gametes form, every egg receives one X chromosome, while half of the sperm receive an X and half receive a Y.",
+        "A genetic diagram shows the result. Parents XX and XY give gametes X and X from the mother, and X and Y from the father, so the offspring are XX, XX, XY and XY. At each fertilisation there is a 1 in 2, or 50%, chance of a boy and a 50% chance of a girl. The sex of the child depends on whether the sperm that fertilises the egg carries an X or a Y chromosome.",
+        "These are probabilities for each child: a family with three girls still has a 50% chance that the next child is a boy."
+      ] },
+      { "h": "Using the key terms", "tier": "core", "p": [
+        "Genotype is the genetic make-up of an organism in terms of its alleles, for example Tt. Phenotype is its observable features, for example tall. Homozygous means having two identical alleles of a gene (TT or tt); heterozygous means having two different alleles (Tt).",
+        "A dominant allele is expressed if it is present, so TT and Tt plants have the same phenotype. A recessive allele is expressed only when no dominant allele is present, so only tt plants show the recessive phenotype. This means you can always write down the genotype of an organism with the recessive phenotype, but an organism with the dominant phenotype could be homozygous or heterozygous. Exam questions use this idea again and again, especially with pedigree diagrams."
+      ] }
+    ],
+    "lesson-t17-detail-genes": [
+      { "h": "Chromosomes, genes and alleles: how they fit together", "tier": "core", "p": [
+        "A chromosome is a long DNA molecule carrying many genes arranged along its length. Chromosomes in body cells come in pairs: one chromosome of each pair came from the mother and one from the father. Both chromosomes of a pair carry the same genes in the same positions.",
+        "The two copies of a gene on a pair of chromosomes may be the same allele or different alleles. For example, both chromosomes of a pair carry the gene for a particular protein, but one may carry an allele that produces a working protein and the other an allele that does not. This is why each body cell has two alleles of each gene, while each gamete carries only one."
+      ] },
+      { "h": "Diploid and haploid nuclei", "tier": "supplement", "p": [
+        "A diploid nucleus contains two sets of chromosomes. In a diploid cell there is a pair of each type of chromosome; a human diploid cell has 23 pairs, 46 chromosomes in total. A haploid nucleus contains a single set of chromosomes, one of each type: a human gamete has 23.",
+        "Fertilisation joins two haploid nuclei to make a diploid zygote, so the chromosome number is restored and stays the same from one generation to the next. A question might give the diploid number for another species, such as 8 chromosomes in a fruit fly body cell, and ask for the number in its gametes (4) or the number of pairs in a body cell (4)."
+      ] }
+    ],
+    "lesson-t17-detail-crosses": [
+      { "h": "Setting out a genetic diagram", "tier": "core", "p": [
+        "Examiners award marks for each stage, so set out every cross in the same way. First choose a letter and define it: for example, B = allele for brown fur and b = allele for white fur. Then write the parental phenotypes and the parental genotypes.",
+        "Next write the gametes, circling each one; a heterozygous parent produces two types (B and b), while a homozygous parent produces only one. Combine the gametes in a Punnett square. Finally, list the offspring genotypes and phenotypes, and give the ratio or probability that the question asks for.",
+        "Choose letters whose capital and lower-case forms look different, such as B and b, rather than S and s or C and c, so that the examiner can read your answer."
+      ] },
+      { "h": "Worked example: a 1:1 ratio", "tier": "core", "p": [
+        "A heterozygous brown mouse (Bb) is crossed with a white mouse (bb). The Bb parent produces gametes B and b in equal numbers; the bb parent produces only b gametes.",
+        "The offspring genotypes are Bb, Bb, bb and bb, so the expected ratio is 1 brown : 1 white, and each offspring has a probability of 0.5 (50%) of being white. If the pair has 12 offspring, the expected numbers are 6 brown and 6 white, although the actual numbers may differ because fertilisation is random.",
+        "Compare this with Bb × Bb, which gives a 3:1 ratio. Knowing which cross gives which ratio lets you work backwards from the numbers of offspring to the genotypes of the parents."
+      ] },
+      { "h": "Interpreting pedigree diagrams", "tier": "core", "p": [
+        "A pedigree diagram shows how a characteristic is inherited in a family. Usually squares are males, circles are females, shaded symbols are affected individuals, and a horizontal line joins two parents, with a vertical line leading down to their children. Always read the key provided.",
+        "The most useful clue is two parents without the condition who have a child with it. The condition must then be caused by a recessive allele, and both parents must be heterozygous. If the allele is d, the affected child is dd and each parent is Dd. An unaffected child of these parents could be DD or Dd, so you cannot be sure of that child's genotype from the diagram alone."
+      ] }
+    ],
+    "lesson-t17-detail-extended-genetics": [
+      { "h": "What the proteins do", "tier": "supplement", "p": [
+        "DNA controls the activities of a cell by controlling which proteins it makes. These proteins include enzymes, which catalyse reactions such as those of respiration and digestion; membrane carriers, which move substances such as ions across membranes in active transport; and receptors for neurotransmitters at synapses.",
+        "This is how genes affect the phenotype: through the proteins they code for. An allele that codes for a faulty enzyme may mean that a reaction does not take place, and an allele that codes for a faulty carrier protein may mean that a substance is not moved into or out of cells. A single gene can therefore have wide effects on an organism."
+      ] },
+      { "h": "Same genes, different cells", "tier": "supplement", "p": [
+        "Nearly every body cell contains the same genes, because all of them are produced by mitosis from the zygote. However, in any particular cell many of these genes are not expressed: each cell makes only the specific proteins it needs.",
+        "For example, a cell in a salivary gland that makes amylase and a muscle cell contain the same genes, but only the salivary gland cell expresses the gene for amylase. Differences in which genes are expressed explain how cells become specialised, with different structures and functions. If a question asks why a muscle cell does not make a digestive enzyme even though it has the gene, the answer is that the gene is present but is not expressed in that cell."
+      ] }
+    ],
+    "lesson-gis-y11-mitosis-meiosis": [
+      { "h": "What mitosis is used for", "tier": "core", "p": [
+        "Mitosis produces genetically identical cells, so it is used whenever new cells must carry the same genetic information as the old ones. Its roles are growth, for example at the tips of roots and shoots in plants; repair of damaged tissues, for example when a cut in the skin heals; replacement of cells that wear out, such as skin cells; and asexual reproduction, for example when a potato tuber grows into a new plant.",
+        "Each new cell receives the same number and type of chromosomes as the parent cell. When a mitosis question asks why the cells are identical, refer to the chromosomes or genetic information being the same, not just to the cells looking the same."
+      ] },
+      { "h": "Copying chromosomes and stem cells", "tier": "supplement", "p": [
+        "Before mitosis, each chromosome is copied exactly. During mitosis the two copies separate, one going into each new nucleus, so the chromosome number is kept the same in each daughter cell. You do not need to name or describe the stages of mitosis.",
+        "Stem cells are unspecialised cells that divide by mitosis to produce daughter cells that can become specialised for specific functions. In humans, stem cells in the bone marrow divide to produce cells that become the different types of blood cell. In plants, cells in the meristems at the root and shoot tips divide by mitosis to produce new cells that then specialise."
+      ] },
+      { "h": "Meiosis and variation", "tier": "supplement", "p": [
+        "Meiosis is a reduction division: the chromosome number is halved from diploid to haploid, and the cells produced are genetically different from each other. In humans it happens only in the testes and ovaries, to make sperm and eggs; in flowering plants it happens in the anthers and ovules.",
+        "Each gamete receives one chromosome from each pair, and which one it receives varies, so gametes carry different combinations of alleles. This is one source of genetic variation, together with random fertilisation and mutation (Topic 18).",
+        "For a comparison, use the same headings for each process: number of cells made (mitosis 2, meiosis 4), chromosome number (kept the same or halved), genetic identity (identical or different) and where it happens."
+      ] }
+    ],
+    "lesson-gis-y11-dna-protein": [
+      { "h": "The structure of DNA", "tier": "supplement", "p": [
+        "A DNA molecule is made of two strands coiled together to form a double helix. Each strand contains chemicals called bases, and the two strands are held together by cross-links formed by pairs of bases.",
+        "The bases always pair in the same way: A with T, and C with G. So if you know the sequence of bases on one strand, you can work out the other. Worked example: if one strand reads A T G C C A, the complementary strand reads T A C G G T.",
+        "Questions may give the percentage of one base and ask for another. If 30% of the bases in a DNA molecule are A, then 30% are T, leaving 40% for C and G together, so 20% are C and 20% are G."
+      ] },
+      { "h": "From base sequence to protein function", "tier": "supplement", "p": [
+        "The order of bases in a gene determines the order of amino acids in the protein it codes for. The order of amino acids determines how the protein chain folds, and so its shape. Shape determines function: for an enzyme, the shape of the active site must be complementary to the substrate (Topic 5).",
+        "This chain explains why a mutation can matter. A change in the base sequence of a gene can change the amino acid sequence, which may change the shape of the protein. An enzyme with a changed active site may no longer bind its substrate. Learn the chain in order: bases, amino acids, shape, function."
+      ] }
+    ],
+    "lesson-gis-y11-genetic-diagrams": [
+      { "h": "Pure-breeding parents and the F1 and F2", "tier": "core", "p": [
+        "Pure-breeding individuals are homozygous, and when identical pure-breeding individuals are bred together all the offspring show the same phenotype. If a pure-breeding tall pea plant (TT) is crossed with a pure-breeding short pea plant (tt), every offspring in the F1 generation is Tt and tall.",
+        "If two F1 plants are crossed (Tt × Tt), the offspring in the next generation are TT, Tt, Tt and tt, giving a ratio of 3 tall : 1 short. The short phenotype reappears even though no F1 plant was short, because the recessive allele was carried, but not expressed, in the heterozygous F1 plants."
+      ] },
+      { "h": "Ratios are probabilities", "tier": "core", "p": [
+        "A 3:1 ratio means that each offspring has a 3 in 4 chance of the dominant phenotype and a 1 in 4 chance of the recessive phenotype. It does not mean that every family of four will contain exactly one recessive individual. Each fertilisation is a separate random event, so which gametes fuse is a matter of chance.",
+        "Observed ratios get closer to the expected ratio when the number of offspring is large. If a cross produces 406 tall and 134 short plants, the ratio is 406 ÷ 134, about 3.0 : 1, which matches the expected 3:1. To turn a ratio into a probability, divide by the total number of parts: 1 out of 4 parts is 0.25, or 25%."
+      ] },
+      { "h": "Test crosses", "tier": "supplement", "p": [
+        "An organism with the dominant phenotype could be homozygous or heterozygous. To find out, it is crossed with an organism showing the recessive phenotype, which must be homozygous recessive. This is a test cross.",
+        "If the unknown parent is homozygous (TT × tt), all the offspring are Tt and show the dominant phenotype. If it is heterozygous (Tt × tt), about half the offspring show the recessive phenotype, a 1:1 ratio. So even one offspring with the recessive phenotype shows that the unknown parent is heterozygous.",
+        "A large number of offspring is needed for a confident conclusion: if only a few offspring are produced and all are dominant, a heterozygous parent cannot be ruled out."
+      ] }
+    ],
+    "lesson-gis-y11-codominance": [
+      { "h": "ABO blood groups", "tier": "supplement", "p": [
+        "The gene for ABO blood groups has three alleles: Iᴬ, Iᴮ and Iᵒ. Iᴬ and Iᴮ are codominant, so a person with genotype IᴬIᴮ has blood group AB, because both alleles contribute to the phenotype. Iᵒ is recessive to both Iᴬ and Iᴮ.",
+        "This gives six genotypes but only four phenotypes: IᴬIᴬ and IᴬIᵒ are group A; IᴮIᴮ and IᴮIᵒ are group B; IᴬIᴮ is group AB; IᵒIᵒ is group O.",
+        "Worked example: parents IᴬIᵒ (group A) and IᴮIᵒ (group B) produce gametes Iᴬ and Iᵒ, and Iᴮ and Iᵒ. The offspring are IᴬIᴮ, IᴬIᵒ, IᴮIᵒ and IᵒIᵒ, so each child has a 1 in 4 chance of each of the blood groups AB, A, B and O."
+      ] },
+      { "h": "Sex linkage: red-green colour blindness", "tier": "supplement", "p": [
+        "A sex-linked characteristic is one in which the gene responsible is located on a sex chromosome, which makes it more common in one sex. The allele for red-green colour blindness is recessive and is carried on the X chromosome; the Y chromosome does not carry this gene. Write the alleles on the X: Xᴺ for normal vision and Xⁿ for colour blindness.",
+        "A male has only one X chromosome, so a single recessive allele (XⁿY) makes him colour blind. A female needs two recessive alleles (XⁿXⁿ); a heterozygous female (XᴺXⁿ) is a carrier with normal vision. This is why the condition is more common in males.",
+        "Sons always inherit their X chromosome from their mother. So a colour-blind father cannot pass the condition to his sons, but all of his daughters will receive his Xⁿ."
+      ] }
+    ]
+  },
+  "questions": [
+    { "id": "x-t17-01", "lessonId": "lesson-t17-detail-genes", "type": "mcq", "tier": "core",
+      "stem": "What is a gene?",
+      "options": ["A pair of chromosomes", "A length of DNA that codes for a protein", "An alternative form of an allele", "A protein that controls a characteristic"],
+      "correct": 1,
+      "explanation": "A gene is a length of DNA that codes for a protein. An allele is an alternative form of a gene, not the other way round." },
+    { "id": "x-t17-02", "lessonId": "lesson-t17", "type": "mcq", "tier": "core",
+      "stem": "A couple already have two sons. What is the probability that their next child will be a girl?",
+      "options": ["0", "0.25", "0.5", "1"],
+      "correct": 2,
+      "explanation": "Each fertilisation is independent: half the sperm carry X and half carry Y, so the probability of a girl is 0.5 every time, whatever the sex of earlier children." },
+    { "id": "x-t17-03", "lessonId": "lesson-t17", "type": "mcq", "tier": "core",
+      "stem": "Which gamete determines the sex of a human child?",
+      "options": ["The sperm, because it can carry an X or a Y chromosome", "The egg, because it can carry an X or a Y chromosome", "The egg, because it always carries a Y chromosome", "The sperm, because it always carries an X chromosome"],
+      "correct": 0,
+      "explanation": "Every egg carries an X chromosome. Half of the sperm carry X and half carry Y, so the sperm that fertilises the egg decides whether the child is XX or XY." },
+    { "id": "x-t17-04", "lessonId": "lesson-t17", "type": "mcq", "tier": "core",
+      "stem": "A plant shows the recessive phenotype for flower colour. What must its genotype be?",
+      "options": ["Homozygous dominant", "Heterozygous", "Homozygous recessive", "Either homozygous or heterozygous"],
+      "correct": 2,
+      "explanation": "A recessive allele is expressed only when no dominant allele is present, so the plant must have two recessive alleles. A dominant phenotype could be homozygous or heterozygous." },
+    { "id": "x-t17-05", "lessonId": "lesson-t17-detail-genes", "type": "mcq", "tier": "supplement",
+      "stem": "The body cells of a dog contain 78 chromosomes. How many chromosomes are in the nucleus of a dog sperm cell?",
+      "options": ["23", "39", "78", "156"],
+      "correct": 1,
+      "explanation": "Gametes are haploid, with one set of chromosomes, so a sperm has half the diploid number: 78 ÷ 2 = 39. 23 is the human haploid number." },
+    { "id": "x-t17-06", "lessonId": "lesson-t17-detail-genes", "type": "mcq", "tier": "supplement",
+      "stem": "Which statement describes a diploid nucleus?",
+      "options": ["It contains a single set of chromosomes", "It contains only sex chromosomes", "It is found only in gametes", "It contains two sets of chromosomes"],
+      "correct": 3,
+      "explanation": "A diploid nucleus contains two sets of chromosomes, with a pair of each type. Gametes are haploid, with a single set." },
+    { "id": "x-t17-07", "lessonId": "lesson-gis-y11-mitosis-meiosis", "type": "mcq", "tier": "core",
+      "stem": "Which is NOT a role of mitosis?",
+      "options": ["Growth", "Repair of damaged tissues", "Asexual reproduction", "Production of gametes"],
+      "correct": 3,
+      "explanation": "Gametes are produced by meiosis. Mitosis is used for growth, repair, replacement of cells and asexual reproduction." },
+    { "id": "x-t17-08", "lessonId": "lesson-gis-y11-mitosis-meiosis", "type": "mcq", "tier": "supplement",
+      "stem": "What happens to the chromosomes of a cell before it divides by mitosis?",
+      "options": ["Each chromosome is copied exactly", "The number of chromosomes is halved", "The chromosomes fuse in pairs", "Half of the chromosomes are destroyed"],
+      "correct": 0,
+      "explanation": "Each chromosome is duplicated exactly before mitosis. The copies separate during mitosis, so each daughter cell keeps the same chromosome number. Halving happens in meiosis." },
+    { "id": "x-t17-09", "lessonId": "lesson-gis-y11-mitosis-meiosis", "type": "mcq", "tier": "supplement",
+      "stem": "What are stem cells?",
+      "options": ["Specialised cells that cannot divide", "Cells found only in plant stems", "Cells that divide by meiosis to produce gametes", "Unspecialised cells that divide by mitosis to produce cells that can become specialised"],
+      "correct": 3,
+      "explanation": "Stem cells are unspecialised cells that divide by mitosis; their daughter cells can become specialised for specific functions, such as different blood cells." },
+    { "id": "x-t17-10", "lessonId": "lesson-gis-y11-mitosis-meiosis", "type": "mcq", "tier": "supplement",
+      "stem": "Which statement about meiosis is correct?",
+      "options": ["It produces genetically identical cells for growth", "It keeps the chromosome number the same", "It halves the chromosome number and produces genetically different cells", "It happens in all body cells"],
+      "correct": 2,
+      "explanation": "Meiosis is a reduction division that halves the chromosome number from diploid to haploid and produces genetically different cells. It happens only in the reproductive organs." },
+    { "id": "x-t17-11", "lessonId": "lesson-gis-y11-dna-protein", "type": "mcq", "tier": "supplement",
+      "stem": "One strand of a DNA molecule has the base sequence A C G T T. What is the sequence on the complementary strand?",
+      "options": ["A C G T T", "T G C A A", "G T A C C", "C A T G G"],
+      "correct": 1,
+      "explanation": "A always pairs with T and C always pairs with G, so A C G T T pairs with T G C A A." },
+    { "id": "x-t17-12", "lessonId": "lesson-gis-y11-dna-protein", "type": "mcq", "tier": "supplement",
+      "stem": "In a sample of DNA, 22% of the bases are G. What percentage of the bases are T?",
+      "options": ["22%", "28%", "44%", "56%"],
+      "correct": 1,
+      "explanation": "G pairs with C, so C is also 22%, and G + C = 44%. That leaves 56% for A + T, and A = T, so T = 28%." },
+    { "id": "x-t17-13", "lessonId": "lesson-t17-detail-extended-genetics", "type": "mcq", "tier": "supplement",
+      "stem": "Where are amino acids joined together to make a protein?",
+      "options": ["At a ribosome in the cytoplasm", "On the DNA in the nucleus", "In the mitochondria", "In the cell membrane"],
+      "correct": 0,
+      "explanation": "mRNA carries a copy of the gene from the nucleus to a ribosome in the cytoplasm, where amino acids are joined in the order set by the code. DNA stays in the nucleus." },
+    { "id": "x-t17-14", "lessonId": "lesson-t17-detail-extended-genetics", "type": "mcq", "tier": "supplement",
+      "stem": "A muscle cell and a salivary gland cell from the same person make different proteins. Why?",
+      "options": ["They contain different genes", "They have different numbers of chromosomes", "Different genes are expressed in each cell", "Muscle cells have no DNA"],
+      "correct": 2,
+      "explanation": "Both cells contain the same genes because they came from the zygote by mitosis, but each cell expresses only the genes for the proteins it needs." },
+    { "id": "x-t17-15", "lessonId": "lesson-t17-detail-crosses", "type": "mcq", "tier": "core",
+      "stem": "Two heterozygous plants are crossed and produce 200 seeds. About how many seeds are expected to grow into plants with the recessive phenotype?",
+      "options": ["25", "50", "100", "150"],
+      "correct": 1,
+      "explanation": "A heterozygous cross gives a 3:1 ratio, so 1/4 are expected to be recessive: 200 ÷ 4 = 50. 150 is the expected number with the dominant phenotype." },
+    { "id": "x-t17-16", "lessonId": "lesson-t17-detail-crosses", "type": "mcq", "tier": "core",
+      "stem": "In a pedigree diagram, two parents without a condition have a child with the condition. What does this show?",
+      "options": ["The condition is caused by a recessive allele and both parents are heterozygous", "The condition is caused by a dominant allele and both parents are homozygous", "The condition is caused only by the environment", "Only the father carries the allele for the condition"],
+      "correct": 0,
+      "explanation": "The child must have two recessive alleles, one from each parent. As the parents do not have the condition, each must also carry a dominant allele, so both are heterozygous." },
+    { "id": "x-t17-17", "lessonId": "lesson-gis-y11-genetic-diagrams", "type": "mcq", "tier": "core",
+      "stem": "A pure-breeding tall pea plant (TT) is crossed with a pure-breeding short pea plant (tt). What are the offspring?",
+      "options": ["All TT and tall", "3 tall : 1 short", "All Tt and tall", "1 tall : 1 short"],
+      "correct": 2,
+      "explanation": "The TT parent gives only T gametes and the tt parent only t gametes, so every offspring is Tt and tall. A 3:1 ratio comes from crossing two Tt plants." },
+    { "id": "x-t17-18", "lessonId": "lesson-gis-y11-genetic-diagrams", "type": "mcq", "tier": "supplement",
+      "stem": "In a test cross, an organism with the dominant phenotype is crossed with which organism?",
+      "options": ["A homozygous dominant organism", "A heterozygous organism", "A homozygous recessive organism", "Another organism with the dominant phenotype"],
+      "correct": 2,
+      "explanation": "A test cross uses a homozygous recessive organism, because it can only give recessive alleles, so the offspring phenotypes reveal the unknown parent's alleles." },
+    { "id": "x-t17-19", "lessonId": "lesson-gis-y11-genetic-diagrams", "type": "mcq", "tier": "supplement",
+      "stem": "A test cross produced 24 offspring: 13 with the dominant phenotype and 11 with the recessive phenotype. What was the genotype of the parent being tested?",
+      "options": ["Homozygous dominant", "Heterozygous", "Homozygous recessive", "It cannot be worked out"],
+      "correct": 1,
+      "explanation": "Recessive offspring appeared in roughly a 1:1 ratio, so the tested parent must have passed on a recessive allele: it is heterozygous. A homozygous dominant parent would give only dominant offspring." },
+    { "id": "x-t17-20", "lessonId": "lesson-gis-y11-codominance", "type": "mcq", "tier": "supplement",
+      "stem": "A parent with genotype IᴬIᴮ has children with a parent of genotype IᵒIᵒ. Which blood groups can the children have?",
+      "options": ["A or B only", "AB or O only", "A, B, AB or O", "O only"],
+      "correct": 0,
+      "explanation": "The gametes are Iᴬ or Iᴮ from one parent and Iᵒ from the other, so the children are IᴬIᵒ (group A) or IᴮIᵒ (group B). No child can be AB or O." },
+    { "id": "x-t17-21", "lessonId": "lesson-gis-y11-codominance", "type": "mcq", "tier": "supplement",
+      "stem": "Why is red-green colour blindness more common in males than in females?",
+      "options": ["The allele is on the Y chromosome", "Males inherit the allele from their father", "The allele is dominant in males and recessive in females", "Males have only one X chromosome, so one recessive allele is expressed"],
+      "correct": 3,
+      "explanation": "The allele is recessive and on the X chromosome. A male has one X, so one recessive allele makes him colour blind; a female needs two. Sons get their X from their mother, not their father." },
+    { "id": "x-t17-22", "lessonId": "lesson-gis-y11-codominance", "type": "mcq", "tier": "supplement",
+      "stem": "A colour-blind man (XⁿY) and a woman who is homozygous for normal vision (XᴺXᴺ) have a daughter. What is the probability that the daughter is a carrier?",
+      "options": ["0%", "25%", "50%", "100%"],
+      "correct": 3,
+      "explanation": "Every daughter receives her father's only X chromosome, which carries Xⁿ, and an Xᴺ from her mother, so every daughter is XᴺXⁿ, a carrier." },
+    { "id": "x-t17-23", "lessonId": "lesson-t17", "type": "written", "tier": "core",
+      "stem": "Use a genetic diagram to show how sex is inherited in humans, and state the probability that a child will be male. [4]",
+      "max": 4,
+      "rubric": [
+        "Parental genotypes XX and XY",
+        "Gametes X (and X) from mother; X and Y from father",
+        "Offspring XX, XX, XY, XY / correctly combined in a Punnett square",
+        "Probability of male = 0.5 / 50% / 1 in 2"
+      ],
+      "explanation": "The mother is XX and the father XY. All eggs carry X; half the sperm carry X and half carry Y. Combining the gametes gives XX, XX, XY and XY, so the probability of a male child is 0.5 (50%)." },
+    { "id": "x-t17-24", "lessonId": "lesson-t17-detail-crosses", "type": "written", "tier": "core",
+      "stem": "In guinea pigs, the allele for black fur (B) is dominant to the allele for white fur (b). Two black guinea pigs have a white offspring. Use a genetic diagram to explain this, and give the probability that their next offspring will be white. [4]",
+      "max": 4,
+      "rubric": [
+        "Both parents are Bb",
+        "Gametes B and b from each parent",
+        "Offspring BB, Bb, Bb, bb, with bb being white",
+        "Probability = 0.25 / 25% / 1 in 4"
+      ],
+      "explanation": "A white offspring must be bb, so it received a b allele from each parent. The black parents must therefore both be Bb. Each produces B and b gametes, giving offspring BB, Bb, Bb and bb. Only bb is white, so the probability is 1 in 4 (25%)." },
+    { "id": "x-t17-25", "lessonId": "lesson-t17-detail-crosses", "type": "written", "tier": "core",
+      "stem": "In a family, two parents who do not have a genetic condition have a daughter who has it. Explain what this shows about the allele causing the condition and the genotypes of the parents. [3]",
+      "max": 3,
+      "rubric": [
+        "The allele (for the condition) is recessive",
+        "Both parents are heterozygous / carriers",
+        "Daughter is homozygous recessive / inherited one recessive allele from each parent"
+      ],
+      "explanation": "Because neither parent has the condition but their daughter does, the allele must be recessive. The daughter is homozygous recessive, having received one recessive allele from each parent, so both parents are heterozygous carriers." },
+    { "id": "x-t17-26", "lessonId": "lesson-gis-y11-genetic-diagrams", "type": "written", "tier": "supplement",
+      "stem": "In mice, black fur (B) is dominant to white fur (b). Explain how a test cross could be used to find out whether a black mouse is homozygous or heterozygous. [4]",
+      "max": 4,
+      "rubric": [
+        "Cross the black mouse with a white / homozygous recessive (bb) mouse",
+        "If all offspring are black, the mouse is homozygous (BB)",
+        "If any offspring are white / about half are white (1:1), the mouse is heterozygous (Bb)",
+        "A large number of offspring is needed for a reliable conclusion"
+      ],
+      "explanation": "Breed the black mouse with a white (bb) mouse. If the black mouse is BB, all the offspring will be Bb and black. If it is Bb, about half of the offspring will be bb and white. Many offspring are needed, because a heterozygous mouse could produce only black offspring in a small litter by chance." },
+    { "id": "x-t17-27", "lessonId": "lesson-gis-y11-dna-protein", "type": "written", "tier": "supplement",
+      "stem": "Explain how a change in the base sequence of a gene could stop an enzyme from working. [4]",
+      "max": 4,
+      "rubric": [
+        "Base sequence determines the sequence of amino acids",
+        "A different amino acid sequence is produced",
+        "The protein folds into a different shape / active site changes shape",
+        "Substrate no longer fits / is not complementary to the active site"
+      ],
+      "explanation": "The sequence of bases in the gene determines the order of amino acids in the enzyme. A change in the base sequence can change the amino acid sequence, so the enzyme folds into a different shape. If the shape of the active site changes, the substrate is no longer complementary and cannot bind." },
+    { "id": "x-t17-28", "lessonId": "lesson-gis-y11-codominance", "type": "written", "tier": "supplement",
+      "stem": "A woman with genotype IᴬIᵒ and a man with genotype IᴮIᵒ have a child. Use a genetic diagram to find the probability that the child has blood group O. [4]",
+      "max": 4,
+      "rubric": [
+        "Gametes Iᴬ and Iᵒ from the woman; Iᴮ and Iᵒ from the man",
+        "Offspring genotypes IᴬIᴮ, IᴬIᵒ, IᴮIᵒ, IᵒIᵒ",
+        "Phenotypes AB, A, B, O",
+        "Probability of group O = 0.25 / 25% / 1 in 4"
+      ],
+      "explanation": "The woman produces Iᴬ and Iᵒ gametes, and the man produces Iᴮ and Iᵒ gametes. The possible children are IᴬIᴮ (AB), IᴬIᵒ (A), IᴮIᵒ (B) and IᵒIᵒ (O), so the probability of group O is 1 in 4." },
+    { "id": "x-t17-29", "lessonId": "lesson-gis-y11-mitosis-meiosis", "type": "written", "tier": "supplement",
+      "stem": "Explain why gametes must be produced by meiosis rather than by mitosis. [3]",
+      "max": 3,
+      "rubric": [
+        "Meiosis halves the chromosome number / produces haploid nuclei",
+        "At fertilisation two gametes fuse, restoring the diploid number / 46 in humans",
+        "If gametes were made by mitosis, the chromosome number would double every generation"
+      ],
+      "explanation": "Meiosis halves the chromosome number, producing haploid gametes. When two gametes fuse at fertilisation, the diploid number is restored. If gametes were made by mitosis they would be diploid, and the chromosome number would double in each generation." },
+    { "id": "x-t17-30", "lessonId": "lesson-t17-detail-extended-genetics", "type": "written", "tier": "supplement",
+      "stem": "Describe how the information in a gene is used to make a protein. [4]",
+      "max": 4,
+      "rubric": [
+        "The gene / DNA (in the nucleus) is copied to make mRNA",
+        "mRNA moves out of the nucleus into the cytoplasm",
+        "mRNA attaches to a ribosome",
+        "Amino acids are joined in a specific sequence set by the base sequence / code"
+      ],
+      "explanation": "The gene stays in the nucleus, where a copy of it is made as messenger RNA. The mRNA leaves the nucleus and attaches to a ribosome in the cytoplasm, where amino acids are joined together in the sequence set by the base sequence of the gene." }
+  ],
+  "film": {
+    "title": "Passing on the code",
+    "scenes": [
+      { "kind": "title", "say": "Why do children resemble their parents but never exactly? In this film we follow genetic information from DNA to protein, and from parents to offspring.", "title": "Inheritance", "sub": "Genes, alleles and crosses" },
+      { "kind": "flow", "say": "A chromosome is one long molecule of DNA. Along it are genes, each a length of DNA that codes for a protein. Different versions of the same gene are called alleles.",
+        "steps": ["Chromosome", "DNA", "Gene", "Allele"] },
+      { "kind": "flow", "say": "To make a protein, the gene is copied as messenger RNA in the nucleus. The mRNA travels to a ribosome, where amino acids are joined in the order set by the code.",
+        "steps": ["Gene in nucleus", "mRNA copy", "To ribosome", "Amino acids joined", "Protein folds"] },
+      { "kind": "compare", "say": "Mitosis makes genetically identical cells for growth and repair. Meiosis halves the chromosome number to make gametes, and every gamete it produces is genetically different.",
+        "left": { "title": "Mitosis", "items": ["Identical cells", "Number kept", "Growth and repair"] },
+        "right": { "title": "Meiosis", "items": ["Different cells", "Number halved", "Makes gametes"] } },
+      { "kind": "list", "say": "Learn four pairs of words. Genotype means the alleles present, phenotype means the observable features, homozygous means two identical alleles, and heterozygous means two different alleles.",
+        "items": ["Genotype: alleles", "Phenotype: features", "Homozygous: same", "Heterozygous: different"] },
+      { "kind": "bars", "say": "Cross two heterozygous parents and, on average, one in four offspring is AA, two are Aa and one is aa. That gives three dominant to one recessive.",
+        "items": [["AA", 1], ["Aa", 2], ["aa", 1]], "unit": "out of 4" },
+      { "kind": "compare", "say": "In codominance both alleles show, so Iᴬ with Iᴮ gives blood group AB. In sex linkage the gene is on the X chromosome, so conditions like colour blindness affect more males.",
+        "left": { "title": "Codominance", "items": ["Both alleles expressed", "Blood group AB"] },
+        "right": { "title": "Sex linkage", "items": ["Gene on X", "More males affected"] } },
+      { "kind": "list", "say": "For full marks on any cross, define your letters, write and circle the gametes, combine them in a Punnett square, then state the phenotypes and the ratio.",
+        "items": ["Define letters", "Circle gametes", "Punnett square", "State the ratio"] }
+    ]
+  }
+}

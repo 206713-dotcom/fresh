@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../gis-points.css?v=3">
+<script src="../../gis-points.js?v=6"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fresh Biology: Cambridge IGCSE Biology 0610 lessons, diagrams, live models, practice questions marked against the mark scheme, flashcards, practicals and mock papers.">
+<title>Fresh Biology</title>
+<link rel="stylesheet" href="site/fonts.css?v=bio-10">
+<link rel="stylesheet" href="site/app.css?v=bio-10">
+<link rel="stylesheet" href="site/base.css?v=bio-10">
+<link rel="stylesheet" href="site/bio.css?v=bio-10">
+<link rel="stylesheet" href="../science-loading.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
+</head>
+<body>
+
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Fresh Biology</a>
+</nav>
+<div class="science-loading" id="science-loading" data-subject="Biology">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening Biology</h1>
+    <p role="status">Loading lessons and study tools…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Biology.</p></noscript>
+<script src="../science-loading.js?v=1"></script>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<section class="start" id="start" aria-label="Biology home">
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Fresh Biology</a>
+</nav>
+ <div class="hero">
+  <canvas id="life" role="img" aria-label="A live scene showing one Biology idea at a time: a living cell, diffusion, photosynthesis, the double circulation, DNA and a food chain."></canvas>
+  <div class="start-top">
+    <span class="grow" style="flex:1"></span>
+    <a class="tool on-sky" href="#record">Tracker</a>
+    <a class="tool on-sky" href="#biology">Lessons</a>
+    <a class="tool on-sky" href="#flashcards">Flashcards</a>
+    <a class="tool on-sky" href="#tool//exams">Exam centre</a>
+    <a class="lab-card" href="#lab" aria-label="Open the Biology practicals, virtual investigations">
+      <span class="lab-art" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="56" fill="url(#bioGlow)"/>
+        <defs><radialGradient id="bioGlow"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#bff0e2" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="60" cy="78" rx="38" ry="12" fill="#e9fbf5" stroke="#0c4744" stroke-width="2.4"/>
+        <ellipse cx="60" cy="74" rx="38" ry="12" fill="#ffffff" stroke="#0c4744" stroke-width="2.4"/>
+        <ellipse class="lab-cell c1" cx="48" cy="73" rx="9" ry="4.6" fill="#8ff0d0" stroke="#127a6b" stroke-width="1.6"/><circle cx="48" cy="73" r="1.8" fill="#6a4fc4"/>
+        <ellipse class="lab-cell c2" cx="70" cy="76" rx="7" ry="3.6" fill="#ffd2c4" stroke="#e0664f" stroke-width="1.6"/><circle cx="70" cy="76" r="1.4" fill="#6a4fc4"/>
+        <ellipse class="lab-cell c3" cx="64" cy="69" rx="5" ry="2.6" fill="#8ff0d0" stroke="#127a6b" stroke-width="1.4"/>
+        <path d="M48 20h14l-2 8h-10z" fill="#0c4744"/><path d="M53 28v22" stroke="#0c4744" stroke-width="5" stroke-linecap="round"/><circle cx="55" cy="56" r="5" fill="#ff9b7d" stroke="#0c4744" stroke-width="2"/></svg></span>
+      <span class="lab-txt">
+        <span class="lab-kick">Virtual practicals · Papers 5 and 6</span>
+        <b>Biology Lab</b>
+        <span class="lab-sub">Plan, measure, graph and evaluate.</span>
+        <span class="lab-go">Open the lab <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </span>
+    </a>
+  </div>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">Biology · Cambridge IGCSE 0610</p>
+      <h1>Understand biology from the cell up.</h1>
+      <p class="lede">All 21 syllabus topics in order. Every process explained. Every mark accounted for.</p>
+      <nav class="stage-pick" id="stagePick" aria-label="Choose your route"></nav>
+      <div class="start-cta">
+        <a class="btn" href="#biology">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#level-test">Level Test</a>
+        <a class="btn ghost" href="#practice">Practice questions</a>
+      </div>
+    </div>
+  </div>
+  <div class="start-foot">
+    <details class="live-note">
+      <summary>Live scene: what you are looking at</summary>
+      <div>
+        <p id="lvSay"></p>
+        <p>Honest caveats: the scene is a simplified picture of each idea, not to scale. Use it to picture the idea, then read the lesson for the detail.</p>
+      </div>
+    </details>
+    <div class="orb-ctl">
+      <p class="orb-name" id="lvName" aria-live="polite"></p>
+      <div class="orb-chips" id="lvChips" role="group" aria-label="Choose an idea to show"></div>
+      <p class="orb-key" id="lvKey"></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">Try a question and a live model <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="home-more" id="homeMore"></div>
+</section>
+
+<header class="bar" id="bar" hidden>
+  <nav class="tabs" id="tabs" aria-label="Core or Extended"></nav>
+  <span class="grow"></span>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons and definitions" autocomplete="off" aria-label="Search lessons and definitions">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <a class="tool" href="#simulations" data-tool="simulations" title="Simulations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5M10.5 3.5v6L5 19a1.5 1.5 0 0 0 1.3 2.2h11.4A1.5 1.5 0 0 0 19 19l-5.5-9.5v-6"/><path d="M7.5 15h9"/></svg><span>Simulations</span></a>
+  <a class="tool" href="#tool//diagrams" data-tool="/diagrams" title="Diagrams"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="11" cy="11" r="3"/><path d="M16 7.5h.01M7.5 15.5h.01"/></svg><span>Diagrams</span></a>
+  <a class="tool" href="#practice" data-tool="practice" title="Practice questions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg><span>Practice</span></a>
+  <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Flashcards</span></a>
+  <a class="tool" href="#record" data-tool="record" title="Your record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4M12 8v4l3 2"/></svg><span>Record</span></a>
+  <a class="tool" href="#lab" data-tool="lab" title="Biology Lab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="15" rx="8" ry="3"/><path d="M4 15v1c0 1.7 3.6 3 8 3s8-1.3 8-3v-1"/></svg><span>Lab</span></a>
+  <a class="tool" href="#definitions" data-tool="definitions" title="Definitions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Definitions</span></a>
+  <a class="tool" href="#films" data-tool="films" title="Films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg><span>Films</span></a>
+  <a class="tool" href="#tools" data-tool="tools" title="Exam centre, mistakes, planner and more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>More</span></a>
+</header>
+
+<main id="view" tabindex="-1" hidden></main>
+
+<script src="site/life.js?v=bio-10"></script>
+<script src="site/models.js?v=bio-10"></script>
+<script src="site/lab.js?v=bio-10"></script>
+<script src="site/bfilms.js?v=bio-10"></script>
+<script src="../fresh-cards.js?v=2"></script>
+<script type="module" src="site/app.js?v=bio-10"></script>
+</body>
+</html>

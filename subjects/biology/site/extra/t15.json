@@ -1,0 +1,593 @@
+{
+  "topic": "t15",
+  "notes": {
+    "lesson-t15": [
+      {
+        "h": "What counts as a drug",
+        "p": [
+          "The syllabus definition is broad: a drug is any substance taken into the body that modifies or affects chemical reactions in the body. The key idea is that the substance changes how the body works.",
+          "Medicines are drugs used to treat or prevent disease, or to relieve symptoms. Antibiotics such as penicillin are medicines. Not every drug is a medicine, however: caffeine in coffee is a drug because it affects reactions in the body, even though it is not taken to treat a disease.",
+          "Food and drink are not usually described as drugs. When writing the definition, include both parts: taken into the body, and modifies or affects chemical reactions in the body."
+        ],
+        "tier": "core"
+      },
+      {
+        "h": "Antibiotics and the different pathogens",
+        "p": [
+          "Topic 10 describes pathogens as disease-causing organisms, including bacteria and viruses. Antibiotics are used to treat infections caused by bacteria. They either kill the bacteria or stop them from multiplying, which gives the body's immune system time to remove the rest.",
+          "Antibiotics do not affect viruses. Colds and influenza are caused by viruses, so taking an antibiotic will not cure them. The person's immune system has to deal with the virus instead.",
+          "This is why doctors first decide what is causing an infection. Giving antibiotics for a viral infection does not help the patient and only exposes bacteria in their body to the antibiotic unnecessarily."
+        ],
+        "tier": "core"
+      },
+      {
+        "h": "How exam questions test this topic",
+        "p": [
+          "Questions on drugs are usually short, but they are often combined with other topics. Expect to be asked for the definition of a drug, to state that antibiotics kill bacteria but do not affect viruses, and to state that some bacteria are resistant to antibiotics, which makes antibiotics less effective.",
+          "Extended questions often link resistance to natural selection in Topic 18, or ask how the development of resistant bacteria such as MRSA can be reduced.",
+          "Data questions may show the number of bacteria over the days of a course of antibiotics, or clear zones around antibiotic discs on an agar plate. Describe the pattern with numbers first, then explain it."
+        ],
+        "tier": "core"
+      }
+    ],
+    "lesson-t15-detail-drugs": [
+      {
+        "h": "Bacteria and viruses are built differently",
+        "p": [
+          "A bacterium is a single living cell. It has a cell wall, a cell membrane, cytoplasm, ribosomes, a circular DNA molecule and often plasmids. It carries out its own chemical reactions, including respiration and protein synthesis.",
+          "A virus is not a cell. It is made of genetic material inside a protein coat. It has no cell wall, no cytoplasm and no ribosomes of its own, and it can only reproduce inside a host cell, using that cell's structures.",
+          "Antibiotics work by affecting structures or reactions that bacterial cells have, such as making the cell wall. Because viruses do not have these structures, antibiotics have nothing to act on, so viruses are not affected."
+        ],
+        "tier": "core"
+      },
+      {
+        "h": "Testing antibiotics on an agar plate",
+        "p": [
+          "The effect of antibiotics can be compared by spreading bacteria evenly over a sterile agar plate and placing small paper discs soaked in different antibiotics on the surface. The plate is sealed and incubated. In school laboratories the temperature is kept at about 25 °C, not 37 °C, to reduce the risk of growing bacteria that cause disease in humans.",
+          "Where an antibiotic kills the bacteria or stops them growing, a clear zone appears around the disc. The larger the clear zone, the more effective the antibiotic is against that type of bacterium. No clear zone means the bacteria are resistant to it.",
+          "Calculations may ask for the area of a clear zone using area = πr², where r is half the measured diameter."
+        ],
+        "tier": "core"
+      },
+      {
+        "h": "MRSA and minimising resistance",
+        "p": [
+          "MRSA is a strain of the bacterium Staphylococcus aureus that is resistant to several commonly used antibiotics. Infections caused by resistant bacteria are harder to treat, because the usual antibiotics no longer work against them.",
+          "The syllabus gives two ways to minimise the development of resistant bacteria. First, use antibiotics only when they are essential, so that bacteria are exposed to them less often. This means not using them for viral infections or for mild infections that the body can clear on its own. Second, make sure the treatment is completed, taking the full course as prescribed, so that as many of the bacteria as possible are killed and fewer survive.",
+          "In an exam answer, name both methods and link them to fewer resistant bacteria surviving and multiplying."
+        ],
+        "tier": "supplement"
+      }
+    ],
+    "lesson-gis-y10-antibiotics": [
+      {
+        "h": "Resistance as natural selection: a worked example",
+        "p": [
+          "Imagine a population of bacteria causing an infection. By chance, a random mutation in one bacterium produces an allele that makes it resistant to an antibiotic. The antibiotic did not cause this mutation; it was already present before treatment.",
+          "When the antibiotic is used, it acts as a selection pressure. Non-resistant bacteria are killed, while the resistant bacterium survives. With less competition, it reproduces and passes the resistance allele to its offspring. Over many generations, the proportion of resistant bacteria in the population increases.",
+          "Bacteria reproduce asexually and can do so quickly, so resistance can spread through a population in a short time. This is natural selection, the same process described in Topic 18."
+        ],
+        "tier": "supplement"
+      },
+      {
+        "h": "Reading data on a course of antibiotics",
+        "p": [
+          "A typical graph shows the number of bacteria in a patient during a course of antibiotics. The number falls steeply at first, as the non-resistant bacteria are killed, and then more slowly.",
+          "If the patient stops taking the antibiotic early, the number of bacteria can rise again. The bacteria that survived the first few days are more likely to be the more resistant ones, so the returning population contains a higher proportion of resistant bacteria and is harder to treat.",
+          "To describe such a graph, quote numbers and days from the axes. To explain it, use the ideas of killing non-resistant bacteria, survival of resistant ones, and their reproduction. This is why completing the treatment is recommended."
+        ],
+        "tier": "supplement"
+      },
+      {
+        "h": "Antibiotics, antibodies and the immune system",
+        "p": [
+          "Antibiotics and antibodies sound alike but are very different. An antibiotic is a drug taken into the body to kill bacteria or stop them multiplying. An antibody is a protein made by lymphocytes, a type of white blood cell, as part of the body's own defence against pathogens.",
+          "Antibiotics act only on bacteria, but the immune system can respond to viruses as well as bacteria. This is why people recover from viral infections such as colds without antibiotics.",
+          "Also be precise about resistance: bacteria become resistant, not the patient. A sentence such as the patient became resistant to the antibiotic will not gain credit. Write that the bacteria in the patient are resistant."
+        ],
+        "tier": "core"
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "x-t15-01",
+      "lessonId": "lesson-t15",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which statement describes a drug?",
+      "options": [
+        "Any substance made by a gland and carried in the blood",
+        "Any substance taken into the body that modifies or affects chemical reactions in the body",
+        "Any substance that kills bacteria",
+        "Any substance that is digested in the alimentary canal"
+      ],
+      "correct": 1,
+      "explanation": "This is the syllabus definition of a drug. A substance made by a gland and carried in blood is a hormone, and substances that kill bacteria are only one kind of drug."
+    },
+    {
+      "id": "x-t15-02",
+      "lessonId": "lesson-t15",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which type of infection are antibiotics used to treat?",
+      "options": [
+        "Infections caused by viruses",
+        "All infectious diseases",
+        "Diseases caused by a lack of vitamins",
+        "Infections caused by bacteria"
+      ],
+      "correct": 3,
+      "explanation": "Antibiotics are used to treat bacterial infections. They do not affect viruses, and vitamin deficiency diseases are not infections at all."
+    },
+    {
+      "id": "x-t15-03",
+      "lessonId": "lesson-t15",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "A patient has a cold caused by a virus. Why does the doctor not prescribe an antibiotic?",
+      "options": [
+        "Antibiotics do not affect viruses",
+        "The patient would become resistant to the antibiotic",
+        "Antibiotics only work on infections of the blood",
+        "Viruses are too large for antibiotics to reach"
+      ],
+      "correct": 0,
+      "explanation": "Antibiotics kill bacteria but do not affect viruses. Patients do not become resistant; bacteria do."
+    },
+    {
+      "id": "x-t15-04",
+      "lessonId": "lesson-t15",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "What is meant by antibiotic resistance?",
+      "options": [
+        "The patient's body stops responding to the antibiotic",
+        "Viruses become able to survive the antibiotic",
+        "Some bacteria are not killed or affected by an antibiotic",
+        "The antibiotic is broken down before it is swallowed"
+      ],
+      "correct": 2,
+      "explanation": "Resistance is a property of the bacteria: resistant bacteria are not killed by the antibiotic, which reduces its effectiveness. It is not the patient who becomes resistant."
+    },
+    {
+      "id": "x-t15-05",
+      "lessonId": "lesson-t15",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Penicillin is an example of which type of substance?",
+      "options": [
+        "Antibody",
+        "Hormone",
+        "Antibiotic",
+        "Enzyme"
+      ],
+      "correct": 2,
+      "explanation": "Penicillin is an antibiotic used to treat some bacterial infections. Antibodies are proteins made by lymphocytes, not drugs taken into the body."
+    },
+    {
+      "id": "x-t15-06",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which structure is found in bacteria but not in viruses, and can be affected by antibiotics?",
+      "options": [
+        "Cell wall",
+        "Protein coat",
+        "Genetic material",
+        "Antigens"
+      ],
+      "correct": 0,
+      "explanation": "Bacteria have a cell wall, and some antibiotics stop it from being made. Viruses have genetic material in a protein coat but no cell wall, so these antibiotics have nothing to act on."
+    },
+    {
+      "id": "x-t15-07",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Discs of three antibiotics are placed on an agar plate covered with one type of bacterium. After incubation the clear zones have diameters of A = 24 mm, B = 12 mm and C = 0 mm. Which conclusion is correct?",
+      "options": [
+        "The bacterium is resistant to antibiotic A",
+        "Antibiotic C is the most effective against this bacterium",
+        "Antibiotic B killed all of the bacteria on the plate",
+        "Antibiotic A is the most effective against this bacterium"
+      ],
+      "correct": 3,
+      "explanation": "The largest clear zone shows where the most bacteria were killed or prevented from growing, so A is most effective. No clear zone around C suggests the bacterium is resistant to C."
+    },
+    {
+      "id": "x-t15-08",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "In a school laboratory, agar plates of bacteria are incubated at about 25 °C rather than 37 °C. Why?",
+      "options": [
+        "Because antibiotics only work at 25 °C",
+        "To reduce the risk of growing bacteria that cause disease in humans",
+        "Because bacteria cannot grow at 37 °C",
+        "To make the clear zones larger"
+      ],
+      "correct": 1,
+      "explanation": "Bacteria that cause disease in humans grow best near body temperature, 37 °C, so a lower temperature is safer. Many bacteria grow well at 37 °C."
+    },
+    {
+      "id": "x-t15-09",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "A clear zone around an antibiotic disc has a diameter of 20 mm. What is its area? Use π = 3.14.",
+      "options": [
+        "31.4 mm2",
+        "62.8 mm2",
+        "314 mm2",
+        "1256 mm2"
+      ],
+      "correct": 2,
+      "explanation": "The radius is half the diameter, 10 mm. Area = πr² = 3.14 × 10 × 10 = 314 mm². Using the diameter instead of the radius gives 1256 mm²."
+    },
+    {
+      "id": "x-t15-10",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "What is MRSA?",
+      "options": [
+        "A virus that is resistant to antibiotics",
+        "A new type of antibiotic",
+        "A strain of bacteria that is resistant to antibiotics",
+        "A vaccine against bacterial infections"
+      ],
+      "correct": 2,
+      "explanation": "MRSA is a strain of the bacterium Staphylococcus aureus that is resistant to several antibiotics. It is a bacterium, not a virus, an antibiotic or a vaccine."
+    },
+    {
+      "id": "x-t15-11",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "Which action helps to minimise the development of resistant bacteria such as MRSA?",
+      "options": [
+        "Taking antibiotics for every cold to prevent bacterial infections",
+        "Using antibiotics only when essential and completing the treatment",
+        "Stopping antibiotics as soon as the patient feels better",
+        "Sharing leftover antibiotics with other people"
+      ],
+      "correct": 1,
+      "explanation": "The syllabus methods are using antibiotics only when essential and making sure treatment is completed. The other actions increase the exposure of bacteria to antibiotics or leave bacteria alive."
+    },
+    {
+      "id": "x-t15-12",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "Why are patients told to complete the full course of an antibiotic?",
+      "options": [
+        "So that the patient does not become resistant to the antibiotic",
+        "So that viruses causing the infection are also killed",
+        "So that the bacteria mutate into harmless forms",
+        "So that as many bacteria as possible are killed and fewer survive to multiply"
+      ],
+      "correct": 3,
+      "explanation": "Completing the treatment kills as many bacteria as possible, so fewer, more resistant, bacteria survive to multiply. Patients do not become resistant and antibiotics do not kill viruses."
+    },
+    {
+      "id": "x-t15-13",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "How does resistance to an antibiotic first arise in a bacterium?",
+      "options": [
+        "The antibiotic causes the bacterium to change",
+        "The bacterium learns to avoid the antibiotic",
+        "The patient's white blood cells make it resistant",
+        "By a random mutation"
+      ],
+      "correct": 3,
+      "explanation": "Resistance arises by random mutation, which can happen before the antibiotic is ever used. The antibiotic then selects resistant bacteria; it does not cause the mutation."
+    },
+    {
+      "id": "x-t15-14",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "In the development of an antibiotic-resistant population of bacteria, what acts as the selection pressure?",
+      "options": [
+        "The resistance allele",
+        "The antibiotic",
+        "The patient's diet",
+        "The number of viruses present"
+      ],
+      "correct": 1,
+      "explanation": "The antibiotic kills non-resistant bacteria, so it is the selection pressure that favours resistant bacteria. The resistance allele is the variation that is selected."
+    },
+    {
+      "id": "x-t15-15",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "Which bacteria survive and reproduce when an antibiotic is used?",
+      "options": [
+        "Non-resistant bacteria",
+        "Only the largest bacteria",
+        "Resistant bacteria",
+        "None, because all bacteria are killed"
+      ],
+      "correct": 2,
+      "explanation": "The antibiotic kills non-resistant bacteria, but resistant bacteria survive, reproduce and pass on the resistance allele."
+    },
+    {
+      "id": "x-t15-16",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "Why can antibiotic resistance spread through a population of bacteria quickly?",
+      "options": [
+        "Bacteria reproduce rapidly, so resistant bacteria pass the allele to many offspring",
+        "Each bacterium gradually gets used to the antibiotic",
+        "The antibiotic turns non-resistant bacteria into resistant ones",
+        "Resistant bacteria are larger and eat the non-resistant bacteria"
+      ],
+      "correct": 0,
+      "explanation": "Bacteria can reproduce quickly, so a resistant bacterium can produce many resistant offspring in a short time. Individual bacteria do not get used to the antibiotic."
+    },
+    {
+      "id": "x-t15-17",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "A patient stops a course of antibiotics early. The infection returns and is harder to treat. Which explanation is correct?",
+      "options": [
+        "The patient's body became resistant to the antibiotic",
+        "The surviving bacteria were mostly resistant and multiplied",
+        "The antibiotic turned into a virus",
+        "The antibiotic caused the bacteria to mutate"
+      ],
+      "correct": 1,
+      "explanation": "Stopping early leaves bacteria alive, and these are more likely to be resistant. They multiply, so the new population contains a higher proportion of resistant bacteria."
+    },
+    {
+      "id": "x-t15-18",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which statement is correct?",
+      "options": [
+        "Some bacteria are resistant to antibiotics, which reduces the effectiveness of antibiotics",
+        "Antibiotics kill viruses as well as bacteria",
+        "Every antibiotic kills every type of bacterium",
+        "Antibiotic resistance happens in the patient, not the bacteria"
+      ],
+      "correct": 0,
+      "explanation": "The syllabus states that some bacteria are resistant to antibiotics, which reduces their effectiveness. Antibiotics do not affect viruses, and resistance is a feature of bacteria."
+    },
+    {
+      "id": "x-t15-19",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which statement correctly distinguishes antibiotics from antibodies?",
+      "options": [
+        "Antibiotics are made by white blood cells; antibodies are drugs",
+        "Both are drugs that kill viruses",
+        "Both are proteins made in the liver",
+        "Antibiotics are drugs taken into the body; antibodies are proteins made by white blood cells"
+      ],
+      "correct": 3,
+      "explanation": "An antibiotic is a drug taken into the body to treat bacterial infections. Antibodies are proteins produced by lymphocytes as part of the immune response."
+    },
+    {
+      "id": "x-t15-20",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "A sample contained 800 000 bacteria. After treatment with an antibiotic, 4000 bacteria survived. What percentage of the bacteria survived?",
+      "options": [
+        "0.5%",
+        "5%",
+        "99.5%",
+        "200%"
+      ],
+      "correct": 0,
+      "explanation": "Percentage surviving = (4000 ÷ 800 000) × 100 = 0.5%. The value 99.5% is the percentage killed, not the percentage that survived."
+    },
+    {
+      "id": "x-t15-21",
+      "lessonId": "lesson-t15",
+      "type": "written",
+      "tier": "core",
+      "stem": "State what is meant by the term drug. [2]",
+      "max": 2,
+      "rubric": [
+        "any substance taken into the body",
+        "that modifies / affects chemical reactions in the body"
+      ],
+      "explanation": "A drug is any substance taken into the body that modifies or affects chemical reactions in the body."
+    },
+    {
+      "id": "x-t15-22",
+      "lessonId": "lesson-t15",
+      "type": "written",
+      "tier": "core",
+      "stem": "Some bacteria are resistant to antibiotics. State what this means and explain why it is a problem for treating disease. [2]",
+      "max": 2,
+      "rubric": [
+        "resistant bacteria are not killed / not affected by the antibiotic",
+        "the antibiotic is less effective, so infections caused by these bacteria are harder to treat"
+      ],
+      "explanation": "Resistant bacteria are not killed by the antibiotic. This reduces the effectiveness of the antibiotic, so infections caused by those bacteria are harder to treat."
+    },
+    {
+      "id": "x-t15-23",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "written",
+      "tier": "core",
+      "stem": "A doctor does not prescribe an antibiotic for a patient with a cold, but does prescribe one for a patient with a bacterial throat infection. Explain the doctor's decisions. [3]",
+      "max": 3,
+      "rubric": [
+        "a cold is caused by a virus",
+        "antibiotics do not affect viruses / viruses are not cells and lack the structures antibiotics act on",
+        "antibiotics kill bacteria / stop bacteria multiplying, so they can treat the throat infection"
+      ],
+      "explanation": "A cold is caused by a virus, and antibiotics do not affect viruses because viruses are not cells and do not have the structures antibiotics act on. The throat infection is caused by bacteria, which antibiotics can kill or stop from multiplying, so an antibiotic can treat it."
+    },
+    {
+      "id": "x-t15-24",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "written",
+      "tier": "core",
+      "stem": "Discs of antibiotics A, B and C were placed on an agar plate covered with bacteria. The clear zones had diameters of 24 mm, 12 mm and 0 mm. Identify the most effective antibiotic, give a reason, and suggest what the result for C shows. [3]",
+      "max": 3,
+      "rubric": [
+        "A (is the most effective)",
+        "largest clear zone / largest area where bacteria were killed or could not grow",
+        "the bacteria are resistant to C / C has no effect on these bacteria"
+      ],
+      "explanation": "Antibiotic A is the most effective because it produced the largest clear zone, showing the largest area where bacteria were killed or could not grow. There was no clear zone around C, which suggests the bacteria are resistant to antibiotic C."
+    },
+    {
+      "id": "x-t15-25",
+      "lessonId": "lesson-t15-detail-drugs",
+      "type": "written",
+      "tier": "supplement",
+      "stem": "Explain how the development of resistant bacteria, such as MRSA, can be minimised. [3]",
+      "max": 3,
+      "rubric": [
+        "use antibiotics only when essential / not for viral or mild infections",
+        "complete the (full) course of treatment",
+        "so fewer bacteria are exposed to antibiotics / fewer bacteria survive, reducing the chance of resistant bacteria surviving and multiplying"
+      ],
+      "explanation": "Antibiotics should be used only when essential, for example not for viral infections. Patients should complete the full course of treatment. Together these reduce how often bacteria are exposed to antibiotics and make sure as many bacteria as possible are killed, so fewer resistant bacteria survive and multiply."
+    },
+    {
+      "id": "x-t15-26",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "written",
+      "tier": "supplement",
+      "stem": "Explain how a population of bacteria resistant to an antibiotic develops. [5]",
+      "max": 5,
+      "rubric": [
+        "a random mutation makes a bacterium resistant",
+        "the antibiotic kills the non-resistant bacteria",
+        "resistant bacteria survive and reproduce",
+        "they pass on the resistance allele / gene to their offspring",
+        "over many generations the proportion of resistant bacteria increases / natural selection"
+      ],
+      "explanation": "A random mutation produces a bacterium that is resistant to the antibiotic. When the antibiotic is used, it kills the non-resistant bacteria, but the resistant bacterium survives and reproduces. It passes the resistance allele on to its offspring. Over many generations the proportion of resistant bacteria in the population increases. This is natural selection."
+    },
+    {
+      "id": "x-t15-27",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "written",
+      "tier": "core",
+      "stem": "A sample contained 800 000 bacteria. After treatment with an antibiotic, 4000 bacteria were still alive. Calculate the percentage of bacteria killed. Show your working. [2]",
+      "max": 2,
+      "rubric": [
+        "number killed = 800 000 − 4000 = 796 000",
+        "(796 000 ÷ 800 000) × 100 = 99.5%"
+      ],
+      "explanation": "The number killed is 800 000 − 4000 = 796 000. As a percentage of the original number this is (796 000 ÷ 800 000) × 100 = 99.5%."
+    },
+    {
+      "id": "x-t15-28",
+      "lessonId": "lesson-gis-y10-antibiotics",
+      "type": "written",
+      "tier": "core",
+      "stem": "State two differences between an antibiotic and an antibody. [2]",
+      "max": 2,
+      "rubric": [
+        "an antibiotic is a drug taken into the body, whereas an antibody is made by the body / by lymphocytes / white blood cells",
+        "an antibiotic acts on bacteria only, whereas antibodies can act against viruses as well as bacteria / are part of the immune response"
+      ],
+      "explanation": "An antibiotic is a drug taken into the body, whereas an antibody is a protein made by lymphocytes in the body. Antibiotics act only on bacteria, whereas antibodies are part of the immune response and can act against viruses as well as bacteria."
+    }
+  ],
+  "film": {
+    "title": "Drugs and resistance",
+    "scenes": [
+      {
+        "kind": "title",
+        "say": "A drug is any substance taken into the body that modifies or affects chemical reactions in the body. Some drugs are medicines, and antibiotics are among the most important.",
+        "title": "Drugs and resistance",
+        "sub": "Drugs"
+      },
+      {
+        "kind": "list",
+        "say": "Antibiotics are used to treat bacterial infections. They kill bacteria or stop them multiplying. Penicillin is one example. But they do not affect viruses at all.",
+        "items": [
+          "Treat bacterial infections",
+          "Kill or stop bacteria",
+          "Penicillin is one",
+          "No effect on viruses"
+        ]
+      },
+      {
+        "kind": "compare",
+        "say": "Why the difference? Bacteria are living cells, with cell walls and their own reactions for antibiotics to act on. Viruses are not cells, just genetic material in a protein coat.",
+        "left": {
+          "title": "Bacteria",
+          "items": [
+            "Living cells",
+            "Cell wall",
+            "Affected by antibiotics"
+          ]
+        },
+        "right": {
+          "title": "Viruses",
+          "items": [
+            "Not cells",
+            "Protein coat",
+            "Not affected"
+          ]
+        }
+      },
+      {
+        "kind": "graph",
+        "say": "During a course of an antibiotic, the number of bacteria in the patient falls, quickly at first as non-resistant bacteria die, then more slowly.",
+        "x": "Days of treatment",
+        "y": "Number of bacteria",
+        "shape": "fall",
+        "marks": [
+          [
+            0.1,
+            "Antibiotic starts"
+          ],
+          [
+            0.9,
+            "Course completed"
+          ]
+        ]
+      },
+      {
+        "kind": "flow",
+        "say": "Extended learners explain resistance by natural selection. A random mutation makes one bacterium resistant. The antibiotic kills the others. The resistant bacterium reproduces and passes on the allele.",
+        "steps": [
+          "Random mutation",
+          "Antibiotic used",
+          "Non-resistant die",
+          "Resistant reproduce",
+          "Resistance spreads"
+        ]
+      },
+      {
+        "kind": "list",
+        "say": "Resistant bacteria, such as MRSA, are harder to treat. To minimise their development, use antibiotics only when essential and always complete the treatment.",
+        "items": [
+          "MRSA is resistant",
+          "Use only when essential",
+          "Not for viruses",
+          "Complete the course"
+        ]
+      },
+      {
+        "kind": "list",
+        "say": "So remember: drugs change chemical reactions in the body, antibiotics kill bacteria but not viruses, and it is the bacteria, not the patient, that become resistant.",
+        "items": [
+          "Drugs change reactions",
+          "Antibiotics kill bacteria",
+          "Viruses unaffected",
+          "Bacteria become resistant"
+        ]
+      }
+    ]
+  }
+}

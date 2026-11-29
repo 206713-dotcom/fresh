@@ -1,0 +1,831 @@
+{
+  "topic": "t05",
+  "notes": {
+    "lesson-t05": [
+      {
+        "h": "The whole topic in one chain",
+        "tier": "core",
+        "p": [
+          "Most enzyme questions follow one chain of ideas. An enzyme is a protein that acts as a biological catalyst. Its active site has a shape complementary to its substrate. The substrate fits, the reaction happens, the products leave and the enzyme can be used again. Anything that changes the shape of the active site, such as a high temperature or an extreme pH, reduces the rate.",
+          "Extended candidates add more precise ideas to the same chain: the enzyme–substrate complex, specificity explained by shape and fit, kinetic energy and the frequency of effective collisions for temperature, and denaturation for both temperature and pH. Learning the chain once lets you answer questions about enzymes you have never met."
+        ]
+      },
+      {
+        "h": "Describe or explain?",
+        "tier": "core",
+        "p": [
+          "Graph questions on enzymes often come in two parts. 'Describe' asks what the graph shows: the trend, the optimum and data values with units. 'Explain' asks why the graph has that shape, using ideas such as the active site, the substrate and denaturation.",
+          "Marks are commonly lost by explaining when the question only asks for a description, or by describing the shape without quoting any figures. Another common loss is a single vague idea such as 'the enzyme stops working'. A strong answer names the optimum, states what happens on each side of it and links the fall in rate to a change in the shape of the active site."
+        ]
+      }
+    ],
+    "lesson-enzyme": [
+      {
+        "h": "Why the fall is steeper than the rise",
+        "tier": "supplement",
+        "p": [
+          "On many temperature graphs the rate rises gradually below the optimum and then falls steeply above it. The rise depends on kinetic energy, which increases steadily with temperature, so effective collisions become more frequent a little at a time. The fall depends on denaturation.",
+          "Once the temperature is high enough to change the shape of the enzyme, each further rise denatures more of the enzyme molecules, and denatured molecules can no longer form enzyme–substrate complexes. The loss of working enzyme soon outweighs the gain from faster movement, so the overall rate drops quickly. The longer the enzyme is kept at a high temperature, the more of it is denatured, so the exact shape of the curve also depends on how long the experiment runs."
+        ]
+      },
+      {
+        "h": "Temperature and pH compared",
+        "tier": "supplement",
+        "p": [
+          "Temperature and pH both affect enzyme activity, but they are explained differently. Temperature has two effects: below the optimum, more kinetic energy means more frequent effective collisions; above it, the enzyme is denatured. pH has one main effect: moving away from the optimum changes the shape of the active site, so the substrate fits less well.",
+          "This is why the low-temperature side of a graph is explained using collisions, while both sides of a pH graph are explained using shape and fit. A low temperature slows an enzyme without denaturing it, whereas a pH far below or far above the optimum can denature it. Using kinetic energy to explain a pH graph will not gain credit."
+        ]
+      }
+    ],
+    "lesson-t05-basics": [
+      {
+        "h": "Enzymes beyond digestion",
+        "tier": "core",
+        "p": [
+          "Digestive enzymes are the best-known examples, but enzymes work inside every cell. Enzymes catalyse the reactions of respiration that release energy from glucose. In plant cells, enzymes catalyse the reactions of photosynthesis and the conversion of glucose into starch and cellulose. Catalase, found in many tissues, catalyses the breakdown of hydrogen peroxide into water and oxygen.",
+          "Some enzymes break large molecules into smaller ones, and others join small molecules into larger ones, such as amino acids into proteins. In every case the enzyme speeds up a reaction that would otherwise be far too slow at the temperature of the cell."
+        ]
+      },
+      {
+        "h": "Amount of enzyme versus amount of product",
+        "tier": "core",
+        "p": [
+          "Because an enzyme is not used up, a small amount can convert a large amount of substrate. Adding more enzyme to a reaction that has plenty of substrate usually makes the reaction faster, because more active sites are available at the same time.",
+          "However, the total amount of product depends on how much substrate there is, not on the amount of enzyme. In a catalase experiment, the volume of oxygen eventually stops rising because all the hydrogen peroxide has been broken down, not because the enzyme has run out. Exam questions test this idea: if two curves level off at the same height with different amounts of enzyme, the same amount of substrate was used in both."
+        ]
+      }
+    ],
+    "lesson-t05-action": [
+      {
+        "h": "Drawing and labelling an enzyme diagram",
+        "tier": "core",
+        "p": [
+          "Questions may ask you to complete or label a diagram of enzyme action. Draw the enzyme as a large shape with a pocket or notch: this is the active site. Draw the substrate with a shape that fits into that pocket, like a matching jigsaw piece. Then draw the products, which have different shapes from the substrate, leaving the active site.",
+          "Check three things before moving on. The enzyme must look the same before and after the reaction, because it is not changed. The label 'active site' should point to the pocket only, not to the whole enzyme. The arrow should show the substrate entering the active site, not the enzyme fitting into the substrate."
+        ]
+      },
+      {
+        "h": "Worked example: catalase",
+        "tier": "core",
+        "p": [
+          "Catalase is an enzyme found in many plant and animal tissues, including potato and liver. Its substrate is hydrogen peroxide, a substance that can damage cells, and its products are water and oxygen. When a piece of potato is dropped into hydrogen peroxide solution, bubbles of oxygen form quickly.",
+          "Applying the core idea: hydrogen peroxide molecules fit the active site of catalase because their shapes are complementary, they are broken down into water and oxygen, and the products leave so that the active site can accept another substrate molecule. The gas can be identified as oxygen because it relights a glowing splint."
+        ]
+      }
+    ],
+    "lesson-t05-specificity": [
+      {
+        "h": "Worked example: testing specificity",
+        "tier": "supplement",
+        "p": [
+          "A student sets up tube A with amylase and starch and tube B with a protease and starch, both at 37 °C. After 10 minutes, a sample from tube A no longer turns iodine blue-black, but a sample from tube B still does. A third tube with starch and water also stays blue-black and acts as a control.",
+          "Explanation: the active site of amylase is complementary in shape to starch, so starch binds, enzyme–substrate complexes form and the starch is broken down to maltose. The active site of the protease is complementary to proteins, not to starch, so starch cannot fit, no enzyme–substrate complexes form and the starch remains. The result shows specificity rather than a lack of enzyme activity in general."
+        ]
+      },
+      {
+        "h": "Specificity in the digestive system",
+        "tier": "supplement",
+        "p": [
+          "Because each enzyme is specific, digestion needs a set of different enzymes. Amylase breaks down starch to maltose, and another enzyme, maltase, breaks maltose down to glucose on the membranes of the epithelium lining the small intestine. Proteases such as pepsin in the stomach and trypsin in the small intestine break down proteins to amino acids, and lipase breaks down fats to fatty acids and glycerol.",
+          "Each of these enzymes has an active site complementary to its own substrate, so no single enzyme could digest a whole meal. The same principle applies whenever an enzyme is chosen for a task: it must have an active site that fits the substrate to be changed."
+        ]
+      }
+    ],
+    "lesson-t05-conditions": [
+      {
+        "h": "Worked example: describing a temperature graph",
+        "tier": "core",
+        "p": [
+          "Suppose a graph shows the rate of an enzyme-catalysed reaction from 0 °C to 70 °C. The rate is low at 0 °C, rises to a peak of 8 arbitrary units at 45 °C and falls to zero by 65 °C. A full description could read: 'As temperature increases from 0 °C to 45 °C, the rate increases. The highest rate, 8 units, is at 45 °C, the optimum temperature. Above 45 °C the rate decreases rapidly and is zero at 65 °C.'",
+          "Notice the pattern: the trend before the optimum, the optimum with its value, the trend after it, and figures quoted with units. If the question then says 'explain', add that above the optimum the enzyme is denatured, because the active site changes shape and the substrate no longer fits."
+        ]
+      },
+      {
+        "h": "The boiled-enzyme control",
+        "tier": "core",
+        "p": [
+          "Many enzyme experiments include a tube in which the enzyme solution has been boiled and then cooled before use. Boiling denatures the enzyme, so its active site no longer fits the substrate. If the reaction does not happen in this tube but does happen with the active enzyme, the change must be caused by the enzyme and not by something else in the solution.",
+          "Cooling the boiled enzyme back to the test temperature matters, so that the only difference between the tubes is whether the enzyme is active. When a question asks you to suggest a suitable control for an enzyme experiment, 'boiled and cooled enzyme' or 'water instead of enzyme solution' are both commonly credited answers."
+        ]
+      }
+    ],
+    "lesson-t05-temperature": [
+      {
+        "h": "Worked example: percentage change",
+        "tier": "supplement",
+        "p": [
+          "In a hypothetical experiment the rate is 4.0 units per minute at 25 °C and 7.0 units per minute at 35 °C. Percentage change = (new value − original value) ÷ original value × 100 = (7.0 − 4.0) ÷ 4.0 × 100 = 75%, an increase.",
+          "The explanation for the increase: at 35 °C enzyme and substrate molecules have more kinetic energy, so effective collisions are more frequent and more enzyme–substrate complexes form per minute. If the rate then fell to 1.4 units per minute at 55 °C, the change from 35 °C would be (1.4 − 7.0) ÷ 7.0 × 100 = −80%, a decrease of 80%, explained by denaturation of the enzyme."
+        ]
+      },
+      {
+        "h": "What makes a collision effective",
+        "tier": "supplement",
+        "p": [
+          "Molecules in solution move randomly and collide all the time, but not every collision leads to a reaction. In enzyme questions, an effective collision is one in which a substrate molecule meets the active site in a way that lets it bind, forming an enzyme–substrate complex.",
+          "Raising the temperature below the optimum increases the kinetic energy of both enzyme and substrate molecules, so they move faster and effective collisions happen more often. This is why 'more frequent effective collisions' scores better than 'more collisions'. Above the optimum the molecules still move fast, but a denatured active site no longer fits the substrate, so collisions rarely lead to an enzyme–substrate complex."
+        ]
+      }
+    ],
+    "lesson-t05-ph": [
+      {
+        "h": "Buffer solutions in pH experiments",
+        "tier": "supplement",
+        "p": [
+          "To study the effect of pH, each reaction mixture needs a known, steady pH. Buffer solutions are used because they resist changes in pH, keeping the mixture at the chosen value even if the other solutions added would otherwise shift it slightly. A set of buffers, for example at pH 4, 5, 6, 7 and 8, provides the values of the independent variable.",
+          "The same volume of buffer should be added to every tube, and temperature must be kept constant with a water bath, because temperature also affects the rate. A pH meter or universal indicator paper can be used to check the pH of each mixture. Keep the enzyme and substrate apart until the start, then mix them and begin timing."
+        ]
+      },
+      {
+        "h": "Bile and pH in the small intestine",
+        "tier": "supplement",
+        "p": [
+          "Gastric juice contains hydrochloric acid, so the mixture of food and juices leaving the stomach is acidic. When it enters the duodenum, bile neutralises the acid, providing a suitable pH for the enzymes secreted by the pancreas, such as amylase, trypsin and lipase.",
+          "In an exam answer, link each step: bile raises the pH in the duodenum; the pH becomes closer to the optimum of the pancreatic enzymes; their active sites keep a shape complementary to their substrates; more enzyme–substrate complexes form, so digestion is faster. Without this neutralisation, the acidic conditions would change the shape of the active sites and reduce the activity of these enzymes."
+        ]
+      }
+    ],
+    "lesson-t05-investigation": [
+      {
+        "h": "Worked example: from times to a rate graph",
+        "tier": "core",
+        "p": [
+          "Hypothetical mean times for starch to disappear with amylase are: 20 °C, 200 s; 30 °C, 100 s; 40 °C, 50 s; 50 °C, 125 s; 60 °C, no endpoint after 600 s. Converting to rate with 1 ÷ time gives 0.005, 0.010, 0.020 and 0.008 s⁻¹ for the first four temperatures.",
+          "Plotted against temperature, the rate rises to a peak at 40 °C and then falls, the usual enzyme curve. At 60 °C the rate is too low to measure within 600 s, so it is less than 1 ÷ 600, about 0.0017 s⁻¹, and should be reported that way rather than given an invented value. The best estimate of the optimum is around 40 °C; repeating at 35 °C and 45 °C would narrow it down."
+        ]
+      },
+      {
+        "h": "Why the solutions are kept separate before mixing",
+        "tier": "core",
+        "p": [
+          "In the temperature method, the starch and amylase are kept in separate tubes in the water bath for several minutes before they are mixed. If they were mixed at room temperature and then placed in the bath, the reaction would begin at the wrong temperature and the mixture would take time to warm up or cool down, so the time measured would not match the chosen temperature.",
+          "Two other details improve the method. Rinse the dropping pipette between samples, or use a clean one, so that iodine or starch from one drop is not carried into the next. Place the drops on the spotting tile in order, so that the time of each drop is clear when you look back to find the first yellow-brown result."
+        ]
+      }
+    ],
+    "lesson-gis-y9-enzymes-intro": [
+      {
+        "h": "Where digestive enzymes are secreted and where they act",
+        "tier": "core",
+        "p": [
+          "Amylase is secreted by the salivary glands and the pancreas, and acts in the mouth and the small intestine. Protease is secreted by the stomach and the pancreas, and acts in the stomach and the small intestine. Lipase is secreted by the pancreas and acts in the small intestine.",
+          "Notice that the pancreas secretes all three types, and that the small intestine is where chemical digestion is completed. The products, simple sugars, amino acids, fatty acids and glycerol, are small enough to be absorbed through the wall of the small intestine. Questions often give a diagram of the alimentary canal and ask you to identify where a named enzyme is secreted or where it acts."
+        ]
+      },
+      {
+        "h": "Physical digestion helps enzymes",
+        "tier": "core",
+        "p": [
+          "Chemical digestion is faster when food is in small pieces. Physical digestion breaks food into smaller pieces without any chemical change: teeth chew food, the stomach churns its contents, and bile emulsifies fats into small droplets. Each of these increases the surface area of the food for enzymes to act on.",
+          "This links to enzyme action: an enzyme can only work where its active site meets substrate molecules, so a larger surface area exposes more substrate and digestion is faster. The same idea explains why cutting potato into smaller pieces increases the rate of a catalase experiment."
+        ]
+      }
+    ],
+    "lesson-gis-y9-lock-and-key": [
+      {
+        "h": "What the lock-and-key model shows, and what it does not",
+        "tier": "core",
+        "p": [
+          "In the lock-and-key model, the enzyme is the lock and the substrate is the key. Only a key of the right shape fits a particular lock, just as only a substrate with a complementary shape fits the active site. A lock is also unchanged after use, just as an enzyme is unchanged after the reaction it catalyses.",
+          "Like any model, it simplifies. A real key is not changed into anything new, but a substrate is converted into products, which then leave the active site. The model also says nothing about temperature or pH. To explain those effects you must go back to the protein itself: heat or extreme pH can change the shape of the lock, so the key no longer fits."
+        ]
+      },
+      {
+        "h": "Applying the model to an unfamiliar enzyme",
+        "tier": "core",
+        "p": [
+          "Exam questions sometimes name an enzyme you have not studied. The rules are the same. For example, the enzyme lactase breaks down lactose, the sugar in milk, into two smaller sugars, glucose and galactose. Lactose is the substrate, glucose and galactose are the products, and lactase is the enzyme.",
+          "A good answer would say that lactose fits into the active site of lactase because their shapes are complementary, the lactose is broken down, and glucose and galactose leave the active site, so the lactase can be used again. Names help too: many enzymes are named after their substrate with the ending -ase, as with lactase and lactose or maltase and maltose."
+        ]
+      },
+      {
+        "h": "A full Extended answer on enzyme action",
+        "tier": "supplement",
+        "p": [
+          "Extended mark schemes reward a precise sequence. A model answer: the substrate collides with the enzyme and binds to the active site, which has a complementary shape; an enzyme–substrate complex forms; the substrate is converted into products; the products are released from the active site; the enzyme is unchanged and can bind another substrate molecule.",
+          "To explain specificity, add that a different substrate would have a shape that is not complementary to the active site, so it cannot bind and no enzyme–substrate complex forms. Each step earns credit only when the key term is used, so check that your answer contains active site, complementary, enzyme–substrate complex and products."
+        ]
+      }
+    ],
+    "lesson-gis-y9-enzyme-investigation": [
+      {
+        "h": "Reading a gas-volume graph",
+        "tier": "core",
+        "p": [
+          "In a catalase experiment the total volume of oxygen collected is plotted against time. The line is steepest at the start, when there is most hydrogen peroxide, then becomes less steep and finally levels off when all the hydrogen peroxide has been broken down. The enzyme has not been used up; it simply has no substrate left.",
+          "The initial rate is found from the early, steep part of the curve. For example, if 24 cm³ of oxygen is collected in the first 60 s, the mean rate over that time is 24 ÷ 60 = 0.4 cm³ per second. Comparing initial rates is the fairest way to compare conditions, because later in the reaction different amounts of substrate remain in each tube."
+        ]
+      },
+      {
+        "h": "Surface area and the amount of tissue",
+        "tier": "core",
+        "p": [
+          "When potato is used as a source of catalase, the enzyme is inside the cells. Cutting the same mass of potato into more, smaller pieces gives a larger surface area in contact with the hydrogen peroxide, so more catalase molecules can meet substrate molecules and the rate increases.",
+          "This means surface area must be controlled when another factor is being tested, for example by cutting identical cylinders with a cork borer and trimming them to the same length. Using a larger mass of potato also increases the rate, because more enzyme is present. Hydrogen peroxide is an irritant, so eye protection should be worn."
+        ]
+      }
+    ],
+    "lesson-gis-y9-enzymes-temperature": [
+      {
+        "h": "Not every enzyme has an optimum of 37 °C",
+        "tier": "core",
+        "p": [
+          "Human enzymes generally work best at about body temperature, 37 °C, but enzymes from other organisms can have very different optima. Some bacteria live in hot springs, and their enzymes work best at temperatures that would denature most human enzymes.",
+          "So never assume an optimum; read it from the graph or the data provided. The idea is also useful outside the laboratory: biological washing powders contain enzymes that help remove stains containing protein and fat at moderate wash temperatures, and a very hot wash can denature them. In each case the explanation is the same, the shape of the active site and whether the substrate still fits."
+        ]
+      },
+      {
+        "h": "Temperature, photosynthesis and respiration",
+        "tier": "core",
+        "p": [
+          "Photosynthesis is a series of reactions catalysed by enzymes, so temperature affects its rate in a similar way to any enzyme reaction. In an experiment with pondweed, the rate of oxygen production increases as temperature rises towards an optimum and decreases at higher temperatures. This is why temperature is one of the factors that affect photosynthesis in Topic 6.",
+          "Respiration is also controlled by enzymes, so the rate of respiration of germinating seeds or yeast is affected by temperature in a similar way (Topic 12). Whenever a question asks why temperature affects a process in an organism, think about the enzymes involved."
+        ]
+      }
+    ],
+    "lesson-gis-y9-enzymes-ph": [
+      {
+        "h": "Worked example: two enzymes on one graph",
+        "tier": "core",
+        "p": [
+          "A graph shows the activity of two enzymes from pH 1 to pH 10. Enzyme P has its highest activity at about pH 2 and almost none above pH 5. Enzyme Q has almost no activity below pH 4 and its highest activity at about pH 8. Enzyme P is likely to work in the stomach and enzyme Q in the small intestine.",
+          "At pH 4.5 both enzymes show low activity, because that pH is far from both optima. A typical question asks at which pH the two enzymes have equal activity. Find where the curves cross and read the value down to the pH axis, taking care to give the pH, not the activity."
+        ]
+      },
+      {
+        "h": "Hydrochloric acid in the stomach",
+        "tier": "core",
+        "p": [
+          "The stomach is acidic because gastric juice contains hydrochloric acid. The acid has two roles: it kills harmful microorganisms in food, and it provides the acidic pH at which the stomach's protease works best.",
+          "Because stomach contents are acidic, enzymes that work best near neutral conditions, such as amylase from saliva, become much less active there. This is why each region of the alimentary canal has enzymes suited to its pH, and why an answer about 'the best pH' must always name the enzyme. Most enzymes in the body have optima near neutral or slightly alkaline; the stomach protease is unusual in having an acidic optimum."
+        ]
+      }
+    ]
+  },
+  "questions": [
+    {
+      "id": "x-t05-01",
+      "lessonId": "lesson-t05",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which change would reduce the activity of an enzyme by altering the shape of its active site?",
+      "options": [
+        "Adding more of the enzyme",
+        "Adding more substrate",
+        "Raising the temperature well above the optimum",
+        "Cooling the enzyme slightly below its optimum"
+      ],
+      "correct": 2,
+      "explanation": "High temperature denatures the enzyme, changing the shape of the active site. Cooling slows the enzyme but does not change the active site's shape."
+    },
+    {
+      "id": "x-t05-02",
+      "lessonId": "lesson-t05-basics",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which statement describes a catalyst?",
+      "options": [
+        "A substance that increases the rate of a chemical reaction and is used up by it",
+        "A substance that increases the rate of a chemical reaction and is not changed by the reaction",
+        "A substance that slows down a chemical reaction and is not changed by it",
+        "A substance that provides the energy for a chemical reaction"
+      ],
+      "correct": 1,
+      "explanation": "A catalyst speeds up a reaction and is unchanged at the end, so it can be used again. Enzymes are biological catalysts."
+    },
+    {
+      "id": "x-t05-03",
+      "lessonId": "lesson-gis-y9-enzymes-intro",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which enzyme is secreted by the salivary glands?",
+      "options": [
+        "Lipase",
+        "Catalase",
+        "Protease",
+        "Amylase"
+      ],
+      "correct": 3,
+      "explanation": "Amylase is secreted by the salivary glands and the pancreas. Lipase is secreted by the pancreas and protease by the stomach and pancreas."
+    },
+    {
+      "id": "x-t05-04",
+      "lessonId": "lesson-gis-y9-enzymes-intro",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "What are the products when lipase digests fats?",
+      "options": [
+        "Amino acids",
+        "Simple sugars",
+        "Glycogen",
+        "Fatty acids and glycerol"
+      ],
+      "correct": 3,
+      "explanation": "Lipase breaks down fats and oils into fatty acids and glycerol. Amino acids come from protein digestion and simple sugars from starch digestion."
+    },
+    {
+      "id": "x-t05-05",
+      "lessonId": "lesson-t05-action",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Catalase breaks down hydrogen peroxide. What are the products?",
+      "options": [
+        "Hydrogen and oxygen",
+        "Water and oxygen",
+        "Catalase and water",
+        "Glucose and water"
+      ],
+      "correct": 1,
+      "explanation": "Catalase breaks hydrogen peroxide down into water and oxygen. The enzyme itself is not a product; it is unchanged."
+    },
+    {
+      "id": "x-t05-06",
+      "lessonId": "lesson-gis-y9-lock-and-key",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "In the lock-and-key model of enzyme action, what does the key represent?",
+      "options": [
+        "The active site",
+        "The product",
+        "The enzyme",
+        "The substrate"
+      ],
+      "correct": 3,
+      "explanation": "The enzyme (with its active site) is the lock; the substrate is the key, which fits because its shape is complementary."
+    },
+    {
+      "id": "x-t05-07",
+      "lessonId": "lesson-gis-y9-lock-and-key",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Lactase breaks down lactose into glucose and galactose. Which molecule is the substrate?",
+      "options": [
+        "Glucose",
+        "Galactose",
+        "Lactase",
+        "Lactose"
+      ],
+      "correct": 3,
+      "explanation": "The substrate is the molecule the enzyme acts on: lactose. Lactase is the enzyme, and glucose and galactose are the products."
+    },
+    {
+      "id": "x-t05-08",
+      "lessonId": "lesson-t05-specificity",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "A protease is mixed with starch at 37 °C. After 20 minutes a sample still turns iodine blue-black. Which is the best explanation?",
+      "options": [
+        "Iodine reacts with protease to give a blue-black colour",
+        "Starch is a type of protein",
+        "The protease was denatured by the starch",
+        "Starch is not complementary to the active site of the protease, so no enzyme–substrate complexes form"
+      ],
+      "correct": 3,
+      "explanation": "Enzymes are specific. The protease's active site fits proteins, not starch, so starch cannot bind and is not broken down."
+    },
+    {
+      "id": "x-t05-09",
+      "lessonId": "lesson-t05-conditions",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Why is boiled and cooled enzyme solution used as a control in an enzyme experiment?",
+      "options": [
+        "To provide extra substrate",
+        "To show that the change is caused by active enzyme",
+        "To change the pH of the mixture",
+        "To make the reaction go faster"
+      ],
+      "correct": 1,
+      "explanation": "Boiling denatures the enzyme. If no reaction occurs with it, the change seen with active enzyme must be caused by the enzyme."
+    },
+    {
+      "id": "x-t05-10",
+      "lessonId": "lesson-t05-conditions",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Rates of an enzyme reaction are: 20 °C, 3 units; 30 °C, 6 units; 40 °C, 9 units; 50 °C, 4 units; 60 °C, 0 units. Which conclusion is valid?",
+      "options": [
+        "The optimum temperature of all enzymes is exactly 40 °C",
+        "The enzyme is denatured at 20 °C",
+        "Of the temperatures tested, the rate is highest at 40 °C",
+        "The rate is highest at 60 °C"
+      ],
+      "correct": 2,
+      "explanation": "Only the temperatures tested can be compared; 40 °C gave the highest rate. The true optimum could be a little above or below 40 °C, and other enzymes have different optima."
+    },
+    {
+      "id": "x-t05-11",
+      "lessonId": "lesson-gis-y9-enzymes-temperature",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "An enzyme is kept at 5 °C for an hour and then warmed to its optimum temperature. What happens to its activity?",
+      "options": [
+        "It increases, because the enzyme was not denatured by the cold",
+        "It decreases, because the enzyme becomes a substrate",
+        "It stays at zero, because cold denatures enzymes",
+        "It stays at zero, because the enzyme was used up"
+      ],
+      "correct": 0,
+      "explanation": "Low temperature slows enzymes but does not denature them, so activity returns on warming. Denaturation is caused by high temperature or extreme pH."
+    },
+    {
+      "id": "x-t05-12",
+      "lessonId": "lesson-gis-y9-enzymes-ph",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "An enzyme has an optimum pH of about 2. In which part of the alimentary canal is it most likely to act?",
+      "options": [
+        "Mouth",
+        "Stomach",
+        "Small intestine",
+        "Oesophagus"
+      ],
+      "correct": 1,
+      "explanation": "The stomach is strongly acidic because of hydrochloric acid in gastric juice. Enzymes in the mouth and small intestine work best near neutral pH."
+    },
+    {
+      "id": "x-t05-13",
+      "lessonId": "lesson-gis-y9-enzymes-ph",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Which is a function of the hydrochloric acid in gastric juice?",
+      "options": [
+        "Digesting starch",
+        "Neutralising bile",
+        "Killing harmful microorganisms in food",
+        "Emulsifying fats"
+      ],
+      "correct": 2,
+      "explanation": "Hydrochloric acid kills harmful microorganisms in food and provides an acidic pH for the stomach protease. Bile, not acid, emulsifies fats."
+    },
+    {
+      "id": "x-t05-14",
+      "lessonId": "lesson-t05-ph",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "Why are buffer solutions used in an investigation into the effect of pH on enzyme activity?",
+      "options": [
+        "To keep each mixture at a chosen pH",
+        "To denature the enzyme",
+        "To keep the temperature constant",
+        "To provide the substrate"
+      ],
+      "correct": 0,
+      "explanation": "Buffers resist changes in pH, so each tube stays at its chosen value. Temperature is controlled separately with a water bath."
+    },
+    {
+      "id": "x-t05-15",
+      "lessonId": "lesson-t05-ph",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "Amylase from saliva is much less active in the stomach. What is the explanation?",
+      "options": [
+        "The acid gives the amylase molecules more kinetic energy",
+        "The acidic pH changes the shape of its active site, so starch fits less well",
+        "The stomach is too cold for amylase",
+        "There is no starch in the stomach"
+      ],
+      "correct": 1,
+      "explanation": "pH acts on the shape of the active site, not on kinetic energy. At a pH far from its optimum, fewer enzyme–substrate complexes form."
+    },
+    {
+      "id": "x-t05-16",
+      "lessonId": "lesson-t05-temperature",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "The rate of an enzyme reaction rises from 4.0 to 7.0 units per minute when the temperature is raised. What is the percentage increase?",
+      "options": [
+        "75%",
+        "43%",
+        "3%",
+        "175%"
+      ],
+      "correct": 0,
+      "explanation": "(7.0 − 4.0) ÷ 4.0 × 100 = 75%. Dividing by the new value instead of the original gives the wrong answer of 43%."
+    },
+    {
+      "id": "x-t05-17",
+      "lessonId": "lesson-t05-temperature",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "In enzyme reactions, what is meant by an effective collision?",
+      "options": [
+        "A collision in which the substrate binds to the active site",
+        "A collision between two enzyme molecules",
+        "A collision that denatures the enzyme",
+        "Any collision between two water molecules"
+      ],
+      "correct": 0,
+      "explanation": "An effective collision leads to the substrate binding to the active site and forming an enzyme–substrate complex."
+    },
+    {
+      "id": "x-t05-18",
+      "lessonId": "lesson-enzyme",
+      "type": "mcq",
+      "tier": "supplement",
+      "stem": "Why does the rate of an enzyme reaction often fall more steeply above the optimum than it rises below it?",
+      "options": [
+        "More enzyme molecules are denatured with each further rise in temperature",
+        "The substrate turns into enzyme at high temperature",
+        "Molecules stop colliding above the optimum",
+        "Kinetic energy decreases above the optimum"
+      ],
+      "correct": 0,
+      "explanation": "Above the optimum, increasing numbers of enzyme molecules are denatured, and this outweighs the effect of faster movement. Kinetic energy still increases with temperature."
+    },
+    {
+      "id": "x-t05-19",
+      "lessonId": "lesson-t05-investigation",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "In an amylase investigation, starch has disappeared after 80 s. What is the relative rate?",
+      "options": [
+        "0.0125 s⁻¹",
+        "0.125 s⁻¹",
+        "0.80 s⁻¹",
+        "80 s⁻¹"
+      ],
+      "correct": 0,
+      "explanation": "Relative rate = 1 ÷ time = 1 ÷ 80 = 0.0125 s⁻¹."
+    },
+    {
+      "id": "x-t05-20",
+      "lessonId": "lesson-t05-investigation",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "Why are the starch solution and the amylase solution placed in the water bath separately before they are mixed?",
+      "options": [
+        "So that the pH changes",
+        "So that the starch turns into maltose",
+        "So that the reaction starts at the chosen temperature",
+        "So that the amylase is denatured"
+      ],
+      "correct": 2,
+      "explanation": "If they were mixed first, the reaction would start before the mixture reached the test temperature."
+    },
+    {
+      "id": "x-t05-21",
+      "lessonId": "lesson-gis-y9-enzyme-investigation",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "In a catalase experiment, 24 cm³ of oxygen is collected in the first 60 s. What is the mean rate of oxygen production over this time?",
+      "options": [
+        "36 cm³ per second",
+        "0.4 cm³ per second",
+        "1440 cm³ per second",
+        "2.5 cm³ per second"
+      ],
+      "correct": 1,
+      "explanation": "Rate = volume ÷ time = 24 ÷ 60 = 0.4 cm³ per second."
+    },
+    {
+      "id": "x-t05-22",
+      "lessonId": "lesson-gis-y9-enzyme-investigation",
+      "type": "mcq",
+      "tier": "core",
+      "stem": "In a catalase experiment the volume of oxygen collected stops increasing after 5 minutes. What is the most likely reason?",
+      "options": [
+        "The oxygen has turned back into hydrogen peroxide",
+        "The catalase has turned into oxygen",
+        "All the hydrogen peroxide has been broken down",
+        "All the catalase has been used up"
+      ],
+      "correct": 2,
+      "explanation": "The substrate has run out. Enzymes are not used up, so the catalase is still present and unchanged."
+    },
+    {
+      "id": "x-t05-23",
+      "lessonId": "lesson-gis-y9-enzymes-intro",
+      "type": "written",
+      "tier": "core",
+      "stem": "Describe the role of amylase in digestion. Include where it is secreted and where it acts. [3]",
+      "max": 3,
+      "rubric": [
+        "secreted by the salivary glands / pancreas",
+        "acts in the mouth / small intestine",
+        "breaks down starch into (simple / reducing) sugars / maltose"
+      ],
+      "explanation": "Amylase is secreted by the salivary glands and the pancreas. It acts in the mouth and the small intestine, where it breaks down starch into simple sugars such as maltose."
+    },
+    {
+      "id": "x-t05-24",
+      "lessonId": "lesson-gis-y9-lock-and-key",
+      "type": "written",
+      "tier": "core",
+      "stem": "The enzyme lactase breaks down lactose into glucose and galactose. Use the lock-and-key model to describe how lactase acts on lactose. [3]",
+      "max": 3,
+      "rubric": [
+        "lactose (substrate) fits into / binds to the active site",
+        "active site has a shape complementary to lactose",
+        "glucose and galactose (products) are released / leave and lactase is unchanged"
+      ],
+      "explanation": "Lactose, the substrate, fits into the active site of lactase because the active site has a complementary shape, like a key in a lock. The lactose is broken down, and the products, glucose and galactose, leave the active site, leaving the lactase unchanged and able to act again."
+    },
+    {
+      "id": "x-t05-25",
+      "lessonId": "lesson-t05-specificity",
+      "type": "written",
+      "tier": "supplement",
+      "stem": "A protease was mixed with starch at its optimum temperature and pH. After 20 minutes the starch had not been broken down. Explain this result. [3]",
+      "max": 3,
+      "rubric": [
+        "the active site of the protease is not complementary to starch",
+        "starch cannot bind to / fit the active site",
+        "no enzyme–substrate complexes form (so no products)"
+      ],
+      "explanation": "Enzymes are specific. The active site of the protease has a shape complementary to proteins, not to starch, so starch cannot bind to it. No enzyme–substrate complexes form, so the starch is not broken down."
+    },
+    {
+      "id": "x-t05-26",
+      "lessonId": "lesson-t05-temperature",
+      "type": "written",
+      "tier": "supplement",
+      "stem": "The rate of an enzyme reaction is 7.0 units per minute at 35 °C and 1.4 units per minute at 55 °C. Calculate the percentage decrease and explain why the rate is lower at 55 °C. [4]",
+      "max": 4,
+      "rubric": [
+        "(7.0 − 1.4) ÷ 7.0 × 100",
+        "80%",
+        "enzyme is denatured / active site changes shape",
+        "substrate no longer fits / fewer enzyme–substrate complexes form"
+      ],
+      "explanation": "The percentage decrease is (7.0 − 1.4) ÷ 7.0 × 100 = 80%. At 55 °C the enzyme is denatured: its active site changes shape, so the substrate no longer fits and fewer enzyme–substrate complexes form."
+    },
+    {
+      "id": "x-t05-27",
+      "lessonId": "lesson-t05-ph",
+      "type": "written",
+      "tier": "supplement",
+      "stem": "Explain why bile is important for the activity of enzymes from the pancreas in the duodenum. [3]",
+      "max": 3,
+      "rubric": [
+        "bile neutralises the acid / acidic mixture from the stomach",
+        "pH becomes suitable / close to the optimum for the (pancreatic) enzymes",
+        "active sites keep their (complementary) shape / enzymes not denatured, so more enzyme–substrate complexes form"
+      ],
+      "explanation": "The mixture leaving the stomach is acidic. Bile neutralises it, so the pH in the duodenum becomes close to the optimum for the pancreatic enzymes. Their active sites keep a shape complementary to their substrates, so more enzyme–substrate complexes form and digestion is faster."
+    },
+    {
+      "id": "x-t05-28",
+      "lessonId": "lesson-t05-investigation",
+      "type": "written",
+      "tier": "core",
+      "stem": "Starch was digested by amylase in 200 s at 20 °C and in 50 s at 40 °C. Calculate the relative rate (1 ÷ time) at each temperature and state how many times faster the reaction was at 40 °C. [3]",
+      "max": 3,
+      "rubric": [
+        "0.005 s⁻¹ at 20 °C",
+        "0.020 s⁻¹ at 40 °C",
+        "4 times faster"
+      ],
+      "explanation": "At 20 °C the relative rate is 1 ÷ 200 = 0.005 s⁻¹. At 40 °C it is 1 ÷ 50 = 0.020 s⁻¹. The reaction was 0.020 ÷ 0.005 = 4 times faster at 40 °C."
+    },
+    {
+      "id": "x-t05-29",
+      "lessonId": "lesson-gis-y9-enzyme-investigation",
+      "type": "written",
+      "tier": "core",
+      "stem": "Describe how you could use potato and hydrogen peroxide to investigate the effect of temperature on the activity of catalase. [5]",
+      "max": 5,
+      "rubric": [
+        "use water baths at a range of temperatures (at least five)",
+        "same mass / same size or surface area of potato",
+        "same volume and concentration of hydrogen peroxide",
+        "collect oxygen in a gas syringe / upturned measuring cylinder and measure the volume in a fixed time",
+        "repeat at each temperature and calculate a mean"
+      ],
+      "explanation": "Place tubes of hydrogen peroxide and identical pieces of potato, of the same mass and surface area, in water baths at five temperatures, such as 10, 20, 30, 40 and 50 °C. Use the same volume and concentration of hydrogen peroxide each time. Add the potato, collect the oxygen in a gas syringe or upturned measuring cylinder and record the volume after a fixed time. Repeat at each temperature and calculate a mean."
+    },
+    {
+      "id": "x-t05-30",
+      "lessonId": "lesson-t05-conditions",
+      "type": "written",
+      "tier": "core",
+      "stem": "Explain why a boiled and cooled enzyme solution is used as a control in an enzyme investigation. [2]",
+      "max": 2,
+      "rubric": [
+        "boiling denatures the enzyme",
+        "shows the result / change is caused by the (active) enzyme"
+      ],
+      "explanation": "Boiling denatures the enzyme, so it cannot catalyse the reaction. If no change happens in the control tube, the change seen with the active enzyme must be caused by the enzyme and not by anything else in the mixture."
+    }
+  ],
+  "film": {
+    "title": "The lock and the key",
+    "scenes": [
+      {
+        "kind": "title",
+        "title": "Enzymes",
+        "sub": "Biological catalysts",
+        "say": "Inside every living cell, chemical reactions must happen fast enough to keep the organism alive. Enzymes make that possible. Here is how they work."
+      },
+      {
+        "kind": "list",
+        "items": [
+          "Proteins",
+          "Speed up reactions",
+          "Not used up",
+          "Reusable"
+        ],
+        "say": "An enzyme is a protein that acts as a biological catalyst. It speeds up a metabolic reaction and is not changed by it, so it can be used again and again."
+      },
+      {
+        "kind": "flow",
+        "steps": [
+          "Substrate meets enzyme",
+          "Fits active site",
+          "Reaction happens",
+          "Products leave"
+        ],
+        "say": "The substrate fits into the active site because their shapes are complementary. The reaction happens, the products leave, and the active site is free for the next substrate molecule."
+      },
+      {
+        "kind": "equation",
+        "lhs": [
+          "Enzyme",
+          "Substrate"
+        ],
+        "rhs": [
+          "Enzyme",
+          "Products"
+        ],
+        "over": "E–S complex",
+        "say": "Extended candidates name the middle step: the enzyme and substrate form an enzyme–substrate complex, which then separates into the unchanged enzyme and the products."
+      },
+      {
+        "kind": "graph",
+        "x": "Temperature",
+        "y": "Rate",
+        "shape": "peak",
+        "marks": [
+          [
+            0.25,
+            "Slow"
+          ],
+          [
+            0.6,
+            "Optimum"
+          ],
+          [
+            0.85,
+            "Denatured"
+          ]
+        ],
+        "say": "As temperature rises, molecules move faster and collide more often, so the rate increases up to the optimum. Beyond it, the active site changes shape and the enzyme is denatured."
+      },
+      {
+        "kind": "compare",
+        "left": {
+          "title": "Cold",
+          "items": [
+            "Slower movement",
+            "Not denatured",
+            "Recovers on warming"
+          ]
+        },
+        "right": {
+          "title": "Too hot",
+          "items": [
+            "Active site changes",
+            "Denatured",
+            "Does not recover"
+          ]
+        },
+        "say": "Cold slows an enzyme down but does not denature it, so activity returns on warming. Too much heat changes the shape of the active site, and the enzyme does not recover."
+      },
+      {
+        "kind": "compare",
+        "left": {
+          "title": "Stomach",
+          "items": [
+            "Acidic",
+            "Optimum about pH 2"
+          ]
+        },
+        "right": {
+          "title": "Small intestine",
+          "items": [
+            "Near neutral",
+            "Optimum about pH 7–8"
+          ]
+        },
+        "say": "Each enzyme has its own optimum pH. The protease in the acidic stomach works best at about pH 2, while many enzymes in the small intestine work best near neutral."
+      },
+      {
+        "kind": "flow",
+        "steps": [
+          "Warm separately",
+          "Mix starch and amylase",
+          "Sample into iodine",
+          "Time to orange-brown",
+          "Rate = 1 ÷ time"
+        ],
+        "say": "To investigate, warm the starch and amylase separately, mix them, and sample into iodine at fixed intervals. The time until iodine stays orange-brown gives a rate."
+      },
+      {
+        "kind": "title",
+        "title": "Shape is everything",
+        "sub": "Fit, react, release",
+        "say": "Remember the chain: complementary shape, fit, reaction, products released. Change the shape of the active site, and you change the rate."
+      }
+    ]
+  }
+}
