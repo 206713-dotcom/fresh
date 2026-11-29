@@ -16,7 +16,7 @@
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const SEC_ICON = ['briefcase', 'users', 'megaphone', 'factory', 'coins', 'globe'];
   const points = (amount, label, claim) => { try { if (window.FreshPoints) return window.FreshPoints.earn('Business', amount, label, claim); } catch (e) { } };
-  const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.']];
+  const TOOLS = [['#practice', 'Paper 1 practice', '6,000 short-answer cases, marked here on your device by the local AI.'], ['#practice/p2', 'Paper 2 case studies', '3,000 full case studies with the longer analyse and evaluate questions, marked here.'], ['#tool/mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks.'], ['#tool/marker', 'AI marker', 'Paste any answer and get it marked against the Cambridge rules.'], ['#tool/checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/boss', 'Boss battle', 'A revision game that uses the question bank.'], ['#tool/progress', 'Your progress', 'Saved answers, mock results and checklist ratings.'], ['#pastpapers', 'Verified past papers', 'Real Cambridge questions, mark schemes and links to the original PDFs.']];
 
   /* ---------- which content belongs to which lesson ----------
      The lessons, revision summaries, compare notes and syllabus points use the 2027 syllabus numbering. The
@@ -50,8 +50,8 @@
   }
   const getJSON = f => fetch(DATA + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const toVideo = (v, syl) => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [], syl: !!syl });
-  /* 25 topic videos + 61 syllabus-point videos, merged once into one view model. A missing syllabus file
-     must never take the whole library down, so it degrades to the manifest alone. */
+  /* The concept videos and the syllabus-point videos are merged once into one view model. A missing syllabus
+     file must never take the whole library down, so it degrades to the manifest alone. */
   function loadVideos() {
     return VIDEOS || (VIDEOS = Promise.all([
       getJSON('videos_manifest.json'),
@@ -153,7 +153,7 @@
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo; markOpts($('#hmQ'), q, pick); }
     });
     $('#hmPractice').insertAdjacentHTML('beforebegin', BizPractice.panelHtml()); BizPractice.mountPanel($('.hm-practice')); hmWritten();
-    sheetAt = Math.random() * 40 | 0; labMount(); sheetMount(); hmQuestion(); hmTerm(); homeProgress();
+    sheetAt = Math.random() * 40 | 0; labMount(); sheetMount(); hmQuestion(); hmTerm(); homeProgress(); paintVideoCounts();
   }
   function homeProgress() {
     const last = BY[store.get('biz.last', '')];
@@ -243,7 +243,7 @@
     Promise.all([loadSection(T.n)]).then(([Q]) => { if (!CUR || CUR.L !== L) return; CUR.qs = seeded(Q.filter(q => L.mcqCodes.includes(q.code)), hashNum(L.id)); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
   }
-  const videoCard = v => `<a class="vid panel" href="${watch(v)}" data-vid="${esc(v.id)}"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-main"><small>Concept video · ${Math.round(v.secs / 60)} min · ${v.scenes.length} animated scenes</small><b>${esc(v.title)}</b><span>${v.goals.map(esc).join(' · ')}</span></span><span class="vid-go">Watch ${ARROW}</span></a>`;
+  const videoCard = v => `<a class="vid panel" href="${watch(v)}" data-vid="${esc(v.id)}"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-main"><small>${v.syl ? 'Syllabus point video' : 'Concept video'} · ${Math.round(v.secs / 60)} min · ${v.scenes.length} animated scenes</small><b>${esc(v.title)}</b><span>${v.goals.map(esc).join(' · ')}</span></span><span class="vid-go">Watch ${ARROW}</span></a>`;
   function moreQs() { if (!CUR) return; const box = $('#lessonQuiz'), slice = CUR.qs.slice(CUR.page * 5, CUR.page * 5 + 5); if (!slice.length) { box.insertAdjacentHTML('beforeend', '<p class="def-wait">That is every question for this part of the syllabus.</p>'); $('[data-more]', view).disabled = true; return; } if (CUR.page === 0) box.innerHTML = `<p class="hm-note" style="margin-bottom:10px">${plural(CUR.qs.length, 'question')} for this lesson. Five at a time.</p>`; box.insertAdjacentHTML('beforeend', mcqHtml(slice)); CUR.page++; }
 
   let LPRAC = null; const PAPER = {};
@@ -282,28 +282,93 @@
 
   /* ---------- tools from the old workspace, running inside this site ---------- */
   /* ---------- tools: built into this site (site/tools.js), nothing from the old workspace ---------- */
-  const OLD_TOOL = { glossary: '#terms', flashcards: '#flashcards', sections: '#business', videos: '#films', practice: '#practice', paper1: '#practice', paper2: '#practice/p2', lessons: '#business' };
+  const OLD_TOOL = { glossary: '#terms', flashcards: '#flashcards', sections: '#business', videos: '#films', practice: '#practice', paper1: '#practice', paper2: '#practice/p2', lessons: '#business', themes: '#tool/focus' };
   function vTools() {
     document.title = 'Tools · EcBiz Business';
     const L = (window.BizTools && window.BizTools.list) || [], groups = [...new Set(L.map(t => t[3]))];
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1><p>Everything else for revision: progress, the syllabus checklist, mocks, the AI marker, past papers, quizzes and games. Everything is saved on this device.</p></header>
       ${groups.map(g => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${L.filter(t => t[3] === g).map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}
-      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms"><b>Glossary</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films"><b>Concept videos</b><span>25 narrated videos.</span></a></div></section></div>`;
+      <section class="tool-group"><h2>Also here</h2><div class="toolrow"><a class="toolcard panel" href="#terms"><b>Glossary</b><span>Every key term, with filters.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Spaced review of every deck.</span></a><a class="toolcard panel" href="#films"><b>Concept videos</b><span><span id="toolsVideoCount">…</span> narrated videos.</span></a><a class="toolcard panel" href="#pastpapers"><b>Verified past papers</b><span>Real Cambridge questions, mark schemes and links to the original PDFs.</span></a></div></section></div>`;
+    paintVideoCounts();
+  }
+  /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
+  const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
+  const TOOL_ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
+  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'boss', 'focus'];
+  function knownTool(name) {
+    if (!name) return false;
+    if (name === 'pastpapers' || OLD_TOOL[name]) return true;
+    const n = TOOL_ALIAS[name] || name;
+    if (TOOL_NAMES.includes(n)) return true;
+    try { const T = window.BizTools && window.BizTools.list, L = typeof T === 'function' ? T() : (Array.isArray(T) ? T : []); return L.some(t => t[0] === n); } catch (e) { return false; }
   }
   function vTool(rest) {
-    // old links looked like "open=checklist&section=3"; new ones are "checklist/3"
-    let name = rest, arg = '';
-    if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); name = q.get('open') || 'progress'; arg = q.get('section') || q.get('unit') || q.get('paper') || ''; }
-    else { const k = rest.indexOf('/'); if (k > -1) { name = rest.slice(0, k); arg = rest.slice(k + 1); } }
+    const name = toolName(rest); let arg = '';
+    if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); arg = q.get('section') || q.get('unit') || q.get('paper') || ''; }
+    else { const k = rest.indexOf('/'); if (k > -1) arg = rest.slice(k + 1); }
+    if (name === 'pastpapers') { vPastPapers(); return; }
     if (OLD_TOOL[name]) { location.replace(OLD_TOOL[name]); return; }
     if (!window.BizTools) { view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools']])}<p class="def-wait">The tools did not load. Reload the page to try again.</p></div>`; return; }
     const stop = window.BizTools.render(name, view, arg); if (typeof stop === 'function') cleanups.push(stop);
   }
+
+  /* Verified Cambridge past papers: the shared reader fetches its own question files, so the route itself
+     stays fetch-free. render() returns a cleanup function, which belongs to the router's cleanup list. */
+  function vPastPapers() {
+    document.title = 'Verified past papers · EcBiz Business';
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools'], ['', 'Verified past papers']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies</p><h1>Verified past papers</h1><p>Real Cambridge questions with their official mark schemes. Browse by paper and session, then open a question for the case context and links to the original PDFs.</p></header><div id="pastPapers"><p class="def-wait">Loading the past papers…</p></div></div>`;
+    if (window.BizPastPapers && typeof window.BizPastPapers.render === 'function') {
+      const stop = window.BizPastPapers.render($('#pastPapers'));
+      if (typeof stop === 'function') cleanups.push(stop);
+    } else {
+      $('#pastPapers').innerHTML = `<div class="bt-empty panel"><h2>Past papers are not available yet</h2><p>The verified past-paper reader has not loaded on this page. Reload to try again, or open the <a href="#tool/papers">past-paper archive in Tools</a>.</p><a class="btn small" href="#tools">Back to tools</a></div>`;
+    }
+  }
+
+  /* 404: the same hero markup and classes as learn/404.html, inlined so no page is fetched at runtime. */
+  function v404() {
+    document.title = 'Page not found — EcBiz Business';
+    view.innerHTML = `<section class="start nf-404" aria-label="Page not found">
+      <nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+        <a class="fresh-subject-logo" href="../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../fresh-bright.svg" width="36" height="36" alt=""></a>
+        <a class="fresh-subject-title" href="#start">EcBiz Business</a>
+      </nav>
+      <div class="hero">
+        <div class="start-top">
+          <span class="made-by">Made by <b>Jayden Tan</b></span>
+          <span class="grow" style="flex:1"></span>
+          <a class="tool on-sky" href="#practice">Practice</a>
+          <a class="tool on-sky" href="#films">Videos</a>
+          <a class="tool on-sky" href="#business">Lessons</a>
+        </div>
+        <div class="start-main"><div class="start-copy">
+          <p class="eyebrow">404 · Page not found</p>
+          <h1>That page isn't <em>here.</em></h1>
+          <p class="lede">That address doesn't lead to a lesson. The link may have moved, or the page may have been renamed — everything is still where you left it.</p>
+          <div class="start-cta">
+            <a class="btn" href="#business">Back to lessons ${ARROW}</a>
+            <a class="btn ghost" href="#films">Concept videos</a>
+            <a class="btn ghost" href="#practice">Exam practice</a>
+          </div>
+        </div></div>
+      </div>
+    </section>`;
+  }
   function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';
-    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p>25 narrated, animated videos, one for each topic, with captions and quick questions inside. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
-    loadVideos().then(V => { $('#vidList').innerHTML = SECS.map(T => { const vs = V.filter(v => String(v.unit) === T.n); return vs.length ? `<section class="vid-sec" style="${hue(T)}"><h2><span class="chap-ico">${icon(SEC_ICON[T.i])}</span>Section ${T.n} · ${esc(T.short)}</h2>${vs.map(v => { const L = LESSONS.find(x => x.sec === T && lessonVideos([v], x).length); return videoCard(v) + (L ? `<p class="hm-note vid-in">Notes: <a href="#${L.id}">${L.num} · ${esc(L.title)}</a></p>` : ''); }).join('')}</section>` : ''; }).join(''); }).catch(() => { $('#vidList').innerHTML = `<p class="def-wait">The video list did not load. <a href="#films">Open the videos in the Business workspace</a>.</p>`; });
+    view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p><span id="vidCount">…</span> narrated, animated videos: <span id="vidTopicCount">…</span> topic videos and <span id="vidSyllabusCount">…</span> syllabus point videos, with narration and quick questions inside. Captions are available on the topic videos. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;
+    paintVideoCounts();
+    loadVideos().then(V => {
+      if (!location.hash.startsWith('#films')) return;
+      $('#vidList').innerHTML = SECS.map(T => {
+        const vs = V.filter(v => String(v.unit) === T.n);
+        if (!vs.length) return '';
+        const rows = list => list.map(v => { const L = LESSONS.find(x => x.sec === T && lessonVideos([v], x).length); return videoCard(v) + (L ? `<p class="hm-note vid-in">Notes: <a href="#${L.id}">${L.num} · ${esc(L.title)}</a></p>` : ''); }).join('');
+        const topic = vs.filter(v => !v.syl), syl = vs.filter(v => v.syl);
+        return `<section class="vid-sec" style="${hue(T)}"><h2><span class="chap-ico">${icon(SEC_ICON[T.i])}</span>Section ${T.n} · ${esc(T.short)} <small>(${vs.length} videos)</small></h2>${rows(topic)}${syl.length ? `<h3 class="kicker" style="margin:20px 0 10px">Syllabus point videos <span class="hm-note" style="display:inline">${syl.length} in this section</span></h3>${rows(syl)}` : ''}</section>`;
+      }).join('');
+    }).catch(() => { if (location.hash.startsWith('#films')) $('#vidList').innerHTML = `<p class="def-wait">The video list did not load. <a href="#films">Open the videos in the Business workspace</a>.</p>`; });
   }
   function vTerms() {
     document.title = 'Key terms · EcBiz Business';
@@ -368,8 +433,9 @@
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
-    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
-    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else vBoard();
+    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
+    else if (h.startsWith('tool/')) { const rest = h.slice(5); if (knownTool(toolName(rest))) vTool(rest); else v404(); }
+    else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else v404();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + (BY[h] ? BY[h].sec.hash : h)));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('tool/') ? 'tools' : h.split('/')[0])));
     window.scrollTo(0, 0);
@@ -404,6 +470,10 @@
     $('#stagePick').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}"><b>Section ${T.n}</b><i>${esc(T.short)}</i></a>`).join('');
     $('#tabs').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}" title="${esc(T.title)}">${T.n}</a>`).join('');
     addEventListener('hashchange', route); route();
+    try {
+      if (window.BizChrome && typeof window.BizChrome.mount === 'function') window.BizChrome.mount();
+      if (window.BizChrome && typeof window.BizChrome.renderFooter === 'function') window.BizChrome.renderFooter();
+    } catch (e) { }
     dispatchEvent(new Event('fresh-science-ready'));
     window.BIZ = { LESSONS, BY, SECS, loadSection, loadVideos };
   }).catch(fail);
