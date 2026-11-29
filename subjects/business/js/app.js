@@ -12,26 +12,26 @@
   var VIEW_SCRIPTS = {
     quiz: './js/views/quiz.js?v=balanced', drill: './js/views/quiz.js?v=balanced',
     challenge: './js/views/quiz.js?v=balanced', 'quick-quiz': './js/views/quiz.js?v=balanced',
-    practice: './js/views/paper1.js?v=aimark2', paper1: './js/views/paper1.js?v=aimark2',
+    practice: './js/views/paper1.js?v=auditfix1', paper1: './js/views/paper1.js?v=auditfix1',
     paper2: './js/views/paper2.js?v=aimark2',
     checklist: './js/views/checklist.js?v=videos7',
     glossary: './js/views/glossary.js',
     lessons: './js/views/lessons.js?v=balanced',
-    progress: './js/views/progress.js?v=ecbizunit2',
+    progress: './js/views/progress.js?v=auditfix1',
     compare: './js/views/compare.js',
     'boss-battle': './js/views/boss.js?v=ecbizfix1', boss: './js/views/boss.js?v=ecbizfix1',
     mocks: './js/views/mocks.js?v=resume1', 'ai-marker': './js/views/ai-marker.js?v=aimark2',
     videos: './js/views/videos.js?v=46',
-    misc: './js/views/misc.js?v=ecbizposter4', review: './js/views/misc.js?v=ecbizposter4',
-    sections: './js/views/misc.js?v=ecbizposter4', 'chapter-sheets': './js/views/misc.js?v=ecbizposter4',
-    archive: './js/views/misc.js?v=ecbizposter4', 'study-space': './js/views/misc.js?v=ecbizposter4',
-    achievements: './js/views/misc.js?v=ecbizposter4', avatar: './js/views/misc.js?v=ecbizposter4',
-    themes: './js/views/misc.js?v=ecbizposter4', flashcards: './js/views/misc.js?v=ecbizposter4',
+    misc: './js/views/misc.js?v=auditfix1', review: './js/views/misc.js?v=auditfix1',
+    sections: './js/views/misc.js?v=auditfix1', 'chapter-sheets': './js/views/misc.js?v=auditfix1',
+    archive: './js/views/misc.js?v=auditfix1', 'study-space': './js/views/misc.js?v=auditfix1',
+    achievements: './js/views/misc.js?v=auditfix1', avatar: './js/views/misc.js?v=auditfix1',
+    themes: './js/views/misc.js?v=auditfix1', flashcards: './js/views/misc.js?v=auditfix1',
     extras: './js/views/extras.js', sources: './js/views/extras.js',
     help: './js/views/extras.js', export: './js/views/extras.js',
-    dashboard: './js/views/progress.js?v=ecbizunit2', signin: './js/views/progress.js?v=ecbizunit2',
-    'sign-in': './js/views/progress.js?v=ecbizunit2', signup: './js/views/progress.js?v=ecbizunit2',
-    'sign-up': './js/views/progress.js?v=ecbizunit2', studyspace: './js/views/misc.js?v=ecbizposter3'
+    dashboard: './js/views/progress.js?v=auditfix1', signin: './js/views/progress.js?v=auditfix1',
+    'sign-in': './js/views/progress.js?v=auditfix1', signup: './js/views/progress.js?v=auditfix1',
+    'sign-up': './js/views/progress.js?v=auditfix1', studyspace: './js/views/misc.js?v=auditfix1'
   };
   var loadedScripts = Object.create(null);
   function loadViewScript(name) {
