@@ -394,12 +394,15 @@
       out.push({ k, m: lost, h: `${tag} <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>` }); });
     return out;
   }
+  const SECS = [['Overview', 'The whole class in a few seconds.'], ['Students', 'Everyone’s score and time. Press a name to see every mark they lost.'], ['Questions', 'How the class answered each question, and the most common wrong answers.'], ['Class evaluation', 'What it all means, and what to do next.']];
+  const secHead = n => `<header class="r-sec-h"><span class="r-num">${n}</span><div><h2>${SECS[n - 1][0]}</h2><p>${SECS[n - 1][1]}</p></div></header>`;
+  const secNav = () => `<nav class="r-jump" aria-label="Report sections">${SECS.map(([t], k) => `<button type="button" class="s${k + 1}" data-r="sec" data-v="${k + 1}"><i>${k + 1}</i>${t}</button>`).join('')}</nav>`;
   function studentsHtml(rows, items, max, got, med, late) {
-    return `<section class="r-stu"><div class="r-head"><h2>Each student</h2><p class="sub">Open a name to see exactly where every mark went.</p></div>
+    return `<div class="r-stu"><h3 class="r-sub">Each student, in detail</h3><p class="sub">Press a name to open it.</p>
       ${rows.map(o => { const L = lostOf(o, items), p = pc(got(o), max), fast = med && o.s < med * 0.4, slow = med && o.s > med * 2;
         return `<details class="panel r-st"><summary><b>${esc(o.n)}</b><span class="r-pcb ${p >= 70 ? 'ok' : p >= 40 ? 'mid' : 'no'}">${p}%</span><span>${got(o)}/${max}</span><span>${mins(o.s)}${fast ? ' <em class="r-flag">very quick</em>' : slow ? ' <em class="r-flag">long</em>' : ''}</span>${late(o) ? '<em class="r-late">late</em>' : ''}<span class="r-lostn">${L.length ? `lost ${L.reduce((a, x) => a + x.m, 0)} ${L.reduce((a, x) => a + x.m, 0) === 1 ? 'mark' : 'marks'}` : 'full marks'}</span></summary>
           ${L.length ? `<ul class="r-lost">${L.map(x => `<li>${x.h}</li>`).join('')}</ul>` : '<p class="r-note">Every mark scored. 🎉</p>'}
-          <p class="r-note">Handed in ${new Date(o.f * 60000).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · time taken ${mins(o.s)}${med ? ` (class median ${mins(med)})` : ''}.</p></details>`; }).join('')}</section>`;
+          <p class="r-note">Handed in ${new Date(o.f * 60000).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} · time taken ${mins(o.s)}${med ? ` (class median ${mins(med)})` : ''}.</p></details>`; }).join('')}</div>`;
   }
   function evalHtml(S, items, Q, max, got, late, med) {
     if (!S.length) return '';
@@ -440,7 +443,7 @@
     if (band[0].length && band[0].length < n) steps.push(`Give ${band[0].join(', ')} a harder follow-up (for example the next lecture's questions).`);
     if (rushed.length) steps.push(`${rushed.join(', ')} finished very quickly with a below-average score: ask them to slow down and read each question twice.`);
     const follow = Q.filter(x => x && x.p < 60).map(x => ref(x.it));
-    return `<section class="panel r-eval"><p class="kicker">Overall class evaluation</p><h2>${verdict}</h2>
+    return `<section class="r-sec s4" id="rs-4">${secHead(4)}<div class="panel r-eval"><h2>${verdict}</h2>
       <p>${plural(n, 'student')} handed in. Class average <b>${mean}%</b>, median <b>${median}%</b>, range <b>${ps[0]}%</b> to <b>${ps[n - 1]}%</b>. ${spread}</p>
       <div class="r-bands"><div class="ok"><b>${band[0].length}</b><span>secure (80%+)</span><small>${band[0].join(', ') || '–'}</small></div><div class="mid"><b>${band[1].length}</b><span>developing (50–79%)</span><small>${band[1].join(', ') || '–'}</small></div><div class="no"><b>${band[2].length}</b><span>need support (below 50%)</span><small>${band[2].join(', ') || '–'}</small></div></div>
       ${kinds.length ? `<h3>By question type</h3><p>${kinds.map(([k, p]) => `${KN[k]} <b>${p}%</b>`).join(' · ')}.${kinds.length > 1 ? (kinds[0][1] - kinds[kinds.length - 1][1] < 10 ? ' About the same across the question types.' : ` Strongest: ${KN[kinds[0][0]]}. Weakest: ${KN[kinds[kinds.length - 1][0]]}.`) : ''}</p>` : ''}
@@ -449,7 +452,7 @@
       ${missAll.length ? `<h3>Mark-scheme points most often missed</h3><ul class="r-hard">${missAll.slice(0, 4).map(([k, t, c, h]) => `<li><b>Q${k + 1}</b> “${il(t)}”: missed by ${c} of ${h}</li>`).join('')}</ul>` : ''}
       <h3>Time</h3><p>Median time <b>${mins(med)}</b>; fastest ${mins(ts[0])}, slowest ${mins(ts[ts.length - 1])}.${stuck.length ? ` ${stuck.join(', ')} spent a long time and still scored below 50%: they may be stuck rather than careless.` : ''}${peek.length ? ` ${plural(peek.length, 'student')} looked at an answer before trying at least once.` : ''}${lateN.length ? ` Late: ${lateN.join(', ')}.` : ''}${none.length ? ` Left questions unanswered: ${none.join(', ')}.` : ''}</p>
       ${steps.length ? `<h3>Suggested next steps</h3><ol class="r-steps">${steps.map(x => `<li>${x}</li>`).join('')}</ol>` : ''}
-      ${follow.length ? `<button type="button" class="btn" data-r="follow" data-v="${follow.join(',')}">Set a follow-up on the ${plural(follow.length, 'question')} below 60% ${ARROW}</button>` : ''}</section>`;
+      ${follow.length ? `<button type="button" class="btn" data-r="follow" data-v="${follow.join(',')}">Set a follow-up on the ${plural(follow.length, 'question')} below 60% ${ARROW}</button>` : ''}</div></section>`;
   }
   async function showResults(given) {
     if (given) return drawReport(given.out, given.box, given.out.length ? given.out[0].h : null);
@@ -483,15 +486,16 @@
     const cell = (r, it) => !r ? '<td class="c-x">–</td>' : r[2] === 's' ? '<td class="c-s" title="Looked at the answer first">👁</td>' : r[0] === r[1] ? '<td class="c-ok">✓</td>' : r[0] ? `<td class="c-part">${r[0]}/${r[1]}</td>` : `<td class="c-no">${isMC(it) && r[2] !== '' && r[2] >= 0 ? String.fromCharCode(65 + r[2]) : '✗'}</td>`;
     const qOrder = Q.filter(Boolean).slice().sort(RS.qsort === 'hard' ? (a, b) => a.p - b.p : (a, b) => a.k - b.k);
     box.innerHTML = `${ids.length > 1 ? `<div class="cr-seg t-hwpick">${ids.map(id => `<button type="button" class="chip${id === RS.hw ? ' is-on' : ''}" data-r="hw" data-v="${id}">${esc(groups[id][0].ti)} (${groups[id].length})</button>`).join('')}</div>` : ''}
-      <section class="r-sum"><h2>${esc(P.ti)}${P.cl ? ` <small>${esc(P.cl)}</small>` : ''}</h2><div class="rec-stats"><div class="panel"><b>${S.length}</b><span>${S.length === 1 ? 'student' : 'students'} handed in</span></div><div class="panel"><b>${avg}%</b><span>class average</span></div><div class="panel"><b>${mins(med)}</b><span>typical time</span></div>${P.due ? `<div class="panel"><b>${S.filter(late).length}</b><span>handed in late</span></div>` : ''}</div>
+      ${secNav()}
+      <section class="r-sec s1 r-sum" id="rs-1">${secHead(1)}<p class="r-title">${esc(P.ti)}${P.cl ? ` · <b>${esc(P.cl)}</b>` : ''}</p><div class="rec-stats"><div class="panel"><b>${S.length}</b><span>${S.length === 1 ? 'student' : 'students'} handed in</span></div><div class="panel"><b>${avg}%</b><span>class average</span></div><div class="panel"><b>${mins(med)}</b><span>typical time</span></div>${P.due ? `<div class="panel"><b>${S.filter(late).length}</b><span>handed in late</span></div>` : ''}</div>
         ${weak.length ? `<div class="panel r-weak"><h3>Reteach first</h3><ol>${weak.slice(0, 3).map(([id, p]) => { const L = GC.BY[id]; return `<li style="${hue(L)}"><a href="#${id}"><span class="tag">${L.stage.label} ${L.code}</span>${esc(L.title)}</a><span class="r-bar"><i style="width:${p}%"></i></span><b>${p}%</b></li>`; }).join('')}</ol></div>` : ''}</section>
-      <section class="r-grid-sec"><div class="r-head"><h2>The class at a glance</h2><div class="cr-seg">${[['name', 'A–Z'], ['score', 'Highest first'], ['low', 'Lowest first']].map(([k, l]) => `<button type="button" class="chip${RS.sort === k ? ' is-on' : ''}" data-r="sort" data-v="${k}">${l}</button>`).join('')}<button type="button" class="chip" data-r="csv">Download CSV</button></div></div>
+      <section class="r-sec s2 r-grid-sec" id="rs-2">${secHead(2)}<div class="r-head"><h3 class="r-sub">Everyone at a glance</h3><div class="cr-seg">${[['name', 'A–Z'], ['score', 'Highest first'], ['low', 'Lowest first']].map(([k, l]) => `<button type="button" class="chip${RS.sort === k ? ' is-on' : ''}" data-r="sort" data-v="${k}">${l}</button>`).join('')}<button type="button" class="chip" data-r="csv">Download CSV</button></div></div>
         <div class="panel r-grid-wrap"><table class="r-grid"><thead><tr><th>Student</th><th>Score</th><th>Time</th>${items.map((it, k) => `<th><a href="#teach-results" data-r="jump" data-v="${k}" title="${esc(it ? qText(it).slice(0, 120) : '')}">Q${k + 1}</a></th>`).join('')}</tr></thead>
         <tbody>${rows.map(o => `<tr><th>${esc(o.n)}${late(o) ? ' <em class="r-late">late</em>' : ''}</th><td class="r-score"><b>${pc(got(o), max)}%</b><small>${got(o)}/${max}</small></td><td>${mins(o.s)}</td>${items.map((it, k) => it ? cell(o.r[k], it) : '<td class="c-x">–</td>').join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><th>Class</th><td></td><td></td>${Q.map(x => x ? `<td class="r-pc ${x.p >= 70 ? 'ok' : x.p >= 40 ? 'mid' : 'no'}">${x.p}%</td>` : '<td></td>').join('')}</tr></tfoot></table></div>
-        <p class="r-key"><span class="c-ok">✓</span> right first time <span class="c-no">✗</span> wrong (a letter is the option they chose) <span class="c-part">1/3</span> some marks <span class="c-s">👁</span> looked at the answer first</p></section>
-      ${studentsHtml(rows, items, max, got, med, late)}
-      <section class="r-qs"><div class="r-head"><h2>Question by question</h2><div class="cr-seg">${[['order', 'In order'], ['hard', 'Hardest first']].map(([k, l]) => `<button type="button" class="chip${RS.qsort === k ? ' is-on' : ''}" data-r="qsort" data-v="${k}">${l}</button>`).join('')}</div></div>
+        <p class="r-key"><span class="c-ok">✓</span> right first time <span class="c-no">✗</span> wrong (a letter is the option they chose) <span class="c-part">1/3</span> some marks <span class="c-s">👁</span> looked at the answer first</p>
+      ${studentsHtml(rows, items, max, got, med, late)}</section>
+      <section class="r-sec s3 r-qs" id="rs-3">${secHead(3)}<div class="r-head"><h3 class="r-sub">Question by question</h3><div class="cr-seg">${[['order', 'In order'], ['hard', 'Hardest first']].map(([k, l]) => `<button type="button" class="chip${RS.qsort === k ? ' is-on' : ''}" data-r="qsort" data-v="${k}">${l}</button>`).join('')}</div></div>
         ${qOrder.map(x => { const L = GC.BY[x.it.src], q = x.it.q, top = x.picks ? x.picks.map((c, j) => [c, j]).filter(([c, j]) => j !== q.a).sort((a, b) => b[0] - a[0])[0] : null;
           return `<article class="panel r-q" id="rq-${x.k}" style="${hue(L)}"><header><b>Q${x.k + 1}</b><span class="tag">${L.stage.label} ${L.code}</span><span class="t-kind k-${x.it.k}">${KIND[x.it.k]}</span><span class="r-qp ${x.p >= 70 ? 'ok' : x.p >= 40 ? 'mid' : 'no'}">${x.p}% ${x.it.k === 'q' ? 'of the marks' : 'right'}</span></header>
             <div class="r-qt">${il(q.q)}</div>
@@ -535,6 +539,7 @@
       else if (a === 'go') showResults(); else if (a === 'clear') { $('#rsIn').value = ''; store.set('gc.teach.codes', ''); $('#rsOut').innerHTML = ''; $('#rsMsg').textContent = ''; }
       else if (a === 'sort') { RS.sort = b.dataset.v; showResults(); } else if (a === 'qsort') { RS.qsort = b.dataset.v; showResults(); } else if (a === 'hw') { RS.hw = b.dataset.v; showResults(); }
       else if (a === 'follow') { const refs = b.dataset.v.split(',').filter(Boolean); T.mode = 'pick'; T.pick = new Set(refs); T.lec = new Set(refs.map(r => r.split('~')[0])); T.stage = (GC.BY[refs[0].split('~')[0]] || {}).stage ? GC.BY[refs[0].split('~')[0]].stage.id : T.stage; location.hash = '#teach'; }
+      else if (a === 'sec') { const t = $('#rs-' + b.dataset.v); if (t) window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 140, behavior: 'smooth' }); }
       else if (a === 'csv') csv(); else if (a === 'jump') { e.preventDefault(); RS.qsort = 'order'; const t = $('#rq-' + b.dataset.v); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     }
   });
