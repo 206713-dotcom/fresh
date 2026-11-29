@@ -89,23 +89,23 @@ window.QDiagrams = {
     { t: 'order', q: 'Put these metals in order of reactivity, most reactive first.', k: 3, items: ['potassium', 'sodium', 'calcium', 'magnesium', 'zinc', 'iron', 'copper'], ends: ['most reactive', 'least reactive'], y: 'K, Na, Ca, Mg, (Al, C), Zn, Fe, (H), Cu.' }
   ],
   'ci-9-5': [
-    { t: 'label', q: 'Three iron nails were set up as shown: in water open to the air, in boiled water under a layer of oil, and in dry air with a drying agent. Label what happens in each tube.', k: 3, pic: 'rust', spots: [[19, 12, 'iron rusts'], [50, 12, 'no rust: no oxygen'], [81, 12, 'no rust: no water']], extra: ['no rust: no iron'], y: 'Rusting needs both oxygen and water.' }
+    { t: 'label', q: 'Three iron nails were set up as shown: in water open to the air, in boiled water under a layer of oil, and in dry air with a drying agent. The third tube is stoppered. Label what happens in each tube.', k: 3, pic: 'rust', spots: [[19, 12, 'iron rusts'], [50, 12, 'no rust: no oxygen'], [81, 12, 'no rust: no water']], extra: ['no rust: no iron'], y: 'Rusting needs both oxygen and water.' }
   ],
   'ci-9-6': [
-    { t: 'label', q: 'The diagram shows a blast furnace. Label it.', k: 3, pic: 'furnace', spots: [[56, 4, 'iron ore, coke and limestone in'], [20, 70, 'hot air in'], [78, 84, 'slag out'], [24, 89, 'molten iron out']], extra: ['aluminium out', 'carbon dioxide in'], y: 'The raw materials go in at the top; hot air is blown in near the bottom; molten iron and slag are tapped off.' },
+    { t: 'label', q: 'The diagram shows a blast furnace. Label it.', k: 3, pic: 'furnace', spots: [[56, 4, 'iron ore, coke and limestone in'], [20, 70, 'hot air in'], [78, 75, 'slag out'], [24, 89, 'molten iron out']], extra: ['aluminium out', 'carbon dioxide in'], y: 'The raw materials go in at the top; hot air is blown in near the bottom; molten iron and slag are tapped off.' },
     { t: 'label', q: 'The diagram shows the extraction of aluminium by electrolysis. Label it.', k: 3, pic: 'alu', spots: [[35, 30, 'carbon anode'], [50, 54, 'aluminium oxide dissolved in molten cryolite'], [50, 80, 'molten aluminium'], [50, 92, 'carbon lining (cathode)']], extra: ['iron ore'], y: 'Aluminium collects at the cathode lining; oxygen forms at the carbon anodes, which burn away.' }
   ],
   'ci-10-1': [
     { t: 'order', q: 'Put the stages of treating river water for drinking in order.', k: 2, items: ['sedimentation: solids settle out', 'filtration through sand and gravel', 'carbon: removes tastes and odours', 'chlorination: kills microorganisms'], y: 'Remove solids first, then tastes and odours, then kill microbes before the water is piped out.' }
   ],
   'ci-10-3': [
-    { t: 'sort', q: 'Match each air pollutant to its main source.', k: 3, bins: ['Burning fossil fuels containing sulfur', 'Car engines (high temperature)', 'Incomplete combustion', 'Livestock and landfill'], items: [['sulfur dioxide', 0], ['oxides of nitrogen', 1], ['carbon monoxide', 2], ['methane', 3]], y: 'Each pollutant comes from a different process.' }
+    { t: 'sort', q: 'Match each air pollutant to its main source.', k: 3, bins: ['Burning fossil fuels containing sulfur', 'Car engines (high temperature)', 'Incomplete combustion', 'Decomposing vegetation and digestion in animals'], items: [['sulfur dioxide', 0], ['oxides of nitrogen', 1], ['carbon monoxide', 2], ['methane', 3]], y: 'Each pollutant comes from a different process.' }
   ],
   'ci-11-1': [
     { t: 'sort', q: 'Sort these compounds by homologous series.', k: 3, bins: ['Alkane', 'Alkene', 'Alcohol', 'Carboxylic acid'], items: [['C₃H₈', 0], ['C₂H₆', 0], ['C₂H₄', 1], ['C₄H₈', 1], ['CH₃OH', 2], ['C₂H₅OH', 2], ['CH₃COOH', 3], ['HCOOH', 3]], y: 'Alkanes CₙH₂ₙ₊₂, alkenes CₙH₂ₙ, alcohols –OH, carboxylic acids –COOH.' }
   ],
   'ci-11-3': [
-    { t: 'order', q: 'Put the petroleum fractions in order, from the top of the fractionating column to the bottom.', k: 3, items: ['refinery gas', 'gasoline (petrol)', 'naphtha', 'kerosene (paraffin)', 'diesel oil (gas oil)', 'fuel oil', 'bitumen'], ends: ['top: coolest, lowest boiling point', 'bottom: hottest, highest boiling point'], y: 'Small molecules with low boiling points rise to the top.' }
+    { t: 'order', q: 'Put the petroleum fractions in order, from the top of the fractionating column to the bottom.', k: 3, items: ['refinery gas', 'gasoline (petrol)', 'naphtha', 'kerosene (paraffin)', 'diesel oil (gas oil)', 'fuel oil', 'lubricating oil', 'bitumen'], ends: ['top: coolest, lowest boiling point', 'bottom: hottest, highest boiling point'], y: 'Small molecules with low boiling points rise to the top.' }
   ],
   'ci-11-5': [
     { t: 'dotcross', q: 'Complete the dot-and-cross diagram of an ethene molecule, C₂H₄. Show the outer electrons only.', k: 2, h: 66, atoms: [['C', 36, 50], ['C', 64, 50], ['H', 12, 18], ['H', 12, 82], ['H', 88, 18], ['H', 88, 82]], bonds: [[0, 1, 2], [0, 2, 1], [0, 3, 1], [1, 4, 1], [1, 5, 1]], lone: [0, 0, 0, 0, 0, 0], y: 'A C=C double bond (two shared pairs) and four C–H single bonds.' },

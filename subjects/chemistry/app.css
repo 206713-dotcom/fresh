@@ -1179,3 +1179,9 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); 
 @media (max-width: 700px) { .dg-label { grid-template-columns: 1fr; } .dg-bins { grid-template-columns: repeat(min(var(--n), 2), minmax(0, 1fr)); } }
 .t-kind.k-d { background: #f1eafe; color: #6d28d9; }
 .dg-pair { font-size: 17px; color: #e8590c; } .dg-bond .dg-pair, .dg-lone .dg-pair { font-size: 15px; width: 32px; height: 26px; }
+
+/* ---------- wide screens (PC): use the side space ---------- */
+@media (min-width: 1300px) {
+  .lecture { grid-template-columns: 260px minmax(0, 1fr) 230px; max-width: 1680px; gap: 28px; padding-left: 32px; padding-right: 32px; }
+  .page, .hub { max-width: 1560px; padding-left: 32px; padding-right: 32px; }
+}

@@ -413,7 +413,7 @@
     'ci-3-3': 'mole', 'ca-2-2': 'mole', 'k3-1-2': 'gas', 'ca-4-1': 'gas', 'ci-4-1': 'electrolysis', 'ca-24-1': 'electrolysis', 'ca-24-2': 'cell', 'k3-5-2': 'energy', 'ci-5-1': 'energy', 'ca-5-1': 'energy', 'ca-5-2': 'hess', 'ca-23-1': 'bornhaber', 'ca-23-3': 'gibbs', 'ca-23-4': 'gibbs',
     'ci-6-2': 'rate', 'ca-8-1': 'rate', 'k3-4-7': 'catalyst', 'ca-8-3': 'catalyst', 'ca-26-2': 'catalyst', 'ca-8-2': 'boltzmann', 'ca-26-1': 'orders', 'ci-6-3': ['equilibrium', 'lechat'], 'ca-7-1': ['equilibrium', 'lechat'], 'ca-7-2': 'acids', 'ca-25-1': ['acids', 'titration'], 'ci-12-2': 'titration',
     'k3-4-6': 'neutral', 'ci-7-1': 'neutral', 'k3-7-1': 'displace', 'ci-9-4': 'displace', 'ci-6-4': 'redox', 'ca-6-1': 'redox', 'ci-8-2': 'group1', 'ca-28-1': 'complex', 'ca-28-3': 'complex',
-    'ci-11-3': 'fractional', 'ci-11-4': 'radical', 'ca-14-1': 'radical', 'ci-11-5': 'eadd', 'ca-14-2': 'eadd', 'ci-11-8': 'polymer', 'ca-20-1': 'polymer', 'ca-35-1': 'condense', 'ca-15-1': 'sn2', 'ca-17-1': 'nuadd', 'ca-19-2': 'nuadd', 'ca-29-3': 'benzene', 'ca-30-1': 'benzene', 'ca-29-4': 'optical',
+    'ci-11-3': 'fractional', 'ca-14-1': 'radical', 'ca-14-2': 'eadd', 'ci-11-8': 'polymer', 'ca-20-1': 'polymer', 'ca-35-1': 'condense', 'ca-15-1': 'sn2', 'ca-17-1': 'nuadd', 'ca-19-2': 'nuadd', 'ca-29-3': 'benzene', 'ca-30-1': 'benzene', 'ca-29-4': 'optical',
     'k3-3-5': 'chroma', 'ci-12-3': 'chroma', 'ca-37-1': 'chroma', 'ca-22-1': 'ir', 'ca-22-2': 'massspec' };
   const listOf = id => [].concat(MAP[id] || []);
   Object.values(F).forEach(f => { let a = 0; f.scenes.forEach(s => { s.t0 = a; a += s[0]; }); f.dur = a; });

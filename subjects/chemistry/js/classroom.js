@@ -332,10 +332,23 @@
      FOR TEACHERS: class results
      ===================================================================== */
   let RS = { hw: null, sort: 'name', qsort: 'order' };
+  /* Finds completion codes in anything pasted (a whole Classroom page, comments, a sheet column).
+     Copying from web pages can break a long code with line breaks, spaces or invisible characters,
+     so those are removed first; the 4-character check then tells a whole code from a cut-off one. */
+  function findCodes(text) {
+    const t = String(text || '').normalize('NFKC').replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-');
+    const codes = [], cut = []; let m; const re = /QH1\s*\./g;
+    while ((m = re.exec(t))) {
+      let rest = t.slice(m.index + m[0].length); const nx = rest.search(/QH1\s*\./); if (nx >= 0) rest = rest.slice(0, nx);
+      const flat = (rest.match(/^[A-Za-z0-9_\-.\s]*/) || [''])[0].replace(/\s+/g, ''), k = flat.match(/^([A-Za-z0-9_-]{8,})\.([0-9a-fA-F]{4})/);
+      if (k && sum4(k[1]) === k[2].toLowerCase()) codes.push(`QH1.${k[1]}.${k[2].toLowerCase()}`); else cut.push(flat.slice(0, 12));
+    }
+    return { codes: [...new Set(codes)], cut, found: codes.length + cut.length };
+  }
   function parseCodes(text) {
-    const out = [], bad = []; (text.match(/QH1\.[A-Za-z0-9_-]+\.[0-9a-f]{4}/g) || []).forEach(c => { const [, d, s] = c.split('.');
-      try { const o = JSON.parse(unb64(d)); if (sum4(d) !== s) { bad.push(o.n || '?'); return; } out.push(o); } catch (e) { bad.push('?'); } });
-    return { out, bad, found: (text.match(/QH1\./g) || []).length };
+    const out = [], bad = [], { codes, cut, found } = findCodes(text);
+    codes.forEach(c => { try { out.push(JSON.parse(unb64(c.split('.')[1]))); } catch (e) { bad.push('?'); } });
+    return { out, bad, cut: cut.length, found };
   }
   /* ---------- Class results: teacher code → classes → homework → report ---------- */
   let RC = null, pendingOpen = null; // RC: { name, hw: [...] } from the last fetch or the pasted codes
@@ -354,7 +367,7 @@
   const pl = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   // without the hand-in service, every code the teacher pastes is kept in this browser, so old homework can be opened again
   const CODE_RE = /QH1\.[A-Za-z0-9_-]+\.[0-9a-f]{4}/g;
-  function bank() { let b = store.get('gc.teach.bank', null); if (!b) { b = [...new Set(String(store.get('gc.teach.codes', '')).match(CODE_RE) || [])]; store.set('gc.teach.bank', b); } return b; }
+  function bank() { let b = store.get('gc.teach.bank', null); if (!b) { b = findCodes(store.get('gc.teach.codes', '')).codes; store.set('gc.teach.bank', b); } return b; }
   function localClasses(openId) {
     const { out } = parseCodes(bank().join('\n')), g = {}; out.forEach(o => { (g[o.h] = g[o.h] || []).push(o); });
     RC = { local: true, name: (store.get('gc.teach.me', {}) || {}).by || '', hw: Object.entries(g).map(([h, list]) => ({ h, ti: list[0].ti, cl: list[0].cl, due: list[0].due, by: '', it: list[0].it, created: new Date(Math.min(...list.map(o => o.f)) * 60000).toISOString(), S: latestPer(list) })) };
@@ -363,13 +376,12 @@
   let forgetArmed = false;
   function addPasted() {
     const ta = $('#rsIn'), msg = $('#rsMsg'); if (!ta) return; const text = ta.value; if (!text.trim()) { msg.textContent = 'Nothing pasted yet.'; return; }
-    const { out, bad } = parseCodes(text);
-    if (!out.length) { msg.innerHTML = `<b class="t-warn">No codes found in what you pasted.${bad.length ? ` ${plural(bad.length, 'code')} had been changed by hand and left out.` : ' Codes start with QH1.'}</b>`; return; }
-    const b = bank(), have = new Set(b), good = new Set();
-    (text.match(CODE_RE) || []).forEach(c => { const [, d, s2] = c.split('.'); if (sum4(d) === s2) good.add(c); });
+    const { out, bad, cut, found } = parseCodes(text);
+    if (!out.length) { msg.innerHTML = `<b class="t-warn">${cut ? `Found ${plural(cut, 'code')}, but ${cut === 1 ? 'it was' : 'they were'} cut off, so ${cut === 1 ? 'it' : 'they'} could not be read. On Classroom, click each student's name so their whole answer shows, then copy again.` : found ? 'The codes could not be read.' : 'No codes found in what you pasted. Codes start with QH1.'}</b>`; return; }
+    const b = bank(), have = new Set(b), good = new Set(findCodes(text).codes);
     const added = [...good].filter(c => !have.has(c)); store.set('gc.teach.bank', b.concat(added)); ta.value = '';
     const hws = [...new Set(out.map(o => o.h))], names = new Set(out.map(o => o.n.trim().toLowerCase()));
-    msg.innerHTML = `✓ ${added.length ? `Added ${plural(added.length, 'new code')}` : 'Nothing new: these were already here'} · ${plural(names.size, 'student')}${bad.length ? ` · <b class="t-warn">${plural(bad.length, 'code')} changed by hand, left out</b>` : ''}`;
+    msg.innerHTML = `✓ ${added.length ? `Added ${plural(added.length, 'new code')}` : 'Nothing new: these were already here'} · ${plural(names.size, 'student')}${cut ? ` · <b class="t-warn">${plural(cut, 'code')} cut off, left out</b>` : ''}${bad.length ? ` · <b class="t-warn">${plural(bad.length, 'code')} changed by hand, left out</b>` : ''}`;
     localClasses(hws.length === 1 ? hws[0] : null);
   }
   const dmy = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
