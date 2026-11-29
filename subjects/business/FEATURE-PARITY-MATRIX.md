@@ -1,5 +1,37 @@
 # Feature Parity Matrix — EcBiz IGCSE Business (static, zero-build)
 
+## POST-PARITY RUN STATUS (final, 2026-11-29)
+
+Full-parity run complete: every still-open gap G1–G23 was re-verified in code and a served browser, then ported where possible. Commits: `9d2572d`, `1e965ce`, `c31d840`, `05d034d`, `5bf4b33`, `715fecf`, `47d8690`. Test suite: **166 tests / 166 pass / 0 fail** across 33 files.
+
+| Gap | Verdict | Implementation / test |
+|---|---|---|
+| G1 Official past-papers mode in practice | PORTED | `learn/site/pastpapers-mode.js`, `tests/parity-g1.test.mjs` |
+| G2 biz:history-change dispatch | PORTED | `learn/site/events.js` + `history.js`, `tests/parity-g2.test.mjs` |
+| G3 Canvas boss battle | PORTED | `learn/site/boss-canvas.js`, `tests/parity-g3.test.mjs` |
+| G4 Theme shop + avatar studio | PORTED | `learn/site/theme-shop.js`, `avatar-studio.js`, `tests/parity-g4.test.mjs` |
+| G5 Video resume + Next/Prev | PORTED | `learn/site/video-resume.js` + `vplayer.js`, `tests/parity-g5.test.mjs` |
+| G6 Inline checklist video | PORTED | `learn/site/checklist-video.js`, `tests/parity-g6.test.mjs` |
+| G7 Flag / bookmark | PORTED | `learn/site/flag-bookmark.js`, `tests/parity-g7.test.mjs` |
+| G8 #video/<id> + ?id= bridge | PORTED | `learn/site/video-bridge.js`, `tests/parity-g8.test.mjs` |
+| G9 Feedback form link | PORTED | `learn/site/feedback-link.js`, `tests/parity-g9.test.mjs` |
+| G10 Export / Sources / Help views | PORTED | `learn/site/info-pages.js`, `tests/parity-g10.test.mjs` |
+| G11 In-app deep links / aliases | PORTED | `learn/site/deep-links.js`, `tests/parity-g11.test.mjs` |
+| G12 gz-first boot + intent prefetch | PORTED | `learn/site/boot-loader.js`, `tests/parity-g12.test.mjs` |
+| G13 Layout preference migration | PORTED | `learn/site/storage-bridge.js`, `tests/parity-g13.test.mjs` |
+| G14 Overview banners / counters | PORTED | `learn/site/home-banners.js`, `tests/parity-g14.test.mjs` |
+| G15 Per-subpoint checklist links | NO GAP (absent in both) | — |
+| G16 Quiz alias routes | PORTED | `learn/site/quiz-aliases.js`, `tests/parity-g16.test.mjs` |
+| G17 Examiner panel | PORTED | `learn/site/examiner-panel.js`, `tests/parity-g17.test.mjs` |
+| G18 Lesson gap-fill / reset / A-Z | PORTED | `learn/site/lesson-extras.js`, `tests/parity-g18.test.mjs` |
+| G19 Progress importer / charts | NO GAP (absent in both) | — |
+| G20 Formulas / saved comparisons | NO GAP (absent in both) | — |
+| G21 Old Videos tab shows 86 | PORTED (only allowed old-file edit) | `js/views/videos.js`, `tests/parity-g21.test.mjs` |
+| G22 Dormant marker stale token | ALREADY FIXED (report only) | `learn/site/views/ai-marker.js` already `?v=fresh-4` |
+| G23 Dialog Escape keys + command coach | PORTED | `learn/site/dialog-keys.js`, `command-coach.js`, `tests/parity-g23.test.mjs` |
+
+Still open / not at parity: H3 flashcards crash in `subjects/fresh-cards.js` (site-wide, explicitly out of scope); L1 junk files and duplicate ids in a dev draft (left untouched per rules); one wrong figure in `data/videos_manifest.json` recap explanation (data read-only — reported in final report); 19 dormant `learn/site/views/*.js` mirrors remain unloaded (report only).
+
 > **Superseded by `PARITY-AUDIT-MASTER.md`.** This Stage-1 inventory was written
 > before edits; the 24-agent audit found that several "no control removed / no
 > key renamed" claims here were inaccurate. See the master audit for the

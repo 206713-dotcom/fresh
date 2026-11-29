@@ -1,5 +1,13 @@
 # EcBiz Business — definitive feature differences (OLD vs NEW `learn/`), POST-RUN UPDATE
 
+## POST-PARITY RUN STATUS (final)
+
+G1–G23 re-verified in the current tree and a served browser; all still-open gaps ported. Commits: `9d2572d`, `1e965ce`, `c31d840`, `05d034d`, `5bf4b33`, `715fecf`, `47d8690`. Full suite: **166 tests / 166 pass / 0 fail** (33 files).
+
+G1 past-papers mode — FIXED (`learn/site/pastpapers-mode.js`). G2 history-change event — FIXED (`events.js` + `history.js`). G3 canvas boss — FIXED (`boss-canvas.js`). G4 themes + avatar — FIXED (`theme-shop.js`, `avatar-studio.js`). G5 video resume/nav — FIXED (`video-resume.js` + `vplayer.js`). G6 inline checklist video — FIXED (`checklist-video.js`). G7 flag/bookmark — FIXED (`flag-bookmark.js`). G8 SPA video bridge — FIXED (`video-bridge.js`). G9 feedback link — FIXED (`feedback-link.js`). G10 export/sources/help — FIXED (`info-pages.js`). G11 deep links — FIXED (`deep-links.js`). G12 gz boot + prefetch — FIXED (`boot-loader.js`, 74.5% smaller boot). G13 layout migration — FIXED (`storage-bridge.js`). G14 overview banners — FIXED (`home-banners.js`). G15 per-subpoint links — no gap (absent in both). G16 quiz aliases — FIXED (`quiz-aliases.js`). G17 examiner panel — FIXED (`examiner-panel.js`). G18 lesson extras — FIXED (`lesson-extras.js`). G19 progress importer/charts — no gap. G20 formulas/saved comparisons — no gap. G21 old Videos tab 86 — FIXED (`js/views/videos.js`, the one permitted old-file edit). G22 dormant stale marker token — already fixed (report only). G23 dialog keys + command coach — FIXED (`dialog-keys.js`, `command-coach.js`).
+
+Every ported gap has a VM/regression test under `subjects/business/tests/parity-gN.test.mjs`. Not fixed / still open: H3 `subjects/fresh-cards.js` flashcards crash (site-wide, out of scope); L1 junk files and duplicate ids in a dev draft (left untouched); data caption figure mismatch (`data/videos_manifest.json`, read-only — see final report); 19 dormant `learn/site/views/*.js` mirrors remain unloaded (report only).
+
 Generated from `FEATURES-OLD-SITE.md` after resolving every earlier `[GUESS]` in code and in the browser, then **updated by the Phase 5 inventory editor** to describe the state after master phases 1–4 and the parallel port/bug-fix run. Base evidence is retained; no guesses remain. Inventory only — the editor changed no source file and made no commit.
 
 **Parity tags:** `[IN NEW]` confirmed present in the live new site · `[MISSING]` confirmed absent · `[PARTIAL]` present but incomplete · `[FIXED]` restored/changed in this run · `(unverified)` = not exercised at runtime after the fix.
