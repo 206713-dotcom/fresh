@@ -207,6 +207,7 @@ function render() {
   if (route==="practice" && category) wireQuiz(category.id);
   if (route==="mcq" && Object.hasOwn(recallTopics,sub)) wireQuiz("recall/"+sub,recallTopics[sub].questions);
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
+  if (route==="anthology") wireAnthology();
   if (route==="syllabus" || route==="anthology") $("#page .exam-year").onchange = updateExamYear;
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
   if (route==="about") $("#contact").onsubmit = event => {
@@ -251,7 +252,7 @@ const index = [
   ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["timed/"+id+"/"+i,title,author+" Songs of Ourselves "+set.title])),
   ...Object.entries(recallTopics).map(([id,topic])=>["mcq/"+id,topic.title+" quiz","MCQ recall multiple choice"]),
   ["timed/poetry","Poetry skills writing practice","Unseen poetry imagery sound structure timer word counter"],
-  ["timed/texts","Set-text writing practice","Hullabaloo in the Guava Orchard Pride and Prejudice A Midsummer Night’s Dream"],
+  ["timed/texts","Set-text writing practice","Hullabaloo in the Guava Orchard A Midsummer Night’s Dream"],
   ["syllabus/0475","0475 literature papers","paper 1 poetry prose paper 2 drama unseen coursework"],
   ...lessons.map(([id,slug,title,desc])=>["lesson/"+slug,title,id+" "+desc]),
   ...categories.map(c=>["practice/"+c.id,c.title+" quiz",c.desc]),
