@@ -97,3 +97,28 @@
 @media (max-width: 650px) {
   .anthology-tools { grid-template-columns: minmax(0, 1fr); }
 }
+
+#timed-task { max-width: 100%; }
+#poem-reader { margin-block: 1rem; padding: .85rem; border: 1px solid var(--line); border-radius: .65rem; }
+#poem-reader summary { cursor: pointer; font-weight: 700; }
+#poem-text { white-space: pre-wrap; overflow-wrap: anywhere; font: 1rem/1.65 Georgia, serif; }
+#poem-source a { color: var(--blue); text-decoration: underline; }
+#poem-local p { color: var(--muted); }
+
+.reference-tools { grid-template-columns: minmax(0, 1fr); max-width: 42rem; }
+.reference-group { margin-block: 1.75rem; }
+.reference-entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: .75rem;
+}
+.reference-entries > div {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  background: var(--white);
+}
+.reference-entries dt { font-weight: 750; }
+.reference-entries dd { margin: .4rem 0 0; }
+.reference-use { color: var(--muted); }
+.feedback[data-result="incorrect"] { border-inline-start: 3px solid #b56558; padding-inline-start: .7rem; }

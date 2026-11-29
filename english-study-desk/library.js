@@ -51,7 +51,7 @@ function skillsView(id) {
   const path = /^\d$/.test(id) ? skillPaths[Number(id)] : skillPaths.find(item=>item.id===id);
   if (path) return '<p>'+link("#skills","All skills")+'</p>'+skillCard(path);
   return '<div class="skill-paths">'+skillPaths.map(skillCard).join("")+'</div>'+
-    panel("Essay technique",'<p>Build and support an argument across a response.</p>'+list(["literary-essay","essay-structure"].map(id=>link("#lesson/"+id,lesson(id)[2])))+'<p>'+link("#lessons","Browse all lessons")+'</p>');
+    panel("Essay technique",'<p>Build and support an argument across a response.</p>'+list(["literary-essay","essay-structure"].map(id=>link("#lesson/"+id,lesson(id)[2])))+'<p>'+link("#lessons","Browse all lessons")+" · "+link("#reference","Essay reference")+'</p>');
 }
 
 function textsView(id) {
@@ -61,7 +61,7 @@ function textsView(id) {
     return panel(topic.title,"<p>"+book.author+" · "+book.type+"</p><p>"+book.overview+"</p>"+textEligibility(book))+
       panel("Characters","<p>"+book.characters+"</p>")+panel("Themes","<p>"+book.themes+"</p>")+
       panel("Key moments",book.moments.map(([title,analysis])=>"<h3>"+title+"</h3><p>"+analysis+"</p>").join(""))+
-      panel("Practice questions",list(topic.questions.map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
+      panel("Practice questions",list(topic.questions.slice(0,topic.taskCount).map((q,index)=>link("#timed/"+id+"/"+index,q.prompt))));
   }
   return '<div class="cards text-library">'+Object.entries(textLibrary).map(([key,book])=>
     '<a class="card" href="#texts/'+key+'"><span class="tile blue">'+icon("book")+'</span><h3>'+timedTopics[key].title+'</h3><p>'+book.author+' · '+book.type+'</p>'+textEligibility(book)+'</a>'

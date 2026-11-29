@@ -235,14 +235,16 @@ const poemFocus = {
 for (const [id,selection] of Object.entries(anthologySets)) {
   timedTopics[id] = {
     title:"Songs of Ourselves · "+selection.title,
-    questions:selection.poems.map(([author,title])=>{
+    questions:selection.poems.map(([author,title],poemIndex)=>{
       const focus = poemFocus[title];
-      return {skill:"Set poetry · "+author,text:title+" by "+author,
+      return {skill:"Set poetry · "+author,text:title+" by "+author, poemKey:id+"/"+poemIndex,
         prompt:focus ? "Explore "+focus[0]+" in “"+title+"”." : "How does "+author+" use language and structure to develop a central idea in “"+title+"”?",
         hint:focus?.[1] || "Use your anthology. Identify the speaker or central situation, then compare two moments and explain how a shift or recurring detail develops your interpretation."};
     })
   };
 }
+
+for (const topic of Object.values(timedTopics)) expandLiteratureTaskSet(topic);
 
 const recallTopics = {
   hullabaloo:{title:"Hullabaloo in the Guava Orchard",questions:[

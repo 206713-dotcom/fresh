@@ -104,9 +104,21 @@ function timedView() {
     <label id="text-choice" hidden>Choose a text
       <select id="timed-topic">${textOptions}</select>
     </label>
+    <label id="task-choice" hidden>Writing task <select id="timed-task"></select></label>
     <label>Practice mode <select id="practice-mode"><option value="guided">Guided</option><option value="timed">Timed</option></select></label>
     <div class="practice-columns"><div class="timed-question">
       <p id="timed-poem" hidden></p>
+      <details id="poem-reader" hidden>
+        <summary>Read the poem</summary>
+        <pre id="poem-text"></pre>
+        <p id="poem-source" hidden><a>Text source</a> · Compare wording and line breaks with your anthology edition.</p>
+        <div id="poem-local" hidden>
+          <p>The text for this poem is supplied by your copy of the anthology. Paste it to keep it alongside the questions on this device.</p>
+          <label>Poem text <textarea id="poem-input" rows="7" maxlength="20000"></textarea></label>
+          <div class="actions"><button id="save-poem" class="secondary" type="button">Save poem on this device</button><button id="remove-poem" class="secondary" type="button">Remove saved text</button></div>
+          <p id="poem-status" role="status"></p>
+        </div>
+      </details>
       <p id="timed-skill" class="timed-skill"></p>
       <div id="timed-passage" class="example model" hidden></div>
       <h2 id="timed-prompt" tabindex="-1"></h2>
@@ -173,6 +185,44 @@ function wireTimed(section) {
   const status = $("#timer-status");
   const prompt = $("#timed-prompt");
   const draftId = () => session.topic + "/" + session.question;
+  const currentItem = () => timedTopics[session.topic].questions[session.question];
+  const taskCount = () => timedTopics[session.topic].taskCount;
+  const poemReader = $("#poem-reader");
+  const poemInput = $("#poem-input");
+
+  function showPoem() {
+    const item = currentItem();
+    poemReader.hidden = !item.poemKey;
+    const entry = anthologyTexts[item.poemKey];
+    const source = $("#poem-source");
+    source.hidden = !entry;
+    if (entry) source.querySelector("a").href = entry.source;
+    $("#poem-local").hidden = Boolean(entry);
+    poemInput.value = item.poemKey && !entry ? savedPoemText(item.poemKey) : "";
+    $("#poem-status").textContent = "";
+    const text = entry?.text || poemInput.value;
+    $("#poem-text").textContent = text;
+    $("#poem-text").hidden = !text;
+    poemReader.open = Boolean(text);
+  }
+
+  $("#save-poem").onclick = () => {
+    const {poemKey} = currentItem();
+    if (!poemKey || anthologyTexts[poemKey]) return;
+    const savedLocally = savePoemText(poemKey,poemInput.value.trim());
+    showPoem();
+    poemReader.open = true;
+    $("#poem-status").textContent = savedLocally ? "Poem text saved on this device." : "Poem text available for this session.";
+  };
+  $("#remove-poem").onclick = () => {
+    const {poemKey} = currentItem();
+    if (!poemKey || anthologyTexts[poemKey]) return;
+    const savedLocally = savePoemText(poemKey,"");
+    showPoem();
+    poemReader.open = true;
+    $("#poem-status").textContent = savedLocally ? "Saved poem text removed." : "Poem text cleared for this session.";
+  };
+
 
   function showCount() {
     const words = editor.value.match(/[\p{L}\p{N}]+(?:[’'\-][\p{L}\p{N}]+)*/gu)?.length || 0;
@@ -222,7 +272,8 @@ function wireTimed(section) {
     $("#timed-help").hidden = mode.value === "timed";
     $("#timed-skill").textContent = question.skill;
     $("#timed-poem").hidden = !question.text;
-    $("#timed-poem").textContent = question.text ? "Open your anthology to "+question.text+"." : "";
+    $("#timed-poem").textContent = question.text || "";
+    showPoem();
     $("#anthology-mode").toggleAttribute("aria-current",Boolean(question.text));
     const passage = $("#timed-passage");
     passage.hidden = !question.passage;
@@ -230,11 +281,19 @@ function wireTimed(section) {
     prompt.textContent = question.prompt;
     $("#timed-hint").textContent = question.hint;
     $("#timed-help").open = false;
-    $("#question-position").textContent = "Question " + (session.question + 1) + " of " + questions.length;
-    const bank = session.topic.startsWith("bank-");
-    $("#question-jump").hidden = !bank;
-    $("#question-index").max = questions.length;
-    $("#question-index").value = session.question + 1;
+    const stride = taskCount();
+    const taskSelect = $("#timed-task");
+    $("#task-choice").hidden = !stride || stride < 2;
+    if (stride) {
+      taskSelect.replaceChildren(...questions.slice(0,stride).map((item,index)=>new Option(item.text || item.skill,index)));
+      taskSelect.value = session.question%stride;
+    }
+    const position = stride ? Math.floor(session.question / stride) + 1 : session.question + 1;
+    const total = stride ? questionsPerTask : questions.length;
+    $("#question-position").textContent = "Question " + position + " of " + total;
+    $("#question-jump").hidden = total < 2;
+    $("#question-index").max = total;
+    $("#question-index").value = position;
     editor.value = timedDrafts[draftId()] || "";
     marking.reset();
     limit.value = String(session.minutes);
@@ -292,14 +351,17 @@ function wireTimed(section) {
     $("#target-status").textContent = storageFailed ? "Saved for this session." : "Improvement saved.";
   };
   select.onchange = () => changeQuestion(select.value, 0);
+  $("#timed-task").onchange = event => changeQuestion(session.topic,Number(event.target.value));
   $("#next-question").onclick = () => {
     const total = timedTopics[session.topic].questions.length;
-    changeQuestion(session.topic, (session.question + 1) % total);
+    changeQuestion(session.topic, (session.question + (taskCount() || 1)) % total);
     prompt.focus();
   };
   $("#question-index").onchange = event => {
-    const index = Math.min(timedTopics[session.topic].questions.length, Math.max(1, Math.trunc(Number(event.target.value)) || 1));
-    changeQuestion(session.topic,index - 1);
+    const stride = taskCount();
+    const limit = stride ? questionsPerTask : timedTopics[session.topic].questions.length;
+    const index = Math.min(limit, Math.max(1, Math.trunc(Number(event.target.value)) || 1));
+    changeQuestion(session.topic, stride ? (index - 1)*stride + session.question%stride : index - 1);
   };
   limit.onchange = () => {
     session.minutes = Number(limit.value);
