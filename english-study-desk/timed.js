@@ -39,14 +39,6 @@ const timedTopics = {
       {skill:"Narrative perspective and character",prompt:"How does Desai make Sampath’s distress vivid when officials and townspeople argue about the monkeys in Chapter 19?",hint:"The orchard was Sampath’s refuge. Focus on how the argument reaches the reader through his perceptions, and how the crowd’s intrusion changes what the setting means to him."}
     ]
   },
-  pride: {
-    title: "Pride and Prejudice",
-    questions: [
-      {skill:"Perspective and judgement",prompt:"How does Jane Austen make Elizabeth’s changing opinion of Darcy convincing?",hint:"Compare early impressions with the letter and the visit to Pemberley. Explain how the reader’s access to Elizabeth’s perspective shapes the change."},
-      {skill:"Irony and social expectations",prompt:"How does Austen use irony to explore attitudes to marriage?",hint:"Compare the opening of the novel with a proposal or marriage of your choice. Explain how narration or dialogue exposes a gap between what characters say and what they value."},
-      {skill:"Dialogue and character",prompt:"How does Austen make Lady Catherine’s confrontation with Elizabeth revealing?",hint:"Consider the questions, commands and replies in the encounter. Explain what the exchange shows about both characters’ ideas of authority."}
-    ]
-  },
   midsummer: {
     title: "A Midsummer Night’s Dream",
     questions: [
@@ -74,11 +66,6 @@ const timedModels = {
     "People read wisdom into Sampath’s remarks because they expect the man in the tree to be wise. Desai lets readers recognise a gap between those readings and the origins of his remarks, making the believers’ certainty part of the joke.",
     "The monkeys give the orchard’s growing public attention something to turn against. Compare the reactions to the animals and the proposed responses. The escalation shows how little agreement there is about whom the orchard serves.",
     "Desai filters the argument through Sampath’s perceptions. The crowd experiences the monkeys as a problem to solve, but to Sampath the argument itself feels like an assault on his retreat. The clash between the officials’ practical concerns and his experience of invasion makes the orchard’s loss of privacy feel personal."
-  ],
-  pride:[
-    "Darcy’s letter interrupts Elizabeth’s confident reading of events by giving him a sustained account of his own. Her reconsideration matters because the reader has spent so much time close to her judgement. Pemberley tests that revised reading through behaviour.",
-    "The opening gives the search for a husband the authority of a universal truth. The mismatch between that grand claim and the interests of the families creates irony. Charlotte’s practical decisions let Austen explore the pressures behind such claims.",
-    "Lady Catherine’s questioning assumes a right to control Elizabeth’s decisions. Elizabeth answers on her own terms and refuses the undertaking Lady Catherine wants. The dialogue makes authority depend on whether the other speaker agrees to recognise it."
   ],
   midsummer:[
     "The audience sees Puck’s intervention before the lovers can recognise its effects. The actors can make the sudden change in attention exaggerated and immediate. That contrast lets the audience enjoy a mistake that the characters take seriously.",

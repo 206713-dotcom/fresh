@@ -138,75 +138,6 @@ const anthologySets = {
       ]
     ]
   },
-  "volume-2-part-2": {
-    "title": "Volume 2 · Part 2",
-    "years": [
-      2029,
-      2030
-    ],
-    "poems": [
-      [
-        "Jack Underwood",
-        "Taking Back"
-      ],
-      [
-        "Christopher Reid",
-        "‘Blessed by the Indifference …’ (from The Flowers of Crete)"
-      ],
-      [
-        "Judith Wright",
-        "Australia 1970"
-      ],
-      [
-        "Thomas Carew",
-        "The Spring"
-      ],
-      [
-        "Thomas Hardy",
-        "The Darkling Thrush"
-      ],
-      [
-        "Ruth Pitter",
-        "Stormcock in Elder"
-      ],
-      [
-        "Stevie Smith",
-        "Parrot"
-      ],
-      [
-        "Vivian Smith",
-        "At the Parrot House, Taronga Park"
-      ],
-      [
-        "Alice Oswald",
-        "Eel Tail"
-      ],
-      [
-        "Walt Whitman",
-        "from Crossing Brooklyn Ferry"
-      ],
-      [
-        "Kofi Awoonor",
-        "The Sea Eats the Land at Home"
-      ],
-      [
-        "Allen Curnow",
-        "You will Know When You Get There"
-      ],
-      [
-        "Charlotte Smith",
-        "Written Near a Port on a Dark Evening"
-      ],
-      [
-        "Imtiaz Dharker",
-        "Blessing"
-      ],
-      [
-        "Robinson Jeffers",
-        "The Stars Go Over the Lonely Ocean"
-      ]
-    ]
-  },
   "volume-3": {
     "title": "Volume 3",
     "years": [
@@ -321,13 +252,6 @@ const recallTopics = {
     ["Which event increases pressure on the orchard?",["The monkeys’ disruptive behaviour","A railway extension","A courtship contest"],0,"The monkeys’ behaviour brings competing responses from the town and officials."],
     ["Who sees a business opportunity in Sampath’s following?",["The District Collector","Mr Chawla","The spy"],1,"Sampath’s father recognises the commercial potential of the crowds."]
   ]},
-  pride:{title:"Pride and Prejudice",questions:[
-    ["Who marries Mr Collins?",["Jane Bennet","Lydia Bennet","Charlotte Lucas"],2,"Charlotte accepts after Elizabeth refuses him."],
-    ["Which estate belongs to Darcy?",["Pemberley","Netherfield","Rosings"],0,"Elizabeth visits Pemberley with the Gardiners."],
-    ["What prompts Elizabeth to reconsider Wickham’s account?",["A discussion with Lady Catherine","Darcy’s letter","A note from Lydia"],1,"Darcy’s letter gives his account of Wickham and the separation of Jane and Bingley."],
-    ["Who elopes with Wickham?",["Kitty","Mary","Lydia"],2,"Lydia’s elopement threatens her family’s reputation."],
-    ["Why does Lady Catherine confront Elizabeth near the end?",["She wants a promise that Elizabeth will refuse Darcy","She wants to buy Longbourn","She wants Elizabeth to visit Jane"],0,"Elizabeth refuses to make the promise Lady Catherine demands."]
-  ]},
   midsummer:{title:"A Midsummer Night’s Dream",questions:[
     ["Whom does Egeus want Hermia to marry?",["Lysander","Demetrius","Theseus"],1,"Egeus supports Demetrius even though Hermia wants Lysander."],
     ["Which Athenian does Puck enchant first by mistake?",["Lysander","Demetrius","Bottom"],0,"Puck mistakes Lysander for the man Oberon told him to find."],
@@ -356,8 +280,52 @@ for (const [id,selection] of Object.entries(anthologySets)) {
 function anthologyView() {
   const selections = Object.entries(anthologySets).filter(([,selection])=>selection.years.includes(saved.examYear));
   const pdf = official.pdfs[saved.examYear>=2028 ? 2 : saved.examYear===2026 ? 0 : 1];
-  return panel("Choose your anthology selection",examYearPicker()+'<p>Open your printed or licensed anthology alongside the writing desk. These original questions practise the poems in Cambridge’s published selections.</p><p>'+link(cambridge+"Images/"+pdf[1],pdf[0]+" (PDF)")+' · '+link(official.lit,"Cambridge syllabus updates")+'</p>')+
-    selections.map(([id,selection])=>panel(selection.title,'<p>'+link("#mcq/"+id,"Practise poet and title recall")+'</p><ol class="poem-list">'+selection.poems.map(([author,title],i)=>'<li>'+link("#timed/"+id+"/"+i,title)+' <span>· '+author+'</span></li>').join("")+'</ol>')).join("");
+  return `<section class="anthology-tools" aria-label="Poem filters">
+    ${examYearPicker()}
+    <label>Find a poem or poet <input id="poem-search" type="search" autocomplete="off" placeholder="Search by title or poet"></label>
+    <label>Volume <select id="poem-volume"><option value="">All volumes</option>
+      ${selections.map(([id,selection])=>'<option value="'+id+'">'+selection.title+'</option>').join("")}
+    </select></label>
+    <p class="anthology-resources">${link(cambridge+"Images/"+pdf[1],pdf[0]+" (PDF)")} · ${link(official.lit,"Cambridge syllabus updates")}</p>
+  </section>
+  <p id="poem-count" role="status"></p>
+  <p id="poem-empty" hidden>No poems match your filters. Try another title, poet or volume.</p>
+  ${selections.map(([id,selection])=>`<section class="anthology-volume" data-volume="${id}">
+    <header><h2>${selection.title}</h2>${link("#mcq/"+id,"Poet and title quiz")}</header>
+    <ul class="poem-cards">
+      ${selection.poems.map(([author,title],i)=>`<li><a href="#timed/${id}/${i}"><strong>${title}</strong><span>${author}</span></a></li>`).join("")}
+    </ul>
+  </section>`).join("")}`;
+}
+
+function wireAnthology() {
+  const search = $("#poem-search");
+  const volume = $("#poem-volume");
+  const groups = [...document.querySelectorAll(".anthology-volume")];
+  const normalize = value => value.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const cards = groups.map(group=>[...group.querySelectorAll(".poem-cards li")].map(card=>({
+    element:card, text:normalize([...card.querySelectorAll("strong, span")].map(part=>part.textContent).join(" "))
+  })));
+  function filter() {
+    const words = normalize(search.value).split(" ").filter(Boolean);
+    let total = 0;
+    groups.forEach((group,index)=>{
+      const matchVolume = !volume.value || group.dataset.volume===volume.value;
+      let matches = 0;
+      for (const card of cards[index]) {
+        const show = matchVolume && words.every(word=>card.text.includes(word));
+        card.element.hidden = !show;
+        if (show) matches++;
+      }
+      group.hidden = matches===0;
+      total += matches;
+    });
+    $("#poem-count").textContent = total+" "+(total===1?"poem":"poems");
+    $("#poem-empty").hidden = total!==0;
+  }
+  search.addEventListener("input",filter);
+  volume.addEventListener("change",filter);
+  filter();
 }
 
 function mcqView(id) {
