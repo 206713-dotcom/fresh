@@ -21,6 +21,44 @@
   const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4))));
   const sum4 = s => { let h = 2166136261; for (const ch of 'quilio·' + s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0').slice(0, 4); };
+  /* Short completion codes (QH2). Google Classroom shows only the first 200 characters of an answer in its
+     "Student answers" list, so a code must stay well under that for one copy of the whole page to work.
+     The code holds only the homework id, the time, a few characters per answer and the name; the teacher's
+     browser already knows the questions (it set the homework, or was given its link). Written answers are
+     marked on the student's device; their wording is not carried. Format: QH2.<id>_<secs>_<mins>_<answers>_<name>.<check> */
+  const QMAX = 190;
+  function tokOf(it, r, typed) {
+    if (!r || !it) return ''; const m = Math.max(0, Math.min(9, +r[1] || 0));
+    if (it.k === 'd') return 'd' + Math.max(0, Math.min(9, +r[0] || 0)) + m;
+    if (isMC(it)) { const p = +r[2]; if (!(p >= 0 && p < 10)) return r[0] ? 'A' : '9'; return r[0] ? String.fromCharCode(65 + p) : String(p); }
+    if (it.k === 'q') { if (r[2] === 's') return 'qs' + m; const b = String(r[2] || 'p').slice(1).replace(/[^01]/g, '').slice(0, 35); return 'q' + m + b.length.toString(36) + (b ? parseInt(b, 2).toString(36) : ''); }
+    const t = typed && /^-?\\d+(\\.\\d+)?$/.test(r[3] || '') ? String(r[3]).replace('-', 'm').replace('.', 'p').slice(0, 8) : '';
+    return 'n' + (r[2] === 's' ? 's' : r[0] ? 'y' : 'x') + m + (r[0] ? '' : t);
+  }
+  function shortCode(P, name, secs, mins, rs, items) {
+    const make = (typed, nm) => { const d = `${P.id}_${Math.max(0, secs).toString(36)}_${mins.toString(36)}_${rs.map((r, k) => tokOf(items[k], r, typed)).join('-')}_${b64(nm)}`; return `QH2.${d}.${sum4(d)}`; };
+    let nm = String(name).replace(/\s+/g, ' ').trim(), c = make(true, nm); if (c.length > QMAX) c = make(false, nm);
+    while (c.length > QMAX && nm.length > 4) { nm = nm.slice(0, -1); c = make(false, nm); }
+    return c;
+  }
+  // homework this browser knows: what it set, plus homework whose link was pasted into Class results
+  const knownHW = id => { const a = myHW().find(x => x.P && x.P.id === id); if (a) return a.P; return (store.get('gc.teach.known', []) || []).find(P => P && P.id === id) || null; };
+  function learnLinks(text) {
+    const got = []; (String(text || '').match(/#hw=[A-Za-z0-9_-]{20,}/g) || []).forEach(x => { const P = readHW(x.slice(4)); if (P && P.id && !knownHW(P.id)) got.push(P); });
+    if (got.length) store.set('gc.teach.known', (store.get('gc.teach.known', []) || []).concat(got).slice(-80)); return got.map(P => P.id);
+  }
+  function fromQH2(d) {
+    const p = d.split('_'); if (p.length < 5) return null; const [h, s36, f36, ans] = p, P = knownHW(h); let n = '?'; try { n = unb64(p.slice(4).join('_')) || '?'; } catch (e) { }
+    if (!P) return { h, n, unknown: true };
+    const r = ans.split('-').map(t => { if (!t) return null; const c = t[0];
+      if (c >= '0' && c <= '9') return [0, 1, +c];
+      if (c >= 'A' && c <= 'J') return [1, 1, c.charCodeAt(0) - 65];
+      if (c === 'd') return [+t[1] || 0, +t[2] || 0, 'p', ''];
+      if (c === 'q') { const m = +t[1] || 0; if (t[2] === 's') return [0, m, 's', '']; const cnt = parseInt(t[2], 36) || 0, bits = cnt ? (parseInt(t.slice(3), 36) || 0).toString(2).padStart(cnt, '0').slice(-cnt) : ''; return [Math.min(m, [...bits].filter(x => x === '1').length), m, 'p' + bits, '']; }
+      if (c === 'n') { const m = +t[2] || 0; return [t[1] === 'y' ? m : 0, m, t[1] === 's' ? 's' : '', t.slice(3).replace('m', '-').replace('p', '.')]; }
+      return null; });
+    return { h, ti: P.t || 'Homework', cl: P.cl || '', due: P.due || '', n, s: parseInt(s36, 36) || 0, f: parseInt(f36, 36) || 0, it: P.it, r };
+  }
   const rid = () => Math.random().toString(36).slice(2, 8);
   const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
   const fmtDay = d => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
@@ -207,8 +245,7 @@
       <code>${esc(c)}</code><div class="hw-code-btns"><button type="button" class="btn small" data-hw="copy">${copied ? 'Copy it again' : 'Copy my code'}</button></div></div>`;
   function makeCode() {
     const { P, S, items } = HW, name = S.name; if (!name) { hwWho(true); $('#hwWho').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    const body = { h: P.id, ti: P.t, cl: P.cl || '', due: P.due || '', n: name, s: Math.round((S.fin - S.start) / 1000), f: Math.round(S.fin / 60000), it: P.it, r: items.map((it, n) => S.r[n] || null) };
-    const data = b64(JSON.stringify(body)); S.code = `QH1.${data}.${sum4(data)}`; store.set(HW.KEY, S);
+    S.code = shortCode(P, name, Math.round((S.fin - S.start) / 1000), Math.round(S.fin / 60000), items.map((it, n) => S.r[n] || null), items); store.set(HW.KEY, S);
     if (P.sy && SYNC()) { $('#hwCode').innerHTML = codeBox(S.code); sendCode(); }
     else copy(S.code).then(ok => { $('#hwCode').innerHTML = codeBox(S.code, ok); $('#hwCode').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
   }
@@ -337,18 +374,18 @@
      so those are removed first; the 4-character check then tells a whole code from a cut-off one. */
   function findCodes(text) {
     const t = String(text || '').normalize('NFKC').replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '').replace(/[\u2010-\u2015\u2212]/g, '-');
-    const codes = [], cut = []; let m; const re = /QH1\s*\./g;
+    const codes = [], cut = []; let m; const re = /QH([12])\s*\./g;
     while ((m = re.exec(t))) {
-      let rest = t.slice(m.index + m[0].length); const nx = rest.search(/QH1\s*\./); if (nx >= 0) rest = rest.slice(0, nx);
+      let rest = t.slice(m.index + m[0].length); const nx = rest.search(/QH[12]\s*\./); if (nx >= 0) rest = rest.slice(0, nx);
       const flat = (rest.match(/^[A-Za-z0-9_\-.\s]*/) || [''])[0].replace(/\s+/g, ''), k = flat.match(/^([A-Za-z0-9_-]{8,})\.([0-9a-fA-F]{4})/);
-      if (k && sum4(k[1]) === k[2].toLowerCase()) codes.push(`QH1.${k[1]}.${k[2].toLowerCase()}`); else cut.push(flat.slice(0, 12));
+      if (k && sum4(k[1]) === k[2].toLowerCase()) codes.push(`QH${m[1]}.${k[1]}.${k[2].toLowerCase()}`); else cut.push(flat.slice(0, 12));
     }
     return { codes: [...new Set(codes)], cut, found: codes.length + cut.length };
   }
   function parseCodes(text) {
-    const out = [], bad = [], { codes, cut, found } = findCodes(text);
-    codes.forEach(c => { try { out.push(JSON.parse(unb64(c.split('.')[1]))); } catch (e) { bad.push('?'); } });
-    return { out, bad, cut: cut.length, found };
+    const out = [], bad = [], unknown = [], { codes, cut, found } = findCodes(text);
+    codes.forEach(c => { try { if (c.startsWith('QH2.')) { const o = fromQH2(c.split('.')[1]); if (!o) bad.push('?'); else if (o.unknown) unknown.push(o.n); else out.push(o); } else out.push(JSON.parse(unb64(c.split('.')[1]))); } catch (e) { bad.push('?'); } });
+    return { out, bad, cut: cut.length, found, unknown };
   }
   /* ---------- Class results: teacher code → classes → homework → report ---------- */
   let RC = null, pendingOpen = null; // RC: { name, hw: [...] } from the last fetch or the pasted codes
@@ -376,12 +413,16 @@
   let forgetArmed = false;
   function addPasted() {
     const ta = $('#rsIn'), msg = $('#rsMsg'); if (!ta) return; const text = ta.value; if (!text.trim()) { msg.textContent = 'Nothing pasted yet.'; return; }
-    const { out, bad, cut, found } = parseCodes(text);
-    if (!out.length) { msg.innerHTML = `<b class="t-warn">${cut ? `Found ${plural(cut, 'code')}, but ${cut === 1 ? 'it was' : 'they were'} cut off, so ${cut === 1 ? 'it' : 'they'} could not be read. On Classroom, click each student's name so their whole answer shows, then copy again.` : found ? 'The codes could not be read.' : 'No codes found in what you pasted. Codes start with QH1.'}</b>`; return; }
+    const learned = learnLinks(text), { out, bad, cut, found, unknown } = parseCodes(text);
+    const unk = unknown.length ? ` · <b class="t-warn">${plural(unknown.length, 'code')} for homework set on another computer: paste that homework's link (Copy link) into the box with the codes and press Add again</b>` : '';
+    if (!out.length && unknown.length) { const b0 = bank(), h0 = new Set(b0); store.set('gc.teach.bank', b0.concat(findCodes(text).codes.filter(c => !h0.has(c)))); msg.innerHTML = `<b class="t-warn">Found ${plural(unknown.length, 'code')} for homework this browser does not know yet. Copy that homework's link (in Set homework, or from the Classroom question), paste it into the box and press Add to my results again. The codes are kept.</b>`; return; }
+    if (!out.length && learned.length) { const have = parseCodes(bank().join('\n')).out.filter(o => learned.includes(o.h)), nm = new Set(have.map(o => o.n.trim().toLowerCase())).size; ta.value = '';
+      msg.innerHTML = nm ? `✓ Homework link saved: results for ${plural(nm, 'student')} can be read now.` : `✓ Homework link saved. Now paste the codes.`; localClasses(nm ? learned[0] : null); return; }
+    if (!out.length) { msg.innerHTML = `<b class="t-warn">${cut ? `Found ${plural(cut, 'code')}, but ${cut === 1 ? 'it was' : 'they were'} cut off, so ${cut === 1 ? 'it' : 'they'} could not be read. On Classroom, click each student's name so their whole answer shows, then copy again.` : found ? 'The codes could not be read.' : 'No codes found in what you pasted. Codes start with QH.'}</b>`; return; }
     const b = bank(), have = new Set(b), good = new Set(findCodes(text).codes);
     const added = [...good].filter(c => !have.has(c)); store.set('gc.teach.bank', b.concat(added)); ta.value = '';
     const hws = [...new Set(out.map(o => o.h))], names = new Set(out.map(o => o.n.trim().toLowerCase()));
-    msg.innerHTML = `✓ ${added.length ? `Added ${plural(added.length, 'new code')}` : 'Nothing new: these were already here'} · ${plural(names.size, 'student')}${cut ? ` · <b class="t-warn">${plural(cut, 'code')} cut off, left out</b>` : ''}${bad.length ? ` · <b class="t-warn">${plural(bad.length, 'code')} changed by hand, left out</b>` : ''}`;
+    msg.innerHTML = `✓ ${added.length ? `Added ${plural(added.length, 'new code')}` : 'Nothing new: these were already here'} · ${plural(names.size, 'student')}${cut ? ` · <b class="t-warn">${plural(cut, 'code')} cut off, left out</b>` : ''}${bad.length ? ` · <b class="t-warn">${plural(bad.length, 'code')} changed by hand, left out</b>` : ''}${unk}`;
     localClasses(hws.length === 1 ? hws[0] : null);
   }
   const dmy = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
