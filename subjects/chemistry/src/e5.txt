@@ -168,8 +168,8 @@ M: Small molecule lost when an acyl chloride reacts :: **HCl**
 M: Mechanism of ethene with bromine, for comparison :: **electrophilic addition**
 M: Why benzene substitutes instead of adding :: substitution **keeps the stable delocalised ring**
 C: [1] By which mechanism does benzene react with a nitrating mixture? | electrophilic addition | nucleophilic substitution | *electrophilic substitution | addition–elimination | An NO₂⁺ electrophile replaces a hydrogen atom.
-C: [1] By which mechanism does ethanoyl chloride react with water? | electrophilic substitution | nucleophilic addition | free-radical substitution | *addition–elimination | Water adds to the C=O carbon; HCl is then lost.
-C: [1] Which species is an electrophile? | OH⁻ | NH₃ | *NO₂⁺ | CN⁻ | A positive ion that accepts an electron pair.
+C: [1] Ethanoyl chloride reacts with water. Which row is correct? ⟦mechanism ¦ observation⟧ | nucleophilic substitution ¦ no change | *addition–elimination ¦ steamy fumes of HCl | electrophilic addition ¦ effervescence | free-radical substitution ¦ steamy fumes | Water adds to the δ+ carbonyl carbon and HCl is eliminated.
+C: [1] Which species are electrophiles? §1 NO₂⁺ §2 CH₃CO⁺ §3 CN⁻ | 1, 2 and 3 | *1 and 2 only | 1 and 3 only | 2 and 3 only | Electrophiles accept a pair of electrons; CN⁻ is a nucleophile.
 C: [1] What is eliminated when an acyl chloride reacts with an alcohol? | water | hydrogen | *hydrogen chloride | chlorine | The –Cl leaves with a proton.
 Q: [2] Explain what is meant by electrophilic substitution.
 + an electrophile (electron-pair acceptor) attacks the electron-rich benzene ring :: electrophile|electron-pair acceptor
@@ -239,7 +239,7 @@ M: Why benzene does not decolourise aqueous bromine :: its **π electron density
 M: Why benzene undergoes substitution :: substitution **preserves the delocalised π system**
 C: [1] What is the hybridisation of each carbon atom in benzene? | sp | *sp² | sp³ | none | Three σ bonds in a plane at 120°.
 C: [1] How many electrons are in the delocalised π system of benzene? | 3 | 4 | *6 | 12 | One p electron from each of six carbon atoms.
-C: [1] Which statement about the carbon–carbon bonds in benzene is correct? | Three are short and three are long. | They are all the length of a C=C bond. | They are all the length of a C–C single bond. | *They are all the same length, between a single and a double bond. | The π electrons are shared equally around the ring.
+C: [1] Which row describes the carbon–carbon bonds in benzene? ⟦bond lengths ¦ explanation⟧ | three long, three short ¦ alternate single and double bonds | *all equal, between C–C and C=C ¦ delocalised π electrons | all equal to C=C ¦ six π bonds | all equal to C–C ¦ no π bonds | The six p electrons are spread over the whole ring.
 C: [1] What is the C–C–C bond angle in benzene? | 90° | 109.5° | *120° | 180° | Each carbon is trigonal planar.
 Q: [4] Describe the bonding in and shape of a benzene molecule.
 + each carbon is sp² hybridised and forms three σ bonds :: sp2|sp²|three σ|3 σ|three sigma
@@ -450,9 +450,9 @@ M: Groups that direct to positions 2 and 4 :: **–NH₂, –OH, –R** (electro
 M: Groups that direct to position 3 :: **–NO₂, –COOH, –COR** (electron-withdrawing)
 C: [1] Which reagents are used to nitrate benzene? | dilute HNO₃ | concentrated HNO₃ only | *concentrated HNO₃ and concentrated H₂SO₄ | NaNO₂ and HCl | The mixed acids generate NO₂⁺.
 C: [1] What is the electrophile in the Friedel–Crafts acylation of benzene with ethanoyl chloride? | Cl⁺ | AlCl₄⁻ | *CH₃CO⁺ | CH₃⁺ | AlCl₃ removes Cl⁻ from CH₃COCl.
-C: [1] What is formed when ethylbenzene is heated with alkaline KMnO₄ and then acidified? | phenylethanoic acid | phenol | *benzoic acid | benzene | The whole side chain is oxidised to –COOH.
-C: [1] Which conditions cause chlorine to substitute in the side chain of methylbenzene? | AlCl₃ at room temperature | concentrated H₂SO₄ | *ultraviolet light | a nickel catalyst | UV light starts free-radical substitution.
-C: [1] What is the main product of the nitration of benzoic acid? | 2-nitrobenzoic acid | *3-nitrobenzoic acid | 4-nitrobenzoic acid | 2,4,6-trinitrobenzoic acid | –COOH is 3-directing.
+C: [1] Ethylbenzene is heated under reflux with alkaline KMnO₄ and the mixture is then acidified. What is the organic product? | phenylethanoic acid | phenol | *benzoic acid | benzene | The whole side chain is oxidised to –COOH, whatever its length.
+C: [1] Methylbenzene reacts with chlorine. Which row shows the conditions and where substitution happens? ⟦conditions ¦ position of substitution⟧ | AlCl₃ ¦ side chain | *UV light ¦ side chain | UV light ¦ ring | AlCl₃ ¦ ring only at position 3 | UV light gives free-radical substitution in the CH₃ group; AlCl₃ gives ring substitution at positions 2 and 4.
+C: [1] Which row shows the main products of nitrating two benzene compounds? ⟦methylbenzene ¦ benzoic acid⟧ | 3-nitro ¦ 2-nitro and 4-nitro | *2-nitro and 4-nitro ¦ 3-nitro | 3-nitro ¦ 3-nitro | 2-nitro and 4-nitro ¦ 2-nitro and 4-nitro | –CH₃ is 2,4-directing and –COOH is 3-directing.
 C: [1] What is the role of AlBr₃ in the bromination of benzene? | oxidising agent | nucleophile | *catalyst (halogen carrier) | solvent | It generates Br⁺ and is regenerated.
 Q: [4] Describe the mechanism of the nitration of benzene, including the formation of the electrophile.
 + the electrophile NO₂⁺ is formed from concentrated HNO₃ and H₂SO₄ :: NO2+|nitronium
@@ -542,7 +542,7 @@ M: Reaction that the ring of a halogenoarene still undergoes :: **electrophilic 
 C: [1] Which reagent and conditions convert benzene into chlorobenzene? | Cl₂ and UV light | HCl and heat | *Cl₂ and AlCl₃ | PCl₅ | A halogen carrier generates the electrophile.
 C: [1] Why is chlorobenzene less reactive than chloroethane towards hydroxide ions? | The C–Cl bond in chlorobenzene is more polar. | Chlorobenzene is a gas. | *A lone pair on chlorine is delocalised into the ring, strengthening the C–Cl bond. | Chloroethane has a benzene ring. | The bond gains partial double-bond character.
 C: [1] Which compound is hydrolysed most easily? | chlorobenzene | chloroethane | *ethanoyl chloride | 1-chlorobutane | Acyl chlorides react rapidly with cold water.
-C: [1] What is observed when chlorobenzene is warmed with aqueous silver nitrate in ethanol? | a white precipitate at once | a white precipitate slowly | a cream precipitate | *no precipitate | The C–Cl bond is not broken.
+C: [1] Separate samples of chlorobenzene, 1-chlorobutane and ethanoyl chloride are added to aqueous silver nitrate in ethanol. Which row is correct? ⟦white precipitate at once ¦ no precipitate⟧ | chlorobenzene ¦ ethanoyl chloride | *ethanoyl chloride ¦ chlorobenzene | 1-chlorobutane ¦ ethanoyl chloride | chlorobenzene ¦ 1-chlorobutane | The C–Cl bond in chlorobenzene is strengthened by delocalisation; acyl chlorides hydrolyse instantly.
 Q: [3] Explain why chlorobenzene is much less reactive than chloroethane in nucleophilic substitution reactions.
 + a lone pair on the chlorine atom overlaps with the delocalised π system of the ring :: lone pair|delocal|overlap
 + the C–Cl bond has partial double-bond character, so it is stronger :: stronger|double bond character|double-bond character|harder to break

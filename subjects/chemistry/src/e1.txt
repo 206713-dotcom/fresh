@@ -117,11 +117,11 @@ M: Effect of ionic charge on lattice energy :: **greater charge: more exothermic
 M: Effect of ionic radius on lattice energy :: **smaller radius: more exothermic** (ions closer together)
 M: Why MgO has a more exothermic lattice energy than NaCl :: its ions have **greater charges** (2+, 2−) and are **smaller**
 C: [1] Which equation represents the lattice energy of calcium oxide? | $\mathrm{Ca(s) + \tfrac{1}{2}O_2(g) \rightarrow CaO(s)}$ | $\mathrm{Ca(g) + O(g) \rightarrow CaO(s)}$ | *$\mathrm{Ca^{2+}(g) + O^{2-}(g) \rightarrow CaO(s)}$ | $\mathrm{CaO(s) \rightarrow Ca^{2+}(aq) + O^{2-}(aq)}$ | One mole of solid is formed from gaseous ions.
-C: [1] Which compound has the most exothermic lattice energy? | NaCl | KCl | MgCl₂ | *MgO | Both ions are small and doubly charged.
-C: [1] Why is the second electron affinity of oxygen endothermic? | Oxygen has a high nuclear charge. | The O⁻ ion is very small. | *The electron is repelled by the negative O⁻ ion. | Oxygen is in Period 2. | Energy is needed to add an electron to a negative ion.
+C: [1] Which row compares the lattice energies of the compounds? ⟦more exothermic of NaF and NaCl ¦ more exothermic of NaCl and MgO⟧ | NaCl ¦ NaCl | *NaF ¦ MgO | NaCl ¦ MgO | NaF ¦ NaCl | Smaller ions and higher charges give a more exothermic lattice energy.
+C: [1] Which row shows the signs of the electron affinities of oxygen? ⟦first electron affinity ¦ second electron affinity⟧ | positive ¦ negative | *negative ¦ positive | negative ¦ negative | positive ¦ positive | The second electron is added to a negative O⁻ ion, so energy is needed to overcome the repulsion.
 C: [1] Which enthalpy change is represented by ½Br₂(l) → Br(g)? | bond energy of bromine | *enthalpy change of atomisation of bromine | first electron affinity of bromine | lattice energy | One mole of gaseous atoms forms from the element in its standard state.
-N: [3] Calculate the lattice energy of potassium chloride, in kJ mol⁻¹. ΔHf(KCl) = −437; ΔHat(K) = +89; IE₁(K) = +419; ΔHat(Cl) = +122; EA(Cl) = −349 kJ mol⁻¹. => -718 ~ −718 {-437-(89+419+122-349)} | C1 ΔHf = ΔHat(K) + IE + ΔHat(Cl) + EA + ΔHlatt | C1 sum of the other terms = 89 + 419 + 122 − 349 = +281 | A1 ΔHlatt = −437 − 281 = −718 kJ mol⁻¹
-N: [3] Calculate the lattice energy of magnesium chloride, in kJ mol⁻¹. ΔHf = −641; ΔHat(Mg) = +148; IE₁ = +738; IE₂ = +1451; ΔHat(Cl) = +122; EA(Cl) = −349 kJ mol⁻¹. => -2524 ~ −2524 {-641-(148+738+1451+2*122-2*349)} | C1 two Cl atoms: 2 × 122 and 2 × (−349) | C1 sum = 148 + 738 + 1451 + 244 − 698 = +1883 | A1 ΔHlatt = −641 − 1883 = −2524 kJ mol⁻¹
+N: [3] Calculate the lattice energy of potassium sulfide, K₂S, in kJ mol⁻¹. [ΔHf(K₂S) −376; ΔHat(K) +90; IE₁(K) +418; ΔHat(S) +277; EA₁(S) −200; EA₂(S) +649 kJ mol⁻¹] => -2118 ~ −2118 {-376-(2*90+2*418+277-200+649)} | C1 ΔHlatt = ΔHf − [2ΔHat(K) + 2IE₁(K) + ΔHat(S) + EA₁ + EA₂] | C1 sum = 180 + 836 + 277 − 200 + 649 = 1742 | A1 −376 − 1742 = −2118 kJ mol⁻¹
+N: [3] Calculate the lattice energy of calcium chloride, in kJ mol⁻¹. [ΔHf(CaCl₂) −796; ΔHat(Ca) +178; IE₁(Ca) +590; IE₂(Ca) +1145; ΔHat(Cl) +122; EA(Cl) −349 kJ mol⁻¹] => -2255 ~ −2255 {-796-(178+590+1145+2*122+2*-349)} | C1 ΔHlatt = ΔHf − [ΔHat(Ca) + IE₁ + IE₂ + 2ΔHat(Cl) + 2EA(Cl)] | C1 sum = 178 + 590 + 1145 + 244 − 698 = 1459 | A1 −796 − 1459 = −2255 kJ mol⁻¹
 Q: [2] Define the term lattice energy.
 + the enthalpy change when one mole of an ionic compound (solid) is formed :: one mole|1 mol
 + from its gaseous ions :: gaseous ions|ions in the gas|gas phase ions|gaseous state
@@ -222,9 +222,9 @@ M: Why Mg²⁺ has a more exothermic ΔHhyd than Na⁺ :: **greater charge** and
 M: Meaning of infinite dilution :: adding **more water** causes **no further enthalpy change**
 M: When a solid is likely to be insoluble :: when ΔHsol is **strongly endothermic**
 C: [1] Which equation represents the enthalpy change of hydration of the chloride ion? | $\mathrm{Cl(g) + e^- \rightarrow Cl^-(g)}$ | $\mathrm{NaCl(s) \rightarrow Na^+(aq) + Cl^-(aq)}$ | *$\mathrm{Cl^-(g) \rightarrow Cl^-(aq)}$ | $\mathrm{\tfrac{1}{2}Cl_2(g) \rightarrow Cl^-(aq)}$ | Gaseous ions dissolve to form aqueous ions.
-C: [1] Which ion has the most exothermic enthalpy change of hydration? | Na⁺ | K⁺ | Mg²⁺ | *Al³⁺ | It has the highest charge and the smallest radius.
+C: [1] Which ion has the most exothermic enthalpy change of hydration? | Na⁺ | K⁺ | Mg²⁺ | *Al³⁺ | Al³⁺ has the highest charge density, so it attracts water molecules most strongly.
 C: [1] Which expression gives the enthalpy change of solution of CaCl₂? | ΔHlatt + ΔHhyd(Ca²⁺) + ΔHhyd(Cl⁻) | *−ΔHlatt + ΔHhyd(Ca²⁺) + 2ΔHhyd(Cl⁻) | −ΔHlatt − ΔHhyd(Ca²⁺) − 2ΔHhyd(Cl⁻) | ΔHlatt − 2ΔHhyd(Cl⁻) | Break the lattice, then hydrate one Ca²⁺ and two Cl⁻ ions.
-N: [3] Calculate the enthalpy change of solution of lithium chloride, in kJ mol⁻¹. ΔHlatt = −848; ΔHhyd(Li⁺) = −519; ΔHhyd(Cl⁻) = −364 kJ mol⁻¹. => -35 ~ −35 {848-519-364} | C1 ΔHsol = −ΔHlatt + ΣΔHhyd | C1 = +848 + (−519) + (−364) | A1 −35 kJ mol⁻¹
+N: [3] Calculate the enthalpy change of solution of sodium fluoride, in kJ mol⁻¹. [ΔHlatt(NaF) −918; ΔHhyd(Na⁺) −406; ΔHhyd(F⁻) −506 kJ mol⁻¹] => 6 ~ +6 {918-406-506} | C1 ΔHsol = −ΔHlatt + ΔHhyd(Na⁺) + ΔHhyd(F⁻) | C1 918 − 406 − 506 | A1 +6 kJ mol⁻¹
 N: [3] The enthalpy change of solution of MgCl₂ is −155 kJ mol⁻¹ and its lattice energy is −2493 kJ mol⁻¹. ΔHhyd(Cl⁻) = −364 kJ mol⁻¹. Calculate ΔHhyd(Mg²⁺) in kJ mol⁻¹. => -1920 ~ −1920 {-155-2493+2*364} | C1 ΔHsol = −ΔHlatt + ΔHhyd(Mg²⁺) + 2ΔHhyd(Cl⁻) | C1 −155 = +2493 + x − 728 | A1 x = −1920 kJ mol⁻¹
 Q: [2] Define the term enthalpy change of hydration.
 + the enthalpy change when one mole of gaseous ions :: gaseous
@@ -316,9 +316,9 @@ M: Equation for the entropy change of a reaction :: **ΔS = ΣS(products) − Σ
 M: Sign of ΔS for N₂ + 3H₂ → 2NH₃ :: **negative**: 4 moles of gas become 2
 M: Sign of ΔS for CaCO₃(s) → CaO(s) + CO₂(g) :: **positive**: a gas is produced
 C: [1] Which process has a negative entropy change? | ice melting | water boiling | sodium chloride dissolving | *steam condensing | A gas becomes a liquid: fewer possible arrangements.
-C: [1] Which reaction has a positive entropy change? | 2SO₂(g) + O₂(g) → 2SO₃(g) | NH₃(g) + HCl(g) → NH₄Cl(s) | *2NaNO₃(s) → 2NaNO₂(s) + O₂(g) | 2Mg(s) + O₂(g) → 2MgO(s) | A gas is formed from a solid.
+C: [1] Which reactions have a positive entropy change? §1 NH₃(g) + HCl(g) → NH₄Cl(s) §2 2NaNO₃(s) → 2NaNO₂(s) + O₂(g) §3 CaCO₃(s) → CaO(s) + CO₂(g) | 1, 2 and 3 | 1 and 2 only | 1 and 3 only | *2 and 3 only | A gas is formed from solids in 2 and 3; in 1 two gases form a solid.
 C: [1] What are the units of entropy? | kJ mol⁻¹ | J mol⁻¹ | *J K⁻¹ mol⁻¹ | kJ K mol⁻¹ | Energy per kelvin per mole.
-N: [3] Calculate ΔS⦵, in J K⁻¹ mol⁻¹, for 2SO₂(g) + O₂(g) → 2SO₃(g). S⦵: SO₂ 248.1; O₂ 205.0; SO₃ 256.8 J K⁻¹ mol⁻¹. => -187.6 ~ −187.6 ~ -188 ~ −188 {2*256.8-(2*248.1+205)} | C1 products: 2 × 256.8 = 513.6 | C1 reactants: (2 × 248.1) + 205.0 = 701.2 | A1 513.6 − 701.2 = −187.6 J K⁻¹ mol⁻¹
+N: [3] Calculate ΔS⦵, in J K⁻¹ mol⁻¹, for CS₂(g) + 3O₂(g) → CO₂(g) + 2SO₂(g). [S⦵ / J K⁻¹ mol⁻¹: CS₂(g) 237.8; O₂(g) 205.2; CO₂(g) 213.8; SO₂(g) 248.2] => -143.2 ~ −143.2 ~ -143 {213.8+2*248.2-(237.8+3*205.2)} | C1 ΔS = ΣS(products) − ΣS(reactants) | C1 (213.8 + 496.4) − (237.8 + 615.6) | A1 710.2 − 853.4 = −143.2 J K⁻¹ mol⁻¹
 N: [3] Calculate ΔS⦵, in J K⁻¹ mol⁻¹, for CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l). S⦵: CH₄ 186.2; O₂ 205.0; CO₂ 213.6; H₂O(l) 69.9 J K⁻¹ mol⁻¹. => -242.8 ~ −242.8 ~ -243 ~ −243 {213.6+2*69.9-(186.2+2*205)} | C1 products: 213.6 + (2 × 69.9) = 353.4 | C1 reactants: 186.2 + (2 × 205.0) = 596.2 | A1 353.4 − 596.2 = −242.8 J K⁻¹ mol⁻¹
 Q: [1] Define the term entropy.
 + the number of possible arrangements of the particles and their energy in a system :: arrangement|ways|disorder
@@ -414,10 +414,10 @@ M: Why thermal decomposition needs a high temperature :: ΔH and ΔS are both **
 M: Value of ΔG at equilibrium :: **zero**
 C: [1] A reaction has a negative ΔH and a positive ΔS. When is it feasible? | *at all temperatures | at no temperature | only at high temperatures | only at low temperatures | ΔG = ΔH − TΔS is negative at every temperature.
 C: [1] A reaction is endothermic and has a positive entropy change. When is it feasible? | at all temperatures | at no temperature | *only at high temperatures | only at low temperatures | TΔS must become larger than ΔH.
-C: [1] For a reaction, ΔH = +50 kJ mol⁻¹ and ΔS = +100 J K⁻¹ mol⁻¹. Above what temperature is it feasible? | 0.5 K | 2 K | *500 K | 5000 K | T = 50 000 ÷ 100 = 500 K.
-C: [1] What does a negative value of ΔG tell you about a reaction? | It is fast. | It is exothermic. | *It is feasible. | It has a low activation energy. | ΔG gives feasibility, not rate.
-N: [3] Calculate ΔG⦵, in kJ mol⁻¹, at 298 K for a reaction with ΔH⦵ = −196 kJ mol⁻¹ and ΔS⦵ = −187.6 J K⁻¹ mol⁻¹. => -140 ~ −140 ~ -140.1 ~ −140.1 {-196-298*-0.1876} | C1 ΔS = −0.1876 kJ K⁻¹ mol⁻¹ | C1 ΔG = −196 − (298 × −0.1876) | A1 −196 + 55.9 = −140.1 kJ mol⁻¹
-N: [2] For MgCO₃(s) → MgO(s) + CO₂(g), ΔH⦵ = +117 kJ mol⁻¹ and ΔS⦵ = +175 J K⁻¹ mol⁻¹. Calculate the minimum temperature, in K, at which the reaction is feasible. => 669 ~ 668.6 ~ 670 {117000/175} | C1 T = ΔH ÷ ΔS with ΔH = 117 000 J mol⁻¹ | A1 117 000 ÷ 175 = 669 K
+C: [1] For a reaction, ΔH = +62 kJ mol⁻¹ and ΔS = +155 J K⁻¹ mol⁻¹. Above what temperature is the reaction feasible? | 0.4 K | 2.5 K | *400 K | 4000 K | T = ΔH ÷ ΔS = 62 000 ÷ 155 = 400 K. Remember to convert kJ to J.
+C: [1] Which row shows when a reaction with negative ΔH and negative ΔS is feasible? ⟦at low temperature ¦ at high temperature⟧ | no ¦ yes | *yes ¦ no | yes ¦ yes | no ¦ no | ΔG = ΔH − TΔS; −TΔS is positive and grows with T.
+N: [3] For CS₂(g) + 3Cl₂(g) → CCl₄(l) + S₂Cl₂(l), ΔH⦵ = −238 kJ mol⁻¹ and ΔS⦵ = −340 J K⁻¹ mol⁻¹. Calculate the maximum temperature, in K, at which the reaction is feasible. => 700 {238000/340} | C1 feasible while ΔG ≤ 0, so T = ΔH ÷ ΔS | C1 ΔS = −0.340 kJ K⁻¹ mol⁻¹ | A1 −238 ÷ −0.340 = 700 K
+N: [2] For CaCO₃(s) → CaO(s) + CO₂(g), ΔH⦵ = +178 kJ mol⁻¹ and ΔS⦵ = +161 J K⁻¹ mol⁻¹. Calculate the minimum temperature, in K, at which the reaction is feasible. => 1106 ~ 1110 {178000/161} | C1 T = ΔH ÷ ΔS = 178 000 ÷ 161 | A1 1106 K
 Q: [2] State the Gibbs equation and the condition for a reaction to be feasible.
 + ΔG = ΔH − TΔS :: ΔH − TΔS|delta H|H minus T
 + the reaction is feasible if ΔG is negative (less than or equal to zero) :: negative|less than|zero

@@ -121,12 +121,12 @@ M: Rate equation for an SN1 reaction of RBr with OH⁻ :: **rate = k[RBr]**
 M: Rate equation for an SN2 reaction of RBr with OH⁻ :: **rate = k[RBr][OH⁻]**
 M: Effect of temperature on the rate constant :: **k increases** as temperature increases
 C: [1] The rate of a reaction is unchanged when the concentration of reactant X is doubled. What is the order with respect to X? | *zero | first | second | third | The rate is independent of [X].
-C: [1] What are the units of k for the rate equation rate = k[A][B]? | s⁻¹ | mol dm⁻³ s⁻¹ | *mol⁻¹ dm³ s⁻¹ | mol⁻² dm⁶ s⁻¹ | (mol dm⁻³ s⁻¹) ÷ (mol dm⁻³)².
+C: [1] Which row is correct for the rate equation rate = k[NO]²[Cl₂]? ⟦overall order ¦ units of k⟧ | 2 ¦ mol⁻¹ dm³ s⁻¹ | 3 ¦ mol⁻¹ dm³ s⁻¹ | *3 ¦ mol⁻² dm⁶ s⁻¹ | 3 ¦ mol² dm⁻⁶ s⁻¹ | k = rate ÷ [NO]²[Cl₂] = (mol dm⁻³ s⁻¹) ÷ (mol dm⁻³)³.
 C: [1] Which graph shows that a reaction is first order with respect to A? | rate against [A] is a horizontal line | *rate against [A] is a straight line through the origin | [A] against time is a straight line | rate against [A] is a curve | Rate is directly proportional to [A].
 C: [1] A reaction has the rate equation rate = k[X]². Which step could be the rate-determining step? | X → products | X + Y → products | *X + X → products | Y + Y → products | Two molecules of X take part in the slow step.
 C: [1] Which change increases the value of the rate constant? | increasing the concentration of a reactant | increasing the pressure | *increasing the temperature | adding more solvent | Only temperature (or a catalyst) changes k.
 N: [2] A first-order reaction has a half-life of 231 s. Calculate the rate constant in s⁻¹. Give your answer in the form x × 10⁻³ and enter x. => 3 ~ 3.0 ~ 3.00 {0.693/231*1000} | C1 k = 0.693 ÷ t½ | A1 0.693 ÷ 231 = 3.00 × 10⁻³ s⁻¹
-N: [2] For rate = k[A][B], the rate is 3.6 × 10⁻³ mol dm⁻³ s⁻¹ when [A] = 0.30 and [B] = 0.20 mol dm⁻³. Calculate k in mol⁻¹ dm³ s⁻¹. => 0.06 ~ 0.060 ~ 6.0e-2 {3.6e-3/(0.3*0.2)} | C1 k = rate ÷ ([A][B]) | A1 3.6 × 10⁻³ ÷ 0.060 = 0.060 mol⁻¹ dm³ s⁻¹
+N: [2] For the reaction 2NO + Cl₂ → 2NOCl, rate = k[NO]²[Cl₂]. When [NO] = 0.0200 and [Cl₂] = 0.0120 mol dm⁻³, the rate is 2.10 × 10⁻² mol dm⁻³ min⁻¹. Calculate k, in mol⁻² dm⁶ min⁻¹. => 4375 ~ 4380 {2.1e-2/(0.02**2*0.012)} | C1 k = rate ÷ ([NO]²[Cl₂]) | A1 2.10 × 10⁻² ÷ (4.00 × 10⁻⁴ × 0.0120) = 4.38 × 10³
 N: [1] A first-order reaction has a half-life of 40 s. What percentage of the reactant remains after 120 s? => 12.5 {100/8} | A1 three half-lives: 100 → 50 → 25 → 12.5%
 Q: [3] In a reaction between P and Q, doubling [P] with [Q] constant doubles the rate, and doubling [Q] with [P] constant increases the rate four times. Deduce the rate equation and the overall order.
 + first order with respect to P :: first
@@ -328,9 +328,9 @@ M: Change in lattice energy and hydration enthalpy down the group :: **both beco
 M: Why hydroxides become more soluble :: the **lattice energy decreases more** than the hydration enthalpy; ΔHsol becomes **more exothermic**
 M: Why sulfates become less soluble :: the lattice energy changes **little** (large anion), but the **hydration enthalpy decreases**; ΔHsol becomes **more endothermic**
 M: Trend in ΔHsol of the sulfates down the group :: **more endothermic**
-C: [1] Which carbonate decomposes at the lowest temperature? | BaCO₃ | CaCO₃ | *MgCO₃ | SrCO₃ | Mg²⁺ is the smallest cation and polarises the carbonate ion most.
+C: [1] Which row is correct for the Group 2 carbonates? ⟦decomposes at the lowest temperature ¦ reason⟧ | BaCO₃ ¦ Ba²⁺ is largest | CaCO₃ ¦ Ca²⁺ has the most protons | *MgCO₃ ¦ Mg²⁺ has the highest charge density | SrCO₃ ¦ Sr²⁺ is smallest | The small Mg²⁺ ion polarises the carbonate ion most, weakening its C–O bonds.
 C: [1] Why does the polarising power of the cation decrease down Group 2? | The charge decreases. | *The ionic radius increases, so the charge density decreases. | The number of protons decreases. | The anion gets smaller. | The same 2+ charge is spread over a larger ion.
-C: [1] Why are the Group 2 sulfates less soluble down the group? | The lattice energy becomes much more exothermic. | *The hydration enthalpy of the cation becomes less exothermic, while the lattice energy changes little. | The sulfate ion gets larger. | The cations become more polarising. | With a large anion, the lattice energy hardly changes.
+C: [1] Which row explains why the Group 2 sulfates become less soluble down the group? ⟦change in lattice energy ¦ change in hydration enthalpy of the cation⟧ | much less exothermic ¦ slightly less exothermic | *only slightly less exothermic ¦ much less exothermic | more exothermic ¦ more exothermic | no change ¦ more exothermic | The large SO₄²⁻ ion means the lattice energy changes little, so ΔHsol becomes more endothermic.
 C: [1] How does ΔHsol of the Group 2 hydroxides change down the group? | It becomes more endothermic. | *It becomes more exothermic. | It does not change. | It becomes zero. | The lattice energy falls faster than the hydration enthalpy.
 Q: [4] Explain why the thermal stability of the Group 2 carbonates increases down the group.
 + the ionic radius of the cation increases down the group :: radius|larger|bigger|size

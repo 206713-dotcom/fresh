@@ -8,17 +8,17 @@ C: [1] What is the name of CH₃CH₂CHO? | propanone | *propanal | propan-1-ol 
 C: [1] What is the name of CH₃CH₂CN? | ethanenitrile | *propanenitrile | propylamine | ethylamine | Count the CN carbon.
 C: [1] What is the name of CH₃CH₂NH₂? | methylamine | *ethylamine | propylamine | ethanamide | Primary amine.
 C: [1] What is the name of (CH₃)₃COH? | butan-1-ol | butan-2-ol | *2-methylpropan-2-ol | 2-methylpropan-1-ol | Tertiary alcohol.
-C: [1] What is the skeletal formula feature for each line junction? | a hydrogen atom | *a carbon atom | an oxygen atom | a double bond | Carbons at vertices; H not drawn.
+C: [1] In a skeletal formula, what does each line junction or line end represent? | a hydrogen atom | *a carbon atom, with its hydrogen atoms not shown | an oxygen atom | a double bond | Atoms other than C and H, and the H atoms of functional groups, are drawn in.
 C: [1] What is the general formula of cycloalkanes? | CₙH₂ₙ₊₂ | *CₙH₂ₙ | CₙH₂ₙ₋₂ | CₙHₙ | Same as alkenes.
 C: [1] Which formula is an aldehyde? | CH₃COCH₃ | *HCHO | CH₃OH | HCOOH | Methanal.
 C: [1] What is the molecular formula of hex-1-ene? | C₆H₁₄ | *C₆H₁₂ | C₆H₁₀ | C₆H₆ | Alkene.
 C: [1] Which functional group is present in CH₃COOCH₂CH₃? | carboxylic acid | aldehyde | *ester | ketone | Ethyl ethanoate.
 C: [1] What is the name of CH₂=C(CH₃)CH₃? | but-1-ene | *2-methylpropene | 2-methylprop-1-ane | butene | Branched alkene.
 C: [1] What is the name of CH₃CH₂CH(OH)CH₃? | butan-1-ol | *butan-2-ol | 2-methylpropan-1-ol | butanal | OH on C2.
-C: [1] How is a secondary alcohol defined? | OH on a carbon with 1 other C | *OH on a carbon attached to 2 other carbons | OH on a carbon with 3 other carbons | two OH groups | R₂CHOH.
+C: [1] Which row shows a primary, a secondary and a tertiary alcohol? ⟦primary ¦ secondary ¦ tertiary⟧ | butan-2-ol ¦ butan-1-ol ¦ 2-methylpropan-2-ol | *butan-1-ol ¦ butan-2-ol ¦ 2-methylpropan-2-ol | 2-methylpropan-2-ol ¦ butan-2-ol ¦ butan-1-ol | butan-1-ol ¦ 2-methylpropan-2-ol ¦ butan-2-ol | Count the carbon atoms attached to the carbon carrying the –OH group.
 C: [1] What is the name of ClCH₂CH₂Cl? | 1,1-dichloroethane | *1,2-dichloroethane | dichloroethene | chloroethane | One Cl on each carbon.
-N: [1] How many carbon atoms are in 3-methylhexan-2-one? => 7 | A1 hexane chain 6 + methyl 1 = 7
-N: [1] How many hydrogen atoms are in a molecule of 2,2-dimethylpentane? => 16 | A1 C₇H₁₆
+N: [1] Deduce the number of carbon atoms in one molecule of 3-methylhexan-2-one. => 7 {6+1} | A1 a six-carbon chain plus one methyl carbon = 7
+N: [1] Deduce the number of hydrogen atoms in one molecule of 2,2-dimethylpentane. => 16 {2*7+2} | A1 it is C₇H₁₆, an alkane CₙH₂ₙ₊₂
 Q: [2] Explain the term functional group, with an example.
 + an atom or group of atoms that determines the chemical reactions of a molecule :: atom|group & react|chemical|properties
 + example (e.g. –OH in alcohols, C=C in alkenes) :: -oh|–oh|c=c|cooh|example
@@ -29,11 +29,11 @@ Q: [2] Classify butan-1-ol, butan-2-ol and 2-methylpropan-2-ol as primary, secon
 A: Butan-1-ol is primary, butan-2-ol is secondary and 2-methylpropan-2-ol is tertiary.
 
 ==+ ca-13-2
-C: [1] Which describes homolytic fission? | the bond breaks with both electrons going to one atom | *each atom takes one electron, forming free radicals | forms a cation and anion | needs a catalyst | Equal splitting.
+C: [1] Which row describes homolytic fission of a covalent bond? ⟦electrons from the bond ¦ species formed⟧ | both to one atom ¦ ions | *one to each atom ¦ free radicals | both to one atom ¦ free radicals | one to each atom ¦ ions | Homolytic fission needs energy, often from UV light.
 C: [1] Which describes heterolytic fission? | forms two radicals | *both bonding electrons go to one atom, forming ions | no bond is broken | only in UV light | Unequal splitting.
 C: [1] What is a nucleophile? | an electron pair acceptor | *an electron pair donor that attacks a δ+ carbon | a free radical | a positive ion | e.g. OH⁻, CN⁻, NH₃.
 C: [1] What is an electrophile? | an electron pair donor | *an electron pair acceptor attracted to electron-rich regions | a radical | an anion | e.g. Br⁺ (δ+ Br), H⁺.
-C: [1] Which is a nucleophile? | Br₂ | H⁺ | *CN⁻ | Cl• | Has a lone pair and a negative charge.
+C: [1] Which species are nucleophiles? §1 CN⁻ §2 H₂O §3 Br₂ | 1, 2 and 3 | *1 and 2 only | 1 and 3 only | 2 and 3 only | Nucleophiles have a lone pair to donate. Br₂ becomes an electrophile when polarised.
 C: [1] Which is an electrophile? | OH⁻ | NH₃ | *NO₂⁺ | H₂O | Positive species.
 C: [1] What type of reaction is CH₃CH₂Br + OH⁻ → CH₃CH₂OH + Br⁻? | electrophilic addition | *nucleophilic substitution | free-radical substitution | elimination | OH⁻ replaces Br.
 C: [1] What type of reaction is ethene + HBr → bromoethane? | nucleophilic substitution | *electrophilic addition | elimination | condensation | Addition across C=C.
@@ -41,7 +41,7 @@ C: [1] What type of reaction is CH₄ + Cl₂ → CH₃Cl + HCl in UV light? | e
 C: [1] What type of reaction is C₂H₅OH → C₂H₄ + H₂O? | addition | *elimination (dehydration) | substitution | oxidation | A small molecule is removed.
 C: [1] What type of reaction is ester + water → acid + alcohol? | addition | *hydrolysis | elimination | polymerisation | Water breaks the bond.
 C: [1] What is shown by a curly arrow? | movement of an atom | *movement of a pair of electrons | movement of a proton | a single electron | Mechanism notation.
-C: [1] Which describes a redox reaction in organic chemistry? | ethene + bromine | *ethanol → ethanal with acidified dichromate | hydrolysis of an ester | dehydration of ethanol | Oxidation.
+C: [1] Which reaction is a redox reaction? | ethene + bromine → 1,2-dibromoethane | *ethanol + acidified dichromate(VI) → ethanal | ethyl ethanoate + water → ethanoic acid + ethanol | ethanol → ethene + water | The alcohol is oxidised and the dichromate(VI) reduced.
 C: [1] Which is the symbol often used for an oxidising agent in organic equations? | [H] | *[O] | X | R | e.g. CH₃CH₂OH + [O] → CH₃CHO + H₂O.
 Q: [2] Explain the difference between homolytic and heterolytic fission.
 + homolytic: each atom takes one electron of the bonding pair, forming radicals :: homolytic & one electron|each|radical
@@ -58,15 +58,15 @@ C: [1] What is the hybridisation of carbon in ethene? | sp³ | *sp² | sp | none
 C: [1] What is the hybridisation of carbon in ethane? | *sp³ | sp² | sp | sp³d | Four σ bonds.
 C: [1] What is the hybridisation of carbon in ethyne? | sp³ | sp² | *sp | sp³d | Linear.
 C: [1] How is a π bond formed? | head-on overlap of s orbitals | *sideways overlap of p orbitals | overlap of hybrid orbitals end-on | transfer of electrons | Above and below the bond axis.
-C: [1] Why can there be no free rotation about a C=C bond? | the bond is too short | *rotation would break the π bond overlap | carbon is too heavy | the σ bond is very strong | Basis of cis/trans isomerism.
+C: [1] Why is there no free rotation about a C=C double bond? | The bond is very short. | *Rotation would break the sideways overlap of the p orbitals that forms the π bond. | Carbon atoms are heavy. | The σ bond is too strong. | This restricted rotation causes cis/trans isomerism.
 C: [1] How many σ bonds are in a molecule of ethene? | 4 | *5 | 6 | 3 | 4 C–H + 1 C–C.
 C: [1] How many σ bonds are in propene, CH₂=CHCH₃? | 7 | *8 | 9 | 6 | 6 C–H + 2 C–C.
 C: [1] What is the shape around a carbon in a saturated alkane? | planar | *tetrahedral | linear | pyramidal | 109.5°.
 C: [1] In propene, CH₂=CHCH₃, what is the C=C–C bond angle? | 109.5° | *120° | 180° | 90° | sp².
 C: [1] Which molecule is planar? | ethane | *ethene | propane | methane | All atoms in one plane.
-C: [1] How many π bonds are in buta-1,3-diene? | 1 | *2 | 3 | 4 | Two C=C.
-N: [1] How many σ bonds are in a molecule of propanone, CH₃COCH₃? => 9 | A1 6 C–H + 2 C–C + 1 C–O σ = 9
-N: [1] How many π bonds are in a molecule of propanone? => 1 | A1 one in C=O
+C: [1] Which row is correct for buta-1,3-diene, CH₂=CHCH=CH₂? ⟦σ bonds ¦ π bonds⟧ | 7 ¦ 1 | *9 ¦ 2 | 9 ¦ 4 | 11 ¦ 2 | Six C–H and three C–C σ bonds; each C=C also has one π bond.
+N: [1] Deduce the number of σ bonds in one molecule of propanone, CH₃COCH₃. => 9 {6+2+1} | A1 6 C–H + 2 C–C + 1 C–O σ = 9
+N: [1] Deduce the number of π bonds in one molecule of propanone. => 1 {1} | A1 one, in the C=O bond
 Q: [3] Describe the bonding in ethene in terms of σ and π bonds.
 + each carbon is sp² hybridised; three σ bonds per carbon (2 C–H, 1 C–C), 120° :: sp2|three σ|three sigma|120
 + the remaining p orbitals overlap sideways to form a π bond :: p orbital & sideways|overlap
@@ -76,19 +76,19 @@ A: Each carbon atom forms three σ bonds (two to H and one to the other C) by he
 ==+ ca-13-4
 C: [1] What are structural isomers? | same structural formula | *same molecular formula, different structural formula | mirror images | same 3D shape | Different connectivity.
 C: [1] How many structural isomers have the formula C₅H₁₂? | 2 | *3 | 4 | 5 | Pentane, methylbutane, dimethylpropane.
-C: [1] Which shows cis/trans (geometrical) isomerism? | but-1-ene | *but-2-ene | propene | 2-methylpropene | Each C= carbon needs two different groups.
+C: [1] Which compounds show cis/trans isomerism? §1 2-methylpropene §2 but-2-ene §3 1,2-dichloroethene | 1, 2 and 3 | 1 and 2 only | 1 and 3 only | *2 and 3 only | Each carbon of the C=C must carry two different groups. In 2-methylpropene one carbon carries two CH₃ groups.
 C: [1] Which is a chiral molecule? | propan-2-ol | *butan-2-ol | 2-methylpropan-2-ol | ethanol | C2 has H, OH, CH₃ and C₂H₅.
 C: [1] What is a chiral centre? | a carbon with a double bond | *a carbon attached to four different atoms or groups | a carbon in a ring | an oxygen atom | Asymmetric carbon.
 C: [1] What are optical isomers? | cis and trans | *non-superimposable mirror images | chain isomers | positional isomers | Enantiomers.
-C: [1] How can a pair of enantiomers be distinguished? | boiling point | *they rotate plane-polarised light in opposite directions | density | colour | Optical activity.
+C: [1] Which row describes a pair of enantiomers? ⟦effect on plane-polarised light ¦ boiling point⟧ | rotate it in the same direction ¦ different | *rotate it in opposite directions ¦ the same | no effect ¦ the same | rotate it in opposite directions ¦ different | Enantiomers have identical physical properties except their effect on plane-polarised light.
 C: [1] Which type of isomerism do propanal and propanone show? | chain | positional | *functional group | geometrical | Aldehyde vs ketone.
 C: [1] Which type of isomerism do butan-1-ol and butan-2-ol show? | chain | *positional | functional group | optical | OH position changes.
 C: [1] Which molecule has cis and trans isomers? | CH₂=CHCl | *CHCl=CHCl | CCl₂=CH₂ | CH₂=CH₂ | Each carbon has H and Cl.
 C: [1] Which molecule contains a chiral carbon? | CH₃CH₂CH₃ | *CH₃CH(OH)COOH | CH₃COCH₃ | CH₂ClCH₂Cl | Lactic acid.
 C: [1] What is a racemic mixture? | a mixture of cis and trans | *equal amounts of two enantiomers; no net optical rotation | a pure enantiomer | a mixture of chain isomers | Rotations cancel.
-C: [1] How many alkenes with formula C₄H₈ are structural isomers (ignoring cis/trans)? | 2 | *3 | 4 | 5 | But-1-ene, but-2-ene, methylpropene.
-N: [1] How many isomers (including cis/trans) of C₄H₈ are alkenes? => 4 | A1 but-1-ene, cis- and trans-but-2-ene, methylpropene
-N: [1] How many chiral centres are in CH₃CHClCHClCH₃? => 2 | A1 C2 and C3 each carry H, Cl, CH₃ and CHClCH₃
+C: [1] How many structural isomers that are alkenes have the formula C₄H₈, ignoring cis/trans isomers? | 2 | *3 | 4 | 5 | But-1-ene, but-2-ene and 2-methylpropene.
+N: [1] Deduce the total number of alkene isomers, including cis/trans isomers, with the molecular formula C₄H₈. => 4 {3+1} | A1 but-1-ene, cis-but-2-ene, trans-but-2-ene and 2-methylpropene
+N: [1] Deduce the number of chiral centres in one molecule of CH₃CHClCHClCH₃. => 2 {2} | A1 C2 and C3 each carry H, Cl, CH₃ and CHClCH₃
 Q: [3] Explain why but-2-ene has geometrical isomers but but-1-ene does not.
 + restricted rotation about the C=C bond :: restricted|no rotation|cannot rotate
 + in but-2-ene, each carbon of the C=C has two different groups (H and CH₃) :: two different|different groups
@@ -102,18 +102,18 @@ A: The central carbon carries H, OH, CH₃ and COOH arranged tetrahedrally. The 
 ==+ ca-14-1
 C: [1] Why are alkanes unreactive? | they are polar | *C–C and C–H bonds are strong and almost non-polar | they contain π bonds | they are ionic | No site for attack.
 C: [1] What is the initiation step in the chlorination of methane? | CH₄ → CH₃• + H• | *Cl₂ → 2Cl• (UV light) | Cl• + CH₄ → CH₃Cl + H• | 2CH₃• → C₂H₆ | Homolytic fission of Cl₂.
-C: [1] Which is a propagation step? | Cl₂ → 2Cl• | *Cl• + CH₄ → CH₃• + HCl | 2Cl• → Cl₂ | CH₃• + Cl• → CH₃Cl | Radical in, radical out.
+C: [1] Methane reacts with chlorine in ultraviolet light. Which equation is a propagation step? | Cl₂ → 2Cl• | *Cl• + CH₄ → •CH₃ + HCl | 2Cl• → Cl₂ | •CH₃ + Cl• → CH₃Cl | A propagation step uses one radical and makes another.
 C: [1] Which is a termination step? | Cl₂ → 2Cl• | CH₃• + Cl₂ → CH₃Cl + Cl• | *CH₃• + CH₃• → C₂H₆ | Cl• + CH₄ → CH₃• + HCl | Two radicals combine.
-C: [1] Why is a mixture of products formed when methane reacts with excess chlorine? | the reaction is reversible | *further substitution occurs (CH₂Cl₂, CHCl₃, CCl₄) | UV light breaks C–C | chlorine is a catalyst | Multiple substitution.
+C: [1] Methane reacts with excess chlorine in ultraviolet light. Why is a mixture of organic products formed? | The reaction is reversible. | *Further substitution gives CH₂Cl₂, CHCl₃ and CCl₄. | Chlorine is a catalyst. | Methane is unreactive. | Cl• radicals can attack the chloromethane formed.
 C: [1] Which pollutant forms from incomplete combustion of alkanes? | NO₂ | SO₂ | *CO | O₃ | Limited oxygen.
-C: [1] What do catalytic converters do to unburnt hydrocarbons? | convert them to methane | *oxidise them to CO₂ and H₂O | convert them to NO | reduce them | Oxidation.
+C: [1] Which row shows what a catalytic converter does to pollutants? ⟦carbon monoxide ¦ oxides of nitrogen⟧ | reduced ¦ oxidised | *oxidised to CO₂ ¦ reduced to N₂ | oxidised to CO₂ ¦ oxidised to NO₂ | removed by filtering ¦ reduced to N₂ | Unburnt hydrocarbons are also oxidised to CO₂ and H₂O.
 C: [1] What is cracking? | combining small alkanes | *breaking large alkane molecules into smaller alkanes and alkenes | burning alkanes | separating crude oil | Thermal or catalytic.
 C: [1] What is the product of C₁₂H₂₆ → C₈H₁₈ + X, where X is an alkene? | C₄H₁₀ | *C₄H₈ | C₂H₄ | C₃H₆ | 12 − 8 = 4 C, 26 − 18 = 8 H.
 C: [1] Which product of the reaction of ethane and Cl₂ in UV light comes from a termination step? | CH₃CH₂Cl only | HCl | *C₄H₁₀ | Cl₂ | Two ethyl radicals join.
 C: [1] Which alkane is the major component of natural gas? | ethane | *methane | propane | butane | CH₄.
-N: [2] Balance: C₈H₁₈ + xO₂ → 8CO₂ + 9H₂O. Find x. => 12.5 | C1 O on the right: 16 + 9 = 25 | A1 x = 12.5
-N: [1] How many different monochloro products form from propane in free-radical substitution? => 2 | A1 1-chloropropane and 2-chloropropane
-N: [1] How many different monochloro products form from 2-methylpropane? => 2 | A1 (CH₃)₂CHCH₂Cl and (CH₃)₃CCl
+N: [2] Octane burns completely: C₈H₁₈ + $x$O₂ → 8CO₂ + 9H₂O. Deduce the value of $x$. => 12.5 {(16+9)/2} | C1 oxygen atoms on the right: 16 + 9 = 25 | A1 $x$ = 12.5
+N: [1] Deduce the number of different monochloro products formed when propane reacts with chlorine in ultraviolet light. => 2 {2} | A1 1-chloropropane and 2-chloropropane
+N: [1] Deduce the number of different monochloro products formed when 2-methylpropane reacts with chlorine in ultraviolet light. => 2 {2} | A1 (CH₃)₂CHCH₂Cl and (CH₃)₃CCl
 Q: [3] Describe the mechanism of the reaction between ethane and bromine in UV light.
 + initiation: Br₂ → 2Br• (UV, homolytic fission) :: br2 & 2br|initiation
 + propagation: Br• + C₂H₆ → C₂H₅• + HBr; C₂H₅• + Br₂ → C₂H₅Br + Br• :: propagation|c2h5•|hbr
@@ -130,15 +130,15 @@ C: [1] What is the major product of propene + HBr? | 1-bromopropane | *2-bromopr
 C: [1] Why is 2-bromopropane the major product of propene + HBr? | it forms faster by free radicals | *the secondary carbocation intermediate is more stable than the primary | it has a lower boiling point | Br prefers C1 | Alkyl groups donate electrons.
 C: [1] What is formed when ethene reacts with steam (H₃PO₄ catalyst)? | ethane | *ethanol | ethanal | ethanoic acid | Hydration.
 C: [1] What is formed when ethene reacts with cold dilute acidified KMnO₄? | CO₂ and water | *ethane-1,2-diol | ethanal | ethanoic acid | Mild oxidation.
-C: [1] What is formed when but-2-ene is heated with concentrated acidified KMnO₄? | butane-2,3-diol | *ethanoic acid | butanone | CO₂ only | The C=C is broken: 2CH₃COOH.
-C: [1] Which alkene gives propanone and CO₂ with hot concentrated KMnO₄? | but-1-ene | but-2-ene | *2-methylpropene | propene | (CH₃)₂C= → propanone; =CH₂ → CO₂.
+C: [1] But-2-ene is heated with hot, concentrated, acidified potassium manganate(VII). What is the organic product? | butane-2,3-diol | *ethanoic acid | butanone | carbon dioxide only | The C=C bond breaks; each CH₃CH= half becomes CH₃COOH.
+C: [1] Which alkene gives propanone and carbon dioxide when heated with hot, concentrated, acidified KMnO₄? | but-1-ene | but-2-ene | *2-methylpropene | propene | (CH₃)₂C= gives propanone and =CH₂ is oxidised to CO₂.
 C: [1] What catalyst is used for adding H₂ to an alkene? | iron | *nickel (or platinum) | V₂O₅ | H₂SO₄ | Hydrogenation.
 C: [1] What is the first step in the mechanism of ethene + Br₂? | Br₂ splits into radicals | *the π electrons attack the δ+ Br of an induced dipole | Br⁻ attacks ethene | H⁺ adds | Electrophilic attack.
 C: [1] What intermediate forms in the reaction of ethene with HBr? | a free radical | *a carbocation | a carbanion | an alkoxide | CH₃CH₂⁺.
 C: [1] Which is the most stable carbocation? | CH₃⁺ | CH₃CH₂⁺ | (CH₃)₂CH⁺ | *(CH₃)₃C⁺ | Tertiary.
-C: [1] Ethene is bubbled through bromine water containing NaCl. Which by-product can form? | 1,2-dibromoethane only | *2-bromoethanol and 1-bromo-2-chloroethane | ethanol | ethane | Other nucleophiles attack the carbocation.
+C: [1] Ethene is bubbled into aqueous bromine that also contains dissolved sodium chloride. Which products can form? §1 1,2-dibromoethane §2 2-bromoethanol §3 1-bromo-2-chloroethane | *1, 2 and 3 | 1 and 2 only | 1 and 3 only | 2 and 3 only | After Br⁺ adds, the carbocation can be attacked by Br⁻, H₂O or Cl⁻.
 C: [1] How can alkenes be made from alcohols? | heat with NaOH(aq) | *heat with concentrated H₂SO₄ or Al₂O₃ (dehydration) | react with HBr | add H₂ | Elimination of water.
-N: [3] 0.84 g of an alkene CₙH₂ₙ reacts with exactly 1.60 g of bromine (Mr 159.8). Find n. => 6 {(0.84/(1.6/159.8))/14} | C1 Br₂ = 1.60 ÷ 159.8 = 0.0100 mol | M1 Mr of alkene = 0.84 ÷ 0.0100 = 84 | A1 14n = 84, n = 6 (C₆H₁₂)
+N: [3] 1.12 g of an alkene, CₙH₂ₙ, reacts with exactly 3.20 g of bromine. Deduce n. [$M_r$: Br₂, 159.8] => 4 {(1.12/(3.2/159.8))/14} | C1 n(Br₂) = 3.20 ÷ 159.8 = 0.0200 mol | M1 n(alkene) = 0.0200 mol, so $M_r$ = 1.12 ÷ 0.0200 = 56.0 | A1 14n = 56, so n = 4
 N: [1] How many moles of H₂ react with 1 mol of buta-1,3-diene? => 2 | A1 two C=C bonds
 Q: [4] Describe the mechanism for the reaction of propene with hydrogen bromide, explaining the major product.
 + curly arrow from C=C π bond to δ+ H of HBr; H–Br bond breaks heterolytically :: δ|delta|curly|π|heterolytic
@@ -157,18 +157,18 @@ C: [1] What is formed when bromoethane is heated with ethanolic NaOH? | ethanol 
 C: [1] What is formed when bromoethane is heated with KCN in ethanol? | ethylamine | *propanenitrile | ethanenitrile | ethanol | Chain extended by one C.
 C: [1] What is formed when bromoethane is heated with excess ethanolic ammonia in a sealed tube? | ethanol | *ethylamine | ethene | ethanamide | NH₃ is the nucleophile.
 C: [1] Which halogenoalkane hydrolyses fastest? | chloroethane | bromoethane | *iodoethane | fluoroethane | C–I bond is weakest.
-C: [1] Why does iodoethane hydrolyse faster than chloroethane? | C–I is more polar | *C–I bond enthalpy is lower | I⁻ is a better nucleophile | iodine is more electronegative | Bond strength matters more than polarity.
+C: [1] Why does iodoethane hydrolyse faster than chloroethane? | The C–I bond is more polar. | *The C–I bond is weaker. | I⁻ is a better nucleophile. | Iodine is more electronegative. | Bond strength matters more than polarity here.
 C: [1] What is seen when 1-iodobutane is warmed with aqueous silver nitrate in ethanol? | white precipitate slowly | *yellow precipitate quickly | cream precipitate | no precipitate | AgI forms as I⁻ is released.
 C: [1] Which mechanism does 2-bromo-2-methylpropane follow with OH⁻? | Sₙ2 | *Sₙ1 | free radical | electrophilic addition | Tertiary: stable carbocation.
 C: [1] Which mechanism does bromomethane follow with OH⁻? | *Sₙ2 | Sₙ1 | elimination | addition | Primary: one-step via a transition state.
-C: [1] In Sₙ2, how many species are involved in the rate-determining step? | 1 | *2 | 3 | 0 | Halogenoalkane and nucleophile.
+C: [1] Which row is correct for the SN2 hydrolysis of bromomethane? ⟦number of steps ¦ species in the rate-determining step⟧ | 2 ¦ 1 | *1 ¦ 2 | 1 ¦ 1 | 2 ¦ 2 | The C–Br bond breaks as the C–O bond forms, through one transition state.
 C: [1] What is the intermediate in Sₙ1? | a transition state with 5 groups | *a carbocation | a free radical | a carbanion | Slow ionisation first.
-C: [1] Why are CFCs harmful? | they cause acid rain | *C–Cl bonds break in UV light, giving Cl• radicals that destroy ozone | they are toxic to breathe | they are flammable | Ozone depletion.
+C: [1] Why are CFCs harmful to the ozone layer? | They cause acid rain. | *C–Cl bonds break in UV light, giving chlorine radicals that catalyse the breakdown of ozone. | They are toxic to breathe. | They are flammable. | One Cl• can destroy many O₃ molecules.
 C: [1] Which is a tertiary halogenoalkane? | 1-chlorobutane | 2-chlorobutane | *2-chloro-2-methylpropane | chloromethane | C attached to 3 other carbons.
 C: [1] What is the role of the OH⁻ ion in elimination from 2-bromopropane? | nucleophile | *base (removes H⁺) | oxidising agent | catalyst | It takes a proton.
 C: [1] What is formed by elimination from 2-bromobutane with hot ethanolic KOH? | butan-2-ol only | *but-1-ene and but-2-ene (cis and trans) | butane | butanone | Different H atoms can be removed.
 N: [1] How many organic alkene products (including stereoisomers) form from 2-bromobutane by elimination? => 3 | A1 but-1-ene, cis-but-2-ene and trans-but-2-ene
-N: [3] 2.74 g of 1-bromobutane (Mr 137) is hydrolysed, and 1.11 g of butan-1-ol (Mr 74) is obtained. Calculate the percentage yield. => 75 {1.11/(2.74/137*74)*100} | C1 2.74 ÷ 137 = 0.0200 mol | M1 theoretical 0.0200 × 74 = 1.48 g | A1 1.11 ÷ 1.48 × 100 = 75%
+N: [3] 2.74 g of 1-bromobutane is hydrolysed and 1.11 g of butan-1-ol is obtained. Calculate the percentage yield. [$M_r$: C₄H₉Br, 137; C₄H₉OH, 74] => 75 {1.11/(2.74/137*74)*100} | C1 n(C₄H₉Br) = 2.74 ÷ 137 = 0.0200 mol | M1 theoretical mass = 0.0200 × 74 = 1.48 g | A1 1.11 ÷ 1.48 × 100 = 75.0%
 Q: [4] Describe the Sₙ2 mechanism for the reaction of hydroxide ions with bromoethane.
 + C–Br bond is polar; C is δ+ :: δ|delta|polar
 + OH⁻ lone pair attacks the δ+ carbon (curly arrow) from the side opposite Br :: lone pair|attack & carbon|δ+|opposite
@@ -184,20 +184,20 @@ A: The tertiary carbocation that forms when Br⁻ leaves is stabilised by the el
 C: [1] What is formed when ethanol is heated under reflux with excess acidified K₂Cr₂O₇? | ethanal | *ethanoic acid | ethene | CO₂ | Full oxidation of a primary alcohol.
 C: [1] How is ethanal obtained from ethanol? | reflux with excess oxidant | *distil off the aldehyde as it forms | add NaBH₄ | heat with H₂SO₄ | Aldehyde boils at 21 °C.
 C: [1] What is formed when propan-2-ol is oxidised? | propanal | *propanone | propanoic acid | propene | Secondary → ketone.
-C: [1] What colour change is seen when acidified dichromate oxidises an alcohol? | green to orange | *orange to green | purple to colourless | blue to white | Cr(VI) → Cr(III).
+C: [1] Ethanol is warmed with acidified potassium dichromate(VI). Which row is correct? ⟦colour change ¦ species formed from the dichromate⟧ | green to orange ¦ Cr₂O₇²⁻ | *orange to green ¦ Cr³⁺ | purple to colourless ¦ Mn²⁺ | orange to green ¦ CrO₄²⁻ | Cr(VI) is reduced to Cr(III).
 C: [1] Which alcohol is NOT oxidised by acidified dichromate? | ethanol | propan-2-ol | butan-1-ol | *2-methylpropan-2-ol | Tertiary.
 C: [1] What is formed when ethanol reacts with sodium? | sodium hydroxide and H₂ | *sodium ethoxide and H₂ | ethene | ethanal | 2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂.
-C: [1] What is formed when ethanol reacts with PCl₅? | ethene | *chloroethane, POCl₃ and HCl | ethanoyl chloride | ethanal | Test for –OH: steamy fumes.
+C: [1] Ethanol reacts with solid PCl₅. Which row is correct? ⟦organic product ¦ observation⟧ | ethene ¦ effervescence | *chloroethane ¦ steamy fumes of HCl | ethanoyl chloride ¦ steamy fumes | ethanal ¦ orange to green | This reaction is a test for an –OH group.
 C: [1] Which reagent converts ethanol to bromoethane? | Br₂ water | *KBr with concentrated H₂SO₄ (HBr) | NaBr(aq) only | Br₂ in UV | Substitution of OH.
 C: [1] What is the iodoform (tri-iodomethane) test positive for? | all alcohols | *CH₃CH(OH)– alcohols and CH₃CO– compounds | tertiary alcohols | carboxylic acids | Yellow precipitate CHI₃.
 C: [1] Which gives a positive tri-iodomethane test? | methanol | propan-1-ol | *propan-2-ol | 2-methylpropan-2-ol | Has CH₃CH(OH)–.
 C: [1] What is formed when ethanol is heated with ethanoic acid and a few drops of concentrated H₂SO₄? | ethanal | ethene | *ethyl ethanoate | ethoxyethane | Esterification.
-C: [1] Why does ethanol have a higher boiling point than propane, though their Mr values are similar? | ethanol is ionic | *ethanol forms hydrogen bonds | propane has stronger London forces | ethanol has more electrons | –OH group.
+C: [1] Why does ethanol (Mr 46) boil at a much higher temperature than propane (Mr 44)? | Ethanol is ionic. | *Ethanol molecules form hydrogen bonds with each other. | Propane has stronger id–id forces. | Ethanol molecules are larger. | The O–H group allows hydrogen bonding.
 C: [1] What is formed when cyclohexanol is dehydrated? | cyclohexane | *cyclohexene | cyclohexanone | benzene | Elimination.
 C: [1] What type of alcohol is butan-2-ol? | primary | *secondary | tertiary | diol | C2 has two C neighbours.
 C: [1] How is ethanol shown to be neutral? | it fizzes with carbonates | *it does not react with Na₂CO₃ and has no effect on litmus | it decolourises bromine | it gives a pop | Alcohols are very weak acids.
-N: [3] 4.60 g of ethanol (Mr 46.0) is fully oxidised to ethanoic acid (Mr 60.0). Calculate the maximum mass of acid, in g. => 6 {4.6/46*60} | C1 4.60 ÷ 46.0 = 0.100 mol | A1 0.100 × 60.0 = 6.00 g
-N: [2] How many moles of H₂ are formed when 0.20 mol of ethanol reacts with excess sodium? => 0.1 {0.2/2} | C1 2 : 1 ratio | A1 0.10 mol
+N: [3] 5.75 g of ethanol is oxidised completely to ethanoic acid. Calculate the maximum mass of ethanoic acid formed, in g. [$M_r$: C₂H₅OH, 46.0; CH₃COOH, 60.0] => 7.5 {5.75/46*60} | C1 n(C₂H₅OH) = 5.75 ÷ 46.0 = 0.125 mol | M1 1 : 1, so 0.125 mol CH₃COOH | A1 0.125 × 60.0 = 7.50 g
+N: [2] 0.20 mol of ethanol reacts with excess sodium: 2C₂H₅OH + 2Na → 2C₂H₅ONa + H₂. Calculate the amount, in moles, of hydrogen formed. => 0.1 {0.2/2} | C1 2 : 1 ratio | A1 0.10 mol
 Q: [3] Describe how a primary, a secondary and a tertiary alcohol can be distinguished using acidified potassium dichromate(VI).
 + warm each with acidified K₂Cr₂O₇ :: dichromate|k2cr2o7|cr2o7
 + primary and secondary: orange to green; tertiary: stays orange :: green & orange|tertiary & no change|stays orange

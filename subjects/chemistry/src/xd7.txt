@@ -4,12 +4,12 @@
 C: [1] Which has the largest relative formula mass? ($A_r$: O 16, Na 23, Mg 24.3, S 32.1, K 39.1) | Na₂O | MgSO₄ | *K₂SO₄ | Na₂SO₄ | K₂SO₄ = 174.3.
 C: [1] What is the Mr of (NH₄)₂Cr₂O₇? ($A_r$: H 1.0, N 14.0, O 16.0, Cr 52.0) | 216 | *252 | 236 | 268 | 36 + 104 + 112.
 N: [2] Calculate the Mr of Fe₂(SO₄)₃. ($A_r$: O 16.0, S 32.1, Fe 55.8) => 399.9 {2*55.8+3*96.1} | C1 111.6 + 3 × 96.1 | A1 399.9
-N: [2] Calculate the percentage by mass of iron in Fe₂O₃, to 1 decimal place. ($A_r$: O 16.0, Fe 55.8) => 69.9 {111.6/159.6*100} | C1 Mr = 159.6 | A1 111.6 ÷ 159.6 × 100 = 69.9%
+N: [2] Calculate the percentage by mass of iron in magnetite, Fe₃O₄, to one decimal place. [$A_r$: O, 16.0; Fe, 55.8] => 72.3 {3*55.8/(3*55.8+64)*100} | C1 $M_r$ = (3 × 55.8) + (4 × 16.0) = 231.4 | A1 167.4 ÷ 231.4 × 100 = 72.3%
 
 ==+ ca-2-2
 C: [1] How many hydrogen atoms are in 0.10 mol of C₂H₆? | 6.02 × 10²² | *3.61 × 10²³ | 6.02 × 10²³ | 1.20 × 10²³ | 0.10 × 6 × 6.02 × 10²³.
 C: [1] What is the unit of the Avogadro constant? | mol | *mol⁻¹ | g mol⁻¹ | none | Particles per mole.
-C: [1] Which contains 0.5 mol of atoms? ($A_r$: H 1, C 12, O 16, Ne 20) | 16 g O₂ | *10 g Ne | 12 g C | 1 g H₂ | 10 ÷ 20 = 0.5.
+C: [1] Which sample contains 0.50 mol of atoms? [$A_r$: H, 1.0; C, 12.0; O, 16.0; Ne, 20.2] | 16 g of O₂ | *10.1 g of Ne | 12 g of C | 1.0 g of H₂ | 10.1 ÷ 20.2 = 0.50 mol. 16 g of O₂ and 1.0 g of H₂ each contain 1.0 mol of atoms.
 N: [2] Calculate the number of moles of ions in 5.85 g of NaCl. ($M_r$ = 58.5) => 0.2 {5.85/58.5*2} | C1 5.85 ÷ 58.5 = 0.100 mol NaCl | A1 2 ions per formula: 0.200 mol
 N: [2] A drop of water has a mass of 0.050 g. How many molecules does it contain? ($M_r$ 18.0) => 1.67e21 ~ 1.7e21 {0.05/18*6.02e23} | C1 0.050 ÷ 18.0 = 2.78 × 10⁻³ mol | A1 × 6.02 × 10²³ = 1.67 × 10²¹
 
@@ -30,11 +30,11 @@ A: Group 1 atoms are large, with only one outer electron far from the nucleus an
 
 ==+ ca-3-2
 C: [1] Which ion pair gives the strongest ionic bonding? | Na⁺ Cl⁻ | K⁺ Br⁻ | *Mg²⁺ O²⁻ | Ca²⁺ Cl⁻ | High charge, small ions.
-C: [1] Which compound has the lowest melting point? | NaF | NaCl | NaBr | *NaI | Largest anion, weakest attraction.
+C: [1] Which sodium halide has the lowest melting point? | NaF | NaCl | NaBr | *NaI | I⁻ is the largest anion, so the ionic attraction is weakest.
 C: [1] What is the formula of the ionic compound formed by Al and O? | AlO | Al₃O₂ | *Al₂O₃ | AlO₃ | 2 × 3+ = 3 × 2−.
 C: [1] In the dot-and-cross diagram of Li₂O, how many electrons are in the outer shell of each Li⁺? | 1 | *2 (its first shell) | 8 | 0 | Li⁺ is 1s².
 C: [1] Which is an example of an ionic compound that dissolves to give a coloured solution? | NaCl | KNO₃ | *CuSO₄ | MgCl₂ | Cu²⁺(aq) is blue.
-C: [1] Why do ionic compounds usually dissolve in water? | water is non-polar | *polar water molecules surround and attract the ions | water breaks covalent bonds | ions react with water | Hydration.
+C: [1] Why do many ionic compounds dissolve in water? | Water is non-polar. | *Polar water molecules surround and attract the ions. | Water breaks covalent bonds in the lattice. | Ionic compounds contain water of crystallisation. | The δ− O atoms are attracted to cations and the δ+ H atoms to anions.
 C: [1] Which ion is isoelectronic with Ne? | Cl⁻ | K⁺ | *Al³⁺ | S²⁻ | 10 electrons.
 N: [1] How many electrons are transferred in total when one formula unit of Al₂O₃ forms from its atoms? => 6 | A1 each Al loses 3: 2 × 3 = 6
 Q: [2] Explain why the melting point of sodium chloride is higher than that of sodium iodide.
@@ -48,10 +48,10 @@ C: [1] Which metal is expected to have the strongest metallic bonding? | K | Na 
 C: [1] Which Group 1 metal has the highest melting point? | *Li | Na | K | Cs | Smallest ion.
 C: [1] Why are alloys usually harder than pure metals? | they contain ions | *different-sized atoms disrupt the layers, so they slide less easily | they have more electrons | they are compounds | Layers are distorted.
 C: [1] What is the number of delocalised electrons per atom in calcium? | 1 | *2 | 3 | 4 | Group 2.
-C: [1] Which describes the electrical conductivity of molten sodium? | none | *good: delocalised electrons still present | only via ions | only at very high temperature | Metals conduct as liquids too.
+C: [1] Which row describes the electrical conductivity of sodium? ⟦solid ¦ molten⟧ | poor ¦ good | *good ¦ good | good ¦ poor | poor ¦ poor | Metals keep their delocalised electrons when molten.
 C: [1] Which particles are present in solid copper? | Cu atoms only | Cu²⁺ and O²⁻ | *Cu²⁺ ions (cations) and delocalised electrons | Cu₂ molecules | Metallic lattice.
-C: [1] Which trend is seen in melting points down Group 2? | increases | *generally decreases | constant | random | Larger ions, weaker bonding.
-N: [1] How many moles of delocalised electrons are released by 1 mol of aluminium atoms? => 3 | A1 3 mol (3 × 6.02 × 10²³ electrons)
+C: [1] What is the general trend in melting point down Group 2? | increases | *decreases | stays the same | no trend | The ions get larger, so the metallic bonding gets weaker.
+N: [1] Deduce the amount, in moles, of delocalised electrons released by 1 mol of aluminium atoms in the metal. => 3 {3} | A1 each Al atom releases 3 electrons, so 3 mol
 Q: [2] Explain why metals are malleable.
 + layers of positive ions can slide over each other :: layers & slide
 + the delocalised electrons keep holding the ions together, so bonds are not broken :: delocalised & hold|still|not broken|non-directional
@@ -63,7 +63,7 @@ A: Each calcium atom gives two electrons to the delocalised sea, forming Ca²⁺
 
 ==+ ca-3-6
 C: [1] Which molecule shows only London forces between its molecules? | HCl | CH₃OH | *CCl₄ | CH₃COCH₃ | Non-polar.
-C: [1] Why is the boiling point of NH₃ higher than that of PH₃? | PH₃ has fewer electrons | *NH₃ forms hydrogen bonds | NH₃ is ionic | PH₃ is non-polar only | N is small and very electronegative.
+C: [1] Why is the boiling point of NH₃ higher than that of PH₃? | PH₃ has fewer electrons. | *NH₃ molecules form hydrogen bonds with each other. | NH₃ is ionic. | PH₃ is a larger molecule. | PH₃ has more electrons, but N–H…N hydrogen bonds are much stronger.
 C: [1] Which alcohol has the highest boiling point? | methanol | ethanol | propan-1-ol | *butan-1-ol | Longer chain, stronger London forces.
 Q: [2] Explain why but-1-ene (bp −6 °C) and methylpropene (bp −7 °C) have similar but slightly different boiling points.
 + same number of electrons, so similar London forces :: same|similar & electron|london
@@ -77,8 +77,8 @@ C: [1] In the dot-and-cross diagram of ethane, how many electrons are in the C�
 C: [1] In the dot-and-cross diagram of CO, how many lone pairs are there? | 0 | 1 | *2 | 4 | One on C and one on O.
 C: [1] Which is the dot-and-cross structure of the ammonium ion? | N with 3 bonds and a lone pair | *N with 4 shared pairs, in brackets with + charge | N with 4 lone pairs | N with 2 bonds | One pair is dative.
 C: [1] In the dot-and-cross diagram of PCl₃, how many electrons surround phosphorus? | 6 | *8 | 10 | 12 | 3 bonding pairs + 1 lone pair.
-N: [1] How many lone pairs are on all atoms in a molecule of HCN? => 1 | A1 H–C≡N: only N has a lone pair
-N: [1] How many bonding pairs are in a molecule of SF₆? => 6 | A1 six S–F bonds
+N: [1] Deduce the total number of lone pairs on all the atoms in a molecule of HCN. => 1 {1} | A1 H–C≡N: only the N atom has a lone pair
+N: [1] Deduce the number of bonding pairs of electrons in a molecule of SF₆. => 6 {6} | A1 six S–F bonds
 Q: [2] Describe the dot-and-cross diagram of the hydroxide ion.
 + O shares one pair with H :: share|shared pair|one pair
 + O has 3 lone pairs (8 electrons incl. the extra electron, shown differently); brackets with − charge :: three lone|3 lone|bracket|−|-
@@ -87,12 +87,12 @@ A: Oxygen shares one pair of electrons with hydrogen and has three lone pairs, g
 ==+ ca-4-1
 C: [1] What is 0.500 dm³ in m³? | 5.00 × 10⁻² | *5.00 × 10⁻⁴ | 5.00 × 10⁻³ | 500 | 1 dm³ = 10⁻³ m³.
 C: [1] What is 101 kPa in Pa? | 101 | 1010 | *1.01 × 10⁵ | 1.01 × 10⁶ | 1 kPa = 1000 Pa.
-N: [3] Calculate the number of moles of gas in 480 cm³ at 100 kPa and 290 K. (R = 8.31) => 0.0199 ~ 0.02 {100000*0.00048/(8.31*290)} | C1 V = 4.80 × 10⁻⁴ m³ | M1 n = pV/RT | A1 0.0199 mol
-N: [3] 0.140 g of a gas occupies 120 cm³ at 100 kPa and 288 K. Calculate Mr. (R = 8.31) => 27.9 ~ 28 {0.14*8.31*288/(100000*0.00012)} | C1 n = 100 000 × 1.20 × 10⁻⁴ ÷ (8.31 × 288) = 5.01 × 10⁻³ | A1 0.140 ÷ 5.01 × 10⁻³ = 27.9
+N: [3] Calculate the amount, in moles, of gas in 480 cm³ at 100 kPa and 290 K. [$R$ = 8.31 J K⁻¹ mol⁻¹] => 0.0199 ~ 0.02 {100000*0.00048/(8.31*290)} | C1 V = 4.80 × 10⁻⁴ m³, p = 1.00 × 10⁵ Pa | C1 n = pV ÷ RT | A1 48.0 ÷ 2410 = 0.0199 mol
+N: [3] 0.175 g of a gas occupies 150 cm³ at 100 kPa and 288 K. Calculate its relative molecular mass. [$R$ = 8.31 J K⁻¹ mol⁻¹] => 27.9 ~ 28 {0.175*8.31*288/(100000*0.00015)} | C1 n = pV ÷ RT = (1.00 × 10⁵ × 1.50 × 10⁻⁴) ÷ (8.31 × 288) | M1 n = 6.27 × 10⁻³ mol | A1 $M_r$ = 0.175 ÷ 6.27 × 10⁻³ = 27.9
 
 ==+ ca-4-2
 C: [1] Which substance consists of a lattice of molecules held by London forces? | diamond | sodium | *solid carbon dioxide | silicon | Dry ice.
-C: [1] Which is NOT a property of graphite? | conducts electricity | soft and slippery | high melting point | *soluble in water | Insoluble, giant structure.
+C: [1] Which is not a property of graphite? | It conducts electricity. | It is soft and slippery. | It has a high melting point. | *It dissolves in water. | Graphite is a giant covalent structure and is insoluble in water.
 C: [1] Which property explains the use of graphite as a lubricant? | strong covalent bonds within layers | *weak forces between layers let layers slide | delocalised electrons | high melting point | Layers slide.
 C: [1] Which structure does copper(II) oxide have? | simple molecular | *giant ionic | giant covalent | metallic | Metal oxide.
 Q: [2] Explain why solid iodine does not conduct electricity but graphite does.
@@ -102,17 +102,17 @@ A: Iodine is made of I₂ molecules in which all electrons are held in bonds or 
 
 ==+ ca-5-2
 C: [1] Which statement about Hess's law cycles is correct? | arrows must point in the same direction | *ΔH for an arrow reversed changes sign | ΔH values are multiplied by Mr | cycles only work for combustion | Reverse the arrow, reverse the sign.
-C: [1] ΔHf(NO) = +90, ΔHf(NO₂) = +33 kJ mol⁻¹. What is ΔH for 2NO + O₂ → 2NO₂? | −57 | *−114 | +114 | +57 | 2(33) − 2(90).
+C: [1] The standard enthalpy changes of formation of NO(g) and NO₂(g) are +90 kJ mol⁻¹ and +33 kJ mol⁻¹. What is ΔH for 2NO(g) + O₂(g) → 2NO₂(g)? | −57 kJ mol⁻¹ | *−114 kJ mol⁻¹ | +114 kJ mol⁻¹ | +57 kJ mol⁻¹ | ΔH = 2(+33) − 2(+90) = −114 kJ mol⁻¹.
 N: [3] Calculate ΔH for C(s) + ½O₂(g) → CO(g). ΔHc (kJ mol⁻¹): C −394, CO −283. => -111 ~ −111 {-394+283} | C1 C → CO₂ directly = C → CO → CO₂ | A1 −394 − (−283) = −111 kJ mol⁻¹
 N: [3] Calculate ΔH for C₂H₅OH(l) → C₂H₄(g) + H₂O(l). ΔHf (kJ mol⁻¹): C₂H₅OH −277, C₂H₄ +52, H₂O −286. => 43 ~ +43 {52-286+277} | C1 products: 52 − 286 = −234 | A1 −234 − (−277) = +43 kJ mol⁻¹
 N: [3] Calculate ΔHf of ethyne, C₂H₂. ΔHc (kJ mol⁻¹): C −394, H₂ −286, C₂H₂ −1300. => 226 ~ +226 {2*-394-286+1300} | C1 2C + H₂ → C₂H₂ | M1 [2(−394) + (−286)] − (−1300) | A1 +226 kJ mol⁻¹
 
 ==+ ca-8-1
-C: [1] Which reaction is fastest? | 1 g Mg ribbon in 1 mol dm⁻³ HCl at 20 °C | 1 g Mg ribbon in 2 mol dm⁻³ HCl at 20 °C | *1 g Mg powder in 2 mol dm⁻³ HCl at 40 °C | 1 g Mg powder in 1 mol dm⁻³ HCl at 20 °C | Highest concentration, surface area and temperature.
+C: [1] 1.0 g samples of magnesium react with 50 cm³ of hydrochloric acid. Which reaction is fastest? | ribbon, 1.0 mol dm⁻³, 20 °C | ribbon, 2.0 mol dm⁻³, 20 °C | *powder, 2.0 mol dm⁻³, 40 °C | powder, 1.0 mol dm⁻³, 20 °C | Greatest surface area, concentration and temperature.
 C: [1] For a gas syringe experiment, which graph shape is expected? | straight line through origin forever | *steep at first, then levels off | rising faster with time | flat throughout | Rate decreases.
 C: [1] Why are explosions in flour mills a hazard? | flour is a catalyst | *fine particles have a huge surface area, so react very fast | flour contains oxygen | flour is radioactive | Dust explosions.
 C: [1] In the thiosulfate–acid reaction, what does 1/t represent? | concentration | *a measure of the initial rate | activation energy | ΔH | Time to reach a fixed amount of sulfur.
-N: [2] A reaction produces 0.24 g of CO₂ in 2.0 minutes. Calculate the average rate in g s⁻¹. => 0.002 {0.24/120} | C1 2.0 min = 120 s | A1 0.24 ÷ 120 = 2.0 × 10⁻³ g s⁻¹
+N: [2] A reaction produces 0.36 g of carbon dioxide in 2.0 minutes. Calculate the average rate of reaction, in g s⁻¹. => 0.003 {0.36/120} | C1 2.0 min = 120 s | A1 0.36 ÷ 120 = 3.0 × 10⁻³ g s⁻¹
 Q: [2] Explain why the rate of reaction of calcium carbonate with acid decreases over time.
 + concentration of acid decreases (and mass of solid) :: concentration & decrease|fall|used up
 + fewer collisions per unit time :: fewer & collision|frequent
@@ -121,11 +121,11 @@ A: As the reaction proceeds, the acid is used up, so its concentration (and the 
 ==+ ca-8-2
 C: [1] On a Boltzmann distribution, where is Ea marked? | at the peak | *on the energy axis, to the right of the peak | at the origin | on the y-axis | Most molecules have less than Ea.
 C: [1] What does the y-axis of a Boltzmann distribution represent? | energy | *number (fraction) of molecules with a given energy | time | rate | Distribution of energies.
-C: [1] At a lower temperature, the peak of the Boltzmann curve is: | lower and further right | *higher and further left | the same | at zero | Narrower distribution.
+C: [1] A gas is cooled. Which row describes the change in its Boltzmann distribution? ⟦height of the peak ¦ position of the peak⟧ | lower ¦ further right | *higher ¦ further left | higher ¦ further right | unchanged ¦ unchanged | Fewer molecules have high energies, so the curve narrows and rises.
 C: [1] Which change increases the fraction of collisions that are successful? | increasing concentration | increasing pressure | *increasing temperature | increasing volume | More molecules have E ≥ Ea.
-C: [1] Which change increases collision frequency but not the fraction of molecules with E ≥ Ea? | catalyst | temperature | *concentration | light | More particles, same energy distribution.
+C: [1] Which change increases the collision frequency but not the proportion of molecules with energy greater than Ea? | adding a catalyst | raising the temperature | *increasing the concentration | none of these | Concentration changes how often molecules meet, not their energy distribution.
 C: [1] Which is true about the mean energy of molecules compared with the most probable energy? | they are equal | *the mean energy is slightly higher | the mean is lower | the most probable is at Ea | The curve is skewed.
-N: [1] A rate increases by a factor of 3 for each 10 K rise. By what factor does it increase for a 20 K rise? => 9 | A1 3² = 9
+N: [1] The rate of a reaction increases by a factor of 3 for each 10 K rise in temperature. Calculate the factor by which it increases for a 20 K rise. => 9 {3**2} | A1 3 × 3 = 9
 Q: [2] Explain why food is kept in a refrigerator.
 + lower temperature means fewer molecules with energy ≥ Ea :: fewer & activation|ea|energy
 + so reactions causing decay (and bacterial growth) are slower :: slower|decay|bacteria
@@ -134,7 +134,7 @@ A: At low temperature, fewer molecules have energy equal to or greater than the 
 ==+ ca-8-3
 C: [1] Which metal catalyses the hydrogenation of alkenes? | iron | *nickel | vanadium | copper | Ni at about 150 °C.
 C: [1] What is the catalyst in the Contact process? | Fe | Ni | *V₂O₅ | Pt | Vanadium(V) oxide.
-C: [1] Which metals are used in catalytic converters? | Fe and Ni | *Pt, Pd and Rh | Cu and Zn | V and Cr | Precious metals.
+C: [1] Which row is correct for a catalytic converter? ⟦catalyst ¦ a reaction that takes place⟧ | Fe and Ni ¦ N₂ + O₂ → 2NO | *Pt, Pd and Rh ¦ 2CO + 2NO → 2CO₂ + N₂ | V₂O₅ ¦ 2SO₂ + O₂ → 2SO₃ | Pt ¦ 2NO₂ → 2NO + O₂ | Precious metals on a ceramic honeycomb catalyse the removal of CO and NO.
 C: [1] Which reaction occurs in a catalytic converter? | N₂ + O₂ → 2NO | *2CO + 2NO → 2CO₂ + N₂ | CH₄ → C + 2H₂ | SO₂ + O₂ → SO₃ | Removes CO and NO.
 C: [1] On a reaction pathway diagram, what does a catalyst change? | ΔH | *Ea | energy of the reactants | energy of the products | Lower energy route.
 C: [1] Why must catalysts not adsorb too strongly? | they would melt | *products could not desorb, blocking active sites | the reaction would be endothermic | rate would increase too much | Balance of adsorption strength.
@@ -149,7 +149,7 @@ C: [1] Which element of Period 3 has the largest atomic radius? | *Na | Mg | Cl 
 C: [1] Which Period 3 element exists as diatomic molecules? | S | P | *Cl | Ar | Cl₂.
 C: [1] Which Period 3 element has its first IE lower than the element before it, due to spin-pair repulsion? | Al | *S | Cl | Ar | 3p⁴ has a paired electron.
 C: [1] Which Period 3 element has the highest melting point among the metals? | Na | Mg | *Al | they are equal | Strongest metallic bonding.
-N: [1] How many atoms are in one molecule of the common form of sulfur? => 8 | A1 S₈ rings
+N: [1] Deduce the number of atoms in one molecule of the most common form of solid sulfur. => 8 {8} | A1 S₈ rings
 Q: [2] Explain the decrease in ionic radius from Na⁺ to Al³⁺.
 + isoelectronic: same number of electrons (10) :: isoelectronic|same number of electrons|10 electrons
 + increasing nuclear charge pulls the electrons closer :: nuclear charge|more protons & closer|pull
@@ -157,15 +157,15 @@ A: Na⁺, Mg²⁺ and Al³⁺ all have 10 electrons (2,8), but the nuclear charg
 
 ==+ ca-9-3
 C: [1] An element forms a basic oxide X₂O and a chloride XCl that dissolves to give a neutral solution. X is in Group: | *1 | 2 | 13 | 17 | e.g. Na.
-C: [1] An element forms a chloride XCl₃ that is hydrolysed, giving steamy fumes, and a solid oxide X₄O₁₀ that is acidic. X is: | Al | *P | S | Si | Phosphorus.
+C: [1] An element forms a chloride XCl₃ that is hydrolysed by water, giving steamy fumes, and a solid oxide X₄O₁₀ that dissolves to give an acidic solution. What is X? | Al | *P | Si | N | Phosphorus forms PCl₃ and P₄O₁₀.
 C: [1] Potassium is in Period 4. How does its first IE compare with sodium's? | higher | *lower | equal | cannot predict | Outer electron is further away.
 C: [1] Bromine is in Period 4, Group 17. Predict the bonding in HBr. | ionic | *polar covalent | metallic | non-polar | Like HCl.
-C: [1] Predict the pH of a solution of calcium oxide in water. | 3 | 7 | *about 11–12 | 1 | Ca(OH)₂ is moderately soluble.
+C: [1] Calcium oxide is added to water. What is the approximate pH of the solution formed? | 3 | 7 | *11 | 14 | Calcium hydroxide is only slightly soluble, so the solution is less alkaline than NaOH(aq).
 C: [1] Arsenic (Group 15) forms an oxide As₄O₆. What type of oxide is it expected to be? | strongly basic | *acidic (or amphoteric) | neutral | ionic and basic | Non-metal/metalloid.
 C: [1] Which Period 4 element forms a liquid at room temperature? | Ca | Se | *Br | Kr | Bromine.
 C: [1] Which property would you expect for caesium? | high melting point | *very low first IE | forms acidic oxide | covalent chloride | Group 1, Period 6.
-N: [1] Element Q is in Period 3 and forms Q²⁺ ions. What is its proton number? => 12 | A1 Group 2, Period 3 = magnesium (12)
-N: [1] An element in Period 3 forms an oxide of formula XO₂ with a giant covalent structure. What is its proton number? => 14 | A1 silicon (SiO₂)
+N: [1] Element Q is in Period 3 and forms Q²⁺ ions in its compounds. Deduce the proton number of Q. => 12 {2+8+2} | A1 Group 2, Period 3 is magnesium, proton number 12
+N: [1] An element in Period 3 forms an oxide XO₂ with a giant covalent structure. Deduce the proton number of X. => 14 {2+8+4} | A1 the oxide is SiO₂, so X is silicon, proton number 14
 Q: [2] Germanium is below silicon in Group 14. Predict the structure of GeO₂ and the behaviour of GeCl₄ with water.
 + GeO₂: giant covalent (like SiO₂), high melting point :: giant covalent|like sio2|macromolecul
 + GeCl₄: covalent, hydrolysed by water to GeO₂ and HCl, acidic solution :: hydrolys|hcl|acidic|fumes
@@ -175,12 +175,12 @@ A: GeO₂ should have a giant covalent structure like SiO₂, with a high meltin
 C: [1] Which halogen is a solid at room temperature? | F₂ | Cl₂ | Br₂ | *I₂ | Highest melting point.
 C: [1] What colour is chlorine water? | colourless | *pale green | orange | brown | Dilute Cl₂.
 C: [1] What colour is iodine in water (with iodide present)? | violet | *brown | colourless | orange | Iodine/iodide solution.
-C: [1] Why does fluorine have a lower bond enthalpy than chlorine? | F₂ is larger | *the small F atoms have lone pairs close together, which repel | F is less electronegative | F₂ is ionic | Lone-pair repulsion.
+C: [1] Why is the bond energy of F–F lower than that of Cl–Cl? | The F₂ molecule is larger. | *The small F atoms bring their lone pairs close together, and they repel. | Fluorine is less electronegative. | F–F is an ionic bond. | This is why fluorine is so reactive.
 C: [1] Which halogen has the highest boiling point? | Cl₂ | F₂ | Br₂ | *I₂ | Most electrons.
 C: [1] What is the trend in atomic radius down Group 17? | decreases | *increases | constant | no trend | More shells.
 C: [1] What is the outer electronic configuration of the halogens? | ns²np⁶ | *ns²np⁵ | ns¹ | ns²np³ | Seven outer electrons.
 C: [1] What is the most common oxidation number of the halogens in their compounds with metals? | +1 | *−1 | +7 | 0 | Halide ions.
-C: [1] Which halogen is the most volatile? | *F₂ | Cl₂ | Br₂ | I₂ | Weakest London forces.
+C: [1] Which halogen is the most volatile? | *F₂ | Cl₂ | Br₂ | I₂ | F₂ has the fewest electrons, so the weakest id–id forces.
 Q: [2] Predict the state, colour and volatility of astatine at room temperature.
 + dark / black solid :: black|dark & solid|solid
 + less volatile than iodine :: less volatile|lower volatility|higher boiling
@@ -190,9 +190,9 @@ A: Astatine would be a dark (black) solid, even less volatile than iodine, becau
 C: [1] Which hydrogen halide is formed most exothermically from its elements? | *HF | HCl | HBr | HI | Strongest bond formed.
 C: [1] Which halogen does not react with hydrogen until it is heated with a catalyst, and then only partly? | F₂ | Cl₂ | Br₂ | *I₂ | Equilibrium with HI.
 C: [1] Bromine reacts with aqueous NaI. Which ionic equation is correct? | Br⁻ + I₂ → Br₂ + I⁻ | *Br₂ + 2I⁻ → 2Br⁻ + I₂ | 2Br⁻ + I₂ → Br₂ + 2I⁻ | Br₂ + I⁻ → BrI | Bromine oxidises iodide.
-C: [1] How can a halogen displacement result be seen more clearly? | add water | *shake with cyclohexane: I₂ violet, Br₂ orange in the organic layer | heat it | add silver nitrate only | Colours in organic layer.
+C: [1] A halogen displacement mixture is shaken with cyclohexane. Which row shows the colour of the cyclohexane layer? ⟦bromine formed ¦ iodine formed⟧ | brown ¦ orange | *orange ¦ violet | violet ¦ orange | colourless ¦ brown | Halogens are more soluble in the non-polar solvent, where their colours are distinct.
 C: [1] Which halogen oxidises Fe²⁺ to Fe³⁺ most readily? | I₂ | Br₂ | *Cl₂ | all equally | Strongest oxidising agent here.
-C: [1] Why does HCl not decompose on heating with a hot wire, but HI does? | HCl is ionic | *the H–Cl bond is much stronger | HI has more hydrogen | HCl is a liquid | Bond enthalpy.
+C: [1] A hot wire is put into separate samples of HCl and HI. Only HI decomposes. Why? | HCl is ionic. | *The H–Cl bond is much stronger than the H–I bond. | HI has more hydrogen atoms. | HCl is a liquid. | Bond energy decreases down Group 17.
 Q: [2] Explain why the oxidising power of the halogens decreases down the group.
 + atoms get larger, more shielding :: larger|shield
 + incoming electron is less strongly attracted, so less readily gained :: less & attract|readily|easily
@@ -203,8 +203,8 @@ C: [1] Which silver halide is pale cream and dissolves in concentrated ammonia? 
 C: [1] Which halide gives no precipitate with silver nitrate? | Cl⁻ | Br⁻ | I⁻ | *F⁻ | AgF is soluble.
 C: [1] What is the oxidation number of S in SO₂, formed when NaBr reacts with concentrated H₂SO₄? | +6 | *+4 | 0 | −2 | Reduced from +6.
 C: [1] What is formed when solid NaCl reacts with concentrated H₂SO₄? | Cl₂ and SO₂ | *HCl and NaHSO₄ | H₂S and Cl₂ | no reaction | Acid–base only.
-C: [1] Which product forms when KI reacts with concentrated H₂SO₄ that does not form with KBr? | SO₂ | HX | *H₂S (and S) | halogen | Iodide is a stronger reducing agent.
-C: [1] Why does AgCl dissolve in dilute ammonia? | it reacts to form Ag | *it forms the soluble complex ion [Ag(NH₃)₂]⁺ | it is oxidised | ammonia is acidic | Complex formation.
+C: [1] Which product forms when solid KI reacts with concentrated H₂SO₄ but does not form with KBr? | SO₂ | HX | *H₂S | the halogen | Iodide reduces sulfur all the way from +6 to −2.
+C: [1] Why does AgCl dissolve in dilute aqueous ammonia? | It is reduced to silver. | *It forms the soluble complex ion [Ag(NH₃)₂]⁺. | It is oxidised. | Ammonia is acidic. | The complex removes Ag⁺ ions, so more AgCl dissolves.
 Q: [2] Write the equations for the two-step reaction of solid NaBr with concentrated sulfuric acid.
 + NaBr + H₂SO₄ → NaHSO₄ + HBr :: nabr & nahso4 & hbr
 + 2HBr + H₂SO₄ → Br₂ + SO₂ + 2H₂O :: 2hbr & br2 & so2
@@ -215,11 +215,11 @@ C: [1] What is the active ingredient of household bleach? | NaCl | *NaClO | NaCl
 C: [1] What is the ionic equation for Cl₂ with cold OH⁻? | Cl₂ + OH⁻ → Cl⁻ + HClO | *Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O | Cl₂ + 6OH⁻ → 5Cl⁻ + ClO₃⁻ | 2Cl⁻ → Cl₂ + 2e⁻ | Cold, dilute.
 C: [1] What is the ionic equation for Cl₂ with hot OH⁻? | Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O | *3Cl₂ + 6OH⁻ → 5Cl⁻ + ClO₃⁻ + 3H₂O | Cl₂ → 2Cl⁻ | ClO⁻ → Cl⁻ + O₂ | Hot, concentrated.
 C: [1] Which species in chlorinated water kills bacteria? | Cl⁻ | *HClO (and ClO⁻) | HCl | H⁺ | Chloric(I) acid.
-C: [1] Which test shows chlorine water bleaches? | it turns limewater milky | *damp blue litmus turns red then white | it gives a pop | it relights a splint | Acidic then bleaching.
-C: [1] What happens when NaClO solution is mixed with acid? | no reaction | *chlorine gas may be released | hydrogen is released | oxygen is released | Bleach and acid are dangerous together.
+C: [1] Chlorine water is added to blue litmus paper. Which row is correct? ⟦first change ¦ then⟧ | turns blue ¦ turns white | *turns red ¦ turns white | turns white ¦ turns red | no change ¦ turns white | HCl turns it red; HClO bleaches it.
+C: [1] What happens if aqueous sodium chlorate(I) bleach is mixed with an acidic cleaner? | There is no reaction. | *Toxic chlorine gas may be released. | Hydrogen is released. | Oxygen is released. | ClO⁻ + Cl⁻ + 2H⁺ → Cl₂ + H₂O.
 C: [1] What is the oxidation number of Cl in HClO? | −1 | 0 | *+1 | +3 | 1 + x − 2 = 0.
 C: [1] In 3ClO⁻ → 2Cl⁻ + ClO₃⁻, what type of reaction occurs? | neutralisation | *disproportionation | precipitation | substitution | +1 → −1 and +5.
-N: [1] By how much does the oxidation number change for the Cl atoms reduced in 3Cl₂ + 6OH⁻ → 5Cl⁻ + ClO₃⁻ + 3H₂O? => -1 ~ −1 | A1 0 → −1
+N: [1] 3Cl₂ + 6OH⁻ → 5Cl⁻ + ClO₃⁻ + 3H₂O. Deduce the change in oxidation number of each chlorine atom that is reduced. => -1 ~ −1 {-1-0} | A1 0 → −1, a change of −1
 Q: [2] Explain why chlorine is used in water treatment even though it is toxic.
 + small concentrations kill bacteria, preventing disease (benefits outweigh risks) :: kill|bacteria|disease|benefit
 + the amount used is low / controlled :: low|small|controlled|tiny
@@ -234,14 +234,14 @@ C: [1] Which symbol represents a reducing agent in organic equations? | [O] | *[
 ==+ ca-13-3
 C: [1] What is the hybridisation of the carbon atom in methanal, HCHO? | sp³ | *sp² | sp | none | Trigonal planar.
 C: [1] What is the O–C–O bond angle in CO₂? | 120° | 109.5° | *180° | 90° | sp carbon.
-C: [1] Which molecule contains carbon atoms with different hybridisations? | ethane | ethene | *propene | ethyne | sp² and sp³.
+C: [1] Which molecule contains carbon atoms with different hybridisations? | ethane | ethene | *propene | ethyne | Propene has two sp² carbons (C=C) and one sp³ carbon.
 C: [1] In a σ bond, where is the electron density? | above and below the axis | *directly between the two nuclei | on one atom | spread over the molecule | Head-on overlap.
 C: [1] Why is a π bond weaker than a σ bond? | it is longer | *the sideways overlap of p orbitals is less effective | it has fewer electrons | it is ionic | Less overlap.
-C: [1] How many σ bonds are in buta-1,3-diene, CH₂=CHCH=CH₂? | 7 | *9 | 11 | 10 | 6 C–H + 3 C–C.
+C: [1] How many σ bonds are there in a molecule of buta-1,3-diene, CH₂=CHCH=CH₂? | 7 | *9 | 11 | 10 | Six C–H and three C–C σ bonds.
 
 ==+ ca-13-4
 C: [1] Which molecule is chiral? | 1-chloropropane | 2-chloropropane | *2-chlorobutane | 1-chlorobutane | C2 has H, Cl, CH₃, C₂H₅.
-C: [1] Which molecule shows both geometrical and optical isomerism? | but-2-ene | butan-2-ol | *CH₃CH=CHCH(OH)CH₃ (pent-3-en-2-ol) | 2-methylbut-2-ene | C=C with different groups and a chiral C.
+C: [1] Which compound shows both cis/trans isomerism and optical isomerism? | but-2-ene | butan-2-ol | *pent-3-en-2-ol, CH₃CH=CHCH(OH)CH₃ | 2-methylbut-2-ene | It has a C=C bond with two different groups on each carbon and a chiral carbon.
 C: [1] Which type of isomerism do ethanol and methoxymethane show? | chain | positional | *functional group | optical | Alcohol vs ether.
 
 ==+ ca-14-1
@@ -253,25 +253,25 @@ C: [1] What is formed when NO from car engines reacts with CO in a catalytic con
 ==+ ca-14-2
 C: [1] What is the product of propene + Br₂? | 2-bromopropane | *1,2-dibromopropane | 1,1-dibromopropane | 1-bromopropene | Addition.
 C: [1] What is formed when ethene reacts with HBr? | 1,2-dibromoethane | *bromoethane | ethanol | ethane | Electrophilic addition.
-C: [1] What is the product when propene reacts with steam? | propan-1-ol only | *propan-2-ol (major) | propanal | propane | Via secondary carbocation.
+C: [1] Propene reacts with steam in the presence of an acid catalyst. Which row is correct? ⟦major product ¦ reason⟧ | propan-1-ol ¦ primary carbocation is more stable | *propan-2-ol ¦ secondary carbocation is more stable | propanal ¦ oxidation | propane ¦ reduction | The more stable carbocation gives the major product.
 
 ==+ ca-18-1
 C: [1] Which reagent converts a carboxylic acid into an acyl chloride? | HCl | *PCl₅ (or SOCl₂) | Cl₂ | NaCl | Steamy fumes of HCl are also seen; this is a test for –OH.
 C: [1] Which salt is formed by ethanoic acid and calcium carbonate? | calcium methanoate | *calcium ethanoate | calcium oxide | calcium hydroxide | (CH₃COO)₂Ca.
-C: [1] Which is a weaker acid than ethanoic acid? | methanoic acid | chloroethanoic acid | *propanoic acid | hydrochloric acid | Longer alkyl chain donates electrons.
+C: [1] Which acid is weaker than ethanoic acid? | methanoic acid | chloroethanoic acid | *propanoic acid | hydrochloric acid | The longer alkyl group pushes electrons towards the carboxylate group, destabilising the anion.
 C: [1] Which formula is of the ethanoate ion? | CH₃COOH | *CH₃COO⁻ | CH₃CO⁺ | HCOO⁻ | Conjugate base.
-N: [2] 0.010 mol dm⁻³ ethanoic acid has pH 3.4. By how many pH units is 0.010 mol dm⁻³ HCl lower? => 1.4 {3.4-2} | C1 HCl pH = 2.0 | A1 3.4 − 2.0 = 1.4
+N: [2] 0.010 mol dm⁻³ ethanoic acid has a pH of 3.4. Calculate how many pH units lower the pH of 0.010 mol dm⁻³ hydrochloric acid is. => 1.4 {3.4-2} | C1 HCl is fully dissociated: pH = −log 0.010 = 2.0 | A1 3.4 − 2.0 = 1.4
 
 ==+ ca-18-2
 C: [1] Why is the ester layer distinguishable after esterification is poured into water? | it is denser and sinks | *it is less dense, insoluble and floats, with a fruity smell | it dissolves | it turns blue | Esters are mostly immiscible.
 C: [1] Which ester has the formula C₄H₈O₂ and is made from propanoic acid? | ethyl ethanoate | *methyl propanoate | propyl methanoate | butanoic acid | CH₃CH₂COOCH₃.
 C: [1] Which reagent can make an ester from an alcohol more efficiently than a carboxylic acid? | NaOH | *an acyl chloride | H₂ | NaBH₄ | Not reversible.
-C: [1] What is the systematic name of the ester CH₃CH₂CH₂COOCH₂CH₃? | propyl propanoate | *ethyl butanoate | butyl ethanoate | ethyl propanoate | Butanoate + ethyl.
+C: [1] What is the name of the ester CH₃CH₂CH₂COOCH₂CH₃? | propyl propanoate | *ethyl butanoate | butyl ethanoate | ethyl propanoate | CH₃CH₂CH₂COO– is butanoate; –CH₂CH₃ is ethyl.
 C: [1] What is a by-product of esterification? | hydrogen | carbon dioxide | *water | HCl | Condensation reaction.
 
 ==+ ca-19-1
 C: [1] What is formed when excess bromoethane reacts with ethylamine? | ethanol | *diethylamine (and further substitution products) | ethene | ethanenitrile | Amine is a nucleophile.
-C: [1] Which is the strongest base? | NH₃ | *CH₃CH₂NH₂ | H₂O | C₆H₅NH₂ | Alkyl group pushes electrons to N.
+C: [1] Which is the strongest base? | NH₃ | *CH₃CH₂NH₂ | H₂O | C₆H₅NH₂ | The ethyl group pushes electrons towards the nitrogen lone pair.
 C: [1] What is the formula of ethylammonium chloride? | C₂H₅NH₂Cl | *C₂H₅NH₃⁺Cl⁻ | C₂H₅Cl | NH₄Cl | Salt.
 C: [1] Which reagent converts propanenitrile to propylamine? | H₂O/H⁺ | *H₂/Ni | NaOH(aq) | Br₂ | Reduction of C≡N.
 C: [1] Why do amines smell fishy and dissolve in water? | they are ionic | *small amines form hydrogen bonds with water | they are acidic | they have no lone pair | N–H and lone pair.
@@ -285,10 +285,10 @@ C: [1] What is formed when 2-bromopropane reacts with KCN in ethanol? | butaneni
 C: [1] Which mechanism is involved in forming a nitrile from a halogenoalkane? | electrophilic addition | *nucleophilic substitution | nucleophilic addition | free radical | CN⁻ replaces X.
 C: [1] Which mechanism is involved in forming a hydroxynitrile from an aldehyde? | nucleophilic substitution | *nucleophilic addition | electrophilic addition | elimination | CN⁻ adds to C=O.
 C: [1] What is the product of propanone + HCN? | 2-hydroxypropanenitrile | *2-hydroxy-2-methylpropanenitrile | propanenitrile | 2-methylpropanoic acid | (CH₃)₂C(OH)CN.
-C: [1] Why is the product of propanone + HCN not optically active? | it is racemic | *its central carbon has two identical CH₃ groups, so it is not chiral | it has a C=O | it is a gas | No chiral centre.
+C: [1] Propanone reacts with HCN. Why is the product not optically active? | It is a racemic mixture. | *The carbon bonded to –OH and –CN also carries two identical CH₃ groups, so it is not chiral. | It has no –OH group. | HCN does not add to ketones. | No chiral centre means no optical isomers.
 C: [1] What is formed when ethanenitrile is hydrolysed with NaOH(aq)? | ethanoic acid | *sodium ethanoate and ammonia | ethylamine | ethanol | Alkaline hydrolysis.
-N: [1] How many carbon atoms are in the hydroxynitrile formed from butanal and HCN? => 5 | A1 4 + 1 = 5
-N: [2] 0.58 g of propanone (Mr 58) reacts fully with HCN. Calculate the maximum mass of hydroxynitrile (Mr 85), in g. => 0.85 {0.58/58*85} | C1 0.0100 mol | A1 0.0100 × 85 = 0.85 g
+N: [1] Butanal reacts with HCN. Deduce the number of carbon atoms in the hydroxynitrile formed. => 5 {4+1} | A1 4 + 1 = 5
+N: [2] 0.87 g of propanone reacts completely with HCN. Calculate the maximum mass of hydroxynitrile formed, in g. [$M_r$: C₃H₆O, 58; C₄H₇NO, 85] => 1.275 ~ 1.28 {0.87/58*85} | C1 n = 0.87 ÷ 58 = 0.0150 mol | A1 0.0150 × 85 = 1.28 g
 
 ==+ ca-20-1
 C: [1] Which polymer is made from CH₂=CHCH₃? | poly(ethene) | *poly(propene) | PVC | PTFE | Propene.
@@ -296,7 +296,7 @@ C: [1] Which feature must a monomer have for addition polymerisation? | an –OH
 C: [1] What is the empirical formula of poly(ethene)? | C₂H₄ | *CH₂ | CH | C₂H₆ | Same as ethene.
 C: [1] Which is a use of PTFE? | food bags | *non-stick coatings | rope | drainpipes | Very unreactive and slippery.
 C: [1] Which monomer gives –CHCl–CHCl–? | chloroethene | *1,2-dichloroethene | 1,1-dichloroethene | chloroethane | Each C has H and Cl.
-N: [1] How many carbon atoms are in a poly(propene) chain of 1000 repeat units? => 3000 | A1 3 × 1000
+N: [1] Deduce the number of carbon atoms in a poly(propene) chain with 1500 repeat units. => 4500 {3*1500} | A1 3 × 1500 = 4500
 
 ==+ ca-21-1
 C: [1] Which reagents convert propene to propanone in two steps? | HBr then NaOH | *steam/H₃PO₄ to propan-2-ol, then acidified K₂Cr₂O₇ | H₂/Ni then oxidation | KMnO₄ only | Hydration then oxidation.
@@ -307,4 +307,4 @@ C: [1] Which apparatus is used to dry a solid product quickly by suction? | sepa
 C: [1] Which absorption indicates N–H in an amine? | 1700 cm⁻¹ | *about 3300–3500 cm⁻¹ | 2250 cm⁻¹ | 1000 cm⁻¹ | N–H stretch.
 C: [1] Which bond absorbs at 2850–2950 cm⁻¹? | O–H | *C–H | C=O | C≡N | Present in almost all organics.
 C: [1] Which absorption indicates C=C? | 1700 cm⁻¹ | *about 1620–1680 cm⁻¹ | 3300 cm⁻¹ | 2250 cm⁻¹ | Weaker than C=O.
-C: [1] A compound has IR absorptions at 3300 cm⁻¹ (broad) and 1050 cm⁻¹ but not 1700 cm⁻¹. It is likely: | a ketone | *an alcohol | a carboxylic acid | an ester | O–H and C–O.
+C: [1] A compound has infrared absorptions at 3300 cm⁻¹ (broad) and 1050 cm⁻¹ but none at 1700 cm⁻¹. Which type of compound is it? | a ketone | *an alcohol | a carboxylic acid | an ester | O–H and C–O are present but no C=O.

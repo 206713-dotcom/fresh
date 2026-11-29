@@ -98,9 +98,9 @@ M: Define structural isomers :: compounds with the **same molecular formula** bu
 M: The two isomers of C₄H₁₀ :: **CH₃CH₂CH₂CH₃** and **CH₃CH(CH₃)CH₃**
 M: The two isomers of C₄H₈ (alkenes) :: **CH₃CH₂CH=CH₂** and **CH₃CH=CHCH₃**
 C: [1] What is the general formula of the alkenes? | $\mathrm{C_nH_{2n+2}}$ | *$\mathrm{C_nH_{2n}}$ | $\mathrm{C_nH_{2n+1}OH}$ | $\mathrm{C_nH_{2n-2}}$ | Alkenes have two fewer hydrogen atoms than the alkane with the same number of carbons.
-C: [1] Which compound is unsaturated? | ethane | ethanol | *ethene | methane | Ethene contains a carbon–carbon double bond.
+C: [1] Propene reacts with hydrogen to form propane. Which row is correct? ⟦propene ¦ propane⟧ | saturated ¦ saturated | saturated ¦ unsaturated | *unsaturated ¦ saturated | unsaturated ¦ unsaturated | Propene has a C=C double bond. Hydrogen adds across it, so propane has only single bonds.
 C: [1] Which pair are structural isomers? | CH₄ and C₂H₆ | C₂H₄ and C₂H₆ | *CH₃CH₂CH₂CH₃ and CH₃CH(CH₃)CH₃ | C₂H₅OH and CH₃COOH | Both are C₄H₁₀, with different structures.
-C: [1] By what unit do successive members of a homologous series differ? | –CH₃ | *–CH₂– | –CH– | –C₂H₄– | Each member has one more carbon and two more hydrogens than the one before.
+C: [1] Which statements about the members of a homologous series are correct? §1 They have the same general formula. §2 They have the same functional group. §3 They have the same boiling point. | 1, 2 and 3 | *1 and 2 only | 1 and 3 only | 2 and 3 only | Members have similar chemical properties but their physical properties, such as boiling point, change gradually along the series.
 Q: [2] Define the term structural isomers.
 + compounds with the same molecular formula :: same molecular|same formula|same number
 + but different structural formulae (different arrangement of atoms) :: different struct|different arrangement|arranged differently
@@ -235,8 +235,8 @@ M: Ester from methanol and propanoic acid :: **methyl propanoate**
 M: Identifying an alkene from a displayed formula :: it contains a **C=C double bond**
 M: Identifying a carboxylic acid from a displayed formula :: it contains the **–COOH** group
 C: [1] What is the name of CH₃CH₂CH₂OH? | butan-1-ol | ethanol | *propan-1-ol | propan-2-ol | Three carbons, with the –OH on the end carbon.
-C: [1] Which compound is an alkene? | C₃H₈ | *C₃H₆ | C₃H₇OH | C₂H₅COOH | C₃H₆ fits the general formula $\mathrm{C_nH_{2n}}$.
-C: [1] Which ester is formed from methanol and butanoic acid? | butyl methanoate | *methyl butanoate | methyl propanoate | butyl butanoate | The alcohol gives the first word (methyl) and the acid the second (butanoate).
+C: [1] Which row describes the compound CH₃CH₂COOH? ⟦homologous series ¦ name⟧ | *carboxylic acid ¦ propanoic acid | carboxylic acid ¦ ethanoic acid | alcohol ¦ propanol | ester ¦ propyl ethanoate | –COOH is the carboxylic acid group. There are three carbon atoms, including the carbon of the –COOH group.
+C: [1] An ester has the structural formula CH₃COOCH₂CH₂CH₃. Which row is correct? ⟦name of the ester ¦ alcohol used ¦ carboxylic acid used⟧ | *propyl ethanoate ¦ propan-1-ol ¦ ethanoic acid | ethyl propanoate ¦ ethanol ¦ propanoic acid | propyl ethanoate ¦ ethanol ¦ propanoic acid | ethyl propanoate ¦ propan-1-ol ¦ ethanoic acid | CH₃COO– comes from ethanoic acid and –CH₂CH₂CH₃ from propan-1-ol. The alcohol part is named first.
 C: [1] What is the structural formula of but-2-ene? | CH₃CH₂CH=CH₂ | *CH₃CH=CHCH₃ | CH₃CH₂CH₂CH₃ | CH₂=CH₂ | The double bond is between the second and third carbon atoms.
 Q: [2] Name the alcohol and the carboxylic acid needed to make ethyl propanoate.
 + ethanol :: ethanol
@@ -325,10 +325,10 @@ M: Use of diesel oil (gas oil) :: fuel in **diesel engines**
 M: Use of fuel oil :: fuel for **ships** and **home heating**
 M: Use of lubricating oil :: **lubricants, waxes and polishes**
 M: Use of bitumen :: **making roads**
-C: [1] Which fraction of petroleum is used as jet fuel? | bitumen | gasoline | *kerosene | naphtha | Kerosene (paraffin) is used as jet fuel.
-C: [1] Which property is higher for fractions from the top of the fractionating column than from the bottom? | boiling point | chain length | viscosity | *volatility | Small molecules at the top evaporate more easily.
+C: [1] Which row shows a fraction from petroleum and one of its uses? ⟦fraction ¦ use⟧ | *kerosene ¦ jet fuel | naphtha ¦ fuel for ships | bitumen ¦ jet fuel | refinery gas ¦ making roads | Kerosene is jet fuel. Fuel oil is for ships, bitumen for roads, and refinery gas for heating and cooking.
+C: [1] Which row describes the fractions that leave near the top of the fractionating column? ⟦boiling point ¦ viscosity⟧ | high ¦ high | high ¦ low | low ¦ high | *low ¦ low | Near the top the molecules are small, so the forces between them are weak: low boiling point and runny.
 C: [1] What is the main constituent of natural gas? | ethane | hydrogen | *methane | propane | Natural gas is mainly methane.
-C: [1] Which fraction is used as a chemical feedstock? | refinery gas | *naphtha | fuel oil | bitumen | Naphtha is the starting material for making other chemicals.
+C: [1] Which fraction has the highest boiling point range? | gasoline | kerosene | *lubricating oil | naphtha | Lubricating oil leaves low down in the column; only fuel oil and bitumen are lower.
 Q: [1] Define the term hydrocarbon.
 + a compound containing hydrogen and carbon only :: only
 A: A hydrocarbon is a compound that contains hydrogen and carbon only.
@@ -424,8 +424,8 @@ M: Equation for methane and chlorine :: $\mathrm{CH_4 + Cl_2 \rightarrow CH_3Cl 
 M: Names of the products of methane and chlorine :: **chloromethane** and **hydrogen chloride**
 M: Product of ethane and chlorine :: **chloroethane**, C₂H₅Cl (and HCl)
 M: Products of incomplete combustion of an alkane :: **carbon monoxide** (and carbon) and water
-C: [1] Which type of reaction takes place between methane and chlorine in ultraviolet light? | addition | combustion | neutralisation | *substitution | A chlorine atom replaces a hydrogen atom.
-C: [1] What are the products of the reaction between ethane and chlorine in ultraviolet light? | chloroethane only | *chloroethane and hydrogen chloride | dichloroethane and hydrogen | ethene and hydrogen chloride | Substitution gives the chloroalkane and hydrogen chloride.
+C: [1] Ethane reacts with bromine to form bromoethane. Which row is correct? ⟦condition needed ¦ type of reaction⟧ | *ultraviolet light ¦ substitution | nickel catalyst ¦ substitution | ultraviolet light ¦ addition | nickel catalyst ¦ addition | A bromine atom replaces a hydrogen atom in a photochemical reaction.
+C: [1] Which equation shows a substitution reaction? | C₂H₄ + Br₂ → C₂H₄Br₂ | *C₂H₆ + Br₂ → C₂H₅Br + HBr | C₂H₆ + Br₂ → C₂H₄Br₂ + H₂ | C₂H₄ + HBr → C₂H₅Br | One H atom of the alkane is replaced by a Br atom and HBr forms. Alkenes take part in addition reactions.
 C: [1] Why are alkanes described as saturated? | They dissolve in water. | They contain oxygen. | *All their carbon–carbon bonds are single bonds. | They have a double bond. | Saturated means only single carbon–carbon bonds.
 C: [1] What is the role of ultraviolet light in the reaction of methane with chlorine? | It acts as a catalyst. | It cools the mixture. | *It provides the activation energy. | It removes the hydrogen chloride. | The reaction is photochemical: light supplies the activation energy.
 Q: [2] State what is meant by a substitution reaction.
@@ -545,10 +545,10 @@ M: Ethene and steam :: forms **ethanol**; needs an **acid catalyst**
 M: Equation for the hydration of ethene :: $\mathrm{C_2H_4 + H_2O \rightarrow C_2H_5OH}$
 M: What happens to the double bond in an addition reaction :: it **opens** (becomes a single bond) and an atom or group **adds to each carbon**
 M: Equation for cracking decane to octane :: $\mathrm{C_{10}H_{22} \rightarrow C_8H_{18} + C_2H_4}$
-C: [1] What is seen when ethene is bubbled through aqueous bromine? | The solution turns from colourless to orange. | A white precipitate forms. | *The solution turns from orange to colourless. | There is no change. | Bromine adds across the double bond, so its orange colour disappears.
-C: [1] Which conditions are used for cracking? | low temperature and high pressure | *high temperature and a catalyst | ultraviolet light | yeast and no oxygen | Cracking uses a high temperature and a catalyst.
+C: [1] Ethane and ethene are bubbled separately into aqueous bromine. Which row shows the results? ⟦ethane ¦ ethene⟧ | orange to colourless ¦ stays orange | *stays orange ¦ orange to colourless | colourless to orange ¦ stays colourless | stays orange ¦ stays orange | Bromine adds across the C=C bond in ethene, so its colour goes. Ethane is saturated and does not react.
+C: [1] Which row shows the conditions used for catalytic cracking? ⟦temperature ¦ other condition⟧ | room temperature ¦ a nickel catalyst | *high temperature ¦ a catalyst | high temperature ¦ ultraviolet light | 30 °C ¦ yeast | Large alkane molecules are broken down over a hot catalyst.
 C: [1] What is the product when ethene reacts with steam and an acid catalyst? | ethane | ethanoic acid | *ethanol | 1,2-dibromoethane | Water adds across the double bond to form ethanol.
-C: [1] Decane, C₁₀H₂₂, is cracked to give one molecule of propene, C₃H₆, and one other product. What is its formula? | C₇H₁₄ | *C₇H₁₆ | C₇H₁₈ | C₈H₁₈ | Ten carbons and 22 hydrogens, less C₃H₆, leaves C₇H₁₆.
+C: [1] One molecule of dodecane, C₁₂H₂₆, is cracked to form two molecules of ethene and one other molecule. What is the formula of the other molecule? | C₈H₁₆ | *C₈H₁₈ | C₁₀H₂₀ | C₁₀H₂₂ | Two C₂H₄ is C₄H₈. C₁₂H₂₆ − C₄H₈ leaves C₈H₁₈, an alkane.
 C: [1] Which catalyst is used when hydrogen is added to an alkene? | iron | vanadium(V) oxide | *nickel | acid | Hydrogenation uses a nickel catalyst.
 Q: [2] Describe a test to distinguish between ethane and ethene, and give the results.
 + add aqueous bromine (bromine water) :: bromine
@@ -631,8 +631,8 @@ M: Disadvantages of hydration :: uses a **non-renewable** raw material (from pet
 M: Combustion of ethanol :: $\mathrm{C_2H_5OH + 3O_2 \rightarrow 2CO_2 + 3H_2O}$
 M: Uses of ethanol :: as a **solvent** and as a **fuel**
 M: How ethanol is separated after fermentation :: by **fractional distillation**
-C: [1] Which conditions are needed for fermentation? | 300 °C and an acid catalyst | 60 atm and yeast | *yeast, 25–35 °C and no oxygen | oxygen and a nickel catalyst | Fermentation uses yeast at 25–35 °C in the absence of oxygen.
-C: [1] What is an advantage of making ethanol by the hydration of ethene? | It uses a renewable resource. | It works at room temperature. | *The ethanol produced is pure. | It is a batch process. | Hydration gives pure ethanol in a fast, continuous process.
+C: [1] Which row shows the conditions for making ethanol by fermentation? ⟦temperature ¦ other conditions⟧ | 300 °C ¦ phosphoric acid catalyst | *30 °C ¦ yeast, no oxygen | 30 °C ¦ yeast, plenty of oxygen | 100 °C ¦ yeast, no oxygen | Yeast works best at 25–35 °C. Oxygen must be kept out or the ethanol is oxidised.
+C: [1] Ethanol is made by fermentation and by the catalytic addition of steam to ethene. Which row shows whether each method uses a renewable raw material? ⟦fermentation ¦ addition of steam to ethene⟧ | *yes ¦ no | no ¦ yes | yes ¦ yes | no ¦ no | Sugar comes from plants, which can be regrown. Ethene comes from petroleum, which is finite.
 C: [1] What are the products of the fermentation of glucose? | ethanol and water | *ethanol and carbon dioxide | ethene and water | ethanoic acid and carbon dioxide | Glucose is converted to ethanol and carbon dioxide.
 C: [1] Why is fermentation not carried out above 35 °C? | The glucose evaporates. | The ethanol burns. | *The enzymes in the yeast are denatured. | Oxygen is produced. | High temperatures denature the enzymes.
 Q: [3] State the conditions used to manufacture ethanol from ethene and steam.
@@ -751,9 +751,9 @@ M: Equation for making ethyl ethanoate :: $\mathrm{CH_3COOH + C_2H_5OH \rightlef
 M: Why ethanoic acid is a weak acid :: it is only **partially dissociated** in aqueous solution
 M: Uses of esters :: **flavourings** and **perfumes** (sweet, fruity smells); solvents
 C: [1] Which salt is formed when ethanoic acid reacts with potassium hydroxide? | potassium ethanol | *potassium ethanoate | potassium ethanoic | potassium ethyl | The salts of ethanoic acid are ethanoates.
-C: [1] Which reagent oxidises ethanol to ethanoic acid? | aqueous bromine | aqueous sodium hydroxide | *acidified aqueous potassium manganate(VII) | dilute hydrochloric acid | Acidified potassium manganate(VII) is an oxidising agent.
+C: [1] Ethanol is warmed with an oxidising agent to make ethanoic acid. Which row shows a suitable reagent and the colour change seen? ⟦reagent ¦ colour change⟧ | *acidified aqueous potassium manganate(VII) ¦ purple to colourless | aqueous bromine ¦ orange to colourless | acidified aqueous potassium manganate(VII) ¦ colourless to purple | limewater ¦ colourless to milky | The manganate(VII) ions oxidise the ethanol and are themselves reduced, so the purple colour disappears.
 C: [1] What are the products when ethanoic acid reacts with methanol in the presence of an acid catalyst? | ethyl methanoate and water | *methyl ethanoate and water | methyl ethanoate and hydrogen | ethyl ethanoate and water | The alcohol (methanol) gives "methyl"; the acid gives "ethanoate".
-C: [1] Which gas is given off when ethanoic acid reacts with calcium carbonate? | hydrogen | oxygen | *carbon dioxide | methane | An acid and a carbonate give a salt, water and carbon dioxide.
+C: [1] Which statements about aqueous ethanoic acid are correct? §1 Its salts are called methanoates. §2 It reacts with magnesium to give hydrogen. §3 Its pH is about 3. | 1, 2 and 3 | 1 and 2 only | 1 and 3 only | *2 and 3 only | Ethanoic acid is a weak acid with typical acid reactions. Its salts are ethanoates.
 Q: [2] Name the two products formed when ethanoic acid reacts with magnesium.
 + magnesium ethanoate :: ethanoate
 + hydrogen :: hydrogen
@@ -897,10 +897,10 @@ M: Recycling PET :: it can be **converted back into monomers** and **re-polymeri
 M: What proteins are :: **natural polyamides** formed from **amino acid** monomers
 M: Functional groups in an amino acid :: an **amine group, –NH₂**, and a **carboxylic acid group, –COOH**
 M: Linkage in a protein :: the **amide linkage** (peptide link)
-C: [1] Which monomer is used to make poly(ethene)? | ethane | ethanol | *ethene | ethanoic acid | Poly(ethene) is the addition polymer of ethene.
+C: [1] Which statements about polymers are correct? §1 A polymer can be made from one type of monomer. §2 A polymer can be made from two different monomers. §3 Water is always produced when monomers join together. | 1, 2 and 3 | *1 and 2 only | 1 and 3 only | 2 and 3 only | Poly(ethene) comes from one monomer and nylon from two. Addition polymerisation gives no other product.
 C: [1] Which two monomers form a polyester? | a dicarboxylic acid and a diamine | *a dicarboxylic acid and a diol | two alkenes | an amino acid and a diol | Carboxylic acid groups react with alcohol groups to form ester linkages.
-C: [1] What is formed, as well as the polymer, in condensation polymerisation? | an alkene | hydrogen | nothing | *a small molecule such as water | Condensation polymerisation releases a small molecule each time a linkage forms.
-C: [1] Which linkage is found in proteins and in nylon? | ester linkage | *amide linkage | double carbon–carbon bond | ionic bond | Both are polyamides.
+C: [1] Which row describes the formation of nylon? ⟦type of polymerisation ¦ other product⟧ | addition ¦ none | addition ¦ water | *condensation ¦ water | condensation ¦ none | A dicarboxylic acid and a diamine join with amide linkages, and a small molecule such as water is released each time.
+C: [1] Which row describes proteins? ⟦type of polymer ¦ monomers⟧ | polyester ¦ amino acids | *polyamide ¦ amino acids | polyamide ¦ diols | addition polymer ¦ amino acids | Amino acids join by amide (peptide) linkages in condensation polymerisation.
 C: [1] Why do plastics accumulate in landfill sites? | They are soluble in water. | They are very dense. | *They are non-biodegradable. | They are reactive. | Microorganisms cannot break them down.
 Q: [2] State two differences between addition polymerisation and condensation polymerisation.
 + addition forms only the polymer; condensation also forms a small molecule (water) :: water|small molecule|only|one product

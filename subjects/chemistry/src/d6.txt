@@ -113,9 +113,9 @@ M: Name of CH₃CH₂CN :: **propanenitrile**
 M: Name of CH₃CH₂COOCH₃ :: **methyl propanoate**
 M: Classifying an alcohol :: by the number of **carbon atoms attached to the carbon carrying the –OH**: 1 primary, 2 secondary, 3 tertiary
 C: [1] What is the name of CH₃CH(OH)CH₂CH₃? | butan-1-ol | *butan-2-ol | butan-3-ol | 2-methylpropan-1-ol | Number from the end nearer the –OH group.
-C: [1] Which functional group is present in CH₃CH₂CHO? | alcohol | *aldehyde | ketone | carboxylic acid | –CHO at the end of the chain is an aldehyde.
+C: [1] Which row is correct for CH₃CH₂CHO? ⟦functional group ¦ name⟧ | ketone ¦ propanone | *aldehyde ¦ propanal | aldehyde ¦ propanone | alcohol ¦ propan-1-ol | –CHO at the end of the chain is an aldehyde; three carbon atoms.
 C: [1] What is the name of CH₃CH₂CH₂CN? | propanenitrile | propyl cyanide | *butanenitrile | butylamine | The carbon of the –CN group counts: four carbons.
-C: [1] Which is a tertiary alcohol? | butan-1-ol | butan-2-ol | 2-methylpropan-1-ol | *2-methylpropan-2-ol | The carbon carrying –OH is attached to three other carbons.
+C: [1] Which row shows a primary, a secondary and a tertiary alcohol? ⟦primary ¦ secondary ¦ tertiary⟧ | butan-2-ol ¦ butan-1-ol ¦ 2-methylpropan-2-ol | *2-methylpropan-1-ol ¦ butan-2-ol ¦ 2-methylpropan-2-ol | butan-1-ol ¦ 2-methylpropan-2-ol ¦ butan-2-ol | 2-methylpropan-1-ol ¦ butan-1-ol ¦ butan-2-ol | Count the carbon atoms bonded to the carbon that carries the –OH group: one, two or three.
 C: [1] In a skeletal formula, what does each corner represent? | a hydrogen atom | a bond | *a carbon atom | a functional group | Line ends and corners are carbon atoms.
 Q: [2] Define the terms hydrocarbon and functional group.
 + hydrocarbon: a compound containing carbon and hydrogen only :: only
@@ -222,11 +222,11 @@ M: Hydrolysis :: breaking down a compound by reaction with **water**
 M: Condensation :: two molecules join with the **loss of a small molecule** (such as water)
 M: What [O] and [H] represent :: an atom of oxygen from an **oxidising agent**; an atom of hydrogen from a **reducing agent**
 M: What a curly arrow shows :: the movement of a **pair of electrons**; it starts at a **bond or lone pair**
-C: [1] Which species is a nucleophile? | H⁺ | Br⁺ | *CN⁻ | AlCl₃ | The cyanide ion has a lone pair to donate.
+C: [1] Which species can act as nucleophiles? §1 CN⁻ §2 NH₃ §3 NO₂⁺ | 1, 2 and 3 | *1 and 2 only | 1 and 3 only | 2 and 3 only | Nucleophiles donate a lone pair. NO₂⁺ is an electrophile.
 C: [1] What is formed by the homolytic fission of a Cl–Cl bond? | Cl⁺ and Cl⁻ | *two chlorine free radicals | two chloride ions | a chlorine molecule | Each atom takes one electron.
 C: [1] What type of reaction is CH₃CH₂OH → CH₂=CH₂ + H₂O? | addition | substitution | *elimination | hydrolysis | Water is removed and a double bond forms.
 C: [1] By which mechanism does bromine react with ethene? | free-radical substitution | *electrophilic addition | nucleophilic substitution | nucleophilic addition | The electron-rich double bond is attacked by an electrophile.
-C: [1] In which step of a radical chain reaction do two radicals combine? | initiation | propagation | *termination | hydrolysis | Termination removes radicals.
+C: [1] Ethane reacts with chlorine in sunlight. Which row is correct? ⟦type of reaction ¦ step in which two radicals combine⟧ | electrophilic substitution ¦ propagation | *free-radical substitution ¦ termination | free-radical substitution ¦ initiation | nucleophilic substitution ¦ termination | Termination steps remove radicals.
 Q: [2] Explain the difference between homolytic fission and heterolytic fission.
 + homolytic: each atom takes one electron from the bond, forming free radicals :: radical|each atom|evenly|equally
 + heterolytic: one atom takes both electrons, forming ions :: ions|both electrons|unevenly|cation|anion
@@ -315,7 +315,7 @@ M: Why there is no rotation about a C=C bond :: rotation would **break the π bo
 M: Number of σ and π bonds in propene :: **8 σ and 1 π**
 C: [1] What is the bond angle around each carbon atom in ethene? | 90° | 109.5° | *120° | 180° | sp² carbons are trigonal planar.
 C: [1] What is the hybridisation of the carbon atom in the –C≡N group? | *sp | sp² | sp³ | none | Two σ bonds and two π bonds: linear.
-C: [1] How many σ bonds are there in a molecule of propane, C₃H₈? | 8 | *10 | 11 | 3 | Eight C–H bonds and two C–C bonds.
+C: [1] How many σ bonds are there in a molecule of propene, CH₂=CHCH₃? | 7 | *8 | 9 | 10 | Six C–H σ bonds and two C–C σ bonds; the C=C also contains one π bond.
 C: [1] Which molecule is planar? | ethane | propane | *ethene | cyclohexane | All six atoms of ethene lie in one plane.
 Q: [3] Describe the bonding in ethene in terms of σ and π bonds, and state the shape around each carbon atom.
 + each carbon forms three σ bonds (it is sp² hybridised) :: three|3 σ|sp2|sp²
@@ -451,7 +451,7 @@ M: Type of isomerism shown by propan-1-ol and propan-2-ol :: **positional**
 M: Type of isomerism shown by propanal and propanone :: **functional group**
 M: Number of structural isomers of C₄H₉Br :: **four**
 C: [1] Which compound shows cis/trans isomerism? | propene | but-1-ene | *but-2-ene | methylpropene | Each carbon of the double bond in but-2-ene carries two different groups.
-C: [1] Which compound has a chiral centre? | propan-2-ol | *butan-2-ol | 2-methylpropan-2-ol | butan-1-ol | C2 of butan-2-ol has four different groups.
+C: [1] Which compounds have a chiral centre? §1 butan-2-ol §2 2-methylpropan-2-ol §3 2-hydroxypropanoic acid | 1, 2 and 3 | 1 and 2 only | *1 and 3 only | 2 and 3 only | 2-methylpropan-2-ol has two identical methyl groups on the carbon carrying the –OH group.
 C: [1] What type of isomers are butane and methylpropane? | positional | functional group | *chain | optical | They have different carbon skeletons.
 C: [1] How many structural isomers have the molecular formula C₅H₁₂? | 2 | *3 | 4 | 5 | Pentane, 2-methylbutane and 2,2-dimethylpropane.
 C: [1] What causes cis/trans isomerism in alkenes? | a chiral centre | free rotation about the C–C bond | *restricted rotation about the C=C bond | hydrogen bonding | The π bond prevents rotation.

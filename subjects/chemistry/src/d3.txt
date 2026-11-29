@@ -118,10 +118,10 @@ M: Why an experimental ΔHc is less exothermic than the data-book value :: **hea
 M: Activation energy on a reaction pathway diagram :: from the **reactants level to the peak**
 C: [1] Which equation represents the standard enthalpy change of formation of water? | $\mathrm{2H_2(g) + O_2(g) \rightarrow 2H_2O(l)}$ | *$\mathrm{H_2(g) + \tfrac{1}{2}O_2(g) \rightarrow H_2O(l)}$ | $\mathrm{H^+(aq) + OH^-(aq) \rightarrow H_2O(l)}$ | $\mathrm{2H(g) + O(g) \rightarrow H_2O(g)}$ | One mole of water is formed from its elements in their standard states.
 C: [1] What are standard conditions in this syllabus? | 273 K and 101 kPa | *298 K and 101 kPa | 298 K and 100 Pa | 0 K and 1 atm | 298 K and 101 kPa.
-C: [1] Which process is always exothermic? | bond breaking | thermal decomposition | *combustion | ionisation | Combustion always releases energy.
+C: [1] Which row shows the sign of the enthalpy change for each process? ⟦combustion of methane ¦ breaking the Cl–Cl bond⟧ | positive ¦ negative | *negative ¦ positive | negative ¦ negative | positive ¦ positive | Combustion is always exothermic; bond breaking always needs energy.
 C: [1] Why is the C–H bond energy described as an average? | It changes with temperature. | It cannot be measured. | *Its value differs slightly from one compound to another. | It is always estimated. | The value is a mean taken over many compounds.
-N: [3] 0.300 g of propan-1-ol (M = 60.0) burns and raises the temperature of 150 g of water by 14.0 °C. Calculate the enthalpy change of combustion in kJ mol⁻¹. (c = 4.18 J g⁻¹ K⁻¹) => -1760 ~ −1760 ~ -1756 ~ −1756 ~ -1755.6 {-(150*4.18*14)/(0.3/60)/1000} | C1 q = 150 × 4.18 × 14.0 = 8778 J | C1 n = 0.300 ÷ 60.0 = 5.00 × 10⁻³ mol | A1 ΔH = −8.778 ÷ 5.00 × 10⁻³ = −1760 kJ mol⁻¹
-N: [3] Use bond energies to calculate ΔH, in kJ mol⁻¹, for H₂(g) + Cl₂(g) → 2HCl(g). (H–H 436, Cl–Cl 242, H–Cl 431 kJ mol⁻¹) => -184 ~ −184 {436+242-2*431} | C1 bonds broken = 436 + 242 = 678 | C1 bonds formed = 2 × 431 = 862 | A1 678 − 862 = −184 kJ mol⁻¹
+N: [3] 0.450 g of propan-1-ol is burned under a copper can containing 200 g of water. The temperature of the water rises by 15.5 °C. Calculate the enthalpy change of combustion of propan-1-ol, in kJ mol⁻¹. [$M_r$: C₃H₇OH, 60.0; c = 4.18 J g⁻¹ K⁻¹] => -1730 ~ −1730 {-(200*4.18*15.5)/(0.45/60)/1000} | C1 q = mcΔT = 200 × 4.18 × 15.5 = 12 958 J | C1 n = 0.450 ÷ 60.0 = 7.50 × 10⁻³ mol | A1 ΔH = −12.958 ÷ 7.50 × 10⁻³ = −1730 kJ mol⁻¹
+N: [3] Use bond energies to calculate ΔH, in kJ mol⁻¹, for H₂(g) + Br₂(g) → 2HBr(g). [Bond energies / kJ mol⁻¹: H–H 436, Br–Br 193, H–Br 366] => -103 ~ −103 {436+193-2*366} | C1 bonds broken = 436 + 193 = 629 | C1 bonds formed = 2 × 366 = 732 | A1 629 − 732 = −103 kJ mol⁻¹
 Q: [3] Define the term standard enthalpy change of formation.
 + the enthalpy change when one mole of a compound (substance) is formed :: one mole|1 mol
 + from its elements in their standard states :: elements
@@ -224,8 +224,8 @@ M: Effect of doubling an equation on ΔH :: ΔH is **doubled**
 C: [1] Which expression gives ΔHr from enthalpy changes of combustion? | ΣΔHc(products) − ΣΔHc(reactants) | *ΣΔHc(reactants) − ΣΔHc(products) | ΣΔHc(reactants) + ΣΔHc(products) | ΣΔHc(products) ÷ ΣΔHc(reactants) | With combustion data it is reactants minus products.
 C: [1] Why can the enthalpy change of formation of methane not be measured directly? | Methane is a gas. | The reaction is endothermic. | *Carbon and hydrogen do not react together to give only methane. | Methane does not burn. | The direct reaction does not happen cleanly, so a cycle is used.
 C: [1] What is the enthalpy change of formation of O₂(g) under standard conditions? | −394 kJ mol⁻¹ | −286 kJ mol⁻¹ | *0 kJ mol⁻¹ | +249 kJ mol⁻¹ | It is an element in its standard state.
-N: [3] Calculate ΔH, in kJ mol⁻¹, for C₂H₄(g) + H₂(g) → C₂H₆(g), given ΔHc values: C₂H₄ −1411, H₂ −286, C₂H₆ −1560 kJ mol⁻¹. => -137 ~ −137 {-1411-286+1560} | C1 ΔH = ΣΔHc(reactants) − ΣΔHc(products) | C1 (−1411 − 286) − (−1560) | A1 −137 kJ mol⁻¹
-N: [3] Calculate ΔH, in kJ mol⁻¹, for 2SO₂(g) + O₂(g) → 2SO₃(g), given ΔHf values: SO₂ −297, SO₃ −395 kJ mol⁻¹. => -196 ~ −196 {2*-395-2*-297} | C1 ΔH = ΣΔHf(products) − ΣΔHf(reactants) | C1 2(−395) − 2(−297) | A1 −196 kJ mol⁻¹
+N: [3] Calculate ΔH, in kJ mol⁻¹, for C₃H₆(g) + H₂(g) → C₃H₈(g). [ΔHc / kJ mol⁻¹: C₃H₆ −2058, H₂ −286, C₃H₈ −2219] => -125 ~ −125 {-2058-286+2219} | C1 ΔH = ΣΔHc(reactants) − ΣΔHc(products) | C1 (−2058 − 286) − (−2219) | A1 −125 kJ mol⁻¹
+N: [3] Calculate ΔH, in kJ mol⁻¹, for 4NH₃(g) + 5O₂(g) → 4NO(g) + 6H₂O(g). [ΔHf / kJ mol⁻¹: NH₃(g) −46, NO(g) +90, H₂O(g) −242] => -908 ~ −908 {4*90+6*-242-4*-46} | C1 ΔH = ΣΔHf(products) − ΣΔHf(reactants) | C1 [4(+90) + 6(−242)] − [4(−46)] | A1 −1092 + 184 = −908 kJ mol⁻¹
 N: [3] Calculate the standard enthalpy change of formation of ethanol, in kJ mol⁻¹, from ΔHc values: C −394, H₂ −286, C₂H₅OH −1367 kJ mol⁻¹. => -279 ~ −279 {2*-394+3*-286+1367} | C1 2C + 3H₂ + ½O₂ → C₂H₅OH | C1 [2(−394) + 3(−286)] − (−1367) | A1 −279 kJ mol⁻¹
 Q: [2] State Hess's law.
 + the enthalpy change of a reaction is independent of the route taken :: independent|same & route|path|way
@@ -347,10 +347,10 @@ M: What a Roman numeral in a name shows :: the **oxidation number** of the eleme
 M: Oxidation number of Mn in MnO₄⁻ and Cr in Cr₂O₇²⁻ :: **+7** and **+6**
 M: Rule for balancing with oxidation numbers :: **total increase** in oxidation number = **total decrease**
 M: Balanced equation for MnO₄⁻ and Fe²⁺ in acid :: $\mathrm{MnO_4^- + 5Fe^{2+} + 8H^+ \rightarrow Mn^{2+} + 5Fe^{3+} + 4H_2O}$
-C: [1] What is the oxidation number of sulfur in SO₃²⁻? | +2 | *+4 | +6 | −2 | x + 3(−2) = −2, so x = +4.
+C: [1] Which row shows the oxidation number of sulfur in each species? ⟦SO₃²⁻ ¦ S₂O₃²⁻⟧ | +4 ¦ +4 | *+4 ¦ +2 | +6 ¦ +2 | +2 ¦ +4 | In SO₃²⁻: S + 3(−2) = −2, so +4. In S₂O₃²⁻: 2S + 3(−2) = −2, so +2.
 C: [1] In which reaction does disproportionation take place? | $\mathrm{Mg + 2HCl \rightarrow MgCl_2 + H_2}$ | $\mathrm{NaOH + HCl \rightarrow NaCl + H_2O}$ | *$\mathrm{Cl_2 + H_2O \rightarrow HCl + HClO}$ | $\mathrm{2Na + Cl_2 \rightarrow 2NaCl}$ | Chlorine goes from 0 to −1 and to +1.
 C: [1] In the reaction $\mathrm{Zn + Cu^{2+} \rightarrow Zn^{2+} + Cu}$, which species is the oxidising agent? | Zn | *Cu²⁺ | Zn²⁺ | Cu | Cu²⁺ accepts electrons and is reduced.
-C: [1] What is the formula of sodium chlorate(V)? | NaClO | NaClO₂ | *NaClO₃ | NaClO₄ | Cl is +5: +1 + 5 + 3(−2) = 0.
+C: [1] Chlorine reacts with hot aqueous sodium hydroxide: 3Cl₂ + 6NaOH → 5NaCl + NaClO₃ + 3H₂O. Which row shows the oxidation numbers of chlorine in the products? ⟦NaCl ¦ NaClO₃⟧ | −1 ¦ +3 | *−1 ¦ +5 | +1 ¦ +5 | −1 ¦ +7 | Chlorine disproportionates: from 0 to −1 and to +5.
 C: [1] What is the oxidation number of nitrogen in NH₃? | +3 | 0 | *−3 | −1 | x + 3(+1) = 0.
 Q: [2] Define disproportionation, and state the changes in oxidation number of chlorine in Cl₂ + 2NaOH → NaCl + NaClO + H₂O.
 + the same element is both oxidised and reduced :: oxidised & reduced
@@ -495,10 +495,10 @@ M: Contact process conditions :: about **450 °C**, **just above atmospheric pre
 M: Why 450 °C is used in the Haber process :: a **compromise**: lower temperature gives a better **yield** but too slow a **rate**
 C: [1] Which change increases the value of Kc for an endothermic reaction? | adding a catalyst | increasing the pressure | increasing the concentration of a reactant | *increasing the temperature | Only temperature changes Kc; for an endothermic reaction a rise increases it.
 C: [1] For 2SO₂(g) + O₂(g) ⇌ 2SO₃(g), what is the effect of increasing the pressure? | The equilibrium moves to the left. | *The equilibrium moves to the right. | There is no effect. | Kp increases. | There are fewer moles of gas on the right.
-C: [1] What are the units of Kc for N₂(g) + 3H₂(g) ⇌ 2NH₃(g)? | mol dm⁻³ | mol² dm⁻⁶ | *mol⁻² dm⁶ | no units | (mol dm⁻³)² ÷ (mol dm⁻³)⁴.
-C: [1] Which catalyst is used in the Contact process? | iron | nickel | platinum | *vanadium(V) oxide | V₂O₅ catalyses the oxidation of SO₂.
-N: [3] 2.00 mol of PCl₅ is heated in a 1.00 dm³ vessel: PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). At equilibrium 0.80 mol of Cl₂ is present. Calculate Kc in mol dm⁻³. => 0.533 ~ 0.53 {0.8*0.8/1.2} | C1 equilibrium moles: PCl₅ 1.20, PCl₃ 0.80, Cl₂ 0.80 | C1 Kc = [PCl₃][Cl₂] ÷ [PCl₅] | A1 (0.80 × 0.80) ÷ 1.20 = 0.533 mol dm⁻³
-N: [3] An equilibrium mixture contains 2.0 mol of N₂, 6.0 mol of H₂ and 2.0 mol of NH₃ at a total pressure of 200 atm. Calculate the partial pressure of ammonia in atm. => 40 {2/10*200} | C1 total moles = 10.0 | C1 mole fraction of NH₃ = 0.20 | A1 0.20 × 200 = 40 atm
+C: [1] What are the units of Kc for N₂(g) + 3H₂(g) ⇌ 2NH₃(g)? | mol dm⁻³ | mol² dm⁻⁶ | *mol⁻² dm⁶ | no units | Kc = [NH₃]² ÷ ([N₂][H₂]³), so (mol dm⁻³)² ÷ (mol dm⁻³)⁴.
+C: [1] 3.0 mol of an alcohol, ROH, 2.0 mol of ethanoic acid and 1.0 mol of water are mixed: ROH + CH₃COOH ⇌ CH₃COOR + H₂O. At equilibrium there is 1.2 mol of ester. What is the value of Kc? | 0.55 | 1.0 | *1.8 | 2.6 | At equilibrium: ROH 1.8, acid 0.8, ester 1.2, water 1.0 + 1.2 = 2.2 mol. Kc = (1.2 × 2.2) ÷ (1.8 × 0.8) = 1.8; the volumes cancel.
+N: [3] 1.50 mol of PCl₅ is heated in a 2.00 dm³ vessel: PCl₅(g) ⇌ PCl₃(g) + Cl₂(g). At equilibrium 0.60 mol of Cl₂ is present. Calculate Kc in mol dm⁻³. => 0.2 {(0.6/2)*(0.6/2)/(0.9/2)} | C1 equilibrium moles: PCl₅ 0.90, PCl₃ 0.60, Cl₂ 0.60 | C1 concentrations: 0.45, 0.30, 0.30 mol dm⁻³ | A1 Kc = (0.30 × 0.30) ÷ 0.45 = 0.20 mol dm⁻³
+N: [3] An equilibrium mixture contains 1.5 mol of N₂, 4.5 mol of H₂ and 2.0 mol of NH₃ at a total pressure of 160 atm. Calculate the partial pressure of ammonia, in atm. => 40 {2/8*160} | C1 total moles = 8.0 | C1 mole fraction of NH₃ = 2.0 ÷ 8.0 = 0.25 | A1 0.25 × 160 = 40 atm
 Q: [2] State what is meant by dynamic equilibrium.
 + the rates of the forward and reverse reactions are equal :: rate
 + the concentrations of reactants and products remain constant :: constant|do not change|same concentration|unchang
@@ -621,8 +621,8 @@ M: Indicator for a weak acid–strong alkali titration :: **phenolphthalein**
 M: Indicator for a weak acid–weak alkali titration :: **none suitable**: no sharp pH change
 M: How an indicator is chosen :: its colour change must occur in the **vertical section** of the titration curve
 C: [1] Which species is acting as a Brønsted–Lowry base in NH₃ + H₂O ⇌ NH₄⁺ + OH⁻ (forward reaction)? | H₂O | *NH₃ | NH₄⁺ | OH⁻ only | Ammonia accepts a proton from water.
-C: [1] Which indicator is suitable for titrating ethanoic acid with sodium hydroxide? | methyl orange | *phenolphthalein | universal indicator | none | The vertical section is from about pH 7 to 11.
-C: [1] 0.1 mol dm⁻³ solutions of HCl and CH₃COOH are compared. Which statement is correct? | They have the same pH. | *HCl has the higher electrical conductivity. | CH₃COOH reacts faster with magnesium. | CH₃COOH needs less alkali to neutralise it. | HCl is fully dissociated, so it has more ions.
+C: [1] Ethanoic acid is titrated with aqueous sodium hydroxide. Which row is correct? ⟦approximate pH at equivalence ¦ suitable indicator⟧ | 7 ¦ methyl orange | 5 ¦ methyl orange | *9 ¦ phenolphthalein | 9 ¦ methyl orange | The salt of a weak acid and a strong base is slightly alkaline; the steep section is from about pH 7 to 11.
+C: [1] Separate 0.100 mol dm⁻³ solutions of hydrochloric acid and ethanoic acid are compared. Which statement is correct? | They have the same pH. | *Hydrochloric acid has the higher electrical conductivity. | Ethanoic acid reacts faster with magnesium. | Ethanoic acid needs less alkali to neutralise 25.0 cm³ of it. | HCl is fully dissociated, so it has more ions. Both need the same amount of alkali.
 C: [1] What is the pH at the equivalence point when a strong acid is titrated with a weak alkali? | *below 7 | exactly 7 | above 7 | 14 | The salt of a weak base is slightly acidic.
 Q: [2] State what is meant by a Brønsted–Lowry acid and a Brønsted–Lowry base.
 + an acid is a proton (H⁺) donor :: donor|donat|gives
@@ -716,7 +716,7 @@ M: Two ways to follow a reaction that produces a gas :: collect the gas in a **g
 C: [1] Why does increasing the concentration of a reactant increase the rate of reaction? | The particles have more energy. | The activation energy is lowered. | *There are more particles per unit volume, so effective collisions are more frequent. | The particles move faster. | Concentration changes the frequency of collisions, not their energy.
 C: [1] How is the initial rate found from a concentration–time graph? | from the final concentration | from the area under the curve | *from the gradient of the tangent at t = 0 | from the time taken to finish | The rate is the gradient; the initial rate is at time zero.
 C: [1] What is an effective collision? | any collision between two particles | a collision between two molecules of the same kind | *a collision that leads to a reaction | a collision with the wall of the container | Only collisions with enough energy and the right orientation lead to reaction.
-N: [2] The concentration of a reactant falls from 0.80 mol dm⁻³ to 0.50 mol dm⁻³ in 60 s. Calculate the average rate of reaction in mol dm⁻³ s⁻¹. => 0.005 ~ 0.0050 ~ 5.0e-3 {(0.8-0.5)/60} | C1 change in concentration = 0.30 mol dm⁻³ | A1 0.30 ÷ 60 = 5.0 × 10⁻³ mol dm⁻³ s⁻¹
+N: [2] The concentration of a reactant falls from 0.750 mol dm⁻³ to 0.480 mol dm⁻³ in 45 s. Calculate the average rate of reaction in mol dm⁻³ s⁻¹. => 0.006 ~ 6.0e-3 {(0.75-0.48)/45} | C1 change in concentration = 0.270 mol dm⁻³ | A1 0.270 ÷ 45 = 6.00 × 10⁻³ mol dm⁻³ s⁻¹
 Q: [2] Explain what is meant by an effective collision.
 + a collision that leads to (results in) a reaction :: reaction|react
 + the particles have at least the activation energy (enough energy; correct orientation) :: energy|orientation
@@ -797,7 +797,7 @@ M: Effect of temperature on the activation energy :: **none**
 M: Does the Boltzmann curve touch the energy axis at high energy? :: **no**: there is no maximum energy
 M: Overall effect of raising temperature on effective collisions :: **greater frequency of effective collisions**
 C: [1] What does the area under a Boltzmann distribution curve represent? | the activation energy | the average energy | *the total number of molecules | the rate of reaction | The area is the total number of molecules in the sample.
-C: [1] How does the Boltzmann curve change when the temperature is increased? | The peak is higher and moves left. | The peak is higher and moves right. | *The peak is lower and moves right. | The curve does not change. | The distribution spreads out to higher energies with the same area.
+C: [1] The temperature of a gas is increased. Which row describes the change in its Boltzmann distribution? ⟦height of the peak ¦ position of the peak⟧ | higher ¦ moves to the left | higher ¦ moves to the right | *lower ¦ moves to the right | lower ¦ moves to the left | The area stays the same, so the curve flattens and spreads to higher energies.
 C: [1] What is the main reason for the increase in rate when the temperature rises by 10 °C? | The activation energy decreases. | The molecules are closer together. | *Many more molecules have energy greater than the activation energy. | The enthalpy change increases. | The fraction of molecules above the activation energy rises sharply.
 C: [1] What is the activation energy? | the energy released in a reaction | the average energy of the molecules | *the minimum energy needed for a collision to be effective | the energy of the products | It is the minimum energy for an effective collision.
 Q: [1] Define the term activation energy.
@@ -887,8 +887,8 @@ M: Example of a heterogeneous catalyst :: **iron** in the Haber process (or V₂
 M: Why a solid catalyst is finely divided :: to give a **large surface area**
 M: Economic benefit of a catalyst :: reactions run at **lower temperature**, saving **energy** (cost)
 C: [1] How does a catalyst increase the rate of a reaction? | It increases the energy of the molecules. | It increases the enthalpy change. | *It provides a different mechanism with a lower activation energy. | It moves the equilibrium to the right. | The alternative route has a lower activation energy.
-C: [1] What happens to the Boltzmann distribution curve when a catalyst is added at constant temperature? | The peak moves to the right. | The peak moves to the left. | The area increases. | *It does not change. | Only the position of the activation energy changes.
-C: [1] Which is an example of heterogeneous catalysis? | H⁺(aq) in esterification | an enzyme in solution | *iron in the Haber process | acid in the hydrolysis of an ester | Solid iron catalyses a reaction between gases.
+C: [1] A catalyst is added to a reaction at constant temperature. Which row is correct? ⟦Boltzmann distribution ¦ proportion of molecules with energy above Ea⟧ | moves to the right ¦ increases | moves to the left ¦ increases | *does not change ¦ increases | does not change ¦ stays the same | The distribution depends only on temperature; the activation energy marked on it moves to the left.
+C: [1] Which reactions involve heterogeneous catalysis? §1 H⁺(aq) in the hydrolysis of an ester §2 iron in the Haber process §3 a catalytic converter removing CO and NO | 1, 2 and 3 | 1 and 2 only | 1 and 3 only | *2 and 3 only | A heterogeneous catalyst is in a different phase from the reactants. H⁺(aq) and the ester are in the same phase.
 C: [1] Which quantity is changed by a catalyst? | ΔH | Kc | the yield at equilibrium | *the activation energy | The catalysed route has a lower activation energy.
 Q: [2] Explain how a catalyst increases the rate of a reaction.
 + it provides a different mechanism (alternative route) :: mechanism|route|pathway
