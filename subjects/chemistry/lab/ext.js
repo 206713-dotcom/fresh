@@ -279,8 +279,8 @@ function evolve(c,g,mol){if(!(mol>0))return;const s=c.state;s.gas=s.gas||{};s.ga
 
 /* ---------- observations ---------- */
 let toastQ=[];
-function note(it,msg){if(!msg)return;const s=it.state;s.log=s.log||[];const t=now();
-  if(s.log.some(l=>l.m===msg&&t-l.t<9000))return;s.log.push({t,m:msg});if(s.log.length>8)s.log.shift();toastQ.push(msg);}
+function note(it,msg,eq){if(!msg&&!eq)return;msg=msg||'';const s=it.state;s.log=s.log||[];const t=now();
+  if(s.log.some(l=>l.m===msg&&(l.eq||'')===(eq||'')&&t-l.t<9000))return;s.log.push(eq?{t,m:msg,eq}:{t,m:msg});if(s.log.length>8)s.log.shift();if(eq){s.eq=eq;s.eqT=t;}toastQ.push(eq?(msg?msg+'  ➜  '+eq:eq):msg);}
 function flushNotes(){if(!toastQ.length)return;toast(toastQ[toastQ.length-1]);toastQ=[];}
 
 /* ---------- reaction rules ---------- */
@@ -303,7 +303,8 @@ function applyRx(it,r,x,E){const M0=contentsMass(it);let gas=0;
   it.state.made=it.state.made||{};for(const q in r.p||{}){const C=CHEM[q],n=r.p[q]*x;it.state.made[q]=1;if(C&&C.st==='g'){evolve(it,q,n);gas+=n*gasM(q);}else give(it,q,n);}
   if(r.dh)addHeat(it,-r.dh*1000*x);
   const M1=contentsMass(it),L=loose(it);L.m=(L.m||0)+(M0-gas+(r.dm||0)*x-M1);
-  const o=typeof r.obs==='function'?r.obs(E,x):r.obs;if(o)note(it,o);cleanup(it);}
+  const o=typeof r.obs==='function'?r.obs(E,x):r.obs,q=typeof r.eq==='function'?r.eq(E,x):r.eq;
+  if(o)note(it,o,q);else if(q&&!it.state.eqSeen?.[r.id]){(it.state.eqSeen=it.state.eqSeen||{})[r.id]=1;if(x>1e-6)note(it,'',q);}cleanup(it);}
 function react(it,dt=0){if(!it||!it.contents?.length)return false;let any=false;
   const inst=()=>{for(let p=0;p<18;p++){let f=false;for(const r of RX)if(!r.rate&&!r.note&&runRule(it,r,0))f=true;if(!f)break;any=true;}};
   inst();if(dt>0){let k=false;for(const r of RX)if(r.rate&&runRule(it,r,dt))k=true;if(k){any=true;inst();}
@@ -506,7 +507,7 @@ function electrolysis(dt){lastCurrent=0;const pp=items.find(p=>p.type==='powerpa
       if(X==='Cl'){take(c,'Cl',ne);evolve(c,'cl2',ne/2);obsA='Bubbles of pale green chlorine at the anode (it bleaches damp litmus).';}
       else if(X){take(c,X,ne);give(c,X==='Br'?'Br2':'I2',ne/2);obsA=X==='Br'?'Orange-brown bromine forms around the anode.':'Brown iodine forms around the anode.';}
       else{give(c,'H',ne);evolve(c,'o2',ne/4);obsA='Bubbles of oxygen at the anode.';}}}
-  note(c,obsC);note(c,obsA);react(c,0);cleanup(c);return true;}
+  const hq=window.LabXE?.half?.(obsC,obsA)||[];note(c,obsC,hq[0]);note(c,obsA,hq[1]);react(c,0);cleanup(c);return true;}
 
 /* ---------- gas and probe tests ---------- */
 function gasNear(it){const {w,h}=dims(it),x0=it.x-w/2-8,x1=it.x+w/2+8,y0=it.y-h-8,y1=it.y+8;let best=null;
@@ -691,8 +692,11 @@ analyse=function(it){const key=JSON.stringify(it.contents||[]),hit=aCache.get(it
     else if(Vaq>0)cols.push([ION[k].col,ION[k].tm*n/Vl]);}
   const pH=Vaq>0?solvePH({V:Vl,...sp}):null;
   if(pH!=null)inds.forEach(([ind,v])=>{const c=indColour(ind,pH);if(c)cols.push([c,700*v/Vaq]);});
-  const mix=(list,base)=>{let W=1,r=base[0],g=base[1],b=base[2];list.forEach(([c,w])=>{const q=hex2rgb(c);r+=q[0]*w;g+=q[1]*w;b+=q[2]*w;W+=w;});
-    const s=W-1;return `rgba(${Math.round(r/W)},${Math.round(g/W)},${Math.round(b/W)},${(0.34+0.56*s/(1+s)).toFixed(2)})`;};
+  const mix=(list,base)=>{let s=0,r=0,g=0,b=0;list.forEach(([c,w])=>{if(!(w>0))return;const q=hex2rgb(c);r+=q[0]*w;g+=q[1]*w;b+=q[2]*w;s+=w;});
+    if(!(s>0))return `rgba(${base[0]},${base[1]},${base[2]},0.34)`;
+    /* true colour of what is dissolved: mix the coloured species by weight, then only a trace of the glass tint for very dilute solutions */
+    const f=1-Math.exp(-s*3);r/=s;g/=s;b/=s;const k=0.15+0.85*f;
+    return `rgba(${Math.round(base[0]+(r-base[0])*k)},${Math.round(base[1]+(g-base[1])*k)},${Math.round(base[2]+(b-base[2])*k)},${(0.5+0.48*f).toFixed(2)})`;};
   let cloud=0,cloudCol=null;if(ppts.length&&Vaq+Vorg>0){let W=0,r=0,g=0,b=0;ppts.forEach(e=>{const C=CHEM[e.c],c=(e.a/C.M)/((Vaq+Vorg)/1000);W+=c;const q=hex2rgb(C.col);r+=q[0]*c;g+=q[1]*c;b+=q[2]*c;});
     cloud=Math.min(0.92,1-Math.exp(-W*45));cloudCol=`rgb(${Math.round(r/W)},${Math.round(g/W)},${Math.round(b/W)})`;}
   const res={Vaq,Vorg,V:Vaq+Vorg,mass,pH,solids,ppts,dissolved,inds,aqCol:mix(cols,[205,226,242]),absorb:0.03*cols.reduce((s,c)=>s+c[1],0),cloud,cloudCol,
@@ -743,7 +747,7 @@ const fmtSpecies=(k,n)=>`<div class="crow"><span>${esc(ionName(k))}</span><span>
 contentsHTML=function(it){const A=analyse(it),cs=(it.contents||[]).filter(e=>e.c!=='_ions'),L=looseOf(it),T=it.state.temp??RT;let h='';
   const log=(it.state.log||[]).slice(-4).reverse();
   h+=`<div class="i-sec"><div class="i-lab">Temperature</div><p><b style="font-family:var(--f-num)">${T.toFixed(1)} °C</b>${it.state.boil>now()?' · boiling':''}</p></div>`;
-  if(log.length)h+=`<div class="i-sec"><div class="i-lab">What you see</div>${log.map((l,i)=>`<p${i?' class="tip"':''}>${esc(l.m)}</p>`).join('')}</div>`;
+  if(log.length)h+=`<div class="i-sec"><div class="i-lab">What you see</div>${log.map((l,i)=>`<p${i?' class="tip"':''}>${esc(l.m)}${l.eq?`<span class="x-eq">${esc(l.eq)}</span>`:''}</p>`).join('')}</div>`;
   h+=`<div class="i-sec"><div class="i-lab">Contents</div>`;
   if(!cs.length&&!(L&&Object.keys(L.ions).length))return h+`<p class="muted">Empty. Drag a chemical from the Chemicals tab onto it, or select it and tap a chemical.</p></div>`;
   h+=`<div class="clist">${cs.map(e=>{const C=CHEM[e.c];const dis=C.st==='s'&&A.dissolved.some(x=>x.c===e.c);
@@ -838,7 +842,7 @@ svg.addEventListener('pointerup',()=>{const d=downInfo;downInfo=null;if(!d)retur
   const st=document.createElement('style');st.textContent=`.bub{transform-box:fill-box;animation:bub 1.1s linear infinite}@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-26px);opacity:0}}
   .steam path{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.5;stroke-linecap:round;animation:stm 1.6s ease-in-out infinite alternate}@keyframes stm{from{opacity:.15}to{opacity:.6}}
   @media (prefers-reduced-motion:reduce){.bub,.steam path{animation:none}}`;document.head.appendChild(st);}
-window.LabX={react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
+window.LabX={ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
 
 }catch(e){console.error('Lab extension failed',e);}
 

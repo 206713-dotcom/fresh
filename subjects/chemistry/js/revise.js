@@ -62,13 +62,13 @@
 
   /* ================= question cards (used by the window and by "More example questions") ================= */
   const REG = new Map(), PP = new Map();
-  const itemsOf = (L, rec) => { const out = []; if (!rec) return out; rec.c.forEach((q, i) => out.push({ src: L.id, k: 'c', i, q })); rec.n.forEach((q, i) => out.push({ src: L.id, k: 'n', i, q })); rec.q.forEach((q, i) => out.push({ src: L.id, k: 'q', i, q })); return out; };
+  const itemsOf = (L, rec) => { const out = []; if (!rec) return out; rec.c.forEach((q, i) => out.push({ src: L.id, k: 'c', i, q })); rec.n.forEach((q, i) => out.push({ src: L.id, k: 'n', i, q })); rec.q.forEach((q, i) => out.push({ src: L.id, k: 'q', i, q })); ((window.QDiagrams || {})[L.id] || []).forEach((q, i) => out.push({ src: L.id, k: 'd', i, q })); return out; };
   const ltItems = () => ((window.LevelTest || {}).Q || []).map((q, i) => ({ src: q.lec, k: 'lt', i, q })).filter(x => GC.BY[x.src]);
   function card(it, tag) {
-    const L = GC.BY[it.src], q = it.q, mc = it.k === 'c' || (it.k === 'lt' && q.o), marks = it.k === 'n' || it.k === 'q' ? q.k : 1;
+    const L = GC.BY[it.src], q = it.q, mc = it.k === 'c' || (it.k === 'lt' && q.o), marks = it.k === 'n' || it.k === 'q' || it.k === 'd' ? q.k : 1;
     REG.set(it.src + '|' + it.k + '|' + it.i, it);
     const src = `<a class="q-src" href="#${L.id}" style="${hue(L)}">${tag ? `<b>${esc(tag)}</b>` : ''}${L.stage.label} ${L.code} · ${esc(L.title)}</a>`;
-    const body = mc ? `<div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${il(o)}</button>`).join('')}</div>`
+    const body = it.k === 'd' ? (window.QDiagram ? QDiagram.render(it) : '') : mc ? `<div class="opts">${q.o.map((o, k) => `<button type="button" data-o="${k}">${il(o)}</button>`).join('')}</div>`
       : it.k === 'q' ? `<textarea aria-label="Your answer" placeholder="Write your answer, then have it marked."></textarea><div class="q-in"><button type="button" class="btn small" data-rv="mark">Mark my answer</button><button type="button" class="chip" data-rv="model">Show mark scheme</button></div>`
         : `<div class="q-in"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Your answer, as a number" placeholder="your answer${q.u ? ' in ' + esc(q.u) : ''}"><button type="button" class="btn small" data-rv="check">Check</button><button type="button" class="chip" data-rv="work">Show working</button></div>`;
     return `<div class="q xq" data-src="${it.src}" data-k="${it.k}" data-i="${it.i}">${src}<div class="q-top"><p>${il(q.q)}</p><i>${plural(marks, 'mark')}</i></div>${body}<div class="fb" hidden></div></div>`;
@@ -84,6 +84,10 @@
       if (isNaN(GC.num(v))) { note('Type a number first, for example 0.25 or 2.4 × 10^3.'); return; }
       if (it.k === 'n') { const u = GC.num(v); ok = q.a.some(x => { const w = GC.num(x); return Math.abs(u - w) <= Math.abs(w) * 0.011 + 1e-12; }); } else ok = window.LevelTest.isRight(q, v);
       inp.readOnly = true; act.disabled = true; act.textContent = 'Saved ✓'; }
+    else if (it.k === 'd' && a === 'dreset') { QDiagram.reset(el, it); return; }
+    else if (it.k === 'd' && a === 'dcheck') { if (!QDiagram.placed(el)) { note('Drag the cards into place first.'); return; }
+      const r = QDiagram.grade(el, it); ok = r.ok; el.dataset.pts = r.bits.join(''); el.dataset.score = r.score; el.classList.add('dg-locked');
+      act.disabled = true; act.textContent = 'Saved ✓'; const rs = $('[data-rv="dreset"]', el); if (rs) rs.remove(); }
     else if (a === 'mark' && it.k === 'q') { const ta = $('textarea', el), txt = ta.value.trim(); if (!txt) { note('Write your answer first.'); return; }
       const hits = q.p.map(p => GC.hit(GC.norm(txt), p[1])); ok = Math.min(q.k, hits.filter(Boolean).length) === q.k; el.dataset.pts = hits.map(h => h ? 1 : 0).join('');
       ta.readOnly = true; act.disabled = true; act.textContent = 'Saved ✓'; }
@@ -96,6 +100,14 @@
     const q = it.q, fb = $('.fb', el), o = e.target.closest('[data-o]'), act = e.target.closest('[data-rv]'), a = act && act.dataset.rv;
     const show = (cls, h) => { fb.hidden = false; fb.className = 'fb' + (cls ? ' ' + cls : ''); fb.innerHTML = h; };
     let ok = null, seen = false;
+    if (it.k === 'd') {
+      if (a === 'dreset') { QDiagram.reset(el, it); fb.hidden = true; delete el.dataset.res; const b = $('[data-rv="dcheck"]', el); if (b) b.disabled = false; return; }
+      if (a !== 'dcheck') return;
+      if (!QDiagram.placed(el)) { show('', 'Drag the cards into place first.'); return; }
+      const r = QDiagram.grade(el, it); ok = r.ok; el.dataset.pts = r.bits.join(''); el.dataset.score = r.score; act.disabled = true;
+      show(ok ? 'ok' : r.score ? '' : 'no', QDiagram.show(el, it, r)); if (ok) reward(it, 3, 'Correct diagram question');
+      answer(it.src, 'd' + it.i, ok); el.dataset.res = ok ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); return;
+    }
     if (o && !o.disabled) {
       const pick = +o.dataset.o; ok = pick === q.a; $$('.opts button', el).forEach((b, k) => { b.disabled = true; if (k === q.a) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
       show(ok ? 'ok' : 'no', `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${il(it.k === 'lt' ? q.w : q.y)}`); if (ok) reward(it, 3, 'Correct quiz answer');
@@ -281,7 +293,8 @@
     const ids = new Set([L.id].concat(sibs.map(l => l.id))), lt = ltItems().filter(x => ids.has(x.src)).slice(0, 5);
     const rec = G[S.id][L.id], own = rec && rec.base ? itemsOf(L, rec).filter(it => it.i >= rec.base[it.k]) : [];
     const mixed = []; { const by = { c: own.filter(x => x.k === 'c'), n: own.filter(x => x.k === 'n'), q: own.filter(x => x.k === 'q') }; while (mixed.length < own.length) ['c', 'c', 'n', 'q'].forEach(k => { if (by[k].length) mixed.push(by[k].shift()); }); }
-    const groups = [];
+    const groups = [], dgs = ((window.QDiagrams || {})[L.id] || []).map((q, i) => ({ src: L.id, k: 'd', i, q }));
+    if (dgs.length) groups.push({ short: 'diagrams', h: `Diagram questions: ${L.title}`, sub: 'Drag and drop, like the diagram questions on the exam papers. Press Check to mark it.', q: dgs });
     if (mixed.length) groups.push({ short: 'exam practice', h: `Exam practice: ${L.title}`, sub: 'Past-paper style questions on this lecture: multiple choice, calculations and written answers, marked here on your device.', q: mixed });
     if (direct.length) groups.push({ short: 'past papers', h: 'From past papers', sub: 'Real olympiad questions on this lecture, remade with new numbers. Easiest first.', pp: direct });
     if (topic.length) groups.push({ short: 'this topic', h: `More from Topic ${T.n}: ${T.title}`, sub: 'Exam-style questions from the other lectures in this topic, marked here on your device.', q: topic });
