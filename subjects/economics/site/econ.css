@@ -137,3 +137,68 @@
 @media (max-width: 760px) { .ai-card { grid-template-columns: 44px minmax(0, 1fr); } .ai-ico { width: 44px; height: 44px; } .ai-act { grid-column: 1 / -1; justify-items: start; text-align: left; } .wr-ao div { grid-template-columns: 90px minmax(0, 1fr) 40px; } }
 .bar .tool-practice.is-on, .bar .tool-practice[aria-current] { background: #132c27 !important; color: #e4eeb2 !important; box-shadow: 0 0 0 2px #e4eeb2 inset; }
 #prPaper a { display: inline-flex; align-items: center; }
+
+/* ---------- tools from the old workspace, inside this site ---------- */
+.tool-group { margin-top: 22px; } .tool-group h2 { font: 400 24px/1.2 var(--display); margin: 0 0 10px; }
+.tool-page { max-width: 1400px; }
+.tool-head { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin: 10px 0 12px; }
+.tool-head h1 { font: 400 30px/1.15 var(--display); margin: 0; }
+.tool-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-jump .chip.is-on { background: var(--fresh, #203e32); color: #e4eeb2; border-color: transparent; }
+.tool-wrap { padding: 0; overflow: hidden; border-radius: 18px; }
+.tool-frame { display: block; width: 100%; height: calc(100vh - 190px); min-height: 520px; border: 0; background: #fff; }
+.vid-frame { padding: 0; overflow: hidden; border-radius: 16px; margin: 14px 0; background: #08111f; }
+.vid-frame iframe { display: block; width: 100%; height: min(78vh, 640px); border: 0; }
+@media (max-width: 760px) { .tool-frame { height: calc(100vh - 170px); } .vid-frame iframe { height: 72vh; } }
+
+/* ---------- flashcards: the Biology study card, plus a progress gallery ---------- */
+.fcx .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #c7cfc5; }
+.fcx .dot.learning { background: #e0a43a; } .fcx .dot.mastered { background: #3f8f5f; } .fcx .dot.due { background: #d64545; }
+.fcx-progress { padding: 18px; display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.4fr); gap: 20px; align-items: start; }
+.fcx-sum { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; }
+.fcx-sum .ring { width: 96px; height: 96px; } .fcx-sum .ring b { font-size: 26px; }
+.fcx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.fcx-stats div { display: grid; } .fcx-stats b { font: 400 24px/1.1 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; } .fcx-stats span { font: 400 13px var(--display); color: var(--ink-3); }
+.fcx-note { grid-column: 1 / -1; font: 400 14px/1.5 var(--body); color: var(--ink-2); margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fcx-decks { display: grid; gap: 6px; }
+.fcx-deck { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(80px, 1fr) auto; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 1px solid transparent; background: none; text-align: left; cursor: pointer; font-family: var(--display); }
+.fcx-deck:hover, .fcx-deck.is-on { background: #f6f9e8; border-color: var(--line); }
+.fcx-dn { display: grid; min-width: 0; } .fcx-dn b { font: 600 13.5px var(--display); color: var(--hue); } .fcx-dn small { font: 400 12.5px var(--display); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fcx-bar { display: flex; height: 9px; border-radius: 99px; overflow: hidden; background: #e7ece2; }
+.fcx-bar i { display: block; height: 100%; transition: width .5s ease; } .fcx-bar .m { background: #3f8f5f; } .fcx-bar .l { background: #e0a43a; }
+.fcx-dc { font: 500 12.5px var(--display); color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; } .fcx-dc em { font-style: normal; color: #c0392b; }
+.fcx-how { margin: 14px 0; } .fcx-how summary { cursor: pointer; font: 600 12px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.fcx-how ol { list-style: none; counter-reset: h; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.fcx-how li { counter-increment: h; padding: 10px 12px 10px 44px; position: relative; border: 1px dashed var(--line); border-radius: 12px; background: #fff; font: 400 14.5px/1.45 var(--body); color: var(--ink-2); }
+.fcx-how li::before { content: counter(h); position: absolute; left: 12px; top: 9px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--fresh, #203e32); color: #fff; font: 600 12px var(--display); }
+.fcx-study { padding: 18px; display: grid; gap: 14px; justify-items: center; }
+.fcx-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; width: 100%; }
+.fcx-count { font: 400 14px var(--display); color: var(--ink-3); }
+.fcx-stage { display: grid; gap: 14px; justify-items: center; width: 100%; }
+.fcx-big { width: min(560px, 100%); min-height: 260px; padding: 28px 26px; border-radius: 24px; border: 1px solid rgba(255, 255, 255, .06); cursor: pointer; display: grid; gap: 14px; place-content: center; text-align: center; color: #f6efd8; background: radial-gradient(120% 90% at 80% 0%, rgba(63, 143, 95, .45), rgba(63, 143, 95, 0) 60%), linear-gradient(160deg, #1d3b30, #0f221c); box-shadow: 0 24px 40px -24px rgba(19, 44, 39, .7); transition: transform .35s ease; }
+.fcx-big:hover { transform: translateY(-2px); }
+.fcx-big.is-back { background: radial-gradient(120% 90% at 0% 0%, rgba(201, 154, 30, .35), rgba(201, 154, 30, 0) 60%), linear-gradient(160deg, #22382c, #10251f); animation: fcxFlip .4s ease; }
+@keyframes fcxFlip { from { transform: rotateY(90deg); } to { transform: rotateY(0); } }
+.fcx-big small { font: 700 12px var(--display); letter-spacing: .16em; color: #e4eeb2; } .fcx-big.is-back small:first-child { color: #f6bb83; }
+.fcx-big p { margin: 0; font: 500 21px/1.45 var(--display); color: #fff; }
+.fcx-big .fcx-meta { font: 400 12.5px var(--display); color: rgba(246, 239, 216, .7); }
+.fcx-big .fcx-hint { font-weight: 400; letter-spacing: 0; color: rgba(246, 239, 216, .55); }
+.fcx-rate { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.fcx-r { height: 38px; padding: 0 16px; border-radius: 999px; font: 600 14px var(--display); cursor: pointer; border: 1px solid; background: #fff; }
+.fcx-r.again { color: #c0392b; border-color: #f0b6ae; background: #fdf0ee; } .fcx-r.hard { color: #a86a10; border-color: #efd3a1; background: #fdf6e8; }
+.fcx-r.good { color: #2f7a4e; border-color: #b6dcc2; background: #eef8f1; } .fcx-r.easy { color: #2c6aa0; border-color: #b6d2ea; background: #eef5fb; }
+.fcx-empty { text-align: center; padding: 30px; } .fcx-empty b { font: 500 18px var(--display); } .fcx-empty p { color: var(--ink-3); }
+.fcx-gallery { margin-top: 24px; } .fcx-gallery header { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.fcx-gallery h2 { font: 400 26px var(--display); margin: 0; } .fcx-gallery .fcx-row { width: auto; }
+.fcx-gallery input[type=search] { height: 38px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: 400 14.5px var(--display); background: #fff; }
+.fcx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.fcx-tile { position: relative; min-height: 132px; padding: 14px; border-radius: 16px; background: #fff; border: 1px solid var(--line); border-top: 4px solid #c7cfc5; display: grid; gap: 6px; align-content: start; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.fcx-tile:hover { transform: translateY(-2px); box-shadow: 0 12px 22px -16px rgba(19, 44, 39, .5); }
+.fcx-tile.learning { border-top-color: #e0a43a; background: linear-gradient(180deg, #fffaf0, #fff 60%); } .fcx-tile.mastered { border-top-color: #3f8f5f; background: linear-gradient(180deg, #f1f8f2, #fff 60%); }
+.fcx-tag { font: 600 11px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.fcx-tile b { font: 500 16px/1.35 var(--display); color: var(--ink); }
+.fcx-tile .fcx-back { display: none; font: 400 14px/1.5 var(--body); color: var(--ink-2); }
+.fcx-tile.is-flip .fcx-back { display: block; } .fcx-tile.is-flip { background: #fffdf3; }
+.fcx-tile small { font: 400 12px var(--display); color: var(--ink-3); margin-top: auto; }
+@media (max-width: 860px) { .fcx-progress { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .fcx-deck { grid-template-columns: minmax(0, 1fr) auto; } .fcx-bar { grid-column: 1 / -1; grid-row: 2; } .fcx-big p { font-size: 18px; } }

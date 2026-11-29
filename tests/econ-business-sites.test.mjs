@@ -103,3 +103,28 @@ test('every lesson-practice case is an unchanged copy of a Paper 1 case', () => 
     }
   }
 });
+
+test('the old workspaces only open inside the new sites', () => {
+  for (const [page, site] of [['subjects/business/Business.html', 'business'], ['subjects/business/index.html', 'business'], ['subjects/business/legacy.html', 'business'], ['subjects/economics.html', 'economics'], ['subjects/economics-games.html', 'games']]) {
+    const html = read(page), head = html.slice(html.indexOf('<head'), html.indexOf('<head') + 200);
+    assert.ok(head.includes('fresh-embed.js?v=') && head.includes(`data-site="${site}"`), `${page} loads the embed guard first`);
+  }
+  const guard = read('subjects/fresh-embed.js');
+  assert.match(guard, /location\.replace\(target\(\)\)/, 'opened directly, an old page goes to the new site');
+  for (const f of ['subjects/economics/site/app.js', 'subjects/business/learn/site/app.js']) {
+    const src = read(f);
+    assert.doesNotMatch(src, /\$\{APP\}|APP \+ '/, `${f} has no links out to the old workspace`);
+    assert.match(src, /function vTool\(/, `${f} shows old tools inside the site`);
+  }
+});
+
+test('flashcards use the Fresh Biology spacing rules', async () => {
+  const src = read('subjects/fresh-cards.js'), bio = read('subjects/biology/src/state.js');
+  const ctx = { window: {}, localStorage: { getItem: () => null, setItem() {} } }; ctx.window = ctx; vm.createContext(ctx); vm.runInContext(src, ctx);
+  const ours = ctx.FreshCards.schedule;
+  const { schedule: theirs } = await import(new URL('../subjects/biology/src/state.js', import.meta.url));
+  let a, b; const now = 1e12;
+  for (const r of ['Good', 'Easy', 'Hard', 'Again', 'Good', 'Easy']) { a = ours(a, r, now); b = theirs(b, r, now); assert.equal(a.days, b.days, r); assert.equal(a.due, b.due, r); }
+  assert.ok(bio.includes('export function schedule'));
+  for (const f of ['subjects/economics/index.html', 'subjects/business/learn/index.html']) assert.match(read(f), /fresh-cards\.js\?v=\d+/, `${f} loads the flashcards`);
+});

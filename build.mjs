@@ -28,7 +28,7 @@ const subjectsDir = path.join(root, "subjects");
 const distSubjects = path.join(dist, "subjects");
 mkdirSync(distSubjects, { recursive: true });
 for (const f of readdirSync(subjectsDir)) {
-  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css"].includes(f)) {
+  if (f.endsWith(".html") || ["fresh-home-link.css", "science.css", "science-loading.css", "science-loading.js", "study-tracks.css", "fresh-embed.js", "fresh-cards.js"].includes(f)) {
     cpSync(path.join(subjectsDir, f), path.join(distSubjects, f));
   }
 }
@@ -66,7 +66,7 @@ if (existsSync(compatAssets)) {
 const businessDir = path.join(subjectsDir, "business");
 const distBusiness = path.join(distSubjects, "business");
 mkdirSync(distBusiness, { recursive: true });
-for (const f of ["Business.html", "index.html", "404.html", "legacy.html", "style.css", "site.css"]) {
+for (const f of ["Business.html", "video.html", "index.html", "404.html", "legacy.html", "style.css", "site.css"]) {
   const src = path.join(businessDir, f);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, f));
 }

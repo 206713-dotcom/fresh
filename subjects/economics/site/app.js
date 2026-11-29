@@ -131,7 +131,7 @@
     $('#hmPractice').insertAdjacentHTML('beforebegin', EconPractice.panelHtml()); EconPractice.mountPanel($('.hm-practice')); hmWritten();
     labMount(); filmMount(); hmQuestion(); hmTerm(); homeProgress();
   }
-  const TOOLS = [['#practice', 'Exam practice', 'Every Paper 1 and Paper 2 question, marked here on your device by the local AI.'], [APP + '#revision-papers', 'Mock papers', 'Full Paper 1 and Paper 2 mocks under timed conditions.'], [APP + '#revision-checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], [APP + '#revision', 'Revision tools', 'Topic notes, quizzes and corrections.'], [GAMES, 'Games', 'Economics revision games.'], [APP + '#progress', 'Your progress', 'Saved answers and mock results from the workspace.']];
+  const TOOLS = [['#practice', 'Exam practice', 'Every Paper 1 and Paper 2 question, marked here on your device by the local AI.'], ['#tool/revision-papers', 'Mock papers', 'Full Paper 1 and Paper 2 mocks under timed conditions.'], ['#tool/revision-checklist', 'Checklist', 'Rate every syllabus point and see what to revise next.'], ['#tool/revision', 'Revision tools', 'Topic notes, quizzes and corrections.'], ['#tool/games', 'Games', 'Economics revision games.'], ['#tool/progress', 'Your progress', 'Saved answers and mock results from the workspace.']];
   function homeProgress() {
     const last = BY[store.get('econ.last', '')];
     $('#hmResume').innerHTML = last ? `<div class="resume panel"><div><span class="kicker">Carry on where you stopped</span><b>Chapter ${last.topic.n} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lesson ${ARROW}</a></div>` : '';
@@ -215,7 +215,7 @@
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prMode"><button type="button" data-v="w">Written · Paper 2</button><button type="button" data-v="m">Multiple choice · Paper 1</button></span><span class="quiz-score" id="prCount"></span></div>
       <div class="quiz-top"><span class="seg" id="prCh">${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}">Ch ${T.n}</button>`).join('')}</span><select id="prTopic" class="pr-select" aria-label="Topic"></select><span class="seg" id="prMarks"></span></div>
-      <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="${APP}#revision-papers">Full mock papers in the workspace ${ARROW}</a></div></div>`;
+      <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-papers">Full mock papers in the workspace ${ARROW}</a></div></div>`;
     $('#prAi').innerHTML = EconPractice.panelHtml(); cleanups.push(EconPractice.mountPanel($('#prAi')));
     loadQuestions().then(Q => {
       const W = WRITTEN(Q), M = MCQ(Q); let list = [], page = 0;
@@ -243,6 +243,35 @@
       draw();
     }).catch(() => { $('#prList').innerHTML = '<p class="def-wait">The question bank did not load. Check your connection.</p>'; });
   }
+
+  /* ---------- tools from the old workspace, running inside this site ---------- */
+  const TOOLBOX = [
+    ['Your progress', [['progress', 'My progress', 'Marks, saved answers, weak topics and mock history.', 1], ['revision-checklist', 'Syllabus checklist', 'Rate every syllabus point and see what to revise next.', 1], ['flashcard-review', 'Flashcard review', 'Spaced review of every deck with ratings.', 0]]],
+    ['Revision tools', [['revision', 'Revision tools', 'All the revision tools in one place.', 1], ['revision-topics', 'Topic notes and quizzes', 'Read a summary, then answer questions on it.', 0], ['revision-diagrams', 'Diagram practice', 'Label axes, shift curves and mark the changes.', 1], ['revision-examples', 'Compare sample answers', 'See how written answers earn their marks.', 0]]],
+    ['Exams', [['revision-test', 'Test builder and mocks', 'Build a custom test or sit a full original mock.', 1], ['revision-papers', 'Past papers', 'Cambridge past papers and specimen materials.', 1], ['revision-corrections', 'Mock corrections', 'Review missed marks and redo answers.', 0], ['revision-mistakes', 'Mistakes log', 'Retry the questions you missed.', 0], ['revision-writing', 'Written-answer review', 'Get a mark and feedback for any answer you write.', 0]]],
+    ['Games', [['games', 'Economics games', 'Revision games, missions and a campaign.', 1]]],
+  ];
+  const toolSrc = rest => rest === 'games' || rest.startsWith('games') ? '../economics-games.html#games' : '../economics.html#' + rest;
+  const toolInfo = rest => TOOLBOX.flatMap(g => g[1]).find(t => rest === t[0] || rest.startsWith(t[0] + '&') || rest.startsWith(t[0] + '/')) || null;
+  function vTools() {
+    document.title = 'Tools · Fresh Economics';
+    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1><p>Everything else for revision: progress, checklists, mocks, reviews and games. They all open here, inside this site.</p></header>
+      ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
+  }
+  let toolFrame = null;
+  function vTool(rest) {
+    const t = toolInfo(rest) || [rest, 'Tool', ''];
+    document.title = `${t[1]} · Fresh Economics`;
+    view.innerHTML = `<div class="page tool-page">${crumbs([['#economics', 'Economics'], ['#tools', 'Tools'], ['', t[1]]])}<div class="tool-head"><h1>${esc(t[1])}</h1><div class="tool-jump">${TOOLBOX.flatMap(g => g[1]).filter(x => x[3]).map(x => `<a class="chip${x === t ? ' is-on' : ''}" href="#tool/${x[0]}">${esc(x[1])}</a>`).join('')}</div></div><div class="tool-wrap panel"><iframe class="tool-frame" src="${esc(toolSrc(rest))}" title="${esc(t[1])}" allow="autoplay; fullscreen; clipboard-write"></iframe></div></div>`;
+    toolFrame = $('.tool-frame', view);
+  }
+  addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.type === 'fresh-embed-nav' && toolFrame && e.source === toolFrame.contentWindow) {
+      const h = e.data.site === 'games' ? '#tool/games' : '#tool/' + (decodeURIComponent((e.data.hash || '').slice(1)) || 'progress');
+      if (h && location.hash !== h) { try { history.replaceState(null, '', h); } catch (er) { } const t = toolInfo(h.slice(6)); if (t) { document.title = `${t[1]} · Fresh Economics`; const h1 = $('.tool-head h1', view); if (h1) h1.textContent = t[1]; $$('.tool-jump a', view).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#tool/' + t[0])); } }
+    }
+  });
   function vModels() { document.title = 'Live models · Fresh Economics'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models, together on one page. Each one turns a diagram from the notes into something you can move.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
   function vFilms() { document.title = 'Films · Fresh Economics'; view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>Short animated films, drawn live so you can scrub through them. The captions are real text, and the full script is underneath.</p></header><div class="films-grid">${Films.names.map(n => `<div><div data-film="${n}"></div><p class="hm-note" style="margin-top:8px">${Films.lectures(n).filter(id => BY[id]).map(id => `<a href="#${id}">${esc(BY[id].title)}</a>`).join(' · ')}</p></div>`).join('')}</div></div>`; $$('[data-film]', view).forEach(el => cleanups.push(Films.mount(el, el.dataset.film))); }
   function vTerms() {
@@ -251,12 +280,16 @@
     view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>Every key point and glossary term in one searchable list. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(r => `<a class="def-item panel" href="${r[2] ? '#' + r[2].id : '#terms'}" data-t="${esc((r[0] + ' ' + r[1]).toLowerCase())}"><b>${esc(r[0])}</b><span>${esc(r[1])}</span><i>${r[2] ? 'Chapter ' + r[2].topic.n + ' · ' + esc(r[2].title) : 'Glossary'}</i></a>`).join('')}</div></div>`;
     const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} terms`; }; f.addEventListener('input', apply); apply();
   }
+  function cardList() {
+    const seen = new Set(), out = [];
+    CH.forEach(T => T.lessons.forEach(L => (flashcardDecks[L.num] || []).forEach(([f, b]) => { const id = FreshCards.cardId(f + '|' + b); if (seen.has(id)) return; seen.add(id); out.push({ id, front: f, back: b, deck: 'c' + T.i, where: (T.i < 6 ? 'Ch ' + T.n : 'Skills') + ' · ' + L.title, link: '#' + L.id }); })));
+    return out;
+  }
   function vCards() {
-    document.title = 'Flashcards · Fresh Economics'; let ch = store.get('econ.fc', 0);
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Flashcards']])}<header class="page-head"><h1>Flashcards</h1><p>Every lesson's deck, a chapter at a time. Spaced review with ratings lives in the <a href="${APP}#flashcard-review">Economics workspace</a>.</p></header><div class="quiz-top"><span class="seg" id="fcCh">${CH.map(T => `<button type="button" data-v="${T.i}" class="${T.i === ch ? 'is-on' : ''}">${T.i < 6 ? 'Ch ' + T.n : 'Skills'}</button>`).join('')}</span></div><div id="fcHost"></div></div>`;
-    const load = () => { const cards = CH[ch].lessons.flatMap(L => flashcardDecks[L.num] || []); $('#fcHost').innerHTML = `<div class="fc-wrap">${deckHtml(cards)}</div>`; deckWire($('#fcHost'), cards); };
-    $('#fcCh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ch = +b.dataset.v; store.set('econ.fc', ch); $$('#fcCh button').forEach(x => x.classList.toggle('is-on', x === b)); load(); });
-    load();
+    document.title = 'Flashcards · Fresh Economics';
+    cleanups.push(FreshCards.mount(view, { storeKey: 'econ.cards', kicker: 'Cambridge IGCSE Economics 0455', crumbs: crumbs([['#economics', 'Economics'], ['', 'Flashcards']]), cards: cardList(),
+      decks: CH.map(T => ({ key: 'c' + T.i, label: T.title, short: T.i < 6 ? 'Chapter ' + T.n : 'Exam skills', hue: `var(--ch${T.i})` })),
+      onRecall: (c, before) => { if (before === 'new') points(1, 'Flashcard recalled', 'econ-card:' + c.id); } }));
   }
   function vQuiz() {
     document.title = 'Quick quiz · Fresh Economics'; let ch = store.get('econ.qz', -1);
@@ -270,7 +303,7 @@
   }
   function vRecord() {
     document.title = 'Your record · Fresh Economics';
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Your record']])}<header class="page-head"><h1>Your record</h1><p>What you have done on this device in the study site. Saved answers, mock results and checklist ratings are in <a href="${APP}#progress">your Economics progress</a>.</p></header><div class="rec-grid">${CH.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}"><span class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div></div></div>`;
+    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Economics'], ['', 'Your record']])}<header class="page-head"><h1>Your record</h1><p>What you have done on this device in the study site. Saved answers, mock results and checklist ratings are in <a href="#tool/progress">your Economics progress</a>.</p></header><div class="rec-grid">${CH.map(T => { const d = T.lessons.filter(L => done.has(L.id)).length; return `<a class="rec-card panel" href="#${T.hash}" style="${hue(T)}"><span class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</span><b>${d} / ${T.lessons.length}</b><span>lessons done</span><div class="meter"><i style="--v:${Math.round(d / T.lessons.length * 100)}%"></i></div></a>`; }).join('')}<div class="rec-card panel" style="--hue:var(--ch1)"><span class="kicker">Multiple choice</span><b>${stats.cr} / ${stats.c}</b><span>answered correctly</span></div>${(() => { const ids = cardList().map(c => c.id), n = FreshCards.summary('econ.cards', ids); return `<a class="rec-card panel" href="#flashcards" style="--hue:var(--ch0)"><span class="kicker">Flashcards</span><b>${n.mastered} / ${ids.length}</b><span>mastered · ${n.learning} learning · ${n.due} due</span><div class="meter"><i style="--v:${Math.round(n.mastered / Math.max(1, ids.length) * 100)}%"></i></div></a>`; })()}</div></div>`;
   }
 
   /* ---------- clicks ---------- */
@@ -287,14 +320,14 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch();
+    Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; toolFrame = null; closeSearch();
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
-    if (h === 'economics') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice();
+    if (h === 'economics') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
     else if (TOP[h]) vChapter(TOP[h]); else if (BY[h]) vLesson(BY[h]); else vBoard();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + (BY[h] ? BY[h].topic.hash : h)));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === h));
+    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('tool/') ? 'tools' : h)));
     window.scrollTo(0, 0);
   }
 

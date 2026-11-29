@@ -1,0 +1,54 @@
+/* Fresh: the old Economics and Business workspaces now live inside the new study sites.
+   Loaded first in each workspace page. Opened on its own, the page sends the reader to the matching place in
+   the new site. Opened inside the new site (an iframe from the same origin), it hides its own header, footer
+   and points button, opens links to other pages in the whole window, and reports where it is so the new
+   site's address stays in step. Usage: <script src="fresh-embed.js" data-site="economics|business|games"></script> */
+(function () {
+  'use strict';
+  var me = document.currentScript, site = me && me.getAttribute('data-site');
+  var base = new URL('./', me.src);   // the subjects/ folder
+  var framed = false;
+  try { framed = window.top !== window && window.parent.location.origin === location.origin; } catch (e) { framed = false; }
+
+  function target() {
+    if (site === 'games') return new URL('economics/index.html#tool/games', base).href;
+    if (site === 'economics') {
+      var h = decodeURIComponent(location.hash.slice(1));
+      var lesson = /^lesson\/(\d+)/.exec(h);
+      var to = !h || h === 'home' || h === 'main' ? 'start' : lesson ? 'l' + lesson[1] : h === 'library' ? 'economics' : /^practice/.test(h) ? 'practice' : h === 'glossary' ? 'terms' : 'tool/' + h;
+      return new URL('economics/index.html#' + to, base).href;
+    }
+    var p = new URLSearchParams(location.search), open = p.get('open') || p.get('tab') || '';
+    var map = { '': 'start', overview: 'start', practice: 'practice', paper1: 'practice', paper2: 'practice/p2', lessons: 'business', videos: 'films', glossary: 'terms' };
+    var l = p.get('lesson');
+    var dest = open === 'lessons' && l ? 'l' + l.replace('.', '-') : Object.prototype.hasOwnProperty.call(map, open) ? map[open] : 'tool/' + location.search.slice(1);
+    return new URL('business/learn/index.html#' + dest, base).href;
+  }
+
+  if (!framed) { location.replace(target()); return; }
+
+  document.documentElement.classList.add('fresh-embed');
+  var css = document.createElement('style');
+  css.textContent = [
+    'html.fresh-embed .fresh-subject-bar, html.fresh-embed header.site-header, html.fresh-embed header.economics-nav,',
+    'html.fresh-embed body > footer, html.fresh-embed .gisp-floating, html.fresh-embed .business-skip-link, html.fresh-embed body > a.skip { display: none !important; }',
+    'html.fresh-embed body { padding-top: 0 !important; }',
+    'html.fresh-embed main#main { margin-top: 0 !important; }'
+  ].join('\n');
+  document.head.appendChild(css);
+
+  // a link to another page (another subject, the Fresh homepage) opens in the whole window
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target || e.defaultPrevented) return;
+    var u = new URL(a.getAttribute('href'), location.href);
+    if (u.origin === location.origin && u.pathname === location.pathname) return;
+    if (/^(mailto|tel|blob|data|javascript):/.test(u.protocol)) return;
+    a.target = '_top';
+  }, true);
+
+  // keep the new site's address in step with where the reader is
+  var last = '';
+  function report() { if (location.href === last) return; last = location.href; try { window.parent.postMessage({ type: 'fresh-embed-nav', site: site, search: location.search, hash: location.hash }, location.origin); } catch (e) { } }
+  setInterval(report, 600); addEventListener('hashchange', report); addEventListener('popstate', report);
+})();
