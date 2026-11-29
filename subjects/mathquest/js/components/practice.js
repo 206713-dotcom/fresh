@@ -7,7 +7,6 @@ import {rich} from '../tex.js';
 import {diagnose} from '../check.js';
 import {status as masteryStatus} from '../mastery.js';
 import {questionPool, freshSeed} from '../topics.js';
-import {hintPower} from '../gear.js';
 import {questionView, panel, solutionList, answerHtml, revealToggle} from './question.js';
 
 const GENERIC_WRONG = 'Check your working and try again.';
@@ -122,7 +121,7 @@ export function mountPractice(host, {topic, store}) {
   }
 
   function run(q, focus) {
-    let attempts = 0, wrongs = 0, done = false, stepsShown = 0;
+    let attempts = 0, wrongs = 0, done = false;
     view = questionView(q, {mode: 'practice', seed: q.seed, onSubmit: submit});
     cardHost.append(view.el);
     if (focus) view.focus();
@@ -172,27 +171,11 @@ export function mountPractice(host, {topic, store}) {
       const hintBox = q.hint ? h('p', {class: 'fb-hint', hidden: true}, icon('bulb', 16), h('span', {html: rich(q.hint)})) : null;
       const hintBtn = q.hint ? h('button', {type: 'button', class: 'btn btn-ghost btn-sm', on: {click: () => { hintBox.hidden = false; hintBtn.remove(); }}}, icon('bulb', 16), 'Hint') : null;
       const again = h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => { view.focus(); if (view.input) view.input.select(); }}}, 'Try again');
-      // Gear: a headpiece's hint power reveals up to n steps of the worked solution (never the last one).
-      const steps = Array.isArray(q.solution) ? q.solution : [];
-      const power = Math.min(hintPower(store.get().gear), steps.length - 1);
-      let stepBox = null, stepBtn = null;
-      if (power > 0) {
-        stepBox = h('ol', {class: 'solution fb-steps', hidden: stepsShown === 0, 'aria-label': 'Steps revealed with hint power'}, steps.slice(0, stepsShown).map(x => h('li', {html: rich(x)})));
-        const text = h('span', null, `Show step ${stepsShown + 1}`);
-        if (stepsShown < power) {
-          stepBtn = h('button', {type: 'button', class: 'btn btn-ghost btn-sm fb-gear-hint', title: `Hint power ${power} from your headpiece`, on: {click: () => {
-            stepBox.append(h('li', {html: rich(steps[stepsShown])}));
-            stepsShown++;
-            stepBox.hidden = false;
-            if (stepsShown >= power) { stepBtn.remove(); view.focus(); } else text.textContent = `Show step ${stepsShown + 1}`;
-          }}}, icon('hat', 16), text, h('span', {class: 'sr-only'}, ' of the working (hint power from your headpiece)'));
-        }
-      }
-      const actions = h('div', {class: 'fb-actions'}, again, hintBtn, stepBtn);
+      const actions = h('div', {class: 'fb-actions'}, again, hintBtn);
       if (wrongs >= 2) {
         actions.append(h('button', {type: 'button', class: 'btn btn-ghost btn-sm', on: {click: reveal}}, icon('eye', 16), 'Show worked solution'));
       }
-      view.setFeedback(panel('warn', wrongs >= 2 ? 'Still not quite' : 'Not quite', h('p', {html: rich(msg)}), hintBox, stepBox, actions), 'warn');
+      view.setFeedback(panel('warn', wrongs >= 2 ? 'Still not quite' : 'Not quite', h('p', {html: rich(msg)}), hintBox, actions), 'warn');
       // Typed: back in the box. Multiple choice: on the first option still open (the chosen one is now disabled).
       view.focus();
     }

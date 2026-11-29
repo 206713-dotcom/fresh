@@ -8,13 +8,10 @@ import {dueCards} from './review.js';
 import {SITE, SUPPORT, VERSION} from './config.js';
 import {mountSearch} from './components/search.js';
 import {openCourseDialog, courseShort} from './components/course.js';
-import {renderAvatar} from './avatar.js';
 
 const params = new URLSearchParams(location.search);
 const E2E = params.has('e2e');
-// e2e only: ?roll=<0..9999> fixes every crate draw, so tests can open the same item twice.
-const E2E_ROLL = E2E && /^\d{1,4}$/.test(params.get('roll') || '') ? Number(params.get('roll')) : null;
-const store = createStore(E2E_ROLL === null ? {} : {randomInt: () => E2E_ROLL});
+const store = createStore();
 const root = document.documentElement;
 const $ = id => document.getElementById(id);
 
@@ -53,7 +50,7 @@ function fillIcons(scope = document) {
   }
 }
 
-const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': 'topics', test: 'test', 'test-run': 'test', 'test-result': 'test', path: 'path', review: 'review', formulas: 'formulas', gear: 'gear', me: 'me'};
+const NAV_OF = {home: 'home', topics: 'topics', topic: 'topics', 'unit-check': 'topics', test: 'test', 'test-run': 'test', 'test-result': 'test', path: 'path', review: 'review', formulas: 'formulas', me: 'me'};
 
 function markNav(name) {
   const key = NAV_OF[name] || 'home';
@@ -83,15 +80,6 @@ function refreshChrome() {
   if (cn) cn.textContent = s.courseId ? courseShort(s.courseId) : 'Choose a course';
   const cl = $('course-label');
   if (cl) cl.textContent = s.courseId ? (COURSES[s.courseId]?.level === 'alevel' ? 'A Level' : 'IGCSE') + ' course' : 'No course yet';
-  // The sidebar's "Me" link shows the avatar's head once any gear is worn.
-  const av = $('nav-avatar');
-  const look = JSON.stringify(s.gear?.equipped || {});
-  if (av && av.dataset.look !== look) {
-    av.dataset.look = look;
-    const worn = Object.keys(s.gear?.equipped || {}).length > 0;
-    av.classList.toggle('is-avatar', worn);
-    av.innerHTML = worn ? renderAvatar(s.gear, {id: 'nav-av', crop: 'head', decorative: true}) : iconSvg('user', 20);
-  }
 }
 
 // Drawer (< 960px): scrim, Esc, focus trap; the rest of the page is inert while it is open.
@@ -195,7 +183,6 @@ const LOADERS = {
   path: () => import('./pages/path.js'),
   review: () => import('./pages/review.js'),
   formulas: () => import('./pages/formulas.js'),
-  gear: () => import('./pages/gear.js'),
   me: () => import('./pages/me.js')
 };
 

@@ -9,7 +9,6 @@
 //    review:{[id]:{i, due, last?}},  mistakes:{[key]:{key, topic, q, streak, due}},
 //    xp, days:{'YYYY-MM-DD': xp}, badges:{[id]: ts}, seenTestKeys:[key],
 //    claims:{[claim]: ts | 0}  (GIS Points claims already made; 0 = forfeited, see practicePoints),
-//    gear:{owned, counts, equipped, carry}  (cosmetic gear, gear.js),
 //    importedV1?: ts}
 // get() also carries storageOk:false when the browser refuses to read or write storage; the store
 // then keeps working in memory.
@@ -18,10 +17,6 @@ import {COURSES, topicMeta, courseTopics, courseUnit, allTopics} from './catalog
 import {updatePractice, status, seedFromTest, PRIOR} from './mastery.js';
 import {schedule, GAPS, DAY} from './review.js';
 import {validSession} from './cat.js';
-import {
-  cleanGear, gearFromV1, mergeGear, addCopy, removeCopy, equip as equipItem, unequip as unequipSlot, totalCopies,
-  itemById, crateById, slotById, drawItem, randomInt, sellValue, slotBonus, boosted, applyBoost, REWARD_SLOT, emptyGear
-} from './gear.js';
 
 // ---------------------------------------------------------------- constants
 
@@ -85,16 +80,6 @@ const FORFEIT = 0;
 const V1_COMPLETE_P = 0.9, V1_PASS_P = 0.75, V1_FAIL_P = 0.25;
 /** v1 practice questions were multiple choice with no level; level 2 gives no level-3 (mastery) credit. */
 const V1_LEVEL = 2;
-
-/**
- * Gear sales ledger (its own storage key, written in the same wallet transaction as the balance change):
- * {bought:{[itemId]: n}, sold:{[itemId]: n}}. Backups never carry it, so gear restored from a backup file can be
- * worn but only copies bought in this browser (or carried over from v1 here) can be sold: points do not travel
- * in backups, so selling restored copies again and again cannot farm them.
- */
-export const LEDGER_KEY = 'mathquest.v2.gear-ledger';
-/** Wallet labels for gear. */
-export const GEAR_LABELS = Object.freeze({buy: 'Gear purchase', sell: 'Gear sold'});
 
 /** Size limits that keep a corrupt or hostile state from growing without bound. */
 const LIMITS = {topics: 2000, days: 1000, mistakes: 300, seen: 2000, claims: 20000, reportsIn: 50,
@@ -225,7 +210,7 @@ export function defaultState(t = Date.now()) {
   return {
     v: 2, courseId: null, created: t, settings: {...DEFAULT_SETTINGS},
     topics: {}, tests: {}, drafts: {}, review: {}, mistakes: {},
-    xp: 0, days: {}, badges: {}, seenTestKeys: [], claims: {}, gear: emptyGear()
+    xp: 0, days: {}, badges: {}, seenTestKeys: [], claims: {}
   };
 }
 
@@ -347,7 +332,6 @@ export function validateState(raw, t = Date.now()) {
   out.badges = cleanMap(s.badges, k => BADGE_IDS.has(k), v => (finite(v) && v > 0 ? v : null));
   out.seenTestKeys = cleanSeen(s.seenTestKeys);
   out.claims = cleanMap(s.claims, k => CLAIM_RE.test(k), v => (finite(v) && v >= 0 ? v : null), LIMITS.claims);
-  out.gear = cleanGear(s.gear);
   if (finite(s.importedV1) && s.importedV1 > 0) out.importedV1 = s.importedV1;
   return out;
 }
@@ -421,8 +405,7 @@ const emptyCounts = () => ({n: 0, correct: 0, firstTry: 0, l3: 0});
  *   - each v1 question's firstCorrect boolean is one updatePractice observation (multiple choice);
  *   - a completed lesson has p ≥ 0.9;
  *   - the latest report seeds p: right → max(p, 0.75); wrong → min(p, 0.25) when there was no practice.
- * The v1 wallet's gear (owned, gearCounts, equipped) comes across as it is (gear.js keeps v1's item ids).
- * @returns {{topics:Map<string,object>, courseId:string|null, gear:object}|null} null when it is not a v1 state
+ * @returns {{topics:Map<string,object>, courseId:string|null}|null} null when it is not a v1 state
  */
 function v1Records(v1) {
   if (!isObj(v1) || (v1.version !== undefined && v1.version !== 1)) return null;
@@ -449,7 +432,7 @@ function v1Records(v1) {
     if (result) topics.set(id, {...(rec ?? emptyCounts()), p: Math.max(rec?.p ?? PRIOR, V1_PASS_P), tested: true});
     else if (!practised.has(id)) topics.set(id, {...(rec ?? emptyCounts()), p: Math.min(rec?.p ?? PRIOR, V1_FAIL_P), tested: true});
   }
-  return {topics, courseId: isCourse(v1.courseId) ? v1.courseId : null, gear: gearFromV1(v1.wallet)};
+  return {topics, courseId: isCourse(v1.courseId) ? v1.courseId : null};
 }
 
 /** Merge a v1-derived record into an existing one by taking maxima, so merging twice changes nothing. */
@@ -478,7 +461,6 @@ function byteLength(text) {
  *   option is omitted, globalThis.FreshPoints is looked up at each claim (so a wallet that loads later is used).
  * @param {string} [options.key='mathquest.v2'] storage key
  * @param {EventTarget|null} [options.eventTarget=globalThis] where cross-tab 'storage' events arrive
- * @param {(max:number) => number} [options.randomInt] crate draws (default: crypto.getRandomValues, rejection sampling)
  */
 export function createStore(options = {}) {
   const opts = isObj(options) ? options : {};
@@ -497,13 +479,6 @@ export function createStore(options = {}) {
     try { w = opts.points !== undefined ? opts.points : globalThis.FreshPoints; } catch { w = null; }
     return w && typeof w.earn === 'function' ? w : null;
   };
-  /** The wallet, if it can run atomic transactions (needed to spend points on gear). */
-  const walletTx = () => {
-    let w = null;
-    try { w = opts.points !== undefined ? opts.points : globalThis.FreshPoints; } catch { w = null; }
-    return w && typeof w.transaction === 'function' ? w : null;
-  };
-  const rollInt = typeof opts.randomInt === 'function' ? opts.randomInt : max => randomInt(max);
 
   const listeners = new Set();
   const pending = new Set();
@@ -572,11 +547,9 @@ export function createStore(options = {}) {
     return ctx;
   }
 
-  /** Add XP (boots boost it: rounded down, never below the base). */
   function addXp(d, n, ctx) {
-    const base = finite(n) ? Math.floor(n) : 0;
-    if (base <= 0) return 0;
-    const amount = boosted(base, slotBonus(d.gear, 'legs'));
+    const amount = finite(n) ? Math.floor(n) : 0;
+    if (amount <= 0) return 0;
     const day = localDate(ctx.t);
     d.xp += amount;
     d.days[day] = (own(d.days, day) ?? 0) + amount;
@@ -594,25 +567,14 @@ export function createStore(options = {}) {
    * Reserve a claim in the draft: remembered locally at once (so it can never be paid twice, even
    * by a second call before the wallet answers) and paid after the update commits. Returns whether
    * points will be paid. A claim the wallet already holds is remembered and not paid.
-   * `reward` (practice | video | mastered | test) names the kind of reward, which equipped gear may boost
-   * (gear.applyBoost: rounded down, the leftover fraction saved in gear.carry, never below the base).
    */
-  function reserve(d, ctx, claim, amount, label, reward = null) {
+  function reserve(d, ctx, claim, amount, label) {
     const w = ctx.wallet;
     if (!w || !(amount > 0) || !CLAIM_RE.test(claim) || Object.hasOwn(d.claims, claim)) return false;
     d.claims[claim] = Math.max(1, ctx.t);
     if (walletHas(w, claim)) return false;
-    let pay = amount, text = label;
-    const slot = reward ? REWARD_SLOT[reward] : null;
-    if (slot) {
-      const b = applyBoost(amount, slotBonus(d.gear, slot), own(d.gear.carry, slot) ?? 0);
-      pay = b.amount;
-      if (b.carry > 0) d.gear.carry[slot] = b.carry;
-      else delete d.gear.carry[slot];
-      if (b.extra > 0) text = `${label} · +${b.extra} gear boost`;
-    }
-    ctx.claims.push({claim, amount: pay, label: text});
-    ctx.points += pay;
+    ctx.claims.push({claim, amount, label});
+    ctx.points += amount;
     return true;
   }
 
@@ -644,7 +606,7 @@ export function createStore(options = {}) {
     const label = `Right first time · ${topicTitle(topic)}`;
     if (!generated) {
       const claim = `${CLAIM_PREFIX}q:${topic}:${qkey}`;
-      if (correct) reserve(d, ctx, claim, POINTS.question, label, 'practice');
+      if (correct) reserve(d, ctx, claim, POINTS.question, label);
       else if (!Object.hasOwn(d.claims, claim)) d.claims[claim] = FORFEIT;
       return;
     }
@@ -655,7 +617,7 @@ export function createStore(options = {}) {
     for (let n = 1; n <= GEN_DAILY_CAP; n++) {
       const claim = `${CLAIM_PREFIX}gen:${topic}:${day}:${n}`;
       if (Object.hasOwn(d.claims, claim)) continue;
-      if (reserve(d, ctx, claim, POINTS.generated, label, 'practice')) return;   // false: the wallet already had this slot
+      if (reserve(d, ctx, claim, POINTS.generated, label)) return;   // false: the wallet already had this slot
     }
   }
 
@@ -683,7 +645,7 @@ export function createStore(options = {}) {
     if (!rec || rec.mastered || status(rec.p, rec) !== 'mastered') return false;
     rec.mastered = Math.max(1, ctx.t);
     addXp(d, XP.mastered, ctx);
-    reserve(d, ctx, `${CLAIM_PREFIX}mastered:${topic}`, POINTS.mastered, `Mastered · ${topicTitle(topic)}`, 'mastered');
+    reserve(d, ctx, `${CLAIM_PREFIX}mastered:${topic}`, POINTS.mastered, `Mastered · ${topicTitle(topic)}`);
     return true;
   }
 
@@ -691,76 +653,13 @@ export function createStore(options = {}) {
   function mergeV1(v1) {
     const recs = v1Records(v1);
     if (!recs) return {ok: false, imported: 0, error: 'The MathQuest v1 progress could not be read.'};
-    const gear = totalCopies(recs.gear);
-    if (!recs.topics.size && !recs.courseId && !gear) return {ok: false, imported: 0, error: 'There was no MathQuest v1 progress to import.'};
+    if (!recs.topics.size && !recs.courseId) return {ok: false, imported: 0, error: 'There was no MathQuest v1 progress to import.'};
     update(d => {
       for (const [id, rec] of recs.topics) d.topics[id] = mergeMax(own(d.topics, id), rec);
       if (recs.courseId) d.courseId = recs.courseId;
-      if (gear) d.gear = mergeGear(d.gear, recs.gear);
       if (!d.importedV1) d.importedV1 = Math.max(1, now());
     });
-    return {ok: true, imported: recs.topics.size, gear};
-  }
-
-  // ---- gear: purchases and sales run inside one wallet transaction
-
-  /** The newest saved state (another tab may have changed it), for changes made under the wallet's lock. */
-  function freshest() {
-    const r = read(key);
-    return r.ok && r.value !== null && r.value !== lastText ? validateState(parseJSON(r.value), now()) : persisted();
-  }
-
-  const cleanLedgerMap = m => cleanMap(m, k => !!itemById(k), v => (finite(v) && v > 0 ? Math.min(Math.floor(v), 1e7) : null));
-  let memoryLedger = {bought: {}, sold: {}};
-  function readLedger() {
-    const r = read(LEDGER_KEY);
-    if (!r.ok || r.value === null) return structuredClone(memoryLedger);
-    const raw = parseJSON(r.value);
-    return {bought: cleanLedgerMap(own(raw, 'bought')), sold: cleanLedgerMap(own(raw, 'sold'))};
-  }
-
-  /** Copies of an item this browser's v1 MathQuest held (they were bought with v1 coins here). */
-  function v1Copies(id) {
-    const r = read(V1_KEY);
-    if (!r.ok || r.value === null) return 0;
-    return gearFromV1(own(parseJSON(r.value), 'wallet')).counts[id] ?? 0;
-  }
-
-  /** How many copies of an item can be sold: owned copies that were bought (or carried over from v1) here. */
-  function sellableIn(gear, ledger, id) {
-    const have = own(gear.counts, id) ?? 0;
-    const allowed = (own(ledger.bought, id) ?? 0) + v1Copies(id) - (own(ledger.sold, id) ?? 0);
-    return Math.max(0, Math.min(have, allowed));
-  }
-
-  /**
-   * Run change(points, base, ledger) inside FreshPoints.transaction: it may move the balance with points.adjust and
-   * returns {next, ledger, result} to save, or {result} alone to change nothing. The new state and the ledger are
-   * written in the same transaction (points.write), so the balance and the gear can never disagree.
-   */
-  async function gearTransaction(w, change) {
-    let out;
-    try {
-      out = await w.transaction(SUBJECT, points => {
-        const res = change(points, freshest(), readLedger());
-        if (!res.next) return res;
-        const next = validateState(res.next, now());
-        if (typeof points.write === 'function') {
-          points.write(key, next);
-          points.write(LEDGER_KEY, res.ledger);
-        }
-        return {...res, next};
-      });
-    } catch (e) {
-      return {result: {ok: false, code: 'failed', error: e?.message || 'The shared GIS Points balance could not be updated.'}};
-    }
-    if (!out || typeof out !== 'object') return {result: {ok: false, code: 'failed', error: 'The shared GIS Points balance could not be updated.'}};
-    if (out.next) {
-      memoryLedger = structuredClone(out.ledger);
-      if (storage) { try { storage.setItem(LEDGER_KEY, JSON.stringify(out.ledger)); } catch { /* the wallet already wrote it */ } }
-      commit(out.next);
-    }
-    return out;
+    return {ok: true, imported: recs.topics.size};
   }
 
   // ---- cross-tab sync
@@ -887,7 +786,7 @@ export function createStore(options = {}) {
         d.topics[topic] = {...prev, video: {t: pos, pct: watched, at: ctx.t}};
         if (before < VIDEO_DONE && watched >= VIDEO_DONE) {
           addXp(d, XP.video, ctx);
-          reserve(d, ctx, `${CLAIM_PREFIX}video:${topic}`, POINTS.video, `Watched the video · ${topicTitle(topic)}`, 'video');
+          reserve(d, ctx, `${CLAIM_PREFIX}video:${topic}`, POINTS.video, `Watched the video · ${topicTitle(topic)}`);
         }
       });
       return {xp: award.xp, points: award.points, newBadges: award.newBadges};
@@ -922,7 +821,7 @@ export function createStore(options = {}) {
         }
         delete d.drafts[courseId];
         addXp(d, XP.test, ctx);
-        reserve(d, ctx, `${CLAIM_PREFIX}test:${courseId}:${localDate(ctx.t)}`, POINTS.test, 'Finished a level test', 'test');
+        reserve(d, ctx, `${CLAIM_PREFIX}test:${courseId}:${localDate(ctx.t)}`, POINTS.test, 'Finished a level test');
       });
       return {ok: true, xp: award.xp, points: award.points, newBadges: award.newBadges};
     },
@@ -978,79 +877,6 @@ export function createStore(options = {}) {
       return award.points;
     },
 
-    // ---- gear
-
-    /** Whether the shared GIS Points wallet is here and can be spent from (the gear shop needs it). */
-    hasWallet: () => !!walletTx(),
-
-    /** The shared GIS Points balance, or null without a wallet. */
-    walletBalance() {
-      const w = walletTx() || wallet();
-      try { const b = w && typeof w.balance === 'function' ? Number(w.balance()) : NaN; return Number.isFinite(b) ? b : null; } catch { return null; }
-    },
-
-    /**
-     * Buy and open a crate: spends its cost from the shared balance (FreshPoints.transaction, adjust with the label
-     * 'Gear purchase') and adds one drawn item, atomically. Duplicates add to the item's count.
-     * @returns {Promise<{ok:boolean, item?:object, count?:number, spent?:number, code?:'unknown'|'no-wallet'|'balance'|'failed', need?:number, error?:string}>}
-     */
-    async buyCrate(crateId) {
-      const crate = crateById(crateId);
-      if (!crate) return {ok: false, code: 'unknown', error: 'There is no such crate.'};
-      const w = walletTx();
-      if (!w) return {ok: false, code: 'no-wallet', error: 'The gear shop needs the Fresh GIS Points wallet, which is not available on this page.'};
-      const out = await gearTransaction(w, (points, base, ledger) => {
-        const balance = Number(points.balance());
-        if (!(balance >= crate.cost)) return {result: {ok: false, code: 'balance', need: crate.cost - (Number.isFinite(balance) ? balance : 0), error: `You need ${crate.cost - (Number.isFinite(balance) ? balance : 0)} more GIS Points to open this crate.`}};
-        const item = drawItem(crate.id, rollInt);
-        if (!points.adjust(-crate.cost, GEAR_LABELS.buy)) return {result: {ok: false, code: 'failed', error: 'The shared GIS Points balance could not be updated.'}};
-        const gear = addCopy(base.gear, item.id);
-        ledger.bought[item.id] = (own(ledger.bought, item.id) ?? 0) + 1;
-        return {next: {...base, gear}, ledger, result: {ok: true, item, count: gear.counts[item.id], spent: crate.cost}};
-      });
-      return out.result;
-    },
-
-    /**
-     * Sell one copy of an item for gear.sellValue(item) points (adjust with the label 'Gear sold'). Selling the last
-     * copy also unequips it. Only copies bought in this browser (or carried over from v1 here) can be sold.
-     * @returns {Promise<{ok:boolean, value?:number, remaining?:number, code?:'unknown'|'no-wallet'|'not-owned'|'not-sellable'|'failed', error?:string}>}
-     */
-    async sellGear(id) {
-      const item = itemById(id);
-      if (!item) return {ok: false, code: 'unknown', error: 'There is no such item.'};
-      const w = walletTx();
-      if (!w) return {ok: false, code: 'no-wallet', error: 'Selling gear needs the Fresh GIS Points wallet, which is not available on this page.'};
-      const out = await gearTransaction(w, (points, base, ledger) => {
-        if (!(own(base.gear.counts, id) > 0)) return {result: {ok: false, code: 'not-owned', error: 'You don’t own a copy of this item.'}};
-        if (sellableIn(base.gear, ledger, id) < 1) return {result: {ok: false, code: 'not-sellable', error: 'This copy came from a backup file, so it can be worn but not sold.'}};
-        const value = sellValue(item);
-        if (!points.adjust(value, GEAR_LABELS.sell)) return {result: {ok: false, code: 'failed', error: 'The shared GIS Points balance could not be updated.'}};
-        const gear = removeCopy(base.gear, id);
-        ledger.sold[id] = (own(ledger.sold, id) ?? 0) + 1;
-        return {next: {...base, gear}, ledger, result: {ok: true, value, remaining: gear.counts[id] ?? 0}};
-      });
-      return out.result;
-    },
-
-    /** Copies of an item that can be sold (see sellGear). */
-    sellableCopies: id => sellableIn(state.gear, readLedger(), id),
-
-    /** Equip an owned item in its slot. Returns false if it is not owned. */
-    equipGear(id) {
-      const item = itemById(id);
-      if (!item || !(own(state.gear.counts, id) > 0)) return false;
-      update(d => { d.gear = equipItem(d.gear, id); });
-      return true;
-    },
-
-    /** Empty a slot. Returns false for an unknown or already empty slot. */
-    unequipGear(slot) {
-      if (!slotById(slot) || !own(state.gear.equipped, slot)) return false;
-      update(d => { d.gear = unequipSlot(d.gear, slot); });
-      return true;
-    },
-
     /** Resolves when every wallet payment started so far has finished. */
     settled: () => Promise.all([...pending]).then(() => {}),
 
@@ -1091,8 +917,7 @@ export function createStore(options = {}) {
       if (!isObj(file) || file.app !== SUBJECT) return fail('That file is not a MathQuest backup.');
       if (!isObj(file.data)) return fail('That backup has no progress in it.');
       if (file.v === 2 || (file.v === undefined && file.data.v === 2)) {
-        // Gear was paid for with points that backups do not carry: a restore keeps every copy owned now.
-        commit({...file.data, gear: mergeGear(state.gear, own(file.data, 'gear'))});
+        commit(file.data);
         return {ok: true, version: 2};
       }
       if (file.v === 1 || file.v === undefined) {
@@ -1114,9 +939,9 @@ export function createStore(options = {}) {
       return mergeV1(parseJSON(r.value));
     },
 
-    /** Delete all progress (settings and gear, which was bought with points, are kept). */
+    /** Delete all progress (settings are kept). */
     reset() {
-      commit({...defaultState(now()), settings: state.settings, gear: state.gear});
+      commit({...defaultState(now()), settings: state.settings});
     },
 
     /** Stop listening for other tabs and drop subscribers. */

@@ -2,8 +2,6 @@
 import {h, icon, clear, segmented, toast, confirmDialog, downloadText, fmtDate, plural, ring} from '../ui.js';
 import {COURSES, courseLabel} from '../catalog.js';
 import {BADGES, VIDEO_DONE, SETTING_OPTIONS} from '../store.js';
-import {buffs, buffText, totalCopies} from '../gear.js';
-import {avatarNode} from '../avatar.js';
 
 function toggle({label, desc, checked, onChange, id}) {
   const sw = h('button', {type: 'button', role: 'switch', class: 'switch', id, 'aria-checked': String(!!checked), 'aria-labelledby': id + '-l', 'aria-describedby': desc ? id + '-d' : null}, h('span', {class: 'switch-knob'}));
@@ -58,19 +56,6 @@ export async function render(view, ctx) {
         h('p', {class: 'eyebrow'}, 'Course'), h('h2', null, course ? courseLabel(course) : 'No course chosen'),
         h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => ctx.openCourse()}}, course ? 'Change course' : 'Choose a course'))));
 
-    // avatar and gear
-    const worn = buffs(s.gear).filter(b => b.item);
-    root.append(h('section', {class: 'section', 'aria-labelledby': 'gear-me-h'},
-      h('div', {class: 'section-head'}, h('h2', {id: 'gear-me-h'}, 'Avatar and gear'), h('a', {class: 'section-link', href: '#/gear'}, 'Open Gear', icon('chevron', 16))),
-      h('div', {class: 'card me-gear'},
-        h('a', {class: 'me-gear-stage', href: '#/gear', 'aria-label': 'Change your gear'}, avatarNode(s.gear, {id: 'me-av', cls: 'is-idle'})),
-        h('div', {class: 'me-gear-body'},
-          h('p', {class: 'eyebrow'}, `${worn.length} of 6 slots equipped · ${plural(totalCopies(s.gear), 'item')} collected`),
-          h('h3', null, worn.length ? 'Your boosts' : 'No gear yet'),
-          worn.length
-            ? h('ul', {class: 'me-boosts'}, worn.map(b => h('li', {class: `chip r-chip r-${b.item.rarity}`}, h('span', {class: 'r-dot', 'aria-hidden': 'true'}), `${b.item.name}: ${buffText(b.item)}`)))
-            : h('p', {class: 'muted'}, 'Spend GIS Points on crates of gear in the Gear shop. Equipped gear dresses your avatar and boosts the points and XP you earn.')))));
-
     root.append(h('section', {class: 'section', 'aria-labelledby': 'stats-h'}, h('div', {class: 'section-head'}, h('h2', {id: 'stats-h'}, 'Stats')),
       h('ul', {class: 'stats'}, stats.map(x => h('li', {class: 'card stat'}, h('span', {class: 'stat-icon'}, icon(x.icon, 20)), h('strong', {class: 'tnum'}, String(x.n)), h('span', {class: 'muted small'}, x.label))))));
 
@@ -120,12 +105,6 @@ export async function render(view, ctx) {
       h('div', {class: 'card settings'},
         setRow('Download a backup', 'Save your progress as a file to keep it safe or move it to another browser.',
           h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => { downloadText('MathQuest-progress.json', store.backup()); toast('Backup downloaded', {tone: 'good'}); }}}, icon('download', 16), 'Download'), 'd-backup'),
-        setRow('Download a progress report', 'A spreadsheet (CSV) of your topics and level tests, in the same format as other Fresh subjects. Share it with a teacher if you like.',
-          h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: async () => {
-            const {downloadProgress} = await import('../progress-export.js');
-            const n = await downloadProgress(store.get());
-            toast(n ? `Progress report downloaded (${plural(n, 'row')})` : 'Nothing to report yet: practise a topic first', {tone: n ? 'good' : undefined});
-          }}}, icon('download', 16), 'Download CSV'), 'd-csv'),
         setRow('Restore from a file', 'Load a MathQuest backup (v1 or v2). A v2 backup replaces your current progress.',
           h('span', null, file, h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => file.click()}}, icon('upload', 16), 'Choose file')), 'd-restore'),
         setRow('Import MathQuest v1 progress', imported ? `Imported on ${fmtDate(imported)}. Importing again only adds anything new.` : 'Bring in what you completed in the old MathQuest on this browser.',
@@ -134,9 +113,9 @@ export async function render(view, ctx) {
             if (r.ok) { toast(`Imported progress from ${plural(r.imported, 'topic')}`, {tone: 'good'}); draw(); }
             else { msg.className = 'data-msg small is-error'; msg.textContent = r.error; }
           }}}, icon('refresh', 16), imported ? 'Import again' : 'Import'), 'd-v1'),
-        setRow('Reset progress', 'Delete all progress on this browser. Your settings and gear are kept.',
+        setRow('Reset progress', 'Delete all progress on this browser. Your settings are kept.',
           h('button', {type: 'button', class: 'btn btn-danger-outline btn-sm', on: {click: async () => {
-            if (await confirmDialog({title: 'Reset all progress?', text: 'This deletes your mastery, test results, badges and XP on this browser (your gear and settings stay). It cannot be undone — download a backup first if you might want it.', confirm: 'Reset progress', danger: true})) {
+            if (await confirmDialog({title: 'Reset all progress?', text: 'This deletes your mastery, test results, badges and XP on this browser. It cannot be undone — download a backup first if you might want it.', confirm: 'Reset progress', danger: true})) {
               store.reset(); toast('Progress reset'); draw();
             }
           }}}, icon('trash', 16), 'Reset'), 'd-reset'),
