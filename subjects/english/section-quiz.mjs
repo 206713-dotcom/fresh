@@ -10,6 +10,7 @@ const choices = get('choices');
 const feedback = get('feedback');
 const check = get('check');
 let question;
+let questionIndex;
 
 get('course-back').href = course === 'literature' ? '../../english-study-desk/index.html#mcq' : '../english-language.html#technique-quiz';
 for (const [id, title] of Object.entries(sections)) sectionSelect.add(new Option(title, id));
@@ -18,6 +19,7 @@ number.max = quizCount;
 
 function loadQuestion(value) {
   const index = Math.min(quizCount, Math.max(1, Number.parseInt(value, 10) || 1));
+  questionIndex = index;
   number.value = index;
   question = quizQuestion(course, sectionSelect.value, index - 1);
   get('position').textContent = `Question ${index.toLocaleString()} of ${quizCount.toLocaleString()}`;
@@ -35,6 +37,7 @@ function loadQuestion(value) {
     return label;
   }));
   feedback.textContent = '';
+  delete feedback.dataset.result;
   check.disabled = false;
   get('previous').disabled = index === 1;
   get('next').disabled = index === quizCount;
@@ -45,14 +48,15 @@ get('jump').addEventListener('submit', event => {
   event.preventDefault();
   loadQuestion(number.value);
 });
-get('previous').addEventListener('click', () => loadQuestion(Number(number.value) - 1));
-get('next').addEventListener('click', () => loadQuestion(Number(number.value) + 1));
+get('previous').addEventListener('click', () => loadQuestion(questionIndex - 1));
+get('next').addEventListener('click', () => loadQuestion(questionIndex + 1));
 get('quiz').addEventListener('submit', event => {
   event.preventDefault();
   const selected = new FormData(event.currentTarget).get('answer');
   if (selected === null) return;
   const correct = Number(selected) === question.correct;
-  const result = correct ? 'Correct. ' : 'Correct answer: ' + question.options[question.correct] + '. ';
+  feedback.dataset.result = correct ? 'correct' : 'incorrect';
+  const result = correct ? 'Correct. ' : 'Incorrect. Correct answer: ' + question.options[question.correct] + ' — ';
   feedback.textContent = result + question.explanation;
   check.disabled = true;
   for (const radio of choices.querySelectorAll('input')) radio.disabled = true;
