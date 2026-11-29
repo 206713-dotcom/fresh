@@ -47,10 +47,15 @@
 
   /* ---------- one written question with an answer box ---------- */
   const saved = () => store.get('econ.written', {});
+  function sourceHtml(q) {
+    const source = q.reference;
+    if (!source?.label || !/^https:\/\//i.test(source.url)) return '';
+    return `<p class="hm-note"><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a></p>`;
+  }
   function cardHtml(q, i) {
     const prev = saved()[q.id];
     return `<div class="wq panel" data-wq="${esc(q.id)}"><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
-      ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>
+      ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div></div>`;
@@ -83,5 +88,5 @@
     });
   }
   check();
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, wire, download, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, wire, download, state: () => state };
 })();
