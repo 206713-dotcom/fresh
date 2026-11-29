@@ -1,5 +1,5 @@
 // Hash router: '#/', '#/topics[/<unit>]', '#/topic/<id>[/watch|learn|practise|check]', '#/check/<unit>',
-// '#/test', '#/test/run', '#/test/result/<n>', '#/path', '#/review', '#/formulas', '#/me'. Unknown routes go home.
+// '#/test', '#/test/run', '#/test/result/<n>', '#/path', '#/review', '#/formulas', '#/gear', '#/me'. Unknown routes go home.
 
 export const TABS = ['watch', 'learn', 'practise', 'check'];
 const SEG = /^[A-Za-z0-9_-]{1,80}$/;
@@ -30,7 +30,7 @@ export function parseHash(hash) {
       if (b === 'run' && !c) return {name: 'test-run', params: {}, path};
       if (b === 'result' && /^\d{1,2}$/.test(c || '') && !d) return {name: 'test-result', params: {n: Number(c)}, path};
       return home;
-    case 'path': case 'review': case 'formulas': case 'me':
+    case 'path': case 'review': case 'formulas': case 'gear': case 'me':
       return b ? home : {name: a, params: {}, path};
   }
   return home;

@@ -18,7 +18,7 @@
 //   - the parent site's shared files (gis-points.js …): network first with a timeout, then the cached copy.
 // Registered by js/app.js only on the real site (not on localhost/127.0.0.1, not with ?nosw).
 // Bump VERSION with every release; it must start with js/config.js VERSION (tests/precache.test.mjs checks).
-const VERSION = '2.1.1-1';
+const VERSION = '2.2.0-1';
 const SHELL = `mq-shell-${VERSION}`;
 const RUNTIME = `mq-runtime-${VERSION}`;
 const CONTENT = 'mq-content';
@@ -35,7 +35,8 @@ const PRECACHE = [
   'js/components/search.js', 'js/components/course.js', 'js/components/progress.js', 'js/components/practice.js',
   'js/components/question.js', 'js/components/charts.js',
   'js/pages/home.js', 'js/pages/topics.js', 'js/pages/topic.js', 'js/pages/check.js', 'js/pages/test.js', 'js/pages/path.js',
-  'js/pages/review.js', 'js/pages/formulas.js', 'js/pages/me.js', 'js/progress-export.js',
+  'js/pages/review.js', 'js/pages/formulas.js', 'js/pages/me.js', 'js/pages/gear.js', 'js/progress-export.js',
+  'js/gear.js', 'js/avatar.js',
   'js/video/engine.js', 'js/video/figure.js', 'js/video/player.js',
   'content/index.js',
   'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css',
