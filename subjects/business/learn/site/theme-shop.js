@@ -356,6 +356,17 @@
       'html[data-theme] .hm-strip div{background:var(--glass)}',
       'html[data-theme] .hm-strip b{color:var(--accent)}',
       'html[data-theme] .panel,html[data-theme] .toolcard{background:var(--glass);border-color:var(--line)}',
+      /* Video cards are intentionally dark in every theme: the generic .panel
+         recolor above would otherwise leave their white text on a pale card.
+         Derive foregrounds from the theme's paper token so all five palettes
+         keep a readable (WCAG AA) dark card without hardcoding one colour. */
+      'html[data-theme] .vid,html[data-theme] .vid:hover{background:linear-gradient(120deg,var(--fresh-deep),var(--fresh));border-color:var(--line-2);color:color-mix(in srgb,var(--paper) 10%,white)}',
+      'html[data-theme] .vid:focus-visible{outline:2px solid var(--accent);outline-offset:3px}',
+      'html[data-theme] .vid .vid-main b{color:color-mix(in srgb,var(--paper) 4%,white)}',
+      'html[data-theme] .vid .vid-main small{color:color-mix(in srgb,var(--peach) 35%,white)}',
+      'html[data-theme] .vid .vid-main>span{color:color-mix(in srgb,var(--paper) 6%,white)}',
+      'html[data-theme] .vid .vid-go{color:color-mix(in srgb,var(--paper) 6%,white)}',
+      'html[data-theme] .vid-sec .kicker,html[data-theme] .vid-in{color:var(--ink-2)}',
       'html[data-theme] .start .btn{background:var(--tint);border-color:var(--tint);color:var(--fresh-deep)}',
       'html[data-theme].dark .start{background:linear-gradient(180deg,var(--fresh-deep) 0%,var(--accent-2) 58%,var(--paper) 100%) local;background-color:var(--paper)}',
       'html[data-theme].dark .start .stage-pick a{background:var(--glass);border-color:var(--line)}'
