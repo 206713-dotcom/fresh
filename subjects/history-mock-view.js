@@ -1,3 +1,5 @@
+import { makeHistoryTask } from './history-mark-rubric.mjs';
+
 const instructions = {
   1: 'Answer two questions from Section A and one from Section B. Answer every part of each question you choose.',
   2: 'Choose one Core option and answer its five parts. Use details from the documents and relevant historical knowledge.',
@@ -20,7 +22,7 @@ function formatTime(milliseconds) {
   return hours ? hours + ':' + String(minutes).padStart(2, '0') + ':' + seconds : minutes + ':' + seconds;
 }
 
-export function renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing }) {
+export function renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel }) {
   const wrapper = element('div', '', 'history-mock-player');
   const recommended = state.course.year === '2027' && exams.find((exam) => exam.series === state.course.series)?.id;
   const { field, select } = topicSelector(exams.map(({ id, label }) => [id, label]), 'Choose a mock',
@@ -57,7 +59,12 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
     const finish = action('Finish mock and see guidance', () => complete('Mock finished.'));
     if (!run.finished && run.deadline) header.append(timer);
     if (!run.finished) header.append(finish);
-    output.append(header, status);
+    const batch = element('div', '', 'history-mock-batch');
+    const batchStatus = element('p');
+    batchStatus.setAttribute('role', 'status');
+    const markSelected = action('Mark selected answers on this device', assessSelected);
+    batch.append(markSelected, batchStatus);
+    output.append(header, status, batch);
     const groups = [];
     const firstCore = state.course.core || 'A';
     const firstDepth = state.course.depth || 'ww1';
@@ -94,19 +101,26 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
         parts.type = 'a';
         const answers = [];
         const schemes = [];
-        for (const { letter, marks, prompt, guidance } of group.parts) {
+        const assessments = [];
+        const sources = group.sources?.map(([provenance, passage], index) =>
+          ({ label: 'ABCDE'[index], provenance, passage }));
+        for (const part of group.parts) {
+          const { letter, marks, prompt, guidance } = part;
           const item = element('li');
           const answer = writing('mock-' + exam.id + '-' + group.number + '-' + letter, 'Your answer (' + letter + ')');
           const scheme = reveal('Marking guidance (' + letter + ')', guidance);
-          item.append(element('p', prompt + ' [' + marks + ']'), answer, scheme);
+          const task = makeHistoryTask(exam.paper, part, { background: group.background, sources });
+          const assessment = markingPanel(answer, task);
+          item.append(element('p', prompt + ' [' + marks + ']'), answer, assessment.panel, scheme);
           parts.append(item);
           answers.push(answer);
           schemes.push(scheme);
+          assessments.push({ ...assessment, marks });
         }
         card.append(parts);
         const slot = slotFor(exam.paper, section);
         const limit = slotLimit(exam.paper, section);
-        groups.push({ number: group.number, slot, limit, checkbox, answers, schemes });
+        groups.push({ number: group.number, slot, limit, checkbox, answers, schemes, assessments });
         checkbox.addEventListener('change', () => {
           if (checkbox.checked) run.selected.push(group.number);
           else run.selected = run.selected.filter((number) => number !== group.number);
@@ -118,7 +132,31 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
       output.append(panel);
     }
 
+    async function assessSelected() {
+      markSelected.disabled = true;
+      const selected = groups.filter(({ number }) => run.selected.includes(number)).flatMap(({ assessments }) => assessments);
+      const scores = [];
+      try {
+        for (const [index, assessment] of selected.entries()) {
+          if (!batch.isConnected) return;
+          batchStatus.textContent = 'Marking part ' + (index + 1) + ' of ' + selected.length + '…';
+          scores.push(await assessment.assess());
+          // Stop on a failed nonblank response so a WebGPU or download failure doesn't repeat.
+          if (scores.at(-1) === null) {
+            batchStatus.textContent = 'Marking paused. See the message beside the unfinished part and try again.';
+            return;
+          }
+        }
+        const earned = scores.reduce((sum, mark) => sum + mark, 0);
+        const maximum = selected.reduce((sum, part) => sum + part.marks, 0);
+        batchStatus.textContent = 'Practice estimate for selected questions · ' + earned + '/' + maximum;
+      } finally {
+        markSelected.disabled = false;
+      }
+    }
+
     function update() {
+      batch.hidden = !run.finished || !run.selected.length;
       const picked = { core: 0, main: 0 };
       for (const item of groups) {
         if (run.selected.includes(item.number)) picked[item.slot]++;
@@ -131,8 +169,9 @@ export function renderMockExams(exams, state, { element, action, link, reveal, s
           answer.querySelector('textarea').readOnly = Boolean(run.finished);
         }
         for (const scheme of item.schemes) scheme.hidden = !run.finished;
+        for (const { panel } of item.assessments) panel.hidden = !run.finished || !selected;
       }
-      status.textContent = run.finished ? run.finished + ' Open the marking guidance to review your answers.'
+      status.textContent = run.finished ? run.finished + ' Mark your answers or open the marking guidance.'
         : exam.paper === '1' ? picked.core + ' of 2 Core questions and ' + picked.main + ' of 1 depth-study question selected.'
           : picked.main + ' of 1 question selected.';
     }

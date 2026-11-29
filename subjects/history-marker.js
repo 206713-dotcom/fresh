@@ -1,40 +1,43 @@
 let worker;
-let pending = false;
+let queue = Promise.resolve();
 
-export function markHistory(task, answer, onProgress) {
-  if (pending) return Promise.reject(new Error('Another answer is being marked. Try again when it finishes.'));
-  if (!globalThis.navigator.gpu) {
-    return Promise.reject(new Error('AI marking needs a browser and device with WebGPU. Compare your draft with the model answer below.'));
+export function markHistory(task, answer, onProgress = () => {}) {
+  if (!globalThis.navigator?.gpu) {
+    return Promise.reject(new Error('On-device marking requires a browser with WebGPU. You can still use the marking guidance.'));
   }
+  onProgress('Waiting for the on-device marker…');
+  const request = queue.then(() => runMarker(task, answer, onProgress));
+  // Serial WebGPU requests share one download. A failed request cannot block later work.
+  queue = request.catch(() => {});
+  return request;
+}
+
+function runMarker(task, answer, onProgress) {
   return new Promise((resolve, reject) => {
-    worker ??= new Worker(new URL('./english/marker-worker.mjs?v=practice2', import.meta.url), { type: 'module' });
-    pending = true;
-    function finish(error, result) {
+    worker ??= new Worker(new URL('./history-mark-worker.mjs?v=1', import.meta.url), { type: 'module' });
+    function finish(error, result, restart = false) {
       clearTimeout(timeout);
       worker.onmessage = null;
       worker.onerror = null;
-      pending = false;
+      worker.onmessageerror = null;
+      if (restart) {
+        worker.terminate();
+        worker = undefined;
+      }
       if (error) reject(new Error(error));
       else resolve(result);
     }
-    const timeout = setTimeout(() => {
-      finish('AI marking timed out. You can try again or use the model answer.');
-      worker.terminate();
-      worker = undefined;
-    }, 300000);
+    const timeout = setTimeout(() => finish('Marking timed out. Try again or use the marking guidance.', null, true), 300000);
     worker.onmessage = ({ data }) => {
       if (data.progress) onProgress(data.progress);
       else finish(data.error, data.result);
     };
-    worker.onerror = () => {
-      finish('The AI model could not start. Check your connection and try again, or use the model answer.');
-      worker.terminate();
-      worker = undefined;
-    };
+    worker.onerror = () => finish('The on-device marker could not start. Check your connection and try again.', null, true);
+    worker.onmessageerror = () => finish('The browser could not read the marking feedback. Try again.', null, true);
     try {
       worker.postMessage({ task, answer });
     } catch {
-      finish('The answer could not be sent to the on-device marker. Try again.');
+      finish('The browser could not send the answer to the on-device marker. Try again.', null, true);
     }
   });
 }

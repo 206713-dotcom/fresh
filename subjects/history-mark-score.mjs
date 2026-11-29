@@ -1,0 +1,114 @@
+import { levelsFor } from './history-mark-rubric.mjs';
+import { calibration } from './history-mark-weights.mjs';
+
+export const evidenceKinds = ['background', 'fact', 'reason', 'explanation', 'counter', 'judgement', 'source', 'context', 'comparison', 'sequence'];
+
+function comparable(text) {
+  return text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+}
+
+function checkedEvidence(items, answer) {
+  if (!Array.isArray(items)) return [];
+  const text = comparable(answer);
+  const used = [];
+  const evidence = [];
+  for (const item of items.slice(0, 16)) {
+    if (!item || typeof item !== 'object') continue;
+    const { kind, quote, comment } = item;
+    if (!evidenceKinds.includes(kind) || typeof quote !== 'string' || typeof comment !== 'string' || !comment.trim()) continue;
+    const key = comparable(quote);
+    if (key.length < 2 || !text.includes(key) || used.some((other) => other === key)) continue;
+    used.push(key);
+    evidence.push({ kind, quote: quote.trim(), comment: comment.trim() });
+  }
+  return evidence;
+}
+
+function clampInteger(value, low, high) {
+  return Number.isInteger(value) ? Math.min(high, Math.max(low, value)) : low;
+}
+
+export function rubricPlacement(task, raw, evidence) {
+  const count = (kind) => evidence.filter((item) => item.kind === kind).length;
+  const has = (kind) => count(kind) > 0;
+  const developed = count('explanation');
+  const other = count('counter');
+  const identified = count('reason') + count('fact');
+  let band = clampInteger(raw.band, 0, levelsFor(task).length - 1);
+  let strength = clampInteger(raw.strength, 0, 4);
+  if (!evidence.length) return { band: 0, strength: 0 };
+  switch (task.type) {
+    case 'p1-describe':
+      band = Math.min(4, count('fact'));
+      break;
+    case 'p1-explain':
+      band = developed >= 2 ? 4 : developed === 1 ? 3 : identified ? 2 : 0;
+      if (band === 3) strength = has('context') ? 4 : 0;
+      if (band === 2) strength = identified > 1 ? 4 : 0;
+      if (!band && has('background')) band = 1;
+      break;
+    case 'p1-evaluate':
+      if (developed && other) {
+        band = has('judgement') ? 5 : 4;
+        strength = Math.min(4, (developed + other - 2) * 2);
+      } else if (developed || other) {
+        band = 3;
+        strength = Math.min(4, (developed + other - 1) * 2);
+      } else {
+        band = identified ? 2 : has('background') ? 1 : 0;
+        strength = identified >= 2 ? 4 : 0;
+      }
+      break;
+    case 'p2-synthesis':
+      if (!has('source')) band = Math.min(1, band);
+      else if (!developed && !other) band = Math.min(2, band);
+      else if (!developed || !other) band = Math.min(3, band);
+      break;
+    case 'p2-compare':
+      if (!has('comparison')) band = Math.min(2, band);
+      if (!has('source')) band = Math.min(3, band);
+      break;
+    case 'p2-purpose':
+      if (!developed) band = Math.min(3, band);
+      if (!has('source') || !has('context')) band = Math.min(4, band);
+      break;
+    case 'p2-crosscheck':
+      if (!has('comparison')) band = Math.min(3, band);
+      if (!has('context')) band = Math.min(4, band);
+      break;
+    case 'p2-utility':
+      if (!has('source')) band = Math.min(2, band);
+      if (!has('context')) band = Math.min(3, band);
+      if (!has('judgement')) band = Math.min(4, band);
+      break;
+    case 'p4-account':
+      if (!has('fact')) band = Math.min(1, band);
+      if (!has('sequence')) band = Math.min(2, band);
+      break;
+    case 'p4-discuss':
+      if (!developed) band = Math.min(2, band);
+      else if (developed + other < 2) band = Math.min(3, band);
+      if (!has('judgement')) band = Math.min(4, band);
+      break;
+  }
+  return { band, strength };
+}
+
+export function scorePlacement(task, { band, strength }) {
+  const [low, high] = levelsFor(task)[band];
+  const fraction = calibration[task.type][band][strength];
+  return Math.min(high, Math.max(low, Math.round(low + (high - low) * fraction)));
+}
+
+export function markHistoryEvidence(task, raw, answer) {
+  if (!raw || typeof raw !== 'object' || typeof raw.nextStep !== 'string' || !raw.nextStep.trim()) {
+    throw new Error('The model returned incomplete marking feedback. Try again.');
+  }
+  const evidence = checkedEvidence(raw.evidence, answer);
+  if (!evidence.length && Number.isInteger(raw.band) && raw.band > 0) {
+    throw new Error('The model could not match its evidence to your answer. Try marking it again.');
+  }
+  const placement = rubricPlacement(task, raw, evidence);
+  const total = scorePlacement(task, placement);
+  return { total, max: task.marks, band: placement.band, evidence: total ? evidence : [], nextStep: raw.nextStep.trim() };
+}

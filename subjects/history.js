@@ -1,9 +1,10 @@
 import { core, depths, prescribed } from './history-content.js';
 import { modelAnswers, questions } from './history-practice.js';
-import { markHistory } from './history-marker.js';
+import { markHistory } from './history-marker.js?v=history-rubrics';
+import { makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=2027';
 import { paperOneMocks, paperTwoMocks, paperFourMocks } from './history-mocks.js?v=2027';
-import { renderMockExams } from './history-mock-view.js?v=2027';
+import { renderMockExams } from './history-mock-view.js?v=history-rubrics';
 
 const byId = (id) => document.getElementById(id);
 const storageKey = 'fresh.history.0470.v1';
@@ -199,7 +200,7 @@ function openTopic(id, sectionId = '') {
     argument.id = 'history-note-argument';
     argument.tabIndex = -1;
     notes.append(argument, element('p', question),
-      reveal('Show planning guidance', advice), reveal('Show model answer', modelAnswers[id]));
+      ...markedWriting('notes-writing-' + id, 'Your answer', topicDrill(id, question, advice)));
     const actions = element('div', '', 'history-notes-actions');
     actions.append(studiedButton(id));
     if (id !== 'versailles') actions.append(flagButton('topic-' + id, title));
@@ -407,51 +408,84 @@ function studiedButton(id) {
   return button;
 }
 
-function markedWriting(id, label, question, guidance, example, source) {
-  const draft = writing(id, label);
+function markingPanel(draft, task) {
   const input = draft.querySelector('textarea');
-  const feedback = element('div', '', 'history-marking');
+  const panel = element('div', '', 'history-marking');
   const status = element('p');
   status.setAttribute('role', 'status');
   const results = element('div');
-  const criteria = source
-    ? [['Use of source evidence', 4], ['Evaluation of usefulness and context', 6]]
-    : [['Accurate and relevant historical evidence', 4], ['Explanation and direct response to the question', 6]];
-  const mark = action('AI mark my answer', async () => {
+  const button = action('Mark answer on this device', assess);
+
+  async function assess() {
+    if (button.disabled) return null;
     const answer = input.value.trim();
     results.replaceChildren();
-    if (!answer || answer.length > 10000) {
-      status.textContent = answer ? 'Keep your answer under 10,000 characters for AI marking.' : 'Write an answer first.';
-      return;
+    if (answer.length > 10000) {
+      status.textContent = 'Keep your answer under 10,000 characters for marking.';
+      return null;
     }
-    mark.disabled = true;
-    status.textContent = 'Starting the on-device marker…';
+    if (!answer) {
+      status.textContent = 'Blank answer · 0/' + task.marks;
+      return 0;
+    }
+    button.disabled = true;
     try {
-      const result = await markHistory({
-        subject: 'history', prompt: question, source, criteria, target: guidance, example
-      }, answer, (message) => { status.textContent = message; });
+      const result = await markHistory(task, answer, (message) => { status.textContent = message; });
       if (input.value.trim() !== answer) {
-        status.textContent = 'Your draft changed during marking. Submit the revised draft for feedback.';
-        return;
+        status.textContent = 'Your draft changed during marking. Mark the revised answer when it is ready.';
+        return null;
       }
-      status.textContent = 'AI practice estimate · ' + result.total + '/10';
-      for (const item of result.criteria) {
-        results.append(element('p', item.name + ' · ' + item.mark + '/' + item.max + '. ' + item.comment));
-        if (item.evidence) results.append(element('blockquote', item.evidence));
+      status.textContent = 'Practice estimate · ' + result.total + '/' + result.max;
+      for (const item of result.evidence) {
+        results.append(element('blockquote', item.quote), element('p', item.comment));
       }
-      results.append(element('p', 'Next step: ' + result.nextStep));
+      results.append(element('p', 'Next step · ' + result.nextStep));
+      return result.total;
     } catch (error) {
       status.textContent = error.message;
+      return null;
     } finally {
-      mark.disabled = false;
+      button.disabled = false;
     }
-  });
+  }
+
   input.addEventListener('input', () => {
     results.replaceChildren();
-    if (!mark.disabled) status.textContent = '';
+    if (!button.disabled) status.textContent = '';
   });
-  feedback.append(mark, element('p', 'Uses a model on your device. The first use downloads the model and requires WebGPU. Scores use a 10-point practice rubric.'), status, results);
-  return [draft, feedback, reveal('Show planning guidance', guidance), reveal('Show model answer', example)];
+  panel.append(button, status, results);
+  return { panel, assess };
+}
+
+function markedWriting(id, label, task) {
+  const draft = writing(id, label);
+  const guidance = reveal('Show marking guidance', task.guidance);
+  return [draft, markingPanel(draft, task).panel, guidance,
+    ...(task.example ? [reveal('Show model answer', task.example)] : [])];
+}
+
+function topicDrill(id, prompt, guidance) {
+  const marks = /^(?:Why|Explain why)\b/i.test(prompt) ? 6 : 10;
+  return makeHistoryTask('1', { marks, prompt, guidance }, { example: modelAnswers[id] });
+}
+
+function renderSkillMarking() {
+  const rubrics = {
+    causes: ['p1-explain', 'p1-explain'],
+    sources: ['p1-describe', 'p1-explain'],
+    comparison: ['p1-describe', 'p1-evaluate']
+  };
+  for (const exercise of document.querySelectorAll('.history-skill-exercise')) {
+    for (const [index, practice] of [...exercise.querySelectorAll('.practice')].entries()) {
+      const type = rubrics[exercise.dataset.skill][index];
+      const marks = { 'p1-describe': 4, 'p1-explain': 6, 'p1-evaluate': 10 }[type];
+      const prompt = practice.querySelector('p').textContent;
+      const example = practice.querySelector('details p').textContent;
+      const task = makeHistoryTask('1', { marks, prompt, guidance: example }, { example });
+      const draft = writing('skills-' + exercise.dataset.skill + '-' + index, 'Your answer');
+      practice.append(draft, markingPanel(draft, task).panel);
+    }
+  }
 }
 
 function renderFlashcards() {
@@ -694,11 +728,6 @@ function renderPractice(focus) {
   prompt.setAttribute('aria-label', 'Write your answer');
   browser.append(results, prompt);
   const related = element('div', '', 'history-study-related');
-  const markAdvice = {
-    4: 'Describe the requested features using distinct, relevant historical details.',
-    6: 'Explain how or why the factors mattered. Develop each link with specific evidence.',
-    10: 'Explain different sides with evidence, then justify your overall judgement.'
-  };
   let entries = [];
 
   function questionMeta(entry) {
@@ -712,12 +741,8 @@ function renderPractice(focus) {
     const heading = element('h4', entry.prompt);
     heading.tabIndex = -1;
     prompt.replaceChildren(element('p', entry.section + (entry.marks ? ' · ' + entry.marks + ' marks' : ''), 'history-study-label'), heading);
-    if (entry.marks) {
-      prompt.append(writing(entry.draftId, 'Your answer'),
-        reveal('Show marking guidance', markAdvice[entry.marks] + ' ' + entry.guidance));
-    } else {
-      prompt.append(...markedWriting(entry.draftId, 'Your answer', entry.prompt, entry.guidance, modelAnswers[id]));
-    }
+    const task = entry.marks ? makeHistoryTask('1', entry) : topicDrill(id, entry.prompt, entry.guidance);
+    prompt.append(...markedWriting(entry.draftId, 'Your answer', task));
     for (const button of list.querySelectorAll('button')) {
       if (button.dataset.key === entry.key) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -802,7 +827,9 @@ function renderPractice(focus) {
   const sourceQuestion = 'How useful is this speech for understanding US aims before the Paris Peace Conference? Use the wording and the occasion.';
   const sourceGuidance = 'Explain what the wording reveals, why Wilson made the speech in 1917, and what it can tell us about his later negotiating aims.';
   paper2.append(source, element('p', provenance), element('p', sourceQuestion),
-    ...markedWriting('paper-2-versailles', 'Your answer', sourceQuestion, sourceGuidance, modelAnswers.source, provenance + '\n' + source.textContent),
+    ...markedWriting('paper-2-versailles', 'Your answer',
+      makeHistoryTask('2', { letter: 'd', marks: 8, prompt: sourceQuestion, guidance: sourceGuidance },
+        { example: modelAnswers.source, sources: [{ label: 'A', provenance, passage: source.textContent }] })),
     flagButton('paper-2', 'Paper 2 source practice'));
   grid.append(paper2);
 
@@ -810,7 +837,7 @@ function renderPractice(focus) {
     const paper4 = practiceCard('paper-4', 'Paper 4 · Alternative to Coursework', '1 hour · 40 marks. Practise a structured account followed by an assessment of significance.');
     if (depth) {
       paper4.append(element('h4', depth[1]), element('p', depth[3]),
-        ...markedWriting('paper-4-' + depth[0], 'Your plan or answer', depth[3], depth[4], modelAnswers[depth[0]]),
+        ...markedWriting('paper-4-' + depth[0], 'Your answer', topicDrill(depth[0], depth[3], depth[4])),
         flagButton('paper-4', 'Paper 4 depth-study practice'));
     } else paper4.append(element('p', 'Choose a depth study in Course settings to see the writing prompt.'));
     grid.append(paper4);
@@ -825,7 +852,7 @@ function renderPractice(focus) {
   }
   const mocks = practiceCard('mocks', 'Mock exams', 'Original Cambridge-style papers with a timer and marking guidance.');
   const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];
-  mocks.append(renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing }));
+  mocks.append(renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel }));
   const resources = element('nav', '', 'history-section-links');
   resources.setAttribute('aria-label', 'History teaching and exam references');
   resources.append(
@@ -874,6 +901,7 @@ form.addEventListener('submit', (event) => {
 });
 search.addEventListener('input', renderTopics);
 topicScope.addEventListener('change', renderTopics);
+renderSkillMarking();
 renderCourse();
 const views = [...document.querySelectorAll('.history-view')];
 const tabs = [...document.querySelectorAll('.history-nav a')];
