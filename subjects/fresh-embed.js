@@ -69,7 +69,7 @@
   }
 
   // the old Design & Technology app is never shown, framed or not: it always opens the new site instead
-  if (!framed || site === 'dt') { (site === 'dt' && framed ? window.top : window).location.replace(target()); return; }
+  if (!framed || site === 'dt') { (site === 'dt' && framed ? window.top.location : location).replace(target()); return; }
 
   document.documentElement.classList.add('fresh-embed');
   var css = document.createElement('style');

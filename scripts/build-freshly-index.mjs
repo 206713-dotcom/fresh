@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business': 'business' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Computer Science': 'computer-science', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business': 'business' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -105,6 +105,7 @@ const SITE = {
   history: { site: 'The Gallery', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
   sociology: { site: 'Fresh Sociology', prefix: ['subjects/sociology/', 'subjects/sociology.html'], aka: ['sociology', 'soc', 'socio', 'fresh sociology', '0495', '9699'], levels: 'KS3, IGCSE 0495, AS and A Level (9699), chosen with the stage tabs.' },
   economics: { site: 'EcBiz Economics', prefix: ['subjects/economics/', 'subjects/economics.html', 'subjects/economics-games.html'], aka: ['economics', 'econ', 'econs', 'eco', 'ecbiz economics', '0455'] },
+  sat: { site: 'Fresh SAT', prefix: ['subjects/sat/'], aka: ['sat', 'digital sat', 'college board', 'bluebook', 'sat prep', 'test prep'], levels: 'The Digital SAT: Reading and Writing, and Math.' },
   business: { site: 'EcBiz Business', prefix: ['subjects/business/', 'subjects/business.html'], aka: ['business', 'business studies', 'biz', 'bs', 'ecbiz business', 'ecbiz', '0450', '0264'] },
 };
 // A term to suggest ("Find osmosis") on each subject's pages; each must be in that subject's searchable items (checked below).
