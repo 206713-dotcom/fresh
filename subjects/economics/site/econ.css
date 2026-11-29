@@ -218,3 +218,7 @@
 .kt-pop .kt-tip { font-size: 14px; padding: 8px 10px; border-radius: 10px; background: #f6f9e8; }
 .kt-pop .kt-tip span { display: block; font: 600 11px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--hue); margin-bottom: 2px; }
 .kt-x { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 17px; line-height: 1; cursor: pointer; color: var(--ink-2); }
+
+/* the developer credit, readable on the dark start screen */
+.start .made-by { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .28); color: #cfe6da; }
+.start .made-by b { color: #ffffff; }
