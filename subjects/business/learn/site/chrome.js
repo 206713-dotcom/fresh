@@ -343,7 +343,7 @@
   function open(trigger, panel) {
     if (state.open && state.open.panel === panel) { close(true); return; }
     close(false);
-    state.open = { trigger: trigger, panel: panel, id: ariaId(panel) };
+    state.open = { trigger: trigger, panel: panel };
     panel.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     if (trigger.id === 'mobileNavBtn') {
@@ -361,6 +361,13 @@
       e.preventDefault();
       var panel = document.getElementById(toggle.getAttribute('data-biz-dropdown') || toggle.getAttribute('data-biz-drawer'));
       if (panel) open(toggle, panel);
+      return;
+    }
+    var coin = t.closest('.biz-coin');
+    if (coin) {
+      /* Reuse the dialog gis-points.js already mounts; no second wallet UI. */
+      var fpTrigger = $('[data-gis-points-trigger]');
+      if (fpTrigger) { e.preventDefault(); fpTrigger.click(); }
       return;
     }
     var sub = t.closest('.biz-sub-toggle');
@@ -421,7 +428,12 @@
       else if (target.nodeType === 1) el = target;
     }
     if (!el && fallbackSelector) el = $(fallbackSelector);
-    if (!el && create) { el = create(); state.created.push(el); }
+    if (!el && create) {
+      el = create();
+      /* Only nodes we actually created (marked by the factory) may be removed
+         by destroy(); the factory may also return an existing #bar. */
+      if (el && el.getAttribute && el.getAttribute('data-biz-created') !== null) state.created.push(el);
+    }
     return el;
   }
   function ready(fn) {
@@ -445,7 +457,7 @@
           var bar = $('#bar');
           if (bar) return bar;
           var h = document.createElement('header');
-          h.className = 'bar biz-chrome-bar'; h.id = 'biz-chrome-header';
+          h.className = 'bar biz-chrome-bar'; h.id = 'biz-chrome-header'; h.setAttribute('data-biz-created', '');
           var v = $('#view');
           if (v && v.parentNode) v.parentNode.insertBefore(h, v); else document.body.insertBefore(h, document.body.firstChild);
           return h;
@@ -465,7 +477,7 @@
         injectCss();
         var host = resolve(target, '#biz-chrome-footer', function () {
           var f = document.createElement('footer');
-          f.className = 'biz-chrome-footer'; f.id = 'biz-chrome-footer';
+          f.className = 'biz-chrome-footer'; f.id = 'biz-chrome-footer'; f.setAttribute('data-biz-created', '');
           document.body.appendChild(f);
           return f;
         });

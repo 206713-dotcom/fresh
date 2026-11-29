@@ -1,7 +1,8 @@
 /* EcBiz Business: the native concept-video player.
- * window.BizVideo.mount(host, videoId, opts) plays one of the 25 Business concept videos inline in `host`,
- * drawn on a canvas by this file (no iframe, no js/views/videos.js). Content is read from
- * ../data/videos_manifest.json (scenes, labels, scripts, recap quiz) and ../data/video_audio_index.json
+ * window.BizVideo.mount(host, videoId, opts) plays one of the 86 Business videos inline in `host`
+ * (25 topic videos + 61 syllabus-point videos), drawn on a canvas by this file (no iframe, no js/views/videos.js).
+ * Content is read from ../data/videos_manifest.json and ../data/syllabus_videos.json (same schema:
+ * scenes, labels, scripts, recap quiz) and ../data/video_audio_index.json
  * (one recorded narration clip per scene). The scene diagrams keep the numbers and labels of the workspace
  * player's teaching diagrams; the look is EcBiz Business's own (forest green, lime and gold).
  * Returns a cleanup function that stops the video and removes the player.
@@ -1075,9 +1076,32 @@
     VID_U5_05: ["doc", "chartF", "coinF"], VID_U6_01: ["gearF", "chartF", "factory"], VID_U6_02: ["field", "factory", "globeF"],
     VID_U6_03: ["gearF", "globeF", "truckF"]
   };
+  /* The 61 syllabus-point videos have no hand-picked artwork. Derive a stable trio from the point code
+     and the first scene's labels (same idea as the workspace player) so each has its own visual identity. */
+  var ART_POOL = ["shop", "factory", "people", "chartF", "coinF", "doc", "globeF", "truckF", "pin", "clock", "gearF", "shieldF", "field", "bankF", "scale", "bulbF"];
+  function hashStr(s) {
+    var h = 2166136261, i;
+    for (i = 0; i < String(s).length; i++) { h ^= String(s).charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h >>> 0;
+  }
+  function episodeArt(video) {
+    if (EPISODE_ART[video.video_id]) return EPISODE_ART[video.video_id];
+    var labels = (video.scenes && video.scenes[0] && video.scenes[0].on_screen_labels) || [];
+    var out = [];
+    labels.forEach(function (l) { var k = autoIcon(l, out.length); if (out.indexOf(k) < 0) out.push(k); });
+    out = out.slice(0, 3);
+    var h = hashStr(video.chapter_code || video.video_id), n = 0;
+    while (out.length < 3 && n < ART_POOL.length * 2) {
+      var k = ART_POOL[(h + n * 7) % ART_POOL.length];
+      if (out.indexOf(k) < 0) out.push(k);
+      n++;
+    }
+    while (out.length < 3) out.push(ART_POOL[out.length % ART_POOL.length]);
+    return out;
+  }
   function makeBackdrop(video) {
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-    var c = cv.getContext("2d"), art = EPISODE_ART[video.video_id] || ["shop", "chartF", "people"];
+    var c = cv.getContext("2d"), art = episodeArt(video);
     var g = c.createLinearGradient(0, 0, W * .4, H * 1.2);
     g.addColorStop(0, "#0b1c16"); g.addColorStop(.55, "#11291f"); g.addColorStop(1, "#1d3b30");
     c.fillStyle = g; c.fillRect(0, 0, W, H);
@@ -1135,13 +1159,20 @@
   function getJSON(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
   function loadData(root) {
     if (dataPromise) return dataPromise;
+    /* Captions exist only for the 25 topic videos. Keep the captions index on its own promise so a missing
+       or slow track can never hold up the manifest, syllabus videos or narration. */
+    var captionsP = getJSON(root + "data/video_captions_index.json").catch(function () { return null; });
     dataPromise = Promise.all([
       getJSON(root + "data/videos_manifest.json"),
+      getJSON(root + "data/syllabus_videos.json").catch(function () { return { videos: [] }; }),
       getJSON(root + "data/video_audio_index.json").catch(function () { return null; })
     ]).then(function (res) {
-      var by = {};
-      (res[0].videos || []).forEach(function (v) { by[v.video_id] = v; });
-      return { by: by, audio: res[1] };
+      var by = {}, i, list;
+      for (i = 0; i < res.length - 1; i++) {
+        list = (res[i] && res[i].videos) || [];
+        list.forEach(function (v) { if (v && v.video_id && !by[v.video_id]) by[v.video_id] = v; });
+      }
+      return { by: by, audio: res[2], captionsP: captionsP };
     });
     dataPromise.catch(function () { dataPromise = null; });
     return dataPromise;
@@ -1256,7 +1287,7 @@
     var raf = 0, lastTick = 0, lastFrame = 0, capText = null, quizShown = false, started = false, seenOnScreen = false, playStart = 0;
     var narr = { token: 0, idx: -1, mode: "none", state: "idle", sent: 0, waitStart: 0, src: "", guard: 0 };
     var pxW = 0, pxH = 0, cssW = 0, cssH = 0;
-    var voiceOn = prefs.voice, ccOn = prefs.cc, speed = prefs.speed;
+    var voiceOn = prefs.voice, ccOn = prefs.cc, speed = prefs.speed, ccAllowed = true;
 
     /* ---------- clips ---------- */
     function clipMeta(i) {
@@ -1411,7 +1442,7 @@
       return weights.length - 1;
     }
     function updateCaption() {
-      var t = ended ? "" : (sents[captionIdx()] || "");
+      var t = (!ccOn || ended) ? "" : (sents[captionIdx()] || "");
       if (t !== capText) { capText = t; capEl.textContent = t; }
       return t;
     }
@@ -1609,7 +1640,16 @@
       if (playing) startNarr(local);
       render();
     }
-    function setCC(on) { ccOn = on; prefs.cc = on; savePrefs(); ccBtn.setAttribute("aria-pressed", String(on)); el.classList.toggle("bv-nocc", !on); }
+    function setCC(on) {
+      ccOn = !!on && ccAllowed;
+      ccBtn.hidden = !ccAllowed; ccBtn.disabled = !ccAllowed;
+      ccBtn.style.display = ccAllowed ? "" : "none";   /* .bv-btn sets display, so hide explicitly too */
+      ccBtn.setAttribute("aria-pressed", String(ccOn));
+      ccBtn.setAttribute("aria-label", ccAllowed ? "Captions" : "Captions not available for this video");
+      if (ccAllowed) { prefs.cc = ccOn; savePrefs(); }
+      el.classList.toggle("bv-nocc", !ccOn);
+      if (!ccOn) { capText = ""; capEl.textContent = ""; }
+    }
     function setSpeed(s) {
       speed = s; prefs.speed = s; savePrefs(); speedBtn.textContent = (s === 1 ? "1" : String(s)) + "×";
       speedBtn.setAttribute("aria-label", "Playback speed " + s + "×");
@@ -1732,6 +1772,13 @@
       video = d.by[videoId];
       if (!video) { msgEl.textContent = "That video was not found."; return; }
       audioIndex = d.audio;
+      /* Only the 25 topic videos have an indexed caption track. A syllabus-point video stays fully playable:
+         narration comes from the audio index (all 86), and the CC control is hidden rather than left waiting. */
+      d.captionsP.then(function (idx) {
+        if (dead || !video) return;
+        ccAllowed = !!(idx && idx[video.video_id]);
+        setCC(ccOn);
+      }).catch(function () { });
       scenes = video.scenes || [];
       el.setAttribute("aria-label", "Concept video: " + video.video_title);
       q(".bv-kicker").textContent = "Unit " + video.unit_number + " · " + video.chapter_code + " · " + (video.chapter_title || "");
