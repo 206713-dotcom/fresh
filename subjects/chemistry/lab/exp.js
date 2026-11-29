@@ -547,5 +547,7 @@ window.LabExp={EXP,load,doStep,get cur(){return cur}};
 {const b=document.querySelector('.brand span');if(b)b.textContent='IGCSE, AS & A Level apparatus · reactions · experiments';}
 try{renderShelf();}catch(e){}
 renderInspector();
+/* opened from a Quilio lecture: lab/#exp=<id> sets that experiment up straight away */
+{const m=/^#exp=([\w-]+)/.exec(location.hash);if(m&&EXP.some(e=>e.id===m[1])){stage=EXP.find(e=>e.id===m[1]).stage;setTimeout(()=>load(m[1]),400);}}
 }catch(e){console.error('Experiments layer failed',e);}
 })();

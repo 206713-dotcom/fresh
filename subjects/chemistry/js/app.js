@@ -90,13 +90,33 @@
 
   /* ---------- data ---------- */
   // The lecture text of a stage lives in a few text files. They are fetched and read the first time the stage is needed.
+  const texts = {}, parts = {};
+  const fileText = f => texts[f] || (texts[f] = fetch(f).then(r => { if (!r.ok) { console.warn('Quilio: missing', f, r.status); return ''; } return r.text(); }).catch(e => { console.warn('Quilio: failed', f, e); delete texts[f]; return ''; }));
+  function apply(S, G) {
+    S.all.forEach(L => { const g = G[L.id]; if (!g || L.applied) return; L.applied = true; L.secs = g.b.filter(b => b[0] === 'h2').map(b => b[1]); L.defs = g.b.filter(b => b[0] === 'def').map(b => [b[1], b[2]]);
+      L.secs.forEach(x => SEARCH.push({ L, t: x, k: 1, hay: plain(x).toLowerCase() })); L.defs.forEach(d => SEARCH.push({ L, t: d[0], k: 2, hay: plain(d[0]).toLowerCase() })); });
+  }
   function stageData(S) {
-    return files[S.id] || (files[S.id] = Promise.all(S.files.map(f => fetch(f).then(r => { if (!r.ok) { console.warn('Quilio: missing', f, r.status); return ''; } return r.text(); }).catch(e => { console.warn('Quilio: failed', f, e); return ''; }))).then(texts => {
-      const G = {}; texts.forEach(t => Guide.parseGuides(t, G)); Guide.patch(G);
-      S.all.forEach(L => { const g = G[L.id]; if (!g) return; L.secs = g.b.filter(b => b[0] === 'h2').map(b => b[1]); L.defs = g.b.filter(b => b[0] === 'def').map(b => [b[1], b[2]]);
-        L.secs.forEach(x => SEARCH.push({ L, t: x, k: 1, hay: plain(x).toLowerCase() })); L.defs.forEach(d => SEARCH.push({ L, t: d[0], k: 2, hay: plain(d[0]).toLowerCase() })); });
+    return files[S.id] || (files[S.id] = Promise.all(S.files.map(fileText)).then(texts => {
+      const G = {}; texts.forEach(t => Guide.parseGuides(t, G)); Guide.patch(G); apply(S, G);
       return G;
     }).catch(e => { delete files[S.id]; throw e; }));
+  }
+  // only the files that hold these lectures (a lecture page or a homework link needs 2 files, not the whole stage)
+  function lectData(Ls) {
+    Ls = Ls.filter(Boolean); const out = {};
+    return Promise.all([...new Set(Ls.map(L => L.stage))].map(S => {
+      const mine = Ls.filter(L => L.stage === S), idx = [...new Set(mine.flatMap(L => L.f || []))].sort((a, b) => a - b);
+      if (files[S.id] || !idx.length || mine.some(L => !L.f)) return stageData(S).then(G => { out[S.id] = G; });
+      const key = S.id + ':' + idx.join(',');
+      return (parts[key] || (parts[key] = Promise.all(idx.map(i => fileText(S.files[i]))).then(ts => { const G = {}; ts.forEach(t => Guide.parseGuides(t, G)); Guide.patch(G); apply(S, G); return G; }))).then(G => { out[S.id] = G; });
+    })).then(() => out);
+  }
+  /* the Olympiad section (past papers, training, level test: about 0.8 MB) loads only when it is needed */
+  let olyP = null;
+  function needOly() {
+    if (window.Olympiad && window.LevelTest) return Promise.resolve();
+    return olyP || (olyP = ['pastpapers', 'olympiad', 'train-data', 'training', 'leveltest'].reduce((p, n) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + n + '.js?v=quilio-2711'; s.onload = ok; s.onerror = ok; document.body.appendChild(s); })), Promise.resolve()));
   }
   const here = h => decodeURIComponent(location.hash.slice(1)) === h;
   const stageDone = S => S.all.filter(l => done.has(l.id)).length;
@@ -167,14 +187,14 @@
         <div class="hm-card panel"><header><p class="kicker">One element</p><h2>Meet an element.</h2></header><div id="hmEl" class="hm-el"></div><div class="hm-row"><button type="button" class="chip" data-hm="el">Another element</button><a class="chip" href="#periodic-table">Open the Periodic Table</a></div></div>
       </section>
       <section class="hm-sec">
-        <div class="hm-card panel hm-olympiad"><header><p class="kicker">Olympiad</p><h2>Ready for the Chemistry Olympiad?</h2><p>A ${window.Training ? Training.count : 13}-module training course with worked examples, problem ladders and spaced review; the competitions from C3L6 to the IChO; the IChO syllabus mapped onto these lectures; ${Olympiad.count} original problems with worked solutions; and every free past-paper archive.</p></header>
+        <div class="hm-card panel hm-olympiad"><header><p class="kicker">Olympiad</p><h2>Ready for the Chemistry Olympiad?</h2><p>A ${window.Training ? Training.count : 13}-module training course with worked examples, problem ladders and spaced review; the competitions from C3L6 to the IChO; the IChO syllabus mapped onto these lectures; ${window.Olympiad ? Olympiad.count : 22} original problems with worked solutions; and every free past-paper archive.</p></header>
           <div class="hm-row"><a class="chip" href="#olympiad-competitions">Competitions</a><a class="chip" href="#olympiad-syllabus">IChO syllabus</a><a class="chip" href="#olympiad-practice">Practice problems</a><a class="chip" href="#olympiad-papers">Past papers</a></div><div class="hm-row"><a class="btn small" href="#olympiad-train">Start training ${ARROW}</a></div></div>
       </section>
       <section class="hm-sec"><header><p class="kicker">Inside every lecture</p><h2>How a lecture works.</h2></header>
         <ol class="hm-how">${[['First look', 'The whole lecture in a few sentences, before any detail.'], ['Notes', 'Every concept the syllabus asks for, numbered the way your syllabus numbers it.'], ['Live figure', 'A model you can change, on the lectures marked Live.'], ['What earns the marks', 'The wording mark schemes reward, with a mode that hides the answers.'], ['Check yourself', 'Original exam-style questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
       <section class="hm-sec"><header><p class="kicker">Four stages, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
         <div class="hm-stages" id="hmStages"></div></section>
-      <footer class="hm-foot"><a href="#chemistry">All lectures</a><a href="#periodic-table">Periodic Table</a><a href="#simulations">Simulations</a><a href="#record">Your record</a><a href="#definitions">Definitions</a><a href="#olympiad">Olympiad</a><a href="#about-us">About this site</a><a href="#developers">Developers</a><a href="${PHYSICS_URL}">Twistor Physics</a>${window.GEO_HOME ? `<a href="${window.GEO_HOME}">ΦΥΣΙΣ home</a>` : ''}</footer>`;
+      <footer class="hm-foot"><a href="#chemistry">All lectures</a><a href="#periodic-table">Periodic Table</a><a href="#simulations">Simulations</a><a href="#record">Your record</a><a href="#dictionary">Dictionary</a><a href="#flashcards">Flashcards</a><a href="#definitions">Definitions</a><a href="#olympiad">Olympiad</a><a href="#about-us">About this site</a><a href="#developers">Developers</a><a href="${PHYSICS_URL}">Twistor Physics</a>${window.GEO_HOME ? `<a href="${window.GEO_HOME}">ΦΥΣΙΣ home</a>` : ''}</footer>`;
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Widgets.clear(); labMount(); Snd.tick(); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else hmElement(); Snd.tick(); return; }
@@ -252,7 +272,7 @@
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')}</span><span>${d} done</span></div>
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#start"><b>Chemistry home</b><span>Live models, a question and an element, on one page.</span></a><a class="toolcard panel" href="#periodic-table"><b>Periodic Table</b><span>All 118 elements. Click one for its numbers, family and electronic configuration.</span></a><a class="toolcard panel" href="#definitions"><b>Definitions</b><span>Every definition from every lecture, in one searchable list.</span></a><a class="toolcard panel" href="#olympiad"><b>Olympiad</b><span>Competitions, the IChO syllabus, practice problems and past papers.</span></a></div>
+      <div class="toolrow"><a class="toolcard panel" href="#start"><b>Chemistry home</b><span>Live models, a question and an element, on one page.</span></a><a class="toolcard panel" href="#periodic-table"><b>Periodic Table</b><span>All 118 elements. Click one for its numbers, family and electronic configuration.</span></a><a class="toolcard panel" href="#dictionary"><b>Dictionary</b><span>Every key term with its topic, definition and key facts. Searchable, A to Z.</span></a><a class="toolcard panel" href="#flashcards"><b>Flashcards</b><span>Quick revision: flip a card, say if you knew it, and the hard words come back.</span></a><a class="toolcard panel" href="#olympiad"><b>Olympiad</b><span>Competitions, the IChO syllabus, practice problems and past papers.</span></a></div>
     </div>`;
   }
 
@@ -291,7 +311,7 @@
       <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${S.label} ${L.code}</span><span>${L.mins} min read</span><span>${plural(L.ns, 'concept')}</span><span>${plural(L.q, 'question')}</span>${Films.has(L.id) ? '<span class="film-dot">Film</span>' : ''}${Widgets.has(L.id) ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look" id="firstLook"><span class="lbl">First look</span>Loading the lecture…</div></header><div id="lectBody"></div></article>
       <aside class="rail toc" aria-label="In this lecture"><div class="rail-box panel" id="tocBox"><h4>In this lecture</h4></div></aside></div>`;
     let rec;
-    try { rec = (await stageData(S))[L.id]; } catch (e) { rec = null; }
+    try { rec = ((await lectData([L]))[S.id] || {})[L.id]; } catch (e) { rec = null; }
     if (!here(L.id)) return;
     if (!rec) { $('#firstLook').innerHTML = '<span class="lbl">Could not load</span>This lecture did not load. Check your connection and <a href="#' + L.id + '" data-act="retry">try again</a>.'; return; }
     CUR = { L, rec }; window.dispatchEvent(new Event('gc-view'));
@@ -336,7 +356,7 @@
 
   function vDefs() {
     const fid = 'defFilter';
-    view.innerHTML = `<div class="page">${crumbs([['#chemistry', 'Chemistry'], ['', 'Definitions']])}<header class="page-head"><h1>Definitions</h1><p>Every definition from every lecture. These are the ones worth learning word for word.</p></header>
+    view.innerHTML = `<div class="page">${crumbs([['#chemistry', 'Chemistry'], ['', 'Definitions']])}<header class="page-head"><h1>Definitions</h1><p>Every definition from every lecture. These are the ones worth learning word for word. For the topic, key facts and examples of each word, open the <a href="#dictionary">Dictionary</a>; to test yourself, use <a href="#flashcards">Flashcards</a>.</p></header>
       <div class="filterbar"><input id="${fid}" type="search" placeholder="Filter definitions" aria-label="Filter definitions" autocomplete="off">${IDX.stages.map(S => `<a class="chip" href="#definitions" data-jump="defs-${S.id}" style="${hue(S)}">${S.label}</a>`).join('')}</div>
       <div class="defs">${IDX.stages.map(S => { const n = S.all.reduce((a, l) => a + l.nd, 0); return n ? `<section id="defs-${S.id}" style="${hue(S)}"><h2>${S.label} <small style="font-size:14px;color:var(--ink-3)">${n}</small></h2><div class="def-list" data-defs="${S.id}"><p class="def-wait">Loading the ${S.label} definitions…</p></div></section>` : ''; }).join('')}</div></div>`;
     const input = $('#' + fid), apply = () => { const q = input.value.trim().toLowerCase(); $$('.def-item').forEach(a => a.hidden = !!q && !a.dataset.t.includes(q)); $$('.defs section').forEach(x => x.hidden = !!q && !$$('.def-item:not([hidden])', x).length); };
@@ -402,12 +422,12 @@
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
-    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); Olympiad.leave(view); if (window.LevelTest) LevelTest.leave(); document.title = 'Quilio';
+    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (window.Olympiad) Olympiad.leave(view); if (window.LevelTest) LevelTest.leave(); document.title = 'Quilio';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     window.dispatchEvent(new Event('gc-view'));
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide(); let st = null;
-    if (h === 'home') vHub(); else if (h === 'chemistry') vChem(); else if (h === 'about-us') vAbout(); else if (h === 'developers') vDevs(); else if (h === 'periodic-table') vPT(); else if (h === 'simulations' || h === 'live-models') vModels(); else if (h === 'definitions') vDefs(); else if (h.startsWith('olympiad')) Olympiad.render(view, h); else if (h === 'level-test' && window.LevelTest) LevelTest.render(view); else if (h === 'record' && window.Revise) Revise.page(view); else if (h === 'mistakes' && window.Classroom) Classroom.mistakes(view); else if ((h === 'teach' || h === 'teach-results' || h === 'teach-admin') && window.Classroom) Classroom.teach(view, h); else if (h.startsWith('hw=') && window.Classroom) Classroom.hw(view, h.slice(3));
+    if (h === 'home') vHub(); else if (h === 'chemistry') vChem(); else if (h === 'about-us') vAbout(); else if (h === 'developers') vDevs(); else if (h === 'periodic-table') vPT(); else if (h === 'simulations' || h === 'live-models') vModels(); else if (h === 'definitions') vDefs(); else if (h.startsWith('dictionary') && window.Dict) Dict.page(view, h); else if (h === 'flashcards' && window.Dict) Dict.cards(view); else if (h.startsWith('olympiad') || h === 'level-test') { if (window.Olympiad && window.LevelTest) { if (h === 'level-test') LevelTest.render(view); else Olympiad.render(view, h); } else { view.innerHTML = '<div class="page"><p class="cr-wait" style="padding:40px 0">Loading…</p></div>'; needOly().then(() => { if (decodeURIComponent(location.hash.slice(1)) === h) route(); }); } } else if (h === 'record' && window.Revise) Revise.page(view); else if (h === 'mistakes' && window.Classroom) Classroom.mistakes(view); else if ((h === 'teach' || h === 'teach-results' || h === 'teach-admin') && window.Classroom) Classroom.teach(view, h); else if (h.startsWith('hw=') && window.Classroom) Classroom.hw(view, h.slice(3));
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vChem();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('olympiad') ? 'olympiad' : h === 'mistakes' ? 'record' : h.startsWith('teach') ? 'teach' : h)));
@@ -484,11 +504,11 @@
     document.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || ''; if (h === window.GEO_HOME) { e.preventDefault(); tell({ gc: 'home' }); } else if (h.startsWith('https://claude.ai/') && !a.target) { e.preventDefault(); try { window.parent.location.href = h; } catch (er) { location.href = h; } } }, true);
     window.addEventListener('hashchange', () => tell({ gc: 'hash', h: location.hash.slice(1) }));
   }
-  window.GC = { num, norm, hit, plural, tex, inline, plain, esc, store, done, ALL, BY, cur: () => CUR, stageData, get IDX() { return IDX; } };
+  window.GC = { num, norm, hit, plural, tex, inline, plain, esc, store, done, ALL, BY, cur: () => CUR, stageData, lectData, needOly, get IDX() { return IDX; } };
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=bank4'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=bank5'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
@@ -496,7 +516,9 @@
     air(); window.addEventListener('hashchange', route); route();
     window.dispatchEvent(new Event('fresh-science-ready'));   // hides Fresh's loading screen and starts the entrance film
     // fetch the remaining stages quietly, one after another, so that search and the definitions list cover everything
-    setTimeout(() => IDX.stages.reduce((p, S) => p.then(() => stageData(S)).catch(() => { }), Promise.resolve()), 1800);
+    // later, when the page is idle: the rest of the stages (for search and definitions) and the Olympiad section
+    const idle = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 300));
+    setTimeout(() => idle(() => IDX.stages.reduce((p, S) => p.then(() => new Promise(ok => idle(ok))).then(() => stageData(S)).catch(() => { }), Promise.resolve()).then(() => idle(needOly))), 5000);
   }
   boot();
 })();
