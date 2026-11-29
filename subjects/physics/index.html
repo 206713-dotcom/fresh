@@ -790,14 +790,24 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <link rel="stylesheet" href="css/v4.css">
 <link rel="stylesheet" href="css/v5.css">
 <link rel="stylesheet" href="css/twistor.css">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
 </head>
 <body class="locked">
+
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#home">Twistor</a>
+</nav>
 <canvas id="void" aria-hidden="true"></canvas>
 <div id="far" aria-hidden="true"></div>
 <div class="gate tw-gate" id="gate">
   <canvas id="tw-canvas" class="gate-canvas tw-canvas" aria-hidden="true"></canvas>
   <div class="gate-shade" aria-hidden="true"></div>
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <span class="fresh-subject-title">Twistor</span>
   <button type="button" class="gate-sound" id="gate-sound" aria-pressed="true" aria-label="Music when you enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><g class="s-on" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></g><g class="s-off" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
+</nav>
   <div class="tw-hero">
     <h1 class="tw-word">Twistor</h1>
     <p class="tw-motto">Physics, untangled.</p>
@@ -836,10 +846,7 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <header class="top">
   <div class="readbar" aria-hidden="true"><i id="readbar"></i></div>
   <div class="wrap">
-    <a class="hbtn physis-home" href="../../" aria-label="Fresh homepage" title="Back to the Fresh homepage"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.6 10 3.6l7 6M5.4 8.2v8.2h9.2V8.2M8.6 16.4v-4h2.8v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="brand tw-brand" href="#home" aria-label="Twistor home"><svg class="tw-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="twm-a" x1="5" y1="9" x2="20" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5cd6ff"/><stop offset="1" stop-color="#8f8cff"/></linearGradient><linearGradient id="twm-b" x1="12" y1="9" x2="27" y2="23" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e070ff"/><stop offset="1" stop-color="#ffb87a"/></linearGradient><mask id="twm-ma" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><path d="M14.2 11.02A7.2 7.2 0 0 1 18.13 8.91" fill="none" stroke="#000" stroke-width="4.8"/></mask><mask id="twm-mb" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32"><rect width="32" height="32" fill="#fff"/><path d="M17.8 20.98A7.2 7.2 0 0 1 13.88 23.09" fill="none" stroke="#000" stroke-width="4.8"/></mask></defs><circle cx="12.6" cy="16" r="7.2" fill="none" stroke="url(#twm-a)" stroke-width="2.3" mask="url(#twm-ma)"/><circle cx="19.4" cy="16" r="7.2" fill="none" stroke="url(#twm-b)" stroke-width="2.3" mask="url(#twm-mb)"/></svg><span>Twistor</span></a>
     <nav class="nav" aria-label="Main">
-      <a class="nav-home" href="../../" aria-label="Fresh homepage" title="Back to the Fresh homepage"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.6 10 3.6l7 6M5.4 8.2v8.2h9.2V8.2M8.6 16.4v-4h2.8v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fresh</span></a>
       <a href="#physics" data-nav="physics">Physics</a>
       <a href="#practicals" data-nav="practicals">Practicals</a>
       <a href="#test" data-nav="test">Tests</a>
@@ -902,6 +909,5 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <script src="js/tw-gate.js"></script>
 <script src="js/tw-smooth.js"></script>
 <script src="js/tw-ask.js"></script>
-<script src="../../fresh-back.js" defer></script>
 </body>
 </html>

@@ -8,26 +8,32 @@
 <link rel="icon" href="../fresh.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../gis-points.css?v=3">
 <script src="../gis-points.js?v=5" defer></script>
-<link rel="stylesheet" href="english/study.css?v=hero-rotation">
-<script type="module" src="english/study.mjs?v=studio-light"></script>
-<script type="module" src="english/room-hero.mjs"></script>
+<link rel="stylesheet" href="english/study.css?v=rotation-controls">
+<script type="module" src="english/study.mjs?v=section-bank"></script>
+<script type="module" src="english/room-hero.mjs?v=rotation-controls"></script>
+<link rel="stylesheet" href="../fresh-subject-header.css?v=1">
 </head>
 <body class="language-studio">
 <a class="skip" href="#main">Skip to content</a>
+
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#reading-room">English Studio</a>
+</nav>
 <header class="studio-header">
   <div class="wrap studio-header-inner">
-    <a class="brand" href="#reading-room"><img src="../fresh.svg" width="34" height="34" alt=""> English Studio</a>
+    <a class="brand" href="#reading-room">English Studio</a>
     <nav class="studio-header-nav studio-tabs" aria-label="Main navigation" data-exam-help>
       <a href="#reading-room">Home</a>
       <a href="#workshop">Skills</a>
       <a href="#practice">Practice</a>
       <a href="#technique-quiz">Quizzes</a>
+      <a href="english/section-quiz.html?course=language" data-exam-help>MCQ bank</a>
       <a href="english-reading-lab.html">Reading Lab</a>
       <a href="#course-guide">Exam guide</a>
       <a id="notebook-link" data-studio-notebook href="english-mistake-notebook.html">Notebook</a>
     </nav>
     <div class="studio-header-tools">
-      <a class="button return-to-fresh" href="../index.html" data-exam-help>Return to Fresh</a>
       <button id="theme" type="button" aria-pressed="false">Dark mode</button>
     </div>
   </div>
@@ -49,7 +55,7 @@
         <img class="room-photo" data-src="english/coastal-lookout.webp" width="1600" height="900" alt="">
         <img class="room-photo" data-src="english/night-market.webp" width="1600" height="900" alt="">
       </div>
-      <button class="room-rotation" type="button" hidden>Pause images</button>
+      <button class="room-rotation" type="button" aria-label="Pause images" hidden></button>
     </div>
     <section class="studio-continue" aria-labelledby="continue-title">
       <div>
@@ -191,6 +197,5 @@
     <a href="../privacy.html">Privacy notice</a>
   </nav>
 </footer>
-<script src="../fresh-back.js" defer></script>
 </body>
 </html>
