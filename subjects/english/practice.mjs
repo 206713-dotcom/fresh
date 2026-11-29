@@ -1,3 +1,4 @@
+import { languageEssays } from './large-practice.mjs';
 import { extraDeskTasks } from './expanded-bank.mjs';
 const harbour = `At six on Saturday, the harbour gates were already open. Volunteers had moved the repair workshop indoors after overnight rain. The new hall was harder to find, so Mina chalked arrows on the pavement. By noon, thirty bicycles had been repaired. She counted the untouched bicycles twice before deciding to keep the doors open another hour.`;
 
@@ -48,9 +49,27 @@ const exercises = [
     example: '“I would support” leaves the possibility open, while “if” introduces the changes that must happen first. The resident’s specific demands on noise and litter link their support directly to avoiding a repeat of the first trial.',
     criteria: [['Reading',5,'Reward a clear account of the qualified position with relevant evidence and explanation of wording.']] },
   { id: 'directed', paper: 'p2', number: '1(b)', title: 'Directed writing', marks: 35, timing: 47, target: [250,350], source: market,
-    prompt: 'Write a letter to the town council evaluating both views and recommending whether and how to extend the market’s hours. Write about 250–350 words.',
-    example: 'Dear Council Members,\nLater closing would bring the market within reach of people who finish work at five, but a high visitor count tells us little about the burden on nearby residents. I propose a four-week Friday trial with stalls facing away from homes, a fixed closing time and a named council officer to record noise and oversee cleaning. Shared lighting costs could keep the trial affordable. Ask households as well as stallholders for feedback before deciding whether later hours should continue.',
+    prompt: 'You are writing on behalf of a neighbourhood association. Write a letter to the town council in which you evaluate the ideas in both texts about extending market hours and recommend whether and how the council should proceed. Use your own words and address both parts. Write about 250–350 words.',
+    example: `Dear Council Members,
+
+On behalf of the neighbourhood association, I recommend a short Friday trial of later market hours, provided the council publishes clear conditions before it begins. We want a market that people can visit after work and homes where people can sleep.
+
+The stallholder is right that closing at the end of the working day shuts out some potential customers. The earlier trial also suggests that music can bring in visitors who might not otherwise come. That is a reason to test later opening, but a larger crowd on its own tells us little about whether the change benefits the neighbourhood. The council counted visitors last time without asking people nearby what the evening had been like for them. If we repeat the same evaluation, we risk mistaking popularity for success.
+
+The resident’s concerns do not require us to abandon the idea altogether. Moving the stalls away from homes could reduce the disturbance, although a change of layout will achieve little if nobody checks the noise. I propose a four-week Friday trial with an agreed closing time, a named officer to record complaints and a clean-up before staff leave. Stallholders could share the extra lighting costs, but the council should establish who will pay for monitoring before approving the plan.
+
+Please ask stallholders, shoppers and households to report what changes during the trial. If access improves and noise and litter stay manageable, consider extending the arrangement. If the problems recur, return to the current hours while working with traders on a different layout.
+
+Yours faithfully,
+Neighbourhood Association Representative`,
     criteria: [['Reading',10,'Assess how well ideas from both texts are selected, developed, weighed and applied to the recommendation.'],['Writing',25,'Assess register, organisation, range and precision of expression, audience engagement and technical accuracy.']] },
+  { id: 'directed-workshop-speech', paper: 'p2', number: 'Short practice', title: 'Community workshop · Speech', group: 'Directed writing', marks: 10, timing: 12, target: [90,120],
+    source: 'Text A · A volunteer\nThe free repair workshops have helped neighbours share tools and skills. Sessions fill up quickly, and local volunteers would run more if the council provided a room.\n\nText B · A council officer\nA dedicated room would reduce space for other groups. Attendance is high at the first session, but we need to know how many people come back before committing a room every week.',
+    prompt: 'You are a workshop participant speaking at a public council meeting. Write a speech weighing the volunteer’s and officer’s views and recommending how the council should support the workshops. Use your own words and write about 90–120 words.',
+    example: `Councillors and neighbours, how many useful tools are sitting unused in our cupboards? At the workshop, people share those tools and learn repairs they can do themselves. A full first session shows interest, but the officer is right that it does not tell us whether people will return.
+
+Please offer the volunteers a room once a month for a trial period. That would leave space for other groups while giving the workshops a regular slot. Ask the organisers to record repeat visits and what people learn. Then we can decide whether more sessions would benefit the neighbourhood enough to justify the space.`,
+    criteria: [['Reading',5,'Credit accurate use of both views and a reasoned recommendation that addresses the limits of the available evidence.'],['Writing',5,'Credit clear spoken organisation, direct engagement with the public meeting, appropriate register and accurate expression.']] },
   ...[
     ['descriptive', '2', 'Descriptive composition', 'Describe a railway platform just before the first train of the day.', 'The platform clock clicked. Under a lamp, a wet footprint shone for a moment before the light disappeared into morning.'],
     ['descriptive-room', '3', 'Descriptive composition', 'Describe a room immediately after a celebration has ended.', 'A ribbon hung from the lamp like a loose seam. A melting cube tipped into the gap between two abandoned glasses.'],
@@ -94,12 +113,14 @@ const objectiveMap = {
   language: ['R1','R2','R4'],
   extended: ['R1','R2','R3','R5','W1','W2','W3','W4'],
   evaluation: ['R3','R4'],
+  'directed-workshop-speech': ['R3','W2','W4','W5'],
   directed: ['R1','R2','R3','R5','W1','W2','W3','W4','W5'],
 };
 const compositionObjectives = ['W1','W2','W3','W4','W5'];
 
-export const tasks = [...exercises, ...extraDeskTasks].map(task => {
-  const bands = task.marks === 40 ? compositionBands : bandGuides[task.id] ?? [];
+export const tasks = [...exercises, ...extraDeskTasks, ...languageEssays()].map(task => {
+  const bands = task.marks === 40 ? compositionBands : bandGuides[task.id]
+    ?? (task.id.startsWith('section-0500-directed-') ? bandGuides.directed : []);
   return {
     ...task,
     objectives: task.objectives ?? objectiveMap[task.id] ?? compositionObjectives,

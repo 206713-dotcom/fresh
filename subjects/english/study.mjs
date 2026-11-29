@@ -1,5 +1,5 @@
 import { groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
-import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=question-bank';
+import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=section-bank';
 import { setupLearningTools, updateMetrics } from './learning.mjs?v=studio-light';
 import { read, write as writeStorage } from './storage.mjs';
 import { setupWorkshop } from './workshop.mjs?v=question-bank';
@@ -283,7 +283,7 @@ function requestAI(mode) {
     notice.textContent = message + ' The worked example is still available.';
   };
   try {
-    worker ??= new Worker(new URL('./marker-worker.mjs?v=technique1', import.meta.url), { type: 'module' });
+    worker ??= new Worker(new URL('./marker-worker.mjs?v=section-bank', import.meta.url), { type: 'module' });
     worker.onerror = () => fail('The model could not load.');
     worker.onmessage = ({ data }) => {
       if (data.progress) {
