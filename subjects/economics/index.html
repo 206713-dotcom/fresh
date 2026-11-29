@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../gis-points.css?v=3">
+<script src="../../gis-points.js?v=6"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Fresh Economics: Cambridge IGCSE Economics 0455 notes, diagrams, live models, films, key terms, flashcards and questions, with exam practice and local AI marking.">
+<title>Fresh Economics</title>
+<link rel="stylesheet" href="site/fonts.css?v=econ-7">
+<link rel="stylesheet" href="site/app.css?v=econ-7">
+<link rel="stylesheet" href="site/base.css?v=econ-7">
+<link rel="stylesheet" href="site/econ.css?v=econ-7">
+<link rel="stylesheet" href="../science-loading.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
+</head>
+<body>
+
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Fresh Economics</a>
+</nav>
+<div class="science-loading" id="science-loading" data-subject="Economics">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening Economics</h1>
+    <p role="status">Loading lessons and study tools…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Economics. <a href="../economics.html">Open the Economics workspace</a></p></noscript>
+<script src="../science-loading.js?v=1"></script>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<section class="start" id="start" aria-label="Economics home">
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Fresh Economics</a>
+</nav>
+ <div class="hero">
+  <canvas id="market" role="img" aria-label="A live supply and demand diagram with buyers and sellers trading at the equilibrium price. It changes to show one idea at a time."></canvas>
+  <div class="start-top">
+    <span class="grow" style="flex:1"></span>
+    <a class="tool on-sky" href="#practice">Practice</a>
+    <a class="tool on-sky" href="#films">Films</a>
+    <a class="tool on-sky" href="#economics">Lessons</a>
+  </div>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">Cambridge IGCSE Economics · 0455</p>
+      <h1>See how the world <em>decides.</em></h1>
+      <p class="lede">2,490 exam questions, with your written answers marked right here by a local AI against the Cambridge mark scheme. Plus every lesson, diagram and key term to learn from.</p>
+      <nav class="stage-pick chapters" id="stagePick" aria-label="Choose a chapter"></nav>
+      <div class="start-cta">
+        <a class="btn" href="#practice">Practise exam questions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#economics">Learn the topics</a>
+        <a class="btn ghost" href="#quiz">Quick quiz</a>
+      </div>
+    </div>
+  </div>
+  <div class="start-foot">
+    <details class="live-note">
+      <summary>Live model: what you are looking at</summary>
+      <div>
+        <p id="mkSay"></p>
+        <p>Honest caveats: the curves are drawn as straight lines, the way IGCSE diagrams usually are, and the numbers are not real data. Use the model to picture an idea, then read the lesson for the detail.</p>
+      </div>
+    </details>
+    <div class="orb-ctl">
+      <p class="orb-name" id="mkName" aria-live="polite"></p>
+      <div class="orb-chips" id="mkChips" role="group" aria-label="Choose an idea to show"></div>
+      <p class="orb-key" id="mkKey"></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">Try a live model and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="home-more" id="homeMore"></div>
+</section>
+
+<header class="bar" id="bar" hidden>
+  <nav class="tabs" id="tabs" aria-label="Chapters"></nav>
+  <span class="grow"></span>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons and key terms" autocomplete="off" aria-label="Search lessons and key terms">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <a class="tool tool-practice" href="#practice" data-tool="practice" title="Exam practice, marked by local AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg><span>Practice</span></a>
+  <a class="tool" href="#economics" data-tool="economics" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/></svg><span>Lessons</span></a>
+  <a class="tool" href="#models" data-tool="models" title="Live models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m6 7 12 10M6 17 18 7"/></svg><span>Models</span></a>
+  <a class="tool" href="#films" data-tool="films" title="Films"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg><span>Films</span></a>
+  <a class="tool" href="#terms" data-tool="terms" title="Key terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Terms</span></a>
+  <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Cards</span></a>
+</header>
+
+<main id="view" tabindex="-1" hidden></main>
+
+<script src="site/shims.js?v=econ-7"></script>
+<script src="catalog.js"></script>
+<script src="lesson-points.js"></script>
+<script src="flashcard-decks.js"></script>
+<script src="explanations.js"></script>
+<script src="note-visuals.js?v=study-layout-1"></script>
+<script src="syllabus-notes.js"></script>
+<script src="syllabus-visuals.js"></script>
+<script src="site/market.js?v=econ-7"></script>
+<script src="site/models.js?v=econ-7"></script>
+<script src="site/films.js?v=econ-7"></script>
+<script src="site/practice.js?v=econ-7"></script>
+<script src="site/app.js?v=econ-7"></script>
+</body>
+</html>
