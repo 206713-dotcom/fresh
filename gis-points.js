@@ -24,6 +24,7 @@
     ["sociology", "Sociology", "sociology.html", "Mark a lecture done"],
     ["economics", "Economics", "economics.html#practice", "Answer a practice question"],
     ["business-studies", "Business Studies", "business.html?open=checklist", "Rate a checklist item", "Business"],
+    ["sat", "SAT", "sat/", "Answer an SAT practice question", "Digital SAT"],
   ];
   const subjectIds = new Map();
   for (const [id, name, url, activity, ...aliases] of subjects) {
