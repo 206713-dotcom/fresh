@@ -1,4 +1,4 @@
-import { literatureSections, wireSectionQuiz } from './section-quiz.mjs?v=study-desk';
+import { literatureSections, wireSectionQuiz } from './section-quiz.mjs?v=techniques';
 
 const query = new URLSearchParams(location.search);
 const section = query.get('section');

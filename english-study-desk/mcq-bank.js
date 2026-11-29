@@ -31,7 +31,7 @@ function mcqBankView() {
 
 function wireLiteratureBank(section) {
   const root = $(".mcq-bank");
-  import("../subjects/english/section-quiz.mjs?v=study-desk").then(({wireSectionQuiz}) => {
+  import("../subjects/english/section-quiz.mjs?v=techniques").then(({wireSectionQuiz}) => {
     if (root.isConnected) wireSectionQuiz(root,"literature",section);
   }).catch(()=>{
     if (root.isConnected) root.querySelector("#position").textContent = "The question bank could not load. Try reloading the page.";

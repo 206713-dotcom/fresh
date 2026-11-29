@@ -372,10 +372,12 @@ function mcqView(id) {
     ["prose","Prose","Narrative voice, setting and character.","purple","eye"],
     ["drama","Drama","Dialogue, stagecraft and audience.","green","type"],
     ["unseen","Unseen literature","Close reading of unfamiliar passages.","amber","map"],
+    ["technique-lines","Techniques in lines","Identify what a writer is doing in a short example.","purple","search"],
+    ["technique-meanings","Technique meanings","Match literary terms to their definitions.","green","book"],
   ];
   const cards = bankSections.map(([key,title,description,color,symbol])=>
     `<a class="card skill-${color}" href="#mcq/bank/${key}"><span class="tile ${color}" aria-hidden="true">${icon(symbol)}</span><h3>${title}</h3><p>${description}</p></a>`);
-  return '<section class="mcq-bank-topics"><h2>Passage question banks</h2><div class="cards">'+cards.join("")+'</div></section>'+
+  return '<section class="mcq-bank-topics"><h2>Passage and technique banks</h2><div class="cards">'+cards.join("")+'</div></section>'+
     panel("Text and poetry recall",'<div class="cards recall-cards">'+Object.entries(recallTopics).filter(([key])=>!anthologySets[key] || anthologySets[key].years.includes(saved.examYear)).map(([key,topic])=>'<a class="card" href="#mcq/'+key+'"><h3>'+topic.title+'</h3><p>'+topic.questions.length+' questions</p></a>').join("")+'</div>')+
     panel("Skills quizzes",list(categories.map(c=>link("#practice/"+c.id,c.title))));
 }
