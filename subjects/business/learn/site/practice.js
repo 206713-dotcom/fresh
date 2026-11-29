@@ -118,7 +118,7 @@
       if (t && old) { t.dataset.bpElapsed = old.e; t.dataset.bpRunning = old.r; paintClock(t); }
       wireAos(card, find);
     });
-    unwireAos(layoutEl);
+    unwireAos(layoutEl); unwireHist(layoutEl);
     layoutEl.parentNode.replaceChild(fresh, layoutEl);
   }
   function notifyMarked(detail) {
@@ -133,6 +133,82 @@
     const M = window.BizMarkingView;
     if (M && typeof M.onMarked === 'function') { try { M.onMarked(detail); } catch (e) { } }
     try { if (typeof CustomEvent === 'function') document.dispatchEvent(new CustomEvent('bizpractice:marked', { detail: detail })); } catch (e) { }
+  }
+
+  /* ---------- H2: collapsed, per-question history + self-assessment ----------
+     Only the published BizHistory API is used (history / forQuestion / render /
+     renderOverride / wireOverride / add happens in wireOverride). The markup
+     reuses the learn classes panel / chip / kicker / wr-sec / btn small. */
+  const histOvUnwires = new WeakMap(); /* question card -> wireOverride cleanup */
+  function historyHtml(id) {
+    let n = 0; const H = window.BizHistory;
+    if (H && typeof H.forQuestion === 'function') { try { n = H.forQuestion(id).length; } catch (e) { n = 0; } }
+    return `<div class="bp-hist panel" data-bp-hist data-qid="${esc(id)}" style="margin-top:10px;padding:10px 12px">
+      <div class="bp-hist-top" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <p class="kicker" style="margin:0">Past attempts</p>
+        <span class="chip${n ? ' is-on' : ''}" data-bp-hist-count>${n} ${n === 1 ? 'attempt' : 'attempts'}</span>
+        <button type="button" class="chip" data-bp-hist-toggle aria-expanded="false">Show history</button>
+      </div>
+      <div class="wr-sec bp-hist-body" data-bp-hist-body hidden style="margin-top:8px">
+        <div data-bp-hist-list></div>
+        <div class="bp-hist-actions" style="margin-top:8px"><button type="button" class="btn small" data-bp-hist-self>Self-assess latest attempt</button></div>
+        <div data-bp-hist-ov></div>
+        <p class="def-wait" data-bp-hist-saved hidden></p>
+      </div></div>`;
+  }
+  function unwireHist(root) {
+    if (!root || typeof root.querySelectorAll !== 'function') return;
+    const cards = [root].concat(Array.prototype.slice.call(root.querySelectorAll('[data-wq]')));
+    cards.forEach(card => {
+      const u = histOvUnwires.get(card);
+      if (u) { histOvUnwires.delete(card); try { u(); } catch (e) { } }
+    });
+  }
+  function paintHist(card, find) {
+    if (!card || !card.querySelector) return;
+    const box = card.querySelector('[data-bp-hist-list]'); if (!box) return;
+    const H = window.BizHistory, id = card.dataset.wq;
+    if (!H || typeof H.render !== 'function') { box.innerHTML = '<p class="def-wait">Past attempts are not available on this device.</p>'; return; }
+    try { box.innerHTML = H.render(card, id); } catch (e) { box.innerHTML = ''; }
+    const count = card.querySelector('[data-bp-hist-count]');
+    if (count && H && typeof H.forQuestion === 'function') {
+      let n = 0; try { n = H.forQuestion(id).length; } catch (e) { n = 0; }
+      count.textContent = n + ' ' + (n === 1 ? 'attempt' : 'attempts');
+      count.classList.toggle('is-on', n > 0);
+    }
+  }
+  function openOverride(card, find) {
+    const H = window.BizHistory, id = card.dataset.wq;
+    const host = card.querySelector('[data-bp-hist-ov]');
+    if (!H || typeof H.renderOverride !== 'function' || typeof H.wireOverride !== 'function' || !host) return;
+    const hit = typeof find === 'function' && find(id), q = (hit && hit[1]) || {}, paper = hit && hit[2];
+    const written = saved()[id];
+    let past = []; try { if (typeof H.forQuestion === 'function') past = H.forQuestion(id); } catch (e) { past = []; }
+    const last = past.length ? past[past.length - 1] : null;
+    if (!last && !(written && written.score != null)) { host.innerHTML = '<p class="def-wait">Mark an answer first — then you can self-assess it.</p>'; return; }
+    const marks = Math.max(0, +q.mark_value || (last && +last.marks) || (written && +written.score) || 0);
+    const answer = last ? last.answer : String((written && written.answer) || '');
+    const total = last ? +last.total || 0 : (+written.score || 0);
+    const elapsed = (last && +last.elapsed) || elapsedOf(card);
+    /* the exact result of the attempt just marked, when it is still the latest one */
+    const live = card._bpLastResult && last && card._bpLastAt === last.at ? card._bpLastResult : null;
+    const result = live || { totalScore: total, maxMarks: marks, answer: answer };
+    const previous = histOvUnwires.get(card);
+    if (previous) { histOvUnwires.delete(card); try { previous(); } catch (e) { } }
+    host.innerHTML = H.renderOverride(q, result, elapsed, { id: id, paper: paper, marks: marks, answer: answer });
+    const ov = host.querySelector('[data-bh-ov]'); if (!ov) return;
+    const unwire = H.wireOverride(ov, {
+      onSaved(entry, mark) {
+        paintHist(card, find);
+        const note = card.querySelector('[data-bp-hist-saved]');
+        if (note) { note.hidden = false; note.textContent = 'Self-assessment saved: you awarded ' + mark + '/' + marks + '. It is recorded in Past attempts; the original mark is kept.'; }
+      },
+      onCancel() {
+        host.innerHTML = '';
+        const note = card.querySelector('[data-bp-hist-saved]'); if (note) note.hidden = true;
+      }
+    });
+    if (typeof unwire === 'function') histOvUnwires.set(card, unwire);
   }
 
   /* ---------- the panel that offers the download ---------- */
@@ -223,7 +299,7 @@
       records.forEach(rec => {
         Array.prototype.forEach.call(rec.addedNodes, scan);
         Array.prototype.forEach.call(rec.removedNodes, node => {
-          if (node && node.nodeType === 1) unwireAos(node);
+          if (node && node.nodeType === 1) { unwireAos(node); unwireHist(node); }
         });
       });
     });
@@ -239,7 +315,7 @@
       <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}
       <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
-      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div></div>`;
+      <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div>${historyHtml(id)}</div>`;
   }
   function setHtml(sc, paper) {
     const key = String((sc && sc.scenario_id) || '') + ':' + paper;
@@ -291,6 +367,17 @@
       }
       const card = e.target.closest && e.target.closest('[data-wq]'); if (!card || !root.contains(card)) return;
       if (e.target.closest('[data-bp-clear-draft]')) { clearDraft(card); return; }
+      if (e.target.closest('[data-bp-hist-toggle]')) {
+        const body = card.querySelector('[data-bp-hist-body]'), btn = e.target.closest('[data-bp-hist-toggle]');
+        if (body) {
+          body.hidden = !body.hidden;
+          btn.setAttribute('aria-expanded', body.hidden ? 'false' : 'true');
+          btn.textContent = body.hidden ? 'Show history' : 'Hide history';
+          if (!body.hidden) paintHist(card, find);
+        }
+        return;
+      }
+      if (e.target.closest('[data-bp-hist-self]')) { openOverride(card, find); return; }
       const tt = e.target.closest('[data-bp-timer-toggle]');
       if (tt) { const t = timerOf(card); if (t) { t.dataset.bpRunning = t.dataset.bpRunning === '1' ? '0' : '1'; paintClock(t); } return; }
       if (e.target.closest('[data-bp-timer-reset]')) { const t = timerOf(card); if (t) { t.dataset.bpElapsed = '0'; t.dataset.bpRunning = '1'; paintClock(t); } return; }
@@ -311,6 +398,9 @@
         const elapsed = elapsedOf(card);
         const detail = { id: card.dataset.wq, questionId: card.dataset.wq, paper, marks: q.mark_value || r.maxMarks || 0, answer, result: r, elapsed, elapsedSeconds: elapsed, scenarioId: sc.scenario_id, part: q.part || q.number, unit: sc.unit, questionText: questionText(q), markedAt: Date.now(), at: Date.now() };
         notifyMarked(detail);
+        /* H2: keep the collapsed panel's count/list in step with the new attempt */
+        card._bpLastResult = r; card._bpLastAt = detail.at;
+        paintHist(card, find);
         if (onMarked) onMarked(card.dataset.wq, r, detail);
       }
       catch (er) { saveDraftNow(card.dataset.wq, ta.value); paintDraftHint(card); st.textContent = (er && er.message) || 'The answer couldn’t be marked. Try again.'; }
@@ -319,7 +409,7 @@
     /* teardown for the optional AO chip listeners (returned unwire functions) */
     return () => {
       if (root._bpAoObserver) { try { root._bpAoObserver.disconnect(); } catch (e) { } root._bpAoObserver = null; }
-      unwireAos(root);
+      unwireAos(root); unwireHist(root);
     };
   }
   /* ------------------------------------------------------------------ *
@@ -465,6 +555,7 @@
     payload, resultHtml,
     /* new optional hooks for the history / marking-view modules */
     getLayout, setLayout, relayout,
+    historyHtml, paintHistory: paintHist, openSelfAssessment: openOverride,
     layoutKey: LAYOUT_KEY, draftKey: DRAFTS_KEY,
     drafts, saveDraft: saveDraftNow, clearDraft: id => clearDraft(null, id),
     timers: { seconds: elapsedOf, reset: resetTimers },
