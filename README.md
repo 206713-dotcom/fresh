@@ -8,7 +8,7 @@
 
 Revision can involve finding notes in one place, looking for practice in another, and keeping track of what you have already understood somewhere else. Fresh brings those steps together. Students contribute the subjects they know, and the hub gives each project a place alongside the others. Our aim is for someone to find a topic and start practising without setting up an account.
 
-The directory covers **12 subjects**. Some pages offer short worked examples. The larger subject workspaces also have tools like flashcards, practicals, exam practice and revision planning. You can return to the main Fresh homepage from a subject and use the same GIS Points balance while you study.
+The directory covers **13 subjects**. Some pages offer short worked examples. The larger subject workspaces also have tools like flashcards, practicals, exam practice and revision planning. You can return to the main Fresh homepage from a subject and use the same GIS Points balance while you study.
 
 ## Start here
 
@@ -21,6 +21,7 @@ The directory covers **12 subjects**. Some pages offer short worked examples. Th
 | Write and run a Python program | [PyQuest](https://gisfresh.me/subjects/pyquest/) |
 | Draft an exam answer and get feedback | [Business Studies](https://gisfresh.me/subjects/business.html?open=overview) · [Economics](https://gisfresh.me/subjects/economics.html#practice) |
 | Review your shared rewards | **GIS Points** on the [Fresh homepage](https://gisfresh.me/) · [How to earn points](https://gisfresh.me/points.html) |
+| Learn sociology from KS3 to A Level, with key studies, live models and films | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) |
 | Learn about Fresh or get in touch | [About Us & Contacts](https://gisfresh.me/contacts.html) · [Subject contacts](https://gisfresh.me/contacts.html#subjects) |
 
 ## How AI helped
@@ -31,7 +32,7 @@ Business Studies and Economics also offer **AI feedback for written exam practic
 
 ## Subjects
 
-[Mathematics](#mathematics-0580) · [First Language English](#first-language-english-0500) · [Literature in English](#literature-in-english-0475) · [Biology](#biology-0610) · [Chemistry](#chemistry-0620) · [Physics](#physics-0625) · [Computer Science](#computer-science-0478) · [Design and Technology](#design-and-technology-0445) · [Geography](#geography-0460) · [History](#history-0470) · [Economics](#economics-0455) · [Business Studies](#business-studies-0264)
+[Mathematics](#mathematics-0580) · [First Language English](#first-language-english-0500) · [Literature in English](#literature-in-english-0475) · [Biology](#biology-0610) · [Chemistry](#chemistry-0620) · [Physics](#physics-0625) · [Computer Science](#computer-science-0478) · [Design and Technology](#design-and-technology-0445) · [Geography](#geography-0460) · [History](#history-0470) · [Sociology](#sociology-0495-and-9699) · [Economics](#economics-0455) · [Business Studies](#business-studies-0264)
 
 ### Mathematics (0580)
 
@@ -102,6 +103,12 @@ Use the starter questions to practise explaining causes, evaluating sources and 
 
 **How AI helped.** AI helped draft prompts that ask for a judgement supported by evidence. The source question pairs the interpretation of a poster with a concrete follow-up about enlistment figures. This gives students a short way to practise using evidence for a particular question.
 
+### Sociology (0495 and 9699)
+
+Fresh Sociology runs from a KS3 foundations course through Cambridge IGCSE Sociology (0495) to Cambridge International AS and A Level Sociology (9699): 4 stages, 26 topics and 122 lectures in syllabus order, checked point by point against the 0495 syllabus for 2025–2027 and the 9699 syllabus for 2027–2028 (see the syllabus coverage page). Every lecture has a first look, notes with diagrams, key study cards, real-world examples from many countries, the wording that earns marks, multiple-choice and short written questions marked in the browser, and, from IGCSE up, an essay question with a plan and a guide to the levels. The site also has 14 live models (sampling, a theory lens, the Lorenz curve, social mobility, the dark figure of crime, moral panics, the self-fulfilling prophecy, a population pyramid, media effects and more), 6 short animated films, a key studies directory, flashcards and a quick quiz. Marking a lecture done, correct answers and marked written practice earn GIS Points. [Open Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [How lectures are written](subjects/sociology/CONTENT.md)
+
+**How AI helped.** The site was built with Claude Code. AI wrote the lecture drafts in a plain-text format, and a check script (`node scripts/sociology-check.mjs`) rejects any lecture whose format is broken, whose model answers would not score full marks with its own marking keys, or whose questions give marks for copying the question. The writing brief asks for real studies and dates only, and leaves out anything uncertain. Contributors are welcome to check and improve the content: see [the content guide](subjects/sociology/CONTENT.md).
+
 ### Economics (0455)
 
 Start with syllabus notes and flashcards, then try a topic question, a mock or a revision game. The checklist and progress page help you choose what to revisit. In written practice, try explaining a chain such as how a rise in costs can affect supply, price and quantity. [Open Economics](https://gisfresh.me/subjects/economics.html) · [Open Economics games](https://gisfresh.me/subjects/economics-games.html)
@@ -118,7 +125,7 @@ EcBiz combines revision lessons, a syllabus checklist, multiple-choice practice,
 
 | Feature | How it works |
 | --- | --- |
-| **GIS Points** | One balance across Fresh in the same browser. Earn points by studying any of the 12 subjects. Open the homepage card to see your balance, what you earned or spent in each subject, and recent activity. Subject shops use that balance. |
+| **GIS Points** | One balance across Fresh in the same browser. Earn points by studying any of the 13 subjects. Open the homepage card to see your balance, what you earned or spent in each subject, and recent activity. Subject shops use that balance. |
 | **Existing rewards** | Saved Business, MathQuest, PyQuest and RM Revise coin balances on Fresh convert to GIS Points once. |
 | **Browser-local progress** | Integrated apps can remember work such as lesson completions, drafts, quiz results and preferences. Use the same browser profile to return to them. |
 | **Progress downloads** | Business and Economics offer CSV exports. Biology, PyQuest, MathQuest and Vertex Maths offer local backups, and RM Revise can create a personal sync link. Subject backups keep study data and gear separate from GIS Points. |
