@@ -517,7 +517,7 @@
       /* Position inside the filtered section, not inside the full bank. */
       var pos = clampI(g - (meta.start - 1), 0, Math.max(0, meta.count - 1));
       return { pos: pos, total: meta.count,
-        label: 'Case ' + (pos + 1) + ' of ' + meta.count.toLocaleString('en-GB') + ' · ' + meta.title };
+        label: 'Case ' + (pos + 1) + ' of ' + meta.count.toLocaleString('en-GB') + ' · Section ' + n };
     }
     return { pos: g, total: totalCases(),
       label: (g + 1) + ' / ' + totalCases().toLocaleString('en-GB') };

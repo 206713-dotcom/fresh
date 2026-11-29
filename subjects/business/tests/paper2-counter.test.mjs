@@ -318,3 +318,54 @@ test('crossing a section boundary loads the next section and continues with the 
   /* Sanity check the data/index shape assumed by the assertions above. */
   assert.equal(plain(section2[0].scenario_id), 'P2_SET_501');
 });
+
+test('unit filter counter shows the position inside the ACTIVE section with a clear label', async () => {
+  const harness = await startHarness();
+  await chooseSection(harness, 2);
+
+  assert.equal(harness.api.state().section, 2, 'the filtered view opens the chosen section');
+  assert.equal(currentScenarioId(harness), 'P2_SET_501');
+
+  const first = readCounter(harness.main);
+  assert.equal(first.position, 1, 'position is measured inside the active section');
+  assert.equal(first.total, 500, 'denominator is the active 500-case section');
+  assert.match(first.text, /Case 1 of 500/, 'counter reads "Case N of M" for a filtered set');
+  assert.match(harness.main.innerHTML, /Case 1 of 500 · Section 2/,
+    'the counter must name the active section so "of 500" is unambiguous');
+  assert.ok(!/\b1\s*\/\s*3,000\b/.test(harness.main.innerHTML),
+    'the full-bank counter must not leak into a section-filtered view');
+
+  /* Global 536 = the 37th case of section 2 (local index 36). */
+  harness.api.selectCase(536);
+  await flush();
+  const mid = readCounter(harness.main);
+  assert.equal(mid.position, 37, 'numerator advances within the same active set');
+  assert.equal(mid.total, 500, 'denominator stays the active section');
+  assert.match(harness.main.innerHTML, /Case 37 of 500 · Section 2/);
+});
+
+test('filtered navigation stops at both ends of the active set (no wrap)', async () => {
+  const harness = await startHarness();
+  await chooseSection(harness, 2);
+
+  /* Prev on case 1 of the filtered set: no-op, not a wrap to set 3,000. */
+  harness.main.clickAction('prev-case');
+  await flush();
+  assert.equal(harness.api.state().index, 0);
+  assert.equal(currentScenarioId(harness), 'P2_SET_501');
+  assert.equal(readCounter(harness.main).position, 1);
+
+  /* Next on the last case of the filtered set: stay put, do not load section 3. */
+  harness.api.selectCase(999);
+  await flush();
+  assert.equal(currentScenarioId(harness), 'P2_SET_1000', 'last case of section 2');
+  assert.equal(readCounter(harness.main).position, 500);
+
+  harness.main.clickAction('next-case');
+  await flush();
+  assert.equal(harness.api.state().section, 2, 'must not cross into section 3');
+  assert.equal(currentScenarioId(harness), 'P2_SET_1000');
+  assert.equal(readCounter(harness.main).position, 500);
+  assert.ok(!harness.requested.includes('paper2.sections/paper2-section-3'),
+    'a filtered set ends at its section boundary');
+});
