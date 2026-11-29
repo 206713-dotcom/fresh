@@ -1739,10 +1739,10 @@
     }
   };
   var SS_SOUNDS = [
-    { id: "rain", name: "Gentle Rain", icon: "rain", src: "https://actions.google.com/sounds/v1/weather/rain_heavy.ogg", type: "rain" },
+    { id: "rain", name: "Gentle Rain", icon: "rain", src: "https://actions.google.com/sounds/v1/weather/rain_on_roof.ogg", type: "rain" },
     { id: "lofi", name: "Lo-Fi Chill", icon: "music", src: "https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg", type: "lofi" },
-    { id: "fire", name: "Cozy Hearth", icon: "flame", src: "https://actions.google.com/sounds/v1/ambiences/fireplace.ogg", type: "noise" },
-    { id: "nature", name: "Forest Birds", icon: "trees", src: "https://actions.google.com/sounds/v1/ambiences/forest_birds.ogg", type: "nature" }
+    { id: "fire", name: "Cozy Hearth", icon: "flame", src: "https://actions.google.com/sounds/v1/ambiences/fire.ogg", type: "noise" },
+    { id: "nature", name: "Forest Birds", icon: "trees", src: "https://actions.google.com/sounds/v1/ambiences/spring_day_forest.ogg", type: "nature" }
   ];
   function ssTheme(id) { return has(SS_THEMES, id) ? SS_THEMES[id] : SS_THEMES.default; }
   function ssTrack(id) {
