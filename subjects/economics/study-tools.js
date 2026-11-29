@@ -237,6 +237,8 @@ const diagramExplanationQuestions = Object.fromEntries(Object.entries({
       'Equilibrium price rises',
       'Equilibrium quantity rises'
     ],
+    diagramReasonRubric: 'Does the answer say that the campaign makes buyers more willing to buy vegetables at each price? ' +
+      '1 means yes. 0 means no, absent, or the reverse. Accept clear paraphrases and ignore the stated shift direction.',
     note: 'Assume supply is unchanged.'
   },
   'diagram-explanation-growth': {
@@ -251,7 +253,9 @@ const diagramExplanationQuestions = Object.fromEntries(Object.entries({
     diagramExplanationPoints: [
       'With fewer productive resources available, the economy can produce less',
       'The PPC shifts inwards'
-    ]
+    ],
+    diagramReasonRubric: 'Award 1 for this reason: With fewer productive resources available, the economy can produce less. ' +
+      'Return 0 if the student gives only a curve direction or equilibrium effect. Credit the reason independently of other claims.'
   }
 }).map(([id, question]) => {
   const marks = question.diagramExplanationPoints.length;
