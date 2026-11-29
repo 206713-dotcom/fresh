@@ -27,7 +27,33 @@
     var p = new URLSearchParams(location.search), open = p.get('open') || p.get('tab') || '';
     var map = { '': 'start', overview: 'start', practice: 'practice', paper1: 'practice', paper2: 'practice/p2', lessons: 'business', videos: 'films', glossary: 'terms' };
     var l = p.get('lesson');
-    var dest = open === 'lessons' && l ? 'l' + l.replace('.', '-') : Object.prototype.hasOwnProperty.call(map, open) ? map[open] : 'tool/' + location.search.slice(1);
+    var dest;
+    if (p.has('open')) {
+      // unchanged: the new site's vTool() still understands ?open=..., including ?open=checklist&section=n
+      dest = open === 'lessons' && l ? 'l' + l.replace('.', '-') : Object.prototype.hasOwnProperty.call(map, open) ? map[open] : 'tool/' + location.search.slice(1);
+    } else if (p.has('tab')) {
+      // old tab links: checklist is the one that carried a section (see app.js vTool / tools.js PAGES.checklist)
+      var sec = p.get('section');
+      dest = open === 'checklist' ? 'tool/checklist' + (sec ? '/' + encodeURIComponent(sec) : '')
+        : open === 'lessons' && l ? 'l' + l.replace('.', '-')
+        : Object.prototype.hasOwnProperty.call(map, open) ? map[open] : 'start';
+    } else if (p.has('view')) {
+      dest = p.get('view') === 'practice' ? 'practice' : 'start';
+    } else if (location.hash) {
+      // bare hashes from old bookmarks -> the live routes in learn/site/app.js and chrome.js ROUTES
+      var hmap = {
+        checklist: 'tool/checklist', practice: 'practice', mocks: 'tool/mocks', films: 'films', progress: 'tool/progress',
+        sections: 'business', lessons: 'business', glossary: 'terms', terms: 'terms', videos: 'films', flashcards: 'flashcards',
+        quiz: 'quiz', tools: 'tools', models: 'models', record: 'record', review: 'tool/review', marker: 'tool/marker',
+        papers: 'tool/papers', pastpapers: 'pastpapers', boss: 'tool/boss', focus: 'tool/focus', themes: 'tool/focus',
+        achievements: 'tool/achievements', drill: 'tool/drill', compare: 'tool/compare', sheets: 'tool/sheets',
+        home: 'start', main: 'start', overview: 'start'
+      };
+      var h = decodeURIComponent(location.hash.slice(1)), hc = /^checklist\/(\d+)$/.exec(h);
+      dest = hc ? 'tool/checklist/' + hc[1] : Object.prototype.hasOwnProperty.call(hmap, h) ? hmap[h] : 'start';
+    } else {
+      dest = 'start';
+    }
     return new URL('business/learn/index.html#' + dest, base).href;
   }
 
