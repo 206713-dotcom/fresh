@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.819
+Rectangles and triangles are easy to measure. But how do you find the area under a curve like this?
+
+2
+00:00:05.819 --> 00:00:13.003
+This region, under the curve between x equals zero and x equals three, is exactly what integration measures.
+
+3
+00:00:13.003 --> 00:00:18.033
+The secret is that integration undoes differentiation. So let us start there.
+
+4
+00:00:18.033 --> 00:00:20.972
+Differentiate x squared and you get two x.
+
+5
+00:00:20.972 --> 00:00:24.103
+So integrating two x takes you back to x squared.
+
+6
+00:00:24.103 --> 00:00:29.495
+But x squared plus two, and x squared minus one, also differentiate to two x.
+
+7
+00:00:29.495 --> 00:00:35.101
+Same slope everywhere, just shifted up or down. So we always add a constant, called C.
+
+8
+00:00:35.101 --> 00:00:40.408
+Here is the rule for powers. Add one to the power, then divide by the new power.
+
+9
+00:00:40.408 --> 00:00:45.523
+Try six x squared. The power goes up to three, and we divide six by three.
+
+10
+00:00:45.523 --> 00:00:52.793
+Do sums term by term. Minus six x becomes minus three x squared, and even a plain five gains an x.
+
+11
+00:00:52.793 --> 00:00:59.807
+Check by differentiating your answer: four x cubed, minus six x, plus five. You land back on the start.
+
+12
+00:00:59.807 --> 00:01:06.757
+One special case. One over x would need dividing by zero, so it gives a natural logarithm instead.
+
+13
+00:01:06.757 --> 00:01:12.299
+The exponential e to the three x integrates to a third of itself. Divide by the three.
+
+14
+00:01:12.299 --> 00:01:22.129
+The same goes for a bracket: divide by the number in front of x. Two x plus one, cubed, gives two x plus one to the fourth, over four times two.
+
+15
+00:01:22.129 --> 00:01:27.137
+To find the area under the curve, put limits on the integral: from zero to three.
+
+16
+00:01:27.137 --> 00:01:33.084
+Integrate, in square brackets. No constant is needed, because it cancels when we subtract.
+
+17
+00:01:33.084 --> 00:01:37.602
+Substitute the top limit, then subtract what you get from the bottom limit.
+
+18
+00:01:37.602 --> 00:01:39.944
+The area is twelve square units.
+
+19
+00:01:39.944 --> 00:01:47.086
+A quick check: the strip is three wide, and the curve is between one and ten tall, so an area of twelve is sensible.
+
+20
+00:01:47.086 --> 00:01:53.566
+Time to practise. Remember the order: integrate, put in the top limit, then subtract the bottom limit.
+
+21
+00:01:53.566 --> 00:01:57.486
+Your turn. Work out the integral of two x, from one to three.
+
+22
+00:02:04.486 --> 00:02:08.833
+Two x integrates to x squared. Nine, minus one, is eight.
+
+23
+00:02:08.833 --> 00:02:14.588
+Now a curve that dips below the axis: x squared minus two x, from zero to three.
+
+24
+00:02:14.588 --> 00:02:18.380
+Integrate and substitute. Nine minus nine is zero.
+
+25
+00:02:18.380 --> 00:02:25.394
+Zero? There is clearly area here. The part below the axis counts as negative, and it cancels the part above.
+
+26
+00:02:25.394 --> 00:02:30.189
+So split at the crossing, where x equals two, and find each part separately.
+
+27
+00:02:30.189 --> 00:02:36.008
+Area is never negative, so add the sizes: four thirds plus four thirds is eight thirds.
+
+28
+00:02:36.008 --> 00:02:44.451
+An exam style question. The curve y equals x squared and the line y equals two x enclose a region. Find its area.
+
+29
+00:02:44.451 --> 00:02:47.817
+First find where they meet. Set the equations equal.
+
+30
+00:02:47.817 --> 00:02:52.420
+They meet at x equals zero and x equals two. Those are the limits.
+
+31
+00:02:52.420 --> 00:02:57.492
+In between, the line is above the curve. So integrate the line minus the curve.
+
+32
+00:02:57.492 --> 00:03:01.114
+Integrate: x squared, minus x cubed over three.
+
+33
+00:03:01.114 --> 00:03:05.312
+Substitute two: four, minus eight thirds, which is four thirds.
+
+34
+00:03:05.312 --> 00:03:11.280
+About one and a third: a thin sliver between the line and the curve, which matches the picture.
+
+35
+00:03:11.280 --> 00:03:16.182
+Two slips to avoid. First, raising the power but forgetting to divide.
+
+36
+00:03:16.182 --> 00:03:21.361
+Differentiating the wrong answer gives eighteen x squared, which exposes the slip.
+
+37
+00:03:21.361 --> 00:03:26.497
+Second, leaving out the constant on an indefinite integral. Always write plus C.
+
+38
+00:03:26.497 --> 00:03:31.057
+To recap. Integrate by raising the power and dividing, and add C.
+
+39
+00:03:31.057 --> 00:03:37.132
+For area, split where the curve crosses the axis, and between two graphs take top minus bottom.

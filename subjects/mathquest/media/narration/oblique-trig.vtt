@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.904
+Two points, A and B, are on opposite sides of a lake. You cannot measure across the water.
+
+2
+00:00:05.904 --> 00:00:13.280
+Stand at a third point, C. A is eighty metres away, B is sixty five, and the angle at C is seventy degrees.
+
+3
+00:00:13.280 --> 00:00:19.440
+No right angle here, so Pythagoras and basic trigonometry will not do. We need new tools.
+
+4
+00:00:19.440 --> 00:00:27.542
+Each side takes the small letter of the angle opposite it: a faces A, b faces B. The side across the lake is c.
+
+5
+00:00:27.542 --> 00:00:34.705
+A side and its opposite angle: sine rule. Two sides and the angle between, or three sides: cosine rule.
+
+6
+00:00:34.705 --> 00:00:39.031
+Why does it work? Drop a perpendicular from A to the side B C.
+
+7
+00:00:39.031 --> 00:00:43.698
+In the left triangle, the height h is side c times sine of angle B.
+
+8
+00:00:43.698 --> 00:00:48.578
+In the right triangle, the same height is side b times sine of angle C.
+
+9
+00:00:48.578 --> 00:00:52.797
+Same height, so these are equal. Divide by sine B and sine C.
+
+10
+00:00:52.797 --> 00:00:58.083
+Each side over the sine of its opposite angle: the sine rule, for all three pairs.
+
+11
+00:00:58.083 --> 00:01:04.457
+Angle A is forty degrees, angle B is sixty five, and side a is eight centimetres. Find b.
+
+12
+00:01:04.457 --> 00:01:10.169
+Side a has its opposite angle, and b faces B. So write the sine rule with b on top.
+
+13
+00:01:10.169 --> 00:01:14.815
+Multiply both sides by sine sixty five, to leave b on its own.
+
+14
+00:01:14.815 --> 00:01:21.487
+On the calculator, in degree mode, b is eleven point two eight. That is eleven point three centimetres.
+
+15
+00:01:21.487 --> 00:01:27.114
+Your turn. A is fifty, B is seventy degrees, and a is nine centimetres. Find b.
+
+16
+00:01:36.114 --> 00:01:42.872
+Nine times sine seventy, over sine fifty. That is eleven point zero, to one decimal place.
+
+17
+00:01:42.872 --> 00:01:53.214
+One warning. Sine of thirty and sine of one hundred and fifty are both a half, so an angle found by sine may have a second, obtuse answer. Check the angle sum.
+
+18
+00:01:53.214 --> 00:01:59.502
+Back to the lake: two sides and the angle between them, no pair for the sine rule. Use the cosine rule.
+
+19
+00:01:59.502 --> 00:02:07.028
+It is Pythagoras with a correction. C squared equals a squared plus b squared, minus two a b cosine C.
+
+20
+00:02:07.028 --> 00:02:15.172
+Substitute: sixty five squared, plus eighty squared, minus two times sixty five times eighty times cosine seventy.
+
+21
+00:02:15.172 --> 00:02:18.154
+Multiply the product first, then subtract.
+
+22
+00:02:18.154 --> 00:02:21.626
+Square root: eighty four point one metres across the lake.
+
+23
+00:02:21.626 --> 00:02:29.258
+A common slip is to subtract two a b first, then multiply by cosine. That gives a tiny, wrong answer.
+
+24
+00:02:29.258 --> 00:02:34.330
+All three sides are known: five, seven and ten. Find the largest angle, C.
+
+25
+00:02:34.330 --> 00:02:38.336
+Rearrange the cosine rule to make cosine C the subject.
+
+26
+00:02:38.336 --> 00:02:45.030
+Twenty five plus forty nine minus a hundred, over seventy. That is minus twenty six over seventy.
+
+27
+00:02:45.030 --> 00:02:52.620
+The cosine is negative, so the angle is obtuse. Inverse cosine gives one hundred and eleven point eight degrees.
+
+28
+00:02:52.620 --> 00:02:58.332
+Take base a, eleven centimetres, with side b of eight and forty degrees between them.
+
+29
+00:02:58.332 --> 00:03:04.151
+Drop the height from A. In the little right-angled triangle, the height is b times sine C.
+
+30
+00:03:04.151 --> 00:03:09.863
+So half base times height is half a b sine C. The angle must be between a and b.
+
+31
+00:03:09.863 --> 00:03:16.663
+Here: half times eleven times eight times sine forty. That is twenty eight point three square centimetres.
+
+32
+00:03:16.663 --> 00:03:21.842
+Your turn. Sides six and ten centimetres, thirty degrees between. Find the area.
+
+33
+00:03:29.842 --> 00:03:34.509
+Half times six times ten times a half: fifteen square centimetres.
+
+34
+00:03:34.509 --> 00:03:40.840
+Exam style. Sides six, nine and eleven centimetres. Find the largest angle, then the area.
+
+35
+00:03:40.840 --> 00:03:47.256
+The largest angle is opposite the longest side, so it is C. Use the rearranged cosine rule.
+
+36
+00:03:47.256 --> 00:03:49.896
+That is minus four over a hundred and eight.
+
+37
+00:03:49.896 --> 00:03:56.888
+Inverse cosine gives ninety two point one degrees. A negative cosine means obtuse, only just here.
+
+38
+00:03:56.888 --> 00:04:02.686
+Sides a and b meet at C, so the area is half times six times nine times sine C.
+
+39
+00:04:02.686 --> 00:04:08.036
+That is twenty seven point zero square centimetres, to three significant figures.
+
+40
+00:04:08.036 --> 00:04:12.980
+To recap. Label each side with the small letter opposite its capital angle.
+
+41
+00:04:12.980 --> 00:04:19.844
+Side and opposite angle: sine rule. Two sides and the angle between, or three sides: cosine rule.
+
+42
+00:04:19.844 --> 00:04:23.935
+And the area is half a b sine C. Now go and practise.

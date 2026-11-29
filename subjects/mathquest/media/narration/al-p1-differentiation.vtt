@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.886
+A straight line has one gradient everywhere. A curve doesn’t: it gets steeper or flatter as you move along.
+
+2
+00:00:06.886 --> 00:00:12.236
+The gradient at a point is the gradient of the tangent there. Here, it’s minus three.
+
+3
+00:00:12.236 --> 00:00:17.522
+Slide it along: flat at the bottom, gradient zero, then climbing, gradient three.
+
+4
+00:00:17.522 --> 00:00:24.621
+Differentiation gives a formula for this gradient. For x squared, it’s two x: at one point five, that’s three.
+
+5
+00:00:24.621 --> 00:00:30.227
+Where does two x come from? Join P, one, one, to another point Q on the curve: a chord.
+
+6
+00:00:30.227 --> 00:00:35.150
+With Q at two, four, the chord rises three for one across: gradient three.
+
+7
+00:00:35.150 --> 00:00:37.812
+Now slide Q down the curve towards P.
+
+8
+00:00:37.900 --> 00:00:43.420
+At one point five, the gradient is two point five; at one point one, two point one.
+
+9
+00:00:43.420 --> 00:00:48.194
+At one point zero one, it’s two point zero one: closing in on two.
+
+10
+00:00:48.194 --> 00:00:53.074
+With Q at one plus h, the chord’s gradient simplifies to two plus h.
+
+11
+00:00:53.074 --> 00:01:00.173
+As h shrinks to zero, the chord becomes the tangent, gradient two. That limit is d y by d x.
+
+12
+00:01:00.173 --> 00:01:05.800
+Doing this for every power gives one rule: bring the power down in front, then take one off.
+
+13
+00:01:05.800 --> 00:01:11.278
+x squared gives two x, as the chords showed. Four x cubed gives twelve x squared.
+
+14
+00:01:11.278 --> 00:01:16.756
+Differentiate term by term. A constant has gradient zero, so it disappears.
+
+15
+00:01:16.756 --> 00:01:21.700
+Write roots and fractions as powers of x first. Then the same rule works.
+
+16
+00:01:21.700 --> 00:01:30.207
+Root x gives a half x to the minus a half. Six x to the minus two gives minus twelve x to the minus three, not the minus one.
+
+17
+00:01:30.207 --> 00:01:36.922
+Differentiate again for the second derivative, d two y by d x squared: here, twenty four x.
+
+18
+00:01:36.922 --> 00:01:43.040
+Now a bracket to a power: three x minus one, to the fifth. It has an outside and an inside.
+
+19
+00:01:43.040 --> 00:01:50.096
+Differentiate the outside as if the bracket were one letter. Then multiply by the inside’s derivative, three.
+
+20
+00:01:50.096 --> 00:01:54.016
+That gives fifteen, times three x minus one, to the fourth.
+
+21
+00:01:54.016 --> 00:02:02.608
+Don’t stop after the outside. Test: two x, squared, is four x squared, gradient eight x. Outside only gives four x.
+
+22
+00:02:02.608 --> 00:02:05.526
+Roots work the same way, with the power a half.
+
+23
+00:02:05.658 --> 00:02:11.818
+Outside, then times the inside, six x squared. It tidies to three x squared over the root.
+
+24
+00:02:11.818 --> 00:02:15.568
+Back to P, one, one. The tangent’s gradient there is two.
+
+25
+00:02:15.568 --> 00:02:23.414
+Using y minus y one equals m, times x minus x one, the tangent is y equals two x minus one.
+
+26
+00:02:23.414 --> 00:02:29.468
+The normal passes through P at right angles to the tangent. Its gradient is minus a half.
+
+27
+00:02:29.468 --> 00:02:37.186
+Perpendicular gradients multiply to minus one. So the normal is y equals minus a half x, plus three halves.
+
+28
+00:02:37.186 --> 00:02:43.197
+Your turn. Find the gradient of the normal to y equals x squared where x equals three.
+
+29
+00:02:50.197 --> 00:02:56.379
+The tangent’s gradient is two times three, six. So the normal’s gradient is minus one sixth.
+
+30
+00:02:56.379 --> 00:03:03.030
+Where a curve turns, its tangent is flat. These are stationary points: d y by d x is zero.
+
+31
+00:03:03.030 --> 00:03:09.766
+For y equals x cubed minus three x plus one, d y by d x is three x squared minus three.
+
+32
+00:03:09.766 --> 00:03:16.609
+Set it to zero: x is one or minus one, giving the points minus one, three, and one, minus one.
+
+33
+00:03:16.609 --> 00:03:20.167
+To find their nature, differentiate again: six x.
+
+34
+00:03:20.167 --> 00:03:25.645
+At minus one, it’s negative: the gradient goes from uphill to downhill. A maximum.
+
+35
+00:03:25.645 --> 00:03:29.565
+At one, it’s positive: from downhill to uphill. A minimum.
+
+36
+00:03:29.565 --> 00:03:36.387
+In between, d y by d x is negative: the curve is decreasing for x between minus one and one.
+
+37
+00:03:36.387 --> 00:03:45.299
+Exam style. A circle’s radius grows at nought point three centimetres per second. How fast is the area growing when the radius is seven?
+
+38
+00:03:45.299 --> 00:03:52.313
+The chain rule links the rates: d A by d t equals d A by d r, times d r by d t.
+
+39
+00:03:52.313 --> 00:03:59.049
+Area is pi r squared, so d A by d r is two pi r: fourteen pi when r is seven.
+
+40
+00:03:59.049 --> 00:04:05.508
+Times nought point three: four point two pi, about thirteen point two square centimetres per second.
+
+41
+00:04:05.508 --> 00:04:13.588
+To recap. Write each term as a power of x, bring the power down, take one off. For a bracket, times the inside’s derivative.
+
+42
+00:04:13.588 --> 00:04:24.122
+The derivative is the tangent’s gradient; the normal’s is minus one over it. At stationary points it’s zero, and the second derivative decides max or min.
+
+43
+00:04:24.122 --> 00:04:26.357
+Now try the practice questions.

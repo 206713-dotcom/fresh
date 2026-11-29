@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.310
+A machine fills bags of flour. The mass of one bag varies a little, like this bell shaped curve.
+
+2
+00:00:06.310 --> 00:00:12.065
+Double that one bag, and every error is doubled. The curve flattens and spreads out wide.
+
+3
+00:00:12.065 --> 00:00:18.503
+Now add two different bags instead. Highs and lows partly cancel, so the spread is less than double.
+
+4
+00:00:18.503 --> 00:00:21.677
+Today we find exactly how wide each curve is.
+
+5
+00:00:21.677 --> 00:00:25.661
+The mean is the easy part. It simply follows the arithmetic.
+
+6
+00:00:25.661 --> 00:00:30.413
+Double every value and add five, and the mean doubles and goes up by five.
+
+7
+00:00:30.413 --> 00:00:34.440
+With two variables, the means just add, independent or not.
+
+8
+00:00:34.440 --> 00:00:43.160
+For example, with a mean of ten for X and four for Y, three X minus Y has mean three times ten, minus four. Twenty six.
+
+9
+00:00:43.160 --> 00:00:49.235
+Here is X. Now add five to every value. The whole curve slides along, but it is no wider.
+
+10
+00:00:49.235 --> 00:00:52.366
+So adding a constant never changes the variance.
+
+11
+00:00:52.366 --> 00:00:57.396
+Now multiply by two. The curve stretches, and the standard deviation doubles.
+
+12
+00:00:57.396 --> 00:01:02.660
+Variance is spread squared. So doubling the spread multiplies the variance by four.
+
+13
+00:01:02.660 --> 00:01:08.138
+In general, the variance of a X plus b is a squared times the variance of X.
+
+14
+00:01:08.138 --> 00:01:15.109
+A minus sign disappears too: minus three, squared, is nine. Flipping a curve does not change its width.
+
+15
+00:01:15.109 --> 00:01:22.464
+Now add two independent variables. X has standard deviation three, and Y has standard deviation four.
+
+16
+00:01:22.464 --> 00:01:31.227
+Independent spreads combine at right angles, like the short sides of a triangle. The standard deviation of the sum is the long side.
+
+17
+00:01:31.227 --> 00:01:38.582
+So it is the variances that add: nine plus sixteen is twenty five. The standard deviation is five, not seven.
+
+18
+00:01:38.582 --> 00:01:44.358
+Subtracting changes nothing. Minus one, squared, is one, so the variances still add.
+
+19
+00:01:44.358 --> 00:01:48.961
+The rule: square each coefficient, multiply by its variance, and add.
+
+20
+00:01:48.961 --> 00:02:03.015
+Exam style. A is normal, mean forty, standard deviation three. B is normal, mean twenty five, standard deviation four. They are independent. Find the probability that A minus B is less than five.
+
+21
+00:02:03.015 --> 00:02:08.237
+A normal minus a normal is normal, so we only need the mean and variance of D.
+
+22
+00:02:08.237 --> 00:02:11.453
+The mean is forty minus twenty five: fifteen.
+
+23
+00:02:11.453 --> 00:02:17.229
+The variance is nine plus sixteen. We add, even though we are subtracting. Twenty five.
+
+24
+00:02:17.229 --> 00:02:21.555
+So D is normal with mean fifteen and standard deviation five.
+
+25
+00:02:21.555 --> 00:02:25.667
+Standardise: five minus fifteen, over five, is minus two.
+
+26
+00:02:25.667 --> 00:02:29.822
+The probability below minus two is point zero two two eight.
+
+27
+00:02:29.822 --> 00:02:35.748
+Time to try one yourself. X and Y are independent, with variances four and five.
+
+28
+00:02:35.748 --> 00:02:41.268
+Find the variance of three X minus two Y. Remember what happens to each coefficient.
+
+29
+00:02:50.268 --> 00:02:56.236
+Nine times four is thirty six. Four times five is twenty. Add them: fifty six.
+
+30
+00:02:56.236 --> 00:03:04.380
+Slip one: two separate bags are not one bag doubled. Doubled is the wide yellow curve; two bags is the narrower green one.
+
+31
+00:03:04.380 --> 00:03:09.580
+Two bags have variance two sigma squared. One bag doubled has four sigma squared.
+
+32
+00:03:09.580 --> 00:03:15.442
+Slip two: subtracting variances. This would give a negative number, which is impossible.
+
+33
+00:03:15.442 --> 00:03:18.722
+Subtracting variables still adds the variances.
+
+34
+00:03:18.722 --> 00:03:20.765
+Means follow the arithmetic.
+
+35
+00:03:21.402 --> 00:03:27.242
+Variances square the coefficients, ignore constants, and add for independent variables.
+
+36
+00:03:27.242 --> 00:03:33.168
+Copies add, scaling squares. Then, for normal variables, standardise and use tables.

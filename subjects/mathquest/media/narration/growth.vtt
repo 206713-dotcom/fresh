@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.326
+Put one thousand dollars in a bank paying ten per cent interest a year.
+
+2
+00:00:04.326 --> 00:00:08.481
+After one year you earn a hundred dollars, so you have eleven hundred.
+
+3
+00:00:08.481 --> 00:00:14.172
+Next year, ten per cent of eleven hundred is a hundred and ten: interest on interest.
+
+4
+00:00:14.172 --> 00:00:19.799
+Keep multiplying by one point one, and the amount curves upwards, faster and faster.
+
+5
+00:00:19.799 --> 00:00:27.773
+Simple interest adds a hundred each year: three thousand after twenty years. Compound gives over six thousand seven hundred.
+
+6
+00:00:27.773 --> 00:00:35.725
+Every percentage change is one multiplication. Up ten per cent gives a hundred and ten per cent: times one point one.
+
+7
+00:00:35.725 --> 00:00:40.712
+Down fifteen per cent leaves eighty five per cent: times nought point eight five.
+
+8
+00:00:40.712 --> 00:00:47.299
+Careful: up five per cent is times one point nought five. One point five would be up fifty per cent.
+
+9
+00:00:47.299 --> 00:00:53.161
+Three years at ten per cent is times one point one, three times: one point one cubed.
+
+10
+00:00:53.161 --> 00:00:58.084
+So after n steps, the amount is P times the multiplier to the power n.
+
+11
+00:00:58.084 --> 00:01:04.351
+One hundred, growing by twenty per cent a year: one hundred times one point two to the power x.
+
+12
+00:01:04.351 --> 00:01:11.450
+Each rise is bigger than the last: twenty, twenty four, then twenty eight point eight. That is exponential growth.
+
+13
+00:01:11.450 --> 00:01:17.504
+Change the multiplier to nought point eight, a twenty per cent decrease, and the drops shrink instead.
+
+14
+00:01:17.504 --> 00:01:24.454
+That is exponential decay. It falls fast, then levels off, getting closer to zero but never reaching it.
+
+15
+00:01:24.454 --> 00:01:29.249
+A multiplier above one means growth. Between nought and one means decay.
+
+16
+00:01:29.249 --> 00:01:37.265
+A car costs eighteen thousand dollars and loses fifteen per cent of its value each year. Find its value after three years.
+
+17
+00:01:37.265 --> 00:01:43.489
+Losing fifteen per cent leaves eighty five per cent, so the multiplier is nought point eight five.
+
+18
+00:01:43.489 --> 00:01:47.644
+Three years: eighteen thousand times nought point eight five cubed.
+
+19
+00:01:47.644 --> 00:01:51.714
+That is eleven thousand and fifty four dollars, twenty five cents.
+
+20
+00:01:51.714 --> 00:01:56.701
+A common mistake: three lots of fifteen is forty five per cent off. Wrong.
+
+21
+00:01:56.701 --> 00:02:01.219
+Each year's fifteen per cent comes off a smaller value, so the losses shrink.
+
+22
+00:02:01.219 --> 00:02:08.638
+Your turn. A town of two thousand people grows by five per cent a year. Find its population after two years.
+
+23
+00:02:15.638 --> 00:02:21.009
+Two thousand times one point nought five squared is two thousand two hundred and five.
+
+24
+00:02:21.009 --> 00:02:29.921
+Working backwards. After two years at six per cent interest, an account holds five thousand six hundred and eighteen dollars. How much went in?
+
+25
+00:02:29.921 --> 00:02:33.991
+Going forwards, each year multiplies by one point nought six.
+
+26
+00:02:33.991 --> 00:02:37.826
+So to go backwards, divide by one point nought six, twice.
+
+27
+00:02:37.826 --> 00:02:44.904
+Five thousand six hundred and eighteen, divided by one point one two three six, is five thousand dollars.
+
+28
+00:02:44.904 --> 00:02:50.979
+Taking six per cent off the final amount is wrong: the interest was added to smaller amounts.
+
+29
+00:02:50.979 --> 00:02:58.782
+Now find the rate. A population falls from five thousand to three thousand six hundred and forty five in three years.
+
+30
+00:02:58.782 --> 00:03:07.950
+Call the yearly multiplier m. Then m cubed is three thousand six hundred and forty five over five thousand: nought point seven two nine.
+
+31
+00:03:07.950 --> 00:03:13.342
+Cube root: m is nought point nine. The population falls by ten per cent a year.
+
+32
+00:03:13.342 --> 00:03:21.742
+Over the three years the population keeps nought point seven two nine of its size, so twenty seven point one per cent is lost in total.
+
+33
+00:03:21.742 --> 00:03:29.161
+Not twenty seven point one per cent divided by three: percentages over several years do not add, or divide.
+
+34
+00:03:29.161 --> 00:03:36.559
+Your turn. An investment grows from one thousand to twelve hundred and ten dollars in two years. Find the yearly rate.
+
+35
+00:03:43.559 --> 00:03:48.845
+m squared is one point two one, so m is one point one: ten per cent a year.
+
+36
+00:03:48.845 --> 00:03:55.219
+Exam style. Lena invests two thousand dollars at three point five per cent compound interest.
+
+37
+00:03:55.219 --> 00:04:00.931
+Find the number of complete years until it is first worth more than two thousand five hundred dollars.
+
+38
+00:04:00.931 --> 00:04:08.051
+After n years it is worth two thousand times one point nought three five to the power n. Try values of n.
+
+39
+00:04:08.051 --> 00:04:13.123
+Six years gives two thousand four hundred and fifty eight dollars fifty one. Not enough.
+
+40
+00:04:13.123 --> 00:04:18.686
+Seven years gives two thousand five hundred and forty four dollars fifty six. That is more.
+
+41
+00:04:18.686 --> 00:04:23.652
+So the answer is seven years. Show both trials, just below and just above.
+
+42
+00:04:23.652 --> 00:04:29.855
+To recap. Turn each percentage change into a multiplier, and multiply once for every step.
+
+43
+00:04:29.855 --> 00:04:37.765
+Backwards, divide by the multiplier to the power n. For the rate, take the n-th root. For how long, try whole numbers.
+
+44
+00:04:37.765 --> 00:04:40.000
+Now try the practice questions.

@@ -1,0 +1,177 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.531
+Save three pounds, then two more each week: three, five, seven, nine, eleven. Adding the same amount each time makes an arithmetic progression.
+
+2
+00:00:09.531 --> 00:00:16.843
+Call the common difference d. Five terms take four steps, so the nth term is a, plus n minus one lots of d.
+
+3
+00:00:16.843 --> 00:00:20.038
+For the sum, stack an upside-down copy on top.
+
+4
+00:00:20.038 --> 00:00:26.412
+Every column is now first plus last: three plus eleven, fourteen. And there are five columns.
+
+5
+00:00:26.412 --> 00:00:31.164
+So twice the sum is five fourteens, seventy, and the sum is thirty five.
+
+6
+00:00:31.164 --> 00:00:38.135
+In general: n over two, times first plus last. Writing the last term with a and d gives the second form.
+
+7
+00:00:38.135 --> 00:00:45.341
+An arithmetic progression has third term eleven and eighth term thirty one. Find the sum of the first twenty terms.
+
+8
+00:00:45.341 --> 00:00:49.645
+So a plus two d is eleven, and a plus seven d is thirty one.
+
+9
+00:00:49.645 --> 00:00:53.693
+Subtract: five d is twenty, so d is four, and a is three.
+
+10
+00:00:53.693 --> 00:00:58.467
+S twenty is ten, times six plus seventy six: eight hundred and twenty.
+
+11
+00:00:58.467 --> 00:01:02.601
+Your turn. Find the tenth term of seven, four, one, and so on.
+
+12
+00:01:09.601 --> 00:01:14.908
+Nine steps of minus three, not ten: seven minus twenty seven, minus twenty.
+
+13
+00:01:14.908 --> 00:01:26.466
+A geometric progression multiplies by the same number each time: the common ratio, r. Two, six, eighteen: r is three. In letters: a, a r, a r squared.
+
+14
+00:01:26.466 --> 00:01:32.562
+The fourth term uses r three times, so the nth term is a, times r to the n minus one.
+
+15
+00:01:32.562 --> 00:01:37.741
+Call their sum S. Multiply by r, and every term shifts one place along.
+
+16
+00:01:37.741 --> 00:01:42.941
+Subtract, and the middle cancels. Only a, minus a r to the fourth, is left.
+
+17
+00:01:42.941 --> 00:01:49.699
+With n terms, that leaves a minus a r to the n. Divide by one minus r for the sum formula.
+
+18
+00:01:49.699 --> 00:01:53.790
+Can an endless sum be finite? Shade half of a square of area one.
+
+19
+00:01:53.790 --> 00:01:59.012
+Then a quarter, an eighth, a sixteenth, and so on: each piece is half the one before.
+
+20
+00:01:59.012 --> 00:02:04.447
+The pieces never spill out, and the gap shrinks to nothing. So the sum is exactly one.
+
+21
+00:02:04.447 --> 00:02:12.165
+Why? If r is between minus one and one, r to the n tends to zero, so the sum tends to a over one minus r.
+
+22
+00:02:12.165 --> 00:02:15.339
+Check: a half, over one minus a half, is one.
+
+23
+00:02:15.339 --> 00:02:21.713
+Only then, though. For one, two, four, eight, it gives minus one: nonsense, as the sum keeps growing.
+
+24
+00:02:21.713 --> 00:02:28.044
+Now the binomial expansion. In Pascal's triangle, each number is the sum of the two above it.
+
+25
+00:02:28.063 --> 00:02:32.730
+So row four is one, four, six, four, one. Six is three plus three.
+
+26
+00:02:32.730 --> 00:02:38.869
+These are the coefficients of a plus b, to the fourth. Powers of a fall as powers of b rise.
+
+27
+00:02:38.869 --> 00:02:45.989
+Why six? Each term takes a or b from every bracket. Choosing two of the four brackets for b: six ways.
+
+28
+00:02:45.989 --> 00:02:52.683
+In general, the b to the r term is n choose r, times a to the n minus r, times b to the r.
+
+29
+00:02:52.683 --> 00:02:57.094
+Find the coefficient of x cubed in two minus three x, to the fifth.
+
+30
+00:02:57.094 --> 00:03:02.017
+Here a is two and b is minus three x. We want b cubed, so r is three.
+
+31
+00:03:02.017 --> 00:03:07.047
+The term is five choose three, times two squared, times minus three x, cubed.
+
+32
+00:03:07.047 --> 00:03:12.909
+Cube all of minus three x, number and sign. Minus three x cubed is the classic slip.
+
+33
+00:03:12.909 --> 00:03:17.768
+Ten times four times minus twenty seven: minus one thousand and eighty.
+
+34
+00:03:17.768 --> 00:03:22.435
+Your turn: the coefficient of x squared in one plus two x, to the sixth.
+
+35
+00:03:29.435 --> 00:03:34.913
+Six choose two is fifteen, and two x, squared, is four x squared. So it is sixty.
+
+36
+00:03:34.913 --> 00:03:48.689
+Exam style. An arithmetic progression starts at sixteen, with difference d, not zero. Its first, third and fourth terms form a geometric progression. Find d, the sum to infinity, and S twenty.
+
+37
+00:03:48.689 --> 00:03:55.788
+The terms are sixteen, sixteen plus two d, sixteen plus three d. Middle squared equals outer times outer.
+
+38
+00:03:55.788 --> 00:04:02.311
+Expand. Two hundred and fifty six cancels, leaving four d squared plus sixteen d equals zero.
+
+39
+00:04:02.311 --> 00:04:08.471
+As d is not zero, d is minus four. The terms are sixteen, eight, four, so r is a half.
+
+40
+00:04:08.471 --> 00:04:14.162
+So the sum to infinity exists: sixteen over one minus a half, which is thirty two.
+
+41
+00:04:14.162 --> 00:04:20.066
+Finally S twenty: ten, times thirty two minus seventy six, is minus four forty.
+
+42
+00:04:20.066 --> 00:04:25.885
+To recap: arithmetic progressions add d, and geometric ones multiply by r.
+
+43
+00:04:25.885 --> 00:04:32.963
+Sum to infinity needs r between minus one and one. In a binomial term, raise all of b to the power.
+
+44
+00:04:32.963 --> 00:04:35.198
+Now try the practice questions.

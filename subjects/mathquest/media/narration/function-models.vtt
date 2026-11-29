@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.822
+Here is a curve. Can you find its equation? Its features are clues: where it crosses the axes, and where it turns.
+
+2
+00:00:06.822 --> 00:00:15.670
+It crosses the x axis at one and three, its roots. So x minus one and x minus three are factors: each is zero at its root.
+
+3
+00:00:15.670 --> 00:00:22.342
+But A could be anything. It stretches the curve without moving the roots: here A is a half, then minus one.
+
+4
+00:00:22.342 --> 00:00:26.518
+To pin down A, use one more point: the y intercept, six.
+
+5
+00:00:26.518 --> 00:00:32.209
+Nought minus one, times nought minus three, is three. So three A is six, and A is two.
+
+6
+00:00:32.209 --> 00:00:36.321
+Check: expanded, the constant term is six, the y intercept.
+
+7
+00:00:36.321 --> 00:00:45.873
+Two classic slips. One: roots one and three, so x plus one and x plus three. But at x equals one, x plus one is two, not zero.
+
+8
+00:00:45.873 --> 00:00:52.865
+Two: forgetting A. This orange curve has the right roots, but crosses the y axis at three, not six.
+
+9
+00:00:52.865 --> 00:00:57.788
+Sometimes you are given the turning point, the vertex. This one is at one, four.
+
+10
+00:00:57.788 --> 00:01:03.607
+A vertex at h, k means y equals A times x minus h, squared, plus k.
+
+11
+00:01:03.607 --> 00:01:10.407
+Why? The squared bracket is zero at x equals one, and positive everywhere else, so the curve turns there.
+
+12
+00:01:10.407 --> 00:01:13.645
+Now substitute the other point, three, minus four.
+
+13
+00:01:13.645 --> 00:01:20.957
+Four A plus four is minus four, so A is minus two. Negative, so the curve is upside down, as pictured.
+
+14
+00:01:20.957 --> 00:01:27.501
+Now exponentials. Two to the x doubles each time x goes up by one: one, two, four, eight.
+
+15
+00:01:27.501 --> 00:01:33.981
+Going left, it halves: a half, a quarter, an eighth. It creeps towards the x axis, but never reaches it.
+
+16
+00:01:33.981 --> 00:01:39.587
+A line a curve approaches but never meets is an asymptote. Here, y equals zero.
+
+17
+00:01:39.587 --> 00:01:45.001
+Add three, and the curve and its asymptote both rise by three, to y equals three.
+
+18
+00:01:45.001 --> 00:01:52.249
+Exam questions say y equals k times A to the x, through two points, like nought, three and two, twelve.
+
+19
+00:01:52.249 --> 00:01:57.599
+At x equals nought, A to the nought is one, so k is the y intercept: three.
+
+20
+00:01:57.599 --> 00:02:03.290
+At two, twelve is three A squared, so A squared is four. A is positive, so A is two.
+
+21
+00:02:03.290 --> 00:02:08.853
+Two cubed is eight, so log base two of eight is three: the power that turns two into eight.
+
+22
+00:02:08.853 --> 00:02:15.995
+In general, y equals A to the x means x equals log base A of y. No base means base ten.
+
+23
+00:02:15.995 --> 00:02:24.971
+So inputs and outputs swap. Three, eight on two to the x becomes eight, three on the log curve: a reflection in y equals x.
+
+24
+00:02:24.971 --> 00:02:30.534
+So the log curve has the asymptote x equals zero, and crosses the x axis at one.
+
+25
+00:02:30.534 --> 00:02:35.905
+Logs solve equations where the unknown is a power, like three to the x equals twenty.
+
+26
+00:02:35.905 --> 00:02:45.991
+x is log base three of twenty: on a calculator, log twenty divided by log three. That is two point seven three, to three significant figures.
+
+27
+00:02:45.991 --> 00:02:52.471
+Careful: log of twenty over three is a different number, nought point eight two four. Close the bracket first.
+
+28
+00:02:52.471 --> 00:02:57.671
+Your turn. Solve two to the x equals fifty, to three significant figures.
+
+29
+00:03:05.671 --> 00:03:12.706
+x is log fifty over log two: five point six four three eight, and so on. So, five point six four.
+
+30
+00:03:12.706 --> 00:03:20.530
+Exam style. Two thousand dollars earns five percent compound interest. When is it first worth more than three thousand?
+
+31
+00:03:20.530 --> 00:03:29.805
+Each year multiplies the value by one point nought five. Set two thousand times one point nought five to the n equal to three thousand.
+
+32
+00:03:29.805 --> 00:03:34.365
+Divide by two thousand, then use logs: n is eight point three one.
+
+33
+00:03:34.365 --> 00:03:42.040
+After eight years it is only worth about two thousand, nine hundred and fifty five dollars. So the answer is nine years.
+
+34
+00:03:42.040 --> 00:03:47.560
+To recap. For a quadratic, use the roots or the vertex, then one more point for A.
+
+35
+00:03:47.560 --> 00:03:55.918
+For k times A to the x, k is the y intercept when there is no c. Adding c lifts the asymptote to y equals c.
+
+36
+00:03:55.918 --> 00:04:01.886
+And logs undo powers: A to the x equals b gives x equals log b over log A.
+
+37
+00:04:01.886 --> 00:04:04.121
+Now try the practice questions.

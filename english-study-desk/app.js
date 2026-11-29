@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",timed:"Writing practice",writing:"Writing help & samples",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -134,6 +134,7 @@ const descriptions = {
   lessons:"Study a skill, read a worked example and try it yourself.",
   timed:"Choose a poetry or set-text question and write a timed response. Check your exam-year syllabus for your set texts.",
   practice:"Answer topic questions and get feedback as soon as you submit.",
+  reference:"Look up literary techniques, analytical vocabulary and structures for different essay tasks.",
   writing:"See how a task becomes a structured response, then use a template to draft your own.",
   strategies:"Make a revision plan and practise the decisions you will face under exam conditions.",
   resources:"Find official exam materials and print study resources for offline revision.",
@@ -143,6 +144,7 @@ const descriptions = {
 const views = {
   syllabus,
   anthology:anthologyView,
+  reference:writingReferenceView,
   mcq:mcqView,
   skills:skillsView,
   texts:textsView,
@@ -205,9 +207,11 @@ function render() {
     $("#lesson-status").textContent = storageFailed ? "Completed for this session" : "Completed";
   };
   if (route==="practice" && category) wireQuiz(category.id);
+  if (route==="mcq" && sub==="bank") wireLiteratureBank(detail);
   if (route==="mcq" && Object.hasOwn(recallTopics,sub)) wireQuiz("recall/"+sub,recallTopics[sub].questions);
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
+  if (route==="reference") wireWritingReference();
   if (route==="syllabus" || route==="anthology") $("#page .exam-year").onchange = updateExamYear;
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
   if (route==="about") $("#contact").onsubmit = event => {
@@ -233,14 +237,19 @@ function wireQuiz(category,questions = quizzes[category]) {
       const answer = answers.get("q"+i);
       const right = answer !== null && Number(answer) === correct;
       score += Number(right);
-      $("#feedback-"+i).textContent = (right?"Correct. ":"Answer: "+options[correct]+" ") + explanation;
+      const response = $("#feedback-"+i);
+      response.dataset.result = right ? "correct" : "incorrect";
+      response.textContent = (right ? "Correct. " : "Incorrect. Correct answer: "+options[correct]+" — ") + explanation;
     });
     saved.scores[category] = Math.max(saved.scores[category] || 0,score);
     count("quizSubmissions");
     $("#quiz-result").textContent = "You scored "+score+" out of "+questions.length+". "+(storageFailed?"Score saved for this session.":"Your best score is saved.");
   };
   form.onreset = () => {
-    form.querySelectorAll(".feedback").forEach(el=>el.textContent="");
+    form.querySelectorAll(".feedback").forEach(el=>{
+      el.textContent="";
+      delete el.dataset.result;
+    });
     $("#quiz-result").textContent = "";
   };
 }
@@ -250,6 +259,7 @@ const index = [
   ...Object.entries(titles).map(([id,title])=>[id,title,descriptions[id]||""]),
   ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author]),
   ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["timed/"+id+"/"+i,title,author+" Songs of Ourselves "+set.title])),
+  ["mcq/bank","Literature question bank","Multiple-choice poetry prose drama unseen"],
   ...Object.entries(recallTopics).map(([id,topic])=>["mcq/"+id,topic.title+" quiz","MCQ recall multiple choice"]),
   ["timed/poetry","Poetry skills writing practice","Unseen poetry imagery sound structure timer word counter"],
   ["timed/texts","Set-text writing practice","Hullabaloo in the Guava Orchard A Midsummer Night’s Dream"],

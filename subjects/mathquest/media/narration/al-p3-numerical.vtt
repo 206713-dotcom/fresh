@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.955
+This equation has no neat formula for its solutions: x cubed minus two x minus five equals zero. So we solve it with numbers.
+
+2
+00:00:08.955 --> 00:00:13.985
+Its graph crosses the x axis once, just after two. Call that root alpha.
+
+3
+00:00:13.985 --> 00:00:20.231
+First, locate it. Call the left side f of x. At two, f is minus one: negative.
+
+4
+00:00:20.231 --> 00:00:23.063
+At three, f is sixteen: positive.
+
+5
+00:00:23.063 --> 00:00:31.122
+The curve is continuous, so to get from below the axis to above, it must cross in between: alpha lies between two and three.
+
+6
+00:00:31.122 --> 00:00:39.202
+Now home in. Rearrange: x cubed equals two x plus five, so x equals the cube root of two x plus five.
+
+7
+00:00:39.202 --> 00:00:45.810
+That gives an iterative formula: put in an estimate, x n, and out comes the next, x n plus one.
+
+8
+00:00:45.810 --> 00:00:52.717
+Start with x one equals two. Then x two is the cube root of nine: two point zero eight zero one.
+
+9
+00:00:52.717 --> 00:01:01.331
+Feed each answer back in: two point zero nine two four, then two point zero nine four two, then two point zero nine four five.
+
+10
+00:01:01.331 --> 00:01:06.809
+Keep full accuracy with the answer key, and write each value to four decimal places.
+
+11
+00:01:06.809 --> 00:01:13.716
+The values settle down: the sequence converges to alpha. The last three all round to two point zero nine.
+
+12
+00:01:13.716 --> 00:01:19.663
+Why does this work? Draw y equals x, and y equals the cube root of two x plus five.
+
+13
+00:01:19.663 --> 00:01:26.783
+Where they meet, x equals the cube root of two x plus five: our rearranged equation. So they meet at the root.
+
+14
+00:01:26.783 --> 00:01:32.367
+Start far away, at a half. Go up to the curve: the height is x two, one point eight two.
+
+15
+00:01:32.367 --> 00:01:37.674
+Go across to the line y equals x. That turns the height into the next x value.
+
+16
+00:01:37.674 --> 00:01:43.301
+Up to the curve, across to the line, again and again. The staircase closes in on the root.
+
+17
+00:01:43.301 --> 00:01:51.211
+Every number that rounds to two point zero nine lies between two point zero eight five and two point zero nine five.
+
+18
+00:01:51.211 --> 00:01:58.417
+Zoom in on the graph. At two point zero eight five, f is about minus zero point one one: negative.
+
+19
+00:01:58.417 --> 00:02:04.556
+At two point zero nine five, f is about zero point zero zero five: positive.
+
+20
+00:02:04.556 --> 00:02:11.570
+The sign changes inside the interval, so alpha is two point zero nine, correct to two decimal places.
+
+21
+00:02:11.570 --> 00:02:18.989
+Your turn. The formula x n plus one equals the cube root of four minus x n converges to alpha.
+
+22
+00:02:18.989 --> 00:02:26.301
+Find a cubic equation that alpha satisfies. Then, from x one equals one point four, find x two.
+
+23
+00:02:34.301 --> 00:02:44.771
+At the limit, alpha equals the cube root of four minus alpha. So alpha cubed plus alpha minus four is zero, and x two is one point three seven five one.
+
+24
+00:02:44.771 --> 00:02:52.041
+Exam style. A chord cuts a segment from a circle of radius r, with angle theta radians at the centre.
+
+25
+00:02:52.041 --> 00:02:57.775
+The segment has one tenth of the circle’s area. Segment equals sector minus triangle.
+
+26
+00:02:57.775 --> 00:03:03.786
+Cancel a half r squared and rearrange: theta equals sine theta plus pi over five.
+
+27
+00:03:03.786 --> 00:03:12.400
+Iterate, with the calculator in radians. From theta one equals one point six, theta two is one point six two seven nine.
+
+28
+00:03:12.400 --> 00:03:19.158
+Then one point six two six seven, then one point six two six eight. Both round to one point six three.
+
+29
+00:03:19.158 --> 00:03:30.332
+Check: theta minus sine theta minus pi over five changes sign between one point six two five and one point six three five. So theta is one point six three.
+
+30
+00:03:30.332 --> 00:03:37.815
+Mistake one: trusting every sign change. One over x minus two is negative at one, and positive at three.
+
+31
+00:03:37.815 --> 00:03:45.127
+But it never crosses the axis: it jumps at the asymptote. Sign changes only work for continuous functions.
+
+32
+00:03:45.127 --> 00:03:53.378
+Mistake two: expecting every rearrangement to work. Try x n plus one equals x n cubed minus five, over two.
+
+33
+00:03:53.378 --> 00:04:01.074
+From two: one point five, minus zero point eight one, minus two point seven seven. The staircase runs away.
+
+34
+00:04:01.074 --> 00:04:06.637
+The root is still there. This formula just cannot find it, so choose a different rearrangement.
+
+35
+00:04:06.637 --> 00:04:14.504
+To recap. A sign change of a continuous function locates a root. Rearrange to x equals F of x, and iterate.
+
+36
+00:04:14.504 --> 00:04:23.523
+Iterate until two values agree to the accuracy you need, then prove it with a sign change. Use radians; if it diverges, rearrange.
+
+37
+00:04:23.523 --> 00:04:25.758
+Now try the practice questions.

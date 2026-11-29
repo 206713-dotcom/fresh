@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.638
+A floor is eight metres by five metres, to the nearest metre. Eight times five is forty, so you buy forty square metres of tiles. Is that enough?
+
+2
+00:00:09.638 --> 00:00:14.540
+Maybe not. Each length could be up to half a metre longer, so the floor could be bigger.
+
+3
+00:00:14.540 --> 00:00:21.490
+Rounded measurements make answers uncertain. Bounds tell you the smallest and largest an answer could really be.
+
+4
+00:00:21.490 --> 00:00:25.218
+Start with one measurement: eight metres, to the nearest metre.
+
+5
+00:00:25.240 --> 00:00:31.464
+Any length from seven point five up to eight point five rounds to eight: half a metre either side.
+
+6
+00:00:31.464 --> 00:00:38.584
+Seven point five is the lower bound. Eight point five is the upper bound, though it would itself round up to nine.
+
+7
+00:00:38.584 --> 00:00:46.984
+This works for any accuracy. Two point four hours, to the nearest tenth, is between two point three five and two point four five.
+
+8
+00:00:46.984 --> 00:00:55.662
+Back to the floor. The length is between seven point five and eight point five; the width, between four point five and five point five.
+
+9
+00:00:55.662 --> 00:01:03.230
+The biggest floor uses both upper bounds: eight point five times five point five is forty six point seven five.
+
+10
+00:01:03.230 --> 00:01:10.820
+The smallest uses both lower bounds: seven point five times four point five is thirty three point seven five.
+
+11
+00:01:10.820 --> 00:01:16.191
+The true area lies in this range, so forty square metres of tiles might not be enough.
+
+12
+00:01:16.191 --> 00:01:22.287
+Don’t work out eight times five and then add a half. Bound each measurement first, then calculate.
+
+13
+00:01:22.287 --> 00:01:29.919
+Adding works the same way. The biggest perimeter is two lots of eight point five plus five point five: twenty eight metres.
+
+14
+00:01:29.919 --> 00:01:36.250
+Subtracting is different. Two lengths are fifteen and seven centimetres, both to the nearest centimetre.
+
+15
+00:01:36.250 --> 00:01:41.130
+Their difference is the gap between them on the number line. Right now, it is eight.
+
+16
+00:01:41.130 --> 00:01:48.037
+For the biggest gap, push a up to fifteen point five and pull b down to six point five. The gap is nine.
+
+17
+00:01:48.037 --> 00:01:54.027
+For the smallest gap, do the opposite. Fourteen point five minus seven point five is seven.
+
+18
+00:01:54.027 --> 00:01:59.761
+A common mistake is upper bound minus upper bound. That gives eight: not the biggest gap.
+
+19
+00:01:59.761 --> 00:02:04.705
+So the upper bound of a difference is the biggest first number minus the smallest second.
+
+20
+00:02:04.705 --> 00:02:11.463
+Now dividing. A cyclist rides forty kilometres, to the nearest ten, in two hours, to the nearest hour.
+
+21
+00:02:11.463 --> 00:02:19.245
+The distance is between thirty five and forty five, and the time between one and a half and two and a half. That makes this box.
+
+22
+00:02:19.245 --> 00:02:28.093
+Speed is the gradient of the line from the origin. The steepest reaches the top left corner: most distance, least time. That’s thirty.
+
+23
+00:02:28.093 --> 00:02:35.192
+The shallowest reaches the bottom right: least distance, most time. Thirty five over two and a half is fourteen.
+
+24
+00:02:35.192 --> 00:02:41.032
+Upper over upper, forty five over two and a half, gives only eighteen. Not the steepest line.
+
+25
+00:02:41.032 --> 00:02:47.875
+To make a fraction as big as possible, make the top as big as possible and the bottom as small as possible.
+
+26
+00:02:47.875 --> 00:02:55.785
+Your turn. A runner covers one hundred and twenty metres, to the nearest ten metres, in thirteen seconds, to the nearest second.
+
+27
+00:02:55.785 --> 00:02:58.959
+Find the upper bound of the runner’s average speed.
+
+28
+00:03:06.959 --> 00:03:14.570
+Biggest distance over smallest time: one hundred and twenty five over twelve point five. That’s ten metres per second.
+
+29
+00:03:14.570 --> 00:03:23.141
+Exam style. Sam runs four hundred metres, to the nearest metre, in fifty two point four seconds, to the nearest tenth of a second.
+
+30
+00:03:23.141 --> 00:03:30.624
+Find the lower bound of his speed, to three significant figures. That needs the shortest distance and the longest time.
+
+31
+00:03:30.624 --> 00:03:36.507
+To the nearest metre, so the lower bound of the distance is three hundred and ninety nine point five.
+
+32
+00:03:36.507 --> 00:03:42.603
+To the nearest tenth, so add half a tenth: the upper bound of the time is fifty two point four five.
+
+33
+00:03:42.603 --> 00:03:51.217
+Divide, keeping every digit: seven point six one six seven, and so on. Then round: seven point six two metres per second.
+
+34
+00:03:51.217 --> 00:03:58.209
+Check: four hundred over fifty two point four is about seven point six three. The lower bound is just below it.
+
+35
+00:03:58.209 --> 00:04:03.111
+To recap. Find the bounds of each measurement first: half a unit either side.
+
+36
+00:04:03.111 --> 00:04:10.359
+To add or multiply, pair upper with upper. To subtract or divide, pair the upper bound with the lower bound.
+
+37
+00:04:10.359 --> 00:04:15.581
+Keep every digit and round only at the end. Now try the practice questions.

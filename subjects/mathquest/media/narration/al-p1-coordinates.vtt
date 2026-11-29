@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.376
+Coordinate geometry turns pictures into algebra. Here are two points: A is one, two, and B is seven, ten.
+
+2
+00:00:07.376 --> 00:00:12.192
+From these two points we can find a line, a line at right angles, and a circle.
+
+3
+00:00:12.192 --> 00:00:14.640
+Let us build the tools one at a time.
+
+4
+00:00:15.292 --> 00:00:19.362
+First, the gradient. From A to B is six across and eight up.
+
+5
+00:00:19.362 --> 00:00:26.632
+Gradient is rise over run: eight over six, or four thirds. Subtract in the same order, top and bottom.
+
+6
+00:00:26.632 --> 00:00:32.238
+The run and rise form a right-angled triangle, so the length A B comes from Pythagoras.
+
+7
+00:00:32.238 --> 00:00:36.244
+Thirty six plus sixty four is a hundred, so A B is ten.
+
+8
+00:00:36.244 --> 00:00:43.002
+The midpoint averages the coordinates: halfway from one to seven is four, and from two to ten is six.
+
+9
+00:00:43.002 --> 00:00:49.077
+Now the equation of line A B. Any point x, y on it has gradient four thirds from A.
+
+10
+00:00:49.077 --> 00:00:56.368
+Multiply up to get the point gradient form: y minus y one equals m, times x minus x one.
+
+11
+00:00:56.368 --> 00:01:02.336
+Multiply by three and collect terms: four x minus three y plus two equals zero.
+
+12
+00:01:02.336 --> 00:01:06.256
+Check with B: twenty eight, minus thirty, plus two, is zero.
+
+13
+00:01:06.256 --> 00:01:12.843
+Next, a line at right angles to A B, through the midpoint. Along A B, three across goes four up.
+
+14
+00:01:12.843 --> 00:01:19.473
+Turn the triangle through a right angle: four across, three down. The gradient is minus three quarters.
+
+15
+00:01:19.473 --> 00:01:25.356
+Flip the fraction and change the sign. Perpendicular gradients multiply to minus one.
+
+16
+00:01:25.356 --> 00:01:32.839
+A common slip is changing only the sign. Minus four thirds fails the test: the product is minus sixteen ninths.
+
+17
+00:01:32.839 --> 00:01:41.218
+This yellow line is the perpendicular bisector of A B. Through four, six, it is three x plus four y equals thirty six.
+
+18
+00:01:41.218 --> 00:01:48.445
+Every point on a circle is the same distance from its centre. Here the centre is four, six, and the radius five.
+
+19
+00:01:48.445 --> 00:01:54.072
+A point x, y on it is x minus four across from the centre, and y minus six up.
+
+20
+00:01:54.072 --> 00:02:01.427
+So Pythagoras gives the equation: x minus four, squared, plus y minus six, squared, equals twenty five.
+
+21
+00:02:01.427 --> 00:02:08.291
+In general: centre a, b, radius r. Watch the signs, and remember the right side is r squared.
+
+22
+00:02:08.291 --> 00:02:11.635
+Expanding gives the other form you must recognise.
+
+23
+00:02:11.635 --> 00:02:18.755
+A B is a diameter. For any other point C on the circle, like eight, three, the angle at C is a right angle.
+
+24
+00:02:18.755 --> 00:02:24.595
+To go back to the centre and radius, complete the square. Group the x terms and the y terms.
+
+25
+00:02:24.595 --> 00:02:33.379
+x squared minus eight x is x minus four, squared, minus sixteen. Likewise for y: y minus six, squared, minus thirty six.
+
+26
+00:02:33.379 --> 00:02:39.987
+Sixteen plus thirty six minus twenty seven is twenty five. Centre four, six; radius five.
+
+27
+00:02:39.987 --> 00:02:48.665
+Your turn. Find the centre and radius of x squared plus y squared plus six x minus two y minus fifteen equals zero.
+
+28
+00:02:56.665 --> 00:03:04.233
+x plus three, squared, plus y minus one, squared, equals twenty five. Centre minus three, one; radius five.
+
+29
+00:03:04.233 --> 00:03:08.601
+Exam style. Find the tangent to this circle at B, seven, ten.
+
+30
+00:03:08.601 --> 00:03:13.097
+A tangent is perpendicular to the radius at the point where it touches.
+
+31
+00:03:13.097 --> 00:03:19.151
+The radius has gradient four over three. So the tangent has gradient minus three quarters.
+
+32
+00:03:19.151 --> 00:03:24.458
+Through B: y minus ten equals minus three quarters, times x minus seven.
+
+33
+00:03:24.458 --> 00:03:33.029
+Multiply by four and rearrange: three x plus four y equals sixty one. Check: twenty one plus forty is sixty one.
+
+34
+00:03:33.029 --> 00:03:41.493
+To find where a line meets a circle, substitute. Here, y equals x plus k meets x squared plus y squared equals eight.
+
+35
+00:03:41.493 --> 00:03:44.539
+Expand and collect: a quadratic in x.
+
+36
+00:03:44.539 --> 00:03:51.190
+Its discriminant counts the meeting points: positive for two, zero for a tangent, negative for none.
+
+37
+00:03:51.190 --> 00:03:56.092
+Here, b squared minus four a c is sixty four, minus four k squared.
+
+38
+00:03:56.092 --> 00:04:02.956
+For a tangent it is zero, so k is plus or minus four. Watch the line slide until it just touches.
+
+39
+00:04:02.956 --> 00:04:08.135
+Slide further and it misses. The same method works for a line and a parabola.
+
+40
+00:04:08.135 --> 00:04:15.298
+To recap. Gradient is rise over run, length is Pythagoras, and the midpoint averages the coordinates.
+
+41
+00:04:15.298 --> 00:04:23.506
+Use y minus y one equals m, times x minus x one, and perpendicular gradients multiply to minus one.
+
+42
+00:04:23.506 --> 00:04:34.018
+Circles: x minus a, squared, plus y minus b, squared, equals r squared. Tangents meet radii at right angles. Now try the practice questions.

@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.243
+Here's a pattern made from matches. Pattern one is a single square of four matches.
+
+2
+00:00:05.243 --> 00:00:10.699
+Pattern two adds another square and uses seven matches. Pattern three uses ten.
+
+3
+00:00:10.699 --> 00:00:15.921
+How many would pattern one hundred need? Drawing it would take ages: we need a formula.
+
+4
+00:00:15.921 --> 00:00:22.188
+Write the counts in order: four, seven, ten, thirteen. That's a sequence, and each number is a term.
+
+5
+00:00:22.188 --> 00:00:25.810
+Each jump is three, so the term-to-term rule is add three.
+
+6
+00:00:25.810 --> 00:00:30.776
+Follow the rule to continue: thirteen plus three is sixteen, and then nineteen.
+
+7
+00:00:30.776 --> 00:00:36.062
+The jumps are all the same, so this is a linear sequence with a common difference of three.
+
+8
+00:00:36.062 --> 00:00:43.865
+Rules can also subtract or multiply: twenty, seventeen, fourteen subtracts three, and three, six, twelve doubles.
+
+9
+00:00:43.865 --> 00:00:49.599
+Some sequences aren't linear. Square numbers, one, four, nine, sixteen, make squares of dots.
+
+10
+00:00:53.515 --> 00:01:01.937
+Triangular numbers, one, three, six, ten, make triangles. Each row is one dot longer, so the differences grow: two, three, four.
+
+11
+00:01:01.937 --> 00:01:08.055
+And the cube numbers: one, eight, twenty seven, sixty four. Learn all three families by sight.
+
+12
+00:01:08.055 --> 00:01:14.130
+Now a rule for any term. Take five, eight, eleven, fourteen, going up by three each time.
+
+13
+00:01:14.130 --> 00:01:20.589
+Going up in threes is like the three times table: three, six, nine, twelve. We write that as three n.
+
+14
+00:01:20.589 --> 00:01:25.768
+Every term is two more than the three times table: the pink piece on top of each bar.
+
+15
+00:01:25.768 --> 00:01:32.590
+So the nth term is three n plus two. n is the position: one for the first term, two for the second.
+
+16
+00:01:32.590 --> 00:01:37.129
+Check with the second term: three times two, plus two, is eight. Correct.
+
+17
+00:01:37.129 --> 00:01:43.204
+So the hundredth term is three times one hundred, plus two: three hundred and two. No list needed.
+
+18
+00:01:43.204 --> 00:01:48.895
+Here's the method in three steps. Find the nth term of two, nine, sixteen, twenty three.
+
+19
+00:01:48.895 --> 00:01:54.202
+Step one: find the difference. It's seven, so the nth term starts with seven n.
+
+20
+00:01:54.202 --> 00:02:00.874
+Step two: step back one term from the first. Two minus seven is minus five. That's the zero term.
+
+21
+00:02:00.874 --> 00:02:08.229
+At n equals zero, seven n is zero, so the zero term is the number on the end: seven n minus five.
+
+22
+00:02:08.229 --> 00:02:14.837
+Step three: check. Seven times three is twenty one, minus five is sixteen: the third term. Correct.
+
+23
+00:02:14.837 --> 00:02:19.141
+Your turn. Find the nth term of six, ten, fourteen, eighteen.
+
+24
+00:02:26.141 --> 00:02:32.707
+The difference is four, and the zero term is six minus four, two. So the nth term is four n plus two.
+
+25
+00:02:32.707 --> 00:02:39.102
+Sequences can go down. Twenty, seventeen, fourteen, eleven has a difference of minus three.
+
+26
+00:02:39.102 --> 00:02:46.073
+A common slip is three n plus seventeen. But that gives twenty, twenty three, twenty six. It goes up!
+
+27
+00:02:46.073 --> 00:02:52.169
+Going down in threes means minus three n, and the zero term is twenty plus three: twenty three.
+
+28
+00:02:52.169 --> 00:02:58.180
+So the nth term is twenty three minus three n. Check: twenty three minus six is seventeen.
+
+29
+00:02:58.180 --> 00:03:04.895
+Two more traps, with five, eight, eleven. n plus three goes up in ones, not threes: four, five, six.
+
+30
+00:03:04.895 --> 00:03:11.738
+And three n plus five starts at eight, one term too late. The number on the end is the zero term, two.
+
+31
+00:03:11.738 --> 00:03:18.496
+Exam style. Here are three patterns of matches. Find an expression for the number of matches in pattern n.
+
+32
+00:03:18.638 --> 00:03:25.225
+Count them: four, seven, ten. Up by three, so three n, and the zero term is four minus three: one.
+
+33
+00:03:25.225 --> 00:03:31.044
+The picture shows why: one yellow match to start, then three blue matches for every square.
+
+34
+00:03:31.725 --> 00:03:36.840
+So pattern one hundred, our first question, needs three hundred and one matches.
+
+35
+00:03:36.840 --> 00:03:43.406
+Part b: can a pattern use exactly one hundred and fifty matches? Set three n plus one equal to it.
+
+36
+00:03:43.406 --> 00:03:50.334
+Then three n is one hundred and forty nine, so n is forty nine point six six six. Not whole, so no.
+
+37
+00:03:50.334 --> 00:03:54.340
+Your turn. Which pattern uses exactly one hundred matches?
+
+38
+00:04:01.340 --> 00:04:08.034
+Three n plus one is one hundred, so three n is ninety nine and n is thirty three: pattern thirty three.
+
+39
+00:04:08.034 --> 00:04:14.066
+To recap: the difference goes in front of n. Step back one term for the zero term, then check.
+
+40
+00:04:15.884 --> 00:04:21.020
+To test a number, set the nth term equal to it and solve: n must be a whole number.
+
+41
+00:04:21.020 --> 00:04:23.255
+Now try the practice questions.

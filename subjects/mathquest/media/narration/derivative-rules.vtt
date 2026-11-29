@@ -1,0 +1,157 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.414
+A derivative tells you how steep a curve is at each point. Here is y equals x squared.
+
+2
+00:00:05.414 --> 00:00:08.758
+At x equals one, the tangent has gradient two.
+
+3
+00:00:08.758 --> 00:00:12.806
+Slide to x equals two. Steeper: the gradient is four.
+
+4
+00:00:12.806 --> 00:00:17.238
+At x equals three, it is six. The gradient is always two x.
+
+5
+00:00:17.238 --> 00:00:21.521
+That rule is the derivative: bring the power down, and take one off it.
+
+6
+00:00:21.521 --> 00:00:28.556
+Roots and fractions are powers in disguise, so rewrite them first. Then the same rule works for every power.
+
+7
+00:00:28.556 --> 00:00:35.207
+Learn the rest. E to the x stays exactly as it is, and natural log of x gives one over x.
+
+8
+00:00:35.207 --> 00:00:40.919
+In radians, sine gives cosine, cosine gives minus sine, and tan gives sec squared.
+
+9
+00:00:40.919 --> 00:00:46.439
+What about sine of three x? An outer function, sine, wraps an inner function, three x.
+
+10
+00:00:46.439 --> 00:00:52.215
+Differentiate the outer function and leave the inside alone. That gives cosine of three x.
+
+11
+00:00:52.215 --> 00:00:57.479
+Then multiply by the derivative of the inside. Three x has derivative three.
+
+12
+00:00:57.479 --> 00:01:03.277
+It makes sense: the inside changes three times faster, so the graph is three times steeper.
+
+13
+00:01:03.277 --> 00:01:09.011
+Two functions multiplied together, u times v, make a rectangle. The area is u v.
+
+14
+00:01:09.011 --> 00:01:13.806
+Nudge u a little. The area grows by a strip: v times the change in u.
+
+15
+00:01:13.806 --> 00:01:17.833
+Nudge v too. Another strip: u times the change in v.
+
+16
+00:01:17.833 --> 00:01:24.292
+The corner is a product of two tiny changes, so it is far smaller still, and it vanishes in the limit.
+
+17
+00:01:24.292 --> 00:01:29.578
+Divide by the change in x: the derivative is u dash v, plus u v dash.
+
+18
+00:01:29.578 --> 00:01:33.413
+Your turn. Differentiate e to the power two x plus one.
+
+19
+00:01:40.413 --> 00:01:45.955
+E to the two x plus one stays, times the derivative of the inside, which is two.
+
+20
+00:01:45.955 --> 00:01:51.027
+Let us differentiate x squared times e to the three x. Name the two factors.
+
+21
+00:01:51.027 --> 00:01:55.459
+The second factor needs the chain rule: e to the three x, times three.
+
+22
+00:01:55.459 --> 00:01:58.654
+Now put them into u dash v plus u v dash.
+
+23
+00:01:58.654 --> 00:02:02.020
+Factorise out x e to the three x to finish.
+
+24
+00:02:02.020 --> 00:02:05.215
+Your turn. Differentiate x times sine x.
+
+25
+00:02:12.215 --> 00:02:15.965
+One times sine x, plus x times cosine x.
+
+26
+00:02:15.965 --> 00:02:22.573
+For a fraction, use the quotient rule. The top is u dash v, minus u v dash, over v squared.
+
+27
+00:02:22.573 --> 00:02:28.328
+Try it on x squared over x plus one. Here u is x squared and v is x plus one.
+
+28
+00:02:28.328 --> 00:02:31.992
+Substitute carefully, keeping the order of the subtraction.
+
+29
+00:02:31.992 --> 00:02:37.683
+Expand the top and collect: x squared plus two x, over x plus one, all squared.
+
+30
+00:02:37.683 --> 00:02:45.166
+An exam question. The curve y equals x squared times e to the minus x. Find where the gradient is zero.
+
+31
+00:02:45.166 --> 00:02:50.644
+Product rule. The derivative of e to the minus x is minus e to the minus x.
+
+32
+00:02:50.644 --> 00:02:55.311
+Factorise out x e to the minus x. That makes the next step easy.
+
+33
+00:02:55.311 --> 00:03:00.959
+The exponential is never zero, so either x is zero, or two minus x is zero.
+
+34
+00:03:00.959 --> 00:03:06.650
+Three traps. First: the derivative of a product is not the product of the derivatives.
+
+35
+00:03:06.650 --> 00:03:12.810
+Second: forgetting the inside. Sine of three x differentiates to three cosine of three x.
+
+36
+00:03:12.810 --> 00:03:17.925
+Third: differentiating a fraction top and bottom separately. Use the quotient rule.
+
+37
+00:03:17.925 --> 00:03:23.104
+To recap: learn the standard results, and rewrite roots and fractions as powers.
+
+38
+00:03:23.104 --> 00:03:28.027
+Use the product rule for multiplied functions, and the quotient rule for fractions.
+
+39
+00:03:28.027 --> 00:03:32.971
+Label u, v and their derivatives first, and check every chain-rule factor.

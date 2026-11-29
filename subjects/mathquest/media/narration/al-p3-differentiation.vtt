@@ -1,0 +1,169 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.758
+Paper one covered powers of x. Now: exponentials, logs, trig, and rules for combining them.
+
+2
+00:00:06.758 --> 00:00:12.854
+What makes e to the x special? At x equals zero, its height and its gradient are both one.
+
+3
+00:00:12.854 --> 00:00:18.993
+Slide to x equals one. Height e, gradient e. The gradient always equals the height.
+
+4
+00:00:18.993 --> 00:00:25.473
+So e to the x is its own derivative. The natural log of x differentiates to one over x.
+
+5
+00:00:25.473 --> 00:00:35.025
+For trig, in radians: sine gives cos, cos gives minus sine, tan gives sec squared, and inverse tan gives one over one plus x squared.
+
+6
+00:00:35.025 --> 00:00:40.545
+Now a function of a function: sine of three x. Squash the curve sideways by three.
+
+7
+00:00:40.545 --> 00:00:46.279
+Every slope gets three times steeper. At the origin, the gradient goes from one to three.
+
+8
+00:00:46.279 --> 00:00:53.783
+That is the chain rule: differentiate the outside, keep the inside, then multiply by the inside’s derivative.
+
+9
+00:00:53.783 --> 00:00:58.578
+So the log of x squared plus one is one over the inside, times two x.
+
+10
+00:00:58.578 --> 00:01:01.922
+Your turn. Differentiate e to the power sine x.
+
+11
+00:01:08.922 --> 00:01:14.080
+e to the sine x stays the same, times cos x, the derivative of the power.
+
+12
+00:01:14.080 --> 00:01:19.963
+Products next, like x squared sine x. Picture u times v as a rectangle’s area.
+
+13
+00:01:19.963 --> 00:01:24.801
+Increase x a little. u grows by delta u, and v by delta v.
+
+14
+00:01:24.801 --> 00:01:30.897
+The area gains two strips, v delta u and u delta v, plus a tiny corner that vanishes.
+
+15
+00:01:30.897 --> 00:01:35.521
+Divide by delta x and let it shrink to zero: that is the product rule.
+
+16
+00:01:35.521 --> 00:01:41.596
+Here u is x squared and v is sine x: x squared cos x, plus two x sine x.
+
+17
+00:01:41.596 --> 00:01:49.463
+A common slip: multiplying the derivatives, two x cos x. But the area grows by two strips, so there are two terms.
+
+18
+00:01:49.463 --> 00:01:57.778
+For a quotient, the minus sign means order matters: v d u by d x, minus u d v by d x, over v squared.
+
+19
+00:01:57.778 --> 00:02:04.280
+Try two x plus one, over x minus three. The top differentiates to two, the bottom to one.
+
+20
+00:02:04.280 --> 00:02:08.968
+The numerator is x minus three, times two, minus two x plus one.
+
+21
+00:02:08.968 --> 00:02:14.659
+That leaves minus seven. So the gradient is minus seven over x minus three, squared.
+
+22
+00:02:14.659 --> 00:02:21.651
+Sense check: it is negative for every x, and the curve does slope down. Swap the order and you get plus seven.
+
+23
+00:02:21.651 --> 00:02:28.665
+Some curves are traced by a moving point. Here x is t squared plus one, and y is t cubed minus t.
+
+24
+00:02:28.665 --> 00:02:33.524
+Each value of t gives a point. When t is two, the point is five, six.
+
+25
+00:02:33.524 --> 00:02:38.916
+Differentiate each with respect to t: two t, and three t squared minus one.
+
+26
+00:02:38.916 --> 00:02:45.268
+Then divide: d y by d t, over d x by d t. It is the chain rule in disguise.
+
+27
+00:02:45.268 --> 00:02:50.276
+At t equals two, that is eleven over four: the gradient of this tangent.
+
+28
+00:02:50.276 --> 00:02:56.458
+Your turn. The curve passes through two, zero when t is minus one. Find the gradient there.
+
+29
+00:03:04.458 --> 00:03:10.021
+Three minus one is two, and two t is minus two. So the gradient is minus one.
+
+30
+00:03:10.021 --> 00:03:17.419
+Some curves are hard to write as y equals anything, like x squared plus x y plus y squared equals seven.
+
+31
+00:03:17.419 --> 00:03:23.046
+Differentiate every term with respect to x, remembering that y is a function of x.
+
+32
+00:03:23.046 --> 00:03:31.532
+y squared gives two y d y by d x: chain rule. x y gives y plus x d y by d x: product rule.
+
+33
+00:03:31.532 --> 00:03:37.927
+Altogether: two x plus y, plus x plus two y times d y by d x, equals zero.
+
+34
+00:03:37.927 --> 00:03:44.514
+At one, two: four plus five d y by d x is zero, so the gradient is minus four fifths.
+
+35
+00:03:44.514 --> 00:03:48.733
+The classic slip is forgetting the d y by d x on y squared.
+
+36
+00:03:48.733 --> 00:03:57.176
+Exam style. Find the normal at one, two, in the form a x plus b y plus c equals zero, with integer coefficients.
+
+37
+00:03:57.176 --> 00:04:03.272
+The normal is perpendicular: flip minus four fifths and change the sign, to get five quarters.
+
+38
+00:04:03.272 --> 00:04:08.067
+Through one, two: y minus two equals five quarters of x minus one.
+
+39
+00:04:08.067 --> 00:04:13.865
+Multiply by four and rearrange: five x minus four y plus three equals zero.
+
+40
+00:04:13.865 --> 00:04:21.135
+To recap: learn the standard derivatives, and for a function of a function, multiply by the inside’s derivative.
+
+41
+00:04:21.135 --> 00:04:25.909
+Products and quotients have their own rules. Watch the order in the quotient rule.
+
+42
+00:04:25.909 --> 00:04:34.352
+Parametric: divide the two t derivatives. Implicit: every y term picks up d y by d x. Now try some practice.

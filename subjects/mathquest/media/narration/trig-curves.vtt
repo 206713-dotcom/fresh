@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.902
+A seat on a big wheel rises and falls again and again. That is a sine wave.
+
+2
+00:00:04.902 --> 00:00:12.854
+Drop a line down to make a triangle with hypotenuse one. Its height is sine x, and the distance across is cos x.
+
+3
+00:00:12.854 --> 00:00:17.777
+At thirty degrees the height is one half, so plot thirty across and one half up.
+
+4
+00:00:17.777 --> 00:00:28.417
+Now send the point round. The height rises to one at ninety degrees, falls to minus one at two hundred and seventy, and is back to zero at three hundred and sixty.
+
+5
+00:00:28.417 --> 00:00:34.385
+That is the graph of y equals sine x. It repeats every three hundred and sixty degrees.
+
+6
+00:00:34.385 --> 00:00:42.231
+Some angles have exact values. Start with an equilateral triangle with sides of two. Every angle is sixty degrees.
+
+7
+00:00:42.231 --> 00:00:48.903
+Cut it in half. The base is one, the angle is thirty degrees, and by Pythagoras the height is root three.
+
+8
+00:00:48.903 --> 00:00:57.858
+Read the ratios for thirty degrees. Sine thirty is one half, cos thirty is root three over two, and tan thirty is one over root three.
+
+9
+00:00:57.858 --> 00:01:07.858
+For sixty degrees, opposite and adjacent swap over. Sine sixty is root three over two, cos sixty is one half, and tan sixty is root three.
+
+10
+00:01:07.858 --> 00:01:18.712
+For forty five degrees, use a right-angled triangle with two sides of one. The hypotenuse is root two, so sine and cos are root two over two, and tan is one.
+
+11
+00:01:18.712 --> 00:01:27.710
+A pattern helps: sine of zero to ninety degrees is root zero, one, two, three, four, all over two. Cos is the same list backwards.
+
+12
+00:01:27.710 --> 00:01:35.598
+Here is y equals sine x. It peaks at one at ninety degrees, and bottoms out at minus one at two hundred and seventy.
+
+13
+00:01:35.598 --> 00:01:45.129
+Cos x is the same wave, starting ninety degrees earlier. It starts at one, falls to minus one at one hundred and eighty, and returns to one.
+
+14
+00:01:45.129 --> 00:01:51.204
+Both waves stay between minus one and one. So sine x equals two has no solutions at all.
+
+15
+00:01:51.204 --> 00:02:03.594
+Tangent is different. Tan x is sine x over cos x, and cos x is zero at ninety and two hundred and seventy degrees. You can't divide by zero, so tan has no value there.
+
+16
+00:02:03.594 --> 00:02:09.050
+The graph climbs towards these dashed lines, called asymptotes, but never touches them.
+
+17
+00:02:09.050 --> 00:02:22.506
+Tan x equals zero at zero, one hundred and eighty and three hundred and sixty degrees. And it repeats every one hundred and eighty degrees: tan forty five and tan two hundred and twenty five are both one.
+
+18
+00:02:22.506 --> 00:02:28.197
+Solve sine x equals one half, for x from zero to three hundred and sixty degrees.
+
+19
+00:02:28.197 --> 00:02:33.525
+Draw the line y equals one half. It crosses twice, so there are two solutions.
+
+20
+00:02:33.525 --> 00:02:36.677
+Inverse sine gives the first one: thirty degrees.
+
+21
+00:02:36.677 --> 00:02:44.181
+The wave is symmetrical about ninety, so the other solution is one hundred and eighty minus thirty: one hundred and fifty.
+
+22
+00:02:44.181 --> 00:02:50.085
+So x is thirty or one hundred and fifty degrees. The calculator alone would miss the second.
+
+23
+00:02:50.085 --> 00:02:57.525
+Now sine x equals minus one half. The calculator gives minus thirty degrees, but that is outside the range.
+
+24
+00:02:57.525 --> 00:03:07.013
+The line meets the wave below the axis. Use thirty as the key angle: one hundred and eighty plus thirty, and three hundred and sixty minus thirty.
+
+25
+00:03:07.013 --> 00:03:10.763
+Always sketch first: it shows how many solutions there are.
+
+26
+00:03:10.763 --> 00:03:18.353
+Exam style. Solve two cos x plus one equals zero, for x from zero to three hundred and sixty degrees.
+
+27
+00:03:18.353 --> 00:03:24.449
+First isolate cos x: subtract one, then divide by two, giving minus one half.
+
+28
+00:03:24.449 --> 00:03:29.841
+Draw the line y equals minus one half. It crosses the cosine wave twice.
+
+29
+00:03:29.841 --> 00:03:33.121
+Inverse cos gives one hundred and twenty degrees.
+
+30
+00:03:33.141 --> 00:03:42.885
+Cosine is symmetrical about one hundred and eighty degrees, so the partner is three hundred and sixty minus one hundred and twenty: two hundred and forty.
+
+31
+00:03:42.885 --> 00:03:50.837
+So x is one hundred and twenty or two hundred and forty. Not one hundred and eighty minus x, which is the sine partner.
+
+32
+00:03:50.837 --> 00:03:55.248
+Your turn. Here is the tangent graph, with the line y equals one.
+
+33
+00:03:55.248 --> 00:04:00.512
+Solve tan x equals one, for x from zero to three hundred and sixty degrees.
+
+34
+00:04:07.512 --> 00:04:15.123
+Tan forty five is one, and tan repeats every one hundred and eighty, so the other solution is two hundred and twenty five.
+
+35
+00:04:15.123 --> 00:04:26.190
+To recap. Exact values come from two special triangles. Sine and cosine repeat every three hundred and sixty degrees. Tan repeats every one hundred and eighty.
+
+36
+00:04:26.190 --> 00:04:33.289
+To solve, find one angle from the exact values or the calculator. Then use the graph to find its partner.
+
+37
+00:04:33.289 --> 00:04:35.524
+Now try the practice questions.

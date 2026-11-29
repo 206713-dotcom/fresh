@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.675
+Here are two points on a grid: A is one, two, and B is seven, ten. From these coordinates alone, we can find out a lot.
+
+2
+00:00:07.675 --> 00:00:14.518
+How long is the line A B? Where is its midpoint? And which line crosses it at right angles, through that midpoint?
+
+3
+00:00:14.518 --> 00:00:21.340
+You already know the tools: Pythagoras for the length, averages for the midpoint, and gradients for the right angle.
+
+4
+00:00:21.340 --> 00:00:27.308
+To find the length, make a right-angled triangle. Go straight across from A, then straight up to B.
+
+5
+00:00:27.308 --> 00:00:34.919
+Across: seven minus one is six. Up: ten minus two is eight. Subtracting coordinates gives the shorter sides.
+
+6
+00:00:34.919 --> 00:00:42.466
+A B is the hypotenuse, so use Pythagoras. A B squared is six squared plus eight squared, which is one hundred.
+
+7
+00:00:42.466 --> 00:00:48.200
+So A B is ten units. Sense check: longer than eight, but shorter than six plus eight.
+
+8
+00:00:48.200 --> 00:00:55.491
+In general: subtract the x coordinates, subtract the y coordinates, square both, add, and take the square root.
+
+9
+00:00:55.491 --> 00:01:01.993
+The midpoint is halfway across and halfway up. Halfway from one to seven is four: add them and halve.
+
+10
+00:01:01.993 --> 00:01:07.193
+Halfway from two to ten is six. So the midpoint, M, is the point four, six.
+
+11
+00:01:07.193 --> 00:01:11.860
+So the midpoint is the average of the two points: add the coordinates, and halve.
+
+12
+00:01:11.860 --> 00:01:19.834
+A common slip is halving the difference instead. That gives three, four: not even on the line. It is only the step from A to M.
+
+13
+00:01:19.834 --> 00:01:26.592
+Now the right angle. From M to B, the line goes three across and four up. So its gradient is four thirds.
+
+14
+00:01:26.592 --> 00:01:30.192
+Turn this triangle through a right angle, about the point M.
+
+15
+00:01:30.192 --> 00:01:38.144
+Now it goes four across and three down. The new gradient is minus three quarters: the fraction flipped, with its sign changed.
+
+16
+00:01:38.144 --> 00:01:47.120
+Multiply the two gradients: four thirds times minus three quarters is minus one. That is true for every pair of perpendicular lines.
+
+17
+00:01:47.120 --> 00:01:55.670
+So flip and change the sign. Flipping alone gives three quarters; changing the sign alone gives minus four thirds. Neither works.
+
+18
+00:01:55.670 --> 00:02:05.137
+This orange line goes through the midpoint, at right angles to A B. It is the perpendicular bisector: it cuts A B in half, at ninety degrees.
+
+19
+00:02:05.137 --> 00:02:15.308
+For its equation, use the gradient, minus three quarters, and the point M, four, six. y minus six equals minus three quarters, times x minus four.
+
+20
+00:02:15.308 --> 00:02:24.668
+Expand: minus three quarters times minus four is plus three. Add six to both sides. So y equals minus three quarters x, plus nine.
+
+21
+00:02:24.668 --> 00:02:31.511
+Check with M: minus three quarters of four is minus three, and minus three plus nine is six. It works.
+
+22
+00:02:31.511 --> 00:02:40.274
+Every point on this line is the same distance from A and from B. From P, at eight, three, both distances are the square root of fifty.
+
+23
+00:02:40.274 --> 00:02:45.730
+Your turn. P is the point minus one, minus three, and Q is the point four, nine.
+
+24
+00:02:45.730 --> 00:02:49.608
+Find the length of P Q, and the coordinates of its midpoint.
+
+25
+00:02:58.608 --> 00:03:06.624
+Across is five, and up is twelve. Five squared plus twelve squared is one hundred and sixty nine, so P Q is thirteen.
+
+26
+00:03:06.624 --> 00:03:14.790
+Midpoint: minus one plus four, halved, is one and a half. Minus three plus nine, halved, is three. So it is one and a half, three.
+
+27
+00:03:14.790 --> 00:03:21.206
+Watch those negatives. Four minus minus one is five, not three: subtracting a negative adds.
+
+28
+00:03:21.206 --> 00:03:30.268
+Exam style. Find the equation of the line perpendicular to two y equals three x plus one, which passes through the point six, one.
+
+29
+00:03:30.268 --> 00:03:38.412
+First make y the subject: divide every term by two. The gradient is the number in front of x: three halves, not three.
+
+30
+00:03:38.412 --> 00:03:43.271
+The perpendicular gradient is the negative reciprocal: minus two thirds.
+
+31
+00:03:43.271 --> 00:03:49.538
+Use the point six, one. y minus one equals minus two thirds, times x minus six.
+
+32
+00:03:49.538 --> 00:03:57.149
+Minus two thirds times minus six is plus four. Add one, and y equals minus two thirds x, plus five.
+
+33
+00:03:57.149 --> 00:04:03.331
+Check: when x is six, y is minus four plus five, which is one. It passes through six, one.
+
+34
+00:04:03.331 --> 00:04:10.814
+To recap. For the length, subtract the coordinates, then use Pythagoras. For the midpoint, add the coordinates and halve.
+
+35
+00:04:10.814 --> 00:04:20.366
+Perpendicular gradients multiply to minus one: flip and change the sign. The perpendicular bisector goes through the midpoint, at right angles.
+
+36
+00:04:20.366 --> 00:04:22.601
+Now try the practice questions.

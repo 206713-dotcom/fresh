@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.646
+Roll two dice and add the scores. What is the chance of a total of seven?
+
+2
+00:00:14.100 --> 00:00:20.367
+Each die has six faces. So there are six times six: thirty six equally likely outcomes.
+
+3
+00:00:20.367 --> 00:00:23.242
+In each cell, write the total of the two dice.
+
+4
+00:00:29.917 --> 00:00:36.611
+Now find the sevens. One and six, two and five, three and four, and then the same pairs the other way round.
+
+5
+00:00:36.611 --> 00:00:41.769
+Six cells out of thirty six. Six over thirty six simplifies to one sixth.
+
+6
+00:00:41.769 --> 00:00:48.612
+A common slip: there are eleven different totals, so one in eleven. But the totals are not equally likely.
+
+7
+00:00:48.612 --> 00:00:55.519
+Seven has six cells. Twelve has just one. Only the cells are equally likely, so always count cells.
+
+8
+00:00:55.519 --> 00:01:02.170
+The same idea counts any pair of events. A coin and a die give two times six: twelve outcomes.
+
+9
+00:01:02.170 --> 00:01:09.120
+A grid works for dice, where every outcome is equally likely. When probabilities differ, we draw a tree instead.
+
+10
+00:01:09.120 --> 00:01:15.899
+Here is a bag with two red and three blue counters. Take one, note its colour, put it back, and take another.
+
+11
+00:01:15.899 --> 00:01:21.974
+First pick. Red has probability two fifths, blue three fifths. The two branches add to one.
+
+12
+00:01:21.974 --> 00:01:28.881
+The counter goes back, so the bag is unchanged. The second pick has the same probabilities on every branch.
+
+13
+00:01:28.881 --> 00:01:34.060
+At the end of each route, write the outcome: red red, red blue, blue red, blue blue.
+
+14
+00:01:34.060 --> 00:01:39.815
+To find red then red, follow that route and multiply: two fifths times two fifths.
+
+15
+00:01:39.815 --> 00:01:46.231
+Why multiply? Two fifths of the time you start with red, and two fifths of those times you get red again.
+
+16
+00:01:46.231 --> 00:01:53.245
+Same for the others: red blue is six twenty fifths, blue red six twenty fifths, blue blue nine twenty fifths.
+
+17
+00:01:53.245 --> 00:01:59.789
+Every outcome is covered, so they must add to one: four plus six plus six plus nine is twenty five.
+
+18
+00:01:59.789 --> 00:02:10.899
+A tempting slip is to add along a branch. Two fifths plus two fifths is four fifths, much bigger than the true four twenty fifths, and it would make two reds likelier than one red.
+
+19
+00:02:10.899 --> 00:02:16.590
+Now, exactly one red. That can happen two ways: red then blue, or blue then red.
+
+20
+00:02:16.590 --> 00:02:23.412
+Those routes cannot both happen, and either one counts. So we add: six twenty fifths plus six twenty fifths.
+
+21
+00:02:23.412 --> 00:02:29.615
+Do not stop after one route. Blue then red is a different route to the same event, so it counts too.
+
+22
+00:02:29.615 --> 00:02:34.495
+The rule in two words. And means multiply along. Or means add the routes.
+
+23
+00:02:34.495 --> 00:02:41.082
+Your turn. Same bag, same tree, still with replacement. The numbers on the branches are all you need.
+
+24
+00:02:41.082 --> 00:02:46.048
+Find the probability that both counters are the same colour. Which routes give that?
+
+25
+00:02:54.048 --> 00:03:01.211
+Same colour means red red, or blue blue. Four twenty fifths plus nine twenty fifths: thirteen twenty fifths.
+
+26
+00:03:01.211 --> 00:03:06.561
+Exam style. For this bag, find the probability that at least one counter is red.
+
+27
+00:03:06.561 --> 00:03:12.401
+Red red, red blue, blue red: three routes to add up. But the opposite is a single route.
+
+28
+00:03:12.401 --> 00:03:18.519
+Everything that can happen adds up to one. So the routes with no red are the only ones left over.
+
+29
+00:03:18.519 --> 00:03:23.826
+No reds at all means blue blue, nine twenty fifths. So take that away from one.
+
+30
+00:03:23.826 --> 00:03:27.448
+One minus nine twenty fifths is sixteen twenty fifths.
+
+31
+00:03:27.448 --> 00:03:32.904
+Check: adding the three routes, four plus six plus six, gives sixteen twenty fifths too.
+
+32
+00:03:32.904 --> 00:03:38.510
+Recap. A grid or a tree lists every outcome. Branches from one point add to one.
+
+33
+00:03:38.510 --> 00:03:42.068
+Multiply along a route for and. Add routes for or.
+
+34
+00:03:42.068 --> 00:03:45.263
+At least one? Work out none, and subtract from one.

@@ -1,0 +1,153 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.587
+Three friends join a queue. How many different orders are possible? Let’s fill the three places one at a time.
+
+2
+00:00:06.587 --> 00:00:08.758
+Three choices for the first place.
+
+3
+00:00:08.758 --> 00:00:12.316
+Whoever stands there, two people are left for the second place.
+
+4
+00:00:12.316 --> 00:00:15.234
+And only one person is left for the last place.
+
+5
+00:00:15.234 --> 00:00:21.138
+Multiply the choices: three times two times one is six. We call that three factorial.
+
+6
+00:00:21.138 --> 00:00:26.637
+Eight athletes reach a final. How many ways can gold, silver and bronze be awarded?
+
+7
+00:00:26.637 --> 00:00:31.176
+Eight choices for gold, seven left for silver, and six for bronze.
+
+8
+00:00:31.176 --> 00:00:38.211
+That is eight factorial over five factorial: the tail of the factorial cancels. We write it eight P three.
+
+9
+00:00:38.211 --> 00:00:46.867
+In general, n P r is n factorial over n minus r factorial. Use it when swapping two people makes a different result.
+
+10
+00:00:46.867 --> 00:00:51.683
+Now choose a team of three from the eight athletes. No medals, so no order.
+
+11
+00:00:51.683 --> 00:00:59.145
+The team A, B, C can be listed in six different orders. As permutations, those are six different results.
+
+12
+00:00:59.145 --> 00:01:04.111
+But as a team, they are all the same team. Six orderings collapse into one.
+
+13
+00:01:04.111 --> 00:01:07.583
+So divide the permutations by three factorial.
+
+14
+00:01:07.583 --> 00:01:12.122
+Three hundred and thirty six divided by six is fifty six teams.
+
+15
+00:01:12.122 --> 00:01:20.629
+The test is simple. Swap two chosen items. A different result means order matters, so use P. The same result means use C.
+
+16
+00:01:20.629 --> 00:01:26.320
+How many arrangements are there of the letters of BANANA? Six letters, but not all different.
+
+17
+00:01:26.320 --> 00:01:31.328
+If all six were different, we would have six factorial: seven hundred and twenty.
+
+18
+00:01:31.328 --> 00:01:39.387
+But the three A’s are identical. Shuffling them changes nothing, and there are three factorial ways to shuffle them. So divide.
+
+19
+00:01:39.387 --> 00:01:44.139
+The two N’s are identical as well, so divide by two factorial too.
+
+20
+00:01:44.139 --> 00:01:48.337
+Each repeated letter divides by the factorial of its own count.
+
+21
+00:01:48.337 --> 00:01:52.343
+Five people stand in a line, and A and B must stand together.
+
+22
+00:01:52.343 --> 00:01:58.098
+Glue A and B into one block. Now there are four objects to arrange: four factorial.
+
+23
+00:01:58.098 --> 00:02:04.493
+But inside the block, it could be A B or B A. Two orders, so multiply by two factorial.
+
+24
+00:02:04.493 --> 00:02:10.355
+And if A and B must not be together? Take away: all arrangements minus the together ones.
+
+25
+00:02:10.355 --> 00:02:16.878
+An exam-style question. Seven people stand in a line. Alice and Ben must not be next to each other.
+
+26
+00:02:16.878 --> 00:02:21.502
+First, all arrangements: seven factorial, five thousand and forty.
+
+27
+00:02:21.502 --> 00:02:29.710
+Together: a block and five others make six objects, times two orders inside the block. One thousand, four hundred and forty.
+
+28
+00:02:29.710 --> 00:02:32.542
+Subtract. Three thousand, six hundred.
+
+29
+00:02:32.542 --> 00:02:39.108
+Your turn. Six people stand in a line, and two particular people must be together. How many arrangements?
+
+30
+00:02:47.108 --> 00:02:54.591
+A block and four others make five objects, five factorial, times two inside the block. Two hundred and forty.
+
+31
+00:02:54.591 --> 00:03:00.218
+Slip one: choosing a committee of three from eight, and writing eight times seven times six.
+
+32
+00:03:00.218 --> 00:03:05.525
+Order does not matter for a committee, so divide by three factorial. Fifty six.
+
+33
+00:03:05.525 --> 00:03:12.987
+Slip two: forgetting the order inside a block. For not together, people write seven factorial minus six factorial.
+
+34
+00:03:12.987 --> 00:03:16.865
+It should be seven factorial minus two times six factorial.
+
+35
+00:03:16.865 --> 00:03:21.852
+To sum up. Fill the places one at a time, and multiply the number of choices.
+
+36
+00:03:21.852 --> 00:03:29.740
+If order matters, that is a permutation. If order does not matter, divide by r factorial, and that is a combination.
+
+37
+00:03:29.740 --> 00:03:38.460
+Repeated items: divide by the factorial of each repeat count. Together: use a block, and multiply by the orders inside it.
+
+38
+00:03:38.460 --> 00:03:46.199
+Not together: take the total, then subtract the arrangements where they are together. Always check that your answer is sensible.

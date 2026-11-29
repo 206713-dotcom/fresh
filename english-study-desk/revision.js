@@ -232,17 +232,50 @@ const poemFocus = {
   "Sonnet 106":["how Shakespeare connects earlier descriptions of beauty to the present","Compare the old accounts the speaker reads with what the speaker says about expressing beauty now."]
 };
 
+const anthologyOpeners = {
+  "The Road":"How does Cato make the experience of travelling more significant than simply arriving?",
+  "The Instant of My Death":"What expectations does the title create, and where does Jackson complicate them in the poem?",
+  "The Bus":"Explore how the experience of travelling in a bus shapes what the speaker can see and understand.",
+  "At the Bus Station":"What does Chingono make you notice about people in a shared public space?",
+  "These are the Times We Live in":"How does Dharker make you question the relationship between identity and the way other people see it?",
+  "The Enemies":"What makes the idea of an enemy difficult to pin down in Jennings’s poem?",
+  "Boxes":"Discuss how the image of boxes affects your interpretation of Chattarji’s poem.",
+  "The Capital":"What impression of city life does Auden construct through the details he selects?",
+  "an afternoon nap":"How does Yap make an ordinary domestic situation revealing?",
+  "Plaits":"Select one detail that gives the plaits significance beyond their appearance. Explain how Smither develops that significance.",
+  "Children of Wealth":"In what ways does Daryush invite you to reconsider privilege?",
+  "Rich and Poor or, Saint and Sinner":"Explore how Peacock’s contrasts challenge the reader’s expectations about virtue.",
+  "A Long Journey":"Where does the poem most strongly convey the experience of travelling, and what makes that moment effective?",
+  "Touch and Go":"How does Smith make uncertainty felt in the poem? Consider how the title shapes your reading.",
+  "Song":"What makes the voice of Szirtes’s poem memorable when read aloud?",
+  "Insects":"What makes Clare’s observation of tiny creatures feel so expansive?",
+  "Oblivion":"How does Komey use the idea of forgetting to shape your response to the poem?",
+  "Fox":"Explore how Oswald’s selection of details shapes the reader’s experience of the fox.",
+  "Deep in the Hills":"How does Dallas create a sense of distance or closeness in the landscape?",
+  "My Aunts Don’t Want to Move":"What makes the aunts’ reluctance meaningful in Alvi’s poem?",
+  "Ruin":"What does the poem make you consider about what remains and what has disappeared?",
+  "from The Prelude":"How does Wordsworth shape your sense of the speaker’s relationship with the surroundings in the set extract?",
+  "Bouncing Boy":"Discuss how movement shapes your impression of the boy in Dunmore’s poem.",
+  "Lightness":"Where does Gray make the idea of lightness most striking or complicated?",
+  "Ode to a Pot Noodle":"What does Ante gain by giving an everyday object the attention of an ode?",
+  "from My Heart and I":"How does Browning make the speaker’s relationship with her own heart compelling in the set extract?",
+  "The Widower in the Country":"What do the details of everyday life reveal about the widower’s experience?",
+  "Mistress of My Own Being":"How does Amadiume make the idea of self-possession persuasive?",
+};
+
 for (const [id,selection] of Object.entries(anthologySets)) {
   timedTopics[id] = {
     title:"Songs of Ourselves · "+selection.title,
-    questions:selection.poems.map(([author,title])=>{
+    questions:selection.poems.map(([author,title],poemIndex)=>{
       const focus = poemFocus[title];
-      return {skill:"Set poetry · "+author,text:title+" by "+author,
-        prompt:focus ? "Explore "+focus[0]+" in “"+title+"”." : "How does "+author+" use language and structure to develop a central idea in “"+title+"”?",
+      return {skill:"Set poetry · "+author,text:title+" by "+author, poemKey:id+"/"+poemIndex, poemTitle:title,
+        prompt:focus ? "Explore "+focus[0]+" in “"+title+"”." : anthologyOpeners[title],
         hint:focus?.[1] || "Use your anthology. Identify the speaker or central situation, then compare two moments and explain how a shift or recurring detail develops your interpretation."};
     })
   };
 }
+
+for (const [id,topic] of Object.entries(timedTopics)) expandLiteratureTaskSet(topic,id);
 
 const recallTopics = {
   hullabaloo:{title:"Hullabaloo in the Guava Orchard",questions:[
@@ -329,10 +362,22 @@ function wireAnthology() {
 }
 
 function mcqView(id) {
+  if (id==="bank") return '<p>'+link("#mcq","All quiz topics")+'</p>'+mcqBankView();
   if (Object.hasOwn(recallTopics,id)) {
     const topic = recallTopics[id];
     return '<p>'+link("#mcq","All quiz topics")+'</p><h2>'+topic.title+'</h2>'+quizForm(topic.questions);
   }
-  return panel("Text and poetry recall",'<div class="cards recall-cards">'+Object.entries(recallTopics).filter(([key])=>!anthologySets[key] || anthologySets[key].years.includes(saved.examYear)).map(([key,topic])=>'<a class="card" href="#mcq/'+key+'"><h3>'+topic.title+'</h3><p>'+topic.questions.length+' questions</p></a>').join("")+'</div>')+
+  const bankSections = [
+    ["poetry","Poetry","Sound, imagery and form.","blue","book"],
+    ["prose","Prose","Narrative voice, setting and character.","purple","eye"],
+    ["drama","Drama","Dialogue, stagecraft and audience.","green","type"],
+    ["unseen","Unseen literature","Close reading of unfamiliar passages.","amber","map"],
+    ["technique-lines","Techniques in lines","Identify what a writer is doing in a short example.","purple","search"],
+    ["technique-meanings","Technique meanings","Match literary terms to their definitions.","green","book"],
+  ];
+  const cards = bankSections.map(([key,title,description,color,symbol])=>
+    `<a class="card skill-${color}" href="#mcq/bank/${key}"><span class="tile ${color}" aria-hidden="true">${icon(symbol)}</span><h3>${title}</h3><p>${description}</p></a>`);
+  return '<section class="mcq-bank-topics"><h2>Passage and technique banks</h2><div class="cards">'+cards.join("")+'</div></section>'+
+    panel("Text and poetry recall",'<div class="cards recall-cards">'+Object.entries(recallTopics).filter(([key])=>!anthologySets[key] || anthologySets[key].years.includes(saved.examYear)).map(([key,topic])=>'<a class="card" href="#mcq/'+key+'"><h3>'+topic.title+'</h3><p>'+topic.questions.length+' questions</p></a>').join("")+'</div>')+
     panel("Skills quizzes",list(categories.map(c=>link("#practice/"+c.id,c.title))));
 }

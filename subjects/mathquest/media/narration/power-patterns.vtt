@@ -1,0 +1,165 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.163
+Four patterns made of tiles. They use three, six, eleven and eighteen tiles. How many would pattern fifty need?
+
+2
+00:00:07.163 --> 00:00:12.406
+The gaps are three, five and seven. They are not equal, so this sequence is not linear.
+
+3
+00:00:12.406 --> 00:00:17.372
+Look at the shapes instead. Each pattern is a blue square, plus two pink tiles.
+
+4
+00:00:17.372 --> 00:00:25.730
+Pattern n has an n by n square, so it uses n squared plus two tiles. Pattern fifty needs two thousand five hundred and two.
+
+5
+00:00:25.730 --> 00:00:31.378
+Patterns like this are built on square numbers or cube numbers, so know both families by sight.
+
+6
+00:00:31.378 --> 00:00:37.858
+Square numbers: one, four, nine, sixteen, twenty five. Each is a whole number times itself.
+
+7
+00:00:37.858 --> 00:00:46.706
+Cube numbers: one, eight, twenty seven, sixty four, one hundred and twenty five. Each is a number times itself, times itself again.
+
+8
+00:00:46.706 --> 00:00:52.290
+A clue for squares: the gaps between them are the odd numbers, three, five, seven and nine.
+
+9
+00:00:52.290 --> 00:00:59.730
+Careful: n squared means n times n, not two times n. When n is five, n squared is twenty five, not ten.
+
+10
+00:00:59.730 --> 00:01:05.058
+Here's the method. Find the nth term of two, five, ten, seventeen, twenty six.
+
+11
+00:01:05.058 --> 00:01:10.408
+The gaps are three, five, seven, nine: odd numbers. So compare with the square numbers.
+
+12
+00:01:10.408 --> 00:01:15.182
+Write the square numbers underneath: one, four, nine, sixteen, twenty five.
+
+13
+00:01:15.182 --> 00:01:21.982
+Subtract. Every term is exactly one more than its square number, so the nth term is n squared plus one.
+
+14
+00:01:21.982 --> 00:01:26.756
+Check the fifth term: five squared plus one is twenty six. It matches.
+
+15
+00:01:26.756 --> 00:01:31.466
+Your turn. Find the nth term of zero, three, eight, fifteen, twenty four.
+
+16
+00:01:39.466 --> 00:01:44.538
+Each term is one less than a square number, so the nth term is n squared minus one.
+
+17
+00:01:44.538 --> 00:01:49.397
+Now cubes. Find the nth term of three, ten, twenty nine, sixty six.
+
+18
+00:01:49.397 --> 00:01:55.472
+Write the cube numbers underneath: one, eight, twenty seven, sixty four. Each term is two more.
+
+19
+00:01:55.472 --> 00:02:02.720
+So the nth term is n cubed plus two. The next term is five cubed plus two: one hundred and twenty seven.
+
+20
+00:02:02.720 --> 00:02:08.902
+Sometimes you multiply instead. Two, eight, eighteen, thirty two are double the square numbers.
+
+21
+00:02:08.902 --> 00:02:15.681
+So the nth term is two n squared. Square first, then double: the tenth term is two hundred, not four hundred.
+
+22
+00:02:15.681 --> 00:02:20.305
+Now a trap. Find the nth term of four, nine, sixteen, twenty five.
+
+23
+00:02:20.881 --> 00:02:24.993
+Four is one plus three. So is the rule n squared plus three?
+
+24
+00:02:24.993 --> 00:02:31.516
+Test the second term: two squared plus three is seven, not nine. That rule only fits the first term.
+
+25
+00:02:31.516 --> 00:02:36.780
+Look at the squares. Their sides are two, three, four and five: always one more than n.
+
+26
+00:02:36.780 --> 00:02:42.663
+So the nth term is n plus one, all squared. Check: when n is one, two squared is four.
+
+27
+00:02:42.663 --> 00:02:49.335
+The triangular numbers are one, three, six, ten, fifteen. Here's the fourth one: a staircase of tiles.
+
+28
+00:02:49.335 --> 00:02:53.789
+Its columns hold one, two, three and four tiles: ten altogether.
+
+29
+00:02:53.789 --> 00:03:00.867
+Make a copy, turn it upside down, and fit it on top. Together they make a rectangle, four wide and five tall.
+
+30
+00:03:00.867 --> 00:03:06.409
+The rectangle has four times five, twenty tiles. The staircase is half of it: ten.
+
+31
+00:03:06.409 --> 00:03:12.569
+That works for any n. The nth triangular number is n times n plus one, divided by two.
+
+32
+00:03:12.569 --> 00:03:15.871
+Your turn. Find the twentieth triangular number.
+
+33
+00:03:22.871 --> 00:03:28.306
+Twenty times twenty one is four hundred and twenty. Half of that is two hundred and ten.
+
+34
+00:03:28.306 --> 00:03:34.808
+Exam style. The first five terms of a sequence are four, seven, twelve, nineteen and twenty eight.
+
+35
+00:03:34.808 --> 00:03:41.288
+Part a: find the nth term. Each term is three more than a square number, so it is n squared plus three.
+
+36
+00:03:41.288 --> 00:03:45.592
+Part b: which term of the sequence is equal to four hundred and three?
+
+37
+00:03:45.592 --> 00:03:52.094
+Set n squared plus three equal to four hundred and three. Take away three: n squared is four hundred.
+
+38
+00:03:52.094 --> 00:03:59.982
+The square root of four hundred is twenty, so it is the twentieth term. Check: twenty squared plus three is four hundred and three.
+
+39
+00:03:59.982 --> 00:04:06.548
+To recap: write the square or cube numbers under the terms, then add, subtract or multiply to match.
+
+40
+00:04:06.548 --> 00:04:14.415
+Test your rule on every term, not just the first. And the nth triangular number is n times n plus one, over two.
+
+41
+00:04:14.415 --> 00:04:16.650
+Now try the practice questions.

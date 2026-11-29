@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.739
+Divide seventeen by five. You get three, remainder two. In other words, seventeen equals five times three, plus two.
+
+2
+00:00:07.739 --> 00:00:15.051
+Polynomials divide the same way. Divide f of x by x minus a, and you get a quotient and a remainder.
+
+3
+00:00:15.051 --> 00:00:21.617
+Now put x equal to a. The bracket x minus a becomes zero, and the whole first part vanishes.
+
+4
+00:00:21.617 --> 00:00:25.431
+So the remainder is simply f of a. No division needed.
+
+5
+00:00:25.431 --> 00:00:32.253
+Take f of x equals x cubed, minus four x squared, plus two x, plus five. Here is its graph.
+
+6
+00:00:32.253 --> 00:00:38.264
+Divide by x minus three. The bracket is zero at three, so the remainder is f of three.
+
+7
+00:00:38.264 --> 00:00:43.187
+Twenty seven, minus thirty six, plus six, plus five. The remainder is two.
+
+8
+00:00:43.187 --> 00:00:47.107
+On the graph, that is simply the height of the curve at x equals three.
+
+9
+00:00:47.107 --> 00:00:55.145
+Now divide by x plus one. Careful: that bracket is zero when x is minus one, so we need f of minus one.
+
+10
+00:00:55.145 --> 00:01:00.260
+Minus one, minus four, minus two, plus five. The remainder is minus two.
+
+11
+00:01:00.260 --> 00:01:05.674
+What if the remainder is zero? Then the division is exact, and the bracket is a factor.
+
+12
+00:01:05.674 --> 00:01:13.434
+Try f of x equals x cubed, plus x squared, minus ten x, plus eight. Its graph crosses the axis at one.
+
+13
+00:01:13.434 --> 00:01:19.765
+Test it. One plus one, minus ten, plus eight is zero. So x minus one is a factor.
+
+14
+00:01:19.765 --> 00:01:24.923
+The curve crosses twice more, at two and at minus four. Division will find them.
+
+15
+00:01:24.923 --> 00:01:30.401
+Write the cubic as x minus one, times a quadratic with unknown numbers a and b.
+
+16
+00:01:30.401 --> 00:01:38.823
+Multiply out the right side: x cubed, plus a minus one lots of x squared, plus b minus a lots of x, minus b.
+
+17
+00:01:38.823 --> 00:01:43.042
+Match the x squared terms. A minus one is one, so a is two.
+
+18
+00:01:43.042 --> 00:01:52.253
+Match the x terms. B minus a, which is b minus two, is minus ten, so b is minus eight. The constant checks: minus b is eight.
+
+19
+00:01:52.253 --> 00:01:59.821
+The quadratic is x squared plus two x minus eight. It factorises as x plus four, times x minus two.
+
+20
+00:01:59.821 --> 00:02:02.995
+So the cubic is three brackets multiplied together.
+
+21
+00:02:02.995 --> 00:02:09.667
+Set each bracket to zero to solve the equation: one, minus four and two, just where the graph crossed.
+
+22
+00:02:09.667 --> 00:02:17.043
+Time to practise. Remember the question to ask: what value of x makes the divisor zero? Then substitute it.
+
+23
+00:02:17.043 --> 00:02:23.161
+Find the remainder when x cubed, minus three x, plus four, is divided by x minus two.
+
+24
+00:02:31.161 --> 00:02:38.004
+Substitute two: eight, minus six, plus four. The remainder is six, so x minus two is not a factor.
+
+25
+00:02:38.004 --> 00:02:49.476
+Exam style. f of x is x cubed, plus a x squared, plus b x, minus twelve. X minus two is a factor, and dividing by x plus one leaves minus six.
+
+26
+00:02:49.476 --> 00:02:55.210
+A factor means f of two is zero. Eight, plus four a, plus two b, minus twelve.
+
+27
+00:02:55.210 --> 00:02:59.066
+Tidy up and divide by two: two a plus b equals two.
+
+28
+00:02:59.066 --> 00:03:06.485
+Remainder minus six means f of minus one is minus six. Minus one, plus a, minus b, minus twelve.
+
+29
+00:03:06.485 --> 00:03:09.211
+Tidy up: a minus b equals seven.
+
+30
+00:03:09.211 --> 00:03:15.969
+Add the equations and the b terms cancel. Three a is nine, so a is three, and b is minus four.
+
+31
+00:03:15.969 --> 00:03:22.599
+A classic slip. Divide x squared plus three x minus four by x plus two, and substitute two.
+
+32
+00:03:22.599 --> 00:03:27.543
+But x plus two is zero when x is minus two. Substitute that instead.
+
+33
+00:03:27.543 --> 00:03:31.378
+And with two x minus one, the zero is a half, not one.
+
+34
+00:03:31.378 --> 00:03:36.088
+To recap. Divide by x minus a, and the remainder is f of a.
+
+35
+00:03:36.088 --> 00:03:41.139
+Divide by a x plus b, and the remainder is f of minus b over a.
+
+36
+00:03:41.139 --> 00:03:45.763
+If it is zero, you have found a factor, and the graph crosses the axis there.
+
+37
+00:03:45.763 --> 00:03:50.281
+Then divide to get a quadratic, factorise it, and read off every root.

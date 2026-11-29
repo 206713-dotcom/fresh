@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.691
+Maps, game screens and graphs all pin down a position with two numbers: its coordinates.
+
+2
+00:00:05.691 --> 00:00:11.339
+The axes cross at the origin, zero, zero. X runs across, and y runs up.
+
+3
+00:00:11.339 --> 00:00:15.921
+To plot three, two, start at the origin. Go three across, then two up.
+
+4
+00:00:15.921 --> 00:00:20.311
+Negatives go the other way. Minus four, one is four left, then one up.
+
+5
+00:00:20.311 --> 00:00:25.767
+Minus two, minus three is two left, then three down. The signs give the direction.
+
+6
+00:00:25.767 --> 00:00:31.437
+Order matters. Two, three is a different point from three, two. Across always comes first.
+
+7
+00:00:31.437 --> 00:00:37.235
+Gradient measures steepness. Pick two points where the line passes exactly through grid corners.
+
+8
+00:00:37.235 --> 00:00:42.670
+Read from left to right. From the first point to the second, it goes three across: the run.
+
+9
+00:00:42.670 --> 00:00:44.969
+And it goes six up: the rise.
+
+10
+00:00:44.969 --> 00:00:51.471
+Gradient is rise over run. Six over three is two: the line climbs two for every one across.
+
+11
+00:00:51.471 --> 00:00:58.762
+A common slip is dividing the wrong way up: three over six, a half. But a steep line has a gradient above one.
+
+12
+00:00:58.762 --> 00:01:04.410
+Now a downhill line. Again, read from left to right: from two, seven to five, one.
+
+13
+00:01:04.410 --> 00:01:10.208
+It goes three across, and six down. Down means the rise is negative: minus six.
+
+14
+00:01:10.208 --> 00:01:16.496
+So the gradient is minus six over three: minus two. Downhill lines have negative gradients.
+
+15
+00:01:16.496 --> 00:01:23.979
+A flat line has no rise, so its gradient is zero. Uphill, positive. Downhill, negative. Flat, zero.
+
+16
+00:01:23.979 --> 00:01:32.507
+Every straight line, except a vertical one, has an equation y equals m x plus c. Here is y equals two x plus one.
+
+17
+00:01:32.507 --> 00:01:37.729
+c is where the line crosses the y axis, at zero, c. Here, c is one.
+
+18
+00:01:37.729 --> 00:01:42.076
+m is the gradient. For every one across, this line goes up two.
+
+19
+00:01:42.076 --> 00:01:50.711
+The order can change. Y equals seven minus four x is minus four x plus seven. So m is minus four, and c is seven.
+
+20
+00:01:50.711 --> 00:01:56.679
+Here is that line. It crosses the y axis at seven, and drops four for every one across.
+
+21
+00:01:56.679 --> 00:02:02.285
+The gradient is not seven just because it comes first. It is the number multiplying x.
+
+22
+00:02:02.285 --> 00:02:10.259
+Two special lines. Y equals three is horizontal: every point has y equal to three. Its gradient is zero.
+
+23
+00:02:10.259 --> 00:02:15.417
+X equals minus two is vertical: every point has x equal to minus two.
+
+24
+00:02:15.417 --> 00:02:18.889
+Worked example. Find the equation of this straight line.
+
+25
+00:02:18.889 --> 00:02:24.559
+Start with c. The line crosses the y axis at minus one, so c is minus one.
+
+26
+00:02:24.559 --> 00:02:29.653
+For m, find another point where the line passes through a grid corner: four, one.
+
+27
+00:02:29.653 --> 00:02:35.877
+From zero, minus one to four, one: four across and two up. So m is two over four: a half.
+
+28
+00:02:35.877 --> 00:02:41.461
+So y equals a half x, minus one. Check at four, one: two, minus one, is one.
+
+29
+00:02:41.461 --> 00:02:45.445
+Your turn. This line passes through zero, five and two, one.
+
+30
+00:02:45.445 --> 00:02:49.451
+Find its equation, in the form y equals m x plus c.
+
+31
+00:02:57.451 --> 00:03:06.641
+c is five, where it crosses the y axis. Two across, four down: gradient minus two. So y equals minus two x plus five.
+
+32
+00:03:06.641 --> 00:03:12.844
+Parallel lines point the same way and never meet. That means they have exactly the same gradient.
+
+33
+00:03:12.844 --> 00:03:18.450
+Both climb two for every one across. Only c changes: one, and minus three.
+
+34
+00:03:18.450 --> 00:03:26.786
+Careful with signs. Y equals minus two x plus one has gradient minus two: not parallel. It crosses the first line.
+
+35
+00:03:26.786 --> 00:03:35.293
+Exam style. Find the equation of the line parallel to y equals two x plus one that passes through the point two, minus one.
+
+36
+00:03:35.293 --> 00:03:41.709
+Parallel means the same gradient, two. So the line is y equals two x plus c. We need c.
+
+37
+00:03:41.709 --> 00:03:46.909
+The point is on the line, so substitute x equals two and y equals minus one.
+
+38
+00:03:46.909 --> 00:03:50.787
+Minus one equals four plus c, so c is minus five.
+
+39
+00:03:50.787 --> 00:03:55.774
+So the line is y equals two x minus five, parallel and through the point.
+
+40
+00:03:55.774 --> 00:04:00.078
+Check: two times two, minus five, is minus one. The point fits.
+
+41
+00:04:00.078 --> 00:04:06.580
+To recap. Coordinates go across, then up. Gradient is rise over run, read from left to right.
+
+42
+00:04:06.580 --> 00:04:14.703
+In y equals m x plus c, m is the gradient and c is where it crosses the y axis. Parallel lines share m.
+
+43
+00:04:14.703 --> 00:04:16.938
+Now try the practice questions.

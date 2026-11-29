@@ -1,0 +1,173 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.523
+An eighty centimetre pendulum swings through half a radian. How far does the bob travel along its arc?
+
+2
+00:00:06.523 --> 00:00:11.723
+In degrees, you would need the angle over three hundred and sixty, times two pi r.
+
+3
+00:00:11.723 --> 00:00:17.926
+In radians, it is one multiplication: eighty times a half, forty centimetres. Let’s see why.
+
+4
+00:00:17.926 --> 00:00:21.164
+Here is a circle with centre O and radius r.
+
+5
+00:00:21.164 --> 00:00:25.532
+Take a string exactly as long as the radius, and stand it at the edge.
+
+6
+00:00:25.532 --> 00:00:30.604
+Now bend it round the circle. The arc it covers is exactly one radius long.
+
+7
+00:00:30.604 --> 00:00:35.015
+Join its end to the centre. The angle at the centre is one radian.
+
+8
+00:00:35.015 --> 00:00:41.218
+Half the circumference is pi r, so pi radius lengths fit round a half turn: just over three.
+
+9
+00:00:41.218 --> 00:00:48.040
+So pi radians is one hundred and eighty degrees, and one radian is about fifty seven point three degrees.
+
+10
+00:00:48.040 --> 00:00:53.155
+To turn degrees into radians, multiply by pi over one hundred and eighty.
+
+11
+00:00:53.155 --> 00:00:58.078
+Sixty degrees is sixty over one hundred and eighty of pi: pi over three.
+
+12
+00:00:58.078 --> 00:01:04.516
+One hundred and thirty five over one hundred and eighty is three quarters, so that is three pi over four.
+
+13
+00:01:04.516 --> 00:01:13.663
+To go back, multiply by one hundred and eighty over pi. Two point five radians is about one hundred and forty three point two degrees.
+
+14
+00:01:13.663 --> 00:01:17.413
+Your turn. Convert two hundred and ten degrees to radians.
+
+15
+00:01:24.413 --> 00:01:30.552
+Two hundred and ten over one hundred and eighty is seven sixths, so it is seven pi over six.
+
+16
+00:01:30.552 --> 00:01:37.843
+A sector is a slice of a circle: two radii and an arc. Give it radius r and angle theta, in radians.
+
+17
+00:01:37.843 --> 00:01:44.131
+Each radian of angle gives one radius of arc. So theta radians give theta lots of r.
+
+18
+00:01:44.131 --> 00:01:46.878
+Double the angle, and the arc doubles too.
+
+19
+00:01:46.878 --> 00:01:53.209
+The sector is theta over two pi of the whole circle, so its area is that fraction of pi r squared.
+
+20
+00:01:53.209 --> 00:01:59.263
+The pis cancel, leaving a half r squared theta. Both formulas need theta in radians.
+
+21
+00:01:59.263 --> 00:02:07.365
+A sector has radius nine centimetres and angle two pi over three. Find its arc length, area and perimeter exactly.
+
+22
+00:02:07.365 --> 00:02:12.075
+Arc length: nine times two pi over three is six pi centimetres.
+
+23
+00:02:12.075 --> 00:02:17.489
+Area: a half, times eighty one, times two pi over three, which is twenty seven pi.
+
+24
+00:02:17.489 --> 00:02:22.668
+The perimeter is the arc plus both radii: eighteen plus six pi centimetres.
+
+25
+00:02:22.668 --> 00:02:31.260
+A common slip is using degrees. Nine times one hundred and twenty is one thousand and eighty centimetres: longer than the whole circle.
+
+26
+00:02:31.260 --> 00:02:37.036
+Your turn. This sector has radius five centimetres and angle one point two radians.
+
+27
+00:02:37.036 --> 00:02:39.271
+Find its arc length and its area.
+
+28
+00:02:47.271 --> 00:02:55.565
+Five times one point two is six centimetres. A half, times twenty five, times one point two is fifteen square centimetres.
+
+29
+00:02:55.565 --> 00:03:02.899
+A chord cuts off a segment. Here chord A B subtends pi over three at the centre of a circle of radius eight.
+
+30
+00:03:02.899 --> 00:03:06.755
+The minor segment is the sector minus triangle O A B.
+
+31
+00:03:06.755 --> 00:03:12.531
+The sector is a half, times sixty four, times pi over three: thirty two pi over three.
+
+32
+00:03:12.531 --> 00:03:18.521
+Two sides of eight with the angle between them: a half a b sine C gives sixteen root three.
+
+33
+00:03:18.521 --> 00:03:25.535
+So the segment is thirty two pi over three minus sixteen root three: about five point eight square centimetres.
+
+34
+00:03:25.535 --> 00:03:32.826
+In general, the segment is a half r squared, times theta minus sine theta. Use radian mode for the sine.
+
+35
+00:03:32.826 --> 00:03:42.293
+Exam style. Sector O A B has radius ten and angle nought point eight radians. The tangent at A meets O B extended at C.
+
+36
+00:03:42.293 --> 00:03:45.765
+Find the shaded area, to three significant figures.
+
+37
+00:03:45.765 --> 00:03:51.008
+A tangent meets a radius at right angles, so A C is ten tan nought point eight.
+
+38
+00:03:51.008 --> 00:03:56.976
+Triangle O A C has area a half, times ten, times A C: fifty one point four eight.
+
+39
+00:03:56.976 --> 00:04:02.091
+The sector is a half, times one hundred, times nought point eight: exactly forty.
+
+40
+00:04:02.091 --> 00:04:09.297
+Shaded area: triangle minus sector, eleven point four eight, so eleven point five square centimetres.
+
+41
+00:04:09.297 --> 00:04:13.239
+To recap. Pi radians is one hundred and eighty degrees.
+
+42
+00:04:13.239 --> 00:04:19.677
+Arc length is r theta, and sector area is a half r squared theta, with theta in radians.
+
+43
+00:04:19.677 --> 00:04:24.280
+For a segment, subtract the triangle. Now try the practice questions.
