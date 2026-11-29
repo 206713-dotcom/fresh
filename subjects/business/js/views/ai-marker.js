@@ -1730,7 +1730,7 @@
     var strengths = [];
     var improvements = [];
     if (caps[0] > 0) { if (ao1 >= caps[0]) strengths.push("Accurately covered required 0264 mark scheme knowledge points."); else if (ao1 > 0) strengths.push("Identified relevant syllabus concept(s)."); }
-    if (caps[1] > 0) { if (ao2 >= caps[1]) strengths.push("Directly integrated case facts (" + appDet.found.slice(0, 3).join(", ") + ")."); else if (ao2 > 0) strengths.push("Referenced case context (" + appDet.found.slice(0, 2).join(", ") + ")."); }
+    if (caps[1] > 0) { if (ao2 >= caps[1]) strengths.push("Directly integrated case facts (" + appDet.found.slice(0, 3).join(", ") + ")."); else if (ao2 > 0 && appDet.found.length > 0) strengths.push("Referenced case context (" + appDet.found.slice(0, 2).join(", ") + ")."); }
     if (caps[2] > 0) { if (ao3 >= caps[2]) strengths.push("Developed clear multi-step cause-and-effect chains."); else if (ao3 > 0) strengths.push("Included causal explanation in one paragraph."); }
     if (caps[3] > 0) { if (ao4 >= caps[3]) strengths.push("Delivered a justified evaluative comparison in context."); else if (ao4 > 0) strengths.push("Attempted an evaluative decision in the Conclusion."); }
     if (!strengths.length) strengths.push("Submitted an exam response, though key mark scheme criteria were missed.");

@@ -374,7 +374,7 @@
     document.title = 'Key terms · EcBiz Business';
     const rows = D.glossary.slice().sort((a, b) => a.term.localeCompare(b.term)), home = g => LESSONS.find(L => L.cards.includes(g));
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>All ${rows.length} glossary terms, with exam advice. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(g => { const L = home(g); return `<a class="def-item panel" href="${L ? '#' + L.id : '#terms'}" data-t="${esc((g.term + ' ' + g.definition).toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span>${g.examAdvice ? `<span class="def-tip">${esc(g.examAdvice)}</span>` : ''}<i>${L ? L.num + ' · ' + esc(L.title) : esc(g.syllabusRef || g.unit || '')}</i></a>`; }).join('')}</div></div>`;
-    const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} terms`; }; f.addEventListener('input', apply); apply();
+    const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} ${n === 1 ? 'term' : 'terms'}`; }; f.addEventListener('input', apply); apply();
   }
   function cardList() {
     const seen = new Set(), out = [];
