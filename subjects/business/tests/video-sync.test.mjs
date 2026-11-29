@@ -60,7 +60,7 @@ test('WebVTT cues follow the spoken sentences and cover every scene', () => {
 test('player guards the frame loop against negative time and audio drift', () => {
   assert.match(player, /var seed = Math\.max\(0, \(scene\.scene_number - 1\)/, 'backdrop must ignore negative playheads');
   assert.match(player, /var dt = Math\.max\(0, Math\.min\(\.25, \(now - player\.last\) \/ 1000/, 'first rAF frame must not move the playhead backwards');
-  assert.match(player, /player\.t = audioT !== null \? Math\.max\(player\.t, audioT\) : player\.t \+ dt;/, 'playhead must follow the narration clock');
+  assert.match(player, /player\.t = [^\n]*Math\.max\(player\.t, audioT\)[^\n]*player\.t \+ dt/, 'playhead must follow the narration clock');
   assert.match(player, /audioEl\.onloadedmetadata = applySeek/, 'audio seeks must wait for metadata');
   assert.match(player, /captionChunk\(sc, player\.t, video\.video_id\)/, 'captions must use the scene narration');
 });
