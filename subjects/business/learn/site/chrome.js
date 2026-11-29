@@ -314,6 +314,12 @@
       '.biz-chrome-footer a{color:var(--accent);text-decoration:underline}',
       '.biz-chrome-footer strong{color:var(--ink);font-weight:500}',
       '@media(min-width:900px){.biz-desktop{display:flex;align-items:center;gap:4px}.biz-drawer-toggle{display:none}.biz-drawer{display:none!important}}',
+      /* Below the desktop breakpoint #bar is flex-wrap:wrap. Without this the
+         chrome shares the last line with a .tool, is squeezed to ~58px and its
+         non-shrinking badges overflow the viewport (scrollWidth 462 at 390).
+         Giving it a full flex line keeps the badges and drawer toggle inside
+         the bar at 360/390/430; desktop (>=900px) is untouched. */
+      '@media(max-width:899px){.biz-chrome{flex:1 1 100%}}',
       '@media(max-width:520px){.biz-chrome .biz-coin span.sr{display:none}.biz-chrome .biz-review{font-size:12px}}',
       '@media(prefers-reduced-motion:reduce){.biz-menu-btn svg:last-child{transition:none}}'
     ].join('\n');
