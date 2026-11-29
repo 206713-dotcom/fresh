@@ -360,6 +360,15 @@
     else el.insertBefore(bar, el.firstChild);
     return true;
   }
+  function scanSafely(root, opts, mo) {
+    /* scan() inserts the filter bar and per-card buttons. Observing those
+       mutations would retrigger this callback forever and block the main
+       thread, so pause the observer while we decorate. */
+    if (!mo || mo._bfbScanning) return;
+    mo._bfbScanning = true;
+    try { mo.disconnect(); scan(root, opts); }
+    finally { mo._bfbScanning = false; try { mo.observe(root, { childList: true, subtree: true }); } catch (e) { } }
+  }
   function scan(root, opts) {
     if (!root || typeof root.querySelectorAll !== 'function') return;
     ensureFilterBar(root);
@@ -471,7 +480,7 @@
 
     if (typeof MutationObserver === 'function') {
       try {
-        const mo = new MutationObserver(() => scan(root, opts));
+        const mo = new MutationObserver(() => scanSafely(root, opts, mo));
         mo.observe(root, { childList: true, subtree: true });
         record.observer = mo;
         record.cleanups.push(() => mo.disconnect());

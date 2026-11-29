@@ -41,6 +41,7 @@
   var opts = {};
   var wired = false;
   var observer = null;
+  var refreshing = false;
   var styleEl = null;
   var open = null;
   var seq = 0;
@@ -173,13 +174,24 @@
   }
 
   function refresh() {
-    if (!host) return;
+    if (!host || refreshing) return;
+    /* The observer watches childList/subtree; our own mutations below would
+       otherwise retrigger it forever and block the main thread. */
+    refreshing = true;
+    if (observer) observer.disconnect();
+    try { refreshBody(); } finally {
+      refreshing = false;
+      if (observer) observer.observe(host, { childList: true, subtree: true });
+    }
+  }
+  function refreshBody() {
     if (open && open.panel && !open.panel.isConnected) closePanel(false);
     var subs = host.querySelectorAll('.bt-cl-sub');
     for (var i = 0; i < subs.length; i++) {
       var sub = subs[i];
       var code = codeOf(sub);
       var chip = sub.querySelector('h4 .bt-vid') || sub.querySelector('.bt-vid');
+      if (chip && chip.getAttribute && chip.getAttribute('data-bcv') === '1') continue; /* already converted */
       var video = videoForCode(code);
       if (!chip && video) chip = addChip(sub, code, video);
       if (chip) convertChip(chip, code, video);
