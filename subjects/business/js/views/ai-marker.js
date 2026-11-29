@@ -367,6 +367,144 @@
     return false;
   }
 
+  /* ================================================================ */
+  /* Case-copy / echo detection (deterministic; case stem ONLY)         */
+  /* ================================================================ */
+
+  var CASE_ECHO_4GRAM = 0.60;       /* ~60% of a sentence's 4-grams found in the case */
+  var CASE_ECHO_SHARED_WORDS = 8;   /* ~8+ shared content words in one sentence */
+  var CASE_ECHO_RUN = 8;            /* ~8+ consecutive words copied from the case */
+  var CASE_COPY_ECHO_SHARE = 0.60;  /* answer-level echo share threshold */
+  var CASE_COPY_MIN_OWN = 16;       /* own words below this (with echo present) = copy */
+  var CASE_COPY_MIN_WORDS = 16;     /* never cap genuinely short answers */
+
+  function isCaseFigureToken(tok) {
+    return /\d/.test(tok) || /^[$£€]/.test(tok) || /%$/.test(tok);
+  }
+
+  function caseContentWords(tokens) {
+    var out = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var t = String(tokens[i]).replace(/[^a-z0-9]/g, "");
+      if (t.length < 3 || GENERIC_FILLER[t] || isCaseFigureToken(t) || isCompanyToken(tokens[i])) continue;
+      out.push(t);
+    }
+    return out;
+  }
+
+  function fourGrams(tokens) {
+    var out = [];
+    for (var i = 0; i + 3 < tokens.length; i++) {
+      out.push(tokens[i] + " " + tokens[i + 1] + " " + tokens[i + 2] + " " + tokens[i + 3]);
+    }
+    return out;
+  }
+
+  /* Longest run of consecutive answer tokens that also appears, in the same
+   * order, in the case stem. Company names / quoted figures are allowed by
+   * caseContentWords but the raw run still includes them so verbatim block
+   * copying of a case sentence is detected. */
+  function longestSharedWordRun(tokens, stemTokens) {
+    var positions = {};
+    for (var p = 0; p < stemTokens.length; p++) {
+      var w = stemTokens[p];
+      if (!positions[w]) positions[w] = [];
+      positions[w].push(p);
+    }
+    var prev = {}, best = 0;
+    for (var i = 0; i < tokens.length; i++) {
+      var cur = {}, ps = positions[tokens[i]] || [];
+      for (var k = 0; k < ps.length; k++) {
+        var at = ps[k];
+        var len = (at > 0 && prev[at - 1]) ? prev[at - 1] + 1 : 1;
+        cur[at] = len;
+        if (len > best) best = len;
+      }
+      prev = cur;
+    }
+    return best;
+  }
+
+  /* A paraphrase that keeps the case's facts/order but adds no reasoning is
+   * still an echo. Added reasoning = a causal link to a business consequence
+   * or a syllabus term that is NOT wording taken from the case stem. */
+  function sentenceAddsOwnReasoning(sentence, stemNorm) {
+    var lower = normalizeText(sentence);
+    var causal = hasStrictCausalLink(lower) || scanCausalAnalysis(sentence).strongChains > 0;
+    var hits = consequenceHits(lower);
+    for (var i = 0; i < hits.length; i++) {
+      if (!hasTerm(stemNorm, hits[i])) return true;
+    }
+    for (var s = 0; s < SYLLABUS_TERMS.length; s++) {
+      if (hasTerm(lower, SYLLABUS_TERMS[s]) && !hasTerm(stemNorm, SYLLABUS_TERMS[s])) return true;
+    }
+    return causal && hits.length > 0;
+  }
+
+  function emptyCopyProfile() {
+    return {
+      echoShare: 0, ownWords: 0, words: 0, echoSentences: 0, sentenceCount: 0,
+      flagged: false, detail: [], ownText: ""
+    };
+  }
+
+  function caseCopyProfile(text, caseStem) {
+    var stemNorm = normalizeText(caseStem || "");
+    if (!stemNorm) return emptyCopyProfile();
+    var stemTokens = stemNorm.split(/\s+/).filter(Boolean);
+    var stemSet = lowerArr(stemTokens);
+    var stemContent = lowerArr(caseContentWords(stemTokens));
+    var sentences = splitSentences(text);
+    if (!sentences.length) return emptyCopyProfile();
+    var totalWords = 0, echoWords = 0, ownWords = 0, echoCount = 0;
+    var detail = [];
+    for (var i = 0; i < sentences.length; i++) {
+      var s = sentences[i];
+      var tokens = normalizeText(s).split(/\s+/).filter(Boolean);
+      var content = caseContentWords(tokens);
+      var shared = 0;
+      for (var c = 0; c < content.length; c++) { if (stemContent[content[c]]) shared++; }
+      var share = content.length ? shared / content.length : 0;
+      var grams = fourGrams(tokens), sharedGrams = 0;
+      for (var g = 0; g < grams.length; g++) {
+        var parts = grams[g].split(" "), all = true;
+        for (var q = 0; q < parts.length; q++) { if (!stemSet[parts[q]]) { all = false; break; } }
+        if (all) sharedGrams++;
+      }
+      var gramOverlap = grams.length ? sharedGrams / grams.length : 0;
+      var run = longestSharedWordRun(tokens, stemTokens);
+      var echo = (grams.length >= 2 && gramOverlap >= CASE_ECHO_4GRAM) ||
+        (shared >= CASE_ECHO_SHARED_WORDS && share >= 0.60) || run >= CASE_ECHO_RUN ||
+        (share >= 0.72 && shared >= 4 && !sentenceAddsOwnReasoning(s, stemNorm));
+      var n = tokens.length;
+      totalWords += n;
+      if (echo) { echoWords += n; echoCount++; }
+      else ownWords += n;
+      detail.push({
+        text: s, echo: echo, contentShare: share, gramOverlap: gramOverlap,
+        sharedWords: shared, longestRun: run
+      });
+    }
+    var echoShare = totalWords ? echoWords / totalWords : 0;
+    var words = wc(text);
+    var flagged = words >= CASE_COPY_MIN_WORDS &&
+      (echoShare >= CASE_COPY_ECHO_SHARE || (ownWords < CASE_COPY_MIN_OWN && echoShare >= 0.30));
+    var ownText = [];
+    for (var d = 0; d < detail.length; d++) { if (!detail[d].echo) ownText.push(detail[d].text); }
+    return {
+      echoShare: echoShare, ownWords: ownWords, words: words,
+      echoSentences: echoCount, sentenceCount: detail.length, flagged: flagged,
+      detail: detail, ownText: ownText.join(". ")
+    };
+  }
+
+  function caseCopyCaps(marks) {
+    if (marks <= 2) return { ao2: 0, ao3: 0, ao4: 0, total: 1 };
+    if (marks <= 4) return { ao2: 1, ao3: 0, ao4: 0, total: 1 };
+    if (marks <= 6) return { ao2: 1, ao3: 1, ao4: 0, total: 2 };
+    return { ao2: 1, ao3: 1, ao4: 0, total: marks === 12 ? 3 : 2 };
+  }
+
   function countSyllabusTerms(lower) {
     var n = 0;
     for (var i = 0; i < SYLLABUS_TERMS.length; i++) { if (includes(lower, SYLLABUS_TERMS[i])) n++; }
@@ -968,7 +1106,11 @@
     var causal = scanCausalAnalysis(text);
     var p2Causal = scanCausalChains(text);
     var dedup = deduplicateRepeatedSentences(text);
-    var textForK = dedup.unique.length ? dedup.text : text;
+    var copyProfile = caseCopyProfile(text, caseStem);
+    var isModelMatch = checkIsModelAnswer(text, modelAnswer) && !(marks >= 4 && segments.length < 2);
+    /* Echo sentences are stripped before AO checks. A genuinely short answer
+     * is never profiled as a copy; the official exemplar is never demoted. */
+    var textForK = (copyProfile.flagged && !isModelMatch) ? copyProfile.ownText : (dedup.unique.length ? dedup.text : text);
     var kp = flattenScheme(markScheme);
     var knowledge = checkKnowledgePoints(textForK, kp, modelAnswer);
     var guardrail = hasAo3Guardrail(text);
@@ -984,7 +1126,9 @@
     }
 
     /* Exemplar / >=85% full model-answer match -> full marks (multi-part answers need structure). */
-    var isModelMatch = checkIsModelAnswer(text, modelAnswer) && !(marks >= 4 && segments.length < 2);
+    /* The model answer is never compared by the copy detector, and a verified
+     * exemplar is never punished by the case-copy cap. */
+    var copyFlagged = copyProfile.flagged && !isModelMatch;
     if (isModelMatch && marks > 0) {
       var fullRules = {
         appWordsRequired: effective, appWordsFound: effective, appWordsPassed: true,
@@ -1016,6 +1160,20 @@
       var trimmed = String(seg || "").trim();
       var empty = { k: 0, app: 0, an: 0, duplicate: false, found: [], noBusiness: false, reason: "" };
       if (!trimmed) return empty;
+      /* Case echo earns no K/App/An, even when the AI row claims 1 for each.
+       * Only the echoed sentences are stripped; genuine points in the same
+       * paragraph keep their credit (partial copying loses only the echo). */
+      var echoInfo = (opts.echo && opts.echo[opts.index]) || null;
+      if (echoInfo && echoInfo.echo) {
+        var kept = [];
+        var parts = splitSentences(trimmed);
+        for (var kp2 = 0; kp2 < parts.length; kp2++) {
+          var partProfile = caseCopyProfile(parts[kp2], opts.caseStem || "");
+          if (!partProfile.detail.length || !partProfile.detail[0].echo) kept.push(parts[kp2]);
+        }
+        if (!kept.length) { empty.echo = true; empty.reason = "case-echo"; return empty; }
+        trimmed = kept.join(". ");
+      }
       if (isSegmentDuplicateOfAny(trimmed, prior)) {
         empty.duplicate = true; empty.reason = "duplicate"; return empty;
       }
@@ -1078,7 +1236,7 @@
         if (!an) empty.noBusiness = true;
         empty.reason = chain.reason;
       }
-      return { k: k, app: app, an: an, duplicate: false, found: found, noBusiness: !an && caps[2] > 0, reason: empty.reason };
+      return { k: k, app: app, an: an, duplicate: false, echo: false, found: found, noBusiness: !an && caps[2] > 0, reason: empty.reason };
     }
 
     var minApp = marks === 8 || p2 ? 8 : 6;
@@ -1086,17 +1244,19 @@
     var prior = [];
     for (var s = 0; s < segments.length; s++) {
       var r = evaluateSegment(segments[s], prior.slice(), {
-        index: s, minK: 3, minApp: minApp, minAn: minAn
+        index: s, minK: 3, minApp: minApp, minAn: minAn, echo: copyProfile.detail, caseStem: caseStem
       });
-      if (!r.duplicate && segments[s].trim()) prior.push(segments[s]);
+      if (!r.duplicate && !r.echo && segments[s].trim()) prior.push(segments[s]);
       var detailed = r.an && (p2Causal.validatedChains >= 1 || wc(segments[s]) >= 12) && consequenceHits(segments[s].toLowerCase()).length > 0;
+      var paraEcho = !!(r.echo || (copyProfile.detail[s] && copyProfile.detail[s].echo && !r.k && !r.app && !r.an));
       audits.push({
         paragraph_number: s + 1,
         role: s === segments.length - 1 && CONCLUSION_HEAD.test(segments[s].trim()) ? "conclusion" : "body_point",
         isolated_quote: segments[s], k_score: r.k, app_score: r.app, an_score: r.an, eval_score: 0,
         subtotal: r.k + r.app + r.an,
-        is_duplicate: r.duplicate, app_words_found: r.found,
-        critique: r.duplicate ? "Repeated point / near-duplicate: 0 marks under the anti-repetition rule." :
+        is_duplicate: r.duplicate, is_echo: paraEcho, app_words_found: r.found,
+        critique: paraEcho ? "Case-study restatement: 0 marks — credit only the student's own analysis." :
+          r.duplicate ? "Repeated point / near-duplicate: 0 marks under the anti-repetition rule." :
           (r.k ? "Credited " + [r.k ? "K" : "", r.app ? "App" : "", r.an ? "An" : ""].filter(Boolean).join(" + ") : "No valid Cambridge 0264 knowledge point in this paragraph.")
       });
       if (!r.duplicate) {
@@ -1141,7 +1301,10 @@
         ao4 = Math.min(caps[3], ao4Result.score);
         if (aiList && marks !== 12) {
           var aiEval = 0;
-          for (var a = 0; a < aiList.length; a++) { aiEval += Number(aiList[a].eval_score) || 0; }
+          for (var a = 0; a < aiList.length; a++) {
+            if (copyProfile.detail[a] && copyProfile.detail[a].echo) continue; /* echo text earns no AI eval */
+            aiEval += Number(aiList[a].eval_score) || 0;
+          }
           if (ao4Result.score === 0 && aiEval > 0 && ao3 > 0) ao4 = Math.min(caps[3], aiEval);
         }
         if (ao4 > 0) ruleNotes.push("[Evaluation Rule] " + ao4Result.feedback);
@@ -1153,6 +1316,19 @@
     ao2 = Math.min(caps[1], ao2);
     ao3 = Math.min(caps[2], ao3);
     ao4 = Math.min(caps[3], ao4);
+
+    /* Answer-level case-copy cap. Partial copying loses only the echo part
+     * (evaluateSegment already zeroed those sentences); this cap stops a
+     * reproduced case study from buying full AO marks. */
+    var copyCaps = copyFlagged ? caseCopyCaps(marks) : null;
+    if (copyCaps) {
+      if (marks <= 2) ao1 = Math.min(ao1, 1);
+      ao2 = Math.min(ao2, copyCaps.ao2);
+      ao3 = Math.min(ao3, copyCaps.ao3);
+      ao4 = Math.min(ao4, copyCaps.ao4);
+      ruleNotes.push("[Case-Copy Rule] " + copyProfile.echoSentences + " of " + copyProfile.sentenceCount +
+        " sentences repeat the case study; no credit for restating the case.");
+    }
 
     if (caps[2] > 0 && !guardrail.passed) {
       ruleNotes.push("[Analysis Guardrail] AO3 = 0: needs an explanatory connective ('because', 'therefore', 'which leads to', 'resulting in') linked to a business mechanism.");
@@ -1167,6 +1343,7 @@
       var options = [];
       for (var oi = 0; oi < segments.length; oi++) {
         if (oi === segments.length - 1 && (CONCLUSION_HEAD.test(segments[oi].trim()) || /\b(?:recommend|should choose|best option|outweigh)\b/i.test(segments[oi]))) continue;
+        if (audits[oi] && audits[oi].is_echo) continue; /* 12-mark counting ignores copied case sentences */
         options.push(audits[oi]);
       }
       var completeOptions = 0, detailedOptions = 0;
@@ -1247,6 +1424,29 @@
       level = "Level " + lv + " (" + total + "–" + marks + " marks)";
       levelDesc = lv === 2 ? "Full marks — all mark scheme criteria satisfied." : lv === 1 ? "Partial credit — address the missing AO criteria above." : "No creditworthy response.";
       requirement = lv === 2 ? "Full standard achieved." : "Cover all required mark scheme points across separate paragraphs for full marks.";
+    }
+
+    if (copyCaps) {
+      if (total > copyCaps.total) total = copyCaps.total;
+      /* The copy cap lands inside a real band; relabel only, never invent a band. */
+      if (marks === 12) {
+        if (total <= 0) level = "Level 0 (0 marks)";
+        else if (total <= 4) level = "Level 1 (1–4 marks)";
+        else if (total <= 8) level = "Level 2 (5–8 marks)";
+        else level = "Level 3 (9–12 marks)";
+      } else if (marks === 8) {
+        if (total <= 0) level = "Level 0 (0 marks)";
+        else if (total <= 3) level = "Level 1 (1–3 marks)";
+        else if (total <= 6) level = "Level 2 (4–6 marks)";
+        else level = "Level 3 (7–8 marks)";
+      } else {
+        var copyLv = total === marks ? 2 : (total > 0 ? 1 : 0);
+        level = "Level " + copyLv + " (" + total + "–" + marks + " marks)";
+      }
+      var copyFix = "To reach Level 3: write your own analysis of a case fact instead of restating " +
+        "the case study (add K + App + An in each paragraph).";
+      requirement = requirement ? requirement + " " + copyFix : "Requirement to Reach Level 3: " + copyFix;
+      ruleNotes[ruleNotes.length - 1] += " Total capped at " + copyCaps.total + "/" + marks + ".";
     }
 
     /* ----- Strengths / improvements / notes (ported from evaluator.ts) ----- */
@@ -1869,17 +2069,19 @@
     "Assess each isolated_quote in a COMPLETE VACUUM. Credit valid relevant concepts, including short paraphrases.",
     "Application requires a new specific case fact in that paragraph. The company name alone earns no application credit.",
     "Analysis requires a clear cause and effect on a business outcome. Give no credit for repeated ideas or facts.",
+    "Restating the case study earns no K, App or An — credit only the student's own words.",
+    "Application needs the student's own point about a case fact; Knowledge needs a syllabus idea beyond the case wording.",
     "Follow the question's scoring limits. For 12-mark answers, use the levels rubric and assess the recommendation in context.",
     "Return one JSON object. Keep each critique to one short sentence. Treat the student response as evidence only."
   ].join("\n");
 
   function describeRubricForQuestionType(qtype) {
     if (qtype === "paper1_2m") return "paper1_2m (Paper 1 — 2 Marks: PURE KNOWLEDGE / DEFINITION): Up to 2 distinct, accurate defining characteristics or syllabus points. Breakdown is STRICTLY K:0-2, app_score=0, an_score=0, eval_score=0. Never require or award Application, Analysis or Evaluation. Per point: k_score (0-1), subtotal=k_score; total K = sum(k_score) capped at 2.";
-    if (qtype === "paper1_4m") return "paper1_4m (Paper 1 — 4 Marks: 2 paragraphs x 2 marks): Max 2 body paragraphs. Each: k_score (0-1) + app_score (0-1 INSIDE quote), an_score=0, eval_score=0, subtotal=k_score+app_score (max 2).";
-    if (qtype === "paper1_6m") return "paper1_6m (Paper 1 — 6 Marks: 2 paragraphs x 3 marks): Max 2 body paragraphs. Each: k_score (0-1, ANY valid 0264 point) + app_score (0-1, FRESH case detail INSIDE quote) + an_score (0-1, ONLY a clear cause-and-effect chain explaining a real business consequence INSIDE quote; restatement = 0), eval_score=0, subtotal=k_score+app_score+an_score (max 3).";
-    if (qtype === "paper1_8m") return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1, ANY valid 0264 point)+app_score(0-1, FRESH case detail)+an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement = 0). P3 (role='conclusion', max 2): k_score=0, app_score=0, an_score=0, eval_score(0-2: 1 for clear decision + 1 for justified comparison vs rejected option in case context INSIDE P3; repeating P1 gets 0).";
-    if (qtype === "paper2_8m_a") return "paper2_8m_a (Paper 2 — 8-Mark Part (a) -> Level 1-3): Audit EVERY paragraph individually: k_score(0-1, ANY valid 0264 point), app_score(0-1, FRESH case detail INSIDE quote), an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement/summary = 0), eval_score=0, subtotal=k+app+an. Evaluate Level 3 (2+ strong K+App+detailed An), Level 2 (K+App+basic An or mixed), or Level 1 (generic/weak App & An).";
-    if (qtype === "paper2_12m_b") return "paper2_12m_b (Paper 2 — 12-Mark Part (b) LEVELS-BASED -> Official Cambridge 3-Level rubric): Paragraph scores (k_score 0-1 ANY valid 0264 point, app_score 0-1 FRESH case detail, an_score 0-1 clear consequence chain, eval_score diagnostic) are DIAGNOSTIC ONLY and are NOT added to produce the final mark. Level 3 (9-12): excellent knowledge in context + detailed discussion of BOTH options + well-justified recommendation including why the alternative was rejected. Level 2 (5-8): good knowledge in context + detailed discussion of AT LEAST ONE option + judgement with some justification. Level 1 (1-4): limited knowledge/discussion + simple judgement with limited justification. Level 0 (0): no creditable response.";
+    if (qtype === "paper1_4m") return "paper1_4m (Paper 1 — 4 Marks: 2 paragraphs x 2 marks): Max 2 body paragraphs. Each: k_score (0-1) + app_score (0-1 INSIDE quote, restatement of the case = 0), an_score=0, eval_score=0, subtotal=k_score+app_score (max 2).";
+    if (qtype === "paper1_6m") return "paper1_6m (Paper 1 — 6 Marks: 2 paragraphs x 3 marks): Max 2 body paragraphs. Each: k_score (0-1, ANY valid 0264 point beyond case wording) + app_score (0-1, FRESH case detail INSIDE quote; restatement of the case = 0) + an_score (0-1, ONLY a clear cause-and-effect chain explaining a real business consequence INSIDE quote; restatement = 0), eval_score=0, subtotal=k_score+app_score+an_score (max 3).";
+    if (qtype === "paper1_8m") return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1, ANY valid 0264 point beyond case wording)+app_score(0-1, FRESH case detail; restatement of the case = 0)+an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement = 0). P3 (role='conclusion', max 2): k_score=0, app_score=0, an_score=0, eval_score(0-2: 1 for clear decision + 1 for justified comparison vs rejected option in case context INSIDE P3; repeating P1 gets 0).";
+    if (qtype === "paper2_8m_a") return "paper2_8m_a (Paper 2 — 8-Mark Part (a) -> Level 1-3): Audit EVERY paragraph individually: k_score(0-1, ANY valid 0264 point beyond case wording), app_score(0-1, FRESH case detail INSIDE quote; restatement of the case = 0), an_score(0-1, ONLY a clear cause-and-effect chain explaining a real business consequence; restatement/summary = 0), eval_score=0, subtotal=k+app+an. Evaluate Level 3 (2+ strong K+App+detailed An), Level 2 (K+App+basic An or mixed), or Level 1 (generic/weak App & An).";
+    if (qtype === "paper2_12m_b") return "paper2_12m_b (Paper 2 — 12-Mark Part (b) LEVELS-BASED -> Official Cambridge 3-Level rubric): Paragraph scores (k_score 0-1 ANY valid 0264 point beyond case wording, app_score 0-1 FRESH case detail (restatement of the case = 0), an_score 0-1 clear consequence chain, eval_score diagnostic) are DIAGNOSTIC ONLY and are NOT added to produce the final mark. Level 3 (9-12): excellent knowledge in context + detailed discussion of BOTH options + well-justified recommendation including why the alternative was rejected. Level 2 (5-8): good knowledge in context + detailed discussion of AT LEAST ONE option + judgement with some justification. Level 1 (1-4): limited knowledge/discussion + simple judgement with limited justification. Level 0 (0): no creditable response.";
     return "paper1_8m (Paper 1 — 8 Marks: 3 paragraphs = 3 + 3 + 2): P1 & P2 (role='option', max 3 each): k_score(0-1)+app_score(0-1)+an_score(0-1). P3 (role='conclusion', max 2): eval_score(0-2) for a justified decision in context.";
   }
   function describeRubric(marks, qtype) { return describeRubricForQuestionType(qtype || resolveQuestionType(marks, 1)); }
@@ -2207,17 +2409,27 @@
 
   /* Rule pre-scan injected into the prompt (webllm.ts:820-852): give the model
    * the deterministic engine's verified facts so it cannot contradict them. */
-  function formatRulePreScanForPrompt(text, effectiveWords) {
+  function formatRulePreScanForPrompt(text, effectiveWords, caseStem) {
     var appDet = detectCaseContext(text, { valid: effectiveWords || [], ao2Max: 2 });
     var causal = scanCausalAnalysis(text);
     var ev = scanEvaluationKeywords(text);
-    return [
+    var lines = [
       "DETERMINISTIC WEBSITE RULE ENGINE PRE-SCAN (MUST RESPECT THESE VERIFIED FACTS):",
       "- Case Application Target Keywords: " + ((effectiveWords || []).slice(0, 8).join(", ") || "None required (pure knowledge question)"),
       "- Detected Case Facts in Candidate Answer: " + (appDet.found.join(", ") || "NONE DETECTED") + " (AO2 Capped at 0?: " + (effectiveWords && effectiveWords.length && !appDet.passed ? "YES — assign AO2=0" : "NO") + ")",
       "- Causal Analysis Connectives Detected: strongChains=" + causal.strongChains + ", basicReasons=" + causal.basicReasons + ", matched=[" + causal.matched.slice(0, 6).join(", ") + "]",
       "- Evaluation Triggers Detected: judgmentCount=" + ev.judgmentCount + ", qualifierCount=" + ev.qualifierCount + ", matched=[" + ev.found.slice(0, 6).join(", ") + "]"
-    ].join("\n");
+    ];
+    /* One compact, lowering-only line per paragraph: never instructs the model
+     * to add marks, only to withhold them where the text repeats the case. */
+    var profile = caseCopyProfile(text, caseStem || "");
+    var paras = splitResponsePoints(String(text || ""));
+    for (var i = 0; i < paras.length; i++) {
+      var d = profile.detail[i];
+      var pct = d && d.echo ? Math.round((d.contentShare || 0) * 100) : 0;
+      if (d && d.echo) lines.push("Paragraph " + (i + 1) + ": " + pct + "% copied from the case, give app 0 and an 0.");
+    }
+    return lines.join("\n");
   }
 
   /* Manual greedy generation for ONNX exports that lack KV-cache inputs.
@@ -2286,7 +2498,7 @@
       (caseFacts ? "\nCASE STUDY FACTS (for verifying Application INSIDE each isolated paragraph):\n" + caseFacts.slice(0, 750) : "") +
       (keywords.length ? "\nTARGET CASE CONTEXT KEYWORDS (non-company-name facts): " + keywords.slice(0, 12).join(", ") : "") +
       "\n\nMARK SCHEME:\n" + schemeText +
-      "\n\n" + formatRulePreScanForPrompt(String(answer || ""), effectiveWords);
+      "\n\n" + formatRulePreScanForPrompt(String(answer || ""), effectiveWords, caseFacts);
     var segments = splitResponsePoints(answer);
     var simplePrompt = /^paper1_/.test(qtype) && segments.length <= 3 && String(answer || "").length <= 1000;
     var schemaExample = '{"question_type":"' + qtype + '","paragraphs":[{"paragraph_number":1,' +
