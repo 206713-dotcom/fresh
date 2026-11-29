@@ -1554,11 +1554,17 @@
       var id = target.getAttribute("data-id");
       var value = target.getAttribute("data-value");
       if (act === "watch-point-video") {
-        EC.load("syllabus_videos").then(function (data) {
+        (EC.loadViewScript ? EC.loadViewScript("videos") : Promise.resolve()).then(function () {
+          return EC.load("syllabus_videos");
+        }).then(function (data) {
           var found = null;
           ((data && data.videos) || []).forEach(function (v) { if (v.video_id === id) found = v; });
-          if (found && window.ECBizVideo && ECBizVideo.openObject) ECBizVideo.openObject(found);
-        }).catch(function () {});
+          if (!found || !window.ECBizVideo || !ECBizVideo.openObject) throw new Error("Concept video not available for this point");
+          ECBizVideo.openObject(found);
+        }).catch(function (reason) {
+          console.error(reason);
+          alert("Concept video not available for this point");
+        });
       } else if (act === "rate") {
         rate(id, value);
       } else if (act === "recall") {
