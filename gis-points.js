@@ -21,6 +21,7 @@
     ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer questions in an RM Revise quiz", "RM Revise", "Design and Technology"],
     ["geography", "Geography", "geography.html", "Complete a quick practice"],
     ["history", "History", "history.html", "Complete a quick practice"],
+    ["sociology", "Sociology", "sociology.html", "Mark a lecture done"],
     ["economics", "Economics", "economics.html#practice", "Answer a practice question"],
     ["business-studies", "Business Studies", "business.html?open=checklist", "Rate a checklist item", "Business"],
   ];

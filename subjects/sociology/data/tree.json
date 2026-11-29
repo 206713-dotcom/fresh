@@ -1,0 +1,153 @@
+{"stages":[
+{"id":"ks3","hash":"ks3","label":"KS3","years":"Years 7–9","sub":"Foundations of Sociology · Key Stage 3","spec":"Fresh KS3 foundations course","code":"KS3","source":"Sociology is not part of the National Curriculum for England, so this stage is a Fresh foundations course. It introduces the ideas, words and methods that IGCSE Sociology builds on.","files":["src/k1.txt","src/k2.txt"],"topics":[
+ {"n":"1","title":"Thinking like a sociologist","domain":"theory","lectures":[
+  {"id":"k3-1-1","code":"1.1","title":"What is sociology?","blurb":"Find out what sociologists study and how sociology differs from common sense.","mins":4,"ns":5,"nd":3,"nst":1,"q":7},
+  {"id":"k3-1-2","code":"1.2","title":"Nature or nurture?","blurb":"Weigh up how much of who we are comes from biology and how much is learned.","mins":4,"ns":4,"nd":3,"nst":2,"q":7},
+  {"id":"k3-1-3","code":"1.3","title":"Culture, norms and values","blurb":"Learn the building blocks of every society and how they differ around the world.","mins":4,"ns":4,"nd":6,"nst":0,"q":7}]},
+ {"n":"2","title":"Growing up in society","domain":"identity","lectures":[
+  {"id":"k3-2-1","code":"2.1","title":"Socialisation","blurb":"See how families, schools, friends and the media teach us how to behave.","mins":3,"ns":4,"nd":5,"nst":0,"q":7},
+  {"id":"k3-2-2","code":"2.2","title":"Roles, status and identity","blurb":"Explore the parts we play in society and how they shape who we think we are.","mins":3,"ns":4,"nd":5,"nst":0,"q":7},
+  {"id":"k3-2-3","code":"2.3","title":"Gender and identity","blurb":"Ask how ideas about being a boy or a girl are learned and how they are changing.","mins":3,"ns":4,"nd":4,"nst":1,"q":7}]},
+ {"n":"3","title":"Families and households","domain":"family","lectures":[
+  {"id":"k3-3-1","code":"3.1","title":"What is a family?","blurb":"Compare the different types of family and household people live in.","mins":3,"ns":4,"nd":5,"nst":0,"q":7},
+  {"id":"k3-3-2","code":"3.2","title":"How families are changing","blurb":"Explain why marriage, divorce and family size have changed over time.","mins":3,"ns":4,"nd":3,"nst":0,"q":7},
+  {"id":"k3-3-3","code":"3.3","title":"Who does what at home?","blurb":"Investigate housework, childcare and decision-making inside families.","mins":3,"ns":4,"nd":4,"nst":1,"q":7}]},
+ {"n":"4","title":"School and society","domain":"education","lectures":[
+  {"id":"k3-4-1","code":"4.1","title":"What is school for?","blurb":"Weigh up the different jobs that education does for society.","mins":3,"ns":4,"nd":3,"nst":0,"q":7},
+  {"id":"k3-4-2","code":"4.2","title":"The hidden curriculum","blurb":"Uncover the lessons that school teaches without putting them on the timetable.","mins":3,"ns":4,"nd":2,"nst":1,"q":7},
+  {"id":"k3-4-3","code":"4.3","title":"Why do some pupils do better?","blurb":"Explore how home, school and labels can affect how well pupils do.","mins":3,"ns":4,"nd":4,"nst":1,"q":7}]},
+ {"n":"5","title":"Rules and rule-breaking","domain":"crime","lectures":[
+  {"id":"k3-5-1","code":"5.1","title":"Crime and deviance","blurb":"Tell crime and deviance apart and see why what counts as deviant changes.","mins":4,"ns":4,"nd":5,"nst":0,"q":7},
+  {"id":"k3-5-2","code":"5.2","title":"Why do people break rules?","blurb":"Compare the main explanations sociologists give for crime.","mins":4,"ns":4,"nd":2,"nst":2,"q":7},
+  {"id":"k3-5-3","code":"5.3","title":"Keeping order: social control","blurb":"See how societies use formal and informal control to keep people in line.","mins":3,"ns":4,"nd":4,"nst":0,"q":7}]},
+ {"n":"6","title":"Fair or unfair? Inequality and the media","domain":"inequality","lectures":[
+  {"id":"k3-6-1","code":"6.1","title":"Social class and life chances","blurb":"Explore how the family you are born into can shape your chances in life.","mins":4,"ns":4,"nd":5,"nst":1,"q":7},
+  {"id":"k3-6-2","code":"6.2","title":"Prejudice and discrimination","blurb":"Learn the difference between prejudice, stereotypes and discrimination.","mins":4,"ns":4,"nd":4,"nst":1,"q":7},
+  {"id":"k3-6-3","code":"6.3","title":"The media and us","blurb":"Ask how news, adverts and social media shape what we think.","mins":4,"ns":5,"nd":5,"nst":1,"q":7}]},
+ {"n":"7","title":"How sociologists find out","domain":"research","lectures":[
+  {"id":"k3-7-1","code":"7.1","title":"Asking good questions","blurb":"Turn a hunch into a research question and choose who to study.","mins":3,"ns":4,"nd":6,"nst":0,"q":7},
+  {"id":"k3-7-2","code":"7.2","title":"Surveys and interviews","blurb":"Design a questionnaire and an interview and compare what each finds.","mins":3,"ns":4,"nd":4,"nst":0,"q":7},
+  {"id":"k3-7-3","code":"7.3","title":"Watching people and doing it ethically","blurb":"Learn how observation works and the rules that protect the people studied.","mins":4,"ns":3,"nd":4,"nst":2,"q":7}]}]},
+{"id":"igcse","hash":"igcse","label":"IGCSE","years":"Years 10–11","sub":"Cambridge IGCSE Sociology","spec":"Cambridge IGCSE Sociology","code":"0495","source":"Follows the six topics of the Cambridge IGCSE Sociology 0495 syllabus for 2025 to 2027, in syllabus order: Paper 1 is research methods, identity and inequality; Paper 2 is family, education and crime (you answer on two of the three). Topic 7, the media, is an extension: it is not examined at IGCSE but leads into A Level Media.","files":["src/i1.txt","src/i2.txt","src/i3.txt","src/i4.txt","src/i5.txt","src/i6.txt","src/i7.txt"],"topics":[
+ {"n":"1","title":"Research methods","domain":"research","lectures":[
+  {"id":"si-1-1","code":"1.1","title":"Positivism and interpretivism","blurb":"Compare the two big approaches to studying society and the data each prefers.","mins":8,"ns":5,"nd":10,"nst":2,"q":8},
+  {"id":"si-1-2","code":"1.2","title":"The research process","blurb":"Follow a study from aims and hypotheses to pilot studies and findings.","mins":8,"ns":6,"nd":5,"nst":2,"q":8},
+  {"id":"si-1-3","code":"1.3","title":"Sampling","blurb":"Choose a sampling frame and compare random, stratified, quota and snowball samples.","mins":5,"ns":6,"nd":3,"nst":2,"q":8},
+  {"id":"si-1-4","code":"1.4","title":"Questionnaires and interviews","blurb":"Weigh up closed and open questions and structured and unstructured interviews.","mins":6,"ns":5,"nd":7,"nst":2,"q":8},
+  {"id":"si-1-5","code":"1.5","title":"Observation, case studies and longitudinal studies","blurb":"Evaluate participant and non-participant observation and studies over time.","mins":6,"ns":5,"nd":7,"nst":4,"q":8},
+  {"id":"si-1-6","code":"1.6","title":"Secondary data","blurb":"Use official statistics, documents and previous studies, and judge their limits.","mins":7,"ns":6,"nd":4,"nst":3,"q":8},
+  {"id":"si-1-7","code":"1.7","title":"Reliability, validity, ethics and mixed methods","blurb":"Judge research by its reliability, validity, representativeness and ethics.","mins":6,"ns":5,"nd":7,"nst":2,"q":8}]},
+ {"n":"2","title":"Identity: self and society","domain":"identity","lectures":[
+  {"id":"si-2-1","code":"2.1","title":"Culture, norms, values and roles","blurb":"Define the key concepts and explain cultural diversity and subcultures.","mins":6,"ns":5,"nd":11,"nst":2,"q":8},
+  {"id":"si-2-2","code":"2.2","title":"Nature versus nurture","blurb":"Use feral children and cross-cultural studies to judge the nurture argument.","mins":5,"ns":5,"nd":4,"nst":2,"q":8},
+  {"id":"si-2-3","code":"2.3","title":"Socialisation and its agents","blurb":"Explain primary and secondary socialisation and the agents that carry them out.","mins":7,"ns":6,"nd":5,"nst":3,"q":8},
+  {"id":"si-2-4","code":"2.4","title":"Social control and conformity","blurb":"Explain formal and informal social control, sanctions and why people conform.","mins":9,"ns":6,"nd":6,"nst":3,"q":8},
+  {"id":"si-2-5","code":"2.5","title":"Gender identity","blurb":"Explain how gender identities are learned and how they are changing.","mins":5,"ns":5,"nd":5,"nst":3,"q":8},
+  {"id":"si-2-6","code":"2.6","title":"Ethnicity, age, class and global identities","blurb":"Explore other sources of identity and how globalisation is reshaping them.","mins":7,"ns":6,"nd":6,"nst":3,"q":8},
+  {"id":"si-2-7","code":"2.7","title":"The digital self and postmodern identities","blurb":"Weigh up how social media shapes identity and whether identity is now chosen rather than given.","mins":7,"ns":6,"nd":5,"nst":3,"q":8}]},
+ {"n":"3","title":"Social stratification and inequality","domain":"inequality","lectures":[
+  {"id":"si-3-1","code":"3.1","title":"Social stratification","blurb":"Compare slavery, caste, estates and class as systems of stratification.","mins":7,"ns":5,"nd":4,"nst":3,"q":8},
+  {"id":"si-3-2","code":"3.2","title":"Social class and life chances","blurb":"Measure social class and link it to health, education and income.","mins":8,"ns":6,"nd":4,"nst":4,"q":8},
+  {"id":"si-3-3","code":"3.3","title":"Social mobility","blurb":"Tell intergenerational and intragenerational mobility apart and judge how open society is.","mins":6,"ns":4,"nd":4,"nst":4,"q":8},
+  {"id":"si-3-4","code":"3.4","title":"Poverty and wealth","blurb":"Compare absolute and relative poverty and the competing explanations for it.","mins":6,"ns":5,"nd":4,"nst":4,"q":8},
+  {"id":"si-3-5","code":"3.5","title":"Gender inequality","blurb":"Explain inequalities between men and women in work, pay and power.","mins":5,"ns":4,"nd":6,"nst":3,"q":8},
+  {"id":"si-3-6","code":"3.6","title":"Ethnic inequality","blurb":"Explain patterns of ethnic inequality, racism and discrimination.","mins":6,"ns":5,"nd":3,"nst":3,"q":8},
+  {"id":"si-3-7","code":"3.7","title":"Explaining inequality","blurb":"Compare functionalist, Marxist, Weberian and feminist explanations of inequality.","mins":8,"ns":6,"nd":5,"nst":3,"q":8},
+  {"id":"si-3-8","code":"3.8","title":"Reducing inequality: laws and the welfare state","blurb":"Judge how far taxes, minimum wages, equality laws and welfare states reduce inequality.","mins":8,"ns":6,"nd":6,"nst":3,"q":8},
+  {"id":"si-3-9","code":"3.9","title":"Global inequality and the work of NGOs","blurb":"Explain global inequality through colonialism, capitalism and patriarchy, and judge what NGOs achieve.","mins":7,"ns":6,"nd":5,"nst":3,"q":8},
+  {"id":"si-3-10","code":"3.10","title":"Globalisation, migration and the environment","blurb":"Explain why people migrate, how migration affects societies, and who suffers from global ecological problems.","mins":8,"ns":6,"nd":5,"nst":3,"q":8}]},
+ {"n":"4","title":"Family","domain":"family","lectures":[
+  {"id":"si-4-1","code":"4.1","title":"Family types and diversity","blurb":"Define the main family types and explain why family diversity has grown.","mins":9,"ns":6,"nd":4,"nst":4,"q":8},
+  {"id":"si-4-2","code":"4.2","title":"Perspectives on the family","blurb":"Compare functionalist, Marxist, feminist and New Right views of the family.","mins":9,"ns":6,"nd":3,"nst":4,"q":8},
+  {"id":"si-4-3","code":"4.3","title":"Roles and power in the family","blurb":"Judge the claim that conjugal roles are becoming joint and equal.","mins":6,"ns":5,"nd":3,"nst":6,"q":8},
+  {"id":"si-4-4","code":"4.4","title":"Marriage, divorce and cohabitation","blurb":"Explain changing rates of marriage, divorce and cohabitation.","mins":7,"ns":5,"nd":6,"nst":2,"q":8},
+  {"id":"si-4-5","code":"4.5","title":"Childhood, ageing and demographic change","blurb":"Explain how childhood and old age have changed and why families are smaller.","mins":7,"ns":6,"nd":4,"nst":3,"q":8}]},
+ {"n":"5","title":"Education","domain":"education","lectures":[
+  {"id":"si-5-1","code":"5.1","title":"The role of education","blurb":"Compare functionalist and Marxist views of what education does for society.","mins":8,"ns":6,"nd":4,"nst":3,"q":8},
+  {"id":"si-5-2","code":"5.2","title":"Types of education and the hidden curriculum","blurb":"Compare formal and informal education, types of school and the hidden curriculum.","mins":9,"ns":6,"nd":6,"nst":2,"q":8},
+  {"id":"si-5-3","code":"5.3","title":"Social class and achievement","blurb":"Explain class differences in achievement using material and cultural factors.","mins":8,"ns":6,"nd":4,"nst":3,"q":8},
+  {"id":"si-5-4","code":"5.4","title":"Gender and achievement","blurb":"Explain why girls now outperform boys and why subject choices still differ.","mins":8,"ns":6,"nd":3,"nst":3,"q":8},
+  {"id":"si-5-5","code":"5.5","title":"Ethnicity and achievement","blurb":"Explain differences in achievement between ethnic groups.","mins":7,"ns":6,"nd":5,"nst":4,"q":8},
+  {"id":"si-5-6","code":"5.6","title":"Labelling, streaming and pupil subcultures","blurb":"Explain how processes inside school can shape pupils' results.","mins":6,"ns":5,"nd":5,"nst":7,"q":8},
+  {"id":"si-5-7","code":"5.7","title":"Global differences in education","blurb":"Explain why access to schooling and achievement differ so much between countries.","mins":7,"ns":6,"nd":3,"nst":2,"q":8}]},
+ {"n":"6","title":"Crime, deviance and social control","domain":"crime","lectures":[
+  {"id":"si-6-1","code":"6.1","title":"Defining crime and deviance","blurb":"Explain why crime and deviance are socially constructed and relative.","mins":8,"ns":6,"nd":8,"nst":2,"q":8},
+  {"id":"si-6-2","code":"6.2","title":"Measuring crime","blurb":"Compare official statistics, victim surveys and self-report studies.","mins":6,"ns":5,"nd":4,"nst":3,"q":8},
+  {"id":"si-6-3","code":"6.3","title":"Functionalist and subcultural explanations","blurb":"Explain crime using Durkheim, Merton's strain theory and subcultural theory.","mins":8,"ns":6,"nd":5,"nst":5,"q":8},
+  {"id":"si-6-4","code":"6.4","title":"Marxist and interactionist explanations","blurb":"Explain crime using Marxism, labelling theory and the self-fulfilling prophecy.","mins":8,"ns":6,"nd":4,"nst":4,"q":8},
+  {"id":"si-6-5","code":"6.5","title":"Patterns of crime: class, gender, ethnicity and age","blurb":"Describe and explain who commits crime and who becomes a victim.","mins":9,"ns":6,"nd":4,"nst":4,"q":8},
+  {"id":"si-6-6","code":"6.6","title":"The media, moral panics and crime","blurb":"Explain how media coverage can create moral panics and amplify deviance.","mins":6,"ns":5,"nd":4,"nst":3,"q":8},
+  {"id":"si-6-7","code":"6.7","title":"Aims and types of punishment","blurb":"Compare the aims of punishment and judge how well prison, community sentences and other punishments work.","mins":8,"ns":6,"nd":5,"nst":3,"q":8},
+  {"id":"si-6-8","code":"6.8","title":"Policing, surveillance and crime prevention","blurb":"Judge how effective targeting, stop and search, surveillance, crime prevention and different policing styles are.","mins":7,"ns":6,"nd":3,"nst":2,"q":8}]},
+ {"n":"7","title":"Media (extension, not examined at IGCSE)","domain":"media","lectures":[
+  {"id":"si-7-1","code":"7.1","title":"Traditional and new media","blurb":"Compare traditional and new media and the rise of digital communication.","mins":7,"ns":5,"nd":5,"nst":3,"q":8},
+  {"id":"si-7-2","code":"7.2","title":"Ownership and control","blurb":"Compare pluralist and Marxist views of who controls the media.","mins":7,"ns":6,"nd":4,"nst":3,"q":8},
+  {"id":"si-7-3","code":"7.3","title":"News selection and agenda setting","blurb":"Explain gatekeeping, news values and agenda setting.","mins":6,"ns":6,"nd":4,"nst":5,"q":8},
+  {"id":"si-7-4","code":"7.4","title":"Media representations","blurb":"Analyse how the media represent gender, ethnicity, age and class.","mins":6,"ns":6,"nd":4,"nst":4,"q":8},
+  {"id":"si-7-5","code":"7.5","title":"Media effects","blurb":"Compare the hypodermic syringe, two-step flow, uses and gratifications and reception models.","mins":6,"ns":6,"nd":3,"nst":4,"q":8}]}]},
+{"id":"as","hash":"as","label":"AS Level","years":"Year 12","sub":"Cambridge International AS Level Sociology","spec":"Cambridge International AS & A Level Sociology","code":"9699","source":"Follows the AS Level content of the Cambridge International AS & A Level Sociology 9699 syllabus for 2027 and 2028: Paper 1 (socialisation, identity and methods of research) and Paper 2 (the family).","files":["src/a1.txt","src/a2.txt","src/a3.txt"],"topics":[
+ {"n":"1","title":"Socialisation and the creation of social identity","domain":"identity","lectures":[
+  {"id":"sa-1-1","code":"1.1","title":"Culture, norms, values and roles","blurb":"Define the core concepts precisely and apply them to cultural diversity.","mins":11,"ns":7,"nd":13,"nst":4,"q":8},
+  {"id":"sa-1-2","code":"1.2","title":"Socialisation and the nature–nurture debate","blurb":"Evaluate evidence on socialisation, from feral children to sociobiology.","mins":10,"ns":6,"nd":6,"nst":5,"q":8},
+  {"id":"sa-1-3","code":"1.3","title":"Social control, conformity and resistance","blurb":"Explain formal and informal control and why some groups resist it.","mins":13,"ns":7,"nd":6,"nst":7,"q":8},
+  {"id":"sa-1-4","code":"1.4","title":"Social identity: gender, class, ethnicity and age","blurb":"Explain how the main sources of identity are created and expressed.","mins":8,"ns":6,"nd":4,"nst":3,"q":8},
+  {"id":"sa-1-5","code":"1.5","title":"Structure and action: the main perspectives","blurb":"Compare consensus, conflict and action theories of society.","mins":7,"ns":7,"nd":3,"nst":3,"q":8},
+  {"id":"sa-1-6","code":"1.6","title":"Postmodernism, globalisation and identity","blurb":"Judge the claim that identities are now chosen rather than given.","mins":8,"ns":7,"nd":3,"nst":4,"q":8}]},
+ {"n":"2","title":"Methods of research","domain":"research","lectures":[
+  {"id":"sa-2-1","code":"2.1","title":"Positivism, interpretivism and realism","blurb":"Compare the theoretical approaches behind sociological research.","mins":10,"ns":7,"nd":5,"nst":4,"q":8},
+  {"id":"sa-2-2","code":"2.2","title":"Choosing a method: practical, ethical and theoretical issues","blurb":"Use the PET framework to justify a choice of method.","mins":9,"ns":6,"nd":3,"nst":3,"q":8},
+  {"id":"sa-2-3","code":"2.3","title":"Quantitative methods","blurb":"Evaluate questionnaires, structured interviews and experiments.","mins":8,"ns":6,"nd":5,"nst":4,"q":8},
+  {"id":"sa-2-4","code":"2.4","title":"Qualitative methods","blurb":"Evaluate unstructured interviews, participant observation and ethnography.","mins":11,"ns":7,"nd":7,"nst":5,"q":8},
+  {"id":"sa-2-5","code":"2.5","title":"Secondary sources","blurb":"Evaluate official statistics, documents and content analysis.","mins":11,"ns":7,"nd":6,"nst":6,"q":8},
+  {"id":"sa-2-6","code":"2.6","title":"Reliability, validity, triangulation and the research process","blurb":"Use key concepts to evaluate any study and combine methods well.","mins":11,"ns":7,"nd":8,"nst":4,"q":8}]},
+ {"n":"3","title":"Theories of the family and social change","domain":"family","lectures":[
+  {"id":"sa-3-1","code":"3.1","title":"Defining the family and household diversity","blurb":"Explain why the family is hard to define and why households are more diverse.","mins":11,"ns":7,"nd":5,"nst":6,"q":8},
+  {"id":"sa-3-2","code":"3.2","title":"Functionalist and New Right views, and social policy","blurb":"Evaluate Murdock, Parsons and the New Right on the family.","mins":13,"ns":7,"nd":5,"nst":6,"q":8},
+  {"id":"sa-3-3","code":"3.3","title":"Marxist and feminist views","blurb":"Evaluate conflict views of the family and the different feminisms.","mins":9,"ns":6,"nd":3,"nst":4,"q":8},
+  {"id":"sa-3-4","code":"3.4","title":"Postmodernism and personal life","blurb":"Evaluate postmodern and personal-life views of family diversity.","mins":8,"ns":6,"nd":3,"nst":5,"q":8},
+  {"id":"sa-3-7","code":"3.5","title":"Demographic change: marriage, divorce and ageing","blurb":"Explain trends in marriage, divorce, fertility and the ageing population.","mins":11,"ns":7,"nd":4,"nst":4,"q":8}]},
+ {"n":"4","title":"Family roles and changing relationships","domain":"family","lectures":[
+  {"id":"sa-3-5","code":"4.1","title":"Conjugal roles, power and the domestic division of labour","blurb":"Evaluate the symmetrical family and the dual burden.","mins":11,"ns":7,"nd":3,"nst":7,"q":8},
+  {"id":"sa-3-6","code":"4.2","title":"Childhood","blurb":"Judge whether childhood is a social construction and whether it is disappearing.","mins":11,"ns":7,"nd":3,"nst":6,"q":8},
+  {"id":"sa-3-8","code":"4.3","title":"Grandparents, motherhood and fatherhood","blurb":"Explain how grandparenting, motherhood and fatherhood are changing across cultures as people live longer.","mins":9,"ns":6,"nd":4,"nst":5,"q":8}]}]},
+{"id":"alevel","hash":"alevel","label":"A Level","years":"Year 13","sub":"Cambridge International A Level Sociology","spec":"Cambridge International AS & A Level Sociology","code":"9699","source":"Follows the A Level content of the Cambridge International AS & A Level Sociology 9699 syllabus for 2027 and 2028: Paper 3 (education) and Paper 4 (globalisation, media and religion, where you write essays on two of the three).","files":["src/l1.txt","src/l2.txt","src/l3.txt","src/l4.txt"],"topics":[
+ {"n":"1","title":"Education and society","domain":"education","lectures":[
+  {"id":"sl-1-1","code":"1.1","title":"Functionalist and New Right views of education","blurb":"Evaluate Durkheim, Parsons, Davis and Moore and the New Right.","mins":10,"ns":7,"nd":6,"nst":3,"q":8},
+  {"id":"sl-1-2","code":"1.2","title":"Marxist and critical views of education","blurb":"Evaluate Althusser, Bowles and Gintis and Willis.","mins":7,"ns":6,"nd":5,"nst":3,"q":8},
+  {"id":"sl-1-8","code":"1.3","title":"Education, meritocracy and social mobility","blurb":"Evaluate how far education provides equal opportunity, shapes life chances and drives social mobility.","mins":9,"ns":6,"nd":6,"nst":4,"q":8},
+  {"id":"sl-1-9","code":"1.4","title":"The curriculum, knowledge and power","blurb":"Evaluate how power, status, culture, the economy and gender shape what schools teach.","mins":9,"ns":7,"nd":4,"nst":3,"q":8},
+  {"id":"sl-1-7","code":"1.5","title":"Education policy, marketisation and globalisation","blurb":"Evaluate marketisation, privatisation and global education policy.","mins":8,"ns":6,"nd":5,"nst":4,"q":8}]},
+ {"n":"2","title":"Education and inequality","domain":"education","lectures":[
+  {"id":"sl-1-10","code":"2.1","title":"Intelligence, IQ and attainment","blurb":"Evaluate how intelligence is defined and measured, and how far it explains differences in attainment.","mins":8,"ns":6,"nd":3,"nst":3,"q":8},
+  {"id":"sl-1-3","code":"2.2","title":"Social class and achievement","blurb":"Evaluate material, cultural and in-school explanations of class differences.","mins":8,"ns":6,"nd":3,"nst":4,"q":8},
+  {"id":"sl-1-4","code":"2.3","title":"In-school processes","blurb":"Evaluate labelling, setting and streaming, pupil subcultures and the curriculum.","mins":7,"ns":6,"nd":6,"nst":4,"q":8},
+  {"id":"sl-1-5","code":"2.4","title":"Gender and achievement","blurb":"Evaluate explanations of the gender gap in achievement and subject choice.","mins":9,"ns":6,"nd":4,"nst":3,"q":8},
+  {"id":"sl-1-6","code":"2.5","title":"Ethnicity and achievement","blurb":"Evaluate external and internal explanations of ethnic differences.","mins":10,"ns":7,"nd":3,"nst":6,"q":8}]},
+ {"n":"3","title":"Globalisation: key debates, concepts and perspectives","domain":"globe","lectures":[
+  {"id":"sl-2-1","code":"3.1","title":"What is globalisation?","blurb":"Define globalisation and compare hyperglobalist, sceptic and transformationalist views.","mins":8,"ns":6,"nd":4,"nst":4,"q":8},
+  {"id":"sl-2-2","code":"3.2","title":"Development theories","blurb":"Evaluate modernisation, dependency and world-systems theories.","mins":8,"ns":6,"nd":4,"nst":3,"q":8},
+  {"id":"sl-2-3","code":"3.3","title":"Global culture and identity","blurb":"Evaluate McDonaldisation, cultural imperialism and hybridity.","mins":8,"ns":6,"nd":7,"nst":3,"q":8},
+  {"id":"sl-2-6","code":"3.4","title":"Globalisation, democracy and the nation state","blurb":"Evaluate the spread of liberal democracy and human rights, and whether nation states can tackle global problems.","mins":8,"ns":6,"nd":4,"nst":3,"q":8}]},
+ {"n":"4","title":"Globalisation: contemporary issues","domain":"globe","lectures":[
+  {"id":"sl-2-7","code":"4.1","title":"Global poverty, life chances and transnational organisations","blurb":"Evaluate globalisation’s impact on income, health and education in developing countries, and the role of transnational organisations.","mins":10,"ns":7,"nd":5,"nst":3,"q":8},
+  {"id":"sl-2-4","code":"4.2","title":"Global inequality, TNCs and migration","blurb":"Explain the role of transnational corporations and global migration.","mins":10,"ns":7,"nd":5,"nst":4,"q":8},
+  {"id":"sl-2-5","code":"4.3","title":"Global crime, risk and social movements","blurb":"Explain global crime, risk society and global protest movements.","mins":10,"ns":6,"nd":7,"nst":3,"q":8}]},
+ {"n":"5","title":"Media: ownership and control","domain":"media","lectures":[
+  {"id":"sl-3-1","code":"5.1","title":"Ownership and control of the media","blurb":"Evaluate pluralist, manipulative Marxist and hegemonic views.","mins":9,"ns":7,"nd":4,"nst":3,"q":8},
+  {"id":"sl-3-2","code":"5.2","title":"New media and the digital society","blurb":"Evaluate cultural optimist and pessimist views of new media.","mins":9,"ns":7,"nd":6,"nst":5,"q":8},
+  {"id":"sl-3-3","code":"5.3","title":"Selection and presentation of the news","blurb":"Evaluate gatekeeping, news values and the social construction of news.","mins":7,"ns":7,"nd":5,"nst":4,"q":8},
+  {"id":"sl-3-6","code":"5.4","title":"Popular culture, postmodernism and identity","blurb":"Evaluate theories of popular culture, the postmodern view of the media and new media’s impact on identity.","mins":9,"ns":7,"nd":4,"nst":5,"q":8},
+  {"id":"sl-3-7","code":"5.5","title":"The media, politics and censorship","blurb":"Evaluate how the media influence elections, political debate and power, and how censorship shapes content.","mins":8,"ns":7,"nd":5,"nst":3,"q":8}]},
+ {"n":"6","title":"Media: representation and effects","domain":"media","lectures":[
+  {"id":"sl-3-4","code":"6.1","title":"Media representations","blurb":"Evaluate representations of gender, ethnicity, age, class and disability.","mins":8,"ns":7,"nd":4,"nst":7,"q":8},
+  {"id":"sl-3-5","code":"6.2","title":"Media effects and audiences","blurb":"Evaluate direct effects, active audience and cultural effects models.","mins":9,"ns":7,"nd":5,"nst":4,"q":8},
+  {"id":"sl-3-8","code":"6.3","title":"Media, crime and behaviour","blurb":"Evaluate moral panics, deviancy amplification, sensationalism and stereotyping, and the media’s positive effects.","mins":9,"ns":7,"nd":5,"nst":4,"q":8}]},
+ {"n":"7","title":"Religion and social order","domain":"religion","lectures":[
+  {"id":"sl-4-1","code":"7.1","title":"Defining and measuring religion","blurb":"Compare substantive, functional and constructionist definitions of religion.","mins":8,"ns":7,"nd":6,"nst":4,"q":8},
+  {"id":"sl-4-2","code":"7.2","title":"Functionalist, Marxist and feminist views of religion","blurb":"Evaluate what the main theories say religion does for society.","mins":8,"ns":7,"nd":3,"nst":4,"q":8},
+  {"id":"sl-4-3","code":"7.3","title":"Religion and social change","blurb":"Evaluate whether religion is a conservative force or a force for change.","mins":10,"ns":7,"nd":3,"nst":4,"q":8}]},
+ {"n":"8","title":"The influence of religion","domain":"religion","lectures":[
+  {"id":"sl-4-4","code":"8.1","title":"The secularisation debate","blurb":"Evaluate evidence for and against secularisation.","mins":8,"ns":7,"nd":5,"nst":5,"q":8},
+  {"id":"sl-4-5","code":"8.2","title":"Religious organisations and new religious movements","blurb":"Compare churches, denominations, sects, cults and new religious movements.","mins":7,"ns":6,"nd":5,"nst":3,"q":8},
+  {"id":"sl-4-6","code":"8.3","title":"Fundamentalism, globalisation and religious identity","blurb":"Explain fundamentalism and how religion links to gender, ethnicity and age.","mins":11,"ns":7,"nd":5,"nst":5,"q":8},
+  {"id":"sl-4-7","code":"8.4","title":"Religion and postmodernity","blurb":"Evaluate privatised religion, spiritual shopping, resacralisation and what new movements show about religion today.","mins":7,"ns":7,"nd":4,"nst":3,"q":8}]}]}]}
