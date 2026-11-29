@@ -70,7 +70,7 @@ for (const f of ["Business.html", "index.html", "404.html", "legacy.html", "styl
   const src = path.join(businessDir, f);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, f));
 }
-for (const d of ["assets", "js", "data"]) {
+for (const d of ["assets", "js", "data", "learn"]) {
   const src = path.join(businessDir, d);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, d), { recursive: true });
 }

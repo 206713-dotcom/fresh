@@ -1,0 +1,105 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = f => readFileSync(path.join(root, f), 'utf8');
+const json = f => JSON.parse(read(f));
+
+// every local script and stylesheet a page asks for must exist
+function assetsExist(page) {
+  const html = read(page), dir = path.dirname(path.join(root, page));
+  const refs = [...html.matchAll(/(?:src|href)="([^"#?]+)(?:\?[^"]*)?"/g)].map(m => m[1]).filter(u => !/^(https?:|mailto:|data:)/.test(u) && /\.(js|css|svg)$/.test(u));
+  assert.ok(refs.length > 5, `${page} references its assets`);
+  for (const r of refs) assert.ok(existsSync(path.join(dir, r)), `${page}: ${r} exists`);
+}
+
+test('the Economics and Business study pages load only files that exist', () => {
+  assetsExist('subjects/economics/index.html');
+  assetsExist('subjects/business/learn/index.html');
+});
+
+test('every voiced Economics film has one clip per scene', () => {
+  const src = read('subjects/economics/site/films.js');
+  const voiced = vm.runInNewContext('(' + /const VOICED = (\{.*?\}), VOICE_V/s.exec(src)[1] + ')');
+  assert.deepEqual(Object.keys(voiced).sort(), ['inflation', 'price', 'problem', 'trade']);
+  for (const [name, v] of Object.entries(voiced)) {
+    v.d.forEach((sec, i) => {
+      assert.ok(sec > 2 && sec < 20, `${name} clip ${i + 1} has a sensible length`);
+      assert.ok(existsSync(path.join(root, `subjects/economics/audio/${name}/${i + 1}.${v.ext}`)), `${name} clip ${i + 1} exists`);
+    });
+  }
+});
+
+test('every Business lesson finds its sheets, terms, videos and questions', () => {
+  const src = read('subjects/business/learn/site/app.js');
+  const pick = name => vm.runInNewContext('(' + new RegExp(`const ${name} = (\\{.*?\\});`).exec(src)[1] + ')');
+  const OLD = pick('OLD'), MCQ_NEW = pick('MCQ_NEW');
+  const lessons = Object.values(json('subjects/business/data/lessons.json')).flatMap(s => s.lessons);
+  const videos = json('subjects/business/data/videos_manifest.json').videos;
+  const sheets = json('subjects/business/data/one-page-sheets.json').flatMap(s => s.blocks.map(b => b.code));
+  const glossary = json('subjects/business/data/glossary.json');
+  assert.equal(lessons.length, 24);
+  for (const l of lessons) {
+    assert.ok(OLD[l.id], `${l.id} is mapped to the older numbering`);
+    const sec = l.id.split('.')[0], bank = json(`subjects/business/data/mcq-section${sec}.json`);
+    const codes = MCQ_NEW[l.id] || OLD[l.id];
+    assert.ok(bank.filter(q => codes.includes(String(q.chapter).split(' ')[0])).length >= 300, `${l.id} has its multiple-choice questions`);
+    for (const c of OLD[l.id]) {
+      assert.ok(sheets.includes(c), `${l.id}: sheet ${c} exists`);
+      assert.ok(videos.some(v => v.chapter_code === c && String(v.video_id).startsWith(`VID_U${sec}_`)), `${l.id}: video ${c} exists`);
+    }
+    if (OLD[l.id].length) assert.ok(OLD[l.id].some(c => glossary.some(g => String(g.syllabusRef).startsWith(c + ' '))), `${l.id} has glossary terms`);
+    assert.ok(l.practice && Number.isInteger(l.practice.correctIndex), `${l.id} has its practice question`);
+  }
+});
+
+test('Business live models point at real lessons', () => {
+  const src = read('subjects/business/learn/site/models.js');
+  const MAP = vm.runInNewContext('(' + /const MAP = (\{.*?\});/.exec(src)[1] + ')');
+  const ids = new Set(Object.values(json('subjects/business/data/lessons.json')).flatMap(s => s.lessons.map(l => 'l' + l.id.replace('.', '-'))));
+  for (const [lid, models] of Object.entries(MAP)) {
+    assert.ok(ids.has(lid), `${lid} is a lesson`);
+    for (const m of models) assert.match(src, new RegExp(`M\\.${m} = function`), `${m} is defined`);
+  }
+});
+
+test('Fresh links open the new study sites, and the local AI marker is untouched', () => {
+  const home = read('index.html');
+  assert.match(home, /href="subjects\/economics\/index\.html#enter"/);
+  assert.match(home, /href="subjects\/business\/learn\/index\.html#enter"/);
+  const subjects = json('subjects.json');
+  for (const id of ['economics', 'business-studies']) assert.ok(subjects.find(s => s[0] === id).at(-1).url, `${id} has a study-site link`);
+  assert.match(read('subjects/business/Business.html'), /href="learn\/index\.html#business"/);
+  assert.match(read('subjects/economics.html'), /href="economics\/index\.html#economics"/);
+  // the new pages link to the marker, they do not reimplement or load it
+  for (const f of ['subjects/business/learn/site/app.js', 'subjects/economics/site/app.js']) assert.doesNotMatch(read(f), /autoMark|ai-marker\.js|local-marker|trained-marker/);
+});
+
+test('Practice runs the workspaces’ own markers, loaded from their original files', () => {
+  const biz = read('subjects/business/learn/site/practice.js'), econ = read('subjects/economics/site/practice.js');
+  assert.match(biz, /'\.\.\/js\/views\/ai-marker\.js/, 'Business loads the workspace marker');
+  assert.match(econ, /'trained-marker\.js\?v=20'/, 'Economics loads the workspace marker');
+  assert.match(econ, /'marking-model-cache\.js\?v=1'/, 'Economics checks the shared model cache');
+  for (const page of ['subjects/business/learn/index.html', 'subjects/economics/index.html']) {
+    const html = read(page);
+    assert.match(html, /href="#practice"[^>]*data-tool="practice"/, `${page}: Practice is a main tab`);
+    assert.match(html, /cdn\.jsdelivr\.net/, `${page}: the page allows the model runtime`);
+  }
+});
+
+test('every lesson-practice case is an unchanged copy of a Paper 1 case', () => {
+  const picks = json('subjects/business/learn/data/lesson-practice.json');
+  const bank = new Map(json('subjects/business/data/paper1.json').map(s => [s.scenario_id, s]));
+  assert.equal(Object.keys(picks).length, 24);
+  for (const [id, sets] of Object.entries(picks)) {
+    assert.ok(sets.length >= 3, `${id} has cases`);
+    for (const s of sets) {
+      assert.deepEqual(s, bank.get(s.scenario_id), `${id}: ${s.scenario_id} matches the bank`);
+      assert.ok(s.unit.startsWith('Unit ' + id.split('.')[0] + ':'), `${id}: ${s.scenario_id} is from the right section`);
+    }
+  }
+});

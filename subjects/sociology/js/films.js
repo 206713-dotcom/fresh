@@ -97,7 +97,7 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let activeStop = null;
   // Films narrated in a recorded or cloned voice: film name -> audio file type in audio/<film>/<scene>.<type>
-  const VOICED = { imagination: { ext: 'mp3', d: [5.61, 6.4, 10.24, 5.27, 7.91, 8.08, 4.88] }, socialisation: { ext: 'mp3', d: [7.27, 8.15, 8.68, 7.92, 6.87, 8.44, 9.52] }, perspectives: { ext: 'mp3', d: [5.68, 8.92, 7.23, 9.0, 9.23, 7.78, 10.0] }, panic: { ext: 'mp3', d: [8.38, 8.72, 8.19, 6.89, 7.38, 8.15, 10.96] }, research: { ext: 'mp3', d: [6.39, 6.32, 8.03, 8.29, 6.54, 8.84, 9.97] }, global: { ext: 'mp3', d: [6.78, 5.48, 8.88, 8.91, 5.73, 8.2, 9.3] } }, VOICE_NAME = 'Junyi', VOICE_V = 5;
+  const VOICED = { imagination: { ext: 'mp3', d: [5.61, 6.4, 10.24, 5.27, 7.91, 8.08, 4.88] }, socialisation: { ext: 'mp3', d: [7.27, 8.15, 8.68, 7.92, 6.87, 8.44, 9.52] }, perspectives: { ext: 'mp3', d: [5.68, 8.92, 7.23, 9.0, 9.23, 7.78, 10.0] }, panic: { ext: 'mp3', d: [8.38, 8.72, 8.19, 6.89, 7.38, 8.15, 10.96] }, research: { ext: 'mp3', d: [6.39, 6.32, 8.03, 8.29, 6.54, 8.84, 9.97] }, global: { ext: 'mp3', d: [6.78, 5.48, 8.88, 8.91, 5.73, 8.2, 9.3] } }, VOICE_V = 5;
   // a voiced film is timed to its recorded lines, so the picture never waits for the voice
   for (const [n, v] of Object.entries(VOICED)) { const f = F[n]; if (!f || !v.d) continue; let t = 0; f.scenes.forEach((s, i) => { s.dur = Math.max(3.5, (v.d[i] || s.dur) + 0.6); s.t0 = t; t += s.dur; }); f.dur = t; }
 
@@ -113,7 +113,7 @@
     let T = 0, playing = false, raf = 0, last = 0, rate = 1, dead = false, spoken = -1, voice = false;
     const rec = VOICED[name], clips = rec ? f.scenes.map((x, i) => { const a = new Audio(`audio/${name}/${i + 1}.${rec.ext}?v=${VOICE_V}`); a.preload = 'auto'; return a; }) : null;
     try { voice = rec ? localStorage.getItem('soc.film.rec') !== 'off' : localStorage.getItem('soc.film.voice') === 'on'; } catch (e) { voice = !!rec; }
-    const vLabel = () => 'Voice: ' + (voice ? (rec ? VOICE_NAME : 'on') : 'off');
+    const vLabel = () => 'Voice: ' + (voice ? 'on' : 'off');
     if (voiceB) { voiceB.setAttribute('aria-pressed', voice); voiceB.textContent = vLabel(); }
     const sceneAt = t => { for (let i = f.scenes.length - 1; i >= 0; i--) if (t >= f.scenes[i].t0) return i; return 0; };
     function draw() { const i = sceneAt(T), s = f.scenes[i], u = cl((T - s.t0) / s.dur); g.save(); g.clearRect(0, 0, W, H); try { s[1](g, u, T); } catch (e) { } g.restore();
