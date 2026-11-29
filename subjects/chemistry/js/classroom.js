@@ -59,7 +59,9 @@
   const ref = it => `${it.src}~${it.k}~${it.i}`;
   async function resolve(refs) {
     const Ls = [...new Set(refs.map(r => r.split('~')[0]))].map(id => GC.BY[id]).filter(Boolean), G = {};
-    await Promise.all([...new Set(Ls.map(L => L.stage))].map(S => GC.stageData(S).then(g => { G[S.id] = g; }).catch(() => { })));
+    if (refs.some(r => r.split('~')[1] === 'lt') && GC.needOly) await GC.needOly();
+    try { Object.assign(G, GC.lectData ? await GC.lectData(Ls) : {}); } catch (e) { }
+    if (!GC.lectData) await Promise.all([...new Set(Ls.map(L => L.stage))].map(S => GC.stageData(S).then(g => { G[S.id] = g; }).catch(() => { })));
     const lt = (window.LevelTest || {}).Q || [];
     return refs.map(r => { const [src, k, i] = r.split('~'), L = GC.BY[src]; if (!L) return null;
       const q = k === 'lt' ? lt[+i] : k === 'd' ? ((window.QDiagrams || {})[src] || [])[+i] : (((G[L.stage.id] || {})[src] || {})[k] || [])[+i]; return q ? { src, k, i: +i, q } : null; });
@@ -284,7 +286,7 @@
     const n = T.lec.size; $('#tSel').innerHTML = n ? `<b>${plural(n, 'lecture')} chosen:</b> ${[...T.lec].map(id => GC.BY[id]).map(L => `<button type="button" class="chip small-x" data-t="unlec" data-v="${L.id}">${L.stage.label} ${L.code} ×</button>`).join(' ')}` : 'Tick one or more lectures. You can mix stages.';
   }
   async function poolFor(ids) {
-    const Ls = ids.map(id => GC.BY[id]), G = {}; await Promise.all([...new Set(Ls.map(L => L.stage))].map(S => GC.stageData(S).then(g => { G[S.id] = g; })));
+    const Ls = ids.map(id => GC.BY[id]), G = GC.lectData ? await GC.lectData(Ls) : {};
     const lt = RV.ltItems(); return Ls.map(L => RV.itemsOf(L, G[L.stage.id][L.id]).concat(lt.filter(x => x.src === L.id)));
   }
   async function renderQ() {

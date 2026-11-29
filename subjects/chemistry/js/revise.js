@@ -135,7 +135,7 @@
   /* ================= choosing questions to revise ================= */
   async function build(ids, n) {
     const Ls = ids.map(id => GC.BY[id]).filter(Boolean); if (!Ls.length) return [];
-    const G = {}; await Promise.all([...new Set(Ls.map(L => L.stage))].map(S => GC.stageData(S).then(g => { G[S.id] = g; })));
+    const G = GC.lectData ? await GC.lectData(Ls) : {}; if (!GC.lectData) await Promise.all([...new Set(Ls.map(L => L.stage))].map(S => GC.stageData(S).then(g => { G[S.id] = g; })));
     const lt = ltItems(), used = new Set();
     // wrong last time first, then never tried, then right last time; quick questions before long ones
     const rank = it => { const p = ((R.L[it.src] || {}).q || {})[it.k + it.i]; return (p ? (p[0] ? 1 : 3) : 2) + (it.k === 'c' ? .6 : it.k === 'lt' ? .5 : it.k === 'n' ? .4 : 0) + Math.random() * .5; };
@@ -273,6 +273,9 @@
     const sec = document.createElement('section'); sec.className = 'more-q';
     sec.innerHTML = `<button type="button" class="more-btn" data-rv="more" aria-expanded="false" aria-controls="moreList"><span class="more-kick">Want more practice?</span><span class="more-big">More example <b>questions</b></span><span class="more-meta">Finding questions…</span><span class="more-go">${DOWN}</span></button><div class="more-list" id="moreList" hidden></div>`;
     at.parentNode.insertBefore(sec, at); MORE = null;
+    /* the lecture comes first: look for extra questions only once the page is idle */
+    await new Promise(ok => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(ok, { timeout: 5000 }) : ok()), 2500));
+    if (!sec.isConnected) return;
     let pool; try { pool = await gather(L); } catch (e) { pool = null; }
     const c = GC.cur(); if (!c || c.L !== L || !sec.isConnected) return;
     if (!pool || !pool.total) { sec.remove(); return; }
@@ -282,6 +285,7 @@
     const T = L.topic, S = L.stage, f = fam(T.domain), G = {}; G[S.id] = await GC.stageData(S);
     const sibs = T.lectures.filter(l => l !== L), kin = GC.ALL.filter(l => l.topic !== T && fam(l.topic.domain) === f);
     await Promise.all([...new Set(kin.map(l => l.stage))].map(s => GC.stageData(s).then(g => { G[s.id] = g; }).catch(() => { })));
+    if (GC.needOly) { try { await GC.needOly(); } catch (e) { } }
     const all = []; (window.OLY_PAST || []).forEach(P => P.qs.forEach(q => { if (q.s && q.p && q.p.length) all.push({ P, q }); }));
     const byLv = (a, b) => a.q.lv - b.q.lv || b.P.y - a.P.y;
     const direct = all.filter(x => (x.q.lec || []).includes(L.id)).sort(byLv).slice(0, 6);
