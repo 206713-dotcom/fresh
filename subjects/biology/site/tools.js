@@ -52,7 +52,24 @@ export function createTools(ctx) {
   const L = () => ctx.loadState(), save = s => ctx.saveState(s);
   const ok = x => ctx.eligible(x), ext = () => ctx.extended();
   const points = (a, l, c) => { try { ctx.points && ctx.points(a, l, c); } catch (e) { } };
-  const R = (p, a) => '#' + p + (a != null && a !== '' ? '/' + a : '');
+  const R = (p, a) => esc('#' + p + (a != null && a !== '' ? '/' + a : ''));
+
+  // a progress file from outside is only data: ids must be plain words, links must stay inside the site, numbers must be numbers
+  const SAFE_ID = /^[\w.:-]{1,120}$/;
+  function cleanImport(d) {
+    const num = v => (Number.isFinite(+v) ? +v : 0);
+    const walk = (v, depth) => {
+      if (depth > 8) return null;
+      if (Array.isArray(v)) return v.map(x => walk(x, depth + 1));
+      if (v && typeof v === 'object') { const o = {}; for (const [k, x] of Object.entries(v)) { if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue; o[k] = walk(x, depth + 1); } return o; }
+      return v;
+    };
+    for (const k of Object.keys(d)) d[k] = walk(d[k], 0);
+    d.attempts = (Array.isArray(d.attempts) ? d.attempts : []).filter(a => a && SAFE_ID.test(String(a.id))).map(a => { for (const f of ['score', 'max', 'minutes', 'started', 'finished', 'paper']) if (a[f] != null) a[f] = num(a[f]); return a; });
+    if (Array.isArray(d.tasks)) d.tasks = d.tasks.filter(t => t && SAFE_ID.test(String(t.id || 'x'))).map(t => { if (t.href != null && !/^#[\w./:=-]*$/.test(String(t.href))) delete t.href; if (t.topicId != null && !SAFE_ID.test(String(t.topicId))) delete t.topicId; return t; });
+    for (const key of ['read', 'mistakes', 'reviews', 'diagrams']) if (d[key] && typeof d[key] === 'object' && !Array.isArray(d[key])) for (const id of Object.keys(d[key])) if (!SAFE_ID.test(id)) delete d[key][id];
+    return d;
+  }
   const hue = t => t ? ctx.hueOf(t) : '';
   const tLabel = t => t ? `Topic ${t.n} · ${esc(t.name || t.title)}` : '';
   const lessonsOf = t => lessons.filter(l => l.topicId === t.id && ok(l));
@@ -127,7 +144,7 @@ export function createTools(ctx) {
     const S = L(), a = { id: uid(), mode: meta.mode || 'exam', paper: meta.paper || 0, title: meta.title, items: items.map(cloneQ), responses: {}, marks: {}, ticks: {}, flags: [], checked: {}, index: 0, started: Date.now(), minutes: meta.minutes || 0, ends: meta.minutes ? Date.now() + meta.minutes * 60000 : 0, submitted: 0 };
     S.attempts.push(a);
     if (!save(S)) return false;
-    location.hash = R('exams', 'r-' + a.id); return true;
+    location.hash = '#exams/r-' + a.id; return true;
   }
   function logMistakes(S, a, only) {
     for (const q of a.items) {
@@ -281,9 +298,9 @@ export function createTools(ctx) {
       if (q.type === 'mcq' || q.type === 'numeric') {
         const good = m === q.max;
         const body = q.type === 'mcq' ? `<ul class="bt-ropts">${q.options.map((o, j) => `<li class="${o.id === q.correct ? 'is-right' : o.id === r ? 'is-wrong' : ''}"><span class="bt-letter" aria-hidden="true">${'ABCDEFGH'[j] || j + 1}</span><span>${esc(o.text)}</span>${o.id === q.correct ? '<em>Correct answer</em>' : o.id === r ? '<em>Your answer</em>' : ''}</li>`).join('')}</ul>` : `<p class="bt-ans">Your answer: <b>${blank ? 'none' : esc(r)}</b> · Correct answer: <b>${esc(q.correct)}</b></p>`;
-        return `<article class="q bt-rq ${good ? 'is-ok' : 'is-no'}" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>${m || 0} / ${q.max}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p>${body}<div class="fb ${good ? 'ok' : 'no'}"><b>${good ? 'Correct.' : blank ? 'Not answered.' : 'Not quite.'}</b> ${esc(q.explanation || '')}</div><p class="hm-note">${revise(q)}</p></article>`;
+        return `<article class="q bt-rq ${good ? 'is-ok' : 'is-no'}" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>${Number(m) || 0} / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p>${body}<div class="fb ${good ? 'ok' : 'no'}"><b>${good ? 'Correct.' : blank ? 'Not answered.' : 'Not quite.'}</b> ${esc(q.explanation || '')}</div><p class="hm-note">${revise(q)}</p></article>`;
       }
-      if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>0 / ${q.max}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
+      if (blank) return `<article class="q bt-rq is-no" id="rq-${i}"><div class="q-top"><p><b>${i + 1}.</b> ${esc(q.stem)}</p><i>0 / ${Number(q.max) || 0}</i></div><p class="hm-note bt-qmeta">${tLabel(TOPIC[q.topicId])}</p><div class="fb no"><b>Not answered.</b> The mark scheme looks for:</div><ul class="bt-points">${(q.rubric || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="hm-note">${revise(q)}</p></article>`;
       return `<div class="bt-wr" id="rq-${i}" data-wr="${esc(q.id)}">${ctx.qHtml(q, i + 1)}<p class="bt-wstate" data-wstate aria-live="polite"></p><p class="hm-note">${revise(q)}</p></div>`;
     };
     const root = paint('exams', [['#exams', 'Exam centre'], ['', 'Results']], `${head(`Results · ${fmtDate(a.submitted)}${a.paper ? ` · Paper ${a.paper}` : ''}`, esc(attemptName(a)), 'Multiple choice and calculations are marked. Mark each written answer against the mark scheme: tick what you wrote, then save. Your score updates as you go, and anything short of full marks goes into your mistakes notebook.')}
@@ -567,7 +584,7 @@ export function createTools(ctx) {
       </section>
       <div id="plBody"></div>`);
     const body = $('#plBody', root);
-    const taskRow = t => `<li class="bt-task${t.done ? ' is-done' : ''}" data-tid="${esc(t.id)}"><label><input type="checkbox" data-task${t.done ? ' checked' : ''}><span>${esc(t.title)}</span></label><span class="bt-min">${t.minutes ? t.minutes + ' min' : ''}</span>${t.href ? `<a class="chip" href="${esc(t.href)}"${t.kind === 'practice' && t.topicId ? ` data-prtopic="${t.topicId}"` : ''}${t.kind === 'cards' && t.topicId ? ` data-fctopic="${t.topicId}"` : ''}>Open</a>` : ''}${!t.auto ? `<button type="button" class="chip" data-del aria-label="Remove ${esc(t.title)}">Remove</button>` : ''}</li>`;
+    const taskRow = t => `<li class="bt-task${t.done ? ' is-done' : ''}" data-tid="${esc(t.id)}"><label><input type="checkbox" data-task${t.done ? ' checked' : ''}><span>${esc(t.title)}</span></label><span class="bt-min">${t.minutes ? t.minutes + ' min' : ''}</span>${t.href ? `<a class="chip" href="${esc(t.href)}"${t.kind === 'practice' && t.topicId ? ` data-prtopic="${esc(t.topicId)}"` : ''}${t.kind === 'cards' && t.topicId ? ` data-fctopic="${esc(t.topicId)}"` : ''}>Open</a>` : ''}${!t.auto ? `<button type="button" class="chip" data-del aria-label="Remove ${esc(t.title)}">Remove</button>` : ''}</li>`;
     const draw = () => {
       S = L(); const T = S.tasks || [], dated = T.filter(t => isDay(t.date)), undated = T.filter(t => !isDay(t.date));
       const todays = dated.filter(t => t.date === today), missed = dated.filter(t => t.date < today && !t.done), future = dated.filter(t => t.date > today).sort((a, b) => a.date < b.date ? -1 : 1);
@@ -712,6 +729,7 @@ export function createTools(ctx) {
         if (file.size > 20 * 1024 * 1024) throw Error('big');
         const d = JSON.parse(await file.text()), extra = d && d._fresh; if (d) delete d._fresh;
         if (!valid(d)) throw Error('invalid');
+        cleanImport(d);
         pending = { d, extra };
         const box = $('#stImport', root); box.hidden = false;
         box.innerHTML = `<p><b>Replace your progress with this file?</b> It has ${plural(Object.keys(d.read).length, 'lesson')} read, ${plural(d.attempts.length, 'mock')} and ${plural(Object.keys(d.mistakes).length, 'mistake')}${extra && extra.exported ? `, saved on ${fmtDate(Date.parse(extra.exported))}` : ''}. What is on this device now will be replaced.</p><div class="hm-row"><button type="button" class="btn small" id="stImpYes">Replace my progress</button><button type="button" class="btn small ghost" id="stImpNo">Cancel</button></div>`;
