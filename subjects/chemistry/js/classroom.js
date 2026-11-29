@@ -15,7 +15,7 @@
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const hue = L => `--hue:var(--${L.stage.id})`;
   const STAGE_ORDER = () => GC.IDX.stages;
-  const KIND = { c: 'Multiple choice', n: 'Calculation', q: 'Written', lt: 'Level Test' };
+  const KIND = { c: 'Multiple choice', n: 'Calculation', q: 'Written', d: 'Diagram', lt: 'Level Test' };
 
   /* ---------- small helpers ---------- */
   const b64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -62,15 +62,16 @@
     await Promise.all([...new Set(Ls.map(L => L.stage))].map(S => GC.stageData(S).then(g => { G[S.id] = g; }).catch(() => { })));
     const lt = (window.LevelTest || {}).Q || [];
     return refs.map(r => { const [src, k, i] = r.split('~'), L = GC.BY[src]; if (!L) return null;
-      const q = k === 'lt' ? lt[+i] : (((G[L.stage.id] || {})[src] || {})[k] || [])[+i]; return q ? { src, k, i: +i, q } : null; });
+      const q = k === 'lt' ? lt[+i] : k === 'd' ? ((window.QDiagrams || {})[src] || [])[+i] : (((G[L.stage.id] || {})[src] || {})[k] || [])[+i]; return q ? { src, k, i: +i, q } : null; });
   }
-  const marksOf = it => it.k === 'n' || it.k === 'q' ? it.q.k : 1;
+  const marksOf = it => it.k === 'n' || it.k === 'q' || it.k === 'd' ? it.q.k : 1;
   const qText = it => GC.plain(it.q.q).replace(/\s+/g, ' ').trim();
   const isMC = it => it.k === 'c' || (it.k === 'lt' && it.q.o);
   // read the result of an answered card off the page: [marks scored, marks available, extra, what they wrote]
   // extra: the option picked (multiple choice), 's' (looked at the answer first), or 'p' + one 0/1 per mark-scheme point (written)
   function readCard(el, it) {
     const res = el.dataset.res, m = marksOf(it);
+    if (it.k === 'd') return [+el.dataset.score || 0, m, 'p' + (el.dataset.pts || ''), ''];
     if (isMC(it)) { const btns = $$('.opts button', el), pick = el.dataset.pick != null ? +el.dataset.pick : btns.findIndex(b => b.classList.contains('is-wrong')); return [res === '1' ? 1 : 0, 1, res === '1' ? it.q.a : pick]; }
     if (it.k === 'q' && res !== 's') { const hit = el.dataset.pts ? el.dataset.pts.split('').map(Number) : $$('.fb .pts li', el).map(x => x.classList.contains('hit') ? 1 : 0);
       return [Math.min(m, hit.reduce((a, b) => a + b, 0)), m, 'p' + hit.join(''), (($('textarea', el) || {}).value || '').trim().slice(0, 600)]; }
@@ -90,7 +91,7 @@
     const R = RV.record(), out = [];
     Object.entries(R.L || {}).forEach(([id, e]) => { if (!GC.BY[id]) return; Object.entries(e.q || {}).forEach(([key, p]) => {
       const wrongs = p[3] != null ? p[3] : (p[0] ? 0 : 1); if (!wrongs && p[0]) return;
-      const m = /^(lt|c|n|q)(\d+)$/.exec(key); if (!m) return; out.push({ ref: `${id}~${m[1]}~${m[2]}`, id, fixed: !!p[0], wrongs: Math.max(1, wrongs), t: p[2] || e.t }); }); });
+      const m = /^(lt|c|n|q|d)(\d+)$/.exec(key); if (!m) return; out.push({ ref: `${id}~${m[1]}~${m[2]}`, id, fixed: !!p[0], wrongs: Math.max(1, wrongs), t: p[2] || e.t }); }); });
     return out.sort((a, b) => (a.fixed - b.fixed) || b.t - a.t);
   }
   let mkFilter = 'open', mkStage = 'all';
@@ -124,9 +125,10 @@
   function printSheet(title, sub, list, head) {
     const qHtml = (it, n) => { const L = GC.BY[it.src], q = it.q;
       return `<li class="ps-q"><div class="ps-src">${L.stage.label} ${L.code} · ${esc(L.title)} · ${plural(marksOf(it), 'mark')}</div><div class="ps-text">${il(q.q)}</div>
-        ${isMC(it) ? `<ol class="ps-opts" type="A">${q.o.map(o => `<li>${il(o)}</li>`).join('')}</ol>` : `<div class="ps-lines" style="--n:${it.k === 'q' ? Math.max(3, q.k * 2) : 3}"></div>`}</li>`; };
+        ${it.k === 'd' ? `<div class="ps-lines" style="--n:4"></div><p class="ps-src">Diagram question: best done online.</p>` : isMC(it) ? `<ol class="ps-opts" type="A">${q.o.map(o => `<li>${il(o)}</li>`).join('')}</ol>` : `<div class="ps-lines" style="--n:${it.k === 'q' ? Math.max(3, q.k * 2) : 3}"></div>`}</li>`; };
     const aHtml = (it) => { const q = it.q;
       if (isMC(it)) return `<li><b>${String.fromCharCode(65 + q.a)}</b> ${il(q.o[q.a])}${q.y || q.w ? `<div class="ps-why">${il(q.y || q.w)}</div>` : ''}</li>`;
+      if (it.k === 'd') return `<li>${window.QDiagram ? QDiagram.names(q).map(esc).join('; ') : ''}</li>`;
       if (it.k === 'n') return `<li><b>${esc(q.a[0])}</b><ol class="ps-steps">${q.st.map(s => `<li>${il(s)}</li>`).join('')}</ol></li>`;
       if (it.k === 'lt') return `<li><b>${esc(String(q.a))}${q.u ? ' ' + esc(q.u) : ''}</b><div class="ps-why">${il(q.w || '')}</div></li>`;
       return `<li>${q.p.length > q.k ? `<i>Any ${q.k} from:</i>` : ''}<ul>${q.p.map(p => `<li>${il(p[0])}</li>`).join('')}</ul></li>`; };
@@ -181,6 +183,8 @@
     $$('#hwBody textarea').forEach(t => { t.placeholder = 'Write your answer, then press Save answer.'; });
     $$('#hwBody [data-rv="mark"], #hwBody [data-rv="check"]').forEach(b => { b.textContent = 'Save answer'; });
     $$('#hwBody [data-rv="model"], #hwBody [data-rv="work"]').forEach(b => b.remove());
+    $$('#hwBody [data-rv="dcheck"]').forEach(b => { b.textContent = 'Save answer'; });
+    $$('#hwBody .hw-item.is-done .dg').forEach(d => d.closest('.q').classList.add('dg-locked')); $$('#hwBody .hw-item.is-done [data-rv="dreset"]').forEach(b => b.remove());
     $$('#hwBody .hw-item.is-done').forEach(box => { $$('button, input, textarea', box).forEach(x => { x.disabled = true; }); });
     hwTally();
   }
@@ -276,7 +280,7 @@
     const stages = q ? STAGE_ORDER() : STAGE_ORDER().filter(S => S.id === T.stage);
     box.innerHTML = stages.map(S => S.topics.map(Tp => { const ls = Tp.lectures.filter(L => L.q && (!q || `${L.code} ${L.title} ${Tp.title}`.toLowerCase().includes(q))); if (!ls.length) return '';
       const on = ls.filter(L => T.lec.has(L.id)).length;
-      return `<details class="t-topic" style="--hue:var(--${S.id})"${q || on ? ' open' : ''}><summary><span>${q ? S.label + ' · ' : ''}Topic ${Tp.n} · ${esc(Tp.title)}</span>${on ? `<b>${on} chosen</b>` : ''}</summary><div>${ls.map(L => `<label class="t-l"><input type="checkbox" data-t="lec" value="${L.id}"${T.lec.has(L.id) ? ' checked' : ''}><span><b>${L.code}</b> ${esc(L.title)}</span><small>${plural(L.q, 'question')}</small></label>`).join('')}</div></details>`; }).join('')).join('') || '<p class="cr-wait">No lecture matches.</p>';
+      return `<details class="t-topic" style="--hue:var(--${S.id})"${q || on ? ' open' : ''}><summary><span>${q ? S.label + ' · ' : ''}Topic ${Tp.n} · ${esc(Tp.title)}</span>${on ? `<b>${on} chosen</b>` : ''}</summary><div>${ls.map(L => `<label class="t-l"><input type="checkbox" data-t="lec" value="${L.id}"${T.lec.has(L.id) ? ' checked' : ''}><span><b>${L.code}</b> ${esc(L.title)}</span><small>${plural(L.q + ((window.QDiagrams || {})[L.id] || []).length, 'question')}${((window.QDiagrams || {})[L.id] || []).length ? ' · incl. diagrams' : ''}</small></label>`).join('')}</div></details>`; }).join('')).join('') || '<p class="cr-wait">No lecture matches.</p>';
     const n = T.lec.size; $('#tSel').innerHTML = n ? `<b>${plural(n, 'lecture')} chosen:</b> ${[...T.lec].map(id => GC.BY[id]).map(L => `<button type="button" class="chip small-x" data-t="unlec" data-v="${L.id}">${L.stage.label} ${L.code} ×</button>`).join(' ')}` : 'Tick one or more lectures. You can mix stages.';
   }
   async function poolFor(ids) {
@@ -296,7 +300,7 @@
     let refs;
     if (!T.lec.size) { $('#tOut').innerHTML = '<p class="t-err">Choose at least one lecture in step 1.</p>'; return; }
     if (T.mode === 'pick') { refs = [...T.pick]; if (!refs.length) { $('#tOut').innerHTML = '<p class="t-err">Tick at least one question in step 2.</p>'; return; } }
-    else { const pools = (await poolFor([...T.lec])).map(p => { const by = { c: [], n: [], q: [], lt: [] }; shuffle(p).forEach(it => by[it.k].push(it)); const mix = []; while (mix.length < p.length) ['c', 'n', 'c', 'q', 'lt'].forEach(k => { if (by[k].length) mix.push(by[k].shift()); }); return mix; });
+    else { const pools = (await poolFor([...T.lec])).map(p => { const by = { c: [], n: [], q: [], d: [], lt: [] }; shuffle(p).forEach(it => by[it.k].push(it)); const mix = []; while (mix.length < p.length) ['c', 'd', 'n', 'c', 'q', 'lt'].forEach(k => { if (by[k].length) mix.push(by[k].shift()); }); return mix; });
       const out = []; let more = true; while (out.length < T.n && more) { more = false; pools.forEach(p => { if (p.length && out.length < T.n) { out.push(p.shift()); more = true; } }); } refs = out.map(ref); }
     const Ls = [...T.lec].map(id => GC.BY[id]), t = $('#tTitle').value.trim() || (Ls.length === 1 ? `${Ls[0].stage.label} ${Ls[0].code} ${Ls[0].title}` : `${Ls[0].stage.label} ${Ls[0].code} to ${Ls[Ls.length - 1].code}`) + ' homework';
     const P = { v: 1, id: rid(), t, by: $('#tBy').value.trim(), cl: $('#tClass').value.trim(), due: $('#tDue').value || '', it: refs };
@@ -414,6 +418,8 @@
         out.push({ k, m: lost, h: `${tag} Chose ${pick >= 0 ? `<b>${L8(pick)}</b> “${il(q.o[pick])}”` : 'the wrong option'}; the answer is <b>${L8(q.a)}</b> “${il(q.o[q.a])}” <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>${q.y ? `<small class="r-why">Why: ${il(q.y)}</small>` : ''}` }); return; }
       if (it.k === 'n') { const ans = Array.isArray(q.a) ? q.a[0] : q.a;
         out.push({ k, m: lost, h: `${tag} Calculation: ${r[3] ? `wrote <b>${esc(r[3])}</b>` : 'wrong answer'}; the answer is <b>${esc(String(ans))}</b> <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>` }); return; }
+      if (it.k === 'd') { const pts = ptsOf(r), miss = pts && window.QDiagram ? QDiagram.names(q).filter((_, j) => !pts[j]) : [];
+        out.push({ k, m: lost, h: `${tag} Diagram question: ${r[0]} of ${r[1]} <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>${miss.length ? `<span class="r-miss">Should be: ${miss.map(x => `<i>${esc(x)}</i>`).join('')}</span>` : ''}` }); return; }
       if (it.k === 'q') { const pts = ptsOf(r), miss = pts ? q.p.filter((p, j) => !pts[j]).map(p => il(p[0])) : [];
         out.push({ k, m: lost, h: `${tag} Written answer: ${r[0]} of ${r[1]} <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>${miss.length ? `<span class="r-miss">Missed: ${miss.map(x => `<i>${x}</i>`).join('')}</span>` : pts ? '' : '<small>(This code is from before mark-scheme points were recorded.)</small>'}${r[3] ? `<blockquote class="r-ans">${esc(short(r[3], 400))}</blockquote>` : ''}` }); return; }
       out.push({ k, m: lost, h: `${tag} <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>` }); });
@@ -526,6 +532,7 @@
             <div class="r-qt">${il(q.q)}</div>
             ${x.picks ? `<ul class="r-opts">${q.o.map((o, j) => `<li class="${j === q.a ? 'is-right' : top && j === top[1] && top[0] ? 'is-trap' : ''}"><span class="r-l">${String.fromCharCode(65 + j)}</span><span class="r-ot">${il(o)}</span><span class="r-bar"><i style="width:${pc(x.picks[j], x.n)}%"></i></span><b>${x.picks[j]}</b></li>`).join('')}</ul>
               ${top && top[0] ? `<p class="r-note"><b>Most common wrong answer: ${String.fromCharCode(65 + top[1])}</b> (${plural(top[0], 'student')}). Worth talking through why it is tempting.</p>` : ''}`
+            : x.it.k === 'd' ? `<p class="r-note">Correct: ${window.QDiagram ? QDiagram.names(q).map(esc).join(' · ') : ''}. ${x.right} of ${x.n} got it all right.</p>`
             : x.it.k === 'q' ? `<p class="r-note">Mark scheme points: ${q.p.map(p => il(p[0])).join(' · ')}</p>` : `<p class="r-note">Answer: <b>${esc(String(x.it.k === 'lt' ? q.a : q.a[0]))}</b>. ${x.right} of ${x.n} got it on the first try.</p>`}
             ${x.peeked ? `<p class="r-note r-peek">👁 ${plural(x.peeked, 'student')} looked at the working before answering.</p>` : ''}</article>`; }).join('')}</section>
       ${evalHtml(S, items, Q, max, got, late, med)}`;
