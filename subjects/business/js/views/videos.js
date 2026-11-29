@@ -4809,7 +4809,20 @@
     if (audioEl.readyState >= 1 && isFinite(audioEl.duration)) applySeek();
     else audioEl.onloadedmetadata = applySeek;
   }
+  /* Progress used to be hydrated only by the videos-view render(). Entry paths
+     that bypass render() (checklist ECBizVideo.open/openObject, the lesson
+     button, an early deep link) opened the player with the in-memory {} and a
+     later saveProgress() wrote that {} back, wiping stored watch progress.
+     Hydrate at the entry point and again at the write point so no save can ever
+     clobber the store. */
+  function hydrateProgress() {
+    function asMap(v) { return (v && typeof v === "object" && !Array.isArray(v)) ? v : {}; }
+    if (asMap(state.progress) === state.progress && Object.keys(state.progress).length) return;
+    state.progress = asMap(EC.store.get(PROGRESS_KEY, {}));
+  }
+
   function saveProgress(video, t, completed) {
+    hydrateProgress();
     var pr = progressFor(video.video_id);
     pr.watched_sec = Math.max(pr.watched_sec || 0, Math.round(t));
     if (completed) pr.completed = true;
@@ -4820,6 +4833,7 @@
 
   function openPlayer(video) {
     if (!video) return;
+    hydrateProgress();
     closePlayer();
     ensureStyles();
     var overlay = document.createElement("div");
