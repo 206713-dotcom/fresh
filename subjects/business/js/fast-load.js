@@ -66,10 +66,21 @@
 
   /* ---------- EC.load replacement ---------- */
 
+  /* Compressed banks are named paperN.sections/paperN-section-M.json.gz, but
+     the original plain files are paperN.sections/section-M.json. Only the
+     non-gzip fallback needs this translation; the gz URL keeps the name as-is. */
+  function fallbackName(name) {
+    return name.replace(/^(paper[12]\.sections\/)paper[12]-section-(\d+)$/, "$1section-$2");
+  }
+
+  function fallbackLoad(name) {
+    return originalLoad(fallbackName(name));
+  }
+
   function loadFast(name) {
     if (jsonCache[name]) return jsonCache[name];
     if (failed[name] || !gzipSupported) {
-      jsonCache[name] = originalLoad(name);
+      jsonCache[name] = fallbackLoad(name);
       return jsonCache[name];
     }
     jsonCache[name] = getText(name).then(function (text) {
@@ -79,7 +90,7 @@
       delete jsonCache[name];
       delete textCache[name];
       failed[name] = false;
-      return originalLoad(name);
+      return fallbackLoad(name);
     });
     return jsonCache[name];
   }
