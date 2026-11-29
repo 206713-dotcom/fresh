@@ -18,13 +18,15 @@
     const sx = w / 560, sy = h / 230, s = Math.min(sx, sy), P = id => { const a = F0.a[id]; return [a[1] * sx, a[2] * sy]; };
     const off = (a, b, d) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; return [-dy / L * d, dx / L * d]; };
     g.lineCap = 'round';
+    (F0.ring || []).forEach(([x, y, r, kind, gap]) => { const X = x * sx, Y = y * sy, R = r * s; g.strokeStyle = INK; g.lineWidth = 2.2 * s; g.beginPath(); for (let i = 0; i <= 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; i ? g.lineTo(X + R * Math.cos(a), Y + R * Math.sin(a)) : g.moveTo(X + R * Math.cos(a), Y + R * Math.sin(a)); } g.stroke();
+      g.beginPath(); if (kind === 'broken') { const a0 = (gap || -30) * Math.PI / 180; g.arc(X, Y, R * 0.6, a0 + 0.9, a0 + TAU - 0.9); g.stroke(); txt(g, '+', X, Y + 6 * s, { f: F(16 * s, 700), c: RED }); } else { g.arc(X, Y, R * 0.6, 0, TAU); g.stroke(); } });
     (F0.b || []).forEach(([i, j, o, st]) => { const A = P(i), B = P(j), L = Math.hypot(B[0] - A[0], B[1] - A[1]), ux = (B[0] - A[0]) / L, uy = (B[1] - A[1]) / L, cut = 14 * s;
       const a = [A[0] + ux * cut, A[1] + uy * cut], b = [B[0] - ux * cut, B[1] - uy * cut]; g.strokeStyle = INK; g.lineWidth = 2.2 * s; g.setLineDash(st === 'dash' ? [5 * s, 4 * s] : []);
       const lines = o === 3 ? [-5, 0, 5] : o === 2 ? [-3.5, 3.5] : [0]; lines.forEach(d => { const [ox, oy] = off(A, B, d * s); g.beginPath(); g.moveTo(a[0] + ox, a[1] + oy); g.lineTo(b[0] + ox, b[1] + oy); g.stroke(); }); g.setLineDash([]); });
     Object.entries(F0.a).forEach(([id, [lab, x, y, col]]) => { if (!lab) return; const X = x * sx, Y = y * sy; g.font = F(17 * s, 600); const tw = g.measureText(lab).width; g.fillStyle = '#fff'; g.fillRect(X - tw / 2 - 2, Y - 11 * s, tw + 4, 22 * s); txt(g, lab, X, Y + 6 * s, { f: F(17 * s, 600), c: col || INK }); });
     (F0.lp || []).forEach(([i, ang]) => { const [x, y] = P(i), r = 17 * s, a = ang * Math.PI / 180, px = -Math.sin(a) * 4 * s, py = Math.cos(a) * 4 * s; [1, -1].forEach(sg => ball(g, x + Math.cos(a) * r + px * sg, y + Math.sin(a) * r + py * sg, 2.3 * s, INK)); });
     (F0.ch || []).forEach(([i, t, dx, dy]) => { const [x, y] = P(i); txt(g, t, x + (dx || 13) * s, y + (dy || -12) * s, { f: F(13 * s, 700), c: t.includes('−') || t === '–' ? BLUE : t.includes('•') ? PUR : RED }); });
-    const end = e => { const [kind, ref, ang] = e.split(':'); if (kind === 'a') return P(ref); if (kind === 'lp') { const [x, y] = P(ref), a = (+ang) * Math.PI / 180; return [x + Math.cos(a) * 18 * s, y + Math.sin(a) * 18 * s]; }
+    const end = e => { const [kind, ref, ang] = e.split(':'); if (kind === 'a') return P(ref); if (kind === 'p') { const [px, py] = ref.split(',').map(Number); return [px * sx, py * sy]; } if (kind === 'lp') { const [x, y] = P(ref), a = (+ang) * Math.PI / 180; return [x + Math.cos(a) * 18 * s, y + Math.sin(a) * 18 * s]; }
       const [i, j] = ref.split('-'), A = P(i), B = P(j), m = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; if (kind === 'b2') { const [ox, oy] = off(A, B, -4 * s); return [m[0] + ox, m[1] + oy]; } return m; };
     (F0.ar || []).slice(0, k).forEach(([fr, to, bend, half]) => { const A = end(fr), B0 = end(to), dx = B0[0] - A[0], dy = B0[1] - A[1], L = Math.hypot(dx, dy) || 1, stop = to.startsWith('a:') ? 15 * s : 3 * s, B = [B0[0] - dx / L * stop, B0[1] - dy / L * stop];
       const cx = (A[0] + B[0]) / 2 - dy / L * (bend || 40) * s, cy = (A[1] + B[1]) / 2 + dx / L * (bend || 40) * s, col = half ? PUR : RED;
@@ -90,12 +92,12 @@
     ['acid', 'salt', 'NaOH, Na₂CO₃ (CO₂ fizzes) or a reactive metal', 'acid–base / redox'], ['acid', 'ester', 'an alcohol + conc. H₂SO₄ catalyst, heat', 'esterification (condensation)'], ['acid', 'alc1', 'LiAlH₄ in dry ether', 'reduction'],
     ['ester', 'acid', 'dilute acid, heat under reflux (reversible): acid + alcohol', 'hydrolysis'], ['ester', 'salt', 'NaOH(aq), heat under reflux (goes to completion): salt + alcohol', 'hydrolysis']];
   const OM = { 'ca-16-1': ['alc1', 'alc2', 'alc3'], 'ca-17-1': ['ald', 'ket'], 'ca-18-1': ['acid'], 'ca-18-2': ['ester'], 'ca-19-1': ['amine', 'halo'], 'ca-19-2': ['nitrile', 'hnitrile'] };
-  function orgmap(focusList) { return function (root) {
+  function orgmap(focusList, lvl) { return function (root) {
     const body = frame(root, 'Reaction map', 'Pick a compound type. Left: what it is made from; right: what it turns into. Click a reaction for the reagents, conditions and type.');
     body.innerHTML = `${segHTML(focusList.map(k => [k, G[k]]), focusList[0], 'om-pick')}<div class="om"><div class="om-col om-in"></div><div class="om-mid"></div><div class="om-col om-out"></div></div><div class="read om-read"></div>`;
     const inC = body.querySelector('.om-in'), outC = body.querySelector('.om-out'), mid = body.querySelector('.om-mid'), read = body.querySelector('.om-read'); let f = focusList[0];
     const card = (e, dir) => `<button type="button" class="om-card" data-e="${E.indexOf(e)}"><b>${dir === 'in' ? esc(G[e[0]]) + ' →' : '→ ' + esc(G[e[1]])}</b><span>${esc(e[2])}</span></button>`;
-    function draw() { const ins = E.filter(e => e[1] === f), outs = E.filter(e => e[0] === f);
+    function draw() { const ok = e => lvl === 'A' || e[4] !== 'A', ins = E.filter(e => e[1] === f && ok(e)), outs = E.filter(e => e[0] === f && ok(e));
       inC.innerHTML = `<h4>Made from</h4>${ins.map(e => card(e, 'in')).join('') || '<p class="sub">—</p>'}`; outC.innerHTML = `<h4>Turns into</h4>${outs.map(e => card(e, 'out')).join('') || '<p class="sub">—</p>'}`;
       mid.innerHTML = `<div class="om-focus"><b>${esc(G[f])}</b><span>e.g. ${esc(EX[f])}</span></div>`; read.innerHTML = '<span>Click a reaction.</span>'; }
     body.addEventListener('click', e => { const b = e.target.closest('.om-card'); if (!b) return; const r = E[+b.dataset.e]; $$('.om-card', body).forEach(x => x.classList.toggle('is-on', x === b));
@@ -103,17 +105,20 @@
     seg(body.querySelector('.om-pick'), v => { f = v; draw(); }); draw(); }; }
   const $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   Object.entries(OM).forEach(([lec, list]) => WG.add('orgmap@' + lec, orgmap(list), null, [lec]));
-  WG.add('route', function (root) {
-    const body = frame(root, 'Plan a synthesis route', 'Choose a starting compound type and a target. The shortest route through the AS reactions is found, with the reagents and conditions for every step. Watch for steps that change the number of carbon atoms (KCN adds one).');
-    const opts = Object.keys(G).filter(k => k !== 'chi3' && k !== 'alkoxide');
-    body.innerHTML = `<div class="ctl" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><label><span>Start</span><select data-r="a">${opts.map(k => `<option value="${k}" ${k === 'alkene' ? 'selected' : ''}>${G[k]}</option>`).join('')}</select></label><label><span>Target</span><select data-r="b">${opts.map(k => `<option value="${k}" ${k === 'ester' ? 'selected' : ''}>${G[k]}</option>`).join('')}</select></label></div><div class="route-out"></div>`;
+  const routeW = lvl => function (root) {
+    const body = frame(root, 'Plan a synthesis route', 'Choose a starting compound type and a target. The shortest route through the ' + (lvl === 'A' ? 'AS and A Level' : 'AS') + ' reactions is found, with the reagents and conditions for every step. Watch for steps that change the number of carbon atoms (KCN adds one).');
+    const opts = Object.keys(G).filter(k => k !== 'chi3' && k !== 'alkoxide' && (lvl === 'A' || !(window.QAS && QAS.Aonly.has(k))));
+    body.innerHTML = `<div class="ctl" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><label><span>Start</span><select data-r="a">${opts.map(k => `<option value="${k}" ${k === (lvl === 'A' ? 'arene' : 'alkene') ? 'selected' : ''}>${G[k]}</option>`).join('')}</select></label><label><span>Target</span><select data-r="b">${opts.map(k => `<option value="${k}" ${k === (lvl === 'A' ? 'azo' : 'ester') ? 'selected' : ''}>${G[k]}</option>`).join('')}</select></label></div><div class="route-out"></div>`;
     const [sa, sb] = body.querySelectorAll('select'), out = body.querySelector('.route-out');
-    function find(a, b) { const prev = { [a]: null }, Q = [a]; while (Q.length) { const x = Q.shift(); if (x === b) break; E.filter(e => e[0] === x && e[1] !== 'chi3').forEach(e => { if (!(e[1] in prev)) { prev[e[1]] = e; Q.push(e[1]); } }); }
+    function find(a, b) { const prev = { [a]: null }, Q = [a]; while (Q.length) { const x = Q.shift(); if (x === b) break; E.filter(e => e[0] === x && e[1] !== 'chi3' && (lvl === 'A' || e[4] !== 'A')).forEach(e => { if (!(e[1] in prev)) { prev[e[1]] = e; Q.push(e[1]); } }); }
       if (!(b in prev)) return null; const path = []; let x = b; while (prev[x]) { path.unshift(prev[x]); x = prev[x][0]; } return path; }
     function draw() { const a = sa.value, b = sb.value; if (a === b) { out.innerHTML = '<div class="read"><span>Pick two different compound types.</span></div>'; return; } const p = find(a, b);
-      out.innerHTML = !p ? `<div class="read"><span>No route from <b>${G[a]}</b> to <b>${G[b]}</b> with the AS reactions here.</span></div>` : `<ol class="route">${p.map(e => `<li><div><b>${G[e[0]]}</b> → <b>${G[e[1]]}</b></div><span>${esc(e[2])}</span><em>${esc(e[3])}</em></li>`).join('')}</ol><p class="sub">${p.length} step${p.length > 1 ? 's' : ''}.${p.some(e => e[1] === 'nitrile') ? ' This route adds one carbon atom (the –CN group).' : ''}</p>`; }
+      out.innerHTML = !p ? `<div class="read"><span>No route from <b>${G[a]}</b> to <b>${G[b]}</b> with the reactions here.</span></div>` : `<ol class="route">${p.map(e => `<li><div><b>${G[e[0]]}</b> → <b>${G[e[1]]}</b></div><span>${esc(e[2])}</span><em>${esc(e[3])}</em></li>`).join('')}</ol><p class="sub">${p.length} step${p.length > 1 ? 's' : ''}.${p.some(e => e[1] === 'nitrile') ? ' This route adds one carbon atom (the –CN group).' : ''}</p>`; }
     sa.addEventListener('change', draw); sb.addEventListener('change', draw); draw();
-  }, ['Synthesis route finder', 'Organic mechanisms'], ['ca-21-1']);
+  };
+  WG.add('route', routeW('AS'), ['Synthesis route finder', 'Organic mechanisms'], ['ca-21-1']);
+
+  window.QAS = { MECH, mechWidget, G, EX, E, orgmap, routeW, Aonly: new Set() };
 
   /* ================= empirical and molecular formula ================= */
   const AR = { C: 12.0, H: 1.0, O: 16.0, N: 14.0, Cl: 35.5, S: 32.1 };
