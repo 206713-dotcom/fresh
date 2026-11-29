@@ -486,6 +486,43 @@
     }
     return out.sort(function (a, b) { return a - b; });
   }
+
+  /* Prev/Next and the counter both describe ONE active set. Without a filter
+   * that is the whole bank (global 0..totalCases-1). A unit/section filter
+   * narrows it to the single loaded section; bookmarked-only narrows it to
+   * the saved global positions. Keeping the two consumers on this helper is
+   * what makes the counter's numerator and denominator agree. */
+  function filteredSection() {
+    var m = /^section-(\d+)$/.exec(s(state.filterUnit));
+    return m ? clampI(parseInt(m[1], 10), 1, sectionCount()) : 0;
+  }
+  function activeGlobals() {
+    if (state.onlySaved) return savedGlobals().slice();
+    var n = filteredSection();
+    if (!n) return null;                       // null => the full bank
+    var meta = sectionMeta(n), out = [];
+    for (var i = 0; i < meta.count; i++) out.push(meta.start - 1 + i);
+    return out;
+  }
+  function navInfo(g) {
+    if (state.onlySaved) {
+      var gs = savedGlobals(), p = gs.indexOf(g);
+      if (p < 0) p = 0;
+      return { pos: p, total: gs.length,
+        label: (p + 1) + ' / ' + gs.length.toLocaleString('en-GB') + ' saved' };
+    }
+    var n = filteredSection();
+    if (n) {
+      var meta = sectionMeta(n);
+      /* Position inside the filtered section, not inside the full bank. */
+      var pos = clampI(g - (meta.start - 1), 0, Math.max(0, meta.count - 1));
+      return { pos: pos, total: meta.count,
+        label: 'Case ' + (pos + 1) + ' of ' + meta.count.toLocaleString('en-GB') + ' · ' + meta.title };
+    }
+    return { pos: g, total: totalCases(),
+      label: (g + 1) + ' / ' + totalCases().toLocaleString('en-GB') };
+  }
+
   function savePosition() {
     EC.store.set(K_POS, { index: globalIndexOf(scenario()), qidx: state.qidx });
   }
@@ -1681,16 +1718,7 @@
     if (!sc) { mainEl.innerHTML = '<div class="study-page"><p>No case studies available.</p></div>'; return; }
     var csi = sc.case_study_insert || {};
     var g = globalIndexOf(sc);
-    var list = navList();
-    var navPos, navTotal;
-    if (state.onlySaved) {
-      var gs = savedGlobals();
-      navPos = gs.indexOf(g); navTotal = gs.length;
-    } else if (state.filterUnit) {
-      navPos = idxOfScenario(list, sc.scenario_id); navTotal = list.length;
-    } else {
-      navPos = g; navTotal = totalCases();
-    }
+    var nav = navInfo(g);
     var markedInCase = 0;
     for (var mi = 0; mi < sc.questions.length; mi++) {
       if (state.bookmarks[keyFor(sc.scenario_id, sc.questions[mi].number)]) markedInCase++;
@@ -1715,7 +1743,7 @@
         '</div>' +
         '<div class="flex flex-wrap items-center gap-1.5 sm:gap-2 shrink-0">' +
           '<button type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-black text-xs font-semibold hover:bg-[#F5F5F4] dark:hover:bg-neutral-800 text-[#1C1917] dark:text-white cursor-pointer transition-colors active:scale-95" data-act="prev-case" title="Previous Set (Set 1–100)">← Prev</button>' +
-          '<span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-black border border-slate-200 dark:border-neutral-800 text-[#0F2042] dark:text-white min-w-[76px] text-center shadow-2xs">' + (navPos + 1) + ' / ' + navTotal.toLocaleString('en-GB') + '</span>' +
+          '<span class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-[#FAF9F6] dark:bg-black border border-slate-200 dark:border-neutral-800 text-[#0F2042] dark:text-white min-w-[76px] text-center shadow-2xs">' + esc(nav.label) + '</span>' +
           '<button type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-black text-xs font-semibold hover:bg-[#F5F5F4] dark:hover:bg-neutral-800 text-[#1C1917] dark:text-white cursor-pointer transition-colors active:scale-95" data-act="next-case" title="Next Set (Set 1–100)">Next →</button>' +
           '<button type="button" class="px-2.5 py-1.5 rounded-lg border border-purple-200 dark:border-purple-800/80 bg-purple-50/70 hover:bg-purple-100 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300 text-xs font-semibold transition cursor-pointer flex items-center gap-1" data-act="random-case" title="Jump to a random Case Study Set"><span>🎲 Random</span></button>' +
           '<button type="button" class="p-1.5 rounded-lg border border-slate-300 dark:border-neutral-700 bg-white dark:bg-black text-neutral-600 dark:text-neutral-300 hover:bg-[#F5F5F4] dark:hover:bg-neutral-800 cursor-pointer" data-act="open-picker" title="Search and browse all ' + totalCases() + ' sets">' + ico(ICON.search, 'w-4 h-4') + '</button>' +
@@ -1926,8 +1954,10 @@
     var n = mainEl && mainEl.querySelector('#p2-timer-val');
     if (n) n.textContent = fmtTime(state.timerSeconds);
   }
-  function applyGlobalCase(idx) {
-    state.index = clampI(idx - sectionStart(state.section), 0, state.data.length - 1);
+  /* Shared post-navigation state. Call only AFTER section, data and index have
+   * been assigned together, so no render can see the new section with the old
+   * local index (a flash of the wrong case). */
+  function afterCaseChange() {
     state.qidx = 0;
     state.tab = 'main';
     resetTransientUI();
@@ -1940,6 +1970,10 @@
     syncUrl();
     renderAll();
   }
+  function applyGlobalCase(idx) {
+    state.index = clampI(idx - sectionStart(state.section), 0, state.data.length - 1);
+    afterCaseChange();
+  }
   /* idx is a global set number (0-based) — cross a section boundary on demand. */
   function selectCase(idx) {
     idx = clampI(idx, 0, totalCases() - 1);
@@ -1947,10 +1981,13 @@
     if (n === state.section && state.sectionCache[n]) { applyGlobalCase(idx); return; }
     showSectionLoading(true);
     loadSection(n).then(function (data) {
-      showSectionLoading(false);
+      /* Atomic assignment: writing section/data before index let a render in
+       * between show case N of the old section at the new index. */
       state.section = n;
       state.data = data;
-      applyGlobalCase(idx);
+      state.index = clampI(idx - sectionStart(n), 0, data.length - 1);
+      showSectionLoading(false);
+      afterCaseChange();
     }, function () {
       showSectionLoading(false, 'That section could not be loaded. Try again.');
     });
@@ -1959,15 +1996,21 @@
     var current = scenario();
     if (!current) return;
     var g = globalIndexOf(current);
+    var globals = activeGlobals();
     var target;
-    if (state.onlySaved) {
-      var gs = savedGlobals();
-      if (!gs.length) return;
-      var p = gs.indexOf(g);
+    if (globals) {
+      var p = globals.indexOf(g);
       if (p < 0) p = 0;
-      target = gs[((p + delta) % gs.length + gs.length) % gs.length];
+      var np = p + delta;
+      /* A filtered/saved set starts and ends here: never wrap around. */
+      if (np < 0 || np >= globals.length) return;
+      target = globals[np];
     } else {
-      target = ((g + delta) % totalCases() + totalCases()) % totalCases();
+      var t = g + delta;
+      /* The full bank is continuous: the first and last cases are hard edges.
+       * Crossing a section boundary is still handled by selectCase. */
+      if (t < 0 || t >= totalCases()) return;
+      target = t;
     }
     selectCase(target);
   }

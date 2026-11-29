@@ -269,12 +269,18 @@
       function draw() {
         const k = paper === 1 ? 'p1-' + P.unit : 'p2'; let i = Math.min(P.at[k] || 0, Math.max(0, list.length - 1)); P.at[k] = i; save();
         cur = list[i]; const doneN = Object.keys(store.get('biz.written', {})).length;
-        $('#prCount').innerHTML = list.length ? `Case <b>${i + 1}</b> of ${list.length.toLocaleString('en-GB')} · ${doneN} answers marked` : '';
+        /* Paper 2's lazy bank only holds one section until loadAll() runs, so its length is not the
+           real bank size. Show the full total until the case is actually filtered. */
+        const q = (P.q || '').toLowerCase().trim();
+        const total = paper === 2 && !q && ALL && ALL.total ? ALL.total : list.length;
+        $('#prCount').innerHTML = list.length ? `Case <b>${i + 1}</b> of ${Number(total).toLocaleString('en-GB')} · ${doneN} answers marked` : '';
         $('#prCase').innerHTML = cur ? `<div class="case-box panel"><div class="case-head"><h2>${paper === 1 ? 'Section ' + esc(P.unit) + ' case ' + (i + 1) : 'Case study ' + (i + 1)}</h2><span class="code-chip">${esc(cur.scenario_id)}</span></div>${BizPractice.setHtml(cur, paper)}</div>` : '<p class="def-wait">No cases match. Try another word.</p>';
       }
-      const step = d => { const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!list.length) return; P.at[k] = d === 'r' ? Math.random() * list.length | 0 : (((P.at[k] || 0) + d) % list.length + list.length) % list.length; draw(); window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 }); };
+      const step = d => { const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!list.length) return; P.at[k] = d === 'r' ? Math.random() * list.length | 0 : Math.max(0, Math.min(list.length - 1, (P.at[k] || 0) + d)); draw(); window.scrollTo({ top: $('#prPaper').getBoundingClientRect().top + scrollY - 80 }); };
       $('.page', view).addEventListener('click', e => { const n = e.target.closest('[data-nav]'); if (n) step(n.dataset.nav === 'r' ? 'r' : +n.dataset.nav); const u = e.target.closest('#prUnit button'); if (u) { P.unit = u.dataset.v; $$('#prUnit button').forEach(b => b.classList.toggle('is-on', b === u)); filter(); draw(); } });
-      let tmr = 0; $('#prFind').addEventListener('input', e => { clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; P.at[k] = 0; filter(); draw(); }, 250); });
+      /* A lazy-bank finish calls p2Redraw(), which fires a synthetic #prFind input event. Read the
+         flag now (before the debounce) so the redraw keeps the position the navigation just set. */
+      let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!redo) P.at[k] = 0; filter(); draw(); }, 250); });
       BizPractice.wire($('#prCase'), id => { if (!cur) return; const q = cur.questions.find(x => BizPractice.qid(cur, x) === id); return q && [cur, q, paper]; }, writtenDone);
       filter(); draw();
     }).catch(() => { $('#prCase').innerHTML = `<p class="def-wait">The cases did not load. Check your connection, or try again in a moment.</p>`; });
