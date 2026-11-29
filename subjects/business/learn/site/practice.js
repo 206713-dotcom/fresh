@@ -120,6 +120,10 @@
     });
     unwireAos(layoutEl); unwireHist(layoutEl);
     layoutEl.parentNode.replaceChild(fresh, layoutEl);
+    if (window.BizExaminerPanel && typeof window.BizExaminerPanel.mount === 'function') {
+      if (epStop) { try { epStop(); } catch (e) { } epStop = null; }
+      epStop = window.BizExaminerPanel.mount(root, { find });
+    }
   }
   function notifyMarked(detail) {
     const H = window.BizHistory;
@@ -263,6 +267,7 @@
      off (marking-view owns that state); the wireAoChips teardown is retained so
      a layout rebuild can detach the old card's chip/input listeners. */
   const aoUnwires = new WeakMap();
+  let epStop = null; /* per-host cleanup for the optional examiner panel */
   function wireAos(card, find) {
     if (!card || typeof card.querySelector !== 'function' || aoUnwires.has(card)) return;
     const M = window.BizMarkingView;
@@ -312,7 +317,7 @@
     const text = draft ? draft.text : prev ? prev.answer : '';
     const hint = draft && draft.at ? `<span class="wq-draft-hint">draft saved ${hhmm(draft.at)}</span>` : `<span class="wq-draft-hint" hidden></span>`;
     return `<div class="wq panel" data-wq="${esc(id)}"><div class="wq-top"><span class="tag">Paper ${paper} · ${q.mark_value} marks</span>${timerHtml()}${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.mark_value}</span>` : ''}</div>
-      <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}
+      <p class="wq-q"><b>${esc(label)}</b> ${esc(questionText(q)).replace(/\n/g, '<br>')} <span class="mk">[${q.mark_value}]</span></p>${mv('helpChip', questionText(q))}${window.BizExaminerPanel ? '<div data-ep-slot></div>' : ''}
       <textarea rows="${q.mark_value >= 8 ? 9 : q.mark_value >= 4 ? 6 : 3}" placeholder="Write your answer here…" aria-label="Your answer">${esc(text)}</textarea>${mv('liveHtml', text)}
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><button type="button" class="chip" data-bp-clear-draft${draft ? '' : ' hidden'}>Clear draft</button>${hint}<span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5>${Object.entries(q.mark_scheme || {}).map(([k, v]) => `<p class="hm-note" style="margin:6px 0 2px"><b>${esc(k.replace(/_/g, ' ').replace(/\bmax (\d+)/, '(max $1)'))}</b></p><div class="mark-scheme">${esc([].concat(v).join('\n'))}</div>`).join('')}<details class="wr-model" style="margin-top:8px"><summary>Model answer</summary>${para(q.model_answer)}</details></div><div class="wq-result"></div>${historyHtml(id)}</div>`;
@@ -352,6 +357,10 @@
     if (root._bpAoObserver) { try { root._bpAoObserver.disconnect(); } catch (e) { } }
     root._bpAoObserver = observeAos(root, find);
     Array.prototype.forEach.call(root.querySelectorAll('[data-wq]'), card => { paintDraftHint(card); wireAos(card, find); });
+    if (window.BizExaminerPanel && typeof window.BizExaminerPanel.mount === 'function') {
+      if (epStop) { try { epStop(); } catch (e) { } }
+      epStop = window.BizExaminerPanel.mount(root, { find });
+    }
     root.addEventListener('input', e => {
       const ta = e.target && e.target.tagName === 'TEXTAREA' ? e.target : null;
       const card = ta && ta.closest && ta.closest('[data-wq]');
@@ -393,6 +402,9 @@
       try {
         await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.');
         card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = '';
+        if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
+          window.BizExaminerPanel.update(Object.assign({}, r, { questionId: card.dataset.wq }));
+        }
         const a2 = saved(); a2[card.dataset.wq] = { answer, score: r.totalScore, at: Date.now(), day: dayKey() }; store.set('biz.written', a2);
         const d2 = drafts(); delete d2[card.dataset.wq]; store.set(DRAFTS_KEY, d2);
         paintDraftHint(card);
@@ -411,6 +423,8 @@
     return () => {
       if (root._bpAoObserver) { try { root._bpAoObserver.disconnect(); } catch (e) { } root._bpAoObserver = null; }
       unwireAos(root); unwireHist(root);
+      if (epStop) { try { epStop(); } catch (e) { } epStop = null; }
+      if (window.BizExaminerPanel && typeof window.BizExaminerPanel.unmount === 'function') window.BizExaminerPanel.unmount();
     };
   }
   /* ------------------------------------------------------------------ *

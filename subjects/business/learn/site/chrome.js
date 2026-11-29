@@ -70,7 +70,10 @@
     practice: '#practice',
     paper2: '#practice/p2',
     quiz: '#quiz',
-    terms: '#terms'
+    terms: '#terms',
+    export: '#info/export',
+    sources: '#info/sources',
+    help: '#info/help'
   };
   var route = function (key, arg) { return (ROUTES[key] || '#business') + (arg == null ? '' : String(arg)); };
 
@@ -187,7 +190,11 @@
       item('Past Papers & Archive', 'Cambridge specimen papers and mark schemes', route('papers')) +
       item('My progress', 'Your evaluated answers', route('progress')) +
       item('Flashcards', 'Spaced review of every term', route('flashcards')) +
-      item('One-page sheets', 'Every topic on one page', route('sheets'));
+      item('One-page sheets', 'Every topic on one page', route('sheets')) +
+      item('Export progress', 'Download your local records as a CSV', route('export')) +
+      item('Sources & coverage', 'What is official, what is practice', route('sources')) +
+      item('Help', 'A short guide to using EcBiz', route('help')) +
+      '<a class="biz-menu-item biz-feedback" role="menuitem" data-biz-feedback="" href="https://forms.gle/6X2CAR1LkSQGRBx68" target="_blank" rel="noopener noreferrer" title="Feedback / bug report (opens in a new tab)" aria-label="Feedback / bug report — opens in a new tab"><span>💡 Feedback / bug report</span><small>Report a bug or send a suggestion ↗</small></a>';
   }
   function aiMenu() {
     return '<p class="biz-menu-note">Local WebGPU grader · Qwen 3 0.6B · ~650 MB. Model loading and marking live inside the AI marker.</p>' +

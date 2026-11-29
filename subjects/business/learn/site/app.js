@@ -4,6 +4,7 @@
    the checklist, games and progress stay in the Business app. */
 (function () {
   'use strict';
+  if (window.BizDeepLinks) window.BizDeepLinks.redirectIfNeeded();
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const { esc, md, icon } = window.Sheets;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
@@ -125,10 +126,16 @@
     } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; }
   }
   let hmHit = null;
-  async function hmWritten() { const box = $('#hmPractice'); if (!box) return; try { const LP = await loadLessonPractice(), ids = Object.keys(LP), lid = ids[Math.random() * ids.length | 0], sc = LP[lid][Math.random() * LP[lid].length | 0], q = sc.questions[Math.random() * 3 | 0] || sc.questions[0], L = LESSONS.find(x => x.num === lid); hmHit = [sc, q, 1]; box.innerHTML = `<p class="hm-q-from">Paper 1 · ${L ? 'Lesson ' + L.num + ' · ' + esc(L.title) : esc(sc.unit)}</p>` + BizPractice.caseHtml(sc, 1) + BizPractice.questionHtml(sc, q, 1); if (!box.dataset.wired) { box.dataset.wired = 1; BizPractice.wire(box, () => hmHit, writtenDone); } } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; } }
+  async function hmWritten() { const box = $('#hmPractice'); if (!box) return; try { const LP = await loadLessonPractice(), ids = Object.keys(LP), lid = ids[Math.random() * ids.length | 0], sc = LP[lid][Math.random() * LP[lid].length | 0], q = sc.questions[Math.random() * 3 | 0] || sc.questions[0], L = LESSONS.find(x => x.num === lid); hmHit = [sc, q, 1]; box.innerHTML = `<p class="hm-q-from">Paper 1 · ${L ? 'Lesson ' + L.num + ' · ' + esc(L.title) : esc(sc.unit)}</p>` + BizPractice.caseHtml(sc, 1) + BizPractice.questionHtml(sc, q, 1); if (!box.dataset.wired) { box.dataset.wired = 1; BizPractice.wire(box, () => hmHit, writtenDone); if (window.BizFlagBookmark) window.BizFlagBookmark.mount(box); } } catch (e) { box.innerHTML = '<p class="def-wait">The question did not load. Check your connection.</p>'; } }
   function hmTerm() { const g = D.glossary[Math.random() * D.glossary.length | 0]; $('#hmTerm').innerHTML = `<div class="hm-term"><span class="term-badge" aria-hidden="true">${icon('lightbulb')}</span><div><h3>${esc(g.term)}</h3><p>${esc(g.definition)}</p>${g.examAdvice ? `<p class="hm-note" style="margin-top:8px"><b>Exam advice:</b> ${esc(g.examAdvice)}</p>` : ''}</div></div>`; }
   function homeMore() {
-    const host = $('#homeMore'); if (homeBuilt) { labMount(); homeProgress(); return; } homeBuilt = true;
+    const host = $('#homeMore'); if (homeBuilt) {
+      labMount(); homeProgress();
+      if (window.BizHomeBanners && typeof window.BizHomeBanners.mount === 'function') {
+        window.BizHomeBanners.mount(host);   // idempotent: refreshes points + review count only
+      }
+      return;
+    } homeBuilt = true;
     const nConcepts = LESSONS.reduce((a, L) => a + L.raw.concepts.length, 0), nSheets = LESSONS.reduce((a, L) => a + L.sheets.length, 0);
     host.innerHTML = `
       <section class="hm-strip" aria-label="The site in numbers">${[[LESSONS.length, 'lessons'], [SECS.length, 'sections, in syllabus order'], [nConcepts, 'key ideas explained'], [D.glossary.length, 'key terms'], ['12,000', 'multiple-choice questions'], ['…', 'live models and videos']].map((f, i) => `<div><b${i === 5 ? ' id="hmVideoCount"' : ''}>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</section>
@@ -147,6 +154,9 @@
         <div class="toolrow">${TOOLS.map(t => `<a class="toolcard panel" href="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('')}</div></section>
       <section class="hm-sec"><header><p class="kicker">Six sections, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div><div class="hm-stages" id="hmStages"></div></section>
       <footer class="hm-foot"><a href="#practice">Exam practice</a><a href="#business">All sections</a><a href="#models">Live models</a><a href="#films">Videos</a><a href="#terms">Key terms</a><a href="#flashcards">Flashcards</a><a href="#quiz">Quick quiz</a><a href="#record">Your record</a>${TOOLS.map(t => `<a href="${t[0]}">${t[1]}</a>`).join('')}<a href="../../">All Fresh subjects</a></footer>`;
+    if (window.BizHomeBanners && typeof window.BizHomeBanners.mount === 'function') {
+      window.BizHomeBanners.mount(host);
+    }
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Models.clear(); labMount(); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else if (hm.dataset.hm === 's') { sheetAt++; sheetMount(); } else hmTerm(); return; }
@@ -239,9 +249,17 @@
     deckWire(view, L.cards.map(g => [g.term, g.definition]));
     $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
     loadVideos().then(V => { if (!CUR || CUR.L !== L) return; const vs = lessonVideos(V, L); $('#lessonFilms').innerHTML = vs.map(videoCard).join(''); }).catch(() => { });
-    loadLessonPractice().then(LP => { if (!CUR || CUR.L !== L) return; const sets = LP[L.num] || [], host = $('#lessonCaseBody'); if (!sets.length) { $('#lessonCase').hidden = true; return; } let at = 0; const draw = () => { host.querySelector('.lc-body').innerHTML = BizPractice.setHtml(sets[at], 1); $$('[data-lc]', host).forEach((b, i) => b.classList.toggle('is-on', i === at)); }; host.innerHTML = BizPractice.panelHtml() + `<div class="case-nav"><span class="seg">${sets.map((s, i) => `<button type="button" data-lc="${i}">Case ${i + 1}</button>`).join('')}</span></div><div class="lc-body"></div>`; cleanups.push(BizPractice.mountPanel(host)); host.addEventListener('click', e => { const b = e.target.closest('[data-lc]'); if (b) { at = +b.dataset.lc; draw(); } }); BizPractice.wire(host, id => { for (const s of sets) for (const q of s.questions) if (BizPractice.qid(s, q) === id) return [s, q, 1]; }, writtenDone); draw(); }).catch(() => { $('#lessonCaseBody').innerHTML = '<p class="def-wait">The cases did not load. Check your connection.</p>'; });
+    loadLessonPractice().then(LP => { if (!CUR || CUR.L !== L) return; const sets = LP[L.num] || [], host = $('#lessonCaseBody'); if (!sets.length) { $('#lessonCase').hidden = true; return; } let at = 0; const draw = () => { host.querySelector('.lc-body').innerHTML = BizPractice.setHtml(sets[at], 1); $$('[data-lc]', host).forEach((b, i) => b.classList.toggle('is-on', i === at)); }; host.innerHTML = BizPractice.panelHtml() + `<div class="case-nav"><span class="seg">${sets.map((s, i) => `<button type="button" data-lc="${i}">Case ${i + 1}</button>`).join('')}</span></div><div class="lc-body"></div>`; cleanups.push(BizPractice.mountPanel(host)); host.addEventListener('click', e => { const b = e.target.closest('[data-lc]'); if (b) { at = +b.dataset.lc; draw(); } }); BizPractice.wire(host, id => { for (const s of sets) for (const q of s.questions) if (BizPractice.qid(s, q) === id) return [s, q, 1]; }, writtenDone); if (window.BizFlagBookmark) cleanups.push(window.BizFlagBookmark.mount(host)); draw(); }).catch(() => { $('#lessonCaseBody').innerHTML = '<p class="def-wait">The cases did not load. Check your connection.</p>'; });
     Promise.all([loadSection(T.n)]).then(([Q]) => { if (!CUR || CUR.L !== L) return; CUR.qs = seeded(Q.filter(q => L.mcqCodes.includes(q.code)), hashNum(L.id)); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
+    if (window.BizLessonExtras) {
+      const stopLE = window.BizLessonExtras.mount(view, { mode: 'lesson', lesson: L.raw, lessonId: L.id });
+      if (typeof stopLE === 'function') cleanups.push(stopLE);
+    }
+    if (window.BizCommandCoach) {
+      const stopCC = window.BizCommandCoach.mount(view, { scope: 'lessons' });
+      if (typeof stopCC === 'function') cleanups.push(stopCC);
+    }
   }
   const videoCard = v => `<a class="vid panel" href="${watch(v)}" data-vid="${esc(v.id)}"><span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="vid-main"><small>${v.syl ? 'Syllabus point video' : 'Concept video'} · ${Math.round(v.secs / 60)} min · ${v.scenes.length} animated scenes</small><b>${esc(v.title)}</b><span>${v.goals.map(esc).join(' · ')}</span></span><span class="vid-go">Watch ${ARROW}</span></a>`;
   function moreQs() { if (!CUR) return; const box = $('#lessonQuiz'), slice = CUR.qs.slice(CUR.page * 5, CUR.page * 5 + 5); if (!slice.length) { box.insertAdjacentHTML('beforeend', '<p class="def-wait">That is every question for this part of the syllabus.</p>'); $('[data-more]', view).disabled = true; return; } if (CUR.page === 0) box.innerHTML = `<p class="hm-note" style="margin-bottom:10px">${plural(CUR.qs.length, 'question')} for this lesson. Five at a time.</p>`; box.insertAdjacentHTML('beforeend', mcqHtml(slice)); CUR.page++; }
@@ -291,6 +309,7 @@
          flag now (before the debounce) so the redraw keeps the position the navigation just set. */
       let tmr = 0; $('#prFind').addEventListener('input', e => { const redo = !!e.__p2redo; clearTimeout(tmr); tmr = setTimeout(() => { P.q = e.target.value; const k = paper === 1 ? 'p1-' + P.unit : 'p2'; if (!redo) P.at[k] = 0; filter(); draw(); }, 250); });
       BizPractice.wire($('#prCase'), id => { if (!cur) return; const q = cur.questions.find(x => BizPractice.qid(cur, x) === id); return q && [cur, q, paper]; }, writtenDone);
+      if (window.BizFlagBookmark) cleanups.push(window.BizFlagBookmark.mount($('#prCase')));
       filter(); draw();
     }).catch(() => { $('#prCase').innerHTML = `<p class="def-wait">The cases did not load. Check your connection, or try again in a moment.</p>`; });
   }
@@ -309,7 +328,7 @@
   /* Old links looked like "open=checklist&section=3"; new ones are "checklist/3". */
   const toolName = rest => /^open=/.test(rest) ? (new URLSearchParams(rest).get('open') || 'progress') : (rest.indexOf('/') > -1 ? rest.slice(0, rest.indexOf('/')) : rest);
   const TOOL_ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review' };
-  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'boss', 'focus', 'themes', 'avatar'];
+  const TOOL_NAMES = ['progress', 'checklist', 'review', 'achievements', 'mocks', 'marker', 'papers', 'quiz', 'drill', 'compare', 'sheets', 'boss', 'focus', 'themes', 'avatar', 'info', 'export', 'sources', 'help'];
   function knownTool(name) {
     if (!name) return false;
     if (name === 'pastpapers' || OLD_TOOL[name]) return true;
@@ -322,6 +341,11 @@
     if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); arg = q.get('section') || q.get('unit') || q.get('paper') || q.get('theme') || ''; }
     else { const k = rest.indexOf('/'); if (k > -1) arg = rest.slice(k + 1); }
     if (name === 'pastpapers') { vPastPapers(); return; }
+    if (window.BizInfoPages && window.BizInfoPages.isPage(name)) {
+      const stopInfo = window.BizInfoPages.mount(view, name);
+      if (typeof stopInfo === 'function') cleanups.push(stopInfo);
+      return;
+    }
     if (OLD_TOOL[name]) { location.replace(OLD_TOOL[name]); return; }
     if (!window.BizTools) { view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools']])}<p class="def-wait">The tools did not load. Reload the page to try again.</p></div>`; return; }
     const stop = (name === 'boss' && window.BizBossCanvas && typeof window.BizBossCanvas.mount === 'function')
@@ -393,6 +417,14 @@
     const rows = D.glossary.slice().sort((a, b) => a.term.localeCompare(b.term)), home = g => LESSONS.find(L => L.cards.includes(g));
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Key terms']])}<header class="page-head"><h1>Key terms</h1><p>All ${rows.length} glossary terms, with exam advice. Prefer cards? Try the <a href="#flashcards">flashcards</a>.</p></header><div class="filterbar"><input id="tmFilter" type="search" placeholder="Filter terms" aria-label="Filter key terms" autocomplete="off"><span class="hm-note" id="tmCount"></span></div><div class="def-list">${rows.map(g => { const L = home(g); return `<a class="def-item panel" href="${L ? '#' + L.id : '#terms'}" data-t="${esc((g.term + ' ' + g.definition).toLowerCase())}"><b>${esc(g.term)}</b><span>${esc(g.definition)}</span>${g.examAdvice ? `<span class="def-tip">${esc(g.examAdvice)}</span>` : ''}<i>${L ? L.num + ' · ' + esc(L.title) : esc(g.syllabusRef || g.unit || '')}</i></a>`; }).join('')}</div></div>`;
     const f = $('#tmFilter'), apply = () => { const q = f.value.trim().toLowerCase(); let n = 0; $$('.def-item', view).forEach(a => { a.hidden = !!q && !a.dataset.t.includes(q); if (!a.hidden) n++; }); $('#tmCount').textContent = `${n} ${n === 1 ? 'term' : 'terms'}`; }; f.addEventListener('input', apply); apply();
+    if (window.BizLessonExtras) {
+      const stopLE = window.BizLessonExtras.mount(view, { mode: 'glossary', glossary: true, sort: true });
+      if (typeof stopLE === 'function') cleanups.push(stopLE);
+    }
+    if (window.BizCommandCoach) {
+      const stopCC = window.BizCommandCoach.mount(view, { scope: 'terms' });
+      if (typeof stopCC === 'function') cleanups.push(stopCC);
+    }
   }
   function cardList() {
     const seen = new Set(), out = [];
@@ -452,6 +484,25 @@
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
     if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
+    else if (h === 'export' || h === 'sources' || h === 'help' || h.indexOf('info/') === 0) {
+      const page = h.indexOf('info/') === 0 ? h.slice(5) : h;
+      if (window.BizInfoPages && window.BizInfoPages.isPage(page)) {
+        const stopInfo = window.BizInfoPages.mount(view, page);
+        if (typeof stopInfo === 'function') cleanups.push(stopInfo);
+      } else v404();
+    }
+    else if (h.startsWith('video/')) {
+      const vid = decodeURIComponent(h.slice(6));
+      const stop = window.BizVideoBridge && window.BizVideoBridge.route(view, vid, {
+        postId: vid,
+        onClose: () => { location.hash = '#films'; }
+      });
+      if (typeof stop === 'function') cleanups.push(stop);
+    }
+    else if (window.BizQuizAliases && window.BizQuizAliases.isAlias(h)) {
+      const stop = window.BizQuizAliases.apply(view, { alias: h });
+      if (typeof stop === 'function') cleanups.push(stop);
+    }
     else if (h.startsWith('tool/')) { const rest = h.slice(5); if (knownTool(toolName(rest))) vTool(rest); else v404(); }
     else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else v404();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + (BY[h] ? BY[h].sec.hash : h)));
@@ -482,7 +533,14 @@
 
   /* ---------- boot: load the Business app's data, then draw ---------- */
   function fail(e) { console.error(e); dispatchEvent(new Event('fresh-science-error')); }
-  Promise.all(['lessons.json', 'one-page-sheets.json', 'revision-summaries.json', 'compare-notes-static.json', 'glossary.json', 'syllabus-static.json'].map(getJSON)).then(([lessons, sheets, rev, cmp, glossary, syl]) => {
+  const BOOT_NAMES = ['lessons', 'one-page-sheets', 'revision-summaries', 'compare-notes-static', 'glossary', 'syllabus-static'];
+  const bootData = window.BizBootLoader
+    ? window.BizBootLoader.boot(BOOT_NAMES)
+    : Promise.all(BOOT_NAMES.map(n => getJSON(n + '.json')));
+  bootData.then(([lessons, sheets, rev, cmp, glossary, syl]) => {
+    if (window.BizStorageBridge && typeof window.BizStorageBridge.migrateOnce === 'function') {
+      window.BizStorageBridge.migrateOnce();
+    }
     build({ lessons, sheets, rev, cmp, glossary, syl });
     SEARCH = LESSONS.flatMap(L => [{ L, t: L.title, k: 0 }, ...L.raw.concepts.map(c => ({ L, t: c.lead + ': ' + plain(c.text).slice(0, 90) + '…', k: 1 })), ...L.cards.map(g => ({ L, t: g.term, k: 2 }))]).map(x => ({ ...x, hay: (x.t + ' ' + x.L.num + ' ' + x.L.sec.short).toLowerCase() }));
     $('#stagePick').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}"><b>Section ${T.n}</b><i>${esc(T.short)}</i></a>`).join('');
@@ -491,6 +549,8 @@
     try {
       if (window.BizChrome && typeof window.BizChrome.mount === 'function') window.BizChrome.mount();
       if (window.BizChrome && typeof window.BizChrome.renderFooter === 'function') window.BizChrome.renderFooter();
+      if (window.BizFeedbackLink) window.BizFeedbackLink.inject();
+      if (window.BizDialogKeys) window.BizDialogKeys.mount(document, {});
     } catch (e) { }
     dispatchEvent(new Event('fresh-science-ready'));
     window.BIZ = { LESSONS, BY, SECS, loadSection, loadVideos };
