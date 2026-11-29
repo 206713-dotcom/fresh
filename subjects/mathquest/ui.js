@@ -85,7 +85,7 @@ export function chrome(route,state,saved) {
   const topbar = `
     <div class="crumb"><button type="button" class="mobile-menu icon-button" data-action="menu" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">${icon('menu')}</button>
       <span class="crumb-home">Workspace</span><span class="crumb-divider">${icon('chevron',13)}</span><strong>${navName(route)}</strong></div>
-    <div class="top-actions"><a class="fresh-home-link" href="../../" aria-label="Fresh homepage" title="Fresh homepage"><img src="../../fresh.svg" width="22" height="22" alt=""><span>Fresh home</span></a><a class="help-link" href="#website-help" data-scroll="website-help">Help</a>
+    <div class="top-actions"><a class="help-link" href="#website-help" data-scroll="website-help">Help</a>
       <a href="#profile" class="save-status ${saved ? '' : 'unsaved'}" aria-label="${saved ? 'Saved locally' : 'Saving unavailable'}. Open local profile">${icon('shield',17)}<span>${saved ? 'Saved locally' : 'Saving unavailable'}</span></a>
       <a href="#gear" class="wallet-link" aria-label="${state.wallet.coins} GIS Points, open gear shop">${coinLabel(state.wallet.coins)}</a></div>`;
   return {sidebar,topbar};

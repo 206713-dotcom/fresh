@@ -26,16 +26,21 @@ HOME_CONTACTS = """  <address class="home-contacts" id="contact" aria-labelledby
 def page(title, description, main, prefix="", script=""):
     is_home = not prefix
     brand = "Fresh"
-    logo_size = 40 if is_home else 34
-    mark = f'<img src="{prefix}fresh.svg" width="{logo_size}" height="{logo_size}" alt="">'
-    home_assets = '<link rel="stylesheet" href="home.css">\n' if is_home else ""
+    header_style = "home.css" if is_home else f"{prefix}fresh-subject-header.css?v=1"
     body = '<body class="fresh-home">' if is_home else '<body>'
     contacts = HOME_CONTACTS if is_home else ""
-    home_links = (
-        '    <a href="contacts.html">About Us &amp; Contacts</a>\n'
-        '    <a href="subjects/science.html">Science hub</a>\n'
-        if is_home else ""
-    )
+    header = """<header class="site-header">
+  <nav class="wrap topbar" aria-label="Main navigation">
+    <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="40" height="40" alt=""> Fresh</a>
+    <a href="contacts.html">About Us &amp; Contacts</a>
+    <a href="subjects/science.html">Science hub</a>
+    <a href="index.html#subjects">All subjects <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>""" if is_home else f"""<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="{prefix}" aria-label="Fresh homepage" title="Back to Fresh"><img src="{prefix}fresh-bright.svg" width="36" height="36" alt=""></a>
+  <span class="fresh-subject-title">{escape(title)}</span>
+  <a class="fresh-subject-action" href="{prefix}#subjects">All subjects</a>
+</nav>"""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -47,16 +52,12 @@ def page(title, description, main, prefix="", script=""):
 <link rel="stylesheet" href="{prefix}gis-points.css?v=3">
 <script src="{prefix}gis-points.js?v=5"></script>
 <link rel="icon" href="{prefix}fresh.svg" type="image/svg+xml">
-{home_assets}{script}
+<link rel="stylesheet" href="{header_style}">
+{script}
 </head>
 {body}
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <nav class="wrap topbar" aria-label="Main navigation">
-    <a class="brand" href="{prefix or './'}" aria-label="Fresh homepage">{mark} {brand}</a>
-{home_links}    <a href="{prefix}index.html#subjects">All subjects <span aria-hidden="true">↗</span></a>
-  </nav>
-</header>
+{header}
 <main id="main" class="wrap">{main}</main>
 <footer class="wrap footer">
   <span>{brand} · Independent IGCSE revision</span>

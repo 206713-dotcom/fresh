@@ -18,10 +18,16 @@
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="../fresh-home-link.css">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
-  <div class="shell">
+
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#home">MathQuest</a>
+</nav>
+<div class="shell">
     <button class="nav-scrim" type="button" data-action="close-menu" aria-label="Close navigation" tabindex="-1"></button>
     <aside class="sidebar" id="sidebar" aria-label="Workspace navigation"></aside>
     <div class="workspace">
@@ -42,7 +48,6 @@
   </div>
   <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="app.js?v=balanced"></script>
-<script src="../../fresh-back.js" defer></script>
+  <script type="module" src="app.js?v=subject-header"></script>
 </body>
 </html>

@@ -39,8 +39,11 @@ html.dark{
 
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-ui);font-size:14px;line-height:1.45}
+body{display:flex;flex-direction:column}
+body > .fresh-subject-bar{flex:none}
+.app{flex:1 1 auto;min-height:0}
 button{font:inherit;color:inherit}
-.app{height:100%;box-sizing:border-box;display:grid;gap:10px;
+.app{box-sizing:border-box;display:grid;gap:10px;
   grid-template-columns:244px minmax(0,1fr) 280px;grid-template-rows:auto minmax(0,1fr);
   grid-template-areas:"head head head" "pal stage insp";
   padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -256,8 +259,14 @@ ul.howto{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:c
 .back:hover{border-color:var(--muted)}
 .back svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
+<link rel="stylesheet" href="../../../../../fresh-subject-header.css?v=1">
 </head><body>
 
+
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <span class="fresh-subject-title">Chem Lab Bench</span>
+</nav>
 <div class="app">
   <header>
     <div class="brand"><a class="back" href="../#start" title="Back to Quilio Chemistry"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Quilio</a><h1>Chem Lab Bench</h1><span>IGCSE apparatus · infinite workspace</span></div>

@@ -1,0 +1,67 @@
+:root { --fresh-subject-bar-height: 54px; }
+.fresh-subject-bar {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(44px, 1fr);
+  align-items: center;
+  width: 100%;
+  min-height: var(--fresh-subject-bar-height);
+  padding: 4px clamp(8px, 2vw, 24px);
+  border-bottom: 1px solid #cdddcf;
+  color: #203e32;
+  background: #f7faef;
+  font-family: system-ui, sans-serif;
+  line-height: 1.2;
+}
+.fresh-subject-bar .fresh-subject-logo {
+  display: grid;
+  place-items: center;
+  justify-self: start;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.fresh-subject-bar .fresh-subject-logo img { display: block; width: 36px; height: 36px; }
+.fresh-subject-bar .fresh-subject-logo:hover img { box-shadow: 0 0 0 2px #55744a; border-radius: 9px; }
+.fresh-subject-bar .fresh-subject-title {
+  grid-column: 2;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: 4px;
+  color: inherit;
+  font: 750 clamp(.93rem, 2vw, 1.23rem)/1.15 system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.fresh-subject-bar .fresh-subject-action {
+  grid-column: 3;
+  justify-self: end;
+  max-width: 100%;
+  color: inherit;
+  font-size: .8rem;
+  font-weight: 650;
+  text-align: right;
+}
+.fresh-subject-bar a:focus-visible { outline: 2px solid #234e41; outline-offset: 2px; }
+.fresh-subject-bar a.fresh-subject-title:hover { text-decoration: underline; }
+
+/* The science apps have separate full-screen entrances. */
+body.locked > .fresh-subject-course,
+body:has(> #start:not([hidden])) > .fresh-subject-course,
+body:has(> #gate:not([hidden], .gone)) > .fresh-subject-course { display: none; }
+#start > .fresh-subject-bar + .hero {
+  min-height: calc(100vh - var(--fresh-subject-bar-height));
+  min-height: calc(100svh - var(--fresh-subject-bar-height));
+}
+#gate > .fresh-subject-bar { z-index: 4; }
+#gate:is([hidden], .gone) > .fresh-subject-bar { display: none; }
+#gate .fresh-subject-bar .gate-sound { position: static; justify-self: end; margin: 0; }
+
+@media (max-width: 480px) {
+  .fresh-subject-bar { grid-template-columns: minmax(44px, 1fr) minmax(0, 2.5fr) minmax(44px, 1fr); }
+}
+@media print {
+  .fresh-subject-bar { display: none !important; }
+}
