@@ -495,37 +495,70 @@ function renderFlashcards() {
   const { field: jumpField, select: jumpSelect } = topicSelector([], 'Jump to a card');
   const filters = element('div', '', 'history-study-filters');
   filters.append(field, sectionField);
-  const panel = element('section', '', 'history-card history-study-panel');
+  const panel = element('section', '', 'history-card history-study-panel history-flashcard-panel');
+  const deckHeader = element('div', '', 'history-flashcard-deck-header');
   const position = element('p');
   position.setAttribute('role', 'status');
-  const sectionTitle = element('p', '', 'history-study-label');
-  const prompt = element('h3');
-  const answer = element('div');
+  const sectionTitle = element('p', '', 'history-flashcard-section');
+  const meter = element('progress', '', 'history-flashcard-progress');
+  meter.setAttribute('aria-label', 'Position in deck');
+  deckHeader.append(sectionTitle, position);
+
+  const card = action('', () => showAnswer(card.dataset.side !== 'answer', true));
+  card.className = 'history-flashcard';
+  const turn = element('span', '', 'history-flashcard-turn');
+  const prompt = element('span', '', 'history-flashcard-text');
+  prompt.id = 'history-flashcard-question';
+  const answer = element('span', '', 'history-flashcard-answer');
   answer.id = 'history-flashcard-answer';
-  const controls = element('div', '', 'history-section-links');
+  const front = createFace('Question', prompt, 'Flip to answer', 'front');
+  const back = createFace('Answer', answer, 'Flip to question', 'back');
+  turn.append(front, back);
+  card.append(turn);
+  const announcement = element('p', '', 'history-flashcard-announcement');
+  announcement.setAttribute('role', 'status');
+
+  const controls = element('div', '', 'history-flashcard-controls');
   const related = element('div', '', 'history-study-related');
   let facts = [];
   let index = 0;
-  const previous = action('Previous', () => move(-1));
-  const next = action('Next', () => move(1));
-  const flip = action('Show answer', () => {
-    answer.hidden = !answer.hidden;
-    flip.textContent = answer.hidden ? 'Show answer' : 'Hide answer';
-    flip.setAttribute('aria-expanded', String(!answer.hidden));
-  });
-  flip.setAttribute('aria-controls', answer.id);
-  controls.append(previous, flip, next);
-  panel.append(position, sectionTitle, prompt, answer, controls, jumpField);
+  const previous = action('Previous', () => move(-1, previous));
+  const next = action('Next', () => move(1, next));
+  controls.append(previous, next);
+  panel.append(deckHeader, meter, card, announcement, controls, jumpField);
+
+  function createFace(title, content, hint, side) {
+    const face = element('span', '', 'history-flashcard-face history-flashcard-' + side);
+    const cue = element('span', '', 'history-flashcard-cue');
+    cue.setAttribute('aria-hidden', 'true');
+    cue.append(element('span', '↻', 'history-flashcard-cue-icon'), element('span', hint));
+    face.append(element('span', title, 'history-flashcard-side'), content, cue);
+    return face;
+  }
+
+  function showAnswer(flipped, animate = false) {
+    card.classList.toggle('history-flashcard-animate', animate);
+    card.dataset.side = flipped ? 'answer' : 'question';
+    card.setAttribute('aria-label', flipped ? 'Flip to question' : 'Flip to answer');
+    card.setAttribute('aria-describedby', flipped ? answer.id : prompt.id);
+    front.setAttribute('aria-hidden', String(flipped));
+    back.setAttribute('aria-hidden', String(!flipped));
+    const current = facts[index];
+    announcement.textContent = !animate ? '' : flipped
+      ? 'Answer: ' + current.answer + '. ' + current.explanation
+      : 'Question: ' + current.prompt;
+  }
 
   function renderCard() {
     const fact = facts[index];
     position.textContent = 'Card ' + (index + 1) + ' of ' + facts.length;
     sectionTitle.textContent = fact.title;
+    meter.max = facts.length;
+    meter.value = index + 1;
     prompt.textContent = fact.prompt;
-    answer.replaceChildren(element('strong', fact.answer), element('p', fact.explanation));
-    answer.hidden = true;
-    flip.textContent = 'Show answer';
-    flip.setAttribute('aria-expanded', 'false');
+    answer.replaceChildren(element('strong', fact.answer, 'history-flashcard-text'),
+      element('span', fact.explanation, 'history-flashcard-explanation'));
+    showAnswer(false);
     jumpSelect.value = String(index);
     previous.disabled = index === 0;
     next.disabled = index === facts.length - 1;
@@ -535,12 +568,12 @@ function renderFlashcards() {
     return state.flashcardProgress[select.value] ??= { section: 'all', cards: {} };
   }
 
-  function move(offset) {
+  function move(offset, control) {
     index += offset;
     progress().cards[sectionSelect.value] = index;
     renderCard();
     save();
-    if ((next.disabled && offset > 0) || (previous.disabled && offset < 0)) flip.focus();
+    if (control?.disabled) card.focus();
   }
 
   function loadSection() {
