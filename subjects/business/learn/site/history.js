@@ -46,6 +46,12 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   };
 
+  /* Tell chrome.js to refresh its review badge after any recorded attempt/override.
+     events.js is a separate optional helper; stay a no-op if it is not loaded. */
+  function notifyHistoryChanged() {
+    try { if (window.BizEvents && typeof window.BizEvents.historyChanged === 'function') window.BizEvents.historyChanged(); } catch (e) { }
+  }
+
   /* ---------- entry shape ----------
      { id, paper, marks, answer, total, ao, feedback, strengths, improvements,
        level, model, elapsed, at, source, override: null | { total, reason, note, at } }
@@ -101,6 +107,7 @@
     all.push(e);
     if (all.length > CAP) all.splice(0, all.length - CAP);
     store.set(KEY, all);
+    notifyHistoryChanged();
     return e;
   }
   function forQuestion(id) {
