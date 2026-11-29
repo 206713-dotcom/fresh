@@ -39,6 +39,7 @@ const ecbizMarking = (() => {
   let nextId = 0;
 
   async function withTextMarker(operation) {
+    if (window.EconPractice) return window.EconPractice.withMarker(operation);
     const marker = await import(trainedMarkerURL);
     try {
       return await operation(marker);
@@ -52,8 +53,8 @@ const ecbizMarking = (() => {
     if (!image) {
       const progress = message => {
         if (question) {
-          status.hidden = false;
-          status.textContent = message;
+          if (status) status.hidden = false;
+          if (status) status.textContent = message;
         }
         report?.(message);
       };
@@ -62,8 +63,8 @@ const ecbizMarking = (() => {
         return await withTextMarker(marker => marker.evaluate(question, answer, progress));
       } finally {
         if (question) {
-          status.hidden = true;
-          status.textContent = '';
+          if (status) status.hidden = true;
+          if (status) status.textContent = '';
         }
       }
     }
@@ -84,11 +85,11 @@ const ecbizMarking = (() => {
       };
       worker.onmessageerror = () => task?.reject(new Error('The local marker returned an unreadable result. Try again.'));
     }
-    status.hidden = false;
+    if (status) status.hidden = false;
     let stage = question ? 'Starting the on-device marker…' : 'Preparing model download…';
     function showProgress(message) {
       stage = message;
-      status.textContent = message;
+      if (status) status.textContent = message;
       report?.(message);
     }
     showProgress(stage);
@@ -136,8 +137,8 @@ const ecbizMarking = (() => {
       throw error;
     } finally {
       task = undefined;
-      status.hidden = true;
-      status.textContent = '';
+      if (status) status.hidden = true;
+      if (status) status.textContent = '';
     }
   }
 
@@ -201,10 +202,12 @@ const ecbizMarking = (() => {
   }
 
   const download = document.querySelector('#marking-download-start');
-  const downloadDialog = download.closest('dialog');
+  const downloadDialog = download?.closest('dialog');
   const downloadStatus = document.querySelector('#marking-download-status');
-  download.disabled = false;
-  downloadStatus.textContent = '';
+  if (download && downloadStatus) {
+    download.disabled = false;
+    downloadStatus.textContent = '';
+  }
 
   function showMarkingReady() {
     download.setAttribute('aria-disabled', 'true');
@@ -213,10 +216,10 @@ const ecbizMarking = (() => {
     showEconomicsModelState('ready');
   }
 
-  if (!globalThis.WebAssembly || typeof Worker !== 'function') {
+  if (download && (!globalThis.WebAssembly || typeof Worker !== 'function')) {
     download.setAttribute('aria-disabled', 'true');
     downloadStatus.textContent = 'This browser doesn’t support on-device marking.';
-  } else {
+  } else if (download) {
     download.onclick = async () => {
       if (download.getAttribute('aria-disabled') === 'true') return;
       download.setAttribute('aria-disabled', 'true');

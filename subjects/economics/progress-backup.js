@@ -130,6 +130,8 @@ function exportBackup() {
     const value=key.startsWith('ecbiz-economics-flashcard-')?raw:JSON.parse(raw);
     if(validate(value))entries[key]=value;
   }
+  const answers=readPracticeAnswers();
+  if(Object.keys(answers).length && backupValidator(practice)(answers))entries[practice]=answers;
   if(!Object.keys(entries).length)throw new Error('Complete some Economics practice to create a backup.');
   const file=new Blob([JSON.stringify({format:schema,version:1,created:new Date().toISOString(),entries})],{type:'application/json'});
   const url=URL.createObjectURL(file), anchor=document.createElement('a');

@@ -7,7 +7,6 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar'), startEl = $('#start');
-  const APP = '../economics.html', GAMES = '../economics-games.html';
   const done = new Set(store.get('econ.done', []));
   const stats = store.get('econ.stats', { c: 0, cr: 0 });
   const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -104,7 +103,8 @@
         for (const file of ['study.js?v=20261106-credit-points', 'practice-2027.js?v=study-improvements', 'exam-practice.js?v=1', 'structured-practice.js?v=1']) {
           await loadQuestionScript(file);
         }
-        return [...questions, ...examPracticeQuestions];
+        questions.push(...examPracticeQuestions);
+        return questions;
       })().catch(error => {
         qbank = undefined;
         throw error;
@@ -220,7 +220,7 @@
       const lab = e.target.closest('[data-lab]'); if (lab) { homeDiagram(BY[lab.dataset.lab]); return; }
       const example = e.target.closest('[data-example]'); if (example) { homeExample(BY[example.dataset.example]); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else hmTerm(); return; }
-      const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo, ok = pick === q.answer; $$('#hmQ .opts button').forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('#hmQ .fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || '')}`; if (ok) points(3, 'Correct quiz answer', 'question:' + q.id); }
+      const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo, ok = pick === q.answer; EconPractice.saveAttempt(q.id, String(pick), Number(ok)); $$('#hmQ .opts button').forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('#hmQ .fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || '')}`; if (ok) points(3, 'Correct quiz answer', 'question:' + q.id); }
     });
     $('#hmPractice').insertAdjacentHTML('beforebegin', EconPractice.panelHtml()); EconPractice.mountPanel($('.hm-practice')); hmWritten();
     homeDiagram(featuredDiagrams[0]);
@@ -279,7 +279,7 @@
         ${pts.length ? `${H('Key points')}<div class="kp-grid">${pts.map(p => `<div class="kp"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>` : ''}
         ${worked ? `${H(worked[0])}<div class="call exam"><span class="lbl">Worked example</span>${rich(worked[1], L, used)}</div>` : ''}
       </div>
-      ${cards.length ? `<section class="block"><h2>Flashcards</h2><p class="sub">Say the answer out loud, then flip the card.</p>${deckHtml(cards)}</section>` : ''}
+      ${cards.length ? `<section class="block" id="lesson-flashcards"><h2>Flashcards</h2><p class="sub">Say the answer out loud, then flip the card.</p>${deckHtml(cards)}</section>` : ''}
       <section class="block"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Economics question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a></div></section>
       <section class="block" id="lessonWrittenBlock"><h2>Exam practice</h2><p class="sub">Written exam questions for this part of the syllabus. Answer here and the local AI marks it against the Cambridge mark scheme.</p><div id="lessonWritten"><p class="def-wait">Loading questions…</p></div></section>
       <div class="done-row"><p>${isDone ? 'Lesson complete' : ''}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
@@ -298,23 +298,34 @@
     const ok = pick === q.answer; stats.c++; if (ok) stats.cr++; store.set('econ.stats', stats);
     $$('.opts button', qEl).forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
     const fb = $('.fb', qEl); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || q.scheme || '')}`;
+    EconPractice.saveAttempt(q.id, String(pick), Number(ok));
     if (ok) points(3, 'Correct quiz answer', 'question:' + q.id);
   }
 
   function writtenDone(q, r) { if (r && r.score > 0) points(5, 'Written answer marked', 'econ-written:' + q.id); }
-  function vPractice() {
+  function vPractice([preset, value] = []) {
     document.title = 'Exam practice · EcBiz Economics';
     const P = Object.assign({ mode: 'w', c: 0, topic: '', marks: 0 }, store.get('econ.pr', {}));
+    let selectedId = preset === 'question' ? value : '';
     view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Exam practice</h1></header>
       <div id="prAi"></div>
       <div class="quiz-top pr-top"><span class="seg" id="prMode"><button type="button" data-v="w">Written · Paper 2</button><button type="button" data-v="m">Multiple choice · Paper 1</button></span><span class="quiz-score" id="prCount"></span></div>
       <div class="quiz-top"><span class="seg" id="prCh">${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}">Ch ${T.n}</button>`).join('')}</span><select id="prTopic" class="pr-select" aria-label="Topic"></select><span class="seg" id="prMarks"></span></div>
-      <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-test">Full mock papers in the workspace ${ARROW}</a></div></div>`;
+      <button type="button" class="chip" id="prClearQuestion" hidden>Show all questions on this topic</button>
+      <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-test">Mock exams ${ARROW}</a></div></div>`;
     $('#prAi').innerHTML = EconPractice.panelHtml(); cleanups.push(EconPractice.mountPanel($('#prAi')));
     const questionList = $('#prList');
     loadQuestions().then(Q => {
       if (!questionList.isConnected) return;
       const W = WRITTEN(Q), M = MCQ(Q); let list = [], page = 0;
+      const match = selectedId ? Q.find(q => q.id === selectedId)
+        : ['topic', 'followup'].includes(preset) ? Q.find(q => q.topic === value) : null;
+      if (match) Object.assign(P, { c: match.c, topic: match.topic, marks: 0 });
+      if (match && selectedId) P.mode = match.options ? 'm' : 'w';
+      if (match && preset === 'followup') P.mode = 'm';
+      if (!match && selectedId) selectedId = '';
+      if (/^[0-5]$/.test(preset)) Object.assign(P, { c: Number(preset), topic: '', marks: 0 });
+      if (preset === 'mcq' || preset === 'structured') Object.assign(P, { mode: preset === 'mcq' ? 'm' : 'w', topic: '', marks: 0 });
       const save = () => store.set('econ.pr', P);
       const topics = () => [...new Map((P.mode === 'w' ? W : M).filter(q => q.c === P.c).map(q => [q.topic, q.topicName || q.chapter])).entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
       function draw() {
@@ -322,17 +333,23 @@
         const ts = topics(); if (P.topic && !ts.some(t => t[0] === P.topic)) P.topic = '';
         $('#prTopic').innerHTML = `<option value="">All topics in Chapter ${P.c + 1}</option>` + ts.map(([t, n]) => `<option value="${esc(t)}"${t === P.topic ? ' selected' : ''}>${esc(t)} ${esc(n)}</option>`).join('');
         $('#prMarks').hidden = P.mode !== 'w'; $('#prMarks').innerHTML = [[0, 'All marks'], [2, '2 marks'], [4, '4 marks'], [6, '6 marks'], [8, '8 marks']].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === P.marks ? 'is-on' : ''}">${t}</button>`).join('');
-        list = (P.mode === 'w' ? W : M).filter(q => q.c === P.c && (!P.topic || q.topic === P.topic) && (P.mode !== 'w' || !P.marks || q.marks === P.marks));
+        list = (P.mode === 'w' ? W : M).filter(q => q.c === P.c && (!P.topic || q.topic === P.topic) && (P.mode !== 'w' || !P.marks || q.marks === P.marks) && (!selectedId || q.id === selectedId));
         if (P.mode === 'w') list.sort((a, b) => a.topic.localeCompare(b.topic, undefined, { numeric: true }) || a.marks - b.marks);
-        const doneW = Object.keys(store.get('econ.written', {})).length;
+        const saved = EconPractice.saved();
+        if (preset === 'followup' && P.mode === 'm' && P.topic === value) {
+          list.sort((a, b) => Number(!!saved[a.id]?.answer) - Number(!!saved[b.id]?.answer));
+        }
+        const doneW = W.filter(q => saved[q.id]?.answer).length;
+        $('#prClearQuestion').hidden = !selectedId;
         $('#prCount').innerHTML = P.mode === 'w' ? `${list.length} questions · <b>${doneW}</b> of ${W.length} answered` : `${list.length} questions`;
         page = 0; $('#prList').innerHTML = ''; more(); save();
       }
       function more() { const slice = list.slice(page * 10, page * 10 + 10); if (!page && !slice.length) $('#prList').innerHTML = '<p class="def-wait">No questions match. Try another topic.</p>'; $('#prList').insertAdjacentHTML('beforeend', P.mode === 'w' ? slice.map((q, k) => EconPractice.cardHtml(q, page * 10 + k + 1)).join('') : `<div class="quiz">${mcqHtml(slice)}</div>`); page++; $('#prMore').hidden = page * 10 >= list.length; }
-      $('#prMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; P.mode = b.dataset.v; P.topic = ''; draw(); });
-      $('#prCh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; P.c = +b.dataset.v; P.topic = ''; draw(); });
-      $('#prMarks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; P.marks = +b.dataset.v; draw(); });
-      $('#prTopic').addEventListener('change', e => { P.topic = e.target.value; draw(); });
+      $('#prClearQuestion').onclick = () => { selectedId = ''; draw(); };
+      $('#prMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; selectedId = ''; P.mode = b.dataset.v; P.topic = ''; draw(); });
+      $('#prCh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; selectedId = ''; P.c = +b.dataset.v; P.topic = ''; draw(); });
+      $('#prMarks').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; selectedId = ''; P.marks = +b.dataset.v; draw(); });
+      $('#prTopic').addEventListener('change', e => { selectedId = ''; P.topic = e.target.value; draw(); });
       $('#prMore').addEventListener('click', more);
       EconPractice.wire($('#prList'), qid => W.find(x => x.id === qid), writtenDone);
       $('#prList').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = M.find(x => x.id === qEl.dataset.qid); if (q) answer(qEl, q, +o.dataset.o); });
@@ -340,35 +357,49 @@
     }).catch(() => { questionList.innerHTML = '<p class="def-wait">The question bank did not load. Check your connection.</p>'; });
   }
 
-  /* ---------- tools from the old workspace, running inside this site ---------- */
+  /* ---------- revision tools ---------- */
   const TOOLBOX = [
     ['Your progress', [['progress', 'My progress', 'Marks, saved answers, weak topics and mock history.', 1], ['revision-checklist', 'Syllabus checklist', 'Rate every syllabus point and see what to revise next.', 1], ['flashcard-review', 'Flashcard review', 'Spaced review of every deck with ratings.', 0]]],
-    ['Revision tools', [['revision', 'Revision tools', 'All the revision tools in one place.', 1], ['revision-topics', 'Topic notes and quizzes', 'Read a summary, then answer questions on it.', 0], ['revision-diagrams', 'Diagram practice', 'Label axes, shift curves and mark the changes.', 1], ['revision-examples', 'Compare sample answers', 'See how written answers earn their marks.', 0]]],
-    ['Exams', [['revision-test', 'Test builder and mocks', 'Build a custom test or sit a full original mock.', 1], ['revision-papers', 'Past papers', 'Cambridge past papers and specimen materials.', 1], ['revision-corrections', 'Mock corrections', 'Review missed marks and redo answers.', 0], ['revision-mistakes', 'Mistakes log', 'Retry the questions you missed.', 0], ['revision-writing', 'Written-answer review', 'Get a mark and feedback for any answer you write.', 0]]],
-    ['Reference', [['sources', 'Sources & coverage', 'Syllabus and sources used for the EcBiz material.', 0]]],
+    ['Revision tools', [['revision', 'Revision tools', 'All the revision tools in one place.', 1], ['revision-topics', 'Topic notes and quizzes', 'Read a summary, then answer questions on it.', 0], ['revision-review', 'Study queue', 'Recall a topic and review questions.', 0], ['revision-diagrams', 'Diagram practice', 'Label axes, shift curves and mark the changes.', 1], ['revision-examples', 'Compare sample answers', 'See how written answers earn their marks.', 0]]],
+    ['Exams', [['revision-test', 'Mock exams', 'Build a custom test or sit a full original mock.', 1], ['revision-papers', 'Past papers', 'Cambridge past papers and specimen materials.', 1], ['revision-history', 'Mock history', 'Review completed papers and scores.', 0], ['revision-corrections', 'Mock corrections', 'Review missed marks and redo answers.', 0], ['revision-mistakes', 'Mistakes log', 'Retry the questions you missed.', 0], ['revision-writing', 'Written-answer review', 'Get a mark and feedback for any answer you write.', 0]]],
+    ['Reference', [['sources', 'Sources & coverage', 'Syllabus and sources used for the EcBiz material.', 0], ['syllabus', 'Syllabus coverage', 'Find lessons by syllabus requirement.', 0]]],
     ['Games', [['games', 'Economics games', 'Revision games, missions and a campaign.', 1]]],
   ];
-  const toolSrc = rest => rest === 'games' || rest.startsWith('games') ? '../economics-games.html#games' : '../economics.html#' + rest;
   const toolInfo = rest => TOOLBOX.flatMap(g => g[1]).find(t => rest === t[0] || rest.startsWith(t[0] + '&') || rest.startsWith(t[0] + '/')) || null;
   function vTools() {
     document.title = 'Tools · EcBiz Economics';
     view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Tools']])}<header class="page-head"><h1>Tools</h1></header>
       ${TOOLBOX.map(([g, ts]) => `<section class="tool-group"><h2>${esc(g)}</h2><div class="toolrow">${ts.map(t => `<a class="toolcard panel" href="#tool/${t[0]}"><b>${esc(t[1])}</b><span>${esc(t[2])}</span></a>`).join('')}</div></section>`).join('')}</div>`;
   }
-  let toolFrame = null;
   function vTool(rest) {
-    const t = toolInfo(rest) || [rest, 'Tool', ''];
-    document.title = `${t[1]} · EcBiz Economics`;
-    view.innerHTML = `<div class="page tool-page">${crumbs([['#economics', 'Lessons'], ['#tools', 'Tools'], ['', t[1]]])}<div class="tool-head"><h1>${esc(t[1])}</h1><div class="tool-jump">${TOOLBOX.flatMap(g => g[1]).filter(x => x[3]).map(x => `<a class="chip${x === t ? ' is-on' : ''}" href="#tool/${x[0]}">${esc(x[1])}</a>`).join('')}</div></div><div class="tool-wrap panel"><iframe class="tool-frame" src="${esc(toolSrc(rest))}" title="${esc(t[1])}" allow="autoplay; fullscreen; clipboard-write"></iframe></div></div>`;
-    toolFrame = $('.tool-frame', view);
-  }
-  addEventListener('message', e => {
-    if (e.origin !== location.origin || !e.data) return;
-    if (e.data.type === 'fresh-embed-nav' && toolFrame && e.source === toolFrame.contentWindow) {
-      const h = e.data.site === 'games' ? '#tool/games' : '#tool/' + (decodeURIComponent((e.data.hash || '').slice(1)) || 'progress');
-      if (h && location.hash !== h) { try { history.replaceState(null, '', h); } catch (er) { } updateNavigation(h.slice(1)); const t = toolInfo(h.slice(6)); if (t) { document.title = `${t[1]} · EcBiz Economics`; const h1 = $('.tool-head h1', view); if (h1) h1.textContent = t[1]; $$('.tool-jump a', view).forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#tool/' + t[0])); } }
+    const [page] = rest.split('/');
+    const title = toolInfo(rest)?.[1] || 'Revision tools';
+    document.title = title + ' · EcBiz Economics';
+    view.innerHTML = `<div class="page tool-page">${crumbs([['#tools', 'Tools'], ['', title]])}
+      <div class="native-tool">
+        ${EconTools.usesMarker.has(page) ? '<div data-tool-marking></div>' : ''}
+        <section data-tool-content aria-busy="true"><p class="def-wait" role="status">Loading ${esc(title.toLowerCase())}…</p></section>
+      </div></div>`;
+    const host = $('[data-tool-content]', view);
+    const markerPanel = $('[data-tool-marking]', view);
+    if (markerPanel) {
+      markerPanel.innerHTML = EconPractice.panelHtml();
+      cleanups.push(EconPractice.mountPanel(markerPanel));
     }
-  });
+    function open() {
+      host.setAttribute('aria-busy', 'true');
+      EconTools.mount(host, rest, loadQuestions).then(() => {
+        host.removeAttribute('aria-busy');
+      }).catch(error => {
+        if (!host.isConnected) return;
+        console.error('Could not open Economics tool', rest, error);
+        host.removeAttribute('aria-busy');
+        host.innerHTML = '<p role="alert">This tool could not load.</p><button class="btn small" type="button">Try again</button>';
+        host.querySelector('button').onclick = open;
+      });
+    }
+    open();
+  }
   function vDiagrams() {
     document.title = 'Diagrams · EcBiz Economics';
     view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Diagrams']])}<header class="page-head"><h1>Diagrams</h1><a class="chip" href="#tool/revision-diagrams">Diagram practice ${ARROW}</a></header><nav class="lm-pick panel" aria-label="Choose a lesson diagram"><div class="lm-list">${DIAGRAMS.map(L => `<button type="button" class="chip" data-jump="diagram-${L.id}">${esc(L.title)}</button>`).join('')}</div></nav>${DIAGRAMS.map(L => `<section class="sim-item notes" id="diagram-${L.id}"><h2>${esc(L.title)}</h2>${figures(L.num, 'gallery').join('')}<p class="hm-note"><a href="#${L.id}">Open lesson ${ARROW}</a></p></section>`).join('')}</div>`;
@@ -426,7 +457,8 @@
   const navLinks = $$('.course-links a', bar);
   function updateNavigation(h) {
     const target = !h || h === 'enter' ? 'start'
-      : TOP[h] || BY[h] ? 'economics'
+      : TOP[h] || BY[h.split('/')[0]] ? 'economics'
+      : h.startsWith('practice/') ? 'practice'
       : h.startsWith('tool/') ? 'tool/' + h.slice(5).split(/[&/]/)[0] : h;
     const current = navLinks.find(link => link.hash === '#' + target)
       || navLinks.find(link => link.hash === '#' + (h.startsWith('tool/') ? 'tools' : 'economics'));
@@ -451,16 +483,22 @@
   });
 
   function route() {
-    const h = decodeURIComponent(location.hash.slice(1));
-    cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; toolFrame = null; closeSearch(); closeTerm();
-    if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
+    let hash = location.hash.slice(1);
+    try { hash = decodeURIComponent(hash); } catch {}
+    const h = EcBizRoutes.canonical(hash);
+    const [page, ...params] = h.split('/');
+    if (hash && h !== hash) history.replaceState(null, '', '#' + h);
+    cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
     more.open = false;
     updateNavigation(h);
     window.scrollTo(0, 0);
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
-    if (h === 'economics') vBoard(); else if (h === 'models') vDiagrams(); else if (h === 'films') vExamples(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
-    else if (TOP[h]) vChapter(TOP[h]); else if (BY[h]) vLesson(BY[h]); else vBoard();
+    if (h === 'economics') vBoard(); else if (h === 'models') vDiagrams(); else if (h === 'films') vExamples(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (page === 'practice') vPractice(params); else if (h === 'tools') vTools(); else if (h.startsWith('tool/')) vTool(h.slice(5));
+    else if (TOP[h]) vChapter(TOP[h]); else if (BY[page]) {
+      vLesson(BY[page]);
+      if (params[0] === 'cards') $('#lesson-flashcards')?.scrollIntoView({ block: 'start' });
+    } else vBoard();
 
   }
 

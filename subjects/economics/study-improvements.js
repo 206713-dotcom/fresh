@@ -253,7 +253,7 @@ function answerComparisons(id) {
   const examples = markedAnswerExamples.filter(example => ![2,4,6,8].includes(marks) || example.marks === marks);
   const filters = [0,2,4,6,8].map(value => {
     const href = '#revision-examples' + (value ? '/' + value : '');
-    return '<a class="button" href="' + href + '"' + (location.hash === href ? ' aria-current="page"' : '') +
+    return '<a class="button" href="' + href + '"' + (location.hash === '#' + EcBizRoutes.canonical(href.slice(1)) ? ' aria-current="page"' : '') +
       '>' + (value ? value + ' marks' : 'All examples') + '</a>';
   }).join('');
   const examplesHtml = examples.map(example => '<article class="panel fx-answer-example"><p class="eyebrow">' + escapeHtml(example.topic) +
