@@ -123,8 +123,11 @@
   /* ------------------------------------------------- merged video catalogues */
   var catalog = null;
   function fetchJson(name) {
-    if (window.LearnData && typeof window.LearnData.load === 'function') return window.LearnData.load(name);
-    return fetch('../data/' + name + '.json').then(function (r) {
+    /* LearnData.load() takes a bare name and appends .json / .json.gz itself.
+       Callers here pass names that already end in .json, so strip it first. */
+    var bare = String(name || '').replace(/\.json$/, '');
+    if (window.LearnData && typeof window.LearnData.load === 'function') return window.LearnData.load(bare);
+    return fetch('../data/' + bare + '.json').then(function (r) {
       if (!r.ok) throw new Error(name + ' ' + r.status);
       return r.json();
     });

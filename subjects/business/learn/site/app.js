@@ -341,6 +341,18 @@
     if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); arg = q.get('section') || q.get('unit') || q.get('paper') || q.get('theme') || ''; }
     else { const k = rest.indexOf('/'); if (k > -1) arg = rest.slice(k + 1); }
     if (name === 'pastpapers') { vPastPapers(); return; }
+    if (name === 'themes' && window.BizThemeShop && typeof window.BizThemeShop.mount === 'function') {
+      document.title = 'Site themes · EcBiz Business';
+      const stop = window.BizThemeShop.mount(view);
+      if (typeof stop === 'function') cleanups.push(stop);
+      return;
+    }
+    if (name === 'avatar' && window.BizAvatarStudio && typeof window.BizAvatarStudio.mount === 'function') {
+      document.title = 'Avatar studio · EcBiz Business';
+      const stop = window.BizAvatarStudio.mount(view);
+      if (typeof stop === 'function') cleanups.push(stop);
+      return;
+    }
     if (window.BizInfoPages && window.BizInfoPages.isPage(name)) {
       const stopInfo = window.BizInfoPages.mount(view, name);
       if (typeof stopInfo === 'function') cleanups.push(stopInfo);
