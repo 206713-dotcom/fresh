@@ -494,11 +494,11 @@ $$\mathrm{CH_2{=}CH_2 + Br_2 \rightarrow CH_2BrCH_2Br}$$
 ethene + bromine → 1,2-dibromoethane
 
 !mol Bromine adds across the double bond
-H       H                 H   H
- \     /                  |   |
+H       H                     H   H
+ \     /                      |   |
   C = C   +  Br - Br  ->  H - C - C - H
- /     \                  |   |
-H       H                 Br  Br
+ /     \                      |   |
+H       H                     Br  Br
 !end
 
 This is the reaction in the test for unsaturation: the bromine is used up, so its colour disappears.
@@ -709,8 +709,8 @@ $$\mathrm{CH_3COOH + CH_3CH_2OH \rightleftharpoons CH_3COOCH_2CH_3 + H_2O}$$
 ethanoic acid + ethanol ⇌ ethyl ethanoate + water
 
 !mol Making ethyl ethanoate: water is lost from between the two molecules
-    H   O               H   H
-    |   ||              |   |
+    H   O                   H   H
+    |   ||                  |   |
 H - C - C - O - H + H - O - C - C - H
     |                       |   |
     H                       H   H
