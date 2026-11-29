@@ -33,19 +33,19 @@ const timedTopics = {
   hullabaloo: {
     title: "Hullabaloo in the Guava Orchard",
     questions: [
-      {skill:"Character and setting",prompt:"How does Kiran Desai make Sampath’s move to the orchard seem both liberating and complicated?",hint:"Contrast his earlier life in Shahkot with his life in the tree. Consider how visitors and publicity change the meaning of the orchard."},
-      {skill:"Satire and characterisation",prompt:"How does Desai use the townspeople’s responses to Sampath to satirise the way reputations are made?",hint:"Select moments when people interpret his behaviour or words as signs of wisdom. Explain how the difference between their interpretations and yours creates comedy."},
-      {skill:"Plot and competing perspectives",prompt:"How does Desai use the monkeys to turn the orchard into a place of conflict?",hint:"Compare reactions to the monkeys. Look at how the escalating responses reveal the competing interests of people around Sampath."},
-      {skill:"Narrative perspective and character",prompt:"How does Desai make Sampath’s distress vivid when officials and townspeople argue about the monkeys in Chapter 19?",hint:"The orchard was Sampath’s refuge. Focus on how the argument reaches the reader through his perceptions, and how the crowd’s intrusion changes what the setting means to him."}
+      {skill:"Character and setting",scope:"Sampath’s move to the orchard",prompt:"How does Kiran Desai make Sampath’s move to the orchard seem both liberating and complicated?",hint:"Contrast his earlier life in Shahkot with his life in the tree. Consider how visitors and publicity change the meaning of the orchard."},
+      {skill:"Satire and characterisation",scope:"the townspeople’s response to Sampath’s growing reputation",prompt:"How does Desai use the townspeople’s responses to Sampath to satirise the way reputations are made?",hint:"Select moments when people interpret his behaviour or words as signs of wisdom. Explain how the difference between their interpretations and yours creates comedy."},
+      {skill:"Plot and competing perspectives",scope:"the conflict over the monkeys",prompt:"How does Desai use the monkeys to turn the orchard into a place of conflict?",hint:"Compare reactions to the monkeys. Look at how the escalating responses reveal the competing interests of people around Sampath."},
+      {skill:"Narrative perspective and character",scope:"the argument about the monkeys in Chapter 19",prompt:"How does Desai make Sampath’s distress vivid when officials and townspeople argue about the monkeys in Chapter 19?",hint:"The orchard was Sampath’s refuge. Focus on how the argument reaches the reader through his perceptions, and how the crowd’s intrusion changes what the setting means to him."}
     ]
   },
   midsummer: {
     title: "A Midsummer Night’s Dream",
     questions: [
-      {skill:"Stagecraft and dramatic irony",prompt:"How does Shakespeare make the confusion over the love potion entertaining on stage?",hint:"Choose a moment when the audience knows something a character lacks. Explain how the actors’ movement, reactions or timing can heighten the comedy."},
-      {skill:"Setting and structure",prompt:"How does Shakespeare use the contrast between Athens and the forest to explore control and freedom?",hint:"Compare the pressures on the lovers in Athens with what happens to them in the forest. Consider how the return to Athens affects your reading."},
-      {skill:"Comedy and performance",prompt:"How does Shakespeare make the mechanicals’ performance of Pyramus and Thisbe memorable?",hint:"Consider how the actors explain the staging and how their onstage audience responds. Explain how these choices create comedy out of the tragic story."},
-      {skill:"Stagecraft and conflict",prompt:"How does Shakespeare make Titania and Oberon’s confrontation in Act 2 Scene 1 dramatically powerful?",hint:"The two fairy leaders enter with their followers from opposite sides. Consider how their competitive exchanges set up the conflict and how Titania’s account of disturbed weather enlarges its consequences."}
+      {skill:"Stagecraft and dramatic irony",scope:"the confusion over the love potion",prompt:"How does Shakespeare make the confusion over the love potion entertaining on stage?",hint:"Choose a moment when the audience knows something a character lacks. Explain how the actors’ movement, reactions or timing can heighten the comedy."},
+      {skill:"Setting and structure",scope:"the movement between Athens and the forest",prompt:"How does Shakespeare use the contrast between Athens and the forest to explore control and freedom?",hint:"Compare the pressures on the lovers in Athens with what happens to them in the forest. Consider how the return to Athens affects your reading."},
+      {skill:"Comedy and performance",scope:"the mechanicals’ performance of Pyramus and Thisbe",prompt:"How does Shakespeare make the mechanicals’ performance of Pyramus and Thisbe memorable?",hint:"Consider how the actors explain the staging and how their onstage audience responds. Explain how these choices create comedy out of the tragic story."},
+      {skill:"Stagecraft and conflict",scope:"Titania and Oberon’s confrontation in Act 2 Scene 1",prompt:"How does Shakespeare make Titania and Oberon’s confrontation in Act 2 Scene 1 dramatically powerful?",hint:"The two fairy leaders enter with their followers from opposite sides. Consider how their competitive exchanges set up the conflict and how Titania’s account of disturbed weather enlarges its consequences."}
     ]
   }
 };
@@ -75,7 +75,7 @@ const timedModels = {
   ]
 };
 
-const literatureSectionBank = import("../subjects/english/large-practice.mjs").then(({literatureSections,literatureEssayTopic}) => {
+const literatureSectionBank = import("../subjects/english/large-practice.mjs?v=varied-practice").then(({literatureSections,literatureEssayTopic}) => {
   for (const section of Object.keys(literatureSections)) {
     timedTopics["bank-"+section] = literatureEssayTopic(section);
   }

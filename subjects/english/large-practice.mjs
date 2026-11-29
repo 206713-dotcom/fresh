@@ -140,18 +140,43 @@ const literatureAngles = {
   unseen: ['opening detail', 'the narrator’s first impression', 'the spoken interruption', 'contrast between first and later impressions', 'the ending', 'the timing of new information', 'the narrator’s limited knowledge', 'how the setting establishes uncertainty'],
 };
 
+const variedEssayPrompts = {
+  poetry: [
+    ["What does the opening image make you expect, and how does the last line complicate that impression?", "Set the first image beside the speaker’s final hesitation."],
+    ["Compare the effect of the collective voice at the start with the individual voice at the end.", "Trace the change from ‘we’ to ‘I’ and explain what it does to the speaker’s relationship with the group."],
+    ["Consider the short line beginning ‘Then came’. What does its position make the reader notice?", "Look at what the speakers were waiting for and why the new detail breaks that pattern."],
+    ["To what extent does the poem present the practical outcome as a success?", "Distinguish the reported improvement from the feeling with which the poem ends."],
+    ["Why might the poem end with an unresolved thought? Develop a reading of the last line in context.", "Return to details the speaker remembers or cannot put aside."],
+    ["Trace the movement from the first line to the object that appears later. How does the change in focus work?", "Compare a descriptive detail with the much shorter line that introduces the object."],
+    ["What does the poem reveal about the speaker’s attitude towards the group?", "Compare how the speaker initially includes themselves with what only they voice at the end."],
+    ["Explore how waiting shapes the movement and pace of this poem.", "Compare what happens before and after the moment introduced by ‘Then’."],
+  ],
+  prose: [
+    ["Explain how the first image prepares the reader for the way the episode ends.", "Choose a detail from the opening image and test the impression it creates against the final sentence."],
+    ["Whose perspective does the passage bring closest to the reader, and how does that affect our judgment?", "Compare the certainty of ‘Surely’ with the more complicated account that follows."],
+    ["What changes when another voice interrupts the account? Discuss the effect of the spoken comment.", "Compare what the character thinks will happen with the concern raised by the other speaker."],
+    ["‘The character’s confidence is understandable but incomplete.’ How far do you agree?", "Set the actions the character has already taken beside what those actions leave unresolved."],
+    ["How does the closing sentence qualify the impression left by the preceding sentence?", "Analyse the transition into ‘Even so’ and explain how it changes the weight of the reported result."],
+    ["Why does the writer reveal the events in this order? Explain how that sequence shapes the reader’s response.", "Consider how the earlier actions, the interruption and the result would feel if told in a different order."],
+    ["What does the lingering effect of the spoken comment suggest about the character’s situation?", "Pay attention to the time that passes and to what the passage leaves unstated."],
+    ["Explore the relationship between setting and mood. Where does the atmosphere change most noticeably?", "Use precise evidence from the setting and compare it with the mood after the conversation."],
+  ],
+};
+
 export function literatureEssayTopic(section) {
   return {
     title: literatureSections[section] + ' · Original practice',
     questions: Array.from({ length: essayCount }, (_, index) => {
       const s = caseAt(index);
-      const angle = literatureAngles[section][Math.floor(index / scenarios.length)];
+      const variant = Math.floor(index / scenarios.length);
+      const angle = literatureAngles[section][variant];
+      const varied = variedEssayPrompts[section]?.[variant];
       return {
         skill: literatureSections[section] + ' · ' + s.title,
         markPaper: section,
         passage: literatureSource(section, s),
-        prompt: `In this extract, “${s.title}”, how does the writer use ${angle.startsWith('the ') ? angle : 'the ' + angle} to shape your response to the situation? Support your interpretation with precise details from the passage.`,
-        hint: `Consider the contrast between the practical improvement (${s.benefit}) and the doubt that remains. Select evidence relevant to ${angle} and explain what changes for the reader or audience.`,
+        prompt: varied ? varied[0] + ` Refer to “${s.title}”.` : `In this extract, “${s.title}”, how does the writer use ${angle.startsWith('the ') ? angle : 'the ' + angle} to shape your response to the situation? Support your interpretation with precise details from the passage.`,
+        hint: varied?.[1] || `Consider the contrast between the practical improvement (${s.benefit}) and the doubt that remains. Select evidence relevant to ${angle} and explain what changes for the reader or audience.`,
       };
     }),
   };

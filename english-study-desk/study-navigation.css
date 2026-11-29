@@ -122,3 +122,65 @@
 .reference-entries dd { margin: .4rem 0 0; }
 .reference-use { color: var(--muted); }
 .feedback[data-result="incorrect"] { border-inline-start: 3px solid #b56558; padding-inline-start: .7rem; }
+
+.mcq-bank-topics { margin-block: 1.5rem 2rem; }
+.mcq-bank-topics .card { border-block-start: 4px solid var(--skill-accent, var(--blue)); }
+.mcq-bank-topics .card:hover h3 { text-decoration: underline; }
+
+.mcq-bank-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: .75rem 1.25rem;
+}
+.mcq-bank-tools form { align-items: end; }
+.mcq-bank-tools label { display: grid; gap: .3rem; font-weight: 700; }
+.mcq-bank-tools :is(select, input) {
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--white);
+  color: var(--ink);
+}
+.mcq-bank-tools input { width: 8rem; }
+.mcq-position { color: var(--muted); font-size: .9rem; }
+.mcq-bank-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 1rem;
+}
+.mcq-passage,
+.mcq-bank-question {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--white);
+}
+.mcq-passage { border-top: 4px solid var(--blue); }
+.mcq-passage h2 { margin-top: 0; }
+.mcq-passage p { margin-bottom: 0; white-space: pre-wrap; font: 1.05rem/1.7 Georgia, serif; }
+.mcq-bank-question fieldset { min-width: 0; margin: 0 0 1rem; padding: 0; border: 0; }
+.mcq-bank-question legend { padding: 0; font-weight: 750; font-size: 1.1rem; }
+.mcq-choices { display: grid; gap: .6rem; margin-top: .85rem; }
+.mcq-choices label {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+  padding: .7rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  cursor: pointer;
+}
+.mcq-choices label:has(input:checked) { border-color: var(--blue); background: var(--paper); }
+.mcq-choices label[data-result="correct"] { border-inline-start: 4px solid #398465; }
+.mcq-choices label[data-result="incorrect"] { border-inline-start: 4px solid #b56558; }
+.mcq-choices input { flex: none; width: auto; margin: .2em 0 0; }
+.mcq-pager { margin-top: .75rem; justify-content: space-between; }
+.mcq-bank-question #feedback:empty { display: none; }
+.mcq-bank-question #feedback { padding: .7rem; border-radius: .4rem; background: var(--paper); }
+@media (max-width: 720px) {
+  .mcq-bank-grid { grid-template-columns: minmax(0, 1fr); }
+}

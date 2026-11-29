@@ -207,6 +207,7 @@ function render() {
     $("#lesson-status").textContent = storageFailed ? "Completed for this session" : "Completed";
   };
   if (route==="practice" && category) wireQuiz(category.id);
+  if (route==="mcq" && sub==="bank") wireLiteratureBank(detail);
   if (route==="mcq" && Object.hasOwn(recallTopics,sub)) wireQuiz("recall/"+sub,recallTopics[sub].questions);
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
@@ -258,6 +259,7 @@ const index = [
   ...Object.entries(titles).map(([id,title])=>[id,title,descriptions[id]||""]),
   ...Object.keys(textLibrary).map(id=>["texts/"+id,timedTopics[id].title,textLibrary[id].author]),
   ...Object.entries(anthologySets).flatMap(([id,set])=>set.poems.map(([author,title],i)=>["timed/"+id+"/"+i,title,author+" Songs of Ourselves "+set.title])),
+  ["mcq/bank","Literature question bank","Multiple-choice poetry prose drama unseen"],
   ...Object.entries(recallTopics).map(([id,topic])=>["mcq/"+id,topic.title+" quiz","MCQ recall multiple choice"]),
   ["timed/poetry","Poetry skills writing practice","Unseen poetry imagery sound structure timer word counter"],
   ["timed/texts","Set-text writing practice","Hullabaloo in the Guava Orchard A Midsummer Night’s Dream"],
