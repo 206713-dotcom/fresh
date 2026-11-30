@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   // which topics have a video so far (the hub shows the rest as "in production")
-  const READY = ['igcse-t1', 'igcse-t2', 'igcse-t3', 'igcse-t4', 'igcse-t5', 'igcse-t6', 'igcse-t7', 'igcse-t8', 'igcse-t9', 'igcse-t10', 'igcse-t11', 'igcse-t12', 'as-t1', 'as-t2', 'as-t3', 'as-t4', 'as-t5'];
+  const READY = ['igcse-t1', 'igcse-t2', 'igcse-t3', 'igcse-t4', 'igcse-t5', 'igcse-t6', 'igcse-t7', 'igcse-t8', 'igcse-t9', 'igcse-t10', 'igcse-t11', 'igcse-t12', 'as-t1', 'as-t2', 'as-t3', 'as-t4', 'as-t5', 'as-t6', 'as-t7', 'as-t8'];
   const W = 960, H = 540, TAU = Math.PI * 2;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); }, sg = (u, a, b) => ez((u - a) / (b - a));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25,7 +25,7 @@
     return new Promise((ok, no) => {
       (waiting[id] = waiting[id] || []).push(ok);
       if (document.querySelector(`script[data-vl="${id}"]`)) return;
-      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 1}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 7}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
   const words = s => String(s).split(/\s+/).filter(Boolean).length;
