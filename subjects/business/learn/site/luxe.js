@@ -1,6 +1,6 @@
 /* EcBiz Business: "Banknote & Ledger" look.
-   1. Turns the look on (html.lx-on) only while the default theme is used: a theme from the Theme shop
-      or dark mode keeps its own colours.
+   1. Turns the look on (html.lx-on) only while the default theme (daylight) is used: a theme from the
+      Theme shop or dark mode keeps its own colours.
    2. Draws the guilloché patterns (the fine engraved lines on banknotes) once, as CSS images.
    3. Plays the entrance once per visit: six bars, one per section, grow like a chart and light up into
       a city skyline. It runs while the site loads, can be skipped, and is not shown with reduced motion.
@@ -11,14 +11,13 @@
 
   /* ---------- 1. on only for the default theme ---------- */
   function themed() {
-    if (html.classList.contains('dark')) return true;
-    /* our own pattern properties (--lx-…) are inline on <html> too; only a shop theme's properties count */
-    var st = (html.getAttribute('style') || '').replace(/--lx-[\w-]+\s*:[^;]*;?/g, '');
-    return /--[\w-]+\s*:/.test(st);
+    /* the Theme shop marks its choice on <html data-theme>; "daylight" is the default theme */
+    var t = html.getAttribute('data-theme');
+    return html.classList.contains('dark') || (!!t && t !== 'daylight');
   }
   function sync() { var on = !themed(); if (html.classList.contains('lx-on') !== on) html.classList.toggle('lx-on', on); }
   sync();
-  try { new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ['class', 'style'] }); } catch (e) { }
+  try { new MutationObserver(sync).observe(html, { attributes: true, attributeFilter: ['class', 'data-theme'] }); } catch (e) { }
 
   /* ---------- 2. guilloché patterns ---------- */
   function rosette(size, rings) {
