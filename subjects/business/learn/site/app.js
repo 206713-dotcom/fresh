@@ -559,7 +559,7 @@
     $('#tabs').innerHTML = SECS.map(T => `<a href="#${T.hash}" style="${hue(T)}" title="${esc(T.title)}">${T.n}</a>`).join('');
     addEventListener('hashchange', route); route();
     try {
-      if (window.BizChrome && typeof window.BizChrome.mount === 'function') window.BizChrome.mount();
+      /* The header ends at Tools: no BizChrome header mount. Only the footer. */
       if (window.BizChrome && typeof window.BizChrome.renderFooter === 'function') window.BizChrome.renderFooter();
       if (window.BizFeedbackLink) window.BizFeedbackLink.inject();
       if (window.BizDialogKeys) window.BizDialogKeys.mount(document, {});

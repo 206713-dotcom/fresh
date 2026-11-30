@@ -7,14 +7,14 @@
  *
  * Dependency-free: no fetch, no EC API, no CSS/font/icon dependency. Markup
  * reuses the chrome classes .biz-menu-item / .biz-drawer-item / .chip and the
- * site's existing CSS variables. Injection is idempotent and safe to call
- * before or after BizChrome.mount(): a temporary header chip is replaced by
- * the dropdown + drawer links when the chrome appears.
+ * site's existing CSS variables. Injection is idempotent. The learn header
+ * ends at Tools, so a Resources menu / mobile drawer (if another page mounts
+ * one) is the only automatic target; nothing is appended to the header bar.
  *
  * Public API (window.BizFeedbackLink):
  *   inject(host)  – add the link to host (element or selector). With no host,
- *                   target #resourcesMenu and #bizMobileNav, falling back to
- *                   the header bar. Returns the added anchor(s) or null.
+ *                   target #resourcesMenu and #bizMobileNav only. Returns the
+ *                   added anchor(s) or null.
  *   remove(host)  – remove links this module added (everywhere if no host).
  *   links()       – the links currently in the document.
  *   URL, label    – constants.
@@ -91,15 +91,12 @@
     var out = [], menu = $('#resourcesMenu'), drawer = $('#bizMobileNav');
     if (menu) { var m = inject(menu); if (m) out.push(m); }
     if (drawer) { var d = inject(drawer); if (d) out.push(d); }
-    if (!menu && !drawer) {
-      var bar = $('#bar') || $('header.bar') || $('.bar');
-      if (bar) { var b = inject(bar); if (b) out.push(b); }
-    } else {
-      /* The pre-chrome header chip was only a fallback; the menu and drawer
-         now carry the link, so do not show the same link three times. */
-      var chip = $('.biz-feedback-bar');
-      if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
-    }
+    /* No bar fallback: the learn header ends at the Tools link, so nothing
+       (including this feedback chip) may be appended after it. The link is
+       injected only into a Resources menu or mobile drawer when one exists;
+       remove any stale chip from an older cached build. */
+    var chip = $('.biz-feedback-bar');
+    if (chip && chip.parentNode) chip.parentNode.removeChild(chip);
     return out;
   }
 
