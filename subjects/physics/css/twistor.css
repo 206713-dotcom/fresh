@@ -500,3 +500,47 @@ a.revcard, a.prcard { overflow: hidden; padding: 0 0 18px; }
   .tw-eq-c { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .tw-eq-m span { animation: none; opacity: 1; filter: none; transform: none; } .tw-eq-c { animation: none; } }
+
+/* ---------- the start-screen film: nine ideas, each with its equation, a line and a name ---------- */
+.tw-film { width: min(560px, 41vw); }
+.tw-film > div { transition: opacity 0.65s ease, filter 0.65s ease; }
+.tw-film.out > div { opacity: 0; filter: blur(6px); }
+.tw-film .tw-film-eq { margin: 0; font-family: var(--f-hero, var(--f-display)), 'STIX Two Math', 'Cambria Math', serif; font-weight: 400; font-size: clamp(30px, 3.2vw, 54px); line-height: 1.3; white-space: nowrap; color: #f3f4ff; padding: 0 0.1em; text-shadow: 0 0 28px rgba(var(--acc, 160, 180, 255), 0.62), 0 0 2px rgba(255, 255, 255, 0.4); }
+.tw-film .tw-film-eq > span { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(0.22em); animation: tw-eq-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(0.12s + var(--i) * 0.09s); }
+.tw-film .tw-film-eq i { font-style: italic; padding-right: 0.04em; }
+.tw-film .tw-film-eq sup, .tw-film .tw-film-eq sub { font-size: 0.56em; line-height: 0; position: relative; }
+.tw-film .tw-film-eq sup { top: -0.12em; }
+.tw-film .tw-film-eq sub { top: 0.1em; }
+.tw-film .tw-film-eq.long { white-space: normal; font-size: clamp(17px, 1.5vw, 25px); line-height: 1.55; text-shadow: 0 0 18px rgba(var(--acc, 160, 180, 255), 0.45), 0 1px 10px rgba(9, 11, 32, 0.9); }
+.tw-film .ov { text-decoration: overline; text-decoration-thickness: 0.05em; }
+.tw-film .k-p { color: #c4e6ff; } .tw-film .k-g { color: #c9d3ff; } .tw-film .k-l { color: #ddc6ff; } .tw-film .k-f { color: #a8e8ff; } .tw-film .k-h { color: #ffd9a0; }
+.tw-film .tw-film-line { margin: 14px 0 0 auto; max-width: 29em; font-family: var(--f-hero, var(--f-display)); font-style: italic; font-size: clamp(16px, 1.28vw, 21px); line-height: 1.45; color: #e4e7ff; text-shadow: 0 1px 14px rgba(9, 11, 32, 0.95); opacity: 0; animation: tw-film-in 1.3s ease 0.75s forwards; }
+.tw-film .tw-film-who { margin: 8px 0 0; font-size: 13px; color: rgba(198, 205, 245, 0.76); text-shadow: 0 1px 10px rgba(9, 11, 32, 0.95); opacity: 0; animation: tw-film-in 1.3s ease 1.25s forwards; }
+@keyframes tw-film-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tw-film-dots { position: absolute; z-index: 3; right: clamp(8px, 1.4vw, 24px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 1px; }
+.tw-film-dots[hidden] { display: none; }
+.tw-film-dots button { width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; display: grid; place-items: center; }
+.tw-film-dots button::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: rgba(205, 210, 255, 0.36); transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease; }
+.tw-film-dots button:hover::before { background: rgba(232, 234, 255, 0.85); }
+.tw-film-dots button[aria-current="true"]::before { background: #fff; transform: scale(1.6); box-shadow: 0 0 10px rgba(var(--acc, 200, 190, 255), 0.95); }
+.tw-film-dots button:focus-visible { outline: 1.5px solid rgba(255, 255, 255, 0.8); outline-offset: -2px; }
+.tw-film-dots { animation: tw-fade 1.6s ease 3.4s backwards; }
+.tw-gate.leaving .tw-film-dots { opacity: 0; transition: opacity 0.6s ease; }
+.tw-cap[open] { max-height: min(64vh, 600px); overflow: auto; }
+.tw-cap .tw-cap-body { background: rgba(9, 11, 32, 0.93); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-radius: 8px; padding: 2px 12px 10px; margin-top: 8px; }
+.tw-cap .tw-cap-body p { background: none; padding: 0; }
+.tw-cap ol { margin: 8px 0 0; padding-left: 1.3em; line-height: 1.5; }
+.tw-cap li { margin: 3px 0; }
+.tw-cap li b { color: #d6d9f6; font-weight: 500; }
+@media (max-width: 860px) {
+  .tw-film { width: auto; padding: 0 20px; }
+  .tw-film .tw-film-eq { font-size: clamp(24px, 7vw, 36px); }
+  .tw-film .tw-film-eq.long { font-size: clamp(12.5px, 3.5vw, 16px); line-height: 1.5; }
+  .tw-film .tw-film-line { margin: 10px auto 0; max-width: 25em; font-size: 14.5px; }
+  .tw-film .tw-film-who { font-size: 11.5px; }
+  .tw-film-dots { right: 2px; top: 46%; }
+  .tw-film-dots button { width: 22px; height: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tw-film .tw-film-eq > span, .tw-film .tw-film-line, .tw-film .tw-film-who, .tw-film-dots { animation: none; opacity: 1; filter: none; transform: none; }
+}

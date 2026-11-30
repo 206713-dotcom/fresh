@@ -789,7 +789,7 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/v4.css">
 <link rel="stylesheet" href="css/v5.css">
-<link rel="stylesheet" href="css/twistor.css?v=qft1">
+<link rel="stylesheet" href="css/twistor.css?v=film1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
 </head>
 <body class="locked">
@@ -803,7 +803,8 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <div class="gate tw-gate" id="gate">
   <canvas id="tw-canvas" class="gate-canvas tw-canvas" aria-hidden="true"></canvas>
   <div class="gate-shade" aria-hidden="true"></div>
-  <div class="tw-eq" aria-hidden="true"><p class="tw-eq-m"><span style="--i:0">(</span><span style="--i:1"><i>i</i></span><span style="--i:2"><i>γ</i><sup><i>μ</i></sup></span><span style="--i:3">∂<sub><i>μ</i></sub></span><span style="--i:4">&#8201;−&#8201;</span><span style="--i:5"><i>m</i></span><span style="--i:6">)</span><span style="--i:7"><i>ψ</i></span><span style="--i:8">&#8201;=&#8201;0</span></p><p class="tw-eq-c">Dirac’s equation for the electron, 1928</p></div>
+  <div class="tw-eq" id="tw-film" aria-hidden="true"><p class="tw-eq-m"><span style="--i:0">(</span><span style="--i:1"><i>i</i></span><span style="--i:2"><i>γ</i><sup><i>μ</i></sup></span><span style="--i:3">∂<sub><i>μ</i></sub></span><span style="--i:4">&#8201;−&#8201;</span><span style="--i:5"><i>m</i></span><span style="--i:6">)</span><span style="--i:7"><i>ψ</i></span><span style="--i:8">&#8201;=&#8201;0</span></p><p class="tw-eq-c">Dirac’s equation for the electron, 1928</p></div>
+  <div class="tw-film-dots" id="tw-film-dots" role="group" aria-label="Ideas in the film" hidden></div>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <span class="fresh-subject-title">Twistor</span>
@@ -821,9 +822,21 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
     <p class="tw-local">No account, no sign-in. Your progress is saved in this browser.</p>
   </div>
   <details class="gate-cap tw-cap"><summary>What you are looking at</summary>
-    <p>Electron–positron pairs, drawn the way a bubble chamber records them, over the quantum field they come from. A photon, which leaves no track, turns into an electron (blue) and a positron (pink) close to an atomic nucleus. A magnetic field across the chamber bends them opposite ways, because their charges are opposite, and they spiral inward as they lose energy. A positron that has slowed down meets an electron and the two annihilate, usually into two photons going opposite ways. The straighter lines are fast beam particles; the tiny curls are electrons they knock out of atoms.</p>
-    <p>The equation is Paul Dirac’s equation for the electron (1928), in units where ħ = c = 1. Its solutions with negative energy led Dirac, in 1931, to predict a particle like the electron with the opposite charge; Carl Anderson found it, the positron, in a cloud chamber in 1932. In quantum field theory every particle is a quantum, a ripple, of a field that fills space. The faint lattice stands for that field: it is never quite still, and it lights up where a particle passes.</p>
-    <p>Honest caveats: real chamber photographs are black and white, and everything here is slowed down enormously; the colours, the lattice and the labels are drawing aids. Tap the field to make a pair of your own.</p>
+    <div class="tw-cap-body">
+    <p>A short film about the ideas modern physics is built on, drawn with tens of thousands of points of light. Each idea flows into the next, and the film loops.</p>
+    <ol>
+      <li><b>Fields.</b> In quantum field theory empty space is full of fields, never quite still; a particle is a ripple of one. Two pass straight through each other, and pairs flicker in and out of the vacuum.</li>
+      <li><b>Paths.</b> Feynman’s sum over histories: every path from start to end counts, each with a phase, shown as its colour. Paths far from the thrown stone’s arc cancel; the arc, where the phases agree, survives.</li>
+      <li><b>Symmetry.</b> Noether’s theorem: each continuous symmetry gives a conserved quantity. Gravity pulls the same way in every direction, so the planet’s angular momentum (the arrow) never changes, and the slices it sweeps in equal times have equal areas.</li>
+      <li><b>Light.</b> Each arrow is the phase of a matter field. Turning the arrows changes nothing physical, as long as the links between them turn too, and the little squares stay dark. Light is a twist around the squares that no turning of the arrows can remove.</li>
+      <li><b>Mass.</b> The energy of the Higgs field is shaped like a hat. The field rolls off the top into the valley and picks a direction; the particles crossing above, at light speed until then, slow down because they now have mass.</li>
+      <li><b>Spacetime.</b> Two black holes spiral together, merge and ring, sending out gravitational waves, as LIGO first heard in 2015.</li>
+      <li><b>Black holes.</b> Hot gas circling a black hole, with the far side’s light bent over and under the shadow and starlight bent around it. Hawking showed that a black hole also glows, very faintly, by itself.</li>
+      <li><b>Strings.</b> String theory’s idea: particles are notes of one vibrating string. A string’s history is a tube; when two strings join, the surface changes smoothly, with no point where it happens. No experiment has tested this yet.</li>
+      <li><b>One line.</b> The Standard Model and gravity written as one formula. It covers everyday physics; how galaxies like this one turn (dark matter) is among the things it does not explain.</li>
+    </ol>
+    <p>Honest caveats: sizes, speeds and colours are drawing aids, ripples are exaggerated by many powers of ten, and the black hole’s bending of light is an approximation. Move the pointer to bend the light like a small mass, tap to send a ripple, and use the dots to jump between ideas.</p>
+    </div>
   </details>
 </div>
 <script>try{if(sessionStorage.getItem('tw-intro')){document.getElementById('gate').hidden=true;document.body.classList.remove('locked')}}catch(e){}</script>
@@ -909,7 +922,8 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <script src="js/app.js"></script>
 <script src="js/tour.js"></script>
 <script src="js/tw-qft.js?v=1"></script>
-<script src="js/tw-gate.js?v=qft1"></script>
+<script src="js/tw-film.js?v=1"></script>
+<script src="js/tw-gate.js?v=film1"></script>
 <script src="js/tw-smooth.js"></script>
 <script src="js/tw-ask.js"></script>
 </body>
