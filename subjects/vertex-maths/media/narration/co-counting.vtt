@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.601
+Counting problems ask how many. How many numbers, how many routes, how many ways to sit. The secret is to count without writing everything out.
+
+2
+00:00:09.001 --> 00:00:15.499
+But first, a small list done well. In how many ways can you make thirty pence with two pence and five pence coins?
+
+3
+00:00:15.899 --> 00:00:22.850
+Run through the number of five pence coins in order. It must be even, because the two pence coins make an even amount.
+
+4
+00:00:23.250 --> 00:00:30.566
+Zero, two, four, six. Eight would be too much. So there are exactly four ways, and the order of the list proves we missed none.
+
+5
+00:00:30.966 --> 00:00:37.349
+You have three shirts: red, blue and white. And two pairs of trousers: jeans and shorts. How many outfits?
+
+6
+00:00:37.749 --> 00:00:43.023
+Each shirt branches into two choices of trousers. Three branches, each splitting into two.
+
+7
+00:00:43.423 --> 00:00:49.026
+So there are three times two, which is six outfits. Stages done one after another multiply.
+
+8
+00:00:49.426 --> 00:01:01.366
+Now a different question. Lunch is a main with either a starter or a dessert. Four starters, three desserts. The extra has four plus three options, because those cases cannot both happen.
+
+9
+00:01:01.766 --> 00:01:08.126
+With five mains, that is five times seven, thirty five lunches. And then multiplies. Either or adds.
+
+10
+00:01:08.526 --> 00:01:12.224
+How many three digit numbers are even, with all three digits different?
+
+11
+00:01:12.624 --> 00:01:21.482
+The last digit is the restricted place, so fix it first. But whether it is zero changes the choices for the first digit. So split into cases.
+
+12
+00:01:21.882 --> 00:01:27.900
+Last digit zero. The first digit has nine choices and the middle has eight. Seventy two numbers.
+
+13
+00:01:28.300 --> 00:01:41.170
+Last digit two, four, six or eight. The first digit cannot be zero or the last digit, so eight choices. The middle also has eight. That is four times eight times eight, two hundred and fifty six.
+
+14
+00:01:41.570 --> 00:01:45.229
+The cases are separate, so add them. Three hundred and twenty eight.
+
+15
+00:01:45.629 --> 00:01:53.064
+How many three digit numbers contain at least one seven? Sevens could be in one place, two places, or all three. Messy.
+
+16
+00:01:53.464 --> 00:02:03.796
+Instead count the opposite: numbers with no seven at all. The first digit avoids zero and seven, eight choices. The others avoid seven, nine choices each.
+
+17
+00:02:04.196 --> 00:02:12.309
+There are nine hundred three digit numbers. Take away the six hundred and forty eight with no seven. Two hundred and fifty two have at least one.
+
+18
+00:02:12.709 --> 00:02:16.369
+Your turn. How many two digit numbers contain at least one five?
+
+19
+00:02:23.769 --> 00:02:31.011
+Ninety two digit numbers. With no five, eight times nine is seventy two. So ninety minus seventy two is eighteen.
+
+20
+00:02:31.411 --> 00:02:37.269
+Five friends, A to E, stand in a row. In how many orders can A and B stand next to each other?
+
+21
+00:02:37.669 --> 00:02:43.896
+Glue A and B into one block. Now there are four objects to arrange: four factorial, which is twenty four.
+
+22
+00:02:44.296 --> 00:02:47.989
+Inside the block, A and B can swap. So double it: forty eight.
+
+23
+00:02:48.389 --> 00:02:55.163
+Apart is everything minus together. One hundred and twenty orders in all, minus forty eight, leaves seventy two.
+
+24
+00:02:55.563 --> 00:03:00.845
+A robot moves along the grid lines from A to B, only right or up. How many routes are there?
+
+25
+00:03:01.245 --> 00:03:10.880
+Look at any corner. The robot must arrive from the left or from below. So the routes to a corner are the routes to its left neighbour plus the routes to the one below.
+
+26
+00:03:11.280 --> 00:03:15.170
+Along the bottom and the left edge there is only one route to each corner.
+
+27
+00:03:15.570 --> 00:03:18.371
+Now add. The next row is two, three, four, five.
+
+28
+00:03:18.771 --> 00:03:23.801
+Then three, six, ten, fifteen. And the top row is four, ten, twenty, thirty five.
+
+29
+00:03:24.201 --> 00:03:33.119
+So there are thirty five routes. And if a corner is blocked, write zero there and keep adding. These numbers are Pascal’s triangle, turned on its side.
+
+30
+00:03:33.519 --> 00:03:42.589
+Here is a tempting wrong method for at least one seven. Choose the place for the seven, three ways, then fill the other two places freely. Three hundred.
+
+31
+00:03:42.989 --> 00:03:50.978
+The number seven seven seven is counted three times, once for each place you might have picked. And the free places allow a leading zero.
+
+32
+00:03:51.378 --> 00:03:56.931
+The complement counts every number exactly once. That is why two hundred and fifty two is right.
+
+33
+00:03:57.331 --> 00:04:03.029
+Recap. Stages multiply, separate cases add, and the most restricted place goes first.
+
+34
+00:04:03.429 --> 00:04:10.361
+For at least one, count everything and subtract none. For together, glue a block. For apart, subtract together from all.
+
+35
+00:04:10.761 --> 00:04:14.809
+And for paths, or staircases, do casework on the last move, and add.

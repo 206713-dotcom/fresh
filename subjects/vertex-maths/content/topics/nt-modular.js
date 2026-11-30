@@ -360,7 +360,7 @@ export default {
           answer: {type: 'number', value: ans},
           hint: 'Compute the first few powers modulo the divisor until you reach $1$.',
           solution: [`Powers of $${a}$ mod $${m}$${red}: $${cyc.join(', ')}$, so $${a}^{${L}} \\equiv 1$ and the cycle has length $${L}$.`,
-            `$${n} = ${L} \\times ${Math.floor(n / L)} + ${n % L}$, so $${a}^{${n}} \\equiv ${a}^{${n % L}}$.`,
+            n % L ? `$${n} = ${L} \\times ${Math.floor(n / L)} + ${n % L}$, so $${a}^{${n}} \\equiv ${a}^{${n % L}}$.` : `$${n} = ${L} \\times ${n / L}$ is a whole number of cycles, so $${a}^{${n}} \\equiv 1$.`,
             `The remainder is $${ans}$.`]};
       }
     },
@@ -388,15 +388,18 @@ export default {
       make(r) {
         let a;
         do { a = r.int(3, 99); } while (gcd(a, 10) !== 1 || a % 100 === 1);
-        const n = r.int(50, 3000), cyc = cycleMod(a, 100), L = cyc.length, k = n % L, ans = powMod(a, n, 100);
-        const show = L <= 6 ? `Powers of $${a}$ mod $100$: $${cyc.join(', ')}$` : `Squaring repeatedly mod $100$ shows $${a}^{${L}} \\equiv 1$ (and no smaller power is $1$)`;
+        const cyc = cycleMod(a, 100), L = cyc.length, k = r.int(1, 3);
+        const n = L * r.int(Math.ceil(50 / L), Math.floor(3000 / L)) + k, ans = powMod(a, n, 100);
+        const chain = [2, 4, 5, 10, 20].filter(e => e <= L);   // L ≤ 6 lists the cycle; otherwise L is 10 or 20
+        const show = L <= 6 ? `Powers of $${a}$ mod $100$: $${cyc.join(', ')}$`
+          : `Mod $100$: ${chain.map(e => `$${a}^{${e}} \\equiv ${powMod(a, e, 100)}$`).join(', ')}${chain.includes(L) ? '' : `, and $${a}^{${L}} \\equiv 1$`}`;
         const two = ans < 10 ? `0${ans}` : `${ans}`;
         return {calc: false,
           prompt: `What are the last two digits of $${a}^{${n}}$? Give them as a number from $0$ to $99$.`,
           answer: {type: 'number', value: ans},
           hint: 'Work mod $100$ and look for a power of the base that is $\\equiv 1$.',
           solution: [`${show}, so the cycle has length $${L}$.`, `$${n} = ${L} \\times ${Math.floor(n / L)} + ${k}$, so $${a}^{${n}} \\equiv ${a}^{${k}} \\pmod{100}$.`,
-            `$${a}^{${k}} \\equiv ${ans}$, so the last two digits are $${two}$.`]};
+            `$${a}^{${k}} = ${a ** k}$${a ** k >= 100 ? ` $\\equiv ${ans}$` : ''}, so the last two digits are $${two}$.`]};
       }
     },
     {
@@ -407,11 +410,11 @@ export default {
         do { ms = r.pickN([3, 4, 5, 7, 8, 9, 11], r.chance(0.5) ? 2 : 3); } while (!ms.every((x, i) => ms.every((y, j) => i === j || gcd(x, y) === 1)));
         ms.sort((x, y) => x - y);
         const M = ms.reduce((x, y) => x * y, 1);
-        const n = r.int(1, M - 1), rs = ms.map(x => n % x);
+        const n = r.int(ms[ms.length - 1] + 1, M - 1), rs = ms.map(x => n % x);
         const story = r.int(0, 2);
         const conds = ms.map((x, i) => `$n \\equiv ${rs[i]} \\pmod{${x}}$`).join(', ');
         const prompt = story === 0 ? `Find the smallest positive integer $n$ with ${conds}.`
-          : story === 1 ? `A marching band lines up in rows. ${ms.map((x, i) => `In rows of $${x}$ there ${rs[i] === 1 ? 'is $1$ player' : `are $${rs[i]}$ players`} left over`).join('; ')}. What is the smallest possible size of the band?`
+          : story === 1 ? `A marching band lines up in rows. ${ms.map((x, i) => `In rows of $${x}$ there ${rs[i] === 1 ? 'is $1$ player' : `are $${rs[i]}$ players`} left over`).join('. ')}. What is the smallest possible size of the band?`
             : `A number leaves remainder ${ms.map((x, i) => `$${rs[i]}$ on division by $${x}$`).join(', ')}. What is the smallest such positive number?`;
         const big = ms[ms.length - 1], list = [];
         for (let x = rs[ms.length - 1] || big; x <= n; x += big) list.push(x);

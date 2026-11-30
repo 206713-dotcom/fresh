@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.477
+Contest problems love to ask for the smallest or largest value of something. With no calculus, we need inequalities.
+
+2
+00:00:07.877 --> 00:00:17.575
+Everything starts from one fact: a real square is never negative. Expand a minus b, all squared, and you get a squared plus b squared is at least two a b.
+
+3
+00:00:17.975 --> 00:00:24.460
+Equality happens only when the square is zero, that is when a equals b. Keep track of equality every time.
+
+4
+00:00:24.860 --> 00:00:35.801
+Completing the square finds minimums too. x squared minus six x plus thirteen is x minus three, squared, plus four. So the least value is four, at x equals three.
+
+5
+00:00:36.201 --> 00:00:42.472
+Here is why the arithmetic mean beats the geometric mean. Take four rectangles, each five by three.
+
+6
+00:00:42.872 --> 00:00:50.275
+They fit inside a square of side a plus b, which is eight. But they leave a small square hole in the middle, of side a minus b.
+
+7
+00:00:50.675 --> 00:00:56.960
+The hole has area at least zero. So a plus b, squared, is at least four a b. Take square roots and halve.
+
+8
+00:00:57.360 --> 00:01:03.944
+The hole disappears only when a equals b, when the four rectangles become squares. That is the equality case.
+
+9
+00:01:04.344 --> 00:01:11.448
+This only works for positive numbers. A side length cannot be negative, and nor can the numbers in AM–GM.
+
+10
+00:01:11.848 --> 00:01:21.619
+Find the least value of x plus nine over x, for positive x. The product of the two terms is nine, a constant. Perfect for AM–GM.
+
+11
+00:01:22.019 --> 00:01:30.812
+Is six actually reached? Equality needs x equal to nine over x, so x is three. And three plus three is six. So the minimum is six.
+
+12
+00:01:31.212 --> 00:01:38.660
+Now a fixed sum. Sixty metres of fence makes three sides of a pen against a wall. Two sides of x, one side of y.
+
+13
+00:01:39.060 --> 00:01:49.827
+The fixed sum is of two x and y, so apply AM–GM to those two. Their product is at most thirty squared, nine hundred, so the area is at most four hundred and fifty.
+
+14
+00:01:50.227 --> 00:01:54.459
+Equality when two x equals y, so y is thirty and x is fifteen.
+
+15
+00:01:54.859 --> 00:02:02.030
+AM–GM works for any number of positive terms. The average is at least the n th root of the product.
+
+16
+00:02:02.430 --> 00:02:10.281
+Find the least value of x squared plus sixteen over x. Two terms give a product of sixteen x. Not constant, so useless.
+
+17
+00:02:10.681 --> 00:02:20.427
+The trick: split sixteen over x into two halves. Now three terms, whose product is x squared times eight over x times eight over x. That is sixty four.
+
+18
+00:02:20.827 --> 00:02:25.857
+Your turn. Use AM–GM on the three terms. What is the least value, and where?
+
+19
+00:02:33.257 --> 00:02:42.131
+Three times the cube root of sixty four is twelve. Equality when x squared equals eight over x, so x is two. Four plus eight is twelve.
+
+20
+00:02:42.531 --> 00:02:49.508
+The next big tool is Cauchy–Schwarz. A sum of squares times a sum of squares is at least the square of the dot product.
+
+21
+00:02:49.908 --> 00:02:58.181
+If x squared plus y squared is twenty five, how big can three x plus four y be? At most five times five, which is twenty five.
+
+22
+00:02:58.581 --> 00:03:08.040
+A version for fractions is called the Engel form, or Titu’s lemma. When the numerators are squares, add the square roots on top and the denominators below.
+
+23
+00:03:08.440 --> 00:03:18.598
+If a plus b plus c is six, then one over a, plus four over b, plus nine over c, is at least one plus two plus three, squared, over six. That is six.
+
+24
+00:03:18.998 --> 00:03:25.555
+Equality when a, b and c are in the ratio one to two to three. So a is one, b is two, c is three.
+
+25
+00:03:25.955 --> 00:03:29.709
+Take the numbers one and nine. Here are four different averages of them.
+
+26
+00:03:30.109 --> 00:03:38.448
+The quadratic mean is the root of the average square, about six point four. The arithmetic mean is five. The geometric mean is three.
+
+27
+00:03:38.848 --> 00:03:47.626
+The harmonic mean, two over the sum of the reciprocals, is nine fifths. They always come in this order, and they are equal only when the numbers are equal.
+
+28
+00:03:48.026 --> 00:03:55.904
+The harmonic mean is the right average for speeds. Out at sixty, back at forty, and the average speed is forty eight, not fifty.
+
+29
+00:03:56.304 --> 00:04:03.282
+Trap one: the bound must be a constant. Saying x squared plus one over x is at least two root x tells you nothing.
+
+30
+00:04:03.682 --> 00:04:14.655
+Trap two: equality must be allowed. For x at least three, x plus one over x is at least two, but two needs x equal to one. The true minimum is at three: ten thirds.
+
+31
+00:04:15.055 --> 00:04:23.577
+Trap three: negatives. At x equal to minus one, x plus one over x is minus two. AM–GM needs positive terms.
+
+32
+00:04:23.977 --> 00:04:33.496
+Recap. Squares are never negative. AM–GM turns a fixed product into a lower bound for a sum, and a fixed sum into an upper bound for a product.
+
+33
+00:04:33.896 --> 00:04:41.672
+Split terms to make the product constant, use Cauchy–Schwarz for squares and fractions, and always check the equality case is reachable.

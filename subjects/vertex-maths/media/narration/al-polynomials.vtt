@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.593
+Here is a cubic. It crosses the x axis three times: at minus two, at one, and at three.
+
+2
+00:00:05.993 --> 00:00:14.408
+Every root gives a factor. A root at three means x minus three divides the polynomial. So the cubic is a product of three brackets.
+
+3
+00:00:14.808 --> 00:00:23.252
+Contest problems rarely want the roots themselves. They ask about sums, products and remainders, and those come straight from the coefficients.
+
+4
+00:00:23.652 --> 00:00:30.057
+Three tools do almost everything: the remainder theorem, Vieta’s formulas, and plugging in clever values.
+
+5
+00:00:30.457 --> 00:00:35.270
+Divide P of x by x minus a. You get a quotient, and a constant remainder.
+
+6
+00:00:35.670 --> 00:00:43.121
+Now put x equal to a. The bracket becomes zero, so the whole first term disappears, and the remainder is just P of a.
+
+7
+00:00:43.521 --> 00:00:56.696
+Try it on x to the fifth, minus three x cubed, plus two x, minus seven, divided by x minus two. The remainder is P of two: thirty two minus twenty four plus four minus seven, which is five.
+
+8
+00:00:57.096 --> 00:01:03.534
+Dividing by a quadratic leaves a linear remainder, p x plus q. So use both roots of the divisor.
+
+9
+00:01:03.934 --> 00:01:16.439
+If P of one is five and P of minus three is minus three, then p plus q is five and minus three p plus q is minus three. So p is two, q is three, and the remainder is two x plus three.
+
+10
+00:01:16.839 --> 00:01:22.727
+This cubic has roots one, two and four. Multiply out the three brackets and watch where the roots end up.
+
+11
+00:01:23.127 --> 00:01:27.619
+The x squared coefficient is minus seven, and seven is the sum of the roots.
+
+12
+00:01:28.019 --> 00:01:33.729
+The x coefficient is fourteen: the sum of the products in pairs. Two, plus four, plus eight.
+
+13
+00:01:34.129 --> 00:01:40.640
+And the constant, minus eight, is minus the product of the roots. The signs alternate, starting with minus.
+
+14
+00:01:41.040 --> 00:01:52.207
+In general, for a x cubed plus b x squared plus c x plus d, the sum is minus b over a, the pair sum is c over a, and the product is minus d over a.
+
+15
+00:01:52.607 --> 00:02:00.390
+Let r, s and t be the roots of x cubed minus five x squared plus two x plus seven. Find the sum of their squares.
+
+16
+00:02:00.790 --> 00:02:07.888
+Square the sum of the roots. That gives every square once and every pair product twice, so take away two lots of the pair sum.
+
+17
+00:02:08.288 --> 00:02:15.898
+For cubes, use the equation itself. Each root satisfies r cubed equals five r squared minus two r minus seven.
+
+18
+00:02:16.298 --> 00:02:21.475
+Your turn. Add the three versions, and use the sum of squares, twenty one, and the sum, five.
+
+19
+00:02:28.875 --> 00:02:36.337
+Five times twenty one is one hundred and five. Take away ten, then twenty one. The sum of the cubes is seventy four.
+
+20
+00:02:36.737 --> 00:02:45.994
+Here is the cheapest trick in the subject. Put x equal to one, and every term becomes its coefficient. So P of one is the sum of the coefficients.
+
+21
+00:02:46.394 --> 00:02:52.281
+Put x equal to minus one, and the signs alternate. Add the two, and the odd coefficients cancel.
+
+22
+00:02:52.681 --> 00:03:02.720
+Take x squared minus x plus two, all to the fifth. At one it is two to the fifth, thirty two. At minus one it is four to the fifth, one thousand and twenty four.
+
+23
+00:03:03.120 --> 00:03:10.749
+So the even coefficients add up to half of one thousand and fifty six: five hundred and twenty eight. No expanding at all.
+
+24
+00:03:11.149 --> 00:03:17.968
+A monic cubic has P of one equal one, P of two equal two, and P of three equal three. What is P of four?
+
+25
+00:03:18.368 --> 00:03:25.860
+It is tempting to say four. But the three points lie on the line y equals x, and a cubic can cross that line three times.
+
+26
+00:03:26.260 --> 00:03:33.673
+So subtract the line. P of x minus x is a monic cubic with roots one, two and three, which pins it down completely.
+
+27
+00:03:34.073 --> 00:03:38.105
+At four: three times two times one, plus four. P of four is ten.
+
+28
+00:03:38.505 --> 00:03:49.730
+The same idea finds rational roots. A rational root p over q must have p dividing the constant term and q dividing the leading coefficient. Test those, then factor.
+
+29
+00:03:50.130 --> 00:03:57.583
+The roots of x cubed minus nine x squared plus k x minus fifteen form an arithmetic progression. Find k.
+
+30
+00:03:57.983 --> 00:04:04.227
+Name the roots symmetrically: m minus d, m, and m plus d. Then the d’s cancel in the sum.
+
+31
+00:04:04.627 --> 00:04:09.863
+So m is three, and three is a root. Put x equal to three and the equation gives k.
+
+32
+00:04:10.263 --> 00:04:15.180
+Check: the roots are one, three and five. They are in progression, and their product is fifteen.
+
+33
+00:04:15.580 --> 00:04:23.020
+Trap one: signs in Vieta. For x cubed minus six x squared, the sum of the roots is plus six, not minus six.
+
+34
+00:04:23.420 --> 00:04:30.624
+Trap two: dividing by x plus two. The remainder is P of minus two, because that is where x plus two is zero.
+
+35
+00:04:31.024 --> 00:04:36.602
+Trap three: the sum of the squares is not the square of the sum. Always subtract twice the pair sum.
+
+36
+00:04:37.002 --> 00:04:44.070
+Recap. The remainder on dividing by x minus a is P of a. For a quadratic divisor, use both of its roots.
+
+37
+00:04:44.470 --> 00:04:55.345
+Vieta turns coefficients into sums and products of roots. Power sums follow from the equation. And P of one and P of minus one give coefficient sums for free.
