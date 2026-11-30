@@ -241,7 +241,7 @@ export default {
       prompt: 'Find the function $f:\\mathbb{R} \\to \\mathbb{R}$ such that $f(x)f(y) - f(xy) = 2x + 2y + 2$ for all real $x, y$. Give $f(x)$.',
       answer: {type: 'expr', value: 'x+2'},
       hint: 'Find the possible values of $f(0)$ from $x = y = 0$, then put $y = 0$ in each case.',
-      solution: ['$x = y = 0$: $f(0)^2 - f(0) = 2$, so $f(0) = 2$ or $f(0) = -1$.', '$y = 0$: $f(0)\\bigl(f(x) - 1\\bigr) = 2x + 2$. If $f(0) = -1$ then $f(x) = -2x - 1$, but this fails the original equation at $x = y = 1$: $1 - (-3) = 4 \\ne 6$.', 'If $f(0) = 2$ then $f(x) = x + 2$, and indeed $(x + 2)(y + 2) - (xy + 2) = 2x + 2y + 2$.']
+      solution: ['$x = y = 0$: $f(0)^2 - f(0) = 2$, so $f(0) = 2$ or $f(0) = -1$.', '$y = 0$: $f(0)\\bigl(f(x) - 1\\bigr) = 2x + 2$. If $f(0) = -1$ then $f(x) = -2x - 1$, but this fails the original equation at $x = y = 1$: $f(1) = -3$ gives $9 - (-3) = 12 \\ne 6$.', 'If $f(0) = 2$ then $f(x) = x + 2$, and indeed $(x + 2)(y + 2) - (xy + 2) = 2x + 2y + 2$.']
     },
     {
       id: 'q12', level: 2, calc: false,
