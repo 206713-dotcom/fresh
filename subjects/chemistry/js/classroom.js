@@ -121,7 +121,7 @@
 
   /* ---------- the little tab bar shared by Tracker pages ---------- */
   window.GCNav = active => `<nav class="cr-nav" aria-label="Your study"><a href="#record" class="${active === 'record' ? 'is-on' : ''}">Record &amp; tracker</a><a href="#mistakes" class="${active === 'mistakes' ? 'is-on' : ''}">Mistakes notebook${(() => { const n = mistakes().filter(m => !m.fixed).length; return n ? ` <b>${n}</b>` : ''; })()}</a></nav>`;
-  const teachNav = active => `<nav class="cr-nav" aria-label="For teachers"><a href="#teach" class="${active === 'teach' ? 'is-on' : ''}">1 · Set homework</a><a href="#teach-results" class="${active === 'teach-results' ? 'is-on' : ''}">2 · Class results</a><button type="button" class="t-lockbtn" data-gate="lock" title="Lock the teacher pages on this device">🔒 Lock</button></nav>`;
+  const teachNav = active => `<nav class="cr-nav" aria-label="For teachers"><a href="#teach" class="${active === 'teach' ? 'is-on' : ''}">1 · Set homework</a><a href="#teach-results" class="${active === 'teach-results' ? 'is-on' : ''}">2 · Homework history</a><button type="button" class="t-lockbtn" data-gate="lock" title="Lock the teacher pages on this device">🔒 Lock</button></nav>`;
   const crumbs = parts => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#chemistry">Chemistry</a>${parts.map(p => `<span>${p}</span>`).join('')}</nav>`;
 
   /* =====================================================================
@@ -195,7 +195,7 @@
     const due = P.due, late = due && today() > due;
     v.innerHTML = `<div class="page cr hw hw-quiet"><header class="hw-head panel"><p class="kicker">Homework${P.cl ? ' · ' + esc(P.cl) : ''}${P.by ? ' · from ' + esc(P.by) : ''}</p><h1>${esc(P.t)}</h1>
       <div class="hw-meta">${due ? `<span class="hw-due${late ? ' is-late' : ''}">${late ? 'Was due' : 'Due'} ${fmtDay(due)}</span>` : ''}<span>${plural(P.it.length, 'question')}</span><span>about ${Math.max(5, Math.round(P.it.length * 2.5))} min</span></div>
-      <p class="hw-how">Answer every question carefully: <b>each answer is saved as soon as you give it</b> and cannot be changed. When you have answered them all, you see your results and get a <b>code to paste on Google Classroom</b>. No name needed: the code does not contain it.</p>
+      <p class="hw-how">Answer every question carefully: <b>each answer is saved as soon as you give it</b> and cannot be changed. Everyone gets the questions in a <b>different random order</b>. When you have answered them all, you see your report: <b>take a screenshot of it and hand it in</b> the way your teacher asked.</p>
       <div id="hwWho"></div><div class="hw-bar" aria-hidden="true"><i></i></div><p class="hw-count" aria-live="polite"></p></header>
       <div id="hwBody"></div><div id="hwEnd"></div></div>`;
     HW = { P, S, KEY, items: null };
@@ -218,7 +218,9 @@
   async function hwLoad() {
     const { P, S } = HW; $('#hwBody').innerHTML = '<p class="cr-wait">Loading the questions…</p>';
     const items = await resolve(P.it); if (!$('#hwBody') || !HW) return; HW.items = items;
-    $('#hwBody').innerHTML = `<div class="quiz">${items.map((it, n) => it ? `<div class="hw-item${S.r[n] ? ' is-done' : ''}" data-n="${n}">${RV.card(it, 'Q' + (n + 1))}${S.r[n] ? '<p class="hw-first">✓ Answer saved</p>' : ''}</div>` : `<div class="panel cr-miss">Q${n + 1}: this question is no longer on Quilio. Skip it.</div>`).join('')}</div>`;
+    // every student gets the questions in their own random order, so "what's number 5?" means nothing; the order is kept if they come back
+    if (!Array.isArray(S.ord) || S.ord.length !== items.length || S.ord.some(n => !(n >= 0 && n < items.length))) { S.ord = shuffle(items.map((x, n) => n)); store.set(HW.KEY, S); }
+    $('#hwBody').innerHTML = `<div class="quiz">${S.ord.map((n, k) => { const it = items[n]; return it ? `<div class="hw-item${S.r[n] ? ' is-done' : ''}" data-n="${n}">${RV.card(it, 'Q' + (k + 1))}${S.r[n] ? '<p class="hw-first">✓ Answer saved</p>' : ''}</div>` : `<div class="panel cr-miss">Q${k + 1}: this question is no longer on Quilio. Skip it.</div>`; }).join('')}</div>`;
     // homework cards: neutral wording, and no way to look at the answer
     $$('#hwBody textarea').forEach(t => { t.placeholder = 'Write your answer, then press Save answer.'; });
     $$('#hwBody [data-rv="mark"], #hwBody [data-rv="check"]').forEach(b => { b.textContent = 'Save answer'; });
@@ -234,13 +236,14 @@
     const end = $('#hwEnd'); if (done < total) { end.innerHTML = ''; return; }
     const got = Object.values(S.r).reduce((a, r) => a + r[0], 0), max = Object.values(S.r).reduce((a, r) => a + r[1], 0);
     if (!S.fin) { S.fin = Date.now(); store.set(HW.KEY, S); }
-    const secs = Math.round((S.fin - S.start) / 1000), mm = Math.floor(secs / 60), ss = secs % 60, rows = items.map((it, n) => { const r = S.r[n]; if (!it || !r) return ''; const ok = r[0] >= r[1], part = r[0] > 0 && !ok; return `<li class="${ok ? 'ok' : part ? 'part' : 'no'}"><b>Q${n + 1}</b><span>${ok ? '✓' : part ? r[0] + '/' + r[1] : '✗'}</span></li>`; }).join(''), right = items.filter((it, n) => it && S.r[n] && S.r[n][0] >= S.r[n][1]).length;
+    const secs = Math.round((S.fin - S.start) / 1000), mm = Math.floor(secs / 60), ss = secs % 60, rows = items.map((it, n) => { const r = S.r[n]; if (!it || !r) return ''; const ok = r[0] >= r[1], part = r[0] > 0 && !ok; return `<li class="${ok ? 'ok' : part ? 'part' : 'no'}"><b>#${n + 1}</b><span>${ok ? '✓' : part ? r[0] + '/' + r[1] : '✗'}</span></li>`; }).join(''), right = items.filter((it, n) => it && S.r[n] && S.r[n][0] >= S.r[n][1]).length;
     end.innerHTML = `<section class="hw-end hw-shot panel"><p class="kicker">All done ✓ · your results</p><h2>${esc(P.t)}</h2>
-      <p class="hw-shot-meta">${P.cl ? esc(P.cl) + ' · ' : ''}${new Date(S.fin).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</p>
+      <p class="hw-shot-meta">${P.cl ? esc(P.cl) + ' · ' : ''}${P.by ? esc(P.by) + ' · ' : ''}finished ${new Date(S.fin).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}${P.due ? (new Date(S.fin).toISOString().slice(0, 10) > P.due ? ' · <b class="t-warn">late</b> (due ' + fmtDay(P.due) + ')' : ' · on time') : ''}</p>
       <div class="hw-shot-big"><div><b>${right} / ${total}</b><span>questions right</span></div><div><b>${pc(got, max)}%</b><span>${got} of ${max} marks</span></div><div><b>${mm} min ${String(ss).padStart(2, '0')} s</b><span>time taken</span></div></div>
       <ol class="hw-shot-grid">${rows}</ol>
-      <div class="hw-hand"><h3>Hand it in: copy your code</h3><p>Your code holds your answers and time, <b>not your name</b>. Your teacher pastes everyone's codes into Quilio and sees the whole class's results, without knowing whose is whose.</p>
-        <button type="button" class="btn hw-handin" data-hw="code">${S.code ? 'Copy my code again' : 'Copy my code'} ${ARROW}</button><div id="hwCode">${S.code ? codeBox(S.code) : ''}</div></div>
+      <p class="hw-shot-note">#1, #2… follow your teacher's list, not the order you saw the questions in.</p>
+      <div class="hw-hand"><h3>Hand it in: take a screenshot 📸</h3><p>Take a screenshot of this whole box, from the title down to here, and hand it in the way your teacher asked (for example: attach it to the Google Classroom assignment and press <b>Turn in</b>).</p>
+        <ol class="hw-steps"><li><b>Windows:</b> <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, then drag over the box</li><li><b>Mac:</b> <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>, then drag over the box</li><li><b>Chromebook:</b> <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Show windows</kbd></li><li><b>iPad or phone:</b> press the power button and volume up together</li></ol></div>
 </section>`;
   }
   const sentBox = () => `<div class="hw-sent"><b>Handed in ✓</b><span>Your teacher can see your results now. You can close this page.</span></div>`;
@@ -279,7 +282,7 @@
   const teachOk = () => store.get('gc.teach.ok', '') === TEACH_HASH;
   function vGate(v, then) {
     document.title = 'Teachers only · Quilio';
-    v.innerHTML = `<div class="page cr teach"><div class="panel t-gate"><div class="t-lock">🔒</div><h1>Teachers only</h1><p>This part of Quilio is for teachers: setting homework and seeing students' results. Type the teacher password to continue.</p>
+    v.innerHTML = `<div class="page cr teach"><div class="panel t-gate"><div class="t-lock">🔒</div><h1>Teachers only</h1><p>This part of Quilio is for teachers: setting homework and keeping a history of it. Type the teacher password to continue.</p>
       <div class="t-link"><input id="gateIn" type="password" autocomplete="current-password" placeholder="Teacher password" aria-label="Teacher password"><button type="button" class="btn" data-gate="go">Unlock ${ARROW}</button></div><p class="t-msg" id="gateMsg" aria-live="polite"></p>
       <p class="t-gate-small">You only need to do this once on each device. Not a teacher? <a href="#chemistry">Go back to the lectures</a>.</p></div></div>`;
     const go = async () => { const val = $('#gateIn').value; if (!val) return; let h = '';
@@ -299,8 +302,8 @@
     if (!T.stage) T.stage = (STAGE_ORDER().find(S => S.id === 'igcse') || STAGE_ORDER()[0]).id;
     const prof = store.get('gc.teach.me', {});
     v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers'])}${teachNav('teach')}
-      <header class="page-head"><p class="kicker">For teachers · no sign-up</p><h1>Set homework in three steps</h1><p>Pick the lectures, choose the questions, and send one link. ${SYNC() ? 'Students answer on any device and press Hand in. You get one <b>teacher code</b>: type it into <a href="#teach-results">Class results</a> to see the whole class.' : 'Students answer on any device, no name needed, and paste a short code on Google Classroom. Paste all the codes into <a href="#teach-results">Class results</a> to see the whole class, without names.'}</p></header>
-      ${tutBtn(0, 'How to choose questions, send the link on Google Classroom, collect the codes and read the results. Every click explained.')}
+      <header class="page-head"><p class="kicker">For teachers · no sign-up</p><h1>Set homework in three steps</h1><p>Pick the lectures, choose the questions, and send one link. ${SYNC() ? 'Students answer on any device and press Hand in. You get one <b>teacher code</b>: type it into <a href="#teach-results">Class results</a> to see the whole class.' : 'Students answer on any device, no name needed, each in their own random order. At the end they screenshot their report and hand it in on Google Classroom. Everything you set is kept in <a href="#teach-results">Homework history</a>.'}</p></header>
+      ${tutBtn(0, 'How to choose questions, send the link on Google Classroom and find it again in Homework history. Every click explained.')}
       ${SYNC() ? signInBox() : ''}
       <ol class="t-steps">
         <li class="panel t-step"><h2><i>1</i>Choose the lectures</h2>
@@ -316,8 +319,8 @@
             <label>Due date<input id="tDue" type="date" min="${today()}"></label>
             <label>Quilio Tutor during this homework<select id="tTutor"><option value="">Off (students can't use it)</option><option value="h">Hints only (no answers)</option></select></label></div>
           <button type="button" class="btn" data-t="make">Make the homework link ${ARROW}</button><div id="tOut"></div></li></ol>
-      ${myHW().length ? `<section class="t-mine"><h2>Homework you have set</h2><p class="sub">Saved in this browser.</p><div class="t-mine-list">${myHW().slice().reverse().map(h => `<div class="panel t-mine-row"><div><b>${esc(h.P.t)}</b><small>${h.P.cl ? esc(h.P.cl) + ' · ' : ''}${plural(h.P.it.length, 'question')}${h.P.due ? ' · due ' + fmtDay(h.P.due) : ''}</small></div><button type="button" class="chip" data-t="copylink" data-id="${h.P.id}">Copy link</button><a class="chip" href="#teach-results" data-t="results" data-id="${h.P.id}">Results</a><button type="button" class="chip" data-t="print" data-id="${h.P.id}">Print</button></div>`).join('')}</div></section>` : ''}
-      ${SYNC() ? `<details class="panel t-help"><summary>How does it work?</summary><p>Your teacher code keeps your homework together. The homework link holds the questions, so students need no accounts. When a student presses Hand in, their answers, score and time are saved to one Google Sheet under your homework. You type your teacher code into <b>Class results</b> to see every class, every homework and every student's report. It is not exam-proof security: use it for homework and practice, not for tests that count.</p></details>` : `<details class="panel t-help"><summary>How does it work without accounts?</summary><p>The homework link holds the whole homework, so there is nothing to set up. When a student finishes, Quilio gives them a completion code that holds their answers and time. They hand the code in (a private comment on the Google Classroom assignment works well). You paste all the codes into <b>Class results</b>, and Quilio shows the class at a glance and every question's results. Nothing is stored on a server. The code is checked for tampering, but it is not exam-proof security: use it for homework, not for tests that count.</p></details>`}</div>`;
+      ${myHW().length ? `<p class="t-mine-go"><a class="btn small ghost" href="#teach-results">See all ${pl(myHW().length, 'homework', 'homework')} you have set in Homework history ${ARROW}</a></p>` : ''}
+      ${SYNC() ? `<details class="panel t-help"><summary>How does it work?</summary><p>Your teacher code keeps your homework together. The homework link holds the questions, so students need no accounts. When a student presses Hand in, their answers, score and time are saved to one Google Sheet under your homework. You type your teacher code into <b>Class results</b> to see every class, every homework and every student's report. It is not exam-proof security: use it for homework and practice, not for tests that count.</p></details>` : `<details class="panel t-help"><summary>How does it work without accounts?</summary><p>The homework link holds the whole homework, so there is nothing to set up. Each student gets the same questions in their own random order. When they finish, Quilio shows them a report (each question ✓, ✗ or part marks, their score and time), numbered in your order (#1, #2…). They screenshot it and hand it in on Google Classroom. Nothing is stored on a server; your list of homework is kept in this browser under <b>Homework history</b>. A screenshot is not exam-proof: use it for homework, not for tests that count.</p></details>`}</div>`;
     renderLec(); await renderQ();
     if (!store.get('gc.tut.auto', 0)) { store.set('gc.tut.auto', 1); setTimeout(() => { if (location.hash === '#teach' && !$('.tut')) openTut(0); }, 600); }
   }
@@ -356,20 +359,21 @@
       $('#tOut').innerHTML = '<p class="cr-wait">Making the homework…</p>'; P.id = rid() + rid();
       try { const j = await apiPost({ t: 'reg', h: P.id, tid: tp.t, k: tp.k, ti: P.t, cl: P.cl, by: P.by, due: P.due, it: P.it });
         if (j && j.ok) { P.sy = 1; tc = myTC(); } else regErr = j && j.err === 'wrong teacher code' ? 'Your saved teacher code is not right any more. Press “Use a different code” at the top and type it again.' : ''; } catch (e) { } }
-    store.set('gc.teach.me', { by: P.by, cl: P.cl }); const mine = myHW(); mine.push({ P, made: Date.now(), tc }); store.set('gc.teach.hw', mine.slice(-60));
+    store.set('gc.teach.me', { by: P.by, cl: P.cl }); const mine = myHW(); mine.push({ P, made: Date.now(), tc }); store.set('gc.teach.hw', mine.slice(-300));
     const link = hwLink(P), share = 'https://classroom.google.com/share?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(P.t);
     $('#tOut').innerHTML = `<div class="t-done"><p class="kicker">Ready ✓</p><h3>${esc(P.t)}</h3><p>${plural(refs.length, 'question')}${P.due ? ' · due ' + fmtDay(P.due) : ''}.${tc ? ' Send this link to your class:' : ''}</p>
       ${tc ? `<div class="t-link"><input type="text" readonly value="${esc(link)}" aria-label="Homework link"><button type="button" class="btn small" data-t="copyout">Copy link</button></div>` : ''}
       <div class="t-share"><a class="btn small ghost" href="${esc(share)}" target="_blank" rel="noopener">Share to Google Classroom</a><a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener">Preview as a student</a><button type="button" class="btn small ghost" data-t="print" data-id="${P.id}">Print a paper copy</button></div>
       ${tc ? `<p class="t-tell">Tell the class: <i>“Do the questions and press <b>Hand in</b> at the end.”</i> Their results arrive by themselves.</p>
         <p class="t-tell">To see them, open <a href="#teach-results">Class results</a> and type your teacher code. This homework will be under <b>${esc(P.cl || 'No class name')}</b>.</p>`
-      : `<div class="t-howto"><h4>Post it on Google Classroom as a <u>Question</u></h4>
-          <ol class="do"><li>Press <b>Share to Google Classroom</b>, choose your class, then choose <b>Ask question</b> (or in Classroom: <b>Create → Question</b>, type <b>Short answer</b>).</li>
-          <li>Paste this as the question (it has the link in it):<div class="say"><span>${esc(qText2(P, link))}</span><button type="button" class="btn small" data-t="copyq">Copy the question text</button></div></li>
-          <li>Students do the homework without typing a name, press <b>Copy my code</b> at the end, and paste the code as their answer.</li>
-          <li>To see the results: in Classroom open the question, go to <b>Student answers</b>, press <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>Ctrl</kbd>+<kbd>C</kbd>, and paste it all into <a href="#teach-results">Class results</a>. You see the whole class: scores, time, every question. The codes have no names, so the report shows Student 1, Student 2…</li></ol></div>${SYNC() ? `<p class="t-err">${regErr || 'The results hand-in could not be reached, so this homework uses completion codes instead.'}</p>` : ''}`}</div>`;
+      : `<div class="t-link"><input type="text" readonly value="${esc(link)}" aria-label="Homework link"><button type="button" class="btn small" data-t="copyout">Copy link</button></div>
+        <div class="t-howto"><h4>Send it on Google Classroom</h4>
+          <ol class="do"><li>Press <b>Share to Google Classroom</b>, choose your class, then choose <b>Create assignment</b>. The link is already attached.</li>
+          <li>Paste these instructions into the assignment:<div class="say"><span>${esc(qText2(P, link))}</span><button type="button" class="btn small" data-t="copyq">Copy the instructions</button></div></li>
+          <li>Set the due date in Classroom too, then press <b>Assign</b>. Students do the homework, screenshot their report at the end and attach it. You see every screenshot under <b>Student work</b>.</li></ol>
+          <p class="t-tell">Every student gets these questions in a different random order. Their report numbers them in your order (#1, #2…), the same as in <a href="#teach-results">Homework history</a>, where this homework is now saved.</p></div>${SYNC() ? `<p class="t-err">${regErr || 'The results hand-in could not be reached.'}</p>` : ''}`}</div>`;
   }
-  const qText2 = (P, link) => `${P.t}: open this link and answer every question (no name needed). At the end press Copy my code, paste the code as your answer here and press Turn in. ${link}`;
+  const qText2 = (P, link) => `${P.t}: open this link and answer every question (no name needed). Everyone gets the questions in a different order. At the end, take a screenshot of your report, attach it here and press Turn in. ${link}`;
   async function printHW(id) { const h = myHW().find(x => x.P.id === id); if (!h) return; const items = (await resolve(h.P.it)).filter(Boolean); printSheet(h.P.t, `${h.P.cl ? h.P.cl + ' · ' : ''}${plural(items.length, 'question')}${h.P.due ? ' · due ' + fmtDay(h.P.due) : ''}${h.P.by ? ' · ' + h.P.by : ''}`, items); }
 
   /* =====================================================================
@@ -393,6 +397,74 @@
     const out = [], bad = [], unknown = [], { codes, cut, found } = findCodes(text);
     codes.forEach(c => { try { if (c.startsWith('QH2.')) { const o = fromQH2(c.split('.')[1]); if (!o) bad.push('?'); else if (o.unknown) unknown.push(o.n); else out.push(o); } else out.push(JSON.parse(unb64(c.split('.')[1]))); } catch (e) { bad.push('?'); } });
     return { out, bad, cut: cut.length, found, unknown };
+  }
+
+
+  // styles for Homework history and the screenshot report (kept here so this feature is one file)
+  (function () { if (document.getElementById('hh-css')) return; const st = document.createElement('style'); st.id = 'hh-css'; st.textContent = `
+    .hh-list{display:grid;gap:14px;margin-top:14px}
+    .hh-card{padding:18px 20px}
+    .hh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+    .hh-top h2{margin:0;font-size:20px;line-height:1.25}
+    .hh-sub{margin:4px 0 0;color:var(--ink-2);font-size:14px}
+    .hh-due{flex:none;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;background:var(--line-2);color:var(--ink-2)}
+    .hh-due.is-soon{background:#e3f3e8;color:#1d6b3a}.hh-due.is-today{background:#fff1d6;color:#8a5a00}.hh-due.is-past{background:#fde4e4;color:#a22b2b}
+    .hh-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0 10px}
+    .hh-facts div{background:var(--line-2);border-radius:12px;padding:9px 12px}
+    .hh-facts dt{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin:0}
+    .hh-facts dd{margin:2px 0 0;font-weight:600;font-size:14.5px}
+    .hh-facts dd small{display:block;font-weight:400;font-size:12.5px;color:var(--ink-2)}
+    .hh-lecs{font-size:14px;color:var(--ink-2);margin-bottom:12px;line-height:1.9}
+    .hh-qs-box{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+    .hh-qs-box summary{cursor:pointer;font-weight:600;font-size:14.5px}
+    .hh-qs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+    .hh-qs li{display:grid;grid-template-columns:42px 1fr;gap:4px 10px;padding:9px 10px;border:1px solid var(--line-2);border-radius:10px;font-size:14px}
+    .hh-qs li>b{grid-row:span 2;color:var(--ink-3)}
+    .hh-q-meta{font-size:12.5px}.hh-q-t{color:var(--ink)}
+    .hh-count{font-size:13.5px;color:var(--ink-3);align-self:center}
+    .hh-del[data-armed="1"]{background:#fde4e4;color:#a22b2b}
+    .t-mine-go{margin:18px 0}
+    .hw-shot-note{font-size:12.5px;color:var(--ink-3);margin:8px 0 0}
+  `; document.head.appendChild(st); })();
+  /* ---------- Homework history: every homework this browser has set, with everything that was in it ---------- */
+  const longDay = ms => new Date(ms).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  function dueState(due) {
+    if (!due) return { t: 'No due date', c: '' };
+    const d = Math.round((new Date(due + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 86400000);
+    return d < 0 ? { t: `Was due ${fmtDay(due)} · ${plural(-d, 'day')} ago`, c: 'is-past' } : d === 0 ? { t: `Due today · ${fmtDay(due)}`, c: 'is-today' } : { t: `Due ${fmtDay(due)} · in ${plural(d, 'day')}`, c: 'is-soon' };
+  }
+  function hhCard(h) {
+    const P = h.P, ds = dueState(P.due), lecs = [...new Set((P.it || []).map(r => String(r).split('~')[0]))].map(id => GC.BY[id]).filter(Boolean);
+    const link = hwLink(P), share = 'https://classroom.google.com/share?url=' + encodeURIComponent(link) + '&title=' + encodeURIComponent(P.t);
+    const find = `${P.t} ${P.cl || ''} ${P.by || ''} ${lecs.map(L => L.stage.label + ' ' + L.code + ' ' + L.title).join(' ')}`.toLowerCase();
+    return `<article class="panel hh-card" data-id="${esc(P.id)}" data-s="${esc(find)}">
+      <div class="hh-top"><div><h2>${esc(P.t)}</h2><p class="hh-sub">${P.cl ? `<b>${esc(P.cl)}</b> · ` : ''}${P.by ? esc(P.by) + ' · ' : ''}${plural((P.it || []).length, 'question')}</p></div><span class="hh-due ${ds.c}">${ds.t}</span></div>
+      <dl class="hh-facts"><div><dt>Assigned</dt><dd>${h.made ? longDay(h.made) : 'Unknown'}</dd></div><div><dt>Due date</dt><dd>${P.due ? fmtDay(P.due) + ' ' + P.due.slice(0, 4) : 'None'}</dd></div>
+        <div><dt>Questions</dt><dd class="hh-mix">${plural((P.it || []).length, 'question')}</dd></div><div><dt>Quilio Tutor</dt><dd>${P.tu === 'h' ? 'Hints only' : 'Off'}</dd></div></dl>
+      <div class="hh-lecs"><b>Lectures:</b> ${lecs.length ? lecs.map(L => `<span class="tag" style="${hue(L)}">${L.stage.label} ${L.code}</span> ${esc(L.title)}`).join(' · ') : 'Unknown'}</div>
+      <div class="t-share"><button type="button" class="btn small" data-t="copylink" data-id="${esc(P.id)}">Copy link</button><button type="button" class="btn small ghost" data-t="copyqh" data-id="${esc(P.id)}">Copy the instructions</button><a class="btn small ghost" href="${esc(share)}" target="_blank" rel="noopener">Share to Google Classroom</a><a class="btn small ghost" href="${esc(link)}" target="_blank" rel="noopener">Preview as a student</a><button type="button" class="btn small ghost" data-t="print" data-id="${esc(P.id)}">Print</button><button type="button" class="chip hh-del" data-t="hhdel" data-id="${esc(P.id)}">Remove</button></div>
+      <details class="hh-qs-box"><summary>See all ${plural((P.it || []).length, 'question')} (#1, #2… as on students' reports)</summary><ol class="hh-qs"><li class="cr-wait">Loading the questions…</li></ol></details></article>`;
+  }
+  async function hhFill(card) {
+    const h = myHW().find(x => x.P.id === card.dataset.id); if (!h || card.dataset.done) return; card.dataset.done = '1';
+    let items = []; try { items = await resolve(h.P.it || []); } catch (e) { }
+    const ok = items.filter(Boolean), marks = ok.reduce((a, it) => a + marksOf(it), 0), kinds = {}; ok.forEach(it => { kinds[it.k] = (kinds[it.k] || 0) + 1; });
+    const mix = card.querySelector('.hh-mix'); if (mix) mix.innerHTML = `${plural(items.length, 'question')} · ${plural(marks, 'mark')}<small>${Object.entries(kinds).map(([k, n]) => `${n} ${KIND[k].toLowerCase()}`).join(' · ')}</small>`;
+    const ol = card.querySelector('.hh-qs'); if (!ol) return;
+    ol.innerHTML = items.map((it, n) => { if (!it) return `<li><b>#${n + 1}</b><span>This question is no longer on Quilio.</span></li>`; const L = GC.BY[it.src];
+      return `<li><b>#${n + 1}</b><span class="hh-q-meta"><span class="t-kind k-${it.k}">${KIND[it.k]}${it.k !== 'c' && it.k !== 'lt' ? ' · ' + plural(marksOf(it), 'mark') : ' · 1 mark'}</span>${L ? ` <span class="tag" style="${hue(L)}">${L.stage.label} ${L.code}</span>` : ''}</span><span class="hh-q-t">${il(it.q.q)}</span></li>`; }).join('');
+  }
+  function vHistory(v) {
+    document.title = 'Homework history · Quilio';
+    const list = myHW().slice().reverse();
+    v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers', 'Homework history'])}${teachNav('teach-results')}
+      <header class="page-head"><p class="kicker">For teachers</p><h1>Homework history</h1><p>Every homework you have set, newest first: when you assigned it, when it is due, which lectures and exactly which questions. Copy a link again, preview it or print it.</p></header>
+      ${list.length ? `<div class="filterbar"><input id="hhSearch" type="search" placeholder="Search by title, class or lecture" aria-label="Search homework" autocomplete="off"><span class="hh-count" id="hhCount">${pl(list.length, 'homework', 'homework')}</span></div>
+        <div class="hh-list" id="hhList">${list.map(hhCard).join('')}</div>
+        <p class="t-gate-small">This list is kept in this browser only. On another computer or browser you will see that browser's list.</p>`
+      : `<div class="panel cr-empty"><h2>No homework yet</h2><p>Homework you set appears here, with its due date, its questions and its link.</p><a class="btn" href="#teach">Set your first homework ${ARROW}</a></div>`}</div>`;
+    $$('.hh-card', v).forEach(c => { const d = c.querySelector('details'); if (d) d.addEventListener('toggle', () => { if (d.open) hhFill(c); }); });
+    $$('.hh-card', v).slice(0, 12).forEach((c, k) => setTimeout(() => { if (c.isConnected) hhFill(c); }, 150 + k * 120));
   }
   /* ---------- Class results: teacher code → classes → homework → report ---------- */
   let RC = null, pendingOpen = null; // RC: { name, hw: [...] } from the last fetch or the pasted codes
@@ -623,7 +695,9 @@
       else if (a === 'tcsave') { if (await saveTC($('#tcUse').value, $('#tcUseMsg'))) vTeach(view); }
       else if (a === 'tcchange') { store.set('gc.teach.name', ''); vTeach(view); setTimeout(() => { const t = $('#tcUse'); if (t) { t.select(); t.focus(); } }, 50); }
       else if (a === 'copylink') { const h = myHW().find(x => x.P.id === b.dataset.id); if (h) copy(hwLink(h.P), b); }
-      else if (a === 'results') { RS.hw = b.dataset.id; pendingOpen = b.dataset.id; }
+      else if (a === 'copyqh') { const h = myHW().find(x => x.P.id === b.dataset.id); if (h) copy(qText2(h.P, hwLink(h.P)), b); }
+      else if (a === 'hhdel') { if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Press again to remove'; setTimeout(() => { if (b.isConnected) { b.dataset.armed = ''; b.textContent = 'Remove'; } }, 4000); }
+        else { store.set('gc.teach.hw', myHW().filter(x => x.P.id !== b.dataset.id)); vHistory(view); } }
       else if (a === 'print') printHW(b.dataset.id);
       return; }
     if (b.dataset.r) { const a = b.dataset.r;
@@ -645,7 +719,8 @@
   view.addEventListener('click', e => { const b = e.target.closest('[data-gate="lock"]'); if (!b) return; store.set('gc.teach.ok', ''); Classroom.teach(view, location.hash.slice(1)); });
   view.addEventListener('paste', e => { if (e.target.id === 'rsIn' && !SYNC()) setTimeout(addPasted, 30); });
   view.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const id = e.target.id; if (id === 'rcIn') openClasses(); else if (id === 'tcUse') $('[data-t="tcsave"]').click(); else if (id === 'hwName') hwStart(); });
-  view.addEventListener('input', e => { if (e.target.id === 'tSearch') { T.q = e.target.value; renderLec(); } if (e.target.id === 'hwName') e.target.classList.remove('is-bad'); });
+  view.addEventListener('input', e => { if (e.target.id === 'hhSearch') { const q = e.target.value.trim().toLowerCase(); let n = 0; $$('.hh-card').forEach(c => { const on = !q || c.dataset.s.includes(q); c.hidden = !on; if (on) n++; }); const cnt = $('#hhCount'); if (cnt) cnt.textContent = q ? `${n} found` : pl($$('.hh-card').length, 'homework', 'homework'); }
+    if (e.target.id === 'tSearch') { T.q = e.target.value; renderLec(); } if (e.target.id === 'hwName') e.target.classList.remove('is-bad'); });
 
 
   /* =====================================================================
@@ -757,7 +832,7 @@ Any questions, just reply to this email.` });
      THE TEACHER TUTORIAL
      ===================================================================== */
   const ui = s => `<span class="ui">${s}</span>`, uil = s => `<span class="ui l">${s}</span>`;
-  const SAY = 'Open the link and answer every question (no name needed). At the end press Copy my code, paste the code as your answer to this question and press Turn in. Your first try is what counts.';
+  const SAY = 'Open the link and answer every question (no name needed). Everyone gets the questions in a different order. At the end, take a screenshot of your report, attach it here and press Turn in. Your first try is what counts.';
   const TUT = [
     { t: 'What this does', h: `<h3>Homework in one link, results in one paste</h3><p class="lead">Quilio's teacher tools let you set homework from any lecture, send it as a single link, and see how every student did on every question. There are no accounts, no class lists to type in and nothing to install. It works on laptops, tablets and phones.</p>
       <div class="tut-mock"><div class="tut-flow"><div><span>📚</span><b>1. You pick</b>lectures and questions</div><div><span>🔗</span><b>2. One link</b>made for you</div><div><span>🧑‍🎓</span><b>3. Students answer</b>answers saved, marks hidden from them</div><div><span>🧾</span><b>4. They hand in a code</b>a private comment on Classroom</div><div><span>📊</span><b>5. You paste the codes</b>class results, question by question</div></div></div>
@@ -900,6 +975,52 @@ Any questions, just reply to this email.` });
     swap('Reading the results', { t: 'Reading the results', show: '.t-open', h: `<h3>Reading the results</h3><ol class="do"><li>Open ${uil('2 · Class results')} and type your teacher code. You see <b>Hello, your name</b> and a box for each class.</li><li>Inside each class is every homework you set, newest first, with how many handed in and the class average.</li><li>Press a homework. Its report opens. Press ${ui('← All my classes')} to go back, and ${ui('↻ Refresh')} to fetch new hand-ins.</li></ol>
       <h4>What the report shows, top to bottom</h4><ul class="tips"><li><b>Cards</b>: how many handed in, the class average, the typical time, how many were late.</li><li><b>Reteach first</b>: the lectures the class found hardest.</li><li><b>The grid</b>: ✓ right · a letter = the wrong option chosen · 1/3 = some marks · 👁 = looked at the answer first.</li><li><b>Each student</b>: press a name to see every mark they lost: the option they chose, the number they wrote, or the mark-scheme points they missed, with their written answer.</li><li><b>Question by question</b>: how the class answered each one.</li><li><b>Overall class evaluation</b>: a summary, who needs support, the common mistakes, and suggested next steps, with a button to set a follow-up on the questions below 60%.</li></ul>` });
   }
+
+  // screenshot hand-in (Nov 2026): no codes and no results pages. Students screenshot their report; teachers keep a Homework history.
+  if (!SYNC()) {
+    const get = t => TUT.find(x => x.t === t), s1 = get('Step 1: choose lectures'), s2 = get('Step 2: choose questions'), les = get('Using it in lessons');
+    if (s2) s2.h = s2.h.replace(/The questions are chosen <b>once<\/b>, when you make the link, so every student gets exactly the same homework\./, 'The questions are chosen <b>once</b>, when you make the link, so every student gets the same questions, but <b>each student sees them in a different random order</b>, so “what did you put for number 5?” does not work.')
+      .replace('They appear in the order you ticked them.', 'Your list keeps the order you ticked them (#1, #2…); each student still sees them in a random order.');
+    if (les) les.h = les.h.replace(/, and review the grid together after 10 minutes\./, ', and go through the answers together after 10 minutes.').replace('Paste the codes before the next lesson and start with the most common wrong answer.', 'Look through the screenshots before the next lesson and start with the question most people got wrong.').replace(/; use <span class="ui l">Reteach first<\/span> to plan the revision lesson\./, '.');
+    const NEW = [
+      { t: 'What this does', h: `<h3>Homework in one link</h3><p class="lead">Set homework from any Quilio lecture and send it as one link on Google Classroom. No accounts, no class lists and nothing to install. It works on laptops, tablets and phones.</p>
+        <div class="tut-mock"><div class="tut-flow"><div><span>📚</span><b>1. You pick</b>lectures and questions</div><div><span>🔗</span><b>2. One link</b>posted as a Classroom assignment</div><div><span>🔀</span><b>3. Students answer</b>each in a random order</div><div><span>📸</span><b>4. They screenshot</b>their report and turn it in</div><div><span>🗂️</span><b>5. Homework history</b>everything you set, in one list</div></div></div>
+        <p class="lead" style="margin-top:14px">The whole tour takes about 3 minutes. Use <kbd>→</kbd> and <kbd>←</kbd> on your keyboard, or the buttons below.</p>` },
+      s1, s2,
+      { t: 'Step 3: name and send', show: '.t-step:nth-child(3)', h: `<h3>Step 3 · Name it and make the link</h3>
+        <ol class="do"><li><b>Title</b>: leave it empty and Quilio names it from the lectures (for example <i>IGCSE 2.4 to 2.5 homework</i>), or type your own.</li>
+          <li><b>Class</b> (for example <i>10M</i>) and <b>Your name</b> (for example <i>Mr Lee</i>): students see these at the top and on their report. Quilio remembers them for next time.</li>
+          <li><b>Due date</b>: optional. Students see a “Due Fri 5 Dec” badge, and their report says <i>on time</i> or <i>late</i>.</li>
+          <li>Click ${ui('Make the homework link →')}. A green box appears with your link.</li></ol>
+        <h4>The buttons in the green box</h4><ol class="do"><li>${ui('Copy link')}: the homework link on its own.</li><li>${ui('Copy the instructions')}: instructions for students with the link inside, ready to paste into Classroom.</li><li>${uil('Share to Google Classroom')}: opens Classroom with the link already attached.</li><li>${uil('Preview as a student')}: opens exactly what your students will see.</li><li>${uil('Print a paper copy')}: a worksheet for students without a device.</li></ol>` },
+      { t: 'Sending it on Google Classroom', h: `<h3>Sending it through Google Classroom</h3>
+        <ol class="do"><li>Click ${uil('Share to Google Classroom')}. Classroom opens in a new tab (sign in with your school account if asked).</li>
+          <li>Choose your <b>class</b>, then <b>Create assignment</b>. The Quilio link is already attached.</li>
+          <li>Paste the instructions (press ${ui('Copy the instructions')}), set the due date, then click <b>Assign</b>.</li>
+          <li>Students attach the screenshot of their report and press <b>Turn in</b>. You see every screenshot under <b>Student work</b>.</li></ol>
+        <div class="say"><b>Instructions to paste for students:</b><span>${esc(SAY)}</span><button type="button" class="btn small" data-tut="copysay">Copy these instructions</button></div>
+        <ul class="tips"><li>You can also send the link by email, Teams or a QR code on the board: anything that opens a web page works.</li></ul>` },
+      { t: 'What students see', h: `<h3>What your students see</h3><p class="lead">The link opens a homework page with your title, class and due date at the top. There is no name box: they start straight away.</p>
+        <ol class="do"><li>The questions come in a <b>random order for each student</b>, numbered Q1, Q2… on their screen. If they close the page and come back on the same device, they keep the same order.</li>
+          <li>Each answer is saved as soon as they give it and cannot be changed. While answering they do <b>not</b> see whether it was right.</li>
+          <li>When every question is answered, they see their <b>report</b>: each question ✓, ✗ or part marks, their score, their time, and on time or late.</li>
+          <li>On the report the questions are numbered <b>#1, #2… in your order</b>, the same as in Homework history, so every screenshot lines up with your list.</li>
+          <li>They take a screenshot (the report tells them how on each kind of device), attach it on Classroom and press <b>Turn in</b>.</li></ol>` },
+      { t: 'Homework history', show: '.cr-nav', h: `<h3>Homework history</h3><p class="lead">Open ${uil('2 · Homework history')} at the top of the teacher pages. Every homework you have set is there, newest first.</p>
+        <ul class="tips"><li>For each one: the title, class and your name, <b>when you assigned it</b>, <b>when it is due</b> (and how many days are left or how long ago it was), the lectures it covers and the Quilio Tutor setting.</li>
+          <li>Press <b>See all questions</b> for the full list, numbered #1, #2… like your students' reports, with the type and marks of each question.</li>
+          <li>${ui('Copy link')}, ${ui('Copy the instructions')}, ${uil('Share to Google Classroom')}, ${uil('Preview as a student')} and ${uil('Print')} work just like in the green box. ${uil('Remove')} takes it off the list (the link itself keeps working).</li>
+          <li>Use the search box to find a homework by title, class or lecture.</li>
+          <li>The list is kept in this browser, so use the same computer and browser.</li></ul>` },
+      les,
+      { t: 'Questions and limits', h: `<h3>Good to know</h3><ul class="tips">
+        <li><b>Where is the data?</b> Your homework list is in your browser. Each student's answers stay on their own device, and their report reaches you as a screenshot on Classroom. Quilio has no server and no database.</li>
+        <li><b>Can a student cheat?</b> Random order stops “what's number 5?”, but a screenshot can be edited and friends can still talk about a question. Use it for homework and practice, not for tests that count.</li>
+        <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li></ul>
+        <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 1. 🎉</p>` }
+    ].filter(Boolean);
+    TUT.splice(0, TUT.length, ...NEW);
+  }
   let tutAt = 0;
   function openTut(at) {
     tutAt = at || 0; const done = new Set(store.get('gc.tut.seen', []));
@@ -927,7 +1048,7 @@ Any questions, just reply to this email.` });
   const tutBtn = (at, sub) => `<button type="button" class="t-tut-btn" data-tutopen="${at || 0}"><span class="pl"><svg viewBox="0 0 24 24" fill="#0a2440" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><span class="tx"><small>New here? Start with this</small><b>Watch the step-by-step tutorial</b><span>${sub}</span></span><span class="dur">10 short steps · 4 min</span></button>`;
   document.addEventListener('click', e => { const b = e.target.closest('[data-tutopen]'); if (b) openTut(+b.dataset.tutopen); });
 
-  window.Classroom = { teach: (v, h) => { const open = () => h === 'teach-results' ? vResults(v) : h === 'teach-admin' ? vAdmin(v) : vTeach(v); if (teachOk()) open(); else vGate(v, open); }, hw: vHW, mistakes: vMistakes, leave: () => { HW = null; } };
+  window.Classroom = { teach: (v, h) => { const open = () => h === 'teach-results' ? (SYNC() ? vResults(v) : vHistory(v)) : h === 'teach-admin' ? vAdmin(v) : vTeach(v); if (teachOk()) open(); else vGate(v, open); }, hw: vHW, mistakes: vMistakes, leave: () => { HW = null; } };
   // the router may have run before this file loaded: if the address is one of these pages, show it now
   if (/^#(teach|teach-results|mistakes|hw=)/.test(location.hash) && GC.IDX) window.dispatchEvent(new HashChangeEvent('hashchange'));
 })();
