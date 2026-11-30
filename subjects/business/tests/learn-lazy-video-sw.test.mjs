@@ -72,8 +72,19 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.match(sw, /if \(hit\) return hit/);
   /* registration is a best-effort, versioned tag */
   assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW2"/);
-  assert.match(html, /<script defer src="site\/app\.js\?v=biz-T3"/);
+  assert.match(html, /<script defer src="site\/app\.js\?v=biz-T4"/);
   assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW2', \{ scope: '\.\.\/' \}\)\.catch/);
+});
+
+test('the lesson-practice URL fetched by the site exists at the runtime data path', () => {
+  /* Both scripts live in learn/site/ and fetch data/lesson-practice.json, so the
+     copy must sit under learn/site/data/ too — the worker's data rule alone
+     cannot conjure a file that isn't there. */
+  assert.match(app, /fetch\('data\/lesson-practice\.json'\)/);
+  assert.match(read('learn/site/tools.js'), /fetch\('data\/lesson-practice\.json'\)/);
+  assert.ok(fs.existsSync(path.join(root, 'learn/site/data/lesson-practice.json')),
+    'learn/site/data/lesson-practice.json must exist at the URL the scripts fetch');
+  assert.ok(sw.includes('/\\/data\\/.*\\.json$/i'), 'that URL is handled by the SW data rule');
 });
 
 test('every tagged script and stylesheet in the learn page is cached under the SW scope', () => {

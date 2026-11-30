@@ -7,6 +7,31 @@
   if (!window.EC) return;
   var EC = window.EC;
 
+  /* MCQ mastery: correct answers on two separate UTC days within a week park
+   * the question for two weeks. The module is a plain global loaded by both
+   * this workspace and the study site; all helpers degrade to no-ops when it
+   * has not loaded (or when this file is evaluated in a Node harness). */
+  var MASTERY = window.BizMcqMastery;
+  function qid(q) {
+    if (!q) return "";
+    return String(q.id || ((q.chapter || "") + "|" + (q.question || "")));
+  }
+  function masteryRecord(q, correct) {
+    if (!MASTERY || typeof MASTERY.record !== "function" || !q) return;
+    try { MASTERY.record(qid(q), !!correct); } catch (e) {}
+  }
+  function masteryFilter(list) {
+    if (!MASTERY || typeof MASTERY.filter !== "function") return list;
+    try { return MASTERY.filter(list, qid).items; } catch (e) { return list; }
+  }
+  function masteryNote() {
+    if (!MASTERY || typeof MASTERY.noteHtml !== "function") return "";
+    try {
+      return MASTERY.noteHtml(MASTERY.hiddenCount(),
+        "study-panel-padding text-xs leading-relaxed text-[var(--surface-muted)]");
+    } catch (e) { return ""; }
+  }
+
   var SECTION_LABELS = {
     "1": "Business Activity",
     "2": "People in Business",
@@ -454,7 +479,7 @@
     renderModeBar(st);
 
     loadBank().then(function (items) {
-      st.items = items || [];
+      st.items = masteryFilter(items || []);
       var seen = {}, i;
       for (i = 0; i < st.items.length; i++) {
         if (st.items[i] && st.items[i].section) seen[st.items[i].section] = true;
@@ -463,6 +488,8 @@
         return (parseInt(a, 10) || 0) - (parseInt(b, 10) || 0);
       });
       var restored = restoreDraft(st);
+      /* A draft saved before a question was mastered must not resurrect it. */
+      if (restored && st.questions.length) st.questions = masteryFilter(st.questions);
       if (st.mode === "drill") {
         if (restored && st.index < st.questions.length) renderDrill(st);
         else startNewSet(st, st.size, "all", "all", false);
@@ -614,7 +641,9 @@
       if (st.wrongOnly && !idMap[q.id]) continue;
       out.push(q);
     }
-    return out;
+    /* Mastered questions never enter the drill rotation (also covers a bank
+     * restored from a draft before the module loaded). */
+    return masteryFilter(out);
   }
 
   function buildQuizSet(pool, count) {
@@ -649,6 +678,7 @@
     var q = st.questions[st.index];
     var correct = letter === q.correctOption;
     bumpCompleted();
+    masteryRecord(q, correct);
 
     if (correct) {
       st.score++; st.streak++;
@@ -805,6 +835,8 @@
     } else {
       out.push(renderQuestion(st));
     }
+    /* Mastered questions are skipped above; explain why at the bottom. */
+    out.push(masteryNote());
     out.push('</div></div></div>');
 
     saveDraft(st);
@@ -965,11 +997,11 @@
     st.records = readHistory();
     st.challengeId = st.challengeType === "daily" ? "daily-" + todayUTC() : "weekly-" + isoWeekKey();
 
-    var pool = st.items;
+    var pool = masteryFilter(st.items);
     if (st.challengeType === "weekly") {
       var advanced = [];
-      for (var a = 0; a < st.items.length; a++) {
-        if (st.items[a].questionType !== "2-Mark") advanced.push(st.items[a]);
+      for (var a = 0; a < pool.length; a++) {
+        if (pool[a].questionType !== "2-Mark") advanced.push(pool[a]);
       }
       if (advanced.length) pool = advanced;
     }
@@ -978,8 +1010,8 @@
     var rng = mulberry32(hashString(st.challengeId));
     var target = pool[Math.floor(rng() * pool.length)];
     var others = [];
-    for (var b = 0; b < st.items.length; b++) {
-      var q = st.items[b];
+    for (var b = 0; b < pool.length; b++) {
+      var q = pool[b];
       if (q.id !== target.id && q.correctAnswer !== target.correctAnswer) others.push(q);
     }
     others.sort(function () { return rng() - 0.5; });
@@ -1070,6 +1102,7 @@
     st.selectedOption = option;
     var correct = option === st.challengeQ.correctAnswer;
     var bonus = correct ? CHALLENGE_REWARDS[st.challengeType] : 0;
+    masteryRecord(st.challengeQ.target, correct);
     if (correct) {
       EC.earnPoints(bonus, st.challengeType === "daily" ? "Daily challenge solved" : "Weekly challenge solved", "challenge:" + st.challengeId);
       celebrate({ particleCount: 85, spread: 68, origin: { y: 0.65 } });
@@ -1264,6 +1297,7 @@
       out.push('</div>');
     }
 
+    out.push(masteryNote());
     out.push('</div></div>');
     st.content.innerHTML = out.join("");
   }
