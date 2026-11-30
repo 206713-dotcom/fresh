@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.693
+Without a calculator, two triangles give you every exact value. First, half a square: a right isosceles triangle with sides one, one and root two.
+
+2
+00:00:10.093 --> 00:00:16.571
+Second, half an equilateral triangle: sides one, root three and two, with angles thirty, sixty and ninety.
+
+3
+00:00:16.971 --> 00:00:31.174
+For obtuse angles, the sine of one hundred and eighty minus theta equals the sine of theta, and the cosine changes sign. So the sine of one hundred and fifty is a half, and the cosine of one hundred and twenty is minus a half.
+
+4
+00:00:31.574 --> 00:00:37.553
+Take sides a and b with the angle C between them. The height onto a is b times the sine of C.
+
+5
+00:00:37.953 --> 00:00:47.286
+Open the angle. The area grows until C is a right angle, then shrinks again, and the area at one hundred and fifty degrees equals the area at thirty.
+
+6
+00:00:47.686 --> 00:00:54.941
+Example. Sides six and eight with one hundred and fifty degrees between them: half of forty eight times a half, which is twelve.
+
+7
+00:00:55.341 --> 00:01:03.607
+Write the area three ways and divide by half a b c. You get the sine rule: each side over the sine of its opposite angle is the same.
+
+8
+00:01:04.007 --> 00:01:12.475
+That common value is the diameter of the circumcircle. Here is a triangle in its circle. Slide A round the arc: angle A does not change.
+
+9
+00:01:12.875 --> 00:01:20.539
+Stop when B A is a diameter. Now the angle at C is ninety degrees, so B C is the diameter times the sine of A.
+
+10
+00:01:20.939 --> 00:01:28.220
+So if B C is nine and angle A is thirty degrees, two R is nine divided by a half, eighteen, and R is nine.
+
+11
+00:01:28.620 --> 00:01:36.310
+The cosine rule extends Pythagoras to any triangle: c squared equals a squared plus b squared, minus two a b cos C.
+
+12
+00:01:36.710 --> 00:01:49.068
+At sixty degrees the cosine is a half, so the correction is just a b. Sides five and eight at sixty degrees give twenty five plus sixty four minus forty: forty nine. The third side is seven.
+
+13
+00:01:49.468 --> 00:01:59.687
+At one hundred and twenty degrees the cosine is minus a half, so you add a b instead. Three and five give nine plus twenty five plus fifteen, which is forty nine again.
+
+14
+00:02:00.087 --> 00:02:10.809
+Backwards, it finds an angle from three sides. For sides five, seven and eight, the angle opposite seven has cosine forty over eighty, a half. So it is sixty degrees.
+
+15
+00:02:11.209 --> 00:02:17.949
+And the largest angle is obtuse exactly when the longest side squared is more than the sum of the other two squares.
+
+16
+00:02:18.349 --> 00:02:23.449
+Heron's formula finds the area from the three sides alone. Let s be half the perimeter.
+
+17
+00:02:23.849 --> 00:02:34.501
+The contest favourite is thirteen, fourteen, fifteen. Then s is twenty one, and the area is the square root of twenty one times eight times seven times six: eighty four.
+
+18
+00:02:34.901 --> 00:02:44.488
+From the area you get everything else. The inradius is area over s, four. The circumradius is a b c over four times the area, sixty five eighths.
+
+19
+00:02:44.888 --> 00:02:49.650
+Your turn. Find the area of the triangle with sides nine, ten and seventeen.
+
+20
+00:02:59.050 --> 00:03:08.699
+Here s is eighteen, and the differences are nine, eight and one. Eighteen times nine times eight is twelve hundred and ninety six, which is thirty six squared.
+
+21
+00:03:09.099 --> 00:03:16.057
+Triangle A B C has A B six, A C nine and B C ten. The bisector of angle A meets B C at D.
+
+22
+00:03:16.457 --> 00:03:25.284
+The angle bisector theorem: D splits B C in the ratio of the neighbouring sides, six to nine. So B D is four and D C is six.
+
+23
+00:03:25.684 --> 00:03:32.548
+For the length of A D, use Stewart's theorem: b squared m plus c squared n equals a times d squared plus m n.
+
+24
+00:03:32.948 --> 00:03:40.438
+Five hundred and forty equals ten A D squared plus two hundred and forty, so A D squared is thirty, and A D is root thirty.
+
+25
+00:03:40.838 --> 00:03:49.162
+For a median, Stewart gives Apollonius' theorem: the median squared is two b squared plus two c squared minus a squared, all over four.
+
+26
+00:03:49.562 --> 00:03:56.663
+Three traps. At one hundred and twenty degrees the cosine is negative, so the correction term is added, not subtracted.
+
+27
+00:03:57.063 --> 00:04:01.378
+In half a b sine C, the angle must be the one between the two sides you use.
+
+28
+00:04:01.778 --> 00:04:11.049
+And the bisector splits the opposite side in the ratio of the neighbouring sides: B D over D C equals A B over A C, not the other way round.
+
+29
+00:04:11.449 --> 00:04:19.344
+To recap. Exact values come from the one one root two and the one root three two triangles. Area is half a b sine C.
+
+30
+00:04:19.744 --> 00:04:27.601
+The sine rule says a over sine A is two R. The cosine rule is Pythagoras with a correction, and Heron needs only the sides.
+
+31
+00:04:28.001 --> 00:04:34.946
+Bisectors split sides in the ratio of the neighbours, and Stewart finds cevian lengths. Now try the practice questions.
