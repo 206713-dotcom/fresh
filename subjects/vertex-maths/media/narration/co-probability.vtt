@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.190
+Most contest probability is counting in disguise. Find equally likely outcomes, count the ones you want, and divide by the total.
+
+2
+00:00:08.590 --> 00:00:15.975
+Two dice. Use the thirty six ordered pairs, because those really are equally likely. A total of eight happens five ways.
+
+3
+00:00:16.375 --> 00:00:24.823
+At least one six in two rolls? Go backwards. No six has probability five sixths times five sixths, twenty five over thirty six.
+
+4
+00:00:25.223 --> 00:00:28.957
+So at least one six is one minus that: eleven thirty sixths.
+
+5
+00:00:29.357 --> 00:00:37.225
+A bag has three red and two blue counters. Take two without putting the first back. The first is red with probability three fifths.
+
+6
+00:00:37.625 --> 00:00:44.674
+The second draw depends on the first. After a red, two of the four left are red. After a blue, three of the four are red.
+
+7
+00:00:45.074 --> 00:00:53.116
+What is the chance both are the same colour? Multiply along each branch. Red red is three fifths times two quarters, six twentieths.
+
+8
+00:00:53.516 --> 00:00:56.728
+Blue blue is two fifths times one quarter, two twentieths.
+
+9
+00:00:57.128 --> 00:01:01.802
+The two routes cannot both happen, so add them. Eight twentieths, which is two fifths.
+
+10
+00:01:02.202 --> 00:01:08.366
+Here are all thirty six outcomes for two dice, as a grid. Across is the first die, up is the second.
+
+11
+00:01:15.102 --> 00:01:23.002
+Now you are told that at least one die shows a six. Only the top row and the right hand column survive. That is eleven outcomes.
+
+12
+00:01:23.402 --> 00:01:30.496
+Which of those have a total of at least ten? Six four, four six, six five, five six, and six six. Five of them.
+
+13
+00:01:30.896 --> 00:01:38.320
+So the probability is five elevenths. Given that means you divide by the outcomes in the condition, not by thirty six.
+
+14
+00:01:38.720 --> 00:01:45.080
+In symbols, the probability of A given B is the probability of both, divided by the probability of B.
+
+15
+00:01:45.480 --> 00:01:52.157
+Alex and Bea each turn up at a random moment in the same hour, and each waits fifteen minutes. What is the chance they meet?
+
+16
+00:01:52.557 --> 00:01:58.619
+The two arrival times make a random point in a sixty by sixty square. So probability is area.
+
+17
+00:01:59.019 --> 00:02:04.174
+They meet when the times differ by at most fifteen minutes. That is a band along the diagonal.
+
+18
+00:02:04.574 --> 00:02:13.015
+It is easier to measure what is left: two corner triangles with legs of forty five. Together they make a forty five by forty five square.
+
+19
+00:02:13.415 --> 00:02:20.186
+As a fraction of the whole, that is three quarters squared, nine sixteenths. So they meet with probability seven sixteenths.
+
+20
+00:02:20.586 --> 00:02:29.522
+Expected value is the long run average. For a fair die, add the faces and divide by six. Twenty one over six, which is seven halves.
+
+21
+00:02:29.922 --> 00:02:39.795
+The best fact in the subject: expectation is linear. The expected value of a sum is the sum of the expected values, even when the parts depend on each other.
+
+22
+00:02:40.195 --> 00:02:46.654
+So ten dice have expected total ten times seven halves, which is thirty five. No distribution needed.
+
+23
+00:02:47.054 --> 00:02:55.447
+Three boys and three girls line up at random. How many boy girl neighbours do we expect? Give each of the five neighbouring pairs an indicator.
+
+24
+00:02:55.847 --> 00:03:00.166
+Your turn. Twelve dice are rolled. What is the expected number of sixes?
+
+25
+00:03:07.566 --> 00:03:12.276
+Each die is a six with probability one sixth. Twelve times one sixth is two.
+
+26
+00:03:12.676 --> 00:03:21.826
+Amy and Ben take turns rolling a die, Amy first. The first to roll a six wins. The game could last for ever, so do not add up an endless list.
+
+27
+00:03:22.226 --> 00:03:26.273
+Look one round ahead. Amy wins straight away with probability one sixth.
+
+28
+00:03:26.673 --> 00:03:36.807
+Or both miss, with probability twenty five thirty sixths. Then it is Amy’s turn again, exactly as at the start. So from there she wins with probability p.
+
+29
+00:03:37.207 --> 00:03:44.956
+Solve. Eleven thirty sixths of p equals one sixth, so p is six elevenths. A little better than a half, for going first.
+
+30
+00:03:45.356 --> 00:03:50.845
+The same trick finds waiting times. Waiting for two heads in a row takes six tosses on average.
+
+31
+00:03:51.245 --> 00:03:58.424
+Toss two coins. Someone says there are three outcomes, two heads, two tails, or one of each, so one of each is one third.
+
+32
+00:03:58.824 --> 00:04:05.225
+Those three are not equally likely. Label the coins. Heads tails and tails heads are different outcomes.
+
+33
+00:04:05.625 --> 00:04:10.908
+So one of each is two out of four, which is a half. Label identical objects before you count.
+
+34
+00:04:11.308 --> 00:04:19.685
+Recap. Count equally likely outcomes, and use the complement for at least one. Multiply along tree branches, and add separate routes.
+
+35
+00:04:20.085 --> 00:04:24.038
+Given that means shrink the sample space. Random points mean areas.
+
+36
+00:04:24.438 --> 00:04:32.188
+Expectation is linear, so break counts into indicators. And when a game can repeat, call the answer p and look one step ahead.
