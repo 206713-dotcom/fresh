@@ -139,7 +139,7 @@
   border-top: 1px solid #51706e;
 }
 
-.ev-controls button, .ev-settings summary, .ev-settings select {
+.ev-controls button {
   color: #f8faf0;
   background: #214147;
   border: 1px solid #5b7975;
@@ -149,7 +149,7 @@
   font: 600 .8rem/1.2 system-ui, sans-serif;
 }
 
-.ev-controls button, .ev-settings summary { cursor: pointer; }
+.ev-controls button { cursor: pointer; }
 .ev-controls .ev-play, .ev-controls button[aria-pressed="true"] {
   background: #c7e6a1;
   border-color: #c7e6a1;
@@ -160,24 +160,6 @@
 .ev-track { display: flex; align-items: center; flex: 1 1 165px; gap: 5px; min-width: 0; }
 .ev-progress { accent-color: #c7e6a1; min-width: 0; width: 100%; }
 .ev-time { white-space: nowrap; font: 500 .73rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-.ev-settings { position: relative; }
-.ev-settings label {
-  position: absolute;
-  z-index: 2;
-  inset: auto 0 calc(100% + 8px) auto;
-  display: grid;
-  gap: 6px;
-  min-width: 158px;
-  width: max-content;
-  max-width: min(260px, 77vw);
-  padding: 9px;
-  border: 1px solid #5b7975;
-  border-radius: 7px;
-  background: #102628;
-  font: 500 .76rem/1.2 system-ui, sans-serif;
-}
-
-.ev-settings select { max-width: 100%; width: 100%; }
 .econ-lesson-video .ev-status { flex-basis: 100%; margin: 0; color: #e8eedb; font-size: .79rem; }
 .ev-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .econ-lesson-video [hidden] { display: none; }
@@ -185,7 +167,6 @@
 @media (max-width: 520px) {
   .ev-screen { min-height: 350px; }
   .ev-track { order: 2; flex-basis: 100%; }
-  .ev-settings { margin-left: auto; }
   .ev-status { order: 3; }
 }
 @media (prefers-reduced-motion: reduce) {

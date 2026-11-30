@@ -2,12 +2,8 @@
 const EconLessonVideo = (() => {
   'use strict';
 
-  const speech = window.speechSynthesis;
   const themes = ['155 69% 70%', '194 86% 70%', '34 95% 70%', '248 90% 82%', '167 72% 64%', '341 85% 79%', '47 96% 68%'];
-  const maleVoiceNames = /\b(?:guy|ryan|george|david|mark|alex|daniel|arthur|eddy|reed|rishi|oliver|james|thomas|aaron|tom|evan|male)\b/i;
-  const naturalVoiceNames = /natural|neural|premium|enhanced|online/i;
   const captionKey = 'econ.video.captions';
-  const voiceKey = 'econ.video.voice';
   const featureDiagramIds = new Set([2871, 2872, 2905]);
   const chunk = (text, size) => {
     const words = text.trim().split(/\s+/);
@@ -147,15 +143,51 @@ const EconLessonVideo = (() => {
     } catch {}
   }
 
-  function englishVoices() {
-    return (speech?.getVoices() || []).filter(voice =>
-      /^en(?:[-_]|$)/i.test(voice.lang) || /\bEnglish\b/i.test(voice.name));
+  const workerUrl = new URL('lesson-narration-worker.js?v=1', document.currentScript.src);
+  const pending = new Map();
+  const progressListeners = new Set();
+  let worker, requestId = 0, downloadProgress = null;
+
+  function resetWorker(error) {
+    worker?.terminate();
+    worker = undefined;
+    downloadProgress = null;
+    for (const request of pending.values()) {
+      clearTimeout(request.timeout);
+      request.reject(error);
+    }
+    pending.clear();
   }
 
-  function voiceScore(voice) {
-    const identity = voice.name + ' ' + voice.voiceURI;
-    if (!maleVoiceNames.test(identity) || /female/i.test(identity)) return 0;
-    return 10 + (naturalVoiceNames.test(identity) ? 5 : 0) + (/en[-_]GB/i.test(voice.lang) ? 2 : 0);
+  function requestClip(text) {
+    if (!worker) {
+      worker = new Worker(workerUrl, { type: 'module' });
+      worker.onerror = () => resetWorker(new Error('Could not start the Kokoro narration model.'));
+      worker.onmessageerror = () => resetWorker(new Error('Could not read the narration audio.'));
+      worker.onmessage = ({ data }) => {
+        if (data.type === 'progress') {
+          downloadProgress = data.percentage;
+          progressListeners.forEach(update => update(downloadProgress));
+          return;
+        }
+        const request = pending.get(data.id);
+        if (!request) return;
+        if (data.type === 'error') {
+          resetWorker(new Error(data.message));
+          return;
+        }
+        clearTimeout(request.timeout);
+        pending.delete(data.id);
+        request.resolve(data);
+      };
+    }
+    return new Promise((resolve, reject) => {
+      const id = ++requestId;
+      const timeout = setTimeout(() => resetWorker(new Error('Narration took too long to load.')), 180_000);
+      pending.set(id, { resolve, reject, timeout });
+      try { worker.postMessage({ id, text }); }
+      catch (error) { resetWorker(error); }
+    });
   }
 
   function mount(host, lesson) {
@@ -186,25 +218,18 @@ const EconLessonVideo = (() => {
           <input class="ev-progress" type="range" min="0" max="${timeline.length - 1}" value="0">
           <span class="ev-time" aria-hidden="true"></span>
         </label>
-        <details class="ev-settings"><summary>Narration</summary>
-          <label>English voice <select class="ev-voice"></select></label>
-        </details>
         <p class="ev-status" role="status" hidden></p>
+        <button data-ev="silent" type="button" hidden>Continue with subtitles</button>
       </div>`;
     const frame = $('.ev-frame'), playButton = $('.ev-play'), captionsButton = $('[data-ev="captions"]');
-    const caption = $('.ev-caption'), progress = $('.ev-progress'), time = $('.ev-time'), status = $('.ev-status'), voiceSelect = $('.ev-voice');
+    const caption = $('.ev-caption'), progress = $('.ev-progress'), time = $('.ev-time'), status = $('.ev-status');
+    const silentButton = $('[data-ev="silent"]');
     drawBackdrop($('.ev-art'), lesson.topic.i, accent);
-    let active = false, playing = false, ended = false, captions = saved(captionKey) !== 'off';
-    let at = 0, renderedScene = -1, generation = 0, timer = null, utterance = null, voices = [];
-    let narrationFailed = false;
 
-    function refreshVoices() {
-      const selected = saved(voiceKey);
-      voices = englishVoices().sort((a, b) => voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name));
-      voiceSelect.replaceChildren(new Option(voices.some(voiceScore) ? 'Automatic (male voice)' : 'Automatic (device voice)', ''));
-      for (const voice of voices) voiceSelect.add(new Option(voice.name + ' · ' + voice.lang, voice.voiceURI));
-      if (voices.some(voice => voice.voiceURI === selected)) voiceSelect.value = selected;
-    }
+    let active = false, playing = false, ended = false, captions = saved(captionKey) !== 'off';
+    let at = 0, renderedScene = -1, generation = 0, timer = null;
+    let context, audioReady, source, startedAt, offset = 0, silent = false, disposeProgress = () => {};
+    const clips = new Map();
 
     function sayStatus(message) {
       status.textContent = message;
@@ -213,7 +238,7 @@ const EconLessonVideo = (() => {
 
     function updateCaptions() {
       captionsButton.setAttribute('aria-pressed', String(captions));
-      caption.hidden = !active || ended || (!captions && !narrationFailed);
+      caption.hidden = !active || ended || (!captions && !silent);
       caption.textContent = active && !ended ? timeline[at].text : '';
     }
 
@@ -231,6 +256,7 @@ const EconLessonVideo = (() => {
       frame.classList.toggle('ev-running', playing);
       host.classList.toggle('ev-started', active);
       playButton.textContent = playing ? 'Pause' : ended ? 'Play again' : active ? 'Resume' : 'Play video';
+      captionsButton.disabled = silent;
       progress.value = at;
       progress.setAttribute('aria-valuetext', ended ? 'End' : scenes[timeline[at].scene].title + ', about ' + clock(positions[at]));
       time.textContent = clock(positions[ended ? timeline.length : at]) + ' / ~' + clock(positions.at(-1));
@@ -240,107 +266,154 @@ const EconLessonVideo = (() => {
     function stopCue() {
       generation++;
       clearTimeout(timer);
-      if (utterance) {
-        utterance.onend = utterance.onerror = null;
-        utterance = null;
-        speech.cancel();
+      disposeProgress();
+      if (source) {
+        source.onended = null;
+        source.stop();
+        source.disconnect();
+        source = null;
       }
     }
 
-    function deliver() {
+    function clipAt(index) {
+      if (!clips.has(index)) {
+        const request = requestClip(timeline[index].text).then(({ samples, sampleRate }) => {
+          const buffer = context.createBuffer(1, samples.length, sampleRate);
+          buffer.copyToChannel(samples, 0);
+          return buffer;
+        }).catch(error => {
+          clips.delete(index);
+          throw error;
+        });
+        clips.set(index, request);
+        if (clips.size > 20) clips.delete(clips.keys().next().value);
+      }
+      return clips.get(index);
+    }
+
+    async function deliver() {
       const cue = timeline[at], token = generation;
-      const next = () => {
-        if (token !== generation || !playing) return;
+      const current = () => token === generation && playing;
+      const advance = () => {
+        if (!current()) return;
         stopCue();
-        if (at === timeline.length - 1) { playing = false; ended = true; render(); return; }
+        offset = 0;
+        if (at === timeline.length - 1) {
+          playing = false;
+          ended = true;
+          silentButton.hidden = true;
+          render();
+          return;
+        }
         at++;
         render();
         deliver();
       };
-      const fallback = () => {
-        if (token !== generation || !playing) return;
-        clearTimeout(timer);
-        if (utterance) {
-          utterance.onend = utterance.onerror = null;
-          utterance = null;
-          speech.cancel();
-        }
-        narrationFailed = true;
-        sayStatus('Narration is unavailable. The video will continue with subtitles.');
-        updateCaptions();
-        timer = setTimeout(next, cue.ms);
-      };
-      if (!speech || !window.SpeechSynthesisUtterance || narrationFailed) {
-        fallback();
+      if (silent) {
+        timer = setTimeout(advance, cue.ms);
         return;
       }
-      const selected = voices.find(v => v.voiceURI === voiceSelect.value) || voices.find(voiceScore);
-      const line = new SpeechSynthesisUtterance(cue.text);
-      if (selected) line.voice = selected;
-      line.lang = selected?.lang || 'en-GB';
-      line.rate = .94;
-      line.onstart = () => {
-        if (token !== generation) return;
-        clearTimeout(timer);
-        timer = setTimeout(fallback, Math.max(12000, cue.ms * 2.5));
+
+      const updateDownload = percentage => {
+        if (!current()) return;
+        const suffix = percentage === null ? '…' : ' (' + percentage + '%)…';
+        sayStatus('Preparing narration' + suffix);
       };
-      line.onend = () => {
-        // Leave a moment to read the diagram if a voice skips a symbol or short label.
-        if (token !== generation) return;
-        clearTimeout(timer);
-        utterance = null;
-        timer = setTimeout(next, cue.ms < 3000 ? 400 : 200);
-      };
-      line.onerror = fallback;
-      utterance = line;
-      timer = setTimeout(fallback, 6500);
-      try { speech.speak(line); } catch { fallback(); }
+      progressListeners.add(updateDownload);
+      disposeProgress = () => progressListeners.delete(updateDownload);
+      const waitForAudio = setTimeout(() => {
+        if (!current()) return;
+        updateDownload(downloadProgress);
+        silentButton.hidden = false;
+      }, 600);
+      try {
+        await audioReady;
+        if (!current()) return;
+        const buffer = await clipAt(at);
+        if (!current()) return;
+        disposeProgress();
+        sayStatus('');
+        silentButton.hidden = true;
+        source = context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(context.destination);
+        source.onended = advance;
+        startedAt = context.currentTime - offset;
+        source.start(0, Math.min(offset, Math.max(0, buffer.duration - .001)));
+        if (at + 1 < timeline.length) clipAt(at + 1).catch(() => {});
+      } catch (error) {
+        if (!current()) return;
+        stopCue();
+        playing = false;
+        sayStatus('Narration could not load. Press Resume to try again, or continue with subtitles.');
+        silentButton.hidden = false;
+        render();
+        console.warn('EcBiz lesson narration', error);
+      } finally {
+        clearTimeout(waitForAudio);
+      }
     }
 
     function play(fromStart = false) {
       stopCue();
-      if (fromStart || ended) at = 0;
+      if (fromStart || ended) {
+        at = offset = 0;
+        silent = false;
+      }
       active = playing = true;
-      ended = narrationFailed = false;
-      refreshVoices();
-      if (speech && !voiceSelect.value && !voices.some(voiceScore)) {
-        sayStatus('Using your device’s English voice. To choose another, open Narration.');
-      } else sayStatus('');
+      ended = false;
+      sayStatus('');
+      silentButton.hidden = true;
       render();
+      if (silent) {
+        deliver();
+        return;
+      }
+
+      // Unlock Web Audio directly from the play button before waiting on the model.
+      try {
+        context ??= new (window.AudioContext || window.webkitAudioContext)();
+        audioReady = context.resume();
+      } catch (error) {
+        audioReady = Promise.reject(error);
+      }
       deliver();
     }
 
     playButton.onclick = () => {
       if (!playing) { play(); return; }
+      if (source) offset = Math.max(0, context.currentTime - startedAt);
       playing = false;
       stopCue();
+      sayStatus('');
+      silentButton.hidden = true;
       render();
     };
     $('[data-ev="restart"]').onclick = () => play(true);
+    silentButton.onclick = () => {
+      silent = true;
+      play();
+    };
     captionsButton.onclick = () => {
       captions = !captions;
       saved(captionKey, captions ? 'on' : 'off');
       updateCaptions();
     };
     progress.oninput = () => {
+      stopCue();
       at = Number(progress.value);
+      offset = 0;
       active = true;
       ended = false;
-      if (playing) play();
-      else render();
+      render();
+      if (playing) timer = setTimeout(deliver, 180);
     };
-    voiceSelect.onchange = () => {
-      saved(voiceKey, voiceSelect.value);
-      if (playing) play();
-      else sayStatus('');
-    };
-    speech?.addEventListener('voiceschanged', refreshVoices);
-    refreshVoices();
     render();
     return () => {
       playing = false;
       stopCue();
-      speech?.removeEventListener('voiceschanged', refreshVoices);
+      clips.clear();
+      context?.close().catch(() => {});
     };
   }
 
