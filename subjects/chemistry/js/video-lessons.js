@@ -25,18 +25,34 @@
     return new Promise((ok, no) => {
       (waiting[id] = waiting[id] || []).push(ok);
       if (document.querySelector(`script[data-vl="${id}"]`)) return;
-      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 7}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 8}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
   const words = s => String(s).split(/\s+/).filter(Boolean).length;
   // a "pause and think" becomes two scenes: the question (with a countdown), then the answer
   function prepare(v) {
-    const scenes = [], chapters = [];
+    const scenes = [], chapters = []; let qn = 0, xn = 0;
     v.chapters.forEach((c, ci) => {
       chapters.push({ t: c.t, at: scenes.length });
       scenes.push({ k: 'title', ch: ci, n: c.n || `Chapter ${ci + 1}. ${c.t}.`, t: c.t, sub: c.sub || '' });
       c.s.forEach(x => {
-        if (x.k === 'q') { scenes.push(Object.assign({}, x, { ch: ci, phase: 0, n: x.n || `Pause and think. ${x.q} Pause the video if you need more time.`, min: 9 })); scenes.push(Object.assign({}, x, { ch: ci, phase: 1, n: x.an || x.a })); }
+        // "your turn" questions: the question with a countdown, then the answer AND the reasoning behind it (w)
+        if (x.k === 'q') {
+          qn++; const w = x.w ? [].concat(x.w) : [];
+          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, qi: qn, n: x.n || `Question ${qn}. ${x.q} Pause the video and have a go before the answer appears.`, min: 9 + (x.m || 0) * 4 }));
+          scenes.push(Object.assign({}, x, { ch: ci, phase: 1, qi: qn, w, n: x.an || [x.a, w.length ? 'Here is why. ' + w.join(' ') : ''].join(' ') }));
+        }
+        // worked examples are taught like a lesson: you try first, then we solve it together
+        else if (x.k === 'calc' && !x.demo) {
+          scenes.push(Object.assign({}, x, { ch: ci, tryit: 1, n: `Example. ${x.q} Try it yourself first: pause the video now, then we will solve it together.`, min: 10 }));
+          scenes.push(Object.assign({ ch: ci }, x));
+        }
+        // extended (exam-style, multi-part) questions: the whole question, a long pause, then a mark scheme with reasons for each part
+        else if (x.k === 'xq') {
+          xn++; const tot = x.parts.reduce((a, p) => a + (p.m || 1), 0);
+          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, xi: xn, tot, n: `Extended question ${xn}, ${tot} marks. ${x.ctx} ${x.parts.map((p, i) => `Part ${'abcdefgh'[i]}: ${p.q}`).join(' ')} Pause the video and write full answers, as you would in the exam.`, min: 14 + tot * 6 }));
+          x.parts.forEach((p, i) => { const w = p.w ? [].concat(p.w) : [], a = [].concat(p.a); scenes.push(Object.assign({}, x, { ch: ci, phase: 1, xi: xn, tot, pi: i, part: Object.assign({}, p, { a, w }), n: `Part ${'abcdefgh'[i]}, ${p.m || 1} mark${(p.m || 1) > 1 ? 's' : ''}. ${a.join('. ')}. ${w.length ? 'Why: ' + w.join(' ') : ''}` })); });
+        }
         else scenes.push(Object.assign({ ch: ci }, x));
       });
     });
@@ -62,6 +78,8 @@
   const head = (g, s, u, col) => { text(g, s, 60, 44, { px: 34, wt: 300, a: sg(u, 0, 0.06), col }); g.save(); g.globalAlpha = sg(u, 0, 0.08); g.fillStyle = col || COL.gold; g.fillRect(60, 92, 70 * sg(u, 0, 0.12), 3); g.restore(); };
   const reveal = (n, u, span = 0.75) => i => sg(u, 0.04 + i * span / Math.max(1, n), 0.04 + i * span / Math.max(1, n) + 0.06);
   const K = () => window.Films && Films.kit;
+  // countdown ring for pauses
+  function ring(g, u, d, col, x = W / 2, y = 440, r = 34) { const k = 1 - u; g.save(); g.strokeStyle = col; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); g.restore(); text(g, String(Math.ceil(k * d)), x, y - 16, { px: 26, al: 'center', wt: 500 }); }
 
   const DRAW = {
     title(g, s, u, t, T, v) {
@@ -86,6 +104,11 @@
       if (s.note) text(g, s.note, W / 2, 452, { px: 19, al: 'center', col: COL.dim, a: sg(u, 0.75, 0.85), max: 820 });
     },
     calc(g, s, u) {
+      if (s.tryit) {
+        text(g, 'EXAMPLE · TRY IT FIRST', 80, 70, { px: 16, wt: 600, col: COL.blue });
+        card(g, 60, 104, 840, 250, COL.blue, 1, 'rgba(78,163,255,.07)'); text(g, s.h || 'Worked example', 90, 124, { px: 18, col: COL.gold, wt: 500 });
+        text(g, s.q, 90, 160, { px: 28, max: 780, lh: 38 }); ring(g, u, s.d, COL.blue); return;
+      }
       head(g, s.h || 'Worked example', u, COL.green);
       card(g, 60, 112, 840, 74, COL.line, sg(u, 0, 0.1)); text(g, s.q, 84, 124, { px: 20, a: sg(u, 0.02, 0.12), max: 800, lh: 25 });
       const r = reveal(s.steps.length, u, 0.78); let y = 206;
@@ -97,11 +120,34 @@
         row.forEach((c, ci) => { text(g, c, x + 12, y + 6, { px: Math.min(s.px || 19, rh * 0.36), a, wt: ri === 0 || ci === 0 ? 500 : 400, col: ri === 0 ? COL.gold : COL.ink, max: cw(ci) - 20, lh: Math.min(s.px || 19, rh * 0.36) * 1.2 }); x += cw(ci); }); });
     },
     q(g, s, u) {
-      text(g, s.phase ? 'THE ANSWER' : 'PAUSE AND THINK', 80, 70, { px: 16, wt: 600, col: s.phase ? COL.green : COL.pink });
-      card(g, 60, 104, 840, s.phase ? 120 : 250, s.phase ? COL.line : COL.pink, 1, s.phase ? COL.card : 'rgba(255,122,182,.07)');
-      text(g, s.q, 90, 128, { px: s.phase ? 21 : 29, max: 780, lh: s.phase ? 27 : 40, col: s.phase ? COL.dim : COL.ink });
-      if (!s.phase) { const k = 1 - u; g.save(); g.strokeStyle = COL.pink; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(W / 2, 440, 34, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); g.restore(); text(g, String(Math.ceil(k * s.d)), W / 2, 424, { px: 26, al: 'center', wt: 500 }); }
-      else text(g, s.a, 90, 250, { px: 26, max: 790, lh: 37, a: sg(u, 0, 0.12) });
+      if (!s.phase) {
+        text(g, `YOUR TURN · QUESTION ${s.qi}${s.m ? ` · ${s.m} mark${s.m > 1 ? 's' : ''}` : ''}`, 80, 70, { px: 16, wt: 600, col: COL.pink });
+        card(g, 60, 104, 840, 250, COL.pink, 1, 'rgba(255,122,182,.07)'); text(g, s.q, 90, 128, { px: 29, max: 780, lh: 40 }); ring(g, u, s.d, COL.pink); return;
+      }
+      text(g, `QUESTION ${s.qi} · ANSWER AND EXPLANATION`, 80, 70, { px: 16, wt: 600, col: COL.green });
+      let y = text(g, s.q, 84, 102, { px: 19, max: 800, lh: 24, col: COL.dim }) + 14;
+      card(g, 60, y - 6, 840, 4, COL.line, 0.5);
+      text(g, 'ANSWER', 84, y + 10, { px: 15, wt: 600, col: COL.gold, a: sg(u, 0, 0.08) });
+      y = text(g, s.a, 84, y + 32, { px: s.w && s.w.length ? 23 : 26, max: 800, lh: s.w && s.w.length ? 31 : 36, a: sg(u, 0, 0.1) }) + 16;
+      if (s.w && s.w.length) {
+        const a0 = sg(u, 0.25, 0.35); text(g, 'WHY', 84, y, { px: 15, wt: 600, col: COL.green, a: a0 }); y += 24;
+        const r = reveal(s.w.length, u, 0.55); s.w.forEach((l, i) => { y = text(g, '• ' + l, 84, y, { px: 20, max: 800, lh: 26, a: Math.min(a0, r(i)) * (y < H - 40 ? 1 : 0) }) + 6; });
+      }
+    },
+    xq(g, s, u) {
+      if (!s.phase) {
+        text(g, `EXTENDED QUESTION ${s.xi} · ${s.tot} MARKS · exam style`, 80, 56, { px: 16, wt: 600, col: COL.gold });
+        let y = text(g, s.ctx, 80, 88, { px: 21, max: 800, lh: 28 }) + 12;
+        s.parts.forEach((p, i) => { y = text(g, `(${'abcdefgh'[i]})  ${p.q}  [${p.m || 1}]`, 80, y, { px: 20, max: 790, lh: 26, a: sg(u, 0.02 + i * 0.04, 0.08 + i * 0.04) }) + 8; });
+        ring(g, u, s.d, COL.gold, 880, 470, 24); return;
+      }
+      const p = s.part;
+      text(g, `EXTENDED QUESTION ${s.xi} · PART (${'abcdefgh'[s.pi]}) · ${p.m || 1} MARK${(p.m || 1) > 1 ? 'S' : ''}`, 80, 56, { px: 16, wt: 600, col: COL.gold });
+      let y = text(g, p.q, 80, 86, { px: 19, max: 800, lh: 24, col: COL.dim }) + 14;
+      text(g, 'MARK SCHEME', 80, y, { px: 15, wt: 600, col: COL.gold }); y += 24;
+      const r = reveal(p.a.length, u, 0.45);
+      p.a.forEach((l, i) => { const a = r(i); text(g, '✓', 82, y, { px: 20, col: COL.green, a, wt: 600 }); y = text(g, l, 110, y, { px: 21, max: 770, lh: 27, a }) + 6; });
+      if (p.w.length) { y += 8; const a0 = sg(u, 0.5, 0.6); text(g, 'WHY', 80, y, { px: 15, wt: 600, col: COL.green, a: a0 }); y += 24; p.w.forEach(l => { y = text(g, '• ' + l, 80, y, { px: 19, max: 800, lh: 25, a: a0 }) + 5; }); }
     },
     tip(g, s, u) {
       const warn = s.warn, col = warn ? COL.red : COL.green;
@@ -211,7 +257,7 @@
     if (!view.querySelector('.vl-page')) return;
     const nxt = S.topics[S.topics.indexOf(T) + 1];
     view.querySelector('.vl-page').innerHTML = `${crumbs([['#videos', 'Video lessons'], ['#' + T.hash, `${S.label} · Topic ${T.n}`], ['', 'Video']])}
-      <header class="page-head vl-head"><p class="kicker">${esc(S.label)} · Topic ${T.n} · video lesson</p><h1>${esc(v.title)}</h1><p>${esc(v.intro || '')}</p><p class="vl-meta">${mmss(v.dur)} · ${v.chapters.length} chapters · ${v.scenes.filter(s => s.k === 'q' && !s.phase).length} pause-and-think questions</p></header>
+      <header class="page-head vl-head"><p class="kicker">${esc(S.label)} · Topic ${T.n} · video lesson</p><h1>${esc(v.title)}</h1><p>${esc(v.intro || '')}</p><p class="vl-meta">${mmss(v.dur)} · ${v.chapters.length} chapters · ${v.scenes.filter(s => s.k === 'q' && !s.phase).length} questions · ${v.scenes.filter(s => s.tryit).length} worked examples · ${v.scenes.filter(s => s.k === 'xq' && !s.phase).length} extended questions</p></header>
       <div class="vl-wrap"><div class="vl-main"></div><aside class="vl-side panel"><h4>Chapters</h4><ol>${v.chapters.map((c, i) => `<li><button type="button" data-ch="${i}"><span>${esc(c.t)}</span><small>${mmss(c.t0)}</small></button></li>`).join('')}</ol></aside></div>
       <details class="vl-script panel"><summary>Read the full transcript</summary>${v.chapters.map((c, i) => `<h3>${i + 1}. ${esc(c.t)}</h3><p>${v.scenes.filter(s => s.ch === i && s.k !== 'title').map(s => esc(s.n)).join(' ')}</p>`).join('')}</details>
       <nav class="lect-nav" aria-label="More">${`<a href="#${T.hash}"><small>Then read</small><b>The short lectures for this topic</b></a>`}${`<a href="#practice-sets/${T.hash}"><small>Then practise</small><b>Practice sets for ${esc(T.title)}</b></a>`}</nav>`;
