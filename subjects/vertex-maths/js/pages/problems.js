@@ -1,0 +1,250 @@
+// Contest problems: the Vertex problem bank (AMC, AIME, UKMT, Kangaroo, Euclid, Australian AMC, USA(J)MO, IMO).
+//   #/problems[/<contest>]  filterable list, with how many you have solved
+//   #/problem/<id>          one problem: answer box or choices, hints one at a time, worked solution,
+//                           proof notes for olympiad problems, a link to the topic that teaches the idea
+import {h, icon, clear, plural, toast, celebrate, uiPrefs} from '../ui.js';
+import {rich} from '../tex.js';
+import {CONTESTS, AREAS, PROBLEMS} from '../../data/problems.js';
+import {topicMeta} from '../catalog.js';
+import {href} from '../router.js';
+import * as cp from '../contest-progress.js';
+
+export const LEVELS = ['Warm-up', 'Intermediate', 'Challenge'];
+const FORMAT_LABEL = {choice: 'Multiple choice', integer: 'Integer answer', proof: 'Written proof'};
+const AREA_TONE = {algebra: 'violet', combinatorics: 'amber', geometry: 'mint', number: 'sky'};
+const CONTEST_BY_ID = new Map(CONTESTS.map(c => [c.id, c]));
+const XP_SOLVE = 15, XP_REVIEW = 10;
+
+/** Problem text is trusted, authored HTML (it uses <sup> for powers). */
+const html = s => String(s ?? '');
+const norm = s => String(s || '').toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+export function filterProblems(f) {
+  const words = norm(f.q).split(' ').filter(Boolean);
+  return PROBLEMS.filter(p => (!f.contest || p.contest === f.contest)
+    && (!f.area || p.topic === f.area)
+    && (!f.level || p.level === f.level)
+    && (!f.format || p.format === f.format)
+    && (!f.status || (f.status === 'done' ? !!cp.statusOf(p.id) : !cp.statusOf(p.id)))
+    && (!words.length || words.every(w => norm(`${p.title} ${p.prompt} ${p.track} ${CONTEST_BY_ID.get(p.contest)?.name}`).includes(w))))
+    .sort((a, b) => CONTESTS.findIndex(c => c.id === a.contest) - CONTESTS.findIndex(c => c.id === b.contest)
+      || LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+}
+
+function select(label, value, options, onChange) {
+  const sel = h('select', {class: 'input', 'aria-label': label},
+    options.map(([v, t]) => h('option', {value: v, selected: v === value}, t)));
+  sel.addEventListener('change', () => onChange(sel.value));
+  return sel;
+}
+
+export async function render(view, ctx) {
+  if (ctx.route.name === 'problem') return one(view, ctx);
+  return list(view, ctx);
+}
+
+// ------------------------------------------------------------------------------------------ list
+
+function list(view, ctx) {
+  const saved = uiPrefs.get('problemFilters', {}) || {};
+  const f = {contest: '', area: saved.area || '', level: saved.level || '', format: saved.format || '', status: saved.status || '', q: ''};
+  f.contest = CONTEST_BY_ID.has(ctx.params.contest) ? ctx.params.contest : '';
+  const contest = CONTEST_BY_ID.get(f.contest);
+  ctx.setTitle(contest ? `${contest.name} problems` : 'Contest problems', contest ? [{label: 'Contest problems', href: '#/problems'}] : []);
+
+  const done = PROBLEMS.filter(p => cp.statusOf(p.id)).length;
+  const results = h('div', {class: 'pb-list'});
+  const count = h('span', {class: 'muted small tnum', role: 'status'});
+  const q = h('input', {type: 'search', class: 'input', placeholder: 'Search problems', 'aria-label': 'Search problems', autocomplete: 'off'});
+  const keep = () => uiPrefs.set('problemFilters', {area: f.area, level: f.level, format: f.format, status: f.status});
+  const contestSel = select('Competition', f.contest, [['', 'All competitions'], ...CONTESTS.map(c => [c.id, c.name])], v => ctx.go(href('problems', {contest: v || null})));
+  const areaSel = select('Area', f.area, [['', 'All areas'], ...Object.entries(AREAS).map(([k, a]) => [k, a.name])], v => { f.area = v; keep(); draw(); });
+  const levelSel = select('Difficulty', f.level, [['', 'All difficulties'], ...LEVELS.map(l => [l, l])], v => { f.level = v; keep(); draw(); });
+  const formatSel = select('Answer type', f.format, [['', 'All answer types'], ...Object.entries(FORMAT_LABEL)], v => { f.format = v; keep(); draw(); });
+  const statusSel = select('Status', f.status, [['', 'Solved and unsolved'], ['todo', 'Not done yet'], ['done', 'Done']], v => { f.status = v; keep(); draw(); });
+
+  function draw() {
+    const shown = filterProblems(f);
+    uiPrefs.set('problemList', shown.map(p => p.id));
+    count.textContent = plural(shown.length, 'problem');
+    clear(results);
+    if (!shown.length) {
+      results.append(h('div', {class: 'card card-pad empty-state'}, icon('search', 28), h('h2', null, 'No matching problems'),
+        h('p', {class: 'muted'}, 'Try another competition, area or difficulty.'),
+        h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => { Object.assign(f, {area: '', level: '', format: '', status: '', q: ''}); q.value = ''; areaSel.value = levelSel.value = formatSel.value = statusSel.value = ''; keep(); draw(); }}}, 'Clear filters')));
+      return;
+    }
+    results.append(h('ol', {class: 'pb-grid'}, shown.map(p => {
+      const st = cp.statusOf(p.id);
+      const c = CONTEST_BY_ID.get(p.contest);
+      return h('li', null, h('a', {class: `card pb-card tone-${AREA_TONE[p.topic] || 'violet'}${st ? ' is-done' : ''}`, href: href('problem', {id: p.id})},
+        h('span', {class: 'pb-top'},
+          h('span', {class: 'chip chip-sm chip-tone'}, p.track || c?.name),
+          h('span', {class: 'chip chip-sm chip-muted'}, p.level),
+          st ? h('span', {class: 'pb-done'}, icon('check', 14), st === 'solved' ? 'Solved' : 'Reviewed') : null),
+        h('strong', {class: 'pb-title'}, p.title),
+        h('span', {class: 'pb-prompt', html: html(p.prompt)}),
+        h('span', {class: 'pb-foot muted small'}, FORMAT_LABEL[p.format], ' · ', AREAS[p.topic]?.name)));
+    })));
+  }
+  q.addEventListener('input', () => { f.q = q.value; draw(); });
+
+  view.append(...[
+    h('header', {class: 'page-head'},
+      h('div', null,
+        h('h1', null, contest ? `${contest.name} problems` : 'Contest problems'),
+        h('p', {class: 'lead'}, contest ? contest.summary + ' Every problem has hints and a worked solution.'
+          : `${PROBLEMS.length} original problems in the style of ${CONTESTS.length} competitions, each with hints, a worked solution and a link to the topic behind it.`)),
+      h('div', {class: 'pb-score card card-pad'}, h('strong', {class: 'tnum'}, `${done} / ${PROBLEMS.length}`), h('span', {class: 'muted small'}, 'solved or reviewed'))),
+    h('div', {class: 'filters card'},
+      h('div', {class: 'filters-row'}, h('div', {class: 'input-icon'}, icon('search', 18), q), contestSel),
+      h('div', {class: 'filters-row'}, areaSel, levelSel, formatSel, statusSel, count)),
+    results].filter(Boolean));
+  draw();
+  return null;
+}
+
+// ------------------------------------------------------------------------------------------ one problem
+
+function one(view, ctx) {
+  const p = PROBLEMS.find(x => x.id === ctx.params.id);
+  if (!p) {
+    ctx.setTitle('Problem not found', [{label: 'Contest problems', href: '#/problems'}]);
+    view.append(h('div', {class: 'empty-state'}, icon('search', 28), h('h1', null, 'Problem not found'),
+      h('p', {class: 'muted'}, 'That problem is not in the bank.'), h('a', {class: 'btn btn-primary', href: '#/problems'}, 'All contest problems')));
+    return null;
+  }
+  const {store} = ctx;
+  const c = CONTEST_BY_ID.get(p.contest);
+  ctx.setTitle(p.title, [{label: 'Contest problems', href: '#/problems'}, {label: c?.name ?? p.contest, href: href('problems', {contest: p.contest})}]);
+  cp.update(s => { s.lastProblem = p.id; });
+
+  const order = (uiPrefs.get('problemList', null) || []).filter(id => PROBLEMS.some(x => x.id === id));
+  const ids = order.includes(p.id) ? order : PROBLEMS.map(x => x.id);
+  const at = ids.indexOf(p.id);
+  const prev = at > 0 ? ids[at - 1] : null, next = at < ids.length - 1 ? ids[at + 1] : null;
+  const topic = topicMeta(p.topicId);
+  const isProof = p.format === 'proof';
+  const status = () => cp.statusOf(p.id);
+
+  // ---- answer
+  const feedback = h('p', {class: 'pq-feedback', role: 'status', 'aria-live': 'polite'});
+  const solved = () => { feedback.className = 'pq-feedback is-right'; feedback.replaceChildren(icon('check', 18), h('span', null, 'Solved. Open the worked solution to compare methods.')); };
+  let answerBox = null;
+  if (!isProof) {
+    const form = h('form', {class: 'pq-answer', novalidate: true});
+    let pick = null;
+    if (p.format === 'choice') {
+      const group = h('div', {class: 'pq-choices', role: 'radiogroup', 'aria-label': 'Choose an answer'});
+      p.choices.forEach((ch, i) => {
+        const id = `ch-${i}`;
+        const inp = h('input', {type: 'radio', name: 'pq', id, value: String(i)});
+        inp.addEventListener('change', () => { pick = i; });
+        group.append(h('label', {class: 'pq-choice', for: id}, inp, h('span', {class: 'pq-key'}, 'ABCDE'[i]), h('span', {html: html(ch)})));
+      });
+      form.append(group);
+    } else {
+      const inp = h('input', {class: 'input pq-input', id: 'pq-int', inputmode: 'numeric', autocomplete: 'off', maxlength: '12', 'aria-describedby': 'pq-fmt'});
+      form.append(h('label', {class: 'pq-label', for: 'pq-int'}, 'Your answer'), inp,
+        h('span', {class: 'muted small', id: 'pq-fmt'}, p.contest === 'aime' ? 'An integer from 0 to 999' : 'A whole number'));
+      pick = () => inp.value;
+    }
+    form.append(h('div', {class: 'btn-row'}, h('button', {type: 'submit', class: 'btn btn-primary'}, icon('check', 18), 'Check answer')), feedback);
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let correct = false;
+      if (p.format === 'choice') {
+        if (pick === null) { feedback.className = 'pq-feedback'; feedback.textContent = 'Choose an answer first.'; return; }
+        correct = pick === p.answer;
+      } else {
+        const raw = String(pick()).trim().replace(/^[−–]/, '-').replace(/[\s,]/g, '');
+        const ok = /^-?\d+$/.test(raw) && (p.contest !== 'aime' || /^\d{1,3}$/.test(raw));
+        if (!ok) { feedback.className = 'pq-feedback'; feedback.textContent = p.contest === 'aime' ? 'Enter an integer from 0 to 999.' : 'Enter a whole number.'; return; }
+        correct = Number(raw) === p.answer;
+      }
+      if (correct) {
+        const first = cp.complete(p, 'solved');
+        solved();
+        if (first) {
+          const r = store.awardXP(XP_SOLVE, 'contest problem');
+          celebrate(form);
+          toast('Problem solved', {tone: 'good', detail: `+${r.xp || XP_SOLVE} XP · GIS Points for a first solve`});
+        }
+      } else {
+        feedback.className = 'pq-feedback is-wrong';
+        feedback.replaceChildren(icon('x', 18), h('span', null, 'Not quite. Try again, or open a hint.'));
+      }
+    });
+    if (status() === 'solved') solved();
+    answerBox = form;
+  }
+
+  // ---- proof notes
+  let proofBox = null;
+  if (isProof) {
+    const notes = h('textarea', {class: 'input pq-notes', id: 'pq-notes', maxlength: '8000', rows: '9', placeholder: 'Start with what is given, then justify each step.'});
+    notes.value = cp.get().notes[p.id] || '';
+    const saved = h('span', {class: 'muted small', role: 'status'}, cp.saving() ? 'Notes stay in this browser.' : 'Notes last while this tab is open.');
+    notes.addEventListener('input', () => { cp.update(s => { s.notes[p.id] = notes.value; }); saved.textContent = cp.saving() ? 'Notes saved in this browser.' : 'Notes last while this tab is open.'; });
+    proofBox = h('section', {class: 'card card-pad pq-proof'},
+      h('h2', {class: 'side-h'}, icon('pen', 18), 'Write your proof'),
+      h('label', {class: 'pq-label', for: 'pq-notes'}, 'Your proof notes'), notes, saved);
+  }
+
+  // ---- hints (one at a time) and solution
+  let shownHints = 0;
+  const hintList = h('ol', {class: 'pq-hints'});
+  const hintBtn = h('button', {type: 'button', class: 'btn btn-secondary btn-sm'}, icon('bulb', 16), h('span', null, `Show a hint (${p.hints.length})`));
+  hintBtn.addEventListener('click', () => {
+    if (shownHints >= p.hints.length) return;
+    hintList.append(h('li', {html: html(p.hints[shownHints++])}));
+    hintBtn.querySelector('span').textContent = shownHints < p.hints.length ? `Next hint (${p.hints.length - shownHints} left)` : 'No more hints';
+    hintBtn.disabled = shownHints >= p.hints.length;
+  });
+  const sol = h('div', {class: 'pq-solution', id: 'pq-sol', hidden: true},
+    p.solution.map(par => h('p', {html: html(par)})),
+    isProof ? h('div', {class: 'pq-check'},
+      h('p', null, h('strong', null, 'Check your proof')),
+      h('ul', null, h('li', null, 'Did you justify each step?'), h('li', null, 'Did you cover every case?'), h('li', null, 'Did you prove exactly what the question asks?')),
+      reviewButton()) : null);
+  const solBtn = h('button', {type: 'button', class: 'btn btn-ghost btn-sm', 'aria-expanded': 'false', 'aria-controls': 'pq-sol'}, icon('eye', 16), h('span', null, isProof ? 'Worked proof' : 'Worked solution'));
+  solBtn.addEventListener('click', () => { sol.hidden = !sol.hidden; solBtn.setAttribute('aria-expanded', String(!sol.hidden)); });
+
+  function reviewButton() {
+    const b = h('button', {type: 'button', class: 'btn btn-primary btn-sm'});
+    const paint = () => { const done = status() === 'reviewed'; b.replaceChildren(icon('check', 16), done ? 'Proof reviewed' : 'Mark proof reviewed'); b.disabled = done; };
+    b.addEventListener('click', () => {
+      if (cp.complete(p, 'reviewed')) { const r = store.awardXP(XP_REVIEW, 'proof reviewed'); toast('Proof reviewed', {tone: 'good', detail: `+${r.xp || XP_REVIEW} XP`}); }
+      paint();
+    });
+    paint();
+    return b;
+  }
+
+  const area = AREAS[p.topic];
+  view.append(...[
+    h('article', {class: `card card-pad pq tone-${AREA_TONE[p.topic] || 'violet'}`, 'aria-labelledby': 'pq-h'},
+      h('div', {class: 'pq-chips'},
+        h('a', {class: 'chip chip-sm chip-tone', href: href('contest', {id: p.contest})}, p.track || c?.name),
+        h('span', {class: 'chip chip-sm chip-muted'}, p.level),
+        h('span', {class: 'chip chip-sm chip-outline'}, FORMAT_LABEL[p.format]),
+        area ? h('span', {class: 'chip chip-sm chip-outline'}, area.name) : null,
+        h('span', {class: 'pq-pos muted small tnum'}, `${at + 1} of ${ids.length}`)),
+      h('h1', {id: 'pq-h'}, p.title),
+      h('p', {class: 'pq-prompt', html: html(p.prompt)}),
+      answerBox,
+      h('div', {class: 'btn-row pq-help'}, hintBtn, solBtn),
+      hintList, sol),
+    proofBox,
+    topic ? h('aside', {class: 'card card-pad pq-topic'},
+      h('span', {class: 'resume-icon'}, icon('film', 22)),
+      h('div', null, h('p', {class: 'eyebrow'}, 'The idea behind this problem'), h('h2', null, topic.title), topic.summary ? h('p', {class: 'muted', html: rich(topic.summary)}) : null,
+        h('div', {class: 'btn-row'},
+          h('a', {class: 'btn btn-secondary btn-sm', href: href('topic', {id: topic.id, tab: 'watch'})}, icon('play', 16), 'Watch the video'),
+          h('a', {class: 'btn btn-ghost btn-sm', href: href('topic', {id: topic.id, tab: 'practise'})}, icon('target', 16), 'Practise the topic')))) : null,
+    h('nav', {class: 'btn-row pq-nav', 'aria-label': 'Problem navigation'},
+      prev ? h('a', {class: 'btn btn-ghost', href: href('problem', {id: prev})}, icon('chevron-left', 18), 'Previous') : h('span'),
+      h('a', {class: 'btn btn-ghost', href: href('problems', {contest: null})}, icon('list', 18), 'All problems'),
+      next ? h('a', {class: 'btn btn-secondary', href: href('problem', {id: next})}, 'Next problem', icon('chevron', 18)) : h('span'))].filter(Boolean));
+  return null;
+}

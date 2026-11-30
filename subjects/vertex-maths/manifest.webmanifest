@@ -1,0 +1,17 @@
+{
+  "name": "Vertex Maths — Competition maths practice",
+  "short_name": "Vertex Maths",
+  "description": "Train for AMC, AIME, UKMT, Kangaroo and the olympiads: narrated video lessons, worked examples, practice that checks typed answers, contest problems and an adaptive level test.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f2",
+  "theme_color": "#102a20",
+  "lang": "en-GB",
+  "icons": [
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
