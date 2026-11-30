@@ -14,9 +14,13 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-4'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-5'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
+  /* The engine persists an explicit Instant Examiner choice under this raw
+   * biz.* key. Missing/invalid means the local AI default (i.e. auto-load). */
+  const MARKER_MODE_KEY = 'biz.marker_mode';
+  const instantPreferred = () => { try { return localStorage.getItem(MARKER_MODE_KEY) === 'instant'; } catch (e) { return false; } };
   /* marking-view.js is a separate, optional script: every call is guarded. */
   const mv = (method, ...args) => { const M = window.BizMarkingView; return M && typeof M[method] === 'function' ? M[method](...args) : ''; };
 
@@ -30,7 +34,7 @@
   function ensureCss() {
     if (document.querySelector('link[href*="practice.css"]')) return;
     const l = document.createElement('link'); l.rel = 'stylesheet';
-    l.href = 'site/practice.css?v=biz-10'; l.setAttribute('data-biz-practice-css', '');
+    l.href = 'site/practice.css?v=biz-11'; l.setAttribute('data-biz-practice-css', '');
     (document.head || document.documentElement).appendChild(l);
   }
   ensureCss();
@@ -233,7 +237,18 @@
     const bar = card.querySelector('.ai-bar'), pct = st ? +st.percent || 0 : 0; bar.hidden = !loading; bar.firstChild.style.width = pct + '%'; bar.classList.toggle('is-busy', loading && !pct);
   }
   function mountPanel(root) {
-    paint(root); const f = () => paint(root); subs.add(f); load().then(f, () => { const t = root.querySelector('[data-ai-title]'); if (t) t.textContent = 'The marker did not load. Check your connection and reload.'; });
+    paint(root); const f = () => paint(root); subs.add(f);
+    load().then(() => {
+      f();
+      /* Fresh practice starts the local model download in the BACKGROUND: no
+       * 650 MB click, and marking is never blocked while it loads. An explicit
+       * Instant Examiner choice persisted on an earlier visit opts out.
+       * EC.ai.load() is itself a no-op while ready/loading/busy, so repeated
+       * mounts cannot start a second download. */
+      if (!instantPreferred()) {
+        try { const A = ai(); if (A && !A.isReady() && !A.isLoading()) A.load(); } catch (e) { }
+      }
+    }, () => { const t = root.querySelector('[data-ai-title]'); if (t) t.textContent = 'The marker did not load. Check your connection and reload.'; });
     root.addEventListener('click', e => { if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; } const m = e.target.closest('[data-ai-mode] button'); if (m && ai()) { ai().setMode(m.dataset.v); f(); } });
     return () => subs.delete(f);
   }

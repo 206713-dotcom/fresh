@@ -1815,9 +1815,20 @@
   var transformersPromise = null;
   var aiReady = false;
   var aiLoading = false;
+  /* An EXPLICIT Instant Examiner choice is persisted in the learn site's raw
+   * biz.* localStorage space (not EC.store's prefixed ecbiz_* space). Missing,
+   * invalid or unreadable => the local AI default. Reading this at engine load
+   * means the choice is respected on later visits in BOTH the learn practice
+   * and the old workspace path — both load this same engine script. */
+  var MARKER_MODE_KEY = "biz.marker_mode";
+  function readPersistedEngineMode() {
+    try {
+      return (typeof localStorage !== "undefined" && localStorage.getItem(MARKER_MODE_KEY) === "instant") ? "instant" : "local";
+    } catch (e) { return "local"; }
+  }
   /* Which engine marking calls use. 'instant' forces the deterministic
    * examiner even when the downloaded model is ready; 'local' uses the model. */
-  var engineMode = "local";
+  var engineMode = readPersistedEngineMode();
 
   /* Watchdog state. There is no module worker here, so the GPU/ONNX call itself
    * cannot truly be aborted: it runs on the main thread. What we CAN guarantee
@@ -1925,6 +1936,15 @@
    * state change only: it must not start a download or a generation. */
   function setEngineMode(next) {
     var mode = String(next) === "instant" ? "instant" : "local";
+    /* Persist an EXPLICIT choice only. 'instant' is stored under the raw biz.*
+     * key; choosing Local removes it so the engine default stays local on later
+     * visits. A storage failure must never break the mode switch itself. */
+    try {
+      if (typeof localStorage !== "undefined") {
+        if (mode === "instant") localStorage.setItem(MARKER_MODE_KEY, "instant");
+        else localStorage.removeItem(MARKER_MODE_KEY);
+      }
+    } catch (e) {}
     /* Set the request flag BEFORE the early return: setMode('local') is usually
      * a no-op because the default engineMode is already "local", but the call
      * itself is the explicit request that distinguishes it from that default. */
