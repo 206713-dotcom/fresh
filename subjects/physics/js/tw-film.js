@@ -68,7 +68,7 @@
       eq: [I('T'), T_ + '=' + T_ + I('ħc') + SP('3'), T_ + '/' + T_ + '8' + I('πGMk') + SB('B')],
       line: 'Even a black hole glows, faintly. Quantum theory, gravity and heat meet in one line, now carved on a stone beside Newton’s.',
       who: 'Stephen Hawking, 1974' },
-    { name: 'Strings', hold: 7.2, acc: '255,154,216', cam: { e: [0.2, 1.6, -8.0], a: [0, -0.1, 0], f: 0.8 },
+    { name: 'Strings', hold: 7.2, acc: '255,154,216', cam: { e: [0.2, 1.9, -8.6], a: [0, 0.4, 0], f: 0.8 },
       eq: [I('S'), T_ + '=' + T_ + '−' + I('T') + SB('0'), T_ + '∫', T_ + 'd' + I('A')],
       line: 'Perhaps every particle is one tiny string, playing a different note. Its history is a surface, and where strings meet there is no sharp point.',
       who: 'String theory, since 1968: beautiful, and not yet tested by experiment' },
