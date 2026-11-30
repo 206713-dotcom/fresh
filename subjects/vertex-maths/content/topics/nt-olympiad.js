@@ -343,7 +343,7 @@ export default {
         const p = r.pick(PRIMES.slice(0, 12));
         let a;
         do { a = r.int(2, 60); } while (a % p === 0);
-        const e = r.int(0, 3), n = (p - 1) * r.int(Math.ceil(100 / (p - 1)), Math.floor(5000 / (p - 1))) + e, ans = powMod(a, n, p);
+        const e = r.int(1, 3), n = (p - 1) * r.int(Math.ceil(100 / (p - 1)), Math.floor(5000 / (p - 1))) + e, ans = powMod(a, n, p);
         const base = a % p;
         return {calc: false,
           prompt: `What is the remainder when $${a}^{${n}}$ is divided by $${p}$?`,
