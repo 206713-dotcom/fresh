@@ -113,3 +113,6 @@ html.fresh-tuck .gisp-floating { transform: translateY(calc(100% + 40px)); opaci
   @media (pointer: coarse) { .gisp-button.gisp-floating { min-height: 44px; padding: .5rem .75rem; font-size: .8rem; } }
   .gisp-floating { bottom: max(.55rem, env(safe-area-inset-bottom)); right: max(.55rem, env(safe-area-inset-right)); }
 }
+
+/* touch: the dialog close button at full finger size */
+@media (pointer: coarse) { .gisp-close { width: 44px; height: 44px; } }

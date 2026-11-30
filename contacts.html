@@ -1,162 +1,427 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="stylesheet" href="gis-points.css?v=5">
+<script src="gis-points.js?v=8"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Learn how Fresh grew into a student-led IGCSE revision hub, and contact Junyi and Lucas about any of its 13 subjects.">
+<meta name="theme-color" content="#132c27">
 <title>About Us &amp; Contacts | Fresh</title>
-<link rel="stylesheet" href="style.css?v=about-team">
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
+<link rel="stylesheet" href="about.css?v=4">
+<script src="about.js?v=2"></script>
 </head>
-<body>
+<body class="about">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <nav class="wrap topbar" aria-label="Main navigation">
-    <a class="brand" href="./" aria-label="Fresh homepage"><img src="fresh.svg" width="34" height="34" alt=""> Fresh</a>
-    <a href="./#subjects">All subjects <span aria-hidden="true">↗</span></a>
+
+<header class="ab-header">
+  <nav class="ab-wrap ab-topbar" aria-label="Main navigation">
+    <a class="ab-brand" href="index.html"><img src="fresh.svg" width="36" height="36" alt=""> <span>Fresh</span><span class="ab-visually-hidden"> homepage</span></a>
+    <div class="ab-navlinks">
+      <a href="index.html#subjects">Subjects</a>
+      <a class="ab-nav-beyond" href="beyond/">Beyond</a>
+      <a class="ab-nav-science" href="subjects/science.html">Science hub</a>
+      <a class="ab-nav-points" href="points.html">GIS Points</a>
+      <a href="contacts.html" aria-current="page">About<span class="ab-nav-long">&nbsp;us &amp; contacts</span></a>
+    </div>
+    <button class="gisp-button ab-points" type="button" data-gis-points-trigger hidden>
+      <span class="gisp-star" aria-hidden="true">✦</span>
+      <strong data-gisp-count>0</strong>
+      <span class="ab-points-label">GIS Points</span>
+    </button>
   </nav>
 </header>
-<main class="wrap" id="main">
-  <a class="back" href="./">← Fresh homepage</a>
-  <section class="subject-hero science" aria-labelledby="about-title">
-    <div>
-      <h1 id="about-title">About Us &amp; Contacts</h1>
-      <p>Fresh is a student-led organisation that brings Cambridge IGCSE revision together in one place.</p>
-      <nav class="about-jumps" aria-label="On this page">
-        <a href="#contact">Team &amp; contacts</a>
-        <a href="#subjects">Subject contacts</a>
-      </nav>
+
+<main id="main">
+  <!-- 1. Hero -->
+  <section class="ab-hero" aria-labelledby="about-title">
+    <div class="ab-hero-glow" aria-hidden="true"></div>
+    <div class="ab-wrap ab-hero-inner">
+      <div class="ab-hero-copy">
+        <a class="ab-back" href="index.html"><span aria-hidden="true">←</span> Fresh homepage</a>
+        <p class="ab-eyebrow"><span class="ab-dot" aria-hidden="true"></span> About Us &amp; Contacts</p>
+        <h1 id="about-title">Revision made by students, <em>for students.</em></h1>
+        <p class="ab-lede">Fresh is a student-led organisation that brings Cambridge IGCSE revision together in one place. It’s built by students at Garden International School, and you can start without an account.</p>
+        <div class="ab-actions">
+          <a class="ab-btn ab-btn-lime" href="#contact">Meet the team <span aria-hidden="true">↓</span></a>
+          <a class="ab-btn ab-btn-ghost" href="#subjects">Subject contacts</a>
+        </div>
+      </div>
+      <div class="ab-hero-art" aria-hidden="true">
+        <div class="ab-orbit ab-orbit-1"></div>
+        <div class="ab-orbit ab-orbit-2"></div>
+        <div class="ab-tile" data-tilt><img src="fresh.svg" width="168" height="168" alt=""></div>
+        <span class="ab-chip" style="--x:2%;--y:14%;--d:0s"><i>✦</i> GIS Points</span>
+        <span class="ab-chip" style="--x:62%;--y:4%;--d:-1.6s"><i>✓</i> Local AI marking</span>
+        <span class="ab-chip" style="--x:66%;--y:82%;--d:-3.1s"><i>◎</i> Freshly helper</span>
+        <span class="ab-chip" style="--x:0%;--y:74%;--d:-4.4s"><i>¶</i> Flashcards</span>
+      </div>
     </div>
+    <div class="ab-wrap">
+      <ul class="ab-stats" aria-label="Fresh at a glance">
+        <li><b>13</b><span>IGCSE subjects</span></li>
+        <li><b>+2</b><span>Python and the Digital SAT</span></li>
+        <li><b>0</b><span>accounts needed to start</span></li>
+        <li><b>Free</b><span>for every student, in every subject</span></li>
+      </ul>
+    </div>
+    <nav class="ab-wrap ab-jumps" aria-label="On this page">
+      <a href="#about">Why Fresh</a>
+      <a href="#contact">Team &amp; contacts</a>
+      <a href="#makers">Who built what</a>
+      <a href="#offer">What you’ll find</a>
+      <a href="#subjects">Subject contacts</a>
+    </nav>
   </section>
-  <div class="about-overview">
-    <section id="about" aria-labelledby="study-on-fresh">
-      <h2 id="study-on-fresh">Study on Fresh</h2>
-      <p>Choose from 13 subjects and use the resources that suit what you’re revising, from flashcards and worked examples to virtual practicals and exam practice. You can start without an account, and your saved progress stays in your browser.</p>
-    </section>
-    <section class="practice about-contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">Meet the Fresh team</h2>
-      <p>Email Junyi or Lucas with feedback, questions or ideas for Fresh.</p>
-      <address>
-        <div>
-          <strong>Junyi</strong> <span class="about-role">Founder</span>
-          <a href="mailto:206713@gardenschool.edu.my">206713@gardenschool.edu.my</a>
-        </div>
-        <div>
-          <strong>Lucas</strong> <span class="about-role">Executive Director</span>
-          <a href="mailto:206058@gardenschool.edu.my">206058@gardenschool.edu.my</a>
-        </div>
-        <div>
-          <strong>Jeremy</strong> <span class="about-role">Chief Technology Officer</span>
-          <a href="mailto:306797@gardenschool.edu.my">306797@gardenschool.edu.my</a>
-        </div>
-        <div>
-          <strong>Jayden</strong> <span class="about-role">AI Management Head</span>
-          <a href="mailto:205737@gardenschool.edu.my">205737@gardenschool.edu.my</a>
-        </div>
-      </address>
-    </section>
-  </div>
-  <section class="directory" id="subjects" aria-labelledby="subject-contacts-title">
-    <h2 id="subject-contacts-title">Subject contacts</h2>
-    <p>Choose a subject to open an email to Junyi and Lucas. If you’re reporting a mistake, include the page or question.</p>
-    <ul class="grid">
-      <li class="card technology">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Mathematics">
-          <h3>Mathematics</h3>
-          <p>MathQuest and Vertex Maths</p>
-          <span class="card-link">Email Fresh about Mathematics <span aria-hidden="true">→</span></span>
-        </a>
+
+  <!-- 2. Story -->
+  <section class="ab-section ab-story" id="about" aria-labelledby="story-title">
+    <div class="ab-wrap ab-story-grid">
+      <div class="ab-story-head" data-reveal>
+        <p class="ab-kicker">Why Fresh exists</p>
+        <h2 id="story-title">Notes, practice and progress, <em>in one place.</em></h2>
+      </div>
+      <div class="ab-story-body" data-reveal>
+        <p>Revision can mean finding notes in one place, looking for practice in another, and keeping track of what you’ve already understood somewhere else. Fresh brings those steps together.</p>
+        <p>Students contribute the subjects they know, and the hub gives each project a place alongside the others. The aim is simple: find a topic and start practising, without setting up an account.</p>
+      </div>
+    </div>
+    <ul class="ab-wrap ab-principles">
+      <li data-reveal>
+        <span class="ab-num" aria-hidden="true">01</span>
+        <h3>Study on Fresh</h3>
+        <p>Choose from 13 subjects and use the resources that suit what you’re revising, from flashcards and worked examples to virtual practicals and exam practice.</p>
       </li>
-      <li class="card humanities">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20First%20Language%20English">
-          <h3>First Language English</h3>
-          <p>English Studio</p>
-          <span class="card-link">Email Fresh about First Language English <span aria-hidden="true">→</span></span>
-        </a>
+      <li data-reveal>
+        <span class="ab-num" aria-hidden="true">02</span>
+        <h3>Start straight away</h3>
+        <p>You can start without an account, and your saved progress stays in your browser.</p>
       </li>
-      <li class="card humanities">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Literature%20in%20English">
-          <h3>Literature in English</h3>
-          <p>Literature Study Desk</p>
-          <span class="card-link">Email Fresh about Literature in English <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card science">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Biology">
-          <h3>Biology</h3>
-          <p>Fresh Biology</p>
-          <span class="card-link">Email Fresh about Biology <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card science">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Chemistry">
-          <h3>Chemistry</h3>
-          <p>Quilio Chemistry</p>
-          <span class="card-link">Email Fresh about Chemistry <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card science">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Physics">
-          <h3>Physics</h3>
-          <p>Twistor Physics</p>
-          <span class="card-link">Email Fresh about Physics <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card technology">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Computer%20Science">
-          <h3>Computer Science</h3>
-          <p>PyQuest</p>
-          <span class="card-link">Email Fresh about Computer Science <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card technology">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Design%20%26%20Technology">
-          <h3>Design &amp; Technology</h3>
-          <p>RM Revise</p>
-          <span class="card-link">Email Fresh about Design &amp; Technology <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card humanities">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Geography">
-          <h3>Geography</h3>
-          <span class="card-link">Email Fresh about Geography <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card humanities">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20History">
-          <h3>History</h3>
-          <span class="card-link">Email Fresh about History <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card humanities">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Sociology">
-          <h3>Sociology</h3>
-          <p>Fresh Sociology</p>
-          <span class="card-link">Email Fresh about Sociology <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card business">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Economics">
-          <h3>Economics</h3>
-          <p>EcBiz</p>
-          <span class="card-link">Email Fresh about Economics <span aria-hidden="true">→</span></span>
-        </a>
-      </li>
-      <li class="card business">
-        <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Business%20Studies">
-          <h3>Business Studies</h3>
-          <p>EcBiz</p>
-          <span class="card-link">Email Fresh about Business Studies <span aria-hidden="true">→</span></span>
-        </a>
+      <li data-reveal>
+        <span class="ab-num" aria-hidden="true">03</span>
+        <h3>Made by students</h3>
+        <p>Sites like Quilio, Twistor and EcBiz were built by students, and Fresh credits the people who made them.</p>
       </li>
     </ul>
   </section>
+
+  <!-- 3. Team -->
+  <section class="ab-section ab-team" id="contact" aria-labelledby="contact-title">
+    <div class="ab-wrap">
+      <div class="ab-section-head" data-reveal>
+        <p class="ab-kicker">The team</p>
+        <h2 id="contact-title">Meet the Fresh team</h2>
+        <p>Email Junyi or Lucas with feedback, questions or ideas for Fresh.</p>
+      </div>
+      <ul class="ab-people" aria-label="Fresh team">
+        <li class="ab-person" style="--hue:#e4eeb2" data-reveal>
+          <span class="ab-avatar" aria-hidden="true">J</span>
+          <h3>Junyi</h3>
+          <p class="ab-role">Founder</p>
+          <div class="ab-mail">
+            <a href="mailto:206713@gardenschool.edu.my"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.8 7l8.2 6.2L20.2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>206713@<wbr>gardenschool.edu.my</span></a>
+            <button class="ab-copy" type="button" data-copy="206713@gardenschool.edu.my" aria-label="Copy Junyi’s email address" hidden>Copy</button>
+          </div>
+        </li>
+        <li class="ab-person" style="--hue:#f6bb83" data-reveal>
+          <span class="ab-avatar" aria-hidden="true">L</span>
+          <h3>Lucas</h3>
+          <p class="ab-role">Executive Director</p>
+          <div class="ab-mail">
+            <a href="mailto:206058@gardenschool.edu.my"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.8 7l8.2 6.2L20.2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>206058@<wbr>gardenschool.edu.my</span></a>
+            <button class="ab-copy" type="button" data-copy="206058@gardenschool.edu.my" aria-label="Copy Lucas’s email address" hidden>Copy</button>
+          </div>
+        </li>
+        <li class="ab-person" style="--hue:#c8d9c3" data-reveal>
+          <span class="ab-avatar" aria-hidden="true">J</span>
+          <h3>Jeremy</h3>
+          <p class="ab-role">Chief Technology Officer</p>
+          <div class="ab-mail">
+            <a href="mailto:306797@gardenschool.edu.my"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.8 7l8.2 6.2L20.2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>306797@<wbr>gardenschool.edu.my</span></a>
+            <button class="ab-copy" type="button" data-copy="306797@gardenschool.edu.my" aria-label="Copy Jeremy’s email address" hidden>Copy</button>
+          </div>
+        </li>
+        <li class="ab-person" style="--hue:#e6e4f8" data-reveal>
+          <span class="ab-avatar" aria-hidden="true">J</span>
+          <h3>Jayden</h3>
+          <p class="ab-role">AI Management Head</p>
+          <div class="ab-mail">
+            <a href="mailto:205737@gardenschool.edu.my"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z M3.8 7l8.2 6.2L20.2 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>205737@<wbr>gardenschool.edu.my</span></a>
+            <button class="ab-copy" type="button" data-copy="205737@gardenschool.edu.my" aria-label="Copy Jayden’s email address" hidden>Copy</button>
+          </div>
+        </li>
+      </ul>
+      <p class="ab-copied" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 4. Credits -->
+  <section class="ab-section ab-makers" id="makers" aria-labelledby="makers-title">
+    <div class="ab-wrap">
+      <div class="ab-section-head" data-reveal>
+        <p class="ab-kicker">Credits</p>
+        <h2 id="makers-title">Who built what</h2>
+        <p>Fresh brings together sites made by different students. These are the makers each site credits.</p>
+      </div>
+      <ul class="ab-credits">
+        <li class="ab-credit ab-credit-space" data-reveal>
+          <div class="ab-credit-stars" aria-hidden="true"></div>
+          <h3 class="ab-credit-site">Since 1958: Beyond <small>Interactive 3D · Space history</small></h3>
+          <p class="ab-credit-blurb">Every machine NASA left on the Moon, on Mars and in deep space, placed where it really is today. Made by Team Concinendial.</p>
+          <ul class="ab-makers-list">
+            <li><span class="ab-mini" aria-hidden="true">SC</span><span><b>Semin Cheon</b><small>Managing Head</small></span></li>
+            <li><span class="ab-mini" aria-hidden="true">IL</span><span><b>Ian Lee</b><small>Team Leader</small></span></li>
+            <li><span class="ab-mini" aria-hidden="true">JC</span><span><b>Junyi Chai</b><small>Advisor for mobile experience</small></span></li>
+          </ul>
+          <a class="ab-credit-link" href="since-1958/">Explore space <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-credit" style="--tint:#deecd7" data-reveal>
+          <h3 class="ab-credit-site">Quilio Chemistry <small>Chemistry</small></h3>
+          <ul class="ab-makers-list"><li><span class="ab-mini" aria-hidden="true">SC</span><span><b>Semin Cheon</b><small>Made by</small></span></li></ul>
+          <a class="ab-credit-link" href="subjects/chemistry.html">Open Quilio <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-credit" style="--tint:#deecd7" data-reveal>
+          <h3 class="ab-credit-site">Twistor Physics <small>Physics</small></h3>
+          <ul class="ab-makers-list"><li><span class="ab-mini" aria-hidden="true">I</span><span><b>Ian</b><small>Built by</small></span></li></ul>
+          <a class="ab-credit-link" href="subjects/physics.html">Open Twistor <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-credit" style="--tint:#f5e4e8" data-reveal>
+          <h3 class="ab-credit-site">EcBiz Economics <small>Economics</small></h3>
+          <ul class="ab-makers-list"><li><span class="ab-mini" aria-hidden="true">JT</span><span><b>Jeremy Tan</b><small>Made by</small></span></li></ul>
+          <a class="ab-credit-link" href="subjects/economics/index.html#enter">Open EcBiz Economics <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-credit" style="--tint:#f5e4e8" data-reveal>
+          <h3 class="ab-credit-site">EcBiz Business <small>Business Studies</small></h3>
+          <ul class="ab-makers-list"><li><span class="ab-mini" aria-hidden="true">JT</span><span><b>Jayden Tan</b><small>Made by</small></span></li></ul>
+          <a class="ab-credit-link" href="subjects/business/learn/index.html#enter">Open EcBiz Business <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-credit" style="--tint:#e6e4f8" data-reveal>
+          <h3 class="ab-credit-site">MathQuest, Vertex Maths &amp; PyQuest <small>Maths and Python</small></h3>
+          <ul class="ab-makers-list"><li><span class="ab-mini" aria-hidden="true">L</span><span><b>linze933-spec</b><small>Created by, on GitHub</small></span></li></ul>
+          <a class="ab-credit-link" href="subjects/mathematics.html">Open Fresh Mathematics <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-credit" style="--tint:#e6e4f8" data-reveal>
+          <h3 class="ab-credit-site">RM Revise <small>Design &amp; Technology</small></h3>
+          <ul class="ab-makers-list"><li><span class="ab-mini" aria-hidden="true">AL</span><span><b>Alexey Lykosov</b><small>Created and maintains</small></span></li></ul>
+          <a class="ab-credit-link" href="subjects/design-and-technology/index.html#enter">Open Design &amp; Technology <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. What Fresh offers -->
+  <section class="ab-section ab-offer" id="offer" aria-labelledby="offer-title">
+    <div class="ab-wrap">
+      <div class="ab-section-head" data-reveal>
+        <p class="ab-kicker">What you’ll find</p>
+        <h2 id="offer-title">More than notes</h2>
+        <p>13 IGCSE subjects, plus Python and the Digital SAT, with tools that help you practise rather than just read.</p>
+      </div>
+      <ul class="ab-features">
+        <li class="ab-feature" data-reveal>
+          <span class="ab-ficon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M4 5h11v14H4zM7 9h5M7 12h5M7 15h3M16.5 9.5l1.6 1.6 3.4-3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Local AI marking</h3>
+          <p>Business Studies and Economics give provisional feedback on written exam answers, with a marker that runs inside your browser. The first use can download the model files it needs.</p>
+          <a class="ab-flink" href="privacy.html#ai">How AI marking handles your work <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-feature" data-reveal>
+          <span class="ab-ficon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3.5l2.3 5.4 5.7.5-4.3 3.8 1.3 5.6L12 15.9l-5 2.9 1.3-5.6L4 9.4l5.7-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+          <h3>GIS Points</h3>
+          <p>One balance across Fresh in the same browser. Earn points by studying any subject, see what you earned in each, and spend them in subject shops.</p>
+          <a class="ab-flink" href="points.html">How to earn points <span aria-hidden="true">→</span></a>
+        </li>
+        <li class="ab-feature" data-reveal>
+          <span class="ab-ficon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.5" cy="10.5" r="1" fill="currentColor"/><circle cx="14.5" cy="10.5" r="1" fill="currentColor"/></svg></span>
+          <h3>Freshly, the site helper</h3>
+          <p>Ask Freshly which subjects there are, where a feature is or how to use it, and find lessons and key terms across subjects. Optional Freshly AI runs on your device.</p>
+          <button class="ab-flink ab-ask" type="button" data-ask-freshly hidden>Ask Freshly <span aria-hidden="true">→</span></button>
+        </li>
+        <li class="ab-feature" data-reveal>
+          <span class="ab-ficon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+          <h3>Practice</h3>
+          <p>Topic questions, mocks and case studies, from Biology’s virtual practicals and Paper 6 mocks to Business case studies and adaptive Digital SAT mocks.</p>
+        </li>
+        <li class="ab-feature" data-reveal>
+          <span class="ab-ficon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 4.5h12v12H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.5 8v11.5H16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <h3>Flashcards</h3>
+          <p>Quick-recall decks in Biology, Economics, Sociology, Design &amp; Technology and SAT vocabulary.</p>
+        </li>
+        <li class="ab-feature" data-reveal>
+          <span class="ab-ficon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor"/></svg></span>
+          <h3>Videos and films</h3>
+          <p>A narrated animated video for every MathQuest topic, plus films in Quilio Chemistry, Fresh Sociology and EcBiz.</p>
+        </li>
+      </ul>
+
+      <div class="ab-subjects" data-reveal>
+        <h3 id="all-subjects-title">Every subject on Fresh</h3>
+        <ul class="ab-pills" aria-labelledby="all-subjects-title">
+          <li><a href="subjects/mathematics.html">Mathematics <small>0580</small></a></li>
+          <li><a href="subjects/english-language.html">First Language English <small>0500</small></a></li>
+          <li><a href="english-study-desk/index.html">Literature in English <small>0475</small></a></li>
+          <li><a href="subjects/biology/index.html#enter">Biology <small>0610</small></a></li>
+          <li><a href="subjects/chemistry.html">Chemistry <small>0620</small></a></li>
+          <li><a href="subjects/physics.html">Physics <small>0625</small></a></li>
+          <li><a href="subjects/igcse-cs/">Computer Science <small>0478</small></a></li>
+          <li><a href="subjects/design-and-technology/index.html#enter">Design &amp; Technology <small>0445</small></a></li>
+          <li><a href="subjects/geography.html">Geography <small>0460</small></a></li>
+          <li><a href="subjects/history.html">History <small>0470</small></a></li>
+          <li><a href="subjects/sociology.html">Sociology <small>0495</small></a></li>
+          <li><a href="subjects/economics/index.html#enter">Economics <small>0455</small></a></li>
+          <li><a href="subjects/business/learn/index.html#enter">Business <small>0264</small></a></li>
+          <li><a href="subjects/python.html">Python <small>PyQuest</small></a></li>
+          <li><a href="subjects/sat/">SAT <small>Digital SAT</small></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Subject contacts -->
+  <section class="ab-section ab-directory" id="subjects" aria-labelledby="subject-contacts-title">
+    <div class="ab-wrap">
+      <div class="ab-section-head" data-reveal>
+        <p class="ab-kicker">Get in touch</p>
+        <h2 id="subject-contacts-title">Subject contacts</h2>
+        <p>Choose a subject to open an email to Junyi and Lucas. If you’re reporting a mistake, include the page or question.</p>
+      </div>
+      <ul class="ab-grid">
+        <li class="ab-card technology" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Mathematics">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">∑</span><span class="ab-code">0580</span></span>
+            <h3>Mathematics</h3>
+            <p>MathQuest and Vertex Maths</p>
+            <span class="ab-card-link">Email Fresh about Mathematics <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card humanities" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20First%20Language%20English">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">Aa</span><span class="ab-code">0500</span></span>
+            <h3>First Language English</h3>
+            <p>English Studio</p>
+            <span class="ab-card-link">Email Fresh about First Language English <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card humanities" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Literature%20in%20English">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">¶</span><span class="ab-code">0475</span></span>
+            <h3>Literature in English</h3>
+            <p>Literature Study Desk</p>
+            <span class="ab-card-link">Email Fresh about Literature in English <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card science" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Biology">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">✿</span><span class="ab-code">0610</span></span>
+            <h3>Biology</h3>
+            <p>Fresh Biology</p>
+            <span class="ab-card-link">Email Fresh about Biology <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card science" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Chemistry">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">⚗&#xFE0E;</span><span class="ab-code">0620</span></span>
+            <h3>Chemistry</h3>
+            <p>Quilio Chemistry</p>
+            <span class="ab-card-link">Email Fresh about Chemistry <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card science" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Physics">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">⚡&#xFE0E;</span><span class="ab-code">0625</span></span>
+            <h3>Physics</h3>
+            <p>Twistor Physics</p>
+            <span class="ab-card-link">Email Fresh about Physics <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card technology" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Computer%20Science">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">‹/›</span><span class="ab-code">0478</span></span>
+            <h3>Computer Science</h3>
+            <p>PyQuest</p>
+            <span class="ab-card-link">Email Fresh about Computer Science <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card technology" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Design%20%26%20Technology">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">◇</span><span class="ab-code">0445</span></span>
+            <h3>Design &amp; Technology</h3>
+            <p>RM Revise</p>
+            <span class="ab-card-link">Email Fresh about Design &amp; Technology <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card humanities" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Geography">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">△</span><span class="ab-code">0460</span></span>
+            <h3>Geography</h3>
+            <span class="ab-card-link">Email Fresh about Geography <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card humanities" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20History">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">⌛&#xFE0E;</span><span class="ab-code">0470</span></span>
+            <h3>History</h3>
+            <span class="ab-card-link">Email Fresh about History <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card humanities" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Sociology">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">◎</span><span class="ab-code">0495</span></span>
+            <h3>Sociology</h3>
+            <p>Fresh Sociology</p>
+            <span class="ab-card-link">Email Fresh about Sociology <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card business" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Economics">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">↗</span><span class="ab-code">0455</span></span>
+            <h3>Economics</h3>
+            <p>EcBiz</p>
+            <span class="ab-card-link">Email Fresh about Economics <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="ab-card business" data-reveal>
+          <a href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Business%20Studies">
+            <span class="ab-card-top"><span class="ab-symbol" aria-hidden="true">◈</span><span class="ab-code">0264</span></span>
+            <h3>Business Studies</h3>
+            <p>EcBiz</p>
+            <span class="ab-card-link">Email Fresh about Business Studies <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <aside class="ab-cta" aria-labelledby="cta-title" data-reveal>
+        <div>
+          <h2 id="cta-title">Spotted a mistake or have an idea?</h2>
+          <p>Write to Junyi and Lucas. Choosing an address opens your own email app; there is no form on this page.</p>
+        </div>
+        <div class="ab-cta-actions">
+          <a class="ab-btn ab-btn-lime" href="mailto:206713@gardenschool.edu.my?cc=206058@gardenschool.edu.my&amp;subject=Fresh%20%E2%80%94%20Feedback">Email Junyi and Lucas <span aria-hidden="true">→</span></a>
+          <a class="ab-btn ab-btn-ghost" href="privacy.html">Privacy notice</a>
+        </div>
+      </aside>
+    </div>
+  </section>
 </main>
-<footer class="wrap footer">
-  <span>Fresh · Independent IGCSE revision</span>
-  <a href="#contact">Team &amp; contacts</a>
-  <a href="privacy.html">Privacy notice</a>
+
+<footer class="ab-footer">
+  <div class="ab-wrap ab-footer-top">
+    <div class="ab-footer-brand">
+      <a class="ab-brand ab-brand-foot" href="index.html"><img src="fresh.svg" width="32" height="32" alt=""> <span>Fresh</span><span class="ab-visually-hidden"> homepage</span></a>
+      <p>Revision notes, practice and GIS Points across every subject. No account needed.</p>
+    </div>
+    <nav class="ab-foot-links" aria-label="Footer">
+      <a href="index.html">Homepage</a>
+      <a href="index.html#subjects">All subjects</a>
+      <a href="#contact">Team &amp; contacts</a>
+      <a href="points.html">GIS Points</a>
+      <a href="privacy.html">Privacy notice</a>
+    </nav>
+  </div>
+  <div class="ab-wrap ab-footer-base">
+    <span class="ab-foot-note">Fresh · Independent IGCSE revision</span>
+    <a href="#main">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
 </footer>
-<script src="fresh-back.js" defer></script>
 </body>
 </html>

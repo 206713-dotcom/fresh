@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#132c27">
+<title>Page not found | Fresh</title>
+<link rel="icon" href="/fresh.svg" type="image/svg+xml">
+<!-- GitHub Pages serves this file for any missing address, so every link here starts from the site root. -->
+<style>
+:root {
+  color-scheme: light;
+  --deep: #132c27; --night: #0e211b; --lime: #e4eeb2; --peach: #f6bb83; --cream: #f6efd8;
+  --on-dark: #f3f6ea; --on-dark-2: #bfd0c2; --header-h: 64px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; margin: 0; background: var(--night); color: var(--on-dark); font: 400 1rem/1.6 var(--font); overflow-x: clip; }
+a { color: inherit; text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: .35rem; }
+.wrap { width: 100%; max-width: calc(1200px + 2 * var(--gutter)); margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
+.skip { position: absolute; top: .6rem; left: .6rem; z-index: 100; padding: .75rem 1rem; border-radius: .7rem; background: var(--cream); color: var(--deep); font-weight: 750; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+
+/* header: the same bar and links as the homepage */
+.site-header { position: sticky; top: 0; z-index: 20; padding-top: env(safe-area-inset-top); background: #11271fee; border-bottom: 1px solid #e4eeb21a; }
+.topbar { display: flex; align-items: center; gap: .25rem; min-height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; margin-right: auto; font-size: 1.45rem; font-weight: 850; letter-spacing: -.055em; text-decoration: none; }
+.brand img { display: block; border-radius: 9px; }
+.site-nav { display: flex; align-items: center; gap: .1rem; }
+.site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .8rem; border-radius: .7rem; color: var(--on-dark-2); font-size: .92rem; font-weight: 650; text-decoration: none; transition: background-color .15s, color .15s; }
+.site-nav a:hover { color: var(--on-dark); background: #e4eeb214; }
+.site-nav .nav-beyond { color: var(--on-dark); }
+.site-nav .nav-beyond::before { content: ""; width: .45rem; height: .45rem; margin-right: .45rem; border-radius: 50%; background: var(--peach); }
+
+/* the sky: glow, slow light rays from behind the logo, fine grain (CSS only) */
+.lost {
+  --sun-x: 50%; --sun-y: 34%;
+  position: relative; isolation: isolate; overflow: hidden; flex: 1;
+  display: grid; place-items: center;
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+  text-align: center;
+  background:
+    radial-gradient(18rem 18rem at var(--sun-x) var(--sun-y), #e4eeb233, transparent 70%),
+    radial-gradient(44rem 32rem at var(--sun-x) var(--sun-y), #3b6a52, transparent 70%),
+    radial-gradient(40rem 26rem at 0% 100%, #f6bb8317, transparent 70%),
+    linear-gradient(170deg, #1a3c30 0%, #132d24 55%, #0e211b 100%);
+}
+.lost::before {
+  content: ""; position: absolute; z-index: -1; left: var(--sun-x); top: var(--sun-y);
+  width: min(150vmax, 2000px); aspect-ratio: 1; translate: -50% -50%;
+  background: repeating-conic-gradient(from 4deg, #f2f7da 0deg 1.4deg, #f2f7da00 4.2deg 10deg);
+  opacity: .075;
+  -webkit-mask-image: radial-gradient(closest-side, #000 2%, #0009 18%, #0003 34%, transparent 50%);
+  mask-image: radial-gradient(closest-side, #000 2%, #0009 18%, #0003 34%, transparent 50%);
+  pointer-events: none;
+}
+.lost::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1.5px 1.5px at 30% 22%, #f6efd8cc, transparent),
+    radial-gradient(1px 1px at 68% 18%, #e4eeb2bb, transparent),
+    radial-gradient(1.5px 1.5px at 78% 46%, #fffef5, transparent),
+    radial-gradient(1px 1px at 22% 58%, #f6bb83cc, transparent),
+    radial-gradient(2px 2px at 60% 10%, #e4eeb2aa, transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: .5; mix-blend-mode: soft-light;
+}
+.lost-inner { display: grid; justify-items: center; max-width: 40rem; }
+.tile {
+  position: relative; display: grid; place-items: center; width: 116px; aspect-ratio: 1; margin-bottom: 2.25rem;
+  border: 1px solid #9bb39b60; border-radius: 1.6rem; background: #486e57;
+  box-shadow: 8px 9px 0 #0c1e1866, 14px 20px 36px #0c1e1873; transform: rotate(-8deg);
+}
+.tile::before, .tile::after { content: ""; position: absolute; height: 7px; border-radius: 2px; transform: skewX(-30deg); }
+.tile::before { top: -15px; right: 6px; width: 34px; background: var(--peach); }
+.tile::after { left: -18px; bottom: 10px; width: 38px; background: var(--lime); }
+.tile img { display: block; width: 82%; height: auto; border-radius: 25%; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 1.1rem; padding: .42rem .85rem .42rem .65rem;
+  border: 1px solid #e4eeb240; border-radius: 999px; background: #e4eeb21a;
+  color: var(--lime); font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+}
+.eyebrow span { width: .5rem; height: .5rem; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px #e4eeb2aa; }
+h1 {
+  margin: 0; color: #fbfcf4; font-size: clamp(2.4rem, 7vw, 4.6rem); font-weight: 850; line-height: .98; letter-spacing: -.055em; text-wrap: balance;
+  text-shadow: 1px 1px 0 #0c1e18, 2px 2px 0 #0c1e18, 3px 4px 0 #0c1e1899, 0 14px 30px #0c1e1866;
+}
+h1 em {
+  font-style: normal; color: var(--lime); padding-bottom: .1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10.5C48 3.5 128 2 197 6.5' fill='none' stroke='%23f6bb83' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 98% .2em no-repeat;
+}
+.lede { max-width: 38ch; margin: 1.5rem 0 0; color: var(--on-dark-2); font-size: clamp(1.05rem, 1.6vw, 1.2rem); text-wrap: pretty; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 50px; padding: .8rem 1.3rem;
+  border-radius: 999px; font-weight: 750; text-decoration: none;
+  transition: transform .25s var(--ease), background-color .2s, border-color .2s;
+}
+.btn-lime { background: var(--lime); color: var(--deep); box-shadow: 0 10px 30px -10px #e4eeb280; }
+.btn-lime:hover { background: #f2f7da; transform: translateY(-2px); }
+.btn-ghost { border: 1px solid #f6efd84d; color: var(--on-dark); }
+.btn-ghost:hover { background: #f6efd814; border-color: #f6efd899; }
+.foot { padding-block: 1rem calc(1rem + env(safe-area-inset-bottom)); border-top: 1px solid #ffffff1f; color: #b9c8bc; font-size: .85rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cream); font-weight: 650; text-decoration: none; }
+.foot a:hover { color: var(--lime); text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .lost::before { animation: spin 240s linear infinite; }
+  .lost-inner > * { animation: rise .8s var(--ease) both; }
+  .lost-inner > :nth-child(2) { animation-delay: .06s; }
+  .lost-inner > :nth-child(3) { animation-delay: .12s; }
+  .lost-inner > :nth-child(4) { animation-delay: .18s; }
+  .lost-inner > :nth-child(5) { animation-delay: .24s; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.lost-inner > .tile { animation-name: rise-tile; }
+@keyframes rise-tile { from { opacity: 0; transform: rotate(-8deg) translateY(14px); } to { opacity: 1; transform: rotate(-8deg); } }
+
+@media (max-width: 900px) { .site-nav .nav-points { display: none; } }
+@media (max-width: 640px) {
+  :root { --header-h: 58px; }
+  .site-nav .nav-science, .nav-long { display: none; }
+  .site-nav .nav-beyond::before { display: none; }
+  .site-nav a { padding-inline: .6rem; font-size: .9rem; }
+  .brand { font-size: 1.3rem; }
+  .brand img { width: 32px; height: 32px; }
+}
+@media (max-width: 380px) { .site-nav a { padding-inline: .45rem; font-size: .85rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap topbar">
+    <a class="brand" href="/" aria-label="Fresh homepage"><img src="/fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/#subjects">Subjects</a>
+      <a class="nav-beyond" href="/beyond/">Beyond</a>
+      <a class="nav-science" href="/subjects/science.html">Science hub</a>
+      <a class="nav-points" href="/points.html">GIS Points</a>
+      <a href="/contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
+    </nav>
+  </div>
+</header>
+<main class="lost" id="main">
+  <div class="wrap lost-inner">
+    <div class="tile" aria-hidden="true"><img src="/fresh.svg" width="96" height="96" alt=""></div>
+    <p class="eyebrow"><span aria-hidden="true"></span>Error 404</p>
+    <h1>This page <em>isn’t here.</em></h1>
+    <p class="lede">The link may be old or mistyped. Start again from the homepage, or pick a subject.</p>
+    <div class="actions">
+      <a class="btn btn-lime" href="/">Go to the homepage <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="/#subjects">All subjects</a>
+    </div>
+  </div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Fresh · Independent IGCSE revision</span>
+    <a href="/privacy.html">Privacy notice</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,29 +1,52 @@
 // Fresh homepage visuals. Decorative only: no page text, link or the logo is changed.
 //
-//   1. Setup          shared state and helpers
-//   2. Headline       letters of the first words fall into place; the badge counts up
-//   3. Ticker         two tapes of subject names and codes, read from the subject cards
-//   4. Orbit chips    one chip per subject on three tilted 3D orbits around the logo
-//   5. Stage          one WebGL canvas: flowing sky, halo, pulses, grid, pointer light, grain and
-//                     particle rings (one layer instead of many see-through ones stacked up)
-//   6. Loop           one animation frame drives everything; pauses when mostly scrolled away
-//                     and lowers its own quality when frames run slow
-//   7. Pointer        parallax, particle push and click ripples
-//   8. Directory      heading, group pills, giant count, pointer light and card rims (one canvas),
-//                     card tilt and reveal
+//   1. Header       turns solid with a soft shadow once the page scrolls
+//   2. Setup        shared state and helpers for the hero
+//   3. Headline     letters of the first words fall into place; the badge counts up
+//   4. Ticker       two slanted tapes of subject names and codes, read from the subject cards
+//   5. Orbit chips  one chip per subject on three tilted 3D orbits around the logo
+//   6. Stage        one WebGL canvas: flowing sky, light rays, halo, pulses, grid, pointer
+//                   light, grain and sparkle-dust rings around the logo
+//   7. Loop         one animation frame drives everything; pauses off screen or in a hidden tab
+//                   and lowers its own quality when frames run slow
+//   8. Pointer      parallax, particle push and click ripples (mouse only for the first two)
+//   9. Directory    heading words rise, a large outlined count, cards arrive in a wave,
+//                   a soft light follows the pointer on the hovered card
+//  10. Since 1958   the starfield, Moon and Earth, clock and launch warp of the space band
 //
+// Counting, searching and filtering subjects live in search.js.
 // Everything degrades quietly: without WebGL the CSS background stays, and with
 // "reduce motion" switched on a single still frame is drawn.
+document.body.classList.add('fx');
+
+// ---------- 1. Header ----------
 (() => {
-  // ---------- 1. Setup ----------
+  const header = document.querySelector('.fresh-home .site-header');
+  if (!header) return;
+  let queued = false;
+  const check = () => {
+    queued = false;
+    header.classList.toggle('is-top', scrollY < 8);
+  };
+  check();
+  addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(check); }
+  }, { passive: true });
+})();
+
+(() => {
+  // ---------- 2. Setup ----------
   const hero = document.querySelector('.fresh-home .hero');
   if (!hero) return;
   const copy = hero.querySelector('.hero-copy');
   const art = hero.querySelector('.hero-art');
   const tile = art && art.querySelector('.art-tile');
-  const cards = [...document.querySelectorAll('.grid .card')];
+  const cards = [...document.querySelectorAll('.fresh-home .grid .card')];
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const stackedQuery = matchMedia('(max-width: 700px)');
+  // Phones and small touch screens get a lighter sky and fewer particles
+  const light = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
   const TAU = Math.PI * 2;
   const rad = degrees => degrees * Math.PI / 180;
   const make = (tag, className, parent) => {
@@ -38,17 +61,16 @@
     clone.querySelectorAll('br').forEach(lineBreak => lineBreak.replaceWith(' '));
     return clone.textContent.replace(/\s+/g, ' ').trim();
   };
-  document.body.classList.add('fx');
 
   // Orbits, in units of the logo tile's width. `open` is how far each ring is tipped towards the viewer.
   const RINGS = [
-    { r: 1.2, open: 31, roll: -17, speed: 0.105, chips: 5 },
-    { r: 1.56, open: 25, roll: 21, speed: -0.074, chips: 4 },
-    { r: 1.95, open: 19, roll: -5, speed: 0.052, chips: 4 },
+    { r: 1.12, open: 31, roll: -17, speed: 0.105 },
+    { r: 1.46, open: 25, roll: 21, speed: -0.074 },
+    { r: 1.82, open: 19, roll: -5, speed: 0.052 },
   ];
   const CAMERA = 5.5;
-  const INTRO_SECONDS = 2.6;
-  const view = { width: 1, height: 1, unit: 230, cx: 0, cy: 0, artX: 0, artY: 0, artW: 0, artH: 0, artCX: 0, artCY: 0, fadeFrom: -1, fadeTo: 0, stacked: false };
+  const INTRO_SECONDS = 2.4;
+  const view = { width: 1, height: 1, unit: 200, cx: 0, cy: 0, artX: 0, artY: 0, artW: 0, artH: 0, artCX: 0, artCY: 0, fadeFrom: -1, fadeTo: 0, stacked: false };
   const pointer = { x: -9999, y: -9999, mx: 0, my: 0, sx: 0, sy: 0, lx: 0, ly: 0 };
   const pulse = { x: 0, y: 0, at: -100 };
 
@@ -56,7 +78,7 @@
     const box = hero.getBoundingClientRect();
     view.width = box.width;
     view.height = box.height;
-    view.stacked = getComputedStyle(hero).display !== 'grid';
+    view.stacked = stackedQuery.matches;
     if (tile && tile.offsetWidth) {
       const artBox = art.getBoundingClientRect();
       view.unit = tile.offsetWidth;
@@ -69,7 +91,7 @@
       view.artCX = artBox.left - box.left + artBox.width / 2;
       view.artCY = artBox.top - box.top + artBox.height / 2;
     } else {
-      view.unit = Math.min(230, box.width * 0.3);
+      view.unit = Math.min(200, box.width * 0.3);
       view.cx = box.width * 0.72;
       view.cy = box.height * 0.45;
     }
@@ -78,11 +100,9 @@
       view.fadeFrom = -2;
       view.fadeTo = -1;
     } else {
-      const words = document.createRange();
-      words.selectNodeContents(copy);
-      const edge = Math.min(words.getBoundingClientRect().right, copy.getBoundingClientRect().right) - box.left;
-      view.fadeFrom = edge - view.unit * 0.15;
-      view.fadeTo = edge + view.unit * 0.22;
+      const edge = copy.getBoundingClientRect().right - box.left;
+      view.fadeFrom = edge - view.unit * 0.1;
+      view.fadeTo = edge + view.unit * 0.35;
     }
   }
 
@@ -137,12 +157,12 @@
     return wordIndex;
   }
 
-  // ---------- 2. Headline ----------
+  // ---------- 3. Headline ----------
   const heading = hero.querySelector('h1');
   if (heading && !reduceMotion.matches) {
     splitWords(heading, true);
     // Once the entrance has played, drop the animations so nothing keeps extra layers alive
-    setTimeout(() => hero.classList.add('is-settled'), 4200);
+    setTimeout(() => hero.classList.add('is-settled'), 3200);
   }
 
   const badge = art && art.querySelector('.art-index b');
@@ -150,21 +170,16 @@
   if (badge && total > 0 && !reduceMotion.matches) {
     const finalText = badge.textContent;
     badge.textContent = '0';
-    const startAt = performance.now() + 2000;
+    const startAt = performance.now() + 1100;
     const tick = now => {
-      const progress = easeOut((now - startAt) / 1100);
+      const progress = easeOut((now - startAt) / 1000);
       badge.textContent = progress >= 1 ? finalText : String(Math.round(total * progress));
       if (progress < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   }
 
-  // The light streak across the button lives in its own clipped holder, so the button itself
-  // does not clip and its halo ring can grow outside it (both animate transform and opacity only)
-  const button = hero.querySelector('.hero-copy .button');
-  if (button) make('i', 'button-sheen', button);
-
-  // ---------- 3. Ticker ----------
+  // ---------- 4. Ticker ----------
   if (cards.length) {
     const ticker = make('div', 'hero-ticker', hero);
     const fill = (className, copies, read) => {
@@ -180,24 +195,23 @@
     fill('front', 2, card => card.querySelector('h3')?.textContent.trim() || '');
   }
 
-  // ---------- 4. Orbit chips ----------
+  // ---------- 5. Orbit chips ----------
   const chips = [];
   if (art && cards.length) {
-    const orbit = make('div', 'art-orbit', art);
-    let ringIndex = 0, slot = 0;
-    for (const card of cards) {
-      while (ringIndex < RINGS.length - 1 && slot >= RINGS[ringIndex].chips) {
-        ringIndex++;
-        slot = 0;
-      }
-      const node = make('span', `orbit-chip ${card.dataset.group || ''}`, orbit);
+    const orbit = art.querySelector('.art-orbit') || make('div', 'art-orbit', art);
+    // Spread the chips over the rings: about a third each, the inner ring gets the rest
+    const per = Math.ceil(cards.length / RINGS.length);
+    cards.forEach((card, order) => {
+      const ring = Math.min(RINGS.length - 1, Math.floor(order / per));
+      const node = make('span', 'orbit-chip', orbit);
+      node.dataset.group = card.dataset.group || '';
       node.textContent = card.querySelector('.symbol')?.textContent.trim() || '';
-      chips.push({ node, ring: ringIndex, slot: slot++, front: null });
-    }
+      chips.push({ node, ring, slot: order - ring * per, front: null });
+    });
     const perRing = RINGS.map((ring, index) => chips.filter(chip => chip.ring === index).length);
     chips.forEach((chip, order) => {
       chip.offset = (chip.slot / perRing[chip.ring]) * TAU + chip.ring * 1.3;
-      chip.delay = 0.9 + order * 0.07;
+      chip.delay = 0.6 + order * 0.06;
     });
   }
 
@@ -220,11 +234,11 @@
     }
   }
 
-  // ---------- 5. Stage ----------
+  // ---------- 6. Stage ----------
   // One opaque canvas does all the heavy drawing:
   //   a) the sky is painted into a small texture, one horizontal band per frame (it moves
   //      slowly, so nobody can tell) which keeps every frame equally cheap
-  //   b) that texture is stretched over the canvas with the pointer light and film grain added
+  //   b) that texture is stretched over the canvas with the halo, pulses, pointer light and grain added
   //   c) the particle rings are drawn on top with additive blending
   const QUAD_VERTEX = 'attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }';
 
@@ -280,14 +294,14 @@
       colour += peach * exp(-dist * dist * 22.0) * 0.16 * uIntro;
 
       // Keep the copy side calm and the corners dark
-      colour *= mix(0.62, 1.0, mix(smoothstep(0.02, 0.6, uv.x), smoothstep(0.12, 0.62, uv.y), uStacked));
+      colour *= mix(0.6, 1.0, mix(smoothstep(0.02, 0.6, uv.x), smoothstep(0.1, 0.7, uv.y), uStacked));
       colour *= 1.0 - 0.55 * dot(uv - 0.5, uv - 0.5);
       gl_FragColor = vec4(colour, 1.0);
     }`;
 
-  // b) Stretch the sky over the canvas and add, in the same pass, what used to be separate page layers:
-  //    the breathing halo and the grid behind the logo, the two pulse rings, the pointer light,
-  //    the shade along the bottom edge and a fine grain. Units: canvas pixels, y measured from the bottom.
+  // b) Stretch the sky over the canvas and add, in the same pass: the breathing halo and the grid
+  //    behind the logo, the two pulse rings, the pointer light, the shade along the bottom edge and a
+  //    fine grain. Units: canvas pixels, y measured from the bottom.
   const SHOW_FRAGMENT = `
     precision highp float;
     uniform sampler2D uSky;
@@ -301,7 +315,7 @@
       float phase = fract(max(t - delay, 0.0) / 5.4) / 0.7;
       if (t < delay || phase > 1.0) return 0.0;
       float e = ease(phase), r = uPulseR * mix(0.7, 3.4, e), width = 0.9 * uDpr;
-      return exp(-pow((length(p) - r) / width, 2.0)) * 0.55 * (1.0 - e);
+      return exp(-pow((length(p) - r) / width, 2.0)) * 0.5 * (1.0 - e);
     }
     void main() {
       vec2 px = gl_FragCoord.xy;
@@ -311,15 +325,15 @@
       // halo: lime fading to sage, breathing over 5.5 s
       float breath = 0.5 - 0.5 * cos(uTime * 6.2831853 / 5.5);
       float h = length(d) / (uHalo * mix(0.92, 1.06, breath));
-      float haloA = h < 0.38 ? mix(0.28, 0.10, h / 0.38) : h < 0.62 ? mix(0.10, 0.08, (h - 0.38) / 0.24) : mix(0.08, 0.0, clamp((h - 0.62) / 0.38, 0.0, 1.0));
+      float haloA = h < 0.38 ? mix(0.26, 0.10, h / 0.38) : h < 0.62 ? mix(0.10, 0.07, (h - 0.38) / 0.24) : mix(0.07, 0.0, clamp((h - 0.62) / 0.38, 0.0, 1.0));
       vec3 haloC = h < 0.38 ? LIME : mix(LIME, SAGE, clamp((h - 0.38) / 0.24, 0.0, 1.0));
       colour = mix(colour, haloC, haloA * mix(0.7, 1.0, breath) * uLevel);
 
-      // grid: 28 px squares, strongest around the logo
-      vec2 cell = mod(px - uFrom, 28.0 * uDpr);
+      // grid: 32 px squares, strongest around the logo
+      vec2 cell = mod(px - uFrom, 32.0 * uDpr);
       float line = max(step(cell.x, uDpr), step(cell.y, uDpr));
       float fade = 1.0 - smoothstep(0.2, 0.85, length(d / uArtHalf));
-      colour = mix(colour, vec3(0.608, 0.702, 0.608), line * 0.14 * fade);
+      colour = mix(colour, vec3(0.608, 0.702, 0.608), line * 0.12 * fade);
 
       // two rings of light leaving the logo, lime then peach
       float t = uTime * (1.0 - uStill);
@@ -327,8 +341,8 @@
 
       // pointer light, the shade along the bottom and grain
       vec2 away = (px - uSpot) / uSpotSize;
-      colour += LIME * exp(-dot(away, away)) * 0.085;
-      colour = mix(colour, vec3(0.059, 0.149, 0.125), clamp(1.0 - px.y / uShade, 0.0, 1.0) * 0.8);
+      colour += LIME * exp(-dot(away, away)) * 0.08;
+      colour = mix(colour, vec3(0.059, 0.149, 0.125), clamp(1.0 - px.y / uShade, 0.0, 1.0) * 0.85);
       colour += (fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.035;
       gl_FragColor = vec4(colour, 1.0);
     }`;
@@ -371,8 +385,8 @@
 
         float near = smoothstep(-uR[k], uR[k], p.z);
         float wave = 0.5 + 0.5 * sin(angle * 3.0 - uTime * 0.7 + float(k) * 2.0);
-        size = mix(2.0, 5.2, aSeed.x * aSeed.x) * scale * mix(0.7, 1.3, near);
-        alpha = arrive * mix(0.45, 1.0, near) * twinkle * mix(0.45, 1.0, wave) * 1.5;
+        size = mix(2.0, 5.0, aSeed.x * aSeed.x) * scale * mix(0.7, 1.3, near);
+        alpha = arrive * mix(0.45, 1.0, near) * twinkle * mix(0.45, 1.0, wave) * 1.4;
         if (aSeed.w < 0.03) { size *= 5.0; alpha *= 0.2; }
         alpha *= uFade.x < 0.0 ? 1.0 : smoothstep(uFade.x, uFade.y, pos.x);
       } else {
@@ -381,8 +395,8 @@
         pos = vec2(aSeed.x * 1.1 - 0.05, fract(aSeed.y - uTime * 0.007 * (0.4 + depth))) * uView;
         pos.x += sin(uTime * 0.21 + aSeed.w * 30.0) * 14.0 * depth;
         pos -= uTilt.yx * vec2(170.0, -170.0) * (depth - 0.2);
-        size = mix(1.6, 4.4, depth * depth);
-        alpha = (0.16 + 0.6 * depth) * twinkle * smoothstep(0.0, 0.5, uIntro) * smoothstep(0.0, 0.12, pos.y / uView.y) * smoothstep(1.0, 0.86, pos.y / uView.y);
+        size = mix(1.6, 4.2, depth * depth);
+        alpha = (0.14 + 0.5 * depth) * twinkle * smoothstep(0.0, 0.5, uIntro) * smoothstep(0.0, 0.12, pos.y / uView.y) * smoothstep(1.0, 0.86, pos.y / uView.y);
         if (aSeed.w > 0.965) { size *= 7.0; alpha *= 0.2; }
       }
 
@@ -428,7 +442,7 @@
 
   function createStage() {
     const canvas = make('canvas', 'hero-sky');
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: light ? 'default' : 'high-performance' });
     if (!gl) return null;
 
     const skyProgram = createProgram(gl, QUAD_VERTEX, SKY_FRAGMENT, ['aPos']);
@@ -442,8 +456,9 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, quad);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
-    const perRing = [3200, 3600, 4000];
-    const motes = 900;
+    // Phones: the rings are smaller on screen, so far fewer particles give the same look
+    const perRing = light ? [1100, 1300, 1500] : [3000, 3400, 3800];
+    const motes = light ? 260 : 800;
     const count = perRing.reduce((sum, value) => sum + value, 0) + motes;
     const data = new Float32Array(count * 5);
     let cursor = 0;
@@ -476,16 +491,16 @@
     const stage = {
       canvas,
       dpr: 1,
-      maxDpr: 1.5,
-      budget: 1.6e6,
-      skyScale: 0.5,
+      maxDpr: light ? 1.25 : 1.5,
+      budget: light ? 0.55e6 : 1.6e6,
+      skyScale: light ? 0.38 : 0.5,
       skyBands: 3,
       count,
       skyWidth: 2,
       skyHeight: 2,
       band: -1,
       resize() {
-        // as sharp as the screen allows, up to about 1.6 million canvas pixels (the sky is soft, so few are needed)
+        // as sharp as the screen allows, within a budget of canvas pixels (the sky is soft, so few are needed)
         stage.dpr = Math.max(0.75, Math.min(window.devicePixelRatio || 1, stage.maxDpr, Math.sqrt(stage.budget / Math.max(1, view.width * view.height))));
         canvas.width = Math.max(2, Math.round(view.width * stage.dpr));
         canvas.height = Math.max(2, Math.round(view.height * stage.dpr));
@@ -537,7 +552,6 @@
         gl.uniform2f(showU.uSpot, pointer.x * stage.dpr, canvas.height - pointer.y * stage.dpr);
         gl.uniform1f(showU.uSpotSize, 300 * stage.dpr);
         gl.uniform1f(showU.uLevel, 0.25 + 0.75 * level);
-        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
         const artW = view.artW || view.unit * 1.6, artH = view.artH || view.unit * 1.6;
         gl.uniform2f(showU.uArtC, view.artCX * stage.dpr, canvas.height - view.artCY * stage.dpr);
         gl.uniform2f(showU.uArtHalf, artW * 0.8 * stage.dpr, artH * 0.8 * stage.dpr);
@@ -545,8 +559,8 @@
         gl.uniform1f(showU.uDpr, stage.dpr);
         gl.uniform1f(showU.uTime, time - TIME_OFFSET);
         gl.uniform1f(showU.uHalo, Math.min(artW * 1.5, 44 * rem) / 2 * stage.dpr);
-        gl.uniform1f(showU.uPulseR, (view.stacked ? 9 : 15) * rem / 2 * stage.dpr);
-        gl.uniform1f(showU.uShade, 9 * rem * stage.dpr);
+        gl.uniform1f(showU.uPulseR, (view.stacked ? 6 : 13) * rem / 2 * stage.dpr);
+        gl.uniform1f(showU.uShade, (view.stacked ? 6 : 9) * rem * stage.dpr);
         gl.uniform1f(showU.uStill, reduceMotion.matches ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -579,30 +593,15 @@
     return stage;
   }
 
-  let stage = null;
-  try { stage = createStage(); } catch (error) { stage = null; }
-  // Without WebGL the page keeps its CSS halo, grid and shade; the two pulse rings are added here instead
-  if (!stage && art) {
-    make('i', 'art-pulse', art);
-    make('i', 'art-pulse', art);
-  }
-  if (stage) {
-    hero.classList.add('has-stage');
-    stage.canvas.addEventListener('webglcontextlost', event => {
-      event.preventDefault();
-      stage.canvas.classList.remove('is-on');
-      hero.classList.remove('has-stage');
-      stage = null;
-    });
-  }
-
-  // ---------- 6. Loop ----------
+  // ---------- 7. Loop ----------
   const TIME_OFFSET = 40; // start mid-flow so the first frame already has shape
+  let stage = null, rem = 16;
   let running = 0, startedAt = 0, lastFrame = 0, onScreen = true;
   let sampleFrames = 0, sampleTime = 0, slowRuns = 0, quality = 0;
 
   function resize() {
     measure();
+    rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
     if (stage) stage.resize();
   }
 
@@ -617,8 +616,8 @@
 
   // Each step trades a little sharpness for speed; the look stays the same
   const QUALITY_STEPS = [
-    () => { stage.budget = 1.15e6; stage.skyBands = 4; },
-    () => { stage.budget = 0.85e6; stage.skyScale = 0.4; },
+    () => { stage.budget *= 0.7; stage.skyBands = 4; },
+    () => { stage.budget *= 0.75; stage.skyScale = Math.min(stage.skyScale, 0.4); },
     () => { stage.count = Math.round(stage.count * 0.6); stage.skyBands = 6; },
     () => { stage.skyScale = 0.3; stage.count = Math.round(stage.count * 0.7); },
   ];
@@ -664,19 +663,24 @@
 
   resize();
   render(reduceMotion.matches ? 6 : 0);
-  if (stage) stage.canvas.classList.add('is-on');
+  art && art.classList.add('is-ready');
   if ('ResizeObserver' in window) {
-    new ResizeObserver(() => {
+    let wasWidth = 0;
+    new ResizeObserver(([entry]) => {
+      // the finder's results change the banner's height; only a real change of size needs a new canvas
+      const width = Math.round(entry.contentRect.width), height = Math.round(entry.contentRect.height);
+      if (width === wasWidth && Math.abs(height - view.height) < 2) return;
+      wasWidth = width;
       resize();
       if (!running) still();
     }).observe(hero);
   }
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      onScreen = entry.isIntersecting && entry.intersectionRatio >= 0.12;
+      onScreen = entry.isIntersecting && entry.intersectionRatio >= 0.08;
       hero.classList.toggle('is-away', !onScreen);
       onScreen ? start() : stop();
-    }, { threshold: [0, 0.12] }).observe(hero);
+    }, { threshold: [0, 0.08] }).observe(hero);
   }
   document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
   if (reduceMotion.addEventListener) {
@@ -687,7 +691,25 @@
   }
   start();
 
-  // ---------- 7. Pointer ----------
+  // The WebGL sky is set up just after the first paint, so the page shows at once with its
+  // CSS background and the canvas fades in over it.
+  const setUpStage = () => {
+    try { stage = createStage(); } catch (error) { stage = null; }
+    if (!stage) return;
+    hero.classList.add('has-stage');
+    stage.resize();
+    if (!running) still();
+    requestAnimationFrame(() => stage && stage.canvas.classList.add('is-on'));
+    stage.canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      stage.canvas.remove();
+      hero.classList.remove('has-stage');
+      stage = null;
+    });
+  };
+  requestAnimationFrame(() => setTimeout(setUpStage, 0));
+
+  // ---------- 8. Pointer ----------
   let heroBox = null;
   const forgetBox = () => { heroBox = null; };
   addEventListener('scroll', forgetBox, { passive: true });
@@ -705,221 +727,99 @@
     pointer.mx = pointer.my = 0;
   });
   hero.addEventListener('pointerdown', event => {
-    if (reduceMotion.matches || !startedAt) return;
+    if (reduceMotion.matches || !startedAt || event.target.closest('a, button, input, label')) return;
     const box = hero.getBoundingClientRect();
     pulse.x = event.clientX - box.left;
     pulse.y = event.clientY - box.top;
     pulse.at = TIME_OFFSET + (performance.now() - startedAt) / 1000;
   });
+})();
 
-  // ---------- 8. Directory ----------
+// ---------- 9. Directory ----------
+(() => {
   const directory = document.querySelector('.fresh-home .directory');
   const grid = directory && directory.querySelector('.grid');
   if (!directory || !grid) return;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const cards = [...grid.querySelectorAll('.card')];
   const sectionTop = directory.querySelector('.section-top');
   const title = directory.querySelector('h2');
   const counter = directory.querySelector('#count');
-  const groupSelect = directory.querySelector('#group');
 
-  // Heading: words rise one after another, the last one picks up the lime-to-peach light
-  if (title) {
-    const words = splitWords(title, false);
-    const last = title.querySelectorAll('.word')[words - 1];
-    if (last) last.classList.add('glow');
+  // Heading: words rise one after another
+  if (title && !reduceMotion.matches) {
+    title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
+    let index = 0;
+    for (const node of [...title.childNodes]) {
+      if (node.nodeType !== Node.TEXT_NODE) continue;
+      const piece = document.createDocumentFragment();
+      for (const part of node.textContent.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) { piece.append(' '); continue; }
+        const word = document.createElement('span');
+        word.className = 'word';
+        word.setAttribute('aria-hidden', 'true');
+        word.style.setProperty('--w', index++);
+        word.textContent = part;
+        piece.append(word);
+      }
+      node.replaceWith(piece);
+    }
   }
 
-  // A giant outlined number behind the heading that mirrors the live subject count
+  // A large outlined number behind the heading that mirrors the live subject count
   if (sectionTop && counter) {
-    const ghost = make('span', 'dir-ghost', sectionTop);
+    const ghost = document.createElement('span');
+    ghost.className = 'dir-ghost';
+    ghost.setAttribute('aria-hidden', 'true');
+    sectionTop.prepend(ghost);
     const mirror = () => {
       const amount = parseInt(counter.textContent, 10);
-      const text = Number.isFinite(amount) ? String(amount) : '';
-      if (ghost.textContent === text) return;
-      ghost.textContent = text;
-      for (const node of [ghost, counter]) {
-        node.classList.remove('pop');
-        void node.offsetWidth;
-        node.classList.add('pop');
-      }
+      ghost.textContent = Number.isFinite(amount) ? String(amount) : '';
     };
     mirror();
     new MutationObserver(mirror).observe(counter, { childList: true, characterData: true, subtree: true });
   }
 
-  // Group filter as glowing pills. They drive the original <select>, which search.js still reads.
-  if (groupSelect && groupSelect.closest('label')) {
-    const nativeLabel = groupSelect.closest('label');
-    const labelText = [...nativeLabel.childNodes].filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent).join(' ').trim();
-    const pills = document.createElement('div');
-    pills.className = 'group-pills';
-    pills.setAttribute('role', 'group');
-    pills.setAttribute('aria-label', labelText);
-    const caption = document.createElement('span');
-    caption.textContent = labelText;
-    caption.setAttribute('aria-hidden', 'true');
-    pills.append(caption);
-    const buttons = [...groupSelect.options].map(option => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = `group-pill ${option.value}`;
-      button.textContent = option.textContent;
-      button.setAttribute('aria-pressed', String(option.value === groupSelect.value));
-      button.addEventListener('click', () => {
-        groupSelect.value = option.value;
-        groupSelect.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-      pills.append(button);
-      return button;
-    });
-    groupSelect.addEventListener('change', () => {
-      buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(groupSelect.options[index].value === groupSelect.value)));
-      directory.dataset.group = groupSelect.value;
-    });
-    nativeLabel.classList.add('group-native');
-    nativeLabel.after(pills);
-  }
-
-  // Each card gets its own symbol as a huge watermark (text style, never emoji)
-  for (const card of cards) {
-    const symbol = card.querySelector('.symbol')?.textContent.trim();
-    if (symbol) make('span', 'card-ghost', card).textContent = `${symbol}︎`;
-  }
-
-  // Reveal on scroll: heading first, then cards in a wave
-  const reveal = [sectionTop, directory.querySelector('.filters'), ...cards].filter(Boolean);
+  // Reveal on scroll: heading first, then the cards in a gentle wave, then the Beyond card
+  const reveal = [sectionTop, directory.querySelector('.filters'), ...cards, document.querySelector('.fresh-home .beyond-card')].filter(Boolean);
   if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    document.body.classList.add('fx-reveal');
     const seen = new IntersectionObserver(entries => {
       entries.filter(entry => entry.isIntersecting).forEach((entry, order) => {
         const node = entry.target;
-        node.style.setProperty('--wait', `${order * 80}ms`);
+        node.style.setProperty('--wait', `${Math.min(order, 8) * 60}ms`);
         node.classList.add('in');
         seen.unobserve(node);
-        setTimeout(() => node.classList.add('done'), 1100 + order * 80);
       });
-    }, { rootMargin: '0px 0px 12% 0px' });   // starts just before a card scrolls in, so it is ready as it arrives
+    }, { rootMargin: '0px 0px -6% 0px' });
     reveal.forEach(node => seen.observe(node));
-  } else {
-    reveal.forEach(node => node.classList.add('in', 'done'));
+    // Printing, or jumping straight to a card with the browser's find: show everything
+    addEventListener('beforeprint', () => reveal.forEach(node => node.classList.add('in')));
   }
 
-  // The pointer light and the lit card rims are drawn into one canvas laid over the section,
-  // instead of a large light layer under the cards plus a repainted border on every card.
-  // Only the card under the pointer is tilted, and only it keeps its own CSS rim and glow (they tilt with it).
-  const REACH = 380;
-  const RIM_FADE = 0.72;
-  const glow = make('canvas', 'dir-glow', directory);
-  const pen = glow.getContext('2d');
-  const tints = new Map();
-  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  let glowDpr = 1, glowW = 0, glowH = 0, gridQueued = false, gridX = -9999, gridY = -9999, tilted = null, lit = false;
-
-  function sizeGlow() {
-    glowDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    glowW = innerWidth;
-    glowH = innerHeight;
-    glow.width = Math.round(glowW * glowDpr);
-    glow.height = Math.round(glowH * glowDpr);
-  }
-  const tintOf = card => {
-    if (!tints.has(card)) tints.set(card, getComputedStyle(card).getPropertyValue('--tint').trim() || '#f6efd8');
-    return tints.get(card);
-  };
-  const withAlpha = (colour, alpha) => {
-    const hex = colour.replace('#', '');
-    const full = hex.length === 3 ? [...hex].map(c => c + c).join('') : hex.slice(0, 6);
-    const n = parseInt(full, 16);
-    return `rgba(${n >> 16 & 255}, ${n >> 8 & 255}, ${n & 255}, ${alpha})`;
-  };
-
-  function drawGlow() {
-    gridQueued = false;
-    pen.setTransform(glowDpr, 0, 0, glowDpr, 0, 0);
-    pen.clearRect(0, 0, glowW, glowH);
-    if (!lit) return;
-    // soft lime light around the pointer
-    const light = pen.createRadialGradient(gridX, gridY, 0, gridX, gridY, 23 * rem());
-    light.addColorStop(0, 'rgba(228, 238, 178, 0.11)');
-    light.addColorStop(0.45, 'rgba(228, 238, 178, 0.04)');
-    light.addColorStop(1, 'rgba(228, 238, 178, 0)');
-    pen.fillStyle = light;
-    pen.fillRect(gridX - 23 * rem(), gridY - 23 * rem(), 46 * rem(), 46 * rem());
-    // rims of the cards near the pointer, each in its own group colour
-    const radius = 17 * rem(), corner = 1.3 * rem();
-    for (const card of cards) {
-      if (card.hidden || card === tilted) continue;
-      const box = card.getBoundingClientRect();
-      if (gridX < box.left - REACH || gridX > box.right + REACH || gridY < box.top - REACH || gridY > box.bottom + REACH) continue;
-      if (box.bottom < 0 || box.top > glowH) continue;
-      const tint = tintOf(card);
-      const rim = pen.createRadialGradient(gridX, gridY, 0, gridX, gridY, radius);
-      rim.addColorStop(0, withAlpha(tint, 1));
-      rim.addColorStop(RIM_FADE, withAlpha(tint, 0));
-      pen.strokeStyle = rim;
-      pen.lineWidth = 1.5;
-      pen.beginPath();
-      pen.roundRect(box.left + 0.75, box.top + 0.75, box.width - 1.5, box.height - 1.5, corner);
-      pen.stroke();
-    }
-  }
-  const queueGlow = () => {
-    if (!gridQueued) {
-      gridQueued = true;
-      requestAnimationFrame(drawGlow);
-    }
-  };
-
-  function tiltCard(card) {
-    if (tilted && tilted !== card) {
-      delete tilted.dataset.tilted;
-      tilted.style.setProperty('--rx', '0deg');
-      tilted.style.setProperty('--ry', '0deg');
-    }
-    tilted = card;
+  // A soft light in the card's own colour follows the pointer on the hovered card (mouse only)
+  let lit = null;
+  grid.addEventListener('pointermove', event => {
+    if (!finePointer.matches || reduceMotion.matches) return;
+    const card = event.target.closest && event.target.closest('.card');
+    if (lit && lit !== card) lit.classList.remove('is-lit');
+    lit = card;
     if (!card) return;
     const box = card.getBoundingClientRect();
-    const x = gridX - box.left, y = gridY - box.top;
-    card.dataset.tilted = '1';
-    card.style.setProperty('--gx', `${x.toFixed(0)}px`);
-    card.style.setProperty('--gy', `${y.toFixed(0)}px`);
-    card.style.setProperty('--ry', `${((x / box.width - 0.5) * 9).toFixed(2)}deg`);
-    card.style.setProperty('--rx', `${((0.5 - y / box.height) * 9).toFixed(2)}deg`);
-  }
-
-  if (glow.getContext && pen && typeof pen.roundRect === 'function') {
-    sizeGlow();
-    addEventListener('resize', () => { sizeGlow(); tints.clear(); queueGlow(); });
-    addEventListener('scroll', () => { if (lit) queueGlow(); }, { passive: true });
-    directory.addEventListener('pointermove', event => {
-      if (!finePointer.matches || reduceMotion.matches) return;
-      gridX = event.clientX;
-      gridY = event.clientY;
-      if (!lit) {
-        lit = true;
-        directory.classList.add('is-lit');
-      }
-      tiltCard(event.target.closest && event.target.closest('.grid .card'));
-      queueGlow();
-    }, { passive: true });
-    directory.addEventListener('pointerleave', () => {
-      lit = false;
-      directory.classList.remove('is-lit');
-      tiltCard(null);
-      queueGlow();
-    });
-    // filtering moves cards around, so redraw
-    if (counter) new MutationObserver(queueGlow).observe(counter, { childList: true, characterData: true, subtree: true });
-  } else {
-    glow.remove();
-  }
-
-  // The backdrop glow only drifts while the section is on screen
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => directory.classList.toggle('is-away', !entry.isIntersecting)).observe(directory);
-  }
+    card.style.setProperty('--gx', `${(event.clientX - box.left).toFixed(0)}px`);
+    card.style.setProperty('--gy', `${(event.clientY - box.top).toFixed(0)}px`);
+    card.classList.add('is-lit');
+  }, { passive: true });
+  grid.addEventListener('pointerleave', () => {
+    if (lit) lit.classList.remove('is-lit');
+    lit = null;
+  });
 })();
 
 // ---------------------------------------------------------------------------
-// Since 1958 feature band
+// 10. Since 1958 feature band
 // A live starfield, a real Moon and Earth drawn with WebGL from the app's own
 // maps (with a probe on a tilted orbit), a clock that runs from 1958 to today,
 // and a launch button that warps into the experience.
@@ -1354,50 +1254,167 @@ void main(){
 })();
 
 // ---------------------------------------------------------------------------
-// "Explore space" button in the hero: a little window onto space, with stars
-// that stream past faster while the pointer is on it.
+// Beyond card: a live board. A curve draws itself, a tangent slides along it,
+// then a Riemann sum under it doubles from 4 to 64 strips and settles into the
+// exact area. Canvas 2D, about 12 seconds a loop, only while on screen; one still
+// frame with "reduce motion".
 // ---------------------------------------------------------------------------
 (() => {
-  const cta = document.querySelector('.space-cta');
-  if (!cta) return;
-  const c = cta.querySelector('.space-cta-sky'), g = c.getContext('2d');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let W = 0, H = 0, stars = [], speed = 0.06, target = 0.06, raf = 0, on = true, last = 0;
-  const size = () => {
-    const r = cta.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-    W = c.width = Math.round(r.width * d); H = c.height = Math.round(r.height * d);
-    stars = Array.from({ length: Math.round(r.width * r.height / 170) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: 0.2 + Math.random() * 0.8, t: Math.random() * 6.3 }));
-  };
-  const draw = now => {
-    raf = on && !reduce.matches ? requestAnimationFrame(draw) : 0;
-    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
-    speed += (target - speed) * Math.min(1, dt * 4);
-    g.clearRect(0, 0, W, H);
-    const d = Math.min(devicePixelRatio || 1, 2);
-    for (const s of stars) {
-      s.x -= speed * s.z * W * dt;
-      if (s.x < -20) { s.x = W + Math.random() * 20; s.y = Math.random() * H; }
-      const a = (0.35 + 0.65 * s.z) * (0.75 + 0.25 * Math.sin(now / 400 + s.t));
-      const len = Math.max(0, speed - 0.1) * s.z * s.z * 70 * d;
-      g.strokeStyle = g.fillStyle = s.z > 0.85 ? `rgba(246,187,131,${a})` : s.z > 0.7 ? `rgba(228,238,178,${a})` : `rgba(246,239,216,${a})`;
-      if (len > 1) { g.globalAlpha = 0.75; g.lineWidth = s.z * 1.3 * d; g.beginPath(); g.moveTo(s.x, s.y); g.lineTo(s.x + len, s.y); g.stroke(); g.globalAlpha = 1; }
-      else { g.beginPath(); g.arc(s.x, s.y, s.z * 1.1 * d, 0, 6.2832); g.fill(); }
+  const canvas = document.querySelector('[data-bb-canvas]');
+  if (!canvas || !canvas.getContext) return;
+  const g = canvas.getContext('2d');
+  const stepEl = document.querySelector('[data-bb-step]');
+  const readEl = document.querySelector('[data-bb-read]');
+  const valEl = document.querySelector('[data-bb-val]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const f = x => 1.35 + 0.75 * Math.sin(1.15 * x - 0.4) + 0.16 * x;
+  const df = x => 0.75 * 1.15 * Math.cos(1.15 * x - 0.4) + 0.16;
+  const X0 = 0, X1 = 6.2, Y0 = 0, Y1 = 3.4, A = 0.7, B = 5.5;
+  let exact = 0;
+  for (let i = 0, n = 2000, h = (B - A) / n; i < n; i++) exact += f(A + (i + 0.5) * h) * h;
+
+  const C = { lime: '#dcef9f', gold: '#f3c77a', peach: '#f6bb83', axis: 'rgba(233,241,236,.28)', text: 'rgba(233,241,236,.7)' };
+  let W = 0, H = 0, dpr = 1, pad = { l: 34, r: 18, t: 18, b: 30 };
+  const sx = x => pad.l + (x - X0) / (X1 - X0) * (W - pad.l - pad.r);
+  const sy = y => H - pad.b - (y - Y0) / (Y1 - Y0) * (H - pad.t - pad.b);
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
+  const seg = (t, a, b) => ease((t - a) / (b - a));
+
+  function size() {
+    const r = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    pad = W < 420 ? { l: 26, r: 12, t: 14, b: 24 } : { l: 34, r: 18, t: 18, b: 30 };
+  }
+
+  function curve(upto, width, colour, glow) {
+    g.save();
+    g.beginPath();
+    const end = X0 + (X1 - X0) * upto;
+    for (let x = X0, first = true; x <= end + 1e-9; x += (X1 - X0) / 240, first = false) first ? g.moveTo(sx(x), sy(f(x))) : g.lineTo(sx(x), sy(f(x)));
+    g.lineWidth = width; g.strokeStyle = colour; g.lineCap = 'round'; g.lineJoin = 'round';
+    if (glow) { g.shadowColor = colour; g.shadowBlur = 14; }
+    g.stroke();
+    g.restore();
+  }
+
+  function axes(alpha) {
+    g.save();
+    g.globalAlpha = alpha;
+    g.strokeStyle = C.axis; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(sx(X0), sy(0)); g.lineTo(sx(X1), sy(0)); g.moveTo(sx(X0), sy(0)); g.lineTo(sx(X0), sy(Y1)); g.stroke();
+    g.fillStyle = C.text; g.font = 'italic 13px Georgia, serif';
+    g.fillText('x', sx(X1) - 10, sy(0) + 18);
+    g.fillText('y', sx(X0) - 16, sy(Y1) + 10);
+    g.restore();
+  }
+
+  function marks(alpha) {
+    g.save();
+    g.globalAlpha = alpha;
+    g.strokeStyle = 'rgba(243,199,122,.55)'; g.setLineDash([4, 5]); g.lineWidth = 1;
+    for (const x of [A, B]) { g.beginPath(); g.moveTo(sx(x), sy(0)); g.lineTo(sx(x), sy(f(x))); g.stroke(); }
+    g.setLineDash([]);
+    g.fillStyle = C.gold; g.font = 'italic 13px Georgia, serif';
+    g.fillText('a', sx(A) - 4, sy(0) + 18); g.fillText('b', sx(B) - 4, sy(0) + 18);
+    g.restore();
+  }
+
+  function riemann(n, alpha) {
+    const h = (B - A) / n;
+    let sum = 0;
+    g.save();
+    g.globalAlpha = alpha;
+    for (let i = 0; i < n; i++) {
+      const x = A + i * h, y = f(x + h / 2);
+      sum += y * h;
+      const L = sx(x), R = sx(x + h), T = sy(y), Bt = sy(0);
+      const grad = g.createLinearGradient(0, T, 0, Bt);
+      grad.addColorStop(0, 'rgba(243,199,122,.42)'); grad.addColorStop(1, 'rgba(243,199,122,.08)');
+      g.fillStyle = grad; g.fillRect(L, T, R - L, Bt - T);
+      if (n <= 32) { g.strokeStyle = 'rgba(243,199,122,.75)'; g.lineWidth = 1; g.strokeRect(L + .5, T + .5, R - L - 1, Bt - T - 1); }
     }
-  };
-  const start = () => { if (!raf && on && !reduce.matches) { last = 0; raf = requestAnimationFrame(draw); } };
-  size(); draw(performance.now());
-  addEventListener('resize', () => { size(); draw(performance.now()); });
-  cta.addEventListener('pointerenter', () => { target = 0.9; });
-  cta.addEventListener('pointerleave', () => { target = 0.06; cta.style.setProperty('--sx', 0); cta.style.setProperty('--sy', 0); });
-  cta.addEventListener('pointermove', e => {
-    if (reduce.matches || e.pointerType !== 'mouse') return;
-    const r = cta.getBoundingClientRect();
-    cta.style.setProperty('--sx', (((e.clientX - r.left) / r.width - 0.5) * 2).toFixed(2));
-    cta.style.setProperty('--sy', (((e.clientY - r.top) / r.height - 0.5) * 2).toFixed(2));
-  });
-  cta.addEventListener('focus', () => { target = 0.9; });
-  cta.addEventListener('blur', () => { target = 0.06; });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { on = e.isIntersecting; cta.classList.toggle('is-away', !on); start(); }).observe(cta);
-  document.addEventListener('visibilitychange', () => { on = !document.hidden; start(); });
-  start();
+    g.restore();
+    return sum;
+  }
+
+  function area(alpha) {
+    g.save();
+    g.globalAlpha = alpha;
+    g.beginPath(); g.moveTo(sx(A), sy(0));
+    for (let x = A; x <= B + 1e-9; x += (B - A) / 160) g.lineTo(sx(x), sy(f(x)));
+    g.lineTo(sx(B), sy(0)); g.closePath();
+    const grad = g.createLinearGradient(0, sy(Y1), 0, sy(0));
+    grad.addColorStop(0, 'rgba(220,239,159,.5)'); grad.addColorStop(1, 'rgba(220,239,159,.06)');
+    g.fillStyle = grad; g.fill();
+    g.restore();
+  }
+
+  function tangent(x, alpha) {
+    const y = f(x), m = df(x), d = 1.05;
+    g.save();
+    g.globalAlpha = alpha;
+    g.strokeStyle = C.peach; g.lineWidth = 2; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(sx(x - d), sy(y - m * d)); g.lineTo(sx(x + d), sy(y + m * d)); g.stroke();
+    g.fillStyle = C.peach; g.shadowColor = C.peach; g.shadowBlur = 12;
+    g.beginPath(); g.arc(sx(x), sy(y), 5, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  let lastStep = '', lastRead = '', lastVal = '';
+  function label(step, read, val) {
+    if (stepEl && step !== lastStep) stepEl.textContent = lastStep = step;
+    if (readEl && read !== lastRead) readEl.textContent = lastRead = read;
+    if (valEl && val !== lastVal) valEl.textContent = lastVal = val;
+  }
+
+  const LOOP = 12.5;
+  function draw(t) {
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, W, H);
+    const fadeOut = 1 - seg(t, LOOP - 0.6, LOOP);
+    axes(seg(t, 0, 0.5) * fadeOut);
+    if (t < 1.8) {
+      curve(seg(t, 0.2, 1.8), 2.6, C.lime, true);
+      label('The area under a curve', 'y = f(x)', '');
+      return;
+    }
+    // tangent phase
+    if (t < 4.6) {
+      curve(1, 2.6, C.lime, true);
+      const x = A + (B - A) * seg(t, 1.9, 4.5);
+      tangent(x, seg(t, 1.8, 2.1) * (1 - seg(t, 4.3, 4.6)));
+      label('Step 1: the derivative', 'slope of the tangent, f′(x)', df(x).toFixed(2));
+      return;
+    }
+    // Riemann sums: 4, 8, 16, 32, 64 strips
+    const stages = [4, 8, 16, 32, 64], s0 = 4.8, each = 1.1;
+    const k = Math.min(stages.length - 1, Math.floor(Math.max(0, t - s0) / each));
+    const settle = seg(t, s0 + stages.length * each, s0 + stages.length * each + 0.8);
+    marks(seg(t, 4.6, 5) * fadeOut);
+    let sum = 0;
+    if (settle < 1) sum = riemann(stages[k], seg(t, 4.7, 5) * (1 - settle) * fadeOut);
+    area(settle * fadeOut);
+    curve(1, 2.6, C.lime, true);
+    if (settle < 1) label('Step 2: the integral', `Riemann sum, n = ${stages[k]}`, sum.toFixed(3));
+    else label('Step 2: the integral', 'exact area = ∫ f(x) dx from a to b', exact.toFixed(3));
+  }
+
+  let start = 0, raf = 0, visible = false;
+  function frame(now) {
+    if (!start) start = now;
+    draw(((now - start) / 1000) % LOOP);
+    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+  }
+  function go() { if (!raf && !still.matches) raf = requestAnimationFrame(frame); }
+  function showStill() { draw(LOOP - 1.2); }
+
+  size();
+  showStill();
+  new ResizeObserver(() => { size(); if (!raf) showStill(); }).observe(canvas);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { start = 0; go(); } }, { threshold: 0.15 }).observe(canvas);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) go(); });
+  still.addEventListener?.('change', () => { if (still.matches) { cancelAnimationFrame(raf); raf = 0; showStill(); } else go(); });
 })();

@@ -25,6 +25,7 @@
     ["economics", "Economics", "economics.html#practice", "Answer a practice question"],
     ["business-studies", "Business Studies", "business.html?open=checklist", "Rate a checklist item", "Business"],
     ["sat", "SAT", "sat/", "Answer an SAT practice question", "Digital SAT"],
+    ["beyond", "Beyond", "../beyond/", "Answer a question or finish a lecture in Beyond", "Fresh Beyond"],
   ];
   const subjectIds = new Map();
   for (const [id, name, url, activity, ...aliases] of subjects) {
