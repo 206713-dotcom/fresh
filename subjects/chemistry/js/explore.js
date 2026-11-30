@@ -25,7 +25,6 @@
     { t: 'You and your class', c: '#8b5cf6', items: [
       ['📈', 'Tracker', 'Your record and progress', '#record'],
       ['👩‍🏫', 'For teachers', 'Set homework with one link', '#teach'],
-      ['🏠', 'Chemistry home', 'Stages, topics and what is new', '#home'],
       ['ℹ️', 'About this site', 'Who made it and why', '#about-us']
     ] }
   ];

@@ -259,9 +259,8 @@
 
   function vDevs() {
     view.innerHTML = `<div class="page">${crumbs([['#home', 'Homepage'], ['', 'Developers']])}
-      <header class="page-head"><h1>Developers</h1><p>Twistor and Quilio are built by two students at Garden International School.</p></header>
-      <div class="cols-2" style="margin-bottom:28px">
-        <div class="person panel" style="--hue:var(--sun)"><div class="avatar">I</div><h3>Ian Lee</h3><p><strong>Twistor Physics.</strong> Physics from KS3 to A-Level.</p><a class="go" href="${PHYSICS_URL}">Open Twistor Physics</a></div>
+      <header class="page-head"><h1>Developers</h1><p>Quilio is built by Semin Cheon, a student at Garden International School.</p></header>
+      <div class="cols-2" style="margin-bottom:28px;grid-template-columns:minmax(0,460px)">
         <div class="person panel" style="--hue:var(--igcse)"><div class="avatar">S</div><h3>Semin Cheon</h3><p><strong>Quilio.</strong> Chemistry from KS3 to A Level, in syllabus order.</p><a class="go" href="#chemistry">Open Quilio ${ARROW}</a></div>
       </div>
       <div class="prose">
