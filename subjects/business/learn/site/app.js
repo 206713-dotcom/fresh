@@ -147,7 +147,7 @@
       <section class="hm-sec"><header><p class="kicker">One-page sheets</p><h2>A whole topic, on one page.</h2><p>${nSheets} visual revision sheets: formulas, flows, comparisons and tables, each inside the lesson it belongs to.</p></header>
         <div class="hm-sheet panel" id="hmSheet"></div><p class="hm-note" id="hmSheetLink"></p><div class="hm-row"><button type="button" class="chip" data-hm="s">Another sheet</button></div></section>
       <section class="hm-sec hm-two">
-        <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#quiz">Quick quiz</a></div></div>
+        <div class="hm-card panel"><header><p class="kicker">One question</p><h2>Can you get this one?</h2></header><div id="hmQ"><p class="def-wait">Got a minute? Tap below to fetch a question from the bank.</p></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Show a question</button><a class="chip" href="#quiz">Quick quiz</a></div></div>
         <div class="hm-card panel"><header><p class="kicker">One key term</p><h2>Learn a term.</h2></header><div id="hmTerm"></div><div class="hm-row"><button type="button" class="chip" data-hm="t">Another term</button><a class="chip" href="#terms">All key terms</a></div></div>
       </section>
       <section class="hm-sec"><header><p class="kicker">Exam practice and tools</p><h2>Then put it to the test.</h2><p>The Business workspace keeps everything that marks your answers: Paper 1 and Paper 2 practice with the local AI marker, mock exams, the checklist, games and your progress.</p></header>
@@ -163,7 +163,9 @@
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo; markOpts($('#hmQ'), q, pick); }
     });
     $('#hmPractice').insertAdjacentHTML('beforebegin', BizPractice.panelHtml()); BizPractice.mountPanel($('.hm-practice')); hmWritten();
-    sheetAt = Math.random() * 40 | 0; labMount(); sheetMount(); hmQuestion(); hmTerm(); homeProgress(); paintVideoCounts();
+    /* Boot stays light: the MCQ bank and both video catalogues are only fetched
+       when a question is requested or the Videos/Tools view is opened. */
+    sheetAt = Math.random() * 40 | 0; labMount(); sheetMount(); hmTerm(); homeProgress();
   }
   function homeProgress() {
     const last = BY[store.get('biz.last', '')];
