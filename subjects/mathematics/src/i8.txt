@@ -18,6 +18,9 @@ Factorise the top (common factor $x$) :: $x(x + 3)$
 Factorise the bottom (difference of two squares) :: $(x + 3)(x - 3)$
 Write the fraction with both factorised :: $\dfrac{x(x + 3)}{(x + 3)(x - 3)}$
 The bracket $(x + 3)$ is a factor of top and bottom. Cancel it :: $\dfrac{x}{x - 3}$
+? You may only cancel whole **factors** (things multiplied), never terms that are added.
+? $\dfrac{x(x + 3)}{(x + 3)(x - 3)}$: the $(x + 3)$ multiplies on top and bottom, so it cancels like $\dfrac{5 \times 7}{7 \times 2} = \dfrac{5}{2}$.
+? You could **not** cancel the $x^2$ in $\dfrac{x^2 + 3x}{x^2 - 9}$ at the start, because those are added terms.
 = $\dfrac{x}{x - 3}$
 !end
 !ex Simplify $\dfrac{x^2 - 5x + 6}{x^2 + x - 6}$.
@@ -37,6 +40,8 @@ Cancel $x$ with $x^2$ (leaving $x$ on the bottom) :: $\dfrac{1}{1} \times \dfrac
 Divide: keep the first fraction, change ÷ to ×, flip the second.
 !ex Simplify $\dfrac{x + 2}{6} \div \dfrac{x + 2}{9}$.
 Keep, change, flip :: $\dfrac{x + 2}{6} \times \dfrac{9}{x + 2}$
+? Dividing by a fraction is the same as multiplying by its reciprocal (the fraction turned upside down).
+? Keep the first fraction, change ÷ to ×, flip the second.
 Cancel the bracket $(x + 2)$, and cancel 6 and 9 by 3 :: $\dfrac{1}{2} \times \dfrac{3}{1}$
 = $\dfrac{3}{2}$
 !end
@@ -45,6 +50,8 @@ You need a **common denominator**, exactly as with number fractions.
 !ex Write $\dfrac{x}{3} + \dfrac{x + 1}{4}$ as a single fraction.
 The common denominator of 3 and 4 :: 12
 Multiply top and bottom of the first fraction by 4 :: $\dfrac{4x}{12}$
+? Multiplying top **and** bottom by the same number does not change the value (it is like multiplying by $\frac{4}{4} = 1$).
+? We need 12 on the bottom: $3 \times 4 = 12$, so use 4.
 Multiply top and bottom of the second by 3 (use a bracket for the top) :: $\dfrac{3(x + 1)}{12}$
 Add the tops over the common bottom :: $\dfrac{4x + 3(x + 1)}{12}$
 Expand and collect :: $\dfrac{7x + 3}{12}$
@@ -55,6 +62,9 @@ Common denominator :: 6
 Rewrite each fraction :: $\dfrac{2(2x + 1)}{6} - \dfrac{3(x - 4)}{6}$
 One fraction, keeping the brackets :: $\dfrac{2(2x + 1) - 3(x - 4)}{6}$
 Expand. Take care: $-3 \times -4 = +12$ :: $\dfrac{4x + 2 - 3x + 12}{6}$
+? $2(2x + 1) = 4x + 2$.
+? $-3(x - 4)$: $-3 \times x = -3x$ and $-3 \times (-4) = +12$.
+? This is why the bracket matters: without it you would wrongly get $-12$.
 Collect :: $\dfrac{x + 14}{6}$
 = $\dfrac{x + 14}{6}$
 !end
@@ -119,11 +129,15 @@ Deal with the **numbers** by ordinary arithmetic, and with each **letter** by th
 !ex Simplify $3x^2 \times 5x^4$.
 Multiply the numbers :: $3 \times 5 = 15$
 Multiply the powers of $x$: add the indices :: $x^{2+4} = x^6$
+? $x^2 \times x^4 = (x \times x) \times (x \times x \times x \times x)$.
+? Count the $x$s: $2 + 4 = 6$.
 = $15x^6$
 !end
 !ex Simplify $\dfrac{12a^5b^3}{4a^2b}$.
 Divide the numbers :: $12 \div 4 = 3$
 Divide the powers of $a$: subtract :: $a^{5-2} = a^3$
+? $\dfrac{a^5}{a^2} = \dfrac{a \times a \times a \times a \times a}{a \times a}$.
+? Two $a$s cancel from top and bottom, leaving $5 - 2 = 3$.
 Divide the powers of $b$ (remember $b = b^1$) :: $b^{3-1} = b^2$
 = $3a^3b^2$
 !end
@@ -133,6 +147,8 @@ The power outside applies to **every factor** inside the bracket, including the 
 !ex Simplify $(2x^3)^4$.
 The power 4 applies to the 2 :: $2^4 = 16$
 The power 4 applies to $x^3$: multiply the indices :: $x^{3 \times 4} = x^{12}$
+? $(x^3)^4 = x^3 \times x^3 \times x^3 \times x^3$.
+? Adding the indices four times: $3 + 3 + 3 + 3 = 12 = 3 \times 4$.
 = $16x^{12}$
 !end
 !ex Simplify $(3a^2b)^3$.
@@ -145,12 +161,15 @@ The $b$ (which is $b^1$) :: $b^{1 \times 3} = b^3$
 ## Zero and negative indices
 !ex Simplify $5x^0$ and $(5x)^0$.
 In $5x^0$ only the $x$ has the power 0 :: $5 \times 1 = 5$
+? Why is $x^0 = 1$? $\dfrac{x^3}{x^3} = x^{3-3} = x^0$, but any number divided by itself is 1.
 In $(5x)^0$ the whole bracket has the power 0 :: 1
 = 5 and 1
 !end
 A negative index moves the power to the other side of the fraction bar and makes the index positive.
 !ex Write $3x^{-2}$ and $\dfrac{1}{x^{-4}}$ with positive indices.
 Only the $x$ has the negative index; the 3 stays on top :: $3x^{-2} = \dfrac{3}{x^2}$
+? A negative index means "one over": $x^{-2} = \dfrac{1}{x^2}$.
+? Reason: $\dfrac{x^3}{x^5} = x^{-2}$, and also $\dfrac{x \cdot x \cdot x}{x \cdot x \cdot x \cdot x \cdot x} = \dfrac{1}{x^2}$.
 A negative index on the bottom moves to the top :: $\dfrac{1}{x^{-4}} = x^4$
 = $\dfrac{3}{x^2}$ and $x^4$
 !end
@@ -164,9 +183,13 @@ Write with a positive index :: $\dfrac{3}{x^3}$
 A fractional index is a root: $x^{\frac{1}{2}} = \sqrt{x}$ and $x^{\frac{1}{3}} = \sqrt[3]{x}$. The index rules still apply, with fraction arithmetic.
 !ex Simplify $(16x^8)^{\frac{1}{2}}$ and $(27x^6)^{\frac{2}{3}}$.
 Power one half on the number :: $16^{\frac{1}{2}} = 4$
+? A power of one half is a square root: $16^{\frac{1}{2}} = \sqrt{16}$.
+? Reason: $16^{\frac{1}{2}} \times 16^{\frac{1}{2}} = 16^1$, so $16^{\frac{1}{2}}$ is the number that times itself gives 16.
 Power one half on $x^8$: multiply the indices :: $x^{8 \times \frac{1}{2}} = x^4$
 So the first is :: $4x^4$
 Power two thirds on 27: cube root, then square :: $3^2 = 9$
+? The bottom of the fraction (3) is the root; the top (2) is the power.
+? $\sqrt[3]{27} = 3$ because $3 \times 3 \times 3 = 27$. Then $3^2 = 9$.
 Power two thirds on $x^6$ :: $x^{6 \times \frac{2}{3}} = x^4$
 = $4x^4$ and $9x^4$
 !end
@@ -182,6 +205,8 @@ Subtract the indices, with a common denominator :: $\frac{4}{6} - \frac{1}{6} = 
 Write 32 as a power of 2 :: $32 = 2^5$
 So the equation is :: $2^x = 2^5$
 Same base, so the indices are equal :: $x = 5$
+? Powers of 2 grow without repeating: 2, 4, 8, 16, 32, …
+? So the only way $2^x$ can equal $2^5$ is if $x = 5$.
 = $x = 5$
 !end
 !ex Solve $3^{2x + 1} = 27$.

@@ -21,8 +21,14 @@ $$y = uv \implies \frac{dy}{dx} = u\frac{dv}{dx} + v\frac{du}{dx}$$
 !analogy Two people share the work: each takes a turn being differentiated while the other stays the same.
 !ex Differentiate $y = x^2e^{3x}$.
 $u = x^2$, $u' = 2x$ :: $v = e^{3x}$, $v' = 3e^{3x}$
+? Name the two things multiplied: $u = x^2$ and $v = e^{3x}$.
+? Differentiate each on its own: $u' = 2x$; for $v$, use $\frac{d}{dx}e^{ax} = ae^{ax}$, so $v' = 3e^{3x}$.
 Product rule :: $x^2(3e^{3x}) + e^{3x}(2x)$
+? Product rule: $uv' + vu'$.
+? $uv' = x^2 \times 3e^{3x}$ and $vu' = e^{3x} \times 2x$.
 Factorise :: $xe^{3x}(3x + 2)$
+? Both terms contain $x$ and $e^{3x}$: take out $xe^{3x}$.
+? $3x^2e^{3x} \div xe^{3x} = 3x$ and $2xe^{3x} \div xe^{3x} = 2$.
 = $\dfrac{dy}{dx} = xe^{3x}(3x + 2)$
 !end
 ## The quotient rule
@@ -31,6 +37,9 @@ $$y = \frac{u}{v} \implies \frac{dy}{dx} = \frac{v\frac{du}{dx} - u\frac{dv}{dx}
 !ex Differentiate $y = \dfrac{\sin x}{x}$.
 $u = \sin x$, $u' = \cos x$ :: $v = x$, $v' = 1$
 Quotient rule :: $\frac{x\cos x - \sin x}{x^2}$
+? Quotient rule: $\dfrac{vu' - uv'}{v^2}$ with $u = \sin x$, $v = x$.
+? $vu' = x\cos x$; $uv' = \sin x \times 1$; $v^2 = x^2$.
+? Order matters: the bottom $v$ goes first in the numerator.
 = $\dfrac{x\cos x - \sin x}{x^2}$
 !end
 !ex Prove that $\frac{d}{dx}\tan x = \sec^2 x$.
@@ -73,6 +82,10 @@ S: Some curves cannot be written as y = f(x), like circles. This lecture shows i
 !key Differentiate every term with respect to $x$. When you differentiate a $y$ term, multiply by $\frac{dy}{dx}$ (chain rule): $\frac{d}{dx}(y^2) = 2y\frac{dy}{dx}$.
 !ex Find $\frac{dy}{dx}$ for $x^2 + y^2 = 25$, and the gradient at $(3, 4)$.
 Differentiate :: $2x + 2y\frac{dy}{dx} = 0$
+? Differentiate both sides with respect to $x$.
+? $\frac{d}{dx}(x^2) = 2x$.
+? $\frac{d}{dx}(y^2) = 2y \times \frac{dy}{dx}$ (chain rule: $y$ depends on $x$).
+? $\frac{d}{dx}(25) = 0$.
 Rearrange :: $\frac{dy}{dx} = -\frac{x}{y}$
 At $(3, 4)$ :: $-\frac{3}{4}$
 = Gradient $-0.75$
@@ -92,6 +105,8 @@ $$\frac{dy}{dx} = \frac{dy/dt}{dx/dt}$$
 !ex A curve has $x = t^2$, $y = 2t$. Find the gradient where $t = 2$.
 Differentiate each :: $\frac{dx}{dt} = 2t$, $\frac{dy}{dt} = 2$
 Divide :: $\frac{dy}{dx} = \frac{2}{2t} = \frac{1}{t}$
+? $\frac{dy}{dx} = \frac{dy}{dt} \div \frac{dx}{dt}$: how fast $y$ changes per unit of $t$, divided by how fast $x$ changes per unit of $t$.
+? $\frac{dy}{dt} = 2$ and $\frac{dx}{dt} = 2t$.
 At $t = 2$ :: $\frac{1}{2}$
 = Gradient $0.5$
 !end
@@ -199,7 +214,11 @@ S: Integration by substitution is the reverse of the chain rule. This lecture sh
 !analogy It is like translating a sentence into a language where it is easier to read, then translating the answer back.
 !ex Find $\int 2x(x^2 + 1)^5\,dx$ using $u = x^2 + 1$.
 $\frac{du}{dx} = 2x$ :: $dx = \frac{du}{2x}$
+? Treat $\frac{du}{dx} = 2x$ like a fraction and rearrange: $du = 2x\,dx$.
+? So $dx = \dfrac{du}{2x}$. This lets every $dx$ be swapped for a $du$.
 Replace :: $\int 2x\,u^5\,\frac{du}{2x} = \int u^5\,du$
+? $(x^2 + 1)^5$ becomes $u^5$, and $dx$ becomes $\frac{du}{2x}$.
+? The $2x$ on top cancels with the $2x$ on the bottom — that is why this substitution was chosen.
 Integrate :: $\frac{u^6}{6} + c$
 = $\frac{1}{6}(x^2 + 1)^6 + c$
 !end
@@ -253,7 +272,12 @@ $$\int u\frac{dv}{dx}\,dx = uv - \int v\frac{du}{dx}\,dx$$
 !key Choose $u$ to be the part that gets **simpler** when differentiated. A useful order is **LATE**: Logs, Algebra (powers of $x$), Trig, Exponentials. Pick $u$ from the one that comes first.
 !ex Find $\int xe^x\,dx$.
 $u = x$, $u' = 1$ :: $v' = e^x$, $v = e^x$
+? LATE: choose $u$ = the algebra part ($x$), because it gets simpler when differentiated.
+? $v'$ is the rest: $e^x$, which integrates to $e^x$.
 Formula :: $xe^x - \int e^x\,dx$
+? Parts: $\int uv'\,dx = uv - \int vu'\,dx$.
+? $uv = x \cdot e^x$ and $vu' = e^x \cdot 1$.
+? The new integral $\int e^x\,dx$ is easy: that is the point of parts.
 = $xe^x - e^x + c$
 !end
 !ex Find $\int_0^{\pi/2} x\cos x\,dx$.
@@ -265,6 +289,8 @@ Evaluate :: $\frac{\pi}{2} - [-\cos x]_0^{\pi/2} = \frac{\pi}{2} - 1$
 ## When ln x appears
 !ex Find $\int \ln x\,dx$.
 Write as $1 \times \ln x$; $u = \ln x$, $v' = 1$ :: $u' = \frac{1}{x}$, $v = x$
+? We cannot integrate $\ln x$ directly, but we can differentiate it.
+? So hide a 1 in front: $\ln x = \ln x \times 1$, and let $v' = 1$.
 Formula :: $x\ln x - \int x\cdot\frac{1}{x}\,dx$
 = $x\ln x - x + c$
 !end
@@ -280,6 +306,8 @@ Evaluate :: $\frac{e^3}{3} - \left[\frac{x^3}{9}\right]_1^e = \frac{e^3}{3} - \f
 ## Integration with partial fractions
 !ex Find $\int_2^3 \frac{1}{(x - 1)(x + 1)}\,dx$.
 Split :: $\frac{1}{(x - 1)(x + 1)} = \frac{1/2}{x - 1} - \frac{1/2}{x + 1}$
+? Write $\frac{1}{(x - 1)(x + 1)} = \frac{A}{x - 1} + \frac{B}{x + 1}$, so $1 = A(x + 1) + B(x - 1)$.
+? $x = 1$: $1 = 2A$, $A = \frac{1}{2}$. $x = -1$: $1 = -2B$, $B = -\frac{1}{2}$.
 Integrate :: $\frac{1}{2}\left[\ln(x - 1) - \ln(x + 1)\right]_2^3$
 Evaluate :: $\frac{1}{2}[(\ln 2 - \ln 4) - (\ln 1 - \ln 3)]$
 = $\frac{1}{2}\ln\frac{3}{2} \approx 0.203$

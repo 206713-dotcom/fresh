@@ -11,7 +11,13 @@ $$\int ax^n\,dx = \frac{ax^{n+1}}{n + 1} + c \qquad (n \ne -1)$$
 !ex Find $\displaystyle\int \left(6x^2 - \frac{4}{x^3} + 3\sqrt{x}\right)dx$.
 Write as powers :: $\int (6x^2 - 4x^{-3} + 3x^{\frac{1}{2}})\,dx$
 Integrate each term :: $\frac{6x^3}{3} - \frac{4x^{-2}}{-2} + \frac{3x^{\frac{3}{2}}}{\frac{3}{2}}$
+? Rule: $\int ax^n\,dx = \dfrac{ax^{n+1}}{n+1} + c$ — raise the power by 1, then divide by the new power.
+? $6x^2$: new power 3, divide by 3.
+? $-4x^{-3}$: new power $-2$, divide by $-2$.
+? $3x^{\frac{1}{2}}$: new power $\frac{3}{2}$, divide by $\frac{3}{2}$ (same as multiplying by $\frac{2}{3}$).
 Simplify :: $2x^3 + 2x^{-2} + 2x^{\frac{3}{2}} + c$
+? $\frac{6}{3} = 2$; $\frac{-4}{-2} = +2$; $3 \div \frac{3}{2} = 3 \times \frac{2}{3} = 2$.
+? Always add $+c$: differentiating any constant gives 0, so we cannot know it without more information.
 = $2x^3 + \dfrac{2}{x^2} + 2x^{\frac{3}{2}} + c$
 !end
 !warn Always write $+c$ in an indefinite integral. And dividing by a fraction like $\frac{3}{2}$ means multiplying by $\frac{2}{3}$.
@@ -21,12 +27,16 @@ Divide by the new power **and** by $a$, because differentiating would multiply b
 !ex Find $\displaystyle\int (3x - 2)^4\,dx$.
 Raise the power :: $(3x - 2)^5$
 Divide by 5 and by 3 :: $\frac{(3x - 2)^5}{15}$
+? Check by differentiating: chain rule gives $\frac{5(3x - 2)^4 \times 3}{15} = (3x - 2)^4$ ✓
+? The 3 appears because the inside $3x - 2$ has derivative 3; integrating undoes that, so divide by it.
 = $\dfrac{(3x - 2)^5}{15} + c$
 !end
 ## Finding the constant
 !ex A curve has $\dfrac{dy}{dx} = 3x^2 - 4x$ and passes through $(2, 5)$. Find its equation.
 Integrate :: $y = x^3 - 2x^2 + c$
 Substitute the point :: $5 = 8 - 8 + c$
+? The curve passes through $(2, 5)$, so $y = 5$ when $x = 2$.
+? $x^3 = 8$ and $2x^2 = 8$. So $c = 5$ and $y = x^3 - 2x^2 + 5$.
 = $c = 5$, so $y = x^3 - 2x^2 + 5$
 !end
 !tip Check by differentiating your answer: you should get the function you started with.
@@ -60,6 +70,9 @@ where $F$ is any integral of $f$. The $+c$ cancels, so it is left out.
 !ex Evaluate $\displaystyle\int_1^3 (2x + 1)\,dx$.
 Integrate :: $\left[x^2 + x\right]_1^3$
 Top minus bottom :: $(9 + 3) - (1 + 1)$
+? Put the top limit in, then the bottom limit, and subtract: $F(3) - F(1)$.
+? $F(3) = 3^2 + 3 = 12$, $F(1) = 1 + 1 = 2$, so the answer is $10$.
+? No $+c$ needed: it would cancel in the subtraction.
 = 10
 !end
 ## Area under a curve
@@ -69,6 +82,8 @@ Top minus bottom :: $(9 + 3) - (1 + 1)$
 Where it meets the axis :: $x(4 - x) = 0$, so $x = 0$ and $x = 4$
 Integrate :: $\left[2x^2 - \frac{x^3}{3}\right]_0^4$
 Evaluate :: $32 - \frac{64}{3} = \frac{32}{3}$
+? At $x = 4$: $2(16) - \frac{64}{3} = 32 - \frac{64}{3}$. At $x = 0$: everything is 0.
+? $32 = \frac{96}{3}$, so $\frac{96 - 64}{3} = \frac{32}{3}$.
 = $\frac{32}{3}$ square units
 !end
 !warn If the curve is **below** the x-axis, the integral is **negative**. The area is its absolute value. When a curve crosses the axis, integrate each part separately and add the sizes.
@@ -77,6 +92,8 @@ Evaluate :: $32 - \frac{64}{3} = \frac{32}{3}$
 !ex Find the area enclosed by $y = x^2$ and $y = x + 2$.
 Where they meet :: $x^2 = x + 2$, so $x = -1$ or $x = 2$
 The line is on top between these :: $\int_{-1}^{2} (x + 2 - x^2)\,dx$
+? Test a point between the crossings, say $x = 0$: line gives 2, curve gives 0. So the line is on top.
+? Area between = $\int (\text{top} - \text{bottom})\,dx$.
 Integrate :: $\left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_{-1}^{2}$
 Evaluate :: $\left(2 + 4 - \frac{8}{3}\right) - \left(\frac{1}{2} - 2 + \frac{1}{3}\right) = \frac{10}{3} + \frac{7}{6}$
 = $\frac{9}{2}$ square units
@@ -86,6 +103,8 @@ An integral is **improper** if a limit is infinite, or the function is infinite 
 !ex Evaluate $\displaystyle\int_1^\infty \frac{1}{x^2}\,dx$.
 Integrate :: $\left[-\frac{1}{x}\right]_1^\infty$
 As $x \to \infty$, $-\frac{1}{x} \to 0$ :: $0 - (-1)$
+? As $x$ gets huge, $\frac{1}{x}$ gets tiny: $\frac{1}{1000000} \approx 0$.
+? So the top limit gives 0, the bottom gives $-\frac{1}{1} = -1$, and $0 - (-1) = 1$.
 = 1
 !end
 !ex Evaluate $\displaystyle\int_0^4 \frac{1}{\sqrt{x}}\,dx$.
@@ -123,11 +142,16 @@ $$V = \pi\int_a^b y^2\,dx$$
 !key Square $y$ **first**, then integrate. About the **y-axis**: $V = \pi\displaystyle\int_c^d x^2\,dy$, using $x$ in terms of $y$ and $y$-limits.
 !ex The region under $y = \sqrt{x}$ from $x = 0$ to $x = 4$ is rotated about the x-axis. Find the volume.
 $y^2 = x$ :: $V = \pi\int_0^4 x\,dx$
+? Each thin slice is a disc of radius $y$, so its area is $\pi y^2$.
+? Adding up the discs from $x = 0$ to $x = 4$ gives $\pi\int y^2\,dx$.
+? $y = \sqrt{x}$, so $y^2 = x$.
 Integrate :: $\pi\left[\frac{x^2}{2}\right]_0^4 = 8\pi$
 = $8\pi$ cubic units
 !end
 !ex The region under $y = x^2 + 1$ from $x = 0$ to $x = 1$ is rotated about the x-axis. Find the exact volume.
 $y^2 = x^4 + 2x^2 + 1$ :: $V = \pi\int_0^1 (x^4 + 2x^2 + 1)\,dx$
+? $(x^2 + 1)^2 = (x^2 + 1)(x^2 + 1) = x^4 + x^2 + x^2 + 1$.
+? Square **before** integrating; you cannot integrate $(x^2 + 1)^2$ term by term without expanding.
 Integrate :: $\pi\left[\frac{x^5}{5} + \frac{2x^3}{3} + x\right]_0^1$
 Evaluate :: $\pi\left(\frac{1}{5} + \frac{2}{3} + 1\right)$
 = $\frac{28\pi}{15}$

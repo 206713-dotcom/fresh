@@ -6,19 +6,33 @@ An equation is a pair of scales in balance. The two sides are equal. If you do s
 !key To solve an equation, undo what has been done to $x$, one step at a time, **doing the same to both sides**. Undo + with −, undo − with +, undo × with ÷, undo ÷ with ×.
 !ex Solve $3x + 5 = 26$.
 The $x$ has been multiplied by 3, then 5 was added. Undo the last thing first: subtract 5 from both sides :: $3x = 21$
+? Think of the equation as a balance: both sides weigh the same.
+? Whatever you do to one side, do to the other, and the balance stays level.
+? $3x + 5 - 5 = 26 - 5$, and $+5 - 5$ cancels to leave $3x = 21$.
 Undo the × 3: divide both sides by 3 :: $x = 7$
+? $3x$ means $3 \times x$. The opposite of multiplying by 3 is dividing by 3.
+? $\dfrac{3x}{3} = x$ and $\dfrac{21}{3} = 7$.
+? Check: $3 \times 7 + 5 = 21 + 5 = 26$ ✓
 = $x = 7$
 !end
 Always **check** by putting your answer back into the original equation: $3(7) + 5 = 26$. Correct.
 !ex Solve $\dfrac{x}{4} - 3 = 2$.
 Add 3 to both sides :: $\dfrac{x}{4} = 5$
+? The $-3$ is the last thing done to $x$, so undo it first.
+? $\dfrac{x}{4} - 3 + 3 = 2 + 3$, which is $\dfrac{x}{4} = 5$.
 Multiply both sides by 4 :: $x = 20$
+? $\dfrac{x}{4}$ means $x$ divided by 4. The opposite is multiply by 4.
+? $\dfrac{x}{4} \times 4 = x$ and $5 \times 4 = 20$.
+? Check: $\dfrac{20}{4} - 3 = 5 - 3 = 2$ ✓
 = $x = 20$
 !end
 ## Unknown on both sides, and brackets
 When $x$ appears on both sides, first collect the $x$ terms on one side and the numbers on the other.
 !ex Solve $5x - 4 = 2x + 11$.
 Subtract $2x$ from both sides, to remove $x$ from the right :: $3x - 4 = 11$
+? We want all the $x$ terms on one side. The right has $2x$, the left has $5x$.
+? Take $2x$ from the smaller side so the $x$ term stays positive: $5x - 2x = 3x$.
+? The right side becomes $2x + 11 - 2x = 11$.
 Add 4 to both sides :: $3x = 15$
 Divide both sides by 3 :: $x = 5$
 = $x = 5$
@@ -27,6 +41,9 @@ Divide both sides by 3 :: $x = 5$
 With brackets, expand them first.
 !ex Solve $3(2x - 1) = 4(x + 3)$.
 Expand both brackets :: $6x - 3 = 4x + 12$
+? Multiply the number outside by **every** term inside.
+? $3 \times 2x = 6x$ and $3 \times (-1) = -3$.
+? $4 \times x = 4x$ and $4 \times 3 = 12$.
 Subtract $4x$ from both sides :: $2x - 3 = 12$
 Add 3 to both sides :: $2x = 15$
 Divide by 2 :: $x = 7.5$
@@ -37,9 +54,16 @@ Answers are not always whole numbers. A fraction or a decimal is fine.
 Remove the fractions first, by multiplying **every term** on both sides by the common denominator.
 !ex Solve $\dfrac{x + 1}{2} + \dfrac{x}{3} = 8$.
 The common denominator of 2 and 3 is 6. Multiply every term by 6 :: $3(x + 1) + 2x = 48$
+? 6 is the smallest number that both 2 and 3 go into.
+? $6 \times \dfrac{x + 1}{2} = 3(x + 1)$, because $6 \div 2 = 3$.
+? $6 \times \dfrac{x}{3} = 2x$, because $6 \div 3 = 2$.
+? $6 \times 8 = 48$. Every term must be multiplied, including the 8.
 Expand :: $3x + 3 + 2x = 48$
 Collect :: $5x + 3 = 48$
 Subtract 3, then divide by 5 :: $x = 9$
+? Subtract 3: $5x = 45$.
+? Divide by 5: $x = 9$.
+? Check: $\dfrac{9 + 1}{2} + \dfrac{9}{3} = 5 + 3 = 8$ ✓
 = $x = 9$
 !end
 !warn Multiply **every** term, including the number on the other side. Forgetting to multiply the 8 is the usual mistake.
@@ -48,7 +72,11 @@ Many questions give a situation, and you must write the equation yourself. Choos
 !ex The three angles of a triangle are $x$, $2x$ and $x + 20$ degrees. Find the largest angle.
 The angles of a triangle add up to 180 :: $x + 2x + x + 20 = 180$
 Collect :: $4x + 20 = 180$
+? $x + 2x + x = 4x$: count the $x$s.
+? The only number term is $20$.
 Solve :: $x = 40$
+? Subtract 20 from both sides: $4x = 160$.
+? Divide by 4: $x = 40$.
 The angles are 40, 80 and 60. The largest is :: 80
 = 80°
 !end
@@ -63,6 +91,7 @@ Divide both sides by $a$ :: $\dfrac{v - u}{a} = t$
 !end
 !ex Make $r$ the subject of $A = \pi r^2$.
 Divide both sides by $\pi$ :: $\dfrac{A}{\pi} = r^2$
+? $\pi r^2$ means $\pi \times r^2$, so divide by $\pi$ to leave $r^2$ alone.
 Undo the square with a square root :: $r = \sqrt{\dfrac{A}{\pi}}$
 = $r = \sqrt{\dfrac{A}{\pi}}$
 !end
@@ -73,8 +102,13 @@ One equation with two unknowns, such as $x + y = 10$, has many solutions. Two eq
 **Method 1: elimination.** Add or subtract the equations to get rid of one letter.
 !ex Solve $3x + 2y = 16$ and $5x - 2y = 8$.
 The $y$ terms are $+2y$ and $-2y$. Adding the equations eliminates $y$ :: $8x = 24$
+? Add left sides: $(3x + 2y) + (5x - 2y) = 8x + 0y$.
+? Add right sides: $16 + 8 = 24$.
+? Adding is allowed because both equations are true at the same time.
 Divide by 8 :: $x = 3$
 Substitute $x = 3$ into the first equation :: $9 + 2y = 16$
+? $3x$ becomes $3 \times 3 = 9$.
+? Then subtract 9: $2y = 7$, and divide by 2: $y = 3.5$.
 Solve :: $y = 3.5$
 = $x = 3$, $y = 3.5$
 !end
@@ -82,8 +116,14 @@ Solve :: $y = 3.5$
 If no letter has matching numbers, multiply one or both equations first.
 !ex Solve $2x + 3y = 13$ and $3x + 2y = 12$.
 Make the $y$ terms match: multiply the first equation by 2 :: $4x + 6y = 26$
+? Neither letter cancels yet, so make one pair equal.
+? $3y$ and $2y$ both go into $6y$: multiply the first by 2 and the second by 3.
+? Multiply **every** term: $2 \times 2x = 4x$, $2 \times 3y = 6y$, $2 \times 13 = 26$.
 Multiply the second equation by 3 :: $9x + 6y = 36$
 Same signs, so subtract the first new equation from the second :: $5x = 10$
+? Both have $+6y$. Subtracting makes $6y - 6y = 0$.
+? $9x - 4x = 5x$ and $36 - 26 = 10$.
+? Rule: same signs subtract, different signs add.
 Divide :: $x = 2$
 Substitute into $2x + 3y = 13$ :: $4 + 3y = 13$, so $y = 3$
 = $x = 2$, $y = 3$
@@ -91,6 +131,8 @@ Substitute into $2x + 3y = 13$ :: $4 + 3y = 13$, so $y = 3$
 **Method 2: substitution.** If one equation gives a letter directly, such as $y = 2x - 1$, replace that letter in the other equation.
 !ex Solve $y = 2x - 1$ and $3x + y = 14$.
 Replace $y$ in the second equation by $2x - 1$ :: $3x + (2x - 1) = 14$
+? The first equation tells us $y$ **is** $2x - 1$, so we can swap it in.
+? Keep brackets round what you swap in, so signs are not lost.
 Collect :: $5x - 1 = 14$
 Solve :: $x = 3$
 Find $y$ from the first equation :: $y = 2(3) - 1 = 5$
@@ -102,13 +144,21 @@ Check both values in **both** equations. On a graph, the solution is the point w
 The method rests on one fact: **if two numbers multiply to make 0, then at least one of them must be 0.**
 !ex Solve $x^2 - 5x + 6 = 0$.
 Factorise: numbers that multiply to 6 and add to −5 :: $(x - 2)(x - 3) = 0$
+? Pairs that multiply to 6: 1 and 6, 2 and 3, −1 and −6, −2 and −3.
+? Which pair adds to −5? $-2 + (-3) = -5$ ✓
+? So $x^2 - 5x + 6 = (x - 2)(x - 3)$. Check by expanding: $x^2 - 3x - 2x + 6$ ✓
 Either the first bracket is 0 :: $x - 2 = 0$, so $x = 2$
+? If two numbers multiply to give 0, at least one of them must be 0.
+? So either $(x - 2) = 0$ or $(x - 3) = 0$.
 Or the second bracket is 0 :: $x - 3 = 0$, so $x = 3$
 = $x = 2$ or $x = 3$
 !end
 !warn The equation must equal **0** before you factorise. To solve $x^2 + 3x = 10$, first write it as $x^2 + 3x - 10 = 0$.
 !ex Solve $2x^2 + 5x - 3 = 0$.
 Factorise :: $(2x - 1)(x + 3) = 0$
+? With $2x^2$, one bracket starts $2x$ and the other $x$.
+? Find $a \times c = 2 \times (-3) = -6$. Numbers multiplying to −6 and adding to 5: 6 and −1.
+? Split the middle: $2x^2 + 6x - x - 3 = 2x(x + 3) - 1(x + 3) = (2x - 1)(x + 3)$.
 First bracket :: $2x - 1 = 0$, so $x = \frac{1}{2}$
 Second bracket :: $x + 3 = 0$, so $x = -3$
 = $x = \frac{1}{2}$ or $x = -3$
@@ -121,6 +171,10 @@ The symbol $\pm$ means "plus or minus": do the calculation once with + and once 
 !ex Solve $2x^2 - 3x - 4 = 0$. Give your answers correct to 2 decimal places.
 Read off $a$, $b$ and $c$, with their signs :: $a = 2$, $b = -3$, $c = -4$
 Substitute, with brackets round negative numbers :: $x = \dfrac{-(-3) \pm \sqrt{(-3)^2 - 4(2)(-4)}}{2(2)}$
+? The formula is $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$.
+? $-b$ with $b = -3$ is $-(-3) = +3$.
+? $b^2 = (-3)^2 = 9$: a negative number squared is positive.
+? $4ac = 4 \times 2 \times (-4) = -32$, so $b^2 - 4ac = 9 - (-32) = 41$.
 Work out under the root: $9 + 32$ :: $x = \dfrac{3 \pm \sqrt{41}}{4}$
 With the + sign :: $x = \dfrac{3 + 6.4031...}{4} = 2.35$
 With the − sign :: $x = \dfrac{3 - 6.4031...}{4} = -0.85$
@@ -133,9 +187,13 @@ Completing the square rewrites $x^2 + bx + c$ in the form $(x + p)^2 + q$. It gi
 !ex Write $x^2 + 6x + 2$ in the form $(x + p)^2 + q$, and so solve $x^2 + 6x + 2 = 0$.
 Half of 6 is 3, so start with :: $(x + 3)^2$
 $(x + 3)^2 = x^2 + 6x + 9$. That is 9 too many, so subtract 9 :: $(x + 3)^2 - 9 + 2$
+? Expand: $(x + 3)(x + 3) = x^2 + 3x + 3x + 9 = x^2 + 6x + 9$.
+? We wanted $x^2 + 6x + 2$, not $+9$. So take 9 away and put the 2 back.
 Simplify :: $(x + 3)^2 - 7$
 To solve, set it equal to 0 and add 7 :: $(x + 3)^2 = 7$
 Square root both sides. Remember the ± :: $x + 3 = \pm\sqrt{7}$
+? Both $\sqrt{7}$ and $-\sqrt{7}$ square to 7, so there are two answers.
+? $\sqrt{7} \approx 2.6458$.
 Subtract 3 :: $x = -3 \pm \sqrt{7}$
 = $x = -0.35$ or $x = -5.65$ (2 d.p.)
 !end
@@ -144,6 +202,8 @@ When one of two simultaneous equations has a squared term, elimination does not 
 !ex Solve $y = x + 1$ and $y = x^2 - 5$.
 Both right-hand sides equal $y$, so they equal each other :: $x^2 - 5 = x + 1$
 Make one side 0 :: $x^2 - x - 6 = 0$
+? Subtract $x$ and subtract 1 from both sides.
+? $-5 - 1 = -6$.
 Factorise :: $(x - 3)(x + 2) = 0$
 Two values of $x$ :: $x = 3$ or $x = -2$
 Find $y$ for each from the linear equation $y = x + 1$ :: $y = 4$ or $y = -1$

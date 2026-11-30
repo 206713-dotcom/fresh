@@ -39,12 +39,12 @@ html.intro #intro { background: #f8fefc; }
 .wex { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
 .wex-q { padding: 13px 16px 12px; background: color-mix(in srgb, var(--hue, var(--accent)) 7%, #fff); border-bottom: 1px solid var(--line-2); } .wex-q .lbl { color: var(--hue, var(--accent)); margin-bottom: 5px; } .wex-q p { font-size: 17.5px; line-height: 1.5; margin: 0; }
 .wex-steps { list-style: none; margin: 0; padding: 0; counter-reset: wex; }
-.wex-steps li { counter-increment: wex; display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid var(--line-2); font-size: 16.5px; line-height: 1.5; }
-.wex-steps li::before { content: counter(wex); font: 500 12.5px/22px var(--display); width: 22px; height: 22px; border-radius: 50%; text-align: center; background: color-mix(in srgb, var(--hue, var(--accent)) 12%, #fff); color: var(--hue, var(--accent)); align-self: start; margin-top: 2px; }
-.wex-steps li > span:only-of-type { grid-column: 2 / 4; }
+.wex-steps > li { counter-increment: wex; display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid var(--line-2); font-size: 16.5px; line-height: 1.5; }
+.wex-steps > li::before { content: counter(wex); font: 500 12.5px/22px var(--display); width: 22px; height: 22px; border-radius: 50%; text-align: center; background: color-mix(in srgb, var(--hue, var(--accent)) 12%, #fff); color: var(--hue, var(--accent)); align-self: start; margin-top: 2px; }
+.wex-steps > li > span:only-of-type { grid-column: 2 / 4; }
 .wex-m { font-size: 17px; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .wex-a { display: flex; gap: 12px; align-items: baseline; padding: 11px 16px; background: var(--good-tint); font-size: 17px; } .wex-a b { font: 500 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--good); flex: none; }
-@media (max-width: 640px) { .wex-steps li { grid-template-columns: 30px minmax(0, 1fr); } .wex-steps li > span { grid-column: 2; } .wex-m { padding-top: 0; } }
+@media (max-width: 640px) { .wex-steps > li { grid-template-columns: 30px minmax(0, 1fr); } .wex-steps > li > span { grid-column: 2; } .wex-m { padding-top: 0; } }
 
 /* drawn graphs and diagrams */
 .plot { margin: 4px 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; max-width: 560px; }
@@ -221,3 +221,11 @@ button.arc-tile:hover { border-color: var(--accent); background: var(--tint); }
 .arc-tilecard .arc-ico { font-size: 44px; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .4)); } .arc-tilecard b { font-size: 22px !important; } .arc-tilecard i { color: rgba(255, 255, 255, .75) !important; } .arc-tilecard span { color: rgba(255, 255, 255, .88) !important; } .arc-tilecard em { color: #ffd84a !important; }
 .arc-tilecard:nth-child(1) { --g1: #ff8a00; --g2: #8a1d5c; } .arc-tilecard:nth-child(2) { --g1: #1d8f5f; --g2: #0b2a4a; } .arc-tilecard:nth-child(3) { --g1: #d23a3a; --g2: #3a0f3a; } .arc-tilecard:nth-child(4) { --g1: #1f7ad6; --g2: #0a1440; } .arc-tilecard:nth-child(5) { --g1: #6b46d8; --g2: #160c3a; }
 .arc-tilecard:nth-child(6) { --g1: #00a39a; --g2: #062a3a; } .arc-tilecard:nth-child(7) { --g1: #e0b100; --g2: #5a2a00; } .arc-tilecard:nth-child(8) { --g1: #3aa0ff; --g2: #1a1050; } .arc-tilecard:nth-child(9) { --g1: #ff5fa2; --g2: #3a0c40; } .arc-tilecard:nth-child(10) { --g1: #b3261e; --g2: #1a0505; }
+/* worked examples: step-by-step mode and "Why?" detail */
+.wex-q { position: relative; } .wex-mode { margin-top: 8px; font-size: 12.5px; }
+.wex-next { margin: 10px 0 4px 16px; }
+.wex-steps > li.wex-in { animation: olyIn .3s ease; }
+.wex-why { margin-top: 6px; } .wex-why summary { cursor: pointer; font: 500 13px var(--display); color: var(--accent); list-style: none; display: inline-flex; gap: 6px; align-items: center; } .wex-why summary::before { content: "＋"; font-weight: 700; } .wex-why[open] summary::before { content: "−"; }
+.wex-why ol { margin: 8px 0 4px; padding: 10px 14px 10px 32px; background: var(--tint); border-radius: 10px; display: grid; gap: 5px; font-size: 15px; }
+.wex-steps > li > .wex-why { grid-column: 2 / -1; }
+.wex-why ol li { display: list-item; padding: 0; border: 0; font-size: 15px; }
