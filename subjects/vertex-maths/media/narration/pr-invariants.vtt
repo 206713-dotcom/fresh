@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.348
+A puzzle gives you a move, and asks: can you ever reach a certain position? Trying moves at random can never prove that you cannot.
+
+2
+00:00:07.748 --> 00:00:12.696
+The olympiad trick is to find something the moves cannot change. We call it an invariant.
+
+3
+00:00:13.096 --> 00:00:22.042
+If the invariant is different at the start and at the target, the target is impossible. One short argument covers every possible sequence of moves.
+
+4
+00:00:22.442 --> 00:00:31.570
+The numbers one to ten are on a board. A move rubs out two numbers and writes their positive difference. At the end one number is left. Could it be zero?
+
+5
+00:00:31.970 --> 00:00:40.558
+Watch the sum. A move takes away a plus b, and puts back a minus b. The sum drops by twice the smaller number. That is always even.
+
+6
+00:00:40.958 --> 00:00:47.532
+So the parity of the sum never changes. It starts at fifty five, which is odd. The last number must be odd.
+
+7
+00:00:47.932 --> 00:00:53.197
+Your turn. What if the board held one to 2024? Can the last number be zero?
+
+8
+00:01:00.597 --> 00:01:08.307
+The sum is even, so zero is not ruled out. And it can be reached: pair neighbours to make ones, then pair the ones to make zeros.
+
+9
+00:01:08.707 --> 00:01:15.282
+Cut two opposite corners off a chessboard. Sixty two squares are left. Can thirty one dominoes cover them?
+
+10
+00:01:15.682 --> 00:01:22.266
+Colour it like a chessboard. Every domino covers two neighbouring squares, and neighbours always have opposite colours.
+
+11
+00:01:22.666 --> 00:01:28.012
+So any set of dominoes covers as many dark squares as light ones. That is our invariant.
+
+12
+00:01:28.412 --> 00:01:34.479
+But the two removed corners are the same colour. That leaves thirty dark squares and thirty two light ones.
+
+13
+00:01:34.879 --> 00:01:39.936
+The counts differ, so no tiling exists. The area was right, but the colours were not.
+
+14
+00:01:40.336 --> 00:01:46.558
+Now the numbers one to six. A move replaces a and b by a plus b plus a b. What is the last number?
+
+15
+00:01:46.958 --> 00:01:52.673
+Add one, and it factorises. One plus the new number is one plus a, times one plus b.
+
+16
+00:01:53.073 --> 00:02:04.095
+So the product of all the one plus x values never changes. At the start it is two times three times four, all the way to seven. That is seven factorial, 5040.
+
+17
+00:02:04.495 --> 00:02:12.273
+At the end, one plus the last number is 5040. So the last number is 5039, whatever order you choose.
+
+18
+00:02:12.673 --> 00:02:22.590
+An island has thirteen red, fifteen green and seventeen blue chameleons. When two of different colours meet, both turn the third colour. Can they all become one colour?
+
+19
+00:02:22.990 --> 00:02:30.402
+A meeting changes the counts by minus one, minus one and plus two. So each difference changes by nought, or by three.
+
+20
+00:02:30.802 --> 00:02:37.506
+So every difference keeps its remainder when divided by three. Here, none of the differences is a multiple of three.
+
+21
+00:02:37.906 --> 00:02:44.339
+All one colour would need two counts of zero, with a difference of zero. That never happens. The answer is no.
+
+22
+00:02:44.739 --> 00:02:52.627
+Sometimes a quantity does change, but only in one direction. Then we call it a monovariant, and it can force a process to stop.
+
+23
+00:02:53.027 --> 00:03:00.604
+Write B B B A A A. A move swaps any B A next to each other into A B. Does this go on for ever? And how many moves are made?
+
+24
+00:03:01.004 --> 00:03:07.558
+Count the pairs with a B somewhere before an A. Each of three Bs is before each of three As. Nine pairs.
+
+25
+00:03:07.958 --> 00:03:15.161
+A move fixes exactly one of these pairs and changes no others. So the count falls by exactly one each time.
+
+26
+00:03:15.561 --> 00:03:22.727
+A whole number cannot fall for ever. The process stops at A A A B B B, after exactly nine moves, in any order.
+
+27
+00:03:23.127 --> 00:03:32.126
+Two traps. First, a matching invariant does not prove a target can be reached. It only fails to rule it out. To show it is possible, give the moves.
+
+28
+00:03:32.526 --> 00:03:40.685
+Second, a monovariant must be a whole number, or fall by a fixed amount. One, a half, a quarter, an eighth, keeps falling for ever.
+
+29
+00:03:41.085 --> 00:03:46.316
+And check every kind of move. A quantity that just one move breaks is not an invariant at all.
+
+30
+00:03:46.716 --> 00:03:56.629
+Recap. To prove a position is unreachable, find an invariant and compare its values. Good candidates are sums, products, parity, remainders and colourings.
+
+31
+00:03:57.029 --> 00:04:03.033
+To prove a process stops, find a whole number that always falls. And it often counts the moves exactly.

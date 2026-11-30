@@ -131,6 +131,33 @@ test('technical figures from figures.js are placed by figure-map.json', () => {
   }
 });
 
+test('Blueprint fits phones, iPads and computers and is easy to find your way around', () => {
+  const html = read('subjects/design-and-technology/index.html'), css = read('subjects/design-and-technology/site/app.css'), app = read('subjects/design-and-technology/site/app.js');
+  // iPhone safe areas: the page draws under the notch and home indicator, and the bars pad themselves
+  assert.match(html, /name="viewport" content="[^"]*viewport-fit=cover/);
+  assert.match(css, /\.rail \{[^}]*env\(safe-area-inset-bottom/, 'the tab bar clears the home indicator');
+  assert.match(css, /env\(safe-area-inset-left/, 'landscape iPhones keep content clear of the notch');
+  // every full-height rule has a small/dynamic viewport version after it (100vh is too tall on phones)
+  for (const m of css.matchAll(/[^;{}]*100vh[^;{}]*;/g)) { const rest = css.slice(m.index + m[0].length, m.index + m[0].length + 140); assert.match(rest, /^\s*[a-z-]+: [^;]*100[sd]vh/, `"${m[0].trim()}" has an svh/dvh version`); }
+  // touch screens: 44px targets and 16px inputs, in the site and in the workshop
+  assert.match(css, /@media \(pointer: coarse\)[\s\S]*\.chip, \.pager a, \.unit-jump a \{ min-height: 44px; \}/);
+  assert.match(css, /select, input\[type=search\], input\[type=text\], input\[type=number\] \{ font-size: 16px; \}/);
+  const labsSrc = read('scripts/dt-labs/src/labs.css');
+  assert.match(labsSrc, /@media \(pointer: coarse\)[\s\S]*font-size: 16px; min-height: 44px;/);
+  assert.equal(read('subjects/design-and-technology/site/labs.css').replace(/\r/g, ''), labsSrc.replace(/\r/g, ''), 'site/labs.css is the built copy of scripts/dt-labs/src/labs.css');
+  // navigation: Home in the rail, a lesson pager at the top, unit links into the map, a marked place in the section strips,
+  // quick links on the start screen and the next tool at the foot of every workshop page
+  assert.match(html, /<a href="#start" data-nav="start"[^>]*>/);
+  assert.match(app, /class="pager" aria-label="Lessons"/);
+  assert.match(app, /\['#learn\/' \+ u\.key, /, 'the unit crumb opens the map at that unit');
+  assert.match(app, /vLearn\(b\)/);
+  assert.match(app, /spy\(\$\('\.spec-index', view\), 'to'\)/);
+  for (const h of ['#practise"', '#practise/mock"', '#lab"']) assert.ok(app.includes(`<a href="${h}><b>`), `the start screen links to ${h}`);
+  assert.match(app, /className = 'spec-pn lab-pn'/);
+  // a page opened part-way down (a question set started from the map) keeps its place: the scroll resets before drawing
+  assert.ok(app.indexOf('if (fresh) window.scrollTo(0, 0);') < app.indexOf("if (!h || a === 'start')"));
+});
+
 test('the marker is fair to realistic answers, in every unit', { skip: !contentReady && 'content files not written yet' }, () => {
   const Q = {}; for (const u of UNITS) for (const l of JSON.parse(read(`subjects/design-and-technology/site/content/${u}.json`)).lessons) for (const q of l.written) Q[q.id] = q;
   const cases = [

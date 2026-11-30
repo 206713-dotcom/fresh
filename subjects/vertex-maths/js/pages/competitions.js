@@ -1,0 +1,88 @@
+// Competitions: the contest directory (#/competitions) and one contest's page (#/contest/<id>):
+// format facts, how to prepare, the level and topics that match it, official resources and its problems.
+import {h, icon, plural} from '../ui.js';
+import {CONTESTS, PROBLEMS} from '../../data/problems.js';
+import {COURSES, COURSE_ORDER, courseTopics} from '../catalog.js';
+import {href} from '../router.js';
+import * as cp from '../contest-progress.js';
+
+const REGIONS = [['All', 'All'], ['US', 'US'], ['UK', 'UK'], ['International', 'International'], ['Other', 'Canada & Australia']];
+const TONE = {lime: 'mint', peach: 'amber', lilac: 'violet', sky: 'sky', pink: 'rose', yellow: 'amber', mint: 'mint'};
+/** Which Vertex level prepares for each contest. */
+export const CONTEST_LEVEL = {amc: 'intermediate', aime: 'senior', ukmt: 'intermediate', imo: 'olympiad', kangaroo: 'junior', euclid: 'senior', australian: 'intermediate', usamo: 'olympiad'};
+
+const ext = ([label, url], cls = 'btn btn-ghost btn-sm') => h('a', {class: cls, href: url, target: '_blank', rel: 'noopener noreferrer'}, icon('arrow', 16), label);
+
+export async function render(view, ctx) {
+  if (ctx.route.name === 'contest') return contest(view, ctx);
+  ctx.setTitle('Competitions');
+  let region = 'All';
+  const grid = h('div', {class: 'ct-grid'});
+  const status = h('p', {class: 'sr-only', role: 'status'});
+  const seg = h('div', {class: 'seg', role: 'group', 'aria-label': 'Filter competitions by region'});
+  const draw = () => {
+    const shown = CONTESTS.filter(c => region === 'All' || (region === 'Other' ? ['Canada', 'Australia'].includes(c.region) : c.region === region));
+    grid.replaceChildren(...shown.map(c => {
+      const n = PROBLEMS.filter(p => p.contest === c.id).length;
+      const done = PROBLEMS.filter(p => p.contest === c.id && cp.statusOf(p.id)).length;
+      return h('a', {class: `card ct-card tone-${TONE[c.tone] || 'violet'}`, href: href('contest', {id: c.id})},
+        h('span', {class: 'ct-top'}, h('span', {class: 'ct-symbol', 'aria-hidden': 'true'}, c.symbol), h('span', {class: 'chip chip-sm chip-tone'}, c.region)),
+        h('h2', null, c.name), h('p', {class: 'muted'}, c.summary),
+        h('span', {class: 'ct-foot muted small tnum'}, `${done} of ${plural(n, 'problem')} done`, icon('chevron', 16)));
+    }));
+    status.textContent = `${plural(shown.length, 'competition')} shown.`;
+  };
+  for (const [id, label] of REGIONS) {
+    const b = h('button', {type: 'button', class: 'seg-btn', 'aria-pressed': String(id === region)}, label);
+    b.addEventListener('click', () => { region = id; for (const x of seg.children) x.setAttribute('aria-pressed', String(x === b)); draw(); });
+    seg.append(b);
+  }
+  view.append(...[
+    h('header', {class: 'page-head'}, h('div', null, h('h1', null, 'Explore competitions'),
+      h('p', {class: 'lead'}, 'Find your contest, see its format, and practise problems in its style. Each page links to the official papers.'))),
+    h('div', {class: 'filters card'}, h('div', {class: 'filters-row'}, seg)), status, grid].filter(Boolean));
+  draw();
+  return null;
+}
+
+function contest(view, ctx) {
+  const c = CONTESTS.find(x => x.id === ctx.params.id);
+  if (!c) {
+    ctx.setTitle('Competition not found', [{label: 'Competitions', href: '#/competitions'}]);
+    view.append(h('div', {class: 'empty-state'}, h('h1', null, 'Competition not found'), h('a', {class: 'btn btn-primary', href: '#/competitions'}, 'All competitions')));
+    return null;
+  }
+  ctx.setTitle(c.name, [{label: 'Competitions', href: '#/competitions'}]);
+  const level = COURSES[CONTEST_LEVEL[c.id]];
+  const problems = PROBLEMS.filter(p => p.contest === c.id);
+  const tracks = [...new Set(problems.map(p => p.track))];
+  const {store} = ctx;
+  const onLevel = store.get().courseId === level?.id;
+  view.append(...[
+    h('section', {class: `card ct-hero tone-${TONE[c.tone] || 'violet'}`},
+      h('div', null,
+        h('p', {class: 'eyebrow'}, c.region),
+        h('h1', null, c.name), h('p', {class: 'ct-full'}, c.full), h('p', {class: 'lead'}, c.description),
+        h('div', {class: 'btn-row'},
+          h('a', {class: 'btn btn-primary', href: href('problems', {contest: c.id})}, icon('medal', 18), `Practise ${c.name} problems`),
+          c.id === 'imo' ? h('a', {class: 'btn btn-secondary', href: '#/imo'}, icon('pen', 18), 'Open IMO prep') : null)),
+      h('span', {class: 'ct-symbol ct-symbol-lg', 'aria-hidden': 'true'}, c.symbol)),
+    h('dl', {class: 'ct-facts'}, c.facts.map(([k, v]) => h('div', {class: 'card card-pad'}, h('dt', {class: 'muted small'}, k), h('dd', null, v)))),
+    h('div', {class: 'ct-cols'},
+      h('section', {class: 'card card-pad'}, h('h2', null, 'How to prepare'), h('p', null, c.approach),
+        tracks.length > 1 ? h('p', {class: 'muted small'}, `Problems here are written in the style of: ${tracks.join(', ')}.`) : null),
+      h('section', {class: 'card card-pad'}, h('h2', null, 'Official resources'),
+        h('div', {class: 'btn-col'}, [c.source, c.papers].filter(Boolean).map(r => ext(r))))),
+    level ? h('section', {class: 'card card-pad ct-level'},
+      h('span', {class: 'track-icon'}, icon('route', 24)),
+      h('div', null,
+        h('h2', null, `Train at ${level.label} level`),
+        h('p', {class: 'muted'}, `${level.description} ${plural(courseTopics(level.id).length, 'topic')} with narrated videos, notes and practice.`),
+        h('div', {class: 'btn-row'},
+          onLevel ? h('a', {class: 'btn btn-secondary', href: '#/path'}, icon('route', 18), 'Go to my path')
+            : h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => { store.setCourse(level.id); ctx.go('#/topics'); }}}, `Set my level to ${level.label}`),
+          h('a', {class: 'btn btn-ghost', href: '#/test'}, icon('target', 18), 'Take the level test')))) : null].filter(Boolean));
+  return null;
+}
+
+export const LEVEL_ORDER = COURSE_ORDER;

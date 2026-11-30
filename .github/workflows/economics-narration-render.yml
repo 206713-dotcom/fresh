@@ -1,15 +1,75 @@
-name: Economics narration render smoke check
+name: Render Economics prerecorded narration
 on:
   push:
     branches: [codex/economics-narration-render]
-permissions:
-  contents: read
 jobs:
-  check:
+  render:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    permissions:
+      contents: read
     steps:
-      - name: Check render dependencies
-        run: |
-          command -v ffmpeg
-          python3 --version
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.narration-render/
+            /subjects/economics/*.js
+            /subjects/economics/site/*.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install pinned engine and load lesson scripts
+        working-directory: .narration-render
+        run: bash -o pipefail setup.sh
+      - name: Render lesson audio
+        working-directory: .narration-render
+        env:
+          ECON_RENDER_SHARD: ${{ matrix.shard }}
+        run: node render.mjs "$ECON_RENDER_SHARD" 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ matrix.shard }}
+          path: .narration-render/audio/*
+          if-no-files-found: error
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with:
+          name: verified-input-scripts
+          path: .narration-render/scripts.json
+          if-no-files-found: error
+          retention-days: 1
+  publish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.narration-render/
+            /subjects/economics/index.html
+            /subjects/economics/site/lesson-video.js
+            /subjects/economics/site/lesson-narration-worker.js
+            /subjects/economics/audio/lesson-narration/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          path: subjects/economics/audio/lesson-narration
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-input-scripts
+          path: .narration-render
+      - name: Validate and publish audio to a review branch
+        env:
+          BASE_SHA: 06076b405f9ebc25bed990fa9d21312d903bc4cd
+        run: bash .narration-render/publish.sh

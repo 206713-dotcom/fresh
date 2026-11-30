@@ -6,18 +6,22 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="../../../fresh.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="EcBiz Business: Cambridge IGCSE Business Studies lessons, one-page sheets, live models, key terms, flashcards and 12,000 questions, with exam practice and local AI marking.">
 <title>EcBiz Business</title>
 <link rel="stylesheet" href="site/fonts.css?v=biz-7">
 <link rel="stylesheet" href="site/app.css?v=biz-7">
 <link rel="stylesheet" href="site/base.css?v=biz-7">
-<link rel="stylesheet" href="site/biz.css?v=biz-11">
+<link rel="stylesheet" href="site/biz.css?v=biz-12">
 <link rel="stylesheet" href="site/practice.css?v=biz-11">
 <link rel="stylesheet" href="site/vplayer.css?v=1">
 <link rel="stylesheet" href="site/tools.css?v=1">
 <link rel="stylesheet" href="../../science-loading.css?v=1">
 <link rel="stylesheet" href="../../../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="site/devices.css?v=3">
+<link rel="stylesheet" href="../explore/explore-menu.css?v=biz-explore1">
+<script defer src="../explore/features.js?v=biz-explore1"></script>
+<script defer src="../explore/explore-menu.js?v=biz-explore1"></script>
 </head>
 <body>
 
@@ -94,21 +98,28 @@
     <input id="q" type="search" placeholder="Search lessons and key terms" autocomplete="off" aria-label="Search lessons and key terms">
     <div class="results" id="results" hidden></div>
   </div>
-  <a class="tool tool-practice" href="#practice" data-tool="practice" title="Exam practice, marked by local AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg><span>Practice</span></a>
+  <a class="tool" href="#practice" data-tool="practice" title="Exam practice, marked by local AI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h14v15H5z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/></svg><span>Practice</span></a>
   <a class="tool" href="#business" data-tool="business" title="All lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h7v13H4zM13 5.5h7v13h-7z"/></svg><span>Lessons</span></a>
   <a class="tool" href="#models" data-tool="models" title="Live models"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m6 17 5-6 4 3 5-7"/></svg><span>Models</span></a>
   <a class="tool" href="#films" data-tool="films" title="Concept videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/></svg><span>Videos</span></a>
   <a class="tool" href="#terms" data-tool="terms" title="Key terms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Terms</span></a>
   <a class="tool" href="#flashcards" data-tool="flashcards" title="Flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/></svg><span>Cards</span></a>
+  <div class="biz-explore" data-explore>
+    <button type="button" class="biz-explore-btn" aria-expanded="false" aria-controls="biz-explore-panel"><span class="biz-explore-label">Explore</span><svg class="biz-explore-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="biz-explore-panel" id="biz-explore-panel" role="menu" aria-label="Where do you want to go?" hidden>
+      <div class="biz-explore-head"><p class="biz-explore-kicker">Everything in Business</p><h3>Where do you want to go?</h3></div>
+      <div class="biz-explore-grid" data-explore-grid></div>
+    </div>
+  </div>
   <a class="tool" href="#tools" data-tool="tools" title="Progress, checklists, mocks and more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Tools</span></a>
 </header>
 
 <main id="view" tabindex="-1" hidden></main>
 
 <script defer src="site/sheets.js?v=biz-7"></script>
-<script defer src="site/town.js?v=biz-7"></script>
-<script defer src="site/models.js?v=biz-7"></script>
-<script defer src="site/practice.js?v=biz-13"></script>
+<script defer src="site/town.js?v=biz-9"></script>
+<script defer src="site/models.js?v=biz-8"></script>
+<script defer src="site/practice.js?v=biz-15"></script>
 <script defer src="site/events.js?v=biz-1"></script>
 <script defer src="site/history.js?v=biz-1"></script>
 <script defer src="site/marking-view.js?v=biz-1"></script>
@@ -123,12 +134,12 @@
 <script defer src="site/video-resume.js?v=biz-12"></script>
 <script defer src="site/vplayer.js?v=biz-12"></script>
 <script defer src="site/video-bridge.js?v=biz-G8b"></script>
-<script defer src="site/tools.js?v=biz-14"></script>
+<script defer src="site/tools.js?v=biz-15"></script>
 <script defer src="site/boss-canvas.js?v=biz-1"></script>
-<script defer src="../../fresh-cards.js?v=2"></script>
+<script defer src="../../fresh-cards.js?v=3"></script>
 <script defer src="site/checklist-video.js?v=biz-G6"></script>
 <script defer src="site/flag-bookmark.js?v=biz-G7"></script>
-<script defer src="site/info-pages.js?v=biz-G10"></script>
+<script defer src="site/info-pages.js?v=biz-G10c"></script>
 <script defer src="site/deep-links.js?v=biz-G11"></script>
 <script defer src="site/boot-loader.js?v=biz-G12"></script>
 <script defer src="site/storage-bridge.js?v=biz-G13"></script>
@@ -137,6 +148,8 @@
 <script defer src="site/lesson-extras.js?v=biz-G18"></script>
 <script defer src="site/dialog-keys.js?v=biz-G23"></script>
 <script defer src="site/command-coach.js?v=biz-G23"></script>
-<script defer src="site/app.js?v=biz-P1d"></script>
+<script defer src="site/sw-register.js?v=biz-SW2"></script>
+<script defer src="../js/mcq-mastery.js?v=biz-mcq1"></script>
+<script defer src="site/app.js?v=biz-T4"></script>
 </body>
 </html>

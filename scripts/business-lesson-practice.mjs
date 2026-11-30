@@ -1,6 +1,15 @@
-// Picks the Paper 1 case sets that best match each Business lesson and writes them, unchanged, to
-// subjects/business/learn/data/lesson-practice.json, so a lesson page can offer exam practice without
-// downloading the full 31 MB Paper 1 bank. Run: node scripts/business-lesson-practice.mjs
+// Picks the Paper 1 case sets that best match each Business lesson and writes them, unchanged, so a
+// lesson page can offer exam practice without downloading the full 31 MB Paper 1 bank.
+// Run: node scripts/business-lesson-practice.mjs
+//
+// The identical payload is written to TWO destinations:
+//   * learn/data/lesson-practice.json      - the canonical data directory used by the learn site's
+//                                            versioned data loader (and kept for older/deep links).
+//   * learn/site/data/lesson-practice.json - the runtime URL. app.js and tools.js are served from
+//                                            learn/site/ and fetch the relative path
+//                                            'data/lesson-practice.json', which resolves under that
+//                                            directory; without a copy there the requests 404.
+// Keep the two files byte-identical: regenerate with this script rather than editing either by hand.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -32,6 +41,10 @@ for (const l of lessons) {
   }).sort((a, b) => b[0] - a[0] || a[1].scenario_id.localeCompare(b[1].scenario_id));
   out[l.id] = scored.slice(0, PER_LESSON).map(([, s]) => { used.add(s.scenario_id); return s; });
 }
-mkdirSync(path.join(root, 'subjects/business/learn/data'), { recursive: true });
-writeFileSync(path.join(root, 'subjects/business/learn/data/lesson-practice.json'), JSON.stringify(out));
+const jsonOut = JSON.stringify(out);
+for (const dest of ['learn/data/lesson-practice.json', 'learn/site/data/lesson-practice.json']) {
+  const target = path.join(root, 'subjects/business', dest);
+  mkdirSync(path.dirname(target), { recursive: true });
+  writeFileSync(target, jsonOut);
+}
 console.log(Object.entries(out).map(([k, v]) => k + ':' + v.map(s => s.scenario_id).join(',')).join('\n'));

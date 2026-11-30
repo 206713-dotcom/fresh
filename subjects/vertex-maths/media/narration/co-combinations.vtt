@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.220
+Every counting problem in this topic starts with one question. Am I arranging things in order, or only choosing them?
+
+2
+00:00:07.620 --> 00:00:17.888
+Eight club members. A captain, a vice captain and a secretary are different jobs, so order matters. Eight times seven times six is three hundred and thirty six.
+
+3
+00:00:18.288 --> 00:00:26.832
+A team of three has no jobs. Each team appears in those three hundred and thirty six lists six times, once for each order of its members.
+
+4
+00:00:27.232 --> 00:00:32.221
+So divide by three factorial. There are fifty six teams. This is eight choose three.
+
+5
+00:00:32.621 --> 00:00:43.304
+In general, n choose k is n factorial over k factorial times n minus k factorial. And choosing who is in is the same as choosing who is left out.
+
+6
+00:00:43.704 --> 00:00:49.876
+How many ways can you arrange the letters of banana? Pretend the letters are all different first. Six factorial.
+
+7
+00:00:50.276 --> 00:01:00.774
+But shuffling the three As among themselves gives the same word. So does swapping the two Ns. Each real word was counted three factorial times two factorial times.
+
+8
+00:01:01.174 --> 00:01:05.762
+The famous one is Mississippi. Eleven letters: four I, four S, two P.
+
+9
+00:01:06.162 --> 00:01:14.088
+Eleven factorial over four factorial, four factorial and two factorial. That is thirty four thousand, six hundred and fifty.
+
+10
+00:01:14.488 --> 00:01:19.396
+Back to the grid. How many right or up routes go from A to B across this five by three grid?
+
+11
+00:01:19.796 --> 00:01:23.981
+Follow one route and write R for each step right and U for each step up.
+
+12
+00:01:24.381 --> 00:01:29.168
+Every route is a word with five Rs and three Us. And every such word is a route.
+
+13
+00:01:29.568 --> 00:01:34.320
+Choose which three of the eight steps are up. That is eight choose three, fifty six routes.
+
+14
+00:01:34.720 --> 00:01:41.697
+This matches the adding table from before. Routes through a point multiply: routes to the point, times routes from it.
+
+15
+00:01:42.097 --> 00:01:48.440
+Ten identical sweets are shared among four children. Some children may get none. How many shares are possible?
+
+16
+00:01:48.840 --> 00:01:56.057
+Line the sweets up as stars, and put three bars among them. The bars cut the row into four piles, one for each child.
+
+17
+00:01:56.457 --> 00:02:02.840
+Every share is one row of ten stars and three bars. So choose which three of the thirteen places are bars.
+
+18
+00:02:03.240 --> 00:02:09.649
+If every child must get at least one, give each child one sweet first. Then share the six that are left freely.
+
+19
+00:02:10.049 --> 00:02:13.744
+Your turn. How many triples of positive integers add up to nine?
+
+20
+00:02:21.144 --> 00:02:26.445
+Give each one first, leaving six to share among three. Eight choose two, which is twenty eight.
+
+21
+00:02:26.845 --> 00:02:30.783
+Write the numbers n choose k in rows, and you get Pascal’s triangle.
+
+22
+00:02:31.495 --> 00:02:37.967
+Each number is the sum of the two above it. A group of k either contains the last person or it does not.
+
+23
+00:02:38.367 --> 00:02:48.066
+The rows are symmetric, because choosing k is the same as leaving out n minus k. And each row adds up to two to the power n, the number of all subsets.
+
+24
+00:02:48.466 --> 00:02:57.475
+Add down a diagonal and the total sits just below the end, on the other side. One plus three plus six is ten. That is the hockey stick identity.
+
+25
+00:02:57.875 --> 00:03:06.902
+Expanding a plus b to the power n means picking a or b from each of n brackets. The terms where b is picked k times number n choose k.
+
+26
+00:03:07.302 --> 00:03:14.848
+So the rows of Pascal’s triangle are the coefficients. For example, a plus b to the fourth is one, four, six, four, one.
+
+27
+00:03:15.248 --> 00:03:21.115
+Contest question. What is the coefficient of x cubed in two minus x, all to the power six?
+
+28
+00:03:21.515 --> 00:03:27.522
+Pick minus x from three brackets, in six choose three ways, and two from the other three. Keep the sign.
+
+29
+00:03:27.922 --> 00:03:33.177
+Twenty times eight times minus one. The coefficient is minus one hundred and sixty.
+
+30
+00:03:33.577 --> 00:03:41.540
+Split six people into three pairs. Choose the first pair, then the second, then the third: fifteen times six times one is ninety.
+
+31
+00:03:41.940 --> 00:03:49.653
+But the pairs have no labels. The same split was counted once for every order of its three pairs, which is three factorial times.
+
+32
+00:03:50.053 --> 00:03:52.568
+So divide by six. There are fifteen ways.
+
+33
+00:03:52.968 --> 00:04:02.354
+Recap. Ordered choices multiply down. Unordered choices divide by k factorial. Repeated letters divide by the factorial of each repeat.
+
+34
+00:04:02.754 --> 00:04:10.346
+Grid routes are words, so they are binomial coefficients. Identical objects into different boxes is stars and bars.
+
+35
+00:04:10.746 --> 00:04:18.568
+And the coefficient of x to the k in a plus b x to the n is n choose k, times a to the n minus k, times b to the k.

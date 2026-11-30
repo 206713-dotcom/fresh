@@ -74,7 +74,8 @@ test('Fresh links open the new study sites, and the local AI marker is untouched
   const subjects = json('subjects.json');
   for (const id of ['economics', 'business-studies']) assert.ok(subjects.find(s => s[0] === id).at(-1).url, `${id} has a study-site link`);
   assert.match(read('subjects/business/Business.html'), /href="learn\/index\.html#business"/);
-  assert.match(read('subjects/economics.html'), /href="economics\/index\.html#economics"/);
+  // the old Economics page is now only a link into the rebuilt site, with a redirect for old bookmarks
+  assert.match(read('subjects/economics.html'), /href="economics\/index\.html#(?:start|enter|economics)"/);
   // the new pages link to the marker, they do not reimplement or load it
   for (const f of ['subjects/business/learn/site/app.js', 'subjects/economics/site/app.js']) assert.doesNotMatch(read(f), /autoMark|ai-marker\.js|local-marker|trained-marker/);
 });
@@ -82,11 +83,15 @@ test('Fresh links open the new study sites, and the local AI marker is untouched
 test('Practice runs the workspaces’ own markers, loaded from their original files', () => {
   const biz = read('subjects/business/learn/site/practice.js'), econ = read('subjects/economics/site/practice.js');
   assert.match(biz, /'\.\.\/js\/views\/ai-marker\.js/, 'Business loads the workspace marker');
-  assert.match(econ, /'trained-marker\.js\?v=20'/, 'Economics loads the workspace marker');
-  assert.match(econ, /'marking-model-cache\.js\?v=1'/, 'Economics checks the shared model cache');
+  // the marker files are owned by the Economics workspace: Practice loads them as they are, whatever their version
+  assert.match(econ, /'trained-marker\.js\?v=\d+'/, 'Economics loads the workspace marker');
+  assert.match(econ, /'marking-model-cache\.js\?v=\d+'/, 'Economics checks the shared model cache');
+  assert.ok(existsSync(path.join(root, 'subjects/economics/trained-marker.js')) && existsSync(path.join(root, 'subjects/economics/marking-model-cache.js')), 'the marker files stay in the workspace');
   for (const page of ['subjects/business/learn/index.html', 'subjects/economics/index.html']) {
     const html = read(page);
-    assert.match(html, /href="#practice"[^>]*data-tool="practice"/, `${page}: Practice is a main tab`);
+    // Practice is a main entry in the top bar, not tucked away in a menu
+    const bar = html.replace(/<details[\s\S]*?<\/details>/g, '');
+    assert.match(bar, /<a class="tool[^"]*" href="#practice"/, `${page}: Practice is a main tab`);
     assert.match(html, /cdn\.jsdelivr\.net/, `${page}: the page allows the model runtime`);
   }
 });
@@ -105,12 +110,23 @@ test('every lesson-practice case is an unchanged copy of a Paper 1 case', () => 
 });
 
 test('the old workspaces only open inside the new sites', () => {
-  for (const [page, site] of [['subjects/business/Business.html', 'business'], ['subjects/business/index.html', 'business'], ['subjects/business/legacy.html', 'business'], ['subjects/economics.html', 'economics'], ['subjects/economics-games.html', 'games']]) {
+  for (const [page, site] of [['subjects/business/Business.html', 'business'], ['subjects/business/index.html', 'business'], ['subjects/business/legacy.html', 'business']]) {
     const html = read(page), head = html.slice(html.indexOf('<head'), html.indexOf('<head') + 200);
     assert.ok(head.includes('fresh-embed.js?v=') && head.includes(`data-site="${site}"`), `${page} loads the embed guard first`);
   }
   const guard = read('subjects/fresh-embed.js');
-  assert.match(guard, /location\.replace\(target\(\)\)/, 'opened directly, an old page goes to the new site');
+  assert.match(guard, /location\)?\.replace\(target\(\)\)/, 'opened directly, an old page goes to the new site');
+  // the old Economics pages are now redirect pages: they never show the old workspace, only send you into the site
+  for (const [page, hash] of [['subjects/economics.html', 'start'], ['subjects/economics-games.html', 'tool/games']]) {
+    const html = read(page);
+    assert.match(html, /<script src="economics\/site\/routes\.js\?v=[^"]+"><\/script>\s*<script src="economics\/site\/redirect\.js\?v=[^"]+"/, `${page} redirects with the site's own routes`);
+    assert.ok(html.includes(`href="economics/index.html#${hash}"`), `${page} links into the new site`);
+    assert.doesNotMatch(html, /<link rel="stylesheet"|<iframe|fresh-embed\.js|study\.js|style\.css/, `${page} has none of the old workspace`);
+  }
+  const redirect = read('subjects/economics/site/redirect.js');
+  assert.match(redirect, /new URL\('index\.html'/, 'the redirect goes to the rebuilt site');
+  assert.match(redirect, /EcBizRoutes\.canonical\(/, 'old routes are mapped to the current ones');
+  assert.match(redirect, /location\.replace\(/, 'the old page is replaced, so Back does not return to it');
   for (const f of ['subjects/economics/site/app.js', 'subjects/business/learn/site/app.js']) {
     const src = read(f);
     assert.doesNotMatch(src, /\$\{APP\}|APP \+ '/, `${f} has no links out to the old workspace`);
@@ -168,7 +184,8 @@ test('Biology opens with its own entrance film, which can be skipped and respect
   assert.match(html, /site\/intro\.js/);
   const js = read('subjects/biology/site/intro.js');
   assert.match(js, /fresh-science-ready/);
-  assert.match(js, /finish\(true\), 9000/);
+  assert.match(js, /finish\(true\), \d{4,5}\)/, 'a slow device never leaves the film in the way');
+  assert.match(js, /pointerdown/); assert.match(js, /keydown/);
 });
 
 test('every Biology subtopic has quick revision notes that cover its objectives', async () => {

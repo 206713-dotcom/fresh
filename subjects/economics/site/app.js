@@ -456,7 +456,7 @@
 
   /* ---------- router ---------- */
   const more = $('#course-more');
-  const navLinks = $$('.course-links a', bar);
+  const navLinks = $$('.course-links a', bar), strip = $('.course-links', bar);
   function updateNavigation(h) {
     const target = !h || h === 'enter' ? 'start'
       : TOP[h] || BY[h.split('/')[0]] ? 'economics'
@@ -470,6 +470,11 @@
       else link.removeAttribute('aria-current');
     }
     more.classList.toggle('is-on', !!current && more.contains(current));
+    // on phones the tabs scroll sideways: bring the current one into view
+    if (current && !more.contains(current) && strip.scrollWidth > strip.clientWidth + 1) {
+      const a = current.getBoundingClientRect(), s = strip.getBoundingClientRect(), reach = s.right - more.offsetWidth;
+      if (a.left < s.left || a.right > reach) strip.scrollLeft += a.left - s.left - 12;
+    }
   }
   bar.addEventListener('click', event => {
     if (event.target.closest('.course-links a')) more.open = false;
@@ -483,6 +488,49 @@
       $('summary', more).focus();
     }
   });
+  // where the tabs scroll sideways the menu is fixed (econ.css): line its right edge up with More, on screen
+  more.addEventListener('toggle', () => {
+    const menu = $('.course-menu', more);
+    menu.style.left = menu.style.right = '';
+    if (!more.open || getComputedStyle(menu).position !== 'fixed') return;
+    const s = $('summary', more).getBoundingClientRect(), w = menu.offsetWidth, W = document.documentElement.clientWidth;
+    menu.style.right = 'auto';
+    menu.style.left = Math.max(10, Math.min(W - w - 10, s.right - w)) + 'px';
+  });
+  // keyboard users who tab past the last menu item leave the menu closed behind them
+  more.addEventListener('focusout', event => {
+    if (more.open && event.relatedTarget && !more.contains(event.relatedTarget)) more.open = false;
+  });
+
+  /* ---------- the bar: measured so jumps land clear of it; on small screens it tucks away while you read ---------- */
+  const measureBar = (function barFit() {
+    const root = document.documentElement;
+    const small = matchMedia('(max-width: 760px), (max-height: 520px)');
+    const measure = () => root.style.setProperty('--bar-h', Math.round(bar.getBoundingClientRect().height) + 'px');
+    if (window.ResizeObserver) new ResizeObserver(measure).observe(bar);
+    addEventListener('resize', measure);
+    if (document.fonts) document.fonts.ready.then(measure);
+    let lastY = scrollY;
+    // --bar-shown is the part of the screen the bar covers right now (0 while tucked), for sticky things below it
+    const tuck = on => {
+      if (bar.classList.contains('is-tucked') === on && root.style.getPropertyValue('--bar-shown')) return;
+      bar.classList.toggle('is-tucked', on);
+      root.style.setProperty('--bar-shown', on ? '0px' : 'var(--bar-h)');
+    };
+    const show = () => tuck(false);
+    function check() {
+      const y = Math.max(0, scrollY), dy = y - lastY;
+      if (!small.matches || y <= bar.offsetHeight || more.open || bar.contains(document.activeElement)) { show(); lastY = y; return; }
+      if (Math.abs(dy) < 8) return;
+      tuck(dy > 0);
+      lastY = y;
+    }
+    addEventListener('scroll', check, { passive: true });   // scroll events already arrive at most once a frame
+    bar.addEventListener('focusin', show);
+    more.addEventListener('toggle', show);
+    if (small.addEventListener) small.addEventListener('change', show);
+    return measure;
+  })();
 
   function route() {
     let hash = location.hash.slice(1);
@@ -526,7 +574,7 @@
   })();
 
   /* ---------- boot ---------- */
-  bar.hidden = false;
+  bar.hidden = false; measureBar();
   addEventListener('hashchange', route); route();
   dispatchEvent(new Event('fresh-science-ready'));
   window.ECON = { LESSONS, BY, CH, loadQuestions };

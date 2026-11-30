@@ -1,8 +1,8 @@
 /* Blueprint practise: multiple-choice sets, written exam questions marked on the device, timed mini papers in the
    style of Paper 1 and Paper 3, and RM Revise's challenge questions. */
-import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=4';
-import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=4';
-import { vMock } from './mock.js?v=4';
+import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, paperOf, lessonsNow, sheetNo, mcqMap, writtenMap, mcqNow, writtenNow, legacyBests, points, still } from './core.js?v=5';
+import { cleanups, mcqHtml, answerMcq, writtenHtml, markWritten, renderResult, crumbs, head, where, countWords, MCQ } from './ui.js?v=5';
+import { vMock } from './mock.js?v=5';
 
 const qPaper = q => q.lesson && D.byId[q.lesson] ? paperOf(D.byId[q.lesson]) : q.paper || (UNIT[q.unit] || {}).paper || 'p1';
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -154,8 +154,9 @@ function vPaper(p) {
   const qs = S.ids.map(id => D.written.find(q => q.id === id)), total = qs.reduce((a, q) => a + q.marks, 0), limit = Math.round(total * 1.25) * 60;
   if (!qs.length) { V.innerHTML = `<div class="page">${crumbP('Mini papers')}<div class="empty-sheet"><b>Not enough questions yet.</b><p>The question bank for this paper is still being written.</p></div></div>`; return; }
   V.innerHTML = `<div class="page paper" data-paper>${crumbs([['#practise', 'Practise'], ['#practise/paper', 'Mini papers'], ['', ptitle(p)]])}
-    <header class="paper-head"><div><p class="kicker">${esc(EDITIONS[ed()].label)}</p><h1>${esc(ptitle(p))}</h1><p class="lede">${plural(qs.length, 'question')} · ${total} marks · ${Math.round(limit / 60)} minutes. Answer every question, then press <b>Finish and mark</b>.</p></div>
+    <header class="paper-head"><div><p class="kicker">${esc(EDITIONS[ed()].label)}</p><h1>${esc(ptitle(p))}</h1></div>
       <div class="clock" role="timer" aria-live="off"><b id="clk">--:--</b><span>left</span></div></header>
+    <p class="paper-intro">${plural(qs.length, 'question')} · ${total} marks · ${Math.round(limit / 60)} minutes. Answer every question, then press <b>Finish and mark</b>.</p>
     <ol class="paper-qs">${qs.map((q, k) => `<li>${writtenHtml(q, { n: k + 1, noMark: true, where: '' })}</li>`).join('')}</ol>
     <div class="paper-end"><button type="button" class="btn" id="finish">Finish and mark ${ARROW}</button><button type="button" class="btn ghost" id="restart">New paper</button></div>
     <div id="paperRes"></div></div>`;

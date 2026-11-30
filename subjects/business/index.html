@@ -33,8 +33,12 @@
   <link rel="stylesheet" href="./site.css?v=ecbizfix1">
   <script defer src="./js/core.js?v=balanced"></script>
   <script defer src="./js/fast-load.js?v=ecbizlazy3"></script>
-  <script defer src="./js/app.js?v=ecbizlazy8"></script>
+  <script defer src="./js/mcq-mastery.js?v=biz-mcq1"></script>
+  <script defer src="./js/app.js?v=ecbizlazy9"></script>
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
+<link rel="stylesheet" href="./explore/explore-menu.css?v=biz-explore1">
+<script defer src="./explore/features.js?v=biz-explore1"></script>
+<script defer src="./explore/explore-menu.js?v=biz-explore1"></script>
 </head>
 <body class="ecbiz-ledger min-h-full flex flex-col bg-[#FAF9F6] dark:bg-black text-[#1C1917] dark:text-white selection:bg-[#E2E8F0] selection:text-[#0F172A] transition-colors">
   <a class="business-skip-link skip" href="#main">Skip to study content</a>
@@ -42,6 +46,13 @@
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <a class="fresh-subject-title" href="./Business.html?open=overview">EcBiz Business</a>
+  <div class="biz-explore" data-explore>
+    <button type="button" class="biz-explore-btn" aria-expanded="false" aria-controls="biz-explore-panel"><span class="biz-explore-label">Explore</span><svg class="biz-explore-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="biz-explore-panel" id="biz-explore-panel" role="menu" aria-label="Where do you want to go?" hidden>
+      <div class="biz-explore-head"><p class="biz-explore-kicker">Everything in Business</p><h3>Where do you want to go?</h3></div>
+      <div class="biz-explore-grid" data-explore-grid></div>
+    </div>
+  </div>
 </nav>
 <main id="main" tabindex="-1"></main>
 </body>

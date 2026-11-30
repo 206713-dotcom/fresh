@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.448
+Every distance on a grid is the hypotenuse of a right triangle. Take A at minus two, minus one, and B at four, seven.
+
+2
+00:00:07.848 --> 00:00:10.568
+Go across, then up. Across is six, up is eight.
+
+3
+00:00:10.968 --> 00:00:14.539
+Six, eight, ten is a Pythagorean triple, so A B is ten.
+
+4
+00:00:14.939 --> 00:00:24.748
+In general the distance is the square root of the change in x squared plus the change in y squared. The signs of the changes do not matter, because they are squared.
+
+5
+00:00:25.148 --> 00:00:29.834
+The midpoint is just the average. Halfway across and halfway up gives one, three.
+
+6
+00:00:30.234 --> 00:00:37.893
+The gradient measures steepness: rise over run. This line rises two for every three across, so its gradient is two thirds.
+
+7
+00:00:38.293 --> 00:00:45.267
+Now turn the whole picture through ninety degrees. The run becomes a rise, and the rise becomes a run going backwards.
+
+8
+00:00:45.667 --> 00:00:51.578
+So the new gradient is three over minus two. Perpendicular gradients multiply to minus one.
+
+9
+00:00:51.978 --> 00:01:02.701
+Parallel lines have equal gradients. And the line with gradient m through a point x one, y one is y minus y one equals m times x minus x one.
+
+10
+00:01:03.101 --> 00:01:11.387
+Example. The perpendicular bisector of A one two and B seven six goes through the midpoint four four, with gradient minus three halves.
+
+11
+00:01:11.787 --> 00:01:18.187
+How many lattice points, points with whole number coordinates, lie on the segment from zero zero to nine six?
+
+12
+00:01:18.587 --> 00:01:26.172
+The highest common factor of nine and six is three. So the segment splits into three equal steps of three across and two up.
+
+13
+00:01:26.572 --> 00:01:33.709
+Three steps means four points, because both ends count. In general, the count is the highest common factor plus one.
+
+14
+00:01:34.109 --> 00:01:44.010
+A bigger one: from three four to sixty three ninety four. The changes are sixty and ninety, with highest common factor thirty, so there are thirty one lattice points.
+
+15
+00:01:44.410 --> 00:01:51.817
+A walker goes from A to the river, which is the x axis, and then to B. Where should she touch the river to make the walk shortest?
+
+16
+00:01:52.217 --> 00:01:56.287
+Slide the touching point along. The walk gets shorter, then longer again.
+
+17
+00:01:56.687 --> 00:02:03.901
+First, reflections. In the x axis, y changes sign. In the line y equals x, the two coordinates swap.
+
+18
+00:02:04.301 --> 00:02:10.448
+Reflect B in the river to B dash. The distance from any river point to B equals the distance to B dash.
+
+19
+00:02:10.848 --> 00:02:17.425
+So the shortest walk is the straight line from A to B dash. Across twelve, down five: the distance is thirteen.
+
+20
+00:02:17.825 --> 00:02:25.143
+To find the area of a triangle from its corners, box it in. Here the corners are zero zero, eight two and three seven.
+
+21
+00:02:25.543 --> 00:02:33.493
+The box is fifty six. Cut off three right triangles, of areas eight, twelve and a half, and ten and a half. That leaves twenty five.
+
+22
+00:02:33.893 --> 00:02:40.042
+With one corner at the origin there is a shortcut: half of x one y two minus x two y one.
+
+23
+00:02:40.442 --> 00:02:49.548
+For any triangle, the shoelace formula does the same job: multiply each x by the difference of the other two ys, cycling round, add, and halve.
+
+24
+00:02:49.948 --> 00:02:57.283
+The circle with centre the origin and radius r is x squared plus y squared equals r squared, by Pythagoras.
+
+25
+00:02:57.683 --> 00:03:04.762
+Which lattice points are on it? Write twenty five as a sum of two squares: zero plus twenty five, and nine plus sixteen.
+
+26
+00:03:05.162 --> 00:03:11.233
+Allow both orders and both signs. That gives four points from the first and eight from the second: twelve.
+
+27
+00:03:11.633 --> 00:03:17.641
+Your turn. How many lattice points are on the circle x squared plus y squared equals sixty five?
+
+28
+00:03:27.041 --> 00:03:34.418
+Sixty five is one plus sixty four, and also sixteen plus forty nine. Each gives eight points, so sixteen in all.
+
+29
+00:03:34.818 --> 00:03:47.606
+Three traps. Gradient is rise over run, not run over rise. Perpendicular means negative reciprocal, not just a sign change. And a segment has one more lattice point than its number of steps.
+
+30
+00:03:48.006 --> 00:03:58.093
+To recap. Distance is Pythagoras and the midpoint is an average. Lines through a point use y minus y one equals m times x minus x one.
+
+31
+00:03:58.493 --> 00:04:06.258
+Reflect to straighten a broken path, and count lattice points on circles with sums of two squares. Now try the practice questions.

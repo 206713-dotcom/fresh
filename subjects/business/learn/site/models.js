@@ -48,7 +48,7 @@
       read.innerHTML = `<span>Added value per item</span><span class="big">${money(av)}</span><span class="eqn">$${S.price} − $${S.mat} = ${money(av)}</span><span>${av <= 0 ? 'The product sells for no more than its inputs cost: no value is being added.' : `That is ${Math.round(av / S.price * 100)}% of the selling price. Branding, quality, packaging or convenience can raise the price customers will pay.`}</span>`; }
     const L = loop(c, dt => { const p = ease(sh, 'p', S.price, dt), m = ease(sh, 'm', S.mat, dt); g.clearRect(0, 0, w, h); const base = h - 34, top = 22, k = (base - top) / 400, bx = w * 0.32, bw = Math.min(120, w * 0.22);
       txt(g, 'Bought-in materials', bx, base + 18, C.ink2, 12, 'center'); bar(g, bx, base, base - m * k, bw, C.p, 0.9); txt(g, '$' + Math.round(m), bx, base - m * k - 12, C.p, 14, 'center', 700);
-      const x2 = w * 0.68; txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '$' + Math.round(p - m), x2, base - (m + p) / 2 * k, '#fff', 15, 'center', 700); }
+      const x2 = Math.min(w * 0.68, w - bw / 2 - 86); txt(g, 'Selling price', x2, base + 18, C.ink2, 12, 'center'); bar(g, x2, base, base - Math.min(p, m) * k, bw, C.p, 0.35, 0); if (p > m) { bar(g, x2, base - m * k, base - p * k, bw, C.g, 0.9, 0); txt(g, 'Added value', x2 + bw / 2 + 8, base - (m + p) / 2 * k, C.g, 13, 'left', 700); txt(g, '$' + Math.round(p - m), x2, base - (m + p) / 2 * k, '#fff', 15, 'center', 700); }
       txt(g, '$' + Math.round(p), x2, base - p * k - 12, C.ink, 14, 'center', 700); g.strokeStyle = C.ink3; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(bx + bw / 2, base - m * k); g.lineTo(x2 - bw / 2, base - m * k); g.stroke(); g.setLineDash([]); });
     wire(body, S, ui, L); ui();
   };
@@ -201,7 +201,24 @@
   window.Models = {
     has: lid => !!MAP[lid], list: lid => MAP[lid] || [], count: Object.keys(NAMES).length,
     all: () => Object.keys(NAMES).map(k => ({ name: k, title: NAMES[k], lectures: Object.keys(MAP).filter(l => MAP[l].includes(k)) })),
-    mount(name, el) { try { M[name](el); } catch (e) { el.remove(); console.error('model ' + name, e); } },
+    /* Canvases are sized when a model is drawn, so redraw the model (keeping its slider and button settings)
+       when its box changes width: rotating a phone or iPad, resizing a window, opening a side panel. */
+    mount(name, el) {
+      const run = () => { const before = new Set(kills); try { M[name](el); } catch (e) { el.remove(); console.error('model ' + name, e); return null; } return [...kills].filter(k => !before.has(k)); };
+      let mine = run(); if (!mine || !window.ResizeObserver) return;
+      let lastW = el.clientWidth, timer = 0;
+      const redraw = () => {
+        const w = el.clientWidth; if (!w || !el.isConnected || Math.abs(w - lastW) < 16) return; lastW = w;
+        const vals = [...el.querySelectorAll('input[data-k]')].map(i => [i.dataset.k, i.value]);
+        const segs = [...el.querySelectorAll('[data-seg] button.is-on')].map(b => [b.parentElement.dataset.seg, b.dataset.v]);
+        mine.forEach(k => { kills.delete(k); try { k(); } catch (e) { } });
+        mine = run(); if (!mine) { ro.disconnect(); return; }
+        vals.forEach(([k, v]) => { const i = el.querySelector(`input[data-k="${k}"]`); if (i && i.value !== v) { i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+        segs.forEach(([k, v]) => { const b = el.querySelector(`[data-seg="${k}"] button[data-v="${v}"]`); if (b && !b.classList.contains('is-on')) b.click(); });
+      };
+      const ro = new ResizeObserver(() => { clearTimeout(timer); timer = setTimeout(redraw, 160); });
+      ro.observe(el); kills.add(() => { clearTimeout(timer); ro.disconnect(); });
+    },
     clear() { kills.forEach(k => { try { k(); } catch (e) { } }); kills.clear(); },
     _map: MAP,
   };

@@ -1,8 +1,8 @@
 /* EcBiz Paper 1 topical practice studio — plain ES5 browser JavaScript.
    Registers the "practice" view (the Paper 1 nav item). Data: data/paper1-index.json
-   plus six lazily loaded section banks in data/paper1.sections/ (6,000 case-study
-   sets / 24,000 questions). Only one set is rendered at a time. The original
-   data/paper1.json is kept as a fallback when the split index cannot be loaded.
+   plus 60 lazily loaded 100-case chunks in data/paper1.sections/ (6,000 case-study
+   sets / 24,000 questions). Only one set is rendered at a time. Six syllabus
+   sections remain the unit filter; chunk numbers track global set positions.
    Presentation mirrors the original PracticeStudio React component: the
    study-page / study-hero / study-studio / study-workspace / study-columns shell. */
 (function () {
@@ -18,20 +18,23 @@
     "Operations management", "Financial information and decisions",
     "External influences on business activity"
   ];
-  /* Replaced by paper1-index.json on first render; this is only used if the
-     split index is unavailable (then the original paper1.json is loaded). */
+  /* The six syllabus sections are the unit filter; the index's 60 chunks are
+     the lazy fetch units. Both are rebuilt from paper1-index.json on render. */
   var FALLBACK_SECTIONS = SECTION_NAMES.map(function (title, i) {
     var code = String(i + 1);
     return { n: code, label: title, count: 0, file: "paper1-section-" + code };
   });
   var sections = FALLBACK_SECTIONS;
   var sectionMeta = Object.create(null);
-  var sectionCache = Object.create(null);       // section code -> scenario array (memory only)
-  var sectionLoading = Object.create(null);     // section code -> in-flight load promise
+  var chunks = [];                              // 100-case chunks from the index
+  var chunkMeta = Object.create(null);          // chunk number -> index metadata
+  var unitPositions = Object.create(null);      // unit code -> 1-based global positions
+  var sectionCache = Object.create(null);       // chunk number -> scenario array (memory only)
+  var sectionLoading = Object.create(null);     // chunk number -> in-flight load promise
   var topicByScenario = Object.create(null);    // scenario_id -> best-effort topic code
   var topicCounts = Object.create(null);        // topic code -> number of scenarios
   var indexLoaded = false;
-  var fallbackMode = false;
+  var fallbackMode = false;                     // kept false: no monolithic fallback
   var loadStatusText = "";
   var topicNoteText = "";
   var loadToken = 0;                            // cancels a stale background search sweep
@@ -210,21 +213,39 @@
   /* paper1-index.json is tiny; each section bank is fetched only when a   */
   /* student opens that section (or when a whole-bank search needs it).    */
   /* ------------------------------------------------------------------ */
-  var topicBySection = Object.create(null); // section code -> topic codes aligned with its scenarios
+  var topicBySection = Object.create(null); // legacy: unit code -> aligned topic codes
+  var topicByGlobal = [];                   // 1-based global set number -> topic code
 
   function installIndex(json) {
     var arr = json && Array.isArray(json.sections) ? json.sections : [];
-    var out = [], i, s, code, meta;
+    var i, s, code, meta, start, end;
+    chunks = [];
     for (i = 0; i < arr.length; i++) {
       s = arr[i] || {};
-      code = String(s.code || "");
-      if (!/^[1-6]$/.test(code)) continue;
+      code = String(s.code || s.n || "");
+      if (!/^\d+$/.test(code)) continue;
+      start = num(s.start, 1);
+      end = num(s.end, start + num(s.count, 0) - 1);
       meta = {
         n: code, label: String(s.title || ""), count: num(s.count, 0),
-        file: String(s.file || ("paper1-section-" + code))
+        file: String(s.file || ("paper1-section-" + code)),
+        start: start, end: end
       };
-      out.push(meta);
-      sectionMeta[code] = meta;
+      chunks.push(meta);
+      chunkMeta[code] = meta;
+    }
+    if (!chunks.length) throw new Error("The Paper 1 index has no chunks");
+    /* syllabusSections keeps the original six topical entries; a legacy index
+       without it still supplies the same six sections. */
+    var syn = json && Array.isArray(json.syllabusSections) && json.syllabusSections.length
+      ? json.syllabusSections : (arr.length <= 6 ? arr : []);
+    var out = [];
+    for (i = 0; i < syn.length; i++) {
+      s = syn[i] || {};
+      code = String(s.code || s.n || "");
+      if (!code) continue;
+      out.push({ n: code, label: String(s.title || ""), count: num(s.count, 0),
+        file: String(s.file || ("paper1-section-" + code)) });
     }
     if (out.length) sections = out;
     var topics = json && json.topics;
@@ -233,6 +254,9 @@
         if (topics.hasOwnProperty(code) && Array.isArray(topics[code])) topicBySection[code] = topics[code];
       }
     }
+    topicByGlobal = json && Array.isArray(json.case_topics) ? json.case_topics : [];
+    unitPositions = json && json.unit_positions && typeof json.unit_positions === "object"
+      ? json.unit_positions : Object.create(null);
     var counts = json && (json.topic_counts || json.topicCounts);
     if (counts && typeof counts === "object") {
       for (code in counts) {
@@ -254,6 +278,51 @@
     return seenOrder[id];
   }
 
+  function chunkForGlobal(pos) {
+    var i, m;
+    for (i = 0; i < chunks.length; i++) {
+      m = chunks[i];
+      if (pos >= m.start && pos <= m.end) return m.n;
+    }
+    return chunks.length ? chunks[0].n : "1";
+  }
+
+  /* The saved position is a scenario id or a unit-local index. Both map back
+     to a global set number without loading anything else. */
+  function savedGlobalPosition() {
+    var id = String(state.activeId || "");
+    if (!id) {
+      var pos = store.get("p1_last_position", null);
+      id = pos && String(pos.scenarioId || "");
+    }
+    var g = id ? globalPos({ scenario_id: id }) : 0;
+    if (g > 0) return g;
+    var unit = /^[1-6]$/.test(String(state.unit)) ? String(state.unit) : "1";
+    var list = unitPositions[unit];
+    return list && list.length ? num(list[0], 1) : 1;
+  }
+
+  function chunkForUnit(unit) {
+    var code = /^[1-6]$/.test(String(unit)) ? String(unit) : "1";
+    var g = savedGlobalPosition();
+    if (!g) {
+      var list = unitPositions[code];
+      g = list && list.length ? num(list[0], 1) : 1;
+    }
+    return chunkForGlobal(g);
+  }
+
+  function maybePrefetch(code) {
+    if (!indexLoaded || !code) return;
+    var m = chunkMeta[code];
+    if (!m) return;
+    var g = savedGlobalPosition();
+    if (g < m.end - 10 || g > m.end) return;
+    var next = String(num(code, 0) + 1);
+    if (!chunkMeta[next] || sectionCache[next] || sectionLoading[next]) return;
+    loadChunk(next)["catch"](function () { });
+  }
+
   function refreshUnits() {
     units = [];
     for (var i = 0; i < sections.length; i++) {
@@ -268,19 +337,19 @@
   }
 
   function recordSection(code, arr) {
-    var topics = topicBySection[String(code)] || [], i, sc, c, topic;
+    var topics = topicBySection[String(code)] || [], i, sc, c, topic, g;
     for (i = 0; i < arr.length; i++) {
       sc = arr[i];
       if (!sc || !sc.scenario_id) continue;
-      c = /^[1-6]$/.test(String(code)) ? String(code) : unitNumber(sc.unit);
+      c = unitNumber(sc.unit);
       if (c && sc.unit && !unitsByCode[c]) unitsByCode[c] = String(sc.unit);
-      topic = String(topics[i] || "");
+      g = globalPos(sc);
+      topic = String((topicByGlobal[g - 1] || "") || topics[i] || "");
       if (!topic) {
         var cm = /^\s*(\d+\.\d+)/.exec(String(sc.chapter || ""));
         topic = cm ? cm[1] : ((c || "0") + ".0");
       }
       topicByScenario[sc.scenario_id] = topic;
-      if (fallbackMode) topicCounts[topic] = num(topicCounts[topic], 0) + 1;
     }
     refreshUnits();
   }
@@ -288,8 +357,8 @@
   function rebuildData() {
     if (fallbackMode) return;
     var all = [], i, j, arr;
-    for (i = 0; i < sections.length; i++) {
-      arr = sectionCache[sections[i].n];
+    for (i = 0; i < chunks.length; i++) {
+      arr = sectionCache[chunks[i].n];
       if (!arr) continue;
       for (j = 0; j < arr.length; j++) all.push(arr[j]);
     }
@@ -304,13 +373,14 @@
     updateCount();
   }
 
-  function loadSection(code) {
+  /* One chunk = 100 cases. fast-load.js maps this name to
+     ./data/gz/<name>.json.gz, and falls back to ./data/<name>.json when gzip
+     is unavailable. The next chunk is warmed within 10 cases of the end. */
+  function loadChunk(code) {
     code = String(code);
-    if (fallbackMode || sectionCache[code]) return Promise.resolve(sectionCache[code] || data);
+    if (sectionCache[code]) return Promise.resolve(sectionCache[code]);
     if (sectionLoading[code]) return sectionLoading[code];
-    var meta = sectionMeta[code] || { file: "paper1-section-" + code };
-    /* fast-load.js maps this name to ./data/gz/<name>.json.gz, and falls back
-       to ./data/<name>.json when gzip is unavailable. */
+    var meta = chunkMeta[code] || { file: "paper1-section-" + code };
     var name = "paper1.sections/" + meta.file;
     sectionLoading[code] = EC.load(name).then(function (json) {
       delete sectionLoading[code];
@@ -319,6 +389,7 @@
       recordSection(code, arr);
       rebuildData();
       afterBankChange();
+      maybePrefetch(code);
       return arr;
     }, function (err) {
       delete sectionLoading[code];
@@ -328,21 +399,27 @@
     return sectionLoading[code];
   }
 
-  /* Whole-bank search: fetch one section at a time, keeping results correct
-     and visible after every arrival. The progress marker is inline only. */
+  /* The UI still selects a syllabus section (1–6); choose the chunk holding
+     the saved case so a reload returns to the same set. */
+  function loadSection(unit) {
+    return loadChunk(chunkForUnit(unit));
+  }
+
+  /* Whole-bank search / unit filtering: fetch one chunk at a time, keeping
+     results correct and visible after every arrival. The marker is inline. */
   function ensureAllSections() {
     var token = ++loadToken, i = 0;
     function next() {
       if (token !== loadToken || !mainEl) return Promise.resolve();
-      while (i < sections.length && sectionCache[sections[i].n]) i++;
-      if (i >= sections.length) {
+      while (i < chunks.length && sectionCache[chunks[i].n]) i++;
+      if (i >= chunks.length) {
         allExpanded = true;
         setLoadStatus("");
         return Promise.resolve();
       }
-      var code = sections[i].n;
-      setLoadStatus("Searching all sections… " + Object.keys(sectionCache).length + "/" + sections.length);
-      return loadSection(code).then(next, next);
+      var code = chunks[i].n;
+      setLoadStatus("Searching all cases… " + Object.keys(sectionCache).length + "/" + chunks.length);
+      return loadChunk(code).then(next, next);
     }
     return next();
   }
@@ -429,20 +506,20 @@
     allExpanded = false;
     setLoadStatus("");
     var code = unit === "all" ? initialSection() : unit;
-    loadSection(code).then(function () {
+    loadSection(unit === "all" ? initialSection() : unit).then(function () {
       recomputeList();
       renderToolbar();
       renderContent();
       updateCount();
       persistState();
-      /* Do NOT eagerly load all six banks on first paint. The index already
-         knows the global count; the rest are fetched only when searched or
-         when the student taps another section. */
-      if (unit === "all" && !state.search) {
-        setLoadStatus("Showing section " + code + " of " + sections.length + " · " + totalCount() + " sets available. Search to load other sections.");
+      /* A unit filter needs every 100-case chunk that contains that unit;
+         "All" keeps just the current chunk until the student searches. */
+      if (unit !== "all") { ensureAllSections(); return; }
+      if (!state.search) {
+        setLoadStatus("Showing cases near " + code + " · " + totalCount() + " sets available. Search to load other cases.");
       }
     }, function () {
-      setLoadStatus("Could not load section " + code + " — try again.");
+      setLoadStatus("Could not load the case chunk — try again.");
     });
   }
 
@@ -450,22 +527,6 @@
     var n = 0;
     for (var i = 0; i < sections.length; i++) n += num(sections[i].count, 0);
     return n || data.length;
-  }
-
-  function useFallback(json, params) {
-    fallbackMode = true;
-    data = Array.isArray(json) ? json : [];
-    sections = FALLBACK_SECTIONS.map(function (s) {
-      return { n: s.n, label: s.label, count: 0, file: s.file };
-    });
-    sections.forEach(function (s) { sectionMeta[s.n] = s; });
-    recordSection("fallback", data);
-    initState();
-    applyParams(params);
-    bind();
-    recomputeList();
-    render();
-    persistState();
   }
 
   /* ------------------------------------------------------------------ */
@@ -953,6 +1014,10 @@
       if (out[i].scenario_id === state.activeId) { found = true; break; }
     }
     if (!found) state.activeId = out.length ? out[0].scenario_id : "";
+    /* Navigation re-renders through recomputeList(): warm the next chunk as
+       soon as the active set comes within 10 cases of the chunk boundary. */
+    var g = savedGlobalPosition();
+    if (g) maybePrefetch(chunkForGlobal(g));
   }
 
   function activeScenario() {
@@ -3037,6 +3102,8 @@
     if (!action || action === "answer" || action === "mark-select") return;
     if (action === "set-unit") {
       setUnit(btn.getAttribute("data-unit") || "all", true);
+    } else if (action === "retry-load") {
+      if (EC.render) EC.render();
     } else if (action === "shuffle") {
       state.shuffle = !state.shuffle;
       recomputeList();
@@ -3398,13 +3465,26 @@
       ensureAiEngine()["catch"](function () { /* the click handler shows the error */ });
       if (!indexLoaded) {
         return EC.load("paper1-index").then(function (json) {
+          /* A stale precompressed index (six 1,000-case sections) must not win
+             over the rebuilt chunk index; the plain file is tiny. */
+          if (!json || !Array.isArray(json.case_topics) || !json.syllabusSections ||
+              (json.sections && json.sections.length <= 6 && json.sections[0].count >= 500)) {
+            if (typeof fetch === "function") {
+              return fetch("./data/paper1-index.json?fresh=1", { cache: "no-cache" }).then(function (r) {
+                if (!r.ok) throw new Error("Cannot refresh paper1-index.json");
+                return r.json();
+              });
+            }
+          }
+          return json;
+        }).then(function (json) {
           installIndex(json);
           initState();
           applyParams(params);
           bind();
           render(); /* shell + section rails come from the index alone */
           var code = initialSection();
-          setLoadStatus("Loading section " + code + "…");
+          setLoadStatus("Loading cases near section " + code + "…");
           return loadSection(code).then(function () {
             setLoadStatus("");
             var tf = topicFilterInfo();
@@ -3412,13 +3492,13 @@
             for (i = 0; i < state.list.length; i++) {
               if (state.list[i].scenario_id === state.activeId) { hasSet = true; break; }
             }
-            if (tf || state.search || (state.activeId && !hasSet)) {
+            if (tf || state.search || (state.activeId && !hasSet) || state.unit !== "all") {
               ensureAllSections(); /* topic/search/deep-linked set needs the bank */
             } else if (params && params.get && params.get("unit") === "all") {
-              /* Index knows the global total; keep only the first section in
-                 memory until the student taps another one or searches. */
+              /* Index knows the global total; keep only the current chunk in
+                 memory until the student taps another unit or searches. */
               allExpanded = true;
-              setLoadStatus("Showing section " + code + " of " + sections.length + " · " + totalCount() + " sets available. Search to load other sections.");
+              setLoadStatus("Showing cases near section " + code + " · " + totalCount() + " sets available. Search to load other cases.");
             } else {
               recomputeList();
               renderContent();
@@ -3427,8 +3507,17 @@
             persistState();
           });
         })["catch"](function () {
-          /* Last resort: keep the original monolithic bank usable. */
-          return EC.load("paper1").then(function (json) { useFallback(json, params); });
+          /* No monolithic fallback: leave a clear, retryable inline error. */
+          setLoadStatus("The case index could not be loaded. Check your connection and try again.");
+          if (mainEl) {
+            mainEl.innerHTML = '<div class="study-page"><header class="study-hero"><div class="study-hero-content">' +
+              '<p class="study-hero-kicker">Cambridge IGCSE Business Studies · 0264</p>' +
+              '<h1 class="study-title">Paper 1 <span>Practice</span></h1></div></header>' +
+              '<div class="study-studio"><p class="text-sm text-neutral-700 dark:text-neutral-300">' +
+              'Paper 1 cases could not be loaded in this browser.</p>' +
+              '<button type="button" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold cursor-pointer" ' +
+              'data-action="retry-load">Retry loading cases</button></div></div>';
+          }
         });
       }
       applyParams(params);

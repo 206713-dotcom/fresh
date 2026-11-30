@@ -17,6 +17,9 @@
 }
 .gisp-star { color: #087458; font-size: 1.05rem; }
 .gisp-button:hover, .gisp-practice:hover { background: #dff5ec; }
+/* on touch phones Freshly tucks the floating buttons away while you read down the page (html.fresh-tuck) */
+html.fresh-tuck .gisp-floating { transform: translateY(calc(100% + 40px)); opacity: 0; pointer-events: none; }
+.gisp-floating { transition: transform .22s ease, opacity .22s ease; }
 .gisp-floating {
   position: fixed;
   bottom: max(.85rem, env(safe-area-inset-bottom));
@@ -107,5 +110,6 @@
 .gisp-practice:disabled { cursor: default; background: #e7efeb; color: #436157; border-color: #d0e0d8; }
 @media (max-width: 560px) {
   .gisp-button { min-height: 34px; padding: .4rem .55rem; font-size: .72rem; }
+  @media (pointer: coarse) { .gisp-button.gisp-floating { min-height: 44px; padding: .5rem .75rem; font-size: .8rem; } }
   .gisp-floating { bottom: max(.55rem, env(safe-area-inset-bottom)); right: max(.55rem, env(safe-area-inset-right)); }
 }

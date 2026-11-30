@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.943
+Imagine an endless line of dominoes. How can you be sure that every single one falls?
+
+2
+00:00:05.343 --> 00:00:09.887
+Two facts are enough. First, the first domino falls. That is the base case.
+
+3
+00:00:10.287 --> 00:00:15.902
+Second, whenever one domino falls, it knocks over the next one. That is the inductive step.
+
+4
+00:00:16.302 --> 00:00:22.616
+Put together, the first falls, so the second falls, so the third, and so on forever. Every domino falls.
+
+5
+00:00:23.016 --> 00:00:27.998
+Both parts matter. Without the base case nothing starts. Without the step, nothing spreads.
+
+6
+00:00:28.398 --> 00:00:31.291
+Claim: the first n odd numbers add up to n squared.
+
+7
+00:00:31.691 --> 00:00:36.050
+Base case, n equals one. The sum is just one, and one squared is one.
+
+8
+00:00:36.450 --> 00:00:43.480
+For the step, assume the first k odd numbers add up to k squared. Now add the next odd number, two k plus one.
+
+9
+00:00:43.880 --> 00:00:50.732
+k squared plus two k plus one is k plus one, squared. That is exactly the claim for k plus one.
+
+10
+00:00:51.132 --> 00:00:59.175
+Prove that seven divides three to the power two n, minus two to the n, for every n. That is nine to the n, minus two to the n.
+
+11
+00:00:59.575 --> 00:01:02.215
+Base case: nine minus two is seven. Good.
+
+12
+00:01:02.615 --> 00:01:09.010
+For the step, make the old expression appear. Take out a factor of nine, then fix the error in the powers of two.
+
+13
+00:01:09.410 --> 00:01:17.292
+The error term is seven times two to the k. The first part is a multiple of seven by assumption, and so is the second. Done.
+
+14
+00:01:17.692 --> 00:01:22.802
+Inequalities often hold only from some point on. Compare two to the n with n squared.
+
+15
+00:01:23.202 --> 00:01:27.643
+Your turn. From which n onwards is two to the n always bigger than n squared?
+
+16
+00:01:35.043 --> 00:01:41.347
+It fails at two, three and four, and holds at five. So the answer is five, provided the step works from there.
+
+17
+00:01:41.747 --> 00:01:51.512
+The step: double both sides. Two to the k plus one is more than two k squared, and two k squared is at least k plus one squared once k is three or more.
+
+18
+00:01:51.912 --> 00:02:00.431
+Stamps come in three pence and five pence. Which amounts can you pay exactly? Seven is impossible. But eight, nine and ten all work.
+
+19
+00:02:00.831 --> 00:02:06.082
+Now jump. Any amount from eleven up is an earlier amount plus one three pence stamp.
+
+20
+00:02:06.482 --> 00:02:13.666
+And again, from those to the next three. The step uses a case three back, not just the one before, so this is strong induction.
+
+21
+00:02:14.066 --> 00:02:21.017
+Because the step reaches back three, you need three base cases. With only eight checked, nine and ten would never be covered.
+
+22
+00:02:21.417 --> 00:02:28.187
+Proof by contradiction: assume the opposite, and reach something impossible. The classic is the square root of two.
+
+23
+00:02:28.587 --> 00:02:37.024
+Square it. p squared is two q squared, so p is even. Write p as two m. Then q squared is two m squared, so q is even too.
+
+24
+00:02:37.424 --> 00:02:43.021
+Both even, but we said lowest terms. Contradiction. So the square root of two is irrational.
+
+25
+00:02:43.421 --> 00:02:50.143
+Euclid used the same shape for primes. Suppose there are only finitely many. Multiply them all and add one.
+
+26
+00:02:50.543 --> 00:03:06.221
+Every listed prime leaves remainder one, so a prime factor of N is missing from the list. Careful: N need not be prime. Two times three times five times seven times eleven times thirteen, plus one, is fifty nine times five hundred and nine.
+
+27
+00:03:06.621 --> 00:03:12.210
+Numbers sit around a circle, and each one is the average of its two neighbours. Show they are all equal.
+
+28
+00:03:12.610 --> 00:03:18.311
+There are finitely many numbers, so one is the largest. Call it M. Its neighbours average to M.
+
+29
+00:03:18.711 --> 00:03:25.849
+But neither neighbour can be bigger than M. The only way two numbers at most M can average to M is if both equal M.
+
+30
+00:03:26.249 --> 00:03:32.041
+Now the neighbours are largest too, so their neighbours are M as well. The M spreads all the way round.
+
+31
+00:03:32.441 --> 00:03:40.756
+A famous false proof says all horses are the same colour. The step from k to k plus one uses two overlapping groups of k.
+
+32
+00:03:41.156 --> 00:03:48.743
+But from one horse to two, the groups are horse one and horse two. They do not overlap at all, so the chain breaks at the very first link.
+
+33
+00:03:49.143 --> 00:03:56.164
+Other traps: forgetting the base case, assuming the statement you want to prove, and too few base cases in strong induction.
+
+34
+00:03:56.564 --> 00:04:05.905
+Recap. Induction: a base case, and a step from k to k plus one. Strong induction may use all earlier cases, with enough base cases.
+
+35
+00:04:06.305 --> 00:04:14.716
+Contradiction: assume the exact opposite and reach the impossible. And the extremal principle: start with the biggest or smallest case.

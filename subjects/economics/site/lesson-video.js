@@ -18,11 +18,6 @@ const EconLessonVideo = (() => {
       .filter(p => p.trim()).flatMap(p => chunk(p, 28));
   }
 
-  function flow(labels, variant = 'chain') {
-    return '<ol class="ev-flow" data-variant="' + variant + '">' +
-      labels.map(label => '<li><span>' + escapeHtml(label) + '</span></li>').join('') + '</ol>';
-  }
-
   function graphScenes(id) {
     let figures = '';
     if (featureDiagramIds.has(id)) figures += lessonVisual(id);
@@ -36,9 +31,12 @@ const EconLessonVideo = (() => {
       const svg = figure.querySelector('svg');
       if (!svg || !text) return [];
       const title = caption.querySelector('strong')?.textContent || 'Reading the diagram';
-      svg.querySelectorAll('path[stroke-width="3"]:not([stroke-dasharray])').forEach(path => {
-        path.setAttribute('pathLength', '1');
-        path.classList.add('ev-curve');
+      svg.querySelectorAll('path[stroke-width="3"]').forEach(path => {
+        if (path.hasAttribute('stroke-dasharray')) path.classList.add('ev-shift');
+        else {
+          path.setAttribute('pathLength', '1');
+          path.classList.add('ev-curve');
+        }
       });
       return [{ title: title.length < 72 ? title : 'Reading the diagram', text: [text],
         visual: '<div class="ev-graph">' + svg.outerHTML + '</div>' }];
@@ -47,6 +45,7 @@ const EconLessonVideo = (() => {
 
   function buildScenes(lesson) {
     const id = lesson.num;
+    const flow = (labels, variant = 'chain') => EconVideoMotion.flow(labels, variant, lesson);
     const [introTitle, ...intro] = explanations[id] || [lesson.title];
     const note = syllabusNotes[id];
     const terms = lessonPoints[id] || foundationPoints[id] || [];
@@ -143,10 +142,11 @@ const EconLessonVideo = (() => {
     } catch {}
   }
 
-  const workerUrl = new URL('lesson-narration-worker.js?v=1', document.currentScript.src);
+  const workerUrl = new URL('lesson-narration-worker.js?v=af-heart-1', document.currentScript.src);
   const pending = new Map();
   const progressListeners = new Set();
   let worker, requestId = 0, downloadProgress = null;
+  const preparedLessons = new Map();
 
   function resetWorker(error) {
     worker?.terminate();
@@ -197,8 +197,15 @@ const EconLessonVideo = (() => {
     const timeline = scenes.flatMap((scene, index) => scene.cues.map(text => ({
       scene: index, text, ms: Math.max(1900, text.split(/\s+/).length * 400 + 450)
     })));
-    const positions = [0];
-    for (const cue of timeline) positions.push(positions.at(-1) + cue.ms);
+    const visuals = timeline.map((cue, i) => EconVideoMotion.forCue(
+      lesson, scenes[cue.scene], cue.text, timeline[i - 1]?.scene === cue.scene ? timeline[i - 1].text : ''
+    ));
+    const positions = [0], sceneStarts = [], sceneDurations = [];
+    for (const cue of timeline) {
+      sceneStarts[cue.scene] ??= positions.at(-1);
+      sceneDurations[cue.scene] = (sceneDurations[cue.scene] || 0) + cue.ms;
+      positions.push(positions.at(-1) + cue.ms);
+    }
     const clock = ms => {
       const sec = Math.floor(ms / 1000);
       return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
@@ -227,9 +234,16 @@ const EconLessonVideo = (() => {
     drawBackdrop($('.ev-art'), lesson.topic.i, accent);
 
     let active = false, playing = false, ended = false, captions = saved(captionKey) !== 'off';
-    let at = 0, renderedScene = -1, generation = 0, timer = null;
-    let context, audioReady, source, startedAt, offset = 0, silent = false, disposeProgress = () => {};
-    const clips = new Map();
+    let at = 0, renderedCue = -1, generation = 0, timer = null, motionFrame = 0;
+    let cueProgress = 0, readPlaybackTime = null, playbackPositions = positions;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    let context, audioReady, source, silent = false, disposed = false;
+    let preparation, readyAudio = preparedLessons.get(lesson.num);
+    const clips = [];
+    if (readyAudio) {
+      preparedLessons.delete(lesson.num);
+      preparedLessons.set(lesson.num, readyAudio);
+    }
 
     function sayStatus(message) {
       status.textContent = message;
@@ -242,31 +256,56 @@ const EconLessonVideo = (() => {
       caption.textContent = active && !ended ? timeline[at].text : '';
     }
 
+    function updateMotion() {
+      if (!active) return;
+      const cue = timeline[at];
+      const withinScene = positions[at] - sceneStarts[cue.scene] + cue.ms * cueProgress;
+      const progressInScene = ended ? 1 : withinScene / sceneDurations[cue.scene];
+      EconVideoMotion.update(frame, progressInScene, reduceMotion?.matches, ended ? 1 : cueProgress);
+    }
+
     function render() {
-      const index = active ? timeline[at].scene : -1;
-      if (index !== renderedScene || !frame.firstElementChild) {
-        renderedScene = index;
+      const index = active ? at : -1;
+      if (index !== renderedCue || !frame.firstElementChild) {
+        renderedCue = index;
         if (index === -1) {
           frame.innerHTML = `<div class="ev-poster"><span>EcBiz Economics</span><h3>${escapeHtml(lesson.title)}</h3>${scenes[0].visual}</div>`;
         } else {
-          const scene = scenes[index];
-          frame.innerHTML = `<div class="ev-scene"><span>${index + 1} / ${scenes.length}</span><h3>${escapeHtml(scene.title)}</h3>${scene.visual}</div>`;
+          const section = timeline[index].scene;
+          const scene = scenes[section];
+          frame.innerHTML = `<div class="ev-scene"><span>${section + 1} / ${scenes.length}</span><h3>${escapeHtml(scene.title)}</h3>${visuals[index].html}</div>`;
         }
+        EconVideoMotion.mount(frame, visuals[index]);
       }
-      frame.classList.toggle('ev-running', playing);
       host.classList.toggle('ev-started', active);
+      updateMotion();
       playButton.textContent = playing ? 'Pause' : ended ? 'Play again' : active ? 'Resume' : 'Play video';
       captionsButton.disabled = silent;
       progress.value = at;
-      progress.setAttribute('aria-valuetext', ended ? 'End' : scenes[timeline[at].scene].title + ', about ' + clock(positions[at]));
-      time.textContent = clock(positions[ended ? timeline.length : at]) + ' / ~' + clock(positions.at(-1));
+      const times = silent || !readyAudio ? positions : readyAudio.times;
+      progress.setAttribute('aria-valuetext', ended ? 'End' : scenes[timeline[at].scene].title + ', ' + clock(times[at]));
+      time.textContent = clock(ended ? times.at(-1) : times[at] + cueProgress * (times[at + 1] - times[at])) +
+        ' / ' + (times === positions ? '~' : '') + clock(times.at(-1));
       updateCaptions();
     }
 
-    function stopCue() {
+    function syncPlayback(timeInMs) {
+      const previous = at;
+      while (at < timeline.length - 1 && timeInMs >= playbackPositions[at + 1]) at++;
+      while (at > 0 && timeInMs < playbackPositions[at]) at--;
+      const length = playbackPositions[at + 1] - playbackPositions[at];
+      cueProgress = Math.max(0, Math.min(1, (timeInMs - playbackPositions[at]) / length));
+      if (at !== previous) render();
+      else if (!reduceMotion?.matches) updateMotion();
+    }
+
+    function stopPlayback() {
       generation++;
       clearTimeout(timer);
-      disposeProgress();
+      if (motionFrame) cancelAnimationFrame(motionFrame);
+      motionFrame = 0;
+      if (readPlaybackTime) syncPlayback(readPlaybackTime());
+      readPlaybackTime = null;
       if (source) {
         source.onended = null;
         source.stop();
@@ -275,89 +314,122 @@ const EconLessonVideo = (() => {
       }
     }
 
-    function clipAt(index) {
-      if (!clips.has(index)) {
-        const request = requestClip(timeline[index].text).then(({ samples, sampleRate }) => {
-          const buffer = context.createBuffer(1, samples.length, sampleRate);
-          buffer.copyToChannel(samples, 0);
-          return buffer;
-        }).catch(error => {
-          clips.delete(index);
-          throw error;
-        });
-        clips.set(index, request);
-        if (clips.size > 20) clips.delete(clips.keys().next().value);
-      }
-      return clips.get(index);
+    function startPlayback(times, readTime) {
+      playbackPositions = times;
+      readPlaybackTime = readTime;
+      const tick = () => {
+        syncPlayback(readTime());
+        motionFrame = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    function showPreparation() {
+      const label = clips.length
+        ? `Preparing narration · ${clips.length} of ${timeline.length} clips ready`
+        : downloadProgress === null || downloadProgress === 100
+          ? 'Preparing narration…' : `Downloading the voice model · ${downloadProgress}%`;
+      sayStatus(label);
+      silentButton.hidden = false;
+    }
+
+    function prepareNarration() {
+      if (readyAudio) return Promise.resolve(readyAudio);
+      if (preparation) return preparation;
+
+      preparation = (async () => {
+        while (clips.length < timeline.length) {
+          if (disposed || !playing || silent) return null;
+          const { samples, sampleRate } = await requestClip(timeline[clips.length].text);
+          if (disposed) return null;
+          if (!samples?.length || !sampleRate || (clips.length && clips[0].sampleRate !== sampleRate)) {
+            throw new Error('Unexpected narration audio format.');
+          }
+          clips.push({ samples, sampleRate });
+          if (playing && !silent) showPreparation();
+        }
+
+        const rate = clips[0].sampleRate;
+        const sampleCount = clips.reduce((total, clip) => total + clip.samples.length, 0);
+        const buffer = context.createBuffer(1, sampleCount, rate);
+        const times = [0];
+        let cursor = 0;
+        for (const { samples } of clips) {
+          buffer.copyToChannel(samples, 0, cursor);
+          cursor += samples.length;
+          times.push(cursor / rate * 1000);
+        }
+        clips.length = 0;
+        readyAudio = { buffer, times };
+        preparedLessons.set(lesson.num, readyAudio);
+        if (preparedLessons.size > 2) preparedLessons.delete(preparedLessons.keys().next().value);
+        return readyAudio;
+      })().finally(() => { preparation = null; });
+
+      return preparation;
     }
 
     async function deliver() {
-      const cue = timeline[at], token = generation;
+      const token = generation;
       const current = () => token === generation && playing;
-      const advance = () => {
+      const complete = () => {
         if (!current()) return;
-        stopCue();
-        offset = 0;
-        if (at === timeline.length - 1) {
-          playing = false;
-          ended = true;
-          silentButton.hidden = true;
-          render();
-          return;
-        }
-        at++;
+        stopPlayback();
+        playing = false;
+        ended = true;
+        at = timeline.length - 1;
+        cueProgress = 1;
         render();
-        deliver();
       };
+      const startAt = times => times[at] + cueProgress * (times[at + 1] - times[at]);
       if (silent) {
-        timer = setTimeout(advance, cue.ms);
+        const offset = startAt(positions);
+        const start = performance.now() - offset;
+        timer = setTimeout(complete, positions.at(-1) - offset);
+        startPlayback(positions, () => performance.now() - start);
         return;
       }
 
-      const updateDownload = percentage => {
-        if (!current()) return;
-        const suffix = percentage === null ? '…' : ' (' + percentage + '%)…';
-        sayStatus('Preparing narration' + suffix);
-      };
-      progressListeners.add(updateDownload);
-      disposeProgress = () => progressListeners.delete(updateDownload);
-      const waitForAudio = setTimeout(() => {
-        if (!current()) return;
-        updateDownload(downloadProgress);
-        silentButton.hidden = false;
-      }, 600);
+      const reportDownload = () => { if (current()) showPreparation(); };
+      if (!readyAudio) {
+        showPreparation();
+        progressListeners.add(reportDownload);
+      }
+
       try {
         await audioReady;
         if (!current()) return;
-        const buffer = await clipAt(at);
-        if (!current()) return;
-        disposeProgress();
+        const audio = await prepareNarration();
+        if (!current() || !audio) return;
+
         sayStatus('');
         silentButton.hidden = true;
+        const offset = Math.min(startAt(audio.times), audio.times.at(-1) - 1);
         source = context.createBufferSource();
-        source.buffer = buffer;
+        source.buffer = audio.buffer;
         source.connect(context.destination);
-        source.onended = advance;
-        startedAt = context.currentTime - offset;
-        source.start(0, Math.min(offset, Math.max(0, buffer.duration - .001)));
-        if (at + 1 < timeline.length) clipAt(at + 1).catch(() => {});
+        source.onended = complete;
+        const start = context.currentTime - offset / 1000;
+        source.start(0, offset / 1000);
+        render();
+        startPlayback(audio.times, () => (context.currentTime - start) * 1000);
       } catch (error) {
         if (!current()) return;
-        stopCue();
+        stopPlayback();
         playing = false;
         sayStatus('Narration could not load. Press Resume to try again, or continue with subtitles.');
         silentButton.hidden = false;
         render();
         console.warn('EcBiz lesson narration', error);
       } finally {
-        clearTimeout(waitForAudio);
+        progressListeners.delete(reportDownload);
       }
     }
 
     function play(fromStart = false) {
-      stopCue();
+      stopPlayback();
       if (fromStart || ended) {
-        at = offset = 0;
+        at = cueProgress = 0;
         silent = false;
       }
       active = playing = true;
@@ -382,9 +454,8 @@ const EconLessonVideo = (() => {
 
     playButton.onclick = () => {
       if (!playing) { play(); return; }
-      if (source) offset = Math.max(0, context.currentTime - startedAt);
       playing = false;
-      stopCue();
+      stopPlayback();
       sayStatus('');
       silentButton.hidden = true;
       render();
@@ -400,9 +471,9 @@ const EconLessonVideo = (() => {
       updateCaptions();
     };
     progress.oninput = () => {
-      stopCue();
+      stopPlayback();
       at = Number(progress.value);
-      offset = 0;
+      cueProgress = 0;
       active = true;
       ended = false;
       render();
@@ -410,9 +481,10 @@ const EconLessonVideo = (() => {
     };
     render();
     return () => {
+      disposed = true;
       playing = false;
-      stopCue();
-      clips.clear();
+      stopPlayback();
+      clips.length = 0;
       context?.close().catch(() => {});
     };
   }

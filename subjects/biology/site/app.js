@@ -34,7 +34,7 @@ const lessonsOf = t => lessons.filter(l => l.topicId === t.id && eligible(l));
 const BY = {}; lessons.forEach(l => BY[l.id] = l);
 const allLessons = () => topics.flatMap(t => lessonsOf(t));
 const hueOf = t => `--hue:var(--ch${(t.n - 1) % 6})`;
-const num = l => { const t = TOPIC[l.topicId]; return t.n + '.' + (lessonsOf(t).indexOf(l) + 1); };
+const num = l => { const t = TOPIC[l.topicId], i = lessonsOf(t).indexOf(l); return i < 0 ? t.n + '.' + (lessons.filter(x => x.topicId === t.id).indexOf(l) + 1) : t.n + '.' + (i + 1); };
 const firstSentence = s => { const m = /^(.+?[.!?])(\s|$)/.exec(String(s || '')); return m ? m[1] : String(s || ''); };
 const secsOf = l => (l.sections || []).filter(x => x[2] !== 'supplement' || extended());
 const EXTRA = {};   // site/extra/tNN.json: deeper notes, more questions and a film for each topic
@@ -107,12 +107,13 @@ function showTerm(btn) {
   closeTerm(); const g = GL[+btn.dataset.gl]; if (!g) return;
   pop = document.createElement('div'); pop.className = 'kt-pop panel'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', g.term);
   pop.innerHTML = `<b>${esc(g.term)}</b><p>${esc(g.definition)}</p>${g.tier === 'supplement' ? '<p class="kt-tip"><span>Extended only</span>This term is for the Extended (Supplement) papers.</p>' : ''}<button type="button" class="kt-x" aria-label="Close">×</button>`;
-  document.body.append(pop); const r = btn.getBoundingClientRect(), pw = Math.min(340, innerWidth - 24); pop.style.width = pw + 'px';
-  pop.style.left = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)) + 'px'; const below = r.bottom + 8 + pop.offsetHeight < innerHeight; pop.style.top = (below ? r.bottom + 8 : Math.max(8, r.top - pop.offsetHeight - 8)) + scrollY + 'px';
+  document.body.append(pop); const r = btn.getBoundingClientRect(), vw = document.documentElement.clientWidth, pw = Math.min(340, vw - 24), floor = innerHeight - bnavH(); pop.style.width = pw + 'px'; pop.style.maxHeight = Math.max(160, Math.min(420, Math.max(floor - r.bottom, r.top) - 16)) + 'px';
+  pop.style.left = Math.max(12, Math.min(vw - pw - 12, r.left + r.width / 2 - pw / 2)) + 'px'; const below = r.bottom + 8 + pop.offsetHeight < floor; pop.style.top = (below ? r.bottom + 8 : Math.max(8, r.top - pop.offsetHeight - 8)) + scrollY + 'px'; $('.kt-x', pop).focus({ preventScroll: true }); pop._from = btn;
 }
-function closeTerm() { if (pop) { pop.remove(); pop = null; } }
-document.addEventListener('click', e => { const b = e.target.closest('[data-gl]'); if (b) { e.preventDefault(); showTerm(b); return; } if (pop && (!e.target.closest('.kt-pop') || e.target.closest('.kt-x'))) closeTerm(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTerm(); });
+function closeTerm(back) { if (pop) { const b = pop._from; pop.remove(); pop = null; if (back && b && document.body.contains(b)) b.focus({ preventScroll: true }); } }
+const bnavH = () => { const b = $('#bnav'); if (!b || b.hidden) return 0; const r = b.getBoundingClientRect(); return getComputedStyle(b).display === 'none' ? 0 : Math.max(0, innerHeight - r.top); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-gl]'); if (b) { e.preventDefault(); showTerm(b); return; } if (pop && (!e.target.closest('.kt-pop') || e.target.closest('.kt-x'))) closeTerm(!!e.target.closest('.kt-x')); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop) closeTerm(true); });
 
 /* ---------- practice: multiple choice marks itself; written answers are checked against the mark scheme ---------- */
 const PR = () => store.get('bio.practice', {});
@@ -122,7 +123,7 @@ const words = s => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\
 function suggests(answer, point) { const a = new Set(words(answer).map(w => w.slice(0, 6))), p = words(point).map(w => w.slice(0, 6)); return p.length > 0 && p.filter(w => a.has(w)).length / p.length >= 0.5; }
 function qHtml(q, n) {
   const prev = PR()[q.id], T = TOPIC[q.topicId];
-  const head = `<div class="q-top"><p>${n != null ? `<b>${n}.</b> ` : ''}${esc(q.stem)}</p><i>${plural(q.max, 'mark')}</i></div><p class="hm-note" style="margin:-4px 0 8px">${T ? `Topic ${T.n} · ${esc(T.name || T.title)}` : ''}${q.tier === 'supplement' ? ' · Extended' : ''}${prev && prev.score != null ? ` · Last time: ${prev.score}/${q.max}` : ''}</p>`;
+  const head = `<div class="q-top"><p${n != null ? ' class="has-n"' : ''}>${n != null ? `<b>${n}.</b> ` : ''}${esc(q.stem)}</p><i>${plural(q.max, 'mark')}</i></div><p class="hm-note" style="margin:-4px 0 8px">${T ? `Topic ${T.n} · ${esc(T.name || T.title)}` : ''}${q.tier === 'supplement' ? ' · Extended' : ''}${prev && prev.score != null ? ` · Last time: ${prev.score}/${q.max}` : ''}</p>`;
   if (q.type === 'mcq') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="opts">${q.options.map(o => `<button type="button" data-bo="${esc(o.id)}">${esc(o.text)}</button>`).join('')}</div><div class="fb" hidden></div></div>`;
   if (q.type === 'numeric') return `<div class="q bq" data-bq="${esc(q.id)}">${head}<div class="wq-row"><input type="number" step="any" class="pr-select" aria-label="Your answer" data-bn><button type="button" class="btn small" data-bcheck>Check</button></div><div class="fb" hidden></div></div>`;
   return `<div class="q bq wq panel" data-bq="${esc(q.id)}">${head}<textarea rows="${q.max >= 4 ? 6 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer || '' : '')}</textarea><div class="wq-row"><button type="button" class="btn small" data-bmark>Check my answer</button><span class="wq-status" aria-live="polite"></span></div><div class="wq-result"></div></div>`;
@@ -261,10 +262,14 @@ function vTopic(t) {
 function vFilms() {
   document.title = 'Films · Fresh Biology';
   const ts = topics.filter(t => filmOf(t) || subFilms(t).length || lessonsOf(t).some(l => filmsOfLesson(l).length)), nSub = ts.reduce((a, t) => a + subFilms(t).length, 0);
-  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonsOf(t).reduce((b, l) => b + filmsOfLesson(l).length, 0), 0); return n ? `${nSub ? plural(nSub, 'subtopic video') + ', one for each syllabus subtopic so far, and ' : ''}${plural(n, 'short narrated film')} across the 21 syllabus topics. Only one plays at a time, the captions are real text and the full script is underneath.` : 'The films are on their way.'; })()}</p></header>${ts.map(t => `<section class="film-topic"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`)).join('')}</div></section>`).join('')}</div>`;
-  $$('[data-tfilm]', view).forEach(el => { const t = TOPIC[el.dataset.tfilm], f = filmOf(t), v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(el, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); });
-  $$('[data-lfilm]', view).forEach(el => { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(el, filmsOfLesson(BY[lid])[+k])); });
-  $$('[data-sfilm]', view).forEach(el => { const [tid, k] = el.dataset.sfilm.split('|'); cleanups.push(BioFilms.mount(el, subFilms(TOPIC[tid])[+k])); });
+  view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Films']])}<header class="page-head"><h1>Films</h1><p>${(() => { const n = ts.reduce((a, t) => a + (filmOf(t) ? 1 : 0) + lessonsOf(t).reduce((b, l) => b + filmsOfLesson(l).length, 0), 0); return n ? `${nSub ? plural(nSub, 'subtopic video') + ', one for each syllabus subtopic so far, and ' : ''}${plural(n, 'short narrated film')} across the 21 syllabus topics. Only one plays at a time, the captions are real text and the full script is underneath.` : 'The films are on their way.'; })()}</p></header>${ts.length > 3 ? `<div class="filterbar film-jump"><select class="pr-select" id="filmJump" aria-label="Jump to a topic's films"><option value="">Jump to a topic…</option>${ts.map(t => `<option value="${t.id}">Topic ${t.n} · ${esc(t.name)}</option>`).join('')}</select></div>` : ''}${ts.map(t => `<section class="film-topic" id="films-${t.id}"><h2><a href="#${t.id}">Topic ${t.n} · ${esc(t.name)}</a></h2>${subFilms(t).length ? `<h3 class="film-sub-h">Subtopic videos</h3><div class="films-grid film-subs">${subFilms(t).map((f, k) => `<div><div data-sfilm="${t.id}|${k}"></div><p class="hm-note" style="margin-top:8px">${f.lessonId && BY[f.lessonId] ? `<a href="#${f.lessonId}">Lesson: ${esc(BY[f.lessonId].title)}</a>` : ''}</p></div>`).join('')}</div><h3 class="film-sub-h">More films</h3>` : ''}<div class="films-grid">${filmOf(t) ? `<div><div data-tfilm="${t.id}"></div><p class="hm-note" style="margin-top:8px">The whole topic</p></div>` : ''}${lessonsOf(t).flatMap(l => filmsOfLesson(l).map((f, k) => `<div><div data-lfilm="${l.id}|${k}"></div><p class="hm-note" style="margin-top:8px"><a href="#${l.id}">${num(l)} ${esc(l.title)}</a></p></div>`)).join('')}</div></section>`).join('')}</div>`;
+  const mountOne = el => { if (el.dataset.on) return; el.dataset.on = '1';
+    if (el.dataset.tfilm) { const t = TOPIC[el.dataset.tfilm], f = filmOf(t), v = BioFilms.VOICED[t.id]; cleanups.push(BioFilms.mount(el, f, v ? { voice: v, base: `audio/${t.id}/` } : {})); }
+    else if (el.dataset.lfilm) { const [lid, k] = el.dataset.lfilm.split('|'); cleanups.push(BioFilms.mount(el, filmsOfLesson(BY[lid])[+k])); }
+    else { const [tid, k] = el.dataset.sfilm.split('|'); cleanups.push(BioFilms.mount(el, subFilms(TOPIC[tid])[+k])); } };
+  const all = $$('[data-tfilm], [data-lfilm], [data-sfilm]', view);
+  if (window.IntersectionObserver) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); mountOne(e.target); } }), { rootMargin: '900px 0px' }); all.forEach(el => io.observe(el)); cleanups.push(() => io.disconnect()); } else all.forEach(mountOne);
+  const pick = $('#filmJump'); if (pick) pick.addEventListener('change', () => { const sec = document.getElementById('films-' + pick.value); if (sec) { all.filter(el => sec.contains(el)).forEach(mountOne); requestAnimationFrame(() => sec.scrollIntoView({ block: 'start', behavior: 'instant' })); } });
 }
 
 // the Biology Lab: the 0610 practicals as interactive investigations
@@ -305,12 +310,18 @@ function deckWire(root, cards) {
   d.addEventListener('click', e => { if (e.target.closest('[data-flip]')) { $('.fc', d).classList.toggle('is-flip'); return; } const m = e.target.closest('[data-deckmove]'); if (m) { at = (at + +m.dataset.deckmove + cards.length) % cards.length; show(); } });
   show();
 }
-function tableHtml(tb) { return `<figure class="bio-table"><figcaption><b>${esc(tb.title)}</b>${tb.tier === 'supplement' ? ' <span class="code-chip ext">Extended</span>' : ''}</figcaption><div class="scroll"><table><thead><tr>${tb.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${withTerms(String(c), '', new Set())}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${tb.note ? `<p class="hm-note">${esc(tb.note)}</p>` : ''}</figure>`; }
+function tableHtml(tb) { return `<figure class="bio-table${tb.headers.length >= 3 ? ' is-wide' : ''}"><figcaption><b>${esc(tb.title)}</b>${tb.tier === 'supplement' ? ' <span class="code-chip ext">Extended</span>' : ''}</figcaption><div class="scroll"><table><thead><tr>${tb.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${tb.rows.map(r => `<tr>${r.map((c, i) => i ? `<td data-th="${esc(tb.headers[i] || '')}">${withTerms(String(c), '', new Set())}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${tb.note ? `<p class="hm-note">${esc(tb.note)}</p>` : ''}</figure>`; }
 function diagramHtml(dg, i) {
   const head = `<figcaption><b>${esc(dg.title)}</b>${dg.tier === 'supplement' ? ' <span class="code-chip ext">Extended</span>' : ''}<span>${esc(dg.caption || '')}</span></figcaption>`;
   if (dg.kind === 'gis') { let h = ''; try { h = renderLessonVisual('gis:' + dg.key); } catch (e) { } return h ? `<figure class="bio-fig gis-fig">${h}${head}</figure>` : ''; }
   if (dg.kind === 'parts') return `<figure class="bio-dgm parts-dgm">${head}<div class="parts">${(dg.items || []).map(([a, b], k) => `<div class="part" style="--k:${k}"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></figure>`;
   return `<figure class="bio-dgm"><canvas data-still="${i}" role="img" aria-label="${esc(dg.title)}: ${esc(dg.caption || '')}"></canvas>${head}</figure>`;
+}
+// a lesson's place in its topic, with previous and next, at the top of the sheet
+function pager(prev, next, nextT, t, k, n) {
+  const chev = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const side = (x, rel, label) => x ? `<a class="lp-${rel}" href="#${x.id}" rel="${rel}">${rel === 'prev' ? chev('M15 6l-6 6 6 6') : ''}<span><small>${esc(label)}</small>${esc(x.topicId ? num(x) + ' ' + x.title : 'Topic ' + x.n + ' ' + x.name)}</span>${rel === 'next' ? chev('M9 6l6 6-6 6') : ''}</a>` : `<span class="lp-${rel} is-off" aria-hidden="true"></span>`;
+  return `<nav class="lesson-pager" aria-label="Lessons in Topic ${t.n}">${side(prev, 'prev', 'Previous')}<a class="lp-mid" href="#${t.id}">${k >= 0 ? `Lesson ${k + 1} of ${n}` : 'Extended lesson'}<small>Topic ${t.n}</small></a>${side(next || nextT, 'next', next ? 'Next' : 'Next topic')}</nav>`;
 }
 function vLesson(l) {
   S = loadState(); S.last = l.id; saveState(S);
@@ -325,7 +336,7 @@ function vLesson(l) {
   const done = !!S.read[l.id], mods = modelsFor(l);
   let visual = ''; try { visual = l.visual ? renderLessonVisual(l.visual) : ''; } catch (e) { visual = ''; }
   view.innerHTML = `<div class="lecture" style="${hueOf(t)}"><aside class="rail side" aria-label="Lessons in this topic"><div class="rail-box panel"><h4>Topic ${t.n}</h4>${ls.map(x => `<a href="#${x.id}" class="${x === l ? 'is-on' : ''}${S.read[x.id] ? ' is-done' : ''}"><b>${num(x)}</b><span>${esc(x.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${t.id}" style="grid-template-columns:1fr">Topic ${t.n} overview</a><a href="#biology" style="grid-template-columns:1fr">All topics</a></div></aside>
-    <article class="sheet">${crumbs([['#biology', 'Biology'], ['#' + t.id, t.n + ' ' + t.name], ['', num(l)]])}
+    <article class="sheet">${crumbs([['#biology', 'Biology'], ['#' + t.id, t.n + ' ' + t.name], ['', num(l)]])}${pager(prev, next, nextT, t, k, ls.length)}${eligible(l) ? '' : `<p class="tier-note" role="note"><b>Extended lesson.</b> You are on the Core course, so this lesson is not in your list. <button type="button" class="chip" data-tier="extended">Switch to Extended</button></p>`}
     <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">0610 ${num(l)}</span>${l.tier === 'supplement' ? '<span class="code-chip ext">Extended</span>' : ''}${(l.refs || []).map(r => `<span class="code-chip">${esc(r)}</span>`).join('')}<span>${l.minutes + more.length * 2 || 5} min read</span><span>${plural(1 + secs.length + more.length, 'concept')}</span><span>${plural(qs.length, 'question')}</span>${first || lfilms.length ? `<span class="film-dot">${plural((first ? 1 : 0) + lfilms.length, 'film')}</span>` : ''}${objs.length ? `<span>${plural(objs.length, 'syllabus point')}</span>` : ''}${mods.length ? '<span class="live-dot">Live</span>' : ''}</div><h1>${esc(l.title)}</h1><div class="first-look"><span class="lbl">First look</span>${esc(l.summary && l.summary.length ? l.summary.join(' ') : l.body)}</div></header>
     <div class="sec-chips" role="group" aria-label="Jump to a section">${names.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(s)}</button>`).join('')}</div>
     ${first || lfilms.length ? '<div id="lessonFilm" class="lesson-films"></div>' : ''}${mods.map(m => `<div class="fig" data-fig="${m}"></div>`).join('')}
@@ -345,12 +356,14 @@ function vLesson(l) {
     ${lcards.length ? `<section class="block"><h2>Check yourself</h2><p class="sub">Say the answer out loud, then flip the card. Rate cards in <a href="#flashcards">Flashcards</a> to track your progress.</p>${deckHtml(lcards)}</section>` : ''}
     <section class="block"><h2>Your notes</h2><p class="sub">Private to this device.</p><textarea class="bio-notes" id="bioNotes" rows="4" aria-label="Your notes">${esc(S.notes[l.id] || '')}</textarea></section>
     <div class="done-row"><p>${done ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'}</p><button type="button" class="btn small${done ? ' ghost' : ''}" data-act="done">${done ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
-    <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>${num(prev)}</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>${num(next)}</small><b>${esc(next.title)}</b></a>` : nextT ? `<a href="#${nextT.id}"><small>Topic ${nextT.n}</small><b>${esc(nextT.name)}</b></a>` : '<span></span>'}</nav></article>
+    <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}" rel="prev"><small>Previous · ${num(prev)}</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}" rel="next"><small>Next · ${num(next)}</small><b>${esc(next.title)}</b></a>` : nextT ? `<a href="#${nextT.id}"><small>Next topic · ${nextT.n}</small><b>${esc(nextT.name)}</b></a>` : '<span></span>'}</nav></article>
     <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${names.map((s, i) => `<a href="#${l.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
   CUR = { l };
+  // the lesson list scrolls itself to this lesson, so "where am I" is visible straight away
+  requestAnimationFrame(() => { const on = $('.rail.side a.is-on', view), box = on && on.closest('.rail'); if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - box.clientHeight / 3); });
   if (first) mountFilm($('#lessonFilm'), t);
   lfilms.forEach(f => { const el = document.createElement('div'); $('#lessonFilm').append(el); cleanups.push(BioFilms.mount(el, f)); });
-  $$('[data-still]', view).forEach(cv => cleanups.push(BioFilms.still(cv, diags[+cv.dataset.still])));
+  $$('[data-still]', view).forEach(cv => { cv._scene = diags[+cv.dataset.still]; cleanups.push(BioFilms.still(cv, cv._scene)); });
   deckWire(view, lcards);
   $$('[data-fig]', view).forEach(el => Models.mount(el.dataset.fig, el));
   if ($('#lessonQs')) wirePractice($('#lessonQs'), id => qs.find(q => q.id === id));
@@ -363,13 +376,18 @@ function vPractice() {
   const P = Object.assign({ topic: '', type: '' }, store.get('bio.pr', {}));
   view.innerHTML = `<div class="page">${crumbs([['#biology', 'Biology'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Biology 0610</p><h1>Exam practice</h1><p>Every practice question, in one place. Multiple choice marks itself; written answers are checked against the mark scheme point by point. Anything you get wrong goes into your <a href="#mistakes">mistakes notebook</a>.</p></header>
     <div class="quiz-top pr-top"><select class="pr-select" id="prTopic" aria-label="Topic"><option value="">All topics</option>${topics.map(t => `<option value="${t.id}"${t.id === P.topic ? ' selected' : ''}>${t.n} · ${esc(t.name)}</option>`).join('')}</select><span class="seg" id="prType">${[['', 'All'], ['mcq', 'Multiple choice'], ['written', 'Written']].map(([v, n]) => `<button type="button" data-v="${v}" class="${v === P.type ? 'is-on' : ''}">${n}</button>`).join('')}</span><span class="quiz-score" id="prCount"></span>${tierSwitch()}</div>
-    <div class="quiz" id="prList"></div><div class="hm-row"><a class="chip" href="#exams">Mini mock papers ${ARROW}</a><a class="chip" href="#practicals">Practical skills ${ARROW}</a></div></div>`;
+    <div class="quiz" id="prList"></div><div class="hm-row pr-more-row"><button type="button" class="btn ghost small" id="prMore" hidden>Show more questions</button></div><div class="hm-row"><a class="chip" href="#exams">Mini mock papers ${ARROW}</a><a class="chip" href="#practicals">Practical skills ${ARROW}</a></div></div>`;
   const draw = () => { store.set('bio.pr', P); const list = questions.filter(q => eligible(q) && (!P.topic || q.topicId === P.topic) && (!P.type || (P.type === 'written' ? q.type !== 'mcq' : q.type === 'mcq'))), done = PR();
-    $('#prCount').innerHTML = `${list.length} questions · <b>${list.filter(q => done[q.id]).length}</b> answered`; $('#prList').innerHTML = list.map((q, i) => qHtml(q, i + 1)).join('') || '<p class="def-wait">No questions match.</p>'; };
+    $('#prCount').innerHTML = `${list.length} questions · <b>${list.filter(q => done[q.id]).length}</b> answered`; const host = $('#prList'); let shown = 0;
+    const more = () => { const next = list.slice(shown, shown + 25); host.insertAdjacentHTML('beforeend', next.map((q, i) => qHtml(q, shown + i + 1)).join('')); shown += next.length; const b = $('#prMore'); if (b) { b.hidden = shown >= list.length; b.textContent = `Show more questions (${list.length - shown} left)`; } };
+    host.innerHTML = list.length ? '' : '<p class="def-wait">No questions match.</p>'; more(); prMore = more; };
+  let prMore = () => { };
   $('#prTopic').addEventListener('change', e => { P.topic = e.target.value; draw(); });
   $('#prType').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; P.type = b.dataset.v; $$('#prType button').forEach(x => x.classList.toggle('is-on', x === b)); draw(); });
   wirePractice($('#prList'), id => questions.find(q => q.id === id));
   draw();
+  $('#prMore').addEventListener('click', () => prMore());
+  if (window.IntersectionObserver) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting) && !$('#prMore').hidden) prMore(); }, { rootMargin: '600px 0px' }); io.observe($('#prMore')); cleanups.push(() => io.disconnect()); }
 }
 
 const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -436,35 +454,166 @@ view.addEventListener('click', e => {
   const jump = e.target.closest('[data-jump]'); if (jump) { e.preventDefault(); const t = document.getElementById(jump.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
   const prt = e.target.closest('[data-prtopic]'); if (prt) store.set('bio.pr', { topic: prt.dataset.prtopic, type: '' });
   const fct = e.target.closest('[data-fctopic]'); if (fct) store.set('bio.fcstart', fct.dataset.fctopic);
-  const tier = e.target.closest('[data-tier]'); if (tier) { S = loadState(); S.prefs.tier = tier.dataset.tier; saveState(S); route(); return; }
+  const tier = e.target.closest('[data-tier]'); if (tier) { setTier(tier.dataset.tier); return; }
   const act = e.target.closest('[data-act="done"]'); if (act && CUR) { S = loadState(); const id = CUR.l.id; if (S.read[id]) delete S.read[id]; else S.read[id] = Date.now(); saveState(S); const on = !!S.read[id]; if (on) points(10, 'Revision lesson completed', 'lesson:' + id); act.textContent = on ? 'Done ✓ (undo)' : 'Mark as done'; act.classList.toggle('ghost', on); act.previousElementSibling.textContent = on ? 'You have finished this lesson.' : 'Read it, tried the questions, understood it?'; $$('.rail.side a').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.toggle('is-done', on); }); }
 });
 startEl.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
 /* ---------- router ---------- */
-function route() {
+// which part of the site a page belongs to, for the "you are here" marks in the bar, the phone tab bar and the menu
+function sectionOf(h) {
+  const k = h.split('/')[0];
+  if (!h || h === 'start' || h === 'enter') return 'start';
+  if (h === 'biology' || h === 'quick' || TOPIC[h] || BY[h]) return 'biology';
+  if (k === 'lab' || k === 'practicals') return 'lab';
+  return k === 'more' ? 'tools' : k;
+}
+const TAB_OF = { start: 'start', biology: 'biology', practice: 'practice', 'level-test': 'practice', flashcards: 'flashcards', lab: 'lab' };
+function markHere(h) {
+  const sec = sectionOf(h), tab = TAB_OF[sec] || 'menu';
+  $$('.bar .tool[data-tool]').forEach(a => { const on = a.dataset.tool === sec; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $$('#bnav [data-tool]').forEach(a => { const on = a.dataset.tool === tab; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  const mb = $('#bnav [data-menu]'); if (mb) mb.classList.toggle('is-on', tab === 'menu');
+  $$('#tabs [data-tier]').forEach(b => { const on = b.dataset.tier === S.prefs.tier; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); });
+}
+// Core or Extended, switched where you are: the page redraws for the new course and keeps its place
+function setTier(t) {
+  S = loadState(); if (S.prefs.tier === t) { markHere(decodeURIComponent(location.hash.slice(1))); return; }
+  S.prefs.tier = t; saveState(S); const y = scrollY; route({ keep: true }); window.scrollTo(0, Math.min(y, document.documentElement.scrollHeight - innerHeight));
+  toast(t === 'extended' ? 'Extended course: Core and Supplement content.' : 'Core course: Supplement content is hidden.');
+}
+let toastT = 0;
+function toast(msg) { let el = $('#bioToast'); if (!el) { el = document.createElement('div'); el.id = 'bioToast'; el.className = 'bio-toast'; el.setAttribute('role', 'status'); document.body.append(el); } el.textContent = msg; el.classList.add('is-on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('is-on'), 2600); }
+function route(o = {}) {
   let h = decodeURIComponent(location.hash.slice(1));
-  Models.clear(); BioLab.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
+  Models.clear(); BioLab.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm(); closeMenu(); closeZoom();
   if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
-  if (!h || h === 'start' || h === 'enter') return startShow();
   if (h.startsWith('tool/')) h = h.slice(5); if (h.startsWith('/')) h = h.slice(1);   // old Biology links such as #/practicals open the native pages
   if (h === 'models') h = 'simulations'; if (h === 'terms') h = 'definitions';
+  markHere(h);
+  if (!h || h === 'start' || h === 'enter') return startShow();
   startHide();
-  if (h === 'biology') vBoard(); else if (h === 'practice') vPractice(); else if (h === 'flashcards') vCards(); else if (h === 'definitions') vTerms(); else if (h === 'simulations') vModels(); else if (h === 'record') vRecord(); else if (h === 'level-test') vLevel(); else if (h === 'films') vFilms(); else if (h === 'lab') vLab(); else if (h.startsWith('lab/')) vLabOne(h.slice(4)); else if (h === 'tools' || h === 'more') vTools(); else if (TOOLNAMES.includes(h.split('/')[0])) vNative(h.split('/')[0], h.split('/').slice(1).join('/'));
+  if (h === 'biology') vBoard(); else if (h === 'quick') { vBoard(); const go = () => { const q = $('#quick'); if (q && location.hash === '#quick') q.scrollIntoView({ block: 'start', behavior: 'instant' }); }; requestAnimationFrame(go); if (quickLoad) quickLoad.then(() => requestAnimationFrame(go)); } else if (h === 'practice') vPractice(); else if (h === 'flashcards') vCards(); else if (h === 'definitions') vTerms(); else if (h === 'simulations') vModels(); else if (h === 'record') vRecord(); else if (h === 'level-test') vLevel(); else if (h === 'films') vFilms(); else if (h === 'lab') vLab(); else if (h.startsWith('lab/')) vLabOne(h.slice(4)); else if (h === 'tools' || h === 'more') vTools(); else if (TOOLNAMES.includes(h.split('/')[0])) vNative(h.split('/')[0], h.split('/').slice(1).join('/'));
   else if (TOPIC[h]) vTopic(TOPIC[h]); else if (BY[h]) vLesson(BY[h]); else vBoard();
-  $$('#tabs [data-tier]').forEach(a => a.classList.toggle('is-on', a.dataset.tier === S.prefs.tier));
-  $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('lab') ? 'lab' : h.split('/')[0])));
-  window.scrollTo(0, 0);
+  markHere(h); enhance(view);
+  if (!o.keep) { window.scrollTo({ top: 0, behavior: 'instant' }); if (booted) view.focus({ preventScroll: true }); }
 }
+let booted = false;
+
+/* ---------- the menu: everything in Biology, one tap away on every device ---------- */
+const MENU = [
+  ['Learn', [['#start', 'Biology home', 'start'], ['#biology', 'Topics and lessons', 'biology'], ['#quick', 'Quick revision notes', 'quick'], ['#films', 'Films and videos', 'films'], ['#simulations', 'Simulations', 'simulations'], ['#definitions', 'Definitions', 'definitions'], ['#level-test', 'Level Test', 'level-test']]],
+  ['Practise', [['#practice', 'Practice questions', 'practice'], ['#flashcards', 'Flashcards', 'flashcards'], ['#exams', 'Exam centre and mocks', 'exams'], ['#diagrams', 'Label the diagrams', 'diagrams'], ['#mistakes', 'Mistakes notebook', 'mistakes']]],
+  ['Practicals', [['#lab', 'Biology Lab', 'lab'], ['#practicals', 'Practicals library', 'practicals']]],
+  ['You', [['#record', 'Your record', 'record'], ['#progress', 'Progress', 'progress'], ['#planner', 'Study planner', 'planner'], ['#coverage', 'Syllabus coverage', 'coverage'], ['#settings', 'Settings', 'settings'], ['#tools', 'All tools', 'tools']]],
+];
+const MENU_ICO = { biology: '<path d="M4 5.5h6.5a2 2 0 0 1 2 2V20a1.5 1.5 0 0 0-1.5-1.5H4z"/><path d="M20 5.5h-6.5a2 2 0 0 0-2 2V20a1.5 1.5 0 0 1 1.5-1.5H20z"/>', practice: '<path d="M5 4.5h14v15H5z"/><path d="m8.5 12 2.2 2.2L15.5 9.5"/>', flashcards: '<rect x="6.5" y="4" width="13" height="10" rx="2"/><path d="M4.5 8v9a2 2 0 0 0 2 2h10"/>', films: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>', lab: '<ellipse cx="12" cy="15" rx="8" ry="3"/><path d="M4 15v1c0 1.7 3.6 3 8 3s8-1.3 8-3v-1"/><path d="M10 4h4M11 4v6M13 4v6"/>', record: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4h4M12 8v4l3 2"/>' };
+let menuEl = null, menuFrom = null;
+function menuHtml() {
+  S = loadState(); const h = decodeURIComponent(location.hash.slice(1)), sec = sectionOf(h), last = BY[S.last], here = k => (k === sec || k === h.split('/')[0]) && !(k === 'biology' && h === 'quick') || (k === 'quick' && h === 'quick');
+  const tiles = [['#biology', 'Topics', 'biology'], ['#practice', 'Practice', 'practice'], ['#flashcards', 'Flashcards', 'flashcards'], ['#films', 'Films', 'films'], ['#lab', 'Lab', 'lab'], ['#record', 'Record', 'record']];
+  return `<div class="bmenu-scrim" data-mclose></div><div class="bmenu-panel" role="document"><header class="bmenu-head"><h2 id="bmenuTitle">Fresh Biology</h2><button type="button" class="bmenu-x" data-mclose aria-label="Close the menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+    <div class="bmenu-body"><div class="search bmenu-search" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="mq" type="search" placeholder="Search lessons and definitions" autocomplete="off" enterkeyhint="search" aria-label="Search lessons and definitions" aria-controls="mres"></div><div class="bmenu-res" id="mres" hidden></div>
+    ${last ? `<a class="bmenu-cont" href="#${last.id}"><span class="kicker">Continue where you stopped</span><b>${num(last)} · ${esc(last.title)}</b>${ARROW}</a>` : `<a class="bmenu-cont" href="#level-test"><span class="kicker">New here?</span><b>Take the Level Test to find where to start</b>${ARROW}</a>`}
+    <div class="bmenu-tier"><span>Course</span><span class="seg" role="group" aria-label="Course: Core or Extended"><button type="button" data-tier="core" class="${extended() ? '' : 'is-on'}" aria-pressed="${!extended()}">Core</button><button type="button" data-tier="extended" class="${extended() ? 'is-on' : ''}" aria-pressed="${extended()}">Extended</button></span></div>
+    <div class="bmenu-tiles">${tiles.map(([href, n, k]) => `<a href="${href}"${here(k) ? ' class="is-on" aria-current="page"' : ''}>${ico(MENU_ICO[k])}<span>${n}</span></a>`).join('')}</div>
+    ${MENU.map(([g, items]) => `<section class="bmenu-group"><h3>${g}</h3><ul>${items.map(([href, n, k]) => `<li><a href="${href}"${here(k) ? ' class="is-on" aria-current="page"' : ''}>${esc(n)}</a></li>`).join('')}</ul></section>`).join('')}
+    <p class="bmenu-foot"><a href="../../">All Fresh subjects</a></p></div></div>`;
+}
+function openMenu(from) {
+  if (!menuEl) {
+    menuEl = document.createElement('div'); menuEl.id = 'bioMenu'; menuEl.className = 'bmenu'; menuEl.setAttribute('role', 'dialog'); menuEl.setAttribute('aria-modal', 'true'); menuEl.setAttribute('aria-labelledby', 'bmenuTitle'); menuEl.hidden = true; document.body.append(menuEl);
+    menuEl.addEventListener('click', e => {
+      if (e.target.closest('[data-mclose]')) { closeMenu(true); return; }
+      const t = e.target.closest('[data-tier]'); if (t) { setTier(t.dataset.tier); $$('.bmenu-tier [data-tier]', menuEl).forEach(b => { const on = b.dataset.tier === t.dataset.tier; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on); }); return; }
+      const a = e.target.closest('a[href]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); closeMenu(); if (a.getAttribute('href') === '#quick') { const q = $('#quick'); if (q) q.scrollIntoView({ block: 'start', behavior: 'instant' }); } }
+    });
+    menuEl.addEventListener('input', e => { if (e.target.id === 'mq') runSearch(e.target, $('#mres', menuEl)); });
+    menuEl.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); return; }
+      if (e.key === 'Enter' && e.target.id === 'mq') { const a = $('#mres a', menuEl); if (a) { e.preventDefault(); location.hash = a.getAttribute('href'); } return; }
+      if (e.key === 'Tab') { const f = $$('a[href], button, input', menuEl).filter(x => x.offsetParent !== null); if (!f.length) return; const first = f[0], lastF = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastF.focus(); } else if (!e.shiftKey && document.activeElement === lastF) { e.preventDefault(); first.focus(); } }
+    });
+  }
+  menuFrom = from || document.activeElement; menuEl.innerHTML = menuHtml(); menuEl.hidden = false;
+  document.documentElement.classList.add('menu-open'); $$('[data-menu], #menuBtn').forEach(b => b.setAttribute('aria-expanded', 'true'));
+  requestAnimationFrame(() => { menuEl.classList.add('is-in'); const cur = $('.bmenu-panel [aria-current]', menuEl); (matchMedia('(pointer: fine)').matches ? $('#mq', menuEl) : $('.bmenu-x', menuEl)).focus({ preventScroll: true }); if (cur && cur.scrollIntoView && !matchMedia('(pointer: fine)').matches) cur.scrollIntoView({ block: 'nearest' }); });
+}
+function closeMenu(back) {
+  if (!menuEl || menuEl.hidden) return; menuEl.classList.remove('is-in'); menuEl.hidden = true; document.documentElement.classList.remove('menu-open');
+  $$('[data-menu], #menuBtn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+  if (back && menuFrom && document.body.contains(menuFrom)) menuFrom.focus({ preventScroll: true });
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-menu], #menuBtn'); if (b) { e.preventDefault(); if (menuEl && !menuEl.hidden) closeMenu(true); else openMenu(b); } });
+document.addEventListener('click', e => { const s = e.target.closest('[data-skip]'); if (s) { e.preventDefault(); const v = startEl.hidden ? view : startEl; if (v === startEl) startEl.setAttribute('tabindex', '-1'); v.focus(); } });
+
+/* ---------- labelled diagrams: they fit the screen, and tap to enlarge (zoom and pan) ---------- */
+let zoomEl = null, zoomStop = null;
+function enhance(root) {
+  for (const w of $$('.gis-diagram-wrap', root)) {
+    if (w.closest('.bt-thumb, a, .zoom-in') || w.dataset.zoom) continue; w.dataset.zoom = '1';
+    const fig = w.parentElement; fig.classList.add('has-zoom');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'zoom-btn'; b.dataset.zoomOpen = ''; b.innerHTML = `${ico('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/>')}<span>Enlarge</span>`;
+    const svg = $('svg', w); b.setAttribute('aria-label', 'Enlarge the diagram' + (svg && svg.getAttribute('aria-label') ? ': ' + svg.getAttribute('aria-label').split('.')[0] : ''));
+    w.before(b); b._target = w;
+  }
+  for (const cv of $$('canvas[data-still]', root)) {
+    if (cv.dataset.zoom) continue; cv.dataset.zoom = '1'; const fig = cv.closest('figure'); if (!fig) continue; fig.classList.add('has-zoom');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'zoom-btn'; b.dataset.zoomOpen = ''; b.innerHTML = `${ico('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/>')}<span>Enlarge</span>`;
+    b.setAttribute('aria-label', 'Enlarge the diagram: ' + ((cv._scene && cv._scene.title) || '')); cv.before(b); b._target = cv;
+  }
+}
+function openZoom(btn) {
+  const src = btn._target; if (!src) return; closeZoom();
+  const isCanvas = src.tagName === 'CANVAS', title = isCanvas ? ((src._scene && src._scene.title) || 'Diagram') : (($('svg', src) || src).getAttribute('aria-label') || 'Diagram').split('. ')[0];
+  zoomEl = document.createElement('div'); zoomEl.className = 'zoom-in'; zoomEl.setAttribute('role', 'dialog'); zoomEl.setAttribute('aria-modal', 'true'); zoomEl.setAttribute('aria-label', 'Enlarged diagram: ' + title);
+  zoomEl.innerHTML = `<header><b>${esc(title)}</b><span class="zoom-ctl" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="0" class="zoom-pct" aria-label="Fit to the screen">Fit</button><button type="button" data-z="1" aria-label="Zoom in">+</button></span><button type="button" class="zoom-x" data-zclose aria-label="Close the enlarged diagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div class="zoom-stage" tabindex="0" aria-label="Diagram. Drag or scroll to move around; pinch, double-tap or use + and − to zoom."><div class="zoom-box"></div></div><p class="zoom-hint">Pinch or use + and − to zoom. Drag to move around. ${src.closest('.bt-dfig.is-quiz') ? 'Tap a label number to answer it.' : ''}</p>`;
+  document.body.append(zoomEl); document.documentElement.classList.add('zoom-open');
+  const stage = $('.zoom-stage', zoomEl), box = $('.zoom-box', zoomEl), fitW = () => stage.clientWidth - 24;
+  let k = 1, clone = null, mo = null;
+  const base = () => isCanvas ? Math.max(fitW(), 320) : Math.max(fitW(), 320);
+  const apply = (keepCenter) => { const cx = (stage.scrollLeft + stage.clientWidth / 2) / Math.max(1, box.offsetWidth), cy = (stage.scrollTop + stage.clientHeight / 2) / Math.max(1, box.offsetHeight); box.style.width = Math.round(base() * k) + 'px'; $('.zoom-pct', zoomEl).textContent = k === 1 ? 'Fit' : Math.round(k * 100) + '%'; if (keepCenter) { stage.scrollLeft = cx * box.offsetWidth - stage.clientWidth / 2; stage.scrollTop = cy * box.offsetHeight - stage.clientHeight / 2; } };
+  if (isCanvas) { const cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', src.getAttribute('aria-label') || title); box.append(cv); box.classList.add('is-canvas'); apply(); zoomStop = BioFilms.still(cv, src._scene); }
+  else {
+    const sync = () => { const c = src.cloneNode(true); c.removeAttribute('style'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id')); if (clone) clone.replaceWith(c); else box.append(c); clone = c; };
+    sync(); mo = new MutationObserver(sync); mo.observe(src, { subtree: true, childList: true, attributes: true, characterData: true }); apply();
+    // a label tapped in the enlarged copy answers it in the real diagram
+    box.addEventListener('click', e => { const g = e.target.closest('.bt-gl'); if (!g) return; const real = $$('.bt-gl', src)[+g.dataset.i]; if (!real) return; closeZoom(); real.dispatchEvent(new MouseEvent('click', { bubbles: true })); });
+  }
+  const zoomBy = (d, keep = true) => { const steps = [1, 1.5, 2, 3, 4]; let i = steps.findIndex(s => s >= k - 0.01); i = d === 0 ? 0 : Math.max(0, Math.min(steps.length - 1, i + d)); k = steps[i]; apply(keep); };
+  zoomEl.addEventListener('click', e => { if (e.target.closest('[data-zclose]')) { closeZoom(true); return; } const z = e.target.closest('[data-z]'); if (z) zoomBy(+z.dataset.z); });
+  stage.addEventListener('dblclick', e => { e.preventDefault(); zoomBy(k >= 2 ? 0 : 1); });
+  stage.addEventListener('wheel', e => { if (!e.ctrlKey) return; e.preventDefault(); zoomBy(e.deltaY < 0 ? 1 : -1); }, { passive: false });
+  // two-finger pinch inside the stage (the page itself is not zoomed)
+  let pinch = null; const pts = new Map();
+  stage.addEventListener('pointerdown', e => { pts.set(e.pointerId, e); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), k }; } else if (e.pointerType === 'mouse') { pinch = null; stage._drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; } });
+  stage.addEventListener('pointermove', e => { if (stage._drag && e.pointerType === 'mouse' && e.buttons) { stage.scrollLeft = stage._drag.l - (e.clientX - stage._drag.x); stage.scrollTop = stage._drag.t - (e.clientY - stage._drag.y); return; } if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e); if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); k = Math.max(1, Math.min(4, pinch.k * d / pinch.d)); apply(true); } });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; stage._drag = null; };
+  stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up); stage.addEventListener('pointerleave', up);
+  zoomEl.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeZoom(true); } else if (e.key === '+' || e.key === '=') zoomBy(1); else if (e.key === '-') zoomBy(-1); else if (e.key === 'Tab') { const f = $$('button, [tabindex="0"]', zoomEl); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } });
+  const onResize = () => apply(); addEventListener('resize', onResize);
+  zoomEl._done = () => { if (mo) mo.disconnect(); removeEventListener('resize', onResize); if (zoomStop) { try { zoomStop(); } catch (e) { } zoomStop = null; } };
+  // small screens open the copy big enough to read the labels (about 760px wide), centred
+  const want = 760 / base(); if (want > 1.2) { k = [1.5, 2, 3].find(x => x >= want - 0.15) || 3; apply(); stage.scrollLeft = (box.offsetWidth - stage.clientWidth) / 2 + 12; }
+  zoomEl._from = btn; $('.zoom-x', zoomEl).focus({ preventScroll: true });
+}
+function closeZoom(back) { if (!zoomEl) return; const from = zoomEl._from; zoomEl._done(); zoomEl.remove(); zoomEl = null; document.documentElement.classList.remove('zoom-open'); if (back && from && document.body.contains(from)) from.focus({ preventScroll: true }); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-zoom-open]'); if (b) { e.preventDefault(); openZoom(b); return; }
+  // in a lesson, tapping the diagram itself on a small screen also enlarges it
+  const f = e.target.closest('.sheet .has-zoom'); if (f && innerWidth < 700 && !e.target.closest('button, a, input, select')) { const z = $('[data-zoom-open]', f); if (z) openZoom(z); }
+});
 
 /* ---------- search: lessons, topics and key terms ---------- */
-const SEARCH = [...topics.map(t => ({ href: '#' + t.id, b: 'Topic ' + t.n, t: t.name + ' ' + t.title, k: 0 })), ...lessons.map(l => ({ href: '#' + l.id, b: 'Topic ' + TOPIC[l.topicId].n, t: l.title, k: 0, l })), ...GL.map(g => ({ href: '#' + g.topicId, b: 'Term', t: g.term + ': ' + g.definition, k: 1, l: g }))].map(x => ({ ...x, hay: x.t.toLowerCase() }));
+const SEARCH = [...topics.map(t => ({ href: '#' + t.id, b: 'Topic ' + t.n, t: t.name + ' ' + t.title, k: 0 })), ...lessons.map(l => ({ href: '#' + l.id, b: 'Lesson ' + TOPIC[l.topicId].n, t: l.title, k: 0, l })), ...[['#films', 'Films'], ['#lab', 'Biology Lab practicals'], ['#practice', 'Practice questions'], ['#flashcards', 'Flashcards'], ['#simulations', 'Simulations'], ['#exams', 'Exam centre mock papers'], ['#diagrams', 'Diagrams labelling'], ['#record', 'Your record progress'], ['#planner', 'Study planner'], ['#settings', 'Settings'], ['#quick', 'Quick revision notes'], ['#level-test', 'Level Test']].map(([href, t]) => ({ href, b: 'Page', t, k: 0 })), ...GL.map(g => ({ href: '#' + g.topicId, b: 'Term', t: g.term + ': ' + g.definition, k: 1, l: g }))].map(x => ({ ...x, hay: x.t.toLowerCase() }));
 const qIn = $('#q'), resEl = $('#results');
 function closeSearch() { resEl.hidden = true; resEl.innerHTML = ''; }
-function search() { const toks = qIn.value.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return closeSearch(); const out = SEARCH.filter(x => (!x.l || eligible(x.l)) && toks.every(t => x.hay.includes(t))).sort((a, b) => a.k - b.k).slice(0, 12); resEl.hidden = false; resEl.innerHTML = out.length ? out.map((x, i) => `<a href="${x.href}" class="${i ? '' : 'is-on'}"><b>${esc(x.b)}</b><span>${esc(x.t.length > 110 ? x.t.slice(0, 110) + '…' : x.t)}</span></a>`).join('') : '<div class="none">Nothing matches. Try one word, such as “osmosis” or “enzyme”.</div>'; }
+// lessons first, then topics, then definitions; a word at the start of a title ranks above one inside it
+function runSearch(inp, res) { const toks = inp.value.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) { res.hidden = true; res.innerHTML = ''; return; } const score = x => x.k * 10 + (x.hay.startsWith(toks[0]) ? 0 : 2) + (x.l && x.l.topicId && !x.l.term ? 0 : 1); const out = SEARCH.filter(x => (!x.l || eligible(x.l)) && toks.every(t => x.hay.includes(t))).sort((a, b) => score(a) - score(b)).slice(0, 12); res.hidden = false; res.innerHTML = out.length ? out.map((x, i) => `<a href="${x.href}" class="${i ? '' : 'is-on'}"><b>${esc(x.b)}</b><span>${esc(x.t.length > 110 ? x.t.slice(0, 110) + '…' : x.t)}</span></a>`).join('') : '<div class="none">Nothing matches. Try one word, such as “osmosis” or “enzyme”.</div>'; }
+function search() { runSearch(qIn, resEl); }
 qIn.addEventListener('input', search); qIn.addEventListener('focus', search);
 qIn.addEventListener('keydown', e => { if (e.key === 'Escape') { qIn.value = ''; closeSearch(); qIn.blur(); } if (e.key === 'Enter') { const a = $('a', resEl); if (a) { location.hash = a.getAttribute('href'); qIn.value = ''; closeSearch(); qIn.blur(); } } });
-resEl.addEventListener('click', () => { qIn.value = ''; setTimeout(closeSearch, 0); });
+resEl.addEventListener('click', () => { qIn.value = ''; setTimeout(closeSearch, 0); qIn.blur(); });
 document.addEventListener('click', e => { if (!e.target.closest('.search')) closeSearch(); });
 document.addEventListener('keydown', e => { if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !bar.hidden) { e.preventDefault(); qIn.focus(); } });
 
@@ -491,8 +640,12 @@ await Promise.all([fetch('site/extra/syllabus.json?v=2').then(r => r.ok ? r.json
 mergeExtra();
 try { const m = await import('./tools.js?v=4'); TOOLS = m.createTools({ view, $, $$, esc, crumbs, plural, ARROW, TICK, topics, lessons, questions, glossary, papers, TOPIC, BY, num, hueOf, eligible, extended, loadState, saveState, qHtml, wirePractice, record, points, syllabus: SYLLABUS, subtopics: SUBTOPICS, cardList, coverage, BioLab }); } catch (e) { console.warn('tools not loaded', e); }
 stagePick();
-$('#tabs').innerHTML = `<a href="#biology" data-tier="core" style="--hue:var(--ch0)">Core</a><a href="#biology" data-tier="extended" style="--hue:var(--ch2)">Extended</a>`;
-document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-tier], #stagePick [data-tier]'); if (!t) return; S = loadState(); S.prefs.tier = t.dataset.tier; saveState(S); if (location.hash === '#biology') { e.preventDefault(); route(); } });
-addEventListener('hashchange', route); route();
+$('#tabs').innerHTML = `<button type="button" data-tier="core" style="--hue:var(--ch0)" title="Core: Papers 1 and 3">Core</button><button type="button" data-tier="extended" style="--hue:var(--ch2)" title="Extended: Papers 2 and 4, with the Supplement">Extended</button>`;
+document.addEventListener('click', e => { const t = e.target.closest('#tabs [data-tier]'); if (t) { setTier(t.dataset.tier); return; } const s = e.target.closest('#stagePick [data-tier]'); if (!s) return; S = loadState(); S.prefs.tier = s.dataset.tier; saveState(S); if (location.hash === '#biology') { e.preventDefault(); route(); } });
+// sticky parts of the pages sit under the bar when it is sticky (tablets and computers) and at the top when it is not (phones)
+const barSize = () => { const st = !bar.hidden && getComputedStyle(bar).position === 'sticky'; document.documentElement.style.setProperty('--bar', st ? Math.round(bar.getBoundingClientRect().height) + 'px' : '0px'); };
+if (window.ResizeObserver) new ResizeObserver(barSize).observe(bar); addEventListener('resize', barSize);
+$('#bnav').hidden = false;
+addEventListener('hashchange', () => route()); route(); booted = true; barSize();
 dispatchEvent(new Event('fresh-science-ready'));
 window.BIO = { OFFICIAL, TOPIC, BY, num, modelsFor, cardList, papers };

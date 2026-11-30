@@ -1,11 +1,13 @@
 /* Blueprint revise: flashcards (FreshCards), quick notes for every syllabus subtopic, the glossary, RM Revise's memory
    hooks, and the search index used by the search palette and page. */
-import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, edTag, lessonsNow, sheetNo, subtopicsNow, cardsNow, filmsNow, glossNow, mcqNow, writtenNow, points, idCmp, paperOf } from './core.js?v=4';
-import { cleanups, crumbs, head, rich, unitChip, FIG, techFigHtml, figTitle } from './ui.js?v=4';
-import { mockSearch } from './mock.js?v=4';
+import { $, $$, esc, plural, ARROW, store, KEYS, D, UNITS, UNIT, EDITIONS, ed, inEd, edTag, lessonsNow, sheetNo, subtopicsNow, cardsNow, filmsNow, glossNow, mcqNow, writtenNow, points, idCmp, paperOf } from './core.js?v=5';
+import { cleanups, crumbs, head, rich, unitChip, FIG, techFigHtml, figTitle } from './ui.js?v=5';
+import { mockSearch } from './mock.js?v=5';
 
 let V = null;
 const crumbR = t => crumbs([['#revise', 'Revise'], ['', t]]);
+// long lists draw only what is on screen (content-visibility), so a jump lands at once and is checked again once the rows around it are drawn
+const jump = t => { t.scrollIntoView({ block: 'start' }); requestAnimationFrame(() => requestAnimationFrame(() => { if (t.isConnected) t.scrollIntoView({ block: 'start' }); })); };
 export function vRevise(view, sub, arg) {
   V = view;
   if (sub === 'cards' || sub === 'flashcards') return vCards(arg);
@@ -65,8 +67,8 @@ function vNotes(arg) {
     ${N.length ? `<div class="notes-wrap"><nav class="notes-index" aria-label="Subtopics">${UNITS.map(u => { const ns = N.filter(n => n.unit === u.key); return ns.length ? `<p>${u.n} · ${esc(u.short)}</p>${ns.map(n => `<a href="#revise/notes/${esc(n.id)}" data-note="${esc(n.id)}"><span>${esc(n.id)}</span>${esc(n.title)}</a>`).join('')}` : ''; }).join('')}</nav>
     <div class="notes-list">${N.map(n => { const terms = new Set((n.terms || []).map(t => String(t).toLowerCase())); return `<article class="qnote" id="qn-${esc(n.id)}" style="--hue:${UNIT[n.unit].hue}"><header><span class="qn-id">${esc(n.id)}</span><h2>${esc(n.title)}</h2>${n.only ? edTag({ editions: [n.only] }) : ''}</header><ul>${(n.points || []).map(p => `<li>${rich(p, { kw: terms, seenKw: new Set(), seenGl: new Set() })}</li>`).join('')}</ul>${FIG.quick[n.id] ? techFigHtml(FIG.quick[n.id], { small: true }) : ''}${n.watch ? `<p class="qn-watch"><b>Watch out</b> ${esc(n.watch)}</p>` : ''}${n.lessons.length ? `<p class="qn-ls">Lessons: ${n.lessons.map(l => `<a href="#${esc(l.id)}">${sheetNo(l)} ${esc(l.title)}</a>`).join(' · ')}</p>` : ''}</article>`; }).join('')}</div></div>`
       : '<div class="empty-sheet"><b>The quick notes arrive with the lessons.</b><p>Each unit adds a block of exam-ready points for every syllabus subtopic.</p></div>'}</div>`;
-  if (arg) { const t = document.getElementById('qn-' + arg); if (t) requestAnimationFrame(() => { t.scrollIntoView({ block: 'start' }); t.classList.add('is-flash'); }); }
-  V.querySelector('.page').addEventListener('click', e => { const a = e.target.closest('[data-note]'); if (!a) return; e.preventDefault(); const t = document.getElementById('qn-' + a.dataset.note); if (t) { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); t.classList.remove('is-flash'); void t.offsetWidth; t.classList.add('is-flash'); try { history.replaceState(null, '', '#revise/notes/' + a.dataset.note); } catch (er) { } } });
+  if (arg) { const t = document.getElementById('qn-' + arg); if (t) requestAnimationFrame(() => { jump(t); t.classList.add('is-flash'); }); }
+  V.querySelector('.page').addEventListener('click', e => { const a = e.target.closest('[data-note]'); if (!a) return; e.preventDefault(); const t = document.getElementById('qn-' + a.dataset.note); if (t) { jump(t); t.classList.remove('is-flash'); void t.offsetWidth; t.classList.add('is-flash'); try { history.replaceState(null, '', '#revise/notes/' + a.dataset.note); } catch (er) { } } });
 }
 
 /* ---------- glossary ---------- */
@@ -81,7 +83,7 @@ function vGlossary(arg) {
   f.addEventListener('input', apply); u.addEventListener('change', apply);
   if (arg) { const g = D.gByKey.get(arg.toLowerCase()); f.value = g ? g.term : arg; }
   apply();
-  $('.az', V).addEventListener('click', e => { const a = e.target.closest('[data-az]'); if (!a) return; e.preventDefault(); const t = $(`.g-item[data-l="${a.dataset.az}"]:not([hidden])`, V); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('.az', V).addEventListener('click', e => { const a = e.target.closest('[data-az]'); if (!a) return; e.preventDefault(); const t = $(`.g-item[data-l="${a.dataset.az}"]:not([hidden])`, V); if (t) jump(t); });
 }
 
 /* ---------- memory hooks (RM Revise) ---------- */

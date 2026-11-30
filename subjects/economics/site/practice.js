@@ -1,49 +1,129 @@
 /* EcBiz Economics: exam practice inside the study site, marked on this device by the Economics workspace's own
-   local AI (trained-marker.js and marking-model-cache.js, loaded unchanged). The model is downloaded once
-   (about 506 MiB) into the browser cache and shared with the Economics workspace. */
+   local AI (trained-marker.js and marking-model-cache.js). The model is downloaded once (about 530 MB) into the
+   browser cache, in parts, and shared with the Economics workspace. Before anything is downloaded the panel checks
+   this device (WebAssembly SIMD, WebGPU, memory, free storage) and says plainly when the AI cannot run here; the
+   download can be cancelled and resumes from the parts already saved. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('trained-marker.js?v=20', BASE).href, CACHE = new URL('marking-model-cache.js?v=1', BASE).href;
+  const MARKER = new URL('trained-marker.js?v=21', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-  let state = 'checking', note = '', marker = null, queue = Promise.resolve();
+  const READY = 'The marker is ready. Your answers stay on this device.';
+  let state = 'checking', note = '', marker = null, cacheModule = null, queue = Promise.resolve();
+  let device = null, stored = { parts: 0, bytes: 0 }, progress = null, controller = null, lastError = null;
   const subs = new Set(), emit = () => subs.forEach(f => { try { f(state, note); } catch (e) { } });
   const set = (s, n = '') => { state = s; note = n; emit(); };
-  const supported = () => !!(window.WebAssembly && typeof Worker === 'function' && window.caches);
-  async function check() {
-    if (!supported()) return set('unsupported', 'This browser can’t run the on-device marker. Try Chrome or Edge on a laptop.');
-    try { const m = await import(CACHE); set(await m.hasCachedEconomicsModel() ? 'downloaded' : 'missing'); } catch (e) { set('missing'); }
-  }
+  const getCache = async () => cacheModule || (cacheModule = await import(CACHE));
   const getMarker = async () => marker || (marker = await import(MARKER));
+  const MB = b => Math.round((b || 0) / 1e6);
+  async function check() {
+    if (!(window.WebAssembly && typeof Worker === 'function')) return set('unsupported', 'This browser can’t run the on-device marker. Update it, or use a current Chrome, Edge, Firefox or Safari.');
+    try {
+      const m = await getCache();
+      const [d, s] = await Promise.all([m.assessEconomicsDevice(), m.cachedEconomicsParts()]);
+      device = d; stored = s;
+      if (marker && marker.isModelReady && marker.isModelReady()) return set('ready', READY);
+      if (state === 'loading') return emit();
+      if (d.verdict === 'no' && !d.cached) return set('unsupported', d.reasons.join(' '));
+      set(d.cached ? 'downloaded' : s.parts ? 'partial' : 'missing');
+    } catch (e) { set('missing'); }
+  }
   function enqueue(job) { const p = queue.then(job); queue = p.catch(() => { }); return p; }
   function download() {
-    if (state === 'loading' || state === 'ready' || state === 'unsupported') return Promise.resolve();
+    if (state === 'loading' || state === 'ready' || state === 'unsupported' || state === 'checking') return Promise.resolve();
+    controller = typeof AbortController === 'function' ? new AbortController() : null; lastError = null;
+    progress = { phase: 'start', loaded: stored.bytes, total: 0 };
     set('loading', 'Preparing download…');
-    return enqueue(async () => { const m = await getMarker(); await m.evaluate(null, '', msg => set('loading', msg)); }).then(() => set('ready', 'The marker is ready. Your answers stay on this device.'), e => set('error', (e && e.message) || 'The download stopped. Check your connection and try again.'));
+    let release = () => { };
+    return enqueue(async () => {
+      const c = await getCache();
+      release = c.keepScreenAwake();
+      c.askToKeepStorage();   // asks the browser not to clear the model when space runs low (user-started only)
+      const m = await getMarker();
+      await m.prepare({
+        signal: controller && controller.signal, backend: device && device.backend, label: device && device.label,
+        report: msg => { if (state === 'loading') { note = msg; emit(); } },
+        onProgress: p => { progress = p; emit(); }
+      });
+    }).then(() => { progress = null; set('ready', READY + (backendNote() ? ' ' + backendNote() : '')); }, e => {
+      progress = null; lastError = e;
+      const kind = e && e.kind;
+      state = 'error';
+      return check().then(() => {
+        if (kind === 'cancelled') return set(stored.parts ? 'partial' : 'missing', 'Download paused. ' + MB(stored.bytes) + ' MB is saved and it resumes from there.');
+        set('error', (e && e.message) || 'The download stopped. Check your connection and try again.');
+      });
+    }).finally(() => { release(); controller = null; emit(); });
   }
+  function cancel() { if (controller) controller.abort(); }
+  function remove() {
+    if (state === 'loading') return Promise.resolve();
+    return enqueue(async () => { const m = await getMarker(); await m.removeModel(); }).catch(() => { }).then(() => { state = 'missing'; lastError = null; return check(); }).then(() => { if (state === 'missing') set('missing', 'The downloaded model was removed from this browser.'); });
+  }
+  const backendNote = () => { const b = marker && marker.modelBackend && marker.modelBackend(); return b === 'webgpu' ? 'It is using the graphics chip.' : b === 'wasm' ? 'It is using the processor, so marking can take a minute or two.' : ''; };
+  // a phone can suspend a background download; when the page is back, carry on from the saved parts
+  function resumeIfDropped() { if (document.visibilityState === 'visible' && state === 'error' && lastError && lastError.kind === 'network' && navigator.onLine !== false) download(); }
+  document.addEventListener('visibilitychange', resumeIfDropped);
+  window.addEventListener('online', resumeIfDropped);
   // question shape used by the Economics workspace: { prompt, marks, context, scheme, note }
   function mark(q, answer, report) {
     const question = { prompt: q.q, marks: q.marks, context: q.case || '', scheme: q.scheme, note: q.note };
-    return enqueue(async () => { const m = await getMarker(); if (state !== 'ready') set('loading', 'Loading the marker…'); const r = await m.evaluate(question, answer, msg => { report && report(msg); if (state !== 'ready') set('loading', msg); }); if (state !== 'ready') set('ready', 'The marker is ready. Your answers stay on this device.'); return r; });
+    return enqueue(async () => {
+      const m = await getMarker(); if (state !== 'ready') set('loading', 'Loading the marker…');
+      if (!m.isModelReady()) await m.prepare({ backend: device && device.backend, label: device && device.label, report: msg => { report && report(msg); if (state !== 'ready') set('loading', msg); } });
+      // watchdog: if the model stops reporting for 10 minutes (a stuck GPU or a frozen worker), free it so the next try reloads
+      let timer, fail; const idle = new Promise((resolve, reject) => { fail = reject; });
+      const arm = () => { clearTimeout(timer); timer = setTimeout(() => fail(new Error('The local AI stopped responding, so it was unloaded. Try marking again.')), 600000); };
+      arm();
+      const work = m.evaluate(question, answer, msg => { arm(); report && report(msg); if (state !== 'ready') set('loading', msg); });
+      let r;
+      try { r = await Promise.race([work, idle]); }
+      catch (e) { if (/stopped responding/.test(e.message)) { m.unload().catch(() => { }); state = 'downloaded'; check(); } throw e; }
+      finally { clearTimeout(timer); }
+      if (state !== 'ready') set('ready', READY); return r;
+    }).catch(e => { if (state === 'loading' && !(marker && marker.isModelReady())) { state = 'downloaded'; check(); } throw e; });
   }
 
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
-      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div></div>
-      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><small>About 506 MiB. Download once per browser.</small></div></section>`;
+      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small></div>
+      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><small data-ai-size>About 530 MB. Download once per browser.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return;
-    const T = { checking: 'Checking this browser…', missing: 'Download the local AI to mark written answers', downloaded: 'Local AI downloaded', loading: 'Downloading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available here' }[state];
+    const warn = device && device.verdict === 'warn';
+    const T = { checking: 'Checking this browser…', missing: 'Download the local AI to mark written answers', partial: 'The download is part done', downloaded: 'Local AI downloaded', loading: progress && progress.phase === 'download' ? 'Downloading the local AI…' : 'Loading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available on ' + ((device && device.label) || 'this device') }[state];
     card.querySelector('[data-ai-title]').textContent = T;
-    card.querySelector('[data-ai-note]').textContent = note || (state === 'downloaded' ? 'It is saved in this browser and loads when you mark your first answer.' : 'Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.');
-    const btn = card.querySelector('[data-ai-download]'); btn.hidden = !['missing', 'error', 'downloaded'].includes(state); btn.textContent = state === 'error' ? 'Try again' : state === 'downloaded' ? 'Load it now' : 'Download local AI';
-    card.dataset.state = state; const bar = card.querySelector('.ai-bar'), m = /part (\d+) of (\d+)/.exec(note); bar.hidden = state !== 'loading'; bar.firstChild.style.width = m ? Math.round(+m[1] / +m[2] * 100) + '%' : '100%'; bar.classList.toggle('is-busy', !m);
+    const intro = state === 'downloaded' ? 'It is saved in this browser and loads when you mark your first answer.' : state === 'partial' ? MB(stored.bytes) + ' MB is already saved; the rest downloads from where it stopped.' : 'Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.';
+    const caution = warn && /missing|partial|downloaded|error/.test(state) ? ' ' + device.reasons.join(' ') : '';
+    const extra = state === 'unsupported' ? ' Use the mark scheme under each question to check your answer.' : '';
+    card.querySelector('[data-ai-note]').textContent = (note || intro) + caution + extra;
+    const btn = card.querySelector('[data-ai-download]'); btn.hidden = !['missing', 'partial', 'error', 'downloaded'].includes(state);
+    btn.textContent = state === 'error' ? (lastError && lastError.kind === 'network' ? 'Resume download' : 'Try again') : state === 'downloaded' ? (warn ? 'Load it anyway' : 'Load it now') : state === 'partial' ? 'Resume download' : warn ? 'Download anyway' : 'Download local AI';
+    card.querySelector('[data-ai-cancel]').hidden = !(state === 'loading' && controller && (!progress || /start|download|read/.test(progress.phase)));
+    card.querySelector('[data-ai-remove]').hidden = !(state === 'ready' || state === 'downloaded' || state === 'partial' || (state === 'error' && stored.parts));
+    const size = card.querySelector('[data-ai-size]');
+    size.hidden = state === 'ready' || state === 'loading' || state === 'unsupported';
+    size.textContent = device ? device.summary + ' ' + device.speed + (device.notes.length ? ' ' + device.notes.join(' ') : '') : 'About 530 MB. Download once per browser.';
+    card.dataset.state = state;
+    const bar = card.querySelector('.ai-bar'), meter = card.querySelector('[data-ai-meter]');
+    const pct = progress && progress.total && progress.phase === 'download' ? Math.min(100, Math.round(progress.loaded / progress.total * 100)) : null;
+    bar.hidden = state !== 'loading'; bar.firstChild.style.width = pct == null ? '100%' : pct + '%'; bar.classList.toggle('is-busy', pct == null);
+    meter.hidden = state !== 'loading' || !progress || !progress.total;
+    if (!meter.hidden) meter.textContent = progress.phase === 'download' ? MB(progress.loaded) + ' of ' + MB(progress.total) + ' MB · ' + pct + '%' : progress.phase === 'read' ? 'Checking the saved model · part ' + progress.part + ' of ' + progress.parts : progress.phase === 'check' ? 'Checking that the model runs…' : 'Loading into memory…';
   }
-  function mountPanel(root) { paint(root); const f = () => paint(root); subs.add(f); root.addEventListener('click', e => { if (e.target.closest('[data-ai-download]')) download(); }); return () => subs.delete(f); }
+  function mountPanel(root) {
+    paint(root); const f = () => paint(root); subs.add(f);
+    root.addEventListener('click', e => {
+      if (e.target.closest('[data-ai-download]')) download();
+      else if (e.target.closest('[data-ai-cancel]')) cancel();
+      else if (e.target.closest('[data-ai-remove]')) remove();
+    });
+    return () => subs.delete(f);
+  }
 
   /* ---------- one written question with an answer box ---------- */
   const answersKey = 'ecbiz-economics-practice-answers';
@@ -92,12 +172,15 @@
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       if (answer.length > 8000) { st.textContent = 'That answer is too long to mark.'; return; }
       if (state === 'unsupported') { st.textContent = 'This browser can’t run the marker. Use the mark scheme to check your answer.'; card.querySelector('.wq-scheme').hidden = false; return; }
-      if (state === 'missing' || state === 'error' || state === 'checking') { st.innerHTML = 'Download the local AI first (the button at the top of Practice).'; const p = document.querySelector('[data-ai]'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (state === 'missing' || state === 'partial' || state === 'error' || state === 'checking') { st.innerHTML = state === 'partial' ? 'Finish the local AI download first (the button at the top of Practice).' : 'Download the local AI first (the button at the top of Practice).'; const p = document.querySelector('[data-ai]'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       saveAttempt(q.id, answer);
       btn.disabled = true; ta.readOnly = true; st.textContent = 'Marking on your device…';
-      try { const r = await mark(q, answer, m => { st.textContent = m; }); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
+      // a slow device (processor, compatibility mode) keeps saying that it is still working rather than looking stuck
+      let last = st.textContent; const started = Date.now();
+      const slow = setInterval(() => { const s = Math.round((Date.now() - started) / 1000); if (s >= 45) st.textContent = last + ' Still working (' + s + ' s); on this device it can take a few minutes.'; }, 5000);
+      try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
       catch (er) { st.textContent = (er && er.message) || 'The answer couldn’t be marked. Try again.'; }
-      finally { btn.disabled = false; ta.readOnly = false; }
+      finally { clearInterval(slow); btn.disabled = false; ta.readOnly = false; }
     });
   }
   check();

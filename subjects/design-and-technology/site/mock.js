@@ -6,8 +6,8 @@
    ticks. After marking: model answers, examiner tips and the lessons to revisit.
    Saved on this device only: the sitting in progress (dt.mockrun), finished attempts (dt.mocks) and sketches (IndexedDB
    "dt-sketches"). Everything read from storage or the paper file is escaped before it is shown. */
-import { $, $$, esc, plural, ARROW, TICK, store, KEYS, D, EDITIONS, ed, setEd, inEd, points, still, sheetNo } from './core.js?v=4';
-import { cleanups, crumbs, head, CMD, techFigHtml } from './ui.js?v=4';
+import { $, $$, esc, plural, ARROW, TICK, store, KEYS, D, EDITIONS, ed, setEd, inEd, points, still, sheetNo } from './core.js?v=5';
+import { cleanups, crumbs, head, CMD, techFigHtml } from './ui.js?v=5';
 
 /* ---------- the papers file (loaded only when a mock page opens) ---------- */
 const P = { list: null, p: null, missing: false };
@@ -206,8 +206,9 @@ function sheet(p, S, top) {
   };
   const multi = p.sections.length > 1 || p.sections.some(s => s.title || s.intro || s.choose);
   V.innerHTML = `<div class="page paper mock" data-mock>${top}
-    <header class="paper-head"><div><p class="kicker">${esc(EDITIONS[p.edition].label)} · ${esc(paperName(p))}</p><h1>${esc(p.title)}</h1><p class="lede">${p.marks} marks · ${p.minutes} minutes. ${S.done ? 'Marked: change any tick if you disagree and the total updates.' : 'Your work is saved on this device as you go.'}</p></div>
+    <header class="paper-head"><div><p class="kicker">${esc(EDITIONS[p.edition].label)} · ${esc(paperName(p))}</p><h1>${esc(p.title)}</h1></div>
       <div class="clock" role="timer" aria-live="off"><b id="clk">--:--</b><span>left</span></div></header>
+    <p class="paper-intro">${p.marks} marks · ${p.minutes} minutes. ${S.done ? 'Marked: change any tick if you disagree and the total updates.' : 'Your work is saved on this device as you go.'}</p>
     <p class="mock-alert" id="mockAlert" role="status" aria-live="polite"></p>
     ${p.instructions.length ? `<details class="mock-instr-d"><summary>Instructions</summary><ul>${p.instructions.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${screenNote(p)}</details>` : ''}
     <div id="mockRes" tabindex="-1"></div>

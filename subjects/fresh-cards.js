@@ -23,6 +23,7 @@
     const n = Math.round(d / DAY); return 'Due in ' + n + ' day' + (n === 1 ? '' : 's');
   }
 
+  const TOUCH = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
   function mount(host, o) {
     // o.load / o.save let a subject keep its ratings in its own saved state (Biology keeps them in fresh-biology-v1)
     const get = o.load || (() => { try { return JSON.parse(localStorage.getItem(o.storeKey) || '{}') || {}; } catch (e) { return {}; } });
@@ -36,7 +37,7 @@
     host.innerHTML = `<div class="page fcx" style="${o.hue ? '--hue:' + o.hue : ''}">${o.crumbs || ''}
       <header class="page-head"><p class="kicker">${esc(o.kicker || 'Flashcards')}</p><h1>Flashcards</h1><p>Recall first, then reveal and rate your confidence. Cards you find hard come back sooner; cards you know come back later.</p></header>
       <section class="fcx-progress panel" aria-label="Your flashcard progress"></section>
-      <details class="fcx-how"><summary>How this works</summary><ol><li>Say the answer in your head first.</li><li>Click the card (or press Space) to flip it.</li><li>Rate it: Again brings it straight back; Hard, Good and Easy push the next review further away.</li></ol></details>
+      <details class="fcx-how"><summary>How this works</summary><ol><li>Say the answer in your head first.</li><li>${TOUCH ? 'Tap the card' : 'Click the card (or press Space)'} to flip it.</li><li>Rate it: Again brings it straight back; Hard, Good and Easy push the next review further away.</li></ol></details>
       <section class="fcx-study panel" aria-label="Study cards">
         <div class="fcx-row"><select class="pr-select" data-deck aria-label="Choose a deck">${deckOpts.map(([v, t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select><span class="fcx-count"></span></div>
         <div class="fcx-stage"></div>
@@ -62,7 +63,7 @@
       $('.fcx-count').textContent = `${ds.length.toLocaleString('en-GB')} cards · ${due} due`;
       if (!ds.length) { $('.fcx-stage').innerHTML = `<div class="fcx-empty"><b>${deck === 'due' ? 'Nothing is due right now.' : 'No cards here.'}</b><p>${deck === 'due' ? 'Cards come back here when it is time to review them. Try new cards instead.' : 'Choose another deck.'}</p></div>`; return; }
       const c = ds[at % ds.length], r = R[c.id], st = status(r);
-      $('.fcx-stage').innerHTML = `<button type="button" class="fcx-big${revealed ? ' is-back' : ''}" data-flip aria-label="${revealed ? 'Answer' : 'Question'}: flip the card"><small>${revealed ? 'ANSWER' : 'QUESTION'} · ${(at % ds.length) + 1} / ${ds.length}</small><p>${esc(revealed ? c.back : c.front)}</p><span class="fcx-meta"><i class="dot ${st}"></i>${LABEL[st]} · ${esc(when(r))}${c.where ? ' · ' + esc(c.where) : ''}</span><small class="fcx-hint">Click or press Space to flip</small></button>
+      $('.fcx-stage').innerHTML = `<button type="button" class="fcx-big${revealed ? ' is-back' : ''}" data-flip aria-label="${revealed ? 'Answer' : 'Question'}: flip the card"><small>${revealed ? 'ANSWER' : 'QUESTION'} · ${(at % ds.length) + 1} / ${ds.length}</small><p>${esc(revealed ? c.back : c.front)}</p><span class="fcx-meta"><i class="dot ${st}"></i>${LABEL[st]} · ${esc(when(r))}${c.where ? ' · ' + esc(c.where) : ''}</span><small class="fcx-hint">${TOUCH ? 'Tap the card to flip it' : 'Click or press Space to flip'}</small></button>
         <div class="fcx-rate">${revealed ? ['Again', 'Hard', 'Good', 'Easy'].map((x, i) => `<button type="button" class="fcx-r ${x.toLowerCase()}" data-rate="${x}" title="Key ${i + 1}">${x}</button>`).join('') : ''}<button type="button" class="chip" data-next>Next card</button>${c.link ? `<a class="chip" href="${esc(c.link)}">Open the lesson</a>` : ''}</div>`;
     }
     function gallery(reset) {

@@ -1,0 +1,125 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.215
+The area of a triangle is half the base times the height, and the height is measured at right angles to the base.
+
+2
+00:00:06.615 --> 00:00:15.155
+Slide the top corner along a line parallel to the base. The base stays the same, the height stays the same, so the area never changes.
+
+3
+00:00:15.555 --> 00:00:24.221
+This is why contest problems care about shared heights. Put a point D on the base. Triangles A B D and A D C have the same height from A.
+
+4
+00:00:24.621 --> 00:00:32.540
+Example. The whole triangle has area sixty, and B D to D C is one to two. So triangle A B D has area twenty.
+
+5
+00:00:32.940 --> 00:00:41.746
+E is the midpoint of A D. Now look from B: triangles B A E and B E D have equal bases on the same line, so each is ten.
+
+6
+00:00:42.146 --> 00:00:46.905
+Join a point P inside a rectangle to the four corners. You get four triangles.
+
+7
+00:00:47.305 --> 00:00:56.352
+The bottom and top triangles share the width as their base, and their heights add up to the full height. So together they make half the rectangle, wherever P is.
+
+8
+00:00:56.752 --> 00:01:01.206
+Move P, and the two blue triangles still make half. So do the two green ones.
+
+9
+00:01:01.606 --> 00:01:10.968
+A trapezium works the same way. Two copies, one turned round, make a parallelogram, so its area is half the sum of the parallel sides, times the height.
+
+10
+00:01:11.368 --> 00:01:16.254
+A circle of radius r has area pi r squared and circumference two pi r.
+
+11
+00:01:16.654 --> 00:01:23.087
+A sector is a slice. Its angle tells you what fraction of the circle it is. Sixty degrees is one sixth.
+
+12
+00:01:23.487 --> 00:01:30.758
+Open it up to one hundred and twenty degrees and the area doubles. The arc length grows in exactly the same proportion.
+
+13
+00:01:31.158 --> 00:01:36.522
+A segment is the region between a chord and its arc. It is a sector minus a triangle.
+
+14
+00:01:36.922 --> 00:01:45.432
+A square of side four. Quarter circles of radius four are drawn from two opposite corners. Find the area of the lens where they overlap.
+
+15
+00:01:45.832 --> 00:01:49.375
+Draw the other diagonal. It cuts the lens into two segments.
+
+16
+00:01:49.775 --> 00:01:54.712
+Each segment is a quarter circle, four pi, minus a right triangle of area eight.
+
+17
+00:01:55.112 --> 00:02:01.593
+Two segments make the lens: eight pi minus sixteen. Exact answers like this are what contests expect.
+
+18
+00:02:01.993 --> 00:02:07.335
+Your turn. Three coins of radius two touch each other. Find the area of the gap between them.
+
+19
+00:02:16.735 --> 00:02:25.168
+Join the centres: an equilateral triangle of side four, area four root three. The three corner sectors make half a coin, two pi.
+
+20
+00:02:25.568 --> 00:02:32.845
+On a grid of dots, a polygon with its corners on dots is a lattice polygon. Its area can be found just by counting.
+
+21
+00:02:37.918 --> 00:02:40.467
+Count the dots on the boundary. There are twelve.
+
+22
+00:02:41.318 --> 00:02:44.479
+Now count the dots strictly inside. There are sixteen.
+
+23
+00:02:45.718 --> 00:02:51.796
+Pick says the area is I plus half of B, minus one. Sixteen plus six minus one is twenty one.
+
+24
+00:02:52.196 --> 00:03:00.679
+Each edge carries a number of boundary dots equal to the highest common factor of its across and up steps. So you can find B without a picture.
+
+25
+00:03:01.079 --> 00:03:09.158
+With coordinates, the shoelace formula finds any polygon's area. Take the triangle with corners one two, seven four and three nine.
+
+26
+00:03:09.558 --> 00:03:14.288
+Multiply each x by the difference of the next two ys, going round in order, and add.
+
+27
+00:03:14.688 --> 00:03:17.986
+Halve it, ignoring any minus sign. The area is nineteen.
+
+28
+00:03:18.386 --> 00:03:26.443
+Check by boxing it in: the six by seven rectangle, minus three right triangles of six, ten and seven, also leaves nineteen.
+
+29
+00:03:26.843 --> 00:03:37.731
+Three traps. The height must be perpendicular to the base. The perimeter of a sector includes two radii. And in Pick's theorem B counts every boundary dot, not just the corners.
+
+30
+00:03:38.131 --> 00:03:48.247
+To recap. Shared heights turn areas into ratios of bases. Sectors are fractions of circles, and shaded regions are sums and differences of simple pieces.
+
+31
+00:03:48.647 --> 00:03:53.670
+On a grid, use Pick's theorem or the shoelace formula. Now try the practice questions.

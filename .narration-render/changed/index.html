@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../gis-points.css?v=3">
+<script src="../../gis-points.js?v=6"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https: blob: data:; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="EcBiz Economics: Cambridge IGCSE Economics 0455 notes, diagrams, worked examples, key terms, flashcards and questions, with exam practice and local AI marking.">
+<title>EcBiz Economics</title>
+<link rel="stylesheet" href="site/fonts.css?v=econ-13">
+<link rel="stylesheet" href="site/app.css?v=econ-13">
+<link rel="stylesheet" href="site/base.css?v=econ-13">
+<link rel="stylesheet" href="site/econ.css?v=responsive-2">
+<link rel="stylesheet" href="revision-tools.css?v=study-layout-1">
+<link rel="stylesheet" href="study-tools.css?v=study-layout-1">
+<link rel="stylesheet" href="answer-review.css?v=feedback-layout-1">
+<link rel="stylesheet" href="games-guis.css?v=native-tools-1">
+<link rel="stylesheet" href="site/tools.css?v=responsive-1">
+<link rel="stylesheet" href="site/lesson-video.css?v=cue-visuals-1">
+<link rel="stylesheet" href="../science-loading.css?v=1">
+</head>
+<body>
+
+<header class="bar course-bar" id="bar" hidden>
+  <div class="course-brand">
+    <a href="../../" aria-label="Fresh homepage"><img src="../../fresh-bright.svg" width="32" height="32" alt=""></a>
+    <a href="#start">EcBiz Economics</a>
+  </div>
+  <nav class="course-links" aria-label="Economics">
+    <a class="tool" href="#start">Home</a>
+    <a class="tool" href="#economics">Lessons</a>
+    <a class="tool tool-practice" href="#practice">Practice</a>
+    <a class="tool" href="#flashcards">Flashcards</a>
+    <a class="tool" href="#tool/revision-test">Mocks</a>
+    <a class="tool" href="#tool/revision-checklist">Checklist</a>
+    <details class="course-more" id="course-more">
+      <summary class="tool">More</summary>
+      <div class="course-menu">
+        <a href="#models">Diagrams</a>
+        <a href="#films">Worked examples</a>
+        <a href="#terms">Key terms</a>
+        <a href="#quiz">Quick quiz</a>
+        <a href="#record">My progress</a>
+        <a href="#tool/games">Games</a>
+        <a href="#tools">All tools</a>
+      </div>
+    </details>
+  </nav>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lessons or terms" autocomplete="off" aria-label="Search lessons or terms">
+    <div class="results" id="results" hidden></div>
+  </div>
+</header>
+<div class="science-loading" id="science-loading" data-subject="Economics">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening Economics</h1>
+    <p role="status">Loading lessons and study tools…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Economics. </p></noscript>
+<script src="../science-loading.js?v=1"></script>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<section class="start" id="start" aria-label="Economics home">
+ <div class="hero">
+  <canvas id="market" role="img" aria-label="A live supply and demand diagram with buyers and sellers trading at the equilibrium price. It changes to show one idea at a time."></canvas>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">Cambridge IGCSE Economics · 0455</p>
+      <h1>EcBiz <em>Economics</em></h1>
+      <div class="start-cta">
+        <a class="btn" href="#practice">Start practice <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#economics">Browse lessons</a>
+        <a class="btn ghost" href="#quiz">Quick quiz</a>
+      </div>
+    </div>
+  </div>
+  <div class="start-foot">
+    <details class="live-note">
+      <summary>About the model</summary>
+      <div>
+        <p id="mkSay"></p>
+        <p>The model uses illustrative data.</p>
+      </div>
+    </details>
+    <div class="orb-ctl">
+      <p class="orb-name" id="mkName" aria-live="polite"></p>
+      <div class="orb-chips" id="mkChips" role="group" aria-label="Choose an idea to show"></div>
+      <p class="orb-key" id="mkKey"></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">Study previews <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="home-more" id="homeMore"></div>
+</section>
+
+<main id="view" tabindex="-1" hidden></main>
+
+<script src="site/shims.js?v=econ-13"></script>
+<script src="catalog.js"></script>
+<script src="lesson-points.js"></script>
+<script src="flashcard-decks.js"></script>
+<script src="explanations.js"></script>
+<script src="note-visuals.js?v=study-layout-1"></script>
+<script src="syllabus-notes.js"></script>
+<script src="syllabus-visuals.js"></script>
+<script src="site/market.js?v=econ-13"></script>
+<script src="site/practice.js?v=ai-devices-1"></script>
+<script src="../fresh-cards.js?v=3"></script>
+<script src="site/routes.js?v=native-tools-1"></script>
+<script src="site/tools.js?v=native-tools-1"></script>
+<script src="site/lesson-video-cases.js?v=1"></script>
+<script src="site/lesson-video-diagrams.js?v=1"></script>
+<script src="site/lesson-video-motion.js?v=cue-visuals-1"></script>
+<script src="site/lesson-video.js?v=prerecorded-1"></script>
+<script src="site/app.js?v=responsive-1"></script>
+</body>
+</html>

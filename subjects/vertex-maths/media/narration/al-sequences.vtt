@@ -1,0 +1,149 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.907
+Here is the most famous trick with sequences. Add up one plus two plus three, all the way to one hundred. Do not add them one by one.
+
+2
+00:00:08.307 --> 00:00:13.904
+Look at a small case first. One plus two plus three plus four plus five makes a staircase.
+
+3
+00:00:14.304 --> 00:00:22.208
+Now flip a copy of the staircase upside down and put it on top. The two staircases make a rectangle, five wide and six tall.
+
+4
+00:00:22.608 --> 00:00:29.896
+So the sum is half of thirty, which is fifteen. Each column is a pair from opposite ends, and every pair adds to six.
+
+5
+00:00:30.296 --> 00:00:37.323
+For one to one hundred, there are fifty pairs, and each pair adds to 101. So the sum is 5050.
+
+6
+00:00:37.723 --> 00:00:44.349
+Here is a pattern of dots. Four, then seven, then ten. Each pattern grows by three dots, one on each arm.
+
+7
+00:00:44.749 --> 00:00:50.083
+Adding the same amount each time makes an arithmetic sequence. Three is the common difference.
+
+8
+00:00:50.483 --> 00:00:59.848
+To reach pattern n, start at four and take n minus one steps of three. So pattern n has three n plus one dots: a centre, and three arms of n.
+
+9
+00:01:00.248 --> 00:01:06.900
+Counting terms needs care. How many numbers are in thirteen, seventeen, twenty one, up to 201?
+
+10
+00:01:07.300 --> 00:01:19.512
+The gap from 13 to 201 is 188, which is 47 steps of four. But there is one more term than steps, so there are 48 terms. That plus one is the fencepost rule.
+
+11
+00:01:19.912 --> 00:01:26.852
+Pairing works for any arithmetic series. The sum is the number of terms times the average of the first and last term.
+
+12
+00:01:27.252 --> 00:01:38.191
+For seven plus eleven plus fifteen, up to 203, there are 50 terms. The average of the ends is 105, so the sum is 5250.
+
+13
+00:01:38.591 --> 00:01:46.660
+A lovely special case. Add the odd numbers: one, then three, then five. Each odd number wraps an L shaped layer around a square.
+
+14
+00:01:47.060 --> 00:01:55.936
+So the first n odd numbers always add up to n squared. One plus three, up to 99, is fifty squared, which is 2500.
+
+15
+00:01:56.336 --> 00:02:08.124
+A geometric sequence multiplies by the same ratio each time. One, two, four, eight, and so on, doubling. The nth term is a times r to the power n minus one.
+
+16
+00:02:08.524 --> 00:02:16.626
+To add one plus two plus four, up to 512, call the sum S. Then double it. Doubling shifts every term one place along.
+
+17
+00:02:17.026 --> 00:02:25.350
+Subtract. Almost everything cancels. Two S minus S is 1024 minus one, so S is 1023.
+
+18
+00:02:25.750 --> 00:02:34.214
+The same subtraction works for any ratio, and gives this formula. Multiply by r, subtract, and divide by r minus one.
+
+19
+00:02:34.614 --> 00:02:40.408
+Can infinitely many numbers add up to something finite? Take a square of area one. Shade a half of it.
+
+20
+00:02:40.808 --> 00:02:45.287
+Then a quarter, then an eighth, then a sixteenth. Each piece is half of what is left.
+
+21
+00:02:45.687 --> 00:02:51.434
+The pieces never leave the square, and they fill more and more of it. The infinite sum is exactly one.
+
+22
+00:02:51.834 --> 00:03:00.675
+In general, when the ratio is between minus one and one, the infinite sum is a over one minus r. Here, one half over one half is one.
+
+23
+00:03:01.075 --> 00:03:09.174
+Try twelve plus four plus four thirds, and so on. The ratio is one third, so the sum is twelve over two thirds, which is eighteen.
+
+24
+00:03:09.574 --> 00:03:19.806
+Now a sum that collapses like a telescope. One over one times two, plus one over two times three, and so on, up to one over 99 times 100.
+
+25
+00:03:20.206 --> 00:03:28.998
+The key is to split each fraction into a difference. One over n times n plus one equals one over n, minus one over n plus one.
+
+26
+00:03:29.398 --> 00:03:38.167
+Write the sum that way. The minus a half cancels the plus a half. The minus a third cancels the plus a third. And so on, all the way along.
+
+27
+00:03:38.567 --> 00:03:45.749
+Only the first and the last pieces survive. The answer is one minus one hundredth, which is 99 over 100.
+
+28
+00:03:46.149 --> 00:03:51.021
+Your turn. Find the same sum, but stopping at one over 49 times 50.
+
+29
+00:03:58.421 --> 00:04:04.291
+Everything cancels except one and minus one fiftieth. So the sum is 49 over 50.
+
+30
+00:04:04.691 --> 00:04:12.817
+A recursive sequence builds each term from earlier ones. Start with three and five. Each new term is the last term minus the one before.
+
+31
+00:04:13.217 --> 00:04:21.349
+Just compute. Five minus three is two. Two minus five is minus three. Then minus five, minus two, and then three and five again.
+
+32
+00:04:21.749 --> 00:04:34.467
+Once two terms in a row repeat, everything repeats. The period is six. So the 2026th term depends only on the remainder when 2026 is divided by six, which is four.
+
+33
+00:04:34.867 --> 00:04:43.833
+A remainder of zero means the last term of a cycle, not a term zero. And each full cycle here adds up to zero, which makes long sums easy.
+
+34
+00:04:44.233 --> 00:04:49.601
+Two more formulas to know. The sum of the first n squares, and the sum of the first n cubes.
+
+35
+00:04:50.001 --> 00:04:57.712
+The cube sum is the triangular number squared. One cubed plus two cubed plus three cubed is 36, which is six squared.
+
+36
+00:04:58.112 --> 00:05:05.505
+To recap. Arithmetic: a plus n minus one times d, and count terms with the plus one. Add by pairing the ends.
+
+37
+00:05:05.905 --> 00:05:18.902
+Geometric: multiply by r and subtract, and use a over one minus r for an infinite sum. Split fractions to telescope, and list terms to find a cycle. Now try the practice questions.

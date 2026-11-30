@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.106
+Here is a secret about contest maths. Most problems are not solved by remembering a formula. They are solved by doing something sensible when you are stuck.
+
+2
+00:00:09.506 --> 00:00:17.418
+The mathematician George Polya gave four steps. Understand the problem. Make a plan. Carry it out. Then look back and check.
+
+3
+00:00:17.818 --> 00:00:24.175
+The plan is where strategies come in. Today we will meet the most useful ones, each with a contest problem.
+
+4
+00:00:24.575 --> 00:00:32.640
+Fifteen people each shake hands once with every other person. How many handshakes? Fifteen is too many to draw, so shrink the problem.
+
+5
+00:00:33.040 --> 00:00:37.417
+Draw five people as dots, and each handshake as a line between two dots.
+
+6
+00:00:37.817 --> 00:00:40.677
+Every pair is joined. Count the lines: there are ten.
+
+7
+00:00:41.567 --> 00:00:46.371
+Do the same for two, three and four people, and make a table. One, three, six, ten.
+
+8
+00:00:46.771 --> 00:00:54.829
+Now explain it. Each person shakes n minus one hands. But every handshake has two people, so it was counted twice. Halve it.
+
+9
+00:00:55.229 --> 00:00:57.834
+Your turn. Use the formula for fifteen people.
+
+10
+00:01:05.234 --> 00:01:10.572
+Fifteen times fourteen is two hundred and ten. Halve it: one hundred and five handshakes.
+
+11
+00:01:10.972 --> 00:01:17.994
+How many squares are on a chessboard? Not sixty four. Squares can be bigger than one cell. Start with a four by four board.
+
+12
+00:01:18.394 --> 00:01:25.540
+One by one squares: sixteen. Two by two squares: this one can slide three places across and three up, so nine.
+
+13
+00:01:25.940 --> 00:01:31.704
+Three by three squares fit in two places each way, so four. And there is one big four by four square.
+
+14
+00:01:32.104 --> 00:01:36.796
+The counts are square numbers. Sixteen plus nine plus four plus one is thirty.
+
+15
+00:01:37.196 --> 00:01:45.342
+On a real eight by eight board, the same pattern gives one squared plus two squared, all the way to eight squared. That is two hundred and four.
+
+16
+00:01:45.742 --> 00:01:54.478
+Mia had a bag of sweets. Each evening she ate half of them, and then one more. After three evenings, one sweet was left. How many did she start with?
+
+17
+00:01:54.878 --> 00:02:01.635
+We know the end, not the start. So run the story backwards. To undo halve then take one, first add one, then double.
+
+18
+00:02:02.035 --> 00:02:05.745
+One becomes four. Four becomes ten. Ten becomes twenty two.
+
+19
+00:02:06.145 --> 00:02:14.480
+Look back and check, forwards this time. Twenty two, eat twelve, leaves ten. Eat six, leaves four. Eat three, leaves one. Correct.
+
+20
+00:02:14.880 --> 00:02:24.140
+Three consecutive whole numbers multiply to 2184. What is their sum? Guessing is fine, as long as you trap the answer first.
+
+21
+00:02:24.540 --> 00:02:35.685
+The product is close to the middle number cubed. Twelve cubed is 1728, and thirteen cubed is 2197. So the middle number should be thirteen.
+
+22
+00:02:36.085 --> 00:02:44.651
+Check. Twelve times thirteen is one hundred and fifty six, and times fourteen is 2184. So the sum is thirty nine.
+
+23
+00:02:45.051 --> 00:02:57.848
+Estimating also kills wrong answer choices. Nought point four nine times 401, over nought point nought nine nine nine, is about a half, times 400, times ten. Roughly two thousand.
+
+24
+00:02:58.248 --> 00:03:03.666
+Put a plus or a minus in front of each number from one to ten. Can the total ever be zero?
+
+25
+00:03:04.066 --> 00:03:11.797
+With all plus signs the total is fifty five. Switching plus k to minus k lowers the total by two k, an even number.
+
+26
+00:03:12.197 --> 00:03:19.183
+So the total is always odd, like fifty five. Zero is even. It can never be reached, however you choose the signs.
+
+27
+00:03:19.583 --> 00:03:28.294
+Same idea for a knight on a chessboard. Every move changes the colour of its square, so after an odd number of moves it cannot be back where it started.
+
+28
+00:03:28.694 --> 00:03:34.221
+A warning. Put points on a circle and join every pair with a chord. Count the regions inside.
+
+29
+00:03:34.621 --> 00:03:40.328
+With one to five points you get one, two, four, eight and sixteen regions. It looks like doubling.
+
+30
+00:03:40.728 --> 00:03:46.305
+But six points give thirty one regions, not thirty two. The doubling pattern was a coincidence.
+
+31
+00:03:46.705 --> 00:03:53.762
+So small cases give you a guess. You still need a reason, like the counted twice argument for handshakes, before you trust it.
+
+32
+00:03:54.162 --> 00:03:57.362
+Let us recap. Understand, plan, carry out, look back.
+
+33
+00:03:57.762 --> 00:04:03.102
+Shrink big numbers to small cases and put the results in a table. Then explain the pattern.
+
+34
+00:04:03.502 --> 00:04:08.204
+And always look back. A quick check catches most mistakes before the examiner does.

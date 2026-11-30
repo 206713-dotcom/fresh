@@ -150,7 +150,8 @@ test('"on this page" knows the page', () => {
   assert.match(brain.answer('what is on this page', at('subjects/design-and-technology/index.html', 'practise/mock')).text, /Mock exams/);
   assert.match(brain.answer('where am I', at('subjects/biology/index.html', 'lesson-osmosis')).text, /osmosis/i);
   assert.match(brain.answer('what is on this page', HOME).text, /homepage/);
-  assert.equal(brain.where(at('subjects/pyquest/')).s.id, 'computer-science');
+  assert.equal(brain.where(at('subjects/pyquest/')).s.id, 'python');
+  assert.equal(brain.where(at('subjects/igcse-cs/')).s.id, 'computer-science');
 });
 test('answers are quick', () => {
   const t = performance.now();

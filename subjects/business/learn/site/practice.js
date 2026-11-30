@@ -1,6 +1,6 @@
 /* EcBiz Business: exam practice inside the study site, marked on this device by the Business workspace's own
    marker (js/views/ai-marker.js, loaded unchanged). It marks instantly with the Cambridge 0264 examiner rules;
-   "Download local AI" adds the Qwen 3 0.6B model, the same download the workspace uses. */
+   "Download local AI" adds the Qwen 3 0.6B model (about 640 MB), the same download the workspace uses. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -14,7 +14,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-5'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-6'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -222,35 +222,78 @@
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
-      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Loading the marker…</h3><p data-ai-note>Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div></div>
-      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 650 MB, once. Shared with the Business workspace. Instant marking works without it.</small></div></section>`;
+      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Loading the marker…</h3><p data-ai-note>Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small></div>
+      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 640 MB, once. Shared with the Business workspace. Instant marking works without it.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
+  const MB = b => Math.round((b || 0) / 1e6);
+  const INTRO = 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return; const A = ai(), st = A ? A.state() : null;
     const readyAI = !!(A && A.isReady()), loading = !!(A && A.isLoading());
-    card.dataset.state = readyAI ? 'ready' : loading ? 'loading' : 'missing';
-    card.querySelector('[data-ai-title]').textContent = !A ? 'Loading the marker…' : readyAI ? 'Local AI ready' : loading ? 'Downloading the local AI…' : 'Instant marking is ready. Download the local AI for deeper feedback.';
-    card.querySelector('[data-ai-note]').textContent = loading || readyAI ? String((st && st.status) || '').replace(/^Local AI:\s*/, '') : 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
-    const dl = card.querySelector('[data-ai-download]'); dl.hidden = !A || readyAI || loading;
+    const dev = A && typeof A.device === 'function' ? A.device() : null;
+    const blocked = !readyAI && !loading && st && st.errorKind === 'unsupported';
+    const failed = !readyAI && !loading && st && st.error && !blocked;
+    const savedBytes = (st && st.cachedBytes) || 0, savedAll = !!(dev && dev.cached) || savedBytes >= 639e6;
+    const partial = !readyAI && !loading && savedBytes > 0 && !savedAll;
+    const warn = dev && dev.verdict === 'warn';
+    card.dataset.state = readyAI ? 'ready' : loading ? 'loading' : blocked ? 'unsupported' : failed ? 'error' : partial ? 'partial' : savedAll ? 'downloaded' : 'missing';
+    card.querySelector('[data-ai-title]').textContent = !A ? 'Loading the marker…' : readyAI ? 'Local AI ready'
+      : loading ? (st && /download/.test(st.phase || '') ? 'Downloading the local AI…' : 'Loading the local AI…')
+        : blocked ? 'Instant marking is ready. The local AI isn’t available on ' + ((dev && dev.label) || 'this device') + '.'
+          : failed ? 'Instant marking is ready. The local AI download didn’t finish.'
+            : partial ? 'Instant marking is ready. The local AI download is part done.'
+              : savedAll ? 'Instant marking is ready. The local AI is saved on this device.'
+              : 'Instant marking is ready. Download the local AI for deeper feedback.';
+    const status = String((st && st.status) || '').replace(/^Local AI:\s*/, '');
+    let text = INTRO;
+    if (loading || readyAI) text = status;
+    else if (blocked) text = st.error + ' Your answers are still marked instantly with the Cambridge 0264 rules.';
+    else if (failed) text = 'The download stopped: ' + st.error + '. Instant marking still works.';
+    else if (partial) text = MB(savedBytes) + ' MB is already saved; the rest downloads from where it stopped. Instant marking works meanwhile.';
+    else if (st && st.errorKind === 'cancelled') text = savedAll ? 'Loading stopped. The model stays saved; load it when you want deeper feedback.' : status;
+    else if (savedAll) text = 'Load it for deeper feedback on knowledge, application, analysis and evaluation. Instant marking works meanwhile.';
+    if (warn && !loading && !readyAI && !blocked) text += ' ' + dev.reasons.join(' ');
+    card.querySelector('[data-ai-note]').textContent = text;
+    const dl = card.querySelector('[data-ai-download]'); dl.hidden = !A || readyAI || loading || blocked;
+    dl.textContent = failed && st.errorKind === 'network' ? 'Resume download' : failed ? 'Try again' : partial ? 'Resume download' : savedAll ? (warn ? 'Load it anyway' : 'Load local AI') : warn ? 'Download anyway' : 'Download local AI';
+    card.querySelector('[data-ai-cancel]').hidden = !(loading && st && /download|read/.test(st.phase || ''));
+    card.querySelector('[data-ai-remove]').hidden = !A || loading || !(readyAI || savedBytes > 0 || savedAll);
     const mode = card.querySelector('[data-ai-mode]'); mode.hidden = !readyAI; if (readyAI) [...mode.children].forEach(b => b.classList.toggle('is-on', b.dataset.v === A.getMode()));
-    card.querySelector('[data-ai-size]').hidden = readyAI;
-    const bar = card.querySelector('.ai-bar'), pct = st ? +st.percent || 0 : 0; bar.hidden = !loading; bar.firstChild.style.width = pct + '%'; bar.classList.toggle('is-busy', loading && !pct);
+    const size = card.querySelector('[data-ai-size]'); size.hidden = readyAI || loading || blocked;
+    if (dev) size.textContent = dev.summary + ' ' + dev.speed + (dev.notes.length ? ' ' + dev.notes.join(' ') : '') + ' Instant marking works without it.';
+    const pct = st ? +st.percent || 0 : 0, bytes = loading && st && st.phase === 'download' && st.totalBytes;
+    const bar = card.querySelector('.ai-bar'); bar.hidden = !loading; bar.firstChild.style.width = (bytes ? pct : 100) + '%'; bar.classList.toggle('is-busy', loading && !bytes);
+    const meter = card.querySelector('[data-ai-meter]'); meter.hidden = !bytes;
+    if (bytes) meter.textContent = MB(st.loadedBytes) + ' of ' + MB(st.totalBytes) + ' MB · ' + pct + '%';
   }
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {
       f();
-      /* Fresh practice starts the local model download in the BACKGROUND: no
-       * 650 MB click, and marking is never blocked while it loads. An explicit
-       * Instant Examiner choice persisted on an earlier visit opts out.
-       * EC.ai.load() is itself a no-op while ready/loading/busy, so repeated
-       * mounts cannot start a second download. */
+      /* Fresh practice starts the local model in the BACKGROUND: no click, and
+       * marking is never blocked while it loads. The engine's device check
+       * decides ({ auto: true }): it starts on a laptop/desktop that can run the
+       * model, and on a phone or tablet only when the model is already saved.
+       * An explicit Instant Examiner choice persisted on an earlier visit opts
+       * out. EC.ai.load() is itself a no-op while ready/loading/busy, so
+       * repeated mounts cannot start a second download. */
+      const A = ai();
+      if (A && typeof A.checkDevice === 'function' && !A.device()) A.checkDevice().then(f, f);
       if (!instantPreferred()) {
-        try { const A = ai(); if (A && !A.isReady() && !A.isLoading()) A.load(); } catch (e) { }
+        try { if (A && !A.isReady() && !A.isLoading() && !(A.state() || {}).autoSkipped) A.load({ auto: true }); } catch (e) { }
       }
     }, () => { const t = root.querySelector('[data-ai-title]'); if (t) t.textContent = 'The marker did not load. Check your connection and reload.'; });
-    root.addEventListener('click', e => { if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; } const m = e.target.closest('[data-ai-mode] button'); if (m && ai()) { ai().setMode(m.dataset.v); f(); } });
-    return () => subs.delete(f);
+    root.addEventListener('click', e => {
+      if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; }
+      if (e.target.closest('[data-ai-cancel]')) { const A = ai(); if (A && A.cancel) Promise.resolve(A.cancel()).then(f, f); return; }
+      if (e.target.closest('[data-ai-remove]')) { const A = ai(); if (A && A.remove) Promise.resolve(A.remove()).then(f, f); return; }
+      const m = e.target.closest('[data-ai-mode] button'); if (m && ai()) { ai().setMode(m.dataset.v); f(); }
+    });
+    // a phone can suspend a background download; when the page is back, carry on from the saved parts
+    const resume = () => { const A = ai(), st = A && A.state(); if (document.visibilityState === 'visible' && A && !A.isReady() && !A.isLoading() && st && st.errorKind === 'network' && navigator.onLine !== false) A.load(); };
+    if (document.addEventListener) document.addEventListener('visibilitychange', resume);
+    if (typeof window.addEventListener === 'function') window.addEventListener('online', resume);
+    return () => { subs.delete(f); if (document.removeEventListener) document.removeEventListener('visibilitychange', resume); if (typeof window.removeEventListener === 'function') window.removeEventListener('online', resume); };
   }
 
   /* ---------- cases and questions ---------- */
@@ -443,45 +486,58 @@
     };
   }
   /* ------------------------------------------------------------------ *
-   * Lazy Paper 2 bank for the study site. app.js fetches paper2.json
-   * directly; serve that request from paper2-index.json plus one 500-case
-   * section, then pull the remaining sections only for cross-section search
-   * or navigation. Sections are cached in memory for the tab. The small
-   * status line is inline beside the case — never a full-screen overlay.
+   * Lazy banks for the study site. app.js fetches paper1.json / paper2.json
+   * directly; intercept those requests and serve them from the small index
+   * plus only the chunk holding the current case. The remaining chunks are
+   * loaded for search / unit filtering, and the next chunk is prefetched
+   * when the student is within 10 cases of the current chunk's end. Chunks
+   * are cached in memory for the tab. The status line is inline beside the
+   * case — never a full-screen overlay. No monolithic bank is ever fetched.
    * ------------------------------------------------------------------ */
-  const P2_DATA = '../data/';
+  const DATA = '../data/';
   const nativeFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : null;
-  const p2Cache = Object.create(null), p2Pending = Object.create(null);
-  let p2IndexP = null, p2BankP = null, p2ActiveBank = null;
+  const PREFETCH_WITHIN = 10;
 
-  function p2JSON(url) {
+  /* One failed request (a 503, a dropped connection, a read error) used to
+     poison this lazy bank for the rest of the tab. Retry a short way — two
+     retries after a small pause — so a one-off server blip heals itself. */
+  const RETRIES = 2, RETRY_MS = 250;
+  function getJSON(url) {
     const f = nativeFetch || window.fetch;
-    return f(url, { cache: 'force-cache' }).then(r => {
-      if (!r.ok) throw new Error(url + ' ' + r.status);
-      return r.json();
-    });
+    function attempt(left) {
+      return Promise.resolve().then(() => f(url, { cache: 'force-cache' })).then(r => {
+        if (!r.ok) throw new Error(url + ' ' + r.status);
+        return r.json();
+      }).catch(err => {
+        if (!left) throw err;
+        return new Promise(resolve => setTimeout(resolve, RETRY_MS)).then(() => attempt(left - 1));
+      });
+    }
+    return attempt(RETRIES);
   }
-  function p2Index() {
-    return p2IndexP || (p2IndexP = p2JSON(P2_DATA + 'paper2-index.json').catch(e => { p2IndexP = null; throw e; }));
-  }
-  function p2Section(n) {
-    if (p2Cache[n]) return Promise.resolve(p2Cache[n]);
-    if (p2Pending[n]) return p2Pending[n];
-    p2Pending[n] = p2JSON(P2_DATA + 'paper2.sections/section-' + n + '.json').then(arr => {
-      delete p2Pending[n];
-      if (!Array.isArray(arr) || !arr.length) throw new Error('empty section ' + n);
-      p2Cache[n] = arr;
-      return arr;
-    }, e => { delete p2Pending[n]; throw e; });
-    return p2Pending[n];
-  }
-  function p2Status(text) {
-    let el = document.getElementById('p2-inline-status');
+
+  const banks = {
+    1: {
+      paper: 1, indexFile: 'paper1-index.json', total: 6000,
+      raw: n => DATA + 'paper1.sections/paper1-section-' + n + '.json',
+      cache: Object.create(null), pending: Object.create(null),
+      indexP: null, bankP: null, active: null
+    },
+    2: {
+      paper: 2, indexFile: 'paper2-index.json', total: 3000,
+      raw: n => DATA + 'paper2.sections/section-' + n + '.json',
+      cache: Object.create(null), pending: Object.create(null),
+      indexP: null, bankP: null, active: null
+    }
+  };
+  function status(paper, text) {
+    const id = 'p' + paper + '-inline-status';
+    let el = document.getElementById(id);
     if (!el) {
       const anchor = document.getElementById('prCase');
       if (!anchor || !anchor.parentNode) return;
       el = document.createElement('span');
-      el.id = 'p2-inline-status';
+      el.id = id;
       el.setAttribute('role', 'status');
       el.style.cssText = 'display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#78716C;margin:6px 0';
       anchor.parentNode.insertBefore(el, anchor.nextSibling);
@@ -489,99 +545,188 @@
     el.textContent = text || '';
     el.hidden = !text;
   }
-  function LazyPaper2(index) {
+  function loadChunk(cfg, n) {
+    if (cfg.cache[n]) return Promise.resolve(cfg.cache[n]);
+    if (cfg.pending[n]) return cfg.pending[n];
+    cfg.pending[n] = getJSON(cfg.raw(n)).then(arr => {
+      delete cfg.pending[n];
+      if (!Array.isArray(arr) || !arr.length) throw new Error('empty chunk ' + n);
+      cfg.cache[n] = arr;
+      return arr;
+    }, e => { delete cfg.pending[n]; throw e; });
+    return cfg.pending[n];
+  }
+  function loadIndex(cfg) {
+    if (!cfg.indexP) {
+      cfg.indexP = getJSON(DATA + cfg.indexFile).catch(e => { cfg.indexP = null; throw e; });
+    }
+    return cfg.indexP;
+  }
+
+  /* Array-like face used by app.js: it calls ALL.filter(...), reads .length
+     and (for Paper 2) .total. Nothing else in app.js needs the full bank. */
+  function LazyBank(cfg, index) {
+    this.cfg = cfg;
+    this.index = index;
     this.sections = Array.isArray(index.sections) ? index.sections : [];
-    this.total = index.total || 3000;
-    this.sectionSize = index.sectionSize || 500;
+    this.total = index.total || cfg.total;
+    this.sectionSize = Number(index.chunkSize || index.sectionSize) || 100;
     this.section = 1;
     this.all = [];
     this.loading = null;
     this.full = false;
   }
-  LazyPaper2.prototype.rebuild = function () {
-    const out = [];
-    this.sections.forEach(sec => { const arr = p2Cache[sec.n]; if (arr) out.push.apply(out, arr); });
-    this.all = out;
-    this.full = this.sections.length > 0 && this.sections.every(sec => !!p2Cache[sec.n]);
+  LazyBank.prototype.meta = function (n) {
+    for (let i = 0; i < this.sections.length; i++) if (+this.sections[i].n === n) return this.sections[i];
+    return { n: n, start: (n - 1) * this.sectionSize + 1, end: n * this.sectionSize };
   };
-  LazyPaper2.prototype.filter = function (fn) { return Array.prototype.filter.call(this.all, fn); };
-  LazyPaper2.prototype.forEach = function (fn) { return Array.prototype.forEach.call(this.all, fn); };
-  LazyPaper2.prototype.map = function (fn) { return Array.prototype.map.call(this.all, fn); };
-  LazyPaper2.prototype.find = function (fn) { return Array.prototype.find.call(this.all, fn); };
-  Object.defineProperty(LazyPaper2.prototype, 'length', { get() { return this.all.length; } });
-  LazyPaper2.prototype.loadAll = function () {
+  LazyBank.prototype.rebuild = function () {
+    const cfg = this.cfg, out = [];
+    this.sections.forEach(sec => { const arr = cfg.cache[sec.n]; if (arr) out.push.apply(out, arr); });
+    this.all = out;
+    this.full = this.sections.length > 0 && this.sections.every(sec => !!cfg.cache[sec.n]);
+  };
+  LazyBank.prototype.filter = function (fn) { this.prefetch(); return Array.prototype.filter.call(this.all, fn); };
+  LazyBank.prototype.forEach = function (fn) { return Array.prototype.forEach.call(this.all, fn); };
+  LazyBank.prototype.map = function (fn) { return Array.prototype.map.call(this.all, fn); };
+  LazyBank.prototype.find = function (fn) { return Array.prototype.find.call(this.all, fn); };
+  Object.defineProperty(LazyBank.prototype, 'length', { get() { return this.all.length; } });
+  LazyBank.prototype.loadAll = function () {
     if (this.loading) return this.loading;
     if (this.full) return Promise.resolve(this);
-    const missing = this.sections.map(sec => sec.n).filter(n => !p2Cache[n]);
+    const cfg = this.cfg, missing = this.sections.map(sec => sec.n).filter(n => !cfg.cache[n]);
     if (!missing.length) { this.rebuild(); return Promise.resolve(this); }
-    p2Status('Searching all ' + Number(this.total).toLocaleString('en-GB') + ' case studies…');
-    this.loading = Promise.all(missing.map(p2Section)).then(() => {
-      this.loading = null; this.rebuild(); p2Status(''); return this;
+    status(cfg.paper, 'Searching all ' + Number(this.total).toLocaleString('en-GB') + ' case studies…');
+    this.loading = Promise.all(missing.map(n => loadChunk(cfg, n))).then(() => {
+      this.loading = null; this.rebuild(); status(cfg.paper, ''); return this;
     }, () => {
-      this.loading = null; this.rebuild(); p2Status('Some sections could not be loaded.'); return this;
+      this.loading = null; this.rebuild(); status(cfg.paper, 'Some chunks could not be loaded.'); return this;
     });
     return this.loading;
   };
-  function p2InitialSection(index) {
-    let at = 0;
-    try { const P = store.get('biz.pr', {}); at = +((P.at || {}).p2 || 0) || 0; } catch (e) { }
-    const size = index.sectionSize || 500;
-    return Math.min(Math.max(1, Math.floor(at / size) + 1), index.sections.length || 6);
+  /* The site keeps a unit-local position for Paper 1; unit_positions in the
+     index maps it to the 1-based global set number. Paper 2 stores a global
+     0-based index already. Silent, cached, and guarded against duplicates. */
+  LazyBank.prototype.prefetch = function () {
+    if (this.full || this.loading) return;
+    let at = 0, unit = '1';
+    try {
+      const P = store.get('biz.pr', {}) || {};
+      unit = String(P.unit || '1');
+      const key = this.cfg.paper === 1 ? 'p1-' + unit : 'p2';
+      at = +((P.at || {})[key] || 0) || 0;
+    } catch (e) { }
+    let globalCase = at + 1;
+    if (this.cfg.paper === 1) {
+      const positions = this.index.unit_positions && this.index.unit_positions[unit];
+      if (positions && positions[at] != null) globalCase = positions[at];
+    }
+    const meta = this.meta(this.section), end = +meta.end || this.section * this.sectionSize;
+    if (globalCase < end - PREFETCH_WITHIN || globalCase > end) return;
+    const next = this.section + 1, cfg = this.cfg;
+    if (next > this.sections.length || cfg.cache[next] || cfg.pending[next]) return;
+    loadChunk(cfg, next).catch(() => { });
+  };
+
+  function savedUnit() {
+    try { return String((store.get('biz.pr', {}) || {}).unit || '1'); } catch (e) { return '1'; }
   }
-  function p2LazyBank() {
-    if (p2BankP) return p2BankP;
-    p2BankP = p2Index().then(idx => {
-      const bank = new LazyPaper2(idx);
-      p2ActiveBank = bank;
-      let q = '';
-      try { q = String((store.get('biz.pr', {}) || {}).q || ''); } catch (e) { }
-      const firstNo = p2InitialSection(idx);
-      bank.section = firstNo;
-      const first = p2Section(firstNo);
-      return (q.trim() ? first.then(() => bank.loadAll()) : first).then(() => {
+  function globalPosition(cfg, index, unit, at) {
+    let globalCase = at + 1;
+    if (cfg.paper === 1) {
+      const positions = index.unit_positions && index.unit_positions[unit];
+      if (positions && positions[at] != null) globalCase = positions[at];
+    }
+    return globalCase;
+  }
+  function initialSection(cfg, index, at) {
+    const g = globalPosition(cfg, index, savedUnit(), at);
+    for (let i = 0; i < index.sections.length; i++) {
+      const sec = index.sections[i];
+      if (g >= +sec.start && g <= +sec.end) return +sec.n;
+    }
+    return 1;
+  }
+  function lazyBank(paper) {
+    const cfg = banks[paper];
+    if (cfg.bankP) return cfg.bankP;
+    cfg.bankP = loadIndex(cfg).then(idx => {
+      const bank = new LazyBank(cfg, idx);
+      cfg.active = bank;
+      let q = '', at = 0;
+      try {
+        const P = store.get('biz.pr', {}) || {};
+        q = String(P.q || '');
+        at = +((P.at || {})[paper === 1 ? 'p1-' + savedUnit() : 'p2'] || 0) || 0;
+      } catch (e) { }
+      bank.section = initialSection(cfg, idx, at);
+      const first = loadChunk(cfg, bank.section);
+      /* A unit filter or a saved search needs every chunk: app.js filters the
+         whole bank by unit/text on every draw. */
+      const needAll = !!q.trim() || (paper === 1 && savedUnit() !== '1');
+      return (needAll ? first.then(() => bank.loadAll()) : first).then(() => {
         bank.rebuild();
         /* app.js only reads .ok and .json() from the fetch response. */
         return { ok: true, status: 200, json: () => Promise.resolve(bank) };
       });
     }).catch(() => {
-      p2BankP = null;
-      /* Untouched original bank remains the fallback. */
-      return nativeFetch ? nativeFetch(P2_DATA + 'paper2.json') : window.fetch(P2_DATA + 'paper2.json');
+      cfg.bankP = null;
+      /* No monolithic fallback: tell app.js to show its retryable error. */
+      status(paper, 'The case data could not be loaded. Try again.');
+      return { ok: false, status: 503, json: () => Promise.reject(new Error('case data unavailable')) };
     });
-    return p2BankP;
+    return cfg.bankP;
   }
-  function p2Redraw(target) {
+  function p2LazyBank() { return lazyBank(2); }
+  function p1LazyBank() { return lazyBank(1); }
+  function activeBank() {
+    let preferred = 1;
+    try { if (/#practice\/p2(?:\?|$)/.test(String(location.hash || ''))) preferred = 2; } catch (e) { }
+    return banks[preferred].active || banks[preferred === 1 ? 2 : 1].active;
+  }
+  function redraw() {
     const input = document.getElementById('prFind');
     if (!input) return;
     const ev = (typeof Event === 'function') ? new Event('input', { bubbles: true }) : document.createEvent('Event');
     if (typeof Event !== 'function') ev.initEvent('input', true, false);
-    ev.__p2redo = true;
+    ev.__p2redo = true; /* app.js uses this to preserve the current position */
     input.dispatchEvent(ev);
   }
   if (nativeFetch) {
     window.fetch = function (input, init) {
       const url = typeof input === 'string' ? input : (input && input.url) || '';
-      if (/(?:^|\/)data\/paper2\.json(?:\?|$)/.test(url)) return p2LazyBank();
+      if (/(?:^|\/)data\/paper1\.json(?:\?|$)/.test(url)) return lazyBank(1);
+      if (/(?:^|\/)data\/paper2\.json(?:\?|$)/.test(url)) return lazyBank(2);
       return nativeFetch(input, init);
     };
-    /* Cross-section search / navigation: load the rest on demand, then let
-       app.js redraw with the complete list. No full-screen loader is used. */
+    /* Search / unit selection / navigation: load more chunks on demand, then
+       let app.js redraw. No full-screen loader is used. */
     document.addEventListener('input', e => {
       if (!e.target || e.target.id !== 'prFind' || e.__p2redo) return;
-      const bank = p2ActiveBank;
+      const bank = activeBank();
       if (!bank || bank.full || bank.loading || !String(e.target.value || '').trim()) return;
-      bank.loadAll().then(() => { p2Status(''); p2Redraw(e.target); });
+      bank.loadAll().then(() => { status(bank.cfg.paper, ''); redraw(); });
     }, true);
     document.addEventListener('click', e => {
-      const bank = p2ActiveBank;
-      if (!bank || bank.full || bank.loading || !e.target || !e.target.closest) return;
-      if (!e.target.closest('.case-nav [data-nav]')) return;
-      bank.loadAll().then(() => { p2Status(''); p2Redraw(e.target); });
+      if (!e.target || !e.target.closest) return;
+      const unit = e.target.closest('#prUnit button');
+      const nav = e.target.closest('.case-nav [data-nav]');
+      const bank = activeBank();
+      if (!bank || bank.loading) return;
+      if (unit) {
+        if (bank.cfg.paper !== 1 || bank.full || unit.dataset.v === '1') return;
+        /* Let app.js store the new unit before redrawing with all its cases. */
+        bank.loadAll().then(() => { status(1, ''); setTimeout(redraw, 0); });
+        return;
+      }
+      if (nav) {
+        setTimeout(() => { if (bank && !bank.full) bank.prefetch(); }, 0);
+      }
     }, true);
   }
 
   window.BizPractice = {
-    panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper2: p2LazyBank,
+    panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper1: p1LazyBank, loadPaper2: p2LazyBank,
     payload, resultHtml,
     /* new optional hooks for the history / marking-view modules */
     getLayout, setLayout, relayout,

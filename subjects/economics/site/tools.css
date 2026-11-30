@@ -1,6 +1,6 @@
 /* Current EcBiz layout for revision, exam and game routes. */
 .native-tool {
-  --economics-nav-height: var(--bar);
+  --economics-nav-height: var(--bar-shown, var(--bar-h, var(--bar)));
   --tool-accent: var(--fresh);
   --tool-soft: var(--lime-2, #f2f7da);
   --tool-dark: var(--ink);
@@ -70,8 +70,9 @@
 .native-tool :is(.table-scroll, .mock-source, .mock-data-table) { overflow-x: auto; }
 .native-tool .text-link, .native-tool .coverage-link { color: var(--fresh); text-decoration: underline; text-underline-offset: 3px; }
 .native-tool [hidden] { display: none !important; }
-.native-tool :is(.progress-panel, .workbook-chapter, .lesson-link) { scroll-margin-top: calc(var(--economics-nav-height) + 18px); }
-#lesson-flashcards { scroll-margin-top: calc(var(--bar) + 20px); }
+/* the page's scroll-padding (econ.css) already keeps jump targets clear of the measured bar */
+.native-tool :is(.progress-panel, .workbook-chapter, .lesson-link) { scroll-margin-top: 4px; }
+#lesson-flashcards { scroll-margin-top: 4px; }
 
 /* Mock selection and attempts. */
 .native-tool .mock-actions { margin-bottom: 18px; }
@@ -81,11 +82,11 @@
 .native-tool .revision-mock-picker h3 { margin: 0; }
 .native-tool .revision-mock-picker .primary, .native-tool #revision-test-builder .primary { justify-self: start; margin-top: 10px; }
 .native-tool #revision-test-builder .row { margin-bottom: 8px; }
-.native-tool #revision-clock { background: var(--fresh); }
+.native-tool #revision-clock { background: var(--fresh); transition: top .25s ease; }
 .native-tool #revision-attempt > .panel { margin-bottom: 14px; }
 .native-tool .mock-source { position: static; max-height: none; }
 @media (min-width: 1000px) {
-  .native-tool .mock-source { position: sticky; top: calc(var(--economics-nav-height) + 16px); max-height: calc(100vh - var(--economics-nav-height) - 25px); }
+  .native-tool .mock-source { position: sticky; top: calc(var(--economics-nav-height) + 16px); max-height: calc(100vh - var(--economics-nav-height) - 25px); max-height: calc(100dvh - var(--economics-nav-height) - 25px); }
 }
 
 /* Revision index and checklist. */
@@ -148,12 +149,15 @@
 #game-root :is(.game-topic, .game-records, .stats) { margin: 0; }
 #game-root [data-game-card] > :is(h2, p, a, small, dl) { margin-inline: 0; }
 
-@media (max-width: 1180px) {
-  .native-tool { --economics-nav-height: 120px; }
-  #lesson-flashcards { scroll-margin-top: 140px; }
-}
 @media (max-width: 620px) {
-  .native-tool { --economics-nav-height: 146px; }
   .native-tool .mock-picker-grid, .native-tool #revision-test-builder .row { grid-template-columns: minmax(0, 1fr); }
-  #lesson-flashcards { scroll-margin-top: 165px; }
+}
+/* touch screens: 44px targets in the revision, mock and game tools */
+@media (pointer: coarse) {
+  .native-tool :is(button:not(.btn, .chip, .flash, .progress-stat), .button) { min-height: 44px; }
+  .native-tool :is(.text-link, .coverage-link) { display: inline-flex; align-items: center; min-height: 44px; }
+  .native-tool summary { padding-block: 10px; }
+  .native-tool .choice { min-height: 44px; }
+  .native-tool :is(select, input:not([type="radio"], [type="checkbox"], [type="range"], [type="file"])) { min-height: 44px; }
+  .native-tool input[type="file"] { min-height: 44px; padding-block: 10px; }
 }

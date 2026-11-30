@@ -1988,7 +1988,7 @@
   /* Background-download banner (§4.4). Sky = WebGPU download, amber = WASM
    * fallback / unavailable. Always visible while aiLoading is true. */
   var BG_HELP = "Downloading in the background — you can still click Submit anytime to mark immediately with Instant CIE 0264 Examiner!";
-  var BG_SIZE = "Preparing Qwen 3 0.6B (~650 MB)…";
+  var BG_SIZE = "Preparing Qwen 3 0.6B (~640 MB)…";
   function updateDownloadBanner() {
     var banner = el("ec-ai-bg-banner");
     if (!banner) return;
@@ -2130,9 +2130,73 @@
       document.head.appendChild(s);
     });
   }
-  function ggufFetch(url) {
-    return fetch(url, { cache: "no-store", signal: (typeof AbortSignal !== "undefined" && AbortSignal.timeout) ? AbortSignal.timeout(600000) : undefined })
-      .then(function (r) { if (!r.ok) throw new Error("model download unavailable (" + r.status + ")"); return r; });
+  /* ---- Download robustness: idle timeout (not a total one), byte progress, cancel, retries ---- *
+   * Parts already saved in Cache Storage are kept, so a dropped connection, a
+   * closed tab or iOS suspending the page resumes from the next part.         */
+  var GGUF_PART_BYTES = 50331648;           /* 48 MiB per part in the pinned repo */
+  var GGUF_TOTAL_BYTES = 639446880;         /* 12 x 48 MiB + a 33.8 MiB last part */
+  var IDLE_MS = 60000;                      /* a part that sends no data for 60 s is retried */
+  var GGUF_MANIFEST_URL = GGUF_BASE + "SHA256SUMS";
+  function namedError(message, kind) { var e = new Error(message); e.kind = kind; return e; }
+  function isQuotaError(e) { return !!e && (e.name === "QuotaExceededError" || /quota|exceeded|storage.*full/i.test(String(e.message || ""))); }
+  function friendlyLoadError(e, label) {
+    label = label || "this device";
+    if (e && e.kind) return e;
+    var text = String((e && e.message) || e || "");
+    if (e && e.name === "AbortError") return namedError("download paused — finished parts are kept", "cancelled");
+    if (isQuotaError(e)) return namedError("not enough free storage on " + label + " to save the model; free up space, then retry", "quota");
+    if (/memory|allocation|out of bounds|Aborted\(|RangeError|OOM/i.test(text)) return namedError(label + " ran out of memory loading the model", "memory");
+    if (/stalled|timed out/i.test(text)) return namedError("the download stalled (no data for a minute); retry to resume — finished parts are kept", "network");
+    if (/fetch|network|load failed|connection/i.test(text) || (e && e.name === "TypeError")) return namedError("the connection dropped; retry to resume — finished parts are kept", "network");
+    return namedError(text.slice(0, 160) || "download failed", "other");
+  }
+  function fetchOnce(url, signal, onBytes) {
+    var ctl = (typeof AbortController === "function") ? new AbortController() : null;
+    var stalled = false, timer = null, wake = null;
+    /* a stall also rejects the pending read, in case the browser does not end the stream on abort */
+    var stallSignal = new Promise(function (resolve, reject) { wake = reject; });
+    stallSignal["catch"](function () {});
+    function stop() { if (ctl) { try { ctl.abort(); } catch (e) {} } }
+    function arm() { if (timer !== null) clearTimeout(timer); timer = setTimeout(function () { stalled = true; stop(); wake(new Error("The download stalled")); }, IDLE_MS); }
+    function done() { if (timer !== null) { clearTimeout(timer); timer = null; } if (signal && signal.removeEventListener) signal.removeEventListener("abort", stop); }
+    if (signal && signal.addEventListener) signal.addEventListener("abort", stop);
+    var reader0 = { r: null };
+    arm();
+    return Promise.race([fetch(url, { cache: "no-store", credentials: "omit", signal: ctl ? ctl.signal : undefined }), stallSignal]).then(function (r) {
+      if (!r.ok) { var he = namedError("model download unavailable (" + r.status + ")", "http"); he.status = r.status; throw he; }
+      var reader = reader0.r = r.body && typeof r.body.getReader === "function" ? r.body.getReader() : null;
+      if (!reader) return r.blob().then(function (b) { if (onBytes) onBytes((b && b.size) || 0); return b; });
+      var chunks = [];
+      function pump() {
+        arm();
+        return Promise.race([reader.read(), stallSignal]).then(function (step) {
+          if (step.done) return new Blob(chunks);
+          chunks.push(step.value);
+          if (onBytes) onBytes(step.value.length);
+          return pump();
+        });
+      }
+      return pump();
+    }).then(function (b) { done(); return b; }, function (err) {
+      done();
+      if (stalled && reader0.r && reader0.r.cancel) { try { reader0.r.cancel()["catch"](function () {}); } catch (e) {} }
+      throw stalled ? new Error("The download stalled") : err;
+    });
+  }
+  /* One part, retried up to 3 times (2 s, 4 s apart). A 4xx answer is final. */
+  function ggufFetchPart(url, signal, onBytes) {
+    var attempts = 3;
+    function attempt(n) {
+      if (signal && signal.aborted) { var ab = new Error("cancelled"); ab.name = "AbortError"; return Promise.reject(ab); }
+      var got = 0;
+      return fetchOnce(url, signal, function (k) { got += k; if (onBytes) onBytes(k); })["catch"](function (err) {
+        if (onBytes && got) onBytes(-got); /* never count a retried part twice */
+        if ((err && err.name === "AbortError" && signal && signal.aborted) || n >= attempts ||
+            (err && err.kind === "http" && err.status >= 400 && err.status < 500 && err.status !== 429)) throw err;
+        return new Promise(function (r) { setTimeout(r, 2000 * n); }).then(function () { return attempt(n + 1); });
+      });
+    }
+    return attempt(1);
   }
   function hexSha256(blob) {
     return blob.arrayBuffer().then(function (buf) { return crypto.subtle.digest("SHA-256", buf); }).then(function (d) {
@@ -2148,70 +2212,317 @@
     return out + "<|im_start|>assistant\n<think>\n\n</think>\n\n";
   }
 
+  /* ---- Device capability, decided before anything is downloaded ---- *
+   * WebAssembly SIMD + exception handling (wllama needs both), WebGPU adapter and
+   * its buffer limits, cross-origin isolation (threads), device memory (iOS has
+   * no navigator.deviceMemory, so its class is used), free storage vs the
+   * model, Data Saver / cellular, and whether an earlier load closed the page. */
+  var WASM_SIMD = [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11];
+  var WASM_EXC = [0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 8, 1, 6, 0, 6, 64, 25, 11, 11];
+  var MIN_GPU_BUFFER = 256 * 1048576;
+  var LOADING_FLAG = "ecbiz_business_ai_loading";
+  function within(p, ms, fallback) {
+    return new Promise(function (resolve) {
+      var t = setTimeout(function () { resolve(fallback); }, ms);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function () { clearTimeout(t); resolve(fallback); });
+    });
+  }
+  function markLoadingFlag(backend) {
+    try { localStorage.setItem(LOADING_FLAG, JSON.stringify({ at: Date.now(), backend: backend })); } catch (e) {}
+  }
+  function clearLoadingFlag() { try { localStorage.removeItem(LOADING_FLAG); } catch (e) {} }
+  function previousLoadCrashed() {
+    try {
+      var f = JSON.parse(localStorage.getItem(LOADING_FLAG) || "null");
+      return f && typeof f.at === "number" && Date.now() - f.at < 7 * 864e5 ? f : null;
+    } catch (e) { return null; }
+  }
+  /* a normal navigation or tab close is not a crash */
+  try { if (typeof window.addEventListener === "function") window.addEventListener("pagehide", function () { if (aiLoading) clearLoadingFlag(); }); } catch (e) {}
+
+  function cachedGgufParts() {
+    if (typeof caches === "undefined" || !caches || typeof caches.open !== "function") return Promise.resolve({ parts: 0, bytes: 0, total: 0 });
+    return caches.has(GGUF_CACHE).then(function (has) { return has ? caches.open(GGUF_CACHE) : null; }).then(function (cache) {
+      if (!cache) return { parts: 0, bytes: 0, total: 13 };
+      return cache.keys().then(function (reqs) {
+        var n = 0;
+        for (var i = 0; i < reqs.length; i++) if (/model\.part-\d{2}$/.test(String(reqs[i].url))) n++;
+        return { parts: n, bytes: Math.min(GGUF_TOTAL_BYTES, n * GGUF_PART_BYTES), total: 13 };
+      });
+    })["catch"](function () { return { parts: 0, bytes: 0, total: 13 }; });
+  }
+  function gatherDeviceFacts() {
+    var nav = (typeof navigator !== "undefined" && navigator) || {};
+    var W = (typeof WebAssembly !== "undefined") ? WebAssembly : null;
+    function valid(bytes) { try { return !!(W && W.validate(new Uint8Array(bytes))); } catch (e) { return false; } }
+    var mem64 = false;
+    try { new W.Memory({ address: "i64", initial: BigInt(1) }); mem64 = true; } catch (e) {}
+    var conn = nav.connection || {};
+    var facts = {
+      ua: String(nav.userAgent || ""), touch: Number(nav.maxTouchPoints) || 0,
+      wasm: !!(W && typeof W.validate === "function"), simd: valid(WASM_SIMD), exceptions: valid(WASM_EXC),
+      jspi: !!(W && W.Suspending), mem64: mem64,
+      threads: (typeof crossOriginIsolated !== "undefined" && !!crossOriginIsolated) && typeof SharedArrayBuffer === "function",
+      deviceMemory: Number(nav.deviceMemory) || 0,
+      saveData: !!conn.saveData, cellular: conn.type === "cellular", slowNetwork: /(^|-)2g$/.test(conn.effectiveType || ""),
+      cacheStorage: true, gpu: { available: false }, storage: {}, crashed: previousLoadCrashed()
+    };
+    var cacheCheck = (typeof caches !== "undefined" && caches && typeof caches.has === "function")
+      ? within(caches.has(GGUF_CACHE).then(function () { return true; }), 3000, false)
+      /* no Cache Storage at all: the model can still run from memory this visit */
+      : Promise.resolve(typeof caches === "undefined" ? "none" : false);
+    var gpuCheck = (nav.gpu && typeof nav.gpu.requestAdapter === "function")
+      ? within(nav.gpu.requestAdapter(), 4000, null).then(function (a) {
+        if (!a) return { available: false, noAdapter: true };
+        var l = a.limits || {};
+        return {
+          available: true, fallback: !!(a.isFallbackAdapter || (a.info && a.info.isFallbackAdapter)),
+          maxBufferSize: Number(l.maxBufferSize) || 0, maxStorageBufferBindingSize: Number(l.maxStorageBufferBindingSize) || 0
+        };
+      })
+      : Promise.resolve({ available: false });
+    var storageCheck = (nav.storage && typeof nav.storage.estimate === "function")
+      ? within(nav.storage.estimate(), 3000, null).then(function (est) {
+        return est ? { quota: Number(est.quota) || 0, usage: Number(est.usage) || 0 } : {};
+      })
+      : Promise.resolve({});
+    return Promise.all([cacheCheck, gpuCheck, storageCheck, cachedGgufParts()]).then(function (r) {
+      facts.cacheStorage = r[0] === "none" ? "none" : !!r[0];
+      facts.gpu = r[1]; facts.storage = r[2]; facts.cachedBytes = r[3].bytes; facts.cachedParts = r[3].parts;
+      return facts;
+    });
+  }
+  var DEVICE_LABELS = {
+    iphone: "this iPhone", ipad: "this iPad", "android-phone": "this Android phone", "android-tablet": "this Android tablet",
+    chromebook: "this Chromebook", mac: "this Mac", windows: "this Windows computer", linux: "this computer", other: "this device"
+  };
+  function classifyDevice(ua, touch) {
+    if (/iPhone|iPod/.test(ua)) return "iphone";
+    if (/iPad/.test(ua) || (/Macintosh/.test(ua) && touch > 1)) return "ipad";
+    if (/Android/.test(ua)) return /Mobile/.test(ua) ? "android-phone" : "android-tablet";
+    if (/CrOS/.test(ua)) return "chromebook";
+    if (/Macintosh|Mac OS X/.test(ua)) return "mac";
+    if (/Windows/.test(ua)) return "windows";
+    if (/Linux|X11/.test(ua)) return "linux";
+    return "other";
+  }
+  function browserName(ua) {
+    if (/iPhone|iPod|iPad/.test(ua)) return "safari"; /* every iOS browser is WebKit underneath */
+    if (/Firefox\/|FxiOS/.test(ua)) return "firefox";
+    if (/Edg\//.test(ua)) return "edge";
+    if (/Chrome\/|CriOS|Chromium/.test(ua)) return "chrome";
+    if (/Safari\//.test(ua)) return "safari";
+    return "other";
+  }
+  function roundMb(b) { return Math.max(1, Math.round(b / 1e6 / 10) * 10); }
+  function capFirst(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* Pure: facts in, decision out (tests drive it with plain objects). */
+  function decideDevice(facts, model) {
+    var device = classifyDevice(facts.ua || "", facts.touch || 0), label = DEVICE_LABELS[device], browser = browserName(facts.ua || "");
+    var ios = device === "iphone" || device === "ipad";
+    var mobile = ios || device === "android-phone" || device === "android-tablet";
+    var reasons = [], notes = [], verdict = "ok";
+    function block(t) { verdict = "no"; reasons.push(t); }
+    function warn(t) { if (verdict === "ok") verdict = "warn"; reasons.push(t); }
+    var gpu = facts.gpu || {};
+    var fits = (!gpu.maxBufferSize || gpu.maxBufferSize >= MIN_GPU_BUFFER) &&
+      (!gpu.maxStorageBufferBindingSize || gpu.maxStorageBufferBindingSize >= MIN_GPU_BUFFER);
+    var backend = gpu.available && !gpu.fallback && fits ? "webgpu" : "wasm";
+    var compat = !facts.jspi || !facts.mem64;
+    if (!facts.wasm) block("This browser cannot run WebAssembly, which the local AI needs.");
+    else if (!facts.simd || !facts.exceptions) {
+      block(ios ? "The local AI needs iOS 16.4 or later. Update in Settings → General → Software Update."
+        : "This browser is too old for the local AI. Update it, or use a current Chrome, Edge, Firefox or Safari.");
+    }
+    if (facts.cacheStorage === false) block("This browser window cannot save the model (private browsing, or site data is blocked). Open the site in a normal window.");
+    var need = Math.max(0, model.bytes - (model.cachedBytes || 0));
+    var st = facts.storage || {}, quota = st.quota || 0, usage = st.usage || 0;
+    var free = quota ? Math.max(0, quota - usage) : null;
+    if (free !== null && need && free < need * 1.05 + 50e6) {
+      block("The local AI needs about " + roundMb(need) + " MB of free storage, but this browser can only save about " + roundMb(free) + " MB more. " +
+        (ios ? "Free up space in Settings → General → " + (device === "iphone" ? "iPhone" : "iPad") + " Storage, then try again." : "Free up space on " + label + ", then try again."));
+    }
+    var cpuMemory = model.bytes + (model.kvBytes != null ? model.kvBytes : 470e6) + (model.runtimeBytes != null ? model.runtimeBytes : 60e6);
+    var heavy = cpuMemory > 0.9e9;
+    var mem = facts.deviceMemory || 0;
+    if (mem && mem <= 1) block(capFirst(label) + " has about " + (mem < 1 ? "less than 1" : "1") + " GB of memory; the local AI needs at least 3 GB.");
+    else if (mem && mem <= 2) warn(capFirst(label) + " has about 2 GB of memory, so the page may close while the AI loads.");
+    else if (ios && backend === "wasm" && heavy) warn("On " + label + " the AI runs on the processor and needs about " + (cpuMemory / 1e9).toFixed(1) + " GB of memory, so older models may close the page while it loads.");
+    else if (mobile && !mem && backend === "wasm" && heavy) warn("On " + label + " the AI needs about " + (cpuMemory / 1e9).toFixed(1) + " GB of memory, so the page may close on phones with little memory.");
+    if (facts.crashed && verdict !== "no") warn("Last time the local AI was loading here, the page closed before it finished (usually because the device ran short of memory).");
+    if (facts.saveData) notes.push("Data Saver is on, so the download waits for you to start it.");
+    else if (facts.slowNetwork) notes.push("The connection looks slow; the download can take a long time.");
+    var summary = "On " + label + " the AI uses about " + roundMb(model.bytes) + " MB of storage" + (mobile || facts.cellular ? " and works best on Wi-Fi" : "") + ".";
+    var speed = backend === "webgpu" ? "It runs on the graphics chip (WebGPU)."
+      : compat ? "It runs on the processor in " + (browser === "firefox" ? "Firefox" : "Safari") + " compatibility mode, so marking can take a few minutes" + (browser === "firefox" && !mobile ? " (Chrome or Edge are faster)" : "") + "."
+        : "It runs on the processor (no WebGPU here), so marking can take a minute or two.";
+    var cached = (model.cachedBytes || 0) >= model.bytes;
+    return {
+      device: device, label: label, browser: browser, mobile: mobile, ios: ios, verdict: verdict, backend: backend,
+      reasons: reasons, notes: notes, summary: summary, speed: speed, compat: compat, threads: !!facts.threads,
+      memoryGB: mem || null, memoryEstimated: !mem, storage: { quota: quota || null, free: free, need: need }, cached: cached,
+      autoLoad: verdict === "ok" && !facts.saveData && (cached || (!mobile && !facts.cellular))
+    };
+  }
+  var lastDevice = null;
+  function assessDevice() {
+    return gatherDeviceFacts().then(function (facts) {
+      /* measured with llama.cpp: 604 MiB weights, 448 MiB KV cache at 4096 tokens, 32 MiB compute */
+      lastDevice = decideDevice(facts, { bytes: GGUF_TOTAL_BYTES, cachedBytes: facts.cachedBytes, kvBytes: 470e6, runtimeBytes: 60e6 });
+      lastDevice.cachedParts = facts.cachedParts;
+      aiState.capability = lastDevice;
+      aiState.cachedBytes = facts.cachedBytes;
+      /* a block that no longer applies (space freed, model saved) is lifted */
+      if (aiState.errorKind === "unsupported" && (lastDevice.verdict !== "no" || lastDevice.cached)) { aiState.error = ""; aiState.errorKind = ""; }
+      return lastDevice;
+    })["catch"](function () {
+      lastDevice = decideDevice({ ua: "", wasm: true, simd: true, exceptions: true, cacheStorage: true }, { bytes: GGUF_TOTAL_BYTES });
+      return lastDevice;
+    });
+  }
+  /* Keep the screen on during a long download where the browser supports it. */
+  function keepScreenAwake() {
+    var nav = (typeof navigator !== "undefined" && navigator) || {};
+    if (!nav.wakeLock || typeof nav.wakeLock.request !== "function" || typeof document === "undefined") return function () {};
+    var lock = null, active = true;
+    function take() {
+      if (!active || document.visibilityState === "hidden") return;
+      nav.wakeLock.request("screen").then(function (l) { if (active) lock = l; else l.release()["catch"](function () {}); }, function () {});
+    }
+    function again() { if (document.visibilityState === "visible" && (!lock || lock.released)) take(); }
+    take();
+    if (document.addEventListener) document.addEventListener("visibilitychange", again);
+    return function () {
+      active = false;
+      if (document.removeEventListener) document.removeEventListener("visibilitychange", again);
+      if (lock && lock.release) { try { lock.release()["catch"](function () {}); } catch (e) {} }
+      lock = null;
+    };
+  }
+  function deadline(p, ms, what) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { var e = new Error(what + " timed out"); e.name = "TimeoutError"; reject(e); }, ms);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
   var _ggufBlobs = [];
-  function openWllamaGenerator(progressCb, isStale) {
+  var downloadCtl = null;
+  /* The manifest lists each part's SHA-256. A saved copy is used when the
+   * network is unavailable, so a downloaded model also loads offline. */
+  function readManifest(cache) {
+    return deadline(fetch(GGUF_MANIFEST_URL, { cache: "no-store", credentials: "omit" }), 30000, "the model list").then(function (r) {
+      if (!r.ok) throw namedError("model download unavailable (" + r.status + ")", "http");
+      return r.text();
+    }).then(function (text) {
+      if (cache && typeof Response === "function") { try { cache.put(GGUF_MANIFEST_URL, new Response(text))["catch"](function () {}); } catch (e) {} }
+      return text;
+    }, function (err) {
+      if (!cache) throw friendlyLoadError(err);
+      return cache.match(GGUF_MANIFEST_URL).then(function (hit) { if (!hit) throw friendlyLoadError(err); return hit.text(); });
+    });
+  }
+  function openWllamaGenerator(progressCb, isStale, opts) {
+    opts = opts || {};
+    var signal = opts.signal, label = opts.label || "this device";
     var cachePromise = (typeof caches !== "undefined" && caches.open) ? caches.open(GGUF_CACHE)["catch"](function () { return null; }) : Promise.resolve(null);
     return cachePromise.then(function (cache) {
-      return ggufFetch(GGUF_BASE + "SHA256SUMS").then(function (r) { return r.text(); }).then(function (manifest) {
-        var lines = manifest.trim().split("\n"), parts = [];
+      return readManifest(cache).then(function (manifest) {
+        var lines = String(manifest).trim().split("\n"), parts = [];
         for (var i = 0; i < lines.length; i++) {
           var m = /^([a-f0-9]{64})\s+\*?(model\.part-\d{2})$/.exec(lines[i].trim());
           if (!m || m[2] !== "model.part-" + ("0" + i).slice(-2)) throw new Error("model manifest is incomplete");
           parts.push({ hash: m[1], url: GGUF_BASE + m[2] });
         }
         if (!parts.length) throw new Error("model manifest is empty");
-        var blobs = _ggufBlobs = [], index = 0;
+        var total = parts.length === 13 ? GGUF_TOTAL_BYTES : parts.length * GGUF_PART_BYTES;
+        var blobs = _ggufBlobs = [], index = 0, doneBytes = 0, current = 0;
+        function tell(phase) {
+          progressCb({ status: "gguf_progress", phase: phase, progress: Math.min(1, (doneBytes + current) / total), index: index, total: parts.length, loaded: doneBytes + current, bytes: total });
+        }
         function next() {
           if (index >= parts.length) return Promise.resolve();
-          if (isStale()) return Promise.reject(new Error("load cancelled"));
+          if (isStale()) return Promise.reject(namedError("download paused — finished parts are kept", "cancelled"));
           var part = parts[index];
-          /* Retry a failed download/blob read of the SAME part up to 3 times,
-           * waiting 2 s between attempts before finally throwing. */
-          function fetchPartWithRetry(part, cached) {
-            var attempts = 3;
-            function attempt(n) {
-              /* Re-check the cache on retries: a cached Response may be closed or
-               * corrupt, so a fresh hit (or a network fetch) can be usable. */
-              var pick = (n > 1 && cache)
-                ? cache.match(part.url)["catch"](function () { return null; })
-                : Promise.resolve(cached);
-              return pick.then(function (useCached) {
-                return (useCached ? Promise.resolve(useCached) : ggufFetch(part.url))
-                  .then(function (resp) { return resp.blob(); });
-              })["catch"](function (err) {
-                if (n >= attempts) throw err;
-                return new Promise(function (r) { setTimeout(r, 2000); }).then(function () { return attempt(n + 1); });
+          current = 0;
+          return (cache ? cache.match(part.url)["catch"](function () { return null; }) : Promise.resolve(null)).then(function (cached) {
+            var fromCache = cached ? cached.blob().then(function (b) {
+              return hexSha256(b).then(function (sum) {
+                if (sum === part.hash) return b;
+                /* a damaged saved part is replaced in the same run */
+                if (cache) cache["delete"](part.url);
+                return null;
               });
-            }
-            return attempt(1);
-          }
-          return (cache ? cache.match(part.url) : Promise.resolve(null)).then(function (cached) {
-            return fetchPartWithRetry(part, cached).then(function (blob) {
-              return hexSha256(blob).then(function (sum) {
-                if (sum !== part.hash) {
-                  if (cache) cache["delete"](part.url);
-                  throw new Error("a model file failed verification");
-                }
-                if (!cached && cache) { try { cache.put(part.url, new Response(blob))["catch"](function () {}); } catch (e) {} }
-                blobs.push(blob);
-                index++;
-                progressCb({ status: "gguf_progress", progress: index / parts.length, index: index, total: parts.length });
-                return next();
-              });
+            }, function () { return null; }) : Promise.resolve(null);
+            return fromCache.then(function (blob) {
+              if (blob) { tell("read"); return { blob: blob, saved: true }; }
+              tell("download");
+              return ggufFetchPart(part.url, signal, function (k) { current += k; tell("download"); }).then(function (b) {
+                return hexSha256(b).then(function (sum) {
+                  if (sum !== part.hash) throw namedError("a model file failed verification; retry the download", "verify");
+                  return { blob: b, saved: false };
+                });
+              }, function (err) { throw friendlyLoadError(err, label); });
             });
+          }).then(function (got) {
+            if (got.saved || !cache || typeof Response !== "function") return got.blob;
+            var put;
+            try { put = cache.put(part.url, new Response(got.blob)); } catch (e) { put = Promise.reject(e); }
+            return Promise.resolve(put).then(function () {
+              /* hold the saved (disk-backed) copy instead of the downloaded bytes in memory */
+              return cache.match(part.url).then(function (hit) { return hit ? hit.blob() : got.blob; })["catch"](function () { return got.blob; });
+            }, function (err) {
+              if (isQuotaError(err)) throw friendlyLoadError(err, label);
+              return got.blob;
+            });
+          }).then(function (blob) {
+            blobs.push(blob);
+            index++;
+            doneBytes += (blob && blob.size) || Math.min(GGUF_PART_BYTES, total - doneBytes);
+            current = 0;
+            tell(index >= parts.length ? "done" : "download");
+            return next();
           });
         }
         return next();
       }).then(function () {
         progressCb({ status: "gguf_loading" });
-        return dynamicImport(WLLAMA_PATH + "index.js");
+        return deadline(dynamicImport(WLLAMA_PATH + "index.js"), 90000, "loading the AI runtime");
       }).then(function (mod) {
-        var engine = new mod.Wllama({ "default": WLLAMA_PATH + "wasm/wllama.wasm" });
-        try { engine.setCompat("default", "firefox_safari"); } catch (e) {}
-        return engine.loadModel([new Blob(_ggufBlobs)], { n_ctx: 4096 }).then(function () { return engine; }, function (err) {
-          try { engine.exit(); } catch (e) {}
-          throw err;
-        });
+        /* WebGPU first where the adapter can hold the model, then the CPU
+         * (WebAssembly) path. Load settings are unchanged; the CPU path only
+         * switches WebGPU off. Ready only after a one-token check runs. */
+        var order = (opts.backend === "webgpu" && typeof navigator !== "undefined" && navigator.gpu) ? ["webgpu", "wasm"] : ["wasm"];
+        var lastErr = null;
+        function attempt(k) {
+          if (k >= order.length) {
+            var f = friendlyLoadError(lastErr, label);
+            throw f.kind === "other" ? namedError("the local AI could not start on " + label, "load") : f;
+          }
+          var choice = order[k];
+          var engine = new mod.Wllama({ "default": WLLAMA_PATH + "wasm/wllama.wasm" });
+          try { engine.setCompat("default", "firefox_safari"); } catch (e) {}
+          var params = choice === "wasm" ? { n_ctx: 4096, n_gpu_layers: 0 } : { n_ctx: 4096 };
+          markLoadingFlag(choice);
+          progressCb({ status: "gguf_loading", backend: choice });
+          return deadline(engine.loadModel([new Blob(_ggufBlobs)], params), choice === "webgpu" ? 240000 : 300000, "loading the model").then(function () {
+            progressCb({ status: "gguf_check", backend: choice });
+            return deadline(engine.createCompletion({ prompt: "1", max_tokens: 1, temperature: 0 }), 180000, "checking the model");
+          }).then(function () {
+            clearLoadingFlag();
+            engine.backend = choice;
+            return engine;
+          }, function (err) {
+            clearLoadingFlag();
+            lastErr = err;
+            return deadline(Promise.resolve().then(function () { return engine.exit(); }), 5000, "exit")["catch"](function () {}).then(function () {
+              try { if (engine.proxy && engine.proxy.worker && engine.proxy.worker.terminate) engine.proxy.worker.terminate(); } catch (e) {}
+              if (choice === "webgpu") progressCb({ status: "gguf_fallback" });
+              return attempt(k + 1);
+            });
+          });
+        }
+        return attempt(0);
       });
     }).then(function (engine) {
       var gen = function (prompt, opts) {
@@ -2228,6 +2539,7 @@
       };
       gen.isWllama = true;
       gen.engine = engine;
+      gen.backend = engine.backend || "wasm";
       gen.tokenizer = { apply_chat_template: function (messages) { return qwenChatPrompt(messages); } };
       return gen;
     });
@@ -2266,7 +2578,14 @@
     return chatTemplatePromise;
   }
 
-  function loadLocalAI(statusFn) {
+  var LOAD_IDLE_MS = 420000; /* no progress at all for 7 min => give up (downloads have their own 60 s idle retry) */
+  var releaseWake = function () {};
+  /* opts.auto: a background start (page mount / returning visit). It only runs
+   * when the device check says so: never on a device that cannot run the model,
+   * and on phones/tablets only when the model is already saved (no surprise
+   * 640 MB download on mobile data). */
+  function loadLocalAI(statusFn, opts) {
+    opts = opts || {};
     function status(s) {
       aiState.status = s;
       emitAi();
@@ -2286,6 +2605,10 @@
       clearLoadTimer();
       aiLoading = false;
       aiState.loading = false;
+      aiState.phase = "";
+      downloadCtl = null;
+      try { releaseWake(); } catch (e) {}
+      releaseWake = function () {};
       setDownloadBanner(false);
     }
     updateFileNotice();
@@ -2303,86 +2626,160 @@
     var epoch = ++loadEpoch;
     aiLoading = true;
     aiState.loading = true;
-    status("Local AI: loading the local marking model (llama.cpp)…");
-    showProgress();
-    updateDownloadBanner();
-    probeGpuAdapter();
-    loadChatTemplate(); /* prefetch the exact Qwen3 template while the model loads */
+    aiState.error = ""; aiState.errorKind = ""; aiState.phase = "check";
+    status("Local AI: checking this device…");
 
-    /* 20 min watchdog: a stalled shader compile / download must not leave the
-     * promise pending with aiLoading stuck true and no deterministic fallback. */
-    clearLoadTimer();
-    loadTimer = setTimeout(function () {
-      if (epoch !== loadEpoch) return;
+    /* Idle watchdog: any progress pushes it out, so a slow but moving download
+     * is never cut off, while a stalled one always falls back. */
+    function armWatchdog() {
       clearLoadTimer();
-      loadEpoch++; /* invalidate any late resolution from the stalled load */
-      generator = null;
-      aiReady = false;
-      finishLoading();
-      aiState.ready = false; aiState.percent = 0; emitAi();
-      hideProgress();
-      resetDownloadButton("Retry local AI download");
-      status("Local AI unavailable (model download timed out) — deterministic marker active.");
-    }, LOAD_TIMEOUT_MS);
+      loadTimer = setTimeout(function () {
+        if (epoch !== loadEpoch) return;
+        clearLoadTimer();
+        loadEpoch++; /* invalidate any late resolution from the stalled load */
+        if (downloadCtl) { try { downloadCtl.abort(); } catch (e) {} }
+        generator = null;
+        aiReady = false;
+        finishLoading();
+        aiState.ready = false; aiState.percent = 0; aiState.error = "the local AI stopped responding"; aiState.errorKind = "network"; emitAi();
+        hideProgress();
+        resetDownloadButton("Retry local AI download");
+        status("Local AI unavailable (the download or load stopped responding; retry to resume) — deterministic marker active.");
+      }, LOAD_IDLE_MS);
+    }
+    armWatchdog();
 
     function onProgress(p) {
       if (epoch !== loadEpoch) return;
+      armWatchdog();
       try {
         if (!p) return;
         if (p.status === "gguf_progress") {
           var gp = Math.min(99, Math.round(p.progress * 100));
-          setProgress(gp); aiState.percent = gp; emitAi();
-          status("Local AI: downloading marking model - part " + p.index + " of " + p.total + " (" + gp + "%)...");
+          setProgress(gp); aiState.percent = gp;
+          aiState.phase = p.phase === "read" ? "read" : "download";
+          aiState.loadedBytes = p.loaded || 0; aiState.totalBytes = p.bytes || GGUF_TOTAL_BYTES;
+          aiState.part = Math.min(p.total, p.index + 1); aiState.parts = p.total;
+          status(p.phase === "read"
+            ? "Local AI: checking the saved model - part " + aiState.part + " of " + p.total + "..."
+            : "Local AI: downloading the marking model - " + Math.round(aiState.loadedBytes / 1e6) + " of " + Math.round(aiState.totalBytes / 1e6) + " MB (" + gp + "%, part " + aiState.part + " of " + p.total + ")...");
           return;
         }
-        if (p.status === "gguf_loading") { setProgress(99); status("Local AI: loading the model into memory..."); return; }
-        if (p.status === "progress_total" && typeof p.progress === "number") {
-          var pct = Math.min(99, Math.round(p.progress * 100));
-          var mb = p.total ? " (" + Math.round((p.loaded || 0) / 1048576) + "/" + Math.round(p.total / 1048576) + " MB)" : "";
-          setProgress(pct);
-          aiState.percent = pct; emitAi();
-          status("Local AI: downloading Qwen 3 0.6B — " + pct + "%" + mb + "…");
-        } else if (p.status === "progress" && typeof p.progress === "number") {
-          /* Transformers.js reports per-file "progress" as a 0–100 percentage. */
-          aiState.percent = Math.min(99, Math.round(p.progress)); emitAi();
-          setProgress(aiState.percent);
-          status("Local AI: downloading " + (p.file ? String(p.file).split("/").pop() : "weights") + " (" + Math.round(p.progress) + "%)…");
-        } else if (p.status === "ready") {
-          setProgress(99);
-          status("Local AI: compiling WebGPU shaders…");
-        } else if (p.status === "done") {
-          setProgress(100);
-        }
+        if (p.status === "gguf_loading") { aiState.phase = "load"; setProgress(99); status("Local AI: loading the model into memory" + (p.backend === "webgpu" ? " (graphics chip)" : p.backend ? " (processor)" : "") + "..."); return; }
+        if (p.status === "gguf_check") { aiState.phase = "verify"; status("Local AI: checking that the model runs..."); return; }
+        if (p.status === "gguf_fallback") { aiState.phase = "load"; status("Local AI: the graphics chip could not run the model, switching to the processor..."); return; }
       } catch (e) {}
     }
 
-    openWllamaGenerator(onProgress, function () { return epoch !== loadEpoch; }).then(function (pipe) {
-      if (epoch !== loadEpoch || !pipe) return;
-      generator = pipe;
-      aiReady = true;
-      finishLoading();
-      aiState.ready = true; aiState.percent = 100; emitAi();
-      aiState.device = "wasm"; aiState.reason = "llama.cpp (CPU/WASM)";
-      try { EC.store.set(GGUF_CACHED_KEY, true); } catch (e) {}
-      /* Legacy tier keys must match the original raw localStorage values. */
-      try {
-        localStorage.setItem("ecbiz_qwen3_cached_tier_v2", "0.6b");
-        localStorage.setItem("ecbiz_qwen_preferred_tier", "0.6b");
-      } catch (e) {}
-      hideProgress();
-      try { console.log("[Local AI] model ready (GGUF via llama.cpp/wllama, CPU/WASM)."); } catch (e) {}
-      status("Local AI: Qwen 3 0.6B downloaded and ready — marking can use the local model.");
-      enableAiRun();
-      resetDownloadButton("Local AI ready");
-    }, function (err) {
+    assessDevice().then(function (dev) {
       if (epoch !== loadEpoch) return;
+      if (dev.verdict === "no" && !dev.cached) {
+        finishLoading();
+        aiState.ready = false; aiState.percent = 0;
+        aiState.error = dev.reasons.join(" "); aiState.errorKind = "unsupported";
+        hideProgress();
+        status("Local AI unavailable (" + dev.reasons.join(" ") + ") — deterministic marker active.");
+        return;
+      }
+      if (opts.auto && !dev.autoLoad) {
+        /* stay on the instant examiner; the panel offers the download */
+        finishLoading();
+        aiState.autoSkipped = true;
+        status("Local AI: not loaded — instant deterministic marker is active.");
+        return;
+      }
+      showProgress();
+      updateDownloadBanner();
+      probeGpuAdapter();
+      loadChatTemplate(); /* prefetch the exact Qwen3 template while the model loads */
+      releaseWake = keepScreenAwake();
+      if (!opts.auto) {
+        /* asks the browser not to clear the model when space runs low (user-started only) */
+        try { if (navigator.storage && navigator.storage.persist) within(navigator.storage.persist(), 5000, false); } catch (e) {}
+      }
+      downloadCtl = (typeof AbortController === "function") ? new AbortController() : null;
+      aiState.phase = "download";
+      status("Local AI: loading the local marking model (llama.cpp)…");
+      return openWllamaGenerator(onProgress, function () { return epoch !== loadEpoch; },
+        { signal: downloadCtl ? downloadCtl.signal : undefined, label: dev.label, backend: dev.backend }).then(function (pipe) {
+        if (epoch !== loadEpoch || !pipe) {
+          /* cancelled or timed out while loading: free the late engine */
+          try { if (pipe && pipe.engine && pipe.engine.exit) pipe.engine.exit(); } catch (e) {}
+          return;
+        }
+        generator = pipe;
+        aiReady = true;
+        finishLoading();
+        aiState.ready = true; aiState.percent = 100; aiState.cachedBytes = GGUF_TOTAL_BYTES;
+        if (lastDevice) lastDevice.cached = true;
+        emitAi();
+        aiState.device = pipe.backend === "webgpu" ? "webgpu" : "wasm";
+        aiState.reason = pipe.backend === "webgpu" ? "llama.cpp (WebGPU)" : "llama.cpp (CPU/WASM)";
+        try { EC.store.set(GGUF_CACHED_KEY, true); } catch (e) {}
+        /* Legacy tier keys must match the original raw localStorage values. */
+        try {
+          localStorage.setItem("ecbiz_qwen3_cached_tier_v2", "0.6b");
+          localStorage.setItem("ecbiz_qwen_preferred_tier", "0.6b");
+        } catch (e) {}
+        hideProgress();
+        try { console.log("[Local AI] model ready (GGUF via llama.cpp/wllama, " + (pipe.backend === "webgpu" ? "WebGPU" : "CPU/WASM") + ")."); } catch (e) {}
+        status("Local AI: Qwen 3 0.6B downloaded and ready — marking can use the local model.");
+        enableAiRun();
+        resetDownloadButton("Local AI ready");
+      });
+    }).then(null, function (err) {
+      if (epoch !== loadEpoch) return;
+      var f = friendlyLoadError(err, lastDevice && lastDevice.label);
       generator = null;
       aiReady = false;
       finishLoading();
-      aiState.ready = false; aiState.percent = 0; emitAi();
+      aiState.ready = false; aiState.percent = 0;
+      aiState.error = f.message; aiState.errorKind = f.kind || "other";
+      emitAi();
       hideProgress();
       resetDownloadButton("Retry local AI download");
-      status("Local AI unavailable (" + (err && err.message ? err.message : "download failed") + ") — deterministic marker active.");
+      assessDevice().then(function () { emitAi(); });
+      status("Local AI unavailable (" + (f.message || "download failed") + ") — deterministic marker active.");
+    });
+  }
+
+  /* Stop a download in progress. Parts already saved are kept for the next start. */
+  function cancelLocalAI() {
+    if (!aiLoading) return false;
+    loadEpoch++;
+    if (downloadCtl) { try { downloadCtl.abort(); } catch (e) {} }
+    clearLoadTimer();
+    aiLoading = false; aiState.loading = false; aiState.phase = ""; downloadCtl = null;
+    try { releaseWake(); } catch (e) {}
+    releaseWake = function () {};
+    setDownloadBanner(false);
+    hideProgress();
+    aiState.percent = 0; aiState.error = ""; aiState.errorKind = "cancelled";
+    return assessDevice().then(function (d) {
+      var bytes = aiState.cachedBytes || 0;
+      aiState.status = d && d.cached ? "Local AI: loading stopped — the model stays saved on this device."
+        : "Local AI: download paused — " + Math.round(bytes / 1e6) + " MB is saved and it resumes from there.";
+      emitAi();
+      return true;
+    });
+  }
+
+  /* Remove the downloaded model from this browser (and unload it). */
+  function removeLocalAI() {
+    if (aiBusy) return Promise.resolve(false);
+    if (aiLoading) cancelLocalAI();
+    var engine = generator && generator.engine;
+    generator = null; aiReady = false;
+    aiState.ready = false; aiState.percent = 0; aiState.cachedBytes = 0; aiState.error = ""; aiState.errorKind = "";
+    try { EC.store.set(GGUF_CACHED_KEY, false); EC.store.set("qwen3_cached_v2", false); } catch (e) {}
+    clearLoadingFlag();
+    var exit = engine && engine.exit ? deadline(Promise.resolve().then(function () { return engine.exit(); }), 5000, "exit")["catch"](function () {}) : Promise.resolve();
+    return exit.then(function () {
+      return (typeof caches !== "undefined" && caches && caches["delete"]) ? caches["delete"](GGUF_CACHE)["catch"](function () {}) : null;
+    }).then(function () {
+      aiState.status = "Local AI: removed from this browser — instant deterministic marker is active.";
+      emitAi();
+      return assessDevice().then(function () { emitAi(); return true; });
     });
   }
 
@@ -3338,7 +3735,13 @@
   };
   EC.ai = {
     /* No-op while busy/loading — a second load or generation cannot be started. */
-    load: function () { if (aiBusy || aiLoading) return; loadLocalAI(); },
+    /* load({ auto: true }) is a background start that the device check may decline. */
+    load: function (opts) { if (aiBusy || aiLoading) return; loadLocalAI(null, opts && typeof opts === "object" ? opts : null); },
+    cancel: function () { return cancelLocalAI(); },
+    remove: function () { return removeLocalAI(); },
+    /* Device check (Promise) and its last result (sync, null before the first check). */
+    checkDevice: function () { return assessDevice().then(function (d) { emitAi(); return d; }); },
+    device: function () { return lastDevice; },
     setMode: function (mode) { return setEngineMode(mode); },
     getMode: function () { return engineMode; },
     isReady: function () { return aiReady; },
@@ -3351,6 +3754,7 @@
       buildQuestionTopic: buildQuestionTopic, caseCopyProfile: caseCopyProfile,
       topicHits: topicHits, levelLabelFor: levelLabelFor
     },
+    _deviceTest: { decideDevice: decideDevice, classifyDevice: classifyDevice, friendlyLoadError: friendlyLoadError, ggufFetchPart: ggufFetchPart },
     onChange: function (fn) {
       if (typeof fn === "function") { aiListeners.push(fn); try { fn(aiState); } catch (e) {} }
     },
@@ -3361,7 +3765,9 @@
    * without clicking anything. */
   if (window.location.protocol !== "file:" && EC.store && typeof EC.store.get === "function" &&
       (EC.store.get(GGUF_CACHED_KEY, false) || EC.store.get("qwen3_cached_v2", false))) {
-    setTimeout(function () { loadLocalAI(); }, 1200);
+    /* auto: on a phone whose saved model was cleared by the browser, this
+     * does not silently start a fresh 640 MB download */
+    setTimeout(function () { loadLocalAI(null, { auto: true }); }, 1200);
   }
   EC.register("ai-marker", { title: "AI Marker", render: renderView });
 })();

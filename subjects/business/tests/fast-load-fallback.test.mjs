@@ -53,9 +53,14 @@ const onDisk = (url) => {
   return fileURLToPath(new URL(relative, dataRoot));
 };
 
-test('non-gzip fallback requests real files for every section bank', async () => {
-  for (const paper of [1, 2]) {
-    for (let n = 1; n <= 6; n += 1) {
+const readJSON = (p) => JSON.parse(readFileSync(fileURLToPath(new URL(p, root)), 'utf8'));
+const p1Index = readJSON('data/paper1-index.json');
+const p2Index = readJSON('data/paper2-index.json');
+
+test('non-gzip fallback requests real files for every chunk', async () => {
+  for (const [paper, index] of [[1, p1Index], [2, p2Index]]) {
+    for (const sec of index.sections) {
+      const n = sec.n;
       const name = `paper${paper}.sections/paper${paper}-section-${n}`;
       const { EC, requested } = makeHarness(); // no DecompressionStream -> fallback
       await EC.load(name);
@@ -64,6 +69,11 @@ test('non-gzip fallback requests real files for every section bank', async () =>
       assert.match(url, /^\.\/data\/paper[12]\.sections\/section-\d+\.json$/,
         `${name}: fallback URL ${url} does not mirror the plain JSON layout`);
       assert.ok(existsSync(onDisk(url)), `${name}: ${url} -> ${onDisk(url)} does not exist`);
+      /* The canonical raw name from the index must exist too (Paper 1's
+         primary chunk name; Paper 2's name alias). */
+      const rawName = sec.gz.replace(/\.gz$/, '');
+      assert.ok(existsSync(onDisk(`./data/${rawName}`)), `${name}: ${rawName} must exist`);
+      assert.ok(existsSync(onDisk(`./data/gz/${sec.gz}`)), `${name}: gz ${sec.gz} must exist`);
     }
   }
 });
@@ -76,7 +86,12 @@ test('non-gzip fallback keeps ordinary names unchanged', async () => {
 });
 
 test('gzip path still uses the compressed bank name', async () => {
-  const { EC, requested } = makeHarness({ gzip: true });
-  await EC.load('paper1.sections/paper1-section-1');
-  assert.deepEqual(requested, ['./data/gz/paper1.sections/paper1-section-1.json.gz']);
+  for (const index of [p1Index, p2Index]) {
+    const sec = index.sections[index.sections.length - 1];
+    const name = sec.loadName;
+    const { EC, requested } = makeHarness({ gzip: true });
+    await EC.load(name);
+    assert.deepEqual(requested, [`./data/gz/${sec.gz}`]);
+    assert.ok(existsSync(fileURLToPath(new URL(`data/gz/${sec.gz}`, root))));
+  }
 });

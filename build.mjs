@@ -66,7 +66,7 @@ if (existsSync(compatAssets)) {
 const businessDir = path.join(subjectsDir, "business");
 const distBusiness = path.join(distSubjects, "business");
 mkdirSync(distBusiness, { recursive: true });
-for (const f of ["Business.html", "video.html", "index.html", "404.html", "legacy.html", "style.css", "site.css"]) {
+for (const f of ["Business.html", "video.html", "index.html", "404.html", "legacy.html", "style.css", "site.css", "sw.js"]) {
   const src = path.join(businessDir, f);
   if (existsSync(src)) cpSync(src, path.join(distBusiness, f));
 }
