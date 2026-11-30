@@ -25,6 +25,7 @@
     section: 1,
     sections: [],            // section metadata from paper2-index.json
     totalCases: 3000,
+    sectionSize: 55,         // cases per chunk, from paper2-index.json
     sectionCache: {},        // section number -> verbatim case array
     sectionPending: {},      // section number -> in-flight load promise
     indexPending: null,
@@ -126,19 +127,22 @@
   }
 
   /* ------------------------------------------------------------------ *
-   * Lazy section bank. The small index is loaded first; each 500-case    *
-   * section is fetched (and cached) only when it is needed. Set numbers, *
-   * saved positions and URLs remain global across all six sections.      *
+   * Lazy chunk bank. The small index is loaded first; each ~55-case     *
+   * chunk is fetched (and cached) only when it is needed, and the next  *
+   * chunk is prefetched within 10 cases of the end. Set numbers, saved  *
+   * positions and URLs stay global across every chunk in the index.     *
    * ------------------------------------------------------------------ */
-  function sectionCount() { return state.sections.length || 6; }
+  function sectionCount() { return state.sections.length || 1; }
   function totalCases() { return state.totalCases || 3000; }
+  function sectionSize() { return state.sectionSize || 55; }
   function sectionMeta(n) {
     for (var i = 0; i < state.sections.length; i++) {
       if (state.sections[i].n === n) return state.sections[i];
     }
-    return { n: n, title: 'Section ' + n, file: 'paper2.sections/section-' + n + '.json',
-      loadName: 'paper2.sections/paper2-section-' + n, count: 500,
-      start: (n - 1) * 500 + 1, end: n * 500 };
+    var size = sectionSize();
+    return { n: n, title: 'Section ' + n, file: 'paper2.sections/paper2-section-' + n + '.json',
+      loadName: 'paper2.sections/paper2-section-' + n, count: size,
+      start: (n - 1) * size + 1, end: n * size };
   }
   function sectionStart(n) { return sectionMeta(n).start - 1; }
   function sectionForGlobal(g) {
@@ -146,7 +150,7 @@
       var m = state.sections[i];
       if (g >= m.start - 1 && g <= m.end - 1) return m.n;
     }
-    return Math.max(1, Math.min(sectionCount(), Math.floor(g / 500) + 1));
+    return Math.max(1, Math.min(sectionCount(), Math.floor(g / sectionSize()) + 1));
   }
   function globalIndexOfId(id) {
     var m = /^P2_SET_(\d+)$/.exec(s(id));
@@ -208,6 +212,21 @@
       });
     });
     return state.sectionPending[n];
+  }
+  /* Silent prefetch: within 10 cases of the end of the current chunk, warm the
+     next one so crossing the boundary feels instant. Uses the same cached
+     loader and index-derived sizes; no status line and no re-render. */
+  function maybePrefetch() {
+    if (!state.ready || !state.data.length) return;
+    /* A filtered/saved set has its own hard boundary; navigation cannot cross
+       it, so there is nothing to warm. */
+    if (state.filterUnit || state.onlySaved || state.search) return;
+    var meta = sectionMeta(state.section);
+    var g = globalIndexOf(scenario());
+    if (g < meta.end - 11 || g > meta.end - 1) return;
+    var next = state.section + 1;
+    if (next > sectionCount() || state.sectionCache[next] || state.sectionPending[next]) return;
+    loadSection(next)["catch"](function () { });
   }
   function updateInlineStatus() {
     var el = mainEl && mainEl.querySelector('[data-p2-inline-status]');
@@ -1972,6 +1991,10 @@
     savePosition();
     syncUrl();
     renderAll();
+    /* Let the synchronous caller finish its assertions before warming a chunk;
+       a prefetch never changes state or UI either way. */
+    if (typeof setTimeout === 'function') setTimeout(maybePrefetch, 0);
+    else maybePrefetch();
   }
   function applyGlobalCase(idx) {
     state.index = clampI(idx - sectionStart(state.section), 0, state.data.length - 1);
@@ -2338,42 +2361,12 @@
       return r.json();
     });
   }
-  function fetchFullRaw() {
-    if (typeof fetch !== 'function') return Promise.reject(new Error('fetch unavailable'));
-    return fetch('./data/paper2.json', { cache: 'force-cache' }).then(function (r) {
-      if (!r.ok) throw new Error('Cannot load paper2.json (' + r.status + ')');
-      return r.json();
-    });
-  }
   function applyIndex(idx) {
     if (!idx || !Array.isArray(idx.sections) || !idx.sections.length) throw new Error('Empty Paper 2 index');
     state.sections = idx.sections;
+    state.sectionSize = Number(idx.sectionSize) ||
+      idx.sections.reduce(function (a, sec) { return a + (sec.count || 0); }, 0) / idx.sections.length;
     state.totalCases = idx.total || idx.sections.reduce(function (a, sec) { return a + (sec.count || 0); }, 0);
-  }
-  /* The untouched full bank remains the last-resort fallback. */
-  function applyFullBank(data) {
-    if (!Array.isArray(data) || !data.length) throw new Error('Empty Paper 2 bank');
-    state.sections = [];
-    state.totalCases = data.length;
-    for (var n = 1; n <= 6; n++) {
-      var start = (n - 1) * 500;
-      var arr = data.slice(start, start + 500);
-      state.sectionCache[n] = arr;
-      state.sections.push({ n: n, title: 'Section ' + n,
-        file: 'paper2.sections/section-' + n + '.json',
-        loadName: 'paper2.sections/paper2-section-' + n,
-        count: arr.length, start: start + 1, end: start + arr.length });
-    }
-  }
-  function fallbackFull() {
-    var p = null;
-    try { p = EC.load('paper2'); } catch (e) { p = null; }
-    if (!p || typeof p.then !== 'function') p = fetchFullRaw();
-    return Promise.resolve(p).then(function (data) {
-      applyFullBank(data);
-    }, function () {
-      return fetchFullRaw().then(function (data) { applyFullBank(data); });
-    });
   }
   function loadIndex() {
     if (state.sections.length) return Promise.resolve();
@@ -2385,11 +2378,22 @@
     } catch (e) { p = null; }
     if (!p || typeof p.then !== 'function') p = fetchIndexRaw();
     state.indexPending = Promise.resolve(p).then(function (idx) {
+      /* A stale precompressed index (six 500-case sections) must not win over
+         the rebuilt plain index; fetch the small plain file in that case. */
+      if (idx && idx.sections && idx.sections.length === 6 && idx.sectionSize === 500 &&
+          typeof fetch === 'function') {
+        return fetch('./data/paper2-index.json?fresh=1', { cache: 'no-cache' }).then(function (r) {
+          if (!r.ok) throw new Error('Cannot refresh paper2-index.json');
+          return r.json();
+        });
+      }
+      return idx;
+    }).then(function (idx) {
       delete state.indexPending;
       applyIndex(idx);
-    }, function () {
+    }, function (err) {
       delete state.indexPending;
-      return fallbackFull();
+      throw err;
     });
     return state.indexPending;
   }
@@ -2444,6 +2448,7 @@
     state.timerRunning = false;
     state.ready = true;
     renderAll();
+    maybePrefetch();
     if (state.search) { state.pickerOpen = true; renderAll(); ensureAllSections(); }
   }
 
@@ -2501,20 +2506,16 @@
         initFromData(main, params, data, sectionN, globalCase);
         finish();
       }
-      /* Only the small index and the one tapped section are requested on boot.
-       * If either fails, the original full bank is the fallback. */
+      /* Only the small index and the one tapped chunk are requested on boot.
+       * If either fails, show the retryable error state — never fetch the
+       * monolithic bank. */
       function boot() {
         try {
-          var g = initialGlobal(params);
-          var n = sectionForGlobal(g);
-          loadIndex().then(function () { return loadSection(n); }).then(function (data) {
-            complete(n, g, data);
-          }, function () {
-            if (finished) return;
-            fallbackFull().then(function () { return loadSection(n); }).then(function (data) {
-              complete(n, g, data);
-            }, fail);
-          });
+          loadIndex().then(function () {
+            var g = initialGlobal(params);
+            var n = sectionForGlobal(g);
+            return loadSection(n).then(function (data) { complete(n, g, data); });
+          }, fail);
         } catch (err) { fail(err); }
       }
 

@@ -1,0 +1,234 @@
+/* Quilio: video lessons. One long video (about 45 minutes) for each topic, going from the basics to A* depth.
+   Like the short films, every frame is drawn live on a canvas from a script, so a video costs a few kilobytes,
+   stays sharp at any size and can be scrubbed. The script is data: each scene is a kind (title, points, definition,
+   worked calculation, table, "pause and think", exam tip, a scene borrowed from a short film, or a custom drawing)
+   plus the narration. The narration is the caption, the voice and the transcript.
+   Each topic's script lives in js/vl/<topic hash>.js and is loaded only when it is opened.
+   Routes: #videos · #video/<topic hash>                                                       */
+(function () {
+  'use strict';
+  // which topics have a video so far (the hub shows the rest as "in production")
+  const READY = ['igcse-t1', 'igcse-t2', 'igcse-t3', 'igcse-t4', 'igcse-t5', 'igcse-t6', 'igcse-t7', 'igcse-t8', 'igcse-t9', 'igcse-t10', 'igcse-t11', 'igcse-t12', 'as-t1', 'as-t2'];
+  const W = 960, H = 540, TAU = Math.PI * 2;
+  const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); }, sg = (u, a, b) => ez((u - a) / (b - a));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mmss = s => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0'); };
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+  const G = () => window.GC;
+  const LIB = {}, waiting = {};
+  const COL = { ink: '#eaf2ff', dim: '#9db3d0', gold: '#ffd84a', blue: '#4ea3ff', pink: '#ff7ab6', green: '#4fd08a', red: '#ff7a7a', card: 'rgba(255,255,255,.06)', line: 'rgba(190,215,255,.35)' };
+
+  /* ---------- loading a topic's script ---------- */
+  function add(id, v) { LIB[id] = prepare(v); (waiting[id] || []).forEach(f => f(LIB[id])); delete waiting[id]; }
+  function load(id) {
+    if (LIB[id]) return Promise.resolve(LIB[id]);
+    return new Promise((ok, no) => {
+      (waiting[id] = waiting[id] || []).push(ok);
+      if (document.querySelector(`script[data-vl="${id}"]`)) return;
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 1}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+    });
+  }
+  const words = s => String(s).split(/\s+/).filter(Boolean).length;
+  // a "pause and think" becomes two scenes: the question (with a countdown), then the answer
+  function prepare(v) {
+    const scenes = [], chapters = [];
+    v.chapters.forEach((c, ci) => {
+      chapters.push({ t: c.t, at: scenes.length });
+      scenes.push({ k: 'title', ch: ci, n: c.n || `Chapter ${ci + 1}. ${c.t}.`, t: c.t, sub: c.sub || '' });
+      c.s.forEach(x => {
+        if (x.k === 'q') { scenes.push(Object.assign({}, x, { ch: ci, phase: 0, n: x.n || `Pause and think. ${x.q} Pause the video if you need more time.`, min: 9 })); scenes.push(Object.assign({}, x, { ch: ci, phase: 1, n: x.an || x.a })); }
+        else scenes.push(Object.assign({ ch: ci }, x));
+      });
+    });
+    let at = 0;
+    scenes.forEach(s => { s.d = Math.max(s.min || 5, words(s.n) / 2.55 + 1.6); s.t0 = at; at += s.d; });
+    chapters.forEach(c => { c.t0 = scenes[c.at].t0; });
+    return Object.assign({}, v, { scenes, chapters, dur: at });
+  }
+
+  /* ---------- drawing ---------- */
+  function wrap(g, s, maxW) {
+    const out = []; String(s).split('\n').forEach(par => { let line = ''; par.split(' ').forEach(w => { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; }); out.push(line); });
+    return out;
+  }
+  function text(g, s, x, y, o = {}) {
+    const px = o.px || 24, a = o.a == null ? 1 : o.a; if (a <= 0.01) return y;
+    g.save(); g.globalAlpha = cl(a); g.fillStyle = o.col || COL.ink; g.font = `${o.wt || 400} ${px}px ${o.serif ? 'Georgia, serif' : 'Jost, sans-serif'}`; g.textAlign = o.al || 'left'; g.textBaseline = 'top';
+    const L = o.max ? wrap(g, s, o.max) : [String(s)], lh = o.lh || px * 1.32;
+    L.forEach((l, i) => g.fillText(l, x, y + i * lh)); g.restore();
+    return y + L.length * lh;
+  }
+  function card(g, x, y, w, h, col, a = 1, fill) { g.save(); g.globalAlpha = cl(a); g.fillStyle = fill || COL.card; g.strokeStyle = col || COL.line; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, 16) : g.rect(x, y, w, h); g.fill(); g.stroke(); g.restore(); }
+  const head = (g, s, u, col) => { text(g, s, 60, 44, { px: 34, wt: 300, a: sg(u, 0, 0.06), col }); g.save(); g.globalAlpha = sg(u, 0, 0.08); g.fillStyle = col || COL.gold; g.fillRect(60, 92, 70 * sg(u, 0, 0.12), 3); g.restore(); };
+  const reveal = (n, u, span = 0.75) => i => sg(u, 0.04 + i * span / Math.max(1, n), 0.04 + i * span / Math.max(1, n) + 0.06);
+  const K = () => window.Films && Films.kit;
+
+  const DRAW = {
+    title(g, s, u, t, T, v) {
+      const k = K(); if (k) for (let i = 0; i < 40; i++) k.atom(g, 80 + ((k.rnd(i) * 900 + T * 12 * (k.rnd(i + 3) - 0.3)) % 900 + 900) % 900, 60 + k.rnd(i + 7) * 420 + Math.sin(T * 0.6 + i) * 8, 3 + k.rnd(i + 2) * 6, i % 3 ? k.C.A : k.C.e, '', 0.25);
+      text(g, `Chapter ${s.ch + 1} of ${v.chapters.length}`, W / 2, 168, { px: 18, al: 'center', col: COL.gold, a: sg(u, 0, 0.15), wt: 500 });
+      text(g, s.t, W / 2, 208, { px: 50, al: 'center', wt: 300, a: sg(u, 0.05, 0.25), max: 820, lh: 60 });
+      if (s.sub) text(g, s.sub, W / 2, 360, { px: 21, al: 'center', col: COL.dim, a: sg(u, 0.15, 0.35), max: 720 });
+    },
+    pts(g, s, u) {
+      head(g, s.h, u); const r = reveal(s.p.length, u); let y = 126;
+      s.p.forEach((p, i) => { const a = r(i); if (a <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = s.col || COL.blue; g.beginPath(); g.arc(78, y + 15, 6, 0, TAU); g.fill(); g.restore(); y = text(g, p, 100, y + (1 - a) * 8, { px: s.px || 25, a, max: 790, lh: (s.px || 25) * 1.35 }) + 16; });
+    },
+    def(g, s, u) {
+      text(g, 'DEFINITION · learn it word for word', 80, 70, { px: 16, wt: 600, col: COL.gold, a: sg(u, 0, 0.08) });
+      card(g, 60, 104, 840, 330, COL.gold, sg(u, 0, 0.1), 'rgba(255,216,74,.07)');
+      text(g, s.term, 100, 140, { px: 40, wt: 400, a: sg(u, 0.03, 0.15) });
+      text(g, s.text, 100, 210, { px: 27, serif: true, a: sg(u, 0.1, 0.25), max: 760, lh: 40 });
+    },
+    eq(g, s, u) {
+      if (s.h) head(g, s.h, u); const r = reveal(s.lines.length, u, 0.7), n = s.lines.length, gap = Math.min(86, 330 / n);
+      s.lines.forEach((l, i) => text(g, l, W / 2, 150 + i * gap + (n < 3 ? 50 : 0), { px: s.px || 38, al: 'center', a: r(i), col: i === n - 1 && s.last ? COL.gold : COL.ink, max: 860 }));
+      if (s.note) text(g, s.note, W / 2, 452, { px: 19, al: 'center', col: COL.dim, a: sg(u, 0.75, 0.85), max: 820 });
+    },
+    calc(g, s, u) {
+      head(g, s.h || 'Worked example', u, COL.green);
+      card(g, 60, 112, 840, 74, COL.line, sg(u, 0, 0.1)); text(g, s.q, 84, 124, { px: 20, a: sg(u, 0.02, 0.12), max: 800, lh: 25 });
+      const r = reveal(s.steps.length, u, 0.78); let y = 206;
+      s.steps.forEach((p, i) => { const last = i === s.steps.length - 1; y = text(g, (last ? '⇒  ' : `${i + 1}.  `) + p, 84, y, { px: s.px || 23, a: r(i), col: last ? COL.gold : COL.ink, max: 800, lh: (s.px || 23) * 1.3, wt: last ? 500 : 400 }) + 9; });
+    },
+    tbl(g, s, u) {
+      head(g, s.h, u); const R = s.rows, nc = R[0].length, x0 = 60, w = 840, c0 = s.c0 || (nc > 2 ? 0.24 : 0.4), cw = i => i === 0 ? w * c0 : w * (1 - c0) / (nc - 1), rh = Math.min(64, 340 / R.length), r = reveal(R.length, u, 0.7);
+      R.forEach((row, ri) => { const a = r(ri), y = 118 + ri * rh; if (a <= 0) return; let x = x0; g.save(); g.globalAlpha = a; g.fillStyle = ri === 0 ? 'rgba(78,163,255,.18)' : ri % 2 ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.0)'; g.fillRect(x0, y, w, rh - 4); g.restore();
+        row.forEach((c, ci) => { text(g, c, x + 12, y + 6, { px: Math.min(s.px || 19, rh * 0.36), a, wt: ri === 0 || ci === 0 ? 500 : 400, col: ri === 0 ? COL.gold : COL.ink, max: cw(ci) - 20, lh: Math.min(s.px || 19, rh * 0.36) * 1.2 }); x += cw(ci); }); });
+    },
+    q(g, s, u) {
+      text(g, s.phase ? 'THE ANSWER' : 'PAUSE AND THINK', 80, 70, { px: 16, wt: 600, col: s.phase ? COL.green : COL.pink });
+      card(g, 60, 104, 840, s.phase ? 120 : 250, s.phase ? COL.line : COL.pink, 1, s.phase ? COL.card : 'rgba(255,122,182,.07)');
+      text(g, s.q, 90, 128, { px: s.phase ? 21 : 29, max: 780, lh: s.phase ? 27 : 40, col: s.phase ? COL.dim : COL.ink });
+      if (!s.phase) { const k = 1 - u; g.save(); g.strokeStyle = COL.pink; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(W / 2, 440, 34, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); g.restore(); text(g, String(Math.ceil(k * s.d)), W / 2, 424, { px: 26, al: 'center', wt: 500 }); }
+      else text(g, s.a, 90, 250, { px: 26, max: 790, lh: 37, a: sg(u, 0, 0.12) });
+    },
+    tip(g, s, u) {
+      const warn = s.warn, col = warn ? COL.red : COL.green;
+      text(g, warn ? 'COMMON MISTAKE' : 'EXAM TIP', 80, 70, { px: 16, wt: 600, col, a: sg(u, 0, 0.08) });
+      card(g, 60, 104, 840, 330, col, sg(u, 0, 0.1), warn ? 'rgba(255,122,122,.07)' : 'rgba(79,208,138,.07)');
+      let y = text(g, s.h, 100, 136, { px: 32, wt: 400, a: sg(u, 0.03, 0.15), max: 760 });
+      text(g, s.p, 100, y + 18, { px: 24, a: sg(u, 0.1, 0.25), max: 760, lh: 34 });
+    },
+    sum(g, s, u) {
+      head(g, s.h || 'Checklist', u, COL.green); const r = reveal(s.p.length, u, 0.8); let y = 120;
+      s.p.forEach((p, i) => { const a = r(i); if (a <= 0) return; text(g, '✓', 70, y, { px: 22, col: COL.green, a, wt: 600 }); y = text(g, p, 104, y, { px: s.px || 21, a, max: 790, lh: (s.px || 21) * 1.3 }) + 10; });
+    },
+    film(g, s, u, t, T) { const f = window.Films && Films._F[s.f]; if (!f) return; const sc = f.scenes[s.s]; try { sc[2](g, s.u0 != null ? s.u0 + (s.u1 - s.u0) * u : u, t, T); } catch (e) { } if (s.h) text(g, s.h, 30, 18, { px: 18, col: COL.dim }); },
+    fx(g, s, u, t, T) { if (s.h) head(g, s.h, u); try { s.d2(g, u, t, T, K(), { text, card, COL, sg, cl, ez }); } catch (e) { } },
+  };
+
+  /* ---------- the voice: the same male British voice Lumen uses (the device's own en-GB voice, e.g. "Daniel"),
+     so it costs nothing to download and works offline. Chosen by the same scoring as Lumen, with Daniel first. */
+  const SS = (() => { try { return window.speechSynthesis && window.SpeechSynthesisUtterance ? window.speechSynthesis : null; } catch (e) { return null; } })();
+  let VOICE = null;
+  function pickVoice() {
+    if (!SS) return null; if (VOICE) return VOICE; let vs = []; try { vs = SS.getVoices() || []; } catch (e) { }
+    const en = vs.filter(v => /^en([-_]|$)/i.test(v.lang || '')); if (!en.length) return null;
+    const sc = v => { const n = v.name || ''; let k = 0; if (/daniel/i.test(n)) k += 12; if (/arthur|oliver|ryan|george|male/i.test(n) && !/female/i.test(n)) k += 5; if (v.localService) k += 6; if (/en[-_]GB/i.test(v.lang)) k += 3; else if (/en[-_](US|AU|IE|NZ)/i.test(v.lang)) k += 2; if (/premium|enhanced|natural|neural/i.test(n)) k += 4; if (/compact|novelty|whisper|bells|bubbles|cellos|zarvox|trinoids|jester|organ|bad news|good news|boing|albert|fred|junior|ralph|superstar|wobble/i.test(n)) k -= 8; return k; };
+    en.sort((a, b) => sc(b) - sc(a)); VOICE = en[0]; return VOICE;
+  }
+  if (SS) try { SS.addEventListener('voiceschanged', () => { VOICE = null; }); } catch (e) { }
+  const unlock = () => { if (!SS || unlock.done) return; unlock.done = true; try { const u = new SpeechSynthesisUtterance('.'); u.volume = 0; u.rate = 2; SS.speak(u); } catch (e) { } };   // iPad only lets speech start inside a tap
+  const VOX = SS ? {
+    speak: (s, r) => new Promise(ok => { try { SS.cancel(); const u = new SpeechSynthesisUtterance(s), v = pickVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; u.rate = cl(r * 0.98, 0.5, 2); u.pitch = 1; u.onend = ok; u.onerror = ok; if (SS.paused) SS.resume(); SS.speak(u); } catch (e) { ok(); } }),
+    stop: () => { try { SS.cancel(); } catch (e) { } },
+    name: () => (pickVoice() || {}).name || 'device voice'
+  } : null;
+  const SAYFIX = [[/Eₐ/g, 'E A'], [/ΔH/g, 'delta H'], [/°C/g, ' degrees Celsius'], [/ K\b/g, ' kelvin'], [/cm³/g, ' centimetres cubed'], [/dm³/g, ' decimetres cubed'], [/m³/g, ' metres cubed'], [/→/g, ' gives '], [/⇌/g, ' is in equilibrium with '], [/×/g, ' times '], [/÷/g, ' divided by '], [/≈/g, ' about '], [/Mᵣ|Mr\b/g, 'M r'], [/Aᵣ/g, 'A r'], [/\(s\)/g, ''], [/\(l\)/g, ''], [/\(g\)/g, ''], [/\(aq\)/g, '']];
+  const sayText = t => { let s = String(t); SAYFIX.forEach(r => { s = s.replace(r[0], r[1]); }); return window.Films && Films.say ? Films.say(s) : s; };
+
+  /* ---------- the player ---------- */
+  let stopActive = null;
+  function player(root, v, id) {
+    const S = v.scenes, KEY = 'qvl.pos.' + id;
+    root.innerHTML = `<div class="vl-player film"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}. Captions below; the full transcript is under the video."></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
+      <p class="film-cap vl-cap" aria-live="off"></p>
+      <div class="vl-bar"><div class="vl-track"><i class="vl-fill"></i>${v.chapters.map(c => `<b style="left:${c.t0 / v.dur * 100}%"></b>`).join('')}</div><input type="range" min="0" max="${v.dur}" step="0.1" value="0" aria-label="Position in the video"></div>
+      <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip film-rate">1×</button><button type="button" class="chip vl-voice" aria-pressed="true" hidden>Voice: on</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div></div>`;
+    const c = root.querySelector('canvas'), g = c.getContext('2d'), big = root.querySelector('.film-big'), pp = root.querySelector('.film-pp'), bar = root.querySelector('input[type=range]'), fill = root.querySelector('.vl-fill'), cap = root.querySelector('.vl-cap'), time = root.querySelector('.film-time'), rateB = root.querySelector('.film-rate'), voiceB = root.querySelector('.vl-voice');
+    let T = Math.min(store.get(KEY, 0), v.dur - 1), playing = false, last = 0, raf = 0, dead = false, rate = 1, voice = null, speaking = false, spoken = -1, token = 0, spokeAt = 0, capAt = -1, narr = store.get('qvl.voice', true), saveAt = 0;
+    const setVoice = () => { if (dead || !VOX) return; voice = VOX; voiceB.hidden = false; voiceB.textContent = 'Voice: ' + (narr ? 'on' : 'off'); voiceB.setAttribute('aria-pressed', narr); voiceB.title = 'Narration: ' + VOX.name(); };
+    setVoice();
+    const at = t => { let lo = 0, hi = S.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (S[m].t0 <= t) lo = m; else hi = m - 1; } return lo; };
+    const hush = () => { token++; speaking = false; spoken = -1; if (voice) voice.stop(); };
+    const onChap = () => { const ch = S[at(T)].ch; root.dispatchEvent(new CustomEvent('vl-chapter', { detail: ch })); };
+    let lastCh = -1;
+    function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(280, Math.round(c.clientWidth * dpr)); if (c.width !== w) { c.width = w; c.height = Math.round(w * H / W); } }
+    function draw() {
+      size(); const k = c.width / W; g.setTransform(k, 0, 0, k, 0, 0);
+      const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#081a33'); bg.addColorStop(1, '#0d2b52'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+      const vg = g.createRadialGradient(W / 2, H / 2, 120, W / 2, H / 2, 620); vg.addColorStop(0, 'rgba(90,150,255,.14)'); vg.addColorStop(1, 'rgba(0,0,0,.28)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+      const i = at(T), s = S[i], t = Math.min(s.d, T - s.t0), u = t / s.d;
+      g.save(); try { (DRAW[s.k] || DRAW.pts)(g, s, u, t, T, v); } catch (e) { } g.restore();
+      const fade = Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(9,30,58,${(1 - cl(fade)) * 0.8})`; g.fillRect(0, 0, W, H); }
+      text(g, `${v.chapters[s.ch].t}`, 22, H - 34, { px: 14, col: 'rgba(234,242,255,.5)', wt: 500 });
+      if (i !== capAt) { capAt = i; cap.textContent = s.n; }
+      if (s.ch !== lastCh) { lastCh = s.ch; onChap(); }
+      bar.value = T; fill.style.width = (T / v.dur * 100) + '%'; time.textContent = `${mmss(T)} / ${mmss(v.dur)}`;
+    }
+    function tick(now) {
+      if (dead || !playing) return; const dt = Math.min(0.1, (now - last) / 1000); last = now;
+      const i = at(T), s = S[i], end = s.t0 + s.d;
+      if (narr && voice && spoken !== i) { spoken = i; speaking = true; spokeAt = now; const my = ++token, done = () => { if (my === token) speaking = false; }; try { voice.speak(sayText(s.n), rate).then(done, done); } catch (e) { speaking = false; } }
+      if (speaking && now - spokeAt > (s.d * 1.6 / rate + 4) * 1000) speaking = false;   // a voice that never reports the end must not freeze the video
+      if (speaking && T + dt * rate >= end - 0.05) { T = end - 0.05; draw(); raf = requestAnimationFrame(tick); return; }   // the picture waits for the voice
+      T += dt * rate; if (T >= v.dur) { T = v.dur; set(false); store.set(KEY, 0); draw(); return; }
+      if (now - saveAt > 3000) { saveAt = now; store.set(KEY, T); }
+      draw(); raf = requestAnimationFrame(tick);
+    }
+    function set(on) { playing = on; if (on) { if (stopActive && stopActive !== stopMe) stopActive(); stopActive = stopMe; big.hidden = true; last = performance.now(); raf = requestAnimationFrame(tick); } else { hush(); store.set(KEY, T); } pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+    function stopMe() { if (playing) set(false); }
+    const seek = t => { T = cl(t, 0, v.dur - 0.01); hush(); store.set(KEY, T); draw(); };
+    big.addEventListener('click', () => { unlock(); set(true); }); pp.addEventListener('click', () => { unlock(); set(!playing); }); c.addEventListener('click', () => { unlock(); set(!playing); });
+    bar.addEventListener('input', () => { seek(+bar.value); });
+    root.querySelectorAll('.vl-sk').forEach(b => b.addEventListener('click', () => { const i = at(T), j = cl(i + +b.dataset.sk, 0, S.length - 1); seek(+b.dataset.sk < 0 && T - S[i].t0 > 2 ? S[i].t0 : S[j].t0); }));
+    rateB.addEventListener('click', () => { rate = { 1: 1.25, 1.25: 1.5, 1.5: 2, 2: 0.75, 0.75: 1 }[rate]; rateB.textContent = rate + '×'; if (speaking) { const keep = T; hush(); T = keep; } });
+    voiceB.addEventListener('click', () => { narr = !narr; store.set('qvl.voice', narr); voiceB.textContent = 'Voice: ' + (narr ? 'on' : 'off'); voiceB.setAttribute('aria-pressed', narr); if (!narr) hush(); });
+    root.querySelector('.vl-fs').addEventListener('click', () => { const el = root.querySelector('.vl-player'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); });
+    const onKey = e => { if (!root.isConnected || /input|textarea|select/i.test((e.target.tagName || ''))) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); set(!playing); } else if (e.key === 'ArrowRight') seek(T + 10); else if (e.key === 'ArrowLeft') seek(T - 10); };
+    document.addEventListener('keydown', onKey);
+    const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
+    let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(c); }
+    if (T > 5) { big.setAttribute('aria-label', 'Carry on from ' + mmss(T)); }
+    draw();
+    return { seek, at: () => T, stop: () => { dead = true; if (playing) hush(); store.set(KEY, T); cancelAnimationFrame(raf); document.removeEventListener('keydown', onKey); document.removeEventListener('visibilitychange', onVis); if (ro) ro.disconnect(); } };
+  }
+
+  /* ---------- pages ---------- */
+  const crumbs = parts => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#chemistry">Chemistry</a>${parts.map(p => `<span>${p[0] ? `<a href="${p[0]}">${esc(p[1])}</a>` : esc(p[1])}</span>`).join('')}</nav>`;
+  let current = null;
+  function hub(view) {
+    document.title = 'Video lessons · Quilio';
+    const stages = G().IDX.stages, seen = store.get('qvl.seen', {});
+    view.innerHTML = `<div class="page vl-hub">${crumbs([['', 'Video lessons']])}<header class="page-head"><p class="kicker">Watch · about 45 minutes each</p><h1>Video lessons</h1><p>One long video for every topic. Each starts from the basics and goes all the way to A* depth: definitions to learn word for word, worked calculations, the mistakes examiners see most, and questions to pause and think about. Chapters let you jump straight to the part you need. The short films in each lecture are still there for quick revision.</p></header>
+      ${stages.map(S => `<section class="ps-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="ps-topics">${S.topics.map(T => READY.includes(T.hash) ? `<a class="panel ps-topic vl-topic" href="#video/${T.hash}"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>🎬 Ready${seen[T.hash] ? ' · watched ' + Math.round(seen[T.hash] * 100) + '%' : ''}</small></a>` : `<div class="panel ps-topic vl-soon"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>In production · <a href="#${T.hash}">short lectures</a></small></div>`).join('')}</div></section>`).join('')}</div>`;
+  }
+  async function lesson(view, T) {
+    const S = T.stage; document.title = `${T.title} · Video lesson · Quilio`;
+    view.innerHTML = `<div class="page vl-page" style="--hue:var(--${S.id})">${crumbs([['#videos', 'Video lessons'], ['#' + T.hash, `${S.label} · Topic ${T.n}`], ['', 'Video']])}<p class="cr-wait">Loading the video…</p></div>`;
+    let v; try { v = await load(T.hash); } catch (e) { view.querySelector('.cr-wait').textContent = 'This video is not ready yet.'; return; }
+    if (!view.querySelector('.vl-page')) return;
+    const nxt = S.topics[S.topics.indexOf(T) + 1];
+    view.querySelector('.vl-page').innerHTML = `${crumbs([['#videos', 'Video lessons'], ['#' + T.hash, `${S.label} · Topic ${T.n}`], ['', 'Video']])}
+      <header class="page-head vl-head"><p class="kicker">${esc(S.label)} · Topic ${T.n} · video lesson</p><h1>${esc(v.title)}</h1><p>${esc(v.intro || '')}</p><p class="vl-meta">${mmss(v.dur)} · ${v.chapters.length} chapters · ${v.scenes.filter(s => s.k === 'q' && !s.phase).length} pause-and-think questions</p></header>
+      <div class="vl-wrap"><div class="vl-main"></div><aside class="vl-side panel"><h4>Chapters</h4><ol>${v.chapters.map((c, i) => `<li><button type="button" data-ch="${i}"><span>${esc(c.t)}</span><small>${mmss(c.t0)}</small></button></li>`).join('')}</ol></aside></div>
+      <details class="vl-script panel"><summary>Read the full transcript</summary>${v.chapters.map((c, i) => `<h3>${i + 1}. ${esc(c.t)}</h3><p>${v.scenes.filter(s => s.ch === i && s.k !== 'title').map(s => esc(s.n)).join(' ')}</p>`).join('')}</details>
+      <nav class="lect-nav" aria-label="More">${`<a href="#${T.hash}"><small>Then read</small><b>The short lectures for this topic</b></a>`}${`<a href="#practice-sets/${T.hash}"><small>Then practise</small><b>Practice sets for ${esc(T.title)}</b></a>`}</nav>`;
+    if (current) current.stop();
+    const box = view.querySelector('.vl-main'); current = player(box, v, T.hash);
+    const btns = [...view.querySelectorAll('.vl-side [data-ch]')];
+    btns.forEach(b => b.addEventListener('click', () => { current.seek(v.chapters[+b.dataset.ch].t0); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    box.addEventListener('vl-chapter', e => { btns.forEach((b, i) => b.classList.toggle('is-on', i === e.detail)); const seen = store.get('qvl.seen', {}); seen[T.hash] = Math.max(seen[T.hash] || 0, (e.detail + 1) / v.chapters.length); store.set('qvl.seen', seen); });
+  }
+  function page(view, h) {
+    if (current) { current.stop(); current = null; }
+    const k = h.split('/')[1], T = k && G().IDX.stages.flatMap(S => S.topics).find(t => t.hash === k);
+    if (h.startsWith('video/') && T && READY.includes(k)) return lesson(view, T);
+    if (h.startsWith('video/')) { location.replace('#videos'); return; }
+    hub(view);
+  }
+  window.addEventListener('hashchange', () => { if (current && !/^#video\//.test(location.hash)) { current.stop(); current = null; } });
+  const banner = T => READY.includes(T.hash) ? `<a class="panel vl-banner" href="#video/${T.hash}"><span class="vl-play">▶</span><span><b>Watch the full video lesson</b><small>About 45 minutes, from the basics to A*, with chapters</small></span></a>` : '';
+  window.VL = { add, load, page, banner, has: id => READY.includes(id), ready: READY, _prepare: prepare };
+})();

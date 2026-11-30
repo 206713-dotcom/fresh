@@ -8,7 +8,7 @@
 
 **Where it stands:** EcBiz has been tested with a small group of classmates and shared with my school for review. It is in early use, not widely used, and I am not claiming otherwise.
 
-*README last reviewed: 30 November 2026 — describes the static, zero-build app, the 86-video library (25 topic videos and 61 syllabus-point videos), the Learn study site and service worker, the key-term definition popovers, and the 174-test local suite.*
+*README last reviewed: 30 November 2026 — describes the static, zero-build app, the 86-video library (25 topic videos and 61 syllabus-point videos), the Learn study site and service worker, the key-term definition popovers, and the 231-test local suite.*
 
 [Source on GitHub (Fresh hub)](https://github.com/206713-dotcom/fresh) · [Report an issue](https://forms.gle/6X2CAR1LkSQGRBx68) · [Run it locally](#run-ecbiz-locally) · [Deploy your own](#deploy-ecbiz)
 
@@ -19,7 +19,7 @@
 [![Concept videos](https://img.shields.io/badge/Videos-86_videos_·_825_scenes-7C3AED)](#concept-videos)
 [![Local AI](https://img.shields.io/badge/AI-Qwen_3_0.6B_·_CPU%2FWASM-FF6F00)](js/views/ai-marker.js)
 [![Local progress](https://img.shields.io/badge/Progress-This_browser-203e32)](#local-progress-and-privacy)
-[![Local tests](https://img.shields.io/badge/Tests-174_passing-2ea043)](#quality-and-verification)
+[![Local tests](https://img.shields.io/badge/Tests-231_passing-2ea043)](#quality-and-verification)
 [![Licence: MIT](https://img.shields.io/badge/Licence-MIT-2ea043.svg)](#licence)
 
 > **Independent student project.** EcBiz is not affiliated with, endorsed by, or connected to Cambridge International. It is a revision aid, not an official qualification resource. Always check the official syllabus and mark scheme.
@@ -100,7 +100,7 @@ Below is how the work was divided: what I designed and tested myself, and what w
 | Achievements | **14** defined; the Learn tool normally shows **13** until the avatar-styling milestone is met | `js/views/misc.js`, `learn/site/tools.js` |
 | Themes | **5** (2 free, 3 points-unlocked) | `js/views/misc.js` |
 | Boss encounters | **6** | `js/views/boss.js` |
-| Automated tests | **174** passing across **36** Business test files | `tests/*.test.mjs` |
+| Automated tests | **231** passing across **43** Business test files | `tests/*.test.mjs` |
 
 That is **12,000 multiple-choice questions**, **48,000 structured Paper 1 and Paper 2 questions**, a separate **189-question verified archive**, **86 narrated concept videos** with 825 audio clips, and lesson, glossary and revision material spanning all six sections.
 
@@ -388,7 +388,7 @@ Getting a 0.6B (very small) model to behave like a Cambridge examiner was not on
 
 The first version of the local examiner returned a number. It was not trustworthy. Most of the later work was **subtraction**: removing scoring power from the model, removing the bigger model tier, removing paragraph totals from 12-mark results, removing Application marks from 2-mark definitions, and removing the assumption that a bigger model would fix a marking problem the code should have enforced.
 
-Each fix came from a concrete failure I found while testing: a definition that scored 1/2 despite two correct points, a 12-mark conclusion that showed two different evaluation scores, a repeated case fact earning application twice, a paragraph full of "therefore" with no consequence. These became **174 Node tests across 36 Business test files**, run with `node --test tests/*.test.mjs`. They cover consequence detection, AO maxima, Level gating, paragraph-isolation clamping, 2-mark pure-knowledge scoring, duplicate-paragraph rules, an accuracy baseline of 15 real questions in seven answer shapes with 200 seeded invariants, fallback behaviour and the static-site wiring. The served marking rules live in `js/views/ai-marker.js`.
+Each fix came from a concrete failure I found while testing: a definition that scored 1/2 despite two correct points, a 12-mark conclusion that showed two different evaluation scores, a repeated case fact earning application twice, a paragraph full of "therefore" with no consequence. These became **231 Node tests across 43 Business test files**, run with `node --test tests/*.test.mjs`. They cover consequence detection, AO maxima, Level gating, paragraph-isolation clamping, 2-mark pure-knowledge scoring, duplicate-paragraph rules, an accuracy baseline of 15 real questions in seven answer shapes with 200 seeded invariants, fallback behaviour and the static-site wiring. The served marking rules live in `js/views/ai-marker.js`.
 
 I relied on the regression checks. A small model will always be a little unpredictable; the checks are what stop that unpredictability from becoming a marking policy. Keeping AO cards off the 12-mark results screen is an example: the Level gating in code, not paragraph addition, decides the displayed mark.
 
@@ -703,7 +703,7 @@ Open `http://localhost:8000/subjects/business/learn/index.html#start` for the st
 | `js/fast-load.js`, `data/gz/`, `sw.js` | Gzip loader with plain-JSON fallback, 43 precompressed files (~97 MB raw → ~19 MB for the active banks), and the versioned asset/data service worker |
 | `js/views/ai-marker.js` | Instant examiner plus the optional Qwen 3 0.6B local GGUF/WASM model |
 | `tools/` | Video gatekeeper, caption/render compiler, narration synthesis, data compression and video-slice scripts (see [VIDEO_PIPELINE.md](VIDEO_PIPELINE.md) and [FAST-LOAD.md](FAST-LOAD.md)) |
-| `tests/*.test.mjs` | 36 headless test files (174 tests) for the marker, data integrity, routing, videos and static-site parity |
+| `tests/*.test.mjs` | 43 headless test files (231 tests) for the marker, data integrity, routing, videos and static-site parity |
 | `assets/` | Images, local model worker/WASM and the two local PDFs |
 | `legacy.html` | The previous compiled app, kept as a rollback reference |
 
@@ -717,7 +717,7 @@ Open `http://localhost:8000/subjects/business/learn/index.html#start` for the st
 4. Use the **quiz** route for fast retrieval and **Tools → Mocks** when you want the clock on.
 5. Try **Local AI** on a written answer if you want the optional on-device marker; the Instant examiner works without it.
 6. Refresh the page to check that your progress, including watched videos, is restored in the same browser.
-7. Run `node --test tests/*.test.mjs` from `subjects/business/` to repeat the 174 local checks.
+7. Run `node --test tests/*.test.mjs` from `subjects/business/` to repeat the 231 local checks.
 
 ---
 
@@ -772,7 +772,7 @@ Fresh/
 │   │   │   ├── videos/render/        # 25 render manifests
 │   │   │   └── …                     # images, worker, WASM, two local PDFs
 │   │   ├── tools/                    # video pipeline + data compression scripts
-│   │   ├── tests/                    # 36 headless test files (174 tests)
+│   │   ├── tests/                    # 43 headless test files (231 tests)
 │   │   ├── VIDEO_PIPELINE.md, FAST-LOAD.md
 │   │   └── PARITY-AUDIT-MASTER.md, PARITY-AUDIT-MASTER-v2.md
 │   └── economics.html / economics/   # the same plain-file format
@@ -793,7 +793,7 @@ EcBiz is checked in layers:
 | JSON integrity | Every `data/*.json` and `tmp_shards/*.json` parses cleanly |
 | Browser pass | Every tab, filter, quiz size, lesson, mock format, modal and responsive breakpoint is exercised manually |
 | Video gates | Syllabus audit, visual/math/timing audit and a deterministic Python gatekeeper; 25/25 topic videos approved, 825/825 narration clips, 25 captions and 25 render manifests present |
-| Local test suite | `node --test tests/*.test.mjs` — **174 tests, 174 passing, across 36 Business test files**: 6 engine tests, 6 marker-accuracy tests over 15 real questions × 7 answer shapes with 200 seeded invariants, 4 service-worker/lazy-video tests, 2 key-term highlight tests, 2 hover tests, plus routing, export, progress, flags, video-sync and G1–G23 parity checks |
+| Local test suite | `node --test tests/*.test.mjs` — **231 tests, 231 passing, across 43 Business test files**: 6 engine tests, 6 marker-accuracy tests over 15 real questions × 7 answer shapes with 200 seeded invariants, 4 service-worker/lazy-video tests, 2 key-term highlight tests, 2 hover tests, plus routing, export, progress, flags, video-sync and G1–G23 parity checks |
 | Fast-load | 43 precompressed files (31 data-bank copies plus 12 section files); 16 small files warmed on idle, the six MCQ banks only on capable devices; plain-JSON fallback on a missing or broken gzip or a browser without `DecompressionStream` |
 | Service worker | Version `v1`: versioned JS/CSS cache-first, data JSON stale-while-revalidate, HTML navigation never cached, clients claimed immediately |
 | Content provenance | Verified questions carry source, verification and mark-scheme status fields |
@@ -801,7 +801,7 @@ EcBiz is checked in layers:
 
 The checks cover the failure modes behind the fixes above: consequence chains versus restatements, AO maxima for every paper and mark tier, Level 3 / Level 2 / Level 1 / Level 0 gating, paragraph-by-paragraph clamping when the model over-credits a weak second paragraph, 2-mark pure-knowledge definitions, duplicate-paragraph and repeated-point rejection, and the mock Qwen `paragraphs[]` path. Alongside the 15-question live baseline, the suite replays 61 recorded rows from `tests/fixtures/marker-accuracy-before.json`, so a change that shifts marks on real questions is visible immediately.
 
-The original React/TypeScript authoring source and its larger grading suite are not part of this checkout; the served static site is covered by the 174 Node tests above together with the static syntax, JSON integrity, fast-load, service-worker, browser and video gates. There is also a repo-level `tests/econ-business-sites.test.mjs` with 16 cross-subject checks, nine of which touch Business; at review time four assertions in that file were stale against current wiring, so the reliable Business signal is the local suite.
+The original React/TypeScript authoring source and its larger grading suite are not part of this checkout; the served static site is covered by the 231 Node tests above together with the static syntax, JSON integrity, fast-load, service-worker, browser and video gates. There is also a repo-level `tests/econ-business-sites.test.mjs` with 16 cross-subject checks, nine of which touch Business; at review time four assertions in that file were stale against current wiring, so the reliable Business signal is the local suite.
 
 ---
 
@@ -857,13 +857,13 @@ Views became lazy-loaded, the two large banks were split into indexes plus one s
 
 ### The verification build
 
-The local suite grew to 174 tests across 36 files, including an accuracy baseline of real questions in seven answer shapes, determinism invariants, marker-engine rules, key-term highlight coverage, hover behaviour, service-worker wiring, routing, progress counts and video sync. The tests now guard the same rules that the earlier, no-longer-checked-in authoring suite was written to enforce.
+The local suite grew to 231 tests across 43 files, including an accuracy baseline of real questions in seven answer shapes, determinism invariants, marker-engine rules, key-term highlight coverage, hover behaviour, service-worker wiring, routing, progress counts and video sync. The tests now guard the same rules that the earlier, no-longer-checked-in authoring suite was written to enforce.
 
 ---
 
 ## Roadmap
 
-- [x] Add automated checks for the marking rules, AO caps and Level gating (`node --test tests/*.test.mjs`, 174 tests across 36 files).
+- [x] Add automated checks for the marking rules, AO caps and Level gating (`node --test tests/*.test.mjs`, 231 tests across 43 files).
 - [x] Extend automated coverage to routing, progress counts, local flags, video progress, key-term highlights and hover behaviour.
 - [ ] Continue extending coverage to local persistence, the fallback examiner and content integrity.
 - [x] Add a review workflow for flagging and correcting a question from inside the app.

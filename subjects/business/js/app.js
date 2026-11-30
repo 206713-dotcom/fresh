@@ -10,10 +10,10 @@
      stays baked into this file so first paint remains instant.
      ------------------------------------------------------------------ */
   var VIEW_SCRIPTS = {
-    quiz: './js/views/quiz.js?v=balanced', drill: './js/views/quiz.js?v=balanced',
-    challenge: './js/views/quiz.js?v=balanced', 'quick-quiz': './js/views/quiz.js?v=balanced',
-    practice: './js/views/paper1.js?v=auditfix1', paper1: './js/views/paper1.js?v=auditfix1',
-    paper2: './js/views/paper2.js?v=aimark2',
+    quiz: './js/views/quiz.js?v=mastery1', drill: './js/views/quiz.js?v=mastery1',
+    challenge: './js/views/quiz.js?v=mastery1', 'quick-quiz': './js/views/quiz.js?v=mastery1',
+    practice: './js/views/paper1.js?v=chunks1', paper1: './js/views/paper1.js?v=chunks1',
+    paper2: './js/views/paper2.js?v=chunks1',
     checklist: './js/views/checklist.js?v=videos7',
     glossary: './js/views/glossary.js',
     lessons: './js/views/lessons.js?v=balanced',
@@ -83,7 +83,9 @@
     Object.keys(params || {}).forEach(function (k) {
       query += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
     });
-    try { history.replaceState(null, "", location.pathname + query); }
+    /* A real navigation must add a history entry so Back returns to the view
+       the student came from (the popstate listener below re-renders it). */
+    try { history.pushState(null, "", location.pathname + query); }
     catch (e) { location.search = query; return; }
     EC.render();
   };

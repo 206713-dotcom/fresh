@@ -49,6 +49,25 @@
   var bankError = '';
   var renderSeq = 0;
 
+  /* ---------- MCQ mastery (shared with the workspace) ---------- */
+  var MASTERY = window.BizMcqMastery;
+  function qid(q) {
+    if (!q) return '';
+    return String(q.id || ((q.chapter || '') + '|' + (q.question || '')));
+  }
+  function masteryRecord(q, correct) {
+    if (!MASTERY || typeof MASTERY.record !== 'function' || !q) return;
+    try { MASTERY.record(qid(q), !!correct); } catch (err) {}
+  }
+  function masteryFilter(list) {
+    if (!MASTERY || typeof MASTERY.filter !== 'function') return list;
+    try { return MASTERY.filter(list, qid).items; } catch (err) { return list; }
+  }
+  function masteryNote() {
+    if (!MASTERY || typeof MASTERY.noteHtml !== 'function') return '';
+    try { return MASTERY.noteHtml(MASTERY.hiddenCount(), 'hm-note'); } catch (err) { return ''; }
+  }
+
   /* ---------- small ES5 helpers ---------- */
   function e(v) {
     return String(v == null ? '' : v)
@@ -362,7 +381,7 @@
           if (item.id) out.push(item);
         });
       });
-      return out;
+      return masteryFilter(out);
     })['catch'](function (err) {
       bankError = 'The question bank did not load. Check your connection and reload.';
       bankPromise = null; /* allow a later retry without reloading the page */
@@ -625,6 +644,7 @@
         }
         st.sections = Object.keys(seen).sort(function (a, b) { return (num(a) || 0) - (num(b) || 0); });
         var restored = restoreDraft(st);
+        if (restored && st.questions.length) st.questions = masteryFilter(st.questions);
         if (st.mode === 'drill') {
           if (restored && st.index < st.questions.length) renderDrill(st);
           else startNewSet(st, st.size, st.section, st.chapter, st.wrongOnly);
@@ -783,7 +803,7 @@
       if (st.wrongOnly && !idMap[q.id]) continue;
       out.push(q);
     }
-    return out;
+    return masteryFilter(out);
   }
   function buildQuizSet(pool, count) {
     var shuffled = pool.slice().sort(function () { return 0.5 - Math.random(); });
@@ -811,6 +831,7 @@
     var q = st.questions[st.index];
     var correct = letter === q.correctOption;
     bumpCompleted();
+    masteryRecord(q, correct);
     if (correct) {
       st.score++; st.streak++;
       if (st.streak > st.maxStreak) st.maxStreak = st.streak;
@@ -929,6 +950,7 @@
     } else {
       out.push(renderQuestion(st));
     }
+    out.push(masteryNote());
     out.push('</div></section></div>');
 
     saveDraft(st);
@@ -1027,19 +1049,19 @@
   function buildChallenge(st) {
     st.records = readHistory();
     st.challengeId = st.challengeType === 'daily' ? 'daily-' + todayUTC() : 'weekly-' + isoWeekKey();
-    var pool = st.items, a;
+    var pool = masteryFilter(st.items), a;
     if (st.challengeType === 'weekly') {
       var advanced = [];
-      for (a = 0; a < st.items.length; a++) {
-        if (st.items[a].questionType !== '2-Mark') advanced.push(st.items[a]);
+      for (a = 0; a < pool.length; a++) {
+        if (pool[a].questionType !== '2-Mark') advanced.push(pool[a]);
       }
       if (advanced.length) pool = advanced;
     }
     if (!pool.length) { st.challengeQ = null; renderChallenge(st); return; }
     var rng = mulberry32(hashString(st.challengeId));
     var target = pool[Math.floor(rng() * pool.length)], others = [];
-    for (a = 0; a < st.items.length; a++) {
-      var q = st.items[a];
+    for (a = 0; a < pool.length; a++) {
+      var q = pool[a];
       if (q.id !== target.id && q.correctAnswer !== target.correctAnswer) others.push(q);
     }
     others.sort(function () { return rng() - 0.5; });
@@ -1096,6 +1118,7 @@
     st.running = false; st.submitted = true; st.selectedOption = option;
     var correct = option === st.challengeQ.correctAnswer;
     var bonus = correct ? CHALLENGE_REWARDS[st.challengeType] : 0;
+    masteryRecord(st.challengeQ.target, correct);
     if (correct) {
       earnPoints(bonus, st.challengeType === 'daily' ? 'Daily challenge solved' : 'Weekly challenge solved',
         'challenge:' + st.challengeId);
@@ -1217,6 +1240,7 @@
           '<span class="hm-note">Next global challenge unlocks at 00:00 UTC</span></div></div>');
       }
     }
+    out.push(masteryNote());
     out.push('</div>');
     st.content.innerHTML = out.join('');
   }

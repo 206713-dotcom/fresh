@@ -150,7 +150,9 @@
     Object.keys(params || {}).forEach(function (k) {
       query += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
     });
-    history.replaceState(null, "", location.pathname + query);
+    /* pushState (not replaceState): each user-driven view change gets its own
+       history entry, so the popstate listener in app.js can render it on Back. */
+    history.pushState(null, "", location.pathname + query);
     render();
   }
 

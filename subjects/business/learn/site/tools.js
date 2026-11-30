@@ -53,6 +53,13 @@
   };
   /* the study site's own keys (no prefix) */
   const N = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+  /* MCQ mastery: one shared global on both pages. These helpers keep every
+     rotation (quiz, drill, boss battle) free of questions answered correctly
+     on two separate days in the last week; no-ops if the module is absent. */
+  const MASTERY = window.BizMcqMastery;
+  const mRecord = (id, ok) => { if (!MASTERY || typeof MASTERY.record !== 'function') return; try { MASTERY.record(id, !!ok); } catch (e) { } };
+  const mFilter = list => { if (!MASTERY || typeof MASTERY.filter !== 'function') return list; try { return MASTERY.filter(list, q => q && (q.id != null ? q.id : q)).items; } catch (e) { return list; } };
+  const mNote = (cls) => { if (!MASTERY || typeof MASTERY.noteHtml !== 'function') return ''; try { return MASTERY.noteHtml(MASTERY.hiddenCount(), cls || 'hm-note'); } catch (e) { return ''; } };
 
   /* GIS Points, shared across Fresh */
   const FP = () => window.FreshPoints || null;
@@ -63,7 +70,7 @@
   /* the Business data files, fetched once */
   const DATA = '../data/', J = {};
   const getJSON = f => J[f] || (J[f] = fetch(DATA + f).then(r => { if (!r.ok) throw new Error(f + ' did not load (' + r.status + ')'); return r.json(); }).catch(e => { delete J[f]; throw e; }));
-  const mcqSection = n => getJSON(`mcq-section${n}.json`).then(a => (Array.isArray(a) ? a : []).filter(q => q && q.options && q.correctOption));
+  const mcqSection = n => getJSON(`mcq-section${n}.json`).then(a => mFilter((Array.isArray(a) ? a : []).filter(q => q && q.options && q.correctOption)));
   const mcqAll = () => Promise.all(SECS.map(mcqSection)).then(parts => [].concat(...parts));
   const secOfId = id => { const m = /_U(\d)_/.exec(String(id)); return m ? m[1] : ''; };
   const LETTERS = ['A', 'B', 'C', 'D'];
@@ -477,7 +484,7 @@
       else if (a === 'list') { st.view = 'list'; st.fb = null; draw(); }
       else if (a === 'all') start(entries().map(x => x.id));
       else if (a === 'one') start([id]);
-      else if (a === 'ans') { const m = reviewMap(), cur = m[st.ids[st.idx]] || st.active; if (!cur || st.fb) return; st.active = cur; st.sel = +b.dataset.i; if (st.sel === num(cur.correctIndex)) { delete m[cur.id]; save(m); st.fb = { ok: true, msg: 'Correct. This question has been cleared from your review list.' }; } else { if (m[cur.id]) { m[cur.id].missCount = num(m[cur.id].missCount) + 1; m[cur.id].missedAt = Date.now(); save(m); } st.fb = { ok: false, msg: 'Not quite. It stays in your review list so you can try again another time.' }; } draw(); }
+      else if (a === 'ans') { const m = reviewMap(), cur = m[st.ids[st.idx]] || st.active; if (!cur || st.fb) return; st.active = cur; st.sel = +b.dataset.i; mRecord(cur.id, st.sel === num(cur.correctIndex)); if (st.sel === num(cur.correctIndex)) { delete m[cur.id]; save(m); st.fb = { ok: true, msg: 'Correct. This question has been cleared from your review list.' }; } else { if (m[cur.id]) { m[cur.id].missCount = num(m[cur.id].missCount) + 1; m[cur.id].missedAt = Date.now(); save(m); } st.fb = { ok: false, msg: 'Not quite. It stays in your review list so you can try again another time.' }; } draw(); }
       else if (a === 'next') next();
       else if (a === 'move') { moveToWrong(id); draw(); }
       else if (a === 'movep') { if (st.active) moveToWrong(st.active.id); next(); }
@@ -665,8 +672,56 @@
   const caseText = v => v == null ? '' : typeof v === 'string' ? v : JSON.stringify(v, null, 2);
   function p2Context(sc) { const c = sc.case_study_insert || {}, fin = c.appendix_2_financial_data; let sum = ''; if (fin && fin.rows && fin.rows.length) sum = (fin.title || 'Financials') + ': ' + fin.rows.filter(r => r && r.length).map(r => r[0] + ' ($' + r[r.length - 1] + 'm)').join(', '); return [c.main_stem, caseText(c.appendix_1_marketing_ops), sum, caseText(c.appendix_3_external_environment)].filter(x => String(x || '').trim()).join('\n'); }
   const tableHtml = t => t && t.rows ? `${t.title ? `<h6>${esc(t.title)}</h6>` : ''}<div class="bt-tablewrap"><table>${t.headers ? `<thead><tr>${t.headers.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${t.rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : para(caseText(t));
-  const p1Sec = n => getJSON(`paper1.sections/section-${n}.json`);
-  const p2Sec = n => getJSON(`paper2.sections/section-${n}.json`);
+  /* Case banks are lazy, ~100-case chunks. A mock needs a whole syllabus
+     section, so map a unit to its chunk range once from the small indexes and
+     join those chunks into the same pooled array the old full section files
+     produced. Section N is 1000 cases in Paper 1, ~500 in Paper 2. The raw
+     chunks live in paperN.sections/ under the canonical paperN-section-N.json
+     name (the same name as the gz chunk, minus .gz); nothing is fetched from
+     the data root and no monolithic bank is used. A one-off server blip must
+     not poison the tab, so use the same short retry as study-site practice.js:
+     two retries after 250 ms, cached in-flight promises keyed by the full
+     path (subdirectory included), and failed entries evicted so a later
+     attempt can fetch the chunk again. */
+  const CHUNK_TRIES = 2, CHUNK_BACKOFF = 250, CHUNK_J = Object.create(null);
+  const chunkFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : (typeof fetch === 'function' ? fetch : null);
+  function chunkJSON(path) {
+    if (CHUNK_J[path]) return CHUNK_J[path];
+    function attempt(left) {
+      return Promise.resolve().then(() => chunkFetch(DATA + path, { cache: 'force-cache' })).then(r => {
+        if (!r.ok) throw new Error(path + ' ' + r.status);
+        return r.json();
+      }).catch(err => {
+        if (!left) throw err;
+        return new Promise(resolve => setTimeout(resolve, CHUNK_BACKOFF)).then(() => attempt(left - 1));
+      });
+    }
+    CHUNK_J[path] = attempt(CHUNK_TRIES).catch(err => { delete CHUNK_J[path]; throw err; });
+    return CHUNK_J[path];
+  }
+  const P1_CHUNKS = chunkJSON('paper1-index.json').then(idx => {
+    const size = idx.chunkSize || 100, byUnit = {};
+    Object.keys(idx.unit_positions || {}).forEach(unit => {
+      const seen = [...new Set((idx.unit_positions[unit] || []).map(pos => Math.floor((Number(pos) - 1) / size) + 1))];
+      /* Ten chunks hold ~160 cases of this unit: enough to build a paper,
+         without downloading the whole interleaved bank for a mock. */
+      byUnit[unit] = seen.slice(0, 10);
+    });
+    return byUnit;
+  }).catch(() => ({}));
+  const P2_CHUNKS = chunkJSON('paper2-index.json').then(idx => {
+    const size = idx.sectionSize || 55;
+    return Array.from({ length: Math.ceil((idx.total || 3000) / size) }, (_, i) => i + 1);
+  }).catch(() => [1, 2, 3, 4, 5, 6]);
+  const p1Sec = (n, unit) => P1_CHUNKS.then(byUnit => {
+    const nums = unit && byUnit[unit] && byUnit[unit].length ? byUnit[unit] : (byUnit[String(n)] || [n]);
+    return Promise.all(nums.map(k => chunkJSON(`paper1.sections/paper1-section-${k}.json`))).then(parts => [].concat(...parts));
+  });
+  const p2Sec = n => P2_CHUNKS.then(nums => {
+    const per = Math.max(1, Math.ceil(nums.length / 6));
+    const from = (Math.max(1, Number(n) || 1) - 1) * per + 1;
+    return Promise.all(nums.slice(from - 1, from - 1 + per).map(k => chunkJSON(`paper2.sections/paper2-section-${k}.json`))).then(parts => [].concat(...parts));
+  });
   PAGES.mocks = ({ body, alive, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f()));
     let stage = 'select', exam = null, answers = {}, results = {}, deadline = 0, left = 0, timer = 0, cur = 0, out = false, saveT = 0, p1Unit = 'mixed';
@@ -711,9 +766,10 @@
       return s.questions.filter(q => nums.has(q.number)).map(q => [s.scenario_id, q.number]);
     }
     function poolFor(c, src) {
-      if (src && Array.isArray(src.secs) && src.secs.length) return Promise.all(src.secs.map(n => (c.paper === 1 ? p1Sec : p2Sec)(n))).then(a => [].concat(...a));
+      const load = (paper, n, unit) => (paper === 1 ? p1Sec(n, unit) : p2Sec(n));
+      if (src && Array.isArray(src.secs) && src.secs.length) return Promise.all(src.secs.map(n => load(c.paper, n, String(n)))).then(a => [].concat(...a));
       let secs; if (c.paper === 2) secs = [1 + Math.floor(Math.random() * 6)]; else if (p1Unit !== 'mixed') secs = [+p1Unit]; else secs = c.id === 'paper1_full_exam' ? pick([1, 2, 3, 4, 5, 6], 2) : [1 + Math.floor(Math.random() * 6)];
-      return Promise.all(secs.map(n => (c.paper === 1 ? p1Sec : p2Sec)(n))).then(a => { const pool = [].concat(...a); pool._secs = secs; return pool; });
+      return Promise.all(secs.map(n => load(c.paper, n, String(n)))).then(a => { const pool = [].concat(...a); pool._secs = secs; return pool; });
     }
     function start(id, draft) {
       const c = cfg(id); if (!c) return;
@@ -881,9 +937,9 @@
       clearInterval(timer); st.running = st.revealed = st.submitted = false; st.sel = null; st.secs = CH_SECS;
       const practice = st.type === 'practice', rng = practice ? Math.random : mulberry32(hashString(st.id = st.type === 'daily' ? 'daily-' + todayUTC() : 'weekly-' + isoWeekKey()));
       if (practice) st.id = 'practice';
-      let pool = items; if (st.type === 'weekly') { const adv = items.filter(q => q.questionType !== '2-Mark'); if (adv.length) pool = adv; }
+      let pool = mFilter(items); if (st.type === 'weekly') { const adv = pool.filter(q => q.questionType !== '2-Mark'); if (adv.length) pool = adv; }
       if (!pool.length) { st.q = null; draw(); return; }
-      const target = pool[Math.floor(rng() * pool.length)], others = items.filter(q => q.id !== target.id && q.correctAnswer !== target.correctAnswer);
+      const target = pool[Math.floor(rng() * pool.length)], others = pool.filter(q => q.id !== target.id && q.correctAnswer !== target.correctAnswer);
       others.sort(() => rng() - .5); const dis = [], same = others.filter(o => o.chapter === target.chapter);
       for (let i = 0; i < Math.min(2, same.length); i++) dis.push(same[i].correctAnswer);
       for (let i = 0; i < others.length && dis.length < 3; i++) if (!dis.includes(others[i].correctAnswer)) dis.push(others[i].correctAnswer);
@@ -894,6 +950,7 @@
     function submit(i) {
       if (st.submitted || st.secs <= 0 || !st.q) return; if (st.type !== 'practice' && hist()[st.id]) return;
       clearInterval(timer); st.running = false; st.submitted = true; st.sel = st.q.options[i]; const ok = st.sel === st.q.correct, bonus = ok && st.type !== 'practice' ? REWARD[st.type] : 0;
+      mRecord(st.q.target.id, ok);
       if (ok) { tone([1200, .15]); confetti(60); if (bonus) earn(bonus, st.type === 'daily' ? 'Daily challenge solved' : 'Weekly challenge solved', 'challenge:' + st.id); } else tone([250, .15]);
       if (st.type === 'practice') { st.rounds++; if (ok) { st.right++; st.streak++; } else st.streak = 0; }
       bumpCompleted(); save(st.sel, ok, bonus); draw();
@@ -913,7 +970,7 @@
         <div class="bt-row-between bt-gap"><div class="seg" role="group" aria-label="Challenge">${[['daily', 'Daily'], ['weekly', 'Weekly'], ['practice', 'Practice rounds']].map(([k, l]) => `<button type="button" data-bt="type" data-v="${k}" class="${st.type === k ? 'is-on' : ''}">${l}${k !== 'practice' && H[k === 'daily' ? 'daily-' + todayUTC() : 'weekly-' + isoWeekKey()] ? ' ✓' : ''}</button>`).join('')}</div><div class="hm-row">${st.type === 'practice' ? `<span class="bt-pill">${st.right}/${st.rounds} right · streak ${st.streak}</span>` : ''}<button type="button" class="chip" data-bt="sound" aria-pressed="${st.sound}">${st.sound ? 'Sound on' : 'Sound off'}</button></div></div>
         <section class="bt-ch panel">${card}</section>
         <section class="panel bt-pad bt-gap"><div class="bt-row-between"><h2 class="bt-h3">Challenge history</h2><span class="bt-muted">${plural(days, 'daily challenge')} solved</span></div>${histRows.length ? `<div class="bt-hist">${histRows.map(r => `<div class="bt-hist-row"><div><b>${esc(String(r.challengeId).replace(/^daily-/, 'Daily · ').replace(/^weekly-/, 'Weekly · '))}</b><small>${esc(dateLabel(r.dateCompleted))}${r.selectedOption === 'TIME_EXPIRED' ? ' · time ran out' : ' · ' + num(r.timeRemainingSeconds) + 's left'}</small></div><span>${r.bonusCoinsEarned ? '+' + r.bonusCoinsEarned + ' pts' : ''}</span><i class="bt-grade" data-g="${r.isCorrect ? 'A' : 'U'}">${r.isCorrect ? TICK : '✕'}</i></div>`).join('')}</div>` : '<p class="hm-note">No challenges yet. Start with today’s.</p>'}</section>
-        <div class="hm-row bt-gap"><a class="chip" href="#tool/drill">Chapter drills ${ARROW}</a><a class="chip" href="#tool/review">Review mistakes</a><a class="chip" href="#flashcards">Flashcards</a></div>`;
+        <div class="hm-row bt-gap"><a class="chip" href="#tool/drill">Chapter drills ${ARROW}</a><a class="chip" href="#tool/review">Review mistakes</a><a class="chip" href="#flashcards">Flashcards</a></div>${mNote()}`;
       if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(body, { selector: '[data-qid]' }); }
     }
     body.addEventListener('click', e => {
@@ -941,7 +998,7 @@
     const saveDraft = () => { if (st.done || !st.qs.length || !st.hist.length) return; S.set('quickquiz_state', { questions: st.qs, currentIndex: st.i, score: st.score, streak: st.streak, maxStreak: st.best, answersHistory: st.hist, quizSize: st.size, selectedSection: st.section, selectedSubTopic: st.chapter }); };
     const clearDraft = () => S.del('quickquiz_state');
     const chapters = () => [...new Set(items.map(q => q.chapter).filter(Boolean))].sort();
-    const pool = () => { const w = st.wrong ? new Set(wrongIds()) : null; return items.filter(q => (st.chapter === 'all' || q.chapter === st.chapter) && (!w || w.has(q.id))); };
+    const pool = () => { const w = st.wrong ? new Set(wrongIds()) : null; return mFilter(items).filter(q => (st.chapter === 'all' || q.chapter === st.chapter) && (!w || w.has(q.id))); };
     function newSet() { clearDraft(); if (st.chapter !== 'all' && !chapters().includes(st.chapter)) st.chapter = 'all'; st.qs = pick(pool(), st.size); Object.assign(st, { i: 0, answered: false, sel: null, score: 0, streak: 0, best: 0, hist: [], done: false, notice: '' }); draw(); }
     function load(then) {
       const my = ++token; body.querySelector('.bt-dr-main').innerHTML = `<p class="def-wait">Loading ${st.section === 'all' ? 'all 12,000 questions' : 'Section ' + st.section + ' questions'}…</p>`;
@@ -969,11 +1026,11 @@
         ${mcqCard(q, st.answered ? st.sel : null, { meta: `Question #${q.questionNumber || q.id} · ${q.chapter}` })}
         ${st.answered ? `<div class="fb ${st.sel === q.correctOption ? 'ok' : 'no'}"><b>${st.sel === q.correctOption ? 'Correct option.' : 'Incorrect. Added to your Wrong Only bank.'}</b>${st.notice ? ' ' + esc(st.notice) : ''}</div>` : ''}
         <div class="bt-row-between"><span class="bt-muted">${st.answered ? 'Read the explanations before moving on.' : 'Choose one of the four options. Keys 1–4 or A–D work too.'}</span>${st.answered ? `<button type="button" class="btn small" data-bt="next">${st.i < st.qs.length - 1 ? 'Next question' : 'Finish and see results'} ${ARROW}</button>` : ''}</div>`;
-      main.innerHTML = head + `<div class="bt-dr-card" data-qid="${esc(q ? (q.id || '') : '')}">${inner}</div>`;
+      main.innerHTML = head + `<div class="bt-dr-card" data-qid="${esc(q ? (q.id || '') : '')}">${inner}</div>${mNote()}`;
       if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(main, { selector: '[data-qid]' }); }
     }
     function answer(k) {
-      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted();
+      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted(); mRecord(q.id, ok);
       if (ok) { st.score++; st.streak++; st.best = Math.max(st.best, st.streak); const p = recordCorrect(q.id); st.notice = p.mastered ? `Mastered! You answered it correctly on ${MASTERY_DAYS} different days, so it has left Wrong Only.` : p.days ? `Mastery progress ${p.days}/${MASTERY_DAYS} days. Get it right again on another day to clear it from Wrong Only.` : ''; earn(3, 'Correct MCQ answer', 'mcq:' + q.id); }
       else { st.streak = 0; recordIncorrect(q.id); st.notice = `Get it right on ${MASTERY_DAYS} different days to remove it.`; }
       st.hist.push({ item: q, selected: q.options[k] || '', isCorrect: ok }); saveDraft(); draw();
@@ -995,7 +1052,7 @@
     document.addEventListener('keydown', onKey);
     body.innerHTML = `<p class="bt-lede">Active recall drills from the 0264 question bank, by section and topic. Every answer explains why each option is right or wrong. Questions you miss go to <b>Wrong Only</b> until you get them right on ${MASTERY_DAYS} different days.</p><div class="bt-dr"><aside class="bt-dr-side panel" aria-label="Sections"></aside><div class="bt-dr-main panel"></div></div>`;
     if (d0 && !arg && d0.selectedSection === st.section) {
-      Object.assign(st, { qs: d0.questions, i: Math.max(0, num(d0.currentIndex)), score: num(d0.score), streak: num(d0.streak), best: num(d0.maxStreak), hist: Array.isArray(d0.answersHistory) ? d0.answersHistory : [], size: num(d0.quizSize) || 3, chapter: typeof d0.selectedSubTopic === 'string' ? d0.selectedSubTopic : 'all' });
+      Object.assign(st, { qs: mFilter(d0.questions || []), i: Math.max(0, num(d0.currentIndex)), score: num(d0.score), streak: num(d0.streak), best: num(d0.maxStreak), hist: Array.isArray(d0.answersHistory) ? d0.answersHistory : [], size: num(d0.quizSize) || 3, chapter: typeof d0.selectedSubTopic === 'string' ? d0.selectedSubTopic : 'all' });
       if (st.i >= st.qs.length) st.i = st.qs.length - 1; if (st.hist.length > st.i) { st.answered = true; const h = st.hist[st.i]; st.sel = LETTERS.find(k => st.qs[st.i].options[k] === h.selected) || null; }
       load(() => draw());
     } else load();
@@ -1040,7 +1097,7 @@
     function loadPool() {
       const my = ++tok, units = st.units.length ? st.units : SECS, first = units[Math.floor(Math.random() * units.length)];
       pool = []; seen = new Set();
-      return mcqSection(first).then(a => { if (my !== tok) return; pool = shuffle(a); units.filter(u => u !== first).forEach(u => mcqSection(u).then(x => { if (my === tok) pool = pool.concat(shuffle(x)); }).catch(() => { })); });
+      return mcqSection(first).then(a => { if (my !== tok) return; pool = shuffle(mFilter(a)); units.filter(u => u !== first).forEach(u => mcqSection(u).then(x => { if (my === tok) pool = pool.concat(shuffle(mFilter(x))); }).catch(() => { })); });
     }
     function fight() {
       S.set('boss_stage', st.stage); S.set('boss_difficulty', st.diff); S.set('boss_battles_count', num(S.get('boss_battles_count', 0)) + 1);
@@ -1056,7 +1113,7 @@
       if (ok) {
         g.streak++; g.best = Math.max(g.best, g.streak); g.right++; const mult = 1 + Math.min(g.streak, 10) * .2, dmg = Math.round(55 * mult); g.bossHp = Math.max(0, g.bossHp - dmg); g.tokens++; let life = false; if (g.tokens >= 3) { g.tokens = 0; g.lives++; life = true; }
         g.score += Math.round(300 * mult); const claim = 'boss-question:' + q.id, pts = claimed(claim) ? 0 : 3; if (pts) earn(pts, 'Boss Battle answer', claim);
-        bossHit(q.id); recordCorrect(q.id); bumpCompleted();
+        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); bumpCompleted();
         g.fb = { ok: true, text: `You dealt ${dmg} damage${g.streak >= 3 ? ' (critical streak!)' : ''}. ${pts ? '+' + pts + ' GIS Points. ' : ''}${life ? 'You earned an extra life. ' : ''}` };
         drawQ(); anim('.bt-b-boss .bt-boss-ico', 'is-hit'); anim('.bt-shot-you', 'is-fly'); float('-' + dmg, 'boss', g.streak >= 3 ? 'is-crit' : ''); if (g.streak >= 3) float('CRITICAL ×' + mult.toFixed(1), 'boss', 'is-label'); sfx(g.streak >= 3 ? 1320 : 880, .12);
       } else {

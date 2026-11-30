@@ -30,6 +30,27 @@
   var bankPromise = null;
 
   /* ------------------------------------------------------------------ */
+  /* MCQ mastery (shared with the workspace)                              */
+  /* ------------------------------------------------------------------ */
+  var MASTERY = window.BizMcqMastery;
+  function qid(q) {
+    if (!q) return '';
+    return String(q.id || ((q.chapter || '') + '|' + (q.q || '')));
+  }
+  function masteryRecord(q, correct) {
+    if (!MASTERY || typeof MASTERY.record !== 'function' || !q) return;
+    try { MASTERY.record(qid(q), !!correct); } catch (err) {}
+  }
+  function masteryFilter(list) {
+    if (!MASTERY || typeof MASTERY.filter !== 'function') return list;
+    try { return MASTERY.filter(list, qid).items; } catch (err) { return list; }
+  }
+  function masteryNote() {
+    if (!MASTERY || typeof MASTERY.noteHtml !== 'function') return '';
+    try { return MASTERY.noteHtml(MASTERY.hiddenCount(), 'hm-note'); } catch (err) { return ''; }
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Small helpers                                                        */
   /* ------------------------------------------------------------------ */
 
@@ -201,7 +222,7 @@
           if (item.id && item.q) out.push(item);
         });
       });
-      return out;
+      return masteryFilter(out);
     })['catch'](function (e) { bankPromise = null; throw e; });
     return bankPromise;
   }
@@ -435,7 +456,7 @@
           if (st.wrongOnly && !idMap[q.id]) continue;
           out.push(q);
         }
-        return out;
+        return masteryFilter(out);
       }
       function startNewSet(size, section, chapter, onlyWrong) {
         if (size) st.size = size;
@@ -460,6 +481,7 @@
         q = st.questions[st.index];
         correct = letter === q.correctOption;
         bumpCompleted();
+        masteryRecord(q, correct);
         if (correct) {
           st.score++; st.streak++;
           if (st.streak > st.maxStreak) st.maxStreak = st.streak;
@@ -637,6 +659,7 @@
         if (!st.questions.length) body.innerHTML = emptyHtml();
         else if (st.completed) body.innerHTML = resultsHtml();
         else body.innerHTML = questionHtml();
+        body.insertAdjacentHTML('beforeend', masteryNote());
       }
 
       /* ---------------- events ---------------- */

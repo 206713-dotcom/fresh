@@ -1,15 +1,23 @@
 /* Twistor — the start screen. There are no accounts: progress is kept in this browser (localStorage), so the start
-   screen is only a way in. It shows once per visit (sessionStorage), with the twistor drawing itself; Enter flies
-   through the core circle into the site. The header button with the linked rings brings it back. */
+   screen is only a way in. It shows once per visit (sessionStorage), with a film of modern physics in nine ideas
+   (js/tw-film.js, WebGL2); Enter rushes through it into the site. Where WebGL2 is missing it falls back to the
+   quantum-field picture (js/tw-qft.js, with Dirac's equation), then to the twistor drawing. The header button with the
+   linked rings brings it back. */
 (function () {
   const WL = (window.WL = window.WL || {}), $ = (s) => document.querySelector(s);
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   let sim = null, ready = false;
   function startSim() {
-    if (sim || !WL.twistor) return;
-    const c = $('#tw-canvas'); if (!c) return;
-    try { sim = WL.twistor.start(c, { intro: !REDUCED }); } catch (e) { sim = null; }
+    if (sim) return;
+    let c = $('#tw-canvas'); if (!c) return;
+    for (const art of [WL.film, WL.qft, WL.twistor]) {
+      if (!art) continue;
+      try { sim = art.start(c, { intro: !REDUCED }); } catch (e) { sim = null; }
+      if (sim && sim.supported !== false) return;
+      if (sim) { try { sim.stop(); } catch (e) {} sim = null; }
+      const fresh = c.cloneNode(false); c.replaceWith(fresh); c = fresh;   // a canvas that has had one kind of context cannot take another
+    }
   }
   function stopSim() { if (sim) { sim.stop(); sim = null; } }
   function hide() {

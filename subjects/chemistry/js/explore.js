@@ -5,7 +5,7 @@
   const GROUPS = [
     { t: 'Learn', c: '#2f7cf6', items: [
       ['📖', 'Lectures', 'Every topic, KS3 to A Level, short and clear', '#chemistry'],
-      ['📚', 'Learn', 'Full 45-minute lessons to study ahead', '#learn'],
+      ['🎬', 'Video lessons', 'A 45-minute video for every topic', '#videos'],
       ['🧪', 'Simulations', 'Live models to play with in class', '#simulations'],
       ['🧫', 'Chem Lab Bench', 'A virtual lab with real apparatus', 'lab/']
     ] },

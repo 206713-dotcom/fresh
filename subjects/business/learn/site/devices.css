@@ -76,12 +76,22 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
 /* the search icon stays centred whatever height the input gets */
 .search svg { top: 50%; transform: translateY(-50%); }
 
-/* sticky one-row header just above 1180px: tighten it so it never pushes the page sideways */
-@media (min-width: 1181px) and (max-width: 1320px) {
-  .bar { gap: 8px; }
+/* sticky header above 1180px: tighten it across the whole sticky range so the
+   eleven items (tabs, search, seven tools and Explore) never push the page
+   sideways. Wrapping is the final guard for font/zoom variations. */
+@media (min-width: 1181px) {
+  .bar { gap: 8px; flex-wrap: wrap; height: auto; min-height: var(--bar); padding-top: 8px; padding-bottom: 8px; row-gap: 6px; }
+  .bar > * { min-width: 0; }
   .bar .tool { padding: 0 9px; gap: 6px; }
   .tabs a { padding: 6px 9px; gap: 5px; }
   .search { min-width: 140px; }
+}
+/* the old tightening stopped at 1320px, leaving ~8px of sideways scroll just
+   above it; keep slack there too when the full-size controls come back */
+@media (min-width: 1321px) {
+  .bar { gap: 10px; }
+  .bar .search { flex-basis: 240px; }
+  .bar .tool { padding: 0 11px; }
 }
 
 /* ---------- header on iPads and small laptops (static below 1180px): sections and search, then the tools with labels ---------- */
@@ -98,7 +108,9 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
 @media (max-width: 620px) {
   .bar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 4px; padding-top: 10px; padding-bottom: 10px; }
   .bar .grow { display: none; }
-  .bar .search { grid-column: 1 / -1; max-width: none; min-width: 0; }
+  .bar .search { grid-column: 1 / span 5; max-width: none; min-width: 0; }
+  /* Explore shares row 1 with search, so no control is stranded on a third row */
+  .bar > .biz-explore { grid-row: 1; grid-column: 6 / -1; justify-self: end; min-width: 0; }
   .bar .search input { height: 44px; padding-left: 40px; }
   .bar .search svg { left: 14px; }
   .results { left: 0; right: 0; width: auto; max-height: 60dvh; }
@@ -176,6 +188,11 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
     min-height: 44px;
   }
   .hm-foot a, .bt-anchors a { display: inline-flex; align-items: center; min-height: 44px; }
+  /* inline prose links (video notes, notes asides, page intros and the footer) */
+  .hm-note a, .vid-in a, .biz-chrome-footer p > a, .page-head p a, .def-wait a,
+  #hmQ .fb a, #hmFigLink a, #hmSheetLink a, .bt-ul a, .bt-empty p a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
   .icon-btn, .bv-icon { min-width: 44px; }
   .bp-case-head button, .wq-row .chip[data-bp-clear-draft] { height: auto; }
   .bp-t-btn { min-height: 44px; padding: 4px 12px; }

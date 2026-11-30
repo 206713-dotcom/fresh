@@ -4,8 +4,8 @@
  * same-origin GET subresources:
  *   - versioned .js/.css (?v=...) -> cache-first, so returning visits never
  *     spend a revalidation round trip on the ~48 tagged assets;
- *   - data/*.json -> stale-while-revalidate, so data is served instantly and
- *     refreshed in the background.
+ *   - data/*.json and data/*.json.gz -> stale-while-revalidate, so data is
+ *     served instantly and refreshed in the background.
  *
  * HTML/navigation is deliberately never served from cache. Every cache call is
  * guarded: a missing, full, corrupt or outdated cache just falls through to the
@@ -15,19 +15,34 @@
  * on activate and the new worker takes over immediately.
  */
 'use strict';
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const PREFIX = 'ecbiz-business-';
 const ASSETS_CACHE = PREFIX + CACHE_VERSION + '-assets';
 const DATA_CACHE = PREFIX + CACHE_VERSION + '-data';
 
+/* Exact names this worker owns. On activate we delete ONLY names in this set
+ * that are not the current two. NEVER use prefix/substring matching here: the
+ * ~600 MB local-AI GGUF cache `ecbiz-business-qwen3-gguf-v1` (created by
+ * js/views/ai-marker.js) must never be added to this list or deleted. */
+const OWNED_CACHES = new Set([
+  'ecbiz-business-v1-assets',
+  'ecbiz-business-v1-data',
+  'ecbiz-business-v2-assets',
+  'ecbiz-business-v2-data',
+]);
+
 function openCache(name) {
   try { return caches.open(name); } catch (e) { return Promise.resolve(null); }
 }
-function usable(response, isData) {
+function usable(response, isData, isGzip) {
   if (!response || !response.ok || response.type === 'opaque') return false;
   if (!isData) return true;
   const type = String(response.headers.get('content-type') || '').toLowerCase();
-  return !type || (/json/.test(type) && !/html/.test(type));
+  if (/html/.test(type)) return false;
+  if (!type) return true;
+  if (/json/.test(type)) return true;
+  /* A .json.gz file is legitimately served as gzip or as a binary stream. */
+  return !!(isGzip && /(?:gzip|octet-stream)/.test(type));
 }
 function storable(response) {
   return usable(response, false) && !(/(^|,)\s*no-store\s*(,|$)/i.test(response.headers.get('cache-control') || ''));
@@ -36,7 +51,10 @@ async function cached(cache, request, isData) {
   if (!cache) return null;
   let hit = null;
   try { hit = await cache.match(request, { ignoreVary: true }); } catch (e) { return null; }
-  if (hit && !usable(hit, isData)) {
+  if (!hit) return null;
+  let isGzip = false;
+  try { isGzip = /\.json\.gz$/i.test(new URL(request.url).pathname); } catch (e) { }
+  if (!usable(hit, isData, isGzip)) {
     try { await cache.delete(request); } catch (e) { }
     return null;
   }
@@ -74,6 +92,35 @@ async function staleWhileRevalidate(request) {
   throw new TypeError('Business data is unavailable offline');
 }
 
+/* The assets cache is keyed by the full URL, including ?v=. A version bump
+ * writes a NEW key for the same pathname without evicting the old bytes, so the
+ * cache grows on every deploy. cache.keys() returns keys in insertion order, so
+ * for each pathname we keep only the newest key and delete the older ?v=
+ * duplicates. Unversioned keys and unparseable URLs are left alone, and every
+ * cache call is guarded so a corrupt cache can never break activation. Nothing
+ * here touches navigation: it only prunes subresource keys already stored in
+ * the assets cache. */
+async function pruneVersionedAssets() {
+  let cache;
+  try { cache = await openCache(ASSETS_CACHE); } catch (e) { return; }
+  if (!cache) return;
+  let keys;
+  try { keys = await cache.keys(); } catch (e) { return; }
+  const newest = new Map();
+  const versioned = [];
+  for (const key of keys) {
+    let url;
+    try { url = new URL(key.url); } catch (e) { continue; }
+    if (!/\?v=/.test(url.search)) continue;
+    newest.set(url.pathname, key);
+    versioned.push({ key, pathname: url.pathname });
+  }
+  await Promise.all(versioned.map(async ({ key, pathname }) => {
+    if (newest.get(pathname) === key) return;
+    try { await cache.delete(key); } catch (e) { }
+  }));
+}
+
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     try { await openCache(ASSETS_CACHE); await openCache(DATA_CACHE); } catch (e) { }
@@ -85,9 +132,10 @@ self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     try {
       const keys = await caches.keys();
-      await Promise.all(keys.filter(k => k.indexOf(PREFIX) === 0 && k !== ASSETS_CACHE && k !== DATA_CACHE)
+      await Promise.all(keys.filter(k => OWNED_CACHES.has(k) && k !== ASSETS_CACHE && k !== DATA_CACHE)
         .map(k => caches.delete(k).catch(() => { })));
     } catch (e) { }
+    try { await pruneVersionedAssets(); } catch (e) { }
     try { await self.clients.claim(); } catch (e) { }
   })());
 });
@@ -103,7 +151,7 @@ self.addEventListener('fetch', event => {
   const path = url.pathname;
   if (/\?v=/.test(url.search) && /\.(?:js|css)$/i.test(path)) {
     event.respondWith(cacheFirst(request));
-  } else if (/\/data\/.*\.json$/i.test(path)) {
+  } else if (/\/data\/.*\.json$/i.test(path) || /\/data\/.*\.json\.gz$/i.test(path)) {
     event.respondWith(staleWhileRevalidate(request));
   }
 });

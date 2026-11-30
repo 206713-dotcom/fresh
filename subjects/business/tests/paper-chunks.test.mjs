@@ -1,0 +1,232 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
+
+const root = new URL('../', import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), 'utf8');
+const readJSON = (p) => JSON.parse(read(p));
+const onDisk = (p) => fileURLToPath(new URL(p, root));
+const KB = 300 * 1024;
+
+const BANKS = [
+  { paper: 1, size: 100, idx: readJSON('data/paper1-index.json'), mono: readJSON('data/paper1.json') },
+  { paper: 2, size: null, idx: readJSON('data/paper2-index.json'), mono: readJSON('data/paper2.json') }
+];
+
+for (const bank of BANKS) {
+  const p = bank.paper, idx = bank.idx, mono = bank.mono, prefix = `paper${p}`;
+
+  test(`paper ${p}: chunks are ${p === 1 ? '100' : 'index-defined'} cases and concatenate to the monolithic bank`, () => {
+    const size = p === 1 ? bank.size : idx.sectionSize;
+    assert.ok(idx.sections.length > 1, 'the index describes multiple chunks');
+    assert.equal(idx.total, mono.length);
+    assert.equal(idx.sections.reduce((a, s) => a + s.count, 0), mono.length,
+      'index counts add up to the full bank');
+    let concatenated = [];
+    idx.sections.forEach((sec, i) => {
+      const expected = i === idx.sections.length - 1
+        ? mono.length - (idx.sections.length - 1) * size : size;
+      assert.equal(sec.count, expected, `chunk ${sec.n} has the expected size`);
+      const file = `data/${prefix}.sections/${prefix}-section-${sec.n}.json`;
+      const arr = readJSON(file);
+      assert.equal(arr.length, expected, `${file} holds ${expected} cases`);
+      concatenated = concatenated.concat(arr);
+    });
+    assert.deepEqual(concatenated, mono, 'every case is present exactly once, in original order');
+  });
+
+  test(`paper ${p}: index metadata matches chunks on disk`, () => {
+    let pos = 1;
+    idx.sections.forEach((sec) => {
+      assert.equal(sec.n, Number(sec.n));
+      assert.equal(sec.start, pos, 'start of chunk follows the previous end');
+      assert.equal(sec.end, pos + sec.count - 1, 'end matches start + count - 1');
+      assert.equal(sec.id, `section-${sec.n}`);
+      assert.equal(sec.loadName, `${prefix}.sections/${prefix}-section-${sec.n}`);
+      assert.match(sec.gz, new RegExp(`^${prefix}\\.sections/${prefix}-section-${sec.n}\\.json\\.gz$`));
+      const raw = `data/${sec.gz.replace(/\.gz$/, '')}`;
+      assert.ok(existsSync(onDisk(raw)), `${raw} exists`);
+      pos = sec.end + 1;
+    });
+    assert.equal(pos - 1, mono.length);
+  });
+
+  test(`paper ${p}: gz chunks exist and stay under 300 KB`, () => {
+    for (const sec of idx.sections) {
+      const gz = onDisk(`data/gz/${sec.gz}`);
+      assert.ok(existsSync(gz), `${sec.gz} exists`);
+      const bytes = readFileSync(gz);
+      assert.ok(bytes.length > 0 && bytes.length < KB,
+        `${sec.gz} is ${bytes.length} bytes (must be < ${KB})`);
+      assert.equal(bytes.length, sec.gzBytes, 'index records the deterministic gz size');
+    }
+  });
+}
+
+test('paper 1 index preserves its published topic metadata', () => {
+  const idx = readJSON('data/paper1-index.json');
+  assert.equal(idx.schema_version, 1);
+  assert.equal(Object.keys(idx.topics).length, 6);
+  assert.deepEqual(Object.keys(idx.topic_counts).sort(),
+    Object.keys(idx.topic_counts).sort());
+  assert.equal(idx.case_topics.length, 6000);
+  assert.equal(idx.syllabusSections.length, 6);
+  assert.deepEqual(idx.unit_positions['1'].length, 1000);
+});
+
+test('owned sources never fetch a monolithic paper bank', () => {
+  for (const file of ['learn/site/practice.js', 'js/views/paper1.js', 'js/views/paper2.js']) {
+    const src = read(file);
+    assert.ok(!/fetch\s*\(\s*[^)]*paper[12]\.json/.test(src), `${file} has no paperN.json fetch`);
+    assert.ok(!/EC\.load\(\s*['"]paper[12]['"]\s*\)/.test(src), `${file} has no EC.load("paperN") fallback`);
+    assert.ok(!/nativeFetch\s*\([^)]*paper[12]\.json/.test(src), `${file} has no nativeFetch fallback`);
+  }
+});
+
+/* ---------------------- Paper 1 workspace view --------------------------- */
+test('Paper 1 workspace reads 60 chunks, keeps six unit sections and restores saved global positions', async () => {
+  const source = read('js/views/paper1.js');
+  const idx = readJSON('data/paper1-index.json');
+  const requested = [];
+  const mem = new Map([['p1_last_position', JSON.stringify({ scenarioId: 'P1_U1_SET_199' })]]);
+  const store = {
+    get: (k, d) => {
+      if (!mem.has(k)) return d;
+      try { return JSON.parse(mem.get(k)); } catch (e) { return mem.get(k); }
+    },
+    set: (k, v) => mem.set(k, JSON.stringify(v)),
+    remove: (k) => mem.delete(k),
+  };
+  const EC = {
+    esc: String, store, register() {},
+    load(name) {
+      requested.push(name);
+      if (name === 'paper1-index') return Promise.resolve(idx);
+      const m = /^paper1\.sections\/(paper1-section-\d+)$/.exec(name);
+      if (m) return Promise.resolve(readJSON(`data/paper1.sections/${m[1]}.json`));
+      return Promise.reject(new Error('Unexpected load: ' + name));
+    },
+  };
+  const window = { EC };
+  const anchor = '  EC.register("practice", definition);';
+  assert.ok(source.includes(anchor), 'paper1.js register hook moved — update the test');
+  const hook = `  window.__p1Test = {
+    installIndex: installIndex, chunkForUnit: chunkForUnit, savedGlobalPosition: savedGlobalPosition,
+    loadChunk: loadChunk, topicAt: function (sc) { return topicByScenario[sc.scenario_id]; },
+    sections: function () { return sections; }, chunks: function () { return chunks; },
+    totalCount: totalCount
+  };\n${anchor}`;
+  runInNewContext(source.replace(anchor, hook + anchor), {
+    window, EC, document: { addEventListener() {} }, console, Promise, Object, Array,
+    JSON, Math, String, Number, RegExp, Error, Date,
+    setTimeout: () => 1, clearTimeout() {},
+  });
+  const api = window.__p1Test;
+  api.installIndex(idx);
+  assert.equal(api.sections().length, 6, 'the unit rail still has six syllabus sections');
+  assert.equal(api.chunks().length, 60, 'the index describes 60 lazy chunks');
+  assert.equal(api.totalCount(), 6000);
+  assert.equal(api.savedGlobalPosition(), 1189, 'saved set id maps to global position 1189');
+  assert.equal(api.chunkForUnit('1'), '12', 'that position lives in chunk 12');
+  const arr = await api.loadChunk('12');
+  assert.equal(arr.length, 100);
+  assert.equal(requested[0], 'paper1.sections/paper1-section-12');
+  const savedCase = arr.find(sc => sc.scenario_id === 'P1_U1_SET_199');
+  assert.ok(savedCase, 'the saved case is inside chunk 12');
+  const savedIndex = arr.indexOf(savedCase);
+  assert.equal(1101 + savedIndex, 1189, 'the saved case keeps its global position');
+  /* recordSection() ran during loadChunk: topic codes follow global positions. */
+  assert.equal(api.topicAt(savedCase), idx.case_topics[1188]);
+});
+
+/* ------------------------- study-site lazy bank ------------------------- */
+function makePracticeHarness(saved) {
+  const source = read('learn/site/practice.js');
+  const fetched = [];
+  const mem = new Map(Object.entries(saved || {}));
+  const localStorage = {
+    getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+    setItem: (k, v) => mem.set(k, String(v)),
+    removeItem: (k) => mem.delete(k),
+  };
+  const dataFor = (url) => {
+    const u = String(url);
+    const m = /paper([12])(?:-index\.json|\.sections\/paper\1-section-(\d+)\.json)/.exec(u);
+    if (!m) throw new Error('Unexpected fetch: ' + u);
+    if (u.includes('index.json')) return readJSON(`data/paper${m[1]}-index.json`);
+    const idx = readJSON(`data/paper${m[1]}-index.json`);
+    const sec = idx.sections.find(s => s.n === Number(m[2]));
+    assert.ok(sec, 'chunk is listed in the index: ' + u);
+    return readJSON(`data/paper${m[1]}.sections/paper${m[1]}-section-${sec.n}.json`);
+  };
+  const window = {
+    localStorage,
+    fetch: (url) => {
+      fetched.push(String(url));
+      return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve(dataFor(url)) });
+    },
+    addEventListener() {}, removeEventListener() {},
+  };
+  const document = {
+    head: { appendChild() {}, append() {} },
+    documentElement: { appendChild() {} },
+    querySelector: () => null,
+    getElementById: () => null,
+    createElement: () => ({ style: {}, setAttribute() {}, dataset: {} }),
+    addEventListener() {}, removeEventListener() {},
+  };
+  const anchor = '  window.BizPractice = {';
+  assert.ok(source.includes(anchor), 'practice.js export hook moved — update the test');
+  const hook = `  window.__practiceTest = { lazyBank: lazyBank, banks: banks, PREFETCH_WITHIN: PREFETCH_WITHIN };\n${anchor}`;
+  runInNewContext(source.replace(anchor, hook), {
+    window, document, localStorage, console, Promise, Object, Array, JSON, Math,
+    String, Number, RegExp, Error, Date, Set, Map,
+    setTimeout: (fn) => { if (typeof fn === 'function') fn(); return 1; },
+    clearTimeout() {},
+  });
+  return { api: window.__practiceTest, fetched };
+}
+
+const flush = async () => { for (let i = 0; i < 8; i++) await new Promise(r => setImmediate(r)); };
+
+test('study site loads a Paper 1 chunk only, then prefetches the next near its end', async () => {
+  const p1 = readJSON('data/paper1-index.json');
+  const local = p1.unit_positions['1'].findIndex(g => g >= p1.sections[0].end - 10);
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: { 'p1-1': local } }) });
+  const resp = await h.api.lazyBank(1);
+  assert.equal(resp.ok, true, `fetched: ${h.fetched.join(', ')}`);
+  const bank = await resp.json();
+  await flush();
+  const chunkFetches = h.fetched.filter(u => /paper1-section-\d+\.json/.test(u));
+  assert.equal(chunkFetches.length, 1, 'exactly one Paper 1 chunk is fetched initially');
+  assert.equal(bank.total, 6000);
+  assert.equal(bank.length, 100, 'the lazy bank holds only the current chunk');
+  assert.equal(bank.filter(() => true).length, 100, 'array-like filter still works');
+  await flush();
+  assert.ok(h.fetched.some(u => /paper1-section-2\.json/.test(u)),
+    'within 10 cases of the chunk end, the next chunk is prefetched');
+  assert.ok(!h.fetched.some(u => /paper1\.json/.test(u)), 'the monolithic bank is never fetched');
+});
+
+test('study site loads a Paper 2 chunk only, then prefetches the next near its end', async () => {
+  const p2 = readJSON('data/paper2-index.json');
+  const sec = p2.sections[1];
+  const at = sec.end - 5;
+  const h = makePracticeHarness({ 'biz.pr': JSON.stringify({ unit: '1', at: { p2: at } }) });
+  const resp = await h.api.lazyBank(2);
+  assert.equal(resp.ok, true);
+  const bank = await resp.json();
+  await flush();
+  const chunkFetches = h.fetched.filter(u => /paper2\.sections\/paper2-section-\d+\.json/.test(u));
+  assert.equal(chunkFetches.length, 1, 'exactly one Paper 2 chunk is fetched initially');
+  assert.equal(bank.section, 2);
+  assert.equal(bank.total, 3000);
+  assert.equal(bank.length, sec.count, 'the lazy bank holds only the current chunk');
+  bank.filter(() => true);
+  await flush();
+  assert.ok(h.fetched.some(u => /paper2\.sections\/paper2-section-3\.json/.test(u)),
+    'within 10 cases of the chunk end, the next chunk is prefetched');
+  assert.ok(!h.fetched.some(u => /paper2\.json/.test(u)), 'the monolithic bank is never fetched');
+});
