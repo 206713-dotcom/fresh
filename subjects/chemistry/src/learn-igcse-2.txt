@@ -9,7 +9,7 @@ O: Define exothermic and endothermic reactions and give examples | Draw and labe
 ?? A hand-warmer gets hot when you squeeze it. Where does the heat come from? :: From a chemical reaction inside (often iron rusting quickly). The products have less chemical energy than the reactants; the difference is released as heat.
 ?? A sports cold pack gets cold. Is energy being destroyed? :: No. Energy is never destroyed. The reaction takes in heat energy from its surroundings (your hand), so the surroundings get colder.
 
-@ 9 | Part 1: exothermic and endothermic
+@ 4 | Part 1: exothermic and endothermic
 !def exothermic reaction | A reaction that transfers thermal energy to the surroundings, so the temperature of the surroundings increases.
 !def endothermic reaction | A reaction that takes in thermal energy from the surroundings, so the temperature of the surroundings decreases.
 | Exothermic examples | Endothermic examples |
@@ -26,7 +26,7 @@ The enthalpy change, ΔH, is the heat energy change at constant pressure, measur
 Mix the reactants in a polystyrene cup (an insulator, so little heat is lost), with a lid, and measure the highest or lowest temperature reached with a thermometer. A rise means exothermic, a fall means endothermic.
 ?? Why is a polystyrene cup used rather than a glass beaker? :: Polystyrene is a good insulator, so less heat is lost to or gained from the surroundings, making the temperature change more accurate.
 
-@ 10 | Part 2: reaction pathway diagrams
+@ 6 | Part 2: reaction pathway diagrams
 A reaction pathway (energy profile) diagram shows the energy of the chemicals as the reaction happens.
 - The **reactants** are on the left, the **products** on the right.
 - The **activation energy**, Eₐ, is the minimum energy that colliding particles need to react. It is shown as the "hill" from the reactants up to the peak.
@@ -37,7 +37,7 @@ For an **exothermic** reaction the products are **lower** than the reactants: th
 ?? Even exothermic reactions like burning methane need a spark to start. Why? :: The particles must first get over the activation energy barrier. The spark supplies that energy to a few molecules; the energy they release then keeps the reaction going.
 SIM: ci-5-1
 
-@ 12 | Part 3: bonds and energy
+@ 4 | Part 3: bonds and energy
 ## The key idea
 - **Breaking bonds takes in energy** (endothermic).
 - **Making bonds gives out energy** (exothermic).
@@ -58,7 +58,7 @@ $$\Delta H = \text{energy to break bonds} - \text{energy released making bonds}$
 !key Draw the displayed formulae first and count every bond. Most mistakes come from missing a bond, especially both O–H bonds in each water molecule.
 ?? Find ΔH for N₂ + 3H₂ → 2NH₃. N≡N 945, H–H 436, N–H 391. :: Break: 945 + 3 × 436 = 2253. Make: 6 × 391 = 2346 (two NH₃, three N–H each). ΔH = 2253 − 2346 = −93 kJ/mol.
 
-@ 10 | Part 4: putting it together and checking
+@ 11 | Part 4: putting it together and checking
 ## A full exam answer
 "Explain, in terms of bonds, why the combustion of methane is exothermic."
 Energy is taken in to break the C–H and O=O bonds; energy is released when the C=O and O–H bonds form; more energy is released making the new bonds than is taken in breaking the old ones, so overall energy is released.
@@ -71,21 +71,25 @@ TRY: ci-5-1 5
 - Breaking bonds takes in energy; making bonds releases energy.
 - ΔH = bonds broken − bonds made.
 
+@ 14 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ci-5-1 7
+
 == igcse-t6
 T: Chemical reactions: the full lesson
 I: This lesson covers four big ideas about how reactions behave: what counts as a chemical change, what controls how fast a reaction goes, what happens when a reaction can go both ways, and how to spot oxidation and reduction. Rate and equilibrium are among the most examined ideas in the whole course, so they get the most time.
 O: Tell physical and chemical changes apart | Explain the effect of concentration, pressure, surface area, temperature and catalysts with collision theory | Describe experiments to measure rate and interpret rate graphs | Predict how changing conditions moves a position of equilibrium, including the Haber and Contact processes | Identify oxidation and reduction using oxygen, electrons and oxidation numbers
 
-@ 4 | Warm-up
+@ 3 | Warm-up
 ?? Why do we keep food in a fridge? :: Lower temperature slows down the chemical reactions (and the microorganisms) that spoil food.
 ?? Why does powdered sugar dissolve faster than a sugar cube? :: The powder has a much bigger surface area, so more particles are exposed to the water at once.
 
-@ 4 | Part 1: physical and chemical changes
+@ 3 | Part 1: physical and chemical changes
 A **chemical change** makes one or more new substances and is usually hard to reverse. Signs: a gas given off, a colour change, a precipitate, a temperature change.
 A **physical change** makes no new substance (melting, dissolving, boiling) and is usually easy to reverse.
 ?? Is dissolving salt in water physical or chemical? :: Physical. No new substance forms; evaporating the water gets the salt back.
 
-@ 13 | Part 2: collision theory and rate
+@ 7 | Part 2: collision theory and rate
 ## The rules for a reaction
 For particles to react they must **collide**, and the collision must have at least the **activation energy**. The rate depends on the **frequency of successful collisions**: how many collisions per second have enough energy.
 ## The factors
@@ -101,7 +105,7 @@ For particles to react they must **collide**, and the collision must have at lea
 SIM: ci-6-2
 ?? Why does doubling the concentration of acid not change the final volume of gas made, if the metal is the limiting reactant? :: The rate goes up but the amount of product is set by the limiting reactant. The same amount of metal can only make the same amount of gas.
 
-@ 9 | Part 3: measuring rate
+@ 7 | Part 3: measuring rate
 ## Methods
 - Measure the **volume of gas** given off over time with a gas syringe.
 - Measure the **loss of mass** on a balance as gas escapes (cotton wool in the flask's neck lets gas out but stops acid spray).
@@ -116,7 +120,7 @@ $$\text{mean rate} = \frac{\text{amount of product formed}}{\text{time taken}}$$
 ?? A curve levels off at 60 cm³ after 40 s. A second experiment with warmer acid levels off at 60 cm³ after 20 s. Explain. :: Higher temperature makes the reaction faster (steeper, finishes sooner), but the same amounts of reactants make the same total volume of gas.
 TRY: ci-6-2 2
 
-@ 11 | Part 4: reversible reactions and equilibrium
+@ 7 | Part 4: reversible reactions and equilibrium
 ## Reversible reactions
 Some reactions can go both ways, shown by ⇌. Heating blue hydrated copper(II) sulfate gives white anhydrous copper(II) sulfate and water; adding water turns it blue again and gives out heat.
 $$\mathrm{CuSO_4{\cdot}5H_2O \rightleftharpoons CuSO_4 + 5H_2O}$$
@@ -138,7 +142,7 @@ Conditions: about 450 °C, 1–2 atm, vanadium(V) oxide catalyst. The yield is a
 SIM: ci-6-3
 ?? In the Haber process, why is ammonia removed by cooling it to a liquid? :: Removing a product makes the equilibrium shift right to replace it, and the unreacted nitrogen and hydrogen are recycled, so more ammonia is made overall.
 
-@ 8 | Part 5: redox
+@ 3 | Part 5: redox
 ## Three ways to spot oxidation and reduction
 | | Oxidation | Reduction |
 | oxygen | gain of oxygen | loss of oxygen |
@@ -151,7 +155,7 @@ An **oxidising agent** oxidises something else and is itself reduced. A **reduci
 Acidified potassium manganate(VII) is an oxidising agent: it turns from purple to colourless when it reacts with a reducing agent. Potassium iodide is a reducing agent: it turns brown (iodine forms) with an oxidising agent.
 ?? In Zn + Cu²⁺ → Zn²⁺ + Cu, which species is oxidised and which is the oxidising agent? :: Zinc is oxidised (loses 2 electrons). Cu²⁺ gains the electrons, so it is reduced and is the oxidising agent.
 
-@ 6 | Part 6: check your understanding
+@ 12 | Part 6: check your understanding
 TRY: ci-6-1 1
 TRY: ci-6-3 2
 TRY: ci-6-4 3
@@ -165,7 +169,7 @@ O: Describe the reactions of acids with metals, bases and carbonates | Use pH, i
 ?? Indigestion tablets often contain calcium carbonate or magnesium hydroxide. Why? :: Indigestion is caused by too much stomach acid. These bases neutralise some of the acid.
 ?? Is "acid" the same as "dangerous"? :: No. Citric acid in lemons and ethanoic acid in vinegar are weak and safe to eat. Danger depends on strength and concentration.
 
-@ 11 | Part 1: acids and bases
+@ 5 | Part 1: acids and bases
 !def acid | A proton (H⁺) donor. In water, acids produce hydrogen ions, H⁺(aq).
 !def base | A proton (H⁺) acceptor. Metal oxides and hydroxides are bases.
 !def alkali | A base that dissolves in water, producing hydroxide ions, OH⁻(aq).
@@ -189,7 +193,7 @@ Universal indicator gives a range of colours to estimate the actual pH.
 !key Neutralisation, in ions: H⁺(aq) + OH⁻(aq) → H₂O(l).
 SIM: ci-7-1
 
-@ 6 | Part 2: strong and weak acids
+@ 3 | Part 2: strong and weak acids
 !def strong acid | An acid that is completely dissociated (ionised) in aqueous solution.
 !def weak acid | An acid that is only partially dissociated in aqueous solution.
 Hydrochloric acid is strong: HCl → H⁺ + Cl⁻ completely. Ethanoic acid is weak: CH₃COOH ⇌ CH₃COO⁻ + H⁺, with most molecules not split up.
@@ -197,7 +201,7 @@ At the same concentration, a weak acid has a higher pH, conducts electricity les
 !warn "Strong" and "concentrated" are different ideas. Strong is about how much it dissociates; concentrated is about how much acid is dissolved per dm³. You can have a dilute strong acid or a concentrated weak acid.
 ?? Two acids both 0.1 mol/dm³: one has pH 1, the other pH 3. Which is weak, and how do you know? :: The pH 3 acid is weak. At the same concentration it has fewer H⁺ ions in solution, so it must be only partially dissociated.
 
-@ 6 | Part 3: oxides
+@ 3 | Part 3: oxides
 | Type | Which elements | Behaviour | Example |
 | acidic | non-metals | react with bases/alkalis | CO₂, SO₂ |
 | basic | metals | react with acids | CaO, CuO |
@@ -205,7 +209,7 @@ At the same concentration, a weak acid has a higher pH, conducts electricity les
 | neutral | a few non-metals | react with neither | CO, NO, H₂O |
 ?? Aluminium oxide dissolves in both hydrochloric acid and sodium hydroxide solution. What type of oxide is it? :: Amphoteric: it reacts with both acids and bases.
 
-@ 14 | Part 4: making salts
+@ 7 | Part 4: making salts
 ## Step 1: is the salt soluble?
 | Soluble | Insoluble |
 | all sodium, potassium and ammonium salts | |
@@ -226,10 +230,16 @@ $$\mathrm{BaCl_2(aq) + Na_2SO_4(aq) \rightarrow BaSO_4(s) + 2NaCl(aq)}$$
 ?? You want lead(II) iodide, which is insoluble. Which two solutions could you mix? :: A soluble lead salt and a soluble iodide, e.g. lead(II) nitrate solution and potassium iodide solution. Then filter, wash and dry the yellow precipitate.
 SIM: ci-7-3
 
-@ 4 | Part 5: check your understanding
+@ 14 | Part 5: check your understanding
 TRY: ci-7-1 3
 TRY: ci-7-2 1
 TRY: ci-7-3 3
+
+@ 8 | Part 6: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ci-7-1 2
+TRY: ci-7-2 1
+TRY: ci-7-3 1
 
 == igcse-t8
 T: The Periodic Table: the full lesson
@@ -240,7 +250,7 @@ O: Explain how the table is arranged and how position links to electronic config
 ?? Why are lithium, sodium and potassium stored under oil? :: They react with oxygen and water vapour in the air. Oil keeps the air away.
 ?? Fluorine is more reactive than iodine, but potassium is more reactive than lithium. Why do the trends go in opposite directions? :: Metals react by losing electrons (easier further from the nucleus, so down the group). Halogens react by gaining electrons (easier closer to the nucleus, so up the group).
 
-@ 8 | Part 1: how the table is arranged
+@ 3 | Part 1: how the table is arranged
 - Elements are in order of increasing **proton number**.
 - **Rows are periods**: the period number is the number of electron shells.
 - **Columns are groups**: elements in a group have the same number of outer-shell electrons, so similar chemical properties.
@@ -248,7 +258,7 @@ O: Explain how the table is arranged and how position links to electronic config
 !key Same group = same number of outer electrons = similar reactions. That's why the table works for prediction.
 ?? Element X is in Group II and Period 4. What is its electronic configuration and is it a metal? :: Four shells, two outer electrons: 2,8,8,2 (calcium). It's a metal, because it is on the left of the table.
 
-@ 11 | Part 2: Group I, the alkali metals
+@ 6 | Part 2: Group I, the alkali metals
 ## Properties
 Lithium, sodium and potassium are soft (cut with a knife), shiny when freshly cut, have low densities and low melting points (for metals).
 ## With water
@@ -267,7 +277,7 @@ All Group I atoms have one outer electron, which they lose to form a 1+ ion. Dow
 ?? Predict how rubidium reacts with water. :: Even more violently than potassium, possibly explosively, making rubidium hydroxide and hydrogen. Rubidium is below potassium in Group I.
 SIM: ci-8-2
 
-@ 11 | Part 3: Group VII, the halogens
+@ 4 | Part 3: Group VII, the halogens
 ## Appearance at room temperature
 | Halogen | State and colour |
 | chlorine | pale yellow-green gas |
@@ -287,7 +297,7 @@ Halogens react by **gaining** one electron. Down the group the outer shell is fu
 The displacement is also redox: chlorine gains electrons (reduced), bromide ions lose them (oxidised). Ionic equation: Cl₂ + 2Br⁻ → 2Cl⁻ + Br₂.
 ?? Astatine is below iodine. Predict its state and whether it displaces iodide. :: A dark solid at room temperature (melting point higher than iodine's); it is less reactive than iodine, so it would not displace iodide.
 
-@ 7 | Part 4: transition elements and noble gases
+@ 3 | Part 4: transition elements and noble gases
 ## Transition elements
 Iron, copper, nickel, chromium and others in the central block:
 - high densities and high melting points
@@ -297,8 +307,35 @@ Iron, copper, nickel, chromium and others in the central block:
 ## Noble gases
 Helium, neon, argon: monatomic, colourless gases. Unreactive because they have **full outer shells**, so they have no tendency to gain, lose or share electrons. Uses: argon in lamps (an inert atmosphere stops the filament burning), helium in balloons (low density and not flammable).
 
-@ 4 | Part 5: check your understanding
+@ 6 | Part 5: predicting the unknown
+The real power of the table is prediction. Exams love giving you an element you haven't studied and data for its group.
+## Using data
+| Element | Melting point / °C | Density / g/cm³ |
+| lithium | 181 | 0.53 |
+| sodium | 98 | 0.97 |
+| potassium | 63 | 0.86 |
+| rubidium | ? | 1.53 |
+Melting point falls down the group, so rubidium's should be below 63 °C (it is about 39 °C). Note density does not rise perfectly: potassium is less dense than sodium. Exams accept "generally increases".
+## Writing equations for unfamiliar elements
+Caesium is in Group I, so it reacts like sodium: 2Cs + 2H₂O → 2CsOH + H₂. Its hydroxide is an alkali, so the solution is about pH 13–14.
+## Group I with chlorine and oxygen
+Alkali metals also burn in chlorine to make white ionic chlorides (2Na + Cl₂ → 2NaCl) and tarnish in air to form oxides (4Na + O₂ → 2Na₂O).
+## Halogen + metal
+Halogens react with metals to make halides. With iron: 2Fe + 3Cl₂ → 2FeCl₃. Chlorine reacts faster than bromine, which reacts faster than iodine, following the reactivity trend.
+## Linking electrons and reactivity: a model answer
+"Explain why potassium is more reactive than sodium." Potassium has more electron shells, so its outer electron is further from the nucleus and more shielded; there is weaker attraction between the nucleus and the outer electron, so it is lost more easily.
+?? Fluorine reacts explosively with hydrogen even in the dark; chlorine needs light. Explain using electrons. :: Fluorine's outer shell is closer to the nucleus with less shielding, so it attracts an extra electron more strongly and reacts more readily.
+?? Which noble gas has the highest boiling point: helium, neon or argon? :: Argon. Boiling points of the noble gases increase down the group.
+
+@ 12 | Part 6: check your understanding
 TRY: ci-8-1 2
 TRY: ci-8-3 2
 TRY: ci-8-4 1
 TRY: ci-8-5 1
+@ 8 | Part 7: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ci-8-1 1
+TRY: ci-8-2 1
+TRY: ci-8-3 1
+TRY: ci-8-4 1
+

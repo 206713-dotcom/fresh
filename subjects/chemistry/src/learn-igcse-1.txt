@@ -5,13 +5,13 @@ T: States of matter: the full lesson
 I: Everything you will ever study in chemistry is made of particles that are far too small to see. This lesson builds the particle model from nothing, uses it to explain solids, liquids and gases, changes of state, heating and cooling curves and gas pressure, and finishes with diffusion. Take it one part at a time; each part ends with a button so you can track where you are.
 O: Describe solids, liquids and gases in terms of arrangement, separation and motion of particles | Explain melting, boiling, evaporating, condensing, freezing and sublimation with energy and forces | Read and draw heating and cooling curves, including the flat parts | Explain how temperature and pressure change the volume of a gas | Explain diffusion and why lighter molecules diffuse faster
 
-@ 4 | Warm-up: what do you already think?
+@ 6 | Warm-up: what do you already think?
 Before we start, test your current picture of matter. There are no marks here: the point is to notice what you believe now, so you can see it change.
 ?? A sealed syringe full of air can be squashed, but a sealed syringe full of water cannot. Why might that be? :: In air the particles are far apart with lots of empty space between them, so pushing the plunger just moves them closer. In water the particles are already touching, so there is nowhere for them to go.
 ?? When you smell perfume from across the room, what is actually travelling to your nose? :: Perfume molecules themselves. They have evaporated from the liquid and spread out by moving randomly and colliding with air molecules.
 ?? Is there anything between the particles of a gas? :: Nothing at all: empty space (a vacuum). This surprises many people. The air molecules are the "stuff"; the gaps are empty.
 
-@ 10 | Part 1: the particle model
+@ 9 | Part 1: the particle model
 ## Three states, one idea
 All matter is made of tiny particles: atoms, molecules or ions. The **state** of a substance (solid, liquid or gas) depends on two things that compete with each other:
 - the **forces of attraction** between the particles, which try to hold them together
@@ -37,7 +37,7 @@ Now use the table to explain things you can see:
 SIM: ci-1-1
 ?? A student says: "When a solid is heated, the particles start to vibrate." What is wrong? :: Particles in a solid are always vibrating, even when cold. Heating makes them vibrate **more** (faster, with more energy). Only at absolute zero would motion be at its minimum.
 
-@ 10 | Part 2: changes of state and energy
+@ 5 | Part 2: changes of state and energy
 ## The names
 | Change | Name |
 | solid → liquid | melting |
@@ -60,7 +60,7 @@ This is why sweating cools you: the water on your skin evaporates, and the energ
 ## Factors that affect evaporation
 The rate of evaporation increases with a higher temperature, a bigger surface area, moving air (wind removes the escaped particles) and weaker forces between the particles.
 
-@ 9 | Part 3: heating and cooling curves
+@ 5 | Part 3: heating and cooling curves
 ## Reading a heating curve
 Imagine heating ice from −20 °C until it becomes steam at 120 °C, giving it energy at a steady rate and recording the temperature every 30 seconds. The graph has five sections:
 - **A–B, temperature rising:** the ice warms up. Particles vibrate faster.
@@ -78,7 +78,7 @@ On the heating curve of water, the boiling section is much longer than the melti
 ## Pure substances and mixtures
 A pure substance melts and boils at one exact temperature, so its curve has sharp, flat sections. An impure substance melts over a range of temperatures, lower than the pure value. We will use this idea again in Topic 12 to test purity.
 
-@ 7 | Part 4: gases, temperature and pressure
+@ 4 | Part 4: gases, temperature and pressure
 ## What gas pressure is
 Gas particles are constantly hitting the walls of their container. Each collision pushes on the wall. **Gas pressure** is the total force of all these collisions per unit area.
 ## Changing the temperature
@@ -108,7 +108,7 @@ Higher temperature also speeds up diffusion, because the particles gain kinetic 
 SIM: ci-1-2
 ?? Hydrogen (Mr 2), oxygen (Mr 32) and carbon dioxide (Mr 44) are released at the same moment. In what order do people across the room detect them, assuming they could? :: Hydrogen first, then oxygen, then carbon dioxide. The lower the Mr, the faster the molecules move at the same temperature.
 
-@ 7 | Part 6: check your understanding
+@ 11 | Part 6: check your understanding
 Try these questions without looking back. If you get one wrong, read the explanation and then go back to that part.
 TRY: ci-1-1 3
 TRY: ci-1-2 2
@@ -128,7 +128,7 @@ O: Tell elements, compounds and mixtures apart | Describe the structure of an at
 ?? Salt is made of sodium (a metal that explodes in water) and chlorine (a poisonous gas). How can salt be safe to eat? :: When sodium and chlorine react, they form a new substance, a compound, with completely different properties. In salt the sodium and chlorine exist as ions held in a lattice, not as the elements.
 ?? Diamond and graphite are both pure carbon. Why is one the hardest natural substance and the other soft enough to write with? :: Their atoms are bonded in different structures. In diamond every carbon is bonded to four others in a rigid 3D network; in graphite the atoms are in flat layers that slide over each other.
 
-@ 6 | Part 1: elements, compounds and mixtures
+@ 3 | Part 1: elements, compounds and mixtures
 !def element | A substance made of only one type of atom. It cannot be broken down into anything simpler by chemical reactions.
 !def compound | A substance made of two or more elements chemically combined in a fixed ratio.
 !def mixture | Two or more substances that are not chemically combined. They can be separated by physical methods.
@@ -141,7 +141,7 @@ O: Tell elements, compounds and mixtures apart | Describe the structure of an at
 Water, H₂O, is a compound: hydrogen and oxygen are bonded, always in a 2 : 1 ratio, and water is nothing like either gas. Air is a mixture: the nitrogen, oxygen and argon in it are not bonded to each other, and the amounts can vary.
 ?? Is oxygen gas, O₂, an element or a compound? :: An element. It contains two atoms bonded together, but both are oxygen atoms: only one type of atom.
 
-@ 9 | Part 2: inside the atom
+@ 7 | Part 2: inside the atom
 ## The three particles
 | Particle | Relative mass | Relative charge | Where |
 | proton | 1 | +1 | nucleus |
@@ -167,7 +167,7 @@ Elements in the same group react in similar ways because they have the same numb
 SIM: ci-2-2
 ?? An element has configuration 2,8,6. Which group and period, and which element? :: Three shells so Period 3; six outer electrons so Group VI. It is sulfur (Z = 16).
 
-@ 6 | Part 3: isotopes and relative atomic mass
+@ 3 | Part 3: isotopes and relative atomic mass
 !def isotopes | Atoms of the same element with the same number of protons but different numbers of neutrons.
 Chlorine has two common isotopes, ³⁵Cl and ³⁷Cl. Both have 17 protons and 17 electrons, so they have the **same chemical properties** (chemistry depends on electrons). They have different masses and slightly different physical properties, such as density.
 ## Calculating Aᵣ
@@ -176,7 +176,7 @@ $$A_r = \frac{(35 \times 75) + (37 \times 25)}{100} = \frac{2625 + 925}{100} = 3
 !key Aᵣ is usually not a whole number because it is an average over isotopes.
 ?? Boron is 20% ¹⁰B and 80% ¹¹B. Find Aᵣ. :: (10 × 20 + 11 × 80) ÷ 100 = (200 + 880) ÷ 100 = 10.8.
 
-@ 9 | Part 4: ionic bonding
+@ 6 | Part 4: ionic bonding
 ## Why atoms form ions
 Atoms are most stable with a full outer shell, like a noble gas. Metals have few outer electrons and **lose** them to form **positive ions**; non-metals have nearly full outer shells and **gain** electrons to form **negative ions**.
 Sodium, 2,8,1, loses one electron: Na⁺, 2,8. Chlorine, 2,8,7, gains one: Cl⁻, 2,8,8.
@@ -194,7 +194,7 @@ Ionic compounds form a **giant lattice**: a regular 3D arrangement of alternatin
 The charges must cancel. Magnesium forms Mg²⁺ and chlorine forms Cl⁻, so magnesium chloride is MgCl₂. Aluminium oxide: Al³⁺ and O²⁻ give Al₂O₃ (2 × 3+ = 6+, 3 × 2− = 6−).
 TRY: ci-2-4 2
 
-@ 9 | Part 5: covalent bonding and giant covalent structures
+@ 4 | Part 5: covalent bonding and giant covalent structures
 !def covalent bond | A shared pair of electrons between two non-metal atoms.
 Non-metals bond with each other by sharing electrons so that each atom gets a full outer shell. Hydrogen shares one pair (H–H). Oxygen in O₂ shares two pairs (a double bond, O=O). Nitrogen in N₂ shares three pairs (a triple bond).
 ## Simple molecular substances
@@ -211,7 +211,7 @@ Water, methane, carbon dioxide and ammonia are made of small molecules. The cova
 All giant covalent structures have **very high melting points**, because many strong covalent bonds must be broken.
 ?? Why does graphite conduct electricity but diamond does not? :: In graphite each carbon uses only three of its four outer electrons in bonds; the fourth is delocalised and free to move through the layers, carrying charge. In diamond all four are used in bonds, so there are no free electrons.
 
-@ 5 | Part 6: metallic bonding and the big comparison
+@ 3 | Part 6: metallic bonding and the big comparison
 !def metallic bonding | The electrostatic attraction between a lattice of positive metal ions and a sea of delocalised electrons.
 Metals conduct electricity because the delocalised electrons can move through the structure. They are **malleable** (can be hammered into shape) because the layers of ions can slide over each other without breaking the bonding, since the electron sea moves with them.
 | Structure | Melting point | Conducts solid? | Conducts liquid? |
@@ -221,7 +221,7 @@ Metals conduct electricity because the delocalised electrons can move through th
 | giant metallic | usually high | yes | yes |
 !exam Questions often give you a table of properties and ask which structure a substance has. Use the table above like a key.
 
-@ 6 | Part 7: check your understanding
+@ 16 | Part 7: check your understanding
 TRY: ci-2-1 2
 TRY: ci-2-2 2
 TRY: ci-2-3 1
@@ -237,7 +237,7 @@ O: Write formulae from ions and balance symbol equations with state symbols | Ca
 ?? Why can't chemists just count atoms directly when they react things? :: Atoms are far too small and numerous. Even 1 g of carbon contains about 5 × 10²² atoms. So we count them in big batches called moles, by weighing.
 ?? In the equation 2H₂ + O₂ → 2H₂O, what does the big 2 in front of H₂ mean? :: Two molecules of hydrogen (or two moles). Big numbers in front multiply the whole formula; small subscripts are part of the formula and can never be changed when balancing.
 
-@ 9 | Part 1: formulae and equations
+@ 7 | Part 1: formulae and equations
 ## Writing formulae from ions
 | Positive ions | Negative ions |
 | Na⁺, K⁺, Ag⁺, NH₄⁺ | Cl⁻, Br⁻, OH⁻, NO₃⁻ |
@@ -256,7 +256,7 @@ The other ions (like Na⁺ and Cl⁻) are **spectator ions**: they are there bef
 ?? Balance: Al + O₂ → Al₂O₃ :: 4Al + 3O₂ → 2Al₂O₃. (Oxygen: 2 and 3 have lowest common multiple 6, so 3O₂ and 2Al₂O₃, then 4Al.)
 TRY: ci-3-1 2
 
-@ 6 | Part 2: relative masses
+@ 3 | Part 2: relative masses
 Relative formula mass, Mr, is the sum of the Aᵣ values of all the atoms in the formula.
 Mr of Ca(NO₃)₂ = 40 + 2 × (14 + 3 × 16) = 40 + 2 × 62 = 164.
 ## Percentage by mass
@@ -264,7 +264,7 @@ $$\%\ \text{of element} = \frac{A_r \times \text{number of atoms}}{M_r} \times 1
 Percentage of nitrogen in NH₄NO₃ (Mr 80): 2 × 14 ÷ 80 × 100 = 35%.
 ?? Find Mr of Al₂(SO₄)₃ (Al 27, S 32, O 16). :: 2 × 27 + 3 × (32 + 4 × 16) = 54 + 3 × 96 = 54 + 288 = 342.
 
-@ 10 | Part 3: the mole
+@ 3 | Part 3: the mole
 !def mole | The amount of substance containing 6.02 × 10²³ particles (the Avogadro constant).
 One mole of any substance has a mass equal to its Mr in grams. One mole of water weighs 18 g; one mole of carbon dioxide weighs 44 g.
 ## The three mole formulae
@@ -278,7 +278,7 @@ What volume does 0.25 mol of oxygen occupy at r.t.p.? V = 0.25 × 24 = 6.0 dm³.
 How many moles of NaOH in 25.0 cm³ of 0.100 mol/dm³ solution? n = 0.100 × 25.0 ÷ 1000 = 0.00250 mol.
 ?? How many molecules in 0.5 mol of CO₂, and how many atoms? :: 0.5 × 6.02 × 10²³ = 3.01 × 10²³ molecules. Each has 3 atoms, so 9.03 × 10²³ atoms.
 
-@ 10 | Part 4: reacting masses, empirical formulae, yield and purity
+@ 4 | Part 4: reacting masses, empirical formulae, yield and purity
 ## The method that solves almost everything
 1. Write the balanced equation.
 2. Find moles of the substance you know.
@@ -296,9 +296,44 @@ The simplest whole-number ratio of atoms. Divide each mass (or %) by Aᵣ, then 
 $$\%\ \text{yield} = \frac{\text{actual mass}}{\text{theoretical mass}} \times 100 \qquad \%\ \text{purity} = \frac{\text{mass of pure product}}{\text{mass of impure sample}} \times 100$$
 ?? From 25 g of CaCO₃ a student gets 11.2 g of CaO. Percentage yield? :: Theoretical = 14 g (from above). 11.2 ÷ 14 × 100 = 80%.
 
-@ 6 | Part 5: check your understanding
+@ 7 | Part 5: more worked examples, slowly
+These are the four question types that come up again and again. Cover the working, try each yourself, then compare line by line.
+## Gas volumes from a reaction
+**What volume of hydrogen, at r.t.p., is made when 0.48 g of magnesium reacts with excess hydrochloric acid?**
+$$\mathrm{Mg + 2HCl \rightarrow MgCl_2 + H_2}$$
+- moles of Mg = 0.48 ÷ 24 = 0.020 mol
+- ratio Mg : H₂ = 1 : 1, so 0.020 mol H₂
+- volume = 0.020 × 24 = 0.48 dm³ = 480 cm³
+## A titration calculation
+**25.0 cm³ of sodium hydroxide is neutralised by 20.0 cm³ of 0.150 mol/dm³ sulfuric acid. Find the concentration of the sodium hydroxide.**
+$$\mathrm{2NaOH + H_2SO_4 \rightarrow Na_2SO_4 + 2H_2O}$$
+- moles H₂SO₄ = 0.150 × 20.0 ÷ 1000 = 0.00300 mol
+- ratio NaOH : H₂SO₄ = 2 : 1, so moles NaOH = 0.00600 mol
+- concentration = 0.00600 ÷ (25.0 ÷ 1000) = 0.240 mol/dm³
+!warn The 2 : 1 ratio is where most marks are lost. Always write the ratio line out in full.
+## Limiting reactant
+**4.0 g of hydrogen reacts with 16 g of oxygen. Which is limiting, and what mass of water forms?**
+$$\mathrm{2H_2 + O_2 \rightarrow 2H_2O}$$
+- moles H₂ = 4.0 ÷ 2 = 2.0 mol; moles O₂ = 16 ÷ 32 = 0.50 mol
+- 2.0 mol H₂ would need 1.0 mol O₂, but there is only 0.50 mol, so **oxygen is limiting**
+- 0.50 mol O₂ gives 1.0 mol H₂O = 18 g
+## Molecular formula from empirical formula
+**A compound has empirical formula CH₂ and Mr 56. Find its molecular formula.**
+- Mr of CH₂ = 14; 56 ÷ 14 = 4
+- molecular formula = C₄H₈
+## Concentration in g/dm³
+Concentration in g/dm³ = concentration in mol/dm³ × Mr. So 0.240 mol/dm³ NaOH = 0.240 × 40 = 9.6 g/dm³.
+?? What mass of copper(II) oxide is needed to make 0.050 mol of copper(II) sulfate? (CuO + H₂SO₄ → CuSO₄ + H₂O; Mr CuO = 80) :: Ratio 1 : 1, so 0.050 mol CuO = 0.050 × 80 = 4.0 g.
+?? Water of crystallisation: 2.50 g of hydrated copper(II) sulfate, CuSO₄·xH₂O, gives 1.60 g of anhydrous CuSO₄ on heating. Find x. (Mr CuSO₄ 160, H₂O 18) :: Water lost = 0.90 g = 0.050 mol. CuSO₄ = 1.60 ÷ 160 = 0.010 mol. Ratio 0.010 : 0.050 = 1 : 5, so x = 5.
+
+@ 12 | Part 6: check your understanding
 TRY: ci-3-2 2
 TRY: ci-3-3 4
+
+@ 4 | Part 7: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ci-3-1 1
+TRY: ci-3-2 1
 
 == igcse-t4
 T: Electrochemistry: the full lesson
@@ -309,7 +344,7 @@ O: Explain electrolysis in terms of moving ions | Predict products at each elect
 ?? Solid salt does not conduct electricity, but salt water does. What changes? :: In the solid the ions are locked in the lattice. Dissolved in water, the ions are free to move and carry charge.
 ?? Which electrode do you think positive ions are attracted to? :: The negative electrode (the cathode), because opposite charges attract.
 
-@ 9 | Part 1: what electrolysis is
+@ 4 | Part 1: what electrolysis is
 !def electrolysis | The decomposition of an ionic compound, when molten or in aqueous solution, by the passage of an electric current.
 !def electrolyte | A molten or aqueous substance that undergoes electrolysis.
 - The **cathode** is the negative electrode. Positive ions (**cations**) move to it and **gain** electrons: reduction.
@@ -322,7 +357,7 @@ A molten binary compound gives the metal at the cathode and the non-metal at the
 $$\mathrm{Pb^{2+} + 2e^- \rightarrow Pb} \qquad \mathrm{2Br^- \rightarrow Br_2 + 2e^-}$$
 SIM: ci-4-1
 
-@ 12 | Part 2: aqueous solutions
+@ 3 | Part 2: aqueous solutions
 Water provides extra ions, H⁺ and OH⁻, so there is a competition at each electrode.
 ## At the cathode
 - If the metal is **less reactive than hydrogen** (like copper or silver), the metal forms.
@@ -341,7 +376,7 @@ At the cathode: $\mathrm{2H^+ + 2e^- \rightarrow H_2}$. At the anode for oxygen:
 Concentrated sodium chloride solution gives hydrogen at the cathode, chlorine at the anode, and leaves **sodium hydroxide** in solution. All three are useful, which is why this is a major industry.
 ?? Why doesn't sodium form at the cathode when brine is electrolysed? :: Sodium is more reactive than hydrogen, so H⁺ ions (from water) are discharged more easily and hydrogen gas forms instead.
 
-@ 8 | Part 3: copper and electroplating
+@ 3 | Part 3: copper and electroplating
 ## Using active electrodes
 If you electrolyse copper(II) sulfate solution using **copper electrodes**, the copper anode itself dissolves (Cu → Cu²⁺ + 2e⁻) and copper is deposited on the cathode (Cu²⁺ + 2e⁻ → Cu). The anode gets lighter, the cathode heavier by the same amount, and the solution stays blue.
 This is used to **purify copper**: an impure copper anode, a pure copper cathode, and copper sulfate solution. Impurities fall to the bottom as sludge.
@@ -352,7 +387,7 @@ To coat an object with a thin layer of metal (for appearance or to stop corrosio
 - the electrolyte contains ions of the plating metal
 ?? To silver-plate a spoon, what is the cathode, the anode and the electrolyte? :: Cathode: the spoon. Anode: pure silver. Electrolyte: a solution containing silver ions, such as silver nitrate.
 
-@ 6 | Part 4: hydrogen–oxygen fuel cells
+@ 3 | Part 4: hydrogen–oxygen fuel cells
 A **fuel cell** uses a chemical reaction to make electricity directly. Hydrogen and oxygen react to form only water:
 $$\mathrm{2H_2 + O_2 \rightarrow 2H_2O}$$
 | Fuel cell car | Petrol car |
@@ -362,6 +397,31 @@ $$\mathrm{2H_2 + O_2 \rightarrow 2H_2O}$$
 | few refuelling stations | refuelling stations everywhere |
 !exam "Evaluate" questions want both sides: an advantage, a disadvantage, and a judgement.
 
-@ 6 | Part 5: check your understanding
+@ 6 | Part 5: thinking like an examiner
+## Observations you must know
+| Electrolyte | At the cathode you see | At the anode you see |
+| molten PbBr₂ | silvery lead forms (collects underneath) | red-brown fumes of bromine |
+| concentrated NaCl(aq) | bubbles of colourless gas (hydrogen) | bubbles of pale green gas that bleaches damp litmus (chlorine) |
+| CuSO₄(aq), inert electrodes | pink-brown copper coats the electrode | bubbles (oxygen); blue colour fades |
+| CuSO₄(aq), copper electrodes | copper coats the electrode | anode gets thinner; colour stays blue |
+| dilute H₂SO₄ | bubbles (hydrogen), twice the volume | bubbles (oxygen) |
+## Why the volumes are 2 : 1 for water
+Hydrogen: 4H⁺ + 4e⁻ → 2H₂. Oxygen: 4OH⁻ → O₂ + 2H₂O + 4e⁻. The same 4 electrons flow at each electrode, making 2 H₂ for every 1 O₂.
+## Balancing half-equations
+Balance the atoms first, then add electrons so the charges match on both sides.
+- Al³⁺ → Al: the left is 3+, so add 3e⁻ on the left: Al³⁺ + 3e⁻ → Al.
+- Cl⁻ → Cl₂: double the chloride first: 2Cl⁻ → Cl₂ + 2e⁻.
+!key Electrons appear on the **left** at the cathode (gain: reduction) and on the **right** at the anode (loss: oxidation).
+## Why the solution changes
+In copper(II) sulfate with inert electrodes, Cu²⁺ ions are removed at the cathode and H⁺ ions build up (from water at the anode), so the blue colour fades and the solution becomes acidic (it's turning into sulfuric acid). In brine, Na⁺ and OH⁻ are left behind, so the solution becomes alkaline.
+?? Write the half-equation for oxygen forming from hydroxide ions, then check the charges balance. :: 4OH⁻ → O₂ + 2H₂O + 4e⁻. Left: 4−. Right: 0 + 0 + 4− = 4−. Balanced.
+?? Molten aluminium oxide is electrolysed. What forms at each electrode, and write both half-equations. :: Cathode: aluminium, Al³⁺ + 3e⁻ → Al. Anode: oxygen, 2O²⁻ → O₂ + 4e⁻.
+
+@ 12 | Part 6: check your understanding
 TRY: ci-4-1 4
 TRY: ci-4-2 2
+@ 10 | Part 7: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ci-4-1 3
+TRY: ci-4-2 2
+
