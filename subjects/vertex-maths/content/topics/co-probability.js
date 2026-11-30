@@ -423,8 +423,8 @@ export default {
           level: 2, calc: false,
           prompt: `${thing} repeatedly. What is the probability that ${win} appears for the first time on go number $${k}$?`,
           answer: fans(num, den),
-          hint: `The first $${k - 1}$ goes must all fail, then go $${k}$ succeeds.`,
-          solution: [`Each go succeeds with probability $\\frac{1}{${m}}$, independently.`, `$\\left(\\frac{${m - 1}}{${m}}\\right)^{${k - 1}} \\times \\frac{1}{${m}} = ${fx(num, den)}$.`]
+          hint: k === 2 ? 'The first go must fail, then the second succeeds.' : `The first $${k - 1}$ goes must all fail, then go $${k}$ succeeds.`,
+          solution: [`Each go succeeds with probability $\\frac{1}{${m}}$, independently of the others.`, `${k === 2 ? 'Fail, then succeed' : `Fail $${k - 1}$ times, then succeed`}: $${k === 2 ? `\\frac{${m - 1}}{${m}}` : `\\left(\\frac{${m - 1}}{${m}}\\right)^{${k - 1}}`} \\times \\frac{1}{${m}} = ${fx(num, den)}$.`]
         };
       }
     },
@@ -462,7 +462,7 @@ export default {
           figure: rectFigure(a, b, [[0, 0], [c, 0], [0, c]]),
           answer: fans(c * c, 2 * a * b),
           hint: 'The region is a right-angled triangle in the corner.',
-          solution: [`The points with $x + y < ${c}$ form a right-angled triangle with legs $${c}$, area $\\frac{${c * c}}{2}$ (it fits inside because $${c} \\le ${b}$).`, `The rectangle has area $${a * b}$, so $P = \\frac{${c * c}}{${2 * a * b}} = ${fx(c * c, 2 * a * b)}$.`]
+          solution: [`The points with $x + y < ${c}$ form a right-angled triangle with legs $${c}$, area $\\frac{${c * c}}{2}$ (it fits inside because $${c} \\le ${b}$).`, `The rectangle has area $${a * b}$, so $P = \\frac{${c * c}/2}{${a * b}} = ${fx(c * c, 2 * a * b)}$.`]
         };
       }
     },
@@ -497,7 +497,7 @@ export default {
         const num = a * (c + d), den = a * (c + d) + c * (a + b);
         return {
           level: 3, calc: false,
-          prompt: `Box $A$ holds $${a}$ red and $${b}$ blue balls; box $B$ holds $${c}$ red and $${d}$ blue balls. A fair coin decides which box to use, and one ball is drawn from it at random. The ball is red. What is the probability that box $A$ was used?`,
+          prompt: `Box $A$ holds $${a}$ red and $${b}$ blue ball${b > 1 ? 's' : ''}; box $B$ holds $${c}$ red and $${d}$ blue ball${d > 1 ? 's' : ''}. A fair coin decides which box to use, and one ball is drawn from it at random. The ball is red. What is the probability that box $A$ was used?`,
           answer: fans(num, den),
           hint: 'Compute $P(A \\text{ and red})$ and $P(B \\text{ and red})$; the condition keeps only these two routes.',
           solution: [

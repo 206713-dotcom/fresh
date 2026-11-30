@@ -468,7 +468,7 @@ export default {
           answer: {type: 'number', value: avoid ? all - through : through},
           hint: 'Routes through $P$ = (routes from $A$ to $P$) × (routes from $P$ to $B$).',
           solution: [
-            `From $A$ to $P$: $${a}$ rights and $${b}$ ups, $${binom(a + b, a)} = ${to}$ routes. From $P$ to $B$: $${binom(m - a + n - b, m - a)} = ${from}$ routes.`,
+            `From $A$ to $P$: $${a}$ step${a > 1 ? 's' : ''} right and $${b}$ up, so $${binom(a + b, a)} = ${to}$ routes. From $P$ to $B$: $${binom(m - a + n - b, m - a)} = ${from}$ routes.`,
             `Through $P$: $${to} \\times ${from} = ${through}$.`,
             ...(avoid ? [`All routes: $${binom(m + n, m)} = ${all}$, so $${all} - ${through} = ${all - through}$ avoid $P$.`] : [])
           ]
@@ -483,13 +483,14 @@ export default {
         const a = r.pick([1, 2, 3, -1, -2]), b = r.pick([1, 2, 3, -1, -2, -3]);
         const v = C(n, k) * a ** (n - k) * b ** k;
         const br = `${a}${tex.coef(b, 'x')}`;
+        const xk = k === 1 ? 'x' : `x^{${k}}`;
         const term = `\\binom{${n}}{${k}}\\,(${a})^{${n - k}}\\,(${b})^{${k}}`;
         return {
           level: 2, calc: false,
-          prompt: `Find the coefficient of $${k === 1 ? 'x' : `x^{${k}}`}$ in the expansion of $(${br})^{${n}}$.`,
+          prompt: `Find the coefficient of $${xk}$ in the expansion of $(${br})^{${n}}$.`,
           answer: {type: 'number', value: v},
-          hint: `The $x^{${k}}$ term comes from choosing the $x$-term in $${k}$ of the $${n}$ brackets. Keep the signs.`,
-          solution: [`The term in $x^{${k}}$ is $\\binom{${n}}{${k}} (${a})^{${n - k}} (${tex.coef(b, 'x', true)})^{${k}}$.`, `Its coefficient is $${term} = ${C(n, k)} \\times ${a ** (n - k)} \\times ${b ** k} = ${tex.num(v)}$.`]
+          hint: `The $${xk}$ term comes from choosing the $x$-term in $${k}$ of the $${n}$ brackets. Keep the signs.`,
+          solution: [`The term in $${xk}$ is $\\binom{${n}}{${k}} (${a})^{${n - k}} (${tex.coef(b, 'x', true)})^{${k}}$: choose which $${k}$ brackets give the $x$-term.`, `Its coefficient is $${term} = ${C(n, k)} \\times ${a ** (n - k)} \\times ${b ** k} = ${tex.num(v)}$.`]
         };
       }
     },
@@ -512,7 +513,7 @@ export default {
           answer: {type: 'number', value: v},
           hint: 'If the second term is picked $k$ times, find the power of $x$ in terms of $k$ and set it to $0$.',
           solution: [
-            `Picking the second term $k$ times gives $x^{${p}(${n} - k)} \\cdot x^{-${q}k} = x^{${p * n} - ${p + q}k}$.`,
+            `Picking the second term $k$ times gives $${p === 1 ? `x^{${n} - k}` : `x^{2(${n} - k)}`} \\cdot ${q === 1 ? 'x^{-k}' : 'x^{-2k}'} = x^{${p * n} - ${p + q}k}$.`,
             `The power is $0$ when $k = ${j}$.`,
             `That term is $\\binom{${n}}{${j}} (${c})^{${j}} = ${C(n, j)} \\times ${c ** j} = ${tex.num(v)}$.`
           ]
@@ -526,7 +527,7 @@ export default {
         const n = r.int(9, 20), k = r.int(2, 4), v = C(n - k + 1, k);
         const story = r.pick([
           `In how many ways can $${k}$ numbers be chosen from $1, 2, \\dots, ${n}$ so that no two chosen numbers are consecutive?`,
-          `A row has $${n}$ seats. In how many ways can $${k}$ seats be chosen for ${k} identical parcels so that no two chosen seats are next to each other?`,
+          `A row has $${n}$ seats. In how many ways can $${k}$ seats be chosen for $${k}$ identical parcels so that no two chosen seats are next to each other?`,
           `Along a street there are $${n}$ lamp posts in a row. The council will paint $${k}$ of them gold, with no two gold posts next to each other. How many choices are there?`
         ]);
         return {
@@ -535,7 +536,7 @@ export default {
           answer: {type: 'number', value: v},
           hint: 'Close up the compulsory gaps: subtract $0, 1, 2, \\dots$ from the chosen positions in increasing order.',
           solution: [
-            `If the chosen positions are $a_1 < a_2 < \\cdots < a_{${k}}$ with gaps of at least $2$, then $a_1 < a_2 - 1 < \\cdots < a_{${k}} - ${k - 1}$ are any $${k}$ different numbers from $1$ to $${n - k + 1}$, and the step reverses.`,
+            `If the chosen positions are $${Array.from({length: k}, (_, i) => `a_${i + 1}`).join(' < ')}$ with gaps of at least $2$, then $${Array.from({length: k}, (_, i) => (i ? `a_${i + 1} - ${i}` : 'a_1')).join(' < ')}$ are $${k}$ different numbers from $1$ to $${n - k + 1}$; conversely, adding $${Array.from({length: k}, (_, i) => i).join(', ')}$ back turns any such $${k}$ numbers into a valid choice.`,
             `So the count is $${binom(n - k + 1, k)} = ${v}$.`
           ]
         };
@@ -623,7 +624,7 @@ export default {
             do: [{draw: pascalRow(5, 'yellow')}, {highlight: 'pr4_1'}, {highlight: 'pr4_2'}, {highlight: 'pr5_2'}, {math: '\\binom{n}{k} = \\binom{n-1}{k-1} + \\binom{n-1}{k}', id: 'pas'}]},
           {say: 'The rows are symmetric, because choosing k is the same as leaving out n minus k. And each row adds up to two to the power n, the number of all subsets.',
             do: [{math: '1 + 5 + 10 + 10 + 5 + 1 = 32 = 2^5', id: 'rs'}]},
-          {say: 'Add down a diagonal and the total sits just below the end. One plus three plus six plus ten is twenty. That is the hockey stick identity.',
+          {say: 'Add down a diagonal and the total sits just below the end, on the other side. One plus three plus six is ten. That is the hockey stick identity.',
             do: [{highlight: 'pr2_2'}, {highlight: 'pr3_2'}, {highlight: 'pr4_2'}, {math: '\\binom{2}{2} + \\binom{3}{2} + \\binom{4}{2} = \\binom{5}{3}', id: 'hs'}]}
         ]
       },
