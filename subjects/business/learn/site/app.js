@@ -49,7 +49,7 @@
     }));
     SECS.forEach(T => TOP[T.hash] = T);
   }
-  const getJSON = f => fetch(DATA + f + '?v=biz-T2').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
+  const getJSON = f => fetch(DATA + f + '?v=biz-T3').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const toVideo = (v, syl) => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [], syl: !!syl });
   /* The two full catalogues are never part of boot. Only the Videos route fetches them; a missing
      syllabus file must never take the whole library down, so it degrades to the manifest alone. */
@@ -91,18 +91,56 @@
   function findTerm(t) { const k = t.toLowerCase(); return GL.get(k) || GL.get(k.replace(/s$/, '')) || GL.get(k.replace(/ies$/, 'y')) || GL.get(k + 's') || null; }
   const rich = s => esc(s).replace(/\[\[(.+?)\]\]/g, (m, t) => { const g = findTerm(t); return g ? `<button type="button" class="kt" data-gl="${esc(g.id)}">${t}</button>` : `<b class="kt-plain">${t}</b>`; });
   const plain = s => String(s || '').replace(/\[\[(.+?)\]\]/g, '$1');
-  let pop = null;
-  function showTerm(btn) {
+  let pop = null, popTip = 0, popHide = 0, hovered = null, hoverPop = false;
+  function showTerm(btn, focusClose) {
+    clearTimeout(popHide); clearTimeout(popTip);
     closeTerm(); const g = GLID[btn.dataset.gl]; if (!g) return;
+    hoverPop = (focusClose === false);
     pop = document.createElement('div'); pop.className = 'kt-pop panel'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', g.term);
     pop.innerHTML = `<b>${esc(g.term)}</b><p>${esc(g.definition)}</p>${g.examAdvice ? `<p class="kt-tip"><span>Exam advice</span>${esc(g.examAdvice)}</p>` : ''}<button type="button" class="kt-x" aria-label="Close">×</button>`;
     document.body.append(pop); const r = btn.getBoundingClientRect(), pw = Math.min(340, innerWidth - 24); pop.style.width = pw + 'px';
     pop.style.left = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)) + 'px'; const below = r.bottom + 8 + pop.offsetHeight < innerHeight; pop.style.top = (below ? r.bottom + 8 : Math.max(8, r.top - pop.offsetHeight - 8)) + scrollY + 'px';
-    pop.querySelector('.kt-x').focus({ preventScroll: true });
+    /* A hovered popover must not take focus from the reader; a clicked one still does. */
+    if (focusClose !== false) pop.querySelector('.kt-x').focus({ preventScroll: true });
   }
-  function closeTerm() { if (pop) { pop.remove(); pop = null; } }
+  function closeTerm() { clearTimeout(popTip); clearTimeout(popHide); hovered = null; hoverPop = false; if (pop) { pop.remove(); pop = null; } }
   document.addEventListener('click', e => { const b = e.target.closest('[data-gl]'); if (b) { e.preventDefault(); showTerm(b); return; } if (pop && (!e.target.closest('.kt-pop') || e.target.closest('.kt-x'))) closeTerm(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTerm(); });
+  /* Desktop hover: show the same popover after a short dwell so moving across a line of key
+     terms does not flicker. Touch devices keep the click/tap path above. */
+  function canHover() { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } }
+  function hoverIn(btn) {
+    clearTimeout(popHide); clearTimeout(popTip);
+    if (hovered === btn && pop) return;
+    hovered = btn;
+    popTip = setTimeout(() => {
+      if (hovered !== btn || !btn.isConnected) return;
+      showTerm(btn, false); hovered = btn; hoverPop = true;   /* closeTerm resets both */
+    }, 140);
+  }
+  function hoverOut(btn, related) {
+    if (hovered !== btn) return;
+    if (related && related.closest && (related.closest('.kt-pop') === pop || related.closest('[data-gl]'))) return;
+    clearTimeout(popTip); hovered = null;
+    popHide = setTimeout(() => { if (!hovered && hoverPop && pop) closeTerm(); }, 220);
+  }
+  document.addEventListener('pointerover', e => {
+    if (!canHover() || e.pointerType !== 'mouse') return;
+    const b = e.target.closest && e.target.closest('[data-gl]'); if (b) hoverIn(b);
+  }, { passive: true });
+  document.addEventListener('pointerout', e => {
+    if (!canHover() || e.pointerType !== 'mouse') return;
+    const b = e.target.closest && e.target.closest('[data-gl]'); if (b) hoverOut(b, e.relatedTarget);
+  }, { passive: true });
+  document.addEventListener('pointerover', e => {
+    if (!canHover() || e.pointerType !== 'mouse' || !pop || !e.target.closest || !e.target.closest('.kt-pop')) return;
+    clearTimeout(popHide); clearTimeout(popTip); hovered = null;   /* pointer is inside the popover */
+  }, { passive: true });
+  document.addEventListener('pointerout', e => {
+    if (!canHover() || e.pointerType !== 'mouse' || !pop || !e.target.closest || !e.target.closest('.kt-pop')) return;
+    if (e.relatedTarget && e.relatedTarget.closest && (e.relatedTarget.closest('.kt-pop') || e.relatedTarget.closest('[data-gl]'))) return;
+    popHide = setTimeout(() => { if (!hovered && hoverPop && pop) closeTerm(); }, 220);
+  }, { passive: true });
 
   /* ---------- start screen ---------- */
   let tw = null, twTimer = 0, twHold = 0;
