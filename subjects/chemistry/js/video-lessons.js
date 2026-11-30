@@ -25,7 +25,7 @@
     return new Promise((ok, no) => {
       (waiting[id] = waiting[id] || []).push(ok);
       if (document.querySelector(`script[data-vl="${id}"]`)) return;
-      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 8}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 9}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
   const words = s => String(s).split(/\s+/).filter(Boolean).length;
@@ -81,6 +81,14 @@
   // countdown ring for pauses
   function ring(g, u, d, col, x = W / 2, y = 440, r = 34) { const k = 1 - u; g.save(); g.strokeStyle = col; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(x, y, r, -Math.PI / 2, -Math.PI / 2 + TAU * k); g.stroke(); g.restore(); text(g, String(Math.ceil(k * d)), x, y - 16, { px: 26, al: 'center', wt: 500 }); }
 
+  // largest font size ≤ base at which a list of lines fits between y0 and the bottom of the frame
+  function fitPx(g, items, base, lhK, gap, y0, maxW) {
+    for (let px = base; px > 13; px -= 1) {
+      g.save(); g.font = `400 ${px}px Jost, sans-serif`; let h = y0; items.forEach(t => { h += wrap(g, t, maxW).length * px * lhK + gap; }); g.restore();
+      if (h <= H - 18) return px;
+    }
+    return 14;
+  }
   const DRAW = {
     title(g, s, u, t, T, v) {
       const k = K(); if (k) for (let i = 0; i < 40; i++) k.atom(g, 80 + ((k.rnd(i) * 900 + T * 12 * (k.rnd(i + 3) - 0.3)) % 900 + 900) % 900, 60 + k.rnd(i + 7) * 420 + Math.sin(T * 0.6 + i) * 8, 3 + k.rnd(i + 2) * 6, i % 3 ? k.C.A : k.C.e, '', 0.25);
@@ -89,8 +97,8 @@
       if (s.sub) text(g, s.sub, W / 2, 360, { px: 21, al: 'center', col: COL.dim, a: sg(u, 0.15, 0.35), max: 720 });
     },
     pts(g, s, u) {
-      head(g, s.h, u); const r = reveal(s.p.length, u); let y = 126;
-      s.p.forEach((p, i) => { const a = r(i); if (a <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = s.col || COL.blue; g.beginPath(); g.arc(78, y + 15, 6, 0, TAU); g.fill(); g.restore(); y = text(g, p, 100, y + (1 - a) * 8, { px: s.px || 25, a, max: 790, lh: (s.px || 25) * 1.35 }) + 16; });
+      head(g, s.h, u); const r = reveal(s.p.length, u); let y = 126; const PX = fitPx(g, s.p, s.px || 25, 1.35, 16, 126, 790);
+      s.p.forEach((p, i) => { const a = r(i); if (a <= 0) return; g.save(); g.globalAlpha = a; g.fillStyle = s.col || COL.blue; g.beginPath(); g.arc(78, y + 15, 6, 0, TAU); g.fill(); g.restore(); y = text(g, p, 100, y + (1 - a) * 8, { px: PX, a, max: 790, lh: PX * 1.35 }) + 16; });
     },
     def(g, s, u) {
       text(g, 'DEFINITION · learn it word for word', 80, 70, { px: 16, wt: 600, col: COL.gold, a: sg(u, 0, 0.08) });
@@ -125,13 +133,24 @@
         card(g, 60, 104, 840, 250, COL.pink, 1, 'rgba(255,122,182,.07)'); text(g, s.q, 90, 128, { px: 29, max: 780, lh: 40 }); ring(g, u, s.d, COL.pink); return;
       }
       text(g, `QUESTION ${s.qi} · ANSWER AND EXPLANATION`, 80, 70, { px: 16, wt: 600, col: COL.green });
-      let y = text(g, s.q, 84, 102, { px: 19, max: 800, lh: 24, col: COL.dim }) + 14;
+      // shrink everything together until question + answer + every WHY line fits on screen
+      const W8 = s.w && s.w.length ? s.w : [], hasW = W8.length > 0;
+      const hgt = (str, px, lh) => { g.save(); g.font = `400 ${px}px Jost, sans-serif`; const n = wrap(g, str, 800).length; g.restore(); return n * lh; };
+      let k = 1;
+      for (const t of [1, 0.92, 0.85, 0.78, 0.72, 0.66, 0.6]) {
+        k = t; const qp = 19 * t, ap = (hasW ? 23 : 26) * t, wp = 20 * t;
+        let need = 102 + hgt(s.q, qp, qp * 1.26) + 14 + 32 * t + hgt(s.a, ap, ap * 1.35) + 16;
+        if (hasW) need += 24 * t + W8.reduce((acc, l) => acc + hgt('• ' + l, wp, wp * 1.3) + 6 * t, 0);
+        if (need <= H - 18) break;
+      }
+      const qp = 19 * k, ap = (hasW ? 23 : 26) * k, wp = 20 * k;
+      let y = text(g, s.q, 84, 102, { px: qp, max: 800, lh: qp * 1.26, col: COL.dim }) + 14;
       card(g, 60, y - 6, 840, 4, COL.line, 0.5);
-      text(g, 'ANSWER', 84, y + 10, { px: 15, wt: 600, col: COL.gold, a: sg(u, 0, 0.08) });
-      y = text(g, s.a, 84, y + 32, { px: s.w && s.w.length ? 23 : 26, max: 800, lh: s.w && s.w.length ? 31 : 36, a: sg(u, 0, 0.1) }) + 16;
-      if (s.w && s.w.length) {
-        const a0 = sg(u, 0.25, 0.35); text(g, 'WHY', 84, y, { px: 15, wt: 600, col: COL.green, a: a0 }); y += 24;
-        const r = reveal(s.w.length, u, 0.55); s.w.forEach((l, i) => { y = text(g, '• ' + l, 84, y, { px: 20, max: 800, lh: 26, a: Math.min(a0, r(i)) * (y < H - 40 ? 1 : 0) }) + 6; });
+      text(g, 'ANSWER', 84, y + 10 * k, { px: 15 * Math.max(k, 0.8), wt: 600, col: COL.gold, a: sg(u, 0, 0.08) });
+      y = text(g, s.a, 84, y + 32 * k, { px: ap, max: 800, lh: ap * 1.35, a: sg(u, 0, 0.1) }) + 16;
+      if (hasW) {
+        const a0 = sg(u, 0.25, 0.35); text(g, 'WHY', 84, y, { px: 15 * Math.max(k, 0.8), wt: 600, col: COL.green, a: a0 }); y += 24 * k;
+        const r = reveal(W8.length, u, 0.55); W8.forEach((l, i) => { y = text(g, '• ' + l, 84, y, { px: wp, max: 800, lh: wp * 1.3, a: Math.min(a0, r(i)) }) + 6 * k; });
       }
     },
     xq(g, s, u) {
@@ -157,8 +176,8 @@
       text(g, s.p, 100, y + 18, { px: 24, a: sg(u, 0.1, 0.25), max: 760, lh: 34 });
     },
     sum(g, s, u) {
-      head(g, s.h || 'Checklist', u, COL.green); const r = reveal(s.p.length, u, 0.8); let y = 120;
-      s.p.forEach((p, i) => { const a = r(i); if (a <= 0) return; text(g, '✓', 70, y, { px: 22, col: COL.green, a, wt: 600 }); y = text(g, p, 104, y, { px: s.px || 21, a, max: 790, lh: (s.px || 21) * 1.3 }) + 10; });
+      head(g, s.h || 'Checklist', u, COL.green); const r = reveal(s.p.length, u, 0.8); let y = 120; const PX = fitPx(g, s.p, s.px || 21, 1.3, 10, 120, 790);
+      s.p.forEach((p, i) => { const a = r(i); if (a <= 0) return; text(g, '✓', 70, y, { px: 22, col: COL.green, a, wt: 600 }); y = text(g, p, 104, y, { px: PX, a, max: 790, lh: PX * 1.3 }) + 10; });
     },
     film(g, s, u, t, T) { const f = window.Films && Films._F[s.f]; if (!f) return; const sc = f.scenes[s.s]; try { sc[2](g, s.u0 != null ? s.u0 + (s.u1 - s.u0) * u : u, t, T); } catch (e) { } if (s.h) text(g, s.h, 30, 18, { px: 18, col: COL.dim }); },
     fx(g, s, u, t, T) { if (s.h) head(g, s.h, u); try { s.d2(g, u, t, T, K(), { text, card, COL, sg, cl, ez }); } catch (e) { } },

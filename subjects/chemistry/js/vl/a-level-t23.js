@@ -6,10 +6,16 @@
     const lv = [['Na⁺(g) + e⁻ + Cl(g)', 0, 520, '#eaf2ff'], ['Na⁺(g) + Cl⁻(g)', 1, 440, '#eaf2ff'], ['Na(g) + Cl(g)', 2, 360, '#eaf2ff'], ['Na(g) + ½Cl₂(g)', 3, 300, '#eaf2ff'], ['Na(s) + ½Cl₂(g)', 4, 250, '#ffd84a'], ['NaCl(s)', 5, 0, '#4fd08a']];
     // y positions (higher energy = higher on screen); hand-placed for clarity
     const Y = { 0: 110, 1: 175, 2: 255, 3: 300, 4: 340, 5: 470 };
-    const xL = 150, xR = 520;
+    const xL = 300, xR = 600;
     lv.forEach((l, i) => { const a = X.sg(u, i * 0.08, 0.08 + i * 0.08), y = Y[l[1]]; g.save(); g.globalAlpha = X.cl(a); g.strokeStyle = l[3]; g.lineWidth = 3; g.beginPath(); g.moveTo(xL, y); g.lineTo(xR, y); g.stroke(); g.restore(); X.text(g, l[0], xR + 14, y - 11, { px: 17, a, col: l[3] }); });
-    const arr = [[4, 3, '+107 atomisation Na', 200], [3, 2, '+122 atomisation Cl', 260], [2, 0, '+496 IE₁ Na', 320], [0, 1, '−349 EA₁ Cl', 380], [1, 5, 'lattice energy = ?', 440], [4, 5, 'ΔHf = −411', 190]];
-    arr.forEach((r, i) => { const a = X.sg(u, 0.45 + i * 0.08, 0.53 + i * 0.08); k.arrow(g, r[3], Y[r[0]], r[3], Y[r[1]], i === 4 ? '#ff7ab6' : i === 5 ? '#4fd08a' : '#4ea3ff', a, 2.5); X.text(g, r[2], r[3] + (i === 5 ? -10 : 8), (Y[r[0]] + Y[r[1]]) / 2 - 8, { px: 13, a, col: '#9fb0cc', al: i === 5 ? 'right' : 'left', max: 120, lh: 15 }); });
+    // step arrows inside the level span; labels on the left in a column, joined to their arrow
+    const arr = [[4, 3, '+107', 'atomisation of Na', 330], [3, 2, '+122', 'atomisation of Cl', 385], [2, 0, '+496', 'IE₁ of Na', 440], [0, 1, '−349', 'EA₁ of Cl', 495], [1, 5, '?', 'lattice energy', 565], [4, 5, '−411', 'ΔHf of NaCl', 310]];
+    arr.forEach((r, i) => {
+      const a = X.sg(u, 0.45 + i * 0.08, 0.53 + i * 0.08), col = i === 4 ? '#ff7ab6' : i === 5 ? '#4fd08a' : '#4ea3ff', ym = (Y[r[0]] + Y[r[1]]) / 2;
+      k.arrow(g, r[4], Y[r[0]], r[4], Y[r[1]], col, a, 2.5);
+      X.text(g, r[2], r[4] + (i === 5 ? -6 : 6), ym - 8, { px: 14, a, col, al: i === 5 ? 'right' : 'left' });
+      X.text(g, r[2] + '  ' + r[3], 40, 120 + i * 34, { px: 14, a, col });
+    });
   }
   VL.add('a-level-t23', {
     title: 'A Level Chemical energetics: the complete lesson',

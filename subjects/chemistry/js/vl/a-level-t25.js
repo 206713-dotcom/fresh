@@ -12,11 +12,11 @@
     [[strong, '#4ea3ff', 'strong acid + strong base', 0.1], [weak, '#ffd84a', 'weak acid + strong base', 0.45]].forEach(c => {
       const prog = X.sg(u, c[3], c[3] + 0.3); g.save(); g.strokeStyle = c[1]; g.lineWidth = 3; g.beginPath();
       for (let v = 0; v <= 50 * prog; v += 0.1) { const p = Math.max(0, Math.min(14, c[0](v))), x = px(v), y = py(p); v === 0 ? g.moveTo(x, y) : g.lineTo(x, y); }
-      g.stroke(); g.restore(); X.text(g, c[2], 640, c[1] === '#4ea3ff' ? 150 : 180, { px: 16, col: c[1], a: X.sg(u, c[3], c[3] + 0.05) });
+      g.stroke(); g.restore(); X.text(g, c[2], 130, c[1] === '#4ea3ff' ? 96 : 118, { px: 15, col: c[1], a: X.sg(u, c[3], c[3] + 0.05) });
     });
     const b = X.sg(u, 0.8, 0.9);
     g.save(); g.globalAlpha = X.cl(b) * 0.25; g.fillStyle = '#ff7ab6'; g.fillRect(x0, py(10), x1 - x0, py(8.2) - py(10)); g.restore();
-    X.text(g, 'phenolphthalein range 8.2–10', 860, py(10) - 22, { px: 14, al: 'right', col: '#ff7ab6', a: b });
+    X.text(g, 'phenolphthalein range 8.2–10', 860, py(8.2) + 4, { px: 14, al: 'right', col: '#ff7ab6', a: b });
     X.text(g, 'half-neutralisation: pH = pKa', px(12.5) + 8, py(4.76) + 6, { px: 13, col: '#ffd84a', a: b });
   }
   VL.add('a-level-t25', {
