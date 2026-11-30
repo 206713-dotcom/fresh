@@ -266,7 +266,9 @@
     const T = L.topic, k = LESSONS.indexOf(L), prev = LESSONS[k - 1], next = LESSONS[k + 1], id = L.num; store.set('econ.last', L.id);
     document.title = `${L.title} · EcBiz Economics`;
     const e = explanations[id] || [L.title], note = syllabusNotes[id], pts = pointsFor(id), worked = workedNotes[id], cards = flashcardDecks[id] || [];
-    const [figA, figB] = figures(id), secs = [e[0], note && note.title, pts.length && 'Key points', worked && worked[0]].filter(Boolean);
+    const model = EconLessonModels.get(id);
+    const [figA, figB] = figures(id);
+    const secs = [e[0], note && note.title, model && 'Interactive diagram', pts.length && 'Key points', worked && worked[0]].filter(Boolean);
     let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(t)}</span></h2>`;
     const isDone = done.has(L.id), used = new Set();
     view.innerHTML = `<div class="lecture" style="${hue(T)}"><aside class="rail side" aria-label="Lessons in this chapter"><div class="rail-box panel"><h4>${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</h4>${T.lessons.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Chapter overview</a><a href="#economics" style="grid-template-columns:1fr">All chapters</a></div></aside>
@@ -277,6 +279,7 @@
       <div class="notes">
         ${H(e[0])}${e.slice(2).map(p => `<p>${rich(p, L, used)}</p>`).join('')}${figA}
         ${note ? `${H(note.title)}<p class="sub-codes">Cambridge 0455 · ${note.codes.map(esc).join(' · ')}</p>${note.paragraphs.map(p => `<p>${rich(p, L, used)}</p>`).join('')}${figB}` : figB}
+        ${model ? H('Interactive diagram') + '<section class="econ-model" data-lesson-model aria-label="Interactive diagram"></section>' : ''}
         ${pts.length ? `${H('Key points')}<div class="kp-grid">${pts.map(p => `<div class="kp"><b>${esc(p[0])}</b><span>${esc(p[1])}</span></div>`).join('')}</div>` : ''}
         ${worked ? `${H(worked[0])}<div class="call exam"><span class="lbl">Worked example</span>${rich(worked[1], L, used)}</div>` : ''}
       </div>
@@ -289,6 +292,7 @@
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
     CUR = { L, qs: [], page: 0 };
     cleanups.push(EconLessonVideo.mount($('[data-lesson-video]', view), L));
+    if (model) cleanups.push(EconLessonModelPlayer.mount($('[data-lesson-model]', view), model));
     deckWire(view, cards);
     wireDiagrams(view);
     loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; const W = WRITTEN(Q), mine = W.filter(q => L.topics.length ? L.topics.includes(q.topic) : q.c === L.topic.i), pick = seeded(mine, id).sort((a, b) => a.marks - b.marks).slice(0, 3), host = $('#lessonWritten'); if (!pick.length) { $('#lessonWrittenBlock').hidden = true; return; } host.innerHTML = EconPractice.panelHtml() + pick.map(q => EconPractice.cardHtml(q)).join('') + `<div class="hm-row"><a class="chip" href="#practice" data-prtopic="${esc(pick[0].topic)}" data-prch="${L.topic.i}">All ${mine.length} written questions on this topic ${ARROW}</a></div>`; cleanups.push(EconPractice.mountPanel(host)); EconPractice.wire(host, qid => W.find(x => x.id === qid), writtenDone); })

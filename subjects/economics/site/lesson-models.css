@@ -1,0 +1,91 @@
+.econ-model {
+  --em-edge: #d7e3dd;
+  --em-ink: #193c39;
+  --em-muted: #42615c;
+  color: var(--em-ink);
+  border: 1px solid var(--em-edge);
+  border-radius: 15px;
+  background: #f8fbf8;
+  overflow: hidden;
+  margin-bottom: 1.45rem;
+}
+.econ-model .em-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  background: #e9f3ec;
+  border-bottom: 1px solid var(--em-edge);
+}
+.econ-model .em-heading h3 { margin: 0; color: var(--em-ink); font-size: clamp(1.05rem, 2.5vw, 1.25rem); }
+.econ-model .em-heading p { margin: 4px 0 0; color: var(--em-muted); font-size: .89rem; line-height: 1.45; }
+.econ-model .em-heading .chip { flex-shrink: 0; color: #234d46; border: 1px solid #aac8b9; background: #f8fcf8; }
+.em-panel { display: grid; gap: 13px; padding: clamp(11px, 3vw, 18px); }
+.em-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 9px; }
+.econ-model .em-control {
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid var(--em-edge);
+  border-radius: 9px;
+  background: #fff;
+  font-size: .82rem;
+}
+.em-control > span { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; }
+.em-control output { color: #245d50; font-weight: 660; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.em-control input[type="range"] { width: 100%; margin: 0; accent-color: #286b58; min-height: 25px; }
+.em-control select { width: 100%; min-height: 34px; border: 1px solid #b9ccc2; padding: 3px 7px; border-radius: 5px; font: inherit; color: var(--em-ink); background: #f7fbf8; }
+.econ-model :focus-visible { outline: 2px solid #215e74; outline-offset: 2px; }
+.em-visual { min-width: 0; border-radius: 10px; padding: 8px; background: white; border: 1px solid var(--em-edge); }
+.em-canvas { display: block; width: 100%; height: 235px; }
+.econ-model .em-legend, .econ-model .em-bars, .econ-model .em-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.em-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: .75rem; }
+.em-legend li { display: flex; align-items: center; gap: 5px; }
+.em-legend i { width: 16px; border-top: 2px solid var(--em-line); }
+.em-legend i.em-dashed { border-top-style: dashed; }
+.econ-model .em-bars { display: grid; gap: 11px; padding: 4px 6px; }
+.em-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 9px; font-size: .82rem; line-height: 1.4; }
+.em-bars b { font-variant-numeric: tabular-nums; }
+.em-bar-track { grid-column: 1 / -1; position: relative; height: 9px; border-radius: 3px; background: #edf2ef; }
+.em-bar-track::before { content: ''; position: absolute; left: var(--em-zero); height: 100%; width: 1px; background: #7c9290; }
+.em-bar-track i { position: absolute; left: var(--em-left); width: var(--em-span); height: 100%; border-radius: 3px; background: var(--em-line); }
+.econ-model .em-flow { display: flex; align-items: stretch; gap: 19px; padding: 3px; }
+.em-flow li {
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex: 1 1 0;
+  font-size: .85rem;
+  line-height: 1.4;
+  text-align: center;
+  min-width: 0;
+  padding: 12px 9px;
+  border: 1px solid #d4e6dd;
+  border-top: 3px solid #6cae9a;
+  border-radius: 8px;
+  background: #f1f8f4;
+}
+.em-flow:not(.em-compare) li:not(:last-child)::after {
+  content: '→'; position: absolute; left: calc(100% + 2px); width: 15px; color: #386f61; font-weight: bold;
+}
+.econ-model .em-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: 7px; margin: 0; }
+.em-metrics div { padding: 7px 9px; border-left: 2px solid #79a994; background: #edf5ef; border-radius: 3px 7px 7px 3px; min-width: 0; }
+.em-metrics dt { font-size: .74rem; color: var(--em-muted); }
+.em-metrics dd { margin: 2px 0 0; font: 680 .88rem/1.4 system-ui, sans-serif; overflow-wrap: anywhere; }
+.econ-model .em-takeaway { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--em-muted); }
+.econ-model [hidden] { display: none; }
+.em-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 520px) {
+  .econ-model .em-heading { padding: 12px; }
+  .econ-model .em-flow { flex-direction: column; gap: 15px; }
+  .em-flow:not(.em-compare) li:not(:last-child)::after {
+    content: '↓'; left: calc(50% - 7px); top: calc(100% + 1px); line-height: 13px;
+  }
+}
