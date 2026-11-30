@@ -18,11 +18,6 @@ const EconLessonVideo = (() => {
       .filter(p => p.trim()).flatMap(p => chunk(p, 28));
   }
 
-  function flow(labels, variant = 'chain') {
-    return '<ol class="ev-flow" data-variant="' + variant + '">' +
-      labels.map(label => '<li><span>' + escapeHtml(label) + '</span></li>').join('') + '</ol>';
-  }
-
   function graphScenes(id) {
     let figures = '';
     if (featureDiagramIds.has(id)) figures += lessonVisual(id);
@@ -36,9 +31,12 @@ const EconLessonVideo = (() => {
       const svg = figure.querySelector('svg');
       if (!svg || !text) return [];
       const title = caption.querySelector('strong')?.textContent || 'Reading the diagram';
-      svg.querySelectorAll('path[stroke-width="3"]:not([stroke-dasharray])').forEach(path => {
-        path.setAttribute('pathLength', '1');
-        path.classList.add('ev-curve');
+      svg.querySelectorAll('path[stroke-width="3"]').forEach(path => {
+        if (path.hasAttribute('stroke-dasharray')) path.classList.add('ev-shift');
+        else {
+          path.setAttribute('pathLength', '1');
+          path.classList.add('ev-curve');
+        }
       });
       return [{ title: title.length < 72 ? title : 'Reading the diagram', text: [text],
         visual: '<div class="ev-graph">' + svg.outerHTML + '</div>' }];
@@ -47,6 +45,7 @@ const EconLessonVideo = (() => {
 
   function buildScenes(lesson) {
     const id = lesson.num;
+    const flow = (labels, variant = 'chain') => EconVideoMotion.flow(labels, variant, lesson);
     const [introTitle, ...intro] = explanations[id] || [lesson.title];
     const note = syllabusNotes[id];
     const terms = lessonPoints[id] || foundationPoints[id] || [];
@@ -197,8 +196,12 @@ const EconLessonVideo = (() => {
     const timeline = scenes.flatMap((scene, index) => scene.cues.map(text => ({
       scene: index, text, ms: Math.max(1900, text.split(/\s+/).length * 400 + 450)
     })));
-    const positions = [0];
-    for (const cue of timeline) positions.push(positions.at(-1) + cue.ms);
+    const positions = [0], sceneStarts = [], sceneDurations = [];
+    for (const cue of timeline) {
+      sceneStarts[cue.scene] ??= positions.at(-1);
+      sceneDurations[cue.scene] = (sceneDurations[cue.scene] || 0) + cue.ms;
+      positions.push(positions.at(-1) + cue.ms);
+    }
     const clock = ms => {
       const sec = Math.floor(ms / 1000);
       return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
@@ -227,7 +230,9 @@ const EconLessonVideo = (() => {
     drawBackdrop($('.ev-art'), lesson.topic.i, accent);
 
     let active = false, playing = false, ended = false, captions = saved(captionKey) !== 'off';
-    let at = 0, renderedScene = -1, generation = 0, timer = null;
+    let at = 0, renderedScene = -1, generation = 0, timer = null, motionFrame = 0;
+    let cueProgress = 0, readCueProgress = null;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let context, audioReady, source, startedAt, offset = 0, silent = false, disposeProgress = () => {};
     const clips = new Map();
 
@@ -242,6 +247,25 @@ const EconLessonVideo = (() => {
       caption.textContent = active && !ended ? timeline[at].text : '';
     }
 
+    function updateMotion() {
+      if (!active) return;
+      const cue = timeline[at];
+      const withinScene = positions[at] - sceneStarts[cue.scene] + cue.ms * cueProgress;
+      const progressInScene = ended ? 1 : withinScene / sceneDurations[cue.scene];
+      EconVideoMotion.update(frame, progressInScene, reduceMotion?.matches);
+    }
+
+    function startMotion(readProgress) {
+      readCueProgress = readProgress;
+      if (reduceMotion?.matches) return;
+      const tick = () => {
+        cueProgress = Math.max(0, Math.min(1, readProgress()));
+        updateMotion();
+        if (!reduceMotion?.matches) motionFrame = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
     function render() {
       const index = active ? timeline[at].scene : -1;
       if (index !== renderedScene || !frame.firstElementChild) {
@@ -252,9 +276,10 @@ const EconLessonVideo = (() => {
           const scene = scenes[index];
           frame.innerHTML = `<div class="ev-scene"><span>${index + 1} / ${scenes.length}</span><h3>${escapeHtml(scene.title)}</h3>${scene.visual}</div>`;
         }
+        EconVideoMotion.mount(frame);
       }
-      frame.classList.toggle('ev-running', playing);
       host.classList.toggle('ev-started', active);
+      updateMotion();
       playButton.textContent = playing ? 'Pause' : ended ? 'Play again' : active ? 'Resume' : 'Play video';
       captionsButton.disabled = silent;
       progress.value = at;
@@ -266,6 +291,10 @@ const EconLessonVideo = (() => {
     function stopCue() {
       generation++;
       clearTimeout(timer);
+      if (motionFrame) cancelAnimationFrame(motionFrame);
+      motionFrame = 0;
+      if (readCueProgress) cueProgress = Math.max(0, Math.min(1, readCueProgress()));
+      readCueProgress = null;
       disposeProgress();
       if (source) {
         source.onended = null;
@@ -306,11 +335,14 @@ const EconLessonVideo = (() => {
           return;
         }
         at++;
+        cueProgress = 0;
         render();
         deliver();
       };
       if (silent) {
-        timer = setTimeout(advance, cue.ms);
+        const start = performance.now() - cue.ms * cueProgress;
+        timer = setTimeout(advance, cue.ms * (1 - cueProgress));
+        startMotion(() => (performance.now() - start) / cue.ms);
         return;
       }
 
@@ -340,6 +372,7 @@ const EconLessonVideo = (() => {
         source.onended = advance;
         startedAt = context.currentTime - offset;
         source.start(0, Math.min(offset, Math.max(0, buffer.duration - .001)));
+        startMotion(() => (context.currentTime - startedAt) / buffer.duration);
         if (at + 1 < timeline.length) clipAt(at + 1).catch(() => {});
       } catch (error) {
         if (!current()) return;
@@ -357,7 +390,7 @@ const EconLessonVideo = (() => {
     function play(fromStart = false) {
       stopCue();
       if (fromStart || ended) {
-        at = offset = 0;
+        at = offset = cueProgress = 0;
         silent = false;
       }
       active = playing = true;
@@ -392,6 +425,7 @@ const EconLessonVideo = (() => {
     $('[data-ev="restart"]').onclick = () => play(true);
     silentButton.onclick = () => {
       silent = true;
+      offset = 0;
       play();
     };
     captionsButton.onclick = () => {
@@ -402,7 +436,7 @@ const EconLessonVideo = (() => {
     progress.oninput = () => {
       stopCue();
       at = Number(progress.value);
-      offset = 0;
+      offset = cueProgress = 0;
       active = true;
       ended = false;
       render();
