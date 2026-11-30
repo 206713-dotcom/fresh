@@ -490,11 +490,34 @@
   view.addEventListener('change', e => { const c = e.target.closest('[data-syl]'); if (!c) return; const s = new Set(store.get('biz.syl', [])); if (c.checked) s.add(c.dataset.syl); else s.delete(c.dataset.syl); store.set('biz.syl', [...s]); });
   startEl.addEventListener('click', e => { const j = e.target.closest('[data-jump]'); if (!j) return; e.preventDefault(); const t = document.getElementById(j.dataset.jump); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
+  /* The old header marked exactly one tab as current — the tab for the view on
+     screen — and gave it aria-current. Derive that tab from the hash so a tool
+     page (including #tool/mocks) lights up Tools, never a sticky Practice pill. */
+  function navTarget(h) {
+    if (!h || h === 'start' || h === 'enter') return '';
+    if (h.startsWith('tool/')) return 'tools';
+    const head = h.split('/')[0];
+    if (['practice', 'business', 'models', 'films', 'terms', 'flashcards'].includes(head)) return head;
+    return TOP[h] || BY[h] ? 'business' : '';
+  }
+  function updateNav(h) {
+    const target = navTarget(h);
+    $$('.bar .tool[data-tool]').forEach(a => {
+      const on = a.dataset.tool === target;
+      a.classList.toggle('is-on', on);
+      /* Practice's filled style is an active state, not a permanent class. */
+      a.classList.toggle('tool-practice', on && a.dataset.tool === 'practice');
+      if (on) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
   /* ---------- router ---------- */
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
     Models.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); closeTerm();
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
+    updateNav(h);
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
     if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
@@ -520,7 +543,6 @@
     else if (h.startsWith('tool/')) { const rest = h.slice(5); if (knownTool(toolName(rest))) vTool(rest); else v404(); }
     else if (TOP[h]) vSection(TOP[h]); else if (BY[h]) vLesson(BY[h]); else v404();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + (BY[h] ? BY[h].sec.hash : h)));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('tool/') ? 'tools' : h.split('/')[0])));
     window.scrollTo(0, 0);
   }
 
