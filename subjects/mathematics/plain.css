@@ -1,0 +1,34 @@
+/* Fresh Mathematics in the plain Fresh format: Fresh's paper, ink and green, Georgia headings, no sky, no decoration, no motion.
+   Loaded last; the lectures, practice, games and Olympiad content are untouched. */
+:root {
+  --sky-1: #f6f4ed; --sky-2: #f6f4ed; --sky-3: #f6f4ed; --sky-4: #f6f4ed;
+  --paper: #fffefa; --glass: #fffefa; --glass-2: #fffefa;
+  --ink: #192e28; --ink-2: #4b5c54; --ink-3: #6b7a72; --line: #d4d9cf; --line-2: #e4e7df;
+  --accent: #203e32; --accent-2: #172e25; --tint: #e8efe6;
+  --display: system-ui, -apple-system, "Segoe UI", sans-serif; --body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow: none; --r: .9rem;
+}
+body { background: #f6f4ed !important; }
+body::before, body::after { display: none !important; }
+.bg-sym, .sky-sym, .deco, .floaters, [class*="float"], .start { display: none !important; }
+.bar { background: #f7faef !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 1px solid #cdddcf !important; box-shadow: none !important; }
+.panel, .tile, .sheet, .toolcard, .card { background: #fffefa !important; border: 1px solid #d4d9cf !important; box-shadow: none !important; }
+.page-head { background: linear-gradient(135deg, #3f6b52, #1f3d30); color: #fffefa; border-radius: 1.25rem; padding: clamp(1.4rem, 5vw, 3rem); }
+.page-head h1 { font-family: Georgia, serif !important; font-weight: 700 !important; letter-spacing: -.045em; color: #fffefa; }
+.page-head p, .page-head .kicker, .page-head a { color: #e8f0e4 !important; }
+.page-head .kicker { color: #d9f08a !important; letter-spacing: .12em; }
+h1, h2, .block h2, .sheet h1, .sheet h2 { font-family: Georgia, serif; letter-spacing: -.03em; }
+.crumbs, .crumbs a { color: #4b5c54; }
+.btn { background: #203e32 !important; color: #fffefa !important; box-shadow: none !important; border-radius: 999px; }
+.btn:hover { background: #172e25 !important; }
+.chip { background: #fffefa; border-color: #d4d9cf; color: #192e28; }
+a { color: #203e32; }
+/* no decorative motion outside the games */
+html { scroll-behavior: auto !important; }
+.view *, .view *::before, .view *::after, .bar *, .page * { animation: none !important; transition: none !important; }
+.arc-stage *, .arc-stage *::before, .boss-arena *, .arc-host * { animation: revert !important; transition: revert !important; }
+.tile:hover, .toolcard:hover, .arc-tilecard:hover { transform: none !important; }
+.arc-tilecard { color: #192e28 !important; min-height: 0 !important; }
+.arc-tilecard::after { display: none !important; }
+.arc-tilecard b { color: #192e28 !important; } .arc-tilecard span { color: #4b5c54 !important; } .arc-tilecard i { color: #203e32 !important; } .arc-tilecard em { color: #97532b !important; }
+.arc-tilecard .arc-ico { filter: none !important; }

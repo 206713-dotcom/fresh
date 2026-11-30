@@ -8,15 +8,16 @@
 <link rel="icon" href="../../fresh.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fresh Mathematics | Fresh</title>
-<link rel="stylesheet" href="fonts.css?v=m2">
-<link rel="stylesheet" href="katex/katex.min.css?v=m2">
-<link rel="stylesheet" href="app.css?v=m2">
-<link rel="stylesheet" href="math.css?v=m2">
+<link rel="stylesheet" href="fonts.css?v=m3">
+<link rel="stylesheet" href="katex/katex.min.css?v=m3">
+<link rel="stylesheet" href="app.css?v=m3">
+<link rel="stylesheet" href="math.css?v=m3">
+<link rel="stylesheet" href="plain.css?v=m3">
 <script>
 /* The entrance film plays when you open Mathematics from Fresh (#enter), or on the first visit of a session with no address. */
 (function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { seen = !!sessionStorage.getItem('mq.intro'); } catch (e) {}
-  if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); })();
+  })();   /* plain format: no intro film */
 </script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
@@ -40,7 +41,6 @@
 </div>
 <noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Mathematics. <a href="../../">Back to Fresh</a></p></noscript>
 <script src="../science-loading.js?v=1"></script>
-<div id="intro" aria-hidden="true"><div id="introSky"></div><canvas id="introGL"></canvas><p id="introCap"><b></b><span></span></p><div id="introFlash"></div><button type="button" id="introSkip" tabindex="-1">Skip</button></div>
 <canvas id="air" aria-hidden="true"></canvas>
 
 <section class="start" id="start" aria-label="Mathematics home">
@@ -51,7 +51,6 @@
  <div class="hero">
   <canvas id="orb" role="img" aria-label="A turning surface drawn as a cloud of dots, one dot for each point that fits an equation. Drag to turn it."></canvas>
   <div class="start-top">
-    <span class="made-by">Made by <b>Semin Cheon</b></span>
     <span class="grow" style="flex:1"></span>
     <a class="tool on-sky" href="#record">Tracker</a>
     <a class="tool on-sky" href="#maths">Lectures</a>
@@ -113,29 +112,28 @@
 
 <main id="view" tabindex="-1" hidden></main>
 
-<script defer src="js/hero.js?v=m2"></script>
-<script defer src="js/intro.js?v=m2"></script>
-<script defer src="katex/katex.min.js?v=m2"></script>
-<script defer src="js/mx.js?v=m2"></script>
-<script defer src="js/parse.js?v=m2"></script>
-<script defer src="js/widgets.js?v=m2"></script>
-<script defer src="js/figs.js?v=m2"></script>
-<script defer src="js/practice.js?v=m2"></script>
-<script defer src="js/gen-igcse.js?v=m2"></script>
-<script defer src="js/gen-igcse-n2.js?v=m2"></script>
-<script defer src="js/gen-igcse-alg.js?v=m2"></script>
-<script defer src="js/gen-igcse-geo.js?v=m2"></script>
-<script defer src="js/gen-igcse-stat.js?v=m2"></script>
-<script defer src="js/gen-more-igcse.js?v=m2"></script>
-<script defer src="js/gen-as.js?v=m2"></script>
-<script defer src="js/gen-a2.js?v=m2"></script>
-<script defer src="js/gen-more-adv.js?v=m2"></script>
-<script defer src="js/app.js?v=m2"></script>
-<script defer src="js/record.js?v=m2"></script>
-<script defer src="js/leveltest.js?v=m2"></script>
-<script defer src="js/arcade-fx.js?v=m2"></script>
-<script defer src="js/arcade.js?v=m2"></script>
-<script defer src="js/oly-data.js?v=m2"></script>
-<script defer src="js/olympiad.js?v=m2"></script>
+<script defer src="js/hero.js?v=m3"></script>
+<script defer src="katex/katex.min.js?v=m3"></script>
+<script defer src="js/mx.js?v=m3"></script>
+<script defer src="js/parse.js?v=m3"></script>
+<script defer src="js/widgets.js?v=m3"></script>
+<script defer src="js/figs.js?v=m3"></script>
+<script defer src="js/practice.js?v=m3"></script>
+<script defer src="js/gen-igcse.js?v=m3"></script>
+<script defer src="js/gen-igcse-n2.js?v=m3"></script>
+<script defer src="js/gen-igcse-alg.js?v=m3"></script>
+<script defer src="js/gen-igcse-geo.js?v=m3"></script>
+<script defer src="js/gen-igcse-stat.js?v=m3"></script>
+<script defer src="js/gen-more-igcse.js?v=m3"></script>
+<script defer src="js/gen-as.js?v=m3"></script>
+<script defer src="js/gen-a2.js?v=m3"></script>
+<script defer src="js/gen-more-adv.js?v=m3"></script>
+<script defer src="js/app.js?v=m3"></script>
+<script defer src="js/record.js?v=m3"></script>
+<script defer src="js/leveltest.js?v=m3"></script>
+<script defer src="js/arcade-fx.js?v=m3"></script>
+<script defer src="js/arcade.js?v=m3"></script>
+<script defer src="js/oly-data.js?v=m3"></script>
+<script defer src="js/olympiad.js?v=m3"></script>
 </body>
 </html>
