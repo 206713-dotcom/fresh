@@ -4,7 +4,7 @@
   'use strict';
   const TAU = Math.PI * 2, kills = new Set(); let uid = 0;
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const INK = '#0a2440', INK2 = '#3a5673', INK3 = '#6a849d', BLUE = '#0b5fca', SUN = '#f09a2e', LINE = 'rgba(10,36,64,.14)';
+  const INK = '#13372b', INK2 = '#3c5f53', INK3 = '#66877a', BLUE = '#259a76', SUN = '#f09a2e', LINE = 'rgba(19,55,43,.14)';
   const fmt = (x, d) => (+x).toFixed(d === undefined ? 2 : d);
   const sig = (x, n) => { if (!isFinite(x)) return '–'; if (x === 0) return '0'; const s = Number(x).toPrecision(n || 3); return /e/.test(s) ? s.replace(/e\+?(-?\d+)/, ' × 10^$1') : String(+s === Math.round(+s) && Math.abs(+s) >= 100 ? Math.round(+s) : s); };
   function cv(canvas, h) { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(260, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }
@@ -41,7 +41,7 @@
    Units are graph units. With noaxes it is a plain diagram. Colours cycle blue, orange, teal, purple; add "ink" for dark. */
 (function () {
   'use strict';
-  const COL = ['#0b5fca', '#e8730c', '#0c9a8a', '#7a46d8', '#c0356f'], INK = '#0a2440', esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const COL = ['#259a76', '#e8730c', '#1673dc', '#7a46d8', '#c0356f'], INK = '#13372b', esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nice = span => { const raw = span / 8, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
   const fnum = v => { const r = Math.round(v * 1e6) / 1e6; return String(r).replace('-', '−'); };
   function svg(spec) {
@@ -83,8 +83,8 @@
         g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"${da} clip-path="url(#pc)"/>`;
       } else if (k === 'path') { const v = w.map(Number); let d = ''; for (let i = 0; i + 1 < v.length; i += 2) d += (i ? 'L' : 'M') + r1(X(v[i])) + ' ' + r1(Y(v[i + 1])); g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"${da}/>`;
       } else if (k === 'seg' || k === 'dseg' || k === 'arrow') { const [a, b, c, d] = nums(w, 4); g += `<line x1="${r1(X(a))}" y1="${r1(Y(b))}" x2="${r1(X(c))}" y2="${r1(Y(d))}" stroke="${st.col || INK}" stroke-width="2"${k === 'dseg' || st.dash ? ' stroke-dasharray="6 5"' : ''}${k === 'arrow' ? ' marker-end="url(#pah)"' : ''} stroke-linecap="round"/>`; if (w[4]) { const mx = (X(a) + X(c)) / 2, my = (Y(b) + Y(d)) / 2, L = Math.hypot(X(c) - X(a), Y(d) - Y(b)) || 1, nx = -(Y(d) - Y(b)) / L, ny = (X(c) - X(a)) / L; top += `<text x="${r1(mx + nx * 13)}" y="${r1(my + ny * 13 + 4)}" class="pt" text-anchor="middle">${esc(w.slice(4).join(' '))}</text>`; }
-      } else if (k === 'vline') { g += `<line x1="${r1(X(+w[0]))}" y1="${padT}" x2="${r1(X(+w[0]))}" y2="${padT + ih}" stroke="${st.col || '#6a849d'}" stroke-width="${st.solid ? 2.2 : 1.6}"${st.solid ? '' : ' stroke-dasharray="6 5"'}/>`;
-      } else if (k === 'hline') { g += `<line x1="${padL}" y1="${r1(Y(+w[0]))}" x2="${padL + iw}" y2="${r1(Y(+w[0]))}" stroke="${st.col || '#6a849d'}" stroke-width="${st.solid ? 2.2 : 1.6}"${st.solid ? '' : ' stroke-dasharray="6 5"'}/>`;
+      } else if (k === 'vline') { g += `<line x1="${r1(X(+w[0]))}" y1="${padT}" x2="${r1(X(+w[0]))}" y2="${padT + ih}" stroke="${st.col || '#66877a'}" stroke-width="${st.solid ? 2.2 : 1.6}"${st.solid ? '' : ' stroke-dasharray="6 5"'}/>`;
+      } else if (k === 'hline') { g += `<line x1="${padL}" y1="${r1(Y(+w[0]))}" x2="${padL + iw}" y2="${r1(Y(+w[0]))}" stroke="${st.col || '#66877a'}" stroke-width="${st.solid ? 2.2 : 1.6}"${st.solid ? '' : ' stroke-dasharray="6 5"'}/>`;
       } else if (k === 'poly') { const v = w.map(Number).filter(x => !isNaN(x)); let pts = ''; for (let i = 0; i + 1 < v.length; i += 2) pts += r1(X(v[i])) + ',' + r1(Y(v[i + 1])) + ' '; g += `<polygon points="${pts.trim()}" fill="${st.fill ? col : 'none'}" fill-opacity=".14" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"${da}/>`;
       } else if (k === 'bar') { const [x, bw, bh] = nums(w, 3); g += `<rect x="${r1(X(x))}" y="${r1(Y(Math.max(0, bh)))}" width="${r1(bw * sxk)}" height="${r1(Math.abs(bh) * syk)}" fill="${col}" fill-opacity=".22" stroke="${col}" stroke-width="1.8"/>`; ci--; 
       } else if (k === 'circle') { const [a, b, r] = nums(w, 3); g += `<ellipse cx="${r1(X(a))}" cy="${r1(Y(b))}" rx="${r1(r * sxk)}" ry="${r1(r * syk)}" fill="${st.fill ? col : 'none'}" fill-opacity=".12" stroke="${col}" stroke-width="2.2"${da}/>`;

@@ -118,7 +118,7 @@ void main(){
         let x = A[i * 3] + (B[i * 3] - A[i * 3]) * e, y = A[i * 3 + 1] + (B[i * 3 + 1] - A[i * 3 + 1]) * e, z = A[i * 3 + 2] + (B[i * 3 + 2] - A[i * 3 + 2]) * e;
         const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, s = 3.4 / (3.4 - z2) * z0;
         const X = (x1 * s / asp + this.centre[0] + 1) / 2 * this.W, Y = (1 - (y2 * s + this.centre[1])) / 2 * this.H;
-        g.fillStyle = S[i] > 0 ? 'rgba(9,60,153,.55)' : 'rgba(237,110,15,.6)'; g.fillRect(X, Y, 2 * this.dpr, 2 * this.dpr);
+        g.fillStyle = S[i] > 0 ? 'rgba(29,117,98,.55)' : 'rgba(237,110,15,.6)'; g.fillRect(X, Y, 2 * this.dpr, 2 * this.dpr);
       }
     }
     destroy() { this.stop(); window.removeEventListener('resize', this.resize); }

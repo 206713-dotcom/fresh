@@ -199,7 +199,7 @@
         <div class="hm-stages" id="hmStages"></div></section>
       <section class="hm-sec"><header><p class="kicker">More maths on Fresh</p><h2>Made by other students.</h2></header>
         <div class="toolrow"><a class="toolcard panel" href="../igcse-maths.html"><b>IGCSE Maths video course</b><span>MathQuest: narrated lessons for Cambridge IGCSE Mathematics.</span></a><a class="toolcard panel" href="../competition-maths.html"><b>Competition Maths</b><span>Vertex Maths: problems and training for maths competitions.</span></a></div></section>
-      <footer class="hm-foot"><a href="#maths">All lectures</a><a href="#practice">Practice</a><a href="#level-test">Level Test</a><a href="#simulations">Simulations</a><a href="#record">Your record</a><a href="#formulas">Formula sheet</a><a href="#definitions">Definitions</a><a href="#about-us">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
+      <footer class="hm-foot"><a href="#maths">All lectures</a><a href="#practice">Practice</a><a href="#arcade">Games</a><a href="#olympiad">Olympiad</a><a href="#level-test">Level Test</a><a href="#simulations">Simulations</a><a href="#record">Your record</a><a href="#formulas">Formula sheet</a><a href="#definitions">Definitions</a><a href="#about-us">About this site</a><a href="${FRESH_HOME}">Fresh home</a></footer>`;
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { labAt = +lab.dataset.lab; Widgets.clear(); labMount(); Snd.tick(); return; }
       const hm = e.target.closest('[data-hm]'); if (hm) { hmFormula(); Snd.tick(); }
@@ -242,7 +242,7 @@
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')}</span><span>${d} done</span></div>
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#start"><b>Maths home</b><span>The live model, a question and a formula, on one page.</span></a><a class="toolcard panel" href="#practice"><b>Practice</b><span>Question machines for every skill. New numbers each time, marked here, with full working.</span></a><a class="toolcard panel" href="#level-test"><b>Level Test</b><span>40 questions from IGCSE Core to A Level. Find where to start and what to fix.</span></a><a class="toolcard panel" href="#formulas"><b>Formula sheet</b><span>Every formula from every lecture, by topic, with a link to where it is explained.</span></a><a class="toolcard panel" href="#definitions"><b>Definitions</b><span>Every key word from every lecture. Searchable.</span></a></div>
+      <div class="toolrow"><a class="toolcard panel" href="#start"><b>Maths home</b><span>The live model, a question and a formula, on one page.</span></a><a class="toolcard panel" href="#arcade"><b>Games</b><span>Ten maths games: Make 24, Graph Match, Equation Ladder, Boss Battle and more.</span></a><a class="toolcard panel" href="#olympiad"><b>Olympiad</b><span>Training for UKMT, AMC, AIME, BMO and more, with worked problems.</span></a><a class="toolcard panel" href="#practice"><b>Practice</b><span>Question machines for every skill. New numbers each time, marked here, with full working.</span></a><a class="toolcard panel" href="#level-test"><b>Level Test</b><span>40 questions from IGCSE Core to A Level. Find where to start and what to fix.</span></a><a class="toolcard panel" href="#formulas"><b>Formula sheet</b><span>Every formula from every lecture, by topic, with a link to where it is explained.</span></a><a class="toolcard panel" href="#definitions"><b>Definitions</b><span>Every key word from every lecture. Searchable.</span></a></div>
     </div>`;
   }
 
@@ -404,16 +404,16 @@
   /* ---------- router ---------- */
   function route(keep) {
     const h = decodeURIComponent(location.hash.slice(1)), y = window.scrollY;
-    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (PR()) PR().leave(); if (window.LevelTest) LevelTest.leave(); document.title = 'Fresh Mathematics';
+    Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (PR()) PR().leave(); if (window.LevelTest) LevelTest.leave(); if (window.Arcade) Arcade.leave(); if (window.Olympiad) Olympiad.leave(); document.title = 'Fresh Mathematics';
     if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
     window.dispatchEvent(new Event('gc-view'));
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide(); let st = null;
     if (h === 'maths' || h === 'home') vMaths(); else if (h === 'about-us') vAbout(); else if (h === 'simulations' || h === 'live-models') vModels(); else if (h === 'definitions') vDefs(); else if (h === 'formulas') vFormulas();
-    else if (h.startsWith('practice') && PR()) PR().page(view, h); else if (h === 'level-test' && window.LevelTest) LevelTest.render(view); else if (h === 'record' && window.Record) Record.page(view);
+    else if (h.startsWith('practice') && PR()) PR().page(view, h); else if (h.startsWith('arcade') && window.Arcade) Arcade.page(view, h); else if (h.startsWith('olympiad') && window.Olympiad) Olympiad.page(view, h); else if (h === 'level-test' && window.LevelTest) LevelTest.render(view); else if (h === 'record' && window.Record) Record.page(view);
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vMaths();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
-    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('practice') ? 'practice' : h)));
+    $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === (h.startsWith('practice') ? 'practice' : h.startsWith('arcade') ? 'arcade' : h.startsWith('olympiad') ? 'olympiad' : h)));
     window.scrollTo(0, keep === true ? y : 0);
   }
 

@@ -1,0 +1,1 @@
+window.Olympiad=null;
