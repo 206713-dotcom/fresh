@@ -1204,3 +1204,13 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); 
 .q-top > p:has(.qrh) { min-width: 0; }
 *:has(> .opts .qr) { grid-template-columns: minmax(0, 1fr); }
 .opts:has(.qr) { grid-template-columns: minmax(0, 1fr); }
+/* homework summary built to be screenshotted (no names) */
+.hw-shot { justify-items: stretch; border: 2px solid var(--good); }
+.hw-shot h2 { font-size: 32px; } .hw-shot-meta { color: var(--ink-3); font-size: 14px; margin-top: -4px; }
+.hw-shot-big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.hw-shot-big div { background: var(--tint, #eef6fb); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; } .hw-shot-big b { font: 500 24px var(--display); } .hw-shot-big span { font-size: 13px; color: var(--ink-2); }
+.hw-shot-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+.hw-shot-grid li { display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 10px; font: 500 15px var(--display); }
+.hw-shot-grid li.ok { background: #e3f6ec; color: #11744a; } .hw-shot-grid li.no { background: #fdeceb; color: #b5352b; } .hw-shot-grid li.part { background: #fff3df; color: #8a4b00; }
+.hw-shot-how { font-size: 15px; color: var(--ink-2); }
+@media (max-width: 560px) { .hw-shot-big { grid-template-columns: 1fr; } }
