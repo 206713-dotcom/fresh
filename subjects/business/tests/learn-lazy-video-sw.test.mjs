@@ -1,0 +1,85 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const root = path.resolve(dir, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const json = f => JSON.parse(read('data/' + f));
+const app = read('learn/site/app.js');
+const html = read('learn/index.html');
+const sw = read('sw.js');
+
+test('boot and the homepage never fetch the video catalogues', () => {
+  const boot = app.slice(app.indexOf('const BOOT_NAMES'), app.indexOf('const bootData'));
+  assert.doesNotMatch(boot, /videos_manifest|syllabus_videos/);
+  /* The home screen no longer paints video counts (which used to force a load). */
+  const home = app.slice(app.indexOf('function homeMore()'), app.indexOf('function homeProgress()'));
+  assert.doesNotMatch(home, /paintVideoCounts|loadVideos/);
+  /* Tools shows the count from the tiny counts file, not a catalogue. */
+  const tools = app.slice(app.indexOf('function vTools()'), app.indexOf('const toolName'));
+  assert.doesNotMatch(tools, /paintVideoCounts/);
+  assert.match(tools, /loadVideoCounts\(\)/);
+});
+
+test('a lesson loads only its own committed video slice', () => {
+  assert.match(app, /function loadLessonVideos\(L\)[^{]*\{[\s\S]*?video-slices\/\' \+ L\.id/);
+  const lesson = app.slice(app.indexOf('function vLesson('), app.indexOf('const videoCard'));
+  assert.doesNotMatch(lesson, /loadVideos\(\)/);
+  assert.match(lesson, /loadLessonVideos\(L\)/);
+
+  const expr = label => {
+    const i = app.indexOf('const ' + label + ' = ');
+    assert.ok(i > -1, label + ' is defined in app.js');
+    return app.slice(app.indexOf('=', i) + 1, app.indexOf(';', i)).trim();
+  };
+  const OLD = new Function('return ' + expr('OLD'))();
+  const toVideo = new Function('return ' + expr('toVideo'))();
+  const lessonVideos = new Function('return ' + expr('lessonVideos'))();
+  const manifest = json('videos_manifest.json'), syllabus = json('syllabus_videos.json');
+  const V = [...manifest.videos.map(v => toVideo(v, false)), ...syllabus.videos.map(v => toVideo(v, true))];
+  let lessons = 0;
+  for (const sec of Object.values(json('lessons.json'))) {
+    for (const l of sec.lessons) {
+      const id = 'l' + l.id.replace('.', '-');
+      const L = { id, num: l.id, old: OLD[l.id] || [], sec: { n: sec.code } };
+      const expected = lessonVideos(V, L);
+      const slice = json('video-slices/' + id + '.json');
+      assert.equal(slice.lesson, l.id);
+      assert.equal(slice.count, expected.length);
+      assert.deepEqual(slice.videos, expected);
+      lessons++;
+    }
+  }
+  assert.equal(lessons, 24);
+  const counts = json('video-counts.json');
+  assert.equal(counts.total, V.length);
+  assert.equal(counts.topic, manifest.videos.length);
+  assert.equal(counts.syllabus, syllabus.videos.length);
+});
+
+test('service worker takes over immediately and never serves a stale HTML shell', () => {
+  assert.match(sw, /const CACHE_VERSION = '/);
+  assert.match(sw, /self\.skipWaiting\(\)/);
+  assert.match(sw, /self\.clients\.claim\(\)/);
+  assert.match(sw, /caches\.delete\(k\)/);
+  assert.match(sw, /request\.mode === 'navigate'.*return/);
+  /* cache-first for tagged js/css, stale-while-revalidate for data/*.json */
+  assert.ok(sw.includes('/\\?v=/.test(url.search)') && sw.includes('/\\.(?:js|css)$/i.test(path)'));
+  assert.match(sw, /fresh = fetch\(request\)/);
+  assert.match(sw, /if \(hit\) return hit/);
+  /* registration is a best-effort, versioned tag */
+  assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW2"/);
+  assert.match(html, /<script defer src="site\/app\.js\?v=biz-T3"/);
+  assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW2', \{ scope: '\.\.\/' \}\)\.catch/);
+});
+
+test('every tagged script and stylesheet in the learn page is cached under the SW scope', () => {
+  const assets = [...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))\?v=[^"]+"/g)].map(m => m[1]);
+  assert.ok(assets.length > 40, 'all ~48 tagged assets are eligible for cache-first');
+  for (const a of assets) {
+    assert.ok(!/^https?:/.test(a), a + ' must be same-origin');
+  }
+});

@@ -13,14 +13,17 @@
   /* ---------- building the word list ---------- */
   const extra = {}; // stage id -> entries taken from lecture definitions
   function rich(stage) { return (window.QDICT || []).filter(e => e.s === stage); }
+  // The dictionary and the old Definitions page are one now: a word with a rich entry also carries the exact
+  // definition from its lecture (xd), so the wording worth learning word for word is never lost.
   function entries(stage) {
-    const R = rich(stage), have = new Set(R.map(e => norm(e.t)));
-    return R.concat((extra[stage] || []).filter(e => !have.has(norm(e.t))));
+    const R = rich(stage), X = extra[stage] || [], byX = new Map(X.map(e => [norm(e.t), e])), have = new Set(R.map(e => norm(e.t)));
+    R.forEach(e => { const x = byX.get(norm(e.t)); if (x) { e.xd = x.d; e.xl = x.l; e.l = [...new Set((e.l || []).concat(x.l))]; } });
+    return R.concat(X.filter(e => !have.has(norm(e.t))));
   }
   function loadDefs(S) {
     if (extra[S.id]) return Promise.resolve(extra[S.id]);
     return GC.stageData(S).then(() => { const map = {};
-      S.all.forEach(L => (L.defs || []).forEach(([t, d]) => { const k = norm(t); if (!map[k]) map[k] = { s: S.id, t: plain(t), d, l: [L.id], c: [], e: '', see: [], fromLec: true }; else if (!map[k].l.includes(L.id)) map[k].l.push(L.id); }));
+      S.all.forEach(L => (L.defs || []).forEach(([t, d]) => { const k = norm(t); if (!map[k]) map[k] = { s: S.id, t: plain(t), d, l: [L.id], c: [], e: '', see: [], alt: [], fromLec: true }; else { if (!map[k].l.includes(L.id)) map[k].l.push(L.id); if (norm(d) !== norm(map[k].d) && !map[k].alt.some(a => norm(a[1]) === norm(d))) map[k].alt.push([L.id, d]); } }));
       return (extra[S.id] = Object.values(map)); });
   }
   const topicsOf = e => [...new Set(e.l.map(id => GC.BY[id]).filter(Boolean).map(L => L.topic))];
@@ -30,7 +33,7 @@
   let dStage = 'igcse', dQ = '', dTopic = '', dSel = '';
   function page(view, h) {
     const m = /^dictionary(?:\/([a-z0-9]+))?(?:\/(.+))?$/.exec(h || ''); if (m && m[1] && stageOf(m[1])) dStage = m[1]; if (m && m[2]) dSel = decodeURIComponent(m[2]);
-    view.innerHTML = `<div class="page dx">${crumb('Dictionary')}<header class="page-head"><h1>Dictionary</h1><p>Every key term: what it means, which topic it belongs to, and the facts that go with it. Click a word to open it, or use <a href="#flashcards">Flashcards</a> for quick revision.</p></header>
+    view.innerHTML = `<div class="page dx">${crumb('Dictionary')}<header class="page-head"><h1>Dictionary</h1><p>Every key term and every definition from the lectures, in one place: what it means, the exact wording to learn word for word, which topic it belongs to, and the facts that go with it. Click a word to open it, or use <a href="#flashcards">Flashcards</a> for quick revision.</p></header>
       <div class="dx-bar"><input type="search" id="dxQ" placeholder="Search a word or a definition" autocomplete="off" value="${esc(dQ)}"><div class="seg" id="dxStage">${STAGES().map(S => `<button type="button" data-v="${S.id}" class="${S.id === dStage ? 'is-on' : ''}">${S.label}</button>`).join('')}</div><select id="dxTopic"><option value="">All topics</option></select></div>
       <div class="dx-az" id="dxAZ"></div><div class="dx-main"><div class="dx-list" id="dxList"><p class="def-wait">Loading…</p></div><article class="dx-card panel" id="dxCard"></article></div></div>`;
     $('#dxQ').addEventListener('input', e => { dQ = e.target.value; list(); });
@@ -50,7 +53,7 @@
     loadDefs(S).then(() => { if ($('#dxList')) ready(); }).catch(() => { if (!rich(dStage).length && $('#dxList')) $('#dxList').innerHTML = '<p class="def-wait">Could not load the words. Check your connection.</p>'; });
   }
   function filtered() {
-    const q = norm(dQ); return entries(dStage).filter(e => (!dTopic || topicsOf(e).some(T => T.hash === dTopic)) && (!q || norm(e.t).includes(q) || norm(e.d).includes(q))).sort((a, b) => plain(a.t).localeCompare(plain(b.t)));
+    const q = norm(dQ); return entries(dStage).filter(e => (!dTopic || topicsOf(e).some(T => T.hash === dTopic)) && (!q || norm(e.t).includes(q) || norm(e.d).includes(q) || (e.xd && norm(e.xd).includes(q)))).sort((a, b) => plain(a.t).localeCompare(plain(b.t)));
   }
   function list() {
     const box = $('#dxList'); if (!box) return; const E = filtered(); let last = '';
@@ -67,11 +70,13 @@
     const S = stageOf(e.s), Ls = e.l.map(id => GC.BY[id]).filter(Boolean);
     card.innerHTML = `<p class="kicker">${esc(S ? S.label : '')} · ${topicsOf(e).map(T => esc(T.n + ' ' + T.title)).join(' · ')}</p><h2>${esc(plain(e.t))}</h2>
       <div class="dx-def">${il(e.d)}</div>
+      ${e.xd && norm(e.xd) !== norm(e.d) ? `<div class="dx-exam"><span class="lbl">Learn this word for word</span><p>${il(e.xd)}</p></div>` : e.fromLec ? `<p class="dx-wfw">✍️ This is the lecture definition: learn it word for word.</p>` : ''}
+      ${(e.alt || []).length ? `<h3>Also written as</h3><ul>${e.alt.map(a => { const L = GC.BY[a[0]]; return `<li>${il(a[1])}${L ? ` <small>(${esc(L.stage.label)} ${esc(L.code)})</small>` : ''}</li>`; }).join('')}</ul>` : ''}
       ${e.c.length ? `<h3>Characteristics and key facts</h3><ul>${e.c.map(c => `<li>${il(c)}</li>`).join('')}</ul>` : ''}
       ${e.e ? `<h3>Example</h3><p class="dx-ex">${il(e.e)}</p>` : ''}
       ${e.see.length ? `<h3>See also</h3><div class="dx-see">${e.see.map(t => `<a href="#dictionary" class="chip" data-see="${esc(t)}">${esc(t)}</a>`).join('')}</div>` : ''}
       <h3>In the lectures</h3><div class="dx-lec">${Ls.map(L => `<a href="#${L.id}" class="chip">${esc(L.stage.label)} ${esc(L.code)} · ${esc(L.title)}</a>`).join('')}</div>
-      ${e.fromLec ? '<p class="sub" style="margin-top:12px">From the lecture definition. A fuller entry for this level is on its way.</p>' : ''}`;
+`;
   }
   const crumb = t => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#chemistry">Chemistry</a><span>${t}</span></nav>`;
 
