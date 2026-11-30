@@ -46,7 +46,7 @@
 
   function add(id, title, meta, make) {
     const lec = [].concat(meta.lec || []), st = STAGE_OF[(lec[0] || 'mi').slice(0, 2)] || 'igcse';
-    SK[id] = { id, title, lec, t: meta.t || (st === 'igcse' ? 'c' : ''), lv: meta.lv || 1, stage: st, topic: (lec[0] || '').split('-')[1] || '', make, quick: !!meta.quick };
+    SK[id] = { id, title, lec, t: meta.t || (st === 'igcse' ? 'c' : ''), lv: meta.lv || 1, stage: st, topic: (lec[0] || '').split('-')[1] || '', make, quick: !!meta.quick, few: !!meta.few };
     ORDER.push(id);
   }
 
