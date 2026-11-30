@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.849
+Five pigeons fly into four holes. However they choose, some hole ends up with at least two pigeons.
+
+2
+00:00:06.249 --> 00:00:10.638
+Watch. The first four pigeons can each find an empty hole. The fifth cannot.
+
+3
+00:00:11.038 --> 00:00:19.990
+In general, if n plus one objects go into n boxes, some box holds two. If every box held at most one, there would only be n objects.
+
+4
+00:00:20.390 --> 00:00:27.486
+It sounds obvious, but the power is in choosing what the boxes are. Then two in a box proves exactly what you want.
+
+5
+00:00:27.886 --> 00:00:34.075
+A drawer has red, blue and green socks. In the dark, how many must you take to be sure of a matching pair?
+
+6
+00:00:34.475 --> 00:00:40.114
+Imagine the unluckiest draw. One red, one blue, one green. Three socks, and still no pair.
+
+7
+00:00:40.514 --> 00:00:45.834
+The fourth sock must go into one of the three colour boxes. So four socks guarantee a pair.
+
+8
+00:00:46.234 --> 00:00:51.691
+Every guarantee answer has two halves. Show the number always works, and show one fewer can fail.
+
+9
+00:00:52.091 --> 00:00:59.933
+Your turn. Six different pairs of gloves. Careful: a left glove only matches its own right glove. How many to be sure of a pair?
+
+10
+00:01:07.333 --> 00:01:12.616
+The worst case is all six left gloves. Then the seventh glove must complete a pair. Seven.
+
+11
+00:01:13.016 --> 00:01:18.788
+Now share N objects among k boxes. Some box gets at least N over k, rounded up.
+
+12
+00:01:19.188 --> 00:01:32.041
+A school has 2025 pupils, and there are 366 possible birthdays. Five per day only covers 1830 pupils. So some birthday is shared by at least six.
+
+13
+00:01:32.441 --> 00:01:42.870
+Turned round: to force r objects into one of k boxes, you need k lots of r minus one, plus one. Fewer, and every box could sit at r minus one.
+
+14
+00:01:43.270 --> 00:01:50.039
+For example, to be sure of five cards of the same suit, take four suits times four, plus one. Seventeen cards.
+
+15
+00:01:50.439 --> 00:01:55.256
+Choose some numbers from one to twenty. How many guarantee two that add up to twenty one?
+
+16
+00:01:55.656 --> 00:02:03.878
+Make the boxes the pairs that add up to twenty one. One and twenty, two and nineteen, all the way to ten and eleven. Ten boxes.
+
+17
+00:02:04.278 --> 00:02:09.271
+Choose eleven numbers, and two fall in the same box. Those two add up to twenty one.
+
+18
+00:02:09.671 --> 00:02:14.959
+Your turn. Can ten numbers be enough? Find ten numbers with no pair adding to twenty one.
+
+19
+00:02:22.359 --> 00:02:28.918
+Take one to ten. The biggest sum is nine plus ten, nineteen. So ten can fail, and the answer is eleven.
+
+20
+00:02:29.318 --> 00:02:38.487
+Remainders make excellent boxes. Among any eight integers, two leave the same remainder when divided by seven, so their difference is a multiple of seven.
+
+21
+00:02:38.887 --> 00:02:47.665
+A harder one. Any seven integers have a block of consecutive ones whose sum is a multiple of seven. The trick is to box the running totals.
+
+22
+00:02:48.065 --> 00:02:55.539
+If any running total is a multiple of seven, we are done. If not, seven totals share only six non zero remainders.
+
+23
+00:02:55.939 --> 00:03:02.340
+So two totals match, and their difference is a block of consecutive terms. That block is a multiple of seven.
+
+24
+00:03:02.740 --> 00:03:07.858
+Five points lie in a two by two square. Show that two of them are at most root two apart.
+
+25
+00:03:08.258 --> 00:03:11.796
+Cut the square into four one by one squares. They are the boxes.
+
+26
+00:03:12.196 --> 00:03:19.512
+Five points, four small squares. Two points share a small square, and they are at most its diagonal apart, which is root two.
+
+27
+00:03:19.912 --> 00:03:25.246
+And four points are not enough: the four corners are two apart. That makes five the right answer.
+
+28
+00:03:25.646 --> 00:03:30.702
+At any party, two guests shook the same number of hands. Here is why, with fifteen guests.
+
+29
+00:03:31.102 --> 00:03:37.471
+Each guest shook between nought and fourteen hands. That is fifteen boxes for fifteen guests. Not enough, yet.
+
+30
+00:03:37.871 --> 00:03:43.429
+But nought and fourteen cannot both happen. Someone who shook every hand leaves nobody with none.
+
+31
+00:03:43.829 --> 00:03:47.993
+So fifteen guests use at most fourteen boxes, and two guests share a count.
+
+32
+00:03:48.393 --> 00:03:58.077
+Two traps. First, limited supply. Three red, nine blue and nine green socks. To be sure of five of one colour, the worst case takes only three reds.
+
+33
+00:03:58.477 --> 00:04:05.312
+Second, round up, never down and add one. Twenty four people in twelve months guarantees two in a month, not three.
+
+34
+00:04:05.712 --> 00:04:13.097
+And boxes only help if two in a box really proves the goal. Odd and even boxes say nothing about sums of twenty one.
+
+35
+00:04:13.497 --> 00:04:22.277
+Recap. More objects than boxes means a box with two. N objects in k boxes means a box with at least N over k, rounded up.
+
+36
+00:04:22.677 --> 00:04:33.335
+For a least number, give the worst case and add one. And choose boxes so that two in a box is exactly what you need: pairs, remainders, running totals or small regions.
