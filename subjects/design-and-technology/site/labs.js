@@ -2372,9 +2372,17 @@ function View3D(host, opts) {
     const b = e.target.closest('button'); if (!b) return; const h = b.dataset.h;
     if (h === 'lab') { st.showLab = !st.showLab; b.setAttribute('aria-pressed', String(st.showLab)); lay.style.display = st.showLab ? '' : 'none'; dirty(); }
     if (h === 'reset') { st.az = st.home[0]; st.el = st.home[1]; fit(); }
-    if (h === 'full') { try { if (document.fullscreenElement) document.exitFullscreen(); else host.requestFullscreen().catch(() => toast('Full screen is not available here')); } catch (_) { toast('Full screen is not available here'); } }
+    if (h === 'full') {
+      // iPhones have no element full screen: the stage fills the window instead (Close or Esc puts it back)
+      const req = host.requestFullscreen || host.webkitRequestFullscreen;
+      if (host.classList.contains('dl-max') || !req) { maxi(!host.classList.contains('dl-max')); return; }
+      try { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = req.call(host); if (p && p.catch) p.catch(() => maxi(true)); } } catch (_) { maxi(true); }
+    }
   });
-  const onFs = () => setTimeout(size, 60); document.addEventListener('fullscreenchange', onFs);
+  const fullB = hud.querySelector('[data-h=full]');
+  const onMaxKey = e => { if (e.key === 'Escape') { e.preventDefault(); maxi(false); } };
+  function maxi(on) { host.classList.toggle('dl-max', on); document.body.classList.toggle('dl-maxed', on); fullB.textContent = on ? 'Close' : 'Full screen'; fullB.setAttribute('aria-pressed', String(on)); if (on) document.addEventListener('keydown', onMaxKey); else document.removeEventListener('keydown', onMaxKey); setTimeout(() => { if (!st.alive) return; size(); fit(); }, 60); if (on) el.focus({ preventScroll: true }); }
+  const onFs = () => setTimeout(size, 60); document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
   const onVis = () => { if (!document.hidden) dirty(); }; document.addEventListener('visibilitychange', onVis);
   let ro = null; if ('ResizeObserver' in window) { ro = new ResizeObserver(() => size()); ro.observe(host); } else window.addEventListener('resize', size);
   let io = null; if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { st.vis = es[es.length - 1].isIntersecting; if (st.vis) dirty(); }, { rootMargin: '80px' }); io.observe(host); }
@@ -2391,7 +2399,8 @@ function View3D(host, opts) {
     dispose() {
       st.alive = false; if (st.raf) cancelAnimationFrame(st.raf); st.raf = 0;
       if (ro) ro.disconnect(); else window.removeEventListener('resize', size); if (io) io.disconnect();
-      document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('webkitfullscreenchange', onFs); document.removeEventListener('visibilitychange', onVis);
+      if (host.classList.contains('dl-max')) maxi(false);
       try { if (document.fullscreenElement === host) document.exitFullscreen(); } catch (_) { }
       freeRoot(); own.geos.forEach(g => g.dispose()); own.mats.forEach(m => m.dispose()); own.texs.forEach(t => t.dispose());
       try { envRT.dispose(); } catch (_) { } pm.dispose(); r.dispose(); try { r.forceContextLoss(); } catch (_) { }
@@ -2893,7 +2902,7 @@ page('projection', 'Projection Lab', 'Stack cubes on a plan grid, turn the 3D mo
     <div class="dl-pj-top"><div><p class="dl-small dl-muted">Plan grid: back at the top, front at the bottom</p><div class="dl-hmap" data-pj="map" role="grid" aria-label="Plan grid"></div></div>
     <div class="dl-chips" role="group" aria-label="Ready-made models">${[['L', 'L-block'], ['step', 'Steps'], ['T', 'T-block'], ['arch', 'Bridge'], ['rand', 'Random'], ['clear', 'Clear']].map(([k, l]) => `<button type="button" class="dl-chip" data-pre="${k}">${l}</button>`).join('')}</div></div>
     <div class="dl-stage dl-stage3d dl-pj-stage" data-pj="host"><div class="dl-stage-msg">Loading the 3D model…</div></div>
-    <div class="dl-row dl-between"><span class="dl-small dl-muted">Drag to rotate · arrow keys work too</span><button type="button" class="dl-btn dl-ghost dl-sm" data-pj="iso">Reset to isometric</button></div>`)}
+    <div class="dl-row dl-between"><span class="dl-small dl-muted">Drag to rotate · pinch or scroll to zoom · arrow keys work too</span><button type="button" class="dl-btn dl-ghost dl-sm" data-pj="iso">Reset to isometric</button></div>`)}
    ${H.lab('2 · Orthographic views', '', `${H.seg('Projection', [['3', 'Third angle'], ['1', 'First angle']], '3', 'data-pj="ang"')}<div data-pj="views" class="dl-pj-views"></div><div class="dl-small" data-pj="note"></div>
     <div class="dl-pj-quiz"><div class="dl-row dl-between"><b>Test yourself</b><button type="button" class="dl-btn dl-warm dl-sm" data-pj="quiz">Quiz me on this model</button></div><div data-pj="qbox" aria-live="polite"></div></div>`)}
   </div>

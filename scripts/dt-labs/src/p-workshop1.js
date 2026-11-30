@@ -115,7 +115,7 @@ page('projection', 'Projection Lab', 'Stack cubes on a plan grid, turn the 3D mo
     <div class="dl-pj-top"><div><p class="dl-small dl-muted">Plan grid: back at the top, front at the bottom</p><div class="dl-hmap" data-pj="map" role="grid" aria-label="Plan grid"></div></div>
     <div class="dl-chips" role="group" aria-label="Ready-made models">${[['L', 'L-block'], ['step', 'Steps'], ['T', 'T-block'], ['arch', 'Bridge'], ['rand', 'Random'], ['clear', 'Clear']].map(([k, l]) => `<button type="button" class="dl-chip" data-pre="${k}">${l}</button>`).join('')}</div></div>
     <div class="dl-stage dl-stage3d dl-pj-stage" data-pj="host"><div class="dl-stage-msg">Loading the 3D model…</div></div>
-    <div class="dl-row dl-between"><span class="dl-small dl-muted">Drag to rotate · arrow keys work too</span><button type="button" class="dl-btn dl-ghost dl-sm" data-pj="iso">Reset to isometric</button></div>`)}
+    <div class="dl-row dl-between"><span class="dl-small dl-muted">Drag to rotate · pinch or scroll to zoom · arrow keys work too</span><button type="button" class="dl-btn dl-ghost dl-sm" data-pj="iso">Reset to isometric</button></div>`)}
    ${H.lab('2 · Orthographic views', '', `${H.seg('Projection', [['3', 'Third angle'], ['1', 'First angle']], '3', 'data-pj="ang"')}<div data-pj="views" class="dl-pj-views"></div><div class="dl-small" data-pj="note"></div>
     <div class="dl-pj-quiz"><div class="dl-row dl-between"><b>Test yourself</b><button type="button" class="dl-btn dl-warm dl-sm" data-pj="quiz">Quiz me on this model</button></div><div data-pj="qbox" aria-live="polite"></div></div>`)}
   </div>

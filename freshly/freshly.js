@@ -195,7 +195,7 @@
         if (own > 0) links.unshift(...links.splice(own, 1));
       }
       if (f.id === 'subjects') { links.length = 0; subjects.forEach(x => links.push([x.name, x.url])); }
-      return { kind: 'faq', text, links: links.slice(0, f.id === 'subjects' ? 13 : 5), notes: [[f.q, links[0] ? links[0][1] : '', text], ...links.slice(1, 4).map(l => [l[0], l[1], ''])], follow: { s: sid || null, k: null } };
+      return { kind: 'faq', text, links: links.slice(0, f.id === 'subjects' ? 40 : 5), notes: [[f.q, links[0] ? links[0][1] : '', text], ...links.slice(1, 4).map(l => [l[0], l[1], ''])], follow: { s: sid || null, k: null } };
     }
     function hereAnswer(ctx) {
       const w = where(ctx);
@@ -290,7 +290,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '1';
+  const VERSION = '3';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -417,10 +417,20 @@
     place();
     addEventListener('resize', place, { passive: true });
     addEventListener('hashchange', () => { place(); setTimeout(place, 400); if (panel && !panel.hidden) { updateSub(); renderStarters(); } });
-    addEventListener('scroll', () => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } }, { passive: true });
+    addEventListener('scroll', () => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } tuck(); }, { passive: true });
     setInterval(() => { if (!document.hidden) place(); }, 1500);
     if (G.visualViewport) visualViewport.addEventListener('resize', place, { passive: true });
     maybeNudge();
+  }
+
+  /* ---------- on touch phones the floating buttons step aside while you read down the page ---------- */
+  let lastY = 0, tucked = false;
+  function tuck() {
+    const y = scrollY, small = matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
+    const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140;
+    const want = small && !(panel && !panel.hidden) && !nearEnd && y > 160 && y > lastY + 4 ? true : (y < lastY - 4 || nearEnd || !small || (panel && !panel.hidden) ? false : tucked);
+    lastY = y;
+    if (want !== tucked) { tucked = want; document.documentElement.classList.toggle('fresh-tuck', tucked); if (host) host.classList.toggle('is-tucked', tucked); }
   }
 
   /* ---------- placement: bottom-left, above any bottom tab bar, beside any left rail ---------- */

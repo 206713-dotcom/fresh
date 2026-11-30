@@ -1,12 +1,12 @@
 /* Blueprint · Fresh Design & Technology (Cambridge IGCSE 0445): the study site.
-   Routes: #start · #learn · #<lesson id> · #practise[/mcq|written|paper|challenge[/…]] · #revise[/cards|notes|glossary|hooks[/…]]
+   Routes: #start · #learn[/<unit or paper key>] · #<lesson id> · #practise[/mcq|written|paper|challenge[/…]] · #revise[/cards|notes|glossary|hooks[/…]]
    · #films[/<film id>] · #search/<words> · #lab[/<name>[/<arg>]] · #me[/<name>[/<arg>]]. The workshop and Me tools come from
    site/labs.js (window.DTLabs = { list, render(name, host, arg) }). Saved data: localStorage keys starting "dt." (core.js). */
-import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=4';
-import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=4';
-import { vPractise } from './practise.js?v=4';
-import { vRevise, searchIndex, resetSearch } from './revise.js?v=4';
-import { rank } from './search.js?v=4';
+import { $, $$, esc, plural, ARROW, TICK, ico, still, store, KEYS, D, UNITS, UNIT, EDITIONS, LABS, ed, chosen, setEd, inEd, edTag, PAPERS, paperOf, lessonsNow, unitLessons, sheetNo, subtopicsNow, sylPoint, subOf, idCmp, load, importLegacy, readMap, mcqMap, writtenMap, lessonScore, mcqNow, writtenNow, cardsNow, filmsNow, glossNow, points } from './core.js?v=5';
+import { cleanups, clean, rich, closeTerm, mcqHtml, writtenHtml, figHtml, mountStills, mountFilm, crumbs, head, unitChip, countWords, FIG, loadFigs, figsReady, techFigHtml, closeZoom } from './ui.js?v=5';
+import { vPractise } from './practise.js?v=5';
+import { vRevise, searchIndex, resetSearch } from './revise.js?v=5';
+import { rank } from './search.js?v=5';
 
 const view = $('#view');
 const loadScript = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -36,6 +36,12 @@ function vStart() {
   const L = lessonsNow(), R = readMap(), done = L.filter(l => R[l.id]).length, M = mcqMap(), qs = mcqNow(), ans = qs.filter(q => M[q.id]).length, e = ed(), c = chosen();
   const last = store.get(KEYS.ui, {}).last, lastL = last && D.byId[last] && inEd(D.byId[last]) ? D.byId[last] : null, next = lastL || L.find(l => !R[l.id]) || L[0];
   const PARTS = window.DTHero ? window.DTHero.PARTS : [];
+  const quick = `      <nav class="home-quick" aria-label="Quick links">
+       <a class="is-main" href="#${next ? esc(next.id) : 'learn'}"><b>${lastL ? 'Continue' : 'Start learning'} ${ARROW}</b><span>${next ? esc(sheetNo(next) + ' · ' + next.title) : 'The syllabus map'}</span></a>
+       <a href="#practise"><b>Practise</b><span>Quick questions and written answers, marked</span></a>
+       <a href="#practise/mock"><b>Mock papers</b><span>Full papers against the clock</span></a>
+       <a href="#lab"><b>Workshop</b><span>Sketch, 3D views and labs</span></a>
+      </nav>`;
   view.innerHTML = `<section class="home">
    <div class="sheet home-sheet">
     <div class="zones" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
@@ -44,9 +50,10 @@ function vStart() {
       <p class="eyebrow">Cambridge IGCSE Design &amp; Technology · 0445</p>
       <h1 class="home-h">Design it.<br>Make it.<br><em>Explain it.</em></h1>
       <p class="lede">The whole syllabus as lesson sheets in the official order, exam questions marked on your device, and a workshop to try things out.</p>
-      <div class="ed-pick" role="radiogroup" aria-label="Your exam year">${Object.values(EDITIONS).map(x => `<button type="button" role="radio" data-ed="${x.key}" aria-checked="${c && x.key === e}" class="${x.key === e ? 'is-on' : ''}"><span class="ed-k">I sit my exams in</span><b>${x.key === '2027' ? '2027' : '2028, 2029 or 2030'}</b><span class="ed-p">${esc(x.p3 === 'Materials' ? 'Paper 3 · Materials' : 'Paper 3 · Resistant Materials')}</span><span class="ed-b">${esc(x.blurb)}</span></button>`).join('')}</div>
+      ${c ? quick : ''}
+      <div class="ed-pick${c ? ' is-set' : ''}" role="radiogroup" aria-label="Your exam year">${Object.values(EDITIONS).map(x => `<button type="button" role="radio" data-ed="${x.key}" aria-checked="${c && x.key === e}" class="${x.key === e ? 'is-on' : ''}"><span class="ed-k">I sit my exams in</span><b>${x.key === '2027' ? '2027' : '2028, 2029 or 2030'}</b><span class="ed-p">${esc(x.p3 === 'Materials' ? 'Paper 3 · Materials' : 'Paper 3 · Resistant Materials')}</span><span class="ed-b">${esc(x.blurb)}</span></button>`).join('')}</div>
       ${c ? '' : '<p class="ed-hint">Not sure? Year 11 in 2026–27 sits the 2027 exams. You can change this any time at the top of the page.</p>'}
-      <div class="cta"><a class="btn" href="#${next ? esc(next.id) : 'learn'}">${lastL ? 'Carry on: ' + esc(lastL.title) : 'Start learning'} ${ARROW}</a><a class="btn ghost" href="#practise">Practise</a><a class="btn ghost" href="#lab">Workshop</a></div>
+      ${c ? '' : quick}
      </div>
      <div class="home-model" id="hero">
       <div class="hero-stage"><canvas class="hero-gl" role="img" aria-label="A desk lamp, drawn in 3D, that turns and comes apart into its eight numbered parts"></canvas><div class="hero-balloons"></div><p class="hero-dwg" aria-hidden="true">DWG 0445-01 · DESK LAMP · EXPLODED VIEW</p></div>
@@ -75,6 +82,8 @@ function vStart() {
    </div>
   </section>`;
   view.querySelector('.ed-pick').addEventListener('click', ev => { const b = ev.target.closest('[data-ed]'); if (b) setEd(b.dataset.ed); });
+  // a tap on a parts-list row lights that part, as hovering does with a mouse
+  view.querySelector('.bom').addEventListener('click', ev => { const tr = ev.target.closest('tr[data-bom]'); if (tr) tr.focus({ preventScroll: true }); });
   // three.js (600 KB) loads only when the lamp is near the screen and the page has been drawn
   const host = $('#hero');
   if (window.DTHero) whenNear(host, () => idle(() => { if (!host.isConnected) return; host.classList.add('is-loading'); loadThree().then(() => { if (host.isConnected) { host.classList.remove('is-loading'); cleanups.push(window.DTHero.mount(host)); } }).catch(() => host.classList.add('no-gl')); }, 1200), '150px');
@@ -88,7 +97,7 @@ function qod() {
 }
 
 /* ---------- learn: the syllabus map ---------- */
-function vLearn() {
+function vLearn(arg) {
   document.title = 'Learn · Blueprint';
   const e = ed(), L = lessonsNow(), R = readMap();
   const papers = PAPERS().map(p => ({ ...p, lessons: L.filter(l => paperOf(l) === p.key) })).filter(p => p.lessons.length || p.key !== 'proj');
@@ -116,9 +125,14 @@ function vLearn() {
   const row = l => { const s = lessonScore(l), f = (l.films || []).length; return `<li class="reg-l${R[l.id] ? ' is-done' : ''}"><a href="#${esc(l.id)}"><span class="reg-no">${sheetNo(l)}</span><span class="reg-t"><b>${esc(l.title)}${edTag(l)}</b><span>${esc(l.summary || '')}</span></span><span class="reg-st">${f ? `<i class="st-film" title="Has a film">${ico('<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m10.5 9.5 4 2.5-4 2.5z" fill="currentColor"/>')}</i>` : ''}${s.done ? `<i class="st-q" title="Questions right last time">${s.right}/${s.total}</i>` : ''}${R[l.id] ? `<i class="st-done" title="Done">${TICK}</i>` : ''}</span></a></li>`; };
   view.innerHTML = `<div class="page">${head(EDITIONS[e].label, 'The syllabus map', `Every lesson in the order of the ${e === '2027' ? '2027' : '2028–2030'} syllabus. Open a sheet, read it, then check yourself at the bottom.`)}
     ${L.length ? '' : `<div class="empty-sheet"><b>The lesson sheets are being drawn.</b><p>While they are on their way, the ${plural(writtenNow().length, 'written question')} and ${plural(mcqNow().length, 'multiple-choice question')} from RM Revise are ready in <a href="#practise">Practise</a>, and the glossary is in <a href="#revise/glossary">Revise</a>.</p></div>`}
-    <nav class="paper-jump" aria-label="Papers">${papers.map(p => `<a href="#learn" data-jump="paper-${p.key}"><b>${esc(p.title)}</b><span>${plural(p.lessons.length, 'lesson')}</span></a>`).join('')}</nav>
+    <nav class="paper-jump" aria-label="Papers">${papers.map(p => `<a href="#learn/${p.key}" data-jump="paper-${p.key}"><b>${esc(p.title)}</b><span>${plural(p.lessons.length, 'lesson')}</span></a>`).join('')}</nav>
+    <nav class="unit-jump spy" aria-label="Units">${UNITS.filter(u => papers.some(p => p.key === u.paper)).map(u => `<a href="#learn/${u.key}" data-jump="unit-${u.key}" style="--hue:${u.hue}"><i aria-hidden="true"></i>${u.n} · ${esc(u.short)}</a>`).join('')}${papers.some(p => p.key === 'proj') ? '<a href="#learn/project" data-jump="unit-project" style="--hue:#0d2a4a"><i aria-hidden="true"></i>Project</a>' : ''}</nav>
     ${papers.map(p => `<section class="reg" id="paper-${p.key}"><h2 class="reg-paper"><span>${esc(p.title)}</span><small>${esc(p.sub)}</small></h2>${p.key === 'proj' ? unitBlock({ key: 'project', n: 'P', title: 'The design project', blurb: 'Coursework: identify a need, research, specify, design, develop, plan, make and evaluate.', hue: '#0d2a4a', paper: 'proj' }, p.lessons) : UNITS.filter(u => p.lessons.some(l => l.unit === u.key) || u.paper === p.key).map(u => unitBlock(u, p.lessons.filter(l => l.unit === u.key))).join('')}</section>`).join('')}
   </div>`;
+  spy($('.unit-jump', view), 'jump');
+  // #learn/<unit or paper>: open the map at that unit
+  const at = arg && (document.getElementById('unit-' + arg) || document.getElementById('paper-' + arg));
+  if (at) requestAnimationFrame(() => at.scrollIntoView({ block: 'start' }));
 }
 const UNITS_OF = { design: ['1.1', '1.2', '1.3'], systems: ['1.4', '1.5', '1.6', '1.7', '1.8'], materials: ['2.1'], making: ['2.2', '2.3', '2.4', '2.5'] };
 
@@ -146,7 +160,8 @@ function vLesson(l) {
   const lab = l.lab && LABS[l.lab] ? l.lab : null;
   const done = !!R[l.id];
   view.innerHTML = `<article class="page lesson" style="--hue:${u.hue}">
-    ${crumbs([['#learn', 'Learn'], ['#learn', `${u.n} · ${u.title}`], ['', l.title]])}
+    <div class="page-tools">${crumbs([['#learn', 'Learn'], ['#learn/' + u.key, `${u.n} · ${u.title}`], ['', l.title]])}
+      <nav class="pager" aria-label="Lessons">${prev ? `<a class="prev" href="#${esc(prev.id)}" title="Previous: ${esc(prev.title)}">${ARROW}<span>Previous</span></a>` : '<a class="prev" aria-disabled="true">' + ARROW + '<span>Previous</span></a>'}<span class="pager-n">${sheetNo(l)} · ${i + 1} of ${ls.length}</span>${next ? `<a class="nx" href="#${esc(next.id)}" title="Next: ${esc(next.title)}"><span>Next</span>${ARROW}</a>` : `<a class="nx" href="#practise/mcq/${l.unit}" title="Practise this unit"><span>Practise</span>${ARROW}</a>`}</nav></div>
     <header class="spec-head">
       <div class="spec-title"><p class="kicker">${esc(PAPERS().find(p => p.key === paperOf(l)).title)}</p><h1>${esc(l.title)}</h1><p class="lede">${esc(l.summary || '')}</p></div>
       <dl class="spec-cells">
@@ -183,10 +198,30 @@ function vLesson(l) {
   </article>`;
   mountStills(view, diags);
   $$('[data-film]', view).forEach(el => mountFilm(el, films[+el.dataset.film]));
-  countWords(view); sheetProg(l);
+  countWords(view); sheetProg(l); spy($('.spec-index', view), 'to');
   view.addEventListener('dt-answer', onAns);
   cleanups.push(() => view.removeEventListener('dt-answer', onAns));
   function onAns() { sheetProg(l); }
+}
+// a strip of jump links (data-to or data-jump): the link of the part on screen is marked, and kept in view in the strip
+function spy(nav, attr) {
+  if (!nav) return;
+  const links = $$(`[data-${attr}]`, nav).filter(a => document.getElementById(a.dataset[attr]));
+  if (!links.length) return;
+  let on = null, queued = false;
+  const set = () => {
+    queued = false; if (!nav.isConnected) return;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let cur = null; for (const a of links) { const t = document.getElementById(a.dataset[attr]); if (t && t.getBoundingClientRect().top <= line) cur = a; }
+    if (cur === on) return;
+    if (on) { on.classList.remove('is-here'); on.removeAttribute('aria-current'); }
+    on = cur; if (!cur) return;
+    cur.classList.add('is-here'); cur.setAttribute('aria-current', 'location');
+    if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: Math.max(0, cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2), behavior: still ? 'auto' : 'smooth' });
+  };
+  const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(set); } };
+  addEventListener('scroll', onScroll, { passive: true }); cleanups.push(() => removeEventListener('scroll', onScroll));
+  set();
 }
 function sheetProg(l) {
   const s = lessonScore(l), W = writtenMap(), wr = (l.written || []), wd = wr.filter(q => (W[q.id] || []).length).length;
@@ -229,7 +264,7 @@ function vFilms(arg) {
 const labsOn = () => !!(window.DTLabs && typeof window.DTLabs.render === 'function');
 let labsP = null; const labQ = [];
 export function loadLabs() {
-  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=2')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
+  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=3')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
   return labsP;
 }
 function wireLabs() {
@@ -259,6 +294,13 @@ function renderLab(name, arg, base) {
   $('.lab-page', view).appendChild(host);
   try { const c = window.DTLabs.render(name, host, arg); if (typeof c === 'function') cleanups.push(c); else if (c && typeof c.then === 'function') c.then(f => { if (typeof f === 'function') cleanups.push(f); }).catch(err => labError(host, err)); }
   catch (err) { labError(host, err); }
+  // the tools either side of this one (in the same group), and the way back to them all
+  const same = labList().filter(x => isMe(x) === (base === 'me')), k = same.findIndex(x => x.name === name), pv = same[k - 1], nx = same[k + 1];
+  if (k >= 0) {
+    const pn = document.createElement('nav'); pn.className = 'spec-pn lab-pn'; pn.setAttribute('aria-label', base === 'lab' ? 'Other workshop tools' : 'Other tools');
+    pn.innerHTML = `${pv ? `<a href="#${base}/${esc(pv.name)}"><small>Previous tool</small><b>${esc(pv.title)}</b></a>` : `<a href="#${base}"><small>Back</small><b>${base === 'lab' ? 'All workshop tools' : 'Your record'}</b></a>`}${nx ? `<a class="nx" href="#${base}/${esc(nx.name)}"><small>Next tool</small><b>${esc(nx.title)}</b></a>` : `<a class="nx" href="#${base}"><small>Back</small><b>${base === 'lab' ? 'All workshop tools' : 'Your record'}</b></a>`}`;
+    $('.lab-page', view).appendChild(pn);
+  }
 }
 function labError(host, err) { console.warn('workshop tool failed', err); host.innerHTML = `<div class="empty-sheet"><b>This tool could not open.</b><p>Try again in a moment, or choose another one.</p></div>`; }
 function soon(kind) { return `<div class="empty-sheet soon"><b>${kind === 'me' ? 'Your progress tools are being fitted.' : 'The workshop is being fitted out.'}</b><p>${kind === 'me' ? 'The checklist, rewards and progress tools will appear here soon.' : 'Sketching, projection, materials, joints, processes, tools, mechanisms, structures and electronics labs will appear here soon.'}</p></div>`; }
@@ -298,7 +340,11 @@ function palDraw() {
   pres.innerHTML = !pq.value.trim() ? '<p class="pal-hint">Try “tannic acid”, “tempering”, “specification” or “lever”.</p>' : r.length ? r.map((x, i) => `<a role="option" id="po${i}" href="${x.href}" class="${i === palSel ? 'is-on' : ''}" aria-selected="${i === palSel}"><b>${esc(x.k)}</b><span>${esc(x.t)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</a>`).join('') + `<a class="pal-all" href="#search/${encodeURIComponent(pq.value.trim())}">See every result for “${esc(pq.value.trim())}”</a>` : '<p class="pal-hint">Nothing matches. Try one word.</p>';
   pq.setAttribute('aria-activedescendant', r.length ? 'po' + palSel : '');
 }
-function palOpen() { palFrom = document.activeElement; pal.hidden = false; document.body.classList.add('pal-open'); pq.value = ''; palSel = 0; palDraw(); pq.focus(); }
+// the results fit above an on-screen keyboard (it shrinks the visual viewport, not the page)
+const vv = window.visualViewport;
+function palFit() { if (!vv || pal.hidden) return; pal.style.setProperty('--vvh', Math.round(Math.max(180, Math.min(innerHeight * 0.76, vv.height - (parseFloat(getComputedStyle(pal).paddingTop) || 0) - 12))) + 'px'); }
+if (vv) vv.addEventListener('resize', palFit);
+function palOpen() { palFrom = document.activeElement; pal.hidden = false; document.body.classList.add('pal-open'); pq.value = ''; palSel = 0; palDraw(); palFit(); pq.focus(); }
 function palClose() { if (pal.hidden) return; pal.hidden = true; document.body.classList.remove('pal-open'); if (palFrom && palFrom.focus) palFrom.focus({ preventScroll: true }); }
 $('#openSearch').addEventListener('click', palOpen);
 pq.addEventListener('input', () => { palSel = 0; palDraw(); });
@@ -335,10 +381,14 @@ function route(keepScroll) {
   if (!FIG.ready && !FIG.late && wantsFigs(h)) { const at = location.hash; figsReady().then(() => { if (location.hash === at) route(keepScroll); }); return; }
   clean(); closeTerm(true); palClose(); closeZoom();
   const [a, b, ...rest] = h.split('/'), c = rest.join('/');
+  // a new page starts at the top (before it is drawn, so a page that opens part-way down, such as a question set
+  // started from the map, keeps its own place)
+  const fresh = !keepScroll && h !== lastHash;
+  if (fresh) window.scrollTo(0, 0);
   let nav = '';
   try {
-    if (!h || a === 'start') vStart();
-    else if (a === 'learn') { nav = 'learn'; vLearn(); }
+    if (!h || a === 'start') { nav = 'start'; vStart(); }
+    else if (a === 'learn') { nav = 'learn'; vLearn(b); }
     else if (a === 'practise' || a === 'practice') { nav = 'practise'; vPractise(view, b || '', c); }
     else if (a === 'revise') { nav = 'revise'; vRevise(view, b || '', c); }
     else if (a === 'films') { nav = 'films'; vFilms(b); }
@@ -355,7 +405,7 @@ function route(keepScroll) {
   }
   $$('#rail [data-nav]').forEach(x => { const on = x.dataset.nav === nav; x.classList.toggle('is-on', on); if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
   document.body.dataset.route = a || 'start';
-  if (!keepScroll && h !== lastHash) { window.scrollTo(0, 0); if (lastHash) view.focus({ preventScroll: true }); }
+  if (fresh && lastHash) view.focus({ preventScroll: true });
   lastHash = h;
 }
 function notThisYear(l) {

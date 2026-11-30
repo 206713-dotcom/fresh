@@ -1,6 +1,6 @@
 /* EcBiz Business: exam practice inside the study site, marked on this device by the Business workspace's own
    marker (js/views/ai-marker.js, loaded unchanged). It marks instantly with the Cambridge 0264 examiner rules;
-   "Download local AI" adds the Qwen 3 0.6B model, the same download the workspace uses. */
+   "Download local AI" adds the Qwen 3 0.6B model (about 640 MB), the same download the workspace uses. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -14,7 +14,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-5'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-6'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -222,35 +222,78 @@
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
-      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Loading the marker…</h3><p data-ai-note>Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div></div>
-      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 650 MB, once. Shared with the Business workspace. Instant marking works without it.</small></div></section>`;
+      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Loading the marker…</h3><p data-ai-note>Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small></div>
+      <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><span class="seg" data-ai-mode hidden><button type="button" data-v="local">Local AI</button><button type="button" data-v="instant">Instant</button></span><small data-ai-size>Qwen 3 0.6B, about 640 MB, once. Shared with the Business workspace. Instant marking works without it.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
+  const MB = b => Math.round((b || 0) / 1e6);
+  const INTRO = 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return; const A = ai(), st = A ? A.state() : null;
     const readyAI = !!(A && A.isReady()), loading = !!(A && A.isLoading());
-    card.dataset.state = readyAI ? 'ready' : loading ? 'loading' : 'missing';
-    card.querySelector('[data-ai-title]').textContent = !A ? 'Loading the marker…' : readyAI ? 'Local AI ready' : loading ? 'Downloading the local AI…' : 'Instant marking is ready. Download the local AI for deeper feedback.';
-    card.querySelector('[data-ai-note]').textContent = loading || readyAI ? String((st && st.status) || '').replace(/^Local AI:\s*/, '') : 'Answers are marked on your device with the Cambridge 0264 rules: knowledge, application, analysis and evaluation. Nothing is sent anywhere.';
-    const dl = card.querySelector('[data-ai-download]'); dl.hidden = !A || readyAI || loading;
+    const dev = A && typeof A.device === 'function' ? A.device() : null;
+    const blocked = !readyAI && !loading && st && st.errorKind === 'unsupported';
+    const failed = !readyAI && !loading && st && st.error && !blocked;
+    const savedBytes = (st && st.cachedBytes) || 0, savedAll = !!(dev && dev.cached) || savedBytes >= 639e6;
+    const partial = !readyAI && !loading && savedBytes > 0 && !savedAll;
+    const warn = dev && dev.verdict === 'warn';
+    card.dataset.state = readyAI ? 'ready' : loading ? 'loading' : blocked ? 'unsupported' : failed ? 'error' : partial ? 'partial' : savedAll ? 'downloaded' : 'missing';
+    card.querySelector('[data-ai-title]').textContent = !A ? 'Loading the marker…' : readyAI ? 'Local AI ready'
+      : loading ? (st && /download/.test(st.phase || '') ? 'Downloading the local AI…' : 'Loading the local AI…')
+        : blocked ? 'Instant marking is ready. The local AI isn’t available on ' + ((dev && dev.label) || 'this device') + '.'
+          : failed ? 'Instant marking is ready. The local AI download didn’t finish.'
+            : partial ? 'Instant marking is ready. The local AI download is part done.'
+              : savedAll ? 'Instant marking is ready. The local AI is saved on this device.'
+              : 'Instant marking is ready. Download the local AI for deeper feedback.';
+    const status = String((st && st.status) || '').replace(/^Local AI:\s*/, '');
+    let text = INTRO;
+    if (loading || readyAI) text = status;
+    else if (blocked) text = st.error + ' Your answers are still marked instantly with the Cambridge 0264 rules.';
+    else if (failed) text = 'The download stopped: ' + st.error + '. Instant marking still works.';
+    else if (partial) text = MB(savedBytes) + ' MB is already saved; the rest downloads from where it stopped. Instant marking works meanwhile.';
+    else if (st && st.errorKind === 'cancelled') text = savedAll ? 'Loading stopped. The model stays saved; load it when you want deeper feedback.' : status;
+    else if (savedAll) text = 'Load it for deeper feedback on knowledge, application, analysis and evaluation. Instant marking works meanwhile.';
+    if (warn && !loading && !readyAI && !blocked) text += ' ' + dev.reasons.join(' ');
+    card.querySelector('[data-ai-note]').textContent = text;
+    const dl = card.querySelector('[data-ai-download]'); dl.hidden = !A || readyAI || loading || blocked;
+    dl.textContent = failed && st.errorKind === 'network' ? 'Resume download' : failed ? 'Try again' : partial ? 'Resume download' : savedAll ? (warn ? 'Load it anyway' : 'Load local AI') : warn ? 'Download anyway' : 'Download local AI';
+    card.querySelector('[data-ai-cancel]').hidden = !(loading && st && /download|read/.test(st.phase || ''));
+    card.querySelector('[data-ai-remove]').hidden = !A || loading || !(readyAI || savedBytes > 0 || savedAll);
     const mode = card.querySelector('[data-ai-mode]'); mode.hidden = !readyAI; if (readyAI) [...mode.children].forEach(b => b.classList.toggle('is-on', b.dataset.v === A.getMode()));
-    card.querySelector('[data-ai-size]').hidden = readyAI;
-    const bar = card.querySelector('.ai-bar'), pct = st ? +st.percent || 0 : 0; bar.hidden = !loading; bar.firstChild.style.width = pct + '%'; bar.classList.toggle('is-busy', loading && !pct);
+    const size = card.querySelector('[data-ai-size]'); size.hidden = readyAI || loading || blocked;
+    if (dev) size.textContent = dev.summary + ' ' + dev.speed + (dev.notes.length ? ' ' + dev.notes.join(' ') : '') + ' Instant marking works without it.';
+    const pct = st ? +st.percent || 0 : 0, bytes = loading && st && st.phase === 'download' && st.totalBytes;
+    const bar = card.querySelector('.ai-bar'); bar.hidden = !loading; bar.firstChild.style.width = (bytes ? pct : 100) + '%'; bar.classList.toggle('is-busy', loading && !bytes);
+    const meter = card.querySelector('[data-ai-meter]'); meter.hidden = !bytes;
+    if (bytes) meter.textContent = MB(st.loadedBytes) + ' of ' + MB(st.totalBytes) + ' MB · ' + pct + '%';
   }
   function mountPanel(root) {
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {
       f();
-      /* Fresh practice starts the local model download in the BACKGROUND: no
-       * 650 MB click, and marking is never blocked while it loads. An explicit
-       * Instant Examiner choice persisted on an earlier visit opts out.
-       * EC.ai.load() is itself a no-op while ready/loading/busy, so repeated
-       * mounts cannot start a second download. */
+      /* Fresh practice starts the local model in the BACKGROUND: no click, and
+       * marking is never blocked while it loads. The engine's device check
+       * decides ({ auto: true }): it starts on a laptop/desktop that can run the
+       * model, and on a phone or tablet only when the model is already saved.
+       * An explicit Instant Examiner choice persisted on an earlier visit opts
+       * out. EC.ai.load() is itself a no-op while ready/loading/busy, so
+       * repeated mounts cannot start a second download. */
+      const A = ai();
+      if (A && typeof A.checkDevice === 'function' && !A.device()) A.checkDevice().then(f, f);
       if (!instantPreferred()) {
-        try { const A = ai(); if (A && !A.isReady() && !A.isLoading()) A.load(); } catch (e) { }
+        try { if (A && !A.isReady() && !A.isLoading() && !(A.state() || {}).autoSkipped) A.load({ auto: true }); } catch (e) { }
       }
     }, () => { const t = root.querySelector('[data-ai-title]'); if (t) t.textContent = 'The marker did not load. Check your connection and reload.'; });
-    root.addEventListener('click', e => { if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; } const m = e.target.closest('[data-ai-mode] button'); if (m && ai()) { ai().setMode(m.dataset.v); f(); } });
-    return () => subs.delete(f);
+    root.addEventListener('click', e => {
+      if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; }
+      if (e.target.closest('[data-ai-cancel]')) { const A = ai(); if (A && A.cancel) Promise.resolve(A.cancel()).then(f, f); return; }
+      if (e.target.closest('[data-ai-remove]')) { const A = ai(); if (A && A.remove) Promise.resolve(A.remove()).then(f, f); return; }
+      const m = e.target.closest('[data-ai-mode] button'); if (m && ai()) { ai().setMode(m.dataset.v); f(); }
+    });
+    // a phone can suspend a background download; when the page is back, carry on from the saved parts
+    const resume = () => { const A = ai(), st = A && A.state(); if (document.visibilityState === 'visible' && A && !A.isReady() && !A.isLoading() && st && st.errorKind === 'network' && navigator.onLine !== false) A.load(); };
+    if (document.addEventListener) document.addEventListener('visibilitychange', resume);
+    if (typeof window.addEventListener === 'function') window.addEventListener('online', resume);
+    return () => { subs.delete(f); if (document.removeEventListener) document.removeEventListener('visibilitychange', resume); if (typeof window.removeEventListener === 'function') window.removeEventListener('online', resume); };
   }
 
   /* ---------- cases and questions ---------- */

@@ -1,6 +1,6 @@
 /* Blueprint UI pieces shared by the pages: rich lesson text (key words in bold, glossary terms as buttons), the
    glossary popover, multiple-choice questions, written questions marked on the device, figures and films. */
-import { $, $$, esc, D, KEYS, store, recordMcq, points, writtenMap, mcqMap, UNIT, plural, TICK, edTag } from './core.js?v=4';
+import { $, $$, esc, D, KEYS, store, recordMcq, points, writtenMap, mcqMap, UNIT, plural, TICK, edTag } from './core.js?v=5';
 
 export const cleanups = [];
 export function clean() { cleanups.splice(0).forEach(f => { try { f(); } catch (e) { } }); }

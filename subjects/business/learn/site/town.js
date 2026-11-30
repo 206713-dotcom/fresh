@@ -19,9 +19,10 @@
   function View(canvas, opts) {
     if (opts && opts.light) Object.assign(K, LIGHT);
     const g = canvas.getContext('2d'), reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-    let W = 0, H = 0, box = {}, wide = true, idea = 'chain', on = false, raf = 0, last = 0, t0 = 0;
+    let W = 0, H = 0, box = {}, wide = true, own = false, idea = 'chain', on = false, raf = 0, last = 0, t0 = 0;
     const A = {}; ORDER.forEach(k => A[k] = 0);
-    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); wide = W >= 980; box = wide ? { x: W * 0.53, y: H * 0.14, w: W * 0.4, h: H * 0.62 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
+    // narrow screens: devices.css can give the scene its own grid row (--town-own-row: 1), so it fills that row instead of sitting faded behind the copy
+    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); own = getComputedStyle(canvas).getPropertyValue('--town-own-row').trim() === '1'; wide = W >= 980 && !own; box = wide ? { x: W * 0.53, y: H * 0.14, w: W * 0.4, h: H * 0.62 } : own ? { x: W * 0.08, y: H * 0.12, w: W * 0.84, h: H * 0.7 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
     const X = u => box.x + u * box.w, Y = v => box.y + (1 - v) * box.h;
     function line(x1, y1, x2, y2, col, w, a = 1, dash) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
     function text(s, x, y, col, px = 14, al = 'left', a = 1, w = 600) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
@@ -101,7 +102,7 @@
       // the old scene fades out first, then the new one fades in, so two scenes never sit on top of each other
       const k = reduce ? 1 : 1 - Math.pow(0.0005, dt), others = Math.max(0, ...ORDER.filter(n => n !== idea).map(n => A[n]));
       ORDER.forEach(n => { if (n !== idea) A[n] = Math.max(0, A[n] - (reduce ? 1 : dt * 2.4)); else if (others < 0.08) A[n] += (1 - A[n]) * k; });
-      g.clearRect(0, 0, W, H); const base = wide ? 1 : 0.35; const tt = reduce ? 6 : t - t0;
+      g.clearRect(0, 0, W, H); const base = wide ? 1 : own ? 0.9 : 0.35; const tt = reduce ? 6 : t - t0;
       ORDER.forEach(n => DRAW[n](tt, A[n] * base));
     }
     function frame(now) { if (!on) return; raf = requestAnimationFrame(frame); if (document.hidden) { last = now; return; } const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; step(dt, now / 1000); }

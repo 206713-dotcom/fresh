@@ -1,0 +1,214 @@
+/* EcBiz Business: device polish for phones, iPads and computers. Loaded after every other learn stylesheet.
+   Layout, touch and viewport fixes only: the look and the colours stay in app/base/biz/practice/tools/vplayer.css.
+   Breakpoints follow the existing ones: 620 (phones), 760, 900, 980, 1180 (the header stops being sticky). */
+
+/* ---------- iOS safe areas (the page uses viewport-fit=cover) ---------- */
+:root {
+  --sa-t: env(safe-area-inset-top, 0px); --sa-r: env(safe-area-inset-right, 0px);
+  --sa-b: env(safe-area-inset-bottom, 0px); --sa-l: env(safe-area-inset-left, 0px);
+}
+.fresh-subject-bar { padding-top: max(4px, var(--sa-t)); padding-left: max(clamp(8px, 2vw, 24px), var(--sa-l)); padding-right: max(clamp(8px, 2vw, 24px), var(--sa-r)); }
+.hero { padding-left: var(--sa-l); padding-right: var(--sa-r); }
+.home-more { padding-left: max(clamp(16px, 4vw, 40px), var(--sa-l)); padding-right: max(clamp(16px, 4vw, 40px), var(--sa-r)); padding-bottom: calc(40px + var(--sa-b)); }
+.bar { padding-left: max(20px, var(--sa-l)); padding-right: max(20px, var(--sa-r)); }
+main#view { padding-left: var(--sa-l); padding-right: var(--sa-r); }
+.biz-chrome-footer { padding-left: max(20px, var(--sa-l)); padding-right: max(20px, var(--sa-r)); padding-bottom: calc(16px + var(--sa-b)); }
+.bt-toast { bottom: calc(22px + var(--sa-b)); }
+body .bfb-dialog { padding-bottom: var(--sa-b); }
+body .bb-flag-dialog { padding-bottom: calc(16px + var(--sa-b)); }
+
+/* ---------- 100vh on phones and iPads: use the visible (dynamic/small) viewport where supported ---------- */
+.rail { max-height: calc(100dvh - var(--bar) - 36px); }
+.tool-frame { height: calc(100svh - 190px); }
+@media (max-width: 760px) { .tool-frame { height: calc(100svh - 170px); } }
+@media (min-width: 900px) { .bp-case { max-height: calc(100dvh - 24px); } }
+@media (min-width: 1181px) { .bp-case { max-height: calc(100dvh - var(--bar, 60px) - 24px); } }
+@media (max-width: 899px) { .bp-case-body { max-height: 56dvh; } }
+.bt-dlg, .bt-dlg-in { max-height: calc(100dvh - 32px - var(--sa-t) - var(--sa-b)); }
+.bt-exam-grid.is-cols .bt-exam-case { max-height: calc(100dvh - 140px); }
+.tut-box { height: min(760px, calc(100dvh - 36px)); }
+body .bb-flag-card { max-height: calc(100dvh - 32px); }
+@media (max-width: 620px) { .rv-card { max-height: 94dvh; } }
+
+/* ---------- below 1180px the header is static: sticky things no longer need to clear it ---------- */
+@media (max-width: 1180px) {
+  html { scroll-padding-top: 12px; }
+  .bar { padding-left: max(16px, var(--sa-l)); padding-right: max(16px, var(--sa-r)); }
+  .rail { top: 14px; max-height: calc(100dvh - 28px); }
+  .tr-nav, .hw-head, .bt-cl-tools { top: 8px; }
+  .bt-cl-side, .bt-dr-side { top: 14px; }
+}
+
+/* ---------- no sideways scroll: long chip labels wrap instead of pushing the page wider ---------- */
+.chip { max-width: 100%; }
+.hm-row a.chip, .bt-cl-body .chip { white-space: normal; height: auto; min-height: 32px; padding-top: 5px; padding-bottom: 5px; line-height: 1.3; text-align: left; }
+
+/* ---------- start screen ---------- */
+/* wide layout: the copy column stops before the live scene (drawn from 53% of the width) on iPad landscape */
+@media (min-width: 981px) and (orientation: landscape), (min-width: 1101px) { .start-main { grid-template-columns: minmax(0, min(640px, 44vw)) 1fr; } }
+/* iPad Pro portrait (1024 wide, very tall): the side-by-side layout leaves the copy in a thin column, so use the
+   tablet layout with the scene in its own row above the copy, as on iPad mini portrait */
+@media (min-width: 981px) and (max-width: 1100px) and (orientation: portrait) {
+  .start-main { grid-template-columns: minmax(0, 1fr); align-items: end; padding: 0 32px; }
+  .start-copy { max-width: 780px; }
+  .start-foot { padding: 0 32px 16px; flex-direction: column; align-items: stretch; }
+  .orb-ctl { justify-items: start; text-align: left; } .orb-chips { justify-content: flex-start; }
+  .hero { grid-template-rows: auto minmax(280px, 1fr) auto auto auto; }
+  #town { --town-own-row: 1; grid-row: 2 / 3; }
+  .start-top { grid-row: 1; } .start-main { grid-row: 3; } .start-foot { grid-row: 4; }
+  .hero > .scroll-cue { grid-row: 5; position: relative; left: auto; bottom: auto; transform: none; justify-self: center; margin: 0 16px 16px; }
+}
+@media (max-width: 620px) { .start-top { padding-top: 12px; padding-bottom: 12px; } }
+/* narrow layout: the live scene gets its own row instead of being drawn faded behind the heading and the lede.
+   iPad portrait keeps the original order (scene above the copy); phones and short landscape screens put the copy
+   first and the scene just above the chips that switch it. town.js reads --town-own-row and fills the row. */
+@media (max-width: 980px) {
+  .hero { grid-template-rows: auto minmax(220px, 1fr) auto auto auto; }
+  #town { --town-own-row: 1; grid-row: 2 / 3; } /* absolutely positioned: the grid area is its box */
+  .start-top { grid-row: 1; } .start-main { grid-row: 3; } .start-foot { grid-row: 4; } .hero > .scroll-cue { grid-row: 5; }
+}
+@media (max-width: 620px), (max-width: 980px) and (max-height: 520px) {
+  .hero { grid-template-rows: auto auto minmax(200px, 300px) auto auto; }
+  .orb-chips { border-radius: 22px; }
+  .start-main { grid-row: 2; padding-top: 4px; } #town { grid-row: 3 / 4; }
+}
+
+/* the search icon stays centred whatever height the input gets */
+.search svg { top: 50%; transform: translateY(-50%); }
+
+/* sticky one-row header just above 1180px: tighten it so it never pushes the page sideways */
+@media (min-width: 1181px) and (max-width: 1320px) {
+  .bar { gap: 8px; }
+  .bar .tool { padding: 0 9px; gap: 6px; }
+  .tabs a { padding: 6px 9px; gap: 5px; }
+  .search { min-width: 140px; }
+}
+
+/* ---------- header on iPads and small laptops (static below 1180px): sections and search, then the tools with labels ---------- */
+@media (max-width: 1180px) and (min-width: 621px) {
+  .bar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 6px; padding-top: 10px; padding-bottom: 10px; }
+  .bar .grow { display: none; }
+  .tabs { grid-row: 1; grid-column: 1 / span 3; order: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; max-width: none; }
+  .tabs a { justify-content: center; padding: 6px 0; }
+  .bar .search { grid-row: 1; grid-column: 4 / -1; max-width: none; min-width: 0; }
+  .bar .tool { grid-row: 2; justify-content: center; min-width: 0; padding: 0 6px; }
+  .bar .tool span { display: inline !important; overflow: hidden; text-overflow: ellipsis; }
+}
+/* ---------- header on phones: search, then a tab bar of tools with labels, then the six sections ---------- */
+@media (max-width: 620px) {
+  .bar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 4px; padding-top: 10px; padding-bottom: 10px; }
+  .bar .grow { display: none; }
+  .bar .search { grid-column: 1 / -1; max-width: none; min-width: 0; }
+  .bar .search input { height: 44px; padding-left: 40px; }
+  .bar .search svg { left: 14px; }
+  .results { left: 0; right: 0; width: auto; max-height: 60dvh; }
+  .results a { grid-template-columns: 52px minmax(0, 1fr); min-height: 44px; }
+  .bar .tool { flex-direction: column; justify-content: center; gap: 2px; height: auto; min-height: 50px; padding: 5px 0 4px; border-radius: 14px; font-size: 10.5px; line-height: 1.1; min-width: 0; }
+  .bar .tool span { display: block !important; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .bar .tool svg { width: 19px; height: 19px; }
+  .tabs { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); overflow: visible; }
+  .tabs a { min-height: 40px; padding: 0; justify-content: center; }
+}
+@media (max-width: 340px) { .bar .tool { font-size: 9.5px; } }
+
+/* ---------- lessons: use the width on iPad landscape and small laptops ---------- */
+@media (max-width: 1180px) and (min-width: 1001px) {
+  .lecture.biz-lecture { grid-template-columns: minmax(0, 1fr) 200px; gap: 22px; }
+  .lecture.biz-lecture .rail.toc { display: block; }
+}
+@media (max-width: 1000px) and (min-width: 901px) { .lecture.biz-lecture { grid-template-columns: minmax(0, 820px); } }
+
+/* ---------- phones: less nested padding so text columns are not squeezed ---------- */
+@media (max-width: 620px) {
+  .case-box { padding: 12px; }
+  .case-box .wq, .bp-layout .wq { padding: 14px 12px; }
+  .quiz.panel { padding: 10px; }
+  .quiz .q { padding: 14px; }
+  .q-top { display: block; }
+  .q-top i { float: right; margin: 2px 0 4px 10px; }
+  .seg { border-radius: 18px; }
+  .seg:has(> :nth-child(5)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  #prPaper { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
+  #prPaper > * { justify-content: center; text-align: center; }
+  .vid-sec h2 { flex-wrap: wrap; row-gap: 2px; font-size: 22px; }
+  .vid-sec h2 small { white-space: nowrap; font-size: .72em; color: var(--ink-3); }
+  #prFind { flex: 1 1 100%; width: 100%; }
+}
+
+/* ---------- boss battle: the module mounts straight into <main>, so give it the page gutters ---------- */
+.bb-root { max-width: 1200px; margin: 0 auto; padding: 26px 24px 80px; }
+@media (max-width: 620px) {
+  .bb-root { padding: 14px 12px 64px; }
+  .bb-root .bb-matchbar h1 { font-size: 22px; }
+  .bb-root .bb-enemy { padding: 12px 14px; }
+  .bb-root .bb-enemy-top { margin-bottom: 6px; gap: 6px; }
+  .bb-root .bb-enemy-id > .bb-emoji { font-size: 28px; }
+  .bb-root .bb-enemy-name { font-size: 15px; }
+  .bb-root .bb-enemy-hp { font-size: 18px; }
+  .bb-root .bb-track { height: 18px; }
+  .bb-root .bb-player { padding: 8px 12px; }
+  .bb-root .bb-arena-wrap { margin-top: 8px; }
+}
+.bb-canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* during a battle on phones and small tablets the floating points button would sit on the Jetpack/Refill buttons */
+@media (max-width: 900px) { body:has(.bb-root .bb-match:not([hidden])) .gisp-floating, body:has(.bb-root .bb-match:not([hidden])) #freshly-root { display: none; } }
+
+/* ---------- video player: full screen respects the notch and the home bar ---------- */
+.bv:fullscreen, .bv.bv-fs { padding: var(--sa-t) var(--sa-r) var(--sa-b) var(--sa-l); }
+.bv-full-on .bv-stage { background: #000; }
+/* inline, the picture letterboxes (vplayer fits the canvas to the stage) so the controls stay on screen on landscape phones */
+.bv:not(.bv-full-on) .bv-stage { max-height: max(200px, calc(100dvh - 200px)); }
+@media (orientation: landscape) and (max-height: 520px) {
+  .bv:not(.bv-full-on) .bv-stage { max-height: max(150px, calc(100dvh - 236px)); }
+  .bv:not(.bv-full-on) .bv-cap { min-height: 0; padding: 6px 14px; font-size: 15px; }
+  .bv-full-on .bv-cap { min-height: 0; padding: 4px 12px; font-size: 14px; }
+  .bv-full-on .bv-bar { padding: 2px 10px 6px; gap: 2px; }
+}
+
+/* ---------- touch (and every tablet-width window): tap targets at least 44px, inputs at 16px so iOS does not zoom ---------- */
+@media (pointer: coarse), (max-width: 1180px) {
+  html:root :is(.chip, .tool, .btn, .btn.small, .icon-btn, .hp, .seg button, .seg a, .orb-chips button, .tabs a, .lect-nav a,
+  .bp-layout-btn, .bp-case-head button, .wq-row .chip[data-bp-clear-draft], summary.chip, .chip.wrap, .sec-chips .chip,
+  .stage-pick a, .results a, .scroll-cue, .rail a, .col li a, .lect-list a, .ladder button, .opts button, .def-item,
+  .bb-btn, .bb-filter-chip, .bb-flag, .bb-flag-reasons label, .bb-flag-conf button, .bb-picker button, .bb-diff button, .bb-cta,
+  .lav-btn, .lav-tab, .ble-word, .ble-gap, .bfb-btn, .bt-qnav button, .bt-vid, .bcv-chip, .film-pp, .film .film-rate, .film .film-voice,
+  .bt-cl-filters button, .bt-rate button, .bt-chip-dark, .bt-dr-secs button, select, input:not([type=range], [type=checkbox], [type=radio], [type=color], [type=file], [type=image])) {
+    min-height: 44px;
+  }
+  .hm-foot a, .bt-anchors a { display: inline-flex; align-items: center; min-height: 44px; }
+  .icon-btn, .bv-icon { min-width: 44px; }
+  .bp-case-head button, .wq-row .chip[data-bp-clear-draft] { height: auto; }
+  .bp-t-btn { min-height: 44px; padding: 4px 12px; }
+  .kt-x { width: 40px; height: 40px; top: 4px; right: 4px; }
+  .bb-root .bb-controls button { min-height: 52px; }
+  .bb-root .bb-controls kbd { display: none; }
+  .orb-chips button { padding: 0 12px; }
+  .live-note summary, .crumbs a, a.fresh-subject-title, .bt-noprint { position: relative; }
+  .live-note summary::after, .crumbs a::after, a.fresh-subject-title::after { content: ""; position: absolute; inset: -12px -6px; }
+  .live-note summary { min-height: 32px; }
+  input[type=range] { height: 44px; }
+  input[type=checkbox], input[type=radio] { min-width: 24px; min-height: 24px; }
+
+  /* the video player */
+  .bv-btn { height: 44px; min-width: 44px; }
+  .bv-icon { width: 44px; }
+  .bv-play { width: 48px; height: 48px; }
+  .bv-seek { height: 40px; }
+  .bv-track { top: 16px; } .bv-seek:hover .bv-track, .bv-scrub .bv-track { top: 15px; }
+  .bv-marks { top: 15px; }
+  .bv-thumb { top: 20px; width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .bv-tip { bottom: 40px; }
+  .bv-opt { min-height: 48px; }
+
+  /* text inputs: 16px stops iOS Safari zooming the page on focus */
+  html:root body :is(input:not([type=range], [type=checkbox], [type=radio], [type=button], [type=submit], [type=reset], [type=color], [type=file], [type=image]), select, textarea),
+  #q, #prFind, #tmFilter { font-size: 16px; }
+  .search input, .filterbar input, .ctl select, .ctl input[type=text], .ctl input[type=number], .bt-input, .bb-select, .pr-select, .fcx-gallery input[type=search] { min-height: 44px; }
+  .seg button { min-width: 44px; }
+  .fcx-how summary { display: flex; align-items: center; min-height: 44px; }
+}
+@media (hover: none) {
+  /* hover lifts and scales stick after a tap on touch screens */
+  .stage-pick a:hover, .tile:hover, .bv-big:hover, .pt-el:hover { transform: none; }
+  .film-big:hover { transform: translate(-50%, -50%); }
+}

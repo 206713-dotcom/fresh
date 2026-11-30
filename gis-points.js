@@ -18,7 +18,7 @@
     ["chemistry", "Chemistry", "chemistry.html", "Mark a lecture done"],
     ["physics", "Physics", "physics.html", "Mark a topic understood"],
     ["computer-science", "Computer Science", "igcse-cs/", "Answer an IGCSE Computer Science question", "PyQuest", "IGCSE Computer Science"],
-    ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer questions in an RM Revise quiz", "RM Revise", "Design and Technology"],
+    ["design-and-technology", "Design & Technology", "design-and-technology/", "Answer a question or finish a lesson in Blueprint", "RM Revise", "Design and Technology", "Blueprint"],
     ["geography", "Geography", "geography.html", "Complete a quick practice"],
     ["history", "History", "history.html", "Complete a quick practice"],
     ["sociology", "Sociology", "sociology.html", "Mark a lecture done"],
@@ -323,6 +323,14 @@
       mountReview(recap, subject, "recap:" + topic.id);
     }
     void transaction("Fresh", () => {}).catch(() => {});
+  }
+
+  /* Freshly, the site helper, lives in freshly/ beside this file. It is not added inside frames. */
+  if (window.top === window && !document.getElementById("freshly-boot")) {
+    const helper = document.createElement("script");
+    helper.id = "freshly-boot";
+    helper.src = new URL("freshly/freshly.js?v=4", home).href;
+    (document.head || document.documentElement).append(helper);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount, {once: true});

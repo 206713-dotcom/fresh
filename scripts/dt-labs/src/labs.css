@@ -58,7 +58,7 @@
 .dl-tocb:hover { border-color: var(--dl-blue); color: var(--dl-blue); }
 
 /* ---------- sections, cards, grids ---------- */
-.dl-sec { margin: 34px 0 0; scroll-margin-top: 80px; }
+.dl-sec { margin: 34px 0 0; scroll-margin-top: 8px; }
 .dl-sec > h2 { display: flex; align-items: center; gap: 10px; }
 .dl-sec > h2::before { content: ""; width: 14px; height: 14px; border: 2px solid var(--dl-blue); border-radius: 3px; flex: none; transform: rotate(45deg) scale(.8); }
 .dl-sec > h2:focus { outline: none; }
@@ -214,6 +214,10 @@
 .dl-stage { position: relative; border: 1px solid var(--dl-line2); border-radius: var(--dl-r); overflow: hidden; background-color: #f3f8ff; background-image: linear-gradient(var(--dl-grid) 1px, transparent 1px), linear-gradient(90deg, var(--dl-grid) 1px, transparent 1px); background-size: 22px 22px; }
 .dl-stage3d { height: clamp(280px, 58vw, 460px); }
 .dl-stage3d:fullscreen { height: 100%; border-radius: 0; }
+/* "Full screen" where the browser has none for a page element (iPhone): the stage fills the window */
+.dl-stage.dl-max { position: fixed; inset: 0; z-index: 950; height: 100vh; height: 100dvh; margin: 0; border: 0; border-radius: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+body.dl-maxed { overflow: hidden; }
+.dl-max .dl-hud { top: env(safe-area-inset-top, 0px); }
 .dl-pj-stage { height: clamp(240px, 48vw, 340px); margin-top: 10px; }
 .dl-stage-msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; color: var(--dl-ink3); font-size: .9rem; }
 .dl-stage .dl-callout { margin: 16px; }
@@ -534,7 +538,7 @@
 .dl-abar i { height: 10px; background: var(--dl-paper2); border-radius: 99px; overflow: hidden; }
 .dl-abar i b { display: block; height: 100%; background: linear-gradient(90deg, var(--dl-blue), #4f8ff0); border-radius: 99px; min-width: 3px; }
 .dl-abar em { font-style: normal; font-weight: 800; }
-.dl-delbox { border-top: 3px solid var(--dl-bad); margin-top: 14px; scroll-margin-top: 80px; }
+.dl-delbox { border-top: 3px solid var(--dl-bad); margin-top: 14px; scroll-margin-top: 8px; }
 .dl-delbox h2:focus { outline: none; }
 .dl-delrow { display: flex; gap: 12px; align-items: flex-start; padding: 10px; border: 1px solid var(--dl-line); border-radius: 12px; margin: 8px 0; cursor: pointer; }
 .dl-delrow span { flex: 1; min-width: 0; }
@@ -554,6 +558,40 @@
 .dl-toast.dl-show { opacity: 1; transform: translate(-50%, 0); }
 .dl-coinpop { position: fixed; right: 18px; top: 72px; z-index: 1100; background: #e8742a; color: #fff; font: 800 .95rem "Geist", system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; box-shadow: 0 10px 24px -10px rgba(232, 116, 42, .8); animation: dl-cpop 1.6s forwards; pointer-events: none; }
 @keyframes dl-cpop { 0% { opacity: 0; transform: translateY(10px); } 15% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-24px); } }
+
+/* ---------- touch screens: 44px targets and 16px inputs (iOS zooms into smaller ones) ---------- */
+@media (pointer: coarse) {
+  .dl-root input[type="text"], .dl-root input[type="search"], .dl-root input[type="number"], .dl-root input[type="date"], .dl-root select, .dl-root textarea, .dl-opts select, .dl-opts input[type="text"] { font-size: 16px; min-height: 44px; }
+  .dl-btn, .dl-btn.dl-sm { min-height: 44px; }
+  .dl-chip, .dl-tocb, .dl-seg button, .dl-parts button, .dl-bin-h, .dl-hkb { min-height: 44px; }
+  .dl-tocb { display: inline-flex; align-items: center; }
+  .dl-seg button { padding: 0 14px; }
+  .dl-hud-b button { min-height: 40px; padding: 0 11px; }
+  .dl-stepper button { width: 44px; height: 44px; }
+  .dl-swatches { gap: 8px; }
+  .dl-sw8 { width: 44px; height: 44px; }
+  .dl-toolbar > button { min-height: 52px; justify-content: center; }
+  .dl-modal-x { width: 44px; height: 44px; top: 6px; right: 6px; }
+  .dl-link { min-height: 44px; min-width: 44px; padding: 0; }
+  .dl-hk-more { display: inline-block; padding: 10px 0; }
+  .dl-root input[type="checkbox"] { width: 22px; height: 22px; }
+  .dl-check, .dl-check-i, .dl-opts label { min-height: 44px; }
+  .dl-opts input[type="range"] { min-height: 44px; }
+  .dl-sw { width: 52px; height: 32px; }
+  .dl-sw i { width: 24px; height: 24px; }
+  .dl-sw[aria-checked="true"] i { left: 24px; }
+  .dl-lbrow { min-height: 48px; }
+  .dl-qopt { min-height: 48px; }
+  .dl-details summary { padding: 11px 0; }
+}
+.dl-modal-box { max-height: min(88dvh, 900px); }
+/* short landscape phones: the 3D stages and the sketch sheet fit the screen */
+@media (max-height: 520px) {
+  .dl-stage3d { height: min(78vh, 420px); }
+  .dl-sketch-stage { height: 78vh; min-height: 240px; }
+  .dl-modal-box { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); }
+}
+@media (hover: none) { .dl-mcard:hover, .dl-mnc:hover { transform: none; } }
 
 /* ---------- small screens, motion, print ---------- */
 @media (max-width: 600px) {

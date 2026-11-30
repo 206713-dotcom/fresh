@@ -217,8 +217,11 @@
   display: grid;
   grid-template-columns: auto 1fr minmax(150px, 260px);
   gap: 8px 18px;
-  padding: 8px clamp(14px, 3vw, 34px);
+  padding: max(8px, env(safe-area-inset-top)) calc(clamp(14px, 3vw, 34px) + env(safe-area-inset-right)) 8px calc(clamp(14px, 3vw, 34px) + env(safe-area-inset-left));
+  transition: transform .25s ease, box-shadow .25s ease;
 }
+/* on small screens app.js tucks the bar away while you scroll down and brings it back when you scroll up */
+.course-bar.is-tucked { transform: translateY(calc(-100% - 2px)); box-shadow: none; }
 .course-brand, .course-links { display: flex; align-items: center; }
 .course-brand { gap: 9px; font-weight: 600; white-space: nowrap; }
 .course-brand img { display: block; }
@@ -263,26 +266,164 @@
   grid-template-rows: 1fr auto auto;
 }
 #start .start-main { align-items: center; padding-block: 36px; }
-#homeMore { scroll-margin-top: calc(var(--bar) + 20px); }
+/* app.js measures the bar (--bar-h), so jump links land just under it at every size */
+html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
+#homeMore, .notes h2, .sim-item, .cov { scroll-margin-top: 0; }
 .chapter-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; color: var(--ink-2); font-size: 14px; }
 .chap-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); }
 .chap-grid .chap:hover, .chap-grid .chap:focus-visible { box-shadow: var(--shadow); }
 
 @media (max-width: 1180px) {
-  .course-bar { position: sticky; top: 0; grid-template-columns: 1fr minmax(150px, 220px); }
+  .course-bar { position: sticky; top: 0; }
+}
+/* iPad landscape and small laptops keep brand, tabs and search on one row; narrower screens give the tabs a row */
+@media (max-width: 1060px) {
+  .course-bar { grid-template-columns: 1fr minmax(150px, 220px); }
   .course-links { grid-column: 1 / -1; grid-row: 2; }
   .course-bar .search { min-width: 0; }
-  #homeMore, .notes h2, .sim-item { scroll-margin-top: 130px; }
 }
+/* phones: brand and search on one row, the tabs on one scrolling row with More always in reach */
 @media (max-width: 580px) {
-  .course-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); padding: 8px 10px; gap: 4px 8px; }
-  .course-brand { gap: 5px; font-size: 13px; }
-  .course-brand img { width: 25px; height: 25px; }
+  .course-bar { grid-template-columns: auto minmax(0, 1fr); padding: max(6px, env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left)); gap: 6px 10px; }
+  .course-brand { gap: 6px; font-size: 13.5px; }
+  .course-brand img { width: 26px; height: 26px; }
+  .course-bar .search { max-width: none; }
   .course-bar .search input { font-size: 16px; }
-  .course-links .tool { height: 34px; padding-inline: 8px; font-size: 13px; }
-  .course-links { position: relative; }
-  .course-more { position: static; }
-  .course-menu { right: 0; }
-  .course-menu a { padding-block: 10px; }
-  #homeMore, .notes h2, .sim-item { scroll-margin-top: 158px; }
+  .course-links {
+    flex-wrap: nowrap; gap: 4px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(-10px - env(safe-area-inset-left)) calc(-10px - env(safe-area-inset-right));
+    padding-inline: calc(10px + env(safe-area-inset-left)) 0;
+  }
+  .course-links::-webkit-scrollbar { display: none; }
+  .course-links .tool { flex: none; padding-inline: 11px; font-size: 14px; }
+  .course-more {
+    position: sticky; right: 0; flex: none; margin-left: auto;
+    padding: 0 calc(10px + env(safe-area-inset-right)) 0 14px;
+    z-index: 1;
+  }
+  .course-menu a { padding-block: 12px; }
+}
+/* phones on their side: one slim row (logo, scrolling tabs, search) so the page keeps most of the short screen */
+@media (max-height: 520px) and (orientation: landscape) and (max-width: 1180px) {
+  .course-bar { grid-template-columns: auto minmax(0, 1fr) minmax(150px, 220px); gap: 10px; padding-block: max(5px, env(safe-area-inset-top)) 5px; }
+  .course-brand a + a { display: none; }
+  .course-links { grid-column: 2; grid-row: 1; flex-wrap: nowrap; gap: 3px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .course-links::-webkit-scrollbar { display: none; }
+  .course-links .tool { flex: none; }
+  .course-more { position: sticky; right: 0; flex: none; margin-left: auto; padding-left: 14px; z-index: 1; }
+}
+/* the tabs fade out under More (a separate layer, so the fixed menu is not tied to it) */
+@media (max-width: 580px), (max-height: 520px) and (orientation: landscape) and (max-width: 1180px) {
+  .course-more::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(251, 253, 233, 0), rgba(251, 253, 233, .92) 14px);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  /* fixed, so the scrolling tab row cannot clip it; app.js keeps --bar-h current and lines it up with More */
+  .course-menu { position: fixed; top: calc(var(--bar-h, 60px) + 6px); right: calc(10px + env(safe-area-inset-right)); max-height: calc(100vh - var(--bar-h, 60px) - 18px); max-height: calc(100dvh - var(--bar-h, 60px) - 18px); overflow-y: auto; }
+}
+
+/* ---------- every screen: phones, tablets, laptops and desktops ---------- */
+/* iPhone notches and rounded corners (the page uses viewport-fit=cover): keep content inside the safe area */
+#view { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+#start .hero { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+#homeMore { padding-left: calc(clamp(16px, 4vw, 40px) + env(safe-area-inset-left)); padding-right: calc(clamp(16px, 4vw, 40px) + env(safe-area-inset-right)); padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+.page, .lecture { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+/* the sticky rails and the search list size to the visible screen, not the tallest one */
+.rail { top: calc(var(--bar-shown, var(--bar-h, var(--bar))) + 18px); max-height: calc(100vh - var(--bar-h, var(--bar)) - 36px); max-height: calc(100dvh - var(--bar-h, var(--bar)) - 36px); }
+.results { z-index: 3; max-height: min(70vh, 560px); max-height: min(70dvh, 560px); overscroll-behavior: contain; }
+.vid-frame iframe { height: min(78svh, 640px); }
+
+/* lesson cards never overflow their chapter panel */
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+/* a link beside a page title keeps its own width instead of stretching across the page */
+.page-head > .chip { justify-self: start; }
+/* key-term cards in a row keep their text at the top instead of spreading it out */
+.def-item { align-content: start; }
+/* long diagram names wrap instead of running off the screen */
+.lm-pick .lm-list .chip { white-space: normal; height: auto; min-height: 32px; padding-block: 5px; text-align: left; line-height: 1.3; max-width: 100%; }
+/* the example demand and supply schedule fits a phone */
+.notes .syllabus-table { width: 100%; margin: 0; font-size: 15px; }
+.notes .syllabus-table caption { text-align: left; font: 500 12px/1.3 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hue); margin-bottom: 8px; }
+.notes .syllabus-table th { white-space: normal; }
+.notes .syllabus-table :is(th, td) { border: 1px solid var(--line); }
+
+/* the home page's diagram and example pickers wrap onto two rows on tablets: keep them a tidy rounded box */
+.hm-sec > .seg { border-radius: 18px; }
+.hm-sec > .seg button { border-radius: 14px; }
+/* tablets and small laptops: the "Study previews" cue sits under the idea chips instead of colliding with them */
+@media (max-width: 1180px) {
+  #start .scroll-cue { position: relative; left: auto; bottom: auto; transform: none; justify-self: center; margin: 0 16px 16px; }
+}
+
+/* tablets (iPad mini to iPad Air in portrait): use the width */
+@media (min-width: 621px) and (max-width: 980px) {
+  .rail.side .rail-box { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; }
+  .rail.side h4 { grid-column: 1 / -1; }
+  .def-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* toggle rows that wrap keep a tidy shape instead of a stretched pill */
+@media (max-width: 760px) {
+  .seg { border-radius: 16px; }
+  .seg button { border-radius: 12px; }
+  .hm-sec > .seg button { white-space: normal; height: auto; min-height: 34px; padding-block: 6px; text-align: left; line-height: 1.3; }
+  .quiz-top .pr-select { flex: 1 1 100%; }
+}
+
+/* phones */
+@media (max-width: 620px) {
+  .topic { grid-template-columns: minmax(0, 1fr); }
+  .topic-no { grid-auto-flow: column; justify-content: start; align-items: center; gap: 10px; padding: 10px 16px; border-right: 0; border-bottom: 1px solid var(--line-2); }
+  .topic-no b { font-size: 28px; } .topic-no svg { width: 26px; height: 26px; }
+  .topic-main { padding: 14px 14px 8px; }
+  .topic-main h2 { flex-wrap: wrap; font-size: 21px; gap: 4px 12px; }
+  .lecture { padding-left: 10px; padding-right: 10px; }
+  .sheet { padding: 24px 16px 32px; border-radius: 18px; }
+  /* the diagram jump list becomes one swipeable row instead of a screen-long stack of chips */
+  .lm-pick { padding: 10px 0; overflow: hidden; grid-template-columns: minmax(0, 1fr); }
+  .lm-pick .lm-list { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; padding: 2px 14px; scroll-padding-inline: 14px; scrollbar-width: thin; }
+  .lm-pick .lm-list .chip { flex: none; white-space: nowrap; }
+  .filterbar input { flex: 1 1 100%; min-width: 0; }
+  .q { padding: 14px; }
+  .kp-grid { grid-template-columns: minmax(0, 1fr); }
+  .notes .syllabus-table { font-size: 14px; }
+  .notes .syllabus-table :is(th, td) { padding: 7px 8px; }
+  .topic-main h2 { line-height: 1.25; }
+  .done-row .btn { flex: 1 1 auto; }
+}
+
+/* phones on their side and other short screens */
+@media (max-height: 520px) and (orientation: landscape) {
+  #start .hero { min-height: 100vh; min-height: 100svh; }
+  #start .start-main { padding-block: 18px; }
+  .econ-lesson-video .ev-screen { min-height: min(390px, calc(100svh - 80px)); }
+  .fc, .mini-deck .fc { height: min(300px, calc(100svh - 90px)); }
+  .lecture { padding-top: 10px; }
+}
+
+/* touch screens: every control is at least 44px to tap, and text fields are 16px so iOS does not zoom in */
+@media (pointer: coarse) {
+  .course-brand a { display: inline-flex; align-items: center; min-height: 44px; }
+  .course-brand a:first-child { padding-inline: 9px; margin-inline: -9px; }
+  .start .btn { height: 46px; }
+  .sec-chips .chip, .lm-pick .lm-list .chip { min-height: 44px; }
+  .seg button { min-width: 44px; justify-content: center; }
+  .fcx-how summary { padding-block: 13px; }
+  .course-links .tool, .course-more summary { height: 44px; }
+  .search input { height: 44px; }
+  .search svg { top: 14px; }
+  input:not([type="range"], [type="checkbox"], [type="radio"], [type="file"]), select, textarea { font-size: 16px !important; }
+  .chip, .btn.small, .lesson-market-toggle, .fcx-r, .seg button, .orb-chips button, .hm-sec > .seg button, .ctl .seg button { height: auto; min-height: 44px; }
+  .pr-select, .filterbar input, .case-nav input[type=search], .fcx-gallery input[type=search], .ctl select { height: 44px; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 8px; margin-inline: -8px; }
+  .crumbs { margin-bottom: 8px; }
+  .rail a { min-height: 44px; align-items: center; }
+  .live-note summary, .scroll-cue, .hm-foot a, .hm-note a, .course-menu a { min-height: 44px; display: inline-flex; align-items: center; }
+  .course-menu a { display: flex; }
+  .opts button, .fcx-deck { min-height: 44px; }
+  .kt-x::after { content: ""; position: absolute; inset: -8px; }
+  .econ-lesson-video .ev-controls button { min-height: 44px; padding-inline: 12px; }
+  .econ-lesson-video .ev-progress { height: 44px; }
 }

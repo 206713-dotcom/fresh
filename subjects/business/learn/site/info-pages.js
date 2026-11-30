@@ -303,10 +303,10 @@
         'AI marking runs on the device. The first model download needs an internet connection; after that, essay text is not uploaded by the app.',
         'Privacy notice: see the Fresh privacy page linked in the site footer.'
       ]) + '<p>' + ext('../../../privacy.html', 'Read the full privacy notice') + '</p>') +
-      block('Copyright and feedback', para('Original source code, interface text and teaching notes are MIT licensed. ' +
+      block('Copyright and feedback', '<p>' + esc('Original source code, interface text and teaching notes are MIT licensed. ' +
         'Official Cambridge syllabi, specimen papers and mark schemes remain the property of Cambridge ' +
         'International and are used here for reference and revision. If you spot an error or a provenance ' +
-        'problem, use ' + feedback + '.') +
+        'problem, use ') + feedback + '.</p>' +
         '<div class="call def"><span class="lbl">Next</span>Want the short version of how to use all of this? Open ' +
         internal('help', 'Help') + '.</div>') +
       related() + footerNav() + '</div>';

@@ -143,9 +143,17 @@ function View3D(host, opts) {
     const b = e.target.closest('button'); if (!b) return; const h = b.dataset.h;
     if (h === 'lab') { st.showLab = !st.showLab; b.setAttribute('aria-pressed', String(st.showLab)); lay.style.display = st.showLab ? '' : 'none'; dirty(); }
     if (h === 'reset') { st.az = st.home[0]; st.el = st.home[1]; fit(); }
-    if (h === 'full') { try { if (document.fullscreenElement) document.exitFullscreen(); else host.requestFullscreen().catch(() => toast('Full screen is not available here')); } catch (_) { toast('Full screen is not available here'); } }
+    if (h === 'full') {
+      // iPhones have no element full screen: the stage fills the window instead (Close or Esc puts it back)
+      const req = host.requestFullscreen || host.webkitRequestFullscreen;
+      if (host.classList.contains('dl-max') || !req) { maxi(!host.classList.contains('dl-max')); return; }
+      try { if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document); else { const p = req.call(host); if (p && p.catch) p.catch(() => maxi(true)); } } catch (_) { maxi(true); }
+    }
   });
-  const onFs = () => setTimeout(size, 60); document.addEventListener('fullscreenchange', onFs);
+  const fullB = hud.querySelector('[data-h=full]');
+  const onMaxKey = e => { if (e.key === 'Escape') { e.preventDefault(); maxi(false); } };
+  function maxi(on) { host.classList.toggle('dl-max', on); document.body.classList.toggle('dl-maxed', on); fullB.textContent = on ? 'Close' : 'Full screen'; fullB.setAttribute('aria-pressed', String(on)); if (on) document.addEventListener('keydown', onMaxKey); else document.removeEventListener('keydown', onMaxKey); setTimeout(() => { if (!st.alive) return; size(); fit(); }, 60); if (on) el.focus({ preventScroll: true }); }
+  const onFs = () => setTimeout(size, 60); document.addEventListener('fullscreenchange', onFs); document.addEventListener('webkitfullscreenchange', onFs);
   const onVis = () => { if (!document.hidden) dirty(); }; document.addEventListener('visibilitychange', onVis);
   let ro = null; if ('ResizeObserver' in window) { ro = new ResizeObserver(() => size()); ro.observe(host); } else window.addEventListener('resize', size);
   let io = null; if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { st.vis = es[es.length - 1].isIntersecting; if (st.vis) dirty(); }, { rootMargin: '80px' }); io.observe(host); }
@@ -162,7 +170,8 @@ function View3D(host, opts) {
     dispose() {
       st.alive = false; if (st.raf) cancelAnimationFrame(st.raf); st.raf = 0;
       if (ro) ro.disconnect(); else window.removeEventListener('resize', size); if (io) io.disconnect();
-      document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('visibilitychange', onVis);
+      document.removeEventListener('fullscreenchange', onFs); document.removeEventListener('webkitfullscreenchange', onFs); document.removeEventListener('visibilitychange', onVis);
+      if (host.classList.contains('dl-max')) maxi(false);
       try { if (document.fullscreenElement === host) document.exitFullscreen(); } catch (_) { }
       freeRoot(); own.geos.forEach(g => g.dispose()); own.mats.forEach(m => m.dispose()); own.texs.forEach(t => t.dispose());
       try { envRT.dispose(); } catch (_) { } pm.dispose(); r.dispose(); try { r.forceContextLoss(); } catch (_) { }
