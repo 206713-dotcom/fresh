@@ -143,7 +143,7 @@ const EconLessonVideo = (() => {
     } catch {}
   }
 
-  const workerUrl = new URL('lesson-narration-worker.js?v=1', document.currentScript.src);
+  const workerUrl = new URL('lesson-narration-worker.js?v=af-heart-1', document.currentScript.src);
   const pending = new Map();
   const progressListeners = new Set();
   let worker, requestId = 0, downloadProgress = null;
