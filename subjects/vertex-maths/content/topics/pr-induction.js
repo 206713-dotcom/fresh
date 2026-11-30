@@ -340,11 +340,11 @@ export default {
         const fix = d / (1 - c);   // a_n − fix = (s − fix) c^{n−1}
         return {
           calc: false,
-          prompt: `A sequence has $a_1 = ${s}$ and $a_{n + 1} = ${c}a_n ${d < 0 ? '-' : '+'} ${Math.abs(d)}$. Find $a_{${N}}$.`.replace(' + 0$', '$'),
+          prompt: `A sequence has $a_1 = ${s}$ and $a_{n + 1} = ${c}a_n ${d < 0 ? '-' : '+'} ${Math.abs(d)}$. Find $a_{${N}}$.`,
           answer: {type: 'number', value: a},
           hint: `Look at $a_n ${fix < 0 ? '+' : '-'} ${tex.frac(Math.abs(d), Math.abs(1 - c))}$: it is multiplied by $${c}$ each step.`,
           solution: [`If $b_n = a_n ${fix < 0 ? '+' : '-'} ${tex.frac(Math.abs(d), Math.abs(1 - c))}$, then $b_{n+1} = ${c}b_n$, so by induction $b_n = ${c}^{n - 1}b_1$.`,
-            `$a_n = ${tex.frac(s * (c - 1) + d, c - 1)} \\times ${c}^{n - 1} ${fix < 0 ? '-' : '+'} ${tex.frac(Math.abs(d), Math.abs(1 - c))}$.`.replace(' + 0$', '$'),
+            `$a_n = ${tex.frac(s * (c - 1) + d, c - 1)} \\times ${c}^{n - 1} ${fix < 0 ? '-' : '+'} ${tex.frac(Math.abs(d), Math.abs(1 - c))}$.`,
             `$a_{${N}} = ${tex.num(a)}$.`]
         };
       }
@@ -371,22 +371,26 @@ export default {
       id: 'g-threshold', level: 2,
       make(r) {
         const kind = r.pick(['lin', 'fact', 'pow']);
-        let holds, text, name;
+        let holds, text, name, step;
         if (kind === 'lin') {
           const a = r.int(3, 20), b = r.int(0, 30);
+          const pb = v => (v ? ` + ${v}` : '');
           holds = n => 2n ** BigInt(n) > BigInt(a * n + b);
-          text = `2^n > ${a}n${b ? ` + ${b}` : ''}`;
+          text = `2^n > ${a}n${pb(b)}`;
           name = n => [`2^{${n}} = ${tex.num(2 ** n)}`, `${a * n + b}`];
+          step = () => `Step: if $2^k > ${a}k${pb(b)}$, then $2^{k+1} > ${2 * a}k${pb(2 * b)} \\ge ${a}(k + 1)${pb(b)}$, because $${a}k${pb(b)} \\ge ${a}$ for $k \\ge 1$.`;
         } else if (kind === 'fact') {
           const a = r.int(2, 6);
           holds = n => bfact(BigInt(n)) > BigInt(a) ** BigInt(n);
           text = `n! > ${a}^n`;
           name = n => [`${n}! = ${tex.num(Number(bfact(BigInt(n))))}`, `${a}^{${n}} = ${tex.num(a ** n)}`];
+          step = N => `Step: if $k! > ${a}^k$ with $k \\ge ${N}$, then $(k + 1)! = (k + 1) \\cdot k! > ${a} \\cdot ${a}^k = ${a}^{k+1}$, because $k + 1 > ${a}$.`;
         } else {
           const [a, k] = r.pick([[2, 2], [2, 3], [2, 4], [3, 3], [3, 4], [3, 5], [4, 5]]);
           holds = n => BigInt(a) ** BigInt(n) > BigInt(n) ** BigInt(k);
           text = `${a}^n > n^{${k}}`;
           name = n => [`${a}^{${n}} = ${tex.num(a ** n)}`, `${n}^{${k}} = ${tex.num(n ** k)}`];
+          step = N => `Step: if $${a}^k > k^{${k}}$ with $k \\ge ${N}$, then $${a}^{k+1} > ${a}k^{${k}} > (k + 1)^{${k}}$, because $\\left(\\tfrac{k + 1}{k}\\right)^{${k}} \\le \\left(\\tfrac{${N + 1}}{${N}}\\right)^{${k}} < ${a}$.`;
         }
         let last = 0;
         for (let n = 1; n <= 80; n++) if (!holds(n)) last = n;
@@ -399,9 +403,7 @@ export default {
           answer: {type: 'number', value: N},
           hint: 'Find the last value of $n$ where the inequality fails, then check that the inductive step works from the next value on.',
           solution: [last ? `At $n = ${last}$ it fails: $${l0} \\le ${r0}$. At $n = ${N}$ it holds: $${l1} > ${r1}$.` : `It already holds at $n = 1$: $${l1} > ${r1}$.`,
-            kind === 'lin' ? 'Step: if $2^k > ak + b$ then $2^{k+1} > 2ak + 2b \\ge a(k + 1) + b$ as soon as $ak + b \\ge a$, which is true here.'
-              : kind === 'fact' ? 'Step: if $k! > a^k$ and $k + 1 \\ge a$, then $(k + 1)! = (k + 1)k! > a \\cdot a^k = a^{k+1}$.'
-                : 'Step: multiplying by the base gains more than $\\left(\\tfrac{k + 1}{k}\\right)^{\\text{power}}$ once $k$ is this large, so the inequality passes from $k$ to $k + 1$.',
+            step(N),
             `So by induction it holds for all $n \\ge ${N}$, and $N = ${N}$.`]
         };
       }
@@ -476,7 +478,8 @@ export default {
         const sg = r.pick([1, -1]);
         const a = n => p ** n + sg * q ** n;
         const s = p + q, t = p * q, N = r.int(5, 8);
-        const name = sg > 0 ? `${p < 0 ? `(${p})` : p}^n + ${q < 0 ? `(${q})` : q}^n` : `${p < 0 ? `(${p})` : p}^n - ${q < 0 ? `(${q})` : q}^n`;
+        const pw = v => (v === 1 ? '1' : `${v < 0 ? `(${v})` : v}^n`);
+        const name = `${pw(p)} ${sg > 0 ? '+' : '-'} ${pw(q)}`;
         return {
           calc: false,
           prompt: `A sequence has $a_1 = ${a(1)}$, $a_2 = ${a(2)}$ and $a_n = ${tex.coef(s, 'a_{n-1}', true)} ${tex.coef(-t, 'a_{n-2}')}$ for $n \\ge 3$. Find $a_{${N}}$.`,
@@ -508,7 +511,7 @@ export default {
               `So $d = ${ps.join(' \\times ')} = ${D}$.`]
           };
         }
-        const m = r.int(2, 6);
+        const m = r.int(3, 6);
         let f = 1;
         for (let i = 2; i <= m; i++) f *= i;
         const prod = Array.from({length: m}, (_, i) => (i === 0 ? 'n' : `(n + ${i})`)).join('');
