@@ -740,7 +740,7 @@ Any questions, just reply to this email.` });
     const tip = Math.max(10, Math.min(W - 24, W - (r.left + r.width / 2 - R.left - left) - 7));
     n.style.cssText = `left:${left}px;top:${r.bottom - R.top + 14}px;width:${W}px;--tip:${tip}px`;
     n.innerHTML = `<button type="button" class="x" aria-label="Close" data-n="x">×</button><span class="k">Are you a teacher?</span><b>Set homework in 2 minutes 👩‍🏫</b>
-      <p>Pick lectures, send one link through Google Classroom, and see every student's answers, question by question. Free, no sign-up.</p>
+      <p>Pick lectures, send one link through Google Classroom, and students hand in a screenshot of their marks, question by question, with the time taken. Free, no sign-up.</p>
       <div class="row"><a class="go" href="#teach" data-n="go">Try it now ${ARROW}</a><button type="button" class="later" data-n="later">Not now</button></div>`;
     top.appendChild(n); btn.classList.add('is-nudge');
     n.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; const a = b.dataset.n;
