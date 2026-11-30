@@ -242,7 +242,7 @@
         <div class="meter"><i style="--v:${pc(d, S.all.length)}%"></i></div>
         <div class="col-stat"><span>${plural(S.topics.length, 'topic')} · ${plural(S.all.length, 'lecture')}</span><span>${d} done</span></div>
         <ol>${S.topics.map(T => `<li><a href="#${T.hash}"><b>${T.n}</b><span>${esc(T.title)}</span><i>${T.lectures.length}</i></a></li>`).join('')}</ol></section>`; }).join('')}</div>
-      <div class="toolrow"><a class="toolcard panel" href="#start"><b>Maths home</b><span>The live model, a question and a formula, on one page.</span></a><a class="toolcard panel" href="#arcade"><b>Games</b><span>Ten maths games: Make 24, Graph Match, Equation Ladder, Boss Battle and more.</span></a><a class="toolcard panel" href="#olympiad"><b>Olympiad</b><span>Training for UKMT, AMC, AIME, BMO and more, with worked problems.</span></a><a class="toolcard panel" href="#practice"><b>Practice</b><span>Question machines for every skill. New numbers each time, marked here, with full working.</span></a><a class="toolcard panel" href="#level-test"><b>Level Test</b><span>40 questions from IGCSE Core to A Level. Find where to start and what to fix.</span></a><a class="toolcard panel" href="#formulas"><b>Formula sheet</b><span>Every formula from every lecture, by topic, with a link to where it is explained.</span></a><a class="toolcard panel" href="#definitions"><b>Definitions</b><span>Every key word from every lecture. Searchable.</span></a></div>
+      <div class="toolrow"><a class="toolcard panel" href="#arcade"><b>Games</b><span>Ten maths games: Make 24, Graph Match, Equation Ladder, Boss Battle and more.</span></a><a class="toolcard panel" href="#olympiad"><b>Olympiad</b><span>Training for UKMT, AMC, AIME, BMO and more, with worked problems.</span></a><a class="toolcard panel" href="#practice"><b>Practice</b><span>Question machines for every skill. New numbers each time, marked here, with full working.</span></a><a class="toolcard panel" href="#level-test"><b>Level Test</b><span>40 questions from IGCSE Core to A Level. Find where to start and what to fix.</span></a><a class="toolcard panel" href="#formulas"><b>Formula sheet</b><span>Every formula from every lecture, by topic, with a link to where it is explained.</span></a><a class="toolcard panel" href="#definitions"><b>Definitions</b><span>Every key word from every lecture. Searchable.</span></a></div>
     </div>`;
   }
 
@@ -406,11 +406,10 @@
   function route(keep) {
     const h = decodeURIComponent(location.hash.slice(1)), y = window.scrollY;
     Widgets.clear(); cleanups.forEach(f => { try { f(); } catch (e) { } }); cleanups = []; CUR = null; closeSearch(); if (PR()) PR().leave(); if (window.LevelTest) LevelTest.leave(); if (window.Arcade) Arcade.leave(); if (window.Olympiad) Olympiad.leave(); document.title = 'Fresh Mathematics';
-    if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } }
+    if (!h || h === 'enter' || h === 'start') { try { history.replaceState(null, '', '#maths'); } catch (e) { } }   // plain Fresh format: no start screen, straight to the Mathematics home
     window.dispatchEvent(new Event('gc-view'));
-    if (!h || h === 'start' || h === 'enter') return startShow();
     startHide(); let st = null;
-    if (h === 'maths' || h === 'home') vMaths(); else if (h === 'about-us') vAbout(); else if (h === 'simulations' || h === 'live-models') vModels(); else if (h === 'definitions') vDefs(); else if (h === 'formulas') vFormulas();
+    if (!h || h === 'start' || h === 'enter' || h === 'maths' || h === 'home') vMaths(); else if (h === 'about-us') vAbout(); else if (h === 'simulations' || h === 'live-models') vModels(); else if (h === 'definitions') vDefs(); else if (h === 'formulas') vFormulas();
     else if (h.startsWith('practice') && PR()) PR().page(view, h); else if (h.startsWith('arcade') && window.Arcade) Arcade.page(view, h); else if (h.startsWith('olympiad') && window.Olympiad) Olympiad.page(view, h); else if (h === 'level-test' && window.LevelTest) LevelTest.render(view); else if (h === 'record' && window.Record) Record.page(view);
     else if (STAGE[h]) { vStage(STAGE[h]); st = h; } else if (TOPIC[h]) { vTopic(TOPIC[h]); st = TOPIC[h].stage.hash; } else if (BY[h]) { vLecture(BY[h]); st = BY[h].stage.hash; } else vMaths();
     $$('#tabs a').forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + st));
@@ -473,7 +472,7 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=m2'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=m3'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
