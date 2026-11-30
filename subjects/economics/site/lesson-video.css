@@ -261,3 +261,52 @@
   .ev-frame .ev-shoppers i canvas { width: 12px; height: 12px; }
 }
 
+
+
+/* Visuals follow the spoken cue, including within a scene. */
+.econ-lesson-video .ev-flow[data-variant="concept"] li {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  align-content: center;
+  min-height: 76px;
+}
+.econ-lesson-video .ev-flow li:only-child { grid-column: 1 / -1; min-height: 82px; }
+.ev-frame .ev-cue-chart {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  padding: clamp(9px, 2vw, 15px);
+  justify-self: center;
+  border: 1px solid #90bbaf70;
+  border-radius: 12px;
+  background: linear-gradient(154deg, #17353c, #10262a);
+  box-shadow: inset 0 1px #b0d5cb21;
+}
+.ev-cue-chart figcaption { display: grid; gap: 3px; }
+.ev-cue-chart figcaption strong { font-size: clamp(.92rem, 2.2vw, 1.22rem); color: #f4fbef; }
+.ev-cue-chart figcaption span { font-size: clamp(.74rem, 1.65vw, .89rem); color: #c8ded5; }
+.ev-cue-chart > canvas { display: block; width: 100%; height: auto; }
+.ev-cue-chart.ev-formula {
+  display: grid;
+  grid-template-columns: auto max-content;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  color: #eff6de;
+  text-align: center;
+}
+.ev-formula figcaption { grid-column: 1 / -1; }
+.ev-fraction { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ev-fraction b { padding: 5px; }
+.ev-fraction b:first-child { border-bottom: 1px solid #c1e3a5; }
+.ev-scene .ev-cue-chart + .ev-flow,
+.ev-scene .ev-graph + .ev-flow,
+.ev-scene .ev-story + .ev-flow { margin-top: 2px; }
+
+@media (max-width: 520px) {
+  .econ-lesson-video .ev-flow[data-variant="concept"] li { grid-template-columns: minmax(0, 1fr); }
+  .econ-lesson-video .ev-flow[data-variant="concept"] li:only-child {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .ev-frame .ev-cue-chart { padding: 8px; }
+}

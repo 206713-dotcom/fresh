@@ -197,6 +197,9 @@ const EconLessonVideo = (() => {
     const timeline = scenes.flatMap((scene, index) => scene.cues.map(text => ({
       scene: index, text, ms: Math.max(1900, text.split(/\s+/).length * 400 + 450)
     })));
+    const visuals = timeline.map((cue, i) => EconVideoMotion.forCue(
+      lesson, scenes[cue.scene], cue.text, timeline[i - 1]?.scene === cue.scene ? timeline[i - 1].text : ''
+    ));
     const positions = [0], sceneStarts = [], sceneDurations = [];
     for (const cue of timeline) {
       sceneStarts[cue.scene] ??= positions.at(-1);
@@ -231,7 +234,7 @@ const EconLessonVideo = (() => {
     drawBackdrop($('.ev-art'), lesson.topic.i, accent);
 
     let active = false, playing = false, ended = false, captions = saved(captionKey) !== 'off';
-    let at = 0, renderedScene = -1, generation = 0, timer = null, motionFrame = 0;
+    let at = 0, renderedCue = -1, generation = 0, timer = null, motionFrame = 0;
     let cueProgress = 0, readPlaybackTime = null, playbackPositions = positions;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
     let context, audioReady, source, silent = false, disposed = false;
@@ -258,20 +261,21 @@ const EconLessonVideo = (() => {
       const cue = timeline[at];
       const withinScene = positions[at] - sceneStarts[cue.scene] + cue.ms * cueProgress;
       const progressInScene = ended ? 1 : withinScene / sceneDurations[cue.scene];
-      EconVideoMotion.update(frame, progressInScene, reduceMotion?.matches);
+      EconVideoMotion.update(frame, progressInScene, reduceMotion?.matches, ended ? 1 : cueProgress);
     }
 
     function render() {
-      const index = active ? timeline[at].scene : -1;
-      if (index !== renderedScene || !frame.firstElementChild) {
-        renderedScene = index;
+      const index = active ? at : -1;
+      if (index !== renderedCue || !frame.firstElementChild) {
+        renderedCue = index;
         if (index === -1) {
           frame.innerHTML = `<div class="ev-poster"><span>EcBiz Economics</span><h3>${escapeHtml(lesson.title)}</h3>${scenes[0].visual}</div>`;
         } else {
-          const scene = scenes[index];
-          frame.innerHTML = `<div class="ev-scene"><span>${index + 1} / ${scenes.length}</span><h3>${escapeHtml(scene.title)}</h3>${scene.visual}</div>`;
+          const section = timeline[index].scene;
+          const scene = scenes[section];
+          frame.innerHTML = `<div class="ev-scene"><span>${section + 1} / ${scenes.length}</span><h3>${escapeHtml(scene.title)}</h3>${visuals[index].html}</div>`;
         }
-        EconVideoMotion.mount(frame);
+        EconVideoMotion.mount(frame, visuals[index]);
       }
       host.classList.toggle('ev-started', active);
       updateMotion();
