@@ -496,6 +496,19 @@ html.intro body { overflow: hidden; }
 #introCap span { font: 500 13px/1.4 var(--display); letter-spacing: .16em; text-transform: uppercase; color: #127a6b; }
 #introSkip { position: absolute; right: 20px; bottom: 18px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(12, 71, 68, .22); background: rgba(255, 255, 255, .75); font: 500 13px var(--display); color: #0c4744; cursor: pointer; }
 
+/* the molecular film (site/intro.js adds .mol): a dark nucleus, white captions low on the left, the home page's light at the end */
+html.intro #intro.mol { background: radial-gradient(80vmax 70vmax at 55% 45%, #0a2a36 0%, #05161f 55%, #02090e 100%); }
+#intro.mol #introSky { background: linear-gradient(180deg, #0f8f7a 0%, #5ccbb3 32%, #b5ecdf 64%, #eefaf6 100%); }
+#intro.mol #introCap { left: clamp(20px, 6vw, 88px); right: auto; bottom: clamp(56px, 12vh, 120px); max-width: min(620px, 86vw); text-align: left; color: #f3fbff; text-shadow: 0 2px 18px rgba(0, 0, 0, .55); }
+#intro.mol #introCap b { font: 300 clamp(40px, 6.4vw, 92px)/1 var(--display); letter-spacing: -.02em; }
+#intro.mol #introCap span { display: block; margin-top: 10px; font: 400 clamp(15px, 1.5vw, 19px)/1.4 var(--display); letter-spacing: .01em; text-transform: none; color: rgba(225, 240, 248, .9); }
+#intro.mol #introCap span i { font-style: normal; font-weight: 600; }
+#intro.mol #introCap.title b { font-size: clamp(52px, 8.4vw, 120px); }
+#intro.mol #introGL { z-index: 1; }
+#intro.mol::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: var(--shade, 1); background: linear-gradient(20deg, rgba(1, 7, 11, .78) 0%, rgba(1, 7, 11, .45) 28%, rgba(1, 7, 11, 0) 52%); }
+#intro.mol #introCap { z-index: 3; }
+#intro.mol #introSkip { z-index: 4; border-color: rgba(255, 255, 255, .25); background: rgba(4, 18, 26, .55); color: #e6f3f8; }
+
 /* ---------- the new look for lesson diagrams, structure-and-function cards and the film player ---------- */
 .bio-dgm { --a0: #0f9a80; --a1: #e2634a; --a2: #c98f0c; --a3: #6a52d6; --a4: #2683c9; --a5: #3d9a3a; padding: 10px; border-radius: 22px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(12, 60, 55, .05), 0 14px 34px -12px rgba(12, 60, 55, .18); }
 .bio-dgm canvas { border-radius: 15px; background: #f4fbf8; }
