@@ -142,53 +142,8 @@ const EconLessonVideo = (() => {
     } catch {}
   }
 
-  const workerUrl = new URL('lesson-narration-worker.js?v=af-heart-1', document.currentScript.src);
-  const pending = new Map();
-  const progressListeners = new Set();
-  let worker, requestId = 0, downloadProgress = null;
+  const narrationDirectory = new URL('../audio/lesson-narration/', document.currentScript.src);
   const preparedLessons = new Map();
-
-  function resetWorker(error) {
-    worker?.terminate();
-    worker = undefined;
-    downloadProgress = null;
-    for (const request of pending.values()) {
-      clearTimeout(request.timeout);
-      request.reject(error);
-    }
-    pending.clear();
-  }
-
-  function requestClip(text) {
-    if (!worker) {
-      worker = new Worker(workerUrl, { type: 'module' });
-      worker.onerror = () => resetWorker(new Error('Could not start the Kokoro narration model.'));
-      worker.onmessageerror = () => resetWorker(new Error('Could not read the narration audio.'));
-      worker.onmessage = ({ data }) => {
-        if (data.type === 'progress') {
-          downloadProgress = data.percentage;
-          progressListeners.forEach(update => update(downloadProgress));
-          return;
-        }
-        const request = pending.get(data.id);
-        if (!request) return;
-        if (data.type === 'error') {
-          resetWorker(new Error(data.message));
-          return;
-        }
-        clearTimeout(request.timeout);
-        pending.delete(data.id);
-        request.resolve(data);
-      };
-    }
-    return new Promise((resolve, reject) => {
-      const id = ++requestId;
-      const timeout = setTimeout(() => resetWorker(new Error('Narration took too long to load.')), 180_000);
-      pending.set(id, { resolve, reject, timeout });
-      try { worker.postMessage({ id, text }); }
-      catch (error) { resetWorker(error); }
-    });
-  }
 
   function mount(host, lesson) {
     const scenes = buildScenes(lesson);
@@ -237,9 +192,9 @@ const EconLessonVideo = (() => {
     let at = 0, renderedCue = -1, generation = 0, timer = null, motionFrame = 0;
     let cueProgress = 0, readPlaybackTime = null, playbackPositions = positions;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    let context, audioReady, source, silent = false, disposed = false;
+    let context, audioReady, source, silent = false;
     let preparation, readyAudio = preparedLessons.get(lesson.num);
-    const clips = [];
+    const narrationRequest = new AbortController();
     if (readyAudio) {
       preparedLessons.delete(lesson.num);
       preparedLessons.set(lesson.num, readyAudio);
@@ -324,47 +279,40 @@ const EconLessonVideo = (() => {
       tick();
     }
 
-    function showPreparation() {
-      const label = clips.length
-        ? `Preparing narration · ${clips.length} of ${timeline.length} clips ready`
-        : downloadProgress === null || downloadProgress === 100
-          ? 'Preparing narration…' : `Downloading the voice model · ${downloadProgress}%`;
-      sayStatus(label);
-      silentButton.hidden = false;
-    }
-
     function prepareNarration() {
       if (readyAudio) return Promise.resolve(readyAudio);
       if (preparation) return preparation;
 
-      preparation = (async () => {
-        while (clips.length < timeline.length) {
-          if (disposed || !playing || silent) return null;
-          const { samples, sampleRate } = await requestClip(timeline[clips.length].text);
-          if (disposed) return null;
-          if (!samples?.length || !sampleRate || (clips.length && clips[0].sampleRate !== sampleRate)) {
-            throw new Error('Unexpected narration audio format.');
-          }
-          clips.push({ samples, sampleRate });
-          if (playing && !silent) showPreparation();
-        }
+      const load = async (extension, format) => {
+        const url = new URL(lesson.num + extension, narrationDirectory);
+        const response = await fetch(url, { signal: narrationRequest.signal });
+        if (!response.ok) throw new Error('Narration download failed: ' + response.status);
+        return response[format]();
+      };
 
-        const rate = clips[0].sampleRate;
-        const sampleCount = clips.reduce((total, clip) => total + clip.samples.length, 0);
-        const buffer = context.createBuffer(1, sampleCount, rate);
-        const times = [0];
-        let cursor = 0;
-        for (const { samples } of clips) {
-          buffer.copyToChannel(samples, 0, cursor);
-          cursor += samples.length;
-          times.push(cursor / rate * 1000);
-        }
-        clips.length = 0;
-        readyAudio = { buffer, times };
-        preparedLessons.set(lesson.num, readyAudio);
-        if (preparedLessons.size > 2) preparedLessons.delete(preparedLessons.keys().next().value);
-        return readyAudio;
-      })().finally(() => { preparation = null; });
+      preparation = Promise.all([load('.json', 'json'), load('.mp3', 'arrayBuffer')])
+        .then(async ([manifest, audio]) => {
+          const { times, signature } = manifest;
+          if (!Array.isArray(times) || times.length !== timeline.length + 1 || times[0] !== 0 ||
+              !times.every((time, i) => Number.isFinite(time) && (!i || time > times[i - 1]))) {
+            throw new Error('The narration timing does not match this lesson.');
+          }
+          if (window.crypto?.subtle) {
+            const cueBytes = new TextEncoder().encode(JSON.stringify(timeline.map(cue => cue.text)));
+            const digest = await window.crypto.subtle.digest('SHA-256', cueBytes);
+            const actual = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+            if (actual !== signature) throw new Error('The narration script does not match this lesson.');
+          }
+
+          const buffer = await context.decodeAudioData(audio);
+          if (Math.abs(buffer.duration * 1000 - times.at(-1)) > 120) {
+            throw new Error('The narration length does not match its timing.');
+          }
+          readyAudio = { buffer, times };
+          preparedLessons.set(lesson.num, readyAudio);
+          if (preparedLessons.size > 2) preparedLessons.delete(preparedLessons.keys().next().value);
+          return readyAudio;
+        }).finally(() => { preparation = null; });
 
       return preparation;
     }
@@ -390,17 +338,16 @@ const EconLessonVideo = (() => {
         return;
       }
 
-      const reportDownload = () => { if (current()) showPreparation(); };
       if (!readyAudio) {
-        showPreparation();
-        progressListeners.add(reportDownload);
+        sayStatus('Loading narration…');
+        silentButton.hidden = false;
       }
 
       try {
         await audioReady;
         if (!current()) return;
         const audio = await prepareNarration();
-        if (!current() || !audio) return;
+        if (!current()) return;
 
         sayStatus('');
         silentButton.hidden = true;
@@ -421,8 +368,6 @@ const EconLessonVideo = (() => {
         silentButton.hidden = false;
         render();
         console.warn('EcBiz lesson narration', error);
-      } finally {
-        progressListeners.delete(reportDownload);
       }
     }
 
@@ -481,10 +426,9 @@ const EconLessonVideo = (() => {
     };
     render();
     return () => {
-      disposed = true;
       playing = false;
       stopPlayback();
-      clips.length = 0;
+      narrationRequest.abort();
       context?.close().catch(() => {});
     };
   }
