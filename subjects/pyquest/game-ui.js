@@ -134,7 +134,7 @@ export function teamGamesHTML(user, selectedId) {
         : 'Create a room, then let another student join using the six-letter code.'}</p></div></div>
       <form id="team-create" class="help-form">
         <label for="team-mode">Challenge</label>
-        <select id="team-mode" data-preserve><option value="python">Python Sprint</option><option value="igcse">IGCSE 0478 Blitz</option></select>
+        <select id="team-mode" data-preserve><option value="python">Python Sprint</option><option value="igcse">Computer Science Blitz</option></select>
         <button class="btn btn-primary">Create room</button>
       </form>
       <form id="team-join" class="help-form team-join-form">
@@ -144,11 +144,11 @@ export function teamGamesHTML(user, selectedId) {
       </form>
       ${localPreview ? `<a class="team-new-tab" href="?player=${player}#game/teams" target="_blank" rel="noopener">Open another player <span aria-hidden="true">↗</span></a>` : ''}
     </section>
-    <section class="panel"><h2>Your game rooms</h2>${st.error?`<p class="feedback bad">${e(st.error)}</p>`:''}${rows.length?rows.map(r=>`<button type="button" class="team-room-line ${selectedId===r.id?'selected':''}" data-team-room="${e(r.id)}"><span class="room-code-badge">${e(r.joinCode||r.id)}</span><strong>${e(r.mode==='python'?'Python Sprint':'IGCSE Blitz')}</strong><small>${e(r.status==='waiting'?'Waiting':r.status==='done'?'Complete':'Playing')}</small></button>`).join(''):'<p class="muted">No games yet. Create a room and share the code.</p>'}</section>
+    <section class="panel"><h2>Your game rooms</h2>${st.error?`<p class="feedback bad">${e(st.error)}</p>`:''}${rows.length?rows.map(r=>`<button type="button" class="team-room-line ${selectedId===r.id?'selected':''}" data-team-room="${e(r.id)}"><span class="room-code-badge">${e(r.joinCode||r.id)}</span><strong>${e(r.mode==='python'?'Python Sprint':'Computer Science Blitz')}</strong><small>${e(r.status==='waiting'?'Waiting':r.status==='done'?'Complete':'Playing')}</small></button>`).join(''):'<p class="muted">No games yet. Create a room and share the code.</p>'}</section>
     ${room?teamRoomHTML(room,user):''}</div>`;}
 function teamRoomHTML(room,user){const questions=GAME_QUESTIONS[room.mode]||[];const mine=room.answers?.[user.uid]||[];const otherId=(room.members||[]).find(id=>id!==user.uid);const them=otherId?(room.answers?.[otherId]||[]):[];const canPlay=room.status==='playing'&&mine.length<questions.length;const q=questions[mine.length];const myScore=teamScore(room).find(x=>x.uid===user.uid)?.correct||0;const theirScore=teamScore(room).find(x=>x.uid===otherId)?.correct||0;
   const claimed=(gameState().wallet?.claimed||[]).includes('team:'+room.id);
-  return `<section class="panel team-stage"><div class="section-head"><div><h2>${room.mode==='python'?'Python Sprint':'IGCSE Blitz'}</h2><p>Both players answer eight questions. Team score = combined correct answers.</p></div><span class="coin-pill">Room code ${e(room.joinCode||room.id)}</span></div>
+  return `<section class="panel team-stage"><div class="section-head"><div><h2>${room.mode==='python'?'Python Sprint':'Computer Science Blitz'}</h2><p>Both players answer eight questions. Team score = combined correct answers.</p></div><span class="coin-pill">Room code ${e(room.joinCode||room.id)}</span></div>
    ${room.status==='waiting'?`<div class="team-wait"><h3>Waiting for another player</h3><p>Share this join code: <strong class="join-code-big">${e(room.joinCode||room.id)}</strong></p></div>`:''}
    ${room.status==='done'?`<div class="team-complete"><h3>Team game complete</h3><p>Combined score: <strong>${myScore+theirScore}/${questions.length*2}</strong></p><button class="btn btn-primary" data-team-claim="${e(room.id)}" ${claimed?'disabled':''}>${claimed?'GIS Points claimed':'Claim team-game GIS Points'}</button></div>`:''}
    ${room.status==='playing'?(canPlay?`<p class="team-progress">Your question ${mine.length+1}/${questions.length} · Partner answered ${them.length}/${questions.length}</p><h3>${e(q.q)}</h3><div class="team-options">${q.a.map((v,i)=>`<button type="button" data-team-answer="${e(room.id)}:${mine.length}:${i}">${String.fromCharCode(65+i)} · ${e(v)}</button>`).join('')}</div>`:`<div class="team-wait"><h3>Your questions are done</h3><p>Waiting for your partner (${them.length}/${questions.length}).</p></div>`):''}

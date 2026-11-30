@@ -1,0 +1,1530 @@
+// Cambridge IGCSE Computer Science (0478, 2026–2028) – Paper 1: Computer Systems, topics 1–6
+// Original study content. Schema: see app renderer (topics → subtopics/notes/keyTerms/worked/mistakes/examTips, questions, written).
+
+export const PAPER1 = [
+  {
+    id: '1', paper: 1, emoji: '🔢',
+    title: 'Data representation',
+    subtitle: 'Binary, hex, text, images, sound and compression',
+    summary: 'Everything a computer stores, from numbers to photos to music, is held as binary. This topic shows how each kind of data is turned into 1s and 0s, how big the resulting files are, and how compression makes them smaller.',
+    subtopics: [
+      {
+        id: '1.1', title: 'Number systems',
+        objectives: [
+          'Explain why computers store and process all data in binary',
+          'Convert positive whole numbers between denary, binary and hexadecimal (up to 16 bits / 4 hex digits)',
+          'Give reasons why hexadecimal is used and name places it is used, such as MAC addresses and HTML colour codes',
+          'Add two positive 8-bit binary numbers and recognise when an overflow error occurs',
+          'Perform logical left and right shifts and describe their effect on the value',
+          'Use two’s complement to represent positive and negative whole numbers in 8-bit binary, and convert them back to denary'
+        ],
+        notes: [
+          {
+            h: 'Why computers use binary',
+            body: 'A computer is built from billions of tiny electronic switches called **transistors**. Each switch has only two states: on or off. Binary is a number system with only two digits, 1 and 0, so it maps perfectly onto these two states. That is why every piece of data a computer handles (numbers, letters, pictures, sound and program instructions) must be converted into binary before it can be stored or processed.\n\nA single binary digit is called a **bit**. Humans normally count in **denary** (base 10), which uses the digits 0–9 and place values that are powers of 10. Binary is **base 2**, so its place values are powers of 2: 1, 2, 4, 8, 16, 32, 64, 128 and so on, doubling each time you move one column to the left.'
+          },
+          {
+            h: 'Converting between denary and binary',
+            body: 'To convert **binary to denary**, write the place values above the bits and add up the values wherever there is a 1.\n\nTo convert **denary to binary**, work from the largest place value down. If the place value fits into what is left of your number, write a 1 and subtract it; if not, write a 0. Keep going until you reach the 1s column. Always write the full number of bits asked for (for example 8 bits), including leading zeros.\n\nAn 8-bit number can hold denary values from 0 to 255. A 16-bit number can hold 0 to 65 535. The table shows denary 181 in 8-bit binary.',
+            table: { head: ['128', '64', '32', '16', '8', '4', '2', '1'], rows: [['1', '0', '1', '1', '0', '1', '0', '1']] }
+          },
+          {
+            h: 'Hexadecimal and why we use it',
+            body: '**Hexadecimal** (hex) is base 16. It uses the digits 0–9 and then the letters A–F for the values 10–15. Its place values are 1, 16, 256 and 4096.\n\nThe key fact is that **one hex digit represents exactly four bits** (a nibble). To convert binary to hex, split the binary into groups of four from the right and convert each group. To go from hex to binary, replace each hex digit with its 4-bit pattern.\n\nHex is used because it is **shorter and easier for humans to read** than long binary strings, and people make fewer mistakes copying it. It converts to binary far more easily than denary does. Common uses include **MAC addresses**, **HTML/CSS colour codes** (e.g. `#FF8000`), **error codes**, **memory dumps** used in debugging, **IPv6 addresses** and **assembly code / machine code** listings. The computer itself still works in binary; hex is only for people.',
+            code: 'Binary:   1011 0101\nNibble:     B    5\nHex:        B5\n\nHex 3F  ->  3 x 16 + 15 x 1 = 63 (denary)\nHex 3F  ->  0011 1111 (binary)'
+          },
+          {
+            h: 'Binary addition and overflow',
+            body: 'Binary addition follows four rules, working from right to left and carrying into the next column just like denary:\n\n`0 + 0 = 0`, `0 + 1 = 1`, `1 + 1 = 0 carry 1`, `1 + 1 + 1 = 1 carry 1`.\n\nAn 8-bit register can only hold values up to 255. If the result of adding two 8-bit numbers is greater than 255, a ninth bit is needed. The register has nowhere to store it, so the carry out of the left-most column is lost. This is an **overflow error**: the stored result is wrong because the value is too big for the number of bits available. In the exam, if you get a carry out of the 128 column, say that overflow has occurred and explain that the answer needs more than 8 bits.',
+            code: '  carry  1 1 1 1 1 1\n         0 1 1 0 1 1 1 0   (110)\n       + 0 1 0 1 1 0 1 1   ( 91)\n       -----------------\n         1 1 0 0 1 0 0 1   (201)'
+          },
+          {
+            h: 'Logical binary shifts',
+            body: 'A **logical shift** moves every bit in a register a set number of places to the left or right.\n\n- In a **left shift**, bits that fall off the left end are lost and **0s fill the empty places on the right**. Each place shifted left **multiplies** the value by 2 (so two places multiplies by 4, three by 8).\n- In a **right shift**, bits that fall off the right end are lost and **0s fill the empty places on the left**. Each place shifted right **divides** the value by 2 (whole-number division).\n\nIf a 1 is pushed off either end, the result is no longer exact: a left shift that loses a 1 causes overflow, and a right shift that loses a 1 loses accuracy (the remainder is thrown away). The most significant bit is the left-most bit (largest place value); the least significant bit is the right-most.',
+            code: '00010110 (22)  shift left 2  -> 01011000 (88)   22 x 4 = 88\n10110000 (176) shift right 3 -> 00010110 (22)   176 / 8 = 22'
+          },
+          {
+            h: 'Two’s complement for negative numbers',
+            body: '**Two’s complement** lets a register hold negative whole numbers. In 8-bit two’s complement the left-most bit has the place value **−128** instead of +128; every other column is positive as usual. So if the left-most bit is 1 the number is negative, and if it is 0 the number is positive. The range is **−128 to +127**.\n\nTo write a **negative** denary number in two’s complement: write the positive version in 8-bit binary, **flip (invert) every bit**, then **add 1**.\n\nTo convert a two’s complement number **back to denary**, simply use the place values: start with −128 if the left-most bit is 1, then add the positive columns that contain a 1. For example, `11100110` is −128 + 64 + 32 + 4 + 2 = **−26**.',
+            table: { head: ['−128', '64', '32', '16', '8', '4', '2', '1'], rows: [['1', '1', '0', '1', '0', '0', '1', '1']] }
+          }
+        ],
+        keyTerms: [
+          ['Bit', 'A single binary digit, either 0 or 1; the smallest unit of data.'],
+          ['Denary', 'The base-10 number system that uses the digits 0–9.'],
+          ['Binary', 'The base-2 number system that uses only the digits 0 and 1.'],
+          ['Hexadecimal', 'The base-16 number system that uses the digits 0–9 and letters A–F; each hex digit represents 4 bits.'],
+          ['Overflow error', 'Happens when the result of a calculation is too large to be stored in the number of bits available, so the extra bit is lost and the stored value is wrong.'],
+          ['Logical shift', 'Moving all bits in a register left or right by a number of places, losing bits at one end and filling the gaps at the other end with 0s.'],
+          ['Most significant bit (MSB)', 'The left-most bit in a binary number, which has the largest place value.'],
+          ['Two’s complement', 'A way of representing signed (positive and negative) whole numbers in binary, where the left-most bit has a negative place value (−128 in 8 bits).'],
+          ['Register', 'A small, very fast storage location inside the CPU that holds a fixed number of bits.']
+        ],
+        worked: [
+          {
+            q: 'Convert denary 181 to 8-bit binary, then to hexadecimal.',
+            steps: [
+              'Place values: 128, 64, 32, 16, 8, 4, 2, 1.',
+              '181 − 128 = 53 → 1 in the 128 column.',
+              '64 does not fit into 53 → 0 in the 64 column.',
+              '53 − 32 = 21 → 1 in the 32 column.',
+              '21 − 16 = 5 → 1 in the 16 column.',
+              '8 does not fit into 5 → 0 in the 8 column.',
+              '5 − 4 = 1 → 1 in the 4 column; 2 does not fit → 0; 1 − 1 = 0 → 1 in the 1 column.',
+              'Binary = 10110101. Split into nibbles: 1011 and 0101.',
+              '1011 = 8 + 2 + 1 = 11 = B; 0101 = 4 + 1 = 5.'
+            ],
+            answer: 'Binary 10110101, hexadecimal B5'
+          },
+          {
+            q: 'Add the 8-bit binary numbers 11001000 and 01100100. Comment on the result.',
+            steps: [
+              'Column 1 (right): 0 + 0 = 0. Column 2: 0 + 0 = 0. Column 3: 0 + 1 = 1.',
+              'Column 4: 1 + 0 = 1. Column 5: 0 + 0 = 0. Column 6: 0 + 1 = 1.',
+              'Column 7: 1 + 1 = 0 carry 1. Column 8: 1 + 0 + carry 1 = 0 carry 1.',
+              'The carry from column 8 has nowhere to go in an 8-bit register.',
+              'Check in denary: 200 + 100 = 300, which is more than 255.'
+            ],
+            answer: 'The register stores 00101100 (44), which is wrong. An overflow error has occurred because the true result (300) needs 9 bits.'
+          },
+          {
+            q: 'Represent −45 as an 8-bit two’s complement binary number.',
+            steps: [
+              'Write +45 in 8-bit binary: 32 + 8 + 4 + 1 = 45 → 00101101.',
+              'Invert every bit: 00101101 → 11010010.',
+              'Add 1: 11010010 + 1 = 11010011.',
+              'Check: −128 + 64 + 16 + 2 + 1 = −128 + 83 = −45 ✓'
+            ],
+            answer: '11010011'
+          }
+        ],
+        mistakes: [
+          'Leaving out leading zeros. If the question says 8-bit, the answer must have exactly 8 digits, e.g. 00001101, not 1101.',
+          'Writing hex values of 10–15 as two digits (e.g. writing 1011 as “11” instead of “B”).',
+          'When converting to two’s complement, flipping the bits but forgetting to add 1, or adding 1 before flipping.'
+        ],
+        examTips: [
+          'Always show your working (place value headings, carries). Method marks are often available even if the final answer is wrong.',
+          'For a shift question, state the effect clearly, e.g. “a left shift of 3 places multiplies the value by 8”, and mention any bits lost.',
+          'When asked why hex is used, focus on humans: shorter, easier to read and remember, fewer errors when copying. Do not say hex uses less memory: the computer still stores binary.'
+        ]
+      },
+      {
+        id: '1.2', title: 'Text, sound and images',
+        objectives: [
+          'Explain how text is represented using a character set such as ASCII or Unicode',
+          'Compare ASCII and Unicode, including the number of characters each can represent and why Unicode was needed',
+          'Describe how sound is sampled and stored in binary',
+          'Explain how sample rate and sample resolution affect the accuracy and file size of a sound file',
+          'Describe how a bitmap image is stored as pixels in binary',
+          'Explain how image resolution and colour depth affect image quality and file size'
+        ],
+        notes: [
+          {
+            h: 'Character sets: representing text',
+            body: 'Every character you can type (letters, digits, punctuation, spaces, even emojis) is given a unique binary code. The full list of characters a computer recognises, together with their codes, is called a **character set**. When you press a key, the code for that character is stored, not a picture of the letter.\n\nIn ASCII, for example, `A` is 65, `B` is 66 and so on, while lower-case `a` is 97. Because the codes run in order, computers can sort text alphabetically by comparing the codes. Note that the digit character `5` is stored as a code (53 in ASCII), which is different from the number 5.'
+          },
+          {
+            h: 'ASCII versus Unicode',
+            body: '**ASCII** originally used **7 bits** per character, giving 2⁷ = **128** possible characters: English upper- and lower-case letters, digits, punctuation and some control codes. **Extended ASCII** uses 8 bits for 256 characters, adding some symbols and accented letters.\n\nThis is nowhere near enough for languages such as Chinese, Arabic, Hindi or Japanese. **Unicode** was created to represent the characters of almost **every language in the world**, plus symbols and emojis. It can use **up to 4 bytes (32 bits)** per character, so it can represent over a million different characters. The first 128 Unicode codes match ASCII, so ASCII text is still understood.\n\nThe trade-off: Unicode can represent far more characters, but text stored in it can take **more storage space** per character than ASCII.'
+          },
+          {
+            h: 'How sound is stored',
+            body: 'Sound in the real world is an **analogue** wave that changes continuously. A computer can only store separate, **discrete** values, so the sound must be **sampled**. At regular time intervals the amplitude (height) of the sound wave is measured, and each measurement is stored as a binary number.\n\nTwo settings control how well this works:\n\n- **Sample rate**: the number of samples taken **per second**, measured in hertz (Hz). A CD uses 44 100 Hz.\n- **Sample resolution** (bit depth): the number of **bits used to store each sample**. More bits means more possible amplitude values, so each measurement is more precise.\n\nIncreasing either one makes the digital sound a **closer match to the original** wave (better quality) but **increases the file size**, because more bits are stored for every second of audio.'
+          },
+          {
+            h: 'How images are stored',
+            body: 'A bitmap image is made of a grid of tiny coloured dots called **pixels** (picture elements). Each pixel’s colour is stored as a binary code.\n\n**Image resolution** is the number of pixels in the image, usually given as width × height (e.g. 1920 × 1080). More pixels means more detail and a sharper image, but a bigger file.\n\n**Colour depth** is the number of **bits used to store the colour of each pixel**. With a colour depth of n bits, 2ⁿ different colours are possible: 1 bit gives 2 colours (e.g. black and white), 8 bits gives 256, and 24 bits gives over 16.7 million. A higher colour depth gives more realistic colours and smoother shading, but again increases the file size.',
+            table: { head: ['Colour depth', 'Number of colours'], rows: [['1 bit', '2'], ['2 bits', '4'], ['4 bits', '16'], ['8 bits', '256'], ['24 bits', '16 777 216']] }
+          }
+        ],
+        keyTerms: [
+          ['Character set', 'A defined list of all the characters a computer can represent, each with its own unique binary code.'],
+          ['ASCII', 'A character set that uses 7 bits per character (128 characters), mainly covering English letters, digits and symbols; extended ASCII uses 8 bits.'],
+          ['Unicode', 'A character set that can use up to 4 bytes per character, able to represent characters from most of the world’s languages and emojis.'],
+          ['Sampling', 'Measuring the amplitude of an analogue sound wave at regular time intervals so it can be stored digitally.'],
+          ['Sample rate', 'The number of sound samples taken per second, measured in hertz (Hz).'],
+          ['Sample resolution', 'The number of bits used to store each sound sample (also called bit depth).'],
+          ['Pixel', 'The smallest single element of a bitmap image, with one colour stored as a binary value.'],
+          ['Image resolution', 'The number of pixels that make up an image, usually given as width × height.'],
+          ['Colour depth', 'The number of bits used to represent the colour of each pixel.']
+        ],
+        worked: [
+          {
+            q: 'An image uses a colour depth of 6 bits. How many different colours can each pixel be?',
+            steps: [
+              'With n bits, the number of different patterns is 2ⁿ.',
+              '2⁶ = 2 × 2 × 2 × 2 × 2 × 2 = 64.'
+            ],
+            answer: '64 different colours'
+          },
+          {
+            q: 'A musician increases the sample resolution of a recording from 8 bits to 16 bits. Explain two effects.',
+            steps: [
+              'With 8 bits each sample can be one of 2⁸ = 256 levels; with 16 bits it can be one of 65 536 levels.',
+              'More levels means each amplitude measurement is stored more precisely, so the recording is a more accurate copy of the original sound.',
+              'Each sample now takes twice as many bits, so the file size doubles (assuming the sample rate and length stay the same).'
+            ],
+            answer: 'Sound quality/accuracy improves, and the file size increases (doubles).'
+          }
+        ],
+        mistakes: [
+          'Confusing sample rate (how often samples are taken) with sample resolution (how many bits each sample uses).',
+          'Saying Unicode “uses less memory” than ASCII. It can represent more characters, but generally needs more bits per character.',
+          'Thinking resolution means the physical size of an image. It is the number of pixels.'
+        ],
+        examTips: [
+          'When asked about effects of increasing sample rate, resolution or colour depth, give BOTH sides: quality goes up AND file size goes up.',
+          'Use precise wording: “number of bits per pixel” for colour depth and “number of samples per second” for sample rate.'
+        ]
+      },
+      {
+        id: '1.3', title: 'Data storage and compression',
+        objectives: [
+          'State the units of data storage: bit, nibble, byte, KiB, MiB, GiB, TiB, PiB and EiB',
+          'Convert between data storage units using multiples of 1024',
+          'Calculate the file size of an image file and a sound file',
+          'Explain the purpose of compression and why it is needed',
+          'Describe lossy and lossless compression and give suitable uses for each',
+          'Describe how run-length encoding (RLE) compresses data and apply it to a simple example'
+        ],
+        notes: [
+          {
+            h: 'Units of data storage',
+            body: 'Data sizes are built up from bits. **4 bits = 1 nibble** and **8 bits = 1 byte**. After that, each unit is **1024 times** bigger than the one before, because 1024 = 2¹⁰ and computers work in powers of 2.\n\nThese “binary prefix” units are written with an **i** in the middle: kibibyte (KiB), mebibyte (MiB), gibibyte (GiB), tebibyte (TiB), pebibyte (PiB) and exbibyte (EiB). To go to a bigger unit, divide by 1024; to go to a smaller unit, multiply by 1024.',
+            table: { head: ['Unit', 'Equal to'], rows: [['1 nibble', '4 bits'], ['1 byte', '8 bits'], ['1 KiB', '1024 bytes'], ['1 MiB', '1024 KiB'], ['1 GiB', '1024 MiB'], ['1 TiB', '1024 GiB'], ['1 PiB', '1024 TiB'], ['1 EiB', '1024 PiB']] }
+          },
+          {
+            h: 'Calculating file sizes',
+            body: 'For a **bitmap image**:\n\n`file size (bits) = width in pixels × height in pixels × colour depth`\n\nFor a **sound file**:\n\n`file size (bits) = sample rate × sample resolution × length in seconds`\n\n(For stereo, multiply by 2 for the two channels.)\n\nBoth formulas give an answer in **bits**. Divide by 8 to get bytes, then by 1024 for KiB, then by 1024 again for MiB. Read the question carefully to see which unit is wanted, and show every step so you can still earn method marks if you make an arithmetic slip. Real files are slightly larger than this because they also store extra data such as the image dimensions in a header, but in the exam you use the formula.',
+            code: 'Image: 800 x 600 pixels, 8-bit colour depth\n800 x 600 x 8 = 3 840 000 bits\n3 840 000 / 8  = 480 000 bytes\n480 000 / 1024 = 468.75 KiB'
+          },
+          {
+            h: 'Why compress files?',
+            body: '**Compression** reduces the size of a file. Smaller files:\n\n- take up **less storage space** on a device or server;\n- are **quicker to transmit** over a network or upload/download, using **less bandwidth**;\n- allow web pages and streamed video or music to **load faster** with less buffering;\n- may be needed to fit within limits such as the maximum size of an email attachment.\n\nThere are two types of compression, **lossy** and **lossless**. The right choice depends on whether it matters if the file comes back exactly as it was.'
+          },
+          {
+            h: 'Lossy versus lossless compression',
+            body: '**Lossy compression** permanently removes data that is judged to be less important. The original file can **never be fully restored**. Examples: removing sounds outside the range of human hearing or quieter sounds masked by louder ones (as in MP3), reducing the colour depth or resolution of an image, or merging pixels of similar colour (as in JPEG). It gives a **much smaller file**, and the loss is often not noticeable to people, so it suits photos, music and video streaming.\n\n**Lossless compression** reduces the file size **without losing any data**, so the original can be **reconstructed exactly**. It works by finding patterns and repetition and storing them more efficiently. Files do not shrink as much. It is essential for **text documents, program code and executable files**, and for spreadsheets, where a single changed character could break the file or change its meaning.'
+          },
+          {
+            h: 'Run-length encoding (RLE)',
+            body: '**Run-length encoding** is a lossless method. It looks for **runs**: consecutive repeated values. Instead of storing each value separately, it stores **how many times the value repeats, followed by the value** itself.\n\nRLE works well on data with long runs, such as simple images with large blocks of one colour. It works badly on data with few repeats: if every value is different, RLE can make the file **bigger**, because each single value now needs a count as well.\n\nIn the example below, each run is stored as a count and a colour. 20 values become 8, and decompressing the data gives back exactly the original pattern.',
+            code: 'Original (20 values):\nW W W W W W B B B W W W W B B B B B B B\n\nRuns:  6 x W | 3 x B | 4 x W | 7 x B\n\nRLE (8 values):\n6 W 3 B 4 W 7 B'
+          }
+        ],
+        keyTerms: [
+          ['Nibble', 'A group of 4 bits (half a byte).'],
+          ['Byte', 'A group of 8 bits.'],
+          ['Kibibyte (KiB)', '1024 bytes.'],
+          ['Mebibyte (MiB)', '1024 kibibytes (1024 × 1024 bytes).'],
+          ['Compression', 'Reducing the size of a file so it uses less storage space and can be transmitted more quickly.'],
+          ['Lossy compression', 'Compression that permanently removes some data, so the original file cannot be reconstructed exactly.'],
+          ['Lossless compression', 'Compression that reduces file size without permanently losing any data, so the original can be restored exactly.'],
+          ['Run-length encoding (RLE)', 'A lossless compression method that replaces a run of identical values with a count and a single copy of the value.']
+        ],
+        worked: [
+          {
+            q: 'A 10-second mono sound clip is recorded with a sample rate of 8000 Hz and a sample resolution of 8 bits. Calculate the file size in KiB.',
+            steps: [
+              'File size in bits = sample rate × resolution × seconds.',
+              '8000 × 8 × 10 = 640 000 bits.',
+              'Convert to bytes: 640 000 ÷ 8 = 80 000 bytes.',
+              'Convert to KiB: 80 000 ÷ 1024 = 78.125 KiB.'
+            ],
+            answer: '78.125 KiB'
+          },
+          {
+            q: 'Use run-length encoding to compress the text AAAAABBBCCCCCCD. How many characters are saved?',
+            steps: [
+              'Identify the runs: AAAAA (5 × A), BBB (3 × B), CCCCCC (6 × C), D (1 × D).',
+              'Write each run as count then character: 5A 3B 6C 1D.',
+              'Compressed form: 5A3B6C1D, which is 8 characters.',
+              'Original length = 5 + 3 + 6 + 1 = 15 characters.',
+              'Saving = 15 − 8 = 7 characters.'
+            ],
+            answer: '5A3B6C1D, saving 7 characters'
+          },
+          {
+            q: 'How many 6 MiB photos can be stored on a 3 GiB memory card?',
+            steps: [
+              'Convert GiB to MiB: 3 × 1024 = 3072 MiB.',
+              'Divide by the size of one photo: 3072 ÷ 6 = 512.'
+            ],
+            answer: '512 photos'
+          }
+        ],
+        mistakes: [
+          'Forgetting to divide by 8 to turn bits into bytes, or dividing by 1000 instead of 1024.',
+          'Saying lossless compression “removes unnecessary data”. That is lossy. Lossless keeps all the data and stores repeated patterns more efficiently.',
+          'Suggesting lossy compression for a text document or program file, where losing data would change its meaning or stop it working.'
+        ],
+        examTips: [
+          'In a calculation question, write the formula first, then substitute the numbers. Method marks are given for correct working.',
+          'When choosing a compression type, justify it: e.g. “lossless, because the program must be restored exactly or it will not run”.'
+        ]
+      }
+    ],
+    questions: [
+      { sub: '1.1', q: 'What is denary 75 in 8-bit binary?', options: ['01001101', '10010110', '01010011', '01001011'], correct: 3, hint: 'Start with the 64 column and see what is left.', why: '75 = 64 + 8 + 2 + 1, giving 01001011. Option 10010110 is 150, which is 75 shifted left one place, and 01001101 is 77.' },
+      { sub: '1.1', q: 'What is the hexadecimal value of the binary number 11010110?', options: ['C6', 'D6', '6D', 'D5'], correct: 1, hint: 'Split it into two nibbles and convert each one separately.', why: '1101 = 13 = D and 0110 = 6, so the answer is D6. Writing 6D swaps the order of the nibbles; the left nibble always becomes the left hex digit.' },
+      { sub: '1.1', q: 'What is hexadecimal 2F in denary?', options: ['32', '215', '47', '45'], correct: 2, hint: 'The left digit is worth 16s. What is F?', why: '2 × 16 = 32 and F = 15, so 32 + 15 = 47. The answer 215 comes from wrongly treating it as “2” and “15” written side by side.' },
+      { sub: '1.1', q: 'Which of these is NOT a reason for using hexadecimal?', options: ['It is easier for humans to read than long binary numbers', 'It is less likely to be copied wrongly than binary', 'It converts easily to and from binary', 'It takes up less memory inside the computer than binary'], correct: 3, hint: 'Think about what the computer actually stores.', why: 'The computer always stores binary; hex is only a shorter way for people to write it, so it saves no memory. The other three are genuine benefits for humans.' },
+      { sub: '1.1', q: 'The 8-bit binary number 00011010 is shifted 2 places to the left. What is the effect on its value?', options: ['It is divided by 4', 'It is multiplied by 4', 'It is multiplied by 2', 'It is increased by 2'], correct: 1, hint: 'Each single place to the left has the same effect.', why: 'Each left shift multiplies by 2, so 2 places multiplies by 2 × 2 = 4 (26 becomes 104). “Multiplied by 2” is the effect of only one place.' },
+      { sub: '1.1', q: 'Two 8-bit binary numbers are added and the result needs 9 bits. What has happened?', options: ['A parity error', 'A logical shift', 'An overflow error', 'A rounding error'], correct: 2, hint: 'The result is too big for the register.', why: 'An overflow error occurs when a result exceeds the maximum value the register can hold (255 for 8 bits), so the ninth bit is lost. Parity errors relate to data transmission, not arithmetic.' },
+      { sub: '1.1', q: 'What is the range of values that can be stored in 8-bit two’s complement?', options: ['0 to 255', '−127 to +127', '−255 to +255', '−128 to +127'], correct: 3, hint: 'The left-most bit is worth −128.', why: 'The most negative value is 10000000 = −128 and the largest positive is 01111111 = +127. 0 to 255 is the range for unsigned 8-bit binary.' },
+      { sub: '1.1', q: 'What denary value does the 8-bit two’s complement number 11111110 represent?', options: ['−2', '254', '−126', '−1'], correct: 0, hint: 'Start at −128 and add the positive columns.', why: '−128 + 64 + 32 + 16 + 8 + 4 + 2 = −2. 254 is the value if you treat it as unsigned binary, ignoring that the left bit is negative.' },
+      { sub: '1.2', q: 'How many characters can be represented by standard 7-bit ASCII?', options: ['64', '128', '256', '65 536'], correct: 1, hint: 'Work out 2 to the power of the number of bits.', why: '2⁷ = 128. 256 is the number for 8-bit extended ASCII.' },
+      { sub: '1.2', q: 'Why was Unicode developed?', options: ['To use fewer bits per character than ASCII', 'To make text files load faster', 'To represent characters from many different languages and symbols', 'To encrypt text so it cannot be read'], correct: 2, hint: 'What could ASCII NOT do?', why: 'ASCII could only represent around 128–256 characters, mostly English. Unicode can represent the characters of most world languages and emojis. It usually uses more bits per character, not fewer.' },
+      { sub: '1.2', q: 'What is meant by the sample rate of a sound recording?', options: ['The number of bits used for each sample', 'The number of samples taken per second', 'The length of the recording in seconds', 'The volume of the sound'], correct: 1, hint: 'It is measured in hertz.', why: 'Sample rate is the number of samples per second (Hz). The number of bits per sample is the sample resolution, a common mix-up.' },
+      { sub: '1.2', q: 'The colour depth of an image is increased from 8 bits to 16 bits, with resolution unchanged. What happens?', options: ['More colours can be shown and the file size doubles', 'The image gains more pixels', 'Fewer colours can be shown but the file is smaller', 'The file size stays the same but quality improves'], correct: 0, hint: 'Colour depth is bits per pixel.', why: 'Each pixel now uses 16 bits instead of 8, so the file is twice as big, and 2¹⁶ colours are possible instead of 2⁸. The number of pixels is the resolution, which has not changed.' },
+      { sub: '1.3', q: 'How many bytes are in 1 KiB?', options: ['1000', '1024', '8', '1 048 576'], correct: 1, hint: 'Binary prefixes use powers of 2.', why: '1 KiB = 2¹⁰ = 1024 bytes. 1000 is the decimal kilobyte (kB); 1 048 576 is the number of bytes in 1 MiB.' },
+      { sub: '1.3', q: 'An image is 100 × 50 pixels with a colour depth of 4 bits. What is the file size in bytes?', options: ['20 000', '5000', '2500', '625'], correct: 2, hint: 'Width × height × colour depth gives bits.', why: '100 × 50 × 4 = 20 000 bits, and 20 000 ÷ 8 = 2500 bytes. 20 000 is the answer in bits, which forgets to divide by 8.' },
+      { sub: '1.3', q: 'Which type of file must be compressed using lossless compression?', options: ['A photo for a social media post', 'A song for streaming', 'A video clip for a website', 'A program’s executable file'], correct: 3, hint: 'Which one would stop working if even one bit changed?', why: 'An executable must be restored exactly or it will not run, so lossless is required. Photos, music and video are often compressed with lossy methods because small losses are not noticed.' },
+      { sub: '1.3', q: 'What is the run-length encoding of the data RRRRGGBBBBBB?', options: ['4R2G6B', 'R4G2B6R', '4R6B2G', '12RGB'], correct: 0, hint: 'Count each run in order, then write count then value.', why: 'There are 4 R, then 2 G, then 6 B, giving 4R2G6B. The order of the runs must be kept or the data cannot be decoded correctly, which is why 4R6B2G is wrong.' },
+      { sub: '1.3', q: 'Which statement about lossy compression is correct?', options: ['The original file can be restored exactly', 'It only works on text files', 'It permanently removes some data from the file', 'It always makes files bigger'], correct: 2, hint: 'The name gives a clue: something is lost.', why: 'Lossy compression permanently deletes data judged less important, so the original cannot be restored. Restoring the exact original is what lossless compression does.' }
+    ],
+    written: [
+      { sub: '1.1', q: 'Explain why hexadecimal is often used by computer scientists instead of binary. Give one example of where hexadecimal is used.', marks: 3, markScheme: ['Hex is shorter / uses fewer digits than binary', 'Easier for humans to read, understand or remember', 'Fewer errors are made when reading or copying it', 'Each hex digit maps directly to 4 bits, so it is easy to convert to binary', 'Example: MAC addresses / HTML colour codes / error codes / memory dumps / IPv6 addresses / assembly code'] },
+      { sub: '1.1', q: 'The binary number 10010100 is stored in an 8-bit register. (a) Show the result of a logical right shift of 2 places. (b) State the effect of this shift on the denary value.', marks: 3, markScheme: ['Result is 00100101', 'Two 0s are added at the left (most significant) end / the two right-most bits are lost', 'The value is divided by 4 (148 becomes 37)'] },
+      { sub: '1.2', q: 'Describe how a sound is converted into a digital file and explain how the sample rate affects the file.', marks: 4, markScheme: ['The amplitude (height) of the sound wave is measured', 'At regular / set time intervals (sampling)', 'Each measurement is converted to and stored as a binary value', 'Sample rate is the number of samples taken per second', 'Higher sample rate gives a more accurate representation of the original sound / better quality', 'Higher sample rate increases the file size'] },
+      { sub: '1.2', q: 'Explain the difference between the ASCII and Unicode character sets.', marks: 3, markScheme: ['ASCII uses 7 bits (8 bits for extended ASCII) per character', 'ASCII can represent only 128 (or 256) characters / mainly English characters', 'Unicode can use up to 4 bytes (32 bits) per character', 'Unicode can represent many more characters / most world languages / emojis', 'Unicode files may be larger than ASCII files for the same text'] },
+      { sub: '1.3', q: 'A photo is 2000 pixels wide and 1500 pixels high, with a colour depth of 24 bits. Calculate the file size in MiB. Show your working.', marks: 3, markScheme: ['2000 × 1500 × 24 = 72 000 000 bits', '72 000 000 ÷ 8 = 9 000 000 bytes', '9 000 000 ÷ 1024 ÷ 1024 ≈ 8.58 MiB (accept 8.6)'] },
+      { sub: '1.3', q: 'A company stores both its product photos and its customer database on a web server. Explain which type of compression should be used for each.', marks: 4, markScheme: ['Photos: lossy compression', 'Gives a much smaller file so pages load faster / less storage and bandwidth used', 'Small loss of quality is unlikely to be noticed by customers', 'Database: lossless compression', 'Data must be restored exactly / any lost data would make records incorrect or unusable'] }
+    ]
+  },
+  {
+    id: '2', paper: 1, emoji: '📡',
+    title: 'Data transmission',
+    subtitle: 'Packets, transmission methods, error checks and encryption',
+    summary: 'Data is constantly moving between devices, across cables, wireless links and the internet. This topic covers how data is split up and sent, how receivers spot errors that creep in on the way, and how encryption keeps it private.',
+    subtopics: [
+      {
+        id: '2.1', title: 'Types and methods of data transmission',
+        objectives: [
+          'Describe the structure of a data packet: header, payload and trailer, and what each part contains',
+          'Describe the process of packet switching, including the role of routers',
+          'Describe serial and parallel transmission and give advantages and disadvantages of each',
+          'Describe simplex, half-duplex and full-duplex transmission with examples',
+          'Explain why each transmission method suits a given situation',
+          'Describe the Universal Serial Bus (USB) and its benefits and drawbacks'
+        ],
+        notes: [
+          {
+            h: 'What is a packet?',
+            body: 'When a file is sent across a network it is not sent in one piece. It is broken into small, equal-sized units called **packets**. Each packet has three parts:\n\n- **Header**: the control information needed to deliver the packet. It holds the **destination IP address**, the **source (sender’s) IP address** and the **packet number**, which shows the packet’s position so the file can be put back together in the right order.\n- **Payload**: the **actual data** being carried, i.e. one chunk of the file.\n- **Trailer**: marks the **end of the packet** and holds **error-checking data**, such as a checksum or cyclic redundancy check (CRC) value, so the receiver can tell whether the packet was damaged.',
+            table: { head: ['Part', 'Contains'], rows: [['Header', 'Destination address, source address, packet number'], ['Payload', 'The data itself'], ['Trailer', 'End-of-packet marker, error-checking value (e.g. checksum)']] }
+          },
+          {
+            h: 'Packet switching',
+            body: 'In **packet switching**, the data is split into packets and **each packet is sent independently**. Devices called **routers** sit at junctions in the network. Each router reads the destination address in a packet’s header and decides where to send it next, choosing the best available route at that moment. Because traffic changes all the time, **packets from the same file may take different routes** and so may **arrive out of order**.\n\nAt the destination, the packets are **reassembled into the correct order using their packet numbers**. If a packet is missing or damaged, the receiver can ask for just that packet to be sent again.\n\n**Benefits**: packets can avoid busy or broken links; the network is shared efficiently; only lost packets need resending. **Drawbacks**: packets need reordering, which takes time; packets can be lost or delayed, which can be a problem for real-time uses such as video calls.'
+          },
+          {
+            h: 'Serial and parallel transmission',
+            body: '**Serial transmission** sends data **one bit at a time down a single wire** (channel). Bits arrive in exactly the order they were sent, so it is reliable over **long distances**, and it needs fewer wires, making cables cheaper. It can be slower for the same clock speed because only one bit moves at once. Example: USB cables, connections between computers.\n\n**Parallel transmission** sends **several bits at the same time, each on its own wire**, for example 8 bits along 8 wires. It is faster over **short distances**. However, over longer distances the bits can drift out of step and arrive at slightly different times. This is called **skewing**, and it can corrupt data. Parallel cables also need more wires so are more expensive. Example: internal buses inside a computer, between the CPU and memory.'
+          },
+          {
+            h: 'Simplex, half-duplex and full-duplex',
+            body: 'These describe the **direction** data can travel.\n\n- **Simplex**: data goes in **one direction only**. Example: a radio or TV broadcast, or a sensor sending readings to a computer.\n- **Half-duplex**: data can go in **both directions, but only one direction at a time**. Example: walkie-talkies, where one person must finish speaking before the other can reply.\n- **Full-duplex**: data goes in **both directions at the same time**. Example: a phone call, or a broadband connection that uploads and downloads at once.\n\nIn an exam answer you can combine the two ideas, e.g. “serial half-duplex” means one bit at a time on one wire, in both directions but not simultaneously.'
+          },
+          {
+            h: 'Universal Serial Bus (USB)',
+            body: '**USB** is an industry-standard interface for connecting devices such as keyboards, mice, printers, phones and flash drives to a computer. As its name says, it uses **serial** transmission.\n\n**Benefits**: it is a universal standard used by almost all devices; devices are **detected automatically** when plugged in and the correct **driver is loaded automatically**; it can **supply power** to devices and charge them; it is backward compatible with older versions; connectors are designed so they cannot be plugged in wrongly.\n\n**Drawbacks**: the **maximum cable length is short** (around 5 metres) before signals become unreliable; older USB versions have slower transfer rates; the amount of power supplied is limited, so larger devices need their own supply.'
+          }
+        ],
+        keyTerms: [
+          ['Packet', 'A small unit of data sent across a network, made of a header, payload and trailer.'],
+          ['Header', 'The part of a packet that holds the destination address, source address and packet number.'],
+          ['Payload', 'The part of a packet that holds the actual data being sent.'],
+          ['Trailer', 'The part of a packet that marks its end and holds error-checking data.'],
+          ['Packet switching', 'A method where data is split into packets that are sent independently, possibly by different routes, and reassembled in order at the destination.'],
+          ['Router', 'A device that reads the destination address of each packet and forwards it towards its destination.'],
+          ['Serial transmission', 'Sending data one bit at a time along a single wire.'],
+          ['Parallel transmission', 'Sending several bits at the same time along several wires.'],
+          ['Skewing', 'When bits sent in parallel arrive at slightly different times, which can corrupt the data.'],
+          ['Full-duplex', 'Data can be sent in both directions at the same time.']
+        ],
+        worked: [
+          {
+            q: 'A school sends a 3 MiB video to a parent using packet switching. Describe what happens to the video from sending to receiving.',
+            steps: [
+              'The video is broken into many small packets.',
+              'Each packet is given a header with the destination address, the source address and a packet number, and a trailer with error-checking data.',
+              'Each packet is sent independently; routers read each header and forward it along the best available route, so packets may take different routes.',
+              'Packets may arrive out of order; the receiving device uses the packet numbers to put them back in the correct order.',
+              'If a packet is missing or corrupted, the receiver requests that it is sent again.'
+            ],
+            answer: 'Split into numbered packets → sent separately by routers on possibly different routes → reordered using packet numbers → missing packets re-requested.'
+          },
+          {
+            q: 'Choose the most suitable data transmission method for connecting a printer 20 metres away from a computer, and explain why.',
+            steps: [
+              'Distance is 20 m, which is long for a cable.',
+              'Parallel transmission would risk skewing over this distance, so serial is better.',
+              'The printer needs to receive print jobs and send back status messages (e.g. “out of paper”), but not necessarily at the same time.'
+            ],
+            answer: 'Serial, half-duplex: serial avoids skewing over the longer distance, and half-duplex allows data to travel both ways.'
+          }
+        ],
+        mistakes: [
+          'Saying the header contains “the data”. The data is in the payload; the header contains addresses and the packet number.',
+          'Saying parallel is always faster. Over long distances skewing makes it unreliable, so serial is used.',
+          'Mixing up half-duplex (both ways, one at a time) and full-duplex (both ways at once).'
+        ],
+        examTips: [
+          'For packet contents, name specific items: “destination IP address”, “packet number”. Vague answers like “information about the packet” rarely score.',
+          'When justifying a transmission method, link it to the scenario: distance, need for two-way communication, speed required.'
+        ]
+      },
+      {
+        id: '2.2', title: 'Methods of error detection',
+        objectives: [
+          'Explain why it is necessary to check data for errors after transmission',
+          'Describe how interference can cause data loss, data gain and data change',
+          'Describe and use parity checks (odd and even), including parity bytes and parity blocks to locate an error',
+          'Describe how a checksum and an echo check work',
+          'Describe how a check digit detects data entry errors, with examples such as ISBNs and barcodes',
+          'Describe how automatic repeat query (ARQ) uses acknowledgements and timeouts'
+        ],
+        notes: [
+          {
+            h: 'Why errors happen',
+            body: 'When data travels through a cable or through the air, it can be affected by **interference**, for example electrical noise from nearby equipment, lightning, poor connections or weak wireless signals. This can cause:\n\n- **data loss**: some bits never arrive;\n- **data gain**: extra bits appear that were not sent;\n- **data change**: bits are flipped, so a 0 becomes a 1 or vice versa.\n\nEven one wrong bit can change a number, corrupt a file or stop a program working. So receiving devices use **error detection** methods to check the data is the same as what was sent and ask for it to be sent again if not. Errors can also happen when **humans type in data**, which is what check digits are designed to catch.'
+          },
+          {
+            h: 'Parity checks',
+            body: 'With a **parity check**, sender and receiver agree on **even** or **odd** parity. One bit of each byte (often the left-most) is used as a **parity bit**. The sender sets it so the total number of 1s in the byte is even (even parity) or odd (odd parity). The receiver counts the 1s in each byte; if the count does not match the agreed parity, an error has occurred.\n\nExample, even parity, data `1011001` has four 1s → parity bit 0 → byte sent is `01011001`.\n\n**Limitation**: if **two bits** are flipped, the count of 1s stays even (or odd), so the error is **not detected**. A simple parity check also cannot show **which** bit is wrong.'
+          },
+          {
+            h: 'Parity blocks: finding the wrong bit',
+            body: 'To find the exact error, several bytes are sent together as a **block**. As well as a parity bit on each byte (a row check), an extra **parity byte** is added at the end. Each bit of the parity byte is a parity bit for one **column** of the block.\n\nThe receiver checks every row and every column. The **row** with the wrong parity and the **column** with the wrong parity cross at the bit that is wrong. The receiver can then correct it by flipping that bit.\n\nIn this even-parity block, byte 3 has five 1s (odd) and column 5 has three 1s (odd), so the error is the bit in byte 3, column 5. It should be a 0.',
+            table: { head: ['', '1 (P)', '2', '3', '4', '5', '6', '7', '8'], rows: [['Byte 1', '1', '0', '1', '1', '0', '1', '0', '0'], ['Byte 2', '0', '1', '0', '1', '0', '1', '0', '1'], ['Byte 3', '1', '1', '1', '0', '1', '0', '0', '1'], ['Byte 4', '0', '0', '0', '1', '1', '1', '1', '0'], ['Parity byte', '0', '0', '0', '1', '1', '1', '1', '0']] }
+          },
+          {
+            h: 'Checksums and echo checks',
+            body: 'A **checksum** is a value calculated from the data in a block using an agreed algorithm (for example, adding up the byte values). The sender calculates the checksum and sends it with the data. The receiver uses the **same algorithm** to recalculate the checksum from the data it received. If the two checksums **match**, the data is assumed to be correct; if they **differ**, an error has occurred and the data is requested again.\n\nIn an **echo check**, the receiver **sends a copy of the data it received back to the sender**. The sender compares the returned copy with the original. If they are different, the data is sent again. The weakness is that you cannot tell whether the error happened on the way there or on the way back, and it doubles the amount of data sent.'
+          },
+          {
+            h: 'Check digits',
+            body: 'A **check digit** is an extra digit added to the end of a number such as a product barcode or an **ISBN** (book number). It is **calculated from the other digits** using a set formula. When the number is entered or scanned, the computer recalculates the check digit from the other digits and compares it with the one entered. If they differ, the number has been entered wrongly.\n\nCheck digits catch **data entry errors**: one digit typed wrongly, two digits **swapped** (transposition), digits missed out or extra digits added.\n\nFor ISBN-13 (and EAN-13 barcodes), each of the first 12 digits is multiplied by a weight that alternates **1, 3, 1, 3…**; the results are added up; the check digit is the number you must add to that total to reach the next multiple of 10.'
+          },
+          {
+            h: 'Automatic repeat query (ARQ)',
+            body: '**ARQ** is a protocol that combines error detection with automatic resending.\n\n1. The sender transmits the data and starts a **timer**.\n2. The receiver checks the data for errors (e.g. with a checksum or parity check).\n3. If there is no error, the receiver sends back a **positive acknowledgement**. If there is an error, it sends a **negative acknowledgement** (or no acknowledgement) to request the data again.\n4. If the sender receives a negative acknowledgement, or **no acknowledgement arrives before the timeout** runs out, it **resends** the data.\n5. This repeats until the data is received correctly or a set number of attempts has been made.\n\nThe **timeout** is the fixed length of time the sender waits for an acknowledgement before resending.'
+          }
+        ],
+        keyTerms: [
+          ['Interference', 'Disruption to a signal, e.g. electrical noise, that can cause bits to be lost, gained or changed.'],
+          ['Parity bit', 'An extra bit added to a byte so that the total number of 1s is even (even parity) or odd (odd parity).'],
+          ['Parity byte', 'An extra byte sent with a block of data where each bit is the parity bit for one column, used to locate errors.'],
+          ['Checksum', 'A value calculated from a block of data by an agreed algorithm, sent with the data and recalculated by the receiver to check for errors.'],
+          ['Echo check', 'Error detection where the receiver sends the data back to the sender, which compares it with the original.'],
+          ['Check digit', 'A digit calculated from the other digits of a number and added to it, used to detect data entry errors.'],
+          ['Transposition error', 'A data entry error where two digits are swapped, e.g. 1243 instead of 1234.'],
+          ['ARQ', 'Automatic repeat query: an error-control method using acknowledgements and timeouts to resend data automatically.'],
+          ['Acknowledgement', 'A message sent by the receiver to the sender to confirm data was received correctly (positive) or with errors (negative).'],
+          ['Timeout', 'The set length of time a sender waits for an acknowledgement before resending the data.']
+        ],
+        worked: [
+          {
+            q: 'Using even parity, what should the parity bit be for the 7-bit data 1100101? Write the full byte with the parity bit on the left.',
+            steps: [
+              'Count the 1s in 1100101: 1, 1, 0, 0, 1, 0, 1 → four 1s.',
+              'Four is already even, so the parity bit must be 0 to keep the total even.',
+              'Place the parity bit on the left.'
+            ],
+            answer: 'Parity bit 0; byte sent is 01100101'
+          },
+          {
+            q: 'Calculate the check digit for the ISBN that begins 978-0-306-40615.',
+            steps: [
+              'Digits: 9 7 8 0 3 0 6 4 0 6 1 5. Weights: 1 3 1 3 1 3 1 3 1 3 1 3.',
+              'Products: 9, 21, 8, 0, 3, 0, 6, 12, 0, 18, 1, 15.',
+              'Total = 9 + 21 + 8 + 0 + 3 + 0 + 6 + 12 + 0 + 18 + 1 + 15 = 93.',
+              '93 ÷ 10 leaves a remainder of 3.',
+              'Check digit = 10 − 3 = 7 (if the remainder were 0, the check digit would be 0).'
+            ],
+            answer: '7, giving the full ISBN 978-0-306-40615-7'
+          },
+          {
+            q: 'A receiver gets the even-parity block shown in the notes (Byte 3 = 11101001). Identify and correct the error.',
+            steps: [
+              'Check each row: bytes 1, 2 and 4 each have four 1s (even). Byte 3 has 1+1+1+0+1+0+0+1 = five 1s (odd) → error in byte 3.',
+              'Check each column including the parity byte: column 5 contains 0, 0, 1, 1, 1 → three 1s (odd) → error in column 5.',
+              'The error is where byte 3 and column 5 meet.',
+              'That bit is 1; flip it to 0.'
+            ],
+            answer: 'Byte 3 should be 11100001'
+          }
+        ],
+        mistakes: [
+          'Claiming a parity check can detect every error. It misses an even number of flipped bits, e.g. two bits changed.',
+          'Confusing check digits (catch typing/scanning errors at data entry) with checksums (catch transmission errors).',
+          'Describing ARQ without mentioning the timeout or the acknowledgement. These are the key marks.'
+        ],
+        examTips: [
+          'For any error check, describe both sides: what the sender does, and what the receiver does to compare.',
+          'For checksums, say the receiver uses the SAME algorithm to recalculate, then compares the two values.'
+        ]
+      },
+      {
+        id: '2.3', title: 'Encryption',
+        objectives: [
+          'Explain why data is encrypted before it is transmitted',
+          'Define plaintext, ciphertext, encryption key and encryption algorithm',
+          'Describe how symmetric encryption works and its main weakness',
+          'Describe how asymmetric encryption uses a public key and a private key',
+          'Compare symmetric and asymmetric encryption'
+        ],
+        notes: [
+          {
+            h: 'Why encrypt data?',
+            body: 'Data sent over a network can be **intercepted**. A hacker could capture packets as they travel, for example on an unsecured public Wi-Fi network. Encryption **does not stop data being intercepted**, but it scrambles the data so that if it is intercepted it **cannot be understood** without the key.\n\n**Encryption** turns **plaintext** (readable data) into **ciphertext** (scrambled, meaningless data) using an **encryption algorithm** and a **key**. **Decryption** reverses this, turning the ciphertext back into plaintext. Encryption is used to protect sensitive data such as passwords, bank details, medical records and private messages, both while it is being sent and while it is stored.'
+          },
+          {
+            h: 'Symmetric encryption',
+            body: 'In **symmetric encryption**, the **same key is used to encrypt and to decrypt** the data. The sender encrypts the message with the key, sends the ciphertext, and the receiver decrypts it with an identical copy of the key.\n\nIt is fast and simple, but it has a big weakness: **the key has to be shared** with the receiver. If the key is sent over the network and is intercepted, the hacker can decrypt every message encrypted with it. Keeping the key secret while sharing it is known as the key distribution problem. Modern keys are very long (e.g. 256 bits), so guessing them by trying every possible key would take an impractically long time.'
+          },
+          {
+            h: 'Asymmetric encryption',
+            body: '**Asymmetric encryption** uses **two different but mathematically linked keys**:\n\n- a **public key**, which can be given to anyone and is used to **encrypt** data;\n- a **private key**, which is kept secret by its owner and is the only key that can **decrypt** data encrypted with the matching public key.\n\nIf Ana wants to send Ben a secret message, Ben sends Ana his **public key**. Ana encrypts the message with Ben’s public key and sends it. Only Ben’s **private key** can decrypt it, and that key never leaves Ben’s device. So even if a hacker intercepts the public key and the message, they cannot read it.\n\nAsymmetric encryption solves the key-sharing problem, but it is slower than symmetric encryption, so in practice it is often used to share a symmetric key safely.'
+          }
+        ],
+        keyTerms: [
+          ['Encryption', 'Scrambling data using an algorithm and a key so that it cannot be understood if intercepted.'],
+          ['Plaintext', 'The original, readable data before encryption.'],
+          ['Ciphertext', 'Data after it has been encrypted, which is meaningless without the key.'],
+          ['Symmetric encryption', 'Encryption where the same key is used to encrypt and decrypt data.'],
+          ['Asymmetric encryption', 'Encryption that uses a public key to encrypt and a matching private key to decrypt.'],
+          ['Public key', 'A key that is shared openly and used to encrypt data for its owner.'],
+          ['Private key', 'A key kept secret by its owner and used to decrypt data encrypted with the matching public key.']
+        ],
+        worked: [
+          {
+            q: 'Mia wants to send her bank details securely to an online shop using asymmetric encryption. Describe the steps.',
+            steps: [
+              'The shop has a key pair: a public key and a private key.',
+              'The shop sends its public key to Mia’s computer (anyone may have it).',
+              'Mia’s computer uses the shop’s public key to encrypt her bank details, producing ciphertext.',
+              'The ciphertext is sent across the internet. If intercepted, it is meaningless.',
+              'The shop uses its private key, which has never been shared, to decrypt the ciphertext back into plaintext.'
+            ],
+            answer: 'Encrypt with the shop’s public key; only the shop’s private key can decrypt it.'
+          }
+        ],
+        mistakes: [
+          'Saying encryption stops data being intercepted. It does not; it makes intercepted data unreadable.',
+          'Getting the keys the wrong way round: data for someone is encrypted with THEIR public key and decrypted with THEIR private key.'
+        ],
+        examTips: [
+          'Use the terms plaintext, ciphertext, key and algorithm. Mark schemes reward precise vocabulary.',
+          'When comparing symmetric and asymmetric, the key point is: one shared key vs a public/private key pair where the private key is never shared.'
+        ]
+      }
+    ],
+    questions: [
+      { sub: '2.1', q: 'Which part of a data packet contains the packet number?', options: ['Payload', 'Trailer', 'Checksum', 'Header'], correct: 3, hint: 'Think about which part holds the delivery and ordering information.', why: 'The header holds the destination address, source address and packet number. The trailer holds error-checking data and marks the end of the packet.' },
+      { sub: '2.1', q: 'Why might packets from the same file arrive out of order?', options: ['Each packet may take a different route through the network', 'Routers deliberately shuffle packets for security', 'The payload is encrypted', 'Packets are always sent in reverse order'], correct: 0, hint: 'Routers decide the route for each packet separately.', why: 'In packet switching each packet travels independently, and routers choose the best route at that moment, so some packets take longer routes. Packets are not shuffled deliberately.' },
+      { sub: '2.1', q: 'What is held in the trailer of a packet?', options: ['The source IP address', 'Error-checking data and an end-of-packet marker', 'The actual data being sent', 'The packet number'], correct: 1, hint: 'It comes at the end of the packet.', why: 'The trailer marks the end of the packet and contains an error-checking value such as a checksum or CRC. The actual data is the payload.' },
+      { sub: '2.1', q: 'Which transmission method is most likely to suffer from skewing?', options: ['Serial over a short distance', 'Simplex', 'Serial over a long distance', 'Parallel over a long distance'], correct: 3, hint: 'Skewing happens when bits sent together arrive at different times.', why: 'Parallel transmission sends bits at the same time on separate wires; over long distances they drift out of step. Serial sends one bit at a time so cannot skew.' },
+      { sub: '2.1', q: 'A walkie-talkie lets users talk in both directions, but only one person can speak at a time. Which method is this?', options: ['Simplex', 'Half-duplex', 'Full-duplex', 'Parallel'], correct: 1, hint: 'Both ways, but not simultaneously.', why: 'Half-duplex allows data in both directions but only one direction at a time. Full-duplex would let both people talk at once, like a phone call.' },
+      { sub: '2.1', q: 'Which is a drawback of USB?', options: ['Devices must have drivers installed manually', 'It can only send data in parallel', 'The maximum cable length is quite short', 'It cannot supply power to devices'], correct: 2, hint: 'Think about distance.', why: 'USB cables are limited to a few metres before signals become unreliable. USB detects devices and loads drivers automatically, uses serial transmission, and can supply power.' },
+      { sub: '2.2', q: 'Using odd parity, which byte has been received with an error?', options: ['10110100', '11100000', '01111111', '00000001'], correct: 0, hint: 'Count the 1s in each byte. Odd parity needs an odd number.', why: '10110100 has four 1s, which is even, so it fails an odd parity check. 11100000 has three, 01111111 has seven and 00000001 has one: all odd and so pass.' },
+      { sub: '2.2', q: 'Which error would a parity check NOT detect?', options: ['One bit changed from 0 to 1', 'One bit changed from 1 to 0', 'Two bits changed in the same byte', 'A single bit lost from a byte'], correct: 2, hint: 'Think about what two flips do to the count of 1s.', why: 'Changing two bits keeps the number of 1s even (or odd), so the parity still looks correct. Any single bit change alters the parity and is detected.' },
+      { sub: '2.2', q: 'How does a receiver use a checksum?', options: ['It sends the data back to the sender to compare', 'It recalculates the checksum from the received data and compares it with the one sent', 'It counts the number of 1s in each byte', 'It checks the last digit of a barcode'], correct: 1, hint: 'The same algorithm is used at both ends.', why: 'The receiver recalculates the checksum using the same algorithm and compares it to the transmitted value. Sending data back is an echo check; counting 1s is a parity check.' },
+      { sub: '2.2', q: 'What is the main weakness of an echo check?', options: ['It cannot detect any errors', 'It only works with odd parity', 'The data may become corrupted on its way back, so the source of the error is unclear', 'It needs a check digit'], correct: 2, hint: 'Data travels twice.', why: 'The echoed copy can itself be damaged on the return trip, so a mismatch does not show whether the original transmission was faulty. It also doubles the data sent.' },
+      { sub: '2.2', q: 'A shop assistant types a product code as 5014 instead of 5104. What kind of error is this, and what can detect it?', options: ['Transposition error, detected by a check digit', 'Transmission error, detected by an echo check', 'Overflow error, detected by a parity check', 'Interference, detected by ARQ'], correct: 0, hint: 'Two digits have swapped places during typing.', why: 'Swapping digits is a transposition error made during data entry, which check digits are designed to catch. Echo checks and ARQ deal with transmission errors, not typing mistakes.' },
+      { sub: '2.2', q: 'In ARQ, what happens if the sender receives no acknowledgement before the timeout?', options: ['The data is deleted', 'The sender resends the data', 'The receiver sends a check digit', 'The connection becomes full-duplex'], correct: 1, hint: 'The “R” in ARQ stands for repeat.', why: 'If no acknowledgement arrives within the timeout, the sender assumes the data was lost or corrupted and automatically resends it.' },
+      { sub: '2.2', q: 'For ISBN-13 check digits, what weights are applied to the first 12 digits?', options: ['All 1', '1, 2, 3, … 12', '3, 3, 3, …', '1, 3, 1, 3, … alternating'], correct: 3, hint: 'Two different weights take turns.', why: 'ISBN-13 and EAN-13 multiply the digits by alternating weights of 1 and 3, add the products, and use the remainder when divided by 10 to work out the check digit.' },
+      { sub: '2.3', q: 'In symmetric encryption, which key is used to decrypt the data?', options: ['The same key that was used to encrypt it', 'The receiver’s public key', 'A private key that never leaves the sender', 'No key is needed'], correct: 0, hint: 'Symmetric means the same on both sides.', why: 'Symmetric encryption uses one shared key for both encrypting and decrypting. Public/private key pairs are used in asymmetric encryption.' },
+      { sub: '2.3', q: 'Raj wants to send Lucy an encrypted message using asymmetric encryption. Which key should Raj use to encrypt it?', options: ['Raj’s private key', 'Lucy’s private key', 'Lucy’s public key', 'Raj’s public key'], correct: 2, hint: 'Only Lucy should be able to read it.', why: 'Raj encrypts with Lucy’s public key so that only Lucy’s private key, which only she has, can decrypt it. Raj cannot have Lucy’s private key; it is never shared.' },
+      { sub: '2.3', q: 'What does encryption do if data is intercepted?', options: ['It stops the data being intercepted', 'It makes the data meaningless without the key', 'It deletes the data automatically', 'It sends an alert to the sender'], correct: 1, hint: 'Encryption cannot prevent interception.', why: 'Encryption turns the data into ciphertext, which cannot be understood without the correct key. It does not stop the interception itself.' }
+    ],
+    written: [
+      { sub: '2.1', q: 'Describe the structure of a data packet.', marks: 4, markScheme: ['A packet has a header, a payload and a trailer', 'Header contains the destination (IP) address', 'Header contains the source / sender’s (IP) address', 'Header contains the packet number (to allow reassembly in order)', 'Payload contains the actual data being sent', 'Trailer marks the end of the packet', 'Trailer contains an error-checking value, e.g. checksum / CRC'] },
+      { sub: '2.1', q: 'Explain why serial transmission is used rather than parallel transmission to connect devices over long distances.', marks: 3, markScheme: ['Serial sends one bit at a time on a single wire', 'So bits arrive in the order they were sent / no skewing', 'Parallel bits can arrive at different times over long distances (skewing), corrupting data', 'Serial needs fewer wires so cabling is cheaper', 'Less interference between wires (crosstalk) with serial'] },
+      { sub: '2.2', q: 'Describe how automatic repeat query (ARQ) is used to make sure data is received correctly.', marks: 5, markScheme: ['The receiver checks the received data for errors (e.g. using a checksum / parity)', 'If no error is found, the receiver sends a positive acknowledgement to the sender', 'If an error is found, a negative acknowledgement is sent / data is requested again', 'The sender starts a timer (timeout) when data is sent', 'If no acknowledgement is received before the timeout, the data is resent', 'The process repeats until the data is received correctly / a set number of attempts is reached'] },
+      { sub: '2.2', q: 'Explain how a check digit is used to find errors in a product code entered at a shop till.', marks: 4, markScheme: ['The check digit is calculated from the other digits using an algorithm, and stored as part of the code', 'When the code is entered, the check digit is recalculated from the other digits', 'The recalculated check digit is compared with the one entered', 'If they do not match, an error has been made and the code must be re-entered', 'Detects errors such as an incorrect digit, transposed digits, or omitted/extra digits'] },
+      { sub: '2.3', q: 'Compare symmetric and asymmetric encryption.', marks: 4, markScheme: ['Symmetric uses the same key to encrypt and decrypt', 'Symmetric key must be shared with the receiver, so it could be intercepted', 'Asymmetric uses two different keys: a public key and a private key', 'Public key is used to encrypt; matching private key is used to decrypt', 'The private key is never transmitted, so it is more secure', 'Asymmetric is slower / more processing than symmetric'] }
+    ]
+  },
+  {
+    id: '3', paper: 1, emoji: '🖥️',
+    title: 'Hardware',
+    subtitle: 'CPU, input/output devices, storage and network hardware',
+    summary: 'Hardware is the physical equipment of a computer system. This topic explains how the CPU runs instructions, how common input, output and storage devices work, and the hardware that connects computers to networks.',
+    subtopics: [
+      {
+        id: '3.1', title: 'Computer architecture',
+        objectives: [
+          'Describe the role of the CPU in processing instructions and data',
+          'Describe the von Neumann architecture and the stored program concept',
+          'Describe the purpose of the ALU, CU, registers (PC, MAR, MDR, CIR, ACC) and the address, data and control buses',
+          'Describe each step of the fetch–decode–execute cycle',
+          'Explain how the number of cores, the size of cache and the clock speed affect CPU performance',
+          'Explain what an instruction set is',
+          'Describe what an embedded system is and give examples'
+        ],
+        notes: [
+          {
+            h: 'The CPU and von Neumann architecture',
+            body: 'The **central processing unit (CPU)** is the part of the computer that **processes instructions and data**. It fetches each instruction of a program, works out what it means and carries it out, which keeps the whole system running. Many modern devices contain a **microprocessor**: a CPU built on a single integrated circuit (chip).\n\nMost computers follow the **von Neumann architecture**. Its key idea is the **stored program concept**: **program instructions and the data they use are both stored together in the same main memory (RAM)**. The CPU fetches instructions one at a time from memory and executes them in sequence. Inside the CPU are the **arithmetic logic unit (ALU)**, the **control unit (CU)** and a set of **registers**, and the CPU is connected to memory by **buses**.'
+          },
+          {
+            h: 'Components inside the CPU',
+            body: 'The CPU contains a small number of components, each with a specific job. The **ALU** and **CU** do the processing and control, while the **registers** are tiny, very fast storage locations that hold the addresses, instructions and data being worked on right now. Learn the full names as well as the abbreviations, because exam questions often use either form.',
+            table: { head: ['Component', 'Role'], rows: [
+              ['Arithmetic logic unit (ALU)', 'Carries out calculations (e.g. addition) and logical operations (e.g. comparisons, AND/OR)'],
+              ['Control unit (CU)', 'Decodes instructions and sends control signals to manage the flow of data and coordinate the other components'],
+              ['Program counter (PC)', 'Holds the address of the next instruction to be fetched'],
+              ['Memory address register (MAR)', 'Holds the address of the memory location currently being read from or written to'],
+              ['Memory data register (MDR)', 'Holds the data or instruction just fetched from memory, or data waiting to be written to memory'],
+              ['Current instruction register (CIR)', 'Holds the instruction currently being decoded and executed'],
+              ['Accumulator (ACC)', 'Holds the result of calculations carried out by the ALU']
+            ] }
+          },
+          {
+            h: 'Buses',
+            body: 'A **bus** is a set of parallel wires that carries signals between the CPU, memory and input/output devices.\n\n- The **address bus** carries **memory addresses** from the CPU to memory. It is **one-way (unidirectional)**: only the CPU sends addresses.\n- The **data bus** carries **data and instructions** between the CPU and memory or I/O devices. It is **two-way (bidirectional)** because data is both read and written.\n- The **control bus** carries **control signals** from the control unit, such as **read**, **write** and clock timing signals, and can also carry signals back, such as interrupts. It is **bidirectional**.\n\nThe width of the address bus decides how many memory locations can be addressed; the width of the data bus decides how many bits can be moved at once.'
+          },
+          {
+            h: 'The fetch–decode–execute cycle',
+            body: 'The CPU repeats this cycle billions of times a second for every instruction.\n\n**Fetch**\n1. The address held in the **PC** is copied to the **MAR** (sent along the address bus).\n2. The **PC is incremented** by 1 so it points to the next instruction.\n3. The **CU** sends a **read** signal along the control bus. The instruction stored at the address in the MAR is sent along the **data bus** and placed in the **MDR**.\n4. The instruction is copied from the **MDR to the CIR**.\n\n**Decode**\n5. The **CU decodes** the instruction in the CIR to work out what operation is needed and what data it uses.\n\n**Execute**\n6. The instruction is carried out. The CU sends signals to the relevant parts; if a calculation is needed the **ALU** performs it and the result is stored in the **ACC**. Then the cycle starts again.'
+          },
+          {
+            h: 'Performance: cores, cache and clock speed',
+            body: '**Clock speed** is the number of fetch–decode–execute cycles the CPU can carry out per second, measured in hertz (3.2 GHz = 3.2 billion cycles per second). A higher clock speed means more instructions per second, but also more heat; overclocking can make a system unstable.\n\n**Cores**: each core is an independent processing unit that can run its own fetch–decode–execute cycle. More cores mean more instructions can be processed **at the same time**. Doubling the cores does not double the speed, because software may not be written to use several cores, and cores spend time communicating with each other.\n\n**Cache** is very fast memory inside or close to the CPU that stores **frequently used instructions and data**. Fetching from cache is much quicker than fetching from RAM, so a larger cache usually improves performance, although the benefit levels off.'
+          },
+          {
+            h: 'Instruction sets and embedded systems',
+            body: 'An **instruction set** is the **complete list of commands (operations) that a particular CPU can understand and carry out**, such as load, add, compare and jump, each with its own binary code (opcode). Programs must be translated into machine code from that instruction set before the CPU can run them, which is why software built for one type of processor may not run on another.\n\nAn **embedded system** is a **computer system built into a larger device to perform one dedicated function**. It usually uses a microprocessor or microcontroller with its program stored in firmware, and it is often small, cheap, low-power and reliable. Examples: washing machines, microwave ovens, central heating controllers, traffic lights, car engine management and anti-lock braking systems, security alarms and smart thermostats. A general-purpose computer such as a laptop is **not** an embedded system because it can run many different programs.'
+          }
+        ],
+        keyTerms: [
+          ['CPU', 'The central processing unit: the component that fetches, decodes and executes instructions and processes data.'],
+          ['Von Neumann architecture', 'A computer design in which program instructions and data are stored together in the same memory.'],
+          ['ALU', 'Arithmetic logic unit: performs arithmetic calculations and logical operations.'],
+          ['Control unit', 'Decodes instructions and sends control signals to coordinate the CPU and other components.'],
+          ['Program counter (PC)', 'Register that holds the address of the next instruction to be fetched.'],
+          ['MAR', 'Memory address register: holds the address of the memory location to be read from or written to.'],
+          ['MDR', 'Memory data register: holds the data or instruction fetched from, or about to be written to, memory.'],
+          ['Cache', 'Small, very fast memory in or near the CPU that stores frequently used data and instructions.'],
+          ['Instruction set', 'The full list of machine code operations that a particular CPU can execute.'],
+          ['Embedded system', 'A computer system within a larger device that performs one dedicated function.']
+        ],
+        worked: [
+          {
+            q: 'The PC contains 150. Describe what happens during the fetch stage.',
+            steps: [
+              'The value 150 is copied from the PC to the MAR via the address bus.',
+              'The PC is incremented to 151, ready for the next instruction.',
+              'The CU sends a read signal on the control bus.',
+              'The instruction stored at memory address 150 is sent along the data bus to the MDR.',
+              'The instruction is copied from the MDR into the CIR, ready to be decoded.'
+            ],
+            answer: 'PC (150) → MAR; PC becomes 151; instruction at 150 → MDR → CIR.'
+          },
+          {
+            q: 'A laptop is upgraded from a 2-core to a 4-core processor with the same clock speed. Explain why it may not run twice as fast.',
+            steps: [
+              'Four cores can each run instructions at the same time, so in theory twice as much work can be done.',
+              'But a program only benefits if it is written to split its work across several cores.',
+              'Cores also need time to communicate and coordinate, which reduces the gain.'
+            ],
+            answer: 'Performance may improve, but not double, because software may not use all cores and coordination between cores adds overhead.'
+          }
+        ],
+        mistakes: [
+          'Saying the PC holds “the current instruction”. It holds the ADDRESS of the NEXT instruction; the CIR holds the current instruction.',
+          'Mixing up the MAR (an address) and the MDR (the data/instruction at that address).',
+          'Describing the address bus as two-way. Only the CPU sends addresses, so it is one-way.'
+        ],
+        examTips: [
+          'When describing the fetch stage, name each register and bus in the correct order. Each correct step is usually worth a mark.',
+          'For performance questions, explain WHY: e.g. “more cache means more data can be fetched from fast cache instead of slower RAM”.'
+        ]
+      },
+      {
+        id: '3.2', title: 'Input and output devices',
+        objectives: [
+          'Describe how common input devices work: barcode scanner, QR code scanner, digital camera, keyboard, microphone, optical mouse and 2D/3D scanners',
+          'Describe how resistive, capacitive and infra-red touch screens work',
+          'Describe how common output devices work: actuators, DLP and LCD projectors, inkjet, laser and 3D printers, LED and LCD screens, speakers',
+          'Identify the type of sensor suitable for a given use',
+          'Explain why a particular device is suitable for a given situation'
+        ],
+        notes: [
+          {
+            h: 'Input devices: scanners and cameras',
+            body: '**Barcode scanner**: a light (often a laser or red LED) shines across the barcode. The **dark bars reflect less light** than the white spaces. A sensor detects the pattern of reflected light, which is converted into an electrical signal and then a binary number (the product code).\n\n**QR code scanner**: usually a camera captures an image of the 2D code. Software finds the three large **position squares** in the corners to orient the image, then reads the pattern of black and white squares as binary data, which can hold far more information than a barcode, such as a web address.\n\n**Digital camera**: light passes through the lens onto a **sensor made of millions of tiny light-sensitive cells** (CCD or CMOS). Each cell produces an electrical charge depending on the light’s intensity; an analogue-to-digital converter turns these into binary values for each pixel.\n\n**2D scanner**: a document lies on glass; a bright light moves across it and the **reflected light** is captured by a sensor and converted into a digital image. **3D scanner**: lasers or structured light scan the object **from many angles**, measuring distances to points on its surface to build a digital 3D model.'
+          },
+          {
+            h: 'Input devices: keyboard, microphone and mouse',
+            body: '**Keyboard**: each key sits over a grid of circuits (a key matrix). Pressing a key **completes a circuit** at a particular point. The keyboard’s processor works out which key was pressed and sends the matching **character code** (e.g. ASCII or Unicode) to the computer.\n\n**Microphone**: sound waves make a thin **diaphragm vibrate**. In a dynamic microphone, the diaphragm moves a coil within a magnetic field, producing a varying electrical current, an **analogue** signal. An **analogue-to-digital converter (ADC)** samples this signal so it can be stored as binary.\n\n**Optical mouse**: an **LED shines light** onto the surface below. A small **camera sensor takes hundreds of images every second**. A processor compares each image with the last to work out the **direction and distance** moved, and the pointer moves to match. It has no moving ball, so it does not clog with dirt, but it can struggle on glass or very shiny surfaces.'
+          },
+          {
+            h: 'Touch screens',
+            body: '**Resistive**: two flexible layers, each with a conductive coating, are separated by a tiny gap. **Pressing** the screen pushes the layers together so they touch, completing a circuit; the change in voltage tells the device where the touch was. It works with a gloved finger or stylus and is cheap, but needs pressure, is less clear and usually does not support multi-touch.\n\n**Capacitive**: a glass screen has a transparent layer that **stores an electrical charge**. A bare finger conducts electricity, so touching the screen **draws some charge away** at that point; sensors measure the change to calculate the position. It is very responsive, clear and supports **multi-touch** (e.g. pinch to zoom), but does not work with ordinary gloves.\n\n**Infra-red**: **infra-red LEDs and sensors around the edges** create an invisible grid of light beams across the screen. A finger or object **breaks the beams**, and the sensors that lose the signal give the coordinates. Works with any object, including gloves, and suits large screens, but can be triggered accidentally.'
+          },
+          {
+            h: 'Output devices: printers and actuators',
+            body: '**Inkjet printer**: a print head moves across the paper, firing **tiny droplets of liquid ink** through nozzles. Droplets are forced out either by heating the ink to form a bubble (thermal) or by a **piezoelectric crystal** that vibrates. Good for photos and small runs; cheap to buy but ink is expensive per page.\n\n**Laser printer**: a **rotating drum is given an electrical charge**. A laser beam scans the drum, **removing charge** where the page should stay blank, so the charged image of the page remains. Powdered **toner** sticks to the charged areas, is transferred to the paper, and is **fused** in place by heated rollers. Fast and economical for large volumes.\n\n**3D printer**: builds a **solid object layer by layer** (additive manufacturing) from a digital CAD design, e.g. by melting plastic filament through a heated nozzle or hardening liquid resin with light.\n\n**Actuator**: converts an electrical signal into **physical movement**. Examples: motors, valves, pumps, solenoids and pistons, used in control systems to open windows, turn on sprinklers and so on.'
+          },
+          {
+            h: 'Output devices: screens, projectors and speakers',
+            body: '**LCD screen**: each pixel contains **liquid crystals** with red, green and blue filters. The crystals do not produce light themselves; a **backlight** (now usually LEDs) shines through them, and an electric current **twists the crystals to block or allow light** through, creating the image.\n\n**LED screen**: each pixel is made of tiny **light-emitting diodes** that produce their own red, green and blue light, so no backlight is needed. Used for large outdoor displays; bright and energy efficient.\n\n**DLP projector**: light is shone onto a chip covered with **millions of microscopic mirrors**, one per pixel. Each mirror tilts towards or away from the light source thousands of times a second to make pixels light or dark; a **colour wheel** adds colour. **LCD projector**: a bright lamp’s light is split into red, green and blue, each passing through its own **LCD panel**; the three images are combined by a prism and projected through a lens.\n\n**Speaker**: a digital signal is converted to analogue by a **digital-to-analogue converter (DAC)** and amplified. The varying current flows through a **coil in a magnetic field**, making it move and **vibrate a cone**, which creates sound waves.'
+          },
+          {
+            h: 'Sensors',
+            body: 'A **sensor** is an input device that **measures a physical property** of its surroundings and sends the reading to a computer or microprocessor. Many sensors produce analogue signals that must be converted by an **analogue-to-digital converter (ADC)** before they can be processed. A sensor only takes readings; it never makes decisions. Learn what each one measures and a typical use, because exam questions often ask you to choose the right sensor for a scenario.',
+            table: { head: ['Sensor', 'Measures', 'Example use'], rows: [
+              ['Acoustic', 'Sound levels', 'Detecting breaking glass in a burglar alarm'],
+              ['Accelerometer', 'Acceleration / tilt / movement', 'Rotating a phone screen; airbag crash detection'],
+              ['Flow', 'Rate of flow of a liquid or gas', 'Monitoring water in pipes'],
+              ['Gas', 'Level of a particular gas', 'Carbon monoxide alarm; CO₂ in a greenhouse'],
+              ['Humidity', 'Water vapour in the air', 'Greenhouse or weather station'],
+              ['Infra-red', 'Infra-red radiation (heat / movement)', 'Motion detection in alarms; automatic doors'],
+              ['Level', 'Height of a liquid or material in a container', 'Fuel or water tank level'],
+              ['Light', 'Light intensity', 'Automatic street lights'],
+              ['Magnetic field', 'Changes in a magnetic field', 'Phone compass; detecting cars at traffic lights'],
+              ['Moisture', 'Water content of a material such as soil', 'Automatic garden watering'],
+              ['pH', 'Acidity / alkalinity', 'Soil or fish-tank monitoring'],
+              ['Pressure', 'Force or pressure applied', 'Tyre pressure; pressure mat in an alarm'],
+              ['Proximity', 'How close an object is, without contact', 'Car parking sensors'],
+              ['Temperature', 'Heat / temperature', 'Central heating; oven control']
+            ] }
+          }
+        ],
+        keyTerms: [
+          ['Input device', 'Hardware that sends data into a computer, e.g. a keyboard or scanner.'],
+          ['Output device', 'Hardware that presents or acts on data from a computer, e.g. a printer or speaker.'],
+          ['Sensor', 'An input device that measures a physical property of the environment, such as temperature or light.'],
+          ['Actuator', 'An output device that converts an electrical signal into physical movement, e.g. a motor or valve.'],
+          ['Analogue-to-digital converter (ADC)', 'Converts a continuous analogue signal into discrete digital (binary) values.'],
+          ['Digital-to-analogue converter (DAC)', 'Converts digital data into an analogue signal, e.g. to drive a speaker.'],
+          ['Capacitive touch screen', 'A touch screen that detects the position of a touch from the change in electrical charge caused by a conductive finger.'],
+          ['Resistive touch screen', 'A touch screen that detects a touch when pressure pushes two conductive layers together, completing a circuit.'],
+          ['Toner', 'Fine powder used by a laser printer that sticks to charged areas of the drum and is fused onto paper.']
+        ],
+        worked: [
+          {
+            q: 'A hospital wants touch screens that nurses can use while wearing medical gloves. Which type should it choose? Explain why.',
+            steps: [
+              'Capacitive screens need a conductive bare finger, so they will not respond through ordinary gloves → unsuitable.',
+              'Resistive screens respond to pressure, so they work with gloves; infra-red screens respond to anything that breaks the beams, so they also work with gloves.',
+              'Infra-red gives a clearer image and does not need pressure; resistive is cheaper.'
+            ],
+            answer: 'Resistive or infra-red, because both detect a gloved touch (pressure / breaking IR beams), whereas capacitive needs bare skin to change the charge.'
+          },
+          {
+            q: 'Describe how a laser printer produces a printed page.',
+            steps: [
+              'The drum is given a (positive) electrical charge.',
+              'A laser beam scans the drum and removes the charge from the areas that should be blank, leaving a charged image of the page.',
+              'The drum rotates past the toner, which sticks only to the charged areas.',
+              'The paper is given a charge and the toner is transferred from the drum to the paper.',
+              'The paper passes through heated rollers (fuser), which melt the toner onto the paper.',
+              'The charge is removed from the drum ready for the next page.'
+            ],
+            answer: 'Charge drum → laser removes charge → toner sticks to charged areas → toner transferred to paper → fused by heat.'
+          }
+        ],
+        mistakes: [
+          'Saying a sensor “controls” something. Sensors only take readings; the microprocessor makes decisions and actuators act.',
+          'Saying an LCD screen produces its own light. LCDs need a backlight; LED screens produce their own light.',
+          'Choosing a capacitive screen for a situation where users wear gloves.'
+        ],
+        examTips: [
+          'For “describe how X works”, give the sequence: what happens first, what is detected/produced, and how it becomes digital data or an output.',
+          'In sensor questions, name the specific sensor (e.g. “moisture sensor”, not just “a sensor”) and link it to what it measures.'
+        ]
+      },
+      {
+        id: '3.3', title: 'Data storage',
+        objectives: [
+          'Explain the difference between primary and secondary storage',
+          'Describe the role and characteristics of RAM and ROM',
+          'Describe how magnetic, optical and solid-state storage work, with examples',
+          'Compare storage types in terms of speed, capacity, cost, durability and portability',
+          'Describe how virtual memory is created and used',
+          'Explain what cloud storage is and give its advantages and disadvantages'
+        ],
+        notes: [
+          {
+            h: 'Primary storage: RAM and ROM',
+            body: '**Primary storage** is memory the **CPU can access directly**. There are two types.\n\n**RAM (random access memory)** stores the **data, programs and parts of the operating system currently in use**. It can be **read from and written to**, and it is **volatile**: its contents are lost when the power is turned off. More RAM lets more programs and data be held at once, which improves performance.\n\n**ROM (read-only memory)** is **non-volatile**, so its contents are kept without power, and it can only be **read**, not changed in normal use. It stores the **start-up instructions** (the bootstrap / firmware such as the BIOS) that the computer needs when it is switched on to check the hardware and load the operating system.',
+            table: { head: ['', 'RAM', 'ROM'], rows: [['Volatile?', 'Yes, loses data without power', 'No, keeps data without power'], ['Read/write?', 'Read and write', 'Read only'], ['Stores', 'Programs and data in use', 'Start-up (boot) instructions'], ['Size', 'Usually several GiB', 'Small']] }
+          },
+          {
+            h: 'Secondary storage: magnetic',
+            body: '**Secondary storage** is **non-volatile** and stores data and programs **permanently**, until they are deleted. The CPU cannot access it directly; data is first loaded into RAM.\n\nA **magnetic hard disk drive (HDD)** contains **platters** coated in a magnetic material, spinning at high speed (e.g. 7200 revolutions per minute). A **read/write head** on a moving arm floats just above each surface. To **write**, the head **magnetises tiny areas** of the surface in one of two directions, representing 1 or 0. To **read**, the head detects the direction of magnetisation of each area.\n\nHDDs offer **large capacity at a low cost per GiB** and are durable for repeated writing, but they have **moving parts**, so they are slower to access data, use more power, make noise and can be damaged if dropped while running. Magnetic tape works on the same principle and is used for large backups.'
+          },
+          {
+            h: 'Secondary storage: optical',
+            body: '**Optical storage** includes **CDs, DVDs and Blu-ray discs**. Data is stored on a single **spiral track** running from the centre of the disc outwards.\n\nTo **write** data, a laser burns the surface to create **pits** (low areas), leaving **lands** (flat areas) in between. To **read** data, a lower-power laser is shone on the spinning disc. **Lands reflect** the light back to a sensor, while **pits scatter** it; the change in reflection is interpreted as binary 1s and 0s.\n\nBlu-ray uses a **blue-violet laser** with a shorter wavelength than the red laser of DVDs, so the pits can be smaller and packed closer, giving much higher capacity. Optical discs are cheap and portable, but they have **low capacity** compared with HDDs and SSDs, slow access speeds, and can be **scratched**. They are now mainly used for distributing films, games and music.'
+          },
+          {
+            h: 'Secondary storage: solid state',
+            body: '**Solid-state storage** includes **solid-state drives (SSDs)**, USB flash drives and SD memory cards. It uses **flash memory**, made of huge numbers of **transistors** arranged in a grid (NAND or NOR technology).\n\nEach transistor has a **control gate** and a **floating gate**. To store data, a voltage forces electrons onto the floating gate, where they become **trapped** even when the power is off. Whether electrons are trapped or not represents a 0 or a 1.\n\nBecause there are **no moving parts**, solid-state storage is **very fast to access**, silent, uses **little power**, produces little heat, is **light** and is **resistant to knocks**. This makes it ideal for laptops, phones and tablets. Drawbacks: a **higher cost per GiB** than HDDs, and each cell can only be written a limited number of times before it wears out.'
+          },
+          {
+            h: 'Virtual memory',
+            body: 'When **RAM is full**, the operating system can use part of **secondary storage (HDD or SSD) as an extension of RAM**. This area is called **virtual memory**.\n\nData and program sections **not currently needed** are moved out of RAM into virtual memory to free space. When they are needed again, they are **swapped back into RAM**, and something else is moved out. This lets the computer run more programs, or larger programs, than physical RAM alone would allow, so it does not crash or refuse to open them.\n\nHowever, secondary storage is **much slower than RAM**, so relying on virtual memory slows the computer down. If the system spends more time swapping data back and forth than doing useful work, this is called **disk thrashing**. Adding more RAM reduces the need for virtual memory.'
+          },
+          {
+            h: 'Cloud storage',
+            body: '**Cloud storage** means storing data on **remote servers owned by a third party**, accessed **over the internet**, rather than on your own device. The servers are kept in large data centres, and data is usually copied onto several servers so it is not lost if one fails.\n\n**Advantages**: files can be **accessed from any device, anywhere** with an internet connection; easy to **share and collaborate**; storage space can be increased as needed without buying hardware; the provider handles **backups, maintenance and security**.\n\n**Disadvantages**: you **need an internet connection** to access files, and access is slow on a poor connection; there are **security and privacy concerns** because data is held by someone else and could be hacked; you rely on the provider staying in business and keeping its service running; there may be **ongoing subscription costs**; and large uploads/downloads use a lot of bandwidth.'
+          }
+        ],
+        keyTerms: [
+          ['Primary storage', 'Memory that the CPU can access directly, i.e. RAM and ROM.'],
+          ['Secondary storage', 'Non-volatile storage used to keep data and programs permanently, e.g. HDD, SSD or optical disc.'],
+          ['Volatile', 'Describes memory that loses its contents when the power is turned off.'],
+          ['RAM', 'Volatile, read/write primary memory that holds the programs and data currently in use.'],
+          ['ROM', 'Non-volatile, read-only primary memory that holds the start-up instructions.'],
+          ['Magnetic storage', 'Storage that records data by magnetising tiny areas of a surface in one of two directions, e.g. an HDD.'],
+          ['Optical storage', 'Storage that uses a laser to read and write data as pits and lands on a disc, e.g. DVD.'],
+          ['Solid-state storage', 'Storage with no moving parts that uses flash memory transistors to trap electrons, e.g. an SSD.'],
+          ['Virtual memory', 'An area of secondary storage used as an extension of RAM when RAM is full.'],
+          ['Cloud storage', 'Storage on remote servers, owned by a third party, accessed via the internet.']
+        ],
+        worked: [
+          {
+            q: 'A photographer wants storage for their laptop, which they carry to outdoor shoots. Recommend a type of secondary storage and justify it.',
+            steps: [
+              'The laptop is carried around, so the storage may be knocked or dropped: solid state has no moving parts and is more durable than an HDD.',
+              'A laptop runs on battery: solid state uses less power.',
+              'Photos are large files: solid state gives fast read/write access, so images open and save quickly.',
+              'Drawback to mention: higher cost per GiB than an HDD.'
+            ],
+            answer: 'Solid-state (SSD): durable with no moving parts, low power use, fast access and light, though more expensive per GiB.'
+          }
+        ],
+        mistakes: [
+          'Saying ROM stores “the operating system”. In a typical PC, ROM stores the start-up instructions that LOAD the OS from secondary storage.',
+          'Saying virtual memory is “extra RAM”. It is part of secondary storage used AS IF it were RAM, and it is much slower.',
+          'Describing optical storage as magnetic, or saying SSDs have a read/write head.'
+        ],
+        examTips: [
+          'When justifying a storage choice, link features to the scenario (portable → durable, no moving parts; huge archive → HDD low cost per GiB).',
+          'For RAM vs ROM, always give volatility, read/write ability and what each stores.'
+        ]
+      },
+      {
+        id: '3.4', title: 'Network hardware',
+        objectives: [
+          'Describe the purpose of a network interface card (NIC)',
+          'Describe what a MAC address is and its structure (manufacturer code and serial code)',
+          'Describe what an IP address is and compare IPv4 and IPv6 formats',
+          'Explain the difference between static and dynamic IP addresses',
+          'Describe the role of a router in a network'
+        ],
+        notes: [
+          {
+            h: 'Network interface card and MAC address',
+            body: 'A **network interface card (NIC)** is the hardware that allows a device to **connect to a network**, either through a cable or wirelessly. Today it is usually built into the motherboard rather than being a separate card.\n\nEvery NIC is given a unique **media access control (MAC) address** by the manufacturer when it is made. The MAC address **identifies the device** on a network. It is **48 bits** long and is usually written as **12 hexadecimal digits in six pairs**, separated by colons or hyphens.\n\nThe **first half** (first 6 hex digits) is the **manufacturer code**, identifying the company that made the NIC. The **second half** (last 6 hex digits) is the **serial code**, unique to that device. MAC addresses are normally fixed and do not change.',
+            code: 'MAC address:  00 : 1A : 2B : 3C : 4D : 5E\n              \\__________/   \\__________/\n              manufacturer   serial code\n                  code'
+          },
+          {
+            h: 'IP addresses: IPv4 and IPv6',
+            body: 'An **internet protocol (IP) address** identifies a device **on a network or the internet**, so that data can be sent to the right place. Unlike a MAC address, it is assigned by the network the device connects to and can change.\n\n**IPv4** addresses are **32 bits** long, written as **four denary numbers from 0 to 255 separated by full stops**, e.g. `192.168.1.24`. This allows about 4.3 billion addresses, which is **not enough** for all the devices in the world today.\n\n**IPv6** addresses are **128 bits** long, written as **eight groups of four hexadecimal digits separated by colons**, e.g. `2001:0db8:85a3:0000:0000:8a2e:0370:7334`. This provides a vastly larger number of addresses, so every device can have its own.',
+            table: { head: ['', 'IPv4', 'IPv6'], rows: [['Length', '32 bits', '128 bits'], ['Format', '4 denary numbers (0–255), separated by .', '8 groups of 4 hex digits, separated by :'], ['Example', '192.168.1.24', '2001:0db8:85a3:0000:0000:8a2e:0370:7334']] }
+          },
+          {
+            h: 'Static and dynamic IP addresses',
+            body: 'A **dynamic IP address** is **assigned automatically each time a device connects** to a network, usually by a DHCP server (often built into the router). It can be **different each time** the device connects. This makes good use of a limited pool of addresses, because addresses are reused when devices disconnect, and it needs no manual setup.\n\nA **static IP address** is **permanently assigned** to a device and **does not change**. Static addresses are used where other devices must always be able to find the device at the same address, such as a **web server**, an email server or a network printer. They are more reliable for remote access, but must be set up manually, may cost extra from an internet service provider, and because they never change they can be easier for hackers to target.'
+          },
+          {
+            h: 'The role of a router',
+            body: 'A **router** connects **networks together**, for example a home or school local area network (LAN) to the internet.\n\nWhen a **data packet** arrives, the router **reads the destination IP address** in its header. It uses a **routing table** to decide the best next step, then **forwards the packet** either to the correct device on the local network or on to the next router towards its destination on another network.\n\nA home router often has other jobs too: it **assigns dynamic IP addresses** to devices on the LAN, provides **Wi-Fi** as a wireless access point, and usually includes a **firewall**. To the outside internet, the devices on a home network share the router’s public IP address.'
+          }
+        ],
+        keyTerms: [
+          ['NIC', 'Network interface card: hardware that lets a device connect to a network.'],
+          ['MAC address', 'A unique 48-bit address given to a NIC by its manufacturer, written as 12 hex digits; made of a manufacturer code and a serial code.'],
+          ['IP address', 'An address used to identify a device on a network or the internet so data can be delivered to it.'],
+          ['IPv4', 'A 32-bit IP address written as four denary numbers from 0 to 255 separated by full stops.'],
+          ['IPv6', 'A 128-bit IP address written as eight groups of four hex digits separated by colons.'],
+          ['Static IP address', 'An IP address that is permanently assigned to a device and does not change.'],
+          ['Dynamic IP address', 'An IP address assigned automatically each time a device connects, which may change.'],
+          ['Router', 'A device that receives packets, reads their destination IP addresses and forwards them towards their destination, connecting networks together.']
+        ],
+        worked: [
+          {
+            q: 'State whether each address is a MAC address, an IPv4 address or an IPv6 address: (a) 172.16.254.1  (b) A4:5E:60:E8:1B:7F  (c) fe80:0000:0000:0000:0202:b3ff:fe1e:8329',
+            steps: [
+              '(a) Four denary numbers, each 0–255, separated by full stops → IPv4.',
+              '(b) Six pairs of hex digits (12 digits, 48 bits) separated by colons → MAC address.',
+              '(c) Eight groups of four hex digits separated by colons (128 bits) → IPv6.'
+            ],
+            answer: '(a) IPv4, (b) MAC address, (c) IPv6'
+          }
+        ],
+        mistakes: [
+          'Confusing MAC and IP addresses: MAC is fixed by the manufacturer and identifies the NIC; IP is assigned by the network and can change.',
+          'Writing IPv6 as denary numbers or IPv4 as hex.',
+          'Saying a router “stores websites”. It forwards packets; it does not host web pages.'
+        ],
+        examTips: [
+          'When describing a router, mention the destination IP address and forwarding packets. These are key marking points.',
+          'Learn the exact sizes: MAC 48 bits, IPv4 32 bits, IPv6 128 bits.'
+        ]
+      }
+    ],
+    questions: [
+      { sub: '3.1', q: 'Which register holds the address of the next instruction to be fetched?', options: ['MAR', 'CIR', 'Program counter (PC)', 'Accumulator (ACC)'], correct: 2, hint: 'It “counts” through the program.', why: 'The PC holds the address of the next instruction. The MAR holds the address currently being accessed, which is copied FROM the PC during fetch.' },
+      { sub: '3.1', q: 'What is the key idea of the von Neumann architecture?', options: ['Instructions and data are stored in the same memory', 'The CPU has no registers', 'Data is stored in the cloud', 'Every program runs on its own processor'], correct: 0, hint: 'It is also called the stored program concept.', why: 'In the von Neumann model, programs and the data they use are both stored in main memory and fetched by the CPU. It does not remove registers or require separate processors.' },
+      { sub: '3.1', q: 'Which bus is unidirectional?', options: ['Data bus', 'Control bus', 'All buses are bidirectional', 'Address bus'], correct: 3, hint: 'Which bus only ever carries information away from the CPU?', why: 'The address bus only carries addresses from the CPU to memory. The data bus and control bus carry signals in both directions.' },
+      { sub: '3.1', q: 'During the fetch stage, what happens immediately after the address in the PC is copied to the MAR?', options: ['The instruction is decoded', 'The PC is incremented', 'The ALU performs a calculation', 'The result is stored in the ACC'], correct: 1, hint: 'The PC needs to get ready for the next instruction.', why: 'After copying its address to the MAR, the PC is incremented so it points to the next instruction. Decoding and executing come later in the cycle.' },
+      { sub: '3.1', q: 'Why does increasing the size of cache usually improve CPU performance?', options: ['It increases the clock speed', 'It adds extra cores', 'More frequently used data and instructions can be accessed from fast memory instead of RAM', 'It makes RAM non-volatile'], correct: 2, hint: 'Compare how fast cache is with RAM.', why: 'Cache is much faster than RAM, so storing more frequently used items in it reduces slower RAM accesses. It does not change the clock speed or number of cores.' },
+      { sub: '3.1', q: 'Which of these is an example of an embedded system?', options: ['A desktop PC', 'A microwave oven controller', 'A laptop', 'A web server'], correct: 1, hint: 'Look for a device with one dedicated job.', why: 'A microwave’s controller performs one dedicated task inside a larger device. PCs, laptops and servers are general-purpose computers that run many programs.' },
+      { sub: '3.2', q: 'Which type of touch screen works by detecting a change in electrical charge caused by a finger?', options: ['Resistive', 'Infra-red', 'Pressure', 'Capacitive'], correct: 3, hint: 'It does not work with ordinary gloves.', why: 'Capacitive screens store charge, and a conductive finger draws some away at the touch point. Resistive screens detect pressure joining two layers.' },
+      { sub: '3.2', q: 'How does a barcode scanner tell the difference between the bars and the spaces?', options: ['Dark bars reflect less light than white spaces', 'The bars are magnetic', 'The bars are raised and are felt by the scanner', 'The bars give off heat'], correct: 0, hint: 'It shines light at the code.', why: 'Light is shone onto the barcode; dark bars absorb more and reflect less light, and the sensor reads the pattern of reflected light as binary.' },
+      { sub: '3.2', q: 'In a DLP projector, what creates each pixel of the image?', options: ['A liquid crystal cell', 'A tiny tilting mirror', 'A drop of ink', 'A spinning platter'], correct: 1, hint: 'DLP chips contain millions of microscopic parts that move.', why: 'A DLP chip has millions of micromirrors that tilt towards or away from the light to make each pixel light or dark. Liquid crystal panels are used in LCD projectors.' },
+      { sub: '3.2', q: 'Which output device converts an electrical signal into physical movement, such as opening a valve?', options: ['Sensor', 'Speaker', 'Actuator', 'Microphone'], correct: 2, hint: 'It “acts” on the physical world.', why: 'An actuator (e.g. a motor or valve) produces movement from an electrical signal. A sensor is an input device that takes readings.' },
+      { sub: '3.2', q: 'Which sensor would be most suitable for automatically turning on street lights at dusk?', options: ['Temperature', 'Pressure', 'Proximity', 'Light'], correct: 3, hint: 'What changes at dusk?', why: 'A light sensor measures light intensity, so the system can switch the lights on when it falls below a set level. A temperature sensor would not reliably indicate darkness.' },
+      { sub: '3.3', q: 'Which statement about RAM is correct?', options: ['It is volatile and stores programs currently in use', 'It is non-volatile and stores the start-up instructions', 'It is read-only', 'It is a type of secondary storage'], correct: 0, hint: 'What happens to RAM when the computer is turned off?', why: 'RAM loses its contents without power and holds the data and programs currently in use. Non-volatile storage of start-up instructions describes ROM.' },
+      { sub: '3.3', q: 'How is data read from an optical disc?', options: ['A head detects magnetised areas', 'Electrons are trapped in floating gates', 'A laser is reflected differently by pits and lands', 'The disc is scanned with a barcode reader'], correct: 2, hint: 'Optical means it uses light.', why: 'A laser shines on the disc; lands reflect light back while pits scatter it, and the changes are read as binary. Magnetised areas describe an HDD; floating gates describe flash memory.' },
+      { sub: '3.3', q: 'Why is solid-state storage well suited to smartphones?', options: ['It has a very low cost per GiB compared with HDDs', 'It has no moving parts, so it is durable and uses little power', 'It stores data using magnetism', 'It is volatile'], correct: 1, hint: 'Phones get dropped and run on batteries.', why: 'With no moving parts, solid-state storage is shock-resistant, compact, fast and low-power. It is actually MORE expensive per GiB than an HDD.' },
+      { sub: '3.3', q: 'What is virtual memory?', options: ['Extra RAM chips added to a computer', 'Memory inside the CPU', 'Storage on a remote server', 'Part of secondary storage used as an extension of RAM when RAM is full'], correct: 3, hint: 'It is not real RAM.', why: 'Virtual memory uses part of the HDD or SSD to hold data swapped out of a full RAM. It is slower than real RAM. Storage on remote servers is cloud storage.' },
+      { sub: '3.4', q: 'Which of these is a valid IPv4 address?', options: ['192.168.0.300', '10.0.45.211', '2001:db8::1', '00:1A:2B:3C:4D:5E'], correct: 1, hint: 'Each of the four numbers must be between 0 and 255.', why: '10.0.45.211 has four denary numbers, all between 0 and 255. 192.168.0.300 is invalid because 300 is more than 255; 2001:db8::1 is IPv6; the last is a MAC address.' },
+      { sub: '3.4', q: 'What does the first half of a MAC address identify?', options: ['The manufacturer of the NIC', 'The country of the device', 'The network the device is connected to', 'The IP address of the router'], correct: 0, hint: 'MAC addresses are set when the NIC is made.', why: 'The first six hex digits are the manufacturer code; the last six are the device’s serial code. MAC addresses say nothing about the network or the country.' },
+      { sub: '3.4', q: 'What does a router do when it receives a data packet?', options: ['Converts it from analogue to digital', 'Stores it permanently', 'Reads the destination IP address and forwards it towards its destination', 'Encrypts the payload with a private key'], correct: 2, hint: 'Think about the word “route”.', why: 'A router uses the destination IP address in the packet header to decide where to forward it next. It does not store packets permanently or encrypt them.' }
+    ],
+    written: [
+      { sub: '3.1', q: 'Describe the stages of the fetch–decode–execute cycle.', marks: 6, markScheme: ['Address of next instruction is copied from the PC to the MAR', 'Using the address bus', 'PC is incremented', 'Instruction at the address in the MAR is fetched from memory into the MDR', 'Using the data bus (with a read signal on the control bus)', 'Instruction is copied from the MDR to the CIR', 'Control unit decodes the instruction (in the CIR)', 'Instruction is executed / ALU carries out any calculation and result may be stored in the ACC'] },
+      { sub: '3.1', q: 'Explain what is meant by an embedded system. Give two examples.', marks: 4, markScheme: ['A computer system built into a larger device / mechanical or electrical system', 'Performs a dedicated / single / specific function', 'Uses a microprocessor or microcontroller, with program usually in firmware', 'Example 1, e.g. washing machine / microwave / traffic lights', 'Example 2, e.g. central heating controller / car engine management / security alarm'] },
+      { sub: '3.2', q: 'Describe how a capacitive touch screen detects where a user has touched it.', marks: 3, markScheme: ['Screen has a (transparent) layer that stores / holds an electrical charge', 'When a finger touches the screen, some charge is drawn / transferred to the finger (finger is conductive)', 'Sensors (e.g. at the corners) detect the change in charge', 'The position of the touch is calculated from these measurements'] },
+      { sub: '3.2', q: 'A smart greenhouse uses sensors. Identify three suitable sensors and state what each would be used for.', marks: 3, markScheme: ['Temperature sensor – to check the greenhouse is warm enough / control heater or windows', 'Moisture sensor – to check soil moisture / control watering', 'Light sensor – to control artificial lighting / blinds', 'Humidity sensor – to monitor water vapour in the air / control misting or ventilation', 'Gas sensor – to monitor carbon dioxide level', 'pH sensor – to check soil acidity'] },
+      { sub: '3.3', q: 'Explain how virtual memory is used when a computer runs out of RAM, and give one drawback.', marks: 4, markScheme: ['When RAM is full, part of secondary storage is used as an extension of RAM', 'Data / pages not currently needed are moved from RAM into virtual memory', 'They are swapped back into RAM when needed', 'Lets more / larger programs run without crashing', 'Drawback: secondary storage is slower than RAM, so performance decreases / disk thrashing may occur'] },
+      { sub: '3.4', q: 'Explain the differences between a MAC address and an IP address.', marks: 4, markScheme: ['MAC address is assigned by the manufacturer / to the NIC', 'MAC address is normally fixed / does not change', 'MAC address is 48 bits, written in hexadecimal', 'IP address is assigned by the network / router / ISP', 'IP address can change (dynamic) or be fixed (static)', 'IP address is 32 bits (IPv4) / 128 bits (IPv6)', 'IP address is used to route data across networks / the internet'] }
+    ]
+  },
+  {
+    id: '4', paper: 1, emoji: '💾',
+    title: 'Software',
+    subtitle: 'Operating systems, interrupts, languages, translators and IDEs',
+    summary: 'Software is the set of programs that make the hardware useful. This topic covers the jobs of the operating system, how interrupts let the CPU respond to events, and how programs written by people are translated into instructions the CPU can run.',
+    subtopics: [
+      {
+        id: '4.1', title: 'Types of software and interrupts',
+        objectives: [
+          'Describe the difference between system software and application software, with examples of each',
+          'Describe the functions of an operating system',
+          'Explain how hardware, firmware, the operating system and applications work together',
+          'Describe what an interrupt is and give examples of hardware and software interrupts',
+          'Describe how an interrupt is handled using an interrupt service routine (ISR)'
+        ],
+        notes: [
+          {
+            h: 'System software and application software',
+            body: '**System software** runs and manages the computer itself and provides the platform that other programs run on. It includes the **operating system** and **utility programs** such as anti-virus software, backup tools, disk defragmenters and file-compression tools.\n\n**Application software** lets the user carry out a **specific task**. Examples include word processors, spreadsheets, web browsers, photo editors, games and video-calling apps.\n\nA simple test: if the software exists to help the user get **their** job done (writing an essay, editing a video), it is application software. If it exists to keep **the computer** running, secure and organised, it is system software.'
+          },
+          {
+            h: 'Functions of an operating system',
+            body: 'The **operating system (OS)** manages the hardware and software of a computer. Its main functions are:\n\n- **Managing files**: creating, naming, saving, copying, moving and deleting files and folders.\n- **Handling interrupts**: responding to signals from hardware and software.\n- **Providing an interface**: e.g. a graphical user interface (GUI) or command-line interface so the user can interact with the computer.\n- **Managing peripherals and drivers**: communicating with input, output and storage devices using device drivers.\n- **Managing memory**: allocating RAM to programs and moving data between RAM and virtual memory.\n- **Managing multitasking**: sharing CPU time between several programs so they appear to run at once.\n- **Providing a platform for running applications**.\n- **Providing system security**: e.g. firewalls, controlling access.\n- **Managing user accounts**: separate log-ins, settings and permissions for each user.'
+          },
+          {
+            h: 'Hardware, firmware, OS and applications',
+            body: 'Software sits in **layers** on top of the hardware, and each layer relies on the one below it.\n\n- **Hardware**: the physical components (CPU, memory, storage, devices).\n- **Firmware**: software stored permanently in ROM or flash memory on the hardware. It includes the **bootloader**, which runs when the computer is switched on, checks the hardware and **loads the operating system** into RAM.\n- **Operating system**: once loaded, it manages the hardware and provides services that applications can use.\n- **Applications**: run **on top of the OS**. They do not talk to the hardware directly; they ask the OS to do things like save a file or print.\n\nThis layering means an application does not need to know the details of every type of printer or disk. The OS and drivers handle that.',
+            code: '+-------------------------+\n|  Application software   |\n+-------------------------+\n|    Operating system     |\n+-------------------------+\n|  Firmware (bootloader)  |\n+-------------------------+\n|        Hardware         |\n+-------------------------+'
+          },
+          {
+            h: 'What is an interrupt?',
+            body: 'An **interrupt** is a **signal sent to the processor** by a device or program to show that it **needs attention**. Interrupts let the computer respond quickly to events without constantly checking every device.\n\n**Hardware interrupts** come from hardware devices, for example:\n- a key being pressed or the mouse being moved;\n- a printer running out of paper or ink;\n- a device being plugged in or a data transfer finishing.\n\n**Software interrupts** come from programs, for example:\n- an attempt to **divide by zero**;\n- **two processes trying to access the same memory location**;\n- a program requesting an OS service, or a program error.\n\nInterrupts are also what allow multitasking: a timer interrupt tells the OS it is time to give another program a turn on the CPU.'
+          },
+          {
+            h: 'How an interrupt is handled',
+            body: 'Each type of interrupt has its own **interrupt service routine (ISR)**: a small program that deals with that event.\n\n1. An interrupt signal is sent to the processor and stored in an **interrupt register**.\n2. At the **end of each fetch–decode–execute cycle**, the processor checks for interrupts.\n3. Interrupts have **priorities**. If the interrupt has a **higher priority** than the current task, the current task is **paused**.\n4. The **current state** of the task (the contents of the registers, including the PC) is **saved**, often on a stack.\n5. The correct **ISR is identified and run** to deal with the interrupt.\n6. When the ISR finishes, the processor checks for further interrupts.\n7. The saved state is **restored** and the original task **continues** from where it stopped.\n\nIf the interrupt has a lower priority than the current task, it waits until the CPU is free.'
+          }
+        ],
+        keyTerms: [
+          ['System software', 'Software that manages and runs the computer and provides a platform for other software, e.g. the operating system and utilities.'],
+          ['Application software', 'Software that lets a user carry out a specific task, e.g. a word processor or web browser.'],
+          ['Operating system', 'System software that manages hardware and software resources and provides an interface for the user.'],
+          ['Utility software', 'System software that carries out a maintenance task, such as anti-virus, backup or compression.'],
+          ['Firmware', 'Software stored permanently in ROM or flash memory on a hardware device, e.g. the bootloader.'],
+          ['Device driver', 'Software that lets the operating system communicate with a particular hardware device.'],
+          ['Interrupt', 'A signal sent to the processor from hardware or software to say that it needs attention.'],
+          ['Interrupt service routine (ISR)', 'A short program that is run to deal with a specific interrupt.'],
+          ['Multitasking', 'Running several programs at the same time by sharing processor time between them.']
+        ],
+        worked: [
+          {
+            q: 'A student is typing an essay when the printer runs out of paper. Describe how the interrupt is handled.',
+            steps: [
+              'The printer sends a hardware interrupt signal to the processor.',
+              'At the end of the current fetch–decode–execute cycle, the processor checks for interrupts and finds it.',
+              'The interrupt’s priority is compared with the current task; it is higher, so the current task is paused.',
+              'The contents of the registers for the current task are saved.',
+              'The ISR for “printer out of paper” runs, e.g. showing a message asking the user to add paper.',
+              'The saved register contents are restored and the processor carries on with the essay task.'
+            ],
+            answer: 'Interrupt sent → checked at end of FDE cycle → priority compared → state saved → ISR runs → state restored and task resumes.'
+          }
+        ],
+        mistakes: [
+          'Calling a web browser system software. It is application software, used by the user for a task.',
+          'Forgetting to say that the current state/register contents are SAVED before the ISR runs, and RESTORED afterwards.',
+          'Listing “running programs” as a vague OS function instead of specific ones such as memory management or multitasking.'
+        ],
+        examTips: [
+          'When asked for OS functions, give distinct functions (e.g. “managing memory”, “handling interrupts”), not several examples of the same one.',
+          'For interrupt handling, include priorities, saving state, running the ISR, and restoring state. Each is usually a mark.'
+        ]
+      },
+      {
+        id: '4.2', title: 'Types of programming language, translators and IDEs',
+        objectives: [
+          'Explain what is meant by a high-level language and a low-level language, with advantages and disadvantages of each',
+          'Describe assembly language and the role of an assembler',
+          'Describe how a compiler and an interpreter translate high-level code',
+          'Compare compilers and interpreters and explain when each is most suitable',
+          'Describe the common features of an IDE: code editor, run-time environment, translators, error diagnostics, auto-completion, auto-correction and prettyprint'
+        ],
+        notes: [
+          {
+            h: 'High-level and low-level languages',
+            body: 'A **high-level language** (such as Python or Java) uses English-like keywords and mathematical notation.\n\n**Advantages**: easier to read, write, understand and **debug**; quicker to write programs; **portable**, meaning programs can run on different types of computer (machine independent); one statement can do the work of many machine code instructions. **Disadvantages**: must be translated before it can run; the programmer cannot directly control the hardware; the translated code may be less efficient.\n\nA **low-level language** is close to the hardware. It includes **machine code** (pure binary) and **assembly language**.\n\n**Advantages**: gives **direct control of the hardware** (e.g. specific registers and memory locations); programs can be very **fast and use little memory**, useful for device drivers and embedded systems. **Disadvantages**: hard to read, write and debug; **machine-specific**, so it only works on one type of processor; takes much longer to write.'
+          },
+          {
+            h: 'Assembly language and assemblers',
+            body: '**Assembly language** is a low-level language that uses short codes called **mnemonics** instead of binary, for example `LDA` (load into the accumulator), `ADD` and `STO` (store). Each assembly instruction usually matches **one machine code instruction**, so the programmer still works at the level of the CPU’s instruction set.\n\nThe CPU cannot run assembly language directly. A translator called an **assembler** converts assembly language into **machine code**.\n\nProgrammers use assembly language when they need precise control of the hardware, or very fast, compact code, for example in device drivers or embedded systems with little memory.',
+            code: 'LDA 20   ; load value at address 20 into the accumulator\nADD 21   ; add value at address 21 to the accumulator\nSTO 22   ; store the result at address 22'
+          },
+          {
+            h: 'Compilers',
+            body: 'A **compiler** translates **the whole high-level program at once** into machine code, before the program is run. The output is an **executable file** (object code).\n\n**Advantages**: once compiled, the program **runs quickly** because no translation is needed each time; the executable can be **run without the compiler or the source code**, so it can be distributed to users easily; the original source code stays hidden, which protects the programmer’s work.\n\n**Disadvantages**: if there are errors, the compiler produces an **error report for the whole program after translation**, which can make it harder to find and fix problems while developing; the program must be **recompiled after every change**; the executable is often only suitable for one type of processor/OS.'
+          },
+          {
+            h: 'Interpreters',
+            body: 'An **interpreter** translates and **executes the program one line (statement) at a time**. It does not produce an executable file.\n\n**Advantages**: when an error is found, the interpreter **stops at that line** and reports it, so it is easy to see exactly where the problem is. This is ideal **during development and debugging**. Parts of the program can be tested without the whole program being finished, and changes can be run straight away.\n\n**Disadvantages**: the program is translated **every time it runs**, so it **runs more slowly**; the user needs the **interpreter installed** to run it; the **source code must be given out**, so others can see and copy it.\n\nIn practice, programmers often use an interpreter while writing and testing, then a compiler to produce the final version for users.',
+            table: { head: ['', 'Compiler', 'Interpreter'], rows: [['Translates', 'Whole program at once', 'One line at a time'], ['Output', 'Executable file', 'No executable file'], ['Errors', 'Error report after translating the whole program', 'Stops at the first error found'], ['Speed of running', 'Fast', 'Slower'], ['Best for', 'Distributing the final program', 'Developing and debugging']] }
+          },
+          {
+            h: 'Integrated development environments (IDEs)',
+            body: 'An **IDE** is a single piece of software that provides the tools needed to write, test and debug programs. Common features:\n\n- **Code editor**: where the program is typed and edited.\n- **Run-time environment**: lets the program be run (executed) and tested inside the IDE, often showing its output in a console.\n- **Translators**: a built-in compiler and/or interpreter.\n- **Error diagnostics**: highlights errors, shows where they are (e.g. line numbers) and explains them; debugging tools such as breakpoints and stepping through code.\n- **Auto-completion**: suggests the rest of a keyword or variable name as you type, saving time and reducing typing errors.\n- **Auto-correction**: automatically fixes common mistakes, such as misspelt keywords.\n- **Prettyprint**: colour-codes keywords, strings and comments and indents code automatically, making it easier to read and spot errors.'
+          }
+        ],
+        keyTerms: [
+          ['High-level language', 'A programming language using English-like statements that is portable and must be translated before it runs.'],
+          ['Low-level language', 'A language close to machine code, such as assembly language, which gives direct control over hardware.'],
+          ['Machine code', 'Binary instructions that the CPU can execute directly.'],
+          ['Assembly language', 'A low-level language that uses mnemonics to represent machine code instructions.'],
+          ['Assembler', 'A translator that converts assembly language into machine code.'],
+          ['Compiler', 'A translator that converts a whole high-level program into machine code at once, producing an executable file.'],
+          ['Interpreter', 'A translator that translates and executes a high-level program one line at a time, stopping at the first error.'],
+          ['IDE', 'Integrated development environment: software that provides tools for writing, translating, running and debugging programs.'],
+          ['Prettyprint', 'An IDE feature that colour-codes and indents code to make it easier to read.']
+        ],
+        worked: [
+          {
+            q: 'A games company is finishing a new game to sell online. During development it used an interpreter; for release it will use a compiler. Explain both choices.',
+            steps: [
+              'During development the code changes often and contains bugs.',
+              'An interpreter stops at the first error and shows the line, so errors can be found and fixed quickly; code can be tested as it is written.',
+              'For release, players need the game to run fast: compiled code runs faster because it does not need translating each time.',
+              'A compiled executable can be run without the source code or a translator, so players do not need extra software, and the company’s source code stays hidden.'
+            ],
+            answer: 'Interpreter for easier debugging during development; compiler for a fast, standalone executable that protects the source code.'
+          }
+        ],
+        mistakes: [
+          'Saying an interpreter “produces an executable file”. Only a compiler does; an interpreter translates each time the program runs.',
+          'Saying high-level languages “run faster”. They are easier to write; well-written low-level code is usually faster and smaller.',
+          'Confusing an assembler (assembly → machine code) with a compiler (high-level → machine code).'
+        ],
+        examTips: [
+          'When comparing compilers and interpreters, write matching pairs: “A compiler…, whereas an interpreter…”. Each comparison point usually earns a mark.',
+          'For IDE features, say what the feature is AND how it helps the programmer.'
+        ]
+      }
+    ],
+    questions: [
+      { sub: '4.1', q: 'Which of these is an example of system software?', options: ['A spreadsheet program', 'A web browser', 'An anti-virus utility', 'A photo editor'], correct: 2, hint: 'Which one keeps the computer itself running safely?', why: 'Anti-virus is a utility that maintains the computer, so it is system software. Spreadsheets, browsers and photo editors help the user with a task, so they are application software.' },
+      { sub: '4.1', q: 'Which is a function of an operating system?', options: ['Managing memory', 'Writing documents', 'Editing photos', 'Designing web pages'], correct: 0, hint: 'Think about what the OS manages behind the scenes.', why: 'The OS allocates and manages memory. Writing documents, editing photos and designing web pages are tasks done with application software.' },
+      { sub: '4.1', q: 'What is the role of the bootloader stored in firmware?', options: ['To translate high-level code', 'To load the operating system when the computer starts', 'To scan files for viruses', 'To display web pages'], correct: 1, hint: 'It runs when the power is switched on.', why: 'The bootloader runs at start-up, checks the hardware and loads the OS into RAM. Translating code is the job of a compiler or interpreter.' },
+      { sub: '4.1', q: 'Which of these would cause a software interrupt?', options: ['A key being pressed', 'The mouse being moved', 'A printer running out of paper', 'A program attempting to divide by zero'], correct: 3, hint: 'Which one comes from a program rather than a physical device?', why: 'Division by zero is an error generated by software. Key presses, mouse movements and printer problems all come from hardware, so they are hardware interrupts.' },
+      { sub: '4.1', q: 'When does the processor check for interrupts?', options: ['At the end of each fetch–decode–execute cycle', 'Only when the computer is switched on', 'Only when the user presses a key', 'Once every hour'], correct: 0, hint: 'It needs to check often, but never in the middle of an instruction.', why: 'The processor checks the interrupt register at the end of every FDE cycle so it can respond quickly without abandoning an instruction halfway.' },
+      { sub: '4.1', q: 'Why is the current state of a task saved before an ISR is run?', options: ['So the ISR can delete it', 'So the task can be resumed from where it stopped afterwards', 'To make the computer run faster', 'So that it can be sent to the printer'], correct: 1, hint: 'Think about what happens after the interrupt has been dealt with.', why: 'Saving the register contents (including the PC) allows them to be restored after the ISR, so the original task continues exactly where it left off.' },
+      { sub: '4.1', q: 'Which OS function allows a user to have music playing while writing an essay?', options: ['Managing files', 'Managing user accounts', 'Managing multitasking', 'Providing system security'], correct: 2, hint: 'Two programs appear to run at once.', why: 'Multitasking management shares CPU time between programs so they seem to run simultaneously. Managing files deals with saving and organising files, not running programs together.' },
+      { sub: '4.2', q: 'Which is an advantage of a high-level language over a low-level language?', options: ['It gives direct control of the hardware', 'It is easier to read, write and debug', 'It never needs translating', 'It is always faster to execute'], correct: 1, hint: 'Think about the programmer’s experience.', why: 'High-level languages use English-like statements, so they are easier to understand and debug. Direct hardware control is an advantage of LOW-level languages, and high-level code always needs translating.' },
+      { sub: '4.2', q: 'What does an assembler do?', options: ['Converts assembly language into machine code', 'Converts machine code into a high-level language', 'Runs a high-level program one line at a time', 'Checks a program for viruses'], correct: 0, hint: 'The clue is in the name.', why: 'An assembler translates assembly language mnemonics into machine code. Running high-level code line by line is what an interpreter does.' },
+      { sub: '4.2', q: 'Which statement describes a compiler?', options: ['It stops as soon as it finds the first error', 'It translates one line at a time each time the program runs', 'It must be installed on every user’s computer to run the program', 'It translates the whole program at once and produces an executable file'], correct: 3, hint: 'What does the user end up with after translation?', why: 'A compiler translates the entire program in one go and creates an executable that runs without the compiler. Stopping at the first error and translating line by line describe an interpreter.' },
+      { sub: '4.2', q: 'Why might a programmer use an interpreter while developing a program?', options: ['It produces the fastest final program', 'It hides the source code from users', 'It stops at an error and shows where it is, making debugging easier', 'It translates assembly language'], correct: 2, hint: 'Think about finding bugs.', why: 'An interpreter halts at the line with the error, so the programmer can quickly find and fix it. Fast final programs and hidden source code are benefits of compilers.' },
+      { sub: '4.2', q: 'Which IDE feature colour-codes keywords and indents code automatically?', options: ['Auto-completion', 'Run-time environment', 'Error diagnostics', 'Prettyprint'], correct: 3, hint: 'It makes the code look “pretty”.', why: 'Prettyprint formats code with colours and indentation to make it easier to read. Auto-completion suggests the rest of a word as you type.' },
+      { sub: '4.2', q: 'Which feature of an IDE suggests the rest of a variable name as the programmer types?', options: ['Auto-completion', 'Auto-correction', 'Prettyprint', 'Translator'], correct: 0, hint: 'It completes what you started.', why: 'Auto-completion offers to finish keywords or identifiers. Auto-correction fixes mistakes that have already been typed.' },
+      { sub: '4.2', q: 'Which is a disadvantage of low-level languages?', options: ['They cannot control hardware', 'They are machine-specific, so code only works on one type of processor', 'They always use more memory than high-level code', 'They cannot be translated'], correct: 1, hint: 'Think about portability.', why: 'Low-level code is written for a particular processor’s instruction set, so it is not portable. Low-level code is actually good for hardware control and usually uses LESS memory.' }
+    ],
+    written: [
+      { sub: '4.1', q: 'Describe four functions of an operating system.', marks: 4, markScheme: ['Managing files, e.g. saving, copying, deleting, organising into folders', 'Handling interrupts', 'Providing a user interface, e.g. GUI / command line', 'Managing peripherals and device drivers', 'Managing memory / allocating RAM to programs', 'Managing multitasking / sharing processor time', 'Providing a platform for running applications', 'Providing system security, e.g. firewall / access control', 'Managing user accounts'] },
+      { sub: '4.1', q: 'Explain how a processor handles an interrupt.', marks: 5, markScheme: ['Interrupt signal is sent to the processor / stored in the interrupt register', 'Processor checks for interrupts at the end of each FDE cycle', 'Priority of interrupt is compared with the current task', 'If higher priority, current task is paused and its state / register contents are saved', 'Appropriate interrupt service routine (ISR) is run', 'After the ISR, the saved state is restored / processor checks for further interrupts', 'Original task resumes from where it stopped'] },
+      { sub: '4.1', q: 'Explain the relationship between firmware, the operating system and application software when a computer is switched on and used.', marks: 3, markScheme: ['Firmware (bootloader) is stored in ROM / non-volatile memory and runs when the computer is switched on', 'Firmware loads the operating system (from secondary storage into RAM)', 'The operating system manages the hardware and provides a platform for applications', 'Applications run on top of the OS and use it to access hardware'] },
+      { sub: '4.2', q: 'Compare compilers and interpreters.', marks: 6, markScheme: ['Compiler translates the whole program at once; interpreter translates one line at a time', 'Compiler produces an executable file; interpreter does not', 'Compiler gives an error report for the whole program after translation; interpreter stops at the first error', 'Compiled program runs faster; interpreted program runs slower as it is translated each time', 'Compiled program can run without the translator / source code; interpreter must be present to run the program', 'Compiler hides the source code; interpreter requires the source code to be distributed', 'Interpreter is easier for debugging during development'] },
+      { sub: '4.2', q: 'Identify three features of an IDE and explain how each helps a programmer.', marks: 6, markScheme: ['Code editor – allows code to be written and edited', 'Run-time environment – allows the program to be run / tested within the IDE', 'Translator – compiles/interprets code so it can be executed', 'Error diagnostics – highlights / identifies errors and their location so they are easier to fix', 'Auto-completion – suggests keywords / identifiers, saving time and reducing typing errors', 'Auto-correction – automatically fixes common errors such as misspelt keywords', 'Prettyprint – colour-codes / indents code to make it easier to read'] }
+    ]
+  },
+  {
+    id: '5', paper: 1, emoji: '🌐',
+    title: 'The internet and its uses',
+    subtitle: 'The web, DNS, cookies, digital currency and cyber security',
+    summary: 'The internet underpins almost everything we do online. This topic explains how web pages are found and delivered, how blockchain supports digital currency, and the main cyber security threats along with the ways to defend against them.',
+    subtopics: [
+      {
+        id: '5.1', title: 'The internet and the World Wide Web',
+        objectives: [
+          'Explain the difference between the internet and the World Wide Web',
+          'Identify the parts of a URL: protocol, domain name and web page / file name',
+          'Describe the purpose of HTTP and HTTPS',
+          'Describe the main functions of a web browser',
+          'Describe how a web page is located and retrieved, including the role of DNS and web servers',
+          'Explain what cookies are and the difference between session and persistent cookies'
+        ],
+        notes: [
+          {
+            h: 'Internet versus World Wide Web',
+            body: 'People often use these words as if they mean the same thing, but they do not.\n\nThe **internet** is the **global infrastructure**: a huge network of interconnected computer networks, linked by cables, routers, satellites and wireless connections. It is the hardware and the connections.\n\nThe **World Wide Web (WWW)** is a **collection of websites and web pages** that are **accessed using the internet**. Web pages are written in HTML and linked together by hyperlinks, and they are viewed in a web browser.\n\nThe web is just one service that runs on the internet. Email, online gaming, video calls and file transfer also use the internet without necessarily using the web.'
+          },
+          {
+            h: 'URLs, HTTP and HTTPS',
+            body: 'A **uniform resource locator (URL)** is the text address of a web page, typed into a browser’s address bar. It is easier for people to remember than an IP address. A URL has three main parts:\n\n- the **protocol**, e.g. `https://`;\n- the **domain name**, which identifies the web server, e.g. `www.example.org`;\n- the **web page / file name** (the path), e.g. `/courses/science.html`.\n\n**HTTP (hypertext transfer protocol)** is the set of rules for **transferring web page data** between a browser and a web server. **HTTPS** is the **secure** version: it uses **SSL/TLS** to **encrypt** the data sent between browser and server, so if it is intercepted it cannot be read. Browsers usually show a padlock icon for HTTPS sites. Any site that handles passwords or payments should use HTTPS.',
+            code: 'https://www.example.org/courses/science.html\n\\______/\\_____________/\\___________________/\nprotocol  domain name     file name / path'
+          },
+          {
+            h: 'What a web browser does',
+            body: 'A **web browser** is application software used to **access and display web pages**. Its main job is to **render** HTML: it reads the HTML code (along with CSS and scripts) sent by a web server and turns it into the page you see.\n\nOther functions of a browser include:\n\n- providing an **address bar** to type URLs;\n- **storing bookmarks / favourites** so pages can be revisited easily;\n- **recording the user’s history** of visited pages;\n- allowing **multiple tabs** to be open at once;\n- providing **navigation tools** such as back, forward, refresh and home buttons;\n- **storing cookies**;\n- checking whether a site’s security certificate is valid when using HTTPS.'
+          },
+          {
+            h: 'How a web page is found and retrieved',
+            body: 'Computers find each other using **IP addresses**, but people type **URLs**. The **domain name system (DNS)** translates between them.\n\n1. The user types a URL into the browser (or clicks a link).\n2. The browser sends the **domain name** to a **DNS server**.\n3. The DNS server searches its database for the matching **IP address**. If it does not have it, it passes the request on to **another DNS server** higher up, until the address is found.\n4. The DNS server **sends the IP address back** to the browser.\n5. The browser uses the IP address to send a **request to the web server** for the web page.\n6. The **web server sends the web page files** (HTML and any other resources) back to the browser.\n7. The browser **renders the HTML** and displays the page.\n\nIf the address has been looked up recently, it may already be stored (cached) so steps 2–4 are quicker.'
+          },
+          {
+            h: 'Cookies',
+            body: 'A **cookie** is a **small text file** that a website stores on the user’s computer through the browser. It holds data about the user and their visit, which the website can read on later requests or later visits.\n\n**Session cookies** are **temporary**. They are held in memory only while the browser is open and are **deleted when the browser is closed**. Example: remembering the items in an online **shopping basket** as you move between pages.\n\n**Persistent cookies** are **saved on the device’s storage** and stay there **until their expiry date** or until the user deletes them. Examples: remembering **login details** so you stay signed in, storing **preferences** such as language, and **tracking browsing habits** to show targeted adverts.\n\nCookies make browsing more convenient but raise **privacy** concerns, which is why many sites ask for permission to use non-essential cookies.'
+          }
+        ],
+        keyTerms: [
+          ['Internet', 'The global infrastructure of interconnected computer networks.'],
+          ['World Wide Web', 'A collection of websites and web pages that are accessed using the internet.'],
+          ['URL', 'Uniform resource locator: the text-based address of a web page, made of a protocol, domain name and file name.'],
+          ['HTTP', 'Hypertext transfer protocol: the set of rules for transferring web page data between a browser and a web server.'],
+          ['HTTPS', 'The secure version of HTTP, which uses SSL/TLS to encrypt data sent between browser and server.'],
+          ['Web browser', 'Application software that requests, renders and displays web pages.'],
+          ['DNS', 'Domain name system: servers that look up a domain name and return the matching IP address.'],
+          ['Web server', 'A computer that stores web pages and sends them to browsers that request them.'],
+          ['Session cookie', 'A temporary cookie that is deleted when the browser is closed.'],
+          ['Persistent cookie', 'A cookie saved on the device that remains until its expiry date or until deleted by the user.']
+        ],
+        worked: [
+          {
+            q: 'Identify the protocol, domain name and file name in https://www.citylibrary.org/books/search.html.',
+            steps: [
+              'The protocol comes before “://”: https.',
+              'The domain name identifies the server and comes next: www.citylibrary.org.',
+              'Everything after the domain name is the path to the file: /books/search.html, so the file name is search.html.'
+            ],
+            answer: 'Protocol: https; domain name: www.citylibrary.org; file name: search.html (in the folder /books/)'
+          },
+          {
+            q: 'Explain whether a session or a persistent cookie should be used to keep a user logged in to a website for 30 days.',
+            steps: [
+              'A session cookie is deleted when the browser closes, so the user would have to log in again every time.',
+              'A persistent cookie is stored on the device until its expiry date.',
+              'Setting the expiry date 30 days ahead keeps the user logged in across visits.'
+            ],
+            answer: 'A persistent cookie, because it remains stored on the device after the browser closes, until its expiry date.'
+          }
+        ],
+        mistakes: [
+          'Saying the internet and the World Wide Web are the same thing.',
+          'Saying the DNS server sends the web page. It only returns the IP address; the web server sends the page.',
+          'Saying cookies are programs or viruses. They are small text files and cannot run.'
+        ],
+        examTips: [
+          'For “describe how a web page is retrieved”, give the steps in order and clearly separate the DNS server’s job (IP address) from the web server’s job (sending the page).',
+          'When defining HTTPS, mention both “secure” and “encryption (SSL/TLS)”.'
+        ]
+      },
+      {
+        id: '5.2', title: 'Digital currency',
+        objectives: [
+          'Explain what is meant by digital currency and how it is used',
+          'Describe blockchain as a decentralised digital ledger of transactions',
+          'Describe how blocks are linked using hash values',
+          'Explain how blockchain makes transactions secure and resistant to tampering'
+        ],
+        notes: [
+          {
+            h: 'What is digital currency?',
+            body: 'A **digital currency** is money that **exists only in electronic form**. There are no physical coins or notes. It can be transferred between people and used to pay for goods and services online.\n\nSome digital currencies, called **cryptocurrencies** (Bitcoin is the best-known example), are **decentralised**: they are **not controlled by a central bank or government**. Instead, a record of every transaction is shared across many computers using a technology called **blockchain**, and cryptography is used to secure transactions.\n\nBenefits include fast transfers worldwide without a bank in the middle and a public, traceable record of transactions. Drawbacks include values that can change dramatically, limited protection if money is lost or stolen, and their use in some criminal activity.'
+          },
+          {
+            h: 'What is blockchain?',
+            body: 'A **blockchain** is a **decentralised digital ledger**, a time-stamped record of all transactions. “Decentralised” means there is **no single central copy**: an identical copy of the ledger is held on **many computers (nodes)** across a network.\n\nTransactions are grouped into **blocks**. Each block contains:\n\n- the **transaction data** (e.g. who sent how much to whom);\n- a **timestamp**;\n- a **hash value**: a unique code calculated from the block’s contents;\n- the **hash value of the previous block**.\n\nBecause every block stores the hash of the block before it, the blocks are linked together in a **chain** going back to the very first block.',
+            code: '+-----------------+   +-----------------+   +-----------------+\n| Block 1         |   | Block 2         |   | Block 3         |\n| data, time      |   | data, time      |   | data, time      |\n| hash: A71F      |<--| prev hash: A71F |<--| prev hash: 9C02 |\n|                 |   | hash: 9C02      |   | hash: 3E5B      |\n+-----------------+   +-----------------+   +-----------------+'
+          },
+          {
+            h: 'Why blockchain is hard to tamper with',
+            body: 'Suppose a criminal changes the amount in a transaction in an old block. Because the hash is calculated from the block’s contents, **changing the data changes the block’s hash**. The next block still stores the **old** hash as its “previous hash”, so the **chain no longer matches** and the tampering is obvious.\n\nTo get away with it, the criminal would have to recalculate the hash of that block and every block after it, which is designed to take a huge amount of processing, and then do it on **most of the copies** held across the network at the same time. Other nodes compare their copies and **reject** a version that does not agree with the majority.\n\nNew blocks are only added once the transactions have been **checked and verified** by the network. This makes the record **transparent, secure and very difficult to alter**.'
+          }
+        ],
+        keyTerms: [
+          ['Digital currency', 'Money that exists only in electronic form, with no physical coins or notes.'],
+          ['Cryptocurrency', 'A digital currency that uses cryptography and is usually decentralised, e.g. Bitcoin.'],
+          ['Blockchain', 'A decentralised, time-stamped digital ledger of transactions, stored as linked blocks on many computers.'],
+          ['Decentralised', 'Not controlled by or stored in one central place; copies are spread across many computers.'],
+          ['Node', 'A computer in a blockchain network that holds a copy of the ledger.'],
+          ['Hash value', 'A unique value calculated from the contents of a block; any change to the contents changes the hash.']
+        ],
+        worked: [
+          {
+            q: 'Block 5 of a blockchain is altered. Explain how this is detected.',
+            steps: [
+              'Each block’s hash is calculated from its contents, so changing block 5 changes its hash.',
+              'Block 6 stores the original hash of block 5 as its “previous hash”.',
+              'The new hash of block 5 no longer matches the previous hash stored in block 6, so the chain is broken.',
+              'Other nodes also hold unaltered copies; when copies are compared, the altered version disagrees with the majority and is rejected.'
+            ],
+            answer: 'The changed hash no longer matches the “previous hash” in the next block, and the altered copy does not match the other copies on the network.'
+          }
+        ],
+        mistakes: [
+          'Saying blockchain is stored on one secure central server. Its strength comes from being decentralised across many computers.',
+          'Thinking a block only stores its own hash. It must also store the PREVIOUS block’s hash, which is what links the chain.'
+        ],
+        examTips: [
+          'Use the key phrases: “decentralised”, “digital ledger”, “time-stamped”, “hash of previous block”.',
+          'When explaining security, describe what happens if a block is changed: the hash changes and the chain breaks.'
+        ]
+      },
+      {
+        id: '5.3', title: 'Cyber security',
+        objectives: [
+          'Describe the processes involved in, and the aim of, cyber security threats: brute-force attacks, data interception, DDoS attacks, hacking, malware, pharming, phishing and social engineering',
+          'Describe the types of malware: virus, worm, Trojan horse, spyware, adware and ransomware',
+          'Explain how a range of solutions help keep data safe: access levels, anti-malware, authentication, automating software updates, checking spelling and tone of communications, checking URLs, firewalls, privacy settings, proxy servers and SSL',
+          'Describe types of authentication: passwords, biometrics and two-step verification',
+          'Describe how SSL/TLS sets up a secure connection'
+        ],
+        notes: [
+          {
+            h: 'Attacks on systems and data',
+            body: '**Brute-force attack**: an attacker uses software to **try every possible combination** of characters (or a list of common passwords) until the right password is found. Aim: gain access to an account. Short, simple passwords fall quickly.\n\n**Data interception**: data is **captured while being transmitted**, for example using a **packet sniffer** on a network or by picking up an unsecured Wi-Fi signal. Aim: steal data such as passwords or bank details.\n\n**Distributed denial of service (DDoS) attack**: the attacker uses malware to take control of many computers (a **botnet**) and makes them all **flood a web server with requests** at once. The server is overwhelmed and **cannot respond to genuine users**, so the website becomes unavailable. Aim: disrupt a business or service, sometimes to demand money.\n\n**Hacking**: **gaining unauthorised access** to a computer system. Aim: to steal, change or delete data, damage the system, or commit identity theft. (“Ethical hacking” is when an organisation gives permission for its system to be tested.)'
+          },
+          {
+            h: 'Malware',
+            body: '**Malware** is malicious software designed to harm a computer, disrupt it, or steal data. It often arrives through email attachments, infected downloads, fake software or removable media such as USB sticks. Each type behaves differently, so learn how each one spreads and what it does once it is on a device.',
+            table: { head: ['Type', 'How it works'], rows: [
+              ['Virus', 'Attaches itself to a host program or file; when the file is run it replicates itself into other files and can delete or corrupt data. Needs a user to run the infected file.'],
+              ['Worm', 'A standalone program that replicates itself and spreads across a network automatically, without needing a host file or user action. Uses up bandwidth and can carry other malware.'],
+              ['Trojan horse', 'Malware disguised as useful, legitimate software. Once the user installs it, it carries out harmful actions, such as giving a hacker access or installing other malware.'],
+              ['Spyware', 'Secretly monitors what the user does, such as recording keystrokes (a keylogger), and sends the data to a third party, e.g. to steal passwords.'],
+              ['Adware', 'Displays unwanted adverts, such as pop-ups, and may redirect the browser to advertising sites. Can slow the computer down.'],
+              ['Ransomware', 'Encrypts the user’s files so they cannot be opened, then demands a payment (ransom) for the decryption key.']
+            ] }
+          },
+          {
+            h: 'Tricking the user',
+            body: '**Phishing**: the attacker sends **fake emails or messages** that look like they come from a trusted organisation such as a bank. They contain a **link to a fake website** where the user is asked to enter personal details, which are then stolen. The user must click the link for it to work.\n\n**Pharming**: **malicious code** is installed on the user’s computer or on a **DNS server**, which **redirects the user to a fake website even when they type the correct URL**. The fake site looks real, and details entered are stolen. Unlike phishing, the user does not have to click a link in a message.\n\n**Social engineering**: **manipulating people** into breaking normal security procedures or giving away confidential information. Methods include pretending to be IT support on the phone, leaving infected USB sticks for people to find (baiting), or creating a false sense of urgency or fear. It exploits **human** weaknesses such as trust and curiosity rather than technical ones.'
+          },
+          {
+            h: 'Protection: authentication, access levels and anti-malware',
+            body: '**Authentication** checks that users are who they claim to be.\n- **Passwords** should be **strong**: long, with a mix of upper and lower case letters, numbers and symbols, and not easy to guess. Systems can **lock an account after several failed attempts**, which defeats brute-force attacks.\n- **Biometrics** use a unique **physical characteristic**, such as a fingerprint, face, iris or voice. They cannot be forgotten and are hard to copy.\n- **Two-step verification** needs **two different checks**, for example a password and then a one-time code sent to the user’s phone. A stolen password alone is not enough.\n\n**Access levels** give each user only the **permissions they need**, e.g. read-only, read and write, or no access to certain files. This limits the damage a careless or malicious user, or a hacker using their account, can do.\n\n**Anti-malware** software (including anti-virus and anti-spyware) **scans files** and compares them with a database of **known malware signatures**, and watches for suspicious behaviour. It **quarantines or deletes** threats, and must be kept updated.'
+          },
+          {
+            h: 'Protection: firewalls, proxies, updates and good habits',
+            body: 'A **firewall** (hardware or software) sits between a computer or network and the internet. It **monitors incoming and outgoing traffic** and checks it against a set of **rules**; traffic that breaks the rules is **blocked**. It can block particular IP addresses, websites or ports and can log suspicious activity.\n\nA **proxy server** acts as an **intermediary** between users and the internet. Requests go through the proxy, so the **user’s IP address is hidden** from web servers. It can **filter content** and block websites, cache popular pages to speed up access, and absorb attacks such as DDoS before they reach the main server.\n\n**Automating software updates** makes sure security **patches** are installed as soon as they are released, closing weaknesses before attackers can use them.\n\n**Privacy settings** on social media and browsers control **what personal information is visible** and who can see it.\n\n**Checking communications**: be suspicious of messages with **poor spelling and grammar**, an **urgent or threatening tone**, or a generic greeting. **Check URLs** carefully for misspellings (e.g. `paypa1.com`) and make sure sensitive pages use `https`.'
+          },
+          {
+            h: 'How SSL/TLS creates a secure connection',
+            body: '**Secure Socket Layer (SSL)**, and its modern replacement **TLS**, is a protocol that **encrypts data sent between a browser and a web server**. It is what puts the “S” in HTTPS.\n\n1. The browser asks the web server for a **secure connection** and asks it to identify itself.\n2. The server sends its **digital certificate** (SSL certificate), which contains its **public key** and is issued by a trusted certificate authority.\n3. The browser **checks the certificate** is authentic, valid and not expired.\n4. If the certificate is trusted, the browser and server use the server’s public key to **agree a shared session key** securely.\n5. An **encrypted session begins**: all data sent in both directions is encrypted, so it is meaningless if intercepted.\n\nIf the certificate cannot be verified, the browser warns the user that the site may not be safe.'
+          }
+        ],
+        keyTerms: [
+          ['Brute-force attack', 'Trying every possible combination of characters (or a list of common passwords) until the correct password is found.'],
+          ['DDoS attack', 'Using many compromised computers to flood a server with requests so it cannot respond to legitimate users.'],
+          ['Hacking', 'Gaining unauthorised access to a computer system.'],
+          ['Malware', 'Malicious software designed to damage a computer, disrupt it or steal data.'],
+          ['Phishing', 'Sending fake emails or messages that appear legitimate, containing links to fake websites to steal personal details.'],
+          ['Pharming', 'Malicious code that redirects a user to a fake website even when the correct URL is entered.'],
+          ['Social engineering', 'Manipulating people into revealing confidential information or breaking security procedures.'],
+          ['Firewall', 'Hardware or software that monitors traffic in and out of a network and blocks traffic that does not meet set rules.'],
+          ['Proxy server', 'A server that acts as an intermediary between a user and the internet, hiding the user’s IP address and filtering content.'],
+          ['Two-step verification', 'An authentication method that needs two separate checks, such as a password and a code sent to a phone.']
+        ],
+        worked: [
+          {
+            q: 'An employee gets an email: “URGENT: Your account will be closed today! Click here to confirm your password.” Identify the threat and describe three signs that the email is not genuine.',
+            steps: [
+              'The email tries to trick the user into clicking a link and entering a password on a fake site → this is phishing.',
+              'Sign 1: an urgent, threatening tone designed to make the user act without thinking.',
+              'Sign 2: a genuine organisation would not ask for a password by email.',
+              'Sign 3: the link’s URL is likely to differ from the real site (e.g. a misspelt domain); hovering over it shows the real address.',
+              'Other signs: generic greeting such as “Dear customer”, spelling or grammar mistakes, unfamiliar sender address.'
+            ],
+            answer: 'Phishing. Signs: urgent tone, request for a password, suspicious link/URL (also generic greeting, spelling errors).'
+          }
+        ],
+        mistakes: [
+          'Mixing up phishing and pharming. Phishing needs the user to click a link in a message; pharming redirects the user even when they type the correct URL.',
+          'Saying a firewall removes viruses. It filters network traffic; anti-malware detects and removes malware.',
+          'Giving “use a strong password” as a defence against everything. Match the solution to the threat (e.g. a proxy server or firewall for DDoS).'
+        ],
+        examTips: [
+          'For each threat, describe both HOW it works and its AIM (e.g. to steal data, to make a site unavailable).',
+          'When asked how a solution protects data, explain the mechanism (e.g. “compares traffic with a set of rules and blocks traffic that does not meet them”), not just its name.'
+        ]
+      }
+    ],
+    questions: [
+      { sub: '5.1', q: 'Which statement correctly describes the World Wide Web?', options: ['The cables and routers that connect networks', 'A collection of websites and web pages accessed using the internet', 'Another name for the internet', 'A type of web browser'], correct: 1, hint: 'The web is something that runs ON the internet.', why: 'The WWW is the collection of linked web pages accessed via the internet. The cables and routers (the infrastructure) make up the internet itself.' },
+      { sub: '5.1', q: 'In the URL https://www.shop.com/sale/shoes.html, what is “www.shop.com”?', options: ['The protocol', 'The file name', 'The domain name', 'The IP address'], correct: 2, hint: 'It identifies the web server.', why: 'www.shop.com is the domain name. The protocol is https, and the file name is shoes.html. An IP address would be numbers, not words.' },
+      { sub: '5.1', q: 'What does the DNS server return to the browser?', options: ['The IP address of the web server', 'The web page HTML', 'A cookie', 'The user’s MAC address'], correct: 0, hint: 'DNS converts names into something else.', why: 'The DNS server looks up the domain name and returns the matching IP address. The web page itself is then sent by the web server, not the DNS server.' },
+      { sub: '5.1', q: 'What is the main difference between HTTP and HTTPS?', options: ['HTTPS is faster', 'HTTPS is only used for emails', 'HTTP encrypts data but HTTPS does not', 'HTTPS encrypts data sent between browser and server'], correct: 3, hint: 'What does the “S” stand for?', why: 'HTTPS is the secure version of HTTP; it uses SSL/TLS to encrypt data. Plain HTTP sends data unencrypted.' },
+      { sub: '5.1', q: 'Which type of cookie is deleted when the browser is closed?', options: ['Persistent cookie', 'Session cookie', 'Tracking cookie', 'Third-party cookie'], correct: 1, hint: 'It lasts only for one browsing session.', why: 'Session cookies are temporary and removed when the browser closes. Persistent cookies stay on the device until they expire or are deleted.' },
+      { sub: '5.1', q: 'What is the main job of a web browser?', options: ['To render HTML and display web pages', 'To store websites for other users', 'To convert domain names into IP addresses', 'To assign IP addresses to devices'], correct: 0, hint: 'It turns code into what you see.', why: 'Browsers render HTML to display pages, and provide tools like bookmarks and history. Storing websites for others is a web server’s job, and DNS converts names to IP addresses.' },
+      { sub: '5.2', q: 'What does each block in a blockchain store, in addition to its own data and hash?', options: ['The user’s password', 'The IP address of every node', 'The hash of the previous block', 'A copy of the whole blockchain'], correct: 2, hint: 'This is what links the blocks into a chain.', why: 'Each block stores the previous block’s hash, linking them in order. Changing an earlier block changes its hash and breaks the link.' },
+      { sub: '5.2', q: 'Why is blockchain described as decentralised?', options: ['It is stored on one central bank server', 'It can only be used in one country', 'It has no transactions', 'Copies of the ledger are held on many computers across a network'], correct: 3, hint: 'There is no single “centre”.', why: 'A blockchain is shared across many nodes, so no single organisation controls it. A single central server would make it centralised.' },
+      { sub: '5.2', q: 'What happens to a block’s hash if the transaction data in it is changed?', options: ['The hash changes', 'The hash stays the same', 'The block is deleted automatically', 'The hash is copied to every block'], correct: 0, hint: 'The hash is calculated from the block’s contents.', why: 'Any change to the contents produces a different hash, which no longer matches the “previous hash” stored in the next block, revealing the tampering.' },
+      { sub: '5.3', q: 'An attacker uses thousands of infected computers to send requests to a web server so it cannot respond to real users. What is this?', options: ['Phishing', 'Brute-force attack', 'Distributed denial of service (DDoS) attack', 'Pharming'], correct: 2, hint: 'The attack comes from many sources at once.', why: 'A DDoS attack floods a server from many compromised computers (a botnet). A brute-force attack tries many passwords, not many requests to overload a server.' },
+      { sub: '5.3', q: 'Which type of malware spreads across a network by itself without needing to attach to a host file?', options: ['Virus', 'Worm', 'Trojan horse', 'Adware'], correct: 1, hint: 'It is a standalone program that self-replicates.', why: 'A worm replicates and spreads on its own across networks. A virus needs to attach to a host file and be run by a user.' },
+      { sub: '5.3', q: 'A user types the correct URL for their bank but is taken to a fake site that looks real. What threat is this?', options: ['Phishing', 'Spyware', 'Social engineering', 'Pharming'], correct: 3, hint: 'The user did not click a link in an email.', why: 'Pharming uses malicious code on the computer or a DNS server to redirect users even when they type the correct URL. Phishing relies on the user clicking a link in a fake message.' },
+      { sub: '5.3', q: 'Which malware encrypts a user’s files and demands payment to unlock them?', options: ['Adware', 'Spyware', 'Worm', 'Ransomware'], correct: 3, hint: 'It holds the data to “ransom”.', why: 'Ransomware encrypts files and demands a ransom for the key. Spyware secretly collects data; it does not lock files.' },
+      { sub: '5.3', q: 'How does a firewall help protect a network?', options: ['It removes viruses from infected files', 'It monitors incoming and outgoing traffic and blocks traffic that does not meet set rules', 'It backs up data to the cloud', 'It encrypts every file on the hard drive'], correct: 1, hint: 'Think of it as a filter between the network and the internet.', why: 'A firewall checks traffic against rules and blocks anything not allowed. Removing viruses from files is the job of anti-malware software.' },
+      { sub: '5.3', q: 'Which method best protects an account if a hacker discovers the user’s password?', options: ['Using a longer password', 'Turning on privacy settings', 'Two-step verification', 'Installing adware'], correct: 2, hint: 'The hacker would need something more than the password.', why: 'Two-step verification requires a second check, such as a code sent to the user’s phone, so a stolen password alone is not enough. A longer password does not help once it is known.' },
+      { sub: '5.3', q: 'During an SSL/TLS connection, what does the web server send to the browser so the browser can check it is genuine?', options: ['Its private key', 'Its digital certificate', 'Its MAC address', 'A cookie'], correct: 1, hint: 'It is issued by a trusted authority.', why: 'The server sends its digital (SSL) certificate, which includes its public key, and the browser checks it is valid. A private key is never sent; it must stay secret.' },
+      { sub: '5.3', q: 'Which is a sign that an email may be a phishing attempt?', options: ['It is addressed to you by your full name from a known contact', 'It contains no links at all', 'It contains spelling errors and an urgent request to click a link', 'It was sent during working hours'], correct: 2, hint: 'Look at the tone and quality of the message.', why: 'Phishing emails often contain errors, urgent or threatening language and links to fake sites. A personalised message from a known contact with no links is less suspicious.' }
+    ],
+    written: [
+      { sub: '5.1', q: 'Describe how a web page is located and displayed after a user types a URL into a web browser.', marks: 6, markScheme: ['Browser sends the domain name / URL to a DNS server', 'DNS server searches its database for the matching IP address', 'If not found, the request is passed to another DNS server', 'The IP address is returned to the browser', 'Browser sends a request to the web server at that IP address', 'Web server sends the web page / HTML files to the browser', 'Browser renders / interprets the HTML to display the page'] },
+      { sub: '5.1', q: 'Explain the difference between session cookies and persistent cookies, giving a use for each.', marks: 4, markScheme: ['Session cookies are temporary / stored in memory', 'Session cookies are deleted when the browser is closed', 'Use of session cookie, e.g. storing items in an online shopping basket during a visit', 'Persistent cookies are stored on the device’s storage / hard drive', 'Persistent cookies remain until their expiry date or until deleted', 'Use of persistent cookie, e.g. remembering login details / preferences / tracking for targeted adverts'] },
+      { sub: '5.2', q: 'Explain how blockchain is used to keep a secure record of digital currency transactions.', marks: 4, markScheme: ['Blockchain is a decentralised (digital) ledger', 'Copies are stored on many computers / nodes across a network', 'Each block holds transaction data and a timestamp', 'Each block has a hash and stores the hash of the previous block', 'Changing a block changes its hash so it no longer matches the next block / chain is broken', 'Altered copies do not match other copies on the network so are rejected', 'New transactions are verified by the network before being added'] },
+      { sub: '5.3', q: 'Describe what is meant by phishing and pharming, and explain one way a user can protect themselves from each.', marks: 6, markScheme: ['Phishing: fake emails / messages that appear to be from a legitimate organisation', 'Phishing: contain a link to a fake website where personal data is entered and stolen', 'Protection from phishing: check spelling/tone/sender address / do not click links in unexpected emails / check the URL', 'Pharming: malicious code installed on a computer or DNS server', 'Pharming: redirects the user to a fake website even when the correct URL is typed', 'Protection from pharming: anti-malware software / check the URL and HTTPS certificate before entering details'] },
+      { sub: '5.3', q: 'Describe how SSL/TLS is used to set up a secure connection between a browser and a web server.', marks: 4, markScheme: ['Browser requests a secure connection / asks the server to identify itself', 'Server sends its digital (SSL) certificate', 'Certificate contains the server’s public key', 'Browser checks the certificate is valid / authentic / issued by a trusted authority', 'If valid, a session key is agreed / browser sends acknowledgement', 'Data is then encrypted during the session'] },
+      { sub: '5.3', q: 'A school wants to protect its network from hackers and malware. Explain how a firewall and anti-malware software would each help.', marks: 4, markScheme: ['Firewall monitors incoming and outgoing traffic', 'Firewall compares traffic against set rules / criteria and blocks traffic that does not meet them / blocks unauthorised access', 'Firewall can block specific IP addresses / websites', 'Anti-malware scans files / compares with a database of known malware signatures', 'Anti-malware quarantines / deletes infected files', 'Anti-malware must be updated regularly to detect new threats'] }
+    ]
+  },
+  {
+    id: '6', paper: 1, emoji: '🤖',
+    title: 'Automated and emerging technologies',
+    subtitle: 'Automated systems, robotics and artificial intelligence',
+    summary: 'Computers increasingly sense, decide and act in the real world on their own. This topic covers how automated systems use sensors, microprocessors and actuators, what makes something a robot, and how artificial intelligence, expert systems and machine learning work.',
+    subtopics: [
+      {
+        id: '6.1', title: 'Automated systems',
+        objectives: [
+          'Describe how sensors, microprocessors and actuators are used together in automated systems',
+          'Explain the role of stored (pre-set) values and the continuous monitoring loop',
+          'Describe the advantages and disadvantages of automated systems in a given scenario',
+          'Apply this to scenarios in industry, transport, agriculture, weather, gaming, lighting and science'
+        ],
+        notes: [
+          {
+            h: 'Sensors, microprocessor, actuators',
+            body: 'An **automated system** is a combination of hardware and software that carries out a task **without needing human intervention**. Almost all automated systems have the same three parts:\n\n- **Sensors** measure physical quantities, such as temperature, light or pressure, and send the readings as input. Analogue readings are converted to digital by an **analogue-to-digital converter (ADC)**.\n- A **microprocessor** receives the data and **compares it with stored (pre-set) values**. It decides whether any action is needed.\n- **Actuators** (motors, valves, pumps, switches) carry out the action when the microprocessor sends them a signal.\n\nThe process is a **continuous loop**: the sensors keep taking readings, so the system can react as conditions change. Because the result of the action changes the next sensor reading, this is a form of **feedback**.'
+          },
+          {
+            h: 'Worked scenario: a smart greenhouse',
+            body: 'A greenhouse keeps plants at the ideal temperature and soil moisture automatically.\n\n1. A **temperature sensor** and a **moisture sensor** continually take readings.\n2. The analogue readings are converted to digital by an ADC and sent to the **microprocessor**.\n3. The microprocessor **compares** each reading with the pre-set range (e.g. 20–26 °C, and a minimum moisture level) stored in memory.\n4. If the temperature is **below** 20 °C, it sends a signal to switch the **heater on** and to an actuator (motor) to **close the windows**.\n5. If the temperature is **above** 26 °C, it switches the heater off and sends a signal to the motor to **open the windows**.\n6. If the soil moisture is **below** the minimum, it signals an actuator to **open a valve or start a pump** to water the plants, and closes it when the level is reached.\n7. If readings are within range, no action is taken. The loop **repeats continuously**.',
+            code: 'REPEAT\n  read temperature and moisture sensors\n  IF temperature < 20 THEN heater ON, close windows\n  IF temperature > 26 THEN heater OFF, open windows\n  IF moisture < minimum THEN open water valve\n  ELSE close water valve\nUNTIL system switched off'
+          },
+          {
+            h: 'Automated systems in different areas',
+            body: 'The same sensor → microprocessor → actuator pattern appears in many different fields. In each case, think about which sensors are needed, what the microprocessor compares the readings with, and what the actuators do. Typical examples:',
+            table: { head: ['Area', 'Example'], rows: [
+              ['Industry', 'Production lines that fill, cap and label bottles; chemical plants controlling temperature and pressure'],
+              ['Transport', 'Driverless trains, self-parking cars, aircraft autopilot, adaptive cruise control'],
+              ['Agriculture', 'Automatic irrigation using soil-moisture sensors; automated milking and feeding'],
+              ['Weather', 'Automatic weather stations recording temperature, humidity, wind speed and rainfall day and night'],
+              ['Gaming', 'Motion controllers and VR headsets using accelerometers to track movement; game hardware adjusting to player input'],
+              ['Lighting', 'Street lights using light sensors; motion-activated lights in corridors and car parks'],
+              ['Science', 'Automated lab equipment carrying out repeated experiments or analysing samples and logging results']
+            ] }
+          },
+          {
+            h: 'Advantages and disadvantages',
+            body: '**Advantages**\n- Work **24/7** without breaks, increasing output.\n- **Faster** and more **consistent** than humans, with fewer errors caused by tiredness or distraction.\n- Respond **instantly** to changes detected by sensors.\n- Can work in **dangerous environments** (heat, chemicals, radiation), improving safety.\n- Can **reduce running costs** over time (fewer staff, efficient use of energy, water or materials).\n\n**Disadvantages**\n- **Expensive to set up**, and need ongoing maintenance by skilled technicians.\n- Can lead to **job losses** for workers whose tasks are automated.\n- A **faulty sensor** or a software bug can cause the wrong action, sometimes with serious consequences.\n- May not cope well with **unexpected situations** that were not programmed for.\n- Systems connected to networks can be **hacked**.\n- People may become over-reliant on them and lose skills.\n\nIn the exam, always link advantages and disadvantages to the **specific scenario** in the question.'
+          }
+        ],
+        keyTerms: [
+          ['Automated system', 'A combination of hardware and software that carries out a task without human intervention.'],
+          ['Sensor', 'An input device that measures a physical quantity and sends the reading to the microprocessor.'],
+          ['Microprocessor', 'An integrated circuit that processes the sensor data and decides what action to take.'],
+          ['Actuator', 'An output device, such as a motor or valve, that performs a physical action when it receives a signal.'],
+          ['Pre-set value', 'A stored value or range that the microprocessor compares sensor readings with.'],
+          ['ADC', 'Analogue-to-digital converter: turns an analogue sensor signal into digital data the microprocessor can process.'],
+          ['Feedback', 'When the output of a system affects its next input, allowing it to keep conditions within a set range.']
+        ],
+        worked: [
+          {
+            q: 'An automatic street light system switches lights on when it gets dark. Describe how the system works.',
+            steps: [
+              'A light sensor continuously measures the light level.',
+              'The analogue reading is converted to digital by an ADC and sent to the microprocessor.',
+              'The microprocessor compares the reading with a stored pre-set value.',
+              'If the light level is below the pre-set value, the microprocessor sends a signal to switch the light on.',
+              'If the light level is above the pre-set value, it sends a signal to switch the light off (or keeps it off).',
+              'The process repeats continuously.'
+            ],
+            answer: 'Light sensor → ADC → microprocessor compares with pre-set value → signal switches lights on/off → loop repeats.'
+          }
+        ],
+        mistakes: [
+          'Saying the sensor “decides” to turn something on. The MICROPROCESSOR makes the decision; the sensor only measures.',
+          'Leaving out the comparison with stored/pre-set values, which is the key processing step.',
+          'Forgetting that the process repeats continuously.'
+        ],
+        examTips: [
+          'Use the structure: sensor reads → data sent to microprocessor (via ADC) → compared with pre-set value → signal sent to actuator → repeat.',
+          'Name the specific sensor (e.g. “moisture sensor”) and the specific actuator action (e.g. “motor opens the window”).'
+        ]
+      },
+      {
+        id: '6.2', title: 'Robotics',
+        objectives: [
+          'Explain what is meant by robotics',
+          'Describe the characteristics of a robot: mechanical structure, electrical components and programmability',
+          'Describe the roles of robots in industry, transport, agriculture, medicine, domestic settings and entertainment',
+          'Describe the advantages and disadvantages of using robots in each area'
+        ],
+        notes: [
+          {
+            h: 'What is a robot?',
+            body: '**Robotics** is the branch of computer science that deals with the **design, construction and operation of robots**.\n\nA robot has three key **characteristics**:\n\n- a **mechanical structure or framework**: the physical body, such as arms, wheels, legs or grippers, designed for the task it carries out;\n- **electrical components**: such as **sensors** to gather information about its surroundings, a **microprocessor** to process it, and **actuators** to make it move;\n- it is **programmable**: it is controlled by a program that can be changed so it can carry out different tasks.\n\nSome robots repeat the same pre-programmed actions over and over, while others use sensors and AI to make decisions and adapt to their surroundings. A device that cannot be programmed, such as a simple wind-up toy, is not a robot.'
+          },
+          {
+            h: 'Robots in different fields',
+            body: 'Robots are used wherever tasks are repetitive, need great precision, are dangerous, or are physically difficult for people. In each field, think about why a robot is better suited than a person, and what might go wrong. Typical roles include:',
+            table: { head: ['Field', 'Example roles'], rows: [
+              ['Industry', 'Welding and spray-painting car bodies, assembling electronics, packing and moving goods in warehouses'],
+              ['Transport', 'Driverless cars and trains, delivery robots and drones'],
+              ['Agriculture', 'Fruit-picking, weeding, milking cows, crop-spraying drones, monitoring crops'],
+              ['Medicine', 'Assisting in precise surgery, disinfecting rooms, delivering medicines in hospitals, robotic prosthetic limbs'],
+              ['Domestic', 'Robot vacuum cleaners, robot lawn mowers, pool cleaners'],
+              ['Entertainment', 'Theme park rides and animatronic characters, camera robots in filming, robot toys'],
+              ['Exploration / safety', 'Planetary rovers, bomb disposal, exploring deep sea or disaster zones']
+            ] }
+          },
+          {
+            h: 'Advantages and disadvantages of robots',
+            body: '**Advantages**\n- Can work **continuously** without breaks, holidays or tiredness, so productivity is higher.\n- Very **accurate and consistent**: every product is made to the same standard.\n- Can work in **hazardous environments** such as extreme heat, toxic chemicals, radiation or space, keeping people safe.\n- Can do **repetitive or physically demanding** tasks, freeing people for more skilled work.\n- Lower running costs in the long term.\n\n**Disadvantages**\n- **High initial cost** to buy and set up, plus maintenance and repair costs.\n- Can cause **unemployment** where they replace human workers, though new jobs in programming and maintenance are created.\n- Can only do what they are **programmed** for, and may struggle with unexpected or non-standard situations.\n- If a robot **malfunctions** it can stop production or cause harm, and networked robots can be hacked.\n- In fields such as medicine and domestic care, some people **do not trust** robots or prefer human contact.'
+          }
+        ],
+        keyTerms: [
+          ['Robotics', 'The branch of computer science dealing with the design, construction and operation of robots.'],
+          ['Robot', 'A programmable machine with a mechanical structure and electrical components that can carry out tasks automatically.'],
+          ['Mechanical structure', 'The physical framework of a robot, such as arms, wheels or grippers, designed for its task.'],
+          ['Programmable', 'Able to be given a set of instructions that control its actions, which can be changed.'],
+          ['End effector', 'The tool attached to the end of a robot arm, such as a gripper, welder or spray gun.']
+        ],
+        worked: [
+          {
+            q: 'A farm is considering a fruit-picking robot. Give two advantages and two disadvantages for the farm.',
+            steps: [
+              'Advantage 1: the robot can pick fruit around the clock, so the harvest is completed faster before fruit spoils.',
+              'Advantage 2: there is less need to hire seasonal workers, which can be hard to find, reducing long-term costs.',
+              'Disadvantage 1: the robot is expensive to buy and maintain, which is a large investment for the farm.',
+              'Disadvantage 2: it may struggle with unusual situations, e.g. damaged or oddly shaped fruit, or bad weather, and may damage soft fruit.'
+            ],
+            answer: 'Advantages: works continuously; reduces reliance on seasonal labour. Disadvantages: high cost; may not cope with unexpected situations or damage delicate fruit.'
+          }
+        ],
+        mistakes: [
+          'Saying all robots are humanoid or intelligent. Most industrial robots are simple arms following a fixed program.',
+          'Giving generic advantages that ignore the scenario. A robot surgeon’s key advantage is precision, not “working 24/7”.'
+        ],
+        examTips: [
+          'Learn the three characteristics exactly: mechanical structure/framework, electrical components (sensors, microprocessor, actuators), programmable.',
+          'Make each advantage/disadvantage specific to the field in the question.'
+        ]
+      },
+      {
+        id: '6.3', title: 'Artificial intelligence',
+        objectives: [
+          'Explain what is meant by artificial intelligence (AI)',
+          'Describe the main characteristics of AI: collection of data and rules, ability to reason, and the ability to learn and adapt',
+          'Describe the components of an expert system: knowledge base, rule base, inference engine and interface',
+          'Describe how an expert system is used to reach a conclusion',
+          'Explain what machine learning is and give examples'
+        ],
+        notes: [
+          {
+            h: 'What is artificial intelligence?',
+            body: '**Artificial intelligence (AI)** is the branch of computer science concerned with making computers **simulate intelligent human behaviour**, such as making decisions, recognising speech or images, and solving problems.\n\nThe main **characteristics** of AI are:\n\n- a **collection of data** and the **rules** for using that data;\n- the **ability to reason**: to use the data and rules to draw logical conclusions or make predictions;\n- in more advanced systems, the **ability to learn and adapt**: to change its own rules or data based on experience and new information, improving its performance over time.\n\nExamples of AI in everyday life include voice assistants, face recognition to unlock phones, recommendation systems on streaming platforms, chatbots, navigation apps predicting traffic, and spam filters.'
+          },
+          {
+            h: 'Expert systems',
+            body: 'An **expert system** is an AI program that **imitates the knowledge and decision-making of a human expert** in a particular field. Uses include medical diagnosis, diagnosing faults in car engines, giving financial advice, identifying plants or animals and prospecting for minerals. It has four main parts:\n\n- **Knowledge base**: a database of **facts** about the subject, gathered from human experts.\n- **Rule base**: a set of **rules**, usually in the form IF … THEN …, that state how the facts relate to each other.\n- **Inference engine**: the part that **reasons**. It applies the rules in the rule base to the facts in the knowledge base and the user’s answers, decides which question to ask next, and **reaches conclusions**.\n- **Interface**: the **user interface** where the user answers questions and is shown the conclusion, often with a probability and an explanation of how it was reached.',
+            code: 'Rule base example (car fault):\nIF engine will not start AND lights do not work\n   THEN battery is flat\nIF engine will not start AND lights work AND fuel gauge = empty\n   THEN out of fuel'
+          },
+          {
+            h: 'How an expert system is used',
+            body: '1. The **interface** asks the user a question, often with yes/no or multiple-choice answers.\n2. The user’s answer is passed to the **inference engine**.\n3. The inference engine searches the **knowledge base**, using the **rule base**, to decide what to ask next.\n4. Questions continue until the inference engine can reach a **conclusion**.\n5. The conclusion (e.g. a possible diagnosis) is displayed through the interface, often with the **probability** that it is correct and the **reasoning** used.\n\n**Advantages**: gives consistent answers; available at any time; can hold the knowledge of many experts; can be used by non-experts; provides an explanation. **Disadvantages**: only as good as the data and rules entered by experts; expensive to set up and keep up to date; lacks human common sense and empathy; users may trust it too much.'
+          },
+          {
+            h: 'Machine learning',
+            body: '**Machine learning** is a type of AI in which a program **automatically adapts its own processes and/or data** as it is used, so that its performance improves, **without being explicitly reprogrammed** by a person.\n\nThe program is given large amounts of data (training data) and finds **patterns** in it. It uses these patterns to make predictions or decisions about new data. When it gets feedback on whether it was right, it **adjusts** itself.\n\nExamples:\n- an **email spam filter** that improves as users mark messages as spam or not spam;\n- **recommendation systems** that learn which films or products a user is likely to enjoy;\n- **image and speech recognition** that becomes more accurate with more examples;\n- **fraud detection** that spots unusual card payments.\n\nThe difference from a basic expert system is that an expert system’s rules are written by humans and stay the same until changed, while a machine learning system **changes its own rules from experience**.'
+          }
+        ],
+        keyTerms: [
+          ['Artificial intelligence (AI)', 'A branch of computer science dealing with computer systems that simulate intelligent human behaviour.'],
+          ['Expert system', 'An AI system that uses a knowledge base and rules to imitate the decision-making of a human expert in a specific field.'],
+          ['Knowledge base', 'The database of facts in an expert system, gathered from human experts.'],
+          ['Rule base', 'The set of rules (often IF…THEN) used to apply the facts in the knowledge base.'],
+          ['Inference engine', 'The part of an expert system that applies the rules to the facts and user input to reach conclusions.'],
+          ['Interface', 'The part of an expert system that lets the user enter data and see questions and results.'],
+          ['Machine learning', 'A type of AI where a program automatically adapts its own processes and/or data to improve, without being reprogrammed.'],
+          ['Training data', 'The data given to a machine learning program so it can find patterns.']
+        ],
+        worked: [
+          {
+            q: 'A doctor uses an expert system to help diagnose a patient. Describe how the expert system produces a diagnosis.',
+            steps: [
+              'The interface asks the doctor questions about the patient’s symptoms.',
+              'The doctor enters the answers through the interface.',
+              'The inference engine applies the rules in the rule base to the facts in the knowledge base and the answers given.',
+              'Based on the answers, the inference engine chooses the next relevant question.',
+              'When it has enough information, the inference engine reaches a conclusion.',
+              'The interface displays the possible diagnosis, with a probability and an explanation of the reasoning.'
+            ],
+            answer: 'Interface collects symptoms → inference engine applies rule base to knowledge base → further questions → diagnosis shown with probability and explanation.'
+          }
+        ],
+        mistakes: [
+          'Mixing up the knowledge base (facts) and the rule base (IF…THEN rules that use the facts).',
+          'Saying the expert system “learns” on its own. A basic expert system does not; that is machine learning.',
+          'Describing AI as “a robot”. AI is software; a robot may or may not use AI.'
+        ],
+        examTips: [
+          'For expert systems, name all four components and give the role of each, especially the inference engine.',
+          'For machine learning, the key phrase is that the program adapts its own processes/data automatically, without being reprogrammed.'
+        ]
+      }
+    ],
+    questions: [
+      { sub: '6.1', q: 'In an automated system, which component compares sensor readings with stored values?', options: ['Sensor', 'Actuator', 'Microprocessor', 'Speaker'], correct: 2, hint: 'Which part does the “thinking”?', why: 'The microprocessor compares readings with pre-set values and decides what to do. Sensors only measure; actuators only act.' },
+      { sub: '6.1', q: 'Why is an analogue-to-digital converter (ADC) often needed in an automated system?', options: ['To turn sensor readings into digital data the microprocessor can process', 'To make actuators move faster', 'To store pre-set values', 'To encrypt the data'], correct: 0, hint: 'Many sensors produce continuous signals.', why: 'Sensors usually output analogue signals, but the microprocessor can only process digital data, so an ADC converts them.' },
+      { sub: '6.1', q: 'In an automatic greenhouse, the temperature rises above the maximum pre-set value. What should happen?', options: ['The heater is turned on', 'Nothing, the system waits for a human', 'The temperature sensor is switched off', 'The microprocessor signals an actuator to open the windows'], correct: 3, hint: 'The greenhouse needs to cool down.', why: 'To lower the temperature, the microprocessor sends a signal to a motor (actuator) to open the windows and turns the heater off. Turning the heater on would make it hotter.' },
+      { sub: '6.1', q: 'Which is a disadvantage of automated systems?', options: ['They can work 24 hours a day', 'They are expensive to set up and maintain', 'They respond quickly to changes', 'They can work in dangerous environments'], correct: 1, hint: 'Three of these are benefits.', why: 'High setup and maintenance costs are a drawback. Working 24/7, fast responses and working in danger are advantages.' },
+      { sub: '6.1', q: 'Which sensor would an automatic irrigation system for crops most need?', options: ['Acoustic sensor', 'Magnetic field sensor', 'Proximity sensor', 'Moisture sensor'], correct: 3, hint: 'What tells you the soil is dry?', why: 'A moisture sensor measures how much water is in the soil, so the system can decide when to water. The other sensors do not measure soil water.' },
+      { sub: '6.2', q: 'Which of these is NOT one of the three main characteristics of a robot?', options: ['A mechanical structure or framework', 'Electrical components', 'Being programmable', 'Being shaped like a human'], correct: 3, hint: 'Think of a robot arm in a car factory.', why: 'Robots need a mechanical structure, electrical components and to be programmable. They do not need to look human; most industrial robots are simple arms.' },
+      { sub: '6.2', q: 'What is a key advantage of using robots to spray-paint cars?', options: ['They never need maintenance', 'They create more factory jobs for painters', 'They apply paint consistently and keep workers away from harmful fumes', 'They can easily cope with any unexpected problem'], correct: 2, hint: 'Think about quality and safety.', why: 'Robots give a consistent finish and remove humans from toxic paint fumes. They do need maintenance, often replace jobs, and can struggle with unexpected situations.' },
+      { sub: '6.2', q: 'Which is an example of a robot used in medicine?', options: ['A robotic arm assisting with precise surgery', 'A spam filter', 'A barcode scanner', 'A search engine'], correct: 0, hint: 'It needs a mechanical structure.', why: 'A surgical robot arm has a mechanical structure, electrical components and is programmable. A spam filter and search engine are software, and a barcode scanner is an input device.' },
+      { sub: '6.2', q: 'Which statement about robots is correct?', options: ['All robots use artificial intelligence', 'Robots can only work in factories', 'Robots can be reprogrammed to perform different tasks', 'Robots do not need sensors or actuators'], correct: 2, hint: 'Think about the characteristic “programmable”.', why: 'Being programmable means a robot’s instructions can be changed for new tasks. Many robots do not use AI, they work in many fields, and they use sensors and actuators.' },
+      { sub: '6.3', q: 'Which part of an expert system applies the rules to the facts to reach a conclusion?', options: ['Knowledge base', 'Interface', 'Rule base', 'Inference engine'], correct: 3, hint: 'To “infer” means to reach a conclusion by reasoning.', why: 'The inference engine applies the rules to the knowledge base and user input to make deductions. The rule base only stores the rules; it does not apply them.' },
+      { sub: '6.3', q: 'What is stored in the knowledge base of an expert system?', options: ['Facts about the subject area gathered from experts', 'The user’s login details', 'The program’s source code', 'Images of the user'], correct: 0, hint: 'It holds what the experts know.', why: 'The knowledge base is a database of facts collected from human experts. The IF…THEN rules that use these facts are kept in the rule base.' },
+      { sub: '6.3', q: 'Which is a characteristic of AI that machine learning adds to a basic rule-based system?', options: ['The ability to store data', 'The ability to display results', 'The ability to learn and adapt', 'The ability to connect to a printer'], correct: 2, hint: 'The program improves itself over time.', why: 'Machine learning lets a system adapt its own processes and data based on experience. Storing data and displaying results are done by basic systems too.' },
+      { sub: '6.3', q: 'Which is the best example of machine learning?', options: ['A calculator adding two numbers', 'A spam filter that improves as users mark emails as spam', 'A traffic light on a fixed timer', 'A word processor saving a file'], correct: 1, hint: 'Which one gets better with experience?', why: 'The spam filter adapts its rules using feedback, without being reprogrammed. The others follow fixed instructions and never change their behaviour.' },
+      { sub: '6.3', q: 'Which component of an expert system displays questions and conclusions to the user?', options: ['Rule base', 'Interface', 'Inference engine', 'Knowledge base'], correct: 1, hint: 'It is how the user interacts with the system.', why: 'The (user) interface lets the user enter answers and see questions and results. The inference engine does the reasoning behind the scenes.' },
+      { sub: '6.3', q: 'Which is a disadvantage of expert systems?', options: ['They give inconsistent answers', 'They cannot be used by non-experts', 'They are only as good as the facts and rules entered into them', 'They cannot explain how they reached a conclusion'], correct: 2, hint: 'Think about where the knowledge comes from.', why: 'If the experts’ facts or rules are wrong or incomplete, the conclusions will be too. Expert systems are actually consistent, usable by non-experts and can explain their reasoning.' }
+    ],
+    written: [
+      { sub: '6.1', q: 'A factory uses an automated system to keep the temperature of a chemical tank between 40 °C and 45 °C. Explain how the system works.', marks: 6, markScheme: ['Temperature sensor measures / takes readings of the tank temperature', 'Readings converted from analogue to digital using an ADC', 'Data sent to the microprocessor', 'Microprocessor compares the reading with the stored / pre-set values (40 °C and 45 °C)', 'If below 40 °C, microprocessor sends a signal to an actuator to switch the heater on', 'If above 45 °C, microprocessor sends a signal to switch the heater off / turn on cooling', 'If within range, no action is taken', 'Process repeats continuously'] },
+      { sub: '6.1', q: 'A city is introducing driverless buses. Describe two advantages and two disadvantages of this automated system.', marks: 4, markScheme: ['Advantage: fewer accidents caused by human error, e.g. tiredness / distraction', 'Advantage: can run continuously / more frequently without driver shifts', 'Advantage: lower long-term staffing costs / more efficient driving reduces fuel use', 'Disadvantage: expensive to develop, install and maintain', 'Disadvantage: bus drivers may lose their jobs', 'Disadvantage: sensor faults / software errors / hacking could cause accidents', 'Disadvantage: may not cope with unexpected situations / passengers may not trust them'] },
+      { sub: '6.2', q: 'Describe the three main characteristics of a robot.', marks: 3, markScheme: ['Mechanical structure / framework designed for its task, e.g. arms, wheels, grippers', 'Electrical components, e.g. sensors, microprocessor, actuators / motors', 'Programmable: controlled by a program that can be changed'] },
+      { sub: '6.2', q: 'A hospital is considering using robots to assist surgeons. Explain two advantages and one disadvantage.', marks: 3, markScheme: ['Advantage: greater precision / steadier movements than a human hand', 'Advantage: smaller incisions so faster patient recovery', 'Advantage: does not get tired during long operations', 'Disadvantage: very expensive to buy and maintain / surgeons need training', 'Disadvantage: a malfunction during surgery could harm the patient', 'Disadvantage: patients may not trust robots'] },
+      { sub: '6.3', q: 'Describe the purpose of each component of an expert system.', marks: 4, markScheme: ['Knowledge base: stores facts about the subject, gathered from experts', 'Rule base: stores the rules (IF…THEN) used to apply the facts', 'Inference engine: applies the rules to the knowledge base and user input to reach conclusions / decides the next question', 'Interface: allows the user to enter data / answer questions and displays the results and explanations'] },
+      { sub: '6.3', q: 'Explain what is meant by machine learning, using an example.', marks: 3, markScheme: ['A type of AI / program that can automatically adapt its own processes and/or data', 'Without being explicitly reprogrammed by a person', 'Learns from experience / finds patterns in (training) data to improve performance', 'Example, e.g. a spam filter learning from emails marked as spam / recommendation system / image recognition'] }
+    ]
+  }
+];

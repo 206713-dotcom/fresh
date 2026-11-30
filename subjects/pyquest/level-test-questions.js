@@ -7,7 +7,7 @@ export const TOPICS = Object.freeze([
   {id:'collections',label:'Lists & strings',emoji:'📦',focus:'Indexing, lists, strings and dictionaries',lessonIds:['lists','strings','dictionary','slicing']},
   {id:'functions',label:'Functions & debugging',emoji:'🧩',focus:'Parameters, return values and errors',lessonIds:['functions','exceptions','testing','recursion']},
   {id:'algorithms',label:'Algorithms',emoji:'🧠',focus:'Tracing, searching and sorting',lessonIds:['sorting','binary-search-idea','binary-search','testing']},
-  {id:'igcse',label:'IGCSE 0478 systems',emoji:'🎓',focus:'Binary, logic, hardware and data security',lessonIds:['binary-convert','hex-convert','bitwise','binary-search-idea']}
+  {id:'igcse',label:'Computer systems',emoji:'🎓',focus:'Binary, logic, hardware and data security',lessonIds:['binary-convert','hex-convert','bitwise','binary-search-idea']}
 ]);
 // Four questions per strand. Gradually harder within each strand.
 export const QUESTIONS = Object.freeze([

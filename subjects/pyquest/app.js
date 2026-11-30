@@ -1,11 +1,8 @@
 import {LESSONS, QUIZZES, QUESTS} from './lessons.js';
-import {IGCSE_TOPICS} from './igcse.js';
 import {LESSON_DEPTH} from './lesson-depth.js';
 import {EXTRA_EXERCISES} from './lesson-practice.js';
 import {lessonPreview, challengePreview} from './task-visuals.js';
-import {IGCSE_DEPTH} from './igcse-depth.js';
 // Keep existing questions at the same positions so prior progress remains valid.
-for(const topic of IGCSE_TOPICS)topic.questions.push(...(IGCSE_DEPTH[topic.id]?.questions||[]));
 import {startSocial, stopSocial, socialState, lookupFriendCode, sendFriendRequest, acceptFriend, removeFriend, blockStudent, unblockStudent, renameProfile, getNickname, friends, incoming, outgoing, openChat, closeChat, sendMessage, reportMessage} from './social.js';
 import {initializeLogin, signUpStudent, signInStudent, signInAdmin, signOutStudent, changeOwnPassword, sendStaffResetEmail, authConfigured, friendlyAuthError, looksLikeSchoolPassword} from './auth.js';
 import {startLessonManager, stopLessonManager, lessonManagerState, saveManagedLesson, setLessonStatus} from './lesson-manager.js';
@@ -34,10 +31,10 @@ const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','
 const defaults = () => ({xp:0,completed:[],questDone:[],quizCorrect:[],igcseCorrect:[],runs:0,drafts:{},labCode:'print("Hello, Python!")'});
 const studyMenu = [
   ['learn','▤','Lessons'],['lab','›_','Code Lab'],['leveltest','◎','Level Test'],
-  ['igcse','▱','IGCSE 0478'],['quests','◇','Challenges'],['quiz','?','Quick Quiz']
+  ['quests','◇','Challenges'],['quiz','?','Quick Quiz']
 ];
 const localMenu = [['home','⌂','Home'],...studyMenu,['game','◈','Game Zone'],['account','○','Local profile']];
-const igcseSyllabus = 'https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf';
+const igcseSite = '../igcse-cs/';
 const schoolMenu = [
   ['home','⌂','Home'],['announcements','◷','Announcements'],...studyMenu,
   ['game','◈','Game Zone'],['leaderboard','≡','Leaderboard'],['friends','○','Friends'],
@@ -82,11 +79,6 @@ let quizChoice = null;
 let quizChecked = false;
 let quizScore = 0;
 let quizFeedback = "";
-let igcseTopic = 0;
-let igcseQuestion = 0;
-let igcseChoice = null;
-let igcseFeedback = '';
-let igcseAnswered = false;
 let current = null;
 let worker = null;
 let workerReady = false;
@@ -163,9 +155,6 @@ function startLocalStudent(profile) {
   quizChecked=false;
   quizScore=0;
   quizFeedback='';
-  igcseTopic=0;
-  igcseQuestion=0;
-  resetIGCSE();
   void startGame(profile,localGameUpdated,()=>load(profile.uid));
   void startLevelTest(profile,levelTestUpdated);
   void startTeams(profile,()=>{if(page==='game'&&gameTab==='teams')renderPreservingFormValues();});
@@ -493,7 +482,7 @@ function render(){
     <nav class="nav" aria-label="Main navigation">${menuHTML}</nav>
     <div class="side-bottom">Garden International School</div></aside>
   <main class="main"><header class="top"><span class="workspace-location">${section}</span><a href="#${rootPage}" data-nav="${rootPage}" class="top-title"><img class="top-mini-logo" src="assets/garden-international-school-logo.png" alt="">PyQuest</a><div class="top-right">${adminRole?'<span class="tag">Approved admin</span>':`<span id="sync-status" class="sync-status ${cloudStatus}" role="status" aria-live="polite">${statusLabel()}</span>${cloudStatus==='error'?'<button type="button" class="retry-sync" data-action="retry-sync">Retry</button>':''}`}${adminRole?'':`<div class="xp" id="xp-total">${data.xp+Number(gameState().wallet?.bonusXp||0)} XP</div><div class="xp coins-top" id="coin-total">${Number(gameState().wallet?.coins||0)} <span>GIS Points</span></div>`}${authUI()}</div></header>
-  <div class="page page-${page}">${page==='admin'?adminView():page==='account'?accountView():page==='help'?helpView():page==='game'?gameZoneView():page==='staff'?staffChatStudentView():page==='checkpoint'?checkpointHTML(checkpointGroup,LESSONS,checkpointAnswers,checkpointFeedback):page==='announcements'?announcementsView():page==='home'?homeView():page==='learn'?learnView():page==='lesson'?lessonView():page==='quests'?questsView():page==='leaderboard'?leaderboardView():page==='leveltest'?levelTestView():page==='quest'?questView():page==='lab'?labView():page==='quiz'?quizView():page==='igcse'?igcseView():friendsView()}</div></main>
+  <div class="page page-${page}">${page==='admin'?adminView():page==='account'?accountView():page==='help'?helpView():page==='game'?gameZoneView():page==='staff'?staffChatStudentView():page==='checkpoint'?checkpointHTML(checkpointGroup,LESSONS,checkpointAnswers,checkpointFeedback):page==='announcements'?announcementsView():page==='home'?homeView():page==='learn'?learnView():page==='lesson'?lessonView():page==='quests'?questsView():page==='leaderboard'?leaderboardView():page==='leveltest'?levelTestView():page==='quest'?questView():page==='lab'?labView():page==='quiz'?quizView():friendsView()}</div></main>
   </div><nav class="mobile-bar" aria-label="Mobile navigation">${menus.filter(([id])=>primary.has(id)).map(item=>navButton(...item)).join('')}${more.length?`<details class="mobile-more"><summary class="${more.some(([id])=>id===activeSection())?'active':''}"><span aria-hidden="true">···</span><span>More</span></summary><div class="mobile-more-menu">${more.map(item=>navButton(...item)).join('')}</div></details>`:''}</nav>`;
 }
 function exampleLine(line) {
@@ -611,7 +600,7 @@ function homeView() {
     </section>
     <section class="home-tools"><h2>Practice</h2><div class="home-tool-list">${homeLevelTestBanner()}
       <button class="home-tool" type="button" data-nav="lab"><span><strong>Code Lab</strong><small>Write and run your own Python</small></span><span aria-hidden="true">↗</span></button>
-      <button class="home-tool" type="button" data-nav="igcse"><span><strong>IGCSE 0478</strong><small>Topic notes and exam practice</small></span><span aria-hidden="true">↗</span></button>
+      <a class="home-tool" href="${igcseSite}"><span><strong>IGCSE Computer Science</strong><small>Now its own site — notes and exam practice</small></span><span aria-hidden="true">↗</span></a>
       <button class="home-tool" type="button" data-nav="game"><span><strong>Game Zone</strong><small>Team games, crates and your character</small></span><span aria-hidden="true">↗</span></button>
     </div></section>
   </div>
@@ -639,7 +628,7 @@ function levelTestView(){
   if(t.attempt?.status==='completed')return levelResultsView(t.attempt,t);
   if(!t.attempt)return `<div class="level-intro"><div class="level-intro-symbol">🎯</div><span class="level-eyebrow">YOUR PYTHON STARTING POINT</span><h1>Find your level. Find your path.</h1>
     <p>24 quick questions across 6 topics. We'll use your answers to show what to study first.</p>
-    <div class="level-chips"><span>🐍 Python</span><span>🎓 IGCSE 0478</span><span>🧠 Algorithms</span><span>~12–15 minutes</span></div>
+    <div class="level-chips"><span>🐍 Python</span><span>💻 Computer systems</span><span>🧠 Algorithms</span><span>~12–15 minutes</span></div>
     <div class="level-warning"><strong>One attempt per ${localPreview?'profile':'account'}.</strong> You can pause and resume until you submit. The result helps you pick lessons and carries no XP reward.</div>
     <button type="button" class="btn btn-primary level-start" data-action="level-begin" ${levelBusy?'disabled':''}>${levelBusy?'Starting…':'Start level test →'}</button><p class="fineprint muted">${localPreview?'Your result is saved in this browser.':'Your result is private to your account.'}</p>
     </div>`;
@@ -679,7 +668,7 @@ function levelResultsView(attempt,t){
       <div class="level-plan-grid">${plan.map((item,i)=>{
         const topic=LEVEL_TOPICS.find(t=>t.id===item.topic);if(!topic)return '';
         const lesson=LESSONS.find(l=>l.id===item.lesson);
-        return `<article class="level-plan-card"><span class="level-order">${i+1}</span><h3>${topic.emoji} ${escapeHTML(topic.label)}</h3><p>${escapeHTML(topic.focus)}</p>${lesson?`<button type="button" class="btn btn-primary btn-small" data-level-lesson="${escapeHTML(lesson.id)}">Study ${escapeHTML(lesson.title)} →</button>`:`<button type="button" class="btn btn-light btn-small" data-nav="igcse">Explore this topic →</button>`}</article>`;
+        return `<article class="level-plan-card"><span class="level-order">${i+1}</span><h3>${topic.emoji} ${escapeHTML(topic.label)}</h3><p>${escapeHTML(topic.focus)}</p>${lesson?`<button type="button" class="btn btn-primary btn-small" data-level-lesson="${escapeHTML(lesson.id)}">Study ${escapeHTML(lesson.title)} →</button>`:`<a class="btn btn-light btn-small" href="${igcseSite}">Explore this topic →</a>`}</article>`;
       }).join('')}</div></section>
     <section class="panel level-ai"><div class="section-head"><div><h2>Study coach</h2><p class="muted">Practice suggestions based on your topic scores.</p></div></div>
       <p class="level-ai-summary">${escapeHTML(coach.summary)}</p><div class="level-ai-tips">${coach.steps.map(x=>`<p><strong>${escapeHTML(LEVEL_TOPICS.find(t=>t.id===x.topic)?.label||'Study tip')}:</strong> ${escapeHTML(x.reason)}</p>`).join('')}</div>
@@ -918,35 +907,10 @@ function feedbackHint(task,error,out,isQuest){
   if(!out)return 'Your code ran but printed nothing. Use print() to show the result.';
   return (task.hint || 'Compare your output with the required answer, including spaces and punctuation.')+(slotBuff(gameState().wallet?.equipped,'head')>0&&task.explain?' Extra gear hint: '+task.explain:'');
 }
-function igcseView(){
-  const topic=IGCSE_TOPICS[igcseTopic], q=topic.questions[igcseQuestion];
-  const done=data.igcseCorrect.length;
-  return `<div class="page-head"><div><h1>IGCSE Computer Science 0478 🎓</h1><p>2026–2028 syllabus · Full topic notes, worked examples and exam-style practice</p></div><span class="tag">${done}/${IGCSE_TOPICS.reduce((sum,t)=>sum+t.questions.length,0)} questions mastered</span></div>
-  <div class="panel" style="margin-bottom:20px"><strong>Paper 1:</strong> Computer Systems (Topics 1–6) &nbsp; <strong>Paper 2:</strong> Algorithms, Programming and Logic (Topics 7–10).<p class="muted fineprint">Original practice questions, not official exam questions. Check the latest Cambridge syllabus for full coverage.</p><a href="${igcseSyllabus}" target="_blank" rel="noopener noreferrer">Official Cambridge syllabus ↗</a></div>
-  <nav class="cs-exam-links" aria-label="Computer Science practice">
-    <a class="btn btn-primary" href="exam/#pseudocode">Pseudocode training</a>
-    <a class="btn btn-light" href="exam/#scenario">15-mark scenarios</a>
-    <a class="btn btn-light" href="exam/#written">Longer answers</a>
-    <a class="btn btn-light" href="exam/#trace-tables">Paper 2 skills</a>
-  </nav>
-  <div class="igcse-topics">${IGCSE_TOPICS.map((t,i)=>`<button type="button" data-topic="${i}" class="lesson-card ${i===igcseTopic?'selected-topic':''}"><span class="tag">Paper ${t.paper} · Topic ${t.id}</span><h3>${escapeHTML(t.title)}</h3><p>${escapeHTML(t.subtitle)}</p></button>`).join('')}</div>
-  ${IGCSE_DEPTH[topic.id]?`<section class="panel igcse-depth"><div class="eyebrow">TOPIC ${topic.id} · COMPLETE NOTES</div><h2>${escapeHTML(topic.title)} — understand the ideas</h2><p class="concept">${escapeHTML(topic.description)}</p><div class="igcse-note-grid">${IGCSE_DEPTH[topic.id].sections.map(([heading,body],i)=>`<article class="igcse-note"><span class="mini-label">CONCEPT ${i+1}</span><h3>${escapeHTML(heading)}</h3><p>${escapeHTML(body)}</p></article>`).join('')}</div><div class="lesson-stretch"><h3>Worked example</h3><p>${escapeHTML(IGCSE_DEPTH[topic.id].worked)}</p></div><p class="lesson-mistake"><strong>Common exam mistake:</strong> ${escapeHTML(IGCSE_DEPTH[topic.id].mistake)}</p><p class="igcse-exam-tip"><strong>Exam technique:</strong> ${escapeHTML(IGCSE_DEPTH[topic.id].exam)}</p><details class="lesson-thinking"><summary>Test your understanding</summary><p>${escapeHTML(IGCSE_DEPTH[topic.id].think)}</p><details><summary>Reveal explanation</summary><p>${escapeHTML(IGCSE_DEPTH[topic.id].answer)}</p></details></details></section>`:''}
-  <div class="panel igcse-question"><div class="eyebrow">TOPIC ${topic.id} · QUESTION ${igcseQuestion+1} OF ${topic.questions.length}</div><h2>Exam-style practice</h2><p>${escapeHTML(topic.description)}</p><h3>${escapeHTML(q.question)}</h3>
-  <div class="answers">${q.answers.map((a,i)=>`<button type="button" data-igcse-choice="${i}" ${igcseAnswered?'disabled':''} class="answer ${igcseChoice===i?'selected':''}"><span class="letter">${'ABCD'[i]}</span>${escapeHTML(a)}</button>`).join('')}</div>
-  ${igcseFeedback?`<div class="result ${igcseAnswered?'':'hint-feedback'}">${igcseAnswered?'✅ Correct!':'💡 Not quite — try again.'} ${escapeHTML(igcseFeedback)} ${igcseAnswered?'':onlineHint}</div>`:''}
-  <div class="code-actions"><button class="btn btn-primary" type="button" data-action="igcse-check" ${igcseChoice===null||igcseAnswered?'disabled':''}>Check answer</button><button class="btn btn-light" type="button" data-action="igcse-next">Next question →</button></div></div>`;
-}
-function checkIGCSE(){const t=IGCSE_TOPICS[igcseTopic],q=t.questions[igcseQuestion];if(igcseChoice===null||igcseAnswered)return;
-  if(igcseChoice!==q.correct){igcseFeedback=q.hint;igcseChoice=null;render();return;}
-  igcseAnswered=true;igcseFeedback=q.why;const key=`${igcseTopic+1}-${igcseQuestion}`;
-  if(!data.igcseCorrect.includes(key)){data.igcseCorrect.push(key);save({type:'igcse',id:key});notify('🎓 +15 XP for IGCSE practice!');}render();
-}
-function resetIGCSE(){igcseChoice=null;igcseFeedback='';igcseAnswered=false;}
 async function requestAIHint(){
   const box=$('ai-response');if(!box)return;box.textContent='Preparing a hint…';
   let prompt='',hint='';
-  if(page==='igcse'){const q=IGCSE_TOPICS[igcseTopic].questions[igcseQuestion];prompt=q.question;hint=q.hint;}
-  else if(page==='quiz'){const q=QUIZZES[quizIndex];prompt=q.question;hint=quizFeedback;}
+  if(page==='quiz'){const q=QUIZZES[quizIndex];prompt=q.question;hint=quizFeedback;}
   else {const task=codeForTask();prompt=task?.prompt||'';hint=task?.hint||task?.hints?.[0]||'';}
   if(localPreview){box.textContent=hint||'Break the question into smaller steps and try one example.';return;}
   try {const token=await user.getIdToken();const response=await fetch('/.netlify/functions/ai-hint',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},body:JSON.stringify({question:prompt,hint})});if(!response.ok)throw Error('AI hints not configured');const body=await response.json();box.textContent=body.hint||hint;}
@@ -1039,10 +1003,10 @@ function localProfileView() {
   <div class="local-profile-grid">
     <section class="panel local-profile-card">
       <h2>Curriculum</h2>
-      <p>Work through the Python course or practise for Cambridge IGCSE Computer Science.</p>
+      <p>Work through the Python course. IGCSE Computer Science revision now has its own site.</p>
       <div class="local-profile-actions">
         <button class="btn btn-light" type="button" data-nav="learn">Python lessons</button>
-        <button class="btn btn-light" type="button" data-nav="igcse">IGCSE 0478</button>
+        <a class="btn btn-light" href="${igcseSite}">IGCSE Computer Science ↗</a>
       </div>
     </section>
     <section class="panel local-profile-card">
@@ -1057,10 +1021,6 @@ function localProfileView() {
       <input id="profile-backup-file" type="file" accept=".json,application/json" aria-label="PyQuest backup file" hidden>
     </section>
   </div>
-  <section class="panel local-profile-card local-profile-section">
-    <h2>Syllabus source</h2>
-    <p><a href="${igcseSyllabus}" target="_blank" rel="noopener noreferrer">Cambridge IGCSE Computer Science (0478)</a> · 2026–2028</p>
-  </section>
   ${profiles.length > 1 ? `<details class="panel local-profile-section">
     <summary>Saved profiles on this browser</summary>
     <div class="profile-list">${profiles.map(profile => `<div class="profile-row">
@@ -1254,6 +1214,7 @@ function syncLocation(){
   if(!user)return;
   let hash;
   try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash='';}
+  if(hash==='igcse'){location.replace(igcseSite);return;}
   if(current)stopWorker();
   if(adminRole){
     page=hash==='account'?'account':'admin';
@@ -1435,8 +1396,6 @@ function handle(action){switch(action){
   case 'quest-hint':{const steps=[...document.querySelectorAll('.hint-step')];const next=steps.find(x=>x.hidden);if(next)next.hidden=false;else notify('All hints are shown.');return;}
   case 'previous':openLesson(lessonIndex-1);return;
   case 'next':openLesson(Math.min(lessonIndex+1,LESSONS.length-1));return;
-  case 'igcse-check':checkIGCSE();return;
-  case 'igcse-next':igcseQuestion=(igcseQuestion+1)%IGCSE_TOPICS[igcseTopic].questions.length;resetIGCSE();render();return;
   case 'ai-hint':void requestAIHint();return;
   case 'run':run(false);return;
   case 'check':run(true);return;
@@ -1500,8 +1459,6 @@ document.addEventListener('click',event=>{
   const unblock=event.target.closest('[data-unblock]');if(unblock){void socialAction(async()=>{await unblockStudent(unblock.dataset.unblock);notify('Student unblocked.');});return;}
   const chat=event.target.closest('[data-chat]');if(chat){reportTarget=null;composeDraft.friend='';try{openChat(chat.dataset.chat);}catch(e){notify(e.message);}return;}
   const report=event.target.closest('[data-report]');if(report){reportTarget=report.dataset.report;render();return;}
-  const topicButton=event.target.closest('[data-topic]');if(topicButton){igcseTopic=Number(topicButton.dataset.topic);igcseQuestion=0;resetIGCSE();render();return;}
-  const iq=event.target.closest('[data-igcse-choice]');if(iq&&!igcseAnswered){igcseChoice=Number(iq.dataset.igcseChoice);render();return;}
   const exerciseButton = event.target.closest('[data-exercise]');
   if (exerciseButton && page === 'lesson') {
     if (current) {
