@@ -146,7 +146,7 @@ const EconTools = (() => {
   }
 
   function loadEconomicsMarker() {
-    return load('local-marker.js?v=native-tools-1');
+    return load('local-marker.js?v=native-tools-2');
   }
 
   return { mount, renderMounted, loadEconomicsMarker, usesMarker };

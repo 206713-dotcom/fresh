@@ -299,13 +299,16 @@ function withoutSchemeGuidance(answer, guidance) {
   return guidance.filter(Boolean).reduce((text, line) => text.replaceAll(line, ''), answer);
 }
 
+const leadingConnective = /^(?:as a result|therefore|consequently|thus|so|this means(?: that)?|which means(?: that)?|this leads to|because of this|and so|and|then)(?:,\s*|\s+)/;
+
 function exactRouteGrade(question, answer, spec) {
   if (!spec) return;
   const content = withoutSchemeGuidance(answer, spec.guidance);
   const parts = content.split(/[\n;→]+|(?<=[.!?])\s+(?=[A-Z0-9])|(?<=\(1\)),?\s+/)
     .map(text => text.trim()).filter(text => normalizePoint(text));
   const points = spec.routes.flat();
-  const matches = parts.map(evidence => exactEvidence(points, normalizePoint(evidence))
+  // A sentence that opens with a connective ("As a result, ...") still states the scheme's next linked step.
+  const matches = parts.map(evidence => exactEvidence(points, normalizePoint(evidence).replace(leadingConnective, ''))
     .map(criterion => ({ criterion, evidence })));
   if (!matches.length || matches.some(part => !part.length)) return;
   const sequence = matches.flat();
@@ -819,32 +822,35 @@ async function mark(question, answer, report, checkingModel = false) {
     if (fromScheme?.answer === answer) return fromScheme.grade;
   }
   const points = independentDefinitionPoints(question);
+  const unrelated = !checkingModel && isOffTopic(question, answer);
+  let verified;
   if (points) {
     const header = question.scheme.split('\n')[0];
     const guidance = [question.note];
     if (/^Maximum 2 marks\. Credit the specific components below\.$/.test(header)) guidance.push(header);
     const definition = await markDefinition(points, withoutSchemeGuidance(answer, guidance), report);
-    if (definition) return definition;
+    // A definition the meaning checker could not fully confirm is also read by the marking model;
+    // the checker's result stays as the floor.
+    if (definition && (checkingModel || definition.score === question.marks || unrelated)) return unrelated ? noCredit(question, answer) : definition;
+    if (definition) verified = definition;
   }
 
   const routes = matchingSchemeRoutes(question);
   const exact = exactRouteGrade(question, answer, routes);
   if (exact?.score === question.marks) return exact;
 
-  let verified = exact;
-  if (routes?.checkMeaning && !exact) {
+  if (!verified) verified = exact;
+  if (routes?.checkMeaning && !exact && !unrelated) {
     try { verified = await markLinkedMeaning(question, answer, routes, report); } catch {}
     if (verified?.score === question.marks) return verified;
   }
+  // Text with nothing to do with the question earns nothing, whatever a model says it resembles
+  // ("my football team won the cup" is not "greater competition").
+  if (unrelated) return noCredit(question, answer);
 
   const rubric = [question.scheme, question.note].filter(Boolean).join('\n');
   if (checkingModel) {
-    const score = await discussionAssessment(question, answer,
-      (question.marks === 4 && /^Explain two\b/i.test(question.prompt)
-        ? 'For each of the two distinct explanations, give 1 mark for stating a valid point and 1 additional mark for explaining it. Two valid points with two valid links earn 4. '
-        : 'Award one mark for each distinct criterion the candidate satisfies, up to the stated maximum. ') +
-      'Respect point, explanation and causal-link limits. Credit equivalent reasoning using the question context. ' +
-      'Return the actual number of marks earned. Mark scheme: ' + rubric, question.marks, true);
+    const score = await discussionAssessment(question, answer, scoreOnlyRubric(question), question.marks, true);
     return {score, feedback:'Check each required point and link against the supplied mark scheme.'};
   }
   const context = question.context ? 'Context: ' + question.context + '\n' : '';
@@ -865,24 +871,219 @@ async function mark(question, answer, report, checkingModel = false) {
     throw error;
   }
   const raw = response.choices[0]?.message?.content?.trim() ?? '';
-  let grade;
-  try {
-    grade = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/gi, ''));
-  } catch {
-    if (verified?.score) return verified;
+  let grade = readGrade(raw, question.marks);
+  if (!grade || grade.score < question.marks) {
+    // A second, score-only reading with the rubric the model-answer check uses. It replaces a reply with no usable
+    // score, and it corrects the JSON reply's habit of under-marking answers written in the student's own words
+    // (browser tests, 48 questions: strong 4-mark answers 54% -> 88%; one-route partial answers stayed at the marks
+    // their content earns and off-topic or one-word answers stayed at 0).
+    try {
+      const second = await discussionAssessment(question, answer, scoreOnlyRubric(question), question.marks, true);
+      if (!grade) grade = { score: second, feedback: '', credits: [], recovered: true };
+      else if (second > grade.score) grade = { ...grade, score: second, raised: true };
+    } catch { /* fall through to the mark-scheme checks */ }
+  }
+  if (!grade) {
+    if (verified) return verified;
     throw new Error('Marking didn’t finish. Try submitting your answer again.');
   }
-  if (!Number.isInteger(grade?.score) || grade.score < 0 || grade.score > question.marks ||
-      typeof grade.feedback !== 'string' || !grade.feedback.trim()) {
-    if (verified?.score) return verified;
-    throw new Error('The mark was invalid. Try submitting your answer again.');
-  }
-  if (verified?.score && verified.score >= grade.score) return verified;
-  const credits=Array.isArray(grade.credits) ? grade.credits.filter(credit=>
-    typeof credit?.criterion==='string' && credit.criterion.trim() &&
-    typeof credit?.evidence==='string' && credit.evidence.trim()).slice(0,Math.min(3,grade.score)) : [];
-  return { score: grade.score, feedback: grade.feedback.trim(), credits, provisional: true };
+  return finishGrade(question, answer, grade, verified);
 }
+
+/* No word in common with the question or its scheme, and the fitted relevance check (used for 8-mark passages)
+   is confident it is unrelated. */
+function isOffTopic(question, answer) {
+  const related = new Set(contentWords([question.prompt, question.context, question.scheme, question.note].join(' ')));
+  // a figure can be a complete answer to a calculation ("8%")
+  if (/\d/.test(answer) || contentWords(answer).some(word => related.has(word))) return false;
+  return discussionRelevanceProbability(relevanceFeatures(question, answer)) < 0.04;
+}
+
+function noCredit() {
+  return { score: 0, provisional: true, credits: [],
+    feedback: 'The answer does not discuss the economics this question asks about, so no marks could be given.' };
+}
+
+function scoreOnlyRubric(question) {
+  const rubric = [question.scheme, question.note].filter(Boolean).join('\n');
+  return (question.marks === 4 && /^Explain two\b/i.test(question.prompt)
+    ? 'For each of the two distinct explanations, give 1 mark for stating a valid point and 1 additional mark for explaining it. Two valid points with two valid links earn 4. '
+    : 'Award one mark for each distinct criterion the candidate satisfies, up to the stated maximum. ') +
+    'Respect point, explanation and causal-link limits. Credit equivalent reasoning using the question context. ' +
+    'Return the actual number of marks earned. Mark scheme: ' + rubric;
+}
+
+/* The small marking model sometimes scrambles the JSON around a correct score (broken quotes, Python's None,
+   renamed keys): {"score": 4, "one: linked explanation of each", None, None} or
+   {"score": 4, "oneFeedback": "...", "credits": None}. Read clean JSON first; otherwise recover the score and any
+   feedback or credits that survived. Returns {score, feedback, credits, recovered} or null when no whole-number
+   score within 0..max can be found. */
+function readGrade(raw, max = Infinity) {
+  let text = String(raw ?? '').replace(/^\s*```(?:json)?\s*|\s*```\s*$/gi, '').trim();
+  const start = text.indexOf('{'), end = text.lastIndexOf('}');
+  if (start > 0 && end > start) text = text.slice(start, end + 1);
+  // Python literals only where a JSON value can stand, so "None of the points..." inside a string is untouched
+  const pythonic = text.replace(/([:,[{]\s*)(None|True|False)\b/g, (_, lead, word) =>
+    lead + { None: 'null', True: 'true', False: 'false' }[word]).replace(/,\s*([}\]])/g, '$1');
+  let parsed;
+  for (const candidate of [text, pythonic]) {
+    try { parsed = JSON.parse(candidate); break; } catch { /* try the next repair */ }
+  }
+  let score, feedback = '', credits = [], recovered = true;
+  if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+    recovered = false;
+    score = parsed.score;
+    const feedbackKey = Object.keys(parsed).find(key => /feedback/i.test(key) && typeof parsed[key] === 'string');
+    feedback = feedbackKey ? parsed[feedbackKey] : '';
+    if (feedbackKey && feedbackKey !== 'feedback') recovered = true;
+    credits = Array.isArray(parsed.credits) ? parsed.credits : [];
+  } else {
+    score = /"?score"?\s*[:=]\s*"?(-?\d+(?:\.\d+)?)/i.exec(pythonic)?.[1];
+    feedback = /"\w*feedback\w*"\s*:\s*"((?:[^"\\]|\\.){12,}?)"/i.exec(text)?.[1]?.replace(/\\(["\\/])/g, '$1') ?? '';
+    const list = /"credits"\s*:\s*(\[[\s\S]*?\])\s*[,}]/.exec(pythonic)?.[1];
+    try { credits = list ? JSON.parse(list) : []; } catch { credits = []; }
+  }
+  if (typeof score === 'string' && /^\s*\d+\s*(?:\/\s*\d+)?\s*$/.test(score)) score = parseInt(score, 10);
+  if (typeof score === 'string' && /^-?\d+(?:\.\d+)?$/.test(score)) score = Number(score);
+  if (!Number.isInteger(score) || score < 0 || score > max) return null;
+  return { score, feedback: typeof feedback === 'string' ? feedback : '', credits: Array.isArray(credits) ? credits : [], recovered };
+}
+
+const wordsOf = text => String(text ?? '').normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'")
+  .match(/[a-z0-9']+/g) ?? [];
+const plainText = text => wordsOf(text).join(' ');
+const feedbackStopWords = new Set(('a an the to and or but for of on in at is are was were be been being it its they them their ' +
+  'that this these those will would should could can may might by as with about from into when if so not no does do did ' +
+  'more less how which what who your you answer student candidate mark marks point points explain explains explained ' +
+  'one two each also has have had there than then such any all some other only very just').split(' '));
+const contentWords = text => wordsOf(text).filter(word => word.length > 2 && !feedbackStopWords.has(word))
+  .map(word => word.replace(/(?:ies)$/, 'y').replace(/(?:ing|ed|es|s)$/, ''));
+// Long words that genuinely occur in feedback but may not appear in the question, scheme or answer.
+const longFeedbackWords = new Set(('internationally interdependence characteristics competitiveness entrepreneurship ' +
+  'entrepreneurial responsibilities disproportionately disproportionate straightforward industrialisation ' +
+  'telecommunications macroeconomics microeconomics understanding consequentially additionally').split(' '));
+
+function quotedInAnswer(evidence, answer) {
+  const quote = plainText(evidence);
+  return quote.split(' ').length >= 2 && plainText(answer).includes(quote);
+}
+
+/* Credits the model cites must quote the student's own words; an invented or question-only quote earns nothing. */
+function validCredits(credits, answer, question, score) {
+  if (!score || !Array.isArray(credits)) return [];
+  const prompt = plainText(question.prompt);
+  const seen = new Set();
+  return credits.filter(credit => {
+    if (typeof credit?.criterion !== 'string' || !credit.criterion.trim() ||
+        typeof credit?.evidence !== 'string' || !credit.evidence.trim()) return false;
+    const quote = plainText(credit.evidence);
+    if (!quotedInAnswer(credit.evidence, answer) || (prompt.includes(quote) && quote.split(' ').length < 6)) return false;
+    if (seen.has(quote)) return false;
+    seen.add(quote);
+    return true;
+  }).map(({ criterion, evidence }) => ({ criterion: criterion.trim(), evidence: evidence.trim() }))
+    .slice(0, Math.min(3, score));
+}
+
+function looksGarbled(text, question, answer) {
+  const known = new Set(wordsOf([question.prompt, question.context, question.scheme, question.note, answer].join(' ')));
+  return wordsOf(text).some(word => word.length >= 15 && !known.has(word) && !longFeedbackWords.has(word)) ||
+    /([a-z])\1{3}|[bcdfghjklmnpqrstvwxz]{6}/i.test(text) ||
+    // another script dropped into English feedback ("an alternative货币政策")
+    /[Ͱ-῿⺀-￯]/.test(text);
+}
+
+/* One or two sentences about this answer. Commentary the model appends ("Credit: ...", "Next steps: ..."),
+   text copied from the scheme, garbled words, and praise attached to a zero are removed or replaced. */
+function cleanFeedback(text, question, answer, score) {
+  let feedback = String(text ?? '').replace(/\s+/g, ' ').trim()
+    .split(/\s*\b(?:credits?|next steps?|feedback|evidence|criterion|score)\s*:/i)[0].trim();
+  // a sentence carrying the scheme's arrows is a pasted scheme chain, not a comment on this answer
+  const all = (feedback.match(/[^.!?]+(?:[.!?]+|$)/g) ?? []).map(sentence => sentence.trim())
+    .filter(sentence => !/→|\(\d\)/.test(sentence));
+  // feedback that denies what the student plainly wrote cannot be trusted at all
+  if (all.some(sentence => deniesWhatAnswerSays(sentence, answer))) return '';
+  const sentences = all.filter(sentence =>
+    // the marker's own vocabulary is not feedback, and "no credit" contradicts a positive mark
+    !/\b(?:synthetic|rubric|mark-bearing|discussion levels|route limits)\b/i.test(sentence) &&
+    // nor are its instructions echoed back ("Credit for equivalent economic reasoning.")
+    !/^(?:credit|accept|award|respect|treat the|keep (?:normal )?mark limits)\b/i.test(sentence) && !fillerSentence.test(sentence) &&
+    !(score && /^no (?:credit|marks?|relevant|economic (?:reasons?|points?|arguments?))\b/i.test(sentence)));
+  feedback = sentences.slice(0, 2).join(' ').trim();
+  if (feedback.split(/\s+/).length < 4 || feedback.length > 360) return '';
+  if (looksGarbled(feedback, question, answer)) return '';
+  const words = plainText(feedback);
+  if (plainText(question.scheme).includes(words) || plainText(question.note).includes(words)) return '';
+  // a short fragment made only of scheme words ("one: linked explanation of each") says nothing about the answer
+  const schemeWords = new Set(contentWords(question.scheme + ' ' + (question.note ?? '')));
+  if (feedback.split(/\s+/).length < 10 && contentWords(feedback).every(word => schemeWords.has(word))) return '';
+  if (!score && /^(?:good|great|well done|excellent|correct|you (?:have )?(?:clearly|correctly))\b/i.test(feedback)) return '';
+  if (score === question.marks && /\b(?:does not|doesn't|fails to|missing|no (?:mark|credit)|incorrect)\b/i.test(feedback)) return '';
+  return /[.!?]$/.test(feedback) ? feedback : feedback + '.';
+}
+
+// A stock phrase the small model appends to many replies; it carries no advice about the answer.
+const fillerSentence = /\brather than relying on (?:a|an|the)\b/i;
+
+/* "No original equilibrium was stated." about an answer that states the original equilibrium. */
+const claimVerbs = new Set(['stat', 'given', 'giv', 'mention', 'identifi', 'identify', 'explain', 'link', 'provid', 'show',
+  'shown', 'includ', 'made', 'make', 'credit', 'response', 'found', 'demonstrat', 'express', 'clear', 'clearly', 'develop']);
+function deniesWhatAnswerSays(sentence, answer) {
+  if (!/^(?:no|there (?:is|are) no|the (?:answer|response) (?:does not|doesn't|did not))\b/i.test(sentence.trim())) return false;
+  const said = new Set(contentWords(answer));
+  const claim = contentWords(sentence).filter(word => !claimVerbs.has(word));
+  return claim.length > 0 && claim.every(word => said.has(word));
+}
+
+function defaultFeedback(question, score) {
+  if (!score) return 'No creditable point from the mark scheme was found in this answer.';
+  if (score === question.marks) return 'Your answer covers what the mark scheme requires for full marks.';
+  return 'Part of your answer is creditable (' + score + ' of ' + question.marks + ' marks); the rest needs more of the required points or linked explanation.';
+}
+
+/* Turn a usable model grade into the student's result: score within the cap, credits quoting the answer,
+   readable feedback, and the verified mark-scheme result when that is at least as high. */
+function finishGrade(question, answer, grade, verified) {
+  const score = Math.max(0, Math.min(question.marks, grade.score));
+  if (verified?.score && verified.score >= score) return verified;
+  // feedback written for a lower mark would contradict full marks from the second reading
+  const written = grade.raised && score === question.marks ? '' : cleanFeedback(grade.feedback, question, answer, score);
+  return {
+    score, provisional: true,
+    feedback: written || defaultFeedback(question, score),
+    credits: validCredits(grade.credits, answer, question, score)
+  };
+}
+
+/* Points from the scheme, for saying what the answer covers and what it still lacks. */
+function schemePoints(question) {
+  const routes = matchingSchemeRoutes(question)?.routes;
+  if (routes) return routes.flat();
+  // "Award 1 mark for X, 1 for Y, and 1 for Z" lists the points themselves after the award wording
+  const body = String(question.scheme ?? '').split('\n')
+    .filter(line => !/^(?:Maximum|Indicative|Further arguments|Arguments (?:supporting|against)|OR\b)/i.test(line.trim()) &&
+      !/^Award [^:]*\d marks?:\s*1 mark for each\b/i.test(line.trim()))
+    // an indicative chain ("• A → B → C") stays one point, so it can be suggested as a whole argument
+    .map(line => /^\s*•.*→/.test(line) ? line.replace(/\s*→\s*/g, ', which leads to ').replace(/;/g, ',') : line)
+    .map(line => line.replace(/^Award (?:up to )?\d+ marks?(?: for [^:]+)?:\s*|^Award \d+ marks? for\s+/i, '')
+      .replace(/,?\s*(?:and )?\b\d(?: marks?)? for\s+/gi, '; '));
+  return [...new Set(body.join('\n').split(/\n|→|;|\(\d\)|(?<=[.!?])\s+/)
+    .map(point => point.replace(/^\s*(?:•|\d+\.)\s*/, '').replace(/^,?\s*and\s+/i, '').replace(/\s+/g, ' ').trim().replace(/[.,;:]+$/, ''))
+    .filter(point => contentWords(point).length >= 2 && !/^(?:Accept|Credit|Do not|Avoid|Equivalent|Award)\b/i.test(point)))];
+}
+
+function answerSentences(answer) {
+  return String(answer ?? '').split(/\n+|(?<=[.!?])\s+/).map(text => text.trim()).filter(text => contentWords(text).length >= 2);
+}
+
+const overlapCount = (a, b) => { const set = new Set(contentWords(b)); return [...new Set(contentWords(a))].filter(word => set.has(word)).length; };
+
+function covered(point, sentences) {
+  const need = Math.min(2, contentWords(point).length);
+  return sentences.some(sentence => overlapCount(point, sentence) >= need);
+}
+
+const sameText = (a, b) => { const x = plainText(a), y = plainText(b); return Boolean(x && y) && (x === y || x.includes(y) || y.includes(x)); };
 
 function reviewStandard(question) {
   if (question.diagram) return 'Give precise construction instructions, including the required axes, curves, labels and changes stated in the mark scheme.';
@@ -1054,15 +1255,66 @@ function existingModelResponse(question) {
   return question.marks !== 8 || (checked && isDevelopedModelDiscussion(checked)) ? checked : undefined;
 }
 
-function schemeCoaching(question, grade) {
-  const evidence = grade.credits?.map(item => item.evidence).filter(Boolean) || [];
-  return {
-    strengths: grade.score ? (evidence.length ? evidence.join('\n') : grade.feedback)
-      : 'The marker found no creditable point on this attempt.',
-    gaps: grade.score === question.marks ? 'The marker awarded full credit on this attempt.'
-      : (grade.nextStep || grade.feedback),
-    next: reviewStandard(question) + ' Use the question’s mark scheme to identify the relevant points and the links you need to explain.'
-  };
+/* Three different things: what the student actually wrote that earned credit, what is still missing, and how to
+   reach full marks. No section repeats another, and "what worked" only quotes the student's own answer. */
+function schemeCoaching(question, grade, answer = '') {
+  const sentences = answerSentences(answer);
+  const points = schemePoints(question);
+  const quote = text => '“' + text.replace(/^[“"]+|[”"]+$/g, '') + '”';
+  const evidence = [...new Set((grade.credits || []).map(item => item.evidence)
+    .filter(text => text && (!answer || quotedInAnswer(text, answer))))];
+  let strengths;
+  if (!grade.score) strengths = 'The marker found no creditable point on this attempt.';
+  else if (evidence.length) strengths = evidence.map(quote).join('\n');
+  else {
+    // the answer's own sentences that carry the most scheme ideas, in the order the student wrote them
+    const topic = [question.prompt, question.context, question.scheme].join(' ');
+    const ranked = sentences.map((sentence, index) => ({ sentence, index,
+      weight: Math.max(0, ...points.map(point => overlapCount(point, sentence))) * 10 + overlapCount(topic, sentence) }))
+      .filter(({ weight }) => weight > 0).sort((a, b) => b.weight - a.weight)
+      .slice(0, Math.min(3, grade.score)).sort((a, b) => a.index - b.index);
+    strengths = ranked.length ? ranked.map(({ sentence }) => quote(sentence)).join('\n')
+      : grade.score === question.marks ? 'Your answer earned full marks.'
+        : 'Your answer earned ' + grade.score + ' of ' + question.marks + ' marks.';
+  }
+  // a scheme route the answer does not touch at all is a concrete way to earn the remaining marks
+  const routes = matchingSchemeRoutes(question)?.routes ?? points.map(point => [point]);
+  const untouched = routes.find(route => !route.some(point => covered(point, sentences)));
+  let gaps;
+  if (grade.score === question.marks) gaps = 'The marker awarded full credit on this attempt.';
+  else if (grade.nextStep) gaps = grade.nextStep;
+  else if (!sentences.length) gaps = 'The answer is too short to show any economic reasoning from the mark scheme.';
+  else if (!grade.score) gaps = 'Nothing in the answer matches a point in the mark scheme yet, so no marks could be given.';
+  else if (question.marks === 8) gaps = grade.score >= 6
+    ? 'End with a judgement that says when one side is stronger and why, using a condition from your analysis.'
+    : grade.score >= 3 ? 'Develop an argument on the other side with its own chain of economic reasoning.'
+      : 'Explain how each point leads to an economic outcome instead of listing points.';
+  else if (question.marks <= 2) gaps = 'Add the second idea the mark scheme credits, such as the linked explanation or the missing part of the definition.';
+  else if (untouched) gaps = 'For the remaining marks, add a further point and explain its effect, for example: ' +
+    untouched.map(point => point.replace(/[.]+$/, '')).join(', which leads to ') + '.';
+  else gaps = 'Some required points or links are missing or not explained clearly enough.';
+  if (sameText(gaps, strengths)) gaps = 'Some required points or links are missing or not explained clearly enough.';
+  const next = grade.score === question.marks
+    ? 'Keep each point linked to its economic effect, as you did here.'
+    : reviewStandard(question) + ' Use the question’s mark scheme to identify the relevant points and the links you need to explain.';
+  return { strengths, gaps, next };
+}
+
+/* The model's coaching is used only if each section says something different and none is cut off. */
+function acceptedCommentary(commentary, coaching, question, answer) {
+  const tidy = text => (text.split(/\s*\bNext steps?\s*:/i)[0].replace(/\s+/g, ' ').trim()
+    .match(/[^.!?]+(?:[.!?]+|$)/g) ?? []).map(sentence => sentence.trim()).filter(sentence => !fillerSentence.test(sentence)).join(' ');
+  // a pasted scheme line ("• A → B → C", "(1)") is the mark scheme again, not coaching on this answer
+  const schemeCopy = text => /→|\(\d\)|^\s*[•*-]\s/m.test(text) || (plainText(text).length > 0 && plainText(question.scheme).includes(plainText(text)));
+  // advice tells the student what to do; a bare noun phrase or a restated scheme point does not
+  const advice = /\b(?:explain|develop|add|link|connect|show|state|identify|use|give|compare|include|define|calculate|analyse|mention|describe|support|make|apply|consider|discuss|judge|evaluate|conclude|label|draw)\b/i;
+  const gaps = tidy(reviewSection(commentary, 'What to improve', 'How to reach full marks'));
+  let next = tidy(reviewSection(commentary, 'How to reach full marks'));
+  if (!gaps || commentary.length >= 1050 || /^none[.!]?$/i.test(gaps) || looksGarbled(gaps, question, answer) ||
+      schemeCopy(gaps) || !advice.test(gaps) || sameText(gaps, coaching.strengths)) return;
+  if (!next || /\b(?:and|or|rather|the|of|to)\s*[:.]?$/i.test(next) || /^none[.!]?$/i.test(next) || !advice.test(next) ||
+      looksGarbled(next, question, answer) || schemeCopy(next) || sameText(next, gaps)) next = coaching.next;
+  return { strengths: coaching.strengths, gaps, next };
 }
 
 function acceptedModelResponse(text) {
@@ -1158,7 +1410,7 @@ async function verifiedModelAnswer(question, report) {
 }
 
 export async function review(question, answer, grade, report) {
-  const review = { ...grade, diagram: question.diagram, coaching: schemeCoaching(question, grade) };
+  const review = { ...grade, diagram: question.diagram, coaching: schemeCoaching(question, grade, answer) };
   report('Preparing feedback and a model response…');
   const system = 'You tutor Cambridge IGCSE Economics 0455 (2027–2029). ' +
     'Use the supplied question-specific mark scheme, including its limits, acceptable alternatives and source data. ' +
@@ -1189,14 +1441,7 @@ export async function review(question, answer, grade, report) {
         creditedEvidence: grade.credits || [], markerNextStep: grade.nextStep || '',
         studentAnswer: answer.slice(0, 4000)
       }, question.marks >= 6 ? 310 : 210);
-    const strengths = reviewSection(commentary, 'What worked', 'What to improve');
-    const gaps = reviewSection(commentary, 'What to improve', 'How to reach full marks');
-    const next = reviewSection(commentary, 'How to reach full marks');
-    if (strengths && gaps && next && commentary.length < 1050 && !/^none[.!]?$/i.test(gaps) &&
-        !/\b(?:next steps|and|or|rather|the|of|to)\s*[:.]?$/i.test(next) &&
-        !/(?:→|Next steps:)/i.test(commentary)) {
-      review.coaching = { strengths: review.coaching.strengths, gaps, next };
-    }
+    review.coaching = acceptedCommentary(commentary, review.coaching, question, answer) || review.coaching;
   } catch {
     // The student keeps their mark and the question-specific mark scheme if coaching fails.
   }
@@ -1207,3 +1452,6 @@ export async function evaluate(question, answer, report) {
   const grade = await mark(question, answer, report);
   return question ? review(question, answer, grade, report) : grade;
 }
+
+// Pure parsing and post-processing steps, exported for the Node tests (no model needed).
+export const markingSteps = { schemePoints, isOffTopic, readGrade, finishGrade, cleanFeedback, validCredits, schemeCoaching, acceptedCommentary, exactRouteGrade, matchingSchemeRoutes };

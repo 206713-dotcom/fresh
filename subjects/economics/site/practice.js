@@ -8,7 +8,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('trained-marker.js?v=21', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('trained-marker.js?v=23', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const READY = 'The marker is ready. Your answers stay on this device.';
   let state = 'checking', note = '', marker = null, cacheModule = null, queue = Promise.resolve();
@@ -179,7 +179,8 @@
       let last = st.textContent; const started = Date.now();
       const slow = setInterval(() => { const s = Math.round((Date.now() - started) / 1000); if (s >= 45) st.textContent = last + ' Still working (' + s + ' s); on this device it can take a few minutes.'; }, 5000);
       try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
-      catch (er) { st.textContent = (er && er.message) || 'The answer couldn’t be marked. Try again.'; }
+      // if the AI could not settle a mark at all, the mark scheme is opened so the student can still check the answer
+      catch (er) { st.textContent = ((er && er.message) || 'The answer couldn’t be marked. Try again.') + ' Compare your answer with the mark scheme below.'; card.querySelector('.wq-scheme').hidden = false; }
       finally { clearInterval(slow); btn.disabled = false; ta.readOnly = false; }
     });
   }

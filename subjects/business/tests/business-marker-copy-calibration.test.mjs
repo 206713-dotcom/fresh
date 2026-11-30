@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 
-const GIT = 'C:\\Users\\jayde\\AppData\\Local\\Programs\\WorkBuddyAI\\resources\\vendor\\PortableGit\\cmd\\git.exe';
+const GIT = 'git';
 const repo = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const markerPath = new URL('../js/views/ai-marker.js', import.meta.url);
 const dataDir = new URL('../data/', import.meta.url);

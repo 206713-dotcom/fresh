@@ -14,7 +14,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-6'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-8'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -53,7 +53,7 @@
     const id = explicitId || (card && card.dataset.wq); if (!id) return;
     cancelDraft(id);
     const all = drafts(); delete all[id]; store.set(DRAFTS_KEY, all);
-    if (card) { const ta = card.querySelector('textarea'); if (ta) ta.value = ''; paintDraftHint(card); }
+    if (card) { const ta = card.querySelector('textarea'); if (ta) { ta.value = ''; provenance.set(ta, newProvenance(0)); } paintDraftHint(card); }
   }
   function paintDraftHint(card) {
     if (!card) return; const d = drafts()[card.dataset.wq];
@@ -392,14 +392,90 @@
     return `<div class="bp-layout bp-stacked" ${attrs}>${layoutBarHtml(layout)}${cy}${qs}</div>`;
   }
   const AO = { ao1: 'Knowledge', ao2: 'Application', ao3: 'Analysis', ao4: 'Evaluation' };
-  function resultHtml(r, q) {
+
+  /* ---------- "written by an AI tool?" notice (never changes the mark) ----------
+     The signal is HOW the text arrived in this textarea during this visit:
+     characters pasted (or dropped) versus typed, and how fast typed text
+     appeared. Writing style can only strengthen a borderline paste signal;
+     style alone never shows the note, because judging authorship by style is
+     unreliable and wrongly accusing a student is the worst outcome. Text that
+     was already in the box (a saved draft or an answer re-opened from history)
+     arrived without input events, so it counts as neither pasted nor typed. */
+  const AI_NOTE = 'This answer looks like it was pasted in or written by an AI tool. You’ll learn more by writing it in your own words — try the next one yourself. (Your mark is not affected.)';
+  const NOTE_MIN_CHARS = 300;      /* a long answer only (~50+ words); a short paste is normal */
+  const FAST_CPS = 15;             /* far faster than anyone types, sustained */
+  const FAST_MIN_CHARS = 300;
+  const PAUSE_MS = 3000;           /* gaps longer than this are thinking time, not typing */
+  function newProvenance(len) { return { pasted: 0, typed: 0, bulk: 0, activeMs: 0, lastT: 0, prevLen: len || 0, pendingPaste: false, pendingPasteLen: 0 }; }
+  /* Pure reducer: one input event -> updated counts. ev = { inputType, len, t } */
+  function recordInput(rec, ev) {
+    const len = Math.max(0, ev.len | 0), delta = len - rec.prevLen, type = String(ev.inputType || '');
+    const isPaste = /^insertFrom(?:Paste|Drop|PasteAsQuotation)/.test(type) || (rec.pendingPaste && !type);
+    const clip = isPaste ? (rec.pendingPasteLen > 0 ? rec.pendingPasteLen : Math.max(0, delta)) : 0;
+    rec.prevLen = len; rec.pendingPaste = false; rec.pendingPasteLen = 0;
+    /* characters that left the box (deleted, or replaced by a paste over a
+       selection) leave the counts too: pasted, deleted and rewritten = rewritten */
+    const removed = Math.max(0, (isPaste ? clip : Math.max(0, delta)) - delta);
+    const sum = rec.pasted + rec.typed + rec.bulk;
+    if (removed && sum > 0) { const k = Math.max(0, (sum - removed) / sum); rec.pasted *= k; rec.typed *= k; rec.bulk *= k; }
+    if (isPaste) { rec.pasted += clip; return rec; }
+    if (delta <= 0) return rec;
+    if (delta > 20) { rec.bulk += delta; return rec; } /* dictation, autocorrect, text set by the page: unknown origin */
+    rec.typed += delta;
+    if (rec.lastT && ev.t - rec.lastT <= PAUSE_MS) rec.activeMs += Math.max(0, ev.t - rec.lastT);
+    rec.lastT = ev.t;
+    return rec;
+  }
+  /* Style can only add weight to a paste/speed signal; never decides alone. */
+  function aiStyleScore(text) {
+    const t = String(text || ''), paras = t.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+    let s = 0;
+    if ((t.match(/(?:^|[.!?]\s+|\n)(?:Additionally|Furthermore|Moreover|In conclusion|Ultimately|Notably|Overall|Consequently),/g) || []).length >= 3) s++;
+    if ((t.match(/—/g) || []).length >= 2) s++;
+    if (paras.length >= 3) {
+      const lens = paras.map(p => p.split(/\s+/).length), mean = lens.reduce((a, b) => a + b, 0) / lens.length;
+      const sd = Math.sqrt(lens.reduce((a, b) => a + (b - mean) * (b - mean), 0) / lens.length);
+      if (mean >= 40 && sd / mean < 0.2) s++;
+    }
+    if (t.length >= 400 && !/(?:^|\s)i\s|\s{2,}\S|[a-z]\.[A-Z]|\b(?:teh|recieve|thier|alot|becuase|definately|seperate)\b/.test(t)) s++;
+    return s;
+  }
+  /* Decide whether to show the note. Returns { show, reason, pastedShare, cps, style }. */
+  function writingCheck(rec, answer, boxText) {
+    const text = String(answer || '').trim(), len = text.length;
+    const out = { show: false, reason: '', pastedShare: 0, cps: 0, style: 0 };
+    if (!rec || len < NOTE_MIN_CHARS) return out;
+    /* The box was changed by the page, not by the student (a saved answer
+       restored, history re-opened): what is in it now did not arrive by paste. */
+    if (boxText != null && String(boxText).length !== rec.prevLen) return out;
+    out.pastedShare = Math.min(1, rec.pasted / len);
+    out.cps = rec.activeMs > 0 ? rec.typed / (rec.activeMs / 1000) : 0;
+    const fast = rec.typed >= FAST_MIN_CHARS && rec.activeMs > 0 && out.cps > FAST_CPS;
+    out.style = aiStyleScore(text);
+    if (out.pastedShare >= 0.7 && rec.pasted >= NOTE_MIN_CHARS) { out.show = true; out.reason = 'pasted'; }
+    else if (fast) { out.show = true; out.reason = 'fast'; }
+    else if (out.pastedShare >= 0.4 && rec.pasted >= NOTE_MIN_CHARS && out.style >= 2) { out.show = true; out.reason = 'pasted+style'; }
+    return out;
+  }
+  const provenance = new WeakMap();
+  function provenanceOf(ta) {
+    if (!ta) return null;
+    let rec = provenance.get(ta);
+    if (!rec) { rec = newProvenance(String(ta.value || '').length); provenance.set(ta, rec); }
+    return rec;
+  }
+  function aiNoteHtml(check) {
+    return check && check.show ? `<p class="hm-note wr-ai-note" role="note" style="margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft,rgba(0,0,0,.05))">${esc(AI_NOTE)}</p>` : '';
+  }
+
+  function resultHtml(r, q, writing) {
     const max = r.maxMarks || q.mark_value, pct = Math.round((r.totalScore || 0) / max * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
     const st = ai() && typeof ai().state === 'function' ? ai().state() : null;
     const localRequested = !!(st && st.localAiRequested === true);
     const localNote = !r.isAiEvaluated && localRequested
       ? `<p style="margin:0"><small>Marked by the Instant Examiner — local AI: ${esc(r.localAiNote || '')}</small></p>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localNote}
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localNote}${aiNoteHtml(writing)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
       <details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || q.model_answer)}</details>${mv('auditHtml', r)}</div>`;
@@ -414,7 +490,12 @@
     root._bpFind = find; /* relayout uses the same question lookup for new AO chips */
     if (root._bpAoObserver) { try { root._bpAoObserver.disconnect(); } catch (e) { } }
     root._bpAoObserver = observeAos(root, find);
-    Array.prototype.forEach.call(root.querySelectorAll('[data-wq]'), card => { paintDraftHint(card); wireAos(card, find); });
+    Array.prototype.forEach.call(root.querySelectorAll('[data-wq]'), card => { paintDraftHint(card); wireAos(card, find); provenanceOf(card.querySelector('textarea')); });
+    /* text already in a box when it is first focused (saved draft, history) is not "pasted now" */
+    root.addEventListener('focusin', e => { if (e.target && e.target.tagName === 'TEXTAREA') provenanceOf(e.target); });
+    const markPaste = e => { const ta = e.target && e.target.tagName === 'TEXTAREA' ? e.target : null; if (!ta) return; const rec = provenanceOf(ta); rec.pendingPaste = true; try { const d = e.clipboardData || e.dataTransfer; rec.pendingPasteLen = d ? String(d.getData('text') || '').replace(/\r\n/g, '\n').length : 0; } catch (er) { rec.pendingPasteLen = 0; } };
+    root.addEventListener('paste', markPaste);
+    root.addEventListener('drop', markPaste);
     if (window.BizExaminerPanel && typeof window.BizExaminerPanel.mount === 'function') {
       if (epStop) { try { epStop(); } catch (e) { } }
       epStop = window.BizExaminerPanel.mount(root, { find });
@@ -422,7 +503,10 @@
     root.addEventListener('input', e => {
       const ta = e.target && e.target.tagName === 'TEXTAREA' ? e.target : null;
       const card = ta && ta.closest && ta.closest('[data-wq]');
-      if (card && root.contains(card)) queueDraft(card, ta.value);
+      if (card && root.contains(card)) {
+        recordInput(provenanceOf(ta), { inputType: e.inputType, len: String(ta.value || '').length, t: Date.now() });
+        queueDraft(card, ta.value);
+      }
     });
     root.addEventListener('click', async e => {
       const lb = e.target.closest && e.target.closest('[data-bp-layout-set]');
@@ -459,7 +543,7 @@
       btn.disabled = true; st.textContent = ai() && ai().isReady() && ai().getMode() !== 'instant' ? 'The local AI is marking your answer… this can take a minute.' : 'Marking…';
       try {
         await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.');
-        card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = '';
+        card.querySelector('.wq-result').innerHTML = resultHtml(r, q, writingCheck(provenance.get(ta), answer, ta.value)); st.textContent = '';
         if (window.BizExaminerPanel && typeof window.BizExaminerPanel.update === 'function') {
           window.BizExaminerPanel.update(Object.assign({}, r, { questionId: card.dataset.wq }));
         }
@@ -636,6 +720,8 @@
   window.BizPractice = {
     panelHtml, mountPanel, setHtml, questionHtml, caseHtml, wire, qid, load, loadPaper2: p2LazyBank,
     payload, resultHtml,
+    /* how the answer arrived (paste / typing speed) -> the AI-tool notice; it never changes a mark */
+    writingCheck, recordInput, newProvenance, aiStyleScore, aiNoteText: AI_NOTE,
     /* new optional hooks for the history / marking-view modules */
     getLayout, setLayout, relayout,
     historyHtml, paintHistory: paintHist, openSelfAssessment: openOverride,
