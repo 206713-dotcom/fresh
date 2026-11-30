@@ -513,5 +513,5 @@
     T = Math.min(f.dur, f.scenes[0][0] * 0.6); draw(); T = 0; bar.value = 0; time.textContent = `0:00 / ${mmss(f.dur)}`; cap.textContent = f.scenes[0][1];
     return () => { dead = true; if (playing) hush(); if (activeStop === stopMe) activeStop = null; cancelAnimationFrame(raf); document.removeEventListener('visibilitychange', onVis); if (io) io.disconnect(); if (ro) ro.disconnect(); };
   }
-  window.Films = { has: id => !!MAP[id], of: listOf, title: n => (F[n] || {}).title, names: Object.keys(F), lectures: n => Object.keys(MAP).filter(k => listOf(k).includes(n)), mount, count: Object.keys(F).length, _F: F };
+  window.Films = { kit: { atom, el, txt, line, arrow, ring, box, curve, shell, particles, profile, boltzPic, nucleus, diff, metal, crowd, cell, bond, axes, lvl, lobe, ethene, water, carr, C, W, H, TAU, ez, sg, lerp, cl, rnd, bnc }, voice: getVoice, say, has: id => !!MAP[id], of: listOf, title: n => (F[n] || {}).title, names: Object.keys(F), lectures: n => Object.keys(MAP).filter(k => listOf(k).includes(n)), mount, count: Object.keys(F).length, _F: F };
 })();
