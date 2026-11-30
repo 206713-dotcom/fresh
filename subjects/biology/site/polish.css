@@ -285,3 +285,11 @@ html.menu-open, html.zoom-open { overflow: hidden; }
 /* wide screens: use the space, keep lines readable */
 @media (min-width: 1600px) { .page { max-width: 1320px; } }
 @media print { .bnav, .bmenu, .zoom-btn, .lesson-pager, .bio-toast, .skip { display: none !important; } body { padding-bottom: 0 !important; } }
+
+/* touch: the last few controls up to finger size (final device audit) */
+@media (pointer: coarse) {
+  html .fig-split .ctl input[type=range] { height: 32px; }
+  html .home-more .hm-foot a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 6px; }
+  html section.col.panel ol li a { min-height: 44px; }
+  html .seg button { min-width: 44px; min-height: 44px; }
+}

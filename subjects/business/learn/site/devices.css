@@ -212,3 +212,10 @@ body .bb-flag-card { max-height: calc(100dvh - 32px); }
   .stage-pick a:hover, .tile:hover, .bv-big:hover, .pt-el:hover { transform: none; }
   .film-big:hover { transform: translate(-50%, -50%); }
 }
+
+/* touch: the site title, the live-scene note and breadcrumbs up to finger size (final device audit) */
+@media (pointer: coarse) {
+  html .fresh-subject-bar a.fresh-subject-title { display: inline-flex; align-items: center; min-height: 44px; }
+  html details.live-note > summary { display: flex; align-items: center; min-height: 44px; }
+  html nav.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+}

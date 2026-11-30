@@ -613,3 +613,6 @@ body.dl-maxed { overflow: hidden; }
   .dl-card, .dl-tw { box-shadow: none; break-inside: avoid; }
   .dl-table { min-width: 0; font-size: 9pt; }
 }
+
+/* touch: small text links get a finger-size target (final device audit) */
+@media (pointer: coarse) { html .dl-root a.dl-small { display: inline-flex; align-items: center; min-height: 44px; } }

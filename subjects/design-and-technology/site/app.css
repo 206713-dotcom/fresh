@@ -829,3 +829,6 @@ html { scroll-padding-top: calc(var(--bar) + 72px); }
 .qnote { content-visibility: auto; contain-intrinsic-size: auto 280px; }
 .g-item { content-visibility: auto; contain-intrinsic-size: auto 96px; }
 @media (max-width: 620px) { .rec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .rec { padding: 14px 12px; } .rec b { font-size: 24px; } }
+
+/* touch: short breadcrumb words get a full finger-size target (final device audit) */
+@media (pointer: coarse) { html nav.crumbs a { min-width: 44px; justify-content: center; } }

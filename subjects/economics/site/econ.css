@@ -427,3 +427,10 @@ html { scroll-padding-top: calc(var(--bar-h, var(--bar)) + 14px); }
   .econ-lesson-video .ev-controls button { min-height: 44px; padding-inline: 12px; }
   .econ-lesson-video .ev-progress { height: 44px; }
 }
+
+/* touch: checklist ticks and filter big enough for a finger (final device audit) */
+@media (pointer: coarse) {
+  html .workbook-ticks label { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+  html .workbook-ticks input, html .checklist-filter input { width: 22px; height: 22px; }
+  html .checklist-filter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+}
