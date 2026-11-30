@@ -1292,3 +1292,4 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); 
 .dx-exam { margin: 14px 0 4px; padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, #f59e0b 12%, transparent); border-left: 4px solid #f59e0b; }
 .dx-exam .lbl { font: 600 11.5px var(--display); letter-spacing: .08em; text-transform: uppercase; color: #a35f00; } .dx-exam p { margin: 6px 0 0; }
 .dx-wfw { margin: 10px 0 0; font-size: 13.5px; color: #a35f00; }
+.hw-hand { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line, #d6dde6); } .hw-hand h3 { margin: 0 0 6px; } .hw-hand p { margin: 0 0 12px; color: var(--ink-2); }
