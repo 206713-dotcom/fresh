@@ -18,8 +18,7 @@
     ] },
     { t: 'Look up', c: '#16a37f', items: [
       ['⚛️', 'Periodic Table', 'All 118 elements, with data', '#periodic-table'],
-      ['🔎', 'Dictionary', 'Every term, explained', '#dictionary'],
-      ['📝', 'Definitions', 'The exact wording examiners want', '#definitions'],
+      ['🔎', 'Dictionary', 'Every term and exact definition', '#dictionary'],
       ['🤖', 'Ask Tutor', 'Ask a question, any time', 'tutor']
     ] },
     { t: 'You and your class', c: '#8b5cf6', items: [
