@@ -789,7 +789,7 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <link rel="stylesheet" href="css/v3.css">
 <link rel="stylesheet" href="css/v4.css">
 <link rel="stylesheet" href="css/v5.css">
-<link rel="stylesheet" href="css/twistor.css">
+<link rel="stylesheet" href="css/twistor.css?v=film1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
 </head>
 <body class="locked">
@@ -803,6 +803,8 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <div class="gate tw-gate" id="gate">
   <canvas id="tw-canvas" class="gate-canvas tw-canvas" aria-hidden="true"></canvas>
   <div class="gate-shade" aria-hidden="true"></div>
+  <div class="tw-eq" id="tw-film" aria-hidden="true"><p class="tw-eq-m"><span style="--i:0">(</span><span style="--i:1"><i>i</i></span><span style="--i:2"><i>γ</i><sup><i>μ</i></sup></span><span style="--i:3">∂<sub><i>μ</i></sub></span><span style="--i:4">&#8201;−&#8201;</span><span style="--i:5"><i>m</i></span><span style="--i:6">)</span><span style="--i:7"><i>ψ</i></span><span style="--i:8">&#8201;=&#8201;0</span></p><p class="tw-eq-c">Dirac’s equation for the electron, 1928</p></div>
+  <div class="tw-film-dots" id="tw-film-dots" role="group" aria-label="Ideas in the film" hidden></div>
 <nav class="fresh-subject-bar" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
   <span class="fresh-subject-title">Twistor</span>
@@ -820,8 +822,21 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
     <p class="tw-local">No account, no sign-in. Your progress is saved in this browser.</p>
   </div>
   <details class="gate-cap tw-cap"><summary>What you are looking at</summary>
-    <p>A single twistor, as Roger Penrose draws it. A twistor of this kind is a family of light rays that twist around each other, called a Robinson congruence. Freeze it at one instant and the directions of the rays line up along these circles: the fibres of the Hopf map of the 3-sphere, projected into ordinary space. They lie on nested tori around one round core circle, and the straight line through the middle is one of them too, a circle that closes at infinity. Each circle is linked once with every other.</p>
-    <p>Honest caveats: in Penrose’s picture the whole pattern also drifts along the axis at the speed of light, which is not shown. The slow turn and the circles sliding round their tori only show the shape (the sliding carries the family onto itself). The colours only tell the circles apart. The bright points run along the circles, as light runs along a ray.</p>
+    <div class="tw-cap-body">
+    <p>A short film about the ideas modern physics is built on, drawn with tens of thousands of points of light. Each idea flows into the next, and the film loops.</p>
+    <ol>
+      <li><b>Fields.</b> In quantum field theory empty space is full of fields, never quite still; a particle is a ripple of one. Two pass straight through each other, and pairs flicker in and out of the vacuum.</li>
+      <li><b>Paths.</b> Feynman’s sum over histories: every path from start to end counts, each with a phase, shown as its colour. Paths far from the thrown stone’s arc cancel; the arc, where the phases agree, survives.</li>
+      <li><b>Symmetry.</b> Noether’s theorem: each continuous symmetry gives a conserved quantity. Gravity pulls the same way in every direction, so the planet’s angular momentum (the arrow) never changes, and the slices it sweeps in equal times have equal areas.</li>
+      <li><b>Light.</b> Each arrow is the phase of a matter field. Turning the arrows changes nothing physical, as long as the links between them turn too, and the little squares stay dark. Light is a twist around the squares that no turning of the arrows can remove.</li>
+      <li><b>Mass.</b> The energy of the Higgs field is shaped like a hat. The field rolls off the top into the valley and picks a direction; the particles crossing above, at light speed until then, slow down because they now have mass.</li>
+      <li><b>Spacetime.</b> Two black holes spiral together, merge and ring, sending out gravitational waves, as LIGO first heard in 2015.</li>
+      <li><b>Black holes.</b> Hot gas circling a black hole, with the far side’s light bent over and under the shadow and starlight bent around it. Hawking showed that a black hole also glows, very faintly, by itself.</li>
+      <li><b>Strings.</b> String theory’s idea: particles are notes of one vibrating string. A string’s history is a tube; when two strings join, the surface changes smoothly, with no point where it happens. No experiment has tested this yet.</li>
+      <li><b>One line.</b> The Standard Model and gravity written as one formula. It covers everyday physics; how galaxies like this one turn (dark matter) is among the things it does not explain.</li>
+    </ol>
+    <p>Honest caveats: sizes, speeds and colours are drawing aids, ripples are exaggerated by many powers of ten, and the black hole’s bending of light is an approximation. Move the pointer to bend the light like a small mass, tap to send a ripple, and use the dots to jump between ideas.</p>
+    </div>
   </details>
 </div>
 <script>try{if(sessionStorage.getItem('tw-intro')){document.getElementById('gate').hidden=true;document.body.classList.remove('locked')}}catch(e){}</script>
@@ -861,7 +876,7 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
     <span class="pill" id="progress-pill"></span>
     <span class="uchip" id="user-chip" hidden></span>
     <button type="button" class="hbtn msearch-btn" id="msearch-btn" title="Search" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13 13 L17.4 17.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-    <button type="button" class="hbtn" id="gate-btn" title="Back to the twistor" aria-label="Back to the start screen"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.6" cy="10" r="4.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.4 5.1a4.9 4.9 0 1 1-2.1 9.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <button type="button" class="hbtn" id="gate-btn" title="Back to the start screen" aria-label="Back to the start screen"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="7.6" cy="10" r="4.9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.4 5.1a4.9 4.9 0 1 1-2.1 9.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     <button type="button" class="hbtn read-btn" id="read-btn" aria-expanded="false" aria-controls="rs-pop" title="Reading settings" aria-label="Reading settings"><span aria-hidden="true">Aa</span></button>
     <button type="button" class="hbtn" id="theme-btn" aria-pressed="false" title="Switch to the light theme" aria-label="Switch to the light theme"><svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 12.6A7 7 0 0 1 7.4 3.8a7 7 0 1 0 8.8 8.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
     <button type="button" class="btn small tw-askbtn" id="tw-ask-open" title="Ask a question: answers come from the lessons (Ctrl+K)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.6" cy="8.6" r="5.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6.9 7.4a1.8 1.8 0 1 1 2.6 1.6c-.6.3-.9.7-.9 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="8.6" cy="11.6" r=".75" fill="currentColor"/></svg><span>Ask Twistor</span></button>
@@ -906,7 +921,9 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <script>WL.twPost && WL.twPost();</script>
 <script src="js/app.js"></script>
 <script src="js/tour.js"></script>
-<script src="js/tw-gate.js"></script>
+<script src="js/tw-qft.js?v=1"></script>
+<script src="js/tw-film.js?v=1"></script>
+<script src="js/tw-gate.js?v=film1"></script>
 <script src="js/tw-smooth.js"></script>
 <script src="js/tw-ask.js"></script>
 </body>
