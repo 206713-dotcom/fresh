@@ -675,8 +675,31 @@
   /* Case banks are lazy, ~100-case chunks. A mock needs a whole syllabus
      section, so map a unit to its chunk range once from the small indexes and
      join those chunks into the same pooled array the old full section files
-     produced. Section N is 1000 cases in Paper 1, ~500 in Paper 2. */
-  const P1_CHUNKS = getJSON('paper1-index.json').then(idx => {
+     produced. Section N is 1000 cases in Paper 1, ~500 in Paper 2. The raw
+     chunks live in paperN.sections/ under the canonical paperN-section-N.json
+     name (the same name as the gz chunk, minus .gz); nothing is fetched from
+     the data root and no monolithic bank is used. A one-off server blip must
+     not poison the tab, so use the same short retry as study-site practice.js:
+     two retries after 250 ms, cached in-flight promises keyed by the full
+     path (subdirectory included), and failed entries evicted so a later
+     attempt can fetch the chunk again. */
+  const CHUNK_TRIES = 2, CHUNK_BACKOFF = 250, CHUNK_J = Object.create(null);
+  const chunkFetch = typeof window.fetch === 'function' ? window.fetch.bind(window) : (typeof fetch === 'function' ? fetch : null);
+  function chunkJSON(path) {
+    if (CHUNK_J[path]) return CHUNK_J[path];
+    function attempt(left) {
+      return Promise.resolve().then(() => chunkFetch(DATA + path, { cache: 'force-cache' })).then(r => {
+        if (!r.ok) throw new Error(path + ' ' + r.status);
+        return r.json();
+      }).catch(err => {
+        if (!left) throw err;
+        return new Promise(resolve => setTimeout(resolve, CHUNK_BACKOFF)).then(() => attempt(left - 1));
+      });
+    }
+    CHUNK_J[path] = attempt(CHUNK_TRIES).catch(err => { delete CHUNK_J[path]; throw err; });
+    return CHUNK_J[path];
+  }
+  const P1_CHUNKS = chunkJSON('paper1-index.json').then(idx => {
     const size = idx.chunkSize || 100, byUnit = {};
     Object.keys(idx.unit_positions || {}).forEach(unit => {
       const seen = [...new Set((idx.unit_positions[unit] || []).map(pos => Math.floor((Number(pos) - 1) / size) + 1))];
@@ -686,18 +709,18 @@
     });
     return byUnit;
   }).catch(() => ({}));
-  const P2_CHUNKS = getJSON('paper2-index.json').then(idx => {
+  const P2_CHUNKS = chunkJSON('paper2-index.json').then(idx => {
     const size = idx.sectionSize || 55;
     return Array.from({ length: Math.ceil((idx.total || 3000) / size) }, (_, i) => i + 1);
   }).catch(() => [1, 2, 3, 4, 5, 6]);
   const p1Sec = (n, unit) => P1_CHUNKS.then(byUnit => {
     const nums = unit && byUnit[unit] && byUnit[unit].length ? byUnit[unit] : (byUnit[String(n)] || [n]);
-    return Promise.all(nums.map(k => getJSON(`paper1-section-${k}.json`))).then(parts => [].concat(...parts));
+    return Promise.all(nums.map(k => chunkJSON(`paper1.sections/paper1-section-${k}.json`))).then(parts => [].concat(...parts));
   });
   const p2Sec = n => P2_CHUNKS.then(nums => {
     const per = Math.max(1, Math.ceil(nums.length / 6));
     const from = (Math.max(1, Number(n) || 1) - 1) * per + 1;
-    return Promise.all(nums.slice(from - 1, from - 1 + per).map(k => getJSON(`paper2-section-${k}.json`))).then(parts => [].concat(...parts));
+    return Promise.all(nums.slice(from - 1, from - 1 + per).map(k => chunkJSON(`paper2.sections/paper2-section-${k}.json`))).then(parts => [].concat(...parts));
   });
   PAGES.mocks = ({ body, alive, cleanup }) => {
     const cl = []; cleanup(() => cl.forEach(f => f()));

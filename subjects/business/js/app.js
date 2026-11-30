@@ -83,7 +83,9 @@
     Object.keys(params || {}).forEach(function (k) {
       query += "&" + encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
     });
-    try { history.replaceState(null, "", location.pathname + query); }
+    /* A real navigation must add a history entry so Back returns to the view
+       the student came from (the popstate listener below re-renders it). */
+    try { history.pushState(null, "", location.pathname + query); }
     catch (e) { location.search = query; return; }
     EC.render();
   };

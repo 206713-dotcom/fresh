@@ -29,7 +29,7 @@ for (const bank of BANKS) {
       const expected = i === idx.sections.length - 1
         ? mono.length - (idx.sections.length - 1) * size : size;
       assert.equal(sec.count, expected, `chunk ${sec.n} has the expected size`);
-      const file = `data/${prefix}.sections/${p === 1 ? `${sec.file}.json` : `section-${sec.n}.json`}`;
+      const file = `data/${prefix}.sections/${prefix}-section-${sec.n}.json`;
       const arr = readJSON(file);
       assert.equal(arr.length, expected, `${file} holds ${expected} cases`);
       concatenated = concatenated.concat(arr);
@@ -153,12 +153,13 @@ function makePracticeHarness(saved) {
   };
   const dataFor = (url) => {
     const u = String(url);
-    const m = /paper([12])(?:-index\.json|\.sections\/(?:paper\1-section-|section-)(\d+)\.json)/.exec(u);
+    const m = /paper([12])(?:-index\.json|\.sections\/paper\1-section-(\d+)\.json)/.exec(u);
     if (!m) throw new Error('Unexpected fetch: ' + u);
     if (u.includes('index.json')) return readJSON(`data/paper${m[1]}-index.json`);
     const idx = readJSON(`data/paper${m[1]}-index.json`);
     const sec = idx.sections.find(s => s.n === Number(m[2]));
-    return readJSON(`data/paper${m[1]}.sections/${m[1] === 1 ? `${sec.file}.json` : `section-${sec.n}.json`}`);
+    assert.ok(sec, 'chunk is listed in the index: ' + u);
+    return readJSON(`data/paper${m[1]}.sections/paper${m[1]}-section-${sec.n}.json`);
   };
   const window = {
     localStorage,
@@ -218,14 +219,14 @@ test('study site loads a Paper 2 chunk only, then prefetches the next near its e
   assert.equal(resp.ok, true);
   const bank = await resp.json();
   await flush();
-  const chunkFetches = h.fetched.filter(u => /paper2\.sections\/section-\d+\.json/.test(u));
+  const chunkFetches = h.fetched.filter(u => /paper2\.sections\/paper2-section-\d+\.json/.test(u));
   assert.equal(chunkFetches.length, 1, 'exactly one Paper 2 chunk is fetched initially');
   assert.equal(bank.section, 2);
   assert.equal(bank.total, 3000);
   assert.equal(bank.length, sec.count, 'the lazy bank holds only the current chunk');
   bank.filter(() => true);
   await flush();
-  assert.ok(h.fetched.some(u => /paper2\.sections\/section-3\.json/.test(u)),
+  assert.ok(h.fetched.some(u => /paper2\.sections\/paper2-section-3\.json/.test(u)),
     'within 10 cases of the chunk end, the next chunk is prefetched');
   assert.ok(!h.fetched.some(u => /paper2\.json/.test(u)), 'the monolithic bank is never fetched');
 });

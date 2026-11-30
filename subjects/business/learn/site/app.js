@@ -421,6 +421,9 @@
       if (typeof stopInfo === 'function') cleanups.push(stopInfo);
       return;
     }
+    /* The Boss battle is mounted by BizBossCanvas, not BizTools.render, so
+       without this the tab keeps the title of the previous tool. */
+    if (name === 'boss') document.title = 'Boss battle · EcBiz Business';
     if (OLD_TOOL[name]) { location.replace(OLD_TOOL[name]); return; }
     if (!window.BizTools) { view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['#tools', 'Tools']])}<p class="def-wait">The tools did not load. Reload the page to try again.</p></div>`; return; }
     const stop = (name === 'boss' && window.BizBossCanvas && typeof window.BizBossCanvas.mount === 'function')
@@ -557,6 +560,9 @@
   function navTarget(h) {
     if (!h || h === 'start' || h === 'enter') return '';
     if (h.startsWith('tool/')) return 'tools';
+    /* The past-paper reader is a tool page even though it has a top-level
+       alias, so it must light up the same header pill as #tool/pastpapers. */
+    if (h === 'pastpapers') return 'tools';
     const head = h.split('/')[0];
     if (['practice', 'business', 'models', 'films', 'terms', 'flashcards'].includes(head)) return head;
     return TOP[h] || BY[h] ? 'business' : '';
@@ -591,8 +597,10 @@
     }
     else if (h.startsWith('video/')) {
       const vid = decodeURIComponent(h.slice(6));
+      document.title = 'Video · EcBiz Business';
       const stop = window.BizVideoBridge && window.BizVideoBridge.route(view, vid, {
         postId: vid,
+        onOpen: hit => { if (hit && hit.title) document.title = hit.title + ' · EcBiz Business'; },
         onClose: () => { location.hash = '#films'; }
       });
       if (typeof stop === 'function') cleanups.push(stop);

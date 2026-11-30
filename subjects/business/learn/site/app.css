@@ -290,7 +290,12 @@ main { display: block; }
   .lect-list { grid-template-columns: minmax(0, 1fr); } .def-list { grid-template-columns: minmax(0, 1fr); } .stage-head { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .tiles, .board, .cols-2, .opts, .tests { grid-template-columns: minmax(0, 1fr); } .stage-pick { grid-template-columns: repeat(2, 1fr); } .topic { grid-template-columns: 62px 1fr; } .topic-no b { font-size: 32px; }
+  .tiles, .board, .cols-2, .opts, .tests { grid-template-columns: minmax(0, 1fr); } .stage-pick { grid-template-columns: repeat(2, 1fr); } .topic { grid-template-columns: 62px minmax(0, 1fr); overflow: visible; } .topic-no b { font-size: 32px; }
+  /* section overviews: one card per row, and no clipping of badges or titles */
+  .topic-main { padding: 14px 14px 10px; }
+  .topic-main h2 { flex-wrap: wrap; row-gap: 4px; } .topic-main h2 small { white-space: normal; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .lcard { min-width: 0; padding: 14px; } .lcard h3, .lcard p { overflow-wrap: anywhere; } .lcard-foot { gap: 8px 12px; }
   .page, .hub { padding-left: 16px; padding-right: 16px; } .ms > div { grid-template-columns: minmax(0, 1fr); } .formulas div { grid-template-columns: minmax(0, 1fr); gap: 6px; } .brand small { display: none; }
   .notes { font-size: 17px; } .start-top { padding: 14px 16px; } .start h1 { font-size: 36px; } .dl div { grid-template-columns: 110px 1fr; }
   .stage-pick { grid-template-columns: repeat(4, 1fr); gap: 6px; } .stage-pick a { padding: 10px 6px; justify-items: center; } .stage-pick i { display: none; } .stage-pick b { font-size: 13.5px; gap: 5px; white-space: nowrap; } .stage-pick b::before { width: 6px; height: 6px; }

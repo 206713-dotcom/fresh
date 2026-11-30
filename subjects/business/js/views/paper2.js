@@ -140,7 +140,7 @@
       if (state.sections[i].n === n) return state.sections[i];
     }
     var size = sectionSize();
-    return { n: n, title: 'Section ' + n, file: 'paper2.sections/section-' + n + '.json',
+    return { n: n, title: 'Section ' + n, file: 'paper2.sections/paper2-section-' + n + '.json',
       loadName: 'paper2.sections/paper2-section-' + n, count: size,
       start: (n - 1) * size + 1, end: n * size };
   }

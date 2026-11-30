@@ -66,11 +66,10 @@ test('non-gzip fallback requests real files for every chunk', async () => {
       await EC.load(name);
       assert.equal(requested.length, 1, `${name}: expected one plain fetch`);
       const url = requested[0];
-      assert.match(url, /^\.\/data\/paper[12]\.sections\/section-\d+\.json$/,
-        `${name}: fallback URL ${url} does not mirror the plain JSON layout`);
+      assert.match(url, /^\.\/data\/paper[12]\.sections\/paper[12]-section-\d+\.json$/,
+        `${name}: fallback URL ${url} does not mirror the canonical plain JSON layout`);
       assert.ok(existsSync(onDisk(url)), `${name}: ${url} -> ${onDisk(url)} does not exist`);
-      /* The canonical raw name from the index must exist too (Paper 1's
-         primary chunk name; Paper 2's name alias). */
+      /* The canonical raw name from the index is now the only plain chunk. */
       const rawName = sec.gz.replace(/\.gz$/, '');
       assert.ok(existsSync(onDisk(`./data/${rawName}`)), `${name}: ${rawName} must exist`);
       assert.ok(existsSync(onDisk(`./data/gz/${sec.gz}`)), `${name}: gz ${sec.gz} must exist`);

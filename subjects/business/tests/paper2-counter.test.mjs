@@ -35,15 +35,15 @@ const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const source = read('js/views/paper2.js');
 const indexJson = JSON.parse(read('data/paper2-index.json'));
 const SIZE = indexJson.sectionSize;          // 55 cases per chunk, from the index
-const section1 = JSON.parse(read('data/paper2.sections/section-1.json'));
-const section2 = JSON.parse(read('data/paper2.sections/section-2.json'));
+const section1 = JSON.parse(read('data/paper2.sections/paper2-section-1.json'));
+const section2 = JSON.parse(read('data/paper2.sections/paper2-section-2.json'));
 
 /* Every chunk is real data from disk. Loading them all keeps the harness
  * honest: a wrapping Prev must visibly land on case 3,000, not silently
  * fail to load an unknown chunk. */
 const sectionCache = {};
 for (let n = 1; n <= indexJson.sections.length; n += 1) {
-  sectionCache[n] = JSON.parse(read(`data/paper2.sections/section-${n}.json`));
+  sectionCache[n] = JSON.parse(read(`data/paper2.sections/paper2-section-${n}.json`));
 }
 const plain = (value) => JSON.parse(JSON.stringify(value));
 const flush = async () => {

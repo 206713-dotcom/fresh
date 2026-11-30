@@ -13,12 +13,13 @@
  *
  * Reads the untouched monolithic banks (data/paper1.json, data/paper2.json) and
  * the existing indexes, then writes:
- *   data/paper1.sections/paper1-section-N.json   (canonical raw chunk)
- *   data/paper1.sections/section-N.json          (fast-load.js plain fallback)
+ *   data/paper1.sections/paper1-section-N.json   (single canonical raw chunk)
  *   data/gz/paper1.sections/paper1-section-N.json.gz
- *   data/paper2.sections/section-N.json          (canonical raw chunk)
- *   data/paper2.sections/paper2-section-N.json   (name-alias, same data)
+ *   data/paper2.sections/paper2-section-N.json   (single canonical raw chunk)
  *   data/gz/paper2.sections/paper2-section-N.json.gz
+ *
+ * The old section-N.json aliases are no longer written; fast-load.js now uses
+ * the canonical raw name directly as its non-gzip fallback.
  *   data/paper1-index.json, data/paper2-index.json
  *
  * Every chunk is a slice of the monolithic bank in its original order, so the
@@ -126,9 +127,6 @@ function buildPaper1() {
     const gz = `paper1.sections/paper1-section-${n}.json.gz`;
     const size = writeChunk(raw, gz, arr);
     min = Math.min(min, size); max = Math.max(max, size);
-    /* fast-load.js's non-gzip fallback translates the load name to
-       data/paper1.sections/section-N.json; keep that alias in step. */
-    writeFileSync(join(data, 'paper1.sections', `section-${n}.json`), JSON.stringify(arr));
     sections.push({
       code: String(n),
       n,
@@ -144,8 +142,11 @@ function buildPaper1() {
       loadName: `paper1.sections/paper1-section-${n}`
     });
   }
-  cleanStale('paper1.sections', /^(?:paper1-)?section-(\d+)\.json$/, sections.length);
-  cleanStale('paper1.sections', /^(?:paper1-)?section-(\d+)\.json\.gz$/, 0, true);
+  /* Remove any legacy section-N.json aliases left over from older builds,
+     then keep only the canonical chunks in the index. */
+  cleanStale('paper1.sections', /^section-(\d+)\.json$/, 0, true);
+  cleanStale('paper1.sections', /^paper1-section-(\d+)\.json$/, sections.length);
+  cleanStale('paper1.sections', /^section-(\d+)\.json\.gz$/, 0, true);
   cleanStale('gz/paper1.sections', /^paper1-section-(\d+)\.json\.gz$/, sections.length);
 
   const out = {
@@ -178,11 +179,10 @@ function buildPaper2() {
     const n = sections.length + 1;
     const arr = bank.slice(start, start + P2_SIZE);
     const begin = start + 1, end = start + arr.length;
-    const raw = `paper2.sections/section-${n}.json`;
+    const raw = `paper2.sections/paper2-section-${n}.json`;
     const gz = `paper2.sections/paper2-section-${n}.json.gz`;
     const size = writeChunk(raw, gz, arr);
     min = Math.min(min, size); max = Math.max(max, size);
-    writeFileSync(join(data, 'paper2.sections', `paper2-section-${n}.json`), JSON.stringify(arr));
     sections.push({
       n,
       id: `section-${n}`,
@@ -196,8 +196,11 @@ function buildPaper2() {
       end
     });
   }
-  cleanStale('paper2.sections', /^(?:paper2-)?section-(\d+)\.json$/, sections.length);
-  cleanStale('paper2.sections', /^(?:paper2-)?section-(\d+)\.json\.gz$/, 0, true);
+  /* Drop the legacy section-N.json aliases (Paper 2 used to write them as
+     the canonical name) and keep only the canonical chunks in the index. */
+  cleanStale('paper2.sections', /^section-(\d+)\.json$/, 0, true);
+  cleanStale('paper2.sections', /^paper2-section-(\d+)\.json$/, sections.length);
+  cleanStale('paper2.sections', /^section-(\d+)\.json\.gz$/, 0, true);
   cleanStale('gz/paper2.sections', /^paper2-section-(\d+)\.json\.gz$/, sections.length);
 
   const out = {

@@ -242,6 +242,36 @@
   }
   .fresh-subject-bar:has(> .biz-explore) .biz-explore-chevron { width: 12px; height: 12px; }
 }
+/* Narrow phones: the labelled pill is wider than its header cell. Show an
+   icon-only 44px button instead; the label stays in the DOM (visually hidden)
+   so the button keeps its accessible name without touching the JS. */
+@media (max-width: 400px) {
+  .bar > .biz-explore .biz-explore-btn {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+  .bar > .biz-explore .biz-explore-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .bar > .biz-explore .biz-explore-btn::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    flex: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23faf9f6' d='M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+  .bar > .biz-explore .biz-explore-chevron { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .biz-explore-btn,
