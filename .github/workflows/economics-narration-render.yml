@@ -1,0 +1,15 @@
+name: Economics narration render smoke check
+on:
+  push:
+    branches: [codex/economics-narration-render]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check render dependencies
+        run: |
+          command -v ffmpeg
+          python3 --version
