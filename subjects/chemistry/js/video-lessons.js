@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   // which topics have a video so far (the hub shows the rest as "in production")
-  const READY = ['igcse-t1', 'igcse-t2', 'igcse-t3', 'igcse-t4'];
+  const READY = ['igcse-t1', 'igcse-t2', 'igcse-t3', 'igcse-t4', 'igcse-t5', 'igcse-t6', 'igcse-t7', 'igcse-t8', 'igcse-t9', 'igcse-t10', 'igcse-t11', 'igcse-t12'];
   const W = 960, H = 540, TAU = Math.PI * 2;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); }, sg = (u, a, b) => ez((u - a) / (b - a));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
