@@ -49,7 +49,7 @@
     }));
     SECS.forEach(T => TOP[T.hash] = T);
   }
-  const getJSON = f => fetch(DATA + f).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
+  const getJSON = f => fetch(DATA + f + '?v=biz-T1').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   const toVideo = (v, syl) => ({ id: v.video_id, code: v.chapter_code, unit: v.unit_number || +String(v.video_id).replace(/^VID_U(\d).*/, '$1'), title: v.video_title, chapter: v.chapter_title, secs: v.target_duration_sec, scenes: (v.scenes || []).map(s => s.on_screen_title).filter(Boolean), goals: v.learning_objectives || [], syl: !!syl });
   /* The concept videos and the syllabus-point videos are merged once into one view model. A missing syllabus
      file must never take the whole library down, so it degrades to the manifest alone. */
