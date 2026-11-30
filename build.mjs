@@ -17,7 +17,7 @@ for (const f of [
   "index.html", "privacy.html", "contacts.html", "points.html", "points.css", "404.html", "style.css", "home.css",
   "privacy.css", "privacy.js", "search.js", "home.js", "fresh.svg",
   "CNAME", ".nojekyll", "metadata.json", "gis-points.css", "gis-points.js", "fresh-back.js",
-  "fresh-bright.svg", "fresh-subject-header.css",
+  "fresh-bright.svg", "fresh-subject-header.css", "about.css", "about.js",
 ]) {
   const src = path.join(root, f);
   if (existsSync(src)) cpSync(src, path.join(dist, f));
@@ -47,6 +47,12 @@ for (const subject of ["astronomy", "biology", "chemistry", "design-and-technolo
 const englishStudyDesk = path.join(root, "english-study-desk");
 if (existsSync(englishStudyDesk)) {
   cpSync(englishStudyDesk, path.join(dist, "english-study-desk"), { recursive: true });
+}
+
+// freshly/ (the site helper) and beyond/ (university and olympiad courses) are plain static folders
+for (const d of ["freshly", "beyond"]) {
+  const src = path.join(root, d);
+  if (existsSync(src)) cpSync(src, path.join(dist, d), { recursive: true });
 }
 
 // since-1958/ — the Since 1958 3D experience (a copy of the team's project), opened from the homepage

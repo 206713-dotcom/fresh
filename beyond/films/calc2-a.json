@@ -1,0 +1,4111 @@
+{
+ "part": "calc2-a",
+ "films": [
+  {
+   "lecture": "c2-1-1",
+   "title": "Integration by parts",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Integration by parts",
+     "sub": "The product rule, read backwards",
+     "say": "Substitution undoes the chain rule. Today we undo the product rule, and get a method for integrating products such as x cos x, x ln x and x e to the x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(uv)' = u'v + uv'",
+      "uv' = (uv)' - u'v",
+      "\\int u\\,v'\\,dx = uv - \\int v\\,u'\\,dx",
+      "\\int u\\,dv = uv - \\int v\\,du"
+     ],
+     "say": "Start from the product rule. Move one term across, then integrate both sides. The derivative of uv integrates back to uv, leaving the integration by parts formula."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Split the integrand into u and dv",
+      "Differentiate u to get du",
+      "Integrate dv to get v",
+      "Write uv minus the integral of v du",
+      "Finish the new, simpler integral"
+     ],
+     "say": "Every use of the method follows the same five steps. The only real decision is the first one: which factor to differentiate and which to integrate."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "L: logarithms (ln x)",
+      "I: inverse trig (arctan x)",
+      "A: algebraic (x, x²)",
+      "T: trig (sin x, cos x)",
+      "E: exponentials (eˣ)"
+     ],
+     "say": "A useful rule of thumb is LIATE. Choose u from the type that comes earliest in this list, because those get simpler when you differentiate them."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u = x,\\quad dv = \\cos x\\,dx",
+      "du = dx,\\quad v = \\sin x",
+      "\\int x\\cos x\\,dx = x\\sin x - \\int \\sin x\\,dx",
+      "= x\\sin x + \\cos x + C"
+     ],
+     "say": "For x cos x, let u be x and dv be cos x dx. Then v is sin x, the new integral is just the integral of sin x, and we are done."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*cos(x)",
+     "x": [
+      0,
+      1.7
+     ],
+     "y": [
+      -0.1,
+      0.7
+     ],
+     "show": [
+      "area 0 1.5708"
+     ],
+     "label": "y = x cos x",
+     "say": "Here is the curve y equals x cos x. The shaded area from zero to pi over two is x sin x plus cos x evaluated there: pi over two minus one, about 0.571."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Good choice",
+      "items": [
+       "u = x, dv = eˣ dx",
+       "new integral ∫ eˣ dx",
+       "answer (x − 1)eˣ + C"
+      ]
+     },
+     "right": {
+      "title": "Bad choice",
+      "items": [
+       "u = eˣ, dv = x dx",
+       "new integral ½∫ x²eˣ dx",
+       "the power of x went up"
+      ]
+     },
+     "say": "Compare two choices for x e to the x. Differentiating x makes it disappear. Integrating x instead raises the power, so the new integral is harder than the old."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u = \\ln x,\\quad dv = dx",
+      "du = \\tfrac1x\\,dx,\\quad v = x",
+      "\\int \\ln x\\,dx = x\\ln x - \\int 1\\,dx",
+      "= x\\ln x - x + C"
+     ],
+     "say": "A single function can be integrated by parts too. Take u equal to ln x and dv equal to dx. Differentiating removes the logarithm, and the new integral is simply x."
+    },
+    {
+     "kind": "graph",
+     "fn": "ln(x)",
+     "x": [
+      0.5,
+      3.2
+     ],
+     "y": [
+      -0.8,
+      1.3
+     ],
+     "show": [
+      "area 1 2.71828"
+     ],
+     "label": "y = ln x",
+     "say": "The shaded region under ln x, from one to e, has area x ln x minus x between those limits: zero minus minus one, which is exactly one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int \\arctan x\\,dx = x\\arctan x - \\int \\frac{x}{1+x^2}\\,dx",
+      "= x\\arctan x - \\tfrac12\\ln(1+x^2) + C"
+     ],
+     "say": "The same move works for arctan x. Its derivative is one over one plus x squared, and the integral that remains is a logarithm after a simple substitution."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_a^b u\\,dv = \\Big[uv\\Big]_a^b - \\int_a^b v\\,du",
+      "\\int_0^1 x e^{x}\\,dx = \\big[x e^{x}\\big]_0^1 - \\int_0^1 e^{x}\\,dx",
+      "= e - (e - 1) = 1"
+     ],
+     "say": "For definite integrals, evaluate the boundary term uv at both limits. For x e to the x from zero to one, the boundary term is e and the remaining integral is e minus one, giving one."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Parts undoes the product rule",
+      "Differentiate the factor that simplifies",
+      "Integrate the factor that does not get worse",
+      "Use dv = dx for ln x and arctan x",
+      "Evaluate boundary terms at both limits"
+     ],
+     "say": "To sum up: parts moves a derivative from one factor to the other. Choose u to simplify, check you can integrate dv, and never forget the boundary term."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-1-2",
+   "title": "Repeated parts and reduction formulas",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Parts, again and again",
+     "sub": "Tables, cycles and reduction formulas",
+     "say": "Some integrals need integration by parts more than once. Today we organise the repetitions, handle integrals that come back to themselves, and turn powers into recurrences."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int x^2e^{x}\\,dx = x^2e^{x} - \\int 2x\\,e^{x}\\,dx",
+      "= x^2e^{x} - \\Big(2xe^{x} - \\int 2e^{x}\\,dx\\Big)",
+      "= (x^2 - 2x + 2)\\,e^{x} + C"
+     ],
+     "say": "For x squared e to the x, one step lowers the power to one, and a second step lowers it to zero. Watch the minus sign in front of the bracket."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*exp(x)",
+     "x": [
+      -0.3,
+      1.3
+     ],
+     "y": [
+      -0.2,
+      3
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y = x² eˣ",
+     "say": "The shaded area under x squared e to the x, from zero to one, is the antiderivative evaluated there: e minus two, about 0.718."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "D column: u and its derivatives down to 0",
+      "I column: dv and its successive antiderivatives",
+      "Signs alternate: plus, minus, plus, minus",
+      "Multiply each D entry by the I entry one row lower",
+      "Add the signed products"
+     ],
+     "say": "The tabular method does the bookkeeping. Differentiate down one column, integrate down the other, and pair each entry with the one diagonally below it, alternating signs."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "+   x³   ↘   −cos x",
+      "−   3x²  ↘   −sin x",
+      "+   6x   ↘   cos x",
+      "−   6    ↘   sin x",
+      "+   0"
+     ],
+     "say": "For x cubed sin x, the D column runs x cubed, three x squared, six x, six, zero. The I column cycles through the antiderivatives of sin x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int x^3\\sin x\\,dx = -x^3\\cos x + 3x^2\\sin x",
+      "\\quad + 6x\\cos x - 6\\sin x + C"
+     ],
+     "say": "Reading the diagonals with alternating signs gives the whole antiderivative at once: four applications of integration by parts in a single line."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "I = \\int e^{x}\\sin x\\,dx",
+      "I = e^{x}\\sin x - e^{x}\\cos x - I",
+      "2I = e^{x}(\\sin x - \\cos x)",
+      "I = \\tfrac12 e^{x}(\\sin x - \\cos x) + C"
+     ],
+     "say": "For e to the x sin x, two steps bring back the original integral with a minus sign. Treat I as an unknown, move it across, and divide by two."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x)*sin(x)",
+     "x": [
+      -0.2,
+      3.4
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "show": [
+      "area 0 3.14159"
+     ],
+     "label": "y = eˣ sin x",
+     "say": "The shaded area under e to the x sin x from zero to pi is one half of e to the pi plus one, about 12.07."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "S_n = \\int \\sin^n x\\,dx",
+      "S_n = -\\tfrac1n\\sin^{n-1}x\\cos x + \\tfrac{n-1}{n}\\,S_{n-2}",
+      "W_n = \\int_0^{\\pi/2}\\sin^n x\\,dx = \\tfrac{n-1}{n}\\,W_{n-2}"
+     ],
+     "say": "For a general power n, one integration by parts gives a reduction formula linking S n to S n minus two. On zero to pi over two, the boundary term vanishes."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)^6",
+     "x": [
+      -0.1,
+      1.7
+     ],
+     "y": [
+      -0.1,
+      1.1
+     ],
+     "show": [
+      "area 0 1.5708"
+     ],
+     "label": "y = sin⁶x",
+     "say": "So the shaded area under sine to the sixth, from zero to pi over two, is five sixths times three quarters times one half times pi over two: five pi over thirty-two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W_{2m} = \\frac{1\\cdot3\\cdots(2m-1)}{2\\cdot4\\cdots(2m)}\\cdot\\frac{\\pi}{2}",
+      "W_{2m+1} = \\frac{2\\cdot4\\cdots(2m)}{3\\cdot5\\cdots(2m+1)}"
+     ],
+     "say": "Unwinding the recurrence gives the Wallis integrals in closed form: products of odd and even numbers, with a factor of pi over two only for even powers."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Repeat parts with the same kind of u",
+      "Tabular method: diagonal products, alternating signs",
+      "Cyclic integral: solve the equation for I",
+      "Reduction formula: link Iₙ to Iₙ₋₁ or Iₙ₋₂",
+      "Wallis: boundary terms vanish on [0, π/2]"
+     ],
+     "say": "To sum up: keep differentiating the same factor, let the table track the signs, solve for cyclic integrals, and use reduction formulas when the power is a letter."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-1-3",
+   "title": "Trigonometric integrals",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Trigonometric integrals",
+     "sub": "Powers and products of sines, cosines, tangents and secants",
+     "say": "Today we integrate products of trigonometric powers. One identity, chosen well, turns almost every one of them into a polynomial or a simple sum."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "sin²x + cos²x = 1",
+      "sec²x = 1 + tan²x",
+      "sin²x = ½(1 − cos 2x)",
+      "cos²x = ½(1 + cos 2x)",
+      "d/dx tan x = sec²x, d/dx sec x = sec x tan x"
+     ],
+     "say": "These are the tools. The Pythagorean identities convert even powers, the half-angle identities lower powers, and the two derivatives tell us which substitution to make."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int \\sin^3x\\cos^2x\\,dx = \\int (1-\\cos^2x)\\cos^2x\\,\\sin x\\,dx",
+      "u = \\cos x,\\quad du = -\\sin x\\,dx",
+      "= -\\int (u^2 - u^4)\\,du",
+      "= \\tfrac15\\cos^5x - \\tfrac13\\cos^3x + C"
+     ],
+     "say": "When the power of sine is odd, save one sine, convert the rest to cosines, and substitute u equals cos x. Remember that du carries a minus sign."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)^3",
+     "x": [
+      -0.2,
+      3.4
+     ],
+     "y": [
+      -0.2,
+      1.1
+     ],
+     "show": [
+      "area 0 3.14159"
+     ],
+     "label": "y = sin³x",
+     "say": "The same method gives the shaded area under sine cubed from zero to pi: cos x minus cos cubed over three, at the two ends, which is four thirds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sin^2x\\cos^2x = \\tfrac14\\sin^2 2x",
+      "= \\tfrac18(1 - \\cos 4x)",
+      "\\int \\sin^2x\\cos^2x\\,dx = \\tfrac{x}{8} - \\tfrac{\\sin 4x}{32} + C"
+     ],
+     "say": "With only even powers there is nothing to save. Instead, combine with sin x cos x equals half sin two x, then lower the power again with the half-angle identity."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)^2; 0.5",
+     "x": [
+      -0.2,
+      6.5
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area 0 6.28318"
+     ],
+     "label": "y = sin²x and y = ½",
+     "say": "Here is sine squared over a full period, with the line at height one half. The curve averages exactly one half, so the shaded area is pi."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Secant power even",
+      "items": [
+       "save sec²x",
+       "rest: sec²x = 1 + tan²x",
+       "u = tan x"
+      ]
+     },
+     "right": {
+      "title": "Tangent power odd",
+      "items": [
+       "save sec x tan x",
+       "rest: tan²x = sec²x − 1",
+       "u = sec x"
+      ]
+     },
+     "say": "Tangents and secants follow the same idea. With an even power of secant, save secant squared and let u be tan x. With an odd tangent power, save sec x tan x and let u be sec x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int \\sec x\\,dx = \\int \\frac{\\sec^2x + \\sec x\\tan x}{\\sec x + \\tan x}\\,dx",
+      "= \\ln\\lvert \\sec x + \\tan x \\rvert + C"
+     ],
+     "say": "The secant integral needs a trick: multiply top and bottom by sec x plus tan x. The numerator becomes the derivative of the denominator, so the answer is a logarithm."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sin A\\cos B = \\tfrac12\\big[\\sin(A-B) + \\sin(A+B)\\big]",
+      "\\sin 3x\\cos x = \\tfrac12(\\sin 2x + \\sin 4x)",
+      "\\int_0^{\\pi/2} \\sin 3x\\cos x\\,dx = \\tfrac12"
+     ],
+     "say": "Products of different frequencies become sums. Sin three x cos x is half of sin two x plus sin four x, and over zero to pi over two the integral is exactly one half."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(3*x)*sin(5*x)",
+     "x": [
+      -3.3,
+      3.3
+     ],
+     "y": [
+      -1.1,
+      1.1
+     ],
+     "show": [
+      "area -3.14159 3.14159"
+     ],
+     "label": "y = sin 3x sin 5x",
+     "say": "Over minus pi to pi, the product sin three x times sin five x has shaded regions above and below the axis that cancel exactly. The integral is zero: different frequencies are orthogonal."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Odd sine or cosine power: save one, substitute",
+      "Both even: half-angle identities",
+      "Even secant power: u = tan x",
+      "Odd tangent power: u = sec x",
+      "Different frequencies: product-to-sum"
+     ],
+     "say": "To sum up: look at which powers are odd, choose the factor to save, and let an identity do the rest. Products of different multiples become sums."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-1-4",
+   "title": "Trigonometric and hyperbolic substitution",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Trigonometric substitution",
+     "sub": "Making square roots disappear",
+     "say": "Square roots of quadratics resist ordinary substitution. Today we let x itself be a sine, tangent or secant, so that a Pythagorean identity removes the root completely."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(9-x^2)",
+     "x": [
+      -3.5,
+      3.5
+     ],
+     "y": [
+      -0.5,
+      3.5
+     ],
+     "show": [
+      "area -3 3"
+     ],
+     "label": "y = √(9 − x²)",
+     "say": "Here is the graph of the square root of nine minus x squared: the top half of a circle of radius three. The shaded area under it is nine pi over two."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "√(a² − x²): put x = a sin θ, root becomes a cos θ",
+      "√(a² + x²): put x = a tan θ, root becomes a sec θ",
+      "√(x² − a²): put x = a sec θ, root becomes a tan θ"
+     ],
+     "say": "Each of the three shapes of root has its own substitution, chosen so that one of the three Pythagorean identities turns a sum or difference of squares into a single square."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x=3\\sin\\theta,\\quad dx=3\\cos\\theta\\,d\\theta",
+      "\\sqrt{9-x^2}=\\sqrt{9\\cos^2\\theta}=3\\cos\\theta",
+      "\\int\\sqrt{9-x^2}\\,dx=9\\int\\cos^2\\theta\\,d\\theta",
+      "=\\tfrac92\\left(\\theta+\\sin\\theta\\cos\\theta\\right)+C"
+     ],
+     "say": "Put x equal to three sine theta. Then dx is three cos theta d theta, the root becomes three cos theta, and the integral becomes nine times the integral of cos squared."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Restrict θ to [−π/2, π/2]",
+      "There sine is one-to-one",
+      "There cos θ ≥ 0, so √(cos²θ) = cos θ",
+      "Undo with θ = arcsin(x/3)"
+     ],
+     "say": "The interval for theta matters. On minus pi over two to pi over two, sine is one-to-one and cosine is never negative, so the root is removed without a sign error."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sin\\theta=\\frac{x}{3},\\quad \\cos\\theta=\\frac{\\sqrt{9-x^2}}{3}",
+      "\\int\\sqrt{9-x^2}\\,dx=\\frac92\\arcsin\\frac{x}{3}+\\frac{x}{2}\\sqrt{9-x^2}+C"
+     ],
+     "say": "To return to x, draw a right triangle with opposite side x and hypotenuse three. The adjacent side is the original root, which gives cos theta, and the answer follows."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1+x^2)^(3/2)",
+     "x": [
+      -0.5,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area 0 1.732"
+     ],
+     "label": "y = (1 + x²)^(−3/2)",
+     "say": "For a definite integral, change the limits instead. With x equal to tan theta, this shaded area from zero to root three becomes the integral of cos theta from zero to pi over three."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^{\\sqrt3}\\frac{dx}{(1+x^2)^{3/2}}=\\int_0^{\\pi/3}\\frac{\\sec^2\\theta}{\\sec^3\\theta}\\,d\\theta",
+      "=\\int_0^{\\pi/3}\\cos\\theta\\,d\\theta=\\sin\\frac{\\pi}{3}=\\frac{\\sqrt3}{2}"
+     ],
+     "say": "The secant squared from dx cancels against secant cubed, leaving cosine. Its integral is sine of pi over three, which is root three over two. No triangle is needed."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x^2+1)",
+     "x": [
+      -0.5,
+      1.5
+     ],
+     "y": [
+      -0.2,
+      2
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y = √(x² + 1)",
+     "say": "Hyperbolic functions give another route. Since cosh squared minus sinh squared is one, putting x equal to sinh t turns this root into cosh t. The shaded area is about one point one four eight."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x=\\sinh t,\\quad dx=\\cosh t\\,dt",
+      "\\int\\sqrt{x^2+1}\\,dx=\\int\\cosh^2t\\,dt=\\tfrac12\\left(t+\\sinh t\\cosh t\\right)+C",
+      "=\\tfrac{x}{2}\\sqrt{x^2+1}+\\tfrac12\\ln\\left(x+\\sqrt{x^2+1}\\right)+C"
+     ],
+     "say": "With x equal to sinh t, the integral becomes the integral of cosh squared t. Converting back uses inverse sinh, which equals the logarithm of x plus root of x squared plus one."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/((x+1)^2+1)^2",
+     "x": [
+      -3,
+      1
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area -2 0"
+     ],
+     "label": "y = 1/(x² + 2x + 2)²",
+     "say": "A general quadratic needs completing the square first. Here x squared plus two x plus two is x plus one, squared, plus one, and the shaded area from minus two to zero equals pi over four plus one half."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Trigonometric",
+      "items": [
+       "x = a sin θ, a tan θ, a sec θ",
+       "Restrict θ for the sign",
+       "Convert back with a triangle"
+      ]
+     },
+     "right": {
+      "title": "Hyperbolic",
+      "items": [
+       "x = a sinh t or a cosh t",
+       "cosh² t − sinh² t = 1",
+       "Convert back with logarithms"
+      ]
+     },
+     "say": "Both families rest on a Pythagorean identity. Trigonometric substitutions convert back through a triangle; hyperbolic ones convert back through logarithms, and the two answers always agree up to a constant."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-1-5",
+   "title": "Partial fractions",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Partial fractions",
+     "sub": "Integrating every rational function",
+     "say": "Adding two simple fractions gives one complicated fraction. Partial fractions runs this backwards, so that a hard rational integrand becomes a sum of pieces we can integrate at sight."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{3}{x-2}+\\frac{2}{x+1}=\\frac{3(x+1)+2(x-2)}{(x-2)(x+1)}",
+      "=\\frac{5x-1}{x^2-x-2}"
+     ],
+     "say": "Forwards, three over x minus two plus two over x plus one combine to five x minus one over x squared minus x minus two. We want to reverse this step."
+    },
+    {
+     "kind": "graph",
+     "fn": "(5*x-1)/(x^2-x-2)",
+     "x": [
+      -4,
+      5
+     ],
+     "y": [
+      -10,
+      10
+     ],
+     "show": [
+      "asymptote x=2",
+      "asymptote x=-1"
+     ],
+     "label": "y = (5x − 1)/(x² − x − 2)",
+     "say": "The graph has vertical asymptotes at x equals two and x equals minus one, the roots of the denominator. Each asymptote corresponds to one simple fraction in the decomposition."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Divide if the fraction is improper",
+      "Factor the denominator",
+      "Write the template",
+      "Find the constants",
+      "Integrate each piece"
+     ],
+     "say": "The method has five steps: divide first if the top degree is too big, factor the bottom, write the template, find the constants, and integrate piece by piece."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "(x − a): A/(x − a)",
+      "(x − a)²: A/(x − a) + B/(x − a)²",
+      "x² + bx + c irreducible: (Bx + C)/(x² + bx + c)",
+      "Unknowns in total = degree of the denominator"
+     ],
+     "say": "Each kind of factor has its own template. Repeated factors need every power, irreducible quadratics need a linear numerator, and the number of unknowns always equals the degree of the denominator."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{x+7}{(x-2)(x+3)}=\\frac{A}{x-2}+\\frac{B}{x+3}",
+      "A=\\left.\\frac{x+7}{x+3}\\right|_{x=2}=\\frac95,\\qquad B=\\left.\\frac{x+7}{x-2}\\right|_{x=-3}=-\\frac45"
+     ],
+     "say": "The cover-up rule: to find A, hide the factor x minus two and put x equal to two into what is left. That gives nine fifths; similarly B is minus four fifths."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(x^2-1)",
+     "x": [
+      1.2,
+      4
+     ],
+     "y": [
+      -0.1,
+      1.2
+     ],
+     "show": [
+      "area 2 3"
+     ],
+     "label": "y = 1/(x² − 1)",
+     "say": "Here is one over x squared minus one. Split it into half of one over x minus one, minus one over x plus one; the shaded area from two to three is half the log of three halves."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{7-x}{(x+2)(x-1)^2}=\\frac{A}{x+2}+\\frac{B}{x-1}+\\frac{C}{(x-1)^2}",
+      "A=1,\\quad C=2\\ \\text{(cover-up)},\\quad A+B=0\\Rightarrow B=-1",
+      "\\int=\\ln\\lvert x+2\\rvert-\\ln\\lvert x-1\\rvert-\\frac{2}{x-1}+C"
+     ],
+     "say": "With a repeated factor, cover-up gives A and the top coefficient C. For B, multiply by x and let x grow: A plus B must be zero, so B is minus one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{x+5}{x^2+2x+5}=\\frac12\\cdot\\frac{2x+2}{x^2+2x+5}+\\frac{4}{(x+1)^2+4}",
+      "\\int=\\frac12\\ln(x^2+2x+5)+2\\arctan\\frac{x+1}{2}+C"
+     ],
+     "say": "For an irreducible quadratic, split the numerator into a multiple of the derivative of the bottom plus a constant. The first part gives a logarithm, the second an arctangent after completing the square."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x+5)/(x^2+2*x+5)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -0.5,
+      1.5
+     ],
+     "show": [
+      "area -1 1"
+     ],
+     "label": "y = (x + 5)/(x² + 2x + 5)",
+     "say": "The denominator never vanishes, so this graph has no asymptotes. The shaded area from minus one to one is half of log two plus pi over two, about one point nine two."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Linear factors",
+      "items": [
+       "Simple: logarithms",
+       "Repeated: negative powers",
+       "Cover-up finds top coefficients"
+      ]
+     },
+     "right": {
+      "title": "Irreducible quadratics",
+      "items": [
+       "Logarithm plus arctangent",
+       "Complete the square",
+       "Repeated: tangent substitution"
+      ]
+     },
+     "say": "Linear factors produce logarithms and negative powers. Irreducible quadratics produce a logarithm plus an arctangent. Between them, these are the only ingredients in the integral of any rational function."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{x^4(1-x)^4}{1+x^2}=x^6-4x^5+5x^4-4x^2+4-\\frac{4}{1+x^2}",
+      "\\int_0^1\\frac{x^4(1-x)^4}{1+x^2}\\,dx=\\frac{22}{7}-\\pi>0"
+     ],
+     "say": "A famous finale: long division turns this positive integrand into a polynomial minus four over one plus x squared. Its integral is twenty-two sevenths minus pi, which proves pi is less than twenty-two sevenths."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-1-6",
+   "title": "Rationalising substitutions",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Rationalising substitutions",
+     "sub": "Making any integrand rational",
+     "say": "Partial fractions integrates every rational function. So if a substitution can turn an integrand into a rational function, the problem is solved. This lecture collects the substitutions that do exactly that."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1+sqrt(x))",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      -0.1,
+      1.1
+     ],
+     "show": [
+      "area 0 4"
+     ],
+     "label": "y = 1/(1 + √x)",
+     "say": "Here is one over one plus root x. The square root is the only thing stopping it from being rational. The shaded area from zero to four is four minus two log three."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=\\sqrt x,\\quad x=u^2,\\quad dx=2u\\,du",
+      "\\int\\frac{dx}{1+\\sqrt x}=\\int\\frac{2u}{1+u}\\,du=\\int\\left(2-\\frac{2}{1+u}\\right)du",
+      "=2\\sqrt x-2\\ln\\left(1+\\sqrt x\\right)+C"
+     ],
+     "say": "Let u be the root itself. Then x is u squared and dx is two u du, both polynomials in u, and the integral becomes a rational function that we divide and integrate."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Root of ax + b: let u be the root",
+      "Several roots of x: u = x to the power 1/N, N the lcm",
+      "Rational in eˣ: u = eˣ, dx = du/u",
+      "Rational in sin x and cos x: t = tan(x/2)"
+     ],
+     "say": "Here is the catalogue. For a root of a linear expression, use the root. For several roots, use the lowest common multiple. For exponentials, use e to the x. For sines and cosines, use tan of x over two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=x^{1/6}:\\quad \\sqrt x=u^3,\\quad \\sqrt[3]x=u^2,\\quad dx=6u^5\\,du",
+      "\\int\\frac{dx}{\\sqrt x+\\sqrt[3]x}=6\\int\\frac{u^3}{u+1}\\,du"
+     ],
+     "say": "With both a square root and a cube root, use the sixth root. Then each root is a whole power of u, and the integral becomes six times u cubed over u plus one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "t=\\tan\\frac x2,\\quad -\\pi<x<\\pi",
+      "\\sin x=\\frac{2t}{1+t^2},\\qquad \\cos x=\\frac{1-t^2}{1+t^2}",
+      "dx=\\frac{2\\,dt}{1+t^2}"
+     ],
+     "say": "The Weierstrass substitution. With t equal to tan of x over two, sine and cosine are both rational in t, and so is dx. Any rational function of sine and cosine becomes rational in t."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(2+cos(x))",
+     "x": [
+      -0.5,
+      6.8
+     ],
+     "y": [
+      -0.1,
+      1.2
+     ],
+     "show": [
+      "area 0 6.283"
+     ],
+     "label": "y = 1/(2 + cos x)",
+     "say": "This curve stays between one third and one, so the shaded area over a full period from zero to two pi is clearly positive. It equals two pi over root three, about three point six three."
+    },
+    {
+     "kind": "graph",
+     "fn": "2/sqrt(3)*atan(tan(x/2)/sqrt(3))",
+     "x": [
+      0,
+      6.283
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "label": "F(x) = (2/√3) arctan(tan(x/2)/√3)",
+     "say": "But the antiderivative from the substitution is this curve. It climbs to pi over root three, then jumps down at x equals pi, where tan of x over two is undefined."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F(2\\pi)-F(0)=0\\quad\\text{(wrong: the jump is ignored)}",
+      "\\int_0^{2\\pi}\\frac{dx}{2+\\cos x}=2\\int_0^{\\pi}\\frac{dx}{2+\\cos x}=2\\cdot\\frac{\\pi}{\\sqrt3}=\\frac{2\\pi}{\\sqrt3}"
+     ],
+     "say": "Subtracting the endpoint values gives zero, which is impossible. The cure is symmetry: integrate up to pi, where the formula is valid as a limit, and double the result."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int\\sec x\\,dx=\\int\\frac{2\\,dt}{1-t^2}=\\ln\\left\\lvert\\frac{1+t}{1-t}\\right\\rvert+C",
+      "\\sec x+\\tan x=\\frac{1+\\sin x}{\\cos x}=\\frac{(1+t)^2}{1-t^2}=\\frac{1+t}{1-t}"
+     ],
+     "say": "The same substitution integrates secant. The answer, log of one plus t over one minus t, is exactly log of secant plus tangent, as the second line shows."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Cheaper first",
+      "items": [
+       "Odd in sin x: u = cos x",
+       "Odd in cos x: u = sin x",
+       "Even in both: u = tan x"
+      ]
+     },
+     "right": {
+      "title": "Always works",
+      "items": [
+       "t = tan(x/2)",
+       "Heavier algebra",
+       "Watch the jump at x = π"
+      ]
+     },
+     "say": "Before reaching for the half-angle substitution, check the symmetries: they often give a much shorter calculation. The half-angle substitution always works, but the algebra is heavier and the jumps need care."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find what is not rational",
+      "Choose u so it becomes rational",
+      "Check x and dx are rational in u",
+      "Partial fractions",
+      "Return to x and state the interval"
+     ],
+     "say": "In summary: find the ingredient that is not rational, choose a new variable that tames it, check that x and dx are rational too, finish with partial fractions, and state where the answer is valid."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-1-7",
+   "title": "Strategy for integration",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Strategy for integration",
+     "sub": "Recognise the shape, then choose the tool",
+     "say": "Differentiation follows fixed rules, but integration is a search. In this film we build one plan that tells you which technique to try first, and how to check the result."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Differentiation",
+      "items": [
+       "Fixed rules always apply",
+       "Answer is always elementary",
+       "Product and chain rules"
+      ]
+     },
+     "right": {
+      "title": "Integration",
+      "items": [
+       "Recognise the pattern",
+       "Some answers are not elementary",
+       "Check by differentiating"
+      ]
+     },
+     "say": "On the left, differentiation: fixed rules that always produce a formula. On the right, integration: we must recognise patterns, some antiderivatives are not elementary, and differentiating is our check."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Simplify the integrand",
+      "Look for an obvious substitution",
+      "Classify by form",
+      "Try again: rearrange or combine methods"
+     ],
+     "say": "The plan has four steps. Simplify with algebra or identities. Look for a substitution whose derivative is present. Classify the integrand by its form. If that fails, rearrange or combine methods."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int\\frac{x+1}{x^2+2x+5}\\,dx",
+      "u=x^2+2x+5,\\qquad du=2(x+1)\\,dx",
+      "=\\tfrac12\\int\\frac{du}{u}",
+      "=\\tfrac12\\ln\\left(x^2+2x+5\\right)+C"
+     ],
+     "say": "Step two in action. The derivative of the denominator is twice the numerator, so the substitution u equals the denominator turns this into one half the integral of du over u, a logarithm."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=\\sqrt x,\\qquad x=u^2,\\qquad dx=2u\\,du",
+      "\\int e^{\\sqrt x}\\,dx=\\int 2u\\,e^{u}\\,du",
+      "=e^{u}(2u-2)+C",
+      "=2e^{\\sqrt x}\\left(\\sqrt x-1\\right)+C"
+     ],
+     "say": "Here two methods chain together. The root suggests u equals root x, which turns the integral into two u times e to the u, and integration by parts finishes it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{1}{1+\\sin x}\\cdot\\frac{1-\\sin x}{1-\\sin x}=\\frac{1-\\sin x}{\\cos^2x}",
+      "=\\sec^2x-\\sec x\\tan x",
+      "\\int\\frac{dx}{1+\\sin x}=\\tan x-\\sec x+C"
+     ],
+     "say": "Step four, try again. Multiplying top and bottom by the conjugate, one minus sine x, gives cos squared underneath, and the integrand splits into two entries from the basic table."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y = e^(−x²)",
+     "say": "The bell curve, e to the minus x squared, has no elementary antiderivative. Yet the shaded area from zero to one certainly exists, and it is about zero point seven four six eight."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "e^(−x²) and e^(x²)",
+      "sin x ⁄ x",
+      "sin(x²) and cos(x²)",
+      "1 ⁄ ln x",
+      "√(1 + x³)"
+     ],
+     "say": "These common integrands have no elementary antiderivative, by Liouville's theorem. Their antiderivatives are given names, such as the error function, and their definite integrals are found numerically or by series."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x^2+1)/(x^4+1)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -0.2,
+      1.6
+     ],
+     "show": [
+      "area -1 1"
+     ],
+     "label": "y = (x² + 1)/(x⁴ + 1)",
+     "say": "This integrand is positive and continuous everywhere, so the shaded area from minus one to one must be positive. It equals pi over root two, about two point two two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F(x)=\\tfrac{1}{\\sqrt2}\\arctan\\frac{x^2-1}{\\sqrt2\\,x}",
+      "F(1)-F(-1)=0\\quad\\text{(wrong!)}",
+      "F\\ \\text{jumps by}\\ \\tfrac{\\pi}{\\sqrt2}\\ \\text{at}\\ x=0",
+      "\\int_{-1}^{1}\\frac{x^2+1}{x^4+1}\\,dx=\\frac{\\pi}{\\sqrt2}"
+     ],
+     "say": "A neat antiderivative formula gives zero, which is impossible. The formula jumps at zero, so it is not an antiderivative on the whole interval. Splitting at zero gives the correct pi over root two."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Differentiate the answer",
+      "Expect forms that differ by a constant",
+      "Check absolute values and domains",
+      "erf, Si or li means non-elementary"
+     ],
+     "say": "When you use a table or a computer, differentiate the result, expect different-looking forms that differ by a constant, check domains and absolute values, and read special function names as a warning."
+    },
+    {
+     "kind": "title",
+     "title": "Differentiate to check",
+     "sub": "The safety net under every method",
+     "say": "Whatever method you choose, one habit protects you: differentiate your answer. If you get back the integrand, on an interval, your antiderivative is correct."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-1-8",
+   "title": "Numerical integration",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Numerical integration",
+     "sub": "Trapezoids, midpoints and parabolas",
+     "say": "When no antiderivative can be found, or a function is known only from measurements, we estimate the integral from a few function values, and we prove how accurate the estimate is."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x^2)",
+     "x": [
+      -0.1,
+      1.2
+     ],
+     "y": [
+      -0.2,
+      3
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y = e^(x²)",
+     "say": "The shaded area under e to the x squared, from zero to one, cannot be found with an elementary antiderivative. We will estimate areas like this one from function values."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.5,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      2.2
+     ],
+     "show": [
+      "riemann 1 2 4 left"
+     ],
+     "label": "y = 1/x",
+     "say": "Start with four left rectangles under one over x, from one to two. The function is decreasing, so every left rectangle sticks out above the curve, and the sum overestimates ln 2."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.5,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      2.2
+     ],
+     "show": [
+      "secant 1 2"
+     ],
+     "label": "y = 1/x",
+     "say": "The trapezoidal rule replaces the curve by chords. This single chord from one to two lies above the curve, because one over x is convex, so trapezoids overestimate here."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T_n=\\frac h2\\Big[f(x_0)+2f(x_1)+\\dots+2f(x_{n-1})+f(x_n)\\Big]",
+      "T_n=\\tfrac12\\left(L_n+R_n\\right)",
+      "h=\\frac{b-a}{n}"
+     ],
+     "say": "Adding the trapezium areas counts every interior node twice. The result is also the average of the left and right sums, which is why their first-order errors cancel."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.5,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      2.2
+     ],
+     "show": [
+      "riemann 1 2 4 mid"
+     ],
+     "label": "y = 1/x",
+     "say": "The midpoint rule uses rectangles whose heights are taken at the centre of each strip. With four strips it gives zero point six nine one two, just below ln 2."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.5,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      2.2
+     ],
+     "show": [
+      "tangent 1.5",
+      "point 1.5"
+     ],
+     "label": "y = 1/x",
+     "say": "Why the midpoint rule works: a midpoint rectangle has the same area as the region under the tangent line at the midpoint. For this convex curve the tangent lies below, so it underestimates."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_{-h}^{h}q(x)\\,dx=\\frac h3\\Big(q(-h)+4q(0)+q(h)\\Big)",
+      "S_n=\\frac h3\\Big[f_0+4f_1+2f_2+\\dots+4f_{n-1}+f_n\\Big]",
+      "S_{2n}=\\frac{T_n+2M_n}{3}"
+     ],
+     "say": "Simpson's rule fits a parabola through each three points. Its area is h over three times one, four, one. Adding pairs of strips gives weights one, four, two, four, and so on, ending with one."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "T₄ = 0.69702, error −0.00388",
+      "M₄ = 0.69122, error +0.00193",
+      "S₄ = 0.69325, error −0.00011",
+      "ln 2 = 0.69315"
+     ],
+     "say": "For ln 2 with four strips, the trapezoidal error is about twice the midpoint error and opposite in sign, while Simpson's rule is about thirty-five times more accurate than either."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert E_T\\rvert\\le\\frac{K_2(b-a)^3}{12n^2}",
+      "\\lvert E_M\\rvert\\le\\frac{K_2(b-a)^3}{24n^2}",
+      "\\lvert E_S\\rvert\\le\\frac{K_4(b-a)^5}{180n^4}"
+     ],
+     "say": "The error bounds. K two bounds the second derivative and K four bounds the fourth derivative on the whole interval. Simpson's error falls like one over n to the fourth."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Bound the derivative on all of [a, b]",
+      "Write the error bound as a function of n",
+      "Solve: bound ≤ tolerance",
+      "Round n up, to an even number for Simpson"
+     ],
+     "say": "To choose n, bound the derivative on the whole interval, write the error bound in terms of n, solve the inequality, and round up, to an even number for Simpson's rule."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Trapezoid and midpoint",
+      "items": [
+       "Error like 1/n²",
+       "Double n: error ÷ 4",
+       "Exact for straight lines"
+      ]
+     },
+     "right": {
+      "title": "Simpson",
+      "items": [
+       "Error like 1/n⁴",
+       "Double n: error ÷ 16",
+       "Exact for cubics"
+      ]
+     },
+     "say": "Trapezoid and midpoint are second-order: doubling n divides the error by four. Simpson is fourth-order: doubling n divides it by sixteen, and it is exact for every cubic."
+    },
+    {
+     "kind": "title",
+     "title": "Estimates with guarantees",
+     "sub": "Accuracy you can prove",
+     "say": "A numerical answer is only as good as its error bound. With these rules and their proofs, you can promise the accuracy before you even compute."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-2-1",
+   "title": "Improper integrals over infinite intervals",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Integrals to infinity",
+     "sub": "When an endless region has a finite area",
+     "say": "Can a region that stretches out forever have a finite area? In this film we define integrals over infinite intervals as limits, and find out exactly when they converge."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x^2",
+     "x": [
+      0,
+      8
+     ],
+     "y": [
+      -0.2,
+      1.5
+     ],
+     "show": [
+      "area 1 6"
+     ],
+     "label": "y = 1/x²",
+     "say": "Here is the area under one over x squared from one to six. As the right end moves further out, this shaded area grows, but it never exceeds one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_1^\\infty\\frac{dx}{x^2}=\\lim_{t\\to\\infty}\\int_1^t\\frac{dx}{x^2}",
+      "=\\lim_{t\\to\\infty}\\left(1-\\frac1t\\right)",
+      "=1"
+     ],
+     "say": "We define the integral to infinity as the limit of integrals up to t. Here the area up to t is one minus one over t, which tends to one. The integral converges."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x; 1/x^2",
+     "x": [
+      0,
+      8
+     ],
+     "y": [
+      -0.2,
+      1.5
+     ],
+     "show": [
+      "area 1 6"
+     ],
+     "label": "y = 1/x and y = 1/x²",
+     "say": "Now compare one over x, the higher curve, with one over x squared. Both tend to zero, but the area under one over x up to t is ln t, which grows without bound."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_1^t x^{-p}\\,dx=\\frac{t^{1-p}-1}{1-p}\\quad(p\\ne1)",
+      "p>1:\\ \\ t^{1-p}\\to0,\\ \\ \\int_1^\\infty x^{-p}\\,dx=\\frac{1}{p-1}",
+      "p\\le1:\\ \\ \\text{diverges}"
+     ],
+     "say": "The p-test. For p greater than one, t to the power one minus p tends to zero, and the integral equals one over p minus one. For p at most one, it diverges."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Converges",
+      "items": [
+       "1/x²",
+       "1/x^1.01",
+       "e^(−x)",
+       "x·e^(−x)"
+      ]
+     },
+     "right": {
+      "title": "Diverges",
+      "items": [
+       "1/x",
+       "1/√x",
+       "1",
+       "cos x (oscillates)"
+      ]
+     },
+     "say": "On the left, integrands that decay fast enough on one to infinity, or zero to infinity for the exponentials. On the right, ones that decay too slowly, do not decay, or oscillate for ever."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1+x^2)",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area -5 5"
+     ],
+     "label": "y = 1/(1 + x²)",
+     "say": "This curve runs to infinity in both directions. Split it at zero: each half converges to pi over two, so the total area under the whole curve is exactly pi."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/(1+x^2)",
+     "x": [
+      -8,
+      8
+     ],
+     "y": [
+      -0.7,
+      0.7
+     ],
+     "show": [
+      "area -6 6"
+     ],
+     "label": "y = x/(1 + x²)",
+     "say": "This odd function gives zero over every symmetric interval. But the area on the right alone grows like one half ln of one plus t squared, so the integral diverges."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_{-\\infty}^{\\infty}f=\\int_{-\\infty}^{c}f+\\int_{c}^{\\infty}f",
+      "\\text{both halves must converge}",
+      "\\lim_{t\\to\\infty}\\int_{-t}^{t}f\\ \\text{is only the principal value}"
+     ],
+     "say": "The rule for doubly infinite integrals: both halves must converge separately. The symmetric limit is only the Cauchy principal value, and it can exist when the integral does not."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*exp(-x)",
+     "x": [
+      -0.5,
+      8
+     ],
+     "y": [
+      -0.1,
+      0.5
+     ],
+     "show": [
+      "area 0 7"
+     ],
+     "label": "y = x e^(−x)",
+     "say": "Exponential decay beats any power. The area under x times e to the minus x, from zero to infinity, is exactly one, found by parts and the limit of t over e to the t."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^t xe^{-x}\\,dx=-te^{-t}+1-e^{-t}",
+      "te^{-t}\\to0\\ \\ (\\text{L'H\\^opital})",
+      "\\int_0^\\infty xe^{-x}\\,dx=1"
+     ],
+     "say": "Integrate by parts on zero to t first, then take the limit. L'Hôpital's rule shows t times e to the minus t tends to zero, leaving the value one."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Write the limit explicitly",
+      "Compare with 1/xᵖ: converges if p > 1",
+      "Split doubly infinite integrals",
+      "Never split into ∞ − ∞"
+     ],
+     "say": "To sum up: always write the limit, measure decay against one over x to the p, split doubly infinite integrals into halves, and never split an integral into two divergent pieces."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-2-2",
+   "title": "Areas under a spike",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Improper integrals, type II",
+     "sub": "When the integrand blows up",
+     "say": "Some integrands rush off to infinity at a point of the interval. Today we ask when the region under such a spike still has a finite area."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(x)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "show": [
+      "asymptote x=0",
+      "area 0.5 4"
+     ],
+     "label": "y = 1/√x",
+     "say": "Here is one over root x. It climbs without bound as x approaches zero. We shade only from a safe starting point, x equals one half, up to four."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(x)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "show": [
+      "asymptote x=0",
+      "area 0.04 4"
+     ],
+     "label": "y = 1/√x",
+     "say": "Now slide the starting point t much closer to zero. The shaded strip reaches far up the spike, but it is very thin, so the area grows only a little."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_t^4 x^{-1/2}\\,dx=\\Big[2\\sqrt{x}\\Big]_t^4",
+      "=4-2\\sqrt{t}",
+      "\\xrightarrow[t\\to0^+]{}\\;4"
+     ],
+     "say": "On the interval from t to four everything is ordinary, so we integrate: four minus two root t. As t tends to zero from above, this tends to four. The integral converges to four."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x; 1/sqrt(x)",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      6
+     ],
+     "show": [
+      "asymptote x=0"
+     ],
+     "label": "y = 1/x and y = 1/√x",
+     "say": "Compare one over x with one over root x. Near zero, one over x is much fatter. Its area from t to one is minus log t, which grows without limit."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "∫ from 0 to 1 of x^(−p)",
+      "items": [
+       "converges if p < 1",
+       "value 1/(1 − p)",
+       "diverges if p ≥ 1"
+      ]
+     },
+     "right": {
+      "title": "∫ from 1 to ∞ of x^(−p)",
+      "items": [
+       "converges if p > 1",
+       "value 1/(p − 1)",
+       "diverges if p ≤ 1"
+      ]
+     },
+     "say": "The p-integrals near zero and near infinity point in opposite directions. Near zero a small power is safe; near infinity a large power is safe. The power one fails on both sides."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x^2",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "show": [
+      "asymptote x=0"
+     ],
+     "label": "y = 1/x²",
+     "say": "Now a trap. One over x squared on minus one to one is positive everywhere, with an asymptote in the middle of the interval at x equals zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_{-1}^{1}\\frac{dx}{x^2}\\overset{?}{=}\\Big[-\\tfrac1x\\Big]_{-1}^{1}=-2",
+      "\\int_0^1\\frac{dx}{x^2}=\\lim_{t\\to0^+}\\Big(\\tfrac1t-1\\Big)=\\infty",
+      "\\text{so the integral diverges}"
+     ],
+     "say": "Blindly using the antiderivative gives minus two, impossible for a positive function. Split at zero instead: the right half already diverges, so the whole integral diverges."
+    },
+    {
+     "kind": "graph",
+     "fn": "ln(x)",
+     "x": [
+      0,
+      1.5
+     ],
+     "y": [
+      -4,
+      1
+     ],
+     "show": [
+      "asymptote x=0",
+      "area 0.02 1"
+     ],
+     "label": "y = ln x",
+     "say": "The logarithm also plunges to minus infinity at zero, but very slowly. The shaded region between the curve and the axis, from near zero to one, stays bounded."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_t^1\\ln x\\,dx=\\Big[x\\ln x-x\\Big]_t^1",
+      "=-1-t\\ln t+t",
+      "\\to-1\\quad(t\\ln t\\to0)"
+     ],
+     "say": "Integrating by parts gives x log x minus x. Since t log t tends to zero, the limit is minus one. The region has area one, below the axis."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find every point where the integrand is unbounded",
+      "Split so each piece has one bad point at an end",
+      "Replace the bad point by t and integrate",
+      "Take the one-sided limit for each piece",
+      "Converges only if every piece converges"
+     ],
+     "say": "So the recipe is: find every bad point, split the interval, integrate up to a variable endpoint, take one-sided limits, and demand that every single piece converges."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-2-3",
+   "title": "Trapped between curves",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Comparison tests",
+     "sub": "Convergence without antiderivatives",
+     "say": "Many improper integrals have no antiderivative we can write down. Today we decide whether they converge by comparing them with integrals we already understand."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "area 1 4"
+     ],
+     "label": "y = e^(−x²)",
+     "say": "Here is the bell curve e to the minus x squared. It has no elementary antiderivative, so we cannot simply integrate the shaded tail from one onwards."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2); exp(-x)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "area 1 4"
+     ],
+     "label": "e^(−x²) below e^(−x)",
+     "say": "But from x equals one onwards, the bell curve lies below e to the minus x, the upper curve. That curve's tail has finite area, one over e."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x\\ge1\\ \\Rightarrow\\ x^2\\ge x\\ \\Rightarrow\\ e^{-x^2}\\le e^{-x}",
+      "\\int_1^\\infty e^{-x}\\,dx=e^{-1}",
+      "\\Rightarrow\\ 0<\\int_1^\\infty e^{-x^2}\\,dx\\le e^{-1}"
+     ],
+     "say": "So the inequality comes from x squared being at least x. The bigger integral is one over e, and the smaller one is trapped below it: it converges."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Useful",
+      "items": [
+       "0 ≤ f ≤ g and ∫g converges ⇒ ∫f converges",
+       "f ≥ g ≥ 0 and ∫g diverges ⇒ ∫f diverges"
+      ]
+     },
+     "right": {
+      "title": "Useless",
+      "items": [
+       "f ≤ g and ∫g diverges",
+       "f ≥ g and ∫g converges",
+       "f takes negative values"
+      ]
+     },
+     "say": "Only two directions work. Smaller than convergent means convergent; bigger than divergent means divergent. The other two directions, or a negative integrand, tell us nothing."
+    },
+    {
+     "kind": "graph",
+     "fn": "(2+sin(x))/sqrt(x); 1/sqrt(x)",
+     "x": [
+      1,
+      20
+     ],
+     "y": [
+      0,
+      2.5
+     ],
+     "label": "(2 + sin x)/√x above 1/√x",
+     "say": "The wavy curve, two plus sine x over root x, always stays above one over root x, whose integral from one to infinity diverges. So the wavy integral diverges too."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x)=\\frac{1}{\\sqrt{x^3+5x+1}},\\quad g(x)=x^{-3/2}",
+      "\\frac{f}{g}=\\frac{1}{\\sqrt{1+5x^{-2}+x^{-3}}}\\to1",
+      "0<1<\\infty,\\ p=\\tfrac32>1\\ \\Rightarrow\\ \\text{converges}"
+     ],
+     "say": "Limit comparison keeps only the dominant term. Dividing by x to the minus three halves gives a ratio tending to one, a finite positive limit, so both integrals behave alike: convergent."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "near ∞: keep the highest powers",
+      "near 0: keep the lowest powers",
+      "ln x loses to every positive power",
+      "every power loses to every exponential"
+     ],
+     "say": "To choose a comparison, keep the dominant terms: highest powers at infinity, lowest powers near zero. Remember that logarithms lose to powers and powers lose to exponentials."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(x)/x^2; 1/x^2",
+     "x": [
+      1,
+      12
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "label": "|cos x / x²| ≤ 1/x²",
+     "say": "This integrand changes sign, so compare its absolute value. It never rises above one over x squared, so the integral converges absolutely, and therefore converges."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*exp(-x)",
+     "x": [
+      0,
+      12
+     ],
+     "y": [
+      0,
+      0.7
+     ],
+     "show": [
+      "area 0 12"
+     ],
+     "label": "y = x² e^(−x)",
+     "say": "One famous convergent integral: the gamma function. The shaded area under x squared times e to the minus x, from zero to infinity, equals gamma of three, which is two factorial."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Gamma(s)=\\int_0^\\infty x^{s-1}e^{-x}\\,dx\\quad(s>0)",
+      "\\Gamma(s+1)=s\\,\\Gamma(s)",
+      "\\Gamma(n+1)=n!"
+     ],
+     "say": "Gamma of s converges for every positive s, by comparison at both ends. Integration by parts gives gamma of s plus one equals s times gamma of s, so gamma extends the factorial."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-1",
+   "title": "Slicing solids into discs and washers",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Volumes by slicing",
+     "sub": "Discs, washers and Cavalieri",
+     "say": "To find a volume, slice the solid like a loaf of bread. Each thin slice has volume close to the area of its face times its thickness."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta V\\approx A(x_i^*)\\,\\Delta x",
+      "V\\approx\\sum_{i=1}^{n}A(x_i^*)\\,\\Delta x",
+      "V=\\int_a^b A(x)\\,dx"
+     ],
+     "say": "One slab has volume about A of x times delta x. Adding the slabs gives a Riemann sum, and letting the slabs get thinner turns it into the integral of cross-sectional area."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x)",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      -0.5,
+      2.5
+     ],
+     "show": [
+      "area 0 4"
+     ],
+     "label": "y = √x",
+     "say": "Take the shaded region under root x from zero to four. Spin it about the x-axis and it sweeps out a solid bowl, a paraboloid."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x)",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      -0.5,
+      2.5
+     ],
+     "show": [
+      "riemann 0 4 8 mid"
+     ],
+     "label": "each strip becomes a thin disc",
+     "say": "Each of these eight thin strips, spun about the axis, becomes a thin disc. A disc at position x has radius root x, so its face has area pi times x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\pi\\int_0^4(\\sqrt{x})^2\\,dx",
+      "=\\pi\\int_0^4 x\\,dx",
+      "=8\\pi"
+     ],
+     "say": "So the volume is pi times the integral of root x squared, which is pi times the integral of x from zero to four: eight pi."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; x^2",
+     "x": [
+      -0.2,
+      1.3
+     ],
+     "y": [
+      -0.2,
+      1.3
+     ],
+     "show": [
+      "point 0",
+      "point 1"
+     ],
+     "label": "between y = x and y = x²",
+     "say": "Now the region between the line y equals x and the parabola y equals x squared. The curves meet at x equals zero and x equals one."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Disc",
+      "items": [
+       "region touches the axis",
+       "area π R²"
+      ]
+     },
+     "right": {
+      "title": "Washer",
+      "items": [
+       "region is away from the axis",
+       "area π(R² − r²)",
+       "not π(R − r)²"
+      ]
+     },
+     "say": "Spun about the x-axis, this region leaves a hole, so each slice is a washer. Its area is pi R squared minus pi r squared, never pi times R minus r squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "R=x,\\quad r=x^2",
+      "V=\\pi\\int_0^1\\left(x^2-x^4\\right)dx",
+      "=\\pi\\left(\\tfrac13-\\tfrac15\\right)=\\tfrac{2\\pi}{15}"
+     ],
+     "say": "The outer radius is x and the inner radius is x squared. Integrating x squared minus x to the fourth from zero to one gives two pi over fifteen."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; x^2; 2",
+     "x": [
+      -0.2,
+      1.3
+     ],
+     "y": [
+      -0.2,
+      2.3
+     ],
+     "label": "axis y = 2 above the region",
+     "say": "Spin the same region about the line y equals two instead. Radii are distances to that line: two minus x squared outside, two minus x inside."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\pi\\int_0^1\\left[(2-x^2)^2-(2-x)^2\\right]dx",
+      "=\\pi\\int_0^1\\left(x^4-5x^2+4x\\right)dx",
+      "=\\tfrac{8\\pi}{15}"
+     ],
+     "say": "Expanding the squares leaves x to the fourth minus five x squared plus four x. The volume is eight pi over fifteen, four times as large, because the region travels further."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\pi\\int_{-r}^{r}\\left(r^2-x^2\\right)dx",
+      "=\\pi\\left[r^2x-\\tfrac{x^3}{3}\\right]_{-r}^{r}",
+      "=\\tfrac43\\pi r^3"
+     ],
+     "say": "Discs also give the ball. Spinning the half-disc under root of r squared minus x squared gives pi times this integral, which is four thirds pi r cubed."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Sketch the region, the axis and one slice",
+      "Find the limits from the intersections",
+      "Write each radius as a distance to the axis",
+      "Integrate π(R² − r²)"
+     ],
+     "say": "The recipe: sketch the region, the axis and one typical slice; find the limits; write each radius as a distance to the axis; then integrate pi times R squared minus r squared."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-2",
+   "title": "Volumes by cylindrical shells",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Cylindrical shells",
+     "sub": "Slicing parallel to the axis",
+     "say": "Discs slice a solid across its axis. Today we slice it along the axis instead, into thin nested tubes called cylindrical shells, like the layers of a roll of paper."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*(3-x)",
+     "x": [
+      -0.5,
+      3.5
+     ],
+     "y": [
+      -0.5,
+      4.5
+     ],
+     "show": [
+      "area 0 3"
+     ],
+     "label": "y = x²(3 − x)",
+     "say": "Here is the region under y equals x squared times three minus x, from zero to three. We want the volume when this shaded region spins about the y-axis."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Washers",
+      "items": [
+       "slice across the y-axis",
+       "radii are roots of a cubic",
+       "x²(3 − x) = y for every y"
+      ]
+     },
+     "right": {
+      "title": "Shells",
+      "items": [
+       "vertical strips",
+       "radius x",
+       "height x²(3 − x)"
+      ]
+     },
+     "say": "Washers would force us to solve a cubic equation for x at every height. Vertical strips give shells whose radius is just x and whose height is read straight from the curve."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V_{\\text{shell}}=\\pi r_2^2h-\\pi r_1^2h",
+      "=\\pi h\\,(r_2+r_1)(r_2-r_1)",
+      "=2\\pi\\,\\bar r\\,h\\,\\Delta r"
+     ],
+     "say": "One shell is a big cylinder minus a small one. Factorising the difference of squares gives two pi times the average radius times the height times the thickness, exactly."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw the region, the axis and one strip parallel to the axis",
+      "Radius: distance from the strip to the axis",
+      "Height: top curve minus bottom curve",
+      "Thickness: dx for vertical strips",
+      "Integrate 2π × radius × height"
+     ],
+     "say": "The recipe has five steps: draw a strip parallel to the axis, read off its radius and its height, note the thickness variable, then integrate two pi times radius times height."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_0^3 2\\pi x\\cdot x^2(3-x)\\,dx",
+      "=2\\pi\\int_0^3(3x^3-x^4)\\,dx",
+      "=2\\pi\\left(\\tfrac{243}{4}-\\tfrac{243}{5}\\right)",
+      "=\\tfrac{243\\pi}{10}"
+     ],
+     "say": "For our cubic, the integrand is two pi x times x squared times three minus x. Expanding and integrating from zero to three gives two hundred and forty-three pi over ten."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x); x^2",
+     "x": [
+      -0.2,
+      2.2
+     ],
+     "y": [
+      -0.2,
+      1.6
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "y = √x and y = x²",
+     "say": "Now the curves y equals root x and y equals x squared, which cross at the origin and at the marked point where x is one. The region between them will spin about the line x equals two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{radius}=2-x,\\quad\\text{height}=\\sqrt x-x^2",
+      "V=\\int_0^1 2\\pi(2-x)(\\sqrt x-x^2)\\,dx",
+      "=2\\pi\\left(\\tfrac43-\\tfrac23-\\tfrac25+\\tfrac14\\right)",
+      "=\\tfrac{31\\pi}{30}"
+     ],
+     "say": "The axis x equals two is to the right of the region, so the radius is two minus x. The height is root x minus x squared, and the volume comes out as thirty-one pi over thirty."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2)",
+     "x": [
+      -0.2,
+      2.2
+     ],
+     "y": [
+      -0.1,
+      1.2
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y = e^(−x²)",
+     "say": "The bell curve e to the minus x squared has no elementary antiderivative, yet the shaded region from zero to one, spun about the y-axis, has a volume we can compute exactly."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_0^1 2\\pi x e^{-x^2}\\,dx",
+      "u=x^2,\\ du=2x\\,dx",
+      "V=\\pi\\int_0^1 e^{-u}\\,du=\\pi\\left(1-e^{-1}\\right)"
+     ],
+     "say": "The shell radius x is exactly the derivative needed for the substitution u equals x squared, so the volume is pi times one minus e to the minus one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_a^R 2\\pi x\\cdot 2\\sqrt{R^2-x^2}\\,dx",
+      "=\\tfrac{4\\pi}{3}(R^2-a^2)^{3/2}",
+      "=\\tfrac{\\pi h^3}{6}"
+     ],
+     "say": "Drill a hole through a ball and keep the ring. Shells give four pi over three times R squared minus a squared to the three halves, which is pi h cubed over six: only the height matters."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Shell strips are parallel to the axis",
+      "V = ∫ 2π (radius)(height) d(thickness)",
+      "Radius about x = c is the distance to x = c",
+      "Shells and washers always agree"
+     ],
+     "say": "To sum up: strips parallel to the axis, two pi radius height thickness, measure the radius to the actual axis, and remember that shells and washers always give the same volume."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-3",
+   "title": "Arc length",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Arc length",
+     "sub": "Measuring a curve with chords",
+     "say": "How long is a curved line? A ruler only measures straight pieces, so we lay many short straight chords along the curve and let them shrink."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^1.5",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      -0.5,
+      9.5
+     ],
+     "show": [
+      "secant 1 3"
+     ],
+     "label": "y = x^(3/2)",
+     "say": "On the curve y equals x to the three halves, the chord from x equals one to x equals three is drawn. It is slightly shorter than the curve it cuts across."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta s=\\sqrt{(\\Delta x)^2+(\\Delta y)^2}",
+      "=\\sqrt{1+\\left(\\tfrac{\\Delta y}{\\Delta x}\\right)^2}\\,\\Delta x",
+      "=\\sqrt{1+f'(x^*)^2}\\,\\Delta x",
+      "L=\\int_a^b\\sqrt{1+f'(x)^2}\\,dx"
+     ],
+     "say": "Pythagoras gives each chord's length. Factor out delta x, use the Mean Value Theorem to replace the chord slope by a derivative, and the sum of chords becomes an integral."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Differentiate: find f′(x)",
+      "Square it and add 1",
+      "Simplify, hoping for a perfect square",
+      "Take the square root with care over signs",
+      "Integrate between the limits"
+     ],
+     "say": "The working always has the same shape: differentiate, square and add one, simplify, take the square root carefully, and only then integrate between the limits."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f'(x)=\\tfrac32x^{1/2},\\quad 1+f'(x)^2=1+\\tfrac94x",
+      "L=\\int_0^4\\sqrt{1+\\tfrac94x}\\,dx",
+      "=\\tfrac{8}{27}\\left[\\left(1+\\tfrac94x\\right)^{3/2}\\right]_0^4",
+      "=\\tfrac{8}{27}\\left(10\\sqrt{10}-1\\right)\\approx 9.07"
+     ],
+     "say": "For y equals x to the three halves from zero to four, one plus the slope squared is one plus nine x over four, and a simple substitution gives about nine point zero seven."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3/6 + 1/(2*x)",
+     "x": [
+      0.5,
+      2.5
+     ],
+     "y": [
+      0,
+      3.2
+     ],
+     "show": [
+      "point 1",
+      "point 2"
+     ],
+     "label": "y = x³/6 + 1/(2x)",
+     "say": "This curve, x cubed over six plus one over two x, was built so that its length integral is easy. We measure it between the two marked points, at x equals one and x equals two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f'(x)=\\tfrac{x^2}{2}-\\tfrac{1}{2x^2}",
+      "1+f'(x)^2=\\left(\\tfrac{x^2}{2}+\\tfrac{1}{2x^2}\\right)^2",
+      "L=\\left[\\tfrac{x^3}{6}-\\tfrac{1}{2x}\\right]_1^2=\\tfrac{17}{12}"
+     ],
+     "say": "Adding one to the square of the slope flips the sign of the middle term, so the inside is a perfect square. The root disappears and the length is seventeen twelfths."
+    },
+    {
+     "kind": "graph",
+     "fn": "cosh(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = cosh x",
+     "say": "A hanging chain forms the catenary y equals cosh x. We measure distance along it from the marked lowest point, where x is zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "1+\\sinh^2x=\\cosh^2x",
+      "s(x)=\\int_0^x\\cosh t\\,dt=\\sinh x",
+      "\\text{slope at }x=\\sinh x=s"
+     ],
+     "say": "Because one plus sinh squared is cosh squared, the arc length from the bottom is sinh x. That is also the slope, so the slope equals the length of chain below."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*sin(pi/x)",
+     "x": [
+      0.01,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "label": "y = x sin(π/x)",
+     "say": "Not every continuous curve has a length. This one swings between the lines y equals x and y equals minus x infinitely often near zero, and the swings add up like the harmonic series."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "L = ∫ √(1 + f′(x)²) dx for smooth f",
+      "ds² = dx² + dy²",
+      "Look for perfect squares",
+      "If f′ blows up, use x = g(y)",
+      "Continuous curves can be infinitely long"
+     ],
+     "say": "To sum up: integrate root one plus slope squared, remember d s squared equals d x squared plus d y squared, hunt for perfect squares, and switch variables when the slope blows up."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-4",
+   "title": "Surface area of revolution",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Surface area of revolution",
+     "sub": "Painting the outside of a vase",
+     "say": "Spin a curve about an axis and it sweeps out a surface. Today we find the area of that surface by cutting it into thin slanted bands and adding them up."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x)",
+     "x": [
+      -0.2,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      1.8
+     ],
+     "label": "y = √x",
+     "say": "Here is the curve y equals root x from zero to two. Rotating it about the x-axis makes a bowl-shaped surface, and every point of the curve travels round a circle of radius root x."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Cylinder band (wrong)",
+      "items": [
+       "width dx",
+       "area 2π f(x) dx",
+       "ignores the slant"
+      ]
+     },
+     "right": {
+      "title": "Frustum band (right)",
+      "items": [
+       "width ds",
+       "area 2π f(x) ds",
+       "ds = √(1 + f′²) dx"
+      ]
+     },
+     "say": "A thin band is not a cylinder of width d x: the curve is slanted, so the band is a slice of a cone with slant width d s, which is longer than d x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A_{\\text{cone}}=\\pi r\\ell",
+      "A_{\\text{frustum}}=\\pi r_2\\ell_2-\\pi r_1\\ell_1",
+      "=\\pi(r_1+r_2)\\,\\ell=2\\pi\\bar r\\,\\ell"
+     ],
+     "say": "Unrolling a cone gives a sector with area pi r ell. A frustum is a big cone minus a small one, and similar triangles turn the difference into pi times the sum of the radii times the slant width."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "S\\approx\\sum 2\\pi f(x_i^*)\\sqrt{1+f'(x_i^*)^2}\\,\\Delta x_i",
+      "S=\\int_a^b 2\\pi f(x)\\sqrt{1+f'(x)^2}\\,dx",
+      "S=\\int 2\\pi r\\,ds"
+     ],
+     "say": "Each band has area two pi times radius times slant width. Adding the bands gives a Riemann sum, and the limit is the integral of two pi r d s."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Identify the radius: distance to the axis",
+      "Find f′(x) and 1 + f′(x)²",
+      "Simplify the product r √(1 + f′²)",
+      "Integrate between the limits"
+     ],
+     "say": "The working has four steps: find the radius, compute one plus the slope squared, simplify the product of the radius and the root, and only then integrate."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f\\sqrt{1+f'^2}=\\sqrt x\\cdot\\frac{\\sqrt{4x+1}}{2\\sqrt x}=\\sqrt{x+\\tfrac14}",
+      "S=2\\pi\\int_0^2\\sqrt{x+\\tfrac14}\\,dx",
+      "=\\tfrac{4\\pi}{3}\\left(\\tfrac{27}{8}-\\tfrac18\\right)=\\tfrac{13\\pi}{3}"
+     ],
+     "say": "For root x the square roots cancel neatly, leaving root of x plus a quarter. Integrating from zero to two gives thirteen pi over three."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(1-x^2)",
+     "x": [
+      -1.3,
+      1.3
+     ],
+     "y": [
+      -0.2,
+      1.3
+     ],
+     "show": [
+      "area -0.3 0.4"
+     ],
+     "label": "y = √(1 − x²)",
+     "say": "Rotate the upper semicircle to make a unit sphere. The shaded strip from minus point three to point four marks a zone between two parallel planes."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f\\sqrt{1+f'^2}=\\sqrt{r^2-x^2}\\cdot\\frac{r}{\\sqrt{r^2-x^2}}=r",
+      "S_{\\text{zone}}=\\int_a^b 2\\pi r\\,dx=2\\pi r(b-a)",
+      "S_{\\text{sphere}}=4\\pi r^2"
+     ],
+     "say": "On a sphere the product is the constant r, so a zone has area two pi r times its width, wherever it sits. The whole sphere has area four pi r squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.5,
+      8
+     ],
+     "y": [
+      -0.2,
+      1.5
+     ],
+     "show": [
+      "area 1 8"
+     ],
+     "label": "y = 1/x",
+     "say": "Gabriel's horn comes from rotating y equals one over x for x at least one. The shaded region shows the start of the infinite region whose rotation makes the horn."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_1^\\infty\\pi x^{-2}\\,dx=\\pi",
+      "S=\\int_1^\\infty\\frac{2\\pi}{x}\\sqrt{1+x^{-4}}\\,dx\\ \\ge\\ \\int_1^\\infty\\frac{2\\pi}{x}\\,dx=\\infty"
+     ],
+     "say": "The volume is exactly pi, but the area integral is at least two pi times the integral of one over x, which diverges. Finite volume, infinite surface."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Frustum area π(r₁ + r₂)ℓ",
+      "S = ∫ 2π r ds",
+      "Never use dx in place of ds",
+      "Sphere zones: 2π r h",
+      "Finite volume does not mean finite area"
+     ],
+     "say": "To sum up: frustums build the formula, the area is the integral of two pi r d s, never replace d s by d x, and spheres and Gabriel's horn are the classic test cases."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-5",
+   "title": "Work: force times distance, one slice at a time",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Work",
+     "sub": "When the force will not stay constant",
+     "say": "Work is force times distance, but only when the force is constant. Today we handle forces that change, by slicing the motion or the object into thin pieces and integrating."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*x^2+2",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      0,
+      22
+     ],
+     "show": [
+      "area 0 2"
+     ],
+     "label": "F(x) = 3x² + 2",
+     "say": "Here is a force that grows with position, three x squared plus two newtons. The shaded area under it from zero to two metres is the work done."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W=\\int_0^2 (3x^2+2)\\,dx",
+      "=\\left[x^3+2x\\right]_0^2",
+      "=12\\text{ J}"
+     ],
+     "say": "Integrating gives x cubed plus two x. Evaluated from zero to two this is eight plus four, so the force does twelve joules of work."
+    },
+    {
+     "kind": "graph",
+     "fn": "150*x",
+     "x": [
+      0,
+      0.12
+     ],
+     "y": [
+      0,
+      20
+     ],
+     "show": [
+      "area 0.04 0.1"
+     ],
+     "label": "Hooke's law F = 150x",
+     "say": "A spring obeys Hooke's law: the force is proportional to the extension. With k equal to one hundred and fifty, the shaded strip from four to ten centimetres is the work."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W=\\int_{0.04}^{0.10}150x\\,dx",
+      "=75\\left(0.10^2-0.04^2\\right)",
+      "=0.63\\text{ J}"
+     ],
+     "say": "The area of that trapezium is seventy-five times the difference of the squared extensions, which is zero point six three joules."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Slice the path",
+      "items": [
+       "one object moves",
+       "force changes with position",
+       "springs, gravity",
+       "integrate F(x) dx"
+      ]
+     },
+     "right": {
+      "title": "Slice the object",
+      "items": [
+       "weight of each piece is fixed",
+       "pieces move different distances",
+       "cables, tanks of water",
+       "integrate weight × distance"
+      ]
+     },
+     "say": "There are two ways to slice. Slice the path when one object feels a changing force. Slice the object when different pieces travel different distances, as with cables and tanks."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dW=\\lambda g\\,y\\,dy",
+      "W=\\int_0^L \\lambda g\\,y\\,dy",
+      "=\\tfrac12\\lambda g L^2"
+     ],
+     "say": "For a hanging cable, a piece at depth y weighs lambda g d y and rises y. Adding the pieces gives one half lambda g L squared."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw a vertical axis",
+      "Find the area A(y) of a layer",
+      "Weight of a layer: ρ g A(y) dy",
+      "Lift distance to the outlet",
+      "Integrate over where the liquid is"
+     ],
+     "say": "Pumping a tank follows five steps: choose an axis, find the layer's area, its weight, the distance it is lifted, then integrate only over the liquid."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/2",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "area 0 4"
+     ],
+     "label": "cone radius r = y/2",
+     "say": "For a cone of height six and top radius three, the radius at height y is y over two. The water fills heights from zero up to four."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W=\\int_0^4 9800\\,\\pi\\left(\\tfrac y2\\right)^2(6-y)\\,dy",
+      "=2450\\pi\\int_0^4(6y^2-y^3)\\,dy",
+      "=2450\\pi\\cdot64",
+      "\\approx4.93\\times10^5\\text{ J}"
+     ],
+     "say": "Each layer weighs nine thousand eight hundred pi times y squared over four, and rises six minus y. The integral is sixty-four, giving about four hundred and ninety-three thousand joules."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x^2",
+     "x": [
+      0.5,
+      6
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "show": [
+      "area 1 6"
+     ],
+     "label": "gravity ∝ 1/r²",
+     "say": "Gravity falls off like one over r squared. The area under this curve out to infinity is finite, which is why a rocket can escape with a finite amount of energy."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Work is the area under force against distance",
+      "Spring: one half k times extension squared",
+      "Weight times rise of the centre of mass checks answers",
+      "Integrate only where the liquid is"
+     ],
+     "say": "To summarise: work is area, springs store one half k x squared, the centre of mass gives a quick check, and pumping limits describe the liquid, not the tank."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-6",
+   "title": "Hydrostatic force: pressure that grows with depth",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Hydrostatic force",
+     "sub": "Pressure, depth and submerged plates",
+     "say": "Water pushes harder the deeper you go. In this film we turn that fact into an integral for the force on dams, gates and portholes."
+    },
+    {
+     "kind": "graph",
+     "fn": "9.8*x",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      100
+     ],
+     "label": "pressure in kPa against depth in m",
+     "say": "The pressure at depth d is rho g d. For water that is nine point eight kilopascals for every metre, a straight line through the origin."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P=\\rho g d",
+      "F=P A=\\rho g d A\\quad\\text{(horizontal plate)}"
+     ],
+     "say": "A horizontal plate sits at a single depth, so the pressure is the same all over it, and the force is simply pressure times area."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Horizontal plate",
+      "items": [
+       "one depth",
+       "constant pressure",
+       "F = ρ g d A"
+      ]
+     },
+     "right": {
+      "title": "Vertical plate",
+      "items": [
+       "many depths",
+       "pressure varies",
+       "slice into horizontal strips"
+      ]
+     },
+     "say": "A vertical plate spans many depths, so the pressure varies across it. We cut it into thin horizontal strips, each at almost one depth."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dF=\\underbrace{\\rho g d}_{\\text{pressure}}\\;\\underbrace{w(d)\\,dd}_{\\text{strip area}}",
+      "F=\\int_a^b \\rho g\\,d\\,w(d)\\,dd"
+     ],
+     "say": "Each strip feels pressure rho g d over its area, w of d times d d. Adding the strips gives the integral of rho g d w of d from top to bottom."
+    },
+    {
+     "kind": "graph",
+     "fn": "9800*x*20/1000000",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      0.25
+     ],
+     "show": [
+      "area 0 10"
+     ],
+     "label": "force per metre of depth on a 20 m wide dam, in MN",
+     "say": "For a dam twenty metres wide, the force per metre of depth grows linearly. The shaded area under this line, from zero to ten metres, is the total force, nine point eight meganewtons."
+    },
+    {
+     "kind": "graph",
+     "fn": "4*(3-x)/3",
+     "x": [
+      0,
+      3.2
+     ],
+     "y": [
+      0,
+      4.5
+     ],
+     "show": [
+      "area 0 3"
+     ],
+     "label": "triangle width w(d) = 4(3 − d)/3",
+     "say": "For a triangular plate with its four metre edge at the surface and vertex three metres down, the width shrinks linearly with depth, as this line shows."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F=9800\\int_0^3 d\\cdot\\tfrac43(3-d)\\,dd",
+      "=9800\\cdot\\tfrac43\\left(13.5-9\\right)",
+      "=58\\,800\\text{ N}"
+     ],
+     "say": "Multiplying pressure by width and integrating from zero to three gives nine thousand eight hundred times six, which is fifty-eight thousand eight hundred newtons."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F=\\rho g\\,\\bar d\\,A",
+      "\\bar d=1,\\; A=6\\;\\Rightarrow\\;F=9800\\cdot6"
+     ],
+     "say": "There is a shortcut: the force equals the pressure at the centroid times the area. The triangle's centroid is one metre down and its area is six, giving the same answer."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*sqrt(4-x^2)",
+     "x": [
+      0,
+      2.2
+     ],
+     "y": [
+      0,
+      4.5
+     ],
+     "show": [
+      "area 0 2"
+     ],
+     "label": "semicircle width 2√(4 − d²)",
+     "say": "For a semicircular trough end of radius two, the strip width is two root four minus d squared. A substitution gives the force, nine thousand eight hundred times sixteen thirds newtons."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "d_p=\\dfrac{\\int d^2 w\\,dd}{\\int d\\,w\\,dd}",
+      "\\text{rectangle from the surface: } d_p=\\tfrac23 h"
+     ],
+     "say": "The resultant force acts at the centre of pressure, below the centroid because deep strips push hardest. For a rectangle starting at the surface it is two thirds of the way down."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Use depth below the surface",
+      "Strip force: ρ g d w(d) dd",
+      "Integrate over the wetted part",
+      "Check with pressure at the centroid"
+     ],
+     "say": "Remember: measure depth downwards, write pressure times strip area, integrate only over the part under water, and check with the centroid shortcut."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-7",
+   "title": "Centres of mass: finding the balance point",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Moments and centres of mass",
+     "sub": "Balance points, centroids and Pappus",
+     "say": "Where does an object balance? In this film we find centres of mass of point masses, rods and thin plates, and meet the theorem of Pappus."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\bar x=\\dfrac{\\sum m_i x_i}{\\sum m_i}",
+      "=\\dfrac{2(-1)+3(2)+5(4)}{2+3+5}",
+      "=2.4"
+     ],
+     "say": "For point masses on a line, the centre of mass is the weighted average of their positions. Two, three and five kilograms at minus one, two and four balance at two point four."
+    },
+    {
+     "kind": "graph",
+     "fn": "1+x",
+     "x": [
+      0,
+      2.2
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "area 0 2"
+     ],
+     "label": "rod density ρ(x) = 1 + x",
+     "say": "A rod with density one plus x is heavier on the right. The shaded area under the density curve is its mass, four kilograms."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\bar x=\\dfrac{\\int_0^2 x(1+x)\\,dx}{\\int_0^2(1+x)\\,dx}",
+      "=\\dfrac{14/3}{4}=\\dfrac76"
+     ],
+     "say": "Dividing the moment, fourteen thirds, by the mass, four, puts the balance point at seven sixths, to the right of the midpoint, as we expect."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Slice into vertical strips",
+      "Strip mass: ρ(f − g) dx",
+      "Strip centroid at height (f + g)/2",
+      "Moments: x(f − g) and ½(f² − g²)",
+      "Divide by the area"
+     ],
+     "say": "For a thin plate, slice it into vertical strips. Each strip's moment is its mass times the position of its own centre. Add them up and divide by the area."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x)",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      0,
+      2.5
+     ],
+     "show": [
+      "area 0 4",
+      "point 2.4"
+     ],
+     "label": "y = √x on [0, 4]",
+     "say": "Here is the region under root x from zero to four. The marked point on the curve sits above x equals twelve fifths, the centroid's x coordinate, pulled right where the region is taller."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; x^2",
+     "x": [
+      0,
+      1.1
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "label": "between y = x and y = x²",
+     "say": "The thin crescent between the line y equals x and the parabola y equals x squared has its centroid at one half, two fifths, inside the crescent."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A=\\tfrac16,\\quad \\int_0^1 x(x-x^2)\\,dx=\\tfrac1{12}",
+      "\\int_0^1\\tfrac12(x^2-x^4)\\,dx=\\tfrac1{15}",
+      "(\\bar x,\\bar y)=\\left(\\tfrac12,\\tfrac25\\right)"
+     ],
+     "say": "The area is one sixth. The two moments are one twelfth and one fifteenth. Dividing each by the area gives the centroid one half, two fifths."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(1-x^2)",
+     "x": [
+      -1.2,
+      1.2
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "area -1 1"
+     ],
+     "label": "half-disc of radius 1",
+     "say": "For a half-disc of radius R, symmetry puts the centroid on the vertical axis, at height four R over three pi, about zero point four two R."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=2\\pi\\,\\bar r\\,A",
+      "\\text{torus: } V=2\\pi R\\cdot\\pi r^2=2\\pi^2 R r^2"
+     ],
+     "say": "The theorem of Pappus: the volume of revolution is the area times the distance its centroid travels. A disc of radius r, centred R from the axis, gives a torus of volume two pi squared R r squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\tfrac43\\pi R^3=2\\pi\\,\\bar y\\cdot\\tfrac12\\pi R^2",
+      "\\bar y=\\dfrac{4R}{3\\pi}"
+     ],
+     "say": "Pappus also runs backwards. Spinning the half-disc about its diameter makes a ball, and solving for the centroid recovers four R over three pi with no integration."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Centre of mass = total moment ÷ total mass",
+      "Strip moments use the strip's own centre",
+      "Use symmetry first",
+      "Pappus: volume = area × distance travelled by centroid"
+     ],
+     "say": "To summarise: divide total moment by total mass, take each strip's moment at its own centre, use symmetry whenever you can, and remember Pappus for solids of revolution."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-3-8",
+   "title": "Probability as area",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Probability density functions",
+     "sub": "When probability becomes area",
+     "say": "For a quantity that can take any value in an interval, such as a waiting time, probabilities are areas under a density curve. Integration does the rest."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.75*x*(2-x)",
+     "x": [
+      -0.5,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      1
+     ],
+     "show": [
+      "area 0 2"
+     ],
+     "label": "f(x) = ¾x(2 − x)",
+     "say": "Here is the density three quarters x times two minus x on the interval from zero to two. The whole shaded area under it is exactly one, as every density's must be."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^2 kx(2-x)\\,dx = k\\left[x^2-\\tfrac{x^3}{3}\\right]_0^2",
+      "= k\\cdot\\tfrac43 = 1",
+      "\\Rightarrow\\ k=\\tfrac34"
+     ],
+     "say": "To find the constant k, set the total area equal to one. The integral of x times two minus x from zero to two is four thirds, so k is three quarters."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.75*x*(2-x)",
+     "x": [
+      -0.5,
+      2.5
+     ],
+     "y": [
+      -0.2,
+      1
+     ],
+     "show": [
+      "area 0 0.5"
+     ],
+     "label": "P(X ≤ ½)",
+     "say": "The probability that X is at most one half is the thin shaded sliver on the left. Integrating from zero to one half gives five thirty-seconds, about 0.156."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Density f",
+      "items": [
+       "probability per unit length",
+       "can exceed 1",
+       "areas under it are probabilities"
+      ]
+     },
+     "right": {
+      "title": "Distribution function F",
+      "items": [
+       "F(x) = P(X ≤ x)",
+       "rises from 0 to 1",
+       "F′ = f where f is continuous"
+      ]
+     },
+     "say": "The density and the cumulative distribution function carry the same information. F collects the area to the left of x, and by the Fundamental Theorem its derivative is the density."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.25*exp(-0.25*x)",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      -0.02,
+      0.3
+     ],
+     "show": [
+      "area 6 20"
+     ],
+     "label": "f(t) = ¼e^(−t/4)",
+     "say": "An exponential density with mean four minutes models gaps between calls. The shaded region from six onwards, whose tail continues past the picture, has area e to the minus 1.5, about 0.22."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "E(T)=\\lim_{R\\to\\infty}\\int_0^R \\lambda t e^{-\\lambda t}\\,dt",
+      "=\\lim_{R\\to\\infty}\\left(-Re^{-\\lambda R}+\\frac{1-e^{-\\lambda R}}{\\lambda}\\right)",
+      "=\\frac{1}{\\lambda}"
+     ],
+     "say": "The mean is an improper integral. Integration by parts gives minus R e to the minus lambda R plus a simple term; the first part dies away, leaving one over lambda."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Mean: the balance point, the integral of x f(x)",
+      "Median: the point that halves the area",
+      "Exponential: mean 1/λ, median ln 2/λ",
+      "A long right tail pulls the mean above the median"
+     ],
+     "say": "The mean is where the density would balance on a knife edge; the median splits the area in half. For the exponential, the median ln two over lambda is below the mean."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2/2)/sqrt(2*pi)",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -0.05,
+      0.45
+     ],
+     "show": [
+      "area -1 1"
+     ],
+     "label": "standard normal density",
+     "say": "The standard normal density is the bell curve. The shaded area within one standard deviation of the mean, from minus one to one, is about 68 percent of the total."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2/2)/sqrt(2*pi)",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -0.05,
+      0.45
+     ],
+     "show": [
+      "area -2 2"
+     ],
+     "label": "within two standard deviations",
+     "say": "Widening to two standard deviations either side shades about 95 percent of the area. These values come from numerical integration, because e to the minus x squared has no elementary antiderivative."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(pi*(1+x^2)); exp(-x^2/2)/sqrt(2*pi)",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      -0.05,
+      0.45
+     ],
+     "label": "Cauchy density and normal density",
+     "say": "The flatter curve is the Cauchy density, one over pi times one plus x squared, drawn with the normal bell. Its tails are so heavy that the integral defining its mean diverges."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Write down the density and its support",
+      "Express the probability as an integral",
+      "Cut the limits down to the support",
+      "Evaluate, exactly or numerically",
+      "Check the answer lies between 0 and 1"
+     ],
+     "say": "To answer any density question: state the density and its support, write the probability as an integral, trim the limits, evaluate, and check that the answer is a sensible probability."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-1",
+   "title": "Laws written as rates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Modelling with differential equations",
+     "sub": "When the law tells you the rate",
+     "say": "Many laws of nature describe how fast something changes rather than what it is. Equations like that, linking a function to its derivatives, are differential equations."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Population: dP/dt = kP",
+      "Cooling: dT/dt = −k(T − Tₛ)",
+      "Falling body: m dv/dt = mg − cv",
+      "Spring: m x″ = −kx"
+     ],
+     "say": "Here are four models: growth proportional to size, cooling proportional to the temperature difference, a falling body with drag, and a spring pulling back against its extension."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=Ce^{-t}+t-1",
+      "y'=-Ce^{-t}+1",
+      "t-y=t-Ce^{-t}-t+1=1-Ce^{-t}",
+      "\\Rightarrow\\ y'=t-y\\ \\text{for all } t"
+     ],
+     "say": "To check a solution, differentiate and substitute. For y equals C e to the minus t plus t minus one, both sides of y prime equals t minus y come to one minus C e to the minus t."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*exp(-x)+x-1; exp(-x)+x-1; x-1; -exp(-x)+x-1",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -3,
+      6
+     ],
+     "label": "y = Ce^(−t) + t − 1 for C = 3, 1, 0, −1",
+     "say": "Each value of C gives a different solution curve. Four members of the family are drawn; all of them approach the straight line y equals t minus one, the member with C equal to zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "x - y; 3*exp(-x)+x-1",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -3,
+      6
+     ],
+     "show": [
+      "slopefield",
+      "point 0"
+     ],
+     "label": "y′ = t − y, y(0) = 2",
+     "say": "In the slope field of y prime equals t minus y, the initial condition y of zero equals two marks one point. Exactly one solution curve passes through it: C equals three."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{dT}{dt}=-k(T-20),\\quad T(0)=90",
+      "-7=-k(90-20)\\ \\Rightarrow\\ k=0.1",
+      "T(t)=20+70e^{-0.1t}"
+     ],
+     "say": "Coffee at ninety degrees, in a room at twenty, initially cooling at seven degrees a minute. Newton's law gives k equals one tenth, and the solution twenty plus seventy e to the minus 0.1 t."
+    },
+    {
+     "kind": "graph",
+     "fn": "20+70*exp(-0.1*x); 20",
+     "x": [
+      0,
+      40
+     ],
+     "y": [
+      0,
+      100
+     ],
+     "label": "T(t) and the equilibrium T = 20",
+     "say": "The temperature falls quickly at first and then more slowly, approaching the horizontal line at twenty degrees, the stable equilibrium, without ever reaching it in finite time."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.5*y*(1-y/1000); 1000/(1+9*exp(-0.5*x)); 1000; 500",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      1100
+     ],
+     "show": [
+      "slopefield"
+     ],
+     "label": "P′ = 0.5P(1 − P/1000)",
+     "say": "For this population model the slope field is flat at the equilibria zero and one thousand. A solution starting at one hundred rises in an S shape, bending over as it crosses five hundred."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y'=f(y)",
+      "y''=f'(y)\\,y'=f'(y)\\,f(y)",
+      "f(P)=0.5P\\left(1-\\tfrac{P}{1000}\\right),\\ f'(500)=0"
+     ],
+     "say": "The chain rule gives the concavity of every solution without solving: y double prime equals f prime of y times f of y. It changes sign where f prime is zero, at five hundred."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3; 0",
+     "x": [
+      -1.5,
+      2
+     ],
+     "y": [
+      -3,
+      8
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = t³ and y = 0 both solve y′ = 3y^(2/3), y(0) = 0",
+     "say": "Uniqueness can fail. Both the cubic curve and the horizontal axis pass through the origin and solve y prime equals three y to the two thirds, with the same initial value."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "F continuous",
+      "items": [
+       "a solution exists near t₀",
+       "it may not be unique",
+       "example: 3y^(2/3)"
+      ]
+     },
+     "right": {
+      "title": "F and ∂F/∂y continuous",
+      "items": [
+       "exactly one solution near t₀",
+       "solution curves never cross",
+       "but it may blow up, like tan t"
+      ]
+     },
+     "say": "Continuity of the right side guarantees a solution exists. Continuity of its partial derivative in y adds uniqueness, so curves never cross, though a solution can still blow up in finite time."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Choose variables and units",
+      "Turn each sentence into a rate statement",
+      "Find equilibria and signs",
+      "Solve or approximate",
+      "Check against data and refine"
+     ],
+     "say": "The modelling cycle: choose variables, translate the description into rates, read off equilibria and signs, solve or approximate, then compare with reality and improve the model."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-2",
+   "title": "Following the arrows",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Direction fields and Euler's method",
+     "sub": "Seeing and computing solutions without formulas",
+     "say": "A first-order equation tells us the slope of the solution at every point. Drawing those slopes shows the solutions; stepping along them computes the solutions."
+    },
+    {
+     "kind": "graph",
+     "fn": "y - x; x+1",
+     "x": [
+      -2,
+      3
+     ],
+     "y": [
+      -3,
+      5
+     ],
+     "show": [
+      "slopefield"
+     ],
+     "label": "y′ = y − t and the solution y = t + 1",
+     "say": "This is the direction field of y prime equals y minus t. Along the drawn line y equals t plus one, every segment has slope one, the slope of the line itself, so the line is a solution."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F(t,y)=c\\ \\iff\\ y=t+c",
+      "c=0:\\ y=t\\ \\text{(nullcline, flat segments)}",
+      "c=1:\\ y=t+1\\ \\text{(segments of slope 1 along a line of slope 1)}"
+     ],
+     "say": "Isoclines are curves of constant slope. For this equation they are the lines y equals t plus c. On the nullcline the segments are flat, and the isocline with c equal to one is a solution."
+    },
+    {
+     "kind": "graph",
+     "fn": "y - x; exp(x)+x+1; x+1; x+1-exp(x)",
+     "x": [
+      -2,
+      2.5
+     ],
+     "y": [
+      -4,
+      8
+     ],
+     "show": [
+      "slopefield"
+     ],
+     "label": "solutions through (0, 2) and (0, 0)",
+     "say": "The solution through zero, two climbs away above the line, and the one through the origin turns down below it. By uniqueness neither curve can ever cross the straight-line solution."
+    },
+    {
+     "kind": "graph",
+     "fn": "(y-2)*(y+1); 2; -1",
+     "x": [
+      -2,
+      3
+     ],
+     "y": [
+      -3,
+      4
+     ],
+     "show": [
+      "slopefield"
+     ],
+     "label": "y′ = (y − 2)(y + 1)",
+     "say": "For the autonomous equation y prime equals y minus two times y plus one, the field is the same along every horizontal line. The lines y equals two and y equals minus one are equilibria."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "y > 2: arrows up, solutions grow without bound",
+      "y = 2: unstable equilibrium",
+      "−1 < y < 2: arrows down",
+      "y = −1: stable equilibrium",
+      "y < −1: arrows up"
+     ],
+     "say": "The phase line records the signs. Arrows point towards minus one from both sides, so it is stable, and away from two on both sides, so two is unstable."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y(t_0+h)\\approx y_0+h\\,F(t_0,y_0)",
+      "y_{n+1}=y_n+h\\,F(t_n,y_n)",
+      "t_{n+1}=t_n+h"
+     ],
+     "say": "Euler's method follows the tangent line for a short step h, then recomputes the slope at the new point and repeats, updating both t and y each time."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x)",
+     "x": [
+      -0.2,
+      1.2
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "tangent 0",
+      "point 0"
+     ],
+     "label": "y = eᵗ and its tangent at t = 0",
+     "say": "For y prime equals y starting at one, the first Euler step runs along the tangent at zero. Because the curve is convex, the tangent lies below it, so Euler underestimates."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "h=0.25:\\ y_{n+1}=1.25\\,y_n",
+      "1,\\ 1.25,\\ 1.5625,\\ 1.953125,\\ 2.44140625",
+      "e-2.4414\\approx0.277,\\quad h=0.125:\\ e-2.5658\\approx0.153"
+     ],
+     "say": "With step one quarter, four steps give about 2.441 against the true value e. Halving the step gives about 2.566, so the error falls from about 0.277 to 0.153."
+    },
+    {
+     "kind": "graph",
+     "fn": "x",
+     "x": [
+      -0.1,
+      1.1
+     ],
+     "y": [
+      -0.1,
+      1.1
+     ],
+     "show": [
+      "riemann 0 1 4 left"
+     ],
+     "label": "Euler for y′ = t is a left Riemann sum",
+     "say": "When the slope depends only on t, each Euler step adds a rectangle of height f at the left end. For y prime equals t, the four rectangles give 0.375 instead of one half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert e_{n+1}\\rvert\\le(1+hL)\\lvert e_n\\rvert+\\tfrac{Mh^2}{2}",
+      "\\lvert e_n\\rvert\\le\\tfrac{Mh^2}{2}\\cdot\\tfrac{(1+hL)^n-1}{hL}",
+      "\\le\\tfrac{Mh}{2L}\\left(e^{L(t_n-t_0)}-1\\right)"
+     ],
+     "say": "Each step adds a local error at most M h squared over two, and earlier errors grow by at most one plus h L. Summing the geometric series gives a global error proportional to h."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y'=-10y,\\ h=0.25:\\ y_{n+1}=-1.5\\,y_n",
+      "1,\\ -1.5,\\ 2.25,\\ -3.375,\\ 5.0625",
+      "\\text{stable only if } \\lvert 1-10h\\rvert<1,\\ \\text{i.e. } h<0.2"
+     ],
+     "say": "Too large a step can be disastrous. For y prime equals minus ten y with step one quarter, the values alternate and grow, although the true solution decays. Stability needs h below 0.2."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Euler",
+      "items": [
+       "left-endpoint rectangle",
+       "global error of order h",
+       "one slope per step"
+      ]
+     },
+     "right": {
+      "title": "Improved methods",
+      "items": [
+       "Heun: trapezoid, error of order h²",
+       "Runge–Kutta 4: Simpson-like, order h⁴",
+       "more slopes per step"
+      ]
+     },
+     "say": "Euler's method uses one slope per step and is first order. Averaging slopes, like the trapezoid or Simpson's rule, gives the Heun and Runge–Kutta methods, of order two and four."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-3",
+   "title": "Separable equations",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Separable equations",
+     "sub": "Split the variables, integrate each side",
+     "say": "Some differential equations let us put every y on one side and every x on the other. Then two ordinary integrals solve the whole problem."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{dy}{dx}=g(x)\\,h(y)",
+      "\\frac{1}{h(y)}\\,\\frac{dy}{dx}=g(x)",
+      "\\frac{d}{dx}\\,H\\big(y(x)\\big)=g(x)",
+      "H(y)=G(x)+C"
+     ],
+     "say": "Divide by h of y. By the chain rule the left side is the derivative of H of y, where H is an antiderivative of one over h. Integrating gives H of y equals G of x plus C."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find constant solutions: h(y₀) = 0",
+      "Separate: dy / h(y) = g(x) dx",
+      "Integrate both sides, one constant C",
+      "Use the initial condition to find C",
+      "Solve for y and pick the right branch",
+      "State the interval of validity"
+     ],
+     "say": "The method in six steps. The first step matters most: write down the constant solutions before dividing, because dividing by h of y throws them away."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y'=xy^2,\\quad y(0)=1",
+      "\\int y^{-2}\\,dy=\\int x\\,dx",
+      "-\\frac{1}{y}=\\frac{x^2}{2}-1",
+      "y=\\frac{2}{2-x^2}"
+     ],
+     "say": "Example: y prime equals x y squared with y of zero equal to one. Separate, integrate, and the initial condition gives C equal to minus one, so y equals two over two minus x squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "2/(2-x^2)",
+     "x": [
+      -1.4,
+      1.4
+     ],
+     "y": [
+      0,
+      12
+     ],
+     "show": [
+      "point 0",
+      "asymptote x=1.414",
+      "asymptote x=-1.414"
+     ],
+     "label": "y = 2/(2 − x²)",
+     "say": "The solution passes through the marked point at height one and shoots up to infinity at the two asymptotes, x equals plus or minus root two. It blows up in finite time."
+    },
+    {
+     "kind": "graph",
+     "fn": "y*cos(x); exp(sin(x)); 0.5*exp(sin(x)); 0; -exp(sin(x))",
+     "x": [
+      -6.3,
+      6.3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "slopefield"
+     ],
+     "label": "y′ = y cos x",
+     "say": "The slope field of y prime equals y cos x, with four solutions A e to the sine x. The zero solution is the case A equals zero, and no other solution ever crosses it."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*abs(y)^(2/3); 0; x^3; (x-1)^3",
+     "x": [
+      -1.5,
+      2.5
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "slopefield",
+      "point 0"
+     ],
+     "label": "y′ = 3y^(2/3)",
+     "say": "For y prime equals three y to the two thirds, both the zero line and the cube x cubed pass through the origin. Uniqueness fails because y to the two thirds is too steep at zero."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Lost solution",
+      "items": [
+       "y′ = y²",
+       "y = −1/(x + C)",
+       "y ≡ 0 is not in the family"
+      ]
+     },
+     "right": {
+      "title": "Recovered solution",
+      "items": [
+       "y′ = ky",
+       "y = A e^(kx), A ≠ 0",
+       "A = 0 gives y ≡ 0"
+      ]
+     },
+     "say": "Sometimes a lost constant solution is a special value of the constant, as with A equals zero for y prime equals k y. Sometimes, as for y prime equals y squared, it is not in the family at all."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 0.5*x^2; 2*x^2; sqrt(2-x^2/2); sqrt(0.5-x^2/2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "label": "y = kx² and x² + 2y² = c",
+     "say": "Orthogonal trajectories. The parabolas y equals k x squared satisfy y prime equals two y over x, so the perpendicular family solves y prime equals minus x over two y: the ellipses x squared plus two y squared equals c."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{dS}{dt}=(0.05)(4)-\\frac{S}{100}(4)",
+      "=\\frac{5-S}{25}",
+      "S(t)=5+5e^{-t/25}"
+     ],
+     "say": "A mixing tank. Salt enters at point two kilograms per minute and leaves at four litres per minute times the concentration S over one hundred. Separating gives S equals five plus five e to the minus t over twenty five."
+    },
+    {
+     "kind": "graph",
+     "fn": "5 + 5*exp(-x/25); 5",
+     "x": [
+      0,
+      120
+     ],
+     "y": [
+      0,
+      11
+     ],
+     "show": [
+      "point 25"
+     ],
+     "label": "S(t) = 5 + 5e^(−t/25)",
+     "say": "The salt falls from ten kilograms towards the equilibrium of five, the constant solution. The marked point at twenty five minutes is five plus five over e, about six point eight four kilograms."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Constant solutions first: they are the equilibria",
+      "Separation is the chain rule in disguise",
+      "Use the initial condition to choose the branch",
+      "Uniqueness can fail where h(y) = 0 is too steep"
+     ],
+     "say": "To sum up: find the equilibria first, separate and integrate, let the initial condition choose the branch and the interval, and watch for points where uniqueness can fail."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-4",
+   "title": "Exponential growth and decay",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Exponential growth and decay",
+     "sub": "When the rate is proportional to the amount",
+     "say": "Bacteria, radioactive atoms, savings and a cooling cup of coffee all obey one simple law: the rate of change is proportional to the amount present."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{dy}{dt}=ky",
+      "u=y\\,e^{-kt}",
+      "u'=(y'-ky)\\,e^{-kt}=0",
+      "y=y(0)\\,e^{kt}"
+     ],
+     "say": "Why the exponential is the only solution. Multiply y by e to the minus k t. Its derivative is zero, so it is constant, and y equals y of zero times e to the k t."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(0.5*x); exp(-0.5*x)",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      0,
+      8
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = e^(0.5t) and y = e^(−0.5t)",
+     "say": "With k positive the curve grows faster and faster. With k negative it decays towards zero but never reaches it. Both curves start at the marked point, height one."
+    },
+    {
+     "kind": "graph",
+     "fn": "2^x",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      16
+     ],
+     "show": [
+      "point 1",
+      "point 2",
+      "point 3"
+     ],
+     "label": "y = 2^t, doubling time 1",
+     "say": "The doubling time. Each step of one unit along the time axis doubles the height: the marked points are at heights two, four and eight. The factor depends only on the length of the step."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "e^{kT_d}=2",
+      "T_d=\\frac{\\ln 2}{k}",
+      "T_{1/2}=\\frac{\\ln 2}{\\lvert k\\rvert}"
+     ],
+     "say": "Setting e to the k T equal to two gives the doubling time, log two over k. For decay the same calculation gives the half-life, log two over the size of k."
+    },
+    {
+     "kind": "graph",
+     "fn": "100*0.5^(x/5730)",
+     "x": [
+      0,
+      20000
+     ],
+     "y": [
+      0,
+      100
+     ],
+     "show": [
+      "point 5730",
+      "point 11460"
+     ],
+     "label": "carbon-14 remaining, %",
+     "say": "Radiocarbon. The percentage of carbon-14 left halves every five thousand seven hundred and thirty years: fifty percent at the first marked point and twenty five percent at the second."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{dT}{dt}=-k\\,(T-T_s)",
+      "y=T-T_s\\ \\Rightarrow\\ y'=-ky",
+      "T=T_s+\\big(T(0)-T_s\\big)e^{-kt}"
+     ],
+     "say": "Newton's law of cooling. Shift by the room temperature. The difference from room temperature then decays exponentially, so the temperature approaches the room temperature."
+    },
+    {
+     "kind": "graph",
+     "fn": "20 + 70*exp(-0.0673*x); 20",
+     "x": [
+      0,
+      60
+     ],
+     "y": [
+      0,
+      100
+     ],
+     "show": [
+      "point 5",
+      "point 18.6"
+     ],
+     "label": "T = 20 + 70e^(−kt)",
+     "say": "The coffee cools from ninety degrees towards the room's twenty. It is seventy degrees at five minutes and forty degrees at about eighteen point six minutes, the two marked points."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Compounded n times a year",
+      "items": [
+       "A₀(1 + r/n)^(nt)",
+       "annual: 1628.89",
+       "monthly: 1647.01"
+      ]
+     },
+     "right": {
+      "title": "Compounded continuously",
+      "items": [
+       "A₀ e^(rt)",
+       "solves A′ = rA",
+       "1648.72"
+      ]
+     },
+     "say": "One thousand dollars at five percent for ten years. More frequent compounding helps less and less, and the limit is continuous compounding, the solution of A prime equals r A."
+    },
+    {
+     "kind": "graph",
+     "fn": "8 - 8*exp(-x/4); 8",
+     "x": [
+      0,
+      25
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "label": "y′ = 2 − 0.25y",
+     "say": "Adding a constant input: a drug infused at two milligrams per hour and removed at a quarter of the amount per hour rises towards the equilibrium level of eight milligrams."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "y′ = ky has only the solutions y(0)e^(kt)",
+      "Doubling time and half-life: ln 2 / |k|",
+      "Two readings fix both constants",
+      "Shift to the equilibrium for y′ = ky + c"
+     ],
+     "say": "To sum up: proportional rates give exponentials and nothing else, one number describes each model, and shifting to the equilibrium handles cooling and constant inputs."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-5",
+   "title": "The logistic equation",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The logistic equation",
+     "sub": "Growth that levels off at a carrying capacity",
+     "say": "Exponential growth cannot last. As a population fills its environment, growth slows. The logistic equation captures this with a single extra factor."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{1}{P}\\frac{dP}{dt}=k\\left(1-\\frac{P}{K}\\right)",
+      "\\frac{dP}{dt}=kP\\left(1-\\frac{P}{K}\\right)",
+      "=kP-\\frac{k}{K}P^2"
+     ],
+     "say": "Let the relative growth rate fall in a straight line, from k when the population is tiny to zero at the carrying capacity K. The crowding term, minus k over K times P squared, slows growth."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.4*x*(1 - x/1000)",
+     "x": [
+      0,
+      1200
+     ],
+     "y": [
+      -60,
+      120
+     ],
+     "show": [
+      "point 500",
+      "point 0",
+      "point 1000"
+     ],
+     "label": "rate f(P) = 0.4P(1 − P/1000)",
+     "say": "The growth rate as a function of P is a downward parabola. It is zero at the equilibria zero and one thousand, positive between them, and largest at five hundred, the marked vertex, where it equals one hundred."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.4*y*(1 - y/1000); 1000/(1 + 9*exp(-0.4*x)); 1000/(1 - exp(-0.4*x)/3); 1000; 0",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      1600
+     ],
+     "show": [
+      "slopefield"
+     ],
+     "label": "P′ = 0.4P(1 − P/1000)",
+     "say": "The slope field with two solutions. One starts at one hundred and rises in an S shape. The other starts at fifteen hundred and falls. Both approach the stable equilibrium at one thousand."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{K\\,dP}{P(K-P)}=k\\,dt",
+      "\\left(\\frac{1}{P}+\\frac{1}{K-P}\\right)dP=k\\,dt",
+      "\\ln\\left\\lvert\\frac{K-P}{P}\\right\\rvert=-kt-C",
+      "P(t)=\\frac{K}{1+Ae^{-kt}},\\quad A=\\frac{K-P_0}{P_0}"
+     ],
+     "say": "Solving exactly. Separate the variables and split the fraction into partial fractions. Integrating and exponentiating gives P equals K over one plus A e to the minus k t."
+    },
+    {
+     "kind": "graph",
+     "fn": "1000/(1 + 9*exp(-0.4*x)); 100*exp(0.4*x)",
+     "x": [
+      0,
+      16
+     ],
+     "y": [
+      0,
+      1400
+     ],
+     "show": [
+      "point 5.493"
+     ],
+     "label": "logistic vs exponential, P₀ = 100",
+     "say": "Compared with exponential growth from the same start, the logistic curve agrees at first, then bends over. The marked inflection point is at five point four nine, where P is five hundred."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P''=k^2P\\left(1-\\frac{P}{K}\\right)\\left(1-\\frac{2P}{K}\\right)",
+      "P''=0\\iff P=\\frac{K}{2}",
+      "P'_{\\max}=\\frac{kK}{4}"
+     ],
+     "say": "Differentiating once more shows the second derivative changes sign only at half the carrying capacity. That is the inflection point, and the fastest growth rate is k K over four."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find A = (K − P₀)/P₀",
+      "Set K/(1 + Ae^(−kt)) equal to the target",
+      "Solve for e^(−kt)",
+      "Take logarithms",
+      "Check the answer is reasonable"
+     ],
+     "say": "To find when a logistic population reaches a given level: find A, set the formula equal to the target, solve for e to the minus k t, then take logarithms."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.5*x*(1 - x/10000) - 800; 0",
+     "x": [
+      0,
+      10000
+     ],
+     "y": [
+      -1000,
+      600
+     ],
+     "show": [
+      "point 2000",
+      "point 8000"
+     ],
+     "label": "P′ = 0.5P(1 − P/10000) − 800",
+     "say": "Harvesting eight hundred fish a year lowers the parabola. Its roots, the marked points at two thousand and eight thousand, are the new equilibria: the upper one is stable, the lower one unstable."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "H below kK/4",
+      "items": [
+       "two equilibria",
+       "upper one stable",
+       "stocks below the lower one collapse"
+      ]
+     },
+     "right": {
+      "title": "H above kK/4",
+      "items": [
+       "no equilibria",
+       "P′ always negative",
+       "extinction in finite time"
+      ]
+     },
+     "say": "The maximum sustainable yield is k K over four. Below it the stock can settle at a stable level. Above it the growth rate is always negative and the stock is fished out."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Relative growth rate falls linearly to zero at K",
+      "Solutions: K/(1 + Ae^(−kt))",
+      "Fastest growth kK/4 at P = K/2",
+      "Equilibria cannot be crossed, so no oscillation"
+     ],
+     "say": "To sum up: the logistic model slows growth linearly, its S-shaped solutions come from partial fractions, growth peaks at half the carrying capacity, and the continuous model never oscillates."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-6",
+   "title": "First-order linear equations",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "First-order linear equations",
+     "sub": "One multiplier turns the equation into a single derivative",
+     "say": "Many models say the rate of change of a quantity is a multiple of the quantity plus an outside supply. These are first-order linear equations, and one clever multiplier solves them all."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y'+P(x)\\,y=Q(x)",
+      "I\\,y'+I\\,P\\,y=I\\,Q",
+      "\\text{we want } I\\,y'+I\\,P\\,y=(I\\,y)'=I\\,y'+I'\\,y",
+      "\\text{so } I'=P\\,I,\\quad I=e^{\\int P\\,dx}"
+     ],
+     "say": "Start from the standard form and multiply by an unknown function I. The left side is the derivative of I times y exactly when I prime equals P times I, so I is e to the integral of P."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Divide by the coefficient of y′ to get standard form",
+      "Compute I = e^(∫P dx)",
+      "Write (I y)′ = I Q",
+      "Integrate and add C now",
+      "Divide by I, then use the initial condition"
+     ],
+     "say": "Here is the recipe. Standard form first, then the integrating factor, then the product written as one derivative. Add the constant when you integrate, and only then divide by I."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y'+3y=6e^{x}",
+      "I=e^{3x}",
+      "(e^{3x}y)'=6e^{4x}",
+      "e^{3x}y=\\tfrac32e^{4x}+C",
+      "y=\\tfrac32e^{x}+Ce^{-3x}"
+     ],
+     "say": "A first example. The integrating factor is e to the three x. The left side becomes the derivative of e to the three x times y, we integrate, and dividing gives the general solution."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.8 - 0.04*y; 20 - 15*exp(-0.04*x)",
+     "x": [
+      0,
+      100
+     ],
+     "y": [
+      0,
+      30
+     ],
+     "show": [
+      "slopefield"
+     ],
+     "label": "S′ = 0.8 − 0.04 S",
+     "say": "A tank of brine: salt flows in at 0.8 kilograms per minute and leaves at four percent of the current amount per minute. The slope field is flat along S equals 20, and the solution from 5 climbs towards it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "S'+0.04S=0.8,\\quad S(0)=5",
+      "(e^{0.04t}S)'=0.8e^{0.04t}",
+      "S=20+Ce^{-0.04t}",
+      "S(t)=20-15e^{-0.04t}"
+     ],
+     "say": "Solving the tank equation with the integrating factor e to the 0.04 t gives S equals 20 plus C e to the minus 0.04 t. The starting amount of 5 kilograms fixes C as minus 15."
+    },
+    {
+     "kind": "graph",
+     "fn": "20 - 15*exp(-0.04*x); 20 + 8*exp(-0.04*x); 20",
+     "x": [
+      0,
+      120
+     ],
+     "y": [
+      0,
+      30
+     ],
+     "label": "every solution tends to 20 kg",
+     "say": "Whatever the starting amount, below or above, the curves approach the horizontal line at 20 kilograms: the inflow concentration of 0.2 kilograms per litre times the volume of 100 litres."
+    },
+    {
+     "kind": "graph",
+     "fn": "20 - 15*exp(-0.04*x)",
+     "x": [
+      0,
+      80
+     ],
+     "y": [
+      0,
+      25
+     ],
+     "show": [
+      "point 27.47"
+     ],
+     "label": "S = 15 when t = 25 ln 3",
+     "say": "The marked point is where the tank holds 15 kilograms. Setting 20 minus 15 e to the minus 0.04 t equal to 15 gives t equals 25 ln 3, about 27.5 minutes."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Transient y_h",
+      "items": [
+       "C e^(−∫P dx)",
+       "solves y′ + P y = 0",
+       "carries the initial condition",
+       "dies away when P ≥ k > 0"
+      ]
+     },
+     "right": {
+      "title": "Steady state y_p",
+      "items": [
+       "one particular solution",
+       "driven by the source Q",
+       "what remains for large x",
+       "same for every initial value"
+      ]
+     },
+     "say": "Every solution is a homogeneous part plus one particular solution. The homogeneous part holds the initial condition and often fades away; the particular part is the steady response to the source."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*sin(5*x) - 2*cos(5*x) + 2*exp(-5*x); 2*sin(5*x) - 2*cos(5*x)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      -3.5,
+      3.5
+     ],
+     "label": "I(t) and its steady state",
+     "say": "An inductor circuit driven by 40 sin 5t volts. The current starts at zero, and once the transient 2 e to the minus 5t has gone it follows the steady oscillation with amplitude 2 root 2."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A(x)=\\int_{x_0}^{x}P(t)\\,dt",
+      "y(x)=e^{-A(x)}\\left(y_0+\\int_{x_0}^{x}e^{A(t)}Q(t)\\,dt\\right)",
+      "w=y_1-y_2:\\ (e^{A}w)'=0,\\ w(x_0)=0\\ \\Rightarrow\\ w\\equiv0"
+     ],
+     "say": "This formula proves existence: it solves the problem wherever P and Q are continuous. For uniqueness, the difference of two solutions times e to the A has zero derivative and starts at zero, so it is zero."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Standard form: y′ + P y = Q",
+      "Integrating factor I = e^(∫P dx)",
+      "(I y)′ = I Q, then integrate",
+      "Solution lives on the whole interval where P, Q are continuous",
+      "Bernoulli: v = y^(1−n) makes it linear"
+     ],
+     "say": "To summarise: put the equation in standard form, multiply by the integrating factor, integrate once. The solution exists and is unique across the whole interval where the coefficients are continuous."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-7",
+   "title": "Predator–prey systems",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Predator–prey systems",
+     "sub": "Two populations that drive each other round a loop",
+     "say": "Rabbits feed foxes, foxes eat rabbits. Each population's rate of change depends on both, so we need a pair of differential equations, and the result is a cycle that never settles down."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{dx}{dt}=ax-bxy",
+      "\\frac{dy}{dt}=-cy+dxy",
+      "a,b,c,d>0"
+     ],
+     "say": "Here x is the prey and y the predators. Prey grow at rate a and are eaten at a rate proportional to the product x y. Predators die at rate c and grow by eating."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "a x: prey breed when no predators are present",
+      "−b x y: prey eaten in encounters",
+      "−c y: predators starve without prey",
+      "d x y: predators grow by eating"
+     ],
+     "say": "Each term has a meaning. The product x y counts encounters between the species: doubling either population doubles the number of meetings, the law of mass action."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x(a-by)=0,\\quad y(-c+dx)=0",
+      "(x^*,y^*)=(0,0)\\ \\text{or}\\ \\left(\\frac{c}{d},\\frac{a}{b}\\right)",
+      "R'=0.05R-0.002RF,\\ F'=-0.04F+0.0001RF",
+      "(R^*,F^*)=(400,25)"
+     ],
+     "say": "Factorising gives the equilibria: extinction, and coexistence at c over d prey and a over b predators. For our rabbits and foxes that is 400 rabbits and 25 foxes."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Many prey, few predators: both grow",
+      "Predators pass a/b: prey start to fall",
+      "Prey drop below c/d: both fall",
+      "Predators drop below a/b: prey recover",
+      "Back to the start: an anticlockwise loop"
+     ],
+     "say": "The nullclines split the quadrant into four regions. Reading the signs of x prime and y prime in each gives the story of one cycle, travelled anticlockwise with prey on the horizontal axis."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{dy}{dx}=\\frac{y(-c+dx)}{x(a-by)}",
+      "\\frac{a-by}{y}\\,dy=\\frac{-c+dx}{x}\\,dx",
+      "H(x,y)=dx-c\\ln x+by-a\\ln y=\\text{const}"
+     ],
+     "say": "Dividing the equations gives a separable equation for the trajectory. Integrating shows that H, made of a function of x plus a function of y, stays constant along every solution."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.0001*x - 0.04*ln(x)",
+     "x": [
+      100,
+      1200
+     ],
+     "y": [
+      -0.21,
+      -0.15
+     ],
+     "show": [
+      "point 400"
+     ],
+     "label": "0.0001R − 0.04 ln R",
+     "say": "The rabbit part of H is a convex curve with a single lowest point at R equals 400, marked here. The fox part behaves the same way, so H has a strict minimum at the equilibrium."
+    },
+    {
+     "kind": "param",
+     "x": "400 + 100*cos(t)",
+     "y": "25 + 5.59*sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "So the level curves of H are closed loops round the equilibrium. Near it they are almost ellipses, like this one: rabbits swing by 100, foxes by about 5.6, going anticlockwise."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(0.0447*x); sin(0.0447*x)",
+     "x": [
+      0,
+      300
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "label": "prey and predator deviations, scaled",
+     "say": "Against time, small deviations are sine waves with angular frequency root a c, about 0.045 per month. The predator wave peaks a quarter of a period after the prey wave."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{x'}{x}=a-by",
+      "0=\\ln x(T)-\\ln x(0)=aT-b\\int_0^T y\\,dt",
+      "\\frac1T\\int_0^T y\\,dt=\\frac ab,\\qquad \\frac1T\\int_0^T x\\,dt=\\frac cd"
+     ],
+     "say": "Divide the prey equation by x and integrate over one period. The logarithm returns to its starting value, so the average predator population is exactly a over b, whatever the size of the cycle."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "No fishing",
+      "items": [
+       "average prey c/d = 400",
+       "average predators a/b = 25"
+      ]
+     },
+     "right": {
+      "title": "Fishing at rate e = 0.01",
+      "items": [
+       "average prey (c+e)/d = 500",
+       "average predators (a−e)/b = 20"
+      ]
+     },
+     "say": "Volterra's principle: harvesting both species raises the average prey and lowers the average predators. Less fishing during the war meant relatively more sharks, just as the Adriatic data showed."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Equilibria by factorising",
+      "Signs of x′ and y′ give the direction of travel",
+      "H is conserved, so orbits are closed",
+      "Averages equal the equilibrium values",
+      "Small oscillations: period about 2π/√(ac)"
+     ],
+     "say": "To sum up: find the equilibria, read the motion from the signs, use the conserved quantity to prove the orbits close, and use the averages to understand harvesting."
+    }
+   ]
+  },
+  {
+   "lecture": "c2-4-8",
+   "title": "Second-order linear equations",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Second-order linear equations",
+     "sub": "Springs, circuits and the characteristic equation",
+     "say": "Newton's law involves acceleration, a second derivative. With a spring, a damper and a driving force it gives a second-order linear equation with constant coefficients, and one simple guess solves it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "m\\,x''=-kx-\\gamma x'+F(t)",
+      "m\\,x''+\\gamma x'+kx=F(t)",
+      "L\\,q''+R\\,q'+\\tfrac1C\\,q=E(t)"
+     ],
+     "say": "The spring pulls back with force minus k x, the damper resists with minus gamma x prime. The same equation, with inductance, resistance and capacitance, describes the charge in an electric circuit."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=e^{rx}:\\quad y'=re^{rx},\\ y''=r^2e^{rx}",
+      "ay''+by'+cy=(ar^2+br+c)\\,e^{rx}",
+      "ar^2+br+c=0"
+     ],
+     "say": "Try y equals e to the r x. Each derivative brings down a factor r, so the equation becomes a quadratic times an exponential that is never zero. The differential equation has turned into algebra."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "distinct real roots: c₁e^(r₁x) + c₂e^(r₂x)",
+      "double root r: (c₁ + c₂x)e^(rx)",
+      "complex roots α ± iβ: e^(αx)(c₁cos βx + c₂sin βx)"
+     ],
+     "say": "The roots of the characteristic equation give three cases: two exponentials, an exponential with an extra factor x for a double root, or an exponential envelope times an oscillation for complex roots."
+    },
+    {
+     "kind": "graph",
+     "fn": "(4*exp(-x) - exp(-4*x))/3; (1 + 2*x)*exp(-2*x); exp(-x)*(cos(3*x) + sin(3*x)/3)",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      -0.5,
+      1.1
+     ],
+     "label": "overdamped, critical, underdamped",
+     "say": "Three springs released from rest at displacement one. The overdamped one creeps back, the critically damped one returns fastest without crossing zero, and the underdamped one overshoots and oscillates as it decays."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y''+2y'+5y=0",
+      "r^2+2r+5=0\\ \\Rightarrow\\ r=-1\\pm2i",
+      "y=e^{-x}(c_1\\cos2x+c_2\\sin2x)",
+      "y(0)=1,\\ y'(0)=1\\ \\Rightarrow\\ y=e^{-x}(\\cos2x+\\sin2x)"
+     ],
+     "say": "A complex-root example. The real part minus one goes into the exponential and the imaginary part two into the cosine and sine. The initial position and velocity fix both constants."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y''-y'-2y=4x^2",
+      "y_p=Ax^2+Bx+C",
+      "-2Ax^2+(-2A-2B)x+(2A-B-2C)=4x^2",
+      "A=-2,\\ B=2,\\ C=-3",
+      "y=c_1e^{2x}+c_2e^{-x}-2x^2+2x-3"
+     ],
+     "say": "For a polynomial forcing term, guess a polynomial of the same degree. Substituting and matching the coefficients of x squared, x and the constant gives A, B and C, and we add the complementary function."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(3.5*x) - cos(4*x)",
+     "x": [
+      0,
+      40
+     ],
+     "y": [
+      -2.2,
+      2.2
+     ],
+     "label": "beats: ω close to ω₀",
+     "say": "Drive a spring with natural frequency 4 at frequency 3.5, starting from rest. The response is a fast oscillation whose size swells and fades slowly: these are beats."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*sin(3*x); x; 0 - x",
+     "x": [
+      0,
+      12
+     ],
+     "y": [
+      -12,
+      12
+     ],
+     "label": "resonance: x = t sin 3t",
+     "say": "Drive it exactly at its natural frequency, here 3, and the trial solution must be multiplied by t. The amplitude grows without bound between the lines plus t and minus t: resonance."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt((4 - x^2)^2 + 0.25*x^2)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 1.9685"
+     ],
+     "label": "steady-state amplitude, p = 0.5, q = 4",
+     "say": "With a little damping the steady-state amplitude stays finite, but it peaks just below the natural frequency 2, at omega squared equals q minus half p squared, the marked point."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "E=\\tfrac12mx'^2+\\tfrac12kx^2",
+      "E'=x'(mx''+kx)=-\\gamma x'^2\\le0",
+      "x(0)=x'(0)=0\\ \\Rightarrow\\ E\\equiv0\\ \\Rightarrow\\ x\\equiv0"
+     ],
+     "say": "Energy proves uniqueness. Damping can only drain energy, so a spring starting at rest at equilibrium has zero energy for ever, and therefore never moves. Two solutions with the same data must agree."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Solve the characteristic equation",
+      "Write the complementary function",
+      "Guess y_p; multiply by x if it overlaps",
+      "Fit the constants to y_c + y_p",
+      "Natural frequency ω₀ = √(k/m)"
+     ],
+     "say": "The method in five steps: roots, complementary function, particular solution with the modification rule, then constants from the initial conditions applied to the full solution."
+    }
+   ]
+  }
+ ]
+}

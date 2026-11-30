@@ -1,0 +1,188 @@
+{
+  "course": "calc1",
+  "part": "calc1-a",
+  "files": [
+    "src/c1a.txt"
+  ],
+  "topics": [
+    {
+      "n": "1",
+      "title": "Functions and limits",
+      "lectures": [
+        {
+          "id": "c1-1-1",
+          "code": "1.1",
+          "title": "Functions, domains and composition",
+          "blurb": "What a function is, natural domains, graphs, transformations and composing functions.",
+          "mins": 45
+        },
+        {
+          "id": "c1-1-2",
+          "code": "1.2",
+          "title": "Inverse functions, exponentials and logarithms",
+          "blurb": "One-to-one functions, inverses and their graphs, and the exponential and logarithm pair.",
+          "mins": 45
+        },
+        {
+          "id": "c1-1-3",
+          "code": "1.3",
+          "title": "Trigonometric functions and their inverses",
+          "blurb": "Radians, the unit circle, identities, and arcsin, arccos and arctan with their ranges.",
+          "mins": 45
+        },
+        {
+          "id": "c1-1-4",
+          "code": "1.4",
+          "title": "The idea of a limit and one-sided limits",
+          "blurb": "What it means for f(x) to approach L, why f(a) does not matter, and left and right limits.",
+          "mins": 45
+        },
+        {
+          "id": "c1-1-5",
+          "code": "1.5",
+          "title": "Limit laws and computing limits",
+          "blurb": "The limit laws with their conditions, and the algebra for 0/0 forms: factorise, rationalise, simplify.",
+          "mins": 45
+        },
+        {
+          "id": "c1-1-6",
+          "code": "1.6",
+          "title": "The squeeze theorem",
+          "blurb": "Trapping a function between two others, and the key limit of sin(x)/x.",
+          "mins": 45
+        },
+        {
+          "id": "c1-1-7",
+          "code": "1.7",
+          "title": "Limits at infinity and infinite limits",
+          "blurb": "End behaviour, horizontal and vertical asymptotes, and comparing rates of growth.",
+          "mins": 45
+        },
+        {
+          "id": "c1-1-8",
+          "code": "1.8",
+          "title": "The precise definition of a limit",
+          "blurb": "The epsilon-delta definition, how to find delta, and proving that a limit does not exist.",
+          "mins": 45
+        }
+      ]
+    },
+    {
+      "n": "2",
+      "title": "Continuity",
+      "lectures": [
+        {
+          "id": "c1-2-1",
+          "code": "2.1",
+          "title": "Continuity",
+          "blurb": "Continuity at a point and on intervals, and which combinations of continuous functions stay continuous.",
+          "mins": 45
+        },
+        {
+          "id": "c1-2-2",
+          "code": "2.2",
+          "title": "Types of discontinuity",
+          "blurb": "Removable, jump, infinite and oscillating discontinuities, and repairing a removable one.",
+          "mins": 45
+        },
+        {
+          "id": "c1-2-3",
+          "code": "2.3",
+          "title": "The Intermediate Value Theorem",
+          "blurb": "Why continuous functions cannot skip values, locating roots, and bisection.",
+          "mins": 45
+        }
+      ]
+    },
+    {
+      "n": "3",
+      "title": "Derivatives",
+      "lectures": [
+        {
+          "id": "c1-3-1",
+          "code": "3.1",
+          "title": "The derivative as a limit",
+          "blurb": "Secant slopes, tangent lines and instantaneous rates of change from first principles.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-2",
+          "code": "3.2",
+          "title": "Differentiability and continuity",
+          "blurb": "The derivative as a function, corners, cusps and vertical tangents; differentiable implies continuous.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-3",
+          "code": "3.3",
+          "title": "Power, constant multiple and sum rules",
+          "blurb": "Differentiating polynomials and powers quickly, with proofs of the basic rules.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-4",
+          "code": "3.4",
+          "title": "Product and quotient rules",
+          "blurb": "Differentiating products and quotients, where the rules come from and how to set them out.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-5",
+          "code": "3.5",
+          "title": "Derivatives of trigonometric functions",
+          "blurb": "The derivatives of sine and cosine from first principles, and of the other four trig functions.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-6",
+          "code": "3.6",
+          "title": "The chain rule",
+          "blurb": "Differentiating compositions, layer by layer, with Leibniz notation and a careful proof idea.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-7",
+          "code": "3.7",
+          "title": "Implicit differentiation",
+          "blurb": "Differentiating equations that define y implicitly, tangents to curves, and second derivatives implicitly.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-8",
+          "code": "3.8",
+          "title": "Derivatives of inverse functions",
+          "blurb": "The inverse function rule and the derivatives of arcsin, arccos and arctan.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-9",
+          "code": "3.9",
+          "title": "Exponentials, logarithms and logarithmic differentiation",
+          "blurb": "Why the derivative of e^x is e^x, the derivative of ln x, general bases, and taking logs to differentiate x^x.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-10",
+          "code": "3.10",
+          "title": "Hyperbolic functions",
+          "blurb": "Cosh, sinh and tanh from exponentials, their identities, derivatives and inverses.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-11",
+          "code": "3.11",
+          "title": "Higher derivatives",
+          "blurb": "Second and nth derivatives, acceleration, patterns, and the Leibniz rule for products.",
+          "mins": 45
+        },
+        {
+          "id": "c1-3-12",
+          "code": "3.12",
+          "title": "Related rates",
+          "blurb": "Linking rates of change through an equation and differentiating with respect to time.",
+          "mins": 45
+        }
+      ]
+    }
+  ]
+}

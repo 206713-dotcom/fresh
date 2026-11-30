@@ -1,0 +1,32 @@
+{ "course": "calc1", "part": "calc1-b", "files": ["src/c1b.txt"],
+  "topics": [
+    { "n": "4", "title": "Applications of the derivative", "lectures": [
+      { "id": "c1-4-1", "code": "4.1", "title": "Linear approximation and differentials", "blurb": "Tangent lines as estimates, error bounds and the propagation of measurement errors", "mins": 45 },
+      { "id": "c1-4-2", "code": "4.2", "title": "Extreme values and critical points", "blurb": "The Extreme Value Theorem, Fermat's theorem and the closed interval method", "mins": 45 },
+      { "id": "c1-4-3", "code": "4.3", "title": "Rolle's theorem and the Mean Value Theorem", "blurb": "Why a secant slope is always matched by some tangent, and what follows from it", "mins": 50 },
+      { "id": "c1-4-4", "code": "4.4", "title": "Monotonicity and the first-derivative test", "blurb": "Reading where a function rises and falls from the sign of its derivative", "mins": 45 },
+      { "id": "c1-4-5", "code": "4.5", "title": "Concavity and the second-derivative test", "blurb": "Bending, inflection points and classifying critical points with f''", "mins": 45 },
+      { "id": "c1-4-6", "code": "4.6", "title": "Curve sketching", "blurb": "Domain, symmetry, asymptotes, monotonicity and concavity combined into one picture", "mins": 50 },
+      { "id": "c1-4-7", "code": "4.7", "title": "Optimisation I: the method", "blurb": "Turning a word problem into a function on an interval and proving the answer is best", "mins": 50 },
+      { "id": "c1-4-8", "code": "4.8", "title": "Optimisation II: applications", "blurb": "Economics, physics and engineering problems, from marginal cost to Snell's law", "mins": 50 },
+      { "id": "c1-4-9", "code": "4.9", "title": "L'Hôpital's rule", "blurb": "Limits of the forms 0/0 and ∞/∞, with a proof from Cauchy's Mean Value Theorem", "mins": 50 },
+      { "id": "c1-4-10", "code": "4.10", "title": "Indeterminate forms and rates of growth", "blurb": "Products, differences and powers reduced to quotients; how logs, powers and exponentials compare", "mins": 45 },
+      { "id": "c1-4-11", "code": "4.11", "title": "Newton's method", "blurb": "Solving equations by following tangent lines, and when the method converges fast or fails", "mins": 45 },
+      { "id": "c1-4-12", "code": "4.12", "title": "Antiderivatives", "blurb": "Reversing differentiation, families of solutions and initial value problems", "mins": 45 } ] },
+    { "n": "5", "title": "The definite integral", "lectures": [
+      { "id": "c1-5-1", "code": "5.1", "title": "Sigma notation and the area problem", "blurb": "Writing and evaluating sums, and estimating the area under a curve with rectangles", "mins": 45 },
+      { "id": "c1-5-2", "code": "5.2", "title": "Riemann sums and the definite integral", "blurb": "Partitions, sample points and the limit that defines the integral", "mins": 50 },
+      { "id": "c1-5-3", "code": "5.3", "title": "Upper and lower sums: integrability", "blurb": "Darboux sums, which functions can be integrated and which cannot", "mins": 50 },
+      { "id": "c1-5-4", "code": "5.4", "title": "Properties of the definite integral", "blurb": "Linearity, additivity over intervals, comparison and estimates", "mins": 45 },
+      { "id": "c1-5-5", "code": "5.5", "title": "The Fundamental Theorem of Calculus, part 1", "blurb": "Area functions are differentiable, and their derivative is the integrand", "mins": 50 },
+      { "id": "c1-5-6", "code": "5.6", "title": "The Fundamental Theorem of Calculus, part 2", "blurb": "Evaluating definite integrals with antiderivatives, with a full proof", "mins": 50 },
+      { "id": "c1-5-7", "code": "5.7", "title": "Indefinite integrals", "blurb": "Notation, the basic table, linearity and checking an answer by differentiating", "mins": 45 } ] },
+    { "n": "6", "title": "Integration basics and applications", "lectures": [
+      { "id": "c1-6-1", "code": "6.1", "title": "Substitution in indefinite integrals", "blurb": "The chain rule run backwards: choosing u and changing the variable", "mins": 50 },
+      { "id": "c1-6-2", "code": "6.2", "title": "Substitution in definite integrals and symmetry", "blurb": "Changing the limits, odd and even integrands and periodic functions", "mins": 45 },
+      { "id": "c1-6-3", "code": "6.3", "title": "Exponential, logarithmic and trigonometric integrals", "blurb": "The integral of 1/x, of a^x, and of tan, sec and their relatives", "mins": 45 },
+      { "id": "c1-6-4", "code": "6.4", "title": "Inverse trigonometric forms", "blurb": "Integrals that give arcsin and arctan, and completing the square", "mins": 45 },
+      { "id": "c1-6-5", "code": "6.5", "title": "Area between curves", "blurb": "Integrating top minus bottom, or right minus left, and splitting at crossings", "mins": 50 },
+      { "id": "c1-6-6", "code": "6.6", "title": "Average value of a function", "blurb": "The mean height of a graph and the Mean Value Theorem for integrals", "mins": 45 },
+      { "id": "c1-6-7", "code": "6.7", "title": "Net change and motion", "blurb": "Integrating a rate to get a total change; displacement versus distance travelled", "mins": 45 } ] }
+  ] }

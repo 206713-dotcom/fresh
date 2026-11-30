@@ -1,0 +1,99 @@
+{
+  "tracks": [
+    {
+      "id": "university",
+      "title": "University",
+      "kicker": "First-year university mathematics",
+      "sub": "The calculus sequence every science and engineering degree begins with, taught with the rigour of a top university course: definitions, theorems, proofs and problems."
+    },
+    {
+      "id": "olympiad",
+      "title": "Olympiad",
+      "kicker": "Competition mathematics and physics",
+      "sub": "Problem solving for the olympiads: the Malaysian Physics Olympiad (OFM) and the road to IPhO, and soon the mathematics olympiads. Careful arguments, elegant ideas and hard problems that reward patience."
+    }
+  ],
+  "courses": [
+    {
+      "id": "calc1",
+      "track": "university",
+      "title": "Calculus 1",
+      "short": "Calc 1",
+      "parts": [
+        "calc1-a",
+        "calc1-b"
+      ],
+      "sub": "Limits, continuity, derivatives and their applications, and the definite integral.",
+      "level": "Year 1 · single-variable calculus"
+    },
+    {
+      "id": "calc2",
+      "track": "university",
+      "title": "Calculus 2",
+      "short": "Calc 2",
+      "parts": [
+        "calc2-a",
+        "calc2-b"
+      ],
+      "sub": "Techniques of integration, applications, differential equations, sequences, series and power series.",
+      "level": "Year 1 · single-variable calculus"
+    },
+    {
+      "id": "calc3",
+      "track": "university",
+      "title": "Calculus 3",
+      "short": "Calc 3",
+      "parts": [
+        "calc3-a",
+        "calc3-b"
+      ],
+      "sub": "Vectors, curves in space, partial derivatives, multiple integrals and the theorems of Green, Stokes and Gauss.",
+      "level": "Year 1–2 · multivariable calculus"
+    },
+    {
+      "id": "linalg",
+      "track": "university",
+      "title": "Linear Algebra",
+      "soon": true,
+      "sub": "Vectors, matrices, linear maps, determinants, eigenvalues and the geometry behind them.",
+      "level": "Year 1"
+    },
+    {
+      "id": "ofm",
+      "track": "olympiad",
+      "title": "Physics Olympiad: OFM",
+      "short": "OFM Physics",
+      "parts": [
+        "ofm-1",
+        "ofm-2",
+        "ofm-3",
+        "ofm-4"
+      ],
+      "sub": "The Malaysian Physics Olympiad, the selection for IPhO: every STPM Physics topic from Semester 1 to 3, taught for OFM, then beyond STPM towards the International Physics Olympiad.",
+      "level": "STPM Semester 1–3 → IPhO",
+      "partTitles": {
+        "ofm-1": "STPM Semester 1: Mechanics and thermodynamics",
+        "ofm-2": "STPM Semester 2: Electricity and magnetism",
+        "ofm-3": "STPM Semester 3: Waves, optics and modern physics",
+        "ofm-4": "Beyond STPM: towards IPhO"
+      },
+      "mock": true
+    },
+    {
+      "id": "oly-ps",
+      "track": "olympiad",
+      "title": "Olympiad Problem Solving",
+      "soon": true,
+      "sub": "UKMT and BMO style problems in algebra, number theory, combinatorics and geometry, with full solutions.",
+      "level": "UKMT · BMO"
+    },
+    {
+      "id": "oly-proof",
+      "track": "olympiad",
+      "title": "The Proof Toolkit",
+      "soon": true,
+      "sub": "Induction, contradiction, the pigeonhole principle, invariants and extremal arguments, practised on real competition problems.",
+      "level": "Foundations"
+    }
+  ]
+}

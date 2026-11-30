@@ -1,0 +1,3558 @@
+{
+ "part": "calc1-a",
+ "films": [
+  {
+   "lecture": "c1-1-1",
+   "title": "Functions, domains and composition",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Functions and composition",
+     "sub": "Machines that turn each input into exactly one output",
+     "say": "A function is a machine: each allowed input goes in, and exactly one output comes out. In this film we look at domains, graphs, transformations and composition."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "A domain: the inputs that are allowed",
+      "Exactly one output for each input",
+      "A codomain, where outputs may live",
+      "The range: the outputs actually produced"
+     ],
+     "say": "Every function has four ingredients: a domain of allowed inputs, a rule giving exactly one output per input, a codomain where outputs may live, and the range of outputs actually produced."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(4-x^2)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -1,
+      3
+     ],
+     "label": "y = √(4 − x²)",
+     "say": "This graph exists only from minus two to two. Outside that interval four minus x squared is negative, so the square root is undefined. That interval is the natural domain."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; x^2+2; (x-1)^2",
+     "x": [
+      -3,
+      4
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "label": "y = x², y = x² + 2, y = (x − 1)²",
+     "say": "Three parabolas: y equals x squared, the same curve lifted up by two, and the same curve shifted one unit to the right by replacing x with x minus one."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*abs(x-1)-3; abs(x)",
+     "x": [
+      -3,
+      5
+     ],
+     "y": [
+      -4,
+      5
+     ],
+     "show": [
+      "point -0.5",
+      "point 2.5"
+     ],
+     "label": "y = 2|x − 1| − 3 and y = |x|",
+     "say": "Starting from the V of absolute value, shift right by one, stretch vertically by two and move down by three. The vertex moves to one, minus three, and the graph crosses the axis at minus a half and five halves."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x)=\\sqrt{x},\\quad g(x)=1-x^2",
+      "(f\\circ g)(x)=f(g(x))=\\sqrt{1-x^2}",
+      "\\text{need } 1-x^2\\ge 0",
+      "\\operatorname{dom}(f\\circ g)=[-1,1]"
+     ],
+     "say": "To compose, feed g's output into f. The result is the square root of one minus x squared, and the domain keeps only those x where one minus x squared is not negative."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "f after g",
+      "items": [
+       "(f∘g)(x) = √(1 − x²)",
+       "domain [−1, 1]",
+       "g acts first"
+      ]
+     },
+     "right": {
+      "title": "g after f",
+      "items": [
+       "(g∘f)(x) = 1 − x",
+       "domain [0, ∞)",
+       "f acts first"
+      ]
+     },
+     "say": "Reversing the order changes everything. f after g is a semicircle on minus one to one, while g after f is the line one minus x, but only for x at least zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; x^3",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "label": "even x² and odd x³",
+     "say": "The parabola is even: it is symmetric in the vertical axis. The cubic is odd: turning it half a turn about the origin maps the curve onto itself."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Start with x",
+      "Inner layer: h(x) = 3x + 1",
+      "Middle layer: g(u) = sin u",
+      "Outer layer: f(v) = v²",
+      "So sin²(3x + 1) = f(g(h(x)))"
+     ],
+     "say": "To decompose sine squared of three x plus one, peel the layers from the inside: first three x plus one, then the sine, and finally the square on the outside."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x)+2f\\!\\left(\\tfrac1x\\right)=x",
+      "f\\!\\left(\\tfrac1x\\right)+2f(x)=\\tfrac1x",
+      "3f(x)=\\tfrac2x-x",
+      "f(x)=\\dfrac{2-x^2}{3x}"
+     ],
+     "say": "A functional equation: replace x by one over x to get a second equation, then eliminate f of one over x. The only solution is two minus x squared over three x."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Natural domain: intersect every restriction",
+      "f(x − h) shifts right; f(x) + k shifts up",
+      "f∘g means f after g",
+      "Every function is even part plus odd part"
+     ],
+     "say": "To summarise: find domains by intersecting restrictions, shift graphs with inside and outside changes, read f circle g as f after g, and split any function into even and odd parts."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-1-2",
+   "title": "Inverse functions, exponentials and logarithms",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Running a function backwards",
+     "sub": "Inverses, exponentials and logarithms",
+     "say": "An inverse function undoes a function, sending each output back to the input that produced it. The most important pair is the exponential and the natural logarithm."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 4",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -1,
+      6
+     ],
+     "show": [
+      "point -2",
+      "point 2"
+     ],
+     "label": "y = x² and y = 4",
+     "say": "The horizontal line y equals four meets the parabola at minus two and at two. Two inputs share one output, so x squared is not one-to-one and has no inverse."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3+x; 2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "y = x³ + x and y = 2",
+     "say": "The curve x cubed plus x is strictly increasing, so every horizontal line, such as y equals two, meets it exactly once. This function has an inverse."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x); ln(x); x",
+     "x": [
+      -3,
+      4
+     ],
+     "y": [
+      -3,
+      4
+     ],
+     "label": "y = eˣ, y = ln x and y = x",
+     "say": "The graph of the natural logarithm is the mirror image of the exponential graph in the line y equals x, because swapping coordinates is reflection in that line."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=\\dfrac{2x+1}{x-3}",
+      "xy-3y=2x+1",
+      "x(y-2)=3y+1",
+      "f^{-1}(x)=\\dfrac{3x+1}{x-2},\\quad x\\ne2"
+     ],
+     "say": "To invert two x plus one over x minus three, clear the fraction, collect the x terms and solve. The inverse is three x plus one over x minus two."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -1,
+      6
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "label": "y = eˣ",
+     "say": "Every exponential graph passes through zero, one. The base e is the special one whose tangent at that point has slope exactly one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x=e^u,\\quad y=e^v",
+      "xy=e^{u+v}",
+      "\\ln(xy)=u+v=\\ln x+\\ln y"
+     ],
+     "say": "The product law for logarithms comes straight from the exponent law: write x and y as powers of e, multiply, and take the logarithm of both sides."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "9^x-4\\cdot3^x+3=0",
+      "u=3^x:\\quad u^2-4u+3=0",
+      "(u-1)(u-3)=0",
+      "3^x=1\\ \\text{or}\\ 3^x=3\\ \\Rightarrow\\ x=0\\ \\text{or}\\ x=1"
+     ],
+     "say": "Nine to the x is the square of three to the x, so substituting u equals three to the x gives a quadratic. Its roots one and three give x equals zero or one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "N(t)=500e^{kt}",
+      "2000=500e^{6k}\\Rightarrow e^{6k}=4",
+      "k=\\tfrac16\\ln4=\\tfrac13\\ln2",
+      "T=\\dfrac{\\ln2}{k}=3\\text{ hours}"
+     ],
+     "say": "Bacteria grow from five hundred to two thousand in six hours. Taking logarithms gives the growth rate, and the doubling time comes out as exactly three hours."
+    },
+    {
+     "kind": "graph",
+     "fn": "(exp(x)-exp(-x))/2; ln(x+sqrt(x^2+1)); x",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "label": "sinh x and its inverse",
+     "say": "The hyperbolic sine is strictly increasing, so it has an inverse on the whole real line: the logarithm of x plus the square root of x squared plus one."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Inverse exists exactly when f is one-to-one",
+      "Graph of the inverse: reflect in y = x",
+      "ln and eˣ undo each other",
+      "Check log equations for invalid arguments"
+     ],
+     "say": "To summarise: only one-to-one functions have inverses, an inverse graph is a reflection in y equals x, logarithms undo exponentials, and log equation answers must always be checked."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-1-3",
+   "title": "Trigonometric functions and their inverses",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Trigonometry for calculus",
+     "sub": "Radians, identities and inverse functions",
+     "say": "Sine and cosine describe everything that repeats. For calculus we measure angles in radians, use a handful of identities, and invert the functions on carefully chosen intervals."
+    },
+    {
+     "kind": "param",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "A point travels round the unit circle. After travelling a distance t it sits at cos t, sin t. One full turn is a distance of two pi, so two pi radians make a turn."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); cos(x)",
+     "x": [
+      -6.3,
+      6.3
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "label": "y = sin x and y = cos x",
+     "say": "Unrolling the circle gives two waves of period two pi. The cosine wave is the sine wave shifted left by a quarter turn, pi over two."
+    },
+    {
+     "kind": "graph",
+     "fn": "tan(x)",
+     "x": [
+      -4.5,
+      4.5
+     ],
+     "y": [
+      -5,
+      5
+     ],
+     "show": [
+      "asymptote x=-1.5708",
+      "asymptote x=1.5708"
+     ],
+     "label": "y = tan x",
+     "say": "Tangent has vertical asymptotes wherever cosine is zero, such as at plus and minus pi over two, and repeats with the shorter period pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "PQ^2=(\\cos a-\\cos b)^2+(\\sin a-\\sin b)^2",
+      "=2-2(\\cos a\\cos b+\\sin a\\sin b)",
+      "P'Q'^2=2-2\\cos(a-b)",
+      "\\cos(a-b)=\\cos a\\cos b+\\sin a\\sin b"
+     ],
+     "say": "Rotating the circle does not change distances. Computing one distance before and after the rotation, and equating the results, proves the formula for the cosine of a difference."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sin2x=2\\sin x\\cos x",
+      "\\cos2x=2\\cos^2x-1=1-2\\sin^2x",
+      "\\cos^2x=\\tfrac12(1+\\cos2x)"
+     ],
+     "say": "Setting both angles equal in the addition formulas gives the double angle formulas, and rearranging the cosine one gives the power-reduction formula used later in integration."
+    },
+    {
+     "kind": "graph",
+     "fn": "asin(x); acos(x)",
+     "x": [
+      -1.2,
+      1.2
+     ],
+     "y": [
+      -2,
+      3.5
+     ],
+     "label": "y = arcsin x and y = arccos x",
+     "say": "Arcsine runs from minus pi over two to pi over two, and arccosine falls from pi to zero. Both are defined only for inputs between minus one and one."
+    },
+    {
+     "kind": "graph",
+     "fn": "atan(x); 1.5708; -1.5708",
+     "x": [
+      -8,
+      8
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "label": "y = arctan x",
+     "say": "Arctangent accepts every real input. Its graph rises through the origin and levels off towards the horizontal lines at plus and minus pi over two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\arcsin\\left(\\sin\\tfrac{5\\pi}6\\right)=\\arcsin\\tfrac12=\\tfrac\\pi6",
+      "\\arccos\\left(\\cos\\left(-\\tfrac\\pi3\\right)\\right)=\\tfrac\\pi3",
+      "\\arctan\\left(\\tan\\tfrac{3\\pi}4\\right)=-\\tfrac\\pi4"
+     ],
+     "say": "Inverse trig functions return the angle inside their own range. So arcsine of sine of five pi over six is pi over six, not five pi over six."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*sin(x)+4*cos(x); 5*sin(x+0.9273)",
+     "x": [
+      -6.3,
+      6.3
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "label": "3 sin x + 4 cos x = 5 sin(x + φ)",
+     "say": "Three sine x plus four cosine x and five sine of x plus phi lie exactly on top of each other: a single wave of amplitude five, with phi equal to arctan of four thirds."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Use radians in calculus",
+      "sin² + cos² = 1 and the addition formulas",
+      "arcsin, arccos, arctan have restricted ranges",
+      "Check which interval an angle lies in"
+     ],
+     "say": "To summarise: work in radians, build everything from the Pythagorean identity and the addition formulas, remember the ranges of the inverse functions, and always check which interval an angle lies in."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-1-4",
+   "title": "The idea of a limit and one-sided limits",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Approaching without arriving",
+     "sub": "Limits and one-sided limits",
+     "say": "A limit tells us the value a function is heading towards as the input approaches a point. What happens exactly at the point does not matter."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -0.5,
+      2.5
+     ],
+     "y": [
+      -1,
+      5
+     ],
+     "show": [
+      "secant 1 2",
+      "tangent 1"
+     ],
+     "label": "y = x²",
+     "say": "The secant through the points at one and two has slope three. As the second point slides towards the first, the secants approach the tangent at one, whose slope is two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{s(2+h)-s(2)}{h}=\\dfrac{4.9(2+h)^2-19.6}{h}",
+      "=\\dfrac{19.6h+4.9h^2}{h}",
+      "=19.6+4.9h\\quad(h\\ne0)",
+      "\\to19.6\\ \\text{as}\\ h\\to0"
+     ],
+     "say": "For a falling ball, the average speed over a short interval simplifies to nineteen point six plus four point nine h. As h shrinks towards zero, this approaches nineteen point six metres per second."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x^2-1)/(x-1)",
+     "x": [
+      -1,
+      3
+     ],
+     "y": [
+      -1,
+      4
+     ],
+     "show": [
+      "hole 1"
+     ],
+     "label": "y = (x² − 1)/(x − 1)",
+     "say": "This graph is the line y equals x plus one with a single hole at x equals one, where the formula is undefined. The values still approach two from both sides."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x^2-1)/(x-1)",
+     "x": [
+      -1,
+      3
+     ],
+     "y": [
+      -1,
+      4
+     ],
+     "show": [
+      "hole 1",
+      "limit 1"
+     ],
+     "label": "zooming in at x = 1",
+     "say": "Zooming in towards x equals one, the curve closes in on the height two from the left and from the right. So the limit is two, even though the function has no value there."
+    },
+    {
+     "kind": "graph",
+     "fn": "(sqrt(x+9)-3)/x",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      0,
+      0.3
+     ],
+     "show": [
+      "hole 0",
+      "limit 0"
+     ],
+     "label": "y = (√(x + 9) − 3)/x",
+     "say": "Near zero this function is undefined at zero itself, but its values close in on one sixth from both sides, as the table of values suggested."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x)/x",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "label": "y = |x|/x",
+     "say": "The absolute value of x over x equals minus one to the left of zero and plus one to the right. The one-sided limits are different, so there is no two-sided limit."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x-2)/(x^2-4)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      -0.6,
+      0.6
+     ],
+     "show": [
+      "limit 2"
+     ],
+     "label": "y = |x − 2|/(x² − 4)",
+     "say": "Near two this function approaches one quarter from the right and minus one quarter from the left. A jump of one half means the limit at two does not exist."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lim_{x\\to1^-}(cx^2+2)=c+2",
+      "\\lim_{x\\to1^+}(4x-c)=4-c",
+      "c+2=4-c\\ \\Rightarrow\\ c=1"
+     ],
+     "say": "To make a piecewise function have a limit at one, compute the left limit with the left formula and the right limit with the right formula, and set them equal."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(1/x)",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "label": "y = sin(1/x)",
+     "say": "Sine of one over x swings between minus one and one infinitely often near zero. Its values never settle down, so this limit fails to exist through oscillation."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*sin(1/x); abs(x); -abs(x)",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.5,
+      0.5
+     ],
+     "label": "x sin(1/x) between ±|x|",
+     "say": "Multiplying by x tames the oscillation. The curve x sine of one over x is trapped between the lines plus and minus absolute x, so it is forced towards zero."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "The limit ignores the value f(a)",
+      "Both one-sided limits must exist and agree",
+      "Tables suggest but never prove",
+      "Failure: jump, blow-up or oscillation"
+     ],
+     "say": "To summarise: limits ignore the value at the point, a two-sided limit needs matching one-sided limits, tables are only evidence, and limits fail by jumping, blowing up or oscillating."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-1-5",
+   "title": "Limit laws and the 0/0 form",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Limit laws",
+     "sub": "Building limits from simple pieces",
+     "say": "Limits respect addition, multiplication and division, as long as each piece has a limit of its own. This film shows the laws and how to rescue the form zero over zero."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Sum: lim (f + g) = L + M",
+      "Product: lim fg = LM",
+      "Quotient: lim f/g = L/M, only if M ≠ 0",
+      "Powers and roots follow from these"
+     ],
+     "say": "If f tends to L and g tends to M, then sums tend to L plus M, products to L times M, and quotients to L over M, provided M is not zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lim_{x\\to2}\\frac{3x^2-x+4}{x^3+1}",
+      "=\\frac{3\\cdot4-2+4}{8+1}",
+      "=\\frac{14}{9}"
+     ],
+     "say": "When the denominator does not tend to zero, the laws let us substitute directly. Here the top tends to fourteen and the bottom to nine, so the limit is fourteen ninths."
+    },
+    {
+     "kind": "graph",
+     "fn": "x+2",
+     "x": [
+      -1,
+      5
+     ],
+     "y": [
+      -1,
+      7
+     ],
+     "show": [
+      "hole 2",
+      "limit 2"
+     ],
+     "label": "y = (x²−4)/(x−2)",
+     "say": "This is the graph of x squared minus four over x minus two. It is the line y equals x plus two with a hole at x equals two. Zooming in, the heights approach four."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{x^3-8}{x^2-x-2}=\\frac{(x-2)(x^2+2x+4)}{(x-2)(x+1)}",
+      "=\\frac{x^2+2x+4}{x+1}\\quad(x\\neq2)",
+      "\\to\\frac{12}{3}=4"
+     ],
+     "say": "Substitution gives zero over zero, so factorise. Both top and bottom contain x minus two. Cancel it, which is allowed because x is not two, then substitute to get four."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x^2+2*x+4)/(x+1)",
+     "x": [
+      0.5,
+      4
+     ],
+     "y": [
+      2,
+      7
+     ],
+     "show": [
+      "hole 2",
+      "limit 2"
+     ],
+     "label": "y = (x³−8)/(x²−x−2)",
+     "say": "The original function agrees with the simplified one except at x equals two, where it has a hole. As x approaches two from either side, the curve heads to height four."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{\\sqrt{x+9}-3}{x}\\cdot\\frac{\\sqrt{x+9}+3}{\\sqrt{x+9}+3}",
+      "=\\frac{x}{x(\\sqrt{x+9}+3)}",
+      "=\\frac{1}{\\sqrt{x+9}+3}\\to\\frac16"
+     ],
+     "say": "A square root causes this zero over zero. Multiply top and bottom by the conjugate, the top becomes x, cancel x, and substitute zero to get one sixth."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(sqrt(x+9)+3)",
+     "x": [
+      -5,
+      5
+     ],
+     "y": [
+      0.1,
+      0.25
+     ],
+     "show": [
+      "hole 0",
+      "limit 0"
+     ],
+     "label": "y = (√(x+9)−3)/x",
+     "say": "Here is the root quotient with its hole at zero. As we zoom toward x equals zero, the curve approaches one sixth, about zero point one six seven."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x-4)/(x^2-16)",
+     "x": [
+      1,
+      7
+     ],
+     "y": [
+      -0.3,
+      0.3
+     ],
+     "show": [
+      "limit 4"
+     ],
+     "label": "y = |x−4|/(x²−16)",
+     "say": "With an absolute value, check each side. Left of four the curve approaches minus one eighth, right of four it approaches plus one eighth. They differ, so there is no two-sided limit."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "The laws apply",
+      "items": [
+       "each limit exists",
+       "denominator limit ≠ 0",
+       "substitute and simplify"
+      ]
+     },
+     "right": {
+      "title": "The laws are silent",
+      "items": [
+       "a limit fails to exist",
+       "denominator tends to 0",
+       "rewrite first, then use them"
+      ]
+     },
+     "say": "The laws need their hypotheses. When a piece has no limit, or the denominator tends to zero, they tell us nothing until the expression has been rewritten."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Try direct substitution",
+      "Nonzero over zero: infinite or no limit",
+      "0/0: factorise, rationalise or combine",
+      "Absolute values: check each side",
+      "Oscillation: squeeze"
+     ],
+     "say": "A checklist for any limit: substitute first; a nonzero number over zero means blow-up; zero over zero means rewrite; absolute values mean one-sided limits; oscillation means squeeze."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-1-6",
+   "title": "Squeezing a limit",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The squeeze theorem",
+     "sub": "Trapped between two functions",
+     "say": "Some functions oscillate too wildly for the limit laws. If such a function is trapped between two others with the same limit, it must share that limit."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*sin(1/x); x^2; -1*x^2",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.3,
+      0.3
+     ],
+     "show": [
+      "limit 0"
+     ],
+     "label": "y = x² sin(1/x) between ±x²",
+     "say": "The wiggly curve x squared sine of one over x is pinned between the parabolas y equals x squared and y equals minus x squared. Zooming toward zero, both jaws close on zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "-1\\le\\sin\\frac1x\\le1",
+      "-x^2\\le x^2\\sin\\frac1x\\le x^2",
+      "\\lim_{x\\to0}(\\pm x^2)=0\\ \\Rightarrow\\ \\lim_{x\\to0}x^2\\sin\\frac1x=0"
+     ],
+     "say": "Sine never leaves minus one to one. Multiplying by x squared, which is not negative, keeps the inequalities. Both bounds tend to zero, so the squeeze theorem gives the limit zero."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "g(x) ≤ f(x) ≤ h(x) near a",
+      "lim g = lim h = L",
+      "then lim f exists and equals L"
+     ],
+     "say": "The theorem: if f lies between g and h near a, and g and h both tend to the same number L, then f tends to L as well. Existence is part of the conclusion."
+    },
+    {
+     "kind": "param",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "Here is the unit circle traced by cos t and sin t. In radians, the angle equals the arc length, and a sector of angle x has area exactly x over two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\tfrac12\\sin x<\\tfrac12x<\\tfrac12\\tan x\\quad(0<x<\\tfrac\\pi2)",
+      "\\cos x<\\frac{\\sin x}{x}<1"
+     ],
+     "say": "A small triangle sits inside the sector, which sits inside a larger triangle. Comparing their areas gives sine x less than x less than tan x, and rearranging traps sine x over x."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)/x; cos(x); 1",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "limit 0"
+     ],
+     "label": "cos x < sin x / x < 1",
+     "say": "The curve sine x over x lies between cos x below and the line y equals one above. Both bounds reach one at x equals zero, so sine x over x is squeezed to one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{1-\\cos x}{x^2}=\\frac{1-\\cos^2x}{x^2(1+\\cos x)}",
+      "=\\left(\\frac{\\sin x}{x}\\right)^2\\frac{1}{1+\\cos x}",
+      "\\to1^2\\cdot\\frac12=\\frac12"
+     ],
+     "say": "From the key limit we get another. Multiply by one plus cos x, use sine squared plus cos squared equals one, and the limit of one minus cos x over x squared is one half."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1-cos(x))/x^2",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      0,
+      0.6
+     ],
+     "show": [
+      "hole 0",
+      "limit 0"
+     ],
+     "label": "y = (1 − cos x)/x²",
+     "say": "The graph of one minus cos x over x squared has a hole at zero, and as we zoom in the curve rises to height one half there."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)/x; 1/x; -1*(1/x)",
+     "x": [
+      1,
+      30
+     ],
+     "y": [
+      -0.5,
+      0.5
+     ],
+     "label": "sin x / x between ±1/x",
+     "say": "Squeezing also works at infinity. For large x, sine x over x stays between one over x and minus one over x, and both shrink to zero, so this limit is zero."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "sin x / x → 1 as x → 0 (radians)",
+      "(1 − cos x)/x² → 1/2",
+      "tan x / x → 1",
+      "bounded × (→ 0) → 0"
+     ],
+     "say": "The essential results: sine x over x tends to one in radians, one minus cos x over x squared tends to one half, tan x over x tends to one, and bounded times null is null."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-1-7",
+   "title": "Infinity in limits",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Limits and infinity",
+     "sub": "End behaviour and blow-up",
+     "say": "Infinity enters limits in two ways: the input can grow without bound, or the output can. The first gives horizontal asymptotes, the second vertical ones."
+    },
+    {
+     "kind": "graph",
+     "fn": "(2*x+1)/(x+3); 2",
+     "x": [
+      0,
+      40
+     ],
+     "y": [
+      0,
+      2.5
+     ],
+     "label": "y = (2x+1)/(x+3) and y = 2",
+     "say": "As x grows, the curve two x plus one over x plus three rises toward the line y equals two and stays within any band around it: a limit at infinity of two."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(x-1)^2",
+     "x": [
+      -1,
+      3
+     ],
+     "y": [
+      0,
+      50
+     ],
+     "show": [
+      "asymptote x=1"
+     ],
+     "label": "y = 1/(x−1)²",
+     "say": "Near x equals one, one over x minus one squared shoots upward on both sides, beyond any height M. The limit is infinity and x equals one is a vertical asymptote."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x+1)/(x-3); 1",
+     "x": [
+      -2,
+      8
+     ],
+     "y": [
+      -15,
+      15
+     ],
+     "show": [
+      "asymptote x=3"
+     ],
+     "label": "y = (x+1)/(x−3)",
+     "say": "Here the top tends to four while the bottom tends to zero. Right of three the curve rises to plus infinity, left of three it falls to minus infinity. Far away it approaches y equals one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{3x^2-x+2}{5x^2+4}=\\frac{3-\\frac1x+\\frac2{x^2}}{5+\\frac4{x^2}}",
+      "\\to\\frac{3}{5}\\quad(x\\to\\infty)"
+     ],
+     "say": "For a rational function, divide top and bottom by the highest power in the denominator. Every term with x underneath vanishes, leaving three fifths, the ratio of leading coefficients."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(4*x^2+1)/(x-2); 2; -2",
+     "x": [
+      -20,
+      20
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "show": [
+      "asymptote x=2"
+     ],
+     "label": "y = √(4x²+1)/(x−2)",
+     "say": "Because the square root of x squared is the absolute value of x, this function has two horizontal asymptotes: y equals two on the right and y equals minus two on the left."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sqrt{x^2+3x}-x=\\frac{3x}{\\sqrt{x^2+3x}+x}",
+      "=\\frac{3}{\\sqrt{1+3/x}+1}",
+      "\\to\\frac32"
+     ],
+     "say": "Infinity minus infinity is indeterminate. Multiplying by the conjugate turns it into a quotient, dividing by x tidies it, and the limit is three halves, not zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "(2*x^2+3*x-1)/(x+1); 2*x+1",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -15,
+      15
+     ],
+     "show": [
+      "asymptote x=-1"
+     ],
+     "label": "y = (2x²+3x−1)/(x+1)",
+     "say": "Long division gives two x plus one minus two over x plus one. The remainder vanishes at both ends, so the curve hugs the slant line y equals two x plus one."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Determined",
+      "items": [
+       "L + ∞ = ∞",
+       "∞ + ∞ = ∞",
+       "L / ∞ = 0"
+      ]
+     },
+     "right": {
+      "title": "Indeterminate",
+      "items": [
+       "∞ − ∞",
+       "0 · ∞",
+       "∞ / ∞"
+      ]
+     },
+     "say": "Some combinations always give the same answer. Others, like infinity minus infinity, zero times infinity and infinity over infinity, can give anything, so they need algebra."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)/x",
+     "x": [
+      0.5,
+      30
+     ],
+     "y": [
+      -0.3,
+      1
+     ],
+     "label": "y = sin x / x",
+     "say": "Sine x over x crosses the x-axis again and again, yet y equals zero is its horizontal asymptote. A graph may cross its asymptote; only the limit matters."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\left\\lvert\\frac{2x+1}{x+3}-2\\right\\rvert=\\frac{5}{x+3}<\\frac5x",
+      "N=\\frac5\\varepsilon:\\ x>N\\Rightarrow\\frac5x<\\varepsilon"
+     ],
+     "say": "The precise proof: the error is five over x plus three, which is less than five over x. Choosing N equal to five over epsilon makes the error smaller than epsilon for every x beyond N."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-1-8",
+   "title": "Epsilon and delta",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The precise definition",
+     "sub": "For every epsilon, a delta",
+     "say": "How close is close? The precise definition turns the two vague closenesses into numbers: epsilon for the output and delta for the input, chosen in that order."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\forall\\varepsilon>0\\ \\exists\\delta>0:",
+      "0<\\lvert x-a\\rvert<\\delta\\ \\Rightarrow\\ \\lvert f(x)-L\\rvert<\\varepsilon"
+     ],
+     "say": "For every tolerance epsilon there must be a distance delta such that every x within delta of a, except a itself, has f of x within epsilon of L."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*x-1",
+     "x": [
+      1,
+      3
+     ],
+     "y": [
+      3,
+      7
+     ],
+     "show": [
+      "point 2",
+      "limit 2"
+     ],
+     "label": "y = 3x − 1",
+     "say": "The line y equals three x minus one passes through the point two, five. As we zoom toward x equals two, the outputs crowd closer and closer to five."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert(3x-1)-5\\rvert=3\\lvert x-2\\rvert",
+      "<3\\delta=\\varepsilon\\quad\\text{with }\\delta=\\tfrac{\\varepsilon}{3}"
+     ],
+     "say": "The error is three times the distance from two. So delta equal to epsilon over three works: the steeper the line, the narrower the strip must be."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Scratch: factor out |x − a|",
+      "Confine x, e.g. δ ≤ 1",
+      "Bound the other factor by C",
+      "Choose δ = min(1, ε/C)",
+      "Write the proof forwards"
+     ],
+     "say": "The method: in scratch work, factor out the distance from a, confine x by insisting delta is at most one, bound what is left by a constant, choose delta, then write the proof forwards."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      2,
+      4
+     ],
+     "y": [
+      4,
+      16
+     ],
+     "show": [
+      "point 3",
+      "limit 3"
+     ],
+     "label": "y = x²",
+     "say": "For x squared near three, the error is the distance from three times x plus three. Zooming toward three, the curve passes through the point three, nine."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert x^2-9\\rvert=\\lvert x-3\\rvert\\,\\lvert x+3\\rvert",
+      "\\delta\\le1\\Rightarrow2<x<4\\Rightarrow\\lvert x+3\\rvert<7",
+      "\\delta=\\min\\left(1,\\tfrac{\\varepsilon}{7}\\right)"
+     ],
+     "say": "Insisting delta is at most one keeps x between two and four, so x plus three is less than seven. Then delta equal to the minimum of one and epsilon over seven works."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\left\\lvert\\frac1x-\\frac12\\right\\rvert=\\frac{\\lvert x-2\\rvert}{2\\lvert x\\rvert}",
+      "\\delta\\le1\\Rightarrow x>1\\Rightarrow\\frac{1}{2\\lvert x\\rvert}<\\frac12",
+      "\\delta=\\min(1,2\\varepsilon)"
+     ],
+     "say": "For one over x near two, the danger is x near zero. Confining x to be greater than one keeps the denominator large enough, and delta equal to the minimum of one and two epsilon works."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(1/x)",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "show": [
+      "limit 0"
+     ],
+     "label": "y = sin(1/x)",
+     "say": "Sine of one over x swings between one and minus one infinitely often near zero. No band of half-width one half can contain both values, so no delta ever works."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\exists\\varepsilon>0\\ \\forall\\delta>0\\ \\exists x:",
+      "0<\\lvert x-a\\rvert<\\delta\\ \\text{ and }\\ \\lvert f(x)-L\\rvert\\ge\\varepsilon"
+     ],
+     "say": "To show L is not the limit, negate the definition: find one tolerance epsilon such that every strip, however narrow, contains a point whose value lies outside the band."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert(f+g)-(L+M)\\rvert\\le\\lvert f-L\\rvert+\\lvert g-M\\rvert",
+      "<\\tfrac{\\varepsilon}{2}+\\tfrac{\\varepsilon}{2}=\\varepsilon\\quad(\\delta=\\min(\\delta_1,\\delta_2))"
+     ],
+     "say": "The sum law from the definition: give each function the tolerance epsilon over two, take the smaller of the two deltas, and the triangle inequality keeps the total error below epsilon."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "f(x) → L as x → a",
+      "if and only if",
+      "f(xₙ) → L for every sequence xₙ → a, xₙ ≠ a",
+      "two sequences with different limits: no limit"
+     ],
+     "say": "Limits can also be tested with sequences: f tends to L exactly when f of x n tends to L for every sequence approaching a. Two sequences with different limits prove the limit does not exist."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-2-1",
+   "title": "Continuity: what you approach is what you get",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Continuity",
+     "sub": "The limit equals the value",
+     "say": "A function is continuous at a point when the value it approaches there is exactly the value it has there. Let us turn that idea into a definition we can check."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2+1",
+     "x": [
+      -2,
+      3
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "show": [
+      "limit 1",
+      "point 1"
+     ],
+     "label": "y = x² + 1",
+     "say": "Here is y equals x squared plus one. Zooming in towards x equals one, the heights approach two, and the marked point at x equals one has height exactly two."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f(a)$ is defined",
+      "$\\lim_{x\\to a} f(x)$ exists",
+      "$\\lim_{x\\to a} f(x)=f(a)$"
+     ],
+     "say": "Continuity at a needs three things: the value f of a exists, the limit as x approaches a exists, and the limit equals the value. Failing any one is a discontinuity."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x^2-1)/(x-1)",
+     "x": [
+      -1,
+      3
+     ],
+     "y": [
+      -1,
+      5
+     ],
+     "show": [
+      "hole 1"
+     ],
+     "label": "y = (x² − 1)/(x − 1)",
+     "say": "This graph is the line y equals x plus one with a hole at x equals one. The limit there is two, but there is no value, so the function is not continuous at one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lim_{x\\to2^-}(x^2+k)=4+k",
+      "\\lim_{x\\to2^+}(kx-1)=2k-1",
+      "4+k=2k-1",
+      "k=5"
+     ],
+     "say": "To make the piecewise function continuous at two, compute the left limit, four plus k, and the right limit, two k minus one. Setting them equal gives k equals five."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2+5; 5*x-1",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      22
+     ],
+     "show": [
+      "point 2"
+     ],
+     "label": "x² + 5 and 5x − 1",
+     "say": "With k equal to five, the two formulas x squared plus five and five x minus one are drawn in full. They meet at the marked point, two comma nine, so the pieces join without a break."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert x^2-9\\rvert=\\lvert x-3\\rvert\\,\\lvert x+3\\rvert",
+      "\\lvert x-3\\rvert<1\\Rightarrow\\lvert x+3\\rvert<7",
+      "\\delta=\\min\\!\\left(1,\\tfrac{\\varepsilon}{7}\\right)",
+      "\\lvert x^2-9\\rvert<7\\delta\\le\\varepsilon"
+     ],
+     "say": "The epsilon delta proof that x squared is continuous at three: factorise, keep x within one of three so the second factor is below seven, then choose delta as the minimum of one and epsilon over seven."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Given $\\varepsilon>0$",
+      "Continuity of $f$ at $g(a)$ gives $\\eta$",
+      "Continuity of $g$ at $a$ with tolerance $\\eta$ gives $\\delta$",
+      "$\\lvert x-a\\rvert<\\delta\\Rightarrow\\lvert g(x)-g(a)\\rvert<\\eta$",
+      "$\\Rightarrow\\lvert f(g(x))-f(g(a))\\rvert<\\varepsilon$"
+     ],
+     "say": "Why compositions are continuous: epsilon for the outer function produces eta, eta for the inner function produces delta, and chaining the two implications gives continuity of f of g at a."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Closed interval $[a,b]$",
+      "items": [
+       "$f$ continuous",
+       "maximum attained",
+       "minimum attained"
+      ]
+     },
+     "right": {
+      "title": "Open interval $(0,1)$",
+      "items": [
+       "$f(x)=x$ is continuous",
+       "values approach $1$, never reach it",
+       "no maximum, no minimum"
+      ]
+     },
+     "say": "The Extreme Value Theorem: a continuous function on a closed bounded interval attains a maximum and a minimum. On the open interval from zero to one, f of x equals x attains neither."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(1-x)",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      -0.05,
+      0.35
+     ],
+     "show": [
+      "point 0.5"
+     ],
+     "label": "y = x(1 − x) on [0, 1]",
+     "say": "On the closed interval from zero to one, x times one minus x is continuous, and it reaches its largest value, one quarter, at the marked point x equals one half."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "continuity: limit $=$ value",
+      "sums, products, quotients and compositions stay continuous",
+      "standard functions are continuous on their domains",
+      "closed bounded interval: extremes are attained"
+     ],
+     "say": "To summarise: continuity means the limit equals the value, it survives the usual combinations, every standard function is continuous on its domain, and on closed bounded intervals extremes are attained."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-2-2",
+   "title": "Four ways to break continuity",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Types of discontinuity",
+     "sub": "Read the one-sided limits",
+     "say": "When a function fails to be continuous, the two one-sided limits tell us how it fails. There are four types: removable, jump, infinite and essential."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "removable: limits agree, value missing or wrong",
+      "jump: finite one-sided limits that differ",
+      "infinite: a one-sided limit is $\\pm\\infty$",
+      "essential: a one-sided limit does not exist"
+     ],
+     "say": "Removable means the limit exists but the value is missing or wrong. A jump has two different finite one-sided limits. Infinite means a one-sided limit blows up. Essential means one fails to exist."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x^2-x-2)/(x^2-4)",
+     "x": [
+      -1,
+      4
+     ],
+     "y": [
+      -1,
+      2
+     ],
+     "show": [
+      "hole 2"
+     ],
+     "label": "y = (x² − x − 2)/(x² − 4)",
+     "say": "After cancelling the factor x minus two, this is x plus one over x plus two. At x equals two the graph has a hole at height three quarters: a removable discontinuity."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x)/x",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "label": "y = |x|/x",
+     "say": "The function absolute x over x equals minus one for negative x and plus one for positive x. Both one-sided limits are finite but different: a jump of size two at zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(x-3)",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "show": [
+      "asymptote x=3"
+     ],
+     "label": "y = 1/(x − 3)",
+     "say": "One over x minus three tends to minus infinity from the left of three and to plus infinity from the right. The dashed line x equals three is a vertical asymptote: an infinite discontinuity."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(1/x)",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "label": "y = sin(1/x)",
+     "say": "Sine of one over x oscillates between minus one and one faster and faster as x approaches zero. It never settles and never blows up: an essential, oscillating discontinuity."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x_n=\\dfrac{1}{\\frac{\\pi}{2}+2\\pi n}\\ \\Rightarrow\\ \\sin(1/x_n)=1",
+      "y_n=\\dfrac{1}{\\frac{3\\pi}{2}+2\\pi n}\\ \\Rightarrow\\ \\sin(1/y_n)=-1",
+      "x_n,\\,y_n\\to0\\ \\text{but the values differ}"
+     ],
+     "say": "The proof uses two sequences tending to zero. Along the first, sine of one over x is always one; along the second it is always minus one. So no single limit exists."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*sin(1/x); abs(x); -1*abs(x)",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.6,
+      0.6
+     ],
+     "label": "x sin(1/x) between ±|x|",
+     "say": "Multiplying by x traps the oscillation between the lines y equals absolute x and minus absolute x. Both tend to zero, so the limit is zero and the discontinuity is removable."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(1/x)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "show": [
+      "asymptote x=0"
+     ],
+     "label": "y = e^(1/x)",
+     "say": "e to the one over x tends to zero from the left of zero but to plus infinity from the right. One infinite one-sided limit is enough: this is an infinite discontinuity."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find $f(a)$ or note it is undefined",
+      "Compute $L^-$ and $L^+$",
+      "Either infinite: infinite",
+      "Either nonexistent: essential",
+      "Finite and different: jump",
+      "Equal: removable, unless $f(a)=L$"
+     ],
+     "say": "The procedure: find the value, compute both one-sided limits, then classify. Infinite beats everything, then nonexistence means essential, different finite limits mean a jump, and equal limits mean removable."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-2-3",
+   "title": "No skipping: the Intermediate Value Theorem",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The Intermediate Value Theorem",
+     "sub": "Continuous functions cannot skip values",
+     "say": "If a continuous function starts below a number and ends above it, then somewhere in between it equals that number exactly. This is the Intermediate Value Theorem."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3+x-1",
+     "x": [
+      -0.5,
+      1.5
+     ],
+     "y": [
+      -2,
+      3
+     ],
+     "show": [
+      "point 0",
+      "point 1"
+     ],
+     "label": "y = x³ + x − 1",
+     "say": "Here f of x is x cubed plus x minus one. The marked points show f of zero equals minus one, below the axis, and f of one equals one, above it. So the curve must cross."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Hypotheses",
+      "items": [
+       "$f$ continuous on $[a,b]$",
+       "$N$ between $f(a)$ and $f(b)$"
+      ]
+     },
+     "right": {
+      "title": "Conclusion",
+      "items": [
+       "some $c\\in(a,b)$",
+       "with $f(c)=N$",
+       "existence only, not uniqueness"
+      ]
+     },
+     "say": "The hypotheses are continuity on the closed interval and a target value N between the end values. The conclusion is that some c in between has f of c equal to N."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "show": [
+      "asymptote x=0",
+      "point -1",
+      "point 1"
+     ],
+     "label": "y = 1/x",
+     "say": "One over x is minus one at x equals minus one and plus one at x equals one, yet it is never zero. No contradiction: it is not continuous on the interval, because zero is missing."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "$S=\\{x\\in[a,b]:f(x)<0\\}$",
+      "$c=\\sup S$ exists by completeness",
+      "$f(c)<0$: points of $S$ beyond $c$",
+      "$f(c)>0$: a smaller upper bound",
+      "So $f(c)=0$"
+     ],
+     "say": "The proof: collect the points where f is negative and let c be their least upper bound, which exists by completeness. If f of c were negative or positive, continuity would contradict that c is the least upper bound."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(0.5)=-0.375<0\\ \\Rightarrow\\ [0.5,\\,1]",
+      "f(0.75)=0.171875>0\\ \\Rightarrow\\ [0.5,\\,0.75]",
+      "f(0.625)\\approx-0.131<0\\ \\Rightarrow\\ [0.625,\\,0.75]"
+     ],
+     "say": "Bisection turns the theorem into an algorithm. Test the midpoint, keep the half with a sign change. Three steps shrink the interval from length one to length one eighth."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3+x-1",
+     "x": [
+      0.55,
+      0.8
+     ],
+     "y": [
+      -0.3,
+      0.3
+     ],
+     "show": [
+      "point 0.625",
+      "point 0.75",
+      "point 0.6823"
+     ],
+     "label": "zoomed in on the root",
+     "say": "Zoomed in, the marked endpoints of the interval from 0.625 to 0.75 lie on opposite sides of the axis, and the curve crosses at the middle mark, near 0.682."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "b_n-a_n=\\dfrac{b-a}{2^n}",
+      "\\dfrac{1}{2^n}<10^{-3}\\iff 2^n>1000",
+      "2^{10}=1024\\ \\Rightarrow\\ n=10"
+     ],
+     "say": "Each step halves the interval, so after n steps its length is b minus a over two to the n. For an interval shorter than one thousandth, starting from length one, ten steps suffice."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(x); x",
+     "x": [
+      0,
+      1.5
+     ],
+     "y": [
+      0,
+      1.5
+     ],
+     "show": [
+      "point 0.739"
+     ],
+     "label": "y = cos x and y = x",
+     "say": "The curve y equals cos x starts above the line y equals x and ends below it, so they cross. The marked crossing, near 0.739, solves cos x equals x."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(pi*x)",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "point 0.25",
+      "point 0.75"
+     ],
+     "label": "y = sin(πx)",
+     "say": "Sine of pi x is zero at both ends of the interval. The marked points at one quarter and three quarters have equal heights: a horizontal chord of length one half, as the theorem guarantees."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "continuity on a closed interval plus a sign change gives a root",
+      "the proof needs completeness of $\\mathbb{R}$",
+      "bisection gains one binary digit per step",
+      "existence, not uniqueness"
+     ],
+     "say": "To summarise: a continuous function with a sign change on a closed interval has a root, the proof rests on completeness, bisection finds it one binary digit per step, and uniqueness needs a separate argument."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-1",
+   "title": "From secants to tangents: the derivative",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The derivative",
+     "sub": "Slopes from limits",
+     "say": "How steep is a curve at a single point? We answer by taking slopes between two points and letting the second point slide in towards the first."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -1,
+      4.5
+     ],
+     "y": [
+      -1,
+      18
+     ],
+     "show": [
+      "secant 3 4"
+     ],
+     "label": "y = x²",
+     "say": "On y equals x squared, the secant line through the points at x equals three and x equals four rises seven over a run of one, so its slope is seven."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -1,
+      4.5
+     ],
+     "y": [
+      -1,
+      18
+     ],
+     "show": [
+      "secant 3 3.5"
+     ],
+     "label": "y = x²",
+     "say": "Move the second point to x equals three and a half. The rise is twelve point two five minus nine, over a run of one half, so the secant slope is six and a half."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -1,
+      4.5
+     ],
+     "y": [
+      -1,
+      18
+     ],
+     "show": [
+      "secant 3 3.1",
+      "tangent 3"
+     ],
+     "label": "y = x²",
+     "say": "With the second point at three point one the secant slope is six point one, and it nearly coincides with the tangent line at three, whose slope is six."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{f(3+h)-f(3)}{h}=\\frac{(3+h)^2-9}{h}",
+      "=\\frac{6h+h^2}{h}",
+      "=6+h\\quad(h\\neq0)",
+      "\\to6\\ \\text{as}\\ h\\to0"
+     ],
+     "say": "In general the secant slope for a step h is six plus h. We cancel h while it is non-zero, then let h tend to zero. The derivative at three is six."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 6*x-9",
+     "x": [
+      -1,
+      4.5
+     ],
+     "y": [
+      -1,
+      18
+     ],
+     "show": [
+      "limit 3"
+     ],
+     "label": "zooming in at x = 3",
+     "say": "Zooming in at x equals three, the parabola and its tangent line y equals six x minus nine become almost indistinguishable. Close up, a differentiable curve looks straight."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{1}{h}\\left(\\frac{1}{2+h}-\\frac12\\right)=\\frac{1}{h}\\cdot\\frac{-h}{2(2+h)}",
+      "=\\frac{-1}{2(2+h)}",
+      "\\to-\\frac14"
+     ],
+     "say": "For f of x equals one over x at two, combine the fractions, cancel h, and let h tend to zero. The derivative is minus one quarter."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.2,
+      5
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "tangent 2"
+     ],
+     "label": "y = 1/x",
+     "say": "Here is one over x with its tangent at x equals two. The line has slope minus one quarter and passes through two comma one half: y equals one minus x over four."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3",
+     "x": [
+      -3,
+      2
+     ],
+     "y": [
+      -10,
+      6
+     ],
+     "show": [
+      "tangent 1",
+      "point -2"
+     ],
+     "label": "y = x³",
+     "say": "The tangent to x cubed at x equals one is y equals three x minus two. It touches at one but crosses the curve again at the marked point minus two comma minus eight."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{s(2+h)-s(2)}{h}=4.9(4+h)",
+      "h=0.1:\\ 20.09\\qquad h=0.01:\\ 19.649",
+      "s'(2)=19.6\\ \\text{m/s}"
+     ],
+     "say": "For a falling stone with s equals 4.9 t squared, the average velocity after two seconds is 4.9 times four plus h. These averages approach the instantaneous velocity, 19.6 metres per second."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.5,
+      2
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = |x|",
+     "say": "The absolute value has a corner at the marked origin. Secants from the right have slope one, from the left minus one, so no single tangent slope exists: no derivative at zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*sin(1/x); x^2; -1*x^2",
+     "x": [
+      -0.3,
+      0.3
+     ],
+     "y": [
+      -0.1,
+      0.1
+     ],
+     "label": "x² sin(1/x) between ±x²",
+     "say": "This curve oscillates infinitely often near zero, but it is trapped between plus and minus x squared. The difference quotient is at most absolute h, so the derivative at zero exists and is zero."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}$",
+      "tangent: $y=f(a)+f'(a)(x-a)$",
+      "rate of change with units",
+      "simplify first, then let $h\\to0$"
+     ],
+     "say": "To summarise: the derivative is the limit of difference quotients, it gives the tangent line and the instantaneous rate of change, and to compute it you simplify first and only then let h go to zero."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-2",
+   "title": "Smooth, sharp and broken",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Differentiability and continuity",
+     "sub": "When does a graph have a tangent line?",
+     "say": "Today we turn the derivative into a function, prove that differentiable functions are continuous, and meet four ways a continuous graph can still fail to have a tangent."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3 - 3*x; 3*x^2 - 3",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -4,
+      6
+     ],
+     "show": [
+      "point -1",
+      "point 1"
+     ],
+     "label": "f(x) = x³ − 3x and f′(x) = 3x² − 3",
+     "say": "Here is the cubic x cubed minus 3x with its derivative, the parabola 3x squared minus 3. The dots mark the cubic's turning points at minus 1 and 1, exactly where the parabola crosses zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x)-f(a)=\\frac{f(x)-f(a)}{x-a}\\cdot(x-a)",
+      "\\to f'(a)\\cdot 0",
+      "=0",
+      "\\text{so } \\lim_{x\\to a}f(x)=f(a)"
+     ],
+     "say": "The proof that differentiable implies continuous. Multiply and divide by x minus a. The quotient tends to the finite number f prime of a, the other factor tends to zero, so f of x tends to f of a."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.5,
+      2
+     ],
+     "show": [
+      "secant 0 1",
+      "secant -1 0"
+     ],
+     "label": "y = |x|",
+     "say": "On the absolute value graph, the secant from 0 to 1 has slope 1 and the secant from minus 1 to 0 has slope minus 1. The right and left slopes never agree."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -0.25,
+      1
+     ],
+     "show": [
+      "limit 0"
+     ],
+     "label": "zooming in on the corner",
+     "say": "Zooming in towards the origin, the corner stays exactly as sharp at every magnification. The graph never straightens into a line, so the derivative at 0 does not exist."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^(1/3)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "secant 0 1",
+      "secant 0 0.1"
+     ],
+     "label": "y = x^(1/3)",
+     "say": "The cube root graph. The secant from the origin to x equals 1 has slope 1, and the secant to x equals 0.1 has slope about 4.6. The slopes grow without bound: a vertical tangent."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x)^(2/3)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.5,
+      1.8
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = x^(2/3)",
+     "say": "The graph of x to the power two thirds dives steeply into the origin and climbs steeply out. The slopes tend to minus infinity on the left and plus infinity on the right: a cusp."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*sin(1/x); x; -1*x",
+     "x": [
+      -0.5,
+      0.5
+     ],
+     "y": [
+      -0.5,
+      0.5
+     ],
+     "show": [
+      "limit 0"
+     ],
+     "label": "y = x sin(1/x) between y = x and y = −x",
+     "say": "x sine of 1 over x is trapped between the lines y equals x and y equals minus x, so it is continuous at 0. But it touches both lines infinitely often, so chords from the origin never settle."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*sin(1/x); x^2; -1*x^2",
+     "x": [
+      -0.4,
+      0.4
+     ],
+     "y": [
+      -0.16,
+      0.16
+     ],
+     "show": [
+      "limit 0"
+     ],
+     "label": "y = x² sin(1/x) between y = ±x²",
+     "say": "Multiply by one more x. Now the wiggles are trapped between the parabolas x squared and minus x squared, which flatten them near 0. The derivative at 0 exists and equals 0."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Continuous, not differentiable at 0",
+      "items": [
+       "$\\lvert x\\rvert$: corner",
+       "$x^{1/3}$: vertical tangent",
+       "$x^{2/3}$: cusp",
+       "$x\\sin(1/x)$: oscillation"
+      ]
+     },
+     "right": {
+      "title": "Differentiable at 0",
+      "items": [
+       "$x\\lvert x\\rvert$, with $f'(0)=0$",
+       "$x^2\\sin(1/x)$, with $f'(0)=0$",
+       "but its $f'$ is not continuous at 0"
+      ]
+     },
+     "say": "On the left, four continuous functions with no derivative at 0. On the right, two that are differentiable there, although the derivative of x squared sine of 1 over x is not continuous."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Check continuity at the join",
+      "Find the left-hand derivative",
+      "Find the right-hand derivative",
+      "Differentiable exactly when both exist and agree"
+     ],
+     "say": "To test a piecewise function at a join: check continuity first, then compute the left and right derivatives from difference quotients. It is differentiable exactly when both exist and agree."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "a+b=1\\quad(\\text{continuity at }1)",
+      "f'_-(1)=2,\\qquad f'_+(1)=a",
+      "a=2,\\quad b=-1"
+     ],
+     "say": "For x squared on the left and ax plus b on the right, continuity gives a plus b equals 1, matching slopes gives a equals 2, and so b equals minus 1."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 2*x - 1",
+     "x": [
+      -1,
+      3
+     ],
+     "y": [
+      -2,
+      9
+     ],
+     "show": [
+      "point 1",
+      "tangent 1"
+     ],
+     "label": "y = x² meets y = 2x − 1",
+     "say": "The parabola y equals x squared and the line y equals 2x minus 1 meet at the point 1, 1. The line is the tangent there, so the joined function is smooth."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-3",
+   "title": "Bring the power down",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Power, constant multiple and sum rules",
+     "sub": "Differentiating polynomials in one line",
+     "say": "Instead of computing a limit every time, we prove a few rules once. The power rule, together with the constant multiple and sum rules, handles every polynomial and every sum of powers."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      9
+     ],
+     "show": [
+      "secant 1 2",
+      "tangent 1"
+     ],
+     "label": "y = x²",
+     "say": "On y equals x squared, the secant from x equals 1 to x equals 2 has slope 3. The tangent at x equals 1 has slope 2, which is 2 times 1, as the power rule predicts."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Square of side $x$: growing by $h$ adds two strips, area $2xh$",
+      "Cube of side $x$: three slabs, volume $3x^2h$",
+      "The corner pieces are of order $h^2$ and vanish in the limit",
+      "So $\\frac{d}{dx}x^2=2x$ and $\\frac{d}{dx}x^3=3x^2$"
+     ],
+     "say": "Growing a square of side x by h adds two strips of area x times h. Growing a cube adds three slabs. The leftover corner pieces are tiny, so the rates are 2x and 3x squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(x+h)^n=x^n+nx^{n-1}h+\\binom n2x^{n-2}h^2+\\cdots+h^n",
+      "\\frac{(x+h)^n-x^n}{h}=nx^{n-1}+\\binom n2x^{n-2}h+\\cdots+h^{n-1}",
+      "\\to nx^{n-1}"
+     ],
+     "say": "The proof. Expand x plus h to the n with the binomial theorem, subtract x to the n and divide by h. Every term except n x to the n minus 1 still contains h, so it vanishes."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac1h\\left(\\frac1{(x+h)^n}-\\frac1{x^n}\\right)=-\\frac{(x+h)^n-x^n}{h}\\cdot\\frac1{x^n(x+h)^n}",
+      "\\to -nx^{n-1}\\cdot\\frac1{x^{2n}}",
+      "=-nx^{-n-1}"
+     ],
+     "say": "For negative powers, combine the fractions. The positive power rule handles the first factor and continuity handles the second, giving minus n x to the minus n minus 1, for x not zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=x^{1/q},\\ v=a^{1/q}",
+      "\\frac{x^{p/q}-a^{p/q}}{x-a}=\\frac{u^p-v^p}{u-v}\\cdot\\frac{u-v}{u^q-v^q}",
+      "\\to pv^{p-1}\\cdot\\frac1{qv^{q-1}}=\\frac pq a^{\\frac pq-1}"
+     ],
+     "say": "For rational powers, let u and v be the q-th roots of x and a. Two integer power quotients appear, and their limits combine to p over q times a to the p over q minus 1."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x); 1/(2*sqrt(x))",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "label": "y = √x and y = 1/(2√x)",
+     "say": "The square root curve with its derivative, one over two root x. The tangent to the root curve at x equals 1 has slope one half, the height of the derivative curve there."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}\\left(4x^5-3x^3+7x-11\\right)",
+      "=4\\cdot5x^4-3\\cdot3x^2+7\\cdot1-0",
+      "=20x^4-9x^2+7"
+     ],
+     "say": "Linearity in action. Differentiate term by term, pull out each constant and apply the power rule. The constant 11 disappears, leaving 20 x to the fourth minus 9 x squared plus 7."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3 - 2*x; x - 2; -1*x",
+     "x": [
+      -2,
+      3
+     ],
+     "y": [
+      -4,
+      6
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "tangent y = x − 2, normal y = −x",
+     "say": "The cubic x cubed minus 2x at the point 1, minus 1. The slope there is 1, so the tangent is y equals x minus 2 and the perpendicular normal is y equals minus x."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Call the unknown point of tangency $(a,f(a))$",
+      "Write the tangent at $a$: $y=f(a)+f'(a)(x-a)$",
+      "Make it pass through the given point",
+      "Solve for $a$, then write each line"
+     ],
+     "say": "To find tangents through a point not on the curve: name the unknown point of tangency, write the tangent there in general, force it through the given point, and solve for the unknown."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 4*x - 4; -4*x - 4",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -6,
+      9
+     ],
+     "show": [
+      "point 2",
+      "point -2"
+     ],
+     "label": "tangents through (0, −4)",
+     "say": "Two lines through the point 0, minus 4 touch the parabola: y equals 4x minus 4 at the point 2, 4, and y equals minus 4x minus 4 at the point minus 2, 4."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; x^2 - 4*x + 8; 2*x - 1",
+     "x": [
+      -1,
+      4
+     ],
+     "y": [
+      -2,
+      10
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "common tangent y = 2x − 1",
+     "say": "The line y equals 2x minus 1 touches the parabola x squared at the point 1, 1, and touches the second parabola, x squared minus 4x plus 8, at the point 3, 5."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "s(t)=t^3-6t^2+9t",
+      "v(t)=3t^2-12t+9=3(t-1)(t-3)",
+      "\\text{at rest at } t=1 \\text{ and } t=3"
+     ],
+     "say": "For a particle at position t cubed minus 6 t squared plus 9t, the velocity is 3 times t minus 1 times t minus 3. It stops at t equals 1 and t equals 3."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-4",
+   "title": "Each factor takes a turn",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Product and quotient rules",
+     "sub": "Each factor takes a turn",
+     "say": "The derivative of a product is not the product of the derivatives. We find the correct rule, prove it, and use it to build the quotient rule for every rational function."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Tempting but wrong",
+      "items": [
+       "$(fg)'=f'g'$",
+       "test with $f=g=x$: gives $1$"
+      ]
+     },
+     "right": {
+      "title": "Correct",
+      "items": [
+       "$(fg)'=f'g+fg'$",
+       "test with $f=g=x$: gives $2x$"
+      ]
+     },
+     "say": "Test the tempting rule on x times x. Multiplying derivatives gives 1, but x squared has derivative 2x. The correct rule, f prime g plus f g prime, passes the test."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Rectangle with sides $f$ and $g$, area $fg$",
+      "Strip $g\\,\\Delta f$ along one side",
+      "Strip $f\\,\\Delta g$ along the other side",
+      "Corner $\\Delta f\\,\\Delta g$, negligible in the limit"
+     ],
+     "say": "Picture a rectangle with sides f and g. When x changes, the area grows by two strips, g times delta f and f times delta g, plus a tiny corner that disappears in the limit."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{f(x+h)g(x+h)-f(x)g(x)}{h}",
+      "=f(x+h)\\frac{g(x+h)-g(x)}{h}+g(x)\\frac{f(x+h)-f(x)}{h}",
+      "\\to f(x)g'(x)+g(x)f'(x)"
+     ],
+     "say": "The proof adds and subtracts f of x plus h times g of x. The two quotients tend to the derivatives, and f of x plus h tends to f of x because differentiable functions are continuous."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\left(\\frac1g\\right)'=-\\frac{g'}{g^2}\\quad (g\\neq0)",
+      "\\left(\\frac fg\\right)'=f'\\cdot\\frac1g+f\\cdot\\left(-\\frac{g'}{g^2}\\right)",
+      "=\\frac{f'g-fg'}{g^2}"
+     ],
+     "say": "The reciprocal rule gives minus g prime over g squared where g is not zero. Writing f over g as f times one over g, the product rule produces the quotient rule."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/(x^2+1); (1-x^2)/(x^2+1)^2",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -1,
+      1.2
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "label": "y = x/(x²+1) and its derivative",
+     "say": "The curve x over x squared plus 1, with its derivative, 1 minus x squared over x squared plus 1, squared. The tangent at x equals 1 is horizontal at height one half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(2)=3,\\ f'(2)=-1,\\ g(2)=4,\\ g'(2)=5",
+      "(fg)'(2)=(-1)(4)+(3)(5)=11",
+      "\\left(\\frac fg\\right)'(2)=\\frac{(-1)(4)-(3)(5)}{4^2}=-\\frac{19}{16}"
+     ],
+     "say": "Only values at the point are needed. With these four numbers, the product rule gives 11 and the quotient rule gives minus 19 over 16."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x-1)/(x+1)",
+     "x": [
+      -6,
+      4
+     ],
+     "y": [
+      -6,
+      8
+     ],
+     "show": [
+      "asymptote x=-1",
+      "tangent 1",
+      "tangent -3"
+     ],
+     "label": "y = (x−1)/(x+1)",
+     "say": "The curve x minus 1 over x plus 1 has a vertical asymptote at x equals minus 1. Its derivative is 2 over x plus 1 squared, so the tangents at 1 and minus 3 both have slope one half."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*abs(x); abs(x); 0*x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = x|x| and y = |x|",
+     "say": "The absolute value has a corner at 0, but x times the absolute value is smooth there: it touches the flat line y equals 0, its tangent. A product can be differentiable when one factor is not."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "p(x)=(x-1)(x-2)\\cdots(x-10)",
+      "p'(1)=(1-2)(1-3)\\cdots(1-10)",
+      "=(-1)^9\\,9!=-362880"
+     ],
+     "say": "For a product of ten factors, each term of the derivative differentiates one factor. At x equals 1 only the term that differentiates x minus 1 survives, giving minus 9 factorial."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Name $u$ (top) and $v$ (bottom)",
+      "Find $u'$ and $v'$",
+      "Substitute into $\\frac{u'v-uv'}{v^2}$",
+      "Simplify the numerator only",
+      "State where $v\\neq0$"
+     ],
+     "say": "A reliable routine: name the top and bottom, differentiate each, substitute into the quotient rule in the right order, simplify the numerator, and state where the denominator is non-zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=\\frac{x}{1+x},\\qquad (1+x)^2y'=1",
+      "2(1+x)y'+(1+x)^2y''=0",
+      "y''=-\\frac{2}{(1+x)^3}"
+     ],
+     "say": "Differentiating an identity is often quicker. Here 1 plus x squared times y prime equals 1. The product rule gives a relation for y double prime, which is minus 2 over 1 plus x cubed."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-5",
+   "title": "Sine, cosine and their slopes",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Derivatives of trigonometric functions",
+     "sub": "Two limits and an addition formula",
+     "say": "We show that the slope of sine is cosine and the slope of cosine is minus sine, using two limits at zero, and then differentiate tangent, cotangent, secant and cosecant."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); cos(x)",
+     "x": [
+      -0.5,
+      6.8
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "tangent 0",
+      "tangent 1.5708",
+      "tangent 3.1416"
+     ],
+     "label": "y = sin x and y = cos x",
+     "say": "Tangents to the sine curve at 0, pi over 2 and pi have slopes 1, 0 and minus 1. The cosine curve, also drawn, takes exactly those values at the same three points."
+    },
+    {
+     "kind": "param",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "A point travels anticlockwise round the unit circle at unit speed, sitting at cos t, sin t. Its velocity is perpendicular to the radius, namely minus sin t, cos t."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Triangle $OAP$: area $\\frac12\\sin h$",
+      "Sector $OAP$: area $\\frac h2$",
+      "Triangle $OAT$: area $\\frac12\\tan h$",
+      "So $\\sin h<h<\\tan h$ and $\\cos h<\\frac{\\sin h}{h}<1$"
+     ],
+     "say": "For a small positive angle h, a triangle fits inside the sector, which fits inside a larger triangle. Comparing areas gives sin h less than h less than tan h, which traps sin h over h."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)/x",
+     "x": [
+      -10,
+      10
+     ],
+     "y": [
+      -0.4,
+      1.2
+     ],
+     "show": [
+      "hole 0",
+      "limit 0"
+     ],
+     "label": "y = sin(x)/x",
+     "say": "The graph of sin x over x has a hole at 0, but as x approaches 0 the values approach 1. This is the first fundamental limit, and it holds in radians."
+    },
+    {
+     "kind": "graph",
+     "fn": "(cos(x) - 1)/x",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "show": [
+      "hole 0",
+      "limit 0"
+     ],
+     "label": "y = (cos x − 1)/x",
+     "say": "The graph of cos x minus 1 over x also has a hole at 0, and its values approach 0 from both sides. Cosine has slope 0 at its peak."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{\\sin(x+h)-\\sin x}{h}",
+      "=\\sin x\\cdot\\frac{\\cos h-1}{h}+\\cos x\\cdot\\frac{\\sin h}{h}",
+      "\\to \\sin x\\cdot 0+\\cos x\\cdot 1=\\cos x"
+     ],
+     "say": "Expand sine of x plus h with the addition formula and regroup. The two fundamental limits finish the job: the derivative of sine is cosine."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{\\cos(x+h)-\\cos x}{h}",
+      "=\\cos x\\cdot\\frac{\\cos h-1}{h}-\\sin x\\cdot\\frac{\\sin h}{h}",
+      "\\to -\\sin x"
+     ],
+     "say": "The same method with the cosine addition formula gives minus sine x. The minus sign comes straight from the addition formula for cosine."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}\\frac{\\sin x}{\\cos x}=\\frac{\\cos x\\cos x-\\sin x(-\\sin x)}{\\cos^2x}",
+      "=\\frac{1}{\\cos^2x}=\\sec^2x"
+     ],
+     "say": "For tangent, apply the quotient rule to sine over cosine. The numerator is cos squared plus sin squared, which is 1, so the derivative is secant squared, wherever cosine is not zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "tan(x); 1/(cos(x))^2",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -5,
+      8
+     ],
+     "show": [
+      "tangent 0",
+      "asymptote x=1.5708",
+      "asymptote x=-1.5708"
+     ],
+     "label": "y = tan x and y = sec² x",
+     "say": "Tangent rises between its asymptotes at plus and minus pi over 2. Its derivative, secant squared, never drops below 1, and the tangent line at 0 has slope exactly 1."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\sin x\\ \\to\\ \\cos x$",
+      "$\\cos x\\ \\to\\ -\\sin x$",
+      "$-\\sin x\\ \\to\\ -\\cos x$",
+      "$-\\cos x\\ \\to\\ \\sin x$",
+      "so $\\frac{d^n}{dx^n}\\sin x=\\sin\\left(x+\\frac{n\\pi}2\\right)$"
+     ],
+     "say": "Differentiating sine four times brings you back to sine. Each step shifts the wave a quarter period to the left, which gives the formula for the n-th derivative."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*sin(x) + 4*cos(x); 3*cos(x) - 4*sin(x)",
+     "x": [
+      0,
+      6.283
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "label": "position and velocity",
+     "say": "A spring's position, 3 sin t plus 4 cos t, and its velocity, 3 cos t minus 4 sin t, against time. Both are waves of amplitude 5, so the greatest speed is 5."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); x",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "label": "sin x ≈ x near 0",
+     "say": "Near 0 the sine curve hugs its tangent line y equals x. At x equals 0.1 the two differ by less than 0.0002: the small-angle approximation."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-6",
+   "title": "The chain rule: rates multiply",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The chain rule",
+     "sub": "Differentiating a function of a function",
+     "say": "Functions like sine of x squared are built by feeding one function into another. The chain rule tells us how fast such a composition changes."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$u$ changes $2$ times as fast as $x$",
+      "$y$ changes $3$ times as fast as $u$",
+      "so $y$ changes $2\\times3=6$ times as fast as $x$"
+     ],
+     "say": "Think of gears. If u changes twice as fast as x, and y changes three times as fast as u, then y changes six times as fast as x. Rates multiply."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -0.5,
+      2
+     ],
+     "y": [
+      -0.5,
+      3
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "inner: u = x²",
+     "say": "Here is the inner function u equals x squared. At x equals 1 its tangent has slope 2, so near there u changes about twice as fast as x."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)",
+     "x": [
+      -0.5,
+      2.5
+     ],
+     "y": [
+      -0.5,
+      1.5
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "outer: y = sin u",
+     "say": "Here is the outer function, sine of u. At u equals 1, the value the inner function hands over, its tangent has slope cosine 1, about 0.54."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x^2)",
+     "x": [
+      -0.5,
+      2
+     ],
+     "y": [
+      -1.2,
+      1.5
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "y = sin(x²)",
+     "say": "The composite, sine of x squared, has slope at x equals 1 equal to the product: cosine 1 times 2, about 1.08. The tangent line shows that slope."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(f\\circ g)'(x)=f'(g(x))\\,g'(x)",
+      "\\frac{dy}{dx}=\\frac{dy}{du}\\cdot\\frac{du}{dx}"
+     ],
+     "say": "The chain rule: the derivative of the outer function, evaluated at the inner function, times the derivative of the inner function. In Leibniz notation, dy by dx equals dy by du times du by dx."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find the outermost operation",
+      "Differentiate it, leaving the inside unchanged",
+      "Multiply by the derivative of the inside",
+      "Repeat if the inside has layers"
+     ],
+     "say": "A routine that always works: find the outermost operation, differentiate it with the inside copied unchanged, then multiply by the derivative of the inside. Repeat for every layer."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}(3x^2-5)^7",
+      "=7(3x^2-5)^6\\cdot\\frac{d}{dx}(3x^2-5)",
+      "=7(3x^2-5)^6\\cdot6x",
+      "=42x(3x^2-5)^6"
+     ],
+     "say": "Example: the seventh power of 3x squared minus 5. The outer layer gives 7 times the sixth power, the inside gives 6x, and the product is 42x times the sixth power."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*sin(1/x)",
+     "x": [
+      -0.3,
+      0.3
+     ],
+     "y": [
+      -0.08,
+      0.08
+     ],
+     "show": [
+      "point 0.1592"
+     ],
+     "label": "g(x) = x² sin(1/x)",
+     "say": "Why the quick proof fails. This function has slope 0 at the origin, yet it returns to the value 0 infinitely often nearby, so dividing by g of x minus g of 0 is impossible."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(y)-f(b)=\\varphi(y)\\,(y-b),\\quad \\varphi(b)=f'(b)",
+      "f(g(x))-f(g(a))=\\varphi(g(x))\\,\\big(g(x)-g(a)\\big)",
+      "\\frac{f(g(x))-f(g(a))}{x-a}=\\varphi(g(x))\\cdot\\frac{g(x)-g(a)}{x-a}",
+      "\\to f'(g(a))\\,g'(a)"
+     ],
+     "say": "The correct proof writes f of y minus f of b as phi of y times y minus b, with phi continuous. Substituting g of x and dividing by x minus a avoids any division by zero."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$\\sin(x^3)$",
+      "items": [
+       "cube inside, sine outside",
+       "$3x^2\\cos(x^3)$"
+      ]
+     },
+     "right": {
+      "title": "$\\sin^3 x$",
+      "items": [
+       "sine inside, cube outside",
+       "$3\\sin^2x\\cos x$"
+      ]
+     },
+     "say": "Order of layers matters. In sine of x cubed the cube is inside, giving 3x squared cosine x cubed. In sine cubed of x the cube is outside, giving 3 sine squared x cosine x."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Outer derivative at the inside, times inner derivative",
+      "Never evaluate $f'$ at $x$ instead of $g(x)$",
+      "A linear inside $ax+b$ contributes the factor $a$"
+     ],
+     "say": "To summarise: outer derivative at the inside, times inner derivative. Evaluate the outer derivative at g of x, not at x, and never forget the constant factor from a linear inside."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-7",
+   "title": "Implicit differentiation",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Implicit differentiation",
+     "sub": "Slopes of curves given by equations",
+     "say": "Some curves are described by an equation in x and y, not by a formula for y. Implicit differentiation finds their slopes without solving for y."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(25-x^2); -1*sqrt(25-x^2)",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "label": "x² + y² = 25",
+     "say": "The circle x squared plus y squared equals 25 fails the vertical line test. But near most points it is the graph of a function: the upper half or the lower half."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Treat $y$ as a function $y(x)$",
+      "Differentiate both sides with respect to $x$",
+      "Terms in $y$ pick up a factor $y'$",
+      "Collect the $y'$ terms and solve"
+     ],
+     "say": "The method: treat y as a function of x, differentiate both sides with respect to x, remember that every y term picks up a factor y dash, then collect and solve."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x^2+y^2=25",
+      "2x+2y\\,y'=0",
+      "y'=-\\frac{x}{y}\\quad(y\\neq0)"
+     ],
+     "say": "For the circle: differentiating gives 2x plus 2y times y dash equals 0, so y dash equals minus x over y, wherever y is not zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(25-x^2); -1*sqrt(25-x^2)",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "show": [
+      "tangent 3",
+      "point 3"
+     ],
+     "label": "tangent at (3, 4)",
+     "say": "At the point 3, 4 the slope is minus three quarters. The tangent line is drawn here, and it is perpendicular to the radius from the centre."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y-4=-\\tfrac34(x-3)",
+      "4y-16=-3x+9",
+      "3x+4y=25"
+     ],
+     "say": "The tangent line through 3, 4 with slope minus three quarters simplifies to 3x plus 4y equals 25."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x^2+xy+y^2=7",
+      "2x+(y+xy')+2yy'=0",
+      "y'(x+2y)=-(2x+y)",
+      "y'=-\\frac{2x+y}{x+2y}"
+     ],
+     "say": "A tilted ellipse. The xy term needs the product rule, giving y plus x y dash. Collecting the y dash terms gives y dash equals minus 2x plus y over x plus 2y."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y'=-\\frac{x}{y}",
+      "y''=-\\frac{y-x\\,y'}{y^2}",
+      "=-\\frac{x^2+y^2}{y^3}",
+      "=-\\frac{25}{y^3}"
+     ],
+     "say": "Second derivative of the circle. Differentiate minus x over y with the quotient rule, substitute y dash, and use the equation of the circle to reach minus 25 over y cubed."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Explicit",
+      "items": [
+       "$y=\\sqrt{25-x^2}$",
+       "one branch at a time"
+      ]
+     },
+     "right": {
+      "title": "Implicit",
+      "items": [
+       "$x^2+y^2=25$",
+       "$y'=-x/y$ covers both branches"
+      ]
+     },
+     "say": "Explicitly you differentiate one branch at a time. Implicitly, the single formula minus x over y gives the slope on both the upper and lower halves of the circle."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "The method assumes $y(x)$ exists and is differentiable",
+      "Implicit function theorem: guaranteed when $F_y\\neq0$",
+      "Then $y'=-F_x/F_y$",
+      "Where $F_y=0$: vertical tangent or singular point"
+     ],
+     "say": "A caution. The method assumes a differentiable y of x exists. The implicit function theorem guarantees this when F sub y is non-zero, and then y dash equals minus F x over F y."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-8",
+   "title": "Derivatives of inverse functions",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Inverse functions",
+     "sub": "Slopes in a mirror",
+     "say": "An inverse function undoes the original. Its graph is the reflection in the line y equals x, and reflection turns a slope m into a slope one over m."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; sqrt(x); x",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "y = x² and y = √x",
+     "say": "The parabola x squared and its inverse, the square root, are mirror images in the line y equals x. The tangent to the parabola at x equals 1 has slope 2."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x); x^2; x",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "slope of √x at 1 is 1/2",
+     "say": "At the reflected point, the tangent to the square root has slope one half, the reciprocal of 2. Rise and run have swapped places."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "b=f(a)",
+      "(f^{-1})'(b)=\\frac{1}{f'(a)}=\\frac{1}{f'(f^{-1}(b))}",
+      "\\text{needs } f'(a)\\neq0"
+     ],
+     "say": "The inverse function rule: if b equals f of a, the inverse has slope one over f dash of a at b. The derivative of f is taken at a, and it must not be zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "k=f(a+h)-f(a),\\quad h=f^{-1}(b+k)-a\\neq0",
+      "\\frac{f^{-1}(b+k)-f^{-1}(b)}{k}=\\frac{h}{f(a+h)-f(a)}",
+      "\\to\\frac{1}{f'(a)}\\quad(h\\to0\\text{ by continuity})"
+     ],
+     "say": "The proof. Write the inverse difference quotient as h over f of a plus h minus f of a, with h non-zero. Continuity of the inverse sends h to zero, giving one over f dash of a."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3+x+1",
+     "x": [
+      -1.5,
+      2
+     ],
+     "y": [
+      -2,
+      6
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "f(x) = x³ + x + 1",
+     "say": "For x cubed plus x plus 1, f of 1 equals 3 and the slope there is 4. So the inverse has slope one quarter at 3, with no formula for the inverse needed."
+    },
+    {
+     "kind": "graph",
+     "fn": "asin(x)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1.7,
+      1.7
+     ],
+     "show": [
+      "tangent 0.5",
+      "point 0.5"
+     ],
+     "label": "y = arcsin x",
+     "say": "The arcsine undoes sine on minus pi over 2 to pi over 2. At x equals one half its tangent has slope 2 over root 3, about 1.15."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=\\arcsin x,\\quad \\sin y=x",
+      "\\frac{dy}{dx}=\\frac{1}{\\cos y}",
+      "\\cos y=+\\sqrt{1-x^2}\\ \\text{on}\\ [-\\tfrac\\pi2,\\tfrac\\pi2]",
+      "\\frac{d}{dx}\\arcsin x=\\frac{1}{\\sqrt{1-x^2}}"
+     ],
+     "say": "Derivation: sine y equals x, so dy by dx is one over cosine y. Cosine is non-negative on the range, so it equals the positive root of 1 minus x squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "atan(x)",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "y = arctan x",
+     "say": "The arctangent is defined for every x and levels off towards plus and minus pi over 2. At x equals 1 its tangent has slope one half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\tan y=x",
+      "\\sec^2y\\,\\frac{dy}{dx}=1",
+      "\\frac{dy}{dx}=\\frac{1}{1+\\tan^2y}=\\frac{1}{1+x^2}"
+     ],
+     "say": "With tangent y equals x, the derivative of tangent is secant squared, which equals 1 plus tangent squared, so the derivative of arctangent is 1 over 1 plus x squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "x+sin(x)",
+     "x": [
+      0,
+      6.3
+     ],
+     "y": [
+      0,
+      7
+     ],
+     "show": [
+      "tangent 3.1416",
+      "point 3.1416"
+     ],
+     "label": "f(x) = x + sin x",
+     "say": "x plus sine x is increasing, but at x equals pi its tangent is horizontal. Reflected, that becomes a vertical tangent, so the inverse is not differentiable at pi."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$(f^{-1})'(b)=1/f'(f^{-1}(b))$",
+      "$(\\arcsin x)'=1/\\sqrt{1-x^2}$, $(\\arccos x)'=-1/\\sqrt{1-x^2}$",
+      "$(\\arctan x)'=1/(1+x^2)$",
+      "$f'(a)=0$ means a vertical tangent for $f^{-1}$"
+     ],
+     "say": "Summary: slope of the inverse is the reciprocal of the slope at the matching point. This gives the arcsine, arccosine and arctangent formulas, and fails where the original slope is zero."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-9",
+   "title": "Exponentials and logarithms",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Exponentials and logarithms",
+     "sub": "The function that is its own derivative",
+     "say": "Which function is its own rate of change? The answer is the exponential e to the x, and from it come the derivatives of logarithms and of any power."
+    },
+    {
+     "kind": "graph",
+     "fn": "2^x; 3^x",
+     "x": [
+      -2,
+      1.5
+     ],
+     "y": [
+      -0.5,
+      5
+     ],
+     "show": [
+      "tangent 0",
+      "point 0"
+     ],
+     "label": "y = 2^x and y = 3^x",
+     "say": "Two exponential curves through the point 0, 1. The tangent drawn to 2 to the x at 0 has slope about 0.69; the steeper curve 3 to the x has slope about 1.10 there."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{a^{x+h}-a^x}{h}=a^x\\cdot\\frac{a^h-1}{h}",
+      "\\frac{d}{dx}a^x=a^x\\cdot\\lim_{h\\to0}\\frac{a^h-1}{h}"
+     ],
+     "say": "Factoring a to the x out of the difference quotient shows every exponential has derivative proportional to itself. The constant is its slope at zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x)",
+     "x": [
+      -2,
+      1.5
+     ],
+     "y": [
+      -0.5,
+      5
+     ],
+     "show": [
+      "tangent 0",
+      "point 0"
+     ],
+     "label": "y = eˣ",
+     "say": "The base e, about 2.718, is chosen so that slope at zero is exactly 1. The tangent at 0 is the line y equals 1 plus x."
+    },
+    {
+     "kind": "series",
+     "term": "(1+1/n)^n",
+     "n": 20,
+     "show": "terms",
+     "limit": 2.71828,
+     "say": "The terms 1 plus 1 over n, all to the power n, increase towards the same number e, about 2.71828. They start at 2, then 2.25, then about 2.37."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{e^{x+h}-e^x}{h}=e^x\\cdot\\frac{e^h-1}{h}\\to e^x",
+      "\\frac{d}{dx}e^x=e^x"
+     ],
+     "say": "Since e to the h minus 1, over h, tends to 1, the derivative of e to the x is e to the x itself: the slope always equals the height."
+    },
+    {
+     "kind": "graph",
+     "fn": "ln(x); exp(x); x",
+     "x": [
+      -3,
+      4
+     ],
+     "y": [
+      -3,
+      4
+     ],
+     "show": [
+      "tangent 2",
+      "point 2"
+     ],
+     "label": "y = ln x and y = eˣ",
+     "say": "The natural log is the inverse of e to the x, its mirror image in y equals x. The tangent to the log curve at x equals 2 has slope one half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=\\ln x\\iff e^y=x",
+      "e^y\\,y'=1",
+      "\\frac{d}{dx}\\ln x=\\frac1{e^y}=\\frac1x"
+     ],
+     "say": "Differentiating e to the y equals x gives e to the y times y dash equals 1, so the derivative of ln x is one over x."
+    },
+    {
+     "kind": "graph",
+     "fn": "ln(abs(x))",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -3,
+      2
+     ],
+     "show": [
+      "tangent -2",
+      "point -2"
+     ],
+     "label": "y = ln|x|",
+     "say": "For negative x use the log of the absolute value. At x equals minus 2 the tangent has slope minus one half, which is again one over x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "a^x=e^{x\\ln a}",
+      "\\frac{d}{dx}a^x=a^x\\ln a",
+      "\\frac{d}{dx}\\log_a x=\\frac{1}{x\\ln a}"
+     ],
+     "say": "Any base can be written using e: a to the x equals e to the x ln a. So its derivative is a to the x times ln a, and log base a has derivative one over x ln a."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^x",
+     "x": [
+      0.05,
+      2
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "y = xˣ",
+     "say": "The curve x to the x has a variable base and a variable exponent. Its tangent at x equals 1 has slope 1, and its lowest point is at x equals one over e."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=x^x",
+      "\\ln y=x\\ln x",
+      "\\frac{y'}{y}=\\ln x+1",
+      "y'=x^x(\\ln x+1)"
+     ],
+     "say": "Logarithmic differentiation: take logs to get ln y equals x ln x, differentiate to get y dash over y equals ln x plus 1, then multiply by y."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\left(1+\\frac xn\\right)^n=\\exp\\!\\left(x\\cdot\\frac{\\ln(1+x/n)}{x/n}\\right)",
+      "\\to e^x"
+     ],
+     "say": "Finally, 1 plus x over n, to the power n, equals the exponential of x times a log quotient that tends to 1. So the limit is e to the x."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-10",
+   "title": "Hyperbolic functions",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Hyperbolic functions",
+     "sub": "Cosh, sinh and the hanging chain",
+     "say": "A hanging chain is not a parabola. Its shape is a hyperbolic cosine. In this film we build cosh, sinh and tanh from exponentials and learn their calculus."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x); exp(-x); (exp(x)+exp(-x))/2",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "label": "eˣ, e⁻ˣ and their average",
+     "say": "Here are e to the x, e to the minus x, and their average. The average is cosh x: symmetric about the y-axis, with its lowest point at height one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\cosh x=\\frac{e^x+e^{-x}}{2}",
+      "\\sinh x=\\frac{e^x-e^{-x}}{2}",
+      "\\cosh x+\\sinh x=e^x"
+     ],
+     "say": "Cosh is the even half of e to the x and sinh is the odd half. Adding the two halves gives back e to the x exactly."
+    },
+    {
+     "kind": "graph",
+     "fn": "cosh(x); sinh(x)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = cosh x and y = sinh x",
+     "say": "Cosh is the U-shaped curve, never below one; the marked point is cosh zero equals one. Sinh is odd, passes through the origin and rises everywhere. Far to the right they merge."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\cosh^2x-\\sinh^2x",
+      "=\\frac{(e^{2x}+2+e^{-2x})-(e^{2x}-2+e^{-2x})}{4}",
+      "=\\frac{4}{4}=1"
+     ],
+     "say": "Square both definitions and subtract. The e to the two x terms cancel, leaving four over four. So cosh squared minus sinh squared is always exactly one."
+    },
+    {
+     "kind": "param",
+     "x": "cosh(t)",
+     "y": "sinh(t)",
+     "t": [
+      -2,
+      2
+     ],
+     "say": "As t runs from minus two to two, the point cosh t, sinh t traces the right branch of the hyperbola x squared minus y squared equals one. That is where the name comes from."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}\\sinh x=\\cosh x",
+      "\\frac{d}{dx}\\cosh x=\\sinh x",
+      "\\frac{d}{dx}\\tanh x=\\frac{1}{\\cosh^2x}=\\operatorname{sech}^2x"
+     ],
+     "say": "Differentiate the exponentials. Sinh gives cosh and cosh gives sinh, with no minus sign anywhere. The quotient rule and the identity give the derivative of tanh as sech squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "cosh(x)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -1,
+      8
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "label": "tangent to y = cosh x at x = 1",
+     "say": "The tangent to cosh at x equals one has slope sinh one, about 1.18. The slope is negative on the left, zero at the bottom and positive on the right."
+    },
+    {
+     "kind": "graph",
+     "fn": "tanh(x); 1; -1",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "label": "y = tanh x between y = −1 and y = 1",
+     "say": "Tanh climbs from minus one to one, hugging the horizontal lines y equals one and y equals minus one without reaching them. Its tangent at the origin is the line y equals x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sinh y=x",
+      "e^{2y}-2xe^{y}-1=0",
+      "e^{y}=x+\\sqrt{x^2+1}\\quad(\\text{the other root is negative})",
+      "\\operatorname{arsinh}x=\\ln\\left(x+\\sqrt{x^2+1}\\right)"
+     ],
+     "say": "To invert sinh, multiply by two e to the y and solve a quadratic in e to the y. Reject the negative root, then take logs. The inverse is a logarithm."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*cosh(x/2); 2+x^2/4",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      0,
+      8
+     ],
+     "label": "catenary 2cosh(x/2) and parabola 2 + x²/4",
+     "say": "Here is the catenary two cosh of x over two beside the parabola two plus x squared over four. They agree near the bottom, but the chain climbs faster further out."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\cosh^2x-\\sinh^2x=1$",
+      "$\\sinh'=\\cosh$, $\\cosh'=\\sinh$, $\\tanh'=\\operatorname{sech}^2$",
+      "$\\operatorname{arsinh}x=\\ln(x+\\sqrt{x^2+1})$",
+      "$\\frac{d}{dx}\\operatorname{arsinh}x=\\frac{1}{\\sqrt{x^2+1}}$"
+     ],
+     "say": "To remember: the identity with a minus sign, derivatives with no minus signs, inverses that are logarithms, and their derivatives, which are algebraic, such as one over root x squared plus one."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-11",
+   "title": "Higher derivatives",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Higher derivatives",
+     "sub": "The change of the change",
+     "say": "The derivative is a function, so we can differentiate it again. This film follows a moving particle through velocity and acceleration, then finds patterns in nth derivatives."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-6*x^2+9*x",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      -1,
+      6
+     ],
+     "show": [
+      "point 1",
+      "point 3"
+     ],
+     "label": "position s(t) = t³ − 6t² + 9t",
+     "say": "This is the position s of t equals t cubed minus six t squared plus nine t. The particle stops and turns round at the two marked points, t equals one and t equals three."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*x^2-12*x+9",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      -4,
+      10
+     ],
+     "show": [
+      "point 2"
+     ],
+     "label": "velocity v(t) = s′(t)",
+     "say": "Its velocity, the derivative, is negative between one and three, while the particle moves backwards. The marked lowest point at t equals two is where the velocity reaches minus three."
+    },
+    {
+     "kind": "graph",
+     "fn": "6*x-12",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      -13,
+      16
+     ],
+     "show": [
+      "point 2"
+     ],
+     "label": "acceleration a(t) = s″(t)",
+     "say": "The second derivative is the acceleration, six t minus twelve. It is negative before t equals two, positive after, and zero at the marked point."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Speeding up",
+      "items": [
+       "$v$ and $a$ have the same sign",
+       "$1<t<2$: both negative",
+       "$t>3$: both positive"
+      ]
+     },
+     "right": {
+      "title": "Slowing down",
+      "items": [
+       "$v$ and $a$ have opposite signs",
+       "$0\\le t<1$",
+       "$2<t<3$"
+      ]
+     },
+     "say": "Compare signs. When velocity and acceleration share a sign the particle speeds up; when the signs are opposite it slows down. The sign of acceleration alone does not decide."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); cos(x)",
+     "x": [
+      -6.3,
+      6.3
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "label": "y = sin x and its derivative y = cos x",
+     "say": "Differentiating sine gives cosine, which is the sine curve shifted left by a quarter period, pi over two. Each derivative shifts again, so the derivatives repeat every four steps."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}x^{-1}=-x^{-2}",
+      "\\frac{d^2}{dx^2}x^{-1}=2x^{-3}",
+      "\\frac{d^3}{dx^3}x^{-1}=-6x^{-4}",
+      "\\frac{d^n}{dx^n}x^{-1}=(-1)^n\\,n!\\,x^{-n-1}"
+     ],
+     "say": "Differentiate one over x three times and watch the pattern: the sign alternates, the coefficients are factorials, and the power drops by one each time. Induction proves the general formula."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Base case: $n=1$ is the product rule",
+      "Assume the formula for $n$",
+      "Differentiate every term by the product rule",
+      "Shift the index in one of the two sums",
+      "Combine coefficients with Pascal: $\\binom{n}{k-1}+\\binom nk=\\binom{n+1}{k}$"
+     ],
+     "say": "The Leibniz rule is proved by induction. Differentiate each term of the sum, shift an index, and Pascal’s rule merges the coefficients into the next row of binomial numbers."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d^{10}}{dx^{10}}\\left(x^2e^{3x}\\right)=\\binom{10}{0}x^2\\,3^{10}e^{3x}+\\binom{10}{1}2x\\,3^{9}e^{3x}+\\binom{10}{2}2\\cdot3^{8}e^{3x}",
+      "=3^8e^{3x}\\left(9x^2+60x+90\\right)"
+     ],
+     "say": "With a polynomial factor, only a few Leibniz terms survive. Here x squared has just three nonzero derivatives, so the tenth derivative has three terms, which factorise neatly."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*abs(x); 2*abs(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -3,
+      4
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "f(x) = x|x| and f′(x) = 2|x|",
+     "say": "The function x times absolute x looks smooth, and its derivative is two absolute x. That derivative is continuous but has a corner at zero, so there is no second derivative there."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f^{(n)}$ means differentiate $n$ times, not a power",
+      "speeding up: $v$ and $a$ have the same sign",
+      "prove patterns by induction",
+      "Leibniz: $(fg)^{(n)}=\\sum\\binom nk f^{(k)}g^{(n-k)}$",
+      "$x\\lvert x\\rvert$ is $C^1$ but not $C^2$"
+     ],
+     "say": "Summary: higher derivatives are repeated derivatives, the signs of velocity and acceleration decide speeding up, patterns need induction, the Leibniz rule handles products, and smoothness can fail at one order."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-3-12",
+   "title": "Related rates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Related rates",
+     "sub": "Linked quantities, linked speeds",
+     "say": "When quantities are tied together by an equation and all of them change in time, their rates are tied together too. The chain rule tells us exactly how."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw and label: letters for everything that changes",
+      "Write the known and wanted rates with signs and units",
+      "Find an equation true at all times",
+      "Differentiate with respect to $t$",
+      "Substitute the values at the instant, then solve"
+     ],
+     "say": "Here is the method in five steps. The order matters most at the end: differentiate the equation first, and only then put in the numbers for the instant you want."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(25-x^2)",
+     "x": [
+      0,
+      5.5
+     ],
+     "y": [
+      0,
+      5.5
+     ],
+     "show": [
+      "point 3"
+     ],
+     "label": "positions of a 5 m ladder: x² + y² = 25",
+     "say": "Every position of the ladder satisfies x squared plus y squared equals twenty five, a quarter circle. The marked point is the instant when the foot is three metres out and the top four metres up."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x^2+y^2=25",
+      "2x\\frac{dx}{dt}+2y\\frac{dy}{dt}=0",
+      "\\frac{dy}{dt}=-\\frac{x}{y}\\frac{dx}{dt}",
+      "=-\\frac{3}{4}(0.6)=-0.45\\ \\text{m/s}"
+     ],
+     "say": "Differentiate Pythagoras with respect to time, solve for the rate of the top, then substitute x equals three, y equals four and 0.6. The top slides down at 0.45 metres per second."
+    },
+    {
+     "kind": "graph",
+     "fn": "-0.6*x/sqrt(25-x^2)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      -6,
+      0.5
+     ],
+     "show": [
+      "point 3",
+      "asymptote x=5"
+     ],
+     "label": "dy/dt against foot distance x",
+     "say": "Here is the rate of the top against the foot’s distance. At x equals three it is minus 0.45, but it plunges towards minus infinity near five metres, where the model breaks."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{r}{h}=\\frac{2}{6}\\ \\Rightarrow\\ r=\\frac{h}{3}",
+      "V=\\frac13\\pi r^2h=\\frac{\\pi h^3}{27}",
+      "\\frac{dV}{dt}=\\frac{\\pi h^2}{9}\\frac{dh}{dt}",
+      "\\frac{dh}{dt}=\\frac{0.5}{\\pi}\\approx0.159\\ \\text{m/min}\\quad(h=3)"
+     ],
+     "say": "For the conical tank, similar triangles remove the radius before differentiating. Then the volume rate of 0.5 gives the level rising at 0.5 over pi, about 0.159 metres per minute."
+    },
+    {
+     "kind": "graph",
+     "fn": "4.5/(pi*x^2)",
+     "x": [
+      0.3,
+      6
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "point 3"
+     ],
+     "label": "dh/dt against depth h for the cone",
+     "say": "The level’s rising speed, 4.5 over pi h squared, plotted against depth. It is huge when the tank is nearly empty and small near the top. At the marked depth of three it is 0.159."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{s}{1.8}=\\frac{x+s}{6}",
+      "s=\\frac{3}{7}x",
+      "\\frac{ds}{dt}=\\frac37(1.5)\\approx0.643\\ \\text{m/s}"
+     ],
+     "say": "For the shadow, similar triangles give the shadow length as three sevenths of the distance from the lamp. So its rate is three sevenths of the walking speed, whatever the position."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "D^2=x^2+y^2",
+      "D\\frac{dD}{dt}=x\\frac{dx}{dt}+y\\frac{dy}{dt}",
+      "\\frac{dD}{dt}=\\frac{4(80)+3(60)}{5}=100\\ \\text{km/h}"
+     ],
+     "say": "Two cars drive east and north from a crossroads. Differentiate the distance equation, then substitute four and three kilometres, the speeds eighty and sixty, and the distance five."
+    },
+    {
+     "kind": "graph",
+     "fn": "4*pi*(1+x^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      0,
+      70
+     ],
+     "show": [
+      "point 0.5"
+     ],
+     "label": "spot speed 4π(1 + x²) against position x",
+     "say": "For the lighthouse, the spot’s speed along the shore is four pi times one plus x squared. It is slowest at the nearest point; at the marked x equals 0.5 it is five pi, about 15.7."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Right",
+      "items": [
+       "$x^2+y^2=25$ for all $t$",
+       "differentiate: $x\\dot x+y\\dot y=0$",
+       "then put $x=3,\\ y=4$"
+      ]
+     },
+     "right": {
+      "title": "Wrong",
+      "items": [
+       "put $x=3$ first",
+       "$9+y^2=25$",
+       "so $\\dot y=0$: the top seems frozen"
+      ]
+     },
+     "say": "On the left, differentiate first and substitute later. On the right, substituting first turns a moving quantity into a constant, and the rate wrongly comes out as zero."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "units: units of $Q$ per unit time",
+      "signs: decreasing means a negative rate",
+      "angles in radians",
+      "limiting cases should make physical sense"
+     ],
+     "say": "Finally, check every answer: the units must be a rate, the sign must match what is happening, angles must be in radians, and extreme positions should behave sensibly."
+    }
+   ]
+  }
+ ]
+}

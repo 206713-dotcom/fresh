@@ -1,0 +1,47 @@
+{
+  "course": "calc2",
+  "part": "calc2-b",
+  "files": ["src/c2b.txt"],
+  "topics": [
+    {
+      "n": "5",
+      "title": "Sequences and series",
+      "lectures": [
+        { "id": "c2-5-1", "code": "5.1", "title": "Sequences and their limits", "blurb": "The epsilon–N definition, limit laws, the squeeze theorem, geometric sequences, growth rates and Cauchy sequences.", "mins": 60 },
+        { "id": "c2-5-2", "code": "5.2", "title": "Monotone and bounded sequences", "blurb": "The monotone convergence theorem proved from completeness, recursive sequences, the number e and Bolzano–Weierstrass.", "mins": 60 },
+        { "id": "c2-5-3", "code": "5.3", "title": "Series and partial sums; geometric series", "blurb": "An infinite sum as the limit of its partial sums, the geometric series and its tail, linearity, and the Cauchy criterion.", "mins": 55 },
+        { "id": "c2-5-4", "code": "5.4", "title": "Telescoping series, the divergence test and the harmonic series", "blurb": "Series that collapse, the nth-term test and why its converse fails, and how slowly the harmonic series diverges.", "mins": 55 },
+        { "id": "c2-5-5", "code": "5.5", "title": "The integral test and p-series", "blurb": "Comparing a series with an improper integral, the p-series test, remainder bounds for estimating sums, and the Euler–Mascheroni constant.", "mins": 60 },
+        { "id": "c2-5-6", "code": "5.6", "title": "The comparison and limit comparison tests", "blurb": "Bounding positive series by known ones, choosing the comparison series from the dominant terms, and where the tests fail.", "mins": 60 },
+        { "id": "c2-5-7", "code": "5.7", "title": "Alternating series and the error bound", "blurb": "The alternating series test proved, the error bound and its sign, estimating sums to a tolerance, and Dirichlet's test.", "mins": 60 },
+        { "id": "c2-5-8", "code": "5.8", "title": "Absolute and conditional convergence", "blurb": "Why absolute convergence implies convergence, classifying series, and Riemann's rearrangement theorem.", "mins": 60 },
+        { "id": "c2-5-9", "code": "5.9", "title": "The ratio and root tests", "blurb": "Comparison with a geometric series through ratios and nth roots, the inconclusive case, and the limsup forms.", "mins": 60 },
+        { "id": "c2-5-10", "code": "5.10", "title": "Strategy for testing series", "blurb": "Choosing the right test from the shape of the terms, a decision procedure, series with parameters and common traps.", "mins": 60 }
+      ]
+    },
+    {
+      "n": "6",
+      "title": "Power series",
+      "lectures": [
+        { "id": "c2-6-1", "code": "6.1", "title": "Power series: radius and interval of convergence", "blurb": "Abel's lemma and the three cases, finding the radius with the ratio and root tests, checking endpoints, and Cauchy–Hadamard.", "mins": 60 },
+        { "id": "c2-6-2", "code": "6.2", "title": "Representing functions as power series", "blurb": "New series from the geometric series, term-by-term differentiation and integration, ln(1 + x), arctan x, and uniform convergence.", "mins": 60 },
+        { "id": "c2-6-3", "code": "6.3", "title": "Taylor and Maclaurin series", "blurb": "Why the coefficients must be f⁽ⁿ⁾(a)/n!, the standard series, building new series from old, and a series that misses its function.", "mins": 60 },
+        { "id": "c2-6-4", "code": "6.4", "title": "Taylor's theorem and the remainder", "blurb": "Taylor's theorem with the Lagrange remainder proved, Taylor's inequality, error estimates, and the irrationality of e.", "mins": 60 },
+        { "id": "c2-6-5", "code": "6.5", "title": "The binomial series", "blurb": "Newton's series for (1 + x)ᵏ with any real k, its proof, approximations with error bounds, and the arcsin series.", "mins": 55 },
+        { "id": "c2-6-6", "code": "6.6", "title": "Applications of Taylor series", "blurb": "Approximations with guaranteed accuracy, limits, integrals with no elementary antiderivative, exact sums, and Euler's formula.", "mins": 60 }
+      ]
+    },
+    {
+      "n": "7",
+      "title": "Parametric equations and polar coordinates",
+      "lectures": [
+        { "id": "c2-7-1", "code": "7.1", "title": "Parametric curves", "blurb": "Curves traced by a moving point, eliminating the parameter, the cycloid, Lissajous curves and the astroid, and where smoothness fails.", "mins": 55 },
+        { "id": "c2-7-2", "code": "7.2", "title": "Calculus with parametric curves: tangents and concavity", "blurb": "Slopes from dy/dt over dx/dt, horizontal and vertical tangents, self-crossings, second derivatives and curvature.", "mins": 55 },
+        { "id": "c2-7-3", "code": "7.3", "title": "Area, arc length and surface area for parametric curves", "blurb": "Areas under and inside parametric curves, the arc length integral, surfaces of revolution, and curves of infinite length.", "mins": 60 },
+        { "id": "c2-7-4", "code": "7.4", "title": "Polar coordinates and polar curves", "blurb": "Converting between polar and Cartesian forms, cardioids, limaçons, roses and spirals, tangents in polar, and hidden intersections.", "mins": 60 },
+        { "id": "c2-7-5", "code": "7.5", "title": "Areas and arc length in polar coordinates", "blurb": "The sector area formula, petals, loops and regions between curves, polar arc length, and Kepler's second law.", "mins": 60 },
+        { "id": "c2-7-6", "code": "7.6", "title": "Conic sections", "blurb": "Parabolas, ellipses and hyperbolas from foci and directrices, eccentricity, polar equations of conics and orbits.", "mins": 60 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "course": "calc2",
+  "part": "calc2-a",
+  "files": ["src/c2a.txt"],
+  "topics": [
+    {
+      "n": "1",
+      "title": "Techniques of integration",
+      "lectures": [
+        { "id": "c2-1-1", "code": "1.1", "title": "Integration by parts", "blurb": "The product rule run backwards: choosing u and dv, definite integrals by parts, and integrating ln x and arctan x.", "mins": 55 },
+        { "id": "c2-1-2", "code": "1.2", "title": "Repeated parts, the tabular method and reduction formulas", "blurb": "Parts applied again and again, the tabular shortcut, integrals that come back to themselves, and reduction formulas.", "mins": 55 },
+        { "id": "c2-1-3", "code": "1.3", "title": "Trigonometric integrals", "blurb": "Powers of sine and cosine, of tangent and secant, and products such as sin mx cos nx.", "mins": 55 },
+        { "id": "c2-1-4", "code": "1.4", "title": "Trigonometric and hyperbolic substitution", "blurb": "Removing square roots of a² − x², a² + x² and x² − a² with an inverse substitution, then drawing the triangle to convert back.", "mins": 55 },
+        { "id": "c2-1-5", "code": "1.5", "title": "Partial fractions", "blurb": "Integrating any rational function: long division, distinct and repeated linear factors, and irreducible quadratics.", "mins": 60 },
+        { "id": "c2-1-6", "code": "1.6", "title": "Rationalising substitutions", "blurb": "Substitutions that turn roots and rational functions of sin x and cos x into rational functions, including t = tan(x/2).", "mins": 50 },
+        { "id": "c2-1-7", "code": "1.7", "title": "Strategy for integration", "blurb": "How to recognise which method fits, and what to do when an antiderivative is not elementary.", "mins": 50 },
+        { "id": "c2-1-8", "code": "1.8", "title": "Numerical integration", "blurb": "The trapezoidal, midpoint and Simpson's rules, with error bounds proved and used to choose n.", "mins": 60 }
+      ]
+    },
+    {
+      "n": "2",
+      "title": "Improper integrals",
+      "lectures": [
+        { "id": "c2-2-1", "code": "2.1", "title": "Improper integrals over infinite intervals", "blurb": "Integrals to infinity defined as limits, the p-integrals, and why both tails must converge separately.", "mins": 50 },
+        { "id": "c2-2-2", "code": "2.2", "title": "Improper integrals with discontinuous integrands", "blurb": "Integrands that blow up inside or at the end of an interval, and the danger of integrating straight across an asymptote.", "mins": 50 },
+        { "id": "c2-2-3", "code": "2.3", "title": "Comparison tests for improper integrals", "blurb": "Deciding convergence without integrating: direct and limit comparison, absolute convergence and the gamma function.", "mins": 55 }
+      ]
+    },
+    {
+      "n": "3",
+      "title": "Applications of integration",
+      "lectures": [
+        { "id": "c2-3-1", "code": "3.1", "title": "Volumes by slicing: discs and washers", "blurb": "Volume as an integral of cross-sectional area, solids of revolution by discs and washers, and Cavalieri's principle.", "mins": 55 },
+        { "id": "c2-3-2", "code": "3.2", "title": "Volumes by cylindrical shells", "blurb": "Slicing parallel to the axis of rotation, and choosing between shells and washers.", "mins": 50 },
+        { "id": "c2-3-3", "code": "3.3", "title": "Arc length", "blurb": "The length of a curve as a limit of polygon lengths, the arc length function and curves of finite length.", "mins": 50 },
+        { "id": "c2-3-4", "code": "3.4", "title": "Surface area of revolution", "blurb": "The area of a surface swept out by a rotating curve, built from frustum bands.", "mins": 50 },
+        { "id": "c2-3-5", "code": "3.5", "title": "Work", "blurb": "Work done by a varying force, springs and Hooke's law, pumping liquids and lifting cables.", "mins": 50 },
+        { "id": "c2-3-6", "code": "3.6", "title": "Hydrostatic pressure and force", "blurb": "Pressure that grows with depth and the total force on a submerged plate.", "mins": 45 },
+        { "id": "c2-3-7", "code": "3.7", "title": "Moments and centres of mass", "blurb": "Centres of mass of rods and thin plates, centroids, and the theorem of Pappus.", "mins": 55 },
+        { "id": "c2-3-8", "code": "3.8", "title": "Probability density functions", "blurb": "Continuous random variables, means and medians, and the exponential and normal densities.", "mins": 50 }
+      ]
+    },
+    {
+      "n": "4",
+      "title": "Differential equations",
+      "lectures": [
+        { "id": "c2-4-1", "code": "4.1", "title": "Modelling with differential equations", "blurb": "What a differential equation is, checking solutions, initial-value problems and reading a model before solving it.", "mins": 50 },
+        { "id": "c2-4-2", "code": "4.2", "title": "Direction fields and Euler's method", "blurb": "Seeing solutions without formulas: slope fields, equilibria, and stepping along tangents with Euler's method.", "mins": 55 },
+        { "id": "c2-4-3", "code": "4.3", "title": "Separable equations", "blurb": "Separating the variables, singular solutions, orthogonal trajectories and mixing problems.", "mins": 55 },
+        { "id": "c2-4-4", "code": "4.4", "title": "Exponential growth and decay", "blurb": "Quantities whose rate of change is proportional to their size: populations, radioactive decay, cooling and interest.", "mins": 50 },
+        { "id": "c2-4-5", "code": "4.5", "title": "The logistic equation", "blurb": "Growth with a carrying capacity: the logistic model, its exact solution and its S-shaped curve.", "mins": 50 },
+        { "id": "c2-4-6", "code": "4.6", "title": "First-order linear equations", "blurb": "The integrating factor, circuits and mixing tanks, and when a solution exists and is unique.", "mins": 55 },
+        { "id": "c2-4-7", "code": "4.7", "title": "Predator–prey systems", "blurb": "Two populations that drive each other: the Lotka–Volterra equations, equilibria and closed orbits in the phase plane.", "mins": 50 },
+        { "id": "c2-4-8", "code": "4.8", "title": "Second-order linear equations", "blurb": "Constant-coefficient equations, the characteristic equation, and springs that oscillate, are damped or are forced.", "mins": 60 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3816 @@
+{
+ "part": "calc1-b",
+ "films": [
+  {
+   "lecture": "c1-4-1",
+   "title": "Tangent lines as estimates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Linear approximation",
+     "sub": "Replacing a curve by its tangent line",
+     "say": "Hard functions can be estimated by easy ones. Near a point where a function is differentiable, its tangent line is an excellent stand-in for the curve."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x)",
+     "x": [
+      0,
+      9
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "tangent 4",
+      "point 4"
+     ],
+     "label": "y = √x",
+     "say": "Here is the graph of y equals root x with its tangent line at x equals four. Near the point of contact the line and the curve are almost indistinguishable."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x)",
+     "x": [
+      3.6,
+      4.4
+     ],
+     "y": [
+      1.85,
+      2.15
+     ],
+     "show": [
+      "tangent 4",
+      "point 4"
+     ],
+     "label": "zoomed in near x = 4",
+     "say": "Zooming in around x equals four, the curve and its tangent line nearly coincide. This straightening under magnification is exactly what differentiability means."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L(x)=f(4)+f'(4)(x-4)",
+      "=2+\\tfrac14(x-4)",
+      "L(4.1)=2+\\tfrac14(0.1)=2.025",
+      "\\sqrt{4.1}=2.02484\\ldots"
+     ],
+     "say": "The linearisation at four is two plus a quarter of x minus four. At four point one it gives two point zero two five, very close to the true value."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x)",
+     "x": [
+      0,
+      16
+     ],
+     "y": [
+      0,
+      6
+     ],
+     "show": [
+      "tangent 4",
+      "point 12"
+     ],
+     "label": "y = √x",
+     "say": "Far from the base point the tangent line drifts away from the curve. At x equals twelve the line gives four, while root twelve is only about three point four six."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f''<0$: concave down, tangent above the curve, estimate too large",
+      "$f''>0$: concave up, tangent below the curve, estimate too small",
+      "for $\\sqrt{x}$, $f''(x)=-\\tfrac14x^{-3/2}<0$"
+     ],
+     "say": "The second derivative decides whether the estimate is too big or too small. Root x is concave down, so its tangent line lies above it and overestimates."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert f(x)-L(x)\\rvert\\le\\tfrac{M}{2}(x-a)^2",
+      "M=\\max_{[4,4.1]}\\lvert f''\\rvert=\\tfrac{1}{32}",
+      "\\lvert\\sqrt{4.1}-2.025\\rvert\\le\\tfrac{1}{64}(0.1)^2=\\tfrac{1}{6400}"
+     ],
+     "say": "The error is at most M over two times the step squared, where M bounds the second derivative. Here M is one over thirty two, so the error is below one over six thousand four hundred."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.5,
+      6
+     ],
+     "show": [
+      "tangent 0",
+      "point 0"
+     ],
+     "label": "y = eˣ",
+     "say": "The exponential curve is concave up, so it lies above its tangent line y equals one plus x, and that linear estimate of e to the x is always too small."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$dy=f'(x)\\,dx$",
+      "items": [
+       "change along the tangent line",
+       "easy to compute"
+      ]
+     },
+     "right": {
+      "title": "$\\Delta y=f(x+dx)-f(x)$",
+      "items": [
+       "change along the curve",
+       "what really happens"
+      ]
+     },
+     "say": "The differential d y is the change along the tangent line; delta y is the true change along the curve. For a small step d x they are nearly equal."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\tfrac43\\pi r^3",
+      "dV=4\\pi r^2\\,dr",
+      "=4\\pi(100)(0.05)=20\\pi\\approx62.8",
+      "\\frac{dV}{V}=3\\,\\frac{dr}{r}=1.5\\%"
+     ],
+     "say": "A radius of ten millimetres measured to within point zero five gives a volume error of about sixty two point eight cubic millimetres, three times the relative error of the radius."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Choose a base point $a$ near the target",
+      "Compute $f(a)$ and $f'(a)$ exactly",
+      "Write $L(x)=f(a)+f'(a)(x-a)$ and evaluate",
+      "Use the sign of $f''$ to say over or under",
+      "Bound the error with $\\tfrac M2(x-a)^2$"
+     ],
+     "say": "To summarise: pick a nearby base point, build the tangent line, evaluate it, then use the second derivative to judge the direction and size of the error."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-2",
+   "title": "Where the extremes are",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Extreme values",
+     "sub": "Existence, location and the closed interval method",
+     "say": "Two questions come first when we look for the largest or smallest value of a function: does an extreme value exist, and where can it possibly be?"
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-3*x^2+1",
+     "x": [
+      -0.5,
+      4
+     ],
+     "y": [
+      -4,
+      18
+     ],
+     "show": [
+      "point 0",
+      "point 2",
+      "point 4"
+     ],
+     "label": "y = x³ − 3x² + 1",
+     "say": "On the interval from minus a half to four, this cubic has a peak at x equals zero, a valley at x equals two, and climbs to seventeen at the right end."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f$ continuous on a closed bounded interval $[a,b]$",
+      "then $f$ attains an absolute maximum and an absolute minimum",
+      "it is an existence theorem: it does not say where"
+     ],
+     "say": "The Extreme Value Theorem: a continuous function on a closed bounded interval attains both an absolute maximum and an absolute minimum somewhere in that interval."
+    },
+    {
+     "kind": "graph",
+     "fn": "x",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "hole 0",
+      "hole 1"
+     ],
+     "label": "y = x on (0, 1)",
+     "say": "On the open interval from zero to one, the line y equals x has open circles at both ends. It gets close to one but never reaches it, so there is no maximum."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)",
+     "x": [
+      0,
+      3.1416
+     ],
+     "y": [
+      -0.2,
+      1.3
+     ],
+     "show": [
+      "tangent 1.5708",
+      "point 1.5708"
+     ],
+     "label": "y = sin x",
+     "say": "At the top of the sine curve, at x equals pi over two, the tangent line is horizontal. This is Fermat's theorem: an interior extremum of a differentiable function has zero derivative."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "tangent 0",
+      "point 0"
+     ],
+     "label": "y = x³",
+     "say": "But a horizontal tangent is not enough. The curve y equals x cubed has a flat tangent at the origin, yet it keeps rising, so there is no extremum there."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.5,
+      2
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "y = |x|",
+     "say": "The absolute value function has its minimum at zero, a corner where there is no derivative at all. Points like this are critical numbers too."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Check $f$ is continuous on $[a,b]$",
+      "Find critical numbers in $(a,b)$",
+      "Evaluate $f$ at them and at $a$ and $b$",
+      "Largest value is the maximum, smallest the minimum"
+     ],
+     "say": "The closed interval method: check continuity, find the critical numbers inside, evaluate the function there and at both endpoints, then simply compare the values."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f'(x)=3x^2-6x=3x(x-2)",
+      "f(-\\tfrac12)=\\tfrac18,\\quad f(0)=1",
+      "f(2)=-3,\\quad f(4)=17",
+      "\\max=17\\text{ at }x=4,\\quad\\min=-3\\text{ at }x=2"
+     ],
+     "say": "For the cubic, the critical numbers are zero and two. Comparing four values, the maximum seventeen is at the endpoint four and the minimum minus three is at two."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2*exp(-x)",
+     "x": [
+      -1,
+      3
+     ],
+     "y": [
+      -0.3,
+      3
+     ],
+     "show": [
+      "point -1",
+      "point 0",
+      "point 2"
+     ],
+     "label": "y = x² e⁻ˣ",
+     "say": "For x squared times e to the minus x on the interval from minus one to three, the largest value, e, sits at the left endpoint, not at the local maximum at x equals two."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Every interior extremum is at a critical number",
+      "Not every critical number is an extremum",
+      "Always test the endpoints"
+     ],
+     "say": "Remember three things: interior extremes happen only at critical numbers, a critical number need not be an extreme, and endpoints must always be checked."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-3",
+   "title": "Secants and parallel tangents",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The Mean Value Theorem",
+     "sub": "From average rates to instantaneous rates",
+     "say": "If your average speed on a journey was one hundred kilometres per hour, then at some instant your speedometer read exactly one hundred. This lecture makes that precise."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(3-x)",
+     "x": [
+      -0.5,
+      3.5
+     ],
+     "y": [
+      -1,
+      3
+     ],
+     "show": [
+      "point 0",
+      "point 3",
+      "tangent 1.5"
+     ],
+     "label": "y = x(3 − x)",
+     "say": "This parabola is zero at x equals zero and at x equals three. Halfway, at x equals one and a half, the tangent line is horizontal, just as Rolle's theorem promises."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f$ continuous on $[a,b]$",
+      "$f$ differentiable on $(a,b)$",
+      "$f(a)=f(b)$",
+      "conclusion: $f'(c)=0$ for some $c$ in $(a,b)$"
+     ],
+     "say": "Rolle's theorem has three hypotheses: continuity on the closed interval, differentiability inside, and equal values at the ends. Then some interior point has zero derivative."
+    },
+    {
+     "kind": "graph",
+     "fn": "1-abs(x)",
+     "x": [
+      -1.2,
+      1.2
+     ],
+     "y": [
+      -0.5,
+      1.3
+     ],
+     "show": [
+      "point -1",
+      "point 1",
+      "point 0"
+     ],
+     "label": "y = 1 − |x|",
+     "say": "The tent function one minus the absolute value of x is zero at both ends, but its peak is a corner. Its slope is plus or minus one, never zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-x",
+     "x": [
+      -0.5,
+      2.3
+     ],
+     "y": [
+      -1,
+      7
+     ],
+     "show": [
+      "secant 0 2"
+     ],
+     "label": "y = x³ − x",
+     "say": "Now take x cubed minus x on the interval from zero to two. The secant line joining the two endpoints of the graph has slope three."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-x",
+     "x": [
+      -0.5,
+      2.3
+     ],
+     "y": [
+      -1,
+      7
+     ],
+     "show": [
+      "secant 0 2",
+      "tangent 1.1547"
+     ],
+     "label": "y = x³ − x",
+     "say": "At x equals two over root three, about one point one five, the tangent line is parallel to the secant. That is the point the Mean Value Theorem guarantees."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f'(c)=\\frac{f(2)-f(0)}{2-0}=3",
+      "3c^2-1=3",
+      "c^2=\\tfrac43",
+      "c=\\tfrac{2}{\\sqrt3}\\approx1.155"
+     ],
+     "say": "Setting the derivative equal to the secant slope gives three c squared minus one equals three, so c equals two over root three. The negative root lies outside the interval."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "s(x)=f(a)+\\frac{f(b)-f(a)}{b-a}(x-a)",
+      "g(x)=f(x)-s(x)",
+      "g(a)=g(b)=0",
+      "g'(c)=0\\implies f'(c)=\\frac{f(b)-f(a)}{b-a}"
+     ],
+     "say": "The proof subtracts the secant line from the function. The difference is zero at both ends, so Rolle's theorem gives a point where its derivative vanishes."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f'=0$ on an interval $\\implies f$ constant",
+      "$f'=g'$ on an interval $\\implies f=g+C$",
+      "$\\lvert f'\\rvert\\le K\\implies\\lvert f(x)-f(y)\\rvert\\le K\\lvert x-y\\rvert$"
+     ],
+     "say": "Consequences: zero derivative on an interval means constant, equal derivatives mean the functions differ by a constant, and a bound on the derivative bounds how fast the function can change."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sqrt{101}-\\sqrt{100}=\\frac{1}{2\\sqrt c},\\quad100<c<101",
+      "\\frac{1}{22}<\\frac{1}{2\\sqrt c}<\\frac{1}{20}",
+      "10.045<\\sqrt{101}<10.05"
+     ],
+     "say": "Applied to root x between one hundred and one hundred and one, the theorem traps root one hundred and one between ten point zero four five and ten point zero five."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Existence of a root: Intermediate Value Theorem",
+      "Suppose two roots $r<s$",
+      "Rolle gives $f'(c)=0$ between them",
+      "Contradiction if $f'$ is never zero"
+     ],
+     "say": "To show an equation has exactly one root, use the Intermediate Value Theorem for existence and Rolle's theorem for uniqueness: two roots would force a zero of the derivative."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-4",
+   "title": "Rising and falling",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Monotonicity",
+     "sub": "The sign of the derivative and the first-derivative test",
+     "say": "Where the tangent lines slope upwards the graph rises, and where they slope downwards it falls. The Mean Value Theorem turns this picture into a theorem."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^4-4*x^3",
+     "x": [
+      -1.2,
+      4.3
+     ],
+     "y": [
+      -30,
+      25
+     ],
+     "show": [
+      "tangent 0",
+      "tangent 3"
+     ],
+     "label": "y = x⁴ − 4x³",
+     "say": "The quartic x to the fourth minus four x cubed has horizontal tangent lines at x equals zero and at x equals three. Only one of them is an extremum."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f'(x)=4x^3-12x^2",
+      "=4x^2(x-3)",
+      "\\text{critical numbers: }0,\\ 3"
+     ],
+     "say": "Factorising the derivative gives four x squared times x minus three. The factor four x squared is never negative, so the sign is decided by x minus three."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$(-\\infty,0)$: $f'<0$, decreasing",
+      "$(0,3)$: $f'<0$, decreasing",
+      "$(3,\\infty)$: $f'>0$, increasing"
+     ],
+     "say": "The sign chart: negative before zero, negative between zero and three, positive after three. So the function falls all the way to three and then rises."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^4-4*x^3",
+     "x": [
+      -1.2,
+      4.3
+     ],
+     "y": [
+      -30,
+      25
+     ],
+     "show": [
+      "point 3"
+     ],
+     "label": "local minimum at x = 3",
+     "say": "At x equals three the derivative changes from negative to positive, so the graph has a local minimum, with value minus twenty seven."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^4-4*x^3",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -4,
+      6
+     ],
+     "show": [
+      "tangent 0",
+      "point 0"
+     ],
+     "label": "near x = 0",
+     "say": "Zooming in at x equals zero, the tangent is horizontal but the derivative is negative on both sides. The graph pauses and keeps falling, so there is no extremum."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f'$: $+$ then $-$ gives a local maximum",
+      "$f'$: $-$ then $+$ gives a local minimum",
+      "no change of sign: no extremum"
+     ],
+     "say": "The first-derivative test: a change from plus to minus means a local maximum, minus to plus means a local minimum, and no change of sign means no extremum."
+    },
+    {
+     "kind": "graph",
+     "fn": "x-sin(x)",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      11
+     ],
+     "show": [
+      "tangent 6.2832",
+      "point 6.2832"
+     ],
+     "label": "y = x − sin x",
+     "say": "The function x minus sine x has derivative one minus cosine x, never negative. It is zero only at isolated points such as two pi, so the function is strictly increasing."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "g(x)=x-\\sin x,\\quad g(0)=0",
+      "g'(x)=1-\\cos x\\ge0",
+      "g(x)>g(0)=0\\ \\text{for }x>0",
+      "\\sin x<x\\ \\text{for }x>0"
+     ],
+     "say": "Because g starts at zero and is strictly increasing, it is positive for every positive x. That proves sine x is less than x for all positive x."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2/(x-1)",
+     "x": [
+      -3,
+      5
+     ],
+     "y": [
+      -10,
+      12
+     ],
+     "show": [
+      "asymptote x=1",
+      "point 0",
+      "point 2"
+     ],
+     "label": "y = x²/(x − 1)",
+     "say": "The function x squared over x minus one is undefined at x equals one. It has a local maximum of zero at the origin and a local minimum of four at x equals two."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$f'>0$ on an interval",
+      "items": [
+       "strictly increasing",
+       "proof: MVT on any two points"
+      ]
+     },
+     "right": {
+      "title": "$f'<0$ on an interval",
+      "items": [
+       "strictly decreasing",
+       "never combine intervals across a gap"
+      ]
+     },
+     "say": "Positive derivative on an interval gives an increasing function, negative gives decreasing. Both conclusions need a genuine interval, never a union of pieces separated by a gap."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-5",
+   "title": "How a graph bends",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Concavity",
+     "sub": "Inflection points and the second-derivative test",
+     "say": "The first derivative tells us whether a graph rises or falls. The second derivative tells us how it bends: upwards like a bowl or downwards like an arch."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$f''>0$",
+      "items": [
+       "concave up",
+       "$f'$ increasing",
+       "lies above its tangents"
+      ]
+     },
+     "right": {
+      "title": "$f''<0$",
+      "items": [
+       "concave down",
+       "$f'$ decreasing",
+       "lies below its tangents"
+      ]
+     },
+     "say": "Positive second derivative means the slope is increasing and the graph is concave up. Negative second derivative means the slope is decreasing and the graph is concave down."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -2,
+      3
+     ],
+     "y": [
+      -2,
+      6
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "y = x²",
+     "say": "A concave up graph like y equals x squared lies above all of its tangent lines. Here the tangent at x equals one stays below the curve on both sides."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-3*x^2-9*x+5",
+     "x": [
+      -3,
+      5
+     ],
+     "y": [
+      -25,
+      15
+     ],
+     "show": [
+      "point -1",
+      "point 1",
+      "point 3"
+     ],
+     "label": "y = x³ − 3x² − 9x + 5",
+     "say": "This cubic has a local maximum at x equals minus one, a local minimum at x equals three, and an inflection point exactly halfway, at x equals one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f'(x)=3(x-3)(x+1)",
+      "f''(x)=6x-6",
+      "f''(-1)=-12<0\\ \\Rightarrow\\ \\text{local max } 10",
+      "f''(3)=12>0\\ \\Rightarrow\\ \\text{local min } {-22}"
+     ],
+     "say": "The second-derivative test: at minus one the second derivative is negative, a maximum of ten; at three it is positive, a minimum of minus twenty two."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^4",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -0.3,
+      3
+     ],
+     "show": [
+      "tangent 0",
+      "point 0"
+     ],
+     "label": "y = x⁴",
+     "say": "For x to the fourth the second derivative is zero at the origin, but the graph is concave up on both sides. There is no inflection point there, only a minimum."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2)",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -0.1,
+      1.2
+     ],
+     "show": [
+      "point -0.7071",
+      "point 0.7071"
+     ],
+     "label": "y = e^(−x²)",
+     "say": "The bell curve e to the minus x squared bends downwards in the middle and upwards in the tails. Its inflection points are at plus and minus one over root two."
+    },
+    {
+     "kind": "graph",
+     "fn": "1000/(1+9*exp(-x))",
+     "x": [
+      0,
+      8
+     ],
+     "y": [
+      0,
+      1100
+     ],
+     "show": [
+      "tangent 2.1972",
+      "point 2.1972"
+     ],
+     "label": "P = 1000/(1 + 9e⁻ᵗ)",
+     "say": "This logistic curve rises slowly, then steeply, then levels off towards one thousand. Its steepest tangent is at the inflection point, at time ln nine, when the population is five hundred."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P'=P\\left(1-\\frac{P}{1000}\\right)",
+      "P''=P'\\left(1-\\frac{2P}{1000}\\right)",
+      "P''=0\\iff P=500\\iff t=\\ln9",
+      "P'_{\\max}=500\\cdot\\tfrac12=250"
+     ],
+     "say": "The second derivative changes sign when the population is five hundred, at time ln nine. There the growth rate peaks at two hundred and fifty per hour."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f'(c)=0,\\ f''(c)>0$: local minimum",
+      "$f'(c)=0,\\ f''(c)<0$: local maximum",
+      "$f''(c)=0$: inconclusive, use the first-derivative test"
+     ],
+     "say": "The second-derivative test in one line each: positive gives a minimum, negative gives a maximum, and zero tells you nothing, so fall back on the first-derivative test."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Compute and factorise $f''$",
+      "Find where $f''=0$ or is undefined",
+      "Check the sign of $f''$ on each side",
+      "Inflection only where the sign changes"
+     ],
+     "say": "To find inflection points, locate where the second derivative is zero or undefined, then check that its sign really changes. A zero alone is not enough."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-6",
+   "title": "Sketching a curve from its derivatives",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Curve sketching",
+     "sub": "From signs and limits to a picture",
+     "say": "A sketch is a summary of calculations. In this film we read a whole graph from its first derivative, its second derivative and its limits."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Domain and intercepts",
+      "Symmetry",
+      "Asymptotes from limits",
+      "Sign of f': rises, falls, extrema",
+      "Sign of f'': concavity, inflection",
+      "Plot key points and join"
+     ],
+     "say": "The checklist has six steps: domain and intercepts, symmetry, asymptotes from limits, the sign of the first derivative, the sign of the second derivative, and finally plotting."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x)=x^3-3x^2=x^2(x-3)",
+      "f'(x)=3x^2-6x=3x(x-2)",
+      "f''(x)=6x-6"
+     ],
+     "say": "Take f of x equals x cubed minus three x squared. Factorising gives the intercepts zero and three; the derivative is three x times x minus two, and the second derivative is six x minus six."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-3*x^2",
+     "x": [
+      -1.5,
+      3.5
+     ],
+     "y": [
+      -6,
+      3
+     ],
+     "show": [
+      "point 0",
+      "point 2"
+     ],
+     "label": "y = x³ − 3x²",
+     "say": "The derivative is zero at x equals zero and x equals two. The marked points are the local maximum at the origin and the local minimum at two, where the value is minus four."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-3*x^2",
+     "x": [
+      -1.5,
+      3.5
+     ],
+     "y": [
+      -6,
+      3
+     ],
+     "show": [
+      "tangent 1",
+      "point 1"
+     ],
+     "label": "inflection at (1, −2)",
+     "say": "At x equals one the second derivative changes sign. The tangent there has slope minus three, and the curve crosses it, bending down on the left and up on the right."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "x < 1",
+      "items": [
+       "f'' < 0",
+       "concave down",
+       "local max (0, 0)"
+      ]
+     },
+     "right": {
+      "title": "x > 1",
+      "items": [
+       "f'' > 0",
+       "concave up",
+       "local min (2, −4)"
+      ]
+     },
+     "say": "To the left of one the curve is concave down and holds the local maximum; to the right it is concave up and holds the local minimum."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{x^2}{x-1}=x+1+\\frac{1}{x-1}",
+      "f'(x)=\\frac{x(x-2)}{(x-1)^2}",
+      "f''(x)=\\frac{2}{(x-1)^3}"
+     ],
+     "say": "Now a rational function, x squared over x minus one. Division gives x plus one plus a small remainder; the derivatives give turning points at zero and two and no inflection."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2/(x-1); x+1",
+     "x": [
+      -4,
+      5
+     ],
+     "y": [
+      -8,
+      10
+     ],
+     "show": [
+      "asymptote x=1",
+      "point 0",
+      "point 2"
+     ],
+     "label": "y = x²/(x − 1) and y = x + 1",
+     "say": "The graph has the vertical asymptote x equals one and the oblique asymptote y equals x plus one. The local maximum at zero is lower than the local minimum at two, where the value is four."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/(x^2+1)",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -0.8,
+      0.8
+     ],
+     "show": [
+      "point -1",
+      "point 1",
+      "point 0"
+     ],
+     "label": "y = x/(x² + 1)",
+     "say": "For x over x squared plus one, the maximum is one half at x equals one and the minimum is minus one half at minus one. The curve crosses its horizontal asymptote at the origin."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Every feature is backed by a sign or a limit",
+      "Asymptotes come from limits",
+      "Extrema from the sign of f', inflections from the sign of f''",
+      "Check that all the pieces agree"
+     ],
+     "say": "To sum up: back every feature with a sign or a limit, find asymptotes from limits, extrema and inflections from the derivatives, and check that everything agrees."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-7",
+   "title": "Optimisation: set up, solve, prove",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Optimisation",
+     "sub": "Best values, proved best",
+     "say": "Optimisation asks for the largest or smallest value of a quantity. The calculus is quick; the skill is setting up one function on an interval and proving the answer is best."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw and label",
+      "Write the objective",
+      "Use the constraint: one variable",
+      "Find the feasible domain",
+      "Find critical points",
+      "Justify and answer"
+     ],
+     "say": "The method in six steps: draw and label, write the objective, use the constraint to reach one variable, find the domain, find critical points, then justify and answer the question."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V(x)=x(24-2x)(15-2x)",
+      "=4x^3-78x^2+360x,\\quad 0\\le x\\le 7.5"
+     ],
+     "say": "A box is folded from a 24 by 15 centimetre card after cutting x centimetre squares from the corners. Its volume is x times twenty four minus two x times fifteen minus two x."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(24-2*x)*(15-2*x)",
+     "x": [
+      0,
+      7.5
+     ],
+     "y": [
+      0,
+      550
+     ],
+     "show": [
+      "tangent 3",
+      "point 3"
+     ],
+     "label": "V(x)",
+     "say": "Here is the volume on the interval from zero to seven and a half. The tangent at x equals three is horizontal, and that point is the highest: 486 cubic centimetres."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V'(x)=12x^2-156x+360",
+      "=12(x-3)(x-10)",
+      "x=10\\ \\text{is outside}\\ [0,7.5]",
+      "V(0)=V(7.5)=0,\\quad V(3)=486"
+     ],
+     "say": "The derivative factorises as twelve times x minus three times x minus ten. Ten is outside the domain, and comparing with the endpoints, where the volume is zero, confirms the maximum at three."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "S(r)=2\\pi r^2+\\frac{1000}{r},\\quad r>0",
+      "S'(r)=4\\pi r-\\frac{1000}{r^2}=0",
+      "r^3=\\frac{250}{\\pi},\\quad h=2r"
+     ],
+     "say": "A closed can holding 500 cubic centimetres has surface area two pi r squared plus a thousand over r. Setting the derivative to zero gives r cubed equals 250 over pi, and height equals diameter."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*pi*x^2+1000/x",
+     "x": [
+      1,
+      10
+     ],
+     "y": [
+      0,
+      900
+     ],
+     "show": [
+      "point 4.3013"
+     ],
+     "label": "S(r)",
+     "say": "The surface area blows up for very thin cans and for very wide ones. On this open interval there is a single critical point near r equals 4.3, and it is the minimum."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Closed interval",
+      "items": [
+       "compare critical points and endpoints",
+       "existence from the Extreme Value Theorem"
+      ]
+     },
+     "right": {
+      "title": "Open interval",
+      "items": [
+       "sign of f' on each side",
+       "concave on the whole domain",
+       "single critical point theorem"
+      ]
+     },
+     "say": "On a closed interval, compare the critical points with the endpoints. On an open interval, use the sign of the derivative, concavity on the whole domain, or the single critical point theorem."
+    },
+    {
+     "kind": "graph",
+     "fn": "2/sin(x)+2/cos(x)",
+     "x": [
+      0.25,
+      1.32
+     ],
+     "y": [
+      4,
+      12
+     ],
+     "show": [
+      "tangent 0.785",
+      "point 0.785"
+     ],
+     "label": "L(θ) = 2/sin θ + 2/cos θ",
+     "say": "A ladder over a two metre fence, two metres from a wall, has length two over sine theta plus two over cos theta. The horizontal tangent at pi over four marks the shortest ladder."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L\\left(\\tfrac\\pi4\\right)=\\frac{2}{1/\\sqrt2}+\\frac{2}{1/\\sqrt2}",
+      "=4\\sqrt2\\approx5.66"
+     ],
+     "say": "At pi over four each part of the ladder has length two root two, so the shortest ladder is four root two, about 5.66 metres."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-8",
+   "title": "Optimisation in economics and physics",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Optimisation II",
+     "sub": "Marginal cost, least time, best orders",
+     "say": "The same calculus decides how much a firm should produce, where a cable should cross a river, and why light bends as it enters glass."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "R(x)=x\\,p(x)=50x-0.01x^2",
+      "C(x)=1600+10x+0.01x^2",
+      "P(x)=40x-0.02x^2-1600"
+     ],
+     "say": "A firm sells x units at fifty minus a hundredth of x pounds each, with cost 1600 plus ten x plus a hundredth of x squared. Profit is revenue minus cost."
+    },
+    {
+     "kind": "graph",
+     "fn": "40*x-0.02*x^2-1600",
+     "x": [
+      0,
+      2000
+     ],
+     "y": [
+      -2000,
+      20000
+     ],
+     "show": [
+      "tangent 1000",
+      "point 1000"
+     ],
+     "label": "P(x)",
+     "say": "The profit curve is a downward parabola. Its tangent is horizontal at one thousand units, where the profit reaches its maximum of 18,400 pounds a week."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P'(x)=0\\iff R'(x)=C'(x)",
+      "R'(1000)=50-20=30",
+      "C'(1000)=10+20=30"
+     ],
+     "say": "Setting the derivative of profit to zero means marginal revenue equals marginal cost. At one thousand units both equal thirty pounds, so one more unit would add nothing."
+    },
+    {
+     "kind": "graph",
+     "fn": "1600/x+10+0.01*x",
+     "x": [
+      50,
+      1500
+     ],
+     "y": [
+      0,
+      60
+     ],
+     "show": [
+      "point 400"
+     ],
+     "label": "average cost c(x)",
+     "say": "Average cost per unit falls at first as the fixed cost is shared out, then rises. Its lowest point is at four hundred units, eighteen pounds each, where marginal cost equals average cost."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T(x)=\\frac{\\sqrt{a^2+x^2}}{v_1}+\\frac{\\sqrt{b^2+(d-x)^2}}{v_2}",
+      "T'(x)=\\frac{\\sin\\theta_1}{v_1}-\\frac{\\sin\\theta_2}{v_2}",
+      "\\frac{\\sin\\theta_1}{v_1}=\\frac{\\sin\\theta_2}{v_2}"
+     ],
+     "say": "Light crossing into a slower medium takes time T of x. Its derivative is sine theta one over v one minus sine theta two over v two; setting it to zero gives Snell's law."
+    },
+    {
+     "kind": "graph",
+     "fn": "50*sqrt(90000+x^2)+30*(1000-x)",
+     "x": [
+      0,
+      1000
+     ],
+     "y": [
+      40000,
+      54000
+     ],
+     "show": [
+      "tangent 225",
+      "point 225"
+     ],
+     "label": "cable cost C(x)",
+     "say": "For the river cable, the cost is fifty pounds per metre under water and thirty on land. The minimum is at 225 metres downstream, costing 42,000 pounds."
+    },
+    {
+     "kind": "graph",
+     "fn": "9000/x+x",
+     "x": [
+      40,
+      150
+     ],
+     "y": [
+      180,
+      280
+     ],
+     "show": [
+      "point 90"
+     ],
+     "label": "trip cost K(v)",
+     "say": "For the lorry, the trip cost nine thousand over v plus v would be least near ninety five kilometres per hour, but the limit is ninety, so the best feasible speed is the endpoint, ninety."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A(q)=\\frac{KD}{q}+\\frac{hq}{2}",
+      "q^*=\\sqrt{\\frac{2KD}{h}}",
+      "\\frac{KD}{q^*}=\\frac{hq^*}{2}"
+     ],
+     "say": "A shop balancing ordering costs against storage costs minimises K D over q plus h q over two. The best order size is the square root of two K D over h, where the two costs are equal."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Profit: marginal revenue = marginal cost",
+      "Average cost: least where marginal = average",
+      "Light: Snell's law from least time",
+      "Stock: the economic order quantity",
+      "Constraints can put the optimum at an endpoint"
+     ],
+     "say": "Each application gives a condition worth remembering: marginal revenue equals marginal cost, marginal equals average, Snell's law, and the order quantity. Constraints can push the answer to an endpoint."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-9",
+   "title": "L'Hôpital's rule",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "L'Hôpital's rule",
+     "sub": "Comparing how fast things vanish",
+     "say": "When the top and bottom of a fraction both tend to zero, the limit depends on how fast each one goes. Derivatives measure exactly that."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(x)-1; x",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1.8
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "label": "y = eˣ − 1 and y = x",
+     "say": "Near zero, e to the x minus one and x both pass through the origin. The tangent to the first curve at zero is the line y equals x itself, so their ratio tends to one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{f(x)}{g(x)}=\\frac{f(x)-f(a)}{g(x)-g(a)}",
+      "\\approx\\frac{f'(a)(x-a)}{g'(a)(x-a)}=\\frac{f'(a)}{g'(a)}"
+     ],
+     "say": "If both functions vanish at a, each is close to its tangent line, so the ratio of their heights is close to the ratio of their slopes."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "form $\\frac00$ or $\\frac\\infty\\infty$",
+      "$f$ and $g$ differentiable near $a$",
+      "$g'(x)\\ne0$ near $a$",
+      "$\\lim\\frac{f'}{g'}$ exists, or is $\\pm\\infty$"
+     ],
+     "say": "The rule needs four things: the form zero over zero or infinity over infinity, differentiability near a, a non-zero derivative of the denominator, and a limit for the derivative ratio."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "h(x)=(f(b)-f(a))\\,g(x)-(g(b)-g(a))\\,f(x)",
+      "h(a)=h(b)",
+      "h'(c)=0\\ \\Rightarrow\\ \\frac{f(b)-f(a)}{g(b)-g(a)}=\\frac{f'(c)}{g'(c)}"
+     ],
+     "say": "The proof rests on Cauchy's mean value theorem. The function h takes equal values at a and b, so Rolle's theorem gives a point c where h prime vanishes."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{f(x)}{g(x)}=\\frac{f'(c_x)}{g'(c_x)},\\quad a<c_x<x",
+      "x\\to a^+\\ \\Rightarrow\\ c_x\\to a^+",
+      "\\frac{f(x)}{g(x)}\\to L"
+     ],
+     "say": "On the interval from a to x, Cauchy's theorem turns the ratio of functions into a ratio of derivatives at a point squeezed between a and x. As x approaches a, so does that point."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x-sin(x))/x^3",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      0,
+      0.2
+     ],
+     "show": [
+      "hole 0"
+     ],
+     "label": "(x − sin x)/x³",
+     "say": "The graph of x minus sine x over x cubed is undefined at zero, shown by the hole, but its height near zero approaches one sixth."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lim_{x\\to0}\\frac{x-\\sin x}{x^3}\\overset{0/0}{=}\\lim_{x\\to0}\\frac{1-\\cos x}{3x^2}",
+      "\\overset{0/0}{=}\\lim_{x\\to0}\\frac{\\sin x}{6x}",
+      "=\\frac16"
+     ],
+     "say": "Applying the rule, and checking the form each time, turns x minus sine x over x cubed into one minus cos x over three x squared, then sine x over six x, which tends to one sixth."
+    },
+    {
+     "kind": "graph",
+     "fn": "ln(x)/sqrt(x)",
+     "x": [
+      0.5,
+      60
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "show": [
+      "point 7.389"
+     ],
+     "label": "ln x / √x",
+     "say": "Logarithm over square root rises to its maximum, two over e, at x equals e squared, then slowly decays. The rule confirms that the limit at infinity is zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x+sin(x))/x",
+     "x": [
+      1,
+      40
+     ],
+     "y": [
+      0,
+      2
+     ],
+     "label": "(x + sin x)/x",
+     "say": "The ratio x plus sine x over x settles down to one, yet the derivative ratio, one plus cos x, keeps oscillating. The rule gives no answer here: it is sufficient, not necessary."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Check the form before every use",
+      "Differentiate top and bottom separately",
+      "Simplify between applications",
+      "no limit of $\\frac{f'}{g'}$ does not mean no limit of $\\frac fg$"
+     ],
+     "say": "Remember: check the form every time, differentiate top and bottom separately rather than using the quotient rule, simplify between steps, and never conclude too much when the rule fails."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-10",
+   "title": "Indeterminate forms and rates of growth",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Indeterminate forms",
+     "sub": "Products, differences, powers, and who wins",
+     "say": "Products, differences and powers can be just as indeterminate as quotients. In this film we turn them into quotients, and then compare how fast functions grow."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$0\\cdot\\infty$",
+      "$\\infty-\\infty$",
+      "$1^\\infty$",
+      "$0^0$",
+      "$\\infty^0$"
+     ],
+     "say": "Besides zero over zero and infinity over infinity there are five more indeterminate forms: zero times infinity, infinity minus infinity, one to the infinity, zero to the zero, and infinity to the zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*ln(x)",
+     "x": [
+      0.001,
+      1.5
+     ],
+     "y": [
+      -0.5,
+      0.7
+     ],
+     "show": [
+      "point 0.3679"
+     ],
+     "label": "y = x ln x",
+     "say": "The product x times log x is zero times infinity near zero. The graph dips to its minimum, minus one over e, at x equals one over e, and approaches zero as x shrinks to zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x\\ln x=\\frac{\\ln x}{1/x}",
+      "\\overset{\\infty/\\infty}{\\to}\\ \\frac{1/x}{-1/x^2}=-x\\to0"
+     ],
+     "say": "Rewriting x log x as log x over one over x gives an infinity over infinity form. The rule reduces it to minus x, which tends to zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=\\left(1+\\frac3x\\right)^x",
+      "\\ln y=\\frac{\\ln(1+3/x)}{1/x}\\to3",
+      "y\\to e^3"
+     ],
+     "say": "For one to the infinity, take logarithms. Log y is a zero over zero form tending to three, so y itself tends to e cubed, about twenty point one."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1+1/x)^x; exp(1)",
+     "x": [
+      0.5,
+      30
+     ],
+     "y": [
+      1.5,
+      3
+     ],
+     "label": "(1 + 1/x)ˣ and y = e",
+     "say": "Here one plus one over x, all to the power x, climbs steadily towards the horizontal line at height e, about 2.718, without ever reaching it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{1}{\\sin^2x}-\\frac1{x^2}=\\frac{x-\\sin x}{x^3}\\cdot\\frac{x+\\sin x}{x}\\cdot\\frac{x^2}{\\sin^2x}",
+      "\\to\\frac16\\cdot2\\cdot1=\\frac13"
+     ],
+     "say": "Infinity minus infinity: combine the fractions, factor the difference of squares, and split into three standard limits, one sixth, two and one. The answer is one third."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3; exp(x)",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      250
+     ],
+     "label": "y = x³ and y = eˣ",
+     "say": "Compare x cubed with e to the x. The exponential starts ahead, x cubed overtakes it near 1.86, and the exponential takes the lead for good near 4.54."
+    },
+    {
+     "kind": "graph",
+     "fn": "ln(x); sqrt(x)",
+     "x": [
+      0.5,
+      100
+     ],
+     "y": [
+      -1,
+      10
+     ],
+     "label": "y = ln x and y = √x",
+     "say": "Logarithm against square root: both grow without bound, but the square root pulls further and further ahead. Every positive power eventually beats every power of the logarithm."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$(\\ln x)^q\\ll x^p\\ll a^x\\ll x^x$",
+      "$0^\\infty$ and $\\infty^\\infty$ are not indeterminate",
+      "find $\\lim\\ln y$, then exponentiate"
+     ],
+     "say": "The hierarchy: powers of logarithms lose to powers, powers lose to exponentials, and exponentials lose to x to the x. When you use logarithms, always exponentiate at the end."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-11",
+   "title": "Newton's method: riding tangents to a root",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Newton's method",
+     "sub": "Follow the tangent line down to the axis",
+     "say": "Most equations cannot be solved by algebra. Newton's method finds a root by repeatedly replacing the curve with its tangent line and solving that easy equation instead."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2-2",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      -3,
+      4
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "y = x² − 2",
+     "say": "Here is y equals x squared minus two. Its positive root is the square root of two. We start with the guess x equals one, marked on the curve."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2-2",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      -3,
+      4
+     ],
+     "show": [
+      "point 1",
+      "tangent 1"
+     ],
+     "label": "tangent at x = 1",
+     "say": "The tangent at x equals one has slope two and passes through the point one, minus one. It crosses the x axis at one and a half, our next guess."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2-2",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      -3,
+      4
+     ],
+     "show": [
+      "point 1.5",
+      "tangent 1.5"
+     ],
+     "label": "tangent at x = 1.5",
+     "say": "From one and a half we draw a new tangent. It meets the axis at about one point four one six seven, already very close to the root."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L(x)=f(x_n)+f'(x_n)(x-x_n)",
+      "0=f(x_n)+f'(x_n)(x_{n+1}-x_n)",
+      "x_{n+1}=x_n-\\frac{f(x_n)}{f'(x_n)}"
+     ],
+     "say": "In general, set the tangent line equal to zero and solve. The next guess is the current guess minus the function value divided by the slope."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x_{n+1}=\\tfrac12\\left(x_n+\\frac{2}{x_n}\\right)",
+      "x_1=1.5",
+      "x_2\\approx1.4166667",
+      "x_3\\approx1.4142157",
+      "x_4\\approx1.41421356237"
+     ],
+     "say": "For the square root of two the rule becomes: average the guess with two divided by the guess. The number of correct digits roughly doubles at every step."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(x)-x",
+     "x": [
+      -0.5,
+      2
+     ],
+     "y": [
+      -2.5,
+      1.5
+     ],
+     "show": [
+      "point 1",
+      "tangent 1"
+     ],
+     "label": "y = cos x − x",
+     "say": "To solve cos x equals x, look for the root of cos x minus x. The tangent at x equals one crosses the axis near zero point seven five."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x_{n+1}-r=\\frac{f''(\\xi)}{2f'(x_n)}(x_n-r)^2",
+      "\\lvert e_{n+1}\\rvert\\le\\frac{M}{2m}\\,e_n^2"
+     ],
+     "say": "Rolle's theorem gives this error formula. Near a simple root each new error is at most a constant times the square of the previous one: quadratic convergence."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3-5*x",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -8,
+      8
+     ],
+     "show": [
+      "tangent 1",
+      "tangent -1"
+     ],
+     "label": "y = x³ − 5x",
+     "say": "The method can fail. For x cubed minus five x, the tangent at one meets the axis at minus one, and the tangent at minus one leads back to one: a cycle."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Horizontal tangent: the step divides by zero",
+      "Overshooting: arctan x from a start of 1.5 explodes",
+      "Cycling: x³ − 5x from a start of 1",
+      "Double root: the error only halves each step"
+     ],
+     "say": "Other failures: a horizontal tangent stops the method, a shallow tangent can overshoot wildly, and at a double root the error only halves at each step."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Bisection",
+      "items": [
+       "needs only a sign change",
+       "always converges",
+       "error halves each step"
+      ]
+     },
+     "right": {
+      "title": "Newton",
+      "items": [
+       "needs f and f′",
+       "needs a good start",
+       "digits double each step"
+      ]
+     },
+     "say": "Compared with bisection, Newton's method needs the derivative and a good starting value, but it rewards you with quadratic instead of linear convergence."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-4-12",
+   "title": "Antiderivatives: from rates back to quantities",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Antiderivatives",
+     "sub": "Running differentiation backwards",
+     "say": "Given a rate of change, can we recover the quantity? An antiderivative of f is a function whose derivative is f, and finding one reverses differentiation."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; x^2+1; x^2-2",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -3,
+      7
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "label": "y = x² + C",
+     "say": "These three parabolas differ by constants, so they all have derivative two x. The tangent drawn on y equals x squared at x equals one has slope two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "H=G-F,\\quad H'=0",
+      "H(x_2)-H(x_1)=H'(c)(x_2-x_1)=0",
+      "G=F+C"
+     ],
+     "say": "Why only constants? Two antiderivatives differ by a function H with zero derivative, and the Mean Value Theorem forces H to be constant on an interval."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "xⁿ gives xⁿ⁺¹/(n+1), for n ≠ −1",
+      "1/x gives ln|x|",
+      "eˣ gives eˣ",
+      "cos x gives sin x; sin x gives −cos x",
+      "1/(1+x²) gives arctan x"
+     ],
+     "say": "Each differentiation rule, read backwards, gives an entry in the table of antiderivatives. Always check an answer by differentiating it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f'(x)=2e^x-3\\sin x",
+      "f(x)=2e^x+3\\cos x+C",
+      "f(0)=5+C=4\\ \\Rightarrow\\ C=-1",
+      "f(x)=2e^x+3\\cos x-1"
+     ],
+     "say": "An initial condition picks one member of the family. Antidifferentiate, then substitute x equals zero to find the constant: here C equals minus one."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^4-3*x^2+4*x+1",
+     "x": [
+      -2.2,
+      1.6
+     ],
+     "y": [
+      -8,
+      8
+     ],
+     "show": [
+      "point 0",
+      "point 1"
+     ],
+     "label": "y = x⁴ − 3x² + 4x + 1",
+     "say": "A second derivative needs two conditions. With f double prime equal to twelve x squared minus six, the solution through the points zero, one and one, three is this quartic."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "a(t)=-9.8",
+      "v(t)=15-9.8t",
+      "s(t)=20+15t-4.9t^2"
+     ],
+     "say": "For motion, antidifferentiate twice. A stone thrown up at fifteen metres per second from a twenty metre wall has this velocity and this height."
+    },
+    {
+     "kind": "graph",
+     "fn": "20+15*x-4.9*x^2",
+     "x": [
+      0,
+      4.5
+     ],
+     "y": [
+      -2,
+      35
+     ],
+     "show": [
+      "point 1.531"
+     ],
+     "label": "height s(t) in metres",
+     "say": "Here is the height against time. The highest point, about thirty one and a half metres, comes after about one point five three seconds, when the velocity is zero."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "On an interval",
+      "items": [
+       "all antiderivatives are F + C",
+       "one constant"
+      ]
+     },
+     "right": {
+      "title": "Across a gap",
+      "items": [
+       "for 1/x², −1/x + C₁ when x > 0",
+       "−1/x + C₂ when x < 0"
+      ]
+     },
+     "say": "On an interval all antiderivatives differ by one constant. On a domain with a gap, such as x not equal to zero, each piece gets its own constant."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*abs(x)/2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2.2,
+      2.2
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "label": "y = x|x|/2",
+     "say": "An antiderivative of the absolute value of x is x times its absolute value, over two. It is differentiable at zero, where its tangent is horizontal."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "F′ = f on an interval",
+      "all antiderivatives: F + C",
+      "one condition per constant",
+      "check by differentiating"
+     ],
+     "say": "Summary: reverse the derivative rules, add a constant, use the given conditions to find it, and always check your answer by differentiating."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-5-1",
+   "title": "Sigma notation and the area under a parabola",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The area problem",
+     "sub": "Rectangles, sums and a limit",
+     "say": "How much area lies under a curve? We approximate it with rectangles, add their areas using sigma notation, and then let the rectangles become thin."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sum_{i=1}^{5}i^2=1+4+9+16+25=55",
+      "\\sum_{i=1}^{n}i=\\frac{n(n+1)}{2}",
+      "\\sum_{i=1}^{n}i^2=\\frac{n(n+1)(2n+1)}{6}"
+     ],
+     "say": "Sigma notation packs a long sum into one symbol. Two formulas, for the sum of the first n integers and for the sum of their squares, will do most of our work."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Write S = 1 + 2 + … + n",
+      "Write it again backwards",
+      "Add: n pairs, each n + 1",
+      "So S = n(n + 1)/2"
+     ],
+     "say": "Gauss's trick: write the sum forwards and backwards, then add. There are n pairs, each adding to n plus one, so the sum is half of n times n plus one."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "riemann 0 1 4 right"
+     ],
+     "label": "y = x², right sum, n = 4",
+     "say": "Under y equals x squared from zero to one, four right-endpoint rectangles cover the region. Their total area is about zero point four seven, an overestimate."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "riemann 0 1 4 left"
+     ],
+     "label": "left sum, n = 4",
+     "say": "Left-endpoint rectangles sit inside the region instead. Their total is about zero point two two, an underestimate, because x squared is increasing here."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "riemann 0 1 16 right"
+     ],
+     "label": "right sum, n = 16",
+     "say": "With sixteen rectangles the right sum drops to about zero point three six five. The overshoot above the curve has become a thin staircase."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "R_n=\\sum_{i=1}^{n}\\left(\\frac in\\right)^2\\frac1n",
+      "=\\frac{1}{n^3}\\cdot\\frac{n(n+1)(2n+1)}{6}",
+      "=\\frac13+\\frac1{2n}+\\frac1{6n^2}\\ \\to\\ \\frac13"
+     ],
+     "say": "For n rectangles, the sum of squares formula gives the right sum exactly. As n grows the extra terms vanish, and the sums approach one third."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "area = 1/3",
+     "say": "The left sums approach one third from below and the right sums from above, so the shaded area is exactly one third, as Archimedes found long ago."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      8.5
+     ],
+     "show": [
+      "riemann 0 2 8 right"
+     ],
+     "label": "y = x³, right sum, n = 8",
+     "say": "The same method works for y equals x cubed from zero to two, using the formula for the sum of cubes. The right sums tend to exactly four."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "R_n-L_n=\\sum_{i=1}^{n}\\bigl(f(x_i)-f(x_{i-1})\\bigr)\\Delta x",
+      "=\\bigl(f(b)-f(a)\\bigr)\\frac{b-a}{n}"
+     ],
+     "say": "For an increasing function the gap between right and left sums telescopes to the total rise times the width, so it shrinks to zero like one over n."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "sigma notation and its rules",
+      "power sums and telescoping",
+      "left and right sums trap the area",
+      "area under x² on [0, 1] is 1/3"
+     ],
+     "say": "Summary: write sums with sigma, evaluate them with power sums or telescoping, trap the area between left and right sums, and take the limit."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-5-2",
+   "title": "From Riemann sums to the definite integral",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The definite integral",
+     "sub": "The limit of Riemann sums",
+     "say": "A Riemann sum allows unequal pieces and sample points anywhere in each piece. The definite integral is the number these sums approach when every piece becomes thin."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      4.2
+     ],
+     "show": [
+      "riemann 0 2 4 left"
+     ],
+     "label": "left endpoints, n = 4",
+     "say": "Here are four left-endpoint rectangles under y equals x squared from zero to two. Their total, one point seven five, underestimates the area."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      4.2
+     ],
+     "show": [
+      "riemann 0 2 4 mid"
+     ],
+     "label": "midpoints, n = 4",
+     "say": "Midpoint rectangles do much better. Their total is two point six two five, close to the true area of eight thirds."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      4.2
+     ],
+     "show": [
+      "riemann 0 2 4 right"
+     ],
+     "label": "right endpoints, n = 4",
+     "say": "Right endpoints overestimate, giving three point seven five. Different sample points give different sums, but as the pieces shrink they must all agree."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      4.2
+     ],
+     "show": [
+      "riemann 0 2 20 mid"
+     ],
+     "label": "midpoints, n = 20",
+     "say": "With twenty midpoint rectangles the sum is two point six six five, within two thousandths of eight thirds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_a^bf(x)\\,dx=\\lim_{\\lVert P\\rVert\\to0}\\sum_{i=1}^{n}f(x_i^*)\\,\\Delta x_i"
+     ],
+     "say": "The definite integral is the limit of Riemann sums as the widest piece shrinks to zero, and the limit must not depend on how the sample points are chosen."
+    },
+    {
+     "kind": "graph",
+     "fn": "3-2*x",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      -1.5,
+      3.5
+     ],
+     "show": [
+      "area 0 2"
+     ],
+     "label": "y = 3 − 2x",
+     "say": "For y equals three minus two x, the triangle above the axis has area two point two five and the small triangle below has area one quarter. The integral is their difference, two."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)",
+     "x": [
+      0,
+      6.2832
+     ],
+     "y": [
+      -1.3,
+      1.3
+     ],
+     "show": [
+      "area 0 6.2832"
+     ],
+     "label": "y = sin x",
+     "say": "The integral measures signed area. For sine over one full period the hump above the axis cancels the hump below, so the integral is zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x_i=1+\\frac{2i}{n},\\quad\\Delta x=\\frac2n",
+      "R_n=2+\\frac{4(n+1)}{n}+\\frac{4(n+1)(2n+1)}{3n^2}",
+      "\\int_1^3x^2\\,dx=2+4+\\frac83=\\frac{26}{3}"
+     ],
+     "say": "Because x squared is continuous, right sums with equal pieces are enough. Expanding the square and using the power sums gives twenty six thirds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sum_{i=1}^{n}\\frac{n}{n^2+i^2}=\\sum_{i=1}^{n}\\frac{1}{1+(i/n)^2}\\cdot\\frac1n",
+      "\\to\\int_0^1\\frac{dx}{1+x^2}"
+     ],
+     "say": "Read backwards, a limit of sums can be an integral in disguise. Pull out one over n as the width and spot the function evaluated at i over n."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Integrable",
+      "items": [
+       "continuous on [a, b]",
+       "monotone",
+       "bounded with finitely many jumps"
+      ]
+     },
+     "right": {
+      "title": "Not integrable",
+      "items": [
+       "unbounded, like 1/x near 0",
+       "the Dirichlet function"
+      ]
+     },
+     "say": "Continuous, monotone and piecewise continuous bounded functions are integrable. Unbounded functions never are, and the Dirichlet function is bounded but still fails."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-5-3",
+   "title": "Upper sums, lower sums and integrability",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Upper and lower sums",
+     "sub": "When can a function be integrated?",
+     "say": "Instead of choosing sample points, use the largest and smallest values of f on each piece. Every Riemann sum is trapped between the resulting upper and lower sums."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "riemann 0 1 5 right"
+     ],
+     "label": "upper sum, n = 5",
+     "say": "For the increasing function x squared, the largest value on each piece is at its right end, so these right rectangles form the upper sum, zero point four four."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "riemann 0 1 5 left"
+     ],
+     "label": "lower sum, n = 5",
+     "say": "The smallest value is at the left end, so the left rectangles form the lower sum, zero point two four. The true area must lie between the two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "U(f,P_n)-L(f,P_n)=\\frac{(n+1)(2n+1)-(n-1)(2n-1)}{6n^2}",
+      "=\\frac{6n}{6n^2}=\\frac1n"
+     ],
+     "say": "For n equal pieces the difference between the upper and lower sums is exactly one over n, which can be made as small as we like."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Add a point y inside one piece",
+      "The minimum on each half is at least the old minimum",
+      "So the lower sum rises or stays the same",
+      "Likewise the upper sum falls or stays the same"
+     ],
+     "say": "Refining a partition helps. On each half of a split piece the minimum can only be larger and the maximum only smaller, so the two sums move towards each other."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\underline{\\int_a^b}f=\\sup_PL(f,P)\\ \\le\\ \\inf_PU(f,P)=\\overline{\\int_a^b}f",
+      "\\text{integrable}\\iff\\forall\\varepsilon>0\\ \\exists P:\\ U(f,P)-L(f,P)<\\varepsilon"
+     ],
+     "say": "The lower integral is the best lower sum and the upper integral is the best upper sum. A function is integrable exactly when the gap can be made smaller than any epsilon."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x)",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "riemann 0 2 6 left"
+     ],
+     "label": "y = e^(−x), upper sum",
+     "say": "For a decreasing function like e to the minus x, the left rectangles give the upper sum. Monotone functions are always integrable, because the gap telescopes to the total drop times the width."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert x-y\\rvert<\\delta\\implies\\lvert f(x)-f(y)\\rvert<\\frac{\\varepsilon}{b-a}",
+      "M_i-m_i<\\frac{\\varepsilon}{b-a}",
+      "U-L<\\frac{\\varepsilon}{b-a}\\sum\\Delta x_i=\\varepsilon"
+     ],
+     "say": "For a continuous function on a closed interval, uniform continuity makes the oscillation on every thin piece small, so the upper and lower sums differ by less than epsilon."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "D(x) = 1 for rational x, 0 for irrational x",
+      "every piece contains both kinds of number",
+      "every upper sum is 1, every lower sum is 0",
+      "so D is not integrable"
+     ],
+     "say": "The Dirichlet function is one on rationals and zero on irrationals. Every piece contains both, so every upper sum is one and every lower sum is zero: it is not integrable."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Integrable",
+      "items": [
+       "monotone functions",
+       "continuous functions",
+       "Thomae's popcorn function"
+      ]
+     },
+     "right": {
+      "title": "Not integrable",
+      "items": [
+       "the Dirichlet function",
+       "x on rationals, 0 elsewhere"
+      ]
+     },
+     "say": "Even a function with infinitely many discontinuities can be integrable, like Thomae's popcorn function, but a function that oscillates wildly on every interval is not."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "L ≤ every Riemann sum ≤ U",
+      "refining raises L and lowers U",
+      "integrable when U − L can be made tiny",
+      "monotone and continuous functions qualify"
+     ],
+     "say": "Summary: lower sums rise and upper sums fall as partitions are refined. When they can be squeezed together, the function is integrable and the common value is the integral."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-5-4",
+   "title": "Building and bounding integrals",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Properties of the integral",
+     "sub": "Rules that build integrals and bound them",
+     "say": "Riemann sums define the integral, but nobody computes with them for long. A few rules let us combine known integrals and estimate ones we cannot compute."
+    },
+    {
+     "kind": "graph",
+     "fn": "3 - abs(x - 2)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "area 0 4"
+     ],
+     "label": "y = 3 − |x − 2|",
+     "say": "Here is a tent-shaped graph, three minus the distance from x to two, with the area under it from zero to four shaded. Linearity will compute it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^4\\bigl(3-\\lvert x-2\\rvert\\bigr)dx=\\int_0^4 3\\,dx-\\int_0^4\\lvert x-2\\rvert\\,dx",
+      "=12-4",
+      "=8"
+     ],
+     "say": "Split the integral into a constant part and an absolute value part. The constant gives a rectangle of area twelve; the absolute value gives two triangles of area two each. The answer is eight."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\int_a^b(\\alpha f+\\beta g)=\\alpha\\int_a^b f+\\beta\\int_a^b g$",
+      "$\\int_a^c f+\\int_c^b f=\\int_a^b f$",
+      "$\\int_b^a f=-\\int_a^b f$",
+      "$\\int_a^a f=0$"
+     ],
+     "say": "The exact rules: integrals respect sums and constant multiples, they add over adjoining intervals, reversing the limits changes the sign, and an interval of zero width gives zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x^2); 1 - x^2; 1",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y = e^(−x²)",
+     "say": "The curve e to the minus x squared is shaded from zero to one. It lies below the line y equals one and above the parabola one minus x squared, also drawn."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "1-x^2\\le e^{-x^2}\\le1\\quad\\text{on }[0,1]",
+      "\\int_0^1(1-x^2)\\,dx\\le\\int_0^1e^{-x^2}dx\\le\\int_0^1 1\\,dx",
+      "\\tfrac23\\le\\int_0^1e^{-x^2}dx\\le1"
+     ],
+     "say": "Comparison turns the inequality between the functions into an inequality between their integrals. So an integral with no formula is trapped between two thirds and one."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      1,
+      2
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "riemann 1 2 4 right"
+     ],
+     "label": "y = 1/x",
+     "say": "One over x decreases, so rectangles of width one quarter using right endpoints fit under the curve. Their total area, about 0.635, is a lower bound for the integral."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      1,
+      2
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "riemann 1 2 4 left"
+     ],
+     "label": "y = 1/x",
+     "say": "Using left endpoints instead, the rectangles stick out above the curve. Their total, about 0.760, is an upper bound. The true value, the natural log of two, is in between."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "f ≥ 0, integrable",
+      "items": [
+       "$\\int_a^b f\\ge0$",
+       "can equal 0 even if f(c) > 0 at one point"
+      ]
+     },
+     "right": {
+      "title": "f ≥ 0, continuous",
+      "items": [
+       "$f(c)>0\\implies\\int_a^b f>0$",
+       "$\\int_a^b f=0\\implies f\\equiv0$"
+      ]
+     },
+     "say": "For any integrable function, non-negative means a non-negative integral, and a single spike changes nothing. For a continuous function, one positive value forces a strictly positive integral."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1.2
+     ],
+     "y": [
+      0,
+      1.5
+     ],
+     "show": [
+      "area 0 1",
+      "point 0.5774"
+     ],
+     "label": "y = x²",
+     "say": "The area under x squared from zero to one is one third. At the marked point, c equals one over root three, the height is also one third: the mean value theorem for integrals."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Exact tools: linearity, additivity, reversal",
+      "Estimating tools: comparison, bounds, triangle inequality",
+      "Existence: $\\int_a^b f=f(c)(b-a)$ for continuous $f$",
+      "All inequalities need $a<b$"
+     ],
+     "say": "To sum up: exact rules rewrite integrals, comparison rules estimate them, and the mean value property guarantees an average height. Remember that every inequality needs the limits in increasing order."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-5-5",
+   "title": "The rate at which area grows",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Fundamental Theorem, part 1",
+     "sub": "Differentiating an accumulation function",
+     "say": "Let the right-hand end of an integral move, and the area becomes a function. The first part of the Fundamental Theorem tells us its derivative."
+    },
+    {
+     "kind": "graph",
+     "fn": "2 + sin(x)",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "area 0 2"
+     ],
+     "label": "y = 2 + sin x",
+     "say": "The curve two plus sine x, with the area shaded from zero up to x equals two. That shaded area is g of two, the area accumulated so far."
+    },
+    {
+     "kind": "graph",
+     "fn": "2 + sin(x)",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "area 0 4"
+     ],
+     "label": "y = 2 + sin x",
+     "say": "Move the right end to four and more area has built up. The accumulation function g records the shaded area for every position of the right end."
+    },
+    {
+     "kind": "graph",
+     "fn": "2 + sin(x)",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "area 2 2.3",
+      "point 2"
+     ],
+     "label": "y = 2 + sin x",
+     "say": "Now shade only a thin strip from two to two point three. Its area is almost a rectangle whose height is the value of the function at the marked point."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "g(x+h)-g(x)=\\int_x^{x+h}f(t)\\,dt",
+      "\\approx f(x)\\,h",
+      "\\frac{g(x+h)-g(x)}{h}\\to f(x)"
+     ],
+     "say": "The extra area when x increases by h is the integral over the thin strip. It is about f of x times h, so the difference quotient tends to f of x."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "On $[x,x+h]$, $f$ has a min $f(u_h)$ and max $f(v_h)$",
+      "$f(u_h)\\,h\\le\\int_x^{x+h}f\\le f(v_h)\\,h$",
+      "Divide by $h$",
+      "$u_h,v_h\\to x$, so both bounds $\\to f(x)$",
+      "Squeeze: the quotient tends to f(x)"
+     ],
+     "say": "The proof: on the strip, the extreme value theorem gives a smallest and largest height. They trap the difference quotient, and continuity makes both tend to f of x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}\\int_0^{x^3}e^{-t^2}\\,dt",
+      "=e^{-(x^3)^2}\\cdot3x^2",
+      "=3x^2e^{-x^6}"
+     ],
+     "say": "When the upper limit is x cubed, evaluate the integrand at x cubed and multiply by the derivative of x cubed. That is the chain rule at work."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}\\int_{v(x)}^{u(x)}f(t)\\,dt",
+      "=f\\bigl(u(x)\\bigr)u'(x)-f\\bigl(v(x)\\bigr)v'(x)"
+     ],
+     "say": "With both limits moving, the area gains at the top and loses at the bottom. The derivative is the top term minus the bottom term, each with its chain rule factor."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x^2 - 4)/(1 + x^2)",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -4.5,
+      1.5
+     ],
+     "show": [
+      "point -2",
+      "point 2"
+     ],
+     "label": "y = (x² − 4)/(1 + x²)",
+     "say": "This integrand is negative between the marked crossings at minus two and two, and positive outside. So its accumulation function has a local maximum at minus two and a local minimum at two."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x - 1 + abs(x - 1))/2",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      -0.5,
+      1.5
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "g(x) for a step integrand",
+     "say": "If the integrand jumps from zero to one at x equals one, the accumulation function stays at zero, then rises with slope one. It is continuous, with a corner at the marked point."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$f$ continuous $\\implies\\frac{d}{dx}\\int_a^x f(t)\\,dt=f(x)$",
+      "Chain rule factor for variable limits",
+      "Every continuous function has an antiderivative",
+      "Integrable only: g continuous, maybe not differentiable"
+     ],
+     "say": "To sum up: for continuous f, the accumulation function has derivative f. Variable limits bring in the chain rule, and every continuous function has an antiderivative."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-5-6",
+   "title": "Evaluating integrals with antiderivatives",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Fundamental Theorem, part 2",
+     "sub": "From Riemann sums to F(b) − F(a)",
+     "say": "The second part of the Fundamental Theorem turns the limit of a Riemann sum into the difference of two values of an antiderivative."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      1.2
+     ],
+     "y": [
+      0,
+      1.5
+     ],
+     "show": [
+      "riemann 0 1 10 right"
+     ],
+     "label": "y = x²",
+     "say": "Ten right-endpoint rectangles under x squared from zero to one have total area 0.385. Even with a hundred rectangles we would only reach 0.338."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^1x^2\\,dx=\\Bigl[\\tfrac{x^3}{3}\\Bigr]_0^1",
+      "=\\tfrac13-0",
+      "=\\tfrac13"
+     ],
+     "say": "With the antiderivative x cubed over three, the exact answer takes one line: evaluate at one, subtract the value at zero, and get one third."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F(b)-F(a)=\\sum_{i=1}^n\\bigl(F(x_i)-F(x_{i-1})\\bigr)",
+      "=\\sum_{i=1}^n F'(c_i)\\,\\Delta x_i",
+      "=\\sum_{i=1}^n f(c_i)\\,\\Delta x_i"
+     ],
+     "say": "Why it works: break the change in F into pieces over a partition. The mean value theorem writes each piece as f at some point times the width, so the total is a Riemann sum."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Any partition P of [a, b]",
+      "Telescope F(b) − F(a)",
+      "MVT: each piece is $f(c_i)\\Delta x_i$",
+      "So $L(f,P)\\le F(b)-F(a)\\le U(f,P)$",
+      "Integrable: the only such number is $\\int_a^b f$"
+     ],
+     "say": "The full argument: for every partition, the fixed number F of b minus F of a lies between the lower and upper sums. Integrability leaves only one such number, the integral."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)",
+     "x": [
+      0,
+      3.1416
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area 0 3.1416"
+     ],
+     "label": "y = sin x",
+     "say": "One arch of the sine curve, shaded from zero to pi. Its area looks hard to guess from the picture, but the theorem gives it exactly."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^\\pi\\sin x\\,dx=\\Bigl[-\\cos x\\Bigr]_0^\\pi",
+      "=-\\cos\\pi+\\cos0",
+      "=1+1=2"
+     ],
+     "say": "An antiderivative of sine is minus cosine. Evaluate at pi, subtract the value at zero, and the area of the arch is exactly two."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x^2 - 1)",
+     "x": [
+      -1,
+      2
+     ],
+     "y": [
+      0,
+      3.2
+     ],
+     "show": [
+      "area -1 2"
+     ],
+     "label": "y = |x² − 1|",
+     "say": "The absolute value folds the dip of x squared minus one above the axis. Splitting at one, the shaded area is four thirds plus four thirds, which is eight thirds."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x^2",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "show": [
+      "asymptote x=0"
+     ],
+     "label": "y = 1/x²",
+     "say": "One over x squared is positive everywhere and shoots up at the asymptote x equals zero. It is unbounded on minus one to one, so the theorem does not apply."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Bigl[-\\tfrac1x\\Bigr]_{-1}^{1}=-2",
+      "\\text{but }\\tfrac1{x^2}>0\\text{ on }[-1,1]\\setminus\\{0\\}",
+      "\\text{so this calculation is meaningless}"
+     ],
+     "say": "Blindly applying the formula gives minus two, an impossible answer for a positive integrand. The hypotheses failed: the integrand is not integrable and the antiderivative is not continuous."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1 + x^2)",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "riemann 0 1 8 right"
+     ],
+     "label": "y = 1/(1 + x²)",
+     "say": "These right-endpoint rectangles are the sum of n over n squared plus i squared, with eight terms. As n grows, the sums tend to the integral, which is pi over four."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\int_a^b f=F(b)-F(a)$ when $F'=f$",
+      "Needs f integrable and F continuous on [a, b]",
+      "Split where the integrand changes sign",
+      "Recognise limits of sums as integrals"
+     ],
+     "say": "To sum up: any antiderivative evaluates the integral, provided the integrand is integrable and the antiderivative is continuous on the whole closed interval."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-5-7",
+   "title": "Families of antiderivatives",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Indefinite integrals",
+     "sub": "Every antiderivative at once",
+     "say": "The indefinite integral of f stands for every antiderivative of f on an interval, written as one antiderivative plus an arbitrary constant C."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; x^2 + 1; x^2 - 1; x^2 + 2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -1.5,
+      6
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "label": "y = x² + C",
+     "say": "Four antiderivatives of two x: the parabola x squared and three vertical shifts of it. At each x they share the same slope; the tangent at one has slope two."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$\\int_a^b f(x)\\,dx$",
+      "items": [
+       "a number",
+       "x is a dummy variable",
+       "no constant"
+      ]
+     },
+     "right": {
+      "title": "$\\int f(x)\\,dx$",
+      "items": [
+       "a family of functions",
+       "x is a genuine variable",
+       "always + C"
+      ]
+     },
+     "say": "A definite integral is a number, and its x is only a dummy variable. An indefinite integral is a family of functions of x, so it always carries a constant."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\int x^n\\,dx=\\frac{x^{n+1}}{n+1}+C$, $n\\ne-1$",
+      "$\\int\\frac{dx}x=\\ln\\lvert x\\rvert+C$",
+      "$\\int a^x\\,dx=\\frac{a^x}{\\ln a}+C$",
+      "$\\int\\frac{dx}{1+x^2}=\\arctan x+C$"
+     ],
+     "say": "Every table entry is a derivative read backwards: the power rule except for minus one, the logarithm filling that gap, exponentials with any base, and the inverse tangent."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int\\frac{(x^2+1)^2}{x^2}\\,dx=\\int\\left(x^2+2+x^{-2}\\right)dx",
+      "=\\frac{x^3}3+2x-\\frac1x+C"
+     ],
+     "say": "There is no quotient rule for integrals, so do the algebra first. Expand the square, divide each term by x squared, then integrate term by term."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int\\tan^2x\\,dx=\\int\\left(\\sec^2x-1\\right)dx",
+      "=\\tan x-x+C"
+     ],
+     "say": "An identity turns tan squared into secant squared minus one, and both pieces are in the table. Differentiating tan x minus x gives back tan squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*abs(x)/2; abs(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2.2,
+      2.2
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "label": "y = x|x|/2",
+     "say": "The curve x times absolute x over two has a flat tangent at zero. It is an antiderivative of the V-shaped graph of absolute x, also drawn."
+    },
+    {
+     "kind": "graph",
+     "fn": "-1/x",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "show": [
+      "asymptote x=0"
+     ],
+     "label": "y = −1/x",
+     "say": "Minus one over x has two branches, separated by the asymptote at zero. Each branch can be shifted by its own constant, so this domain needs two constants."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F'(x)=\\tfrac1{x^2},\\quad F(1)=0,\\quad F(-1)=1",
+      "F(x)=1-\\tfrac1x\\quad(x>0)",
+      "F(x)=-\\tfrac1x\\quad(x<0)"
+     ],
+     "say": "Two conditions fix the two constants: one on the right branch and none on the left. The result is not minus one over x plus a single constant."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}\\bigl[(x-1)e^x\\bigr]=e^x+(x-1)e^x",
+      "=xe^x",
+      "\\text{so }\\int xe^x\\,dx=(x-1)e^x+C"
+     ],
+     "say": "Any claimed antiderivative can be checked by differentiating. Here the product rule confirms an integral that we cannot yet derive."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Antiderivatives on an interval differ by a constant",
+      "One constant per interval of the domain",
+      "Algebra and identities before integrating",
+      "Check by differentiating"
+     ],
+     "say": "To sum up: on an interval all antiderivatives differ by a constant, gaps in the domain allow more constants, and every answer can be checked by differentiating."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-6-1",
+   "title": "The chain rule in reverse",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Substitution",
+     "sub": "The chain rule run backwards",
+     "say": "Substitution is the chain rule read backwards. It integrates a composite function multiplied by the derivative of its inside."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dx}\\sin\\left(x^2\\right)=\\cos\\left(x^2\\right)\\cdot2x",
+      "\\int2x\\cos\\left(x^2\\right)dx=\\sin\\left(x^2\\right)+C"
+     ],
+     "say": "The chain rule says sine of x squared has derivative cos x squared times two x. Reading it backwards gives an integral that no table contains."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x^2); 2*x*cos(x^2)",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      -5,
+      5
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "label": "y = sin(x²)",
+     "say": "The antiderivative sine of x squared, with its tangent at one, and the integrand two x cos x squared. The slope of that tangent is the integrand at one, about 1.08."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Choose u, an inside function",
+      "Compute $du=g'(x)\\,dx$",
+      "Rewrite everything in u",
+      "Integrate in u",
+      "Substitute back and check"
+     ],
+     "say": "The method: choose the inside function as u, find du, rewrite the whole integral in u, integrate, then substitute back and check by differentiating."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=x^2+3,\\quad du=2x\\,dx",
+      "\\int2x\\left(x^2+3\\right)^5dx=\\int u^5\\,du",
+      "=\\frac{u^6}6+C=\\frac{\\left(x^2+3\\right)^6}6+C"
+     ],
+     "say": "With u equal to x squared plus three, the factor two x d x is exactly d u, and the integral collapses to the integral of u to the fifth."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=x^3+1,\\quad x^2\\,dx=\\tfrac13\\,du",
+      "\\int x^2\\sqrt{x^3+1}\\,dx=\\tfrac13\\int u^{1/2}du",
+      "=\\tfrac29\\left(x^3+1\\right)^{3/2}+C"
+     ],
+     "say": "Here d u is three x squared d x, so the integrand contains d u up to the constant one third. Constant factors can always be adjusted like this."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=\\cos x,\\quad du=-\\sin x\\,dx",
+      "\\int\\tan x\\,dx=\\int\\frac{-du}{u}",
+      "=-\\ln\\lvert\\cos x\\rvert+C=\\ln\\lvert\\sec x\\rvert+C"
+     ],
+     "say": "For tan x, write it as sine over cosine. The numerator is minus the derivative of the denominator, so the answer is minus the log of the absolute value of cosine."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=x-1,\\quad x=u+1,\\quad dx=du",
+      "\\int x\\sqrt{x-1}\\,dx=\\int(u+1)u^{1/2}du",
+      "=\\tfrac25(x-1)^{5/2}+\\tfrac23(x-1)^{3/2}+C"
+     ],
+     "say": "When a stray x is left over, express it in terms of u. With u equal to x minus one, x becomes u plus one, and the integral is a sum of powers."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$\\int xe^{x^2}dx$",
+      "items": [
+       "$u=x^2$, $x\\,dx=\\tfrac12du$",
+       "$=\\tfrac12e^{x^2}+C$"
+      ]
+     },
+     "right": {
+      "title": "$\\int e^{x^2}dx$",
+      "items": [
+       "no factor x to absorb du",
+       "no elementary antiderivative"
+      ]
+     },
+     "say": "Compare: with the factor x present, u equals x squared works at once. Without it, nothing can absorb d u, and in fact e to the x squared has no elementary antiderivative."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x^2 + 1) - 1; x/sqrt(x^2 + 1)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      -0.2,
+      3.5
+     ],
+     "show": [
+      "point 1.732"
+     ],
+     "label": "s(t) = √(t² + 1) − 1",
+     "say": "Time runs along the horizontal axis. The position curve reaches one at the marked time, root three. Below it, the velocity climbs towards one but never reaches it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int\\sin x\\cos x\\,dx=\\tfrac12\\sin^2x+C",
+      "=-\\tfrac12\\cos^2x+C",
+      "=-\\tfrac14\\cos2x+C"
+     ],
+     "say": "Different substitutions can give answers that look different. These three differ only by constants, so they describe the same family of antiderivatives."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Look for an inside function and its derivative",
+      "Constants adjust; leftover x must be rewritten",
+      "Substitute back to x",
+      "Check by differentiating"
+     ],
+     "say": "To sum up: find an inside function whose derivative is present, adjust constants, rewrite every x in terms of u, and always substitute back and check."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-6-2",
+   "title": "Substitution with limits, and symmetry",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Substitution with limits",
+     "sub": "Change the variable, change the bounds",
+     "say": "A substitution in a definite integral changes three things at once: the variable, the integrand and the limits. Then we finish without ever going back."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(x^2+1)^3",
+     "x": [
+      0,
+      2.2
+     ],
+     "y": [
+      -10,
+      260
+     ],
+     "show": [
+      "area 0 2"
+     ],
+     "label": "y = x(x^2+1)^3",
+     "say": "The shaded region lies under y equals x times x squared plus one, cubed, from x equals zero to x equals two. We will find its area with a substitution."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=x^2+1,\\qquad du=2x\\,dx",
+      "x=0\\;\\Rightarrow\\;u=1",
+      "x=2\\;\\Rightarrow\\;u=5"
+     ],
+     "say": "Let u be x squared plus one, so du is two x dx. When x is zero, u is one; when x is two, u is five. These are the new limits."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^2x(x^2+1)^3\\,dx=\\frac12\\int_1^5u^3\\,du",
+      "=\\frac12\\Big[\\frac{u^4}{4}\\Big]_1^5",
+      "=\\frac{625-1}{8}=78"
+     ],
+     "say": "The integral becomes one half the integral of u cubed from one to five. That is one eighth of six hundred and twenty-five minus one, which is seventy-eight."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3/2",
+     "x": [
+      0,
+      5.5
+     ],
+     "y": [
+      -5,
+      70
+     ],
+     "show": [
+      "area 1 5"
+     ],
+     "label": "\\tfrac12u^3",
+     "say": "Here is the new integrand, one half u cubed, with the new variable along the horizontal axis. Its shaded area from one to five is again exactly seventy-eight."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3*cos(x)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -4,
+      4
+     ],
+     "show": [
+      "area -2 2"
+     ],
+     "label": "y=x^3\\cos x",
+     "say": "An odd function, x cubed cos x. Each shaded piece on the right is matched by an upside-down copy on the left, so the signed areas cancel and the integral is zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -2.2,
+      2.2
+     ],
+     "y": [
+      -0.5,
+      5
+     ],
+     "show": [
+      "area -2 2"
+     ],
+     "label": "y=x^2",
+     "say": "An even function, x squared, is symmetric about the vertical axis. The shaded area from minus two to two is twice the area from zero to two, sixteen thirds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f\\text{ even}:\\ \\int_{-a}^af=2\\int_0^af",
+      "f\\text{ odd}:\\ \\int_{-a}^af=0",
+      "\\text{proof: } x=-u\\text{ on }[-a,0]"
+     ],
+     "say": "Both symmetry rules come from one substitution, x equals minus u, applied to the left half of the interval. They need the function to be continuous on the whole interval."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(sin(x))",
+     "x": [
+      0,
+      12.6
+     ],
+     "y": [
+      -0.3,
+      1.4
+     ],
+     "show": [
+      "area 0 12.566"
+     ],
+     "label": "y=\\lvert\\sin x\\rvert",
+     "say": "The absolute value of sin x repeats every pi. From zero to four pi there are four identical arches, each of area two, so the shaded total is eight."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "I=\\int_0^{\\pi/2}\\frac{\\sin^7x}{\\sin^7x+\\cos^7x}\\,dx",
+      "x\\mapsto\\tfrac\\pi2-x:\\quad I=\\int_0^{\\pi/2}\\frac{\\cos^7x}{\\cos^7x+\\sin^7x}\\,dx",
+      "2I=\\int_0^{\\pi/2}1\\,dx=\\frac\\pi2",
+      "I=\\frac\\pi4"
+     ],
+     "say": "Reflecting x to pi over two minus x swaps sine and cosine. Adding the two forms, the integrands sum to one, so twice the integral is pi over two."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Change the limits with the variable",
+      "Odd parts vanish on symmetric intervals",
+      "Every full period gives the same integral",
+      "Reflection: $x\\mapsto a+b-x$",
+      "Check continuity on the whole interval"
+     ],
+     "say": "To sum up: change the limits, discard odd parts on symmetric intervals, use periodicity and reflection, and always check that the integrand is continuous on the closed interval."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-6-3",
+   "title": "Logarithms and trigonometric integrals",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Logarithms from integrals",
+     "sub": "The missing power and its relatives",
+     "say": "The power rule fails for exactly one power, x to the minus one. Its antiderivative is the natural logarithm, and from it come many other integrals."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.2,
+      5
+     ],
+     "y": [
+      -0.5,
+      5
+     ],
+     "show": [
+      "area 1 2"
+     ],
+     "label": "y=\\frac1x",
+     "say": "The shaded region lies under y equals one over x between x equals one and x equals two. Its area is the natural logarithm of two, about zero point six nine three."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.2,
+      5
+     ],
+     "y": [
+      -0.5,
+      5
+     ],
+     "show": [
+      "area 2 4"
+     ],
+     "label": "y=\\frac1x",
+     "say": "Now the shaded region runs from two to four. The curve is half as tall but the interval is twice as wide, so this area is again exactly the logarithm of two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x>0:\\ \\frac{d}{dx}\\ln x=\\frac1x",
+      "x<0:\\ \\frac{d}{dx}\\ln(-x)=\\frac{-1}{-x}=\\frac1x",
+      "\\int\\frac{dx}{x}=\\ln\\lvert x\\rvert+C"
+     ],
+     "say": "For positive x the derivative of log x is one over x. For negative x the chain rule gives the same answer for log of minus x. Together: the integral is log of the absolute value."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      -5,
+      -0.2
+     ],
+     "y": [
+      -5,
+      0.5
+     ],
+     "show": [
+      "area -2.718 -1"
+     ],
+     "label": "y=\\frac1x,\\ x<0",
+     "say": "For negative x the curve lies below the axis. The shaded integral from minus e to minus one is negative: log of one minus log of e, which is minus one."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -6,
+      6
+     ],
+     "show": [
+      "asymptote x=0"
+     ],
+     "label": "y=\\frac1x",
+     "say": "The graph has a vertical asymptote at x equals zero. No integral of one over x may run across it; the area on either side of zero is infinite."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int\\frac{g'(x)}{g(x)}\\,dx=\\ln\\lvert g(x)\\rvert+C",
+      "\\int\\frac{x}{x^2+4}\\,dx=\\frac12\\ln(x^2+4)+C",
+      "\\int\\tan x\\,dx=-\\ln\\lvert\\cos x\\rvert+C"
+     ],
+     "say": "Whenever the numerator is the derivative of the denominator, the answer is a logarithm. That covers x over x squared plus four, and tangent, which is sine over cosine."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sec x=\\frac{\\sec^2x+\\sec x\\tan x}{\\sec x+\\tan x}",
+      "\\int\\sec x\\,dx=\\ln\\lvert\\sec x+\\tan x\\rvert+C"
+     ],
+     "say": "Multiplying secant by sec plus tan over itself makes the numerator the derivative of the denominator. So the integral of secant is log of sec x plus tan x."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/cos(x)",
+     "x": [
+      0,
+      1.2
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "area 0 0.785"
+     ],
+     "label": "y=\\sec x",
+     "say": "The shaded region under y equals sec x from zero to pi over four has area log of one plus root two, about zero point eight eight one."
+    },
+    {
+     "kind": "graph",
+     "fn": "2^x",
+     "x": [
+      -1,
+      3.5
+     ],
+     "y": [
+      -1,
+      12
+     ],
+     "show": [
+      "area 0 3"
+     ],
+     "label": "y=2^x",
+     "say": "The shaded area under two to the x, from zero to three, is seven divided by the natural log of two, a little more than ten."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\int\\frac{dx}{x}=\\ln\\lvert x\\rvert+C$ on intervals avoiding $0$",
+      "$\\int a^x\\,dx=\\frac{a^x}{\\ln a}+C$",
+      "$\\int\\tan x\\,dx=\\ln\\lvert\\sec x\\rvert+C$",
+      "$\\int\\sec x\\,dx=\\ln\\lvert\\sec x+\\tan x\\rvert+C$",
+      "Even powers: double angles; odd powers: save one factor"
+     ],
+     "say": "The table to remember: log of the absolute value for one over x, a divided by log a for exponentials, logarithms for tangent and secant, and double angles for powers of sine."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-6-4",
+   "title": "Angles from algebra",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Inverse trigonometric forms",
+     "sub": "When the antiderivative is an angle",
+     "say": "Some simple algebraic integrands have antiderivatives that are angles: arctangent and arcsine. Recognising these forms, after scaling or completing the square, is the skill of this lecture."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1+x^2)",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y=\\frac{1}{1+x^2}",
+     "say": "The curve y equals one over one plus x squared is a single smooth hump. The shaded area from zero to one equals arctan of one, which is pi over four."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "y=\\arctan x\\iff\\tan y=x,\\ \\lvert y\\rvert<\\tfrac\\pi2",
+      "\\sec^2y\\,\\frac{dy}{dx}=1",
+      "\\frac{dy}{dx}=\\frac{1}{1+\\tan^2y}=\\frac{1}{1+x^2}"
+     ],
+     "say": "If y is arctan x, then tan y equals x. Differentiating, sec squared y times dy by dx is one, and sec squared is one plus tan squared, which is one plus x squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "atan(x)",
+     "x": [
+      -6,
+      6
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "label": "y=\\arctan x",
+     "say": "Here is the antiderivative, arctan x. It rises through the origin and levels off towards pi over two, so the area under the hump from zero to any point never exceeds pi over two."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(1-x^2)",
+     "x": [
+      -0.99,
+      0.99
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "show": [
+      "area 0 0.5"
+     ],
+     "label": "y=\\frac{1}{\\sqrt{1-x^2}}",
+     "say": "The curve one over root one minus x squared shoots upwards near plus and minus one. The shaded area from zero to one half is arcsine of one half, which is pi over six."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sin y=x,\\quad \\lvert y\\rvert<\\tfrac\\pi2",
+      "\\cos y\\,\\frac{dy}{dx}=1",
+      "\\cos y=+\\sqrt{1-x^2}\\ \\text{ since }\\cos y>0",
+      "\\frac{d}{dx}\\arcsin x=\\frac{1}{\\sqrt{1-x^2}}"
+     ],
+     "say": "For arcsine, implicit differentiation gives one over cos y. Because y lies strictly between minus and plus pi over two, cos y is positive, so it equals the positive root of one minus x squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x^2+4x+13=(x+2)^2+9",
+      "\\int_{-2}^{1}\\frac{dx}{(x+2)^2+9}=\\frac13\\Big[\\arctan\\frac{x+2}{3}\\Big]_{-2}^{1}",
+      "=\\frac13\\cdot\\frac\\pi4=\\frac{\\pi}{12}"
+     ],
+     "say": "Completing the square turns x squared plus four x plus thirteen into x plus two, squared, plus nine. The integral is a third of an arctangent, and from minus two to one it equals pi over twelve."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(x^2+4*x+13)",
+     "x": [
+      -8,
+      4
+     ],
+     "y": [
+      -0.02,
+      0.13
+     ],
+     "show": [
+      "area -2 1"
+     ],
+     "label": "y=\\frac{1}{x^2+4x+13}",
+     "say": "The integrand is a hump centred at x equals minus two, with height one ninth. The shaded area from minus two to one is pi over twelve, about zero point two six."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{2x+5}{x^2+2x+5}=\\frac{2x+2}{x^2+2x+5}+\\frac{3}{(x+1)^2+4}",
+      "\\int=\\ln(x^2+2x+5)+\\frac32\\arctan\\frac{x+1}{2}+C"
+     ],
+     "say": "With a linear numerator, split off the derivative of the denominator. That part gives a logarithm; the constant left over gives an arctangent after completing the square."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{x^4(1-x)^4}{1+x^2}=x^6-4x^5+5x^4-4x^2+4-\\frac{4}{1+x^2}",
+      "\\int_0^1\\frac{x^4(1-x)^4}{1+x^2}\\,dx=\\frac{22}{7}-\\pi",
+      "\\text{integrand}>0\\ \\Rightarrow\\ \\pi<\\frac{22}{7}"
+     ],
+     "say": "A famous application: dividing out this positive integrand and integrating from zero to one leaves twenty-two sevenths minus pi. Since the integral is positive, pi is less than twenty-two sevenths."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\int\\frac{dx}{a^2+x^2}=\\frac1a\\arctan\\frac xa+C$",
+      "$\\int\\frac{dx}{\\sqrt{a^2-x^2}}=\\arcsin\\frac xa+C$",
+      "Complete the square first",
+      "Linear numerator: logarithm plus arctangent",
+      "Check by differentiating"
+     ],
+     "say": "Remember the two standard forms, note which one carries a factor one over a, complete the square when needed, split linear numerators, and check every answer by differentiating."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-6-5",
+   "title": "Area between curves",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Area between curves",
+     "sub": "Top minus bottom, right minus left",
+     "say": "The area between two curves is the integral of the gap between them. Sketch, find where they meet, decide which is on top, and integrate a height that is never negative."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; x^2",
+     "x": [
+      -0.2,
+      1.3
+     ],
+     "y": [
+      -0.2,
+      1.4
+     ],
+     "show": [
+      "point 0",
+      "point 1"
+     ],
+     "label": "y=x,\\ y=x^2",
+     "say": "The line y equals x and the parabola y equals x squared meet at the two marked points, x equals zero and x equals one. Between them the line lies above the parabola."
+    },
+    {
+     "kind": "graph",
+     "fn": "x - x^2",
+     "x": [
+      -0.2,
+      1.2
+     ],
+     "y": [
+      -0.1,
+      0.4
+     ],
+     "show": [
+      "area 0 1"
+     ],
+     "label": "y=x-x^2",
+     "say": "Here is the gap, the line minus the parabola, drawn as its own curve. The shaded area under this gap function from zero to one is one sixth."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A=\\int_0^1\\left(x-x^2\\right)dx",
+      "=\\Big[\\frac{x^2}{2}-\\frac{x^3}{3}\\Big]_0^1",
+      "=\\frac12-\\frac13=\\frac16"
+     ],
+     "say": "So the area is the integral of x minus x squared from zero to one: one half minus one third, which is one sixth."
+    },
+    {
+     "kind": "graph",
+     "fn": "2 - x^2; x",
+     "x": [
+      -3,
+      2
+     ],
+     "y": [
+      -4,
+      3
+     ],
+     "show": [
+      "point -2",
+      "point 1"
+     ],
+     "label": "y=2-x^2,\\ y=x",
+     "say": "The parabola two minus x squared and the line y equals x cross at the marked points, x equals minus two and x equals one. Near minus two both curves are below the axis."
+    },
+    {
+     "kind": "graph",
+     "fn": "2 - x^2 - x",
+     "x": [
+      -3,
+      2
+     ],
+     "y": [
+      -1,
+      3
+     ],
+     "show": [
+      "area -2 1"
+     ],
+     "label": "y=2-x^2-x",
+     "say": "The height, top minus bottom, is never negative between the crossings, whatever the curves do relative to the axis. Its shaded area is nine halves."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(x); sin(x)",
+     "x": [
+      0,
+      1.571
+     ],
+     "y": [
+      -0.1,
+      1.2
+     ],
+     "show": [
+      "point 0.785"
+     ],
+     "label": "y=\\cos x,\\ y=\\sin x",
+     "say": "Cosine and sine cross at pi over four, the marked point. To the left the cosine curve is on top; to the right the sine curve is on top."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(cos(x) - sin(x))",
+     "x": [
+      0,
+      1.571
+     ],
+     "y": [
+      -0.1,
+      1.2
+     ],
+     "show": [
+      "area 0 1.571"
+     ],
+     "label": "y=\\lvert\\cos x-\\sin x\\rvert",
+     "say": "The absolute gap is shaded here. It comes in two equal pieces, each of area root two minus one, so the total area is about zero point eight three."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^{\\pi/2}(\\cos x-\\sin x)\\,dx=0\\quad\\text{(net area)}",
+      "A=\\int_0^{\\pi/4}(\\cos x-\\sin x)\\,dx+\\int_{\\pi/4}^{\\pi/2}(\\sin x-\\cos x)\\,dx",
+      "=2\\sqrt2-2\\approx0.828"
+     ],
+     "say": "Without splitting, the two pieces cancel and the integral is zero, a net area. Splitting at pi over four and integrating top minus bottom on each piece gives two root two minus two."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(x); -sqrt(x); x - 2",
+     "x": [
+      -0.5,
+      5
+     ],
+     "y": [
+      -2,
+      3
+     ],
+     "label": "x=y^2,\\ y=x-2",
+     "say": "The parabola x equals y squared, drawn as its upper and lower halves, meets the line y equals x minus two at one, minus one and at four, two. Slicing sideways is simplest."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{left: }x=y^2,\\quad\\text{right: }x=y+2",
+      "A=\\int_{-1}^{2}\\left(y+2-y^2\\right)dy",
+      "=\\frac{10}{3}+\\frac76=\\frac92"
+     ],
+     "say": "With horizontal strips, the left boundary is x equals y squared and the right is x equals y plus two, for y from minus one to two. One integral gives nine halves."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Sketch the region",
+      "Solve for the intersections",
+      "Top minus bottom on each piece",
+      "Split where the curves cross",
+      "Slice horizontally if it is simpler"
+     ],
+     "say": "The method: sketch, find the intersections, integrate top minus bottom on each piece, split where the curves cross, and choose horizontal slices when the left and right boundaries are simpler."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-6-6",
+   "title": "Average value of a function",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Average value",
+     "sub": "Levelling the hills into the valleys",
+     "say": "The average value of a function on an interval is its integral divided by the length of the interval: the height of a rectangle with the same base and the same area."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      -0.3,
+      3.3
+     ],
+     "y": [
+      -1,
+      10
+     ],
+     "show": [
+      "area 0 3"
+     ],
+     "label": "y=x^2",
+     "say": "The shaded region under y equals x squared from zero to three has area nine. Spread evenly over a base of length three, its average height is three."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 3",
+     "x": [
+      -0.3,
+      3.3
+     ],
+     "y": [
+      -1,
+      10
+     ],
+     "show": [
+      "point 1.732"
+     ],
+     "label": "y=x^2,\\ y=3",
+     "say": "The horizontal line at height three is the average value. The parabola crosses it at the marked point, x equals root three, where the function equals its average."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\bar f=\\frac{1}{b-a}\\int_a^bf(x)\\,dx",
+      "=\\frac13\\int_0^3x^2\\,dx=3",
+      "c^2=3\\ \\Rightarrow\\ c=\\sqrt3"
+     ],
+     "say": "The definition: one over b minus a times the integral. For x squared on zero to three this is three, and the function takes the value three at root three."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); 2/pi",
+     "x": [
+      0,
+      3.1416
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "area 0 3.1416"
+     ],
+     "label": "y=\\sin x,\\ y=\\tfrac2\\pi",
+     "say": "One arch of the sine curve has shaded area two. The flat line at height two over pi, about zero point six four, makes a rectangle with the same area on the same base."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "EVT: $m\\le f(x)\\le M$ on $[a,b]$",
+      "Compare: $m(b-a)\\le\\int_a^bf\\le M(b-a)$",
+      "So $m\\le\\bar f\\le M$",
+      "IVT: $f(c)=\\bar f$ for some $c$"
+     ],
+     "say": "The proof of the Mean Value Theorem for integrals: the function has a minimum and a maximum, the average lies between them, and the Intermediate Value Theorem gives a point where the function equals the average."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1 + (x-1)/abs(x-1))/2; 0.5",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      -0.3,
+      1.3
+     ],
+     "label": "step function",
+     "say": "This step function is zero up to x equals one and then jumps to one. Its average on zero to two is one half, shown by the flat line, a value it never takes."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{1}{b-a}\\int_a^bF'(x)\\,dx=\\frac{F(b)-F(a)}{b-a}",
+      "F'(c)=\\frac{F(b)-F(a)}{b-a}"
+     ],
+     "say": "The average value of a derivative is the slope of the chord. So saying the derivative takes its average value is exactly the Mean Value Theorem for derivatives."
+    },
+    {
+     "kind": "graph",
+     "fn": "325*sin(100*pi*x)",
+     "x": [
+      0,
+      0.02
+     ],
+     "y": [
+      -400,
+      400
+     ],
+     "label": "V=325\\sin(100\\pi t)",
+     "say": "A mains voltage swings between plus and minus three hundred and twenty-five volts. Over this one full cycle its average is zero, which hides how much power it delivers."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\overline{\\sin^2}=\\tfrac12\\ \\text{over a period}",
+      "V_{\\text{rms}}=\\sqrt{\\overline{V^2}}=\\frac{325}{\\sqrt2}",
+      "\\approx230\\ \\text{V}"
+     ],
+     "say": "Engineers average the square of the voltage instead. The square of sine averages to one half over a period, so the root-mean-square voltage is three hundred and twenty-five over root two, about two hundred and thirty volts."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Average over time",
+      "items": [
+       "$\\bar v_t=\\frac1T\\int_0^Tgt\\,dt$",
+       "$=\\frac{gT}{2}$"
+      ]
+     },
+     "right": {
+      "title": "Average over distance",
+      "items": [
+       "$\\bar v_s=\\frac1H\\int_0^H\\sqrt{2gs}\\,ds$",
+       "$=\\frac{2gT}{3}$"
+      ]
+     },
+     "say": "For a falling stone, the average speed over time is g T over two, but the average over distance is two thirds g T. Averages depend on what you average over."
+    }
+   ]
+  },
+  {
+   "lecture": "c1-6-7",
+   "title": "Net change and motion",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Net change",
+     "sub": "Integrating a rate gives a change",
+     "say": "If you know a rate at every moment, integrating it gives the total change. For motion, velocity gives displacement, and speed gives the distance actually travelled."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2 - 4*x + 3",
+     "x": [
+      -0.2,
+      4.2
+     ],
+     "y": [
+      -1.5,
+      3.5
+     ],
+     "show": [
+      "area 0 4"
+     ],
+     "label": "v=t^2-4t+3",
+     "say": "This is a velocity, t squared minus four t plus three, with time along the horizontal axis. Shaded regions above the axis are forward motion; the one below is backward motion."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2 - 4*x + 3",
+     "x": [
+      -0.2,
+      4.2
+     ],
+     "y": [
+      -1.5,
+      3.5
+     ],
+     "show": [
+      "point 1",
+      "point 3"
+     ],
+     "label": "v=(t-1)(t-3)",
+     "say": "The velocity is zero at the two marked times, t equals one and t equals three. These are the moments when the particle stops and turns round."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^4\\left(t^2-4t+3\\right)dt",
+      "=\\Big[\\frac{t^3}{3}-2t^2+3t\\Big]_0^4",
+      "=\\frac{64}{3}-32+12=\\frac43"
+     ],
+     "say": "Integrating the velocity from zero to four gives the displacement, the net change in position: sixty-four thirds minus thirty-two plus twelve, which is four thirds of a metre."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(x^2 - 4*x + 3)",
+     "x": [
+      -0.2,
+      4.2
+     ],
+     "y": [
+      -0.5,
+      3.5
+     ],
+     "show": [
+      "area 0 4"
+     ],
+     "label": "\\lvert v\\rvert",
+     "say": "Flipping the negative part above the axis gives the speed. The shaded area under the speed is the distance travelled, four metres, three times the displacement."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3/3 - 2*x^2 + 3*x",
+     "x": [
+      -0.2,
+      4.2
+     ],
+     "y": [
+      -0.5,
+      2
+     ],
+     "show": [
+      "point 1",
+      "point 3"
+     ],
+     "label": "s(t)",
+     "say": "The position rises to four thirds at the first marked point, t equals one, falls back to zero at t equals three, then climbs to four thirds again by t equals four."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_a^bF'(t)\\,dt=F(b)-F(a)",
+      "F(t)=F(a)+\\int_a^tF'(u)\\,du"
+     ],
+     "say": "The net change theorem: the integral of a rate is the change in the quantity. To get the amount itself, add the starting value."
+    },
+    {
+     "kind": "graph",
+     "fn": "200*exp(-0.1*x)",
+     "x": [
+      0,
+      30
+     ],
+     "y": [
+      -10,
+      220
+     ],
+     "show": [
+      "area 0 10"
+     ],
+     "label": "r=200e^{-0.1t}",
+     "say": "Water leaks at two hundred e to the minus point one t litres per minute. The shaded area over the first ten minutes is the volume lost, about twelve hundred and sixty-four litres."
+    },
+    {
+     "kind": "graph",
+     "fn": "200*exp(-0.1*x)",
+     "x": [
+      0,
+      30
+     ],
+     "y": [
+      -10,
+      220
+     ],
+     "show": [
+      "riemann 0 10 5 left"
+     ],
+     "label": "r=200e^{-0.1t}",
+     "say": "Five left-hand rectangles, each two minutes wide, overestimate the loss. The leak rate is decreasing, so each rectangle uses the highest rate on its interval."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "v(t)=v_0-kt,\\quad v=0\\text{ at }t^*=\\frac{v_0}{k}",
+      "\\text{distance}=\\int_0^{v_0/k}(v_0-kt)\\,dt=\\frac{v_0^2}{2k}",
+      "v_0=30,\\ k=6:\\ 75\\text{ m}"
+     ],
+     "say": "Braking with constant deceleration k, the velocity is v nought minus k t. Integrating until it reaches zero gives a stopping distance of v nought squared over two k: seventy-five metres from thirty metres per second."
+    },
+    {
+     "kind": "graph",
+     "fn": "30 - 0.6*x",
+     "x": [
+      0,
+      60
+     ],
+     "y": [
+      -10,
+      35
+     ],
+     "show": [
+      "area 0 60"
+     ],
+     "label": "r=30-0.6t",
+     "say": "A fish population grows at a net rate that falls steadily and turns negative after fifty years. The shaded area above the axis is seven hundred and fifty; the piece below is thirty."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Integral of a rate is a net change",
+      "Displacement: integrate velocity",
+      "Distance: integrate speed, split at turning points",
+      "Add the starting value for the amount",
+      "Check units: rate times time"
+     ],
+     "say": "In short: integrating a rate gives a net change. Use velocity for displacement, speed for distance, add the starting value for amounts, and always check the units."
+    }
+   ]
+  }
+ ]
+}
