@@ -146,6 +146,7 @@ const EconLessonVideo = (() => {
   const pending = new Map();
   const progressListeners = new Set();
   let worker, requestId = 0, downloadProgress = null;
+  const preparedLessons = new Map();
 
   function resetWorker(error) {
     worker?.terminate();
@@ -231,10 +232,15 @@ const EconLessonVideo = (() => {
 
     let active = false, playing = false, ended = false, captions = saved(captionKey) !== 'off';
     let at = 0, renderedScene = -1, generation = 0, timer = null, motionFrame = 0;
-    let cueProgress = 0, readCueProgress = null;
+    let cueProgress = 0, readPlaybackTime = null, playbackPositions = positions;
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    let context, audioReady, source, startedAt, offset = 0, silent = false, disposeProgress = () => {};
-    const clips = new Map();
+    let context, audioReady, source, silent = false, disposed = false;
+    let preparation, readyAudio = preparedLessons.get(lesson.num);
+    const clips = [];
+    if (readyAudio) {
+      preparedLessons.delete(lesson.num);
+      preparedLessons.set(lesson.num, readyAudio);
+    }
 
     function sayStatus(message) {
       status.textContent = message;
@@ -255,17 +261,6 @@ const EconLessonVideo = (() => {
       EconVideoMotion.update(frame, progressInScene, reduceMotion?.matches);
     }
 
-    function startMotion(readProgress) {
-      readCueProgress = readProgress;
-      if (reduceMotion?.matches) return;
-      const tick = () => {
-        cueProgress = Math.max(0, Math.min(1, readProgress()));
-        updateMotion();
-        if (!reduceMotion?.matches) motionFrame = requestAnimationFrame(tick);
-      };
-      tick();
-    }
-
     function render() {
       const index = active ? timeline[at].scene : -1;
       if (index !== renderedScene || !frame.firstElementChild) {
@@ -283,19 +278,30 @@ const EconLessonVideo = (() => {
       playButton.textContent = playing ? 'Pause' : ended ? 'Play again' : active ? 'Resume' : 'Play video';
       captionsButton.disabled = silent;
       progress.value = at;
-      progress.setAttribute('aria-valuetext', ended ? 'End' : scenes[timeline[at].scene].title + ', about ' + clock(positions[at]));
-      time.textContent = clock(positions[ended ? timeline.length : at]) + ' / ~' + clock(positions.at(-1));
+      const times = silent || !readyAudio ? positions : readyAudio.times;
+      progress.setAttribute('aria-valuetext', ended ? 'End' : scenes[timeline[at].scene].title + ', ' + clock(times[at]));
+      time.textContent = clock(ended ? times.at(-1) : times[at] + cueProgress * (times[at + 1] - times[at])) +
+        ' / ' + (times === positions ? '~' : '') + clock(times.at(-1));
       updateCaptions();
     }
 
-    function stopCue() {
+    function syncPlayback(timeInMs) {
+      const previous = at;
+      while (at < timeline.length - 1 && timeInMs >= playbackPositions[at + 1]) at++;
+      while (at > 0 && timeInMs < playbackPositions[at]) at--;
+      const length = playbackPositions[at + 1] - playbackPositions[at];
+      cueProgress = Math.max(0, Math.min(1, (timeInMs - playbackPositions[at]) / length));
+      if (at !== previous) render();
+      else if (!reduceMotion?.matches) updateMotion();
+    }
+
+    function stopPlayback() {
       generation++;
       clearTimeout(timer);
       if (motionFrame) cancelAnimationFrame(motionFrame);
       motionFrame = 0;
-      if (readCueProgress) cueProgress = Math.max(0, Math.min(1, readCueProgress()));
-      readCueProgress = null;
-      disposeProgress();
+      if (readPlaybackTime) syncPlayback(readPlaybackTime());
+      readPlaybackTime = null;
       if (source) {
         source.onended = null;
         source.stop();
@@ -304,93 +310,122 @@ const EconLessonVideo = (() => {
       }
     }
 
-    function clipAt(index) {
-      if (!clips.has(index)) {
-        const request = requestClip(timeline[index].text).then(({ samples, sampleRate }) => {
-          const buffer = context.createBuffer(1, samples.length, sampleRate);
-          buffer.copyToChannel(samples, 0);
-          return buffer;
-        }).catch(error => {
-          clips.delete(index);
-          throw error;
-        });
-        clips.set(index, request);
-        if (clips.size > 20) clips.delete(clips.keys().next().value);
-      }
-      return clips.get(index);
+    function startPlayback(times, readTime) {
+      playbackPositions = times;
+      readPlaybackTime = readTime;
+      const tick = () => {
+        syncPlayback(readTime());
+        motionFrame = requestAnimationFrame(tick);
+      };
+      tick();
+    }
+
+    function showPreparation() {
+      const label = clips.length
+        ? `Preparing narration · ${clips.length} of ${timeline.length} clips ready`
+        : downloadProgress === null || downloadProgress === 100
+          ? 'Preparing narration…' : `Downloading the voice model · ${downloadProgress}%`;
+      sayStatus(label);
+      silentButton.hidden = false;
+    }
+
+    function prepareNarration() {
+      if (readyAudio) return Promise.resolve(readyAudio);
+      if (preparation) return preparation;
+
+      preparation = (async () => {
+        while (clips.length < timeline.length) {
+          if (disposed || !playing || silent) return null;
+          const { samples, sampleRate } = await requestClip(timeline[clips.length].text);
+          if (disposed) return null;
+          if (!samples?.length || !sampleRate || (clips.length && clips[0].sampleRate !== sampleRate)) {
+            throw new Error('Unexpected narration audio format.');
+          }
+          clips.push({ samples, sampleRate });
+          if (playing && !silent) showPreparation();
+        }
+
+        const rate = clips[0].sampleRate;
+        const sampleCount = clips.reduce((total, clip) => total + clip.samples.length, 0);
+        const buffer = context.createBuffer(1, sampleCount, rate);
+        const times = [0];
+        let cursor = 0;
+        for (const { samples } of clips) {
+          buffer.copyToChannel(samples, 0, cursor);
+          cursor += samples.length;
+          times.push(cursor / rate * 1000);
+        }
+        clips.length = 0;
+        readyAudio = { buffer, times };
+        preparedLessons.set(lesson.num, readyAudio);
+        if (preparedLessons.size > 2) preparedLessons.delete(preparedLessons.keys().next().value);
+        return readyAudio;
+      })().finally(() => { preparation = null; });
+
+      return preparation;
     }
 
     async function deliver() {
-      const cue = timeline[at], token = generation;
+      const token = generation;
       const current = () => token === generation && playing;
-      const advance = () => {
+      const complete = () => {
         if (!current()) return;
-        stopCue();
-        offset = 0;
-        if (at === timeline.length - 1) {
-          playing = false;
-          ended = true;
-          silentButton.hidden = true;
-          render();
-          return;
-        }
-        at++;
-        cueProgress = 0;
+        stopPlayback();
+        playing = false;
+        ended = true;
+        at = timeline.length - 1;
+        cueProgress = 1;
         render();
-        deliver();
       };
+      const startAt = times => times[at] + cueProgress * (times[at + 1] - times[at]);
       if (silent) {
-        const start = performance.now() - cue.ms * cueProgress;
-        timer = setTimeout(advance, cue.ms * (1 - cueProgress));
-        startMotion(() => (performance.now() - start) / cue.ms);
+        const offset = startAt(positions);
+        const start = performance.now() - offset;
+        timer = setTimeout(complete, positions.at(-1) - offset);
+        startPlayback(positions, () => performance.now() - start);
         return;
       }
 
-      const updateDownload = percentage => {
-        if (!current()) return;
-        const suffix = percentage === null ? '…' : ' (' + percentage + '%)…';
-        sayStatus('Preparing narration' + suffix);
-      };
-      progressListeners.add(updateDownload);
-      disposeProgress = () => progressListeners.delete(updateDownload);
-      const waitForAudio = setTimeout(() => {
-        if (!current()) return;
-        updateDownload(downloadProgress);
-        silentButton.hidden = false;
-      }, 600);
+      const reportDownload = () => { if (current()) showPreparation(); };
+      if (!readyAudio) {
+        showPreparation();
+        progressListeners.add(reportDownload);
+      }
+
       try {
         await audioReady;
         if (!current()) return;
-        const buffer = await clipAt(at);
-        if (!current()) return;
-        disposeProgress();
+        const audio = await prepareNarration();
+        if (!current() || !audio) return;
+
         sayStatus('');
         silentButton.hidden = true;
+        const offset = Math.min(startAt(audio.times), audio.times.at(-1) - 1);
         source = context.createBufferSource();
-        source.buffer = buffer;
+        source.buffer = audio.buffer;
         source.connect(context.destination);
-        source.onended = advance;
-        startedAt = context.currentTime - offset;
-        source.start(0, Math.min(offset, Math.max(0, buffer.duration - .001)));
-        startMotion(() => (context.currentTime - startedAt) / buffer.duration);
-        if (at + 1 < timeline.length) clipAt(at + 1).catch(() => {});
+        source.onended = complete;
+        const start = context.currentTime - offset / 1000;
+        source.start(0, offset / 1000);
+        render();
+        startPlayback(audio.times, () => (context.currentTime - start) * 1000);
       } catch (error) {
         if (!current()) return;
-        stopCue();
+        stopPlayback();
         playing = false;
         sayStatus('Narration could not load. Press Resume to try again, or continue with subtitles.');
         silentButton.hidden = false;
         render();
         console.warn('EcBiz lesson narration', error);
       } finally {
-        clearTimeout(waitForAudio);
+        progressListeners.delete(reportDownload);
       }
     }
 
     function play(fromStart = false) {
-      stopCue();
+      stopPlayback();
       if (fromStart || ended) {
-        at = offset = cueProgress = 0;
+        at = cueProgress = 0;
         silent = false;
       }
       active = playing = true;
@@ -415,9 +450,8 @@ const EconLessonVideo = (() => {
 
     playButton.onclick = () => {
       if (!playing) { play(); return; }
-      if (source) offset = Math.max(0, context.currentTime - startedAt);
       playing = false;
-      stopCue();
+      stopPlayback();
       sayStatus('');
       silentButton.hidden = true;
       render();
@@ -425,7 +459,6 @@ const EconLessonVideo = (() => {
     $('[data-ev="restart"]').onclick = () => play(true);
     silentButton.onclick = () => {
       silent = true;
-      offset = 0;
       play();
     };
     captionsButton.onclick = () => {
@@ -434,9 +467,9 @@ const EconLessonVideo = (() => {
       updateCaptions();
     };
     progress.oninput = () => {
-      stopCue();
+      stopPlayback();
       at = Number(progress.value);
-      offset = cueProgress = 0;
+      cueProgress = 0;
       active = true;
       ended = false;
       render();
@@ -444,9 +477,10 @@ const EconLessonVideo = (() => {
     };
     render();
     return () => {
+      disposed = true;
       playing = false;
-      stopCue();
-      clips.clear();
+      stopPlayback();
+      clips.length = 0;
       context?.close().catch(() => {});
     };
   }
