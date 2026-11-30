@@ -1,0 +1,223 @@
+== ms-12-1
+S: A discrete random variable takes separate values, each with a probability. This lecture covers probability distribution tables, finding an unknown probability, and calculating the expectation E(X) and variance Var(X).
+<<<
+## Probability distributions
+!def Discrete random variable | A quantity $X$ that takes separate values $x_1, x_2, \dots$ by chance. Its **probability distribution** lists each value with its probability.
+|$x$|0|1|2|3|
+|$P(X = x)$|0.1|0.3|0.4|0.2|
+!key The probabilities must add up to 1: $\Sigma P(X = x) = 1$.
+!ex $P(X = x) = kx$ for $x = 1, 2, 3, 4$. Find $k$.
+Sum of the probabilities :: $k + 2k + 3k + 4k = 10k$
+Set equal to 1 :: $10k = 1$
+= $k = 0.1$
+!end
+## Expectation
+$$E(X) = \Sigma x\,P(X = x)$$
+It is the long-run mean value of $X$.
+!ex Find $E(X)$ for the table above.
+Multiply each value by its probability and add :: $0(0.1) + 1(0.3) + 2(0.4) + 3(0.2)$
+Calculate :: $0 + 0.3 + 0.8 + 0.6$
+= 1.7
+!end
+## Variance
+$$\text{Var}(X) = \Sigma x^2 P(X = x) - [E(X)]^2$$
+!ex Find $\text{Var}(X)$ for the same table.
+$E(X^2)$ :: $0 + 1(0.3) + 4(0.4) + 9(0.2) = 3.7$
+Subtract $[E(X)]^2$ :: $3.7 - 1.7^2 = 3.7 - 2.89$
+= 0.81
+!end
+!warn $E(X^2)$ uses $x^2$ times the probability, **not** the probability squared.
+## Building a distribution
+!ex Two fair coins are tossed. $X$ is the number of heads. Find the distribution and $E(X)$.
+Outcomes HH, HT, TH, TT are equally likely :: $P(0) = \frac{1}{4}$, $P(1) = \frac{1}{2}$, $P(2) = \frac{1}{4}$
+$E(X)$ :: $0 + \frac{1}{2} + \frac{2}{4}$
+= 1
+!end
+>>>
+F: $\Sigma P(X = x) = 1$ :: Probabilities sum to 1
+F: $E(X) = \Sigma xP(X = x)$ :: Expectation
+F: $\text{Var}(X) = \Sigma x^2 P(X = x) - [E(X)]^2$ :: Variance
+W: Square x, not the probability, in E(X²).
+W: Subtract the square of E(X).
+W: Check the probabilities add to 1.
+M: E(X) and Var(X) :: Correct sums with the formula shown
+C: [1] P(X = 1) = 0.2, P(X = 2) = 0.5, P(X = 3) = p. p is | 0.2 | *0.3 | 0.5 | 0.7 | 1 − 0.7.
+C: [1] E(X) for X = 0 or 1 with probabilities 0.3 and 0.7 is | 0.3 | *0.7 | 0.5 | 1 | 0 × 0.3 + 1 × 0.7.
+C: [1] E(X²) = 5 and E(X) = 2. Var(X) is | 3 | *1 | 9 | 4 | 5 − 4.
+C: [1] A fair dice score X has E(X) = | 3 | *3.5 | 21 | 6 | (1 + ... + 6)/6.
+C: [1] Var(X) is always | negative | *at least 0 | at most 1 | equal to E(X) | It measures spread.
+N: [2] P(X = x) = k(x + 1) for x = 0, 1, 2, 3. Find k. => 0.1 | M1 k(1 + 2 + 3 + 4) = 1 | A1 0.1
+N: [2] X takes 1, 2, 3 with probabilities 0.5, 0.3, 0.2. Find E(X). => 1.7 | A1 0.5 + 0.6 + 0.6
+N: [3] With the same distribution, find Var(X). => 0.61 {3.5-2.89} | M1 E(X²) = 0.5 + 1.2 + 1.8 = 3.5 | A1 0.61
+N: [2] Find E(X) for a fair four-sided dice numbered 1 to 4. => 2.5 | A1 10/4
+N: [3] For a fair dice, find Var(X) to 3 s.f. => 2.92 {91/6-12.25} | M1 E(X²) = 91/6 | A1 2.92
+N: [3] Two dice: X is the number of sixes. Find P(X = 1) as a fraction or decimal to 3 s.f. => 10/36 ~ 0.278 {10/36} | A1 2 × 1/6 × 5/6
+
+== ms-12-2
+S: Two standard models describe many random situations: the binomial distribution counts successes in a fixed number of independent trials, and the geometric distribution counts the trials up to the first success. This lecture covers when each applies, their probabilities, and their mean and variance.
+<<<
+## The binomial distribution
+!def Binomial distribution | $X \sim B(n, p)$: the number of successes in $n$ independent trials, each with the same probability $p$ of success.
+!key **Conditions:** a fixed number of trials $n$; each trial is success or failure; trials are independent; $p$ is constant.
+$$P(X = r) = \binom{n}{r}p^r(1 - p)^{n - r}$$
+!ex $X \sim B(10, 0.3)$. Find $P(X = 2)$.
+Substitute :: $\binom{10}{2}(0.3)^2(0.7)^8$
+Calculate :: $45 \times 0.09 \times 0.05765$
+= 0.233
+!end
+!ex $X \sim B(8, 0.25)$. Find $P(X \le 1)$.
+$P(X = 0)$ :: $0.75^8 = 0.1001$
+$P(X = 1)$ :: $8 \times 0.25 \times 0.75^7 = 0.2670$
+= $0.367$
+!end
+!tip "At least" is often quickest as $1 - P(\text{fewer})$: $P(X \ge 1) = 1 - P(X = 0)$.
+## Mean and variance of the binomial
+$$E(X) = np \qquad \text{Var}(X) = np(1 - p)$$
+## The geometric distribution
+!def Geometric distribution | $X \sim \text{Geo}(p)$: the number of the trial on which the **first** success happens.
+$$P(X = r) = (1 - p)^{r - 1}p \qquad P(X > r) = (1 - p)^r \qquad E(X) = \frac{1}{p}$$
+!ex A dice is rolled until a six appears. Find the probability that the first six is on the 4th roll, and that more than 3 rolls are needed.
+First six on roll 4: three failures then a success :: $\left(\frac{5}{6}\right)^3 \times \frac{1}{6} = 0.0965$
+More than 3 rolls means the first 3 all fail :: $\left(\frac{5}{6}\right)^3 = 0.579$
+= 0.0965 and 0.579
+!end
+## Which model?
+!key Binomial: number of trials fixed, count successes. Geometric: count trials until the first success.
+>>>
+F: $P(X = r) = \binom{n}{r}p^r(1 - p)^{n-r}$ :: Binomial
+F: $E(X) = np,\ \text{Var}(X) = np(1 - p)$ :: Binomial mean and variance
+F: $P(X = r) = (1 - p)^{r-1}p$ :: Geometric
+F: $E(X) = \frac{1}{p}$ :: Geometric mean
+W: Check the conditions before choosing a model.
+W: P(X ≤ 2) includes 0, 1 and 2.
+W: Geometric: r − 1 failures, then one success.
+W: P(X > r) for geometric is (1 − p)^r.
+M: Binomial probability :: nCr, powers of p and 1 − p correct
+M: Model choice :: Conditions stated in context
+C: [1] X ~ B(5, 0.2). E(X) is | 0.2 | *1 | 5 | 0.8 | np.
+C: [1] X ~ B(10, 0.5). Var(X) is | 5 | *2.5 | 0.25 | 10 | 10 × 0.5 × 0.5.
+C: [1] X ~ Geo(0.25). E(X) is | 0.25 | *4 | 0.75 | 3 | 1/p.
+C: [1] Which situation is geometric? | heads in 10 tosses | *tosses until the first head | number of red cards in 5 draws | height of students | Trials until first success.
+C: [1] P(X ≥ 1) for X ~ B(n, p) equals | P(X = 1) | *1 − P(X = 0) | 1 − P(X = 1) | np | Complement.
+N: [2] X ~ B(6, 0.5). Find P(X = 3). => 0.3125 {20/64} | A1 20 × 0.5⁶
+N: [3] X ~ B(5, 0.4). Find P(X = 0) to 3 s.f. => 0.0778 {0.6^5} | A1 0.6⁵
+N: [3] X ~ B(5, 0.4). Find P(X ≥ 1) to 3 s.f. => 0.922 {1-0.07776} | A1 1 − 0.0778
+N: [2] X ~ B(20, 0.15). Find Var(X). => 2.55 {20*0.15*0.85} | A1 2.55
+N: [3] X ~ Geo(0.2). Find P(X = 3) as a decimal. => 0.128 {0.64*0.2} | A1 0.8² × 0.2
+N: [3] X ~ Geo(0.3). Find P(X > 4) to 3 s.f. => 0.240 ~ 0.24 {0.7^4} | A1 0.7⁴ = 0.2401
+
+== ms-13-1
+S: The normal distribution is the bell-shaped model for continuous data such as heights and measurement errors. This lecture covers its shape, standardising with z = (x − μ)/σ, reading probabilities from the tables, working backwards to find values, and finding an unknown mean or standard deviation.
+<<<
+## The shape
+!def Normal distribution | $X \sim N(\mu, \sigma^2)$: a symmetrical, bell-shaped distribution with mean $\mu$ and variance $\sigma^2$. About 68% of values lie within $1\sigma$ of the mean and 95% within $2\sigma$.
+!plot The standard normal curve, Z ~ N(0, 1). The shaded area is P(Z < 1) ≈ 0.841. | win -3.5 3.5 0 0.45 | f exp(-x^2/2)/sqrt(2*pi) | poly -3.5 0 -3 0.0044 -2.5 0.0175 -2 0.054 -1.5 0.1295 -1 0.242 -0.5 0.352 0 0.399 0.5 0.352 1 0.242 1 0 fill c0
+!warn The second number in $N(\mu, \sigma^2)$ is the **variance**. $N(50, 16)$ has standard deviation 4.
+## Standardising
+Every normal distribution becomes the **standard normal** $Z \sim N(0, 1)$ by
+$$z = \frac{x - \mu}{\sigma}$$
+The tables give $\Phi(z) = P(Z < z)$ for positive $z$.
+!key Use symmetry for the other cases: $P(Z > z) = 1 - \Phi(z)$ and $P(Z < -z) = 1 - \Phi(z)$.
+!ex $X \sim N(50, 16)$. Find $P(X < 56)$ and $P(X > 47)$.
+$\sigma = 4$. For 56 :: $z = \frac{56 - 50}{4} = 1.5$, $\Phi(1.5) = 0.9332$
+For 47 :: $z = \frac{47 - 50}{4} = -0.75$
+$P(Z > -0.75) = P(Z < 0.75)$ by symmetry :: $0.7734$
+= $0.933$ and $0.773$
+!end
+!tip Always sketch the bell curve and shade the area you want. It shows at once whether the answer is above or below 0.5.
+## Between two values
+!ex $X \sim N(50, 16)$. Find $P(46 < X < 58)$.
+$z$-values :: $-1$ and $2$
+$\Phi(2) - \Phi(-1)$ :: $0.9772 - (1 - 0.8413)$
+= 0.8185
+!end
+## Working backwards
+!ex $X \sim N(50, 16)$. Find $a$ such that $P(X < a) = 0.9$.
+From the tables, $\Phi(z) = 0.9$ :: $z = 1.282$
+Undo the standardising :: $a = 50 + 1.282 \times 4$
+= $a = 55.1$
+!end
+## Unknown μ or σ
+!ex $X \sim N(\mu, 25)$ and $P(X > 70) = 0.1$. Find $\mu$.
+$P(Z > z) = 0.1$ :: $z = 1.282$
+Equation :: $\frac{70 - \mu}{5} = 1.282$
+= $\mu = 63.6$
+!end
+!ex $X \sim N(\mu, \sigma^2)$, $P(X < 30) = 0.2$ and $P(X > 50) = 0.05$. Find $\mu$ and $\sigma$.
+For 30: $\Phi(z) = 0.2$ :: $z = -0.8416$, so $30 = \mu - 0.8416\sigma$
+For 50: $P(Z > z) = 0.05$ :: $z = 1.645$, so $50 = \mu + 1.645\sigma$
+Subtract :: $20 = 2.4866\sigma$, so $\sigma = 8.04$
+Back-substitute :: $\mu = 30 + 0.8416 \times 8.04 = 36.8$
+= $\mu = 36.8$, $\sigma = 8.04$
+!end
+>>>
+F: $z = \frac{x - \mu}{\sigma}$ :: Standardising
+F: $P(Z > z) = 1 - \Phi(z)$ :: Upper tail
+F: $\Phi(-z) = 1 - \Phi(z)$ :: Symmetry
+W: The second parameter is the variance; take its square root.
+W: Sketch the curve to check whether the answer should be above or below 0.5.
+W: For an upper tail, use 1 − Φ(z).
+W: A z-value below the mean is negative.
+M: Normal probability :: Correct standardisation, correct use of tables and symmetry
+M: Unknown parameter :: The z-value from the tables in an equation, solved
+C: [1] X ~ N(20, 9). The standard deviation is | 9 | *3 | 81 | 4.5 | √9.
+C: [1] P(Z < 0) for the standard normal is | 0 | *0.5 | 1 | 0.68 | Symmetry.
+C: [1] Φ(1.2) = 0.8849. P(Z > 1.2) is | 0.8849 | *0.1151 | 0.3849 | 1.8849 | 1 − 0.8849.
+C: [1] Φ(1.5) = 0.9332. P(Z < −1.5) is | 0.9332 | *0.0668 | −0.9332 | 0.4332 | 1 − 0.9332.
+C: [1] For X ~ N(100, 225), x = 130 gives z = | 0.133 | *2 | 30 | 1.5 | (130 − 100)/15.
+N: [2] X ~ N(40, 25). Find the z-value for x = 47. => 1.4 | A1 7/5
+N: [3] X ~ N(40, 25). Find P(X < 47) to 4 d.p. (Φ(1.4) = 0.9192). => 0.9192 | A1 0.9192
+N: [3] X ~ N(40, 25). Find P(X > 33) to 4 d.p. => 0.9192 | A1 z = −1.4, P(Z > −1.4) = 0.9192
+N: [3] X ~ N(60, 100). Find a with P(X < a) = 0.95, to 3 s.f. (z = 1.645). => 76.5 {60+16.45} | A1 60 + 1.645 × 10
+N: [3] X ~ N(μ, 16) and P(X < 30) = 0.8413 (z = 1). Find μ. => 26 | A1 30 − 4
+N: [3] X ~ N(50, σ²) and P(X > 60) = 0.0228 (z = 2). Find σ. => 5 | A1 10/2
+
+== ms-13-2
+S: When n is large, a binomial distribution looks like a normal curve, and the normal distribution gives a fast, accurate approximation. This lecture gives the conditions, the matching mean and variance, and the continuity correction needed when a discrete count is replaced by a continuous curve.
+<<<
+## When the approximation works
+!key If $X \sim B(n, p)$ with $np > 5$ and $n(1 - p) > 5$, then approximately $X \sim N(np,\ np(1 - p))$.
+The binomial bars look like a bell curve when $n$ is large and $p$ is not too close to 0 or 1.
+## Continuity correction
+A binomial value such as 12 is represented by the interval 11.5 to 12.5 under the normal curve.
+|Binomial|Normal (continuity corrected)|
+|$P(X = 12)$|$P(11.5 < Y < 12.5)$|
+|$P(X \le 12)$|$P(Y < 12.5)$|
+|$P(X < 12)$|$P(Y < 11.5)$|
+|$P(X \ge 12)$|$P(Y > 11.5)$|
+|$P(X > 12)$|$P(Y > 12.5)$|
+!tip List the whole numbers included, then go half a unit **outside** them.
+## A worked example
+!ex $X \sim B(100, 0.4)$. Use a normal approximation to find $P(X \le 45)$.
+Check conditions :: $np = 40 > 5$ and $n(1 - p) = 60 > 5$
+Mean and variance :: $\mu = 40$, $\sigma^2 = 24$, $\sigma = 4.899$
+Continuity correction :: $P(Y < 45.5)$
+Standardise :: $z = \frac{45.5 - 40}{4.899} = 1.123$
+Tables :: $\Phi(1.123) = 0.869$
+= 0.869
+!end
+!ex With the same $X$, find $P(35 \le X < 42)$.
+Whole numbers 35 to 41 :: $P(34.5 < Y < 41.5)$
+$z$-values :: $\frac{34.5 - 40}{4.899} = -1.123$ and $\frac{41.5 - 40}{4.899} = 0.306$
+Probability :: $\Phi(0.306) - (1 - \Phi(1.123)) = 0.620 - 0.131$
+= 0.489
+!end
+!warn Forgetting the continuity correction, or applying it in the wrong direction, is the usual error. Write the inequality for the whole numbers first.
+>>>
+F: $X \sim B(n, p) \approx N(np,\ np(1 - p))$ :: When np > 5 and n(1 − p) > 5
+F: $P(X \le k) \approx P(Y < k + 0.5)$ :: Continuity correction
+W: Check np > 5 and n(1 − p) > 5.
+W: Use the variance np(1 − p), then take its square root for σ.
+W: Apply a continuity correction of 0.5 in the right direction.
+M: Normal approximation :: Conditions, parameters, continuity correction and standardisation
+C: [1] B(50, 0.3) is approximated by | N(15, 15) | *N(15, 10.5) | N(50, 0.3) | N(15, 3.24) | np = 15, npq = 10.5.
+C: [1] P(X < 20) becomes, with continuity correction, | P(Y < 20.5) | *P(Y < 19.5) | P(Y < 20) | P(Y > 19.5) | X < 20 means X ≤ 19.
+C: [1] P(X ≥ 30) becomes | *P(Y > 29.5) | P(Y > 30.5) | P(Y < 29.5) | P(Y ≥ 30) | Include 30.
+C: [1] Which binomial is not well approximated by a normal? | B(100, 0.5) | B(60, 0.3) | *B(20, 0.05) | B(200, 0.2) | np = 1 < 5.
+C: [1] P(X = 15) becomes | P(Y = 15) | *P(14.5 < Y < 15.5) | P(Y < 15.5) | 0 | An interval of width 1.
+N: [2] B(80, 0.25) is approximated by N(μ, σ²). Find σ². => 15 {80*0.25*0.75} | A1 15
+N: [2] B(80, 0.25). Find μ. => 20 | A1 20
+N: [2] With continuity correction, P(X ≤ 24) becomes P(Y < k). Find k. => 24.5 | A1 24.5
+N: [2] With continuity correction, P(X > 24) becomes P(Y > k). Find k. => 24.5 | A1 24.5
+N: [3] B(200, 0.5) is approximated by N(100, 50). Find the z-value for P(X ≤ 110), to 3 s.f. => 1.48 {10.5/sqrt(50)} | A1 10.5/7.071 = 1.485
+N: [3] B(100, 0.2) ≈ N(20, 16). Find the z-value for P(X ≥ 25), to 3 s.f. => 1.13 {4.5/4} | A1 (24.5 − 20)/4 = 1.125

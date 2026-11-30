@@ -1,0 +1,187 @@
+== ms-3-1
+S: This lecture brings together everything about straight lines at AS Level: gradient, length and midpoint, the forms of the equation of a line, parallel and perpendicular lines, and finding where lines meet.
+<<<
+## Gradient, length and midpoint
+For $A(x_1, y_1)$ and $B(x_2, y_2)$:
+$$m = \frac{y_2 - y_1}{x_2 - x_1} \qquad AB = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} \qquad M = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$$
+## The equation of a line
+The most useful form at AS Level is
+$$y - y_1 = m(x - x_1)$$
+for the line through $(x_1, y_1)$ with gradient $m$. You can also use $y = mx + c$ or $ax + by + c = 0$.
+!ex Find the equation of the line through $(2, -1)$ and $(5, 8)$.
+Gradient :: $\dfrac{8 - (-1)}{5 - 2} = \dfrac{9}{3} = 3$
+Point–gradient form :: $y + 1 = 3(x - 2)$
+Simplify :: $y = 3x - 7$
+= $y = 3x - 7$
+!end
+## Parallel and perpendicular
+!key Parallel lines: $m_1 = m_2$. Perpendicular lines: $m_1 m_2 = -1$.
+!ex Find the perpendicular bisector of $A(1, 3)$ and $B(7, 7)$.
+Midpoint :: $(4, 5)$
+Gradient of $AB$ :: $\frac{4}{6} = \frac{2}{3}$
+Perpendicular gradient :: $-\frac{3}{2}$
+Equation :: $y - 5 = -\frac{3}{2}(x - 4)$
+Multiply by 2 and rearrange :: $2y - 10 = -3x + 12$
+= $3x + 2y = 22$
+!end
+## Intersection of two lines
+Solve the two equations simultaneously.
+!ex Find where $y = 2x - 3$ meets $3x + 2y = 15$.
+Substitute :: $3x + 2(2x - 3) = 15$
+Simplify :: $7x - 6 = 15$, so $x = 3$
+Then :: $y = 3$
+= $(3, 3)$
+!end
+## Geometry with lines
+Typical questions: show a triangle is right-angled (two gradients multiply to −1), find the area of a triangle (a base and a perpendicular height), find the fourth vertex of a parallelogram (equal vectors).
+!ex $A(0, 0)$, $B(4, 2)$, $C(3, 4)$. Show that angle $ABC$ is a right angle and find the area of the triangle.
+Gradient $AB$ :: $\frac{2}{4} = \frac{1}{2}$
+Gradient $BC$ :: $\frac{4 - 2}{3 - 4} = -2$
+Product :: $\frac{1}{2} \times (-2) = -1$, so $AB \perp BC$
+Lengths :: $AB = \sqrt{20}$, $BC = \sqrt{5}$
+Area :: $\frac{1}{2}\sqrt{20}\sqrt{5} = \frac{1}{2} \times 10 = 5$
+= Right angle at $B$; area 5
+!end
+>>>
+F: $y - y_1 = m(x - x_1)$ :: Line through a point with gradient m
+F: $m_1 m_2 = -1$ :: Perpendicular lines
+F: $\left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$ :: Midpoint
+W: Subtract coordinates in the same order.
+W: Negative reciprocal for perpendicular gradients.
+W: Use exact values (surds) until the end.
+M: Equation of a line :: Gradient, a point, and a correct equation in the required form
+C: [1] The line through (1, 2) with gradient 3 is | y = 3x + 2 | *y = 3x − 1 | y = 3x + 1 | y = x + 3 | y − 2 = 3(x − 1).
+C: [1] A line perpendicular to 2x + y = 5 has gradient | −2 | 2 | *½ | −½ | The given gradient is −2.
+C: [1] The midpoint of (−2, 5) and (6, 1) is | (4, 6) | *(2, 3) | (8, −4) | (2, 6) | Average the coordinates.
+C: [1] The length from (1, 1) to (4, 5) is | 7 | *5 | 25 | √7 | √(9 + 16).
+C: [1] The lines y = 2x + 1 and y = 2x − 4 | meet at one point | *are parallel | are perpendicular | are the same | Equal gradients.
+N: [2] Find the gradient of the line through (−1, 4) and (3, −8). => -3 {-12/4} | A1 −3
+N: [3] The line through (2, 5) with gradient −2 meets the x-axis at (k, 0). Find k. => 4.5 {2+2.5} | M1 y − 5 = −2(x − 2) | A1 0 = −2x + 9, x = 4.5
+N: [3] Find the x-coordinate where y = 3x − 2 meets x + 2y = 10. => 2 | M1 x + 6x − 4 = 10 | A1 2
+N: [3] The perpendicular bisector of (0, 2) and (4, 6) is y = mx + c. Find c. => 6 {4+2} | M1 midpoint (2, 4), m = −1 | A1 c = 6
+N: [2] Find the distance between (−3, 2) and (5, 8). => 10 | A1 √(64 + 36) = 10
+N: [3] A(1, 2), B(5, 4), C(4, 6). Find the gradient of AB times the gradient of BC. => -1 {0.5*(-2)} | M1 ½ and −2 | A1 −1
+
+== ms-3-2
+S: A circle is every point at a fixed distance from a centre. This lecture gives the equation of a circle, shows how to find the centre and radius by completing the square, and uses the circle's geometry to find tangents and points of intersection with lines.
+<<<
+## The equation of a circle
+A point $(x, y)$ is on the circle with centre $(a, b)$ and radius $r$ exactly when its distance from the centre is $r$. By Pythagoras:
+$$(x - a)^2 + (y - b)^2 = r^2$$
+!ex Write down the centre and radius of $(x - 3)^2 + (y + 2)^2 = 25$.
+Centre: change the signs inside the brackets :: $(3, -2)$
+Radius: the square root of 25 :: 5
+= Centre $(3, -2)$, radius 5
+!end
+## Expanded form: complete the square
+!ex Find the centre and radius of $x^2 + y^2 - 6x + 4y - 12 = 0$.
+Group the $x$ terms and the $y$ terms :: $x^2 - 6x + y^2 + 4y = 12$
+Complete both squares :: $(x - 3)^2 - 9 + (y + 2)^2 - 4 = 12$
+Tidy :: $(x - 3)^2 + (y + 2)^2 = 25$
+= Centre $(3, -2)$, radius 5
+!end
+!tip From $x^2 + y^2 + 2gx + 2fy + c = 0$ the centre is $(-g, -f)$ and the radius $\sqrt{g^2 + f^2 - c}$.
+## Tangents
+!key A tangent is **perpendicular to the radius** at the point of contact.
+!ex Find the equation of the tangent to $(x - 3)^2 + (y + 2)^2 = 25$ at the point $(6, 2)$.
+Gradient of the radius from $(3, -2)$ to $(6, 2)$ :: $\frac{4}{3}$
+Tangent gradient (negative reciprocal) :: $-\frac{3}{4}$
+Equation :: $y - 2 = -\frac{3}{4}(x - 6)$
+Multiply by 4 :: $4y - 8 = -3x + 18$
+= $3x + 4y = 26$
+!end
+## Lines and circles
+Substitute the line into the circle equation. The resulting quadratic's discriminant tells you whether the line cuts (two points), touches (tangent) or misses.
+!ex Find where the line $y = x + 1$ meets $x^2 + y^2 = 13$.
+Substitute :: $x^2 + (x + 1)^2 = 13$
+Expand :: $2x^2 + 2x - 12 = 0$, so $x^2 + x - 6 = 0$
+Solve :: $x = 2$ or $x = -3$
+Find $y$ :: $(2, 3)$ and $(-3, -2)$
+= $(2, 3)$ and $(-3, -2)$
+!end
+## Circle geometry facts in coordinates
+- The perpendicular bisector of a chord passes through the centre.
+- An angle in a semicircle is 90°: if $AB$ is a diameter, $AC \perp BC$.
+- The centre of a circle through three points lies on the perpendicular bisectors of the chords between them.
+!ex $A(-1, 2)$ and $B(5, 10)$ are the ends of a diameter. Find the equation of the circle.
+Centre = midpoint :: $(2, 6)$
+Radius = half of $AB$ :: $\frac{1}{2}\sqrt{36 + 64} = 5$
+= $(x - 2)^2 + (y - 6)^2 = 25$
+!end
+>>>
+F: $(x - a)^2 + (y - b)^2 = r^2$ :: Circle with centre (a, b), radius r
+F: $x^2 + y^2 + 2gx + 2fy + c = 0$ :: Centre (−g, −f), radius √(g² + f² − c)
+W: The centre's coordinates have the opposite signs to the brackets.
+W: The right-hand side is r², not r.
+W: A tangent is perpendicular to the radius, not parallel to it.
+W: Complete the square in x and in y separately.
+M: Centre and radius :: Completed squares with the correct centre and radius
+M: Tangent :: Radius gradient, its negative reciprocal, then the line through the point
+C: [1] The centre of $(x + 4)^2 + (y - 1)^2 = 9$ is | (4, −1) | *(−4, 1) | (4, 1) | (−4, −1) | Opposite signs.
+C: [1] The radius of $(x - 2)^2 + y^2 = 49$ is | 49 | *7 | 2 | 24.5 | √49.
+C: [1] The circle with centre (0, 0) and radius 3 is | x + y = 3 | x² + y² = 3 | *x² + y² = 9 | (x − 3)² + y² = 0 | r² = 9.
+C: [1] A tangent to a circle is perpendicular to | the x-axis | *the radius at the point of contact | any chord | the diameter | Tangent–radius property.
+C: [1] A line meets a circle and the quadratic has b² − 4ac < 0. The line | is a tangent | cuts twice | *misses the circle | passes through the centre | No real intersections.
+N: [3] Find the radius of $x^2 + y^2 - 8x + 6y = 0$. => 5 | M1 (x − 4)² + (y + 3)² = 25 | A1 5
+N: [3] Find the y-coordinate of the centre of $x^2 + y^2 + 2x - 10y + 1 = 0$. => 5 | A1 centre (−1, 5)
+N: [3] The tangent to $x^2 + y^2 = 25$ at (3, 4) is y = mx + c. Find c. => 6.25 ~ 25/4 {25/4} | M1 radius gradient 4/3, tangent −3/4 | A1 y − 4 = −¾(x − 3), c = 25/4
+N: [3] A(1, 3) and B(7, 11) are ends of a diameter. Find the radius. => 5 | A1 ½√(36 + 64) = 5
+N: [3] y = x meets $x^2 + y^2 = 18$ at two points. Find the positive x-coordinate. => 3 | M1 2x² = 18 | A1 3
+N: [3] Is the point (4, 5) inside, on or outside $(x - 1)^2 + (y - 1)^2 = 25$? Find the distance from the centre. => 5 | A1 √(9 + 16) = 5: on the circle
+
+== ms-4-1
+S: The radian is the natural unit for angles in mathematics: one radian is the angle that cuts off an arc equal to the radius. This lecture covers converting between degrees and radians and the simple formulas for arc length and sector area that radians give.
+<<<
+## The radian
+!def Radian | The angle at the centre of a circle subtended by an arc whose length equals the radius.
+A full circle has circumference $2\pi r$, so it contains $2\pi$ radians. Therefore
+$$2\pi \text{ rad} = 360° \qquad \pi \text{ rad} = 180°$$
+|Degrees|30°|45°|60°|90°|120°|180°|270°|360°|
+|Radians|$\frac{\pi}{6}$|$\frac{\pi}{4}$|$\frac{\pi}{3}$|$\frac{\pi}{2}$|$\frac{2\pi}{3}$|$\pi$|$\frac{3\pi}{2}$|$2\pi$|
+!key Degrees → radians: multiply by $\frac{\pi}{180}$. Radians → degrees: multiply by $\frac{180}{\pi}$. One radian is about 57.3°.
+## Arc length and sector area
+With $\theta$ **in radians**:
+$$s = r\theta \qquad A = \tfrac{1}{2}r^2\theta$$
+These are just the degree formulas with $\frac{\theta}{360} \times 2\pi$ replaced by $\theta$.
+!ex A sector has radius 8 cm and angle 1.2 radians. Find its arc length, area and perimeter.
+Arc :: $s = 8 \times 1.2 = 9.6$ cm
+Area :: $A = \frac{1}{2} \times 64 \times 1.2 = 38.4$ cm²
+Perimeter: arc plus two radii :: $9.6 + 16 = 25.6$ cm
+= 9.6 cm, 38.4 cm², 25.6 cm
+!end
+!warn These formulas only work with $\theta$ in **radians**. Set your calculator to radian mode for trigonometry in this topic.
+## Segments
+!def Segment | The region between a chord and its arc. Area = sector − triangle $= \frac{1}{2}r^2\theta - \frac{1}{2}r^2\sin\theta = \frac{1}{2}r^2(\theta - \sin\theta)$.
+!ex Find the area of the segment cut off by a chord subtending 2 radians at the centre of a circle of radius 5 cm.
+Sector :: $\frac{1}{2} \times 25 \times 2 = 25$
+Triangle :: $\frac{1}{2} \times 25 \times \sin 2 = 11.37$
+Segment :: $25 - 11.37 = 13.63$
+= 13.6 cm²
+!end
+!ex A sector has area 30 cm² and radius 6 cm. Find its angle in radians.
+$\frac{1}{2} \times 36 \times \theta = 30$ :: $18\theta = 30$
+= $\theta = \frac{5}{3} \approx 1.67$ rad
+!end
+## Chords and composite shapes
+The length of a chord subtending $\theta$ at the centre is $2r\sin\frac{\theta}{2}$ (split the isosceles triangle into two right-angled triangles), or use the cosine rule.
+>>>
+F: $\pi \text{ rad} = 180°$ :: Conversion
+F: $s = r\theta$ :: Arc length (θ in radians)
+F: $A = \tfrac{1}{2}r^2\theta$ :: Sector area (θ in radians)
+F: $\text{segment} = \tfrac{1}{2}r^2(\theta - \sin\theta)$ :: Segment area
+W: Use radians in s = rθ and A = ½r²θ.
+W: Put the calculator in radian mode for sin θ when θ is in radians.
+W: A sector's perimeter includes two radii.
+M: Arc or sector :: Correct formula with θ in radians
+M: Segment :: Sector minus triangle, both correct
+C: [1] 90° in radians is | π | *π/2 | π/4 | 2π | 90 × π/180.
+C: [1] π/3 radians in degrees is | 30° | *60° | 120° | 180° | 180 ÷ 3.
+C: [1] A sector has r = 5 and θ = 2 rad. Its arc length is | 2.5 | *10 | 25 | 50 | rθ.
+C: [1] A sector has r = 4 and θ = 0.5 rad. Its area is | 1 | 2 | *4 | 8 | ½ × 16 × 0.5.
+C: [1] One radian is about | 1° | *57.3° | 90° | 180° | 180/π.
+N: [1] Convert 135° to radians, giving your answer as a multiple of π (type the decimal coefficient). => 0.75 {135/180} | A1 3π/4
+N: [2] A sector has radius 10 cm and angle 0.8 rad. Find its arc length in cm. => 8 | A1 10 × 0.8
+N: [2] A sector has radius 6 cm and angle 1.5 rad. Find its area in cm². => 27 {0.5*36*1.5} | A1 27
+N: [3] A sector has radius 5 cm and perimeter 22 cm. Find its angle in radians. => 2.4 {12/5} | M1 arc = 12 | A1 12 ÷ 5 = 2.4
+N: [3] Find the segment area for r = 4, θ = π/2, to 3 s.f. => 4.57 {8*(pi/2-1)} | M1 ½ × 16 × (π/2 − 1) | A1 4.57
+N: [3] A chord subtends 1.2 rad at the centre of a circle of radius 10. Find the chord length to 3 s.f. => 11.3 {20*sin(0.6)} | M1 2 × 10 × sin 0.6 | A1 11.3

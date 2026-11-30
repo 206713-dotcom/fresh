@@ -1,0 +1,123 @@
+== ma-9-1
+S: Complex numbers start with one new number, i, whose square is −1. This lecture shows how to add, subtract, multiply and divide complex numbers, use conjugates, find square roots, and solve polynomial equations whose roots are not real.
+<<<
+## The number i
+!def i | A number with $i^2 = -1$. Then $\sqrt{-9} = \sqrt{9}\sqrt{-1} = 3i$.
+!def Complex number | $z = x + iy$, where $x$ is the **real part** $\text{Re}(z)$ and $y$ is the **imaginary part** $\text{Im}(z)$. Both $x$ and $y$ are real numbers.
+!analogy Real numbers live on a line. Complex numbers live on a whole plane: $i$ points "sideways" from the number line.
+!key Powers of $i$ cycle: $i^1 = i$, $i^2 = -1$, $i^3 = -i$, $i^4 = 1$, then repeat.
+## Arithmetic
+Add and subtract real and imaginary parts separately. Multiply out brackets and replace $i^2$ by $-1$.
+!ex Find $(3 + 2i)(1 - 4i)$.
+Expand :: $3 - 12i + 2i - 8i^2$
+$i^2 = -1$ :: $3 - 10i + 8$
+= $11 - 10i$
+!end
+## The conjugate and division
+!def Conjugate | The conjugate of $z = x + iy$ is $z^* = x - iy$. Then $zz^* = x^2 + y^2$, a **real** number.
+!key To divide, multiply top and bottom by the **conjugate of the bottom**.
+!ex Write $\dfrac{5 + i}{2 - 3i}$ in the form $x + iy$.
+Multiply by $\frac{2 + 3i}{2 + 3i}$ :: top $(5 + i)(2 + 3i) = 10 + 15i + 2i - 3 = 7 + 17i$
+Bottom :: $2^2 + 3^2 = 13$
+= $\frac{7}{13} + \frac{17}{13}i$
+!end
+## Square roots
+!ex Find the square roots of $5 + 12i$.
+Let $(a + ib)^2 = 5 + 12i$ :: $a^2 - b^2 + 2abi = 5 + 12i$
+Compare :: $a^2 - b^2 = 5$ and $ab = 6$
+Substitute $b = \frac{6}{a}$ :: $a^4 - 5a^2 - 36 = 0$, so $a^2 = 9$
+= $\pm(3 + 2i)$
+!end
+## Solving equations
+!ex Solve $z^2 - 4z + 13 = 0$.
+Formula :: $z = \frac{4 \pm \sqrt{16 - 52}}{2} = \frac{4 \pm \sqrt{-36}}{2}$
+$\sqrt{-36} = 6i$ :: $\frac{4 \pm 6i}{2}$
+= $z = 2 \pm 3i$
+!end
+!key For a polynomial with **real** coefficients, non-real roots come in **conjugate pairs**: if $2 + 3i$ is a root, so is $2 - 3i$.
+!ex $1 + i$ is a root of $z^3 - 4z^2 + 6z - 4 = 0$. Find the other roots.
+Conjugate root :: $1 - i$
+Quadratic factor :: $(z - (1 + i))(z - (1 - i)) = z^2 - 2z + 2$
+Divide :: $z^3 - 4z^2 + 6z - 4 = (z^2 - 2z + 2)(z - 2)$
+= Roots $1 + i$, $1 - i$, $2$
+!end
+>>>
+F: $i^2 = -1$ :: Definition
+F: $z^* = x - iy,\ zz^* = x^2 + y^2$ :: Conjugate
+F: $\frac{a}{b} = \frac{ab^*}{bb^*}$ :: Division
+W: Replace i² by −1.
+W: Multiply by the conjugate of the denominator.
+W: Real-coefficient polynomials: roots come in conjugate pairs.
+M: Division :: Conjugate used, simplified to x + iy
+M: Equation :: Roots found, conjugate pair used, factor divided out
+C: [1] $i^2$ equals | 1 | *−1 | i | −i | Definition.
+C: [1] $i^3$ equals | 1 | −1 | i | *−i | i² × i.
+C: [1] The conjugate of $4 - 7i$ is | −4 + 7i | *4 + 7i | 4 − 7i | 7 − 4i | Flip the imaginary sign.
+C: [1] $(2 + i)(2 - i)$ equals | 3 | *5 | 4 − i | 4 + 1i | 4 − i².
+C: [1] If $3 - i$ is a root of a real cubic, another root is | −3 + i | *3 + i | 1 − 3i | 3 | Conjugate pair.
+N: [2] Find the real part of $(2 + 3i)(4 - i)$. => 11 | A1 8 + 3
+N: [2] Find the imaginary part of $(2 + 3i)(4 - i)$. => 10 | A1 −2 + 12
+N: [3] Find the real part of $\frac{10}{3 + i}$. => 3 | A1 10(3 − i)/10
+N: [3] Solve $z^2 + 6z + 25 = 0$. Give the positive imaginary part. => 4 | A1 −3 ± 4i
+N: [3] The square roots of $-5 + 12i$ are $\pm(a + ib)$. Find $a$, taking $a > 0$. => 2 | A1 ±(2 + 3i)
+N: [3] Find $\lvert (1 + 2i)^2 \rvert$. => 5 | A1 −3 + 4i
+
+== ma-9-2
+S: Complex numbers can be drawn as points on an Argand diagram. This lecture covers the modulus and argument, the polar and exponential forms, how multiplication and division look in those forms, and loci such as circles and perpendicular bisectors.
+<<<
+## The Argand diagram
+!def Argand diagram | A plane with the real part across and the imaginary part up. $z = x + iy$ is the point $(x, y)$.
+!plot z = 3 + 4i on an Argand diagram: modulus 5, argument 0.927 rad. | win -1 5 -1 5 | square | xl Re | yl Im | arrow 0 0 3 4 c0 | dseg 3 0 3 4 | pt 3 4 3 + 4i | ang 3 0 0 0 3 4 θ | lab 1.2 2.4 r = 5
+## Modulus and argument
+!def Modulus | $\lvert z \rvert = r = \sqrt{x^2 + y^2}$, the distance from the origin.
+!def Argument | $\arg z = \theta$, the angle from the positive real axis, measured anticlockwise, with $-\pi < \theta \le \pi$.
+!warn Find $\theta$ by sketching. $\tan^{-1}\frac{y}{x}$ alone is wrong in the 2nd and 3rd quadrants. For $-1 - i$, the argument is $-\frac{3\pi}{4}$, not $\frac{\pi}{4}$.
+!ex Find the modulus and argument of $z = -\sqrt{3} + i$.
+Modulus :: $\sqrt{3 + 1} = 2$
+Sketch: 2nd quadrant; basic angle :: $\tan^{-1}\frac{1}{\sqrt{3}} = \frac{\pi}{6}$
+Argument :: $\pi - \frac{\pi}{6}$
+= $\lvert z \rvert = 2$, $\arg z = \frac{5\pi}{6}$
+!end
+## Polar and exponential forms
+$$z = r(\cos\theta + i\sin\theta) = re^{i\theta}$$
+!key When you **multiply**, multiply the moduli and **add** the arguments. When you **divide**, divide the moduli and **subtract** the arguments.
+!ex $z = 2e^{i\pi/3}$ and $w = 3e^{i\pi/6}$. Find $zw$.
+Moduli :: $2 \times 3 = 6$
+Arguments :: $\frac{\pi}{3} + \frac{\pi}{6} = \frac{\pi}{2}$
+= $zw = 6e^{i\pi/2} = 6i$
+!end
+## Loci
+|Locus|Meaning|Shape|
+|$\lvert z - a \rvert = r$|distance from $a$ is $r$|circle, centre $a$, radius $r$|
+|$\lvert z - a \rvert = \lvert z - b \rvert$|equally far from $a$ and $b$|perpendicular bisector of $ab$|
+|$\arg(z - a) = \alpha$|angle from $a$ is $\alpha$|half-line from $a$ (not including $a$)|
+!ex Describe the locus $\lvert z - 2 - i \rvert = 3$.
+Write as $\lvert z - (2 + i) \rvert = 3$ :: distance from $2 + i$ is 3
+= Circle, centre $(2, 1)$, radius 3
+!end
+!tip $\lvert z - a \rvert \le r$ shades the **inside** of the circle, including the edge.
+!ex Find the least value of $\lvert z \rvert$ for $z$ on the circle $\lvert z - 3 - 4i \rvert = 2$.
+Distance from origin to centre :: $\sqrt{9 + 16} = 5$
+Closest point is along that line :: $5 - 2$
+= Least $\lvert z \rvert = 3$
+!end
+>>>
+F: $\lvert z \rvert = \sqrt{x^2 + y^2}$ :: Modulus
+F: $z = r(\cos\theta + i\sin\theta) = re^{i\theta}$ :: Polar and exponential forms
+F: $\lvert zw \rvert = \lvert z \rvert\lvert w \rvert,\ \arg(zw) = \arg z + \arg w$ :: Multiplying
+W: Sketch to get the argument in the right quadrant.
+W: The argument lies between −π and π.
+W: |z − a| is distance from a: write a with brackets.
+M: Modulus–argument :: Both found, argument in correct quadrant
+M: Locus :: Correct shape with centre or points stated
+C: [1] $\lvert 6 - 8i \rvert$ is | 14 | *10 | 2 | 100 | √(36 + 64).
+C: [1] $\arg(5i)$ is | 0 | *π/2 | π | 5 | On the positive imaginary axis.
+C: [1] $\arg(-4)$ is | 0 | π/2 | *π | −π/2 | Negative real axis.
+C: [1] Multiplying complex numbers | adds moduli | *adds arguments | multiplies arguments | subtracts moduli | Polar form.
+C: [1] $\lvert z - 1 \rvert = \lvert z + 1 \rvert$ is | a circle | *the imaginary axis | the real axis | the point 0 | Perpendicular bisector of −1 and 1.
+N: [2] Find $\lvert 5 + 12i \rvert$. => 13 | A1 √169
+N: [3] Find $\arg(1 + i\sqrt{3})$, in radians, to 3 s.f. => 1.05 {pi/3} | A1 π/3
+N: [3] Find $\arg(-1 - i)$, in radians, to 3 s.f. => -2.36 {-3*pi/4} | A1 −3π/4
+N: [3] $z = 4e^{i\pi/2}$, $w = 2e^{i\pi/6}$. Find $\lvert z/w \rvert$. => 2 | A1 4 ÷ 2
+N: [3] Find the radius of the circle $\lvert z + 1 - 2i \rvert = 7$. => 7 | A1 7
+N: [3] Find the greatest value of $\lvert z \rvert$ on $\lvert z - 6 - 8i \rvert = 3$. => 13 | A1 10 + 3

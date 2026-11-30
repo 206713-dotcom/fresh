@@ -1,0 +1,263 @@
+== mi-8-1
+S: Probability measures how likely something is, on a scale from 0 (impossible) to 1 (certain). This lecture explains the scale, how to work out probabilities for equally likely outcomes, and the rule that the probability of an event not happening is 1 minus the probability that it does.
+<<<
+## The probability scale
+!def Probability | A number from 0 to 1 that measures how likely an event is. 0 means impossible, 1 means certain.
+!plot The probability scale. | noaxes | win -0.1 1.1 -0.6 0.8 | h 130 | seg 0 0 1 0 | tick 0 0 0 | tick 0.5 0 ½ | tick 1 0 1 | lab 0 0.45 impossible | lab 0.5 0.45 even chance | lab 1 0.45 certain
+Probabilities are written as fractions, decimals or percentages: $\frac{1}{4}$, 0.25 or 25%. Never as "1 in 4" or "1 : 4" in an exam answer.
+!warn A probability can never be more than 1 or less than 0. An answer of 1.3 or −0.2 shows a mistake.
+## Equally likely outcomes
+!def Outcome | One possible result, such as rolling a 4.
+!def Event | A set of outcomes you are interested in, such as "rolling an even number".
+When all outcomes are **equally likely**:
+$$P(\text{event}) = \frac{\text{number of outcomes in the event}}{\text{total number of outcomes}}$$
+!ex A fair dice is rolled. Find the probability of rolling a prime number.
+All outcomes :: 1, 2, 3, 4, 5, 6: six of them
+Prime outcomes :: 2, 3, 5: three of them
+= $P(\text{prime}) = \frac{3}{6} = \frac{1}{2}$
+!end
+!ex A bag has 4 red, 5 blue and 3 green counters. One is taken at random. Find P(blue) and P(not green).
+Total :: $4 + 5 + 3 = 12$
+P(blue) :: $\frac{5}{12}$
+Not green means red or blue :: $\frac{4 + 5}{12} = \frac{9}{12} = \frac{3}{4}$
+= $\frac{5}{12}$ and $\frac{3}{4}$
+!end
+!key "At random" means every item has the same chance. "Fair" means every outcome of a dice or coin is equally likely.
+## The probability that an event does not happen
+An event either happens or it does not, so the two probabilities add up to 1.
+$$P(\text{not } A) = 1 - P(A)$$
+!ex The probability that a bus is late is 0.15. Find the probability that it is not late.
+Subtract from 1 :: $1 - 0.15$
+= 0.85
+!end
+## Probabilities that add to 1
+The probabilities of **all** the possible outcomes add up to 1. This lets you find a missing one.
+!ex A spinner lands on red, blue, green or yellow. P(red) = 0.3, P(blue) = 0.25, P(green) = 0.2. Find P(yellow).
+All four add up to 1 :: $1 - (0.3 + 0.25 + 0.2)$
+Subtract :: $1 - 0.75$
+= 0.25
+!end
+!ex In a table, P(A) = $x$, P(B) = $2x$, P(C) = $3x$, P(D) = 0.4. Find $x$.
+The total is 1 :: $x + 2x + 3x + 0.4 = 1$
+Simplify :: $6x = 0.6$
+= $x = 0.1$
+!end
+>>>
+F: $P(A) = \frac{\text{favourable outcomes}}{\text{total outcomes}}$ :: Equally likely outcomes
+F: $P(\text{not } A) = 1 - P(A)$ :: Complement
+F: $\sum P = 1$ :: All outcomes together
+W: A probability is between 0 and 1.
+W: Write probabilities as fractions, decimals or percentages, not "1 in 4".
+W: Count the total carefully, including every item.
+W: The rule for "not" is 1 − P, not 1 ÷ P.
+M: Probability :: A correct fraction (or decimal), simplified where possible
+C: [1] Which value cannot be a probability? | 0 | 0.99 | *1.2 | ½ | Probabilities are at most 1.
+C: [1] A fair dice is rolled. P(a number greater than 4) is | ⅙ | *⅓ | ½ | ⅔ | 5 and 6: 2 of 6.
+C: [1] P(rain) = 0.35. P(no rain) is | 0.35 | *0.65 | 0.75 | 1.35 | 1 − 0.35.
+C: [1] A bag has 3 red and 7 blue balls. P(red) is | ³⁄₇ | *³⁄₁₀ | ⁷⁄₁₀ | ⅓ | 3 out of 10.
+C: [1] An event that is certain has probability | 0 | ½ | *1 | 100 | Certain = 1.
+N: [1] A card is chosen at random from 20 cards numbered 1 to 20. Find P(a multiple of 5) as a fraction or decimal. => 0.2 ~ 1/5 {4/20} | A1 4/20 = 1/5
+N: [1] P(win) = 0.08. Find P(not win). => 0.92 {1-0.08} | A1 0.92
+N: [2] Probabilities of three outcomes are 0.45, 0.3 and x. Find x. => 0.25 {1-0.75} | M1 1 − 0.75 | A1 0.25
+N: [2] A letter is chosen at random from the word PROBABILITY. Find P(B) as a fraction or decimal correct to 3 s.f. => 2/11 ~ 0.182 {2/11} | M1 11 letters, 2 B's | A1 2/11
+N: [2] P(A) = 2x, P(B) = 3x, P(C) = 0.5 and these are all the outcomes. Find x. => 0.1 {0.5/5} | M1 5x = 0.5 | A1 0.1
+N: [2] A bag has 5 red, 8 blue and 7 white beads. Find P(not blue) as a fraction or decimal. => 0.6 ~ 3/5 {12/20} | M1 12 of 20 | A1 0.6
+
+== mi-8-2
+S: When outcomes are not equally likely, probability is estimated by experiment. This lecture covers relative frequency, why more trials give a better estimate, and how to use a probability to predict how many times an event will happen.
+<<<
+## Relative frequency
+!def Relative frequency | The fraction of trials in which an event happened: $\dfrac{\text{number of times it happened}}{\text{number of trials}}$. It is an **estimate** of the probability.
+!ex A drawing pin is dropped 200 times. It lands point up 74 times. Estimate the probability that it lands point up.
+Relative frequency :: $\dfrac{74}{200}$
+= 0.37
+!end
+!key **More trials give a more reliable estimate.** With a few trials, chance has a big effect. With many trials, the relative frequency settles close to the true probability. The live model on this page shows this.
+## Is it fair?
+!ex A dice is rolled 600 times and lands on 6 a total of 180 times. Is it fair?
+Relative frequency of a six :: $180 \div 600 = 0.3$
+For a fair dice it should be close to :: $\frac{1}{6} = 0.167$
+0.3 is far from 0.167, after a large number of rolls.
+= It is probably biased
+!end
+!def Biased | Not fair: some outcomes are more likely than they should be.
+!warn Small differences are normal. 105 sixes in 600 rolls (0.175) is close enough to 0.167 to be fair.
+## Expected frequency
+!def Expected frequency | How many times you expect an event to happen: $\text{probability} \times \text{number of trials}$.
+!ex The probability that a seed grows is 0.85. How many of 400 seeds do you expect to grow?
+Multiply :: $0.85 \times 400$
+= 340
+!end
+!ex A fair coin is flipped 50 times. How many heads do you expect?
+Probability × trials :: $\frac{1}{2} \times 50$
+= 25
+!end
+!note Expected does not mean certain. You might get 22 heads or 28. The expected number is the long-run average.
+!ex A spinner was spun 80 times and landed on red 28 times. Use this to predict how many reds there will be in 500 spins.
+Estimated probability :: $28 \div 80 = 0.35$
+Expected frequency :: $0.35 \times 500 = 175$
+= about 175
+!end
+>>>
+F: $\text{relative frequency} = \frac{\text{frequency}}{\text{number of trials}}$ :: An estimate of probability
+F: $\text{expected frequency} = P \times n$ :: n trials
+W: Relative frequency is only an estimate; more trials make it better.
+W: Expected frequency is not a guarantee.
+W: Use the total number of trials as the denominator.
+M: Relative frequency :: Frequency divided by the total trials
+M: Expected number :: Probability × number of trials
+C: [1] A coin lands heads 37 times in 80 flips. The relative frequency of heads is | 37 | *0.4625 | 0.5 | 0.37 | 37 ÷ 80.
+C: [1] Which estimate is most reliable? | 10 trials | 50 trials | 100 trials | *1000 trials | More trials.
+C: [1] P(a light bulb fails) = 0.02. In 500 bulbs, the expected number that fail is | 2 | *10 | 25 | 50 | 0.02 × 500.
+C: [1] A dice gives 400 sixes in 1200 rolls. It is probably | fair | *biased towards 6 | biased against 6 | impossible to say | 400/1200 = ⅓, far above ⅙.
+C: [1] Expected frequency means | the exact result | *the long-run average number | the most likely single result | the relative frequency | It is P × n.
+N: [1] A spinner lands on blue 45 times in 150 spins. Find the relative frequency of blue. => 0.3 {45/150} | A1 0.3
+N: [1] P(red) = 0.15. How many reds are expected in 300 spins? => 45 {0.15*300} | A1 45
+N: [2] A fair dice is rolled 240 times. How many fives are expected? => 40 {240/6} | M1 ⅙ × 240 | A1 40
+N: [2] A survey of 80 people found 52 prefer tea. Estimate how many of 2000 people prefer tea. => 1300 {52/80*2000} | M1 0.65 | A1 1300
+N: [2] A biased coin lands heads with probability 0.6. In 350 flips, how many tails are expected? => 140 {0.4*350} | M1 P(tails) = 0.4 | A1 140
+N: [2] A machine makes 2500 parts and 45 are faulty. Estimate P(faulty) as a decimal. => 0.018 {45/2500} | A1 0.018
+
+== mi-8-3
+S: Combined events involve two or more things happening, such as rolling two dice or picking two cards. This lecture covers sample space diagrams, Venn diagrams, tree diagrams, the AND and OR rules, and the difference between picking with and without replacement.
+<<<
+## Sample space diagrams
+For two simple experiments, list every combination in a grid.
+!ex Two fair dice are rolled and the scores added. Find P(total of 8).
+There are $6 \times 6 = 36$ equally likely outcomes in the grid.
+The pairs that make 8 :: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2): five of them
+= $P(8) = \frac{5}{36}$
+!end
+|+|1|2|3|4|5|6|
+|1|2|3|4|5|6|7|
+|2|3|4|5|6|7|8|
+|3|4|5|6|7|8|9|
+|4|5|6|7|8|9|10|
+|5|6|7|8|9|10|11|
+|6|7|8|9|10|11|12|
+## Independent events: AND means multiply
+!def Independent events | Events where one happening does not change the probability of the other, such as two separate coin flips.
+!key For independent events, **P(A and B) = P(A) × P(B)**.
+!ex A coin is flipped and a dice is rolled. Find P(head and a 6).
+Multiply :: $\frac{1}{2} \times \frac{1}{6}$
+= $\frac{1}{12}$
+!end
+## Mutually exclusive events: OR means add
+!def Mutually exclusive | Events that cannot happen at the same time, such as rolling a 2 and rolling a 5 on one dice.
+!key For mutually exclusive events, **P(A or B) = P(A) + P(B)**.
+## Tree diagrams
+A tree diagram shows two (or more) stages. Each set of branches from one point adds up to 1.
+!plot A tree diagram for two picks from a bag of 3 red and 2 blue, WITH replacement. | noaxes | win 0 10 0 8 | seg 0.5 4 4 6.2 | seg 0.5 4 4 1.8 | seg 4.6 6.2 8 7.3 | seg 4.6 6.2 8 5.1 | seg 4.6 1.8 8 2.9 | seg 4.6 1.8 8 0.7 | lab 4.3 6.2 R | lab 4.3 1.8 B | lab 8.4 7.3 R | lab 8.4 5.1 B | lab 8.4 2.9 R | lab 8.4 0.7 B | lab 2 5.6 3/5 | lab 2 2.4 2/5 | lab 6.2 7.3 3/5 | lab 6.2 5.2 2/5 | lab 6.2 2.9 3/5 | lab 6.2 0.8 2/5
+!key **Multiply along the branches** to get the probability of a path. **Add the paths** that give the outcome you want.
+!ex From the tree, find P(one red and one blue).
+Path red then blue :: $\frac{3}{5} \times \frac{2}{5} = \frac{6}{25}$
+Path blue then red :: $\frac{2}{5} \times \frac{3}{5} = \frac{6}{25}$
+Add the two paths :: $\frac{12}{25}$
+= $\frac{12}{25}$
+!end
+## Without replacement
+If the first item is **not put back**, the second pick has one fewer item, and the probabilities on the second branches change.
+!ex A bag has 3 red and 2 blue counters. Two are taken without replacement. Find P(both red).
+First pick :: $\frac{3}{5}$
+One red has gone: 2 red left out of 4 :: $\frac{2}{4}$
+Multiply :: $\frac{3}{5} \times \frac{2}{4} = \frac{6}{20}$
+= $\frac{3}{10}$
+!end
+!warn Without replacement, **both** the top and the bottom of the second fraction change (if the same colour was taken).
+## "At least one"
+!tip "At least one" is quickest by the complement: $P(\text{at least one}) = 1 - P(\text{none})$.
+!ex A dice is rolled three times. Find P(at least one six).
+P(no six on one roll) :: $\frac{5}{6}$
+P(no six in three rolls) :: $\left(\frac{5}{6}\right)^3 = \frac{125}{216}$
+Subtract from 1 :: $1 - \frac{125}{216} = \frac{91}{216}$
+= $\frac{91}{216}$
+!end
+## Venn diagrams and probability
+A Venn diagram with numbers in each region gives probabilities directly: divide the number in the region by the total.
+!ex In a class of 30, 12 study art, 15 study music and 5 study both. One student is chosen. Find P(art or music).
+Art only :: $12 - 5 = 7$; music only :: $15 - 5 = 10$
+Art or music (or both) :: $7 + 5 + 10 = 22$
+= $\frac{22}{30} = \frac{11}{15}$
+!end
+>>>
+F: $P(A \text{ and } B) = P(A) \times P(B)$ :: Independent events
+F: $P(A \text{ or } B) = P(A) + P(B)$ :: Mutually exclusive events
+F: $P(\text{at least one}) = 1 - P(\text{none})$ :: Complement shortcut
+W: Multiply along branches; add between paths.
+W: Without replacement, the second fractions change.
+W: "One of each" has two paths (RB and BR).
+W: Add only for events that cannot happen together.
+M: Tree diagram :: Correct probabilities on all branches, then the right paths multiplied and added
+M: Without replacement :: The second-pick fraction with one fewer in the total
+C: [1] Two coins are flipped. P(two heads) is | ½ | *¼ | ⅓ | ¾ | ½ × ½.
+C: [1] Two dice are rolled. P(total 7) is | ⁷⁄₃₆ | *⅙ | ¹⁄₁₂ | ⁵⁄₃₆ | 6 pairs of 36.
+C: [1] A bag has 4 red and 6 blue. Two are taken without replacement. P(red then red) is | ⁴⁄₂₅ | *²⁄₁₅ | ¹⁶⁄₁₀₀ | ⅖ | ⁴⁄₁₀ × ³⁄₉ = ¹²⁄₉₀.
+C: [1] On a tree diagram, probabilities along a path are | added | *multiplied | subtracted | divided | AND means multiply.
+C: [1] P(at least one six in two rolls) is | ²⁄₆ | *¹¹⁄₃₆ | ¹⁰⁄₃₆ | ¹⁄₃₆ | 1 − ²⁵⁄₃₆.
+N: [2] P(A) = 0.4 and P(B) = 0.3, independent. Find P(A and B). => 0.12 {0.4*0.3} | A1 0.12
+N: [2] Two fair dice are rolled. Find P(both even) as a fraction or decimal. => 0.25 ~ 1/4 {1/4} | M1 ½ × ½ | A1 ¼
+N: [3] A bag has 5 red and 3 blue. Two are taken with replacement. Find P(one of each colour) as a fraction or decimal. => 30/64 ~ 0.469 {2*5/8*3/8} | M1 ⅝ × ⅜ twice | A1 30/64
+N: [3] A bag has 5 red and 3 blue. Two are taken without replacement. Find P(both blue) as a fraction or decimal correct to 3 s.f. => 3/28 ~ 0.107 {3/8*2/7} | M1 ⅜ × ²⁄₇ | A1 6/56 = 3/28
+N: [3] P(rain on a day) = 0.3, independently. Find P(no rain on 3 days) to 3 s.f. => 0.343 {0.7^3} | M1 0.7³ | A1 0.343
+N: [3] P(rain on a day) = 0.3, independently. Find P(rain on at least one of 3 days) to 3 s.f. => 0.657 {1-0.343} | M1 1 − 0.7³ | A1 0.657
+
+== mi-8-4
+S: Conditional probability is the probability of an event when you already know that another event has happened. This lecture, for Extended students, finds it from Venn diagrams, two-way tables and tree diagrams by shrinking the set of possibilities.
+<<<
+## The idea: shrink the sample space
+!def Conditional probability | $P(A \mid B)$ means the probability of $A$ **given that** $B$ has happened.
+!key When you are told $B$ happened, **only the outcomes in $B$ are still possible**. So $B$ becomes the new total.
+$$P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)} = \frac{n(A \cap B)}{n(B)}$$
+## From a two-way table
+|  |Walk|Bus|Total|
+|Year 10|18|12|30|
+|Year 11|10|20|30|
+|Total|28|32|60|
+!ex A student is chosen at random. Given that the student takes the bus, find the probability that they are in Year 11.
+"Given bus": only the bus column counts :: 32 students
+Of these, Year 11 :: 20
+= $\frac{20}{32} = \frac{5}{8}$
+!end
+!warn Compare with P(Year 11 and bus) $= \frac{20}{60}$. The "given" changes the denominator to the bus total.
+## From a Venn diagram
+!ex In a group of 40, 22 like tea, 18 like coffee and 7 like both. Given that a person likes coffee, find P(they like tea).
+Given coffee: the coffee circle is the new total :: 18
+Of these, also tea (the overlap) :: 7
+= $\frac{7}{18}$
+!end
+## From a tree diagram
+On a tree for events in order, the **second** branches are already conditional: they assume the first event happened.
+!ex 30% of days are rainy. On a rainy day P(late) = 0.4; on a dry day P(late) = 0.1. Given that Sam is late, find P(it was rainy).
+P(rain and late) :: $0.3 \times 0.4 = 0.12$
+P(dry and late) :: $0.7 \times 0.1 = 0.07$
+P(late) :: $0.12 + 0.07 = 0.19$
+Given late :: $\dfrac{0.12}{0.19}$
+= 0.632 (3 s.f.)
+!end
+!tip Find every path that ends in the "given" event. Their total is the denominator. The path you want is the numerator.
+## Independent or not?
+If $P(A \mid B) = P(A)$, knowing $B$ makes no difference, so $A$ and $B$ are **independent**.
+!ex In the table above, is "Year 11" independent of "bus"?
+P(Year 11) :: $\frac{30}{60} = 0.5$
+P(Year 11 | bus) :: $\frac{20}{32} = 0.625$
+They are different.
+= Not independent
+!end
+>>>
+F: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ :: Conditional probability
+F: $P(A \mid B) = P(A) \iff \text{independent}$ :: Test for independence
+W: The "given" event is the new total, not the whole group.
+W: P(A | B) is not usually equal to P(B | A).
+W: On a tree, add all paths ending in the given event for the denominator.
+M: Conditional probability :: The restricted total and the correct numerator
+C: [1] In a table, 40 people own a dog and 15 of them own a cat too. P(cat | dog) is | ¹⁵⁄₅₅ | *³⁄₈ | ¹⁵⁄₁₀₀ | ⁴⁰⁄₁₅ | 15 of the 40 dog owners.
+C: [1] If P(A | B) = P(A), then A and B are | mutually exclusive | *independent | certain | impossible | B gives no information about A.
+C: [1] P(A and B) = 0.12 and P(B) = 0.4. P(A | B) is | 0.048 | *0.3 | 0.52 | 0.28 | 0.12 ÷ 0.4.
+C: [1] "Given that" in a probability question changes | the numerator only | *the total you divide by | nothing | the answer to 1 | The sample space shrinks.
+C: [1] In a Venn diagram, n(A ∩ B) = 6 and n(A) = 15. P(B | A) is | ⁶⁄₉ | *⅖ | ¹⁵⁄₆ | ⁹⁄₁₅ | 6 of the 15 in A.
+N: [2] Of 50 students, 20 play chess; 8 of the chess players also play football. Find P(football | chess). => 0.4 ~ 2/5 {8/20} | A1 8/20 = 0.4
+N: [2] P(A and B) = 0.18 and P(B) = 0.6. Find P(A | B). => 0.3 {0.18/0.6} | A1 0.3
+N: [3] A bag has 4 red and 6 blue. Two are taken without replacement. Given the first is red, find P(second is red) as a fraction or decimal correct to 3 s.f. => 1/3 ~ 0.333 {3/9} | M1 3 red left of 9 | A1 ⅓
+N: [3] P(rain) = 0.4. P(late | rain) = 0.5, P(late | no rain) = 0.2. Find P(late). => 0.32 {0.4*0.5+0.6*0.2} | M1 0.2 + 0.12 | A1 0.32
+N: [3] Using the same data, find P(rain | late). => 0.625 {0.2/0.32} | M1 0.2 ÷ 0.32 | A1 0.625
+N: [3] Of 60 people, 36 are adults; 27 of the adults and 6 of the children wear glasses. Given a person wears glasses, find P(adult) to 3 s.f. => 0.818 {27/33} | M1 33 wear glasses | A1 27/33 = 0.818

@@ -1,0 +1,200 @@
+== ms-1-1
+S: Completing the square rewrites any quadratic as a(x + p)² + q. In that form you can read off the vertex, the line of symmetry and the least or greatest value at a glance, and solve the equation without the formula. This lecture builds the method step by step, including when a is not 1.
+<<<
+## Why this form is useful
+A square is never negative: $(x - 3)^2 \ge 0$ for every $x$, and it equals 0 only when $x = 3$. So
+$$y = (x - 3)^2 + 5$$
+is smallest when the bracket is 0. The least value of $y$ is 5, at $x = 3$. The graph has its **vertex** (turning point) at $(3, 5)$ and is symmetrical about the line $x = 3$.
+!key $y = a(x + p)^2 + q$ has its vertex at $(-p, q)$. If $a > 0$ it is a **minimum**; if $a < 0$ it is a **maximum**. The line of symmetry is $x = -p$.
+!warn The sign flips: $(x + 2)^2$ is zero when $x = -2$. Vertex $x$-coordinate is $-p$.
+## When the coefficient of x² is 1
+$(x + p)^2 = x^2 + 2px + p^2$. So the number in the bracket is **half the coefficient of $x$**, and you must subtract $p^2$ to cancel the extra term.
+!ex Write $x^2 + 8x + 3$ in the form $(x + p)^2 + q$.
+Half of 8 :: $p = 4$
+$(x + 4)^2 = x^2 + 8x + 16$, which is 16 too many :: $(x + 4)^2 - 16 + 3$
+Simplify :: $(x + 4)^2 - 13$
+= $(x + 4)^2 - 13$; vertex $(-4, -13)$, a minimum
+!end
+!ex Write $x^2 - 5x + 1$ in completed square form.
+Half of −5 :: $p = -\frac{5}{2}$
+Subtract $p^2 = \frac{25}{4}$ :: $\left(x - \frac{5}{2}\right)^2 - \frac{25}{4} + 1$
+Simplify :: $\left(x - \frac{5}{2}\right)^2 - \frac{21}{4}$
+= $\left(x - \frac{5}{2}\right)^2 - \frac{21}{4}$
+!end
+## When the coefficient of x² is not 1
+Take the coefficient out of the $x^2$ and $x$ terms first.
+!ex Write $2x^2 - 12x + 7$ in the form $a(x + p)^2 + q$.
+Factor 2 out of the first two terms :: $2(x^2 - 6x) + 7$
+Complete the square inside :: $2[(x - 3)^2 - 9] + 7$
+Multiply out the square bracket :: $2(x - 3)^2 - 18 + 7$
+= $2(x - 3)^2 - 11$; minimum $-11$ at $x = 3$
+!end
+!ex Write $5 + 4x - x^2$ in the form $a - (x + b)^2$, and state its maximum value.
+Write it as $-(x^2 - 4x) + 5$ :: take out the minus sign
+Complete the square :: $-[(x - 2)^2 - 4] + 5$
+Expand the minus :: $-(x - 2)^2 + 4 + 5$
+= $9 - (x - 2)^2$; maximum 9 at $x = 2$
+!end
+!warn When you take out a factor, it multiplies the $-p^2$ as well. Forgetting that is the classic slip: in the example above, $2 \times (-9) = -18$, not $-9$.
+## Solving by completing the square
+!ex Solve $x^2 + 6x - 2 = 0$, leaving your answer in exact form.
+Complete the square :: $(x + 3)^2 - 11 = 0$
+Rearrange :: $(x + 3)^2 = 11$
+Square root, with ± :: $x + 3 = \pm\sqrt{11}$
+= $x = -3 \pm \sqrt{11}$
+!end
+!tip The quadratic formula itself comes from completing the square on $ax^2 + bx + c = 0$.
+## Range of a quadratic
+The completed square form gives the range immediately.
+!ex Find the range of $f(x) = x^2 - 4x + 9$ for all real $x$.
+Complete the square :: $(x - 2)^2 + 5$
+The square is at least 0 :: $f(x) \ge 5$
+= Range $f(x) \ge 5$
+!end
+>>>
+F: $x^2 + bx + c = \left(x + \tfrac{b}{2}\right)^2 - \left(\tfrac{b}{2}\right)^2 + c$ :: Completing the square
+F: $y = a(x + p)^2 + q \Rightarrow \text{vertex } (-p, q)$ :: Minimum if a > 0, maximum if a < 0
+W: The vertex of (x + p)² + q is at x = −p, not +p.
+W: When a factor is taken out, multiply −p² by it too.
+W: Square roots give ± two answers.
+W: Halve the coefficient of x, including its sign.
+M: Completed square form :: Correct p and q (and a), with working shown
+M: Vertex or range :: Read from the completed square form with the correct sign
+C: [1] $x^2 + 10x + 4 = (x + 5)^2 + q$. q is | 4 | 29 | *−21 | −25 | 4 − 25.
+C: [1] The vertex of $y = (x - 2)^2 - 7$ is | (−2, −7) | *(2, −7) | (2, 7) | (−7, 2) | The bracket is zero at x = 2.
+C: [1] The maximum value of $3 - (x + 1)^2$ is | 1 | −1 | *3 | 4 | The square is at least 0.
+C: [1] $2(x - 1)^2 + 5$ expands to | $2x^2 - 2x + 6$ | *$2x^2 - 4x + 7$ | $2x^2 - 4x + 6$ | $4x^2 - 4x + 7$ | 2(x² − 2x + 1) + 5.
+C: [1] The range of $f(x) = (x + 4)^2 - 3$ for all real x is | f(x) ≥ 4 | *f(x) ≥ −3 | f(x) ≤ −3 | all real numbers | The least value is −3.
+N: [2] $x^2 - 6x + 2 = (x - p)^2 + q$. Find q. => -7 {2-9} | M1 p = 3 | A1 2 − 9 = −7
+N: [3] $2x^2 + 8x + 1 = a(x + b)^2 + c$. Find c. => -7 {1-8} | M1 2(x² + 4x) + 1 | M1 2(x + 2)² − 8 + 1 | A1 −7
+N: [2] Find the minimum value of $x^2 + 4x + 10$. => 6 {10-4} | M1 (x + 2)² + 6 | A1 6
+N: [3] $7 - 6x - x^2 = a - (x + b)^2$. Find a. => 16 {7+9} | M1 −(x² + 6x) + 7 | M1 −(x + 3)² + 9 + 7 | A1 16
+N: [3] Solve $x^2 - 8x + 13 = 0$. Give the larger root to 3 s.f. => 5.73 {4+sqrt(3)} | M1 (x − 4)² = 3 | A1 4 + √3 = 5.73
+N: [2] Find the x-coordinate of the vertex of $y = 3x^2 - 12x + 5$. => 2 | M1 3(x − 2)² − 7 | A1 2
+
+== ms-1-2
+S: The quadratic formula solves every quadratic, and the expression b² − 4ac under its square root, the discriminant, tells you how many real roots there are before you solve. This lecture covers solving by factorising and by formula, and uses the discriminant to answer questions about roots and intersections.
+<<<
+## Solving quadratics
+For $ax^2 + bx + c = 0$: factorise if you can; otherwise use
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+!ex Solve $3x^2 - 5x - 2 = 0$.
+Factorise :: $(3x + 1)(x - 2) = 0$
+= $x = -\frac{1}{3}$ or $x = 2$
+!end
+## The discriminant
+!def Discriminant | The quantity $b^2 - 4ac$. It decides how many real roots the equation has.
+|$b^2 - 4ac$|Real roots|Graph of $y = ax^2 + bx + c$|
+|$> 0$|two distinct|crosses the x-axis twice|
+|$= 0$|one repeated (equal roots)|touches the x-axis|
+|$< 0$|none|does not meet the x-axis|
+!ex How many real roots does $2x^2 + 3x + 5 = 0$ have?
+Discriminant :: $3^2 - 4(2)(5) = 9 - 40 = -31$
+Negative :: no real roots
+= None
+!end
+## Finding an unknown constant
+!ex Find the values of $k$ for which $x^2 + kx + 9 = 0$ has equal roots.
+Equal roots :: $b^2 - 4ac = 0$
+Substitute :: $k^2 - 36 = 0$
+= $k = 6$ or $k = -6$
+!end
+!ex Find the set of values of $k$ for which $kx^2 + 4x + 1 = 0$ has two distinct real roots.
+Two distinct roots :: $16 - 4k > 0$
+Solve :: $k < 4$ (and $k \ne 0$ for it to be a quadratic)
+= $k < 4$, $k \ne 0$
+!end
+## Lines and curves
+The line $y = mx + c$ meets the curve $y = ax^2 + bx + d$ where $ax^2 + bx + d = mx + c$. Rearrange to a quadratic = 0; its discriminant decides how they meet.
+!key Discriminant $> 0$: the line **crosses** the curve at two points. $= 0$: the line is a **tangent**. $< 0$: the line **misses** the curve.
+!ex Find the values of $c$ for which $y = 2x + c$ is a tangent to $y = x^2 + 4$.
+Set equal :: $x^2 + 4 = 2x + c$
+Rearrange :: $x^2 - 2x + (4 - c) = 0$
+Tangent: discriminant 0 :: $4 - 4(4 - c) = 0$
+Solve :: $4c = 12$
+= $c = 3$
+!end
+!warn Write the quadratic = 0 **first**, then read off $a$, $b$, $c$. The constant term here is $4 - c$, not $4$.
+>>>
+F: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ :: Quadratic formula
+F: $b^2 - 4ac > 0,\ = 0,\ < 0$ :: Two, one (repeated), no real roots
+W: Rearrange to = 0 before reading a, b, c.
+W: "Real roots" (at least one) means b² − 4ac ≥ 0.
+W: When the coefficient of x² contains k, note k ≠ 0.
+W: Tangent means the discriminant is exactly 0.
+M: Discriminant :: Correct b² − 4ac with the right inequality or equation, then solved
+C: [1] The discriminant of $x^2 - 6x + 9$ is | 36 | *0 | −36 | 72 | 36 − 36.
+C: [1] If $b^2 - 4ac < 0$, the equation has | two roots | one root | *no real roots | infinitely many | The square root of a negative is not real.
+C: [1] A line is a tangent to a curve when the resulting quadratic has | b² − 4ac > 0 | *b² − 4ac = 0 | b² − 4ac < 0 | a = 0 | One point of contact.
+C: [1] $x^2 + kx + 4 = 0$ has equal roots. k could be | 2 | *4 | 8 | 16 | k² = 16.
+C: [1] How many real roots has $x^2 + x + 1 = 0$? | 2 | 1 | *0 | 3 | 1 − 4 < 0.
+N: [2] Find the discriminant of $2x^2 - 7x + 3$. => 25 {49-24} | M1 49 − 24 | A1 25
+N: [3] $x^2 + 6x + k = 0$ has equal roots. Find k. => 9 {36/4} | M1 36 − 4k = 0 | A1 9
+N: [3] $kx^2 - 8x + 2 = 0$ has equal roots. Find k. => 8 {64/8} | M1 64 − 8k = 0 | A1 8
+N: [3] $y = x + c$ is a tangent to $y = x^2 - 3x + 6$. Find c. => 2 {6-4} | M1 x² − 4x + (6 − c) = 0 | M1 16 − 4(6 − c) = 0 | A1 c = 2
+N: [3] Solve $2x^2 - 3x - 7 = 0$, giving the positive root to 3 s.f. => 2.77 {(3+sqrt(65))/4} | M1 (3 ± √65)/4 | A1 2.77
+N: [3] Find the greatest integer k for which $x^2 - 4x + k = 0$ has two distinct real roots. => 3 | M1 16 − 4k > 0 | A1 k < 4, so 3
+
+== ms-1-3
+S: This lecture covers three skills built on quadratics: solving quadratic inequalities with a sketch, solving simultaneous equations where one is quadratic, and spotting equations that become quadratics after a substitution.
+<<<
+## Quadratic inequalities
+!key **Solve the equation to find the critical values, sketch the parabola, then read off where it is above or below the x-axis.**
+!ex Solve $x^2 - x - 6 < 0$.
+Critical values: $(x - 3)(x + 2) = 0$ :: $x = 3$ or $x = -2$
+The graph is a U through −2 and 3. Below the axis (< 0) is between the roots.
+= $-2 < x < 3$
+!end
+!plot y = x² − x − 6 is below the x-axis between −2 and 3, and above it outside. | win -4 5 -8 8 | f x^2-x-6 | pt -2 0 | pt 3 0
+!ex Solve $x^2 - x - 6 \ge 0$.
+Same critical values :: −2 and 3
+Above or on the axis is outside the roots.
+= $x \le -2$ or $x \ge 3$
+!end
+!warn "Outside" answers are **two separate inequalities** joined by "or". Never write $3 \le x \le -2$.
+!tip If the $x^2$ coefficient is negative, multiply by −1 first (and reverse the sign), so the parabola is a U.
+## Simultaneous equations: one linear, one quadratic
+Make one letter the subject of the **linear** equation and substitute into the quadratic.
+!ex Solve $x + y = 5$ and $x^2 + y^2 = 13$.
+From the linear one :: $y = 5 - x$
+Substitute :: $x^2 + (5 - x)^2 = 13$
+Expand :: $2x^2 - 10x + 25 = 13$, so $x^2 - 5x + 6 = 0$
+Factorise :: $(x - 2)(x - 3) = 0$
+Pair each $x$ with its $y$ :: $x = 2, y = 3$ or $x = 3, y = 2$
+= $(2, 3)$ and $(3, 2)$
+!end
+## Disguised quadratics
+An equation in $x^4$ and $x^2$, or in $x$ and $\sqrt{x}$, is a quadratic in disguise.
+!ex Solve $x^4 - 5x^2 + 4 = 0$.
+Let $u = x^2$ :: $u^2 - 5u + 4 = 0$
+Factorise :: $(u - 1)(u - 4) = 0$, so $u = 1$ or $u = 4$
+Go back to $x$: $x^2 = 1$ or $x^2 = 4$ :: $x = \pm 1$ or $x = \pm 2$
+= $x = -2, -1, 1, 2$
+!end
+!ex Solve $x - 5\sqrt{x} + 6 = 0$.
+Let $u = \sqrt{x}$, so $x = u^2$ :: $u^2 - 5u + 6 = 0$
+Solve :: $u = 2$ or $u = 3$
+$\sqrt{x} = 2$ or $3$ :: $x = 4$ or $x = 9$
+= $x = 4$ or $x = 9$
+!end
+!warn After substituting, always go **back** to the original letter. And $\sqrt{x}$ cannot be negative, so reject any negative $u$.
+>>>
+F: $(x - \alpha)(x - \beta) < 0 \iff \alpha < x < \beta$ :: Between the roots (α < β)
+F: $(x - \alpha)(x - \beta) > 0 \iff x < \alpha \text{ or } x > \beta$ :: Outside the roots
+W: Sketch the graph; do not guess which region.
+W: Outside answers need "or".
+W: Find each y from the linear equation, and keep each x with its own y.
+W: Go back from u to x, and reject √x < 0.
+M: Quadratic inequality :: Critical values, a sketch or sign table, and the correct region
+M: Simultaneous equations :: Substitution into a quadratic, solved, with each pair of values
+C: [1] The solution of $(x - 1)(x - 5) < 0$ is | x < 1 or x > 5 | *1 < x < 5 | x < 5 | x > 1 | Below the axis, between the roots.
+C: [1] The solution of $x^2 > 9$ is | −3 < x < 3 | x > 3 | *x < −3 or x > 3 | x > ±3 | Outside the roots ±3.
+C: [1] To solve $x^4 - 10x^2 + 9 = 0$ you let | u = x | *u = x² | u = x⁴ | u = √x | It is a quadratic in x².
+C: [1] $\sqrt{x} = -2$ gives | x = 4 | x = −4 | *no solution | x = ±4 | A square root is never negative.
+C: [1] A line meets a circle at most | once | *twice | three times | four times | It gives a quadratic.
+N: [2] Solve $x^2 - 7x + 10 \le 0$. Give the largest x that satisfies it. => 5 | M1 roots 2 and 5 | A1 2 ≤ x ≤ 5
+N: [3] Solve $x^2 + 2x - 15 > 0$. The solution is x < a or x > b. Find a. => -5 | M1 (x + 5)(x − 3) | A1 a = −5
+N: [3] Solve $x + y = 6$, $xy = 8$. Give the larger value of x. => 4 | M1 x(6 − x) = 8 | A1 x = 2 or 4
+N: [3] Solve $x^4 - 13x^2 + 36 = 0$. Give the largest root. => 3 | M1 u = 4 or 9 | A1 x = ±2, ±3
+N: [3] Solve $x - 7\sqrt{x} + 12 = 0$. Give the larger root. => 16 | M1 √x = 3 or 4 | A1 x = 9 or 16
+N: [3] Find the number of integers satisfying $x^2 - 3x - 10 < 0$. => 6 | M1 −2 < x < 5 | A1 −1, 0, 1, 2, 3, 4

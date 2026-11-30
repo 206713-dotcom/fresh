@@ -1,0 +1,243 @@
+== mi-9-1
+S: Statistics starts with collecting and organising data. This lecture covers the types of data, tally charts and frequency tables, grouped data, and two-way tables.
+<<<
+## Types of data
+|Type|Meaning|Examples|
+|qualitative (categorical)|described in words|favourite colour, type of pet|
+|quantitative|numbers|height, number of siblings|
+|discrete|can only take certain values, usually counted|shoe size, number of goals|
+|continuous|can take any value in a range, measured|height, mass, time|
+!key **Counted → discrete. Measured → continuous.** Shoe size is discrete (6, 6½, 7, but nothing in between); foot length is continuous.
+## Tally charts and frequency tables
+A tally chart counts data as you go, in groups of five: four upright lines with a fifth drawn across them (a "gate"). The **frequency** is how many times each value occurs.
+|Number of pets|Tally|Frequency|
+|0|two gates, then 2 lines|12|
+|1|three gates, then 1 line|16|
+|2|one gate, then 4 lines|9|
+|3 or more|3 lines|3|
+!tip Always check that the frequencies add up to the total number of data items. Here $12 + 16 + 9 + 3 = 40$.
+## Grouped data
+Many different values are grouped into **classes**.
+- Discrete data: classes such as 0–9, 10–19, 20–29.
+- Continuous data: classes with inequalities, such as $150 \le h < 160$. A height of exactly 160 goes in the **next** class, $160 \le h < 170$.
+!warn The classes must not overlap. "150–160, 160–170" is ambiguous: where does 160 go?
+## Two-way tables
+A two-way table shows two kinds of information at once.
+|  |Walk|Bus|Car|Total|
+|Boys|15|10|5|30|
+|Girls|12|14|4|30|
+|Total|27|24|9|60|
+!ex Complete the table: 60 students; 30 are boys; 27 walk; 12 girls walk; 10 boys take the bus; 9 come by car, of whom 4 are girls.
+Girls :: $60 - 30 = 30$
+Boys who walk :: $27 - 12 = 15$
+Boys by car :: $9 - 4 = 5$
+Girls by bus :: $30 - 12 - 4 = 14$
+= The table above
+!end
+!key Every row and every column must add up to its total. Use that to fill the gaps, one cell at a time.
+>>>
+F: $\text{total} = \sum f$ :: The frequencies add up to the number of items
+W: Discrete is counted; continuous is measured.
+W: Classes must not overlap.
+W: Check that the rows and columns of a two-way table add up.
+M: Frequency table :: Correct tallies and frequencies with the total checked
+M: Two-way table :: All cells consistent with the totals
+C: [1] Which is continuous data? | number of cars | shoe size | *time to run 100 m | number of goals | Time is measured.
+C: [1] Which is qualitative data? | height | age | *favourite sport | mass | Described in words.
+C: [1] A value of exactly 30 goes in which class? | 20 ≤ x < 30 | *30 ≤ x < 40 | both | neither | 30 is included where it says ≤ 30.
+C: [1] A tally of two gates (groups of five) and three single lines represents | 8 | 12 | *13 | 15 | 5 + 5 + 3.
+C: [1] In a two-way table the grand total equals | the sum of the first row | *the sum of the row totals | the largest cell | the number of columns | Every item is counted once.
+N: [1] Frequencies are 4, 9, 11, 6. Find the total. => 30 | A1 30
+N: [2] In a two-way table 50 people; 22 are men; 9 women wear glasses. How many women do not wear glasses? => 19 {28-9} | M1 28 women | A1 19
+N: [2] 80 students choose art, music or drama. 35 choose art and 27 choose music. How many choose drama? => 18 {80-62} | A1 18
+N: [1] A frequency table has frequencies 7, 12, x, 5 and total 30. Find x. => 6 | A1 6
+N: [2] 40 people: 18 walk, 13 cycle, the rest drive. What fraction drive? Give a decimal. => 0.225 {9/40} | M1 9 drive | A1 0.225
+N: [1] How many tally marks does a frequency of 17 need? => 17 | A1 17 (three 5-bundles and 2)
+
+== mi-9-2
+S: A statistic only helps if you read it properly. This lecture covers comparing two sets of data with an average and a measure of spread, and spotting misleading statistics and graphs.
+<<<
+## Comparing two data sets
+!key A good comparison has **two parts**: compare an **average** (which group is higher overall) and compare a measure of **spread** (which group is more consistent). Write each in context.
+!ex Class A: mean test mark 62, range 30. Class B: mean 58, range 12. Compare.
+Average :: Class A scored higher on average (62 > 58)
+Spread :: Class B's marks were more consistent (range 12 < 30)
+= "On average Class A did better, but Class B's marks were more consistent."
+!end
+!warn "Class A had a higher mean" alone is not a comparison in context. Say what it means: "Class A did better on average".
+## Which average?
+|Average|Best when|
+|mean|the data has no extreme values; uses every value|
+|median|there are extreme values (outliers)|
+|mode|the data is categorical, or you want the most common value|
+!ex Salaries in a small firm: 24, 26, 27, 29, 31, 180 (thousand pounds). Which average best describes a typical salary?
+The mean is pulled up by 180 :: $317 \div 6 = 52.8$
+The median :: halfway between 27 and 29 = 28
+= The median, 28 thousand pounds: the mean is distorted by the one large salary
+!end
+## Misleading graphs
+Look for:
+- a vertical axis that does **not start at zero**, making small differences look huge;
+- **uneven scales** on an axis;
+- 3D or picture charts where the **area** grows faster than the value;
+- a sample that is **too small** or **not representative**.
+!ex A bar chart of sales shows 98 and 102 but its axis starts at 95. Why is it misleading?
+The bars look very different in height: 3 units against 7 units above 95.
+The real difference is only 4 out of about 100: about 4%.
+= The axis does not start at zero, so the difference is exaggerated
+!end
+## Correlation is not causation
+Two things can rise together without one causing the other: ice-cream sales and sunburn both rise in hot weather. Scatter diagrams and correlation come later in this topic.
+>>>
+F: $\text{compare} = \text{average} + \text{spread}$ :: Two parts, each in context
+W: Compare both an average and a spread, in context.
+W: Use the median when there are extreme values.
+W: Check where the axes start.
+W: Correlation does not prove causation.
+M: Compare distributions :: An average compared and a spread compared, both interpreted in context
+C: [1] Which average is least affected by an extreme value? | mean | *median | range | total | It depends only on the middle.
+C: [1] A smaller range means the data is | larger | *more consistent | less reliable | more spread out | Less spread.
+C: [1] A bar chart's axis starts at 50 instead of 0. The chart | is more accurate | *exaggerates differences | hides the mode | is a histogram | Bars look more different than they are.
+C: [1] Which average must be used for eye colours? | mean | median | *mode | range | Categorical data.
+C: [1] A full comparison of two data sets needs | two means | *an average and a spread | two modes | two graphs | Both aspects.
+N: [1] Data: 3, 5, 6, 7, 99. Find the median. => 6 | A1 6
+N: [2] Data: 3, 5, 6, 7, 99. Find the mean. => 24 {120/5} | A1 24
+N: [2] Group A has range 18, Group B range 7. By how much is A's range bigger? => 11 | A1 11
+N: [2] Two bars show 72 and 75 on an axis starting at 70. How many times taller does the second bar look than the first? => 2.5 {5/2} | M1 2 and 5 units | A1 2.5
+N: [2] The mean of 4 numbers is 10. Three are 8, 9 and 12. Find the fourth. => 11 {40-29} | M1 total 40 | A1 11
+N: [2] Mean of Class A is 64, of Class B is 59. Find the difference. => 5 | A1 5
+
+== mi-9-3
+S: An average summarises a set of data in one number, and a measure of spread says how varied it is. This lecture covers the mean, median, mode and range for lists and frequency tables, and, for Extended, the estimated mean of grouped data and the quartiles and interquartile range.
+<<<
+## Mean, median, mode, range
+|Measure|How to find it|
+|mean|add all the values, divide by how many there are|
+|median|put the values in order; the middle one (or halfway between the middle two)|
+|mode|the most common value|
+|range|largest − smallest|
+!ex Find the mean, median, mode and range of 4, 7, 2, 7, 9, 3.
+Mean :: $(4 + 7 + 2 + 7 + 9 + 3) \div 6 = 32 \div 6 = 5.33$
+In order :: 2, 3, 4, 7, 7, 9
+Median: halfway between the 3rd and 4th :: $(4 + 7) \div 2 = 5.5$
+Mode :: 7; Range :: $9 - 2 = 7$
+= Mean 5.33, median 5.5, mode 7, range 7
+!end
+!tip For $n$ values, the median is the $\frac{n + 1}{2}$th value in order.
+## From a frequency table
+|Goals $x$|0|1|2|3|4|
+|Frequency $f$|5|8|4|2|1|
+!ex Find the mean, median and mode number of goals.
+Total frequency :: $5 + 8 + 4 + 2 + 1 = 20$
+Total goals: multiply each $x$ by $f$ and add :: $0 + 8 + 8 + 6 + 4 = 26$
+Mean :: $26 \div 20 = 1.3$
+Median: the 10th and 11th values. The first 5 are 0, the next 8 are 1 (positions 6 to 13) :: median = 1
+Mode: the highest frequency is 8 :: mode = 1
+= Mean 1.3, median 1, mode 1
+!end
+!warn Divide by the **total frequency** (20), not by the number of columns (5). And the mode is the **value** with the highest frequency (1), not the frequency (8).
+## Estimated mean from grouped data [E]
+For grouped data you do not know the exact values. Use the **midpoint** of each class as an estimate.
+|Time $t$ (min)|$0 \le t < 10$|$10 \le t < 20$|$20 \le t < 30$|$30 \le t < 40$|
+|Frequency|6|14|12|8|
+|Midpoint|5|15|25|35|
+!ex Find an estimate of the mean time.
+Midpoint × frequency, added :: $30 + 210 + 300 + 280 = 820$
+Total frequency :: $6 + 14 + 12 + 8 = 40$
+Divide :: $820 \div 40 = 20.5$
+= Estimated mean 20.5 minutes
+!end
+!key With grouped data you can give the **modal class** ($10 \le t < 20$) and the class containing the median, but only an **estimate** of the mean.
+## Quartiles and interquartile range [E]
+!def Lower quartile (Q1) | The value one quarter of the way through the ordered data.
+!def Upper quartile (Q3) | The value three quarters of the way through.
+!def Interquartile range (IQR) | $Q_3 - Q_1$: the spread of the middle half of the data. It ignores extreme values.
+!ex Find the quartiles and IQR of 3, 5, 6, 8, 9, 11, 12, 14, 15, 18, 20.
+There are 11 values. Median is the 6th :: 11
+Lower quartile: median of the lower half (3, 5, 6, 8, 9) :: 6
+Upper quartile: median of the upper half (12, 14, 15, 18, 20) :: 15
+IQR :: $15 - 6 = 9$
+= $Q_1 = 6$, $Q_3 = 15$, IQR = 9
+!end
+>>>
+F: $\bar{x} = \frac{\sum fx}{\sum f}$ :: Mean from a frequency table
+F: $\text{median position} = \frac{n + 1}{2}$ :: In ordered data
+F: $\text{IQR} = Q_3 - Q_1$ :: Interquartile range (Extended)
+W: Put data in order before finding the median.
+W: Divide by the total frequency, not the number of groups.
+W: The mode is a value, not a frequency.
+W: A grouped mean is only an estimate.
+M: Mean from a table :: Σfx and Σf shown, then the division
+M: Median :: The data ordered and the middle position identified
+C: [1] The median of 5, 1, 8, 3, 9 is | 3 | *5 | 8 | 5.2 | In order: 1, 3, 5, 8, 9.
+C: [1] The range of 12, 4, 19, 7 is | 12 | *15 | 19 | 10.5 | 19 − 4.
+C: [1] The mean of 2, 4, 6, 8 is | 4 | *5 | 6 | 20 | 20 ÷ 4.
+C: [1] For grouped data, the mean is estimated using | the lowest value of each class | *the midpoint of each class | the class width | the frequency only | Midpoints stand in for the unknown values.
+C: [1] The IQR measures the spread of | all the data | *the middle half of the data | the top quarter | the extremes | Q3 − Q1.
+N: [2] Find the mean of 12, 15, 9, 20, 14. => 14 {70/5} | M1 70 ÷ 5 | A1 14
+N: [1] Find the median of 3, 8, 5, 12, 7, 10. => 7.5 | M1 3, 5, 7, 8, 10, 12 | A1 7.5
+N: [3] Values 1, 2, 3, 4 have frequencies 6, 9, 3, 2. Find the mean. => 2.05 {(6+18+9+8)/20} | M1 Σfx = 41 | A1 41 ÷ 20 = 2.05
+N: [3] Classes 0–10, 10–20, 20–30 have frequencies 4, 10, 6. Estimate the mean. => 16 {(20+150+150)/20} | M1 midpoints 5, 15, 25 | A1 320 ÷ 20 = 16
+N: [2] Find the IQR of 2, 4, 5, 7, 9, 12, 13. => 8 {12-4} | M1 Q1 = 4, Q3 = 12 | A1 8
+N: [2] The mean of 5 numbers is 8. A sixth number 14 is added. Find the new mean. => 9 {54/6} | M1 40 + 14 = 54 | A1 9
+
+== mi-9-4
+S: Charts make data easy to see. This lecture covers bar charts, pictograms, pie charts and stem-and-leaf diagrams: how to draw them, how to read them, and how to work out the angles of a pie chart.
+<<<
+## Bar charts and pictograms
+- **Bar chart:** bars of equal width with gaps between them, heights showing frequency. Label both axes.
+- **Pictogram:** symbols, each standing for a stated number of items; a key is essential. Half a symbol is half the amount.
+- **Dual or compound bar charts** put two sets side by side for comparison.
+## Pie charts
+A pie chart shows how a total is split into parts. The whole circle (360°) is the total.
+!key **Angle for a group = $\dfrac{\text{frequency}}{\text{total}} \times 360°$.** A useful first step: degrees per item $= 360 \div \text{total}$.
+!ex 60 students chose a sport: football 25, tennis 15, swimming 12, other 8. Find the pie-chart angles.
+Degrees per student :: $360 \div 60 = 6°$
+Football :: $25 \times 6 = 150°$
+Tennis :: $15 \times 6 = 90°$
+Swimming :: $12 \times 6 = 72°$
+Other :: $8 \times 6 = 48°$
+= 150°, 90°, 72°, 48° (which add to 360°)
+!end
+!ex A pie chart of 240 people has a sector of 105°. How many people does it represent?
+The sector's fraction of the circle :: $105 \div 360$
+Times the total :: $\frac{105}{360} \times 240 = 70$
+= 70 people
+!end
+!warn A pie chart shows **proportions**, not totals. Two pie charts can have the same angle for very different numbers if the totals differ.
+## Stem-and-leaf diagrams
+A stem-and-leaf diagram keeps every data value. The **stem** is the leading digit(s), the **leaves** are the last digit, in order. A key is required.
+|Stem|Leaf|
+|1|2 5 8|
+|2|0 3 3 7 9|
+|3|1 4 6|
+|4|2|
+Key: 2 | 3 means 23.
+!ex Find the median and range from the diagram above.
+There are 12 values. Median: halfway between the 6th and 7th :: 6th is 23, 7th is 27
+Median :: $(23 + 27) \div 2 = 25$
+Range :: $42 - 12 = 30$
+= Median 25, range 30
+!end
+!tip A **back-to-back** stem-and-leaf diagram compares two groups sharing the same stem; the leaves on the left are read from right to left.
+## Frequency diagrams for continuous data
+For grouped continuous data, use a **frequency diagram**: bars with **no gaps**, the horizontal axis a continuous scale. (When classes have different widths, Extended students use a histogram.) A **frequency polygon** joins the midpoints of the tops of the bars with straight lines.
+>>>
+F: $\text{angle} = \frac{f}{\text{total}} \times 360°$ :: Pie chart sector
+W: Pie chart angles must add to 360°.
+W: A stem-and-leaf diagram needs a key and ordered leaves.
+W: Bar charts have gaps; frequency diagrams for continuous data do not.
+W: Pie charts show proportions, not amounts.
+M: Pie chart :: Angles calculated correctly and adding to 360°
+M: Stem-and-leaf :: Ordered leaves with a key
+C: [1] In a pie chart of 90 people, how many degrees represent one person? | 1° | *4° | 90° | 0.25° | 360 ÷ 90.
+C: [1] A sector of 90° in a pie chart is what fraction? | ½ | *¼ | ⅓ | ⅑ | 90/360.
+C: [1] In a stem-and-leaf diagram with key 3 | 7 = 37, the leaf 4 on stem 5 means | 45 | *54 | 5.4 | 9 | Stem 5, leaf 4.
+C: [1] A pictogram symbol represents 8 cars. Half a symbol represents | 2 | *4 | 8 | 16 | Half of 8.
+C: [1] Which chart keeps every individual data value? | pie chart | bar chart | *stem-and-leaf diagram | pictogram | The leaves are the values.
+N: [2] 36 people in a pie chart; 11 chose red. Find the angle for red in degrees. => 110 {11*10} | M1 10° each | A1 110
+N: [2] A pie chart represents 120 cars. A sector is 75°. How many cars? => 25 {75/360*120} | A1 25
+N: [2] Sectors of a pie chart are 120°, 95°, 70° and x. Find x. => 75 {360-285} | A1 75
+N: [2] A stem-and-leaf diagram has leaves 1 | 3 6, 2 | 1 4 4 8, 3 | 0 (key 1 | 3 = 13). Find the median. => 24 | M1 13, 16, 21, 24, 24, 28, 30 | A1 24
+N: [1] In the same diagram, find the range. => 17 {30-13} | A1 17
+N: [2] 45 students; 12 walk. Find the pie chart angle for walking in degrees. => 96 {12*8} | M1 8° per student | A1 96

@@ -1,0 +1,228 @@
+== mi-7-1
+S: A transformation moves or changes a shape on a grid. This lecture covers the four transformations, reflection, rotation, translation and enlargement, how to carry each one out, and exactly what you must say to describe one fully.
+<<<
+## Object and image
+The starting shape is the **object**. The shape after the transformation is the **image**. Reflections, rotations and translations give an image **congruent** to the object (same shape and size). Enlargements give a **similar** image.
+## Reflection
+!def Reflection | Every point is flipped across a **mirror line** to the same distance on the other side, at right angles to the line.
+!plot Triangle A is reflected in the line y = x to give triangle B. | win -1 6 -1 6 | square | f x dash c3 | poly 1 3 2 3 1 5 fill | poly 3 1 3 2 5 1 fill | lab 1.3 3.6 A | lab 3.5 1.3 B
+!key To describe a reflection, give **the equation of the mirror line**: "a reflection in the line $y = x$", "a reflection in the $y$-axis" ($x = 0$), "a reflection in $y = 2$".
+!tip Reflection in $y = x$ swaps the coordinates: $(a, b)$ goes to $(b, a)$. Reflection in $y = -x$ swaps and changes both signs: $(a, b) \to (-b, -a)$.
+## Rotation
+!def Rotation | Every point turns through the same angle about a fixed point, the **centre of rotation**.
+!key To describe a rotation, give **three** things: the **angle**, the **direction** (clockwise or anticlockwise), and the **centre** as coordinates. "Rotation 90° clockwise about $(0, 0)$."
+!tip Use tracing paper: trace the shape, pin the centre with your pencil, turn the paper, and copy the new position. 180° needs no direction.
+About the origin: 90° clockwise takes $(a, b)$ to $(b, -a)$; 90° anticlockwise takes $(a, b)$ to $(-b, a)$; 180° takes $(a, b)$ to $(-a, -b)$.
+## Translation
+!def Translation | Every point slides the same distance in the same direction. Written as a **column vector** $\begin{pmatrix} x \\ y \end{pmatrix}$: $x$ across (positive = right), $y$ up (positive = up).
+!ex Translate the point $(3, -1)$ by the vector $\begin{pmatrix} -4 \\ 5 \end{pmatrix}$.
+Add the top number to $x$ :: $3 + (-4) = -1$
+Add the bottom number to $y$ :: $-1 + 5 = 4$
+= $(-1, 4)$
+!end
+!key Describe it as: "a translation by the vector $\begin{pmatrix} -4 \\ 5 \end{pmatrix}$". Do not write it as coordinates.
+## Enlargement
+!def Enlargement | Every length is multiplied by a **scale factor**, measured from a **centre of enlargement**.
+!key To describe an enlargement, give the **scale factor** and the **centre**.
+Method: from the centre, draw a line to each corner of the object, multiply its length by the scale factor, and mark the new corner.
+!plot Triangle P is enlarged with scale factor 2, centre (0, 0), to give Q. Each corner of Q is twice as far from O. | win -0.5 7 -0.5 7 | square | poly 1 1 3 1 1 2 fill | poly 2 2 6 2 2 4 fill | dseg 0 0 6 2 | dseg 0 0 2 4 | pt 0 0 O | lab 1.5 1.3 P | lab 3 2.6 Q
+- Scale factor greater than 1: the image is bigger.
+- Scale factor between 0 and 1 (such as $\frac{1}{2}$): the image is **smaller**, but it is still called an enlargement.
+- **Negative scale factor (Extended):** the image is on the **other side** of the centre, and upside down.
+!ex Find the centre of an enlargement when the corners of the object and the image are given.
+Join each corner of the image to the matching corner of the object, and extend the lines.
+They all cross at one point: that is the centre.
+= The centre is where the lines meet
+!end
+## Describing a single transformation
+!exam "Describe fully the single transformation" earns marks only if you give the **name** and **every** detail. A missing centre or direction loses a mark.
+|Transformation|What to give|
+|reflection|the mirror line (as an equation)|
+|rotation|angle, direction, centre|
+|translation|the column vector|
+|enlargement|scale factor, centre|
+!warn Give **one** transformation when asked for "single". Two transformations (such as "a reflection and then a translation") score nothing.
+>>>
+F: $(a, b) \xrightarrow{\text{reflect in } y = x} (b, a)$ :: Reflection in y = x
+F: $(a, b) \xrightarrow{180°} (-a, -b)$ :: Rotation 180° about the origin
+F: $(a, b) + \begin{pmatrix} p \\ q \end{pmatrix} = (a + p, b + q)$ :: Translation
+W: A rotation needs angle, direction and centre.
+W: The line x = 3 is vertical; the line y = 3 is horizontal.
+W: A translation is described by a column vector, not coordinates.
+W: A scale factor of ½ still makes an "enlargement".
+W: Give one single transformation when asked.
+M: Describe fully :: The name and all the details (line, angle and direction and centre, vector, or scale factor and centre)
+M: Draw a transformation :: Every vertex in the correct position
+C: [1] Which description of a rotation is complete? | rotation 90° | rotation about (0, 0) | *rotation 90° anticlockwise about (0, 0) | rotation clockwise | Angle, direction and centre.
+C: [1] The point (2, 5) is reflected in the line y = x. The image is | (−2, 5) | *(5, 2) | (2, −5) | (−5, −2) | The coordinates swap.
+C: [1] The point (4, −3) is translated by (−1, 6). The image is | (5, 3) | *(3, 3) | (3, −9) | (−4, 18) | 4 − 1 = 3 and −3 + 6 = 3.
+C: [1] An enlargement with scale factor ½ makes the image | twice as big | *half as long in every direction | upside down | the same size | Lengths are halved.
+C: [1] Which transformation does not give a congruent image? | reflection | rotation | translation | *enlargement with scale factor 3 | Enlargement changes the size.
+N: [1] The point (−3, 2) is rotated 180° about the origin. Write down the x-coordinate of the image. => 3 | A1 (3, −2)
+N: [1] The point (6, 1) is reflected in the y-axis. Write down the x-coordinate of the image. => -6 | A1 (−6, 1)
+N: [2] The point (1, 4) is rotated 90° clockwise about the origin. Write down the y-coordinate of the image. => -1 | M1 (a, b) → (b, −a) | A1 (4, −1)
+N: [2] A shape is enlarged with scale factor 3 about (0, 0). The point (2, −1) maps to (p, q). Find q. => -3 {3*(-1)} | A1 (6, −3)
+N: [2] The point (5, 2) is reflected in the line x = 3. Write down the x-coordinate of the image. => 1 {3-(5-3)} | M1 2 units right of x = 3 | A1 1
+N: [2] A triangle of area 4 cm² is enlarged with scale factor 3. Find the area of the image in cm². => 36 {4*9} | M1 area factor 9 | A1 36
+
+== mi-7-2
+S: A vector has both a size and a direction. This lecture, for Extended students, covers column vectors, how to add and subtract them, multiply them by a number, and how to draw them.
+<<<
+## What a vector is
+!def Vector | A quantity with a **size (magnitude)** and a **direction**, such as a displacement "5 km north-east" or a force.
+!def Scalar | A quantity with size only, such as a length or a mass.
+A vector can be written as a **column vector** $\begin{pmatrix} x \\ y \end{pmatrix}$, as a bold letter $\mathbf{a}$ (handwritten as $\underline{a}$), or as $\overrightarrow{AB}$, the vector from $A$ to $B$.
+!plot The vector a = (3, 2): 3 right and 2 up. Its position on the grid does not matter, only its size and direction. | win -1 8 -1 5 | square | arrow 0 0 3 2 c0 | arrow 4 1 7 3 c0 | lab 1.3 1.4 a | lab 5.3 2.4 a
+!key Two vectors are **equal** if they have the same size and direction, wherever they are drawn.
+## Adding and subtracting
+Add or subtract the top numbers and the bottom numbers separately.
+$$\begin{pmatrix} 3 \\ 2 \end{pmatrix} + \begin{pmatrix} 1 \\ -5 \end{pmatrix} = \begin{pmatrix} 4 \\ -3 \end{pmatrix}$$
+In a drawing, adding means **nose to tail**: draw $\mathbf{a}$, then start $\mathbf{b}$ where $\mathbf{a}$ ends. The **resultant** $\mathbf{a} + \mathbf{b}$ goes from the very start to the very end.
+!plot a + b: put b on the end of a. The resultant (purple) goes from the start of a to the end of b. | win -1 6 -4 3 | square | arrow 0 0 3 2 c0 | arrow 3 2 4 -3 c1 | arrow 0 0 4 -3 c3 | lab 1.3 1.4 a | lab 4.05 -0.6 b | lab 1.6 -1.9 a + b
+**Subtracting** $\mathbf{b}$ is the same as adding $-\mathbf{b}$, which is $\mathbf{b}$ reversed.
+## Multiplying by a scalar
+Multiplying by a number $k$ multiplies both components. The new vector is **parallel** to the old one and $k$ times as long. If $k$ is negative it points the opposite way.
+$$3\begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 6 \\ -3 \end{pmatrix}$$
+!ex $\mathbf{a} = \begin{pmatrix} 2 \\ 5 \end{pmatrix}$ and $\mathbf{b} = \begin{pmatrix} -3 \\ 1 \end{pmatrix}$. Find $2\mathbf{a} - 3\mathbf{b}$.
+$2\mathbf{a}$ :: $\begin{pmatrix} 4 \\ 10 \end{pmatrix}$
+$3\mathbf{b}$ :: $\begin{pmatrix} -9 \\ 3 \end{pmatrix}$
+Subtract :: $\begin{pmatrix} 4 - (-9) \\ 10 - 3 \end{pmatrix}$
+= $\begin{pmatrix} 13 \\ 7 \end{pmatrix}$
+!end
+!key Vectors that are multiples of each other are **parallel**. $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$ and $\begin{pmatrix} 6 \\ 9 \end{pmatrix}$ are parallel because the second is 3 times the first.
+## Vectors between points
+!ex $A$ is $(1, 4)$ and $B$ is $(6, 1)$. Find $\overrightarrow{AB}$.
+Across from $A$ to $B$ :: $6 - 1 = 5$
+Up from $A$ to $B$ :: $1 - 4 = -3$
+= $\overrightarrow{AB} = \begin{pmatrix} 5 \\ -3 \end{pmatrix}$
+!end
+!tip $\overrightarrow{AB}$ = end − start. And $\overrightarrow{BA} = -\overrightarrow{AB}$.
+>>>
+F: $\begin{pmatrix} a \\ b \end{pmatrix} + \begin{pmatrix} c \\ d \end{pmatrix} = \begin{pmatrix} a + c \\ b + d \end{pmatrix}$ :: Adding column vectors
+F: $k\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} ka \\ kb \end{pmatrix}$ :: Multiplying by a scalar
+F: $\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$ :: End minus start
+W: The top number is across, the bottom number is up.
+W: Subtract carefully with negatives: 4 − (−9) = 13.
+W: $\overrightarrow{BA}$ is the negative of $\overrightarrow{AB}$.
+W: Vectors are written in columns, not as coordinates.
+M: Vector arithmetic :: Each component worked out separately
+C: [1] (2, 3) + (4, −1) as column vectors is | (6, 4) | *(6, 2) | (8, −3) | (−2, 4) | 2 + 4 and 3 − 1.
+C: [1] 3 × (1, −2) is | (3, −2) | *(3, −6) | (4, 1) | (1, −6) | Multiply both components.
+C: [1] Which vector is parallel to (2, 5)? | (5, 2) | *(−4, −10) | (2, −5) | (4, 5) | It is −2 times (2, 5).
+C: [1] A is (2, 3) and B is (7, 1). The vector AB is | (5, 2) | *(5, −2) | (9, 4) | (−5, 2) | End minus start.
+C: [1] A scalar has | size and direction | *size only | direction only | two components | For example a mass.
+N: [2] a = (3, −2) and b = (−1, 4). Find the top component of 2a + b. => 5 {6-1} | M1 2a = (6, −4) | A1 6 − 1 = 5
+N: [2] a = (3, −2) and b = (−1, 4). Find the bottom component of a − 3b. => -14 {-2-12} | M1 3b = (−3, 12) | A1 −2 − 12 = −14
+N: [2] P is (−2, 5) and Q is (4, −1). Find the top component of PQ. => 6 {4+2} | A1 6
+N: [2] (k, 6) is parallel to (2, 3). Find k. => 4 | M1 (2, 3) × 2 | A1 4
+N: [2] (4, 1) + (x, y) = (1, 7). Find x. => -3 {1-4} | A1 −3
+N: [2] Find the bottom component of 5(1, −2) − 2(3, −4). => -2 {-10+8} | M1 (5, −10) − (6, −8) | A1 −2
+
+== mi-7-3
+S: The magnitude of a vector is its length. This lecture, for Extended students, finds it with Pythagoras' theorem.
+<<<
+## Magnitude
+!def Magnitude | The length of a vector, written $|\mathbf{a}|$ or $|\overrightarrow{AB}|$.
+A column vector $\begin{pmatrix} x \\ y \end{pmatrix}$ is the hypotenuse of a right-angled triangle with sides $x$ and $y$. So:
+$$\left|\begin{pmatrix} x \\ y \end{pmatrix}\right| = \sqrt{x^2 + y^2}$$
+!plot The vector (4, 3) has length √(16 + 9) = 5. | win -1 6 -1 4 | square | arrow 0 0 4 3 c0 | dseg 0 0 4 0 | dseg 4 0 4 3 | right 0 0 4 0 4 3 | lab 2 -0.35 4 | lab 4.35 1.5 3 | lab 1.7 1.9 5
+!ex Find the magnitude of $\begin{pmatrix} -5 \\ 12 \end{pmatrix}$.
+Square both components :: $(-5)^2 + 12^2 = 25 + 144 = 169$
+Square root :: $\sqrt{169}$
+= 13
+!end
+!warn A negative component squared is positive. The magnitude is never negative.
+## Magnitude of a combination
+Work out the vector first, then its length.
+!ex $\mathbf{a} = \begin{pmatrix} 2 \\ 1 \end{pmatrix}$ and $\mathbf{b} = \begin{pmatrix} 1 \\ -5 \end{pmatrix}$. Find $|\mathbf{a} + \mathbf{b}|$.
+Add :: $\mathbf{a} + \mathbf{b} = \begin{pmatrix} 3 \\ -4 \end{pmatrix}$
+Magnitude :: $\sqrt{9 + 16} = \sqrt{25}$
+= 5
+!end
+!warn $|\mathbf{a} + \mathbf{b}|$ is not $|\mathbf{a}| + |\mathbf{b}|$. Here $|\mathbf{a}| = 2.24$ and $|\mathbf{b}| = 5.10$, which add to 7.34, not 5.
+## Distance between points
+The distance from $A$ to $B$ is $|\overrightarrow{AB}|$. This is the same as the length formula from coordinate geometry.
+!ex Find the distance between $A(-1, 2)$ and $B(5, 10)$.
+$\overrightarrow{AB}$ :: $\begin{pmatrix} 6 \\ 8 \end{pmatrix}$
+Magnitude :: $\sqrt{36 + 64} = 10$
+= 10
+!end
+>>>
+F: $\left|\begin{pmatrix} x \\ y \end{pmatrix}\right| = \sqrt{x^2 + y^2}$ :: Magnitude of a vector
+W: Square the components, add, then square root.
+W: |a + b| is not |a| + |b|.
+W: Magnitudes are never negative.
+M: Magnitude :: Pythagoras on the components, answer exact or to 3 s.f.
+C: [1] The magnitude of (6, 8) is | 14 | *10 | 48 | 100 | √(36 + 64).
+C: [1] The magnitude of (−3, 4) is | 1 | −5 | *5 | 7 | √(9 + 16).
+C: [1] |a| is | the direction of a | *the length of a | a squared | the first component | Magnitude means length.
+C: [1] The magnitude of (0, −7) is | −7 | 0 | *7 | 49 | √49.
+C: [1] Which vector has magnitude 13? | (13, 13) | *(5, −12) | (6, 7) | (10, 3) | √(25 + 144) = 13.
+N: [2] Find the magnitude of (8, −15). => 17 {sqrt(64+225)} | M1 √289 | A1 17
+N: [2] Find the magnitude of (3, 5), to 3 s.f. => 5.83 {sqrt(34)} | M1 √34 | A1 5.83
+N: [3] a = (1, 3) and b = (2, 1). Find |a + b| to 3 s.f. => 5 {sqrt(9+16)} | M1 a + b = (3, 4) | A1 5
+N: [3] P is (2, −3) and Q is (−4, 5). Find |PQ|. => 10 {sqrt(36+64)} | M1 PQ = (−6, 8) | A1 10
+N: [3] (k, 12) has magnitude 15 and k > 0. Find k. => 9 {sqrt(225-144)} | M1 k² = 81 | A1 9
+N: [3] a = (4, −1) and b = (−1, 3). Find |2a + b| to 3 s.f. => 7.07 {sqrt(49+1)} | M1 2a + b = (7, 1) | A1 √50 = 7.07
+
+== mi-7-4
+S: Vector geometry uses vectors to describe routes around a shape and to prove facts about it, such as two lines being parallel or three points lying on a straight line. This lecture, for Extended students, covers position vectors, routes, ratios along a line and proofs.
+<<<
+## Position vectors
+!def Position vector | The vector from the origin $O$ to a point. The position vector of $A$ is $\overrightarrow{OA}$, often written $\mathbf{a}$.
+!key **Any vector between two points is "end minus start":** $\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$. This is the route $A \to O \to B$: back along $\mathbf{a}$, then along $\mathbf{b}$.
+## Routes
+To find a vector you do not know, travel along vectors you do know. Going **against** an arrow, use a minus sign.
+!plot OAB is a triangle with OA = a and OB = b. M is the midpoint of AB. | noaxes | win -0.5 7 -0.5 5 | square | arrow 0 0 6 0 c0 | arrow 0 0 2 4 c1 | seg 6 0 2 4 | pt 4 2 M | dseg 0 0 4 2 | lab 3 -0.35 a | lab 0.7 2.2 b | lab -0.25 -0.25 O | lab 6.25 -0.25 A | lab 2 4.35 B
+!ex In triangle $OAB$, $\overrightarrow{OA} = \mathbf{a}$ and $\overrightarrow{OB} = \mathbf{b}$. $M$ is the midpoint of $AB$. Find $\overrightarrow{OM}$.
+First $\overrightarrow{AB}$: back along $\mathbf{a}$, then along $\mathbf{b}$ :: $\overrightarrow{AB} = -\mathbf{a} + \mathbf{b}$
+$M$ is halfway along $AB$ :: $\overrightarrow{AM} = \frac{1}{2}(\mathbf{b} - \mathbf{a})$
+Route $O \to A \to M$ :: $\overrightarrow{OM} = \mathbf{a} + \frac{1}{2}(\mathbf{b} - \mathbf{a})$
+Simplify :: $\frac{1}{2}\mathbf{a} + \frac{1}{2}\mathbf{b}$
+= $\overrightarrow{OM} = \frac{1}{2}(\mathbf{a} + \mathbf{b})$
+!end
+## Points that divide a line in a ratio
+If $P$ is on $AB$ with $AP : PB = 2 : 3$, then $AP$ is $\frac{2}{5}$ of $AB$ (2 parts out of 5).
+!ex With $\overrightarrow{OA} = \mathbf{a}$, $\overrightarrow{OB} = \mathbf{b}$, $P$ is on $AB$ with $AP : PB = 1 : 3$. Find $\overrightarrow{OP}$.
+$AP$ is $\frac{1}{4}$ of $AB$ :: $\overrightarrow{AP} = \frac{1}{4}(\mathbf{b} - \mathbf{a})$
+Route $O \to A \to P$ :: $\mathbf{a} + \frac{1}{4}\mathbf{b} - \frac{1}{4}\mathbf{a}$
+= $\overrightarrow{OP} = \frac{3}{4}\mathbf{a} + \frac{1}{4}\mathbf{b}$
+!end
+!warn For a ratio $m : n$, the fraction is $\frac{m}{m + n}$, not $\frac{m}{n}$.
+## Proving lines are parallel
+!key If $\overrightarrow{PQ} = k\,\overrightarrow{RS}$ for a number $k$, then $PQ$ is **parallel** to $RS$, and $PQ$ is $k$ times as long.
+!ex $\overrightarrow{PQ} = 2\mathbf{a} - 4\mathbf{b}$ and $\overrightarrow{RS} = 3\mathbf{a} - 6\mathbf{b}$. Show that they are parallel.
+Take out a factor of each :: $\overrightarrow{PQ} = 2(\mathbf{a} - 2\mathbf{b})$ and $\overrightarrow{RS} = 3(\mathbf{a} - 2\mathbf{b})$
+Both are multiples of $\mathbf{a} - 2\mathbf{b}$ :: $\overrightarrow{PQ} = \frac{2}{3}\overrightarrow{RS}$
+= They are parallel, and $PQ$ is $\frac{2}{3}$ the length of $RS$
+!end
+## Proving points are collinear
+!def Collinear | Lying on the same straight line.
+!key To show $A$, $B$, $C$ are collinear: show $\overrightarrow{AB} = k\,\overrightarrow{BC}$ (or $\overrightarrow{AC}$). Parallel **and** sharing the point $B$ means they are on one line.
+!ex $\overrightarrow{AB} = \mathbf{a} + 2\mathbf{b}$ and $\overrightarrow{BC} = 3\mathbf{a} + 6\mathbf{b}$. Show that $A$, $B$ and $C$ are collinear.
+Compare :: $\overrightarrow{BC} = 3(\mathbf{a} + 2\mathbf{b}) = 3\overrightarrow{AB}$
+So $AB$ is parallel to $BC$, and they share the point $B$.
+= $A$, $B$ and $C$ lie on a straight line
+!end
+!exam In a "show that" question, write the final sentence: "parallel" alone is not enough for collinear: mention the **common point**.
+>>>
+F: $\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$ :: Vector from A to B using position vectors
+F: $\overrightarrow{OM} = \tfrac{1}{2}(\mathbf{a} + \mathbf{b})$ :: M is the midpoint of AB
+F: $\overrightarrow{PQ} = k\overrightarrow{RS} \Rightarrow PQ \parallel RS$ :: Parallel vectors
+W: Going against an arrow, change the sign.
+W: For AP : PB = m : n, AP is m/(m + n) of AB.
+W: Collinear needs parallel and a shared point.
+W: Simplify by collecting a terms and b terms.
+M: Vector route :: A correct route written as a sum of known vectors, then simplified
+M: Proof :: One vector shown to be a multiple of the other, with the conclusion stated
+C: [1] OA = a and OB = b. AB is | a + b | *b − a | a − b | −a − b | End minus start.
+C: [1] M is the midpoint of AB. OM is | a + b | *½(a + b) | ½(b − a) | b − a | Average of the position vectors.
+C: [1] AP : PB = 2 : 1. AP is what fraction of AB? | ½ | *⅔ | ⅓ | 2 | 2 parts of 3.
+C: [1] PQ = 4a + 2b and RS = 2a + b. Then | PQ ⊥ RS | *PQ is parallel to RS and twice as long | PQ = RS | they meet | PQ = 2RS.
+C: [1] Collinear points | form a right angle | *lie on one straight line | are equally spaced | form a triangle | That is the definition.
+N: [2] AB = 3a − 6b and CD = a − 2b. AB = k CD. Find k. => 3 | A1 3
+N: [2] OA = a, OB = b, P is on AB with AP : PB = 1 : 1. OP = pa + qb. Find p as a decimal. => 0.5 ~ 1/2 | A1 OP = ½a + ½b
+N: [3] OA = a, OB = b, AP : PB = 2 : 3. OP = pa + qb. Find q as a decimal. => 0.4 ~ 2/5 {2/5} | M1 AP = ⅖(b − a) | A1 OP = ⅗a + ⅖b, q = 0.4
+N: [3] OA = a, OB = b, AP : PB = 2 : 3. OP = pa + qb. Find p as a decimal. => 0.6 ~ 3/5 {3/5} | M1 a + ⅖(b − a) | A1 p = 0.6
+N: [2] AB = 2a + 5b and BC = ka + 15b. A, B, C are collinear. Find k. => 6 | M1 BC = 3AB | A1 6
+N: [2] OA = (3, 1) and OB = (7, 9). M is the midpoint of AB. Find the bottom component of OM. => 5 {(1+9)/2} | A1 (5, 5)

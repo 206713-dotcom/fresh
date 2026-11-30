@@ -1,0 +1,316 @@
+== mi-1-13
+S: Percentages are used for discounts, tax, interest, profit and every kind of change. This lecture teaches the multiplier method, which turns almost every percentage question into one multiplication or one division, and applies it to percentage change, simple and compound interest, and (for Extended) reverse percentages.
+<<<
+## A percentage of an amount
+Per cent means "out of 100". To find a percentage **of** an amount, change the percentage to a decimal and multiply. "Of" means multiply.
+!ex Find 35% of 240.
+Change 35% to a decimal: divide by 100 :: $0.35$
+Multiply :: $0.35 \times 240 = 84$
+= 84
+!end
+Without a calculator, build the answer from easy pieces: 10% is ÷ 10, 5% is half of that, 1% is ÷ 100.
+!ex Without a calculator, find 35% of 240.
+10% of 240 :: 24
+30% is three lots of 10% :: 72
+5% is half of 10% :: 12
+35% = 30% + 5% :: $72 + 12 = 84$
+= 84
+!end
+## Percentage increase and decrease: the multiplier
+To increase 240 by 15%, you could find 15% and add it on. There is a faster way that you should make a habit.
+After a 15% increase you have the original 100% **plus** 15%, which is 115% of the original. As a decimal, 115% is 1.15. So multiply by 1.15.
+!def Multiplier | The single decimal that you multiply by to make a percentage change. For an increase, add the percentage to 100%. For a decrease, subtract it from 100%. Then divide by 100.
+|Change|Percentage you end with|Multiplier|
+|increase of 15%|115%|1.15|
+|increase of 4%|104%|1.04|
+|increase of 120%|220%|2.2|
+|decrease of 15%|85%|0.85|
+|decrease of 4%|96%|0.96|
+|decrease of 60%|40%|0.4|
+!ex Increase 240 by 15%.
+The multiplier is :: $1.15$
+Multiply :: $240 \times 1.15 = 276$
+= 276
+!end
+!ex A coat costing 80 pounds is reduced by 30% in a sale. Find the sale price.
+A 30% decrease leaves 70%. The multiplier is :: $0.7$
+Multiply :: $80 \times 0.7 = 56$
+= 56 pounds
+!end
+!key $\text{new amount} = \text{original amount} \times \text{multiplier}$. Learn this one line. Every other percentage method in this lecture comes from it.
+## One quantity as a percentage of another
+Write the first quantity as a fraction of the second, then multiply by 100.
+!ex A test is out of 60. Maya scores 51. What is her mark as a percentage?
+Write as a fraction :: $\frac{51}{60}$
+Multiply by 100 :: $\frac{51}{60} \times 100 = 85$
+= 85%
+!end
+## Percentage change
+!key $\text{percentage change} = \dfrac{\text{change}}{\text{original}} \times 100$
+The bottom of the fraction is always the **original** value: the value **before** the change.
+!ex The price of a ticket rises from 40 pounds to 46 pounds. Find the percentage increase.
+The change :: $46 - 40 = 6$
+Divide by the original price :: $\frac{6}{40} = 0.15$
+Multiply by 100 :: $15$
+= 15% increase
+!end
+Percentage **profit** and **loss** are the same idea, where the original value is the **cost price**.
+!ex A shopkeeper buys a lamp for 25 pounds and sells it for 32 pounds. Find the percentage profit.
+Profit :: $32 - 25 = 7$
+Divide by the cost price :: $\frac{7}{25} = 0.28$
+Multiply by 100 :: $28$
+= 28% profit
+!end
+!warn Divide by the **old** value, not the new one. From 40 to 46, the change is 6 out of 40 (15%), not 6 out of 46.
+## Simple interest
+!def Interest | Money paid for borrowing money, or earned for saving it. The amount first put in is the **principal**. The **rate** is the percentage paid each year.
+!def Simple interest | Interest worked out on the principal only. It is the **same amount every year**.
+$$I = \frac{P \times R \times T}{100}$$
+Here $I$ is the interest, $P$ the principal, $R$ the rate in % per year and $T$ the time in years.
+!ex Find the simple interest on 600 pounds at 4% per year for 5 years, and the total amount at the end.
+Interest for one year: 4% of 600 :: $0.04 \times 600 = 24$
+The same each year, for 5 years :: $24 \times 5 = 120$
+Total amount = principal + interest :: $600 + 120 = 720$
+= Interest 120 pounds, total 720 pounds
+!end
+## Compound interest
+!def Compound interest | Interest worked out on the principal **and on the interest already earned**. The amount you earn grows each year, because you earn interest on your interest.
+Each year the amount is multiplied by the same multiplier. For 4% interest, that is 1.04 each year. After 3 years you have multiplied by 1.04 three times, which is $1.04^3$.
+$$\text{amount after } n \text{ years} = P \times \left(1 + \frac{r}{100}\right)^n$$
+!ex 600 pounds is invested at 4% per year compound interest for 3 years. Find the amount at the end and the interest earned.
+The multiplier for one year :: $1.04$
+For 3 years, use it three times :: $600 \times 1.04^3$
+Calculate :: $674.9184$
+Round to the nearest penny :: $674.92$
+Interest = final amount − principal :: $674.92 - 600 = 74.92$
+= 674.92 pounds; interest 74.92 pounds
+!end
+|Year|Simple interest at 4%|Compound interest at 4%|
+|start|600.00|600.00|
+|1|624.00|624.00|
+|2|648.00|648.96|
+|3|672.00|674.92|
+!warn The formula gives the **total amount**, not the interest. If the question asks for the interest, subtract the principal at the end.
+The same formula with a multiplier below 1 gives a repeated **decrease**, such as a car losing 15% of its value each year: $\text{value} = P \times 0.85^n$.
+## Reverse percentages [E]
+Sometimes you know the amount **after** a percentage change and must find the amount **before** it. Go back to the one line: new = original × multiplier. So
+$$\text{original} = \frac{\text{new amount}}{\text{multiplier}}$$
+!ex After a 20% pay rise, Omar earns 2700 pounds a month. What did he earn before the rise?
+The multiplier for a 20% increase :: $1.2$
+original × 1.2 = 2700, so divide :: $2700 \div 1.2 = 2250$
+= 2250 pounds
+!end
+!ex A phone is reduced by 35% in a sale and now costs 312 pounds. Find its price before the sale.
+The multiplier for a 35% decrease :: $0.65$
+original × 0.65 = 312, so divide :: $312 \div 0.65 = 480$
+= 480 pounds
+!end
+!warn Do **not** find 20% of 2700 and subtract it. That gives 2160, which is wrong. The 20% was 20% of the **original** amount, which you do not know yet. Dividing by the multiplier is the only safe method.
+!tip Check by going forwards: $2250 \times 1.2 = 2700$. It works.
+>>>
+F: $\text{new} = \text{original} \times \text{multiplier}$ :: Increase by r%: multiplier 1 + r/100. Decrease: 1 − r/100
+F: $\text{percentage change} = \frac{\text{change}}{\text{original}} \times 100$ :: Always divide by the original value
+F: $I = \frac{PRT}{100}$ :: Simple interest
+F: $A = P\left(1 + \frac{r}{100}\right)^n$ :: Compound interest: the total amount after n years
+F: $\text{original} = \frac{\text{new}}{\text{multiplier}}$ :: Reverse percentage (Extended)
+W: Percentage change is divided by the original value, never the new value.
+W: A 20% increase followed by a 20% decrease does not return to the start: 1.2 × 0.8 = 0.96.
+W: The compound interest formula gives the total amount. Subtract the principal to get the interest.
+W: For a reverse percentage, divide by the multiplier. Do not take the percentage of the new amount.
+W: The multiplier for a 4% increase is 1.04, not 1.4.
+M: Percentage of an amount :: The percentage as a decimal (or fraction) multiplied by the amount
+M: Percentage change :: The change divided by the original value, × 100
+M: Compound interest :: P × multiplier to the power n, then the answer rounded sensibly
+M: Reverse percentage :: The new amount divided by the multiplier
+C: [1] What is the multiplier for a decrease of 12%? | 0.12 | 1.12 | *0.88 | 0.8 | 100% − 12% = 88%, which is 0.88.
+C: [1] What is 15% of 360? | 24 | *54 | 5400 | 345 | 0.15 × 360 = 54.
+C: [1] A price rises from 50 pounds to 60 pounds. What is the percentage increase? | 10% | 16.7% | *20% | 120% | The change is 10, and 10 ÷ 50 × 100 = 20.
+C: [1] 500 pounds is invested at 6% per year simple interest. How much interest is earned in 4 years? | 24 pounds | *120 pounds | 131.24 pounds | 620 pounds | 6% of 500 is 30 pounds a year, and 4 × 30 = 120.
+C: [1] After a 25% increase a price is 150 pounds. What was the original price? | 112.50 pounds | *120 pounds | 125 pounds | 187.50 pounds | Divide by the multiplier: 150 ÷ 1.25 = 120.
+N: [2] Decrease 450 by 16%. => 378 {450*0.84} | M1 multiplier 0.84 | A1 450 × 0.84 = 378
+N: [2] Write 36 as a percentage of 240. => 15 {36/240*100} | M1 36 ÷ 240 = 0.15 | A1 15%
+N: [3] A bike is bought for 180 pounds and sold for 153 pounds. Find the percentage loss. => 15 {(180-153)/180*100} | M1 loss = 27 | M1 27 ÷ 180 | A1 15%
+N: [3] 2000 pounds is invested at 3% per year compound interest. Find the amount, in pounds, after 4 years, correct to 2 decimal places. => 2251.02 {2000*1.03^4} | M1 multiplier 1.03 | M1 2000 × 1.03⁴ | A1 2251.02
+N: [3] In a sale all prices are reduced by 40%. A jacket costs 72 pounds in the sale. Find its original price in pounds. => 120 {72/0.6} | M1 multiplier 0.6 | M1 72 ÷ 0.6 | A1 120
+N: [3] A car bought for 12 000 pounds loses 15% of its value each year. Find its value, in pounds, after 4 years, correct to the nearest pound. => 6264 {12000*0.85^4} | M1 multiplier 0.85 | M1 12 000 × 0.85⁴ = 6264.075 | A1 6264
+
+== mi-1-14
+S: A calculator only does what you tell it. This lecture shows how to enter calculations so that it does what you mean, how to use the fraction, power, root and memory keys, and how to read the display correctly for money, time and long decimals.
+<<<
+## The calculator follows the order of operations
+A scientific calculator already knows that multiplying and dividing come before adding and subtracting. So it reads what you type exactly, and mistakes come from typing something different from what the question means.
+The biggest danger is a **fraction with a calculation on the top or the bottom**.
+$$\frac{8.4 + 3.6}{2.5 \times 1.2}$$
+If you type 8.4 + 3.6 ÷ 2.5 × 1.2, the calculator divides only the 3.6, and gives 10.128. That is wrong.
+!key A fraction bar means "work out all of the top, work out all of the bottom, then divide". On the calculator, either use the **fraction key**, or put **brackets** round the whole top and round the whole bottom.
+!ex Work out $\frac{8.4 + 3.6}{2.5 \times 1.2}$.
+Type the top in brackets :: $(8.4 + 3.6)$
+Divide by the bottom in brackets :: $\div\ (2.5 \times 1.2)$
+The calculator works out :: $12 \div 3$
+= 4
+!end
+!tip If you are unsure, work out the top and the bottom separately, write both down, and then divide. Written working also earns method marks if you slip.
+## Powers, roots and negative numbers
+|To work out|Use|
+|$7^2$|the $x^2$ key|
+|$2^{10}$|the power key, marked $x^{\square}$ or $\wedge$ or $x^y$|
+|$\sqrt{50}$|the $\sqrt{\ }$ key|
+|$\sqrt[3]{50}$|the $\sqrt[3]{\ }$ key (often SHIFT then $\sqrt{\ }$)|
+|$-5$|the $(-)$ key, not the subtract key|
+!warn To square a negative number, use brackets. $(-5)^2 = 25$, but typing $-5^2$ gives −25, because the calculator squares first.
+A root sign covers everything under it. Make sure the calculator knows where the root ends: either move the cursor out of the root, or use brackets.
+!ex Work out $\sqrt{6.5^2 - 2.5^2}$.
+Everything is under the root, so type the root, then the whole expression :: $\sqrt{(6.5^2 - 2.5^2)}$
+The calculator works out :: $\sqrt{36}$
+= 6
+!end
+## Fractions and the S⇔D key
+The fraction key lets you type fractions as they look. The answer may be shown as a fraction. Press the **S⇔D** key to switch between the fraction (standard) and the decimal.
+- If the question says "give your answer as a fraction", leave it as a fraction.
+- If it wants a decimal, press S⇔D and round as told.
+## Reading the display
+The display shows a number, not an answer. You must turn it into a sensible answer.
+!ex A bill of 47 pounds is shared equally between 3 people. The calculator shows 15.66666667. What does each person pay?
+Money has two decimal places. The third decimal is 6, so round up :: 15.67
+= 15.67 pounds
+!end
+!ex A calculator shows 4.5 as the answer to a money question. What is the amount?
+Money is written with two decimal places :: 4.50
+= 4.50 pounds
+!end
+!ex A calculation of a time gives 2.4 hours. What is this in hours and minutes?
+The whole number is the hours :: 2 hours
+Multiply the decimal part by 60 :: $0.4 \times 60 = 24$ minutes
+= 2 hours 24 minutes
+!end
+!warn 2.4 hours is **not** 2 hours 40 minutes. A decimal of an hour must be multiplied by 60 to become minutes.
+## Accuracy and rounding
+!key **Do not round until the end.** Keep the full number in the calculator (use the ANS key or the memory) for the next step. Rounding in the middle of a calculation makes the final answer inaccurate.
+!ex The area of a circle is $\pi \times 3.7^2$. Then the cost is the area × 12.5. Compare rounding early with rounding at the end.
+Area with the full display :: $43.00840...$
+Rounded early to 2 s.f. :: $43$
+Cost using the rounded value :: $43 \times 12.5 = 537.5$
+Cost using the full value :: $43.00840... \times 12.5 = 537.605...$
+= 538 (3 s.f.) is correct; the early rounding would give 537.5
+!end
+Give answers that are not exact to **3 significant figures**, unless the question asks for something else. Angles are given to **1 decimal place**. Use the $\pi$ key, not 3.14.
+## Check that the answer is sensible
+Before you write an answer down, estimate it (round every number to 1 significant figure). If the calculator says 4821 and your estimate is 50, you have pressed a wrong key.
+!try Work out $\frac{17.2}{4.3 - 1.8}$ on your calculator. :: Use brackets on the bottom: 17.2 ÷ (4.3 − 1.8) = 17.2 ÷ 2.5 = 6.88.
+>>>
+F: $\frac{a + b}{c \times d} = (a + b) \div (c \times d)$ :: Put brackets round the whole top and the whole bottom
+F: $\text{minutes} = \text{decimal part of the hours} \times 60$ :: Changing a decimal time to minutes
+W: Without brackets, the calculator divides only the number next to the ÷ sign.
+W: $(-5)^2 = 25$ needs brackets. $-5^2 = -25$.
+W: 2.4 hours is 2 hours 24 minutes, not 2 hours 40 minutes.
+W: Write money with two decimal places: 4.5 on the display is 4.50.
+W: Round only at the end, and to 3 significant figures unless told otherwise.
+M: A long calculation :: The unrounded values of the top and the bottom written down, then the final answer
+M: An answer in context :: The display interpreted correctly, for example 15.67 pounds or 2 hours 24 minutes
+C: [1] Which key sequence correctly works out $\frac{12 + 18}{5}$? | 12 + 18 ÷ 5 | *(12 + 18) ÷ 5 | 12 + (18 ÷ 5) | 12 ÷ 5 + 18 | The whole top must be added before dividing: 30 ÷ 5 = 6.
+C: [1] A calculator shows 3.25 as a time in hours. What is this time? | 3 hours 25 minutes | *3 hours 15 minutes | 3 hours 2.5 minutes | 325 minutes | 0.25 × 60 = 15 minutes.
+C: [1] What does a calculator give for $-3^2$ typed without brackets? | 9 | 6 | *−9 | −6 | It squares 3 first, then makes the result negative.
+C: [1] A calculator shows 7.3 for an amount of money in pounds. How should it be written? | 7.3 pounds | 7.03 pounds | *7.30 pounds | 73 pounds | Money is written with two decimal places.
+C: [1] A calculator shows 0.0625 for an exact answer. As a fraction this is | $\frac{1}{8}$ | *$\frac{1}{16}$ | $\frac{5}{8}$ | $\frac{6}{25}$ | 1 ÷ 16 = 0.0625.
+N: [2] Work out $\frac{9.6 + 5.4}{2.4 \times 2.5}$. => 2.5 {(9.6+5.4)/(2.4*2.5)} | M1 top 15, bottom 6 | A1 15 ÷ 6 = 2.5
+N: [2] Work out $\sqrt{8.5^2 - 4^2}$. => 7.5 {sqrt(8.5^2-4^2)} | M1 72.25 − 16 = 56.25 | A1 √56.25 = 7.5
+N: [2] Work out $\frac{4.2^3}{\sqrt{12.25}}$. Give your answer correct to 3 significant figures. => 21.2 {4.2^3/sqrt(12.25)} | M1 74.088 ÷ 3.5 = 21.168 | A1 21.2
+N: [2] A time is 1.85 hours. How many minutes is this? => 111 {1.85*60} | M1 1.85 × 60 | A1 111
+N: [2] Work out $(-2.5)^2 - 4 \times 1.5 \times (-3)$. => 24.25 {(-2.5)^2-4*1.5*(-3)} | M1 6.25 + 18 | A1 24.25
+N: [2] 250 pounds is shared equally between 7 people. How much does each get, in pounds, to the nearest penny? => 35.71 {250/7} | M1 250 ÷ 7 = 35.714... | A1 35.71
+
+== mi-1-15
+S: Time does not count in tens: there are 60 seconds in a minute, 60 minutes in an hour and 24 hours in a day. This lecture covers the 12-hour and 24-hour clocks, finding the time between two moments, reading timetables and working with time zones.
+<<<
+## Units of time
+|Unit|Equals|
+|1 minute|60 seconds|
+|1 hour|60 minutes = 3600 seconds|
+|1 day|24 hours|
+|1 week|7 days|
+|1 year|365 days (366 in a leap year) = 12 months = 52 weeks (and 1 day)|
+!warn Time is **not decimal**. 1.5 hours is 1 hour 30 minutes, not 1 hour 50 minutes. And 1 hour 15 minutes is 1.25 hours, not 1.15 hours.
+|Minutes|6|12|15|20|30|40|45|
+|Fraction of an hour|$\frac{1}{10}$|$\frac{1}{5}$|$\frac{1}{4}$|$\frac{1}{3}$|$\frac{1}{2}$|$\frac{2}{3}$|$\frac{3}{4}$|
+|Decimal of an hour|0.1|0.2|0.25|0.333...|0.5|0.666...|0.75|
+!key Minutes → hours: **divide by 60**. Hours → minutes: **multiply by 60**.
+## The 12-hour and 24-hour clocks
+The **12-hour clock** goes round twice a day and needs **am** (midnight to noon) or **pm** (noon to midnight).
+The **24-hour clock** counts the hours from 00 to 23 and never needs am or pm. It is written with four digits, such as 07:45 or 19:30.
+|12-hour|12:00 am (midnight)|6:15 am|12:00 pm (noon)|1:00 pm|7:30 pm|11:59 pm|
+|24-hour|00:00|06:15|12:00|13:00|19:30|23:59|
+!key To change a **pm** time to the 24-hour clock, **add 12** to the hours (except for 12 pm itself, which stays 12). To change a 24-hour time after 13:00 back, **subtract 12** and write pm.
+!ex Write 4:35 pm in the 24-hour clock, and 21:10 in the 12-hour clock.
+pm, so add 12 to the hours :: $4 + 12 = 16$, giving 16:35
+21 is more than 12, so subtract 12 and write pm :: $21 - 12 = 9$, giving 9:10 pm
+= 16:35 and 9:10 pm
+!end
+## Time intervals: count on in jumps
+To find how long it is between two times, do **not** subtract them as decimals. Count on in jumps: to the next whole hour, then whole hours, then the minutes left.
+!ex A film starts at 18:45 and ends at 21:20. How long is it?
+From 18:45 to the next whole hour, 19:00 :: 15 minutes
+From 19:00 to 21:00 :: 2 hours
+From 21:00 to 21:20 :: 20 minutes
+Add the jumps :: 2 hours + 15 minutes + 20 minutes
+= 2 hours 35 minutes
+!end
+!ex A train leaves at 22:50 and arrives at 06:15 the next day. How long is the journey?
+From 22:50 to 23:00 :: 10 minutes
+From 23:00 to midnight (24:00) :: 1 hour
+From midnight to 06:00 :: 6 hours
+From 06:00 to 06:15 :: 15 minutes
+Add the jumps :: 7 hours 25 minutes
+= 7 hours 25 minutes
+!end
+!warn Subtracting on a calculator gives nonsense: 21.20 − 18.45 = 2.75, which is not the answer. Minutes are not hundredths.
+## Adding a time
+To find an end time, add the hours first, then the minutes. If the minutes pass 60, carry one hour.
+!ex A cake goes into the oven at 15:40 and bakes for 1 hour 35 minutes. When is it ready?
+Add the hour :: 16:40
+Add 20 minutes to reach the next hour :: 17:00
+There are 15 of the 35 minutes left :: 17:15
+= 17:15
+!end
+## Timetables
+A timetable lists times in the 24-hour clock. Each **column** is one bus or train. Each **row** is one stop. Read **down** a column to follow one journey.
+|Stop|Bus A|Bus B|Bus C|
+|Market Square|08:10|09:25|10:40|
+|Station|08:28|09:43|10:58|
+|Hospital|08:47|10:02|11:17|
+|Airport|09:15|10:30|11:45|
+!ex Using the timetable, how long does Bus B take from the Station to the Airport? Which is the latest bus you can catch from Market Square to reach the Hospital by 10:15?
+Bus B: Station 09:43, Airport 10:30. Count on: 17 minutes to 10:00, then 30 minutes :: 47 minutes
+Look along the Hospital row for the latest time not after 10:15 :: 10:02 (Bus B)
+Read up the column to Market Square :: 09:25
+= 47 minutes; the 09:25 bus
+!end
+## Time zones
+Different parts of the world set their clocks differently. A question will tell you the difference, for example "the time in Dubai is 4 hours ahead of London".
+!key **Ahead** means add. **Behind** means subtract. Do the flight in one clock first, then change the time zone at the end.
+!ex A plane leaves London at 09:30 and flies for 7 hours to Dubai. Dubai is 4 hours ahead of London. What is the local time in Dubai when it lands?
+Add the flight time, staying in London time :: $09{:}30 + 7 \text{ h} = 16{:}30$ London time
+Dubai is 4 hours ahead, so add 4 hours :: 20:30
+= 20:30 local time
+!end
+!try A lesson starts at 11:50 and lasts 55 minutes. When does it end? :: 10 minutes takes you to 12:00, and 45 minutes are left, so it ends at 12:45.
+>>>
+F: $1 \text{ h} = 60 \text{ min} = 3600 \text{ s}$ :: Time counts in sixties
+F: $\text{hours} = \frac{\text{minutes}}{60}$ :: Change minutes to a decimal or fraction of an hour
+W: 1.5 hours is 1 hour 30 minutes. 1 hour 15 minutes is 1.25 hours.
+W: 12:00 am is midnight (00:00) and 12:00 pm is noon (12:00).
+W: Never subtract clock times as decimals. Count on in jumps.
+W: Write 24-hour times with four digits and no am or pm: 07:05, not 7:5.
+W: When a journey passes midnight, count up to 24:00 and then on from 00:00.
+M: A time interval :: The jumps to and from whole hours shown and added
+M: A time-zone question :: The time in one zone first, then the difference added or subtracted
+C: [1] What is 8:25 pm in the 24-hour clock? | 08:25 | 18:25 | *20:25 | 22:25 | Add 12 to the hours: 8 + 12 = 20.
+C: [1] How many minutes are there in 2.75 hours? | 275 | 135 | *165 | 175 | 2.75 × 60 = 165.
+C: [1] How long is it from 09:40 to 13:15? | 4 hours 25 minutes | 3 hours 75 minutes | *3 hours 35 minutes | 3 hours 25 minutes | 20 minutes to 10:00, 3 hours to 13:00, then 15 minutes.
+C: [1] A match starts at 19:45 and lasts 105 minutes. When does it end? | 20:50 | 21:15 | *21:30 | 21:50 | 105 minutes is 1 hour 45 minutes. 19:45 + 1 h = 20:45, + 45 min = 21:30.
+C: [1] New York is 5 hours behind London. When it is 14:00 in London, the time in New York is | 19:00 | *09:00 | 07:00 | 11:00 | Behind means subtract: 14 − 5 = 9.
+N: [1] How many seconds are there in 2.5 minutes? => 150 {2.5*60} | A1 2.5 × 60 = 150
+N: [2] A bus leaves at 07:55 and arrives at 10:20. How many minutes does the journey take? => 145 {5+120+20} | M1 5 minutes + 2 hours + 20 minutes | A1 145 minutes
+N: [2] Write 3 hours 24 minutes as a decimal number of hours. => 3.4 {3+24/60} | M1 24 ÷ 60 = 0.4 | A1 3.4
+N: [2] A plane leaves at 23:15 and lands at 05:40 the next day (same time zone). How many minutes is the flight? => 385 {45+300+40} | M1 45 minutes to midnight, then 5 hours 40 minutes | A1 6 h 25 min = 385 minutes
+N: [3] A flight leaves Singapore at 13:20 local time and takes 6 hours 45 minutes to reach Sydney, where the clocks are 3 hours ahead. How many minutes after midnight (local Sydney time) does it land? => 1385 {(13*60+20)+(6*60+45)+180} | M1 13:20 + 6 h 45 min = 20:05 Singapore time | M1 add 3 hours: 23:05 | A1 23 × 60 + 5 = 1385
+N: [2] How many hours are there in a week? => 168 {7*24} | M1 7 × 24 | A1 168

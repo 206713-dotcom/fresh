@@ -1,0 +1,179 @@
+== ms-2-1
+S: At AS Level a function is defined together with its domain, and you must find its range and combine functions. This lecture covers mappings, one-one and many-one functions, finding the range on a restricted domain, and composite functions with their domains.
+<<<
+## Functions and mappings
+!def Function | A rule that maps each element of the **domain** to exactly **one** element of the **range**. Written $f : x \mapsto 3x - 1$ or $f(x) = 3x - 1$, for $x \in \mathbb{R}$.
+!def One-one function | Each output comes from exactly one input. Its graph passes the **horizontal line test**: every horizontal line meets it at most once.
+!def Many-one function | Some output comes from two or more inputs, like $x^2$ (both 3 and −3 give 9).
+!warn A rule that gives **two** outputs for one input (such as $y = \pm\sqrt{x}$) is not a function at all.
+## Range on a restricted domain
+The range depends on the domain. Sketch the graph over the domain, then read the lowest and highest $y$-values.
+!ex Find the range of $f(x) = x^2 - 4x + 1$ for $0 \le x \le 5$.
+Complete the square :: $(x - 2)^2 - 3$, minimum $-3$ at $x = 2$ (inside the domain)
+Check the ends :: $f(0) = 1$, $f(5) = 6$
+The largest value is at $x = 5$.
+= $-3 \le f(x) \le 6$
+!end
+!warn Always check whether the vertex lies **inside** the domain. If it does not, the range is decided by the end points only.
+!ex Find the range of $g(x) = 2x + 3$ for $-1 < x \le 4$.
+The graph is an increasing line, so check the ends :: $g(-1) = 1$, $g(4) = 11$
+$-1$ is not included, so 1 is not reached :: $1 < g(x) \le 11$
+= $1 < g(x) \le 11$
+!end
+## Composite functions
+$fg(x)$ means $f(g(x))$: apply $g$ first, then $f$.
+!ex $f(x) = 2x + 1$ and $g(x) = x^2 - 3$. Find $fg(x)$ and $gf(x)$.
+$fg(x) = f(x^2 - 3)$ :: $2(x^2 - 3) + 1 = 2x^2 - 5$
+$gf(x) = g(2x + 1)$ :: $(2x + 1)^2 - 3 = 4x^2 + 4x - 2$
+= $fg(x) = 2x^2 - 5$, $gf(x) = 4x^2 + 4x - 2$
+!end
+!key $fg$ exists only if the **range of $g$ lies inside the domain of $f$**. The inner function's outputs must be allowed inputs for the outer one.
+!ex $f(x) = \sqrt{x - 2}$ for $x \ge 2$ and $g(x) = x^2$ for $x \in \mathbb{R}$. Explain why $fg$ is not defined on all of $\mathbb{R}$, and find the largest set where it is.
+$g$ can give values like 1, which $f$ cannot take (it needs at least 2).
+Need $g(x) \ge 2$ :: $x^2 \ge 2$
+= $fg$ is defined for $x \le -\sqrt{2}$ or $x \ge \sqrt{2}$
+!end
+## Solving equations with composites
+!ex With $f(x) = 2x + 1$ and $g(x) = x^2 - 3$, solve $fg(x) = 13$.
+$fg(x) = 2x^2 - 5$ :: $2x^2 - 5 = 13$
+Solve :: $x^2 = 9$
+= $x = \pm 3$
+!end
+>>>
+F: $fg(x) = f(g(x))$ :: g first, then f
+F: $\text{fg exists} \iff \text{range}(g) \subseteq \text{domain}(f)$ :: Condition for a composite
+W: The range depends on the domain; check the end points and the vertex.
+W: In fg, the function nearest x acts first.
+W: fg and gf are usually different.
+W: Use < or ≤ in the range to match the domain's end points.
+M: Range :: The correct least and greatest values with correct inequality signs
+M: Composite :: The inner function substituted correctly and simplified
+C: [1] Which function is one-one on ℝ? | $x^2$ | $\cos x$ | *$2x + 5$ | $x^2 + 1$ | A line with non-zero gradient passes the horizontal line test.
+C: [1] $f(x) = x + 4$, $g(x) = 3x$. $gf(x)$ is | 3x + 4 | *3x + 12 | 4x + 3 | 3x² + 12x | Apply f first: 3(x + 4).
+C: [1] The range of $f(x) = x^2$ for $-2 \le x \le 3$ is | 4 ≤ f ≤ 9 | *0 ≤ f ≤ 9 | −4 ≤ f ≤ 9 | 0 ≤ f ≤ 4 | The minimum 0 is at x = 0.
+C: [1] fg is defined when | domain(f) ⊆ range(g) | *range(g) ⊆ domain(f) | f is one-one | g is one-one | g's outputs go into f.
+C: [1] $f(x) = \frac{1}{x}$. Which value is not in its domain? | −1 | *0 | 1 | ½ | Division by zero.
+N: [2] $f(x) = 3x - 2$ and $g(x) = x^2 + 1$. Find $fg(2)$. => 13 {3*5-2} | M1 g(2) = 5 | A1 13
+N: [2] Same functions. Find $gf(2)$. => 17 {16+1} | M1 f(2) = 4 | A1 17
+N: [3] $f(x) = x^2 - 6x + 11$ for $1 \le x \le 6$. Find the least value of f(x). => 2 {9-18+11} | M1 (x − 3)² + 2 | A1 2
+N: [3] Same function. Find the greatest value of f(x). => 11 {36-36+11} | M1 f(1) = 6, f(6) = 11 | A1 11
+N: [3] $f(x) = 2x - 1$, $g(x) = x^2$. Solve $fg(x) = 17$, giving the positive solution. => 3 | M1 2x² − 1 = 17 | A1 x = 3
+N: [3] $f(x) = 5 - 2x$ for $-1 \le x \le 3$. Find the least value of f(x). => -1 {5-6} | A1 f(3) = −1
+
+== ms-2-2
+S: An inverse function undoes a function. Only one-one functions have inverses, and the domain and range swap. This lecture shows how to find an inverse algebraically, how to restrict a domain so that an inverse exists, and how the graphs of f and f⁻¹ are related.
+<<<
+## Which functions have inverses?
+!key **Only one-one functions have an inverse.** If two inputs give the same output, the inverse would not know which one to return.
+$f(x) = x^2$ on $\mathbb{R}$ has no inverse. But on the restricted domain $x \ge 0$ it is one-one, and its inverse is $\sqrt{x}$.
+## Finding an inverse
+1. Write $y = f(x)$.
+2. Rearrange to make $x$ the subject.
+3. Swap $x$ and $y$ (or write $f^{-1}(x)$ with $x$ replacing $y$).
+4. State the **domain of $f^{-1}$**: it is the **range of $f$**.
+!ex $f(x) = (x - 3)^2 + 1$ for $x \ge 3$. Find $f^{-1}(x)$ and its domain.
+Write $y = (x - 3)^2 + 1$ :: $y - 1 = (x - 3)^2$
+Square root (positive, since $x \ge 3$) :: $\sqrt{y - 1} = x - 3$
+Make $x$ the subject :: $x = 3 + \sqrt{y - 1}$
+Swap :: $f^{-1}(x) = 3 + \sqrt{x - 1}$
+Range of $f$ (its least value is 1) becomes the domain :: $x \ge 1$
+= $f^{-1}(x) = 3 + \sqrt{x - 1}$, $x \ge 1$
+!end
+!warn Choose the **positive** or **negative** root to match the original domain. Here $x \ge 3$, so $x - 3 \ge 0$, so take $+\sqrt{\ }$.
+!ex $g(x) = \dfrac{2x + 1}{x - 3}$, $x \ne 3$. Find $g^{-1}(x)$.
+$y(x - 3) = 2x + 1$ :: $xy - 3y = 2x + 1$
+Collect $x$ terms :: $xy - 2x = 3y + 1$
+Factorise :: $x(y - 2) = 3y + 1$
+Divide and swap :: $g^{-1}(x) = \dfrac{3x + 1}{x - 2}$, $x \ne 2$
+= $g^{-1}(x) = \dfrac{3x + 1}{x - 2}$
+!end
+## Graphs of f and f⁻¹
+!key The graph of $y = f^{-1}(x)$ is the **reflection of $y = f(x)$ in the line $y = x$**.
+!plot f(x) = (x − 1)² + 1 for x ≥ 1 (blue), its inverse 1 + √(x − 1) (orange), and the mirror line y = x. | win 0 6 0 6 | square | f (x-1)^2+1 from 1 to 3.3 | f 1+sqrt(x-1) from 1 to 6 | f x dash c3
+## Restricting the domain
+!ex $f(x) = x^2 - 4x + 7$. State the largest domain of the form $x \ge k$ on which $f$ has an inverse.
+Complete the square :: $(x - 2)^2 + 3$
+The vertex is at $x = 2$. To the right of it, $f$ is increasing and one-one.
+= $x \ge 2$, so $k = 2$
+!end
+!tip Points where $f(x) = f^{-1}(x)$ often lie on $y = x$: solve $f(x) = x$ (valid when $f$ is increasing).
+>>>
+F: $ff^{-1}(x) = f^{-1}f(x) = x$ :: An inverse undoes the function
+F: $\text{domain}(f^{-1}) = \text{range}(f)$ :: They swap
+W: Only one-one functions have inverses.
+W: State the domain of the inverse: it is the range of f.
+W: Choose the sign of the square root to match the domain.
+W: f⁻¹(x) is not 1/f(x).
+M: Inverse :: Correct rearrangement and the domain of the inverse
+M: Restricted domain :: The domain making f one-one, from the vertex
+C: [1] The inverse of $f(x) = 4x - 7$ is | $\frac{x}{4} - 7$ | *$\frac{x + 7}{4}$ | $\frac{1}{4x - 7}$ | $4x + 7$ | Add 7, divide by 4.
+C: [1] The graph of $f^{-1}$ is the reflection of $f$ in | the x-axis | the y-axis | *the line y = x | the origin | Inputs and outputs swap.
+C: [1] $f(x) = x^2$ has an inverse on | ℝ | −1 ≤ x ≤ 1 | *x ≥ 0 | x ≠ 0 | It must be one-one.
+C: [1] If the range of f is f(x) ≥ 3, the domain of f⁻¹ is | x ≤ 3 | *x ≥ 3 | x ≥ 0 | all real x | They swap.
+C: [1] $f(x) = \frac{1}{x}$. $f^{-1}(x)$ is | x | *$\frac{1}{x}$ | −x | x² | It is its own inverse.
+N: [2] $f(x) = 5x + 2$. Find $f^{-1}(17)$. => 3 {(17-2)/5} | M1 f⁻¹(x) = (x − 2)/5 | A1 3
+N: [3] $f(x) = (x + 2)^2 - 5$ for $x \ge -2$. Find $f^{-1}(4)$. => 1 {-2+3} | M1 f⁻¹(x) = −2 + √(x + 5) | A1 1
+N: [3] $f(x) = x^2 - 8x + 3$. Find the least k such that f has an inverse on $x \ge k$. => 4 | M1 (x − 4)² − 13 | A1 4
+N: [3] $g(x) = \frac{x + 5}{x - 1}$. Find $g^{-1}(3)$. => 4 {(3+5)/(3-1)} | M1 g⁻¹(x) = (x + 5)/(x − 1) | A1 4
+N: [2] $f(x) = 2x^3 + 1$. Find $f^{-1}(55)$. => 3 {27^(1/3)} | M1 x³ = 27 | A1 3
+N: [3] $f(x) = 3x - 4$. Solve $f(x) = f^{-1}(x)$. => 2 | M1 solve 3x − 4 = x | A1 x = 2
+
+== ms-2-3
+S: Changing the equation of a graph in simple ways moves, stretches or reflects the graph. This lecture covers translations, reflections and stretches of y = f(x), what each change to the equation does, and how to combine them in the right order.
+<<<
+## The six basic transformations
+|New equation|Effect on the graph of $y = f(x)$|
+|$y = f(x) + a$|translation by $\begin{pmatrix} 0 \\ a \end{pmatrix}$: up $a$|
+|$y = f(x + a)$|translation by $\begin{pmatrix} -a \\ 0 \end{pmatrix}$: **left** $a$|
+|$y = -f(x)$|reflection in the x-axis|
+|$y = f(-x)$|reflection in the y-axis|
+|$y = af(x)$|stretch parallel to the y-axis, scale factor $a$|
+|$y = f(ax)$|stretch parallel to the x-axis, scale factor $\frac{1}{a}$|
+!key **Changes outside the function act on $y$ and do what you expect. Changes inside the bracket act on $x$ and do the opposite.** $f(x - 2)$ moves the graph 2 to the **right**; $f(2x)$ **squashes** it to half its width.
+!plot y = x² (grey) and y = (x − 2)² + 1 (blue): translated 2 right and 1 up. | win -3 5 -1 8 | f x^2 dash c3 | f (x-2)^2+1 c0
+## Describing transformations
+!ex Describe the transformation that maps $y = f(x)$ onto $y = f(x - 3)$.
+Inside the bracket, $-3$ :: moves the graph 3 to the right
+= A translation by $\begin{pmatrix} 3 \\ 0 \end{pmatrix}$
+!end
+!ex Describe the transformation that maps $y = \sin x$ onto $y = 3\sin x$.
+The 3 multiplies the output :: stretch in the y-direction
+= A stretch parallel to the y-axis with scale factor 3
+!end
+!exam Use the precise words: "translation by the vector ...", "reflection in the x-axis", "stretch parallel to the y-axis (or in the y-direction) with scale factor ...".
+## Combining transformations
+!key Do transformations **inside** the bracket ($x$ changes) and **outside** ($y$ changes) separately. For two changes of the same kind, the order matters: for $y = af(x) + b$, stretch first, then translate; for $y = f(bx + c)$, translate by $-c$ first, then stretch by $\frac{1}{b}$.
+!ex Describe how $y = 2f(x) - 1$ is obtained from $y = f(x)$.
+First the stretch :: parallel to the y-axis, scale factor 2
+Then the translation :: by $\begin{pmatrix} 0 \\ -1 \end{pmatrix}$
+= A stretch (y-direction, factor 2) followed by a translation 1 down
+!end
+!ex The point $(4, 6)$ is on $y = f(x)$. Find the corresponding point on $y = f(2x) + 3$.
+$f(2x)$ halves the $x$-coordinate :: $(2, 6)$
+$+3$ adds to the $y$-coordinate :: $(2, 9)$
+= $(2, 9)$
+!end
+!warn $f(2x)$ halves the $x$-values; it does not double them.
+>>>
+F: $f(x) + a$ :: Translation (0, a)
+F: $f(x + a)$ :: Translation (−a, 0)
+F: $af(x)$ :: Stretch in y-direction, factor a
+F: $f(ax)$ :: Stretch in x-direction, factor 1/a
+F: $-f(x),\ f(-x)$ :: Reflections in the x-axis and y-axis
+W: f(x + 3) moves left, not right.
+W: f(2x) is a stretch with factor ½.
+W: Do the stretch before the translation in af(x) + b.
+W: Name every transformation fully: vector, axis or scale factor.
+M: Describe a transformation :: Its type with full details
+M: Image of a point :: Each coordinate changed correctly
+C: [1] $y = f(x) - 4$ is | a translation 4 right | *a translation 4 down | a stretch | a reflection | Subtracting outside lowers the graph.
+C: [1] $y = f(x + 5)$ is a translation by | (5, 0) | *(−5, 0) | (0, 5) | (0, −5) | Inside: opposite direction.
+C: [1] $y = f(3x)$ is a stretch parallel to the x-axis with factor | 3 | *⅓ | −3 | 9 | Inside: the reciprocal.
+C: [1] $y = -f(x)$ reflects the graph in | the y-axis | *the x-axis | y = x | the origin | Every y-value changes sign.
+C: [1] The point (2, 5) on y = f(x) maps on y = f(−x) to | (2, −5) | *(−2, 5) | (−2, −5) | (5, 2) | x changes sign.
+N: [2] (3, 4) is on y = f(x). Find the y-coordinate of the image on y = 2f(x) + 1. => 9 {2*4+1} | A1 (3, 9)
+N: [2] (6, 2) is on y = f(x). Find the x-coordinate of the image on y = f(3x). => 2 {6/3} | A1 (2, 2)
+N: [2] (1, 7) is on y = f(x). Find the x-coordinate of the image on y = f(x − 4). => 5 | A1 (5, 7)
+N: [2] The minimum of y = f(x) is (2, −3). Find the y-coordinate of the minimum of y = f(x) + 5. => 2 | A1 (2, 2)
+N: [2] The minimum of y = f(x) is (2, −3). Find the x-coordinate of the minimum of y = f(x + 1). => 1 | A1 (1, −3)
+N: [3] y = x² is transformed to y = (x − 3)² + 4. Find the y-coordinate of the vertex. => 4 | A1 (3, 4)

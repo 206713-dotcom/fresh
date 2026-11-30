@@ -1,0 +1,114 @@
+/* Fresh Mathematics: the parts Quilio's stylesheet (app.css) does not have. Loaded after app.css. */
+
+/* maths type: KaTeX's own faces, a little larger so fractions and powers are easy to read */
+.katex { font-size: 1.12em; line-height: 1.2; }
+.eq .katex { font-size: 1.22em; }
+.katex-display { margin: 0; }
+.eq { overflow-x: auto; overflow-y: hidden; padding: 6px 2px; }
+
+/* three stages on the board, not four */
+.board.board-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .board.board-3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* start screen: the equation under the name of the shape */
+.orb-name .orb-eq { display: block; font: 500 14.5px/1.4 var(--mono); color: #0b3566; margin: 2px 0 6px; letter-spacing: -.01em; }
+html.intro #intro { background: #f7fbff; }
+#introSky { background: radial-gradient(70vmax 70vmax at 88% -18%, rgba(255, 247, 224, .9), rgba(255, 247, 224, 0) 60%), linear-gradient(180deg, #3f97e8 0%, #7cc1f7 34%, #bfe3ff 68%, #eaf6ff 100%); }
+#introCap b { font-size: clamp(40px, 7.4vw, 104px); }
+#introCap b .katex { font-size: 1em; }
+
+/* Core and Extended */
+.tier { display: inline-flex; align-items: center; justify-content: center; font: 500 11px/1 var(--display); font-style: normal; letter-spacing: .06em; text-transform: uppercase; border-radius: 999px; padding: 4px 8px; vertical-align: middle; white-space: nowrap; }
+.tier-c { background: #e3f6ec; color: #0e7a49; }
+.tier-e { background: #f1e9ff; color: #6a3fc4; }
+.lect-list .tier, .lcard-top .tier, .pr-name .tier { padding: 3px 6px; font-size: 10px; margin-left: 4px; }
+.lcard-top { gap: 8px; } .lcard-top .tier { margin-right: auto; }
+.lect-tags .tier { height: 28px; padding: 0 11px; font-size: 12px; letter-spacing: .04em; text-transform: none; }
+.notes h2 .tier { margin-left: 8px; position: relative; top: -3px; }
+.tier-bar { display: flex; gap: 16px 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 14px 18px; margin: 0 0 16px; }
+.tier-bar > div:first-child { display: grid; gap: 2px; min-width: 0; flex: 1 1 320px; } .tier-bar b { font-weight: 500; font-size: 17px; } .tier-bar span { font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+.call.ext { background: #f6f1ff; border-left-color: #7a46d8; } .call.ext .lbl { color: #6a3fc4; }
+.call.tip { background: #eefaf7; border-left-color: #0c9a8a; } .call.tip .lbl { color: #0a7d70; }
+.call.try { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--hue, var(--accent)); } .call.try .lbl { color: var(--hue, var(--accent)); }
+.call.try details { margin-top: 8px; } .call.try summary { cursor: pointer; font: 500 14px var(--display); color: var(--accent); } .call.try details > div { margin-top: 6px; padding: 9px 12px; border-radius: 9px; background: var(--good-tint); }
+
+/* numbered steps inside the notes */
+.notes ol.nl { margin: 0; padding-left: 26px; display: grid; gap: 6px; } .notes ol.nl li { padding-left: 4px; } .notes ol.nl li::marker { font: 500 15px var(--display); color: var(--hue, var(--accent)); }
+
+/* worked example: the question, then one line for each step, the reason on the left and the maths on the right */
+.wex { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+.wex-q { padding: 13px 16px 12px; background: color-mix(in srgb, var(--hue, var(--accent)) 7%, #fff); border-bottom: 1px solid var(--line-2); } .wex-q .lbl { color: var(--hue, var(--accent)); margin-bottom: 5px; } .wex-q p { font-size: 17.5px; line-height: 1.5; margin: 0; }
+.wex-steps { list-style: none; margin: 0; padding: 0; counter-reset: wex; }
+.wex-steps li { counter-increment: wex; display: grid; grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; align-items: baseline; padding: 10px 16px; border-bottom: 1px solid var(--line-2); font-size: 16.5px; line-height: 1.5; }
+.wex-steps li::before { content: counter(wex); font: 500 12.5px/22px var(--display); width: 22px; height: 22px; border-radius: 50%; text-align: center; background: color-mix(in srgb, var(--hue, var(--accent)) 12%, #fff); color: var(--hue, var(--accent)); align-self: start; margin-top: 2px; }
+.wex-steps li > span:only-of-type { grid-column: 2 / 4; }
+.wex-m { font-size: 17px; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.wex-a { display: flex; gap: 12px; align-items: baseline; padding: 11px 16px; background: var(--good-tint); font-size: 17px; } .wex-a b { font: 500 12px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--good); flex: none; }
+@media (max-width: 640px) { .wex-steps li { grid-template-columns: 30px minmax(0, 1fr); } .wex-steps li > span { grid-column: 2; } .wex-m { padding-top: 0; } }
+
+/* drawn graphs and diagrams */
+.plot { margin: 4px 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; max-width: 560px; }
+.plot svg { display: block; width: 100%; height: auto; }
+.plot figcaption { font: 400 14px/1.45 var(--body); color: var(--ink-2); padding: 9px 14px 11px; border-top: 1px solid var(--line-2); background: #f7fbff; }
+.plot .pg { stroke: rgba(10, 36, 64, .08); stroke-width: 1; } .plot .pa { stroke: #0a2440; stroke-width: 1.5; }
+.plot .pn { font: 400 11.5px Jost, system-ui, sans-serif; fill: #6a849d; } .plot .pl { font: italic 500 14px "Source Serif 4", Georgia, serif; fill: #0a2440; }
+.plot .pt { font: 500 14px Jost, system-ui, sans-serif; fill: #0a2440; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; } .plot .po { fill: #b85800; }
+.drill .plot, .lt-q .plot { margin: 0 auto; max-width: 460px; }
+
+/* formulas: the formula sheet and the card on the home page */
+.formulas div > span:first-child { overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
+.form-topic { margin-bottom: 18px; } .form-topic h3 { font: 500 17px var(--display); margin: 0 0 8px; color: var(--ink-2); }
+.form-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.form-item { padding: 13px 16px; display: grid; gap: 5px; color: var(--ink); min-width: 0; } .form-item:hover { background: #fff; color: var(--ink); }
+.form-eq { font-size: 18px; overflow-x: auto; overflow-y: hidden; padding: 3px 0; } .form-item > span:nth-child(2) { font: 400 15px/1.45 var(--body); color: var(--ink-2); } .form-item i { font-style: normal; font-size: 12px; color: var(--hue); font-family: var(--display); }
+@media (max-width: 760px) { .form-list { grid-template-columns: minmax(0, 1fr); } }
+.hm-formula { display: grid; gap: 8px; width: 100%; } .hm-f-eq { padding: 18px 12px; border-radius: 14px; background: linear-gradient(180deg, #eef6ff, #fff); border: 1px solid var(--line-2); text-align: center; font-size: 21px; overflow-x: auto; overflow-y: hidden; }
+.hm-formula p { margin: 0; font: 400 15.5px/1.5 var(--body); color: var(--ink-2); }
+.hm-el { display: block; }
+
+/* practice: one drill */
+.drill { display: grid; gap: 14px; }
+.drill-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap; font: 500 13px var(--display); color: var(--ink-3); letter-spacing: .02em; }
+.drill-skill a { color: var(--hue, var(--accent)); } .drill-score { font-variant-numeric: tabular-nums; }
+.drill-q { font: 400 19px/1.55 var(--body); color: var(--ink); } .drill-q .katex { font-size: 1.14em; }
+.drill .q-in input { width: 210px; height: 44px; font-size: 18px; } .drill .q-in input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.drill-unit { font: 400 16px var(--body); color: var(--ink-2); }
+.drill .opts button { font-size: 16.5px; padding: 12px 15px; }
+.drill .fb .steps { margin-top: 8px; gap: 6px; } .drill .fb .steps li::marker { color: var(--ink-3); font-family: var(--display); }
+.drill-ans { margin: 10px 0 0; font-size: 16.5px; } .drill-ans b { font-family: var(--display); font-weight: 500; }
+.drill-nav { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; } .drill-nav[hidden] { display: none; }
+.drill-sum h3 { font: 400 26px/1.2 var(--display); margin: 0; } .drill-sum p { margin: 0; font: 400 16.5px/1.5 var(--body); color: var(--ink-2); }
+.drill-wrap { display: grid; gap: 14px; } .drill-pick { align-self: start; justify-self: start; border-radius: 16px; } .drill-pick button { height: auto; min-height: 30px; padding: 5px 12px; text-align: left; }
+.drill-host { border: 1px solid var(--line); border-radius: 14px; padding: 18px; background: #fff; }
+.drill-mini .drill-q { font-size: 17.5px; }
+.sp-q { font-size: 24px; min-height: 60px; } .sp-last { margin: 0; font: 400 15px var(--body); color: var(--ink-2); min-height: 22px; }
+.drill-speed .lt-bar { margin: 0; }
+
+/* practice: pages */
+.pr-facts { margin-bottom: 16px; } .pr-quick { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 0 18px; }
+.pr-stage { padding: 22px 24px; max-width: 860px; } .pr-help { max-width: 860px; margin: 12px 2px 0; font: 400 14px/1.5 var(--body); color: var(--ink-3); } .pr-help code { font: 500 13px var(--mono); background: rgba(10, 36, 64, .06); padding: 1px 5px; border-radius: 5px; color: var(--ink-2); }
+.pr-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; }
+.pr-list a { display: grid; grid-template-columns: 38px minmax(0, 1fr) 54px 44px; gap: 10px; align-items: center; padding: 8px 8px; border-radius: 9px; color: var(--ink); font-size: 15.5px; }
+.pr-list a:hover { background: color-mix(in srgb, var(--hue) 8%, #fff); }
+.pr-code { font: 500 13px var(--display); color: var(--hue); font-variant-numeric: tabular-nums; } .pr-name { min-width: 0; line-height: 1.3; }
+.pr-meter { height: 6px; border-radius: 99px; background: rgba(10, 36, 64, .1); overflow: hidden; } .pr-meter i { display: block; height: 100%; width: var(--v, 0%); background: var(--good); border-radius: 99px; }
+.pr-stat { font: 400 12.5px var(--display); color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .pr-list { grid-template-columns: minmax(0, 1fr); } .pr-quick { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pr-quick { grid-template-columns: minmax(0, 1fr); } .pr-stage { padding: 16px; } .drill .q-in input { width: 100%; } .drill-host { padding: 14px; } }
+
+/* record */
+.rc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } @media (max-width: 860px) { .rc-grid { grid-template-columns: minmax(0, 1fr); } }
+.rc-card { padding: 18px 20px; display: grid; gap: 10px; align-content: start; } .rc-card h2 { font: 400 22px/1.2 var(--display); margin: 0; }
+.rc-days { display: flex; gap: 4px; align-items: end; height: 84px; } .rc-days div { flex: 1; min-width: 0; display: grid; gap: 3px; justify-items: center; align-content: end; height: 100%; }
+.rc-days i { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--accent); min-height: 2px; } .rc-days small { font: 400 10px var(--display); color: var(--ink-3); }
+.rc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; } .rc-list li a { display: flex; justify-content: space-between; gap: 10px; padding: 7px 8px; border-radius: 8px; color: var(--ink); font-size: 15px; } .rc-list li a:hover { background: var(--tint); } .rc-list i { font-style: normal; color: var(--ink-3); font-size: 13px; font-variant-numeric: tabular-nums; flex: none; }
+
+/* level test: a tag for the level of each question */
+.lt-tag em { font-style: normal; }
+
+/* a full stop or comma stays with the maths before it */
+.nw { white-space: nowrap; }
+
+/* wide tables and formulas scroll sideways inside the page instead of widening it */
+.notes table { display: block; max-width: 100%; overflow-x: auto; }
+.formulas > div, .ms > div, .watch li, .notes p, .notes li { min-width: 0; }

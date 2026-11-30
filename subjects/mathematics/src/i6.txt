@@ -1,0 +1,292 @@
+== mi-1-16
+S: Money questions test whether you can use the right operation in a real situation. This lecture covers everyday money calculations (bills, discounts, wages, profit) and how to change money from one currency to another with an exchange rate.
+<<<
+## Writing money
+Most currencies have a main unit made of 100 smaller units: 1 pound = 100 pence, 1 dollar = 100 cents, 1 euro = 100 cents.
+!key Money is written with **two decimal places**. Write 4.50 pounds, not 4.5. Round to the nearest penny or cent at the end: 15.666... becomes 15.67.
+!warn Do not mix the units in one calculation. 85 pence + 2.40 pounds is not 87.40. Change the pence to pounds first: $0.85 + 2.40 = 3.25$ pounds.
+## Bills and totals
+A bill is a list of quantity × price, added up.
+!ex Find the total cost of 3 notebooks at 1.85 pounds each, 2 pens at 0.99 pounds each and 1 bag at 12.50 pounds.
+Notebooks :: $3 \times 1.85 = 5.55$
+Pens :: $2 \times 0.99 = 1.98$
+Bag :: $12.50$
+Add :: $5.55 + 1.98 + 12.50 = 20.03$
+= 20.03 pounds
+!end
+!ex Tom pays for the bill above with a 50 pound note. How much change does he get?
+Change = money given − cost :: $50 - 20.03 = 29.97$
+= 29.97 pounds
+!end
+## Earnings
+!def Wage | Pay worked out from the hours worked: $\text{pay} = \text{hours} \times \text{rate per hour}$.
+!def Overtime | Extra hours, often paid at a higher rate. "Time and a half" means 1.5 times the normal rate. "Double time" means 2 times the normal rate.
+!ex Aisha is paid 12 pounds an hour for a 35-hour week, and time and a half for overtime. One week she works 41 hours. Find her pay.
+Normal pay :: $35 \times 12 = 420$
+Overtime hours :: $41 - 35 = 6$
+Overtime rate :: $12 \times 1.5 = 18$ pounds an hour
+Overtime pay :: $6 \times 18 = 108$
+Total :: $420 + 108 = 528$
+= 528 pounds
+!end
+## Discount, profit and loss
+!def Discount | A reduction in price, usually given as a percentage of the original price.
+!def Profit and loss | Profit = selling price − cost price (when you sell for more than you paid). Loss = cost price − selling price (when you sell for less).
+!ex A television costs 450 pounds. There is a 12% discount. Find the price paid.
+A 12% discount leaves 88%, so the multiplier is :: $0.88$
+Multiply :: $450 \times 0.88 = 396$
+= 396 pounds
+!end
+!ex A trader buys 40 melons for 50 pounds in total and sells them at 1.60 pounds each. Find the profit.
+Money from sales :: $40 \times 1.60 = 64$
+Profit = selling price − cost price :: $64 - 50 = 14$
+= 14 pounds profit
+!end
+## Exchange rates
+!def Exchange rate | How much of one currency you get for 1 unit of another. For example, 1 pound = 1.25 dollars.
+An exchange rate is a direct proportion. The only decision is whether to multiply or divide.
+!key Write the rate as "1 A = r B". To change **A into B, multiply by r**. To change **B back into A, divide by r**.
+!ex The exchange rate is 1 pound = 1.25 dollars. (a) Change 360 pounds into dollars. (b) Change 500 dollars into pounds.
+(a) Each pound becomes 1.25 dollars, so multiply :: $360 \times 1.25 = 450$ dollars
+(b) Going the other way, divide :: $500 \div 1.25 = 400$ pounds
+= 450 dollars; 400 pounds
+!end
+!tip Check that the answer is sensible. If 1 pound is worth **more** than 1 dollar, then a number of pounds becomes a **bigger** number of dollars, and a number of dollars becomes a **smaller** number of pounds.
+!ex A watch costs 180 euros in Paris and 150 pounds in London. The exchange rate is 1 pound = 1.15 euros. In which city is it cheaper, and by how much in pounds?
+Change the Paris price into pounds: divide by 1.15 :: $180 \div 1.15 = 156.52$ pounds
+Compare with London :: $156.52 > 150$
+Difference :: $156.52 - 150 = 6.52$
+= London is cheaper, by 6.52 pounds
+!end
+!exam To compare two prices, change **one** of them so that both are in the same currency. Write down the converted value before you compare: it earns the method mark.
+!try The exchange rate is 1 dollar = 4.70 ringgit. How many dollars do you get for 1175 ringgit? :: Divide: 1175 ÷ 4.70 = 250 dollars.
+>>>
+F: $\text{pay} = \text{hours} \times \text{rate}$ :: Wages
+F: $\text{profit} = \text{selling price} - \text{cost price}$ :: A negative answer is a loss
+F: $\text{amount in B} = \text{amount in A} \times r$ :: When 1 A = r B; divide by r to go back
+W: Write money with two decimal places: 4.50, not 4.5.
+W: Change pence to pounds (or cents to dollars) before adding.
+W: With an exchange rate, decide whether the answer should be a bigger or a smaller number before you multiply or divide.
+W: Time and a half is 1.5 × the hourly rate, not the rate + 0.5.
+W: Round money at the end of the calculation, not in the middle.
+M: A bill or wage :: Each multiplication shown, then the total
+M: Currency conversion :: Multiplication or division by the exchange rate, with the answer to 2 decimal places
+M: Comparing prices :: Both prices in the same currency, and a conclusion
+C: [1] 1 pound = 1.30 dollars. How many dollars is 250 pounds? | 192.31 | 251.30 | *325 | 3250 | Multiply: 250 × 1.30 = 325.
+C: [1] 1 pound = 1.30 dollars. How many pounds is 260 dollars? | 338 | *200 | 258.70 | 130 | Divide: 260 ÷ 1.30 = 200.
+C: [1] Lee earns 9.50 pounds an hour. How much does he earn for 8 hours at double time? | 76 pounds | 114 pounds | *152 pounds | 17.50 pounds | Double time is 19 pounds an hour, and 8 × 19 = 152.
+C: [1] A shirt costs 24 pounds and is sold with a 25% discount. What is the price paid? | 6 pounds | *18 pounds | 19 pounds | 30 pounds | 24 × 0.75 = 18.
+C: [1] 4 cans cost 3.40 pounds. What do 10 cans cost? | 34 pounds | 13.60 pounds | *8.50 pounds | 7.40 pounds | One can costs 0.85 pounds, so ten cost 8.50 pounds.
+N: [2] Find the total cost, in pounds, of 6 tickets at 7.25 pounds each and a booking fee of 3.50 pounds. => 47 ~ 47.00 {6*7.25+3.5} | M1 6 × 7.25 = 43.50 | A1 43.50 + 3.50 = 47.00
+N: [3] Ravi is paid 11 pounds an hour for 38 hours and time and a half for 4 hours of overtime. Find his total pay in pounds. => 484 {38*11+4*16.5} | M1 38 × 11 = 418 | M1 4 × 16.50 = 66 | A1 484
+N: [2] The exchange rate is 1 euro = 1.08 dollars. Change 650 euros into dollars. => 702 {650*1.08} | M1 650 × 1.08 | A1 702
+N: [2] The exchange rate is 1 pound = 5.90 ringgit. Change 1000 ringgit into pounds, correct to 2 decimal places. => 169.49 {1000/5.9} | M1 1000 ÷ 5.90 = 169.491... | A1 169.49
+N: [3] A shop buys 25 mugs for 45 pounds in total and sells them for 2.80 pounds each. Find the percentage profit, correct to 3 significant figures. => 55.6 {(25*2.8-45)/45*100} | M1 sales 70, profit 25 | M1 25 ÷ 45 × 100 | A1 55.6
+N: [3] A camera costs 420 dollars in New York and 350 pounds in London. 1 pound = 1.25 dollars. How many pounds cheaper is it in New York? => 14 {350-420/1.25} | M1 420 ÷ 1.25 = 336 pounds | M1 350 − 336 | A1 14
+
+== mi-1-17
+S: When a quantity changes by the same percentage again and again, it grows or shrinks faster and faster. This is exponential growth or decay. This lecture shows how one multiplier raised to a power describes compound interest, population growth, depreciation and half-life, and how to find the rate or the time.
+<<<
+## The same percentage, again and again
+A town has 20 000 people and grows by 5% every year. Each year you multiply by 1.05.
+|Year|0|1|2|3|
+|Calculation|20 000|20 000 × 1.05|20 000 × 1.05²|20 000 × 1.05³|
+|Population|20 000|21 000|22 050|23 153 (rounded)|
+The increase is not the same each year: 1000, then 1050, then about 1103. It gets bigger, because each 5% is 5% of a **bigger** number.
+!def Exponential growth | Growth in which a quantity is multiplied by the same number (bigger than 1) in each equal time period.
+!def Exponential decay | Decay in which a quantity is multiplied by the same number (between 0 and 1) in each equal time period.
+!analogy Linear growth is a ramp: the same step up each time. Exponential growth is a snowball rolling downhill: the bigger it is, the more snow it picks up, so it grows faster and faster.
+## The formula
+After $n$ time periods you have multiplied by the multiplier $n$ times.
+$$\text{amount after } n \text{ periods} = \text{starting amount} \times (\text{multiplier})^n$$
+|Change in each period|Multiplier|
+|grows by 5%|$1.05$|
+|grows by 12.5%|$1.125$|
+|doubles|$2$|
+|shrinks by 5%|$0.95$|
+|shrinks by 30%|$0.7$|
+|halves|$0.5$|
+!key Growth: multiplier $= 1 + \frac{r}{100}$, bigger than 1. Decay: multiplier $= 1 - \frac{r}{100}$, less than 1. The power $n$ is the **number of time periods**.
+!ex A population of 20 000 grows by 5% a year. Find the population after 10 years, to the nearest hundred.
+Multiplier :: $1.05$
+Ten years means the power is 10 :: $20\,000 \times 1.05^{10}$
+Calculate :: $32\,577.89...$
+Round to the nearest hundred :: $32\,600$
+= 32 600
+!end
+## Decay: depreciation and half-life
+!def Depreciation | The fall in value of something as it gets older, usually by a fixed percentage each year.
+!ex A machine costs 8000 pounds and depreciates by 18% each year. Find its value after 5 years.
+An 18% decrease leaves 82%. Multiplier :: $0.82$
+Five years :: $8000 \times 0.82^5$
+Calculate :: $2965.9...$
+= 2966 pounds (nearest pound)
+!end
+!ex The mass of a radioactive sample halves every 6 days. It starts at 160 g. Find its mass after 24 days.
+How many 6-day periods are there in 24 days? :: $24 \div 6 = 4$
+The multiplier for one period is one half :: $0.5$
+Four periods :: $160 \times 0.5^4$
+Calculate :: $160 \times 0.0625 = 10$
+= 10 g
+!end
+!warn The power is the number of **periods**, not always the number of years or days. If something halves every 6 days, 24 days is 4 periods, so the power is 4.
+## Finding the starting amount or the rate
+The formula has four parts: start, multiplier, power and final amount. If you know three of them, you can find the fourth.
+!ex After 3 years of 4% growth each year, a fund is worth 5624.32 pounds. Find its starting value.
+Write the formula with the unknown start $P$ :: $P \times 1.04^3 = 5624.32$
+Work out the power :: $P \times 1.124864 = 5624.32$
+Divide :: $P = 5624.32 \div 1.124864 = 5000$
+= 5000 pounds
+!end
+!ex A painting was worth 2000 pounds. Two years later it is worth 2420 pounds. It grew by the same percentage each year. Find that percentage.
+Call the multiplier $m$ :: $2000 \times m^2 = 2420$
+Divide by 2000 :: $m^2 = 1.21$
+Square root :: $m = 1.1$
+A multiplier of 1.1 is an increase of :: $10\%$
+= 10% each year
+!end
+## Finding the time by trial
+At IGCSE, when the unknown is the power, try values of $n$ until you pass the target.
+!ex A bacteria colony of 500 cells grows by 20% each hour. After how many whole hours does it first exceed 1000 cells?
+Formula :: $500 \times 1.2^n$
+Try $n = 3$ :: $500 \times 1.2^3 = 864$ (not yet)
+Try $n = 4$ :: $500 \times 1.2^4 = 1036.8$ (more than 1000)
+= After 4 hours
+!end
+!exam Show the two trials either side of the target, as above. They prove that your answer is the **first** whole number that works.
+## The shape of the graphs
+!plot Exponential growth (blue, multiplier 1.5) and exponential decay (orange, multiplier 0.6), both starting from 4. | win 0 6 0 30 | f 4*1.5^x | f 4*0.6^x
+A growth curve gets steeper and steeper. A decay curve gets flatter and flatter: it gets close to zero but never reaches it, because multiplying a positive number by 0.6 never gives 0.
+!try A car worth 15 000 pounds loses 12% of its value each year. Write down the calculation for its value after 6 years. :: 15 000 × 0.88⁶, which is about 6966 pounds.
+>>>
+F: $A = P \times m^n$ :: Starting amount P, multiplier m, number of periods n
+F: $m = 1 + \frac{r}{100}$ :: Growth by r% in each period
+F: $m = 1 - \frac{r}{100}$ :: Decay by r% in each period
+W: Growth of 5% a year for 10 years is not 50%. It is × 1.05¹⁰, about 63%.
+W: The power is the number of periods. Halving every 6 days for 24 days is power 4, not 24.
+W: The multiplier for a decrease is less than 1: an 18% decrease is 0.82, not 1.18 and not 0.18.
+W: A decay curve never reaches zero.
+W: To find the rate, find the multiplier first, then turn it into a percentage change.
+M: Exponential growth or decay :: The multiplier, the power n, the calculation P × mⁿ, then a sensibly rounded answer
+M: Find the time :: Two trial values of n, one below and one above the target
+M: Find the rate :: The multiplier found by a root, then written as a percentage increase or decrease
+C: [1] A value grows by 8% each year. By what is it multiplied over 5 years? | 1.4 | $1.8^5$ | *$1.08^5$ | $5 \times 1.08$ | The multiplier 1.08 is used five times.
+C: [1] A population of 6000 falls by 10% each year. What is it after 2 years? | 4800 | *4860 | 5400 | 7260 | 6000 × 0.9² = 4860.
+C: [1] A substance halves every 3 hours. What fraction is left after 12 hours? | $\frac{1}{4}$ | $\frac{1}{8}$ | *$\frac{1}{16}$ | $\frac{1}{12}$ | 12 ÷ 3 = 4 periods, and (1/2)⁴ = 1/16.
+C: [1] Which describes exponential growth? | Adding 50 each year | Multiplying by 0.5 each year | *Multiplying by 1.5 each year | Subtracting 5% of the first value each year | Growth needs the same multiplier, greater than 1, in each period.
+C: [1] A value changes from 400 to 484 in 2 years at a constant percentage rate. What is the rate per year? | 21% | 10.5% | *10% | 42% | m² = 484 ÷ 400 = 1.21, so m = 1.1: 10% a year.
+N: [2] 3000 pounds is invested at 2.5% per year compound interest. Find its value, in pounds, after 6 years, correct to 2 decimal places. => 3479.08 {3000*1.025^6} | M1 3000 × 1.025⁶ | A1 3479.08
+N: [2] A motorbike worth 9000 pounds depreciates by 20% each year. Find its value, in pounds, after 3 years. => 4608 {9000*0.8^3} | M1 9000 × 0.8³ | A1 4608
+N: [2] A sample of 240 g halves every 5 years. Find its mass, in grams, after 15 years. => 30 {240*0.5^3} | M1 3 periods: 240 × 0.5³ | A1 30
+N: [3] A number of insects doubles every week. There are 150 now. After how many whole weeks will there first be more than 10 000? => 7 | M1 150 × 2⁶ = 9600 (not enough) | M1 150 × 2⁷ = 19 200 | A1 7 weeks
+N: [3] After 2 years of growth at the same percentage each year, 5000 becomes 5832. Find the percentage growth per year. => 8 {(sqrt(5832/5000)-1)*100} | M1 m² = 1.1664 | M1 m = 1.08 | A1 8%
+N: [3] A house increased in value by 6% each year for 3 years and is now worth 285 843.84 pounds. Find its value, in pounds, 3 years ago. => 240000 {285843.84/1.06^3} | M1 P × 1.06³ = 285 843.84 | M1 divide by 1.191016 | A1 240 000
+
+== mi-1-18
+S: A surd is a root that cannot be written as a whole number or a fraction, such as √2. This lecture shows how to simplify surds, add and multiply them, expand brackets that contain them and rationalise a denominator, so that you can give exact answers.
+<<<
+## What a surd is and why we keep it
+$\sqrt{9} = 3$ exactly. But $\sqrt{2} = 1.41421356...$ and the decimal never ends and never repeats. If you write 1.41 you have rounded, and the answer is no longer exact.
+!def Surd | A root of a number that is irrational: it cannot be simplified to a whole number or a fraction. $\sqrt{2}$, $\sqrt{3}$ and $\sqrt{5}$ are surds. $\sqrt{4}$ is not a surd, because it equals 2.
+!key Leaving an answer as $\sqrt{2}$ or $5\sqrt{3}$ keeps it **exact**. When a question says "give your answer in exact form" or "in surd form", do not use decimals.
+$5\sqrt{3}$ means $5 \times \sqrt{3}$, in the same way that $5x$ means $5 \times x$.
+## The two rules
+$$\sqrt{a} \times \sqrt{b} = \sqrt{ab} \qquad \frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}$$
+Check the first with numbers you know: $\sqrt{4} \times \sqrt{9} = 2 \times 3 = 6$, and $\sqrt{4 \times 9} = \sqrt{36} = 6$.
+A special case you will use all the time: $\sqrt{a} \times \sqrt{a} = a$. For example $\sqrt{7} \times \sqrt{7} = 7$. That is what a square root means.
+!warn There is **no** such rule for adding. $\sqrt{9} + \sqrt{16} = 3 + 4 = 7$, but $\sqrt{9 + 16} = \sqrt{25} = 5$. So $\sqrt{a} + \sqrt{b}$ is **not** $\sqrt{a + b}$.
+## Simplifying a surd
+To simplify a surd, take out the biggest **square number** that is a factor of the number under the root.
+!ex Simplify $\sqrt{72}$.
+Find the largest square number that divides into 72 (try 4, 9, 16, 25, 36, ...) :: $72 = 36 \times 2$
+Split the root using the multiplying rule :: $\sqrt{36} \times \sqrt{2}$
+Work out the root of the square number :: $6\sqrt{2}$
+= $6\sqrt{2}$
+!end
+If you do not spot the largest square at once, you can do it in steps: $\sqrt{72} = \sqrt{4} \times \sqrt{18} = 2\sqrt{18} = 2 \times \sqrt{9} \times \sqrt{2} = 2 \times 3 \times \sqrt{2} = 6\sqrt{2}$. The answer is the same.
+!key A surd is fully simplified when the number under the root has **no square factor** (other than 1).
+|Surd|Split|Simplified|
+|$\sqrt{8}$|$\sqrt{4} \times \sqrt{2}$|$2\sqrt{2}$|
+|$\sqrt{12}$|$\sqrt{4} \times \sqrt{3}$|$2\sqrt{3}$|
+|$\sqrt{18}$|$\sqrt{9} \times \sqrt{2}$|$3\sqrt{2}$|
+|$\sqrt{20}$|$\sqrt{4} \times \sqrt{5}$|$2\sqrt{5}$|
+|$\sqrt{27}$|$\sqrt{9} \times \sqrt{3}$|$3\sqrt{3}$|
+|$\sqrt{45}$|$\sqrt{9} \times \sqrt{5}$|$3\sqrt{5}$|
+|$\sqrt{50}$|$\sqrt{25} \times \sqrt{2}$|$5\sqrt{2}$|
+|$\sqrt{75}$|$\sqrt{25} \times \sqrt{3}$|$5\sqrt{3}$|
+## Adding and subtracting surds
+Treat surds like letters in algebra. $3x + 5x = 8x$, and in the same way $3\sqrt{2} + 5\sqrt{2} = 8\sqrt{2}$. You can only collect **like surds**: surds with the same number under the root.
+!ex Simplify $\sqrt{50} + \sqrt{18} - \sqrt{8}$.
+At first they look unlike. Simplify each surd :: $5\sqrt{2} + 3\sqrt{2} - 2\sqrt{2}$
+Now they are like surds. Collect them :: $(5 + 3 - 2)\sqrt{2}$
+= $6\sqrt{2}$
+!end
+$2\sqrt{3} + 4\sqrt{5}$ cannot be simplified, just as $2x + 4y$ cannot.
+## Multiplying surds and expanding brackets
+Multiply the whole numbers together and the surds together.
+!ex Simplify $3\sqrt{2} \times 4\sqrt{6}$.
+Multiply the numbers in front :: $3 \times 4 = 12$
+Multiply the surds :: $\sqrt{2} \times \sqrt{6} = \sqrt{12}$
+Put together :: $12\sqrt{12}$
+Simplify $\sqrt{12} = 2\sqrt{3}$ :: $12 \times 2\sqrt{3}$
+= $24\sqrt{3}$
+!end
+Brackets are expanded exactly as in algebra: each term in the first bracket times each term in the second.
+!ex Expand and simplify $(3 + \sqrt{2})(5 - \sqrt{2})$.
+First × first :: $3 \times 5 = 15$
+First × second :: $3 \times (-\sqrt{2}) = -3\sqrt{2}$
+Second × first :: $\sqrt{2} \times 5 = 5\sqrt{2}$
+Second × second :: $\sqrt{2} \times (-\sqrt{2}) = -2$
+Add the four results :: $15 - 3\sqrt{2} + 5\sqrt{2} - 2$
+Collect the numbers and collect the surds :: $13 + 2\sqrt{2}$
+= $13 + 2\sqrt{2}$
+!end
+!ex Expand and simplify $(4 + \sqrt{3})(4 - \sqrt{3})$.
+Expand the four products :: $16 - 4\sqrt{3} + 4\sqrt{3} - 3$
+The two surd terms cancel :: $16 - 3$
+= 13
+!end
+!key $(a + \sqrt{b})(a - \sqrt{b}) = a^2 - b$. The surds vanish. This is the difference of two squares, and it is the key to the next section.
+## Rationalising the denominator
+A fraction with a surd on the bottom, such as $\frac{6}{\sqrt{3}}$, is not in its simplest form. **Rationalising the denominator** means rewriting it with a whole number on the bottom.
+**Case 1: a single surd on the bottom.** Multiply top and bottom by that surd.
+!ex Rationalise the denominator of $\frac{6}{\sqrt{3}}$.
+Multiply top and bottom by $\sqrt{3}$ (this is multiplying by 1, so the value does not change) :: $\frac{6 \times \sqrt{3}}{\sqrt{3} \times \sqrt{3}}$
+On the bottom, $\sqrt{3} \times \sqrt{3} = 3$ :: $\frac{6\sqrt{3}}{3}$
+Cancel 6 ÷ 3 :: $2\sqrt{3}$
+= $2\sqrt{3}$
+!end
+**Case 2: a number plus or minus a surd on the bottom.** Multiply top and bottom by the same bracket with the **opposite sign**, so that the bottom becomes a difference of two squares.
+!ex Rationalise the denominator of $\frac{4}{3 + \sqrt{5}}$.
+Multiply top and bottom by $3 - \sqrt{5}$ :: $\frac{4(3 - \sqrt{5})}{(3 + \sqrt{5})(3 - \sqrt{5})}$
+Bottom: difference of two squares :: $3^2 - 5 = 4$
+Top: expand :: $12 - 4\sqrt{5}$
+Divide each term on the top by 4 :: $\frac{12 - 4\sqrt{5}}{4} = 3 - \sqrt{5}$
+= $3 - \sqrt{5}$
+!end
+!try Rationalise the denominator of $\frac{10}{\sqrt{5}}$. :: Multiply top and bottom by √5: 10√5 ÷ 5 = 2√5.
+>>>
+F: $\sqrt{a} \times \sqrt{b} = \sqrt{ab}$ :: Multiplying surds
+F: $\frac{\sqrt{a}}{\sqrt{b}} = \sqrt{\frac{a}{b}}$ :: Dividing surds
+F: $\sqrt{a} \times \sqrt{a} = a$ :: A square root times itself
+F: $(a + \sqrt{b})(a - \sqrt{b}) = a^2 - b$ :: The surds cancel: used to rationalise
+F: $\frac{a}{\sqrt{b}} = \frac{a\sqrt{b}}{b}$ :: Rationalising a single surd
+W: $\sqrt{a} + \sqrt{b}$ is not $\sqrt{a + b}$.
+W: Simplify fully: $\sqrt{72} = 2\sqrt{18}$ is not finished, because 18 still has the square factor 9.
+W: $(\sqrt{3})^2 = 3$, not 9.
+W: When rationalising with a bracket, change the sign in the middle: use $3 - \sqrt{5}$ for $3 + \sqrt{5}$.
+W: Multiply the top as well as the bottom, or the value of the fraction changes.
+M: Simplify a surd :: The number written as a square number times another number, then the root of the square taken out
+M: Expand brackets with surds :: Four terms shown, then like terms collected
+M: Rationalise a denominator :: Top and bottom multiplied by the correct surd or bracket, then simplified
+C: [1] What is $\sqrt{48}$ in its simplest form? | $2\sqrt{12}$ | $16\sqrt{3}$ | *$4\sqrt{3}$ | $3\sqrt{4}$ | 48 = 16 × 3, and √16 = 4.
+C: [1] What is $\sqrt{5} \times \sqrt{20}$? | $\sqrt{25}$ | *10 | $5\sqrt{2}$ | 100 | √(5 × 20) = √100 = 10.
+C: [1] What is $4\sqrt{3} + 2\sqrt{3}$? | $6\sqrt{6}$ | $8\sqrt{3}$ | *$6\sqrt{3}$ | $\sqrt{18}$ | Like surds: 4 + 2 = 6 of them.
+C: [1] What is $(\sqrt{7} + 2)(\sqrt{7} - 2)$? | 5 | *3 | 11 | $7 - 4\sqrt{7}$ | Difference of two squares: 7 − 4 = 3.
+C: [1] What is $\frac{12}{\sqrt{6}}$ with a rational denominator? | $\sqrt{2}$ | $6\sqrt{6}$ | *$2\sqrt{6}$ | $\frac{\sqrt{6}}{12}$ | Multiply top and bottom by √6: 12√6 ÷ 6 = 2√6.
+N: [2] $\sqrt{98} = k\sqrt{2}$. Find the value of k. => 7 {sqrt(98)/sqrt(2)} | M1 98 = 49 × 2 | A1 k = 7
+N: [2] $\sqrt{27} + \sqrt{12} = k\sqrt{3}$. Find the value of k. => 5 {(sqrt(27)+sqrt(12))/sqrt(3)} | M1 3√3 + 2√3 | A1 k = 5
+N: [2] Work out $(2\sqrt{5})^2$. => 20 {(2*sqrt(5))^2} | M1 4 × 5 | A1 20
+N: [3] $(3 + \sqrt{2})^2 = a + b\sqrt{2}$. Find the value of a. => 11 {9+2} | M1 9 + 3√2 + 3√2 + 2 | A1 11 + 6√2, so a = 11
+N: [3] $\frac{20}{\sqrt{5}} = k\sqrt{5}$. Find the value of k. => 4 {20/sqrt(5)/sqrt(5)} | M1 multiply top and bottom by √5 | M1 20√5 ÷ 5 | A1 k = 4
+N: [4] $\frac{6}{3 - \sqrt{3}} = a + \sqrt{3}$. Find the value of a. => 3 {6/(3-sqrt(3))-sqrt(3)} | M1 multiply top and bottom by 3 + √3 | M1 bottom 9 − 3 = 6 | A1 (18 + 6√3) ÷ 6 = 3 + √3, so a = 3

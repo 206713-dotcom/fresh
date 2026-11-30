@@ -1,0 +1,183 @@
+== ms-6-1
+S: The binomial expansion multiplies out (a + b)ⁿ quickly, without expanding bracket by bracket. This lecture covers Pascal's triangle, the binomial coefficients ⁿCᵣ, the general term, and how to find one particular term or coefficient.
+<<<
+## Pascal's triangle
+Expanding $(a + b)^n$ for $n = 0, 1, 2, 3, \dots$ gives coefficients that form **Pascal's triangle**: each number is the sum of the two above it.
+|n|coefficients|
+|0|1|
+|1|1  1|
+|2|1  2  1|
+|3|1  3  3  1|
+|4|1  4  6  4  1|
+|5|1  5  10  10  5  1|
+$$(a + b)^4 = a^4 + 4a^3b + 6a^2b^2 + 4ab^3 + b^4$$
+!key In each term the powers of $a$ go **down** from $n$ to 0 while the powers of $b$ go **up** from 0 to $n$. The powers in every term add up to $n$.
+## The binomial coefficient
+$$\binom{n}{r} = {}^nC_r = \frac{n!}{r!(n - r)!}$$
+This is the $r$th entry (counting from 0) in row $n$ of Pascal's triangle. Use the nCr key on your calculator.
+$$(a + b)^n = a^n + \binom{n}{1}a^{n-1}b + \binom{n}{2}a^{n-2}b^2 + \dots + b^n$$
+!ex Expand $(2 + x)^4$.
+Coefficients from row 4 :: 1, 4, 6, 4, 1
+Terms with powers of 2 falling and powers of $x$ rising :: $2^4 + 4(2^3)x + 6(2^2)x^2 + 4(2)x^3 + x^4$
+Simplify :: $16 + 32x + 24x^2 + 8x^3 + x^4$
+= $16 + 32x + 24x^2 + 8x^3 + x^4$
+!end
+!warn Put brackets round each part before raising it to a power. In $(1 - 3x)^5$, the second part is $(-3x)$, and $(-3x)^2 = 9x^2$, not $-3x^2$.
+## Finding a single term
+The **general term** (the term with $b^r$) is
+$$\binom{n}{r}a^{n-r}b^r$$
+!ex Find the coefficient of $x^3$ in the expansion of $(1 - 2x)^7$.
+The $x^3$ term has $r = 3$ :: $\binom{7}{3}(1)^4(-2x)^3$
+$\binom{7}{3} = 35$ and $(-2x)^3 = -8x^3$ :: $35 \times (-8)x^3$
+= $-280$
+!end
+!ex Find the term independent of $x$ in $\left(x^2 + \dfrac{2}{x}\right)^6$.
+General term :: $\binom{6}{r}(x^2)^{6-r}\left(\frac{2}{x}\right)^r = \binom{6}{r}2^r x^{12 - 2r - r}$
+Independent of $x$ means power 0 :: $12 - 3r = 0$, so $r = 4$
+Value :: $\binom{6}{4} \times 2^4 = 15 \times 16$
+= 240
+!end
+## Products of expansions
+!ex Find the coefficient of $x^2$ in $(1 + 3x)(1 - x)^5$.
+Start of $(1 - x)^5$ :: $1 - 5x + 10x^2 - \dots$
+$x^2$ terms come from $1 \times 10x^2$ and $3x \times (-5x)$ :: $10 - 15$
+= $-5$
+!end
+>>>
+F: $\binom{n}{r} = \frac{n!}{r!(n - r)!}$ :: Binomial coefficient
+F: $(a + b)^n = \sum_{r=0}^{n} \binom{n}{r}a^{n-r}b^r$ :: Binomial expansion (n a positive integer)
+W: Bracket the whole term, sign included: (−2x)³ = −8x³.
+W: The power of a goes down while the power of b goes up.
+W: "Coefficient" means the number only, without x.
+W: There are n + 1 terms in (a + b)ⁿ.
+M: Expansion :: Correct coefficients, powers and signs for each term
+M: Single term :: The general term with the right r, then evaluated
+C: [1] ⁵C₂ equals | 5 | *10 | 20 | 25 | 5! / (2! 3!).
+C: [1] How many terms are in the expansion of (a + b)⁷? | 6 | 7 | *8 | 14 | n + 1.
+C: [1] The coefficient of x² in (1 + x)⁴ is | 4 | *6 | 2 | 1 | Row 4: 1, 4, 6, 4, 1.
+C: [1] The coefficient of x in (3 + x)⁵ is | 5 | 15 | *405 | 243 | 5 × 3⁴.
+C: [1] The last term of (2x − 1)⁶ is | −1 | *1 | 64x⁶ | −64 | (−1)⁶ = 1.
+N: [2] Find the coefficient of x² in (1 + 2x)⁶. => 60 {15*4} | M1 ⁶C₂ × 2² | A1 60
+N: [2] Find the coefficient of x³ in (2 + x)⁵. => 40 {10*4} | M1 ⁵C₃ × 2² | A1 40
+N: [3] Find the coefficient of x² in (1 − 3x)⁵. => 90 {10*9} | M1 ⁵C₂ × (−3)² | A1 90
+N: [3] Find the term independent of x in (x + 1/x)⁶. => 20 | M1 r = 3 | A1 ⁶C₃ = 20
+N: [3] The coefficient of x² in (1 + ax)⁴ is 24, and a > 0. Find a. => 2 | M1 6a² = 24 | A1 a = 2
+N: [3] Find the coefficient of x in (2 − x)(1 + x)⁴. => 7 {8-1} | M1 2 × 4x − 1 × x | A1 7
+
+== ms-6-2
+S: An arithmetic progression goes up or down by the same amount each time. This lecture gives the formulas for its nth term and the sum of its first n terms, and shows how to use them to find unknowns from given information.
+<<<
+## The nth term
+!def Arithmetic progression (AP) | A sequence with a constant **common difference** $d$: $a, a + d, a + 2d, \dots$
+$$u_n = a + (n - 1)d$$
+To reach the $n$th term from the first you add $d$ a total of $n - 1$ times.
+!ex Find the 20th term of 7, 11, 15, 19, ...
+$a = 7$, $d = 4$ :: $u_{20} = 7 + 19 \times 4$
+= 83
+!end
+## The sum of the first n terms
+$$S_n = \frac{n}{2}\left(2a + (n - 1)d\right) = \frac{n}{2}(a + l)$$
+where $l$ is the last term.
+!analogy Gauss's trick: write the sum forwards and backwards and add. Each pair adds to $a + l$, there are $n$ pairs, and that counts everything twice.
+!ex Find the sum of the first 30 terms of 7, 11, 15, ...
+$S_{30} = \frac{30}{2}(2 \times 7 + 29 \times 4)$ :: $15 \times (14 + 116)$
+= 1950
+!end
+!ex Find the sum of all the odd numbers from 1 to 99.
+$a = 1$, $l = 99$, $d = 2$; number of terms :: $n = \frac{99 - 1}{2} + 1 = 50$
+$S = \frac{50}{2}(1 + 99)$ :: $25 \times 100$
+= 2500
+!end
+## Finding unknowns
+!ex The 5th term of an AP is 17 and the 12th term is 45. Find $a$ and $d$.
+Write both terms :: $a + 4d = 17$ and $a + 11d = 45$
+Subtract :: $7d = 28$, so $d = 4$
+Back-substitute :: $a = 17 - 16 = 1$
+= $a = 1$, $d = 4$
+!end
+!ex How many terms of 3, 7, 11, ... must be taken for the sum to exceed 1000?
+$S_n = \frac{n}{2}(6 + 4(n - 1)) = n(2n + 1)$ :: $2n^2 + n > 1000$
+Solve $2n^2 + n - 1000 = 0$ :: $n = 22.11...$
+$n$ must be a whole number :: 23 terms
+= 23
+!end
+!warn $n$ is a count, so it must be a positive integer. Round **up** when the sum must exceed a value.
+>>>
+F: $u_n = a + (n - 1)d$ :: nth term of an AP
+F: $S_n = \tfrac{n}{2}(2a + (n - 1)d)$ :: Sum of n terms
+F: $S_n = \tfrac{n}{2}(a + l)$ :: Sum using the last term l
+W: It is n − 1 lots of d, not n.
+W: Count the terms carefully before using the sum formula.
+W: Round n up when a sum must exceed a value.
+M: AP :: Correct formula with a, d and n identified
+M: Two terms given :: Two equations solved simultaneously
+C: [1] The common difference of 20, 17, 14, ... is | 3 | *−3 | 17 | −17 | 17 − 20.
+C: [1] The 10th term of 2, 5, 8, ... is | 30 | *29 | 32 | 27 | 2 + 9 × 3.
+C: [1] The sum of 1 + 2 + ... + 100 is | 5000 | *5050 | 10 100 | 4950 | 50 × 101.
+C: [1] In S_n = n/2 (a + l), l is | the common difference | *the last term | the length | the limit | Last term.
+C: [1] An AP has a = 4 and d = 0. Its 50th term is | 0 | *4 | 200 | 54 | Every term is 4.
+N: [2] Find the 15th term of 50, 46, 42, ... => -6 {50-56} | A1 50 + 14(−4) = −6
+N: [2] Find the sum of the first 20 terms of 3, 8, 13, ... => 1010 {10*(6+95)} | A1 10 × 101
+N: [3] An AP has u₃ = 11 and u₈ = 31. Find d. => 4 | M1 5d = 20 | A1 4
+N: [3] An AP has u₃ = 11 and u₈ = 31. Find S₁₀. => 210 {5*(6+36)} | M1 a = 3 | A1 5 × (6 + 36) = 210
+N: [3] Find the sum of all multiples of 7 between 1 and 200. => 2842 {28/2*(7+196)} | M1 28 terms, 7 to 196 | A1 14 × 203 = 2842
+N: [3] The sum of the first n terms of 5, 9, 13, ... is 324. Find n. => 12 | M1 n(2n + 3) = 324 | A1 12
+
+== ms-6-3
+S: A geometric progression multiplies by the same ratio each time. This lecture gives its nth term and sum, explains when an infinite geometric series has a finite sum and finds it, and shows how to tell arithmetic and geometric problems apart.
+<<<
+## The nth term
+!def Geometric progression (GP) | A sequence with a constant **common ratio** $r$: $a, ar, ar^2, \dots$
+$$u_n = ar^{n-1}$$
+!ex Find the 8th term of 3, 6, 12, 24, ...
+$a = 3$, $r = 2$ :: $u_8 = 3 \times 2^7$
+= 384
+!end
+To find $r$, divide any term by the one before it: $r = \frac{u_2}{u_1}$.
+## The sum of n terms
+$$S_n = \frac{a(1 - r^n)}{1 - r} = \frac{a(r^n - 1)}{r - 1} \quad (r \ne 1)$$
+!ex Find the sum of the first 10 terms of 2, 6, 18, ...
+$a = 2$, $r = 3$ :: $S_{10} = \frac{2(3^{10} - 1)}{3 - 1}$
+Simplify :: $3^{10} - 1 = 59\,048$
+= 59 048
+!end
+## The sum to infinity
+If $|r| < 1$, the terms shrink towards 0 and $r^n \to 0$. The sum gets closer and closer to a limit.
+$$S_\infty = \frac{a}{1 - r} \quad \text{valid only when } -1 < r < 1$$
+!ex Find the sum to infinity of 12, 6, 3, 1.5, ...
+$r = \frac{1}{2}$, which is between −1 and 1 :: $S_\infty = \frac{12}{1 - \frac{1}{2}}$
+= 24
+!end
+!warn A GP with $|r| \ge 1$, such as 2, 6, 18, ..., has no sum to infinity: the terms do not shrink.
+!ex A GP has first term 20 and sum to infinity 80. Find $r$.
+$\frac{20}{1 - r} = 80$ :: $1 - r = \frac{1}{4}$
+= $r = \frac{3}{4}$
+!end
+## Arithmetic or geometric?
+!key Same **difference** → arithmetic. Same **ratio** → geometric. Real-life growth by a percentage (interest, population) is geometric.
+!ex A salary starts at 30 000 pounds and rises by 4% a year. Find the total paid over 10 years.
+Geometric with $a = 30\,000$, $r = 1.04$ :: $S_{10} = \frac{30\,000(1.04^{10} - 1)}{0.04}$
+Calculate :: $360\,183$
+= About 360 000 pounds
+!end
+>>>
+F: $u_n = ar^{n-1}$ :: nth term of a GP
+F: $S_n = \frac{a(1 - r^n)}{1 - r}$ :: Sum of n terms
+F: $S_\infty = \frac{a}{1 - r},\ |r| < 1$ :: Sum to infinity
+W: The power is n − 1 in the nth term, n in the sum.
+W: The sum to infinity exists only if −1 < r < 1.
+W: A negative ratio makes the signs alternate.
+W: Percentage growth is geometric, with r = 1 + p/100.
+M: GP :: a and r identified and the correct formula applied
+M: Sum to infinity :: The condition |r| < 1 stated or used
+C: [1] The common ratio of 81, 27, 9, ... is | 3 | *⅓ | −⅓ | 54 | 27 ÷ 81.
+C: [1] The 5th term of 2, −4, 8, ... is | −32 | *32 | 16 | −16 | 2 × (−2)⁴.
+C: [1] Which GP has a sum to infinity? | r = 2 | r = −1 | *r = 0.9 | r = 1 | |r| < 1.
+C: [1] The sum to infinity of 1 + ½ + ¼ + ... is | 1.5 | *2 | 4 | infinite | 1 ÷ (1 − ½).
+C: [1] Growth of 5% a year is a GP with r = | 0.05 | 5 | *1.05 | 0.95 | Multiply by 1.05.
+N: [2] Find the 6th term of 5, 10, 20, ... => 160 {5*2^5} | A1 160
+N: [3] Find the sum of the first 8 terms of 1, 3, 9, ... => 3280 {(3^8-1)/2} | A1 3280
+N: [2] Find the sum to infinity of 18, 6, 2, ... => 27 {18/(2/3)} | A1 27
+N: [3] A GP has u₂ = 12 and u₅ = 96. Find r. => 2 | M1 r³ = 8 | A1 2
+N: [3] A GP has first term 40 and sum to infinity 50. Find r as a decimal. => 0.2 | M1 40 / (1 − r) = 50 | A1 0.2
+N: [3] Find the sum to infinity of 10, −5, 2.5, ... to 3 s.f. => 6.67 {10/1.5} | M1 r = −½ | A1 10 ÷ 1.5 = 6.67

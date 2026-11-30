@@ -1,0 +1,179 @@
+== mi-2-5
+S: Solving an equation means finding the value of the unknown that makes it true. This lecture builds one method, "do the same to both sides", and uses it for linear equations, equations with brackets and fractions, rearranging formulas and simultaneous equations. Extended students also solve quadratic equations by factorising, by the formula and by completing the square.
+<<<
+## The balance idea
+An equation is a pair of scales in balance. The two sides are equal. If you do something to one side only, the scales tip. If you do **the same thing to both sides**, they stay balanced.
+!key To solve an equation, undo what has been done to $x$, one step at a time, **doing the same to both sides**. Undo + with −, undo − with +, undo × with ÷, undo ÷ with ×.
+!ex Solve $3x + 5 = 26$.
+The $x$ has been multiplied by 3, then 5 was added. Undo the last thing first: subtract 5 from both sides :: $3x = 21$
+Undo the × 3: divide both sides by 3 :: $x = 7$
+= $x = 7$
+!end
+Always **check** by putting your answer back into the original equation: $3(7) + 5 = 26$. Correct.
+!ex Solve $\dfrac{x}{4} - 3 = 2$.
+Add 3 to both sides :: $\dfrac{x}{4} = 5$
+Multiply both sides by 4 :: $x = 20$
+= $x = 20$
+!end
+## Unknown on both sides, and brackets
+When $x$ appears on both sides, first collect the $x$ terms on one side and the numbers on the other.
+!ex Solve $5x - 4 = 2x + 11$.
+Subtract $2x$ from both sides, to remove $x$ from the right :: $3x - 4 = 11$
+Add 4 to both sides :: $3x = 15$
+Divide both sides by 3 :: $x = 5$
+= $x = 5$
+!end
+!tip Move the **smaller** $x$ term. That keeps the number of $x$'s positive and avoids negative signs.
+With brackets, expand them first.
+!ex Solve $3(2x - 1) = 4(x + 3)$.
+Expand both brackets :: $6x - 3 = 4x + 12$
+Subtract $4x$ from both sides :: $2x - 3 = 12$
+Add 3 to both sides :: $2x = 15$
+Divide by 2 :: $x = 7.5$
+= $x = 7.5$
+!end
+Answers are not always whole numbers. A fraction or a decimal is fine.
+## Equations with fractions
+Remove the fractions first, by multiplying **every term** on both sides by the common denominator.
+!ex Solve $\dfrac{x + 1}{2} + \dfrac{x}{3} = 8$.
+The common denominator of 2 and 3 is 6. Multiply every term by 6 :: $3(x + 1) + 2x = 48$
+Expand :: $3x + 3 + 2x = 48$
+Collect :: $5x + 3 = 48$
+Subtract 3, then divide by 5 :: $x = 9$
+= $x = 9$
+!end
+!warn Multiply **every** term, including the number on the other side. Forgetting to multiply the 8 is the usual mistake.
+## Forming an equation from words
+Many questions give a situation, and you must write the equation yourself. Choose a letter for the unknown, write each quantity in terms of it, and use the fact you are given.
+!ex The three angles of a triangle are $x$, $2x$ and $x + 20$ degrees. Find the largest angle.
+The angles of a triangle add up to 180 :: $x + 2x + x + 20 = 180$
+Collect :: $4x + 20 = 180$
+Solve :: $x = 40$
+The angles are 40, 80 and 60. The largest is :: 80
+= 80°
+!end
+!exam Read what the question asks for. It asked for the largest angle, not for $x$. Always go back and answer the actual question.
+## Changing the subject of a formula
+!def Subject | The letter that stands alone on one side of a formula. In $v = u + at$, the subject is $v$.
+Changing the subject is solving an equation in which the "numbers" are letters. Use the same balance method.
+!ex Make $t$ the subject of $v = u + at$.
+Subtract $u$ from both sides :: $v - u = at$
+Divide both sides by $a$ :: $\dfrac{v - u}{a} = t$
+= $t = \dfrac{v - u}{a}$
+!end
+!ex Make $r$ the subject of $A = \pi r^2$.
+Divide both sides by $\pi$ :: $\dfrac{A}{\pi} = r^2$
+Undo the square with a square root :: $r = \sqrt{\dfrac{A}{\pi}}$
+= $r = \sqrt{\dfrac{A}{\pi}}$
+!end
+!ext Extended: when the new subject appears **twice**, collect both terms on one side and **factorise**. To make $x$ the subject of $ax + b = cx + d$: $ax - cx = d - b$, so $x(a - c) = d - b$, so $x = \dfrac{d - b}{a - c}$.
+## Simultaneous equations
+One equation with two unknowns, such as $x + y = 10$, has many solutions. Two equations together usually have just one pair of values that fits both.
+!def Simultaneous equations | Two (or more) equations that are true at the same time, for the same values of the unknowns.
+**Method 1: elimination.** Add or subtract the equations to get rid of one letter.
+!ex Solve $3x + 2y = 16$ and $5x - 2y = 8$.
+The $y$ terms are $+2y$ and $-2y$. Adding the equations eliminates $y$ :: $8x = 24$
+Divide by 8 :: $x = 3$
+Substitute $x = 3$ into the first equation :: $9 + 2y = 16$
+Solve :: $y = 3.5$
+= $x = 3$, $y = 3.5$
+!end
+!key **Same signs: subtract. Different signs: add.** (Remember it as SSS: Same Signs Subtract.) This is for the terms you want to eliminate, once their numbers match.
+If no letter has matching numbers, multiply one or both equations first.
+!ex Solve $2x + 3y = 13$ and $3x + 2y = 12$.
+Make the $y$ terms match: multiply the first equation by 2 :: $4x + 6y = 26$
+Multiply the second equation by 3 :: $9x + 6y = 36$
+Same signs, so subtract the first new equation from the second :: $5x = 10$
+Divide :: $x = 2$
+Substitute into $2x + 3y = 13$ :: $4 + 3y = 13$, so $y = 3$
+= $x = 2$, $y = 3$
+!end
+**Method 2: substitution.** If one equation gives a letter directly, such as $y = 2x - 1$, replace that letter in the other equation.
+!ex Solve $y = 2x - 1$ and $3x + y = 14$.
+Replace $y$ in the second equation by $2x - 1$ :: $3x + (2x - 1) = 14$
+Collect :: $5x - 1 = 14$
+Solve :: $x = 3$
+Find $y$ from the first equation :: $y = 2(3) - 1 = 5$
+= $x = 3$, $y = 5$
+!end
+Check both values in **both** equations. On a graph, the solution is the point where the two lines cross.
+## Quadratic equations by factorising [E]
+!def Quadratic equation | An equation in which the highest power of the unknown is 2, such as $x^2 - 5x + 6 = 0$. It usually has **two** solutions.
+The method rests on one fact: **if two numbers multiply to make 0, then at least one of them must be 0.**
+!ex Solve $x^2 - 5x + 6 = 0$.
+Factorise: numbers that multiply to 6 and add to −5 :: $(x - 2)(x - 3) = 0$
+Either the first bracket is 0 :: $x - 2 = 0$, so $x = 2$
+Or the second bracket is 0 :: $x - 3 = 0$, so $x = 3$
+= $x = 2$ or $x = 3$
+!end
+!warn The equation must equal **0** before you factorise. To solve $x^2 + 3x = 10$, first write it as $x^2 + 3x - 10 = 0$.
+!ex Solve $2x^2 + 5x - 3 = 0$.
+Factorise :: $(2x - 1)(x + 3) = 0$
+First bracket :: $2x - 1 = 0$, so $x = \frac{1}{2}$
+Second bracket :: $x + 3 = 0$, so $x = -3$
+= $x = \frac{1}{2}$ or $x = -3$
+!end
+!warn Never divide both sides by $x$. For $x^2 = 5x$, write $x^2 - 5x = 0$, then $x(x - 5) = 0$, so $x = 0$ or $x = 5$. Dividing by $x$ loses the solution $x = 0$.
+## The quadratic formula [E]
+Many quadratics do not factorise. The formula solves every one. For $ax^2 + bx + c = 0$:
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+The symbol $\pm$ means "plus or minus": do the calculation once with + and once with −, to get the two solutions.
+!ex Solve $2x^2 - 3x - 4 = 0$. Give your answers correct to 2 decimal places.
+Read off $a$, $b$ and $c$, with their signs :: $a = 2$, $b = -3$, $c = -4$
+Substitute, with brackets round negative numbers :: $x = \dfrac{-(-3) \pm \sqrt{(-3)^2 - 4(2)(-4)}}{2(2)}$
+Work out under the root: $9 + 32$ :: $x = \dfrac{3 \pm \sqrt{41}}{4}$
+With the + sign :: $x = \dfrac{3 + 6.4031...}{4} = 2.35$
+With the − sign :: $x = \dfrac{3 - 6.4031...}{4} = -0.85$
+= $x = 2.35$ or $x = -0.85$
+!end
+!exam "Give your answers correct to 2 decimal places" is the examiner's hint that the quadratic does **not** factorise: use the formula. Write the substituted formula down before you reach for the calculator. It earns the method marks.
+## Completing the square [E]
+Completing the square rewrites $x^2 + bx + c$ in the form $(x + p)^2 + q$. It gives another way to solve a quadratic, and it shows the turning point of its graph.
+!key **Halve the number in front of $x$** to get $p$. Then subtract $p^2$, because $(x + p)^2$ gives you an extra $p^2$ that was not there before.
+!ex Write $x^2 + 6x + 2$ in the form $(x + p)^2 + q$, and so solve $x^2 + 6x + 2 = 0$.
+Half of 6 is 3, so start with :: $(x + 3)^2$
+$(x + 3)^2 = x^2 + 6x + 9$. That is 9 too many, so subtract 9 :: $(x + 3)^2 - 9 + 2$
+Simplify :: $(x + 3)^2 - 7$
+To solve, set it equal to 0 and add 7 :: $(x + 3)^2 = 7$
+Square root both sides. Remember the ± :: $x + 3 = \pm\sqrt{7}$
+Subtract 3 :: $x = -3 \pm \sqrt{7}$
+= $x = -0.35$ or $x = -5.65$ (2 d.p.)
+!end
+## One linear and one quadratic equation [E]
+When one of two simultaneous equations has a squared term, elimination does not work. Use **substitution**: make $y$ (or $x$) the subject of the linear equation and put it into the other one.
+!ex Solve $y = x + 1$ and $y = x^2 - 5$.
+Both right-hand sides equal $y$, so they equal each other :: $x^2 - 5 = x + 1$
+Make one side 0 :: $x^2 - x - 6 = 0$
+Factorise :: $(x - 3)(x + 2) = 0$
+Two values of $x$ :: $x = 3$ or $x = -2$
+Find $y$ for each from the linear equation $y = x + 1$ :: $y = 4$ or $y = -1$
+= $x = 3, y = 4$ or $x = -2, y = -1$
+!end
+!key There are usually **two pairs** of answers, because a line can cross a curve twice. Keep each $x$ with its own $y$.
+!try Solve $x^2 - 3x - 10 = 0$ by factorising. :: (x − 5)(x + 2) = 0, so x = 5 or x = −2.
+>>>
+F: $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$ :: The quadratic formula for ax² + bx + c = 0 (Extended)
+F: $x^2 + bx + c = \left(x + \frac{b}{2}\right)^2 - \left(\frac{b}{2}\right)^2 + c$ :: Completing the square (Extended)
+F: $ab = 0 \Rightarrow a = 0 \text{ or } b = 0$ :: Why factorising solves a quadratic
+W: Do the same to both sides, and to every term.
+W: When multiplying by a common denominator, multiply the terms on both sides.
+W: A quadratic must equal 0 before you factorise it.
+W: A quadratic usually has two solutions. Give both.
+W: In the formula, $-b$ means change the sign of b, and $b^2$ is always positive.
+W: Never divide an equation by x: you lose the solution x = 0.
+W: After solving simultaneous equations, check the values in both equations.
+M: Solve a linear equation :: Each step shown as an operation on both sides, then the value of x
+M: Simultaneous equations :: Coefficients made equal, the equations added or subtracted, one value found, then substituted to find the other
+M: Quadratic by factorising :: The quadratic equal to 0, two brackets, then both solutions
+M: Quadratic formula :: a, b and c substituted correctly, the value under the root, then both answers to the accuracy asked for
+C: [1] Solve $4x - 7 = 21$. | 3.5 | *7 | 14 | 112 | Add 7: 4x = 28. Divide by 4: x = 7.
+C: [1] Solve $7x + 2 = 3x + 18$. | 2 | 5 | *4 | 1.6 | 4x + 2 = 18, so 4x = 16 and x = 4.
+C: [1] Make $x$ the subject of $y = 3x - 2$. | $x = 3y + 2$ | $x = \dfrac{y - 2}{3}$ | *$x = \dfrac{y + 2}{3}$ | $x = \dfrac{y}{3} + 2$ | Add 2 to both sides, then divide by 3.
+C: [1] What are the solutions of $(x - 4)(x + 1) = 0$? | 4 and 1 | −4 and 1 | *4 and −1 | −4 and −1 | Each bracket can be zero: x − 4 = 0 or x + 1 = 0.
+C: [1] $x + y = 9$ and $x - y = 3$. What is $x$? | 3 | *6 | 12 | 4.5 | Add the equations: 2x = 12, so x = 6.
+N: [2] Solve $5(x - 2) = 3x + 8$. => 9 {(8+10)/2} | M1 5x − 10 = 3x + 8 | A1 2x = 18, x = 9
+N: [3] Solve $\dfrac{x}{2} + \dfrac{x}{5} = 14$. => 20 {14*10/7} | M1 multiply by 10: 5x + 2x = 140 | A1 7x = 140, x = 20
+N: [3] Solve the simultaneous equations $2x + y = 11$ and $3x - y = 9$. Give the value of y. => 3 {11-2*4} | M1 add: 5x = 20, x = 4 | A1 y = 11 − 8 = 3
+N: [3] Solve $x^2 - 7x + 10 = 0$. Give the larger solution. => 5 | M1 (x − 2)(x − 5) = 0 | A1 x = 2 or x = 5; the larger is 5
+N: [4] Solve $3x^2 + 2x - 7 = 0$. Give the positive solution correct to 2 decimal places. => 1.23 {(-2+sqrt(4+84))/6} | M1 a = 3, b = 2, c = −7 in the formula | M1 √88 = 9.3808... | A1 (−2 + 9.3808) ÷ 6 = 1.23
+N: [3] $x^2 - 8x + 5 = (x - p)^2 + q$. Find the value of q. => -11 {5-16} | M1 p = 4 | M1 (x − 4)² = x² − 8x + 16 | A1 q = 5 − 16 = −11

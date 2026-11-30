@@ -1,0 +1,128 @@
+== mi-4-7
+S: Circle theorems are angle facts that are true in every circle. Core students need two of them: the angle in a semicircle and the tangent–radius angle. Extended students also need the angle at the centre, angles in the same segment, cyclic quadrilaterals and the alternate segment theorem.
+<<<
+## Words you need
+- An angle **subtended** by an arc (or chord) is the angle made at a point by lines from the two ends of the arc.
+- A **cyclic quadrilateral** has all four corners on a circle.
+- Points on a circle are joined to the **centre** $O$ by radii, and every radius is the same length. So a triangle made of two radii and a chord is always **isosceles**.
+!key That last fact solves many questions on its own: if $OA$ and $OB$ are radii, triangle $OAB$ is isosceles, so its base angles are equal.
+## Theorem 1: the angle in a semicircle
+!plot AB is a diameter, so the angle at C is 90°, wherever C is on the circle. | noaxes | win -4 4 -4 4 | square | circle 0 0 3 | poly -3 0 3 0 1.8 2.4 | pt 0 0 O | right -3 0 1.8 2.4 3 0 | lab -3.45 -0.3 A | lab 3.4 -0.3 B | lab 2.0 2.75 C
+!key **The angle in a semicircle is a right angle.** If $AB$ is a diameter and $C$ is any other point on the circle, angle $ACB = 90°$.
+!ex $AB$ is a diameter of a circle and $C$ is on the circle. Angle $CAB = 34°$. Find angle $CBA$.
+Angle $ACB$ is in a semicircle :: $90°$
+Angles in triangle $ABC$ add up to 180 :: $180 - 90 - 34 = 56$
+= Angle $CBA = 56°$
+!end
+## Theorem 2: tangent and radius
+!key **A tangent meets the radius at its point of contact at 90°.**
+!ex A tangent touches a circle, centre $O$, at $T$. $P$ is a point on the tangent and angle $TOP = 58°$. Find angle $OPT$.
+The tangent meets the radius at a right angle :: angle $OTP = 90°$
+Angles in triangle $OTP$ :: $180 - 90 - 58 = 32$
+= Angle $OPT = 32°$
+!end
+!exam Reasons must use the wording of the theorem: "angle in a semicircle = 90°", "tangent is perpendicular to radius".
+## Theorem 3: the angle at the centre [E]
+!plot The angle at the centre (2x) is twice the angle at the circumference (x), standing on the same arc AB. | noaxes | win -4 4 -4 4 | square | circle 0 0 3 | seg 0 0 -2.6 -1.5 | seg 0 0 2.6 -1.5 | seg -2.6 -1.5 0.5 2.96 | seg 2.6 -1.5 0.5 2.96 | pt 0 0 O | ang -2.6 -1.5 0 0 2.6 -1.5 2x | ang -2.6 -1.5 0.5 2.96 2.6 -1.5 x | lab -2.95 -1.8 A | lab 2.95 -1.8 B
+!key **The angle at the centre is twice the angle at the circumference**, when both stand on the same arc.
+Theorem 1 is a special case: a diameter makes an angle of 180° at the centre, so the angle at the circumference is 90°.
+!ex Angle $AOB$ at the centre is 130°. $C$ is on the major arc. Find angle $ACB$.
+The angle at the circumference is half the angle at the centre :: $130 \div 2 = 65$
+= 65°
+!end
+## Theorem 4: angles in the same segment [E]
+!key **Angles in the same segment are equal.** Angles at the circumference standing on the same arc (on the same side of the chord) are equal.
+!plot Angles ACB and ADB stand on the same arc AB, so they are equal. | noaxes | win -4 4 -4 4 | square | circle 0 0 3 | seg -2.6 -1.5 -1.2 2.75 | seg 2.6 -1.5 -1.2 2.75 | seg -2.6 -1.5 1.9 2.32 | seg 2.6 -1.5 1.9 2.32 | ang -2.6 -1.5 -1.2 2.75 2.6 -1.5 y | ang -2.6 -1.5 1.9 2.32 2.6 -1.5 y | lab -2.95 -1.8 A | lab 2.95 -1.8 B | lab -1.4 3.2 C | lab 2.2 2.65 D
+## Theorem 5: cyclic quadrilaterals [E]
+!key **Opposite angles of a cyclic quadrilateral add up to 180°.**
+!ex $ABCD$ is a cyclic quadrilateral. Angle $A = 75°$ and angle $B = 110°$. Find angles $C$ and $D$.
+$C$ is opposite $A$ :: $180 - 75 = 105°$
+$D$ is opposite $B$ :: $180 - 110 = 70°$
+= $C = 105°$, $D = 70°$
+!end
+!warn It is the **opposite** angles that add to 180°, not neighbouring ones. And it only works when all four corners are on the circle.
+## Theorem 6: the alternate segment theorem [E]
+!key **The angle between a tangent and a chord equals the angle in the alternate segment**: the angle at the circumference on the other side of the chord.
+!plot The angle between the tangent at A and the chord AB equals the angle ACB in the other segment. | noaxes | win -4.5 4.5 -4.2 4 | square | circle 0 0 3 | seg -4 -3 4 -3 | seg 0 -3 2.6 1.5 | seg 0 -3 -2.4 1.8 | seg -2.4 1.8 2.6 1.5 | ang 4 -3 0 -3 2.6 1.5 z | ang 0 -3 -2.4 1.8 2.6 1.5 z | lab 0 -3.55 A | lab 2.95 1.75 B | lab -2.75 2.1 C
+!tip This one is the hardest to spot. Look for a tangent **and** a chord meeting at the same point on the circle.
+## Strategy
+1. Mark every angle you know on the diagram.
+2. Look for radii (isosceles triangles), diameters (90°), tangents (90° with the radius).
+3. Then the Extended theorems: centre, same segment, cyclic quadrilateral, alternate segment.
+4. Use triangle (180°), straight line (180°) and point (360°) facts to finish.
+>>>
+F: $\angle ACB = 90° \text{ (AB diameter)}$ :: Angle in a semicircle
+F: $\text{tangent} \perp \text{radius}$ :: At the point of contact
+F: $\angle AOB = 2\angle ACB$ :: Angle at the centre (Extended)
+F: $\angle A + \angle C = 180°$ :: Opposite angles of a cyclic quadrilateral (Extended)
+W: The angle at the centre is twice the angle at the circumference, not half.
+W: Opposite angles of a cyclic quadrilateral add to 180°, not adjacent ones.
+W: The tangent is perpendicular to the radius, not to any chord.
+W: Two radii make an isosceles triangle: look for it.
+W: Give the theorem as a reason, in words.
+M: Find an angle :: The value with a correctly named circle theorem as the reason
+C: [1] AB is a diameter and C is on the circle. Angle ACB is | 45° | *90° | 180° | it depends where C is | The angle in a semicircle is always 90°.
+C: [1] The angle between a tangent and the radius at the point of contact is | 45° | 60° | *90° | 180° | Tangent is perpendicular to radius.
+C: [1] The angle at the centre is 140°. The angle at the circumference on the same arc is | 280° | *70° | 40° | 140° | Half of 140.
+C: [1] A cyclic quadrilateral has an angle of 98°. The opposite angle is | 98° | *82° | 262° | 92° | 180 − 98 = 82.
+C: [1] OA and OB are radii and angle AOB = 50°. Angle OAB is | 50° | 130° | *65° | 40° | Triangle OAB is isosceles: (180 − 50) ÷ 2 = 65.
+N: [2] AB is a diameter, C is on the circle and angle ABC = 27°. Find angle CAB in degrees. => 63 {180-90-27} | M1 angle ACB = 90 | A1 63
+N: [2] A tangent at T meets a line from the centre O at P. Angle OPT = 41°. Find angle TOP in degrees. => 49 {180-90-41} | M1 angle OTP = 90 | A1 49
+N: [2] Angle ACB at the circumference is 38°. Find the angle AOB at the centre on the same arc, in degrees. => 76 {2*38} | A1 2 × 38 = 76
+N: [2] ABCD is a cyclic quadrilateral with angle B = 3x and angle D = 2x. Find x. => 36 {180/5} | M1 3x + 2x = 180 | A1 36
+N: [2] Angles ACB and ADB stand on the same arc AB, on the same side. Angle ACB = 47°. Find angle ADB in degrees. => 47 | A1 angles in the same segment are equal
+N: [3] O is the centre. OA and OB are radii and angle OAB = 24°. Find the angle at the circumference ACB on the major arc, in degrees. => 66 {(180-48)/2} | M1 angle AOB = 180 − 48 = 132 | A1 132 ÷ 2 = 66
+
+== mi-4-8
+S: A circle is symmetrical about every diameter, and that symmetry gives three more facts about chords and tangents. This lecture, for Extended students, covers equal chords, the perpendicular bisector of a chord, and equal tangents from an outside point, with calculations using Pythagoras.
+<<<
+## Chords and the centre
+!key **The perpendicular from the centre to a chord bisects the chord.** Equally, the perpendicular bisector of any chord passes through the centre.
+!plot The perpendicular from O to the chord AB cuts it in half at M. Triangle OMB is right-angled. | noaxes | win -4 4 -4 4 | square | circle 0 0 3 | seg -2.4 -1.8 2.4 -1.8 | seg 0 0 0 -1.8 | seg 0 0 2.4 -1.8 c0 | right 0 0 0 -1.8 2.4 -1.8 | pt 0 0 O | lab -2.75 -2.1 A | lab 2.75 -2.1 B | lab 0.1 -2.2 M | lab 1.45 -0.55 r
+This creates a right-angled triangle $OMB$ with hypotenuse $OB$ = the radius. That is a job for Pythagoras.
+!ex A chord of length 16 cm is in a circle of radius 10 cm. How far is the chord from the centre?
+The perpendicular from the centre bisects the chord :: $MB = 16 \div 2 = 8$ cm
+Triangle $OMB$ is right-angled with hypotenuse $OB = 10$ :: $OM^2 + 8^2 = 10^2$
+Solve :: $OM^2 = 100 - 64 = 36$
+= $OM = 6$ cm
+!end
+## Equal chords
+!key **Equal chords are the same distance from the centre**, and chords the same distance from the centre are equal.
+## Tangents from an outside point
+From a point $P$ outside a circle, exactly two tangents can be drawn.
+!key **The two tangents from an outside point are equal in length.** The line from $P$ to the centre bisects the angle between them.
+!plot PA and PB are tangents from P. They are equal, and OP is a line of symmetry. | noaxes | win -4 7 -4 4 | square | circle 0 0 2.5 | seg 6 0 1.04 2.27 | seg 6 0 1.04 -2.27 | seg 0 0 6 0 | seg 0 0 1.04 2.27 | seg 0 0 1.04 -2.27 | right 0 0 1.04 2.27 6 0 | right 0 0 1.04 -2.27 6 0 | pt 0 0 O | pt 6 0 P | lab 1.15 2.7 A | lab 1.15 -2.75 B
+The kite $OAPB$ has two right angles (tangent ⊥ radius) at $A$ and $B$.
+!ex Tangents $PA$ and $PB$ are drawn from $P$ to a circle with centre $O$. Angle $APB = 50°$. Find angle $AOB$.
+The angles $OAP$ and $OBP$ are 90° (tangent ⊥ radius).
+Angles in quadrilateral $OAPB$ add up to 360 :: $360 - 90 - 90 - 50 = 130$
+= Angle $AOB = 130°$
+!end
+!ex The radius is 5 cm and $OP = 13$ cm. Find the length of the tangent $PA$.
+Triangle $OAP$ has a right angle at $A$, and $OP$ is the hypotenuse :: $PA^2 + 5^2 = 13^2$
+Solve :: $PA^2 = 169 - 25 = 144$
+= $PA = 12$ cm
+!end
+## Putting it together
+!tip In every question about chords or tangents, look for the right-angled triangle that has a radius as one of its sides.
+>>>
+F: $OM \perp AB \Rightarrow AM = MB$ :: The perpendicular from the centre bisects a chord
+F: $PA = PB$ :: Tangents from an outside point are equal
+F: $r^2 = d^2 + \left(\frac{c}{2}\right)^2$ :: Radius r, distance d of a chord of length c from the centre
+W: Halve the chord before using Pythagoras.
+W: The radius is the hypotenuse in the chord triangle; the line OP is the hypotenuse in the tangent triangle.
+W: The tangents are equal in length, not the radii and the tangents.
+W: Angles OAP and OBP are 90°.
+M: Chord or tangent length :: The right-angled triangle identified and Pythagoras used
+M: Angle with tangents :: The two right angles used, with the quadrilateral or triangle sum
+C: [1] The perpendicular from the centre to a chord | is the radius | *bisects the chord | is a tangent | doubles the chord | It cuts the chord into two equal halves.
+C: [1] Two tangents from an outside point are | perpendicular | *equal in length | parallel | twice the radius | They are symmetrical about the line to the centre.
+C: [1] A chord is 6 cm from the centre of a circle of radius 10 cm. Its length is | 8 cm | *16 cm | 4 cm | 12 cm | Half-chord = √(100 − 36) = 8, so 16.
+C: [1] Tangents from P touch at A and B, and angle AOB = 140°. Angle APB is | 140° | 20° | *40° | 220° | 360 − 90 − 90 − 140 = 40.
+C: [1] OAPB with tangents PA, PB is a | rhombus | square | *kite | trapezium | OA = OB and PA = PB.
+N: [3] A chord of length 24 cm is in a circle of radius 13 cm. Find its distance from the centre in cm. => 5 {sqrt(169-144)} | M1 half-chord 12 | A1 √(169 − 144) = 5
+N: [3] A chord is 8 cm from the centre of a circle of radius 17 cm. Find the length of the chord in cm. => 30 {2*sqrt(289-64)} | M1 half-chord √(289 − 64) = 15 | A1 30
+N: [2] The radius is 8 cm and OP = 17 cm. Find the length of the tangent from P in cm. => 15 {sqrt(289-64)} | M1 PA² = 17² − 8² | A1 15
+N: [2] Tangents from P touch the circle at A and B. Angle APB = 64°. Find angle AOB in degrees. => 116 {360-180-64} | M1 OAP = OBP = 90 | A1 116
+N: [2] Tangents PA and PB are drawn from P. PA = 9.5 cm. Write down PB in cm. => 9.5 | A1 tangents from a point are equal
+N: [3] Tangents from P touch at A and B, and angle APB = 70°. Find angle PAB in degrees. => 55 {(180-70)/2} | M1 triangle PAB is isosceles (PA = PB) | A1 (180 − 70) ÷ 2 = 55

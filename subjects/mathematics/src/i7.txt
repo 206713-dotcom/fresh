@@ -1,0 +1,249 @@
+== mi-2-1
+S: Algebra uses letters to stand for numbers we do not know yet, or numbers that can change. This lecture explains the language of algebra, the shorthand for writing it, and how to substitute numbers into expressions and formulas, including negative numbers.
+<<<
+## Why letters?
+"Think of a number, double it and add 3." You cannot do the sum until you know the number. But you can still **describe** it. Call the number $n$. Double it: $2n$. Add 3: $2n + 3$.
+The letter is a box that holds a number. $2n + 3$ is a recipe: it tells you what to do to any number that goes in the box.
+!def Variable | A letter that stands for a number. It can take different values.
+!def Expression | A collection of numbers and letters joined by operations, with **no equals sign**. $2n + 3$ is an expression.
+!def Term | One part of an expression, separated from the others by + or − signs. The expression $5x - 2y + 7$ has three terms: $5x$, $-2y$ and $7$.
+!def Coefficient | The number in front of a letter. In $5x$ the coefficient of $x$ is 5. In $-2y$ it is −2. In $x$ it is 1.
+!def Equation | Two expressions joined by an **equals sign**, true only for some values. $2n + 3 = 11$ is an equation (it is true when $n = 4$).
+!def Formula | A rule that links two or more variables, such as $A = lw$ for the area of a rectangle.
+## The shorthand of algebra
+Algebra leaves out the multiplication sign, and writes division as a fraction.
+|We write|It means|
+|$3a$|$3 \times a$|
+|$ab$|$a \times b$|
+|$a^2$|$a \times a$|
+|$3a^2$|$3 \times a \times a$ (only the $a$ is squared)|
+|$(3a)^2$|$3a \times 3a = 9a^2$ (everything in the bracket is squared)|
+|$\frac{a}{b}$|$a \div b$|
+|$a$|$1a$ (we do not write the 1)|
+!warn $3a^2$ and $(3a)^2$ are different. If $a = 2$, then $3a^2 = 3 \times 4 = 12$, but $(3a)^2 = 6^2 = 36$. A power belongs only to the thing it is attached to.
+!warn $2a$ means $2 \times a$. It is **not** "2 next to a". If $a = 5$, then $2a = 10$, not 25.
+## Writing expressions from words
+!ex Write an expression for each: (a) 5 more than $x$, (b) 4 less than twice $y$, (c) the total cost of $p$ pens at 30 cents each and $q$ rulers at 50 cents each.
+(a) "More than" means add :: $x + 5$
+(b) Twice $y$ is $2y$; then 4 less :: $2y - 4$
+(c) Pens cost $30 \times p$, rulers cost $50 \times q$ :: $30p + 50q$
+= $x + 5$, $2y - 4$, $30p + 50q$
+!end
+## Substitution
+!def Substitute | To replace each letter by its number, and then work out the value.
+The method never changes: **write the expression again with each letter replaced by its number in brackets**, then follow the order of operations.
+!ex Find the value of $3a + 4b$ when $a = 5$ and $b = 2$.
+Replace each letter with its number in brackets :: $3(5) + 4(2)$
+Multiply first :: $15 + 8$
+Add :: 23
+= 23
+!end
+!ex Find the value of $2x^2 - 5x$ when $x = 3$.
+Substitute :: $2(3)^2 - 5(3)$
+Power first: $3^2 = 9$ :: $2(9) - 15$
+Multiply :: $18 - 15$
+Subtract :: 3
+= 3
+!end
+## Substituting negative numbers
+This is where most marks are lost. The brackets protect you.
+!ex Find the value of $x^2 - 4x$ when $x = -3$.
+Substitute with brackets :: $(-3)^2 - 4(-3)$
+$(-3)^2$ is negative × negative = positive :: $9 - 4(-3)$
+$4 \times (-3) = -12$ :: $9 - (-12)$
+Subtracting a negative is adding :: $9 + 12 = 21$
+= 21
+!end
+!key **Always put a negative number in brackets when you substitute.** Then $(-3)^2 = 9$, never −9, and you can see the double signs clearly.
+!ex Find the value of $\frac{a - b}{c}$ when $a = 2$, $b = -6$ and $c = -4$.
+Substitute :: $\frac{2 - (-6)}{-4}$
+Work out the top :: $\frac{8}{-4}$
+Positive ÷ negative = negative :: $-2$
+= −2
+!end
+## Using formulas
+A formula is used the same way: substitute the values you know.
+!ex The formula for the perimeter of a rectangle is $P = 2l + 2w$. Find $P$ when $l = 7.5$ and $w = 4$.
+Substitute :: $P = 2(7.5) + 2(4)$
+Multiply :: $P = 15 + 8$
+Add :: $P = 23$
+= 23
+!end
+!ex The formula $v = u + at$ gives a speed. Find $v$ when $u = 12$, $a = -3$ and $t = 5$.
+Substitute :: $v = 12 + (-3)(5)$
+Multiply :: $v = 12 + (-15)$
+Add :: $v = -3$
+= −3
+!end
+!try Find the value of $5 - 2p^2$ when $p = -4$. :: (−4)² = 16, then 2 × 16 = 32, and 5 − 32 = −27.
+>>>
+F: $3a = 3 \times a$ :: A number next to a letter means multiply
+F: $a^2 = a \times a$ :: A power is repeated multiplication
+F: $(-a)^2 = a^2$ :: Squaring a negative gives a positive
+W: $2a$ is 2 × a. If a = 5 then 2a = 10, not 25.
+W: $3a^2$ squares only the a. $(3a)^2 = 9a^2$.
+W: $(-3)^2 = 9$. Put negative numbers in brackets when you substitute.
+W: An expression has no equals sign and cannot be "solved". Only an equation can.
+W: Do the power before the multiplication: $2x^2$ with x = 3 is 2 × 9 = 18, not 6² = 36.
+M: Substitution :: The expression rewritten with the numbers in place of the letters, then the value
+M: Forming an expression :: Correct terms with correct signs, in simplest shorthand
+C: [1] What is the value of $4x - 7$ when $x = 3$? | 36 | *5 | 0 | 12 | 4 × 3 − 7 = 12 − 7 = 5.
+C: [1] What is the value of $3a^2$ when $a = 4$? | 24 | 144 | *48 | 19 | Square first: 16, then 3 × 16 = 48.
+C: [1] What is the value of $x^2$ when $x = -5$? | −25 | −10 | 10 | *25 | (−5) × (−5) = 25.
+C: [1] In the expression $7x - 3y + 2$, what is the coefficient of $y$? | 3 | *−3 | 7 | 2 | The term is −3y, so the coefficient is −3.
+C: [1] Which is an expression for "6 less than three times $n$"? | $6 - 3n$ | $3(n - 6)$ | *$3n - 6$ | $n^3 - 6$ | Three times n is 3n; 6 less than that is 3n − 6.
+N: [2] Find the value of $5p - 2q$ when $p = 4$ and $q = -3$. => 26 {5*4-2*(-3)} | M1 5(4) − 2(−3) | A1 20 + 6 = 26
+N: [2] Find the value of $2x^2 + 3x$ when $x = -2$. => 2 {2*(-2)^2+3*(-2)} | M1 2(4) + (−6) | A1 8 − 6 = 2
+N: [2] $s = ut + \frac{1}{2}at^2$. Find $s$ when $u = 5$, $a = 4$ and $t = 3$. => 33 {5*3+0.5*4*3^2} | M1 5(3) + ½(4)(9) | A1 15 + 18 = 33
+N: [2] Find the value of $\frac{a + b}{a - b}$ when $a = 7$ and $b = -1$. => 0.75 ~ 3/4 {(7-1)/(7+1)} | M1 top 6, bottom 8 | A1 6/8 = 0.75
+N: [2] $C = 25 + 12h$ gives the cost of hiring a boat for $h$ hours. Find $C$ when $h = 4.5$. => 79 {25+12*4.5} | M1 25 + 12(4.5) | A1 25 + 54 = 79
+N: [2] Find the value of $(2m)^2 - 2m^2$ when $m = 3$. => 18 {(2*3)^2-2*3^2} | M1 6² − 2(9) | A1 36 − 18 = 18
+
+== mi-2-2
+S: Manipulating algebra means rewriting an expression in a different but equal form. This lecture covers collecting like terms, multiplying out brackets and factorising. Core students need single brackets; Extended students also expand double brackets and factorise quadratics.
+<<<
+## Collecting like terms
+!def Like terms | Terms with exactly the same letters and powers. $3x$ and $5x$ are like terms. $3x$ and $3x^2$ are not. $2ab$ and $7ba$ are like terms, because $ab = ba$.
+You can only add or subtract **like terms**. Think of them as objects of the same kind: 3 apples + 5 apples = 8 apples, but 3 apples + 5 bananas stays as it is.
+!key The **sign in front** of a term belongs to that term. When you move a term, its sign moves with it.
+!ex Simplify $5a + 3b - 2a + 4b$.
+Group the like terms, each with its own sign :: $5a - 2a + 3b + 4b$
+Collect the $a$ terms and the $b$ terms :: $3a + 7b$
+= $3a + 7b$
+!end
+!ex Simplify $4x^2 - 3x + x^2 + 7x - 5$.
+Group like terms: $x^2$ terms, $x$ terms, numbers :: $4x^2 + x^2 - 3x + 7x - 5$
+Collect :: $5x^2 + 4x - 5$
+= $5x^2 + 4x - 5$
+!end
+!warn $5x^2 + 4x$ cannot be simplified further. $x^2$ and $x$ are different kinds of term, just as an area is not a length.
+## Multiplying and dividing terms
+For multiplication you do not need like terms. Multiply the numbers, then multiply the letters (using the index rules).
+|Calculation|How|Answer|
+|$3a \times 4b$|$3 \times 4$, then $a \times b$|$12ab$|
+|$2x \times 5x$|$2 \times 5$, then $x \times x$|$10x^2$|
+|$-3p \times 2p^2$|$-3 \times 2$, then $p \times p^2$|$-6p^3$|
+|$12y^5 \div 4y^2$|$12 \div 4$, then $y^5 \div y^2$|$3y^3$|
+## Expanding a single bracket
+!def Expand | To multiply out brackets. The term outside multiplies **every** term inside.
+!ex Expand $3(2x + 5)$.
+3 times the first term :: $3 \times 2x = 6x$
+3 times the second term :: $3 \times 5 = 15$
+= $6x + 15$
+!end
+!ex Expand $-2x(3x - 4)$.
+$-2x$ times $3x$ :: $-6x^2$
+$-2x$ times $-4$: negative × negative = positive :: $+8x$
+= $-6x^2 + 8x$
+!end
+!warn A minus sign in front of a bracket changes the sign of **every** term inside: $-(x - 3) = -x + 3$.
+!ex Expand and simplify $4(x + 3) - 2(x - 5)$.
+Expand the first bracket :: $4x + 12$
+Expand the second bracket, multiplying by −2 :: $-2x + 10$
+Put together :: $4x + 12 - 2x + 10$
+Collect like terms :: $2x + 22$
+= $2x + 22$
+!end
+## Factorising: taking out a common factor
+!def Factorise | The reverse of expanding: write an expression as a product, with brackets. $6x + 15$ factorises to $3(2x + 5)$.
+The method: find the **highest common factor** of all the terms, write it outside a bracket, and divide each term by it to find what goes inside.
+!ex Factorise $12x + 18$.
+The HCF of 12 and 18 :: 6
+Divide each term by 6 :: $12x \div 6 = 2x$ and $18 \div 6 = 3$
+= $6(2x + 3)$
+!end
+!ex Factorise completely $6x^2 - 15xy$.
+HCF of the numbers 6 and 15 :: 3
+Both terms contain $x$, so $x$ is also a common factor :: HCF is $3x$
+Divide each term by $3x$ :: $6x^2 \div 3x = 2x$ and $15xy \div 3x = 5y$
+= $3x(2x - 5y)$
+!end
+!exam "Factorise **completely**" means take out the whole HCF, numbers and letters. $3(2x^2 - 5xy)$ is only partly factorised and loses a mark. Check by expanding: you should get back to the start.
+## Expanding two brackets [E]
+To expand $(x + 3)(x + 5)$, **each term in the first bracket multiplies each term in the second**. That makes four products. Many people remember them as FOIL: First, Outside, Inside, Last.
+!ex Expand and simplify $(x + 3)(x + 5)$.
+First × first :: $x \times x = x^2$
+Outside pair :: $x \times 5 = 5x$
+Inside pair :: $3 \times x = 3x$
+Last × last :: $3 \times 5 = 15$
+Add the four, then collect the $x$ terms :: $x^2 + 5x + 3x + 15$
+= $x^2 + 8x + 15$
+!end
+!ex Expand and simplify $(2x - 3)(x + 4)$.
+First :: $2x \times x = 2x^2$
+Outside :: $2x \times 4 = 8x$
+Inside :: $-3 \times x = -3x$
+Last :: $-3 \times 4 = -12$
+Collect :: $2x^2 + 8x - 3x - 12$
+= $2x^2 + 5x - 12$
+!end
+!warn $(x + 3)^2$ is **not** $x^2 + 9$. A square means the bracket times itself: $(x + 3)(x + 3) = x^2 + 6x + 9$. The middle term is the one people forget.
+Three brackets are done two at a time: expand two of them, then multiply the result by the third.
+## Factorising quadratics [E]
+A quadratic such as $x^2 + 8x + 15$ came from two brackets. Factorising finds those brackets again.
+Look back at the expansion of $(x + 3)(x + 5)$: the 8 is $3 + 5$ and the 15 is $3 \times 5$. So:
+!key To factorise $x^2 + bx + c$, find two numbers that **multiply to make $c$** and **add to make $b$**.
+!ex Factorise $x^2 + 7x + 12$.
+List pairs that multiply to 12 :: $1 \times 12$, $2 \times 6$, $3 \times 4$
+Which pair adds to 7? :: $3 + 4 = 7$
+= $(x + 3)(x + 4)$
+!end
+!ex Factorise $x^2 - 2x - 15$.
+The product is −15, so one number is positive and one is negative :: $-5 \times 3 = -15$
+Check the sum :: $-5 + 3 = -2$
+= $(x - 5)(x + 3)$
+!end
+|Signs in $x^2 + bx + c$|Signs in the brackets|
+|$c$ positive, $b$ positive|both +|
+|$c$ positive, $b$ negative|both −|
+|$c$ negative|one + and one −; the bigger number takes the sign of $b$|
+**When the number in front of $x^2$ is not 1**, use the splitting method.
+!ex Factorise $2x^2 + 7x + 3$.
+Multiply the first and last numbers :: $2 \times 3 = 6$
+Find two numbers that multiply to 6 and add to 7 :: 6 and 1
+Split the middle term using them :: $2x^2 + 6x + x + 3$
+Factorise the first pair and the last pair :: $2x(x + 3) + 1(x + 3)$
+The bracket $(x + 3)$ is common. Take it out :: $(x + 3)(2x + 1)$
+= $(2x + 1)(x + 3)$
+!end
+## Difference of two squares and grouping [E]
+Expand $(a + b)(a - b)$: you get $a^2 - ab + ab - b^2 = a^2 - b^2$. The middle terms cancel.
+!key **Difference of two squares:** $a^2 - b^2 = (a + b)(a - b)$. Spot it when you see **two square terms with a minus between them**.
+|Expression|Written as squares|Factorised|
+|$x^2 - 9$|$x^2 - 3^2$|$(x + 3)(x - 3)$|
+|$4x^2 - 25$|$(2x)^2 - 5^2$|$(2x + 5)(2x - 5)$|
+|$49 - y^2$|$7^2 - y^2$|$(7 + y)(7 - y)$|
+|$9a^2 - 16b^2$|$(3a)^2 - (4b)^2$|$(3a + 4b)(3a - 4b)$|
+!warn $x^2 + 9$ (a **sum** of two squares) does not factorise.
+**Factorising by grouping** is for four terms: factorise them in pairs and look for a common bracket.
+!ex Factorise $ax + ay + bx + by$.
+Factorise the first pair and the second pair :: $a(x + y) + b(x + y)$
+$(x + y)$ is a common factor :: $(x + y)(a + b)$
+= $(a + b)(x + y)$
+!end
+!tip Always look for a simple common factor **first**. $2x^2 - 18 = 2(x^2 - 9) = 2(x + 3)(x - 3)$.
+>>>
+F: $a(b + c) = ab + ac$ :: Expanding a single bracket
+F: $(x + a)(x + b) = x^2 + (a + b)x + ab$ :: Expanding two brackets (Extended)
+F: $(a + b)^2 = a^2 + 2ab + b^2$ :: A perfect square (Extended)
+F: $a^2 - b^2 = (a + b)(a - b)$ :: Difference of two squares (Extended)
+W: Only like terms can be added: $3x + 2x^2$ stays as it is.
+W: Multiply every term in the bracket: $3(2x + 5) = 6x + 15$, not $6x + 5$.
+W: $-2(x - 5) = -2x + 10$. Negative times negative is positive.
+W: $(x + 3)^2 = x^2 + 6x + 9$, not $x^2 + 9$.
+W: Factorise completely: take out the highest common factor, including letters.
+W: Check a factorisation by expanding it again.
+M: Expand and simplify :: Every product shown, then like terms collected
+M: Factorise completely :: The highest common factor outside, the correct terms inside
+M: Factorise a quadratic :: Two brackets whose expansion gives the original three terms
+C: [1] Simplify $7a - 3b - 2a + 5b$. | $9a + 8b$ | $5a - 8b$ | *$5a + 2b$ | $7ab$ | 7a − 2a = 5a and −3b + 5b = 2b.
+C: [1] Expand $5(2x - 3)$. | $10x - 3$ | $7x - 8$ | *$10x - 15$ | $10x + 15$ | 5 × 2x = 10x and 5 × (−3) = −15.
+C: [1] Factorise completely $8x^2 + 12x$. | $4(2x^2 + 3x)$ | $x(8x + 12)$ | *$4x(2x + 3)$ | $2x(4x + 6)$ | The highest common factor is 4x.
+C: [1] Expand $(x + 4)(x - 2)$. | $x^2 - 8$ | $x^2 + 6x - 8$ | *$x^2 + 2x - 8$ | $x^2 - 2x - 8$ | x² − 2x + 4x − 8 = x² + 2x − 8.
+C: [1] Factorise $x^2 - 49$. | $(x - 7)^2$ | *$(x + 7)(x - 7)$ | $(x - 49)(x + 1)$ | $x(x - 49)$ | It is a difference of two squares: x² − 7².
+N: [2] Simplify $3(2x + 1) + 4(x - 2)$. => 10x-5 {3*(2*x+1)+4*(x-2)} | M1 6x + 3 + 4x − 8 | A1 10x − 5
+N: [2] Expand and simplify $5(x + 2) - 3(x - 4)$. => 2x+22 {5*(x+2)-3*(x-4)} | M1 5x + 10 − 3x + 12 | A1 2x + 22
+N: [2] Expand and simplify $(x + 6)(x - 3)$. => x^2+3x-18 {(x+6)*(x-3)} | M1 x² − 3x + 6x − 18 | A1 x² + 3x − 18
+N: [2] Expand and simplify $(2x + 1)^2$. => 4x^2+4x+1 {(2*x+1)^2} | M1 (2x + 1)(2x + 1) = 4x² + 2x + 2x + 1 | A1 4x² + 4x + 1
+N: [2] Factorise $x^2 + 9x + 20$. => (x+4)(x+5) ~ (x+5)(x+4) {(x+4)*(x+5)} | M1 two numbers that multiply to 20 and add to 9: 4 and 5 | A1 (x + 4)(x + 5)
+N: [3] Factorise $3x^2 - 10x - 8$. => (3x+2)(x-4) ~ (x-4)(3x+2) {(3*x+2)*(x-4)} | M1 3 × (−8) = −24; numbers −12 and 2 | M1 3x² − 12x + 2x − 8 = 3x(x − 4) + 2(x − 4) | A1 (3x + 2)(x − 4)

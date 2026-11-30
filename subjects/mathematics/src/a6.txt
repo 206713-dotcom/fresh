@@ -1,0 +1,268 @@
+== ma-10-1
+S: The Poisson distribution models the number of random, independent events in a fixed interval, like emails per hour or flaws per metre of cable. This lecture gives the formula, the conditions for using it, its mean and variance, and how it approximates the binomial.
+<<<
+## The Poisson model
+!def Poisson distribution | $X \sim \text{Po}(\lambda)$ counts events happening **singly**, **independently**, **randomly** and at a **constant average rate** $\lambda$ per interval.
+$$P(X = r) = e^{-\lambda}\frac{\lambda^r}{r!}, \quad r = 0, 1, 2, \dots$$
+!key Mean = variance = $\lambda$. If a data set has mean close to its variance, a Poisson model may fit.
+!ex Calls arrive at a rate of 3 per hour. Find the probability of exactly 2 calls in an hour.
+$X \sim \text{Po}(3)$ :: $P(X = 2) = e^{-3}\frac{3^2}{2!}$
+= $0.224$
+!end
+!ex Same rate. Find $P(X \le 2)$.
+Add the first three :: $e^{-3}\left(1 + 3 + \frac{9}{2}\right) = 8.5e^{-3}$
+= $0.423$
+!end
+!tip "At least one" is $1 - P(X = 0) = 1 - e^{-\lambda}$.
+## Changing the interval
+!key Scale $\lambda$ with the interval: 3 per hour means 1.5 per half hour and 6 per two hours.
+!ex Flaws occur at 0.4 per metre. Find the probability of no flaws in 5 m.
+New mean :: $\lambda = 0.4 \times 5 = 2$
+= $P(X = 0) = e^{-2} = 0.135$
+!end
+## Adding Poisson variables
+If $X \sim \text{Po}(\lambda)$ and $Y \sim \text{Po}(\mu)$ are independent, then $X + Y \sim \text{Po}(\lambda + \mu)$.
+## Approximations
+!key **Binomial to Poisson:** if $n$ is large ($n > 50$) and $np < 5$, then $B(n, p) \approx \text{Po}(np)$.
+!ex 1% of bolts are faulty. In a box of 200, estimate the probability of exactly 3 faulty.
+$np = 2$ :: $\text{Po}(2)$
+= $P(X = 3) = e^{-2}\frac{8}{6} = 0.180$
+!end
+!note **Poisson to normal:** if $\lambda > 15$, $\text{Po}(\lambda) \approx N(\lambda, \lambda)$, with a continuity correction.
+>>>
+F: $P(X = r) = e^{-\lambda}\frac{\lambda^r}{r!}$ :: Poisson probability
+F: $E(X) = \text{Var}(X) = \lambda$ :: Mean and variance
+F: $B(n, p) \approx \text{Po}(np)$ :: n large, np < 5
+W: Scale λ to the interval.
+W: P(X ≤ 2) includes r = 0.
+W: Conditions: random, independent, singly, constant rate.
+M: Poisson :: Correct λ, formula or tables, probabilities summed correctly
+C: [1] For $\text{Po}(4)$ the variance is | 2 | *4 | 16 | 8 | Mean = variance.
+C: [1] $P(X = 0)$ for $\text{Po}(\lambda)$ is | 0 | *e^(−λ) | λ | 1 − e^(−λ) | r = 0.
+C: [1] 6 per hour means, for 20 minutes, λ = | 6 | *2 | 18 | 3 | One third.
+C: [1] $B(100, 0.02)$ is approximated by | Po(100) | *Po(2) | N(2, 2) | Po(0.02) | np = 2.
+C: [1] Which is NOT a Poisson condition? | events are independent | events occur singly | *events have a fixed number of trials | the rate is constant | That is binomial.
+N: [2] $X \sim \text{Po}(2)$. Find $P(X = 0)$, to 3 s.f. => 0.135 {exp(-2)} | A1 e⁻²
+N: [3] $X \sim \text{Po}(2.5)$. Find $P(X = 3)$, to 3 s.f. => 0.214 {exp(-2.5)*2.5^3/6} | A1 e^(−2.5)(15.625)/6
+N: [3] $X \sim \text{Po}(1.5)$. Find $P(X \ge 1)$, to 3 s.f. => 0.777 {1-exp(-1.5)} | A1 1 − e^(−1.5)
+N: [3] $X \sim \text{Po}(3)$. Find $P(X \le 1)$, to 3 s.f. => 0.199 {4*exp(-3)} | A1 4e⁻³
+N: [3] Faults occur at 0.5 per km. Find P(exactly 2 faults in 6 km), to 3 s.f. => 0.224 {exp(-3)*4.5} | A1 λ = 3
+N: [3] $X \sim \text{Po}(2)$ and $Y \sim \text{Po}(1)$, independent. Find $P(X + Y = 2)$, to 3 s.f. => 0.224 {exp(-3)*4.5} | A1 Po(3)
+
+== ma-11-1
+S: Often you need the mean and variance of a combination of random variables, like the total mass of three apples or the difference between two times. This lecture gives the rules for aX + b and aX + bY, and how sums of normal and Poisson variables behave.
+<<<
+## One variable: aX + b
+$$E(aX + b) = aE(X) + b \qquad \text{Var}(aX + b) = a^2\text{Var}(X)$$
+!key Adding a constant shifts the mean but **does not change the spread**. Multiplying by $a$ multiplies the variance by $a^2$.
+!ex $E(X) = 10$ and $\text{Var}(X) = 4$. Find $E(3X - 5)$ and $\text{Var}(3X - 5)$.
+Mean :: $3(10) - 5 = 25$
+Variance :: $9 \times 4 = 36$
+= $E = 25$, $\text{Var} = 36$
+!end
+## Two variables: aX + bY
+For **independent** $X$ and $Y$:
+$$E(aX + bY) = aE(X) + bE(Y) \qquad \text{Var}(aX + bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$$
+!warn Variances **always add**, even for a difference: $\text{Var}(X - Y) = \text{Var}(X) + \text{Var}(Y)$. Subtracting still adds uncertainty.
+## Normal variables
+!key Any linear combination of independent normal variables is **normal**.
+!ex Apples have masses $X \sim N(150, 100)$ grams. Find the probability that 3 apples weigh more than 480 g.
+Total $T = X_1 + X_2 + X_3$ :: $E(T) = 450$, $\text{Var}(T) = 300$
+Standardise :: $z = \frac{480 - 450}{\sqrt{300}} = 1.732$
+= $P(T > 480) = 1 - \Phi(1.732) = 0.0416$
+!end
+!warn $X_1 + X_2 + X_3$ (three separate apples) has variance $3 \times 100$. But $3X$ (one apple tripled) has variance $9 \times 100$. Read the question carefully.
+!ex $A \sim N(50, 9)$ and $B \sim N(45, 16)$ are independent. Find $P(A > B)$.
+Let $D = A - B$ :: $E(D) = 5$, $\text{Var}(D) = 9 + 16 = 25$
+$P(D > 0)$ :: $z = \frac{0 - 5}{5} = -1$
+= $\Phi(1) = 0.841$
+!end
+## Poisson variables
+!key The sum of independent Poisson variables is Poisson: $X + Y \sim \text{Po}(\lambda + \mu)$. (A difference is **not** Poisson.)
+>>>
+F: $E(aX + b) = aE(X) + b,\ \text{Var}(aX + b) = a^2\text{Var}(X)$ :: One variable
+F: $\text{Var}(aX \pm bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$ :: Independent X, Y
+W: Constants do not change the variance.
+W: Variances add for differences too.
+W: X₁ + X₂ is not the same as 2X.
+M: Linear combination :: Correct mean and variance, standardised, probability
+C: [1] $\text{Var}(2X)$ equals | 2 Var(X) | *4 Var(X) | Var(X) + 2 | Var(X) | a².
+C: [1] $\text{Var}(X + 7)$ equals | Var(X) + 7 | *Var(X) | Var(X) + 49 | 7 Var(X) | Shift only.
+C: [1] For independent X and Y, $\text{Var}(X - Y)$ equals | Var(X) − Var(Y) | *Var(X) + Var(Y) | 0 | Var(X)Var(Y) | Always add.
+C: [1] $\text{Var}(X_1 + X_2 + X_3)$ for three independent copies is | 9 Var(X) | *3 Var(X) | Var(X) | 6 Var(X) | Three separate.
+C: [1] The sum of two independent normal variables is | Poisson | *normal | binomial | uniform | Normal combines.
+N: [2] $E(X) = 4$. Find $E(5X + 2)$. => 22 | A1 20 + 2
+N: [2] $\text{Var}(X) = 3$. Find $\text{Var}(4X - 1)$. => 48 | A1 16 × 3
+N: [3] $\text{Var}(X) = 5$, $\text{Var}(Y) = 2$, independent. Find $\text{Var}(2X - 3Y)$. => 38 | A1 20 + 18
+N: [3] $X \sim N(20, 4)$, $Y \sim N(15, 5)$ independent. Find $P(X > Y)$, to 3 s.f. => 0.952 | M1 D ~ N(5, 9) | A1 Φ(1.667)
+N: [3] $X \sim N(100, 25)$. Find $P(X_1 + X_2 > 210)$, to 3 s.f. => 0.0786 | M1 N(200, 50) | A1 z = 1.414
+N: [3] $X \sim \text{Po}(2)$, $Y \sim \text{Po}(3)$ independent. Find $P(X + Y = 0)$, to 3 s.f. => 0.00674 {exp(-5)} | A1 e⁻⁵
+
+== ma-12-1
+S: A continuous random variable takes any value in a range, like a waiting time. Its probabilities come from a probability density function (pdf), and areas under it are probabilities. This lecture covers finding constants, probabilities, the median, the mean and the variance by integration.
+<<<
+## The probability density function
+!def pdf | A function $f(x) \ge 0$ with total area 1: $\int f(x)\,dx = 1$ over all possible values. $P(a < X < b) = \int_a^b f(x)\,dx$.
+!plot f(x) = (3/8)x² on 0 ≤ x ≤ 2. The shaded area from 1 to 2 is P(1 < X < 2) = 7/8. | win -0.5 2.5 -0.2 1.8 | f 0.375*x^2 from 0 to 2 c0 | poly 1 0 1 0.375 1.25 0.586 1.5 0.844 1.75 1.148 2 1.5 2 0 fill c0 | xl x | yl f(x) | h 230
+!warn For continuous variables, $P(X = a) = 0$, so $<$ and $\le$ give the same answer. $f(x)$ itself is **not** a probability; it can be bigger than 1.
+!ex $f(x) = kx^2$ for $0 \le x \le 2$ (and 0 otherwise). Find $k$.
+Total area 1 :: $\int_0^2 kx^2\,dx = k\left[\frac{x^3}{3}\right]_0^2 = \frac{8k}{3}$
+Set equal to 1 :: $\frac{8k}{3} = 1$
+= $k = \frac{3}{8}$
+!end
+!ex With $k = \frac{3}{8}$, find $P(X > 1)$.
+Integrate :: $\int_1^2 \frac{3}{8}x^2\,dx = \frac{1}{8}[x^3]_1^2$
+= $\frac{7}{8}$
+!end
+## Median
+!key The median $m$ splits the area in half: $\int_{\text{start}}^m f(x)\,dx = \frac{1}{2}$.
+!ex Find the median for $f(x) = \frac{3}{8}x^2$, $0 \le x \le 2$.
+Half area :: $\frac{1}{8}m^3 = \frac{1}{2}$
+So :: $m^3 = 4$
+= $m = \sqrt[3]{4} = 1.59$
+!end
+## Mean and variance
+$$E(X) = \int xf(x)\,dx \qquad \text{Var}(X) = \int x^2f(x)\,dx - [E(X)]^2$$
+!ex Find $E(X)$ and $\text{Var}(X)$ for $f(x) = \frac{3}{8}x^2$, $0 \le x \le 2$.
+Mean :: $\int_0^2 \frac{3}{8}x^3\,dx = \frac{3}{32}[x^4]_0^2 = 1.5$
+$E(X^2)$ :: $\int_0^2 \frac{3}{8}x^4\,dx = \frac{3}{40}[x^5]_0^2 = 2.4$
+Variance :: $2.4 - 1.5^2$
+= $E(X) = 1.5$, $\text{Var}(X) = 0.15$
+!end
+!tip Compare with discrete variables: replace $\Sigma$ with $\int$ and $p$ with $f(x)\,dx$.
+>>>
+F: $\int f(x)\,dx = 1$ :: Total probability
+F: $P(a < X < b) = \int_a^b f(x)\,dx$ :: Probability is area
+F: $E(X) = \int xf(x)\,dx$ :: Mean
+F: $\text{Var}(X) = \int x^2f(x)\,dx - \mu^2$ :: Variance
+W: f(x) is not a probability.
+W: Subtract the square of the mean for the variance.
+W: Median: area to the left is ½.
+M: pdf :: Integrals set up with correct limits and evaluated
+C: [1] For a pdf, the total area is | 0 | *1 | ½ | any value | Total probability.
+C: [1] For continuous X, $P(X = 2)$ is | f(2) | *0 | 1 | ½ | No width.
+C: [1] $E(X)$ for a pdf is | ∫ f(x) dx | *∫ x f(x) dx | ∫ x² f(x) dx | f(mean) | Weighted by x.
+C: [1] The median m satisfies | f(m) = ½ | *the area up to m is ½ | E(X) = m | f′(m) = 0 | Half the area.
+C: [1] $f(x) = kx$ on $0 \le x \le 1$ gives k = | 1 | *2 | ½ | 3 | k/2 = 1.
+N: [2] $f(x) = k$ on $0 \le x \le 5$. Find $k$. => 0.2 | A1 5k = 1
+N: [3] $f(x) = 2x$ on $0 \le x \le 1$. Find $P(X < 0.5)$. => 0.25 | A1 [x²] from 0 to 0.5
+N: [3] $f(x) = 2x$ on $0 \le x \le 1$. Find $E(X)$, to 3 s.f. => 0.667 ~ 2/3 {2/3} | A1 [2x³/3]
+N: [3] $f(x) = 2x$ on $0 \le x \le 1$. Find the median, to 3 s.f. => 0.707 {sqrt(0.5)} | A1 m² = ½
+N: [3] $f(x) = 2x$ on $0 \le x \le 1$. Find $\text{Var}(X)$, to 3 s.f. => 0.0556 {0.5-4/9} | A1 ½ − 4/9
+N: [3] $f(x) = kx^3$ on $0 \le x \le 2$. Find $k$. => 0.25 | A1 4k = 1
+
+== ma-13-1
+S: We rarely measure a whole population, so we take samples. This lecture covers random sampling, the distribution of the sample mean (and the central limit theorem), unbiased estimates of the mean and variance, and confidence intervals.
+<<<
+## Populations and samples
+!def Population | The whole group you want to know about. A **sample** is the part you actually measure.
+!def Random sample | Every possible sample of that size is equally likely to be chosen, for example using random numbers.
+!key A **statistic** (like the sample mean $\bar{X}$) varies from sample to sample, so it has its own distribution.
+## The distribution of the sample mean
+$$\bar{X} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right)$$
+- If $X$ is normal, this is exact for any $n$.
+- **Central limit theorem:** if $X$ is not normal but $n$ is large (about 30 or more), it is approximately true.
+!analogy Averages are calmer than single values. One person's height varies a lot; the average height of 50 people barely moves.
+!ex Heights are $N(170, 64)$ cm. Find the probability that the mean of 16 people exceeds 173 cm.
+Sample mean :: $\bar{X} \sim N\!\left(170, \frac{64}{16}\right) = N(170, 4)$
+Standardise :: $z = \frac{173 - 170}{2} = 1.5$
+= $P = 1 - \Phi(1.5) = 0.0668$
+!end
+## Unbiased estimates
+!key From a sample: estimate $\mu$ by $\bar{x}$, and estimate $\sigma^2$ by
+$$s^2 = \frac{n}{n - 1}\left(\frac{\Sigma x^2}{n} - \bar{x}^2\right) = \frac{1}{n - 1}\left(\Sigma x^2 - \frac{(\Sigma x)^2}{n}\right)$$
+!warn Dividing by $n - 1$ (not $n$) makes the estimate unbiased.
+!ex A sample of 10 has $\Sigma x = 52$ and $\Sigma x^2 = 290$. Find unbiased estimates.
+Mean :: $\bar{x} = 5.2$
+Variance :: $\frac{1}{9}\left(290 - \frac{52^2}{10}\right) = \frac{1}{9}(19.6)$
+= $\bar{x} = 5.2$, $s^2 = 2.18$
+!end
+## Confidence intervals
+$$\bar{x} \pm z\frac{\sigma}{\sqrt{n}}$$
+|Confidence|$z$|
+|90%|1.645|
+|95%|1.96|
+|99%|2.576|
+!ex A sample of 50 has mean 32.4. The standard deviation is known to be 5. Find a 95% confidence interval for $\mu$.
+Width each side :: $1.96 \times \frac{5}{\sqrt{50}} = 1.386$
+= $(31.0, 33.8)$
+!end
+!note A 95% interval means: if you took many samples, about 95% of the intervals made this way would contain $\mu$.
+>>>
+F: $\bar{X} \sim N\!\left(\mu, \frac{\sigma^2}{n}\right)$ :: Sample mean
+F: $s^2 = \frac{1}{n - 1}\left(\Sigma x^2 - \frac{(\Sigma x)^2}{n}\right)$ :: Unbiased variance
+F: $\bar{x} \pm z\frac{\sigma}{\sqrt{n}}$ :: Confidence interval
+W: The sample mean has variance σ²/n, not σ².
+W: Divide by n − 1 for the unbiased variance.
+W: CLT needs a large sample when X is not normal.
+M: Sample mean :: Correct distribution, standardised, probability
+M: Confidence interval :: Correct z, σ/√n, interval stated
+C: [1] The variance of $\bar{X}$ for samples of size n is | σ² | *σ²/n | σ/n | nσ² | Averages vary less.
+C: [1] The central limit theorem is needed when | X is normal | *X is not normal and n is large | n is small | σ is unknown | Approximation.
+C: [1] An unbiased estimate of σ² divides by | n | *n − 1 | n + 1 | √n | Unbiased.
+C: [1] The z value for a 95% confidence interval is | 1.645 | *1.96 | 2.576 | 2 | Tables.
+C: [1] A larger sample makes a confidence interval | wider | *narrower | the same | centred elsewhere | Divide by √n.
+N: [2] $X \sim N(50, 36)$. Find the variance of $\bar{X}$ for $n = 9$. => 4 | A1 36 ÷ 9
+N: [3] $X \sim N(80, 100)$. Find $P(\bar{X} > 82)$ for $n = 25$, to 3 s.f. => 0.159 | M1 N(80, 4) | A1 1 − Φ(1)
+N: [3] A sample of 8 has $\Sigma x = 40$ and $\Sigma x^2 = 220$. Find an unbiased estimate of the variance, to 3 s.f. => 2.86 {20/7} | A1 (220 − 200)/7
+N: [3] Find the half-width of a 95% CI with σ = 4 and n = 64. => 0.98 | A1 1.96 × 0.5
+N: [3] $\bar{x} = 20$, σ = 3, n = 36. Find the upper end of a 90% CI, to 3 s.f. => 20.8 {20+1.645*0.5} | A1 20 + 0.8225
+N: [3] How large must n be so that the 95% CI half-width with σ = 10 is at most 2? => 97 | M1 1.96 × 10/√n ≤ 2 | A1 n ≥ 96.04
+
+== ma-14-1
+S: A hypothesis test uses sample evidence to decide whether a claim about a population should be rejected. This lecture sets out null and alternative hypotheses, significance levels, critical regions, tests for binomial, Poisson and normal means, and Type I and Type II errors.
+<<<
+## The language of testing
+!def Null hypothesis | $H_0$: the claim assumed true, written with an "=", e.g. $H_0: p = 0.3$.
+!def Alternative hypothesis | $H_1$: what you suspect instead. **One-tailed**: $p > 0.3$ or $p < 0.3$. **Two-tailed**: $p \ne 0.3$.
+!def Significance level | The probability of rejecting $H_0$ when it is actually true, e.g. 5%. It sets how strong the evidence must be.
+!analogy A court case: $H_0$ is "innocent". You only reject it when the evidence would be very unlikely if it were true.
+## The method
+1. State $H_0$ and $H_1$ and the significance level.
+2. Assume $H_0$ is true and find the probability of a result **at least as extreme** as the one observed (the p-value).
+3. Compare with the significance level and conclude **in context**.
+!ex A coin is suspected of favouring heads. In 20 tosses there are 15 heads. Test at the 5% level.
+Hypotheses :: $H_0: p = 0.5$, $H_1: p > 0.5$
+Under $H_0$, $X \sim B(20, 0.5)$ :: $P(X \ge 15) = 0.0207$
+Compare :: $0.0207 < 0.05$
+= Reject $H_0$: there is evidence at the 5% level that the coin favours heads
+!end
+!warn For a **two-tailed** test, compare each tail with **half** the significance level.
+## Testing a normal mean
+!ex The mean mass of bags should be 500 g, with σ = 8 g. A sample of 25 has mean 496.5 g. Test at 5% whether the mean has fallen.
+Hypotheses :: $H_0: \mu = 500$, $H_1: \mu < 500$
+Test statistic :: $z = \frac{496.5 - 500}{8/\sqrt{25}} = -2.1875$
+Critical value (one tail, 5%) :: $-1.645$
+= $-2.19 < -1.645$, so reject $H_0$: evidence the mean mass has fallen
+!end
+## Critical regions
+!def Critical region | The set of values of the test statistic that lead to rejecting $H_0$.
+!ex $X \sim \text{Po}(4)$ under $H_0$. Find the critical region for $H_1: \lambda > 4$ at 5%.
+$P(X \ge 8) = 0.0511$ :: just above 5%
+$P(X \ge 9) = 0.0214$ :: below 5%
+= Critical region $X \ge 9$
+!end
+## Errors
+|Error|What happens|Probability|
+|Type I|reject $H_0$ when it is **true**|the actual significance level|
+|Type II|accept $H_0$ when it is **false**|needs the true parameter value|
+!key For a discrete test, P(Type I error) is the actual probability of the critical region (like 0.0214 above), not the nominal 5%.
+>>>
+F: $H_0: \theta = \theta_0,\ H_1: \theta >, <, \ne \theta_0$ :: Hypotheses
+F: $z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}}$ :: Test statistic for a mean
+W: H₀ always has an equals sign.
+W: Two-tailed: halve the significance level for each tail.
+W: Conclude in context, without claiming proof.
+W: Type I = rejecting a true H₀.
+M: Hypothesis test :: Hypotheses, correct distribution, probability or statistic, comparison, conclusion in context
+C: [1] $H_0$ contains | > | < | *= | ≠ | Assumed value.
+C: [1] A Type I error is | accepting a false H₀ | *rejecting a true H₀ | a calculation mistake | using the wrong tail | Definition.
+C: [1] A 5% two-tailed test compares each tail with | 5% | *2.5% | 10% | 1% | Half each side.
+C: [1] For a one-tailed 5% normal test of $\mu < \mu_0$, the critical z is | 1.96 | *−1.645 | −1.96 | 1.645 | Lower tail.
+C: [1] A p-value of 0.03 in a 5% test means | accept H₀ | *reject H₀ | the test is invalid | change H₁ | 0.03 < 0.05.
+N: [2] Find the 5% one-tailed critical z for $H_1: \mu > \mu_0$. => 1.645 | A1 tables
+N: [3] $\bar{x} = 52$, $\mu_0 = 50$, σ = 6, n = 36. Find the test statistic z. => 2 | A1 2 ÷ 1
+N: [3] Under $H_0$, $X \sim B(10, 0.5)$. Find $P(X \ge 9)$, to 3 s.f. => 0.0107 {11/1024} | A1 11/1024
+N: [3] Under $H_0$, $X \sim \text{Po}(2)$. Find $P(X = 0)$, to 3 s.f. (P of the critical region X = 0). => 0.135 {exp(-2)} | A1 e⁻²
+N: [3] A test has critical region $X \ge 9$ for $X \sim \text{Po}(4)$, with probability 0.0214. Give P(Type I error). => 0.0214 | A1 actual size
+N: [3] $\bar{x} = 98.2$, $\mu_0 = 100$, σ = 5, n = 25. Find z, to 3 s.f. => -1.80 ~ -1.8 | A1 −1.8 ÷ 1

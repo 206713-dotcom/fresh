@@ -1,0 +1,344 @@
+== mi-3-4
+S: Given two points, you can find the exact point halfway between them and the exact distance from one to the other. This lecture, for Extended students, derives the midpoint formula from an average and the length formula from Pythagoras' theorem.
+<<<
+## Line segments
+!def Line segment | The part of a straight line between two points. The segment $AB$ starts at $A$ and ends at $B$. (A **line** goes on for ever in both directions.)
+Two questions are asked about a segment: where is its middle, and how long is it?
+## The midpoint: an average
+The midpoint is halfway along. Halfway between two numbers is their **average** (mean): add them and divide by 2. Do this for the $x$-coordinates and again for the $y$-coordinates.
+$$\text{midpoint} = \left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2}\right)$$
+!ex Find the midpoint of the segment joining $A(2, 3)$ and $B(8, 7)$.
+Average the $x$-coordinates :: $\dfrac{2 + 8}{2} = 5$
+Average the $y$-coordinates :: $\dfrac{3 + 7}{2} = 5$
+= $(5, 5)$
+!end
+!ex Find the midpoint of the segment joining $P(-4, 6)$ and $Q(1, -2)$.
+Average the $x$-coordinates :: $\dfrac{-4 + 1}{2} = -1.5$
+Average the $y$-coordinates :: $\dfrac{6 + (-2)}{2} = 2$
+= $(-1.5, 2)$
+!end
+!warn **Add** the coordinates for a midpoint. Do not subtract them. (Subtracting is for gradient and length.)
+## Working backwards from a midpoint
+If you know one end and the midpoint, the other end is the **same step again**.
+!ex $M(4, 1)$ is the midpoint of $AB$. $A$ is $(1, -3)$. Find $B$.
+From $A$ to $M$, $x$ goes from 1 to 4 :: a step of +3
+From $A$ to $M$, $y$ goes from −3 to 1 :: a step of +4
+Take the same step again from $M$ :: $(4 + 3,\ 1 + 4)$
+= $B(7, 5)$
+!end
+!tip Check: the midpoint of $(1, -3)$ and $(7, 5)$ is $\left(\frac{8}{2}, \frac{2}{2}\right) = (4, 1)$. Correct.
+## The length: Pythagoras' theorem
+Draw the segment, then draw a right-angled triangle underneath it. The horizontal side is the difference in $x$. The vertical side is the difference in $y$. The segment is the **hypotenuse**.
+!plot The segment from A(1, 2) to B(5, 5) is the hypotenuse of a triangle with sides 4 and 3. | win 0 7 0 7 | square | seg 1 2 5 5 c0 | dseg 1 2 5 2 | dseg 5 2 5 5 | right 1 2 5 2 5 5 | pt 1 2 A (1, 2) | pt 5 5 B (5, 5) | lab 3 1.5 4 | lab 5.5 3.5 3 | lab 2.6 4.1 5
+Pythagoras' theorem says $(\text{hypotenuse})^2 = 4^2 + 3^2 = 25$, so the length is $\sqrt{25} = 5$.
+In general:
+$$\text{length} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$
+!key **Subtract, square, add, square root.** Find the two differences, square each, add the squares, then take the square root.
+!ex Find the length of the segment joining $(2, 1)$ and $(8, 9)$.
+Difference in $x$ :: $8 - 2 = 6$
+Difference in $y$ :: $9 - 1 = 8$
+Square and add :: $6^2 + 8^2 = 36 + 64 = 100$
+Square root :: $\sqrt{100} = 10$
+= 10
+!end
+!ex Find the length of the segment joining $(-3, 4)$ and $(2, -1)$, correct to 3 significant figures.
+Difference in $x$ :: $2 - (-3) = 5$
+Difference in $y$ :: $-1 - 4 = -5$
+Square and add. A negative squared is positive :: $5^2 + (-5)^2 = 25 + 25 = 50$
+Square root :: $\sqrt{50} = 7.0710...$
+= 7.07
+!end
+!warn Squaring makes negatives positive, so the order of subtraction does not matter here. But $(-5)^2$ is $+25$. Never subtract the squares.
+!exam If the question says "exact", leave the answer as a surd: $\sqrt{50} = 5\sqrt{2}$. Otherwise give 3 significant figures.
+## Using length and midpoint together
+!ex $A(1, 2)$, $B(7, 2)$ and $C(4, 6)$ are the corners of a triangle. Show that it is isosceles.
+Length $AB$ :: $\sqrt{6^2 + 0^2} = 6$
+Length $AC$ :: $\sqrt{3^2 + 4^2} = \sqrt{25} = 5$
+Length $BC$ :: $\sqrt{(-3)^2 + 4^2} = \sqrt{25} = 5$
+Two sides are equal: $AC = BC = 5$.
+= The triangle is isosceles
+!end
+!ex $AB$ is a diameter of a circle, with $A(-2, 3)$ and $B(6, 9)$. Find the centre and the radius.
+The centre is the midpoint of a diameter :: $\left(\dfrac{-2 + 6}{2},\ \dfrac{3 + 9}{2}\right) = (2, 6)$
+The diameter is the length $AB$ :: $\sqrt{8^2 + 6^2} = \sqrt{100} = 10$
+The radius is half the diameter :: 5
+= Centre $(2, 6)$, radius 5
+!end
+!try Find the midpoint and the length of the segment joining (0, 0) and (6, 8). :: Midpoint (3, 4). Length √(36 + 64) = √100 = 10.
+>>>
+F: $\left(\frac{x_1 + x_2}{2},\ \frac{y_1 + y_2}{2}\right)$ :: Midpoint of the segment joining two points
+F: $\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$ :: Length of the segment joining two points
+W: Midpoint: add and halve. Length: subtract, square, add, root.
+W: $(-5)^2 = 25$. Add the squares; never subtract them.
+W: Use brackets when subtracting a negative coordinate: 2 − (−3) = 5.
+W: A midpoint is a pair of coordinates. A length is a single number.
+W: The square root is taken last, after adding.
+M: Midpoint :: Both coordinates found by adding and dividing by 2
+M: Length :: The two differences squared and added, then the square root, to 3 s.f. or exact as asked
+C: [1] What is the midpoint of $(2, 4)$ and $(6, 10)$? | $(2, 3)$ | $(8, 14)$ | *$(4, 7)$ | $(4, 6)$ | (2 + 6) ÷ 2 = 4 and (4 + 10) ÷ 2 = 7.
+C: [1] What is the length of the segment joining $(0, 0)$ and $(3, 4)$? | 7 | 12 | *5 | 25 | √(9 + 16) = √25 = 5.
+C: [1] What is the midpoint of $(-5, 2)$ and $(3, -6)$? | $(-4, 4)$ | *$(-1, -2)$ | $(-2, -4)$ | $(1, 2)$ | (−5 + 3) ÷ 2 = −1 and (2 − 6) ÷ 2 = −2.
+C: [1] $M(3, 5)$ is the midpoint of $AB$ and $A$ is $(1, 2)$. What is $B$? | $(2, 3.5)$ | $(4, 7)$ | *$(5, 8)$ | $(-1, -1)$ | From A to M is +2 and +3. Do the same again from M.
+C: [1] What is the length of the segment joining $(1, 1)$ and $(4, 5)$? | 7 | *5 | $\sqrt{7}$ | 3.5 | Differences 3 and 4: √(9 + 16) = 5.
+N: [2] Find the length of the segment joining (1, 3) and (13, 8). => 13 {sqrt(12^2+5^2)} | M1 12² + 5² = 169 | A1 13
+N: [2] Find the x-coordinate of the midpoint of (−7, 2) and (3, 10). => -2 {(-7+3)/2} | M1 (−7 + 3) ÷ 2 | A1 −2
+N: [3] Find the length of the segment joining (−2, 5) and (4, 1), correct to 3 significant figures. => 7.21 {sqrt(6^2+4^2)} | M1 6² + (−4)² = 52 | A1 √52 = 7.21
+N: [3] M(2, −1) is the midpoint of AB. A is (−3, 4). Find the y-coordinate of B. => -6 {-1-5} | M1 from A to M the y-step is −5 | A1 −1 − 5 = −6
+N: [3] AB is a diameter of a circle. A is (0, 1) and B is (6, 9). Find the radius. => 5 {sqrt(36+64)/2} | M1 AB = √(36 + 64) = 10 | A1 radius = 5
+N: [3] A triangle has corners (0, 0), (8, 0) and (8, 6). Find its perimeter. => 24 {8+6+10} | M1 sides 8 and 6, hypotenuse √100 = 10 | A1 24
+
+== mi-3-5
+S: Every straight line has an equation of the form y = mx + c, where m is the gradient and c is the y-intercept. This lecture shows how to read m and c from an equation, how to write the equation of a line from its graph, and, for Extended, how to find the equation from a gradient and a point or from two points.
+<<<
+## What m and c mean
+$$y = mx + c$$
+!def m | The **gradient**: how steep the line is.
+!def c | The **$y$-intercept**: the value of $y$ where the line crosses the $y$-axis.
+Why? Put $x = 0$ into $y = mx + c$. You get $y = c$. So the line passes through $(0, c)$. And every time $x$ goes up by 1, $y$ goes up by $m$. That is exactly what gradient means.
+!plot The line y = 2x + 1 crosses the y-axis at 1 (so c = 1) and rises 2 for each 1 across (so m = 2). | win -3 4 -3 8 | f 2x+1 | pt 0 1 (0, 1) | dseg 1 3 2 3 | dseg 2 3 2 5 | lab 1.5 2.5 1 | lab 2.3 4 2
+|Equation|Gradient $m$|$y$-intercept $c$|
+|$y = 3x + 2$|3|2|
+|$y = -2x + 5$|−2|5|
+|$y = x - 4$|1|−4|
+|$y = \frac{1}{2}x$|$\frac{1}{2}$|0|
+|$y = 7 - 3x$|−3|7|
+|$y = 6$|0|6|
+!warn Look at $y = 7 - 3x$. The gradient is the number multiplying $x$, **with its sign**: −3. It does not matter which term is written first.
+## Rearranging into the form y = mx + c
+You can only read off $m$ and $c$ when $y$ is alone on one side. If it is not, rearrange first.
+!ex Find the gradient and $y$-intercept of the line $2y = 6x - 8$.
+Divide **every** term by 2 to get $y$ alone :: $y = 3x - 4$
+= Gradient 3, $y$-intercept −4
+!end
+!ex Find the gradient and $y$-intercept of the line $3x + 2y = 12$.
+Subtract $3x$ from both sides :: $2y = -3x + 12$
+Divide every term by 2 :: $y = -\dfrac{3}{2}x + 6$
+= Gradient $-\dfrac{3}{2}$, $y$-intercept 6
+!end
+!warn In $2y = 6x - 8$ the gradient is **not** 6. Always get $y$ on its own first.
+## The equation of a line from its graph
+1. Read $c$: where the line crosses the $y$-axis.
+2. Find $m$: choose two clear points and work out rise ÷ run, with the correct sign.
+3. Write $y = mx + c$.
+!plot Find the equation of this line. | win -2 6 -2 8 | f -1.5x+6 | pt 0 6 (0, 6) | pt 4 0 (4, 0)
+!ex Find the equation of the line in the diagram.
+It crosses the $y$-axis at 6 :: $c = 6$
+From $(0, 6)$ to $(4, 0)$, $y$ changes by −6 and $x$ changes by 4 :: $m = \dfrac{-6}{4} = -\dfrac{3}{2}$
+Write the equation :: $y = -\dfrac{3}{2}x + 6$
+= $y = -\dfrac{3}{2}x + 6$
+!end
+## From a gradient and a point [E]
+If you know the gradient and one point on the line, you know $m$, and you can **find $c$ by substituting the point**.
+!ex Find the equation of the line with gradient 3 that passes through $(2, 11)$.
+The gradient is 3, so the equation is :: $y = 3x + c$
+The point $(2, 11)$ is on the line. Substitute $x = 2$, $y = 11$ :: $11 = 3(2) + c$
+Solve for $c$ :: $11 = 6 + c$, so $c = 5$
+= $y = 3x + 5$
+!end
+!key This is the method for almost every "find the equation" question: **get $m$, then substitute a point to get $c$**.
+## From two points [E]
+Two points are enough to fix a line. First find the gradient from the two points, then carry on as above.
+!ex Find the equation of the line through $(1, 2)$ and $(5, 10)$.
+Gradient :: $m = \dfrac{10 - 2}{5 - 1} = \dfrac{8}{4} = 2$
+So the equation is :: $y = 2x + c$
+Substitute either point. Use $(1, 2)$ :: $2 = 2(1) + c$, so $c = 0$
+= $y = 2x$
+!end
+!ex Find the equation of the line through $(-2, 7)$ and $(4, -5)$.
+Gradient :: $m = \dfrac{-5 - 7}{4 - (-2)} = \dfrac{-12}{6} = -2$
+So the equation is :: $y = -2x + c$
+Substitute $(4, -5)$ :: $-5 = -2(4) + c$, so $-5 = -8 + c$ and $c = 3$
+= $y = -2x + 3$
+!end
+!tip Check your equation with the **other** point: $-2(-2) + 3 = 7$. It works, so the equation is right.
+## Other forms of the equation [E]
+The same line can be written in the form $ax + by = c$ or $ax + by + c = 0$, usually with whole numbers. To change $y = -\frac{3}{2}x + 6$ into this form:
+!ex Write $y = -\dfrac{3}{2}x + 6$ in the form $ax + by = c$ with integer coefficients.
+Multiply every term by 2 to remove the fraction :: $2y = -3x + 12$
+Add $3x$ to both sides :: $3x + 2y = 12$
+= $3x + 2y = 12$
+!end
+!try Find the equation of the line with gradient −4 that passes through (1, 3). :: y = −4x + c, and 3 = −4 + c gives c = 7. So y = −4x + 7.
+>>>
+F: $y = mx + c$ :: m is the gradient, c is the y-intercept
+F: $m = \frac{y_2 - y_1}{x_2 - x_1}$ :: Gradient from two points (Extended)
+F: $c = y_1 - mx_1$ :: Find c by substituting a point (Extended)
+W: Make y the subject before reading off m and c.
+W: The gradient is the coefficient of x with its sign: in y = 7 − 3x it is −3.
+W: c is where the line crosses the y-axis, not the x-axis.
+W: After finding m from two points, substitute a point to find c. Do not guess c.
+W: An equation of a line must contain "y =" (or be a full equation). m and c alone are not an equation.
+M: Equation from a graph :: The y-intercept read correctly and the gradient from two points, written as y = mx + c
+M: Equation from a gradient and a point :: The point substituted into y = mx + c to find c
+M: Equation from two points :: The gradient calculated first, then c found, then the full equation
+C: [1] What is the gradient of the line $y = 5 - 2x$? | 5 | 2 | *−2 | −5 | The coefficient of x is −2.
+C: [1] What is the y-intercept of the line $y = 4x - 9$? | 4 | 9 | *−9 | $\frac{9}{4}$ | c = −9.
+C: [1] What is the gradient of the line $3y = 6x + 12$? | 6 | 12 | *2 | 4 | Divide by 3: y = 2x + 4.
+C: [1] A line has gradient 2 and passes through $(0, -3)$. Its equation is | $y = -3x + 2$ | *$y = 2x - 3$ | $y = 2x + 3$ | $y = 3x - 2$ | m = 2 and c = −3.
+C: [1] A line has gradient 4 and passes through $(1, 9)$. Its equation is | $y = 4x + 9$ | $y = 4x + 1$ | *$y = 4x + 5$ | $y = 9x + 4$ | 9 = 4(1) + c gives c = 5.
+N: [2] Find the gradient of the line $4x + 2y = 10$. => -2 | M1 2y = −4x + 10 | A1 y = −2x + 5, gradient −2
+N: [2] A line has gradient 5 and passes through (2, 3). Find c in $y = 5x + c$. => -7 {3-10} | M1 3 = 5(2) + c | A1 c = −7
+N: [3] A line passes through (0, 4) and (2, 10). Its equation is $y = mx + c$. Find m. => 3 {(10-4)/2} | M1 (10 − 4) ÷ (2 − 0) | A1 3
+N: [3] A line passes through (1, 5) and (3, 1). Its equation is $y = mx + c$. Find c. => 7 {5+2} | M1 m = (1 − 5) ÷ (3 − 1) = −2 | M1 5 = −2(1) + c | A1 c = 7
+N: [2] Find the y-coordinate of the point on the line $y = \frac{1}{2}x - 3$ where $x = 10$. => 2 {0.5*10-3} | M1 5 − 3 | A1 2
+N: [3] Find the x-coordinate of the point where the line through (0, 6) with gradient −3 crosses the x-axis. => 2 {6/3} | M1 y = −3x + 6 | M1 0 = −3x + 6 | A1 x = 2
+
+== mi-3-6
+S: Parallel lines never meet, because they have exactly the same steepness. This lecture uses that one fact, equal gradients, to recognise parallel lines and to find the equation of a line parallel to another through a given point.
+<<<
+## Parallel lines have equal gradients
+!def Parallel lines | Lines in the same direction that never meet, however far they are extended. They stay the same distance apart.
+!key **Parallel lines have the same gradient.** If two lines have the same gradient (and different intercepts), they are parallel.
+!plot Three parallel lines. Each has gradient 2; only the y-intercept changes. | win -4 5 -5 8 | f 2x+4 | f 2x+1 | f 2x-3 | lab -2.9 0.8 y = 2x + 4 | lab 1.4 6.3 y = 2x + 1 | lab 3.4 1.5 y = 2x − 3
+In $y = mx + c$, the $m$ controls the direction and the $c$ slides the line up or down. Changing $c$ only gives a parallel line.
+## Recognising parallel lines
+Write each equation in the form $y = mx + c$ and compare the gradients.
+!ex Which of these lines are parallel? A: $y = 3x + 1$. B: $y = 5 - 3x$. C: $2y = 6x - 4$. D: $y - 3x = 7$.
+A is already in the right form :: gradient 3
+B: the coefficient of $x$ is −3 :: gradient −3
+C: divide by 2 to get $y = 3x - 2$ :: gradient 3
+D: add $3x$ to get $y = 3x + 7$ :: gradient 3
+= A, C and D are parallel. B is not.
+!end
+!warn Compare gradients only after $y$ is the subject. In $2y = 6x - 4$ the gradient is 3, not 6.
+## A parallel line through a point
+The new line copies the gradient of the old one. Its intercept is found by substituting the point.
+!ex Find the equation of the line parallel to $y = 2x + 5$ that passes through $(3, 1)$.
+Parallel, so the gradient is the same :: $m = 2$
+The new line is :: $y = 2x + c$
+Substitute the point $(3, 1)$ :: $1 = 2(3) + c$
+Solve :: $c = 1 - 6 = -5$
+= $y = 2x - 5$
+!end
+!ex Find the equation of the line parallel to $x + 2y = 6$ that passes through $(4, 3)$.
+First find the gradient. Make $y$ the subject :: $2y = -x + 6$, so $y = -\dfrac{1}{2}x + 3$
+The gradient is :: $-\dfrac{1}{2}$
+The new line is :: $y = -\dfrac{1}{2}x + c$
+Substitute $(4, 3)$ :: $3 = -\dfrac{1}{2}(4) + c$, so $3 = -2 + c$
+Solve :: $c = 5$
+= $y = -\dfrac{1}{2}x + 5$
+!end
+## Lines parallel to the axes
+- A line parallel to the **$x$-axis** is horizontal: its equation is $y = \text{a number}$, and its gradient is 0.
+- A line parallel to the **$y$-axis** is vertical: its equation is $x = \text{a number}$.
+!ex Write down the equation of the line parallel to the $x$-axis that passes through $(4, -3)$.
+Parallel to the $x$-axis means horizontal: every point has the same $y$-coordinate.
+The point has $y = -3$.
+= $y = -3$
+!end
+## Using parallel lines in shapes
+Opposite sides of a parallelogram are parallel, so they have equal gradients. You can use gradients to test a shape.
+!ex $A(0, 0)$, $B(4, 2)$, $C(6, 7)$ and $D(2, 5)$. Show that $AB$ is parallel to $DC$.
+Gradient of $AB$ :: $\dfrac{2 - 0}{4 - 0} = \dfrac{1}{2}$
+Gradient of $DC$ :: $\dfrac{7 - 5}{6 - 2} = \dfrac{2}{4} = \dfrac{1}{2}$
+The gradients are equal.
+= $AB$ is parallel to $DC$
+!end
+!exam "Show that" means you must write both gradients and then **state the conclusion** in words. The final sentence earns a mark.
+!try Find the equation of the line parallel to y = −3x + 2 that passes through (0, 7). :: Same gradient, −3, and the point (0, 7) is the y-intercept. So y = −3x + 7.
+>>>
+F: $m_1 = m_2$ :: Parallel lines have equal gradients
+F: $y = mx + c$ :: Keep m, find the new c by substituting the point
+W: Make y the subject before comparing gradients.
+W: Parallel lines have the same gradient but different y-intercepts.
+W: A parallel line keeps m and changes c. Do not keep c.
+W: Horizontal lines are y = k; vertical lines are x = k.
+M: Parallel line through a point :: The same gradient stated, the point substituted to find c, and the full equation
+M: Show that two lines are parallel :: Both gradients calculated and a statement that they are equal
+C: [1] Which line is parallel to $y = 4x - 1$? | $y = -4x + 1$ | $y = \frac{1}{4}x - 1$ | *$y = 4x + 6$ | $y = x - 4$ | It has the same gradient, 4.
+C: [1] Which line is parallel to $y = 2x + 3$? | $2y = x + 3$ | *$2y = 4x - 1$ | $y = 3x + 2$ | $y + 2x = 3$ | Divide by 2: y = 2x − 0.5, gradient 2.
+C: [1] A line is parallel to $y = 5x + 2$ and passes through $(0, -4)$. Its equation is | $y = -4x + 2$ | $y = 5x + 4$ | *$y = 5x - 4$ | $y = -5x - 4$ | Gradient 5 and y-intercept −4.
+C: [1] The line parallel to the y-axis through $(3, 8)$ is | $y = 8$ | $y = 3$ | *$x = 3$ | $x = 8$ | It is vertical, so every point has x = 3.
+C: [1] Two lines have gradients 3 and 3 and y-intercepts 1 and 5. They | cross at one point | are the same line | *are parallel | are perpendicular | Equal gradients and different intercepts.
+N: [2] A line parallel to $y = 3x + 7$ passes through (2, 1). Its equation is $y = 3x + c$. Find c. => -5 {1-6} | M1 1 = 3(2) + c | A1 c = −5
+N: [2] A line parallel to $y = -2x + 1$ passes through (−1, 4). Its equation is $y = mx + c$. Find c. => 2 {4-2} | M1 m = −2: 4 = −2(−1) + c | A1 c = 2
+N: [2] The lines $y = kx + 2$ and $2y = 10x - 3$ are parallel. Find k. => 5 | M1 second line: y = 5x − 1.5 | A1 k = 5
+N: [3] A line parallel to $3x + y = 4$ passes through (2, 5). Find its y-intercept. => 11 {5+6} | M1 gradient −3 | M1 5 = −3(2) + c | A1 c = 11
+N: [2] A is (1, 2) and B is (4, 8). A line parallel to AB has gradient m. Find m. => 2 {(8-2)/(4-1)} | M1 (8 − 2) ÷ (4 − 1) | A1 2
+N: [3] A line parallel to $y = \frac{1}{2}x + 1$ passes through (6, 0). Find its y-intercept. => -3 {0-3} | M1 y = ½x + c | M1 0 = 3 + c | A1 c = −3
+
+== mi-3-7
+S: Perpendicular lines meet at a right angle, and their gradients are linked: multiply them and you always get −1. This lecture, for Extended students, explains the rule, uses it to find perpendicular lines, and builds the perpendicular bisector of a line segment.
+<<<
+## Perpendicular lines
+!def Perpendicular lines | Lines that cross at a right angle (90°).
+Take a line with gradient 2: it goes 1 across and 2 up. Turn it through 90° and it goes 2 across and 1 **down**: its gradient is $-\frac{1}{2}$. The numbers have swapped places, and the sign has changed.
+!plot The lines y = 2x and y = −½x are perpendicular. Turning the triangle through 90° swaps its rise and its run. | win -4 4 -4 4 | square | f 2x | f -x/2 | right 2 4 0 0 4 -2 | dseg 0 0 1 0 | dseg 1 0 1 2 | dseg 0 0 2 0 | dseg 2 0 2 -1
+!key **The gradients of perpendicular lines multiply to give −1:** $m_1 \times m_2 = -1$. To find a perpendicular gradient, take the **negative reciprocal**: turn the fraction upside down **and** change the sign.
+|Gradient of a line|Gradient of a perpendicular line|Check|
+|2|$-\frac{1}{2}$|$2 \times -\frac{1}{2} = -1$|
+|$-3$|$\frac{1}{3}$|$-3 \times \frac{1}{3} = -1$|
+|$\frac{2}{5}$|$-\frac{5}{2}$|$\frac{2}{5} \times -\frac{5}{2} = -1$|
+|$-\frac{3}{4}$|$\frac{4}{3}$|$-\frac{3}{4} \times \frac{4}{3} = -1$|
+|1|−1|$1 \times -1 = -1$|
+!warn Do **both** things: flip and change the sign. The perpendicular gradient to 2 is not $\frac{1}{2}$ and not −2. It is $-\frac{1}{2}$.
+A horizontal line (gradient 0) is perpendicular to a vertical line (no gradient). This pair is the one case the rule cannot be used for.
+## Testing whether two lines are perpendicular
+!ex Are the lines $y = \frac{2}{3}x + 1$ and $2y + 3x = 8$ perpendicular?
+Gradient of the first line :: $\dfrac{2}{3}$
+Make $y$ the subject of the second: $2y = -3x + 8$ :: $y = -\dfrac{3}{2}x + 4$, gradient $-\dfrac{3}{2}$
+Multiply the gradients :: $\dfrac{2}{3} \times -\dfrac{3}{2} = -1$
+= Yes, the product is −1, so the lines are perpendicular
+!end
+## A perpendicular line through a point
+The method is the same as for a parallel line, with one extra step at the start.
+1. Find the gradient of the given line.
+2. Take the negative reciprocal. That is $m$ for the new line.
+3. Substitute the point to find $c$.
+!ex Find the equation of the line perpendicular to $y = 2x + 1$ that passes through $(4, 3)$.
+Gradient of the given line :: 2
+Perpendicular gradient :: $-\dfrac{1}{2}$
+The new line is :: $y = -\dfrac{1}{2}x + c$
+Substitute $(4, 3)$ :: $3 = -\dfrac{1}{2}(4) + c$, so $3 = -2 + c$
+Solve :: $c = 5$
+= $y = -\dfrac{1}{2}x + 5$
+!end
+!ex Find the equation of the line perpendicular to $3x + 4y = 8$ that passes through $(6, 1)$.
+Make $y$ the subject: $4y = -3x + 8$ :: $y = -\dfrac{3}{4}x + 2$
+Gradient of the given line :: $-\dfrac{3}{4}$
+Perpendicular gradient: flip and change the sign :: $\dfrac{4}{3}$
+Substitute $(6, 1)$ into $y = \dfrac{4}{3}x + c$ :: $1 = \dfrac{4}{3}(6) + c = 8 + c$
+Solve :: $c = -7$
+= $y = \dfrac{4}{3}x - 7$
+!end
+## The perpendicular bisector
+!def Perpendicular bisector | The line that cuts a line segment exactly in half **and** crosses it at a right angle.
+Every point on the perpendicular bisector of $AB$ is the same distance from $A$ as from $B$.
+To find its equation you need two things: a **point** on it and its **gradient**.
+- The point is the **midpoint** of $AB$ (because it bisects).
+- The gradient is the **negative reciprocal** of the gradient of $AB$ (because it is perpendicular).
+!plot The perpendicular bisector of AB passes through the midpoint M at a right angle. | win -1 9 -1 9 | square | seg 1 2 7 6 c0 | f -1.5x+10 dash c1 | pt 1 2 A (1, 2) | pt 7 6 B (7, 6) | pt 4 4 M (4, 4) | right 7 6 4 4 2 7
+!ex Find the equation of the perpendicular bisector of the segment joining $A(1, 2)$ and $B(7, 6)$.
+Midpoint of $AB$ :: $\left(\dfrac{1 + 7}{2},\ \dfrac{2 + 6}{2}\right) = (4, 4)$
+Gradient of $AB$ :: $\dfrac{6 - 2}{7 - 1} = \dfrac{4}{6} = \dfrac{2}{3}$
+Perpendicular gradient :: $-\dfrac{3}{2}$
+The bisector is :: $y = -\dfrac{3}{2}x + c$
+Substitute the midpoint $(4, 4)$ :: $4 = -\dfrac{3}{2}(4) + c = -6 + c$
+Solve :: $c = 10$
+= $y = -\dfrac{3}{2}x + 10$
+!end
+!exam A perpendicular bisector question is three small questions in one: midpoint, gradient, equation. Write each result down as you find it; each one earns marks.
+!try A line has gradient −4. What is the gradient of a line perpendicular to it? :: Flip and change the sign: 1/4.
+>>>
+F: $m_1 \times m_2 = -1$ :: The gradients of perpendicular lines
+F: $m_2 = -\frac{1}{m_1}$ :: The perpendicular gradient is the negative reciprocal
+F: $\text{perpendicular bisector: through the midpoint, gradient } -\frac{1}{m}$ :: Where m is the gradient of the segment
+W: Flip the fraction and change the sign. Doing only one of them is wrong.
+W: Make y the subject before reading the gradient.
+W: The perpendicular bisector passes through the midpoint, not through an end of the segment.
+W: Parallel: same gradient. Perpendicular: negative reciprocal. Do not mix them up.
+W: Substitute the given point (or the midpoint) to find c. Do not reuse the old c.
+M: Perpendicular gradient :: The negative reciprocal of the original gradient
+M: Perpendicular line through a point :: The perpendicular gradient, the point substituted to find c, then the equation
+M: Perpendicular bisector :: The midpoint, the gradient of the segment, its negative reciprocal, and the final equation
+C: [1] A line has gradient 5. What is the gradient of a perpendicular line? | −5 | $\frac{1}{5}$ | *$-\frac{1}{5}$ | 5 | Flip and change the sign.
+C: [1] A line has gradient $-\frac{2}{3}$. What is the gradient of a perpendicular line? | $\frac{2}{3}$ | $-\frac{3}{2}$ | *$\frac{3}{2}$ | $-\frac{2}{3}$ | The negative reciprocal of −2/3 is 3/2.
+C: [1] Which line is perpendicular to $y = 4x + 1$? | $y = 4x - 1$ | $y = -4x + 1$ | *$y = -\frac{1}{4}x + 3$ | $y = \frac{1}{4}x + 3$ | 4 × (−1/4) = −1.
+C: [1] Two lines have gradients $\frac{3}{4}$ and $-\frac{4}{3}$. They are | parallel | *perpendicular | the same line | neither parallel nor perpendicular | The product of the gradients is −1.
+C: [1] The perpendicular bisector of $AB$ passes through | $A$ | $B$ | *the midpoint of $AB$ | the origin | "Bisector" means it cuts the segment in half.
+N: [2] A line is perpendicular to $y = 2x - 5$ and passes through (0, 3). Its equation is $y = mx + c$. Find m. => -0.5 ~ -1/2 {-1/2} | M1 negative reciprocal of 2 | A1 −1/2
+N: [3] A line is perpendicular to $y = -\frac{1}{3}x + 2$ and passes through (1, 5). Its equation is $y = mx + c$. Find c. => 2 {5-3} | M1 m = 3 | M1 5 = 3(1) + c | A1 c = 2
+N: [3] A is (0, 0) and B is (4, 2). Find the gradient of a line perpendicular to AB. => -2 {-1/(2/4)} | M1 gradient of AB = 1/2 | A1 −2
+N: [4] The perpendicular bisector of the segment joining (0, 2) and (4, 10) is $y = mx + c$. Find c. => 7 {6+1} | M1 midpoint (2, 6); gradient of the segment 2 | M1 perpendicular gradient −1/2 | A1 6 = −1 + c, so c = 7
+N: [2] The lines $y = 3x + 1$ and $y = kx - 2$ are perpendicular. Find k. Give your answer as a fraction or decimal correct to 3 significant figures. => -1/3 ~ -0.333 {-1/3} | M1 3k = −1 | A1 k = −1/3
+N: [3] A line perpendicular to $2x + y = 7$ passes through (4, 1). Find its y-intercept. => -1 {1-2} | M1 given gradient −2, perpendicular gradient 1/2 | M1 1 = ½(4) + c | A1 c = −1

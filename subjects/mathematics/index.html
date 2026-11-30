@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="../../gis-points.css?v=3">
+<script src="../../gis-points.js?v=5"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fresh Mathematics | Fresh</title>
+<link rel="stylesheet" href="fonts.css?v=m2">
+<link rel="stylesheet" href="katex/katex.min.css?v=m2">
+<link rel="stylesheet" href="app.css?v=m2">
+<link rel="stylesheet" href="math.css?v=m2">
+<script>
+/* The entrance film plays when you open Mathematics from Fresh (#enter), or on the first visit of a session with no address. */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('mq.intro'); } catch (e) {}
+  if (!still && (h === 'enter' || (!h && !seen))) document.documentElement.classList.add('intro'); })();
+</script>
+<link rel="stylesheet" href="../science-loading.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=1">
+</head>
+<body>
+
+<nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Fresh Mathematics</a>
+</nav>
+<div class="science-loading" id="science-loading" data-subject="Mathematics">
+  <div>
+    <span class="science-spinner" aria-hidden="true"></span>
+    <h1>Opening Mathematics</h1>
+    <p role="status">Loading lessons and study tools…</p>
+    <div class="science-loading-actions" hidden>
+      <button type="button">Try again</button>
+      <a href="../../">Back to Fresh</a>
+    </div>
+  </div>
+</div>
+<noscript><style>#science-loading { display: none; }</style><p>Enable JavaScript to use Mathematics. <a href="../../">Back to Fresh</a></p></noscript>
+<script src="../science-loading.js?v=1"></script>
+<div id="intro" aria-hidden="true"><div id="introSky"></div><canvas id="introGL"></canvas><p id="introCap"><b></b><span></span></p><div id="introFlash"></div><button type="button" id="introSkip" tabindex="-1">Skip</button></div>
+<canvas id="air" aria-hidden="true"></canvas>
+
+<section class="start" id="start" aria-label="Mathematics home">
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#start">Fresh Mathematics</a>
+</nav>
+ <div class="hero">
+  <canvas id="orb" role="img" aria-label="A turning surface drawn as a cloud of dots, one dot for each point that fits an equation. Drag to turn it."></canvas>
+  <div class="start-top">
+    <span class="made-by">Made by <b>Semin Cheon</b></span>
+    <span class="grow" style="flex:1"></span>
+    <a class="tool on-sky" href="#record">Tracker</a>
+    <a class="tool on-sky" href="#maths">Lectures</a>
+    <a class="tool on-sky" href="#practice">Practice</a>
+    <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+  </div>
+  <div class="start-main">
+    <div class="start-copy">
+      <p class="eyebrow">Mathematics · from IGCSE to A Level</p>
+      <h1>Understand maths from the first step up.</h1>
+      <p class="lede">Every idea from zero. Every step explained. Practice that never runs out.</p>
+      <nav class="stage-pick" id="stagePick" aria-label="Choose your stage"></nav>
+      <div class="start-cta">
+        <a class="btn" href="#maths">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#level-test">Level Test</a>
+        <a class="btn ghost" href="#practice">Practice</a>
+      </div>
+    </div>
+  </div>
+  <div class="start-foot">
+    <details class="live-note">
+      <summary>Live model: what you are looking at</summary>
+      <div>
+        <p>An equation, drawn live. Each of the <span id="orbN">14,000</span> dots is one point (x, y, z) that fits the equation named on the right. Put enough points together and you see the shape the equation describes. That is what a graph is: every point that makes the equation true.</p>
+        <p>Colour shows a sign: blue where the height (or the side of the shape) is positive, orange where it is negative. Drag to turn the shape. Pick another one and the same dots move to their new places.</p>
+        <p>Honest caveats: the dots are a sample, so the real surface is smooth and has no gaps. The shapes are scaled to fit the screen, and the Lorenz attractor is a path worked out step by step, so it is close to the true curve but not exact. The turning is only the camera.</p>
+      </div>
+    </details>
+    <div class="orb-ctl">
+      <p class="orb-name" id="orbName" aria-live="polite"></p>
+      <div class="orb-chips" id="orbChips" role="group" aria-label="Choose a shape"></div>
+      <p class="orb-key"><span><i style="background:#093c99"></i>positive</span><span><i style="background:#ed6e0f"></i>negative</span><span>drag to turn</span></p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#start" data-jump="homeMore">Try a live model and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+ </div>
+ <div class="home-more" id="homeMore"></div>
+</section>
+
+<header class="bar" id="bar" hidden>
+  <nav class="tabs" id="tabs" aria-label="Stages"></nav>
+  <span class="grow"></span>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    <input id="q" type="search" placeholder="Search lectures and concepts" autocomplete="off" aria-label="Search lectures and concepts">
+    <div class="results" id="results" hidden></div>
+  </div>
+  <a class="tool" href="#practice" data-tool="practice" title="Practice" aria-label="Practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.500L16.500 4a2.100 2.100 0 0 1 3 3L8 18.500z"/><path d="M14.500 6l3 3"/></svg><span>Practice</span></a>
+  <a class="tool" href="#simulations" data-tool="simulations" title="Simulations" aria-label="Simulations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.500 20V4M3.500 20h17"/><path d="M5.500 16c4 0 5-10 8-10s3 9 7 9"/></svg><span>Simulations</span></a>
+  <a class="tool" href="#record" data-tool="record" title="Your record" aria-label="Your record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg><span>Record</span></a>
+  <a class="tool" href="#formulas" data-tool="formulas" title="Formula sheet" aria-label="Formula sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5H8l5 7-5 7h9"/></svg><span>Formulas</span></a>
+  <a class="tool" href="#definitions" data-tool="definitions" title="Definitions" aria-label="Definitions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h4"/></svg><span>Definitions</span></a>
+  <button class="icon-btn snd" type="button" aria-pressed="false" aria-label="Sound" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg></button>
+</header>
+
+<main id="view" tabindex="-1" hidden></main>
+
+<script defer src="js/hero.js?v=m2"></script>
+<script defer src="js/intro.js?v=m2"></script>
+<script defer src="katex/katex.min.js?v=m2"></script>
+<script defer src="js/mx.js?v=m2"></script>
+<script defer src="js/parse.js?v=m2"></script>
+<script defer src="js/widgets.js?v=m2"></script>
+<script defer src="js/figs.js?v=m2"></script>
+<script defer src="js/practice.js?v=m2"></script>
+<script defer src="js/gen-igcse.js?v=m2"></script>
+<script defer src="js/gen-igcse-n2.js?v=m2"></script>
+<script defer src="js/gen-igcse-alg.js?v=m2"></script>
+<script defer src="js/gen-igcse-geo.js?v=m2"></script>
+<script defer src="js/gen-igcse-stat.js?v=m2"></script>
+<script defer src="js/gen-as.js?v=m2"></script>
+<script defer src="js/gen-a2.js?v=m2"></script>
+<script defer src="js/app.js?v=m2"></script>
+<script defer src="js/record.js?v=m2"></script>
+<script defer src="js/leveltest.js?v=m2"></script>
+</body>
+</html>

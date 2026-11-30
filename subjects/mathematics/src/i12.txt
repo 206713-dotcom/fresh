@@ -1,0 +1,299 @@
+== mi-2-11
+S: To sketch a graph is to draw its shape and mark its key points, without plotting it accurately. This lecture gives the shape of each type of graph you must recognise, and shows how to find the key points: where it crosses the axes, and for a quadratic its turning point and line of symmetry.
+<<<
+## Sketch or plot?
+!def Sketch | A quick drawing, without a scale, that shows the **correct shape** of a graph and its **important points**: where it crosses the axes, and any turning points.
+A sketch is judged on three things: the shape, the position (which way up, which side of the axes), and the labelled key points. It does not need graph paper.
+## Straight lines
+$y = mx + c$ is always a straight line. $m$ is the gradient and $c$ is where it crosses the $y$-axis.
+!plot Four straight lines: positive gradient, negative gradient, horizontal and vertical. | win -5 5 -5 5 | square | f x+1 | f -2x+2 | hline -3 solid c2 | vline 4 solid c3 | lab -3.2 -1.3 y = x + 1 | lab -2.6 4.4 y = −2x + 2 | lab -1.5 -3.5 y = −3 | lab 3.1 3 x = 4
+- Positive $m$: the line goes **up** from left to right. Negative $m$: it goes **down**.
+- $y = c$ is a **horizontal** line. $x = c$ is a **vertical** line.
+!ex Sketch $y = 2x - 4$, showing where it crosses the axes.
+It crosses the $y$-axis where $x = 0$ :: $y = -4$, the point $(0, -4)$
+It crosses the $x$-axis where $y = 0$ :: $0 = 2x - 4$, so $x = 2$, the point $(2, 0)$
+The gradient is positive, so the line slopes upwards through these two points.
+= A rising line through $(0, -4)$ and $(2, 0)$
+!end
+!key To find where **any** graph crosses the $y$-axis, put $x = 0$. To find where it crosses the $x$-axis, put $y = 0$ and solve.
+## Quadratics
+$y = ax^2 + bx + c$ is a parabola.
+!plot A positive quadratic (blue) is U-shaped and has a minimum point. A negative quadratic (orange) is ∩-shaped and has a maximum point. | win -4 6 -6 8 | f x^2-2x-3 | f -x^2+2x+5 | pt 1 -4 minimum | pt 1 6 maximum
+|If $a$ is|Shape|Turning point|
+|positive|U|a **minimum** (lowest point)|
+|negative|∩|a **maximum** (highest point)|
+!def Turning point (vertex) | The point where a curve stops going down and starts going up, or the other way round.
+!def Roots | The $x$-values where the graph crosses the $x$-axis: the solutions of $ax^2 + bx + c = 0$.
+!key A parabola is symmetrical. Its **line of symmetry** is the vertical line halfway between the two roots, and the turning point lies on it.
+!ex Sketch $y = x^2 - 2x - 8$, showing the points where it crosses the axes and its turning point.
+$a = 1$ is positive, so the shape is :: U
+$y$-intercept: put $x = 0$ :: $y = -8$
+Roots: solve $x^2 - 2x - 8 = 0$ by factorising :: $(x - 4)(x + 2) = 0$, so $x = 4$ or $x = -2$
+Line of symmetry: halfway between −2 and 4 :: $x = \dfrac{-2 + 4}{2} = 1$
+Turning point: put $x = 1$ into the equation :: $y = 1 - 2 - 8 = -9$, the point $(1, -9)$
+= A U-shaped curve through $(-2, 0)$, $(4, 0)$ and $(0, -8)$, with minimum $(1, -9)$
+!end
+!ext Extended: completing the square gives the turning point directly. $y = (x - p)^2 + q$ has its turning point at $(p, q)$. Here $x^2 - 2x - 8 = (x - 1)^2 - 9$, so the minimum is $(1, -9)$. Notice the sign: the bracket has $-1$ but the $x$-coordinate is $+1$.
+## Cubics [E]
+$y = ax^3 + bx^2 + cx + d$ is a cubic. It can cross the $x$-axis up to three times and can have two turning points.
+!plot A positive cubic (blue) starts low on the left and ends high on the right. A negative cubic (orange) starts high and ends low. | win -3 3 -6 6 | f x^3-3x | f -x^3+3x+1 c1
+- Positive $x^3$ term: starts at the **bottom left**, ends at the **top right**.
+- Negative $x^3$ term: starts at the **top left**, ends at the **bottom right**.
+- A cubic in factorised form shows its roots at once: $y = (x + 2)(x - 1)(x - 3)$ crosses the $x$-axis at −2, 1 and 3.
+!ex Sketch $y = x(x - 2)(x + 3)$.
+Roots: each factor can be 0 :: $x = 0$, $x = 2$, $x = -3$
+$y$-intercept: put $x = 0$ :: $y = 0$
+Multiplying out would give $+x^3$, so the curve starts bottom left and ends top right.
+= An S-shaped curve rising from the bottom left, crossing the x-axis at −3, 0 and 2
+!end
+## Reciprocal and exponential graphs [E]
+!plot y = 1/x (blue) has two branches. y = 2^x (orange) grows faster and faster and passes through (0, 1). | win -4 4 -5 6 | f 1/x from -4 to -0.18 | f 1/x from 0.18 to 4 c0 | f 2^x c1 | pt 0 1
+**Reciprocal**, $y = \dfrac{a}{x}$: two branches, in opposite quarters of the grid. For positive $a$ they are in the top-right and bottom-left quarters. The curve gets closer and closer to both axes but never touches them.
+!def Asymptote | A line that a curve gets closer and closer to but never reaches. For $y = \frac{a}{x}$ the asymptotes are the $x$-axis and the $y$-axis.
+**Exponential**, $y = a^x$ with $a > 1$: always above the $x$-axis, passes through $(0, 1)$ because $a^0 = 1$, and rises faster and faster. The $x$-axis is an asymptote on the left. If $0 < a < 1$, as in $y = \left(\frac{1}{2}\right)^x$, the curve falls from left to right instead.
+## Recognising a graph from its equation
+|Equation contains|Type|Sketch|
+|$x$ only (no powers)|linear|straight line|
+|$x^2$ as the highest power|quadratic|U or ∩|
+|$x^3$ as the highest power|cubic|S-shape|
+|$x$ on the bottom of a fraction|reciprocal|two branches|
+|$x$ as a power|exponential|rises or falls ever faster, never crosses the x-axis|
+!try Where does $y = x^2 - 6x + 5$ cross the x-axis, and what is its line of symmetry? :: (x − 1)(x − 5) = 0, so it crosses at 1 and 5. The line of symmetry is halfway between: x = 3.
+>>>
+F: $y = mx + c$ :: A straight line with gradient m and y-intercept c
+F: $x = \frac{r_1 + r_2}{2}$ :: Line of symmetry of a quadratic with roots r₁ and r₂
+F: $y = (x - p)^2 + q$ :: A quadratic with turning point (p, q) (Extended)
+W: Put x = 0 for the y-intercept and y = 0 for the x-intercepts. Do not swap them.
+W: A sketch still needs its key points labelled with their values.
+W: A negative x² term gives an upside-down parabola with a maximum.
+W: $y = (x - 3)^2 + 2$ has its turning point at (3, 2), not (−3, 2).
+W: Reciprocal and exponential curves approach the axis but must not touch or cross it.
+M: Sketch a quadratic :: Correct way up, the axis intercepts labelled, and the turning point where asked
+M: Find a turning point :: The x-coordinate midway between the roots (or from completing the square), then substituted to find y
+M: Sketch a cubic or reciprocal :: The correct overall shape and the correct intercepts or asymptotes
+C: [1] Which equation gives a U-shaped graph? | $y = 3x - 2$ | $y = 5 - x^2$ | *$y = x^2 + 4x$ | $y = x^3$ | A quadratic with a positive x² term is U-shaped.
+C: [1] Where does $y = 3x - 12$ cross the x-axis? | (0, −12) | (0, 4) | *(4, 0) | (−12, 0) | Put y = 0: 3x = 12, so x = 4.
+C: [1] The graph of $y = x^2 - 8x + 12$ crosses the x-axis at 2 and 6. What is its line of symmetry? | $x = 2$ | $x = 8$ | *$x = 4$ | $y = 4$ | Halfway between 2 and 6 is 4.
+C: [1] What is the turning point of $y = (x - 5)^2 + 3$? | (−5, 3) | *(5, 3) | (5, −3) | (3, 5) | The smallest value, 3, happens when x − 5 = 0.
+C: [1] Which graph never crosses the x-axis? | $y = x^3$ | $y = x^2 - 1$ | *$y = 2^x$ | $y = 2x$ | A power of 2 is always positive.
+N: [1] Write down the y-coordinate of the point where $y = x^2 - 3x - 10$ crosses the y-axis. => -10 | A1 put x = 0: y = −10
+N: [3] The graph of $y = x^2 - 4x - 12$ crosses the x-axis at two points. Find the x-coordinate of the one on the right. => 6 | M1 (x − 6)(x + 2) = 0 | A1 x = 6 or −2; the right-hand one is 6
+N: [3] Find the y-coordinate of the turning point of $y = x^2 - 4x - 12$. => -16 {2^2-4*2-12} | M1 line of symmetry x = 2 | A1 y = 4 − 8 − 12 = −16
+N: [3] Find the maximum value of $y = 7 + 6x - x^2$. => 16 {7+6*3-9} | M1 roots 7 and −1, so the line of symmetry is x = 3 | A1 y = 7 + 18 − 9 = 16
+N: [2] How many times does the graph of $y = (x + 1)(x - 2)(x - 5)$ cross the x-axis? => 3 | M1 roots −1, 2 and 5 | A1 3 times
+N: [2] The graph of $y = 3^x$ crosses the y-axis at (0, k). Find k. => 1 {3^0} | A1 3⁰ = 1
+
+== mi-2-12
+S: Differentiation is a quick way to find the gradient of a curve at any point, without drawing a tangent. This lecture, for Extended students, explains what the derivative is, gives the rule for powers of x, and uses it to find gradients, tangents and turning points.
+<<<
+## The gradient of a curve keeps changing
+A straight line has one gradient. A curve does not: it is steep in some places and flat in others. In the last lectures you found the gradient at a point by drawing a tangent, which is slow and not exact.
+!def Derivative | A formula that gives the gradient of a curve at any value of $x$. It is written $\dfrac{dy}{dx}$ (say "dee y by dee x"). Finding it is called **differentiating**.
+!analogy Think of a hill. The equation of the curve tells you the height at each place. The derivative tells you the steepness at each place.
+For $y = x^2$, the gradient at $x = 1$ is 2, at $x = 2$ it is 4, at $x = 3$ it is 6. The pattern is "double $x$". So the derivative of $x^2$ is $2x$.
+## The power rule
+!key To differentiate $ax^n$: **multiply by the power, then take 1 off the power.**
+$$y = ax^n \quad \Rightarrow \quad \frac{dy}{dx} = anx^{n-1}$$
+|$y$|Multiply by the power, reduce the power by 1|$\dfrac{dy}{dx}$|
+|$x^2$|$2 \times x^{1}$|$2x$|
+|$x^3$|$3 \times x^{2}$|$3x^2$|
+|$5x^4$|$5 \times 4 \times x^{3}$|$20x^3$|
+|$7x$|$7 \times 1 \times x^{0}$|$7$|
+|$9$|a constant has no slope|$0$|
+Two special cases are worth learning as facts.
+- $y = 7x$ is a straight line with gradient 7, so its derivative is **7**. A term in $x$ becomes just its coefficient.
+- $y = 9$ is a horizontal line with gradient 0, so its derivative is **0**. A number on its own **disappears**.
+## Differentiating term by term
+Differentiate each term separately and keep the + and − signs.
+!ex Differentiate $y = 4x^3 - 5x^2 + 6x - 2$.
+$4x^3$: multiply by 3, power becomes 2 :: $12x^2$
+$-5x^2$: multiply by 2, power becomes 1 :: $-10x$
+$6x$: just the coefficient :: $6$
+$-2$: a constant disappears :: $0$
+= $\dfrac{dy}{dx} = 12x^2 - 10x + 6$
+!end
+!warn You must **expand brackets first**. To differentiate $y = (x + 3)(x - 1)$, write it as $y = x^2 + 2x - 3$, then $\frac{dy}{dx} = 2x + 2$. You cannot differentiate each bracket separately.
+## Finding the gradient at a point
+The derivative is a formula. To get the gradient at a particular point, **substitute the $x$-coordinate** into it.
+!ex Find the gradient of the curve $y = x^3 - 4x + 1$ at the point where $x = 2$.
+Differentiate :: $\dfrac{dy}{dx} = 3x^2 - 4$
+Substitute $x = 2$ :: $3(2)^2 - 4 = 12 - 4$
+= The gradient is 8
+!end
+!ex Find the coordinates of the point on $y = x^2 - 6x + 4$ where the gradient is 2.
+Differentiate :: $\dfrac{dy}{dx} = 2x - 6$
+Set the derivative equal to the gradient wanted :: $2x - 6 = 2$
+Solve :: $x = 4$
+Find $y$ from the **original** equation :: $y = 16 - 24 + 4 = -4$
+= The point $(4, -4)$
+!end
+!warn Use $\frac{dy}{dx}$ for gradients. Use the original equation $y = ...$ for $y$-coordinates. Mixing them up is the most common error.
+## The equation of a tangent
+The tangent at a point is a straight line with the same gradient as the curve there.
+!ex Find the equation of the tangent to $y = x^2 + 3x$ at the point where $x = 1$.
+Find the point: put $x = 1$ into the curve :: $y = 1 + 3 = 4$, the point $(1, 4)$
+Differentiate :: $\dfrac{dy}{dx} = 2x + 3$
+Gradient at $x = 1$ :: $2(1) + 3 = 5$
+A line with gradient 5 has the form :: $y = 5x + c$
+It passes through $(1, 4)$ :: $4 = 5(1) + c$, so $c = -1$
+= $y = 5x - 1$
+!end
+## Stationary points
+!def Stationary point (turning point) | A point on a curve where the gradient is zero. The tangent there is horizontal. It is a **maximum** (top of a hill) or a **minimum** (bottom of a valley).
+!key At a stationary point, $\dfrac{dy}{dx} = 0$. To find stationary points: differentiate, set the derivative equal to 0, and solve.
+!plot The curve y = x³ − 3x has a maximum at (−1, 2) and a minimum at (1, −2). The tangents there are horizontal. | win -3 3 -4 4 | f x^3-3x | pt -1 2 maximum | pt 1 -2 minimum | seg -1.8 2 -0.2 2 c1 | seg 0.2 -2 1.8 -2 c1
+!ex Find the stationary points of $y = x^3 - 3x$.
+Differentiate :: $\dfrac{dy}{dx} = 3x^2 - 3$
+Set equal to 0 :: $3x^2 - 3 = 0$
+Solve :: $x^2 = 1$, so $x = 1$ or $x = -1$
+Find $y$ when $x = 1$ :: $y = 1 - 3 = -2$
+Find $y$ when $x = -1$ :: $y = -1 + 3 = 2$
+= $(1, -2)$ and $(-1, 2)$
+!end
+## Maximum or minimum?
+There are three ways to decide. Use whichever the question suits.
+**1. The shape of the graph.** A positive quadratic (U) has a minimum; a negative quadratic (∩) has a maximum. A positive cubic has its maximum on the left and its minimum on the right.
+**2. The gradient on each side.** Work out $\frac{dy}{dx}$ just before and just after the point.
+|Gradient before|At the point|Gradient after|Type|
+|positive (going up)|0|negative (going down)|maximum|
+|negative (going down)|0|positive (going up)|minimum|
+**3. The second derivative.** Differentiate again to get $\dfrac{d^2y}{dx^2}$, and substitute the $x$-value. If the result is **negative**, the point is a **maximum**. If it is **positive**, the point is a **minimum**.
+!ex Decide the nature of the stationary points of $y = x^3 - 3x$.
+First derivative :: $\dfrac{dy}{dx} = 3x^2 - 3$
+Differentiate again :: $\dfrac{d^2y}{dx^2} = 6x$
+At $x = 1$ :: $6(1) = 6$, positive, so a minimum
+At $x = -1$ :: $6(-1) = -6$, negative, so a maximum
+= $(1, -2)$ is a minimum and $(-1, 2)$ is a maximum
+!end
+!tip A memory aid: negative second derivative → the curve frowns ∩ → maximum. Positive → the curve smiles U → minimum.
+!try Find the x-coordinate of the turning point of $y = x^2 - 10x + 7$. :: dy/dx = 2x − 10 = 0, so x = 5.
+>>>
+F: $y = ax^n \Rightarrow \frac{dy}{dx} = anx^{n-1}$ :: The power rule
+F: $y = ax \Rightarrow \frac{dy}{dx} = a$ :: A term in x gives its coefficient
+F: $y = c \Rightarrow \frac{dy}{dx} = 0$ :: A constant disappears
+F: $\frac{dy}{dx} = 0$ :: The condition for a stationary point
+W: Multiply by the old power first, then reduce the power by 1.
+W: A constant differentiates to 0. It does not stay.
+W: Expand brackets before differentiating.
+W: For a y-coordinate, substitute into the original equation, not into the derivative.
+W: Negative second derivative means maximum; positive means minimum.
+M: Differentiate :: Each term with the correct coefficient and power
+M: Gradient at a point :: The derivative, then the x-value substituted
+M: Stationary points :: The derivative set equal to 0, solved, and the y-coordinates found from the original equation
+M: Nature of a stationary point :: The second derivative (or the gradient each side) with a clear conclusion
+C: [1] Differentiate $y = x^5$. | $x^4$ | $5x^5$ | *$5x^4$ | $4x^5$ | Multiply by 5 and reduce the power to 4.
+C: [1] Differentiate $y = 3x^2 + 4x - 7$. | $6x + 4x$ | $3x + 4$ | *$6x + 4$ | $6x - 7$ | 3x² gives 6x, 4x gives 4, and −7 gives 0.
+C: [1] What is the gradient of $y = x^2$ at the point where $x = -3$? | 9 | −9 | 6 | *−6 | dy/dx = 2x, and 2 × (−3) = −6.
+C: [1] At a stationary point, | $y = 0$ | $x = 0$ | *$\dfrac{dy}{dx} = 0$ | the curve crosses the x-axis | The tangent is horizontal, so the gradient is zero.
+C: [1] At a stationary point, $\dfrac{d^2y}{dx^2} = -4$. The point is | a minimum | *a maximum | on the x-axis | not a turning point | A negative second derivative means a maximum.
+N: [2] $y = 2x^3 - 5x$. Find the value of $\dfrac{dy}{dx}$ when $x = 2$. => 19 {6*4-5} | M1 dy/dx = 6x² − 5 | A1 24 − 5 = 19
+N: [2] $y = 4x^2 - 3x + 1$. Find $\dfrac{dy}{dx}$. => 8x-3 | M1 8x | A1 8x − 3
+N: [3] Find the x-coordinate of the turning point of $y = x^2 - 8x + 3$. => 4 | M1 dy/dx = 2x − 8 | M1 2x − 8 = 0 | A1 x = 4
+N: [3] Find the minimum value of $y = x^2 - 8x + 3$. => -13 {16-32+3} | M1 turning point at x = 4 | A1 y = 16 − 32 + 3 = −13
+N: [3] The tangent to $y = x^2 - 2x$ at the point (3, 3) is $y = mx + c$. Find the value of c. => -9 {3-4*3} | M1 dy/dx = 2x − 2 = 4 at x = 3 | M1 3 = 4(3) + c | A1 c = −9
+N: [4] The curve $y = x^3 - 12x + 5$ has a maximum point. Find its y-coordinate. => 21 {(-2)^3-12*(-2)+5} | M1 3x² − 12 = 0, so x = 2 or −2 | M1 second derivative 6x is negative at x = −2: maximum | A1 y = −8 + 24 + 5 = 21
+
+== mi-2-13
+S: A function is a rule that turns each input into exactly one output. This lecture, for Extended students, covers function notation, domain and range, the inverse function that undoes a function, and composite functions made by using one function after another.
+<<<
+## Functions and their notation
+!def Function | A rule that gives **one** output for each input. We write $f(x) = 2x + 3$, said "f of x equals 2x plus 3".
+Think of a function as a machine. A number goes in, the rule is applied, and one number comes out. $f(x) = 2x + 3$ is the machine "double it, then add 3".
+!warn $f(x)$ does **not** mean $f$ multiplied by $x$. It means "the output of the function $f$ when the input is $x$".
+$f(5)$ means "put 5 into the machine". Replace **every** $x$ by 5.
+!ex $f(x) = 2x + 3$ and $g(x) = x^2 - 1$. Find $f(5)$, $g(-3)$ and $f(a)$.
+Replace $x$ by 5 in $f$ :: $f(5) = 2(5) + 3 = 13$
+Replace $x$ by −3 in $g$, with brackets :: $g(-3) = (-3)^2 - 1 = 8$
+Replace $x$ by $a$ in $f$ :: $f(a) = 2a + 3$
+= 13, 8 and $2a + 3$
+!end
+The same function can also be written with an arrow, $f : x \mapsto 2x + 3$, said "f maps x onto 2x plus 3".
+## Solving f(x) = k
+Sometimes you know the **output** and want the input.
+!ex $f(x) = 2x + 3$. Solve $f(x) = 17$.
+Write the equation :: $2x + 3 = 17$
+Solve :: $2x = 14$, so $x = 7$
+= $x = 7$
+!end
+!warn $f(17)$ and $f(x) = 17$ are opposite questions. In $f(17)$ the 17 goes **in**. In $f(x) = 17$ the 17 comes **out**.
+## Domain and range
+!def Domain | The set of **inputs** ($x$-values) that the function is allowed to take.
+!def Range | The set of **outputs** ($f(x)$-values) that come out.
+!ex $f(x) = 3x - 1$ has domain $\{1, 2, 3, 4\}$. Find the range.
+Put each input into the function :: $f(1) = 2$, $f(2) = 5$, $f(3) = 8$, $f(4) = 11$
+= The range is $\{2, 5, 8, 11\}$
+!end
+Some inputs must be left out of a domain: you cannot divide by zero, and you cannot take the square root of a negative number.
+- $f(x) = \dfrac{1}{x - 2}$: $x$ cannot be 2.
+- $g(x) = \sqrt{x}$: $x$ cannot be negative, so the domain is $x \ge 0$.
+!ex $f(x) = x^2$ for all real $x$. What is the range?
+A square is never negative, and it can be 0 (when $x = 0$) or any positive number.
+= The range is $f(x) \ge 0$
+!end
+## Inverse functions
+!def Inverse function | The function that **undoes** $f$. It is written $f^{-1}(x)$. If $f$ takes 5 to 13, then $f^{-1}$ takes 13 back to 5.
+!warn $f^{-1}(x)$ does not mean $\dfrac{1}{f(x)}$. The −1 here is not a power. It is the symbol for "inverse".
+**Method: write $y = f(x)$, swap $x$ and $y$, then make $y$ the subject.**
+!ex Find the inverse of $f(x) = 2x + 3$.
+Write the function with $y$ :: $y = 2x + 3$
+Swap $x$ and $y$ :: $x = 2y + 3$
+Make $y$ the subject: subtract 3 :: $x - 3 = 2y$
+Divide by 2 :: $y = \dfrac{x - 3}{2}$
+= $f^{-1}(x) = \dfrac{x - 3}{2}$
+!end
+This makes sense: $f$ doubles and then adds 3, so the inverse subtracts 3 and then halves. It undoes each step, **in reverse order**.
+Check with a number: $f(5) = 13$, and $f^{-1}(13) = \frac{13 - 3}{2} = 5$. Back where we started.
+!ex Find the inverse of $g(x) = \dfrac{x + 1}{x - 2}$.
+Write with $y$ and swap :: $x = \dfrac{y + 1}{y - 2}$
+Multiply both sides by $(y - 2)$ :: $x(y - 2) = y + 1$
+Expand :: $xy - 2x = y + 1$
+Collect the $y$ terms on one side :: $xy - y = 2x + 1$
+Factorise :: $y(x - 1) = 2x + 1$
+Divide :: $y = \dfrac{2x + 1}{x - 1}$
+= $g^{-1}(x) = \dfrac{2x + 1}{x - 1}$
+!end
+!key When the new subject appears twice, collect those terms on one side and **factorise**.
+On a graph, $y = f^{-1}(x)$ is the **reflection of $y = f(x)$ in the line $y = x$**.
+## Composite functions
+!def Composite function | Two functions used one after the other. $fg(x)$ means: do $g$ first, then put the result into $f$.
+!key **Work from the inside out.** In $fg(x)$, the function next to the $x$, which is $g$, acts **first**.
+!ex $f(x) = 2x + 3$ and $g(x) = x^2$. Find $fg(4)$ and $gf(4)$.
+$fg(4)$: do $g$ first :: $g(4) = 16$
+Then $f$ of that result :: $f(16) = 2(16) + 3 = 35$
+$gf(4)$: do $f$ first :: $f(4) = 11$
+Then $g$ of that result :: $g(11) = 121$
+= $fg(4) = 35$ and $gf(4) = 121$
+!end
+!warn The order matters: $fg$ and $gf$ are usually different.
+To find a **formula** for a composite, replace the $x$ in the outside function by the **whole** of the inside function.
+!ex $f(x) = 2x + 3$ and $g(x) = x^2$. Find $fg(x)$ and $gf(x)$.
+$fg(x)$: put $g(x) = x^2$ into $f$ in place of $x$ :: $f(x^2) = 2(x^2) + 3 = 2x^2 + 3$
+$gf(x)$: put $f(x) = 2x + 3$ into $g$ in place of $x$ :: $g(2x + 3) = (2x + 3)^2$
+Expand :: $4x^2 + 12x + 9$
+= $fg(x) = 2x^2 + 3$ and $gf(x) = 4x^2 + 12x + 9$
+!end
+$ff(x)$ means use $f$ twice: $ff(x) = f(2x + 3) = 2(2x + 3) + 3 = 4x + 9$. It is **not** $(f(x))^2$.
+!try $f(x) = 5x - 2$. Find $f^{-1}(x)$. :: y = 5x − 2, swap: x = 5y − 2, so y = (x + 2)/5. The inverse is (x + 2)/5.
+>>>
+F: $f^{-1}(f(x)) = x$ :: An inverse undoes the function
+F: $fg(x) = f(g(x))$ :: Composite: g first, then f
+F: $y = f^{-1}(x) \text{ is the reflection of } y = f(x) \text{ in } y = x$ :: Graph of an inverse
+W: f(x) is not f times x.
+W: $f^{-1}(x)$ is the inverse, not $\frac{1}{f(x)}$.
+W: In fg(x), g is done first.
+W: $ff(x)$ is f applied twice, not $f(x)$ squared.
+W: The domain is the set of inputs; the range is the set of outputs.
+M: Evaluate a function :: The value substituted for every x, then simplified
+M: Find an inverse :: x and y interchanged and the equation rearranged to make y the subject
+M: Composite function :: The inner function substituted into the outer one, then simplified
+C: [1] $f(x) = 4x - 5$. What is $f(3)$? | 2 | 12 | *7 | 43 | 4 × 3 − 5 = 7.
+C: [1] $f(x) = 4x - 5$. What is the solution of $f(x) = 11$? | 39 | *4 | 1.5 | 6 | 4x − 5 = 11 gives 4x = 16, so x = 4.
+C: [1] What is the inverse of $f(x) = 3x + 1$? | $\dfrac{1}{3x + 1}$ | $3x - 1$ | *$\dfrac{x - 1}{3}$ | $\dfrac{x}{3} - 1$ | Subtract 1, then divide by 3.
+C: [1] $f(x) = x + 2$ and $g(x) = 3x$. What is $fg(x)$? | $3x + 6$ | *$3x + 2$ | $4x + 2$ | $3x^2 + 6x$ | Do g first: 3x. Then f adds 2: 3x + 2.
+C: [1] Which value must be left out of the domain of $f(x) = \dfrac{5}{x + 4}$? | 4 | 0 | *−4 | 5 | When x = −4 the bottom is 0, and you cannot divide by 0.
+N: [2] $f(x) = x^2 - 3x$. Find $f(-2)$. => 10 {(-2)^2-3*(-2)} | M1 4 + 6 | A1 10
+N: [2] $f(x) = 7 - 2x$. Solve $f(x) = -5$. => 6 {(7+5)/2} | M1 7 − 2x = −5 | A1 x = 6
+N: [3] $f(x) = \dfrac{x + 4}{3}$. Find $f^{-1}(5)$. => 11 {3*5-4} | M1 the inverse is 3x − 4 | A1 3(5) − 4 = 11
+N: [2] $f(x) = 2x + 1$ and $g(x) = x^2$. Find $gf(3)$. => 49 {(2*3+1)^2} | M1 f(3) = 7 | A1 g(7) = 49
+N: [3] $f(x) = 3x - 2$. $ff(x) = ax + b$. Find the value of b. => -8 {3*(-2)-2} | M1 f(3x − 2) = 3(3x − 2) − 2 | A1 9x − 8, so b = −8
+N: [3] $f(x) = 2x + 5$ and $g(x) = x - 3$. Solve $fg(x) = 9$. => 5 {(9-5)/2+3} | M1 fg(x) = 2(x − 3) + 5 = 2x − 1 | A1 2x − 1 = 9, x = 5

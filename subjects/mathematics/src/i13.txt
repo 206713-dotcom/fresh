@@ -1,0 +1,250 @@
+== mi-3-1
+S: Coordinates are a pair of numbers that fix the position of a point on a grid. This lecture explains the axes, the four quadrants, how to plot and read points with positive and negative coordinates, and how to find missing corners of shapes.
+<<<
+## The grid
+Two number lines cross at right angles.
+!def x-axis | The horizontal number line.
+!def y-axis | The vertical number line.
+!def Origin | The point where the axes cross. Its coordinates are $(0, 0)$.
+!def Coordinates | A pair of numbers $(x, y)$ that gives the position of a point: how far **across**, then how far **up or down**.
+!plot The points A(3, 2), B(−2, 4), C(−4, −3) and D(2, −1). | win -5 5 -5 5 | square | pt 3 2 A (3, 2) | pt -2 4 B (−2, 4) | pt -4 -3 C (−4, −3) | pt 2 -1 D (2, −1) | dseg 3 0 3 2 | dseg 0 2 3 2
+!key **Across first, then up.** The $x$-coordinate always comes first. A way to remember: "along the corridor, then up the stairs", or that $x$ comes before $y$ in the alphabet.
+## Plotting a point
+To plot $(3, 2)$: start at the origin, go 3 to the **right**, then 2 **up**.
+- A **negative $x$-coordinate** means go **left**.
+- A **negative $y$-coordinate** means go **down**.
+!ex Describe how to plot the point $(-4, -3)$.
+Start at the origin :: $(0, 0)$
+The $x$-coordinate is −4: go 4 to the left
+The $y$-coordinate is −3: go 3 down
+= 4 left and 3 down from the origin
+!end
+!warn $(3, 2)$ and $(2, 3)$ are different points. Swapping the two numbers is the most common mistake in this topic.
+## The four quadrants
+The axes divide the grid into four **quadrants**.
+|Quadrant|Where|Signs of $(x, y)$|Example|
+|first|top right|$(+, +)$|$(3, 2)$|
+|second|top left|$(-, +)$|$(-2, 4)$|
+|third|bottom left|$(-, -)$|$(-4, -3)$|
+|fourth|bottom right|$(+, -)$|$(2, -1)$|
+Points **on an axis** have a zero coordinate.
+- Every point on the $x$-axis has $y = 0$, such as $(5, 0)$.
+- Every point on the $y$-axis has $x = 0$, such as $(0, -2)$.
+## Reading coordinates
+To read the coordinates of a point: go straight **down (or up) to the $x$-axis** and read the number. That is $x$. Then go straight **across to the $y$-axis** and read the number. That is $y$.
+!warn Check the **scale** on each axis. One square is not always one unit: it might be 2, 5 or 0.5.
+## Horizontal and vertical lines
+Look at the points $(-3, 2)$, $(0, 2)$, $(1, 2)$ and $(4, 2)$. They all have $y = 2$. They lie on a horizontal line, and the equation of that line is $y = 2$.
+!key Every point on the line **$y = c$** has $y$-coordinate $c$: it is a **horizontal** line. Every point on the line **$x = c$** has $x$-coordinate $c$: it is a **vertical** line.
+!warn The line $x = 3$ is vertical, even though the $x$-axis is horizontal. It is the set of all points whose $x$-coordinate is 3, such as $(3, 0)$, $(3, 1)$ and $(3, -5)$.
+The $x$-axis itself is the line $y = 0$. The $y$-axis is the line $x = 0$.
+## Coordinates and shapes
+Questions often give some corners of a shape and ask for the missing one. Use the properties of the shape.
+!ex Three corners of a rectangle are $A(1, 1)$, $B(5, 1)$ and $C(5, 4)$. Find the coordinates of the fourth corner $D$.
+$A$ and $B$ have the same $y$-coordinate, so $AB$ is horizontal. $B$ and $C$ have the same $x$-coordinate, so $BC$ is vertical.
+$D$ must be directly above $A$, so it has the same $x$-coordinate as $A$ :: $x = 1$
+$D$ must be level with $C$, so it has the same $y$-coordinate as $C$ :: $y = 4$
+= $D(1, 4)$
+!end
+!ex $P$ is $(2, 3)$ and $Q$ is $(8, 3)$. Find the distance $PQ$ and the point halfway between them.
+The $y$-coordinates are equal, so the line is horizontal. The distance is the difference of the $x$-coordinates :: $8 - 2 = 6$
+The halfway point has the average of the $x$-coordinates :: $\dfrac{2 + 8}{2} = 5$
+= Distance 6; halfway point $(5, 3)$
+!end
+!try Which quadrant is the point (−6, 2) in? :: x is negative (left) and y is positive (up), so it is in the second quadrant: top left.
+>>>
+F: $(x, y)$ :: x across first, then y up or down
+F: $y = c$ :: A horizontal line
+F: $x = c$ :: A vertical line
+W: The x-coordinate comes first: (3, 2) is 3 across and 2 up.
+W: Negative x means left; negative y means down.
+W: The line x = 3 is vertical, and the line y = 3 is horizontal.
+W: Check the scale on each axis before reading or plotting.
+W: Write coordinates with brackets and a comma: (3, 2).
+M: Plot a point :: The point within half a small square of the correct position
+M: Write coordinates :: The x-coordinate first, in brackets with a comma
+M: Missing vertex :: Coordinates consistent with the properties of the shape
+C: [1] Which quadrant contains the point $(4, -7)$? | first | second | third | *fourth | x is positive (right) and y is negative (down): bottom right.
+C: [1] Which point lies on the y-axis? | $(3, 0)$ | *$(0, -5)$ | $(2, 2)$ | $(-4, 1)$ | Points on the y-axis have x = 0.
+C: [1] Which point lies on the line $x = -2$? | $(0, -2)$ | $(2, -2)$ | *$(-2, 7)$ | $(-1, -1)$ | Every point on x = −2 has x-coordinate −2.
+C: [1] The line $y = 4$ is | vertical, through (4, 0) | *horizontal, through (0, 4) | diagonal | the y-axis | Every point on it has y-coordinate 4.
+C: [1] To plot $(-3, 5)$ from the origin you go | 3 right and 5 up | 5 left and 3 up | *3 left and 5 up | 3 left and 5 down | Negative x means left; positive y means up.
+N: [1] A point is 6 units to the left of the origin and 2 units down. Write down its x-coordinate. => -6 | A1 left means negative: x = −6 (the point is (−6, −2))
+N: [2] Three corners of a rectangle are (−2, 1), (4, 1) and (4, 5). Find the x-coordinate of the fourth corner. => -2 | M1 the fourth corner is above (−2, 1) and level with (4, 5) | A1 (−2, 5), so x = −2
+N: [2] Find the distance between the points (−3, 4) and (5, 4). => 8 {5-(-3)} | M1 same y-coordinate, so subtract the x-coordinates | A1 5 − (−3) = 8
+N: [2] Find the distance between the points (2, −6) and (2, 3). => 9 {3-(-6)} | M1 same x-coordinate, so subtract the y-coordinates | A1 3 − (−6) = 9
+N: [2] A square has corners at (1, 1), (5, 1), (5, 5) and (1, 5). Find its area. => 16 {4*4} | M1 side 5 − 1 = 4 | A1 4 × 4 = 16
+N: [2] A is (−4, 2) and B is (6, 2). Find the x-coordinate of the point halfway between them. => 1 {(-4+6)/2} | M1 (−4 + 6) ÷ 2 | A1 1
+
+== mi-3-2
+S: An equation such as y = 2x + 1 is a rule that links x and y, and every pair of values that fits the rule is a point on a straight line. This lecture shows how to draw a straight-line graph from its equation, using a table of values or the intercepts.
+<<<
+## An equation is a rule for points
+Take the rule $y = 2x + 1$: "double $x$, then add 1". Choose any $x$, and the rule gives $y$.
+|$x$|−2|−1|0|1|2|3|
+|$y = 2x + 1$|−3|−1|1|3|5|7|
+Each column is a point: $(-2, -3)$, $(-1, -1)$, $(0, 1)$ and so on. Plot them and they lie in a perfectly straight line.
+!plot The points from the table lie on the straight line y = 2x + 1. | win -4 5 -5 8 | f 2x+1 | pt -2 -3 | pt -1 -1 | pt 0 1 | pt 1 3 | pt 2 5 | pt 3 7
+!def Linear equation | An equation whose graph is a straight line. It has $x$ and $y$ to the power 1 only: no $x^2$, no $\frac{1}{x}$.
+The line is the picture of **all** the points that fit the rule, including the ones between your plotted points, such as $(0.5, 2)$.
+## Method 1: a table of values
+1. Choose at least **three** values of $x$. (Two points fix a line. The third is a check.)
+2. Work out $y$ for each, using the equation.
+3. Plot the points.
+4. Join them with a **ruler**, and extend the line to the edges of the grid.
+!ex Draw the graph of $y = 3x - 2$ for values of $x$ from −1 to 3.
+Choose $x = -1$ :: $y = 3(-1) - 2 = -5$
+Choose $x = 1$ :: $y = 3(1) - 2 = 1$
+Choose $x = 3$ :: $y = 3(3) - 2 = 7$
+Plot $(-1, -5)$, $(1, 1)$ and $(3, 7)$ and join them with a ruler.
+= A straight line through $(-1, -5)$, $(1, 1)$ and $(3, 7)$
+!end
+!warn If your three points are **not** in a straight line, one of them is wrong. Check each calculation, especially the one with a negative $x$.
+!tip $x = 0$ is always an easy choice, because the multiplication disappears. For $y = 3x - 2$, when $x = 0$, $y = -2$.
+## Equations that are not in the form y = ...
+A linear equation can also be written like $x + y = 5$ or $2x + 3y = 12$. You can still make a table, but there is a quicker way.
+## Method 2: the two intercepts
+!def Intercept | The point where a graph crosses an axis.
+!key To find where a line crosses the **$y$-axis, put $x = 0$**. To find where it crosses the **$x$-axis, put $y = 0$**. Join the two points.
+!ex Draw the graph of $2x + 3y = 12$.
+Put $x = 0$ :: $3y = 12$, so $y = 4$: the point $(0, 4)$
+Put $y = 0$ :: $2x = 12$, so $x = 6$: the point $(6, 0)$
+As a check, try $x = 3$ :: $6 + 3y = 12$, so $y = 2$: the point $(3, 2)$
+Join the points with a ruler.
+= A straight line through $(0, 4)$ and $(6, 0)$
+!end
+!plot The line 2x + 3y = 12 crosses the y-axis at (0, 4) and the x-axis at (6, 0). | win -2 8 -2 6 | f (12-2x)/3 | pt 0 4 (0, 4) | pt 6 0 (6, 0) | pt 3 2 (3, 2)
+## Special lines
+|Equation|Graph|
+|$y = 3$|horizontal, 3 units above the x-axis|
+|$x = -2$|vertical, 2 units to the left of the y-axis|
+|$y = x$|the diagonal through the origin, where each point has equal coordinates|
+|$y = -x$|the other diagonal through the origin|
+## Is a point on a line?
+A point is on a line if its coordinates make the equation true. Substitute and see.
+!ex Does the point $(4, 9)$ lie on the line $y = 2x + 1$? Does $(-3, -4)$?
+Put $x = 4$ into the equation :: $2(4) + 1 = 9$
+That equals the $y$-coordinate, 9 :: yes, $(4, 9)$ is on the line
+Put $x = -3$ :: $2(-3) + 1 = -5$
+The $y$-coordinate of the point is −4, not −5 :: no, $(-3, -4)$ is not on the line
+= $(4, 9)$ is on the line; $(-3, -4)$ is not
+!end
+## Where two lines cross
+Two lines drawn on the same axes cross at one point. The coordinates of that point fit **both** equations, so they are the solution of the two equations as simultaneous equations.
+!ex The lines $y = x + 1$ and $y = 7 - 2x$ are drawn. They cross at $(2, 3)$. Check that this point fits both equations.
+First line: put $x = 2$ :: $2 + 1 = 3$, correct
+Second line: put $x = 2$ :: $7 - 4 = 3$, correct
+= $(2, 3)$ fits both, so $x = 2$, $y = 3$ solves the simultaneous equations
+!end
+!try Find the y-coordinate of the point on the line y = 4x − 3 where x = −2. :: 4 × (−2) − 3 = −8 − 3 = −11.
+>>>
+F: $x = 0 \Rightarrow y\text{-intercept}$ :: Put x = 0 to find where a line crosses the y-axis
+F: $y = 0 \Rightarrow x\text{-intercept}$ :: Put y = 0 to find where a line crosses the x-axis
+W: Plot at least three points. If they are not in a line, one is wrong.
+W: Use a ruler, and draw the line right across the grid, not only between your points.
+W: Take care with negative x: 3 × (−1) − 2 = −5, not 1.
+W: Put x = 0 for the y-intercept, and y = 0 for the x-intercept.
+W: A point is on a line only if its coordinates make the equation true.
+M: Draw a line from its equation :: At least two correct points plotted, and a ruled line through them across the grid
+M: Check a point :: The x-value substituted and the result compared with the y-coordinate
+C: [1] Which point lies on the line $y = 3x - 1$? | $(1, 3)$ | *$(2, 5)$ | $(0, 1)$ | $(-1, -2)$ | 3 × 2 − 1 = 5.
+C: [1] Where does the line $y = 2x + 6$ cross the y-axis? | $(6, 0)$ | $(-3, 0)$ | *$(0, 6)$ | $(0, 2)$ | Put x = 0: y = 6.
+C: [1] Where does the line $x + 2y = 8$ cross the x-axis? | $(0, 4)$ | $(4, 0)$ | *$(8, 0)$ | $(0, 8)$ | Put y = 0: x = 8.
+C: [1] What is the least number of points you should plot to draw a straight line safely? | 1 | 2 | *3 | 5 | Two fix the line; the third checks for a mistake.
+C: [1] The lines $y = x$ and $y = 6 - x$ cross at | $(6, 0)$ | $(0, 6)$ | *$(3, 3)$ | $(2, 4)$ | x = 6 − x gives x = 3, and then y = 3.
+N: [1] For the line $y = 5x - 4$, find y when $x = -2$. => -14 {5*(-2)-4} | A1 −10 − 4 = −14
+N: [2] The point $(k, 11)$ lies on the line $y = 2x + 3$. Find k. => 4 {(11-3)/2} | M1 11 = 2k + 3 | A1 k = 4
+N: [2] Find the x-coordinate of the point where the line $3x + 4y = 24$ crosses the x-axis. => 8 {24/3} | M1 put y = 0: 3x = 24 | A1 x = 8
+N: [2] Find the y-coordinate of the point where the line $3x + 4y = 24$ crosses the y-axis. => 6 {24/4} | M1 put x = 0: 4y = 24 | A1 y = 6
+N: [3] The lines $y = 2x - 1$ and $y = x + 3$ cross at a point. Find its y-coordinate. => 7 {4+3} | M1 2x − 1 = x + 3, so x = 4 | A1 y = 4 + 3 = 7
+N: [2] The point $(3, p)$ lies on the line $2x + y = 10$. Find p. => 4 {10-6} | M1 6 + p = 10 | A1 p = 4
+
+== mi-3-3
+S: The gradient of a line is a number that measures how steep it is. This lecture shows how to find a gradient from a graph by counting, what positive, negative, zero and undefined gradients mean, and, for Extended, how to calculate a gradient from the coordinates of two points.
+<<<
+## What gradient measures
+!def Gradient | The steepness of a line: how far it goes **up** for each 1 unit it goes **across**.
+$$\text{gradient} = \frac{\text{rise}}{\text{run}} = \frac{\text{change in } y}{\text{change in } x}$$
+!analogy A road sign that says "1 in 4" means the road climbs 1 metre for every 4 metres along. Its gradient is $\frac{1}{4}$. A gradient of 3 is a very steep hill: 3 up for every 1 across.
+|Gradient|What the line does (reading left to right)|
+|positive|goes **uphill**|
+|negative|goes **downhill**|
+|zero|is **horizontal** (flat)|
+|undefined|is **vertical** (it has no gradient: the run is 0)|
+|large number, such as 5|steep|
+|small number, such as $\frac{1}{5}$|gentle|
+!plot Gradients: 2 (steep, uphill), ½ (gentle, uphill) and −1 (downhill). | win -1 7 -1 7 | square | f 2x from 0 to 3.4 | f x/2 from 0 to 7 | f 6-x from 0 to 6 c2 | lab 3.5 6.3 gradient 2 | lab 6 2.4 gradient ½ | lab 4.9 0.5 gradient −1
+## Finding a gradient from a graph
+1. Choose **two points on the line** where it passes exactly through grid corners, far apart.
+2. Draw a right-angled triangle under the line between them.
+3. Count the **rise** (vertical side) and the **run** (horizontal side), using the scales on the axes.
+4. Divide rise by run. Decide the sign: uphill is positive, downhill is negative.
+!plot A line through (1, 1) and (5, 7). The triangle shows a rise of 6 for a run of 4. | win 0 7 0 8 | f 1.5x-0.5 | pt 1 1 | pt 5 7 | dseg 1 1 5 1 | dseg 5 1 5 7 | lab 3 0.5 run = 4 | lab 5.9 4 rise = 6
+!ex Find the gradient of the line in the diagram.
+Two clear points on the line :: $(1, 1)$ and $(5, 7)$
+Rise: from $y = 1$ up to $y = 7$ :: 6
+Run: from $x = 1$ across to $x = 5$ :: 4
+Gradient = rise ÷ run :: $\dfrac{6}{4} = \dfrac{3}{2}$
+The line goes uphill, so the gradient is positive.
+= $\dfrac{3}{2}$ or 1.5
+!end
+!warn It is rise over run: **vertical ÷ horizontal**. Dividing the wrong way round is the most common mistake.
+!warn Read the rise and the run from the **scales**, not by counting squares. If one square is 2 units on the $y$-axis, 3 squares up is a rise of 6.
+## Negative gradients
+A line that goes **down** from left to right has a negative gradient. Going from left to right, the "rise" is really a fall.
+!ex A line passes through $(0, 6)$ and $(3, 0)$. Find its gradient.
+Going from the left point to the right point, $y$ changes from 6 to 0 :: change in $y$ = −6
+$x$ changes from 0 to 3 :: change in $x$ = 3
+Gradient :: $\dfrac{-6}{3} = -2$
+= −2
+!end
+## Gradient from two points [E]
+Extended students must calculate a gradient from coordinates alone, with no diagram. For the points $(x_1, y_1)$ and $(x_2, y_2)$:
+$$m = \frac{y_2 - y_1}{x_2 - x_1}$$
+!key **Difference in $y$ on top, difference in $x$ on the bottom, and subtract in the same order both times.**
+!ex Find the gradient of the line through $(2, 5)$ and $(6, 13)$.
+Label the points :: $(x_1, y_1) = (2, 5)$ and $(x_2, y_2) = (6, 13)$
+Difference in $y$ :: $13 - 5 = 8$
+Difference in $x$ :: $6 - 2 = 4$
+Divide :: $\dfrac{8}{4} = 2$
+= 2
+!end
+!ex Find the gradient of the line through $(-3, 4)$ and $(5, -2)$.
+Difference in $y$, second minus first :: $-2 - 4 = -6$
+Difference in $x$, second minus first. Take care with the double negative :: $5 - (-3) = 8$
+Divide and simplify :: $\dfrac{-6}{8} = -\dfrac{3}{4}$
+= $-\dfrac{3}{4}$
+!end
+!warn Use brackets for negative coordinates: $5 - (-3) = 8$, not 2.
+!tip It does not matter which point you call the first one, as long as you use the **same order** on the top and the bottom. Mixing the order gives the wrong sign.
+## Gradient as a rate of change
+On a real graph, the gradient tells you how fast one quantity changes compared with the other, and its units are "$y$ units per $x$ unit".
+- On a distance–time graph, the gradient is the **speed**.
+- On a graph of cost against number of items, the gradient is the **cost per item**.
+!ex A graph of the cost of a taxi ($y$, in pounds) against distance ($x$, in km) passes through $(0, 3)$ and $(10, 18)$. What does the gradient tell you?
+Gradient :: $\dfrac{18 - 3}{10 - 0} = 1.5$
+The units are pounds per kilometre.
+= The taxi charges 1.50 pounds for each kilometre (and the 3 at the start is a fixed charge)
+!end
+!try Find the gradient of the line through (1, 7) and (4, 1). :: (1 − 7) ÷ (4 − 1) = −6 ÷ 3 = −2.
+>>>
+F: $\text{gradient} = \frac{\text{rise}}{\text{run}}$ :: Vertical change ÷ horizontal change
+F: $m = \frac{y_2 - y_1}{x_2 - x_1}$ :: Gradient of the line through two points (Extended)
+W: Gradient is change in y ÷ change in x, not the other way round.
+W: A line going down from left to right has a negative gradient.
+W: Subtract the coordinates in the same order on the top and the bottom.
+W: Read the rise and run from the axis scales, not from the number of squares.
+W: A horizontal line has gradient 0. A vertical line has no gradient.
+M: Gradient from a graph :: A triangle drawn on the line with its rise and run, then rise ÷ run with the correct sign
+M: Gradient from two points :: The difference of the y-coordinates over the difference of the x-coordinates, simplified
+C: [1] A line rises 8 units for a run of 2 units. What is its gradient? | $\frac{1}{4}$ | 6 | *4 | 16 | 8 ÷ 2 = 4.
+C: [1] A line slopes down from left to right. Its gradient is | positive | *negative | zero | undefined | Downhill means negative.
+C: [1] What is the gradient of a horizontal line? | 1 | *0 | undefined | −1 | The rise is 0, so 0 ÷ run = 0.
+C: [1] What is the gradient of the line through $(1, 2)$ and $(4, 11)$? | $\frac{1}{3}$ | *3 | 9 | −3 | (11 − 2) ÷ (4 − 1) = 9 ÷ 3 = 3.
+C: [1] What is the gradient of the line through $(0, 5)$ and $(2, 1)$? | 2 | $-\frac{1}{2}$ | *−2 | $\frac{1}{2}$ | (1 − 5) ÷ (2 − 0) = −4 ÷ 2 = −2.
+N: [2] A line passes through (0, 1) and (3, 13). Find its gradient. => 4 {(13-1)/3} | M1 rise 12, run 3 | A1 4
+N: [2] A line passes through (2, 9) and (6, 1). Find its gradient. => -2 {(1-9)/(6-2)} | M1 change in y = −8, change in x = 4 | A1 −2
+N: [2] Find the gradient of the line through (−2, −3) and (4, 0). Give your answer as a fraction or decimal. => 0.5 ~ 1/2 {(0+3)/(4+2)} | M1 3 ÷ 6 | A1 0.5
+N: [3] The line through (1, 2) and (5, k) has gradient 3. Find k. => 14 {2+3*4} | M1 (k − 2) ÷ 4 = 3 | A1 k = 14
+N: [2] On a graph of distance (km) against time (hours), a line passes through (1, 40) and (3, 130). Find the speed in km/h. => 45 {(130-40)/2} | M1 90 km in 2 h | A1 45
+N: [2] A road rises 30 m over a horizontal distance of 240 m. Find its gradient as a decimal. => 0.125 ~ 1/8 {30/240} | M1 30 ÷ 240 | A1 0.125

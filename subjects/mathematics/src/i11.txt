@@ -1,0 +1,185 @@
+== mi-2-9
+S: A graph can tell the story of a journey or turn one unit into another. This lecture shows how to read and draw conversion graphs and distance–time graphs, what the gradient means, and, for Extended, how to use speed–time graphs to find acceleration and distance.
+<<<
+## Reading any graph
+Before you read a value, check three things.
+1. **What each axis shows**, and its units (time in minutes? hours?).
+2. **The scale**: what one small square is worth on each axis. It is often different on the two axes.
+3. **What the question wants**, and from which axis you must start.
+To read a value: go from the axis to the line, then across (or down) to the other axis. Draw these lines on the graph: they earn marks.
+## Conversion graphs
+!def Conversion graph | A straight-line graph that changes one unit into another, such as miles into kilometres, or pounds into euros.
+!plot A conversion graph for miles and kilometres: 5 miles = 8 km. The broken lines show that 30 miles is 48 km. | win 0 50 0 80 | f 1.6x | dseg 30 0 30 48 | dseg 30 48 0 48 | pt 30 48 | xl miles | yl km
+!ex Use the graph to change (a) 30 miles to km and (b) 64 km to miles.
+(a) Go up from 30 on the miles axis to the line, then across to the km axis :: 48 km
+(b) Go across from 64 on the km axis to the line, then down to the miles axis :: 40 miles
+= 48 km and 40 miles
+!end
+!tip For a value off the graph, read a value that is on it and scale up. 300 miles is 10 times 30 miles, so it is $10 \times 48 = 480$ km.
+## Distance–time graphs
+A distance–time graph (travel graph) shows how far something is from a starting point as time passes. Time is always on the horizontal axis.
+!plot A cyclist's journey. She rides 20 km in 1 hour, rests for half an hour, rides on to 30 km, then returns home. | win 0 5 0 35 | path 0 0 1 20 1.5 20 2.5 30 3 30 5 0 | lab 0.9 9 A | lab 1.25 22.5 B | lab 1.9 27.5 C | lab 2.75 32.5 D | lab 4.2 14 E | xl time (h) | yl distance from home (km)
+|Part of the graph|What is happening|
+|A line sloping **up**|moving away from the start|
+|A **horizontal** line|not moving (stopped)|
+|A line sloping **down**|coming back towards the start|
+|A **steeper** line|moving faster|
+!key **The gradient of a distance–time graph is the speed.** $\text{speed} = \dfrac{\text{distance travelled}}{\text{time taken}} = \dfrac{\text{rise}}{\text{run}}$.
+!ex Use the cyclist's graph. Find her speed in part A, part C and part E, and her average speed for the whole journey.
+Part A: 20 km in 1 hour :: $20 \div 1 = 20$ km/h
+Part C: from 20 km to 30 km is 10 km, in 1 hour (1.5 to 2.5) :: $10 \div 1 = 10$ km/h
+Part E: 30 km back to 0 in 2 hours (3 to 5) :: $30 \div 2 = 15$ km/h
+Whole journey: total distance is 30 km out and 30 km back, in 5 hours :: $60 \div 5 = 12$ km/h
+= 20 km/h, 10 km/h, 15 km/h; average 12 km/h
+!end
+!warn For the average speed of the whole journey, use the **total distance travelled** (60 km), not the final distance from home (0 km), and the **total time**, including the stops.
+## Drawing a travel graph
+!ex Tom leaves home at 09:00 and walks 6 km to a shop at 4 km/h. He stays 30 minutes, then takes a bus home at 24 km/h. Describe the graph.
+Walking time = distance ÷ speed :: $6 \div 4 = 1.5$ h, so he arrives at 10:30
+First line: from (09:00, 0) to (10:30, 6)
+He stays 30 minutes: a horizontal line from (10:30, 6) to (11:00, 6)
+Bus time :: $6 \div 24 = 0.25$ h = 15 minutes
+Last line: from (11:00, 6) down to (11:15, 0)
+= Three straight lines: up, flat, steeply down, ending at 11:15
+!end
+## Speed–time graphs [E]
+On a speed–time graph the vertical axis is **speed**, not distance, so everything means something different.
+|Part of the graph|What is happening|
+|A line sloping **up**|speeding up (accelerating)|
+|A **horizontal** line|constant speed (not stopped!)|
+|A line sloping **down**|slowing down (decelerating)|
+|A line on the time axis|stopped: speed is 0|
+!key On a speed–time graph: **gradient = acceleration**, and **area under the graph = distance travelled**.
+!def Acceleration | The rate at which speed changes: $\text{acceleration} = \dfrac{\text{change in speed}}{\text{time taken}}$. Its unit is m/s². A negative acceleration is a deceleration.
+!plot A train's speed–time graph: it speeds up for 10 s, travels at 20 m/s for 20 s, then slows to rest in 5 s. | win 0 40 0 25 | poly 0 0 10 20 30 20 35 0 fill | xl time (s) | yl speed (m/s) | dseg 10 0 10 20 | dseg 30 0 30 20
+!ex For the train's graph, find (a) the acceleration in the first 10 s, (b) the deceleration in the last 5 s, (c) the total distance travelled.
+(a) Gradient = change in speed ÷ time :: $20 \div 10 = 2$ m/s²
+(b) Gradient of the last part :: $(0 - 20) \div 5 = -4$, a deceleration of 4 m/s²
+(c) Area. Split into a triangle, a rectangle and a triangle. First triangle :: $\frac{1}{2} \times 10 \times 20 = 100$
+Rectangle :: $20 \times 20 = 400$
+Last triangle :: $\frac{1}{2} \times 5 \times 20 = 50$
+Add :: $100 + 400 + 50 = 550$
+= 2 m/s², 4 m/s² deceleration, 550 m
+!end
+!tip The whole shape is a trapezium, so one formula does it: $\frac{1}{2}(a + b)h = \frac{1}{2}(35 + 20) \times 20 = 550$, where 35 and 20 are the two parallel sides (the bottom and the top).
+!warn Check the units of time. If speed is in km/h and time is in minutes, change the minutes to hours before finding an area.
+## Curved graphs [E]
+When a distance–time or speed–time graph is a **curve**, the speed or acceleration is changing all the time. To find it at one instant, draw a **tangent** to the curve at that point (a straight line that just touches it) and find the gradient of the tangent. The area under a curved speed–time graph is estimated by splitting it into trapeziums or by counting squares.
+!try A car's speed rises steadily from 0 to 30 m/s in 12 s. Find its acceleration and the distance it travels in that time. :: Acceleration = 30 ÷ 12 = 2.5 m/s². Distance = area of a triangle = ½ × 12 × 30 = 180 m.
+>>>
+F: $\text{speed} = \text{gradient of a distance–time graph}$ :: Rise ÷ run
+F: $\text{acceleration} = \text{gradient of a speed–time graph}$ :: Change in speed ÷ time (Extended)
+F: $\text{distance} = \text{area under a speed–time graph}$ :: Use triangles, rectangles and trapeziums (Extended)
+F: $\text{average speed} = \frac{\text{total distance}}{\text{total time}}$ :: Include the time spent stopped
+W: A horizontal line means "stopped" on a distance–time graph, but "constant speed" on a speed–time graph.
+W: Read the scale on each axis before you read a value.
+W: For average speed use the total distance travelled, not the final distance from the start.
+W: A line going down on a distance–time graph is a return journey. Its speed is still positive.
+W: Make the time units match the speed units before finding a distance.
+M: Read a conversion graph :: Lines drawn to and from the graph, and the value read to the accuracy of the grid
+M: Speed from a travel graph :: Distance ÷ time for that section, with units
+M: Distance from a speed–time graph :: The area split into simple shapes, each area shown, then the total
+C: [1] On a distance–time graph, a horizontal line means the object is | moving at constant speed | speeding up | *not moving | returning | The distance from the start is not changing.
+C: [1] On a distance–time graph, a steeper line means | a longer journey | *a faster speed | a slower speed | a stop | Gradient is speed.
+C: [1] A car travels 45 km in the first 30 minutes of a travel graph. What is its speed in that part? | 1.5 km/h | 22.5 km/h | *90 km/h | 135 km/h | 30 minutes is 0.5 h, and 45 ÷ 0.5 = 90.
+C: [1] On a speed–time graph, the area under the line gives | the acceleration | the average speed | *the distance travelled | the time taken | Speed × time is distance.
+C: [1] On a speed–time graph, a horizontal line above the time axis means | stopped | accelerating | *constant speed | decelerating | The speed stays the same.
+N: [2] A conversion graph is a straight line through (0, 0) and (10, 16). What value on the vertical axis matches 35 on the horizontal axis? => 56 {35*1.6} | M1 gradient 1.6 | A1 35 × 1.6 = 56
+N: [2] On a travel graph, a runner goes from 2 km at 10:15 to 8 km at 10:45. Find the speed in km/h. => 12 {6/0.5} | M1 6 km in 0.5 h | A1 12
+N: [3] A bus travels 18 km in 30 minutes, stops for 15 minutes, then travels 27 km in 45 minutes. Find its average speed for the whole journey in km/h. => 30 {45/1.5} | M1 total distance 45 km | M1 total time 1.5 h | A1 30
+N: [2] A speed–time graph is a straight line from (0, 4) to (8, 20), with speed in m/s and time in s. Find the acceleration in m/s². => 2 {(20-4)/8} | M1 (20 − 4) ÷ 8 | A1 2
+N: [3] A cyclist accelerates steadily from rest to 12 m/s in 10 s, then rides at 12 m/s for 30 s. Find the total distance in metres. => 420 {0.5*10*12+30*12} | M1 triangle ½ × 10 × 12 = 60 | M1 rectangle 30 × 12 = 360 | A1 420
+N: [3] A speed–time graph shows a trapezium with parallel sides of 50 s (bottom) and 30 s (top) and height 16 m/s. Find the distance travelled in metres. => 640 {0.5*(50+30)*16} | M1 ½(50 + 30) × 16 | A1 640
+
+== mi-2-10
+S: The graph of a function is a picture of every pair of values (x, y) that fits its rule. This lecture shows how to make a table of values, plot and draw the graph, read solutions of equations from it, and, for Extended, estimate the gradient of a curve with a tangent.
+<<<
+## From a rule to a picture
+A rule such as $y = x^2 - 2x - 3$ gives one value of $y$ for each value of $x$. Each pair $(x, y)$ is a point. Plot enough points, join them smoothly, and you have the graph.
+There are always three stages: **table, plot, join**.
+## Making a table of values
+Substitute each value of $x$ into the rule. Take great care with negative values: use brackets.
+!ex Complete the table for $y = x^2 - 2x - 3$, for $x$ from −2 to 4.
+$x = -2$ :: $(-2)^2 - 2(-2) - 3 = 4 + 4 - 3 = 5$
+$x = -1$ :: $(-1)^2 - 2(-1) - 3 = 1 + 2 - 3 = 0$
+$x = 0$ :: $0 - 0 - 3 = -3$
+$x = 1$ :: $1 - 2 - 3 = -4$
+$x = 2$ :: $4 - 4 - 3 = -3$
+$x = 3$ :: $9 - 6 - 3 = 0$
+$x = 4$ :: $16 - 8 - 3 = 5$
+= The y values are 5, 0, −3, −4, −3, 0, 5
+!end
+|$x$|−2|−1|0|1|2|3|4|
+|$y$|5|0|−3|−4|−3|0|5|
+!tip Look at the pattern: 5, 0, −3, −4, −3, 0, 5. It is **symmetrical**. Quadratic tables always are. If your values do not have a pattern like this, check the ones for negative $x$.
+## Plotting and drawing
+!plot The graph of y = x² − 2x − 3. It crosses the x-axis at −1 and 3, and its lowest point is (1, −4). | win -3 5 -5 6 | f x^2-2x-3 | pt -2 5 | pt -1 0 | pt 0 -3 | pt 1 -4 | pt 2 -3 | pt 3 0 | pt 4 5
+- Plot each point with a small neat cross, accurate to half a small square.
+- Join the points with **one smooth curve**, drawn freehand. Do **not** use a ruler, and do not join the points with straight lines.
+- The bottom of a quadratic curve is **rounded**, not pointed and not flat.
+!def Parabola | The U-shaped (or upside-down U-shaped) curve of a quadratic function.
+!warn Only straight-line graphs are drawn with a ruler. Every other graph in this lecture is a smooth curve.
+## The common types of graph
+|Type|Example|Shape|
+|linear|$y = 2x + 1$|a straight line|
+|quadratic|$y = x^2 - 2x - 3$|a parabola: U if the $x^2$ term is positive, ∩ if it is negative|
+|cubic|$y = x^3 - 3x$|an S-shaped curve with up to two turns|
+|reciprocal|$y = \frac{6}{x}$|two separate branches that never touch the axes|
+|exponential|$y = 2^x$|rises (or falls) faster and faster; never touches the x-axis|
+!plot A reciprocal graph, y = 6/x (blue), and an exponential graph, y = 2^x (orange). | win -5 5 -8 9 | f 6/x from -5 to -0.4 | f 6/x from 0.4 to 5 c0 | f 2^x c1
+!warn A reciprocal graph such as $y = \frac{6}{x}$ has **no point at $x = 0$**, because you cannot divide by 0. Its two branches must not be joined across the $y$-axis.
+## Solving equations from a graph
+The graph of $y = x^2 - 2x - 3$ can solve equations.
+!key The solutions of $f(x) = k$ are the **$x$-coordinates of the points where the graph of $y = f(x)$ meets the line $y = k$**. Read down to the $x$-axis.
+!ex Use the graph of $y = x^2 - 2x - 3$ to solve (a) $x^2 - 2x - 3 = 0$ and (b) $x^2 - 2x - 3 = 2$.
+(a) $y = 0$ is the $x$-axis. The curve crosses it at :: $x = -1$ and $x = 3$
+(b) Draw the horizontal line $y = 2$. It meets the curve at about :: $x = -1.4$ and $x = 3.4$
+= (a) −1 and 3; (b) about −1.4 and 3.4
+!end
+The points where a graph crosses the $x$-axis are called its **roots** (or zeros).
+!ex The equation $x^2 - 2x - 3 = x - 1$ is to be solved using the same graph. Which line should be drawn?
+The left side is the curve already drawn. The right side is the line :: $y = x - 1$
+Draw it (through (0, −1) and (3, 2)). The solutions are the $x$-coordinates where it crosses the curve.
+= Draw $y = x - 1$ and read off where the two graphs cross
+!end
+!exam Solutions read from a graph are **estimates**. Give them to 1 decimal place, and show the line you drew.
+## Graphs that meet [E]
+Two graphs drawn on the same axes cross where both rules are true at once, so their crossing points solve the simultaneous equations. Extended students must often **rearrange** an equation to find which line to draw.
+!ex The graph of $y = x^2 - 2x - 3$ is drawn. Which line must be drawn to solve $x^2 - 3x - 1 = 0$?
+Make the left side look like the curve. Start with the equation :: $x^2 - 3x - 1 = 0$
+The curve has $-2x$, so add $x$ to both sides :: $x^2 - 2x - 1 = x$
+The curve has $-3$, so subtract 2 from both sides :: $x^2 - 2x - 3 = x - 2$
+= Draw the line $y = x - 2$
+!end
+## The gradient of a curve [E]
+A curve does not have one gradient: it gets steeper or flatter as you move along it. The gradient **at a point** is the gradient of the **tangent** at that point.
+!def Tangent | A straight line that just touches a curve at one point, without crossing it there.
+1. Place a ruler so that it touches the curve at the point, with equal "gaps" on either side.
+2. Draw a long tangent.
+3. Pick two points on the tangent, far apart, and work out $\text{gradient} = \dfrac{\text{change in } y}{\text{change in } x}$.
+!plot The tangent to y = x² − 2x − 3 at the point (3, 0) has gradient 4. | win -1 5 -5 6 | f x^2-2x-3 | f 4x-12 dash c1 | pt 3 0 | pt 4 4 | pt 2 -4 | dseg 2 -4 4 -4 | dseg 4 -4 4 4 | lab 3 -4.6 2 | lab 4.35 0 8
+For the tangent in the diagram, the line rises 8 while going 2 across, so the gradient is $8 \div 2 = 4$.
+!try Complete the table for $y = 6 - x^2$ at $x = -3$. :: (−3)² = 9, and 6 − 9 = −3.
+>>>
+F: $f(x) = k$ :: Solved by the x-coordinates where y = f(x) meets the line y = k
+F: $\text{gradient of a curve at a point} = \text{gradient of the tangent there}$ :: Extended
+W: Use brackets for negative x: $(-2)^2 = 4$.
+W: Join points with a smooth curve, not with straight lines and not with a ruler.
+W: Do not join the two branches of a reciprocal graph.
+W: The bottom of a parabola is curved, not flat between two equal points.
+W: Read solutions from the x-axis, not the y-axis.
+M: Table of values :: Each y value correct, with negative x values handled correctly
+M: Draw the graph :: Points plotted to half a square and joined by a smooth curve
+M: Solve from a graph :: The correct line drawn and the x-coordinates of the intersections read off
+M: Gradient at a point :: A tangent drawn, and rise ÷ run from two points on it
+C: [1] For $y = x^2 - 4x$, what is $y$ when $x = -2$? | −12 | −4 | 4 | *12 | (−2)² − 4(−2) = 4 + 8 = 12.
+C: [1] The graph of $y = x^2 - 5x + 4$ crosses the x-axis at 1 and 4. The solutions of $x^2 - 5x + 4 = 0$ are | 0 and 4 | *1 and 4 | −1 and −4 | 4 only | The roots are where the graph meets y = 0.
+C: [1] Which graph has two separate branches? | $y = x^2$ | $y = 2x + 1$ | *$y = \frac{4}{x}$ | $y = 2^x$ | A reciprocal graph has no value at x = 0, so it is in two parts.
+C: [1] To solve $x^2 - x - 2 = 3$ from the graph of $y = x^2 - x - 2$, you draw | the line $x = 3$ | *the line $y = 3$ | the line $y = x + 3$ | a tangent at $x = 3$ | The right-hand side is the constant 3.
+C: [1] The gradient of a curve at a point is found by drawing | a chord | a horizontal line | *a tangent | the line of symmetry | The tangent has the same steepness as the curve at that point.
+N: [2] For $y = x^2 + 3x - 5$, find the value of y when $x = -4$. => -1 {(-4)^2+3*(-4)-5} | M1 16 − 12 − 5 | A1 −1
+N: [2] For $y = \dfrac{12}{x}$, find the value of y when $x = -1.5$. => -8 {12/(-1.5)} | M1 12 ÷ (−1.5) | A1 −8
+N: [2] For $y = 2^x$, find the value of y when $x = -3$. => 0.125 ~ 1/8 {2^(-3)} | M1 1 ÷ 2³ | A1 0.125
+N: [3] The graph of $y = x^2 - 2x - 3$ is drawn. To solve $x^2 - 4x + 1 = 0$ you draw the line $y = mx + c$. Find the value of m. => 2 | M1 add 2x and subtract 4: x² − 2x − 3 = 2x − 4 | A1 the line is y = 2x − 4, so m = 2
+N: [2] A tangent to a curve passes through (1, 2) and (5, 14). Find the gradient of the curve at the point of contact. => 3 {(14-2)/(5-1)} | M1 (14 − 2) ÷ (5 − 1) | A1 3
+N: [2] For $y = x^3 - 2x$, find the value of y when $x = -2$. => -4 {(-2)^3-2*(-2)} | M1 −8 + 4 | A1 −4

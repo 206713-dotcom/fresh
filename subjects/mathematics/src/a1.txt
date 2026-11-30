@@ -1,0 +1,243 @@
+== ma-1-1
+S: The modulus of a number is its size, with the sign thrown away. This lecture explains what the modulus means, how to draw modulus graphs, and how to solve equations and inequalities that contain a modulus, both by squaring and by sketching.
+<<<
+## What the modulus means
+!def Modulus | $\lvert x \rvert$ is the distance of $x$ from 0 on the number line, so it is never negative. $\lvert 5 \rvert = 5$ and $\lvert -5 \rvert = 5$.
+$$\lvert x \rvert = \begin{cases} x & x \ge 0 \\ -x & x < 0 \end{cases}$$
+!analogy Think of the modulus as a machine that removes the minus sign. It leaves positive numbers alone and flips negative ones.
+!key $\lvert a - b \rvert$ is the **distance between** $a$ and $b$. So $\lvert x - 3 \rvert = 2$ means "$x$ is 2 away from 3", giving $x = 1$ or $x = 5$.
+## Modulus graphs
+To draw $y = \lvert f(x) \rvert$: draw $y = f(x)$, then **reflect any part below the x-axis** up into the x-axis.
+!plot Solid: the modulus of 2x − 3. Dashed: y = 2x − 3 itself, whose part below the x-axis gets flipped up. | win -2 5 -4 6 | f 2*x-3 dash c1 | f abs(2*x-3) c0 | pt 1.5 0 (1.5, 0) | pt 0 3 3
+!note $y = \lvert f(x) \rvert$ is never below the x-axis. Its graph has a sharp V-shaped corner where $f(x) = 0$.
+## Equations with a modulus
+!key Two methods: (1) **split** into $f(x) = g(x)$ or $f(x) = -g(x)$; (2) **square both sides**, because $\lvert a \rvert^2 = a^2$. Always check answers in the original equation when one side is not a modulus.
+!ex Solve $\lvert 2x - 1 \rvert = \lvert x + 4 \rvert$.
+Square both sides :: $(2x - 1)^2 = (x + 4)^2$
+Expand :: $4x^2 - 4x + 1 = x^2 + 8x + 16$
+Rearrange :: $3x^2 - 12x - 15 = 0$, so $x^2 - 4x - 5 = 0$
+Factorise :: $(x - 5)(x + 1) = 0$
+= $x = 5$ or $x = -1$
+!end
+!ex Solve $\lvert 3x + 2 \rvert = 2x + 6$.
+Case 1 :: $3x + 2 = 2x + 6$ gives $x = 4$
+Case 2 :: $3x + 2 = -(2x + 6)$ gives $5x = -8$, $x = -1.6$
+Check $x = 4$ :: $\lvert 14 \rvert = 14$ ✓
+Check $x = -1.6$ :: $\lvert -2.8 \rvert = 2.8$ and $2(-1.6) + 6 = 2.8$ ✓
+= $x = 4$ or $x = -1.6$
+!end
+!warn If the right-hand side can be negative, a "solution" from splitting may be false. A modulus can never equal a negative number, so always check.
+## Inequalities with a modulus
+!key $\lvert x - a \rvert < b$ means $a - b < x < a + b$ (within $b$ of $a$). $\lvert x - a \rvert > b$ means $x < a - b$ or $x > a + b$.
+!ex Solve $\lvert x - 3 \rvert < 5$.
+Within 5 of 3 :: $3 - 5 < x < 3 + 5$
+= $-2 < x < 8$
+!end
+!ex Solve $\lvert x + 1 \rvert > \lvert 2x - 4 \rvert$.
+Square (both sides are non-negative) :: $(x + 1)^2 > (2x - 4)^2$
+Expand :: $x^2 + 2x + 1 > 4x^2 - 16x + 16$
+Rearrange :: $0 > 3x^2 - 18x + 15$, so $x^2 - 6x + 5 < 0$
+Factorise :: $(x - 1)(x - 5) < 0$
+= $1 < x < 5$
+!end
+!tip Sketch both graphs. The answer to $\lvert f \rvert > \lvert g \rvert$ is where the first graph is higher, and the critical values are where they cross.
+>>>
+F: $\lvert x - a \rvert < b \iff a - b < x < a + b$ :: Modulus inequality, "within b of a"
+F: $\lvert a \rvert^2 = a^2$ :: Why squaring removes a modulus
+W: |x| is never negative.
+W: Check answers when only one side has a modulus.
+W: Square only when both sides are non-negative.
+W: |x − a| > b gives two separate intervals.
+M: Modulus equation :: Squared or split correctly, both solutions found and checked
+M: Modulus inequality :: Critical values, then the correct region
+C: [1] The value of $\lvert -7 \rvert$ is | −7 | *7 | 0 | 49 | Distance from 0.
+C: [1] $\lvert x - 2 \rvert = 3$ has solutions | 5 only | *−1 and 5 | 1 and 5 | −5 and 1 | 3 away from 2.
+C: [1] $\lvert x \rvert < 4$ is the same as | x < 4 | *−4 < x < 4 | x > −4 | x < −4 or x > 4 | Within 4 of 0.
+C: [1] The graph of $y = \lvert f(x) \rvert$ is | always above y = f(x) | *f(x) with negative parts reflected in the x-axis | f(x) reflected in the y-axis | a straight line | Flip up the negative part.
+C: [1] $\lvert 2x + 1 \rvert = -3$ has | one solution | two solutions | *no solutions | infinitely many | A modulus cannot be negative.
+N: [2] Solve $\lvert x - 4 \rvert = 6$. Give the negative solution. => -2 | A1 4 − 6
+N: [3] Solve $\lvert 2x - 3 \rvert = \lvert x + 3 \rvert$. Give the positive non-zero solution. => 6 | M1 square both sides | A1 x = 0 or 6
+N: [2] $\lvert x - 5 \rvert < 2$ gives $a < x < b$. Find $b$. => 7 | A1 5 + 2
+N: [3] Solve $\lvert 3x - 1 \rvert = x + 5$. Give the larger solution. => 3 | M1 3x − 1 = x + 5 | A1 3
+N: [3] How many integers satisfy $\lvert x + 2 \rvert \le 3$? => 7 | A1 −5 to 1 inclusive
+N: [3] Solve $\lvert x - 1 \rvert > \lvert x + 3 \rvert$, giving $x < k$. Find $k$. => -1 | M1 (x − 1)² > (x + 3)² | A1 −8x > 8
+
+== ma-1-2
+S: Polynomials can be divided just like numbers. This lecture shows long division of polynomials, the remainder theorem (the remainder from dividing by x − a is f(a)), and the factor theorem, which lets you find factors and unknown constants quickly.
+<<<
+## Dividing polynomials
+!def Polynomial | An expression made of whole-number powers of $x$, like $2x^3 - 5x^2 + x + 7$. Its **degree** is the highest power (here 3).
+!key When $f(x)$ is divided by $(x - a)$: $f(x) = (x - a)\,q(x) + r$, where $q(x)$ is the **quotient** (one degree lower) and $r$ is the **remainder** (a number).
+!ex Divide $x^3 - 2x^2 - 5x + 6$ by $(x - 3)$.
+How many $x$'s into $x^3$? :: $x^2$; take away $x^2(x - 3) = x^3 - 3x^2$, leaving $x^2 - 5x + 6$
+How many into $x^2$? :: $x$; take away $x(x - 3) = x^2 - 3x$, leaving $-2x + 6$
+How many into $-2x$? :: $-2$; take away $-2(x - 3) = -2x + 6$, leaving 0
+= Quotient $x^2 + x - 2$, remainder 0
+!end
+!tip Write in every power, using 0 for missing ones. Divide $x^3 + 1$ as $x^3 + 0x^2 + 0x + 1$.
+!note A quick alternative is **comparing coefficients**: write $f(x) = (x - a)(px^2 + qx + s) + r$, expand and match the numbers in front of each power.
+## The remainder theorem
+!key **Remainder theorem:** the remainder when $f(x)$ is divided by $(x - a)$ is $f(a)$. For $(ax - b)$, the remainder is $f\!\left(\frac{b}{a}\right)$.
+!ex Find the remainder when $f(x) = 2x^3 + x^2 - 4x + 1$ is divided by $(x + 2)$.
+$x + 2 = 0$ when $x = -2$ :: $f(-2) = 2(-8) + 4 + 8 + 1$
+= Remainder $-3$
+!end
+!warn For $(x + 2)$, substitute $x = -2$, not $+2$. Set the divisor equal to zero.
+## The factor theorem
+!key **Factor theorem:** $(x - a)$ is a factor of $f(x)$ exactly when $f(a) = 0$.
+!ex Factorise $f(x) = x^3 - 7x + 6$ completely.
+Try factors of 6 :: $f(1) = 1 - 7 + 6 = 0$, so $(x - 1)$ is a factor
+Divide :: $x^3 - 7x + 6 = (x - 1)(x^2 + x - 6)$
+Factorise the quadratic :: $(x - 1)(x + 3)(x - 2)$
+= $(x - 1)(x - 2)(x + 3)$
+!end
+!ex $(x - 2)$ is a factor of $x^3 + ax^2 - 4x + 4$. Find $a$.
+$f(2) = 0$ :: $8 + 4a - 8 + 4 = 0$
+= $a = -1$
+!end
+## Two unknowns
+!ex $f(x) = x^3 + ax^2 + bx - 6$ has a factor $(x - 1)$ and leaves remainder 12 when divided by $(x - 3)$. Find $a$ and $b$.
+$f(1) = 0$ :: $1 + a + b - 6 = 0$, so $a + b = 5$
+$f(3) = 12$ :: $27 + 9a + 3b - 6 = 12$, so $3a + b = -3$
+Subtract :: $2a = -8$
+= $a = -4$, $b = 9$
+!end
+>>>
+F: $f(x) = (x - a)q(x) + r$ :: Division of a polynomial
+F: $r = f(a)$ :: Remainder theorem
+F: $f(a) = 0 \iff (x - a) \text{ is a factor}$ :: Factor theorem
+W: Include zero terms for missing powers.
+W: For (x + 2), use x = −2.
+W: For (2x − 1), use x = ½.
+W: Two unknowns need two equations.
+M: Factor theorem :: f(a) = 0 shown, then division and full factorisation
+M: Remainder theorem :: Correct substitution, equations solved
+C: [1] The remainder when $x^2 + 3x + 1$ is divided by $(x - 1)$ is | 1 | 4 | *5 | 0 | f(1).
+C: [1] $(x + 1)$ is a factor of f(x) when | f(1) = 0 | *f(−1) = 0 | f(0) = 1 | f(−1) = 1 | Set x + 1 = 0.
+C: [1] Dividing a cubic by a linear factor gives a quotient of degree | 1 | *2 | 3 | 0 | One less.
+C: [1] To find the remainder on division by $(2x - 1)$ substitute | x = 2 | x = 1 | *x = ½ | x = −½ | 2x − 1 = 0.
+C: [1] $x^3 - 8$ has a factor | x + 2 | *x − 2 | x − 8 | x + 8 | f(2) = 0.
+N: [2] Find the remainder when $x^3 - 4x + 5$ is divided by $(x - 2)$. => 5 | A1 8 − 8 + 5
+N: [2] Find the remainder when $2x^3 + 3x^2 - 1$ is divided by $(x + 1)$. => 0 | A1 −2 + 3 − 1
+N: [3] $(x - 3)$ is a factor of $x^3 - 2x^2 + kx + 6$. Find $k$. => -5 | M1 27 − 18 + 3k + 6 = 0 | A1 −5
+N: [3] Find the remainder when $4x^3 - x + 2$ is divided by $(2x - 1)$. => 2 {4/8-0.5+2} | A1 0.5 − 0.5 + 2
+N: [3] $x^3 + ax^2 + bx + 2$ has factors $(x - 1)$ and $(x + 2)$. Find $a$. => 0 | M1 a + b = −3 | M1 4a − 2b = 6 | A1 a = 0
+N: [3] $x^3 - 6x^2 + 11x - 6 = (x - 1)(x - 2)(x - c)$. Find $c$. => 3 | A1 3
+
+== ma-1-3
+S: Partial fractions undo the adding of fractions: they split one complicated fraction into a sum of simple ones. This lecture covers the three standard denominators (distinct linear factors, a repeated factor, and an irreducible quadratic) and improper fractions.
+<<<
+## The idea
+Adding fractions: $\frac{2}{x - 1} + \frac{3}{x + 2} = \frac{5x + 1}{(x - 1)(x + 2)}$. Partial fractions go **backwards**, from the right side to the left.
+!analogy Like taking apart a Lego model back into its basic bricks, so each brick can be differentiated, integrated or expanded on its own.
+## Distinct linear factors
+$$\frac{px + q}{(x - a)(x - b)} \equiv \frac{A}{x - a} + \frac{B}{x - b}$$
+!ex Express $\dfrac{5x + 1}{(x - 1)(x + 2)}$ in partial fractions.
+Write :: $\frac{5x + 1}{(x - 1)(x + 2)} \equiv \frac{A}{x - 1} + \frac{B}{x + 2}$
+Multiply by the denominator :: $5x + 1 \equiv A(x + 2) + B(x - 1)$
+Put $x = 1$ :: $6 = 3A$, so $A = 2$
+Put $x = -2$ :: $-9 = -3B$, so $B = 3$
+= $\dfrac{2}{x - 1} + \dfrac{3}{x + 2}$
+!end
+!key Choose values of $x$ that make one bracket zero: each one kills a term and gives a constant at once (the "cover-up" idea).
+## A repeated factor
+$$\frac{px^2 + qx + r}{(x - a)(x - b)^2} \equiv \frac{A}{x - a} + \frac{B}{x - b} + \frac{C}{(x - b)^2}$$
+!ex Express $\dfrac{x + 5}{(x + 1)(x - 1)^2}$ in partial fractions.
+Multiply out :: $x + 5 \equiv A(x - 1)^2 + B(x + 1)(x - 1) + C(x + 1)$
+$x = 1$ :: $6 = 2C$, so $C = 3$
+$x = -1$ :: $4 = 4A$, so $A = 1$
+Compare $x^2$ coefficients :: $0 = A + B$, so $B = -1$
+= $\dfrac{1}{x + 1} - \dfrac{1}{x - 1} + \dfrac{3}{(x - 1)^2}$
+!end
+!warn A repeated factor $(x - b)^2$ needs **two** fractions: one over $(x - b)$ and one over $(x - b)^2$.
+## An irreducible quadratic factor
+When a quadratic like $x^2 + 4$ will not factorise, its fraction needs a **linear** top:
+$$\frac{\dots}{(x - a)(x^2 + c)} \equiv \frac{A}{x - a} + \frac{Bx + C}{x^2 + c}$$
+!ex Express $\dfrac{3x^2 + 4}{(x - 2)(x^2 + 1)}$ in partial fractions.
+Multiply out :: $3x^2 + 4 \equiv A(x^2 + 1) + (Bx + C)(x - 2)$
+$x = 2$ :: $16 = 5A$, so $A = 3.2$
+Compare $x^2$ :: $3 = A + B$, so $B = -0.2$
+Compare constants :: $4 = A - 2C$, so $C = -0.4$
+= $\dfrac{3.2}{x - 2} + \dfrac{-0.2x - 0.4}{x^2 + 1}$, or $\dfrac{16}{5(x - 2)} - \dfrac{x + 2}{5(x^2 + 1)}$
+!end
+## Improper fractions
+!def Improper | The top has degree at least as big as the bottom. Divide first to get a polynomial plus a proper fraction.
+!ex Express $\dfrac{x^2 + 1}{(x - 1)(x + 1)}$ in partial fractions.
+Degree 2 over degree 2: divide :: $\frac{x^2 + 1}{x^2 - 1} = 1 + \frac{2}{x^2 - 1}$
+Split $\frac{2}{(x - 1)(x + 1)}$ :: $A = 1$, $B = -1$
+= $1 + \dfrac{1}{x - 1} - \dfrac{1}{x + 1}$
+!end
+>>>
+F: $\frac{A}{x - a} + \frac{B}{x - b}$ :: Distinct linear factors
+F: $\frac{A}{x - a} + \frac{B}{x - b} + \frac{C}{(x - b)^2}$ :: Repeated factor
+F: $\frac{A}{x - a} + \frac{Bx + C}{x^2 + c}$ :: Irreducible quadratic
+W: A repeated factor needs two fractions.
+W: An irreducible quadratic needs Bx + C on top.
+W: Divide first if the fraction is improper.
+W: Use the identity, not the original fraction, when substituting.
+M: Partial fractions :: Correct form, constants found by substitution or comparing, answer written out
+C: [1] $\frac{3}{(x - 1)(x + 2)}$ splits as | A/(x − 1) only | *A/(x − 1) + B/(x + 2) | (Ax + B)/(x − 1) | A/(x − 1)² | Distinct linear factors.
+C: [1] The form for $\frac{1}{x(x + 1)^2}$ has how many constants? | 2 | *3 | 4 | 1 | A/x + B/(x + 1) + C/(x + 1)².
+C: [1] Over $x^2 + 9$ the numerator should be | A | *Bx + C | Ax² | A/x | Linear top.
+C: [1] $\frac{x^3}{x^2 - 1}$ is | proper | *improper | already split | undefined | Top degree is higher.
+C: [1] In $\frac{2}{(x - 3)(x + 1)} = \frac{A}{x - 3} + \frac{B}{x + 1}$, put x = 3 to get | B | *A | both | neither | It kills the B term.
+N: [2] $\frac{4}{(x - 1)(x + 1)} = \frac{A}{x - 1} + \frac{B}{x + 1}$. Find $A$. => 2 | A1 4 = 2A
+N: [2] Same identity. Find $B$. => -2 | A1 4 = −2B
+N: [3] $\frac{3x + 1}{(x - 1)(x + 2)} = \frac{A}{x - 1} + \frac{B}{x + 2}$. Find $B$. => 1.67 ~ 5/3 {5/3} | A1 −5 = −3B
+N: [3] $\frac{x + 3}{x(x + 1)^2} = \frac{A}{x} + \frac{B}{x + 1} + \frac{C}{(x + 1)^2}$. Find $C$. => -2 | A1 2 = −C
+N: [3] Same identity. Find $A$. => 3 | A1 3 = A
+N: [3] Same identity. Find $B$. => -3 | M1 compare x²: 0 = A + B | A1 −3
+
+== ma-1-4
+S: The binomial expansion from AS only worked for positive whole-number powers. This lecture extends it to any power, negative or fractional, giving an infinite series, and explains for which values of x the series is valid.
+<<<
+## The general binomial expansion
+For any rational $n$:
+$$(1 + x)^n = 1 + nx + \frac{n(n - 1)}{2!}x^2 + \frac{n(n - 1)(n - 2)}{3!}x^3 + \dots$$
+!key If $n$ is a positive whole number, the series stops. Otherwise it **goes on forever**, and is only valid for $\lvert x \rvert < 1$.
+!ex Expand $(1 + x)^{-1}$ up to the term in $x^3$.
+$n = -1$ :: $1 + (-1)x + \frac{(-1)(-2)}{2}x^2 + \frac{(-1)(-2)(-3)}{6}x^3$
+= $1 - x + x^2 - x^3$, valid for $\lvert x \rvert < 1$
+!end
+!ex Expand $\sqrt{1 - 2x}$ up to the term in $x^2$.
+$n = \frac{1}{2}$, and $x$ is replaced by $-2x$ :: $1 + \frac{1}{2}(-2x) + \frac{\frac{1}{2}(-\frac{1}{2})}{2}(-2x)^2$
+Simplify :: $1 - x - \frac{1}{8}(4x^2)$
+= $1 - x - \frac{1}{2}x^2$, valid for $\lvert x \rvert < \frac{1}{2}$
+!end
+!warn Replace $x$ by the **whole** term in brackets, including its sign and coefficient, and square that whole term: $(-2x)^2 = 4x^2$.
+## When the first term is not 1
+!key Take out the first term as a factor: $(a + bx)^n = a^n\left(1 + \frac{b}{a}x\right)^n$, valid for $\left\lvert \frac{bx}{a} \right\rvert < 1$.
+!ex Expand $(2 + x)^{-2}$ up to the term in $x^2$.
+Factor out 2 :: $2^{-2}\left(1 + \frac{x}{2}\right)^{-2} = \frac{1}{4}\left(1 + \frac{x}{2}\right)^{-2}$
+Expand :: $\frac{1}{4}\left(1 - 2\cdot\frac{x}{2} + \frac{(-2)(-3)}{2}\cdot\frac{x^2}{4}\right)$
+Simplify :: $\frac{1}{4}\left(1 - x + \frac{3}{4}x^2\right)$
+= $\frac{1}{4} - \frac{1}{4}x + \frac{3}{16}x^2$, valid for $\lvert x \rvert < 2$
+!end
+## Using partial fractions with the expansion
+!ex Expand $\dfrac{1}{(1 - x)(1 + 2x)}$ up to $x^2$, given that it equals $\dfrac{1/3}{1 - x} + \dfrac{2/3}{1 + 2x}$.
+First :: $\frac{1}{3}(1 + x + x^2)$
+Second :: $\frac{2}{3}(1 - 2x + 4x^2)$
+Add :: $\left(\frac{1}{3} + \frac{2}{3}\right) + \left(\frac{1}{3} - \frac{4}{3}\right)x + \left(\frac{1}{3} + \frac{8}{3}\right)x^2$
+= $1 - x + 3x^2$, valid for $\lvert x \rvert < \frac{1}{2}$ (the stricter range)
+!end
+## Approximations
+!tip To approximate a value like $\sqrt{0.98}$, write it as $(1 - 0.02)^{1/2}$ and substitute $x = 0.02$ into a few terms.
+>>>
+F: $(1 + x)^n = 1 + nx + \frac{n(n - 1)}{2!}x^2 + \dots$ :: General binomial, valid for |x| < 1
+F: $(a + bx)^n = a^n\left(1 + \tfrac{b}{a}x\right)^n$ :: Take out the first term
+W: Replace x with the whole term, sign included.
+W: Factor out aⁿ, not a.
+W: State the range of validity.
+W: With two expansions, the stricter range applies.
+M: Binomial for any n :: Correct form with brackets, simplified terms, range stated
+C: [1] $(1 + x)^{-1}$ is valid for | all x | *|x| < 1 | x > 0 | x < 1 | Infinite series.
+C: [1] The $x$ term in $(1 + x)^{1/2}$ is | x | *½x | 2x | −½x | nx.
+C: [1] $(1 - 3x)^{-1}$ is valid for | |x| < 3 | *|x| < ⅓ | |x| < 1 | all x | |3x| < 1.
+C: [1] $(4 + x)^{1/2}$ should first be written as | 4(1 + x)^½ | *2(1 + x/4)^½ | (1 + 4x)^½ | ½(4 + x) | 4^½ = 2.
+C: [1] The $x^2$ coefficient in $(1 + x)^{-2}$ is | −2 | 1 | *3 | −3 | (−2)(−3)/2.
+N: [2] Find the coefficient of $x^2$ in $(1 + x)^{-3}$. => 6 | A1 (−3)(−4)/2
+N: [3] Find the coefficient of $x^2$ in $(1 - 2x)^{1/2}$. => -0.5 | A1 −⅛ × 4
+N: [3] Find the coefficient of $x$ in $(1 + 3x)^{-1/3}$. => -1 | A1 −⅓ × 3
+N: [3] Find the coefficient of $x^2$ in $(1 + 4x)^{1/2}$. => -2 | A1 −⅛ × 16
+N: [3] $(2 - x)^{-1}$ is valid for $\lvert x \rvert < k$. Find $k$. => 2 | A1 |x/2| < 1
+N: [3] Find the coefficient of $x^2$ in $(1 - x)^{-1}(1 + x)$. => 2 | M1 (1 + x + x²)(1 + x) | A1 1 + 1

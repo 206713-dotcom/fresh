@@ -1,0 +1,195 @@
+== mi-6-1
+S: Pythagoras' theorem links the three sides of every right-angled triangle. This lecture explains the theorem, shows how to find the longest side and a shorter side, how to test whether a triangle is right-angled, and how to spot right-angled triangles hidden in other problems.
+<<<
+## The theorem
+!key **In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides:** $a^2 + b^2 = c^2$, where $c$ is the hypotenuse.
+!def Hypotenuse | The longest side of a right-angled triangle. It is always **opposite the right angle**.
+!plot A right-angled triangle with sides 3, 4 and 5: 3² + 4² = 9 + 16 = 25 = 5². | noaxes | win -0.5 5 -0.5 4 | square | poly 0 0 4 0 4 3 | right 0 0 4 0 4 3 | lab 2 -0.3 4 | lab 4.3 1.5 3 | lab 1.7 1.75 5 (hypotenuse)
+The live model on this page shows why: the two small squares together always have the same area as the big one.
+## Finding the hypotenuse: add
+!ex Find the hypotenuse of a right-angled triangle with shorter sides 7 cm and 9 cm.
+Square both shorter sides and **add** :: $7^2 + 9^2 = 49 + 81 = 130$
+Square root :: $\sqrt{130} = 11.40...$
+= 11.4 cm
+!end
+## Finding a shorter side: subtract
+!ex A right-angled triangle has hypotenuse 13 cm and one side 5 cm. Find the other side.
+Square the hypotenuse and the known side, and **subtract** :: $13^2 - 5^2 = 169 - 25 = 144$
+Square root :: $\sqrt{144} = 12$
+= 12 cm
+!end
+!key **Longest side wanted: add the squares. Shorter side wanted: subtract the squares.** Check: the hypotenuse must come out as the longest side.
+!warn Do not add the sides and then square, and do not forget the square root at the end.
+## Is it right-angled?
+The theorem also works backwards: if $a^2 + b^2 = c^2$, the angle opposite $c$ is a right angle.
+!ex A triangle has sides 8, 15 and 17. Is it right-angled?
+Square the two shorter sides and add :: $64 + 225 = 289$
+Square the longest side :: $17^2 = 289$
+They are equal.
+= Yes, it is right-angled
+!end
+## Hidden right-angled triangles
+Look for right angles in: rectangles (the diagonal), isosceles triangles (cut down the middle), ladders against walls, distances on a grid, and bearings due north and east.
+!ex A ladder 6 m long leans against a wall. Its foot is 1.5 m from the wall. How high up the wall does it reach?
+The ladder is the hypotenuse :: 6 m
+Subtract the squares :: $6^2 - 1.5^2 = 36 - 2.25 = 33.75$
+Square root :: $\sqrt{33.75} = 5.809...$
+= 5.81 m
+!end
+!ex Find the height of an isosceles triangle with equal sides 10 cm and base 12 cm.
+The height splits the base in half :: half-base = 6 cm
+Right-angled triangle with hypotenuse 10 :: $10^2 - 6^2 = 64$
+= height = 8 cm
+!end
+!ex A ship sails 9 km north, then 12 km east. How far is it from its start?
+North and east are at right angles :: $9^2 + 12^2 = 81 + 144 = 225$
+= 15 km
+!end
+!try Find the length of the diagonal of a rectangle 6 cm by 4 cm. :: √(36 + 16) = √52 = 7.21 cm.
+>>>
+F: $a^2 + b^2 = c^2$ :: c is the hypotenuse
+F: $c = \sqrt{a^2 + b^2}$ :: Finding the hypotenuse
+F: $a = \sqrt{c^2 - b^2}$ :: Finding a shorter side
+W: The hypotenuse is opposite the right angle and is the longest side.
+W: Subtract the squares when finding a shorter side.
+W: Take the square root at the end.
+W: Pythagoras only works in right-angled triangles.
+M: Pythagoras :: The squares added or subtracted correctly, then the square root, to 3 s.f.
+C: [1] The shorter sides are 6 and 8. The hypotenuse is | 14 | *10 | 48 | 100 | √(36 + 64) = 10.
+C: [1] The hypotenuse is 25 and one side is 7. The other side is | 18 | 26 | *24 | 32 | √(625 − 49) = 24.
+C: [1] Which set of sides makes a right-angled triangle? | 4, 5, 6 | *9, 12, 15 | 5, 6, 8 | 2, 3, 4 | 81 + 144 = 225 = 15².
+C: [1] In a right-angled triangle, the hypotenuse is | the shortest side | next to the right angle | *opposite the right angle | the base | It faces the 90°.
+C: [1] A square has side 5 cm. Its diagonal is | 10 cm | *7.07 cm | 25 cm | 5 cm | √50.
+N: [2] Find the hypotenuse of a right-angled triangle with sides 5 cm and 9 cm, to 3 s.f., in cm. => 10.3 {sqrt(25+81)} | M1 √106 | A1 10.3
+N: [2] The hypotenuse is 20 cm and one side is 16 cm. Find the other side in cm. => 12 {sqrt(400-256)} | M1 √144 | A1 12
+N: [3] A ladder 5 m long has its foot 1.4 m from a wall. How high up the wall does it reach, in m? => 4.8 {sqrt(25-1.96)} | M1 √(25 − 1.96) | A1 4.8
+N: [3] Find the distance between (1, 2) and (7, 10). => 10 {sqrt(36+64)} | M1 differences 6 and 8 | A1 10
+N: [3] An isosceles triangle has equal sides 13 cm and base 10 cm. Find its area in cm². => 60 {0.5*10*12} | M1 height √(169 − 25) = 12 | A1 60
+N: [2] A walker goes 5 km east then 8 km south. Find her distance from the start, to 3 s.f., in km. => 9.43 {sqrt(89)} | M1 √89 | A1 9.43
+
+== mi-6-2
+S: Trigonometry finds angles and sides in right-angled triangles using three ratios: sine, cosine and tangent. This lecture shows how to label the sides, choose the right ratio with SOH CAH TOA, find a missing side or angle, and solve problems with angles of elevation and depression.
+<<<
+## Labelling the sides
+In a right-angled triangle, pick the angle you are working with, called $\theta$. Then the sides are named **from that angle**.
+!def Hypotenuse (H) | The longest side, opposite the right angle.
+!def Opposite (O) | The side opposite the angle $\theta$: it does not touch $\theta$.
+!def Adjacent (A) | The side next to $\theta$ that is not the hypotenuse.
+!plot The sides named from the angle θ. | noaxes | win -0.5 7.6 -0.5 4.2 | square | poly 0 0 5 0 5 3.5 | right 0 0 5 0 5 3.5 | ang 5 0 0 0 5 3.5 θ | lab 2.5 -0.35 adjacent (A) | lab 6.3 1.75 opposite (O) | lab 2.05 2.15 hypotenuse (H)
+!warn The opposite and adjacent sides **swap** if you work from the other acute angle. Always label from the angle in the question.
+## The three ratios
+$$\sin\theta = \frac{O}{H} \qquad \cos\theta = \frac{A}{H} \qquad \tan\theta = \frac{O}{A}$$
+!key Remember **SOH CAH TOA**: Sine = Opposite over Hypotenuse, Cosine = Adjacent over Hypotenuse, Tangent = Opposite over Adjacent.
+**Choosing the ratio:** cross off the side you neither know nor want. The two sides left tell you which ratio: O and H → sin, A and H → cos, O and A → tan.
+## Finding a side
+!ex In a right-angled triangle, angle $\theta = 35°$ and the hypotenuse is 12 cm. Find the opposite side $x$.
+Sides involved: opposite (wanted) and hypotenuse (known) :: SOH, use sin
+Write the ratio :: $\sin 35° = \dfrac{x}{12}$
+Multiply both sides by 12 :: $x = 12 \sin 35° = 6.882...$
+= 6.88 cm
+!end
+!ex Angle $\theta = 50°$ and the adjacent side is 8 cm. Find the hypotenuse $h$.
+Sides: adjacent (known) and hypotenuse (wanted) :: CAH, use cos
+Ratio :: $\cos 50° = \dfrac{8}{h}$
+The unknown is on the bottom: swap it with the cos :: $h = \dfrac{8}{\cos 50°} = 12.44...$
+= 12.4 cm
+!end
+!key If the unknown side is on **top**, multiply. If it is on the **bottom**, divide.
+## Finding an angle
+Use the **inverse** function on the calculator: $\sin^{-1}$, $\cos^{-1}$ or $\tan^{-1}$ (usually SHIFT then sin, cos or tan).
+!ex A right-angled triangle has opposite 5 cm and adjacent 9 cm. Find the angle $\theta$.
+Opposite and adjacent :: TOA, use tan
+Ratio :: $\tan\theta = \dfrac{5}{9}$
+Inverse tan :: $\theta = \tan^{-1}\left(\dfrac{5}{9}\right) = 29.05...°$
+= 29.1°
+!end
+!warn Check the calculator is in **degrees** (a small D on the screen). In radians every answer is wrong.
+## Elevation and depression
+!def Angle of elevation | The angle **up** from the horizontal to an object above you.
+!def Angle of depression | The angle **down** from the horizontal to an object below you.
+!plot From A on the ground the angle of elevation of the top T of the tower is θ. From T, the angle of depression of A is the same θ (alternate angles). | noaxes | win -0.5 7 -0.5 4.5 | poly 0 0 6 0 6 4 | right 0 0 6 0 6 4 | ang 6 0 0 0 6 4 θ | dseg 6 4 0.5 4 | ang 0.5 4 6 4 0 0 θ | lab -0.2 -0.3 A | lab 6.3 4.2 T
+!ex From a point 40 m from the foot of a tower, the angle of elevation of the top is 28°. Find the height of the tower.
+Opposite (height, wanted), adjacent (40 m, known) :: tan
+$\tan 28° = \dfrac{h}{40}$ :: $h = 40 \tan 28° = 21.26...$
+= 21.3 m
+!end
+!exam Angles are given to **1 decimal place**, lengths to **3 significant figures**. Keep full accuracy until the end.
+## Bearings with trigonometry
+!ex A boat sails 15 km on a bearing of 070°. How far east of its start is it?
+Draw north at the start. The path makes 70° with north. The eastward distance is opposite the 70° :: $\sin 70° = \dfrac{x}{15}$
+$x = 15\sin 70° = 14.09...$
+= 14.1 km
+!end
+>>>
+F: $\sin\theta = \frac{O}{H}$ :: SOH
+F: $\cos\theta = \frac{A}{H}$ :: CAH
+F: $\tan\theta = \frac{O}{A}$ :: TOA
+F: $\theta = \sin^{-1}\left(\frac{O}{H}\right)$ :: Finding an angle (likewise cos⁻¹, tan⁻¹)
+W: Label opposite and adjacent from the angle in the question.
+W: Unknown on the bottom: divide, do not multiply.
+W: Calculator in degrees.
+W: Use inverse functions only to find angles.
+W: Angles to 1 d.p.; lengths to 3 s.f.
+M: Side :: The correct ratio, the rearrangement, then the answer to 3 s.f.
+M: Angle :: The correct ratio and the inverse function, then the answer to 1 d.p.
+C: [1] Which ratio uses the opposite and the hypotenuse? | cos | tan | *sin | none | SOH.
+C: [1] tan θ = 1 when θ is | 30° | *45° | 60° | 90° | Opposite equals adjacent.
+C: [1] To find h from cos 40° = 7/h you work out | 7 cos 40° | *7 ÷ cos 40° | cos 40° ÷ 7 | cos⁻¹(7/40) | The unknown is on the bottom.
+C: [1] An angle of depression is measured | from the vertical | *down from the horizontal | up from the horizontal | from north | Below the horizontal line of sight.
+C: [1] In a right-angled triangle with angle θ, the adjacent side is | opposite θ | the longest side | *next to θ and not the hypotenuse | always the base | By definition.
+N: [2] θ = 40° and the hypotenuse is 10 cm. Find the opposite side, to 3 s.f., in cm. => 6.43 {10*sin(40*pi/180)} | M1 10 sin 40° | A1 6.43
+N: [2] θ = 25° and the adjacent side is 12 cm. Find the opposite side, to 3 s.f., in cm. => 5.60 ~ 5.6 {12*tan(25*pi/180)} | M1 12 tan 25° | A1 5.60
+N: [2] The opposite side is 7 cm and the hypotenuse is 11 cm. Find θ in degrees to 1 d.p. => 39.5 {asin(7/11)*180/pi} | M1 sin⁻¹(7/11) | A1 39.5
+N: [3] θ = 62° and the adjacent side is 4.5 cm. Find the hypotenuse, to 3 s.f., in cm. => 9.59 {4.5/cos(62*pi/180)} | M1 4.5 ÷ cos 62° | A1 9.59
+N: [3] From 25 m away, the angle of elevation of the top of a tree is 34°. Find the height of the tree, to 3 s.f., in m. => 16.9 {25*tan(34*pi/180)} | M1 25 tan 34° | A1 16.9
+N: [3] A ladder 6 m long reaches 5.2 m up a wall. Find the angle between the ladder and the ground, to 1 d.p., in degrees. => 60.1 {asin(5.2/6)*180/pi} | M1 sin⁻¹(5.2/6) | A1 60.1
+
+== mi-6-3
+S: For a few special angles, sin, cos and tan have exact values that you can find without a calculator. This lecture, for Extended students, derives them from two simple triangles and shows how to use them in non-calculator questions.
+<<<
+## Why exact values?
+$\sin 30°$ is exactly $\frac{1}{2}$. A calculator shows 0.5, but $\sin 60°$ shows 0.8660254..., which is really $\frac{\sqrt{3}}{2}$. In non-calculator questions you must use the exact form.
+## The two triangles
+**For 45°:** a right-angled isosceles triangle with shorter sides 1 and 1. By Pythagoras the hypotenuse is $\sqrt{2}$.
+!plot Half of a square: angles 45°, 45°, 90°, sides 1, 1, √2. | noaxes | win -0.3 3 -0.3 2.6 | square | poly 0 0 2 0 2 2 | right 0 0 2 0 2 2 | ang 2 0 0 0 2 2 45° | lab 1 -0.2 1 | lab 2.2 1 1 | lab 0.85 1.2 √2
+**For 30° and 60°:** half of an equilateral triangle with side 2. The base halves to 1, and the height is $\sqrt{2^2 - 1^2} = \sqrt{3}$.
+!plot Half of an equilateral triangle of side 2: angles 30°, 60°, 90°, sides 1, √3, 2. | noaxes | win -0.3 2.6 -0.3 3.8 | square | poly 0 0 1 0 0 1.732 | right 1 0 0 0 0 1.732 | ang 0 0 1 0 0 1.732 60° | ang 1 0 0 1.732 0 0 30° | lab 0.5 -0.2 1 | lab -0.25 0.87 √3 | lab 0.7 1 2
+## The table
+|θ|0°|30°|45°|60°|90°|
+|sin θ|0|$\frac{1}{2}$|$\frac{\sqrt{2}}{2}$|$\frac{\sqrt{3}}{2}$|1|
+|cos θ|1|$\frac{\sqrt{3}}{2}$|$\frac{\sqrt{2}}{2}$|$\frac{1}{2}$|0|
+|tan θ|0|$\frac{\sqrt{3}}{3}$|1|$\sqrt{3}$|undefined|
+!tip A pattern for sin: $\frac{\sqrt{0}}{2}, \frac{\sqrt{1}}{2}, \frac{\sqrt{2}}{2}, \frac{\sqrt{3}}{2}, \frac{\sqrt{4}}{2}$. Cos is the same list backwards. Tan is sin ÷ cos.
+!note $\frac{\sqrt{2}}{2}$ is the same as $\frac{1}{\sqrt{2}}$, and $\frac{\sqrt{3}}{3}$ is the same as $\frac{1}{\sqrt{3}}$. Either form is accepted.
+## Using exact values
+!ex Without a calculator, find the exact length $x$ when the hypotenuse is 10 and the angle is 60°, with $x$ opposite the angle.
+$\sin 60° = \dfrac{x}{10}$ :: $x = 10 \times \dfrac{\sqrt{3}}{2}$
+= $x = 5\sqrt{3}$
+!end
+!ex Find the exact value of $\sin 30° + \cos 60°$.
+Both are one half :: $\frac{1}{2} + \frac{1}{2}$
+= 1
+!end
+!ex Find the exact value of $\tan 45° \times \sin 60°$.
+$\tan 45° = 1$ :: $1 \times \dfrac{\sqrt{3}}{2}$
+= $\dfrac{\sqrt{3}}{2}$
+!end
+>>>
+F: $\sin 30° = \cos 60° = \tfrac{1}{2}$ :: Exact values
+F: $\sin 45° = \cos 45° = \tfrac{\sqrt{2}}{2},\ \tan 45° = 1$ :: From the 1, 1, √2 triangle
+F: $\sin 60° = \cos 30° = \tfrac{\sqrt{3}}{2},\ \tan 60° = \sqrt{3}$ :: From the 1, √3, 2 triangle
+W: sin 60° is √3/2, not ½.
+W: tan 90° is undefined.
+W: Give exact answers when the question says exact or no calculator.
+M: Exact value :: The correct surd form, simplified
+C: [1] What is the exact value of cos 60°? | √3/2 | *½ | √2/2 | 1 | From the 30-60-90 triangle.
+C: [1] What is tan 60°? | 1/√3 | *√3 | 1 | √3/2 | Opposite √3 over adjacent 1.
+C: [1] What is sin 45°? | ½ | *√2/2 | √3/2 | 1 | 1/√2 = √2/2.
+C: [1] What is sin 90°? | 0 | *1 | undefined | ½ | The height of the unit circle at 90° is 1.
+C: [1] cos 30° equals | sin 30° | *sin 60° | tan 30° | cos 60° | cos θ = sin(90° − θ).
+N: [1] Find the exact value of sin 30° × 8. => 4 {8*0.5} | A1 ½ × 8 = 4
+N: [2] Find the value of sin²60°, as a fraction or decimal. => 0.75 ~ 3/4 {3/4} | M1 (√3/2)² | A1 3/4
+N: [2] Find the exact value of 2 cos 45° × √2. => 2 {2*sqrt(2)/2*sqrt(2)} | M1 2 × √2/2 × √2 | A1 2
+N: [2] In a right-angled triangle, the hypotenuse is 12 and θ = 30°. Find the side opposite θ. => 6 {12*0.5} | A1 12 sin 30° = 6
+N: [2] Find tan 45° + cos 0°. => 2 {1+1} | A1 1 + 1 = 2
+N: [3] The adjacent side is 4 and θ = 60°. Find the hypotenuse. => 8 {4/0.5} | M1 4 ÷ cos 60° | A1 8

@@ -1,0 +1,300 @@
+== mi-1-10
+S: A measurement is never exact: it has been rounded. This lecture shows how to find the smallest and largest values a rounded number could really have (its lower and upper bounds), and, for Extended, how to carry those bounds through a calculation.
+<<<
+## A rounded number hides a range
+A plank is measured as 84 cm, to the nearest centimetre. Its true length is not exactly 84. It could be 83.7 cm or 84.2 cm: both of these round to 84. So "84 cm to the nearest cm" really means a **range** of possible lengths.
+Which lengths round to 84? Anything from 83.5 up to (but not including) 84.5.
+!plot Every length from 83.5 up to 84.5 rounds to 84. | noaxes | win 82.6 85.4 -1 1 | h 120 | arrow 82.7 0 85.3 0 | tick 83 0 83 | tick 83.5 0 83.5 | tick 84 0 84 | tick 84.5 0 84.5 | tick 85 0 85 | seg 83.5 0.35 84.5 0.35 c0 | pt 83.5 0.35 | opt 84.5 0.35 | lab 84 0.72 rounds to 84
+!def Lower bound | The smallest value that rounds to the given number. Here it is 83.5 cm.
+!def Upper bound | The value at the top of the range. Here it is 84.5 cm. (84.5 itself would round up to 85, but every number just below it rounds to 84, so 84.5 is the boundary.)
+## The half-a-unit rule
+!key **Find the unit the number was rounded to. Halve it. Subtract that half for the lower bound; add it for the upper bound.**
+!ex A mass is 3.7 kg, correct to 1 decimal place. Find the lower and upper bounds.
+What was it rounded to? One decimal place means the nearest :: 0.1 kg
+Half of that unit :: $0.1 \div 2 = 0.05$
+Lower bound: subtract :: $3.7 - 0.05 = 3.65$
+Upper bound: add :: $3.7 + 0.05 = 3.75$
+= Lower bound 3.65 kg, upper bound 3.75 kg
+!end
+!ex The population of a town is 46 000, correct to the nearest thousand. Find the bounds.
+The unit is :: 1000
+Half the unit :: 500
+Lower bound :: $46\,000 - 500 = 45\,500$
+Upper bound :: $46\,000 + 500 = 46\,500$
+= 45 500 and 46 500
+!end
+|Rounded value|Rounded to|Half unit|Lower bound|Upper bound|
+|84 cm|nearest 1|0.5|83.5|84.5|
+|3.7 kg|1 d.p. (nearest 0.1)|0.05|3.65|3.75|
+|2.40 m|2 d.p. (nearest 0.01)|0.005|2.395|2.405|
+|46 000|nearest 1000|500|45 500|46 500|
+|650 (2 s.f.)|nearest 10|5|645|655|
+|120 g|nearest 5 g|2.5|117.5|122.5|
+!warn For significant figures, work out the place value of the **last** significant figure. 650 to 2 s.f. was rounded to the nearest 10, so the half unit is 5, not 0.5.
+## Writing the range as an inequality
+The range of a length $L$ measured as 84 cm to the nearest cm is written
+$$83.5 \le L < 84.5$$
+The lower bound has $\le$, because 83.5 itself rounds to 84. The upper bound has $<$, because 84.5 itself would round to 85.
+!exam When a question says "write down the upper bound", the answer is 84.5. Do **not** write 84.4 or 84.49 or 84.4999. The upper bound is the boundary itself.
+## Bounds of a calculation [E]
+Extended students must find the bounds of the **result** when rounded numbers are added, subtracted, multiplied or divided. The idea: to make an answer as big as possible, choose the bound of each number that pushes it upward.
+|To get the greatest value of|Use|
+|$a + b$|upper $a$ + upper $b$|
+|$a \times b$|upper $a$ × upper $b$|
+|$a - b$|upper $a$ − **lower** $b$|
+|$a \div b$|upper $a$ ÷ **lower** $b$|
+!key Adding and multiplying are simple: big with big. Subtracting and dividing are the trap: to make the answer big you must take away, or divide by, the **smallest** amount. For the least value, swap every choice.
+!ex A rectangle measures 8 cm by 5 cm, each to the nearest centimetre. Find the upper bound of its area.
+Bounds of the length :: $7.5 \le l < 8.5$
+Bounds of the width :: $4.5 \le w < 5.5$
+The greatest area uses both upper bounds :: $8.5 \times 5.5$
+Multiply :: $46.75$
+= 46.75 cm²
+!end
+!ex A car travels 240 km, to the nearest 10 km, in 3.2 hours, to 1 decimal place. Find the upper bound of its average speed.
+Bounds of the distance :: $235 \le d < 245$
+Bounds of the time :: $3.15 \le t < 3.25$
+Speed = distance ÷ time. Greatest speed: greatest distance ÷ least time :: $245 \div 3.15$
+Divide :: $77.777...$
+= 77.8 km/h (3 s.f.)
+!end
+!ex $p = 9.4$ and $q = 2.6$, both correct to 1 decimal place. Find the lower bound of $p - q$.
+Bounds of p :: $9.35 \le p < 9.45$
+Bounds of q :: $2.55 \le q < 2.65$
+Least value of a subtraction: smallest p, take away the **largest** q :: $9.35 - 2.65$
+Subtract :: $6.7$
+= 6.7
+!end
+!tip Before calculating, ask one question: "does making this number bigger make my answer bigger or smaller?" If smaller, use its opposite bound.
+>>>
+F: $\text{bounds} = \text{value} \pm \tfrac{1}{2} \text{ unit}$ :: Halve the unit the value was rounded to
+F: $\text{max}(a - b) = a_{\text{upper}} - b_{\text{lower}}$ :: Greatest difference (Extended)
+F: $\text{max}\left(\frac{a}{b}\right) = \frac{a_{\text{upper}}}{b_{\text{lower}}}$ :: Greatest quotient (Extended)
+W: The upper bound of 84 (nearest whole) is 84.5, not 84.4 or 84.49.
+W: Halve the unit of rounding. For "nearest 10" the half unit is 5; for 1 d.p. it is 0.05.
+W: For a subtraction or a division, the greatest answer uses the lower bound of the second number.
+W: Do not round the bounds before using them in a calculation.
+W: In the inequality, use ≤ at the lower bound and < at the upper bound.
+M: Bounds of one value :: The value minus half the unit and the value plus half the unit
+M: Bounds of a calculation :: The correct bound of each value written down first, then the calculation with those bounds
+C: [1] A length is 12 cm to the nearest cm. What is the lower bound? | 11 cm | 11.9 cm | *11.5 cm | 12.5 cm | Half of 1 cm is 0.5 cm, and 12 − 0.5 = 11.5.
+C: [1] A mass is 5.8 kg correct to 1 decimal place. What is the upper bound? | 5.9 kg | 5.84 kg | *5.85 kg | 5.805 kg | The unit is 0.1, half is 0.05, and 5.8 + 0.05 = 5.85.
+C: [1] A number is 700 to the nearest 100. Which inequality shows its possible values $n$? | $699.5 \le n < 700.5$ | $695 \le n < 705$ | *$650 \le n < 750$ | $600 \le n < 800$ | Half of 100 is 50, so the range is from 650 up to 750.
+C: [1] $x = 20$ and $y = 4$, each to the nearest whole number. Which calculation gives the upper bound of $x \div y$? | $20.5 \div 4.5$ | $19.5 \div 3.5$ | *$20.5 \div 3.5$ | $19.5 \div 4.5$ | To make a division as large as possible, divide the largest top by the smallest bottom.
+C: [1] A time is 9.58 s correct to 2 decimal places. What is the lower bound? | 9.57 s | *9.575 s | 9.5 s | 9.585 s | The unit is 0.01, half is 0.005, and 9.58 − 0.005 = 9.575.
+N: [1] A bag of flour has mass 250 g, to the nearest 10 g. Write down the upper bound of the mass, in grams. => 255 {250+5} | A1 half of 10 is 5, so 250 + 5 = 255
+N: [1] A distance is 6.4 km, correct to 1 decimal place. Write down the lower bound, in km. => 6.35 {6.4-0.05} | A1 half of 0.1 is 0.05, so 6.4 − 0.05 = 6.35
+N: [3] A square has side 7 cm, to the nearest cm. Find the upper bound of its perimeter, in cm. => 30 {4*7.5} | M1 upper bound of the side is 7.5 | M1 4 × 7.5 | A1 30
+N: [3] A rectangle is 9 cm by 4 cm, each to the nearest cm. Find the lower bound of its area, in cm². => 29.75 {8.5*3.5} | M1 lower bounds 8.5 and 3.5 | M1 8.5 × 3.5 | A1 29.75
+N: [3] $a = 15$ and $b = 6$, each to the nearest whole number. Find the upper bound of $a - b$. => 10 {15.5-5.5} | M1 upper a = 15.5, lower b = 5.5 | M1 15.5 − 5.5 | A1 10
+N: [3] A runner covers 100 m, to the nearest metre, in 12.5 s, to 1 decimal place. Find the upper bound of the speed in m/s, correct to 3 significant figures. => 8.07 {100.5/12.45} | M1 100.5 and 12.45 | M1 100.5 ÷ 12.45 = 8.0722... | A1 8.07
+
+== mi-1-11
+S: A ratio compares the sizes of two or more quantities. This lecture shows how to simplify a ratio, share an amount in a given ratio, find one part from another, and use direct proportion for recipes, map scales and best-buy problems.
+<<<
+## What a ratio is
+!def Ratio | A comparison of quantities, written with a colon. If a drink is made from 1 part squash and 4 parts water, the ratio of squash to water is $1 : 4$.
+The **order matters**. Squash to water is $1 : 4$, but water to squash is $4 : 1$.
+!warn A ratio compares part with part. A fraction compares a part with the **whole**. In the drink there are $1 + 4 = 5$ parts, so squash is $\frac{1}{5}$ of the drink, not $\frac{1}{4}$.
+## Simplifying a ratio
+A ratio is simplified just like a fraction: divide every number by a common factor until none is left.
+!ex Simplify the ratio $18 : 24$.
+The HCF of 18 and 24 is 6. Divide both numbers by 6 :: $18 \div 6 : 24 \div 6$
+= $3 : 4$
+!end
+The quantities must be in the **same units** before you simplify.
+!ex Simplify the ratio 40 cm : 2 m.
+Change to the same unit: 2 m is :: 200 cm
+Write the ratio without units :: $40 : 200$
+Divide both by 40 :: $1 : 5$
+= $1 : 5$
+!end
+!ex Simplify $1.5 : 2$ and $\frac{1}{2} : \frac{3}{4}$.
+Decimals: multiply both by 10, then simplify :: $15 : 20 = 3 : 4$
+Fractions: multiply both by the common denominator, 4 :: $2 : 3$
+= $3 : 4$ and $2 : 3$
+!end
+!key A simplified ratio has **whole numbers with no common factor**, and no units.
+The form $1 : n$ (or $n : 1$) is used for scales and comparisons. Divide both sides by the number that must become 1: $4 : 10 = 1 : 2.5$. In this form, decimals are allowed.
+## Sharing in a ratio
+This is the most common ratio question. The method always has the same three steps.
+1. **Add** the numbers in the ratio to find the total number of parts.
+2. **Divide** the amount by that total to find the value of **one part**.
+3. **Multiply** one part by each number in the ratio.
+!ex Share 60 sweets between Ali and Ben in the ratio $2 : 3$.
+Total number of parts :: $2 + 3 = 5$
+One part :: $60 \div 5 = 12$
+Ali has 2 parts :: $2 \times 12 = 24$
+Ben has 3 parts :: $3 \times 12 = 36$
+= Ali 24, Ben 36
+!end
+Always check: the shares must add up to the amount you started with. $24 + 36 = 60$.
+## When you are given one share, or a difference
+Read carefully what the number in the question belongs to. It is not always the total.
+!ex Paint is mixed from red and white in the ratio $3 : 5$. There are 12 litres of red. How much white is needed?
+The 12 litres is **red**, which is 3 parts. So one part is :: $12 \div 3 = 4$ litres
+White is 5 parts :: $5 \times 4 = 20$ litres
+= 20 litres
+!end
+!ex Cara and Dev share money in the ratio $7 : 4$. Cara gets 18 pounds more than Dev. How much does Dev get?
+The 18 pounds is the **difference**, which is :: $7 - 4 = 3$ parts
+One part :: $18 \div 3 = 6$ pounds
+Dev has 4 parts :: $4 \times 6 = 24$ pounds
+= 24 pounds
+!end
+!key In every ratio question, first ask: **"how many parts is the number I have been given?"** Total, one share, or difference. Then find one part.
+## Direct proportion
+!def Direct proportion | Two quantities are in direct proportion when they grow at the same rate: if one doubles, the other doubles; if one is multiplied by 5, so is the other.
+The cost of apples is in direct proportion to how many you buy. The safest method is the **unitary method**: find the value for **one**, then multiply.
+!ex 5 pens cost 3.40 pounds. How much do 8 pens cost?
+Find the cost of 1 pen :: $3.40 \div 5 = 0.68$
+Multiply by 8 :: $0.68 \times 8 = 5.44$
+= 5.44 pounds
+!end
+!ex A recipe for 4 people uses 300 g of flour. How much flour is needed for 10 people?
+Flour for 1 person :: $300 \div 4 = 75$ g
+Flour for 10 people :: $75 \times 10 = 750$ g
+= 750 g
+!end
+## Map scales
+!def Scale | The ratio of a length on a map or model to the real length. A scale of $1 : 50\,000$ means 1 cm on the map is 50 000 cm in real life.
+!ex A map has scale $1 : 50\,000$. Two towns are 7 cm apart on the map. How far apart are they really, in km?
+Multiply the map distance by the scale :: $7 \times 50\,000 = 350\,000$ cm
+Change cm to m: divide by 100 :: $3500$ m
+Change m to km: divide by 1000 :: $3.5$ km
+= 3.5 km
+!end
+!tip For $1 : 50\,000$, work out once that 1 cm is 0.5 km. Then every question is one multiplication or one division: map to real, multiply; real to map, divide.
+## Best buys
+To compare prices of different-sized packs, find the price of **one unit** (one gram, one litre, one item) for each, or find how much you get for one unit of money.
+!ex A 400 g jar of jam costs 2.20 pounds. A 650 g jar costs 3.38 pounds. Which is the better value?
+Small jar: cost of 1 g in pence :: $220 \div 400 = 0.55$
+Large jar: cost of 1 g in pence :: $338 \div 650 = 0.52$
+The lower cost per gram is the better value :: $0.52 < 0.55$
+= The 650 g jar
+!end
+!exam "Show which is better value" needs both unit prices written down **and** a conclusion in words. The comparison earns the final mark.
+>>>
+F: $\text{one part} = \frac{\text{amount}}{\text{total number of parts}}$ :: Sharing in a ratio
+F: $\text{real length} = \text{map length} \times \text{scale}$ :: A scale of 1 : n
+W: The order of a ratio matters: 2 : 3 is not 3 : 2.
+W: In the ratio 1 : 4 the first quantity is 1/5 of the whole, not 1/4.
+W: Change to the same units before simplifying a ratio.
+W: Check what the given number is: the total, one share, or the difference between shares.
+W: A scale of 1 : 50 000 gives real distances in cm. Divide by 100 000 to change cm to km.
+M: Share in a ratio :: The total number of parts, the value of one part, then each share
+M: Proportion :: The value for one unit, then the multiplication
+M: Best buy :: Two unit prices that can be compared, and a statement of which is better
+C: [1] What is $45 : 60$ in its simplest form? | $9 : 12$ | *$3 : 4$ | $4 : 3$ | $15 : 20$ | Divide both by 15.
+C: [1] Share 80 in the ratio $3 : 5$. What is the larger share? | 30 | 48 | *50 | 16 | 8 parts, one part is 10, so the shares are 30 and 50.
+C: [1] In a class the ratio of boys to girls is $2 : 3$. What fraction of the class are boys? | $\frac{2}{3}$ | $\frac{3}{5}$ | *$\frac{2}{5}$ | $\frac{1}{2}$ | There are 5 parts in total, and boys are 2 of them.
+C: [1] 6 identical books cost 21 pounds. How much do 10 books cost? | 31.50 pounds | *35 pounds | 25 pounds | 12.60 pounds | One book costs 21 ÷ 6 = 3.50 pounds, so ten cost 35 pounds.
+C: [1] A map has scale $1 : 20\,000$. What real distance does 5 cm on the map show? | 100 m | *1 km | 4 km | 10 km | 5 × 20 000 = 100 000 cm = 1000 m = 1 km.
+N: [2] Share 120 in the ratio $1 : 2 : 5$. Write down the largest share. => 75 {120/8*5} | M1 8 parts, one part = 15 | A1 5 × 15 = 75
+N: [2] Sand and cement are mixed in the ratio $4 : 1$. A builder uses 30 kg of sand. How many kg of cement does she need? => 7.5 {30/4} | M1 4 parts = 30, so one part = 7.5 | A1 7.5 kg
+N: [3] Eve and Finn share some money in the ratio $5 : 3$. Eve gets 14 pounds more than Finn. How much money, in pounds, was shared? => 56 {14/2*8} | M1 the difference is 2 parts, so one part = 7 | M1 8 parts in total | A1 8 × 7 = 56
+N: [2] 8 metres of fabric cost 30 pounds. How much, in pounds, do 14 metres cost? => 52.5 ~ 52.50 {30/8*14} | M1 30 ÷ 8 = 3.75 per metre | A1 3.75 × 14 = 52.50
+N: [3] A map has scale $1 : 25\,000$. Two villages are 6 km apart. How many cm apart are they on the map? => 24 {600000/25000} | M1 6 km = 600 000 cm | M1 600 000 ÷ 25 000 | A1 24
+N: [2] Write the ratio 250 g : 2 kg in the form $1 : n$. Write down the value of n. => 8 {2000/250} | M1 250 : 2000 | A1 1 : 8
+
+== mi-1-12
+S: A rate tells you how much of one quantity there is for each unit of another: kilometres per hour, grams per cubic centimetre, pounds per hour. This lecture covers speed, density, pressure and other rates, and how to change the units of a rate.
+<<<
+## What a rate is
+!def Rate | A comparison of two quantities with **different units**. The word "per" means "for each", and it tells you to divide. 60 kilometres per hour means 60 km for each 1 hour.
+|Rate|Units|What is divided|
+|speed|km/h, m/s|distance ÷ time|
+|density|g/cm³, kg/m³|mass ÷ volume|
+|pressure|N/m²|force ÷ area|
+|rate of pay|pounds per hour|pay ÷ hours worked|
+|fuel use|km per litre|distance ÷ fuel|
+|flow|litres per minute|volume ÷ time|
+!key The unit tells you the formula. "Metres per second" is metres ÷ seconds, so speed = distance ÷ time. If you forget a formula, read the unit.
+## Speed, distance and time
+$$\text{speed} = \frac{\text{distance}}{\text{time}} \qquad \text{distance} = \text{speed} \times \text{time} \qquad \text{time} = \frac{\text{distance}}{\text{speed}}$$
+These are one formula written three ways.
+!analogy A formula triangle helps. Write D on top, and S and T side by side below. Cover the letter you want. If the two that are left are side by side, multiply them (D = S × T). If one is above the other, divide (S = D ÷ T, T = D ÷ S).
+!ex A train travels 210 km in 3 hours. Find its average speed.
+Speed is distance divided by time :: $210 \div 3$
+= 70 km/h
+!end
+!ex A cyclist rides at 18 km/h for 2 hours 30 minutes. How far does she go?
+Write the time in hours. 30 minutes is half an hour :: $2.5$ h
+Distance is speed times time :: $18 \times 2.5 = 45$
+= 45 km
+!end
+!warn 2 hours 30 minutes is **2.5 hours**, not 2.3 hours. There are 60 minutes in an hour, not 100. To change minutes to hours, **divide by 60**: 45 minutes is $45 \div 60 = 0.75$ h, and 20 minutes is $20 \div 60 = \frac{1}{3}$ h.
+!ex A car drives 150 km at an average speed of 80 km/h. How long does it take, in hours and minutes?
+Time is distance divided by speed :: $150 \div 80 = 1.875$ h
+The whole number is the hours :: 1 hour
+Change the decimal part to minutes: multiply by 60 :: $0.875 \times 60 = 52.5$ minutes
+= 1 hour 52.5 minutes
+!end
+## Average speed for a whole journey
+!key $\text{average speed} = \dfrac{\text{total distance}}{\text{total time}}$. It is **not** the average of the speeds.
+!ex A van drives 60 km at 30 km/h, then 60 km at 60 km/h. Find its average speed for the whole journey.
+Time for the first part :: $60 \div 30 = 2$ h
+Time for the second part :: $60 \div 60 = 1$ h
+Total distance and total time :: $120$ km in $3$ h
+Average speed :: $120 \div 3 = 40$
+= 40 km/h
+!end
+The average of 30 and 60 is 45, but the answer is 40. The van spends longer at the slower speed, so the slow speed counts for more.
+## Changing the units of a speed
+Change one unit at a time.
+!ex Change 72 km/h into m/s.
+72 km in 1 hour. Change km to m (× 1000) :: 72 000 m in 1 hour
+Change 1 hour to seconds: 60 × 60 :: 72 000 m in 3600 s
+Divide to find metres in 1 second :: $72\,000 \div 3600 = 20$
+= 20 m/s
+!end
+!tip The two steps together are ÷ 3.6. To change **km/h to m/s, divide by 3.6**. To change **m/s to km/h, multiply by 3.6**. So 10 m/s is 36 km/h.
+## Density
+!def Density | The mass of each unit of volume: $\text{density} = \dfrac{\text{mass}}{\text{volume}}$. It tells you how tightly matter is packed. Water has density 1 g/cm³; iron has about 7.9 g/cm³.
+The same triangle works with M on top and D and V below: $\text{mass} = \text{density} \times \text{volume}$ and $\text{volume} = \text{mass} \div \text{density}$.
+!ex A block of metal has mass 540 g and volume 200 cm³. Find its density.
+Density is mass divided by volume :: $540 \div 200 = 2.7$
+= 2.7 g/cm³
+!end
+!ex Gold has density 19.3 g/cm³. Find the mass of a gold bar of volume 50 cm³.
+Mass is density times volume :: $19.3 \times 50 = 965$
+= 965 g
+!end
+## Pressure and other rates
+!def Pressure | The force on each unit of area: $\text{pressure} = \dfrac{\text{force}}{\text{area}}$. Force is measured in newtons (N), so pressure is in N/m² (or N/cm²).
+!ex A box pushes down with a force of 600 N on an area of 0.4 m². Find the pressure.
+Pressure is force divided by area :: $600 \div 0.4 = 1500$
+= 1500 N/m²
+!end
+Every other rate works the same way: divide to find the rate, multiply to use it.
+!ex A tap fills a 90 litre tank in 12 minutes. How long does it take to fill a 150 litre tank?
+Find the rate: litres in 1 minute :: $90 \div 12 = 7.5$ litres per minute
+Time = volume ÷ rate :: $150 \div 7.5 = 20$
+= 20 minutes
+!end
+!try Sam earns 76.80 pounds for 6 hours of work. What is his rate of pay per hour? :: 76.80 ÷ 6 = 12.80 pounds per hour.
+>>>
+F: $\text{speed} = \frac{\text{distance}}{\text{time}}$ :: Also distance = speed × time and time = distance ÷ speed
+F: $\text{average speed} = \frac{\text{total distance}}{\text{total time}}$ :: For a journey in several parts
+F: $\text{density} = \frac{\text{mass}}{\text{volume}}$ :: Also mass = density × volume
+F: $\text{pressure} = \frac{\text{force}}{\text{area}}$ :: Force in newtons
+F: $1 \text{ m/s} = 3.6 \text{ km/h}$ :: Multiply m/s by 3.6 to get km/h
+W: Change minutes to hours by dividing by 60: 15 minutes = 0.25 h, not 0.15 h.
+W: Average speed is total distance ÷ total time, not the mean of the speeds.
+W: Make the units match before you calculate: km with hours, m with seconds.
+W: 1.875 hours is 1 hour 52.5 minutes, not 1 hour 87 minutes.
+W: Always write the unit of a rate, for example km/h or g/cm³.
+M: Speed, density or pressure :: The formula with the numbers substituted, then the answer with its unit
+M: Average speed :: Total distance and total time found first
+M: Change of units :: Each conversion shown as a separate step
+C: [1] A car travels 180 km in 2 hours 15 minutes. What is its average speed? | 83.7 km/h | *80 km/h | 90 km/h | 405 km/h | 2 h 15 min = 2.25 h, and 180 ÷ 2.25 = 80.
+C: [1] How far does a plane fly in 40 minutes at 660 km/h? | 26 400 km | 264 km | *440 km | 990 km | 40 minutes is 2/3 of an hour, and 660 × 2/3 = 440.
+C: [1] A stone has mass 150 g and volume 60 cm³. What is its density? | 0.4 g/cm³ | *2.5 g/cm³ | 90 g/cm³ | 9000 g/cm³ | 150 ÷ 60 = 2.5.
+C: [1] What is 15 m/s in km/h? | 4.17 km/h | 25 km/h | *54 km/h | 900 km/h | Multiply by 3.6: 15 × 3.6 = 54.
+C: [1] A walker goes 6 km at 3 km/h and then 6 km at 6 km/h. What is the average speed? | 4.5 km/h | *4 km/h | 9 km/h | 3 km/h | Total 12 km in 2 + 1 = 3 hours: 12 ÷ 3 = 4.
+N: [2] A bus travels 96 km in 1 hour 20 minutes. Find its average speed in km/h. => 72 {96/(80/60)} | M1 1 h 20 min = 80/60 h | A1 96 ÷ (4/3) = 72
+N: [2] How many minutes does it take to walk 3.5 km at 5 km/h? => 42 {3.5/5*60} | M1 3.5 ÷ 5 = 0.7 h | A1 0.7 × 60 = 42
+N: [2] A liquid has density 0.8 g/cm³. Find the mass, in grams, of 350 cm³ of the liquid. => 280 {0.8*350} | M1 mass = density × volume | A1 0.8 × 350 = 280
+N: [2] Change 90 km/h into m/s. => 25 {90/3.6} | M1 90 000 m in 3600 s | A1 25
+N: [3] A lorry drives 100 km at 50 km/h and then 120 km at 80 km/h. Find the average speed for the whole journey, correct to 3 significant figures. => 62.9 {220/3.5} | M1 times 2 h and 1.5 h | M1 220 ÷ 3.5 | A1 62.857... = 62.9
+N: [2] A force of 450 N acts on an area of 0.15 m². Find the pressure in N/m². => 3000 {450/0.15} | M1 pressure = force ÷ area | A1 3000

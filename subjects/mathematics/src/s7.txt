@@ -1,0 +1,169 @@
+== ms-8-1
+S: Integration is the reverse of differentiation: given a gradient function, find the original function. This lecture gives the rule for integrating xⁿ and (ax + b)ⁿ, explains the constant of integration, and uses a known point to find it.
+<<<
+## Reversing differentiation
+If $\frac{dy}{dx} = 2x$, then $y$ could be $x^2$, or $x^2 + 5$, or $x^2 - 3$: any constant disappears when you differentiate. So
+$$\int 2x\,dx = x^2 + c$$
+!def Indefinite integral | $\int f(x)\,dx$: the family of all functions whose derivative is $f(x)$. The $+c$ is the **constant of integration**.
+## The power rule
+$$\int ax^n\,dx = \frac{ax^{n+1}}{n + 1} + c \qquad (n \ne -1)$$
+!key **Add 1 to the power, then divide by the new power.** It is the exact reverse of differentiating.
+!ex Find $\displaystyle\int \left(6x^2 - \frac{4}{x^3} + 3\sqrt{x}\right)dx$.
+Write as powers :: $\int (6x^2 - 4x^{-3} + 3x^{\frac{1}{2}})\,dx$
+Integrate each term :: $\frac{6x^3}{3} - \frac{4x^{-2}}{-2} + \frac{3x^{\frac{3}{2}}}{\frac{3}{2}}$
+Simplify :: $2x^3 + 2x^{-2} + 2x^{\frac{3}{2}} + c$
+= $2x^3 + \dfrac{2}{x^2} + 2x^{\frac{3}{2}} + c$
+!end
+!warn Always write $+c$ in an indefinite integral. And dividing by a fraction like $\frac{3}{2}$ means multiplying by $\frac{2}{3}$.
+## Integrating (ax + b)ⁿ
+$$\int (ax + b)^n\,dx = \frac{(ax + b)^{n+1}}{a(n + 1)} + c$$
+Divide by the new power **and** by $a$, because differentiating would multiply by $a$.
+!ex Find $\displaystyle\int (3x - 2)^4\,dx$.
+Raise the power :: $(3x - 2)^5$
+Divide by 5 and by 3 :: $\frac{(3x - 2)^5}{15}$
+= $\dfrac{(3x - 2)^5}{15} + c$
+!end
+## Finding the constant
+!ex A curve has $\dfrac{dy}{dx} = 3x^2 - 4x$ and passes through $(2, 5)$. Find its equation.
+Integrate :: $y = x^3 - 2x^2 + c$
+Substitute the point :: $5 = 8 - 8 + c$
+= $c = 5$, so $y = x^3 - 2x^2 + 5$
+!end
+!tip Check by differentiating your answer: you should get the function you started with.
+>>>
+F: $\int x^n\,dx = \frac{x^{n+1}}{n + 1} + c$ :: n ≠ −1
+F: $\int (ax + b)^n\,dx = \frac{(ax + b)^{n+1}}{a(n + 1)} + c$ :: n ≠ −1
+W: Always add + c.
+W: Add 1 to the power first, then divide by the new power.
+W: For (ax + b)ⁿ, also divide by a.
+W: Rewrite roots and fractions as powers first.
+M: Integrate :: Each term with correct power and coefficient, plus c
+M: Find the curve :: Integration then substitution of the given point
+C: [1] ∫ x³ dx is | 3x² + c | *x⁴/4 + c | x⁴ + c | 4x⁴ + c | Add 1, divide by 4.
+C: [1] ∫ 6 dx is | 0 | *6x + c | 6 + c | 3x² + c | The derivative of 6x is 6.
+C: [1] ∫ x^(−2) dx is | −2x^(−3) + c | *−x^(−1) + c | x^(−1) + c | ln x + c | x^(−1)/(−1).
+C: [1] ∫ (2x + 1)³ dx is | (2x + 1)⁴/4 + c | *(2x + 1)⁴/8 + c | 3(2x + 1)² + c | (2x + 1)⁴/2 + c | Divide by 4 and by 2.
+C: [1] The constant of integration is needed because | integrals are approximate | *constants vanish when differentiated | x could be zero | it makes the answer exact | The reverse is not unique.
+N: [2] dy/dx = 6x² and the curve passes through (1, 5). Find y when x = 2. => 19 {16+3} | M1 y = 2x³ + 3 | A1 19
+N: [2] Find the coefficient of x³ in ∫ (12x² − 1) dx. => 4 | A1 4x³ − x + c
+N: [3] dy/dx = 4x − 3 and the curve passes through (2, 7). Find c in y = 2x² − 3x + c. => 5 {7-8+6} | M1 7 = 8 − 6 + c | A1 5
+N: [3] Find ∫ 4√x dx and give the coefficient of x^(3/2) as a fraction or decimal. => 8/3 ~ 2.67 {8/3} | M1 4 × ⅔ | A1 8/3
+N: [3] dy/dx = 3(x − 1)² and y = 2 when x = 1. Find y when x = 3. => 10 {8+2} | M1 y = (x − 1)³ + c, c = 2 | A1 10
+N: [3] Find ∫ 10(2x + 3)⁴ dx; give the coefficient of (2x + 3)⁵. => 1 | A1 10/(5 × 2) = 1
+
+== ms-8-2
+S: A definite integral has limits and gives a number: the area under a curve. This lecture covers evaluating definite integrals, finding the area between a curve and the x-axis (including parts below the axis), the area between a curve and a line, and improper integrals.
+<<<
+## Definite integrals
+$$\int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b = F(b) - F(a)$$
+where $F$ is any integral of $f$. The $+c$ cancels, so it is left out.
+!ex Evaluate $\displaystyle\int_1^3 (2x + 1)\,dx$.
+Integrate :: $\left[x^2 + x\right]_1^3$
+Top minus bottom :: $(9 + 3) - (1 + 1)$
+= 10
+!end
+## Area under a curve
+!key The area between $y = f(x)$, the x-axis and the lines $x = a$ and $x = b$ is $\displaystyle\int_a^b f(x)\,dx$, **when the curve is above the axis**.
+!plot The shaded area under y = 4x − x² from x = 0 to x = 4 is 32/3. | win -0.5 5 -1 5 | f 4x-x^2 | poly 0 0 0.5 1.75 1 3 1.5 3.75 2 4 2.5 3.75 3 3 3.5 1.75 4 0 fill c0
+!ex Find the area enclosed by $y = 4x - x^2$ and the x-axis.
+Where it meets the axis :: $x(4 - x) = 0$, so $x = 0$ and $x = 4$
+Integrate :: $\left[2x^2 - \frac{x^3}{3}\right]_0^4$
+Evaluate :: $32 - \frac{64}{3} = \frac{32}{3}$
+= $\frac{32}{3}$ square units
+!end
+!warn If the curve is **below** the x-axis, the integral is **negative**. The area is its absolute value. When a curve crosses the axis, integrate each part separately and add the sizes.
+## Area between a curve and a line
+!key Area between two graphs = $\displaystyle\int_a^b (\text{top} - \text{bottom})\,dx$, where $a$ and $b$ are where they meet.
+!ex Find the area enclosed by $y = x^2$ and $y = x + 2$.
+Where they meet :: $x^2 = x + 2$, so $x = -1$ or $x = 2$
+The line is on top between these :: $\int_{-1}^{2} (x + 2 - x^2)\,dx$
+Integrate :: $\left[\frac{x^2}{2} + 2x - \frac{x^3}{3}\right]_{-1}^{2}$
+Evaluate :: $\left(2 + 4 - \frac{8}{3}\right) - \left(\frac{1}{2} - 2 + \frac{1}{3}\right) = \frac{10}{3} + \frac{7}{6}$
+= $\frac{9}{2}$ square units
+!end
+## Improper integrals
+An integral is **improper** if a limit is infinite, or the function is infinite at a limit. It may still have a finite value.
+!ex Evaluate $\displaystyle\int_1^\infty \frac{1}{x^2}\,dx$.
+Integrate :: $\left[-\frac{1}{x}\right]_1^\infty$
+As $x \to \infty$, $-\frac{1}{x} \to 0$ :: $0 - (-1)$
+= 1
+!end
+!ex Evaluate $\displaystyle\int_0^4 \frac{1}{\sqrt{x}}\,dx$.
+Integrate :: $\left[2\sqrt{x}\right]_0^4$
+Evaluate :: $4 - 0$
+= 4
+!end
+>>>
+F: $\int_a^b f(x)\,dx = F(b) - F(a)$ :: Definite integral
+F: $A = \int_a^b (y_1 - y_2)\,dx$ :: Area between curves, y₁ on top
+W: Top limit minus bottom limit, in that order.
+W: Areas below the x-axis give negative integrals.
+W: Find where graphs meet before integrating between them.
+W: Leave out + c in a definite integral.
+M: Definite integral :: Correct integration and correct substitution of both limits
+M: Area :: Correct limits and (top − bottom), with any negative parts handled
+C: [1] ∫₀² x dx is | 1 | *2 | 4 | 0 | [x²/2] from 0 to 2.
+C: [1] A definite integral of a curve below the x-axis is | positive | *negative | zero | undefined | The y-values are negative.
+C: [1] ∫₁^∞ x⁻³ dx equals | ¼ | *½ | 1 | ∞ | [−x⁻²/2] from 1 to ∞.
+C: [1] The area between y = f(x) (top) and y = g(x) is | ∫(f + g) | *∫(f − g) | ∫ f × g | ∫ g − f | Top minus bottom.
+C: [1] ∫₂² f(x) dx is | f(2) | *0 | 2 | undefined | Equal limits.
+N: [2] Evaluate ∫₀³ x² dx. => 9 | A1 27/3
+N: [2] Evaluate ∫₁⁴ 3√x dx. => 14 {2*8-2} | M1 [2x^(3/2)] | A1 16 − 2 = 14
+N: [3] Find the area enclosed by y = 6x − x² and the x-axis. => 36 | M1 limits 0 and 6 | A1 108 − 72 = 36
+N: [3] Find the area between y = x² and y = 4. => 10.7 ~ 32/3 {32/3} | M1 ∫₋₂² (4 − x²) dx | A1 32/3
+N: [3] Evaluate ∫₂^∞ 8/x³ dx. => 1 | M1 [−4/x²] | A1 0 − (−1) = 1
+N: [3] Find the area between y = x² − 4 and the x-axis. => 10.7 ~ 32/3 {32/3} | M1 ∫₋₂² (x² − 4) dx = −32/3 | A1 area 32/3
+
+== ms-8-3
+S: Rotating a region about an axis sweeps out a solid. This lecture derives the volume formulas from thin discs and uses them for rotation about the x-axis and the y-axis, including the region between two curves.
+<<<
+## Thin discs
+Rotate the region under $y = f(x)$ from $x = a$ to $x = b$ through 360° about the x-axis. Cut the solid into thin discs of thickness $\delta x$: each disc has radius $y$ and volume about $\pi y^2 \delta x$. Adding them and letting the thickness shrink gives
+$$V = \pi\int_a^b y^2\,dx$$
+!key Square $y$ **first**, then integrate. About the **y-axis**: $V = \pi\displaystyle\int_c^d x^2\,dy$, using $x$ in terms of $y$ and $y$-limits.
+!ex The region under $y = \sqrt{x}$ from $x = 0$ to $x = 4$ is rotated about the x-axis. Find the volume.
+$y^2 = x$ :: $V = \pi\int_0^4 x\,dx$
+Integrate :: $\pi\left[\frac{x^2}{2}\right]_0^4 = 8\pi$
+= $8\pi$ cubic units
+!end
+!ex The region under $y = x^2 + 1$ from $x = 0$ to $x = 1$ is rotated about the x-axis. Find the exact volume.
+$y^2 = x^4 + 2x^2 + 1$ :: $V = \pi\int_0^1 (x^4 + 2x^2 + 1)\,dx$
+Integrate :: $\pi\left[\frac{x^5}{5} + \frac{2x^3}{3} + x\right]_0^1$
+Evaluate :: $\pi\left(\frac{1}{5} + \frac{2}{3} + 1\right)$
+= $\frac{28\pi}{15}$
+!end
+!warn $y^2$ means square the **whole** expression: $(x^2 + 1)^2 = x^4 + 2x^2 + 1$, not $x^4 + 1$.
+## Rotation about the y-axis
+!ex The region between $y = x^2$, the y-axis and the line $y = 9$ is rotated about the y-axis. Find the volume.
+$x^2 = y$ :: $V = \pi\int_0^9 y\,dy$
+Integrate :: $\pi\left[\frac{y^2}{2}\right]_0^9$
+= $\frac{81\pi}{2}$
+!end
+## Between two curves
+Rotating the region between two curves gives a solid with a hole. Subtract the inner volume from the outer:
+$$V = \pi\int_a^b (y_{\text{outer}}^2 - y_{\text{inner}}^2)\,dx$$
+!ex The region between $y = x$ and $y = x^2$ is rotated about the x-axis. Find the volume.
+They meet at $x = 0$ and $x = 1$; between them $y = x$ is outer :: $V = \pi\int_0^1 (x^2 - x^4)\,dx$
+Integrate :: $\pi\left[\frac{x^3}{3} - \frac{x^5}{5}\right]_0^1$
+= $\frac{2\pi}{15}$
+!end
+!warn It is $y_1^2 - y_2^2$, not $(y_1 - y_2)^2$.
+>>>
+F: $V = \pi\int_a^b y^2\,dx$ :: About the x-axis
+F: $V = \pi\int_c^d x^2\,dy$ :: About the y-axis
+F: $V = \pi\int (y_1^2 - y_2^2)\,dx$ :: Between two curves
+W: Square y before integrating, and keep the π.
+W: About the y-axis, use dy and y-limits.
+W: Between curves: difference of squares, not square of difference.
+M: Volume :: Correct formula, y² expanded correctly, limits substituted
+C: [1] Rotating y = 2 from x = 0 to x = 3 about the x-axis gives volume | 6π | *12π | 18π | 36π | A cylinder: π × 4 × 3.
+C: [1] The volume formula about the x-axis is | ∫ πy dx | *π∫ y² dx | 2π∫ y dx | π∫ x² dx | Discs of radius y.
+C: [1] For y = x + 1, y² is | x² + 1 | *x² + 2x + 1 | 2x + 2 | x² + x + 1 | Expand the square.
+C: [1] About the y-axis you integrate | y² dx | *x² dy | x dy | y dx | Discs of radius x.
+C: [1] Rotating between y = 2x and y = x² uses | π∫(2x − x²)² dx | *π∫(4x² − x⁴) dx | π∫(x² − 4x²) dx | ∫(2x − x²) dx | Outer² − inner².
+N: [2] Rotate y = √x, 0 ≤ x ≤ 2, about the x-axis. Find V/π. => 2 | A1 [x²/2]₀² = 2
+N: [3] Rotate y = x, 0 ≤ x ≤ 3, about the x-axis. Find V/π. => 9 | A1 [x³/3]₀³ = 9
+N: [3] Rotate y = 2x², 0 ≤ x ≤ 1, about the x-axis. Find V/π as a decimal. => 0.8 {4/5} | M1 ∫ 4x⁴ dx | A1 4/5
+N: [3] Rotate the region between y = x², the y-axis and y = 4 about the y-axis. Find V/π. => 8 | M1 ∫₀⁴ y dy | A1 8
+N: [4] Rotate the region between y = 2x and y = x² about the x-axis. Find V/π to 3 s.f. => 4.27 ~ 64/15 {64/15} | M1 ∫₀² (4x² − x⁴) dx | A1 32/3 − 32/5 = 64/15
+N: [3] Rotate y = 1/x, 1 ≤ x ≤ 2, about the x-axis. Find V/π as a decimal. => 0.5 | M1 ∫ x⁻² dx = [−1/x] | A1 −½ + 1 = 0.5

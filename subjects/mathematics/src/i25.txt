@@ -1,0 +1,164 @@
+== mi-9-5
+S: A scatter diagram plots pairs of data to see whether two quantities are related. This lecture covers plotting, describing correlation, drawing a line of best fit and using it to estimate, and knowing when an estimate is safe.
+<<<
+## Plotting pairs
+Each item gives two numbers, such as a student's hours of revision and test mark. Plot each pair as one point $(x, y)$. Do **not** join the points.
+!plot Hours of revision against test mark: positive correlation, with a line of best fit. | win 0 10 0 100 | xl hours | yl mark | pt 1 32 | pt 2 38 | pt 2.5 45 | pt 3 41 | pt 4 55 | pt 4.5 52 | pt 5 61 | pt 6 63 | pt 6.5 72 | pt 7 70 | pt 8 80 | pt 9 84 | f 26+6.5x dash c1 | pt 5.5 61.75 c1
+## Correlation
+|Pattern|Correlation|Meaning|
+|points go up from left to right|positive|as one increases, so does the other|
+|points go down from left to right|negative|as one increases, the other decreases|
+|no clear pattern|none|no linear relationship|
+The closer the points are to a straight line, the **stronger** the correlation.
+!warn Correlation does not prove that one thing **causes** the other. Both may be caused by a third factor.
+## The line of best fit
+!def Line of best fit | A straight line drawn through the middle of the points, following their trend, with about as many points above it as below.
+!key A line of best fit should pass through the **mean point** $(\bar{x}, \bar{y})$ (Extended). It does not have to pass through the origin, and it does not have to pass through any particular data point.
+!ex From the line above, estimate the mark of a student who revised for 5.5 hours.
+Go up from 5.5 on the hours axis to the line, then across :: about 62
+= About 62 marks
+!end
+## Interpolation and extrapolation
+!def Interpolation | Estimating **within** the range of the data. Usually reliable.
+!def Extrapolation | Estimating **outside** the range of the data. Unreliable: the trend may not continue.
+!ex Why is it unsafe to use the line to predict the mark for 15 hours of revision?
+15 hours is far outside the data (1 to 9 hours).
+The line would give $26 + 6.5 \times 15 = 123.5$, more than the maximum of 100.
+= It is extrapolation; the trend cannot continue forever
+!end
+## Outliers
+!def Outlier | A point that does not fit the pattern of the rest. Ignore it when drawing the line of best fit, and suggest a reason for it if asked.
+>>>
+F: $\text{line of best fit through } (\bar{x}, \bar{y})$ :: The mean point (Extended)
+W: Do not join the points.
+W: Correlation is not causation.
+W: Extrapolation (outside the data) is unreliable.
+W: The line of best fit need not go through the origin.
+M: Correlation :: The type named (positive, negative, none) and, where asked, interpreted in context
+M: Estimate :: A value read from a line of best fit within the data
+C: [1] As temperature rises, sales of hot drinks fall. The correlation is | positive | *negative | none | causal | One goes up, the other down.
+C: [1] Points scattered with no pattern show | positive correlation | negative correlation | *no correlation | strong correlation | No trend.
+C: [1] Estimating outside the range of the data is | interpolation | *extrapolation | correlation | regression | It goes beyond the data.
+C: [1] A line of best fit should | join every point | pass through the origin | *follow the trend with points on both sides | be a curve | It shows the trend.
+C: [1] Height and arm span have strong positive correlation. This means | tall people cause long arms | *taller people tend to have longer arm spans | everyone has the same ratio | the data is wrong | It is a tendency, not a law.
+N: [2] A line of best fit is y = 26 + 6.5x. Estimate y when x = 4. => 52 {26+26} | A1 52
+N: [2] A line of best fit is y = 80 − 3x. Estimate y when x = 12. => 44 {80-36} | A1 44
+N: [2] The mean point of some data is (6, 42). A line of best fit has gradient 4 and passes through it. Find its y-intercept. => 18 {42-24} | M1 42 = 4(6) + c | A1 18
+N: [2] Using y = 2.5x + 10, estimate x when y = 35. => 10 {25/2.5} | M1 2.5x = 25 | A1 10
+N: [1] Data x-values run from 3 to 15. Is x = 40 interpolation (1) or extrapolation (2)? Type 1 or 2. => 2 | A1 extrapolation
+N: [2] The mean of x is 5 and the mean of y is 30 for some data. A line of best fit y = mx + 10 passes through the mean point. Find m. => 4 {20/5} | A1 4
+
+== mi-9-6
+S: A cumulative frequency graph shows running totals, and it is the quickest way to estimate the median, the quartiles and percentiles of grouped data. This lecture, for Extended students, shows how to draw one and read it, and how box plots summarise the result.
+<<<
+## Cumulative frequency
+!def Cumulative frequency | The running total of the frequencies: how many values are **less than or equal to** the upper end of each class.
+|Mass $m$ (kg)|Frequency|Cumulative frequency|
+|$40 < m \le 50$|6|6|
+|$50 < m \le 60$|14|20|
+|$60 < m \le 70$|22|42|
+|$70 < m \le 80$|12|54|
+|$80 < m \le 90$|6|60|
+!key Plot each cumulative frequency at the **upper end** of its class: (50, 6), (60, 20), (70, 42), (80, 54), (90, 60). Start at (40, 0). Join with a smooth curve (or straight lines).
+!plot Cumulative frequency curve. The median is read at half the total, 30. | win 40 90 0 60 | xl mass (kg) | yl cumulative frequency | path 40 0 50 6 60 20 70 42 80 54 90 60 | pt 50 6 | pt 60 20 | pt 70 42 | pt 80 54 | pt 90 60 | dseg 40 30 64.5 30 | dseg 64.5 30 64.5 0
+## Reading the median and quartiles
+With a total of $n$:
+|Statistic|Read across from|
+|median|$\frac{n}{2}$|
+|lower quartile|$\frac{n}{4}$|
+|upper quartile|$\frac{3n}{4}$|
+!ex From the graph ($n = 60$), estimate the median, the quartiles and the IQR.
+Median: across from 30 :: about 64.5 kg
+Lower quartile: across from 15 :: about 56.5 kg
+Upper quartile: across from 45 :: about 72.5 kg
+IQR :: $72.5 - 56.5 = 16$
+= Median 64.5 kg, IQR 16 kg
+!end
+## Percentiles and "how many"
+!ex Estimate how many people weigh more than 75 kg.
+Go up from 75 to the curve and across :: about 48 people weigh 75 kg or less
+Subtract from the total :: $60 - 48 = 12$
+= About 12 people
+!end
+!warn "More than" means **subtract from the total**. The graph gives "less than or equal to".
+!def Percentile | The 90th percentile is the value below which 90% of the data lie: read across from $0.9n$.
+## Box plots
+A box plot shows five numbers: minimum, lower quartile, median, upper quartile, maximum.
+!plot A box plot: minimum 42, Q1 56.5, median 64.5, Q3 72.5, maximum 88. | noaxes | win 38 92 -1.5 2 | h 140 | seg 40 -0.8 90 -0.8 | tick 40 -0.8 40 | tick 50 -0.8 50 | tick 60 -0.8 60 | tick 70 -0.8 70 | tick 80 -0.8 80 | tick 90 -0.8 90 | poly 56.5 0 72.5 0 72.5 1.2 56.5 1.2 c0 | seg 64.5 0 64.5 1.2 | seg 42 0.6 56.5 0.6 | seg 72.5 0.6 88 0.6 | seg 42 0.3 42 0.9 | seg 88 0.3 88 0.9
+!key To compare two box plots, compare the **medians** (average) and the **IQRs** (spread), in context.
+>>>
+F: $\text{median at } \tfrac{n}{2},\ Q_1 \text{ at } \tfrac{n}{4},\ Q_3 \text{ at } \tfrac{3n}{4}$ :: Reading a cumulative frequency graph
+F: $\text{IQR} = Q_3 - Q_1$ :: Spread of the middle half
+W: Plot at the upper class boundary, not the midpoint.
+W: "More than" means total minus the value read.
+W: Start the graph at the lower boundary of the first class with cumulative frequency 0.
+W: Compare box plots by median and IQR.
+M: Cumulative frequency :: Points at upper boundaries joined smoothly, readings shown with lines on the graph
+C: [1] Cumulative frequency is plotted against | the midpoint | *the upper class boundary | the lower boundary | the frequency | The running total up to the end of the class.
+C: [1] With a total of 80, the median is read from | 20 | *40 | 60 | 80 | Half of 80.
+C: [1] With a total of 80, the upper quartile is read from | 20 | 40 | *60 | 75 | ¾ of 80.
+C: [1] A box plot shows | the mean | *the median and quartiles | every value | the mode | Five-number summary.
+C: [1] The final cumulative frequency equals | the largest class | *the total frequency | the median | 100 | The running total of everything.
+N: [1] Frequencies 4, 10, 15, 7, 4. Find the cumulative frequency of the third class. => 29 {4+10+15} | A1 29
+N: [1] Total frequency 120. At what cumulative frequency is the lower quartile read? => 30 | A1 30
+N: [2] Q1 = 34 and Q3 = 51. Find the IQR. => 17 | A1 17
+N: [2] Total 60; 45 people scored 70 or less. How many scored more than 70? => 15 | A1 15
+N: [2] Total 200. At what cumulative frequency is the 90th percentile read? => 180 {0.9*200} | A1 180
+N: [2] A box plot has median 24, Q1 18, Q3 31, minimum 9, maximum 40. Find the range. => 31 {40-9} | A1 31
+
+== mi-9-7
+S: A histogram is used for grouped continuous data with classes of different widths. Its bars show frequency by their area, not their height. This lecture, for Extended students, explains frequency density, drawing histograms and reading frequencies from them.
+<<<
+## Why frequency density?
+When classes have different widths, a wide class naturally holds more values. Drawing bar **heights** equal to frequency would make wide classes look too important. So in a histogram:
+!key **Area of a bar = frequency.** The height is the **frequency density**: $\text{frequency density} = \dfrac{\text{frequency}}{\text{class width}}$.
+## Drawing a histogram
+|Time $t$ (s)|Frequency|Class width|Frequency density|
+|$0 < t \le 10$|8|10|0.8|
+|$10 < t \le 15$|12|5|2.4|
+|$15 < t \le 20$|15|5|3|
+|$20 < t \le 40$|20|20|1|
+!plot The histogram for the table. Bar areas equal the frequencies. | win 0 42 0 3.5 | xl time (s) | yl frequency density | bar 0 10 0.8 | bar 10 5 2.4 | bar 15 5 3 | bar 20 20 1
+- No gaps between bars.
+- The vertical axis is labelled **frequency density**.
+## Reading a histogram
+!ex From the histogram, how many values are in the class $15 < t \le 20$?
+Frequency = density × width :: $3 \times 5$
+= 15
+!end
+!ex Estimate how many values are between 12 and 25 seconds.
+From 12 to 15: density 2.4, width 3 :: $2.4 \times 3 = 7.2$
+From 15 to 20 :: $15$
+From 20 to 25: density 1, width 5 :: $5$
+Add :: $7.2 + 15 + 5 = 27.2$
+= About 27
+!end
+!warn The frequency is the **area**, not the height. Reading the height of a bar gives the density.
+## Finding the scale
+Sometimes the vertical axis has no numbers, but one frequency is given. Use it to find the scale.
+!ex A bar for $10 < x \le 30$ has height 4 squares and represents a frequency of 40. What frequency does a bar for $30 < x \le 35$ of height 6 squares represent?
+Width 20, so density per square :: $40 \div 20 = 2$ per 4 squares, i.e. 0.5 per square
+Second bar's density :: $6 \times 0.5 = 3$
+Frequency :: $3 \times 5 = 15$
+= 15
+!end
+>>>
+F: $\text{frequency density} = \frac{\text{frequency}}{\text{class width}}$ :: Height of a histogram bar
+F: $\text{frequency} = \text{density} \times \text{width}$ :: Area of a bar
+W: The height is frequency density, not frequency.
+W: Use the class width, not the class boundaries.
+W: Bars touch: there are no gaps.
+W: For part of a class, use density × the part of the width.
+M: Histogram :: Densities calculated and bars drawn with correct widths and heights
+M: Reading :: Frequencies found as areas
+C: [1] In a histogram, frequency is shown by | the height | *the area | the width | the density | Area = frequency.
+C: [1] A class 20 < x ≤ 50 has frequency 60. Its frequency density is | 60 | 3 | *2 | 30 | 60 ÷ 30.
+C: [1] A bar of width 5 and density 4 represents a frequency of | 9 | *20 | 1.25 | 4 | 4 × 5.
+C: [1] Histograms are used for | categorical data | *grouped continuous data | single values | pie charts | Continuous classes.
+C: [1] The vertical axis of a histogram is | frequency | *frequency density | cumulative frequency | percentage | By definition.
+N: [2] A class 0 < x ≤ 25 has frequency 30. Find its frequency density. => 1.2 {30/25} | A1 1.2
+N: [2] A bar for 40 < x ≤ 60 has frequency density 3.5. Find its frequency. => 70 {3.5*20} | A1 70
+N: [3] Bars: 0–10 density 2, 10–15 density 6, 15–30 density 1. Find the total frequency. => 65 {20+30+15} | M1 20 + 30 + 15 | A1 65
+N: [3] A bar for 10 < x ≤ 30 has density 1.5. Estimate the frequency between 20 and 30. => 15 {1.5*10} | A1 15
+N: [2] A class has width 8 and frequency 36. Find the frequency density. => 4.5 {36/8} | A1 4.5
+N: [3] Bar A (width 10) has frequency 25. Bar B is twice as tall and 4 wide. Find B's frequency. => 20 {5*4} | M1 A's density 2.5, B's density 5 | A1 20

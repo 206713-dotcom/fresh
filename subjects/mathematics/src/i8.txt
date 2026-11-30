@@ -1,0 +1,228 @@
+== mi-2-3
+S: An algebraic fraction is a fraction with letters in it. Everything you know about number fractions still works: cancel common factors, find a common denominator to add or subtract, multiply tops and bottoms, and flip to divide. This lecture is for Extended students.
+<<<
+## The one idea: algebraic fractions obey fraction rules
+$\frac{6}{8}$ simplifies to $\frac{3}{4}$ because you can divide top and bottom by the common **factor** 2. Algebraic fractions simplify in exactly the same way.
+!key You can only cancel **factors**: things that are **multiplied**. You can never cancel **terms**: things that are added or subtracted.
+!warn $\dfrac{x + 3}{x}$ cannot be simplified. The $x$ on top is added to 3; it is not a factor of the whole top. Test with $x = 1$: the fraction is $\frac{4}{1} = 4$, but "cancelling the $x$" would give 3. Wrong.
+## Simplifying
+!ex Simplify $\dfrac{6x^2y}{9xy^3}$.
+Cancel the numbers: divide 6 and 9 by 3 :: $\dfrac{2x^2y}{3xy^3}$
+Cancel $x$: $x^2 \div x = x$ on top :: $\dfrac{2xy}{3y^3}$
+Cancel $y$: $y^3 \div y = y^2$ on the bottom :: $\dfrac{2x}{3y^2}$
+= $\dfrac{2x}{3y^2}$
+!end
+When the top or the bottom has more than one term, **factorise first**. Only then can you see the common factors.
+!ex Simplify $\dfrac{x^2 + 3x}{x^2 - 9}$.
+Factorise the top (common factor $x$) :: $x(x + 3)$
+Factorise the bottom (difference of two squares) :: $(x + 3)(x - 3)$
+Write the fraction with both factorised :: $\dfrac{x(x + 3)}{(x + 3)(x - 3)}$
+The bracket $(x + 3)$ is a factor of top and bottom. Cancel it :: $\dfrac{x}{x - 3}$
+= $\dfrac{x}{x - 3}$
+!end
+!ex Simplify $\dfrac{x^2 - 5x + 6}{x^2 + x - 6}$.
+Factorise the top: numbers that multiply to 6 and add to −5 :: $(x - 2)(x - 3)$
+Factorise the bottom: numbers that multiply to −6 and add to 1 :: $(x + 3)(x - 2)$
+Cancel the common bracket $(x - 2)$ :: $\dfrac{x - 3}{x + 3}$
+= $\dfrac{x - 3}{x + 3}$
+!end
+!warn Stop there. In $\dfrac{x - 3}{x + 3}$ you cannot cancel the $x$'s or the 3's: they are terms, not factors.
+## Multiplying and dividing
+Multiply: top × top, bottom × bottom. It is quicker to cancel common factors **before** you multiply.
+!ex Simplify $\dfrac{3x}{4} \times \dfrac{8}{9x^2}$.
+Cancel 3 with 9 (leaving 1 and 3), and 4 with 8 (leaving 1 and 2) :: $\dfrac{x}{1} \times \dfrac{2}{3x^2}$
+Cancel $x$ with $x^2$ (leaving $x$ on the bottom) :: $\dfrac{1}{1} \times \dfrac{2}{3x}$
+= $\dfrac{2}{3x}$
+!end
+Divide: keep the first fraction, change ÷ to ×, flip the second.
+!ex Simplify $\dfrac{x + 2}{6} \div \dfrac{x + 2}{9}$.
+Keep, change, flip :: $\dfrac{x + 2}{6} \times \dfrac{9}{x + 2}$
+Cancel the bracket $(x + 2)$, and cancel 6 and 9 by 3 :: $\dfrac{1}{2} \times \dfrac{3}{1}$
+= $\dfrac{3}{2}$
+!end
+## Adding and subtracting: number denominators
+You need a **common denominator**, exactly as with number fractions.
+!ex Write $\dfrac{x}{3} + \dfrac{x + 1}{4}$ as a single fraction.
+The common denominator of 3 and 4 :: 12
+Multiply top and bottom of the first fraction by 4 :: $\dfrac{4x}{12}$
+Multiply top and bottom of the second by 3 (use a bracket for the top) :: $\dfrac{3(x + 1)}{12}$
+Add the tops over the common bottom :: $\dfrac{4x + 3(x + 1)}{12}$
+Expand and collect :: $\dfrac{7x + 3}{12}$
+= $\dfrac{7x + 3}{12}$
+!end
+!ex Write $\dfrac{2x + 1}{3} - \dfrac{x - 4}{2}$ as a single fraction.
+Common denominator :: 6
+Rewrite each fraction :: $\dfrac{2(2x + 1)}{6} - \dfrac{3(x - 4)}{6}$
+One fraction, keeping the brackets :: $\dfrac{2(2x + 1) - 3(x - 4)}{6}$
+Expand. Take care: $-3 \times -4 = +12$ :: $\dfrac{4x + 2 - 3x + 12}{6}$
+Collect :: $\dfrac{x + 14}{6}$
+= $\dfrac{x + 14}{6}$
+!end
+!warn When you subtract, the minus sign applies to the **whole** of the second top. Keep the bracket until you expand: $-3(x - 4) = -3x + 12$.
+## Adding and subtracting: letter denominators
+The method is the same. When the denominators share no factor, the common denominator is their **product**, and each top is multiplied by the **other** fraction's bottom.
+!ex Write $\dfrac{2}{x} + \dfrac{3}{x + 1}$ as a single fraction.
+Common denominator :: $x(x + 1)$
+First fraction: multiply top and bottom by $(x + 1)$ :: $\dfrac{2(x + 1)}{x(x + 1)}$
+Second fraction: multiply top and bottom by $x$ :: $\dfrac{3x}{x(x + 1)}$
+Add the tops :: $\dfrac{2(x + 1) + 3x}{x(x + 1)}$
+Expand and collect the top :: $\dfrac{5x + 2}{x(x + 1)}$
+= $\dfrac{5x + 2}{x(x + 1)}$
+!end
+!ex Write $\dfrac{5}{x - 2} - \dfrac{3}{x + 4}$ as a single fraction.
+Common denominator :: $(x - 2)(x + 4)$
+Cross-multiply the tops :: $\dfrac{5(x + 4) - 3(x - 2)}{(x - 2)(x + 4)}$
+Expand the top :: $\dfrac{5x + 20 - 3x + 6}{(x - 2)(x + 4)}$
+Collect :: $\dfrac{2x + 26}{(x - 2)(x + 4)}$
+= $\dfrac{2x + 26}{(x - 2)(x + 4)}$
+!end
+!tip Leave the bottom factorised. There is no need to expand it, and a factorised bottom makes it easier to see whether anything cancels.
+!try Simplify $\dfrac{4x + 8}{x^2 - 4}$. :: Top: 4(x + 2). Bottom: (x + 2)(x − 2). Cancel (x + 2) to get 4/(x − 2).
+>>>
+F: $\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}$ :: Add with a common denominator
+F: $\frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}$ :: Multiply tops and bottoms
+F: $\frac{a}{b} \div \frac{c}{d} = \frac{ad}{bc}$ :: Divide: multiply by the reciprocal
+W: Cancel factors only. $\frac{x + 3}{x}$ does not simplify to 3 or to 4.
+W: Factorise the top and the bottom before you try to cancel.
+W: When subtracting, put the second top in a bracket: $-(x - 4) = -x + 4$.
+W: Multiply the top as well as the bottom when you change a denominator.
+W: Never add the denominators.
+M: Simplify an algebraic fraction :: Top and bottom factorised, then the common factor cancelled
+M: Add or subtract :: A correct common denominator, the tops expanded with correct signs, then like terms collected
+M: Divide :: The second fraction inverted and the division changed to a multiplication
+C: [1] Simplify $\dfrac{10x^3}{15x}$. | $\dfrac{2x^3}{3}$ | *$\dfrac{2x^2}{3}$ | $\dfrac{2}{3x^2}$ | $5x^2$ | Divide the numbers by 5 and subtract the indices of x.
+C: [1] Simplify $\dfrac{x^2 - 4}{x - 2}$. | $x - 2$ | *$x + 2$ | $x^2 + 2$ | $x - 4$ | x² − 4 = (x + 2)(x − 2), and the (x − 2) cancels.
+C: [1] Which fraction cannot be simplified? | $\dfrac{3x}{6}$ | $\dfrac{x^2}{x}$ | *$\dfrac{x + 5}{x}$ | $\dfrac{2x + 4}{2}$ | The x in x + 5 is a term, not a factor of the top.
+C: [1] Write $\dfrac{x}{2} + \dfrac{x}{5}$ as a single fraction. | $\dfrac{2x}{7}$ | $\dfrac{x}{10}$ | *$\dfrac{7x}{10}$ | $\dfrac{x^2}{10}$ | 5x/10 + 2x/10 = 7x/10.
+C: [1] Simplify $\dfrac{a}{b} \div \dfrac{a}{c}$. | $\dfrac{a^2}{bc}$ | $\dfrac{b}{c}$ | *$\dfrac{c}{b}$ | $\dfrac{ac}{b}$ | Multiply by the reciprocal: a/b × c/a = c/b.
+N: [2] Simplify $\dfrac{x^2 + 5x}{x}$. => x+5 {(x^2+5*x)/x} | M1 x(x + 5) ÷ x | A1 x + 5
+N: [3] Simplify $\dfrac{x^2 - 9}{x + 3}$. => x-3 {(x^2-9)/(x+3)} | M1 (x + 3)(x − 3) on top | A1 cancel (x + 3): x − 3
+N: [3] Simplify $\dfrac{x^2 + 7x + 10}{x + 2}$. => x+5 {(x^2+7*x+10)/(x+2)} | M1 (x + 2)(x + 5) on top | A1 x + 5
+N: [3] $\dfrac{x}{4} + \dfrac{x + 2}{3} = \dfrac{ax + b}{12}$. Find the value of a. => 7 | M1 3x + 4(x + 2) over 12 | A1 7x + 8, so a = 7
+N: [3] $\dfrac{3}{x} + \dfrac{2}{x + 1} = \dfrac{ax + 3}{x(x + 1)}$. Find the value of a. => 5 | M1 3(x + 1) + 2x over x(x + 1) | A1 5x + 3, so a = 5
+N: [3] Simplify $\dfrac{2x}{3} \times \dfrac{9}{4x^2}$. Find its value when $x = 6$. => 0.25 ~ 1/4 {3/(2*6)} | M1 cancels to 3/(2x) | A1 3/12 = 0.25
+
+== mi-2-4
+S: The index rules you met for numbers work in exactly the same way for letters. This lecture applies them to algebra: multiplying, dividing and raising powers, zero and negative indices, and, for Extended, fractional indices and equations where the unknown is the power.
+<<<
+## The same rules, with letters
+|Rule|In symbols|Example|
+|multiply → add the indices|$a^m \times a^n = a^{m+n}$|$x^3 \times x^5 = x^8$|
+|divide → subtract the indices|$a^m \div a^n = a^{m-n}$|$x^7 \div x^2 = x^5$|
+|power of a power → multiply|$(a^m)^n = a^{mn}$|$(x^3)^4 = x^{12}$|
+|power zero|$a^0 = 1$|$x^0 = 1$|
+|negative index → one over|$a^{-n} = \frac{1}{a^n}$|$x^{-2} = \frac{1}{x^2}$|
+Remember that $x$ on its own is $x^1$. So $x \times x^4 = x^{1+4} = x^5$.
+!key The rules only join powers of the **same letter**. $x^2 \times y^3$ stays as $x^2y^3$.
+## Numbers and letters together
+Deal with the **numbers** by ordinary arithmetic, and with each **letter** by the index rules. They are separate jobs.
+!ex Simplify $3x^2 \times 5x^4$.
+Multiply the numbers :: $3 \times 5 = 15$
+Multiply the powers of $x$: add the indices :: $x^{2+4} = x^6$
+= $15x^6$
+!end
+!ex Simplify $\dfrac{12a^5b^3}{4a^2b}$.
+Divide the numbers :: $12 \div 4 = 3$
+Divide the powers of $a$: subtract :: $a^{5-2} = a^3$
+Divide the powers of $b$ (remember $b = b^1$) :: $b^{3-1} = b^2$
+= $3a^3b^2$
+!end
+!warn The numbers in front are multiplied or divided normally. They do **not** follow the index rules: $3x^2 \times 5x^4$ is $15x^6$, not $8x^6$.
+## A bracket raised to a power
+The power outside applies to **every factor** inside the bracket, including the number.
+!ex Simplify $(2x^3)^4$.
+The power 4 applies to the 2 :: $2^4 = 16$
+The power 4 applies to $x^3$: multiply the indices :: $x^{3 \times 4} = x^{12}$
+= $16x^{12}$
+!end
+!ex Simplify $(3a^2b)^3$.
+The number :: $3^3 = 27$
+The $a$ :: $a^{2 \times 3} = a^6$
+The $b$ (which is $b^1$) :: $b^{1 \times 3} = b^3$
+= $27a^6b^3$
+!end
+!warn $(2x^3)^4$ is not $2x^{12}$ and not $8x^{12}$. The 2 must be raised to the power 4 as well: $2^4 = 16$.
+## Zero and negative indices
+!ex Simplify $5x^0$ and $(5x)^0$.
+In $5x^0$ only the $x$ has the power 0 :: $5 \times 1 = 5$
+In $(5x)^0$ the whole bracket has the power 0 :: 1
+= 5 and 1
+!end
+A negative index moves the power to the other side of the fraction bar and makes the index positive.
+!ex Write $3x^{-2}$ and $\dfrac{1}{x^{-4}}$ with positive indices.
+Only the $x$ has the negative index; the 3 stays on top :: $3x^{-2} = \dfrac{3}{x^2}$
+A negative index on the bottom moves to the top :: $\dfrac{1}{x^{-4}} = x^4$
+= $\dfrac{3}{x^2}$ and $x^4$
+!end
+!ex Simplify $\dfrac{6x^2}{2x^5}$.
+Divide the numbers :: 3
+Subtract the indices :: $x^{2-5} = x^{-3}$
+Write with a positive index :: $\dfrac{3}{x^3}$
+= $3x^{-3}$ or $\dfrac{3}{x^3}$
+!end
+## Fractional indices with letters [E]
+A fractional index is a root: $x^{\frac{1}{2}} = \sqrt{x}$ and $x^{\frac{1}{3}} = \sqrt[3]{x}$. The index rules still apply, with fraction arithmetic.
+!ex Simplify $(16x^8)^{\frac{1}{2}}$ and $(27x^6)^{\frac{2}{3}}$.
+Power one half on the number :: $16^{\frac{1}{2}} = 4$
+Power one half on $x^8$: multiply the indices :: $x^{8 \times \frac{1}{2}} = x^4$
+So the first is :: $4x^4$
+Power two thirds on 27: cube root, then square :: $3^2 = 9$
+Power two thirds on $x^6$ :: $x^{6 \times \frac{2}{3}} = x^4$
+= $4x^4$ and $9x^4$
+!end
+!ex Simplify $x^{\frac{1}{2}} \times x^{\frac{3}{2}}$ and $x^{\frac{2}{3}} \div x^{\frac{1}{6}}$.
+Add the indices :: $\frac{1}{2} + \frac{3}{2} = 2$, giving $x^2$
+Subtract the indices, with a common denominator :: $\frac{4}{6} - \frac{1}{6} = \frac{3}{6} = \frac{1}{2}$, giving $x^{\frac{1}{2}}$
+= $x^2$ and $x^{\frac{1}{2}}$
+!end
+## Equations with the unknown in the power [E]
+!def Exponential equation | An equation in which the unknown is an index, such as $2^x = 32$.
+!key **Write both sides as powers of the same base. If the bases are equal, the indices must be equal.**
+!ex Solve $2^x = 32$.
+Write 32 as a power of 2 :: $32 = 2^5$
+So the equation is :: $2^x = 2^5$
+Same base, so the indices are equal :: $x = 5$
+= $x = 5$
+!end
+!ex Solve $3^{2x + 1} = 27$.
+Write 27 as a power of 3 :: $3^{2x+1} = 3^3$
+Equate the indices :: $2x + 1 = 3$
+Solve :: $x = 1$
+= $x = 1$
+!end
+!ex Solve $4^x = \dfrac{1}{8}$.
+Both 4 and 8 are powers of 2. Write the left side with base 2 :: $(2^2)^x = 2^{2x}$
+Write the right side with base 2 :: $\dfrac{1}{8} = \dfrac{1}{2^3} = 2^{-3}$
+Equate the indices :: $2x = -3$
+Solve :: $x = -\dfrac{3}{2}$
+= $x = -1.5$
+!end
+|Powers of 2|$2^1 = 2$|$2^2 = 4$|$2^3 = 8$|$2^4 = 16$|$2^5 = 32$|$2^6 = 64$|
+|Powers of 3|$3^1 = 3$|$3^2 = 9$|$3^3 = 27$|$3^4 = 81$|$3^5 = 243$||
+|Powers of 5|$5^1 = 5$|$5^2 = 25$|$5^3 = 125$|$5^4 = 625$|||
+!try Solve $5^{x - 1} = 125$. :: 125 = 5³, so x − 1 = 3 and x = 4.
+>>>
+F: $a^m \times a^n = a^{m+n}$ :: Multiply: add the indices
+F: $a^m \div a^n = a^{m-n}$ :: Divide: subtract the indices
+F: $(a^m)^n = a^{mn}$ :: Power of a power: multiply the indices
+F: $(ab)^n = a^n b^n$ :: The power applies to every factor in the bracket
+F: $a^{-n} = \frac{1}{a^n}$ :: A negative index means one over
+F: $a^x = a^y \Rightarrow x = y$ :: Equal bases give equal indices (Extended)
+W: Multiply the numbers in front normally: $3x^2 \times 5x^4 = 15x^6$.
+W: $(2x^3)^4 = 16x^{12}$. Raise the number to the power as well.
+W: $3x^{-2} = \frac{3}{x^2}$. Only the x moves to the bottom.
+W: $x^2 + x^3$ cannot be simplified. The rules are for multiplying and dividing.
+W: $5x^0 = 5$, but $(5x)^0 = 1$.
+M: Simplify with indices :: The numbers combined by arithmetic and the indices of each letter combined by the rules
+M: Solve an exponential equation :: Both sides written as powers of the same base, then the indices equated
+C: [1] Simplify $4x^3 \times 2x^5$. | $6x^8$ | $8x^{15}$ | *$8x^8$ | $6x^{15}$ | 4 × 2 = 8 and 3 + 5 = 8.
+C: [1] Simplify $(3x^2)^3$. | $3x^6$ | $9x^6$ | *$27x^6$ | $27x^5$ | 3³ = 27 and 2 × 3 = 6.
+C: [1] Simplify $\dfrac{10x^6}{5x^2}$. | $2x^3$ | $5x^4$ | *$2x^4$ | $2x^8$ | 10 ÷ 5 = 2 and 6 − 2 = 4.
+C: [1] Which is equal to $2x^{-3}$? | $\dfrac{1}{2x^3}$ | $-6x$ | *$\dfrac{2}{x^3}$ | $\dfrac{1}{8x^3}$ | Only the x has the negative index, so only x³ goes to the bottom.
+C: [1] Solve $2^x = 64$. | 5 | *6 | 8 | 32 | 64 = 2⁶.
+N: [2] $x^4 \times x^n = x^{11}$. Find n. => 7 {11-4} | M1 4 + n = 11 | A1 n = 7
+N: [2] $(x^a)^3 = x^{12}$. Find a. => 4 {12/3} | M1 3a = 12 | A1 a = 4
+N: [2] $(2x^3)^5 = kx^{15}$. Find k. => 32 {2^5} | M1 2⁵ | A1 32
+N: [3] Solve $3^{x + 2} = 81$. => 2 {4-2} | M1 81 = 3⁴ | M1 x + 2 = 4 | A1 x = 2
+N: [3] Solve $9^x = 27$. => 1.5 ~ 3/2 {3/2} | M1 3^(2x) = 3³ | M1 2x = 3 | A1 x = 1.5
+N: [3] $(25x^6)^{\frac{1}{2}} = kx^n$. Find the value of $k + n$. => 8 {5+3} | M1 k = 5 | M1 n = 3 | A1 8

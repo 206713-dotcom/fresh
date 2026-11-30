@@ -1,0 +1,292 @@
+== mi-1-7
+S: Index notation is the short way to write repeated multiplication, and it comes with a small set of rules. This lecture builds every rule from simple examples: multiplying and dividing powers, powers of powers, the zero power, negative powers and (for Extended) fractional powers.
+<<<
+## Index notation
+!def Index (plural: indices) | Another word for a power. In $2^5$, the **base** is 2 and the **index** is 5. It means five 2s multiplied: $2 \times 2 \times 2 \times 2 \times 2 = 32$.
+Every rule in this lecture comes from writing the powers out in full and counting. If you ever forget a rule, write it out and you can rebuild it.
+## Multiplying and dividing powers
+!ex Write $2^3 \times 2^4$ as a single power of 2.
+Write each power in full :: $(2 \times 2 \times 2) \times (2 \times 2 \times 2 \times 2)$
+Count the 2s :: $3 + 4 = 7$ of them
+= $2^7$
+!end
+!key **Multiplying: add the indices.** $a^m \times a^n = a^{m+n}$
+!ex Write $3^6 \div 3^2$ as a single power of 3.
+Write it as a fraction, in full :: $\frac{3 \times 3 \times 3 \times 3 \times 3 \times 3}{3 \times 3}$
+Two 3s on top cancel with the two on the bottom :: $3 \times 3 \times 3 \times 3$
+Count what is left :: $6 - 2 = 4$ of them
+= $3^4$
+!end
+!key **Dividing: subtract the indices.** $a^m \div a^n = a^{m-n}$
+!warn These two rules only work when the **bases are the same**. $2^3 \times 5^2$ cannot be written as a single power. Work it out instead: $8 \times 25 = 200$.
+## A power of a power
+!ex Write $(5^2)^3$ as a single power of 5.
+The outside power says: write the bracket 3 times :: $5^2 \times 5^2 \times 5^2$
+Now add the indices :: $5^{2+2+2}$
+Three lots of 2 is :: $3 \times 2 = 6$
+= $5^6$
+!end
+!key **Power of a power: multiply the indices.** $(a^m)^n = a^{mn}$
+|Rule|In symbols|Example|
+|multiply → add|$a^m \times a^n = a^{m+n}$|$7^2 \times 7^5 = 7^7$|
+|divide → subtract|$a^m \div a^n = a^{m-n}$|$7^9 \div 7^3 = 7^6$|
+|power of a power → multiply|$(a^m)^n = a^{mn}$|$(7^2)^4 = 7^8$|
+## The power zero and the power one
+Use the division rule on $5^3 \div 5^3$. Subtracting the indices gives $5^{3-3} = 5^0$. But any number divided by itself is 1. So $5^0$ must be 1.
+!key **Anything to the power 0 is 1.** $a^0 = 1$ (for any $a$ except 0). And anything to the power 1 is itself: $a^1 = a$.
+!warn $7^0$ is 1, not 0 and not 7.
+## Negative indices
+Use the division rule on $2^3 \div 2^5$. Subtracting gives $2^{3-5} = 2^{-2}$. Now write it out in full:
+$$\frac{2 \times 2 \times 2}{2 \times 2 \times 2 \times 2 \times 2} = \frac{1}{2 \times 2} = \frac{1}{2^2}$$
+So $2^{-2}$ means $\frac{1}{2^2} = \frac{1}{4}$.
+!key **A negative index means "one over".** $a^{-n} = \frac{1}{a^n}$. The minus sign in the index does **not** make the answer negative. It sends the power to the bottom of a fraction.
+|Power|$2^3$|$2^2$|$2^1$|$2^0$|$2^{-1}$|$2^{-2}$|$2^{-3}$|
+|Value|8|4|2|1|$\frac{1}{2}$|$\frac{1}{4}$|$\frac{1}{8}$|
+Read the table from left to right: each step divides by 2. The pattern simply carries on past 1.
+!ex Work out $5^{-2}$ and $\left(\frac{2}{3}\right)^{-2}$.
+A negative index means one over :: $5^{-2} = \frac{1}{5^2} = \frac{1}{25}$
+For a fraction, the negative index flips the fraction :: $\left(\frac{2}{3}\right)^{-2} = \left(\frac{3}{2}\right)^{2}$
+Then square the top and the bottom :: $\frac{9}{4}$
+= $\frac{1}{25}$ and $\frac{9}{4}$
+!end
+## Fractional indices [E]
+What could $9^{\frac{1}{2}}$ mean? Use the multiplying rule: $9^{\frac{1}{2}} \times 9^{\frac{1}{2}} = 9^{1} = 9$. So $9^{\frac{1}{2}}$ is the number that, multiplied by itself, makes 9. That is the square root: $9^{\frac{1}{2}} = 3$.
+!key **A fractional index is a root.** $a^{\frac{1}{2}} = \sqrt{a}$, $a^{\frac{1}{3}} = \sqrt[3]{a}$, and in general $a^{\frac{1}{n}} = \sqrt[n]{a}$.
+When the top of the fraction is not 1, the bottom is still the root and the top is a power: $a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$.
+!tip **Root first, then power.** Taking the root first keeps the numbers small.
+!ex Work out $8^{\frac{2}{3}}$.
+The bottom of the index, 3, means cube root :: $\sqrt[3]{8} = 2$
+The top of the index, 2, means square :: $2^2 = 4$
+= 4
+!end
+!ex Work out $16^{-\frac{3}{4}}$.
+Deal with the minus sign first: one over :: $\frac{1}{16^{\frac{3}{4}}}$
+The 4 means fourth root :: $\sqrt[4]{16} = 2$
+The 3 means cube :: $2^3 = 8$
+= $\frac{1}{8}$
+!end
+!key An index can have three parts, and each has one job. In $16^{-\frac{3}{4}}$: the **minus** means one over, the **bottom** (4) is the root, the **top** (3) is the power. Do them one at a time.
+!try Work out $27^{\frac{2}{3}}$. :: The cube root of 27 is 3, and 3 squared is 9.
+>>>
+F: $a^m \times a^n = a^{m+n}$ :: Multiply powers of the same base: add the indices
+F: $a^m \div a^n = a^{m-n}$ :: Divide powers of the same base: subtract the indices
+F: $(a^m)^n = a^{mn}$ :: A power of a power: multiply the indices
+F: $a^0 = 1$ :: Anything (except 0) to the power 0 is 1
+F: $a^{-n} = \frac{1}{a^n}$ :: A negative index means one over
+F: $a^{\frac{m}{n}} = \left(\sqrt[n]{a}\right)^m$ :: A fractional index: the bottom is the root, the top is the power (Extended)
+W: Add indices when multiplying. Do not multiply them: $2^3 \times 2^4 = 2^7$, not $2^{12}$.
+W: The rules need the same base. $2^3 \times 3^2$ is just 8 × 9 = 72.
+W: $a^0 = 1$, not 0.
+W: A negative index does not give a negative number: $2^{-3} = \frac{1}{8}$.
+W: $2^3 + 2^4$ is not $2^7$. There is no rule for adding powers: work out 8 + 16 = 24.
+M: Simplify to a single power :: The rule applied to the indices, for example 3 + 4 = 7, then the answer as one power
+M: Evaluate a negative index :: One over the positive power, then its value as a fraction
+M: Evaluate a fractional index :: The root found first, then the power
+C: [1] What is $4^5 \times 4^3$ as a single power? | $4^{15}$ | *$4^8$ | $16^8$ | $4^2$ | Multiplying powers of the same base: add the indices, 5 + 3 = 8.
+C: [1] What is $6^0$? | 0 | *1 | 6 | $\frac{1}{6}$ | Any non-zero number to the power 0 is 1.
+C: [1] What is $2^{-4}$? | −16 | −8 | *$\frac{1}{16}$ | $\frac{1}{8}$ | One over 2⁴: 1/16.
+C: [1] What is $(3^2)^5$ as a single power? | $3^7$ | *$3^{10}$ | $3^{25}$ | $9^7$ | A power of a power: multiply the indices, 2 × 5 = 10.
+C: [1] What is $25^{\frac{1}{2}}$? | 12.5 | 50 | *5 | 625 | The power one half means square root.
+N: [1] $5^7 \div 5^4 = 5^n$. Find the value of n. => 3 {7-4} | A1 subtract the indices: 7 − 4 = 3
+N: [2] Work out $2^3 \times 2^2 \div 2^4$. => 2 {2^3*2^2/2^4} | M1 indices: 3 + 2 − 4 = 1 | A1 2¹ = 2
+N: [2] Work out $4^{-2}$ as a fraction. => 1/16 {4^(-2)} | M1 1 ÷ 4² | A1 1/16
+N: [2] Work out $64^{\frac{2}{3}}$. => 16 {64^(2/3)} | M1 cube root of 64 is 4 | A1 4² = 16
+N: [2] Work out $\left(\frac{1}{3}\right)^{-3}$. => 27 {(1/3)^(-3)} | M1 flip the fraction: 3³ | A1 27
+N: [2] $3^x \times 3^4 = 3^{11}$. Find the value of x. => 7 {11-4} | M1 x + 4 = 11 | A1 x = 7
+
+== mi-1-8
+S: Standard form is a way to write very large and very small numbers without long strings of zeros. This lecture shows how to write a number as A × 10^n, how to change it back, and how to add, subtract, multiply and divide numbers in standard form.
+<<<
+## Why standard form exists
+The distance from the Earth to the Sun is about 150 000 000 000 metres. The width of a red blood cell is about 0.000 007 metres. Numbers like these are hard to read and easy to miscopy. Standard form writes them with a short number and a power of 10.
+!def Standard form | A number written as $A \times 10^n$, where $A$ is at least 1 and less than 10 ($1 \le A < 10$) and $n$ is an integer.
+$$150\,000\,000\,000 = 1.5 \times 10^{11} \qquad 0.000\,007 = 7 \times 10^{-6}$$
+!key Two checks for correct standard form: the first number $A$ has **exactly one non-zero digit before the decimal point**, and the second part is a power of **10**.
+|Number|Standard form?|Why|
+|$3.2 \times 10^5$|yes|3.2 is between 1 and 10|
+|$32 \times 10^4$|no|32 is not less than 10|
+|$0.32 \times 10^6$|no|0.32 is less than 1|
+|$3.2 \times 5^{10}$|no|it must be a power of 10|
+## Powers of 10
+Multiplying by 10 moves every digit one place to the left. Dividing by 10 moves every digit one place to the right. The index of 10 counts how many places.
+|Power|$10^3$|$10^2$|$10^1$|$10^0$|$10^{-1}$|$10^{-2}$|$10^{-3}$|
+|Value|1000|100|10|1|0.1|0.01|0.001|
+## Writing a large number in standard form
+!ex Write 47 300 in standard form.
+Put the decimal point after the first non-zero digit to make A :: $4.73$
+Count how many places the digits moved: 4 was in the ten-thousands place and is now in the units place :: 4 places
+The number is large, so the index is positive :: $4.73 \times 10^4$
+= $4.73 \times 10^4$
+!end
+Check by going back: $4.73 \times 10^4 = 4.73 \times 10\,000 = 47\,300$.
+## Writing a small number in standard form
+!ex Write 0.000 62 in standard form.
+Put the decimal point after the first non-zero digit :: $6.2$
+Count how many places the digits moved: 6 was in the fourth decimal place and is now in the units place :: 4 places
+The number is less than 1, so the index is negative :: $6.2 \times 10^{-4}$
+= $6.2 \times 10^{-4}$
+!end
+!key **Big numbers (10 or more) have a positive index. Small numbers (less than 1) have a negative index.** A negative index does not make the number negative. It makes it small.
+## Changing back to an ordinary number
+The index tells you how many places to move the digits: left to make the number bigger for a positive index, right to make it smaller for a negative index. Fill empty places with zeros.
+!ex Write $3.08 \times 10^5$ and $9.1 \times 10^{-3}$ as ordinary numbers.
+Positive index 5: the number gets 5 places bigger :: $3.08 \times 100\,000 = 308\,000$
+Negative index −3: the number gets 3 places smaller :: $9.1 \div 1000 = 0.0091$
+= 308 000 and 0.0091
+!end
+## Multiplying and dividing
+Deal with the two parts separately: the front numbers together, and the powers of 10 together (using the index rules). Then check that the answer is still in standard form.
+!ex Work out $(3 \times 10^4) \times (5 \times 10^3)$. Give the answer in standard form.
+Multiply the front numbers :: $3 \times 5 = 15$
+Multiply the powers of 10: add the indices :: $10^4 \times 10^3 = 10^7$
+Put them together :: $15 \times 10^7$
+15 is not less than 10. Write 15 as $1.5 \times 10^1$ :: $1.5 \times 10^1 \times 10^7$
+Add the indices :: $1.5 \times 10^8$
+= $1.5 \times 10^8$
+!end
+!ex Work out $(2 \times 10^3) \div (8 \times 10^7)$. Give the answer in standard form.
+Divide the front numbers :: $2 \div 8 = 0.25$
+Divide the powers of 10: subtract the indices :: $10^{3-7} = 10^{-4}$
+Put them together :: $0.25 \times 10^{-4}$
+0.25 is less than 1. Write 0.25 as $2.5 \times 10^{-1}$ :: $2.5 \times 10^{-1} \times 10^{-4}$
+Add the indices :: $2.5 \times 10^{-5}$
+= $2.5 \times 10^{-5}$
+!end
+!warn The last step is where marks are lost. $15 \times 10^7$ and $0.25 \times 10^{-4}$ are correct values, but they are **not in standard form**. Always check that the front number is between 1 and 10.
+## Adding and subtracting
+There is no index rule for adding. The safe method is to change both numbers to ordinary numbers, add or subtract, then change back.
+!ex Work out $(4.2 \times 10^5) + (3 \times 10^4)$. Give the answer in standard form.
+Write as ordinary numbers :: $420\,000 + 30\,000$
+Add :: $450\,000$
+Change back to standard form :: $4.5 \times 10^5$
+= $4.5 \times 10^5$
+!end
+!tip A quicker way: make the powers of 10 the same. $3 \times 10^4 = 0.3 \times 10^5$, so the sum is $(4.2 + 0.3) \times 10^5 = 4.5 \times 10^5$.
+## Standard form on a calculator
+Use the key marked $\times 10^x$ (or EXP). To enter $4.2 \times 10^5$, press 4.2, then the key, then 5. A display such as 4.2E5 or 4.2 ×10 5 means $4.2 \times 10^5$.
+!warn Never copy 4.2E5 or $4.2^5$ from the display as your answer. Write $4.2 \times 10^5$.
+## Comparing numbers in standard form
+Compare the **indices first**. The bigger index is the bigger number, whatever the front numbers are. Only if the indices are equal do you compare the front numbers.
+$$9.8 \times 10^3 < 1.2 \times 10^4 \qquad \text{because } 9800 < 12\,000$$
+>>>
+F: $A \times 10^n, \quad 1 \le A < 10$ :: Standard form: n is an integer
+F: $(a \times 10^m) \times (b \times 10^n) = ab \times 10^{m+n}$ :: Multiply: multiply the front numbers, add the indices
+F: $(a \times 10^m) \div (b \times 10^n) = \frac{a}{b} \times 10^{m-n}$ :: Divide: divide the front numbers, subtract the indices
+W: The front number must be at least 1 and less than 10. $15 \times 10^7$ is not standard form.
+W: A negative index means a small number, not a negative number.
+W: When adding, do not add the indices. Change to ordinary numbers or make the powers equal.
+W: Write × 10 and the index. Do not copy the calculator's E notation.
+W: To compare numbers in standard form, look at the index first.
+M: Convert to standard form :: The digits with one before the point, and the correct index with its sign
+M: Multiply or divide in standard form :: The front numbers combined, the indices combined, then the answer adjusted so that 1 ≤ A < 10
+M: Add or subtract in standard form :: Both numbers written with the same power of 10, or as ordinary numbers, before adding
+C: [1] Which number is written in standard form? | $12 \times 10^3$ | $0.5 \times 10^4$ | *$7.03 \times 10^{-2}$ | $4.1 \times 2^{10}$ | The front number must be between 1 and 10 and the power must be of 10.
+C: [1] What is 0.000 85 in standard form? | $8.5 \times 10^4$ | $85 \times 10^{-5}$ | $8.5 \times 10^{-3}$ | *$8.5 \times 10^{-4}$ | The 8 moves 4 places to reach the units place, and the number is small, so the index is −4.
+C: [1] What is $6.04 \times 10^3$ as an ordinary number? | 604 | *6040 | 60 400 | 0.006 04 | Multiply by 1000: the digits move 3 places to the left.
+C: [1] Which is the largest number? | $9.9 \times 10^4$ | $3.2 \times 10^5$ | *$1.1 \times 10^6$ | $8 \times 10^5$ | Compare the indices first: 6 is the largest index.
+C: [1] What is $(4 \times 10^5) \times (6 \times 10^2)$ in standard form? | $24 \times 10^7$ | $2.4 \times 10^7$ | *$2.4 \times 10^8$ | $2.4 \times 10^{10}$ | 4 × 6 = 24 and 10⁵ × 10² = 10⁷. Then 24 × 10⁷ = 2.4 × 10⁸.
+N: [1] $52\,000 = 5.2 \times 10^n$. Write down the value of n. => 4 | A1 the 5 moves 4 places, and the number is large, so n = 4
+N: [1] $0.0037 = 3.7 \times 10^n$. Write down the value of n. => -3 | A1 the 3 moves 3 places, and the number is small, so n = −3
+N: [2] Work out $(9 \times 10^6) \div (3 \times 10^2)$. Give your answer as an ordinary number. => 30000 {9e6/3e2} | M1 3 × 10⁴ | A1 30 000
+N: [2] Work out $(2.5 \times 10^3) + (4 \times 10^2)$. Give your answer as an ordinary number. => 2900 {2.5e3+4e2} | M1 2500 + 400 | A1 2900
+N: [3] Light travels $3 \times 10^8$ metres in 1 second. How many metres does it travel in 1 minute? Give your answer as an ordinary number. => 18000000000 {3e8*60} | M1 3 × 10⁸ × 60 | M1 180 × 10⁸ | A1 1.8 × 10¹⁰ = 18 000 000 000
+N: [2] Work out $(5 \times 10^{-3})^2$. Give your answer as a decimal. => 0.000025 {(5e-3)^2} | M1 25 × 10⁻⁶ | A1 2.5 × 10⁻⁵ = 0.000025
+
+== mi-1-9
+S: Rounding makes a number simpler while keeping it close to its true value. This lecture covers rounding to the nearest 10, 100 or 1000, to decimal places and to significant figures, and then uses rounding to estimate the answer to a calculation.
+<<<
+## The one rule of rounding
+Every kind of rounding uses the same rule.
+1. Find the last digit you are going to **keep**.
+2. Look at the **next** digit to its right: the "decider".
+3. If the decider is **5 or more**, round **up**: add 1 to the last digit you keep. If it is **4 or less**, leave that digit as it is.
+!analogy Rounding 47 to the nearest 10 asks: is 47 closer to 40 or to 50? It is closer to 50. The halfway point, 45, is rounded up by agreement.
+!ex Round 3 847 to the nearest 100.
+The hundreds digit is the last one to keep :: 3 **8** 47
+The decider is the next digit :: 4
+4 is less than 5, so the 8 stays. Replace the digits after it with zeros :: 3 800
+= 3800
+!end
+!warn When you round a whole number, the digits you drop become **zeros**, so the number stays the same size. 3847 to the nearest 100 is 3800, not 38.
+## Decimal places
+!def Decimal places (d.p.) | The number of digits after the decimal point.
+!ex Round 4.3762 to 2 decimal places.
+Keep two digits after the point :: 4.37|62
+The decider is :: 6
+6 is 5 or more, so the 7 goes up to 8 :: 4.38
+= 4.38
+!end
+!ex Round 2.497 to 2 decimal places.
+Keep two digits after the point :: 2.49|7
+The decider is 7, so round up. The 9 becomes 10: write 0 and carry 1 to the 4 :: 2.50
+= 2.50
+!end
+!warn The answer is 2.50, not 2.5. The question asked for 2 decimal places, so you must show two digits after the point, even when the last one is a zero.
+## Significant figures
+!def Significant figures (s.f.) | The digits of a number counted from the **first non-zero digit**. That first digit is the 1st significant figure.
+The idea: the first significant figure is the digit that tells you most about the size of the number.
+|Number|1st s.f.|2nd s.f.|3rd s.f.|
+|52 840|5|2|8|
+|0.004 069|4|0|6|
+|307.2|3|0|7|
+!key Zeros at the **front** of a decimal (0.004...) are **not** significant: they only show where the point is. Zeros **between** other digits (as in 307 and 4069) **are** significant.
+!ex Round 52 840 to 2 significant figures.
+The first two significant figures :: **52** 840
+The decider is :: 8
+Round up: the 2 becomes 3. Fill the dropped places with zeros :: 53 000
+= 53 000
+!end
+!ex Round 0.004 069 to 2 significant figures.
+The first significant figure is the 4; the second is the 0 after it :: 0.00**40**69
+The decider is :: 6
+Round up: the 0 becomes 1 :: 0.0041
+= 0.0041
+!end
+!exam Unless a question says otherwise, give answers that are not exact to **3 significant figures**, and angles in degrees to **1 decimal place**. This is printed on the front of every Cambridge paper. Money is usually given to 2 decimal places.
+## Estimating a calculation
+An estimate is a quick, rough answer, used to check that a calculator answer is sensible.
+!key To estimate: round **every number to 1 significant figure**, then do the calculation with the easy numbers.
+!ex Estimate the value of $\frac{58.7 \times 21.3}{0.482}$.
+Round each number to 1 significant figure :: $58.7 \to 60$, $21.3 \to 20$, $0.482 \to 0.5$
+Rewrite the calculation :: $\frac{60 \times 20}{0.5}$
+Work out the top :: $\frac{1200}{0.5}$
+Dividing by 0.5 is the same as multiplying by 2 :: 2400
+= about 2400
+!end
+The true value is 2594.0..., so the estimate is the right size.
+!warn Show the rounded numbers. In an "estimate" question the marks are for the rounding, so an exact calculator answer scores nothing.
+!tip Dividing by a number less than 1 makes the answer **bigger**. Dividing by 0.5 doubles; dividing by 0.1 multiplies by 10; dividing by 0.2 multiplies by 5.
+## Rounding sensibly in context
+Sometimes ordinary rounding gives a silly answer, and you must think about the situation.
+!ex 130 people are going on a trip. Each coach holds 48 people. How many coaches are needed?
+Divide :: $130 \div 48 = 2.708...$
+You cannot hire part of a coach, and 2 coaches leave people behind, so round **up** :: 3
+= 3 coaches
+!end
+!ex A ribbon is 250 cm long. How many 40 cm pieces can be cut from it?
+Divide :: $250 \div 40 = 6.25$
+A quarter of a piece is no use, so round **down** :: 6
+= 6 pieces
+!end
+!try Estimate $\frac{4.86 \times 31.2}{9.7}$ by rounding each number to 1 significant figure. :: (5 × 30) ÷ 10 = 150 ÷ 10 = 15.
+>>>
+F: $\text{decider} \ge 5 \Rightarrow \text{round up}$ :: The rounding rule: look only at the next digit
+W: When rounding whole numbers, replace dropped digits with zeros: 3847 → 3800.
+W: 2.497 to 2 d.p. is 2.50. Keep the zero.
+W: Leading zeros are not significant: 0.0041 has 2 significant figures.
+W: Round once, from the original number. Do not round in two steps (2.449 → 2.45 → 2.5 is wrong; to 1 d.p. it is 2.4).
+W: In an estimate, round every number to 1 s.f. first and show the rounded calculation.
+M: Round to a given accuracy :: The correct digits, with zeros kept where needed (53 000, 2.50)
+M: Estimate :: Every value rounded to 1 significant figure, then the calculation with those values
+M: Answers not exact :: 3 significant figures unless the question says otherwise
+C: [1] What is 6.2847 correct to 2 decimal places? | 6.2 | 6.29 | *6.28 | 6.285 | Keep 6.28; the next digit is 4, so do not round up.
+C: [1] What is 0.050 82 correct to 2 significant figures? | 0.05 | *0.051 | 0.0508 | 0.1 | The first significant figure is 5 and the second is 0; the decider 8 rounds the 0 up to 1.
+C: [1] What is 7 496 correct to the nearest 100? | 7400 | *7500 | 7490 | 75 | The decider is 9, so 4 hundreds becomes 5 hundreds: 7500.
+C: [1] How many significant figures does 0.030 60 have? | 2 | 3 | *4 | 6 | Count from the first non-zero digit: 3, 0, 6, 0. The final zero counts because it was written to show accuracy.
+C: [1] Which is the best estimate of $\frac{19.8 \times 4.13}{0.21}$? | 4 | 40 | *400 | 4000 | (20 × 4) ÷ 0.2 = 80 ÷ 0.2 = 400.
+N: [1] Round 8.0352 to 2 decimal places. => 8.04 | A1 keep 8.03; the decider is 5, so round up to 8.04
+N: [1] Round 38 462 to 2 significant figures. => 38000 | A1 keep 38; the decider is 4, so 38 000
+N: [2] By rounding each number to 1 significant figure, estimate $\frac{6.12 \times 78.9}{0.38}$. => 1200 {6*80/0.4} | M1 (6 × 80) ÷ 0.4 | A1 480 ÷ 0.4 = 1200
+N: [2] 500 eggs are packed into boxes that hold 12 eggs each. How many boxes can be completely filled? => 41 | M1 500 ÷ 12 = 41.66... | A1 round down: 41 boxes
+N: [2] Use a calculator to work out $\sqrt{15.3^2 - 7.9^2}$. Give your answer correct to 3 significant figures. => 13.1 {sqrt(15.3^2-7.9^2)} | M1 √171.68 = 13.1026... | A1 13.1
+N: [2] A school has 217 students going to a show. A minibus seats 16. How many minibuses are needed? => 14 | M1 217 ÷ 16 = 13.5625 | A1 round up: 14

@@ -1,0 +1,223 @@
+== mi-4-4
+S: Similar shapes are the same shape at different sizes: one is an enlargement of the other. This lecture shows how to recognise similar shapes, find the scale factor, use it to find missing lengths, and, for Extended, how areas and volumes scale.
+<<<
+## What similar means
+!def Similar | Two shapes are similar when one is an enlargement of the other. Their **angles are equal**, and their **lengths are all in the same ratio**.
+!def Congruent | Two shapes are congruent when they are exactly the same shape **and** size. Congruent shapes are similar with scale factor 1.
+!def Scale factor | The number every length is multiplied by to get from one shape to the other: $k = \dfrac{\text{new length}}{\text{old length}}$.
+!analogy A photo and a bigger print of the same photo are similar. Every length on the print is, say, 3 times the length on the photo. The angles do not change: a square corner stays square.
+## Finding a missing length
+1. Match up the **corresponding sides**: sides in the same position in the two shapes.
+2. Find the scale factor from one pair of corresponding sides whose lengths you both know.
+3. Multiply (to go to the bigger shape) or divide (to go to the smaller) by the scale factor.
+!plot Two similar triangles. The scale factor from the small one to the large one is 12 ÷ 8 = 1.5. | noaxes | win 0 20 0 9 | poly 1 1 7 1 1 5.5 | poly 9 1 18 1 9 7.75 | lab 4 0.4 6 cm | lab 0.35 3.2 8 cm | lab 13.5 0.4 x | lab 8.2 4.4 12 cm | lab 4.6 3.9 y | lab 14.6 5 15 cm
+!ex The triangles are similar. Find $x$ and $y$.
+Corresponding sides whose lengths are both known :: 8 cm and 12 cm
+Scale factor from small to large :: $k = \dfrac{12}{8} = 1.5$
+$x$ is on the large triangle: multiply :: $x = 6 \times 1.5 = 9$ cm
+$y$ is on the small triangle: divide :: $y = 15 \div 1.5 = 10$ cm
+= $x = 9$ cm, $y = 10$ cm
+!end
+!warn The scale factor is new ÷ old, with **corresponding** sides. Using two sides that are not in matching positions gives a wrong factor.
+## Triangles inside triangles
+A common exam diagram has a small triangle sitting inside a large one, sharing a corner, with a line parallel to the base. The two triangles are similar because their angles are equal (corresponding angles on parallel lines).
+!ex In triangle $ABC$, $DE$ is parallel to $BC$. $AD = 4$ cm, $DB = 6$ cm and $DE = 5$ cm. Find $BC$.
+The whole side $AB = AD + DB$ :: $4 + 6 = 10$ cm
+Triangle $ADE$ is similar to triangle $ABC$. Scale factor :: $\dfrac{AB}{AD} = \dfrac{10}{4} = 2.5$
+$BC$ corresponds to $DE$ :: $BC = 5 \times 2.5 = 12.5$ cm
+= 12.5 cm
+!end
+!warn Use the **whole** side $AB = 10$, not $DB = 6$. The small triangle's side $AD$ matches the large triangle's side $AB$.
+!tip Draw the two triangles **separately**, the same way round. It makes the matching sides obvious.
+## Area and volume [E]
+If lengths are multiplied by $k$, areas are multiplied by $k^2$ and volumes by $k^3$.
+!analogy Double the sides of a square: it holds 4 of the old squares, not 2. Double the edges of a cube: it holds 8 of the old cubes.
+|If the length scale factor is|Area scale factor|Volume scale factor|
+|$k$|$k^2$|$k^3$|
+|2|4|8|
+|3|9|27|
+|$\frac{1}{2}$|$\frac{1}{4}$|$\frac{1}{8}$|
+!ex Two similar bottles have heights 10 cm and 15 cm. The small one holds 400 cm³. Find the volume of the large one.
+Length scale factor :: $k = 15 \div 10 = 1.5$
+Volume scale factor :: $k^3 = 1.5^3 = 3.375$
+Large volume :: $400 \times 3.375 = 1350$
+= 1350 cm³
+!end
+!ex Two similar shapes have areas 20 cm² and 45 cm². The small one is 4 cm wide. Find the width of the large one.
+Area scale factor :: $45 \div 20 = 2.25$
+Length scale factor is its square root :: $k = \sqrt{2.25} = 1.5$
+Width :: $4 \times 1.5 = 6$
+= 6 cm
+!end
+!key Always go **through the length scale factor**. From areas: square root. From volumes: cube root. Then square or cube to get the other.
+>>>
+F: $k = \frac{\text{new length}}{\text{old length}}$ :: Length scale factor
+F: $\text{area factor} = k^2$ :: Extended
+F: $\text{volume factor} = k^3$ :: Extended
+W: Similar shapes have equal angles; only the lengths change.
+W: Use corresponding sides to find the scale factor.
+W: In a triangle-inside-a-triangle diagram, use the whole side, not only the extra part.
+W: Areas scale by k², volumes by k³. Do not use k for an area.
+W: To go from an area factor to a length factor, take the square root.
+M: Missing length :: The scale factor from corresponding sides, then the multiplication or division
+M: Area or volume :: The length factor squared or cubed, then applied
+C: [1] Two similar triangles have corresponding sides 5 cm and 15 cm. What is the scale factor? | 10 | *3 | $\frac{1}{3}$ | 20 | 15 ÷ 5 = 3.
+C: [1] Congruent shapes are | similar with scale factor 2 | the same shape, any size | *the same shape and the same size | different shapes with the same area | Congruent means identical in shape and size.
+C: [1] A shape is enlarged with scale factor 3. Its area is multiplied by | 3 | 6 | *9 | 27 | Area factor = 3² = 9.
+C: [1] Two similar solids have length scale factor 2. The volume scale factor is | 2 | 4 | 6 | *8 | 2³ = 8.
+C: [1] Two similar shapes have areas 10 cm² and 40 cm². The length scale factor is | 4 | *2 | 16 | 30 | √4 = 2.
+N: [2] Two rectangles are similar. The small one is 4 cm by 6 cm. The large one is 10 cm wide (matching the 4 cm). Find its length in cm. => 15 {6*10/4} | M1 scale factor 2.5 | A1 15
+N: [3] In triangle ABC, DE is parallel to BC with D on AB and E on AC. AD = 3 cm, AB = 9 cm, DE = 4 cm. Find BC in cm. => 12 {4*3} | M1 scale factor 9 ÷ 3 = 3 | A1 12
+N: [2] A photo 12 cm wide is enlarged to 30 cm wide. Its height was 8 cm. Find the new height in cm. => 20 {8*2.5} | M1 factor 2.5 | A1 20
+N: [3] Two similar cylinders have heights 6 cm and 9 cm. The small one has volume 160 cm³. Find the volume of the large one. => 540 {160*1.5^3} | M1 k = 1.5 | M1 k³ = 3.375 | A1 540
+N: [3] Two similar jugs have surface areas 180 cm² and 405 cm². The small one is 12 cm tall. Find the height of the large one. => 18 {12*sqrt(405/180)} | M1 area factor 2.25 | M1 k = 1.5 | A1 18
+N: [3] Two similar models have volumes 54 cm³ and 250 cm³. Find the length scale factor from small to large. Give your answer as a fraction or decimal correct to 3 s.f. => 5/3 ~ 1.67 {(250/54)^(1/3)} | M1 volume factor 250/54 | A1 cube root = 5/3
+
+== mi-4-5
+S: A shape has symmetry if it looks the same after a reflection or a turn. This lecture covers lines of symmetry, the order of rotational symmetry, the symmetry of the common 2D shapes, and, for Extended, planes and axes of symmetry in solids.
+<<<
+## Line symmetry
+!def Line of symmetry | A line that cuts a shape into two halves that are mirror images. If you fold the shape along it, the halves fit exactly.
+!tip To check a line of symmetry, imagine a mirror on the line. Every point must have a matching point the same distance away on the other side.
+!warn A parallelogram has **no** lines of symmetry. Its diagonals cut it into two equal halves, but the halves are not mirror images: they are rotated.
+## Rotational symmetry
+!def Order of rotational symmetry | The number of times a shape looks exactly the same during one full turn (360°) about its centre.
+A shape that only looks the same after a full turn has order 1. We often say it has "no rotational symmetry".
+!ex What is the order of rotational symmetry of a regular hexagon?
+Turn it about its centre. It looks the same every :: $360° \div 6 = 60°$
+That happens 6 times in a full turn.
+= Order 6
+!end
+|Shape|Lines of symmetry|Order of rotational symmetry|
+|equilateral triangle|3|3|
+|isosceles triangle|1|1|
+|square|4|4|
+|rectangle|2|2|
+|rhombus|2|2|
+|parallelogram|0|2|
+|kite|1|1|
+|isosceles trapezium|1|1|
+|regular polygon with $n$ sides|$n$|$n$|
+|circle|infinitely many|infinite|
+!key A **regular** polygon with $n$ sides has $n$ lines of symmetry and rotational symmetry of order $n$.
+## Completing a symmetrical pattern
+To complete a shape so that a given line is a line of symmetry, reflect **each corner** across the line (same distance, other side, at right angles to the line), then join the new corners.
+## Symmetry in circles
+A circle is symmetrical about **every diameter**. This gives useful facts that are used in circle geometry:
+- The **perpendicular from the centre** to a chord bisects the chord.
+- Two **tangents** drawn from the same outside point are **equal in length**.
+These are proved in the second circle theorems lecture.
+## Symmetry of solids [E]
+!def Plane of symmetry | A flat surface that cuts a solid into two halves that are mirror images.
+!def Axis of rotational symmetry | A line through a solid; turning the solid about it makes it look the same several times in a full turn.
+|Solid|Planes of symmetry|
+|cuboid (not a cube)|3|
+|cube|9|
+|square-based pyramid (regular)|4|
+|triangular prism (equilateral ends)|4|
+|cylinder|infinitely many|
+!ex How many planes of symmetry does a cuboid measuring 2 cm by 3 cm by 5 cm have?
+One plane halves each pair of opposite faces, cutting across the middle of each dimension :: 3 planes
+Planes through opposite edges do not work: the faces are not squares.
+= 3
+!end
+!ex A square-based pyramid stands on its base. What is the order of rotational symmetry about the vertical axis through its top?
+The base is a square, which looks the same 4 times in a full turn.
+= Order 4
+!end
+>>>
+F: $\text{angle of turn} = \frac{360°}{\text{order}}$ :: The smallest turn that maps a shape onto itself
+F: $\text{regular } n\text{-gon: } n \text{ lines, order } n$ :: Symmetry of a regular polygon
+W: A parallelogram has rotational symmetry of order 2 but no lines of symmetry.
+W: Order 1 means no rotational symmetry. Do not write order 0.
+W: A rectangle has only 2 lines of symmetry; its diagonals are not lines of symmetry.
+W: A plane of symmetry is for solids; a line of symmetry is for flat shapes.
+M: Lines of symmetry :: All lines drawn, and no extra ones
+M: Order of rotational symmetry :: The correct whole number
+C: [1] How many lines of symmetry does a rectangle (not a square) have? | 4 | *2 | 1 | 0 | The two lines through the midpoints of opposite sides.
+C: [1] What is the order of rotational symmetry of a parallelogram? | 0 | 1 | *2 | 4 | It looks the same after a half turn.
+C: [1] A regular octagon has how many lines of symmetry? | 4 | *8 | 16 | 2 | A regular n-gon has n lines.
+C: [1] Which shape has one line of symmetry and order 1? | rhombus | *kite | rectangle | regular pentagon | A kite has one line, along its long diagonal.
+C: [1] How many planes of symmetry does a cube have? | 3 | 6 | *9 | 12 | 3 through the middles of faces, 6 through opposite edges.
+N: [1] What is the order of rotational symmetry of a regular pentagon? => 5 | A1 5
+N: [1] How many lines of symmetry does an equilateral triangle have? => 3 | A1 3
+N: [1] A shape has rotational symmetry of order 9. What is the smallest angle of turn, in degrees, that maps it onto itself? => 40 {360/9} | A1 360 ÷ 9 = 40
+N: [1] How many lines of symmetry does a rhombus (not a square) have? => 2 | A1 its two diagonals
+N: [1] How many planes of symmetry does a cuboid with all edges different have? => 3 | A1 3
+N: [1] A regular polygon looks the same after a turn of 30°. How many sides does it have? => 12 {360/30} | A1 360 ÷ 30 = 12
+
+== mi-4-6
+S: Most angle questions are solved with a small set of facts used one after another. This lecture collects every angle fact for the IGCSE: on lines and at points, with parallel lines, in triangles and quadrilaterals, and in polygons, and shows how to give reasons in an exam.
+<<<
+## Angles at a point and on a line
+!key **Angles on a straight line add up to 180°.** **Angles around a point add up to 360°.** **Vertically opposite angles are equal.**
+!plot Two straight lines cross. Opposite angles are equal, and neighbours add up to 180°. | noaxes | win -4 4 -3 3 | seg -3.5 -1.6 3.5 1.6 | seg -3 2.4 3 -2.4 | ang 3.5 1.6 0 0 -3 2.4 a | ang -3.5 -1.6 0 0 3 -2.4 a | ang -3 2.4 0 0 -3.5 -1.6 b
+!ex Two straight lines cross. One of the angles is 65°. Find the other three.
+The angle next to it is on a straight line with it :: $180 - 65 = 115°$
+The angle opposite the 65° is vertically opposite :: 65°
+The last one is opposite the 115° :: 115°
+= 115°, 65° and 115°
+!end
+## Parallel lines
+A line that crosses two parallel lines (a **transversal**) makes eight angles, but only two different sizes.
+!plot Two parallel lines cut by a transversal. Corresponding angles (F shape) and alternate angles (Z shape) are equal. | noaxes | win -4 6 -1 5 | seg -3.5 1 5.5 1 | seg -3.5 3.5 5.5 3.5 | arrow 1 1 1.4 1 | arrow 2.5 3.5 2.9 3.5 | seg -0.8 -0.5 4.3 5 | ang 5.5 1 0.59 1 4.3 5 x | ang 5.5 3.5 2.91 3.5 4.3 5 x | ang -3.5 3.5 2.91 3.5 0.59 1 x
+|Pair of angles|Shape|Rule|
+|corresponding|F|equal|
+|alternate|Z|equal|
+|co-interior (allied)|C or U|add up to 180°|
+!exam Use the exact words in reasons: "alternate angles", "corresponding angles", "co-interior angles". Writing "Z angles" or "F angles" does not score.
+## Triangles and quadrilaterals
+!key **The angles in a triangle add up to 180°.** **The angles in a quadrilateral add up to 360°.**
+- The **exterior angle** of a triangle equals the **sum of the two opposite interior angles**.
+- In an **isosceles** triangle, the two base angles are equal.
+!ex In an isosceles triangle, the angle between the two equal sides is 40°. Find the other two angles.
+The other two angles are equal and share what is left of 180° :: $180 - 40 = 140$
+Half each :: $140 \div 2 = 70$
+= 70° and 70°
+!end
+## Polygons
+A polygon with $n$ sides can be cut into $n - 2$ triangles from one corner, so:
+$$\text{sum of interior angles} = (n - 2) \times 180°$$
+!def Exterior angle of a polygon | The angle between one side and the extension of the next side. The exterior angles of any polygon add up to **360°**.
+For a **regular** polygon, all the exterior angles are equal, so each one is $\dfrac{360°}{n}$. Interior and exterior angles at a corner are on a straight line, so they add up to 180°.
+!ex Find the interior angle of a regular octagon.
+Each exterior angle :: $360 \div 8 = 45°$
+Interior = 180 − exterior :: $180 - 45 = 135°$
+= 135°
+!end
+!ex Each interior angle of a regular polygon is 156°. How many sides does it have?
+Exterior angle :: $180 - 156 = 24°$
+Number of sides :: $360 \div 24 = 15$
+= 15 sides
+!end
+!tip The exterior angle is the quick road. For a regular polygon, almost every question is solved with $\text{exterior} = 360 \div n$ and $\text{interior} = 180 - \text{exterior}$.
+## Giving reasons
+Many questions say "give a reason for each step". Write the angle, its value, and the fact you used.
+!ex $AB$ is parallel to $CD$. A transversal meets $AB$ at $P$ and $CD$ at $Q$. Angle $APQ = 72°$. Find angle $PQD$, giving a reason.
+Angles $APQ$ and $PQD$ are on opposite sides of the transversal, between the parallel lines: a Z shape.
+= Angle $PQD = 72°$ (alternate angles are equal)
+!end
+>>>
+F: $a + b = 180°$ :: Angles on a straight line
+F: $\text{angles round a point} = 360°$ :: Full turn
+F: $\text{triangle} = 180°, \ \text{quadrilateral} = 360°$ :: Interior angle sums
+F: $(n - 2) \times 180°$ :: Interior angles of an n-sided polygon
+F: $\text{exterior} = \frac{360°}{n}$ :: Each exterior angle of a regular polygon
+W: Co-interior angles add to 180°; they are not equal.
+W: The exterior angles of any polygon add up to 360°, whatever the number of sides.
+W: Use the words alternate, corresponding and co-interior, not Z, F and C.
+W: In an isosceles triangle, the equal angles are the ones opposite the equal sides.
+W: Interior + exterior = 180° at each corner.
+M: Angle with reason :: The value and the correct angle fact named
+M: Polygon angles :: The exterior angle 360 ÷ n, then the interior angle
+C: [1] Angles on a straight line are 3x and 2x. What is x? | 18 | *36 | 72 | 60 | 5x = 180.
+C: [1] Two parallel lines are cut by a transversal. Co-interior angles are | equal | *add up to 180° | add up to 360° | add up to 90° | They form a C shape and are supplementary.
+C: [1] What is the sum of the interior angles of a pentagon? | 360° | *540° | 720° | 900° | (5 − 2) × 180 = 540.
+C: [1] What is each exterior angle of a regular decagon? | 18° | *36° | 144° | 60° | 360 ÷ 10 = 36.
+C: [1] A triangle has angles 50° and 70°. Its exterior angle at the third corner is | 60° | *120° | 110° | 130° | The exterior angle equals the sum of the two opposite interior angles.
+N: [1] Three angles of a quadrilateral are 85°, 110° and 70°. Find the fourth angle in degrees. => 95 {360-85-110-70} | A1 360 − 265 = 95
+N: [2] Find the interior angle of a regular hexagon in degrees. => 120 {180-360/6} | M1 exterior 60 | A1 120
+N: [2] Each exterior angle of a regular polygon is 20°. How many sides does it have? => 18 {360/20} | M1 360 ÷ 20 | A1 18
+N: [2] Find the sum of the interior angles of a 12-sided polygon in degrees. => 1800 {10*180} | M1 (12 − 2) × 180 | A1 1800
+N: [2] An isosceles triangle has a base angle of 52°. Find the angle at the top in degrees. => 76 {180-104} | M1 two base angles 104 | A1 76
+N: [3] Each interior angle of a regular polygon is 140°. How many sides does it have? => 9 {360/40} | M1 exterior 40 | A1 9

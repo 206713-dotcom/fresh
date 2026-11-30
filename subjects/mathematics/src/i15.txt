@@ -1,0 +1,211 @@
+== mi-4-1
+S: Geometry has its own vocabulary, and exam questions use it without explaining it. This lecture collects the words you must know: points, lines and angles, the types of triangle and quadrilateral, polygons, the parts of a circle, and the names of solids.
+<<<
+## Points, lines and angles
+!def Line segment | The straight part of a line between two points. $AB$ is the segment from $A$ to $B$.
+!def Parallel lines | Lines in the same direction that never meet. Shown on diagrams with matching arrows.
+!def Perpendicular lines | Lines that meet at a right angle (90°). Shown with a small square in the corner.
+!def Angle | The amount of turn between two lines that meet at a point, measured in degrees (°). A full turn is 360°.
+|Type of angle|Size|
+|acute|less than 90°|
+|right angle|exactly 90°|
+|obtuse|between 90° and 180°|
+|straight angle|exactly 180°|
+|reflex|between 180° and 360°|
+!key An angle is named by three letters, with the corner (the **vertex**) in the middle. Angle $ABC$ (also written $\angle ABC$ or $A\hat{B}C$) is the angle at $B$, between $BA$ and $BC$.
+## Triangles
+|Triangle|Sides|Angles|
+|equilateral|all three equal|all three 60°|
+|isosceles|two equal|the two base angles (opposite the equal sides) are equal|
+|scalene|all different|all different|
+|right-angled|any|one angle is 90°|
+!plot An isosceles triangle: the dashes show the two equal sides, and the two base angles are equal. | noaxes | win 0 8 -0.5 6 | poly 1 0 7 0 4 5 | ang 7 0 1 0 4 5 | ang 4 5 7 0 1 0 | seg 2.35 2.6 2.75 2.4 | seg 5.25 2.4 5.65 2.6
+!def Hypotenuse | The longest side of a right-angled triangle, opposite the right angle.
+## Quadrilaterals
+A quadrilateral has four sides. Learn the special ones by their properties: sides, angles and diagonals.
+|Shape|Sides|Angles|Diagonals|
+|square|4 equal, opposite sides parallel|all 90°|equal, bisect each other at 90°|
+|rectangle|opposite sides equal and parallel|all 90°|equal, bisect each other|
+|rhombus|4 equal, opposite sides parallel|opposite angles equal|bisect each other at 90°|
+|parallelogram|opposite sides equal and parallel|opposite angles equal|bisect each other|
+|trapezium|one pair of parallel sides|–|–|
+|kite|two pairs of equal adjacent sides|one pair of equal opposite angles|cross at 90°|
+!analogy The shapes are a family tree. A square is a special rectangle (with equal sides) **and** a special rhombus (with right angles). Every rectangle and every rhombus is a special parallelogram.
+## Polygons
+!def Polygon | A flat shape with straight sides. A **regular** polygon has all sides equal and all angles equal.
+|Sides|3|4|5|6|7|8|9|10|
+|Name|triangle|quadrilateral|pentagon|hexagon|heptagon|octagon|nonagon|decagon|
+## Circles
+!plot The parts of a circle. | noaxes | win -4.5 4.5 -4.5 4.5 | circle 0 0 3.5 | pt 0 0 O | seg 0 0 3.5 0 radius | seg -2.47 2.47 2.47 2.47 chord | f 0.0001x-3.5 from -3 to 3 c1 | lab 0 -4.05 tangent | dseg -3.03 -1.75 3.03 1.75 | lab -1.6 -1.6 diameter
+|Word|Meaning|
+|centre|the point in the middle, the same distance from every point on the circle|
+|radius|a line from the centre to the circle (plural: radii)|
+|diameter|a chord through the centre; twice the radius|
+|circumference|the distance all the way round the circle|
+|chord|a straight line joining two points on the circle|
+|arc|part of the circumference|
+|sector|a slice between two radii and an arc ("pizza slice")|
+|segment|the region between a chord and an arc|
+|tangent|a straight line that touches the circle at exactly one point|
+!warn A **sector** is cut off by two radii. A **segment** is cut off by a chord. They are easy to swap.
+## Solids
+!def Net | A flat shape that folds up to make a solid.
+|Solid|Faces|Edges|Vertices|
+|cube|6 squares|12|8|
+|cuboid|6 rectangles|12|8|
+|triangular prism|2 triangles, 3 rectangles|9|6|
+|square-based pyramid|1 square, 4 triangles|8|5|
+|tetrahedron (triangular pyramid)|4 triangles|6|4|
+|cylinder, cone, sphere|curved surfaces|–|–|
+!def Prism | A solid with the same cross-section all the way through, such as a cuboid or a cylinder.
+!tip Face = a flat surface. Edge = where two faces meet. Vertex = a corner.
+>>>
+F: $\text{full turn} = 360°$ :: Angles round a point
+F: $\text{right angle} = 90°$ :: Shown with a small square
+W: An obtuse angle is between 90° and 180°; a reflex angle is more than 180°.
+W: In angle ABC the vertex is the middle letter, B.
+W: A sector is bounded by two radii; a segment by a chord.
+W: A square is also a rectangle, a rhombus and a parallelogram.
+W: The diameter is twice the radius.
+M: Name a shape :: The correct mathematical word, spelt correctly
+M: Give a property :: A precise statement about sides, angles or diagonals
+C: [1] An angle of 135° is | acute | *obtuse | reflex | right | It is between 90° and 180°.
+C: [1] Which quadrilateral has exactly one pair of parallel sides? | parallelogram | kite | *trapezium | rhombus | That is the definition of a trapezium.
+C: [1] A straight line that touches a circle at one point only is a | chord | radius | *tangent | sector | A tangent touches; a chord crosses.
+C: [1] How many edges does a triangular prism have? | 6 | *9 | 5 | 12 | 3 on each triangle and 3 joining them.
+C: [1] Which shape has diagonals that are equal and that bisect each other at 90°? | rectangle | rhombus | *square | kite | Only the square has both.
+N: [1] How many sides does an octagon have? => 8 | A1 8
+N: [1] A circle has radius 7.5 cm. Write down its diameter in cm. => 15 {2*7.5} | A1 15
+N: [1] How many vertices does a square-based pyramid have? => 5 | A1 4 at the base and 1 at the top
+N: [1] Each angle of an equilateral triangle is how many degrees? => 60 {180/3} | A1 180 ÷ 3 = 60
+N: [1] How many faces does a cuboid have? => 6 | A1 6
+N: [1] A reflex angle and an angle of 40° make a full turn. Find the reflex angle in degrees. => 320 {360-40} | A1 360 − 40 = 320
+
+== mi-4-2
+S: Constructions are accurate drawings made with a ruler, a protractor and a pair of compasses. This lecture shows how to measure and draw lines and angles, how to construct a triangle from its sides, and how to draw and recognise nets.
+<<<
+## Measuring and drawing lines
+Lines are measured with a ruler to the nearest millimetre. Start from the **0 mark**, not from the end of the ruler.
+!key In an exam an accurate drawing is usually allowed an error of only **2 mm** in a length and **2°** in an angle. Use a sharp pencil.
+## Measuring and drawing angles with a protractor
+1. Put the centre of the protractor exactly on the vertex of the angle.
+2. Line up the 0° line with one arm of the angle.
+3. Read the scale that starts at **0** on that arm.
+!warn A protractor has two scales. If you read the wrong one, a 50° angle becomes 130°. Always check: is the angle acute or obtuse? The answer must agree.
+To draw a reflex angle, such as 250°, draw $360° - 250° = 110°$ and mark the outside.
+## Constructing a triangle with three given sides
+!ex Construct triangle $ABC$ with $AB = 7$ cm, $AC = 5$ cm and $BC = 6$ cm.
+Draw the longest side with a ruler :: $AB = 7$ cm
+Set the compasses to 5 cm, put the point on $A$ and draw an arc :: every point on it is 5 cm from $A$
+Set the compasses to 6 cm, put the point on $B$ and draw an arc crossing the first :: every point on it is 6 cm from $B$
+The arcs cross at $C$. Join $AC$ and $BC$.
+= The triangle, with both arcs left visible
+!end
+!exam Leave your **construction arcs** on the drawing. They show the method, and the marks depend on them.
+!tip Any three lengths make a triangle only if the two shorter sides add up to **more** than the longest. 3, 4 and 9 cm do not make a triangle: the arcs never meet.
+## Triangles from angles
+- **Two sides and the angle between them:** draw one side, measure the angle at one end with a protractor, measure the second side along the new arm, then join up.
+- **Two angles and the side between them:** draw the side, measure an angle at each end, and extend the arms until they cross.
+## Nets
+A net is a flat pattern that folds into a solid. A cube has 11 different nets.
+!plot One net of a cube: six squares that fold up into a cube. | noaxes | win 0 5 0 4 | poly 1 1 2 1 2 2 1 2 c0 | poly 2 1 3 1 3 2 2 2 c0 | poly 3 1 4 1 4 2 3 2 c0 | poly 0 1 1 1 1 2 0 2 c0 | poly 1 2 2 2 2 3 1 3 c0 | poly 1 0 2 0 2 1 1 1 c0
+!key To check a net, imagine folding it. Each face must land in a different place, and opposite faces of a cube are **never next to each other** in the net.
+!ex Which solid has a net of one square and four triangles?
+The square is the base. The four triangles fold up and meet at a point.
+= A square-based pyramid
+!end
+## Scale and accuracy
+When a drawing uses a scale (for example 1 cm to 2 m), draw with the scaled lengths, measure on the drawing, then multiply back. The next lecture covers scale drawings and bearings in detail.
+>>>
+F: $a + b > c$ :: Three lengths make a triangle only if the two shorter add to more than the longest
+F: $\text{reflex angle} = 360° - \text{acute or obtuse angle}$ :: Drawing a reflex angle
+W: Read the protractor scale that starts at 0 on your arm.
+W: Leave the construction arcs; do not rub them out.
+W: Measure from the 0 on the ruler, not from its edge.
+W: Opposite faces of a cube are never adjacent in a net.
+M: Construction :: Accurate lengths (±2 mm), and the arcs shown
+M: Measure an angle :: Within 2° of the true value
+C: [1] Which tool is used to draw an arc of fixed radius? | protractor | ruler | *compasses | set square | Compasses keep a fixed distance from the point.
+C: [1] To draw a reflex angle of 290° you draw | 110° | *70° | 190° | 290° on the inner scale | 360 − 290 = 70.
+C: [1] Which three lengths can form a triangle? | 2, 3, 6 | 4, 4, 9 | *5, 6, 10 | 1, 2, 3 | 5 + 6 = 11 > 10.
+C: [1] A net has 2 triangles and 3 rectangles. It folds into | a square pyramid | a tetrahedron | *a triangular prism | a cuboid | The triangles are the two ends.
+C: [1] How many faces does the net of a cube have? | 4 | 5 | *6 | 8 | One for each face of the cube.
+N: [1] A triangle has sides 4 cm and 7 cm. The third side must be less than how many cm? => 11 {4+7} | A1 4 + 7 = 11
+N: [1] How many squares are in the net of a cube? => 6 | A1 6
+N: [1] What angle must you draw to construct a reflex angle of 225°? => 135 {360-225} | A1 360 − 225 = 135
+N: [2] A drawing uses a scale of 1 cm to 5 m. A wall is 8.4 cm long on the drawing. Find its real length in metres. => 42 {8.4*5} | M1 8.4 × 5 | A1 42
+N: [1] How many triangular faces does a square-based pyramid have? => 4 | A1 4
+N: [2] On a drawing with scale 1 : 200, a room is 3.5 cm wide. How wide is the real room, in metres? => 7 {3.5*200/100} | M1 3.5 × 200 = 700 cm | A1 7 m
+
+== mi-4-3
+S: A scale drawing shows a real object smaller (or larger) by a fixed ratio, and a bearing describes a direction as an angle from north. This lecture covers reading and making scale drawings and using three-figure bearings, including finding a back bearing.
+<<<
+## Scales
+A scale links a length on the drawing to the real length. It can be written in words ("1 cm represents 5 m") or as a ratio ("$1 : 500$").
+!key Drawing to real: **multiply** by the scale. Real to drawing: **divide** by the scale. Then change the units.
+!ex A plan has scale $1 : 50$. A table on the plan is 3.2 cm long. How long is the real table, in metres?
+Multiply by the scale :: $3.2 \times 50 = 160$ cm
+Change to metres :: $160 \div 100 = 1.6$ m
+= 1.6 m
+!end
+!ex A field is 120 m long. How long is it on a drawing with scale 1 cm to 20 m?
+Divide the real length by what 1 cm represents :: $120 \div 20 = 6$
+= 6 cm
+!end
+!warn A ratio scale such as $1 : 50$ has the **same units** on both sides: 1 cm to 50 cm, not 1 cm to 50 m.
+## Bearings
+!def Bearing | A direction given as an angle measured **from north**, **clockwise**, and written with **three figures**.
+!plot The bearing of B from A is 060°: measure from the north line at A, turning clockwise. | noaxes | win -4 4 -3 5 | square | arrow 0 0 0 4.5 | lab 0 4.8 N | arrow 0 0 3.46 2 c0 | pt 0 0 A | pt 3.46 2 B | arc 0 0 1.2 90 30 | lab 0.9 1.7 60°
+The three rules:
+1. Start at the point you are measuring **from** and draw a north line there.
+2. Measure **clockwise** from north.
+3. Write three figures: 60° is written **060°**, 5° is **005°**.
+|Direction|Bearing|
+|north|000°|
+|east|090°|
+|south|180°|
+|west|270°|
+|north-east|045°|
+|south-west|225°|
+!key The word **"from"** tells you where to put the north line. "The bearing of B **from A**" means stand at A, face north, turn clockwise until you face B.
+## Back bearings
+!ex The bearing of B from A is 060°. Find the bearing of A from B.
+The direction from B back to A is exactly opposite: half a turn :: add 180°
+$60 + 180$ :: 240
+= 240°
+!end
+!key Back bearing: **add 180°** if the bearing is less than 180°; **subtract 180°** if it is more than 180°.
+!ex The bearing of Q from P is 290°. Find the bearing of P from Q.
+290 is more than 180, so subtract :: $290 - 180 = 110$
+= 110°
+!end
+!tip The reason: north lines at different points are parallel, so the two angles are co-interior or alternate angles. Draw both north lines and you can see the 180°.
+## Bearings and scale drawings together
+!ex A ship sails 8 km from port P on a bearing of 120°. Describe how to draw its position S with a scale of 1 cm to 2 km.
+Scale length :: $8 \div 2 = 4$ cm
+Draw a north line at P. Measure 120° clockwise from it with a protractor.
+Measure 4 cm along that line and mark S.
+= S is 4 cm from P, on a line at 120° from north
+!end
+Bearings that need calculation (with Pythagoras or trigonometry) appear in the trigonometry lectures.
+>>>
+F: $\text{real} = \text{drawing} \times \text{scale}$ :: For a scale 1 : n
+F: $\text{back bearing} = \text{bearing} \pm 180°$ :: Add if under 180°, subtract if over
+W: Bearings are measured from north, clockwise.
+W: Always write three figures: 045°, not 45°.
+W: Put the north line at the point after the word "from".
+W: A 1 : n scale has the same units on both sides.
+W: A back bearing is not 360° minus the bearing.
+M: Scale drawing :: Lengths correctly scaled and converted to sensible units
+M: Bearing :: Measured clockwise from north at the correct point, written with three figures
+C: [1] What is the bearing of due west? | 090° | 180° | *270° | 360° | West is three quarters of a turn clockwise from north.
+C: [1] The bearing of B from A is 035°. What is the bearing of A from B? | 145° | 325° | *215° | 035° | 35 + 180 = 215.
+C: [1] Which is written correctly as a bearing? | 45° | *045° | 0045° | 45 N | Bearings use three figures.
+C: [1] On a 1 : 1000 plan, 1 cm represents | 1000 m | *10 m | 100 m | 1 km | 1000 cm = 10 m.
+C: [1] The bearing of Y from X is 300°. What is the bearing of X from Y? | 060° | *120° | 480° | 240° | 300 − 180 = 120.
+N: [1] Write down the bearing of south-east. => 135 | A1 135°
+N: [2] On a map with scale 1 : 25 000, two churches are 6 cm apart. How far apart are they in km? => 1.5 {6*25000/100000} | M1 150 000 cm | A1 1.5 km
+N: [1] The bearing of P from Q is 072°. Find the bearing of Q from P. => 252 {72+180} | A1 252°
+N: [2] A tree 18 m tall is drawn with a scale of 1 cm to 4 m. How tall is the drawing, in cm? => 4.5 {18/4} | M1 18 ÷ 4 | A1 4.5
+N: [1] The bearing of A from B is 200°. Find the bearing of B from A. => 20 {200-180} | A1 020°
+N: [2] A plan has scale 1 : 50. A room is 4.5 m long. How long is it on the plan, in cm? => 9 {450/50} | M1 450 cm ÷ 50 | A1 9

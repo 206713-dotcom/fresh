@@ -1,0 +1,296 @@
+== mi-1-1
+S: Numbers come in families. Some are whole, some are fractions, and some can never be written as a fraction at all. This lecture names each family, then shows how to break a whole number into primes and use that to find the highest common factor (HCF) and lowest common multiple (LCM) of two numbers.
+<<<
+## The families of numbers
+Mathematicians sort numbers into groups. You need the name of each group, because exam questions use the names without explaining them.
+!def Natural numbers | The counting numbers: 1, 2, 3, 4, 5 and so on. (Cambridge also allows 0 to be called a natural number.)
+!def Integers | The whole numbers, including the negatives and zero: ..., −3, −2, −1, 0, 1, 2, 3, ...
+!def Rational numbers | Numbers that can be written as a fraction $\frac{a}{b}$, where $a$ and $b$ are integers and $b$ is not 0.
+!def Irrational numbers | Numbers that cannot be written as a fraction of two integers. As a decimal, an irrational number goes on for ever without a repeating pattern.
+!analogy Think of boxes inside boxes. The natural numbers sit inside the integers. The integers sit inside the rational numbers, because any integer is a fraction over 1: $5 = \frac{5}{1}$. Irrational numbers are in a separate box. Together, the rational and the irrational numbers make the **real numbers**.
+|Number|Natural?|Integer?|Rational?|Why|
+|7|yes|yes|yes|$7 = \frac{7}{1}$|
+|−4|no|yes|yes|$-4 = \frac{-4}{1}$|
+|0.25|no|no|yes|$0.25 = \frac{1}{4}$|
+|0.333... (recurring)|no|no|yes|$0.\dot{3} = \frac{1}{3}$|
+|$\sqrt{16}$|yes|yes|yes|It equals 4|
+|$\sqrt{2}$|no|no|no|1.41421356..., never ends, never repeats|
+|$\pi$|no|no|no|3.14159265..., never ends, never repeats|
+!key How to decide. A decimal that **stops** (0.25) or **repeats** (0.333...) is rational. A square root is rational only when the number under it is a square number: $\sqrt{9} = 3$ is rational, $\sqrt{10}$ is irrational. Any number made from $\pi$, such as $2\pi$, is irrational.
+!warn $\frac{22}{7}$ is rational, because it is a fraction of two integers. It is only close to $\pi$. It is not $\pi$.
+## Factors, multiples and primes
+!def Factor | A whole number that divides into another exactly, with no remainder. The factors of 12 are 1, 2, 3, 4, 6 and 12.
+!def Multiple | What you get when you multiply a number by 1, 2, 3, ... The multiples of 12 are 12, 24, 36, 48, ...
+A quick way to remember: **f**actors are **f**ew and they fit inside the number. **M**ultiples are **m**any and they go on for ever.
+To find every factor without missing one, work in pairs. Try 1, 2, 3, ... in turn, and stop when the pairs start to repeat.
+!ex List all the factors of 36.
+Start with 1 :: $1 \times 36$
+Try 2 :: $2 \times 18$
+Try 3 :: $3 \times 12$
+Try 4 :: $4 \times 9$
+Try 5: it does not divide exactly :: no pair
+Try 6 :: $6 \times 6$
+The next pair would be 9 × 4, which we already have, so stop.
+= 1, 2, 3, 4, 6, 9, 12, 18, 36
+!end
+!def Prime number | A number with exactly two factors: 1 and itself. The first primes are 2, 3, 5, 7, 11, 13, 17, 19, 23, 29.
+!warn 1 is **not** prime. It has only one factor. 2 **is** prime, and it is the only even prime, because every other even number has 2 as a factor.
+To test whether a number is prime, try dividing it by the primes 2, 3, 5, 7, ... You can stop once the prime you are trying, squared, is bigger than the number.
+!ex Is 91 a prime number?
+91 is odd, so 2 is not a factor :: $91 \div 2 = 45.5$
+9 + 1 = 10 is not a multiple of 3, so 3 is not a factor :: $91 \div 3 = 30.33...$
+It does not end in 0 or 5, so 5 is not a factor :: $91 \div 5 = 18.2$
+Try 7 :: $91 \div 7 = 13$ exactly
+= No. 91 = 7 × 13, so it is not prime.
+!end
+## Squares, cubes and triangle numbers
+!def Square number | A whole number multiplied by itself: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 196, 225.
+!def Cube number | A whole number multiplied by itself, then by itself again: 1, 8, 27, 64, 125, 216, 343, 512, 729, 1000.
+!def Triangle number | The number of dots in a triangle pattern: 1, 3, 6, 10, 15, 21, 28, ... You add 2, then 3, then 4, and so on.
+!def Reciprocal | 1 divided by the number. The reciprocal of 5 is $\frac{1}{5}$. The reciprocal of $\frac{2}{3}$ is $\frac{3}{2}$: turn the fraction upside down.
+!key Learn the squares up to $15^2 = 225$ and the cubes up to $5^3 = 125$ (and $10^3 = 1000$) by heart. They appear in almost every paper, and knowing them makes square roots and cube roots instant.
+A number times its reciprocal is always 1: $5 \times \frac{1}{5} = 1$. Zero has no reciprocal, because you cannot divide by 0.
+## Writing a number as a product of primes
+Every whole number bigger than 1 is either prime or can be broken into primes multiplied together. There is only one way to do it for each number. The method is a **factor tree**: keep splitting until every branch ends in a prime.
+!ex Write 360 as a product of its prime factors.
+Split 360 into any two factors :: $360 = 36 \times 10$
+Split 36 :: $36 = 6 \times 6 = 2 \times 3 \times 2 \times 3$
+Split 10 :: $10 = 2 \times 5$
+Collect all the primes, smallest first :: $2 \times 2 \times 2 \times 3 \times 3 \times 5$
+Write repeated primes as powers :: $2^3 \times 3^2 \times 5$
+= $360 = 2^3 \times 3^2 \times 5$
+!end
+!exam "Product" means multiply. Your final answer must have × signs between the primes, not commas and not + signs. Check by multiplying back: 8 × 9 × 5 = 360.
+## Highest common factor and lowest common multiple
+!def Highest common factor (HCF) | The biggest number that is a factor of both numbers.
+!def Lowest common multiple (LCM) | The smallest number that is a multiple of both numbers.
+For small numbers, write lists.
+!ex Find the HCF and LCM of 12 and 18.
+Factors of 12 :: 1, 2, 3, 4, **6**, 12
+Factors of 18 :: 1, 2, 3, **6**, 9, 18
+The biggest number in both lists is the HCF :: HCF = 6
+Multiples of 12 :: 12, 24, **36**, 48, ...
+Multiples of 18 :: 18, **36**, 54, ...
+The first number in both lists is the LCM :: LCM = 36
+= HCF = 6, LCM = 36
+!end
+For bigger numbers, use prime factors. Write both numbers as products of primes, then:
+- **HCF:** take the primes that are in **both**, each with the **smaller** power.
+- **LCM:** take **every** prime that appears, each with the **bigger** power.
+!ex Find the HCF and LCM of 72 and 120.
+Prime factors of 72 :: $72 = 2^3 \times 3^2$
+Prime factors of 120 :: $120 = 2^3 \times 3 \times 5$
+HCF: common primes are 2 and 3; smaller powers are $2^3$ and $3^1$ :: $2^3 \times 3 = 24$
+LCM: all primes are 2, 3, 5; bigger powers are $2^3$, $3^2$, $5^1$ :: $2^3 \times 3^2 \times 5 = 360$
+= HCF = 24, LCM = 360
+!end
+!tip A quick check: HCF × LCM always equals the product of the two numbers. Here 24 × 360 = 8640 and 72 × 120 = 8640.
+!exam Word problems hide the two ideas. "The largest size of piece", "the greatest number of groups" means HCF. "When do they next happen together", "the smallest number that both go into" means LCM.
+!try Two lights flash every 8 seconds and every 12 seconds. They flash together now. After how many seconds do they next flash together? :: This is an LCM. Multiples of 8: 8, 16, 24. Multiples of 12: 12, 24. They next flash together after 24 seconds.
+>>>
+F: $\text{HCF} \times \text{LCM} = a \times b$ :: A check for the HCF and LCM of two numbers a and b
+F: $n \times \frac{1}{n} = 1$ :: A number times its reciprocal is 1
+W: 1 is not a prime number. 2 is prime, and it is the only even prime.
+W: Factors divide into a number; multiples are in its times table. Do not swap them.
+W: $\sqrt{16}$ is rational because it equals 4. Do not call every square root irrational.
+W: A recurring decimal such as 0.777... is rational. Only decimals that never end and never repeat are irrational.
+W: "Product of prime factors" needs × signs. Writing 2, 3, 5 is a list, not a product.
+M: Show that a number is rational :: Write it as a fraction of two integers, for example 0.6 = 3/5
+M: Product of prime factors :: A factor tree or repeated division, then the primes written with × and powers
+M: HCF from prime factors :: The common primes with the smaller power, multiplied
+M: LCM from prime factors :: Every prime with the bigger power, multiplied
+C: [1] Which of these numbers is irrational? | $\sqrt{49}$ | $0.\dot{6}$ | *$\sqrt{7}$ | $\frac{5}{9}$ | 7 is not a square number, so its square root never ends and never repeats. $\sqrt{49} = 7$, and the other two are fractions.
+C: [1] Which number is prime? | 51 | 57 | *59 | 63 | 51 = 3 × 17, 57 = 3 × 19 and 63 = 7 × 9. 59 has no factors except 1 and 59.
+C: [1] Which number is both a square number and a cube number? | 16 | 27 | 36 | *64 | 64 = 8 × 8 and 64 = 4 × 4 × 4.
+C: [1] Which statement is true? | 1 is a prime number | Every prime number is odd | *Every integer is a rational number | 0 has a reciprocal | An integer n equals n/1, so it is rational. 1 is not prime, 2 is an even prime, and 1 ÷ 0 does not exist.
+C: [1] Buses leave every 15 minutes and trains leave every 20 minutes. Both leave at 09:00. To find when they next leave together you need | the HCF of 15 and 20 | *the LCM of 15 and 20 | the product 15 × 20 | the sum 15 + 20 | Leaving together again means a common multiple, and the next time is the lowest one: 60 minutes, so 10:00.
+N: [1] Write down the number of factors of 36. => 9 | A1 The factors are 1, 2, 3, 4, 6, 9, 12, 18, 36: nine of them
+N: [2] Find the highest common factor (HCF) of 48 and 180. => 12 | M1 48 = 2^4 × 3 and 180 = 2^2 × 3^2 × 5 | A1 common primes with the smaller powers: 2^2 × 3 = 12
+N: [2] Find the lowest common multiple (LCM) of 48 and 180. => 720 | M1 48 = 2^4 × 3 and 180 = 2^2 × 3^2 × 5 | A1 every prime with the bigger power: 2^4 × 3^2 × 5 = 720
+N: [1] Write down the reciprocal of 0.25. => 4 {1/0.25} | A1 0.25 = 1/4, and the reciprocal of 1/4 is 4
+N: [2] A number written as a product of primes is 2^3 × 3 × 7. Work out the number. => 168 {2^3*3*7} | M1 2^3 = 8 | A1 8 × 3 × 7 = 168
+N: [1] Write down the 6th triangle number. => 21 {1+2+3+4+5+6} | A1 1 + 2 + 3 + 4 + 5 + 6 = 21
+
+== mi-1-2
+S: A set is a collection of things, written inside curly brackets. This lecture teaches the language of sets (element, union, intersection, complement, subset) and how to show sets on a Venn diagram, so that you can count how many things are in each part.
+<<<
+## What a set is
+!def Set | A collection of things. The things can be numbers, letters, people or anything else. We list them inside curly brackets: $A = \{2, 4, 6, 8\}$.
+!def Element | One of the things in a set. 4 is an element of $A$. We write $4 \in A$. The symbol $\in$ means "is an element of", and $\notin$ means "is not an element of".
+A set can be given in three ways.
+- **A list:** $A = \{2, 4, 6, 8\}$.
+- **A description:** $A = \{\text{even numbers less than 10}\}$.
+- **A rule** (set-builder notation): $A = \{x : x \text{ is even and } 0 < x < 10\}$. Read the colon as "such that": the set of all $x$ such that $x$ is even and between 0 and 10.
+Two facts about lists: the **order does not matter**, and **nothing is written twice**. The letters of the word SEE make the set $\{S, E\}$.
+!def n(A) | The number of elements in set $A$. For $A = \{2, 4, 6, 8\}$, $n(A) = 4$.
+!def Universal set | Everything we are allowed to talk about in the question. Its symbol is $\mathscr{E}$ (a curly E; some books use $\xi$).
+!def Empty set | The set with nothing in it. Its symbol is $\varnothing$ or $\{\ \}$.
+## Union, intersection and complement
+These three words are how sets are combined. Take $\mathscr{E} = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$, $A = \{2, 4, 6, 8, 10\}$ (the even numbers) and $B = \{3, 6, 9\}$ (the multiples of 3).
+!def Intersection $A \cap B$ | The elements that are in **both** $A$ **and** $B$. Here $A \cap B = \{6\}$.
+!def Union $A \cup B$ | The elements that are in $A$ **or** $B$ **or both**. Here $A \cup B = \{2, 3, 4, 6, 8, 9, 10\}$.
+!def Complement $A'$ | The elements of the universal set that are **not** in $A$. Here $A' = \{1, 3, 5, 7, 9\}$.
+!analogy $\cup$ looks like a cup: a cup holds everything you pour in, so the **u**nion is everything from both sets. $\cap$ looks like a narrow bridge between two places: only what belongs to both sides is on it.
+|Symbol|Say it as|Meaning|
+|$\in$|is an element of|$6 \in A$|
+|$\notin$|is not an element of|$7 \notin A$|
+|$A \cap B$|A intersection B|in both|
+|$A \cup B$|A union B|in A or B or both|
+|$A'$|A complement, or "not A"|in $\mathscr{E}$ but not in A|
+|$n(A)$|the number of elements of A|a number, not a set|
+|$A \subseteq B$|A is a subset of B|every element of A is also in B|
+|$\varnothing$|the empty set|no elements|
+!def Subset | $A \subseteq B$ means every element of $A$ is also in $B$. For example $\{2, 4\} \subseteq \{2, 4, 6\}$. Every set is a subset of itself, and the empty set is a subset of every set.
+## Venn diagrams
+A Venn diagram is a picture of sets. A rectangle is the universal set. Each set is a circle (or loop) inside it. Where two circles overlap is the intersection.
+!plot A Venn diagram of the even numbers (A) and the multiples of 3 (B) from 1 to 10. | noaxes | win 0 10 0 6 | poly 0.2 0.2 9.8 0.2 9.8 5.8 0.2 5.8 ink | circle 3.9 3 2.3 | circle 6.1 3 2.3 | lab 2.2 5.2 A | lab 7.8 5.2 B | lab 2.9 3.6 2, 4 | lab 2.9 2.6 8, 10 | lab 5 3 6 | lab 7.2 3.4 3 | lab 7.2 2.6 9 | lab 1.2 0.7 1, 5, 7 | lab 0.6 5.3 ℰ
+Read the picture one region at a time.
+- The overlap holds $A \cap B = \{6\}$.
+- The left part of circle A holds the numbers in A only: 2, 4, 8, 10.
+- The right part of circle B holds the numbers in B only: 3, 9.
+- Outside both circles are the numbers in neither set: 1, 5, 7. This region is $(A \cup B)'$.
+!key When you fill in a Venn diagram, **always start with the overlap**, then work outwards. If you start from the outside you will count the overlap twice.
+## Counting with a Venn diagram
+Often the diagram shows **how many** elements are in each region, not the elements themselves.
+!ex In a class of 30 students, 18 study French, 15 study Spanish and 7 study both. How many study neither language?
+Start with the overlap: both languages :: 7
+French only: the 18 French students minus the 7 already placed :: $18 - 7 = 11$
+Spanish only: the 15 Spanish students minus the 7 already placed :: $15 - 7 = 8$
+Add the three regions inside the circles :: $11 + 7 + 8 = 26$
+Neither: the whole class minus those inside the circles :: $30 - 26 = 4$
+= 4 students study neither language
+!end
+!warn The 18 who study French **include** the 7 who study both. Writing 18 in the "French only" region is the most common mistake in this topic.
+The same sum written as a formula is $n(A \cup B) = n(A) + n(B) - n(A \cap B)$. You subtract the overlap once, because adding $n(A)$ and $n(B)$ counted it twice.
+!try $n(A) = 12$, $n(B) = 9$ and $n(A \cup B) = 16$. Find $n(A \cap B)$. :: 16 = 12 + 9 − n(A ∩ B), so n(A ∩ B) = 21 − 16 = 5.
+## Shading regions
+Exam questions ask you to shade a region, or to describe a shaded region in set notation. Translate one symbol at a time.
+|Notation|Shade|
+|$A \cap B$|only the overlap|
+|$A \cup B$|everything inside either circle|
+|$A'$|everything outside circle A (including the part of B outside A)|
+|$A \cap B'$|the part of A that is not in B (A only)|
+|$(A \cup B)'$|everything outside both circles|
+|$(A \cap B)'$|everything except the overlap|
+|$A' \cup B$|everything except "A only"|
+!tip For a hard one such as $A' \cap B$, do it in two steps. First find $A'$ (outside A). Then keep only the part of it that is also in B. The answer is "B only".
+## Three sets [E]
+Extended students also meet Venn diagrams with three circles, and the symbol $\subset$ for a **proper subset**: $A \subset B$ means A is a subset of B and A is not equal to B (B has at least one extra element).
+The method does not change: start from the very middle, where all three circles overlap, and work outwards.
+!ex 40 students were asked about three sports. 5 play all three. 9 play football and tennis. 8 play football and hockey. 7 play tennis and hockey. 20 play football, 17 play tennis and 15 play hockey. How many play none?
+Middle region, all three :: 5
+Football and tennis but not hockey :: $9 - 5 = 4$
+Football and hockey but not tennis :: $8 - 5 = 3$
+Tennis and hockey but not football :: $7 - 5 = 2$
+Football only: 20 minus the three football regions already filled :: $20 - (5 + 4 + 3) = 8$
+Tennis only :: $17 - (5 + 4 + 2) = 6$
+Hockey only :: $15 - (5 + 3 + 2) = 5$
+Total inside the circles :: $5 + 4 + 3 + 2 + 8 + 6 + 5 = 33$
+None :: $40 - 33 = 7$
+= 7 students play none of the sports
+!end
+>>>
+F: $n(A \cup B) = n(A) + n(B) - n(A \cap B)$ :: The number in A or B: add, then take away the overlap once
+F: $n(A) + n(A') = n(\mathscr{E})$ :: A set and its complement together make the universal set
+W: $n(A)$ is a number. Do not put curly brackets round it.
+W: A total such as "18 study French" includes those in the overlap. Subtract the overlap before writing the "only" number.
+W: $A'$ includes the part of B that is outside A. Shade everything outside circle A.
+W: "Or" in maths means one or the other **or both**. The union includes the overlap.
+W: In a list, each element is written once and the order does not matter.
+M: Complete a Venn diagram :: The overlap filled first, then each "only" region found by subtracting
+M: Find how many are in neither set :: The total minus the sum of the regions inside the circles
+M: Describe a shaded region :: Correct set notation, for example A ∩ B′
+C: [1] $A = \{1, 2, 3, 4\}$ and $B = \{3, 4, 5\}$. What is $A \cap B$? | $\{1, 2, 3, 4, 5\}$ | *$\{3, 4\}$ | $\{1, 2\}$ | $\{5\}$ | The intersection holds the elements in both sets: 3 and 4.
+C: [1] $A = \{1, 2, 3, 4\}$ and $B = \{3, 4, 5\}$. What is $n(A \cup B)$? | 7 | *5 | 2 | 4 | The union is {1, 2, 3, 4, 5}, which has 5 elements. 3 and 4 are written once only.
+C: [1] $\mathscr{E} = \{1, 2, 3, 4, 5, 6\}$ and $P = \{2, 3, 5\}$. What is $P'$? | $\{2, 3, 5\}$ | *$\{1, 4, 6\}$ | $\{1, 2, 3, 4, 5, 6\}$ | $\varnothing$ | The complement is everything in the universal set that is not in P.
+C: [1] Which statement is true for $A = \{2, 4, 6, 8\}$? | $3 \in A$ | $n(A) = 8$ | *$\{2, 8\} \subseteq A$ | $A = \varnothing$ | 2 and 8 are both in A, so {2, 8} is a subset. 3 is not an element, and n(A) = 4.
+C: [1] In a Venn diagram of sets A and B, the region "A only" is written | $A \cup B$ | $A'$ | *$A \cap B'$ | $(A \cap B)'$ | "In A and not in B" is A ∩ B′.
+N: [2] In a group of 40 people, 25 like tea, 20 like coffee and 10 like both. How many like neither? => 5 {40-(25+20-10)} | M1 tea only 15, coffee only 10, both 10: total 35 | A1 40 − 35 = 5
+N: [2] n(A) = 14, n(B) = 11 and n(A ∩ B) = 6. Find n(A ∪ B). => 19 {14+11-6} | M1 n(A ∪ B) = n(A) + n(B) − n(A ∩ B) | A1 14 + 11 − 6 = 19
+N: [2] The universal set has 50 elements. n(A) = 22. Find n(A′). => 28 {50-22} | M1 n(A′) = n(ℰ) − n(A) | A1 50 − 22 = 28
+N: [1] A = {x : x is a prime number less than 20}. Find n(A). => 8 | A1 The primes are 2, 3, 5, 7, 11, 13, 17, 19: eight of them
+N: [3] 60 students: 32 play chess, 27 play draughts and 9 play neither. How many play both? => 8 {32+27-(60-9)} | M1 60 − 9 = 51 play at least one | M1 32 + 27 = 59 counts the overlap twice | A1 59 − 51 = 8
+
+== mi-1-3
+S: A power is a short way to write repeated multiplication, and a root undoes a power. This lecture covers squares, cubes and higher powers, the roots that reverse them, and how to work them out with and without a calculator.
+<<<
+## What a power is
+Multiplying a number by itself several times is so common that it has its own notation.
+$$5 \times 5 \times 5 = 5^3$$
+!def Power (index, exponent) | The small raised number. It tells you how many times the **base** is written in the multiplication. In $5^3$ the base is 5 and the power is 3.
+|Written|Said|Means|Value|
+|$5^2$|5 squared|$5 \times 5$|25|
+|$5^3$|5 cubed|$5 \times 5 \times 5$|125|
+|$2^4$|2 to the power 4|$2 \times 2 \times 2 \times 2$|16|
+|$10^6$|10 to the power 6|six 10s multiplied|1 000 000|
+!warn $5^3$ is **not** $5 \times 3$. The power counts how many 5s are multiplied: $5^3 = 125$, but $5 \times 3 = 15$.
+!analogy "Squared" and "cubed" come from shapes. A square with side 5 has area $5^2 = 25$. A cube with side 5 has volume $5^3 = 125$.
+## Roots undo powers
+!def Square root | The square root of a number is the value that, multiplied by itself, gives the number. $\sqrt{49} = 7$ because $7^2 = 49$.
+!def Cube root | The cube root of a number is the value that, used three times in a multiplication, gives the number. $\sqrt[3]{64} = 4$ because $4^3 = 64$.
+A root answers a backwards question. $\sqrt{81}$ asks "what number squared makes 81?" The answer is 9.
+In the same way, a fourth root undoes a fourth power: $\sqrt[4]{16} = 2$ because $2^4 = 16$.
+!ex Without a calculator, find $\sqrt{144}$, $\sqrt[3]{125}$ and $\sqrt[4]{81}$.
+What squared makes 144? :: $12 \times 12 = 144$, so $\sqrt{144} = 12$
+What cubed makes 125? :: $5 \times 5 \times 5 = 125$, so $\sqrt[3]{125} = 5$
+What to the power 4 makes 81? :: $3 \times 3 \times 3 \times 3 = 81$, so $\sqrt[4]{81} = 3$
+= 12, 5 and 3
+!end
+!key This is why you learn the squares to $15^2$ and the cubes to $5^3$: every one of them is also a root you know instantly.
+## Negative numbers with powers and roots
+A negative number times a negative number is positive. So squaring a negative number gives a positive answer.
+$$(-6)^2 = (-6) \times (-6) = 36$$
+This means 36 has **two** square roots: 6 and −6. The symbol $\sqrt{\ }$ means the **positive** one only, so $\sqrt{36} = 6$. When you solve the equation $x^2 = 36$, you must give both: $x = 6$ or $x = -6$.
+Cubing keeps the sign, because three negatives multiplied give a negative.
+$$(-2)^3 = (-2) \times (-2) \times (-2) = -8$$
+So a negative number has a cube root, $\sqrt[3]{-8} = -2$, but it has **no** real square root: no real number squared gives a negative answer.
+!warn On a calculator, $-6^2$ gives −36, because the calculator squares first and then makes it negative. To square negative 6 you must type the brackets: $(-6)^2 = 36$.
+## Roots that are not whole numbers
+Most roots are not whole numbers. $\sqrt{20}$ is between 4 and 5, because $4^2 = 16$ and $5^2 = 25$, and 20 lies between 16 and 25.
+!ex Between which two consecutive whole numbers does $\sqrt{70}$ lie?
+List the squares near 70 :: $8^2 = 64$ and $9^2 = 81$
+70 is between 64 and 81 :: $64 < 70 < 81$
+So its square root is between their square roots :: $8 < \sqrt{70} < 9$
+= Between 8 and 9
+!end
+For the decimal value, use the calculator's root key: $\sqrt{70} = 8.3666...$ Round only at the end, to the accuracy the question asks for (3 significant figures if it does not say).
+## Calculations that mix powers and roots
+Powers and roots are done **before** multiplying, dividing, adding or subtracting, unless brackets say otherwise. A root sign acts like a bracket round everything under it.
+!ex Work out $\sqrt{3^2 + 4^2}$.
+Do the powers under the root first :: $\sqrt{9 + 16}$
+Add under the root :: $\sqrt{25}$
+Take the root last :: 5
+= 5
+!end
+!warn $\sqrt{9 + 16}$ is **not** $\sqrt{9} + \sqrt{16}$. The first is $\sqrt{25} = 5$. The second is $3 + 4 = 7$. You cannot split a root across a + or a − sign.
+!ex Work out $2 \times 5^2 - \sqrt[3]{27}$.
+Powers and roots first :: $2 \times 25 - 3$
+Then multiply :: $50 - 3$
+Then subtract :: 47
+= 47
+!end
+!try Work out $\sqrt{10^2 - 6^2}$. :: 10² − 6² = 100 − 36 = 64, and √64 = 8.
+>>>
+F: $a^2 = a \times a$ :: a squared
+F: $a^3 = a \times a \times a$ :: a cubed
+F: $\sqrt{a^2} = a \quad (a \ge 0)$ :: A square root undoes a square
+F: $\sqrt[3]{a^3} = a$ :: A cube root undoes a cube
+W: $5^3$ means 5 × 5 × 5 = 125, not 5 × 3.
+W: $(-6)^2 = 36$ but $-6^2 = -36$. Use brackets for a negative base.
+W: $\sqrt{a + b}$ is not $\sqrt{a} + \sqrt{b}$.
+W: $\sqrt{36}$ means the positive root, 6. The equation $x^2 = 36$ has two solutions, 6 and −6.
+W: A negative number has no real square root, but it does have a cube root.
+M: Evaluate a root without a calculator :: The matching power fact, for example 4³ = 64 so the cube root of 64 is 4
+M: Estimate a square root :: The two square numbers either side, and the whole numbers between which the root lies
+M: A mixed calculation :: Powers and roots worked out before × and ÷, then + and −
+C: [1] What is the value of $2^5$? | 10 | 25 | *32 | 64 | 2 × 2 × 2 × 2 × 2 = 32. It is not 2 × 5.
+C: [1] What is $\sqrt[3]{-27}$? | 3 | *−3 | 9 | It does not exist | (−3) × (−3) × (−3) = −27, so the cube root is −3.
+C: [1] $\sqrt{50}$ lies between | 5 and 6 | 6 and 7 | *7 and 8 | 24 and 26 | 7² = 49 and 8² = 64, and 50 is between them.
+C: [1] What is $(-4)^2$? | −16 | −8 | 8 | *16 | Negative times negative is positive: (−4) × (−4) = 16.
+C: [1] Which calculation is correct? | $\sqrt{16 + 9} = 7$ | *$\sqrt{16 \times 9} = 12$ | $\sqrt{16 - 9} = 1$ | $\sqrt{16} + \sqrt{9} = 5$ | √144 = 12. A root can be split across ×, but not across + or −: √25 = 5 and √7 is not 1.
+N: [1] Work out 4^3. => 64 {4^3} | A1 4 × 4 × 4 = 64
+N: [1] Work out the cube root of 216. => 6 {216^(1/3)} | A1 6 × 6 × 6 = 216
+N: [2] Work out √(13^2 − 5^2). => 12 {sqrt(13^2-5^2)} | M1 169 − 25 = 144 | A1 √144 = 12
+N: [2] Work out 3 × 2^4 − √81. => 39 {3*2^4-sqrt(81)} | M1 3 × 16 − 9 | A1 48 − 9 = 39
+N: [2] Use a calculator to find √70, correct to 2 decimal places. => 8.37 {sqrt(70)} | M1 √70 = 8.3666... | A1 8.37
+N: [2] The area of a square is 196 cm². Find the length of one side, in cm. => 14 {sqrt(196)} | M1 side = √196 | A1 14 cm

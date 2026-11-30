@@ -1,0 +1,223 @@
+== ms-9-1
+S: Statistics 1 starts with the right diagram for the data. This lecture reviews stem-and-leaf diagrams, box-and-whisker plots, histograms with unequal classes and cumulative frequency graphs, and explains how to choose and compare them.
+<<<
+## Which diagram?
+|Diagram|Good for|Keeps the raw data?|
+|stem-and-leaf|small sets of discrete or continuous data; comparing two groups back to back|yes|
+|box-and-whisker plot|comparing medians and spread; showing skew and outliers|no|
+|histogram|large sets of grouped continuous data, possibly unequal classes|no|
+|cumulative frequency graph|estimating median, quartiles and percentiles of grouped data|no|
+## Histograms: class boundaries
+For continuous data recorded to the nearest unit, the class "10–19" really runs from 9.5 to 19.5.
+!key **Frequency density = frequency ÷ class width**, with the width measured between **class boundaries**.
+!ex Heights to the nearest cm are grouped 150–154 (frequency 12) and 155–164 (frequency 30). Find the frequency densities.
+Boundaries of 150–154 :: 149.5 to 154.5, width 5
+Density :: $12 \div 5 = 2.4$
+Boundaries of 155–164 :: 154.5 to 164.5, width 10
+Density :: $30 \div 10 = 3$
+= 2.4 and 3
+!end
+## Box plots, skew and outliers
+!def Outlier | A common rule: a value more than $1.5 \times \text{IQR}$ below $Q_1$ or above $Q_3$.
+!def Skew | Positive skew: a long tail to the right (the median is nearer $Q_1$). Negative skew: a long tail to the left.
+!ex Data have $Q_1 = 20$, $Q_3 = 32$. Is 52 an outlier?
+IQR :: $32 - 20 = 12$
+Upper limit :: $32 + 1.5 \times 12 = 50$
+52 > 50 :: yes
+= 52 is an outlier
+!end
+## Comparing data sets
+!key Always compare a measure of **location** (median or mean) and a measure of **spread** (IQR, range or standard deviation), and interpret both in context.
+>>>
+F: $\text{frequency density} = \frac{\text{frequency}}{\text{class width}}$ :: Histogram heights
+F: $Q_1 - 1.5\,\text{IQR},\ Q_3 + 1.5\,\text{IQR}$ :: Outlier limits
+W: Use class boundaries, not the stated limits, for widths.
+W: A histogram's area, not height, shows frequency.
+W: Compare location and spread, in context.
+M: Histogram :: Correct boundaries, widths and densities
+M: Comparison :: Location and spread both compared with context
+C: [1] Ages in whole years 20–29 have class width | 9 | *10 | 9.5 | 29 | Boundaries 20 and 30.
+C: [1] A box plot with the median close to Q1 and a long right whisker shows | negative skew | *positive skew | symmetry | no spread | Long tail to the right.
+C: [1] Q1 = 10 and Q3 = 18. The upper outlier limit is | 26 | *30 | 22 | 36 | 18 + 1.5 × 8.
+C: [1] Which diagram keeps every data value? | histogram | box plot | *stem-and-leaf | cumulative frequency graph | The leaves are the values.
+C: [1] A frequency density of 4 on a class of width 2.5 means a frequency of | 1.6 | *10 | 6.5 | 4 | 4 × 2.5.
+N: [2] A class 10 ≤ x < 25 has frequency 45. Find its frequency density. => 3 | A1 45 ÷ 15
+N: [2] Q1 = 34 and Q3 = 46. Find the lower outlier limit. => 16 {34-18} | A1 34 − 1.5 × 12
+N: [2] Masses to the nearest kg, class 60–64, frequency 20. Find the frequency density. => 4 {20/5} | A1 width 5
+N: [2] Find the IQR of a box plot with Q1 = 2.4 and Q3 = 5.1. => 2.7 | A1 2.7
+N: [2] A bar of a histogram has density 1.2 and width 15. Find its frequency. => 18 | A1 18
+N: [3] Q1 = 12, median 15, Q3 = 24. Is 43 an outlier? Find the upper limit. => 42 {24+18} | M1 IQR 12 | A1 42, so 43 is an outlier
+
+== ms-9-2
+S: Averages and measures of spread summarise data. This lecture covers the mean, median and mode for raw and grouped data, the variance and standard deviation with both formulas, and coded data using Σ(x − a).
+<<<
+## Mean
+$$\bar{x} = \frac{\Sigma x}{n} \qquad \bar{x} = \frac{\Sigma fx}{\Sigma f}$$
+For grouped data, use class midpoints, so the mean is an estimate.
+## Variance and standard deviation
+!def Variance | The mean of the squared distances from the mean. **Standard deviation** is its square root, with the same units as the data.
+$$\sigma^2 = \frac{\Sigma(x - \bar{x})^2}{n} = \frac{\Sigma x^2}{n} - \bar{x}^2$$
+!key The second form, "mean of the squares minus the square of the mean", is usually quicker. With frequencies: $\sigma^2 = \frac{\Sigma fx^2}{\Sigma f} - \bar{x}^2$.
+!ex Find the mean and standard deviation of 2, 4, 4, 5, 10.
+$\Sigma x = 25$, $n = 5$ :: $\bar{x} = 5$
+$\Sigma x^2 = 4 + 16 + 16 + 25 + 100 = 161$ :: $\frac{161}{5} = 32.2$
+Variance :: $32.2 - 25 = 7.2$
+Standard deviation :: $\sqrt{7.2} = 2.68$
+= Mean 5, s.d. 2.68
+!end
+!warn Subtract $\bar{x}^2$, the square of the mean, not $\Sigma x$ squared.
+## Using summary statistics
+Exam questions often give only $n$, $\Sigma x$ and $\Sigma x^2$.
+!ex For 20 values, $\Sigma x = 140$ and $\Sigma x^2 = 1180$. Find the mean and standard deviation.
+Mean :: $140 \div 20 = 7$
+Variance :: $\frac{1180}{20} - 49 = 59 - 49 = 10$
+= Mean 7, s.d. $\sqrt{10} = 3.16$
+!end
+## Coded data
+If the data are given as $\Sigma(x - a)$ and $\Sigma(x - a)^2$, work with $y = x - a$. Then
+$$\bar{x} = a + \frac{\Sigma(x - a)}{n} \qquad \sigma_x = \sigma_y$$
+!key Subtracting a constant shifts the mean but does **not** change the spread.
+!ex For 10 values, $\Sigma(x - 50) = 32$ and $\Sigma(x - 50)^2 = 278.4$. Find the mean and standard deviation of $x$.
+Mean of $y = x - 50$ :: $3.2$
+Mean of $x$ :: $50 + 3.2 = 53.2$
+Variance of $y$ :: $\frac{278.4}{10} - 3.2^2 = 27.84 - 10.24 = 17.6$
+= Mean 53.2, s.d. $\sqrt{17.6} = 4.20$
+!end
+## Combining two groups
+Find the combined $n$, $\Sigma x$ and $\Sigma x^2$ by adding, then use the formulas. (Recover $\Sigma x^2$ from a group's mean and s.d. with $\Sigma x^2 = n(\sigma^2 + \bar{x}^2)$.)
+>>>
+F: $\bar{x} = \frac{\Sigma x}{n}$ :: Mean
+F: $\sigma^2 = \frac{\Sigma x^2}{n} - \bar{x}^2$ :: Variance
+F: $\bar{x} = a + \frac{\Sigma(x - a)}{n}$ :: Mean from coded data
+F: $\Sigma x^2 = n(\sigma^2 + \bar{x}^2)$ :: Recovering Σx²
+W: Variance is mean of squares minus square of mean.
+W: The standard deviation is the square root of the variance.
+W: Coding by subtraction does not change the standard deviation.
+W: Use midpoints for grouped data.
+M: Mean and s.d. :: Correct sums, correct formula, and the square root
+M: Coded data :: The coding undone for the mean only
+C: [1] Adding 10 to every value changes the standard deviation by | +10 | ×10 | *nothing | +100 | Spread is unchanged.
+C: [1] For n = 4, Σx = 20 and Σx² = 120, the variance is | 4 | *5 | 30 | 25 | 30 − 25 = 5.
+C: [1] The standard deviation has the same units as | the variance | *the data | the squared data | none | It is the square root of variance.
+C: [1] Σ(x − 20) = 15 for n = 5. The mean of x is | 3 | *23 | 17 | 35 | 20 + 3.
+C: [1] The variance can never be | zero | *negative | larger than the mean | a decimal | A mean of squares.
+N: [2] Find the mean of 3, 7, 8, 10, 12. => 8 | A1 40/5
+N: [3] Find the standard deviation of 3, 7, 8, 10, 12, to 3 s.f. => 3.03 {sqrt(366/5-64)} | M1 Σx² = 366 | A1 √9.2 = 3.03
+N: [3] n = 25, Σx = 300, Σx² = 4100. Find the variance. => 20 {164-144} | A1 164 − 144
+N: [3] n = 8, Σ(x − 30) = −12, Σ(x − 30)² = 50. Find the mean of x. => 28.5 {30-1.5} | A1 28.5
+N: [3] Same data: find the standard deviation of x. => 2 {sqrt(50/8-2.25)} | M1 6.25 − 2.25 = 4 | A1 2
+N: [3] A group of 10 has mean 6 and s.d. 2. Find Σx². => 400 {10*(4+36)} | A1 10 × 40
+
+== ms-10-1
+S: Counting arrangements and selections underlies probability. This lecture covers factorials, permutations (order matters) and combinations (order does not), arrangements with repeated items, and arrangements with restrictions.
+<<<
+## Factorials and arrangements
+$n$ different items can be arranged in a line in $n! = n \times (n - 1) \times \dots \times 2 \times 1$ ways.
+!ex How many ways can the letters of SPRING be arranged?
+6 different letters :: $6!$
+= 720
+!end
+## Repeated items
+If some items are identical, divide by the factorial of each repeat count.
+!ex How many arrangements are there of the letters of BANANA?
+6 letters with A three times and N twice :: $\frac{6!}{3!\,2!}$
+= 60
+!end
+## Permutations and combinations
+!def Permutation | An ordered selection: ${}^nP_r = \dfrac{n!}{(n - r)!}$ ways to choose $r$ from $n$ **in order**.
+!def Combination | An unordered selection: ${}^nC_r = \dfrac{n!}{r!(n - r)!}$ ways to choose $r$ from $n$.
+!key Ask: **does the order matter?** A committee is a combination; a president, secretary and treasurer is a permutation.
+!ex From 10 people, how many ways are there to choose (a) a team of 4, (b) a captain and vice-captain?
+(a) Order does not matter :: ${}^{10}C_4 = 210$
+(b) Order matters :: ${}^{10}P_2 = 90$
+= 210 and 90
+!end
+## Restrictions
+!key **Items that must be together:** glue them into one block, arrange the blocks, then arrange inside the block. **Items that must be apart:** arrange the others, then place the restricted items in the gaps. **"At least":** often easiest as total minus the opposite.
+!ex In how many arrangements of the letters of DANCER are the two vowels together?
+Glue A and E into one block: 5 blocks :: $5! = 120$
+The block itself can be AE or EA :: $\times 2$
+= 240
+!end
+!ex In how many arrangements of DANCER are the vowels not next to each other?
+Total :: $6! = 720$
+Subtract the "together" arrangements :: $720 - 240$
+= 480
+!end
+!ex A committee of 4 is chosen from 6 men and 5 women. How many committees have at least one woman?
+Total :: ${}^{11}C_4 = 330$
+No women (all men) :: ${}^6C_4 = 15$
+= $330 - 15 = 315$
+!end
+>>>
+F: $n!$ :: Arrangements of n different items
+F: $\frac{n!}{p!\,q!}$ :: With p and q identical items
+F: ${}^nP_r = \frac{n!}{(n - r)!}$ :: Ordered selections
+F: ${}^nC_r = \frac{n!}{r!(n - r)!}$ :: Unordered selections
+W: Decide whether order matters before choosing P or C.
+W: Divide by factorials for repeated letters.
+W: "Together": glue and multiply by the internal arrangements.
+W: "At least one" is total minus none.
+M: Counting :: Correct method with each factor explained
+C: [1] 5! equals | 25 | 60 | *120 | 720 | 5 × 4 × 3 × 2 × 1.
+C: [1] Choosing 3 books from 8 to take on holiday is | ⁸P₃ | *⁸C₃ | 8! | 3! | Order does not matter.
+C: [1] Arrangements of AABB are | 24 | 12 | *6 | 4 | 4!/(2!2!).
+C: [1] ⁷P₂ equals | 21 | *42 | 14 | 49 | 7 × 6.
+C: [1] Arrangements of ABCD with A and B together are | 6 | *12 | 24 | 4 | 3! × 2.
+N: [1] Find ⁹C₃. => 84 | A1 84
+N: [2] How many arrangements are there of the letters of LETTER? => 180 {720/4} | M1 6!/(2!2!) | A1 180
+N: [2] How many ways can 1st, 2nd and 3rd prizes be given to 12 people? => 1320 {12*11*10} | A1 1320
+N: [3] How many arrangements of the letters of MONDAY start with M? => 120 | A1 5!
+N: [3] A team of 5 is chosen from 7 girls and 4 boys. How many teams contain exactly 2 boys? => 210 {6*35} | M1 ⁴C₂ × ⁷C₃ | A1 210
+N: [3] How many arrangements of 4 different maths books and 3 different science books have all the maths books together? => 576 {24*24} | M1 4! blocks × 4! inside | A1 576
+
+== ms-11-1
+S: This lecture covers the probability rules for Statistics 1: addition and multiplication, mutually exclusive and independent events, conditional probability with its formula, and using tree diagrams, tables and Venn diagrams to apply them.
+<<<
+## The basic rules
+$$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+!def Mutually exclusive | $A$ and $B$ cannot both happen: $P(A \cap B) = 0$, so $P(A \cup B) = P(A) + P(B)$.
+!def Independent | One does not affect the other: $P(A \cap B) = P(A) \times P(B)$.
+!warn Mutually exclusive and independent are **different**. Two events with non-zero probabilities that are mutually exclusive are **not** independent: if one happens, the other cannot.
+## Conditional probability
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
+!ex $P(A) = 0.5$, $P(B) = 0.4$, $P(A \cup B) = 0.7$. Find $P(A \cap B)$ and $P(A \mid B)$, and decide whether $A$ and $B$ are independent.
+Addition rule :: $0.7 = 0.5 + 0.4 - P(A \cap B)$, so $P(A \cap B) = 0.2$
+Conditional :: $P(A \mid B) = 0.2 \div 0.4 = 0.5$
+Compare with $P(A) = 0.5$ :: equal
+= $0.2$; $0.5$; independent
+!end
+## Tree diagrams
+!ex 60% of students take the bus. Of bus users, 10% are late; of the others, 25% are late. A student is late. Find the probability they took the bus.
+P(bus and late) :: $0.6 \times 0.1 = 0.06$
+P(not bus and late) :: $0.4 \times 0.25 = 0.10$
+P(late) :: $0.16$
+P(bus | late) :: $0.06 \div 0.16$
+= 0.375
+!end
+## Using counting in probability
+!ex 3 people are chosen at random from 5 men and 4 women. Find P(exactly 2 women).
+Favourable :: ${}^4C_2 \times {}^5C_1 = 6 \times 5 = 30$
+Total :: ${}^9C_3 = 84$
+= $\frac{30}{84} = \frac{5}{14}$
+!end
+>>>
+F: $P(A \cup B) = P(A) + P(B) - P(A \cap B)$ :: Addition rule
+F: $P(A \cap B) = P(A)P(B)$ :: Independent events
+F: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$ :: Conditional probability
+W: Mutually exclusive is not the same as independent.
+W: Subtract the overlap in the addition rule.
+W: The "given" event goes on the bottom.
+M: Probability :: The correct rule stated and applied
+M: Independence test :: P(A ∩ B) compared with P(A)P(B), or P(A | B) with P(A)
+C: [1] For mutually exclusive A and B, P(A ∩ B) is | P(A)P(B) | *0 | 1 | P(A) + P(B) | They cannot both happen.
+C: [1] P(A) = 0.3, P(B) = 0.5, independent. P(A ∩ B) is | 0.8 | *0.15 | 0.2 | 0 | 0.3 × 0.5.
+C: [1] P(A ∩ B) = 0.12 and P(B) = 0.3. P(A | B) is | 0.036 | *0.4 | 0.18 | 0.42 | 0.12 ÷ 0.3.
+C: [1] P(A) = 0.6, P(B) = 0.5, P(A ∪ B) = 0.8. P(A ∩ B) is | 0.1 | *0.3 | 1.1 | 0.2 | 0.6 + 0.5 − 0.8.
+C: [1] If P(A | B) = P(A), A and B are | mutually exclusive | *independent | complementary | certain | B tells nothing about A.
+N: [2] P(A) = 0.4, P(B) = 0.35, A and B mutually exclusive. Find P(A ∪ B). => 0.75 | A1 0.75
+N: [2] P(A) = 0.4, P(B) = 0.35, independent. Find P(A ∪ B). => 0.61 {0.75-0.14} | A1 0.75 − 0.14
+N: [3] P(rain) = 0.3; P(late | rain) = 0.4; P(late | dry) = 0.1. Find P(late). => 0.19 {0.12+0.07} | A1 0.19
+N: [3] With the same data, find P(rain | late) to 3 s.f. => 0.632 {0.12/0.19} | A1 0.632
+N: [3] 2 cards are drawn without replacement from 10 cards, 4 of them red. Find P(both red) as a fraction or decimal to 3 s.f. => 2/15 ~ 0.133 {12/90} | A1 4/10 × 3/9
+N: [3] 4 people are chosen from 6 boys and 4 girls. Find P(all boys) as a fraction or decimal to 3 s.f. => 1/14 ~ 0.0714 {15/210} | A1 15/210

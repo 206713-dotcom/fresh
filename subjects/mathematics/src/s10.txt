@@ -1,0 +1,338 @@
+== ms-14-1
+S: A force is a push or a pull with a size and a direction. This lecture shows how to split forces into components, find the resultant of several forces, and use the conditions for equilibrium, including friction and the normal reaction.
+<<<
+## Forces and their components
+Forces are measured in newtons (N). Common forces: **weight** $W = mg$ (with $g = 10$ m/s² in Cambridge papers), **normal reaction** $R$ (perpendicular to a surface), **friction** $F$ (along a surface, opposing motion), **tension** $T$ (in a string).
+!key A force $P$ at angle $\theta$ to the horizontal has components $P\cos\theta$ horizontally and $P\sin\theta$ vertically. The component **next to** the angle uses cos.
+!plot A force of 20 N at 30° to the horizontal has components 20 cos 30° = 17.3 N and 20 sin 30° = 10 N. | noaxes | win -1 9 -1 6 | square | arrow 0 0 6.93 4 c0 | dseg 0 0 6.93 0 | dseg 6.93 0 6.93 4 | ang 6.93 0 0 0 6.93 4 30° | lab 3.4 -0.45 20 cos 30° | lab 8.1 2 20 sin 30° | lab 2.9 2.4 20 N
+## Resultant force
+!ex Forces of 10 N east, 8 N north and 6 N at 30° below the east direction act on a particle. Find the resultant.
+Horizontal components :: $10 + 6\cos 30° = 15.196$
+Vertical components :: $8 - 6\sin 30° = 5$
+Magnitude :: $\sqrt{15.196^2 + 5^2} = 16.0$ N
+Direction :: $\tan^{-1}\frac{5}{15.196} = 18.2°$ above east
+= 16.0 N at 18.2° above the east direction
+!end
+## Equilibrium
+!def Equilibrium | A particle is in equilibrium when the resultant force is zero: forces balance in **every** direction.
+!key Resolve in two perpendicular directions and set each total to zero.
+!ex A particle of mass 2 kg hangs from two strings at 30° and 60° to the horizontal. Find the tensions.
+Horizontal :: $T_1\cos 30° = T_2\cos 60°$
+Vertical :: $T_1\sin 30° + T_2\sin 60° = 20$
+From the first :: $T_2 = \sqrt{3}\,T_1$
+Substitute :: $0.5T_1 + 1.5T_1 = 20$, so $T_1 = 10$
+= $T_1 = 10$ N, $T_2 = 17.3$ N
+!end
+## Friction
+!def Coefficient of friction | $\mu$: friction can grow up to a maximum of $\mu R$. When a body is moving or **on the point of moving** (limiting equilibrium), $F = \mu R$. Otherwise $F \le \mu R$.
+!ex A box of mass 5 kg rests on a rough horizontal floor ($\mu = 0.4$). A horizontal force $P$ is applied. Find the least $P$ that makes it move.
+Vertical: $R = 5g$ :: $R = 50$ N
+Maximum friction :: $F = 0.4 \times 50 = 20$ N
+= $P = 20$ N (it moves for any $P > 20$)
+!end
+!ex A block of mass 3 kg is on a rough plane inclined at 25°, on the point of slipping down. Find $\mu$.
+Perpendicular to the plane :: $R = 30\cos 25° = 27.19$
+Along the plane, friction up balances the weight component :: $F = 30\sin 25° = 12.68$
+Limiting :: $\mu = F \div R = 12.68 \div 27.19$
+= $\mu = 0.466$ (equal to $\tan 25°$)
+!end
+>>>
+F: $(P\cos\theta,\ P\sin\theta)$ :: Components of a force at θ to the horizontal
+F: $F \le \mu R$ :: Friction, = μR when limiting or moving
+F: $W = mg,\ g = 10$ :: Weight
+W: Weight is mg, not m.
+W: Friction equals μR only when limiting or moving.
+W: On a slope, the normal reaction is mg cos θ, not mg.
+W: Resolve in two perpendicular directions.
+M: Equilibrium :: Two resolution equations, solved
+M: Friction :: R found by resolving, then F = μR used correctly
+C: [1] The weight of a 4 kg mass (g = 10) is | 4 N | *40 N | 0.4 N | 14 N | mg.
+C: [1] A 50 N force at 60° to the horizontal has horizontal component | 50 N | *25 N | 43.3 N | 0 | 50 cos 60°.
+C: [1] For a particle in equilibrium the resultant force is | its weight | *zero | the normal reaction | the friction | Forces balance.
+C: [1] On a slope at θ, the normal reaction on a mass m (no other forces) is | mg | *mg cos θ | mg sin θ | mg tan θ | Resolve perpendicular to the plane.
+C: [1] Limiting friction means | friction is zero | *friction equals μR | the body is accelerating | μ = 1 | On the point of moving.
+N: [2] Find the magnitude of the resultant of 6 N east and 8 N north. => 10 | A1 √(36 + 64)
+N: [2] A 10 kg box on a rough floor with μ = 0.3. Find the maximum friction in N. => 30 {0.3*100} | A1 0.3 × 100
+N: [3] A 2 kg block is on a smooth slope at 30°. Find the component of weight down the slope in N. => 10 {20*0.5} | A1 20 sin 30°
+N: [3] Forces 12 N east and 5 N north. Find the angle of the resultant above east, to 1 d.p. => 22.6 {atan(5/12)*180/pi} | A1 tan⁻¹(5/12)
+N: [3] A block on a rough slope at 20° is on the point of slipping. Find μ to 3 s.f. => 0.364 {tan(20*pi/180)} | A1 tan 20°
+N: [3] A 4 kg block on a rough horizontal floor (μ = 0.25) is pulled by a horizontal force of 15 N. Find the friction in N. => 10 {0.25*40} | M1 maximum friction 10 N < 15 | A1 10
+
+== ms-15-1
+S: Kinematics describes motion. This lecture covers displacement, velocity and acceleration in a straight line, the five constant-acceleration (suvat) equations, vertical motion under gravity, and displacement–time and velocity–time graphs.
+<<<
+## The quantities
+|Quantity|Symbol|Unit|Vector or scalar|
+|displacement|$s$|m|vector|
+|initial velocity|$u$|m/s|vector|
+|final velocity|$v$|m/s|vector|
+|acceleration|$a$|m/s²|vector|
+|time|$t$|s|scalar|
+!def Displacement | Position measured from a fixed point, with a direction (sign). **Distance** is the total length travelled, always positive.
+## The suvat equations
+For **constant** acceleration:
+$$v = u + at \qquad s = \tfrac{1}{2}(u + v)t \qquad s = ut + \tfrac{1}{2}at^2 \qquad s = vt - \tfrac{1}{2}at^2 \qquad v^2 = u^2 + 2as$$
+!key List the five letters, fill in the three you know, mark the one you want, and choose the equation that does **not** contain the fifth.
+!ex A car accelerates uniformly from 5 m/s to 25 m/s in 8 s. Find the acceleration and the distance travelled.
+$u = 5$, $v = 25$, $t = 8$ :: $a = \frac{25 - 5}{8} = 2.5$ m/s²
+Distance :: $s = \frac{1}{2}(5 + 25)(8) = 120$ m
+= 2.5 m/s², 120 m
+!end
+## Vertical motion
+Under gravity alone, $a = -g = -10$ m/s² if up is positive.
+!ex A ball is thrown up at 15 m/s from ground level. Find its greatest height and the time until it lands.
+At the top $v = 0$ :: $0 = 15^2 - 20s$, so $s = 11.25$ m
+Landing: $s = 0$ :: $0 = 15t - 5t^2$, so $t = 3$ s
+= 11.25 m and 3 s
+!end
+!warn Choose a positive direction and stick to it. If up is positive, $g$ appears as $-10$.
+## Motion graphs
+- **Displacement–time graph:** gradient = velocity.
+- **Velocity–time graph:** gradient = acceleration; area = displacement (area below the axis counts as negative displacement).
+!ex A particle accelerates from rest at 2 m/s² for 5 s, then moves at constant speed for 10 s, then decelerates uniformly to rest in 4 s. Find the total distance.
+Top speed :: $2 \times 5 = 10$ m/s
+Area of the trapezium :: $\frac{1}{2}(10 + 19) \times 10$
+= 145 m
+!end
+>>>
+F: $v = u + at$ :: suvat
+F: $s = ut + \tfrac{1}{2}at^2$ :: suvat
+F: $v^2 = u^2 + 2as$ :: suvat
+F: $s = \tfrac{1}{2}(u + v)t$ :: suvat
+W: suvat only works for constant acceleration.
+W: Take g = 10 m/s² (as on Cambridge papers) with the correct sign.
+W: Distance and displacement differ when the direction changes.
+W: Area under a v–t graph is displacement, not acceleration.
+M: suvat :: Known values listed, correct equation chosen, answer with units
+M: Graph :: Gradient or area used correctly
+C: [1] The gradient of a velocity–time graph is | displacement | *acceleration | speed | jerk | Change in velocity over time.
+C: [1] u = 0, a = 3, t = 4. v is | 7 | *12 | 24 | 48 | v = u + at.
+C: [1] u = 10, v = 0, a = −2. s is | 5 | *25 | 50 | 100 | 0 = 100 − 4s.
+C: [1] At the top of its flight a ball thrown upwards has | zero acceleration | *zero velocity | zero displacement | maximum speed | It stops momentarily.
+C: [1] The area under a velocity–time graph gives | acceleration | *displacement | time | force | Velocity × time.
+N: [2] u = 4, a = 2, t = 5. Find s. => 45 {20+25} | A1 20 + 25
+N: [2] u = 20, v = 0, s = 50. Find a. => -4 {-400/100} | A1 −4
+N: [3] A stone is dropped from rest. Find its speed after falling 20 m (g = 10). => 20 {sqrt(400)} | A1 v² = 400
+N: [3] A ball is thrown up at 20 m/s. Find its greatest height (g = 10). => 20 {400/20} | A1 20
+N: [3] A car slows from 30 m/s to 10 m/s over 100 m. Find the deceleration in m/s². => 4 {800/200} | M1 100 = 900 + 2a(100) | A1 a = −4
+N: [3] A v–t graph rises from 0 to 12 m/s in 4 s and stays at 12 m/s for 6 s. Find the distance in m. => 96 {24+72} | A1 24 + 72
+
+== ms-15-2
+S: When acceleration is not constant, the suvat equations fail and calculus takes over. This lecture shows how differentiating moves from displacement to velocity to acceleration, and integrating moves back, using initial conditions to find the constants.
+<<<
+## The calculus links
+$$v = \frac{ds}{dt} \qquad a = \frac{dv}{dt} = \frac{d^2s}{dt^2}$$
+$$v = \int a\,dt \qquad s = \int v\,dt$$
+!key **Differentiate** to go from $s$ to $v$ to $a$. **Integrate** to go from $a$ to $v$ to $s$, and use given conditions to find each constant.
+## Differentiating
+!ex A particle has displacement $s = t^3 - 6t^2 + 9t$ metres. Find its velocity and acceleration, and the times when it is at rest.
+Velocity :: $v = 3t^2 - 12t + 9$
+Acceleration :: $a = 6t - 12$
+At rest, $v = 0$ :: $3(t - 1)(t - 3) = 0$
+= At rest when $t = 1$ s and $t = 3$ s
+!end
+## Integrating
+!ex A particle starts from rest at the origin with acceleration $a = 6t - 4$ m/s². Find $v$ and $s$ at $t = 3$.
+Integrate :: $v = 3t^2 - 4t + c$; at rest when $t = 0$, so $c = 0$
+At $t = 3$ :: $v = 27 - 12 = 15$ m/s
+Integrate again :: $s = t^3 - 2t^2$ (starts at the origin)
+At $t = 3$ :: $s = 27 - 18 = 9$ m
+= $v = 15$ m/s, $s = 9$ m
+!end
+## Distance when the direction changes
+!warn If the velocity changes sign during the interval, the particle turns round. The **distance** travelled is not simply $\int v\,dt$: integrate each part separately and add the sizes.
+!ex $v = t^2 - 4t + 3$. Find the distance travelled from $t = 0$ to $t = 3$.
+$v = 0$ at $t = 1$ and $t = 3$, so it turns round at $t = 1$.
+First part :: $\int_0^1 v\,dt = \left[\frac{t^3}{3} - 2t^2 + 3t\right]_0^1 = \frac{4}{3}$
+Second part :: $\int_1^3 v\,dt = 0 - \frac{4}{3} = -\frac{4}{3}$
+Add the sizes :: $\frac{4}{3} + \frac{4}{3}$
+= $\frac{8}{3}$ m (the displacement is 0)
+!end
+## Maximum velocity
+The velocity is greatest where $\frac{dv}{dt} = a = 0$.
+>>>
+F: $v = \frac{ds}{dt},\ a = \frac{dv}{dt}$ :: Differentiate down
+F: $v = \int a\,dt,\ s = \int v\,dt$ :: Integrate up, with constants
+W: Use calculus, not suvat, when a depends on t.
+W: Find the constant of integration from the initial conditions.
+W: Distance needs separate integrals when v changes sign.
+M: Kinematics with calculus :: Correct differentiation or integration with constants found
+C: [1] If s = 4t², v is | 4t | *8t | 8 | t³ | ds/dt.
+C: [1] If v = 3t², a is | 3t | *6t | t³ | 6 | dv/dt.
+C: [1] If a = 6 and v = 0 at t = 0, v is | 6 | *6t | 3t² | 6t + 6 | Integrate.
+C: [1] A particle is at rest when | s = 0 | *v = 0 | a = 0 | t = 0 | Zero velocity.
+C: [1] Maximum velocity occurs when | v = 0 | *a = 0 | s = 0 | t = 0 | dv/dt = 0.
+N: [2] s = t³ − 3t. Find v when t = 2. => 9 {12-3} | A1 3t² − 3 = 9
+N: [2] v = 2t² + 1. Find a when t = 3. => 12 | A1 4t
+N: [3] a = 4t, v = 2 when t = 0. Find v when t = 3. => 20 {18+2} | A1 2t² + 2
+N: [3] v = 3t² + 2t, s = 0 at t = 0. Find s when t = 2. => 12 {8+4} | A1 t³ + t²
+N: [3] v = 6t − t². Find the maximum velocity. => 9 | M1 a = 6 − 2t = 0 at t = 3 | A1 9
+N: [3] v = t² − 4t + 3. Find the distance travelled from t = 0 to t = 3, to 3 s.f. => 2.67 ~ 8/3 {8/3} | A1 4/3 + 4/3
+
+== ms-16-1
+S: Momentum is mass times velocity. In a collision, the total momentum of the bodies is the same before and after. This lecture defines momentum, states its conservation, and solves direct collisions where bodies bounce apart or join together.
+<<<
+## Momentum
+!def Momentum | $mv$: mass × velocity, measured in kg m/s (or N s). It has a direction: take one direction as positive.
+## Conservation of momentum
+!key **In a collision with no external force, total momentum before = total momentum after:** $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$.
+!ex A 2 kg ball moving at 6 m/s hits a 3 kg ball at rest. After the collision the 2 kg ball moves at 1.5 m/s in the same direction. Find the velocity of the 3 kg ball.
+Before :: $2(6) + 3(0) = 12$
+After :: $2(1.5) + 3v = 3 + 3v$
+Equate :: $3 + 3v = 12$
+= $v = 3$ m/s
+!end
+## Bodies moving towards each other
+!warn Give velocities in the opposite direction a **negative** sign.
+!ex A 4 kg particle moving at 5 m/s collides with a 1 kg particle moving at 3 m/s towards it. They coalesce (join). Find their common velocity.
+Take the 4 kg direction as positive :: before $= 4(5) + 1(-3) = 17$
+After, combined mass 5 kg :: $5v = 17$
+= $v = 3.4$ m/s in the original direction of the 4 kg particle
+!end
+!ex Two particles of masses 3 kg and 2 kg move towards each other at 4 m/s and 6 m/s. After the collision the 3 kg particle moves at 2 m/s back the way it came. Find the velocity of the other.
+Before :: $3(4) + 2(-6) = 0$
+After :: $3(-2) + 2v$
+Equate :: $-6 + 2v = 0$
+= $v = 3$ m/s, so the 2 kg particle reverses
+!end
+!tip A negative answer means the body moves in the negative direction. State the direction in words.
+>>>
+F: $p = mv$ :: Momentum
+F: $m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$ :: Conservation of momentum
+F: $m_1u_1 + m_2u_2 = (m_1 + m_2)v$ :: Coalescing bodies
+W: Momentum has direction: use signs.
+W: Coalesced bodies move with one common velocity.
+W: State the direction of the answer.
+M: Collision :: A conservation equation with signs, solved, direction interpreted
+C: [1] The momentum of a 3 kg body moving at 4 m/s is | 7 | *12 kg m/s | 0.75 | 48 | mv.
+C: [1] Momentum is conserved when | energy is conserved | *no external force acts | bodies bounce | bodies stick | Conservation principle.
+C: [1] A 2 kg body at 5 m/s joins a 3 kg body at rest. The common speed is | 5 | *2 m/s | 3 | 10/3 | 10 ÷ 5.
+C: [1] A velocity of −4 m/s means | 4 m/s in the positive direction | *4 m/s in the negative direction | at rest | decelerating | The sign is the direction.
+C: [1] The unit of momentum is | N | J | *N s | W | kg m/s = N s.
+N: [2] Find the momentum of a 1500 kg car at 20 m/s, in kg m/s. => 30000 | A1 30 000
+N: [3] A 5 kg body at 4 m/s hits a 3 kg body at rest; they coalesce. Find the common speed. => 2.5 {20/8} | A1 2.5
+N: [3] A 2 kg body at 8 m/s hits a 4 kg body at rest. The 2 kg body then moves at 2 m/s the same way. Find the 4 kg body's speed. => 3 {12/4} | A1 3
+N: [3] 3 kg at 6 m/s and 1 kg at 2 m/s move towards each other and coalesce. Find the speed. => 4 {16/4} | A1 4
+N: [3] 2 kg at 5 m/s meets 3 kg at 5 m/s head on; the 2 kg body rebounds at 4 m/s. Find the 3 kg body's velocity (towards the 2 kg's original direction positive). => 1 | M1 10 − 15 = −8 + 3v | A1 v = 1
+N: [3] A 0.2 kg ball at 15 m/s is stopped. Find the change in momentum magnitude in N s. => 3 | A1 3
+
+== ms-17-1
+S: Newton's second law, F = ma, connects force and motion. This lecture applies it on level ground, on slopes with and without friction, in lifts, and to connected particles joined by strings over pulleys.
+<<<
+## Newton's laws
+1. A body stays at rest or moves at constant velocity unless a resultant force acts.
+2. Resultant force = mass × acceleration: $F = ma$.
+3. If A pushes B, B pushes A with an equal and opposite force.
+!key Draw a force diagram, choose the direction of motion as positive, and write **resultant force = ma** in that direction.
+## Level ground
+!ex A 4 kg box is pulled across a rough floor ($\mu = 0.2$) by a horizontal force of 20 N. Find its acceleration.
+Vertical: $R = 40$ :: friction $F = 0.2 \times 40 = 8$
+Resultant :: $20 - 8 = 12$
+$F = ma$ :: $12 = 4a$
+= $a = 3$ m/s²
+!end
+## Slopes
+!ex A 5 kg block slides down a rough plane at 30° ($\mu = 0.2$). Find its acceleration.
+Perpendicular :: $R = 50\cos 30° = 43.30$
+Friction (up the slope) :: $0.2 \times 43.30 = 8.66$
+Down the slope :: $50\sin 30° - 8.66 = 25 - 8.66 = 16.34$
+$F = ma$ :: $a = 16.34 \div 5$
+= $a = 3.27$ m/s²
+!end
+## Lifts
+!ex A 60 kg person stands in a lift accelerating upwards at 2 m/s². Find the reaction from the floor.
+Up positive :: $R - 600 = 60 \times 2$
+= $R = 720$ N
+!end
+## Connected particles
+!key For two particles joined by a light inextensible string, the **tension is the same throughout** and they have the **same acceleration**. Write $F = ma$ for **each** particle, then solve.
+!ex Particles of 3 kg and 2 kg hang on either side of a smooth pulley. Find the acceleration and the tension.
+3 kg moves down :: $30 - T = 3a$
+2 kg moves up :: $T - 20 = 2a$
+Add :: $10 = 5a$, so $a = 2$
+Then :: $T = 20 + 4 = 24$
+= $a = 2$ m/s², $T = 24$ N
+!end
+!ex A 4 kg block on a smooth table is joined over a pulley at the edge to a 1 kg mass hanging freely. Find the acceleration.
+Block :: $T = 4a$
+Hanging mass :: $10 - T = 1a$
+Add :: $10 = 5a$
+= $a = 2$ m/s² (and $T = 8$ N)
+!end
+>>>
+F: $F = ma$ :: Newton's second law (resultant force)
+F: $F = \mu R$ :: Friction when sliding
+W: F in F = ma is the resultant force.
+W: Friction opposes the motion.
+W: On a slope, the weight component down the slope is mg sin θ.
+W: In connected particles, write one equation for each particle.
+M: Newton's second law :: Resultant force in the direction of motion = ma, solved
+M: Connected particles :: Separate equations with common a and T
+C: [1] A resultant force of 12 N acts on 3 kg. a is | 36 | *4 m/s² | 9 | 15 | 12 ÷ 3.
+C: [1] A body moves at constant velocity. The resultant force is | its weight | *zero | mg | ma | Newton's first law.
+C: [1] In a lift accelerating upwards, the floor's reaction on a person is | less than mg | equal to mg | *more than mg | zero | R − mg = ma > 0.
+C: [1] For particles joined by a light string over a smooth pulley, the tension | differs on each side | *is the same throughout | equals the weight | is zero | Light, inextensible string.
+C: [1] On a smooth slope at θ, a block slides down with acceleration | g | *g sin θ | g cos θ | g tan θ | mg sin θ = ma.
+N: [2] A 2 kg mass is pushed by 15 N against 5 N of friction. Find a. => 5 | A1 10 ÷ 2
+N: [3] A 3 kg block on a smooth slope at 30°. Find its acceleration (g = 10). => 5 | A1 10 sin 30°
+N: [3] A 70 kg person in a lift accelerating down at 1.5 m/s². Find R in N. => 595 {700-105} | A1 700 − 105
+N: [3] 5 kg and 3 kg hang over a smooth pulley. Find a. => 2.5 {20/8} | A1 20 ÷ 8
+N: [3] Same system. Find the tension in N. => 37.5 {30+7.5} | A1 30 + 3 × 2.5
+N: [3] A 6 kg box on a rough floor (μ = 0.5) is pulled by 40 N horizontally. Find a. => 1.67 ~ 5/3 {10/6} | M1 friction 30 | A1 10 ÷ 6
+
+== ms-18-1
+S: Energy gives a second way to solve mechanics problems, often without finding the acceleration. This lecture defines work done, kinetic and gravitational potential energy, the work–energy principle with resistances, and power.
+<<<
+## Work done
+!def Work done | Force × distance moved **in the direction of the force**: $W = Fd$, in joules (J). For a force at angle $\theta$ to the motion, $W = Fd\cos\theta$.
+!ex A box is pulled 10 m along the floor by a rope at 20° to the horizontal with tension 50 N. Find the work done by the tension.
+Only the component along the motion does work :: $50\cos 20° \times 10$
+= 470 J
+!end
+## Kinetic and potential energy
+$$\text{KE} = \tfrac{1}{2}mv^2 \qquad \text{GPE} = mgh$$
+!key **Work–energy principle:** work done by a force = change in energy. With no resistances, KE + GPE is conserved. With resistances: initial energy + work done by driving forces = final energy + work done against resistance.
+!ex A 2 kg ball is dropped from 5 m. Find its speed just before landing (no air resistance).
+GPE lost :: $2 \times 10 \times 5 = 100$ J
+KE gained :: $\frac{1}{2}(2)v^2 = 100$
+= $v = 10$ m/s
+!end
+!ex A 50 kg skier starts from rest at the top of a slope 30 m high and reaches the bottom at 20 m/s. Find the work done against resistance.
+GPE lost :: $50 \times 10 \times 30 = 15\,000$ J
+KE gained :: $\frac{1}{2}(50)(400) = 10\,000$ J
+The difference went into resistance :: $15\,000 - 10\,000$
+= 5000 J
+!end
+## Power
+!def Power | The rate of doing work: $P = \frac{W}{t}$, in watts (W). For a vehicle moving at speed $v$ with driving force $F$: $P = Fv$.
+!ex A car's engine works at 30 kW. At 20 m/s the resistance is 1000 N. The car has mass 1200 kg. Find its acceleration.
+Driving force :: $F = \frac{P}{v} = \frac{30\,000}{20} = 1500$ N
+Resultant :: $1500 - 1000 = 500$ N
+= $a = 500 \div 1200 = 0.417$ m/s²
+!end
+!ex The same car reaches its maximum speed on level road. Find it, if the resistance stays 1000 N.
+At maximum speed the acceleration is 0, so driving force = resistance :: $F = 1000$
+$v = P \div F$ :: $30\,000 \div 1000$
+= 30 m/s
+!end
+>>>
+F: $W = Fd\cos\theta$ :: Work done
+F: $\text{KE} = \tfrac{1}{2}mv^2,\ \text{GPE} = mgh$ :: Energy
+F: $P = Fv$ :: Power of a moving vehicle
+W: Only the component of force along the motion does work.
+W: Use speed squared in KE.
+W: At maximum speed the driving force equals the resistance.
+W: kW means × 1000.
+M: Energy :: A complete energy equation with every term
+M: Power :: P = Fv, then F = ma
+C: [1] The KE of 4 kg at 3 m/s is | 6 J | 12 J | *18 J | 36 J | ½ × 4 × 9.
+C: [1] The GPE gained lifting 10 kg through 2 m is | 20 J | *200 J | 2000 J | 5 J | mgh.
+C: [1] A force of 20 N moves an object 5 m in its direction. Work done is | 4 J | 25 J | *100 J | 15 J | Fd.
+C: [1] A car's engine does 60 kJ in 3 s. Its power is | 180 kW | *20 kW | 63 kW | 20 W | W ÷ t.
+C: [1] At maximum speed on a level road, the driving force equals | zero | the weight | *the resistance | the power | No acceleration.
+N: [2] Find the KE of a 1000 kg car at 15 m/s, in J. => 112500 {500*225} | A1 112 500
+N: [3] A 0.5 kg ball is dropped from 20 m. Find its speed on landing. => 20 {sqrt(400)} | A1 ½v² = 200
+N: [3] A 60 kg cyclist goes from 4 m/s to 10 m/s on level ground. Find the gain in KE, in J. => 2520 {30*84} | A1 30 × (100 − 16)
+N: [2] Engine power 24 kW at 12 m/s. Find the driving force in N. => 2000 | A1 24 000 ÷ 12
+N: [3] Power 40 kW, resistance 1600 N. Find the maximum speed in m/s. => 25 | A1 40 000 ÷ 1600
+N: [3] A force of 30 N at 60° to the horizontal pulls a sledge 8 m. Find the work done in J. => 120 {30*0.5*8} | A1 30 cos 60° × 8

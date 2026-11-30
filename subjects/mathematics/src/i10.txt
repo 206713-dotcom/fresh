@@ -1,0 +1,306 @@
+== mi-2-6
+S: An inequality says that one quantity is bigger or smaller than another, so its answer is a range of values, not a single number. This lecture shows how to draw inequalities on a number line, how to solve them, and, for Extended, how to show them as regions on a graph.
+<<<
+## Reading an inequality
+|Symbol|Words|$x$ can be|
+|$x > 3$|$x$ is greater than 3|3.1, 4, 100, ... but **not** 3|
+|$x \ge 3$|$x$ is greater than or equal to 3|3, 3.1, 4, 100, ...|
+|$x < 3$|$x$ is less than 3|2.9, 0, −5, ... but **not** 3|
+|$x \le 3$|$x$ is less than or equal to 3|3, 2.9, 0, −5, ...|
+An equation such as $x = 3$ has one answer. An inequality such as $x > 3$ has infinitely many.
+You can read an inequality from either end: $3 < x$ says "3 is less than $x$", which is the same as "$x$ is greater than 3", $x > 3$.
+## Inequalities on a number line
+Draw a circle at the boundary number and a line (or arrow) over all the values that are allowed.
+!key **Open circle** (hollow) for $<$ and $>$: the boundary number is **not** included. **Filled circle** (solid) for $\le$ and $\ge$: the boundary number **is** included.
+!plot x > −1 (open circle: −1 is not included) and x ≤ 3 (filled circle: 3 is included). | noaxes | win -5.5 5.5 -1 2.2 | h 170 | arrow -5.3 0 5.3 0 | arrow 5.3 0 -5.3 0 | tick -4 0 −4 | tick -3 0 −3 | tick -2 0 −2 | tick -1 0 −1 | tick 0 0 0 | tick 1 0 1 | tick 2 0 2 | tick 3 0 3 | tick 4 0 4 | arrow -1 1.5 5 1.5 c0 | opt -1 1.5 | lab 2 1.95 x > −1 | arrow 3 0.7 -5 0.7 c1 | pt 3 0.7 | lab -2 1.12 x ≤ 3
+A **double inequality** such as $-1 < x \le 3$ means both at once: $x$ is greater than −1 **and** less than or equal to 3. On the number line it is the segment between an open circle at −1 and a filled circle at 3.
+!ex List the integers that satisfy $-2 \le x < 3$.
+The left end is "or equal to", so −2 is included :: start at −2
+The right end is strict, so 3 is not included :: stop at 2
+= −2, −1, 0, 1, 2
+!end
+## Solving a linear inequality
+Solve an inequality exactly as you solve an equation: do the same to both sides. Keep the inequality sign where the equals sign would be.
+!ex Solve $3x - 4 < 11$.
+Add 4 to both sides :: $3x < 15$
+Divide both sides by 3 :: $x < 5$
+= $x < 5$
+!end
+!ex Solve $5x + 2 \ge 2x - 7$.
+Subtract $2x$ from both sides :: $3x + 2 \ge -7$
+Subtract 2 from both sides :: $3x \ge -9$
+Divide both sides by 3 :: $x \ge -3$
+= $x \ge -3$
+!end
+## The one new rule: negative numbers flip the sign
+Start with a true statement: $2 < 5$. Multiply both sides by −1: you get −2 and −5. But $-2 > -5$. The inequality has turned round.
+!key **When you multiply or divide both sides of an inequality by a negative number, reverse the inequality sign.** Adding or subtracting a negative number does not change the sign.
+!ex Solve $7 - 2x > 13$.
+Subtract 7 from both sides :: $-2x > 6$
+Divide both sides by −2, and reverse the sign :: $x < -3$
+= $x < -3$
+!end
+!tip You can avoid the rule altogether by moving the $x$ term to the side where it is positive: $7 - 2x > 13$ becomes $7 > 13 + 2x$, then $-6 > 2x$, then $-3 > x$, which is $x < -3$.
+Check with a value: try $x = -4$. Then $7 - 2(-4) = 15$, and $15 > 13$. True.
+## Double inequalities
+Do the same thing to **all three parts**.
+!ex Solve $-5 < 2x + 1 \le 9$.
+Subtract 1 from all three parts :: $-6 < 2x \le 8$
+Divide all three parts by 2 :: $-3 < x \le 4$
+= $-3 < x \le 4$
+!end
+The integers that satisfy this are −2, −1, 0, 1, 2, 3 and 4.
+## Regions on a graph [E]
+An inequality in $x$ and $y$, such as $y > 2x + 1$, describes a **region** of the coordinate grid: all the points on one side of a line.
+1. Replace the inequality sign with = and draw that line. Use a **solid** line for $\le$ or $\ge$ (points on the line are included) and a **broken** (dashed) line for $<$ or $>$ (points on the line are not included).
+2. Pick a test point that is not on the line. The origin $(0, 0)$ is easiest.
+3. Put its coordinates into the inequality. If it is true, the test point is in the wanted region. If it is false, the wanted region is the other side.
+!ex Show the region $x + y \le 4$.
+Draw the line $x + y = 4$ through $(0, 4)$ and $(4, 0)$. The sign is ≤, so the line is solid.
+Test the origin :: $0 + 0 \le 4$ is true
+So the origin is in the region: it is the side of the line that contains $(0, 0)$.
+= The region on and below the line $x + y = 4$
+!end
+!plot The region R satisfies y ≥ 1, x ≥ 1 and x + y ≤ 6. The lines are solid because every inequality includes "or equal to". | win -1 7 -1 7 | square | f 6-x | hline 1 solid c0 | vline 1 solid c0 | poly 1 1 5 1 1 5 fill c2 | lab 2.2 2.4 R
+!exam Cambridge usually asks you to shade the **unwanted** region, leaving the wanted region R clear. Read the instruction carefully, and label R.
+For a region defined by several inequalities, deal with one line at a time, shading the unwanted side of each. The part left unshaded satisfies all of them.
+!ex Write down the three inequalities that define the region R in the diagram above.
+R is on or above the horizontal line $y = 1$ :: $y \ge 1$
+R is on or to the right of the vertical line $x = 1$ :: $x \ge 1$
+R is on or below the sloping line $x + y = 6$. Test (2, 2): $2 + 2 = 4 \le 6$ :: $x + y \le 6$
+= $y \ge 1$, $x \ge 1$, $x + y \le 6$
+!end
+>>>
+F: $-ax > b \Rightarrow x < -\frac{b}{a}$ :: Dividing by a negative reverses the sign
+F: $a < x \le b$ :: x is between a and b: a not included, b included
+W: Reverse the sign when you multiply or divide by a negative number.
+W: Open circle for < and >; filled circle for ≤ and ≥.
+W: The answer to an inequality is an inequality, such as x < 5. Do not write x = 5.
+W: Broken line for < and >; solid line for ≤ and ≥.
+W: Check which region you are asked to shade: usually the unwanted one.
+M: Solve an inequality :: The same steps as an equation with the inequality sign kept, and reversed if dividing by a negative
+M: List integer solutions :: Every integer in the range, with the end values included only where the sign has "or equal to"
+M: Region on a graph :: The boundary line drawn solid or broken, and the correct side identified with a test point
+C: [1] Solve $2x + 3 < 11$. | $x < 7$ | *$x < 4$ | $x > 4$ | $x < 5.5$ | 2x < 8, so x < 4.
+C: [1] Solve $-3x \ge 12$. | $x \ge -4$ | *$x \le -4$ | $x \ge 4$ | $x \le 4$ | Dividing by −3 reverses the sign.
+C: [1] Which integers satisfy $-1 < x \le 2$? | −1, 0, 1, 2 | *0, 1, 2 | 0, 1 | −1, 0, 1 | −1 is not included; 2 is.
+C: [1] On a number line, $x \ge 2$ is shown by | an open circle at 2 and an arrow to the right | *a filled circle at 2 and an arrow to the right | a filled circle at 2 and an arrow to the left | an open circle at 2 and an arrow to the left | "Or equal to" needs a filled circle, and greater means to the right.
+C: [1] The boundary of the region $y < 3x - 1$ is drawn as | a solid line | *a broken line | a curve | a vertical line | A strict inequality does not include the points on the line.
+N: [2] Solve $4x - 5 \le 19$. Write down the largest integer that satisfies it. => 6 | M1 4x ≤ 24, x ≤ 6 | A1 the largest integer is 6
+N: [2] Solve $10 - 3x < 1$. Write down the smallest integer that satisfies it. => 4 | M1 −3x < −9, so x > 3 | A1 the smallest integer greater than 3 is 4
+N: [2] How many integers satisfy $-3 \le x < 4$? => 7 | M1 −3, −2, −1, 0, 1, 2, 3 | A1 7
+N: [3] Solve $-7 < 3x + 2 \le 11$. Write down the sum of the integer solutions. => 3 {-2-1+0+1+2+3} | M1 −9 < 3x ≤ 9, so −3 < x ≤ 3 | M1 integers −2, −1, 0, 1, 2, 3 | A1 sum = 3
+N: [2] Solve $6x + 1 > 2x + 15$. The solution is $x > k$. Find k. => 3.5 ~ 7/2 {14/4} | M1 4x > 14 | A1 x > 3.5
+N: [2] Is the point (3, 2) in the region $2x + y \le 8$? Work out the value of $2x + y$ at the point. => 8 {2*3+2} | M1 2(3) + 2 | A1 8, and 8 ≤ 8 is true, so the point is in the region (on its boundary)
+
+== mi-2-7
+S: A sequence is a list of numbers that follows a rule. This lecture shows how to continue a sequence, how to find the rule that takes you from term to term, and how to find a formula for the nth term, for linear sequences and, for Extended, quadratic, cubic and exponential ones.
+<<<
+## The words
+!def Sequence | An ordered list of numbers that follows a rule, such as 3, 7, 11, 15, ...
+!def Term | One number in a sequence. The 1st term of the sequence above is 3, and the 2nd term is 7.
+!def Term-to-term rule | The rule that takes you from one term to the next. For 3, 7, 11, 15, ... it is "add 4".
+!def nth term (position-to-term rule) | A formula that gives any term directly from its position $n$. For 3, 7, 11, 15, ... it is $4n - 1$.
+The term-to-term rule is easy to find, but slow to use: to reach the 100th term you would have to add 4 ninety-nine times. The $n$th term formula gives it in one step: $4(100) - 1 = 399$.
+## Using an nth term formula
+Substitute the position number for $n$.
+!ex The nth term of a sequence is $3n + 2$. Find the first three terms and the 50th term.
+1st term: put $n = 1$ :: $3(1) + 2 = 5$
+2nd term: put $n = 2$ :: $3(2) + 2 = 8$
+3rd term: put $n = 3$ :: $3(3) + 2 = 11$
+50th term: put $n = 50$ :: $3(50) + 2 = 152$
+= 5, 8, 11 and 152
+!end
+!ex Is 100 a term of the sequence with nth term $3n + 2$?
+If 100 is a term, then $3n + 2 = 100$ for some whole number $n$ :: $3n = 98$
+Solve :: $n = 32.66...$
+$n$ must be a whole number, because it is a position :: not a whole number
+= No, 100 is not in the sequence
+!end
+## Finding the nth term of a linear sequence
+!def Linear (arithmetic) sequence | A sequence that goes up or down by the **same amount** each time. That amount is the **common difference**.
+The method has two steps, and it always works.
+1. Find the common difference $d$. The formula starts with $dn$.
+2. Compare the sequence with the multiples of $d$ (the times table of $d$) to find what must be added or subtracted.
+!ex Find the nth term of 5, 8, 11, 14, ...
+The common difference is 3, so the formula starts :: $3n$
+Write out $3n$ for $n = 1, 2, 3, 4$ :: 3, 6, 9, 12
+Compare with the sequence 5, 8, 11, 14: each term is 2 more :: add 2
+= $3n + 2$
+!end
+!tip A shortcut for step 2: the number to add is the "zeroth term", the term before the first. Go back one step from 5: $5 - 3 = 2$. So the formula is $3n + 2$.
+!ex Find the nth term of 20, 16, 12, 8, ...
+The sequence goes down by 4, so the difference is −4 :: $-4n$
+The term before the first would be $20 + 4$ :: 24
+= $24 - 4n$
+!end
+Always check with $n = 1$ and $n = 2$: $24 - 4 = 20$ and $24 - 8 = 16$. Correct.
+## Sequences you should recognise
+|Name|Sequence|nth term|
+|square numbers|1, 4, 9, 16, 25, ...|$n^2$|
+|cube numbers|1, 8, 27, 64, 125, ...|$n^3$|
+|triangle numbers|1, 3, 6, 10, 15, ...|$\frac{1}{2}n(n + 1)$|
+|powers of 2|2, 4, 8, 16, 32, ...|$2^n$|
+Many exam sequences are one of these with a small change: 2, 5, 10, 17, 26, ... is the square numbers plus 1, so its nth term is $n^2 + 1$.
+## Quadratic sequences [E]
+If the differences between terms are **not** constant, find the differences of the differences: the **second differences**.
+!key If the **second differences are constant**, the sequence is quadratic and its nth term has the form $an^2 + bn + c$, where $a$ is **half the second difference**.
+!ex Find the nth term of 3, 9, 19, 33, 51, ...
+First differences :: 6, 10, 14, 18
+Second differences :: 4, 4, 4
+$a$ is half the second difference :: $a = 2$, so the formula starts $2n^2$
+Write out $2n^2$ for $n = 1$ to $5$ :: 2, 8, 18, 32, 50
+Subtract these from the sequence :: $3 - 2,\ 9 - 8,\ 19 - 18,\ ...$ gives 1, 1, 1, 1, 1
+What is left over is the constant 1 :: add 1
+= $2n^2 + 1$
+!end
+!ex Find the nth term of 4, 9, 16, 25, 36, ...
+First differences :: 5, 7, 9, 11
+Second differences :: 2, 2, 2, so $a = 1$ and the formula starts $n^2$
+Subtract $n^2$ (1, 4, 9, 16, 25) from the sequence :: 3, 5, 7, 9, 11
+This left-over part is a linear sequence. Its nth term is :: $2n + 1$
+Put the parts together :: $n^2 + 2n + 1$
+= $n^2 + 2n + 1$, which is $(n + 1)^2$
+!end
+## Cubic and exponential sequences [E]
+- If the **third differences** are constant, the sequence is **cubic**: compare it with $n^3$ (1, 8, 27, 64, ...). For example 2, 9, 28, 65, ... is $n^3 + 1$.
+- If each term is found by **multiplying** the one before by the same number, the sequence is **exponential** (geometric). For 3, 6, 12, 24, ... each term is double the last, and the nth term is $3 \times 2^{n-1}$.
+!ex Find the nth term of 5, 15, 45, 135, ...
+Each term is the one before multiplied by :: 3
+The first term is 5, and by the nth term you have multiplied by 3 a total of $n - 1$ times :: $5 \times 3^{n-1}$
+Check $n = 3$ :: $5 \times 3^2 = 45$
+= $5 \times 3^{n-1}$
+!end
+!try Find the nth term of 7, 12, 17, 22, ... :: The difference is 5, and the term before 7 would be 2, so the nth term is 5n + 2.
+>>>
+F: $n\text{th term} = dn + (a - d)$ :: Linear sequence with first term a and common difference d
+F: $a = \frac{\text{second difference}}{2}$ :: The coefficient of n² in a quadratic sequence (Extended)
+F: $n\text{th term} = ar^{n-1}$ :: Exponential sequence: first term a, multiplied by r each time (Extended)
+W: The nth term of 5, 8, 11, ... is 3n + 2, not n + 3. "Add 3" is the term-to-term rule.
+W: n is a position, so it must be a positive whole number.
+W: For a decreasing sequence the coefficient of n is negative.
+W: Half the second difference gives the coefficient of n². Do not use the whole second difference.
+W: Check your formula with n = 1, 2 and 3.
+M: nth term of a linear sequence :: The common difference as the coefficient of n, and the correct constant
+M: Decide whether a number is a term :: The nth term set equal to the number, solved, and a comment on whether n is a whole number
+M: nth term of a quadratic sequence :: Second differences found, an² subtracted from the sequence, and the remaining linear part found
+C: [1] What is the next term of 4, 11, 18, 25, ...? | 29 | 31 | *32 | 33 | The sequence goes up by 7.
+C: [1] What is the nth term of 7, 10, 13, 16, ...? | $n + 3$ | $7n + 3$ | *$3n + 4$ | $3n + 7$ | The difference is 3 and the term before 7 would be 4.
+C: [1] The nth term of a sequence is $5n - 3$. What is the 20th term? | 22 | 100 | *97 | 103 | 5 × 20 − 3 = 97.
+C: [1] What is the nth term of 2, 5, 10, 17, 26, ...? | $3n - 1$ | $2n^2$ | *$n^2 + 1$ | $n^2 + n$ | Each term is one more than a square number.
+C: [1] What is the nth term of 2, 6, 18, 54, ...? | $4n - 2$ | $3^n$ | *$2 \times 3^{n-1}$ | $2n^3$ | Each term is 3 times the one before, starting from 2.
+N: [1] The nth term of a sequence is $4n + 7$. Find the 15th term. => 67 {4*15+7} | A1 60 + 7 = 67
+N: [2] The nth term of 9, 15, 21, 27, ... is $an + b$. Find the value of b. => 3 {9-6} | M1 the difference is 6, so a = 6 | A1 b = 9 − 6 = 3
+N: [2] The nth term of a sequence is $50 - 3n$. Which term is equal to 8? => 14 {(50-8)/3} | M1 50 − 3n = 8 | A1 n = 14
+N: [3] The nth term of 5, 12, 23, 38, ... is $an^2 + bn + c$. Find the value of a. => 2 | M1 first differences 7, 11, 15 | M1 second difference 4 | A1 a = 2
+N: [3] Find the 10th term of the quadratic sequence 3, 6, 11, 18, 27, ... => 102 {10^2+2} | M1 second difference 2, so n² | M1 3 − 1, 6 − 4, ... = 2: nth term n² + 2 | A1 100 + 2 = 102
+N: [2] A sequence starts 4, 12, 36, 108, ... Find the 6th term. => 972 {4*3^5} | M1 multiply by 3 each time: 4 × 3⁵ | A1 972
+
+== mi-2-8
+S: Two quantities are in proportion when a change in one causes a predictable change in the other. This lecture, for Extended students, writes direct and inverse proportion as equations with a constant k, including proportion to squares, cubes and roots.
+<<<
+## Direct proportion
+!def Direct proportion | $y$ is directly proportional to $x$ when $y$ is always the same multiple of $x$. If $x$ doubles, $y$ doubles. If $x$ is multiplied by 10, so is $y$.
+The symbol $\propto$ means "is proportional to". Every proportion statement turns into an equation with a constant:
+$$y \propto x \quad \text{means} \quad y = kx$$
+!def Constant of proportionality | The fixed number $k$ in $y = kx$. It is the multiplier that turns $x$ into $y$.
+!analogy If apples cost 3 pounds a kilogram, the cost $C$ is proportional to the mass $m$: $C = 3m$. The constant $k = 3$ is the price per kilogram.
+## The four-step method
+Every question in this topic is solved in the same way.
+1. Write the proportion as an equation with $k$.
+2. Substitute the pair of values you are given, and find $k$.
+3. Rewrite the equation with the value of $k$.
+4. Use that equation to answer the question.
+!ex $y$ is directly proportional to $x$. When $x = 4$, $y = 10$. Find $y$ when $x = 14$.
+Step 1: write the equation :: $y = kx$
+Step 2: substitute $x = 4$, $y = 10$ :: $10 = 4k$, so $k = 2.5$
+Step 3: the equation :: $y = 2.5x$
+Step 4: put $x = 14$ :: $y = 2.5 \times 14 = 35$
+= $y = 35$
+!end
+## Proportion to a power or a root
+Quantities are often proportional to the square, the cube or the square root of another. Only step 1 changes.
+|In words|Equation|
+|$y$ is proportional to $x$|$y = kx$|
+|$y$ is proportional to the square of $x$|$y = kx^2$|
+|$y$ is proportional to the cube of $x$|$y = kx^3$|
+|$y$ is proportional to the square root of $x$|$y = k\sqrt{x}$|
+!ex The distance $d$ metres that a stone falls is proportional to the square of the time $t$ seconds. It falls 20 m in 2 seconds. How far does it fall in 5 seconds?
+Step 1 :: $d = kt^2$
+Step 2: substitute $t = 2$, $d = 20$ :: $20 = k \times 2^2 = 4k$, so $k = 5$
+Step 3 :: $d = 5t^2$
+Step 4: put $t = 5$ :: $d = 5 \times 25 = 125$
+= 125 m
+!end
+!warn Square (or cube, or root) the value **before** you multiply by $k$. In step 2 above, $20 = k \times 4$, not $k \times 2$.
+!ex For the stone above, how long does it take to fall 80 m?
+Use $d = 5t^2$ with $d = 80$ :: $80 = 5t^2$
+Divide by 5 :: $t^2 = 16$
+Square root :: $t = 4$
+= 4 seconds
+!end
+## Inverse proportion
+!def Inverse proportion | $y$ is inversely proportional to $x$ when one goes **up** as the other goes **down**, in such a way that $x \times y$ is always the same. If $x$ doubles, $y$ halves.
+$$y \propto \frac{1}{x} \quad \text{means} \quad y = \frac{k}{x}$$
+!analogy The time for a journey is inversely proportional to the speed. Double the speed and the time is halved. Speed × time is always the same number: the distance.
+!ex $y$ is inversely proportional to $x$. When $x = 3$, $y = 8$. Find $y$ when $x = 12$.
+Step 1 :: $y = \dfrac{k}{x}$
+Step 2: substitute $x = 3$, $y = 8$ :: $8 = \dfrac{k}{3}$, so $k = 24$
+Step 3 :: $y = \dfrac{24}{x}$
+Step 4: put $x = 12$ :: $y = \dfrac{24}{12} = 2$
+= $y = 2$
+!end
+The same idea works with powers and roots.
+|In words|Equation|
+|$y$ is inversely proportional to $x$|$y = \dfrac{k}{x}$|
+|$y$ is inversely proportional to the square of $x$|$y = \dfrac{k}{x^2}$|
+|$y$ is inversely proportional to the square root of $x$|$y = \dfrac{k}{\sqrt{x}}$|
+!ex The force $F$ between two magnets is inversely proportional to the square of the distance $d$ between them. $F = 18$ when $d = 2$. Find $F$ when $d = 6$.
+Step 1 :: $F = \dfrac{k}{d^2}$
+Step 2: substitute $d = 2$, $F = 18$ :: $18 = \dfrac{k}{4}$, so $k = 72$
+Step 3 :: $F = \dfrac{72}{d^2}$
+Step 4: put $d = 6$ :: $F = \dfrac{72}{36} = 2$
+= $F = 2$
+!end
+## What the graphs look like
+!plot Direct proportion y = 2x is a straight line through the origin (blue). Inverse proportion y = 6/x is a curve that never touches the axes (orange). | win 0 6 0 12 | f 2x | f 6/x from 0.3 to 6
+- **Direct proportion**, $y = kx$: a straight line through the origin, with gradient $k$.
+- $y = kx^2$: half of a parabola starting at the origin, getting steeper.
+- **Inverse proportion**, $y = \frac{k}{x}$: a curve that falls as $x$ grows and never reaches either axis.
+!warn A straight line that does **not** pass through the origin, such as $y = 2x + 3$, is not direct proportion: doubling $x$ does not double $y$.
+## Scaling without finding k
+Sometimes you only need to know how $y$ changes. Use the power.
+!ex $y$ is proportional to the cube of $x$. What happens to $y$ when $x$ is doubled?
+$y = kx^3$. Replace $x$ by $2x$ :: $k(2x)^3 = 8kx^3$
+Compare with the original :: 8 times as big
+= $y$ is multiplied by 8
+!end
+!ex $y$ is inversely proportional to the square of $x$. What happens to $y$ when $x$ is multiplied by 3?
+$y = \dfrac{k}{x^2}$. Replace $x$ by $3x$ :: $\dfrac{k}{9x^2}$
+Compare with the original :: one ninth of the size
+= $y$ is divided by 9
+!end
+!try $y$ is proportional to the square root of $x$. When $x = 9$, $y = 12$. Find $y$ when $x = 25$. :: y = k√x, so 12 = 3k and k = 4. Then y = 4 × √25 = 20.
+>>>
+F: $y \propto x \Rightarrow y = kx$ :: Direct proportion
+F: $y \propto x^2 \Rightarrow y = kx^2$ :: Proportional to the square
+F: $y \propto \frac{1}{x} \Rightarrow y = \frac{k}{x}$ :: Inverse proportion
+F: $y \propto \frac{1}{x^2} \Rightarrow y = \frac{k}{x^2}$ :: Inversely proportional to the square
+W: Always write the equation with k first. Do not try to do it by ratio in your head.
+W: "Inversely" means k is divided by the quantity: y = k/x.
+W: Apply the power or root to x before multiplying by k.
+W: In inverse proportion x × y is constant, not x ÷ y.
+W: A direct proportion graph passes through the origin.
+M: A proportion question :: The equation with k, the value of k found from the given pair, then the equation used
+M: The effect of scaling :: The scale factor raised to the power in the relationship
+C: [1] $y$ is directly proportional to $x$, and $y = 12$ when $x = 3$. What is the equation? | $y = x + 9$ | $y = 36x$ | *$y = 4x$ | $y = \dfrac{36}{x}$ | y = kx, and 12 = 3k gives k = 4.
+C: [1] $y$ is inversely proportional to $x$, and $y = 5$ when $x = 4$. What is $y$ when $x = 10$? | 12.5 | *2 | 8 | 0.5 | k = 5 × 4 = 20, so y = 20 ÷ 10 = 2.
+C: [1] $y$ is proportional to $x^2$. When $x$ is multiplied by 3, $y$ is | multiplied by 3 | multiplied by 6 | *multiplied by 9 | divided by 9 | 3² = 9.
+C: [1] Which equation shows that $P$ is inversely proportional to the square of $r$? | $P = kr^2$ | $P = \dfrac{k}{r}$ | *$P = \dfrac{k}{r^2}$ | $P = k\sqrt{r}$ | Inversely means k is divided, and "square of r" is r².
+C: [1] Which graph shows $y$ directly proportional to $x$? | A curve through the origin | A straight line through (0, 2) | *A straight line through the origin | A curve that never meets the axes | y = kx is a straight line through (0, 0).
+N: [3] $y$ is directly proportional to $x$. When $x = 6$, $y = 21$. Find $y$ when $x = 10$. => 35 {21/6*10} | M1 y = kx | M1 k = 3.5 | A1 y = 35
+N: [3] $y$ is proportional to the square of $x$. When $x = 3$, $y = 45$. Find $y$ when $x = 4$. => 80 {45/9*16} | M1 y = kx² | M1 k = 5 | A1 5 × 16 = 80
+N: [3] $y$ is inversely proportional to $x$. When $x = 5$, $y = 6$. Find $y$ when $x = 2$. => 15 {30/2} | M1 y = k/x | M1 k = 30 | A1 y = 15
+N: [3] $y$ is inversely proportional to the square of $x$. When $x = 2$, $y = 25$. Find $y$ when $x = 5$. => 4 {100/25} | M1 y = k/x² | M1 k = 100 | A1 100 ÷ 25 = 4
+N: [4] $y$ is proportional to the square root of $x$. When $x = 16$, $y = 6$. Find $x$ when $y = 15$. => 100 {(15/1.5)^2} | M1 y = k√x, k = 1.5 | M1 15 = 1.5√x, √x = 10 | A1 x = 100
+N: [3] $T$ is proportional to the cube of $r$. When $r = 2$, $T = 40$. Find $T$ when $r = 3$. => 135 {40/8*27} | M1 T = kr³ | M1 k = 5 | A1 5 × 27 = 135

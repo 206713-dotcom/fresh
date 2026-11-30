@@ -1,0 +1,149 @@
+== mi-5-4
+S: Surface area is the total area of all the faces of a solid; volume is the space inside it. This lecture covers cuboids, prisms and cylinders, then pyramids, cones and spheres, using the formulas given on the exam paper.
+<<<
+## Prisms
+!def Prism | A solid with the same cross-section all the way along its length. Cuboids, triangular prisms and cylinders are prisms.
+!key **Volume of any prism = area of the cross-section × length.**
+|Solid|Volume|
+|cuboid|$V = lwh$|
+|cylinder|$V = \pi r^2 h$|
+|any prism|$V = Al$|
+!ex A triangular prism is 12 cm long. Its cross-section is a triangle with base 5 cm and height 4 cm. Find its volume.
+Area of the cross-section :: $\frac{1}{2} \times 5 \times 4 = 10$ cm²
+Multiply by the length :: $10 \times 12 = 120$
+= 120 cm³
+!end
+## Surface area
+!def Surface area | The total area of all the faces of a solid. Imagine unfolding it into a net and adding the areas.
+!ex Find the surface area of a cuboid 5 cm by 4 cm by 3 cm.
+There are three pairs of equal faces :: $5 \times 4$, $5 \times 3$ and $4 \times 3$
+Their areas :: $20 + 15 + 12 = 47$
+Two of each :: $2 \times 47 = 94$
+= 94 cm²
+!end
+**A cylinder** unrolls into two circles and a rectangle. The rectangle's width is the circumference $2\pi r$.
+$$\text{surface area of a cylinder} = 2\pi r^2 + 2\pi rh$$
+!ex A cylinder has radius 3 cm and height 10 cm. Find its volume and total surface area, to 3 s.f.
+Volume :: $\pi \times 9 \times 10 = 90\pi = 282.7...$
+Two ends :: $2 \times \pi \times 9 = 56.55$
+Curved surface :: $2 \times \pi \times 3 \times 10 = 188.50$
+Total area :: $56.55 + 188.50 = 245.04$
+= 283 cm³ and 245 cm²
+!end
+!warn An **open** cylinder (a tin with no lid) has only **one** circle.
+## Pyramids and cones
+A pyramid or cone has one third of the volume of the prism with the same base and height.
+|Solid|Volume|Curved surface|
+|pyramid|$\frac{1}{3} \times \text{base area} \times h$|add the triangular faces|
+|cone|$\frac{1}{3}\pi r^2 h$|$\pi r l$, where $l$ is the slant height|
+|sphere|$\frac{4}{3}\pi r^3$|$4\pi r^2$|
+!plot A cone: h is the perpendicular height, l the slant height, r the radius. Pythagoras links them. | noaxes | win -4 4 -1 6 | square | poly -3 0 3 0 0 5 | dseg 0 0 0 5 | seg 0 0 3 0 c1 | right 0 5 0 0 3 0 | lab 0.35 2.4 h | lab 1.95 2.8 l | lab 1.5 -0.4 r
+!key The cone has two heights. **Perpendicular height $h$** is for the volume. **Slant height $l$** is for the curved surface. They are linked by Pythagoras: $l^2 = r^2 + h^2$.
+!exam The formulas for the cone, pyramid and sphere are printed on the Cambridge paper. You must know how to use them, and that $h$ and $l$ are different.
+!ex A cone has radius 6 cm and perpendicular height 8 cm. Find its volume and its curved surface area, in terms of π.
+Volume :: $\frac{1}{3} \times \pi \times 36 \times 8 = 96\pi$
+Slant height by Pythagoras :: $l = \sqrt{36 + 64} = 10$
+Curved surface :: $\pi \times 6 \times 10 = 60\pi$
+= $96\pi$ cm³ and $60\pi$ cm²
+!end
+!ex A sphere has radius 4 cm. Find its volume and surface area, to 3 s.f.
+Volume :: $\frac{4}{3} \times \pi \times 64 = 268.08...$
+Surface :: $4 \times \pi \times 16 = 201.06...$
+= 268 cm³ and 201 cm²
+!end
+!warn A hemisphere (half a sphere) has a curved surface $2\pi r^2$ **plus** a flat circle $\pi r^2$ if it is solid.
+>>>
+F: $V = Al$ :: Any prism: cross-section area × length
+F: $V = \pi r^2 h$ :: Cylinder
+F: $S = 2\pi r^2 + 2\pi rh$ :: Total surface of a cylinder
+F: $V = \tfrac{1}{3}\pi r^2 h$ :: Cone
+F: $S = \pi rl$ :: Curved surface of a cone (l = slant height)
+F: $V = \tfrac{4}{3}\pi r^3,\ S = 4\pi r^2$ :: Sphere
+W: Use the perpendicular height for volume and the slant height for the curved surface of a cone.
+W: Remember the ⅓ for pyramids and cones.
+W: Volume is in cubic units; surface area in square units.
+W: An open container has one fewer face.
+W: Use the radius, not the diameter.
+M: Volume :: The correct formula with the right measurements, then the answer with cubic units
+M: Surface area :: Every face (or surface) included once, then added
+C: [1] A cuboid is 2 cm by 3 cm by 10 cm. Its volume is | 15 cm³ | 30 cm³ | *60 cm³ | 62 cm³ | 2 × 3 × 10.
+C: [1] The volume of a cone is what fraction of the cylinder with the same base and height? | ½ | *⅓ | ⅔ | ¼ | V = ⅓πr²h.
+C: [1] The curved surface of a cone uses | the perpendicular height | *the slant height | the diameter only | the volume | πrl.
+C: [1] The volume of a cylinder of radius 2 cm and height 5 cm is | 10π cm³ | *20π cm³ | 40π cm³ | 100π cm³ | π × 4 × 5.
+C: [1] The surface area of a sphere of radius 3 cm is | 12π cm² | 9π cm² | *36π cm² | 108π cm² | 4π × 9.
+N: [2] Find the surface area of a cube of edge 6 cm, in cm². => 216 {6*36} | M1 6 faces of 36 | A1 216
+N: [2] A prism has cross-section area 18 cm² and length 25 cm. Find its volume in cm³. => 450 {18*25} | A1 450
+N: [3] Find the volume of a cylinder of diameter 10 cm and height 12 cm, to 3 s.f., in cm³. => 942 {pi*25*12} | M1 r = 5 | M1 π × 25 × 12 | A1 942
+N: [3] Find the volume of a sphere of radius 6 cm, to 3 s.f., in cm³. => 905 {4/3*pi*216} | M1 4/3 × π × 216 | A1 904.8 = 905
+N: [3] A cone has radius 5 cm and perpendicular height 12 cm. Find its slant height in cm. => 13 {sqrt(25+144)} | M1 √(25 + 144) | A1 13
+N: [3] A square-based pyramid has base 9 cm by 9 cm and height 10 cm. Find its volume in cm³. => 270 {81*10/3} | M1 ⅓ × 81 × 10 | A1 270
+
+== mi-5-5
+S: Real objects are rarely a single simple shape. This lecture shows how to split a compound shape into simple parts, how to find the area of shaded regions by subtracting, and how to handle parts of solids such as hemispheres and frustums.
+<<<
+## Split or subtract
+There are only two strategies, and every compound shape uses one or both.
+- **Add**: split the shape into simple pieces, find each area, add them.
+- **Subtract**: find the area of a big simple shape, then take away the pieces that are missing.
+!plot An L-shape: split it into two rectangles. The dashed line is one way to cut it. | noaxes | win 0 10 0 8 | square | poly 1 1 9 1 9 4 4 4 4 7 1 7 fill | dseg 4 1 4 4 | lab 5 0.5 8 cm | lab 9.6 2.5 3 cm | lab 0.4 4 6 cm | lab 2.5 7.5 3 cm | lab 2.5 4 A | lab 6.5 2.5 B
+!ex Find the area of the L-shape in the diagram.
+The missing lengths: the right part is $8 - 3 = 5$ cm wide and 3 cm tall :: rectangle B = $5 \times 3 = 15$
+The left part is 3 cm wide and 6 cm tall :: rectangle A = $3 \times 6 = 18$
+Add :: $15 + 18 = 33$
+= 33 cm²
+!end
+## Shaded regions
+!ex A square of side 10 cm has a circle of radius 3 cm cut out of it. Find the area that is left, to 3 s.f.
+Area of the square :: $10 \times 10 = 100$
+Area of the circle :: $\pi \times 9 = 28.27$
+Subtract :: $100 - 28.27 = 71.73$
+= 71.7 cm²
+!end
+!ex Find the area of the segment cut off by a chord in a circle of radius 6 cm, where the chord subtends a right angle at the centre.
+Quarter-circle sector :: $\frac{90}{360} \times \pi \times 36 = 9\pi = 28.27$
+Right-angled triangle made by the two radii :: $\frac{1}{2} \times 6 \times 6 = 18$
+Segment = sector − triangle :: $28.27 - 18 = 10.27$
+= 10.3 cm²
+!end
+!key A **segment** = sector − triangle. This works for any angle; for angles other than 90°, Extended students use $\frac{1}{2}ab\sin C$ for the triangle.
+## Compound solids
+!ex A toy is a cone on top of a hemisphere, both of radius 3 cm. The cone is 4 cm tall. Find the volume, in terms of π.
+Hemisphere: half of $\frac{4}{3}\pi r^3$ :: $\frac{2}{3}\pi \times 27 = 18\pi$
+Cone :: $\frac{1}{3}\pi \times 9 \times 4 = 12\pi$
+Add :: $30\pi$
+= $30\pi$ cm³
+!end
+!ex A frustum is made by cutting a cone of height 12 cm and radius 6 cm, removing the top cone of height 4 cm and radius 2 cm. Find the frustum's volume in terms of π.
+Large cone :: $\frac{1}{3}\pi \times 36 \times 12 = 144\pi$
+Small cone removed :: $\frac{1}{3}\pi \times 4 \times 4 = \frac{16}{3}\pi$
+Subtract :: $144\pi - \frac{16}{3}\pi = \frac{416}{3}\pi$
+= $\frac{416}{3}\pi \approx 435.6$ cm³
+!end
+!def Frustum | The part of a cone (or pyramid) left when the top is cut off parallel to the base.
+## Surface area of compound solids
+Only count the surfaces you can **see**. Where two parts are joined, the joining face is hidden and is not part of the surface.
+!ex The toy above: find its surface area in terms of π.
+Hemisphere's curved surface (half of $4\pi r^2$) :: $2\pi \times 9 = 18\pi$
+Cone: slant height $\sqrt{9 + 16} = 5$; curved surface :: $\pi \times 3 \times 5 = 15\pi$
+The circle where they join is hidden. Add :: $33\pi$
+= $33\pi$ cm²
+!end
+>>>
+F: $\text{segment} = \text{sector} - \text{triangle}$ :: Area of a segment
+F: $\text{hemisphere: } V = \tfrac{2}{3}\pi r^3,\ \text{curved } S = 2\pi r^2$ :: Half a sphere
+W: Find any missing lengths before multiplying.
+W: Hidden joining faces are not part of the surface area.
+W: A segment is sector minus triangle, not sector minus a radius.
+W: Keep full accuracy in each part and round only the final answer.
+M: Compound area or volume :: Each part found separately, then added or subtracted correctly
+C: [1] A shape is a 10 by 6 rectangle with a 2 by 3 rectangle cut out. Its area is | 48 | *54 | 60 | 66 | 60 − 6 = 54.
+C: [1] The area of a segment equals | sector + triangle | *sector − triangle | circle − sector | triangle − sector | The triangle is part of the sector.
+C: [1] A solid hemisphere of radius r has total surface area | 2πr² | 4πr² | *3πr² | πr² | Curved 2πr² plus the flat circle πr².
+C: [1] A cylinder sits on a cube. The surface area does not include | the top of the cylinder | *the circle where they touch (twice) | the cube's sides | the curved surface | Joined faces are hidden.
+C: [1] A frustum's volume is | the small cone | *the big cone minus the small cone | the big cone plus the small cone | half the big cone | The top cone is removed.
+N: [2] A rectangle 12 cm by 8 cm has a square of side 3 cm cut from a corner. Find the remaining area in cm². => 87 {96-9} | M1 96 − 9 | A1 87
+N: [3] A square of side 8 cm contains a circle of diameter 8 cm. Find the area outside the circle, to 3 s.f., in cm². => 13.7 {64-pi*16} | M1 64 − 16π | A1 13.7
+N: [3] A quarter-circle of radius 4 cm is cut from a 4 cm square. Find the remaining area, to 3 s.f., in cm². => 3.43 {16-4*pi} | M1 16 − 4π | A1 3.43
+N: [3] A solid is a cylinder of radius 2 cm and height 5 cm with a hemisphere of radius 2 cm on top. Find its volume to 3 s.f., in cm³. => 79.6 {pi*4*5+2/3*pi*8} | M1 20π + 16π/3 | A1 79.6
+N: [3] Find the area of the segment cut off by a chord that subtends 90° at the centre of a circle of radius 10 cm, to 3 s.f., in cm². => 28.5 {25*pi-50} | M1 sector 25π | M1 triangle 50 | A1 28.5
+N: [3] A cone of height 9 cm and radius 6 cm has the top 3 cm (radius 2 cm) cut off. Find the volume of the frustum to 3 s.f., in cm³. => 327 {pi/3*(36*9-4*3)} | M1 large 108π | M1 small 4π | A1 104π = 327

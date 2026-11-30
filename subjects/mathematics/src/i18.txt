@@ -1,0 +1,185 @@
+== mi-5-1
+S: Before you can measure anything you need its units. This lecture covers the metric units of length, mass, capacity, area and volume, and how to convert between them, including the trap of square and cubic units.
+<<<
+## The metric units
+|Quantity|Units|Conversions|
+|length|mm, cm, m, km|10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km|
+|mass|mg, g, kg, t (tonne)|1000 mg = 1 g, 1000 g = 1 kg, 1000 kg = 1 t|
+|capacity|ml, cl, l|1000 ml = 1 l, 100 cl = 1 l|
+!key Going to a **smaller** unit, the number gets **bigger**: **multiply**. Going to a **bigger** unit, the number gets **smaller**: **divide**.
+!ex Change 3.4 km into cm.
+km to m: multiply by 1000 :: $3.4 \times 1000 = 3400$ m
+m to cm: multiply by 100 :: $3400 \times 100 = 340\,000$ cm
+= 340 000 cm
+!end
+## Area units: the square trap
+A square 1 cm by 1 cm is also 10 mm by 10 mm. So its area is $1 \text{ cm}^2 = 10 \times 10 = 100 \text{ mm}^2$, not 10 mm².
+!key **Square the length conversion for areas.** $1 \text{ cm}^2 = 100 \text{ mm}^2$, $1 \text{ m}^2 = 100^2 = 10\,000 \text{ cm}^2$, $1 \text{ km}^2 = 1\,000\,000 \text{ m}^2$.
+!plot 1 cm² is a 10 by 10 grid of 1 mm squares: 100 of them. | noaxes | win 0 10 0 10 | square | poly 0 0 10 0 10 10 0 10 c0 | seg 1 0 1 10 | seg 2 0 2 10 | seg 3 0 3 10 | seg 4 0 4 10 | seg 5 0 5 10 | seg 6 0 6 10 | seg 7 0 7 10 | seg 8 0 8 10 | seg 9 0 9 10 | seg 0 1 10 1 | seg 0 2 10 2 | seg 0 3 10 3 | seg 0 4 10 4 | seg 0 5 10 5 | seg 0 6 10 6 | seg 0 7 10 7 | seg 0 8 10 8 | seg 0 9 10 9
+!ex Change 3.5 m² into cm².
+1 m = 100 cm, so 1 m² = :: $100^2 = 10\,000$ cm²
+Multiply :: $3.5 \times 10\,000 = 35\,000$
+= 35 000 cm²
+!end
+## Volume units: the cube trap
+!key **Cube the length conversion for volumes.** $1 \text{ cm}^3 = 10^3 = 1000 \text{ mm}^3$, $1 \text{ m}^3 = 100^3 = 1\,000\,000 \text{ cm}^3$.
+!ex Change 2 500 000 cm³ into m³.
+1 m³ = 1 000 000 cm³. Going to a bigger unit, divide :: $2\,500\,000 \div 1\,000\,000$
+= 2.5 m³
+!end
+## Volume and capacity
+Capacity (how much liquid a container holds) and volume are linked:
+!key $1 \text{ cm}^3 = 1 \text{ ml}$, and $1000 \text{ cm}^3 = 1 \text{ litre}$, and $1 \text{ m}^3 = 1000 \text{ litres}$.
+!ex A tank is a cuboid 80 cm by 50 cm by 40 cm. How many litres does it hold?
+Volume :: $80 \times 50 \times 40 = 160\,000$ cm³
+1000 cm³ = 1 litre :: $160\,000 \div 1000 = 160$
+= 160 litres
+!end
+!warn Change all lengths to the **same unit** before you multiply. A box 2 m by 50 cm by 30 cm must be written as 200 cm × 50 cm × 30 cm (or 2 m × 0.5 m × 0.3 m).
+>>>
+F: $1 \text{ m}^2 = 10\,000 \text{ cm}^2$ :: Square the length conversion
+F: $1 \text{ m}^3 = 1\,000\,000 \text{ cm}^3$ :: Cube the length conversion
+F: $1000 \text{ cm}^3 = 1 \text{ litre}$ :: Volume and capacity
+W: 1 cm² = 100 mm², not 10 mm².
+W: 1 m³ = 1 000 000 cm³, not 100 cm³.
+W: To a smaller unit multiply; to a bigger unit divide.
+W: Change all lengths to the same unit before calculating.
+M: Convert :: The correct factor (squared or cubed where needed) and the answer with units
+C: [1] How many mm² are in 1 cm²? | 10 | *100 | 1000 | 1 | 10 × 10.
+C: [1] 4500 g is | 45 kg | *4.5 kg | 0.45 kg | 450 kg | Divide by 1000.
+C: [1] How many cm³ are in 1 m³? | 100 | 10 000 | *1 000 000 | 1000 | 100³.
+C: [1] A container of 2500 cm³ holds | 25 l | *2.5 l | 250 l | 0.25 l | 1000 cm³ = 1 l.
+C: [1] 0.6 km is | 60 m | *600 m | 6000 m | 6 m | Multiply by 1000.
+N: [1] Change 7.2 m into cm. => 720 {7.2*100} | A1 720
+N: [2] Change 4 m² into cm². => 40000 {4*10000} | M1 1 m² = 10 000 cm² | A1 40 000
+N: [2] Change 3600 mm² into cm². => 36 {3600/100} | M1 ÷ 100 | A1 36
+N: [2] Change 0.002 m³ into cm³. => 2000 {0.002*1000000} | M1 × 1 000 000 | A1 2000
+N: [2] A box measures 40 cm by 25 cm by 20 cm. How many litres does it hold? => 20 {40*25*20/1000} | M1 20 000 cm³ | A1 20 l
+N: [1] Change 3.75 litres into ml. => 3750 {3.75*1000} | A1 3750
+
+== mi-5-2
+S: Perimeter is the distance around a shape; area is the space inside it. This lecture gives the area formulas for rectangles, triangles, parallelograms and trapeziums, explains where each one comes from, and shows how to choose the right lengths.
+<<<
+## Perimeter
+!def Perimeter | The total length of the boundary of a shape. Add up the lengths of all the sides.
+!warn Check that every side has a length. On an L-shape, some sides are not labelled: work them out from the others before adding.
+## The four area formulas
+|Shape|Area|
+|rectangle|$A = lw$|
+|triangle|$A = \frac{1}{2}bh$|
+|parallelogram|$A = bh$|
+|trapezium|$A = \frac{1}{2}(a + b)h$|
+!key In every formula, $h$ is the **perpendicular height**: measured at **right angles** to the base, not along a slanting side.
+!plot A triangle is half of a rectangle with the same base and height. | noaxes | win 0 8 0 5 | poly 0.5 0.5 7.5 0.5 7.5 4.5 0.5 4.5 c3 dash | poly 0.5 0.5 7.5 0.5 3.5 4.5 fill | dseg 3.5 0.5 3.5 4.5 | right 3.5 4.5 3.5 0.5 7.5 0.5 | lab 4 0.1 base b | lab 3.15 2.5 h
+## Why the formulas work
+- **Triangle:** two copies of any triangle fit together to make a parallelogram, so a triangle is half of $bh$.
+- **Parallelogram:** cut a triangle off one end and slide it to the other end; you get a rectangle $b$ by $h$.
+- **Trapezium:** the average of the two parallel sides, $\frac{a + b}{2}$, times the height between them.
+!ex Find the area of a trapezium with parallel sides 6 cm and 10 cm, 4 cm apart.
+Add the parallel sides :: $6 + 10 = 16$
+Halve :: $8$
+Multiply by the height :: $8 \times 4 = 32$
+= 32 cm²
+!end
+!ex A triangle has base 9 cm and perpendicular height 5 cm. Its slanting side is 6 cm. Find its area.
+Use the base and the **perpendicular** height. The 6 cm side is a distraction :: $\frac{1}{2} \times 9 \times 5$
+= 22.5 cm²
+!end
+## Working backwards
+!ex A rectangle has area 54 cm² and length 9 cm. Find its width.
+$A = lw$, so :: $54 = 9w$
+Divide :: $w = 6$
+= 6 cm
+!end
+!ex A triangle has area 30 cm² and base 12 cm. Find its height.
+$30 = \frac{1}{2} \times 12 \times h$ :: $30 = 6h$
+= $h = 5$ cm
+!end
+!exam Write the formula, then the numbers, then the answer **with square units** (cm², m²). Area answers without square units can lose a mark.
+>>>
+F: $A = lw$ :: Rectangle
+F: $A = \tfrac{1}{2}bh$ :: Triangle (perpendicular height)
+F: $A = bh$ :: Parallelogram
+F: $A = \tfrac{1}{2}(a + b)h$ :: Trapezium (a, b are the parallel sides)
+W: Use the perpendicular height, never a slanting side.
+W: In a triangle remember the ½.
+W: Area is in square units; perimeter is in ordinary units.
+W: In a trapezium, a and b are the two parallel sides.
+M: Area :: The correct formula with the perpendicular height, then the answer with square units
+C: [1] What is the area of a triangle with base 10 cm and height 7 cm? | 70 cm² | *35 cm² | 17 cm² | 34 cm² | ½ × 10 × 7.
+C: [1] A parallelogram has base 8 cm, slant side 5 cm and perpendicular height 4 cm. Its area is | 40 cm² | *32 cm² | 20 cm² | 16 cm² | base × perpendicular height.
+C: [1] A trapezium has parallel sides 5 and 9 and height 6. Its area is | 84 | *42 | 270 | 20 | ½(5 + 9) × 6.
+C: [1] A square has perimeter 36 cm. Its area is | 36 cm² | 144 cm² | *81 cm² | 18 cm² | Side 9, area 81.
+C: [1] Area is measured in | cm | *cm² | cm³ | litres | Square units.
+N: [1] Find the area of a rectangle 7.5 cm by 4 cm in cm². => 30 {7.5*4} | A1 30
+N: [2] Find the area of a trapezium with parallel sides 8 cm and 14 cm and height 5 cm, in cm². => 55 {0.5*(8+14)*5} | M1 ½(8 + 14) × 5 | A1 55
+N: [2] A triangle has area 42 cm² and base 12 cm. Find its perpendicular height in cm. => 7 {42*2/12} | M1 42 = ½ × 12 × h | A1 7
+N: [2] A parallelogram has area 63 cm² and height 7 cm. Find its base in cm. => 9 {63/7} | A1 9
+N: [2] A rectangle has perimeter 30 cm and length 9 cm. Find its area in cm². => 54 {9*6} | M1 width 6 | A1 54
+N: [3] A trapezium has area 60 cm², height 6 cm and one parallel side 7 cm. Find the other parallel side in cm. => 13 {20-7} | M1 ½(7 + b) × 6 = 60 | A1 b = 13
+
+== mi-5-3
+S: Circles need π, the number that links the distance around a circle to the distance across it. This lecture covers the circumference and area of a circle, then arcs and sectors as fractions of a whole circle.
+<<<
+## π
+For every circle, the circumference divided by the diameter gives the same number, $\pi = 3.14159...$
+!key $C = \pi d = 2\pi r$ and $A = \pi r^2$.
+!warn The area formula uses the **radius**. If you are given the diameter, halve it first.
+!ex A circle has diameter 10 cm. Find its circumference and its area, to 3 significant figures.
+Circumference :: $\pi \times 10 = 31.4159...$, so 31.4 cm
+Radius :: $10 \div 2 = 5$ cm
+Area :: $\pi \times 5^2 = 25\pi = 78.539...$, so 78.5 cm²
+= 31.4 cm and 78.5 cm²
+!end
+!exam "Give your answer in terms of π" means leave π in the answer: $25\pi$ cm². Do not multiply it out.
+## Working backwards
+!ex A circle has area 50 cm². Find its radius.
+$\pi r^2 = 50$ :: $r^2 = 50 \div \pi = 15.915...$
+Square root :: $r = 3.989...$
+= 3.99 cm
+!end
+## Semicircles and quarter circles
+A semicircle is half a circle. Its **perimeter** is half the circumference **plus the diameter** (the straight edge).
+!ex Find the perimeter of a semicircle of diameter 12 cm.
+Curved part: half the circumference :: $\frac{1}{2} \times \pi \times 12 = 18.849...$
+Add the straight edge :: $18.849 + 12 = 30.849...$
+= 30.8 cm
+!end
+!warn Forgetting the straight edge is the most common mistake.
+## Arcs and sectors
+A sector with angle $\theta$ is the fraction $\frac{\theta}{360}$ of the whole circle. So the arc is that fraction of the circumference, and the sector area is that fraction of the area.
+$$\text{arc length} = \frac{\theta}{360} \times 2\pi r \qquad \text{sector area} = \frac{\theta}{360} \times \pi r^2$$
+!ex A sector has radius 6 cm and angle 80°. Find the arc length and the area.
+Fraction of the circle :: $\frac{80}{360} = \frac{2}{9}$
+Arc :: $\frac{2}{9} \times 2\pi \times 6 = 8.377...$ cm
+Area :: $\frac{2}{9} \times \pi \times 36 = 25.13...$ cm²
+= 8.38 cm and 25.1 cm²
+!end
+!ex A sector has radius 10 cm and arc length 15 cm. Find its angle.
+$\frac{\theta}{360} \times 2\pi \times 10 = 15$ :: $\frac{\theta}{360} = \frac{15}{20\pi} = 0.2387$
+Multiply by 360 :: $\theta = 85.9°$
+= 85.9°
+!end
+!key The **perimeter of a sector** is the arc **plus two radii**.
+>>>
+F: $C = 2\pi r = \pi d$ :: Circumference
+F: $A = \pi r^2$ :: Area of a circle
+F: $\text{arc} = \frac{\theta}{360} \times 2\pi r$ :: Arc length
+F: $\text{sector} = \frac{\theta}{360} \times \pi r^2$ :: Sector area
+W: Use the radius in πr². Halve a diameter first.
+W: The perimeter of a semicircle or sector includes the straight edges.
+W: "In terms of π" means keep π in the answer.
+W: Square only the radius: π × 5² = 25π, not (5π)².
+M: Circle calculation :: The formula with the correct radius, then the answer to 3 s.f. with units
+M: Sector :: The fraction θ/360 shown, times the circumference or area
+C: [1] The circumference of a circle with radius 4 cm is | 16π cm | *8π cm | 4π cm | 2π cm | 2 × π × 4.
+C: [1] The area of a circle with diameter 6 cm is | 36π cm² | *9π cm² | 6π cm² | 12π cm² | Radius 3, area 9π.
+C: [1] A sector with angle 90° is what fraction of the circle? | ½ | *¼ | ⅓ | ⅛ | 90/360.
+C: [1] The perimeter of a sector is | arc only | *arc plus two radii | arc plus diameter | 2πr | Two straight edges.
+C: [1] A circle has circumference 10π cm. Its radius is | 10 cm | *5 cm | 2.5 cm | √10 cm | 2πr = 10π.
+N: [2] Find the area of a circle of radius 7 cm, correct to 3 significant figures. => 154 {pi*49} | M1 π × 49 | A1 153.93... = 154
+N: [2] Find the circumference of a circle of diameter 15 cm, correct to 3 significant figures. => 47.1 {pi*15} | M1 π × 15 | A1 47.1
+N: [3] Find the perimeter of a semicircle of radius 5 cm, correct to 3 significant figures. => 25.7 {pi*5+10} | M1 half circumference 5π = 15.71 | M1 add 10 | A1 25.7
+N: [3] Find the area of a sector of radius 9 cm and angle 40°, correct to 3 significant figures. => 28.3 {40/360*pi*81} | M1 40/360 × π × 81 | A1 28.27 = 28.3
+N: [3] Find the arc length of a sector of radius 12 cm and angle 150°, correct to 3 significant figures. => 31.4 {150/360*2*pi*12} | M1 150/360 × 24π | A1 31.4
+N: [3] A circle has area 100 cm². Find its radius, correct to 3 significant figures. => 5.64 {sqrt(100/pi)} | M1 r² = 100/π | A1 5.64

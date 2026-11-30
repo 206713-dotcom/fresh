@@ -1,0 +1,317 @@
+== ma-2-1
+S: A logarithm answers the question "what power?". This lecture defines logarithms, proves and uses the three laws of logs, changes base, and solves equations where the unknown sits in the power, like 3^x = 20.
+<<<
+## What a logarithm is
+!def Logarithm | $\log_a b = c$ means $a^c = b$. The log is the **power** you raise the base $a$ to, to get $b$.
+!analogy A log is a "how many times?" counter. $\log_2 8$ asks "how many 2s do I multiply to make 8?" Answer: 3.
+|Index form|Log form|
+|$2^3 = 8$|$\log_2 8 = 3$|
+|$10^2 = 100$|$\log_{10} 100 = 2$|
+|$5^0 = 1$|$\log_5 1 = 0$|
+|$9^{1/2} = 3$|$\log_9 3 = \frac{1}{2}$|
+!key Two facts for every base: $\log_a a = 1$ and $\log_a 1 = 0$. You can only take logs of **positive** numbers.
+## The laws of logarithms
+$$\log_a (xy) = \log_a x + \log_a y \qquad \log_a \frac{x}{y} = \log_a x - \log_a y \qquad \log_a x^k = k\log_a x$$
+!note These come straight from the index laws: multiplying powers means adding indices, so logs of a product add.
+!ex Write $2\log 3 + \log 4 - \log 6$ as a single logarithm.
+Power law :: $2\log 3 = \log 9$
+Product :: $\log 9 + \log 4 = \log 36$
+Quotient :: $\log 36 - \log 6 = \log 6$
+= $\log 6$
+!end
+!warn $\log(x + y)$ is **not** $\log x + \log y$. The product law is about multiplying, not adding.
+## Solving equations with the unknown in the power
+!key Take logs of both sides, then bring the power down with $\log x^k = k\log x$.
+!ex Solve $3^x = 20$, to 3 s.f.
+Take logs :: $\log 3^x = \log 20$
+Power law :: $x\log 3 = \log 20$
+Divide :: $x = \frac{\log 20}{\log 3} = \frac{1.3010}{0.4771}$
+= $x = 2.73$
+!end
+!ex Solve $5^{2x - 1} = 3^{x + 2}$, to 3 s.f.
+Logs :: $(2x - 1)\log 5 = (x + 2)\log 3$
+Expand :: $2x\log 5 - \log 5 = x\log 3 + 2\log 3$
+Collect $x$ :: $x(2\log 5 - \log 3) = 2\log 3 + \log 5$
+Calculate :: $x = \frac{1.6532}{0.9208}$
+= $x = 1.80$
+!end
+!ex Solve $\log_2 x + \log_2 (x - 2) = 3$.
+Product law :: $\log_2 [x(x - 2)] = 3$
+Index form :: $x(x - 2) = 2^3 = 8$
+Quadratic :: $x^2 - 2x - 8 = 0$, so $(x - 4)(x + 2) = 0$
+Reject $x = -2$ (log of a negative) :: $x = 4$
+= $x = 4$
+!end
+## Disguised quadratics
+!ex Solve $4^x - 6(2^x) + 8 = 0$.
+Let $u = 2^x$, so $4^x = u^2$ :: $u^2 - 6u + 8 = 0$
+Factorise :: $(u - 2)(u - 4) = 0$
+Back to $x$ :: $2^x = 2$ or $2^x = 4$
+= $x = 1$ or $x = 2$
+!end
+## Change of base
+$$\log_a b = \frac{\log_c b}{\log_c a}$$
+!tip Use this with $c = 10$ or $c = e$ to work out any log on a calculator: $\log_3 20 = \frac{\log 20}{\log 3}$.
+>>>
+F: $\log_a b = c \iff a^c = b$ :: Definition
+F: $\log(xy) = \log x + \log y$ :: Product law
+F: $\log\frac{x}{y} = \log x - \log y$ :: Quotient law
+F: $\log x^k = k\log x$ :: Power law
+F: $\log_a b = \frac{\log b}{\log a}$ :: Change of base
+W: log(x + y) is not log x + log y.
+W: Reject solutions that need the log of zero or a negative.
+W: Bring the power down before dividing.
+W: 4^x = (2^x)², not 2(2^x).
+M: Exponential equation :: Logs taken, power law, solved to required accuracy
+M: Log equation :: Combined to one log, index form, invalid roots rejected
+C: [1] $\log_2 32$ is | 16 | *5 | 6 | 64 | 2⁵ = 32.
+C: [1] $\log_a 1$ equals | 1 | a | *0 | undefined | a⁰ = 1.
+C: [1] $\log 5 + \log 4$ equals | log 9 | *log 20 | log 1.25 | 20 | Product law.
+C: [1] $3\log 2$ equals | log 6 | *log 8 | log 5 | log 9 | log 2³.
+C: [1] The solution of $2^x = 10$ is | 5 | *log 10 ÷ log 2 | log 2 ÷ log 10 | 10 ÷ 2 | Take logs.
+N: [2] Find $\log_3 81$. => 4 | A1 3⁴ = 81
+N: [3] Solve $2^x = 15$, to 3 s.f. => 3.91 {log(15)/log(2)} | A1 log 15 ÷ log 2
+N: [3] Solve $\log_3 (2x + 1) = 2$. => 4 | A1 2x + 1 = 9
+N: [3] Solve $\log x + \log (x + 3) = 1$ (base 10). => 2 | M1 x² + 3x − 10 = 0 | A1 2 (reject −5)
+N: [3] Solve $9^x - 4(3^x) + 3 = 0$. Give the non-zero solution. => 1 | M1 (u − 1)(u − 3) = 0 | A1 1
+N: [3] Solve $3^{x+1} = 7$, to 3 s.f. => 0.771 {log(7)/log(3)-1} | A1 x + 1 = 1.771
+
+== ma-2-2
+S: The number e (about 2.718) is the most natural base for growth and decay, and ln is its logarithm. This lecture covers e^x and ln x, solving equations with them, and the key exam skill of turning curves like y = ax^n or y = ab^x into straight lines using logs.
+<<<
+## The number e and ln
+!def e | $e \approx 2.71828$, the base for which the gradient of $y = e^x$ at every point equals its own height.
+!def Natural log | $\ln x = \log_e x$. So $\ln x$ and $e^x$ undo each other: $\ln(e^x) = x$ and $e^{\ln x} = x$.
+!plot y = eˣ and y = ln x are reflections of each other in y = x. | win -3 5 -3 5 | square | f exp(x) c0 | f ln(x) from 0.02 to 5 c1 | f x dash | pt 0 1 (0, 1) | pt 1 0 (1, 0)
+!key $e^x > 0$ always. $\ln x$ exists only for $x > 0$. $e^0 = 1$ and $\ln 1 = 0$.
+## Solving equations
+!ex Solve $e^{2x} = 7$, to 3 s.f.
+Take ln :: $2x = \ln 7$
+= $x = \frac{\ln 7}{2} = 0.973$
+!end
+!ex Solve $\ln(3x - 1) = 2$, to 3 s.f.
+Undo ln with $e$ :: $3x - 1 = e^2$
+= $x = \frac{e^2 + 1}{3} = 2.80$
+!end
+!ex Solve $e^{2x} - 5e^x + 6 = 0$.
+Let $u = e^x$ :: $u^2 - 5u + 6 = 0$
+Factorise :: $u = 2$ or $u = 3$
+= $x = \ln 2$ or $x = \ln 3$
+!end
+## Growth and decay
+!ex The mass of a substance is $m = 50e^{-0.2t}$ grams. Find when it falls to 10 g.
+Set up :: $10 = 50e^{-0.2t}$, so $e^{-0.2t} = 0.2$
+Take ln :: $-0.2t = \ln 0.2$
+= $t = 8.05$
+!end
+## Straight-line form
+!key To test a model, take logs to make a straight line $Y = mX + c$, then read the gradient and intercept from the graph.
+|Model|Take logs|Plot|Gradient|Intercept|
+|$y = ax^n$|$\ln y = n\ln x + \ln a$|$\ln y$ against $\ln x$|$n$|$\ln a$|
+|$y = ab^x$|$\ln y = x\ln b + \ln a$|$\ln y$ against $x$|$\ln b$|$\ln a$|
+!ex A graph of $\ln y$ against $x$ is a straight line through $(0, 1.2)$ and $(4, 2.0)$. Find $a$ and $b$ in $y = ab^x$.
+Gradient :: $\frac{2.0 - 1.2}{4} = 0.2 = \ln b$
+Intercept :: $1.2 = \ln a$
+= $b = e^{0.2} = 1.22$ and $a = e^{1.2} = 3.32$
+!end
+!warn Decide what goes on each axis first. $y = ax^n$ needs logs on **both** axes; $y = ab^x$ needs a log only on the $y$ axis.
+>>>
+F: $\ln(e^x) = x,\ e^{\ln x} = x$ :: ln and e undo each other
+F: $y = ax^n \Rightarrow \ln y = n\ln x + \ln a$ :: Power model
+F: $y = ab^x \Rightarrow \ln y = x\ln b + \ln a$ :: Exponential model
+W: ln x only exists for x > 0.
+W: eˣ is never zero or negative: reject e^x = −2.
+W: The intercept is ln a, so a = e^intercept.
+M: Exponential equation :: ln taken correctly, solved
+M: Straight-line form :: Correct log form, gradient and intercept, constants found
+C: [1] $\ln e^5$ equals | e⁵ | *5 | ln 5 | 1 | They cancel.
+C: [1] $e^{\ln 3}$ equals | e³ | *3 | ln 3 | 1 | They cancel.
+C: [1] $\ln 1$ equals | 1 | e | *0 | undefined | e⁰ = 1.
+C: [1] For $y = ax^n$, plot | y against x | ln y against x | *ln y against ln x | y against ln x | Logs on both.
+C: [1] $e^x = -3$ has | one solution | *no solutions | x = ln 3 | x = −ln 3 | eˣ > 0.
+N: [2] Solve $e^x = 12$, to 3 s.f. => 2.48 {ln(12)} | A1 ln 12
+N: [3] Solve $\ln(2x + 1) = 3$, to 3 s.f. => 9.54 {(exp(3)-1)/2} | A1 (e³ − 1)/2
+N: [3] Solve $e^{3x - 1} = 5$, to 3 s.f. => 0.870 ~ 0.87 {(ln(5)+1)/3} | A1 (ln 5 + 1)/3
+N: [3] $m = 80e^{-0.1t}$. Find $t$ when $m = 20$, to 3 s.f. => 13.9 {10*ln(4)} | A1 10 ln 4
+N: [3] ln y against x is a line with gradient 0.5 and intercept 1. Find $b$ in $y = ab^x$, to 3 s.f. => 1.65 {exp(0.5)} | A1 e^0.5
+N: [3] ln y against ln x has gradient 3 and intercept 0.693. Find $a$ in $y = ax^n$, to 2 s.f. => 2 {exp(0.693)} | A1 e^0.693
+
+== ma-3-1
+S: Three new trigonometric functions are simply the reciprocals of sin, cos and tan. This lecture defines sec, cosec and cot, sketches their graphs, and uses two new Pythagorean identities to prove results and solve equations.
+<<<
+## The reciprocal functions
+$$\sec\theta = \frac{1}{\cos\theta} \qquad \operatorname{cosec}\theta = \frac{1}{\sin\theta} \qquad \cot\theta = \frac{1}{\tan\theta} = \frac{\cos\theta}{\sin\theta}$$
+!tip Look at the **third letter**: se**c** goes with **c**os, co**s**ec goes with **s**in, co**t** goes with **t**an.
+!plot y = sec x has asymptotes where cos x = 0 and is never between −1 and 1. | win -200 380 -5 5 | f 1/cos(x*pi/180) c0 | f cos(x*pi/180) dash c1 | vline 90 | vline 270 | vline -90 | xl x (degrees) | h 260
+!key $\sec\theta$ and $\operatorname{cosec}\theta$ are always $\ge 1$ or $\le -1$. They are undefined where cos or sin is zero.
+## The new identities
+Start from $\sin^2\theta + \cos^2\theta = 1$.
+- Divide by $\cos^2\theta$: $\tan^2\theta + 1 = \sec^2\theta$
+- Divide by $\sin^2\theta$: $1 + \cot^2\theta = \operatorname{cosec}^2\theta$
+$$1 + \tan^2\theta = \sec^2\theta \qquad 1 + \cot^2\theta = \operatorname{cosec}^2\theta$$
+## Solving equations
+!ex Solve $\sec\theta = 2$ for $0° \le \theta \le 360°$.
+Flip :: $\cos\theta = \frac{1}{2}$
+= $\theta = 60°$ or $300°$
+!end
+!ex Solve $2\tan^2\theta + \sec\theta = 1$ for $0° \le \theta \le 360°$.
+Replace $\tan^2\theta$ by $\sec^2\theta - 1$ :: $2\sec^2\theta - 2 + \sec\theta = 1$
+Quadratic in $\sec\theta$ :: $2\sec^2\theta + \sec\theta - 3 = 0$
+Factorise :: $(2\sec\theta + 3)(\sec\theta - 1) = 0$
+$\sec\theta = 1$ :: $\cos\theta = 1$, so $\theta = 0°, 360°$
+$\sec\theta = -1.5$ :: $\cos\theta = -\frac{2}{3}$, so $\theta = 131.8°, 228.2°$
+= $\theta = 0°, 131.8°, 228.2°, 360°$
+!end
+!key With a mix of functions, use an identity so the whole equation is in **one** function, then solve it like a quadratic.
+## Proving identities
+!ex Prove that $\dfrac{1}{1 - \sin\theta} + \dfrac{1}{1 + \sin\theta} \equiv 2\sec^2\theta$.
+Common denominator :: $\frac{(1 + \sin\theta) + (1 - \sin\theta)}{1 - \sin^2\theta}$
+Simplify :: $\frac{2}{\cos^2\theta}$
+= $2\sec^2\theta$ ✓
+!end
+!tip Start from the more complicated side, write everything in sin and cos, and aim at the other side.
+>>>
+F: $\sec\theta = \frac{1}{\cos\theta},\ \operatorname{cosec}\theta = \frac{1}{\sin\theta},\ \cot\theta = \frac{1}{\tan\theta}$ :: Definitions
+F: $1 + \tan^2\theta = \sec^2\theta$ :: Identity
+F: $1 + \cot^2\theta = \operatorname{cosec}^2\theta$ :: Identity
+W: sec is 1/cos, not cos⁻¹.
+W: Check the third letter to match the function.
+W: Use an identity to get one function only.
+M: Reciprocal equation :: Identity used, quadratic solved, all angles in range
+M: Proof :: Clear steps from one side to the other
+C: [1] $\sec 60°$ equals | ½ | *2 | √3 | 1 | 1/cos 60°.
+C: [1] $\operatorname{cosec}\theta$ is | 1/cos θ | *1/sin θ | 1/tan θ | sin⁻¹θ | Third letter s.
+C: [1] $1 + \tan^2\theta$ equals | cos²θ | *sec²θ | cosec²θ | 1 | Divide by cos².
+C: [1] $\cot 45°$ equals | 0 | *1 | √2 | undefined | 1/tan 45°.
+C: [1] The range of $\sec\theta$ excludes | values above 1 | *values between −1 and 1 | negative values | 1 | |sec θ| ≥ 1.
+N: [2] Find $\operatorname{cosec} 30°$. => 2 | A1 1/0.5
+N: [3] Solve $\sec\theta = 3$ for $0° \le \theta \le 90°$, to 1 d.p. => 70.5 {acos(1/3)*180/pi} | A1 cos⁻¹(⅓)
+N: [3] $\tan\theta = 2$. Find $\sec^2\theta$. => 5 | A1 1 + 4
+N: [3] Solve $\cot\theta = 0.5$ for $0° \le \theta \le 90°$, to 1 d.p. => 63.4 {atan(2)*180/pi} | A1 tan θ = 2
+N: [3] $\cot\theta = 3$. Find $\operatorname{cosec}^2\theta$. => 10 | A1 1 + 9
+N: [3] Solve $\operatorname{cosec}\theta = 4$ for $90° \le \theta \le 180°$, to 1 d.p. => 165.5 {180-asin(0.25)*180/pi} | A1 180 − 14.48
+
+== ma-3-2
+S: The compound angle formulae expand expressions like sin(A + B), which is not sin A + sin B. This lecture gives the six formulae, the double angle formulae that follow from them, and how to use both for exact values, identities and equations.
+<<<
+## Compound angle formulae
+$$\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$$
+$$\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$$
+$$\tan(A \pm B) = \frac{\tan A \pm \tan B}{1 \mp \tan A\tan B}$$
+!warn $\sin(A + B) \ne \sin A + \sin B$. Try $A = B = 45°$: the left is 1, the right is $\sqrt{2}$.
+!key In the **cos** formula the sign **flips**: $\cos(A + B)$ has a minus in the middle.
+!ex Find the exact value of $\sin 75°$.
+Split :: $\sin(45° + 30°) = \sin 45°\cos 30° + \cos 45°\sin 30°$
+Exact values :: $\frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2} + \frac{\sqrt{2}}{2}\cdot\frac{1}{2}$
+= $\dfrac{\sqrt{6} + \sqrt{2}}{4}$
+!end
+## Double angle formulae
+Put $B = A$:
+$$\sin 2A = 2\sin A\cos A$$
+$$\cos 2A = \cos^2 A - \sin^2 A = 2\cos^2 A - 1 = 1 - 2\sin^2 A$$
+$$\tan 2A = \frac{2\tan A}{1 - \tan^2 A}$$
+!tip Pick the version of $\cos 2A$ that matches the rest of the equation: all in $\cos$, or all in $\sin$.
+!ex $\sin A = \frac{3}{5}$ with $A$ acute. Find $\sin 2A$ and $\cos 2A$.
+Find $\cos A$ (3-4-5 triangle) :: $\cos A = \frac{4}{5}$
+$\sin 2A$ :: $2 \cdot \frac{3}{5}\cdot\frac{4}{5} = \frac{24}{25}$
+$\cos 2A$ :: $1 - 2\left(\frac{9}{25}\right) = \frac{7}{25}$
+= $\sin 2A = \frac{24}{25}$, $\cos 2A = \frac{7}{25}$
+!end
+## Solving equations
+!ex Solve $\cos 2x = \sin x$ for $0° \le x \le 360°$.
+Use the sin version :: $1 - 2\sin^2 x = \sin x$
+Quadratic :: $2\sin^2 x + \sin x - 1 = 0$
+Factorise :: $(2\sin x - 1)(\sin x + 1) = 0$
+$\sin x = \frac{1}{2}$ :: $x = 30°, 150°$
+$\sin x = -1$ :: $x = 270°$
+= $x = 30°, 150°, 270°$
+!end
+!ex Solve $\sin 2x = \cos x$ for $0° \le x \le 360°$.
+Double angle :: $2\sin x\cos x = \cos x$
+Bring to one side, factorise :: $\cos x(2\sin x - 1) = 0$
+$\cos x = 0$ :: $x = 90°, 270°$
+$\sin x = \frac{1}{2}$ :: $x = 30°, 150°$
+= $x = 30°, 90°, 150°, 270°$
+!end
+!warn Never divide by $\cos x$: you would lose the solutions where $\cos x = 0$. Factorise instead.
+>>>
+F: $\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$ :: Compound angle
+F: $\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$ :: Compound angle (sign flips)
+F: $\sin 2A = 2\sin A\cos A$ :: Double angle
+F: $\cos 2A = 2\cos^2 A - 1 = 1 - 2\sin^2 A$ :: Double angle
+F: $\tan 2A = \frac{2\tan A}{1 - \tan^2 A}$ :: Double angle
+W: sin(A + B) is not sin A + sin B.
+W: cos(A + B) has a minus sign.
+W: Do not divide by a trig function: factorise.
+W: Pick the cos 2A form that matches.
+M: Compound angle :: Formula expanded correctly with exact values
+M: Double angle equation :: Correct form chosen, factorised, all solutions in range
+C: [1] $\cos(A + B)$ equals | cos A cos B + sin A sin B | *cos A cos B − sin A sin B | sin A cos B + cos A sin B | cos A + cos B | The sign flips.
+C: [1] $\sin 2A$ equals | 2 sin A | *2 sin A cos A | sin²A − cos²A | sin A + cos A | Double angle.
+C: [1] $\cos 2A$ in terms of $\sin A$ is | 2sin²A − 1 | *1 − 2sin²A | 1 + 2sin²A | sin²A − 1 | One of three forms.
+C: [1] $\sin 30°\cos 60° + \cos 30°\sin 60°$ equals | sin 30° | sin 60° | *sin 90° | cos 90° | sin(A + B).
+C: [1] $\tan 2A$ equals | 2 tan A | *2tan A ÷ (1 − tan²A) | tan²A − 1 | 2tan A ÷ (1 + tan²A) | Double angle.
+N: [2] Find $\cos 2A$ when $\cos A = 0.6$. => -0.28 | A1 2(0.36) − 1
+N: [3] Find $\sin 2A$ when $\sin A = \frac{5}{13}$ and $A$ is acute, to 3 s.f. => 0.710 ~ 0.71 {120/169} | A1 120/169
+N: [3] Find the exact value of $\cos 15°$, to 4 s.f. => 0.9659 {cos(15*pi/180)} | A1 (√6 + √2)/4
+N: [3] $\tan A = 2$, $\tan B = 3$. Find $\tan(A + B)$. => -1 | A1 5 ÷ (1 − 6)
+N: [3] How many solutions does $\sin 2x = \cos x$ have for $0° \le x \le 360°$? => 4 | A1 30, 90, 150, 270
+N: [3] $\tan A = \frac{1}{2}$. Find $\tan 2A$, to 3 s.f. => 1.33 ~ 4/3 {4/3} | A1 1 ÷ 0.75
+
+== ma-3-3
+S: Any expression a sin θ + b cos θ can be rewritten as a single wave R sin(θ + α). This lecture shows how to find R and α, then uses the single form to solve equations and to find maximum and minimum values quickly.
+<<<
+## Why a single wave?
+Adding a sine wave and a cosine wave of the same period gives another sine wave, just taller and shifted. Writing it that way makes equations and maxima easy.
+!plot 3 sin x + 4 cos x (solid) is one wave of height 5, the same as 5 sin(x + 53.1°). | win -10 370 -6 6 | f 3*sin(x*pi/180)+4*cos(x*pi/180) c0 | f 3*sin(x*pi/180) dash c1 | f 4*cos(x*pi/180) dash c2 | hline 5 | hline -5 | xl x (degrees) | h 240
+## Finding R and α
+!key For $a\sin\theta + b\cos\theta = R\sin(\theta + \alpha)$ with $a, b > 0$: $R = \sqrt{a^2 + b^2}$ and $\tan\alpha = \frac{b}{a}$.
+!ex Write $3\sin\theta + 4\cos\theta$ as $R\sin(\theta + \alpha)$, $0° < \alpha < 90°$.
+Expand the target :: $R\sin\theta\cos\alpha + R\cos\theta\sin\alpha$
+Match :: $R\cos\alpha = 3$, $R\sin\alpha = 4$
+Square and add :: $R^2 = 9 + 16$, so $R = 5$
+Divide :: $\tan\alpha = \frac{4}{3}$, so $\alpha = 53.13°$
+= $5\sin(\theta + 53.1°)$
+!end
+!note The four forms: $R\sin(\theta \pm \alpha)$ and $R\cos(\theta \pm \alpha)$. Always expand the form you are asked for and match coefficients; the signs then sort themselves out.
+!ex Write $\sqrt{3}\cos\theta - \sin\theta$ as $R\cos(\theta + \alpha)$.
+Expand :: $R\cos\theta\cos\alpha - R\sin\theta\sin\alpha$
+Match :: $R\cos\alpha = \sqrt{3}$, $R\sin\alpha = 1$
+$R = \sqrt{3 + 1} = 2$ :: $\tan\alpha = \frac{1}{\sqrt{3}}$, so $\alpha = 30°$
+= $2\cos(\theta + 30°)$
+!end
+## Solving equations
+!ex Solve $3\sin\theta + 4\cos\theta = 2$ for $0° \le \theta \le 360°$.
+Single form :: $5\sin(\theta + 53.13°) = 2$
+So :: $\sin(\theta + 53.13°) = 0.4$
+New range :: $53.13° \le \theta + 53.13° \le 413.13°$
+Angles :: $\theta + 53.13° = 156.42°$ or $383.58°$
+= $\theta = 103.3°$ or $330.4°$
+!end
+!warn Shift the range too. $23.58°$ is the calculator answer but it is below $53.13°$, so add $360°$ to get $383.58°$.
+## Maximum and minimum values
+!key $R\sin(\theta + \alpha)$ has maximum $R$ and minimum $-R$. The maximum happens when $\theta + \alpha = 90°$.
+!ex Find the maximum value of $\dfrac{1}{8 + 3\sin\theta + 4\cos\theta}$.
+Rewrite :: $\frac{1}{8 + 5\sin(\theta + 53.13°)}$
+Biggest when the bottom is smallest :: $8 - 5 = 3$
+= Maximum $\frac{1}{3}$
+!end
+>>>
+F: $a\sin\theta + b\cos\theta = R\sin(\theta + \alpha)$ :: Single wave
+F: $R = \sqrt{a^2 + b^2},\ \tan\alpha = \frac{b}{a}$ :: Finding R and α
+W: Expand the required form and compare coefficients.
+W: Adjust the solution range by α.
+W: A fraction is largest when its denominator is smallest.
+M: R form :: R and α correct
+M: Equation :: Single form used, shifted range, all solutions
+C: [1] $5\sin\theta + 12\cos\theta$ has $R =$ | 17 | *13 | 7 | 60 | √(25 + 144).
+C: [1] The maximum of $R\sin(\theta + \alpha)$ is | 1 | α | *R | R + α | sin is at most 1.
+C: [1] For $R\sin(\theta + \alpha)$, $R\cos\alpha$ equals the coefficient of | cos θ | *sin θ | 1 | θ | Matching coefficients.
+C: [1] The minimum of $2\sin\theta + 2\cos\theta$ is | −2 | −4 | *−2√2 | 0 | R = √8.
+C: [1] If $\sin(\theta + 30°) = 1$, then θ is | 30° | *60° | 90° | 120° | θ + 30° = 90°.
+N: [2] Find $R$ for $\sin\theta + \sqrt{3}\cos\theta$. => 2 | A1 √4
+N: [3] $3\sin\theta + 4\cos\theta = R\sin(\theta + \alpha)$. Find α to 1 d.p. => 53.1 {atan(4/3)*180/pi} | A1 tan⁻¹(4/3)
+N: [3] Find the maximum value of $6\sin\theta + 8\cos\theta$. => 10 | A1 √100
+N: [3] Find the minimum value of $12 + 5\sin\theta - 12\cos\theta$. => -1 | A1 12 − 13
+N: [3] Find the maximum value of $\dfrac{10}{7 + 3\sin\theta + 4\cos\theta}$. => 5 | A1 10 ÷ 2
+N: [3] Solve $\sin\theta + \cos\theta = 1$ for $0° < \theta < 180°$. => 90 | M1 √2 sin(θ + 45°) = 1 | A1 θ + 45° = 135°

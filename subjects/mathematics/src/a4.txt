@@ -1,0 +1,216 @@
+== ma-6-1
+S: Many equations, like x³ + x − 3 = 0 or eˣ = 3 − x, cannot be solved exactly. This lecture shows how to show a root lies in an interval using a change of sign, and how to home in on it with an iterative formula.
+<<<
+## Locating a root by a change of sign
+!key If $f(x)$ is **continuous** and $f(a)$ and $f(b)$ have opposite signs, then $f(x) = 0$ has a root between $a$ and $b$.
+!plot f(x) = x³ + x − 3 changes sign between 1 and 2, so the curve must cross the axis there. | win -0.5 2.5 -4 8 | f x^3+x-3 c0 | pt 1 -1 | lab 1.22 -2.3 f(1) = −1 | pt 2 7 | lab 1.62 7.2 f(2) = 7 | opt 1.213 0 | lab 1.05 1.1 root
+!ex Show that $x^3 + x - 3 = 0$ has a root between 1 and 2.
+$f(1)$ :: $1 + 1 - 3 = -1 < 0$
+$f(2)$ :: $8 + 2 - 3 = 7 > 0$
+Conclusion :: sign change and $f$ continuous
+= There is a root between 1 and 2
+!end
+!warn Always say **"sign change"** and that $f$ is **continuous**. A function with an asymptote, like $\frac{1}{x}$, can change sign without a root.
+## Iteration
+!def Iterative formula | A rule $x_{n+1} = F(x_n)$. Start from $x_0$, feed each answer back in, and (if it converges) the values settle on a root.
+!ex Use $x_{n+1} = \sqrt[3]{3 - x_n}$ with $x_0 = 1$ to find the root of $x^3 + x - 3 = 0$ to 2 d.p.
+$x_1$ :: $\sqrt[3]{2} = 1.2599$
+$x_2$ :: $\sqrt[3]{1.7401} = 1.2027$
+$x_3$ :: $\sqrt[3]{1.7973} = 1.2159$
+$x_4$ :: $\sqrt[3]{1.7841} = 1.2129$
+$x_5$ :: $\sqrt[3]{1.7871} = 1.2136$
+= Root $\approx 1.21$
+!end
+!tip Use the ANS key: type the formula once with ANS in place of $x_n$, then keep pressing =.
+!key The formula comes from rearranging $f(x) = 0$ into $x = F(x)$. Here $x^3 = 3 - x$ gives $x = \sqrt[3]{3 - x}$. The root is where $y = x$ meets $y = F(x)$.
+## Checking the accuracy
+!ex Show the root is 1.21 to 2 d.p.
+Check the bounds :: $f(1.205) = -0.045 < 0$ and $f(1.215) = 0.0086 > 0$
+= Sign change, so the root is in $[1.205, 1.215)$, which rounds to 1.21
+!end
+!note Not every rearrangement converges. If the values run away or jump about, try a different rearrangement.
+>>>
+F: $f(a)f(b) < 0 \Rightarrow \text{root in } (a, b)$ :: Change of sign (f continuous)
+F: $x_{n+1} = F(x_n)$ :: Iteration
+W: State "sign change" and "continuous".
+W: Write enough decimal places in each iterate.
+W: To confirm a root to 2 d.p., test the bounds ±0.005.
+M: Sign change :: Both values with signs, conclusion stated
+M: Iteration :: Iterates to 4 d.p., converged answer to required accuracy
+C: [1] $f(1) = -2$ and $f(2) = 3$, f continuous. Then | no root in (1, 2) | *a root in (1, 2) | a root at 1.5 | two roots | Sign change.
+C: [1] An iterative formula is used by | solving it once | *feeding each answer back in | differentiating | drawing only | x(n+1) = F(x(n)).
+C: [1] $x = \sqrt{x + 2}$ is a rearrangement of | x² + 2 = 0 | *x² − x − 2 = 0 | x² + x − 2 = 0 | x − 2 = 0 | Square both sides.
+C: [1] To show a root is 2.37 to 2 d.p., evaluate f at | 2.37 | *2.365 and 2.375 | 2.3 and 2.4 | 2 and 3 | Bounds.
+C: [1] A sign change can fail to mean a root when | f is a polynomial | *f has an asymptote | f is increasing | the interval is small | Not continuous.
+N: [2] $f(x) = x^3 - 2x - 5$. Find $f(2)$. => -1 | A1 8 − 4 − 5
+N: [2] Same $f$. Find $f(3)$. => 16 | A1 27 − 6 − 5
+N: [3] Using $x_{n+1} = \sqrt{x_n + 2}$ with $x_0 = 1$, find $x_1$ to 4 d.p. => 1.7321 {sqrt(3)} | A1 √3
+N: [3] Iterate $x_{n+1} = \sqrt[3]{2x_n + 5}$ from $x_0 = 2$ to find the root to 2 d.p. => 2.09 | A1 2.0946
+N: [3] Iterate $x_{n+1} = e^{-x_n}$ from $x_0 = 0.5$ to find the root to 2 d.p. => 0.57 | A1 0.5671
+N: [3] Iterate $x_{n+1} = \frac{1}{2}\cos x_n$ (radians) from $x_0 = 0.5$ to find the root to 2 d.p. => 0.45 | A1 0.4502
+
+== ma-7-1
+S: Vectors in three dimensions work just like 2D vectors with one extra component. This lecture covers column vectors and i, j, k notation, magnitude, unit vectors, position vectors, and the scalar product, which finds the angle between two vectors.
+<<<
+## 3D vectors
+A vector in 3D has three components, along the $x$, $y$ and $z$ axes:
+$$\mathbf{a} = \begin{pmatrix} 2 \\ -1 \\ 3 \end{pmatrix} = 2\mathbf{i} - \mathbf{j} + 3\mathbf{k}$$
+!def Unit vectors | $\mathbf{i}$, $\mathbf{j}$, $\mathbf{k}$ are vectors of length 1 along the $x$, $y$ and $z$ axes.
+!key Add, subtract and multiply by a number **component by component**, exactly like 2D.
+## Magnitude and unit vectors
+$$\lvert \mathbf{a} \rvert = \sqrt{a_1^2 + a_2^2 + a_3^2}$$
+!ex Find $\lvert \mathbf{a} \rvert$ and a unit vector in the direction of $\mathbf{a} = 2\mathbf{i} - \mathbf{j} + 2\mathbf{k}$.
+Magnitude :: $\sqrt{4 + 1 + 4} = 3$
+Unit vector :: divide by 3
+= $\lvert \mathbf{a} \rvert = 3$, unit vector $\frac{1}{3}(2\mathbf{i} - \mathbf{j} + 2\mathbf{k})$
+!end
+## Position vectors
+!def Position vector | $\overrightarrow{OA} = \mathbf{a}$ goes from the origin to the point $A$. Then $\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$.
+!ex $A(1, 2, 3)$ and $B(4, 6, 3)$. Find $\overrightarrow{AB}$ and the distance $AB$.
+Subtract :: $\overrightarrow{AB} = \begin{pmatrix} 3 \\ 4 \\ 0 \end{pmatrix}$
+Magnitude :: $\sqrt{9 + 16 + 0}$
+= $AB = 5$
+!end
+## The scalar product
+$$\mathbf{a}\cdot\mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = \lvert \mathbf{a} \rvert\lvert \mathbf{b} \rvert\cos\theta$$
+!key **Perpendicular** vectors have $\mathbf{a}\cdot\mathbf{b} = 0$. The answer is a **number** (a scalar), not a vector.
+!ex Find the angle between $\mathbf{a} = \mathbf{i} + 2\mathbf{j} + 2\mathbf{k}$ and $\mathbf{b} = 3\mathbf{i} + 4\mathbf{k}$.
+Dot product :: $3 + 0 + 8 = 11$
+Magnitudes :: $\lvert \mathbf{a} \rvert = 3$, $\lvert \mathbf{b} \rvert = 5$
+$\cos\theta$ :: $\frac{11}{15}$
+= $\theta = 42.8°$
+!end
+!ex Find $p$ if $\begin{pmatrix} 2 \\ p \\ 1 \end{pmatrix}$ and $\begin{pmatrix} 3 \\ -2 \\ 4 \end{pmatrix}$ are perpendicular.
+Dot product is 0 :: $6 - 2p + 4 = 0$
+= $p = 5$
+!end
+!warn To find angle $ABC$, use vectors **from** $B$: $\overrightarrow{BA}$ and $\overrightarrow{BC}$. Using $\overrightarrow{AB}$ instead gives the supplementary angle.
+>>>
+F: $\lvert \mathbf{a} \rvert = \sqrt{a_1^2 + a_2^2 + a_3^2}$ :: Magnitude
+F: $\overrightarrow{AB} = \mathbf{b} - \mathbf{a}$ :: From A to B
+F: $\mathbf{a}\cdot\mathbf{b} = a_1b_1 + a_2b_2 + a_3b_3 = \lvert \mathbf{a} \rvert\lvert \mathbf{b} \rvert\cos\theta$ :: Scalar product
+W: AB is b − a, not a − b.
+W: The scalar product is a number.
+W: For an angle at B, both vectors start at B.
+M: Scalar product :: Dot product, magnitudes, cos θ, angle
+C: [1] $\lvert 2\mathbf{i} + 3\mathbf{j} + 6\mathbf{k} \rvert$ is | 11 | *7 | 49 | 6 | √(4 + 9 + 36).
+C: [1] $\begin{pmatrix} 1 \\ 2 \\ 3 \end{pmatrix}\cdot\begin{pmatrix} 4 \\ 0 \\ -1 \end{pmatrix}$ is | 5 | *1 | 7 | (4, 0, −3) | 4 + 0 − 3.
+C: [1] If $\mathbf{a}\cdot\mathbf{b} = 0$, the vectors are | parallel | *perpendicular | equal | zero | cos 90° = 0.
+C: [1] $\overrightarrow{AB}$ equals | a − b | *b − a | a + b | ab | From A to B.
+C: [1] A unit vector has magnitude | 0 | *1 | its first component | √3 | Unit.
+N: [2] Find the magnitude of $\begin{pmatrix} 1 \\ 4 \\ 8 \end{pmatrix}$. => 9 | A1 √81
+N: [2] Find $\mathbf{a}\cdot\mathbf{b}$ for $\mathbf{a} = 2\mathbf{i} - \mathbf{j} + 3\mathbf{k}$, $\mathbf{b} = \mathbf{i} + 4\mathbf{j} + 2\mathbf{k}$. => 4 | A1 2 − 4 + 6
+N: [3] Find $k$ so that $\begin{pmatrix} k \\ 2 \\ -1 \end{pmatrix}$ and $\begin{pmatrix} 3 \\ 1 \\ 5 \end{pmatrix}$ are perpendicular. => 1 | A1 3k + 2 − 5 = 0
+N: [3] Find the angle between $\mathbf{i} + \mathbf{j}$ and $\mathbf{j} + \mathbf{k}$, in degrees. => 60 | A1 cos θ = ½
+N: [3] $A(2, 0, 1)$, $B(5, 4, 1)$. Find $AB$. => 5 | A1 √(9 + 16)
+N: [3] Find the angle between $\begin{pmatrix} 1 \\ 2 \\ 2 \end{pmatrix}$ and $\begin{pmatrix} 2 \\ -1 \\ 2 \end{pmatrix}$, to 1 d.p. => 63.6 {acos(4/9)*180/pi} | A1 cos θ = 4/9
+
+== ma-7-2
+S: A straight line in 3D is described by a vector equation r = a + tb: start at a point, then move along a direction. This lecture shows how to write the equation, find the angle between lines, and decide whether two lines are parallel, intersect, or are skew.
+<<<
+## The vector equation of a line
+$$\mathbf{r} = \mathbf{a} + t\mathbf{b}$$
+!def Parts | $\mathbf{a}$ is the position vector of **a point** on the line; $\mathbf{b}$ is the **direction** vector; $t$ is a number (the parameter). Each value of $t$ gives one point.
+!analogy Start at a bus stop $\mathbf{a}$, then walk $t$ steps of the fixed stride $\mathbf{b}$.
+!ex Find the equation of the line through $A(1, 2, 0)$ and $B(3, 1, 4)$.
+Direction :: $\overrightarrow{AB} = \begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}$
+= $\mathbf{r} = \begin{pmatrix} 1 \\ 2 \\ 0 \end{pmatrix} + t\begin{pmatrix} 2 \\ -1 \\ 4 \end{pmatrix}$
+!end
+## Angle between two lines
+!key Use the scalar product of the **direction vectors** only. Give the acute angle.
+## Parallel, intersecting or skew
+!key 1. **Parallel**: direction vectors are multiples of each other. 2. Otherwise, set the lines equal and solve two of the three component equations for $t$ and $s$. 3. If the third equation also works, they **intersect**; if not, they are **skew** (not parallel and never meet).
+!ex Decide whether $\mathbf{r} = \begin{pmatrix} 1 \\ 0 \\ 2 \end{pmatrix} + t\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ and $\mathbf{r} = \begin{pmatrix} 0 \\ 3 \\ 1 \end{pmatrix} + s\begin{pmatrix} 1 \\ -1 \\ 1 \end{pmatrix}$ intersect.
+x :: $1 + t = s$
+y :: $t = 3 - s$
+Solve these two :: add: $1 + 2t = 3$, so $t = 1$, $s = 2$
+Check z :: $2 = 1 + s = 3$? No.
+= They do **not** meet; directions are not parallel, so the lines are **skew**
+!end
+!ex Find where $\mathbf{r} = \begin{pmatrix} 2 \\ 1 \\ 0 \end{pmatrix} + t\begin{pmatrix} 1 \\ 0 \\ 1 \end{pmatrix}$ meets $\mathbf{r} = \begin{pmatrix} 0 \\ 1 \\ 4 \end{pmatrix} + s\begin{pmatrix} 2 \\ 0 \\ -1 \end{pmatrix}$.
+x :: $2 + t = 2s$
+z :: $t = 4 - s$
+Solve :: $2 + 4 - s = 2s$, so $s = 2$, $t = 2$
+Check y :: $1 = 1$ ✓
+= They meet at $(4, 1, 2)$
+!end
+## Foot of the perpendicular
+!ex Find the point on $\mathbf{r} = t\begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$ closest to $P(3, 1, 2)$.
+General point $Q = (t, t, 0)$ :: $\overrightarrow{PQ} = (t - 3, t - 1, -2)$
+Perpendicular to the direction :: $(t - 3) + (t - 1) = 0$
+= $t = 2$, so $Q = (2, 2, 0)$, distance $\sqrt{1 + 1 + 4} = \sqrt{6}$
+!end
+>>>
+F: $\mathbf{r} = \mathbf{a} + t\mathbf{b}$ :: Vector equation of a line
+F: $\cos\theta = \frac{\mathbf{b}_1\cdot\mathbf{b}_2}{\lvert \mathbf{b}_1 \rvert\lvert \mathbf{b}_2 \rvert}$ :: Angle between lines
+W: Use different parameters (t and s) for different lines.
+W: Check the third equation before claiming they meet.
+W: Skew means not parallel and not meeting.
+M: Intersection :: Two equations solved, third checked, conclusion
+M: Perpendicular :: General point, scalar product zero, solved
+C: [1] In $\mathbf{r} = \mathbf{a} + t\mathbf{b}$, $\mathbf{b}$ is | a point | *the direction | the length | the parameter | Direction vector.
+C: [1] Two lines with directions (1, 2, 3) and (2, 4, 6) are | skew | *parallel | perpendicular | intersecting | Multiples.
+C: [1] Skew lines | meet once | are parallel | *never meet and are not parallel | are perpendicular | 3D only.
+C: [1] The angle between two lines uses | their points | *their direction vectors | the origin | a cross product | Scalar product.
+C: [1] $\mathbf{r} = (1, 0, 0) + t(0, 1, 0)$ passes through | (0, 1, 0) | *(1, 5, 0) | (5, 1, 0) | (0, 0, 1) | t = 5.
+N: [2] The line $\mathbf{r} = (1, 2, 3) + t(2, 0, -1)$. Find the z-coordinate when $t = 4$. => -1 | A1 3 − 4
+N: [3] Find the acute angle between directions $(1, 1, 0)$ and $(1, 0, 1)$, in degrees. => 60 | A1 cos θ = ½
+N: [3] $\mathbf{r} = (2, 1, 0) + t(1, 0, 1)$ and $\mathbf{r} = (0, 1, 4) + s(2, 0, -1)$ meet. Find the z-coordinate of the point. => 2 | A1 t = 2
+N: [3] Find $t$ for the foot of the perpendicular from $(3, 1, 2)$ to $\mathbf{r} = t(1, 1, 0)$. => 2 | A1 2t − 4 = 0
+N: [3] Find the shortest distance from $(3, 1, 2)$ to the line $\mathbf{r} = t(1, 1, 0)$, to 3 s.f. => 2.45 {sqrt(6)} | A1 √6
+N: [3] The point $(5, k, 2)$ lies on $\mathbf{r} = (1, 1, 0) + t(2, 3, 1)$. Find $k$. => 7 | A1 t = 2
+
+== ma-8-1
+S: A differential equation links a quantity with its rate of change, like "the population grows at a rate proportional to its size". This lecture shows how to form such an equation from words and solve first-order ones by separating the variables.
+<<<
+## Forming a differential equation
+!key "Rate of change of $y$" means $\frac{dy}{dt}$. "Proportional to" means "equals a constant $k$ times".
+|Words|Equation|
+|$N$ grows at a rate proportional to $N$|$\frac{dN}{dt} = kN$|
+|$\theta$ decreases at a rate proportional to $\theta - 20$|$\frac{d\theta}{dt} = -k(\theta - 20)$|
+|$V$ decreases at a rate proportional to $\sqrt{V}$|$\frac{dV}{dt} = -k\sqrt{V}$|
+## Separating the variables
+!key Get all the $y$ terms with $dy$ on one side and all the $x$ terms with $dx$ on the other, then integrate both sides. Add **one** constant.
+!ex Solve $\frac{dy}{dx} = xy$, given $y = 2$ when $x = 0$.
+Separate :: $\frac{1}{y}\,dy = x\,dx$
+Integrate :: $\ln y = \frac{x^2}{2} + c$
+Use $(0, 2)$ :: $\ln 2 = c$
+Make $y$ the subject :: $y = e^{x^2/2 + \ln 2}$
+= $y = 2e^{x^2/2}$
+!end
+!tip $e^{A + B} = e^Ae^B$, so the constant becomes a multiplier: $e^{\ln 2} = 2$.
+## Exponential growth and decay
+!ex A population $N$ satisfies $\frac{dN}{dt} = 0.05N$, with $N = 400$ when $t = 0$. Find $N$ when $t = 10$.
+Separate :: $\int \frac{1}{N}\,dN = \int 0.05\,dt$
+Integrate :: $\ln N = 0.05t + c$, so $N = Ae^{0.05t}$
+Initial value :: $A = 400$
+At $t = 10$ :: $400e^{0.5}$
+= $N \approx 659$
+!end
+## Newton's law of cooling
+!ex A cup of tea cools by $\frac{d\theta}{dt} = -0.1(\theta - 20)$, starting at 90 °C. Find the temperature after 10 minutes.
+Separate :: $\int \frac{1}{\theta - 20}\,d\theta = \int -0.1\,dt$
+Integrate :: $\ln(\theta - 20) = -0.1t + c$
+So :: $\theta - 20 = Ae^{-0.1t}$, and $A = 70$ from $t = 0$
+At $t = 10$ :: $\theta = 20 + 70e^{-1}$
+= $\theta \approx 45.8$ °C
+!end
+!warn Put the constant in **when you integrate**, not at the end after rearranging. $\ln y = x + c$ gives $y = Ae^x$, not $y = e^x + c$.
+>>>
+F: $\frac{dy}{dx} = f(x)g(y) \Rightarrow \int \frac{1}{g(y)}\,dy = \int f(x)\,dx$ :: Separating the variables
+F: $\frac{dN}{dt} = kN \Rightarrow N = N_0e^{kt}$ :: Exponential growth
+W: Add the constant when integrating.
+W: e^(c + kt) = Ae^(kt).
+W: "Decreasing" needs a minus sign.
+M: Separation :: Separated, integrated both sides with c, condition used, y made subject
+C: [1] "x decreases at a rate proportional to x" is | dx/dt = kt | *dx/dt = −kx | x = −kt | dx/dt = k | Rate ∝ x, decreasing.
+C: [1] Separating $\frac{dy}{dx} = \frac{x}{y}$ gives | y dx = x dy | *y dy = x dx | dy = x dx | ln y = ln x | Multiply across.
+C: [1] $\int \frac{1}{y}\,dy$ is | y⁻² | *ln|y| | 1/y² | y | Standard.
+C: [1] The general solution of $\frac{dy}{dx} = 3y$ is | y = 3x + c | *y = Ae^(3x) | y = e^(3x) + c | y = 3eˣ | Separate.
+C: [1] A differential equation is first order when it contains | y² | *only dy/dx | d²y/dx² | no x | Highest derivative.
+N: [2] Solve $\frac{dy}{dx} = 2y$, $y = 5$ when $x = 0$. Find $y$ when $x = 1$, to 3 s.f. => 36.9 {5*exp(2)} | A1 5e²
+N: [3] Solve $\frac{dy}{dx} = \frac{x}{y}$ with $y = 3$ when $x = 0$. Find $y$ when $x = 4$. => 5 | A1 y² = x² + 9
+N: [3] $\frac{dN}{dt} = 0.1N$, $N = 200$ at $t = 0$. Find $N$ at $t = 5$, to 3 s.f. => 330 {200*exp(0.5)} | A1 200e^0.5
+N: [3] $\frac{d\theta}{dt} = -0.2(\theta - 15)$, θ = 75 at t = 0. Find θ at t = 5, to 3 s.f. => 37.1 {15+60*exp(-1)} | A1 15 + 60e⁻¹
+N: [3] $\frac{dy}{dx} = 6x^2y$, $y = 1$ at $x = 0$. Find $y$ when $x = 0.5$, to 3 s.f. => 1.28 {exp(0.25)} | A1 e^(2x³)
+N: [3] $N = 100e^{kt}$ doubles when $t = 10$. Find $k$, to 3 s.f. => 0.0693 {ln(2)/10} | A1 ln 2 ÷ 10

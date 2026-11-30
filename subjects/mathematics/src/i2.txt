@@ -1,0 +1,337 @@
+== mi-1-4
+S: A fraction, a decimal and a percentage are three ways to write the same number. This lecture shows what each one means, how to simplify fractions and handle mixed numbers, and how to change any one of the three forms into the others, including recurring decimals.
+<<<
+## What a fraction means
+A fraction is a way to write a part of a whole. It is also a division.
+$$\frac{3}{4} \quad \text{means 3 parts out of 4 equal parts, and it also means } 3 \div 4$$
+!def Numerator | The top number of a fraction. It says how many parts you have.
+!def Denominator | The bottom number of a fraction. It says how many equal parts the whole is cut into.
+!analogy Cut a pizza into 4 equal slices and take 3. You have $\frac{3}{4}$ of the pizza. The denominator (4) is how the pizza was cut. The numerator (3) is how many slices are yours.
+|Name|Example|How to spot it|
+|Proper fraction|$\frac{3}{4}$|top smaller than bottom: less than 1|
+|Improper fraction|$\frac{7}{4}$|top bigger than (or equal to) bottom: 1 or more|
+|Mixed number|$1\frac{3}{4}$|a whole number and a proper fraction together|
+## Equivalent fractions and simplifying
+Cut each of the 4 pizza slices in half. Now there are 8 slices, and your 3 slices have become 6. The amount of pizza has not changed.
+$$\frac{3}{4} = \frac{6}{8} = \frac{9}{12} = \frac{75}{100}$$
+!def Equivalent fractions | Fractions that look different but have the same value. You make one by multiplying (or dividing) the top **and** the bottom by the same number.
+!key Whatever you do to the top, do to the bottom. Multiplying top and bottom by the same number is the same as multiplying by 1, so the value does not change.
+**Simplifying** (also called cancelling) means dividing top and bottom by a common factor until there is none left. The fraction is then in its **simplest form** (lowest terms).
+!ex Write $\frac{36}{60}$ in its simplest form.
+Both are even, so divide top and bottom by 2 :: $\frac{36}{60} = \frac{18}{30}$
+Still both even: divide by 2 again :: $\frac{18}{30} = \frac{9}{15}$
+Both are multiples of 3: divide by 3 :: $\frac{9}{15} = \frac{3}{5}$
+3 and 5 share no factor except 1, so stop.
+= $\frac{3}{5}$
+!end
+!tip The fast way is to divide by the HCF in one step. The HCF of 36 and 60 is 12, and $\frac{36 \div 12}{60 \div 12} = \frac{3}{5}$.
+## Mixed numbers and improper fractions
+The same amount can be written both ways. $1\frac{3}{4}$ pizzas is one whole pizza (4 quarters) and 3 more quarters: 7 quarters, $\frac{7}{4}$.
+!ex Write $3\frac{2}{5}$ as an improper fraction.
+Each whole is 5 fifths, so 3 wholes are :: $3 \times 5 = 15$ fifths
+Add the 2 fifths you already have :: $15 + 2 = 17$ fifths
+= $\frac{17}{5}$
+!end
+!ex Write $\frac{23}{6}$ as a mixed number.
+How many whole 6s fit into 23? :: $23 \div 6 = 3$ remainder 5
+The 3 is the whole number; the remainder 5 stays over 6 :: $3\frac{5}{6}$
+= $3\frac{5}{6}$
+!end
+!key Mixed → improper: (whole × bottom) + top, over the same bottom. Improper → mixed: divide; the answer is the whole number and the remainder is the new top.
+## Decimals and place value
+A decimal is a fraction whose denominator is 10, 100, 1000, ..., written with a decimal point instead.
+|Digit position|1st after the point|2nd|3rd|
+|Name|tenths|hundredths|thousandths|
+|Worth|$\frac{1}{10}$|$\frac{1}{100}$|$\frac{1}{1000}$|
+So $0.375$ means 3 tenths, 7 hundredths and 5 thousandths, which is $\frac{375}{1000}$.
+!ex Write 0.375 as a fraction in its simplest form.
+Three decimal places means thousandths :: $0.375 = \frac{375}{1000}$
+Divide top and bottom by 25 :: $\frac{15}{40}$
+Divide top and bottom by 5 :: $\frac{3}{8}$
+= $\frac{3}{8}$
+!end
+To go the other way, remember that a fraction is a division.
+!ex Write $\frac{5}{8}$ as a decimal.
+Divide the top by the bottom :: $5 \div 8 = 0.625$
+= 0.625
+!end
+## Percentages
+!def Percentage | "Per cent" means "out of 100". $37\%$ means $\frac{37}{100}$, which is 0.37.
+The three forms are linked by the number 100.
+|To change|Do this|Example|
+|percentage → decimal|divide by 100|$45\% = 0.45$|
+|decimal → percentage|multiply by 100|$0.07 = 7\%$|
+|percentage → fraction|write over 100, then simplify|$45\% = \frac{45}{100} = \frac{9}{20}$|
+|fraction → percentage|change to a decimal, then multiply by 100|$\frac{3}{8} = 0.375 = 37.5\%$|
+!warn $0.07$ is 7%, not 70%. And $0.7$ is 70%, not 7%. Dividing by 100 moves every digit **two** places to the right; multiplying by 100 moves every digit two places to the left.
+Learn these by heart. They save time in every paper.
+|Fraction|$\frac{1}{2}$|$\frac{1}{4}$|$\frac{3}{4}$|$\frac{1}{5}$|$\frac{1}{10}$|$\frac{1}{3}$|$\frac{2}{3}$|$\frac{1}{8}$|
+|Decimal|0.5|0.25|0.75|0.2|0.1|0.333...|0.666...|0.125|
+|Percentage|50%|25%|75%|20%|10%|33.3...%|66.6...%|12.5%|
+!ex Write one quantity as a percentage of another: 18 marks out of 40.
+Write it as a fraction :: $\frac{18}{40}$
+Change to a decimal :: $18 \div 40 = 0.45$
+Multiply by 100 :: $0.45 \times 100 = 45\%$
+= 45%
+!end
+## Recurring decimals
+Some fractions give a decimal that never stops, but repeats: $\frac{1}{3} = 0.3333...$ and $\frac{5}{11} = 0.454545...$
+!def Recurring decimal | A decimal in which a digit, or a group of digits, repeats for ever. A dot over a digit shows that it repeats: $0.\dot{3} = 0.333...$ Dots over the first and last digits of a group show that the whole group repeats: $0.\dot{4}\dot{5} = 0.4545...$ and $0.\dot{1}2\dot{3} = 0.123123...$
+!warn $0.1\dot{6}$ means 0.1666... Only the 6 repeats, because only the 6 has a dot.
+## Recurring decimals to fractions [E]
+Extended students must be able to turn a recurring decimal into a fraction. The trick is to multiply by a power of 10 so that the repeating parts line up, then subtract so that they cancel.
+!ex Write $0.\dot{7}$ as a fraction.
+Call the number $x$ :: $x = 0.7777...$
+One digit repeats, so multiply by 10 :: $10x = 7.7777...$
+Subtract the first line from the second. The repeating parts cancel :: $10x - x = 7.7777... - 0.7777...$
+Simplify both sides :: $9x = 7$
+Divide by 9 :: $x = \frac{7}{9}$
+= $\frac{7}{9}$
+!end
+!ex Write $0.\dot{2}\dot{7}$ as a fraction in its simplest form.
+Call the number $x$ :: $x = 0.272727...$
+Two digits repeat, so multiply by 100 :: $100x = 27.272727...$
+Subtract :: $99x = 27$
+Divide by 99 and simplify (divide top and bottom by 9) :: $x = \frac{27}{99} = \frac{3}{11}$
+= $\frac{3}{11}$
+!end
+!key Multiply by 10 if one digit repeats, by 100 if two repeat, by 1000 if three repeat. Then subtract to kill the repeating tail.
+!ex Write $0.1\dot{6}$ as a fraction.
+Call the number $x$ :: $x = 0.1666...$
+Multiply by 10 :: $10x = 1.6666...$
+Multiply by 100 :: $100x = 16.6666...$
+Subtract the 10x line from the 100x line: the tails match :: $90x = 15$
+Divide and simplify :: $x = \frac{15}{90} = \frac{1}{6}$
+= $\frac{1}{6}$
+!end
+>>>
+F: $\frac{a}{b} = a \div b$ :: A fraction is a division
+F: $\frac{a}{b} = \frac{a \times k}{b \times k}$ :: Equivalent fractions: multiply top and bottom by the same number
+F: $p\% = \frac{p}{100}$ :: Per cent means out of 100
+W: To simplify, divide top and bottom by the same number. Never subtract the same number from top and bottom.
+W: 0.07 = 7% and 0.7 = 70%. Count the two decimal places.
+W: A mixed number such as $2\frac{1}{3}$ means $2 + \frac{1}{3}$, not $2 \times \frac{1}{3}$.
+W: Give fractions in their simplest form unless the question says otherwise.
+W: In $0.1\dot{6}$ only the 6 recurs. Look carefully at where the dots are.
+M: Simplest form :: Top and bottom divided by their HCF, with the division shown
+M: Fraction to percentage :: The division done, then × 100
+M: Recurring decimal to fraction :: Two multiples of x whose decimal parts match, the subtraction, then the fraction simplified
+C: [1] Which fraction is equivalent to $\frac{2}{5}$? | $\frac{4}{25}$ | *$\frac{14}{35}$ | $\frac{5}{2}$ | $\frac{7}{10}$ | Multiply top and bottom by 7: 2 × 7 = 14 and 5 × 7 = 35.
+C: [1] What is 0.06 as a percentage? | 0.06% | 0.6% | *6% | 60% | Multiply by 100: 0.06 × 100 = 6.
+C: [1] What is $\frac{19}{4}$ as a mixed number? | $3\frac{3}{4}$ | *$4\frac{3}{4}$ | $4\frac{1}{4}$ | $5\frac{1}{4}$ | 19 ÷ 4 = 4 remainder 3.
+C: [1] Which is the largest? | 0.6 | $\frac{5}{8}$ | 61% | *$\frac{2}{3}$ | As decimals: 0.6, 0.625, 0.61 and 0.666... The largest is 2/3.
+C: [1] Which fraction equals $0.\dot{4}$? | $\frac{4}{10}$ | $\frac{2}{5}$ | *$\frac{4}{9}$ | $\frac{44}{100}$ | Let x = 0.444..., then 10x = 4.444..., so 9x = 4 and x = 4/9.
+N: [2] Write $\frac{42}{70}$ in its simplest form. => 3/5 {42/70} | M1 divide top and bottom by 14 (or by 2, then by 7) | A1 3/5
+N: [2] Write $2\frac{3}{8}$ as a decimal. => 2.375 {2+3/8} | M1 3 ÷ 8 = 0.375 | A1 2.375
+N: [2] Write 12 as a percentage of 80. => 15 {12/80*100} | M1 12 ÷ 80 = 0.15 | A1 0.15 × 100 = 15%
+N: [1] Write 35% as a fraction in its simplest form. => 7/20 {35/100} | A1 35/100, divide top and bottom by 5: 7/20
+N: [2] Write 0.84 as a fraction in its simplest form. => 21/25 {0.84} | M1 84/100 | A1 divide top and bottom by 4: 21/25
+N: [3] Write the recurring decimal $0.\dot{3}\dot{6}$ as a fraction in its simplest form. => 4/11 {36/99} | M1 x = 0.3636..., 100x = 36.3636... | M1 99x = 36 | A1 36/99 = 4/11
+
+== mi-1-5
+S: To put numbers in order you must be able to compare them, and to compare them they must be written in the same form. This lecture covers the inequality symbols, ordering negative numbers, decimals and fractions, and a safe method for mixed lists.
+<<<
+## The symbols
+Six symbols are used to compare two numbers.
+|Symbol|Meaning|Example|
+|$=$|is equal to|$\frac{1}{2} = 0.5$|
+|$\ne$|is not equal to|$3 \ne 4$|
+|$<$|is less than|$3 < 7$|
+|$>$|is greater than|$7 > 3$|
+|$\le$|is less than or equal to|$x \le 5$ (5 is allowed)|
+|$\ge$|is greater than or equal to|$x \ge 5$ (5 is allowed)|
+!analogy The symbol is a hungry mouth: it always opens towards the **bigger** number. In $3 < 7$ the open side faces the 7.
+!key $<$ and $>$ are **strict**: the two numbers cannot be equal. The extra line under $\le$ and $\ge$ is half of an equals sign, and it means "or equal to".
+## The number line and negative numbers
+Picture every number on a line. Numbers get **bigger to the right** and **smaller to the left**.
+!plot The number line. Any number is greater than every number to its left. | noaxes | win -6.5 6.5 -1 1 | h 110 | arrow -6.3 0 6.3 0 | arrow 6.3 0 -6.3 0 | tick -5 0 −5 | tick -4 0 −4 | tick -3 0 −3 | tick -2 0 −2 | tick -1 0 −1 | tick 0 0 0 | tick 1 0 1 | tick 2 0 2 | tick 3 0 3 | tick 4 0 4 | tick 5 0 5 | pt -5 0 | pt -2 0 | lab -3.5 0.55 −5 < −2
+This is where negative numbers trap people. −5 is to the **left** of −2, so $-5 < -2$, even though 5 is bigger than 2.
+!analogy Think of temperature. −5 °C is colder than −2 °C, so −5 is the smaller number. Or think of money: owing 5 pounds is worse than owing 2 pounds.
+!ex Write these temperatures in order, starting with the coldest: 3 °C, −7 °C, 0 °C, −2 °C, 5 °C.
+The coldest is the most negative: furthest left on the number line :: −7
+Next the other negative number :: −2
+Zero comes between the negatives and the positives :: 0
+Then the positives, smallest first :: 3, 5
+= −7, −2, 0, 3, 5
+!end
+## Ordering decimals
+Compare decimals **one place at a time, from the left**. The length of a decimal tells you nothing: 0.5 is bigger than 0.475.
+The safe method is to give every number the same number of decimal places by adding zeros on the end. Zeros on the end of a decimal do not change its value: $0.5 = 0.50 = 0.500$.
+!ex Write in order of size, smallest first: 0.5, 0.475, 0.05, 0.48.
+The longest has 3 decimal places, so write them all with 3 :: 0.500, 0.475, 0.050, 0.480
+Now compare them like whole numbers :: 500, 475, 50, 480
+Order those :: 50, 475, 480, 500
+Write the original numbers in that order :: 0.05, 0.475, 0.48, 0.5
+= 0.05, 0.475, 0.48, 0.5
+!end
+!warn Write your answer using the **original** numbers from the question, not the padded ones.
+## Ordering fractions
+Two fractions are easy to compare when they have the same denominator: just compare the tops. So change them to equivalent fractions with a **common denominator**.
+!ex Which is bigger, $\frac{3}{4}$ or $\frac{5}{7}$?
+A common denominator is 4 × 7 :: 28
+Change the first fraction: multiply top and bottom by 7 :: $\frac{3}{4} = \frac{21}{28}$
+Change the second: multiply top and bottom by 4 :: $\frac{5}{7} = \frac{20}{28}$
+Compare the tops :: $21 > 20$
+= $\frac{3}{4}$ is bigger
+!end
+!tip With a calculator it is often quicker to turn each fraction into a decimal: $\frac{3}{4} = 0.75$ and $\frac{5}{7} = 0.714...$
+## Mixed lists
+When a list mixes fractions, decimals and percentages, change **everything into decimals** first.
+!ex Write in order, smallest first: $\frac{3}{5}$, 0.58, 62%, $\frac{5}{8}$.
+Change each to a decimal :: $\frac{3}{5} = 0.6$, $0.58$, $62\% = 0.62$, $\frac{5}{8} = 0.625$
+Pad to three decimal places :: 0.600, 0.580, 0.620, 0.625
+Order them :: 0.580, 0.600, 0.620, 0.625
+Write the original forms in that order :: 0.58, $\frac{3}{5}$, 62%, $\frac{5}{8}$
+= 0.58, $\frac{3}{5}$, 62%, $\frac{5}{8}$
+!end
+!exam Read whether the question wants the **smallest first** (ascending) or the **largest first** (descending). A correct list in the wrong direction usually scores only part of the marks.
+!try Put the correct symbol, <, > or =, between $\frac{2}{3}$ and 0.67. :: 2/3 = 0.6666..., which is less than 0.67. So 2/3 < 0.67.
+>>>
+F: $a < b$ :: a is to the left of b on the number line
+F: $a \le b$ :: a is less than b, or equal to b
+W: −5 is less than −2. With negatives, the bigger-looking number is the smaller one.
+W: A longer decimal is not a bigger decimal: 0.475 < 0.5.
+W: The symbol opens towards the bigger number. Check by reading it aloud: 3 < 7, "3 is less than 7".
+W: Give the answer with the numbers in their original form.
+W: Check the direction asked for: smallest first or largest first.
+M: Order a mixed list :: Every number changed to the same form (decimals), then the original numbers listed in order
+M: Compare two fractions :: A common denominator, or both decimals, and a clear statement of which is bigger
+C: [1] Which statement is true? | $-8 > -3$ | *$-8 < -3$ | $-8 = 8$ | $-3 < -8$ | −8 is to the left of −3 on the number line, so it is the smaller number.
+C: [1] Which is the smallest number? | 0.3 | 0.29 | *0.209 | 0.3001 | Pad to four places: 0.3000, 0.2900, 0.2090, 0.3001. The smallest is 0.209.
+C: [1] Which symbol makes $\frac{5}{6} \ \square \ \frac{7}{9}$ true? | $<$ | *$>$ | $=$ | $\le$ | With denominator 18: 15/18 and 14/18. So 5/6 is greater.
+C: [1] $x \ge 4$ means that x | is greater than 4 only | is less than 4 | *is 4 or any number greater than 4 | is exactly 4 | The line under the symbol means "or equal to".
+C: [1] Which list is in order, smallest first? | $\frac{1}{2}$, 0.45, 40% | *40%, 0.45, $\frac{1}{2}$ | 0.45, 40%, $\frac{1}{2}$ | 40%, $\frac{1}{2}$, 0.45 | As decimals: 0.40, 0.45, 0.50.
+N: [1] Write down the largest of these numbers: −6, −9, −2, −11. => -2 | A1 −2 is furthest to the right on the number line
+N: [2] Four numbers are 0.7, 0.67, 0.077 and 0.707. Write down the second smallest. => 0.67 | M1 pad: 0.700, 0.670, 0.077, 0.707 | A1 order 0.077, 0.67, 0.7, 0.707, so the second is 0.67
+N: [2] Which is the largest: $\frac{7}{10}$, $\frac{2}{3}$ or $\frac{18}{25}$? Give its value as a decimal. => 0.72 {18/25} | M1 0.7, 0.666..., 0.72 | A1 18/25 = 0.72 is the largest
+N: [2] The temperature at night is −4 °C. By midday it is 9 °C. By how many degrees has it risen? => 13 {9-(-4)} | M1 9 − (−4) | A1 13 degrees
+N: [2] Write these in order, smallest first, then give the middle value as a decimal: 35%, $\frac{3}{8}$, 0.36. => 0.36 | M1 0.35, 0.375, 0.36 | A1 order 35%, 0.36, 3/8, so the middle one is 0.36
+
+== mi-1-6
+S: Adding, subtracting, multiplying and dividing are the four operations. This lecture gives the rules for doing them with negative numbers, fractions and decimals, and the order in which operations must be done when a calculation has more than one.
+<<<
+## The order of operations
+A calculation such as $3 + 4 \times 5$ could be read two ways. To make sure everyone gets the same answer, there is an agreed order.
+1. **B**rackets: work out anything inside brackets first.
+2. **I**ndices: powers and roots.
+3. **D**ivision and **M**ultiplication: left to right.
+4. **A**ddition and **S**ubtraction: left to right.
+Many people remember this as **BIDMAS** (or BODMAS).
+!ex Work out $3 + 4 \times 5$.
+There are no brackets or powers. Multiply before adding :: $3 + 20$
+Now add :: 23
+= 23
+!end
+!warn The answer is 23, not 35. Going left to right and adding first is the most common mistake in arithmetic.
+!ex Work out $20 - 2 \times (1 + 2)^2$.
+Brackets first :: $20 - 2 \times 3^2$
+Then the power :: $20 - 2 \times 9$
+Then multiply :: $20 - 18$
+Then subtract :: 2
+= 2
+!end
+!key Division and multiplication have **equal** rank: do them in the order they come, from left to right. The same is true of addition and subtraction. So $12 \div 3 \times 2 = 4 \times 2 = 8$, and $10 - 4 + 3 = 6 + 3 = 9$.
+A fraction bar acts like brackets: work out the whole top and the whole bottom first, then divide.
+$$\frac{8 + 4}{2 \times 3} = \frac{12}{6} = 2$$
+## Negative numbers: adding and subtracting
+Use the number line. **Adding** a positive number moves you right. **Subtracting** a positive number moves you left.
+- $-3 + 5$: start at −3, move 5 right, land on 2.
+- $2 - 6$: start at 2, move 6 left, land on −4.
+- $-1 - 4$: start at −1, move 4 left, land on −5.
+When two signs are next to each other, replace them with one sign first.
+|Two signs together|Become|Example|
+|$+\ +$|$+$|$3 + (+2) = 3 + 2 = 5$|
+|$+\ -$|$-$|$3 + (-2) = 3 - 2 = 1$|
+|$-\ +$|$-$|$3 - (+2) = 3 - 2 = 1$|
+|$-\ -$|$+$|$3 - (-2) = 3 + 2 = 5$|
+!analogy Subtracting a negative is like taking away a debt. If someone cancels a debt of 2 pounds that you owe, you are 2 pounds better off: $- (-2) = +2$.
+!ex Work out $-7 - (-3) + (-5)$.
+Replace each pair of signs :: $-7 + 3 - 5$
+Start at −7 and move 3 right :: $-4 - 5$
+Move 5 left :: $-9$
+= −9
+!end
+## Negative numbers: multiplying and dividing
+Ignore the signs and do the sum. Then decide the sign of the answer with one rule.
+!key **Same signs give a positive answer. Different signs give a negative answer.** This works for both multiplying and dividing.
+|Calculation|Signs|Answer|
+|$4 \times 3$|same|$12$|
+|$(-4) \times (-3)$|same|$12$|
+|$(-4) \times 3$|different|$-12$|
+|$12 \div (-3)$|different|$-4$|
+|$(-12) \div (-3)$|same|$4$|
+!warn These sign rules are for multiplying and dividing only. For adding, $-4 + (-3) = -7$: two negatives added do **not** make a positive.
+## Adding and subtracting fractions
+You can only add or subtract fractions when the pieces are the same size, which means the **denominators must be the same**.
+!ex Work out $\frac{2}{3} + \frac{1}{4}$.
+Find a common denominator: the LCM of 3 and 4 :: 12
+Change the first fraction (× 4 top and bottom) :: $\frac{2}{3} = \frac{8}{12}$
+Change the second (× 3 top and bottom) :: $\frac{1}{4} = \frac{3}{12}$
+Add the tops. The bottom stays the same :: $\frac{8}{12} + \frac{3}{12} = \frac{11}{12}$
+= $\frac{11}{12}$
+!end
+!warn Never add the bottoms. $\frac{2}{3} + \frac{1}{4}$ is not $\frac{3}{7}$. Twelfths plus twelfths are still twelfths.
+For mixed numbers, the safest method is to change them to improper fractions first.
+!ex Work out $3\frac{1}{2} - 1\frac{2}{3}$.
+Change to improper fractions :: $\frac{7}{2} - \frac{5}{3}$
+Common denominator 6 :: $\frac{21}{6} - \frac{10}{6}$
+Subtract the tops :: $\frac{11}{6}$
+Change back to a mixed number :: $1\frac{5}{6}$
+= $1\frac{5}{6}$
+!end
+## Multiplying and dividing fractions
+Multiplying is the easy one: **top times top, bottom times bottom**. No common denominator is needed.
+!ex Work out $\frac{3}{4} \times \frac{2}{9}$.
+Multiply the tops and multiply the bottoms :: $\frac{3 \times 2}{4 \times 9} = \frac{6}{36}$
+Simplify (divide by 6) :: $\frac{1}{6}$
+= $\frac{1}{6}$
+!end
+!tip You can cancel **before** you multiply, diagonally: the 3 and the 9 share a factor of 3, and the 2 and the 4 share a factor of 2. That leaves $\frac{1}{2} \times \frac{1}{3} = \frac{1}{6}$ with smaller numbers.
+To divide by a fraction, **multiply by its reciprocal**: keep the first fraction, change ÷ to ×, flip the second fraction.
+!ex Work out $\frac{5}{6} \div \frac{2}{3}$.
+Keep the first, change to ×, flip the second :: $\frac{5}{6} \times \frac{3}{2}$
+Multiply tops and bottoms :: $\frac{15}{12}$
+Simplify and write as a mixed number :: $\frac{5}{4} = 1\frac{1}{4}$
+= $1\frac{1}{4}$
+!end
+!analogy Why flipping works: "how many halves are in 3?" is $3 \div \frac{1}{2}$. There are 6, which is $3 \times 2$. Dividing by a half is the same as multiplying by 2.
+"Of" means multiply: $\frac{3}{5}$ of 40 is $\frac{3}{5} \times 40 = 24$. Divide by the bottom (40 ÷ 5 = 8), then multiply by the top (8 × 3 = 24).
+## Decimals
+**Adding and subtracting:** line up the decimal points, fill gaps with zeros, then work as with whole numbers.
+**Multiplying:** ignore the points, multiply the whole numbers, then put the point back so that the answer has as many decimal places as the two numbers have **in total**.
+!ex Work out $0.3 \times 0.14$.
+Ignore the points :: $3 \times 14 = 42$
+Count decimal places: 0.3 has 1, 0.14 has 2 :: 3 in total
+Put 3 decimal places in the answer :: $0.042$
+= 0.042
+!end
+**Dividing by a decimal:** multiply both numbers by 10 (or 100) until the number you divide **by** is whole. The answer does not change, because you have multiplied top and bottom of a fraction by the same number.
+!ex Work out $4.8 \div 0.06$.
+Multiply both numbers by 100 :: $480 \div 6$
+Divide :: 80
+= 80
+!end
+>>>
+F: $\frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd}$ :: Adding fractions needs a common denominator
+F: $\frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}$ :: Multiply tops and multiply bottoms
+F: $\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \times \frac{d}{c}$ :: To divide, multiply by the reciprocal
+W: Multiply and divide before you add and subtract: 3 + 4 × 5 = 23.
+W: Subtracting a negative is adding: 5 − (−2) = 7.
+W: Negative × negative = positive, but negative + negative is still negative.
+W: Never add or subtract the denominators of fractions.
+W: When dividing fractions, flip the second fraction only, never the first.
+W: Change mixed numbers to improper fractions before multiplying or dividing.
+M: A non-calculator fraction question :: Every step written: the common denominator or the flipped fraction, then the answer simplified
+M: Order of operations :: The value of each stage shown, in the order brackets, indices, ÷ and ×, + and −
+M: Negative numbers :: The pairs of signs replaced first, then the calculation
+C: [1] What is $18 - 6 \div 3$? | 4 | 9 | *16 | 12 | Divide first: 6 ÷ 3 = 2, then 18 − 2 = 16.
+C: [1] What is $-6 - (-9)$? | −15 | −3 | *3 | 15 | Subtracting a negative is adding: −6 + 9 = 3.
+C: [1] What is $(-5) \times (-4)$? | −20 | −9 | 9 | *20 | Same signs give a positive answer.
+C: [1] What is $\frac{2}{5} + \frac{1}{3}$? | $\frac{3}{8}$ | $\frac{2}{15}$ | *$\frac{11}{15}$ | $\frac{3}{15}$ | Common denominator 15: 6/15 + 5/15 = 11/15.
+C: [1] What is $\frac{3}{4} \div \frac{3}{8}$? | $\frac{9}{32}$ | $\frac{1}{2}$ | *2 | $\frac{9}{8}$ | Multiply by the reciprocal: 3/4 × 8/3 = 24/12 = 2.
+N: [2] Work out $5 + 3 \times (8 - 2)^2$. => 113 {5+3*(8-2)^2} | M1 brackets: 6; power: 36 | A1 5 + 108 = 113
+N: [2] Work out $-12 \div (-3) - 7$. => -3 {-12/(-3)-7} | M1 −12 ÷ −3 = 4 | A1 4 − 7 = −3
+N: [3] Work out $2\frac{1}{4} + 1\frac{5}{6}$. Give your answer as a fraction. => 49/12 {9/4+11/6} | M1 9/4 + 11/6 | M1 27/12 + 22/12 | A1 49/12, which is 4 1/12
+N: [2] Work out $\frac{4}{9} \times \frac{3}{8}$ in its simplest form. => 1/6 {4/9*3/8} | M1 12/72 | A1 1/6
+N: [3] Work out $1\frac{1}{5} \div \frac{9}{10}$. Give your answer as a fraction. => 4/3 {6/5/(9/10)} | M1 6/5 × 10/9 | M1 60/45 | A1 4/3, which is 1 1/3
+N: [2] Work out $0.24 \div 0.008$. => 30 {0.24/0.008} | M1 multiply both by 1000: 240 ÷ 8 | A1 30
