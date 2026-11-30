@@ -113,13 +113,16 @@
   /* ================================================================ */
   /* The tools, the chips between them and the page shell              */
   /* ================================================================ */
+  /* These are the proper Tools destinations for the three features that used
+     to be chrome buttons: Mock exams -> mocks, Local AI -> marker, Theme -> the
+     theme shop registered by site/theme-shop.js. No second header UI here. */
   const list = [
     ['progress', 'My progress', 'Marks, skills breakdown, saved answers and CSV download.', 'Your progress'],
     ['checklist', 'Syllabus checklist', 'Rate every syllabus point and quiz yourself on the weak ones.', 'Your progress'],
     ['review', 'Review', 'Mistakes to revisit, your Wrong Only bank and answers to improve.', 'Your progress'],
     ['achievements', 'Achievements', 'Fourteen milestones with GIS Points to claim.', 'Your progress'],
     ['mocks', 'Mock exams', 'Timed Paper 1 and Paper 2 mocks, marked here on your device.', 'Exams and marking'],
-    ['marker', 'AI marker', 'Paste any question and answer and get it marked against the Cambridge rules.', 'Exams and marking'],
+    ['marker', 'Local AI marking', 'Paste any question and answer and get it marked by the local AI or the instant examiner.', 'Exams and marking'],
     ['papers', 'Past papers', 'Cambridge specimen papers, mark schemes, the syllabus and a revision guide.', 'Exams and marking'],
     ['quiz', 'MCQ challenge', 'The daily and weekly 60-second challenge, plus practice rounds.', 'Exams and marking'],
     ['drill', 'MCQ drill', 'Drill multiple-choice questions by section and topic, with a Wrong Only bank.', 'Exams and marking'],
@@ -130,7 +133,7 @@
     ['themes', 'Theme shop', 'Five site themes; unlock with GIS Points.', 'Play and focus'],
     ['avatar', 'Avatar studio', 'Dress your scholar with unlocked cosmetics.', 'Play and focus'],
   ];
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mocks', marker: 'AI marker', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
+  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
   const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review', 'avatar-studio': 'avatar' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;

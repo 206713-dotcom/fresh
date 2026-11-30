@@ -85,17 +85,10 @@
     ['5', 'Finance, cash flow, accounts, ratios'],
     ['6', 'Economy, ethics, global trade']
   ];
-  var THEMES = [
-    ['daylight', 'Daylight'], ['midnight', 'Midnight'], ['sepia', 'Vintage Scholar'],
-    ['blueprint', 'Blueprint'], ['sakura', 'Sakura']
-  ];
-
   var ICON = {
     chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
-    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-    cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
-    palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h1a8 8 0 0 0 0-16z"/></svg>'
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'
   };
 
   var state = { header: null, footer: null, created: [], css: false, open: null, wired: false, mounted: false };
@@ -153,19 +146,6 @@
     var bal = fmt.format(gisBalance()), n = countReview();
     $$('[data-biz-gis-points]').forEach(function (g) { g.textContent = bal; g.setAttribute('aria-label', bal + ' GIS Points'); });
     $$('[data-biz-review-count]').forEach(function (b) { b.textContent = n > 99 ? '99+' : String(n); b.hidden = !n; });
-    var a = $('#aiNavLabel');
-    if (a) {
-      var s = null;
-      try { if (window.EC && window.EC.ai && typeof window.EC.ai.state === 'function') s = window.EC.ai.state(); } catch (e) { }
-      a.textContent = s ? (s.loading ? 'AI ' + (s.percent || 0) + '%' : s.ready ? 'AI ready' : 'Local AI') : 'Local AI';
-    }
-    var t = $('#themeMenuBtn [data-biz-label]');
-    if (t) {
-      var id = storeGet('ecbiz_theme', 'daylight');
-      var name = id;
-      for (var k = 0; k < THEMES.length; k++) if (THEMES[k][0] === id) name = THEMES[k][1];
-      t.textContent = name;
-    }
     return { points: gisBalance(), review: n };
   }
 
@@ -196,19 +176,6 @@
       item('Help', 'A short guide to using EcBiz', route('help')) +
       '<a class="biz-menu-item biz-feedback" role="menuitem" data-biz-feedback="" href="https://forms.gle/6X2CAR1LkSQGRBx68" target="_blank" rel="noopener noreferrer" title="Feedback / bug report (opens in a new tab)" aria-label="Feedback / bug report — opens in a new tab"><span>💡 Feedback / bug report</span><small>Report a bug or send a suggestion ↗</small></a>';
   }
-  function aiMenu() {
-    return '<p class="biz-menu-note">Local WebGPU grader · Qwen 3 0.6B · ~650 MB. Model loading and marking live inside the AI marker.</p>' +
-      item('Open AI marker', 'Mark any answer with the local or instant examiner', route('marker')) +
-      item('Mock exams', 'Timed Paper 1 and Paper 2 mocks', route('mocks'));
-  }
-  function themeMenu() {
-    /* The theme shop module (views/themes.js) reads the `theme=` hash hint and
-       applies it only when already unlocked; the `open=` form is the one the
-       current router parses. Both are kept here without duplicating theme code. */
-    var hint = route('themes').indexOf('tool/') > -1 ? '#tool/open=themes&theme=' : route('themes') + '&theme=';
-    return item('Open theme shop', 'Daylight, Midnight, Vintage Scholar, Blueprint, Sakura', route('themes')) +
-      THEMES.map(function (t) { return item(t[1], 'Apply this theme', hint + t[0]); }).join('');
-  }
   function dropdown(id, label, iconKey, menuId, html, cls) {
     return '<div class="biz-dropdown ' + (cls || '') + '">' +
       '<button type="button" id="' + id + '" class="tool biz-menu-btn" data-biz-dropdown="' + menuId + '"' +
@@ -229,7 +196,6 @@
       drawerItem('Paper 2 practice', route('paper2'), '<small class="biz-pill">Sets 1–100</small>') +
       drawerItem('Daily challenge & quick quiz', route('quiz')) +
       drawerItem('MCQ drills', route('drill'), '<small class="biz-pill">12,000</small>') +
-      drawerItem('Mock exam', route('mocks'), '<small class="biz-pill">P1 / P2</small>') +
       drawerItem('Review mistakes', route('review'), review) +
       drawerItem('Boss battle', route('boss'))) +
       drawerGroup('Syllabus',
@@ -245,19 +211,17 @@
       drawerGroup('Your work',
         drawerItem('My progress', route('progress')) +
         drawerItem('Past papers & archive', route('papers')) +
-        drawerItem('AI marker', route('marker')) +
-        drawerItem('Theme shop', route('themes')) +
         drawerItem('Achievements', route('achievements')) +
         drawerItem('Study space', route('focus')) +
         '<p class="biz-drawer-foot">Progress stays in this browser. Clearing site data removes it.</p>');
   }
   function headerHtml() {
+    /* Only the original chrome belongs here: Syllabus and Resources on desktop,
+       GIS/Review badges and the mobile drawer. Mock exams, Local AI marking and
+       the theme shop are proper Tools entries (site/tools.js), not header add-ons. */
     var desktop = '<div class="biz-desktop">' +
-      '<a class="tool biz-mock" href="' + esc(route('mocks')) + '">Mock exam</a>' +
       dropdown('syllabusMenuBtn', 'Syllabus', '', 'syllabusMenu', syllabusMenu(), 'biz-syllabus') +
       dropdown('resourcesMenuBtn', 'Resources', '', 'resourcesMenu', resourceMenu(), 'biz-resources') +
-      dropdown('aiMenuBtn', 'Local AI', 'cpu', 'aiMenu', aiMenu(), 'biz-ai') +
-      dropdown('themeMenuBtn', 'Theme', 'palette', 'themeMenu', themeMenu(), 'biz-theme') +
       '</div>';
     return '<div class="biz-chrome">' + desktop +
       '<span class="grow"></span>' +
@@ -300,7 +264,6 @@
       '.biz-menu-item{display:grid;gap:1px;width:100%;padding:8px 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:400 14px/1.3 var(--display);text-align:left;text-decoration:none;cursor:pointer}',
       '.biz-menu-item:hover,.biz-menu-item:focus-visible{background:var(--tint);color:var(--ink)}',
       '.biz-menu-item small{font-size:12px;color:var(--ink-3)}',
-      '.biz-menu-note{margin:4px 8px 8px;font-size:12px;line-height:1.4;color:var(--ink-3)}',
       '.biz-pill{display:inline-block;min-width:18px;padding:0 5px;border-radius:999px;background:var(--tint);color:var(--ink-2);font:500 11px/18px var(--mono);text-align:center}',
       '.biz-pill[hidden]{display:none}',
       '.biz-sub{display:grid;gap:1px;margin:2px 0 4px 8px;padding-left:6px;border-left:1px solid var(--line)}',
@@ -405,7 +368,7 @@
     close(true);
   }
   function onStorage(e) {
-    if (!e || e.key === 'biz.history' || e.key === 'fresh:gis-points:v1' || e.key === null || e.key === 'ecbiz_theme') refresh();
+    if (!e || e.key === 'biz.history' || e.key === 'fresh:gis-points:v1' || e.key === null) refresh();
   }
   function wire() {
     if (state.wired) return;
@@ -418,9 +381,6 @@
     document.addEventListener('fresh-science-ready', refresh);
     try { window.addEventListener((window.FreshPoints && window.FreshPoints.changeEvent) || POINTS_EVENT, refresh); }
     catch (e) { window.addEventListener(POINTS_EVENT, refresh); }
-    if (window.EC && window.EC.ai && typeof window.EC.ai.onChange === 'function') {
-      try { window.EC.ai.onChange(refresh); } catch (e) { }
-    }
   }
   function unwire() {
     if (!state.wired) return;
