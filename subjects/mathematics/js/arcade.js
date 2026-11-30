@@ -7,7 +7,9 @@
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[Math.floor(Math.random() * a.length)], shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a || 1; };
-  const tex = s => GC().inline(s), ARROW = () => GC().ARROW, tick = ok => GC().tick(ok);
+  const tex = s => GC().inline(s), ARROW = () => GC().ARROW, FX = () => window.ArcadeFX;
+  let curHost = null, scenes = [];
+  const tick = (ok, quiet) => { GC().tick(ok); const F = FX(); if (!F || !curHost || quiet) return; const st = curHost.closest('.arc-stage'), tg = curHost.querySelector('.arc-big, .arc-graph, .arc-vs, .arc-tiles') || curHost; if (ok) { F.burst(tg, { n: 34 }); F.pop(tg); } else { F.shake(st, 9); F.flash(st); } };
   let timers = [];
   const every = (f, ms) => { const t = setInterval(f, ms); timers.push(t); return t; };
   const best = (id, v, low) => { const k = 'mq.arc.' + id, b = store.get(k, null); if (v === undefined) return b; if (b === null || (low ? v < b : v > b)) { store.set(k, v); return v; } return b; };
@@ -151,10 +153,10 @@
     const y = ri(-5, 5), a = ri(1, 4), b = ri(1, 4), c = ri(1, 4), d = ri(-4, -1); return [`${a}x + ${b}y = ${a * x + b * y},\\; ${c}x ${d < 0 ? '- ' + -d : '+ ' + d}y = ${c * x + d * y} \\text{ (find } x)`, x];
   }
   function ladder(host) {
-    const go = () => { let rung = 0, lives = 3, cur = null;
+    const go = () => { let rung = 0, lives = 3, cur = null; host.innerHTML = ''; host._cl = null;
       const ask = () => { if (lives <= 0) { const b = best('ladder', rung); if (rung >= 10) points(3, 'Equation Ladder', 'ladder:' + Date.now()); return over(host, `Rung ${rung}`, `Best: <b>${b}</b>. ${rung >= 15 ? 'That is A-grade algebra.' : 'Each block of three rungs is a new kind of equation.'}`, go); }
-        cur = ladderQ(rung); host.innerHTML = `<div class="arc-hud"><span>Rung <b>${rung + 1}</b></span><span>${'❤️'.repeat(lives)}${'🤍'.repeat(3 - lives)}</span></div><div class="arc-ladder">${Array.from({ length: 18 }, (_, i) => `<i class="${i < rung ? 'is-done' : i === rung ? 'is-on' : ''}"></i>`).join('')}</div><div class="arc-big">${tex('$' + cur[0] + '$')}</div><div class="q-in"><span>${tex('$x =$')}</span><input type="text" autocomplete="off" aria-label="x ="><button type="button" class="btn small" data-a="ok">Check</button></div><p class="arc-note" data-msg></p>`;
-        const inp = $('input', host); focus(inp); const sub = () => { const v = numIn(inp.value); if (isNaN(v)) return; const ok = Math.abs(v - cur[1]) < 1e-6; tick(ok); if (ok) rung++; else lives--; $('[data-msg]', host).innerHTML = ok ? 'Up you go.' : `No: ${tex('$x = ' + cur[1] + '$')}`; setTimeout(ask, ok ? 500 : 1700); };
+        cur = ladderQ(rung); if (!$('.arc-scene', host)) { host.innerHTML = '<canvas class="arc-scene arc-climb"></canvas><div class="arc-play"></div>'; if (FX()) { const cl = FX().Climber($('.arc-scene', host)); scenes.push(cl); host._cl = cl; } } if (host._cl) host._cl.set(rung); const play = $('.arc-play', host); play.innerHTML = `<div class="arc-hud"><span>Rung <b>${rung + 1}</b></span><span>${'❤️'.repeat(lives)}${'🤍'.repeat(3 - lives)}</span></div><div class="arc-big">${tex('$' + cur[0] + '$')}</div><div class="q-in"><span>${tex('$x =$')}</span><input type="text" autocomplete="off" aria-label="x ="><button type="button" class="btn small" data-a="ok">Check</button></div><p class="arc-note" data-msg></p>`;
+        const inp = $('input', host); focus(inp); const sub = () => { const v = numIn(inp.value); if (isNaN(v)) return; const ok = Math.abs(v - cur[1]) < 1e-6; tick(ok); if (ok) { rung++; if (host._cl) host._cl.set(rung); } else { lives--; if (host._cl) host._cl.slip(); } $('[data-msg]', host).innerHTML = ok ? 'Up you go.' : `No: ${tex('$x = ' + cur[1] + '$')}`; setTimeout(ask, ok ? 500 : 1700); };
         $('[data-a="ok"]', host).onclick = sub; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); sub(); } }; };
       ask(); };
     startCard(host, 'Rungs 1–3 one-step, 4–6 brackets, 7–9 fractions, 10–12 quadratics, 13–15 indices, 16+ simultaneous. Three wrong answers and you fall.', go);
@@ -229,22 +231,31 @@
     startCard(host, 'One wrong answer ends the streak.', go);
   }
 
-  /* 10. Boss Battle: questions from the practice skills */
+  /* 10. Boss Battle: questions from the practice skills, against an animated dragon */
   function boss(host) {
-    const P = window.Practice, st = store.get('mq.pstage', 'igcse');
-    const BOSSES = { igcse: ['The Algebra Golem', 12], as: ['The Calculus Hydra', 12], a2: ['The Complex Dragon', 14] };
-    const go = stage => { const [name, HP] = BOSSES[stage], ids = P.all().filter(k => k.stage === stage && !(k.lv > 2 && stage === 'igcse' && Math.random() < 0)).map(k => k.id); let hp = HP, me = 3, cur = null, hits = 0;
-      const ask = () => { if (hp <= 0) { const b = best('boss', hits); points(5, 'Boss defeated', 'boss:' + stage + ':' + Date.now()); return over(host, `${name} defeated! 🏆`, `You lost ${3 - me} heart${3 - me === 1 ? '' : 's'}.`, () => go(stage)); }
-        if (me <= 0) return over(host, `${name} won this time`, `You hit it ${hits} times out of ${HP}. Practise the topics you missed, then come back.`, () => go(stage));
-        for (let k = 0; k < 10 && !cur; k++) { const b = P.build(pick(ids), (Math.random() * 2147483647) | 0); if (b && !b.q.fig) cur = b; }
-        const q = cur.q, a = q.a;
-        host.innerHTML = `<div class="arc-hud"><span>${esc(name)}</span><span>You ${'❤️'.repeat(me)}${'🤍'.repeat(3 - me)}</span></div><div class="arc-hp"><i style="--v:${hp / HP * 100}%"></i></div><p class="kicker">${esc(cur.k.title)}</p><div class="drill-q">${tex(q.q)}</div>${a.o ? `<div class="opts">${a.o.map((o, i) => `<button type="button" data-o="${i}">${tex(o)}</button>`).join('')}</div>` : `<div class="q-in"><input type="text" autocomplete="off" aria-label="Your answer"><button type="button" class="btn small" data-a="ok">Attack</button></div>`}<div class="arc-note" data-msg></div>`;
-        const res = ok => { tick(ok); if (ok) { hp--; hits++; } else me--; const shown = P.show(a); $('[data-msg]', host).innerHTML = ok ? '<b>Hit!</b>' : `<b>Ouch.</b> Answer: ${tex(shown)}${q.s && q.s.length ? `<ol class="steps">${q.s.map(x => `<li>${tex(x)}</li>`).join('')}</ol>` : ''}`; $$('input, [data-a], [data-o]', host).forEach(x => x.disabled = true); cur = null; setTimeout(ask, ok ? 700 : 4200); };
-        host.onclick = e => { const o = e.target.closest('[data-o]'); if (o && !o.disabled) return res(+o.dataset.o === a.r); const b = e.target.closest('[data-a="ok"]'); if (b && !b.disabled) { const r = P.check(a, $('input', host).value); if (r === null) return; res(r); } };
-        const inp = $('input', host); if (inp) { focus(inp); inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('[data-a="ok"]', host).click(); } }; } };
+    const P = window.Practice;
+    const BOSSES = { igcse: ['Algebrax the Emerald Wyrm', 12, { body: ['#2f9a6c', '#0c3a2a'], wing: ['#3fb07f', '#0f4a35'], belly: '#f0d27a', eye: '#ffe14a' }], as: ['Calcularis the Storm Drake', 14, { body: ['#4f5ee0', '#151b4f'], wing: ['#6a74ff', '#1b2160'], belly: '#d9e3ff', eye: '#7af7ff' }], a2: ['Imaginus the Crimson Dragon', 16, { body: ['#c8343c', '#3e0a10'], wing: ['#e0484f', '#4a0c12'], belly: '#ffcf8a', eye: '#ffef6a' }] };
+    const go = stage => {
+      const [name, HP, look] = BOSSES[stage], ids = P.all().filter(k => k.stage === stage).map(k => k.id); let hp = HP, me = 3, cur = null, hits = 0, combo = 0;
+      host.innerHTML = `<div class="boss-arena"><canvas class="arc-scene boss-cv"></canvas><div class="boss-top"><b>${esc(name)}</b><div class="boss-hp"><i style="--v:100%"></i><span>${HP} / ${HP}</span></div></div><div class="boss-me"><span class="boss-hearts">${'❤️'.repeat(3)}</span><span class="boss-combo"></span></div><div class="boss-hero" aria-hidden="true">🧙</div></div><div class="arc-play boss-play"></div>`;
+      const dragon = FX() ? FX().Dragon($('.boss-cv', host), look) : null; if (dragon) scenes.push(dragon);
+      const arena = $('.boss-arena', host), play = $('.boss-play', host), heroEl = $('.boss-hero', host);
+      const hud = () => { $('.boss-hp i', host).style.setProperty('--v', hp / HP * 100 + '%'); $('.boss-hp span', host).textContent = `${hp} / ${HP}`; $('.boss-hearts', host).textContent = '❤️'.repeat(me) + '🖤'.repeat(3 - me); $('.boss-combo', host).textContent = combo > 1 ? `Combo ×${combo}` : ''; };
+      const ask = () => {
+        if (hp <= 0) { if (dragon) dragon.die(); if (FX()) { FX().burst(arena, { n: 140, speed: 12, size: 9 }); FX().text('VICTORY!', arena, { size: 64, color: '#ffd84a', life: 110 }); } const b = best('boss', hits); points(5, 'Boss defeated', 'boss:' + stage + ':' + Date.now()); play.innerHTML = `<div class="arc-over"><p class="kicker">Victory</p><h2>${esc(name)} is defeated! 🏆</h2><p>You lost ${3 - me} heart${3 - me === 1 ? '' : 's'}. Best hits in a battle: <b>${b}</b>.</p><div class="hm-row"><button type="button" class="btn small" data-a="again">Fight again ${ARROW()}</button><a class="chip" href="#arcade">Other games</a></div></div>`; $('[data-a="again"]', host).onclick = () => go(stage); return; }
+        if (me <= 0) { if (FX()) { FX().fire(dragon ? dragon.mouth() : arena, [innerWidth / 2, innerHeight], { n: 160 }); FX().text('DEFEATED', arena, { size: 56, color: '#ff6a4a', life: 110 }); } play.innerHTML = `<div class="arc-over"><p class="kicker">Defeat</p><h2>${esc(name)} won this time</h2><p>You hit it ${hits} times out of ${HP}. Practise the skills you missed, then come back stronger.</p><div class="hm-row"><button type="button" class="btn small" data-a="again">Try again ${ARROW()}</button><a class="chip" href="#practice">Practise skills</a></div></div>`; $('[data-a="again"]', host).onclick = () => go(stage); return; }
+        cur = null; for (let k = 0; k < 10 && !cur; k++) { const b = P.build(pick(ids), (Math.random() * 2147483647) | 0); if (b && !b.q.fig) cur = b; }
+        const q = cur.q, a = q.a; hud();
+        play.innerHTML = `<p class="kicker">${esc(cur.k.title)}</p><div class="drill-q">${tex(q.q)}</div>${a.o ? `<div class="opts">${a.o.map((o, i) => `<button type="button" data-o="${i}">${tex(o)}</button>`).join('')}</div>` : `<div class="q-in"><input type="text" autocomplete="off" aria-label="Your answer"><button type="button" class="btn small" data-a="ok">⚔️ Attack</button></div>`}<div class="arc-note" data-msg></div>`;
+        const res = ok => { GC().tick(ok); const F = FX();
+          if (ok) { combo++; const dmg = combo >= 3 ? 2 : 1; hp = Math.max(0, hp - dmg); hits++; if (F) { F.bolt(heroEl, dragon ? dragon.mouth() : arena, combo >= 3 ? 'rgba(255,220,90,1)' : 'rgba(140,230,255,1)'); setTimeout(() => { if (dragon) dragon.hurt(); F.burst(dragon ? dragon.mouth() : arena, { n: 40, colors: ['#fff', '#8ce6ff', '#ffd84a'] }); F.text((combo >= 3 ? 'CRIT −' : '−') + dmg, dragon ? dragon.mouth() : arena, { size: combo >= 3 ? 52 : 40 }); F.shake(arena, 6); }, 260); } }
+          else { combo = 0; me--; if (dragon) dragon.roar(); if (F) { setTimeout(() => { F.fire(dragon ? dragon.mouth() : arena, heroEl, { n: 110 }); }, 250); setTimeout(() => { F.shake(arena, 14); F.flash(arena, 'rgba(255,90,20,.45)'); F.text('−1 ❤️', heroEl, { color: '#ff6a4a' }); }, 650); } }
+          hud(); const shown = P.show(a); $('[data-msg]', play).innerHTML = ok ? `<b>${combo >= 3 ? 'Critical hit!' : 'Hit!'}</b>` : `<b>The dragon breathes fire.</b> Answer: ${tex(shown)}${q.s && q.s.length ? `<ol class="steps">${q.s.map(x => `<li>${tex(x)}</li>`).join('')}</ol>` : ''}`; $$('input, [data-a], [data-o]', play).forEach(x => x.disabled = true); setTimeout(ask, ok ? 1100 : 4600); };
+        play.onclick = e => { const o = e.target.closest('[data-o]'); if (o && !o.disabled) return res(+o.dataset.o === a.r); const b = e.target.closest('[data-a="ok"]'); if (b && !b.disabled) { const r = P.check(a, $('input', play).value); if (r === null) return; res(r); } };
+        const inp = $('input', play); if (inp) { focus(inp); inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('[data-a="ok"]', play).click(); } }; } };
       ask(); };
-    host.innerHTML = `<div class="arc-start"><p>Pick your boss. Each right answer is one hit. Each wrong answer costs a heart, and you see the full working.</p><div class="arc-bosses">${Object.entries(BOSSES).map(([s, [n, hp]]) => `<button type="button" class="arc-card" data-st="${s}"><b>${esc(n)}</b><small>${{ igcse: 'IGCSE', as: 'AS Level', a2: 'A Level' }[s]} · ${hp} HP</small></button>`).join('')}</div></div>`;
-    host.onclick = e => { const b = e.target.closest('[data-st]'); if (b) go(b.dataset.st); };
+    host.innerHTML = `<div class="arc-start"><p>Choose your dragon. Each right answer is a magic bolt; three right in a row is a critical hit for double damage. Each wrong answer and the dragon breathes fire — you lose a heart and see the full working.</p><div class="arc-bosses">${Object.entries(BOSSES).map(([s, [n, hp, lk]]) => `<button type="button" class="arc-card boss-pick" data-st="${s}" style="--b1:${lk.body[0]};--b2:${lk.body[1]}"><span class="boss-egg">🐉</span><b>${esc(n)}</b><small>${{ igcse: 'IGCSE', as: 'AS Level', a2: 'A Level' }[s]} · ${hp} HP</small></button>`).join('')}</div></div>`;
+    host.onclick = e => { const b = e.target.closest('[data-st]'); if (b) { host.onclick = null; go(b.dataset.st); } };
   }
 
   const RUN = { sprint, twentyfour, target, graphs, ladder, higher, primes, estimate, sequence, boss };
@@ -258,8 +269,8 @@
     if (!G) return hub(view);
     document.title = G.name + ' · Fresh Mathematics';
     view.innerHTML = `<div class="page">${shell(G, '<div class="arc-host"></div>')}</div>`;
-    RUN[G.id]($('.arc-host', view));
+    curHost = $('.arc-host', view); RUN[G.id](curHost);
   }
-  function leave() { timers.forEach(clearInterval); timers = []; document.onkeydown = null; }
+  function leave() { timers.forEach(clearInterval); timers = []; document.onkeydown = null; scenes.forEach(x => x.stop()); scenes = []; curHost = null; if (FX()) FX().clear(); }
   window.Arcade = { page, leave, games: GAMES, readExpr, solve };
 })();
