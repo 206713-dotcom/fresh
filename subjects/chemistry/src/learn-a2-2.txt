@@ -1,0 +1,425 @@
+# Quilio Learn: long lessons for Cambridge A Level Chemistry 9701, topics 29 to 37. Original text.
+
+== a-level-t29
+T: An introduction to A Level organic chemistry: the full lesson
+I: A Level organic chemistry adds arenes, acyl chlorides, amides, amino acids and more. This lesson extends your vocabulary of functional groups and mechanisms, explains the structure of benzene with delocalisation, and goes deeper into optical isomerism.
+O: Name and draw compounds with A Level functional groups | Describe electrophilic substitution and addition–elimination as mechanism types | Describe the bonding in benzene: sp², delocalised π system, planar, 120° | Explain optical isomers, chiral centres and their importance in drugs
+
+@ 3 | Warm-up
+?? Why doesn't benzene decolourise bromine water like an alkene does? :: Its π electrons are delocalised around the ring, which makes it much more stable. Addition would destroy that stability, so benzene prefers substitution, and only with a catalyst.
+
+@ 4 | Part 1: new functional groups
+| Group | Example | Name |
+| arene | C₆H₅CH₃ | methylbenzene |
+| phenol | C₆H₅OH | phenol |
+| acyl chloride | CH₃COCl | ethanoyl chloride |
+| amine (secondary) | (CH₃)₂NH | dimethylamine |
+| amide | CH₃CONH₂ | ethanamide |
+| amino acid | H₂NCH₂COOH | aminoethanoic acid (glycine) |
+| nitrile | CH₃CN | ethanenitrile |
+Substituted benzenes are numbered to give the lowest locants: 1,3-dinitrobenzene.
+SIM: ca-29-1
+
+@ 3 | Part 2: reaction types
+- **Electrophilic substitution** (arenes): an electrophile replaces H on the ring, keeping the delocalised system.
+- **Addition–elimination** (acyl chlorides, the nucleophilic acyl substitution): a nucleophile adds to C=O, then Cl⁻ is eliminated.
+- **Condensation** (amides, esters, polymers): two molecules join with loss of a small molecule.
+SIM: ca-29-2
+
+@ 4 | Part 3: benzene
+Each carbon is sp² hybridised, with three σ bonds (two C, one H) at 120°, all in one plane. The remaining p orbital on each carbon overlaps sideways with both neighbours, forming a **delocalised π ring** above and below the plane, holding six electrons.
+Evidence against the Kekulé structure (alternating single/double bonds):
+- all C–C bond lengths are equal (0.139 nm, between single and double)
+- benzene does not readily undergo addition
+- its enthalpy of hydrogenation is about 150 kJ/mol less exothermic than predicted for three C=C bonds (−360 predicted vs about −208 measured): this is the **delocalisation energy**
+SIM: ca-29-3
+
+@ 5 | Part 4: optical isomerism
+A chiral centre gives two enantiomers. They have identical physical properties except they rotate plane-polarised light in opposite directions. A 50 : 50 mixture (**racemic**) shows no rotation.
+In drugs, often only one enantiomer is active; the other may be inactive or harmful. Making a single enantiomer (using chiral catalysts or enzymes) reduces side effects and doses, though it costs more.
+?? How many chiral centres in 2,3-dihydroxybutanedioic acid (tartaric acid)? :: Two: carbons 2 and 3 each have H, OH, COOH and the rest of the molecule.
+SIM: ca-29-4
+
+@ 10 | Part 5: check your understanding
+TRY: ca-29-2 1
+TRY: ca-29-3 2
+TRY: ca-29-4 2
+
+@ 14 | Part 6: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-29-1 2
+TRY: ca-29-2 2
+TRY: ca-29-3 2
+TRY: ca-29-4 1
+
+== a-level-t30
+T: Arenes: the full lesson
+I: Arenes react by electrophilic substitution. This lesson covers the reactions of benzene and methylbenzene, the mechanism in detail, and how substituents direct where the next group goes.
+O: Describe substitution of benzene with Cl₂/Br₂, HNO₃, alkyl and acyl halides | Describe the electrophilic substitution mechanism including generating the electrophile | Describe side-chain oxidation and halogenation of methylbenzene | Predict 2,4- and 3-directing effects of substituents
+
+@ 3 | Warm-up
+?? Why does benzene need a halogen carrier like FeBr₃ to react with bromine? :: Br₂ is not polar enough to attack the stable ring. FeBr₃ polarises it to make a strong electrophile, Br⁺.
+
+@ 4 | Part 1: reactions and mechanism
+| Reaction | Reagents | Electrophile | Product |
+| halogenation | Br₂ with FeBr₃ or AlCl₃ | Br⁺ | bromobenzene |
+| nitration | conc. HNO₃ + conc. H₂SO₄, 25–60 °C | NO₂⁺ | nitrobenzene |
+| alkylation (Friedel–Crafts) | CH₃Cl with AlCl₃ | CH₃⁺ | methylbenzene |
+| acylation (Friedel–Crafts) | CH₃COCl with AlCl₃ | CH₃CO⁺ | phenylethanone |
+| hydrogenation | H₂, Ni or Pt, heat | – | cyclohexane |
+**Generating NO₂⁺**: HNO₃ + 2H₂SO₄ → NO₂⁺ + H₃O⁺ + 2HSO₄⁻.
+## Mechanism
+1. The delocalised π electrons attack the electrophile (curly arrow from the ring to E⁺).
+2. An intermediate forms with a positive charge and a partially broken ring (drawn as a horseshoe from carbon to carbon, open at the carbon bonded to both H and E).
+3. The C–H bond breaks, its electrons returning to the ring (curly arrow from C–H into the ring); H⁺ is lost, regenerating the catalyst.
+SIM: ca-30-1
+
+@ 3 | Part 2: methylbenzene and directing effects
+- With Cl₂ in **UV light**, substitution happens on the **side chain** (free radical): C₆H₅CH₂Cl.
+- With Cl₂ and **AlCl₃**, substitution happens on the **ring**, at positions 2 and 4.
+- Hot alkaline KMnO₄ then acid oxidises the side chain to **benzoic acid**, C₆H₅COOH, whatever its length.
+## Directing effects
+| 2,4-directing (activating) | 3-directing (deactivating) |
+| –OH, –NH₂, –CH₃, –Cl | –NO₂, –COOH, –CHO, –CN |
+Electron-donating groups make the ring more reactive and direct to 2 and 4. Electron-withdrawing groups make it less reactive and direct to 3.
+?? Nitrating nitrobenzene gives which product? :: 1,3-dinitrobenzene, because –NO₂ is 3-directing.
+
+@ 4 | Part 3: exam workshop
+## Friedel–Crafts electrophile
+CH₃COCl + AlCl₃ → CH₃CO⁺ + AlCl₄⁻. After substitution: H⁺ + AlCl₄⁻ → AlCl₃ + HCl, regenerating the catalyst.
+## Why not addition?
+Addition would destroy the delocalised ring, losing about 150 kJ/mol of stability. Substitution keeps it.
+## Order of steps matters
+Nitrating methylbenzene gives the 2- and 4- products, because –CH₃ is 2,4-directing. Friedel–Crafts reactions do not work on strongly deactivated rings such as nitrobenzene, so when a target has two groups in particular positions, the order of the steps decides whether the route works.
+?? Ethylbenzene is heated with alkaline KMnO₄ then acidified. Product? :: Benzoic acid: the whole side chain is oxidised to –COOH.
+?? Which is nitrated faster, benzene or methylbenzene, and why? :: Methylbenzene: the electron-donating –CH₃ increases electron density in the ring, making it more attractive to electrophiles.
+
+@ 8 | Part 4: check your understanding
+TRY: ca-30-1 4
+
+@ 14 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-30-1 7
+
+@ 7 | Part 6: think it through
+?? Why is the nitration of benzene kept below about 55 °C? :: To limit further substitution: above that, dinitration becomes significant.
+?? Write the equation for forming the electrophile in bromination with FeBr₃. :: Br₂ + FeBr₃ → Br⁺ + FeBr₄⁻.
+?? Methylbenzene + Cl₂ with AlCl₃ gives which two main products? :: 2-chloromethylbenzene and 4-chloromethylbenzene (–CH₃ is 2,4-directing), plus HCl.
+?? Why is the intermediate in electrophilic substitution less stable than benzene? :: The delocalised ring is partly broken: only four π electrons are spread over five carbons, and one carbon is sp³.
+
+== a-level-t31
+T: Halogen compounds (A Level): the full lesson
+I: A short topic with a sharp idea: why is the C–Cl bond in chlorobenzene so much harder to break than in a halogenoalkane, and why are acyl chlorides so reactive?
+O: Compare the reactivity of chloroalkanes, chlorobenzene and acyl chlorides to hydrolysis | Explain the difference using bond strength and delocalisation
+
+@ 3 | Warm-up
+?? Chlorobenzene doesn't react with hot NaOH(aq), but chloroethane does. Guess why. :: A lone pair on Cl overlaps with the ring's π system, giving the C–Cl bond partial double-bond character, so it is stronger and harder to break.
+
+@ 4 | Part 1: comparing reactivity
+| Compound | With water | Reason |
+| ethanoyl chloride | violent at room temperature, steamy HCl fumes | C of C=O is very δ+ (attached to both O and Cl), and attack at a planar carbon is easy |
+| chloroethane | slow; needs heating with NaOH(aq) | C–Cl is polar but strong |
+| chlorobenzene | no reaction even when hot | Cl lone pair delocalised into ring; C–Cl stronger; ring electrons repel nucleophiles |
+Test: add water and aqueous silver nitrate. Ethanoyl chloride gives white AgCl immediately; chloroethane slowly on warming; chlorobenzene not at all.
+SIM: ca-31-1
+
+@ 3 | Part 2: why it matters
+Halogenoarenes are stable enough to be used as pesticides and in polymers, but this stability means they persist in the environment. Acyl chlorides are used to make esters and amides quickly and irreversibly, a big advantage over carboxylic acids in synthesis.
+?? Why does ethanoyl chloride make esters better than ethanoic acid does? :: The reaction is fast at room temperature, needs no catalyst, and goes to completion (HCl escapes), whereas esterification with the acid is slow and reversible.
+
+@ 4 | Part 3: worked mechanism
+## Ethanoyl chloride + water (addition–elimination)
+1. A lone pair on the O of water attacks the δ+ carbon of C=O; the C=O π electrons move onto O.
+2. Tetrahedral intermediate: C bonded to O⁻, Cl, CH₃ and OH₂⁺.
+3. The C=O reforms, Cl⁻ leaves; H⁺ is lost from the OH₂⁺. Products: CH₃COOH + HCl.
+## Comparing C–X bond energies
+C–Cl in chloroalkanes ≈ 340 kJ/mol; in chlorobenzene the bond is stronger because of partial double-bond character (Cl lone pair overlap with the π ring).
+?? Arrange C₆H₅Cl, C₂H₅Cl and C₂H₅COCl in order of speed of reaction with water, fastest first. :: C₂H₅COCl > C₂H₅Cl > C₆H₅Cl.
+?? Why does a nucleophile find it hard to approach the carbon in chlorobenzene? :: The electron-rich π cloud of the ring repels the electron-rich nucleophile, and backside attack is blocked by the ring.
+
+@ 6 | Part 4: check your understanding
+TRY: ca-31-1 3
+
+@ 8 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-31-1 4
+
+@ 11 | Part 6: think it through
+?? Why does chlorobenzene not undergo SN1? :: The phenyl carbocation that would form is very unstable: the positive charge sits in an sp² orbital in the plane of the ring and can't be delocalised into the π system.
+?? Why are acyl chlorides handled in a fume cupboard? :: They react with moisture in the air to release corrosive HCl gas.
+?? Bromobenzene vs bromoethane with aqueous silver nitrate in ethanol: what do you see? :: Bromoethane gives a cream precipitate on warming; bromobenzene gives none.
+?? Suggest why C–F bonds make fluorinated polymers like PTFE so unreactive. :: C–F is one of the strongest single bonds, and the F atoms shield the carbon chain from attack.
+?? Which is the better electrophile site: the carbon in CH₃COCl or in CH₃CH₂Cl? :: CH₃COCl: its carbon is attached to both O and Cl, so it's much more δ+, and it's planar and open to attack.
+?? Write the equation for ethanoyl chloride with ethanol, and name the organic product. :: CH₃COCl + C₂H₅OH → CH₃COOC₂H₅ + HCl; ethyl ethanoate.
+
+== a-level-t32
+T: Hydroxy compounds (A Level): the full lesson
+I: This lesson compares alcohols with phenol. The OH group behaves very differently when it's attached to a benzene ring, and that changes both its acidity and the ring's reactivity.
+O: Describe the reaction of alcohols with acyl chlorides and the acidity order of water, ethanol and phenol | Describe phenol's reactions with bases, sodium, bromine water and diazonium salts | Explain why phenol is more acidic than ethanol and why its ring is more reactive than benzene's
+
+@ 3 | Warm-up
+?? Phenol dissolves in NaOH(aq) but ethanol doesn't react with it. What does that say? :: Phenol is acidic enough to react with a strong base; ethanol is not.
+
+@ 4 | Part 1: alcohols and acidity
+Alcohols react with acyl chlorides to give esters (fast, room temperature). With sodium they form alkoxides and hydrogen.
+Acidity: ethanol < water < phenol < carboxylic acids.
+- **Phenol**: the negative charge on the phenoxide ion is **delocalised** into the ring, stabilising the anion.
+- **Ethanol**: the ethyl group is electron-donating, which concentrates the negative charge on O in the ethoxide ion, destabilising it.
+SIM: ca-32-1
+
+@ 6 | Part 2: phenol
+- with NaOH(aq): sodium phenoxide + water (but phenol does not react with carbonates: too weak an acid)
+- with sodium: sodium phenoxide + hydrogen
+- with **bromine water** at room temperature, no catalyst: white precipitate of **2,4,6-tribromophenol** + 3HBr
+- with dilute HNO₃ at room temperature: 2- and 4-nitrophenol
+- with a diazonium salt in alkali: an azo dye
+Why so reactive? A lone pair on the O overlaps with the ring, **increasing the electron density** of the π system, so it attracts electrophiles more strongly and polarises Br₂ without a catalyst.
+?? How many moles of Br₂ react with one mole of phenol? :: Three: substitution at positions 2, 4 and 6.
+SIM: ca-32-2
+
+@ 4 | Part 3: exam workshop
+## Telling ethanol, phenol and ethanoic acid apart
+| Test | Ethanol | Phenol | Ethanoic acid |
+| Na₂CO₃(aq) | no fizz | no fizz | fizzes (CO₂) |
+| NaOH(aq) | no reaction | dissolves | reacts |
+| bromine water | no change | white ppt, decolourises | no change |
+| neutral FeCl₃(aq) | no change | violet colour | (red-brown) |
+?? Why doesn't phenol react with sodium carbonate? :: Phenol is a weaker acid than carbonic acid, so it can't release CO₂ from carbonate.
+?? Write the equation for phenol + bromine water. :: C₆H₅OH + 3Br₂ → C₆H₂Br₃OH + 3HBr.
+
+@ 8 | Part 4: check your understanding
+TRY: ca-32-1 2
+TRY: ca-32-2 2
+
+@ 20 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-32-1 5
+TRY: ca-32-2 5
+
+== a-level-t33
+T: Carboxylic acids and derivatives (A Level): the full lesson
+I: This lesson covers the relative acidity of carboxylic acids, the reactions of acyl chlorides with water, alcohols, phenols and amines, and the addition–elimination mechanism that ties them together.
+O: Explain the relative acidities of carboxylic acids, including chlorinated ones | Describe oxidation of methanoic and ethanedioic acids | Make acyl chlorides from carboxylic acids | Describe reactions of acyl chlorides and their addition–elimination mechanism
+
+@ 3 | Warm-up
+?? Trichloroethanoic acid is about 10 000 times stronger than ethanoic acid. Why? :: The three electronegative Cl atoms withdraw electron density, delocalising and stabilising the negative charge on the carboxylate ion.
+
+@ 4 | Part 1: acidity and oxidation
+- Carboxylic acids are more acidic than alcohols and phenols because the carboxylate charge is delocalised over **two** oxygens.
+- Electron-withdrawing groups (Cl) increase acidity; more Cl and closer to COOH means stronger. Electron-donating alkyl groups decrease it.
+- **Methanoic acid** (HCOOH) can be oxidised (it has an aldehyde-like H): it reduces Tollens' and Fehling's, to CO₂ and H₂O.
+- **Ethanedioic acid** is oxidised by warm acidified KMnO₄ to CO₂ (used in titrations).
+SIM: ca-33-1
+
+@ 3 | Part 2: esters revisited
+Esters can be made from alcohols with acyl chlorides (fast) and phenyl esters only from phenol with acyl chlorides, since phenol is too weak a nucleophile for direct esterification with carboxylic acids.
+SIM: ca-33-2
+
+@ 6 | Part 3: acyl chlorides
+Made from carboxylic acids with PCl₅, PCl₃ (heat) or SOCl₂.
+| Nucleophile | Product |
+| water | carboxylic acid + HCl |
+| alcohol | ester + HCl |
+| phenol | phenyl ester + HCl |
+| ammonia | amide + HCl (NH₄Cl with excess NH₃) |
+| primary amine | N-substituted amide + HCl |
+## Addition–elimination mechanism
+1. The nucleophile's lone pair attacks the δ+ carbon of C=O; the π bond breaks, electrons moving to O.
+2. A tetrahedral intermediate forms.
+3. The C=O reforms and Cl⁻ is eliminated; H⁺ is lost from the nucleophile, forming HCl.
+?? What does ethanoyl chloride give with methylamine? :: N-methylethanamide, CH₃CONHCH₃, plus HCl (which reacts with more methylamine to give methylammonium chloride).
+SIM: ca-33-3
+
+@ 6 | Part 4: check your understanding
+TRY: ca-33-3 3
+
+@ 22 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-33-1 4
+TRY: ca-33-2 4
+TRY: ca-33-3 3
+
+== a-level-t34
+T: Nitrogen compounds (A Level): the full lesson
+I: Nitrogen compounds include amines, phenylamine, azo dyes, amides and amino acids, the building blocks of proteins. This lesson covers how each is made, their basicity, and their reactions.
+O: Describe making amines from halogenoalkanes, nitriles and amides | Explain the relative basicity of ammonia, ethylamine and phenylamine | Describe making phenylamine and azo dyes | Describe amides and their hydrolysis | Describe amino acids, zwitterions, peptide bonds and electrophoresis
+
+@ 3 | Warm-up
+?? Why is phenylamine a weaker base than ammonia? :: The N lone pair is delocalised into the benzene ring, so it is less available to accept a proton.
+
+@ 3 | Part 1: amines and basicity
+Making amines: halogenoalkane + NH₃ (in ethanol, sealed, heat); reduce nitriles with H₂/Ni or LiAlH₄; reduce amides with LiAlH₄.
+**Basicity**: ethylamine > ammonia > phenylamine.
+- Alkyl groups donate electrons, increasing electron density on N.
+- In phenylamine, the lone pair is delocalised into the ring.
+SIM: ca-34-1
+
+@ 4 | Part 2: phenylamine and azo dyes
+Phenylamine is made by reducing nitrobenzene: Sn and concentrated HCl, heat under reflux, then NaOH to free the amine.
+With bromine water: white precipitate of 2,4,6-tribromophenylamine (the NH₂ activates the ring).
+## Azo dyes
+1. **Diazotisation**: phenylamine + HNO₂ (from NaNO₂ + HCl) **below 10 °C** gives benzenediazonium chloride. Above 10 °C it decomposes to phenol + N₂.
+2. **Coupling**: add to phenol in alkaline solution: an orange azo dye with –N=N– linking two rings. The extended delocalised system absorbs visible light, so it's coloured.
+SIM: ca-34-2
+
+@ 3 | Part 3: amides
+Amides are made from acyl chlorides with ammonia or amines. They're **not basic**: the N lone pair is delocalised onto the C=O. Hydrolysis: with acid → carboxylic acid + ammonium salt; with alkali → carboxylate salt + ammonia/amine. Reduction with LiAlH₄ → amine.
+SIM: ca-34-3
+
+@ 6 | Part 4: amino acids
+General formula H₂N–CHR–COOH. In solution they form **zwitterions**, ⁺H₃N–CHR–COO⁻, explaining their high melting points and solubility in water. At low pH the COO⁻ is protonated (overall +); at high pH the NH₃⁺ loses H⁺ (overall −). The **isoelectric point** is the pH where the overall charge is zero.
+Two amino acids join by a **peptide (amide) bond**, losing water. Mixtures are separated by **electrophoresis**: in a buffer at a given pH, ions move towards the electrode of opposite charge; speed depends on charge and size.
+?? At pH 1, which way does glycine move in electrophoresis? :: Towards the negative electrode (cathode): at low pH it is ⁺H₃NCH₂COOH, positively charged.
+SIM: ca-34-4
+
+@ 8 | Part 5: check your understanding
+TRY: ca-34-1 1
+TRY: ca-34-2 1
+TRY: ca-34-4 2
+
+@ 18 | Part 6: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-34-1 3
+TRY: ca-34-2 2
+TRY: ca-34-3 2
+TRY: ca-34-4 2
+
+== a-level-t35
+T: Polymerisation (A Level): the full lesson
+I: This lesson covers condensation polymers in depth: polyesters and polyamides, including proteins, then how to tell what kind of polymer a monomer will make, and which polymers break down in the environment.
+O: Describe the formation of polyesters and polyamides | Draw repeat units and identify monomers | Predict addition or condensation polymerisation from a monomer | Explain why condensation polymers can be hydrolysed and some are biodegradable or photodegradable
+
+@ 3 | Warm-up
+?? Why is nylon called a polyamide? :: Its monomers join by amide links, –CONH–, as in proteins.
+
+@ 4 | Part 1: condensation polymers
+- **Polyesters**: a diol + a dicarboxylic acid (or diacyl chloride), losing H₂O (or HCl) at each link. Example: PET (Terylene) from benzene-1,4-dicarboxylic acid and ethane-1,2-diol. A single monomer with both –OH and –COOH (like lactic acid) also works: poly(lactic acid).
+- **Polyamides**: a diamine + a dicarboxylic acid or diacyl chloride. Nylon-6,6 from hexane-1,6-diamine and hexanedioic acid. Kevlar from benzene-1,4-diamine and benzene-1,4-dicarbonyl chloride: its rigid chains with strong hydrogen bonds between them make it extremely strong.
+- **Proteins**: amino acids joined by peptide links.
+SIM: ca-35-1
+
+@ 5 | Part 2: predicting and degrading
+| Monomer features | Polymerisation |
+| a C=C | addition |
+| two different reactive groups (–OH/–COOH, –NH₂/–COOH, –NH₂/–COCl) on one or two monomers | condensation |
+Condensation polymers contain polar ester or amide links that can be **hydrolysed** (by acids, alkalis or enzymes), so some are **biodegradable** (poly(lactic acid)). Poly(alkenes) cannot be hydrolysed. Some polymers are **photodegradable**: they contain C=O groups that absorb UV and break the chain.
+?? Which is biodegradable: poly(propene) or poly(lactic acid)? :: Poly(lactic acid): its ester links can be hydrolysed. Poly(propene) has only C–C and C–H bonds.
+SIM: ca-35-2
+
+@ 4 | Part 3: drawing workshop
+## From monomers to repeat unit (polyamide)
+Hexane-1,6-diamine H₂N(CH₂)₆NH₂ + hexanedioyl dichloride ClOC(CH₂)₄COCl. Each –NH₂ joins a –COCl, losing HCl, forming –NH–CO–. Repeat unit: –NH(CH₂)₆NHCO(CH₂)₄CO–.
+## Hydrolysis
+Acid hydrolysis of nylon gives the dicarboxylic acid and the diammonium salt; alkaline hydrolysis gives the dicarboxylate salt and the diamine.
+## Hydrogen bonds between chains
+Amide links form N–H···O=C hydrogen bonds between chains, giving nylon and Kevlar high strength.
+?? A polymer's repeat unit is –OCH₂CH₂OOC–C₆H₄–CO–. Identify the monomers. :: Ethane-1,2-diol and benzene-1,4-dicarboxylic acid (PET).
+?? What small molecule is lost when a diacyl chloride forms a polyester with a diol? :: HCl.
+
+@ 8 | Part 4: check your understanding
+TRY: ca-35-1 2
+TRY: ca-35-3 2
+
+@ 20 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-35-1 4
+TRY: ca-35-2 3
+TRY: ca-35-3 3
+
+== a-level-t36
+T: Organic synthesis (A Level): the full lesson
+I: The final organic skill is putting it all together: identify functional groups in large molecules, predict their reactions, and plan multi-step routes including arenes and nitrogen chemistry.
+O: Identify functional groups in complex molecules and predict their reactions | Plan multi-step syntheses using A Level reactions | Explain the importance of chirality in drug synthesis
+
+@ 3 | Warm-up
+?? A drug molecule has an –OH on a ring, a –COOH and an –NH₂. What will NaOH react with? :: The phenolic –OH and the –COOH (both acidic); the –NH₂ is basic and won't react with NaOH.
+
+@ 4 | Part 1: the A Level additions to the map
+| From | To | Reagents and conditions |
+| benzene | nitrobenzene | conc. HNO₃ + conc. H₂SO₄, below 60 °C |
+| nitrobenzene | phenylamine | Sn + conc. HCl, reflux, then NaOH |
+| phenylamine | diazonium salt | NaNO₂ + HCl, below 10 °C |
+| diazonium + phenol | azo dye | alkaline, cold |
+| benzene | alkylbenzene / ketone | RCl or RCOCl with AlCl₃ |
+| methylbenzene | benzoic acid | hot alkaline KMnO₄, then acid |
+| carboxylic acid | acyl chloride | SOCl₂, PCl₅ or PCl₃ |
+| acyl chloride | ester / amide | alcohol or phenol / NH₃ or amine |
+| nitrile or amide | amine | LiAlH₄ (or H₂/Ni for nitriles) |
+| carboxylic acid | primary alcohol | LiAlH₄ in dry ether |
+SIM: ca-36-1
+
+@ 3 | Part 2: practice routes
+**Benzene → phenylamine**: nitration, then reduction with Sn/HCl.
+**Benzene → N-phenylethanamide**: nitration; reduction; then ethanoyl chloride.
+**Ethanoic acid → ethylamine**: SOCl₂ (ethanoyl chloride); NH₃ (ethanamide); LiAlH₄ (ethylamine).
+?? Plan a route from methylbenzene to methyl benzoate. :: Hot alkaline KMnO₄ then acidify (benzoic acid); SOCl₂ (benzoyl chloride); methanol (methyl benzoate). Or acid + methanol with conc. H₂SO₄.
+
+@ 3 | Part 3: exam workshop
+## Functional-group spotting
+For any big molecule, list each group and what it does with common reagents:
+| Group | NaOH(aq) | Na | Br₂(aq) | acidified K₂Cr₂O₇ | 2,4-DNPH |
+| 1°/2° alcohol | – | H₂ | – | oxidised | – |
+| phenol | reacts | H₂ | white ppt | – | – |
+| aldehyde | – | – | – | oxidised | ppt |
+| ketone | – | – | – | – | ppt |
+| carboxylic acid | reacts | H₂ | – | – | – |
+| alkene | – | – | decolourises | – | – |
+| amine | – | – | – | – | – |
+| ester / amide | hydrolysed (heat) | – | – | – | – |
+## Chirality in drugs
+A synthesis that creates a chiral centre from a planar intermediate (carbonyl, carbocation) gives a racemic mixture. Pharmaceutical routes use chiral catalysts, enzymes or chiral starting materials to make one enantiomer.
+?? A molecule has a C=C and a CHO group. What happens with Br₂(aq) and with Tollens'? :: Br₂(aq) decolourises (addition at C=C, and aldehyde oxidation can also occur); Tollens' gives a silver mirror (aldehyde).
+
+@ 6 | Part 4: check your understanding
+TRY: ca-36-1 3
+
+@ 12 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-36-1 6
+
+@ 7 | Part 6: think it through
+?? Plan benzene → 4-nitrophenylamine? Hint: think about which group to introduce first and the directing effects. :: Make phenylamine (nitrate, reduce), protect it as N-phenylethanamide (ethanoyl chloride), nitrate (the amide is 2,4-directing, mainly 4-), then hydrolyse the amide.
+?? Why might a chemist protect an –NH₂ group before nitrating? :: –NH₂ is easily oxidised by nitric acid and is very activating; converting it to an amide moderates it and prevents oxidation.
+?? A route has 4 steps, each with 70% yield. Overall yield? :: 0.7⁴ = 0.24, so 24%. Fewer steps usually means a better overall yield.
+?? Give two reasons to prefer an acyl chloride over a carboxylic acid when making an ester in industry. :: Faster at room temperature and goes to completion (higher yield), with no equilibrium to push.
+
+== a-level-t37
+T: Analytical techniques (A Level): the full lesson
+I: The last topic gives you the full analytical toolkit: thin-layer and gas–liquid chromatography for separating mixtures, and carbon-13 and proton NMR for working out structures.
+O: Describe TLC and calculate Rf | Describe GLC and interpret retention times and peak areas | Interpret ¹³C NMR by number of environments and chemical shift | Interpret ¹H NMR: shifts, integration, splitting (n+1) and D₂O exchange | Combine data to deduce a structure
+
+@ 3 | Warm-up
+?? Why does a proton NMR spectrum of ethanol show three peaks? :: There are three different hydrogen environments: CH₃, CH₂ and OH.
+
+@ 4 | Part 1: chromatography
+- **TLC**: stationary phase silica or alumina on a plate; mobile phase a solvent. Separation by different **adsorption** to the stationary phase and solubility in the mobile phase. Rf = spot distance ÷ solvent distance. Locate colourless spots with UV light or iodine.
+- **GLC**: mobile phase an unreactive gas (N₂ or He); stationary phase a liquid on a solid support in a long column. Separation by **partition** between gas and liquid. Each compound has a characteristic **retention time**; **peak area** is proportional to the amount, so percentage composition can be found.
+SIM: ca-37-1
+
+@ 5 | Part 2: carbon-13 NMR
+Each peak = one carbon environment. Chemical shift (δ, ppm, relative to TMS at 0) tells you the type of carbon: C–C 5–40, C–O 50–90, C=C 110–160 (aromatic too), C=O 160–220.
+?? How many peaks in the ¹³C NMR of propanone and roughly where? :: Two: the two equivalent CH₃ carbons (about 30 ppm) and the C=O (about 205 ppm).
+SIM: ca-37-3
+
+@ 4 | Part 3: proton NMR
+- **Number of peaks**: number of H environments.
+- **Chemical shift**: environment (e.g. R–CH₃ about 0.9, CH₃CO– about 2.1, O–CH about 3.3–4.0, benzene ring H about 7–8, –CHO about 9.5, –COOH about 11).
+- **Integration**: relative number of H's in each environment.
+- **Splitting (n + 1 rule)**: a peak is split into n + 1 lines by n H's on **adjacent** carbons. Singlet, doublet, triplet, quartet.
+- **D₂O exchange**: –OH and –NH peaks disappear when D₂O is added, because H is replaced by D.
+Ethyl group signature: a quartet (CH₂, 2H) and a triplet (CH₃, 3H).
+!key TMS, Si(CH₃)₄, is the reference: one sharp signal, inert, volatile. Solvents like CDCl₃ contain no ¹H.
+SIM: ca-37-4
+
+@ 10 | Part 4: putting it together
+?? A compound C₃H₆O shows a C=O absorption in IR, one ¹H NMR singlet, and gives no silver mirror. Identify it. :: Propanone: one H environment (two equivalent CH₃ groups, singlet), C=O present, and it's a ketone (no Tollens' reaction).
+TRY: ca-37-2 1
+TRY: ca-37-3 1
+TRY: ca-37-4 2
+@ 18 | Part 5: practice round
+More questions from across the topic, marked as you go. Aim to get each one right before moving on; if you miss one, reread the part it came from.
+TRY: ca-37-1 3
+TRY: ca-37-2 2
+TRY: ca-37-3 2
+TRY: ca-37-4 2
+

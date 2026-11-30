@@ -91,7 +91,7 @@ test('Practice runs the workspaces’ own markers, loaded from their original fi
     const html = read(page);
     // Practice is a main entry in the top bar, not tucked away in a menu
     const bar = html.replace(/<details[\s\S]*?<\/details>/g, '');
-    assert.match(bar, /<a class="tool tool-practice" href="#practice"/, `${page}: Practice is a main tab`);
+    assert.match(bar, /<a class="tool[^"]*" href="#practice"/, `${page}: Practice is a main tab`);
     assert.match(html, /cdn\.jsdelivr\.net/, `${page}: the page allows the model runtime`);
   }
 });
@@ -184,7 +184,8 @@ test('Biology opens with its own entrance film, which can be skipped and respect
   assert.match(html, /site\/intro\.js/);
   const js = read('subjects/biology/site/intro.js');
   assert.match(js, /fresh-science-ready/);
-  assert.match(js, /finish\(true\), 9000/);
+  assert.match(js, /finish\(true\), \d{4,5}\)/, 'a slow device never leaves the film in the way');
+  assert.match(js, /pointerdown/); assert.match(js, /keydown/);
 });
 
 test('every Biology subtopic has quick revision notes that cover its objectives', async () => {

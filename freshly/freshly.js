@@ -290,7 +290,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '3';
+  const VERSION = '4';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -419,6 +419,10 @@
     addEventListener('hashchange', () => { place(); setTimeout(place, 400); if (panel && !panel.hidden) { updateSub(); renderStarters(); } });
     addEventListener('scroll', () => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } tuck(); }, { passive: true });
     setInterval(() => { if (!document.hidden) place(); }, 1500);
+    // a site that adds its bottom bar or side rail after loading: move at once, not on the next check
+    if (G.ResizeObserver) { const ro = new ResizeObserver(() => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } }); ro.observe(document.body); }
+    if (G.MutationObserver) { let mq = 0; new MutationObserver(() => { clearTimeout(mq); mq = setTimeout(place, 60); }).observe(document.body, { childList: true }); }
+    setTimeout(place, 120); setTimeout(place, 600);
     if (G.visualViewport) visualViewport.addEventListener('resize', place, { passive: true });
     maybeNudge();
   }

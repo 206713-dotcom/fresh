@@ -497,12 +497,22 @@
   const p2Cache = Object.create(null), p2Pending = Object.create(null);
   let p2IndexP = null, p2BankP = null, p2ActiveBank = null;
 
+  /* One failed request (a 503, a dropped connection, a read error) used to
+     poison this lazy bank for the rest of the tab. Retry a short way — two
+     retries after a small pause — so a one-off server blip heals itself. */
+  const P2_RETRIES = 2, P2_RETRY_MS = 250;
   function p2JSON(url) {
     const f = nativeFetch || window.fetch;
-    return f(url, { cache: 'force-cache' }).then(r => {
-      if (!r.ok) throw new Error(url + ' ' + r.status);
-      return r.json();
-    });
+    function attempt(left) {
+      return Promise.resolve().then(() => f(url, { cache: 'force-cache' })).then(r => {
+        if (!r.ok) throw new Error(url + ' ' + r.status);
+        return r.json();
+      }).catch(err => {
+        if (!left) throw err;
+        return new Promise(resolve => setTimeout(resolve, P2_RETRY_MS)).then(() => attempt(left - 1));
+      });
+    }
+    return attempt(P2_RETRIES);
   }
   function p2Index() {
     return p2IndexP || (p2IndexP = p2JSON(P2_DATA + 'paper2-index.json').catch(e => { p2IndexP = null; throw e; }));
