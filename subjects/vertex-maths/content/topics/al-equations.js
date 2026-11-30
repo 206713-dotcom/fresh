@@ -2,7 +2,7 @@
 // equations with fractions, simultaneous linear equations (elimination, substitution, adding or subtracting the
 // whole equations, adding all the equations of a symmetric system), the classic story types (ages, coins,
 // consecutive integers, digits, scoring), working backwards through a chain of operations, and checking answers.
-import {tex} from '../../js/gen.js';
+import {tex, gcd} from '../../js/gen.js';
 
 // ---------------------------------------------------------------------------------------------------
 // Helpers
@@ -14,7 +14,7 @@ const lin = (a, b, u = 'x', v = 'y') => `${tex.coef(a, u, true)}${tex.coef(b, v)
 /** Pence as text: 85 → '85p', 220 → '£2.20'. */
 const money = p => (p < 100 ? `${p}p` : `£${(p / 100).toFixed(2)}`);
 const ordinal = ['', 'first', 'second', 'third', 'fourth'];
-const PEOPLE = [['Maya', 'mother', 'she'], ['Leo', 'father', 'he'], ['Asha', 'aunt', 'she'], ['Tom', 'grandfather', 'he'], ['Iris', 'uncle', 'he']];
+const PEOPLE = [['Maya', 'mother', 'she'], ['Leo', 'father', 'he'], ['Asha', 'aunt', 'she'], ['Tom', 'teacher', 'she'], ['Iris', 'uncle', 'he']];
 const TIMES = ['', 'once', 'twice', 'three times', 'four times', 'five times', 'six times', 'seven times', 'eight times'];
 
 export default {
@@ -313,9 +313,9 @@ export default {
         const future = r.chance(0.6);
         let c, m, k, n;
         if (future) {
-          do { k = r.int(2, 3); m = k + r.int(1, 4); c = r.int(2, 15); n = c * (m - k) / (k - 1); } while (!Number.isInteger(n) || n > 30 || m * c > 80);
+          do { k = r.int(2, 3); m = k + r.int(1, 4); c = r.int(2, 20); n = c * (m - k) / (k - 1); } while (!Number.isInteger(n) || n > 30 || m * c > 80 || (m - 1) * c < 20);
         } else {
-          do { m = r.int(2, 4); k = m + r.int(1, 4); c = r.int(4, 16); n = c * (k - m) / (k - 1); } while (!Number.isInteger(n) || n >= c || m * c > 80);
+          do { m = r.int(2, 4); k = m + r.int(1, 4); c = r.int(4, 25); n = c * (k - m) / (k - 1); } while (!Number.isInteger(n) || n >= c || m * c > 80 || (m - 1) * c < 20);
         }
         const p = m * c;
         const askAdult = r.chance(0.5);
@@ -325,10 +325,10 @@ export default {
           calc: false,
           prompt: `${kid}’s ${adult} is ${TIMES[m]} as old as ${kid}. ${when} ${pro} ${future ? 'will be' : 'was'} ${TIMES[k]} as old as ${kid}. How old is ${askAdult ? `${kid}’s ${adult}` : kid} now?`,
           answer: {type: 'number', value: askAdult ? p : c},
-          hint: `Let ${kid} be $c$ now. ${future ? `In ${n} years’ time` : `${n} years ago`} both ages ${future ? 'are' : 'were'} different by the same $${n}$ years, so use $c ${sgn} ${n}$ and $${m}c ${sgn} ${n}$.`,
+          hint: `Let ${kid} be $c$ now. Both people’s ages change by the same $${n}$ years.`,
           solution: [`Now: ${kid} $c$, ${adult} $${m}c$.`,
             `$${m}c ${sgn} ${n} = ${k}(c ${sgn} ${n})$, so $${m}c ${sgn} ${n} = ${k}c ${sgn} ${k * n}$.`,
-            `$${future ? `${(m - k) === 1 ? '' : m - k}c = ${(k - 1) * n}` : `${(k - m) === 1 ? '' : k - m}c = ${(k - 1) * n}`}$, so $c = ${c}$${askAdult ? ` and the ${adult} is $${p}$` : ''}.`,
+            `${Math.abs(m - k) === 1 ? 'So' : `$${Math.abs(m - k)}c = ${(k - 1) * n}$, so`} $c = ${c}$${askAdult ? ` and the ${adult} is $${p}$` : ''}.`,
             `Check: ${future ? `in ${n} years` : `${n} years ago`} the ages are $${c + (future ? n : -n)}$ and $${p + (future ? n : -n)}$, and $${p + (future ? n : -n)} = ${k} \\times ${c + (future ? n : -n)}$.`]
         };
       }
@@ -360,15 +360,20 @@ export default {
         let a, b, c, d, x, y;
         do { a = r.nonzero(-5, 6); b = r.nonzero(-5, 6); c = r.nonzero(-5, 6); d = r.nonzero(-5, 6); x = r.int(-6, 9); y = r.int(-6, 9); }
         while (a * d - b * c === 0 || Math.abs(a) === Math.abs(c) && Math.abs(b) === Math.abs(d) || (a < 0 && c < 0));
-        const e = a * x + b * y, f = c * x + d * y, D = a * d - b * c;
+        const e = a * x + b * y, f = c * x + d * y;
+        const g = gcd(b, d), m1 = d / g, m2 = b / g, D = a * m1 - c * m2, Y = b * m1;
+        const scaled = (k, p, q, s) => `$${k === 1 ? '' : k === -1 ? '-' : k}(${lin(p, q)}) = ${k === 1 ? '' : k === -1 ? '-' : k}(${s})$ gives $${lin(p * k, q * k)} = ${s * k}$`;
+        const step1 = m1 === 1 && m2 === 1 ? `The $y$ terms already match ($${Y}y$ in both).`
+          : `Make the $y$ terms match: ${[m1 !== 1 ? scaled(m1, a, b, e) : null, m2 !== 1 ? scaled(m2, c, d, f) : null].filter(Boolean).join(' and ')}.`;
+        const xa = a === 1 ? '' : a === -1 ? '-' : a;
         return {
           calc: false,
           prompt: `Solve the simultaneous equations $${lin(a, b)} = ${e}$ and $${lin(c, d)} = ${f}$. Give your answer as $(x, y)$.`,
           answer: {type: 'point', value: [x, y]},
           hint: 'Multiply the equations so that the $y$ terms match, then add or subtract to remove $y$.',
-          solution: [`Multiply the first equation by $${par(d)}$ and the second by $${par(b)}$: the $y$ terms are now both $${b * d}y$.`,
-            `Subtract: $(${a * d} - ${par(b * c)})x = ${e * d} - ${par(f * b)}$, so $${D}x = ${e * d - f * b}$ and $x = ${x}$.`,
-            `Substitute into the first equation: $${a === 1 ? '' : a === -1 ? '-' : a}${par(x)} ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}y = ${e}$, so $y = ${y}$. The solution is $(${x}, ${y})$.`]
+          solution: [step1,
+            `Subtract the second from the first to remove $y$: $${D}x = ${e * m1 - f * m2}$, so $x = ${x}$.`,
+            `Substitute into the first equation: $${xa}(${x}) ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}y = ${e}$, so $y = ${y}$. The solution is $(${x}, ${y})$.`]
         };
       }
     },
@@ -418,7 +423,7 @@ export default {
           for (let i = 0; i < k; i++) chain.push(2 * (chain[chain.length - 1] + s));
           return {
             calc: false,
-            prompt: `${who} visits ${k === 2 ? 'two' : 'three'} shops. In each shop ${who} spends half of the money they have, and then £$${s}$ more. ${who} leaves the last shop with £$${end}$. How many pounds did ${who} start with?`,
+            prompt: `${who} visits ${k === 2 ? 'two' : 'three'} shops. In each shop, ${who} spends half of the money in the wallet and then £$${s}$ more. ${who} leaves the last shop with £$${end}$. How many pounds did ${who} start with?`,
             answer: {type: 'number', value: start},
             hint: `Undo one shop at a time: add back the £$${s}$, then double.`,
             solution: [`Before each shop the money was $2 \\times (\\text{after} + ${s})$.`, `Working back: $${chain.join(' \\to ')}$.`, `So ${who} started with £$${start}$.`]
@@ -435,7 +440,7 @@ export default {
             if (t === 'sub') { const k = r.int(2, 20); ops.push(['subtracts', k, 'add']); v -= k; }
             if (t === 'div') { const k = r.pick([2, 3, 4]); if (v % k !== 0) { ops = null; break; } ops.push(['divides by', k, 'multiply by']); v /= k; }
           }
-        } while (!ops || v <= 0 || new Set(ops.map(o => o[0])).size < 3);
+        } while (!ops || v <= 0 || new Set(ops.map(o => o[0])).size < 3 || ops.some((o, i) => i > 0 && o[0] === ops[i - 1][0]));
         const steps = ops.map(o => `${o[0]} $${o[1]}$`);
         const back = [...ops].reverse().map(o => `${o[2]} $${o[1]}$`);
         return {
@@ -474,17 +479,17 @@ export default {
           const mode = r.pick(['sum-rev', 'mult-rev', 'sum-rev-down']);
           if (mode === 'sum-rev') {
             const s = r.int(3, 17), d = 9 * r.int(1, 8);
-            cond = n => { const [a, b] = dig(n); return a + b === s && 10 * b + a - n === d; };
+            cond = n => { const [a, b] = dig(n); return b > 0 && a + b === s && 10 * b + a - n === d; };
             text = `The digits of a two-digit number add up to $${s}$. When the digits are reversed, the number increases by $${d}$. What is the number?`;
             sol = n => [`Write the number as $10a + b$: $a + b = ${s}$.`, `Reversing adds $9(b - a) = ${d}$, so $b - a = ${d / 9}$.`, `Solving, $a = ${dig(n)[0]}$ and $b = ${dig(n)[1]}$: the number is $${n}$.`];
           } else if (mode === 'sum-rev-down') {
             const s = r.int(3, 17), d = 9 * r.int(1, 8);
-            cond = n => { const [a, b] = dig(n); return a + b === s && n - (10 * b + a) === d; };
+            cond = n => { const [a, b] = dig(n); return b > 0 && a + b === s && n - (10 * b + a) === d; };
             text = `The digits of a two-digit number add up to $${s}$. When the digits are reversed, the number decreases by $${d}$. What is the number?`;
             sol = n => [`Write the number as $10a + b$: $a + b = ${s}$.`, `Reversing subtracts $9(a - b) = ${d}$, so $a - b = ${d / 9}$.`, `Solving, $a = ${dig(n)[0]}$ and $b = ${dig(n)[1]}$: the number is $${n}$.`];
           } else {
             const k = r.int(2, 8), d = 9 * r.int(1, 8);
-            cond = n => { const [a, b] = dig(n); return n === k * (a + b) && 10 * b + a - n === d; };
+            cond = n => { const [a, b] = dig(n); return b > 0 && n === k * (a + b) && 10 * b + a - n === d; };
             text = `A two-digit number is $${k}$ times the sum of its digits. When $${d}$ is added to it, its digits are reversed. What is the number?`;
             sol = n => [`Write it as $10a + b$: $10a + b = ${k}(a + b)$, so $${10 - k}a = ${k - 1}b$.`, `Adding $${d}$ reverses it: $9(b - a) = ${d}$, so $b - a = ${d / 9}$.`, `Together these give $a = ${dig(n)[0]}$, $b = ${dig(n)[1]}$: the number is $${n}$.`];
           }

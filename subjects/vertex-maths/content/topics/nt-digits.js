@@ -330,7 +330,7 @@ export default {
           answer: {type: 'number', value: ans},
           hint: 'Only the last digit of the base matters. List the last digits of the first few powers until they repeat.',
           solution: [`The last digits of the powers of $${b}$ cycle: $${cyc.join(', ')}$ (length $${L}$).`,
-            `$${n} = ${L} \\times ${Math.floor((n - 1) / L)} + ${p}$${p === L ? `, so (counting a remainder of $0$ as the end of the cycle) it is the last place` : `, so it is place $${p}$ of the cycle`}.`,
+            `$${n} = ${L} \\times ${Math.floor(n / L)} + ${n % L}$${n % L === 0 ? ': a remainder of $0$ means a whole number of laps, so it is the last place of the cycle' : `, so it is place $${p}$ of the cycle`}.`,
             `The last digit is $${ans}$.`]};
       }
     },
@@ -410,21 +410,22 @@ export default {
       // 10a + b = k(a + b)
       id: 'g-digit-multiple', level: 2,
       make(r) {
-        let k, sols;
+        let k, c, sols;
         do {
-          k = r.int(2, 10);
+          k = r.int(2, 9); c = r.chance(0.4) ? 0 : r.int(1, 12);
           sols = [];
-          for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) if (10 * a + b === k * (a + b)) sols.push(10 * a + b);
+          for (let a = 1; a <= 9; a++) for (let b = 0; b <= 9; b++) if (10 * a + b === k * (a + b) + c) sols.push(10 * a + b);
         } while (!sols.length);
         const askSum = r.chance(0.5) && sols.length > 1;
-        const g = gcd(10 - k, k - 1), p = (10 - k) / g, q = (k - 1) / g;
+        const g = gcd(gcd(10 - k, k - 1), c), p = (10 - k) / g, q = (k - 1) / g;
+        const cond = c ? `$${c}$ more than $${k}$ times the sum of their digits` : `equal to $${k}$ times the sum of their digits`;
+        const rhs = (qq, cc) => `${qq === 1 ? '' : qq}b${cc ? ` + ${cc}` : ''}`;
         return {calc: false,
-          prompt: askSum ? `Find the sum of all two-digit numbers that are equal to $${k}$ times the sum of their digits.`
-            : `How many two-digit numbers are equal to $${k}$ times the sum of their digits?`,
+          prompt: askSum ? `Find the sum of all two-digit numbers that are ${cond}.` : `How many two-digit numbers are ${cond}?`,
           answer: {type: 'number', value: askSum ? sols.reduce((x, y) => x + y, 0) : sols.length},
           hint: 'Write the number as $10a + b$ and the condition as an equation; collect the $a$ terms and the $b$ terms.',
-          solution: [`$10a + b = ${k}(a + b)$ gives $${10 - k}a = ${k - 1}b$${k === 10 ? '' : `, so $${p === 1 ? '' : p}a = ${q === 1 ? '' : q}b$`}.`,
-            `The digit solutions give the numbers $${sols.join(', ')}$.`,
+          solution: [`$10a + b = ${k}(a + b)${c ? ` + ${c}` : ''}$ gives $${10 - k}a = ${rhs(k - 1, c)}$${g === 1 ? '' : `, so $${p === 1 ? '' : p}a = ${rhs(q, c / g)}$`}.`,
+            sols.length === 1 ? `With $1 \\le a \\le 9$ and $0 \\le b \\le 9$ the only solution is $${sols[0]}$.` : `With $1 \\le a \\le 9$ and $0 \\le b \\le 9$ the solutions are $${sols.join(', ')}$.`,
             askSum ? `Their sum is $${sols.reduce((x, y) => x + y, 0)}$.` : `There ${sols.length === 1 ? 'is $1$ such number' : `are $${sols.length}$ such numbers`}.`]};
       }
     },
@@ -434,8 +435,7 @@ export default {
       make(r) {
         const [a, b] = r.pickN([2, 3, 4, 7, 8, 9], 2);
         const m = r.int(50, 2500), n = r.int(50, 2500), op = r.pick(['+', '\\times', '-']);
-        let A = lastDigit(a, m), B = lastDigit(b, n);
-        if (op === '-' && (a ** 1 < 1)) A = A;
+        const A = lastDigit(a, m), B = lastDigit(b, n);
         const big = op === '-' ? (BigInt(a) ** BigInt(m) > BigInt(b) ** BigInt(n)) : true;
         const [x, y, X, Y, mx, ny] = big ? [a, b, A, B, m, n] : [b, a, B, A, n, m];
         const ans = op === '+' ? (X + Y) % 10 : op === '\\times' ? (X * Y) % 10 : ((X - Y) % 10 + 10) % 10;
@@ -452,10 +452,11 @@ export default {
       // Palindromes with a divisibility condition (brute force)
       id: 'g-palindromes', level: 3,
       make(r) {
-        const len = r.pick([3, 4, 5]), m = r.pick([3, 4, 5, 6, 9, 11, 12]);
-        if (len === 4 && m === 11) return this.make(r);
+        const len = r.pick([3, 4, 5]), m = r.pick(len === 4 ? [3, 4, 5, 6, 9, 12] : [3, 4, 5, 6, 9, 11, 12]);
         let c = 0, total = 0;
-        for (let n = 10 ** (len - 1); n < 10 ** len; n++) if (isPal(n)) { total++; if (n % m === 0) c++; }
+        const perA = Array(10).fill(0);
+        for (let n = 10 ** (len - 1); n < 10 ** len; n++) if (isPal(n)) { total++; if (n % m === 0) { c++; perA[Math.floor(n / 10 ** (len - 1))]++; } }
+        const byA = perA.slice(1).map((k, i) => `${k}`).join(', ');
         const word = {3: 'three', 4: 'four', 5: 'five'}[len];
         const shape = {3: '\\overline{aba}', 4: '\\overline{abba}', 5: '\\overline{abcba}'}[len];
         const why = {3: 'The digit sum decides it: test $a + b + a$.', 9: 'The digit sum decides it: test the digit sum.',
@@ -465,7 +466,8 @@ export default {
           prompt: `A palindrome reads the same forwards and backwards. How many ${word}-digit palindromes are divisible by $${m}$?`,
           answer: {type: 'number', value: c},
           hint: `Write the palindrome as $${shape}$ with $a \\neq 0$, and turn the test for $${m}$ into a condition on the digits.`,
-          solution: [`There are $${total}$ ${word}-digit palindromes $${shape}$.`, why, `Counting the digit choices that pass gives $${c}$.`]};
+          solution: [`There are $${total}$ ${word}-digit palindromes $${shape}$, with $a$ from $1$ to $9$.`, why,
+            `Go through $a = 1, 2, \\dots, 9$ in turn: the numbers of ways to choose the other digits are $${byA}$.`, `Altogether $${c}$ palindromes.`]};
       }
     }
   ],
