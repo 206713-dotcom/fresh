@@ -481,3 +481,22 @@ a.revcard, a.prcard { overflow: hidden; padding: 0 0 18px; }
 @media (max-width: 640px) { .lx-over { padding-bottom: 4%; gap: 6px; } .lx-over .lx-big { min-height: 40px; padding: 0 18px; font-size: 15px; gap: 8px; } .lx-over .lx-big svg { width: 16px; height: 16px; } }
 /* a stage's banner is a night band in both themes, so its title keeps the light gradient in the light theme too */
 #view .sbanner h1 { background: linear-gradient(100deg, #ffffff 0%, #eef1ff 40%, #c8ebff 68%, #e6d2ff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* ---------- the start screen's equation: Dirac's equation for the electron, written in as the field lights up ---------- */
+.tw-eq { position: absolute; z-index: 2; right: clamp(24px, 6vw, 112px); top: clamp(92px, 16vh, 170px); pointer-events: none; text-align: right; color: #eef2ff; }
+.tw-eq p { margin: 0; }
+.tw-eq-m { font-family: var(--f-hero, var(--f-display)); font-weight: 400; font-size: clamp(30px, 3.5vw, 56px); line-height: 1.3; letter-spacing: 0.01em; white-space: nowrap; padding: 0 0.12em; text-shadow: 0 0 26px rgba(130, 160, 255, 0.55), 0 0 2px rgba(255, 255, 255, 0.35); }
+.tw-eq-m span { display: inline-block; opacity: 0; filter: blur(8px); transform: translateY(0.22em); animation: tw-eq-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(1.3s + var(--i) * 0.12s); }
+.tw-eq-m i { font-style: italic; padding-right: 0.04em; }
+.tw-eq-m sup, .tw-eq-m sub { font-size: 0.56em; line-height: 0; position: relative; }
+.tw-eq-m sup { top: -0.12em; }
+.tw-eq-m sub { top: 0.1em; }
+.tw-eq-c { margin-top: 8px !important; font-size: 13.5px; font-style: italic; color: rgba(196, 204, 245, 0.7); animation: tw-fade 1.6s ease 2.7s backwards; }
+@keyframes tw-eq-in { to { opacity: 1; filter: blur(0); transform: none; } }
+.tw-gate.leaving .tw-eq { opacity: 0; transform: scale(1.04); transition: opacity 0.9s ease, transform 1.6s ease; }
+@media (max-width: 860px) {
+  .tw-eq { right: 0; left: 0; top: clamp(62px, 9vh, 92px); text-align: center; }
+  .tw-eq-m { font-size: clamp(24px, 7.6vw, 36px); }
+  .tw-eq-c { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .tw-eq-m span { animation: none; opacity: 1; filter: none; transform: none; } .tw-eq-c { animation: none; } }

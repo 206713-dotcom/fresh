@@ -1,15 +1,17 @@
 /* Twistor — the start screen. There are no accounts: progress is kept in this browser (localStorage), so the start
-   screen is only a way in. It shows once per visit (sessionStorage), with the twistor drawing itself; Enter flies
-   through the core circle into the site. The header button with the linked rings brings it back. */
+   screen is only a way in. It shows once per visit (sessionStorage), with the quantum-field picture (js/tw-qft.js:
+   electron-positron pairs over a lattice, and Dirac's equation); Enter dives into the field and into the site. Without
+   that script it falls back to the twistor drawing. The header button with the linked rings brings it back. */
 (function () {
   const WL = (window.WL = window.WL || {}), $ = (s) => document.querySelector(s);
   const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   const ss = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} } };
   let sim = null, ready = false;
   function startSim() {
-    if (sim || !WL.twistor) return;
+    const art = WL.qft || WL.twistor;
+    if (sim || !art) return;
     const c = $('#tw-canvas'); if (!c) return;
-    try { sim = WL.twistor.start(c, { intro: !REDUCED }); } catch (e) { sim = null; }
+    try { sim = art.start(c, { intro: !REDUCED }); } catch (e) { sim = null; }
   }
   function stopSim() { if (sim) { sim.stop(); sim = null; } }
   function hide() {
