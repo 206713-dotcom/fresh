@@ -1,4 +1,4 @@
-/* Quilio: video lessons. One long video (about 45 minutes) for each topic, going from the basics to A* depth.
+/* Quilio: video lessons. One long video (about 30 minutes) for each topic, going from the basics to A* depth.
    Like the short films, every frame is drawn live on a canvas from a script, so a video costs a few kilobytes,
    stays sharp at any size and can be scrubbed. The script is data: each scene is a kind (title, points, definition,
    worked calculation, table, "pause and think", exam tip, a scene borrowed from a short film, or a custom drawing)
@@ -247,7 +247,7 @@
   function hub(view) {
     document.title = 'Video lessons · Quilio';
     const stages = G().IDX.stages, seen = store.get('qvl.seen', {});
-    view.innerHTML = `<div class="page vl-hub">${crumbs([['', 'Video lessons']])}<header class="page-head"><p class="kicker">Watch · about 45 minutes each</p><h1>Video lessons</h1><p>One long video for every topic. Each starts from the basics and goes all the way to A* depth: definitions to learn word for word, worked calculations, the mistakes examiners see most, and questions to pause and think about. Chapters let you jump straight to the part you need. The short films in each lecture are still there for quick revision.</p></header>
+    view.innerHTML = `<div class="page vl-hub">${crumbs([['', 'Video lessons']])}<header class="page-head"><p class="kicker">Watch · about 30 minutes each</p><h1>Video lessons</h1><p>One long video for every topic. Each starts from the basics and goes all the way to A* depth: definitions to learn word for word, worked calculations, the mistakes examiners see most, and questions to pause and think about. Chapters let you jump straight to the part you need. The short films in each lecture are still there for quick revision.</p></header>
       ${stages.map(S => `<section class="ps-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="ps-topics">${S.topics.map(T => READY.includes(T.hash) ? `<a class="panel ps-topic vl-topic" href="#video/${T.hash}"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>🎬 Ready${seen[T.hash] ? ' · watched ' + Math.round(seen[T.hash] * 100) + '%' : ''}</small></a>` : `<div class="panel ps-topic vl-soon"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>In production · <a href="#${T.hash}">short lectures</a></small></div>`).join('')}</div></section>`).join('')}</div>`;
   }
   async function lesson(view, T) {
@@ -275,6 +275,6 @@
     hub(view);
   }
   window.addEventListener('hashchange', () => { if (current && !/^#video\//.test(location.hash)) { current.stop(); current = null; } });
-  const banner = T => READY.includes(T.hash) ? `<a class="panel vl-banner" href="#video/${T.hash}"><span class="vl-play">▶</span><span><b>Watch the full video lesson</b><small>About 45 minutes, from the basics to A*, with chapters</small></span></a>` : '';
+  const banner = T => READY.includes(T.hash) ? `<a class="panel vl-banner" href="#video/${T.hash}"><span class="vl-play">▶</span><span><b>Watch the full video lesson</b><small>About 30 minutes, from the basics to A*, with chapters</small></span></a>` : '';
   window.VL = { add, load, page, banner, has: id => READY.includes(id), ready: READY, _prepare: prepare };
 })();
