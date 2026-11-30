@@ -101,12 +101,12 @@ M: Moles of electrons from charge :: **n = Q ÷ F**
 M: Steps in an electrolysis calculation :: **Q = It**; **÷ F** for moles of electrons; **half-equation** ratio; convert to mass or volume
 M: Measurements needed to find L by electrolysis :: **current**, **time**, and **mass of copper** deposited on the cathode
 M: Finding L from the measured value of F :: **L = F ÷ e**
-C: [1] What is formed at the cathode when aqueous potassium sulfate is electrolysed? | potassium | oxygen | *hydrogen | sulfur dioxide | K⁺ has a very negative E⦵, so H⁺ is reduced instead.
+C: [1] Aqueous potassium sulfate is electrolysed with inert electrodes. Which row shows the products? ⟦anode ¦ cathode⟧ | sulfur dioxide ¦ potassium | *oxygen ¦ hydrogen | oxygen ¦ potassium | hydrogen ¦ oxygen | K⁺ has a very negative E⦵, so water is reduced at the cathode; sulfate is not oxidised.
 C: [1] How many moles of electrons are needed to deposit 1 mol of aluminium from Al³⁺? | 1 | 2 | *3 | 6 | Al³⁺ + 3e⁻ → Al.
 C: [1] What is formed at the anode when concentrated aqueous sodium chloride is electrolysed? | oxygen | hydrogen | sodium | *chlorine | The high concentration of chloride ions favours their discharge.
 C: [1] Which expression gives the Faraday constant? | L ÷ e | e ÷ L | *L × e | Q × t | The charge on one mole of electrons.
-N: [3] A current of 2.00 A is passed through aqueous silver nitrate for 15.0 minutes. Calculate the mass of silver deposited, in g. (Ag = 107.9; F = 96 500 C mol⁻¹) => 2.01 ~ 2.0 ~ 2.013 {2*15*60/96500*107.9} | C1 Q = 2.00 × 900 = 1800 C | C1 n(e⁻) = 1800 ÷ 96 500 = 0.01865 mol = n(Ag) | A1 0.01865 × 107.9 = 2.01 g
-N: [3] Calculate the volume of hydrogen, in cm³ at room conditions, formed at the cathode when 0.400 A flows through dilute sulfuric acid for 20.0 minutes. (F = 96 500 C mol⁻¹; molar gas volume 24.0 dm³) => 59.7 ~ 60 ~ 59.69 {0.4*20*60/96500/2*24000} | C1 Q = 0.400 × 1200 = 480 C; n(e⁻) = 4.97 × 10⁻³ mol | C1 2H⁺ + 2e⁻ → H₂, so n(H₂) = 2.49 × 10⁻³ mol | A1 2.49 × 10⁻³ × 24 000 = 59.7 cm³
+N: [3] A current of 1.50 A is passed through aqueous silver nitrate for 25.0 minutes. Calculate the mass of silver deposited at the cathode, in g. [$A_r$: Ag, 107.9; F = 9.65 × 10⁴ C mol⁻¹] => 2.52 {1.5*25*60/96500*107.9} | C1 Q = It = 1.50 × 1500 = 2250 C | C1 n(e⁻) = 2250 ÷ 96 500 = 0.0233 mol = n(Ag) | A1 0.0233 × 107.9 = 2.52 g
+N: [3] A fuel cell works for 40.0 minutes with a current of 3.00 A. Calculate the volume of oxygen used at the cathode, in cm³ at room conditions. O₂ + 4H⁺ + 4e⁻ → 2H₂O. [F = 9.65 × 10⁴ C mol⁻¹; $V_m$ = 24.0 dm³ mol⁻¹] => 448 {3*40*60/96500/4*24000} | C1 Q = 3.00 × 2400 = 7200 C | C1 n(e⁻) = 7200 ÷ 96 500 = 0.0746 mol; n(O₂) = 0.0187 mol | A1 0.0187 × 24 000 = 448 cm³
 N: [3] How long, in seconds, must a current of 1.50 A flow to deposit 0.635 g of copper from aqueous copper(II) sulfate? (Cu = 63.5; F = 96 500 C mol⁻¹) => 1287 ~ 1290 ~ 1286.7 {0.635/63.5*2*96500/1.5} | C1 n(Cu) = 0.0100 mol, so n(e⁻) = 0.0200 mol | C1 Q = 0.0200 × 96 500 = 1930 C | A1 t = 1930 ÷ 1.50 = 1287 s
 Q: [3] Explain why chlorine is formed at the anode when concentrated aqueous sodium chloride is electrolysed, but oxygen is formed when the solution is very dilute.
 + in dilute solution, hydroxide ions (water) are oxidised in preference, giving oxygen :: hydroxide|OH|water
@@ -266,12 +266,12 @@ M: Effect of increasing [Cu²⁺] on E for Cu²⁺/Cu :: E becomes **more positi
 M: The Nernst equation :: **E = E⦵ + (0.059/z) log([oxidised]/[reduced])**
 M: Relationship between ΔG⦵ and E⦵cell :: **ΔG⦵ = −nE⦵cellF**
 M: Why a feasible reaction may not occur :: **high activation energy** (too slow), or **non-standard conditions**
-C: [1] What is the standard cell potential of a cell made from Fe²⁺/Fe (−0.44 V) and Ag⁺/Ag (+0.80 V)? | +0.36 V | −1.24 V | *+1.24 V | +2.04 V | +0.80 − (−0.44) = +1.24 V.
+C: [1] A cell is made from the Fe²⁺/Fe half-cell (E⦵ = −0.44 V) and the Ag⁺/Ag half-cell (E⦵ = +0.80 V). Which row is correct? ⟦E⦵cell ¦ negative electrode⟧ | +0.36 V ¦ Ag | +1.24 V ¦ Ag | *+1.24 V ¦ Fe | +2.04 V ¦ Fe | E⦵cell = +0.80 − (−0.44); iron is oxidised, so it releases electrons.
 C: [1] Which species is the strongest oxidising agent? (E⦵: Zn²⁺/Zn −0.76; Cu²⁺/Cu +0.34; Ag⁺/Ag +0.80 V) | Zn | Zn²⁺ | Cu²⁺ | *Ag⁺ | It is on the left of the half-equation with the most positive E⦵.
 C: [1] In a zinc–copper cell, in which direction do electrons flow in the external circuit? | from copper to zinc | *from zinc to copper | through the salt bridge | they do not flow | Zinc is oxidised at the negative electrode.
 C: [1] What is used as the electrode in a Fe³⁺/Fe²⁺ half-cell? | iron | copper | graphite coated with iron | *platinum | An inert conductor is needed, as neither ion is a solid.
-C: [1] How does E for the Cu²⁺/Cu half-cell change when [Cu²⁺] is decreased? | It becomes more positive. | *It becomes less positive. | It does not change. | It becomes zero. | The equilibrium moves to the left, releasing electrons.
-N: [2] Use the Nernst equation to calculate E, in V, for a Cu²⁺/Cu half-cell in which [Cu²⁺] = 0.0010 mol dm⁻³. (E⦵ = +0.34 V) => 0.25 ~ 0.252 ~ 0.2515 {0.34+0.059/2*log10(0.001)} | C1 E = 0.34 + (0.059 ÷ 2) × log(0.0010) | A1 0.34 − 0.0885 = +0.25 V
+C: [1] The concentration of Cu²⁺ ions in a Cu²⁺/Cu half-cell is decreased. Which row is correct? ⟦electrode potential ¦ reason⟧ | more positive ¦ equilibrium moves right | *less positive ¦ equilibrium moves left | unchanged ¦ only E⦵ matters | less positive ¦ equilibrium moves right | Cu²⁺ + 2e⁻ ⇌ Cu shifts left, releasing electrons.
+N: [2] Use the Nernst equation to calculate the electrode potential, in V, of a Cu²⁺/Cu half-cell in which [Cu²⁺] = 0.0050 mol dm⁻³. [E⦵ = +0.34 V] => 0.272 {0.34+0.059/2*log10(0.005)} | C1 E = E⦵ + (0.059 ÷ 2) log[Cu²⁺] | A1 0.34 + 0.0295 × (−2.30) = +0.272 V
 N: [2] Calculate ΔG⦵, in kJ mol⁻¹, for the reaction Cl₂ + 2Fe²⁺ → 2Cl⁻ + 2Fe³⁺, for which E⦵cell = +0.59 V. (F = 96 500 C mol⁻¹) => -114 ~ −114 ~ -113.9 {-2*0.59*96500/1000} | C1 ΔG = −nE⦵cellF = −2 × 0.59 × 96 500 | A1 −113 870 J mol⁻¹ = −114 kJ mol⁻¹
 Q: [3] Describe the standard hydrogen electrode.
 + hydrogen gas at 101 kPa (1 atm) :: hydrogen gas|H2 gas|101|1 atm
@@ -445,7 +445,7 @@ C: [1] What is the expression for the solubility product of calcium fluoride, Ca
 C: [1] Silver chloride is less soluble in aqueous sodium chloride than in water. What is this called? | buffering | hydrolysis | *the common ion effect | disproportionation | The chloride ion is common to both.
 N: [2] Calculate the pH of 0.0250 mol dm⁻³ aqueous sodium hydroxide at 298 K. (Kw = 1.00 × 10⁻¹⁴ mol² dm⁻⁶) => 12.4 ~ 12.40 ~ 12.398 {-log10(1e-14/0.025)} | C1 [H⁺] = 1.00 × 10⁻¹⁴ ÷ 0.0250 = 4.00 × 10⁻¹³ mol dm⁻³ | A1 pH = −log(4.00 × 10⁻¹³) = 12.40
 N: [2] Calculate the pH of 0.0500 mol dm⁻³ propanoic acid. (Ka = 1.35 × 10⁻⁵ mol dm⁻³) => 3.09 ~ 3.1 ~ 3.085 {-log10(sqrt(1.35e-5*0.05))} | C1 [H⁺] = √(1.35 × 10⁻⁵ × 0.0500) = 8.22 × 10⁻⁴ mol dm⁻³ | A1 pH = 3.09
-N: [2] A buffer contains 0.150 mol dm⁻³ ethanoic acid and 0.100 mol dm⁻³ sodium ethanoate. Calculate its pH. (Ka = 1.74 × 10⁻⁵ mol dm⁻³) => 4.58 ~ 4.6 ~ 4.583 {-log10(1.74e-5*0.15/0.1)} | C1 [H⁺] = 1.74 × 10⁻⁵ × (0.150 ÷ 0.100) = 2.61 × 10⁻⁵ mol dm⁻³ | A1 pH = 4.58
+N: [3] 400 cm³ of 0.125 mol dm⁻³ sodium ethanoate is mixed with 600 cm³ of ethanoic acid. The pH of the buffer is 4.70. Calculate the concentration of the ethanoic acid before mixing, in mol dm⁻³. [Ka = 1.78 × 10⁻⁵ mol dm⁻³] => 0.0937 ~ 0.094 {10**-4.7/1.78e-5*0.05/0.6} | C1 [H⁺] = 10⁻⁴·⁷⁰ = 2.00 × 10⁻⁵; n(CH₃COO⁻) = 0.0500 mol | C1 [HA]/[A⁻] = [H⁺]/Ka = 1.12, so n(HA) = 0.0562 mol | A1 0.0562 ÷ 0.600 = 0.0937 mol dm⁻³
 N: [2] The solubility of barium sulfate is 1.05 × 10⁻⁵ mol dm⁻³. Calculate its Ksp. Give your answer in the form x × 10⁻¹⁰ and enter x. => 1.1 ~ 1.10 ~ 1.1025 {1.05*1.05} | C1 Ksp = [Ba²⁺][SO₄²⁻] = s² | A1 (1.05 × 10⁻⁵)² = 1.10 × 10⁻¹⁰ mol² dm⁻⁶
 Q: [1] Define the term buffer solution.
 + a solution that resists changes in pH when small amounts of acid or alkali are added :: resist|minimis|little change

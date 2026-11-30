@@ -106,12 +106,12 @@ M: Why a reaction is endothermic, in terms of bonds :: **more energy is taken in
 M: Calculating ΔH from bond energies :: **energy of bonds broken − energy of bonds made**
 M: Examples of exothermic reactions :: **combustion**, **neutralisation**, respiration
 M: Examples of endothermic reactions :: **thermal decomposition**, **photosynthesis**
-C: [1] During a reaction in a beaker the temperature falls from 21 °C to 14 °C. What type of reaction is it? | combustion | *endothermic | exothermic | neutralisation | Thermal energy is taken in from the surroundings, so they cool down.
-C: [1] In a reaction pathway diagram for an exothermic reaction, where is the products line? | above the reactants | at the same level as the reactants | *below the reactants | at the top of the hump | Energy has been given out, so the products have less energy than the reactants.
-C: [1] Which statement is correct? | Bond breaking and bond making are both exothermic. | Bond breaking is exothermic and bond making is endothermic. | *Bond breaking is endothermic and bond making is exothermic. | Bond breaking and bond making are both endothermic. | Energy is needed to break bonds and is released when bonds form.
-C: [1] What is the sign of ΔH for the combustion of methane? | *negative | positive | zero | it has no sign | Combustion is exothermic, so ΔH is negative.
-N: [3] Calculate the enthalpy change, in kJ/mol, for H₂ + F₂ → 2HF. Bond energies in kJ/mol: H–H 436, F–F 158, H–F 562. => -530 ~ −530 {436+158-2*562} | C1 bonds broken: 436 + 158 = 594 | C1 bonds made: 2 × 562 = 1124 | A1 594 − 1124 = −530 kJ/mol
-N: [3] Calculate the enthalpy change, in kJ/mol, for 2H₂ + O₂ → 2H₂O. Bond energies in kJ/mol: H–H 436, O=O 496, O–H 463. => -484 ~ −484 {2*436+496-4*463} | C1 bonds broken: (2 × 436) + 496 = 1368 | C1 bonds made: 4 × 463 = 1852 | A1 1368 − 1852 = −484 kJ/mol
+C: [1] Ammonium nitrate is dissolved in water in a beaker. The temperature falls from 21.5 °C to 14.0 °C. Which row describes this change? ⟦type of change ¦ sign of ΔH⟧ | endothermic ¦ negative | *endothermic ¦ positive | exothermic ¦ negative | exothermic ¦ positive | Thermal energy is taken in from the surroundings, so they cool down and ΔH is positive.
+C: [1] Which row is correct for the reaction pathway diagram of an exothermic reaction? ⟦energy of the products compared with the reactants ¦ sign of ΔH⟧ | higher ¦ positive | higher ¦ negative | lower ¦ positive | *lower ¦ negative | Energy is given out to the surroundings, so the products have less energy than the reactants.
+C: [1] Which row describes the energy changes when bonds are broken and when bonds are made? ⟦breaking bonds ¦ making bonds⟧ | exothermic ¦ exothermic | exothermic ¦ endothermic | *endothermic ¦ exothermic | endothermic ¦ endothermic | Energy is needed to break bonds and is released when new bonds form.
+C: [1] Hydrogen burns: 2H–H + O=O → 2H–O–H. The bond energies, in kJ/mol, are H–H 436, O=O 498 and O–H 464. What is the enthalpy change for the reaction as written? | *−486 kJ/mol | +486 kJ/mol | −922 kJ/mol | +442 kJ/mol | Broken: 2 × 436 + 498 = 1370. Made: 4 × 464 = 1856. ΔH = 1370 − 1856 = −486 kJ/mol.
+N: [3] Nitrogen reacts with hydrogen: N₂ + 3H₂ → 2NH₃, ΔH = −92 kJ/mol. The bond energies are N≡N 945 kJ/mol and H–H 436 kJ/mol. Calculate the bond energy of the N–H bond in kJ/mol. => 391 {(945+3*436+92)/6} | C1 energy to break bonds = 945 + (3 × 436) = 2253 kJ | C1 energy released making bonds = 2253 + 92 = 2345 kJ | A1 2NH₃ has 6 N–H bonds: 2345 ÷ 6 = 391 kJ/mol
+N: [3] Methane burns: CH₄ + 2O₂ → CO₂ + 2H₂O. The bond energies, in kJ/mol, are C–H 412, O=O 496, C=O 805 and O–H 463. Calculate the enthalpy change for this reaction in kJ/mol. => -822 ~ −822 {4*412+2*496-(2*805+4*463)} | C1 bonds broken: (4 × 412) + (2 × 496) = 2640 | C1 bonds made: (2 × 805) + (4 × 463) = 3462 | A1 2640 − 3462 = −822 kJ/mol
 Q: [2] Define activation energy.
 + the minimum energy :: minimum|least
 + that colliding particles must have to react :: collid|collision|particles|react
@@ -183,7 +183,7 @@ M: Signs of a chemical change :: **colour change**, **gas given off**, **precipi
 M: Why dissolving salt in water is a physical change :: **no new substance** is formed; the salt can be **recovered by evaporation**
 M: Why burning magnesium is a chemical change :: a **new substance** (magnesium oxide) is formed
 M: Energy change in a chemical change :: there is usually an **energy change** (heat given out or taken in)
-C: [1] Which is a chemical change? | boiling water | dissolving sugar in water | melting ice | *rusting of iron | Rusting makes a new substance, hydrated iron(III) oxide.
+C: [1] Which changes are chemical changes? §1 rusting of iron §2 melting of ice §3 burning of magnesium | 1, 2 and 3 | 1 and 2 only | *1 and 3 only | 2 and 3 only | Rusting and burning make new substances. Melting only changes the state.
 C: [1] Which is a physical change? | burning methane | *evaporating ethanol | neutralising an acid | electrolysing molten lead(II) bromide | Evaporation only changes the state: the ethanol is still ethanol.
 C: [1] What always happens in a chemical change? | A gas is given off. | The mass decreases. | *A new substance is formed. | The temperature rises. | A chemical change is defined by the formation of new substances.
 Q: [2] State two differences between a physical change and a chemical change.
@@ -297,11 +297,11 @@ M: Why the mass method is unsuitable for hydrogen :: hydrogen has a **very low d
 M: Steeper curve on a rate graph :: a **faster** rate of reaction
 M: Flat part of a rate graph :: the reaction has **finished**: a **reactant has been used up**
 M: Why the rate decreases during a reaction :: the **concentration of reactants decreases**, so collisions are **less frequent**
-C: [1] Why does a powder react faster than a lump of the same solid? | The particles have more energy. | The activation energy is lower. | *More particles are exposed for collisions. | The concentration is higher. | A powder has a larger surface area, so collisions are more frequent.
-C: [1] How does a catalyst increase the rate of a reaction? | It increases the energy of the particles. | It increases the concentration. | *It lowers the activation energy. | It increases the surface area. | With a lower activation energy, a greater proportion of collisions are successful.
+C: [1] Small lumps of marble react with dilute hydrochloric acid at 25 °C. The experiment is repeated and the rate is greater. Which change could cause this? ⟦marble ¦ temperature⟧ | large lumps ¦ 25 °C | large lumps ¦ 15 °C | *powder ¦ 35 °C | small lumps ¦ 15 °C | A powder has a larger surface area and a higher temperature gives more frequent, more energetic collisions.
+C: [1] Which row describes the effect of a catalyst? ⟦activation energy ¦ mass of catalyst at the end⟧ | increased ¦ decreased | lowered ¦ decreased | *lowered ¦ unchanged | unchanged ¦ unchanged | A catalyst gives a route with a lower activation energy and is unchanged at the end of the reaction.
 C: [1] On a graph of volume of gas against time, what does a horizontal line show? | The reaction is at its fastest. | The gas is escaping. | *The reaction has stopped. | The temperature is rising. | No more gas is made because a reactant has been used up.
 C: [1] Which method is unsuitable for following the rate of a reaction that produces hydrogen? | collecting the gas in a gas syringe | *measuring the loss in mass | collecting the gas over water | counting bubbles | Hydrogen is so light that the loss in mass is too small to measure accurately.
-N: [2] A reaction produces 60 cm³ of gas in the first 40 s. Calculate the average rate of reaction in cm³/s. => 1.5 {60/40} | C1 rate = volume ÷ time | A1 60 ÷ 40 = 1.5 cm³/s
+N: [2] Magnesium reacts with dilute hydrochloric acid. 42 cm³ of hydrogen is collected in the first 30 s. Calculate the average rate of reaction over this time in cm³/s. => 1.4 {42/30} | C1 rate = volume of gas ÷ time | A1 42 ÷ 30 = 1.4 cm³/s
 Q: [3] Explain, using collision theory, why increasing the temperature increases the rate of a reaction.
 + particles have more (kinetic) energy, or move faster :: energy|faster
 + so they collide more frequently :: frequen|more often|per second
@@ -418,8 +418,8 @@ M: Conditions for the Contact process :: **450 °C**, **200 kPa (2 atm)**, **van
 M: Why 450 °C is used in the Haber process :: a **compromise**: lower temperature gives a **higher yield** but a **slower rate**
 M: Why a very high pressure is not used :: it is **expensive** (strong equipment, energy) and **dangerous**
 C: [1] What is true when a reversible reaction is at equilibrium? | The forward and reverse reactions have stopped. | The concentrations of reactants and products are equal. | *The forward and reverse reactions have the same rate. | Only the forward reaction is taking place. | Both reactions continue at equal rates, so the concentrations stay constant.
-C: [1] For N₂(g) + 3H₂(g) ⇌ 2NH₃(g), what is the effect of increasing the pressure? | No effect on the position of equilibrium. | *The equilibrium shifts to the right. | The equilibrium shifts to the left. | The yield of ammonia decreases. | There are fewer gas molecules on the right (2) than on the left (4).
-C: [1] Which catalyst is used in the Contact process? | iron | nickel | platinum | *vanadium(V) oxide | Vanadium(V) oxide is the Contact process catalyst; iron is used in the Haber process.
+C: [1] The Haber process is shown: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). The forward reaction is exothermic. Which row shows the conditions that give the highest equilibrium yield of ammonia? ⟦pressure ¦ temperature⟧ | high ¦ high | *high ¦ low | low ¦ high | low ¦ low | High pressure favours the side with fewer gas molecules. Low temperature favours the exothermic forward reaction.
+C: [1] Which statements about the Contact process are correct? §1 The pressure used is about 200 atm. §2 The catalyst is vanadium(V) oxide. §3 The temperature used is about 450 °C. | 1, 2 and 3 | 1 and 2 only | 1 and 3 only | *2 and 3 only | The Contact process uses a pressure of 1–2 atm. A pressure of about 200 atm is used in the Haber process.
 C: [1] What colour change is seen when water is added to anhydrous cobalt(II) chloride? | blue to white | *blue to pink | pink to blue | white to blue | Anhydrous cobalt(II) chloride is blue and the hydrated form is pink.
 Q: [2] State two features of a reversible reaction at equilibrium in a closed system.
 + the rate of the forward reaction equals the rate of the reverse reaction :: rate
@@ -555,10 +555,10 @@ M: Define oxidising agent :: a substance that **oxidises another substance** and
 M: Define reducing agent :: a substance that **reduces another substance** and is **itself oxidised**
 M: In Zn + Cu²⁺ → Zn²⁺ + Cu :: **Zn is oxidised** (loses electrons), so it is the reducing agent; **Cu²⁺ is reduced**, so it is the oxidising agent
 M: Oxidation number of sulfur in H₂SO₄ :: **+6**
-C: [1] In the reaction 2Mg + O₂ → 2MgO, what happens to magnesium? | It is reduced, because it gains oxygen. | *It is oxidised, because it loses electrons. | It is reduced, because it loses electrons. | It is oxidised, because it gains electrons. | Magnesium goes from 0 to +2: it loses electrons and gains oxygen.
-C: [1] What is the oxidation number of iron in Fe₂O₃? | +2 | *+3 | +6 | −3 | 2Fe + 3(−2) = 0, so each Fe is +3.
-C: [1] In the reaction Cl₂ + 2KBr → 2KCl + Br₂, which substance is the oxidising agent? | Br₂ | *Cl₂ | KBr | KCl | Chlorine gains electrons (it is reduced), so it oxidises the bromide ions.
-C: [1] A substance turns acidified aqueous potassium manganate(VII) from purple to colourless. What does this show? | The substance is an acid. | The substance is an oxidising agent. | *The substance is a reducing agent. | The substance is a catalyst. | The manganate(VII) has been reduced, so the substance added is a reducing agent.
+C: [1] Magnesium burns in oxygen: 2Mg + O₂ → 2MgO. Which row describes what happens to the magnesium? ⟦oxidised or reduced ¦ reason⟧ | reduced ¦ it gains oxygen | *oxidised ¦ it loses electrons | reduced ¦ it loses electrons | oxidised ¦ it gains electrons | Magnesium atoms lose two electrons each to form Mg²⁺: loss of electrons is oxidation.
+C: [1] What is the oxidation number of manganese in potassium manganate(VII), KMnO₄? | +2 | +4 | +6 | *+7 | +1 + Mn + 4(−2) = 0, so Mn is +7, as the Roman numeral shows.
+C: [1] Chlorine reacts with aqueous potassium iodide: Cl₂ + 2KI → 2KCl + I₂. Which row is correct? ⟦oxidising agent ¦ reducing agent⟧ | *Cl₂ ¦ KI | KI ¦ Cl₂ | Cl₂ ¦ I₂ | I₂ ¦ KCl | Chlorine gains electrons, so it oxidises the iodide ions; the iodide ions give electrons, so KI is the reducing agent.
+C: [1] A solution of substance Y is added to acidified aqueous potassium manganate(VII). Which row shows the colour change and what it shows about Y? ⟦colour change ¦ Y is⟧ | purple to colourless ¦ an oxidising agent | *purple to colourless ¦ a reducing agent | colourless to purple ¦ a reducing agent | orange to green ¦ a reducing agent | The manganate(VII) ions are reduced, so Y has given electrons: Y is a reducing agent.
 Q: [2] Define oxidation in terms of electrons and in terms of oxidation number.
 + loss of electrons :: loss|lose|losing
 + increase in oxidation number :: increase
@@ -698,11 +698,11 @@ M: Define strong acid :: an acid that is **completely dissociated** in aqueous s
 M: Define weak acid :: an acid that is **partially dissociated** in aqueous solution
 M: Equation showing hydrochloric acid is a strong acid :: $\mathrm{HCl(aq) \rightarrow H^+(aq) + Cl^-(aq)}$
 M: Equation showing ethanoic acid is a weak acid :: $\mathrm{CH_3COOH(aq) \rightleftharpoons H^+(aq) + CH_3COO^-(aq)}$
-C: [1] What are the products when dilute sulfuric acid reacts with zinc? | zinc sulfate and water | *zinc sulfate and hydrogen | zinc oxide and hydrogen | zinc sulfate and carbon dioxide | An acid and a metal give a salt and hydrogen.
-C: [1] What colour is methyl orange in an alkaline solution? | blue | colourless | red | *yellow | Methyl orange is red in acid and yellow in alkali.
+C: [1] Which statement about dilute nitric acid is correct? | *It reacts with copper(II) carbonate to form carbon dioxide. | It reacts with potassium hydroxide to form hydrogen. | It turns thymolphthalein blue. | It has a pH greater than 7. | acid + carbonate → salt + water + carbon dioxide. An acid and an alkali give a salt and water only.
+C: [1] Which row shows the colours of litmus and methyl orange in dilute hydrochloric acid? ⟦litmus ¦ methyl orange⟧ | blue ¦ yellow | red ¦ yellow | *red ¦ red | blue ¦ red | Both indicators are red in acid. In alkali, litmus is blue and methyl orange is yellow.
 C: [1] Which gas is given off when ammonium chloride is warmed with aqueous sodium hydroxide? | *ammonia | chlorine | hydrogen | oxygen | A base reacts with an ammonium salt to give ammonia.
 C: [1] Which statement describes a weak acid? | It has a low concentration. | It has a pH above 7. | *It is partially dissociated in aqueous solution. | It does not react with metals. | Weak means only some of the molecules dissociate into ions.
-C: [1] Which solution has the highest concentration of H⁺ ions? | *pH 1 | pH 5 | pH 7 | pH 12 | The lower the pH, the higher the concentration of hydrogen ions.
+C: [1] Which solution has the highest concentration of H⁺(aq) ions? | aqueous ammonia, pH 11 | *dilute nitric acid, pH 1 | dilute ethanoic acid, pH 3 | pure water, pH 7 | The lower the pH, the higher the concentration of hydrogen ions.
 Q: [2] Explain the difference between a strong acid and a weak acid.
 + a strong acid is completely dissociated (ionised) in aqueous solution :: complete|fully|total
 + a weak acid is partially dissociated :: partial|incomplete|not fully|partly|slightly
@@ -775,7 +775,7 @@ M: Classifying an oxide by experiment :: test whether it reacts with an **acid**
 M: An oxide that reacts with acid but not with alkali :: a **basic** oxide
 M: An oxide that reacts with alkali but not with acid :: an **acidic** oxide
 M: Oxide type and metallic character :: **metallic** elements form **basic** oxides; **non-metallic** elements form **acidic** oxides
-C: [1] Which oxide is acidic? | calcium oxide | copper(II) oxide | *sulfur dioxide | zinc oxide | Sulfur is a non-metal, so its oxide is acidic.
+C: [1] Which oxide dissolves in water to give a solution with a pH below 7? ⟦oxide ¦ solubility in water⟧ | *sulfur dioxide ¦ soluble | copper(II) oxide ¦ insoluble | calcium oxide ¦ soluble | silicon(IV) oxide ¦ insoluble | Sulfur dioxide is an acidic oxide and dissolves to form an acidic solution. Calcium oxide gives an alkaline solution.
 C: [1] Which oxide is amphoteric? | *aluminium oxide | carbon dioxide | calcium oxide | sulfur dioxide | Aluminium oxide reacts with both acids and bases.
 C: [1] An oxide reacts with dilute hydrochloric acid and with aqueous sodium hydroxide. What type of oxide is it? | acidic | *amphoteric | basic | neutral | Reacting with both an acid and a base makes it amphoteric.
 Q: [2] State what is meant by an amphoteric oxide, and name one example.
@@ -885,10 +885,10 @@ M: Define hydrated and anhydrous :: hydrated: **chemically combined with water**
 M: Define water of crystallisation :: the **water molecules present in hydrated crystals**
 M: Formulae of two hydrated salts :: **CuSO₄·5H₂O** and **CoCl₂·6H₂O**
 M: Why the titration is repeated without indicator :: to obtain a **pure salt** (not contaminated by indicator), using the **same volumes**
-C: [1] Which salt is insoluble in water? | sodium carbonate | potassium chloride | *barium sulfate | ammonium nitrate | Barium, calcium and lead sulfates are insoluble.
+C: [1] Which row is correct? ⟦soluble in water ¦ insoluble in water⟧ | barium sulfate ¦ silver nitrate | *silver nitrate ¦ silver chloride | calcium carbonate ¦ sodium carbonate | lead(II) chloride ¦ potassium nitrate | All nitrates are soluble. Silver chloride, barium sulfate, calcium carbonate and lead(II) chloride are insoluble.
 C: [1] Which method is used to prepare potassium nitrate from potassium hydroxide and nitric acid? | precipitation | adding excess solid and filtering | *titration | electrolysis | Both reactants are soluble, so a titration with an indicator is needed.
 C: [1] Which pair of solutions gives a precipitate of silver chloride? | silver nitrate and sodium nitrate | *silver nitrate and sodium chloride | sodium chloride and potassium nitrate | silver chloride and water | Mixing the soluble salts brings Ag⁺ and Cl⁻ ions together.
-C: [1] In the preparation of copper(II) sulfate, why is excess copper(II) oxide added to the acid? | to make the reaction faster | to make larger crystals | *to make sure all the acid has reacted | to dry the crystals | Any acid left over would contaminate the salt.
+C: [1] Magnesium sulfate is made from magnesium carbonate and dilute sulfuric acid: MgCO₃ + H₂SO₄ → MgSO₄ + H₂O + CO₂. Which row shows the reagent used in excess and how the crystals are obtained? ⟦reagent in excess ¦ how the crystals are obtained⟧ | magnesium carbonate ¦ filter, then evaporate to dryness | *magnesium carbonate ¦ filter, heat to the crystallisation point, then cool | dilute sulfuric acid ¦ evaporate to dryness | dilute sulfuric acid ¦ heat to the crystallisation point, then cool | The excess solid is removed by filtering, so no acid is left. Heating only to the crystallisation point lets hydrated crystals form as it cools.
 Q: [5] Describe how to make pure, dry crystals of copper(II) sulfate from copper(II) oxide and dilute sulfuric acid.
 + add copper(II) oxide to warm acid until it is in excess (no more dissolves) :: excess|no more
 + filter to remove the unreacted copper(II) oxide :: filter

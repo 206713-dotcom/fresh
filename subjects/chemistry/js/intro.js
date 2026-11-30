@@ -18,7 +18,7 @@ window.addEventListener('fresh-science-ready', () => {
   let gl = null; try { gl = c.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
   if (!gl || !window.Orbital) { setTimeout(() => finish(true), 250); return; }
 
-  const wide = window.innerWidth >= 980, N = window.innerWidth < 700 ? 12000 : 24000;
+  const wide = window.innerWidth >= 980, N = window.innerWidth < 700 ? 9000 : 16000;
   const VS = `attribute vec3 aFrom; attribute vec3 aTo; attribute float aSF; attribute float aST; attribute float aSeed;
 uniform float uMix, uYaw, uPitch, uAspect, uSize, uZoom, uGrow, uBurst; uniform vec2 uCentre;
 varying float vSign; varying float vDepth; varying float vHot;
@@ -86,7 +86,7 @@ void main(){
     up('aFrom', from.pos, 3); up('aTo', to.pos, 3); up('aSF', from.sg, 1); up('aST', to.sg, 1);
     const L = SEQ[i].last ? ['', ''] : LABEL[SEQ[i].to]; cap.classList.remove('on'); setTimeout(() => { cap.firstChild.textContent = L[0]; cap.lastChild.textContent = L[1]; if (L[0]) cap.classList.add('on'); }, 70);
   }
-  function size() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.max(1, Math.round(c.clientWidth * dpr)), h = Math.max(1, Math.round(c.clientHeight * dpr)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } gl.viewport(0, 0, w, h); }
+  function size() { const dpr = Math.min(window.devicePixelRatio || 1, 1.25), w = Math.max(1, Math.round(c.clientWidth * dpr)), h = Math.max(1, Math.round(c.clientHeight * dpr)); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } gl.viewport(0, 0, w, h); }
   const ease = x => x * x * (3 - 2 * x), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   up('aFrom', clouds.table.pos, 3); up('aTo', clouds.table.pos, 3); up('aSF', clouds.table.sg, 1); up('aST', clouds.table.sg, 1);
   const FREEZE = /[?&]introT=([\d.]+)/.exec(location.search);   // for checking a single frame: ?introT=1.4
@@ -112,7 +112,7 @@ void main(){
     gl.uniform1f(U.uMix, mix); gl.uniform1f(U.uYaw, yaw); gl.uniform1f(U.uPitch, pitch); gl.uniform1f(U.uAspect, asp); gl.uniform1f(U.uZoom, zoom); gl.uniform1f(U.uBurst, burst);
     gl.uniform2f(U.uCentre, cen[0], cen[1]); gl.uniform1f(U.uSize, h * 0.0125 * Math.sqrt(24000 / N)); gl.uniform1f(U.uTint, tint);
     gl.uniform3f(U.uPos, 0.035, 0.235, 0.6); gl.uniform3f(U.uNeg, 0.93, 0.43, 0.06); gl.uniform3f(U.uTintCol, 0.753, 0.075, 0.42);
-    gl.uniform1f(U.uHalo, 1); gl.uniform1f(U.uGrow, 3.4); gl.uniform1f(U.uAlpha, 0.028 * (1 - tint)); gl.drawArrays(gl.POINTS, 0, N);
+    gl.uniform1f(U.uHalo, 1); gl.uniform1f(U.uGrow, 3.0); gl.uniform1f(U.uAlpha, 0.028 * 1.28 / 0.3 * (1 - tint)); gl.drawArrays(gl.POINTS, 0, Math.floor(N * 0.3));
     gl.uniform1f(U.uHalo, 0); gl.uniform1f(U.uGrow, 1 + 0.25 * tint); gl.uniform1f(U.uAlpha, 0.5 + 0.35 * tint); gl.drawArrays(gl.POINTS, 0, N);
   }
   const skip = () => finish(true);

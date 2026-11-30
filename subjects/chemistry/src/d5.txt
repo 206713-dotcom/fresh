@@ -51,8 +51,8 @@ M: Colour of iodine in an organic solvent :: **purple**
 M: Colour of aqueous bromine :: **orange**
 M: Structure of the halogens :: **simple molecular**, diatomic
 C: [1] Which halogen is a red-brown liquid at room temperature? | chlorine | *bromine | iodine | fluorine | Bromine is the only liquid halogen at room temperature.
-C: [1] Why is iodine less volatile than chlorine? | The I–I bond is stronger. | Iodine is more electronegative. | *Iodine molecules have more electrons, so id–id forces are stronger. | Iodine forms hydrogen bonds. | More electrons give stronger intermolecular forces.
-C: [1] Which bond is the weakest? | Cl–Cl | Br–Br | *I–I | H–Cl | Bond strength decreases as the atoms get larger.
+C: [1] Which row explains why iodine is less volatile than chlorine? ⟦electrons in the molecule ¦ forces between molecules⟧ | fewer ¦ weaker | *more ¦ stronger id–id forces | more ¦ hydrogen bonds | fewer ¦ stronger covalent bonds | Larger molecules with more electrons have stronger instantaneous dipole–induced dipole forces.
+C: [1] Which bond is the weakest? | Cl–Cl | Br–Br | *I–I | H–Cl | Larger atoms give longer, weaker bonds: the bonding pair is further from the nuclei.
 C: [1] What colour is iodine vapour? | green | orange | brown | *purple | Iodine sublimes to a purple vapour.
 Q: [3] Describe and explain the trend in volatility of the elements chlorine, bromine and iodine.
 + volatility decreases down the group (boiling points increase) :: decreas|less volatile|boiling point
@@ -135,8 +135,8 @@ M: Order of thermal stability of the hydrogen halides :: **HCl > HBr > HI**
 M: Why HI is the least thermally stable :: the **H–I bond is the longest and weakest**, so least energy is needed to break it
 M: Observation when a hot wire is put into hydrogen iodide :: **purple vapour** (iodine)
 C: [1] Which halogen is the strongest oxidising agent? | *chlorine | bromine | iodine | They are equal. | Oxidising power decreases down the group.
-C: [1] What is observed when aqueous bromine is added to aqueous potassium iodide? | no change | a white precipitate | *a brown solution | a green gas | Bromine oxidises iodide ions to iodine.
-C: [1] Which hydrogen halide decomposes most easily on heating? | HCl | HBr | *HI | They are equally stable. | The H–I bond is the weakest.
+C: [1] Aqueous bromine is added to aqueous potassium iodide and to aqueous potassium chloride in separate tubes. Which row shows the results? ⟦with KI(aq) ¦ with KCl(aq)⟧ | no change ¦ brown | *brown ¦ no change | brown ¦ brown | colourless ¦ orange | Bromine oxidises iodide to iodine but cannot oxidise chloride.
+C: [1] A hot glass rod is put into separate samples of HCl, HBr and HI. Which row is correct? ⟦hydrogen halide that decomposes most easily ¦ colour seen⟧ | HCl ¦ green | HBr ¦ orange | *HI ¦ purple | HI ¦ brown | The H–I bond is the weakest, and iodine vapour is purple.
 C: [1] In the reaction Cl₂ + 2I⁻ → 2Cl⁻ + I₂, what is the oxidising agent? | I⁻ | *Cl₂ | Cl⁻ | I₂ | Chlorine gains electrons and is reduced.
 Q: [3] Describe and explain the relative thermal stabilities of the hydrogen halides HCl, HBr and HI.
 + thermal stability decreases from HCl to HI :: decreas|least stable|less stable|HCl > HBr|most stable
@@ -238,9 +238,9 @@ M: Products from the reduction of sulfuric acid by iodide :: **SO₂, S and H₂
 M: Observations with sodium iodide and concentrated sulfuric acid :: **purple fumes / black solid**, **yellow solid**, smell of **bad eggs**
 M: Change in oxidation number of sulfur when H₂S is formed :: **+6 to −2**
 C: [1] Which halide ion is the strongest reducing agent? | F⁻ | Cl⁻ | Br⁻ | *I⁻ | Reducing power increases down the group.
-C: [1] A cream precipitate forms with acidified silver nitrate. It dissolves in concentrated but not in dilute aqueous ammonia. Which ion is present? | chloride | *bromide | iodide | sulfate | Silver bromide is cream and dissolves only in concentrated ammonia.
-C: [1] What is observed when concentrated sulfuric acid is added to solid sodium chloride? | purple fumes | orange fumes | *steamy fumes only | a yellow solid | HCl is formed and is not oxidised.
-C: [1] Which product shows that iodide is a stronger reducing agent than bromide? | HI | SO₂ | NaHSO₄ | *H₂S | Only iodide reduces sulfur all the way to −2.
+C: [1] A solid Q dissolves in water. Its solution does not react with dilute sulfuric acid. With acidified aqueous silver nitrate it gives a precipitate that dissolves in concentrated but not in dilute aqueous ammonia. What is Q? | BaBr₂ | BaI₂ | *MgBr₂ | MgI₂ | Barium ions would give a white precipitate with sulfuric acid; the cream AgBr dissolves only in concentrated ammonia.
+C: [1] Concentrated sulfuric acid is added to solid sodium halides. Which row is correct? ⟦NaCl ¦ NaI⟧ | purple fumes ¦ steamy fumes only | *steamy fumes only ¦ purple fumes and H₂S | orange fumes ¦ steamy fumes only | steamy fumes and SO₂ ¦ steamy fumes only | HCl is not oxidised. HI is a strong reducing agent and reduces the acid as far as H₂S.
+C: [1] Solid NaX reacts with concentrated sulfuric acid. The sulfur-containing product with the lowest oxidation number of sulfur is SO₂. Which halide is X? | F | Cl | *Br | I | Bromide reduces sulfur from +6 to +4. Iodide goes as far as −2; chloride does not reduce it.
 C: [1] What is the oxidation number of sulfur in SO₂? | +2 | *+4 | +6 | −2 | x + 2(−2) = 0.
 Q: [3] Describe how aqueous silver nitrate and aqueous ammonia are used to distinguish between chloride and bromide ions.
 + chloride gives a white precipitate; bromide gives a cream precipitate :: white & cream
@@ -320,7 +320,7 @@ M: Why chlorine is added to drinking water :: to **kill bacteria**
 M: Dissociation of chloric(I) acid :: $\mathrm{HOCl \rightleftharpoons H^+ + ClO^-}$
 M: Use of sodium chlorate(I) :: **bleach**
 C: [1] What is the oxidation number of chlorine in NaClO₃? | +1 | +3 | *+5 | +7 | +1 + x + 3(−2) = 0.
-C: [1] Which products form when chlorine reacts with cold dilute aqueous sodium hydroxide? | NaCl and NaClO₃ | *NaCl and NaClO | NaClO and NaClO₃ | NaCl and O₂ | Cold dilute alkali gives chloride and chlorate(I).
+C: [1] Chlorine reacts separately with cold dilute and hot concentrated aqueous sodium hydroxide. Which row shows the chlorine-containing products? ⟦cold dilute ¦ hot concentrated⟧ | NaCl and NaClO₃ ¦ NaCl and NaClO | *NaCl and NaClO ¦ NaCl and NaClO₃ | NaClO only ¦ NaClO₃ only | NaCl and NaClO ¦ NaClO and NaClO₃ | Oxidation numbers: −1 and +1 when cold; −1 and +5 when hot.
 C: [1] Which species kill bacteria when chlorine is added to water? | Cl₂ and HCl | Cl⁻ and H⁺ | *HOCl and ClO⁻ | H₂O and O₂ | Chloric(I) acid and the chlorate(I) ion are the active species.
 C: [1] Why is the reaction of chlorine with sodium hydroxide a disproportionation? | Chlorine is only reduced. | Sodium is oxidised. | *Chlorine is both oxidised and reduced. | Oxygen is reduced. | The same element rises and falls in oxidation number.
 Q: [3] Write the equation for the reaction of chlorine with hot concentrated aqueous sodium hydroxide, and explain why it is a disproportionation.
@@ -436,10 +436,10 @@ M: How PAN forms :: **NO and NO₂** react with **unburned hydrocarbons** (in su
 M: What PAN is a component of :: **photochemical smog**
 M: Direct role of NO₂ in acid rain :: it reacts with water and oxygen to form **nitric acid**
 M: Catalytic role of NO₂ in acid rain :: $\mathrm{SO_2 + NO_2 \rightarrow SO_3 + NO}$, then $\mathrm{NO + \tfrac{1}{2}O_2 \rightarrow NO_2}$ (regenerated)
-C: [1] Why is nitrogen gas unreactive? | It is a noble gas. | It has weak intermolecular forces. | *It has a very strong triple bond and is non-polar. | It has a full outer shell of electrons in each atom. | A lot of energy is needed to break the N≡N bond.
+C: [1] Which row explains why nitrogen gas is unreactive? ⟦bond ¦ polarity⟧ | weak single bond ¦ polar | strong double bond ¦ polar | *very strong triple bond ¦ non-polar | very strong triple bond ¦ polar | A lot of energy is needed to break N≡N, and the molecule has no partial charges to attract reagents.
 C: [1] Which reaction removes nitrogen monoxide in a catalytic converter? | $\mathrm{N_2 + O_2 \rightarrow 2NO}$ | *$\mathrm{2NO + 2CO \rightarrow N_2 + 2CO_2}$ | $\mathrm{2NO + O_2 \rightarrow 2NO_2}$ | $\mathrm{NO + SO_2 \rightarrow NO_2 + SO}$ | NO is reduced to nitrogen by carbon monoxide.
 C: [1] What is the shape of the ammonium ion? | pyramidal | square planar | *tetrahedral | trigonal planar | Four bonding pairs and no lone pairs.
-C: [1] Which pollutant is formed from oxides of nitrogen and unburned hydrocarbons? | carbon monoxide | sulfur dioxide | *peroxyacetyl nitrate | ozone only | PAN is a component of photochemical smog.
+C: [1] Which statements about nitrogen dioxide in the air are correct? §1 It is formed when NO from car engines is oxidised. §2 It catalyses the oxidation of SO₂ to SO₃. §3 It is involved in the formation of photochemical smog. | *1, 2 and 3 | 1 and 2 only | 1 and 3 only | 2 and 3 only | NO₂ forms from NO, is regenerated in acid rain formation and reacts with hydrocarbons in sunlight to give PAN.
 C: [1] In the oxidation of atmospheric SO₂ to SO₃, what is the role of NO₂? | reducing agent | product | *catalyst | acid | It is regenerated when NO reacts with oxygen.
 Q: [2] Explain the lack of reactivity of nitrogen gas.
 + the triple bond is very strong (high bond energy) :: strong|bond energy

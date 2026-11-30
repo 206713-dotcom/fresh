@@ -86,10 +86,10 @@ M: Why atomic radius increases down a group :: **more shells**; outer electrons 
 M: Radius of a cation compared with its atom :: **smaller**: one fewer shell (same nuclear charge attracting fewer electrons)
 M: Radius of an anion compared with its atom :: **larger**: more electrons, so more **repulsion**, with the same nuclear charge
 M: Trend in radius Na⁺, Mg²⁺, Al³⁺ :: **decreases**: same number of electrons, **increasing nuclear charge**
-C: [1] How many neutrons are in an atom of $\mathrm{^{56}_{26}Fe}$? | 26 | *30 | 56 | 82 | Neutrons = 56 − 26 = 30.
-C: [1] Which particle is deflected the most in an electric field, when all travel at the same velocity? | neutron | proton | *electron | alpha particle | The electron has by far the largest charge-to-mass ratio.
-C: [1] Which species has 18 electrons and 20 neutrons? | $\mathrm{^{40}_{20}Ca}$ | *$\mathrm{^{37}_{17}Cl^-}$ | $\mathrm{^{35}_{17}Cl^-}$ | $\mathrm{^{39}_{19}K^+}$ | Cl⁻ has 17 + 1 = 18 electrons, and 37 − 17 = 20 neutrons.
-C: [1] Which ion has the smallest radius? | Na⁺ | Mg²⁺ | *Al³⁺ | Cl⁻ | All three cations have 10 electrons; Al³⁺ has the greatest nuclear charge.
+C: [1] Which row is correct for the species $\mathrm{^{56}_{26}Fe^{3+}}$? ⟦protons ¦ neutrons ¦ electrons⟧ | 26 ¦ 30 ¦ 26 | *26 ¦ 30 ¦ 23 | 26 ¦ 56 ¦ 23 | 30 ¦ 26 ¦ 29 | 56 − 26 = 30 neutrons; the 3+ ion has lost three electrons.
+C: [1] Beams of protons, neutrons and electrons, all with the same velocity, pass through the same electric field. Which row is correct? ⟦beam deflected most ¦ beam not deflected⟧ | proton ¦ electron | *electron ¦ neutron | neutron ¦ proton | proton ¦ neutron | The electron has the largest charge-to-mass ratio; the neutron is uncharged.
+C: [1] Which species contains 18 electrons and 20 neutrons? | $\mathrm{^{40}_{20}Ca}$ | *$\mathrm{^{37}_{17}Cl^-}$ | $\mathrm{^{35}_{17}Cl^-}$ | $\mathrm{^{40}_{19}K^+}$ | Cl⁻ has 17 + 1 = 18 electrons and 37 − 17 = 20 neutrons. ⁴⁰K⁺ has 18 electrons but 21 neutrons; ⁴⁰Ca has 20 electrons.
+C: [1] Which ion has the smallest radius? | Na⁺ | Mg²⁺ | *Al³⁺ | F⁻ | All four ions have 10 electrons; Al³⁺ has the greatest nuclear charge, so its electrons are pulled in most.
 Q: [3] Explain why atomic radius decreases across Period 3 from sodium to chlorine.
 + the nuclear charge (number of protons) increases :: nuclear charge|proton
 + electrons are added to the same shell, so shielding is similar (constant) :: same shell|shielding
@@ -159,7 +159,7 @@ M: Relative atomic mass of an element with several isotopes :: the **weighted me
 C: [1] Which statement about isotopes of the same element is correct? | They have different numbers of protons. | They have different chemical properties. | *They have different numbers of neutrons. | They have different numbers of electrons. | Isotopes differ only in the number of neutrons.
 C: [1] Why do $\mathrm{^{35}Cl}$ and $\mathrm{^{37}Cl}$ have the same chemical properties? | They have the same mass. | They have the same number of neutrons. | *They have the same electronic configuration. | They have the same density. | Chemical properties are decided by the electrons.
 C: [1] How many neutrons are in an atom of $\mathrm{^{18}_{8}O}$? | 8 | *10 | 18 | 26 | 18 − 8 = 10.
-N: [2] Bromine consists of 50.5% bromine-79 and 49.5% bromine-81. Calculate its relative atomic mass, to one decimal place. => 80.0 ~ 79.99 ~ 80 {(50.5*79+49.5*81)/100} | C1 (50.5 × 79) + (49.5 × 81) = 7999 | A1 7999 ÷ 100 = 80.0
+N: [2] A sample of bromine contains 50.69% bromine-79 and 49.31% bromine-81. Calculate the relative atomic mass of bromine, to two decimal places. => 79.99 {(50.69*79+49.31*81)/100} | C1 (50.69 × 79) + (49.31 × 81) = 7998.62 | A1 7998.62 ÷ 100 = 79.99
 Q: [2] Define the term isotopes.
 + atoms (of the same element) with the same number of protons :: proton
 + but different numbers of neutrons :: neutron
@@ -273,9 +273,9 @@ M: Shape of an s orbital :: **spherical**
 M: Shape of a p orbital :: **dumb-bell** (two lobes)
 M: Define free radical :: a species with **one or more unpaired electrons**
 C: [1] What is the maximum number of electrons in a 3d sub-shell? | 2 | 6 | *10 | 18 | Five d orbitals, two electrons each.
-C: [1] What is the electronic configuration of a copper atom? | [Ar] 3d⁹ 4s² | *[Ar] 3d¹⁰ 4s¹ | [Ar] 3d⁸ 4s² 4p¹ | [Ar] 4s² 4p⁶ 3d³ | A full 3d sub-shell is more stable.
+C: [1] Which row shows the electronic configurations of a copper atom and a copper(II) ion? ⟦Cu ¦ Cu²⁺⟧ | [Ar] 3d⁹ 4s² ¦ [Ar] 3d⁹ | *[Ar] 3d¹⁰ 4s¹ ¦ [Ar] 3d⁹ | [Ar] 3d¹⁰ 4s¹ ¦ [Ar] 3d⁸ 4s¹ | [Ar] 3d⁹ 4s² ¦ [Ar] 3d⁷ 4s² | Copper has a full 3d sub-shell. Electrons are removed from 4s before 3d.
 C: [1] What is the electronic configuration of Fe²⁺? | [Ar] 3d⁴ 4s² | [Ar] 3d⁵ 4s¹ | *[Ar] 3d⁶ | [Ar] 3d⁶ 4s² | The two 4s electrons are lost first.
-C: [1] How many unpaired electrons are there in a nitrogen atom in its ground state? | 0 | 1 | 2 | *3 | The three 2p electrons occupy separate orbitals.
+C: [1] How many unpaired electrons are there in a ground-state atom of each element? ⟦nitrogen ¦ oxygen⟧ | 3 ¦ 0 | *3 ¦ 2 | 1 ¦ 2 | 3 ¦ 4 | N: 2p³, three electrons in separate orbitals. O: 2p⁴, one pair and two unpaired.
 C: [1] Which sub-shell is filled immediately after 3p? | 3d | *4s | 4p | 4d | 4s is lower in energy than 3d.
 Q: [2] Write the full electronic configuration of (a) a sulfur atom (Z = 16) and (b) a calcium ion, Ca²⁺ (Z = 20).
 + S: 1s² 2s² 2p⁶ 3s² 3p⁴ :: 3p⁴|3p4
@@ -361,9 +361,9 @@ M: What a large jump in successive IEs shows :: the electron is removed from a *
 M: Finding the group from successive IEs :: count the electrons removed **before the first large jump**
 M: Why ionisation energies arise :: the **attraction between the nucleus and the outer electron** must be overcome
 C: [1] Which equation represents the second ionisation energy of calcium? | $\mathrm{Ca(g) \rightarrow Ca^{2+}(g) + 2e^-}$ | $\mathrm{Ca(s) \rightarrow Ca^{2+}(g) + 2e^-}$ | *$\mathrm{Ca^+(g) \rightarrow Ca^{2+}(g) + e^-}$ | $\mathrm{Ca^+(aq) \rightarrow Ca^{2+}(aq) + e^-}$ | One electron is removed from each gaseous 1+ ion.
-C: [1] The first five ionisation energies of an element are 738, 1451, 7733, 10 541 and 13 629 kJ mol⁻¹. Which group is it in? | 1 | *2 | 13 | 14 | The large jump comes after the second electron.
-C: [1] Why is the first ionisation energy of sulfur lower than that of phosphorus? | Sulfur has a smaller nuclear charge. | Sulfur has more shells. | *Sulfur has a pair of electrons in one 3p orbital, which repel. | Sulfur's outer electron is in a 3d orbital. | Spin-pair repulsion makes the paired electron easier to remove.
-C: [1] Which element has the highest first ionisation energy? | Na | Mg | Al | *Ar | Ionisation energy generally increases across a period.
+C: [1] The first five ionisation energies of an element, in kJ mol⁻¹, are 578, 1817, 2745, 11 577 and 14 842. In which group of the Periodic Table is the element? | 1 | 2 | *13 | 14 | The large jump comes after the third electron, so there are three outer electrons.
+C: [1] Which statement explains why the first ionisation energy of sulfur is lower than that of phosphorus? | Sulfur has a smaller nuclear charge. | Sulfur has an extra electron shell. | *Two electrons in one 3p orbital of sulfur repel each other. | The outer electron of sulfur is in a 3d orbital. | Spin-pair repulsion makes one of the paired 3p electrons easier to remove.
+C: [1] Which element in Period 3 has the second-highest first ionisation energy? | Na | Mg | P | *Cl | First ionisation energy generally increases across the period; argon is the highest and chlorine second.
 Q: [3] Define the term first ionisation energy.
 + the energy required to remove one electron (from each atom) :: remov
 + in one mole of gaseous atoms :: gas
@@ -440,10 +440,10 @@ M: Calculating $A_r$ from isotopic abundances :: **Σ(isotopic mass × % abundan
 M: Calculating $M_r$ :: **add the $A_r$ values** of all the atoms in the formula
 M: Why "weighted mean" is used :: elements are a **mixture of isotopes** in different abundances
 C: [1] What is the unified atomic mass unit defined as? | the mass of a hydrogen atom | the mass of a carbon-12 atom | *one twelfth of the mass of a carbon-12 atom | one mole of carbon-12 atoms | The standard is one twelfth of the mass of a carbon-12 atom.
-C: [1] What is the relative formula mass of Al₂(SO₄)₃? (Al = 27.0, S = 32.1, O = 16.0) | 150.1 | 315.3 | *342.3 | 450.3 | (2 × 27.0) + 3 × (32.1 + 64.0) = 342.3.
+C: [1] What is the relative formula mass of aluminium sulfate, Al₂(SO₄)₃? [$A_r$: O, 16.0; Al, 27.0; S, 32.1] | 150.1 | 315.3 | *342.3 | 450.3 | (2 × 27.0) + 3 × (32.1 + 64.0) = 342.3.
 C: [1] Which term should be used for the relative mass of sodium chloride? | relative atomic mass | relative isotopic mass | relative molecular mass | *relative formula mass | Sodium chloride is ionic and has no molecules.
-N: [2] Copper is 69.2% copper-63 and 30.8% copper-65. Calculate its relative atomic mass to one decimal place. => 63.6 {(69.2*63+30.8*65)/100} | C1 (69.2 × 63) + (30.8 × 65) = 6361.6 | A1 6361.6 ÷ 100 = 63.6
-N: [2] Gallium has two isotopes, gallium-69 and gallium-71, and a relative atomic mass of 69.7. Calculate the percentage abundance of gallium-71. => 35 {(69.7-69)/2*100} | C1 [71x + 69(100 − x)] ÷ 100 = 69.7 | A1 2x = 70, so x = 35%
+N: [2] A sample of copper contains 69.17% copper-63 and 30.83% copper-65. Calculate the relative atomic mass of copper, to three significant figures. => 63.6 {(69.17*63+30.83*65)/100} | C1 (69.17 × 63) + (30.83 × 65) = 6361.66 | A1 6361.66 ÷ 100 = 63.6
+N: [2] Antimony has two isotopes, antimony-121 and antimony-123, and a relative atomic mass of 121.8. Calculate the percentage abundance of antimony-123. => 40 {(121.8-121)/2*100} | C1 let $x$ = % of Sb-123: [123$x$ + 121(100 − $x$)] ÷ 100 = 121.8 | A1 2$x$ = 80, so $x$ = 40%
 Q: [2] Define the term relative atomic mass.
 + the weighted mean (average) mass of the atoms of an element :: mean|average
 + relative to one twelfth of the mass of a carbon-12 atom (the unified atomic mass unit) :: twelfth|1/12|unified
@@ -512,10 +512,10 @@ M: Number of ions in 1 mol of CaCl₂ :: **3 mol** of ions: 1.81 × 10²⁴
 M: Mass of one atom :: **molar mass ÷ Avogadro constant**
 M: Amount in 9.0 g of water :: 9.0 ÷ 18.0 = **0.50 mol**
 M: Mass of 0.25 mol of NaOH (M = 40.0) :: **10.0 g**
-C: [1] How many molecules are there in 0.50 mol of nitrogen gas? | 3.01 × 10²² | *3.01 × 10²³ | 6.02 × 10²³ | 1.20 × 10²⁴ | 0.50 × 6.02 × 10²³.
-C: [1] How many atoms are there in 1.0 mol of ammonia, NH₃? | 6.02 × 10²³ | 1.81 × 10²⁴ | *2.41 × 10²⁴ | 3.01 × 10²⁴ | Each molecule has four atoms.
+C: [1] How many molecules are there in 0.25 mol of nitrogen gas? [$L$ = 6.02 × 10²³ mol⁻¹] | 1.51 × 10²² | *1.51 × 10²³ | 3.01 × 10²³ | 3.01 × 10²² | 0.25 × 6.02 × 10²³ = 1.51 × 10²³ molecules.
+C: [1] How many atoms are there in 0.50 mol of ammonia, NH₃? [$L$ = 6.02 × 10²³ mol⁻¹] | 3.01 × 10²³ | 9.03 × 10²³ | *1.20 × 10²⁴ | 2.41 × 10²⁴ | Each molecule has four atoms: 0.50 × 4 × 6.02 × 10²³.
 C: [1] What is the amount of substance in 8.0 g of oxygen gas, O₂? | 0.125 mol | *0.25 mol | 0.50 mol | 4.0 mol | 8.0 ÷ 32.0 = 0.25 mol.
-N: [2] Calculate the number of molecules in 3.60 g of water. Give your answer in the form x × 10²³ and enter x. (L = 6.02 × 10²³ mol⁻¹) => 1.2 ~ 1.20 {3.6/18*6.02} | C1 n = 3.60 ÷ 18.0 = 0.200 mol | A1 0.200 × 6.02 × 10²³ = 1.20 × 10²³
+N: [2] Calculate the number of molecules in 5.40 g of water. Give your answer in the form $x$ × 10²³ and enter $x$. [$M_r$: H₂O, 18.0; $L$ = 6.02 × 10²³ mol⁻¹] => 1.81 {5.4/18*6.02} | C1 n = 5.40 ÷ 18.0 = 0.300 mol | A1 0.300 × 6.02 × 10²³ = 1.81 × 10²³
 N: [2] Calculate the mass, in g, of 1.505 × 10²³ atoms of magnesium. (Ar: Mg = 24.3) => 6.08 ~ 6.1 ~ 6.075 {1.505/6.02*24.3} | C1 n = 1.505 × 10²³ ÷ 6.02 × 10²³ = 0.250 mol | A1 0.250 × 24.3 = 6.08 g
 Q: [1] Define the term mole.
 + the amount of substance that contains 6.02 × 10²³ particles (the Avogadro constant) :: 6.02|avogadro
@@ -644,10 +644,10 @@ M: Hydrated :: contains **water of crystallisation**
 M: Water of crystallisation :: water molecules **chemically bonded into the crystal structure**
 M: Ionic equation for neutralisation :: $\mathrm{H^+(aq) + OH^-(aq) \rightarrow H_2O(l)}$
 C: [1] What is the formula of ammonium sulfate? | NH₄SO₄ | *(NH₄)₂SO₄ | NH₄(SO₄)₂ | (NH₃)₂SO₄ | Two NH₄⁺ ions balance one SO₄²⁻ ion.
-C: [1] A compound has the empirical formula CH₂ and a relative molecular mass of 56. What is its molecular formula? | C₂H₄ | C₃H₆ | *C₄H₈ | C₅H₁₀ | 56 ÷ 14 = 4.
+C: [1] A hydrocarbon contains 85.7% carbon by mass and has a relative molecular mass of 70. What is its molecular formula? | C₄H₈ | *C₅H₁₀ | C₅H₁₂ | C₆H₁₂ | 85.7 ÷ 12 : 14.3 ÷ 1 = 1 : 2, so CH₂ (14); 70 ÷ 14 = 5.
 C: [1] Which is the ionic equation for the reaction between aqueous silver nitrate and aqueous sodium chloride? | $\mathrm{Na^+ + NO_3^- \rightarrow NaNO_3}$ | *$\mathrm{Ag^+(aq) + Cl^-(aq) \rightarrow AgCl(s)}$ | $\mathrm{AgNO_3 + Cl^- \rightarrow AgCl + NO_3^-}$ | $\mathrm{Ag(s) + Cl(g) \rightarrow AgCl(s)}$ | Na⁺ and NO₃⁻ are spectator ions.
 C: [1] What is the formula of iron(III) oxide? | FeO | Fe₃O | *Fe₂O₃ | Fe₃O₂ | Two Fe³⁺ ions balance three O²⁻ ions.
-N: [3] 12.3 g of hydrated magnesium sulfate, MgSO₄•xH₂O, is heated until 6.0 g of anhydrous MgSO₄ remains. Calculate x. (Mr: MgSO₄ = 120.4, H₂O = 18.0) => 7 {(6.3/18)/(6/120.4)} | C1 mass of water = 6.3 g, so n(H₂O) = 0.350 mol | C1 n(MgSO₄) = 6.0 ÷ 120.4 = 0.0498 mol | A1 0.350 ÷ 0.0498 = 7
+N: [3] 14.8 g of hydrated magnesium sulfate, MgSO₄•$x$H₂O, is heated to constant mass. 7.22 g of anhydrous MgSO₄ remains. Calculate $x$. [$M_r$: MgSO₄, 120.4; H₂O, 18.0] => 7 {((14.8-7.22)/18)/(7.22/120.4)} | C1 mass of water = 7.58 g, so n(H₂O) = 0.421 mol | C1 n(MgSO₄) = 7.22 ÷ 120.4 = 0.0600 mol | A1 0.421 ÷ 0.0600 = 7.0, so $x$ = 7
 Q: [2] Define the terms empirical formula and molecular formula.
 + empirical: the simplest whole number ratio of atoms of each element :: simplest|ratio
 + molecular: the actual number of atoms of each element in a molecule :: actual|total number|number of atoms
@@ -766,13 +766,13 @@ M: Steps in a reacting-quantity calculation :: change to **moles**; use the **mo
 M: Converting mol dm⁻³ to g dm⁻³ :: **multiply by the molar mass**
 M: Deducing stoichiometry from data :: find the **moles of each substance** and their **simplest ratio**
 M: Significant figures in an answer :: match the **data** (usually three); round **only at the end**
-C: [1] What volume of oxygen is needed for the complete combustion of 10 cm³ of methane, CH₄, at the same temperature and pressure? | 5 cm³ | 10 cm³ | *20 cm³ | 40 cm³ | CH₄ + 2O₂: the volume ratio is 1 : 2.
-C: [1] What is the amount of solute in 25.0 cm³ of 0.200 mol dm⁻³ sodium hydroxide? | 0.125 mol | 5.00 mol | *5.00 × 10⁻³ mol | 8.00 × 10⁻³ mol | n = 0.200 × 0.0250.
+C: [1] 10 cm³ of methane and 10 cm³ of ethane are burned in excess oxygen. The products are cooled to room temperature and passed through aqueous potassium hydroxide. What volume of gas is absorbed? All volumes are measured at the same temperature and pressure. | 15 cm³ | 20 cm³ | *30 cm³ | 40 cm³ | KOH absorbs CO₂: 10 cm³ from CH₄ and 2 × 10 cm³ from C₂H₆.
+C: [1] Which sample, when diluted to 200 cm³ with distilled water, gives 0.100 mol dm⁻³ hydrochloric acid? | 10 cm³ of 1.00 mol dm⁻³ HCl | *50 cm³ of 0.400 mol dm⁻³ HCl | 30 cm³ of 0.900 mol dm⁻³ HCl | 100 cm³ of 0.300 mol dm⁻³ HCl | 0.100 × 0.200 = 0.0200 mol is needed; 0.0500 × 0.400 = 0.0200 mol.
 C: [1] 0.10 mol of zinc is added to 0.10 mol of hydrochloric acid: Zn + 2HCl → ZnCl₂ + H₂. Which statement is correct? | Zinc is the limiting reagent. | *Hydrochloric acid is the limiting reagent. | Both are used up completely. | 0.10 mol of hydrogen is formed. | 0.10 mol of zinc needs 0.20 mol of acid.
-N: [3] Calculate the mass, in g, of carbon dioxide formed when 5.00 g of calcium carbonate reacts with excess hydrochloric acid. (Mr: CaCO₃ = 100.1, CO₂ = 44.0) => 2.2 ~ 2.20 {5/100.1*44} | C1 n(CaCO₃) = 5.00 ÷ 100.1 = 0.0500 mol | C1 n(CO₂) = 0.0500 mol (1 : 1) | A1 0.0500 × 44.0 = 2.20 g
-N: [3] 25.0 cm³ of aqueous potassium hydroxide is neutralised by 20.0 cm³ of 0.150 mol dm⁻³ hydrochloric acid. Calculate the concentration of the potassium hydroxide in mol dm⁻³. => 0.12 ~ 0.120 {0.15*20/25} | C1 n(HCl) = 0.150 × 0.0200 = 3.00 × 10⁻³ mol | C1 n(KOH) = 3.00 × 10⁻³ mol (1 : 1) | A1 3.00 × 10⁻³ ÷ 0.0250 = 0.120 mol dm⁻³
+N: [3] Calculate the mass, in g, of carbon dioxide formed when 7.50 g of calcium carbonate reacts with excess hydrochloric acid. [$M_r$: CaCO₃, 100.1; CO₂, 44.0] => 3.3 {7.5/100.1*44} | C1 n(CaCO₃) = 7.50 ÷ 100.1 = 0.0749 mol | C1 n(CO₂) = 0.0749 mol (1 : 1) | A1 0.0749 × 44.0 = 3.30 g
+N: [3] 25.0 cm³ of aqueous potassium hydroxide is neutralised by 21.40 cm³ of 0.150 mol dm⁻³ hydrochloric acid. Calculate the concentration of the potassium hydroxide in mol dm⁻³. => 0.128 {0.15*21.4/25} | C1 n(HCl) = 0.150 × 0.02140 = 3.21 × 10⁻³ mol | C1 n(KOH) = 3.21 × 10⁻³ mol (1 : 1) | A1 3.21 × 10⁻³ ÷ 0.0250 = 0.128 mol dm⁻³
 N: [2] The theoretical yield of a product is 8.40 g. 6.30 g is obtained. Calculate the percentage yield. => 75 ~ 75.0 {6.3/8.4*100} | C1 6.30 ÷ 8.40 | A1 × 100 = 75.0%
-N: [3] Calculate the volume, in dm³, of hydrogen formed at room conditions when 1.20 g of magnesium reacts with excess dilute sulfuric acid. (Ar: Mg = 24.3; molar gas volume = 24.0 dm³) => 1.19 ~ 1.2 ~ 1.185 {1.2/24.3*24} | C1 n(Mg) = 1.20 ÷ 24.3 = 0.0494 mol | C1 n(H₂) = 0.0494 mol (1 : 1) | A1 0.0494 × 24.0 = 1.19 dm³
+N: [3] Calculate the volume, in cm³, of hydrogen formed at room conditions when 0.600 g of magnesium reacts with excess dilute sulfuric acid. [$A_r$: Mg, 24.3; $V_m$ = 24.0 dm³ mol⁻¹] => 593 {0.6/24.3*24000} | C1 n(Mg) = 0.600 ÷ 24.3 = 0.0247 mol | C1 n(H₂) = 0.0247 mol (1 : 1) | A1 0.0247 × 24 000 = 593 cm³
 Q: [2] Explain what is meant by the term limiting reagent.
 + the reactant that is completely used up (not in excess) :: used up|runs|consumed|finish
 + it determines (limits) the amount of product formed :: product|determin|limit

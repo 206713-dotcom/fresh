@@ -59,9 +59,9 @@ M: Bond between atoms with a small (non-zero) difference in electronegativity ::
 M: Bond between atoms with no difference in electronegativity :: **non-polar covalent**
 M: Scale used for electronegativity :: the **Pauling** scale
 C: [1] Which element is the most electronegative? | chlorine | *fluorine | nitrogen | oxygen | Fluorine has the highest Pauling value, 4.0.
-C: [1] Why does electronegativity increase from sodium to chlorine? | Shielding increases. | Atomic radius increases. | *Nuclear charge increases while shielding stays similar. | The number of shells increases. | More protons attract the bonding electrons more strongly.
+C: [1] Which row explains why electronegativity increases across Period 3 from sodium to chlorine? ⟦nuclear charge ¦ shielding⟧ | increases ¦ increases a lot | *increases ¦ about the same | decreases ¦ about the same | about the same ¦ decreases | More protons attract the bonding pair more strongly, while the number of inner shells stays the same.
 C: [1] The electronegativities of two elements differ by 2.3. Which type of bond do they form? | metallic | non-polar covalent | polar covalent | *ionic | A large difference leads to electron transfer.
-C: [1] Which bond is the most polar? (Pauling values: H 2.1, C 2.5, N 3.0, O 3.5, F 4.0) | C–H | N–H | O–H | *H–F | H–F has the greatest difference, 1.9.
+C: [1] Which bond is the most polar? [Pauling electronegativity: H 2.1; C 2.5; N 3.0; O 3.5; F 4.0] | C–H | N–H | O–H | *H–F | H–F has the largest difference in electronegativity, 1.9.
 Q: [1] Define the term electronegativity.
 + the power (ability) of an atom to attract electrons (the bonding pair) to itself :: attract
 A: Electronegativity is the power of an atom to attract electrons to itself.
@@ -127,8 +127,8 @@ M: Why ionic compounds conduct when molten :: the **ions are free to move**
 M: Why solid ionic compounds do not conduct :: the ions are in **fixed positions** in the lattice
 M: Structure of an ionic solid :: a **giant ionic lattice**
 C: [1] What is ionic bonding? | a shared pair of electrons | attraction between positive ions and delocalised electrons | *electrostatic attraction between oppositely charged ions | attraction between molecules | The definition refers to oppositely charged ions.
-C: [1] Which compound has the strongest ionic bonding? | NaCl | KCl | *MgO | NaF | Its ions are small and doubly charged.
-C: [1] What are the electronic configurations of the ions in calcium fluoride? | Ca²⁺ 2,8,8,2 and F⁻ 2,7 | *Ca²⁺ 2,8,8 and F⁻ 2,8 | Ca⁺ 2,8,8,1 and F⁻ 2,8 | Ca²⁺ 2,8 and F⁻ 2,8,8 | Calcium loses two electrons; each fluorine gains one.
+C: [1] Which compound has the strongest ionic bonding? | NaCl | KCl | *MgO | NaF | Mg²⁺ and O²⁻ are small and doubly charged, so the electrostatic attraction is greatest.
+C: [1] Which row shows the electronic configurations of the ions in calcium fluoride? ⟦calcium ion ¦ fluoride ion⟧ | 2,8,8,2 ¦ 2,7 | *2,8,8 ¦ 2,8 | 2,8,8,1 ¦ 2,8 | 2,8 ¦ 2,8,8 | Calcium loses two electrons; each fluorine atom gains one.
 Q: [1] Define the term ionic bonding.
 + the electrostatic attraction between oppositely charged ions :: opposite & ions
 A: Ionic bonding is the electrostatic attraction between oppositely charged ions.
@@ -187,7 +187,7 @@ M: Factors that strengthen metallic bonding :: **more delocalised electrons**, *
 M: Which electrons become delocalised :: the **outer-shell** electrons
 M: Why metals conduct in the solid state but ionic compounds do not :: metals have **mobile electrons**; ions in an ionic solid are **fixed**
 C: [1] What is metallic bonding? | attraction between oppositely charged ions | a shared pair of electrons | *attraction between positive ions and delocalised electrons | attraction between atoms and protons | Metal cations attract the delocalised electrons.
-C: [1] Why is aluminium a better electrical conductor than sodium? | Its ions are larger. | Its ions move more easily. | *It has more delocalised electrons per atom. | It has a lower melting point. | Aluminium contributes three electrons per atom.
+C: [1] Which row compares aluminium with sodium? ⟦delocalised electrons per atom ¦ melting point⟧ | fewer ¦ lower | more ¦ lower | *more ¦ higher | the same ¦ higher | Al³⁺ is smaller and more highly charged and gives three electrons to the sea, so the metallic bonding is stronger.
 C: [1] Why are metals malleable? | The ions are small. | The electrons are fixed. | *Layers of ions can slide over each other. | The bonds are weak. | The delocalised electrons keep holding the ions as the layers slide.
 Q: [1] Define the term metallic bonding.
 + electrostatic attraction between positive (metal) ions and delocalised electrons :: delocal
@@ -326,10 +326,10 @@ M: Hybridisation and bond angle of carbon in methane, ethene and HCN :: **sp³ 1
 M: Define bond energy :: the energy required to **break one mole** of a particular covalent bond in the **gaseous state**
 M: Define bond length :: the **internuclear distance** of two covalently bonded atoms
 M: Link between bond length, bond energy and reactivity :: **shorter** bonds are **stronger**; molecules with stronger bonds are **less reactive**
-C: [1] How many σ and π bonds are there in a molecule of ethene? | 4 σ and 2 π | *5 σ and 1 π | 6 σ and 0 π | 5 σ and 2 π | Four C–H σ bonds, one C–C σ bond and one π bond.
-C: [1] What is the hybridisation of the carbon atom in HCN? | *sp | sp² | sp³ | none | The carbon forms two σ bonds and two π bonds, and the molecule is linear.
+C: [1] Which row is correct for a molecule of ethene? ⟦number of σ bonds ¦ number of π bonds⟧ | 4 ¦ 2 | *5 ¦ 1 | 6 ¦ 0 | 5 ¦ 2 | Four C–H σ bonds, one C–C σ bond and one π bond.
+C: [1] Which row is correct for the carbon atom in hydrogen cyanide, H–C≡N? ⟦hybridisation ¦ bond angle⟧ | sp³ ¦ 109.5° | sp² ¦ 120° | *sp ¦ 180° | sp ¦ 120° | The carbon forms two σ bonds and two π bonds, so the molecule is linear.
 C: [1] Which molecule contains an atom with an expanded octet? | NH₃ | CO₂ | *SF₆ | CH₄ | Sulfur has twelve outer electrons in SF₆.
-C: [1] Which species contains a coordinate bond? | NH₃ | *NH₄⁺ | CH₄ | Cl₂ | The nitrogen lone pair bonds to H⁺.
+C: [1] Which species contain a coordinate (dative covalent) bond? §1 NH₄⁺ §2 Al₂Cl₆ §3 H₃O⁺ | *1, 2 and 3 | 1 and 2 only | 1 and 3 only | 2 and 3 only | In each, one atom provides both electrons of a bond: N to H⁺, Cl to Al, and O to H⁺.
 C: [1] How is a π bond formed? | end-on overlap of s orbitals | transfer of electrons | *sideways overlap of p orbitals | overlap of sp³ orbitals | π bonds come from the sideways overlap of adjacent p orbitals.
 Q: [2] Define the term covalent bond.
 + electrostatic attraction between the nuclei of two atoms :: nuclei|nucleus
@@ -424,9 +424,9 @@ M: Why the bond angle in H₂O is less than in NH₃ :: H₂O has **two lone pai
 M: Shape and bond angle of NH₄⁺ :: **tetrahedral, 109.5°** (four bonding pairs, no lone pairs)
 M: Shape of H₃O⁺ :: **pyramidal, 107°** (three bonding pairs, one lone pair)
 C: [1] What is the shape of a BF₃ molecule? | pyramidal | tetrahedral | *trigonal planar | non-linear | Three bonding pairs and no lone pairs.
-C: [1] What is the bond angle in an ammonia molecule? | 90° | 104.5° | *107° | 109.5° | One lone pair reduces the tetrahedral angle to 107°.
+C: [1] Which row shows the bond angles in ammonia and in water? ⟦NH₃ ¦ H₂O⟧ | 109.5° ¦ 107° | *107° ¦ 104.5° | 104.5° ¦ 107° | 120° ¦ 104.5° | Lone pairs repel more than bonding pairs: one lone pair gives 107° and two give 104.5°.
 C: [1] Which molecule is octahedral? | PF₅ | CH₄ | *SF₆ | BF₃ | Six bonding pairs arrange themselves octahedrally.
-C: [1] Which species has the same shape as methane? | NH₃ | H₃O⁺ | *NH₄⁺ | BF₃ | NH₄⁺ has four bonding pairs and no lone pairs.
+C: [1] Which species has the same shape as a methane molecule? | NH₃ | H₃O⁺ | *NH₄⁺ | BF₃ | NH₄⁺ has four bonding pairs and no lone pairs, so it is tetrahedral.
 C: [1] What are the bond angles in PF₅? | 90° only | 109.5° | 120° only | *120° and 90° | Trigonal bipyramidal: 120° in the plane and 90° to the axis.
 Q: [3] State and explain the shape and bond angle of a water molecule.
 + non-linear (bent, V-shaped), with a bond angle of 104.5° :: 104.5|non-linear|bent|v-shape
@@ -546,9 +546,9 @@ M: Why water has a relatively high boiling point :: **hydrogen bonds** between i
 M: Why ice is less dense than water :: hydrogen bonds hold the molecules in an **open lattice**, **further apart** than in the liquid
 M: Why water has a high surface tension :: strong **hydrogen bonding** between molecules at the surface
 M: Strength of bonding compared with intermolecular forces :: ionic, covalent and metallic bonding are **stronger** than intermolecular forces
-C: [1] Which molecule has an overall dipole moment? | CO₂ | CCl₄ | BF₃ | *NH₃ | Ammonia is pyramidal, so its bond dipoles do not cancel.
-C: [1] Which substance has hydrogen bonding between its molecules? | CH₄ | HCl | *CH₃OH | CH₃CHO | Methanol has hydrogen bonded to oxygen.
-C: [1] Why does the boiling point increase from chlorine to iodine? | The covalent bonds get stronger. | The molecules become more polar. | *The molecules have more electrons, so id–id forces are stronger. | Hydrogen bonding increases. | More electrons give stronger instantaneous dipole–induced dipole forces.
+C: [1] Which molecules have an overall dipole moment? §1 NH₃ §2 CO₂ §3 CHCl₃ | 1, 2 and 3 | 1 and 2 only | *1 and 3 only | 2 and 3 only | CO₂ is linear, so its bond dipoles cancel. Ammonia and trichloromethane are not symmetrical.
+C: [1] Which compounds form hydrogen bonds between their own molecules? §1 CH₃OH §2 CH₃CHO §3 CH₃NH₂ | 1, 2 and 3 | 1 and 2 only | *1 and 3 only | 2 and 3 only | Hydrogen bonding needs H attached to N, O or F. Ethanal has no O–H bond.
+C: [1] Which row explains why the boiling point increases from chlorine to iodine? ⟦number of electrons in the molecule ¦ main force overcome⟧ | decreases ¦ covalent bonds | increases ¦ covalent bonds | *increases ¦ instantaneous dipole–induced dipole forces | increases ¦ hydrogen bonds | More electrons give stronger id–id forces between the molecules.
 C: [1] Why is ice less dense than liquid water? | Ice has stronger covalent bonds. | *Hydrogen bonds hold the molecules in an open lattice. | Ice molecules are smaller. | Ice has no hydrogen bonds. | The molecules are held further apart than in the liquid.
 C: [1] Which forces exist between molecules of methane? | hydrogen bonds | permanent dipole forces | *instantaneous dipole–induced dipole forces only | ionic bonds | Methane is non-polar.
 Q: [3] Explain how instantaneous dipole–induced dipole forces arise between molecules.
@@ -654,7 +654,7 @@ M: Electrons around P in PCl₅ and S in SF₆ :: **10** and **12**
 M: Electrons around B in BF₃ :: **6** (electron deficient)
 M: A species with an odd number of electrons :: has an **unpaired electron** (a free radical), such as NO
 C: [1] How many lone pairs are there on the oxygen atom in a water molecule? | 0 | 1 | *2 | 4 | Oxygen has six outer electrons: two are used in bonds and four form two lone pairs.
-C: [1] How many electrons are in the outer shell of sulfur in SF₆? | 6 | 8 | 10 | *12 | Six shared pairs.
+C: [1] How many electrons are in the outer shell of the sulfur atom in SF₆? | 6 | 8 | 10 | *12 | Six shared pairs: sulfur has an expanded octet.
 C: [1] In a dot-and-cross diagram of NH₄⁺, how is the coordinate bond shown? | as a dot and a cross | as two crosses from hydrogen | *as a pair with both electrons from nitrogen | as an unpaired electron | Both electrons came from the nitrogen lone pair.
 C: [1] How many shared pairs are there between the two nitrogen atoms in N₂? | 1 | 2 | *3 | 4 | Nitrogen forms a triple bond.
 Q: [2] Describe the dot-and-cross diagram of a molecule of carbon dioxide.
@@ -750,11 +750,11 @@ M: Finding Mr using the ideal gas equation :: find **n = pV ÷ RT**, then **M = 
 M: Conditions under which a real gas behaves most ideally :: **high temperature** and **low pressure**
 M: Why real gases deviate at high pressure :: molecules are **close together**: their **volume** and the **forces between them** are no longer negligible
 M: Why pressure rises with temperature at constant volume :: molecules have **more kinetic energy**; they hit the walls **more frequently** and with **more force**
-C: [1] Which conditions make a real gas behave most like an ideal gas? | high pressure and low temperature | high pressure and high temperature | low pressure and low temperature | *low pressure and high temperature | The molecules are far apart and the forces between them are negligible.
+C: [1] Which conditions make a real gas behave most like an ideal gas? | high pressure and low temperature | high pressure and high temperature | low pressure and low temperature | *low pressure and high temperature | The molecules are far apart, so their volume and the forces between them are negligible.
 C: [1] In pV = nRT, which units must be used for volume? | cm³ | dm³ | *m³ | mol dm⁻³ | With p in Pa and R in J K⁻¹ mol⁻¹, V is in m³.
 C: [1] Which is an assumption about an ideal gas? | Its molecules attract each other strongly. | Its molecules are stationary. | *Its molecules have zero volume. | Its molecules lose energy when they collide. | Ideal gas particles have no volume and no intermolecular forces.
-N: [3] Calculate the amount, in mol, of gas in a 2.00 dm³ flask at 27 °C and 150 kPa. (R = 8.31 J K⁻¹ mol⁻¹) => 0.12 ~ 0.120 {150000*0.002/(8.31*300)} | C1 p = 1.50 × 10⁵ Pa, V = 2.00 × 10⁻³ m³, T = 300 K | C1 n = pV ÷ RT = (1.50 × 10⁵ × 2.00 × 10⁻³) ÷ (8.31 × 300) | A1 0.120 mol
-N: [3] 0.250 g of a volatile liquid gives 95.0 cm³ of vapour at 373 K and 101 kPa. Calculate its relative molecular mass. (R = 8.31 J K⁻¹ mol⁻¹) => 80.8 ~ 81 ~ 80.7 {0.25*8.31*373/(101000*95e-6)} | C1 V = 9.50 × 10⁻⁵ m³, p = 1.01 × 10⁵ Pa | C1 n = pV ÷ RT = 3.10 × 10⁻³ mol | A1 M = 0.250 ÷ 3.10 × 10⁻³ = 80.8
+N: [3] Calculate the amount, in mol, of gas in a 2.50 dm³ flask at 35 °C and 120 kPa. [$R$ = 8.31 J K⁻¹ mol⁻¹] => 0.117 {120000*0.0025/(8.31*308)} | C1 p = 1.20 × 10⁵ Pa, V = 2.50 × 10⁻³ m³, T = 308 K | C1 n = pV ÷ RT | A1 (1.20 × 10⁵ × 2.50 × 10⁻³) ÷ (8.31 × 308) = 0.117 mol
+N: [3] 0.200 g of a volatile liquid gives 84.0 cm³ of vapour at 373 K and 101 kPa. Calculate its relative molecular mass. [$R$ = 8.31 J K⁻¹ mol⁻¹] => 73.1 {0.2*8.31*373/(101000*84e-6)} | C1 V = 8.40 × 10⁻⁵ m³, p = 1.01 × 10⁵ Pa | C1 n = pV ÷ RT = 2.74 × 10⁻³ mol | A1 $M_r$ = 0.200 ÷ 2.74 × 10⁻³ = 73.1
 Q: [2] Explain the origin of pressure in a gas.
 + the gas molecules collide with the walls of the container :: collide|collision|hit
 + exerting a force on the wall (pressure is force per unit area) :: force
@@ -834,9 +834,9 @@ M: Structure of ice :: water molecules held by **hydrogen bonds** in an **open l
 M: Evidence for a giant ionic structure :: **high melting point**; conducts **when molten or aqueous** but **not when solid**
 C: [1] Which substance has a simple molecular lattice? | copper | diamond | *iodine | sodium chloride | Iodine consists of I₂ molecules held by weak forces.
 C: [1] Why does graphite conduct electricity? | It contains mobile ions. | It has weak forces between layers. | *It has delocalised electrons. | Each carbon forms four bonds. | Each carbon atom contributes one delocalised electron.
-C: [1] A solid melts at 801 °C and conducts electricity only when molten. What is its structure? | simple molecular | giant molecular | giant metallic | *giant ionic | The ions are free to move only when the lattice has broken down.
+C: [1] Which row describes a substance with a giant ionic lattice? ⟦melting point ¦ electrical conductivity⟧ | low ¦ conducts when solid and molten | high ¦ conducts when solid and molten | *high ¦ conducts only when molten or dissolved | low ¦ does not conduct | The ions can only move once the lattice has broken down.
 C: [1] How many oxygen atoms is each silicon atom bonded to in silicon(IV) oxide? | 2 | 3 | *4 | 6 | Each silicon is bonded tetrahedrally to four oxygen atoms.
-C: [1] Which forces hold the molecules together in solid buckminsterfullerene? | covalent bonds | hydrogen bonds | ionic bonds | *instantaneous dipole–induced dipole forces | C₆₀ is a simple molecular solid.
+C: [1] Which row describes solid buckminsterfullerene, C₆₀? ⟦structure ¦ forces broken when it sublimes⟧ | giant covalent ¦ covalent bonds | *simple molecular ¦ instantaneous dipole–induced dipole forces | simple molecular ¦ covalent bonds | giant covalent ¦ id–id forces | C₆₀ molecules are held together by weak forces between molecules.
 Q: [3] Explain why diamond has a much higher melting point than iodine.
 + diamond is giant molecular: strong covalent bonds throughout :: covalent
 + iodine is simple molecular: weak intermolecular (id–id) forces between I₂ molecules :: intermolecular|van der waals|id-id|dispersion|weak forces

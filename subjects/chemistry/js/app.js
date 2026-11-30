@@ -62,9 +62,19 @@
     if (!s) return ''; const math = [];
     s = String(s).replace(/\$([^$]+)\$/g, (m, t) => { math.push(t); return '\u0001' + (math.length - 1) + '\u0002'; });
     s = esc(s).replace(/\^\(((?:[^()]|\([^()]*\))*)\)/g, '<sup>$1</sup>').replace(/([A-Za-zΔδ\])])_(?:\{([^{}]+)\}|([A-Za-z0-9]+))/g, (m, a, b, c) => a + '<sub>' + (b || c) + '</sub>').replace(/\^(δ[+−-]|[−-]?[A-Za-z0-9]+)/g, '<sup>$1</sup>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?![*\w])/g, '$1<em>$2</em>');
+    s = paper(s);
     return s.replace(/\u0001(\d+)\u0002/g, (m, i) => tex(splitRm(math[+i]), false));
   }
-  const plain = s => String(s || '').replace(/\$([^$]+)\$/g, '$1').replace(/\*\*/g, '').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}_^]/g, '');
+  /* Past-paper layouts. In a question: "§1 … §2 …" gives numbered statements, and "⟦a ¦ b⟧" gives the column heads of a
+     "Which row" table. In an option: "x ¦ y" gives that row's cells. Plain text gets "(1) …" and "x / y". */
+  function paper(s) {
+    let head = '';
+    s = s.replace(/\s*⟦(.+?)⟧/, (m, t) => { const c = t.split('¦').map(x => x.trim()); head = `<span class="qrh" style="--n:${c.length}">${c.map(x => `<span>${x}</span>`).join('')}</span>`; return ''; });
+    if (/§\d/.test(s)) { const p = s.split(/\s*§(?=\d)/); s = p[0] + `<span class="qst-list">${p.slice(1).map(x => { const m = /^(\d+)\s*(.*)$/.exec(x); return `<span class="qst"><b>${m[1]}</b><span>${m[2]}</span></span>`; }).join('')}</span>`; }
+    else if (s.includes('¦')) { const c = s.split(/\s*¦\s*/); s = `<span class="qr" style="--n:${c.length}">${c.map(x => `<span>${x}</span>`).join('<i> · </i>')}</span>`; }
+    return s + head;
+  }
+  const plain = s => String(s || '').replace(/\s*⟦(.+?)⟧/g, (m, t) => ' (' + t.replace(/\s*¦\s*/g, ' / ') + ')').replace(/\s*¦\s*/g, ' / ').replace(/\s*§(\d+)\s*/g, ' ($1) ').replace(/\$([^$]+)\$/g, '$1').replace(/\*\*/g, '').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}_^]/g, '');
   const LBL = { key: 'Key idea', warn: 'Watch out', exam: 'Exam tip', note: 'Note', analogy: 'Picture it' };
   function table(rows) {
     const head = rows[0], body = rows.slice(1), rh = head[0] === '';
@@ -133,7 +143,7 @@
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
     if (!orb) {
       const wide = window.innerWidth >= 980;
-      orb = new Orbital.View($('#orb'), { n: window.innerWidth < 700 ? 12000 : 24000, zoom: wide ? 1.95 : 1.5, centre: wide ? [0.38, 0.07] : [0, 0.6], onChange: orbLabel });
+      orb = new Orbital.View($('#orb'), { dpr: 1.25, n: window.innerWidth < 700 ? 9000 : 16000, zoom: wide ? 1.95 : 1.5, centre: wide ? [0.38, 0.07] : [0, 0.6], onChange: orbLabel });
       $('#orbN').textContent = orb.N.toLocaleString('en-GB');
       $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${Orbital.ORBS[k].label}${Orbital.ORBS[k].sub ? `<sub>${Orbital.ORBS[k].sub}</sub>` : ''}</button>`).join('');
       $('#orbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; orbHold = Date.now() + 40000; orb.set(b.dataset.v); Snd.tick(); });
@@ -472,7 +482,7 @@
   function air() {
     const c = $('#air'), g = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, M = []; let W = 0, H = 0, last = 0;
     const kinds = Array(39).fill('N').concat(Array(10).fill('O'), ['A']);
-    function size() { const d = Math.min(window.devicePixelRatio || 1, 1.5); W = window.innerWidth; H = window.innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
+    function size() { const d = 1; W = window.innerWidth; H = window.innerHeight; c.width = Math.round(W * d); c.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
     size(); kinds.forEach(k => M.push({ k, x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.283, va: (Math.random() - .5) * .5, vx: (Math.random() - .5) * 16, vy: (Math.random() - .5) * 11, z: .55 + Math.random() * .95 }));
     function draw(dt) {
       g.clearRect(0, 0, W, H);
@@ -508,7 +518,7 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=bank5'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=bank6'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');

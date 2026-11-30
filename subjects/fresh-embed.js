@@ -2,7 +2,8 @@
    Loaded first in each workspace page. Opened on its own, the page sends the reader to the matching place in
    the new site. Opened inside the new site (an iframe from the same origin), it hides its own header, footer
    and points button, opens links to other pages in the whole window, and reports where it is so the new
-   site's address stays in step. Usage: <script src="fresh-embed.js" data-site="economics|business|games|biology"></script> */
+   site's address stays in step. Usage: <script src="fresh-embed.js" data-site="economics|business|games|biology|dt"></script>
+   With data-site="dt" (the old RM Revise page, design-and-technology/legacy.html) the page always goes to Blueprint, framed or not. */
 (function () {
   'use strict';
   var me = document.currentScript, site = me && me.getAttribute('data-site');
@@ -11,6 +12,16 @@
   try { framed = window.top !== window && window.parent.location.origin === location.origin; } catch (e) { framed = false; }
 
   function target() {
+    if (site === 'dt') {
+      // RM Revise (design-and-technology/legacy.html) → Blueprint: its pages live on as lessons, practice and workshop tools
+      var d = decodeURIComponent(location.hash.slice(1));
+      if (/^(sync|card|class)=/.test(d)) return new URL('design-and-technology/index.html#' + d, base).href;
+      var dmap = { '': 'start', home: 'start', path: 'learn', topics: 'learn', joining: 'lab/joints', quiz: 'practise/mcq', written: 'practise/written' };
+      var me = ['progress', 'syllabus', 'challenge', 'leaderboard', 'shop', 'profile', 'admin', 'privacy'];
+      var tools = ['sketch', 'projection', 'design', 'drawing', 'materials', 'heat', 'tools', 'processes', 'joints', 'components', 'finishes', 'cadcam', 'safety', 'mechanisms', 'structures', 'electronics', 'success', 'exam', 'cheats'];
+      var dto = Object.prototype.hasOwnProperty.call(dmap, d) ? dmap[d] : me.indexOf(d) >= 0 ? 'me/' + d : tools.indexOf(d) >= 0 ? 'lab/' + (d === 'drawing' ? 'sketch' : d) : 'start';
+      return new URL('design-and-technology/index.html#' + dto, base).href;
+    }
     if (site === 'games') return new URL('economics/index.html#tool/games', base).href;
     if (site === 'biology') {
       var b = decodeURIComponent(location.hash.slice(1)), lm = /^\/(?:learn|lesson)\/([\w-]+)/.exec(b), tm = /^\/topics\/(t\d+)/.exec(b);
@@ -57,7 +68,8 @@
     return new URL('business/learn/index.html#' + dest, base).href;
   }
 
-  if (!framed) { location.replace(target()); return; }
+  // the old Design & Technology app is never shown, framed or not: it always opens the new site instead
+  if (!framed || site === 'dt') { (site === 'dt' && framed ? window.top.location : location).replace(target()); return; }
 
   document.documentElement.classList.add('fresh-embed');
   var css = document.createElement('style');

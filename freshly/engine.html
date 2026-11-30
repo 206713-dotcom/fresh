@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Freshly AI's engine. Freshly (freshly.js) opens this page in a hidden frame on the same origin, so the subject pages
+     keep their strict policies. Only this page may load the model runtime (wllama, from jsDelivr), download the model
+     file (from Hugging Face and its download hosts) and run WebAssembly in blob workers. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net blob:; worker-src 'self' blob: https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co blob: data:; img-src 'none'; style-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Freshly AI engine</title>
+<script type="module" src="engine.js?v=1"></script>
+</head>
+<body></body>
+</html>

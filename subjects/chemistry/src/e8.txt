@@ -92,7 +92,7 @@ M: Identifying monomers from a polymer chain :: **break the ester or amide links
 M: Polymer formed from 2-hydroxypropanoic acid :: a **polyester** (poly(lactic acid))
 C: [1] Which pair of monomers forms a polyamide? | a diol and a dicarboxylic acid | two alkenes | *a diamine and a dicarboxylic acid | a diol and a diamine | Amine and carboxylic acid groups form amide links.
 C: [1] Which small molecule is eliminated when a diol reacts with a dioyl chloride? | water | hydrogen | ammonia | *hydrogen chloride | The –Cl of the acyl chloride leaves with –H from the alcohol.
-C: [1] Which single monomer can form a polyester? | H₂N(CH₂)₅COOH | HOCH₂CH₂OH | *HOCH₂CH₂COOH | CH₂=CHCOOH | It has both an –OH and a –COOH group.
+C: [1] Which single monomer can form a polyester? | H₂N(CH₂)₅COOH | HOCH₂CH₂OH | *HOCH₂CH₂COOH | CH₂=CHCOOH | It has an –OH group at one end and a –COOH group at the other.
 C: [1] A polymer contains the chain –NH–(CH₂)₆–NH–CO–(CH₂)₄–CO–. What are its monomers? | hexan-1-ol and hexanoic acid | *hexane-1,6-diamine and hexanedioic acid | 6-aminohexanoic acid only | hexane-1,6-diol and hexanedioic acid | Breaking the amide links gives a diamine and a diacid.
 Q: [3] Describe how a polyester is formed from a diol and a dicarboxylic acid.
 + the –OH group of the diol reacts with the –COOH group of the dicarboxylic acid :: OH|hydroxy|alcohol & COOH|carboxyl|acid
@@ -169,7 +169,7 @@ M: How to find the monomer of an addition polymer :: take **two adjacent backbon
 M: How to find the monomers of a condensation polymer :: **break the ester or amide links** and add back **H₂O**
 C: [1] Which monomer polymerises by addition? | HOCH₂CH₂OH | H₂N(CH₂)₆NH₂ | *CH₂=CHCN | HOOC(CH₂)₄COOH | It has a C=C double bond.
 C: [1] A polymer has the chain –CH₂–CHCl–CH₂–CHCl–. How was it made? | condensation polymerisation | *addition polymerisation | hydrolysis | esterification | The backbone contains only carbon atoms.
-C: [1] Which pair of monomers forms a condensation polymer? | ethene and propene | ethanol and ethanoic acid | *ethane-1,2-diol and hexanedioic acid | chloroethene and ethene | Each has two functional groups that react together.
+C: [1] Which pairs of monomers form a condensation polymer? §1 ethane-1,2-diol and hexanedioic acid §2 hexane-1,6-diamine and hexanedioyl dichloride §3 ethene and propene | 1, 2 and 3 | *1 and 2 only | 1 and 3 only | 2 and 3 only | Alkenes form addition polymers.
 C: [1] A polymer has the chain –O–CH(CH₃)–CO–O–CH(CH₃)–CO–. What is its monomer? | propene | propanoic acid | *2-hydroxypropanoic acid | propane-1,2-diol | Breaking the ester links gives HOCH(CH₃)COOH.
 Q: [2] State how you can predict the type of polymerisation from the structure of a monomer.
 + a monomer with a C=C double bond undergoes addition polymerisation :: double bond|C=C|alkene
@@ -243,7 +243,7 @@ M: An example of a biodegradable polyester :: **poly(lactic acid)**
 M: Limitation of photodegradable plastics :: they do not degrade in **landfill**, where there is **no light**
 C: [1] Why are poly(alkene)s difficult to biodegrade? | They are soluble in water. | They contain ester links. | *They are chemically inert, with non-polar bonds. | They absorb ultraviolet light. | There is no polar site for hydrolysis.
 C: [1] Which polymer can be broken down by hydrolysis? | poly(ethene) | poly(propene) | poly(chloroethene) | *a polyester | Its ester links are hydrolysed by acid or alkali.
-C: [1] What are the products when a polyamide is hydrolysed with aqueous sodium hydroxide? | a diol and a dicarboxylic acid | *a diamine and the salt of a dicarboxylic acid | an alkene and water | a dicarboxylic acid and an ammonium salt | In alkali the acid is present as its salt.
+C: [1] A polyamide is heated under reflux with aqueous sodium hydroxide. What are the products? | a diol and a dicarboxylic acid | *a diamine and the sodium salt of a dicarboxylic acid | a diamine and a dicarboxylic acid | an amino acid only | Alkaline hydrolysis breaks the amide links; the acid is formed as its salt.
 C: [1] What causes some polymers to be photodegradable? | hydrogen bonding | *groups such as C=O that absorb ultraviolet light | C–H bonds | a high melting point | Absorbed UV energy breaks bonds in the chain.
 Q: [2] Explain why poly(ethene) is not biodegradable.
 + it contains only strong, non-polar C–C and C–H bonds :: non-polar|nonpolar|strong|C–H|C-H
@@ -364,8 +364,8 @@ M: Methylbenzene to 4-nitrobenzoic acid :: **nitrate first** (–CH₃ is 2,4-di
 M: By-product whenever an acyl chloride reacts :: **HCl**
 M: Stereochemical point to check in a synthesis :: whether a step creates a **chiral centre** (a racemic mixture may form)
 C: [1] Which sequence converts benzene into phenylamine? | chlorination, then NH₃ | *nitration, then reduction with Sn and concentrated HCl | Friedel–Crafts alkylation, then oxidation | nitration, then NaOH(aq) | The nitro group is reduced to –NH₂.
-C: [1] A compound gives a white precipitate with bromine water, dissolves in NaOH(aq) but gives no CO₂ with sodium carbonate. What is it? | a carboxylic acid | an alkene | *a phenol | an amide | Phenols are acidic enough for NaOH but not for carbonates.
-C: [1] To make 3-nitrobenzoic acid from methylbenzene, which step must come first? | nitration | *oxidation of the methyl group | reduction | chlorination | –COOH directs the nitro group to position 3.
+C: [1] Compound X gives a white precipitate with aqueous bromine and dissolves in NaOH(aq), but gives no CO₂ with aqueous sodium carbonate. Which functional group does X contain? | a carboxylic acid group | *a phenol group | an alkene group | an ester group | Phenols are acidic but too weak to react with carbonates.
+C: [1] 3-nitrobenzoic acid is to be made from methylbenzene. Which row gives the order of the steps? ⟦first step ¦ second step⟧ | nitration ¦ oxidation | *oxidation of the methyl group ¦ nitration | reduction ¦ nitration | nitration ¦ reduction | –COOH directs to position 3; –CH₃ would direct to 2 and 4.
 C: [1] Which reagents convert ethanoic acid into ethanamide in two steps? | NH₃, then heat | *SOCl₂, then NH₃ | LiAlH₄, then NH₃ | PCl₅, then H₂O | Make the acyl chloride, then add ammonia.
 C: [1] Which reagent converts propanenitrile into propylamine? | dilute HCl, heat | NaOH(aq) | *LiAlH₄ | KCN | The nitrile is reduced to a primary amine.
 Q: [4] Devise a synthesis of the azo dye formed from phenylamine and phenol, starting from benzene. Give reagents and conditions.

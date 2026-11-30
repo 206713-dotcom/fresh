@@ -78,7 +78,7 @@ M: Product of N-ethylethanamide formation :: from **ethanoyl chloride + ethylami
 C: [1] Which reagent reduces ethanamide to ethylamine? | NaBH₄ | H₂O with HCl | *LiAlH₄ | acidified K₂Cr₂O₇ | LiAlH₄ reduces the C=O of an amide to CH₂.
 C: [1] Which compound is a secondary amine? | CH₃CH₂NH₂ | *CH₃NHCH₃ | (CH₃)₃N | CH₃CH(NH₂)CH₃ | Two alkyl groups are bonded to the nitrogen.
 C: [1] What is formed when propanenitrile is reduced with hydrogen and a nickel catalyst? | ethylamine | *propylamine | propanamide | propanoic acid | –C≡N becomes –CH₂NH₂; the three carbons are kept.
-C: [1] Why is ethylamine a stronger base than ammonia? | It has a higher Mr. | It has two lone pairs. | *The ethyl group donates electron density to the nitrogen. | It forms hydrogen bonds. | The lone pair is more available to accept a proton.
+C: [1] Which is the correct order of base strength, strongest first? | ammonia > ethylamine > phenylamine | *ethylamine > ammonia > phenylamine | phenylamine > ammonia > ethylamine | ethylamine > phenylamine > ammonia | The ethyl group pushes electrons to N; in phenylamine the lone pair is delocalised into the ring.
 C: [1] What is formed when ethylamine reacts with ethanoyl chloride? | diethylamine | ethyl ethanoate | *N-ethylethanamide | ethanamide and ethane | An amide forms by condensation, with HCl.
 Q: [2] Explain why amines act as bases.
 + the nitrogen atom has a lone pair of electrons :: lone pair
@@ -188,11 +188,11 @@ M: Coupling reaction :: **benzenediazonium chloride + phenol in NaOH(aq)** gives
 M: The azo group :: **–N=N–**
 M: Use of azo compounds :: **dyes**
 M: Why azo compounds are coloured :: an **extended delocalised system** across both rings and the –N=N– group absorbs visible light
-C: [1] Which reagents reduce nitrobenzene to phenylamine? | NaBH₄ in water | H₂O and heat | *Sn and concentrated HCl, then NaOH(aq) | NaNO₂ and HCl | Tin and acid reduce the nitro group; alkali frees the amine.
+C: [1] Which row shows how phenylamine is made from nitrobenzene? ⟦reagents ¦ then⟧ | NaBH₄ in water ¦ dilute HCl | *Sn and concentrated HCl, heat under reflux ¦ NaOH(aq) | H₂O, heat ¦ NaOH(aq) | NaNO₂ and HCl ¦ heat | Tin and acid reduce –NO₂ to –NH₃⁺; alkali releases the free amine.
 C: [1] At what temperature is phenylamine converted into a diazonium salt? | 25–60 °C | 100 °C | *below 10 °C | 300 °C | The diazonium ion is unstable above 10 °C.
 C: [1] Which is the weakest base? | ethylamine | ammonia | *phenylamine | diethylamine | Its lone pair is delocalised into the ring.
 C: [1] What is the azo group? | –NH–NH– | –N≡N⁺ | *–N=N– | –NO₂ | Two nitrogen atoms joined by a double bond, linking two rings.
-C: [1] What is observed when aqueous bromine is added to phenylamine? | orange precipitate | steamy fumes | *white precipitate; bromine decolourised | no change | 2,4,6-tribromophenylamine forms.
+C: [1] Aqueous bromine is added to phenylamine. Which row is correct? ⟦observation ¦ organic product⟧ | orange precipitate ¦ 4-bromophenylamine | *white precipitate; bromine decolourised ¦ 2,4,6-tribromophenylamine | steamy fumes ¦ bromobenzene | no change ¦ none | The –NH₂ group activates the ring, so substitution happens at 2, 4 and 6 without a catalyst.
 Q: [3] Describe how phenylamine is prepared from benzene. Give reagents and conditions.
 + nitrate benzene with concentrated HNO₃ and concentrated H₂SO₄ (25–60 °C) to form nitrobenzene :: nitr
 + reduce with tin (Sn) and concentrated hydrochloric acid, heating :: tin|Sn
@@ -296,7 +296,7 @@ M: Name of CH₃CONHCH₃ :: **N-methylethanamide**
 C: [1] What are the products when ethanamide is heated with aqueous sodium hydroxide? | ethanoic acid and ammonia | *sodium ethanoate and ammonia | ethylamine and water | sodium ethanoate and ammonium chloride | Alkaline hydrolysis gives the carboxylate salt and ammonia.
 C: [1] What is formed when ethanamide is reduced with LiAlH₄? | ethanol | ethanoic acid | *ethylamine | ethanenitrile | The C=O group becomes CH₂.
 C: [1] Why is ethanamide a much weaker base than ethylamine? | It has no lone pair on nitrogen. | It is a solid. | *Its nitrogen lone pair is delocalised with the C=O group. | It has a higher Mr. | The lone pair is not available to accept a proton.
-C: [1] Which pair of reagents forms N-methylpropanamide? | propanoic acid and ammonia | ethanoyl chloride and ethylamine | *propanoyl chloride and methylamine | propanoyl chloride and ammonia | The acyl part is propanoyl; the amine is methylamine.
+C: [1] Which pair of reagents forms N-methylpropanamide, CH₃CH₂CONHCH₃? | propanoic acid and ammonia | ethanoyl chloride and ethylamine | *propanoyl chloride and methylamine | propylamine and methanoyl chloride | The acyl group comes from the acyl chloride and the N-substituent from the amine.
 Q: [2] Explain why amides are much weaker bases than amines.
 + the lone pair on the nitrogen atom is delocalised with the C=O group (electron-withdrawing oxygen) :: delocal|withdraw
 + so it is not available to accept a proton :: available|accept|proton
@@ -436,7 +436,7 @@ M: Direction a positively charged amino acid moves in electrophoresis :: towards
 M: Movement of an amino acid at its isoelectric point :: it **does not move**
 M: Factors affecting speed in electrophoresis :: size of the **charge** and the **size (Mr)** of the ion
 C: [1] Which species is the zwitterion of glycine? | H₂NCH₂COOH | H₃N⁺CH₂COOH | H₂NCH₂COO⁻ | *H₃N⁺CH₂COO⁻ | Both charges are present with no overall charge.
-C: [1] An amino acid has an isoelectric point of 6.0. In a buffer of pH 2, towards which electrode does it move? | the positive electrode | *the negative electrode | it does not move | both | Below its isoelectric point it is a positive ion.
+C: [1] An amino acid has an isoelectric point of 6.0. It is placed in a buffer of pH 2 and a voltage is applied. Which row is correct? ⟦main form of the amino acid ¦ moves towards⟧ | anion ¦ positive electrode | *cation ¦ negative electrode | zwitterion ¦ neither electrode | anion ¦ negative electrode | Below the isoelectric point, –NH₂ and –COO⁻ are protonated, giving a cation.
 C: [1] How many water molecules are released when a tripeptide forms from three amino acids? | 1 | *2 | 3 | 6 | Two peptide bonds form.
 C: [1] Which bond links amino acids in a dipeptide? | ester | glycosidic | *amide (peptide) | ionic | –CO–NH– is an amide linkage.
 C: [1] Why do amino acids have high melting points? | They are large molecules. | They form covalent networks. | *They exist as zwitterions with strong ionic attractions. | They contain C=O bonds. | Opposite charges on neighbouring zwitterions attract strongly.
