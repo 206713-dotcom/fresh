@@ -356,6 +356,20 @@
       'html[data-theme] .hm-strip div{background:var(--glass)}',
       'html[data-theme] .hm-strip b{color:var(--accent)}',
       'html[data-theme] .panel,html[data-theme] .toolcard{background:var(--glass);border-color:var(--line)}',
+      /* The Local AI card is a dark, video-style card in every theme. Without
+         this the generic .panel recolour above makes it pale glass while its
+         light text stays, so the heading and model info become unreadable in
+         light themes (loading included). Mirror the .vid foreground tokens so
+         every state stays AA on the dark gradient; keep the progress track and
+         fill bright enough to be seen on it. */
+      'html[data-theme] .ai-card,html[data-theme] .ai-card:hover{background:linear-gradient(120deg,var(--fresh-deep),var(--fresh));border-color:var(--line-2);color:color-mix(in srgb,var(--paper) 10%,white)}',
+      'html[data-theme] .ai-main .kicker{color:color-mix(in srgb,var(--peach) 35%,white)}',
+      'html[data-theme] .ai-main h3{color:color-mix(in srgb,var(--paper) 4%,white)}',
+      'html[data-theme] .ai-main p:not(.kicker){color:color-mix(in srgb,var(--paper) 6%,white)}',
+      'html[data-theme] .ai-act small{color:color-mix(in srgb,var(--paper) 6%,white)}',
+      'html[data-theme] .ai-act .seg button:not(.is-on){color:color-mix(in srgb,var(--paper) 6%,white)}',
+      'html[data-theme] .ai-bar{background:rgba(255,255,255,.16)}',
+      'html[data-theme] .ai-bar i{background:linear-gradient(90deg,var(--peach),var(--gold))}',
       /* Video cards are intentionally dark in every theme: the generic .panel
          recolor above would otherwise leave their white text on a pale card.
          Derive foregrounds from the theme's paper token so all five palettes
