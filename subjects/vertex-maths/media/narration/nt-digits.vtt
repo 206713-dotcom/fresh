@@ -1,0 +1,121 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.471
+Seventy two is not seven times two. It is seven tens and two ones. With letters, the number with digits a and b is ten a plus b.
+
+2
+00:00:08.871 --> 00:00:18.619
+Now reversing a number is algebra. Ten a plus b, minus ten b plus a, is nine a minus nine b. So the difference is always a multiple of nine.
+
+3
+00:00:19.019 --> 00:00:25.706
+A contest puzzle. A two-digit number is seven times the sum of its digits. Turn the words into an equation.
+
+4
+00:00:26.106 --> 00:00:33.169
+Collect terms: three a equals six b, so a is twice b. The numbers are 21, 42, 63 and 84.
+
+5
+00:00:33.569 --> 00:00:38.406
+Your turn. Reverse any of them. How many times the digit sum is the reversed number?
+
+6
+00:00:45.806 --> 00:00:53.017
+The reversed number is ten b plus a, which is twelve b. The digit sum is three b. So it is always four times.
+
+7
+00:00:53.417 --> 00:00:59.505
+Why does the digit sum test for nine work? Because every power of ten is one more than a string of nines.
+
+8
+00:00:59.905 --> 00:01:12.050
+So 4752 is four lots of 999, seven lots of 99, five lots of 9, plus the digit sum. The first part is a multiple of nine.
+
+9
+00:01:12.450 --> 00:01:24.764
+That means a number and its digit sum leave the same remainder when you divide by nine, or by three. Here the digit sum is 18, so 4752 is a multiple of nine.
+
+10
+00:01:25.164 --> 00:01:36.535
+For four and eight, use the end of the number instead. A hundred is a multiple of four, so only the last two digits matter. A thousand is a multiple of eight, so for eight look at the last three.
+
+11
+00:01:36.935 --> 00:01:44.782
+For eleven, ten is one less than eleven. So powers of ten are alternately one less and one more than multiples of eleven.
+
+12
+00:01:45.182 --> 00:01:58.387
+So take the digits with alternating signs, starting from the units. For 71412 that is two minus one plus four minus one plus seven, which is eleven. So eleven divides it.
+
+13
+00:01:58.787 --> 00:02:10.544
+A neat consequence. Every four-digit palindrome, like 3553, is a multiple of eleven, because a b b a is 1001 a plus 110 b.
+
+14
+00:02:10.944 --> 00:02:21.230
+To test a big divisor, split it into coprime parts. Thirty six is four times nine. Seventy two is eight times nine. Ninety nine is nine times eleven.
+
+15
+00:02:21.630 --> 00:02:27.363
+How many three-digit numbers have all their digits different? Draw three slots and fill them one at a time.
+
+16
+00:02:27.763 --> 00:02:33.524
+Start with the most restricted slot. The first digit cannot be zero, so it has nine choices.
+
+17
+00:02:33.924 --> 00:02:41.563
+The second digit can be zero, but not the digit already used. Nine choices again. The third avoids both: eight choices.
+
+18
+00:02:41.963 --> 00:02:50.461
+For at least one of something, count the opposite. Three-digit numbers with at least one seven: 900 in total, minus those with no seven.
+
+19
+00:02:50.861 --> 00:02:59.509
+The last digit of a product only depends on the last digits you multiply. So the last digits of the powers of two must settle into a pattern.
+
+20
+00:02:59.909 --> 00:03:04.883
+Two, four, eight, six, then two again. A cycle of length four. Picture it as a loop.
+
+21
+00:03:05.283 --> 00:03:16.704
+To find the last digit of two to the power 2026, divide 2026 by four. The remainder is two, so go two steps round the loop. The last digit is four.
+
+22
+00:03:17.104 --> 00:03:25.750
+Careful with a remainder of zero. That means a full lap, which lands on the last place of the loop. So two to the power 100 ends in six.
+
+23
+00:03:26.150 --> 00:03:30.668
+Your turn. What is the last digit of eight to the power 2026?
+
+24
+00:03:38.068 --> 00:03:42.900
+Eight cycles eight, four, two, six. The remainder is two, so the second place: four.
+
+25
+00:03:43.300 --> 00:03:50.358
+Three traps. First, the two-digit number with digits a and b is ten a plus b. Writing a b means a times b.
+
+26
+00:03:50.758 --> 00:03:58.709
+Second, only combine coprime tests. Twelve passes the tests for four and for six, but it is not a multiple of 24.
+
+27
+00:03:59.109 --> 00:04:03.835
+Third, the first digit of a number is never zero. Count it separately from the others.
+
+28
+00:04:04.235 --> 00:04:12.417
+To recap. Write numbers with place value, ten a plus b, and solve the equation. Reversals give multiples of nine and eleven.
+
+29
+00:04:12.817 --> 00:04:22.852
+Digit sums test three and nine. Alternating sums test eleven. The last two or three digits test four and eight. Split big divisors into coprime parts.
+
+30
+00:04:23.252 --> 00:04:29.623
+And last digits of powers go round in cycles of length one, two or four. Now try the practice questions.

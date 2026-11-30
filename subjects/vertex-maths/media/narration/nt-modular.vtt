@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.448
+A clock already does modular arithmetic. Nine o’clock plus five hours is two o’clock, because only the remainder after dividing by twelve matters.
+
+2
+00:00:09.848 --> 00:00:17.421
+What about 100 hours after nine o’clock? 100 hours is eight full turns, which change nothing, plus four hours.
+
+3
+00:00:17.821 --> 00:00:21.654
+So the clock shows nine plus four, thirteen, which is one o’clock.
+
+4
+00:00:22.054 --> 00:00:28.895
+We write a is congruent to b modulo m when m divides a minus b. Then a and b leave the same remainder.
+
+5
+00:00:29.295 --> 00:00:38.136
+Congruences can be added and multiplied. So reduce every number before you do anything else. Here is a product of three years, divided by seven.
+
+6
+00:00:38.536 --> 00:00:46.196
+2023 is seven times 289, so the three years are one, two and three more than a multiple of seven.
+
+7
+00:00:46.596 --> 00:00:54.228
+Multiply the small numbers. One times two times three is six. The remainder is six, with no big multiplication at all.
+
+8
+00:00:54.628 --> 00:01:04.488
+Negative remainders help too. 99 is minus one, modulo 100. So 99 to the power 99 is minus one, which is 99.
+
+9
+00:01:04.888 --> 00:01:11.784
+Now powers. Here is a clock with seven positions, zero to six. Start at two and keep multiplying by two.
+
+10
+00:01:12.184 --> 00:01:19.989
+Two times two is four. Four times two is eight, which is one. Then back to two. The powers of two go round a loop of length three.
+
+11
+00:01:20.389 --> 00:01:30.443
+So two cubed is one, and any block of three twos does nothing. For two to the power 100, divide 100 by three. The remainder is one, so the answer is two.
+
+12
+00:01:30.843 --> 00:01:35.580
+Your turn. What is the remainder when two to the power fifty is divided by seven?
+
+13
+00:01:42.980 --> 00:01:47.395
+Fifty is three times sixteen, plus two. So it is two squared, which is four.
+
+14
+00:01:47.795 --> 00:01:56.759
+The last two digits of a number are its remainder modulo 100. Find the last two digits of seven to the power 2026.
+
+15
+00:01:57.159 --> 00:02:08.027
+Compute powers of seven, keeping only two digits. Seven, 49, 343 which is 43, and 43 times seven is 301, which is one.
+
+16
+00:02:08.427 --> 00:02:18.365
+So seven to the four is one, mod 100. 2026 is four times 506, plus two. The answer is seven squared: 49.
+
+17
+00:02:18.765 --> 00:02:22.754
+Your turn. What are the last two digits of seven to the power 99?
+
+18
+00:02:30.154 --> 00:02:38.297
+99 is four times 24, plus three. So it is seven cubed, 343. The last two digits are 43.
+
+19
+00:02:38.697 --> 00:02:47.488
+Solve seven x is congruent to five, modulo twelve. We cannot just divide by seven. Instead, find a number that undoes seven.
+
+20
+00:02:47.888 --> 00:02:58.330
+Seven times seven is 49, which is one more than 48. So multiplying by seven undoes multiplying by seven. Seven is its own inverse here.
+
+21
+00:02:58.730 --> 00:03:10.132
+Multiply both sides by seven. The left becomes x. The right is 35, which is eleven. Check: seven times eleven is 77, five more than 72.
+
+22
+00:03:10.532 --> 00:03:20.855
+An inverse exists only when the number and the modulus are coprime. Six x congruent to six, mod nine, has three solutions mod nine: one, four and seven.
+
+23
+00:03:21.255 --> 00:03:28.566
+Find the smallest number that leaves remainder two on division by three, three on division by five, and two on division by seven.
+
+24
+00:03:28.966 --> 00:03:35.372
+Two of the conditions share the remainder two. Three and seven both divide n minus two, so 21 does.
+
+25
+00:03:35.772 --> 00:03:42.284
+Now sieve. Two leaves remainder two on division by five. 23 leaves remainder three. That is the one.
+
+26
+00:03:42.684 --> 00:03:50.958
+Because three, five and seven are coprime, the solution repeats every 105. The smallest positive answer is 23.
+
+27
+00:03:51.358 --> 00:03:59.915
+Squares are fussy about remainders. An even number squared is a multiple of four. An odd number squared is one more than a multiple of four.
+
+28
+00:04:00.315 --> 00:04:05.361
+So a sum of two squares can only be zero, one or two, modulo four. Never three.
+
+29
+00:04:05.761 --> 00:04:17.356
+Can x squared plus y squared equal 2027? 2027 is three, modulo four. So there are no solutions at all, and we did not need to try a single pair.
+
+30
+00:04:17.756 --> 00:04:26.039
+Modulo eight, odd squares are always one, so squares are zero, one or four. Three squares can never add to seven, modulo eight.
+
+31
+00:04:26.439 --> 00:04:35.093
+Two traps. First, never reduce an exponent by the modulus. Reduce it by the cycle length. Two to the ten, mod seven, is two, not one.
+
+32
+00:04:35.493 --> 00:04:45.291
+Second, the Chinese remainder theorem needs coprime moduli. One mod four and two mod six cannot both hold: the first says odd, the second says even.
+
+33
+00:04:45.691 --> 00:04:52.291
+To recap. Reduce first, then add or multiply. Use negative residues like minus one when they help.
+
+34
+00:04:52.691 --> 00:05:01.886
+Powers go round in cycles: find the power that gives one, and reduce the exponent by the cycle length. Last two digits means modulo 100.
+
+35
+00:05:02.286 --> 00:05:13.062
+Divide using inverses, glue coprime conditions with the Chinese remainder theorem, and use squares mod four or eight to rule equations out. Now try the practice questions.

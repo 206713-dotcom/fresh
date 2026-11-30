@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.442
+Every whole number bigger than one is built from primes, like a molecule is built from atoms. And there is only one way to build it.
+
+2
+00:00:07.842 --> 00:00:15.289
+Split 360 into 36 times 10. Then 36 is 4 times 9, and 10 is 2 times 5.
+
+3
+00:00:15.689 --> 00:00:21.774
+Keep going until every branch ends in a prime. 4 is 2 times 2, and 9 is 3 times 3.
+
+4
+00:00:22.174 --> 00:00:30.982
+Collect the leaves as powers. Three twos, two threes and one five. So 360 is two cubed, times three squared, times five.
+
+5
+00:00:31.382 --> 00:00:37.997
+Any tree you draw gives the same leaves. That is why the exponents are worth reading: they are a fingerprint of the number.
+
+6
+00:00:38.397 --> 00:00:45.490
+Put 360 and 84 side by side, with a column for each prime. Write a zero where a prime is missing.
+
+7
+00:00:45.890 --> 00:00:55.313
+The highest common factor can only use what both numbers have. So take the smaller exponent in each column. That gives 4 times 3, which is 12.
+
+8
+00:00:55.713 --> 00:01:04.784
+The lowest common multiple must contain both numbers. So take the larger exponent in each column, which gives 2520.
+
+9
+00:01:05.184 --> 00:01:15.187
+In every column, the smaller plus the larger is just the two exponents added. So the H C F times the L C M equals the two numbers multiplied together.
+
+10
+00:01:15.587 --> 00:01:23.981
+That shortcut is for two numbers only. With three numbers the columns hold three exponents, and the smallest plus the largest is not the total.
+
+11
+00:01:24.381 --> 00:01:32.860
+How many divisors does 72 have? 72 is two cubed times three squared. A divisor picks a power of two and a power of three.
+
+12
+00:01:33.260 --> 00:01:39.202
+Lay them out in a grid. Along the bottom, one, two, four, eight. Each row up multiplies by three.
+
+13
+00:01:39.602 --> 00:01:46.526
+There are four columns, because the power of two can be zero, one, two or three. And three rows. So twelve divisors.
+
+14
+00:01:46.926 --> 00:01:56.760
+The grid also adds them up. Each row is a multiple of one plus two plus four plus eight, so the total is fifteen times thirteen, which is 195.
+
+15
+00:01:57.160 --> 00:02:00.710
+Your turn. How many positive divisors does 200 have?
+
+16
+00:02:08.110 --> 00:02:12.787
+Four choices for the power of two, three for the power of five. Twelve divisors.
+
+17
+00:02:13.187 --> 00:02:25.743
+A perfect square has every exponent even. A perfect cube has every exponent a multiple of three. 2025 is three to the four times five squared, so it is a square: 45 squared.
+
+18
+00:02:26.143 --> 00:02:35.573
+Divisors pair up: d with n over d. Only the square root can pair with itself. So a number has an odd number of divisors exactly when it is a square.
+
+19
+00:02:35.973 --> 00:02:44.329
+Now a contest favourite. What is the smallest k that makes 540 k a perfect cube? Factorise 540 first.
+
+20
+00:02:44.729 --> 00:02:55.125
+Top each exponent up to the next multiple of three. Two squared needs one more two. Five needs two more fives. So k is 2 times 25, which is 50.
+
+21
+00:02:55.525 --> 00:03:04.899
+How many zeros are at the end of 100 factorial? Each zero is a factor of ten, a two times a five. Twos are everywhere, so count the fives.
+
+22
+00:03:05.299 --> 00:03:09.673
+Every multiple of five gives one five. There are twenty of them up to 100.
+
+23
+00:03:10.699 --> 00:03:16.401
+But 25, 50, 75 and 100 each hide a second five. That is four more.
+
+24
+00:03:16.801 --> 00:03:25.839
+So 100 factorial ends in 24 zeros. For bigger numbers, keep going with 125, 625 and so on.
+
+25
+00:03:26.239 --> 00:03:30.092
+Your turn. How many zeros are at the end of 200 factorial?
+
+26
+00:03:37.492 --> 00:03:45.520
+Forty multiples of five, eight multiples of 25, and one multiple of 125. That is 49 zeros.
+
+27
+00:03:45.920 --> 00:03:53.516
+A harder one. What is the smallest number with exactly twelve divisors? The exponents plus one must multiply to twelve.
+
+28
+00:03:53.916 --> 00:04:01.840
+For each pattern, give the biggest exponent to the smallest prime. That makes 2048, 96, 72 and 60.
+
+29
+00:04:02.240 --> 00:04:09.470
+The smallest is 60. Spreading the exponents over more small primes usually wins, but always compare the candidates.
+
+30
+00:04:09.870 --> 00:04:18.803
+Three traps. First, the number of divisors adds one to each exponent before multiplying. Seventy two has twelve divisors, not six.
+
+31
+00:04:19.203 --> 00:04:32.389
+Second, multiples of 25 give two fives. So the zero count jumps: 24 factorial ends in four zeros, but 25 factorial ends in six. No factorial ends in exactly five.
+
+32
+00:04:32.789 --> 00:04:36.835
+Third, to make a cube, an exponent of one needs two more, not one more.
+
+33
+00:04:37.235 --> 00:04:47.765
+To recap. Factorise into prime powers. The H C F takes smaller exponents, the L C M takes larger ones, and for two numbers their product is a times b.
+
+34
+00:04:48.165 --> 00:04:55.676
+The number of divisors is the product of the exponents plus one. Squares have even exponents and an odd number of divisors.
+
+35
+00:04:56.076 --> 00:05:04.973
+And the zeros at the end of n factorial count the fives: n over five, plus n over 25, and so on. Now try the practice questions.
