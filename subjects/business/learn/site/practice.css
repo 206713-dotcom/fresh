@@ -43,3 +43,9 @@
   .bp-case-head { display: none; }
   .bp-case-body { display: block; margin-top: 0; max-height: none; overflow: visible; }
 }
+
+/* from wide desktop the site header (.bar) is sticky (app.css makes it static only <=1180px),
+   so pin the case below it and shorten max-height by the same amount to keep it on screen */
+@media (min-width: 1181px) {
+  .bp-case { top: calc(var(--bar, 60px) + 12px); max-height: calc(100vh - var(--bar, 60px) - 24px); }
+}
