@@ -173,7 +173,7 @@
       if (it.k === 'lt') return `<li><b>${esc(String(q.a))}${q.u ? ' ' + esc(q.u) : ''}</b><div class="ps-why">${il(q.w || '')}</div></li>`;
       return `<li>${q.p.length > q.k ? `<i>Any ${q.k} from:</i>` : ''}<ul>${q.p.map(p => `<li>${il(p[0])}</li>`).join('')}</ul></li>`; };
     const sheet = document.createElement('div'); sheet.className = 'print-sheet';
-    sheet.innerHTML = `<header><h1>${esc(title)}</h1><p>${esc(sub)}</p>${head || '<p class="ps-name">Name: ______________________ &nbsp; Class: ________</p>'}</header>
+    sheet.innerHTML = `<header><h1>${esc(title)}</h1><p>${esc(sub)}</p>${head || '<p class="ps-name">Registration number: ______________ &nbsp; Class: ________</p>'}</header>
       <ol class="ps-list">${list.map(qHtml).join('')}</ol><section class="ps-answers"><h2>Answers and mark scheme</h2><ol>${list.map(aHtml).join('')}</ol></section>`;
     document.body.appendChild(sheet); html.classList.add('printing');
     const done = () => { html.classList.remove('printing'); sheet.remove(); window.removeEventListener('afterprint', done); };
@@ -205,12 +205,12 @@
   // the student's name comes first, so Hand in is one press at the end
   function hwWho(ask) {
     const box = $('#hwWho'); if (!box || !HW) return; const { S } = HW;
-    box.innerHTML = ask ? `<div class="hw-who is-ask"><label for="hwName"><b>Your name</b>, as your teacher knows you</label><div class="t-link"><input id="hwName" type="text" autocomplete="name" placeholder="e.g. Semin Cheon" value="${esc(S.name || store.get('gc.name', ''))}"><button type="button" class="btn" data-hw="start">${S.name ? 'Save' : 'Start the homework'} ${ARROW}</button></div></div>`
-      : `<div class="hw-who"><span>👤 Answering as <b>${esc(S.name)}</b></span><button type="button" class="chip" data-hw="rename">Not you? Change the name</button></div>`;
+    box.innerHTML = ask ? `<div class="hw-who is-ask"><label for="hwName"><b>Your registration number</b> (no names, please)</label><div class="t-link"><input id="hwName" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="e.g. 21034" value="${esc(S.name || store.get('gc.name', ''))}"><button type="button" class="btn" data-hw="start">${S.name ? 'Save' : 'Start the homework'} ${ARROW}</button></div></div>`
+      : `<div class="hw-who"><span>🪪 Registration number <b>${esc(S.name)}</b></span><button type="button" class="chip" data-hw="rename">Wrong number? Change it</button></div>`;
     if (ask) setTimeout(() => { const i = $('#hwName'); if (i && !i.value) i.focus(); }, 30);
   }
   async function hwStart() {
-    const i = $('#hwName'), name = ((i && i.value) || '').trim(); if (!name) { if (i) { i.focus(); i.classList.add('is-bad'); } return; }
+    const i = $('#hwName'), name = ((i && i.value) || '').replace(/\s+/g, '').toUpperCase(); if (!name || !/^[A-Z0-9\-\/]{1,20}$/.test(name) || !/\d/.test(name)) { if (i) { i.focus(); i.classList.add('is-bad'); i.title = 'Type your registration number (digits, maybe with letters). Do not type your name.'; } return; }
     const { S } = HW, changed = S.name && S.name !== name; S.name = name; store.set('gc.name', name);
     if (!S.start) S.start = Date.now(); store.set(HW.KEY, S); hwWho(false);
     if (!HW.items) await hwLoad(); else if (changed && S.code) { S.code = ''; S.sent = ''; store.set(HW.KEY, S); hwTally(); }
@@ -234,7 +234,7 @@
     const end = $('#hwEnd'); if (done < total) { end.innerHTML = ''; return; }
     const got = Object.values(S.r).reduce((a, r) => a + r[0], 0), max = Object.values(S.r).reduce((a, r) => a + r[1], 0);
     if (!S.fin) { S.fin = Date.now(); store.set(HW.KEY, S); }
-    end.innerHTML = `<section class="hw-end panel"><p class="kicker">All done</p><h2>All ${total} answered ✓</h2><p>Time taken: ${mins((S.fin - S.start) / 1000)} · as <b>${esc(S.name)}</b>. Your teacher will see how you did.</p>
+    end.innerHTML = `<section class="hw-end panel"><p class="kicker">All done</p><h2>All ${total} answered ✓</h2><p>Time taken: ${mins((S.fin - S.start) / 1000)} · registration number <b>${esc(S.name)}</b>. Your teacher will see how you did.</p>
       <button type="button" class="btn hw-handin" data-hw="code">Hand in my homework ${ARROW}</button><div id="hwSend">${S.sent ? sentBox() : ''}</div><div id="hwCode">${S.code ? codeBox(S.code) : ''}</div>
 </section>`;
   }
@@ -363,7 +363,7 @@
           <li>Students do the homework, press <b>Hand in</b>, and paste their code as their answer.</li>
           <li>To see the results: in Classroom open the question, go to <b>Student answers</b>, press <kbd>Ctrl</kbd>+<kbd>A</kbd> then <kbd>Ctrl</kbd>+<kbd>C</kbd>, and paste it all into <a href="#teach-results">Class results</a>. One paste for the whole class.</li></ol></div>${SYNC() ? `<p class="t-err">${regErr || 'The results hand-in could not be reached, so this homework uses completion codes instead.'}</p>` : ''}`}</div>`;
   }
-  const qText2 = (P, link) => `${P.t}: open this link, type your name, answer every question, then press Hand in. Paste the code you get as your answer here and press Turn in. ${link}`;
+  const qText2 = (P, link) => `${P.t}: open this link, type your registration number, answer every question, then press Hand in. Paste the code you get as your answer here and press Turn in. ${link}`;
   async function printHW(id) { const h = myHW().find(x => x.P.id === id); if (!h) return; const items = (await resolve(h.P.it)).filter(Boolean); printSheet(h.P.t, `${h.P.cl ? h.P.cl + ' · ' : ''}${plural(items.length, 'question')}${h.P.due ? ' · due ' + fmtDay(h.P.due) : ''}${h.P.by ? ' · ' + h.P.by : ''}`, items); }
 
   /* =====================================================================
@@ -481,11 +481,11 @@
       out.push({ k, m: lost, h: `${tag} <em>−${lost}</em><small>${esc(short(qText(it), 120))}</small>` }); });
     return out;
   }
-  const SECS = [['Overview', 'The whole class in a few seconds.'], ['Students', 'Everyone’s score and time. Press a name to see every mark they lost.'], ['Questions', 'How the class answered each question, and the most common wrong answers.'], ['Class evaluation', 'What it all means, and what to do next.']];
+  const SECS = [['Overview', 'The whole class in a few seconds.'], ['Students', 'Everyone’s score and time, in registration number order. Press a number to see every mark they lost.'], ['Questions', 'How the class answered each question, and the most common wrong answers.'], ['Class evaluation', 'What it all means, and what to do next.']];
   const secHead = n => `<header class="r-sec-h"><span class="r-num">${n}</span><div><h2>${SECS[n - 1][0]}</h2><p>${SECS[n - 1][1]}</p></div></header>`;
   const secNav = () => `<nav class="r-jump" aria-label="Report sections">${SECS.map(([t], k) => `<button type="button" class="s${k + 1}" data-r="sec" data-v="${k + 1}"><i>${k + 1}</i>${t}</button>`).join('')}</nav>`;
   function studentsHtml(rows, items, max, got, med, late) {
-    return `<div class="r-stu"><h3 class="r-sub">Each student, in detail</h3><p class="sub">Press a name to open it.</p>
+    return `<div class="r-stu"><h3 class="r-sub">Each student, in detail</h3><p class="sub">Listed in registration number order. Press a number to open it.</p>
       ${rows.map(o => { const L = lostOf(o, items), p = pc(got(o), max), fast = med && o.s < med * 0.4, slow = med && o.s > med * 2;
         return `<details class="panel r-st"><summary><b>${esc(o.n)}</b><span class="r-pcb ${p >= 70 ? 'ok' : p >= 40 ? 'mid' : 'no'}">${p}%</span><span>${got(o)}/${max}</span><span>${mins(o.s)}${fast ? ' <em class="r-flag">very quick</em>' : slow ? ' <em class="r-flag">long</em>' : ''}</span>${late(o) ? '<em class="r-late">late</em>' : ''}<span class="r-lostn">${L.length ? `lost ${L.reduce((a, x) => a + x.m, 0)} ${L.reduce((a, x) => a + x.m, 0) === 1 ? 'mark' : 'marks'}` : 'full marks'}</span></summary>
           ${L.length ? `<ul class="r-lost">${L.map(x => `<li>${x.h}</li>`).join('')}</ul>` : '<p class="r-note">Every mark scored. 🎉</p>'}
@@ -559,7 +559,7 @@
   async function drawReport(list, box, hwId, ids, groups) {
     ids = ids || [hwId]; groups = groups || { [hwId]: list };
     // latest code per student wins
-    const S = latestPer(list), P = S[0], items = await resolve(P.it), nQ = items.length;
+    const S = latestPer(list).sort((a, b) => String(a.n).localeCompare(String(b.n), undefined, { numeric: true, sensitivity: 'base' })), P = S[0], items = await resolve(P.it), nQ = items.length;
     const got = o => o.r.reduce((a, r) => a + (r ? r[0] : 0), 0), max = items.reduce((a, it) => a + (it ? marksOf(it) : 0), 0);
     const late = o => o.due && new Date(o.f * 60000).toISOString().slice(0, 10) > o.due;
     const avg = S.length ? Math.round(S.reduce((a, o) => a + pc(got(o), max), 0) / S.length) : 0, times = S.map(o => o.s).sort((a, b) => a - b), med = times[times.length >> 1] || 0;
@@ -569,19 +569,19 @@
     // per lecture
     const byL = {}; Q.forEach(x => { if (!x) return; const id = x.it.src; (byL[id] = byL[id] || []).push(x.p); });
     const weak = Object.entries(byL).map(([id, ps]) => [id, Math.round(ps.reduce((a, b) => a + b, 0) / ps.length)]).sort((a, b) => a[1] - b[1]);
-    const rows = S.slice().sort(RS.sort === 'score' ? (a, b) => got(b) - got(a) : RS.sort === 'low' ? (a, b) => got(a) - got(b) : (a, b) => a.n.localeCompare(b.n));
+    const rows = S.slice().sort(RS.sort === 'score' ? (a, b) => got(b) - got(a) : RS.sort === 'low' ? (a, b) => got(a) - got(b) : (a, b) => a.n.localeCompare(b.n, undefined, { numeric: true, sensitivity: 'base' }));
     const cell = (r, it) => !r ? '<td class="c-x">–</td>' : r[2] === 's' ? '<td class="c-s" title="Looked at the answer first">👁</td>' : r[0] === r[1] ? '<td class="c-ok">✓</td>' : r[0] ? `<td class="c-part">${r[0]}/${r[1]}</td>` : `<td class="c-no">${isMC(it) && r[2] !== '' && r[2] >= 0 ? String.fromCharCode(65 + r[2]) : '✗'}</td>`;
     const qOrder = Q.filter(Boolean).slice().sort(RS.qsort === 'hard' ? (a, b) => a.p - b.p : (a, b) => a.k - b.k);
     box.innerHTML = `${ids.length > 1 ? `<div class="cr-seg t-hwpick">${ids.map(id => `<button type="button" class="chip${id === RS.hw ? ' is-on' : ''}" data-r="hw" data-v="${id}">${esc(groups[id][0].ti)} (${groups[id].length})</button>`).join('')}</div>` : ''}
       ${secNav()}
       <section class="r-sec s1 r-sum" id="rs-1">${secHead(1)}<p class="r-title">${esc(P.ti)}${P.cl ? ` · <b>${esc(P.cl)}</b>` : ''}</p><div class="rec-stats"><div class="panel"><b>${S.length}</b><span>${S.length === 1 ? 'student' : 'students'} handed in</span></div><div class="panel"><b>${avg}%</b><span>class average</span></div><div class="panel"><b>${mins(med)}</b><span>typical time</span></div>${P.due ? `<div class="panel"><b>${S.filter(late).length}</b><span>handed in late</span></div>` : ''}</div>
         ${weak.length ? `<div class="panel r-weak"><h3>Reteach first</h3><ol>${weak.slice(0, 3).map(([id, p]) => { const L = GC.BY[id]; return `<li style="${hue(L)}"><a href="#${id}"><span class="tag">${L.stage.label} ${L.code}</span>${esc(L.title)}</a><span class="r-bar"><i style="width:${p}%"></i></span><b>${p}%</b></li>`; }).join('')}</ol></div>` : ''}</section>
-      <section class="r-sec s2 r-grid-sec" id="rs-2">${secHead(2)}<div class="r-head"><h3 class="r-sub">Everyone at a glance</h3><div class="cr-seg">${[['name', 'A–Z'], ['score', 'Highest first'], ['low', 'Lowest first']].map(([k, l]) => `<button type="button" class="chip${RS.sort === k ? ' is-on' : ''}" data-r="sort" data-v="${k}">${l}</button>`).join('')}<button type="button" class="chip" data-r="csv">Download CSV</button></div></div>
-        <div class="panel r-grid-wrap"><table class="r-grid"><thead><tr><th>Student</th><th>Score</th><th>Time</th>${items.map((it, k) => `<th><a href="#teach-results" data-r="jump" data-v="${k}" title="${esc(it ? qText(it).slice(0, 120) : '')}">Q${k + 1}</a></th>`).join('')}</tr></thead>
+      <section class="r-sec s2 r-grid-sec" id="rs-2">${secHead(2)}<div class="r-head"><h3 class="r-sub">Everyone at a glance</h3><div class="cr-seg">${[['name', 'Reg. no. order'], ['score', 'Highest first'], ['low', 'Lowest first']].map(([k, l]) => `<button type="button" class="chip${RS.sort === k ? ' is-on' : ''}" data-r="sort" data-v="${k}">${l}</button>`).join('')}<button type="button" class="chip" data-r="csv">Download CSV</button></div></div>
+        <div class="panel r-grid-wrap"><table class="r-grid"><thead><tr><th>Reg. no.</th><th>Score</th><th>Time</th>${items.map((it, k) => `<th><a href="#teach-results" data-r="jump" data-v="${k}" title="${esc(it ? qText(it).slice(0, 120) : '')}">Q${k + 1}</a></th>`).join('')}</tr></thead>
         <tbody>${rows.map(o => `<tr><th>${esc(o.n)}${late(o) ? ' <em class="r-late">late</em>' : ''}</th><td class="r-score"><b>${pc(got(o), max)}%</b><small>${got(o)}/${max}</small></td><td>${mins(o.s)}</td>${items.map((it, k) => it ? cell(o.r[k], it) : '<td class="c-x">–</td>').join('')}</tr>`).join('')}</tbody>
         <tfoot><tr><th>Class</th><td></td><td></td>${Q.map(x => x ? `<td class="r-pc ${x.p >= 70 ? 'ok' : x.p >= 40 ? 'mid' : 'no'}">${x.p}%</td>` : '<td></td>').join('')}</tr></tfoot></table></div>
         <p class="r-key"><span class="c-ok">✓</span> right first time <span class="c-no">✗</span> wrong (a letter is the option they chose) <span class="c-part">1/3</span> some marks <span class="c-s">👁</span> looked at the answer first</p>
-      ${studentsHtml(rows, items, max, got, med, late)}</section>
+      ${studentsHtml(S, items, max, got, med, late)}</section>
       <section class="r-sec s3 r-qs" id="rs-3">${secHead(3)}<div class="r-head"><h3 class="r-sub">Question by question</h3><div class="cr-seg">${[['order', 'In order'], ['hard', 'Hardest first']].map(([k, l]) => `<button type="button" class="chip${RS.qsort === k ? ' is-on' : ''}" data-r="qsort" data-v="${k}">${l}</button>`).join('')}</div></div>
         ${qOrder.map(x => { const L = GC.BY[x.it.src], q = x.it.q, top = x.picks ? x.picks.map((c, j) => [c, j]).filter(([c, j]) => j !== q.a).sort((a, b) => b[0] - a[0])[0] : null;
           return `<article class="panel r-q" id="rq-${x.k}" style="${hue(L)}"><header><b>Q${x.k + 1}</b><span class="tag">${L.stage.label} ${L.code}</span><span class="t-kind k-${x.it.k}">${KIND[x.it.k]}</span><span class="r-qp ${x.p >= 70 ? 'ok' : x.p >= 40 ? 'mid' : 'no'}">${x.p}% ${x.it.k === 'q' ? 'of the marks' : 'right'}</span></header>
@@ -596,7 +596,7 @@
   }
   function csv() {
     const D = RS.data; if (!D) return; const q = s => `"${String(s).replace(/"/g, '""')}"`;
-    const lines = [['Student', 'Score', 'Out of', 'Percent', 'Minutes', 'Late', ...D.items.map((_, k) => 'Q' + (k + 1))].map(q).join(',')];
+    const lines = [['Registration number', 'Score', 'Out of', 'Percent', 'Minutes', 'Late', ...D.items.map((_, k) => 'Q' + (k + 1))].map(q).join(',')];
     D.S.forEach(o => lines.push([o.n, D.got(o), D.max, pc(D.got(o), D.max), Math.round(o.s / 60), D.late(o) ? 'yes' : '', ...o.r.map(r => r ? (r[2] === 's' ? 'looked' : r[0]) : '')].map(q).join(',')));
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })); a.download = (D.P.ti || 'results').replace(/[^\w\- ]+/g, '') + '.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
@@ -750,7 +750,7 @@ Any questions, just reply to this email.` });
      THE TEACHER TUTORIAL
      ===================================================================== */
   const ui = s => `<span class="ui">${s}</span>`, uil = s => `<span class="ui l">${s}</span>`;
-  const SAY = 'Open the link, type your name and answer every question. Then press Hand in: your code is copied for you. Paste it as your answer to this question and press Turn in. Your first try is what counts.';
+  const SAY = 'Open the link, type your registration number and answer every question. Then press Hand in: your code is copied for you. Paste it as your answer to this question and press Turn in. Your first try is what counts.';
   const TUT = [
     { t: 'What this does', h: `<h3>Homework in one link, results in one paste</h3><p class="lead">Quilio's teacher tools let you set homework from any lecture, send it as a single link, and see how every student did on every question. There are no accounts, no class lists to type in and nothing to install. It works on laptops, tablets and phones.</p>
       <div class="tut-mock"><div class="tut-flow"><div><span>📚</span><b>1. You pick</b>lectures and questions</div><div><span>🔗</span><b>2. One link</b>made for you</div><div><span>🧑‍🎓</span><b>3. Students answer</b>answers saved, marks hidden from them</div><div><span>🧾</span><b>4. They hand in a code</b>a private comment on Classroom</div><div><span>📊</span><b>5. You paste the codes</b>class results, question by question</div></div></div>
@@ -792,7 +792,7 @@ Any questions, just reply to this email.` });
       <ol class="do"><li>They answer each question on the page. Each answer is saved as soon as they give it and cannot be changed. <b>They never see whether it was right</b>: only you do.</li>
         <li>Under each question it says <b>✓ Answer saved</b>. No marks, no right or wrong, no worked answers.</li>
         <li>Written answers show the key words examiners look for, and which words in their own answer scored.</li>
-        <li>When every question is answered, they see their score and time, type their name, and click ${ui('Get my completion code')}.</li>
+        <li>When every question is answered, they see their score and time, type their registration number, and click ${ui('Get my completion code')}.</li>
         <li>They copy the code and hand it in as a private comment on your assignment.</li></ol>
       <div class="tut-mock tut-mini"><b style="font:500 14px var(--display)">A completion code looks like this:</b><div class="code">QH1.eyJoIjoiN3RrMm…fQ.8c2e</div></div>
       <ul class="tips"><li>No login and nothing to install. It works on a phone.</li><li>Every question they got wrong goes into their <b>Mistakes notebook</b> (Tracker → Mistakes notebook), ready to try again later.</li><li>If they close the page halfway, their answers are kept: opening the link again on the same device carries on where they stopped.</li></ul>` },
