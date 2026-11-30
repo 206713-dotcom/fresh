@@ -401,17 +401,27 @@
     }
     return '';
   }
+  /* Reflect a successful apply in the hash WITHOUT leaving a route the live
+     router cannot parse. The shop is usually opened as #tool/themes, and simply
+     appending "&theme=<id>" produces #tool/themes&theme=<id>: app.js toolName()
+     then resolves the tool as "themes&theme=<id>" and a reload 404s. The chrome
+     emits #tool/open=themes&theme=<id>, which toolName() understands, so always
+     canonicalise to that form (keeping any unrelated params) before writing. */
   function writeHashTheme(id) {
-    var parts = String(location.hash || '').replace(/^#/, '').split(/[?&]/), out = [], i, kv, k, seen = false;
+    if (!id) return;
+    var parts = String(location.hash || '').replace(/^#/, '').split(/[?&]/), extra = [], i, kv, k;
     for (i = 0; i < parts.length; i++) {
       kv = parts[i];
       if (!kv) continue;
       k = kv.split('=')[0];
-      if (k === 'theme') { seen = true; if (id) out.push('theme=' + encodeURIComponent(id)); }
-      else out.push(kv);
+      /* Drop the old/bare route segment, any stale theme hint and a stray
+         open= key; writeHashTheme supplies the canonical route and theme. */
+      if (k === 'theme' || k === 'open' || /^tool\//.test(k)) continue;
+      extra.push(kv);
     }
-    if (!seen && id) out.push('theme=' + encodeURIComponent(id));
-    var next = '#' + out.join('&');
+    var next = '#tool/open=themes' +
+      (extra.length ? '&' + extra.join('&') : '') +
+      '&theme=' + encodeURIComponent(id);
     if (next === location.hash) return;
     try {
       if (window.history && window.history.replaceState) window.history.replaceState(null, '', next);

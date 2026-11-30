@@ -184,15 +184,22 @@
     }
     return v === 'skin' || v === 'hair' || v === 'top' || v === 'bottom' || v === 'shoe' ? v : 'skin';
   }
+  /* Keep category switches on a route the live router can reload. The home
+     banner opens #tool/avatar, and appending "&cat=<cat>" gives
+     #tool/avatar&cat=<cat> — app.js toolName() then reads the tool as
+     "avatar&cat=<cat>" and a reload 404s. Canonicalise to #tool/open=avatar
+     (the form boss-canvas.js uses, which toolName() understands) while keeping
+     any unrelated params. */
   function baseHash() {
     var parts = String(location.hash || '').replace(/^#/, '').split(/[?&]/), keep = [], i, k;
     for (i = 0; i < parts.length; i++) {
       if (!parts[i]) continue;
       k = parts[i].split('=')[0];
       try { k = decodeURIComponent(k); } catch (e) { }
-      if (k !== HASH_KEY) keep.push(parts[i]);
+      if (k === HASH_KEY || k === 'open' || /^tool\//.test(k)) continue;
+      keep.push(parts[i]);
     }
-    return '#' + (keep.join('&') || 'tool/open=avatar');
+    return '#tool/open=avatar' + (keep.length ? '&' + keep.join('&') : '');
   }
   function writeCat(cat) {
     var hash = baseHash() + (cat === 'skin' ? '' : '&' + HASH_KEY + '=' + encodeURIComponent(cat));
