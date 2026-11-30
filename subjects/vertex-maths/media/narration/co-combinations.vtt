@@ -93,49 +93,49 @@ Each number is the sum of the two above it. A group of k either contains the las
 The rows are symmetric, because choosing k is the same as leaving out n minus k. And each row adds up to two to the power n, the number of all subsets.
 
 24
-00:02:48.466 --> 00:02:57.281
-Add down a diagonal and the total sits just below the end. One plus three plus six plus ten is twenty. That is the hockey stick identity.
+00:02:48.466 --> 00:02:57.475
+Add down a diagonal and the total sits just below the end, on the other side. One plus three plus six is ten. That is the hockey stick identity.
 
 25
-00:02:57.681 --> 00:03:06.708
+00:02:57.875 --> 00:03:06.902
 Expanding a plus b to the power n means picking a or b from each of n brackets. The terms where b is picked k times number n choose k.
 
 26
-00:03:07.108 --> 00:03:14.654
+00:03:07.302 --> 00:03:14.848
 So the rows of Pascal’s triangle are the coefficients. For example, a plus b to the fourth is one, four, six, four, one.
 
 27
-00:03:15.054 --> 00:03:20.921
+00:03:15.248 --> 00:03:21.115
 Contest question. What is the coefficient of x cubed in two minus x, all to the power six?
 
 28
-00:03:21.321 --> 00:03:27.328
+00:03:21.515 --> 00:03:27.522
 Pick minus x from three brackets, in six choose three ways, and two from the other three. Keep the sign.
 
 29
-00:03:27.728 --> 00:03:32.983
+00:03:27.922 --> 00:03:33.177
 Twenty times eight times minus one. The coefficient is minus one hundred and sixty.
 
 30
-00:03:33.383 --> 00:03:41.346
+00:03:33.577 --> 00:03:41.540
 Split six people into three pairs. Choose the first pair, then the second, then the third: fifteen times six times one is ninety.
 
 31
-00:03:41.746 --> 00:03:49.459
+00:03:41.940 --> 00:03:49.653
 But the pairs have no labels. The same split was counted once for every order of its three pairs, which is three factorial times.
 
 32
-00:03:49.859 --> 00:03:52.374
+00:03:50.053 --> 00:03:52.568
 So divide by six. There are fifteen ways.
 
 33
-00:03:52.774 --> 00:04:02.160
+00:03:52.968 --> 00:04:02.354
 Recap. Ordered choices multiply down. Unordered choices divide by k factorial. Repeated letters divide by the factorial of each repeat.
 
 34
-00:04:02.560 --> 00:04:10.152
+00:04:02.754 --> 00:04:10.346
 Grid routes are words, so they are binomial coefficients. Identical objects into different boxes is stars and bars.
 
 35
-00:04:10.552 --> 00:04:18.374
+00:04:10.746 --> 00:04:18.568
 And the coefficient of x to the k in a plus b x to the n is n choose k, times a to the n minus k, times b to the k.

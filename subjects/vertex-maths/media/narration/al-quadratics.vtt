@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.060
+A quadratic like x squared minus six x plus eight draws a parabola. Its roots are where the curve crosses the x axis: here, at two and four.
+
+2
+00:00:09.460 --> 00:00:15.768
+At school you are asked to find the roots. In contests you are more often asked about them, without finding them.
+
+3
+00:00:16.168 --> 00:00:25.303
+Three tools do almost everything. Factorising and completing the square, the discriminant, and Vieta’s formulas for the sum and product of the roots.
+
+4
+00:00:25.703 --> 00:00:32.960
+To factorise x squared minus six x plus eight, look for two numbers that multiply to eight and add to minus six.
+
+5
+00:00:33.360 --> 00:00:43.715
+They are minus two and minus four. So it is x minus two, times x minus four. A product is zero only when one factor is zero, so x is two or four.
+
+6
+00:00:44.115 --> 00:00:55.345
+With a number in front, like two x squared plus seven x plus three, multiply the ends: two times three is six. Find two numbers with product six and sum seven: one and six.
+
+7
+00:00:55.745 --> 00:01:01.457
+Split the middle term and factorise in pairs. You get two x plus one, times x plus three.
+
+8
+00:01:01.857 --> 00:01:09.521
+What is the smallest value of x squared minus six x plus eleven? Complete the square. Halve the minus six to get minus three.
+
+9
+00:01:09.921 --> 00:01:16.394
+x minus three, all squared, is x squared minus six x plus nine. We need eleven, so add two more.
+
+10
+00:01:16.794 --> 00:01:26.047
+A square is never negative. So the expression is always at least two, and it equals two exactly when x is three. That is the vertex of the parabola.
+
+11
+00:01:26.447 --> 00:01:35.360
+Careful with the sign. The minimum is where the inside of the bracket is zero. For x plus three, all squared, that is at x equals minus three.
+
+12
+00:01:35.760 --> 00:01:47.789
+Many contest maximum problems are quadratics in disguise. Sixty metres of fence for three sides of a pen gives area x times sixty minus two x, which peaks at 450.
+
+13
+00:01:48.189 --> 00:01:54.737
+Now slide a parabola up and down. Here is x squared minus four x plus c, with c equal to one.
+
+14
+00:01:55.137 --> 00:02:05.546
+The number b squared minus four a c decides how many roots there are. Here it is sixteen minus four c. With c equal to one it is twelve: positive, so two roots.
+
+15
+00:02:05.946 --> 00:02:14.313
+Raise it to c equals four. The discriminant is zero, and the curve just touches the axis. One repeated root, at x equals two.
+
+16
+00:02:14.713 --> 00:02:22.686
+At c equals six, the discriminant is minus eight. Negative: the parabola floats above the axis, and there are no real roots.
+
+17
+00:02:23.086 --> 00:02:31.290
+So for x squared plus six x plus k to have exactly one root, set thirty six minus four k equal to zero. k is nine.
+
+18
+00:02:31.690 --> 00:02:39.459
+Here is the star of the show. If the roots are alpha and beta, the quadratic is x minus alpha, times x minus beta.
+
+19
+00:02:39.859 --> 00:02:48.030
+Compare coefficients. The sum of the roots is minus b over a. The product is c over a. Notice the minus sign on the sum.
+
+20
+00:02:48.430 --> 00:02:55.667
+Take x squared minus five x plus two. The roots are messy surds. But their sum is five and their product is two.
+
+21
+00:02:56.067 --> 00:03:04.983
+To find alpha squared plus beta squared, square the sum. That gives alpha squared plus beta squared plus two alpha beta, so take off the cross term.
+
+22
+00:03:05.383 --> 00:03:09.392
+That is twenty five minus four, which is twenty one. We never found the roots.
+
+23
+00:03:09.792 --> 00:03:17.416
+Vieta works backwards too. The quadratic with roots p and q is x squared, minus the sum times x, plus the product.
+
+24
+00:03:17.816 --> 00:03:30.728
+Say alpha and beta are the roots of x squared minus five x plus three. For roots alpha plus one and beta plus one, the new sum is seven, and the new product is three plus five plus one, which is nine.
+
+25
+00:03:31.128 --> 00:03:37.144
+Your turn. For x squared minus five x plus two, find one over alpha plus one over beta.
+
+26
+00:03:44.544 --> 00:03:48.984
+Over a common denominator it is the sum over the product. Five over two.
+
+27
+00:03:49.384 --> 00:03:58.195
+For how many integers b does x squared plus b x plus twelve have integer roots? The roots multiply to twelve, and b is minus their sum.
+
+28
+00:03:58.595 --> 00:04:06.843
+List the factor pairs. One and twelve, two and six, three and four, and do not forget the negative pairs. That gives six values of b.
+
+29
+00:04:07.243 --> 00:04:18.569
+Harder: which k make x squared minus k x plus three k have integer roots? Now k is in both coefficients. Vieta says r plus s is k, and r s is three k.
+
+30
+00:04:18.969 --> 00:04:28.634
+Add nine to both sides, and the left factorises. This is Simon’s favourite factoring trick. Now r minus three and s minus three are factors of nine.
+
+31
+00:04:29.034 --> 00:04:36.477
+The pairs one and nine, and three and three, give k equals sixteen and twelve. The negative pairs give minus four and zero.
+
+32
+00:04:36.877 --> 00:04:46.905
+One trap to finish. The sum of the roots of x squared minus five x plus six is plus five, not minus five. And divide by a before you use Vieta.
+
+33
+00:04:47.305 --> 00:04:53.367
+To recap. Complete the square to find a minimum or maximum. The discriminant counts the real roots.
+
+34
+00:04:53.767 --> 00:05:02.614
+Vieta gives the sum and product of the roots. Write symmetric expressions in terms of them, and build new quadratics from a new sum and product.
+
+35
+00:05:03.014 --> 00:05:10.841
+For integer roots, use factor pairs, with their negatives, and Simon’s trick when k is everywhere. Now try the practice questions.

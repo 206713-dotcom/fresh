@@ -46,7 +46,7 @@ const ROOT = [0, 3];
 const SHIRTS = [[3, 5.2], [3, 3], [3, 0.8]];
 const treeShirts = () => SHIRTS.flatMap((p, k) => [
   {seg: [ROOT, p], id: `s${k}`, color: 'white'},
-  {label: [p[0] - 0.1, p[1] + 0.35], text: ['red', 'blue', 'white'][k], anchor: 's', color: ['pink', 'blue', 'white'][k]}
+  {label: [p[0] - 0.2, p[1] + 0.3], text: ['red', 'blue', 'white'][k], anchor: 'e', color: ['pink', 'blue', 'white'][k]}
 ]);
 const treeTrousers = () => SHIRTS.flatMap((p, k) => [
   {seg: [p, [6, p[1] + 0.55]], id: `t${k}a`, color: 'yellow'}, {seg: [p, [6, p[1] - 0.55]], id: `t${k}b`, color: 'yellow'},

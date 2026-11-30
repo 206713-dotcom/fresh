@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.459
+In an ordinary equation the unknown is a number. In a functional equation the unknown is a whole function.
+
+2
+00:00:06.859 --> 00:00:15.953
+The equation must hold for every x and every y. So it is really infinitely many equations, one for each choice. We get to pick the useful ones.
+
+3
+00:00:16.353 --> 00:00:24.286
+The plan has three steps. Substitute special values. Spot the structure. And always check the answer in the original equation.
+
+4
+00:00:24.686 --> 00:00:31.204
+Find every function with f of x times f of y, minus f of x y, equal to x plus y.
+
+5
+00:00:31.604 --> 00:00:40.065
+Put x and y both equal to zero. Then f of zero squared, minus f of zero, is zero. So f of zero is zero or one.
+
+6
+00:00:40.465 --> 00:00:44.454
+Now put just y equal to zero. That brings back a general x.
+
+7
+00:00:44.854 --> 00:00:55.800
+If f of zero were zero, the left side would be zero for every x. But the right side is x. Impossible. So f of zero is one, and f of x is x plus one.
+
+8
+00:00:56.200 --> 00:01:03.301
+Last step: check. x plus one, times y plus one, minus x y plus one, really is x plus y.
+
+9
+00:01:03.701 --> 00:01:10.712
+Here f of x plus two f of one over x equals three x. The equation pairs each x with its reciprocal.
+
+10
+00:01:11.112 --> 00:01:16.372
+So replace x by one over x everywhere. Now we have two equations with two unknowns.
+
+11
+00:01:16.772 --> 00:01:23.854
+Double the second equation and subtract the first. The f of one over x terms cancel, leaving three f of x.
+
+12
+00:01:24.254 --> 00:01:29.801
+So f of two is one minus two, which is minus one. Check it in the original if you like.
+
+13
+00:01:30.201 --> 00:01:37.091
+The most famous functional equation is Cauchy’s. f of x plus y equals f of x plus f of y.
+
+14
+00:01:37.491 --> 00:01:46.955
+Put both variables to zero: f of zero equals two f of zero, so f of zero is zero. Then y equal to minus x shows f is odd.
+
+15
+00:01:47.355 --> 00:01:55.326
+Let c be f of one. Then f of two is f of one plus f of one, two c. By induction, f of n is n times c.
+
+16
+00:01:55.726 --> 00:02:06.053
+For a fraction p over q, add q copies of it to get p. So q times f of p over q is p c, and f of p over q is c times p over q.
+
+17
+00:02:06.453 --> 00:02:13.025
+Every rational point lies on one straight line through the origin. On the rationals, f of x is c x.
+
+18
+00:02:13.425 --> 00:02:22.536
+Other equations hide Cauchy inside. If f of x plus y has an extra two x y, subtract x squared, and what is left is additive.
+
+19
+00:02:22.936 --> 00:02:33.359
+On the integers, an equation can build f one step at a time. Suppose f of zero is zero, and f of n plus one is f of n plus two n plus one.
+
+20
+00:02:33.759 --> 00:02:39.664
+The steps are one, three, five, seven, nine. Each bar is the last one plus the next odd number.
+
+21
+00:02:40.064 --> 00:02:46.070
+Add up all the steps. The left side telescopes, and the sum of the first n odd numbers is n squared.
+
+22
+00:02:46.470 --> 00:02:51.161
+Your turn. Same step rule, but now f of zero is seven. What is f of ten?
+
+23
+00:02:58.561 --> 00:03:03.522
+The steps add up to ten squared, one hundred. So f of ten is one hundred and seven.
+
+24
+00:03:03.922 --> 00:03:12.171
+A harder one. Find every f from the rationals to the rationals with f of x plus f of y equal to f of x plus y.
+
+25
+00:03:12.571 --> 00:03:21.364
+First, f is injective. If f of a equals f of b, the left side is the same for y equal a and y equal b, so a equals b.
+
+26
+00:03:21.764 --> 00:03:34.563
+Put y equal to zero. Then f of x plus f of zero equals f of x. Injectivity says f of zero is zero. And x equal to zero gives f of f of y equals y.
+
+27
+00:03:34.963 --> 00:03:41.713
+Now replace y by f of y. That turns the equation into Cauchy’s equation, so f of x is c x.
+
+28
+00:03:42.113 --> 00:03:51.263
+Finally f of f of y is c squared y, which must be y. So c is one or minus one. Both work: there are exactly two solutions.
+
+29
+00:03:51.663 --> 00:03:58.143
+Trap one: never assume f is linear. That guess can miss solutions, or invent ones the problem rules out.
+
+30
+00:03:58.543 --> 00:04:05.073
+Trap two: do not divide by f of zero, or by anything that might be zero, without handling that case first.
+
+31
+00:04:05.473 --> 00:04:12.026
+Trap three: forgetting the check. Substitutions only tell you what f must be. Only the check proves it works.
+
+32
+00:04:12.426 --> 00:04:20.434
+Recap. Substitute zero, one, x equal y, and y equal minus x. Find f of zero, and split into cases.
+
+33
+00:04:20.834 --> 00:04:29.296
+Look for Cauchy’s equation, telescope recursions, use injectivity to cancel f, and always check your answer in the original equation.

@@ -575,7 +575,7 @@ export default {
           {say: 'Take sides a and b with the angle C between them. The height onto a is b times the sine of C.',
             do: [{title: 'Half a b sine C'},
               {draw: [{poly: [AR.C, AR.B, apex(50)], id: 'tri', color: 'blue', fill: true}, {seg: [apex(50), [apex(50)[0], -2]], id: 'ht', color: 'pink', dashed: true},
-                {angle: [AR.B, AR.C, apex(50)], id: 'ang', label: '$C$', color: 'yellow'}, pt('C', AR.C, 'sw'), {label: [0, -2], text: '$a$', anchor: 's'}]},
+                {angle: [AR.B, AR.C, apex(50)], id: 'ang', color: 'yellow'}, pt('C', AR.C, 'sw'), {label: [0, -2], text: '$a$', anchor: 's'}]},
               {math: 'h = b\\sin C, \\quad \\text{area} = \\tfrac{1}{2}ab\\sin C', id: 'a1'}, {box: 'a1'}]},
           {say: 'Open the angle. The area grows until C is a right angle, then shrinks again, and the area at one hundred and fifty degrees equals the area at thirty.',
             do: [...[90, 150].map((th, i) => [{animate: {id: 'tri', to: {poly: [AR.C, AR.B, apex(th)]}, dur: 1.3}, at: 1.4 * i},

@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.040
+The equation two x plus three y equals twelve is a straight line. It has infinitely many points, but how many of them have whole-number coordinates?
+
+2
+00:00:09.440 --> 00:00:17.339
+Only three, with x and y at least zero: zero, four; three, two; and six, zero. These are the lattice points on the line.
+
+3
+00:00:17.739 --> 00:00:28.327
+Notice the even spacing. Each step adds three to x and takes two from y. That keeps two x plus three y the same, because two times three equals three times two.
+
+4
+00:00:28.727 --> 00:00:34.508
+Equations to be solved in integers are called Diophantine. This topic is a toolkit for them.
+
+5
+00:00:34.908 --> 00:00:44.868
+Can six x plus nine y equal twenty? Whatever integers you choose, six x plus nine y is a multiple of three. Twenty is not. So no solutions.
+
+6
+00:00:45.268 --> 00:00:55.433
+Bézout’s identity says this is the only obstacle. The values of a x plus b y are exactly the multiples of the greatest common divisor of a and b.
+
+7
+00:00:55.833 --> 00:01:07.066
+To find a solution of seven x plus eleven y equals 500, work modulo seven. The seven x vanishes, and eleven is four, so four y is congruent to three.
+
+8
+00:01:07.466 --> 00:01:15.745
+Take y equal to six. Then seven x is 500 minus 66, which is 434, so x is 62.
+
+9
+00:01:16.145 --> 00:01:26.763
+From one solution, get them all by trading. Take eleven from x and give seven to y. Seven times eleven is eleven times seven, so the total stays 500.
+
+10
+00:01:27.163 --> 00:01:35.666
+For positive solutions, x must stay above zero, so t is at most five. And y must stay positive, so t is at least zero.
+
+11
+00:01:36.066 --> 00:01:40.621
+So t is zero, one, two, three, four or five. Six positive solutions.
+
+12
+00:01:41.021 --> 00:01:46.762
+Your turn. How many positive solutions does three x plus five y equals 101 have?
+
+13
+00:01:55.162 --> 00:02:01.094
+y must be one more than a multiple of three: one, four, up to nineteen. That is seven solutions.
+
+14
+00:02:01.494 --> 00:02:08.156
+Now an equation with a product. Find the positive solutions of x y equals three x plus four y.
+
+15
+00:02:08.556 --> 00:02:16.915
+The left side is almost x minus four, times y minus three. Expanding that gives an extra twelve. So add twelve to both sides.
+
+16
+00:02:17.315 --> 00:02:25.992
+Now each factor pair of twelve gives a solution. One times twelve gives five and fifteen. Two times six gives six and nine, and so on.
+
+17
+00:02:26.392 --> 00:02:34.478
+Negative pairs fail here because x minus four and y minus three cannot be very negative. So there are exactly six solutions.
+
+18
+00:02:34.878 --> 00:02:42.735
+Equations like x squared minus y squared equals 45 factorise at once: x minus y, times x plus y.
+
+19
+00:02:43.135 --> 00:02:51.447
+The two factors differ by two y, so they have the same parity. Forty five is odd, so all its factor pairs are odd, and all of them work.
+
+20
+00:02:51.847 --> 00:02:59.126
+A number that is two more than a multiple of four can never be a difference of squares: one factor would be odd and the other even.
+
+21
+00:02:59.526 --> 00:03:05.191
+Your turn. How many positive solutions does x squared minus y squared equals 32 have?
+
+22
+00:03:13.591 --> 00:03:21.244
+Both factors must be even: two times sixteen, or four times eight. That gives nine, seven and six, two. Two solutions.
+
+23
+00:03:21.644 --> 00:03:30.077
+Find all positive a, b, c with a at most b at most c, and one over a plus one over b plus one over c equal to one.
+
+24
+00:03:30.477 --> 00:03:37.288
+One over a is the biggest of the three terms, so three over a is at least one. That means a is two or three.
+
+25
+00:03:37.688 --> 00:03:47.946
+Each case leaves a two-variable equation. With a equal to two, b minus two times c minus two equals four. With a equal to three, b and c must both be three.
+
+26
+00:03:48.346 --> 00:03:55.750
+Sometimes the answer is no solutions at all. Look at x squared minus five y squared equals 2027.
+
+27
+00:03:56.150 --> 00:04:02.671
+Work modulo five, which wipes out the five y squared. We would need x squared to be two, modulo five.
+
+28
+00:04:03.071 --> 00:04:10.507
+But squares modulo five are only zero, one and four. So no pair of integers works, and the proof is three lines long.
+
+29
+00:04:10.907 --> 00:04:22.071
+Three traps. First, divide by the gcd before writing the general solution. For six x plus nine y equals thirty, the steps are three and two, not nine and six.
+
+30
+00:04:22.471 --> 00:04:33.332
+Second, the factoring trick adds a constant to both sides. x y plus two x plus three y equals ten becomes x plus three, times y plus two, equals sixteen.
+
+31
+00:04:33.732 --> 00:04:37.835
+Third, for integer solutions, count the negative factor pairs as well.
+
+32
+00:04:38.235 --> 00:04:50.957
+To recap. A x plus b y equals c is solvable exactly when the gcd divides c. Find one solution, then step by b over g and a over g, and turn positivity into bounds.
+
+33
+00:04:51.357 --> 00:05:03.634
+Factorise when you can: Simon’s trick, and the difference of two squares with its parity condition. Bound the smallest variable, and use a modulus to rule things out. Now try the practice questions.

@@ -184,6 +184,7 @@
 }
 .mqv-table { border-collapse: collapse; font-size: 2.3cqw; }
 .mqv-table td {
+  white-space: nowrap;   /* the wrapper's size is fixed from a rounded measurement: never let a cell re-wrap */
   padding: 0.6cqw 1.7cqw;
   min-width: 3.4cqw;
   text-align: center;
@@ -207,6 +208,7 @@
   left: -0.95cqw;
   top: -0.6cqw;
   width: calc(100% + 1.9cqw);
+  max-width: none;   /* app.css caps every svg at 100%, which would cut the padding off the right */
   height: calc(100% + 1.2cqw);
   overflow: visible;
   pointer-events: none;
