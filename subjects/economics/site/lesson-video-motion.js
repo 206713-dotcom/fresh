@@ -99,10 +99,47 @@ const EconVideoMotion = (() => {
     }).join('')}</ol>`;
   }
 
+  function labelsForCue(text) {
+    // Preserve contrasts and multi-step explanations as distinct visual parts.
+    const compact = value => value.trim().replace(/^[,:;.!?\s]+|[.!?;,:\s]+$/g, '');
+    const breaks = /;\s*|:\s+(?![\d$])|,\s+(?=(?:and|but|so|while|which|whereas|then)\b)|\s+(?=(?:because|but|whereas|while|followed by|meaning that|leading to|resulting in)\b)/i;
+    let parts = text.split(breaks).map(compact).filter(Boolean);
+    if (parts.length === 1) {
+      const list = text.match(/^(.*?\b(?:include|includes|such as|are)\b)\s+(.+,\s+.+)$/i);
+      if (list) {
+        const examples = list[2].split(/,\s+|\s+and\s+/).map(compact).filter(Boolean);
+        if (examples.length >= 2 && examples.length <= 4) parts = [compact(list[1]), ...examples];
+      }
+    }
+    if (parts.length > 4) parts = [...parts.slice(0, 3), parts.slice(3).join(' · ')];
+    return parts;
+  }
+
+  function forCue(lesson, scene, text, previous) {
+    const visual = EconVideoDiagrams.forCue(lesson.num, text, previous);
+    if (visual?.visualFlow) return { html: flow(visual.visualFlow, visual.layout || 'chain', lesson) };
+    if (visual) return visual;
+    const labels = labelsForCue(text);
+    if (!labels.length) return { html: scene.visual };
+    const primary = scene.visual.includes('class="ev-graph"') || scene.visual.includes('class="ev-story')
+      ? scene.visual : '';
+    let relation = /\b(?:so|leading to|resulting in|then|consequently)\b/i.test(text) ? 'chain' : 'concept';
+    if (labels.length === 2 && /^because\b/i.test(labels[1])) {
+      labels.reverse();
+      labels[0] = labels[0].replace(/^because\s+/i, '');
+      relation = 'chain';
+    }
+    // If the spoken cue is a fragment, show its subject from the preceding cue when available.
+    if (labels.length === 1 && /^(?:it|this|that|these|they|its|another|both|a rise|a fall)\b/i.test(labels[0]) && previous) {
+      labels.unshift(labelsForCue(previous).at(-1) || previous);
+    }
+    return { html: primary + flow(labels, relation, lesson) };
+  }
+
   const sceneParts = new WeakMap();
   const clamp = n => Math.max(0, Math.min(1, n));
 
-  function mount(frame) {
+  function mount(frame, cueVisual) {
     frame.querySelectorAll('canvas[data-ev-icon]').forEach(canvas => {
       const g = canvas.getContext('2d');
       if (!g || typeof Path2D !== 'function') return;
@@ -113,6 +150,8 @@ const EconVideoMotion = (() => {
       g.stroke(new Path2D(pictograms[canvas.dataset.evIcon]));
     });
     sceneParts.set(frame, {
+      cueVisual,
+      diagram: frame.querySelector('.ev-cue-chart canvas'),
       items: [...frame.querySelectorAll('.ev-flow li')],
       story: frame.querySelector('.ev-story'),
       stock: [...frame.querySelectorAll('.ev-stock canvas')],
@@ -122,18 +161,19 @@ const EconVideoMotion = (() => {
     });
   }
 
-  function update(frame, progress, reduced) {
+  function update(frame, progress, reduced, cueProgress = progress) {
     const parts = sceneParts.get(frame);
     if (!parts) return;
-    const { items, story, stock, shoppers, curves, markers } = parts;
-    const focus = Math.min(items.length - 1, Math.floor(progress * items.length));
+    const { items, story, stock, shoppers, curves, markers, diagram, cueVisual } = parts;
+    if (diagram) EconVideoDiagrams.draw(diagram, cueVisual, reduced ? 1 : cueProgress);
+    const focus = Math.min(items.length - 1, Math.floor(cueProgress * items.length));
     if (parts.focus !== focus) {
       parts.focus = focus;
       items.forEach((item, i) => {
         item.dataset.evFocus = i === focus ? 'current' : i < focus ? 'past' : 'next';
       });
     }
-    frame.style.setProperty('--ev-flow-position', String(reduced ? 1 : clamp(progress)));
+    frame.style.setProperty('--ev-flow-position', String(reduced ? 1 : clamp(cueProgress)));
     if (story) {
       const movement = reduced ? 1 : clamp(progress * 1.25);
       const delivery = Math.min(4, Math.floor(movement * 4));
@@ -159,5 +199,6 @@ const EconVideoMotion = (() => {
     });
   }
 
-  return { flow, mount, update };
+  return { flow, forCue, mount, update };
 })();
+
