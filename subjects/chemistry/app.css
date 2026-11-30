@@ -1214,3 +1214,13 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); 
 .hw-shot-grid li.ok { background: #e3f6ec; color: #11744a; } .hw-shot-grid li.no { background: #fdeceb; color: #b5352b; } .hw-shot-grid li.part { background: #fff3df; color: #8a4b00; }
 .hw-shot-how { font-size: 15px; color: var(--ink-2); }
 @media (max-width: 560px) { .hw-shot-big { grid-template-columns: 1fr; } }
+/* practice sets */
+.ps-cta { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.ps-cta-card { padding: 14px 18px; display: grid; gap: 4px; color: var(--ink); } .ps-cta-card b { font: 500 18px var(--display); } .ps-cta-card span { font-size: 14px; color: var(--ink-2); }
+.ps-stage { margin-bottom: 26px; } .ps-stage h2 { font: 400 28px var(--display); margin-bottom: 10px; color: var(--hue); }
+.ps-topics, .ps-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.ps-topic, .ps-set { padding: 14px 16px; display: grid; gap: 4px; color: var(--ink); position: relative; } .ps-topic b, .ps-set b { font: 500 17px var(--display); } .ps-topic small, .ps-set small, .ps-set span { font-size: 13px; color: var(--ink-2); }
+.ps-n { font: 500 12px var(--display); color: var(--ink-3); } .ps-set em { font-style: normal; font-size: 13px; color: var(--good); font-weight: 500; } .ps-set.is-done { border-color: var(--good); }
+.ps-head h1 small { font-size: .45em; color: var(--ink-3); } .ps-bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 8px; } .ps-bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width .3s; }
+.ps-quiz { display: grid; gap: 14px; } .ps-done { padding: 22px; margin-top: 18px; display: grid; gap: 8px; } .ps-done h2 { font: 300 40px var(--display); }
+.ps-nav { display: flex; justify-content: space-between; margin-top: 20px; gap: 8px; }
