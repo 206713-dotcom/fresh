@@ -4,6 +4,7 @@
   'use strict';
   if (!('serviceWorker' in navigator)) return;
   try {
-    navigator.serviceWorker.register('../../sw.js?v=biz-SW1', { scope: '../../' }).catch(function () { });
+    /* From learn/index.html, one level up is subjects/business/: the worker and its full scope. */
+    navigator.serviceWorker.register('../sw.js?v=biz-SW2', { scope: '../' }).catch(function () { });
   } catch (e) { }
 })();

@@ -71,9 +71,9 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.match(sw, /fresh = fetch\(request\)/);
   assert.match(sw, /if \(hit\) return hit/);
   /* registration is a best-effort, versioned tag */
-  assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW1"/);
+  assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW2"/);
   assert.match(html, /<script defer src="site\/app\.js\?v=biz-T2"/);
-  assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/\.\.\/sw\.js\?v=biz-SW1', \{ scope: '\.\.\/\.\.\/' \}\)\.catch/);
+  assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW2', \{ scope: '\.\.\/' \}\)\.catch/);
 });
 
 test('every tagged script and stylesheet in the learn page is cached under the SW scope', () => {
