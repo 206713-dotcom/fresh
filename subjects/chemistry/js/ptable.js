@@ -58,7 +58,7 @@
   }
 
   const FILTERS = [['all', 'All'], ['metal', 'Metals'], ['non-metal', 'Non-metals'], ['alkali', 'Group I'], ['earth', 'Group II'], ['trans', 'Transition elements'], ['halo', 'Group VII'], ['noble', 'Group VIII'], ['gas', 'Gases at r.t.p.'], ['liquid', 'Liquids at r.t.p.']];
-  const READ = { alkali: [['ci-8-2', 'IGCSE 8.2 Group I properties'], ['k3-6-4', 'KS3 6.4 Patterns and predictions']], halo: [['ci-8-3', 'IGCSE 8.3 Group VII properties'], ['ca-11-1', 'AS 11.1 Group 17']], trans: [['ci-8-4', 'IGCSE 8.4 Transition elements'], ['ca-28-1', 'A Level 28.1 Transition elements']], noble: [['ci-8-5', 'IGCSE 8.5 Noble gases']], earth: [['ca-10-1', 'AS 10.1 Group 2']] };
+  const READ = { alkali: [['ci-8-2', 'IGCSE 8.2 Group I properties']], halo: [['ci-8-3', 'IGCSE 8.3 Group VII properties'], ['ca-11-1', 'AS 11.1 Group 17']], trans: [['ci-8-4', 'IGCSE 8.4 Transition elements'], ['ca-28-1', 'A Level 28.1 Transition elements']], noble: [['ci-8-5', 'IGCSE 8.5 Noble gases']], earth: [['ca-10-1', 'AS 10.1 Group 2']] };
 
   function mount(root, opts) {
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

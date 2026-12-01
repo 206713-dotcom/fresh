@@ -19,9 +19,10 @@
 <link rel="stylesheet" href="../../science-loading.css?v=1">
 <link rel="stylesheet" href="../../../fresh-subject-header.css?v=1">
 <link rel="stylesheet" href="site/devices.css?v=3">
-<link rel="stylesheet" href="../explore/explore-menu.css?v=biz-explore1">
+<link rel="stylesheet" href="../explore/explore-menu.css?v=biz-explore2">
 <script defer src="../explore/features.js?v=biz-explore1"></script>
-<script defer src="../explore/explore-menu.js?v=biz-explore1"></script>
+<script defer src="../explore/explore-menu.js?v=biz-explore2"></script>
+<link rel="stylesheet" href="site/luxe.css?v=lx5">
 </head>
 <body>
 
@@ -54,6 +55,13 @@
   <div class="start-top">
     <span class="made-by">Made by <b>Jayden Tan</b></span>
     <span class="grow" style="flex:1"></span>
+    <div class="biz-explore" data-explore>
+      <button type="button" class="biz-explore-btn" aria-expanded="false" aria-controls="biz-explore-home-panel"><span class="biz-explore-label">Explore</span><svg class="biz-explore-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="biz-explore-panel" id="biz-explore-home-panel" role="menu" aria-label="Where do you want to go?" hidden>
+        <div class="biz-explore-head"><p class="biz-explore-kicker">Everything in Business</p><h3>Where do you want to go?</h3></div>
+        <div class="biz-explore-grid" data-explore-grid></div>
+      </div>
+    </div>
     <a class="tool on-sky" href="#practice">Practice</a>
     <a class="tool on-sky" href="#films">Videos</a>
     <a class="tool on-sky" href="#business">Lessons</a>
@@ -116,6 +124,7 @@
 
 <main id="view" tabindex="-1" hidden></main>
 
+<script defer src="site/luxe.js?v=lx5"></script>
 <script defer src="site/sheets.js?v=biz-7"></script>
 <script defer src="site/town.js?v=biz-9"></script>
 <script defer src="site/models.js?v=biz-8"></script>

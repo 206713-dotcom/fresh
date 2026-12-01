@@ -86,10 +86,10 @@ const EconTools = (() => {
 
   const revisionFiles = [
     'study-improvements.js?v=native-tools-1',
-    'study-tools.js?v=native-tools-1',
-    'mock-workspace.js?v=study-improvements',
+    'study-tools.js?v=mock-load-1',
+    'mock-workspace.js?v=paper-source-1',
     'mock-corrections.js?v=verified-model-answer-1',
-    'revision-lab.js?v=native-tools-1',
+    'revision-lab.js?v=mock-load-1',
     'progress.js?v=study-improvements'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];
@@ -97,6 +97,11 @@ const EconTools = (() => {
   const needsQuestions = new Set(['progress', 'progress-weak-topics', 'revision-review', 'revision-history', 'revision-writing', 'sources']);
   const usesMarker = new Set(['revision-test', 'revision-retry', 'revision-writing', 'revision-corrections']);
   let session;
+
+  async function loadMockBanks() {
+    await Promise.all([load('mock-paper-1.js?v=mock-load-1'), load('mock-paper-2-choices.js?v=1')]);
+    await load('mock-paper-2.js?v=paper-source-1');
+  }
 
   async function mount(host, route, loadQuestions) {
     const [page, id] = route.split('/');
@@ -106,21 +111,23 @@ const EconTools = (() => {
       return;
     }
     for (const file of revisionFiles) await load(file);
-    const lastTest = needsQuestions.has(page) ? revisionState('test', null) : null;
-    if (needsMocks.has(page) || (lastTest?.finished && ['p1', 'p2'].includes(lastTest.mode))) {
-      await loadQuestions();
-      await Promise.all([load('mock-paper-1.js?v=1'), load('mock-paper-2-choices.js?v=1')]);
-      await load('mock-paper-2.js?v=study-improvements');
-    } else if (needsQuestions.has(page)) {
-      await loadQuestions();
-    }
+    const lastTest = revisionState('test', null);
+    const needsMockBanks = needsMocks.has(page) ||
+      (needsQuestions.has(page) && lastTest?.finished && ['p1', 'p2'].includes(lastTest.mode));
+    const needsPracticeBank = page === 'revision-test'
+      ? lastTest && lastTest.mode !== 'p2'
+      : needsMockBanks || needsQuestions.has(page);
+    await Promise.all([
+      needsMockBanks ? loadMockBanks() : null,
+      needsPracticeBank ? loadQuestions() : null
+    ]);
     if (usesMarker.has(page)) await loadEconomicsMarker();
     if (['progress', 'progress-weak-topics', 'revision-checklist'].includes(page)) {
       await load('progress-export.js?v=1', 'module');
       if (page !== 'revision-checklist') await load('progress-backup.js?v=native-tools-1', 'module');
     }
     if (!host.isConnected) return;
-    session = { host, page, id };
+    session = { host, page, id, loadQuestions };
     renderMounted();
     if (page === 'progress-weak-topics') {
       const weak = host.querySelector('#progress-weak-topics');
@@ -131,7 +138,7 @@ const EconTools = (() => {
 
   function renderMounted(autoMark = true) {
     if (!session?.host.isConnected) return;
-    const { host, page, id } = session;
+    const { host, page, id, loadQuestions } = session;
     const standard = { progress: economicsProgress, 'progress-weak-topics': economicsProgress, 'flashcard-review': dailyFlashcards, sources, syllabus: syllabusGuide };
     if (!Object.hasOwn(revisionRoutes, page) && !Object.hasOwn(standard, page)) {
       host.innerHTML = '<h1>Tool unavailable</h1><a class="btn" href="#tools">All tools</a>';
@@ -141,7 +148,7 @@ const EconTools = (() => {
       ? renderRevisionTool(page, id)
       : standard[page]();
     for (const anchor of host.querySelectorAll('a[href^="#"]')) anchor.hash = EcBizRoutes.canonical(anchor.hash.slice(1));
-    revisionSetups[page]?.(id, autoMark);
+    revisionSetups[page]?.(id, autoMark, loadQuestions);
     if (page === 'flashcard-review') setupDailyFlashcards();
   }
 

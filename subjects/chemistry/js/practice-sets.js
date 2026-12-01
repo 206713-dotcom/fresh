@@ -25,11 +25,20 @@
     return out;
   }
   async function setsFor(T) {
-    const { d, other } = await itemsFor(T), D = seeded(d, T.hash + 'd'), O = seeded(other, T.hash);
-    const n = Math.max(1, Math.ceil((D.length + O.length) / SIZE)), sets = Array.from({ length: n }, () => []);
-    // spread the diagram questions over the sets first, then fill each set to ten
-    D.forEach((it, k) => sets[k % n].push(it)); O.forEach(it => { let m = 0; sets.forEach((x, i) => { if (x.length < sets[m].length) m = i; }); sets[m].push(it); });   // fill the smallest set each time, so sets differ by at most one question
-    return sets.map(x => seeded(x, T.hash + x.length).sort((a, b) => (a.k === 'd') - (b.k === 'd')));
+    const R = window.Revise, lv = it => R && R.levelOf ? R.levelOf(it) : 2;
+    const { d, other } = await itemsFor(T), all = seeded(d.concat(other), T.hash);
+    // sets at upper Extended level: about 6 upper : 3 core : 1 foundation in each set of ten.
+    // The hardest questions decide how many sets there are; core questions left over stay in the lectures and in homework.
+    const by = { 1: [], 2: [], 3: [] }; all.forEach(it => by[lv(it)].push(it));
+    const mixKinds = list => { const k = {}; list.forEach(it => (k[it.k] = k[it.k] || []).push(it)); const out = []; let more = true; while (more) { more = false; Object.keys(k).sort().forEach(x => { if (k[x].length) { out.push(k[x].shift()); more = true; } }); } return out; };
+    [1, 2, 3].forEach(l => { by[l] = mixKinds(by[l]); });
+    const n = Math.max(1, Math.round(by[3].length / 6) || Math.ceil(all.length / SIZE)), sets = Array.from({ length: n }, () => []);
+    const deal = (list, each) => { let k = 0; while (list.length && sets.some(x => x.filter(it => lv(it) === lv(list[0])).length < each)) { const x = sets[k++ % n]; if (x.filter(it => lv(it) === lv(list[0])).length < each) x.push(list.shift()); } };
+    const h3 = Math.ceil(by[3].length / n), rated = by[3].length > 0;
+    deal(by[3], h3); deal(by[2], rated ? Math.max(3, SIZE - 1 - h3) : SIZE); deal(by[1], rated ? 1 : SIZE);
+    sets.forEach(x => { while (x.length < SIZE - 1 && by[2].length) x.push(by[2].shift()); });
+    if (!rated) [2, 1].forEach(l => { while (by[l].length) { let m = 0; sets.forEach((x, i) => { if (x.length < sets[m].length) m = i; }); sets[m].push(by[l].shift()); } });   // stages without levels: every question, as before   // a set short of hard questions is topped up with core ones
+    return sets.filter(x => x.length).map(x => x.sort((a, b) => lv(a) - lv(b) || (a.k === 'd') - (b.k === 'd')));   // warm-up first, hardest last
   }
   const kindName = { c: 'multiple choice', n: 'calculation', q: 'written', d: 'diagram', lt: 'exam-style' };
   const mix = set => { const c = {}; set.forEach(it => { const k = kindName[it.k] || 'question'; c[k] = (c[k] || 0) + 1; }); return Object.entries(c).map(([k, v]) => `${v} ${k}`).join(' · '); };

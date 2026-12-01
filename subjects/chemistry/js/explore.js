@@ -4,7 +4,7 @@
   'use strict';
   const GROUPS = [
     { t: 'Learn', c: '#2f7cf6', items: [
-      ['📖', 'Lectures', 'Every topic, KS3 to A Level, short and clear', '#chemistry'],
+      ['📖', 'Lectures', 'Every topic, IGCSE to A Level, short and clear', '#chemistry'],
       ['🎬', 'Video lessons', 'A 45-minute video for every topic', '#videos'],
       ['🧪', 'Simulations', 'Live models to play with in class', '#simulations'],
       ['🧫', 'Chem Lab Bench', 'A virtual lab with real apparatus', 'lab/']
@@ -27,7 +27,7 @@
       ['ℹ️', 'About this site', 'Who made it and why', '#about-us']
     ] }
   ];
-  const STAGES = [['KS3', '#ks3', 'var(--ks3, #16a37f)'], ['IGCSE', '#igcse', 'var(--igcse, #2f7cf6)'], ['AS Level', '#as', 'var(--as, #6366f1)'], ['A Level', '#a-level', 'var(--a-level, #b8327e)']];
+  const STAGES = [['IGCSE', '#igcse', 'var(--igcse, #2f7cf6)'], ['AS Level', '#as', 'var(--as, #6366f1)'], ['A Level', '#a-level', 'var(--a-level, #b8327e)']];
 
   function build(host) {
     const wrap = document.createElement('div'); wrap.className = 'xp';

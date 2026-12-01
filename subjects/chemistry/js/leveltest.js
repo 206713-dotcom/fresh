@@ -1,4 +1,4 @@
-/* Level Test: 30 questions from KS3 to olympiad, in rising difficulty, scored with a 3-parameter IRT model so the
+/* Level Test: 30 questions from IGCSE basics to olympiad, in rising difficulty, scored with a 3-parameter IRT model so the
    placement depends on which questions you get right, not just how many. Route: #level-test. On a first visit a
    small window invites the student to take it. */
 (function () {
@@ -8,14 +8,14 @@
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  /* lv: 0 KS3, 1 IGCSE, 2 AS, 3 A Level, 4 Olympiad. b: difficulty on the ability scale. k: 'c' calculation or 'k' concept.
+  /* lv: 0 IGCSE basics, 1 IGCSE, 2 AS, 3 A Level, 4 Olympiad. b: difficulty on the ability scale. k: 'c' calculation or 'k' concept.
      MC items have o (options) and a (index of the right one); numeric items have a (value) with tol (relative) or abs. */
   const Q = [
-    { lv: 0, b: -2.6, k: 'k', t: 'Physical and chemical change', lec: 'k3-4-1', q: 'Which of these is a chemical change?', o: ['Ice melting', 'Sugar dissolving in tea', 'Iron rusting', 'Water boiling'], a: 2, w: 'Rusting makes a new substance (hydrated iron(III) oxide). In the other three the substance stays the same: they are physical changes.' },
+    { lv: 0, b: -2.6, k: 'k', t: 'Physical and chemical change', lec: 'ci-6-1', q: 'Which of these is a chemical change?', o: ['Ice melting', 'Sugar dissolving in tea', 'Iron rusting', 'Water boiling'], a: 2, w: 'Rusting makes a new substance (hydrated iron(III) oxide). In the other three the substance stays the same: they are physical changes.' },
     { lv: 0, b: -2.3, k: 'c', t: 'Atomic structure', lec: 'ci-2-2', q: 'An atom of sodium has 11 protons and 12 neutrons. How many electrons does it have?', a: 11, abs: 0, u: '', w: 'A neutral atom has as many electrons as protons: 11. The neutrons do not change the charge.' },
     { lv: 0, b: -2.0, k: 'k', t: 'Acids and alkalis', lec: 'ci-7-1', q: 'Universal indicator turns purple in a solution. What is its most likely pH?', o: ['2', '6', '7', '13'], a: 3, w: 'Purple means strongly alkaline: pH 13. Red is strongly acidic and green is neutral (pH 7).' },
-    { lv: 0, b: -1.9, k: 'k', t: 'Separating mixtures', lec: 'k3-3-4', q: 'Which method gives pure water from sea water?', o: ['Filtration', 'Distillation', 'Chromatography', 'Crystallisation'], a: 1, w: 'Dissolved salt passes straight through a filter. Distillation boils the water off and condenses it, leaving the salt behind.' },
-    { lv: 0, b: -1.6, k: 'c', t: 'Conservation of mass', lec: 'k3-2-4', q: '12.0 g of magnesium burns in oxygen to make 20.0 g of magnesium oxide. What mass of oxygen reacted?', a: 8.0, abs: 0.05, u: 'g', w: 'Mass is conserved: 20.0 − 12.0 = 8.0 g of oxygen.' },
+    { lv: 0, b: -1.9, k: 'k', t: 'Separating mixtures', lec: 'ci-12-4', q: 'Which method gives pure water from sea water?', o: ['Filtration', 'Distillation', 'Chromatography', 'Crystallisation'], a: 1, w: 'Dissolved salt passes straight through a filter. Distillation boils the water off and condenses it, leaving the salt behind.' },
+    { lv: 0, b: -1.6, k: 'c', t: 'Conservation of mass', lec: 'ci-3-3', q: '12.0 g of magnesium burns in oxygen to make 20.0 g of magnesium oxide. What mass of oxygen reacted?', a: 8.0, abs: 0.05, u: 'g', w: 'Mass is conserved: 20.0 − 12.0 = 8.0 g of oxygen.' },
 
     { lv: 1, b: -1.2, k: 'k', t: 'Ionic bonding', lec: 'ci-2-4', q: 'Why does sodium chloride conduct electricity when molten but not when solid?', o: ['When molten, its electrons are free to move', 'When molten, its ions are free to move', 'Melting breaks covalent bonds and releases charges', 'Molten salt contains free sodium atoms'], a: 1, w: 'The charge carriers are ions. In the solid they are locked in the lattice; in the melt they can move. Ionic compounds have no free electrons.' },
     { lv: 1, b: -1.0, k: 'c', t: 'The mole', lec: 'ci-3-3', q: 'How many moles of molecules are in 8.80 g of carbon dioxide? (C = 12.0, O = 16.0)', a: 0.200, tol: 0.01, u: 'mol', w: 'M(CO₂) = 44.0 g mol⁻¹, so n = 8.80 ÷ 44.0 = 0.200 mol.' },
@@ -46,14 +46,14 @@
     { lv: 4, b: 2.4, k: 'c', t: 'Solubility and complexes', lec: 'ca-28-5', q: 'Ksp(AgCl) = 1.8 × 10⁻¹⁰, and for Ag⁺ + 2NH₃ ⇌ [Ag(NH₃)₂]⁺, β₂ = 1.6 × 10⁷. Find the solubility of AgCl in 0.10 mol dm⁻³ aqueous NH₃ (the total ammonia concentration).', a: 4.85e-3, tol: 0.03, u: 'mol dm⁻³', w: 'AgCl + 2NH₃ ⇌ [Ag(NH₃)₂]⁺ + Cl⁻ has K = Ksp β₂ = 2.88 × 10⁻³. With s dissolved: s²/(0.10 − 2s)² = K, so s/(0.10 − 2s) = 0.0537 and s = 4.8 × 10⁻³ mol dm⁻³, over 300 times more than in pure water.' },
     { lv: 4, b: 2.6, k: 'c', t: 'Amphiprotic ions', lec: 'ca-25-1', q: 'Find the pH of 0.10 mol dm⁻³ NaHCO₃ (H₂CO₃: pKa₁ = 6.35, pKa₂ = 10.33).', a: 8.34, abs: 0.03, u: '', w: 'HCO₃⁻ is both an acid and a base, and the two equilibria balance at [H⁺] ≈ √(Ka₁Ka₂). So pH = (6.35 + 10.33) ÷ 2 = 8.34, almost independent of concentration.' },
   ];
-  const LV = ['KS3', 'IGCSE', 'AS Level', 'A Level', 'Olympiad'];
+  const LV = ['IGCSE basics', 'IGCSE', 'AS Level', 'A Level', 'Olympiad'];
   const MCC = 0.25, A = 1.35; // guessing floor for multiple choice, common discrimination
 
   /* placement: expected-a-posteriori ability over a grid, normal prior. Bands were set from the ability of a student who
      gets exactly everything up to the end of each level right: */
   const BANDS = [
-    { cut: -Infinity, lv: 0, name: 'KS3 foundations', hash: 'ks3', go: 'Start with KS3', say: 'Build the basics first: particles, atoms, simple reactions and the Periodic Table. The KS3 lectures are short and every one has questions to check yourself.' },
-    { cut: -1.75, lv: 1, name: 'IGCSE', hash: 'igcse', go: 'Go to IGCSE', say: 'Your KS3 chemistry is solid. IGCSE is where moles, bonding and calculations come in: work through it topic by topic.' },
+    { cut: -Infinity, lv: 0, name: 'IGCSE foundations', hash: 'igcse', go: 'Start IGCSE from Topic 1', say: 'Build the basics first: start IGCSE from Topic 1 (particles, atoms and bonding) and use the questions in every lecture to check yourself before moving on.' },
+    { cut: -1.75, lv: 1, name: 'IGCSE', hash: 'igcse', go: 'Go to IGCSE', say: 'Your basics are solid. IGCSE is where moles, bonding and calculations come in: work through it topic by topic.' },
     { cut: -0.6, lv: 2, name: 'AS Level', hash: 'as', go: 'Go to AS Level', say: 'You have the IGCSE toolkit. AS Level deepens it: shapes, energetics, equilibria and the first organic mechanisms.' },
     { cut: 0.55, lv: 3, name: 'A Level', hash: 'a-level', go: 'Go to A Level', say: 'You are comfortable at AS Level. A Level adds the quantitative chemistry: buffers, Gibbs energy, electrochemistry, transition metals and spectroscopy.' },
     { cut: 1.58, lv: 4, name: 'Olympiad ready', hash: 'olympiad-train', go: 'Start Olympiad training', say: 'You are beyond the A Level syllabus in places. The Olympiad training course and past papers are the right challenge now.' },
@@ -87,9 +87,9 @@
   const head = (title, lede) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#chemistry">Chemistry</a><span>Level Test</span></nav><header class="page-head lt-head"><p class="kicker">Level Test</p><h1>${title}</h1>${lede ? `<p>${lede}</p>` : ''}</header>`;
   function intro() {
     const started = S.i >= 0 && !S.done, answered = S.ans.filter(a => a != null).length;
-    return `<div class="page lt">${head('Where should you start?', '30 questions that get harder as you go, from KS3 to the Chemistry Olympiad. Your result tells you which level to study next and which topics to fix first.')}
+    return `<div class="page lt">${head('Where should you start?', '30 questions that get harder as you go, from IGCSE basics to the Chemistry Olympiad. Your result tells you which level to study next and which topics to fix first.')}
       <section class="lt-start panel">
-        <ul class="lt-facts"><li><b>30</b><span>questions</span></li><li><b>25–40</b><span>minutes</span></li><li><b>5</b><span>levels, KS3 to Olympiad</span></li></ul>
+        <ul class="lt-facts"><li><b>30</b><span>questions</span></li><li><b>25–40</b><span>minutes</span></li><li><b>5</b><span>levels, basics to Olympiad</span></li></ul>
         <ol class="lt-rules"><li>Have a calculator and a periodic table ready.</li><li>It starts easy and ends at olympiad level. Nobody is expected to get everything.</li><li>If you don’t know, press <b>I don’t know</b> rather than guessing: a guess makes the result less accurate.</li><li>Numerical answers: type the number only; the unit is shown next to the box.</li></ol>
         <div class="lt-cta">${started ? `<button class="btn" type="button" data-lt="resume">Continue (${answered} of ${Q.length} answered) ${ARROW}</button><button class="btn ghost" type="button" data-lt="restart">Start again</button>` : S.done ? `<a class="btn" href="#level-test" data-lt="result">See your result ${ARROW}</a><button class="btn ghost" type="button" data-lt="restart">Take it again</button>` : `<button class="btn" type="button" data-lt="begin">Start the Level Test ${ARROW}</button>`}</div>
       </section></div>`;
@@ -117,7 +117,7 @@
       <section class="lt-res panel">
         <div class="lt-res-main"><p class="kicker">Where to start</p><h2>${esc(B.name)}</h2><p>${esc(B.say)}</p><a class="btn" href="#${B.hash}">${esc(B.go)} ${ARROW}</a></div>
         <div class="lt-res-score"><b>${n}</b><span>of ${Q.length} correct</span></div>
-        <div class="lt-scale" aria-label="Your position on the scale from KS3 to Olympiad"><div class="lt-scale-row">${BANDS.map(x => `<span class="${x === B ? 'is-on' : ''}">${esc(x.name.replace(' foundations', '').replace(' ready', ''))}</span>`).join('')}</div><div class="lt-scale-track"><i style="left:${pos.toFixed(1)}%"></i></div></div>
+        <div class="lt-scale" aria-label="Your position on the scale from IGCSE basics to Olympiad"><div class="lt-scale-row">${BANDS.map(x => `<span class="${x === B ? 'is-on' : ''}">${esc(x.name.replace(' foundations', '').replace(' ready', ''))}</span>`).join('')}</div><div class="lt-scale-track"><i style="left:${pos.toFixed(1)}%"></i></div></div>
       </section>
       <section class="lt-break"><h2>By level</h2><div class="lt-levels">${per.map(p => `<div><span>${p.l}</span><div class="meter"><i style="--v:${Math.round(p.r / p.n * 100)}%"></i></div><b>${p.r}/${p.n}</b></div>`).join('')}</div>
         <p class="lt-kinds">Calculation questions: <b>${kinds[0].r}/${kinds[0].n}</b> · Concept questions: <b>${kinds[1].r}/${kinds[1].n}</b>${Math.abs(kinds[0].r / kinds[0].n - kinds[1].r / kinds[1].n) >= 0.25 ? (kinds[0].r / kinds[0].n < kinds[1].r / kinds[1].n ? ' · Your calculations are the weaker side: practise the worked examples in each lecture.' : ' · Your concepts are the weaker side: read the explanations, not just the formulas.') : ''}</p></section>
@@ -162,7 +162,7 @@
     const loading = document.getElementById('science-loading');
     if (!['', 'start', 'enter', 'home', 'chemistry'].includes(h) || document.documentElement.classList.contains('intro') || (window.GCIntro && window.GCIntro.playing) || (loading && !loading.hidden) || document.querySelector('.chat.open, .chat[open], .rv') || /\brv-/.test(document.documentElement.className)) return;
     shown = true; store.set(PROMPT, true);
-    const d = document.createElement('div'); d.className = 'lt-pop'; d.innerHTML = `<div class="lt-pop-card panel" role="dialog" aria-modal="true" aria-labelledby="ltPopH"><button type="button" class="lt-pop-x" aria-label="Close" data-x>×</button><p class="kicker">New here?</p><h2 id="ltPopH">Find your level in 30 questions.</h2><p>A short test from KS3 to the Chemistry Olympiad. It tells you where to start on this site and which topics to fix first.</p><div class="lt-pop-cta"><a class="btn" href="#level-test" data-go>Take the Level Test ${ARROW}</a><button type="button" class="btn ghost" data-x>Maybe later</button></div><p class="lt-pop-note">You can find it any time in the menu and on the home screen.</p></div>`;
+    const d = document.createElement('div'); d.className = 'lt-pop'; d.innerHTML = `<div class="lt-pop-card panel" role="dialog" aria-modal="true" aria-labelledby="ltPopH"><button type="button" class="lt-pop-x" aria-label="Close" data-x>×</button><p class="kicker">New here?</p><h2 id="ltPopH">Find your level in 30 questions.</h2><p>A short test from IGCSE basics to the Chemistry Olympiad. It tells you where to start on this site and which topics to fix first.</p><div class="lt-pop-cta"><a class="btn" href="#level-test" data-go>Take the Level Test ${ARROW}</a><button type="button" class="btn ghost" data-x>Maybe later</button></div><p class="lt-pop-note">You can find it any time in the menu and on the home screen.</p></div>`;
     const prev = document.activeElement, close = () => { d.classList.remove('is-in'); setTimeout(() => d.remove(), 220); document.removeEventListener('keydown', key); if (prev && prev.focus) try { prev.focus(); } catch (e) { } };
     const key = e => { if (e.key === 'Escape') close(); if (e.key === 'Tab') { const f = [...d.querySelectorAll('a,button')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } };
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) close(); else if (e.target.closest('[data-go]')) close(); });

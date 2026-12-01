@@ -320,6 +320,14 @@ const legacyMockTopics = [
 ];
 const legacyMockGroups = revisionPaper2.map((group, index) => ({
   ...group,
+  ...(index === 0 ? {
+    background: 'Vegetable growing is one of the activities affected by changes in rainfall. Some farms sell most of their output nearby, while others sell to buyers elsewhere in Ardin. The northern and southern regions differ in both the scale of farm employment and the fall in rainfall.',
+    tables: [
+      {caption:'Monthly vegetable sales in Ardin', headers:['Period','Crates sold'], rows:[['Before the drought',8000],['During the drought',6400]]},
+      {caption:'Rainfall and farm employment by region', headers:['Region','Fall in rainfall (%)','Farm employment'],
+        rows:[['North',5,1000],['South',20,700]]}
+    ]
+  } : {}),
   parts: group.parts.map(([marks,prompt,scheme],part) => ({
     marks, prompt, scheme, topic:legacyMockTopics[index][part], diagram:index === 0 && part === 3
   }))
@@ -499,9 +507,16 @@ function revisionAttempt(state) {
     }).join('') + (review ? '<div class="feedback" data-outcome="' + outcome + '">' +
       outcomeBadge(outcome) + '<p>' + escapeHtml(question.why) + '</p></div>' : '');
   };
-  const body = mock2 ? (review ? selected : groups).map(group => {
-    const active = group.index === 0 || state.selection.includes(group.index);
-    return '<section class="panel"><h2>' + escapeHtml(group.title) + '</h2>' +
+  const body = mock2 ? (review ? selected : groups).map((group, position) => {
+    const sectionA = group.index === 0;
+    const active = sectionA || state.selection.includes(group.index);
+    const sectionHeading = sectionA
+      ? '<header class="mock-paper-section"><h2>Section A</h2><p>Read the source and answer every part of Question 1.</p></header>'
+      : position === 1
+        ? '<header class="mock-paper-section"><h2>Section B</h2><p>Choose three questions and answer every part of each one.</p></header>' : '';
+    const title = group.title.replace(/^Section [AB] · /, '');
+    return sectionHeading + '<section class="panel mock-paper-case' + (sectionA ? ' mock-paper-case-a' : ' mock-paper-case-b') +
+      '"><h3 class="mock-paper-question-heading"><span>' + (group.index + 1) + '</span>' + escapeHtml(title) + '</h3>' +
       (group.simulated ? '<p class="muted">Practice scenario. Data are simulated.</p>' : '') +
       (!review && group.index ? '<label class="choice"><input type="checkbox" data-section="' + group.index + '"' +
         (active ? ' checked' : '') + '> Answer this question</label>' : '') +
@@ -511,7 +526,8 @@ function revisionAttempt(state) {
       '<fieldset' + (active ? '' : ' hidden disabled') + '><legend>Question ' + (group.index + 1) + '</legend>' +
       group.parts.map((part,index)=>{
         const {marks:points,prompt,scheme,model,diagram}=part, key=group.index+'-'+index;
-        return '<section class="mock-part"><p><strong>' + String.fromCharCode(97+index) + '.</strong> ' + escapeHtml(prompt) + ' [' + points + ']</p>' +
+        return '<section class="mock-part"><p class="mock-paper-prompt"><strong>(' + String.fromCharCode(97+index) +
+          ')</strong><span>' + escapeHtml(prompt) + '</span><span class="mock-paper-marks">[' + points + ']</span></p>' +
           (diagram ? (review ? examDiagramPreview(state.drawings?.[key],state.images?.[key],part) :
             diagramEditor(key) + '<details><summary>Upload a photo instead</summary><label class="field">Upload a diagram<input type="file" accept="image/png,image/jpeg,image/webp" data-mock-diagram="' +
             key + '"></label><p id="revision-diagram-status-' + key + '" role="status">' +
@@ -528,7 +544,6 @@ function revisionAttempt(state) {
   const title = state.mode === 'custom' ? 'Custom practice test' :
     (state.paper ? revisionMockLabel(state.mode, state.paper) : 'EcBiz ' + revisionMockLabel(state.mode) + ' mock');
   return revisionHeading('Original EcBiz practice', title, marks + ' marks' + (review ? (pending ? ' · ' + pending + ' awaiting marking' : ' · Score ' + earned + '/' + marks) : '')) +
-    (mock2 ? '<p>Use the source to answer all of Section A. Choose three questions in Section B.</p>' : '') +
     (!review && state.deadline ? '<p id="revision-clock" role="timer"></p>' : '') +
     (review ? '<button id="revision-test-reset" type="button">Build another test</button> ' +
       link('View mock exam history', '#revision-history') + ' ' + link('Weak topics','#progress-weak-topics') + ' ' +
@@ -541,7 +556,7 @@ function revisionAttempt(state) {
     '</form>' + (review && mock2 ? '<section class="panel"><h2>8-mark discussion bands</h2><p>6–8 for developed analysis of both sides, 3–5 for some developed reasoning with limited depth or balance, 1–2 for relevant undeveloped points, 0 for no creditworthy material.</p></section>' : '');
 }
 
-function setupRevisionTest(_id, autoMark = true) {
+function setupRevisionTest(_id, autoMark = true, loadQuestions) {
   const builder = document.querySelector('#revision-test-builder');
   function start(mode, pool, count, minutes, paper = 0) {
     if (pool.length < count) {
@@ -560,49 +575,73 @@ function setupRevisionTest(_id, autoMark = true) {
     if (saveRevisionState('test', state)) render();
   }
   if (builder) {
+    let starting = false;
+    async function prepareAttempt(form, needsPractice, createAttempt) {
+      if (starting) return;
+      const status = document.querySelector('#revision-save-status');
+      const button = form.querySelector('button');
+      starting = true;
+      button.disabled = true;
+      try {
+        if (needsPractice && loadQuestions) {
+          status.textContent = 'Loading questions…';
+          await loadQuestions();
+        }
+        if (!form.isConnected) return;
+        if (revisionState('test', null)) {
+          render();
+          return;
+        }
+        status.textContent = '';
+        createAttempt();
+      } catch (error) {
+        console.error('Could not start Economics mock or custom test', error);
+        status.textContent = 'The questions could not load. Try starting the paper or test again.';
+      } finally {
+        starting = false;
+        button.disabled = false;
+      }
+    }
+
     builder.onsubmit = event => {
       event.preventDefault();
       const data = new FormData(builder);
-      const pool = questions.filter(q => Boolean(q.options) === (data.get('format') === 'mcq') &&
-        (!data.get('topic') || q.topic === data.get('topic')));
-      start('custom', pool, Number(data.get('count')), Number(data.get('minutes')));
+      void prepareAttempt(builder, true, () => {
+        const pool = questions.filter(q => Boolean(q.options) === (data.get('format') === 'mcq') &&
+          (!data.get('topic') || q.topic === data.get('topic')));
+        start('custom', pool, Number(data.get('count')), Number(data.get('minutes')));
+      });
     };
     document.querySelectorAll('[data-revision-mock]').forEach(form => form.onsubmit = event => {
       event.preventDefault();
       const mode = form.dataset.revisionMock;
       const paper = Number(new FormData(form).get('paper'));
-      if (revisionState('test', null)) {
-        render();
-        return;
-      }
-      if (completedFixedMocks().has(fixedMockKey({mode, paper}))) {
-        render();
-        document.querySelector('#revision-save-status').textContent = 'This mock is already complete. Choose another paper.';
-        return;
-      }
-      if (mode === 'p2' || paper) {
-        try {
+      void prepareAttempt(form, mode === 'p1', () => {
+        if (completedFixedMocks().has(fixedMockKey({mode, paper}))) {
+          render();
+          document.querySelector('#revision-save-status').textContent = 'This mock is already complete. Choose another paper.';
+          return;
+        }
+        if (mode === 'p2' || paper) {
           start(mode, mode === 'p1' ? numberedPaper1.get(paper) : [], mode === 'p1' ? 40 : 0, revisionMockModes[mode], paper);
-        } catch (error) {
-          document.querySelector('#revision-save-status').textContent = error.message;
+          return;
         }
-        return;
-      }
-      const mcqs = catalog.slice(0, 6).flatMap((_, chapter) => {
-        const pool = questions.filter(q => q.options && q.c === chapter);
-        const byTopic = new Map();
-        for (const question of pool) {
-          if (!byTopic.has(question.topic)) byTopic.set(question.topic, []);
-          byTopic.get(question.topic).push(question);
-        }
-        const queues = [...byTopic.values()].map(queue => {
-          const offset = Math.floor(Math.random() * queue.length);
-          return queue.slice(offset).concat(queue.slice(0, offset));
+        const mcqs = catalog.slice(0, 6).flatMap((_, chapter) => {
+          const pool = questions.filter(q => q.options && q.c === chapter);
+          const byTopic = new Map();
+          for (const question of pool) {
+            if (!byTopic.has(question.topic)) byTopic.set(question.topic, []);
+            byTopic.get(question.topic).push(question);
+          }
+          const queues = [...byTopic.values()].map(queue => {
+            const offset = Math.floor(Math.random() * queue.length);
+            return queue.slice(offset).concat(queue.slice(0, offset));
+          });
+          const target = chapter < 4 ? 7 : 6;
+          return Array.from({length: target}, (_, i) => queues[i % queues.length][Math.floor(i / queues.length)]);
         });
-        const target = chapter < 4 ? 7 : 6;
-        return Array.from({length: target}, (_, i) => queues[i % queues.length][Math.floor(i / queues.length)]);
+        start(mode, mcqs, 40, revisionMockModes[mode]);
       });
-      start(mode, mcqs, 40, revisionMockModes[mode]);
     });
     return;
   }

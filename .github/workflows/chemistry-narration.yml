@@ -1,0 +1,74 @@
+name: Render Chemistry video-lesson narration
+on:
+  push:
+    branches: [main]
+    paths: ['.chem-narration/**', '.github/workflows/chemistry-narration.yml']
+  workflow_dispatch:
+concurrency:
+  group: chemistry-narration
+  cancel-in-progress: true
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      todo: ${{ steps.p.outputs.todo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.chem-narration/
+            /subjects/chemistry/audio/vl/
+          sparse-checkout-cone-mode: false
+      - id: p
+        run: echo "todo=$(python3 .chem-narration/plan.py)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    if: needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        id: ${{ fromJSON(needs.plan.outputs.todo) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: /.chem-narration/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Set up and render
+        run: |
+          set -o pipefail
+          { bash -x .chem-narration/setup.sh && cd .chem-narration && node render.mjs "${{ matrix.id }}"; } 2>&1 | tee /tmp/render.log
+      - name: Report the log
+        if: failure()
+        run: echo "::error title=render log::$(tail -n 60 /tmp/render.log | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audio-${{ matrix.id }}
+          path: .chem-narration/out/*
+          if-no-files-found: error
+          retention-days: 2
+  publish:
+    needs: [plan, render]
+    if: always() && needs.plan.outputs.todo != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.chem-narration/
+            /subjects/chemistry/audio/vl/
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: audio-*
+          path: subjects/chemistry/audio/vl
+          merge-multiple: true
+      - run: bash .chem-narration/publish.sh

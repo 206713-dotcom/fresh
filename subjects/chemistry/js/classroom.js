@@ -15,6 +15,7 @@
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const hue = L => `--hue:var(--${L.stage.id})`;
   const STAGE_ORDER = () => GC.IDX.stages;
+  const LVN = { 1: 'Foundation', 2: 'Core', 3: 'Extended+' };
   const KIND = { c: 'Multiple choice', n: 'Calculation', q: 'Written', d: 'Diagram', lt: 'Level Test' };
 
   /* ---------- small helpers ---------- */
@@ -196,7 +197,7 @@
     v.innerHTML = `<div class="page cr hw hw-quiet"><header class="hw-head panel"><p class="kicker">Homework${P.cl ? ' · ' + esc(P.cl) : ''}${P.by ? ' · from ' + esc(P.by) : ''}</p><h1>${esc(P.t)}</h1>
       <div class="hw-meta">${due ? `<span class="hw-due${late ? ' is-late' : ''}">${late ? 'Was due' : 'Due'} ${fmtDay(due)}</span>` : ''}<span>${plural(P.it.length, 'question')}</span><span>about ${Math.max(5, Math.round(P.it.length * 2.5))} min</span></div>
       <p class="hw-how">Answer every question carefully: <b>each answer is saved as soon as you give it</b> and cannot be changed. Everyone gets the questions in a <b>different random order</b>. When you have answered them all, you see your report: <b>take a screenshot of it and hand it in</b> the way your teacher asked.</p>
-      <div id="hwWho"></div><div class="hw-bar" aria-hidden="true"><i></i></div><p class="hw-count" aria-live="polite"></p></header>
+      <div id="hwWho"></div></header><div class="hw-stick" role="status"><span class="hw-stick-t">${esc(P.t)}</span><div class="hw-bar" aria-hidden="true"><i></i></div><p class="hw-count" aria-live="polite"></p></div>
       <div id="hwBody"></div><div id="hwEnd"></div></div>`;
     HW = { P, S, KEY, items: null };
     if (!S.start) { S.start = Date.now(); store.set(KEY, S); }   // no names: the homework starts straight away
@@ -233,7 +234,7 @@
   function hwTally() {
     if (!HW || !HW.items || !$('#hwBody')) return; const { P, S, items } = HW, total = items.filter(Boolean).length, done = Object.keys(S.r).length;
     $('.hw-bar i').style.width = pc(done, total) + '%'; $('.hw-count').innerHTML = `<b>${done}</b> of ${total} answered`;
-    const end = $('#hwEnd'); if (done < total) { end.innerHTML = ''; return; }
+    const end = $('#hwEnd'); html.classList.toggle('hw-report-on', done >= total); if (done < total) { end.innerHTML = ''; return; }
     const got = Object.values(S.r).reduce((a, r) => a + r[0], 0), max = Object.values(S.r).reduce((a, r) => a + r[1], 0);
     if (!S.fin) { S.fin = Date.now(); store.set(HW.KEY, S); }
     const secs = Math.round((S.fin - S.start) / 1000), mm = Math.floor(secs / 60), ss = secs % 60, rows = items.map((it, n) => { const r = S.r[n]; if (!it || !r) return ''; const ok = r[0] >= r[1], part = r[0] > 0 && !ok; return `<li class="${ok ? 'ok' : part ? 'part' : 'no'}"><b>#${n + 1}</b><span>${ok ? '✓' : part ? r[0] + '/' + r[1] : '✗'}</span></li>`; }).join(''), right = items.filter((it, n) => it && S.r[n] && S.r[n][0] >= S.r[n][1]).length;
@@ -265,6 +266,8 @@
     if (ok) { S.sent = S.code; store.set(HW.KEY, S); }
     if ($('#hwSend')) $('#hwSend').innerHTML = ok ? sentBox() : `<div class="hw-sent is-bad"><b>Could not hand it in</b><span>Check the internet connection and try again. If it still fails, copy the code below and give it to your teacher.</span><button type="button" class="btn small" data-hw="resend">Try again</button></div>`;
   }
+  // the finished report is for a screenshot, so the floating buttons step aside while it is open
+  window.addEventListener('hashchange', () => { if (!/^#hw=/.test(location.hash)) html.classList.remove('hw-report-on'); });
   // answers in a homework card: keep the first try
   view.addEventListener('rv-answer', e => {
     if (!HW || !e.target.closest) return; const box = e.target.closest('.hw-item'); if (!box) return; const n = +box.dataset.n, it = HW.items[n]; if (!it || HW.S.r[n]) return;
@@ -341,16 +344,16 @@
     const pools = await poolFor([...T.lec]), total = pools.reduce((a, p) => a + p.length, 0); if (!$('#tQ')) return;
     if (T.mode === 'auto') { T.n = Math.min(T.n, total) || Math.min(10, total);
       box.innerHTML = `<div class="t-auto"><label>How many questions?<select id="tN">${[5, 8, 10, 12, 15, 20, 25, 30].filter(x => x <= total).concat(total).filter((x, i, a) => a.indexOf(x) === i).map(x => `<option value="${x}"${x === T.n ? ' selected' : ''}>${x}${x === total ? ' (all)' : ''}</option>`).join('')}</select></label>
-        <p>Quilio shares them out across your ${plural(T.lec.size, 'lecture')} and mixes multiple choice, calculations and written answers. ${total} available.</p></div>`; return; }
+        <p>Quilio shares them out across your ${plural(T.lec.size, 'lecture')} and mixes multiple choice, calculations and written answers. Most are upper Extended level, with some core and a few foundation questions. ${total} available.</p></div>`; return; }
     box.innerHTML = `<p class="t-picknote"><b id="tPickN">${T.pick.size}</b> chosen. Tick the questions you want, in the order you want them.</p>${pools.map((p, k) => { const L = GC.BY[[...T.lec][k]];
-      return `<div class="t-qgroup"><h3><span class="tag" style="${hue(L)}">${L.stage.label} ${L.code}</span> ${esc(L.title)}</h3>${p.map(it => `<label class="t-qrow"><input type="checkbox" data-t="pick" value="${ref(it)}"${T.pick.has(ref(it)) ? ' checked' : ''}><span class="t-kind k-${it.k}">${KIND[it.k]}${it.k !== 'c' && it.k !== 'lt' ? ' · ' + plural(marksOf(it), 'mark') : ''}</span><span class="t-qt">${il(it.q.q)}</span></label>`).join('')}</div>`; }).join('')}`;
+      return `<div class="t-qgroup"><h3><span class="tag" style="${hue(L)}">${L.stage.label} ${L.code}</span> ${esc(L.title)}</h3>${p.map(it => `<label class="t-qrow"><input type="checkbox" data-t="pick" value="${ref(it)}"${T.pick.has(ref(it)) ? ' checked' : ''}><span class="t-kind k-${it.k}">${KIND[it.k]}${it.k !== 'c' && it.k !== 'lt' ? ' · ' + plural(marksOf(it), 'mark') : ''}</span><span class="t-lv lv${RV.levelOf(it)}">${LVN[RV.levelOf(it)]}</span><span class="t-qt">${il(it.q.q)}</span></label>`).join('')}</div>`; }).join('')}`;
   }
   async function makeHW() {
     let refs;
     if (!T.lec.size) { $('#tOut').innerHTML = '<p class="t-err">Choose at least one lecture in step 1.</p>'; return; }
     if (T.mode === 'pick') { refs = [...T.pick]; if (!refs.length) { $('#tOut').innerHTML = '<p class="t-err">Tick at least one question in step 2.</p>'; return; } }
-    else { const pools = (await poolFor([...T.lec])).map(p => { const by = { c: [], n: [], q: [], d: [], lt: [] }; shuffle(p).forEach(it => by[it.k].push(it)); const mix = []; while (mix.length < p.length) ['c', 'd', 'n', 'c', 'q', 'lt'].forEach(k => { if (by[k].length) mix.push(by[k].shift()); }); return mix; });
-      const out = []; let more = true; while (out.length < T.n && more) { more = false; pools.forEach(p => { if (p.length && out.length < T.n) { out.push(p.shift()); more = true; } }); } refs = out.map(ref); }
+    else { // share the questions out across the lectures, then mix the levels about 6 upper Extended : 3 core : 1 foundation
+      refs = RV.mixAcross(await poolFor([...T.lec]), T.n).map(ref); }
     const Ls = [...T.lec].map(id => GC.BY[id]), t = $('#tTitle').value.trim() || (Ls.length === 1 ? `${Ls[0].stage.label} ${Ls[0].code} ${Ls[0].title}` : `${Ls[0].stage.label} ${Ls[0].code} to ${Ls[Ls.length - 1].code}`) + ' homework';
     const P = { v: 1, id: rid(), t, by: $('#tBy').value.trim(), cl: $('#tClass').value.trim(), due: $('#tDue').value || '', it: refs }; if ($('#tTutor') && $('#tTutor').value) P.tu = $('#tTutor').value;
     let tc = '', regErr = '';
@@ -839,13 +842,13 @@ Any questions, just reply to this email.` });
       <h4>What you get at the end</h4><ul class="tips"><li>Every student's score and time, and who handed in late.</li><li>A grid showing every student × every question, with the option each student picked in multiple choice.</li><li>The most common wrong answer for each question, so you know which misconception to tackle.</li><li>The lectures to reteach first, and a CSV for your markbook.</li></ul>
       <p class="lead" style="margin-top:14px">The whole tour takes about 4 minutes. Use <kbd>→</kbd> and <kbd>←</kbd> on your keyboard, or the buttons below.</p>` },
     { t: 'Step 1: choose lectures', show: '.t-step:nth-child(1)', h: `<h3>Step 1 · Choose the lectures</h3><p class="lead">Tell Quilio which part of the course the homework is on. You can choose one lecture or several, from any stage.</p>
-      <div class="tut-mock tut-mini"><div class="row"><span class="f">Search lectures</span><span class="c">KS3</span><span class="c on">IGCSE</span><span class="c">AS Level</span><span class="c">A Level</span></div>
+      <div class="tut-mock tut-mini"><div class="row"><span class="f">Search lectures</span><span class="c on">IGCSE</span><span class="c">AS Level</span><span class="c">A Level</span></div>
         <div class="tick"><i class="on"></i><span><b>2.4</b> Ions and ionic bonds</span><small>22 questions</small></div><div class="tick"><i></i><span><b>2.5</b> Simple molecules and covalent bonds</span><small>21 questions</small></div></div>
-      <ol class="do"><li>Click a stage chip (${uil('KS3')} ${ui('IGCSE')} ${uil('AS Level')} ${uil('A Level')}) to list its topics. IGCSE is chosen for you.</li>
+      <ol class="do"><li>Click a stage chip (${ui('IGCSE')} ${uil('AS Level')} ${uil('A Level')}) to list its topics. IGCSE is chosen for you.</li>
         <li>Open a topic by clicking its name, then tick the lectures you taught. The number on the right is how many questions that lecture has.</li>
         <li>Or type in <b>Search lectures</b> (for example <i>electrolysis</i> or <i>moles</i>): it searches every stage at once.</li>
         <li>Everything you tick is listed under the box as chips, like ${uil('IGCSE 2.4 ×')}. Click a chip to remove that lecture.</li></ol>
-      <ul class="tips"><li>Mixing stages is fine: for a recap, tick a KS3 lecture and the IGCSE lecture that builds on it.</li><li>For an end-of-topic homework, tick every lecture in the topic.</li></ul>` },
+      <ul class="tips"><li>Mixing stages is fine: for a recap, tick an IGCSE lecture and the AS lecture that builds on it.</li><li>For an end-of-topic homework, tick every lecture in the topic.</li></ul>` },
     { t: 'Step 2: choose questions', show: '.t-step:nth-child(2)', h: `<h3>Step 2 · Choose the questions</h3><p class="lead">There are two ways. Most teachers use the first one.</p>
       <h4>A · ${ui('Let Quilio pick a mix')} (the default)</h4>
       <ol class="do"><li>Choose <b>How many questions?</b> (5 to 30, or all of them). About 2–3 minutes per question is a good guide: 10 questions ≈ 25 minutes.</li>
@@ -906,7 +909,7 @@ Any questions, just reply to this email.` });
       <li><b>Can I use another computer?</b> Your links work anywhere. The <b>Homework you have set</b> list and the codes you pasted are kept in the browser you used, so copy your links somewhere safe too.</li>
       <li><b>Can a student cheat?</b> Codes are checked, and hand-edited ones are rejected, but this is not exam security. A student could ask a friend for answers or redo the homework on another device. Use it for homework and practice, not for tests that count.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li>
-      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
+      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from IGCSE to A Level.</li></ul>
       <p class="lead" style="margin-top:16px">You are ready. Close this tour and start with step 1. 🎉</p>` }
   ];
   // without the hand-in service: homework goes out as a Classroom Question, and one paste brings back the whole class
@@ -970,7 +973,7 @@ Any questions, just reply to this email.` });
       <li><b>A student says they handed in, but I can't see it.</b> Press ↻ Refresh. If it is still missing, ask them to open the link again on the same device and press Hand in again; if their internet failed, they can give you the backup code (QH1.…) shown under it, and you paste it in the box at the bottom of Class results.</li>
       <li><b>Can a student cheat?</b> Results are checked, but this is not exam security: a student could ask a friend or redo it on another device. Use it for homework and practice, not for tests that count.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working and stays in your class list.</li>
-      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
+      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from IGCSE to A Level.</li></ul>
       <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 0. 🎉</p>` });
     swap('Reading the results', { t: 'Reading the results', show: '.t-open', h: `<h3>Reading the results</h3><ol class="do"><li>Open ${uil('2 · Class results')} and type your teacher code. You see <b>Hello, your name</b> and a box for each class.</li><li>Inside each class is every homework you set, newest first, with how many handed in and the class average.</li><li>Press a homework. Its report opens. Press ${ui('← All my classes')} to go back, and ${ui('↻ Refresh')} to fetch new hand-ins.</li></ol>
       <h4>What the report shows, top to bottom</h4><ul class="tips"><li><b>Cards</b>: how many handed in, the class average, the typical time, how many were late.</li><li><b>Reteach first</b>: the lectures the class found hardest.</li><li><b>The grid</b>: ✓ right · a letter = the wrong option chosen · 1/3 = some marks · 👁 = looked at the answer first.</li><li><b>Each student</b>: press a name to see every mark they lost: the option they chose, the number they wrote, or the mark-scheme points they missed, with their written answer.</li><li><b>Question by question</b>: how the class answered each one.</li><li><b>Overall class evaluation</b>: a summary, who needs support, the common mistakes, and suggested next steps, with a button to set a follow-up on the questions below 60%.</li></ul>` });

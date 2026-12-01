@@ -59,6 +59,8 @@
     '.ble-status.is-no{background:#f9e5de;color:#7b3b2b;}',
     '.ble-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:8px 10px;border:1px solid var(--line,#d7ddcd);border-radius:10px;}',
     '.ble-tools .chip{cursor:pointer;}',
+    /* Remove global .notes strong highlighter from Word drop labels */
+    '.ble-worddrop .ble-gaps li strong{background:none;}',
     '.ble-root :focus-visible{outline:2px solid var(--sun,#a3701f);outline-offset:2px;}',
     '@media(max-width:480px){.ble-worddrop{padding:10px;}.ble-gap{min-width:76px;}}'
   ].join('\n');
