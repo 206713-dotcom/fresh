@@ -23,7 +23,7 @@ The directory covers **13 subjects**. Some pages offer short worked examples. Th
 | Review your shared rewards | **GIS Points** on the [Fresh homepage](https://gisfresh.me/) · [How to earn points](https://gisfresh.me/points.html) |
 | Learn sociology from KS3 to A Level, with key studies, live models and films | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) |
 | Prepare for the Digital SAT, with lessons, adaptive mocks and 2,000 practice questions | [Fresh SAT](https://gisfresh.me/subjects/sat/) |
-| Learn about Fresh or get in touch | [About Us & Contacts](https://gisfresh.me/contacts.html) · [Subject contacts](https://gisfresh.me/contacts.html#subjects) |
+| Learn about Fresh or get in touch | [About Us & Contacts](https://gisfresh.me/contacts.html) · [Subject contact forms](https://gisfresh.me/contacts.html#subjects) |
 
 ## How AI helped
 
@@ -160,6 +160,31 @@ node --test tests/biology/integration.test.mjs tests/biology/study.test.mjs
 | [`gis-points.js`](gis-points.js) | The browser-local GIS Points balance and activity panel |
 | [`subjects.json`](subjects.json) · [`build.py`](build.py) | Subject metadata and the original starter-page generator |
 | [`build.mjs`](build.mjs) · [`CNAME`](CNAME) | Static build output and GitHub Pages domain |
+
+## Team and credits
+
+The website itself keeps names and email addresses off its pages; visitors contact the team through the subject contact forms on the [About Us & Contacts](https://gisfresh.me/contacts.html#subjects) page. The team and the makers of each site are listed here instead.
+
+### The Fresh team
+
+| Name | Role | Email |
+| --- | --- | --- |
+| Junyi | Founder | [206713@gardenschool.edu.my](mailto:206713@gardenschool.edu.my) |
+| Lucas | Executive Director | [206058@gardenschool.edu.my](mailto:206058@gardenschool.edu.my) |
+| Jeremy | Chief Technology Officer | [306797@gardenschool.edu.my](mailto:306797@gardenschool.edu.my) |
+| Jayden | AI Management Head | [205737@gardenschool.edu.my](mailto:205737@gardenschool.edu.my) |
+
+### Who built what
+
+| Site | Subject | Made by |
+| --- | --- | --- |
+| [Since 1958: Beyond](https://gisfresh.me/since-1958/) | Interactive 3D space history | Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader), Junyi Chai (Advisor for mobile experience) |
+| [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) | Chemistry | Semin Cheon |
+| [Twistor Physics](https://gisfresh.me/subjects/physics.html) | Physics | Ian |
+| [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) | Economics | Jeremy Tan |
+| [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) | Business Studies | Jayden Tan |
+| [MathQuest, Vertex Maths & PyQuest](https://gisfresh.me/subjects/mathematics.html) | Maths and Python | linze933-spec (GitHub) |
+| [RM Revise](https://gisfresh.me/subjects/design-and-technology/index.html#enter) | Design & Technology | Alexey Lykosov |
 
 ## Contribute
 

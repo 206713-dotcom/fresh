@@ -610,3 +610,11 @@ body.about {
   .ab-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
   .ab-header { position: static; }
 }
+
+/* team roles (no names on the site) and the extra contact cards */
+.ab-avatar svg { width: 30px; height: 30px; }
+.ab-role-note { margin: .45rem 0 0; color: var(--muted); line-height: 1.5; }
+.ab-team-cta { margin-top: 1.25rem; }
+.test { --tint: #e3eef6; --accent: #4f7894; }
+.beyond { --tint: #dcef9f; --accent: #3f6a2c; }
+.general { --tint: #eef1e6; --accent: #4b6b5d; }
