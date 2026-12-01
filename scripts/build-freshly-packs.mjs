@@ -26,9 +26,19 @@ const json = p => JSON.parse(read(p));
 const MAX = 700, MIN = 60, BUDGET = 1300000;   // BUDGET: bytes of JSON per pack
 
 /* ---------- text ---------- */
+// TeX inside $...$ becomes readable text first, so "a<b" in maths is never mistaken for a tag and symbols survive
+const TEXSYM = { in: '∈', notin: '∉', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', approx: '≈', pm: '±', mp: '∓', cdot: '·', infty: '∞', to: '→', rightarrow: '→', Rightarrow: '⇒', iff: '⇔', implies: '⇒', partial: '∂', nabla: '∇', sum: 'Σ', prod: 'Π', int: '∫', oint: '∮', sqrt: '√', times: '×', div: '÷', circ: '°', degree: '°', ldots: '…', dots: '…', cdots: '…', mid: '|', subset: '⊂', subseteq: '⊆', cup: '∪', cap: '∩', forall: '∀', exists: '∃', propto: '∝', hbar: 'ħ', ell: 'ℓ', lvert: '|', rvert: '|', vert: '|', langle: '⟨', rangle: '⟩',
+  alpha: 'α', beta: 'β', gamma: 'γ', Gamma: 'Γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', Theta: 'Θ', kappa: 'κ', lambda: 'λ', Lambda: 'Λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', Pi: 'Π', rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', varphi: 'φ', Phi: 'Φ', chi: 'χ', psi: 'ψ', omega: 'ω', Omega: 'Ω',
+  sin: 'sin', cos: 'cos', tan: 'tan', sec: 'sec', csc: 'csc', cot: 'cot', ln: 'ln', log: 'log', exp: 'exp', lim: 'lim', max: 'max', min: 'min', det: 'det', sinh: 'sinh', cosh: 'cosh', tanh: 'tanh', arcsin: 'arcsin', arccos: 'arccos', arctan: 'arctan' };
+function texText(x) {
+  return x.replace(/\\(?:left|right|big|Big|bigg|Bigg)(?=[^a-zA-Z])/g, '').replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)')
+    .replace(/\\(mathrm|text|textbf|mathbf|operatorname|mathcal|mathbb|ce)\{([^{}]*)\}/g, '$2').replace(/\\([a-zA-Z]+)/g, (m, w) => (w in TEXSYM ? TEXSYM[w] : ''))
+    .replace(/\\[,;:! ]/g, ' ').replace(/\s*([<>])\s*/g, ' $1 ');
+}
 export function plain(s) {
   return String(s == null ? '' : s)
-    .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
+    .replace(/\$\$([^$]*)\$\$|\$([^$]*)\$/g, (m, a, b) => texText(a != null ? a : b))
+    .replace(/<\/?[a-zA-Z][a-zA-Z0-9]*(?:\s[^<>]*)?>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
     .replace(/\[\[(.+?)\]\]/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*\*/g, '').replace(/(^|\s)\*([^*\s][^*]*?)\*(?=[\s.,;:!?)]|$)/g, '$1$2')
     .replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1 / $2').replace(/\$([^$]*)\$/g, '$1').replace(/\\(mathrm|text|ce|mathbf)\{([^{}]*)\}/g, '$2').replace(/_\{([^}]*)\}/g, '$1').replace(/\^\{([^}]*)\}/g, '^$1')
     .replace(/\\rightarrow|\\to\b/g, '→').replace(/\\rightleftharpoons/g, '⇌').replace(/\\times/g, '×').replace(/\\Delta/g, 'Δ').replace(/\\[a-z]+/g, '')
@@ -85,8 +95,8 @@ function noteLine(L) {
   return body.split('|').map(s => s.trim()).join(': ');
 }
 // parse one subject's src/*.txt into passages; lecture ids come from its data/tree.json (only real lectures are linked)
-export function quilioPack({ id, name, site, dir, page, prioNotes = 2 }) {
-  const tree = json(dir + '/data/tree.json');
+export function quilioPack({ id, name, site, dir, page, prioNotes = 2, tree: given }) {
+  const tree = given || json(dir + '/data/tree.json');
   const LECT = {};
   for (const S of tree.stages) for (const T of S.topics) for (const L of T.lectures) LECT[L.id] = { title: L.title, code: L.code, stage: S.label };
   const files = [...new Set(tree.stages.flatMap(S => S.files || []).map(f => f.split('?')[0]))];
@@ -126,6 +136,18 @@ export function quilioPack({ id, name, site, dir, page, prioNotes = 2 }) {
   return P.done();
 }
 
+// Fresh Beyond (beyond/): the same lecture format, but each course lists its parts in data/courses.json and each part
+// has its own data/tree-<part>.json. One pack per course keeps every pack under the size budget.
+export function beyondPacks() {
+  const out = {};
+  for (const c of json('beyond/data/courses.json').courses) {
+    if (c.soon || !c.parts || !c.parts.length) continue;
+    const stages = c.parts.map(pid => { const t = json(`beyond/data/tree-${pid}.json`); return { label: c.title, files: t.files, topics: t.topics }; });
+    out['beyond-' + c.id] = quilioPack({ id: 'beyond-' + c.id, name: `Beyond: ${c.title}`, site: 'Fresh Beyond', dir: 'beyond', page: 'beyond/index.html', tree: { stages } });
+  }
+  return out;
+}
+
 /* ---------- build ---------- */
 // Chemistry's pack also turns on the exact tools (subjects/chemistry/js/chem-tools.js: Mr and equation balancing).
 const TOOLS = { chemistry: 'subjects/chemistry/js/chem-tools.js' };
@@ -133,6 +155,7 @@ export async function buildPacks() {
   const sources = {
     chemistry: quilioPack({ id: 'chemistry', name: 'Chemistry', site: 'Quilio Chemistry', dir: 'subjects/chemistry', page: 'subjects/chemistry/index.html' }),
     sociology: quilioPack({ id: 'sociology', name: 'Sociology', site: 'Fresh Sociology', dir: 'subjects/sociology', page: 'subjects/sociology/index.html' }),
+    ...beyondPacks(),
     ...(await buildSources(ROOT)),
   };
   const packs = [], skipped = [], files = {};

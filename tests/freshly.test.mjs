@@ -298,7 +298,7 @@ test('the packs build from the repo and match freshly/packs/', () => {
 });
 test('every pack is compact, plain text, and links to real pages and routes', () => {
   const ids = PACKS.packs.map(p => p.id);
-  for (const id of ['chemistry', 'biology', 'economics', 'business', 'design-and-technology', 'physics', 'sociology', 'sat', 'beyond']) assert.ok(ids.includes(id), 'a pack for ' + id);
+  for (const id of ['chemistry', 'biology', 'economics', 'business', 'design-and-technology', 'physics', 'sociology', 'sat', 'since-1958', 'beyond-calc1', 'beyond-calc2', 'beyond-calc3', 'beyond-ofm']) assert.ok(ids.includes(id), 'a pack for ' + id);
   assert.equal(PACKS.packs[0].id, 'chemistry', 'Chemistry comes first');
   const bad = [];
   for (const e of PACKS.packs) {
