@@ -167,13 +167,28 @@ Fresh brings together sites made by different students. The website keeps names 
 
 | Site | Subject | Made by |
 | --- | --- | --- |
-| [Since 1958: Beyond](https://gisfresh.me/since-1958/) | Interactive 3D space history | Team Concinendial: Semin Cheon, Ian Lee, Junyi Chai |
+| [Fresh](https://gisfresh.me/) (homepage, About, GIS Points, Privacy) | The IGCSE study hub | Junyi Chai |
+| [Freshly](https://gisfresh.me/) | Site helper and Site AI | Junyi Chai |
+| [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) | Mathematics | Junyi Chai |
+| [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) | Mathematics | linze933-spec (GitHub) |
+| [English Language Studio, Reading Lab & Mistake Notebook](https://gisfresh.me/subjects/english-language.html) | First Language English | Jeremy Tan |
+| [Literature in English](https://gisfresh.me/subjects/english-literature.html) | Literature in English | Junyi Chai |
+| [Literature Study Desk](https://gisfresh.me/english-study-desk/) | Literature in English | Jeremy Tan |
+| [Fresh Biology](https://gisfresh.me/subjects/biology.html) | Biology | Junyi Chai |
 | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) | Chemistry | Semin Cheon |
 | [Twistor Physics](https://gisfresh.me/subjects/physics.html) | Physics | Ian |
+| [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) | Computer Science | linze933-spec (GitHub) |
+| [PyQuest](https://gisfresh.me/subjects/pyquest/) | Python | linze933-spec (GitHub) |
+| [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) | Design & Technology | Junyi Chai |
+| [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) | Design & Technology | Alexey Lykosov |
+| [Fresh Geography](https://gisfresh.me/subjects/geography.html) | Geography | Junyi Chai |
+| [Fresh History](https://gisfresh.me/subjects/history.html) | History | Jeremy Tan |
+| [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) | Sociology | Junyi Chai |
 | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) | Economics | Jeremy Tan |
 | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) | Business Studies | Jayden Tan |
-| [MathQuest, Vertex Maths & PyQuest](https://gisfresh.me/subjects/mathematics.html) | Maths and Python | linze933-spec (GitHub) |
-| [RM Revise](https://gisfresh.me/subjects/design-and-technology/index.html#enter) | Design & Technology | Alexey Lykosov |
+| [Fresh SAT](https://gisfresh.me/subjects/sat/) | Digital SAT | Junyi Chai |
+| [Fresh Beyond](https://gisfresh.me/beyond/) | University maths and olympiad physics | Junyi Chai |
+| [Since 1958: Beyond](https://gisfresh.me/since-1958/) | Interactive 3D space history | Team Concinendial: Semin Cheon, Ian Lee, Junyi Chai |
 
 ## Contribute
 
