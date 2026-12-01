@@ -417,3 +417,11 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
   .bt-stat b { font-size: 28px; }
   .bt-ach-n { gap: 14px; }
 }
+
+/* ---------- shared tools nav for themes, avatar, boss ---------- */
+.bt-page-nav { margin-bottom: 0; }
+.bt-page-nav .crumbs { margin: 0 0 4px; }
+.bt-page-nav .bt-jump { margin: 0 0 10px; }
+
+/* Ensure exam mode doesn't hide the shared nav when it's a sibling of .bt-page */
+html.bt-exam-on .bt-page-nav { display: block !important; }

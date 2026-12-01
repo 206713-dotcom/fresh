@@ -145,6 +145,11 @@
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
   const jump = name => `<nav class="bt-jump" aria-label="Tools">${list.map(t => `<a class="chip${t[0] === name ? ' is-on' : ''}" href="#tool/${t[0]}"${t[0] === name ? ' aria-current="page"' : ''}>${esc(CHIP[t[0]] || t[1])}</a>`).join('')}<a class="chip bt-jump-all" href="#tools">All tools</a></nav>`;
+  const navHtml = name => {
+    const t = info(name);
+    if (!t) return '';
+    return crumbs(t[1]) + jump(name);
+  };
   function shell(name, t) {
     return `<div class="page bt-page bt-${name}" data-bt-page="${name}">${crumbs(t[1])}<header class="bt-head"><p class="kicker">${esc(t[3])}</p><h1>${esc(t[1])}</h1></header>${jump(name)}<div class="bt-body"><p class="def-wait">Loading…</p></div></div>`;
   }
@@ -1243,5 +1248,5 @@
     draw();
   };
 
-  window.BizTools = { list, render };
+  window.BizTools = { list, render, nav: { crumbs, jump, navHtml } };
 })();

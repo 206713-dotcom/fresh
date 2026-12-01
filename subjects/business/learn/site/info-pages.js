@@ -52,7 +52,9 @@
   function list() { return PAGES.slice(); }
 
   /* Small markup helpers built from the learn-site classes in app.css. */
-  function crumbs(title) {
+  function crumbs(title, root) {
+    // Skip breadcrumb if mounted inside BizTools shell (which provides its own)
+    if (root && root.closest && root.closest('.bt-page')) return '';
     return '<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a>' +
       '<span><a href="#tools">Tools</a></span><span>' + esc(title) + '</span></nav>';
   }
@@ -225,7 +227,7 @@
         : 'No local records yet — your download will contain a short note instead.';
     }
     root.innerHTML = '<div class="page">' +
-      crumbs('Export progress') +
+      crumbs('Export progress', root) +
       pageHead('Your record · on this device', 'Export your progress',
         'Download a CSV of everything saved in this browser: written answers, mock results, lessons, checklist ratings, quiz history, coins, themes and settings. Keep the file if you want a record before clearing site data or switching device.') +
       '<section class="panel" style="padding:18px 20px;display:grid;gap:12px">' +
@@ -271,7 +273,7 @@
     var feedback = window.BizFeedbackLink && window.BizFeedbackLink.URL
       ? ext(window.BizFeedbackLink.URL, 'Feedback / bug report') : 'the Feedback / bug report link in the header';
     root.innerHTML = '<div class="page">' +
-      crumbs('Sources & coverage') +
+      crumbs('Sources & coverage', root) +
       pageHead('Cambridge IGCSE Business Studies · 0264 · Independent student project',
         'Sources, coverage & provenance',
         'What is official, what is practice, and where each document comes from.') +
@@ -372,7 +374,7 @@
 
   function renderHelp(root) {
     root.innerHTML = '<div class="page">' +
-      crumbs('Help') +
+      crumbs('Help', root) +
       pageHead('A short guide to the revision loop: learn, answer, check, return',
         'How to use EcBiz', 'Everything is saved in this browser. There is no sign-in; refreshing the page restores your work.') +
       block('1. Start here', bullets([
@@ -443,7 +445,7 @@
     if (name === 'export') return renderExport(root);
     if (name === 'sources') return renderSources(root);
     if (name === 'help') return renderHelp(root);
-    root.innerHTML = '<div class="page">' + crumbs('Information') +
+    root.innerHTML = '<div class="page">' + crumbs('Information', root) +
       pageHead('Information', 'Page not found', 'That information page does not exist.') +
       '<p><a class="btn small" href="#business">Back to lessons</a></p>' + related() + '</div>';
     return function () { };

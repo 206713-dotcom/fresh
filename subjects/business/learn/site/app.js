@@ -408,14 +408,36 @@
     if (/^open=/.test(rest)) { const q = new URLSearchParams(rest); arg = q.get('section') || q.get('unit') || q.get('paper') || q.get('theme') || ''; }
     else { const k = rest.indexOf('/'); if (k > -1) arg = rest.slice(k + 1); }
     if (name === 'pastpapers') { vPastPapers(); return; }
+
+    // Shared function to add standard tools nav (breadcrumb + tab row) above page content
+    // This makes themes, avatar, boss match the Chapter sheets style
+    function addToolsNav(pageName) {
+      const t = (window.BizTools && window.BizTools.list) ? window.BizTools.list.find(x => x[0] === pageName) : null;
+      const title = t ? t[1] : pageName;
+      const navHtml = window.BizTools && window.BizTools.nav ? window.BizTools.nav.navHtml(pageName) : '';
+      if (!navHtml) return;
+      // Insert nav as first child of view, before any page content
+      const navWrapper = document.createElement('div');
+      navWrapper.className = 'bt-page-nav bt-noprint';
+      navWrapper.innerHTML = navHtml;
+      // Prepend to view so it sits above whatever the page renders
+      view.insertBefore(navWrapper, view.firstChild);
+      return () => { if (navWrapper.parentNode) navWrapper.remove(); };
+    }
+
     if (name === 'themes' && window.BizThemeShop && typeof window.BizThemeShop.mount === 'function') {
       document.title = 'Site themes · EcBiz Business';
+      // Add standard tools nav first
+      const navCleanup = addToolsNav('themes');
+      if (navCleanup) cleanups.push(navCleanup);
       const stop = window.BizThemeShop.mount(view);
       if (typeof stop === 'function') cleanups.push(stop);
       return;
     }
     if (name === 'avatar' && window.BizAvatarStudio && typeof window.BizAvatarStudio.mount === 'function') {
       document.title = 'Avatar studio · EcBiz Business';
+      const navCleanup = addToolsNav('avatar');
+      if (navCleanup) cleanups.push(navCleanup);
       const stop = window.BizAvatarStudio.mount(view);
       if (typeof stop === 'function') cleanups.push(stop);
       return;
@@ -434,6 +456,11 @@
       ? window.BizBossCanvas.mount(view, { section: arg })
       : window.BizTools.render(name, view, arg);
     if (typeof stop === 'function') cleanups.push(stop);
+    // Add nav for boss battle after mount (so it survives showScreen re-renders)
+    if (name === 'boss') {
+      const navCleanup = addToolsNav('boss');
+      if (navCleanup) cleanups.push(navCleanup);
+    }
   }
 
   /* Verified Cambridge past papers: the shared reader fetches its own question files, so the route itself

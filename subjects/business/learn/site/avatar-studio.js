@@ -563,8 +563,6 @@
         ['Shoes:', byId(SHOES, st.custom.shoeId)[1]]
       ];
       root.innerHTML =
-        '<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a>' +
-          '<a href="#tools">Tools</a><span>Avatar</span></nav>' +
         '<header class="page-head"><p class="kicker">Cambridge IGCSE Business Studies · 0264</p>' +
           '<h1>Scholar Avatar Studio</h1>' +
           '<p>Unlock hairstyles, clothing, slacks and shoes with GIS Points earned across your studies, ' +

@@ -470,8 +470,6 @@
     var root = document.createElement('div');
     root.className = 'page thm';
     root.innerHTML =
-      '<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a>' +
-        '<a href="#tools">Tools</a><span>Themes</span></nav>' +
       '<header class="page-head"><p class="kicker">Personalise your study space</p>' +
         '<h1>Themes</h1>' +
         '<p>The two base themes are free. Unlock the rest with GIS Points earned from practice. ' +

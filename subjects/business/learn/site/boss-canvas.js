@@ -1004,8 +1004,9 @@
   function topbar(st) {
     var inBattle = st.screen === 'battle';
     var shopActive = st.screen === 'shop';
+    var onLobby = st.screen === 'lobby';
     return '<header class="bb-top">' +
-      '<button type="button" class="chip bb-btn" data-act="lobby">' + ico('arrow-left', 16) + '<span>Business overview</span></button>' +
+      '<button type="button" class="chip bb-btn" data-act="' + (onLobby ? 'exit' : 'lobby') + '">' + ico('arrow-left', 16) + '<span>' + (onLobby ? 'Business overview' : 'Battle lobby') + '</span></button>' +
       '<div class="bb-top-actions">' +
         '<span class="bb-coins" data-eb-coins aria-label="' + esc(points()) + ' GIS Points">◎ ' + esc(points()) + ' GIS Points</span>' +
         '<button type="button" class="chip bb-btn" data-act="sound" aria-label="' + (st.sound ? 'Mute game audio' : 'Unmute game audio') + '">' + soundIcon(st) + '<span class="bb-sr">' + (st.sound ? 'Sound on' : 'Muted') + '</span></button>' +
@@ -2423,6 +2424,7 @@
   function handleAction(st, act, node, e) {
     var g = st.game, id = node.getAttribute('data-id');
     switch (act) {
+      case 'exit': go('#business'); return;
       case 'lobby': showScreen(st, 'lobby'); return;
       case 'shop': showScreen(st, 'shop'); return;
       case 'review': showScreen(st, 'review'); return;
