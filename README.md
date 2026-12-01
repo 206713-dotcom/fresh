@@ -161,25 +161,13 @@ node --test tests/biology/integration.test.mjs tests/biology/study.test.mjs
 | [`subjects.json`](subjects.json) · [`build.py`](build.py) | Subject metadata and the original starter-page generator |
 | [`build.mjs`](build.mjs) · [`CNAME`](CNAME) | Static build output and GitHub Pages domain |
 
-## Team and credits
+## Who built what
 
-The website itself keeps names and email addresses off its pages; visitors contact the team through the subject contact forms on the [About Us & Contacts](https://gisfresh.me/contacts.html#subjects) page. The team and the makers of each site are listed here instead.
-
-### The Fresh team
-
-| Name | Role | Email |
-| --- | --- | --- |
-| Junyi | Founder | [206713@gardenschool.edu.my](mailto:206713@gardenschool.edu.my) |
-| Lucas | Executive Director | [206058@gardenschool.edu.my](mailto:206058@gardenschool.edu.my) |
-| Jeremy | Chief Technology Officer | [306797@gardenschool.edu.my](mailto:306797@gardenschool.edu.my) |
-| Semin Cheon | Lead Developer & Co-Executive Director | [307035@gardenschool.edu.my](mailto:307035@gardenschool.edu.my) |
-| Jayden | AI Management Head | [205737@gardenschool.edu.my](mailto:205737@gardenschool.edu.my) |
-
-### Who built what
+Fresh brings together sites made by different students. The website keeps names off its pages; visitors contact the team through the subject contact forms on the [About Us & Contacts](https://gisfresh.me/contacts.html#subjects) page.
 
 | Site | Subject | Made by |
 | --- | --- | --- |
-| [Since 1958: Beyond](https://gisfresh.me/since-1958/) | Interactive 3D space history | Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader), Junyi Chai (Advisor for mobile experience) |
+| [Since 1958: Beyond](https://gisfresh.me/since-1958/) | Interactive 3D space history | Team Concinendial: Semin Cheon, Ian Lee, Junyi Chai |
 | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) | Chemistry | Semin Cheon |
 | [Twistor Physics](https://gisfresh.me/subjects/physics.html) | Physics | Ian |
 | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) | Economics | Jeremy Tan |
