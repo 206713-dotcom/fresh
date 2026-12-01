@@ -35,7 +35,7 @@
   const KEY_BOOKMARKS = 'ecbiz_bookmarked_questions';
   const KEY_FLAGS = 'ecbiz_question_flags';
   const KEY_FLAG_IDS = 'ecbiz_flagged_question_ids';
-  const FEEDBACK_URL = 'https://forms.gle/6X2CAR1LkSQGRBx68';
+  const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform';
   const REASONS = ['Typo in question', 'Mark scheme issue', 'Wrong unit / tag', 'Other'];
   const CONFIDENCES = ['Pretty sure', 'Very confident', '100% certain'];
   const NOTE_MAX = 240;

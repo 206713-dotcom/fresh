@@ -239,6 +239,8 @@ const ecbizMarking = (() => {
     };
   }
 
+  const genericFeedbackAdvice = /Use the question’s mark scheme to identify the relevant points and the links you need to explain\./i;
+
   function feedback(result, marks, answer, shownScheme = '') {
     const paragraphs = value => value.split(/\n\s*\n/).map(part => '<p>' +
       escapeHtml(part).replace(/\n/g, '<br>') + '</p>').join('');

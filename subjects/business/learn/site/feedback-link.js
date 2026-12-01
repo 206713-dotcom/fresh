@@ -22,7 +22,7 @@
 (function () {
   'use strict';
 
-  var URL = 'https://forms.gle/6X2CAR1LkSQGRBx68';
+  var URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform';
   var LABEL = 'Feedback / bug report';
   var ATTR = 'data-biz-feedback';
 

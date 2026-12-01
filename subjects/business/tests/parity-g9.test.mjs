@@ -20,7 +20,7 @@ const MODULE = new URL('feedback-link.js', site);
 const READY = existsSync(MODULE);
 const skip = READY ? false : 'NOT READY: learn/site/feedback-link.js (OWNER-G9) is missing';
 const source = READY ? readFileSync(MODULE, 'utf8') : '';
-const FORM_URL = 'https://forms.gle/6X2CAR1LkSQGRBx68';
+const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform';
 const pick = (api, names) => names.map(n => api[n]).find(f => typeof f === 'function') || null;
 
 /* ----------------------------- tiny fake DOM ----------------------------- */
