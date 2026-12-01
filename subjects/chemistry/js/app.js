@@ -126,7 +126,7 @@
   let olyP = null;
   function needOly() {
     if (window.Olympiad && window.LevelTest) return Promise.resolve();
-    return olyP || (olyP = ['pastpapers', 'olympiad', 'train-data', 'training', 'leveltest'].reduce((p, n) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + n + '.js?v=quilio-2711'; s.onload = ok; s.onerror = ok; document.body.appendChild(s); })), Promise.resolve()));
+    return olyP || (olyP = ['pastpapers', 'olympiad', 'train-data', 'training', 'leveltest'].reduce((p, n) => p.then(() => new Promise(ok => { const s = document.createElement('script'); s.src = 'js/' + n + '.js?v=noks3'; s.onload = ok; s.onerror = ok; document.body.appendChild(s); })), Promise.resolve()));
   }
   const here = h => decodeURIComponent(location.hash.slice(1)) === h;
   const stageDone = S => S.all.filter(l => done.has(l.id)).length;
@@ -202,7 +202,7 @@
       </section>
       <section class="hm-sec"><header><p class="kicker">Inside every lecture</p><h2>How a lecture works.</h2></header>
         <ol class="hm-how">${[['First look', 'The whole lecture in a few sentences, before any detail.'], ['Notes', 'Every concept the syllabus asks for, numbered the way your syllabus numbers it.'], ['Live figure', 'A model you can change, on the lectures marked Live.'], ['What earns the marks', 'The wording mark schemes reward, with a mode that hides the answers.'], ['Check yourself', 'Original exam-style questions, marked here on your device.']].map((x, i) => `<li><b>${i + 1}</b><h3>${x[0]}</h3><p>${x[1]}</p></li>`).join('')}</ol></section>
-      <section class="hm-sec"><header><p class="kicker">Four stages, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
+      <section class="hm-sec"><header><p class="kicker">Three stages, one straight path</p><h2>Start where you are.</h2></header><div id="hmResume"></div>
         <div class="hm-stages" id="hmStages"></div></section>
       <footer class="hm-foot"><a href="#chemistry">All lectures</a><a href="#periodic-table">Periodic Table</a><a href="#videos">Video lessons</a><a href="#practice-sets">Practice sets</a><a href="#simulations">Simulations</a><a href="#record">Your record</a><a href="#dictionary">Dictionary</a><a href="#flashcards">Flashcards</a><a href="#olympiad">Olympiad</a><a href="#about-us">About this site</a><a href="#developers">Developers</a><a href="${PHYSICS_URL}">Twistor Physics</a>${window.GEO_HOME ? `<a href="${window.GEO_HOME}">ΦΥΣΙΣ home</a>` : ''}</footer>`;
     host.addEventListener('click', e => {
@@ -243,7 +243,7 @@
     const nT = IDX.stages.reduce((a, s) => a + s.topics.length, 0), nS = ALL.reduce((a, l) => a + l.ns, 0), nQ = ALL.reduce((a, l) => a + l.q, 0);
     view.innerHTML = `<div class="page">${crumbs([['#home', 'Homepage'], ['', 'About us']])}
       <header class="page-head"><h1>About us</h1><p>Quilio is a chemistry learning site made by students, for the students in our CCA. The idea: the shortest honest route through the subject, with nothing skipped.</p></header>
-      <div class="facts" style="margin-bottom:26px">${[[IDX.stages.length, 'stages, KS3 to A Level'], [nT, 'topics in syllabus order'], [ALL.length, 'lectures'], [nS, 'concepts explained']].map(f => `<div class="fact panel"><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</div>
+      <div class="facts" style="margin-bottom:26px">${[[IDX.stages.length, 'stages, IGCSE to A Level'], [nT, 'topics in syllabus order'], [ALL.length, 'lectures'], [nS, 'concepts explained']].map(f => `<div class="fact panel"><b>${f[0].toLocaleString('en-GB')}</b><span>${f[1]}</span></div>`).join('')}</div>
       <div class="prose">
         <h2>Two subjects, one project</h2>
         <p><a href="${PHYSICS_URL}">Twistor</a>, the physics site, is built by Ian. Quilio, the chemistry site you are in now, is built by Semin. They are separate sites that share a look and a promise: every idea in order, and every step explained.</p>
@@ -261,7 +261,7 @@
     view.innerHTML = `<div class="page">${crumbs([['#home', 'Homepage'], ['', 'Developers']])}
       <header class="page-head"><h1>Developers</h1><p>Quilio is built by Semin Cheon, a student at Garden International School.</p></header>
       <div class="cols-2" style="margin-bottom:28px;grid-template-columns:minmax(0,460px)">
-        <div class="person panel" style="--hue:var(--igcse)"><div class="avatar">S</div><h3>Semin Cheon</h3><p><strong>Quilio.</strong> Chemistry from KS3 to A Level, in syllabus order.</p><a class="go" href="#chemistry">Open Quilio ${ARROW}</a></div>
+        <div class="person panel" style="--hue:var(--igcse)"><div class="avatar">S</div><h3>Semin Cheon</h3><p><strong>Quilio.</strong> Chemistry from IGCSE to A Level, in syllabus order.</p><a class="go" href="#chemistry">Open Quilio ${ARROW}</a></div>
       </div>
       <div class="prose">
         <h2>How Chemistry is made</h2>
@@ -274,7 +274,7 @@
   function vChem() {
     const last = BY[store.get('gc.last', '')];
     view.innerHTML = `<div class="page">
-      <header class="page-head"><p class="kicker">Quilio</p><h1>Four stages, one straight path.</h1><p>Pick a stage, then a topic, then a lecture. Everything is numbered the way your syllabus numbers it.</p></header>
+      <header class="page-head"><p class="kicker">Quilio</p><h1>Three stages, one straight path.</h1><p>Pick a stage, then a topic, then a lecture. Everything is numbered the way your syllabus numbers it.</p></header>
       ${last ? `<div class="resume panel" style="${hue(last.stage)}"><div><span class="kicker">Carry on where you stopped</span><b>${last.stage.label} ${last.code} · ${esc(last.title)}</b></div><a class="btn small" href="#${last.id}">Open lecture ${ARROW}</a></div>` : ''}
       <div class="ps-cta"><a class="panel ps-cta-card" href="#videos"><b>🎬 Video lessons</b><span>A long, deep video for every topic, from the basics to A*. (The short films stay for revision.)</span></a><a class="panel ps-cta-card" href="#practice-sets"><b>✏️ Practice sets</b><span>Every topic in numbered sets of ten, with diagram questions. Great for class.</span></a><a class="panel ps-cta-card" href="#simulations"><b>🧪 Simulations</b><span>Live models to explore in class.</span></a></div>
       <div class="board">${IDX.stages.map(S => { const d = stageDone(S); return `<section class="col panel" style="${hue(S)}" aria-label="${S.label}">
@@ -518,7 +518,7 @@
 
   /* ---------- boot ---------- */
   async function boot() {
-    try { const r = await fetch('data/tree.json?v=lv1'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
+    try { const r = await fetch('data/tree.json?v=noks3'); if (!r.ok) throw new Error(r.status); IDX = await r.json(); }
     catch (e) { startEl.hidden = true; view.hidden = false; view.innerHTML = '<div class="page"><div class="panel" style="padding:26px"><h1 style="font-size:28px;margin-bottom:8px">The lecture list did not load</h1><p>Check your connection, then reload the page.</p></div></div>'; window.dispatchEvent(new Event('fresh-science-error')); return; }
     IDX.stages.forEach(S => { STAGE[S.hash] = S; S.all = []; S.topics.forEach(T => { T.stage = S; T.hash = `${S.hash}-t${T.n}`; TOPIC[T.hash] = T; T.lectures.forEach(L => { L.stage = S; L.topic = T; BY[L.id] = L; S.all.push(L); ALL.push(L); SEARCH.push({ L, t: L.title, k: 0, hay: `${L.code} ${L.title} ${S.label}`.toLowerCase() }); }); }); });
     $('#stagePick').innerHTML = IDX.stages.map(S => `<a href="#${S.hash}" style="${hue(S)}"><b>${S.label}</b><i>${S.years}</i><i>${plural(S.all.length, 'lecture')}</i></a>`).join('');
