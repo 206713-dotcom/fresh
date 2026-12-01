@@ -417,7 +417,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '6';
+  const VERSION = '8';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -433,6 +433,8 @@
     read() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } },
     write(patch) { try { const v = { ...store.read(), ...patch }; localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { } },
   };
+  // The Site AI answers once its model is on this device, unless the student switched it off (ai: false)
+  const aiOn = () => store.read().ai !== false;
   const cleanMsgs = list => (Array.isArray(list) ? list : []).filter(m => m && (m.r === 'u' || m.r === 'b') && typeof m.t === 'string')
     .slice(-40).map(m => ({ r: m.r, t: m.t.slice(0, 1500), l: Array.isArray(m.l) ? m.l.filter(x => Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string').slice(0, 8) : [], ai: !!m.ai }));
 
@@ -661,7 +663,7 @@
       if (!log.childElementCount) renderLog();
       renderStarters();
       setTimeout(() => input.focus({ preventScroll: true }), reduced() ? 0 : 60);
-      loadIndex().then(() => { updateSub(); renderStarters(); if (store.read().ai) AI.warm(); }).catch(() => { });
+      loadIndex().then(() => { updateSub(); renderStarters(); if (aiOn()) AI.warm(); }).catch(() => { });
       PK.ready().catch(() => { });
     } else {
       toggleAi(false);
@@ -742,7 +744,7 @@
       setTimeout(() => {
         typing.remove(); busy = false;
         const el = push(m);
-        if (store.read().ai && AI.usable() && !/^(greet|thanks|exact)$/.test(ans.kind)) AI.improve(q, ans, ctx, m, el);
+        if (aiOn() && AI.usable() && !/^(greet|thanks|exact)$/.test(ans.kind)) AI.improve(q, ans, ctx, m, el);
       }, reduced() ? 0 : 260);
     }).catch(() => {
       typing.remove(); busy = false;
@@ -977,7 +979,7 @@
           kids.push(h('p', { class: 'fy-small', text: d.saveData ? 'Data Saver is on, so nothing downloads by itself. This is a big download: best on Wi-Fi.' : 'This is a big download for a phone: best on Wi-Fi, with some free storage.' }),
             h('div', { class: 'fy-row' }, h('button', { type: 'button', class: 'fy-btn fy-ghost', onclick: () => { confirmBig = true; render(); } }, `Download on this device · ${mb}`)));
         } else {
-          kids.push(h('div', { class: 'fy-row' }, h('button', { type: 'button', class: 'fy-btn', onclick: () => { err = ''; confirmBig = false; state = 'downloading'; verifying = false; progress = { loaded: 0, total: info && info.size || 0 }; render(); send({ type: 'download' }); } }, `Download Site AI · ${mb}`)));
+          kids.push(h('div', { class: 'fy-row' }, h('button', { type: 'button', class: 'fy-btn', onclick: () => { err = ''; confirmBig = false; state = 'downloading'; verifying = false; progress = { loaded: 0, total: info && info.size || 0 }; store.write({ ai: true }); render(); send({ type: 'download' }); } }, `Download Site AI · ${mb}`)));
           kids.push(h('p', { class: 'fy-small', text: 'Downloads once from Hugging Face, checked, then kept in this browser. Best on Wi-Fi and a laptop or newer phone.' }));
         }
       } else if (state === 'downloading') {
@@ -986,7 +988,7 @@
         kids.push(bar, barText, h('div', { class: 'fy-row' }, h('button', { type: 'button', class: 'fy-btn fy-ghost', text: 'Cancel download', onclick: () => send({ type: 'cancel' }) })));
       } else {
         const sw = h('input', { type: 'checkbox', id: 'fy-ai-on', onchange: e => { store.write({ ai: e.target.checked }); if (e.target.checked) warm(); render(); } });
-        sw.checked = !!s.ai;
+        sw.checked = aiOn();
         kids.push(h('label', { class: 'fy-switch', for: 'fy-ai-on' }, sw, h('span', { text: 'Use the Site AI for my replies' })),
           h('p', { class: 'fy-small', text: state === 'loading' ? 'Warming up the model on this device…' : state === 'loaded' ? 'Ready. It explains answers in its own words, using Fresh’s notes and only linking to real Fresh pages.' : 'It explains answers in its own words, using Fresh’s notes and only linking to real Fresh pages. If it is slow or unsure, you get the instant answer.' }),
           h('div', { class: 'fy-row' }, h('button', { type: 'button', class: 'fy-btn fy-ghost', text: `Remove Site AI (${mb})`, onclick: () => { store.write({ ai: false }); send({ type: 'remove' }); } })));
@@ -1065,7 +1067,7 @@
       let done = false;
       const finish = ok => { if (done) return; done = true; clearTimeout(timer); pending.delete(id); if (current === id) current = null; status.remove(); };
       const timer = setTimeout(() => { send({ type: 'abort', id }); finish(false); }, 90000);
-      const clean = s => String(s || '').replace(/[<>]/g, '');
+      const clean = s => String(s || '').replace(/<\/?[a-z][^<>]*>/gi, '');
       const noteLines = notes.map((n, i) => `[${i + 1}] ${clean(n[0])}: ${clean(n[2] || '')}`.slice(0, pack ? 520 : 380)).join('\n');
       // A small model is most reliable rewriting a correct draft: it gets the instant answer as the draft (for
       // "where is" questions) or the subject's own passages (for questions about the subject) as the only facts.
@@ -1110,7 +1112,7 @@
       let t = String(raw || '').replace(/<\|[^|]*\|>/g, '').replace(/<think>[\s\S]*?(<\/think>|$)/gi, '');
       const refs = [];
       t = t.replace(/\[(\d)\]/g, (x, n) => { const i = +n - 1; if (notes[i] && !refs.includes(i)) refs.push(i); return ''; });
-      t = t.replace(/https?:\/\/\S+|www\.\S+|\S+\.html\S*|[<>`*_#]+/g, '').replace(/\(\s*\)/g, '').replace(/[ \t]+([,.!?])/g, '$1').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+      t = t.replace(/<\/?[a-z][^<>]*>/gi, '').replace(/https?:\/\/\S+|www\.\S+|\S+\.html\S*|[`*_#]+/g, '').replace(/\(\s*\)/g, '').replace(/[ \t]+([,.!?])/g, '$1').replace(/[ \t]{2,}/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
       if (t.length > 600) { const cut = t.slice(0, 600); t = cut.slice(0, Math.max(cut.lastIndexOf('. '), 200) + 1); }
       const words = t.split(/\s+/), uniq = new Set(words.map(w => w.toLowerCase()));
       const ok = t.length >= 12 && words.length >= 4 && uniq.size / words.length > 0.4 && /[a-z]/i.test(t) && !/as an ai|language model|i am an ai/i.test(t);

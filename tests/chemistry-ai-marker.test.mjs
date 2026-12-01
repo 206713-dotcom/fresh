@@ -123,8 +123,8 @@ test('the AI adds points the key words missed, one point per prompt, without the
   assert.ok(r.score >= 2 && r.score <= 3);
   for (const p of E.prompts) {
     const claims = [...p.prompt.matchAll(/Claim: (.*)\n/g)].map(m => m[1]);
-    assert.equal(claims.length, 6, 'five fixed examples, then one point per prompt');
-    assert.ok(ALLOY.p.some(x => x[0] === claims[5]), 'the last claim is one of the question’s points');
+    assert.equal(claims.length, 8, 'seven fixed examples, then one point per prompt');
+    assert.ok(ALLOY.p.some(x => x[0] === claims[7]), 'the last claim is one of the question’s points');
     assert.ok(p.prompt.endsWith('{"made":"'), 'the reply is started as JSON');
     assert.ok(p.opts.logprobs > 0, 'it asks for probabilities');
     assert.ok(!p.prompt.includes(ALLOY.a), 'the model answer is never pasted in');
@@ -249,4 +249,19 @@ test('the hooks: lectures, cards and homework go through the marker; other quest
   const dls = mk.split('\n').filter(l => /\.download\(/.test(l));
   assert.equal(dls.length, 1, 'one place starts the download');
   assert.match(dls[0], /a === 'dl'/, 'the download starts only from the Download button');
+});
+
+/* ---------- real chemistry in other words is marked, not called off topic ---------- */
+test('an answer in chemistry words that misses the question\'s own words is marked, not flagged off topic', async () => {
+  const M = marker();
+  const IONIC = { k: 2, q: 'Explain what is meant by an ionic bond.', p: [['a strong electrostatic attraction', 'electrostatic|attraction'], ['between oppositely charged ions (positive and negative ions)', 'oppositely charged|positive and negative ions|opposite charges']], a: 'An ionic bond is a strong electrostatic attraction between oppositely charged ions.' };
+  for (const ans of ['The sodium gives an electron to the chlorine.', 'Sodium atoms lose electrons and chlorine atoms gain them.']) {
+    const r = await M.mark(IONIC, ans, {});
+    assert.notEqual(r.flag, 'offtopic', ans); assert.equal(r.via, 'keywords');
+  }
+  const off = await M.mark(IONIC, 'I really like playing football with my friends on Saturday mornings.', {});
+  assert.equal(off.flag, 'offtopic'); assert.equal(off.score, 0);
+  // with the AI downloaded but not needed, the result still says it was marked on the device
+  const full = await M.mark(IONIC, 'It is a strong electrostatic attraction between oppositely charged ions.', { complete: async () => ({ text: '{"made":"yes"}' }) });
+  assert.equal(full.score, 2); assert.equal(full.aiReady, true);
 });

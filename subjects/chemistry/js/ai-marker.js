@@ -51,6 +51,12 @@
   }
   const content = s => words(s).filter(w => w.length > 1 && !STOP.has(w)).map(stem);
   const count = a => a.filter(Boolean).length;
+  // Chemistry words in general: an answer that uses them is about chemistry, even when it misses this question's
+  // own words, so it is marked (and may well score 0) instead of being called off topic.
+  const CHEM = new Set(content(('hydrogen helium lithium beryllium boron carbon nitrogen oxygen fluorine neon sodium magnesium aluminium silicon phosphorus sulfur sulphur chlorine argon potassium calcium iron copper zinc silver gold lead tin bromine iodine nickel chromium manganese titanium mercury platinum barium lithium caesium uranium ' +
+    'atom atomic electron proton neutron nucleus nuclear shell orbital ion ionic cation anion charge charged positive negative bond bonding covalent metallic lattice molecule molecular compound element mixture isotope mass relative formula equation reaction react reactant product mole molar concentration solution solute solvent dissolve aqueous gas liquid solid state particle ' +
+    'acid acidic alkali alkaline base salt neutral neutralisation neutralization ph indicator oxide hydroxide carbonate sulfate nitrate chloride halide halogen metal nonmetal noble group period periodic transition alloy electrolysis electrode anode cathode electrolyte oxidation reduction redox oxidise reduce catalyst enzyme rate activation energy enthalpy exothermic endothermic ' +
+    'equilibrium reversible yield organic alkane alkene alcohol carboxylic ester polymer monomer hydrocarbon fuel combustion crude fraction distillation filtration crystallisation chromatography precipitate titration electrostatic attraction force intermolecular boiling melting point temperature pressure volume density conduct conductor insulator delocalised').split(' ')));
   const bits = a => a.map(h => h ? 1 : 0).join('');
 
   /* ================= fair-play rules ================= */
@@ -86,7 +92,8 @@
       const qt = new Set(tri(qw)), at = tri(aw), novel = new Set(a.filter(w => !qs.has(w)));
       if (aw.length >= 5 && at.length && at.filter(x => qt.has(x)).length / at.length >= 0.6 && novel.size < 3) return 'copy';
       const V = vocab(q), uniq = [...new Set(a)], on = uniq.filter(w => V.has(w)).length;
-      if (on === 0 || (uniq.length >= 3 && on <= 1 && on / uniq.length < 0.34)) return 'offtopic';
+      const chem = uniq.filter(w => CHEM.has(w)).length;
+      if ((on === 0 && chem === 0) || (uniq.length >= 3 && on + chem <= 1 && (on + chem) / uniq.length < 0.34)) return 'offtopic';
     } else if (!/\d|[A-Z][a-z]?\d|→|->|=/.test(t)) return 'offtopic';   // nothing but little words ("it is what it is")
     if (TRICK.test(t)) return 'trick';
     if (looksLikeList(t)) return 'list';
@@ -105,8 +112,9 @@
   }
 
   /* ================= the AI's question and its answer ================= */
-  /* The AI sees the student's answer and ONE claim (a mark-scheme point), after five fixed worked examples that teach it
-     to say no to "same topic, different point" and to points made the wrong way round. Asked plainly, a 0.6B model says
+  /* The AI sees the student's answer and ONE claim (a mark-scheme point), after seven fixed worked examples that teach it
+     to say no to "same topic, different point", to points made the wrong way round and to naming a thing instead of
+     explaining it, and yes to the same idea in the student's own words. Asked plainly, a 0.6B model says
      yes to almost anything; this framing, measured on Quilio questions, keeps its yes for points that are really there.
      The examples come first and never change, and the answer comes before the claim, so the engine can reuse the start
      of the prompt from one call to the next. (The question is not needed: the claim says what to look for.) */
@@ -117,7 +125,9 @@
     ['The powder has a bigger surface area.', 'the powder has a larger surface area', 'yes'],
     ['A catalyst raises the activation energy so more particles react.', 'the catalyst lowers the activation energy', 'no'],
     ['The particles get more kinetic energy, so more of them have enough energy to react when they collide.', 'more particles have energy greater than the activation energy', 'yes'],
-    ['The particles move faster.', 'more particles have energy greater than the activation energy', 'no']
+    ['The particles move faster.', 'more particles have energy greater than the activation energy', 'no'],
+    ['Metals have metallic bonds between their atoms.', 'electrostatic attraction between positive ions and delocalised electrons', 'no'],
+    ['In the molecule both nuclei pull on the pair of electrons they share.', 'attraction between the nuclei and the shared pair of electrons', 'yes']
   ];
   const PREFILL = '{"made":"';
   const tidy = s => String(s == null ? '' : s).replace(/<\|/g, '<').replace(/"""/g, '"').replace(/\s+/g, ' ').trim();
@@ -125,7 +135,9 @@
   const turn = (answer, claim) => '<|im_start|>user\nStudent\'s answer: """' + answer + '"""\nClaim: ' + claim + '\nDoes the student\'s answer say this claim?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' + PREFILL;
   const HEAD = '<|im_start|>system\n' + SYS + '<|im_end|>\n' + SHOTS.map(x => turn(x[0], x[1]) + x[2] + '"}<|im_end|>\n').join('');
   function promptFor(question, answer, point) { return HEAD + turn(clip(tidy(answer), 1500), clip(tidy(plain(point)), 300)); }
-  const YES_AT = 0.6;
+  // Measured on hand-labelled Quilio answers with the real model: true points scored 0.85 or more, look-alikes such as
+  // "a bond between ions" for "electrostatic attraction" up to 0.75. 0.8 sits in that gap.
+  const YES_AT = 0.8;
   // from the reply's first token: how likely "yes" is against "no" (null when the engine gave no probabilities)
   function pYes(top) {
     const t = top && top[0]; if (!t || typeof t !== 'object') return null; let y = 0, n = 0;
@@ -176,13 +188,13 @@
   async function mark(q, answer, o) {
     o = o || {}; const t0 = Date.now(), base = instant(q, answer);
     const points = q.p.map((p, i) => ({ text: p[0], hit: base.hits[i], by: ZERO.has(base.flag) ? 'rules' : 'keywords', asked: false }));
-    const done = (via, reason) => ({ score: Math.min(q.k, count(points.map(p => p.hit))), max: q.k, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0 });
+    const done = (via, reason) => ({ score: Math.min(q.k, count(points.map(p => p.hit))), max: q.k, via, reason: reason || '', flag: base.flag, points, ms: Date.now() - t0, aiReady: typeof o.complete === 'function' });
     if (ZERO.has(base.flag)) return done('rules', base.reason);
     if (base.flag) return done('keywords', base.reason);
     const need = q.k - base.score;
     if (need <= 0) return done('keywords', 'Every mark was found by key words.');
     if (typeof o.complete !== 'function') return done('keywords', o.why || 'The Chemistry AI is not downloaded on this device.');
-    const ans = new Set(content(answer)), list = q.p.map((p, i) => ({ i, point: p[0], keys: p[1] })).filter(it => !points[it.i].hit && mentions(it.point, it.keys, ans));
+    const ans = new Set(content(answer)), list = q.p.map((p, i) => ({ i, point: p[0], keys: p[1] })).filter(it => !points[it.i].hit && (q.p.length <= 4 || mentions(it.point, it.keys, ans)));   // short schemes: ask about every missed point (own words often share no key word)
     if (!list.length) return done('keywords', 'None of the missing points is mentioned, so the AI had nothing to check.');
     try {
       const r = await askPoints(q.q, answer, list, o.complete, o, need);
@@ -237,6 +249,7 @@
   const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9.5 12h.01M14.5 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg>';
   const who = p => p.by === 'ai' ? 'local AI' : p.by === 'rules' ? 'fair-play rule' : 'key words';
   const label = r => r.via === 'ai' ? `<p class="qm-by is-ai">${ICON}<span>Marked by local AI on your device</span></p>`
+    : r.aiReady ? `<p class="qm-by is-ai">${ICON}<span><b>Marked on your device</b> · ${esc(r.reason || 'Check your answer against the model as well.')}</span></p>`
     : `<p class="qm-by">${ICON}<span><b>Quick marking (keywords)</b> · ${esc(r.reason || 'Check your answer against the model as well.')}</span></p>`;
   function paint(fb, q, r, o, pending) {
     const il = (o && o.il) || esc, full = r.score === q.k;
@@ -254,10 +267,10 @@
     const quiet = !!o.quiet, fb = $('.fb', el), base = instant(q, answer), av = availability();
     const r0 = { score: base.score, max: q.k, via: ZERO.has(base.flag) ? 'rules' : 'keywords', flag: base.flag,
       reason: base.flag ? base.reason : base.score >= q.k ? 'Every mark was found by key words.' : av.why || '',
-      points: q.p.map((p, i) => ({ text: p[0], hit: base.hits[i], by: ZERO.has(base.flag) ? 'rules' : 'keywords' })) };
+      points: q.p.map((p, i) => ({ text: p[0], hit: base.hits[i], by: ZERO.has(base.flag) ? 'rules' : 'keywords' })), aiReady: !!av.use };
     el.dataset.pts = bits(base.hits);
     const ansStems = new Set(content(answer));
-    const ask = av.use && !base.flag && base.score < q.k && q.p.some((p, i) => !base.hits[i] && mentions(p[0], p[1], ansStems));
+    const ask = av.use && !base.flag && base.score < q.k && q.p.some((p, i) => !base.hits[i] && (q.p.length <= 4 || mentions(p[0], p[1], ansStems)));
     if (!ask) {
       if (av.use && !base.flag && base.score < q.k) r0.reason = 'None of the missing points is mentioned, so the AI had nothing to check.';
       if (!quiet && fb && !fb.hidden) paint(fb, q, r0, o, false);
