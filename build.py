@@ -14,9 +14,8 @@ GROUPS = {
 
 
 HOME_CONTACTS = """  <address class="home-contacts" id="contact" aria-labelledby="contact-title">
-    <strong id="contact-title">Team &amp; general contacts</strong>
-    <a href="mailto:206713@gardenschool.edu.my">Junyi · 206713@gardenschool.edu.my</a>
-    <a href="mailto:206058@gardenschool.edu.my">Lucas · 206058@gardenschool.edu.my</a>
+    <strong id="contact-title">Contact us</strong>
+    <a href="contacts.html#subjects">Send us a message <span aria-hidden="true">→</span></a>
     <a href="contacts.html#contact">Meet the team <span aria-hidden="true">→</span></a>
     <a href="contacts.html#subjects">Subject contacts <span aria-hidden="true">→</span></a>
   </address>

@@ -84,7 +84,7 @@
               '<div class="bg-[#EFF6FF] dark:bg-neutral-900 border border-[#BFDBFE] dark:border-neutral-700 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
                 '<div>' +
                   '<div class="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] uppercase tracking-wider mb-1">Official Quizlet Folder Available</div>' +
-                  '<p class="text-sm text-[#1E3A8A] dark:text-[#93C5FD]">Study Jayden_TAN53\'s curated Cambridge Business Studies 0264 digital flashcard sets and spaced repetition decks on Quizlet.</p>' +
+                  '<p class="text-sm text-[#1E3A8A] dark:text-[#93C5FD]">Study curated Cambridge Business Studies 0264 digital flashcard sets and spaced repetition decks on Quizlet.</p>' +
                 '</div>' +
                 '<a href="' + QUIZLET_URL + '" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><span>Open Quizlet 0264 Folder</span><span aria-hidden="true">↗</span></a>' +
               '</div>' +

@@ -888,8 +888,8 @@ Any questions, just reply to this email.` });
     { t: 'Reading the results', show: '.t-paste', h: `<h3>Reading the results</h3><ol class="do"><li>Go to ${uil('2 · Class results')} (the tab at the top of this page).</li><li>Paste the codes into the big box and click ${ui('Show the results →')}. Quilio remembers what you pasted, so you can come back later.</li></ol>
       <h4>What each part tells you</h4>
       <div class="tut-mock tut-mini"><div class="g"><span></span><span style="font-weight:500">Q1</span><span style="font-weight:500">Q2</span><span style="font-weight:500">Q3</span><span style="font-weight:500">Q4</span><span style="font-weight:500">Q5</span>
-        <span style="justify-content:start">Semin</span><span class="c-ok">✓</span><span class="c-no">B</span><span class="c-ok">✓</span><span class="c-part">1/3</span><span class="c-ok">✓</span>
-        <span style="justify-content:start">Ian</span><span class="c-ok">✓</span><span class="c-no">B</span><span class="c-s">👁</span><span class="c-ok">✓</span><span class="c-no">✗</span></div></div>
+        <span style="justify-content:start">Student 1</span><span class="c-ok">✓</span><span class="c-no">B</span><span class="c-ok">✓</span><span class="c-part">1/3</span><span class="c-ok">✓</span>
+        <span style="justify-content:start">Student 2</span><span class="c-ok">✓</span><span class="c-no">B</span><span class="c-s">👁</span><span class="c-ok">✓</span><span class="c-no">✗</span></div></div>
       <ul class="tips"><li><b>The cards at the top</b>: how many handed in, the class average, the typical time and how many were late.</li>
         <li><b>Reteach first</b>: the three lectures the class found hardest, with a link straight to each lecture to use in class.</li>
         <li><b>The grid</b>: ✓ right first time · a letter = the wrong option they chose · 1/3 = some of the marks · 👁 = opened the worked answer before answering · – = skipped. Sort it A–Z, highest first or lowest first. Click a Q number to jump to that question.</li>

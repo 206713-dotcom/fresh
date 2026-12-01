@@ -11,7 +11,8 @@
  * Teacher features: off during homework links and the Level Test (or "hints only" if the teacher chose it
  * when making the link), a Hints mode, Board mode (big text for the class screen) and a Copy button.
  *
- * Engine:  @wllama/wllama (llama.cpp compiled to WebAssembly), the same engine Fresh Business uses.
+ * Engine:  @wllama/wllama (llama.cpp compiled to WebAssembly), the same engine Fresh Business uses. The model file,
+ *          its download and the loaded engine are shared with the answer marker (js/ai-engine.js, js/fresh-ai-model.js).
  * Privacy: questions never leave the browser. Chats live in memory only. No names are asked for.
  */
 (function () {
@@ -19,136 +20,19 @@
 
   var MODEL = { url: "https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf", mb: 397, name: "Qwen3 0.6B" };
   var WLLAMA_PATH = "https://cdn.jsdelivr.net/npm/@wllama/wllama@3.13.0/esm/";
+  /* the site-wide pinned model (js/fresh-ai-model.js), when it is on the page (it may load after this file) */
+  function useSharedModel() { var F = window.FreshAIModel; if (F) { MODEL.url = F.url; MODEL.mb = Math.round(F.size / 1e6); WLLAMA_PATH = F.runtime || WLLAMA_PATH; } }
   var CACHE_NAME = "quilio-local-tutor-v3";
   var OLD_CACHES = ["quilio-local-tutor-v1", "quilio-local-tutor-v2"];
 
-  /* Relative atomic masses as printed on the Cambridge IGCSE periodic table (same as js/ptable.js). */
-  var AR = {"H":1,"He":4,"Li":7,"Be":9,"B":11,"C":12,"N":14,"O":16,"F":19,"Ne":20,"Na":23,"Mg":24,"Al":27,"Si":28,"P":31,"S":32,"Cl":35.5,"Ar":40,"K":39,"Ca":40,"Sc":45,"Ti":48,"V":51,"Cr":52,"Mn":55,"Fe":56,"Co":59,"Ni":59,"Cu":64,"Zn":65,"Ga":70,"Ge":73,"As":75,"Se":79,"Br":80,"Kr":84,"Rb":85,"Sr":88,"Y":89,"Zr":91,"Nb":93,"Mo":96,"Ru":101,"Rh":103,"Pd":106,"Ag":108,"Cd":112,"In":115,"Sn":119,"Sb":122,"Te":128,"I":127,"Xe":131,"Cs":133,"Ba":137,"La":139,"Ce":140,"Pr":141,"Nd":144,"Sm":150,"Eu":152,"Gd":157,"Tb":159,"Dy":163,"Ho":165,"Er":167,"Tm":169,"Yb":173,"Lu":175,"Hf":178,"Ta":181,"W":184,"Re":186,"Os":190,"Ir":192,"Pt":195,"Au":197,"Hg":201,"Tl":204,"Pb":207,"Bi":209,"Th":232,"Pa":231,"U":238};
-
-  /* =====================================================================
-     EXACT CHEMISTRY (pure functions, no AI)
-     ===================================================================== */
-  var STATE_RE = /\((?:s|l|g|aq)\)/g;
-
-  /* "Ca(OH)2" -> {Ca:1,O:2,H:2}; supports brackets and hydrates (CuSO4·5H2O / CuSO4.5H2O). null if invalid. */
-  function parseFormula(f) {
-    f = String(f).replace(STATE_RE, "").replace(/\s+/g, "");
-    if (!f) return null;
-    var parts = f.split(/[·•.*]/), total = {};
-    for (var p = 0; p < parts.length; p++) {
-      var part = parts[p], mult = 1, m = /^(\d+)(.*)$/.exec(part);
-      if (m) { if (p === 0) return null; mult = +m[1]; part = m[2]; }
-      var one = parseGroup(part);
-      if (!one) return null;
-      for (var k in one) total[k] = (total[k] || 0) + one[k] * mult;
-    }
-    return total;
-  }
-  function parseGroup(s) {
-    var stack = [{}], i = 0;
-    while (i < s.length) {
-      var c = s[i];
-      if (c === "(" || c === "[") { stack.push({}); i++; }
-      else if (c === ")" || c === "]") {
-        if (stack.length < 2) return null;
-        i++; var n = ""; while (i < s.length && /\d/.test(s[i])) n += s[i++];
-        var top = stack.pop(), mul = n ? +n : 1, into = stack[stack.length - 1];
-        for (var k in top) into[k] = (into[k] || 0) + top[k] * mul;
-      } else if (/[A-Z]/.test(c)) {
-        var el = c; i++;
-        if (i < s.length && /[a-z]/.test(s[i])) el += s[i++];
-        if (!(el in AR)) return null;
-        var d = ""; while (i < s.length && /\d/.test(s[i])) d += s[i++];
-        var cur = stack[stack.length - 1]; cur[el] = (cur[el] || 0) + (d ? +d : 1);
-      } else return null;
-    }
-    if (stack.length !== 1) return null;
-    for (var x in stack[0]) return stack[0];
-    return null;
-  }
-  function round(x) { return Math.round(x * 1000) / 1000; }
-  function mrOf(f) {
-    var c = parseFormula(f); if (!c) return null;
-    var sum = 0, steps = [];
-    for (var el in c) { sum += AR[el] * c[el]; steps.push(c[el] > 1 ? "(" + c[el] + " × " + AR[el] + ")" : String(AR[el])); }
-    return { formula: f, mr: round(sum), working: steps.join(" + ") + " = " + round(sum) };
-  }
-
-  /* fractions for exact Gaussian elimination */
-  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a || 1; }
-  function fr(n, d) { d = d || 1; if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); return [n / g, d / g]; }
-  function fsub(a, b) { return fr(a[0] * b[1] - b[0] * a[1], a[1] * b[1]); }
-  function fmul(a, b) { return fr(a[0] * b[0], a[1] * b[1]); }
-  function fdiv(a, b) { return fr(a[0] * b[1], a[1] * b[0]); }
-
-  /* Balance "Fe + O2 -> Fe2O3". Returns {text, coefs} or null if it can't be balanced uniquely. */
-  function balance(left, right) {
-    var species = left.concat(right), comps = [], els = {};
-    for (var i = 0; i < species.length; i++) {
-      var c = parseFormula(species[i]); if (!c) return null;
-      comps.push(c); for (var e in c) els[e] = 1;
-    }
-    var E = Object.keys(els), n = species.length;
-    if (n < 2) return null;
-    var M = E.map(function (e) { return comps.map(function (c, j) { return fr((c[e] || 0) * (j < left.length ? 1 : -1)); }); });
-    var row = 0, piv = [];
-    for (var col = 0; col < n && row < M.length; col++) {
-      var r = row; while (r < M.length && M[r][col][0] === 0) r++;
-      if (r === M.length) continue;
-      var tmp = M[r]; M[r] = M[row]; M[row] = tmp;
-      var pv = M[row][col];
-      M[row] = M[row].map(function (v) { return fdiv(v, pv); });
-      for (var k = 0; k < M.length; k++) if (k !== row && M[k][col][0] !== 0) {
-        var f = M[k][col];
-        M[k] = M[k].map(function (v, j) { return fsub(v, fmul(f, M[row][j])); });
-      }
-      piv.push(col); row++;
-    }
-    if (n - piv.length !== 1) return null; /* no unique balance */
-    var free = 0; while (piv.indexOf(free) >= 0) free++;
-    var sol = []; for (var j = 0; j < n; j++) sol[j] = fr(0);
-    sol[free] = fr(1);
-    for (var q = 0; q < piv.length; q++) sol[piv[q]] = fr(-M[q][free][0], M[q][free][1]);
-    var lcm = 1; sol.forEach(function (s) { lcm = lcm * s[1] / gcd(lcm, s[1]); });
-    var ints = sol.map(function (s) { return s[0] * lcm / s[1]; });
-    var g = ints.reduce(function (a, b) { return gcd(a, b); });
-    ints = ints.map(function (x) { return x / g; });
-    if (ints[0] < 0) ints = ints.map(function (x) { return -x; });
-    if (ints.some(function (x) { return x <= 0 || x > 999; })) return null;
-    return ints;
-  }
-
-  var SPECIES = "[A-Z(\\[][A-Za-z0-9()\\[\\]·•.]*(?:\\s*\\((?:s|l|g|aq)\\))?";
-  var SIDE = "(?:\\d*\\s*" + SPECIES + "\\s*\\+\\s*)*\\d*\\s*" + SPECIES;
-  var EQ_RE = new RegExp("(" + SIDE + ")\\s*(?:->|-->|→|⟶|=>|=)\\s*(" + SIDE + ")");
-
-  function findEquation(q) {
-    var m = EQ_RE.exec(q); if (!m) return null;
-    function split(side) {
-      return side.split(/\s+\+\s+|\+(?=\s*\d*\s*[A-Z(\[])/).map(function (s) { return s.trim().replace(/^\d+\s*/, ""); }).filter(Boolean);
-    }
-    var L = split(m[1]), R = split(m[2]);
-    if (!L.length || !R.length) return null;
-    var co = balance(L, R); if (!co) return null;
-    function show(list, off) {
-      return list.map(function (s, i) { var c = co[off + i]; return (c === 1 ? "" : c + " ") + s.replace(/\s+/g, " "); }).join(" + ");
-    }
-    return { text: show(L, 0) + " → " + show(R, L.length), coefs: co };
-  }
-
-  var FORMULA_TOKEN = /^(?:[A-Z][a-z]?\d*|[(\[][A-Za-z0-9]+[)\]]\d*)+(?:[·•.]\d*(?:[A-Z][a-z]?\d*|\([A-Za-z0-9]+\)\d*)+)?$/;
-  function findMr(q) {
-    var km = /\bM\s*r\b|molar mass|relative (?:formula |molecular )?mass|formula mass|\bmass of one mole/i.exec(q);
-    if (!km) return [];
-    var seen = {}, out = [];
-    q.slice(km.index + km[0].length).replace(STATE_RE, "").split(/[\s,;:?!]+|\band\b/).forEach(function (tok) {
-      tok = tok.replace(/^[("'“]+|[)"'”.]+$/g, "");
-      if (!tok || tok === "Mr" || tok === "I" || seen[tok] || !FORMULA_TOKEN.test(tok)) return;
-      var r = mrOf(tok); if (r) { seen[tok] = 1; out.push(r); }
-    });
-    return out.slice(0, 4);
-  }
-
+  /* Exact chemistry (Mr, balancing equations) lives in js/chem-tools.js as window.QuilioChem, so Freshly and any other
+     page can use it without the Tutor. The names below keep the Tutor's own code and window.QuilioTutor unchanged.
+     They are looked up when used, so chem-tools.js may load before or after this file. */
+  function chemTools() { return window.QuilioChem || {}; }
+  function balance(left, right) { var C = chemTools(); return C.balance ? C.balance(left, right) : null; }
+  function findEquation(q) { var C = chemTools(); return C.findEquation ? C.findEquation(q) : null; }
+  function mrOf(f) { var C = chemTools(); return C.mrOf ? C.mrOf(f) : null; }
+  function findMr(q) { var C = chemTools(); return C.findMr ? C.findMr(q) : []; }
 
   /* =====================================================================
      QUILIO KNOWLEDGE (search over the site's own lecture text)
@@ -353,9 +237,20 @@
     });
   }
 
+  /* The shared engine (js/ai-engine.js): one pinned, SHA-256-checked download and one loaded model for the Tutor,
+     the answer marker (js/ai-marker.js) and Freshly. A copy saved by this Tutor before is moved across, not downloaded again. */
+  function sharedStatus(onProgress) {
+    return function (s) {
+      if (s.phase === "downloading") onProgress("Downloading the AI (only once): " + Math.round(s.loaded / 1048576) + " / " + Math.round(s.total / 1048576) + " MB");
+      else if (s.phase === "verifying") onProgress("Checking the download…");
+      else if (s.phase === "loading") onProgress("Starting the AI…");
+    };
+  }
   function loadEngine(onProgress) {
     if (engine) return Promise.resolve(engine);
+    if (window.QuilioAI) { cleanOldCaches(); return window.QuilioAI.ensure(sharedStatus(onProgress)).then(function (w) { engine = w; return w; }); }
     if (engineP) return engineP;
+    useSharedModel();
     cleanOldCaches();
     engineP = getModelBlob(onProgress).then(function (blob) {
       onProgress("Starting the AI…");
@@ -662,14 +557,16 @@
     after.parentNode.insertBefore(bubble, after.nextSibling);
     var hintMode = hints;
     function status(t) { bubble.innerHTML = '<span class="lt2-dots">' + esc(t) + "</span>"; }
-    status(engine ? "Thinking" : "Getting the AI ready (first time: about " + MODEL.mb + " MB)");
+    status(engine || (window.QuilioAI && window.QuilioAI.ready()) ? "Thinking" : "Getting the AI ready (first time: about " + MODEL.mb + " MB)");
     loadEngine(status).then(function () {
       status("Thinking");
       var gotText = false;
-      return generate(aiPrompt(q, ans, hintMode), hintMode ? 80 : 170, function (t) {
+      var talk = function () { return generate(aiPrompt(q, ans, hintMode), hintMode ? 80 : 170, function (t) {
         if (!t) return; gotText = true; bubble.textContent = "✨ " + t;
         el.body.scrollTop = el.body.scrollHeight;
-      }).then(function (final) {
+      }); };
+      /* one completion at a time on the shared engine, so the Tutor never talks over the answer marker */
+      return (window.QuilioAI ? window.QuilioAI.run(talk) : talk()).then(function (final) {
         if (!final && !gotText) bubble.textContent = "✨ Hmm, I couldn't explain that. Try asking another way.";
         var n = h("div", "lt2-note", "AI on your device · can make mistakes, so check with the cards above");
         n.style.textAlign = "left"; bubble.parentNode.insertBefore(n, bubble.nextSibling);

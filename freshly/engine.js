@@ -1,21 +1,39 @@
-/* Freshly AI engine: runs a small instruction-tuned language model on this device for Freshly (freshly/freshly.js).
+/* Freshly AI engine: runs the small on-device language model for Freshly (freshly/freshly.js).
    It lives in freshly/engine.html, a hidden frame on the same origin, and talks to its parent with postMessage only:
    it answers only its own parent, and only when that parent is this same origin.
 
-   The model (Qwen2.5 0.5B Instruct, Q4_K_M GGUF, Apache-2.0) is downloaded once from Hugging Face at a pinned revision,
-   checked against its SHA-256 while it streams in, and kept in Cache Storage ("freshly-model-v1"). It runs on the CPU
-   (and WebGPU where the browser has it) through wllama, llama.cpp compiled to WebAssembly, the same runtime and version
-   the Economics and Business AI markers use. Questions and answers never leave the device. */
+   One model for the whole site: Qwen3 0.6B (Q4_K_M GGUF, Apache-2.0), the same file, address and cache as the Quilio
+   Tutor and the Chemistry answer marker (subjects/chemistry/js/fresh-ai-model.js), so one ~400 MB download serves all
+   of Fresh. It is downloaded once from Hugging Face at a pinned revision, checked against its SHA-256 while it streams
+   in, and kept as one entry in Cache Storage "fresh-ai-models-v1", keyed by that address. A copy saved by an older
+   Quilio Tutor ("quilio-local-tutor-v3") is checked and moved across instead of downloaded again. Freshly's old model
+   (Qwen2.5 0.5B, cache "freshly-model-v1") is a different file: Freshly offers to remove it.
+   It runs through wllama (llama.cpp compiled to WebAssembly, WebGPU where the browser has it), the same runtime and
+   version as the other Fresh AIs. Qwen3's thinking mode is off: the prompt ends with an empty think block, which is
+   exactly what Qwen3's chat template writes for enable_thinking=false. Questions and answers never leave the device. */
 
 export const MODEL = {
-  name: 'Qwen2.5 0.5B Instruct (Q4_K_M)',
+  name: 'Qwen3 0.6B (Q4_K_M)',
   licence: 'Apache-2.0 licence',
-  url: 'https://huggingface.co/bartowski/Qwen2.5-0.5B-Instruct-GGUF/resolve/41ba88dbac95fed2528c92514c131d73eb5a174b/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf',
-  size: 397808192,
-  sha256: '6eb923e7d26e9cea28811e1a8e852009b21242fb157b26149d3b188f3a8c8653',
+  revision: '50968a4468ef4233ed78cd7c3de230dd1d61a56b',
+  url: 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf',
+  size: 396705472,
+  sha256: 'ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a',
 };
-export const CACHE = 'freshly-model-v1';
+export const CACHE = 'fresh-ai-models-v1';
+// where older versions of Fresh saved this same file (checked, then moved into CACHE)
+export const LEGACY = [{ cache: 'quilio-local-tutor-v3', urls: [MODEL.url, 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf'] }];
+// Freshly's previous model (Qwen2.5 0.5B): a different file, only ever offered for removal
+export const OLD_CACHE = 'freshly-model-v1';
+export const OLD_SIZE = 397808192;
 const WLLAMA = 'https://cdn.jsdelivr.net/npm/@wllama/wllama@3.13.0/esm/';
+
+// Qwen3's chat format with thinking switched off: exactly what its template writes for enable_thinking=false
+export function chatPrompt(messages) {
+  let p = '';
+  for (const m of messages) p += `<|im_start|>${m.role}\n${m.content}<|im_end|>\n`;
+  return p + '<|im_start|>assistant\n<think>\n\n</think>\n\n';
+}
 
 /* ---------- SHA-256, fed chunk by chunk as the download streams (WebCrypto cannot hash a stream) ---------- */
 const K = new Uint32Array([
@@ -64,13 +82,12 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') boot();
 
 function boot() {
   const ORIGIN = location.origin;
-  const OK_KEY = new URL('freshly-model-verified', location.href).href;   // a marker saved only after the checksum matched
   const framed = window.parent && window.parent !== window;
   if (!framed) { document.body.textContent = 'This page is part of Freshly, the Fresh helper, and only works inside Fresh.'; return; }
-  let state = 'none', dl = null, engine = null, loading = null, chain = Promise.resolve(), current = null;
+  let state = 'none', dl = null, engine = null, loading = null, checking = null, chain = Promise.resolve(), current = null, old = false, backend = '';
 
   const post = msg => { try { window.parent.postMessage({ freshly: 1, ...msg }, ORIGIN); } catch (e) { } };
-  const status = extra => post({ type: 'status', state, model: { name: MODEL.name, size: MODEL.size, licence: MODEL.licence }, ...(extra || {}) });
+  const status = extra => post({ type: 'status', state, old, backend, model: { name: MODEL.name, size: MODEL.size, licence: MODEL.licence }, ...(extra || {}) });
   const friendly = e => {
     const m = String((e && (e.message || e.name)) || e || '');
     if (e && e.name === 'QuotaExceededError' || /quota|storage/i.test(m)) return 'There isn’t enough free storage on this device for Freshly AI (it needs about 400 MB).';
@@ -79,17 +96,63 @@ function boot() {
     if (/memory|allocation|out of bounds|wasm/i.test(m)) return 'This device ran out of memory loading Freshly AI. Instant answers still work.';
     return m.slice(0, 160) || 'Something went wrong. Please try again.';
   };
-
-  const PART = 32 << 20;
-  const partKey = i => MODEL.url + '?freshly-part=' + i;
-  async function marker(c) {
-    try { const ok = await c.match(OK_KEY); const m = ok && JSON.parse(await ok.text()); return m && m.sha256 === MODEL.sha256 && Number.isInteger(m.parts) && m.parts > 0 && m.parts < 100 ? m : null; } catch (e) { return null; }
+  const has = async name => { try { return await caches.has(name); } catch (e) { return false; } };
+  // the shared format: one entry, keyed by the pinned address, with the checked SHA-256 in a header
+  const modelResponse = blob => new Response(blob, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(blob.size), 'x-fresh-sha256': MODEL.sha256 } });
+  async function hashBlob(blob) {
+    const s = new Sha256(), STEP = 8 << 20;
+    for (let o = 0; o < blob.size; o += STEP) { s.update(new Uint8Array(await blob.slice(o, o + STEP).arrayBuffer())); post({ type: 'progress', loaded: Math.min(blob.size, o + STEP), total: blob.size, verifying: true }); }
+    return s.hex();
   }
-  async function cached() {
-    try {
-      const c = await caches.open(CACHE), m = await marker(c);
-      return !!(m && await c.match(partKey(m.parts - 1)));
-    } catch (e) { return false; }
+  // The saved model as a Blob (read from disk, not copied into memory), or null. A copy without the checked-hash
+  // header (saved by some other page) is hashed once and saved again with it; a wrong or partial copy is removed.
+  async function savedBlob() {
+    if (!(await has(CACHE))) return null;
+    const c = await caches.open(CACHE), r = await c.match(MODEL.url).catch(() => null);
+    if (!r) return null;
+    const b = await r.blob().catch(() => null);
+    if (!b || b.size !== MODEL.size) { try { await c.delete(MODEL.url); } catch (e) { } return null; }
+    if (r.headers.get('x-fresh-sha256') === MODEL.sha256) return b;
+    state = 'verifying'; status();
+    if ((await hashBlob(b)) !== MODEL.sha256) { try { await c.delete(MODEL.url); } catch (e) { } return null; }
+    try { await c.put(MODEL.url, modelResponse(b)); } catch (e) { }
+    return b;
+  }
+  // an older Quilio Tutor saved the same file: check it, move it across, reuse it (one copy on the device, not two)
+  async function adoptLegacy() {
+    for (const L of LEGACY) {
+      if (!(await has(L.cache))) continue;
+      const c = await caches.open(L.cache);
+      for (const u of L.urls) {
+        const r = await c.match(u).catch(() => null); if (!r) continue;
+        const b = await r.blob().catch(() => null); if (!b || b.size !== MODEL.size) continue;
+        state = 'verifying'; status();
+        if ((await hashBlob(b).catch(() => '')) !== MODEL.sha256) continue;
+        await (await caches.open(CACHE)).put(MODEL.url, modelResponse(b));
+        try { await c.delete(u); if (!(await c.keys()).length) await caches.delete(L.cache); } catch (e) { }
+        return true;
+      }
+    }
+    return false;
+  }
+  // is the model on this device? (the shared cache first, then the legacy one)
+  function cached() {
+    if (checking) return checking;
+    checking = (async () => {
+      try {
+        old = await has(OLD_CACHE);
+        if (await savedBlob()) return true;
+        return await adoptLegacy();
+      } catch (e) { return false; }
+    })().finally(() => { checking = null; });
+    return checking;
+  }
+  async function check() {
+    if (state !== 'none') return status();
+    state = 'checking'; status();
+    const ok = await cached();
+    if (state === 'checking' || state === 'verifying') state = ok ? 'downloaded' : 'none';
+    status();
   }
 
   async function download() {
@@ -97,23 +160,18 @@ function boot() {
     if (await cached()) { state = 'downloaded'; return status(); }
     try {
       const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
-      if (est && est.quota && est.quota - (est.usage || 0) < MODEL.size * 1.1) { state = 'none'; return status({ error: friendly({ name: 'QuotaExceededError' }) }); }
+      if (est && est.quota && est.quota - (est.usage || 0) < MODEL.size * 1.05) { state = 'none'; return status({ error: friendly({ name: 'QuotaExceededError' }) }); }
     } catch (e) { }
     const ctl = new AbortController(); dl = ctl;
     state = 'downloading'; status({ loaded: 0, total: MODEL.size });
-    let cache = null;
     try {
-      await caches.delete(CACHE);   // start clean: no parts left from an earlier, unfinished download
-      cache = await caches.open(CACHE);
       const res = await fetch(MODEL.url, { signal: ctl.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!res.ok || !res.body) throw new Error(`The model download is unavailable right now (${res.status}). Try again later.`);
       const len = Number(res.headers.get('content-length'));
       if (len && len !== MODEL.size) throw new Error('The model file on the server is not the one Freshly expects, so it was not saved.');
-      // hashed and counted as it streams, and saved in 32 MB parts (browsers refuse one huge Cache entry, which is why
-      // the Business marker's model is in parts too). The parts only count once the marker below is written.
-      const sha = new Sha256(), reader = res.body.getReader();
-      let got = 0, last = 0, magic = '', chunk = [], chunkBytes = 0, parts = 0;
-      const flush = async () => { if (!chunk.length) return; const blob = new Blob(chunk); chunk = []; chunkBytes = 0; await cache.put(partKey(parts), new Response(blob)); parts++; };
+      // hashed and counted as it streams, gathered in 32 MB pieces, and saved as one entry only once the hash matches
+      const sha = new Sha256(), reader = res.body.getReader(), pieces = [];
+      let got = 0, last = 0, magic = '', chunk = [], chunkBytes = 0;
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -121,17 +179,17 @@ function boot() {
         sha.update(value); got += value.length;
         if (got > MODEL.size) throw new Error('The model file is larger than expected, so it was not saved.');
         chunk.push(value); chunkBytes += value.length;
-        if (chunkBytes >= PART) await flush();
+        if (chunkBytes >= 32 << 20) { pieces.push(new Blob(chunk)); chunk = []; chunkBytes = 0; }
         const now = performance.now(); if (now - last > 250) { last = now; post({ type: 'progress', loaded: got, total: MODEL.size }); }
       }
-      await flush();
+      if (chunk.length) pieces.push(new Blob(chunk));
       post({ type: 'progress', loaded: got, total: MODEL.size });
-      // only a file that matches the pinned size, the GGUF header and the SHA-256 is ever marked as usable
+      // only a file that matches the pinned size, the GGUF header and the SHA-256 is ever saved
       if (got !== MODEL.size || magic !== 'GGUF' || sha.hex() !== MODEL.sha256) throw new Error('The download was damaged, so it was not saved. Please try again.');
-      await cache.put(OK_KEY, new Response(JSON.stringify({ sha256: MODEL.sha256, parts }), { headers: { 'content-type': 'application/json' } }));
+      await (await caches.open(CACHE)).put(MODEL.url, modelResponse(new Blob(pieces)));
+      try { if (navigator.storage && navigator.storage.persist && !(await navigator.storage.persisted())) navigator.storage.persist().catch(() => { }); } catch (e) { }
       state = 'downloaded'; status();
     } catch (e) {
-      try { await caches.delete(CACHE); } catch (x) { }
       state = 'none'; status({ error: ctl.signal.aborted ? '' : friendly(e) });
     } finally { dl = null; }
   }
@@ -140,16 +198,18 @@ function boot() {
     if (engine) return engine;
     if (loading) return loading;
     loading = (async () => {
-      if (!(await cached())) throw new Error('Freshly AI is not downloaded yet.');
+      const blob = (await savedBlob()) || ((await adoptLegacy()) ? await savedBlob() : null);
+      if (!blob) throw new Error('Freshly AI is not downloaded yet.');
       state = 'loading'; status();
-      const c = await caches.open(CACHE), mark = await marker(c), pieces = [];
-      for (let i = 0; mark && i < mark.parts; i++) { const r = await c.match(partKey(i)); if (!r) break; pieces.push(await r.blob()); }
-      const blob = new Blob(pieces);   // the parts joined back into the one GGUF file (no copy)
-      if (!mark || pieces.length !== mark.parts || blob.size !== MODEL.size) { await caches.delete(CACHE); throw new Error('The saved model was incomplete, so it was removed. Download it again.'); }
       const { Wllama } = await import(WLLAMA + 'index.js');
-      const w = new Wllama({ default: WLLAMA + 'wasm/wllama.wasm' }, { suppressNativeLog: true, logger: { debug() { }, log() { }, warn: (...a) => console.warn(...a), error: (...a) => console.error(...a) } });
-      try { w.setCompat('default', 'firefox_safari'); } catch (e) { }
-      try { await w.loadModel([blob], { n_ctx: 2048 }); } catch (e) { try { await w.exit(); } catch (x) { } throw e; }
+      const start = async params => {
+        const w = new Wllama({ default: WLLAMA + 'wasm/wllama.wasm' }, { suppressNativeLog: true, logger: { debug() { }, log() { }, warn: (...a) => console.warn(...a), error: (...a) => console.error(...a) } });
+        try { w.setCompat('default', 'firefox_safari'); } catch (e) { }
+        try { await w.loadModel([blob], params); return w; } catch (e) { try { await w.exit(); } catch (x) { } throw e; }
+      };
+      let w; backend = 'gpu';
+      try { w = await start({ n_ctx: 2048 }); try { if (!w.isSupportWebGPU()) backend = 'cpu'; } catch (e) { } }
+      catch (e) { w = await start({ n_ctx: 2048, n_gpu_layers: 0 }); backend = 'cpu'; }   // WebGPU failed: the processor
       engine = w; state = 'loaded'; status();
       return w;
     })();
@@ -162,7 +222,7 @@ function boot() {
     const id = String(d.id || '').slice(0, 24);
     const messages = (Array.isArray(d.messages) ? d.messages : [])
       .filter(m => m && (m.role === 'system' || m.role === 'user') && typeof m.content === 'string')
-      .slice(0, 4).map(m => ({ role: m.role, content: m.content.slice(0, 5000) }));
+      .slice(0, 4).map(m => ({ role: m.role, content: m.content.replace(/<\|[^|>]*\|>/g, '').slice(0, 6000) }));
     if (!id || !messages.length) return;
     if (current) current.ctl.abort();
     const job = { id, ctl: new AbortController() }; current = job;
@@ -170,16 +230,16 @@ function boot() {
     chain = chain.then(async () => {
       if (job.ctl.signal.aborted) return post({ type: 'fail', id, error: 'stopped' });
       try {
-        const w = await load();
+        const w = await load(), t0 = performance.now();
         let text = '', last = 0;
-        const out = await w.createChatCompletion({ messages, temperature: 0.2, max_tokens: Math.max(16, Math.min(220, Number(d.max) || 150)), stream: true, abortSignal: job.ctl.signal });
+        const out = await w.createCompletion({ prompt: chatPrompt(messages), temperature: 0.2, penalty_repeat: 1.1, max_tokens: Math.max(16, Math.min(260, Number(d.max) || 160)), stop: ['<|im_end|>', '<|im_start|>'], stream: true, abortSignal: job.ctl.signal });
         if (out && typeof out[Symbol.asyncIterator] === 'function') {
           for await (const c of out) {
-            const piece = c && c.choices && c.choices[0] && c.choices[0].delta && c.choices[0].delta.content;
+            const ch = c && c.choices && c.choices[0], piece = ch && (ch.text || (ch.delta && ch.delta.content));
             if (piece) { text += piece; const now = performance.now(); if (now - last > 150) { last = now; post({ type: 'chunk', id, text }); } }
           }
-        } else text = (out && out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content) || '';
-        post(job.ctl.signal.aborted ? { type: 'fail', id, error: 'stopped' } : { type: 'reply', id, text: String(text) });
+        } else text = (out && out.choices && out.choices[0] && (out.choices[0].text || (out.choices[0].message && out.choices[0].message.content))) || '';
+        post(job.ctl.signal.aborted ? { type: 'fail', id, error: 'stopped' } : { type: 'reply', id, text: String(text), ms: Math.round(performance.now() - t0) });
       } catch (e) { post({ type: 'fail', id, error: friendly(e) || 'stopped' }); }
       finally { if (current === job) current = null; }
     });
@@ -189,22 +249,25 @@ function boot() {
     if (dl) dl.abort();
     if (current) current.ctl.abort();
     try { if (engine) await engine.exit(); } catch (e) { }
-    engine = null;
-    try { await caches.delete(CACHE); } catch (e) { }
+    engine = null; backend = '';
+    // only this model's entry: the shared cache may hold other Fresh models one day
+    try { const c = await caches.open(CACHE); await c.delete(MODEL.url); if (!(await c.keys()).length) await caches.delete(CACHE); } catch (e) { }
     state = 'none'; status();
   }
+  async function removeOld() { try { await caches.delete(OLD_CACHE); } catch (e) { } old = false; status(); }
 
   addEventListener('message', e => {
     // only Freshly, in the page that holds this frame, on this same origin
     if (e.source !== window.parent || e.origin !== ORIGIN) return;
     const d = e.data; if (!d || d.freshly !== 1 || typeof d.type !== 'string') return;
-    if (d.type === 'status') { if (state === 'none') cached().then(ok => { if (ok && state === 'none') state = 'downloaded'; status(); }); else status(); }
+    if (d.type === 'status') check();
     else if (d.type === 'download') download();
     else if (d.type === 'cancel') { if (dl) dl.abort(); }
     else if (d.type === 'load') load().catch(() => { });
     else if (d.type === 'ask') ask(d);
     else if (d.type === 'abort') { if (current && current.id === d.id) current.ctl.abort(); }
     else if (d.type === 'remove') remove();
+    else if (d.type === 'remove-old') removeOld();
   });
   post({ type: 'hello' });
 }
