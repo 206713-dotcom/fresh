@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   // which topics have a video so far (the hub shows the rest as "in production")
-  const READY = ['igcse-t1', 'igcse-t2', 'igcse-t3', 'igcse-t4', 'igcse-t5', 'igcse-t6', 'igcse-t7', 'igcse-t8', 'igcse-t9', 'igcse-t10', 'igcse-t11', 'igcse-t12', 'as-t1', 'as-t2', 'as-t3', 'as-t4', 'as-t5', 'as-t6', 'as-t7', 'as-t8', 'as-t9', 'as-t10', 'as-t11', 'as-t12', 'as-t13', 'as-t14', 'as-t15', 'as-t16', 'as-t17', 'as-t18', 'as-t19', 'as-t20', 'as-t21', 'as-t22', 'a-level-t23', 'a-level-t24', 'a-level-t25', 'a-level-t26', 'a-level-t27', 'a-level-t28', 'a-level-t29', 'a-level-t30', 'a-level-t31', 'a-level-t32', 'a-level-t33', 'a-level-t34', 'a-level-t35', 'a-level-t36', 'a-level-t37'];
+  const READY = ['ks3-t1', 'ks3-t2', 'ks3-t3', 'ks3-t4', 'ks3-t5', 'ks3-t6', 'ks3-t7', 'ks3-t8', 'igcse-t1', 'igcse-t2', 'igcse-t3', 'igcse-t4', 'igcse-t5', 'igcse-t6', 'igcse-t7', 'igcse-t8', 'igcse-t9', 'igcse-t10', 'igcse-t11', 'igcse-t12', 'as-t1', 'as-t2', 'as-t3', 'as-t4', 'as-t5', 'as-t6', 'as-t7', 'as-t8', 'as-t9', 'as-t10', 'as-t11', 'as-t12', 'as-t13', 'as-t14', 'as-t15', 'as-t16', 'as-t17', 'as-t18', 'as-t19', 'as-t20', 'as-t21', 'as-t22', 'a-level-t23', 'a-level-t24', 'a-level-t25', 'a-level-t26', 'a-level-t27', 'a-level-t28', 'a-level-t29', 'a-level-t30', 'a-level-t31', 'a-level-t32', 'a-level-t33', 'a-level-t34', 'a-level-t35', 'a-level-t36', 'a-level-t37'];
   const W = 960, H = 540, TAU = Math.PI * 2;
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), ez = x => { x = cl(x); return x * x * (3 - 2 * x); }, sg = (u, a, b) => ez((u - a) / (b - a));
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -294,7 +294,7 @@
   function hub(view) {
     document.title = 'Video lessons · Quilio';
     const stages = G().IDX.stages, seen = store.get('qvl.seen', {});
-    view.innerHTML = `<div class="page vl-hub">${crumbs([['', 'Video lessons']])}<header class="page-head"><p class="kicker">Watch · about 30 minutes each</p><h1>Video lessons</h1><p>One long video for every topic. Each starts from the basics and goes all the way to A* depth: definitions to learn word for word, worked calculations, the mistakes examiners see most, and questions to pause and think about. Chapters let you jump straight to the part you need. The short films in each lecture are still there for quick revision.</p></header>
+    view.innerHTML = `<div class="page vl-hub">${crumbs([['', 'Video lessons']])}<header class="page-head"><p class="kicker">Watch · one long video for every topic</p><h1>Video lessons</h1><p>One long video for every topic. Each starts from the basics and goes all the way to A* depth: definitions to learn word for word, worked calculations, the mistakes examiners see most, and questions to pause and think about. Chapters let you jump straight to the part you need. The short films in each lecture are still there for quick revision.</p></header>
       ${stages.map(S => `<section class="ps-stage" style="--hue:var(--${S.id})"><h2>${esc(S.label)}</h2><div class="ps-topics">${S.topics.map(T => READY.includes(T.hash) ? `<a class="panel ps-topic vl-topic" href="#video/${T.hash}"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>🎬 Ready${seen[T.hash] ? ' · watched ' + Math.round(seen[T.hash] * 100) + '%' : ''}</small></a>` : `<div class="panel ps-topic vl-soon"><span class="ps-n">${T.n}</span><b>${esc(T.title)}</b><small>In production · <a href="#${T.hash}">short lectures</a></small></div>`).join('')}</div></section>`).join('')}</div>`;
   }
   async function lesson(view, T) {
@@ -321,6 +321,6 @@
     hub(view);
   }
   window.addEventListener('hashchange', () => { if (current && !/^#video\//.test(location.hash)) { current.stop(); current = null; } });
-  const banner = T => READY.includes(T.hash) ? `<a class="panel vl-banner" href="#video/${T.hash}"><span class="vl-play">▶</span><span><b>Watch the full video lesson</b><small>About 30 minutes, from the basics to A*, with chapters</small></span></a>` : '';
+  const banner = T => READY.includes(T.hash) ? `<a class="panel vl-banner" href="#video/${T.hash}"><span class="vl-play">▶</span><span><b>Watch the full video lesson</b><small>The whole topic from the basics up, with chapters</small></span></a>` : '';
   window.VL = { add, load, page, banner, has: id => READY.includes(id), ready: READY, _prepare: prepare, _cues: cueList, _sig: sig };
 })();

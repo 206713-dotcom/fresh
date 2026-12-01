@@ -332,7 +332,7 @@ test('G7: the flag dialog writes reason and note into ecbiz_question_flags', { s
 
   const dialog = h.body.querySelector('[role="dialog"]') || findByText(h.body, /flag question locally/i);
   assert.ok(dialog, 'clicking Flag must open the flag dialog');
-  assert.match(h.body.innerHTML, /forms\.gle\/6X2CAR1LkSQGRBx68/,
+  assert.match(h.body.innerHTML, /docs\.google\.com\/forms\/d\/e\/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw\/viewform/,
     'the dialog keeps the canonical feedback form link');
   const noteEl = h.body.querySelector('[data-bfb-note], textarea');
   assert.ok(noteEl, 'the dialog must have a note field');
