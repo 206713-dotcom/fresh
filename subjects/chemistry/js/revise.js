@@ -89,8 +89,10 @@
       const r = QDiagram.grade(el, it); ok = r.ok; el.dataset.pts = r.bits.join(''); el.dataset.score = r.score; el.classList.add('dg-locked');
       act.disabled = true; act.textContent = 'Saved ✓'; const rs = $('[data-rv="dreset"]', el); if (rs) rs.remove(); }
     else if (a === 'mark' && it.k === 'q') { const ta = $('textarea', el), txt = ta.value.trim(); if (!txt) { note('Write your answer first.'); return; }
-      const hits = q.p.map(p => GC.hit(GC.norm(txt), p[1])); ok = Math.min(q.k, hits.filter(Boolean).length) === q.k; el.dataset.pts = hits.map(h => h ? 1 : 0).join('');
-      ta.readOnly = true; act.disabled = true; act.textContent = 'Saved ✓'; }
+      const QM = window.QuilioMarker, hits = QM ? QM.instant(q, txt).hits : q.p.map(p => GC.hit(GC.norm(txt), p[1])); ok = Math.min(q.k, hits.filter(Boolean).length) === q.k; el.dataset.pts = hits.map(h => h ? 1 : 0).join('');
+      ta.readOnly = true; act.disabled = true; act.textContent = 'Saved ✓';
+      // homework stays quiet: the local AI (js/ai-marker.js) checks the answer, then it is saved for the teacher
+      if (QM && QM.follow(el, q, txt, hits, { quiet: true, done: r => { act.textContent = 'Saved ✓'; el.dataset.res = r.ok ? '1' : '0'; el.classList.add('is-saved'); el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } })) { act.textContent = 'Saving…'; return; } }
     if (ok === null) return; fb.hidden = true; el.dataset.res = ok ? '1' : '0'; el.classList.add('is-saved');
     el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true }));
   }
@@ -122,8 +124,10 @@
     } else if (a && it.k === 'q') {
       const txt = $('textarea', el).value.trim(), model = `<p style="margin-top:8px"><b>Model answer.</b> ${il(q.a)}</p>`;
       if (a === 'model' || !txt) { show('', `<b>Mark scheme${q.p.length > q.k ? `: any ${q.k} from` : ''}</b><ul class="pts">${q.p.map(p => `<li>${il(p[0])}</li>`).join('')}</ul>${model}`); seen = true; }
-      else { const t = GC.norm(txt), hits = q.p.map(p => GC.hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length); ok = score === q.k;
-        show(ok ? 'ok' : score ? '' : 'no', `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${il(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the model as well.</p>`); if (score > 0) reward(it, 10, 'Written practice marked'); }
+      else { const t = GC.norm(txt), QM = window.QuilioMarker, hits = QM ? QM.instant(q, txt).hits : q.p.map(p => GC.hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length); ok = score === q.k;
+        show(ok ? 'ok' : score ? '' : 'no', `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${il(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the model as well.</p>`); if (score > 0) reward(it, 10, 'Written practice marked');
+        // js/ai-marker.js: who marked it; when the local AI checks the answer, it finishes the card (and tells the page) when done
+        if (QM && QM.follow(el, q, txt, hits, { il, done: r => { if (r.score > 0 && !score) reward(it, 10, 'Written practice marked'); answer(it.src, it.k + it.i, r.ok); el.dataset.res = r.ok ? '1' : '0'; el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true })); } })) return; }
     }
     if (ok !== null) { answer(it.src, it.k + it.i, ok); el.dataset.res = ok ? '1' : '0'; } else if (seen && !el.dataset.res) el.dataset.res = 's';
     if (ok !== null || seen) el.dispatchEvent(new CustomEvent('rv-answer', { bubbles: true }));

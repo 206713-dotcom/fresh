@@ -408,9 +408,12 @@
     if (kind === 'q' && act) {
       const q = rec.q[i], txt = $('textarea', qEl).value.trim(), model = `<p style="margin-top:8px"><b>Model answer.</b> ${inline(q.a)}</p>`;
       if (act.dataset.act === 'model' || !txt) { fb.hidden = false; fb.className = 'fb'; fb.innerHTML = `<b>Mark scheme${q.p.length > q.k ? `: any ${q.k} from` : ''}</b><ul class="pts">${q.p.map(p => `<li>${inline(p[0])}</li>`).join('')}</ul>${model}`; return true; }
-      const t = norm(txt), hits = q.p.map(p => hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length);
+      const t = norm(txt), QM = window.QuilioMarker, hits = QM ? QM.instant(q, txt).hits : q.p.map(p => hit(t, p[1])), score = Math.min(q.k, hits.filter(Boolean).length);   // js/ai-marker.js: key words after its fair-play rules
       if (score > 0) void reward(10, 'Written practice marked');
-      fb.hidden = false; fb.className = 'fb ' + (score === q.k ? 'ok' : score ? '' : 'no'); fb.innerHTML = `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the model as well.</p>`; Snd.tick(score === q.k); return true;
+      fb.hidden = false; fb.className = 'fb ' + (score === q.k ? 'ok' : score ? '' : 'no'); fb.innerHTML = `<b>${score} out of ${q.k}.</b>${q.p.length > q.k ? ` Any ${q.k} of these points score.` : ''}<ul class="pts">${q.p.map((p, k) => `<li class="${hits[k] ? 'hit' : 'miss'}">${inline(p[0])}</li>`).join('')}</ul>${model}<p style="margin-top:6px;color:var(--ink-3);font-size:14px">Marked by looking for key words, so check your answer against the model as well.</p>`; Snd.tick(score === q.k);
+      // the local AI (js/ai-marker.js) says who marked it and, when it is downloaded, checks the points the key words missed
+      if (QM) QM.follow(qEl, q, txt, hits, { il: inline, done: r => { if (r.score > 0 && !score) void reward(10, 'Written practice marked'); if (r.score > score) Snd.tick(r.ok); } });
+      return true;
     }
     return false;
   }
