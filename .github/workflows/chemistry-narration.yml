@@ -39,9 +39,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
-      - run: bash -o pipefail .chem-narration/setup.sh
-      - working-directory: .chem-narration
-        run: node render.mjs "${{ matrix.id }}"
+      - name: Set up and render
+        run: |
+          set -o pipefail
+          { bash -x .chem-narration/setup.sh && cd .chem-narration && node render.mjs "${{ matrix.id }}"; } 2>&1 | tee /tmp/render.log
+      - name: Report the log
+        if: failure()
+        run: echo "::error title=render log::$(tail -n 60 /tmp/render.log | cut -c1-300 | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')"
       - uses: actions/upload-artifact@v4
         with:
           name: audio-${{ matrix.id }}
