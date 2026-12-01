@@ -297,8 +297,8 @@ html.lx-on:root body .start-top > .biz-explore .biz-explore-btn:active {
 }
 
 /* On the homepage the panel is centred in the viewport: the pill sits between
-   the badge and the other pills, so an edge-anchored panel would clip. Fixed
-   positioning also keeps it out of the hero's scroll/layout flow. */
+   the badge and the other pills, so a centered wide panel stays fully on screen.
+   Fixed positioning keeps it out of the hero's scroll/layout flow. */
 .start-top > .biz-explore .biz-explore-panel {
   position: fixed;
   top: 70px; /* adjusted for taller pill */
@@ -306,19 +306,34 @@ html.lx-on:root body .start-top > .biz-explore .biz-explore-btn:active {
   right: auto;
   translate: -50% 0;
   transform: none;
-  width: min(560px, calc(100vw - 32px));
-  max-height: min(70vh, calc(100svh - 84px), 420px);
+  width: min(1180px, 94vw);
+  max-height: min(85vh, calc(100svh - 90px));
+  overflow: visible;
   font-family: var(--display);
 }
-.start-top > .biz-explore .biz-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.start-top > .biz-explore .biz-explore-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .start-top > .biz-explore .biz-explore-head h3 { font-family: var(--display); }
 .start-top > .biz-explore.is-open > .biz-explore-panel:not([hidden]) { animation: biz-ex-hero-in .15s ease both; }
 @keyframes biz-ex-hero-in {
   from { opacity: 0; translate: -50% -6px; }
   to { opacity: 1; translate: -50% 0; }
 }
+
+/* Tablet: 2 columns, panel scrolls if needed */
+@media (max-width: 1024px) {
+  .start-top > .biz-explore .biz-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .start-top > .biz-explore .biz-explore-panel { overflow: auto; }
+}
+
+/* Mobile: 1 column, full width, scrollable */
 @media (max-width: 620px) {
-  .start-top > .biz-explore .biz-explore-panel { top: 64px; max-height: min(70vh, calc(100svh - 68px), 420px); }
+  .start-top > .biz-explore .biz-explore-panel {
+    top: 64px;
+    width: min(1180px, calc(100vw - 24px));
+    max-height: min(80vh, calc(100svh - 80px));
+    overflow: auto;
+  }
+  .start-top > .biz-explore .biz-explore-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
   .start-top > .biz-explore .biz-explore-panel { top: 58px; }
