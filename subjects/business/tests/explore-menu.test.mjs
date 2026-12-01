@@ -234,8 +234,8 @@ const FEATURES = {
         { name: 'Shared notes', desc: 'Works on both sites', icon: '📝',
           hrefs: { workspace: 'Business.html#notes', learn: 'index.html#view=notes' }, sites: ['workspace', 'learn'] },
         { name: 'Feedback', desc: 'Tell us what broke', icon: '💬',
-          hrefs: { workspace: 'https://forms.gle/6X2CAR1LkSQGRBx68',
-            learn: 'https://forms.gle/6X2CAR1LkSQGRBx68' },
+          hrefs: { workspace: 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform',
+            learn: 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform' },
           sites: ['workspace', 'learn'], external: true },
       ],
     },
@@ -349,7 +349,7 @@ test('renders real grouped links from the inventory into every grid', () => {
   assert.ok(grid.querySelector('.biz-explore-text .biz-explore-name'), 'CSS name class is present');
   assert.ok(grid.querySelector('.biz-explore-text .biz-explore-desc'), 'CSS desc class is present');
   const external = h.items(grid).find(n => n.textContent.includes('Feedback'));
-  assert.equal(external.getAttribute('href'), 'https://forms.gle/6X2CAR1LkSQGRBx68');
+  assert.equal(external.getAttribute('href'), 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform');
   assert.equal(external.getAttribute('target'), '_blank');
   assert.equal(external.getAttribute('rel'), 'noopener noreferrer');
   assert.equal(h.panel().hidden, true);
@@ -417,7 +417,7 @@ test('external Feedback links open in a new tab safely on both sites', () => {
     h.api.init();
     h.button().click();
     const link = h.items(h.grid()).find(n => n.textContent.includes('Feedback'));
-    assert.equal(link.getAttribute('href'), 'https://forms.gle/6X2CAR1LkSQGRBx68');
+    assert.equal(link.getAttribute('href'), 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform');
     assert.equal(link.getAttribute('target'), '_blank');
     assert.equal(link.getAttribute('rel'), 'noopener noreferrer');
     assert.equal(link.click(), true, 'the menu does not cancel the external navigation');
