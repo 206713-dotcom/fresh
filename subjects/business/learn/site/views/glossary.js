@@ -234,7 +234,7 @@
           '</header>' +
           '<div class="panel lgf-quizlet">' +
             '<div><p class="kicker">Official Quizlet folder available</p>' +
-              '<p>Study Jayden_TAN53\'s curated Cambridge Business Studies 0264 flashcard sets and spaced ' +
+              '<p>Study curated Cambridge Business Studies 0264 flashcard sets and spaced ' +
               'repetition decks on Quizlet.</p></div>' +
             '<a class="btn small" href="' + QUIZLET_URL + '" target="_blank" rel="noopener noreferrer">Open Quizlet 0264 Folder ↗</a>' +
           '</div>' +

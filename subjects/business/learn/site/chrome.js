@@ -101,7 +101,7 @@
   function footerHtml() {
     /* No header routes to link back to: the footer only exposes on-device
        progress and the privacy notice. */
-    return '<p>EcBiz · IGCSE Business · <strong>Built by Jayden Tan · 11G</strong> · ' +
+    return '<p>EcBiz · IGCSE Business · ' +
       '<a href="#tool/progress">Progress on this device</a> · ' +
       '<a href="../../../privacy.html">Privacy notice</a></p>';
   }

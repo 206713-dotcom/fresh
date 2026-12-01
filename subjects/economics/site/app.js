@@ -215,7 +215,7 @@
         <div class="hm-card panel"><header><h2>Multiple choice</h2></header><div id="hmQ"></div><div class="hm-row"><button type="button" class="chip" data-hm="q">Another question</button><a class="chip" href="#quiz">Quick quiz</a></div></div>
         <div class="hm-card panel"><header><h2>Key term</h2></header><div id="hmTerm"></div><div class="hm-row"><button type="button" class="chip" data-hm="t">Another term</button><a class="chip" href="#terms">All key terms</a></div></div>
       </section>
-      <footer class="hm-foot"><a href="#tool/sources">Sources &amp; coverage</a><a href="../../privacy.html">Privacy notice</a><span>Jeremy Tan (11K)</span></footer>`;
+      <footer class="hm-foot"><a href="#tool/sources">Sources &amp; coverage</a><a href="../../privacy.html">Privacy notice</a></footer>`;
     host.addEventListener('click', e => {
       const lab = e.target.closest('[data-lab]'); if (lab) { homeDiagram(BY[lab.dataset.lab]); return; }
       const example = e.target.closest('[data-example]'); if (example) { homeExample(BY[example.dataset.example]); return; }

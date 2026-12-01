@@ -459,7 +459,6 @@
       </nav>
       <div class="hero">
         <div class="start-top">
-          <span class="made-by">Made by <b>Jayden Tan</b></span>
           <span class="grow" style="flex:1"></span>
           <a class="tool on-sky" href="#practice">Practice</a>
           <a class="tool on-sky" href="#films">Videos</a>
