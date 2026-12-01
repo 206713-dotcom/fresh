@@ -282,7 +282,7 @@
   function vLesson(L) {
     const T = L.sec, k = LESSONS.indexOf(L), prev = LESSONS[k - 1], next = LESSONS[k + 1], l = L.raw; store.set('biz.last', L.id);
     document.title = `${L.title} · EcBiz Business`;
-    const secs = [...l.concepts.map(c => c.lead), L.sheets.length && 'On one page', L.rev.length && 'Key points', L.cmp.length && 'Weigh it up', 'Exam tip', L.syl.length && 'What the syllabus asks'].filter(Boolean);
+    const secs = [...l.concepts.map(c => c.lead), L.sheets.length && 'On one page', L.rev.length && 'Key points', L.cmp.length && 'Weigh it up', 'Word drop', 'Exam tip', L.syl.length && 'What the syllabus asks'].filter(Boolean);
     let n = 0; const H = t => `<h2 id="sec-${++n}" data-secno="${n}"><i>${n}</i><span>${esc(t)}</span></h2>`;
     const isDone = done.has(L.id);
     view.innerHTML = `<div class="lecture biz-lecture" style="${hue(T)}"><aside class="rail side" hidden aria-label="Lessons in this section"><div class="rail-box panel"><h4>Section ${T.n}</h4>${T.lessons.map(x => `<a href="#${x.id}" class="${x === L ? 'is-on' : ''}${done.has(x.id) ? ' is-done' : ''}"><b>${x.num}</b><span>${esc(x.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Section overview</a><a href="#business" style="grid-template-columns:1fr">All sections</a></div></aside>
@@ -295,6 +295,7 @@
         ${L.sheets.length ? `${H('On one page')}<div class="sheets">${L.sheets.map(b => window.Sheets.block(b, L.num)).join('')}</div>` : ''}
         ${L.rev.length ? `${H('Key points')}${L.rev.map(r => `<p class="sub-codes">${esc(r.topic)} · ${esc(r.title)}</p><div class="kp-grid">${r.points.map((p, i) => `<div class="kp"><b>${i + 1}</b><span>${esc(p)}</span></div>`).join('')}</div>`).join('')}` : ''}
         ${L.cmp.length ? `${H('Weigh it up')}<p>Exam answers that analyse and evaluate need both sides. Open any method to see its purpose, advantages and disadvantages.</p><div class="cmp-list">${L.cmp.map(cmpHtml).join('')}</div>` : ''}
+        <div id="word-drop-container"></div>
         ${H('Exam tip')}<div class="call exam"><span class="lbl">Exam tip</span>${esc(l.examTip)}</div>
         ${L.syl.length ? `${H('What the syllabus asks')}<p>Every point Cambridge lists for this lesson. Tick each one when you can explain it without notes.</p><div class="syl">${sylHtml(L)}</div>` : ''}
       </div>
@@ -313,8 +314,11 @@
     Promise.all([loadSection(T.n)]).then(([Q]) => { if (!CUR || CUR.L !== L) return; CUR.qs = seeded(mFilter(Q).filter(q => L.mcqCodes.includes(q.code)), hashNum(L.id)); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
     if (window.BizLessonExtras) {
-      const stopLE = window.BizLessonExtras.mount(view, { mode: 'lesson', lesson: L.raw, lessonId: L.id });
-      if (typeof stopLE === 'function') cleanups.push(stopLE);
+      const container = $('#word-drop-container');
+      if (container) {
+        const stopLE = window.BizLessonExtras.mount(container, { mode: 'lesson', lesson: L.raw, lessonId: L.id });
+        if (typeof stopLE === 'function') cleanups.push(stopLE);
+      }
     }
     if (window.BizCommandCoach) {
       const stopCC = window.BizCommandCoach.mount(view, { scope: 'lessons' });
