@@ -300,7 +300,7 @@ function runRule(it,r,dt){
   applyRx(it,r,x,E);return true;}
 function applyRx(it,r,x,E){const M0=contentsMass(it);let gas=0;
   for(const q in r.r)take(it,q,r.r[q]*x,{strong:r.strong?.includes(q),solid:r.solid?.includes(q)});
-  it.state.made=it.state.made||{};for(const q in r.p||{}){const C=CHEM[q],n=r.p[q]*x;it.state.made[q]=1;if(C&&C.st==='g'){evolve(it,q,n);gas+=n*gasM(q);}else give(it,q,n);}
+  it.state.made=it.state.made||{};for(const q in r.p||{}){const C=CHEM[q],n=r.p[q]*x;it.state.made[q]=1;if(C&&C.st==='g'){if(it.state.cond?.on){const e=it.contents.find(z=>z.c===q);if(e)e.a+=n;else it.contents.push({c:q,a:n});it.state.fizz=now()+900;}else{evolve(it,q,n);gas+=n*gasM(q);}}else give(it,q,n);}
   if(r.dh)addHeat(it,-r.dh*1000*x);
   const M1=contentsMass(it),L=loose(it);L.m=(L.m||0)+(M0-gas+(r.dm||0)*x-M1);
   const o=typeof r.obs==='function'?r.obs(E,x):r.obs,q=typeof r.eq==='function'?r.eq(E,x):r.eq;
@@ -335,7 +335,7 @@ R({id:'acid-ag2o',r:{ag2o:1,H:2},p:{Ag:2}});
 [['mg',0.0002,-467,'Mg2'],['zn',0.00004,-153,'Zn2'],['fe',0.00001,-89,'Fe2'],['al',0.00004,-530,'Al3'],['ca',0.0015,-543,'Ca2'],['sr',0.002,-545,'Sr2'],['ba',0.003,-540,'Ba2']]
 .forEach(([id,k,dh,ion])=>{const z=ion==='Al3'?3:2;R({id:'acid-'+id,r:{[id]:1,H:z},p:{[ion]:1,h2:z/2},dh,rate:E=>k*SA(E.n(id))*hEff(E)*Tf(E)*20,
   obs:E=>'Fizzing: hydrogen is given off'+(E.T>35?' and the mixture gets warm':'')+'. The metal slowly disappears.'});});
-R({id:'cu-acid',note:'No reaction: copper is below hydrogen in the reactivity series.',when:E=>has(E.it,'cu')&&E.n('H')>1e-5});
+R({id:'cu-acid',note:'No reaction: copper is below hydrogen in the reactivity series.',when:E=>has(E.it,'cu')&&E.n('H')>1e-5&&E.n('NO3')<1e-6&&!has(E.it,'hno3conc')});
 [['na',0.0006,-184,'Na',1,'Sodium floats, fizzes, melts into a silvery ball and whizzes around. The solution is now alkaline (NaOH).'],
  ['k',0.002,-196,'K',1,'Potassium reacts violently: the hydrogen catches fire with a lilac flame.'],['li',0.0002,-222,'Li',1,'Lithium floats and fizzes steadily.'],
  ['ca',0.00012,-414,'Ca2',2,'Calcium sinks and fizzes steadily; the water turns cloudy (calcium hydroxide).'],['sr',0.0002,-420,'Sr2',2,'Strontium fizzes quickly.'],['ba',0.0004,-430,'Ba2',2,'Barium fizzes vigorously.'],
@@ -802,18 +802,19 @@ function tick(){const t=now(),dt=Math.min(1,(t-lastTick)/1000)*speed;lastTick=t;
     if(c.type==='spirit'&&c.state.lit){const f=spiritFuel(c);if(!f){c.state.lit=false;note(c,'The burner goes out: no fuel left.');dirty=true;}else{f.a=Math.max(0,f.a-0.016*dt/(CHEM[f.c].dens||0.79));dirty=true;}}
     if(!isContainer(c))continue;
     const key0=JSON.stringify(c.contents||[]),T0=c.state.temp??RT,vis0=(c.state.fizz>t)||(c.state.boil>t);
-    if(!c.contents?.length){if(Math.abs(T0-RT)>0.05){c.state.temp=T0+(RT-T0)*(1-Math.exp(-dt/30));dirty=true;}continue;}
+    if(!c.contents?.length){const Tg=c.state.cond?.on?c.state.cond.T:RT;if(Math.abs(T0-Tg)>0.05){c.state.temp=T0+(Tg-T0)*(1-Math.exp(-dt/(c.state.cond?.on?4:30)));dirty=true;}continue;}
     const A=analyse(c);
     if(A.Vaq>0)c.contents.forEach(e=>{const h=DHSOL[e.c],C=CHEM[e.c];if(h==null||!C.sol)return;const mol=e.a/C.M,dq=mol-(e.dq||0);if(Math.abs(dq)>1e-9){addHeat(c,-h*1000*dq);e.dq=mol;}});
     const ca=c.contents.find(e=>e.c==='h2so4conc');if(ca&&waterVol(c)>0.5){const mol=ca.a/1000*18,dq=mol-(ca.dq||0);if(dq>1e-9){addHeat(c,30000*dq);ca.dq=mol;if(dq>0.002)note(c,'The mixture gets very hot as the concentrated acid mixes with water.');}}
     const H=heatSources(c),Cp=heatCap(c),hasLiq=analyse(c).V>0;let T=c.state.temp??RT;
-    if(H.bath!=null)T+=(H.bath-T)*(1-Math.exp(-dt/(hasLiq?28:15)));
+    if(c.state.cond?.on)T+=(c.state.cond.T-T)*(1-Math.exp(-dt/2.5));
+    else if(H.bath!=null)T+=(H.bath-T)*(1-Math.exp(-dt/(hasLiq?28:15)));
     else if(H.P>0){if(hasLiq){T+=(H.P-(LOSSK[c.type]??0.45)*(T-RT))*dt/Cp;if(H.elec&&T>H.max)T=Math.max(H.max,T-0.5*dt);}else T+=(Math.max(RT,H.max)-T)*(1-Math.exp(-dt/7));
       if(H.flame&&c.contents.some(e=>CHEM[e.c]?.st==='l'&&CHEM[e.c].haz?.includes('F')&&e.a>0.5))note(c,'Careful: a flammable liquid near a naked flame. Use a water bath, hot plate or heating mantle.');}
     else{const k=(LOSSK[c.type]??0.45)*(c.state.lid?0.5:1);T+=hasLiq?-k*(T-RT)*dt/Cp:(RT-T)*(1-Math.exp(-dt/40));}
     c.state.temp=T;
     const bi=boilInfo(c);
-    if(bi&&T>bi.bp){const excess=(T-bi.bp)*heatCap(c);c.state.temp=bi.bp;c.state.boil=t+1500;const route=vapourRoute(c),g=excess/(bi.C.st==='l'&&bi.e.c!=='water'?850:2260);
+    if(bi&&T>bi.bp&&!c.state.cond?.on){const excess=(T-bi.bp)*heatCap(c);c.state.temp=bi.bp;c.state.boil=t+1500;const route=vapourRoute(c),g=excess/(bi.C.st==='l'&&bi.e.c!=='water'?850:2260);
       if(route.mode==='reflux'){if(!c.state.noted?.reflux){(c.state.noted=c.state.noted||{}).reflux=1;note(c,'Heating under reflux: the vapour condenses and drips back, so nothing escapes.');}}
       else if(route.mode==='sealed')popBung(c,route.k);
       else{evaporate(c,g,bi,route.dest||null);if(route.dest&&!c.state.noted?.dist){(c.state.noted=c.state.noted||{}).dist=1;note(c,`Distilling: ${bi.C.n.toLowerCase()} boils at ${bi.bp} °C and condenses into ${nameOf(route.dest)}.`);}
@@ -842,9 +843,8 @@ svg.addEventListener('pointerup',()=>{const d=downInfo;downInfo=null;if(!d)retur
   const st=document.createElement('style');st.textContent=`.bub{transform-box:fill-box;animation:bub 1.1s linear infinite}@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-26px);opacity:0}}
   .steam path{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.5;stroke-linecap:round;animation:stm 1.6s ease-in-out infinite alternate}@keyframes stm{from{opacity:.15}to{opacity:.6}}
   @media (prefers-reduced-motion:reduce){.bub,.steam path{animation:none}}`;document.head.appendChild(st);}
-window.LabX={ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
+window.LabX={cleanup,ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
 
 }catch(e){console.error('Lab extension failed',e);}
 
-/* ===================== BOOT (moved here so the extension loads first) ===================== */
-window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+/* BOOT moved to boot.js so every extension (exp, cond, fx) is loaded first */
