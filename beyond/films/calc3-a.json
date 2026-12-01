@@ -1,0 +1,3021 @@
+{
+ "part": "calc3-a",
+ "films": [
+  {
+   "lecture": "c3-1-1",
+   "title": "Three-dimensional coordinates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Three-dimensional coordinates",
+     "sub": "Naming every point of space",
+     "say": "Calculus in several variables happens in space. Our first job is to give every point of space an address made of three numbers, and then turn geometry into equations."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Three perpendicular axes through the origin $O$",
+      "Right-handed: curl $x$ towards $y$, the thumb gives $z$",
+      "Coordinate planes $z=0$, $x=0$, $y=0$",
+      "Eight octants, sorted by the signs of $x,y,z$"
+     ],
+     "say": "Three perpendicular axes meet at the origin. Curl your right hand from the x-axis to the y-axis and your thumb points along z. The three coordinate planes cut space into eight octants."
+    },
+    {
+     "kind": "space",
+     "x": "3*t",
+     "y": "-4*t",
+     "z": "12*t",
+     "t": [
+      0,
+      1
+     ],
+     "say": "This straight segment runs from the origin out to the point three, minus four, twelve. The point is reached by moving three along x, minus four along y and twelve up the z-axis."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert P_1A\\rvert^2=(x_2-x_1)^2+(y_2-y_1)^2",
+      "\\lvert AP_2\\rvert^2=(z_2-z_1)^2",
+      "\\lvert P_1P_2\\rvert^2=(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2"
+     ],
+     "say": "Pythagoras twice gives the distance. First across the horizontal floor of the box, then straight up the vertical edge. The two legs are perpendicular, so their squares add to the square of the diagonal."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sqrt{3^2+(-4)^2+12^2}=\\sqrt{169}=13",
+      "\\text{to the } z\\text{-axis: } \\sqrt{3^2+(-4)^2}=5",
+      "\\text{to the } xy\\text{-plane: } \\lvert 12\\rvert=12"
+     ],
+     "say": "For the point three, minus four, twelve, the distance from the origin is thirteen. Its distance to the z-axis ignores z and is five, and its height above the floor is twelve."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x^2+y^2+z^2-6x+4y-2z-2=0",
+      "(x-3)^2+(y+2)^2+(z-1)^2=2+9+4+1",
+      "(x-3)^2+(y+2)^2+(z-1)^2=16"
+     ],
+     "say": "A sphere is all points at one distance from a centre. To recognise one, complete the square in each variable. This equation is the sphere with centre three, minus two, one and radius four."
+    },
+    {
+     "kind": "surface",
+     "fn": "1 + sqrt(16 - (x-3)^2 - (y+2)^2)",
+     "x": [
+      -1,
+      7
+     ],
+     "y": [
+      -6,
+      2
+     ],
+     "z": [
+      0,
+      6
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "Here is the upper half of that sphere, drawn as a surface over the floor. Its horizontal slices are circles, shrinking to a single point at the top, height five."
+    },
+    {
+     "kind": "space",
+     "x": "3 + sqrt(15)*cos(t)",
+     "y": "-2 + sqrt(15)*sin(t)",
+     "z": "0",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "Setting z equal to zero cuts the sphere along the floor. What remains is a circle of radius root fifteen, centred directly below the centre of the sphere."
+    },
+    {
+     "kind": "contour",
+     "fn": "sqrt(x^2 + y^2)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "levels": 6,
+     "say": "The distance to the z-axis depends only on x and y. Its level curves in the plane are circles about the origin, and in space each circle sweeps up and down into a cylinder."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(x-1)^2+y^2+(z-2)^2=(x-3)^2+(y-4)^2+(z+2)^2",
+      "4x+8y-8z=24",
+      "x+2y-2z=6"
+     ],
+     "say": "Points equidistant from one, zero, two and three, four, minus two: square both distances and the squares of x, y and z cancel, leaving a single linear equation."
+    },
+    {
+     "kind": "surface",
+     "fn": "(x + 2*y - 6)/2",
+     "x": [
+      -2,
+      6
+     ],
+     "y": [
+      -2,
+      6
+     ],
+     "show": [
+      "point 2 2"
+     ],
+     "say": "That equation is a flat plane, shown here as z equals x plus two y minus six, all over two. The marked point is the midpoint two, two, zero, which lies on it."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "In the plane",
+      "items": [
+       "$x=2$ is a line",
+       "$x^2+y^2=1$ is a circle",
+       "equidistant points: a line"
+      ]
+     },
+     "right": {
+      "title": "In space",
+      "items": [
+       "$x=2$ is a plane",
+       "$x^2+y^2=1$ is a cylinder",
+       "equidistant points: a plane"
+      ]
+     },
+     "say": "The same equation means more in space. A missing variable is free, so a line becomes a plane, a circle becomes a cylinder, and a perpendicular bisector becomes a plane."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw right-handed axes",
+      "Distance: Pythagoras twice",
+      "Complete the square to find a sphere",
+      "Read free variables as sweeping",
+      "Square distances to compare them"
+     ],
+     "say": "The toolkit: right-handed axes, the distance formula from Pythagoras twice, completing the square for spheres, reading missing variables as sweeping, and squaring distances to compare them."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-1-2",
+   "title": "Vectors",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Vectors",
+     "sub": "Displacements you can add and stretch",
+     "say": "A vector says how far to move and in which direction, but not where to start. Writing it in components turns geometry with arrows into simple arithmetic."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Equivalent arrows: same length, same direction",
+      "Components: head minus tail",
+      "Position vector of $P$: the arrow from $O$ to $P$",
+      "$\\overrightarrow{PQ}=\\mathbf q-\\mathbf p$"
+     ],
+     "say": "Arrows with the same length and direction are the same vector. Its components are head minus tail, so the vector from P to Q is q minus p."
+    },
+    {
+     "kind": "space",
+     "x": "2 + 3*t",
+     "y": "-1 + 4*t",
+     "z": "3 - 12*t",
+     "t": [
+      0,
+      1
+     ],
+     "say": "This segment runs from P, two, minus one, three, to Q, five, three, minus twelve. The dot marks Q, the head of the arrow from P."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\overrightarrow{PQ}=\\langle 5-2,\\ 3+1,\\ -9-3\\rangle=\\langle 3,4,-12\\rangle",
+      "\\lvert\\overrightarrow{PQ}\\rvert=\\sqrt{9+16+144}=13",
+      "\\hat{\\mathbf u}=\\left\\langle \\tfrac{3}{13},\\tfrac{4}{13},-\\tfrac{12}{13}\\right\\rangle"
+     ],
+     "say": "Head minus tail gives three, four, minus twelve. Its length is the square root of one hundred and sixty nine, which is thirteen, and dividing by thirteen gives the unit vector."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Geometry",
+      "items": [
+       "triangle law: nose to tail",
+       "parallelogram law: common tail",
+       "$c\\mathbf v$: stretch by $\\lvert c\\rvert$, flip if $c<0$"
+      ]
+     },
+     "right": {
+      "title": "Components",
+      "items": [
+       "$\\mathbf u+\\mathbf v=\\langle u_1+v_1,u_2+v_2,u_3+v_3\\rangle$",
+       "the same sum either way round",
+       "$c\\mathbf v=\\langle cv_1,cv_2,cv_3\\rangle$"
+      ]
+     },
+     "say": "On the left, the pictures: add nose to tail or along a parallelogram, and stretch by a scalar. On the right, the same operations done component by component."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert c\\mathbf v\\rvert=\\sqrt{c^2v_1^2+c^2v_2^2+c^2v_3^2}=\\lvert c\\rvert\\,\\lvert\\mathbf v\\rvert",
+      "\\lvert\\langle3,0,0\\rangle+\\langle0,4,0\\rangle\\rvert=5\\neq 3+4"
+     ],
+     "say": "Scaling a vector by c multiplies its length by the absolute value of c. But lengths do not add: three plus four would be seven, while the sum has length five."
+    },
+    {
+     "kind": "surface",
+     "fn": "x + 2*y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "point 1 1"
+     ],
+     "say": "Every combination of u, one, zero, one, and v, zero, one, two, lies on this plane, z equals x plus two y. The marked point is u plus v, which is one, one, three."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\overrightarrow{AP}=\\tfrac{m}{m+n}(\\mathbf b-\\mathbf a)",
+      "\\mathbf p=\\mathbf a+\\tfrac{m}{m+n}(\\mathbf b-\\mathbf a)",
+      "\\mathbf p=\\dfrac{n\\mathbf a+m\\mathbf b}{m+n}"
+     ],
+     "say": "To divide a segment in the ratio m to n, walk the fraction m over m plus n of the way from A to B. Tidying up gives the section formula."
+    },
+    {
+     "kind": "space",
+     "x": "1",
+     "y": "3*t",
+     "z": "2",
+     "t": [
+      0,
+      0.6667
+     ],
+     "say": "In the triangle with vertices one, zero, two, then three, four, zero, then minus one, two, four, this median starts at A and stops two thirds of the way along, at the centroid one, two, two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf m_A=\\tfrac12(\\mathbf b+\\mathbf c)",
+      "\\dfrac{1\\cdot\\mathbf a+2\\,\\mathbf m_A}{3}=\\dfrac{\\mathbf a+\\mathbf b+\\mathbf c}{3}",
+      "\\text{symmetric in }\\mathbf a,\\mathbf b,\\mathbf c"
+     ],
+     "say": "Two thirds of the way along the median from A is a plus b plus c, over three. That is symmetric in the vertices, so all three medians meet there."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf R=\\langle2,-3,5\\rangle+\\langle-4,1,2\\rangle+\\langle1,6,-1\\rangle",
+      "\\mathbf R=\\langle-1,4,6\\rangle",
+      "\\lvert\\mathbf R\\rvert=\\sqrt{53}\\approx7.28"
+     ],
+     "say": "Forces on one particle add as vectors. These three forces have resultant minus one, four, six, of magnitude root fifty three, about seven point two eight newtons."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{ground}=\\text{air}+\\text{wind}",
+      "\\langle a+40,\\ b\\rangle=\\langle0,\\ b\\rangle\\Rightarrow a=-40",
+      "b=\\sqrt{200^2-40^2}\\approx195.96"
+     ],
+     "say": "Velocities add too. To fly due north at two hundred through a forty kilometre per hour west wind, the pilot aims forty west, and the ground speed is about one hundred and ninety six."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Head minus tail for components",
+      "Add and scale component by component",
+      "Normalise: divide by the length",
+      "Locate points with the section formula",
+      "Reduce geometry to vector identities"
+     ],
+     "say": "The toolkit: head minus tail, componentwise arithmetic, normalising by the length, the section formula for points, and proofs that become identities between vectors."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-1-3",
+   "title": "The dot product and projections",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The dot product",
+     "sub": "One number that measures agreement",
+     "say": "The dot product multiplies two vectors and returns a single number. It is large when they point together, zero when they are perpendicular, and negative when they oppose."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf u\\cdot\\mathbf v=u_1v_1+u_2v_2+u_3v_3",
+      "\\langle1,2,2\\rangle\\cdot\\langle2,-1,2\\rangle=2-2+4=4",
+      "\\mathbf v\\cdot\\mathbf v=\\lvert\\mathbf v\\rvert^2"
+     ],
+     "say": "Multiply matching components and add. For one, two, two and two, minus one, two, that gives four. Dotting a vector with itself gives its squared length."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert\\mathbf u-\\mathbf v\\rvert^2=\\lvert\\mathbf u\\rvert^2+\\lvert\\mathbf v\\rvert^2-2\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\cos\\theta",
+      "\\lvert\\mathbf u-\\mathbf v\\rvert^2=\\lvert\\mathbf u\\rvert^2+\\lvert\\mathbf v\\rvert^2-2\\,\\mathbf u\\cdot\\mathbf v",
+      "\\mathbf u\\cdot\\mathbf v=\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\cos\\theta"
+     ],
+     "say": "The law of cosines gives the first line, and expanding the dot product gives the second. Comparing them, the dot product equals the two lengths times the cosine of the angle."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\langle2,2,-1\\rangle\\cdot\\langle1,0,1\\rangle=1",
+      "\\cos\\theta=\\dfrac{1}{3\\sqrt2}\\approx0.2357",
+      "\\theta\\approx76.37^\\circ"
+     ],
+     "say": "For two, two, minus one and one, zero, one, the dot product is one and the lengths are three and root two. The angle is about seventy six point four degrees."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\mathbf u\\cdot\\mathbf v>0$: acute angle",
+      "$\\mathbf u\\cdot\\mathbf v=0$: perpendicular",
+      "$\\mathbf u\\cdot\\mathbf v<0$: obtuse angle"
+     ],
+     "say": "Because lengths are positive, the sign of the dot product decides the angle: positive means acute, zero means perpendicular, and negative means obtuse."
+    },
+    {
+     "kind": "graph",
+     "fn": "9 + 8*x + 9*x^2",
+     "x": [
+      -2,
+      1.5
+     ],
+     "y": [
+      -2,
+      30
+     ],
+     "show": [
+      "point -0.4444"
+     ],
+     "say": "For u equal to one, two, two and v equal to two, minus one, two, the squared length of u plus t v is this parabola. Its marked lowest point, at t equals minus four ninths, is still above zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert\\mathbf u+t\\mathbf v\\rvert^2=\\lvert\\mathbf v\\rvert^2t^2+2(\\mathbf u\\cdot\\mathbf v)t+\\lvert\\mathbf u\\rvert^2\\ge0",
+      "4(\\mathbf u\\cdot\\mathbf v)^2-4\\lvert\\mathbf u\\rvert^2\\lvert\\mathbf v\\rvert^2\\le0",
+      "\\lvert\\mathbf u\\cdot\\mathbf v\\rvert\\le\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert"
+     ],
+     "say": "A quadratic in t that is never negative has discriminant at most zero. That single fact is the Cauchy Schwarz inequality, with no pictures needed."
+    },
+    {
+     "kind": "space",
+     "x": "7*t/3",
+     "y": "14*t/3",
+     "z": "14*t/3",
+     "t": [
+      0,
+      1
+     ],
+     "say": "Projecting three, four, five onto the direction one, two, two gives seven thirds of that vector. This segment runs from the origin to its tip, seven thirds, fourteen thirds, fourteen thirds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf v_\\parallel=\\tfrac{21}{9}\\langle1,2,2\\rangle=\\left\\langle\\tfrac73,\\tfrac{14}3,\\tfrac{14}3\\right\\rangle",
+      "\\mathbf v_\\perp=\\langle3,4,5\\rangle-\\mathbf v_\\parallel=\\left\\langle\\tfrac23,-\\tfrac23,\\tfrac13\\right\\rangle",
+      "\\mathbf u\\cdot\\mathbf v_\\perp=0"
+     ],
+     "say": "What is left over, two thirds, minus two thirds, one third, is perpendicular to one, two, two. Every vector splits uniquely into a part along u and a part across it."
+    },
+    {
+     "kind": "surface",
+     "fn": "-(x + 2*y)/2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "point 0.6667 -0.6667"
+     ],
+     "say": "All vectors perpendicular to one, two, two form this plane through the origin, x plus two y plus two z equals zero. The marked point is the perpendicular part, two thirds, minus two thirds, one third."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W=\\mathbf F\\cdot\\mathbf D=\\lvert\\mathbf F\\rvert\\lvert\\mathbf D\\rvert\\cos\\theta",
+      "W=50\\cdot20\\cos30^\\circ\\approx866\\ \\text{J}"
+     ],
+     "say": "Only the part of a force along the motion does work. A fifty newton pull at thirty degrees, dragging a crate twenty metres, does about eight hundred and sixty six joules."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\overrightarrow{AP}=\\langle2,1,2\\rangle,\\quad\\overrightarrow{AP}\\cdot\\mathbf u=8",
+      "d^2=9-\\tfrac{64}{9}=\\tfrac{17}{9}",
+      "d=\\tfrac{\\sqrt{17}}{3}\\approx1.374"
+     ],
+     "say": "The distance from a point to a line is the length of the perpendicular part. Here the squared distance is nine minus sixty four ninths, so the distance is root seventeen over three."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Dot product: multiply components and add",
+      "Angle: divide by the two lengths",
+      "Perpendicular means dot product zero",
+      "Project: divide by the squared length",
+      "Perpendicular part gives distances"
+     ],
+     "say": "The toolkit: multiply and add, divide by lengths for the angle, test perpendicularity with a zero dot product, project, and use the perpendicular part for distances."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-1-4",
+   "title": "Determinants and the cross product",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Determinants and the cross product",
+     "sub": "Signed area, signed volume, perpendicular vectors",
+     "say": "A determinant measures signed area in the plane and signed volume in space. The cross product uses one to build a vector perpendicular to two others."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}=ad-bc=\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\sin(\\beta-\\alpha)",
+      "\\begin{vmatrix}3&1\\\\1&2\\end{vmatrix}=6-1=5"
+     ],
+     "say": "In polar form the determinant is the two lengths times the sine of the angle from u to v. For three, one and one, two it is five, a positive, anticlockwise area."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\begin{vmatrix}2&1&3\\\\1&0&-1\\\\4&2&5\\end{vmatrix}=2(0+2)-1(5+4)+3(2-0)",
+      "=4-9+6=1"
+     ],
+     "say": "A three by three determinant expands along the first row, with signs plus, minus, plus. Here the three pieces are four, minus nine and six, which add to one."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Swap two rows: the sign changes",
+      "Linear in each row",
+      "Two equal rows: zero",
+      "Add a multiple of one row to another: no change"
+     ],
+     "say": "Four rules do most of the work. Swapping rows flips the sign, each row enters linearly, equal rows give zero, and adding a multiple of one row to another changes nothing."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf u\\times\\mathbf v=\\begin{vmatrix}\\mathbf i&\\mathbf j&\\mathbf k\\\\2&-1&3\\\\1&4&-2\\end{vmatrix}",
+      "=\\langle 2-12,\\ 3+4,\\ 8+1\\rangle=\\langle-10,7,9\\rangle",
+      "\\mathbf u\\cdot\\langle-10,7,9\\rangle=0,\\quad \\mathbf v\\cdot\\langle-10,7,9\\rangle=0"
+     ],
+     "say": "Put i, j and k in the top row and expand. For two, minus one, three and one, four, minus two, the cross product is minus ten, seven, nine, and both dot products are zero."
+    },
+    {
+     "kind": "surface",
+     "fn": "(10*x - 7*y)/9",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "point 2 -1"
+     ],
+     "say": "The vectors u and v span this plane through the origin, z equals ten x minus seven y, all over nine. The marked point is the tip of u, at two, minus one, three."
+    },
+    {
+     "kind": "space",
+     "x": "-10*t",
+     "y": "7*t",
+     "z": "9*t",
+     "t": [
+      0,
+      1
+     ],
+     "say": "This segment runs from the origin to minus ten, seven, nine, the cross product. It is perpendicular to every vector in the plane we just saw."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert\\mathbf u\\times\\mathbf v\\rvert^2=\\lvert\\mathbf u\\rvert^2\\lvert\\mathbf v\\rvert^2-(\\mathbf u\\cdot\\mathbf v)^2",
+      "100+49+81=14\\cdot21-(-8)^2=230",
+      "\\lvert\\mathbf u\\times\\mathbf v\\rvert=\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\sin\\theta"
+     ],
+     "say": "Lagrange's identity: the squared length of the cross product is the product of squared lengths minus the squared dot product. Both sides give two hundred and thirty here."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Dot product",
+      "items": [
+       "a scalar",
+       "$\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\cos\\theta$",
+       "zero when perpendicular",
+       "commutative"
+      ]
+     },
+     "right": {
+      "title": "Cross product",
+      "items": [
+       "a vector",
+       "length $\\lvert\\mathbf u\\rvert\\lvert\\mathbf v\\rvert\\sin\\theta$",
+       "zero when parallel",
+       "anticommutative"
+      ]
+     },
+     "say": "The dot product is a number with cosine, vanishing for perpendicular vectors. The cross product is a vector with sine in its length, vanishing for parallel vectors, and it changes sign when the order is swapped."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\det\\begin{pmatrix}1&2&0\\\\0&1&1\\\\2&k&1\\end{pmatrix}=1(1-k)-2(0-2)=5-k",
+      "k=0:\\ \\text{volume } 5",
+      "k=5:\\ \\text{coplanar}"
+     ],
+     "say": "The triple product is a determinant and its size is a volume. These three vectors span a box of volume five when k is zero, and they become coplanar when k is five."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\boldsymbol\\tau=\\langle0.3,0,0\\rangle\\times\\langle0,40,-30\\rangle=\\langle0,9,12\\rangle",
+      "\\lvert\\boldsymbol\\tau\\rvert=15\\ \\text{N m}"
+     ],
+     "say": "Torque is position cross force. The force zero, forty, minus thirty newtons at the end of a thirty centimetre wrench gives torque zero, nine, twelve, of size fifteen newton metres."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(\\mathbf i\\times\\mathbf i)\\times\\mathbf j=\\mathbf 0",
+      "\\mathbf i\\times(\\mathbf i\\times\\mathbf j)=\\mathbf i\\times\\mathbf k=-\\mathbf j"
+     ],
+     "say": "Brackets matter. The cross product of i with itself is zero, but i crossed with k is minus j, so the cross product is not associative."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Expand determinants along a row",
+      "Cross product: symbolic determinant",
+      "Check by dotting with both factors",
+      "Area: half the length for a triangle",
+      "Volume: the triple product"
+     ],
+     "say": "The toolkit: expand determinants with alternating signs, build the cross product from the symbolic determinant, check with two dot products, then read off areas and volumes."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-1-5",
+   "title": "Lines and planes",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Lines and planes",
+     "sub": "A point and a direction, a point and a normal",
+     "say": "A line in space is a point and a direction. A plane is a point and a normal vector. Dot and cross products then answer every question about how they meet."
+    },
+    {
+     "kind": "space",
+     "x": "1 + 3*t",
+     "y": "-2 + 2*t",
+     "z": "3 - t",
+     "t": [
+      0,
+      3
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "say": "This is the line through A, one, minus two, three, with direction three, two, minus one, the arrow drawn at A. At t equals three it reaches the floor at ten, four, zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r=\\langle1,-2,3\\rangle+t\\langle3,2,-1\\rangle",
+      "x=1+3t,\\quad y=-2+2t,\\quad z=3-t",
+      "\\frac{x-1}{3}=\\frac{y+2}{2}=\\frac{z-3}{-1}"
+     ],
+     "say": "The same line in three forms: vector, parametric, and symmetric. The symmetric form is really two equations, so a line is where two planes meet."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Meet: $L_1$ and $L_2$",
+      "items": [
+       "$1+t=2+s$, $1-t=s$",
+       "$t=1$, $s=0$",
+       "third equation $2=2$ holds",
+       "common point $(2,0,2)$"
+      ]
+     },
+     "right": {
+      "title": "Skew: $L_1$ and $L_3$",
+      "items": [
+       "same first two equations",
+       "$t=1$, $s=0$",
+       "third equation $2=3$ fails",
+       "no common point"
+      ]
+     },
+     "say": "Give each line its own parameter. Solve two equations and test the third: if it holds, the lines meet; if it fails and the lines are not parallel, they are skew."
+    },
+    {
+     "kind": "surface",
+     "fn": "(8 - 5*x + y)/3",
+     "x": [
+      -2,
+      3
+     ],
+     "y": [
+      -2,
+      3
+     ],
+     "show": [
+      "point 1 0"
+     ],
+     "say": "The plane five x minus y plus three z equals eight, through three given points. Its normal is five, minus one, three, and the marked point is A, one, zero, one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf n=\\overrightarrow{AB}\\times\\overrightarrow{AC}=\\langle1,2,-1\\rangle\\times\\langle-1,1,2\\rangle=\\langle5,-1,3\\rangle",
+      "5(x-1)-y+3(z-1)=0",
+      "5x-y+3z=8"
+     ],
+     "say": "For a plane through three points, cross two edge vectors to get a normal, then use the point normal form. Here the plane is five x minus y plus three z equals eight."
+    },
+    {
+     "kind": "space",
+     "x": "2 + t",
+     "y": "1 + 2*t",
+     "z": "3*t",
+     "t": [
+      0,
+      2
+     ],
+     "say": "This segment starts at two, one, zero and follows the direction one, two, three. It stops at t equals two, at four, five, six, where the line meets a plane."
+    },
+    {
+     "kind": "surface",
+     "fn": "9 - 2*x + y",
+     "x": [
+      1,
+      6
+     ],
+     "y": [
+      2,
+      7
+     ],
+     "show": [
+      "point 4 5"
+     ],
+     "say": "That plane is two x minus y plus z equals nine. The marked point four, five, six is where the line pierces it, found by substituting the line into the equation."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf v=\\langle1,1,1\\rangle\\times\\langle1,-1,2\\rangle=\\langle3,-1,-2\\rangle",
+      "z=0:\\ x+y=1,\\ x-y=3\\ \\Rightarrow\\ (2,-1,0)",
+      "\\mathbf r=\\langle2,-1,0\\rangle+t\\langle3,-1,-2\\rangle"
+     ],
+     "say": "Two planes meet in a line whose direction is the cross product of the normals. Setting z equal to zero gives the point two, minus one, zero on both planes."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "D=\\dfrac{\\lvert\\mathbf n\\cdot(\\mathbf r_1-\\mathbf r_0)\\rvert}{\\lvert\\mathbf n\\rvert}=\\dfrac{\\lvert ax_1+by_1+cz_1-d\\rvert}{\\sqrt{a^2+b^2+c^2}}",
+      "P(3,-1,4),\\ 2x-2y+z=1:\\quad D=\\dfrac{\\lvert6+2+4-1\\rvert}{3}=\\dfrac{11}{3}"
+     ],
+     "say": "The distance from a point to a plane is the projection of a connecting vector onto the normal. For three, minus one, four and this plane, it is eleven thirds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf n=\\mathbf v_1\\times\\mathbf v_2=\\langle-3,1,2\\rangle",
+      "(\\mathbf r_2-\\mathbf r_1)\\cdot\\mathbf n=\\langle1,-1,3\\rangle\\cdot\\langle-3,1,2\\rangle=2",
+      "D=\\dfrac{2}{\\sqrt{14}}\\approx0.5345"
+     ],
+     "say": "For skew lines, the cross product of the directions is perpendicular to both. Projecting the gap between the base points onto it gives the distance, two over root fourteen."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "point to plane: $\\lvert ax_1+by_1+cz_1-d\\rvert/\\lvert\\mathbf n\\rvert$",
+      "parallel planes: $\\lvert d_1-d_2\\rvert/\\lvert\\mathbf n\\rvert$",
+      "point to line: $\\lvert\\overrightarrow{AP}\\times\\mathbf v\\rvert/\\lvert\\mathbf v\\rvert$",
+      "skew lines: $\\lvert(\\mathbf r_2-\\mathbf r_1)\\cdot\\mathbf n\\rvert/\\lvert\\mathbf n\\rvert$"
+     ],
+     "say": "Four distance formulas, one idea: find a direction perpendicular to the objects and project a connecting vector onto it, or use the cross product for a line."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Line: point plus direction",
+      "Plane: point plus normal",
+      "Test lines with two parameters",
+      "Intersection direction: cross the normals",
+      "Distances: project onto a normal"
+     ],
+     "say": "The toolkit: lines from a point and a direction, planes from a point and a normal, two parameters for two lines, crossed normals for intersections, and projections for distances."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-1-6",
+   "title": "Matrices and linear systems in 3D",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Matrices and linear systems",
+     "sub": "Linear maps, inverses and three planes",
+     "say": "A three by three matrix moves the whole of space linearly. Products are compositions, the determinant measures volume, and a linear system is three planes meeting."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A\\mathbf x=x\\,\\mathbf a_1+y\\,\\mathbf a_2+z\\,\\mathbf a_3",
+      "\\begin{pmatrix}1&2&0\\\\0&1&3\\\\2&0&1\\end{pmatrix}\\begin{pmatrix}1\\\\-1\\\\2\\end{pmatrix}=\\begin{pmatrix}1\\\\0\\\\2\\end{pmatrix}-\\begin{pmatrix}2\\\\1\\\\0\\end{pmatrix}+2\\begin{pmatrix}0\\\\3\\\\1\\end{pmatrix}",
+      "=\\begin{pmatrix}-1\\\\5\\\\4\\end{pmatrix}"
+     ],
+     "say": "In the column picture, A times x is a combination of the columns, weighted by the components of x. Here the weights are one, minus one and two, giving minus one, five, four."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "The columns of $A$ are $A\\mathbf i$, $A\\mathbf j$, $A\\mathbf k$",
+      "Every linear map of space is $\\mathbf x\\mapsto A\\mathbf x$",
+      "Linear maps fix the origin",
+      "Translations are not linear"
+     ],
+     "say": "So the columns are exactly where the basis vectors go. Every linear map is a matrix, found by tracking i, j and k. Linear maps keep the origin fixed, so translations are not linear."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "R_\\theta=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta&0\\\\\\sin\\theta&\\cos\\theta&0\\\\0&0&1\\end{pmatrix}",
+      "\\text{reflection in } z=0:\\ \\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&-1\\end{pmatrix}",
+      "\\text{projection onto } z=0:\\ \\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&0\\end{pmatrix}"
+     ],
+     "say": "Rotation about the z-axis turns i and j through angle theta and fixes k. Reflection in the xy-plane flips k, and projection onto the xy-plane sends k to zero."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$RF$: reflect, then rotate",
+      "items": [
+       "$\\mathbf i\\mapsto\\mathbf i\\mapsto\\mathbf j$",
+       "$\\mathbf j\\mapsto-\\mathbf j\\mapsto\\mathbf i$",
+       "reflection in $y=x$"
+      ]
+     },
+     "right": {
+      "title": "$FR$: rotate, then reflect",
+      "items": [
+       "$\\mathbf i\\mapsto\\mathbf j\\mapsto-\\mathbf j$",
+       "$\\mathbf j\\mapsto-\\mathbf i\\mapsto-\\mathbf i$",
+       "reflection in $y=-x$"
+      ]
+     },
+     "say": "Order matters. A quarter turn R and the reflection F that negates y, done in the two orders, give reflections in two different planes, y equals x and y equals minus x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{volume of image}=\\lvert\\det A\\rvert\\times\\text{volume}",
+      "\\det(AB)=\\det A\\,\\det B",
+      "\\det R_\\theta=1,\\quad \\det(\\text{projection})=0"
+     ],
+     "say": "The determinant is the volume scale factor. Doing B then A scales volume by both factors, so determinants multiply. A rotation keeps volume, while a projection flattens it to zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A=\\begin{pmatrix}2&1&0\\\\1&3&1\\\\0&1&1\\end{pmatrix},\\quad \\det A=3",
+      "\\operatorname{adj}A=\\begin{pmatrix}2&-1&1\\\\-1&2&-2\\\\1&-2&5\\end{pmatrix}",
+      "A^{-1}=\\tfrac13\\operatorname{adj}A"
+     ],
+     "say": "To invert a three by three matrix, find its determinant, here three, then the transposed matrix of cofactors, the adjugate. Dividing the adjugate by three gives the inverse."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x+y+z=6,\\quad x-y+2z=5,\\quad 2x+y-z=1",
+      "\\det A=7,\\quad \\det A_1=7,\\quad \\det A_2=14,\\quad \\det A_3=21",
+      "(x,y,z)=(1,2,3)"
+     ],
+     "say": "Cramer's rule: replace one column by the right-hand side and divide by the determinant. Seven over seven, fourteen over seven and twenty-one over seven give the point one, two, three."
+    },
+    {
+     "kind": "surface",
+     "fn": "6 - x - y",
+     "x": [
+      -1,
+      4
+     ],
+     "y": [
+      -1,
+      4
+     ],
+     "show": [
+      "point 1 2"
+     ],
+     "say": "Each equation is a plane. This is the first one, x plus y plus z equals six, drawn as z equals six minus x minus y, with the solution point one, two, three marked."
+    },
+    {
+     "kind": "surface",
+     "fn": "(5 - x + y)/2",
+     "x": [
+      -1,
+      4
+     ],
+     "y": [
+      -1,
+      4
+     ],
+     "show": [
+      "point 1 2"
+     ],
+     "say": "The second plane, x minus y plus two z equals five, drawn as a surface, passes through the same marked point one, two, three. A solution must lie on every one of the planes."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "$\\det A\\neq0$",
+      "items": [
+       "normals not coplanar",
+       "exactly one point",
+       "$\\mathbf x=A^{-1}\\mathbf b$"
+      ]
+     },
+     "right": {
+      "title": "$\\det A=0$",
+      "items": [
+       "normals coplanar",
+       "a line, a plane, or nothing",
+       "$A\\mathbf x=\\mathbf 0$ has $\\mathbf x\\neq\\mathbf 0$"
+      ]
+     },
+     "say": "If the determinant is not zero, the three planes meet in exactly one point. If it is zero, they share a line or a plane, or miss altogether, and the homogeneous system has non-zero solutions."
+    },
+    {
+     "kind": "graph",
+     "fn": "2 - x; (2.1 - x)/1.1",
+     "x": [
+      -2,
+      4
+     ],
+     "y": [
+      -1,
+      4
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "x + y = 2 and x + 1.1y = 2.1",
+     "say": "A warning about nearly parallel planes, seen edge on as lines. These two lines cross at one, one, but because they are so close in slope, a tiny change in data moves the crossing far."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Clear entries below the diagonal",
+      "Swap rows: determinant changes sign",
+      "Adding row multiples: determinant unchanged",
+      "Back substitute from the bottom",
+      "A zero pivot row: a line, a plane or nothing"
+     ],
+     "say": "Gaussian elimination: clear the entries below the diagonal with row operations, track what they do to the determinant, then back substitute. A row of zeros signals infinitely many solutions or none."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-1-7",
+   "title": "Cylinders and quadric surfaces",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Cylinders and quadric surfaces",
+     "sub": "Reading surfaces from their slices",
+     "say": "After planes come cylinders, made by sliding a curve along a line, and quadric surfaces, the shapes of second-degree equations. We will read them all from their slices."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "z": [
+      0,
+      4
+     ],
+     "show": [
+      "slice y=0"
+     ],
+     "say": "The equation z equals x squared has no y in it, so it is a parabolic cylinder. The slice at y equals zero is the parabola, and every other slice is the same parabola."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "ellipsoid: $\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$",
+      "hyperboloids: one sheet ($=1$, one minus) and two sheets (two minus)",
+      "elliptic cone: $\\frac{z^2}{c^2}=\\frac{x^2}{a^2}+\\frac{y^2}{b^2}$",
+      "paraboloids: $\\frac zc=\\frac{x^2}{a^2}\\pm\\frac{y^2}{b^2}$"
+     ],
+     "say": "There are six standard quadrics: the ellipsoid, the hyperboloids of one and two sheets, the elliptic cone, and the elliptic and hyperbolic paraboloids, told apart by their signs."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 + y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The paraboloid z equals x squared plus y squared is a bowl with its lowest point at the origin. Its horizontal traces, the contours drawn here, are circles that widen as we rise."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 - y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "slice y=0",
+      "slice x=0"
+     ],
+     "say": "The saddle z equals x squared minus y squared. The slice y equals zero is a parabola opening upwards, the slice x equals zero is one opening downwards, and they cross at the origin."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(x^2 + y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The upper half of the cone z squared equals x squared plus y squared. Its contours are circles whose radius equals their height, shrinking to the vertex at the origin."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(1 + x^2 + y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The upper sheet of the hyperboloid of two sheets, z squared minus x squared minus y squared equals one. It never dips below height one, so there is a gap between the two sheets."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(x^2 + y^2 - 1)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The top half of the hyperboloid of one sheet, x squared plus y squared minus z squared equals one. It rises from its waist, the unit circle at height zero, through ever wider circles."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x^2+2y^2+z^2-4x+4y-2z+3=0",
+      "(x-2)^2+2(y+1)^2+(z-1)^2=4",
+      "\\frac{(x-2)^2}{4}+\\frac{(y+1)^2}{2}+\\frac{(z-1)^2}{4}=1"
+     ],
+     "say": "To identify a shifted quadric, complete the square in each variable. This one becomes an ellipsoid with centre two, minus one, one and semi-axes two, root two and two."
+    },
+    {
+     "kind": "surface",
+     "fn": "x*y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "slice x=1"
+     ],
+     "say": "The saddle z equals x y is ruled. Its slice at x equals one is not curved at all: it is the straight line z equals y, lying entirely in the surface."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L_\\theta^{\\pm}:\\ (\\cos\\theta-t\\sin\\theta,\\ \\sin\\theta+t\\cos\\theta,\\ \\pm t)",
+      "(\\cos\\theta-t\\sin\\theta)^2+(\\sin\\theta+t\\cos\\theta)^2-t^2",
+      "=1+t^2-t^2=1"
+     ],
+     "say": "The hyperboloid of one sheet is doubly ruled too. Through each point of the waist run two lines, tilted up and down, and substituting shows every point of them satisfies the equation."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "2xy+2yz+2zx=\\mathbf x^TQ\\mathbf x,\\quad Q=\\begin{pmatrix}0&1&1\\\\1&0&1\\\\1&1&0\\end{pmatrix}",
+      "\\lambda=2,\\,-1,\\,-1",
+      "2u^2-v^2-w^2=1"
+     ],
+     "say": "Cross terms call for a symmetric matrix. Its eigenvalues are two, minus one and minus one, so in rotated axes the equation is a hyperboloid of two sheets along one, one, one."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "A missing variable: a cylinder",
+      "Complete the square to find the centre",
+      "Put $1$ on the right and count signs",
+      "Slice perpendicular to the axis",
+      "Cross terms: eigenvalues of $Q$"
+     ],
+     "say": "The method: a missing variable means a cylinder; complete the square; put one on the right and count signs; check with slices; and for cross terms, use the eigenvalues of the symmetric matrix."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-2-1",
+   "title": "Space curves",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Space curves",
+     "sub": "Vector functions and the paths they trace",
+     "say": "A vector function gives a point of space for each time t. As t runs through an interval, the point moves and traces out a curve."
+    },
+    {
+     "kind": "space",
+     "x": "2*cos(t)",
+     "y": "2*sin(t)",
+     "z": "t/3.1416",
+     "t": [
+      0,
+      12.566
+     ],
+     "say": "This is the helix two cos t, two sin t, t over pi, for two full turns. It winds round the cylinder of radius two and rises two units in each turn."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r(t)=\\left\\langle\\frac{\\sin t}{t},\\ \\ln(3-t),\\ \\sqrt{t+1}\\right\\rangle",
+      "\\text{domain: } [-1,0)\\cup(0,3)",
+      "\\lim_{t\\to0}\\mathbf r(t)=\\langle1,\\ \\ln3,\\ 1\\rangle"
+     ],
+     "say": "The domain is where all three components make sense. Limits are taken one component at a time, so as t tends to zero this vector tends to one, log three, one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert v_i\\rvert\\le\\lvert\\mathbf v\\rvert\\le\\lvert v_1\\rvert+\\lvert v_2\\rvert+\\lvert v_3\\rvert",
+      "\\lvert\\mathbf r(t)-\\mathbf L\\rvert<\\tfrac\\varepsilon3+\\tfrac\\varepsilon3+\\tfrac\\varepsilon3=\\varepsilon"
+     ],
+     "say": "Why componentwise works: a component is never longer than the vector, and the vector is never longer than the sum of its components. Give each component a third of epsilon."
+    },
+    {
+     "kind": "space",
+     "x": "t",
+     "y": "t^2",
+     "z": "t^3",
+     "t": [
+      -1.5,
+      1.5
+     ],
+     "say": "The twisted cubic t, t squared, t cubed. It lies on the cylinder y equals x squared and on the saddle z equals x y, and any plane meets it at most three times."
+    },
+    {
+     "kind": "space",
+     "x": "t*cos(t)",
+     "y": "t*sin(t)",
+     "z": "t",
+     "t": [
+      0,
+      12.566
+     ],
+     "say": "The conical helix t cos t, t sin t, t. Its distance from the z-axis always equals its height, so it spirals outwards up the cone z squared equals x squared plus y squared."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "z": "2 - sin(t)",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "The cylinder x squared plus y squared equals one, cut by the plane y plus z equals two. Using cos t and sin t on the cylinder, the plane gives z equals two minus sin t: a tilted ellipse."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x=1+\\cos t,\\quad y=\\sin t",
+      "z^2=4-(2+2\\cos t)=4\\sin^2\\tfrac t2",
+      "\\mathbf r(t)=\\left\\langle1+\\cos t,\\ \\sin t,\\ 2\\sin\\tfrac t2\\right\\rangle,\\ 0\\le t\\le4\\pi"
+     ],
+     "say": "For the sphere of radius two and the cylinder about one, zero, parametrise the cylinder, then solve the sphere for z. Letting t run to four pi collects both signs of z."
+    },
+    {
+     "kind": "space",
+     "x": "1 + cos(t)",
+     "y": "sin(t)",
+     "z": "2*sin(t/2)",
+     "t": [
+      0,
+      12.566
+     ],
+     "say": "This is Viviani's curve, a figure eight on the sphere. It passes through the north pole and the south pole, and crosses itself at the point two, zero, zero."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Same orientation",
+      "items": [
+       "$\\mathbf r(2s)$, $0\\le s\\le\\pi$",
+       "$\\mathbf r(s^2)$, $0\\le s\\le\\sqrt{2\\pi}$",
+       "$\\phi$ increasing"
+      ]
+     },
+     "right": {
+      "title": "Reversed",
+      "items": [
+       "$\\mathbf r(2\\pi-s)$, $0\\le s\\le2\\pi$",
+       "same points, opposite order",
+       "$\\phi$ decreasing"
+      ]
+     },
+     "say": "Reparametrising changes the timetable, not the route. An increasing change of parameter keeps the direction of travel; a decreasing one reverses it. Going round twice is not a reparametrisation at all."
+    },
+    {
+     "kind": "param",
+     "x": "t^2",
+     "y": "t^3",
+     "t": [
+      -1.5,
+      1.5
+     ],
+     "say": "The shadow of the twisted cubic on the y z-plane, with y equals t squared across and z equals t cubed up. It has a sharp cusp at the origin, though the space curve is smooth."
+    },
+    {
+     "kind": "space",
+     "x": "sin(t) + 2*sin(2*t)",
+     "y": "cos(t) - 2*cos(2*t)",
+     "z": "-sin(3*t)",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "The trefoil knot, a closed curve that never meets itself. Unlike a loop in the plane, it can never be untangled into a circle without cutting it."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Domain: where all components are defined",
+      "Limits and continuity: one component at a time",
+      "Find surfaces: relations free of $t$",
+      "Intersections: parametrise one surface, solve the other",
+      "Same image is not the same motion"
+     ],
+     "say": "To summarise: the domain is where every component works, limits go componentwise, relations without t give surfaces, intersections are parametrised one surface at a time, and a parametrisation is more than its image."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-2-2",
+   "title": "Derivatives and integrals of vector functions",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Derivatives and integrals",
+     "sub": "Velocity, tangent lines and the product rules",
+     "say": "Differentiating a vector function gives the velocity of a moving point and the direction of its curve. Integrating undoes it, one component at a time."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r'(t)=\\lim_{h\\to0}\\frac{\\mathbf r(t+h)-\\mathbf r(t)}{h}",
+      "=\\langle r_1'(t),\\ r_2'(t),\\ r_3'(t)\\rangle",
+      "\\frac{d}{dt}\\langle t^2,\\ \\sin t,\\ e^{3t}\\rangle=\\langle2t,\\ \\cos t,\\ 3e^{3t}\\rangle"
+     ],
+     "say": "The derivative is the limit of secant vectors divided by h. Because limits are componentwise, so are derivatives: differentiate each component separately."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "z": "t",
+     "t": [
+      0,
+      6.2832
+     ],
+     "show": [
+      "tangent 1.5708"
+     ],
+     "say": "The helix cos t, sin t, t with its tangent line at t equals pi over two. The point is zero, one, pi over two, and the velocity there is minus one, zero, one."
+    },
+    {
+     "kind": "space",
+     "x": "t",
+     "y": "t^2",
+     "z": "t^3",
+     "t": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "say": "The twisted cubic with its tangent line at the point one, one, one, where t equals one. The velocity there is one, two, three, and the line runs along that direction."
+    },
+    {
+     "kind": "param",
+     "x": "t^2",
+     "y": "t^3",
+     "t": [
+      -1.4,
+      1.4
+     ],
+     "say": "The curve t squared, t cubed has smooth components, but its velocity two t, three t squared is zero at t equals zero, and the curve has a cusp at the origin."
+    },
+    {
+     "kind": "param",
+     "x": "cos(t)^3",
+     "y": "sin(t)^3",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "The astroid, cos cubed t, sin cubed t. Its velocity vanishes at four parameter values, and those are exactly its four cusps, at plus or minus one on each axis."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$(f\\mathbf u)'=f'\\mathbf u+f\\mathbf u'$",
+      "$(\\mathbf u\\cdot\\mathbf v)'=\\mathbf u'\\cdot\\mathbf v+\\mathbf u\\cdot\\mathbf v'$",
+      "$(\\mathbf u\\times\\mathbf v)'=\\mathbf u'\\times\\mathbf v+\\mathbf u\\times\\mathbf v'$",
+      "$\\big(\\mathbf u(f(t))\\big)'=f'(t)\\,\\mathbf u'(f(t))$"
+     ],
+     "say": "All the product rules have the same shape: derivative of the first times the second, plus the first times the derivative of the second. In the cross product rule, keep the order."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{\\mathbf u(t+h)\\times\\mathbf v(t+h)-\\mathbf u(t)\\times\\mathbf v(t)}{h}",
+      "=\\frac{\\mathbf u(t+h)-\\mathbf u(t)}{h}\\times\\mathbf v(t+h)+\\mathbf u(t)\\times\\frac{\\mathbf v(t+h)-\\mathbf v(t)}{h}",
+      "\\to\\mathbf u'\\times\\mathbf v+\\mathbf u\\times\\mathbf v'"
+     ],
+     "say": "The proof of the cross product rule: add and subtract u of t cross v of t plus h, split into two quotients, and let h tend to zero, never swapping a factor."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert\\mathbf r\\rvert=c\\ \\Rightarrow\\ \\mathbf r\\cdot\\mathbf r=c^2",
+      "\\Rightarrow\\ 2\\,\\mathbf r\\cdot\\mathbf r'=0",
+      "\\Rightarrow\\ \\mathbf r\\perp\\mathbf r'"
+     ],
+     "say": "If a vector has constant length, differentiate r dot r equals c squared. The product rule gives two r dot r prime equals zero, so the velocity is perpendicular to the position."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "z": "0",
+     "t": [
+      0,
+      6.2832
+     ],
+     "show": [
+      "tangent 0.7854"
+     ],
+     "say": "On the unit circle the position has constant length one. The tangent line drawn at t equals pi over four is perpendicular to the radius to that point, as the theorem predicts."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^{\\pi/2}\\langle\\cos t,\\ \\sin2t,\\ t\\rangle\\,dt",
+      "=\\left\\langle1,\\ 1,\\ \\tfrac{\\pi^2}{8}\\right\\rangle",
+      "\\int_a^b\\mathbf r'(t)\\,dt=\\mathbf r(b)-\\mathbf r(a)"
+     ],
+     "say": "Integrals are also componentwise. This one is one, one, pi squared over eight, and the fundamental theorem says integrating a derivative gives the change in position."
+    },
+    {
+     "kind": "space",
+     "x": "t^3 + t",
+     "y": "2*t",
+     "z": "15*t - 5*t^2",
+     "t": [
+      0,
+      3
+     ],
+     "say": "From acceleration six t, zero, minus ten, starting at the origin with velocity one, two, fifteen, two integrations give this path. It peaks at height eleven point two five and lands at thirty, six, zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r(2\\pi)-\\mathbf r(0)=\\mathbf 0,\\quad \\lvert\\mathbf r'(c)\\rvert=1",
+      "\\lvert\\mathbf r(b)-\\mathbf r(a)\\rvert\\le\\int_a^b\\lvert\\mathbf r'(t)\\rvert\\,dt"
+     ],
+     "say": "The mean value theorem fails for vectors: one lap of the circle has zero displacement, though the velocity never vanishes. What survives is an inequality: displacement is at most distance travelled."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-2-3",
+   "title": "Arc length and curvature",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Arc length and curvature",
+     "sub": "How long, how bent, how twisted",
+     "say": "A curve in space has a length, a bending and a twisting. We measure length by adding up speed, then measure bending and twisting per unit of that length."
+    },
+    {
+     "kind": "space",
+     "x": "3*cos(t)",
+     "y": "3*sin(t)",
+     "z": "4*t",
+     "t": [
+      0,
+      6.2832
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "say": "Here is one turn of the helix three cos t, three sin t, four t, from t equals zero to two pi. The arrow at t equals one is its unit tangent, the direction of motion."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L=\\int_a^b\\lvert\\mathbf r'(t)\\rvert\\,dt",
+      "\\lvert\\mathbf r'(t)\\rvert=\\sqrt{9\\sin^2t+9\\cos^2t+16}=5",
+      "L=\\int_0^{2\\pi}5\\,dt=10\\pi"
+     ],
+     "say": "Length is the integral of speed. For this helix the speed is the constant five, so one turn has length ten pi, about thirty-one point four."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "s(t)=\\int_0^t5\\,du=5t",
+      "\\mathbf r(s)=\\left\\langle3\\cos\\tfrac s5,\\ 3\\sin\\tfrac s5,\\ \\tfrac{4s}{5}\\right\\rangle",
+      "\\left\\lvert\\frac{d\\mathbf r}{ds}\\right\\rvert=1"
+     ],
+     "say": "The arc length function s equals five t can be inverted, t equals s over five. Substituting gives the same helix traced at unit speed, the parametrisation the curve itself provides."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r'=v\\mathbf T,\\qquad \\mathbf r''=v'\\mathbf T+v\\mathbf T'",
+      "\\mathbf r'\\times\\mathbf r''=v^2\\,\\mathbf T\\times\\mathbf T'",
+      "\\lvert\\mathbf r'\\times\\mathbf r''\\rvert=v^2\\lvert\\mathbf T'\\rvert=\\kappa v^3"
+     ],
+     "say": "Curvature is the rate at which T turns per unit length. Crossing velocity with acceleration kills the part along T, and since T prime is perpendicular to T, kappa equals the cross product over speed cubed."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 2/(1+4*x^2)^1.5",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.5,
+      4
+     ],
+     "say": "The parabola y equals x squared, with its curvature, two over one plus four x squared to the three halves, as the second graph. The curvature peaks at two at the vertex and fades away."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 0.5 - sqrt(0.25 - x^2); 0.5 + sqrt(0.25 - x^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -0.3,
+      1.72
+     ],
+     "say": "At the vertex the best-fitting circle has radius one half, the reciprocal of the curvature two, and centre zero, one half. This osculating circle hugs the parabola to second order."
+    },
+    {
+     "kind": "space",
+     "x": "3*cos(t)",
+     "y": "3*sin(t)",
+     "z": "4*t",
+     "t": [
+      0,
+      6.2832
+     ],
+     "show": [
+      "frame 1"
+     ],
+     "say": "At t equals one the helix carries its Frenet frame: T along the curve, N pointing horizontally in towards the axis, and B perpendicular to both. Here kappa is three twenty-fifths and tau four twenty-fifths."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d\\mathbf T}{ds}=\\kappa\\mathbf N",
+      "\\frac{d\\mathbf N}{ds}=-\\kappa\\mathbf T+\\tau\\mathbf B",
+      "\\frac{d\\mathbf B}{ds}=-\\tau\\mathbf N"
+     ],
+     "say": "The Frenet–Serret formulas say how the frame turns as we move along the curve. Curvature turns T towards N; torsion turns B, tipping the osculating plane about the tangent."
+    },
+    {
+     "kind": "space",
+     "x": "t",
+     "y": "t^2",
+     "z": "t^3",
+     "t": [
+      -1.3,
+      1.3
+     ],
+     "show": [
+      "frame 1"
+     ],
+     "say": "The twisted cubic t, t squared, t cubed, with its frame drawn at t equals one, the point one, one, one. Unlike the helix, its curvature and torsion change from point to point."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r'\\times\\mathbf r''=\\langle6,-6,2\\rangle",
+      "\\kappa=\\frac{\\sqrt{76}}{14^{3/2}}\\approx0.1664",
+      "\\tau=\\frac{\\langle6,-6,2\\rangle\\cdot\\langle0,0,6\\rangle}{76}=\\frac{3}{19}",
+      "\\text{osculating plane: }3x-3y+z=1"
+     ],
+     "say": "At t equals one the cross product is six, minus six, two. That gives curvature about 0.1664, torsion three nineteenths, and the osculating plane three x minus three y plus z equals one."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Length: integrate the speed",
+      "Unit tangent: $\\mathbf T=\\mathbf r'/\\lvert\\mathbf r'\\rvert$",
+      "Curvature: $\\lvert\\mathbf r'\\times\\mathbf r''\\rvert/\\lvert\\mathbf r'\\rvert^3$",
+      "Binormal from $\\mathbf r'\\times\\mathbf r''$, then $\\mathbf N=\\mathbf B\\times\\mathbf T$",
+      "Torsion from the triple product with $\\mathbf r'''$"
+     ],
+     "say": "The recipe: integrate speed for length, normalise velocity for T, use the cross product for curvature and the binormal, take N as B cross T, and the triple product for torsion."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-2-4",
+   "title": "Motion in space, including Kepler's laws",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Motion in space",
+     "sub": "From velocity to Kepler's laws",
+     "say": "Velocity is the first derivative of position and acceleration the second. With Newton's law they describe projectiles, circular motion and, in three short computations, the orbits of the planets."
+    },
+    {
+     "kind": "space",
+     "x": "3*t",
+     "y": "3*t^2",
+     "z": "2*t^3",
+     "t": [
+      0,
+      1.5
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "say": "The path three t, three t squared, two t cubed. The arrow at t equals one shows the direction of the velocity three, six, six, whose length, the speed, is nine."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf a=v'\\,\\mathbf T+\\kappa v^2\\,\\mathbf N",
+      "a_T=v'=\\frac{\\mathbf v\\cdot\\mathbf a}{\\lvert\\mathbf v\\rvert}",
+      "a_N=\\kappa v^2=\\frac{\\lvert\\mathbf v\\times\\mathbf a\\rvert}{\\lvert\\mathbf v\\rvert}"
+     ],
+     "say": "Acceleration splits into two parts. The tangential part changes the speed; the normal part, curvature times speed squared, changes the direction and points towards the centre of curvature."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert\\mathbf v\\rvert=\\sqrt{9+36t^2+36t^4}=3+6t^2",
+      "a_T=12t",
+      "\\lvert\\mathbf a\\rvert^2=36+144t^2",
+      "a_N=\\sqrt{36+144t^2-144t^2}=6"
+     ],
+     "say": "For our path the speed is three plus six t squared, so the tangential part is twelve t. Subtracting its square from the squared acceleration leaves a normal part of exactly six."
+    },
+    {
+     "kind": "param",
+     "x": "25.981*t",
+     "y": "15*t - 4.9*t^2",
+     "t": [
+      0,
+      3.0612
+     ],
+     "say": "A ball kicked at thirty metres per second, thirty degrees above the ground. It flies for about 3.06 seconds along a parabola, rises 11.5 metres and lands 79.5 metres away."
+    },
+    {
+     "kind": "graph",
+     "fn": "900*sin(2*x)/9.8",
+     "x": [
+      0,
+      1.5708
+     ],
+     "y": [
+      0,
+      100
+     ],
+     "show": [
+      "point 0.7854"
+     ],
+     "say": "The range against the launch angle in radians, for the same speed. It peaks at pi over four, forty-five degrees, at about 91.8 metres, and angles equally either side give equal ranges."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r=R\\langle\\cos\\omega t,\\sin\\omega t\\rangle",
+      "\\mathbf v=R\\omega\\langle-\\sin\\omega t,\\cos\\omega t\\rangle",
+      "\\mathbf a=-\\omega^2\\mathbf r,\\qquad \\lvert\\mathbf a\\rvert=R\\omega^2=\\frac{v^2}{R}"
+     ],
+     "say": "In uniform circular motion the speed R omega never changes, yet the acceleration is minus omega squared times r: it points at the centre with size v squared over R."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf h=\\mathbf r\\times\\mathbf v",
+      "\\mathbf h'=\\mathbf v\\times\\mathbf v+\\mathbf r\\times\\mathbf a=\\mathbf 0",
+      "\\mathbf r\\cdot\\mathbf h=0"
+     ],
+     "say": "For a central force, acceleration is parallel to position, so the derivative of r cross v is zero. Angular momentum is constant and the motion stays in the plane perpendicular to it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf h=r^2\\theta'\\,\\mathbf k",
+      "\\frac{dA}{dt}=\\frac12r^2\\theta'=\\frac h2"
+     ],
+     "say": "In polar coordinates angular momentum is r squared times theta dash. The swept area grows at half that rate, a constant: Kepler's second law, equal areas in equal times."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(\\mathbf v\\times\\mathbf h)'=\\mathbf a\\times\\mathbf h=GM\\,\\mathbf u'",
+      "\\mathbf v\\times\\mathbf h=GM\\,\\mathbf u+\\mathbf c",
+      "h^2=r\\,(GM+\\lvert\\mathbf c\\rvert\\cos\\theta)",
+      "r=\\frac{h^2/GM}{1+e\\cos\\theta}"
+     ],
+     "say": "For the inverse-square law, v cross h minus GM times the unit radial vector is a constant vector c. Dotting with r gives the polar equation of a conic with the Sun at a focus."
+    },
+    {
+     "kind": "param",
+     "x": "1.44*cos(t)/(1 + 0.44*cos(t))",
+     "y": "1.44*sin(t)/(1 + 0.44*cos(t))",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "With GM equal to one, a planet starts one unit from the Sun at the origin, moving at speed 1.2. Its orbit is an ellipse of eccentricity 0.44, reaching about 2.57 units away."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\pi ab=\\tfrac h2\\,T",
+      "T^2=\\frac{4\\pi^2}{GM}\\,a^3",
+      "a=\\frac{1.44}{1-0.44^2}\\approx1.786,\\qquad T=2\\pi a^{3/2}\\approx14.99"
+     ],
+     "say": "Sweeping the whole ellipse at the constant rate h over two gives the third law. For our orbit the semi-major axis is about 1.786, so one revolution takes about 14.99 time units."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Differentiate: $\\mathbf v=\\mathbf r'$, $\\mathbf a=\\mathbf r''$",
+      "Split: $a_T=\\mathbf v\\cdot\\mathbf a/\\lvert\\mathbf v\\rvert$, $a_N=\\lvert\\mathbf v\\times\\mathbf a\\rvert/\\lvert\\mathbf v\\rvert$",
+      "Integrate $\\mathbf a=-g\\mathbf j$ for projectiles",
+      "Central force: $\\mathbf r\\times\\mathbf v$ constant",
+      "Inverse square: conserve $\\mathbf v\\times\\mathbf h-GM\\mathbf u$"
+     ],
+     "say": "The toolkit: differentiate for velocity and acceleration, split acceleration along and across the path, integrate gravity for projectiles, and use the two conserved vectors to derive Kepler's laws."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-1",
+   "title": "Functions of several variables and level sets",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Functions of several variables",
+     "sub": "Surfaces and contour maps",
+     "say": "A function of two variables gives a number at every point of the plane. We can draw it as a surface over the plane, or flatten it into a map of level curves."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 + y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The graph of x squared plus y squared is a bowl, a paraboloid. Cutting it with horizontal planes and dropping the cuts to the floor gives its level curves, circles about the origin."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 + y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 8,
+     "say": "Here is its contour map, with equally spaced levels. The circles crowd together as we move outwards, because the bowl gets steeper: close contours mean steep ground."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(x^2 + y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The square root of x squared plus y squared is the distance from the origin. Its graph is a cone, with the same slope along every ray, and again its level curves are circles."
+    },
+    {
+     "kind": "contour",
+     "fn": "sqrt(x^2 + y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 8,
+     "say": "This time equally spaced levels give equally spaced circles, the signature of constant steepness. Same circles as the bowl, different labels: a contour map needs its labels."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 - y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The saddle x squared minus y squared rises along the x-axis and falls along the y-axis. Its level curves on the floor are hyperbolas, opening two different ways."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 - y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 9,
+     "show": [
+      "point 0 0"
+     ],
+     "say": "On the map, the middle level is zero: the two lines y equals x and y equals minus x, crossing at the marked origin. That crossing contour marks a pass, neither a peak nor a pit."
+    },
+    {
+     "kind": "contour",
+     "fn": "x + 2*y",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "levels": 8,
+     "say": "A linear function, x plus two y. Its level curves are parallel straight lines, all perpendicular to the vector one, two, and equal steps in level give equally spaced lines."
+    },
+    {
+     "kind": "contour",
+     "fn": "100/(1 + x^2 + 2*y^2)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 8,
+     "say": "The temperature of a plate, one hundred over one plus x squared plus two y squared. The isotherms are nested ellipses around the hottest point, the origin, narrower in the y-direction."
+    },
+    {
+     "kind": "contour",
+     "fn": "sqrt(x*y)",
+     "x": [
+      0.1,
+      10
+     ],
+     "y": [
+      0.1,
+      10
+     ],
+     "levels": 8,
+     "say": "Cobb–Douglas production, the square root of labour times capital, with labour across and capital up. Each level curve is a hyperbola: different mixes of inputs giving the same output."
+    },
+    {
+     "kind": "surface",
+     "fn": "exp(-((x-1)^2 + y^2)) + exp(-((x+1)^2 + y^2))",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2.5,
+      2.5
+     ],
+     "show": [
+      "contours",
+      "point 0 0"
+     ],
+     "say": "Two hills side by side, centred near x equals one and x equals minus one. The marked point at the origin is the pass between them: lowest along the ridge, highest across it."
+    },
+    {
+     "kind": "contour",
+     "fn": "exp(-((x-1)^2 + y^2)) + exp(-((x+1)^2 + y^2))",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2.5,
+      2.5
+     ],
+     "levels": 10,
+     "show": [
+      "point 0 0"
+     ],
+     "say": "On the contour map each hill is a set of nested loops around its summit. The small loops stay apart, while the larger loops enclose both hills, and the marked pass sits between them."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find the natural domain from the formula",
+      "Graph: the surface $z=f(x,y)$",
+      "Level curves: solve $f=k$ case by case",
+      "Read steepness from spacing, height from labels",
+      "Three variables: level surfaces"
+     ],
+     "say": "To understand a function of several variables: find its domain, picture its graph, solve f equals k for its level curves, read steepness from their spacing, and use level surfaces in three variables."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-2",
+   "title": "Limits and continuity in several variables",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Limits and continuity",
+     "sub": "Approaching a point from every direction at once",
+     "say": "On the line a point has only two sides. In the plane we can close in on a point from infinitely many directions and along curved paths, and a limit must agree with all of them."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Closeness is measured by distance: $0<\\lvert\\mathbf x-\\mathbf a\\rvert<\\delta$",
+      "Open disc $B(\\mathbf a,r)$: all points at distance less than $r$",
+      "Interior and boundary points, open and closed sets",
+      "The value at $\\mathbf a$ itself plays no part"
+     ],
+     "say": "The definition copies one variable, with distance in place of absolute value. Every point in a small punctured disc around the point must give a value within epsilon of the limit."
+    },
+    {
+     "kind": "contour",
+     "fn": "x*y/(x^2 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "levels": 8,
+     "say": "These are the level curves of x y over x squared plus y squared. Each one is a straight line through the origin, so every level crowds into the origin from its own direction."
+    },
+    {
+     "kind": "surface",
+     "fn": "x*y/(x^2 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      -0.6,
+      0.6
+     ],
+     "show": [
+      "slice y=0",
+      "point 0.5 0.5"
+     ],
+     "say": "The same function as a surface. Along the slice y equals zero it is flat at height zero, but the marked point above the diagonal sits at height one half. Two paths, two limits."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x,mx)=\\dfrac{mx^2}{x^2+m^2x^2}=\\dfrac{m}{1+m^2}",
+      "m=0:\\ 0,\\qquad m=1:\\ \\tfrac12",
+      "\\Rightarrow\\ \\lim_{(x,y)\\to(0,0)}\\dfrac{xy}{x^2+y^2}\\ \\text{does not exist}"
+     ],
+     "say": "Along the line y equals m x the function is the constant m over one plus m squared. Slope zero gives zero, slope one gives one half, so the limit does not exist."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2*y/(x^4 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      -0.6,
+      0.6
+     ],
+     "show": [
+      "point 0.5 0.25",
+      "slice x=0.5"
+     ],
+     "say": "A new surface: x squared y over x to the fourth plus y squared. The marked point lies on the parabola y equals x squared, and the slice x equals one half peaks there, at height one half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x,mx)=\\dfrac{mx}{x^2+m^2}\\to0\\quad\\text{for every line}",
+      "f(x,x^2)=\\dfrac{x^4}{x^4+x^4}=\\tfrac12",
+      "\\text{lines agree, the parabola does not: no limit}"
+     ],
+     "say": "Along every straight line this function tends to zero, yet along the parabola it is always one half. Straight lines can refute a limit, but they can never prove one."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "To disprove a limit",
+      "items": [
+       "two paths with different limits",
+       "or one path with no limit",
+       "lines, parabolas, sequences"
+      ]
+     },
+     "right": {
+      "title": "To prove a limit",
+      "items": [
+       "$\\lvert f-L\\rvert\\le g\\to0$ on a whole punctured disc",
+       "$\\lvert xy\\rvert\\le\\tfrac12(x^2+y^2)$",
+       "polar bound in $r$ alone"
+      ]
+     },
+     "say": "Disproving needs only two disagreeing paths. Proving needs one inequality that holds on a whole punctured disc, with a bound that tends to zero, such as the product inequality or a polar bound in r alone."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2*y^2/(x^2 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "This surface is x squared y squared over x squared plus y squared. It lies between zero and a quarter of x squared plus y squared, so it is squeezed flat at the origin."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{x^3-3xy^2}{x^2+y^2}=\\dfrac{r^3\\cos3\\theta}{r^2}=r\\cos3\\theta",
+      "\\lvert r\\cos3\\theta\\rvert\\le r\\to0",
+      "\\text{but } \\dfrac{x^2y}{x^4+y^2}=\\dfrac{r\\cos^2\\theta\\sin\\theta}{r^2\\cos^4\\theta+\\sin^2\\theta}\\ \\text{has no bound in } r \\text{ alone}"
+     ],
+     "say": "In polar form the first fraction is r cos three theta, bounded by r for every theta, so its limit is zero. The second tends to zero for each fixed theta, but not uniformly, and has no limit."
+    },
+    {
+     "kind": "surface",
+     "fn": "(exp(x^2 + y^2) - 1)/(x^2 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "say": "Continuity means the limit equals the value. This bowl is undefined only at the origin, where its limit is one. Setting the value one there fills the hole: a removable discontinuity."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert h(u)-h(b)\\rvert<\\varepsilon\\ \\text{ when }\\ \\lvert u-b\\rvert<\\eta",
+      "\\lvert g(\\mathbf x)-g(\\mathbf a)\\rvert<\\eta\\ \\text{ when }\\ \\lvert\\mathbf x-\\mathbf a\\rvert<\\delta",
+      "\\Rightarrow\\ \\lvert h(g(\\mathbf x))-h(g(\\mathbf a))\\rvert<\\varepsilon"
+     ],
+     "say": "Compositions of continuous functions are continuous. Continuity of h turns epsilon into eta, continuity of g turns eta into delta, and that delta works for the composition."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Try the axes and the lines $y=mx$",
+      "Try curves such as $y=kx^2$",
+      "Disagreement: the limit does not exist",
+      "Agreement: squeeze with a bound in $r$ alone",
+      "Polynomials and rational functions: just substitute"
+     ],
+     "say": "The routine: test axes, lines and curves. Any disagreement ends the question. If they agree, prove the limit with a squeeze whose bound depends on the distance alone, or simply substitute when the formula is continuous."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-3",
+   "title": "Partial derivatives",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Partial derivatives",
+     "sub": "Freeze every variable but one",
+     "say": "A function of two variables can change at different rates in different directions. A partial derivative holds every variable fixed except one, and differentiates in that one, exactly as in single-variable calculus."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f_x(a,b)=\\lim_{h\\to0}\\dfrac{f(a+h,b)-f(a,b)}{h}",
+      "f_y(a,b)=\\lim_{k\\to0}\\dfrac{f(a,b+k)-f(a,b)}{k}",
+      "\\text{to find } f_x\\text{, treat } y \\text{ as a constant}"
+     ],
+     "say": "The definitions: f sub x nudges only x, and f sub y nudges only y. In practice, to find f sub x you treat y as a constant and use the ordinary rules."
+    },
+    {
+     "kind": "surface",
+     "fn": "9 - x^2 - 2*y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "slice y=1",
+      "point 1 1"
+     ],
+     "say": "The surface z equals nine minus x squared minus two y squared, cut by the plane y equals one. The slice is the parabola z equals seven minus x squared, with slope minus two at the marked point."
+    },
+    {
+     "kind": "surface",
+     "fn": "9 - x^2 - 2*y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "slice x=1",
+      "point 1 1"
+     ],
+     "say": "Now cut the same surface with the plane x equals one. This slice is z equals eight minus two y squared, and its slope at the same point is minus four. That is f sub y at one, one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f=x^2y^3+e^{xy}",
+      "f_x=2xy^3+ye^{xy}",
+      "f_y=3x^2y^2+xe^{xy}"
+     ],
+     "say": "Computing is routine. For x squared y cubed plus e to the x y, the x partial treats y as a number, and the chain rule brings down a factor y from the exponential."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f=x^3y^2+xe^y",
+      "f_{xy}=(3x^2y^2+e^y)_y=6x^2y+e^y",
+      "f_{yx}=(2x^3y+xe^y)_x=6x^2y+e^y"
+     ],
+     "say": "Second partials. Differentiating x then y, or y then x, gives the same mixed partial here, six x squared y plus e to the y. Clairaut's theorem says this happens whenever the mixed partials are continuous."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)",
+      "\\Delta=hk\\,f_{xy}(c_1,d_1)=hk\\,f_{yx}(c_2,d_2)",
+      "(h,k)\\to(0,0):\\ f_{xy}(a,b)=f_{yx}(a,b)"
+     ],
+     "say": "The proof takes a double difference over a small rectangle. The mean value theorem, used twice in each order, writes it with either mixed partial. Shrinking the rectangle and using continuity gives equality."
+    },
+    {
+     "kind": "surface",
+     "fn": "x*y*(x^2 - y^2)/(x^2 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "say": "This is the surface x y times x squared minus y squared, over x squared plus y squared. It is zero along both axes and both diagonals, and it looks perfectly smooth."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f_x(0,y)=\\lim_{h\\to0}\\dfrac{y(h^2-y^2)}{h^2+y^2}=-y",
+      "f_y(x,0)=x",
+      "f_{xy}(0,0)=-1\\neq f_{yx}(0,0)=1"
+     ],
+     "say": "Yet on the y-axis its x partial is minus y, and on the x-axis its y partial is x. So the mixed partials at the origin are minus one and one. Here the mixed partial is not continuous."
+    },
+    {
+     "kind": "surface",
+     "fn": "x*y/(x^2 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      -0.6,
+      0.6
+     ],
+     "show": [
+      "slice y=0",
+      "slice x=0"
+     ],
+     "say": "Both slices through the origin of x y over x squared plus y squared are flat, so both partial derivatives there exist and equal zero. Still the function is not continuous at the origin."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 - y^2",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "show": [
+      "slice y=0",
+      "slice x=0"
+     ],
+     "say": "Laplace's equation balances curvature. The saddle x squared minus y squared bends up along the slice y equals zero exactly as much as it bends down along x equals zero: two plus minus two is zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u=e^{-\\alpha^2k^2t}\\sin kx:\\quad u_t=-\\alpha^2k^2u=\\alpha^2u_{xx}",
+      "u=\\sin(x-ct):\\quad u_{tt}=-c^2u=c^2u_{xx}",
+      "u=\\ln(x^2+y^2):\\quad u_{xx}+u_{yy}=0"
+     ],
+     "say": "Checking solutions of the heat, wave and Laplace equations needs nothing more than partial derivatives: a decaying sine mode, a travelling wave, and the logarithm of the squared distance."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Freeze the other variables",
+      "Differentiate in the remaining one",
+      "At awkward points use the definition",
+      "Mixed partials agree when continuous",
+      "Partials existing does not give continuity"
+     ],
+     "say": "In short: freeze the other variables and differentiate. At awkward points go back to the limit. Mixed partials agree when they are continuous, and partials alone do not even guarantee continuity."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-4",
+   "title": "Tangent planes, linear approximation and differentiability",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Tangent planes and differentiability",
+     "sub": "A smooth surface looks flat when you zoom in",
+     "say": "Magnify a smooth curve and it straightens into its tangent line. Magnify a smooth surface and it flattens into a plane. This lecture builds that tangent plane and asks when it really exists."
+    },
+    {
+     "kind": "surface",
+     "fn": "2*x^2 + y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "point 1 1",
+      "tangentplane 1 1"
+     ],
+     "say": "The paraboloid z equals two x squared plus y squared, with its tangent plane at the point one, one, three. The plane is z equals four x plus two y minus three, and the surface lies above it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)",
+      "\\mathbf n=\\langle f_x(a,b),\\,f_y(a,b),\\,-1\\rangle",
+      "z=3+4(x-1)+2(y-1)=4x+2y-3"
+     ],
+     "say": "The tangent plane contains the tangent lines of both slices, so its slopes are the two partial derivatives and its normal is f x, f y, minus one. For the paraboloid: four x plus two y minus three."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(20 - x^2 - 7*y^2)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.6
+     ],
+     "z": [
+      0,
+      4.5
+     ],
+     "show": [
+      "point 2 1",
+      "tangentplane 2 1"
+     ],
+     "say": "Here the surface z equals the square root of twenty minus x squared minus seven y squared, with its tangent plane at two, one, three. Near that point the plane hugs the surface closely."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L(x,y)=3-\\tfrac23(x-2)-\\tfrac73(y-1)",
+      "L(1.95,\\,1.08)=3+0.0333-0.1867\\approx2.8467",
+      "f(1.95,\\,1.08)=\\sqrt{8.0327}\\approx2.8342"
+     ],
+     "say": "Using the plane to estimate the function at one point nine five, one point zero eight gives about two point eight four six seven. The true value is two point eight three four two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dV=2\\pi rh\\,dr+\\pi r^2\\,dh",
+      "\\lvert dV\\rvert\\le60\\pi(0.05)+9\\pi(0.1)=3.9\\pi\\approx12.25",
+      "\\dfrac{dV}{V}=2\\dfrac{dr}{r}+\\dfrac{dh}{h}\\approx4.3\\%"
+     ],
+     "say": "Differentials estimate errors. A can of radius three and height ten, with errors of five hundredths and one tenth, has a volume error of at most about twelve cubic centimetres, roughly four percent."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(a+h,b+k)=f(a,b)+Ah+Bk+E(h,k)",
+      "f\\ \\text{differentiable}\\iff\\dfrac{E(h,k)}{\\sqrt{h^2+k^2}}\\to0",
+      "\\Rightarrow\\ A=f_x(a,b),\\ B=f_y(a,b),\\ f\\ \\text{continuous}"
+     ],
+     "say": "Differentiable means the error of the plane is small compared with the distance moved. Then the plane's slopes must be the partial derivatives, and the function must be continuous."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(abs(x*y))",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "show": [
+      "slice y=0",
+      "slice x=0"
+     ],
+     "say": "The square root of the absolute value of x y. Both slices through the origin are flat at height zero, so both partial derivatives are zero, but along the diagonals the surface rises in a crease."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{E(h,h)}{\\sqrt{2h^2}}=\\dfrac{\\lvert h\\rvert}{\\sqrt2\\,\\lvert h\\rvert}=\\dfrac1{\\sqrt2}\\not\\to0",
+      "\\text{continuous, partials } 0,\\ \\text{not differentiable}"
+     ],
+     "say": "Along the diagonal the error quotient stays at one over root two instead of tending to zero. So this function is continuous, has partial derivatives, and still has no tangent plane at the origin."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(a+h,b+k)-f(a,b)=f_x(a+\\theta_1h,b+k)\\,h+f_y(a,b+\\theta_2k)\\,k",
+      "\\dfrac{\\lvert E\\rvert}{\\sqrt{h^2+k^2}}\\le\\lvert f_x(\\cdot)-f_x(a,b)\\rvert+\\lvert f_y(\\cdot)-f_y(a,b)\\rvert\\to0"
+     ],
+     "say": "The practical test: if the partial derivatives are continuous, the mean value theorem in each variable shows the error quotient tends to zero, so the function is differentiable."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Implications that hold",
+      "items": [
+       "$C^1$ $\\Rightarrow$ differentiable",
+       "differentiable $\\Rightarrow$ continuous",
+       "differentiable $\\Rightarrow$ partials exist"
+      ]
+     },
+     "right": {
+      "title": "Counterexamples to the converses",
+      "items": [
+       "$\\frac{xy}{x^2+y^2}$: partials, not continuous",
+       "$\\sqrt{\\lvert xy\\rvert}$: continuous, not differentiable",
+       "$r^2\\sin\\frac1r$: differentiable, not $C^1$"
+      ]
+     },
+     "say": "The hierarchy: continuous partials give differentiability, which gives continuity and partial derivatives. None of these arrows reverses, and each failure has a standard counterexample."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F(x,y)=\\left(x^2y,\\ x+\\sin y,\\ e^{xy}\\right)",
+      "D\\mathbf F(1,0)=\\begin{pmatrix}0&1\\\\1&1\\\\0&1\\end{pmatrix}",
+      "\\mathbf F(1.1,-0.05)\\approx(0,1,1)+(-0.05,\\,0.05,\\,-0.05)"
+     ],
+     "say": "For a map with several outputs the partial derivatives form the derivative matrix, one row per component. Multiplying it by the small step gives the linear estimate of the change in every output at once."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Compute $f_x$ and $f_y$ at the point",
+      "Tangent plane: $z=f+f_x(x-a)+f_y(y-b)$",
+      "Estimate values and errors with $dz$",
+      "Continuous partials: differentiable",
+      "Exceptional points: test the error quotient"
+     ],
+     "say": "To summarise: find the partial derivatives, write the plane, use differentials for estimates, quote the continuous partials theorem where it applies, and test the error quotient directly at exceptional points."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-5",
+   "title": "The chain rule",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The chain rule",
+     "sub": "Adding up every route a change can take",
+     "say": "When a quantity depends on variables that depend on other variables, a small change can reach it by several routes. The chain rule multiplies the rates along each route and adds the results."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2*y",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "levels": 10,
+     "show": [
+      "constraint x^2 + y^2 - 1"
+     ],
+     "say": "The level curves of x squared y, and the unit circle. A point moving round the circle crosses the level curves, and the value it sees changes at the rate f x x dot plus f y y dot."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{dz}{dt}=\\dfrac{\\partial z}{\\partial x}\\dfrac{dx}{dt}+\\dfrac{\\partial z}{\\partial y}\\dfrac{dy}{dt}",
+      "z=x^2y,\\ x=\\cos t,\\ y=\\sin t",
+      "\\dfrac{dz}{dt}=2xy(-\\sin t)+x^2\\cos t=\\cos^3t-2\\cos t\\sin^2t"
+     ],
+     "say": "On the unit circle, with x equal to cos t and y equal to sin t, the chain rule gives the rate as cos cubed t minus two cos t sin squared t, without writing the composite first."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta z=f_x\\Delta x+f_y\\Delta y+\\varepsilon(\\Delta x,\\Delta y)\\sqrt{\\Delta x^2+\\Delta y^2}",
+      "\\dfrac{\\Delta z}{\\Delta t}=f_x\\dfrac{\\Delta x}{\\Delta t}+f_y\\dfrac{\\Delta y}{\\Delta t}+\\varepsilon\\cdot\\dfrac{\\sqrt{\\Delta x^2+\\Delta y^2}}{\\Delta t}",
+      "\\varepsilon\\to0,\\ \\text{fraction bounded}\\ \\Rightarrow\\ \\dfrac{dz}{dt}=f_xx'+f_yy'"
+     ],
+     "say": "The proof divides the differentiability formula by the time step. The main terms become the chain rule, and the error is a vanishing epsilon times a bounded fraction, so it disappears."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$z$ depends on $x$ and $y$",
+      "$x$ and $y$ depend on $s$ and $t$",
+      "$\\frac{\\partial z}{\\partial s}=\\frac{\\partial z}{\\partial x}\\frac{\\partial x}{\\partial s}+\\frac{\\partial z}{\\partial y}\\frac{\\partial y}{\\partial s}$",
+      "one product for each path from $z$ down to $s$"
+     ],
+     "say": "With two parameters, draw a tree: z at the top, then x and y, then s and t. The partial of z with respect to s is a sum over all paths down to s, multiplying along each path."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "D(\\mathbf f\\circ\\mathbf g)(\\mathbf a)=D\\mathbf f(\\mathbf g(\\mathbf a))\\,D\\mathbf g(\\mathbf a)",
+      "\\begin{pmatrix}6&-1\\\\2&3\\end{pmatrix}\\begin{pmatrix}1&1\\\\2&1\\end{pmatrix}=\\begin{pmatrix}4&5\\\\8&5\\end{pmatrix}"
+     ],
+     "say": "In general the derivative matrix of a composition is the product of the derivative matrices, outer function on the left. In the worked example the product is four, five, eight, five."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^3 + y^3 - 6*x*y",
+     "x": [
+      -4,
+      5
+     ],
+     "y": [
+      -4,
+      5
+     ],
+     "levels": 8,
+     "show": [
+      "constraint x^3 + y^3 - 6*x*y",
+      "point 3 3"
+     ],
+     "say": "The folium x cubed plus y cubed equals six x y is the zero level curve of F. At the marked point three, three, its slope is minus F x over F y, which is minus one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F(x,y)=0,\\ F_y\\neq0\\ \\Rightarrow\\ \\dfrac{dy}{dx}=-\\dfrac{F_x}{F_y}",
+      "F(x,y,z)=0,\\ F_z\\neq0\\ \\Rightarrow\\ \\dfrac{\\partial z}{\\partial x}=-\\dfrac{F_x}{F_z}",
+      "x^2+2y^2+3z^2+xyz=7:\\quad z_x=-\\tfrac37,\\ z_y=-\\tfrac57"
+     ],
+     "say": "The implicit function theorem says that when the partial derivative in the dependent variable is not zero, the equation really defines a function, and the chain rule gives its derivatives."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "u_r=u_x\\cos\\theta+u_y\\sin\\theta",
+      "u_\\theta=-ru_x\\sin\\theta+ru_y\\cos\\theta",
+      "u_{xx}+u_{yy}=u_{rr}+\\tfrac1ru_r+\\tfrac1{r^2}u_{\\theta\\theta}"
+     ],
+     "say": "In polar coordinates the chain rule gives u r and u theta from u x and u y. Applied twice, it turns the Laplacian into u r r, plus u r over r, plus u theta theta over r squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "g(t)=f(tx,ty)=t^nf(x,y)",
+      "g'(t)=xf_x(tx,ty)+yf_y(tx,ty)=nt^{n-1}f(x,y)",
+      "t=1:\\quad xf_x+yf_y=nf"
+     ],
+     "say": "Euler's theorem: differentiate f of t x, t y in two ways, by the chain rule and by homogeneity, then set t equal to one. The result is x f x plus y f y equals n f."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2*y/(x^2 + y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "show": [
+      "slice y=0",
+      "slice x=0",
+      "point 0.5 0.5"
+     ],
+     "say": "A warning. Both slices of x squared y over x squared plus y squared through the origin are flat, so both partials there are zero. But the marked point above the diagonal is at height one quarter."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(t,t)=\\dfrac{t^3}{2t^2}=\\dfrac t2,\\qquad \\dfrac{d}{dt}f(t,t)\\Big\\rvert_{0}=\\dfrac12",
+      "f_x(0,0)\\cdot1+f_y(0,0)\\cdot1=0\\neq\\dfrac12",
+      "\\text{the chain rule needs } f \\text{ differentiable}"
+     ],
+     "say": "Along the diagonal the function is t over two, with rate one half, but the chain rule formula would give zero. The function is not differentiable at the origin, so the chain rule does not apply."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw the tree of dependences",
+      "One product per path, then add",
+      "In matrix form: multiply Jacobians",
+      "Implicit: $-F_x/F_y$ when $F_y\\neq0$",
+      "Check the outer function is differentiable"
+     ],
+     "say": "The method: draw the tree, multiply along each path and add, or multiply Jacobian matrices. Use minus F x over F y for implicit curves, and always check that the outer function is differentiable."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-6",
+   "title": "Directional derivatives and the gradient",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Directional derivatives and the gradient",
+     "sub": "Which way is up, and how steep?",
+     "say": "Partial derivatives only measure slopes due east and due north. Today we measure the slope in every direction, and find one vector, the gradient, that knows all of them."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "D_{\\mathbf u}f(a,b)=\\lim_{h\\to0}\\frac{f(a+hu_1,\\,b+hu_2)-f(a,b)}{h}",
+      "\\lvert\\mathbf u\\rvert=1",
+      "D_{\\mathbf i}f=f_x,\\qquad D_{\\mathbf j}f=f_y"
+     ],
+     "say": "Step a distance h from the point in the direction of a unit vector u, and divide the change in f by h. The limit is the directional derivative. Along i and j it gives the partial derivatives."
+    },
+    {
+     "kind": "surface",
+     "fn": "4 - 0.5*x^2 - y^2",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "point 1 1",
+      "slice x=1",
+      "slice y=1"
+     ],
+     "say": "Here is a hill, z equals four minus half x squared minus y squared. The two slices through the point one, one have slopes minus one along x and minus two along y: the partial derivatives."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u",
+      "\\nabla f(1,1)=\\langle -1,-2\\rangle",
+      "\\mathbf u=\\langle 0.6,-0.8\\rangle:\\quad D_{\\mathbf u}f=-0.6+1.6=1"
+     ],
+     "say": "For a differentiable function every directional slope is a dot product with the gradient. At one, one, walking in the direction zero point six, minus zero point eight, the hill rises at rate one."
+    },
+    {
+     "kind": "surface",
+     "fn": "4 - 0.5*x^2 - y^2",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "point 1 1",
+      "gradient 1 1"
+     ],
+     "say": "The gold arrow on the floor below the point one, one is the gradient, minus one, minus two. It points in the steepest uphill direction, and the steepest slope is its length, root five."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "D_{\\mathbf u}f=\\lvert\\nabla f\\rvert\\,\\lvert\\mathbf u\\rvert\\cos\\theta=\\lvert\\nabla f\\rvert\\cos\\theta",
+      "\\theta=0:\\ \\text{largest rate } \\lvert\\nabla f\\rvert",
+      "\\theta=\\tfrac{\\pi}{2}:\\ \\text{rate } 0",
+      "\\theta=\\pi:\\ \\text{smallest rate } -\\lvert\\nabla f\\rvert"
+     ],
+     "say": "Write the dot product with the angle between the gradient and u. The rate is largest, the length of the gradient, along the gradient, zero at right angles to it, and most negative straight opposite."
+    },
+    {
+     "kind": "contour",
+     "fn": "4 - 0.5*x^2 - y^2",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 8,
+     "show": [
+      "gradients"
+     ],
+     "say": "On the contour map the same hill becomes nested ellipses. Every gradient arrow crosses the level curves at right angles and points towards higher values, inwards to the summit."
+    },
+    {
+     "kind": "contour",
+     "fn": "4 - 0.5*x^2 - y^2",
+     "x": [
+      -2.5,
+      2.5
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 8,
+     "show": [
+      "point 1 1",
+      "gradient 1 1"
+     ],
+     "say": "At the point one, one the function has the value two point five. The gradient there, minus one, minus two, is perpendicular to the level curve through that point."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(\\mathbf r(t))=k",
+      "\\frac{d}{dt}f(\\mathbf r(t))=\\nabla f(\\mathbf r(t))\\cdot\\mathbf r'(t)=0",
+      "\\nabla f(P)\\perp\\mathbf r'(t_0)"
+     ],
+     "say": "Why perpendicular? A curve in the level set keeps f constant. Differentiating with the chain rule gives the gradient dotted with the velocity equal to zero, for every such curve."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt((6 - x^2 - 2*y^2)/3)",
+     "x": [
+      -2.4,
+      2.4
+     ],
+     "y": [
+      -1.7,
+      1.7
+     ],
+     "show": [
+      "point 1 1",
+      "tangentplane 1 1"
+     ],
+     "say": "The upper half of the ellipsoid x squared plus two y squared plus three z squared equals six, with its tangent plane at the point one, one, one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\nabla F(1,1,1)=\\langle 2,4,6\\rangle",
+      "2(x-1)+4(y-1)+6(z-1)=0",
+      "x+2y+3z=6",
+      "\\mathbf r(t)=\\langle 1+2t,\\,1+4t,\\,1+6t\\rangle"
+     ],
+     "say": "The gradient of F at one, one, one is two, four, six. It is the normal, so the tangent plane is x plus two y plus three z equals six, and the normal line runs along it."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find $\\nabla f$ at the point",
+      "Make the direction a unit vector",
+      "Dot them: $D_{\\mathbf u}f=\\nabla f\\cdot\\mathbf u$",
+      "Steepest rate: $\\lvert\\nabla f\\rvert$, along $\\nabla f$",
+      "Level sets: $\\nabla F$ is the normal"
+     ],
+     "say": "The toolkit: compute the gradient, turn the direction into a unit vector, take the dot product. The steepest rate is the gradient's length, and the gradient is normal to every level set."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-7",
+   "title": "Maxima and minima",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Maxima and minima",
+     "sub": "Peaks, pits and passes",
+     "say": "Where is a function of two variables largest or smallest? We find the level points, sort peaks from pits from passes, and then hunt on closed regions, boundary included."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 + y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "point 0 0",
+      "tangentplane 0 0"
+     ],
+     "say": "The paraboloid z equals x squared plus y squared has its lowest point at the origin. The tangent plane there is horizontal: both partial derivatives are zero."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 - y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "point 0 0",
+      "tangentplane 0 0"
+     ],
+     "say": "A horizontal tangent plane does not guarantee an extremum. On the saddle z equals x squared minus y squared the origin is critical, but the surface rises along x and falls along y."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "g(t)=f(a+t,b)\\ \\text{has a local extremum at } t=0",
+      "g'(0)=f_x(a,b)=0",
+      "\\text{likewise } f_y(a,b)=0",
+      "\\nabla f(a,b)=\\mathbf 0"
+     ],
+     "say": "Fermat's theorem: restrict f to the horizontal line through an interior extremum. The one-variable function has an extremum there, so its derivative, the partial derivative, is zero. Do the same for y."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "H=\\begin{pmatrix}f_{xx}&f_{xy}\\\\f_{xy}&f_{yy}\\end{pmatrix},\\quad D=f_{xx}f_{yy}-f_{xy}^2",
+      "D>0,\\ f_{xx}>0:\\ \\text{local min}",
+      "D>0,\\ f_{xx}<0:\\ \\text{local max}",
+      "D<0:\\ \\text{saddle};\\quad D=0:\\ \\text{no information}"
+     ],
+     "say": "The second derivative test uses the determinant of the Hessian. Positive D means a bowl, up or down according to the sign of f x x. Negative D means a saddle. Zero means the test is silent."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^3 + y^3 - 3*x*y",
+     "x": [
+      -1.5,
+      2
+     ],
+     "y": [
+      -1.5,
+      2
+     ],
+     "z": [
+      -4,
+      5
+     ],
+     "show": [
+      "point 0 0",
+      "point 1 1"
+     ],
+     "say": "The surface z equals x cubed plus y cubed minus three x y has two critical points: a saddle at the origin, where D is minus nine, and a local minimum at one, one."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^3 + y^3 - 3*x*y",
+     "x": [
+      -1.5,
+      2
+     ],
+     "y": [
+      -1.5,
+      2
+     ],
+     "levels": 10,
+     "show": [
+      "point 0 0",
+      "point 1 1",
+      "gradients"
+     ],
+     "say": "On the contour map the value at the origin is zero and at one, one it is minus one. Around the minimum every gradient arrow points away from it, uphill in all directions."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^4 - y^4",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "point 0 0"
+     ],
+     "say": "Here D is zero at the origin and the test says nothing. The surface x to the fourth minus y to the fourth is very flat there, yet it is still a saddle: up along x, down along y."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Critical points inside the region",
+      "Parametrise each boundary piece",
+      "One-variable extremes on each piece",
+      "Include the corners",
+      "Compare all the values"
+     ],
+     "say": "On a closed bounded region a continuous function has a largest and smallest value. Find interior critical points, solve the boundary as one-variable problems, keep the corners, and compare."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 - x*y + y^2 - 3*x",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "levels": 10,
+     "show": [
+      "point 2 1",
+      "point 0 3"
+     ],
+     "say": "On the square from zero to three, the minimum, minus three, is at the interior critical point two, one. The maximum, nine, is on the boundary, at the corner zero, three."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "S(m,b)=\\sum_{i}(y_i-mx_i-b)^2",
+      "m\\sum x_i^2+b\\sum x_i=\\sum x_iy_i,\\quad m\\sum x_i+bn=\\sum y_i",
+      "(0,1),(1,3),(2,4),(3,4):\\ 14m+6b=23,\\ 6m+4b=12",
+      "m=1,\\quad b=1.5"
+     ],
+     "say": "Least squares: choose the slope m and intercept b that make the sum of squared errors smallest. Setting both partials to zero gives the normal equations; for our four points, m is one and b one point five."
+    },
+    {
+     "kind": "surface",
+     "fn": "(1 - y)^2 + (3 - x - y)^2 + (4 - 2*x - y)^2 + (4 - 3*x - y)^2",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "point 1 1.5"
+     ],
+     "say": "Here is the error S drawn as a surface over the plane of slope m and intercept b. It is a bowl with a single lowest point, at slope one and intercept one point five."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Local test",
+      "items": [
+       "$\\nabla f=\\mathbf 0$ gives candidates",
+       "$D$ and $f_{xx}$ classify them",
+       "$D=0$: look directly"
+      ]
+     },
+     "right": {
+      "title": "Absolute extrema",
+      "items": [
+       "closed bounded region",
+       "interior critical points",
+       "boundary and corners, then compare"
+      ]
+     },
+     "say": "Two jobs, two tools. Locally, a zero gradient gives candidates and the Hessian classifies them. Globally, on a closed bounded region, compare interior critical values with the boundary."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-3-8",
+   "title": "Lagrange multipliers",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Lagrange multipliers",
+     "sub": "Optimising with a constraint",
+     "say": "Often we may not go anywhere we like: we must stay on a curve or a surface. Lagrange multipliers find the largest and smallest values of a function along a constraint."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 + x*y + y^2",
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "y": [
+      -1.6,
+      1.6
+     ],
+     "levels": 9,
+     "show": [
+      "constraint x^2 + y^2 - 1"
+     ],
+     "say": "The level curves of f equals x squared plus x y plus y squared are tilted ellipses. The gold curve is the constraint, the unit circle. We want the extreme values of f along it."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 + x*y + y^2",
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "y": [
+      -1.6,
+      1.6
+     ],
+     "levels": 9,
+     "show": [
+      "constraint x^2 + y^2 - 1",
+      "point 0.7071 0.7071",
+      "gradient 0.7071 0.7071"
+     ],
+     "say": "At the point one over root two, one over root two, f equals one point five. The level curve there touches the circle, and the gradient points straight out, along the circle's normal."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\nabla f=\\lambda\\nabla g,\\qquad g(x,y)=k",
+      "2x+y=2\\lambda x",
+      "x+2y=2\\lambda y",
+      "x^2+y^2=1"
+     ],
+     "say": "Tangent curves have parallel normals, so the gradient of f is a multiple lambda of the gradient of g. With the constraint that makes three equations in x, y and lambda."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(x-y)=2\\lambda(x-y),\\qquad 3(x+y)=2\\lambda(x+y)",
+      "y=x:\\ \\lambda=\\tfrac32,\\ f=\\tfrac32",
+      "y=-x:\\ \\lambda=\\tfrac12,\\ f=\\tfrac12"
+     ],
+     "say": "Subtracting and adding the first two equations splits the problem into cases. Along y equals x, f is three halves, the maximum. Along y equals minus x, f is one half, the minimum."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 + x*y + y^2",
+     "x": [
+      -1.6,
+      1.6
+     ],
+     "y": [
+      -1.6,
+      1.6
+     ],
+     "levels": 9,
+     "show": [
+      "constraint x^2 + y^2 - 1",
+      "point 0.7071 -0.7071"
+     ],
+     "say": "At one over root two, minus one over root two, the value is one half, the minimum on the circle. Here the circle touches the level ellipse of value one half, which lies inside it."
+    },
+    {
+     "kind": "contour",
+     "fn": "x*y",
+     "x": [
+      -3.5,
+      3.5
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 10,
+     "show": [
+      "constraint x^2 + 4*y^2 - 8",
+      "point 2 1"
+     ],
+     "say": "Now f equals x y on the ellipse x squared plus four y squared equals eight. The maximum, two, occurs at the point two, one, where the hyperbola x y equals two just touches the ellipse."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Write $\\nabla f=\\lambda\\nabla g$ and $g=k$",
+      "Solve by cases; never divide by zero",
+      "Add points where $\\nabla g=\\mathbf 0$",
+      "Evaluate $f$ at every candidate",
+      "Closed and bounded: largest is the max"
+     ],
+     "say": "The method: write the equations, solve them carefully by cases, add any points where the gradient of g vanishes, evaluate f at every candidate, and compare."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "z": "1 - cos(t) - sin(t)",
+     "t": [
+      0,
+      6.2832
+     ],
+     "show": [
+      "tangent 3.6052"
+     ],
+     "say": "With two constraints, the plane x plus y plus z equals one cuts the cylinder in this ellipse. At t about three point six zero five, the tangent marks where x plus two y plus three z is largest."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\nabla f=\\lambda\\nabla g+\\mu\\nabla h",
+      "\\langle1,2,3\\rangle=\\lambda\\langle1,1,1\\rangle+\\mu\\langle2x,2y,0\\rangle",
+      "\\lambda=3,\\ \\mu=\\pm\\tfrac{\\sqrt5}{2}",
+      "f_{\\max}=3+\\sqrt5,\\quad f_{\\min}=3-\\sqrt5"
+     ],
+     "say": "The gradient of f must lie in the plane of the two normals. Solving gives lambda three and mu plus or minus root five over two, so the extremes are three plus and minus root five."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "M(k)=f(P(k))",
+      "M'(k)=\\nabla f\\cdot P'(k)=\\lambda\\,\\nabla g\\cdot P'(k)",
+      "g(P(k))=k\\ \\Rightarrow\\ \\nabla g\\cdot P'(k)=1",
+      "M'(k)=\\lambda"
+     ],
+     "say": "What is lambda? Let M of k be the best value when the constraint level is k. The chain rule and the constraint show that M prime of k equals lambda: the multiplier is a rate."
+    },
+    {
+     "kind": "contour",
+     "fn": "x",
+     "x": [
+      -0.5,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 8,
+     "show": [
+      "constraint y^2 - x^3",
+      "point 0 0"
+     ],
+     "say": "A warning. Minimise x on the cusp y squared equals x cubed. The minimum, zero, is at the sharp point at the origin, where the gradient of g is zero, so Lagrange's equations miss it."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "One constraint",
+      "items": [
+       "$\\nabla f=\\lambda\\nabla g$",
+       "need $\\nabla g\\neq\\mathbf 0$",
+       "level curve tangent to constraint"
+      ]
+     },
+     "right": {
+      "title": "Two constraints",
+      "items": [
+       "$\\nabla f=\\lambda\\nabla g+\\mu\\nabla h$",
+       "need $\\nabla g,\\nabla h$ not parallel",
+       "$\\nabla f$ in the plane of the normals"
+      ]
+     },
+     "say": "One constraint: the gradients are parallel, provided the constraint's gradient is not zero. Two constraints: the gradient of f lies in the plane of the two normals, provided they are not parallel."
+    }
+   ]
+  }
+ ]
+}

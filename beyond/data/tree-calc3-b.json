@@ -1,0 +1,37 @@
+{
+  "course": "calc3",
+  "part": "calc3-b",
+  "files": ["src/c3b.txt"],
+  "topics": [
+    {
+      "n": "4",
+      "title": "Multiple integrals",
+      "lectures": [
+        { "id": "c3-4-1", "code": "4.1", "title": "Double integrals over rectangles", "blurb": "Riemann sums of columns, integrability of continuous functions, iterated integrals, Fubini's theorem proved, choosing the order, and when Fubini fails.", "mins": 60 },
+        { "id": "c3-4-2", "code": "4.2", "title": "Double integrals over general regions", "blurb": "Extending by zero, sets of area zero, type I and type II regions, Fubini for regions proved, changing the order of integration, volumes between surfaces and Cauchy's repeated integration formula.", "mins": 60 },
+        { "id": "c3-4-3", "code": "4.3", "title": "Double integrals in polar coordinates", "blurb": "The exact area of a polar rectangle and dA = r dr dθ proved, discs, annuli, cardioids and petals, improper integrals and the power test, and the Gaussian integral √π proved by squeezing.", "mins": 60 },
+        { "id": "c3-4-4", "code": "4.4", "title": "Mass, centre of mass, moments and probability", "blurb": "Density and mass, moments and centres of mass, symmetry, moments of inertia, the parallel axis and Pappus theorems proved, joint densities, marginals, independence and Buffon's needle.", "mins": 60 },
+        { "id": "c3-4-5", "code": "4.5", "title": "Surface area", "blurb": "Tangent-plane parallelograms and the cross product, the area of a graph, the angle of the normal and areas of shadows, spheres, cones and paraboloids, and Schwarz's lantern.", "mins": 60 },
+        { "id": "c3-4-6", "code": "4.6", "title": "Triple integrals", "blurb": "Riemann sums over boxes, Fubini in three dimensions and the six orders, solids between two surfaces, changing the order, mass and centre of mass, and the simplex volume 1/n! proved.", "mins": 60 },
+        { "id": "c3-4-7", "code": "4.7", "title": "Cylindrical coordinates", "blurb": "Coordinates (r, θ, z), coordinate surfaces, the exact wedge volume and dV = r dz dr dθ, cones, paraboloids and caps, centroids, moments of inertia, Viviani and Steinmetz solids.", "mins": 60 },
+        { "id": "c3-4-8", "code": "4.8", "title": "Spherical coordinates", "blurb": "Distance and two angles, spheres, cones and half-planes, the volume element rho^2 sin phi derived from the wedge, ice-cream cones, centroids, the 2/5 MR^2 moment, Newton's shell theorem proved, and balls in n dimensions.", "mins": 60 },
+        { "id": "c3-4-9", "code": "4.9", "title": "Change of variables and the Jacobian", "blurb": "Maps of the plane, linear maps scale area by |det| (proved), the Jacobian, the change of variables theorem with its hypotheses, inverse Jacobians, substitutions that fit the region, 3D Jacobians, the ellipsoid and the Beta function.", "mins": 60 }
+      ]
+    },
+    {
+      "n": "5",
+      "title": "Vector calculus",
+      "lectures": [
+        { "id": "c3-5-1", "code": "5.1", "title": "Vector fields", "blurb": "Sketching fields, velocity and inverse-square force fields, gradient fields and level curves, conservative fields and the cross-partials test (proved), flow lines of linear fields, equipotentials, and the hairy ball theorem.", "mins": 60 },
+        { "id": "c3-5-2", "code": "5.2", "title": "Line integrals", "blurb": "Arc-length integrals and the mass of a wire, independence of parametrisation proved, work as the integral of F·dr, orientation, piecewise smooth curves, circulation and flux across plane curves.", "mins": 60 },
+        { "id": "c3-5-3", "code": "5.3", "title": "Conservative fields and the fundamental theorem for line integrals", "blurb": "The fundamental theorem proved, path independence and zero circulation, building a potential, the test P_y = Q_x and curl F = 0 on simply connected domains, the vortex counterexample, and conservation of energy.", "mins": 60 },
+        { "id": "c3-5-4", "code": "5.4", "title": "Green's theorem", "blurb": "Positive orientation, Green's theorem proved for regions of both types, unions and regions with holes, the flux form, area by line integrals and the shoelace formula, and the vortex around any curve.", "mins": 60 },
+        { "id": "c3-5-5", "code": "5.5", "title": "Curl and divergence", "blurb": "The del operator, divergence as flux per unit volume, curl as circulation per unit area and the paddle wheel, curl of a rigid rotation, curl grad = 0 and div curl = 0 proved, product rules, the Laplacian and harmonic functions.", "mins": 60 },
+        { "id": "c3-5-6", "code": "5.6", "title": "Parametric surfaces and their areas", "blurb": "Surfaces r(u,v) and grid curves, spheres, cones, tori and helicoids, normals and smoothness, the area element proved and shown independent of the parametrisation, and the first fundamental form.", "mins": 60 },
+        { "id": "c3-5-7", "code": "5.7", "title": "Surface integrals and flux", "blurb": "Integrals over surfaces, mass and centre of mass of shells, orientation and the Möbius strip, flux through parametric surfaces and graphs, and the inverse-square field's flux of 4π proved.", "mins": 60 },
+        { "id": "c3-5-8", "code": "5.8", "title": "Stokes' theorem", "blurb": "The right-hand rule for boundaries, Stokes' theorem proved for graphs from Green's theorem, surface independence, curl as circulation density, choosing the easier side, and Ampère's law.", "mins": 60 },
+        { "id": "c3-5-9", "code": "5.9", "title": "The divergence theorem", "blurb": "Flux out equals sources inside: the theorem proved for simple solids, cavities, Gauss's law and charged balls, the continuity equation, Archimedes' principle, and all the fundamental theorems as one.", "mins": 60 }
+      ]
+    }
+  ]
+}

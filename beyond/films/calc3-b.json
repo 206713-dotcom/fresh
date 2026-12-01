@@ -1,0 +1,2764 @@
+{
+ "part": "calc3-b",
+ "films": [
+  {
+   "lecture": "c3-4-1",
+   "title": "Double integrals over rectangles",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Double integrals over rectangles",
+     "sub": "Volume by columns, computed by slices",
+     "say": "A single integral adds up heights times widths along an interval. Today we add up heights times small areas over a rectangle, and find the volume under a surface."
+    },
+    {
+     "kind": "surface",
+     "fn": "4 - x^2 - y^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ],
+     "z": [
+      0,
+      4
+     ],
+     "say": "Here is the surface z equals four minus x squared minus y squared over the unit square. Its height runs from four at the corner nearest the origin down to two at the far corner."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Cut $R$ into $mn$ small rectangles $R_{ij}$ of area $\\Delta A_{ij}$",
+      "Pick a sample point $(x_{ij}^*,y_{ij}^*)$ in each",
+      "Column volume: $f(x_{ij}^*,y_{ij}^*)\\,\\Delta A_{ij}$",
+      "Add all the columns: a double Riemann sum"
+     ],
+     "say": "To measure that volume, cut the square into small rectangles, stand a column on each one with height f at a sample point, and add the volumes of all the columns."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "S(P)=\\sum_{i=1}^{m}\\sum_{j=1}^{n}f(x_{ij}^*,y_{ij}^*)\\,\\Delta A_{ij}",
+      "\\iint_R f\\,dA=\\lim_{\\lVert P\\rVert\\to0}S(P)"
+     ],
+     "say": "The double Riemann sum is the total of those column volumes. As the mesh of the grid shrinks to zero, the sums tend to the double integral of f over R."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 + y",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      2
+     ],
+     "levels": 9,
+     "show": [
+      "point 0.5 0.5",
+      "point 0.5 1.5",
+      "point 1.5 0.5",
+      "point 1.5 1.5"
+     ],
+     "say": "A level-curve map of x squared plus y on a two by two square, with the midpoints of four unit squares marked. Adding the values there gives a midpoint estimate of nine."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{midpoint sum}=0.75+1.75+2.75+3.75=9",
+      "\\text{exact}=\\tfrac{16}{3}+4=\\tfrac{28}{3}\\approx9.333"
+     ],
+     "say": "The four midpoint values add to nine, while the exact integral is twenty-eight thirds. The whole error comes from the curved x squared part, which the midpoints underestimate."
+    },
+    {
+     "kind": "surface",
+     "fn": "4 - x^2 - y^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ],
+     "z": [
+      0,
+      4
+     ],
+     "show": [
+      "slice x=0.5"
+     ],
+     "say": "Back to the paraboloid. Freeze x at one half and slice the solid with that vertical plane. The cut face is a region under a curve in y, with an ordinary area."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A(x)=\\int_0^1(4-x^2-y^2)\\,dy=\\tfrac{11}{3}-x^2",
+      "V=\\int_0^1\\left(\\tfrac{11}{3}-x^2\\right)dx=\\tfrac{10}{3}"
+     ],
+     "say": "That cross-section has area eleven thirds minus x squared. Adding the slices from x equals zero to one gives the volume, ten thirds. This is an iterated integral."
+    },
+    {
+     "kind": "surface",
+     "fn": "4 - x^2 - y^2",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ],
+     "z": [
+      0,
+      4
+     ],
+     "show": [
+      "slice y=0.5"
+     ],
+     "say": "Now slice the other way, freezing y instead. Fubini's theorem says that for a continuous function, adding these slices gives exactly the same volume as before."
+    },
+    {
+     "kind": "region",
+     "lower": "1",
+     "upper": "3",
+     "x": [
+      0,
+      2
+     ],
+     "show": "strips-x",
+     "say": "The rectangle from zero to two in x and one to three in y, cut into thin vertical strips. Integrating in y first adds up along each strip, then the strips are added."
+    },
+    {
+     "kind": "region",
+     "lower": "1",
+     "upper": "3",
+     "x": [
+      0,
+      2
+     ],
+     "show": "strips-y",
+     "say": "The same rectangle cut into horizontal strips instead. Integrating in x first adds along each horizontal strip. On a rectangle, the limits stay constant either way."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^2\\!\\int_1^3(x^2+3y)\\,dy\\,dx=\\int_0^2(2x^2+12)\\,dx=\\tfrac{88}{3}",
+      "\\int_1^3\\!\\int_0^2(x^2+3y)\\,dx\\,dy=\\int_1^3\\left(\\tfrac83+6y\\right)dy=\\tfrac{88}{3}"
+     ],
+     "say": "For x squared plus three y on that rectangle, both orders give eighty-eight thirds. The inner limits always belong to the inner differential, and the outer limits to the outer one."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Fubini applies",
+      "items": [
+       "$f$ continuous on closed $R$",
+       "both orders agree",
+       "$\\iint g(x)h(y)\\,dA=\\int g\\int h$"
+      ]
+     },
+     "right": {
+      "title": "Fubini fails",
+      "items": [
+       "$f=\\frac{x^2-y^2}{(x^2+y^2)^2}$ on $[0,1]^2$",
+       "unbounded near the origin",
+       "orders give $\\frac\\pi4$ and $-\\frac\\pi4$"
+      ]
+     },
+     "say": "On the left, a continuous function on a closed rectangle: both orders agree, and products split into single integrals. On the right, an unbounded function whose two orders disagree, so the hypothesis matters."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-2",
+   "title": "Double integrals over general regions",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Double integrals over general regions",
+     "sub": "Curved limits and changing the order",
+     "say": "Most regions are not rectangles. Today we integrate over regions bounded by curves, and learn to slice the same region in two different ways."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Put $D$ inside a rectangle $R$",
+      "Extend $f$ by zero: $F=f$ on $D$, $F=0$ off $D$",
+      "Define $\\iint_D f\\,dA=\\iint_R F\\,dA$",
+      "Any rectangle containing $D$ gives the same answer"
+     ],
+     "say": "The definition: put the region inside a rectangle, extend f by zero outside the region, and integrate over the rectangle. The extra part adds nothing, so any rectangle gives the same answer."
+    },
+    {
+     "kind": "region",
+     "lower": "x^2",
+     "upper": "x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-x",
+     "say": "The region between the parabola y equals x squared and the line y equals x, cut into vertical strips. Each strip runs from the parabola at the bottom to the line at the top."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^1\\!\\int_{x^2}^{x}xy\\,dy\\,dx=\\int_0^1\\tfrac12\\left(x^3-x^5\\right)dx=\\tfrac1{24}"
+     ],
+     "say": "Integrating x times y along each vertical strip gives one half of x cubed minus x to the fifth. Adding the strips from zero to one gives one twenty-fourth."
+    },
+    {
+     "kind": "region",
+     "lower": "x^2",
+     "upper": "x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-y",
+     "say": "The same region with horizontal strips. Now each strip enters on the line x equals y and leaves on the curve x equals the square root of y, so the region is also type two."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Type I",
+      "items": [
+       "$a\\le x\\le b$",
+       "$g_1(x)\\le y\\le g_2(x)$",
+       "vertical strips, $dy\\,dx$"
+      ]
+     },
+     "right": {
+      "title": "Type II",
+      "items": [
+       "$c\\le y\\le d$",
+       "$h_1(y)\\le x\\le h_2(y)$",
+       "horizontal strips, $dx\\,dy$"
+      ]
+     },
+     "say": "Type one regions have constant x limits and y between two curves, sliced by vertical strips. Type two regions have constant y limits and x between two curves, sliced by horizontal strips."
+    },
+    {
+     "kind": "region",
+     "lower": "(x - 2 - sqrt(x) + abs(x - 2 + sqrt(x)))/2",
+     "upper": "sqrt(x)",
+     "x": [
+      0,
+      4
+     ],
+     "show": "strips-y",
+     "say": "The region between the parabola x equals y squared and the line x equals y plus two. Horizontal strips always run from the parabola to the line, so one integral is enough."
+    },
+    {
+     "kind": "region",
+     "lower": "(x - 2 - sqrt(x) + abs(x - 2 + sqrt(x)))/2",
+     "upper": "sqrt(x)",
+     "x": [
+      0,
+      4
+     ],
+     "show": "strips-x",
+     "say": "With vertical strips, the bottom of a strip is the parabola until x equals one, and then the line. This order needs the region split into two pieces."
+    },
+    {
+     "kind": "region",
+     "lower": "0",
+     "upper": "2*x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-y",
+     "say": "The triangle under the line y equals two x, for x from zero to one. With horizontal strips we would have to integrate e to the x squared in x, which is impossible in elementary terms."
+    },
+    {
+     "kind": "region",
+     "lower": "0",
+     "upper": "2*x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-x",
+     "say": "Slice the same triangle vertically instead. Each strip has length two x, and that length is exactly the factor the integrand needs."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_0^2\\!\\int_{y/2}^{1}e^{x^2}\\,dx\\,dy=\\int_0^1\\!\\int_0^{2x}e^{x^2}\\,dy\\,dx",
+      "=\\int_0^1 2x\\,e^{x^2}\\,dx=e-1"
+     ],
+     "say": "Changing the order turns the impossible integral into the integral of two x times e to the x squared, which is e to the x squared, so the answer is e minus one."
+    },
+    {
+     "kind": "surface",
+     "fn": "2 - x^2 - 2*y^2",
+     "x": [
+      -1.4,
+      1.4
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      -2,
+      2
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The gap between the paraboloid on top and the surface z equals y squared below is two minus x squared minus two y squared. It is positive inside the ellipse where the surfaces meet."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Sketch the region from the given limits",
+      "Find the corners where the curves meet",
+      "Read off the constant range of the new outer variable",
+      "Find where a strip enters and leaves",
+      "Split the region if that curve changes"
+     ],
+     "say": "To change the order: sketch the region, find its corners, read off the range of the new outer variable, find where each strip enters and leaves, and split if the boundary curve changes."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-3",
+   "title": "Double integrals in polar coordinates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Double integrals in polar coordinates",
+     "sub": "Round regions, the factor r, and the Gaussian integral",
+     "say": "Discs, rings and petals are clumsy in x and y but simple in polar coordinates. Today we find the area element in polar form and use it to evaluate the Gaussian integral."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "1",
+     "outer": "2",
+     "t": [
+      0,
+      1.5708
+     ],
+     "say": "A polar rectangle: the radius runs from one to two and the angle from zero to a right angle. It is a quarter of a ring, not a rectangle in x and y."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{area}=\\tfrac12\\left(b^2-a^2\\right)(\\beta-\\alpha)",
+      "=\\tfrac{a+b}{2}\\,(b-a)\\,(\\beta-\\alpha)=r^*\\,\\Delta r\\,\\Delta\\theta"
+     ],
+     "say": "Its area is a big sector minus a small one. Factorising shows the area is exactly the mean radius times the change in radius times the change in angle."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dA=r\\,dr\\,d\\theta",
+      "\\iint_D f\\,dA=\\int_\\alpha^\\beta\\!\\int_{h_1(\\theta)}^{h_2(\\theta)}f(r\\cos\\theta,r\\sin\\theta)\\,r\\,dr\\,d\\theta"
+     ],
+     "say": "So in polar coordinates the area element is r d r d theta. To integrate over a polar region, the radius runs between two curves and the angle between two constants."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "2*cos(t)",
+     "t": [
+      -1.5708,
+      1.5708
+     ],
+     "say": "The disc bounded by the circle r equals two cos theta, centred at one on the x axis. It is traced once as theta runs from minus a right angle to plus a right angle."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "1",
+     "outer": "1 + cos(t)",
+     "t": [
+      -1.5708,
+      1.5708
+     ],
+     "say": "The region inside the cardioid r equals one plus cos theta and outside the unit circle. The curves cross at plus and minus a right angle, and the area is two plus pi over four."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "cos(2*t)",
+     "t": [
+      -0.7854,
+      0.7854
+     ],
+     "say": "One petal of the rose r equals cos two theta, for theta between minus and plus a quarter of pi. Its area is one half the integral of cos squared two theta, which is pi over eight."
+    },
+    {
+     "kind": "surface",
+     "fn": "exp(-(x^2 + y^2))",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "z": [
+      0,
+      1
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The Gaussian bump z equals e to the minus x squared plus y squared. It depends only on the distance from the origin, so its contours are circles."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\iint_{r\\le\\rho}e^{-(x^2+y^2)}\\,dA=\\int_0^{2\\pi}\\!\\int_0^\\rho e^{-r^2}r\\,dr\\,d\\theta=\\pi\\left(1-e^{-\\rho^2}\\right)"
+     ],
+     "say": "Over a disc of radius rho, the factor r is exactly what e to the minus r squared needs, and the volume is pi times one minus e to the minus rho squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "D_a\\subseteq[-a,a]^2\\subseteq D_{a\\sqrt2}",
+      "\\pi\\left(1-e^{-a^2}\\right)\\le\\left(\\int_{-a}^a e^{-x^2}dx\\right)^2\\le\\pi\\left(1-e^{-2a^2}\\right)"
+     ],
+     "say": "The square of side two a sits between the discs of radius a and a root two. Over the square the integral is the square of a single integral, so it is squeezed between two disc values."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_{-\\infty}^{\\infty}e^{-x^2}\\,dx=\\sqrt\\pi",
+      "\\Gamma\\left(\\tfrac12\\right)=\\sqrt\\pi,\\qquad \\int_{-\\infty}^{\\infty}\\tfrac{1}{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx=1"
+     ],
+     "say": "Letting a grow, both bounds tend to pi, so the Gaussian integral is root pi. It follows that gamma of one half is root pi and that the normal density integrates to one."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Near the origin",
+      "items": [
+       "$\\iint_{r\\le1}r^{-2p}\\,dA=2\\pi\\int_0^1 r^{1-2p}\\,dr$",
+       "converges iff $p<1$",
+       "value $\\frac{\\pi}{1-p}$"
+      ]
+     },
+     "right": {
+      "title": "Near infinity",
+      "items": [
+       "$\\iint_{r\\ge1}r^{-2p}\\,dA=2\\pi\\int_1^\\infty r^{1-2p}\\,dr$",
+       "converges iff $p>1$",
+       "value $\\frac{\\pi}{p-1}$"
+      ]
+     },
+     "say": "The power test in the plane. Near the origin, r to the minus two p is integrable exactly when p is less than one; near infinity, exactly when p is greater than one."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-4",
+   "title": "Mass, centre of mass, moments and probability",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Mass, moments and probability",
+     "sub": "Double integrals with a density",
+     "say": "A double integral adds up anything spread over a region with a density. Today the density is mass, then probability, and the same integrals answer both kinds of question."
+    },
+    {
+     "kind": "region",
+     "lower": "0",
+     "upper": "x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-x",
+     "say": "A thin plate occupies the triangle under the line y equals x, for x from zero to one. Each vertical strip carries a little mass, and adding the strips gives the total."
+    },
+    {
+     "kind": "contour",
+     "fn": "x*y",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1
+     ],
+     "levels": 9,
+     "show": [
+      "point 0.8 0.5333"
+     ],
+     "say": "Level curves of the density x times y. The plate is heaviest near the corner at one, one, and its centre of mass, marked at four fifths and eight fifteenths, is pulled toward that corner."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "m=\\iint_D xy\\,dA=\\tfrac18",
+      "M_y=\\iint_D x\\cdot xy\\,dA=\\tfrac1{10},\\quad M_x=\\iint_D y\\cdot xy\\,dA=\\tfrac1{15}",
+      "(\\bar x,\\bar y)=\\left(\\tfrac45,\\tfrac8{15}\\right)"
+     ],
+     "say": "The mass is one eighth. The moments are one tenth and one fifteenth, and dividing each by the mass gives the centre of mass, four fifths and eight fifteenths."
+    },
+    {
+     "kind": "region",
+     "lower": "0",
+     "upper": "sqrt(1 - x^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "show": "strips-x",
+     "say": "A uniform half disc of radius one. It is symmetric about the y axis and so is its density, so the centre of mass lies on that axis."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\bar y=\\frac{1}{\\pi a^2/2}\\int_0^\\pi\\!\\int_0^a r\\sin\\theta\\,r\\,dr\\,d\\theta=\\frac{4a}{3\\pi}"
+     ],
+     "say": "In polar coordinates the moment about the x axis is two thirds a cubed. Dividing by the area gives the height of the centroid, four a over three pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "I_x=\\iint y^2\\rho\\,dA,\\quad I_y=\\iint x^2\\rho\\,dA",
+      "I_0=I_x+I_y,\\qquad R=\\sqrt{I/m}",
+      "I_{\\mathbf p}=I_{\\mathbf c}+m\\,\\lvert\\mathbf p-\\mathbf c\\rvert^2"
+     ],
+     "say": "Second moments measure resistance to spinning. The moment about the origin is the sum of those about the two axes, and the parallel axis theorem moves the axis away from the centre of mass."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "2*cos(t)",
+     "t": [
+      -1.5708,
+      1.5708
+     ],
+     "say": "A disc with a point of its rim at the origin. Integrating r cubed over it gives three halves m a squared, exactly what the parallel axis theorem predicts."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Region of area $A$ on one side of a line $L$",
+      "Its centroid travels a circle of length $2\\pi\\bar d$",
+      "Volume of revolution $V=2\\pi\\bar d\\,A$",
+      "Torus: $V=2\\pi b\\cdot\\pi a^2=2\\pi^2a^2b$"
+     ],
+     "say": "Pappus's theorem: revolve a region about a line it does not cross, and the volume is its area times the distance its centroid travels. For a torus that is two pi squared a squared b."
+    },
+    {
+     "kind": "surface",
+     "fn": "2*exp(-x - 2*y)",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "z": [
+      0,
+      2
+     ],
+     "say": "Now a probability density: two independent exponential lifetimes with rates one and two. The joint density is two e to the minus x minus two y, and its total volume is one."
+    },
+    {
+     "kind": "region",
+     "lower": "x",
+     "upper": "3",
+     "x": [
+      0,
+      3
+     ],
+     "show": "strips-x",
+     "say": "The event that X is less than Y is the region above the line y equals x. For each x, the strip runs from y equals x upward."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P(X<Y)=\\int_0^\\infty\\!\\int_x^\\infty\\lambda\\mu\\,e^{-\\lambda x-\\mu y}\\,dy\\,dx=\\frac{\\lambda}{\\lambda+\\mu}",
+      "\\lambda=1,\\ \\mu=2:\\quad P(X<Y)=\\tfrac13"
+     ],
+     "say": "Integrating over that region gives lambda over lambda plus mu. With rates one and two, the first lifetime is the shorter one with probability one third."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Mechanics",
+      "items": [
+       "density $\\rho$, mass $m$",
+       "centre of mass $(\\bar x,\\bar y)$",
+       "moment of inertia about $\\mathbf c$"
+      ]
+     },
+     "right": {
+      "title": "Probability",
+      "items": [
+       "joint density $f$, total $1$",
+       "mean $(E X,E Y)$",
+       "$\\operatorname{Var}X+\\operatorname{Var}Y$"
+      ]
+     },
+     "say": "The dictionary: mass density becomes probability density with total one, the centre of mass becomes the mean, and the moment of inertia about it becomes the total variance."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-5",
+   "title": "Surface area",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Surface area",
+     "sub": "Tangent parallelograms, added up",
+     "say": "How much area does a curved surface have? We cover it with tiny flat pieces of its tangent planes, find the area of each piece, and add them up with a double integral."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 + y^2",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      0,
+      2
+     ],
+     "show": [
+      "tangentplane 0.5 0.5"
+     ],
+     "say": "Here is the paraboloid z equals x squared plus y squared, with its tangent plane at the point one half, one half. Over a small rectangle near that point, the surface and the plane almost coincide."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Cut the shadow $D$ into small rectangles of area $\\Delta A$",
+      "Above each, take the piece of the tangent plane: a parallelogram",
+      "Its edges are $\\mathbf r_x\\,\\Delta x$ and $\\mathbf r_y\\,\\Delta y$",
+      "Add the parallelogram areas and refine the grid"
+     ],
+     "say": "The recipe: cut the shadow region into small rectangles, replace the surface above each one by a tangent parallelogram with edges r x delta x and r y delta y, then add their areas."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r=\\langle x,y,f(x,y)\\rangle,\\quad\\mathbf r_x=\\langle1,0,f_x\\rangle,\\quad\\mathbf r_y=\\langle0,1,f_y\\rangle",
+      "\\mathbf r_x\\times\\mathbf r_y=\\langle -f_x,-f_y,1\\rangle",
+      "\\lvert\\mathbf r_x\\times\\mathbf r_y\\rvert\\,\\Delta A=\\sqrt{1+f_x^2+f_y^2}\\,\\Delta A"
+     ],
+     "say": "The edge vectors are r x and r y. Their cross product is minus f x, minus f y, one, so each parallelogram has area root of one plus f x squared plus f y squared, times delta A."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A(S)=\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA",
+      "\\cos\\gamma=\\frac{1}{\\sqrt{1+f_x^2+f_y^2}},\\qquad dS=\\frac{dA}{\\cos\\gamma}"
+     ],
+     "say": "In the limit the sum becomes this double integral. The integrand is one over cos gamma, where gamma is the angle between the normal and the vertical: steep pieces count for more than their shadows."
+    },
+    {
+     "kind": "surface",
+     "fn": "3 - 3*x - 1.5*y",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      2
+     ],
+     "z": [
+      -3,
+      3
+     ],
+     "say": "A tilted plane is the simplest case. For this plane the integrand is the constant seven halves, so every piece of the plane has seven halves times the area of its shadow."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "2",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "For the paraboloid below height four, the shadow is the disk of radius two. Both the disk and the integrand are circular, so we switch to polar coordinates."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A=\\int_0^{2\\pi}\\!\\int_0^2\\sqrt{1+4r^2}\\,r\\,dr\\,d\\theta",
+      "=2\\pi\\left[\\tfrac{1}{12}(1+4r^2)^{3/2}\\right]_0^2=\\tfrac{\\pi}{6}\\left(17^{3/2}-1\\right)\\approx36.18"
+     ],
+     "say": "With one plus four r squared under the root and the extra factor r, the substitution w equals one plus four r squared finishes it: about thirty six point one eight, nearly three times the shadow."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(4 - x^2 - y^2)",
+     "x": [
+      -1.4,
+      1.4
+     ],
+     "y": [
+      -1.4,
+      1.4
+     ],
+     "z": [
+      0,
+      2.2
+     ],
+     "say": "Part of the upper hemisphere of radius two. Near the rim the surface turns vertical, the slopes blow up, and the area integral over the whole disk becomes improper."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "1+f_x^2+f_y^2=\\frac{R^2}{R^2-r^2}",
+      "\\int_0^{2\\pi}\\!\\int_0^a\\frac{R\\,r}{\\sqrt{R^2-r^2}}\\,dr\\,d\\theta=2\\pi R\\left(R-\\sqrt{R^2-a^2}\\right)",
+      "a\\to R^-:\\quad 2\\pi R^2,\\qquad\\text{sphere: }4\\pi R^2"
+     ],
+     "say": "Integrate only out to radius a, less than R, then let a tend to R. The hemisphere has area two pi R squared, and the whole sphere four pi R squared."
+    },
+    {
+     "kind": "surface",
+     "fn": "x*y",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      -1,
+      1
+     ],
+     "show": [
+      "contours"
+     ],
+     "say": "The saddle z equals x y. Its integrand is root of one plus x squared plus y squared, circular even though the saddle is not, so over the unit disk polar coordinates work again."
+    },
+    {
+     "kind": "graph",
+     "fn": "cosh(x)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      0,
+      2
+     ],
+     "label": "z = cosh x",
+     "say": "When f depends on x only, the surface is a roof built on this curve. Its area is the width of the roof times the arc length of the curve, two sinh one."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Tangent pieces",
+      "items": [
+       "right direction by construction",
+       "sum is a Riemann sum",
+       "converges to $\\iint_D\\sqrt{1+f_x^2+f_y^2}\\,dA$"
+      ]
+     },
+     "right": {
+      "title": "Inscribed triangles",
+      "items": [
+       "vertices on the surface",
+       "thin triangles can fold over",
+       "Schwarz lantern: area can tend to infinity"
+      ]
+     },
+     "say": "Why tangent pieces? They always point the right way, so their areas converge. Inscribed triangles can fold into pleats, and Schwarz's lantern on a cylinder shows their areas can even diverge."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-6",
+   "title": "Triple integrals",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Triple integrals",
+     "sub": "Adding up through a solid",
+     "say": "A triple integral adds up a quantity spread through a solid, such as mass from a density. It is a limit of sums over small boxes, computed as three nested single integrals."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Cut the box $B$ into small boxes $B_{ijk}$ of volume $\\Delta V_{ijk}$",
+      "Pick a sample point in each",
+      "Add $f(\\text{sample})\\,\\Delta V_{ijk}$ over all the boxes",
+      "Let the mesh tend to zero"
+     ],
+     "say": "Cut a box into small boxes, evaluate f at a sample point in each, multiply by the small volume and add. As the boxes shrink, the sums tend to the triple integral."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\iiint_B f\\,dV=\\lim_{\\lVert P\\rVert\\to0}\\sum_{i,j,k}f(x^*_{ijk},y^*_{ijk},z^*_{ijk})\\,\\Delta V_{ijk}",
+      "\\iiint_B f\\,dV=\\int_r^s\\!\\int_c^d\\!\\int_a^b f\\,dx\\,dy\\,dz\\quad(\\text{any of }3!=6\\text{ orders})"
+     ],
+     "say": "That limit is the triple integral. For a continuous function on a box, Fubini's theorem lets us compute it as three single integrals, in any of the six possible orders."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Choose the inner variable: find the floor and the roof",
+      "Project the solid onto the other two coordinates: the shadow $D$",
+      "Describe $D$ by limits, as for a double integral",
+      "Outer limits constant, middle limits depend on the outer variable"
+     ],
+     "say": "For a general solid, follow four steps: find the floor and roof for the inner variable, project to get the shadow, describe the shadow, and keep the outer limits constant."
+    },
+    {
+     "kind": "region",
+     "lower": "0",
+     "upper": "1 - x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-x",
+     "say": "For the tetrahedron under the plane x plus y plus z equals one, the floor and roof meet along the line x plus y equals one, so the shadow is this triangle, cut into vertical strips."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\iiint_T x\\,dV=\\int_0^1\\!\\int_0^{1-x}\\!\\int_0^{1-x-y}x\\,dz\\,dy\\,dx",
+      "=\\int_0^1 x\\,\\frac{(1-x)^2}{2}\\,dx=\\frac{1}{24},\\qquad \\operatorname{vol}(T)=\\frac16",
+      "\\bar x=\\bar y=\\bar z=\\frac14"
+     ],
+     "say": "Integrating x over the tetrahedron gives one twenty fourth. Dividing by the volume, one sixth, gives x bar equals one quarter, and by symmetry the centroid is a quarter, a quarter, a quarter."
+    },
+    {
+     "kind": "surface",
+     "fn": "4 - x^2 - y^2",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      0,
+      4
+     ],
+     "say": "The roof z equals four minus x squared minus y squared over the square from minus one to one. The solid fills the space between this roof and the floor z equals zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\iint_D(4-x^2-y^2)\\,dA=\\frac{40}{3}",
+      "M_{xy}=\\iint_D\\tfrac12(4-x^2-y^2)^2\\,dA=\\frac{1016}{45}",
+      "\\bar z=\\frac{127}{75}\\approx1.693"
+     ],
+     "say": "The volume is forty thirds. Integrating z first gives half the roof height squared, so the moment is one thousand and sixteen forty fifths, and z bar is about one point six nine three."
+    },
+    {
+     "kind": "region",
+     "lower": "x^2",
+     "upper": "1",
+     "x": [
+      -1,
+      1
+     ],
+     "show": "strips-x",
+     "say": "A solid between the parabolic cylinder y equals x squared and the plane y equals one, with roof z equals one minus y. Its shadow on the x y plane is this parabolic region."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_{-1}^{1}\\!\\int_{x^2}^{1}(1-y)\\,dy\\,dx=\\int_{-1}^1\\frac{(1-x^2)^2}{2}\\,dx=\\frac{8}{15}",
+      "V=\\int_0^1\\!\\int_0^{1-y}2\\sqrt y\\,dz\\,dy=\\int_0^1 2\\sqrt y\\,(1-y)\\,dy=\\frac{8}{15}"
+     ],
+     "say": "With z inside, the volume is eight fifteenths. With x inside instead, the shadow on the y z plane is a triangle and the stick has length two root y. Both orders agree."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "mass $m=\\iiint_E\\rho\\,dV$",
+      "centre of mass $\\bar x=\\frac1m\\iiint_E x\\rho\\,dV$, and so on",
+      "moment of inertia $I_z=\\iiint_E(x^2+y^2)\\rho\\,dV$",
+      "average value $\\frac{1}{\\operatorname{vol}(E)}\\iiint_E f\\,dV$"
+     ],
+     "say": "The applications all have the same form: mass, centre of mass, moments of inertia and average values are triple integrals of the density times a suitable weight."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Simplex volumes",
+      "items": [
+       "segment: $1$",
+       "triangle: $\\frac12$",
+       "tetrahedron: $\\frac16$",
+       "$n$ dimensions: $\\frac1{n!}$"
+      ]
+     },
+     "right": {
+      "title": "Why: slice and induct",
+      "items": [
+       "slice at $x_n=t$ is a smaller simplex",
+       "$\\int_0^s\\frac{(s-t)^{n-1}}{(n-1)!}\\,dt=\\frac{s^n}{n!}$",
+       "or: the cube splits into $n!$ equal pieces"
+      ]
+     },
+     "say": "The simplex has volume one over n factorial in n dimensions. Slicing gives a smaller simplex, so induction does it, or notice that the unit cube splits into n factorial equal pieces."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-7",
+   "title": "Cylindrical coordinates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Cylindrical coordinates",
+     "sub": "Polar coordinates with a height",
+     "say": "Cylindrical coordinates describe a point by the polar coordinates of its shadow on the x y plane, together with its height. They make solids with a vertical axis simple."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$x=r\\cos\\theta,\\quad y=r\\sin\\theta,\\quad z=z$",
+      "$r=\\sqrt{x^2+y^2}$: distance to the $z$-axis",
+      "$\\tan\\theta=\\frac yx$, quadrant from the signs of $x$ and $y$",
+      "$(-1,1,3)$ has $r=\\sqrt2$, $\\theta=\\frac{3\\pi}4$, $z=3$"
+     ],
+     "say": "The conversions: x is r cos theta, y is r sin theta, and z stays. Here r is the distance to the axis, and theta must be read in the right quadrant, as for the point minus one, one, three."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Coordinate surfaces",
+      "items": [
+       "$r=c$: cylinder",
+       "$\\theta=c$: half-plane",
+       "$z=c$: horizontal plane"
+      ]
+     },
+     "right": {
+      "title": "Surfaces of revolution",
+      "items": [
+       "cone $z=kr$",
+       "paraboloid $z=r^2$",
+       "sphere $r^2+z^2=R^2$",
+       "$x^2+y^2=2ax$: $r=2a\\cos\\theta$"
+      ]
+     },
+     "say": "Freezing one coordinate gives a cylinder, a half-plane or a horizontal plane. Cones, paraboloids and spheres about the z axis have equations with no theta at all."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\operatorname{vol}=\\tfrac12\\left((r_0+\\Delta r)^2-r_0^2\\right)\\Delta\\theta\\,\\Delta z",
+      "=\\left(r_0+\\tfrac12\\Delta r\\right)\\Delta r\\,\\Delta\\theta\\,\\Delta z",
+      "dV=r\\,dz\\,dr\\,d\\theta"
+     ],
+     "say": "A cylindrical box is a prism over a piece of an annulus. Its volume is exactly the mean radius times delta r, delta theta, delta z, so the volume element is r d z d r d theta."
+    },
+    {
+     "kind": "surface",
+     "fn": "x^2 + y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "z": [
+      0,
+      8
+     ],
+     "say": "The paraboloid z equals x squared plus y squared, which is z equals r squared. Cap it with the plane z equals four to get a solid bowl."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "2",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "The bowl and the plane meet where r equals two, so the shadow of the solid is this disk: theta from zero to two pi, and r from zero to two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_0^{2\\pi}\\!\\int_0^2\\!\\int_{r^2}^4 r\\,dz\\,dr\\,d\\theta=8\\pi",
+      "M_{xy}=\\int_0^{2\\pi}\\!\\int_0^2\\!\\int_{r^2}^4 z\\,r\\,dz\\,dr\\,d\\theta=\\frac{64\\pi}{3}",
+      "\\bar z=\\frac83"
+     ],
+     "say": "With z running from r squared up to four, the volume is eight pi and the moment is sixty four pi over three. The centroid is at height eight thirds, two thirds of the way up."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(x^2 + y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "z": [
+      0,
+      3
+     ],
+     "say": "The cone z equals the square root of x squared plus y squared, which is just z equals r. A solid cone about the axis is a natural cylindrical region."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "I_z=\\iiint\\rho\\,r^2\\,dV",
+      "\\text{cylinder: }\\rho\\,2\\pi h\\tfrac{a^4}{4}=\\tfrac12Ma^2",
+      "\\text{cone: }\\rho\\,2\\pi h\\left(\\tfrac{a^4}{4}-\\tfrac{a^4}{5}\\right)=\\tfrac{3}{10}Ma^2"
+     ],
+     "say": "The squared distance to the axis is r squared, so moments of inertia are easy. A solid cylinder has one half M a squared, and a solid cone three tenths M a squared."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "2*cos(t)",
+     "t": [
+      -1.5708,
+      1.5708
+     ],
+     "say": "The off centre cylinder x squared plus y squared equals two x has shadow r equals two cos theta, traced once as theta runs from minus a half pi to a half pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_{-\\pi/2}^{\\pi/2}\\!\\int_0^{2\\cos\\theta}2\\sqrt{4-r^2}\\,r\\,dr\\,d\\theta",
+      "=\\frac{16}{3}\\int_{-\\pi/2}^{\\pi/2}\\left(1-\\lvert\\sin\\theta\\rvert^3\\right)d\\theta=\\frac{16\\pi}{3}-\\frac{64}{9}"
+     ],
+     "say": "Inside the sphere of radius two, the height runs between plus and minus root four minus r squared. Keeping the absolute value of sine cubed gives sixteen pi over three minus sixty four ninths."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(1 - x^2)",
+     "x": [
+      -0.99,
+      0.99
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      0,
+      1.1
+     ],
+     "say": "The top of the cylinder x squared plus z squared equals one, a half pipe along the y axis. Crossing it with the same pipe along the x axis gives a solid with square slices."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Use cylindrical",
+      "items": [
+       "one axis of symmetry",
+       "cylinders, cones, paraboloids, caps",
+       "integrand with $x^2+y^2$"
+      ]
+     },
+     "right": {
+      "title": "Use something else",
+      "items": [
+       "two axes: slice in Cartesian",
+       "bicylinder: squares, $V=\\frac{16}{3}$",
+       "spheres and cones from $O$: spherical"
+      ]
+     },
+     "say": "Choose cylindrical coordinates when there is one axis of symmetry. With two axes, as for the bicylinder of volume sixteen thirds, slice in Cartesian coordinates, and save spheres for spherical coordinates."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-8",
+   "title": "Spherical coordinates",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Spherical coordinates",
+     "sub": "Distance, then two angles",
+     "say": "Balls, shells and cones have a centre of symmetry. Today we describe points by their distance from the origin and two angles, and integrate over round solids with ease."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x=\\rho\\sin\\varphi\\cos\\theta,\\quad y=\\rho\\sin\\varphi\\sin\\theta,\\quad z=\\rho\\cos\\varphi",
+      "\\rho=\\sqrt{x^2+y^2+z^2},\\qquad \\cos\\varphi=\\frac{z}{\\rho}",
+      "\\rho\\ge0,\\quad 0\\le\\varphi\\le\\pi,\\quad 0\\le\\theta<2\\pi"
+     ],
+     "say": "Rho is the distance from the origin, phi the angle down from the positive z axis, and theta the usual polar angle. The horizontal distance to the axis is rho sine phi."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(4 - x^2 - y^2)",
+     "x": [
+      -1.4,
+      1.4
+     ],
+     "y": [
+      -1.4,
+      1.4
+     ],
+     "z": [
+      0,
+      2.2
+     ],
+     "say": "Here is part of the upper half of the sphere of radius two. In spherical coordinates the whole sphere has the simplest possible equation: rho equals two."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(x^2 + y^2)",
+     "x": [
+      -1.4,
+      1.4
+     ],
+     "y": [
+      -1.4,
+      1.4
+     ],
+     "z": [
+      0,
+      2.2
+     ],
+     "say": "And here is the cone z equals the square root of x squared plus y squared. Every point on it makes an angle of pi over four with the z axis, so it is phi equals pi over four."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\rho=a$: sphere centred at the origin",
+      "$\\varphi=\\alpha$: cone about the $z$-axis",
+      "$\\theta=c$: vertical half-plane",
+      "$z=a$ is $\\rho=a\\sec\\varphi$",
+      "$x^2+y^2+(z-a)^2=a^2$ is $\\rho=2a\\cos\\varphi$"
+     ],
+     "say": "Fixing one coordinate gives a sphere, a cone, or a half-plane. Planes and shifted spheres also have short equations, such as rho equals two a cos phi for a sphere through the origin."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "radial edge: $\\Delta\\rho$",
+      "along the meridian: $\\rho\\,\\Delta\\varphi$",
+      "along the circle of latitude: $\\rho\\sin\\varphi\\,\\Delta\\theta$",
+      "the edges are perpendicular: nearly a box"
+     ],
+     "say": "A small spherical wedge has three perpendicular edges: delta rho outwards, rho delta phi along a meridian, and rho sine phi delta theta around a circle of latitude."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\operatorname{vol}W=\\frac{\\Delta\\theta}{3}(\\rho_2^3-\\rho_1^3)(\\cos\\varphi_1-\\cos\\varphi_2)",
+      "=\\rho_*^2\\sin\\varphi_*\\,\\Delta\\rho\\,\\Delta\\varphi\\,\\Delta\\theta",
+      "dV=\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta"
+     ],
+     "say": "The exact volume of the wedge is a third of delta theta, times the difference of cubes, times the difference of cosines. The mean value theorem turns it into rho squared sine phi times the three increments."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "2",
+     "t": [
+      0.7854,
+      2.3562
+     ],
+     "say": "Slice the ice cream cone with a vertical plane through the z axis. The cut is a sector of radius two, reaching pi over four on either side of the vertical axis."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\int_0^{2\\pi}\\!\\!\\int_0^{\\pi/4}\\!\\!\\int_0^2\\rho^2\\sin\\varphi\\,d\\rho\\,d\\varphi\\,d\\theta",
+      "=2\\pi\\left(1-\\tfrac{\\sqrt2}{2}\\right)\\cdot\\tfrac83\\approx4.907"
+     ],
+     "say": "In spherical coordinates the ice cream cone is a box, so the integral splits into three single integrals. The volume is two pi times one minus root two over two, times eight thirds."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "0",
+     "outer": "2*sin(t)",
+     "t": [
+      0,
+      3.1416
+     ],
+     "say": "The ball of radius one resting on the origin, cut by a vertical plane. Measured from the vertical axis, its boundary is rho equals two cos phi, with phi from zero to pi over two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lVert P-Q\\rVert^2=\\rho^2+d^2-2\\rho d\\cos\\varphi",
+      "\\int_0^\\pi\\frac{\\sin\\varphi\\,d\\varphi}{\\lVert P-Q\\rVert}=\\begin{cases}2/d,&\\rho<d\\\\2/\\rho,&\\rho>d\\end{cases}"
+     ],
+     "say": "Newton's shell theorem rests on one angular integral. Outside a shell it gives two over d, a point mass potential. Inside, it gives two over rho, a constant, so the field vanishes."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(1 - sign(x - 1))/2 + (1 + sign(x - 1))/(2*x^2)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "label": "field of a uniform ball",
+     "say": "The field strength of a uniform ball of radius one, against distance from its centre. It grows linearly inside the ball, then falls off like one over distance squared outside."
+    },
+    {
+     "kind": "graph",
+     "fn": "pi^(x/2)/(x/2)!",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      6
+     ],
+     "show": [
+      "point 5"
+     ],
+     "label": "volume of the unit ball in n dimensions",
+     "say": "The volume of the unit ball in n dimensions, pi to the n over two divided by a gamma function. It peaks at five dimensions, about five point two six, then shrinks to zero."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-4-9",
+   "title": "Change of variables and the Jacobian",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Change of variables",
+     "sub": "How smooth maps stretch area",
+     "say": "Polar coordinates came with an extra factor r. Today we see where such factors come from, so we can invent coordinates that fit any region or integrand."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$T(u,v)=(x(u,v),\\,y(u,v))$ sends a region $S$ onto $D=T(S)$",
+      "polar: lines $r=c$ become circles, lines $\\theta=c$ become rays",
+      "$(u^2-v^2,\\,2uv)$: the grid becomes perpendicular parabolas",
+      "linear maps: the grid becomes parallelograms"
+     ],
+     "say": "A change of variables is a map from the u v plane to the x y plane. It carries the grid lines to curves, and small grid rectangles to small curved quadrilaterals."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "A=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}:\\ \\text{unit square}\\mapsto\\text{parallelogram on }(a,c),(b,d)",
+      "\\text{area}^2=(a^2+c^2)(b^2+d^2)-(ab+cd)^2=(ad-bc)^2",
+      "\\operatorname{area}T(S)=\\lvert\\det A\\rvert\\operatorname{area}S"
+     ],
+     "say": "A linear map sends the unit square to the parallelogram on its columns. Its squared area simplifies to a d minus b c, squared, so every area is multiplied by the absolute determinant."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T(u_0+h,v_0+k)\\approx T(u_0,v_0)+h\\,T_u+k\\,T_v",
+      "\\frac{\\partial(x,y)}{\\partial(u,v)}=x_uy_v-x_vy_u",
+      "dA=\\left\\lvert\\frac{\\partial(x,y)}{\\partial(u,v)}\\right\\rvert du\\,dv"
+     ],
+     "say": "Near any point a smooth map is almost linear, with the partial derivatives as columns. So small areas are multiplied by the absolute value of the Jacobian determinant."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "$S$ bounded, boundary of area zero",
+      "$T$ is $C^1$ on an open set containing $S$",
+      "$T$ one-to-one on the interior of $S$",
+      "Jacobian nonzero on the interior of $S$",
+      "then $\\iint_D f\\,dA=\\iint_S f(T)\\,\\lvert J\\rvert\\,du\\,dv$"
+     ],
+     "say": "The theorem needs a bounded region with a thin boundary, a continuously differentiable map, and on the interior, a one to one map with nonzero Jacobian. Then the formula holds."
+    },
+    {
+     "kind": "region",
+     "lower": "0",
+     "upper": "1 + x^2",
+     "x": [
+      0,
+      2
+     ],
+     "show": "strips-x",
+     "say": "The map sending u v to u, v times one plus u squared stretches the rectangle vertically. Each vertical strip grows by the Jacobian, one plus u squared, giving area fourteen thirds."
+    },
+    {
+     "kind": "region",
+     "lower": "abs(x) - 1",
+     "upper": "1 - abs(x)",
+     "x": [
+      -1,
+      1
+     ],
+     "say": "This tilted square has sides on the lines x plus y equals plus or minus one and x minus y equals plus or minus one. In u equals x plus y, v equals x minus y, it becomes a square."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{\\partial(u,v)}{\\partial(x,y)}=-2\\ \\Rightarrow\\ dA=\\tfrac12\\,du\\,dv",
+      "\\iint_D(x+y)^2e^{x-y}\\,dA=\\tfrac12\\int_{-1}^1u^2\\,du\\int_{-1}^1e^v\\,dv=\\frac{e-e^{-1}}{3}"
+     ],
+     "say": "The Jacobian of u v with respect to x y is minus two, so d A is one half d u d v. The integral splits into a product and equals e minus one over e, all over three."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x; 3/x; x; 4*x",
+     "x": [
+      0.2,
+      2.5
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "label": "xy = 1, xy = 3, y = x, y = 4x",
+     "say": "The hyperbolas x y equals one and three, and the lines y equals x and four x. The four-sided region between them is a rectangle in the coordinates u equals x y, v equals y over x."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{\\partial(u,v)}{\\partial(x,y)}=\\det\\begin{pmatrix}y&x\\\\-y/x^2&1/x\\end{pmatrix}=\\frac{2y}{x}=2v",
+      "\\operatorname{area}=\\int_1^3\\!\\int_1^4\\frac{dv}{2v}\\,du=\\ln4"
+     ],
+     "say": "The easy Jacobian is two y over x, which is two v. Its reciprocal gives d A equals d u d v over two v, and the area comes out as the natural log of four."
+    },
+    {
+     "kind": "region",
+     "lower": "-2*sqrt(1 - x^2/9)",
+     "upper": "2*sqrt(1 - x^2/9)",
+     "x": [
+      -3,
+      3
+     ],
+     "say": "An ellipse with semi-axes three and two. The scaling x equals three u, y equals two v carries the unit disk onto it with Jacobian six, so its area is six pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{\\partial(x,y,z)}{\\partial(\\rho,\\varphi,\\theta)}=\\rho^2\\sin\\varphi",
+      "x=au,\\ y=bv,\\ z=cw:\\quad J=abc",
+      "V_{\\text{ellipsoid}}=abc\\cdot\\tfrac43\\pi"
+     ],
+     "say": "In three dimensions the Jacobian is a three by three determinant. For spherical coordinates it is rho squared sine phi, and scaling the unit ball by a, b and c gives the ellipsoid's volume."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "One variable",
+      "items": [
+       "$\\int_a^b f(g(t))\\,g'(t)\\,dt$",
+       "signed: reversed limits absorb $g'<0$"
+      ]
+     },
+     "right": {
+      "title": "Several variables",
+      "items": [
+       "$\\iint_S f(T)\\,\\lvert J\\rvert\\,du\\,dv$",
+       "regions have no direction",
+       "sign of $J$: orientation"
+      ]
+     },
+     "say": "In one variable the substitution rule is signed, because reversed limits absorb a negative derivative. Regions have no direction, so in several variables we use the absolute Jacobian."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-1",
+   "title": "Vector fields",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Vector fields",
+     "sub": "An arrow at every point",
+     "say": "Wind, water and gravity are not numbers but arrows that change from place to place. Today we draw such vector fields, recognise gradient fields, and follow fields along their flow lines."
+    },
+    {
+     "kind": "field",
+     "p": "-y",
+     "q": "x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "The rotation field, minus y comma x. Each arrow is perpendicular to the position vector and as long as the distance from the origin, so particles carried along circle counterclockwise."
+    },
+    {
+     "kind": "field",
+     "p": "-y",
+     "q": "x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832",
+      "curve 1.5*cos(t);1.5*sin(t) 0 6.2832"
+     ],
+     "say": "Two flow lines of the rotation field: the circles of radius one and one and a half. Along each, x equals a cos t minus b sin t, and y equals a sin t plus b cos t."
+    },
+    {
+     "kind": "field",
+     "p": "x",
+     "q": "y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "The radial field x comma y points straight away from the origin, with length equal to the distance. Particles stream outward along rays, faster and faster."
+    },
+    {
+     "kind": "field",
+     "p": "y",
+     "q": "0",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "A shear field, y comma zero. Every arrow is horizontal, pointing right above the x axis and left below it, like layers of fluid sliding past one another."
+    },
+    {
+     "kind": "field",
+     "p": "-x/(x^2 + y^2)^1.5",
+     "q": "-y/(x^2 + y^2)^1.5",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      0.5,
+      3
+     ],
+     "say": "The inverse-square field of a mass just below this window, at the origin. Every arrow points towards the mass, and its length falls off like one over distance squared."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 + 4*y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "levels": 9,
+     "show": [
+      "gradients"
+     ],
+     "say": "Level curves of x squared plus four y squared, with its gradient field. The arrows cross the ellipses at right angles, point uphill, and are longest where the ellipses crowd together."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 + 4*y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "levels": 9,
+     "show": [
+      "point 1 1",
+      "gradient 1 1"
+     ],
+     "say": "At the point one, one the gradient is two, eight. It is perpendicular to the ellipse through that point, and its length, root sixty-eight, is the fastest rate of increase."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F=\\nabla f\\ \\Rightarrow\\ P=f_x,\\ Q=f_y",
+      "P_y=f_{xy}=f_{yx}=Q_x\\quad(\\text{Clairaut})",
+      "\\langle-y,x\\rangle:\\ P_y=-1\\ne1=Q_x"
+     ],
+     "say": "If a continuously differentiable field is a gradient, Clairaut's theorem forces P sub y to equal Q sub x. The rotation field fails this test, so it has no potential."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F=\\langle2xy+1,\\ x^2+3y^2\\rangle,\\quad P_y=2x=Q_x",
+      "f=x^2y+x+g(y),\\quad f_y=x^2+g'(y)",
+      "g'(y)=3y^2\\ \\Rightarrow\\ f=x^2y+x+y^3"
+     ],
+     "say": "This field passes the test. Integrate the first component in x, allow a function of y as the constant, and match the second component. The potential is x squared y plus x plus y cubed."
+    },
+    {
+     "kind": "field",
+     "p": "x",
+     "q": "-y",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "curve exp(t);exp(-t) -1 1",
+      "curve -exp(t);-exp(-t) -1 1",
+      "curve 2*exp(t);-exp(-t) -1 0.4"
+     ],
+     "say": "The saddle field x comma minus y. Its flow lines are x equals a e to the t and y equals b e to the minus t, so they run along the hyperbolas x y equals a constant."
+    },
+    {
+     "kind": "contour",
+     "fn": "x*y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 11,
+     "show": [
+      "gradients"
+     ],
+     "say": "Equipotentials of x y are hyperbolas with the axes as asymptotes. Its gradient field y comma x crosses them at right angles, and its field lines are the hyperbolas x squared minus y squared equals constant."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Fails the test",
+      "items": [
+       "$\\langle-y,x\\rangle$: $P_y=-1$, $Q_x=1$",
+       "closed circular flow lines",
+       "not conservative anywhere"
+      ]
+     },
+     "right": {
+      "title": "Passes, yet no potential",
+      "items": [
+       "$\\frac{\\langle-y,x\\rangle}{x^2+y^2}$ on the punctured plane",
+       "$P_y=Q_x$ everywhere there",
+       "locally $\\nabla\\theta$; no global potential (5.3)"
+      ]
+     },
+     "say": "On the left, the rotation field fails the test and is not conservative. On the right, the angle field passes it on the punctured plane, yet the hole at the origin prevents a global potential."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-2",
+   "title": "Line integrals",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Line integrals",
+     "sub": "Mass, work and flux along a curve",
+     "say": "An ordinary integral adds things up along an interval. Today we add things up along a curve: the mass of a wire, the work done by a force, and the flow across a fence."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Cut $C$ into short arcs of length $\\Delta s_i$",
+      "Mass of a wire: $\\sum\\rho(\\mathbf r(t_i^*))\\,\\Delta s_i$",
+      "Work of a force: $\\sum\\mathbf F(\\mathbf r(t_i^*))\\cdot\\Delta\\mathbf r_i$",
+      "Flux across $C$: $\\sum\\mathbf F\\cdot\\mathbf n\\,\\Delta s_i$"
+     ],
+     "say": "Every line integral starts the same way. Cut the curve into short arcs, multiply a value on each arc by a small length or a small displacement, add, and let the arcs shrink."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_C f\\,ds=\\int_a^b f(\\mathbf r(t))\\,\\lVert\\mathbf r'(t)\\rVert\\,dt",
+      "\\int_C\\mathbf F\\cdot d\\mathbf r=\\int_a^b\\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\,dt"
+     ],
+     "say": "With a parametrisation, arc length ds becomes the speed times dt, and the displacement d r becomes r prime of t times dt. Both line integrals become ordinary integrals in t."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "z": "t",
+     "t": [
+      0,
+      6.2832
+     ],
+     "show": [
+      "tangent 1.5"
+     ],
+     "say": "One turn of the helix cos t, sin t, t, with a tangent vector drawn. Its speed is the square root of two everywhere, so ds is root two times dt."
+    },
+    {
+     "kind": "field",
+     "p": "y^2",
+     "q": "x",
+     "x": [
+      -0.2,
+      1.2
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "curve t;t 0 1"
+     ],
+     "say": "The field y squared, x, with the straight segment from the origin to one one. Along this path the work comes to five sixths."
+    },
+    {
+     "kind": "field",
+     "p": "y^2",
+     "q": "x",
+     "x": [
+      -0.2,
+      1.2
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "show": [
+      "curve t;t^2 0 1"
+     ],
+     "say": "The same field and the same endpoints, but now along the parabola y equals x squared. The work is thirteen fifteenths: a different path gives a different answer."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{segment: }\\int_0^1(t^2+t)\\,dt=\\tfrac56",
+      "\\text{parabola: }\\int_0^1(t^4+2t^2)\\,dt=\\tfrac{13}{15}"
+     ],
+     "say": "Here are the two computations side by side. In general work depends on the path. Fields where it never does are the conservative fields of the next lecture."
+    },
+    {
+     "kind": "field",
+     "p": "-y",
+     "q": "x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832"
+     ],
+     "say": "The rotation field minus y, x, and the unit circle traversed anticlockwise. The arrows run along the circle, so the circulation is two pi, the length of the circle."
+    },
+    {
+     "kind": "field",
+     "p": "x",
+     "q": "y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832"
+     ],
+     "say": "Now the radial field x, y and the same circle. The arrows cross the circle at right angles: this field does no work around it, but its outward flux is two pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf n=\\frac{\\langle y',\\,-x'\\rangle}{\\lVert\\mathbf r'\\rVert}",
+      "\\int_C\\mathbf F\\cdot\\mathbf n\\,ds=\\int_C P\\,dy-Q\\,dx"
+     ],
+     "say": "The right-hand normal turns the tangent clockwise through a right angle. For an anticlockwise closed curve it points outward, and the flux becomes P dy minus Q dx."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Work and circulation",
+      "items": [
+       "$\\int_C\\mathbf F\\cdot\\mathbf T\\,ds=\\int_C P\\,dx+Q\\,dy$",
+       "tangential component",
+       "changes sign if $C$ is reversed"
+      ]
+     },
+     "right": {
+      "title": "Flux",
+      "items": [
+       "$\\int_C\\mathbf F\\cdot\\mathbf n\\,ds=\\int_C P\\,dy-Q\\,dx$",
+       "normal component",
+       "changes sign if $C$ is reversed"
+      ]
+     },
+     "say": "Work adds up the tangential component of the field, flux adds up the normal component. Both change sign when the curve is reversed, while an arc length integral does not."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Parametrise $C$ with its direction",
+      "Write $x,y,z$ in terms of $t$",
+      "Replace $ds$ by $\\lVert\\mathbf r'\\rVert\\,dt$ or $d\\mathbf r$ by $\\mathbf r'\\,dt$",
+      "Integrate in $t$; add the pieces"
+     ],
+     "say": "The recipe: parametrise the curve and note its direction, substitute for x, y and z, replace ds or d r, integrate in t, and add up the smooth pieces."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-3",
+   "title": "Conservative fields",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Conservative fields",
+     "sub": "The fundamental theorem for line integrals",
+     "say": "For some fields the work done depends only on where you start and where you finish. Today we find out which fields these are, and why a hole in the domain can spoil everything."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2*y + y^3",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 11,
+     "show": [
+      "gradients"
+     ],
+     "say": "Level curves of f equals x squared y plus y cubed, with its gradient arrows. Each arrow crosses the level curves at right angles and points uphill."
+    },
+    {
+     "kind": "field",
+     "p": "2*x*y",
+     "q": "x^2 + 3*y^2",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      -0.5,
+      1.5
+     ],
+     "show": [
+      "curve 1+t;t 0 1",
+      "curve 1+t;t^2*exp(t-1) 0 1"
+     ],
+     "say": "That gradient field, with two different paths from one zero to two one. Along both of them the work is five, the change in f between the endpoints."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dt}f(\\mathbf r(t))=\\nabla f(\\mathbf r(t))\\cdot\\mathbf r'(t)",
+      "\\int_C\\nabla f\\cdot d\\mathbf r=f(B)-f(A)"
+     ],
+     "say": "The proof is one line. By the chain rule the integrand is the derivative of f along the curve, so the ordinary fundamental theorem gives f at the end minus f at the start."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$\\mathbf F=\\nabla f$ on $D$",
+      "$\\int_C\\mathbf F\\cdot d\\mathbf r$ is path independent in $D$",
+      "$\\oint_C\\mathbf F\\cdot d\\mathbf r=0$ for every closed $C$ in $D$",
+      "($D$ open and connected, $\\mathbf F$ continuous)"
+     ],
+     "say": "On an open connected domain, three conditions are the same: having a potential, path independence, and zero circulation around every closed curve."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x,y)=\\int_{\\mathbf p_0}^{(x,y)}\\mathbf F\\cdot d\\mathbf r",
+      "\\frac{f(x+h,y)-f(x,y)}{h}=\\frac1h\\int_0^hP(x+u,y)\\,du\\to P(x,y)"
+     ],
+     "say": "To build a potential from path independence, integrate from a base point. A short horizontal step at the end shows that the x derivative of f is P."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F=\\nabla f\\ \\Rightarrow\\ P_y=f_{xy}=f_{yx}=Q_x",
+      "\\text{in space: }\\nabla\\times\\mathbf F=\\mathbf 0"
+     ],
+     "say": "A quick test. If F is a gradient, Clairaut's theorem forces P sub y to equal Q sub x. In space, all three components of the curl must vanish."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Check $P_y=Q_x$ (or curl $=\\mathbf 0$) on a simply connected domain",
+      "$f=\\int P\\,dx+g(y,z)$",
+      "Match $f_y=Q$ to find $g$ up to $h(z)$",
+      "Match $f_z=R$ to find $h$",
+      "Fix the constant and check $\\nabla f=\\mathbf F$"
+     ],
+     "say": "To find a potential in practice: test the field, integrate P in x with an unknown function of the other variables, match the other components one at a time, then fix the constant and check."
+    },
+    {
+     "kind": "field",
+     "p": "-y/(x^2+y^2)",
+     "q": "x/(x^2+y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832"
+     ],
+     "say": "The vortex field on the plane with the origin removed. It passes the test everywhere, yet its circulation around the unit circle is two pi, not zero."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Simply connected",
+      "items": [
+       "plane, disc, half-plane, all of space",
+       "space minus a point",
+       "$P_y=Q_x$ gives a potential"
+      ]
+     },
+     "right": {
+      "title": "Not simply connected",
+      "items": [
+       "punctured plane, annulus",
+       "space minus a line",
+       "the vortex: closed but not a gradient"
+      ]
+     },
+     "say": "On simply connected domains, such as the plane or space with one point removed, the test is enough. Around a hole, like the punctured plane or the space around a wire, it is not."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\int_C\\mathbf F\\cdot d\\mathbf r=K(t_1)-K(t_0)",
+      "\\mathbf F=-\\nabla U:\\ \\int_C\\mathbf F\\cdot d\\mathbf r=U(t_0)-U(t_1)",
+      "\\tfrac12m\\lVert\\mathbf r'\\rVert^2+U(\\mathbf r)=\\text{const}"
+     ],
+     "say": "Work equals the gain in kinetic energy. For a conservative force it also equals the loss of potential energy, so kinetic plus potential energy stays constant: conservation of energy."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-4",
+   "title": "Green's theorem",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Green's theorem",
+     "sub": "Circulation around the edge, rotation inside",
+     "say": "Green's theorem connects a line integral around a closed curve with a double integral over the region inside. It is the fundamental theorem of calculus for regions in the plane."
+    },
+    {
+     "kind": "field",
+     "p": "-y",
+     "q": "x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832"
+     ],
+     "say": "The rotation field minus y, x has scalar curl two everywhere. Its circulation around the unit circle is two pi, which is two times the area of the disc."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\oint_{\\partial D}P\\,dx+Q\\,dy=\\iint_D\\left(Q_x-P_y\\right)dA",
+      "P,Q\\in C^1\\text{ near }D,\\ \\ \\partial D\\text{ positively oriented}"
+     ],
+     "say": "The statement: circulation around the boundary equals the double integral of Q sub x minus P sub y, provided P and Q are continuously differentiable on the whole region and the boundary keeps the region on the left."
+    },
+    {
+     "kind": "region",
+     "lower": "x^2",
+     "upper": "x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-x",
+     "say": "A region between y equals x squared and y equals x, cut into vertical strips. Integrating P sub y up each strip gives P on the top curve minus P on the bottom curve."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\iint_D P_y\\,dA=\\int_a^b\\big[P(x,g_2(x))-P(x,g_1(x))\\big]dx",
+      "\\oint_{\\partial D}P\\,dx=\\int_a^b\\big[P(x,g_1(x))-P(x,g_2(x))\\big]dx"
+     ],
+     "say": "Around the boundary, the bottom curve is traversed left to right and the top curve right to left, while vertical sides contribute nothing. So the integral of P dx is minus the double integral of P sub y."
+    },
+    {
+     "kind": "region",
+     "lower": "x^2",
+     "upper": "x",
+     "x": [
+      0,
+      1
+     ],
+     "show": "strips-y",
+     "say": "The same region in horizontal strips. Integrating Q sub x across each strip, and going up the right side and down the left, gives the other half: the integral of Q dy."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\operatorname{area}(D)=\\oint x\\,dy=-\\oint y\\,dx",
+      "=\\tfrac12\\oint(x\\,dy-y\\,dx)"
+     ],
+     "say": "Choose a field whose scalar curl is one, and the double integral is the area. Walking once around the boundary measures the area inside, which is how a planimeter works."
+    },
+    {
+     "kind": "param",
+     "x": "cos(t)^3",
+     "y": "sin(t)^3",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "The astroid, x equals cos cubed t, y equals sin cubed t, traced anticlockwise. It has four cusps, but it is piecewise smooth, so the area formula applies."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x\\,dy-y\\,dx=3\\sin^2t\\cos^2t\\,dt",
+      "\\operatorname{area}=\\tfrac32\\int_0^{2\\pi}\\sin^2t\\cos^2t\\,dt=\\tfrac{3\\pi}{8}"
+     ],
+     "say": "For the astroid, x dy minus y dx simplifies to three sine squared cosine squared dt. Half its integral gives the area, three pi over eight."
+    },
+    {
+     "kind": "field",
+     "p": "-y/(x^2+y^2)",
+     "q": "x/(x^2+y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve 1.6*cos(t);0.9*sin(t) 0 6.2832",
+      "curve 0.3*cos(t);0.3*sin(t) 0 6.2832"
+     ],
+     "say": "The vortex field with an ellipse around the origin and a small circle cut out. Between them the scalar curl is zero, so both curves have the same circulation, two pi."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Circulation form",
+      "items": [
+       "$\\oint_{\\partial D}\\mathbf F\\cdot\\mathbf T\\,ds$",
+       "$=\\iint_D(Q_x-P_y)\\,dA$",
+       "rotation inside"
+      ]
+     },
+     "right": {
+      "title": "Flux form",
+      "items": [
+       "$\\oint_{\\partial D}\\mathbf F\\cdot\\mathbf n\\,ds$",
+       "$=\\iint_D(P_x+Q_y)\\,dA$",
+       "sources inside"
+      ]
+     },
+     "say": "Green's theorem has two faces. Tangentially, circulation around the edge is total rotation inside. Normally, the outward flux across the edge is the total divergence inside."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Outer boundary: anticlockwise",
+      "Each inner boundary: clockwise",
+      "Region always on the left, outward normal on the right",
+      "Singularity inside? Excise a small circle"
+     ],
+     "say": "Orientation rules: outer boundaries anticlockwise, inner boundaries clockwise, so the region is always on your left. If the field blows up inside, cut out a small circle around the bad point."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-5",
+   "title": "Curl and divergence",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Curl and divergence",
+     "sub": "Spreading and spinning",
+     "say": "Two derivatives tell us what a vector field does near a point: the divergence measures how much it spreads out, and the curl measures how much and about which axis it spins."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\nabla=\\left\\langle\\partial_x,\\partial_y,\\partial_z\\right\\rangle",
+      "\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z",
+      "\\nabla\\times\\mathbf F=\\langle R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\rangle"
+     ],
+     "say": "Treat del as a vector of partial derivatives. Dotting it with F gives the divergence, a scalar. Crossing it with F gives the curl, a vector."
+    },
+    {
+     "kind": "field",
+     "p": "x",
+     "q": "y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "The radial field x, y, with particles carried outward. Every small region loses fluid: the divergence is two everywhere, and the curl is zero."
+    },
+    {
+     "kind": "field",
+     "p": "-y",
+     "q": "x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "The rotation field minus y, x. Particles circle without spreading: the divergence is zero, and the scalar curl is two, twice the angular velocity of one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{flux out of a box}=\\iiint_B\\nabla\\cdot\\mathbf F\\,dV",
+      "\\nabla\\cdot\\mathbf F(\\mathbf p)=\\lim\\frac{\\text{flux out of }B}{\\operatorname{vol}B}"
+     ],
+     "say": "For a small box, pairing opposite faces and using the fundamental theorem shows the outward flux is the integral of the divergence. So divergence is flux per unit volume."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf n\\cdot(\\nabla\\times\\mathbf F)(\\mathbf p)=\\lim_{\\varepsilon\\to0}\\frac{1}{\\pi\\varepsilon^2}\\oint_{C_\\varepsilon}\\mathbf F\\cdot d\\mathbf r",
+      "\\text{paddle wheel spins at }\\tfrac12\\,\\mathbf n\\cdot(\\nabla\\times\\mathbf v)"
+     ],
+     "say": "The component of the curl along a unit vector n is the circulation per unit area around small circles perpendicular to n. A paddle wheel with that axis spins at half of it."
+    },
+    {
+     "kind": "field",
+     "p": "y",
+     "q": "0",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "The shear flow y, zero. The streamlines are straight lines, yet the curl is minus one: faster fluid on top turns a paddle wheel clockwise at one half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf v=\\boldsymbol\\omega\\times\\mathbf r=\\langle bz-cy,\\ cx-az,\\ ay-bx\\rangle",
+      "\\nabla\\times\\mathbf v=\\langle2a,2b,2c\\rangle=2\\boldsymbol\\omega,\\quad\\nabla\\cdot\\mathbf v=0"
+     ],
+     "say": "For a rigid rotation with angular velocity omega, the velocity is omega cross r. Its curl is exactly twice omega, and its divergence is zero."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "$\\nabla\\times(\\nabla f)$: components $f_{zy}-f_{yz},\\dots$",
+      "Clairaut: each is $0$",
+      "$\\nabla\\cdot(\\nabla\\times\\mathbf F)$: six mixed partials",
+      "they cancel in pairs: $0$",
+      "Gradients do not spin; curls have no sources"
+     ],
+     "say": "Two identities. The curl of a gradient and the divergence of a curl are both zero, because by Clairaut's theorem the mixed partial derivatives cancel in pairs."
+    },
+    {
+     "kind": "contour",
+     "fn": "x^2 - y^2",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "levels": 11,
+     "show": [
+      "gradients"
+     ],
+     "say": "The harmonic function x squared minus y squared, with its gradient field. Its Laplacian is two minus two, zero, so the gradient field neither spins nor spreads."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Irrotational",
+      "items": [
+       "$\\nabla\\times\\mathbf F=\\mathbf 0$",
+       "on $\\mathbb R^3$: $\\mathbf F=\\nabla f$",
+       "example: $\\nabla(xyz)$"
+      ]
+     },
+     "right": {
+      "title": "Incompressible",
+      "items": [
+       "$\\nabla\\cdot\\mathbf F=0$",
+       "on $\\mathbb R^3$: $\\mathbf F=\\nabla\\times\\mathbf A$",
+       "example: $\\langle x,y,-2z\\rangle$"
+      ]
+     },
+     "say": "Irrotational fields have zero curl, and on all of space they are gradients. Incompressible fields have zero divergence, and on all of space they are curls of vector potentials."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\nabla\\cdot\\frac{\\mathbf r}{\\lVert\\mathbf r\\rVert^3}=0\\quad(\\mathbf r\\neq\\mathbf 0)",
+      "\\text{flux out of any sphere about }\\mathbf 0=4\\pi"
+     ],
+     "say": "A warning for later. The inverse-square field has zero divergence away from the origin, yet its flux out of every sphere around the origin is four pi. All the source sits at one point."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-6",
+   "title": "Parametric surfaces and their areas",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Parametric surfaces",
+     "sub": "Two parameters, one surface, and its area",
+     "say": "A curve needs one parameter. A surface needs two. Today we wrap a flat parameter domain onto spheres, tori and spiral ramps, and learn how to measure their areas."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Plane: $\\mathbf r_0+u\\,\\mathbf a+v\\,\\mathbf b$",
+      "Cylinder: $\\langle a\\cos\\theta,a\\sin\\theta,z\\rangle$",
+      "Sphere: $\\langle a\\sin\\varphi\\cos\\theta,a\\sin\\varphi\\sin\\theta,a\\cos\\varphi\\rangle$",
+      "Torus: $\\langle(R+a\\cos u)\\cos v,(R+a\\cos u)\\sin v,a\\sin u\\rangle$",
+      "Graph: $\\langle x,y,f(x,y)\\rangle$"
+     ],
+     "say": "A gallery of parametrisations: a plane through a point spanned by two vectors, a cylinder, the sphere in spherical angles, a torus, and any graph, using x and y themselves as the parameters."
+    },
+    {
+     "kind": "space",
+     "x": "sin(1)*cos(t)",
+     "y": "sin(1)*sin(t)",
+     "z": "cos(1)",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "A grid curve on the unit sphere. Freeze the angle phi at one radian and let theta run all the way round. The curve is a horizontal circle of latitude."
+    },
+    {
+     "kind": "space",
+     "x": "sin(t)",
+     "y": "0",
+     "z": "cos(t)",
+     "t": [
+      0,
+      3.1416
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "say": "Now freeze theta and let phi run from zero to pi. This is a meridian from the north pole to the south pole, and its velocity is the tangent vector r sub phi."
+    },
+    {
+     "kind": "space",
+     "x": "sin(t/20)*cos(t)",
+     "y": "sin(t/20)*sin(t)",
+     "z": "cos(t/20)",
+     "t": [
+      0,
+      62.832
+     ],
+     "say": "Letting phi grow slowly while theta spins traces a spiral that sweeps over the whole sphere, from pole to pole. Every point of the sphere comes from some pair of angles."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf r_\\varphi\\times\\mathbf r_\\theta=a\\sin\\varphi\\,\\mathbf r",
+      "\\lvert\\mathbf r_\\varphi\\times\\mathbf r_\\theta\\rvert=a^2\\sin\\varphi",
+      "A=\\int_0^{2\\pi}\\!\\int_0^\\pi a^2\\sin\\varphi\\,d\\varphi\\,d\\theta=4\\pi a^2"
+     ],
+     "say": "For the sphere, the cross product of the two tangent vectors is a sine phi times the position vector, so it points outward. Its length a squared sine phi integrates to four pi a squared."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(4 - x^2 - y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      0,
+      2.2
+     ],
+     "show": [
+      "tangentplane 0.5 0.5"
+     ],
+     "say": "A piece of a sphere of radius two, drawn as a graph with parameters x and y. The tangent plane at one point is spanned by r sub x and r sub y."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{patch}\\approx\\text{parallelogram on }\\Delta u\\,\\mathbf r_u,\\ \\Delta v\\,\\mathbf r_v",
+      "\\Delta S\\approx\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,\\Delta u\\,\\Delta v",
+      "A(S)=\\iint_D\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,dA"
+     ],
+     "say": "A small parameter rectangle becomes a curved patch that is almost the parallelogram on delta u r sub u and delta v r sub v. Its area is the length of their cross product, and adding gives the area integral."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf R_s\\times\\mathbf R_t=\\frac{\\partial(u,v)}{\\partial(s,t)}\\,\\mathbf r_u\\times\\mathbf r_v",
+      "\\iint_{D'}\\lvert\\mathbf R_s\\times\\mathbf R_t\\rvert\\,ds\\,dt=\\iint_D\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,du\\,dv"
+     ],
+     "say": "Change the parameters and the cross product is multiplied by the Jacobian determinant. The change of variables theorem then cancels that factor, so the area does not depend on the parametrisation."
+    },
+    {
+     "kind": "space",
+     "x": "(2 + cos(3*t))*cos(2*t)",
+     "y": "(2 + cos(3*t))*sin(2*t)",
+     "z": "sin(3*t)",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "This knotted curve lies on a torus with centre radius two and tube radius one. It winds twice round the axis while circling the tube three times, showing the shape of the torus."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "E=a^2,\\quad F=0,\\quad G=(R+a\\cos u)^2",
+      "\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert=a(R+a\\cos u)",
+      "A=\\int_0^{2\\pi}\\!\\int_0^{2\\pi}a(R+a\\cos u)\\,du\\,dv=4\\pi^2Ra"
+     ],
+     "say": "For the torus the grid curves cross at right angles, so the area factor is a times R plus a cosine u. The cosine integrates to zero, leaving four pi squared R a."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "z": "t",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "A helix of radius one: the grid curve u equals one on the helicoid, the spiral ramp swept by horizontal lines through the axis. One turn of this helix has length two pi root two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lvert\\mathbf a\\times\\mathbf b\\rvert^2=\\lvert\\mathbf a\\rvert^2\\lvert\\mathbf b\\rvert^2-(\\mathbf a\\cdot\\mathbf b)^2",
+      "dS=\\sqrt{EG-F^2}\\,du\\,dv",
+      "ds^2=E\\,du^2+2F\\,du\\,dv+G\\,dv^2"
+     ],
+     "say": "Lagrange's identity turns the area element into the square root of E G minus F squared. The same three dot products measure lengths of curves on the surface: the first fundamental form."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-7",
+   "title": "Surface integrals and flux",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Surface integrals and flux",
+     "sub": "Adding over a surface, and counting what flows through it",
+     "say": "A line integral adds along a curve. A surface integral adds over a surface, and the flux integral measures how much of a flowing field passes through it, from one side to the other."
+    },
+    {
+     "kind": "surface",
+     "fn": "sqrt(4 - x^2 - y^2)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "z": [
+      0,
+      2.2
+     ],
+     "say": "Think of this curved piece of a sphere of radius two as a thin metal shell. Cut it into small patches, multiply the density at each patch by its area, and add."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\iint_S f\\,dS=\\lim\\sum f(P_{ij})\\,\\Delta S_{ij}",
+      "\\Delta S_{ij}\\approx\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,\\Delta u\\,\\Delta v",
+      "\\iint_S f\\,dS=\\iint_D f(\\mathbf r(u,v))\\,\\lvert\\mathbf r_u\\times\\mathbf r_v\\rvert\\,dA"
+     ],
+     "say": "The surface integral is the limit of those sums. Each patch has area close to the length of r u cross r v times delta u delta v, so the integral becomes a double integral over the parameter domain."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "m=2\\pi a^2\\delta",
+      "\\iint_S z\\,\\delta\\,dS=\\delta\\int_0^{2\\pi}\\!\\int_0^{\\pi/2}a^3\\cos\\varphi\\sin\\varphi\\,d\\varphi\\,d\\theta=\\pi a^3\\delta",
+      "\\bar z=\\tfrac a2"
+     ],
+     "say": "For a uniform hemispherical shell of radius a, the mass is two pi a squared times the density, the moment about the base is pi a cubed times the density, and the centre of mass sits halfway up."
+    },
+    {
+     "kind": "space",
+     "x": "(2 + 0.5*cos(t/2))*cos(t)",
+     "y": "(2 + 0.5*cos(t/2))*sin(t)",
+     "z": "0.5*sin(t/2)",
+     "t": [
+      0,
+      12.5664
+     ],
+     "say": "This is the edge of a Möbius strip. Follow it once and you go twice round the centre circle before closing up. The strip has one edge and only one side."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Orientable",
+      "items": [
+       "continuous unit normal $\\mathbf n$ exists",
+       "sphere, torus, graphs",
+       "closed surfaces: outward normal"
+      ]
+     },
+     "right": {
+      "title": "Not orientable",
+      "items": [
+       "Möbius strip",
+       "carrying $\\mathbf n$ once round reverses it",
+       "no flux is defined"
+      ]
+     },
+     "say": "An orientable surface carries a continuous unit normal, and a closed surface is oriented outward by convention. On a Möbius strip a normal carried once round comes back reversed, so flux has no meaning there."
+    },
+    {
+     "kind": "field",
+     "p": "x",
+     "q": "y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832"
+     ],
+     "say": "Slice the radial field x, y, z through the unit sphere with the plane z equals zero. The arrows cross the circle straight outward, so the outward normal component is as large as possible everywhere."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS",
+      "\\mathbf n\\,dS=(\\mathbf r_u\\times\\mathbf r_v)\\,du\\,dv",
+      "\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iint_D\\mathbf F(\\mathbf r(u,v))\\cdot(\\mathbf r_u\\times\\mathbf r_v)\\,dA"
+     ],
+     "say": "Flux integrates the normal component of F. When the parametrisation gives the chosen orientation, n d S is just r u cross r v d u d v, the lengths cancel, and no square roots are needed."
+    },
+    {
+     "kind": "surface",
+     "fn": "1 - x^2 - y^2",
+     "x": [
+      -0.7,
+      0.7
+     ],
+     "y": [
+      -0.7,
+      0.7
+     ],
+     "z": [
+      0,
+      1.1
+     ],
+     "show": [
+      "tangentplane 0.3 0.3"
+     ],
+     "say": "The paraboloid z equals one minus x squared minus y squared, a graph. Its upward normal is minus f x, minus f y, one, perpendicular to the tangent plane shown."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\iint_S\\mathbf F\\cdot\\mathbf n\\,dS=\\iint_D(-Pf_x-Qf_y+R)\\,dA",
+      "\\mathbf F=\\langle y,x,z\\rangle:\\ \\iint_D(4xy+1-x^2-y^2)\\,dA=\\tfrac\\pi2"
+     ],
+     "say": "For a graph with upward normal, the flux is the double integral of minus P f x minus Q f y plus R. For the field y, x, z through the paraboloid this gives pi over two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F=\\frac{\\mathbf r}{\\lvert\\mathbf r\\rvert^3},\\quad \\mathbf r_\\varphi\\times\\mathbf r_\\theta=a\\sin\\varphi\\,\\mathbf r",
+      "\\mathbf F\\cdot(\\mathbf r_\\varphi\\times\\mathbf r_\\theta)=\\sin\\varphi",
+      "\\int_0^{2\\pi}\\!\\int_0^\\pi\\sin\\varphi\\,d\\varphi\\,d\\theta=4\\pi"
+     ],
+     "say": "For the inverse square field through a sphere of radius a, the integrand reduces to sine phi, whatever the radius. The flux is always four pi: weaker field, larger sphere, exact balance."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Cylinder side, $\\langle x,y,z^2\\rangle$: flux $4\\pi$",
+      "Unit cube, $\\langle x,2y,3z\\rangle$: flux $1+2+3=6$",
+      "Cone, $\\langle x,y,0\\rangle$, normal away from axis: $\\frac{2\\pi}3$",
+      "Reverse the orientation: the flux changes sign"
+     ],
+     "say": "Three more fluxes from the lecture: four pi through the side of a cylinder, six through the faces of the unit cube, and two pi over three through a cone. Reversing the orientation flips each sign."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-8",
+   "title": "Stokes' theorem",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Stokes' theorem",
+     "sub": "Circulation round the edge equals the flux of the curl",
+     "say": "Green's theorem related circulation round a plane curve to the curl inside it. Stokes' theorem does the same for any oriented surface in space, flat or curved."
+    },
+    {
+     "kind": "field",
+     "p": "-y",
+     "q": "x",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832"
+     ],
+     "say": "The rotating field minus y, x circulates around the unit circle. Its circulation is two pi, and its curl is two everywhere, times the area pi of the disc: Green's theorem."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\oint_C P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA",
+      "\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_D(\\nabla\\times\\mathbf F)\\cdot\\mathbf k\\,dA",
+      "\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS"
+     ],
+     "say": "Written with the curl, Green's theorem uses the normal k of the flat region. Replace the flat region by a curved surface with unit normal n, and we have Stokes' theorem."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Choose a unit normal $\\mathbf n$ on $S$",
+      "Right thumb along $\\mathbf n$: fingers give the direction of $\\partial S$",
+      "Walk along $\\partial S$, head along $\\mathbf n$: surface on your left",
+      "Upward cap: edge counterclockwise from above"
+     ],
+     "say": "The orientations must match. Point your right thumb along the normal and your fingers curl in the direction of the edge. For an upward cap the edge runs counterclockwise seen from above."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$S$ oriented, piecewise smooth",
+      "$\\partial S$ simple, closed, piecewise smooth, positively oriented",
+      "$\\mathbf F$ of class $C^1$ on an open set containing $S$",
+      "Then $\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$"
+     ],
+     "say": "The hypotheses: an oriented piecewise smooth surface, a simple closed piecewise smooth boundary with the matching orientation, and a field with continuous first partial derivatives on an open set containing the surface."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Surface side: graph formula with $\\nabla\\times\\mathbf F$",
+      "Line side: $dz=g_x\\,dx+g_y\\,dy$ on the edge",
+      "Green's theorem in the shadow $D$",
+      "Chain rule, Clairaut: $g_{xy}=g_{yx}$",
+      "Both integrands agree"
+     ],
+     "say": "The proof for a graph: write the flux of the curl by the graph formula, push the line integral down to the shadow, apply Green's theorem there, and compare using the chain rule."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "z": "1 + cos(t)",
+     "t": [
+      0,
+      6.2832
+     ],
+     "show": [
+      "tangent 0"
+     ],
+     "say": "This tilted ellipse is where the plane z equals one plus x cuts the unit cylinder. Parametrising the line integral is messy, so we cap the ellipse with the flat piece of plane inside it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F=\\langle y^2,x,z^2\\rangle,\\quad \\nabla\\times\\mathbf F=\\langle0,0,1-2y\\rangle",
+      "\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_D(1-2y)\\,dA=\\pi"
+     ],
+     "say": "For the field y squared, x, z squared the curl is zero, zero, one minus two y. Over the unit disc the y term cancels by symmetry, and the circulation is pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F=\\langle -y^3,x^3,xy\\,e^z\\rangle",
+      "\\iint_{\\text{hemisphere}}=\\iint_{\\text{disc}}3r^2\\,dA=\\frac{3\\pi}2",
+      "\\oint_{\\text{circle}}(\\sin^4t+\\cos^4t)\\,dt=\\frac{3\\pi}2"
+     ],
+     "say": "Surface independence: the hemisphere and the flat disc share the same edge, so the flux of the curl through either is the same, three pi over two, and so is the circulation round the circle."
+    },
+    {
+     "kind": "field",
+     "p": "y",
+     "q": "0",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "A shear flow moving right above the axis and left below it. The streamlines are straight, yet the curl is minus one everywhere: a small paddle wheel placed anywhere turns clockwise."
+    },
+    {
+     "kind": "space",
+     "x": "cos(t)/sqrt(2) + sin(t)/sqrt(6)",
+     "y": "-cos(t)/sqrt(2) + sin(t)/sqrt(6)",
+     "z": "-2*sin(t)/sqrt(6)",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "The unit circle in the tilted plane x plus y plus z equals zero. For the field y, z, x the curl is constant, and the circulation is the curl's normal component times pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\oint_C\\mathbf B\\cdot d\\mathbf r=\\mu_0I",
+      "\\mathbf B=\\frac{\\mu_0I}{2\\pi}\\,\\frac{\\langle -y,x,0\\rangle}{x^2+y^2}",
+      "\\nabla\\times\\mathbf B=\\mu_0\\mathbf J"
+     ],
+     "say": "Ampère's law: the circulation of the magnetic field round a loop is mu nought times the current through it. For a straight wire the field circles the wire, and Stokes turns the law into curl B equals mu nought J."
+    }
+   ]
+  },
+  {
+   "lecture": "c3-5-9",
+   "title": "The divergence theorem",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The divergence theorem",
+     "sub": "Flux out of a closed surface equals the sources inside",
+     "say": "What flows out through the skin of a solid must be produced by the sources inside it. Today that idea becomes a theorem, and it unifies all the fundamental theorems of calculus."
+    },
+    {
+     "kind": "field",
+     "p": "x",
+     "q": "y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve cos(t);sin(t) 0 6.2832",
+      "flow"
+     ],
+     "say": "The radial field x, y spreads out from every point: its divergence is positive everywhere. Particles carried by the flow stream out across the circle, and the outward flux is positive."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\big[P(x+\\Delta x)-P(x)\\big]\\Delta y\\,\\Delta z\\approx P_x\\,\\Delta V",
+      "\\text{flux out of a small box}\\approx(P_x+Q_y+R_z)\\,\\Delta V=(\\nabla\\cdot\\mathbf F)\\,\\Delta V"
+     ],
+     "say": "Two opposite faces of a small box contribute the change in P times the face area, about P x times the volume. Adding all three pairs, the outward flux is the divergence times the volume."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$E$ bounded solid, $\\partial E$ closed, piecewise smooth, orientable",
+      "$\\mathbf n$ the outward unit normal",
+      "$\\mathbf F$ of class $C^1$ on an open set containing $E$",
+      "Then $\\oiint_{\\partial E}\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV$"
+     ],
+     "say": "The theorem: for a bounded solid with a closed piecewise smooth boundary, oriented outward, and a field with continuous first partial derivatives on the solid, the outward flux equals the integral of the divergence."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Type 1 solid: $u_1(x,y)\\le z\\le u_2(x,y)$ over $D$",
+      "Volume side: $\\int_{u_1}^{u_2}R_z\\,dz=R(\\cdot,u_2)-R(\\cdot,u_1)$",
+      "Top: $+\\iint_D R(x,y,u_2)\\,dA$",
+      "Bottom: $-\\iint_D R(x,y,u_1)\\,dA$",
+      "Side: $n_3=0$, nothing",
+      "Same for $P$ and $Q$ with types 3 and 2"
+     ],
+     "say": "The proof for the R part: integrate R z up each vertical line to get R on the top minus R on the bottom. The top and bottom fluxes give exactly that, and the vertical sides give nothing."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "[0,1]^3,\\ \\langle x^2,y^2,z^2\\rangle:\\ \\iiint 2(x+y+z)\\,dV=3",
+      "\\text{ball},\\ \\langle x^3,y^3,z^3\\rangle:\\ \\iiint3\\rho^2\\,dV=\\tfrac{12\\pi a^5}5",
+      "\\text{can},\\ \\langle x,y,z^2\\rangle:\\ \\iiint(2+2z)\\,dV=8\\pi"
+     ],
+     "say": "Three fluxes, each now a single triple integral: three for the unit cube, twelve pi a to the fifth over five for a ball, and eight pi for the closed can, matching the six or three surface integrals."
+    },
+    {
+     "kind": "region",
+     "polar": true,
+     "inner": "1",
+     "outer": "2",
+     "t": [
+      0,
+      6.2832
+     ],
+     "say": "A cross-section of a hollow solid, the shell between spheres of radius one and two. Its boundary has two parts, and on the inner sphere the outward normal points into the cavity, toward the centre."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\nabla\\cdot\\frac{\\mathbf r}{\\lvert\\mathbf r\\rvert^3}=0\\quad(\\mathbf r\\neq\\mathbf 0)",
+      "\\oiint_S\\mathbf F\\cdot\\mathbf n\\,dS-\\oiint_{S_a}\\mathbf F\\cdot\\mathbf n\\,dS=0",
+      "\\oiint_S\\frac{\\mathbf r}{\\lvert\\mathbf r\\rvert^3}\\cdot\\mathbf n\\,dS=4\\pi"
+     ],
+     "say": "Gauss's law. The inverse square field has zero divergence away from the origin. Cut out a small ball round the origin: the flux through any enclosing surface equals the flux through the small sphere, four pi."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "4\\pi r^2E(r)=\\frac{Q_{\\text{enc}}}{\\varepsilon_0}",
+      "E(r)=\\frac{Qr}{4\\pi\\varepsilon_0a^3}\\ (r\\le a),\\qquad E(r)=\\frac{Q}{4\\pi\\varepsilon_0r^2}\\ (r\\ge a)"
+     ],
+     "say": "For a uniformly charged ball, a Gaussian sphere of radius r gives four pi r squared E equals the enclosed charge over epsilon nought. Inside, the field grows linearly; outside, it is that of a point charge."
+    },
+    {
+     "kind": "field",
+     "p": "x",
+     "q": "-y",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "The flow x, minus y has divergence zero. Fluid squeezed in vertically is pushed out sideways, so the area of any patch of fluid is preserved: an incompressible flow."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac{d}{dt}\\iiint_E\\rho\\,dV=-\\oiint_{\\partial E}\\rho\\,\\mathbf v\\cdot\\mathbf n\\,dS=-\\iiint_E\\nabla\\cdot(\\rho\\mathbf v)\\,dV",
+      "\\frac{\\partial\\rho}{\\partial t}+\\nabla\\cdot(\\rho\\mathbf v)=0"
+     ],
+     "say": "Conservation of mass: the mass in a region falls at the rate fluid flows out. The divergence theorem turns the outflow into a volume integral, and since the region is arbitrary we get the continuity equation."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "FTC: $\\int_a^bf'\\,dx=f(b)-f(a)$",
+      "Line integrals: $\\int_C\\nabla f\\cdot d\\mathbf r=f(B)-f(A)$",
+      "Green: $\\oint_{\\partial D}P\\,dx+Q\\,dy=\\iint_D(Q_x-P_y)\\,dA$",
+      "Stokes: $\\oint_{\\partial S}\\mathbf F\\cdot d\\mathbf r=\\iint_S(\\nabla\\times\\mathbf F)\\cdot\\mathbf n\\,dS$",
+      "Divergence: $\\oiint_{\\partial E}\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV$"
+     ],
+     "say": "One theorem in five disguises: the integral of a derivative over a region equals an integral over its boundary, for intervals, curves, plane regions, surfaces and solids."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\partial(\\partial M)=\\varnothing",
+      "\\nabla\\times(\\nabla f)=\\mathbf 0",
+      "\\nabla\\cdot(\\nabla\\times\\mathbf G)=0"
+     ],
+     "say": "A closed curve has no endpoints and a closed surface has no edge: the boundary of a boundary is empty. Through the theorems, that fact becomes curl of grad equals zero and div of curl equals zero."
+    }
+   ]
+  }
+ ]
+}

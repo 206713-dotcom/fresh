@@ -1,0 +1,44 @@
+{
+  "course": "calc3",
+  "part": "calc3-a",
+  "files": ["src/c3a.txt"],
+  "topics": [
+    {
+      "n": "1",
+      "title": "Vectors and the geometry of space",
+      "lectures": [
+        { "id": "c3-1-1", "code": "1.1", "title": "Three-dimensional coordinates", "blurb": "Right-handed axes, octants and coordinate planes, the distance formula, spheres by completing the square, regions in space and equidistant planes.", "mins": 55 },
+        { "id": "c3-1-2", "code": "1.2", "title": "Vectors", "blurb": "Vectors as displacements: components, addition, scaling, length and unit vectors, span, the section formula and centroid, forces and velocities.", "mins": 55 },
+        { "id": "c3-1-3", "code": "1.3", "title": "The dot product and projections", "blurb": "The dot product, algebraically and as |u||v|cos θ: angles, orthogonality, Cauchy–Schwarz, projections, orthogonal decomposition, work and distance to a line.", "mins": 55 },
+        { "id": "c3-1-4", "code": "1.4", "title": "Determinants and the cross product", "blurb": "Determinants as signed area and volume, the cross product and its properties, the right-hand rule, areas, the triple product, coplanarity and torque.", "mins": 55 },
+        { "id": "c3-1-5", "code": "1.5", "title": "Lines and planes", "blurb": "Lines from a point and a direction, planes from a point and a normal: parallel, intersecting and skew lines, angles, intersections and every distance formula.", "mins": 55 },
+        { "id": "c3-1-6", "code": "1.6", "title": "Matrices and linear systems in 3D", "blurb": "Matrices as linear maps of space, products as composition, determinants as volume, inverses by cofactors, Cramer's rule and three planes.", "mins": 55 },
+        { "id": "c3-1-7", "code": "1.7", "title": "Cylinders and quadric surfaces", "blurb": "Cylinders, traces, the six quadric surfaces, completing the square, surfaces of revolution, doubly ruled surfaces and principal axes.", "mins": 55 }
+      ]
+    },
+    {
+      "n": "2",
+      "title": "Vector functions",
+      "lectures": [
+        { "id": "c3-2-1", "code": "2.1", "title": "Space curves", "blurb": "Vector functions, componentwise limits and continuity, helices and twisted cubics, curves where surfaces meet, and reparametrisation.", "mins": 55 },
+        { "id": "c3-2-2", "code": "2.2", "title": "Derivatives and integrals of vector functions", "blurb": "Velocity and tangent lines, smooth curves and cusps, product rules for dot and cross products, integrals and recovering motion.", "mins": 55 },
+        { "id": "c3-2-3", "code": "2.3", "title": "Arc length and curvature", "blurb": "Length as the integral of speed, arc length parametrisation, curvature and torsion, the Frenet frame and the Frenet–Serret formulas.", "mins": 55 },
+        { "id": "c3-2-4", "code": "2.4", "title": "Motion in space, including Kepler's laws", "blurb": "Velocity and acceleration, tangential and normal components, projectiles, circular motion, central forces and a full derivation of Kepler's three laws.", "mins": 60 }
+      ]
+    },
+    {
+      "n": "3",
+      "title": "Partial derivatives",
+      "lectures": [
+        { "id": "c3-3-1", "code": "3.1", "title": "Functions of several variables and level sets", "blurb": "Domains and ranges, graphs z = f(x,y), level curves and contour maps, level surfaces, and reading steepness, peaks and passes.", "mins": 55 },
+        { "id": "c3-3-2", "code": "3.2", "title": "Limits and continuity in several variables", "blurb": "Open discs and sets, the epsilon-delta limit, the two-path test, squeezing and polar bounds, continuity and removable discontinuities.", "mins": 55 },
+        { "id": "c3-3-3", "code": "3.3", "title": "Partial derivatives", "blurb": "Partial derivatives as limits and as slopes of slices, higher-order partials, Clairaut's theorem and its counterexample, and the classical PDEs.", "mins": 55 },
+        { "id": "c3-3-4", "code": "3.4", "title": "Tangent planes, linear approximation and differentiability", "blurb": "Tangent planes and linearisation, differentials and error estimates, the definition of differentiability, its key theorems and counterexamples, and the Jacobian matrix.", "mins": 60 },
+        { "id": "c3-3-5", "code": "3.5", "title": "The chain rule", "blurb": "The chain rule along curves and with tree diagrams, as a product of Jacobians, implicit differentiation, polar coordinates and Euler's theorem.", "mins": 60 },
+        { "id": "c3-3-6", "code": "3.6", "title": "Directional derivatives and the gradient", "blurb": "Slopes in every direction from one vector: D_u f = ∇f·u, steepest ascent at rate |∇f|, gradients normal to level sets, and tangent planes to F = k.", "mins": 55 },
+        { "id": "c3-3-7", "code": "3.7", "title": "Maxima and minima", "blurb": "Critical points, the Hessian second derivative test with D = f_xx f_yy − f_xy², saddles, absolute extrema on closed regions, and least-squares lines.", "mins": 55 },
+        { "id": "c3-3-8", "code": "3.8", "title": "Lagrange multipliers (including two constraints)", "blurb": "Constrained extrema from ∇f = λ∇g: the tangency picture, the proof, two constraints, λ as the rate of the optimum, and when it fails.", "mins": 55 }
+      ]
+    }
+  ]
+}
