@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="How Fresh handles student work, browser storage and external services, with a technical summary for schools.">
+  <meta name="description" content="What Fresh saves in your browser, how its on-device AI works, which outside services it uses and how to delete your data, with a technical summary for schools.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#132c27">
   <title>Privacy notice | Fresh</title>
@@ -33,16 +33,18 @@
       <div class="privacy-intro-copy">
         <p class="eyebrow"><span aria-hidden="true"></span>Privacy &amp; your data</p>
         <h1>Privacy <em>notice</em></h1>
-        <p class="privacy-lead">Use Fresh without signing in. Business Studies, Economics and PyQuest save study work in the browser you use.</p>
-        <small>Updated <time datetime="2026-11-25">25 November 2026</time></small>
+        <p class="privacy-lead">Fresh has no accounts, no analytics and no cookies. Your progress stays in the browser you use, and the optional AI marking runs on your own device.</p>
+        <small>Last updated <time datetime="2026-12-01">1 December 2026</time></small>
       </div>
       <aside class="privacy-summary" aria-labelledby="summary-title">
         <h2 id="summary-title">The short version</h2>
         <ul>
-          <li><a href="#about"><b>No account</b><span>Open the learning tools without a school email, student number or password.</span></a></li>
-          <li><a href="#progress"><b>Saved in your browser</b><span>Work stays in the same browser profile. Fresh has no central store for student submissions.</span></a></li>
-          <li><a href="#ai"><b>AI marking on your device</b><span>Download requests fetch model files and do not contain your answer.</span></a></li>
-          <li><a href="#services"><b>No trackers</b><span>Fresh does not install analytics or advertising trackers.</span></a></li>
+          <li><a href="#about"><b>No account</b><span>You don’t sign in or give your name to use Fresh.</span></a></li>
+          <li><a href="#progress"><b>Saved on your device</b><span>Progress, drafts and settings stay in your browser. The Fresh team can’t see them.</span></a></li>
+          <li><a href="#ai"><b>AI runs on your device</b><span>Model files download once. Your answers are marked in your browser and not sent anywhere.</span></a></li>
+          <li><a href="#services"><b>No tracking</b><span>No analytics, no ads and no cookies. GitHub Pages hosts the site.</span></a></li>
+          <li><a href="#questions"><b>Contact by Google Form</b><span>Add an email only if you want a reply.</span></a></li>
+          <li><a href="#controls"><b>You’re in control</b><span>Clear the site’s data in your browser to delete everything.</span></a></li>
         </ul>
       </aside>
       </div>
@@ -59,77 +61,157 @@
         <h2 id="contents-title">On this page</h2>
         <ol>
           <li><a href="#about">About Fresh</a></li>
-          <li><a href="#progress">Student work</a></li>
-          <li><a href="#ai">AI marking</a></li>
-          <li><a href="#controls">Download or delete</a></li>
-          <li><a href="#services">External services</a></li>
-          <li><a href="#classroom">Classroom use</a></li>
-          <li><a href="#questions">Privacy questions</a></li>
+          <li><a href="#progress">Saved in your browser</a></li>
+          <li><a href="#ai">AI on your device</a></li>
+          <li><a href="#ai-notice">Business AI notice</a></li>
+          <li><a href="#voices">Films and voices</a></li>
+          <li><a href="#pyquest">PyQuest sign-in</a></li>
+          <li><a href="#homework">Quilio homework</a></li>
+          <li><a href="#services">Hosting and services</a></li>
+          <li><a href="#controls">Delete your data</a></li>
+          <li><a href="#questions">Contact us</a></li>
+          <li><a href="#classroom">Children and students</a></li>
+          <li><a href="#changes">Changes</a></li>
         </ol>
       </nav>
       <div class="privacy-sections">
         <section aria-labelledby="about">
           <h2 id="about">About Fresh</h2>
-          <p>Fresh is an independent student project for IGCSE revision. Students and teachers can open the learning tools without creating an account or entering a school email, student number or password.</p>
+          <p>Fresh is a free revision website made by students at Garden International School in Malaysia. It is an independent student project.</p>
+          <p>There are no accounts on the main site. You don’t need a name, school email, student number or password to use it. Fresh has no server or database of its own. Pages and files are delivered to your browser, and everything you do on them is saved in that browser.</p>
         </section>
+
         <section aria-labelledby="progress">
-          <h2 id="progress">Student work and browser storage</h2>
+          <h2 id="progress">What’s saved in your browser</h2>
+          <p>Fresh uses your browser’s own storage (local storage, session storage, IndexedDB and Cache Storage) so you can pick up where you left off. This data stays on your device. It isn’t sent to the Fresh team, and we can’t see it or get it back for you.</p>
           <ul class="privacy-list privacy-apps">
-            <li><strong>Business Studies.</strong> The browser can keep answer drafts, submissions and marks, lesson and checklist progress, missed questions and theme settings.</li>
-            <li><strong>Economics.</strong> The browser can keep practice answers and feedback, mock-exam work including saved diagrams, checklist progress, the last card in each flashcard deck and game progress.</li>
-            <li><strong>PyQuest.</strong> The browser can keep Python drafts, lesson and quiz progress, level-test results and game progress. The Code Lab runs your Python in your browser.</li>
-            <li><strong>GIS Points.</strong> A single balance, totals by subject, recent activity and records of completed rewards are saved in this browser across all Fresh subjects. These are in-site revision rewards.</li>
-            <li><strong>MathQuest.</strong> The browser can keep practice answers and topic mastery, level-test results, where you stopped in each video, review dates, XP, streaks, badges and settings. The narrated videos play from Fresh’s own files.</li>
-            <li><strong>Vertex Maths and RM Revise.</strong> The browser can keep practice results, topic mastery, level-test results, video progress, proof notes, Maths Lab setups, gear and revision settings. RM Revise also keeps local game progress.</li>
+            <li><strong>Progress and scores</strong>Lessons done, quiz and test results, mistakes to review, flashcard schedules and where you stopped. Each subject keeps its own record, including Beyond (lectures done, reading position, practice and mock best scores, your revision record).</li>
+            <li><strong>Your writing</strong>Drafts of written answers in Business, Economics, English, Literature, History, Computer Science and Design &amp; Technology. Also your notes in Biology and Physics, your own Biology flashcards, and Quilio homework answers. Design &amp; Technology sketches and photos are kept in IndexedDB.</li>
+            <li><strong>Settings</strong>Things like light or dark theme, captions, voice on or off, text size, music and the layout you picked.</li>
+            <li><strong>GIS Points</strong>One shared balance across every subject: your total, totals by subject, the last 20 activities and which rewards you’ve already claimed. These are in-site revision rewards only.</li>
+            <li><strong>Freshly, the site helper</strong>Your last 40 chat messages, whether Freshly’s AI is on, and a copy of Freshly’s help index so it works offline. “Start a new chat” clears the saved messages.</li>
+            <li><strong>Intro animations</strong>Beyond, Quilio Chemistry, Biology, Mathematics, Physics and Design &amp; Technology play their intro once per visit. A small “already seen” note is kept in session storage, which your browser clears when you close the tab.</li>
+            <li><strong>Downloaded AI models</strong>If you download an AI marker or Freshly’s AI, the model files are kept in Cache Storage (or the AI library’s own browser storage) so you only download them once. See <a href="#ai">AI on your device</a>.</li>
+            <li><strong>Files for offline use</strong>MathQuest, Vertex Maths and Business Studies use a service worker to keep copies of their own pages and files, so they load faster and work offline.</li>
           </ul>
-          <p>Fresh uses this information to restore your work, show progress and offer review activities. It stays in the same browser profile. Fresh has no current Google Sheets sync or central store for student submissions.</p>
-          <p class="privacy-note">Most saved work remains after closing the tab. Clearing site data, using private browsing or switching browser profiles can remove or separate it. People who share your browser profile may be able to see it.</p>
+          <p class="privacy-note">Saved work stays after you close the tab. Clearing site data, using a private window or switching browser profile removes it or keeps it apart. Anyone who uses the same browser profile can see it. To delete it, see <a href="#controls">Delete your data</a>.</p>
         </section>
+
         <section aria-labelledby="ai">
-          <h2 id="ai">AI marking</h2>
-          <p>Business Studies and Economics run their AI marking in the browser. Text and any diagrams used for marking are processed on the device. Model and software files may download from external hosts and be cached in the browser, so the first use may need an internet connection. The download requests fetch files and do not contain your answer.</p>
-          <p class="privacy-note">AI feedback is for practice. Check the mark scheme before relying on a mark or model answer.</p>
+          <h2 id="ai">AI on your device</h2>
+          <p>Some subjects can mark your answers, or explain things, with a small AI model that runs inside your browser. The model files download from outside hosts the first time. After that, the marking happens on your device. Your answer, diagram or question goes only to that on-device model and is not sent to any server or online AI service.</p>
+          <ul class="privacy-list privacy-services">
+            <li><strong>Freshly AI (optional).</strong> About 398 MB, downloaded only when you press “Download Freshly AI”. The model (Qwen2.5 0.5B) comes from Hugging Face, and the software that runs it (wllama) comes from jsDelivr. It is saved in Cache Storage, and “Remove download” deletes it.</li>
+            <li><strong>Economics marker.</strong> About 530 MB. The model comes from Fresh’s own GitHub repository (raw.githubusercontent.com) and the software from jsDelivr. It is saved in Cache Storage. A second, smaller model that checks meaning (about 96 MB) comes from Hugging Face. The Practice panel has a “Download local AI” button and a button to remove it. On the revision pages, pressing Mark can start the download if the model isn’t saved yet. Marking a drawn or photographed diagram uses a separate vision model through the WebLLM library, which needs WebGPU.</li>
+            <li><strong>Business Studies marker.</strong> About 640 MB. The model comes from Hugging Face and the software from jsDelivr. It is saved in Cache Storage. On a laptop or desktop that can run it, the practice pages start this download in the background, unless Data Saver is on or you chose the Instant Examiner. On a phone or tablet, it loads by itself only if it is already saved. Instant marking works without it.</li>
+            <li><strong>Other subjects.</strong> Quilio Chemistry’s “Explain simply” tutor (about 400 MB) and the Literature Study Desk (about 1.1 GB) download a model from Hugging Face when you first press their AI buttons. English Language, History and Computer Science use the WebLLM library, which downloads its standard models when you first ask for marking.</li>
+          </ul>
+          <p>When your browser downloads these files, the hosts (Hugging Face, jsDelivr and GitHub) see an ordinary file request, including your IP address. These requests don’t contain your answer.</p>
+          <p class="privacy-note">AI feedback is for practice. It can be wrong, so check the mark scheme before relying on a mark or model answer.</p>
         </section>
+
+        <section aria-labelledby="ai-notice">
+          <h2 id="ai-notice">The Business “AI tool” notice</h2>
+          <p>On Business Studies practice questions, a note may appear under your mark: <q>This answer looks like it was pasted in or written by an AI tool.</q> It is there to encourage you to write in your own words.</p>
+          <ul class="privacy-list privacy-checks">
+            <li>It looks at how the text got into the answer box during this visit: how much was pasted or dropped in compared with typed, and how fast the typed text appeared.</li>
+            <li>It only checks long answers (300 characters or more). Writing style on its own never shows the note.</li>
+            <li>These counts are kept in the page’s memory for the current visit only. They are not saved in browser storage and not sent anywhere.</li>
+            <li>It never changes your mark. The mark is worked out first, and the note is only added to the result you see.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="voices">
+          <h2 id="voices">Narrated films and voices</h2>
+          <p>Many lessons and films have recorded narration. These audio files are part of Fresh and play from this website.</p>
+          <p>Other narration uses your browser’s built-in speech feature (speechSynthesis). Most voices run on your device. Some browsers also offer online voices, and some Fresh pages pick a voice with “Online” or “Natural” in its name if your browser has one. With an online voice, your browser may send the lesson text it reads out to its own speech service. That is lesson text, not your answers. To avoid it, turn the voice off and use captions.</p>
+        </section>
+
+        <section aria-labelledby="pyquest">
+          <h2 id="pyquest">PyQuest’s sign-in features</h2>
+          <p>PyQuest, the Python course, contains code written by teammates for optional school accounts using Google Firebase. That code covers cloud progress, a leaderboard, a help desk and friends with chat. On Fresh, these features are switched off:</p>
+          <ul class="privacy-list privacy-checks">
+            <li>No Firebase project is set up, so there is no sign-in and nothing is sent to Firebase.</li>
+            <li>PyQuest starts a local profile in your browser with no name. Your progress, code drafts and game data stay in this browser.</li>
+            <li>The page’s security settings only let it connect to this website.</li>
+            <li>The Code Lab runs your Python in your browser, with a copy of Pyodide served from this website.</li>
+          </ul>
+          <p>If these features are ever switched on, this notice will be updated first. The code is written for a school edition where students sign in with a student ID and password. In that edition, Google Firebase would store PyQuest progress, including code drafts, and any help requests or friend messages. The leaderboard would be opt-in: you join it yourself. It would show only the nickname you choose, your XP, lessons and quests completed, and XP this week, and no student IDs, emails or drafts.</p>
+        </section>
+
+        <section aria-labelledby="homework">
+          <h2 id="homework">Quilio homework</h2>
+          <p>Teachers can set Quilio Chemistry homework without an account. The homework link itself carries the homework: the title, class, due date, the questions and the name the teacher chose to show.</p>
+          <ul class="privacy-list privacy-checks">
+            <li>Students don’t sign in or type their name. Each student sees the questions in a random order.</li>
+            <li>Answers are saved only in the student’s browser.</li>
+            <li>Students hand in a screenshot of their report through the school’s usual channel, such as Google Classroom.</li>
+            <li>Quilio has no server or database. A teacher’s list of homework is kept in the teacher’s own browser.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="services">
+          <h2 id="services">Hosting and outside services</h2>
+          <p><strong>Fresh has no analytics, no advertising and no tracking scripts, and it doesn’t set cookies.</strong> When your browser asks another service for a file, that service can see connection information such as your IP address and browser type. Each service manages its own logs.</p>
+          <ul class="privacy-list privacy-services">
+            <li><strong>Hosting.</strong> GitHub Pages delivers every page and file of Fresh, including the recorded narration. GitHub may log visitors’ IP addresses and request details. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a></li>
+            <li><strong>Fonts and sounds.</strong> Business Studies, the Literature Study Desk and Since 1958 load fonts from Google Fonts. The optional background sounds in the Business Studies study space play from Google. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
+            <li><strong>AI files.</strong> Only when you use an AI feature, model files and software come from Hugging Face, jsDelivr and GitHub. <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a> · <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr privacy policy</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a></li>
+            <li><strong>Pictures and links.</strong> The History page shows one picture from Wikimedia Commons. An older Design &amp; Technology page may fetch a 3D library from cdnjs if its own copy doesn’t load. Links to past papers, videos and other sites only connect when you open them, and then that site’s privacy policy applies.</li>
+            <li><strong>Google Forms.</strong> Contact and feedback forms open on Google Forms. See <a href="#questions">Contact us</a>.</li>
+          </ul>
+          <p>These services may handle connection data outside Malaysia. Their privacy policies explain where and for how long.</p>
+        </section>
+
         <section aria-labelledby="controls">
-          <h2 id="controls">Download or remove saved work</h2>
+          <h2 id="controls">Delete or download your data</h2>
           <div class="privacy-steps">
             <div class="privacy-step">
-              <h3>Business Studies and Economics</h3>
-              <p>Open <strong>My progress</strong> in either subject and choose <strong>Export progress CSV</strong>. The spreadsheet-readable file can include drafts, submitted answers, marks, feedback and other progress. Fresh creates the file in your browser. If you send it to a teacher or open it in a cloud spreadsheet, that sharing happens separately.</p>
+              <h3>Keep a copy first</h3>
+              <p>Business Studies and Economics can export a progress CSV, and Economics can also download a backup file. Biology has “Download my progress”, MathQuest and Vertex Maths have a backup and CSV under <strong>Me</strong>, and PyQuest has “Download backup” under <strong>Local profile</strong>. Fresh makes these files in your browser. Who you share them with is up to you.</p>
             </div>
             <div class="privacy-step">
-              <h3>PyQuest</h3>
-              <p>In PyQuest, open <strong>Local profile</strong> to download or restore a backup. It can include progress, code drafts and game data. The file is created and read in your browser.</p>
+              <h3>Reset one subject</h3>
+              <p>Some subjects have their own reset. Biology has “Reset my progress” and Mathematics has “Clear my record”. MathQuest and Vertex Maths have “Reset progress”, which keeps your settings. Business Studies has “Clear history” and “Reset ratings”. Beyond, Quilio and Sociology have “Clear my record”, and Design &amp; Technology has its own privacy page with “Delete selected”. These only clear that subject’s data, and some clear only part of it.</p>
             </div>
             <div class="privacy-step">
-              <h3>MathQuest, Vertex Maths and RM Revise</h3>
-              <p>In MathQuest and Vertex Maths, open <strong>Me</strong> to download a progress CSV in the same format as Business Studies and Economics, or to download or restore a backup. RM Revise can encode your progress in a personal sync link. The shared GIS Points balance stays in the current browser when you export or restore a subject backup. Share a backup or sync link only with someone you want to see your progress.</p>
+              <h3>Remove AI downloads</h3>
+              <p>Freshly’s “Remove download” button and the Economics Practice panel delete their models. Clearing site data removes every downloaded model.</p>
             </div>
           </div>
           <div class="privacy-callout">
-            <h3>Remove saved data</h3>
-            <p>To remove saved data, first export any work you want to keep. Then open your browser’s site data settings, find <strong>gisfresh.me</strong> and clear its site data. This can clear progress, preferences and cached files for Fresh’s apps. Downloads and copies you have shared must be managed separately.</p>
+            <h3>Delete everything</h3>
+            <p>Open your browser’s settings, find the site data for <strong>gisfresh.me</strong>, and clear it. This deletes progress, drafts, GIS Points, settings and downloaded AI models for every Fresh subject on that browser. It can’t be undone, so download anything you want to keep first. Files you exported, and copies you shared, have to be deleted separately.</p>
           </div>
         </section>
-        <section aria-labelledby="services">
-          <h2 id="services">Hosting and outside services</h2>
-          <p>When your browser requests a page or file, the service receiving the request can see connection information such as your IP address. Each provider manages its own logs and data retention. Fresh does not install analytics or advertising trackers.</p>
-          <ul class="privacy-list privacy-services">
-            <li><strong>Hosting.</strong> GitHub Pages serves the website and logs visitors’ IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a></li>
-            <li><strong>Fonts and sounds.</strong> Business Studies loads fonts from Google. Its optional study sounds can also connect to Google. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
-            <li><strong>Model files.</strong> The AI tools can request files and software from Hugging Face, GitHub and jsDelivr. <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a> · <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a> · <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr privacy policy</a></li>
-            <li><strong>Reference links and feedback.</strong> External references and video players can receive connection information when you open them. Vertex Maths plays its own narrated videos from this site. SAT lessons read their narration aloud with your browser’s built-in speech feature and prefer voices on your device; if you turn the voiceover on and only an online voice is available, your browser may send the lesson text (not your answers) to its speech service. Turn the voice off with the 🔊 button to keep captions only. If RM Revise cannot load its local 3D library, it may fetch a copy from cdnjs. The optional Business Studies feedback form opens Google Forms. If you submit feedback, the form owner receives your response and any information the form says it collects. Leave names, school details and student work out of feedback. <a href="https://policies.google.com/privacy">Google privacy policy</a></li>
-          </ul>
-          <p>These services may process connection or form data outside your country. Their privacy notices explain where they process information and how long they keep it.</p>
-        </section>
-        <section aria-labelledby="classroom">
-          <h2 id="classroom">For students, parents and teachers</h2>
-          <p>Use the revision tools for practice answers and diagrams. Keep names, school email addresses, student numbers and identifiable class records out of answers and uploads. On shared devices, follow your school’s guidance and clear your saved data when you finish if other people use the same browser profile.</p>
-          <p>Earlier versions of Business Studies offered an optional sign-in and saved progress to a Google Sheet. The current app has removed that connection. If you used the earlier version, your teacher can help you contact the Sheet owner about any saved records.</p>
-        </section>
+
         <section aria-labelledby="questions">
-          <h2 id="questions">Questions and requests</h2>
-          <p>For a privacy question or a request about previously shared information, ask your teacher to put you in touch with the Fresh team. The team cannot retrieve work stored only in your browser. Use GitHub for general project questions and keep personal information out of public issues. <a href="https://github.com/206713-dotcom/fresh">Fresh project on GitHub</a></p>
+          <h2 id="questions">Contact us</h2>
+          <p>The Fresh team can only be contacted through Google Forms: one for each subject and one general form. You can find them all on the <a href="contacts.html#subjects">contact page</a>.</p>
+          <ul class="privacy-list privacy-checks">
+            <li>Each form asks for the topic, which page, and your message.</li>
+            <li>Adding your email is optional. Only add it if you want a reply.</li>
+            <li>Google processes form responses under the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
+            <li>Responses go to the Fresh team’s Google account. We use them only to fix mistakes and to reply to you.</li>
+          </ul>
+          <p class="privacy-note">Don’t put personal details in a form. Leave out your full name, school details and anyone else’s information. We can’t see or restore work saved in your browser.</p>
+        </section>
+
+        <section aria-labelledby="classroom">
+          <h2 id="classroom">Children and students</h2>
+          <p>Many people who use Fresh are under 18. That is one reason the main site has no accounts and doesn’t ask for your name.</p>
+          <ul class="privacy-list privacy-checks">
+            <li>Don’t put personal details in your answers, notes, chats or forms. Leave out names, school emails, student numbers and photos of people.</li>
+            <li>On a shared computer, clear the site data when you finish, or use your own browser profile.</li>
+            <li>If you export your work, think about who will see the file before you share it.</li>
+            <li>If you’re unsure about anything, ask a parent, guardian or teacher.</li>
+          </ul>
+          <p>In Malaysia, the Personal Data Protection Act 2010 (PDPA) sets rules for how personal information is collected and used. Put simply, people should know what is collected and why, only what is needed should be collected, and it should be kept safe. Fresh is built so that it collects as little as possible. The only personal information the team receives is what you choose to type into a contact form.</p>
+        </section>
+
+        <section aria-labelledby="changes">
+          <h2 id="changes">Changes to this notice</h2>
+          <p>When Fresh changes what it stores or which services it uses, we update this page and the “Last updated” date at the top. This version was last updated on <time datetime="2026-12-01">1 December 2026</time>.</p>
         </section>
       </div>
     </section>
@@ -137,7 +219,7 @@
     <section class="privacy-schools" id="for-schools" aria-labelledby="schools-heading">
       <header class="privacy-schools-head">
         <h2 id="schools-heading">For schools and data protection officers</h2>
-        <p>Use this summary to review what the current Fresh website stores, what it sends, and what students can choose to share.</p>
+        <p>A technical summary of what the current Fresh website stores, what it requests from other hosts, and what students can choose to share.</p>
       </header>
       <table class="privacy-table" role="table">
         <caption>Fresh data handling at a glance</caption>
@@ -145,14 +227,18 @@
           <tr role="row"><th scope="col" role="columnheader">Area</th><th scope="col" role="columnheader">How Fresh works</th></tr>
         </thead>
         <tbody role="rowgroup">
-          <tr role="row"><th scope="row" role="rowheader">Accounts</th><td role="cell">Students and teachers can use the site without an account. The app has no sign-in form or student roster.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Study records</th><td role="cell">Drafts, answers, marks and progress are stored in browser storage on <code>gisfresh.me</code>. Fresh does not send them to a student database or school dashboard.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">AI marking</th><td role="cell">Marking uses browser workers. A student’s answer and any diagram are passed to a worker on the device. Model downloads use ordinary network requests to get the software and weights.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Local exports</th><td role="cell">Business Studies, Economics, MathQuest and Vertex Maths generate progress CSVs. PyQuest, MathQuest and Vertex Maths generate backup files for local restore. RM Revise uses personal sync links. Students choose when to export and whether to share the file.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Hosting and resources</th><td role="cell">GitHub Pages hosts the website. Google supplies Business Studies fonts and optional sounds. GitHub, Hugging Face and jsDelivr may supply files for the AI tools. Providers receive connection information when these files are requested.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Analytics and storage</th><td role="cell">Fresh uses no analytics, advertising scripts or tracking cookies. The current study tools use <code>localStorage</code> for progress and settings. The Business app migrates old progress cookies where possible and clears former sign-in values.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">External forms</th><td role="cell">The Business feedback link opens a separate Google Form. Form submissions go to its owner. Clicking a link to another site falls under that service’s privacy notice.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Retention and removal</th><td role="cell">Students or school IT can clear study data through the browser’s site data settings. Downloaded CSVs, old Google Sheets records and logs held by external providers follow their own retention arrangements.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Accounts</th><td role="cell">No accounts on the main site. Fresh is a static site on GitHub Pages with no back end, student roster or database of its own.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Study records</th><td role="cell">Progress, drafts, marks and settings are kept on the <code>gisfresh.me</code> origin in <code>localStorage</code> (for example <code>fresh:gis-points:v1</code>, <code>fresh:freshly:v1</code>, <code>bx.*</code>, <code>ecbiz_*</code>, <code>biz.*</code>, <code>econ.*</code>, <code>gc.*</code>). Once-per-visit intro flags (<code>bx.intro</code>, <code>gc.intro</code>, <code>bio.intro</code>, <code>mq.intro</code>, <code>dt.intro</code>, <code>tw-intro</code>) use <code>sessionStorage</code>. Design &amp; Technology sketches use the IndexedDB database <code>dt-sketches</code>. None of this is sent to a server.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Cache Storage</th><td role="cell">Service workers in MathQuest, Vertex Maths and Business Studies cache their own files. AI models are cached under <code>freshly-model-v1</code>, <code>ecbiz-economics-qwen-v1</code>, <code>ecbiz-business-qwen3-gguf-v1</code> and <code>quilio-local-tutor-v3</code>, plus the default caches of Transformers.js, WebLLM and wllama.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">AI marking</th><td role="cell">Inference runs in the browser (wllama/WebAssembly, WebLLM/WebGPU or Transformers.js). Network requests fetch only model weights, runtimes and templates from Hugging Face, jsDelivr and raw.githubusercontent.com. Answers and diagrams are passed only to the page, a same-origin worker or a same-origin frame. Business Studies may start its ~640 MB download in the background on capable desktops. Economics revision marking downloads its model when Mark is pressed.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Business AI notice</th><td role="cell">Counts of pasted versus typed characters and the typing rate are held in a <code>WeakMap</code> in page memory for the current visit only. The note is display-only and never affects the score.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">PyQuest and Firebase</th><td role="cell">The Firebase modules (auth, cloud progress, leaderboard, help desk, social) are inactive. <code>firebase-config.js</code> is empty, the local edition is forced on, and the page CSP is <code>connect-src 'self'</code>. The optional remote AI hint endpoints are disabled in the same way.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Quilio homework</th><td role="cell">Homework is encoded in the link. Students give no name and hand in a screenshot through the school’s own LMS. The optional Google Apps Script results hand-in is not configured (<code>QUILIO_SYNC</code> is empty), so Quilio makes no network requests for homework.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Third parties</th><td role="cell">GitHub Pages (hosting). Google Fonts (Business Studies, Literature Study Desk, Since 1958). Google-hosted ambient sounds (an optional Business feature). Wikimedia Commons (one History image). Hugging Face, jsDelivr and GitHub (AI files on use). cdnjs (fallback on one older Design &amp; Technology page). Google Forms (contact). No analytics, advertising or tracking scripts.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Cookies</th><td role="cell">Fresh sets no cookies. An older Business Studies build only reads and deletes legacy <code>ecbiz_*</code> cookies, moving them into <code>localStorage</code>.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Speech</th><td role="cell">Recorded narration is served from the site. Other narration uses <code>speechSynthesis</code>. Where a page prefers an online or “Natural” voice, the browser vendor may process the lesson text. Student answers are not spoken to a remote service.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Contact</th><td role="cell">Contact is by Google Forms only: one per subject plus a general form. The fields are topic, page, message and an optional email for replies. Responses go to the Fresh team’s Google account and are used only to fix mistakes and reply.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Retention and removal</th><td role="cell">Data stays in the browser until the student or school IT clears site data, or uses a subject’s reset button. Exported files, form responses and provider logs follow their own arrangements.</td></tr>
         </tbody>
       </table>
       <section class="privacy-class" aria-labelledby="school-use">
