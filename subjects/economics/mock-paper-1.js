@@ -55,7 +55,8 @@ const numberedPaper1 = (() => {
     '0455-2027-MCQ-C01-1879 0455-2027-MCQ-C01-0335 0455-2027-MCQ-C01-1431 0455-2027-MCQ-C01-0212 0455-2027-MCQ-C01-1747 0455-MOCK-P1-49-FIG-0 0455-2027-MCQ-C01-0528 0455-2027-MCQ-C02-0909 0455-MOCK-P1-49-FIG-1 0455-C02-P1-MCQ-0055 0455-2027-MCQ-C02-0096 0455-2027-MCQ-C02-0233 0455-2027-MCQ-C02-0077 0455-C02-P1-MCQ-0122 0455-2027-MCQ-C03-1912 0455-2027-MCQ-C03-1097 0455-2027-MCQ-C03-1162 0455-2027-MCQ-C03-0311 0455-2027-MCQ-C03-0692 0455-2027-MCQ-C03-1357 0455-2027-MCQ-C03-0643 0455-2027-MCQ-C04-0489 0455-2027-MCQ-C04-0647 0455-MOCK-P1-49-FIG-3 0455-2027-MCQ-C04-0907 0455-C04-P1-MCQ-0173 0455-2027-MCQ-C04-1471 0455-2027-MCQ-C04-1325 0455-2027-MCQ-C05-1001 0455-2027-MCQ-C05-1656 0455-2027-MCQ-C05-0959 0455-2027-MCQ-C05-1364 0455-C05-P1-MCQ-0055 0455-C05-P1-MCQ-0012 0455-2027-MCQ-C06-1547 0455-2027-MCQ-C06-0585 0455-2027-MCQ-C06-0141 0455-C06-P1-MCQ-0246 0455-2027-MCQ-C06-0456 0455-2027-MCQ-C06-0885',
     '0455-2027-MCQ-C01-0795 0455-MOCK-P1-50-FIG-0 0455-2027-MCQ-C01-0869 0455-2027-MCQ-C01-1743 0455-2027-MCQ-C01-0481 0455-C01-P1-MCQ-0263 0455-2027-MCQ-C01-0776 0455-2027-MCQ-C02-0313 0455-C02-P1-MCQ-0063 0455-MOCK-P1-50-FIG-1 0455-2027-MCQ-C02-1558 0455-2027-MCQ-C02-1112 0455-2027-MCQ-C02-1515 0455-2027-MCQ-C02-0131 0455-C03-P1-MCQ-0030 0455-2027-MCQ-C03-1621 0455-2027-MCQ-C03-0953 0455-2027-MCQ-C03-1530 0455-2027-MCQ-C03-0292 0455-2027-MCQ-C03-1776 0455-2027-MCQ-C03-0691 0455-2027-MCQ-C04-1929 0455-2027-MCQ-C04-0930 0455-C04-P1-MCQ-0203 0455-MOCK-P1-50-FIG-3 0455-2027-MCQ-C04-1128 0455-C04-P1-MCQ-0271 0455-2027-MCQ-C04-0857 0455-2027-MCQ-C05-1257 0455-2027-MCQ-C05-0007 0455-2027-MCQ-C05-0825 0455-2027-MCQ-C05-1542 0455-2027-MCQ-C05-1606 0455-C05-P1-MCQ-0105 0455-C06-P1-MCQ-0130 0455-C06-P1-MCQ-0252 0455-2027-MCQ-C06-1223 0455-2027-MCQ-C06-1291 0455-2027-MCQ-C06-0031 0455-2027-MCQ-C06-0288',
   ];
-  const index = new Map(questions.map(question => [question.id,question]));
+  let index;
+  const questionIndex = () => index ??= new Map(questions.map(question => [question.id,question]));
   const ids = new Map();
 
   function random(seed) {
@@ -138,7 +139,7 @@ const numberedPaper1 = (() => {
   return {
     get(number) {
       const figures = diagramItems(number);
-      const paper = paperIds[number - 1].split(' ').map(id => index.get(id) ?? figures.find(item => item.id === id));
+      const paper = paperIds[number - 1].split(' ').map(id => questionIndex().get(id) ?? figures.find(item => item.id === id));
       if (paper.some(item => !item)) throw new Error('A question in this numbered mock is unavailable.');
       return paper;
     },
@@ -148,7 +149,7 @@ const numberedPaper1 = (() => {
         if (!ids.has(id) && paper >= 1 && paper <= mockPaperCount) diagramItems(paper);
         return ids.get(id);
       }
-      return index.get(id);
+      return questionIndex().get(id);
     }
   };
 })();

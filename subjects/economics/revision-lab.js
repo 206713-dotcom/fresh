@@ -556,7 +556,7 @@ function revisionAttempt(state) {
     '</form>' + (review && mock2 ? '<section class="panel"><h2>8-mark discussion bands</h2><p>6–8 for developed analysis of both sides, 3–5 for some developed reasoning with limited depth or balance, 1–2 for relevant undeveloped points, 0 for no creditworthy material.</p></section>' : '');
 }
 
-function setupRevisionTest(_id, autoMark = true) {
+function setupRevisionTest(_id, autoMark = true, loadQuestions) {
   const builder = document.querySelector('#revision-test-builder');
   function start(mode, pool, count, minutes, paper = 0) {
     if (pool.length < count) {
@@ -575,49 +575,73 @@ function setupRevisionTest(_id, autoMark = true) {
     if (saveRevisionState('test', state)) render();
   }
   if (builder) {
+    let starting = false;
+    async function prepareAttempt(form, needsPractice, createAttempt) {
+      if (starting) return;
+      const status = document.querySelector('#revision-save-status');
+      const button = form.querySelector('button');
+      starting = true;
+      button.disabled = true;
+      try {
+        if (needsPractice && loadQuestions) {
+          status.textContent = 'Loading questions…';
+          await loadQuestions();
+        }
+        if (!form.isConnected) return;
+        if (revisionState('test', null)) {
+          render();
+          return;
+        }
+        status.textContent = '';
+        createAttempt();
+      } catch (error) {
+        console.error('Could not start Economics mock or custom test', error);
+        status.textContent = 'The questions could not load. Try starting the paper or test again.';
+      } finally {
+        starting = false;
+        button.disabled = false;
+      }
+    }
+
     builder.onsubmit = event => {
       event.preventDefault();
       const data = new FormData(builder);
-      const pool = questions.filter(q => Boolean(q.options) === (data.get('format') === 'mcq') &&
-        (!data.get('topic') || q.topic === data.get('topic')));
-      start('custom', pool, Number(data.get('count')), Number(data.get('minutes')));
+      void prepareAttempt(builder, true, () => {
+        const pool = questions.filter(q => Boolean(q.options) === (data.get('format') === 'mcq') &&
+          (!data.get('topic') || q.topic === data.get('topic')));
+        start('custom', pool, Number(data.get('count')), Number(data.get('minutes')));
+      });
     };
     document.querySelectorAll('[data-revision-mock]').forEach(form => form.onsubmit = event => {
       event.preventDefault();
       const mode = form.dataset.revisionMock;
       const paper = Number(new FormData(form).get('paper'));
-      if (revisionState('test', null)) {
-        render();
-        return;
-      }
-      if (completedFixedMocks().has(fixedMockKey({mode, paper}))) {
-        render();
-        document.querySelector('#revision-save-status').textContent = 'This mock is already complete. Choose another paper.';
-        return;
-      }
-      if (mode === 'p2' || paper) {
-        try {
+      void prepareAttempt(form, mode === 'p1', () => {
+        if (completedFixedMocks().has(fixedMockKey({mode, paper}))) {
+          render();
+          document.querySelector('#revision-save-status').textContent = 'This mock is already complete. Choose another paper.';
+          return;
+        }
+        if (mode === 'p2' || paper) {
           start(mode, mode === 'p1' ? numberedPaper1.get(paper) : [], mode === 'p1' ? 40 : 0, revisionMockModes[mode], paper);
-        } catch (error) {
-          document.querySelector('#revision-save-status').textContent = error.message;
+          return;
         }
-        return;
-      }
-      const mcqs = catalog.slice(0, 6).flatMap((_, chapter) => {
-        const pool = questions.filter(q => q.options && q.c === chapter);
-        const byTopic = new Map();
-        for (const question of pool) {
-          if (!byTopic.has(question.topic)) byTopic.set(question.topic, []);
-          byTopic.get(question.topic).push(question);
-        }
-        const queues = [...byTopic.values()].map(queue => {
-          const offset = Math.floor(Math.random() * queue.length);
-          return queue.slice(offset).concat(queue.slice(0, offset));
+        const mcqs = catalog.slice(0, 6).flatMap((_, chapter) => {
+          const pool = questions.filter(q => q.options && q.c === chapter);
+          const byTopic = new Map();
+          for (const question of pool) {
+            if (!byTopic.has(question.topic)) byTopic.set(question.topic, []);
+            byTopic.get(question.topic).push(question);
+          }
+          const queues = [...byTopic.values()].map(queue => {
+            const offset = Math.floor(Math.random() * queue.length);
+            return queue.slice(offset).concat(queue.slice(0, offset));
+          });
+          const target = chapter < 4 ? 7 : 6;
+          return Array.from({length: target}, (_, i) => queues[i % queues.length][Math.floor(i / queues.length)]);
         });
-        const target = chapter < 4 ? 7 : 6;
-        return Array.from({length: target}, (_, i) => queues[i % queues.length][Math.floor(i / queues.length)]);
+        start(mode, mcqs, 40, revisionMockModes[mode]);
       });
-      start(mode, mcqs, 40, revisionMockModes[mode]);
     });
     return;
   }
