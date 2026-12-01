@@ -842,13 +842,13 @@ Any questions, just reply to this email.` });
       <h4>What you get at the end</h4><ul class="tips"><li>Every student's score and time, and who handed in late.</li><li>A grid showing every student × every question, with the option each student picked in multiple choice.</li><li>The most common wrong answer for each question, so you know which misconception to tackle.</li><li>The lectures to reteach first, and a CSV for your markbook.</li></ul>
       <p class="lead" style="margin-top:14px">The whole tour takes about 4 minutes. Use <kbd>→</kbd> and <kbd>←</kbd> on your keyboard, or the buttons below.</p>` },
     { t: 'Step 1: choose lectures', show: '.t-step:nth-child(1)', h: `<h3>Step 1 · Choose the lectures</h3><p class="lead">Tell Quilio which part of the course the homework is on. You can choose one lecture or several, from any stage.</p>
-      <div class="tut-mock tut-mini"><div class="row"><span class="f">Search lectures</span><span class="c on">IGCSE</span><span class="c">AS Level</span><span class="c">A Level</span></div>
+      <div class="tut-mock tut-mini"><div class="row"><span class="f">Search lectures</span><span class="c">KS3</span><span class="c on">IGCSE</span><span class="c">AS Level</span><span class="c">A Level</span></div>
         <div class="tick"><i class="on"></i><span><b>2.4</b> Ions and ionic bonds</span><small>22 questions</small></div><div class="tick"><i></i><span><b>2.5</b> Simple molecules and covalent bonds</span><small>21 questions</small></div></div>
-      <ol class="do"><li>Click a stage chip (${ui('IGCSE')} ${uil('AS Level')} ${uil('A Level')}) to list its topics. IGCSE is chosen for you.</li>
+      <ol class="do"><li>Click a stage chip (${uil('KS3')} ${ui('IGCSE')} ${uil('AS Level')} ${uil('A Level')}) to list its topics. IGCSE is chosen for you.</li>
         <li>Open a topic by clicking its name, then tick the lectures you taught. The number on the right is how many questions that lecture has.</li>
         <li>Or type in <b>Search lectures</b> (for example <i>electrolysis</i> or <i>moles</i>): it searches every stage at once.</li>
         <li>Everything you tick is listed under the box as chips, like ${uil('IGCSE 2.4 ×')}. Click a chip to remove that lecture.</li></ol>
-      <ul class="tips"><li>Mixing stages is fine: for a recap, tick an IGCSE lecture and the AS lecture that builds on it.</li><li>For an end-of-topic homework, tick every lecture in the topic.</li></ul>` },
+      <ul class="tips"><li>Mixing stages is fine: for a recap, tick a KS3 lecture and the IGCSE lecture that builds on it.</li><li>For an end-of-topic homework, tick every lecture in the topic.</li></ul>` },
     { t: 'Step 2: choose questions', show: '.t-step:nth-child(2)', h: `<h3>Step 2 · Choose the questions</h3><p class="lead">There are two ways. Most teachers use the first one.</p>
       <h4>A · ${ui('Let Quilio pick a mix')} (the default)</h4>
       <ol class="do"><li>Choose <b>How many questions?</b> (5 to 30, or all of them). About 2–3 minutes per question is a good guide: 10 questions ≈ 25 minutes.</li>
@@ -909,7 +909,7 @@ Any questions, just reply to this email.` });
       <li><b>Can I use another computer?</b> Your links work anywhere. The <b>Homework you have set</b> list and the codes you pasted are kept in the browser you used, so copy your links somewhere safe too.</li>
       <li><b>Can a student cheat?</b> Codes are checked, and hand-edited ones are rejected, but this is not exam security. A student could ask a friend for answers or redo the homework on another device. Use it for homework and practice, not for tests that count.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working.</li>
-      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from IGCSE to A Level.</li></ul>
+      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
       <p class="lead" style="margin-top:16px">You are ready. Close this tour and start with step 1. 🎉</p>` }
   ];
   // without the hand-in service: homework goes out as a Classroom Question, and one paste brings back the whole class
@@ -973,7 +973,7 @@ Any questions, just reply to this email.` });
       <li><b>A student says they handed in, but I can't see it.</b> Press ↻ Refresh. If it is still missing, ask them to open the link again on the same device and press Hand in again; if their internet failed, they can give you the backup code (QH1.…) shown under it, and you paste it in the box at the bottom of Class results.</li>
       <li><b>Can a student cheat?</b> Results are checked, but this is not exam security: a student could ask a friend or redo it on another device. Use it for homework and practice, not for tests that count.</li>
       <li><b>Can I change a homework after sending it?</b> No: make a new link. The old one keeps working and stays in your class list.</li>
-      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from IGCSE to A Level.</li></ul>
+      <li><b>Which questions are there?</b> Every Quilio lecture has exam-style questions in the Cambridge style, plus the Level Test questions, from KS3 to A Level.</li></ul>
       <p class="lead" style="margin-top:14px">You are ready. Close this tour and start with step 0. 🎉</p>` });
     swap('Reading the results', { t: 'Reading the results', show: '.t-open', h: `<h3>Reading the results</h3><ol class="do"><li>Open ${uil('2 · Class results')} and type your teacher code. You see <b>Hello, your name</b> and a box for each class.</li><li>Inside each class is every homework you set, newest first, with how many handed in and the class average.</li><li>Press a homework. Its report opens. Press ${ui('← All my classes')} to go back, and ${ui('↻ Refresh')} to fetch new hand-ins.</li></ol>
       <h4>What the report shows, top to bottom</h4><ul class="tips"><li><b>Cards</b>: how many handed in, the class average, the typical time, how many were late.</li><li><b>Reteach first</b>: the lectures the class found hardest.</li><li><b>The grid</b>: ✓ right · a letter = the wrong option chosen · 1/3 = some marks · 👁 = looked at the answer first.</li><li><b>Each student</b>: press a name to see every mark they lost: the option they chose, the number they wrote, or the mark-scheme points they missed, with their written answer.</li><li><b>Question by question</b>: how the class answered each one.</li><li><b>Overall class evaluation</b>: a summary, who needs support, the common mistakes, and suggested next steps, with a button to set a follow-up on the questions below 60%.</li></ul>` });

@@ -292,7 +292,7 @@
     const near = new Set(sibs.concat(kin).map(l => l.id));
     const stretch = direct.length >= 3 ? [] : all.filter(x => !direct.includes(x) && (x.q.lec || []).some(id => near.has(id))).sort(byLv).slice(0, 3);
     const topic = arrange(sibs.flatMap(l => itemsOf(l, G[S.id][l.id])), 24);
-    const order = ['igcse', 'as', 'a2'], dist = l => Math.abs(order.indexOf(l.stage.id) - order.indexOf(S.id));
+    const order = ['ks3', 'igcse', 'as', 'a2'], dist = l => Math.abs(order.indexOf(l.stage.id) - order.indexOf(S.id));
     const other = kin.slice().sort((a, b) => dist(a) - dist(b)).flatMap(l => itemsOf(l, (G[l.stage.id] || {})[l.id]).slice(0, 2)).slice(0, Math.max(6, 16 - topic.length));
     const ids = new Set([L.id].concat(sibs.map(l => l.id))), lt = ltItems().filter(x => ids.has(x.src)).slice(0, 5);
     const rec = G[S.id][L.id], own = rec && rec.base ? itemsOf(L, rec).filter(it => it.i >= rec.base[it.k]) : [];

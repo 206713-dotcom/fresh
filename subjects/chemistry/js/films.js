@@ -408,13 +408,13 @@
     [10, 'The sideways overlap would be broken by twisting, so there is no free rotation about a double bond. That is why alkenes can have E and Z isomers.', (g, u, t, T) => { const tw = Math.sin(T * 2) * 0.25; [-1, 1].forEach(s => { lobe(g, 480 + s * 62, 190 + s * tw * 40, 44, 66, C.e, 0.4); lobe(g, 480 + s * 62, 330 - s * tw * 40, 44, 66, C.e, 0.4); atom(g, 480 + s * 62, 260, 20, C.C, 'C', 1, '#fff'); }); line(g, 430, 250, 530, 270, '#ff7a7a', 5, 0.9); line(g, 430, 270, 530, 250, '#ff7a7a', 5, 0.9); txt(g, 'no rotation', 480, 450, 28); }],
   ] };
 
-  const MAP = { 'ci-1-1': 'states', 'ci-1-2': 'diffusion', 'ci-2-2': 'atom', 'ca-1-1': 'atom', 'ci-2-3': 'isotopes', 'ca-1-2': 'isotopes', 'ca-1-3': 'config', 'ca-1-4': 'ie', 'ca-9-1': 'ie',
+  const MAP = { 'k3-1-1': 'states', 'k3-1-3': 'states', 'ci-1-1': 'states', 'k3-3-3': 'diffusion', 'ci-1-2': 'diffusion', 'ci-2-2': 'atom', 'ca-1-1': 'atom', 'ci-2-3': 'isotopes', 'ca-1-2': 'isotopes', 'ca-1-3': 'config', 'ca-1-4': 'ie', 'ca-9-1': 'ie',
     'ci-2-4': 'ionic', 'ca-3-2': 'ionic', 'ci-2-5': 'covalent', 'ca-3-4': ['covalent', 'sigmapi'], 'ca-13-3': 'sigmapi', 'ci-2-6': 'giant', 'ca-4-2': 'giant', 'ci-2-7': 'metallic', 'ca-3-3': 'metallic', 'ca-3-1': 'polar', 'ca-3-5': 'shapes', 'ca-3-6': 'imf',
-    'ci-3-3': 'mole', 'ca-2-2': 'mole', 'ca-4-1': 'gas', 'ci-4-1': 'electrolysis', 'ca-24-1': 'electrolysis', 'ca-24-2': 'cell', 'ci-5-1': 'energy', 'ca-5-1': 'energy', 'ca-5-2': 'hess', 'ca-23-1': 'bornhaber', 'ca-23-3': 'gibbs', 'ca-23-4': 'gibbs',
-    'ci-6-2': 'rate', 'ca-8-1': 'rate', 'ca-8-3': 'catalyst', 'ca-26-2': 'catalyst', 'ca-8-2': 'boltzmann', 'ca-26-1': 'orders', 'ci-6-3': ['equilibrium', 'lechat'], 'ca-7-1': ['equilibrium', 'lechat'], 'ca-7-2': 'acids', 'ca-25-1': ['acids', 'titration'], 'ci-12-2': 'titration',
-    'ci-7-1': 'neutral', 'ci-9-4': 'displace', 'ci-6-4': 'redox', 'ca-6-1': 'redox', 'ci-8-2': 'group1', 'ca-28-1': 'complex', 'ca-28-3': 'complex',
+    'ci-3-3': 'mole', 'ca-2-2': 'mole', 'k3-1-2': 'gas', 'ca-4-1': 'gas', 'ci-4-1': 'electrolysis', 'ca-24-1': 'electrolysis', 'ca-24-2': 'cell', 'k3-5-2': 'energy', 'ci-5-1': 'energy', 'ca-5-1': 'energy', 'ca-5-2': 'hess', 'ca-23-1': 'bornhaber', 'ca-23-3': 'gibbs', 'ca-23-4': 'gibbs',
+    'ci-6-2': 'rate', 'ca-8-1': 'rate', 'k3-4-7': 'catalyst', 'ca-8-3': 'catalyst', 'ca-26-2': 'catalyst', 'ca-8-2': 'boltzmann', 'ca-26-1': 'orders', 'ci-6-3': ['equilibrium', 'lechat'], 'ca-7-1': ['equilibrium', 'lechat'], 'ca-7-2': 'acids', 'ca-25-1': ['acids', 'titration'], 'ci-12-2': 'titration',
+    'k3-4-6': 'neutral', 'ci-7-1': 'neutral', 'k3-7-1': 'displace', 'ci-9-4': 'displace', 'ci-6-4': 'redox', 'ca-6-1': 'redox', 'ci-8-2': 'group1', 'ca-28-1': 'complex', 'ca-28-3': 'complex',
     'ci-11-3': 'fractional', 'ca-14-1': 'radical', 'ca-14-2': 'eadd', 'ci-11-8': 'polymer', 'ca-20-1': 'polymer', 'ca-35-1': 'condense', 'ca-15-1': 'sn2', 'ca-17-1': 'nuadd', 'ca-19-2': 'nuadd', 'ca-29-3': 'benzene', 'ca-30-1': 'benzene', 'ca-29-4': 'optical',
-    'ci-12-3': 'chroma', 'ca-37-1': 'chroma', 'ca-22-1': 'ir', 'ca-22-2': 'massspec' };
+    'k3-3-5': 'chroma', 'ci-12-3': 'chroma', 'ca-37-1': 'chroma', 'ca-22-1': 'ir', 'ca-22-2': 'massspec' };
   const listOf = id => [].concat(MAP[id] || []);
   Object.values(F).forEach(f => { let a = 0; f.scenes.forEach(s => { s.t0 = a; a += s[0]; }); f.dur = a; });
   const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
