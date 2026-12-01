@@ -1,0 +1,1892 @@
+{
+ "part": "ofm-2",
+ "films": [
+  {
+   "lecture": "ofm-13-1",
+   "title": "Coulomb's law, electric field and Gauss's law",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Charges, fields and flux",
+     "sub": "From Coulomb's inverse square law to Gauss's law",
+     "say": "Two charges push or pull with an inverse square force. In this film we turn that force into an electric field, and the field into Gauss's law, which gives whole fields in a line or two."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Two kinds of charge: like repel, unlike attract",
+      "Quantised: every charge is a whole multiple of $e=1.60\\times10^{-19}$ C",
+      "Conserved in every isolated system",
+      "Free electrons move in conductors, not in insulators"
+     ],
+     "say": "Four facts about charge underpin everything: two kinds, quantised in units of e, always conserved, and free to move through conductors but not through insulators."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q_1q_2}{r^2}",
+      "\\dfrac{1}{4\\pi\\varepsilon_0}=8.99\\times10^{9}\\ \\text{N m}^2\\,\\text{C}^{-2}",
+      "\\mathbf E=\\dfrac{\\mathbf F}{q_0}\\quad\\Rightarrow\\quad E=\\dfrac{Q}{4\\pi\\varepsilon_0 r^2}"
+     ],
+     "say": "Coulomb's law: the force is proportional to the product of the charges and inversely proportional to the square of their distance. Dividing by a small test charge gives the field of a point charge."
+    },
+    {
+     "kind": "field",
+     "p": "x/(x^2+y^2+0.05)^1.5",
+     "q": "y/(x^2+y^2+0.05)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "The field of a positive point charge points straight outward in every direction. The arrows are longest close to the charge, where the field is strongest, and particles drift radially away."
+    },
+    {
+     "kind": "field",
+     "p": "(x+1)/((x+1)^2+y^2+0.05)^1.5-(x-1)/((x-1)^2+y^2+0.05)^1.5",
+     "q": "y/((x+1)^2+y^2+0.05)^1.5-y/((x-1)^2+y^2+0.05)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "A dipole: a positive charge on the left and a negative charge on the right. The field leaves the positive charge, curves round and ends on the negative charge, and lines never cross."
+    },
+    {
+     "kind": "field",
+     "p": "(x+1)/((x+1)^2+y^2+0.05)^1.5+(x-1)/((x-1)^2+y^2+0.05)^1.5",
+     "q": "y/((x+1)^2+y^2+0.05)^1.5+y/((x-1)^2+y^2+0.05)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "Two equal positive charges. Their fields cancel at the midpoint, a neutral point that no field line passes through, and far away the pair looks like a single charge of twice the size."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/(x^2+1)^1.5",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -0.5,
+      0.5
+     ],
+     "show": [
+      "point 0.707"
+     ],
+     "label": "E on the axis of a ring, a = 1",
+     "say": "The field on the axis of a charged ring is zero at the centre, rises to a maximum at a over root two, then falls away like the field of a point charge."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Use symmetry to find the direction of $\\mathbf E$",
+      "Choose a surface where $E$ is constant and perpendicular",
+      "Flux $=E\\times$ area",
+      "Find the enclosed charge $Q_{\\text{enc}}$",
+      "Solve $E\\times\\text{area}=Q_{\\text{enc}}/\\varepsilon_0$"
+     ],
+     "say": "Gauss's law in five steps: symmetry fixes the direction, a well chosen surface makes the field constant on it, then the flux equals enclosed charge over epsilon nought."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(1-sign(x-1))/2+(1+sign(x-1))/(2*x^2)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "E against r for a uniformly charged sphere, R = 1",
+     "say": "For a uniformly charged solid sphere the field rises in a straight line from zero at the centre to its greatest value at the surface, then falls as one over r squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x^2; 1/x; 0.5",
+     "x": [
+      0.2,
+      4
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "label": "point: 1/r², line: 1/r, sheet: constant",
+     "say": "Three symmetries, three laws. A point charge field falls as one over r squared, a long line charge as one over r, and an infinite sheet gives a field that does not fall at all."
+    },
+    {
+     "kind": "param",
+     "x": "t",
+     "y": "-0.25*t^2",
+     "t": [
+      0,
+      2
+     ],
+     "say": "An electron entering a uniform field at right angles moves like a projectile: steady speed along the plates and constant acceleration across them, so its path is a parabola."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Conductor in equilibrium",
+      "items": [
+       "$E=0$ inside the metal",
+       "Charge only on the surface",
+       "$E=\\sigma/\\varepsilon_0$, perpendicular, just outside",
+       "Empty cavity is shielded"
+      ]
+     },
+     "right": {
+      "title": "Uniform insulating sphere",
+      "items": [
+       "$E\\propto r$ inside",
+       "Charge fixed through the volume",
+       "$E=Q/4\\pi\\varepsilon_0R^2$ at the surface",
+       "No shielding"
+      ]
+     },
+     "say": "Compare a conductor with a uniformly charged insulator. In the conductor charges move until the field inside vanishes. In the insulator the charge is fixed, so the field inside grows with radius."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Add forces and fields as vectors",
+      "Gauss: flux $=Q_{\\text{enc}}/\\varepsilon_0$ through any closed surface",
+      "Sphere $1/r^2$, line $1/r$, sheet constant",
+      "Cavity trick: add $+\\rho$ and $-\\rho$"
+     ],
+     "say": "To finish: add fields as vectors, use Gauss's law when symmetry allows, remember the three standard fields, and fill holes with plus and minus charge to use superposition."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-13-2",
+   "title": "Electric potential, potential energy and equipotentials",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Potential: the field as a landscape",
+     "sub": "Work, potential energy, equipotentials and the potential gradient",
+     "say": "The electric force is conservative, so every point of space can be given a potential. In this film we see how potential adds, how the field is its slope, and how charges fall through it."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "U=\\dfrac{q_1q_2}{4\\pi\\varepsilon_0 r}",
+      "V=\\dfrac{W}{q_0}=\\dfrac{Q}{4\\pi\\varepsilon_0 r}",
+      "V=\\sum_i\\dfrac{Q_i}{4\\pi\\varepsilon_0 r_i}"
+     ],
+     "say": "The energy of a pair of charges falls as one over r. Dividing by the test charge gives the potential of a point charge, and for many charges the potentials simply add as signed numbers."
+    },
+    {
+     "kind": "field",
+     "p": "x/(x^2+y^2+0.05)^1.5",
+     "q": "y/(x^2+y^2+0.05)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve 0.8*cos(t); 0.8*sin(t) 0 6.283",
+      "curve 1.6*cos(t); 1.6*sin(t) 0 6.283"
+     ],
+     "say": "The field of a positive point charge points straight outward. The two circles drawn round it are equipotentials, and every arrow crosses them at right angles."
+    },
+    {
+     "kind": "field",
+     "p": "1",
+     "q": "0",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve -1; t -2 2",
+      "curve 0; t -2 2",
+      "curve 1; t -2 2"
+     ],
+     "say": "A uniform field pointing to the right, as between parallel plates. The three vertical lines are equally spaced equipotentials, and the potential falls by equal steps from left to right."
+    },
+    {
+     "kind": "field",
+     "p": "(x+1)/((x+1)^2+y^2+0.05)^1.5-(x-1)/((x-1)^2+y^2+0.05)^1.5",
+     "q": "y/((x+1)^2+y^2+0.05)^1.5-y/((x-1)^2+y^2+0.05)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve 0; t -2 2"
+     ],
+     "say": "A dipole, positive on the left and negative on the right. The vertical line through the middle is the zero potential surface, and the field crosses it at right angles, from plus towards minus."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "E_x=-\\dfrac{dV}{dx}",
+      "V_B-V_A=-\\int_A^B \\mathbf E\\cdot d\\mathbf l",
+      "E=\\dfrac{V}{d}\\quad\\text{(uniform field between plates)}"
+     ],
+     "say": "The field is minus the potential gradient, so it points the way the potential falls. Going back, the potential difference is minus the area under the field. Between plates this gives E equals V over d."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1-sign(x-1))/2+(1+sign(x-1))/(2*x)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "V against r for a charged conducting sphere, R = 1",
+     "say": "The potential of a charged conducting sphere is constant everywhere inside, equal to its surface value, and outside it falls as one over r. The graph has no jump at the surface."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1+sign(x-1))/(2*x^2)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "E against r for the same sphere",
+     "say": "Its field is zero inside, where the potential is flat, jumps to its greatest value at the surface, and then falls as one over r squared, the slope of the potential curve."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(x^2+1); x/(x^2+1)^1.5",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -0.5,
+      1.1
+     ],
+     "label": "V and E on the axis of a ring, a = 1",
+     "say": "On the axis of a charged ring the potential peaks at the centre, where its slope and so the field are zero. The field curve is largest where the potential falls most steeply."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Charge $q$ starts at rest",
+      "It falls through a potential difference $V$",
+      "The field does work $qV$",
+      "$\\tfrac12mv^2=qV$",
+      "$v=\\sqrt{2qV/m}$, whatever the path"
+     ],
+     "say": "Accelerating a charge: the field does work q V on it, which all becomes kinetic energy. The speed depends only on the potential difference, not on the shape of the field or the path."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Small sphere, radius $R_1$",
+      "items": [
+       "Same potential $V$",
+       "Smaller charge, $Q\\propto R$",
+       "Larger $\\sigma\\propto1/R$",
+       "Stronger surface field $E=V/R$"
+      ]
+     },
+     "right": {
+      "title": "Large sphere, radius $R_2$",
+      "items": [
+       "Same potential $V$",
+       "Larger charge",
+       "Smaller surface density",
+       "Weaker surface field"
+      ]
+     },
+     "say": "Two spheres joined by a wire reach the same potential. The charge divides in proportion to radius, so the small sphere has the larger surface density and the stronger field, like a sharp point."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "U_{\\text{shell}}=\\dfrac{Q^2}{8\\pi\\varepsilon_0R}",
+      "U_{\\text{solid}}=\\dfrac{3Q^2}{20\\pi\\varepsilon_0R}",
+      "W_{\\text{plane}}=-\\dfrac{q^2}{16\\pi\\varepsilon_0 d}"
+     ],
+     "say": "Three Olympiad results: the energy of a charged shell, the larger energy of a uniformly charged solid sphere, and the work to bring a charge up to an earthed plane, half the image pair's energy."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Potential is a signed scalar: add the numbers",
+      "$\\mathbf E=-\\nabla V$: field lines cross equipotentials at right angles",
+      "Conductors are equipotentials, inside and on the surface",
+      "$\\tfrac12mv^2=qV$ for any path"
+     ],
+     "say": "To finish: add potentials as numbers, take the slope to get the field, treat every conductor as one potential, and use energy conservation to find the speeds of accelerated charges."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-14-1",
+   "title": "Capacitors",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Capacitors",
+     "sub": "Storing charge and energy, and the RC time constant",
+     "say": "A capacitor is two conductors holding equal and opposite charges. In this film we find its capacitance, see what a dielectric does, store energy in the field and watch it charge through a resistor."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "C=\\dfrac{Q}{V}",
+      "E=\\dfrac{\\sigma}{\\varepsilon_0}=\\dfrac{Q}{\\varepsilon_0A}",
+      "V=Ed=\\dfrac{Qd}{\\varepsilon_0A}",
+      "C=\\dfrac{\\varepsilon_0A}{d}"
+     ],
+     "say": "Capacitance is charge per volt. Gauss's law gives the field between the plates, the uniform field times the gap gives the voltage, and dividing gives epsilon nought A over d."
+    },
+    {
+     "kind": "field",
+     "p": "0",
+     "q": "-(1-sign(y^2-1))/2",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve t; 1 -2.5 2.5",
+      "curve t; -1 -2.5 2.5"
+     ],
+     "say": "Two plates, the upper one positive. Between them the field points straight down and is the same everywhere; outside the plates the two fields cancel and there are no arrows."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "The field stretches or turns each molecule into a dipole",
+      "Inside the material neighbouring dipoles cancel",
+      "Bound charges appear at the two faces",
+      "They oppose the plates' field: $E$ falls by $\\varepsilon_r$",
+      "For the same $Q$, $V$ falls, so $C=\\varepsilon_r\\varepsilon_0A/d$"
+     ],
+     "say": "A dielectric polarises. Its molecules line up as dipoles, leaving bound charges on its faces that weaken the field, so the voltage falls for the same charge and the capacitance rises by epsilon r."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Battery connected: $V$ fixed",
+      "items": [
+       "$C\\times\\varepsilon_r$",
+       "$Q\\times\\varepsilon_r$",
+       "$E$ unchanged",
+       "$U\\times\\varepsilon_r$"
+      ]
+     },
+     "right": {
+      "title": "Isolated: $Q$ fixed",
+      "items": [
+       "$C\\times\\varepsilon_r$",
+       "$Q$ unchanged",
+       "$V$ and $E\\div\\varepsilon_r$",
+       "$U\\div\\varepsilon_r$"
+      ]
+     },
+     "say": "Inserting a slab with the battery connected keeps the voltage fixed, so charge and energy rise. With the capacitor isolated the charge is fixed, so voltage, field and energy all fall."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "C_{\\text{par}}=C_1+C_2+\\dots",
+      "\\dfrac{1}{C_{\\text{ser}}}=\\dfrac{1}{C_1}+\\dfrac{1}{C_2}+\\dots"
+     ],
+     "say": "In parallel, capacitors share one voltage and their charges add, so capacitances add. In series they share one charge and their voltages add, so the reciprocals add: the reverse of resistors."
+    },
+    {
+     "kind": "graph",
+     "fn": "x",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      2
+     ],
+     "show": [
+      "area 0 1.5"
+     ],
+     "label": "V against Q for a capacitor (C = 1)",
+     "say": "The voltage rises in proportion to the charge. The work done in charging is the shaded triangle under this line, one half Q V, because the average voltage during charging is half the final value."
+    },
+    {
+     "kind": "graph",
+     "fn": "1-exp(-x)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "asymptote y=1",
+      "tangent 0",
+      "point 1"
+     ],
+     "label": "charging: q/Q0 against t/RC",
+     "say": "Charging through a resistor, the charge rises towards its final value, reaching sixty three percent after one time constant. The tangent at the start would reach the final value at exactly t equals R C."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 0.693",
+      "point 1"
+     ],
+     "label": "discharging: q/Q0 against t/RC",
+     "say": "Discharging, the charge decays exponentially. It halves at zero point six nine three time constants, the half-life, and has fallen to thirty seven percent at one time constant."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x); -exp(-x)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      -1.1,
+      1.1
+     ],
+     "label": "I/I0 against t/RC: charging (upper), discharging (lower)",
+     "say": "The current is an exponential decay in both cases, largest at the start. During discharge it flows the opposite way, so the lower curve is the mirror image of the charging current."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W_{\\text{battery}}=QV_0=CV_0^2",
+      "\\int_0^\\infty I^2R\\,dt=\\dfrac{V_0^2}{R}\\cdot\\dfrac{RC}{2}=\\tfrac12CV_0^2",
+      "U_{\\text{stored}}=\\tfrac12CV_0^2"
+     ],
+     "say": "The battery does C V nought squared of work, the resistor turns half of it into heat whatever its resistance, and the capacitor stores the other half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F=\\tfrac12V^2\\dfrac{dC}{dx}=\\dfrac{\\varepsilon_0w(\\varepsilon_r-1)V^2}{2d}",
+      "C=\\dfrac{\\varepsilon_0A}{d-t+t/\\varepsilon_r}",
+      "C_\\infty=\\dfrac{\\sqrt5-1}{2}C"
+     ],
+     "say": "Olympiad results: the force pulling a dielectric slab into the gap, the capacitance with a slab that only partly fills the gap, and an infinite ladder solved by self-similarity."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$C=Q/V$ depends only on geometry and the dielectric",
+      "Ask first: is $Q$ or $V$ fixed?",
+      "$U=\\tfrac12CV^2$, stored in the field at $\\tfrac12\\varepsilon_0E^2$",
+      "$\\tau=RC$, $t_{1/2}=RC\\ln2$"
+     ],
+     "say": "To finish: capacitance is set by geometry, decide whether charge or voltage is fixed, remember the energy lives in the field, and use the time constant R C for charging and discharging."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-15-1",
+   "title": "Electric current, resistance and resistivity",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Charge on the move",
+     "sub": "From drifting electrons to resistance, heating and power",
+     "say": "A current is charge on the move. In this film we follow the free electrons in a metal, and build from them the rules for drift velocity, resistance, resistivity and electrical power."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Current: $I=dQ/dt$, measured in amperes",
+      "Conventional current flows the way positive charge would",
+      "Electrons in a metal drift against the field",
+      "Steady current: the same through every section in series"
+     ],
+     "say": "Current is the rate of flow of charge. Conventional current points the way positive charge would move, so electrons in a metal drift the other way, and in series the current is the same everywhere."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta Q=n\\,(Av\\Delta t)\\,e",
+      "I=\\dfrac{\\Delta Q}{\\Delta t}=nAve",
+      "J=\\dfrac{I}{A}=nev"
+     ],
+     "say": "In a time delta t the carriers within a length v delta t cross a section. Counting their charge and dividing by the time gives I equals n A v e, and dividing by the area gives the current density."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Random motion",
+      "items": [
+       "Speed about $10^6\\ \\text{m s}^{-1}$",
+       "All directions equally",
+       "No net flow of charge"
+      ]
+     },
+     "right": {
+      "title": "Drift",
+      "items": [
+       "Speed about $10^{-4}\\ \\text{m s}^{-1}$",
+       "Against the field",
+       "Carries the whole current"
+      ]
+     },
+     "say": "Each electron darts about at around a million metres per second in random directions, which carries no current. The field adds a tiny drift, a fraction of a millimetre per second, and that drift is the current."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "v=\\dfrac{eE}{m}\\,\\tau",
+      "J=nev=\\dfrac{ne^2\\tau}{m}\\,E=\\sigma E",
+      "\\rho=\\dfrac{1}{\\sigma}=\\dfrac{m}{ne^2\\tau}"
+     ],
+     "say": "In the Drude picture the field accelerates each electron for a mean free time tau, then a collision resets it. The drift is proportional to the field: J equals sigma E, and rho is m over n e squared tau."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.5*x; 0.6*sign(x)*sqrt(abs(x))",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "label": "I against V: straight line for a metal wire, curve for a filament lamp",
+     "say": "Current against voltage. A metal wire at constant temperature gives a straight line through the origin. A filament lamp bends over, because the hot filament has a larger resistance, and does the same when reversed."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.0001*(exp(x/0.06)-1)",
+     "x": [
+      -1,
+      0.75
+     ],
+     "y": [
+      -0.1,
+      1
+     ],
+     "label": "I against V for a silicon diode",
+     "say": "A semiconductor diode passes almost no current in reverse. In the forward direction very little flows until about six tenths of a volt, and then the current climbs steeply."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.3*x*(1+0.5*x^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "label": "I against V for an NTC thermistor that warms as the current grows",
+     "say": "A thermistor that warms up as the current grows does the opposite of a lamp. Heating frees more charge carriers, its resistance falls, and the graph gets steeper."
+    },
+    {
+     "kind": "graph",
+     "fn": "1+0.004*x; 2.5*exp(-x/60)",
+     "x": [
+      0,
+      200
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "label": "resistivity ratio against temperature rise: metal (line) and semiconductor (falling curve)",
+     "say": "For a metal the resistivity rises almost linearly with temperature, as lattice vibrations shorten the time between collisions. For a semiconductor it falls steeply, because many more carriers are set free."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P=IV",
+      "P=I^2R=\\dfrac{V^2}{R}\\quad\\text{(resistors)}",
+      "1\\ \\text{kWh}=3.6\\times10^{6}\\ \\text{J}"
+     ],
+     "say": "Charge falling through a potential difference V gives up V joules per coulomb, so the power is I V for any device. For a resistor it is also I squared R or V squared over R."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Slice the cone into discs of thickness $dx$",
+      "Radius $r=a+(b-a)x/L$",
+      "Discs in series: $dR=\\rho\\,dx/\\pi r^2$",
+      "Integrate: $R=\\rho L/\\pi ab$"
+     ],
+     "say": "For a tapered conductor, slice it into thin discs in series, write the radius of each, add their resistances with an integral, and the result is rho L over pi a b."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^1.5",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      5.5
+     ],
+     "show": [
+      "point 1",
+      "point 2"
+     ],
+     "label": "fusing current against wire diameter (power three halves)",
+     "say": "Heat is made inside the fuse wire but lost through its surface. Balancing the two makes the fusing current grow as diameter to the power three halves, so doubling the diameter multiplies it by about 2.8."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$I=nAve$: slow drift, fast signal",
+      "$R=\\rho L/A$ and $J=\\sigma E$",
+      "Metals: $\\rho$ rises with $T$; semiconductors: falls",
+      "$P=IV$; use $I^2R$ in series, $V^2/R$ in parallel"
+     ],
+     "say": "To finish: current comes from a slow drift, resistance from resistivity and shape, temperature raises a metal's resistivity but lowers a semiconductor's, and the power in any device is I V."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-16-1",
+   "title": "EMF, internal resistance and Kirchhoff's laws",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Sources, loops and junctions",
+     "sub": "Emf, internal resistance, maximum power and Kirchhoff's laws",
+     "say": "A cell gives every coulomb a fixed amount of energy, but spends some of it inside itself. In this film we follow that energy, then solve whole circuits with Kirchhoff's two laws."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Emf",
+      "items": [
+       "Other forms to electrical energy",
+       "Per unit charge through the source",
+       "Equals $V$ only when $I=0$"
+      ]
+     },
+     "right": {
+      "title": "Potential difference",
+      "items": [
+       "Electrical energy to other forms",
+       "Per unit charge between two points",
+       "Across any component"
+      ]
+     },
+     "say": "Emf and potential difference are both energy per unit charge, in volts. Emf measures energy given to charge by a source; potential difference measures energy the charge gives up between two points."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "EQ=VQ+IrQ",
+      "V=E-Ir",
+      "I=\\dfrac{E}{R+r}"
+     ],
+     "say": "Energy conservation for each coulomb: the emf supplies E, the external circuit takes V, and the internal resistance takes I r. So the terminal p.d. is E minus I r."
+    },
+    {
+     "kind": "graph",
+     "fn": "6-1.5*x",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      7
+     ],
+     "show": [
+      "point 0",
+      "point 2"
+     ],
+     "label": "terminal p.d. V against current I, E = 6 V, r = 1.5 ohm",
+     "say": "Plot terminal p.d. against current and you get a straight line. Its intercept on the voltage axis is the emf, and its gradient is minus the internal resistance."
+    },
+    {
+     "kind": "graph",
+     "fn": "36*x/(x+1.5)^2",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      7
+     ],
+     "show": [
+      "point 1.5"
+     ],
+     "label": "power in the load against load resistance R, E = 6 V, r = 1.5 ohm",
+     "say": "The power in the load is zero for a short circuit and falls to zero for a very large load. In between it peaks exactly when the load equals the internal resistance."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P=\\dfrac{E^2R}{(R+r)^2}",
+      "\\dfrac{dP}{dR}=E^2\\,\\dfrac{r-R}{(R+r)^3}=0\\ \\Rightarrow\\ R=r",
+      "P_{\\max}=\\dfrac{E^2}{4r},\\qquad \\eta=\\dfrac{R}{R+r}=50\\%"
+     ],
+     "say": "Differentiating the load power gives zero only at R equals r. The maximum power is E squared over four r, and at that point only half of the source's power reaches the load."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Current law: $\\sum I_{\\text{in}}=\\sum I_{\\text{out}}$ (charge conserved)",
+      "Voltage law: $\\sum E=\\sum IR$ round any loop (energy conserved)",
+      "$+IR$ along the marked current, $-IR$ against it",
+      "$+E$ going from $-$ to $+$ through a source"
+     ],
+     "say": "Kirchhoff's current law says charge is conserved at every junction. The voltage law says energy is conserved round every loop. Keep the signs consistent and a negative answer just reverses a current."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Mark a current in every branch",
+      "Use the current law at junctions",
+      "Choose loops and a direction round each",
+      "Write $\\sum E=\\sum IR$ for each loop",
+      "Solve; a negative current flows the other way"
+     ],
+     "say": "The method in five steps: mark currents, use the junction law to reduce unknowns, go round each independent loop adding emfs and I R terms, then solve the simultaneous equations."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x=2R+\\dfrac{Rx}{R+x}",
+      "x^2-2Rx-2R^2=0",
+      "x=R\\,(1+\\sqrt3)"
+     ],
+     "say": "An infinite ladder is unchanged by adding one more section. That turns the problem into one equation for its input resistance, a quadratic whose positive root is R times one plus root three."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Current $I$ in at A: $I/3$ in each of three edges",
+      "Three equipotential corners: $I/6$ in each of six edges",
+      "Three edges into G: $I/3$ each",
+      "$V=\\left(\\tfrac13+\\tfrac16+\\tfrac13\\right)IR=\\tfrac56IR$"
+     ],
+     "say": "For a cube of twelve resistors across a body diagonal, symmetry splits the current into thirds, then sixths, then thirds again. Adding the p.d.s along one path gives five sixths of R."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Feed $I$ in at A",
+      "items": [
+       "Spreads to infinity",
+       "$I/4$ along AB"
+      ]
+     },
+     "right": {
+      "title": "Take $I$ out at B",
+      "items": [
+       "Arrives from infinity",
+       "$I/4$ along AB"
+      ]
+     },
+     "say": "On an infinite square grid, a current fed in at A sends a quarter along AB, and a current removed at B draws another quarter along AB. Superposed, AB carries half, so the resistance is R over two."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$V=E-Ir$; charging: $V=E+Ir$",
+      "Maximum power at $R=r$, efficiency 50%",
+      "Kirchhoff: charge at junctions, energy round loops",
+      "Symmetry first: cube $\\tfrac56R$, grid $\\tfrac R2$, delta to star"
+     ],
+     "say": "To finish: lost volts lower the terminal p.d., maximum power needs a matched load, Kirchhoff's laws solve any network, and symmetry or superposition often solves it faster."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-16-2",
+   "title": "Potential divider, potentiometer, Wheatstone bridge and meters",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Sharing and balancing p.d.",
+     "sub": "Dividers, null methods and the meters that disturb what they measure",
+     "say": "Resistors in series share a potential difference in proportion to their resistance. In this film that one idea builds the divider, the potentiometer and the bridge, and explains why real meters give errors."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V_{\\text{out}}=V_{\\text{in}}\\dfrac{R_2}{R_1+R_2}",
+      "R_{\\text{Th}}=\\dfrac{R_1R_2}{R_1+R_2}",
+      "V_L=V_{\\text{Th}}\\dfrac{R_L}{R_L+R_{\\text{Th}}}"
+     ],
+     "say": "Unloaded, the divider gives V in times R2 over the total. Seen from its output it acts like a source with internal resistance R1 parallel R2, so a load pulls the output down."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/(1+2*x)",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      0.6
+     ],
+     "show": [
+      "asymptote y=0.5"
+     ],
+     "label": "output of an equal divider against load resistance (in units of R), input 1 V",
+     "say": "For two equal resistors the output should be half the input. A small load drags it far below that; only when the load is many times the divider resistance does it approach one half."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Steady current in a uniform wire",
+      "p.d. along the wire: $V=kl$",
+      "Test cell and galvanometer to a jockey",
+      "Slide until the galvanometer reads zero",
+      "No current in the cell: $E=kl_0$"
+     ],
+     "say": "A potentiometer drives a steady current through a uniform wire. The test cell is balanced against part of it; at the null point no current flows in the cell, so the balance gives its emf."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.015*x",
+     "x": [
+      0,
+      100
+     ],
+     "y": [
+      0,
+      1.6
+     ],
+     "show": [
+      "point 72"
+     ],
+     "label": "p.d. from the end of the wire against length in cm, k = 0.015 V per cm",
+     "say": "Along a uniform wire the p.d. rises in proportion to the length. With fifteen millivolts per centimetre, a cell balancing at seventy two centimetres has an emf of one point zero eight volts."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "E=kl_0",
+      "V=\\dfrac{ER}{R+r}=kl",
+      "r=R\\,\\dfrac{l_0-l}{l}"
+     ],
+     "say": "To find internal resistance, balance the cell on open circuit, then again with a known resistor across it. The ratio of the two lengths gives r without knowing the potential gradient."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "I_1P=I_2R,\\qquad I_1Q=I_2S",
+      "\\dfrac PQ=\\dfrac RS",
+      "\\dfrac XS=\\dfrac{l}{100-l}\\quad\\text{(metre bridge)}"
+     ],
+     "say": "At balance the galvanometer carries no current, so each pair of arms carries one current and the p.d.s match. Dividing gives P over Q equals R over S, whatever the supply."
+    },
+    {
+     "kind": "graph",
+     "fn": "100/(x*(100-x))",
+     "x": [
+      5,
+      95
+     ],
+     "y": [
+      0,
+      0.25
+     ],
+     "show": [
+      "point 50"
+     ],
+     "label": "fractional error per cm of balance uncertainty against balance length l",
+     "say": "The fractional error in a metre bridge result, for a fixed uncertainty in the balance point, is smallest at fifty centimetres. So choose the known resistor to put the balance near the middle."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Ammeter",
+      "items": [
+       "Shunt in parallel",
+       "$R_{\\text{sh}}=\\dfrac{I_gr_g}{I-I_g}$",
+       "Ideal resistance: zero"
+      ]
+     },
+     "right": {
+      "title": "Voltmeter",
+      "items": [
+       "Multiplier in series",
+       "$R_m=\\dfrac{V}{I_g}-r_g$",
+       "Ideal resistance: infinite"
+      ]
+     },
+     "say": "A galvanometer becomes an ammeter with a small shunt in parallel that bypasses most of the current, and a voltmeter with a large multiplier in series that takes up most of the p.d."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/10000; 1/x",
+     "x": [
+      10,
+      1000
+     ],
+     "y": [
+      0,
+      0.1
+     ],
+     "show": [
+      "point 100"
+     ],
+     "label": "fractional error against R: voltmeter across R (rising) and ammeter inside (falling), ammeter 1 ohm, voltmeter 10 kilohm",
+     "say": "With the voltmeter directly across R, the error grows with R. With the ammeter inside, it shrinks with R. The curves cross at the square root of R A times R V, here one hundred ohms."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/(1+x)^2",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      0.3
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "bridge output per unit fractional change against the arm ratio t = S/R",
+     "say": "Near balance, the bridge's output for a small change in one arm depends on the ratio of the arms beside it. It peaks at a quarter when that ratio is one, so equal arms are most sensitive."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Unbalanced bridge: $V_{\\text{Th}}$ from two dividers",
+      "$R_{\\text{Th}}=P\\parallel Q+R\\parallel S$",
+      "$I_g=V_{\\text{Th}}/(R_{\\text{Th}}+G)$",
+      "Near balance with equal arms: $I_g\\approx E\\delta/4(R+G)$"
+     ],
+     "say": "For a bridge out of balance, Thevenin's theorem does the work: the open-circuit p.d. from two dividers, the resistance with the supply shorted, then the galvanometer current in one line."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Loaded divider: output falls",
+      "Potentiometer: no current at balance, measures emf",
+      "Bridge balance: $P/Q=R/S$, best near the middle",
+      "Small $R$: voltmeter across it; large $R$: ammeter inside"
+     ],
+     "say": "To finish: loads pull a divider's output down, null methods measure without drawing current, bridges are best balanced near the middle, and the right meter connection depends on the resistance being measured."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-17-1",
+   "title": "Magnetic force on charges and currents",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Magnetic force on charges and currents",
+     "sub": "From qv × B to coils, cyclotrons and Hall probes",
+     "say": "A magnetic field pushes only on moving charges, and always sideways. In this film one rule gives the force on wires, the torque on coils and the paths of charged particles."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf F=q\\,\\mathbf v\\times\\mathbf B",
+      "F=qvB\\sin\\theta",
+      "1\\ \\text{T}=1\\ \\text{N A}^{-1}\\text{m}^{-1}"
+     ],
+     "say": "The field is defined by the force on a moving charge: q v cross B. Its size is q v B sine theta, so the tesla is one newton per ampere per metre."
+    },
+    {
+     "kind": "field",
+     "p": "(x+1)/((x+1)^2+y^2+0.05)^1.5-(x-1)/((x-1)^2+y^2+0.05)^1.5",
+     "q": "y/((x+1)^2+y^2+0.05)^1.5-y/((x-1)^2+y^2+0.05)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "Outside a bar magnet the field lines leave the north pole on the left, curve round and enter the south pole on the right. Inside the magnet they close the loop."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Point the fingers of the right hand along $\\mathbf v$",
+      "Curl them towards $\\mathbf B$",
+      "The thumb gives $\\mathbf v\\times\\mathbf B$",
+      "Reverse it for a negative charge",
+      "For a wire, replace $q\\mathbf v$ by $I\\mathbf L$"
+     ],
+     "say": "To find the direction, point your right hand along the velocity, curl towards the field, and read the force from your thumb. Reverse it for electrons."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "N=nAL",
+      "\\mathbf F=nAL\\,q\\,\\mathbf v_d\\times\\mathbf B",
+      "I=nAqv_d",
+      "\\mathbf F=I\\mathbf L\\times\\mathbf B,\\quad F=BIL\\sin\\theta"
+     ],
+     "say": "A length L of wire holds n A L carriers. Add their forces and use I equals n A q v to get the force on a current: B I L sine theta."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)",
+     "x": [
+      0,
+      6.283
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "show": [
+      "point 1.571"
+     ],
+     "label": "torque / NBIA against the angle between B and the normal",
+     "say": "The torque on a coil is N B I A times the sine of the angle between the field and the normal. It is greatest when the coil's plane lies along the field."
+    },
+    {
+     "kind": "param",
+     "x": "cos(t)",
+     "y": "-sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "With the field pointing out of the screen, a positive charge goes clockwise round a circle of radius m v over q B. The period, two pi m over q B, does not depend on speed."
+    },
+    {
+     "kind": "param",
+     "x": "0.15*t+0.4*sin(t)",
+     "y": "cos(t)",
+     "t": [
+      0,
+      31.4
+     ],
+     "say": "Give the particle a velocity component along the field, here from left to right, and the circle stretches into a helix. Each turn moves it forward by one pitch."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "qE=qvB\\ \\Rightarrow\\ v=\\dfrac EB",
+      "r=\\dfrac{mv}{qB_2}=\\dfrac{mE}{qB_1B_2}",
+      "\\Delta x=2\\,\\Delta r=\\dfrac{2E\\,\\Delta m}{qB_1B_2}"
+     ],
+     "say": "Crossed fields pass only particles with v equal to E over B. In the spectrometer the radius is then proportional to mass, so isotopes land on separate lines."
+    },
+    {
+     "kind": "param",
+     "x": "t-sin(t)",
+     "y": "1-cos(t)",
+     "t": [
+      0,
+      18.85
+     ],
+     "say": "A charge released from rest in crossed electric and magnetic fields traces a cycloid, like a point on a rolling wheel. It drifts sideways at E over B and stops at every cusp."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*abs(sin(x/2))",
+     "x": [
+      0,
+      18.85
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "label": "speed in units of E/B against ωt on the cycloid",
+     "say": "Along the cycloid the speed rises from zero to twice E over B at the top of each arch and falls back to zero, while the average drift stays at E over B."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Velocity selector",
+      "items": [
+       "$qE=qvB$ for the particle",
+       "Fields fixed, speed chosen",
+       "Passes $v=E/B$ only",
+       "Independent of $q$ and $m$"
+      ]
+     },
+     "right": {
+      "title": "Hall effect",
+      "items": [
+       "$qE_H=qv_dB$ for the carriers",
+       "Field $E_H$ builds up by itself",
+       "$V_H=BI/(nqt)$",
+       "Sign of $V_H$ gives the carrier sign"
+      ]
+     },
+     "say": "Both rest on the same balance of electric and magnetic forces. In a selector we set the fields and choose the speed; in the Hall effect the carriers build the electric field themselves."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$F=qvB\\sin\\theta$, no work done",
+      "$F=BIL\\sin\\theta$, $\\tau=NBIA\\sin\\theta$",
+      "$r=mv/(qB)$, $T=2\\pi m/(qB)$",
+      "$v=E/B$, $V_H=BI/(nqt)$"
+     ],
+     "say": "To finish: the magnetic force does no work, wires and coils feel force and torque, orbits have radius m v over q B, and crossed fields select speeds and reveal carriers."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-17-2",
+   "title": "Magnetic fields of currents: Biot–Savart and Ampère",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Currents make magnetic fields",
+     "sub": "From the Biot–Savart law to Ampère's circuital law",
+     "say": "Every current is surrounded by a magnetic field. In this film we build the fields of wires, loops and coils from small pieces, then use Ampère's law to get them in two lines."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "d\\mathbf B=\\dfrac{\\mu_0}{4\\pi}\\dfrac{I\\,d\\mathbf l\\times\\hat{\\mathbf r}}{r^2}",
+      "B_{\\text{segment}}=\\dfrac{\\mu_0I}{4\\pi d}\\left(\\sin\\alpha_2-\\sin\\alpha_1\\right)",
+      "B_{\\infty}=\\dfrac{\\mu_0I}{2\\pi d}"
+     ],
+     "say": "The Biot–Savart law gives the field of one small element, perpendicular to the element and to the line to the point. A straight segment gives the sine formula; an infinite wire gives mu nought I over two pi d."
+    },
+    {
+     "kind": "field",
+     "p": "-y/(x^2+y^2+0.05)",
+     "q": "x/(x^2+y^2+0.05)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "A long straight wire at the centre carries current out of the page. The field lines are circles round it, anticlockwise by the right-hand grip rule, and the arrows shrink as one over the distance."
+    },
+    {
+     "kind": "field",
+     "p": "-y/((x+1)^2+y^2+0.05)-y/((x-1)^2+y^2+0.05)",
+     "q": "(x+1)/((x+1)^2+y^2+0.05)+(x-1)/((x-1)^2+y^2+0.05)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "Two parallel wires, both carrying current out of the page. Between them their fields point opposite ways and cancel at the midpoint, while far away the lines circle both wires together, like one wire with twice the current."
+    },
+    {
+     "kind": "field",
+     "p": "-(y-1)/(x^2+(y-1)^2+0.05)+(y+1)/(x^2+(y+1)^2+0.05)",
+     "q": "x/(x^2+(y-1)^2+0.05)-x/(x^2+(y+1)^2+0.05)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "A circular loop cut through its axis: current comes out of the page at the top and goes in at the bottom. Between the two the fields add, so a strong field runs along the axis through the loop."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1+x^2)^1.5",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "B on the axis of a loop of radius 1, as a fraction of the centre field",
+     "say": "The field on the axis of a loop is greatest at the centre, where it is mu nought I over two R, and it falls away on both sides, eventually as one over x cubed, like a dipole."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1/(1+(x-0.5)^2)^1.5+1/(1+(x+0.5)^2)^1.5)/1.431",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "Helmholtz pair: two coils of radius 1, one radius apart",
+     "say": "Two equal coils one radius apart, the Helmholtz pair. Their axis fields add to a curve that is almost perfectly flat around the midpoint, giving a uniform field there without any iron."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Use symmetry to find the direction of $\\mathbf B$",
+      "Choose a closed path on which $B$ is constant and along the path",
+      "Line integral $=B\\times$ path length",
+      "Find the current $I_{\\text{enc}}$ through the path",
+      "Solve $B\\times\\text{length}=\\mu_0I_{\\text{enc}}$"
+     ],
+     "say": "Ampère's law in five steps: symmetry fixes the direction, a well chosen path makes B constant along it, then B times the path length equals mu nought times the enclosed current."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(1-sign(x-1))/2+(1+sign(x-1))/(2*x)",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "B against r for a thick wire of radius 1 with uniform current",
+     "say": "Inside a thick wire with uniform current the enclosed current grows as r squared, so B rises linearly to its greatest value at the surface. Outside, all the current is enclosed and B falls as one over r."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "B_{\\text{solenoid}}=\\mu_0nI",
+      "B_{\\text{end}}=\\tfrac12\\mu_0nI",
+      "B_{\\text{toroid}}=\\dfrac{\\mu_0NI}{2\\pi r}",
+      "\\dfrac FL=\\dfrac{\\mu_0I_1I_2}{2\\pi d}"
+     ],
+     "say": "A rectangular path gives the long solenoid's uniform field mu nought n I, halved at its ends. A circular path gives the toroid's field, and the field of one wire acting on another gives the force per unit length."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Currents in the same direction",
+      "items": [
+       "Wires attract",
+       "Fields oppose between the wires",
+       "Zero field nearer the smaller current",
+       "$F/L=\\mu_0I_1I_2/2\\pi d$ on each"
+      ]
+     },
+     "right": {
+      "title": "Currents in opposite directions",
+      "items": [
+       "Wires repel",
+       "Fields add between the wires",
+       "Zero field outside, beyond the smaller current",
+       "Equal and opposite forces by Newton's third law"
+      ]
+     },
+     "say": "Compare parallel and antiparallel currents. Same direction: the wires attract and their fields cancel somewhere between them. Opposite directions: they repel, the fields add between them, and any zero lies outside."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Long wire $\\mu_0I/2\\pi r$, loop centre $\\mu_0I/2R$",
+      "Use Biot–Savart for segments, arcs and loops",
+      "Use Ampère when symmetry makes $B$ constant on a path",
+      "Only the enclosed current counts",
+      "$\\mu_0/2\\pi=2\\times10^{-7}$ makes the arithmetic quick"
+     ],
+     "say": "To finish: remember the wire and loop results, use Biot–Savart where there is no symmetry, Ampère's law where there is, count only enclosed current, and use two times ten to the minus seven."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-18-1",
+   "title": "Electromagnetic induction",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Changing flux makes an emf",
+     "sub": "Faraday, Lenz, inductance and the transformer",
+     "say": "A changing magnetic flux through a circuit induces an emf. In this film we follow that one law from sliding rods and spinning coils to inductors, stored energy and transformers."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Phi=BA\\cos\\theta\\qquad[\\text{Wb}=\\text{T m}^2]",
+      "\\varepsilon=-\\dfrac{d(N\\Phi)}{dt}",
+      "Q=\\dfrac{N\\Delta\\Phi}{R}"
+     ],
+     "say": "Flux is field times area times the cosine of the angle to the normal. The emf is minus the rate of change of flux linkage, and the charge that flows depends only on the total change."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "North pole approaching",
+      "items": [
+       "Flux into the coil grows",
+       "Near face of the coil becomes N",
+       "Coil repels the magnet"
+      ]
+     },
+     "right": {
+      "title": "North pole receding",
+      "items": [
+       "Flux into the coil falls",
+       "Near face of the coil becomes S",
+       "Coil attracts the magnet back"
+      ]
+     },
+     "say": "Lenz's law: the induced current always opposes the change. An approaching pole is repelled and a receding pole is held back, so you must do work, and that work becomes electrical energy."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Rod moves: $\\varepsilon=BLv$",
+      "Current flows: $I=BLv/R$",
+      "Rod feels $F=BIL$ against $v$",
+      "Push needed: $F=B^2L^2v/R$",
+      "Power in $Fv$ equals heat $I^2R$"
+     ],
+     "say": "A rod on rails: its motion makes an emf B L v, which drives a current, which makes a force opposing the motion. The work done pushing equals the heat produced in the resistor."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(x); sin(x)",
+     "x": [
+      0,
+      12.57
+     ],
+     "y": [
+      -1.3,
+      1.3
+     ],
+     "show": [
+      "point 1.571"
+     ],
+     "label": "flux linkage cos ωt and emf sin ωt of a rotating coil",
+     "say": "For a coil turning in a field, the flux linkage varies as a cosine and the emf as a sine. The emf peaks where the flux is zero and changing fastest, a quarter turn later."
+    },
+    {
+     "kind": "param",
+     "x": "cos(t)",
+     "y": "sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "The tip of a rod turning about one end traces a circle. Each second it sweeps an area of one half L squared omega, so its emf is one half B omega L squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "1-exp(-x)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "asymptote y=1"
+     ],
+     "label": "speed of a falling rod, in units of mgR/(B²L²)",
+     "say": "A rod falling down rails in a field speeds up until the magnetic drag balances its weight. Its speed approaches the terminal value m g R over B squared L squared exponentially."
+    },
+    {
+     "kind": "field",
+     "p": "(y-1)/((x+2)^2+(y-1)^2+0.05)-(y+1)/((x+2)^2+(y+1)^2+0.05)+(y-1)/((x+1)^2+(y-1)^2+0.05)-(y+1)/((x+1)^2+(y+1)^2+0.05)+(y-1)/(x^2+(y-1)^2+0.05)-(y+1)/(x^2+(y+1)^2+0.05)+(y-1)/((x-1)^2+(y-1)^2+0.05)-(y+1)/((x-1)^2+(y+1)^2+0.05)+(y-1)/((x-2)^2+(y-1)^2+0.05)-(y+1)/((x-2)^2+(y+1)^2+0.05)",
+     "q": "-(x+2)/((x+2)^2+(y-1)^2+0.05)+(x+2)/((x+2)^2+(y+1)^2+0.05)-(x+1)/((x+1)^2+(y-1)^2+0.05)+(x+1)/((x+1)^2+(y+1)^2+0.05)-x/(x^2+(y-1)^2+0.05)+x/(x^2+(y+1)^2+0.05)-(x-1)/((x-1)^2+(y-1)^2+0.05)+(x-1)/((x-1)^2+(y+1)^2+0.05)-(x-2)/((x-2)^2+(y-1)^2+0.05)+(x-2)/((x-2)^2+(y+1)^2+0.05)",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -2.5,
+      2.5
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "A section through a solenoid: wires along the top carry current into the screen and along the bottom out of it. Inside, the field is strong and nearly uniform along the axis; outside it is weak."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L=\\dfrac{N\\Phi}{I}=\\dfrac{\\mu_0N^2A}{l}",
+      "U=\\tfrac12LI^2",
+      "u=\\dfrac{B^2}{2\\mu_0}"
+     ],
+     "say": "Self-inductance is flux linkage per unit current. For a long solenoid it grows as N squared. The energy stored is one half L I squared, which is B squared over two mu nought per unit volume."
+    },
+    {
+     "kind": "graph",
+     "fn": "1-exp(-x); exp(-x)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "RL growth and decay, time in units of L/R",
+     "say": "Close the switch and the current rises as one minus e to the minus t over tau, with tau equal to L over R. Remove the battery and it decays exponentially with the same time constant."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$V_s/V_p=N_s/N_p$ and $V_pI_p=V_sI_s$ when ideal",
+      "Losses: copper, eddy currents, hysteresis, flux leakage",
+      "Laminated core cuts eddy currents",
+      "Cable loss $P^2R_c/V^2$: transmit at high voltage"
+     ],
+     "say": "An ideal transformer scales voltage by the turns ratio and current inversely. Real ones lose a little power, and transmitting at high voltage keeps the current, and the cable loss, small."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Flux rising or falling? Then apply Lenz",
+      "Check the energy balance: work in equals heat out",
+      "Terminal speed $mgR/B^2L^2$; battery-driven limit $E/BL$",
+      "Charge $N\\Delta\\Phi/R$ is independent of time"
+     ],
+     "say": "To finish: decide how the flux changes and apply Lenz, check energy, remember the two terminal speeds, and use N delta phi over R whenever a question asks for charge."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-19-1",
+   "title": "Alternating current: rms, R, L and C in AC, reactance and phasors",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Alternating current",
+     "sub": "Rms values, reactance, phase and phasors",
+     "say": "An alternating current reverses many times a second, yet it heats a kettle perfectly well. In this film we find its effective value and see how resistors, inductors and capacitors respond."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); 0.7071",
+     "x": [
+      0,
+      12.566
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "label": "a sine of peak 1 and its rms level 0.707",
+     "say": "Two cycles of a sinusoidal current of peak one. Its mean over a cycle is zero, but the horizontal line at 0.707 marks the rms value, the steady current with the same heating effect."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)^2; 0.5",
+     "x": [
+      0,
+      12.566
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "label": "I² for a sine of peak 1, with its mean 1/2",
+     "say": "Squaring the current gives a curve that never goes negative and swings between zero and one at twice the frequency. Its mean, the horizontal line, is exactly one half."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\langle\\sin^2\\omega t\\rangle=\\tfrac12\\langle1-\\cos2\\omega t\\rangle=\\tfrac12",
+      "\\langle P\\rangle=\\tfrac12I_0^2R=I_{\\text{rms}}^2R",
+      "I_{\\text{rms}}=\\dfrac{I_0}{\\sqrt2},\\qquad V_{\\text{rms}}=\\dfrac{V_0}{\\sqrt2}"
+     ],
+     "say": "Because the cosine term averages to zero, the mean of sine squared is one half. So the mean power is half I nought squared R, and the rms current is the peak divided by root two."
+    },
+    {
+     "kind": "graph",
+     "fn": "x-(1+sign(x-1))/2-(1+sign(x-2))/2; 0.5774",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      -0.2,
+      1.2
+     ],
+     "label": "a sawtooth of peak 1 and its rms level 0.577",
+     "say": "A sawtooth rising from zero to one and dropping back, three times over. Its mean is one half, but its rms, the horizontal line, is one over root three, not one over root two."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); 0.6*sin(x)",
+     "x": [
+      0,
+      12.566
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "label": "resistor: V (larger) and I (smaller) in phase",
+     "say": "In a resistor, voltage and current are in phase. The two sine curves cross zero together and reach their peaks together, and the ratio of their peaks is the resistance at every frequency."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); 0.6*sin(x-1.5708)",
+     "x": [
+      0,
+      12.566
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "label": "inductor: V (larger) leads, I (smaller) lags by a quarter cycle",
+     "say": "In a pure inductor the current curve is shifted right by a quarter cycle: it lags the voltage by pi over two. The voltage peaks where the current crosses zero, changing fastest."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); 0.6*sin(x+1.5708)",
+     "x": [
+      0,
+      12.566
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "label": "capacitor: I (smaller) leads V (larger) by a quarter cycle",
+     "say": "In a capacitor the current curve is shifted left by a quarter cycle: it leads the voltage by pi over two. The current is largest as the voltage crosses zero and zero at the voltage peaks."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)^2; 0.5*sin(2*x)",
+     "x": [
+      0,
+      12.566
+     ],
+     "y": [
+      -0.7,
+      1.2
+     ],
+     "label": "power: resistor (never negative) and inductor or capacitor (mean zero)",
+     "say": "Instantaneous power. The resistor's curve stays above zero and averages one half. The inductor's or capacitor's curve is positive for a quarter cycle and negative for the next, so its average is zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; 1/x",
+     "x": [
+      0.05,
+      4
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "inductive reactance (line) and capacitive reactance (hyperbola)",
+     "say": "Reactance against frequency. The inductor's reactance is a straight line through the origin, the capacitor's a hyperbola falling towards zero. They cross at one frequency, which becomes the resonant frequency."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "X_L=\\omega L=2\\pi fL",
+      "X_C=\\dfrac{1}{\\omega C}=\\dfrac{1}{2\\pi fC}",
+      "\\langle P\\rangle=I_{\\text{rms}}V_{\\text{rms}}\\cos\\phi"
+     ],
+     "say": "The two reactances, both in ohms: omega L for an inductor and one over omega C for a capacitor. The average power carries a factor cos phi, which is zero for a pure inductor or capacitor."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw the common current phasor $I$ horizontally",
+      "$V_R=IR$ along $I$",
+      "$V_C=IX_C$ straight down, $90^\\circ$ behind $I$",
+      "Add as vectors: $V=\\sqrt{V_R^2+V_C^2}$",
+      "$\\tan\\phi=X_C/R$, with the current leading"
+     ],
+     "say": "Phasors for a series resistor and capacitor: draw the shared current first, the resistor voltage along it, the capacitor voltage at right angles behind it, then add them like vectors by Pythagoras."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Inductor",
+      "items": [
+       "$X_L=\\omega L$, rises with $f$",
+       "Current lags $V$ by $\\pi/2$",
+       "Passes DC, blocks high $f$",
+       "Stores $\\tfrac12LI^2$, mean power zero"
+      ]
+     },
+     "right": {
+      "title": "Capacitor",
+      "items": [
+       "$X_C=1/\\omega C$, falls with $f$",
+       "Current leads $V$ by $\\pi/2$",
+       "Blocks DC, passes high $f$",
+       "Stores $\\tfrac12CV^2$, mean power zero"
+      ]
+     },
+     "say": "Compare the two. An inductor's reactance rises with frequency and its current lags; a capacitor's falls and its current leads. Each stores energy for a quarter cycle and returns it."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-19-2",
+   "title": "RLC series circuits, impedance, resonance, power factor and rectification",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "RLC circuits and resonance",
+     "sub": "Impedance, sharp peaks, power factor and rectifiers",
+     "say": "A resistor, an inductor and a capacitor in series share one current but not one phase. In this film we add their voltages, find resonance, count the power and finally turn AC into DC."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V=\\sqrt{V_R^2+(V_L-V_C)^2}",
+      "Z=\\dfrac{V}{I}=\\sqrt{R^2+(X_L-X_C)^2}",
+      "\\tan\\phi=\\dfrac{X_L-X_C}{R}"
+     ],
+     "say": "The resistor's voltage is in phase with the current, the inductor's leads it and the capacitor's lags it. The supply is their phasor sum, which gives the impedance and the phase angle."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; 1/x",
+     "x": [
+      0.1,
+      3
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "reactance against frequency: inductor line, capacitor curve",
+     "say": "Inductive reactance rises in a straight line with frequency, while capacitive reactance falls as one over the frequency. They cross at exactly one frequency, the resonant frequency, where the two reactances cancel."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(1+9*(x-1/x)^2); 1/sqrt(1+(x-1/x)^2)",
+     "x": [
+      0.2,
+      3
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 1",
+      "asymptote y=0.707"
+     ],
+     "label": "current over peak current against frequency ratio, Q = 3 and Q = 1",
+     "say": "The resonance curve: current over its peak value against frequency over the resonant frequency. With Q equal to three the peak is sharp, with Q equal to one it is broad. The line at 0.707 marks half power."
+    },
+    {
+     "kind": "graph",
+     "fn": "atan(3*(x-1/x))",
+     "x": [
+      0.2,
+      3
+     ],
+     "y": [
+      -1.6,
+      1.6
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "phase angle in radians against frequency ratio, Q = 3",
+     "say": "The phase angle swings from minus ninety degrees far below resonance, where the circuit is capacitive, through zero at resonance, towards plus ninety degrees far above it, where it is inductive."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\omega_0=\\dfrac{1}{\\sqrt{LC}}",
+      "Q=\\dfrac{\\omega_0L}{R}=\\dfrac{1}{R}\\sqrt{\\dfrac{L}{C}}",
+      "\\Delta\\omega=\\dfrac{R}{L}=\\dfrac{\\omega_0}{Q}",
+      "V_L=V_C=QV"
+     ],
+     "say": "The resonant frequency depends only on L and C, the bandwidth only on R and L. At resonance the inductor and the capacitor each carry Q times the supply voltage, in antiphase."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Below resonance",
+      "items": [
+       "$X_C>X_L$",
+       "Capacitive",
+       "Current leads, $\\phi<0$",
+       "Small current, large $X_C$"
+      ]
+     },
+     "right": {
+      "title": "Above resonance",
+      "items": [
+       "$X_L>X_C$",
+       "Inductive",
+       "Current lags, $\\phi>0$",
+       "Small current, large $X_L$"
+      ]
+     },
+     "say": "Below resonance the capacitor's reactance wins, so the circuit acts as a capacitor and the current leads. Above resonance the inductor wins and the current lags. Only at resonance are they in phase."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\langle P\\rangle=I_{\\text{rms}}V_{\\text{rms}}\\cos\\phi",
+      "=I_{\\text{rms}}^2R",
+      "\\cos\\phi=\\dfrac{R}{Z}"
+     ],
+     "say": "Only the part of the voltage in phase with the current does work on average. All the average power goes into the resistance, because the inductor and capacitor return every joule they store."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Load takes $P$, current lagging by $\\phi_1$",
+      "Reactive current $P\\tan\\phi_1/V$",
+      "Add $C$ in parallel: current $V\\omega C$ leading by $90^\\circ$",
+      "Choose $C=P\\tan\\phi_1/(\\omega V^2)$",
+      "Same power, smaller supply current, lower cable losses"
+     ],
+     "say": "Power factor correction in five steps. A capacitor in parallel draws a leading current that cancels the load's lagging reactive current, so the supply delivers the same power with less current."
+    },
+    {
+     "kind": "graph",
+     "fn": "(sin(x)+abs(sin(x)))/2",
+     "x": [
+      0,
+      12.57
+     ],
+     "y": [
+      -0.2,
+      1.1
+     ],
+     "label": "half-wave rectified output",
+     "say": "One diode passes only the positive half cycles. The output is a row of half sine waves with gaps between them, repeating at the supply frequency, with mean value V nought over pi."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(sin(x))",
+     "x": [
+      0,
+      12.57
+     ],
+     "y": [
+      -0.2,
+      1.1
+     ],
+     "label": "full-wave bridge rectified output",
+     "say": "A bridge of four diodes flips the negative half cycles over, so the load current always flows the same way. The output repeats at twice the supply frequency, with mean two V nought over pi."
+    },
+    {
+     "kind": "graph",
+     "fn": "abs(sin(x)); (1-0.08*(x-pi/2-pi*floor((x-pi/2)/pi))+abs(sin(x))+abs(1-0.08*(x-pi/2-pi*floor((x-pi/2)/pi))-abs(sin(x))))/2",
+     "x": [
+      0,
+      12.57
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "label": "full-wave output with a smoothing capacitor",
+     "say": "With a smoothing capacitor the output is charged to each peak, then decays slowly until the next rising peak catches it. The small sawtooth left is the ripple, about I over two f C."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "$Z=\\sqrt{R^2+(X_L-X_C)^2}$: add voltages as phasors",
+      "Resonance at $\\omega_0=1/\\sqrt{LC}$, with $Z=R$ and $V_C=QV$",
+      "$P=IV\\cos\\phi$; correct a lagging load with a parallel $C$",
+      "Ripple $\\approx I/(fC)$ half-wave, $I/(2fC)$ full-wave"
+     ],
+     "say": "To finish: add voltages as phasors, resonance makes the impedance equal to R and magnifies the reactive voltages by Q, power needs the power factor, and smoothing ripple shrinks with C."
+    }
+   ]
+  }
+ ]
+}

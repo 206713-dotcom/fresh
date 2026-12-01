@@ -1,0 +1,1964 @@
+{
+  "part": "ofm-3",
+  "films": [
+    {
+      "lecture": "ofm-20-1",
+      "title": "Simple harmonic motion",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Simple harmonic motion",
+          "sub": "Springs, pendulums and the equation a = −ω²x",
+          "say": "Whenever a restoring force grows in proportion to displacement, the motion is simple harmonic. In this film we solve its equation, follow its energy, and find the periods of springs and pendulums."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "a=-\\omega^2 x",
+            "x=A\\sin(\\omega t+\\phi)",
+            "v=A\\omega\\cos(\\omega t+\\phi)",
+            "T=\\dfrac{2\\pi}{\\omega}"
+          ],
+          "say": "The defining equation says acceleration is proportional to displacement and points back to equilibrium. A sine function of time solves it, and the period is two pi over omega, whatever the amplitude."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(x); cos(x); -sin(x)",
+          "x": [
+            0,
+            12.57
+          ],
+          "y": [
+            -1.5,
+            1.5
+          ],
+          "label": "x, v and a against t, with A = 1 and ω = 1",
+          "say": "Displacement, velocity and acceleration against time. Velocity peaks a quarter cycle before displacement, and acceleration is always the mirror image of displacement, in antiphase with it."
+        },
+        {
+          "kind": "param",
+          "x": "cos(t)",
+          "y": "sin(t)",
+          "t": [
+            0,
+            6.283
+          ],
+          "say": "A point moving steadily round a circle of radius A. Its shadow on the horizontal diameter moves in simple harmonic motion, and the circle's angular speed is exactly omega."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "x^2=A^2\\sin^2(\\omega t+\\phi)",
+            "\\dfrac{v^2}{\\omega^2}=A^2\\cos^2(\\omega t+\\phi)",
+            "x^2+\\dfrac{v^2}{\\omega^2}=A^2",
+            "v=\\pm\\,\\omega\\sqrt{A^2-x^2}"
+          ],
+          "say": "Square the displacement and the velocity over omega, then add them. The sines and cosines combine to one, giving the speed at any displacement: omega times the root of A squared minus x squared."
+        },
+        {
+          "kind": "graph",
+          "fn": "0.5*x^2; 0.5*(1-x^2); 0.5",
+          "x": [
+            -1,
+            1
+          ],
+          "y": [
+            0,
+            0.6
+          ],
+          "label": "U, K and E against x, with m, ω and A equal to 1",
+          "say": "Potential energy is an upward parabola, kinetic energy a downward one, and their sum is the flat line of total energy. Each energy is largest exactly where the other is zero."
+        },
+        {
+          "kind": "graph",
+          "fn": "0.5*sin(x)^2; 0.5*cos(x)^2",
+          "x": [
+            0,
+            6.283
+          ],
+          "y": [
+            0,
+            0.6
+          ],
+          "label": "U and K against t over one period",
+          "say": "Against time, the two energies swap back and forth twice in every period of the motion. So energy oscillates at twice the frequency, and each averages half the total."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Horizontal spring",
+            "items": [
+              "net force −kx",
+              "equilibrium at natural length",
+              "T = 2π√(m/k)"
+            ]
+          },
+          "right": {
+            "title": "Vertical spring",
+            "items": [
+              "net force mg − k(e + x) = −kx",
+              "equilibrium stretched by e = mg/k",
+              "T = 2π√(m/k) = 2π√(e/g)"
+            ]
+          },
+          "say": "Hanging the spring vertically moves the equilibrium down by mg over k, but the weight cancels against that extra stretch. The equation of motion and the period are unchanged."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "mL\\ddot\\theta=-mg\\sin\\theta",
+            "\\sin\\theta\\approx\\theta",
+            "\\ddot\\theta=-\\dfrac{g}{L}\\,\\theta",
+            "T=2\\pi\\sqrt{L/g}"
+          ],
+          "say": "For a pendulum, only the component of weight along the arc restores it. For small angles sine theta is close to theta, which gives simple harmonic motion with period two pi root L over g."
+        },
+        {
+          "kind": "graph",
+          "fn": "1 + x^2/16 + 11*x^4/3072; 1",
+          "x": [
+            0,
+            1.6
+          ],
+          "y": [
+            0.95,
+            1.25
+          ],
+          "label": "T/T₀ against amplitude θ₀ in radians",
+          "say": "The real pendulum period grows slowly with amplitude. At ten degrees, about zero point one seven radians, it is only about zero point two percent longer, so the small angle formula is excellent."
+        },
+        {
+          "kind": "graph",
+          "fn": "1/x^2 - 2/x; -1 + (x-1)^2",
+          "x": [
+            0.4,
+            3
+          ],
+          "y": [
+            -1.2,
+            1
+          ],
+          "show": [
+            "point 1"
+          ],
+          "label": "U(x) = 1/x² − 2/x and its parabola at the minimum",
+          "say": "Near the bottom of any smooth potential well, the curve looks like a parabola. That is why small oscillations are almost always simple harmonic, with omega squared equal to U double dash over m."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Find the equilibrium position",
+            "Displace the body by a small x",
+            "Write the net force as −(constant)·x",
+            "Divide by the mass: a = −ω²x",
+            "Read off ω and T = 2π/ω"
+          ],
+          "say": "To show a motion is simple harmonic in an exam: find equilibrium, displace slightly, write the net force as minus a constant times x, divide by the mass, and read off omega."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "a = −ω²x defines SHM",
+            "v = ±ω√(A² − x²)",
+            "E = ½mω²A², shared between K and U",
+            "Spring T = 2π√(m/k); pendulum T = 2π√(L/g)"
+          ],
+          "say": "To summarise: SHM means a equals minus omega squared x, speed depends on position through one formula, energy goes as amplitude squared, and two period formulas cover springs and pendulums."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-20-2",
+      "title": "Damped and forced oscillations",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Damping and resonance",
+          "sub": "Oscillators that lose energy, and oscillators that are pushed",
+          "say": "Real oscillators lose energy and slowly stop. Pushed periodically, they settle into the rhythm of the push, and near their natural frequency the response can grow very large. That is resonance."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "m\\ddot x+b\\dot x+kx=0",
+            "\\ddot x+2\\gamma\\dot x+\\omega_0^2x=0",
+            "x=A_0e^{-\\gamma t}\\cos(\\omega' t+\\phi)",
+            "\\omega'=\\sqrt{\\omega_0^2-\\gamma^2}"
+          ],
+          "say": "A damping force minus b v adds a velocity term to the spring equation. With gamma equal to b over two m, light damping gives a cosine inside a decaying exponential, at a slightly lower frequency."
+        },
+        {
+          "kind": "graph",
+          "fn": "exp(-0.15*x)*cos(2*x); exp(-0.15*x); -exp(-0.15*x)",
+          "x": [
+            0,
+            25
+          ],
+          "y": [
+            -1.1,
+            1.1
+          ],
+          "label": "x = e^(−0.15t) cos 2t with its envelopes",
+          "say": "A lightly damped oscillation. The curve stays inside the two exponential envelopes, and each peak is the same fraction of the one before: the amplitude falls by equal factors, not equal amounts."
+        },
+        {
+          "kind": "graph",
+          "fn": "exp(-0.2*x)*(cos(0.9798*x)+0.2041*sin(0.9798*x)); (1+x)*exp(-x); 1.0303*exp(-0.1716*x)-0.0303*exp(-5.828*x)",
+          "x": [
+            0,
+            15
+          ],
+          "y": [
+            -0.6,
+            1.05
+          ],
+          "label": "released from rest at x = 1, ω₀ = 1: light, critical and heavy damping",
+          "say": "Three oscillators released from rest. Light damping overshoots and oscillates. Critical damping returns smoothly and fastest without overshoot. Heavy damping creeps back slowly, which is why it is not used for car suspensions."
+        },
+        {
+          "kind": "graph",
+          "fn": "exp(-0.15*x); exp(-0.3*x)",
+          "x": [
+            0,
+            20
+          ],
+          "y": [
+            0,
+            1.05
+          ],
+          "label": "amplitude e^(−γt) and energy e^(−2γt), γ = 0.15",
+          "say": "Amplitude decays as e to the minus gamma t, but energy goes as amplitude squared, so it decays twice as fast. Its time constant is one over two gamma, which equals m over b."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "Q=\\dfrac{\\omega_0}{2\\gamma}=\\dfrac{\\sqrt{km}}{b}",
+            "\\dfrac{\\Delta E}{E}\\approx\\dfrac{2\\pi}{Q}\\ \\text{per cycle}",
+            "\\Lambda=\\ln\\dfrac{A_n}{A_{n+1}}\\approx\\dfrac{\\pi}{Q}"
+          ],
+          "say": "The quality factor Q is omega nought over two gamma. A lightly damped oscillator loses a fraction two pi over Q of its energy each cycle, and the logarithm of successive peak ratios is pi over Q."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "m\\ddot x+b\\dot x+kx=F_0\\cos\\omega t",
+            "x=A\\cos(\\omega t-\\delta)",
+            "A=\\dfrac{F_0/m}{\\sqrt{(\\omega_0^2-\\omega^2)^2+(2\\gamma\\omega)^2}}",
+            "\\tan\\delta=\\dfrac{2\\gamma\\omega}{\\omega_0^2-\\omega^2}"
+          ],
+          "say": "Add a sinusoidal driving force. After the transient dies, the mass oscillates at the driving frequency, with an amplitude and a phase lag that both depend on how close omega is to omega nought."
+        },
+        {
+          "kind": "graph",
+          "fn": "1/sqrt((1-x^2)^2+(x/1)^2); 1/sqrt((1-x^2)^2+(x/3)^2); 1/sqrt((1-x^2)^2+(x/10)^2)",
+          "x": [
+            0,
+            2.5
+          ],
+          "y": [
+            0,
+            11
+          ],
+          "label": "A/(F₀/k) against ω/ω₀ for Q = 1, 3 and 10",
+          "say": "Amplitude against driving frequency for three values of Q. Every curve starts at the static stretch. The peak height is about Q, and stronger damping makes the peak lower, broader and slightly lower in frequency."
+        },
+        {
+          "kind": "graph",
+          "fn": "pi/2-atan((1-x^2)*1/x); pi/2-atan((1-x^2)*3/x); pi/2-atan((1-x^2)*10/x)",
+          "x": [
+            0.02,
+            3
+          ],
+          "y": [
+            0,
+            3.3
+          ],
+          "label": "phase lag δ against ω/ω₀ for Q = 1, 3 and 10",
+          "say": "The phase lag rises from zero at low frequency, through a quarter cycle exactly at resonance, to pi at high frequency. The higher the Q, the more suddenly the lag switches near omega nought."
+        },
+        {
+          "kind": "graph",
+          "fn": "(x/5)^2/((1-x^2)^2+(x/5)^2); 0.5",
+          "x": [
+            0.4,
+            1.6
+          ],
+          "y": [
+            0,
+            1.05
+          ],
+          "label": "absorbed power P/P_max for Q = 5, with the half-power line",
+          "say": "The absorbed power peaks exactly at the natural frequency. It crosses the half-power line at two frequencies separated by exactly two gamma, so Q is also omega nought divided by this bandwidth."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Shorter pendulum (ω < ω₀)",
+            "items": [
+              "small amplitude",
+              "nearly in phase with driver",
+              "spring-like response"
+            ]
+          },
+          "right": {
+            "title": "Longer pendulum (ω > ω₀)",
+            "items": [
+              "small amplitude",
+              "nearly in antiphase with driver",
+              "inertia-dominated response"
+            ]
+          },
+          "say": "In Barton's pendulums, the pendulum matching the driver's length resonates and lags by a quarter cycle. Shorter ones follow the driver nearly in phase, while longer ones swing nearly opposite to it."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Car dampers: close to critical damping",
+            "Footbridges: dampers lower Q",
+            "Radio tuning: LC resonance, high Q for selectivity",
+            "Quartz watch: very high Q at 32 768 Hz"
+          ],
+          "say": "Resonance in practice: car dampers sit near critical damping, footbridges get dampers to lower Q, radios select stations with a sharp LC resonance, and quartz crystals keep time with very high Q."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-21-1",
+      "title": "Wave motion",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Wave motion",
+          "sub": "Progressive waves, superposition and stationary waves",
+          "say": "A wave is a pattern of oscillation that travels while the medium stays where it is. We describe progressive waves, derive their speed on a string, and see what happens when waves overlap."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Transverse",
+            "items": [
+              "particles oscillate perpendicular to travel",
+              "waves on strings, light",
+              "can be polarised"
+            ]
+          },
+          "right": {
+            "title": "Longitudinal",
+            "items": [
+              "particles oscillate along the direction of travel",
+              "sound in gases",
+              "compressions and rarefactions",
+              "cannot be polarised"
+            ]
+          },
+          "say": "In a transverse wave the particles move at right angles to the direction of travel, so it can be polarised. In a longitudinal wave they move along it, forming compressions and rarefactions."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(x); sin(x-1)",
+          "x": [
+            0,
+            12.57
+          ],
+          "y": [
+            -1.5,
+            1.5
+          ],
+          "label": "snapshots y = sin x and, a moment later, y = sin(x − 1)",
+          "say": "Two snapshots of a wave moving towards positive x. The whole shape has slid one unit to the right, but each point of the string has only moved up or down."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "y=A\\sin(\\omega t-kx)",
+            "k=\\dfrac{2\\pi}{\\lambda},\\quad \\omega=2\\pi f",
+            "v=\\dfrac{\\omega}{k}=f\\lambda",
+            "\\Delta\\phi=\\dfrac{2\\pi}{\\lambda}\\,\\Delta x"
+          ],
+          "say": "The sinusoidal progressive wave. The wavenumber k is two pi over lambda, the speed is omega over k, which equals f lambda, and a distance delta x along the wave means a phase lag of k delta x."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\mu\\,dx\\,\\dfrac{\\partial^2y}{\\partial t^2}=T\\dfrac{\\partial^2y}{\\partial x^2}\\,dx",
+            "\\dfrac{\\partial^2y}{\\partial x^2}=\\dfrac{1}{v^2}\\dfrac{\\partial^2y}{\\partial t^2}",
+            "v=\\sqrt{T/\\mu}"
+          ],
+          "say": "For a small piece of string, the difference in the sideways pull of the tension at its two ends accelerates its mass. This gives the wave equation, with wave speed root T over mu."
+        },
+        {
+          "kind": "graph",
+          "fn": "1/x^2; 1/x",
+          "x": [
+            0.5,
+            5
+          ],
+          "y": [
+            0,
+            4
+          ],
+          "label": "intensity ∝ 1/r² and amplitude ∝ 1/r for a point source",
+          "say": "From a point source, the power spreads over spheres of area four pi r squared. Intensity falls as one over r squared, and amplitude, its square root, falls only as one over r."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(x); sin(x+2.094); sin(x)+sin(x+2.094)",
+          "x": [
+            0,
+            12.57
+          ],
+          "y": [
+            -2.1,
+            2.1
+          ],
+          "label": "two equal waves with phase difference 2π/3 and their sum",
+          "say": "Superposition: at every instant the displacements simply add. Two equal waves a third of a cycle apart give a resultant of the same frequency, whose amplitude here equals that of either wave."
+        },
+        {
+          "kind": "graph",
+          "fn": "2*abs(cos(x/2))",
+          "x": [
+            0,
+            12.57
+          ],
+          "y": [
+            0,
+            2.2
+          ],
+          "label": "resultant amplitude 2A|cos(φ/2)| against phase difference φ, A = 1",
+          "say": "The resultant amplitude against phase difference. It is two A when the waves are in phase, zero when they are in antiphase, which is what gives fixed loud and quiet places in interference."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "y_1=A\\sin(kx-\\omega t),\\quad y_2=A\\sin(kx+\\omega t)",
+            "y=y_1+y_2=2A\\sin kx\\,\\cos\\omega t",
+            "\\text{nodes: } x=0,\\ \\tfrac{\\lambda}{2},\\ \\lambda,\\ \\dots"
+          ],
+          "say": "Add two identical waves travelling in opposite directions. Position and time separate: every point oscillates in step, with an amplitude two A sine kx, which is zero at nodes half a wavelength apart."
+        },
+        {
+          "kind": "graph",
+          "fn": "2*sin(x); -2*sin(x); 2*sin(x)*cos(1); 2*sin(x)*cos(2)",
+          "x": [
+            0,
+            9.42
+          ],
+          "y": [
+            -2.2,
+            2.2
+          ],
+          "label": "a stationary wave 2 sin x cos t at t = 0, 1, 2 and π",
+          "say": "Snapshots of a stationary wave. The nodes never move; the loops grow and shrink in place. All points in one loop move together, and neighbouring loops move in opposite directions."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Progressive",
+            "items": [
+              "energy carried along",
+              "same amplitude everywhere",
+              "phase changes steadily with x"
+            ]
+          },
+          "right": {
+            "title": "Stationary",
+            "items": [
+              "no net energy transfer",
+              "amplitude 0 at nodes, 2A at antinodes",
+              "in phase within a loop, antiphase across a node"
+            ]
+          },
+          "say": "Progressive waves carry energy, with equal amplitude everywhere and a steadily changing phase. Stationary waves trap their energy between nodes, with amplitude varying from point to point and loops in antiphase."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "y = A sin(ωt − kx) moves towards +x at v = ω/k",
+            "on a string v = √(T/μ)",
+            "I ∝ A², and I = P/4πr² for a point source",
+            "stationary wave: nodes λ/2 apart"
+          ],
+          "say": "To summarise: the sign in the phase gives the direction, the medium fixes the speed, intensity goes as amplitude squared and falls as inverse square, and stationary-wave nodes are half a wavelength apart."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-22-1",
+      "title": "Sound waves",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Sound waves",
+          "sub": "Speed, strings and pipes, beats and the Doppler effect",
+          "say": "Sound is a longitudinal pressure wave. In this film we find its speed, fit it into strings and pipes, hear two notes beat, and see how motion shifts the frequency we hear."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "v=\\sqrt{\\dfrac{K}{\\rho}}",
+            "K=\\gamma p\\ \\text{(adiabatic)}",
+            "v=\\sqrt{\\dfrac{\\gamma p}{\\rho}}=\\sqrt{\\dfrac{\\gamma RT}{M}}"
+          ],
+          "say": "The speed of sound is the square root of stiffness over density. Compressions are too quick for heat to flow, so the stiffness is gamma times pressure, giving root gamma R T over M for a gas."
+        },
+        {
+          "kind": "graph",
+          "fn": "sqrt(1.4*8.31*x/0.029)",
+          "x": [
+            200,
+            400
+          ],
+          "y": [
+            250,
+            420
+          ],
+          "show": [
+            "point 273"
+          ],
+          "label": "speed of sound in air (m s⁻¹) against T (K)",
+          "say": "For air, with gamma one point four and molar mass twenty nine grams per mole, the speed grows as the square root of absolute temperature, about three hundred and thirty one metres per second at zero Celsius."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(pi*x); sin(2*pi*x); sin(3*pi*x)",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            -1.2,
+            1.2
+          ],
+          "label": "first three modes of a string fixed at both ends",
+          "say": "A string fixed at both ends must have a node at each end, so it holds one, two or three half wavelengths. The frequencies are whole-number multiples of v over two L."
+        },
+        {
+          "kind": "graph",
+          "fn": "cos(pi*x/2); cos(3*pi*x/2)",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            -1.2,
+            1.2
+          ],
+          "label": "closed pipe: displacement in the first two modes (open end at x = 0)",
+          "say": "In a pipe closed at one end, air cannot move at the closed end, a node, but moves most at the open end, an antinode. Only a quarter wavelength, three quarters, and so on, fit."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Open at both ends",
+            "items": [
+              "antinodes at both ends",
+              "L = nλ/2",
+              "fₙ = nv/2L, all harmonics"
+            ]
+          },
+          "right": {
+            "title": "Closed at one end",
+            "items": [
+              "node at the closed end",
+              "L = (2n − 1)λ/4",
+              "odd harmonics only"
+            ]
+          },
+          "say": "An open pipe sounds every harmonic of v over two L. A closed pipe of the same length has a fundamental an octave lower, v over four L, and only its odd multiples."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "y=a\\cos 2\\pi f_1t+a\\cos 2\\pi f_2t",
+            "=2a\\cos\\!\\left(2\\pi\\,\\tfrac{f_1-f_2}{2}\\,t\\right)\\cos\\!\\left(2\\pi\\,\\tfrac{f_1+f_2}{2}\\,t\\right)",
+            "f_{\\text{beat}}=|f_1-f_2|"
+          ],
+          "say": "Adding two notes of nearly equal frequency gives a tone at the average frequency inside a slowly varying envelope. Loudness peaks twice per envelope cycle, so the beat frequency is the difference."
+        },
+        {
+          "kind": "graph",
+          "fn": "cos(10*x)+cos(11*x); 2*abs(cos(0.5*x)); -2*abs(cos(0.5*x))",
+          "x": [
+            0,
+            12.57
+          ],
+          "y": [
+            -2.5,
+            2.5
+          ],
+          "label": "two tones of angular frequency 10 and 11, with their envelope",
+          "say": "Two tones with angular frequencies ten and eleven. The sum swells and fades, and the envelope returns to full height every two pi, the period of the difference frequency."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "f'=f\\,\\dfrac{v+u_o}{v-u_s}",
+            "\\text{source approaching: wavelength shortened}",
+            "\\text{observer approaching: meets crests faster}"
+          ],
+          "say": "The Doppler formula. A moving source squeezes the wavelength in front of it, while a moving observer meets crests more often. Speeds are positive when source and observer move towards each other."
+        },
+        {
+          "kind": "graph",
+          "fn": "1/(1-x); 1/(1+x)",
+          "x": [
+            0,
+            0.8
+          ],
+          "y": [
+            0,
+            5.5
+          ],
+          "label": "f′/f against u_s/v for an approaching and a receding source",
+          "say": "For a source moving towards a still observer, the ratio rises steeply towards infinity as the source speed nears the speed of sound. A receding source gives a gentle fall below one."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Write f′ = f(v ± u_o)/(v ∓ u_s)",
+            "Decide: does each motion bring them closer?",
+            "Closer means the frequency rises",
+            "Choose signs to make it rise or fall",
+            "For an echo, treat the reflector as observer, then as source"
+          ],
+          "say": "To get the Doppler signs right, ask whether each motion brings source and observer closer. If it does, the frequency must rise. For an echo, apply the formula twice, with the reflector in the middle."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "v = √(γRT/M) in a gas",
+            "String and open pipe: fₙ = nv/2L",
+            "Closed pipe: odd harmonics of v/4L",
+            "f_beat = |f₁ − f₂|",
+            "f′ = f(v + u_o)/(v − u_s)"
+          ],
+          "say": "To summarise: the speed of sound depends on temperature, strings and pipes select standing-wave frequencies, beats count the frequency difference, and the Doppler formula handles moving sources and observers."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-23-1",
+      "title": "Geometrical optics",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Geometrical optics",
+          "sub": "Mirrors, refraction, lenses and instruments",
+          "say": "Light as rays: straight lines that reflect from mirrors and bend at boundaries. In this film we build mirrors, lenses, fibres and telescopes from two simple laws and one sign convention."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Reflection: r = i, angles from the normal",
+            "Refraction: n₁ sin θ₁ = n₂ sin θ₂",
+            "n = c/v; frequency unchanged, wavelength λ/n",
+            "Paraxial rays: close to the axis, small angles"
+          ],
+          "say": "The two laws. Reflection keeps the angle, refraction obeys Snell's law, and both measure angles from the normal. The refractive index is the ratio of the speed in vacuum to the speed in the medium."
+        },
+        {
+          "kind": "graph",
+          "fn": "asin(sin(x)/1.5); x",
+          "x": [
+            0,
+            1.571
+          ],
+          "y": [
+            0,
+            1.6
+          ],
+          "label": "angle of refraction against angle of incidence (radians), air into glass n = 1.5",
+          "say": "Going from air into glass, the refracted angle, the lower curve, is always smaller than the incident angle, the straight line. Even at grazing incidence it only reaches about forty two degrees."
+        },
+        {
+          "kind": "graph",
+          "fn": "asin(1.5*sin(x)); x",
+          "x": [
+            0,
+            1.2
+          ],
+          "y": [
+            0,
+            1.6
+          ],
+          "show": [
+            "asymptote x=0.7297"
+          ],
+          "label": "glass into air: refraction angle against incidence (radians)",
+          "say": "Reverse the direction and the refracted angle grows faster than the incident one. At the critical angle, the dashed line near forty two degrees, it reaches ninety degrees and beyond that every ray is totally reflected."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\text{real is positive: } u,v>0 \\text{ for real}, \\; <0 \\text{ for virtual}",
+            "f>0:\\ \\text{concave mirror, converging lens}",
+            "\\frac1u+\\frac1v=\\frac1f",
+            "m=\\frac{|v|}{u}"
+          ],
+          "say": "The real is positive convention. Real objects and images have positive distances, virtual ones negative. Converging devices have positive focal length, and one formula then covers every mirror and every thin lens."
+        },
+        {
+          "kind": "graph",
+          "fn": "10*x/(x-10)",
+          "x": [
+            0,
+            40
+          ],
+          "y": [
+            -40,
+            40
+          ],
+          "show": [
+            "asymptote x=10",
+            "asymptote y=10",
+            "point 20"
+          ],
+          "label": "image distance v against object distance u, converging lens f = 10 cm",
+          "say": "Image distance against object distance for a converging lens of focal length ten. Outside the focus the image is real; it rushes to infinity as the object nears the focus, and inside it v turns negative and virtual."
+        },
+        {
+          "kind": "graph",
+          "fn": "abs(10/(x-10))",
+          "x": [
+            0,
+            40
+          ],
+          "y": [
+            0,
+            5
+          ],
+          "show": [
+            "asymptote x=10",
+            "point 20"
+          ],
+          "label": "size of magnification against u, f = 10 cm",
+          "say": "The size of the magnification for the same lens. It equals one at twice the focal length, falls towards zero for distant objects, and blows up near the focus, the magnifying glass region."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\frac{n_1}{u}+\\frac{n_2}{v}=\\frac{n_2-n_1}{R}",
+            "\\text{surface 1: } \\frac1u+\\frac{n}{v_1}=\\frac{n-1}{R_1}",
+            "\\text{surface 2: } -\\frac{n}{v_1}+\\frac1v=\\frac{n-1}{R_2}",
+            "\\frac1f=(n-1)\\left(\\frac1{R_1}+\\frac1{R_2}\\right)"
+          ],
+          "say": "The lensmaker's equation. Refraction at one curved surface gives the first line. Apply it to both faces, treating the first image as a virtual object for the second face, and add: the intermediate image cancels."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Two lenses in contact",
+            "items": [
+              "powers add",
+              "1/F = 1/f₁ + 1/f₂",
+              "+20 cm with −30 cm gives +60 cm"
+            ]
+          },
+          "right": {
+            "title": "Two lenses apart",
+            "items": [
+              "first image is the second object",
+              "u₂ = s − v₁",
+              "u₂ < 0: a virtual object"
+            ]
+          },
+          "say": "Two lenses. In contact, their powers simply add. Separated, the image from the first lens becomes the object for the second, and if it lies beyond the second lens it is a virtual object with negative distance."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Objective forms a real image in its focal plane",
+            "Image height h = f_o α",
+            "Eyepiece focal plane at the same place",
+            "Rays leave parallel at β = h/f_e",
+            "M = β/α = f_o/f_e, length f_o + f_e"
+          ],
+          "say": "The astronomical telescope in normal adjustment. The objective forms an image in its focal plane, which is also the eyepiece's focal plane, so the final image is at infinity and the magnification is f o over f e."
+        },
+        {
+          "kind": "graph",
+          "fn": "sqrt(1+x^2) + 1.5*sqrt(1+(2-x)^2)",
+          "x": [
+            0,
+            2
+          ],
+          "y": [
+            3.3,
+            4.4
+          ],
+          "show": [
+            "point 1.363"
+          ],
+          "label": "travel time t(x) across a boundary, n₂/n₁ = 1.5",
+          "say": "Fermat's principle. The travel time from air to glass depends on where the ray crosses the boundary. At the minimum the sines of the two angles are in the ratio one point five: Snell's law."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "n=\\frac{\\sin\\frac{A+\\delta_m}{2}}{\\sin\\frac A2}",
+            "\\delta\\approx(n-1)A \\text{ for a thin prism}",
+            "f_{\\text{ball}}=\\frac{nR}{2(n-1)}"
+          ],
+          "say": "Two olympiad tools. A prism at minimum deviation passes light symmetrically and gives the refractive index precisely. A glass ball is a thick lens whose focal length, measured from its centre, is n R over two n minus one."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Angles from the normal; f = r/2",
+            "Apparent depth d/n; sin c = n₂/n₁",
+            "1/u + 1/v = 1/f with real positive",
+            "Telescope M = f_o/f_e; magnifier D/f or 1 + D/f"
+          ],
+          "say": "To summarise: measure angles from the normal, use apparent depth and the critical angle for flat boundaries, one lens formula with one sign convention, and angular magnification for instruments."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-24-1",
+      "title": "Interference of light",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Wave optics I",
+          "sub": "Huygens, Young's slits and thin films",
+          "say": "When two coherent light waves overlap they make bright and dark fringes. In this film we derive the double-slit pattern, shift it with a thin plate, and explain soap films, coatings, wedges and Newton's rings."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Wavefront AB meets the boundary at A first",
+            "B travels BC = v₁t in medium 1",
+            "Wavelet from A grows to AD = v₂t in medium 2",
+            "New wavefront is the tangent CD",
+            "sin θ₁ / sin θ₂ = v₁/v₂ = n₂/n₁"
+          ],
+          "say": "Huygens' construction for refraction. While one end of the wavefront still travels in air, the other end's wavelet grows more slowly in glass. The tangent gives the new wavefront, and the geometry gives Snell's law."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\Delta=d\\sin\\theta",
+            "\\text{bright: } d\\sin\\theta=m\\lambda,\\quad \\text{dark: } d\\sin\\theta=(m+\\tfrac12)\\lambda",
+            "\\sin\\theta\\approx\\frac yD",
+            "\\Delta y=\\frac{\\lambda D}{d}"
+          ],
+          "say": "Young's double slit. With the screen far away the two rays are nearly parallel and differ in length by d sine theta. Bright fringes need whole wavelengths; for small angles they are spaced lambda D over d."
+        },
+        {
+          "kind": "graph",
+          "fn": "4*cos(x)^2; 2",
+          "x": [
+            -10,
+            10
+          ],
+          "y": [
+            0,
+            4.5
+          ],
+          "label": "I/I₀ against phase φ/2 = π d sinθ / λ, equal slits",
+          "say": "The intensity on the screen. Amplitudes add, so the bright fringes reach four times the intensity of one slit and the dark fringes fall to zero. The flat line at two shows the average: energy is only redistributed."
+        },
+        {
+          "kind": "graph",
+          "fn": "5 + 4*cos(2*x); 4*cos(x)^2",
+          "x": [
+            -6,
+            6
+          ],
+          "y": [
+            0,
+            9.5
+          ],
+          "label": "intensities 4I₀ and I₀ from the two slits, compared with equal slits",
+          "say": "If one slit gives four times the intensity of the other, the amplitudes are two to one. The fringes now swing between nine and one, so the dark fringes are no longer black and the contrast drops."
+        },
+        {
+          "kind": "graph",
+          "fn": "cos(1.4*x)^2; cos(0.8*x)^2",
+          "x": [
+            -6,
+            6
+          ],
+          "y": [
+            0,
+            1.2
+          ],
+          "label": "fringes for violet (narrow) and red (wide) light",
+          "say": "With white light every colour has its bright fringe at the centre, so the central fringe is white. Violet fringes are narrower than red ones, so further out the colours separate and finally blur together."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\text{optical path in the plate: } nt",
+            "\\text{extra path: } (n-1)t",
+            "\\text{shift}=\\frac{(n-1)tD}{d}",
+            "N=\\frac{(n-1)t}{\\lambda}\\ \\text{fringes, towards the covered slit}"
+          ],
+          "say": "A thin plate over one slit adds optical path n minus one times t. The central fringe moves towards the covered slit, by n minus one t over lambda fringes, while the fringe spacing stays the same."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Reflection from a denser medium",
+            "items": [
+              "phase change π",
+              "like an extra λ/2 of path",
+              "air to glass, air to soap film"
+            ]
+          },
+          "right": {
+            "title": "Reflection from a less dense medium",
+            "items": [
+              "no phase change",
+              "film to air, glass to air",
+              "transmission never changes phase"
+            ]
+          },
+          "say": "The key rule for thin films. Reflection from a medium of higher refractive index adds a phase change of pi, worth half a wavelength. Reflection from a lower index, and transmission, add nothing."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(2*pi*1.33*x/550)^2",
+          "x": [
+            0,
+            600
+          ],
+          "y": [
+            0,
+            1.2
+          ],
+          "label": "relative reflected intensity of 550 nm light against soap-film thickness t in nm",
+          "say": "Reflection of green light from a soap film against its thickness. The thinnest film reflects nothing, which is why a draining film turns black. The first peak is a quarter wavelength in the film, about one hundred nanometres."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "2n_ct=\\tfrac12\\lambda",
+            "t=\\frac{\\lambda}{4n_c}",
+            "n_c=\\sqrt{n_g}\\ \\text{for complete cancellation}"
+          ],
+          "say": "An anti-reflection coating has a phase change of pi at both surfaces, so the two reflections cancel when the coating is a quarter wavelength thick. Equal amplitudes need an index equal to the square root of the glass index."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(pi*x^2)^2",
+          "x": [
+            0,
+            3
+          ],
+          "y": [
+            0,
+            1.2
+          ],
+          "label": "Newton's rings: reflected intensity against r in units of √(λR)",
+          "say": "Newton's rings. The air gap grows as r squared over two R, so the dark rings fall at the square roots of whole numbers. The centre is dark and the rings crowd together further out."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "t=\\alpha x",
+            "\\Delta x=\\frac{\\lambda}{2\\alpha}",
+            "r_m=\\sqrt{m\\lambda R}",
+            "\\text{liquid of index } n:\\ r_m=\\sqrt{m\\lambda R/n}"
+          ],
+          "say": "Fringes of equal thickness. An air wedge gives straight fringes spaced lambda over two alpha. A curved lens gives rings of radius root m lambda R, shrinking by root n when a liquid fills the gap."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Coherent: same frequency, constant phase difference",
+            "Δy = λD/d; I = 4I₀cos²(πd sinθ/λ)",
+            "A plate adds (n − 1)t of optical path",
+            "Count phase changes first, then write 2nt = mλ or (m + ½)λ"
+          ],
+          "say": "To summarise: interference needs coherent sources, the double slit gives fringes spaced lambda D over d, plates add optical path, and in every thin film decide the phase changes before writing the condition."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-24-2",
+      "title": "Diffraction, gratings and polarisation",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Diffraction and polarisation",
+          "sub": "Single slits, gratings, resolution and polarised light",
+          "say": "Light bends and spreads through narrow openings, and its vibrations can be lined up in one direction. In this film we see diffraction patterns, gratings, the limit of resolution and polarisation."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "a\\sin\\theta=m\\lambda\\quad(m=\\pm1,\\pm2,\\dots)",
+            "\\beta=\\dfrac{\\pi a\\sin\\theta}{\\lambda}",
+            "I=I_0\\left(\\dfrac{\\sin\\beta}{\\beta}\\right)^2"
+          ],
+          "say": "For a single slit of width a, dark fringes appear where a sine theta is a whole number of wavelengths. The intensity follows sine beta over beta, squared, with beta proportional to sine theta."
+        },
+        {
+          "kind": "graph",
+          "fn": "(sin(x)/x)^2",
+          "x": [
+            -10,
+            10
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "label": "single slit: I/I₀ against β",
+          "say": "The single-slit pattern. The central maximum runs from minus pi to pi, twice as wide as the side maxima, which are much fainter: the first is under five percent of the centre."
+        },
+        {
+          "kind": "graph",
+          "fn": "cos(x)^2*(sin(x/5)/(x/5))^2; (sin(x/5)/(x/5))^2",
+          "x": [
+            -18,
+            18
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "label": "double slit with d = 5a: fringes under the single-slit envelope",
+          "say": "Two slits whose spacing is five times their width. Sharp interference fringes sit under the single-slit envelope, and the fifth-order fringe falls on a diffraction zero, leaving nine bright fringes in the centre."
+        },
+        {
+          "kind": "graph",
+          "fn": "(sin(6*x)/(6*sin(x)))^2",
+          "x": [
+            -4,
+            4
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "label": "six slits: I/I_max against half the phase difference",
+          "say": "With six slits, the principal maxima stay where two slits put them, but they become much narrower, with weak subsidiary peaks between. With thousands of slits the maxima become sharp lines."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Double slit",
+            "items": [
+              "maxima at d sin θ = mλ",
+              "broad cos² fringes",
+              "many orders, closely spaced"
+            ]
+          },
+          "right": {
+            "title": "Grating",
+            "items": [
+              "same condition d sin θ = mλ",
+              "very sharp, bright lines",
+              "few orders, widely spread"
+            ]
+          },
+          "say": "A grating obeys the same condition as a double slit, but its lines are far sharper and brighter, and its tiny spacing spreads the few orders over large angles, ideal for measuring wavelengths."
+        },
+        {
+          "kind": "graph",
+          "fn": "(sin(x)/x)^2; (sin(x-3.14)/(x-3.14))^2",
+          "x": [
+            -8,
+            11
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "label": "two images just resolved: one peak on the other's first zero",
+          "say": "Two point sources seen through an aperture. They are just resolved when the central peak of one image falls on the first dark ring of the other: the Rayleigh criterion."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\theta_{\\min}=1.22\\,\\dfrac{\\lambda}{D}",
+            "\\text{eye: } \\theta_{\\min}=\\dfrac{1.22\\times550\\times10^{-9}}{4.0\\times10^{-3}}",
+            "=1.7\\times10^{-4}\\ \\text{rad}"
+          ],
+          "say": "For a circular aperture of diameter D, the smallest resolvable angle is one point two two lambda over D. A four millimetre pupil in green light resolves about one point seven times ten to the minus four radians."
+        },
+        {
+          "kind": "graph",
+          "fn": "cos(x)^2",
+          "x": [
+            0,
+            3.1416
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "show": [
+            "point 1.5708"
+          ],
+          "label": "Malus's law: I/I₁ against the angle between the axes (rad)",
+          "say": "Malus's law. Polarised light through an analyser keeps the fraction cos squared of the angle between their axes: all of it when aligned, none at a right angle."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(2*x)^2/8",
+          "x": [
+            0,
+            1.5708
+          ],
+          "y": [
+            0,
+            0.15
+          ],
+          "show": [
+            "point 0.7854"
+          ],
+          "label": "three polarisers: I/I₀ against the middle polariser's angle (rad)",
+          "say": "Crossed polarisers block everything, but a third one between them lets light through. With unpolarised light in, the output is an eighth of sine squared two theta, largest at forty five degrees."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\tan\\theta_B=\\dfrac{n_2}{n_1}",
+            "\\theta_B+\\theta_r=90^\\circ",
+            "\\text{water: }\\theta_B=\\tan^{-1}1.33=53.1^\\circ"
+          ],
+          "say": "At Brewster's angle the reflected and refracted rays are at right angles, and the reflected light is completely polarised. For water this happens at about fifty three degrees."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Single slit minima: a sin θ = mλ",
+            "Grating maxima: d sin θ = mλ, resolving power mN",
+            "Rayleigh: θ = 1.22λ/D",
+            "Malus: I = I₁cos²θ; unpolarised gives I₀/2",
+            "Brewster: tan θ_B = n₂/n₁"
+          ],
+          "say": "To summarise: slits set minima, gratings set sharp maxima, apertures limit resolution, polarisers obey Malus's law, and reflection at Brewster's angle polarises light completely."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-25-1",
+      "title": "The photoelectric effect and photons",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Light arrives in lumps",
+          "sub": "The photoelectric effect, photons and their momentum",
+          "say": "Ultraviolet light frees electrons from zinc at once, while bright red light frees none. In this film we see why light must come as photons of energy h f and momentum h over lambda."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Light falls on a clean metal emitter in a vacuum tube",
+            "Released electrons cross to the collector",
+            "A microammeter reads the photocurrent I",
+            "A variable supply sets the collector potential V",
+            "Make V negative until the current just stops: that is −V_s"
+          ],
+          "say": "The experiment: light on a metal emitter in an evacuated tube releases electrons, which cross to a collector. We measure the current while changing the collector's potential, down to the reverse voltage that stops it."
+        },
+        {
+          "kind": "graph",
+          "fn": "2*(1-exp(-3*(x+1)))*(1+sign(x+1))/2; (1-exp(-3*(x+1)))*(1+sign(x+1))/2",
+          "x": [
+            -2,
+            4
+          ],
+          "y": [
+            -0.2,
+            2.4
+          ],
+          "show": [
+            "point -1"
+          ],
+          "label": "photocurrent I against collector voltage V, two intensities, same frequency",
+          "say": "Two current–voltage curves for the same frequency. The brighter light gives twice the saturation current, yet both currents fall to zero at the same reverse voltage, the stopping potential."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Wave theory predicts",
+            "items": [
+              "any frequency works if bright enough",
+              "brighter light gives faster electrons",
+              "a delay while energy builds up"
+            ]
+          },
+          "right": {
+            "title": "Experiment shows",
+            "items": [
+              "nothing below a threshold frequency",
+              "K_max set by frequency alone",
+              "emission within a nanosecond"
+            ]
+          },
+          "say": "On the left, what a smooth wave predicts; on the right, what is observed. Every prediction about frequency, speed and timing fails, while only the rise of current with intensity survives."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "E_{\\text{photon}}=hf",
+            "hf=\\phi+K_{\\max}",
+            "eV_s=K_{\\max}",
+            "V_s=\\dfrac{h}{e}\\,f-\\dfrac{\\phi}{e}"
+          ],
+          "say": "Einstein's equation: one photon's energy pays the work function and the rest becomes kinetic energy. Since the stopping potential measures that energy, it is a straight-line function of frequency."
+        },
+        {
+          "kind": "graph",
+          "fn": "0.414*(x-5.5)*(1+sign(x-5.5))/2",
+          "x": [
+            0,
+            12
+          ],
+          "y": [
+            -0.5,
+            3
+          ],
+          "show": [
+            "point 5.5"
+          ],
+          "label": "K_max in eV against f in units of 10¹⁴ Hz, threshold 5.5 × 10¹⁴ Hz",
+          "say": "Maximum kinetic energy against frequency. Below the threshold at five point five times ten to the fourteen hertz nothing is emitted; above it, the energy rises in a straight line of gradient h."
+        },
+        {
+          "kind": "graph",
+          "fn": "0.414*x-2.28; 0.414*x-3.0",
+          "x": [
+            0,
+            12
+          ],
+          "y": [
+            -3.5,
+            2.5
+          ],
+          "label": "V_s in volts against f in 10¹⁴ Hz for two metals, φ = 2.28 eV and 3.0 eV",
+          "say": "Stopping potential against frequency for two metals, with the lines extended back. They are parallel, of gradient h over e, and cut the voltage axis at minus each work function in electronvolts."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "E^2=p^2c^2+m_0^2c^4,\\quad m_0=0",
+            "p=\\dfrac{E}{c}=\\dfrac{h}{\\lambda}",
+            "F_{\\text{absorbed}}=\\dfrac{P}{c},\\qquad F_{\\text{reflected}}=\\dfrac{2P}{c}"
+          ],
+          "say": "A photon has no rest mass, so its momentum is energy over c, which is h over lambda. A beam of power P absorbed gives force P over c; reflected straight back, twice that."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\vec p=\\vec{p}^{\\,\\prime}+\\vec p_e",
+            "pc+mc^2=p'c+E_e",
+            "mc(p-p')=pp'(1-\\cos\\theta)",
+            "\\lambda'-\\lambda=\\dfrac{h}{mc}(1-\\cos\\theta)"
+          ],
+          "say": "Compton scattering treated as a collision. Conserving momentum and relativistic energy between photon and electron leaves one clean result: the wavelength grows by h over m c times one minus cos theta."
+        },
+        {
+          "kind": "polar",
+          "r": "1-cos(t)",
+          "t": [
+            0,
+            6.283
+          ],
+          "say": "The Compton shift as a polar plot, in units of h over m c. It is zero straight ahead, one unit at ninety degrees, and reaches its maximum of two units for back-scattering."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "E = hf = hc/λ, about 1243/λ(nm) eV",
+            "hf = φ + K_max and eV_s = K_max",
+            "V_s against f: gradient h/e, intercept −φ/e",
+            "Intensity sets the number of electrons, frequency their energy",
+            "p = h/λ; pressure I/c absorbed, 2I/c reflected"
+          ],
+          "say": "To summarise: photon energy h f, Einstein's equation and the stopping potential, a straight-line graph of gradient h over e, intensity counting photons, and photon momentum giving radiation pressure."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-25-2",
+      "title": "Matter waves and uncertainty",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Particles that diffract",
+          "sub": "de Broglie waves, duality and the uncertainty principle",
+          "say": "If light waves behave like particles, perhaps particles behave like waves. In this film we compute electron wavelengths, see them diffract, and meet the uncertainty principle and the particle in a box."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\lambda=\\dfrac{h}{p}",
+            "eV=\\dfrac{p^2}{2m}\\;\\Rightarrow\\;p=\\sqrt{2meV}",
+            "\\lambda=\\dfrac{h}{\\sqrt{2meV}}\\approx\\dfrac{1.23\\text{ nm}}{\\sqrt{V}}"
+          ],
+          "say": "De Broglie's relation, lambda equals h over p. An electron accelerated through V gains kinetic energy e V, so its momentum is root two m e V, giving about one point two three nanometres over root V."
+        },
+        {
+          "kind": "graph",
+          "fn": "1.228/sqrt(x)",
+          "x": [
+            5,
+            200
+          ],
+          "y": [
+            0,
+            0.6
+          ],
+          "show": [
+            "point 54"
+          ],
+          "label": "electron wavelength λ in nm against accelerating voltage V in volts",
+          "say": "The electron's wavelength against accelerating voltage. It falls as one over root V. The marked point, fifty four volts, gives about zero point one seven nanometres, the Davisson and Germer value."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Accelerate electrons through a few kilovolts",
+            "Pass them through a thin polycrystalline graphite film",
+            "Crystals at the Bragg angle deflect electrons by 2θ",
+            "Cones of electrons meet the screen in rings",
+            "Raise the voltage: λ falls and the rings shrink"
+          ],
+          "say": "Electron diffraction in the laboratory. Fast electrons pass through graphite; tiny crystals at the Bragg angle deflect them into cones, seen as rings. Raising the voltage shortens the wavelength and shrinks the rings."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Particle behaviour",
+            "items": [
+              "photoelectric effect and Compton scattering",
+              "electrons arrive as single dots",
+              "definite energy hf and momentum h/λ"
+            ]
+          },
+          "right": {
+            "title": "Wave behaviour",
+            "items": [
+              "interference and diffraction of light",
+              "electron diffraction and two-slit fringes",
+              "wavelength λ = h/p"
+            ]
+          },
+          "say": "Light and electrons both show two faces. Some experiments reveal lumps with definite energy and momentum; others reveal interference. Neither picture alone is complete, and the wave gives the probability of arrival."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\Delta x\\,\\Delta p_x\\ge\\dfrac{\\hbar}{2}=\\dfrac{h}{4\\pi}",
+            "\\Delta p_{\\min}=\\dfrac{h}{4\\pi\\,\\Delta x}",
+            "\\Delta E\\,\\Delta t\\gtrsim\\dfrac{h}{4\\pi}"
+          ],
+          "say": "Heisenberg's uncertainty principle, in the form used throughout this course: position spread times momentum spread is at least h bar over two. A similar relation links a state's energy spread to its lifetime."
+        },
+        {
+          "kind": "graph",
+          "fn": "0.579/x",
+          "x": [
+            0.05,
+            2
+          ],
+          "y": [
+            0,
+            12
+          ],
+          "label": "minimum Δv of an electron, in 10⁵ m s⁻¹, against Δx in nm",
+          "say": "The smallest possible velocity spread of an electron against the size of the region it is confined to. Squeeze it into a tenth of a nanometre and its velocity spread exceeds five hundred kilometres per second."
+        },
+        {
+          "kind": "graph",
+          "fn": "sin(pi*x); sin(2*pi*x); sin(3*pi*x)",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            -1.2,
+            1.2
+          ],
+          "label": "standing de Broglie waves n = 1, 2, 3 in a box of length 1",
+          "say": "A particle in a box: only standing waves with nodes at both walls are allowed. One, two and three half wavelengths fit, so the wavelength is two L over n."
+        },
+        {
+          "kind": "graph",
+          "fn": "1; 4; 9; 16",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            0,
+            18
+          ],
+          "label": "box energy levels E_n in units of E₁ = h²/8mL²",
+          "say": "The allowed energies in units of the ground state: one, four, nine, sixteen. They grow as n squared, the gaps widen, and the lowest energy is not zero."
+        },
+        {
+          "kind": "graph",
+          "fn": "30.6/x^2 - 27.2/x",
+          "x": [
+            0.8,
+            8
+          ],
+          "y": [
+            -8,
+            15
+          ],
+          "show": [
+            "point 2.25"
+          ],
+          "label": "uncertainty estimate for hydrogen: E in eV against rms radius R in units of a₀",
+          "say": "Estimating hydrogen. The kinetic energy forced by the uncertainty principle grows as one over R squared, while the Coulomb energy falls as minus one over R. The minimum sits near two point two five Bohr radii."
+        },
+        {
+          "kind": "graph",
+          "fn": "1/(8*x^2) + x^2/2",
+          "x": [
+            0.2,
+            2
+          ],
+          "y": [
+            0,
+            2.5
+          ],
+          "show": [
+            "point 0.707"
+          ],
+          "label": "oscillator energy against Δx, in units with ħ = m = ω = 1",
+          "say": "For an oscillator, the uncertainty kinetic term and the spring energy trade off. Their sum is least when delta x is about zero point seven one, giving exactly one half h bar omega, the zero point energy."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "λ = h/p; electrons through V: λ ≈ 1.23 nm/√V",
+            "Diffraction rings shrink as V rises",
+            "Δx Δp ≥ h/4π, used consistently",
+            "Box: λ = 2L/n and E_n = n²h²/8mL²",
+            "Fast electrons: λ = hc/√(K(K + 2mc²))"
+          ],
+          "say": "To summarise: every particle has wavelength h over p, electron diffraction confirms it, the uncertainty principle sets minimum spreads, and confinement in a box produces quantised energies growing as n squared."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-25-3",
+      "title": "The Bohr atom, spectra, X-rays and lasers",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "The Bohr atom",
+          "sub": "Energy levels, line spectra, X-rays and lasers",
+          "say": "Atoms give out light only at sharp wavelengths. In this film we build Bohr's ladder of energy levels for hydrogen, read its spectral series, and use the same ladder to explain X-ray lines and lasers."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Electrons move in stationary orbits that do not radiate",
+            "Angular momentum is quantised: mvr = nh/2π",
+            "A photon is emitted in a jump: hf = Eᵢ − E_f",
+            "Equivalent: a whole number of de Broglie waves fits the orbit"
+          ],
+          "say": "Bohr's three postulates: some orbits are stationary, their angular momentum comes in units of h over two pi, and light is emitted only in jumps. The second is the same as fitting whole de Broglie wavelengths round the orbit."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\dfrac{m_ev^2}{r}=\\dfrac{e^2}{4\\pi\\varepsilon_0r^2}",
+            "m_evr=\\dfrac{nh}{2\\pi}",
+            "r_n=\\dfrac{\\varepsilon_0h^2}{\\pi m_ee^2}\\,n^2=a_0n^2"
+          ],
+          "say": "The Coulomb force supplies the centripetal force. Combining this with the quantum condition eliminates the speed and gives radii that grow as n squared, starting from the Bohr radius, about fifty three picometres."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "K=\\dfrac{e^2}{8\\pi\\varepsilon_0r},\\quad U=-\\dfrac{e^2}{4\\pi\\varepsilon_0r}",
+            "E=K+U=-\\dfrac{e^2}{8\\pi\\varepsilon_0r}",
+            "E_n=-\\dfrac{m_ee^4}{8\\varepsilon_0^2h^2n^2}=-\\dfrac{13.6\\text{ eV}}{n^2}"
+          ],
+          "say": "The kinetic energy is half the size of the potential energy and opposite in sign, so the total is negative. Putting in the allowed radii gives minus thirteen point six electronvolts over n squared."
+        },
+        {
+          "kind": "graph",
+          "fn": "-13.6; -3.4; -1.51; -0.85; -0.544",
+          "x": [
+            0,
+            1
+          ],
+          "y": [
+            -14.5,
+            1
+          ],
+          "label": "hydrogen energy levels in eV, n = 1 to 5",
+          "say": "The energy levels drawn as rungs of a ladder. The ground state sits deep at minus thirteen point six, and the higher levels crowd together just below zero, the ionisation limit."
+        },
+        {
+          "kind": "graph",
+          "fn": "-13.6/x^2",
+          "x": [
+            1,
+            6
+          ],
+          "y": [
+            -14,
+            0.5
+          ],
+          "show": [
+            "point 1",
+            "point 2",
+            "point 3",
+            "point 4"
+          ],
+          "label": "Eₙ = −13.6/n² eV, with the allowed values marked",
+          "say": "The same energies against n. Only whole-number values of n are allowed. The gap from one to two is ten point two electronvolts, far bigger than any gap higher up."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Jump from n₂ down to n₁",
+            "hf = 13.6(1/n₁² − 1/n₂²) eV",
+            "1/λ = R_H(1/n₁² − 1/n₂²)",
+            "n₁ = 1: Lyman, ultraviolet",
+            "n₁ = 2: Balmer, visible",
+            "n₁ = 3: Paschen, infrared"
+          ],
+          "say": "Every line is a jump down the ladder. Dividing the energy by h c gives the Rydberg formula. Lines ending on level one form the Lyman series, on level two the visible Balmer series, on level three Paschen."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Photon",
+            "items": [
+              "absorbed whole or not at all",
+              "needs an exact energy gap",
+              "11.0 eV photon: passes through"
+            ]
+          },
+          "right": {
+            "title": "Colliding electron",
+            "items": [
+              "can give up part of its energy",
+              "needs at least the gap",
+              "11.0 eV electron: excites n = 2, keeps 0.8 eV"
+            ]
+          },
+          "say": "Photons and electrons excite atoms differently. A photon must match a gap exactly, so an eleven electronvolt photon is ignored, but an eleven electronvolt electron can excite level two and keep the rest."
+        },
+        {
+          "kind": "graph",
+          "fn": "(x-1+abs(x-1))/(2*x^3) + 0.4*exp(-((x-1.7)/0.03)^2) + 0.25*exp(-((x-1.5)/0.03)^2)",
+          "x": [
+            0.5,
+            4
+          ],
+          "y": [
+            0,
+            0.6
+          ],
+          "label": "X-ray intensity against λ/λ_min: continuum with two characteristic lines",
+          "say": "An X-ray spectrum. The smooth continuum from braking electrons starts sharply at the cut-off wavelength, h c over e V. On top sit two sharp lines fixed by the target's inner energy levels."
+        },
+        {
+          "kind": "graph",
+          "fn": "(x-1+abs(x-1))/(2*x^3) + 0.4*exp(-((x-1.7)/0.03)^2); (x/0.75-1+abs(x/0.75-1))/(2*x^3) + 0.4*exp(-((x-1.7)/0.03)^2)",
+          "x": [
+            0.5,
+            4
+          ],
+          "y": [
+            0,
+            0.7
+          ],
+          "label": "the same tube at a higher voltage: λ_min moves, the line does not",
+          "say": "Raise the tube voltage and the cut-off moves to a shorter wavelength while the continuum grows stronger. The characteristic line stays exactly where it was, because it belongs to the target metal."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\dfrac{N_2}{N_1}=e^{-(E_2-E_1)/k_BT}",
+            "E_2-E_1=1.96\\text{ eV},\\ T=300\\text{ K}",
+            "\\dfrac{N_2}{N_1}\\approx e^{-76}\\approx10^{-33}"
+          ],
+          "say": "In thermal equilibrium the upper level is always less populated. For a red laser transition at room temperature the ratio is about ten to the minus thirty three, so an inversion must be pumped, not heated."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Three-level laser",
+            "items": [
+              "lower laser level is the ground state",
+              "over half the atoms must be pumped",
+              "hard to run continuously"
+            ]
+          },
+          "right": {
+            "title": "Four-level laser",
+            "items": [
+              "lower laser level above the ground state",
+              "it empties quickly",
+              "small pumping gives an inversion"
+            ]
+          },
+          "say": "In a three-level laser the lasing ends on the crowded ground state, so over half the atoms must be pumped. A four-level laser ends on a nearly empty level, so a small population already gives gain."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "rₙ = a₀n², Eₙ = −13.6/n² eV",
+            "1/λ = R_H(1/n₁² − 1/n₂²)",
+            "X-ray cut-off λ_min = hc/eV; lines set by the target",
+            "Lasers need stimulated emission and population inversion"
+          ],
+          "say": "To summarise: Bohr's model gives radii growing as n squared and energies falling as one over n squared, the Rydberg formula gives the lines, X-rays have a voltage cut-off and target lines, and lasers need inversion."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-26-1",
+      "title": "The nucleus and its binding energy",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "The nucleus",
+          "sub": "Size, the strong force, mass defect and binding energy",
+          "say": "An atom keeps almost all its mass in a nucleus a few femtometres across. In this film we find how big it is, what holds it together, and why it weighs less than its parts."
+        },
+        {
+          "kind": "param",
+          "x": "2*sinh(t)",
+          "y": "cosh(t) + 2.236",
+          "t": [
+            -2.2,
+            2.2
+          ],
+          "say": "An alpha particle repelled by a nucleus at the origin follows a hyperbola. It swings round the nucleus, never closer than the vertex of the curve, and leaves in a new direction."
+        },
+        {
+          "kind": "graph",
+          "fn": "2.88*79/x",
+          "x": [
+            1,
+            10
+          ],
+          "y": [
+            0,
+            120
+          ],
+          "show": [
+            "point 5"
+          ],
+          "label": "closest approach d (fm) against α energy K (MeV), gold",
+          "say": "For a head-on shot at gold, the closest approach is two point eight eight times seventy nine over K, in femtometres. A five MeV alpha stops about forty five femtometres away."
+        },
+        {
+          "kind": "graph",
+          "fn": "1.2*x^(1/3)",
+          "x": [
+            0,
+            250
+          ],
+          "y": [
+            0,
+            8
+          ],
+          "show": [
+            "point 56"
+          ],
+          "label": "R (fm) = 1.2 A^(1/3)",
+          "say": "Nuclear radius grows only as the cube root of the nucleon number. Iron fifty six has a radius near four point six femtometres, and uranium, four times heavier, is just one point six times wider."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "M\\approx Au",
+            "V=\\tfrac43\\pi R_0^3A",
+            "\\rho=\\dfrac{3u}{4\\pi R_0^3}",
+            "\\rho\\approx2.3\\times10^{17}\\ \\mathrm{kg\\,m^{-3}}"
+          ],
+          "say": "Mass and volume are both proportional to A, so A cancels. Every nucleus has the same enormous density, about two point three times ten to the seventeen kilograms per cubic metre."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "Attractive and strong at 1 to 3 fm",
+            "Negligible beyond about 3 fm",
+            "Repulsive below about 0.5 fm",
+            "Same for n–n, p–p and n–p",
+            "Does not act on electrons"
+          ],
+          "say": "The strong force is short range and charge independent. Each nucleon feels only its nearest neighbours, while the electric repulsion between protons reaches right across the nucleus."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\Delta m=2(1.007825)+2(1.008665)-4.002603",
+            "\\Delta m=0.030377\\ \\mathrm{u}",
+            "B=0.030377\\times931.5=28.3\\ \\mathrm{MeV}",
+            "B/A=7.07\\ \\mathrm{MeV}"
+          ],
+          "say": "For helium four, use hydrogen atom masses so the electrons cancel. The nucleus is lighter than its parts by zero point zero three u, a binding energy of twenty eight point three MeV."
+        },
+        {
+          "kind": "graph",
+          "fn": "(15.8*x - 18.3*x^(2/3) - 0.714*(x/(2+0.0153*x^(2/3)))*(x/(2+0.0153*x^(2/3)) - 1)/x^(1/3) - 23.2*(x - 2*x/(2+0.0153*x^(2/3)))^2/x)/x",
+          "x": [
+            2,
+            250
+          ],
+          "y": [
+            0,
+            10
+          ],
+          "show": [
+            "point 62"
+          ],
+          "label": "B/A (MeV) against A, liquid-drop model",
+          "say": "Binding energy per nucleon from the liquid drop model. It climbs steeply for light nuclei, peaks near eight point eight MeV around mass sixty, then falls slowly to about seven point six for uranium."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "Fission",
+            "items": [
+              "heavy nucleus splits in two",
+              "B/A rises from 7.6 to about 8.5 MeV",
+              "about 200 MeV per event"
+            ]
+          },
+          "right": {
+            "title": "Fusion",
+            "items": [
+              "light nuclei join",
+              "B/A rises steeply, e.g. to 7.1 MeV in helium",
+              "17.6 MeV for D + T"
+            ]
+          },
+          "say": "Fission and fusion both move nucleons towards the peak of the curve. The products are more tightly bound, so their total mass is smaller and the difference appears as kinetic energy."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "Q=(m_a+m_X-m_Y-m_b)c^2",
+            "Q=\\sum B_{\\text{after}}-\\sum B_{\\text{before}}",
+            "{}^2\\mathrm{H}+{}^3\\mathrm{H}\\to{}^4\\mathrm{He}+n",
+            "Q=0.018883\\times931.5=17.6\\ \\mathrm{MeV}"
+          ],
+          "say": "The Q value is the mass lost times c squared, or equally the gain in total binding energy. For deuterium plus tritium it is seventeen point six MeV."
+        },
+        {
+          "kind": "graph",
+          "fn": "1.44/x",
+          "x": [
+            1,
+            15
+          ],
+          "y": [
+            0,
+            1.5
+          ],
+          "show": [
+            "point 3"
+          ],
+          "label": "Coulomb energy (MeV) of two deuterons against separation (fm)",
+          "say": "Outside the range of the strong force two deuterons only repel. At three femtometres, where they touch, the barrier is about half an MeV, far above typical thermal energies."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "Write Z and N = A − Z",
+            "Add Z hydrogen atom masses and N neutron masses",
+            "Subtract the atomic mass of the nuclide",
+            "Multiply Δm in u by 931.5 MeV",
+            "Divide by A for B/A"
+          ],
+          "say": "The routine for any binding energy: count the protons and neutrons, add their masses using hydrogen atoms, subtract the atomic mass, convert with nine three one point five, and divide by A."
+        },
+        {
+          "kind": "list",
+          "items": [
+            "d = 2Ze²/(4πε₀K) bounds the nuclear size",
+            "R = R₀A^(1/3); density is the same for all nuclei",
+            "B = Δm c², with 1 u = 931.5 MeV",
+            "B/A peaks near Fe-56 at 8.8 MeV",
+            "Q = gain in total binding energy"
+          ],
+          "say": "To sum up: closest approach bounds the nuclear radius, all nuclei share one density, binding energy is the mass defect times c squared, and moving towards the iron peak releases energy."
+        }
+      ]
+    },
+    {
+      "lecture": "ofm-26-2",
+      "title": "Radioactivity, fission and fusion",
+      "scenes": [
+        {
+          "kind": "title",
+          "title": "Radioactive decay",
+          "sub": "Random decay, half-life, fission and fusion",
+          "say": "Unstable nuclei decay at random, yet large samples follow a precise exponential law. In this film we meet the decays, derive the law, date a sample, and see how fission and fusion release energy."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "{}^{A}_{Z}\\mathrm{X}\\to{}^{A-4}_{Z-2}\\mathrm{Y}+{}^{4}_{2}\\mathrm{He}",
+            "n\\to p+e^-+\\bar\\nu_e",
+            "p\\to n+e^++\\nu_e",
+            "{}^{A}_{Z}\\mathrm{X}^*\\to{}^{A}_{Z}\\mathrm{X}+\\gamma"
+          ],
+          "say": "Alpha decay removes two protons and two neutrons. Beta minus turns a neutron into a proton, beta plus a proton into a neutron, and gamma emission just carries away excitation energy."
+        },
+        {
+          "kind": "compare",
+          "left": {
+            "title": "α decay",
+            "items": [
+              "two products",
+              "momentum fixes the energies",
+              "sharp line spectrum"
+            ]
+          },
+          "right": {
+            "title": "β decay",
+            "items": [
+              "three products, including a neutrino",
+              "energy shared in many ways",
+              "continuous spectrum up to Q"
+            ]
+          },
+          "say": "Alpha particles from one nuclide all have the same energy, because only two bodies share it. Beta energies are spread out, which revealed a third, unseen particle: the neutrino."
+        },
+        {
+          "kind": "graph",
+          "fn": "x; x + 0.0065*x^2",
+          "x": [
+            0,
+            92
+          ],
+          "y": [
+            0,
+            150
+          ],
+          "label": "neutron number N against proton number Z: the line N = Z and the stability belt",
+          "say": "Stable nuclei follow the line N equals Z when light, then curve upwards to about one and a half neutrons per proton near lead. Nuclei above the belt decay by beta minus."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "\\dfrac{dN}{dt}=-\\lambda N",
+            "\\displaystyle\\int_{N_0}^{N}\\dfrac{dN'}{N'}=-\\lambda t",
+            "N=N_0e^{-\\lambda t}",
+            "t_{1/2}=\\dfrac{\\ln2}{\\lambda}"
+          ],
+          "say": "Each nucleus has the same chance per second of decaying, so the decay rate is proportional to the number left. Integrating gives an exponential, and its half-life is ln two over lambda."
+        },
+        {
+          "kind": "graph",
+          "fn": "exp(-x)",
+          "x": [
+            0,
+            5
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "show": [
+            "point 0.693"
+          ],
+          "label": "N/N₀ against λt",
+          "say": "The decay curve with lambda t along the axis. At lambda t equal to zero point six nine three, half the nuclei remain; every further half-life halves what is left again."
+        },
+        {
+          "kind": "graph",
+          "fn": "6.685 - 0.375*x",
+          "x": [
+            0,
+            8
+          ],
+          "y": [
+            0,
+            7
+          ],
+          "label": "ln A against t (h): gradient −0.375 h⁻¹",
+          "say": "Taking the natural log of the activity turns the curve into a straight line. Its gradient is minus lambda, here minus zero point three seven five per hour, giving a half-life of one point eight five hours."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "A=A_0e^{-\\lambda t}",
+            "t=\\dfrac{t_{1/2}}{\\ln2}\\ln\\dfrac{A_0}{A}",
+            "t=\\dfrac{5730}{0.693}\\ln\\dfrac{1}{0.30}",
+            "t\\approx9.95\\times10^3\\ \\text{years}"
+          ],
+          "say": "Radiocarbon dating compares the carbon fourteen activity of old material with that of living matter. Charcoal at thirty percent of the living activity is about ten thousand years old."
+        },
+        {
+          "kind": "graph",
+          "fn": "exp(-x); 1 - exp(-x)",
+          "x": [
+            0,
+            5
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "show": [
+            "point 0.693"
+          ],
+          "label": "parent and stable daughter, as fractions of N₀, against λt",
+          "say": "With a stable daughter, every parent that decays adds one daughter. The two curves cross at one half-life, and the daughter rises towards the whole sample as the parent dies away."
+        },
+        {
+          "kind": "graph",
+          "fn": "exp(-x); 0.5*(exp(-x) - exp(-3*x))",
+          "x": [
+            0,
+            6
+          ],
+          "y": [
+            0,
+            1.1
+          ],
+          "show": [
+            "point 0.549"
+          ],
+          "label": "parent and radioactive daughter, λ_B = 3λ_A, against λ_A t",
+          "say": "If the daughter is itself radioactive, it rises, peaks at ln three over two, about zero point five five, then falls, following the parent at a fixed fraction of it."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "m_\\alpha v_\\alpha=MV",
+            "\\dfrac{K_\\alpha}{K_D}=\\dfrac{M}{m_\\alpha}",
+            "K_\\alpha=Q\\,\\dfrac{A-4}{A}",
+            "{}^{226}\\mathrm{Ra}:\\ K_\\alpha=4.87\\times\\tfrac{222}{226}=4.78\\ \\mathrm{MeV}"
+          ],
+          "say": "In alpha decay the two products share equal momentum, so energy splits in inverse ratio to mass. The alpha takes Q times A minus four over A, almost all of it."
+        },
+        {
+          "kind": "steps",
+          "steps": [
+            "A slow neutron is absorbed by U-235",
+            "U-236 splits into two fragments and 2 or 3 neutrons",
+            "About 200 MeV is released",
+            "A moderator slows the new neutrons",
+            "Control rods absorb the surplus",
+            "Exactly one neutron per fission goes on: steady power"
+          ],
+          "say": "A reactor keeps a chain reaction exactly critical. The moderator slows neutrons so they cause fission, and control rods soak up any surplus, so on average one neutron per fission continues."
+        },
+        {
+          "kind": "equation",
+          "lines": [
+            "p+p\\to{}^2\\mathrm{H}+e^++\\nu_e",
+            "{}^2\\mathrm{H}+p\\to{}^3\\mathrm{He}+\\gamma",
+            "{}^3\\mathrm{He}+{}^3\\mathrm{He}\\to{}^4\\mathrm{He}+2p",
+            "4\\,{}^1\\mathrm{H}\\to{}^4\\mathrm{He}+26.7\\ \\mathrm{MeV}"
+          ],
+          "say": "The Sun fuses hydrogen through the proton proton chain. Overall four protons become one helium nucleus, releasing twenty six point seven MeV, including the annihilation of the two positrons."
+        }
+      ]
+    }
+  ]
+}

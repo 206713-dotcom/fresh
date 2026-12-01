@@ -1,0 +1,220 @@
+{
+  "course": "ofm",
+  "part": "ofm-1",
+  "files": [
+    "src/ofm-1.txt"
+  ],
+  "topics": [
+    {
+      "n": "0",
+      "title": "The OFM guide",
+      "lectures": [
+        {
+          "id": "ofm-0-1",
+          "code": "0.1",
+          "title": "How OFM works and how to prepare",
+          "blurb": "Rounds, format and timing, the road from STPM to IPhO, and multiple-choice technique: elimination, dimensions, limiting cases, estimation.",
+          "mins": 35
+        }
+      ]
+    },
+    {
+      "n": "1",
+      "title": "Physical quantities and units",
+      "lectures": [
+        {
+          "id": "ofm-1-1",
+          "code": "1.1",
+          "title": "SI units, dimensions and dimensional analysis",
+          "blurb": "Base and derived units, prefixes, homogeneity, predicting formulas from dimensions and the Buckingham Pi idea.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-1-2",
+          "code": "1.2",
+          "title": "Scalars, vectors and uncertainties",
+          "blurb": "Adding and resolving vectors, dot and cross products, errors, and propagating uncertainties into a result.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "2",
+      "title": "Kinematics",
+      "lectures": [
+        {
+          "id": "ofm-2-1",
+          "code": "2.1",
+          "title": "Motion in one dimension and motion graphs",
+          "blurb": "s-t, v-t and a-t graphs, the constant-acceleration equations, free fall and motion with variable acceleration.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-2-2",
+          "code": "2.2",
+          "title": "Projectiles and relative motion",
+          "blurb": "Independent horizontal and vertical motion, range and height, relative velocity, and the safety parabola.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "3",
+      "title": "Dynamics",
+      "lectures": [
+        {
+          "id": "ofm-3-1",
+          "code": "3.1",
+          "title": "Newton's laws, friction and connected bodies",
+          "blurb": "Free-body diagrams, normal reaction, tension and friction, inclines, pulleys, lifts and constraint relations.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-3-2",
+          "code": "3.2",
+          "title": "Momentum, impulse and collisions",
+          "blurb": "Impulse as area under F-t, conservation of momentum, elastic and inelastic collisions, restitution and the CM frame.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "4",
+      "title": "Work, energy and power",
+      "lectures": [
+        {
+          "id": "ofm-4-1",
+          "code": "4.1",
+          "title": "Work, energy and power",
+          "blurb": "Work by constant and variable forces, the work-energy theorem, potential energy and F = −dU/dx, power and efficiency.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "5",
+      "title": "Circular motion",
+      "lectures": [
+        {
+          "id": "ofm-5-1",
+          "code": "5.1",
+          "title": "Circular motion",
+          "blurb": "Centripetal acceleration, banked tracks, conical pendulums, vertical circles and leaving a smooth hemisphere.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "6",
+      "title": "Gravitation",
+      "lectures": [
+        {
+          "id": "ofm-6-1",
+          "code": "6.1",
+          "title": "Gravitational field and potential",
+          "blurb": "Newton's law, g inside and outside a sphere, potential and potential energy, and the tunnel through the Earth.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-6-2",
+          "code": "6.2",
+          "title": "Orbits, escape speed and Kepler's laws",
+          "blurb": "Circular orbits and their energy, geostationary satellites, escape speed, Kepler's laws, vis-viva and binary stars.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "7",
+      "title": "Rotation of rigid body",
+      "lectures": [
+        {
+          "id": "ofm-7-1",
+          "code": "7.1",
+          "title": "Rotational kinematics, moment of inertia and torque",
+          "blurb": "Angular equations of motion, moments of inertia, the parallel and perpendicular axis theorems, and τ = Iα.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-7-2",
+          "code": "7.2",
+          "title": "Angular momentum, rolling and rotational energy",
+          "blurb": "Conservation of angular momentum, rotational kinetic energy, rolling without slipping and the race down a slope.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "8",
+      "title": "Statics",
+      "lectures": [
+        {
+          "id": "ofm-8-1",
+          "code": "8.1",
+          "title": "Equilibrium of rigid bodies",
+          "blurb": "Forces and torques in balance, centre of gravity, the three-force rule, ladders, toppling and stability.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "9",
+      "title": "Deformation of solids",
+      "lectures": [
+        {
+          "id": "ofm-9-1",
+          "code": "9.1",
+          "title": "Stress, strain and the Young modulus",
+          "blurb": "Hooke's law, stress-strain curves for metals, glass and rubber, strain energy and the interatomic picture.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "10",
+      "title": "Kinetic theory of gases",
+      "lectures": [
+        {
+          "id": "ofm-10-1",
+          "code": "10.1",
+          "title": "Kinetic theory of gases",
+          "blurb": "The ideal gas, pV = ⅓Nm⟨c²⟩, rms speed and temperature, the Maxwell distribution, equipartition and mean free path.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "11",
+      "title": "Thermodynamics of gases",
+      "lectures": [
+        {
+          "id": "ofm-11-1",
+          "code": "11.1",
+          "title": "The first law and molar heat capacities",
+          "blurb": "Internal energy, work on a p-V diagram, the first law, C_p − C_V = R, γ from equipartition and polytropic processes.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-11-2",
+          "code": "11.2",
+          "title": "Isothermal and adiabatic processes and cycles",
+          "blurb": "Isothermal and adiabatic work, pV^γ = constant, cycles, heat engines, refrigerators, Carnot and Otto.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "12",
+      "title": "Heat transfer",
+      "lectures": [
+        {
+          "id": "ofm-12-1",
+          "code": "12.1",
+          "title": "Conduction, convection and radiation",
+          "blurb": "Fourier's law, thermal resistance, Newton's law of cooling, the Stefan-Boltzmann and Wien laws and planetary temperature.",
+          "mins": 50
+        }
+      ]
+    }
+  ]
+}

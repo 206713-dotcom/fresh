@@ -5,7 +5,7 @@
   'use strict';
   const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const FRESH_HOME = '../', VER = 'b3', SUBJECT = 'Beyond';
+  const FRESH_HOME = '../', VER = 'b4', SUBJECT = 'Beyond';
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const view = $('#view'), bar = $('#bar');
   let filmsP = Promise.resolve(), IDX = null, ALL = [], BY = {}, STAGE = {}, TOPIC = {}, SEARCH = [], CUR = null, cleanups = [];
@@ -252,7 +252,7 @@
         const inp = $('input', el), raw = inp.value.trim(), vs = varsOf(q), v = andList(vs);
         if (!raw) show('', `Type your answer as an expression in ${esc(v)} first.`);
         else {
-          const r = BMath.equivalent(raw, q.a, { vars: vs, plusC: !!q.c });
+          const r = BMath.equivalent(raw, q.a, { vars: vs, plusC: !!q.c, positive: /:ofm-/.test(claim || '') });
           if (r.why === 'syntax') show('no', `<b>That could not be read.</b> ${esc(r.msg)}.`);
           else if (r.why === 'model' || r.why === 'nodomain') show('', 'This question could not be checked automatically. Compare your answer with the model answer.' + workHtml(it));
           else { ok = r.ok;

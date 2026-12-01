@@ -1,0 +1,128 @@
+{
+  "course": "ofm",
+  "part": "ofm-2",
+  "files": [
+    "src/ofm-2.txt"
+  ],
+  "topics": [
+    {
+      "n": "13",
+      "title": "Electrostatics",
+      "lectures": [
+        {
+          "id": "ofm-13-1",
+          "code": "13.1",
+          "title": "Coulomb's law, electric field and Gauss's law",
+          "blurb": "Charge, Coulomb's law, superposition, field lines, continuous charge, flux, Gauss's law with symmetry and conductors.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-13-2",
+          "code": "13.2",
+          "title": "Electric potential, potential energy and equipotentials",
+          "blurb": "Work and potential energy of charges, potential and its scalar sum, E = -dV/dx, equipotentials, spheres, rings, dipoles, accelerating charges and shared charge.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "14",
+      "title": "Capacitors",
+      "lectures": [
+        {
+          "id": "ofm-14-1",
+          "code": "14.1",
+          "title": "Capacitors",
+          "blurb": "Capacitance, parallel-plate and spherical capacitors, dielectrics, series and parallel, stored energy and energy density, RC charging and discharging.",
+          "mins": 55
+        }
+      ]
+    },
+    {
+      "n": "15",
+      "title": "Electric current",
+      "lectures": [
+        {
+          "id": "ofm-15-1",
+          "code": "15.1",
+          "title": "Electric current, resistance and resistivity",
+          "blurb": "Current and drift velocity, resistivity and the Drude model, Ohm's law and I–V graphs, temperature, power, and tapered and radial resistance.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "16",
+      "title": "Direct current circuits",
+      "lectures": [
+        {
+          "id": "ofm-16-1",
+          "code": "16.1",
+          "title": "EMF, internal resistance and Kirchhoff's laws",
+          "blurb": "Emf and terminal p.d., maximum power transfer, series and parallel, Kirchhoff's laws, cells and charging, and symmetric networks.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-16-2",
+          "code": "16.2",
+          "title": "Potential divider, potentiometer, Wheatstone bridge and meters",
+          "blurb": "Loaded dividers, the potentiometer, Wheatstone and metre bridges, shunts and multipliers, loading errors and choosing meter connections.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "17",
+      "title": "Magnetic fields",
+      "lectures": [
+        {
+          "id": "ofm-17-1",
+          "code": "17.1",
+          "title": "Magnetic force on charges and currents",
+          "blurb": "F = qv × B, force on a wire, torque on a coil, circles and helices, velocity selector, mass spectrometer, Hall effect, cycloids and cyclotrons.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-17-2",
+          "code": "17.2",
+          "title": "Magnetic fields of currents: Biot–Savart and Ampère",
+          "blurb": "Biot–Savart for segments, loops and arcs, Ampère's law for wires, thick conductors, solenoids and toroids, forces between parallel currents, neutral points and Helmholtz coils.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "18",
+      "title": "Electromagnetic induction",
+      "lectures": [
+        {
+          "id": "ofm-18-1",
+          "code": "18.1",
+          "title": "Electromagnetic induction",
+          "blurb": "Flux, Faraday and Lenz, motional emf, generators, eddy currents, self and mutual inductance, RL circuits and transformers.",
+          "mins": 55
+        }
+      ]
+    },
+    {
+      "n": "19",
+      "title": "Alternating current circuits",
+      "lectures": [
+        {
+          "id": "ofm-19-1",
+          "code": "19.1",
+          "title": "Alternating current: rms, R, L and C in AC, reactance and phasors",
+          "blurb": "Peak, rms and mean values of sine and other waveforms, R, L and C in AC with their phases and reactances, phasor addition and average power.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-19-2",
+          "code": "19.2",
+          "title": "RLC series circuits, impedance, resonance, power factor and rectification",
+          "blurb": "Phasor diagrams for RC, RL and RLC, impedance, resonance curves, Q and bandwidth, power factor and its correction, rectifiers and smoothing.",
+          "mins": 55
+        }
+      ]
+    }
+  ]
+}

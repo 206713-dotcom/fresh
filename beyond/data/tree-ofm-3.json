@@ -1,0 +1,135 @@
+{
+  "course": "ofm",
+  "part": "ofm-3",
+  "files": [
+    "src/ofm-3.txt"
+  ],
+  "topics": [
+    {
+      "n": "20",
+      "title": "Oscillations",
+      "lectures": [
+        {
+          "id": "ofm-20-1",
+          "code": "20.1",
+          "title": "Simple harmonic motion: springs and pendulums",
+          "blurb": "The equation a = −ω²x, its solution, energy in SHM, the mass–spring system and the simple pendulum.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-20-2",
+          "code": "20.2",
+          "title": "Damped and forced oscillations, resonance",
+          "blurb": "Light, critical and heavy damping, energy decay and the Q factor, forced oscillations, phase lag and the sharpness of resonance.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "21",
+      "title": "Wave motion",
+      "lectures": [
+        {
+          "id": "ofm-21-1",
+          "code": "21.1",
+          "title": "Wave motion: progressive and stationary waves",
+          "blurb": "The progressive wave y = A sin(ωt − kx), the wave equation and v = √(T/μ), intensity, superposition, interference and stationary waves.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "22",
+      "title": "Sound waves",
+      "lectures": [
+        {
+          "id": "ofm-22-1",
+          "code": "22.1",
+          "title": "Sound waves: speed, strings and pipes, beats and Doppler",
+          "blurb": "The speed of sound in gases, stationary waves in strings and pipes, the resonance tube, beats and the Doppler effect.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "23",
+      "title": "Geometrical optics",
+      "lectures": [
+        {
+          "id": "ofm-23-1",
+          "code": "23.1",
+          "title": "Geometrical optics: mirrors, refraction and lenses",
+          "blurb": "Reflection and Snell's law, apparent depth, total internal reflection and fibres, the lens formula with real is positive, the lensmaker's equation and optical instruments.",
+          "mins": 55
+        }
+      ]
+    },
+    {
+      "n": "24",
+      "title": "Wave optics",
+      "lectures": [
+        {
+          "id": "ofm-24-1",
+          "code": "24.1",
+          "title": "Wave optics I: Huygens, Young's slits and thin films",
+          "blurb": "Huygens' principle, coherence, the double-slit pattern and its intensity, a plate in one beam, thin films, coatings, air wedges and Newton's rings.",
+          "mins": 55
+        },
+        {
+          "id": "ofm-24-2",
+          "code": "24.2",
+          "title": "Wave optics II: diffraction, gratings, resolution and polarisation",
+          "blurb": "Single-slit diffraction, the diffraction grating, the Rayleigh criterion, Malus's law and Brewster's angle.",
+          "mins": 50
+        }
+      ]
+    },
+    {
+      "n": "25",
+      "title": "Quantum physics",
+      "lectures": [
+        {
+          "id": "ofm-25-1",
+          "code": "25.1",
+          "title": "Quantum physics I: the photoelectric effect and photons",
+          "blurb": "The photoelectric experiment, why waves fail, Einstein's equation hf = φ + Kmax, the stopping-potential graph, photon momentum, radiation pressure and Compton scattering.",
+          "mins": 55
+        },
+        {
+          "id": "ofm-25-2",
+          "code": "25.2",
+          "title": "Quantum physics II: de Broglie waves, duality and uncertainty",
+          "blurb": "λ = h/p, electrons accelerated through V, electron diffraction, wave–particle duality, Heisenberg's uncertainty principle and the particle in a box.",
+          "mins": 55
+        },
+        {
+          "id": "ofm-25-3",
+          "code": "25.3",
+          "title": "Quantum physics III: the Bohr atom, spectra, X-rays and lasers",
+          "blurb": "Bohr's model of hydrogen, energy levels and line series, excitation by photons and electrons, X-ray spectra and how lasers work.",
+          "mins": 55
+        }
+      ]
+    },
+    {
+      "n": "26",
+      "title": "Nuclear physics",
+      "lectures": [
+        {
+          "id": "ofm-26-1",
+          "code": "26.1",
+          "title": "Nuclear physics I: the nucleus, mass defect and binding energy",
+          "blurb": "Rutherford scattering, nuclear size and density, the strong force, mass defect, the binding energy per nucleon curve and Q-values.",
+          "mins": 50
+        },
+        {
+          "id": "ofm-26-2",
+          "code": "26.2",
+          "title": "Nuclear physics II: radioactivity, decay law, fission and fusion",
+          "blurb": "α, β and γ decay, the stability belt, N = N₀e^(−λt), half-life and activity, carbon dating, decay series, fission reactors and fusion.",
+          "mins": 55
+        }
+      ]
+    }
+  ]
+}

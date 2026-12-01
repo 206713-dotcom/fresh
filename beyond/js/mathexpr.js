@@ -268,22 +268,24 @@
   /* ---------- checking an answer ---------- */
   function rng(seed) { let h = 2166136261; for (const ch of String(seed)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h += 0x6D2B79F5; let t = h; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const RANGES = [[-1, 1], [-3, 3], [0.05, 4], [-6, 6], [1, 12], [-12, -1], [0.001, 0.999], [-0.999, -0.001], [2, 40], [-40, -2]];
+  // physics quantities (lengths, masses, g, magnitudes...) are positive: { positive: true } samples only these
+  const POSITIVE = [[0.05, 4], [1, 12], [0.001, 0.999], [2, 40], [0.2, 2.5]];
   const ok = v => typeof v === 'number' && isFinite(v) && Math.abs(v) < 1e9;
   // points where the model answer is defined, sorted
-  function points(fa, v, seed, want) {
-    const r = rng(seed), out = [];
-    for (let k = 0; k < 900 && out.length < want; k++) { const R = RANGES[k % RANGES.length], x = R[0] + (R[1] - R[0]) * r(), e = {}; e[v] = x; const a = fa(e); if (ok(a)) out.push([x, a]); }
+  function points(fa, v, seed, want, positive) {
+    const r = rng(seed), out = [], RG = positive ? POSITIVE : RANGES;
+    for (let k = 0; k < 900 && out.length < want; k++) { const R = RG[k % RG.length], x = R[0] + (R[1] - R[0]) * r(), e = {}; e[v] = x; const a = fa(e); if (ok(a)) out.push([x, a]); }
     return out.sort((p, q) => p[0] - q[0]);
   }
   const close = (s, a, scale) => Math.abs(s - a) <= 1e-7 * Math.max(1, scale);
   /* equivalent(student, answer, { v: 'x', plusC }) → { ok, why, at } */
   // several variables (in x,y) or (in x,y,z): random points in every variable, where the model answer is defined
-  function equivalentN(student, answer, vars) {
+  function equivalentN(student, answer, vars, positive) {
     let S, A;
     try { A = compile(parse(answer, { vars, plusC: true })); } catch (e) { return { ok: false, why: 'model', msg: e.message }; }
     try { S = compile(parse(student, { vars, plusC: true })); } catch (e) { return { ok: false, why: 'syntax', msg: e.message, pos: e.pos }; }
     const r = rng(String(answer) + vars.join()), P = [];
-    for (let k = 0; k < 1500 && P.length < 60; k++) { const e = {}; vars.forEach((v, j) => { const R = RANGES[(k + j * 3) % RANGES.length]; e[v] = R[0] + (R[1] - R[0]) * r(); }); const a = A(e); if (ok(a)) P.push([e, a]); }
+    for (let k = 0; k < 1500 && P.length < 60; k++) { const e = {}; const RG = positive ? POSITIVE : RANGES; vars.forEach((v, j) => { const R = RG[(k + j * 3) % RG.length]; e[v] = R[0] + (R[1] - R[0]) * r(); }); const a = A(e); if (ok(a)) P.push([e, a]); }
     if (P.length < 8) return { ok: false, why: 'nodomain' };
     const rows = P.map(([e, a]) => [e, a, S(e)]), live = rows.filter(q => ok(q[2]));
     const at = e => vars.map(v => `${v} = ${+e[v].toPrecision(3)}`).join(', ');
@@ -292,12 +294,12 @@
     return bad ? { ok: false, why: 'value', at: at(bad[0]), want: bad[1], got: bad[2] } : { ok: true };
   }
   function equivalent(student, answer, o) {
-    o = o || {}; if (o.vars && o.vars.length > 1) return equivalentN(student, answer, o.vars);
+    o = o || {}; if (o.vars && o.vars.length > 1) return equivalentN(student, answer, o.vars, !!o.positive);
     const v = (o.vars && o.vars[0]) || o.v || 'x', vars = [v];
     let S, A;
     try { A = compile(parse(answer, { vars, plusC: true })); } catch (e) { return { ok: false, why: 'model', msg: e.message }; }
     try { S = compile(parse(student, { vars, plusC: o.plusC !== false })); } catch (e) { return { ok: false, why: 'syntax', msg: e.message, pos: e.pos }; }
-    const P = points(A, v, String(answer), 48); if (P.length < 6) return { ok: false, why: 'nodomain' };
+    const P = points(A, v, String(answer), 48, !!o.positive); if (P.length < 6) return { ok: false, why: 'nodomain' };
     const env = x => { const e = {}; e[v] = x; return e; };
     const rows = P.map(([x, a]) => [x, a, S(env(x))]), live = rows.filter(r => ok(r[2]));
     if (live.length < rows.length * 0.8) { const r = rows.find(q => !ok(q[2])); return { ok: false, why: 'domain', at: r[0] }; }

@@ -1,0 +1,135 @@
+{
+  "course": "ofm",
+  "part": "ofm-4",
+  "files": [
+    "src/ofm-4.txt"
+  ],
+  "topics": [
+    {
+      "n": "27",
+      "title": "The physics problem-solving toolkit",
+      "lectures": [
+        {
+          "id": "ofm-27-1",
+          "code": "27.1",
+          "title": "Dimensions, scaling, limiting cases and symmetry",
+          "blurb": "Dimensional analysis and the Pi theorem, scaling laws, testing formulas in limits, and symmetry and conservation as shortcuts.",
+          "mins": 55
+        },
+        {
+          "id": "ofm-27-2",
+          "code": "27.2",
+          "title": "Approximations, Taylor expansions and estimation",
+          "blurb": "Taylor and binomial expansions to the right order, small oscillations about a minimum, far-field expansions, perturbative thinking and Fermi estimates.",
+          "mins": 60
+        }
+      ]
+    },
+    {
+      "n": "28",
+      "title": "Advanced mechanics",
+      "lectures": [
+        {
+          "id": "ofm-28-1",
+          "code": "28.1",
+          "title": "Non-inertial frames: centrifugal and Coriolis forces",
+          "blurb": "Accelerating and rotating frames, centrifugal, Coriolis and Euler forces, effective potentials, rotating liquids and hoops, Coriolis effects on Earth and the tides.",
+          "mins": 65
+        },
+        {
+          "id": "ofm-28-2",
+          "code": "28.2",
+          "title": "Variable mass, CM-frame collisions and coupled oscillations",
+          "blurb": "Variable-mass systems and the rocket equation, collisions in the centre-of-mass frame, small oscillations and normal modes.",
+          "mins": 60
+        }
+      ]
+    },
+    {
+      "n": "29",
+      "title": "Fluids",
+      "lectures": [
+        {
+          "id": "ofm-29-1",
+          "code": "29.1",
+          "title": "Fluids: buoyancy, Bernoulli, viscosity and surface tension",
+          "blurb": "Hydrostatics and forces on dams, buoyancy and the stability of floating bodies, Bernoulli with its conditions, Stokes and Poiseuille, surface tension and capillary rise.",
+          "mins": 60
+        }
+      ]
+    },
+    {
+      "n": "30",
+      "title": "Electromagnetism at IPhO level",
+      "lectures": [
+        {
+          "id": "ofm-30-1",
+          "code": "30.1",
+          "title": "Gauss, Ampère and image charges",
+          "blurb": "Gauss's and Ampère's laws with honest symmetry arguments, field energy and pressure on conductors, gravity's Gauss law, and the method of images justified by uniqueness.",
+          "mins": 60
+        },
+        {
+          "id": "ofm-30-2",
+          "code": "30.2",
+          "title": "RLC transients and charges in crossed fields",
+          "blurb": "Energy bookkeeping in RC, RL, LC and RLC circuits, the quality factor by the energy method, cyclotron and helical motion, and the E×B drift and cycloid by a change of frame.",
+          "mins": 60
+        }
+      ]
+    },
+    {
+      "n": "31",
+      "title": "Thermodynamics and statistical physics",
+      "lectures": [
+        {
+          "id": "ofm-31-1",
+          "code": "31.1",
+          "title": "Entropy, engines, the Boltzmann factor and radiation",
+          "blurb": "Entropy and the second law, Carnot limits and real cycles, maximum work, the Boltzmann factor, equipartition, and black-body radiative balance.",
+          "mins": 60
+        }
+      ]
+    },
+    {
+      "n": "32",
+      "title": "Special relativity",
+      "lectures": [
+        {
+          "id": "ofm-32-1",
+          "code": "32.1",
+          "title": "Lorentz transformations, time and simultaneity",
+          "blurb": "Einstein's postulates, time dilation and length contraction, simultaneity, the Lorentz transformation, the interval, velocity addition and the classic paradoxes.",
+          "mins": 60
+        },
+        {
+          "id": "ofm-32-2",
+          "code": "32.2",
+          "title": "Relativistic energy, momentum, collisions and Doppler",
+          "blurb": "Momentum and energy in relativity, E² = p²c² + m²c⁴, invariant mass, decays and thresholds, Compton scattering and the relativistic Doppler effect.",
+          "mins": 60
+        }
+      ]
+    },
+    {
+      "n": "33",
+      "title": "Experimental physics and data analysis",
+      "lectures": [
+        {
+          "id": "ofm-33-1",
+          "code": "33.1",
+          "title": "Uncertainties and error propagation",
+          "blurb": "Instrument uncertainties, repeated readings and the standard error, significant figures, propagation by differentials, worst-case and correlated errors.",
+          "mins": 55
+        },
+        {
+          "id": "ofm-33-2",
+          "code": "33.2",
+          "title": "Graphs, gradients and designing experiments",
+          "blurb": "Linearising laws, plotting well, least squares and worst acceptable lines, intercepts and residuals, planning experiments and IPhO practical write-ups.",
+          "mins": 55
+        }
+      ]
+    }
+  ]
+}

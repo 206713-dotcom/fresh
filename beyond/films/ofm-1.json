@@ -1,0 +1,3029 @@
+{
+ "part": "ofm-1",
+ "films": [
+  {
+   "lecture": "ofm-0-1",
+   "title": "How OFM works and how to win multiple-choice marks",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The OFM guide",
+     "sub": "From two online papers to the IPhO team",
+     "say": "Olimpiad Fizik Malaysia is how Malaysia chooses its five students for the International Physics Olympiad. This film shows how the rounds work and the checks that win marks in multiple-choice papers."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Round 1: 25 MCQs online, 1 hour",
+      "Round 2: 25 MCQs online, 1 hour",
+      "Later rounds: longer problems",
+      "Selection camp at Disted College, Penang",
+      "Top 5 represent Malaysia at IPhO"
+     ],
+     "say": "The competition is a ladder. Two online multiple-choice rounds at STPM level come first, then harder rounds, then the selection camp in Penang, and finally the team of five. Dates change, so check amiso.my."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Online rounds",
+      "items": [
+       "STPM Semester 1–3 syllabus",
+       "25 questions in 60 minutes",
+       "speed and checking"
+      ]
+     },
+     "right": {
+      "title": "Camp and IPhO",
+      "items": [
+       "IPhO syllabus",
+       "long theory problems",
+       "a five-hour experiment"
+      ]
+     },
+     "say": "The online rounds test STPM physics under time pressure, at two point four minutes per question. The camp and IPhO test long problems and experiments, where you must build answers yourself."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Dimensions: reject options with the wrong units",
+      "Limiting cases: set a parameter to 0 or ∞",
+      "Symmetry and special values",
+      "Estimation with round numbers",
+      "Time: two passes through the paper"
+     ],
+     "say": "These are the five tools for multiple choice. Check dimensions, try limiting cases, use symmetry and simple numbers, estimate with round values, and plan your time in two passes."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "[k] = \\mathrm{MT^{-2}}",
+      "\\left[\\sqrt{m/k}\\right] = \\sqrt{\\mathrm{T^2}} = \\mathrm{T}",
+      "\\left[\\sqrt{k/m}\\right] = \\mathrm{T^{-1}},\\quad [m/k] = \\mathrm{T^2}",
+      "T = 2\\pi\\sqrt{m/k}"
+     ],
+     "say": "Which option is the period of a mass on a spring? The spring constant has dimensions mass per time squared, so only the square root of m over k is a time."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x-1)/(x+1); (x-1)/x",
+     "x": [
+      0.05,
+      8
+     ],
+     "y": [
+      -3,
+      1.5
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "a/g against M/m: correct (M − m)/(M + m) and wrong (M − m)/M",
+     "say": "Two Atwood formulas for a over g, against the mass ratio. Both give zero for equal masses and one for a huge ratio, but as the ratio goes to zero only the correct one tends to minus one."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x)-0.3*cos(x); sin(x)+0.3*cos(x); cos(x)-0.3*sin(x)",
+     "x": [
+      0,
+      1.5708
+     ],
+     "y": [
+      -0.5,
+      1.4
+     ],
+     "label": "a/g against slope angle in rad, μ = 0.3",
+     "say": "Three candidates for a block on a rough slope with mu equal to zero point three. At a vertical slope the answer must be g, and friction must lower it: only sine minus mu cosine passes both."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "V = 10\\times8\\times3 = 240\\ \\text{m}^3",
+      "N = \\dfrac{pV}{k_BT} = \\dfrac{(1.01\\times10^{5})(240)}{(1.38\\times10^{-23})(300)}",
+      "N \\approx 5.9\\times10^{27}"
+     ],
+     "say": "Estimation in action: a classroom of two hundred and forty cubic metres of air at room conditions holds about six times ten to the twenty seven molecules."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1+x)^2; 1-2*x",
+     "x": [
+      0,
+      0.3
+     ],
+     "y": [
+      0.3,
+      1.05
+     ],
+     "show": [
+      "point 0.005"
+     ],
+     "label": "g(h)/g(0) against h/R: exact and 1 − 2h/R",
+     "say": "For small heights the exact inverse square curve and the straight line one minus two h over R are almost identical. At thirty two kilometres both give a one percent drop in g."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "25 questions, 60 minutes",
+      "First pass: about 2 minutes each",
+      "Mark anything that stalls",
+      "Second pass: marked questions, easiest first",
+      "Final minutes: every answer entered"
+     ],
+     "say": "A timing plan: answer what you can in about two minutes each, mark what stalls, come back in a second pass, and make sure every answer is entered before time runs out."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Master STPM first, then go beyond",
+      "Use the IPhO syllabus, Kalda's problems and HRW",
+      "Check dimensions, limits and magnitude",
+      "Keep a log of every mistake"
+     ],
+     "say": "To prepare, master STPM, then climb towards IPhO with the syllabus, problem collections and a good textbook. Check every answer three ways, and learn from a log of your mistakes."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-1-1",
+   "title": "Units and dimensional analysis",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Units and dimensions",
+     "sub": "Seven base units, and the checks they give you for free",
+     "say": "Every physical quantity is a number times a unit. In this film we build every unit from seven SI base units, and use dimensions to check and even predict formulas."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "length: metre, m",
+      "mass: kilogram, kg",
+      "time: second, s",
+      "current: ampere, A",
+      "temperature: kelvin, K",
+      "amount: mole, mol",
+      "luminous intensity: candela, cd"
+     ],
+     "say": "These are the seven SI base quantities. Notice that current is a base quantity but charge is not: one coulomb is one ampere second. Every other unit is built from these."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F = \\dfrac{Gm_1m_2}{r^2}\\ \\Rightarrow\\ G = \\dfrac{Fr^2}{m_1m_2}",
+      "[G] = \\dfrac{(\\mathrm{kg\\,m\\,s^{-2}})(\\mathrm{m^2})}{\\mathrm{kg^2}}",
+      "[G] = \\mathrm{kg^{-1}\\,m^{3}\\,s^{-2}}"
+     ],
+     "say": "To find the units of a constant, make it the subject of its equation and replace each quantity by its base units. The gravitational constant comes out as kilogram to the minus one, metre cubed, second to the minus two."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Homogeneous",
+      "items": [
+       "every term has the same dimensions",
+       "s = ut + ½at²: all lengths",
+       "s = ut + at²: also all lengths"
+      ]
+     },
+     "right": {
+      "title": "Correct",
+      "items": [
+       "needs the right constants too",
+       "s = ut + ½at² is correct",
+       "s = ut + at² is wrong"
+      ]
+     },
+     "say": "A correct equation must be homogeneous, but a homogeneous equation need not be correct. Both of these distance formulas pass the dimensional check, yet only the one with a half is right."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "List what the answer can depend on",
+      "Write it as k times a product of powers",
+      "Take dimensions of both sides",
+      "Equate the powers of M, L and T",
+      "Solve for the exponents",
+      "Find k from theory or experiment"
+     ],
+     "say": "Here is the recipe for predicting a formula. Choose the variables, write a product of powers, equate the powers of mass, length and time, solve, and leave the constant to experiment."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T = k\\,m^a L^b g^c",
+      "\\mathrm{T} = \\mathrm{M}^a\\,\\mathrm{L}^{b+c}\\,\\mathrm{T}^{-2c}",
+      "a = 0,\\quad b + c = 0,\\quad -2c = 1",
+      "T = k\\sqrt{L/g}"
+     ],
+     "say": "For a pendulum, the period might depend on mass, length and g. Matching powers forces the mass exponent to be zero, so the period goes as the square root of length over g."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*pi*sqrt(x/9.81)",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "T = 2π√(L/9.81), period in s against length in m",
+     "say": "Here is that law with the constant two pi and g equal to nine point eight one. A one metre pendulum has a period of almost exactly two seconds, and quartering the length halves the period."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f = k\\,\\gamma^a\\rho^b r^c",
+      "\\mathrm{T^{-1}} = \\mathrm{M}^{a+b}\\,\\mathrm{L}^{-3b+c}\\,\\mathrm{T}^{-2a}",
+      "a = \\tfrac12,\\quad b = -\\tfrac12,\\quad c = -\\tfrac32",
+      "f = k\\sqrt{\\dfrac{\\gamma}{\\rho r^3}}"
+     ],
+     "say": "The same recipe works for a quivering liquid drop held together by surface tension. The frequency must go as the square root of surface tension over density times radius cubed."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^(-1.5)",
+     "x": [
+      0.2,
+      3
+     ],
+     "y": [
+      0,
+      8
+     ],
+     "show": [
+      "point 1",
+      "point 2"
+     ],
+     "label": "f ∝ r^(−3/2), relative frequency against relative radius",
+     "say": "So frequency falls as radius to the power minus three halves. Doubling the radius divides the frequency by two root two, about two point eight three, without knowing any constant."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{F}{\\rho v^2 r^2} = \\varphi\\!\\left(\\dfrac{\\rho v r}{\\eta}\\right)",
+      "\\text{slow: } \\varphi \\propto \\dfrac{1}{\\mathrm{Re}}\\ \\Rightarrow\\ F \\propto \\eta r v",
+      "\\text{fast: } \\varphi \\to \\text{const}\\ \\Rightarrow\\ F \\propto \\rho v^2 r^2"
+     ],
+     "say": "With five quantities and three dimensions there are two dimensionless groups, so drag is a function of the Reynolds number. Physics in each limit then fixes the function and gives the two drag laws."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; x^2",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      9
+     ],
+     "label": "drag ∝ v (slow) and drag ∝ v² (fast)",
+     "say": "The straight line is slow, viscous drag, proportional to speed. The parabola is fast, turbulent drag, proportional to speed squared. Real drag curves bend from one to the other as speed rises."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Check the dimensions of every MCQ option first",
+      "Arguments of sin, exp and ln are dimensionless",
+      "Homogeneous is necessary, not sufficient",
+      "Dimensional analysis cannot find 2π or ½"
+     ],
+     "say": "To finish: in a multiple choice paper check dimensions first, remember that function arguments are dimensionless, and never trust a formula just because it is homogeneous."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-1-2",
+   "title": "Scalars, vectors and uncertainties",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Scalars, vectors and uncertainties",
+     "sub": "How quantities add, and how sure we are of them",
+     "say": "Some quantities need only a size, others a size and a direction. In this film we add and multiply vectors, then learn how measurement uncertainties combine and how to quote a result honestly."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Scalars",
+      "items": [
+       "magnitude only",
+       "distance, speed, mass",
+       "energy, time, current",
+       "add by arithmetic"
+      ]
+     },
+     "right": {
+      "title": "Vectors",
+      "items": [
+       "magnitude and direction",
+       "displacement, velocity, weight",
+       "force, momentum, torque",
+       "add by the triangle rule"
+      ]
+     },
+     "say": "Scalars have only a magnitude and add like ordinary numbers. Vectors have a direction as well and add head to tail. Current has a sense along a wire, but it still adds as a scalar."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(25 + 24*cos(x))",
+     "x": [
+      0,
+      3.1416
+     ],
+     "y": [
+      0,
+      8
+     ],
+     "show": [
+      "point 1.5708"
+     ],
+     "label": "R in N against the angle θ in rad, for forces of 3 N and 4 N",
+     "say": "The resultant of a three newton and a four newton force depends on the angle between them. It falls from seven newtons when parallel, through five at a right angle, to one newton when opposite."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "R_x = A + B\\cos\\theta,\\qquad R_y = B\\sin\\theta",
+      "R^2 = A^2 + 2AB\\cos\\theta + B^2(\\cos^2\\theta + \\sin^2\\theta)",
+      "R = \\sqrt{A^2 + B^2 + 2AB\\cos\\theta}"
+     ],
+     "say": "To see why, put the first vector along x and resolve the second. Add the components, square, and use cos squared plus sin squared equals one. The cosine rule for the resultant drops out."
+    },
+    {
+     "kind": "graph",
+     "fn": "5*cos(x); 5*sin(x)",
+     "x": [
+      0,
+      1.5708
+     ],
+     "y": [
+      0,
+      5.5
+     ],
+     "show": [
+      "point 0.5236"
+     ],
+     "label": "components of a 5 N force in N against its angle θ to the x-axis in rad",
+     "say": "Resolving a five newton force: the x component falls as the cosine and the y component rises as the sine. At thirty degrees the components are four point three three and two point five newtons."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\mathbf{A}\\cdot\\mathbf{B} = AB\\cos\\theta = A_xB_x + A_yB_y + A_zB_z",
+      "W = \\mathbf{F}\\cdot\\mathbf{s}",
+      "\\lvert\\mathbf{A}\\times\\mathbf{B}\\rvert = AB\\sin\\theta,\\qquad \\mathbf{i}\\times\\mathbf{j} = \\mathbf{k}",
+      "\\boldsymbol{\\tau} = \\mathbf{r}\\times\\mathbf{F}"
+     ],
+     "say": "The dot product gives a scalar, largest for parallel vectors, and gives work. The cross product gives a vector perpendicular to both, largest for perpendicular vectors, and gives torque by the right-hand rule."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Random error",
+      "items": [
+       "scatter both ways",
+       "spoils precision",
+       "reduced by repeating and averaging"
+      ]
+     },
+     "right": {
+      "title": "Systematic error",
+      "items": [
+       "same shift every time",
+       "spoils accuracy",
+       "zero error, bad calibration",
+       "must be found and corrected"
+      ]
+     },
+     "say": "Random errors scatter readings both ways and spoil precision, and averaging reduces them. Systematic errors such as a zero error shift every reading the same way and spoil accuracy, so averaging cannot help."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Sum or difference: add absolute uncertainties",
+      "Product or quotient: add fractional uncertainties",
+      "Power n: multiply the fractional uncertainty by n",
+      "Round the uncertainty to 1 s.f.",
+      "Round the value to the same decimal place"
+     ],
+     "say": "Here are the simple rules. Sums and differences add absolute uncertainties, products and quotients add fractional ones, a power multiplies by the power, and the result is rounded to match its uncertainty."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "g = \\dfrac{4\\pi^2 L}{T^2} = 9.802\\ \\text{m s}^{-2}",
+      "\\dfrac{\\Delta g}{g} = \\dfrac{\\Delta L}{L} + 2\\dfrac{\\Delta T}{T} = 0.0025 + 0.0111",
+      "g = (9.8 \\pm 0.1)\\ \\text{m s}^{-2}"
+     ],
+     "say": "For the pendulum, the period is squared, so its fractional uncertainty counts twice. With these readings the timing dominates, and g is quoted as nine point eight plus or minus zero point one."
+    },
+    {
+     "kind": "graph",
+     "fn": "4.02*x; 4.14*x - 0.06; 3.90*x + 0.06",
+     "x": [
+      0,
+      1.2
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "label": "T² in s² against L in m: best fit and the two worst-fit lines",
+     "say": "On a graph of T squared against length, the best line has gradient four point zero two. The steepest and shallowest lines through the error bars have gradients four point one four and three point nine zero."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta m = \\tfrac12(4.14 - 3.90) = 0.12",
+      "g = \\dfrac{4\\pi^2}{m} = 9.82\\ \\text{m s}^{-2},\\qquad \\dfrac{\\Delta g}{g} = \\dfrac{\\Delta m}{m} = 3\\%",
+      "\\Delta z = \\sqrt{\\left(\\dfrac{\\partial f}{\\partial x}\\Delta x\\right)^2 + \\left(\\dfrac{\\partial f}{\\partial y}\\Delta y\\right)^2}"
+     ],
+     "say": "Half the spread of the worst-fit gradients is the uncertainty, about three percent, so g is nine point eight plus or minus zero point three. For independent errors, olympiads combine partial derivative terms in quadrature."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Write vectors in components; never add magnitudes",
+      "Check the quadrant of every angle",
+      "Uncertainties always add, never subtract",
+      "Multiply by the power for squares and cubes",
+      "Independent errors: add in quadrature"
+     ],
+     "say": "To finish: work in components, check the quadrant of angles, never subtract uncertainties, remember the power, and in olympiad work combine independent uncertainties in quadrature."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-2-1",
+   "title": "Motion in one dimension and motion graphs",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Motion in a straight line",
+     "sub": "Displacement, velocity, acceleration and their graphs",
+     "say": "Kinematics describes motion without asking what causes it. In this film we read motion graphs by their gradients and areas, derive the constant acceleration equations, and use calculus when the acceleration changes."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "displacement x: signed change of position",
+      "velocity v = dx/dt",
+      "acceleration a = dv/dt",
+      "gradient goes down: x to v to a",
+      "area goes up: a to change in v, v to change in x"
+     ],
+     "say": "Each quantity is the rate of change of the one before. So a gradient takes you from displacement to velocity to acceleration, and an area takes you back up, always giving a change."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3 - 2*x^2",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      -2,
+      10
+     ],
+     "show": [
+      "tangent 1.333"
+     ],
+     "label": "x in m against t in s, for x = t³ − 2t²",
+     "say": "This particle starts from rest with acceleration six t minus four. Its position first goes negative, turns round where the tangent is horizontal at four thirds of a second, then reaches nine metres at three seconds."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*x^2 - 4*x",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      -2,
+      16
+     ],
+     "show": [
+      "area 0 3"
+     ],
+     "label": "v in m s⁻¹ against t in s, for v = 3t² − 4t",
+     "say": "Its velocity graph dips below the axis until four thirds of a second. The area below counts as negative, so the total signed area from zero to three seconds is nine metres, the displacement."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "a = \\dfrac{v - u}{t}\\ \\Rightarrow\\ v = u + at",
+      "s = \\tfrac12(u + v)\\,t",
+      "s = ut + \\tfrac12 at^2",
+      "v^2 = u^2 + 2as"
+     ],
+     "say": "For constant acceleration the velocity graph is a straight line. Its gradient gives v equals u plus a t, the trapezium area gives the average velocity times time, and eliminating gives the other two."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "a = \\dfrac{dv}{dt} = \\dfrac{dv}{dx}\\dfrac{dx}{dt} = v\\dfrac{dv}{dx}",
+      "\\int_u^v v'\\,dv' = \\int_0^s a\\,dx",
+      "\\tfrac12 v^2 - \\tfrac12 u^2 = as"
+     ],
+     "say": "By calculus, the chain rule turns the acceleration into v times dv by dx. This identity holds for any motion, and with constant acceleration it integrates straight to v squared equals u squared plus two a s."
+    },
+    {
+     "kind": "graph",
+     "fn": "15*x - 4.905*x^2",
+     "x": [
+      0,
+      3.1
+     ],
+     "y": [
+      -1,
+      13
+     ],
+     "show": [
+      "point 1.529"
+     ],
+     "label": "height in m against t in s, ball thrown up at 15 m s⁻¹",
+     "say": "A ball thrown straight up at fifteen metres per second, with g equal to nine point eight one. It reaches eleven point five metres after one point five three seconds and lands after about three point zero six."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2; 16*x",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      400
+     ],
+     "show": [
+      "point 16"
+     ],
+     "label": "position in m against t in s: car x = t², lorry x = 16t",
+     "say": "A car accelerating at two metres per second squared chases a lorry at sixteen metres per second. The curves meet at sixteen seconds and two hundred and fifty six metres, when the car is going twice as fast."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "a given as a(t)",
+      "items": [
+       "dv = a dt",
+       "integrate twice",
+       "constants from initial v and x"
+      ]
+     },
+     "right": {
+      "title": "a given as a(x) or a(v)",
+      "items": [
+       "v dv = a dx",
+       "dt = dv / a for the time",
+       "dx = v dv / a for the distance"
+      ]
+     },
+     "say": "When the acceleration varies, the equations of uniform motion fail. If it depends on time, integrate twice. If it depends on position or speed, separate variables using v dv by dx."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{dv}{dt} = g - kv",
+      "\\int_0^v \\dfrac{dv'}{g - kv'} = t",
+      "v = \\dfrac{g}{k}\\left(1 - e^{-kt}\\right),\\qquad v_T = \\dfrac{g}{k}"
+     ],
+     "say": "Olympiad corner: with linear drag the acceleration is g minus k v. Separating variables and integrating from rest gives an exponential approach to the terminal speed g over k."
+    },
+    {
+     "kind": "graph",
+     "fn": "19.62*(1 - exp(-0.5*x)); 19.62; 9.81*x",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      22
+     ],
+     "show": [
+      "point 2"
+     ],
+     "label": "v in m s⁻¹ against t in s, linear drag with k = 0.50 per second",
+     "say": "With k equal to zero point five per second the terminal speed is nineteen point six metres per second. The curve starts along the free fall line and reaches twelve point four after two seconds."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Fix a positive direction and keep it",
+      "Areas below the axis are negative displacement",
+      "At the top, v = 0 but a = g",
+      "Use the uniform equations only for constant a",
+      "Otherwise separate variables with v dv/dx"
+     ],
+     "say": "To finish: choose a sign convention, count areas below the axis as negative, remember the acceleration at the top is still g, and use calculus whenever the acceleration is not constant."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-2-2",
+   "title": "Projectiles and relative motion",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Projectiles and relative motion",
+     "sub": "Two simple motions tied together by time, and velocities seen from moving frames",
+     "say": "A projectile is two simple motions at once: steady sideways motion and free fall, tied together by the time. Then we turn to relative velocity: rivers, rain and ships that pass."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x = ut\\cos\\theta,\\qquad v_x = u\\cos\\theta",
+      "y = ut\\sin\\theta - \\tfrac12gt^2,\\qquad v_y = u\\sin\\theta - gt",
+      "y = x\\tan\\theta - \\dfrac{gx^2}{2u^2\\cos^2\\theta}"
+     ],
+     "say": "Horizontally there is no acceleration, so the horizontal velocity never changes. Vertically the motion is free fall. Eliminating the time between them gives the path, a parabola opening downwards."
+    },
+    {
+     "kind": "param",
+     "x": "16.38*t",
+     "y": "11.47*t - 4.905*t^2",
+     "t": [
+      0,
+      2.339
+     ],
+     "say": "A ball kicked at twenty metres per second, thirty five degrees above level ground. It is in the air for two point three four seconds, rises six point seven one metres and lands thirty eight point three metres away."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T = \\dfrac{2u\\sin\\theta}{g},\\qquad H = \\dfrac{u^2\\sin^2\\theta}{2g}",
+      "R = \\dfrac{u^2\\sin2\\theta}{g},\\qquad R_{\\max} = \\dfrac{u^2}{g}\\ \\text{at}\\ 45^\\circ"
+     ],
+     "say": "Setting y to zero gives the time of flight, the top gives the greatest height, and the range is u squared sine two theta over g, greatest at forty five degrees. These hold only on level ground."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*tan(pi/6) - 9.81*x^2/(800*cos(pi/6)^2); x*tan(pi/3) - 9.81*x^2/(800*cos(pi/3)^2)",
+     "x": [
+      0,
+      36
+     ],
+     "y": [
+      0,
+      16
+     ],
+     "label": "height in m against horizontal distance x in m, u = 20 m s⁻¹ at 30° and 60°",
+     "say": "At twenty metres per second, launches at thirty and sixty degrees land at the same point, thirty five point three metres away. The steeper path rises three times as high: fifteen point three against five point one metres."
+    },
+    {
+     "kind": "param",
+     "x": "12.99*t",
+     "y": "25 + 7.5*t - 4.905*t^2",
+     "t": [
+      0,
+      3.148
+     ],
+     "say": "From a cliff twenty five metres high, a stone is thrown at fifteen metres per second, thirty degrees up. The quadratic for the time gives three point one five seconds and a landing forty point nine metres out."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Shortest time",
+      "items": [
+       "head straight across",
+       "t = d/v_b = 60/2.5 = 24 s",
+       "drift 1.5 × 24 = 36 m downstream"
+      ]
+     },
+     "right": {
+      "title": "Shortest path",
+      "items": [
+       "head 36.9° upstream",
+       "ground speed √(2.5² − 1.5²) = 2.0 m s⁻¹",
+       "t = 60/2.0 = 30 s"
+      ]
+     },
+     "say": "A river sixty metres wide flows at one point five metres per second, and a boat moves at two point five. Heading straight across is quickest, twenty four seconds; landing exactly opposite takes thirty seconds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec v_{AB} = \\vec v_A - \\vec v_B",
+      "\\vec v_{\\text{rain}} - \\vec v_c = (-4.0,\\ -6.0)\\ \\text{m s}^{-1}",
+      "\\lvert\\vec v\\rvert = 7.2\\ \\text{m s}^{-1},\\qquad \\tan^{-1}\\tfrac{4.0}{6.0} = 33.7^\\circ"
+     ],
+     "say": "The velocity of A relative to B is A's velocity minus B's. Rain falling at six metres per second, seen by a cyclist riding at four, arrives at seven point two, thirty three point seven degrees from vertical."
+    },
+    {
+     "kind": "param",
+     "x": "10 - 0.006*t",
+     "y": "-0.008*t",
+     "t": [
+      0,
+      1200
+     ],
+     "say": "In ship A's frame, ship B starts ten kilometres east and moves in a straight line at ten metres per second. The closest point, eight kilometres from A, is reached after six hundred seconds."
+    },
+    {
+     "kind": "graph",
+     "fn": "20.39 - 0.01226*x^2; 0.5774*x - 0.01635*x^2; x - 0.02453*x^2; 1.732*x - 0.04905*x^2",
+     "x": [
+      0,
+      42
+     ],
+     "y": [
+      0,
+      22
+     ],
+     "label": "height in m against x in m: safety parabola and paths at 30°, 45° and 60°, u = 20 m s⁻¹",
+     "say": "At twenty metres per second, every path touches one outer curve, the safety parabola. Its top is twenty point four metres up and it meets the ground at forty point eight metres, the maximum range."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T = \\dfrac{2u\\sin\\theta}{g\\cos\\beta}",
+      "\\theta_{\\text{best}} = 45^\\circ - \\tfrac12\\beta,\\qquad R_{\\max} = \\dfrac{u^2}{g(1 + \\sin\\beta)}",
+      "u = 20\\ \\text{m s}^{-1},\\ \\beta = 30^\\circ:\\ R_{\\max} = 27.2\\ \\text{m}"
+     ],
+     "say": "On a slope, take axes along and across it. The best launch bisects the angle between the slope and the vertical. At twenty metres per second up a thirty degree slope, the best range is twenty seven point two metres."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Horizontal and vertical motions are independent",
+      "Level-ground formulas only when landing at launch height",
+      "At the top the velocity is horizontal, not zero",
+      "v_AB = v_A − v_B",
+      "Two projectiles see each other move in straight lines"
+     ],
+     "say": "To finish: split the motion and connect the parts by time, use level ground formulas only on level ground, and subtract velocities for relative motion. Two projectiles always see each other moving in straight lines."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-3-1",
+   "title": "Newton's laws, free-body diagrams, friction and connected bodies",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Forces change motion",
+     "sub": "Newton's laws, friction and bodies joined by strings",
+     "say": "A force is needed to change a velocity, not to keep it. In this film we turn Newton's three laws into a method: isolate each body, draw its forces, and write the second law."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "First law: no resultant force, constant velocity",
+      "Second law: resultant force = ma, in an inertial frame",
+      "Third law: A on B equals minus B on A, same type, different bodies"
+     ],
+     "say": "These are the three laws. The first defines inertial frames, the second links resultant force to acceleration, and the third pairs forces that act on two different bodies, so they never cancel."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Isolate one body",
+      "Draw the weight mg",
+      "At each contact add N and friction",
+      "At each string add a tension",
+      "Choose axes along the acceleration",
+      "Write the second law on each axis"
+     ],
+     "say": "Here is the free-body recipe. Draw the body alone, add the weight, then a normal reaction and friction at every contact and a tension at every string, and resolve along the acceleration."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1+sign(88.29-x))/2*x + (1-sign(88.29-x))/2*58.86",
+     "x": [
+      0,
+      150
+     ],
+     "y": [
+      0,
+      100
+     ],
+     "show": [
+      "point 80"
+     ],
+     "label": "friction in N against horizontal push in N, 20 kg box",
+     "say": "Push a 20 kg box with mu s 0.45 and mu k 0.30. Static friction matches the push up to 88.3 newtons, then the box slips and friction drops to 58.9 newtons."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "N = mg\\cos\\theta",
+      "mg\\sin\\theta - \\mu_k mg\\cos\\theta = ma",
+      "a = g(\\sin\\theta - \\mu_k\\cos\\theta)",
+      "\\text{on the point of slipping: } \\tan\\theta_{\\max} = \\mu_s"
+     ],
+     "say": "On an incline, resolve along and across the slope. The normal reaction is mg cos theta, friction subtracts mu k g cos theta from the acceleration, and a block just slips when tan theta equals mu s."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T - \\mu_k m_1 g = m_1 a",
+      "m_2 g - T = m_2 a",
+      "a = \\dfrac{(m_2 - \\mu_k m_1)g}{m_1 + m_2}",
+      "T = \\dfrac{m_1 m_2 g(1 + \\mu_k)}{m_1 + m_2}"
+     ],
+     "say": "For a block on a rough table pulled by a hanging mass, write one equation per body. Adding them removes the tension: net driving force over total mass gives the acceleration."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x-1)/(x+1)",
+     "x": [
+      1,
+      10
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 1.5",
+      "asymptote y=1"
+     ],
+     "label": "Atwood machine: a/g against the mass ratio m1/m2",
+     "say": "The Atwood acceleration as a fraction of g, against the mass ratio. Masses of 3 and 2 kilograms, ratio 1.5, give one fifth of g. However large the ratio, the acceleration never reaches g."
+    },
+    {
+     "kind": "graph",
+     "fn": "60*(9.81+x)",
+     "x": [
+      -9.81,
+      5
+     ],
+     "y": [
+      0,
+      900
+     ],
+     "show": [
+      "point 0",
+      "point 1.5",
+      "point -9.81"
+     ],
+     "label": "scale reading in N against lift acceleration in m s⁻², upward positive",
+     "say": "For a 60 kg student the scale reading is a straight line in the upward acceleration: 589 newtons at rest, 679 at 1.5 metres per second squared, and zero in free fall."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Balanced forces on one body",
+      "items": [
+       "weight of the book and N on the book",
+       "equal only when there is no vertical acceleration",
+       "different types of force"
+      ]
+     },
+     "right": {
+      "title": "Third-law pairs",
+      "items": [
+       "book pulls Earth, Earth pulls book",
+       "always equal, at every instant",
+       "same type, act on different bodies"
+      ]
+     },
+     "say": "Weight and normal reaction on a book balance only because the book is not accelerating. A true third-law pair involves two bodies swapping roles, is always equal, and is one type of force."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x + 2y = \\text{const} \\Rightarrow a_A = 2a_B",
+      "T = m_A a_A,\\qquad m_B g - 2T = m_B a_B",
+      "a_B = \\dfrac{m_B g}{m_B + 4m_A}"
+     ],
+     "say": "With a movable pulley, fixed string length makes block A move twice as far as block B. Two strands hold the pulley, and A behaves as if its mass were four times larger."
+    },
+    {
+     "kind": "graph",
+     "fn": "9.81*sin(x)*cos(x)/(3+sin(x)^2)",
+     "x": [
+      0,
+      1.5708
+     ],
+     "y": [
+      0,
+      2
+     ],
+     "show": [
+      "point 0.5236"
+     ],
+     "label": "free wedge acceleration in m s⁻² against angle in rad, 1 kg block, 3 kg wedge",
+     "say": "For a 1 kg block on a smooth 3 kg wedge that can slide, the wedge's acceleration against angle in radians. At thirty degrees it is 1.31 metres per second squared; it vanishes at both ends."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Static friction only reaches mu s N at the point of slipping",
+      "N is not always mg",
+      "Third-law partners act on different bodies",
+      "Movable pulleys: use the string-length constraint",
+      "Accelerating frame: add the pseudo-force minus m a0"
+     ],
+     "say": "To finish: friction is only as large as it needs to be, the normal reaction is not always mg, third-law partners never cancel, and constraints and pseudo-forces handle the olympiad cases."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-3-2",
+   "title": "Momentum, impulse and collisions",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Momentum and collisions",
+     "sub": "Impulse, conservation, restitution and the centre-of-mass frame",
+     "say": "Momentum is mass times velocity, a vector. In this film we see how impulse changes it, why an isolated system keeps its total, and how collisions share it out."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec p = m\\vec v",
+      "\\vec F = \\dfrac{d\\vec p}{dt}",
+      "\\vec J = \\int \\vec F\\,dt = \\Delta\\vec p"
+     ],
+     "say": "Momentum is m v. Newton's second law in full says force is the rate of change of momentum, and integrating over time shows that impulse, the integral of force, equals the change of momentum."
+    },
+    {
+     "kind": "graph",
+     "fn": "((600*x+400*(5-x)-abs(600*x-400*(5-x)))/2 + abs((600*x+400*(5-x)-abs(600*x-400*(5-x)))/2))/2",
+     "x": [
+      0,
+      6
+     ],
+     "y": [
+      0,
+      1400
+     ],
+     "show": [
+      "area 0 5"
+     ],
+     "label": "force in N against time in ms",
+     "say": "The force on a 0.15 kg ball rises to 1200 newtons in 2 milliseconds and falls to zero at 5. The shaded area is an impulse of 3.0 newton seconds, so the ball leaves at 20 metres per second."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*exp(-((x-5)/0.5)^2); 0.75*exp(-((x-5)/2)^2)",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      3.3
+     ],
+     "label": "force in kN against time in ms, hard and soft impacts",
+     "say": "Two impacts with the same impulse: a hard one lasting about a millisecond and a soft one four times longer. Equal areas give equal momentum change, but the soft impact's peak force is four times smaller."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Isolated system: no resultant external force",
+      "Short collision: external impulse negligible",
+      "One component: no external force along that direction",
+      "Internal forces cancel in third-law pairs"
+     ],
+     "say": "Total momentum is conserved when the external force is zero, when a collision is so short that external impulses are negligible, or along any direction in which no external force acts."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Elastic, e = 1",
+      "items": [
+       "momentum conserved",
+       "kinetic energy conserved",
+       "relative velocity reversed"
+      ]
+     },
+     "right": {
+      "title": "Perfectly inelastic, e = 0",
+      "items": [
+       "momentum conserved",
+       "largest possible kinetic energy loss",
+       "bodies move off together"
+      ]
+     },
+     "say": "Momentum is conserved in both. An elastic collision also keeps kinetic energy and reverses the relative velocity; a perfectly inelastic one loses as much kinetic energy as momentum allows, and the bodies stick."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "m_1(u_1 - v_1) = m_2(v_2 - u_2)",
+      "m_1(u_1^2 - v_1^2) = m_2(v_2^2 - u_2^2)",
+      "v_2 - v_1 = u_1 - u_2",
+      "v_1 = \\dfrac{m_1 - m_2}{m_1 + m_2}u_1,\\quad v_2 = \\dfrac{2m_1}{m_1 + m_2}u_1\\quad (u_2 = 0)"
+     ],
+     "say": "Write momentum and kinetic energy, factorise the difference of squares and divide. The relative velocity reverses, and with the target at rest the two final velocities follow."
+    },
+    {
+     "kind": "graph",
+     "fn": "(1-x)/(1+x); 2/(1+x)",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      -1.1,
+      2.1
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "final velocities divided by u against the mass ratio m2/m1, target at rest",
+     "say": "Final velocities over the incoming speed, against the mass ratio. At ratio one the first body stops and the second takes all the speed; a very light target leaves at twice u, a heavy one throws the first body back."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{impact: } mv = (m + M)V",
+      "\\text{swing: } \\tfrac12(m + M)V^2 = (m + M)gh",
+      "v = \\dfrac{m + M}{m}\\sqrt{2gh}"
+     ],
+     "say": "The ballistic pendulum has two stages. The short impact conserves momentum but not energy; the swing conserves energy but not momentum. Together they give the bullet's speed from the height of the swing."
+    },
+    {
+     "kind": "graph",
+     "fn": "x/(1+x)",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 1",
+      "asymptote y=1"
+     ],
+     "label": "fraction of kinetic energy lost against M/m, body sticking to a target at rest",
+     "say": "When a body sticks to a stationary target, the fraction of kinetic energy lost is M over m plus M. Equal masses lose half, and a bullet in a block a hundred times heavier loses ninety-nine percent."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "K = \\tfrac12 MV^2 + \\tfrac12\\mu u_{\\text{rel}}^2",
+      "\\mu = \\dfrac{m_1 m_2}{m_1 + m_2}",
+      "\\Delta K_{\\max} = \\tfrac12\\mu u_{\\text{rel}}^2"
+     ],
+     "say": "In the centre-of-mass frame, kinetic energy splits into the motion of the centre of mass, fixed by momentum, and an internal part. Only the internal part, a half mu u rel squared, can ever be lost."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Momentum change at a wall: add the speeds",
+      "Impulse is the area under the F-t graph",
+      "Write momentum first, then one more fact",
+      "Equal-mass elastic glancing collision: paths at 90 degrees",
+      "Explosion: lighter piece takes more kinetic energy"
+     ],
+     "say": "To finish: reversing velocities add, impulse is an area, momentum comes first in every collision, equal elastic balls part at right angles, and in an explosion the lighter piece takes most energy."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-4-1",
+   "title": "Work, energy and power",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Work, energy and power",
+     "sub": "Forces through distances, stored energy, and the rate of transfer",
+     "say": "Work moves energy from one place to another. In this film we measure work, store it as potential energy, track it with conservation laws, and find the rate of transfer, which is power."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W = \\vec F\\cdot\\vec s = Fs\\cos\\theta",
+      "W = 150\\times12\\times\\cos35^\\circ = 1.47\\times10^3\\ \\text{J}"
+     ],
+     "say": "Work is force times displacement times the cosine of the angle between them. A rope at thirty five degrees with tension one hundred fifty newtons, dragging a crate twelve metres, does about fourteen hundred seventy joules."
+    },
+    {
+     "kind": "graph",
+     "fn": "(200*x + 40 - abs(200*x - 40))/2",
+     "x": [
+      0,
+      0.6
+     ],
+     "y": [
+      0,
+      50
+     ],
+     "show": [
+      "area 0 0.5"
+     ],
+     "label": "force in N against displacement x in m",
+     "say": "Work is the area under a force displacement graph. The force rises to forty newtons over twenty centimetres, then stays there. Four joules plus twelve gives sixteen, so a two kilogram trolley reaches four metres per second."
+    },
+    {
+     "kind": "graph",
+     "fn": "800*x",
+     "x": [
+      0,
+      0.22
+     ],
+     "y": [
+      0,
+      180
+     ],
+     "show": [
+      "area 0.1 0.2"
+     ],
+     "label": "spring force in N against extension x in m, k = 800 N m⁻¹",
+     "say": "For a spring the force is k x, so the stored energy is a triangle, half k x squared. Stretching from ten to twenty centimetres costs the shaded twelve joules, three times the first four joules."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "a = \\dfrac{dv}{dt} = v\\dfrac{dv}{dx}",
+      "W = \\displaystyle\\int F\\,dx = \\int_u^v mv\\,dv",
+      "W_{\\text{total}} = \\tfrac12mv^2 - \\tfrac12mu^2"
+     ],
+     "say": "Writing the acceleration as v times d v by d x turns the integral of force over distance into an integral of m v d v. So the total work equals the change in kinetic energy."
+    },
+    {
+     "kind": "graph",
+     "fn": "19.62*x; 98.1 - 19.62*x; 98.1",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      110
+     ],
+     "label": "energy in J against height x in m, 2.0 kg ball dropped from 5.0 m",
+     "say": "A two kilogram ball is dropped from five metres. As the height falls, potential energy turns into kinetic energy, but their sum stays at ninety eight point one joules while only gravity does work."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Conservative",
+      "items": [
+       "work independent of the path",
+       "zero work round a closed loop",
+       "gravity, springs, electrostatics",
+       "has a potential energy, F = −dU/dx"
+      ]
+     },
+     "right": {
+      "title": "Non-conservative",
+      "items": [
+       "work depends on the path length",
+       "kinetic friction, air resistance",
+       "turns mechanical energy into internal energy",
+       "K₁ + U₁ = K₂ + U₂ + f d"
+      ]
+     },
+     "say": "Conservative forces do work that depends only on the end points, so they have a potential energy. Friction does not: the longer the path, the more mechanical energy it turns into internal energy."
+    },
+    {
+     "kind": "graph",
+     "fn": "(60000/x - 2400)/1200",
+     "x": [
+      5,
+      30
+     ],
+     "y": [
+      -0.5,
+      8.5
+     ],
+     "show": [
+      "point 15",
+      "point 25"
+     ],
+     "label": "acceleration in m s⁻² against speed x in m s⁻¹, 1200 kg car at 60 kW",
+     "say": "A twelve hundred kilogram car at sixty kilowatts against a resistance of twenty four hundred newtons. Its acceleration is one point three three at fifteen metres per second and zero at twenty five, the top speed."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^3 - 3*x",
+     "x": [
+      -2.2,
+      2.2
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "point 1",
+      "point -1"
+     ],
+     "label": "potential energy U in J against x in m",
+     "say": "For U equals x cubed minus three x, the force is minus the slope. The minimum at x equals one, where U is minus two joules, is stable; the maximum at minus one, U two joules, is unstable."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "U \\approx U(x_0) + \\tfrac12U''(x_0)(x - x_0)^2",
+      "k_{\\text{eff}} = U''(x_0),\\qquad \\omega = \\sqrt{U''(x_0)/m}",
+      "U = x^3 - 3x:\\quad U''(1) = 6\\ \\text{J m}^{-2}"
+     ],
+     "say": "Near a stable minimum every potential looks like a spring, with stiffness equal to the second derivative. Here it is six joules per metre squared, so a one point five kilogram body oscillates at two radians per second."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "U = -\\dfrac{Mgx^2}{2L}",
+      "\\tfrac12Mv^2 - \\dfrac{Mgx^2}{2L} = -\\dfrac{Mgd^2}{2L}",
+      "v = \\sqrt{\\dfrac{g(L^2 - d^2)}{L}}"
+     ],
+     "say": "For a chain sliding off a smooth table the hanging part's potential energy is minus M g x squared over two L. With half a metre hanging, a two metre chain leaves at four point two nine metres per second."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "W = Fs cos θ; work is the area under F against x",
+      "Work-energy theorem: W_total = ΔK",
+      "½kx²: stretching a loaded spring costs more",
+      "Only conservative forces: K + U is constant",
+      "P = Fv; top speed P/R",
+      "F = −dU/dx; minima stable, maxima unstable"
+     ],
+     "say": "To finish: work is the area under force against displacement, total work changes kinetic energy, mechanical energy is conserved without friction, power is force times velocity, and an energy curve shows every equilibrium."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-5-1",
+   "title": "Circular motion",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Circular motion",
+     "sub": "Constant speed, changing velocity, and the force that bends the path",
+     "say": "A body moving in a circle is always accelerating, because its velocity keeps changing direction. In this film we find that acceleration and see which real forces supply it."
+    },
+    {
+     "kind": "param",
+     "x": "2*cos(t)",
+     "y": "2*sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "Here a point goes once round a circle of radius two as the angle runs from zero to two pi radians. Its velocity is always along the tangent, at right angles to the radius."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "s = r\\theta \\;\\Rightarrow\\; v = r\\omega",
+      "\\omega = \\dfrac{2\\pi}{T} = 2\\pi f",
+      "1200\\ \\text{rev min}^{-1} = 1200\\times\\dfrac{2\\pi}{60} = 126\\ \\text{rad s}^{-1}"
+     ],
+     "say": "Arc length is radius times angle in radians, so speed is radius times angular velocity. Angular velocity is two pi over the period. Revolutions per minute must be converted, multiplying by two pi over sixty."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "|\\delta\\vec v| \\approx v\\,\\delta\\theta",
+      "a = \\dfrac{v\\,\\delta\\theta}{\\delta t} = v\\omega",
+      "a = \\dfrac{v^2}{r} = r\\omega^2 \\quad \\text{towards the centre}"
+     ],
+     "say": "In a short time the velocity turns through the same small angle as the radius, so its change is v times that angle, pointing inwards. Dividing by the time gives v squared over r."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Situation",
+      "items": [
+       "car on a flat bend",
+       "car on a banked track",
+       "conical pendulum",
+       "stone at the top of a vertical circle"
+      ]
+     },
+     "right": {
+      "title": "Real force giving mv²/r",
+      "items": [
+       "static friction from the road",
+       "horizontal component of the normal force",
+       "horizontal component of the tension",
+       "tension plus weight, both downwards"
+      ]
+     },
+     "say": "Centripetal force is never a new force. On the left are four situations; on the right is the real force, or the component of it, that points towards the centre in each."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "N\\cos\\theta = mg",
+      "N\\sin\\theta = \\dfrac{mv^2}{r}",
+      "\\tan\\theta = \\dfrac{v^2}{rg}"
+     ],
+     "say": "On a frictionless banked track the vertical part of the normal force holds up the car and the horizontal part bends its path. Dividing gives tan theta equals v squared over r g, independent of mass."
+    },
+    {
+     "kind": "graph",
+     "fn": "atan(x^2/(50*9.81))*180/pi",
+     "x": [
+      0,
+      40
+     ],
+     "y": [
+      0,
+      90
+     ],
+     "show": [
+      "point 20"
+     ],
+     "label": "design banking angle in degrees against speed in m/s, r = 50 m",
+     "say": "This graph shows the banking angle needed on a bend of radius fifty metres. At twenty metres per second the angle is about thirty nine degrees, and it creeps towards ninety at high speed."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T\\cos\\theta = mg",
+      "T\\sin\\theta = m\\omega^2 L\\sin\\theta \\;\\Rightarrow\\; T = m\\omega^2L",
+      "\\cos\\theta = \\dfrac{g}{\\omega^2L},\\qquad T_{\\text{rev}} = 2\\pi\\sqrt{\\dfrac{L\\cos\\theta}{g}}"
+     ],
+     "say": "For a conical pendulum the radius is L sine theta, so the horizontal equation gives the tension as m omega squared L. The vertical equation then fixes the angle and the period."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{top: } T_t + mg = \\dfrac{mv_t^2}{r}",
+      "\\text{bottom: } T_b - mg = \\dfrac{mv_b^2}{r}",
+      "v_b^2 = v_t^2 + 4gr \\;\\Rightarrow\\; T_b - T_t = 6mg"
+     ],
+     "say": "In a vertical circle, weight helps at the top and opposes at the bottom. Energy links the two speeds through a drop of two r, and the tensions always differ by six m g."
+    },
+    {
+     "kind": "graph",
+     "fn": "3 + 3*cos(x)",
+     "x": [
+      0,
+      6.283
+     ],
+     "y": [
+      0,
+      7
+     ],
+     "show": [
+      "point 3.14"
+     ],
+     "label": "T/mg against angle from the bottom in rad, slowest motion on a string",
+     "say": "For the slowest motion that completes the circle, tension divided by m g is three plus three cos theta. It is six at the bottom and falls to exactly zero at the top, at pi radians."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*cos(x) - 2",
+     "x": [
+      0,
+      1.6
+     ],
+     "y": [
+      -2.5,
+      1.2
+     ],
+     "show": [
+      "point 0.841"
+     ],
+     "label": "N/mg against angle from the vertical in rad, particle on a smooth hemisphere",
+     "say": "A particle sliding from rest on a smooth hemisphere has normal force m g times three cos theta minus two. It reaches zero at cos theta equals two thirds, about forty eight degrees, where the particle leaves."
+    },
+    {
+     "kind": "graph",
+     "fn": "acos(1/x^2)*180/pi",
+     "x": [
+      1,
+      4
+     ],
+     "y": [
+      0,
+      90
+     ],
+     "show": [
+      "point 2"
+     ],
+     "label": "bead angle in degrees against ω/√(g/R), rotating hoop",
+     "say": "A bead on a spinning hoop stays at the bottom until omega reaches root g over R. Faster, it sits where cos theta is g over omega squared R; at twice that rate the angle is seventy five degrees."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Velocity is tangential; acceleration v²/r points inwards",
+      "Centripetal force = net inward real force",
+      "Radial Newton's law at a point, energy between points",
+      "String: v at top at least √(gr); rod: just above zero",
+      "Loop-the-loop: release from at least 2.5R"
+     ],
+     "say": "To finish: the acceleration is v squared over r towards the centre, supplied by real forces. Use the radial equation at a point and energy between points, and remember the string, rod and loop results."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-6-1",
+   "title": "Gravitational field and potential",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Gravitational field and potential",
+     "sub": "Force per kilogram, work per kilogram, and how they are linked",
+     "say": "A mass fills the space around it with a gravitational field. In this film we describe it two ways: by the field strength, a vector, and by the potential, a single number at each point."
+    },
+    {
+     "kind": "field",
+     "p": "-x/(x^2+y^2)^1.5",
+     "q": "-y/(x^2+y^2)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "show": [
+      "flow"
+     ],
+     "say": "These arrows show the field of a point mass at the origin. Every arrow points inwards, and the arrows grow quickly near the centre because the field strength falls as one over r squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F = \\dfrac{GMm}{r^2}",
+      "g = \\dfrac{F}{m} = \\dfrac{GM}{r^2}",
+      "g_0 = \\dfrac{GM}{R^2} \\;\\Rightarrow\\; GM = g_0R^2"
+     ],
+     "say": "Dividing Newton's law by the test mass gives the field strength, G M over r squared. At the Earth's surface this is nine point eight one, so G M can always be replaced by g nought R squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x + 1/x^2 - abs(x - 1/x^2))/2",
+     "x": [
+      0.02,
+      4
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "g/g₀ against r/R for a uniform sphere",
+     "say": "For a uniform sphere the field rises in a straight line from zero at the centre to its greatest value at the surface, marked at r equals R, and then falls away as one over r squared."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "M(r) = M\\dfrac{r^3}{R^3}",
+      "g(r) = \\dfrac{GM(r)}{r^2} = \\dfrac{GM}{R^3}\\,r",
+      "g_d = g_0\\left(1 - \\dfrac{d}{R}\\right),\\qquad g_h = g_0\\dfrac{R^2}{(R+h)^2}"
+     ],
+     "say": "Inside, the outer shells give no net pull, so only the mass within radius r counts. That makes g proportional to r, and gives the formulas for g at a depth d and at a height h."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W = \\int_\\infty^r\\left(-\\dfrac{GMm}{x^2}\\right)dx = -\\dfrac{GMm}{r}",
+      "V = -\\dfrac{GM}{r},\\qquad U = -\\dfrac{GMm}{r}",
+      "g = -\\dfrac{dV}{dr}"
+     ],
+     "say": "Bringing a mass in from infinity, the agent holds it back and does negative work. So the potential is minus G M over r, zero at infinity, and the field is minus the potential gradient."
+    },
+    {
+     "kind": "graph",
+     "fn": "-1/x",
+     "x": [
+      1,
+      6
+     ],
+     "y": [
+      -1.2,
+      0
+     ],
+     "show": [
+      "tangent 2"
+     ],
+     "label": "V/(GM/R) against r/R outside the planet",
+     "say": "Outside the planet the potential is minus one over r in these units. It starts at minus one on the surface and rises towards zero. The tangent at r equals two R has slope one quarter, the field there."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{GM_E}{x^2} = \\dfrac{GM_M}{(D - x)^2}",
+      "\\dfrac{x}{D - x} = \\sqrt{\\dfrac{M_E}{M_M}} = 9.01",
+      "x = 0.900\\,D = 3.46\\times10^{8}\\ \\text{m}"
+     ],
+     "say": "Between the Earth and the Moon the two fields cancel where the distances are in the ratio nine to one, the square root of the mass ratio. That neutral point is nine tenths of the way to the Moon."
+    },
+    {
+     "kind": "graph",
+     "fn": "-(81.2/x + 1/(1 - x))",
+     "x": [
+      0.05,
+      0.98
+     ],
+     "y": [
+      -400,
+      0
+     ],
+     "show": [
+      "point 0.9"
+     ],
+     "label": "potential along the Earth–Moon line (arbitrary units) against x/D",
+     "say": "Here is the potential along the Earth Moon line. It is negative everywhere, but it has a maximum at nine tenths of the distance, where the field is zero. Past that hilltop a spacecraft falls to the Moon."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Inside: g = (g₀/R) r towards the centre",
+      "Take the component along a chord",
+      "It is (g₀/R) x, x from the midpoint",
+      "So a = −(g₀/R) x: simple harmonic motion",
+      "T = 2π√(R/g₀) ≈ 84 min for every chord"
+     ],
+     "say": "For a straight tunnel through a uniform Earth, the component of the field along the tunnel is proportional to the distance from its midpoint. That is simple harmonic motion with a period of about eighty four minutes."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(2*pi*x/84.4)",
+     "x": [
+      0,
+      170
+     ],
+     "y": [
+      -1.2,
+      1.2
+     ],
+     "label": "displacement / half-chord against t in min, tunnel through the Earth",
+     "say": "The object released at one end reaches the other end after about forty two minutes and returns after eighty four. This graph shows two full oscillations, the same for a short chord or a diameter."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec g = -\\tfrac43\\pi G\\rho\\,\\vec r + \\tfrac43\\pi G\\rho\\,(\\vec r - \\vec d)",
+      "\\vec g = -\\tfrac43\\pi G\\rho\\,\\vec d"
+     ],
+     "say": "A sphere with a cavity is a full sphere plus a small sphere of negative density. Adding their fields, the position cancels, leaving a uniform field inside the cavity, parallel to the line between the centres."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "g = GM/r² outside, g ∝ r inside a uniform sphere",
+      "GM = g₀R²",
+      "V = −GM/r, zero at infinity, always negative",
+      "g = −dV/dr; work = m ΔV",
+      "Field zero does not mean potential zero"
+     ],
+     "say": "To finish: the field falls as one over r squared outside and grows linearly inside, the potential is negative and zero at infinity, and the field is minus its gradient. Use potential for every energy question."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-6-2",
+   "title": "Orbits, escape speed and Kepler's laws",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Orbits, escape speed and Kepler's laws",
+     "sub": "Falling round a planet, and getting away from it",
+     "say": "A satellite is a projectile that falls all the time while the ground curves away beneath it. Here we find orbital speeds, periods, energies and escape speed, and then Kepler's three laws."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}",
+      "v = \\sqrt{\\dfrac{GM}{r}}",
+      "r \\approx R:\\quad v = \\sqrt{g_0R} = 7.91\\ \\text{km s}^{-1}"
+     ],
+     "say": "Gravity supplies the centripetal force, so the satellite's mass cancels and the orbital speed is root G M over r. Just above the Earth's surface that is seven point nine one kilometres per second."
+    },
+    {
+     "kind": "param",
+     "x": "6.77*cos(2*pi*t/92.5)",
+     "y": "6.77*sin(2*pi*t/92.5)",
+     "t": [
+      0,
+      92.5
+     ],
+     "say": "The space station, four hundred kilometres up, circles at six point seven seven million metres from the Earth's centre at seven point six seven kilometres per second, and laps the Earth in ninety two point five minutes."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T = \\dfrac{2\\pi r}{v} = 2\\pi\\sqrt{\\dfrac{r^3}{GM}}",
+      "T^2 = \\dfrac{4\\pi^2}{GM}\\,r^3"
+     ],
+     "say": "The period is the circumference divided by the speed. Squaring gives Kepler's third law: T squared is proportional to r cubed, with a constant fixed by the central mass alone."
+    },
+    {
+     "kind": "graph",
+     "fn": "2.767*x^1.5",
+     "x": [
+      0.6,
+      5
+     ],
+     "y": [
+      0,
+      32
+     ],
+     "show": [
+      "point 4.22"
+     ],
+     "label": "period T in h against orbit radius x in units of 10⁷ m, Earth",
+     "say": "The period grows as the radius to the power three halves. The marked point, four point two two times ten to the seven metres, gives twenty four hours: the geostationary orbit, above the equator, turning west to east."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(2*x); -1/x; -1/(2*x)",
+     "x": [
+      1,
+      6
+     ],
+     "y": [
+      -1.1,
+      0.6
+     ],
+     "label": "K, U and E in units of GMm/R against r/R, circular orbits",
+     "say": "For circular orbits the kinetic energy is positive, the potential energy is twice the total, and the total is minus the kinetic. A lower orbit has less total energy but more speed."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Drag removes W",
+      "items": [
+       "E falls by W",
+       "r decreases",
+       "K = −E rises by W",
+       "U = 2E falls by 2W"
+      ]
+     },
+     "right": {
+      "title": "Engine adds W",
+      "items": [
+       "E rises by W",
+       "r increases",
+       "K falls by W",
+       "U rises by 2W"
+      ]
+     },
+     "say": "Drag lowers the total energy, so the orbit shrinks and the satellite speeds up: gravity does twice the work that drag removes. Energy added to raise a circular orbit leaves the satellite slower."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\tfrac12mv_{\\text{esc}}^2 - \\dfrac{GMm}{R} = 0",
+      "v_{\\text{esc}} = \\sqrt{\\dfrac{2GM}{R}} = 11.2\\ \\text{km s}^{-1}",
+      "v_{\\text{esc}} = \\sqrt2\\,v_{\\text{circ}}"
+     ],
+     "say": "To escape, the total energy must reach zero. From the Earth's surface that needs eleven point two kilometres per second, root two times the circular speed at the same radius, in any direction."
+    },
+    {
+     "kind": "param",
+     "x": "1.266*cos(t) - 0.266",
+     "y": "1.238*sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "A forward burn raising the speed by ten percent turns a circle of radius r into this ellipse, with the planet at a focus. The burn point is the perigee; the apogee is one point five three r away."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{dA}{dt} = \\tfrac12r^2\\dot\\theta = \\dfrac{L}{2m}",
+      "r_pv_p = r_av_a",
+      "v^2 = GM\\left(\\dfrac2r - \\dfrac1a\\right)"
+     ],
+     "say": "Equal areas in equal times is conservation of angular momentum, so a planet is fastest at perihelion. Together with energy it gives the vis viva equation for the speed anywhere on an ellipse."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "a = \\tfrac12(r_1 + r_2)",
+      "\\Delta v_1 = \\sqrt{\\dfrac{GM}{r_1}}\\left(\\sqrt{\\dfrac{2r_2}{r_1 + r_2}} - 1\\right)",
+      "t = \\pi\\sqrt{a^3/GM} = 5.28\\ \\text{h}"
+     ],
+     "say": "A Hohmann transfer uses half an ellipse touching both circles. From a three hundred kilometre orbit to geostationary radius, forward burns of two point four three and one point four seven kilometres per second take five point two eight hours."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "r_1 = \\dfrac{m_2a}{m_1 + m_2},\\qquad r_2 = \\dfrac{m_1a}{m_1 + m_2}",
+      "T^2 = \\dfrac{4\\pi^2a^3}{G(m_1 + m_2)}"
+     ],
+     "say": "Two stars orbit their common centre of mass, the heavier one on the smaller circle. Kepler's third law then holds with the total mass and the separation, which is how stellar masses are weighed."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "v = √(GM/r), T² ∝ r³",
+      "K = −E, U = 2E, and E < 0 when bound",
+      "v_esc = √2 × v_circ",
+      "Drag lowers the orbit and speeds the satellite up",
+      "Equal areas: r_p v_p = r_a v_a",
+      "Binary stars: total mass and separation"
+     ],
+     "say": "To finish: speed falls as one over root r, the period squared goes as r cubed, kinetic energy is minus the total, escape needs root two times orbital speed, and angular momentum fixes speeds round an ellipse."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-7-1",
+   "title": "Rotational kinematics, moment of inertia and torque",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Turning bodies",
+     "sub": "Angles, torques and the moment of inertia",
+     "say": "A rigid body turning about a fixed axis needs only one coordinate, an angle. In this film we copy linear motion into rotation, then use torque and moment of inertia to solve pulleys."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Linear",
+      "items": [
+       "displacement s",
+       "velocity v",
+       "acceleration a",
+       "mass m",
+       "force F, with F = ma"
+      ]
+     },
+     "right": {
+      "title": "Rotational",
+      "items": [
+       "angle θ in radians",
+       "angular velocity ω",
+       "angular acceleration α",
+       "moment of inertia I",
+       "torque τ, with τ = Iα"
+      ]
+     },
+     "say": "Here is the dictionary. Every linear quantity has a rotational partner, and Newton's second law F equals m a becomes torque equals moment of inertia times angular acceleration."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\omega = \\omega_0 + \\alpha t",
+      "\\theta = \\omega_0 t + \\tfrac12\\alpha t^2",
+      "\\omega^2 = \\omega_0^2 + 2\\alpha\\theta",
+      "\\theta = \\tfrac12(\\omega_0 + \\omega)t"
+     ],
+     "say": "With constant angular acceleration, the four equations of uniform motion carry over letter for letter. Angles must be in radians, so convert revolutions per minute by multiplying by two pi over sixty."
+    },
+    {
+     "kind": "graph",
+     "fn": "15.7*x",
+     "x": [
+      0,
+      8
+     ],
+     "y": [
+      0,
+      140
+     ],
+     "show": [
+      "area 0 8"
+     ],
+     "label": "ω in rad s⁻¹ against t in s",
+     "say": "A fan reaches 1200 rpm, about 126 radians per second, in eight seconds. The gradient of this line is the angular acceleration, 15.7, and the shaded area is the angle turned, about 503 radians."
+    },
+    {
+     "kind": "graph",
+     "fn": "7.85*x^2",
+     "x": [
+      0,
+      8
+     ],
+     "y": [
+      0,
+      520
+     ],
+     "show": [
+      "tangent 4"
+     ],
+     "label": "θ in rad against t in s",
+     "say": "The angle grows as a parabola, reaching about 503 radians, or 80 revolutions, at eight seconds. The tangent at four seconds has gradient 62.8, the angular velocity at that moment."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "v = r\\omega",
+      "a_t = r\\alpha",
+      "a_c = r\\omega^2",
+      "a = \\sqrt{a_t^2 + a_c^2}"
+     ],
+     "say": "A point at distance r from the axis has speed r omega, tangential acceleration r alpha and centripetal acceleration r omega squared. The last two are perpendicular, so they combine by Pythagoras."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\tau = rF\\sin\\theta = Fd",
+      "\\vec\\tau = \\vec r \\times \\vec F",
+      "I = \\sum m_i r_i^2"
+     ],
+     "say": "Torque is force times the perpendicular distance from the axis to its line of action. The moment of inertia adds each mass times its distance squared, so mass far from the axis counts most."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "ring about its axis: MR²",
+      "disc or solid cylinder: ½MR²",
+      "rod about its centre: ML²/12",
+      "rod about one end: ML²/3",
+      "solid sphere: 2MR²/5"
+     ],
+     "say": "These standard results are worth knowing by heart. The ring is largest because all of its mass is at the rim, and the same rod has four times more inertia about its end than about its centre."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "I = I_{cm} + Md^2",
+      "I_{end} = \\tfrac{1}{12}ML^2 + M\\left(\\tfrac{L}{2}\\right)^2 = \\tfrac13 ML^2",
+      "I_z = I_x + I_y \\ \\text{(flat bodies only)}"
+     ],
+     "say": "The parallel-axis theorem shifts an axis away from the centre of mass by adding M d squared. The perpendicular-axis theorem, for flat bodies only, adds the two in-plane moments."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw the hanging mass: mg − T = ma",
+      "Draw the pulley: TR = Iα",
+      "No slip: a = Rα",
+      "Eliminate T and α",
+      "a = mg / (m + I/R²)"
+     ],
+     "say": "For a mass hanging from a string wound on a pulley, write one equation for the mass and one for the pulley, link them with a equals R alpha, and eliminate the tension."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*9.81/(2+x)",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "show": [
+      "point 2"
+     ],
+     "label": "a in m s⁻² against pulley mass M in kg, for a 1 kg hanging mass",
+     "say": "For a one kilogram mass on a disc pulley, a light pulley gives free fall at 9.81. A two kilogram pulley halves this to 4.91 metres per second squared, and heavier pulleys slow it further."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "KE = \\tfrac12\\left(m + \\dfrac{I}{R^2}\\right)v^2 = \\tfrac12 m_{eff}v^2",
+      "a = \\dfrac{F_{drive}}{m_{eff}}",
+      "\\text{Atwood: } a = \\dfrac{(m_1 - m_2)g}{m_1 + m_2 + I/R^2}"
+     ],
+     "say": "The olympiad shortcut: write the kinetic energy, read off the effective mass, and divide the driving force by it. Each pulley simply adds I over R squared to the mass being accelerated."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-7-2",
+   "title": "Angular momentum, rolling and rotational energy",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Angular momentum and rolling",
+     "sub": "What spinning bodies keep, and what rolling bodies share",
+     "say": "A spinning body carries angular momentum, which only an external torque can change, and kinetic energy, which a rolling body shares between moving and turning. This film shows when each one is conserved."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L = I\\omega,\\qquad \\vec L = \\vec r\\times\\vec p",
+      "\\tau_{\\text{ext}} = \\dfrac{dL}{dt}",
+      "\\tau_{\\text{ext}} = 0\\ \\Rightarrow\\ I_1\\omega_1 = I_2\\omega_2"
+     ],
+     "say": "Angular momentum is moment of inertia times angular velocity. External torque is its rate of change, so with no external torque the product I omega stays fixed, whatever happens inside the system."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "3.6\\times2.0 = 1.2\\,\\omega_2\\ \\Rightarrow\\ \\omega_2 = 6.0\\ \\text{rev s}^{-1}",
+      "K = \\dfrac{L^2}{2I}\\ \\Rightarrow\\ \\dfrac{K_2}{K_1} = \\dfrac{I_1}{I_2} = 3"
+     ],
+     "say": "A skater spinning at two revolutions per second pulls her arms in, cutting her moment of inertia from three point six to one point two. She spins at six, and her muscles triple her kinetic energy."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "0.020\\times30 = 0.030\\,\\omega\\ \\Rightarrow\\ \\omega = 20\\ \\text{rad s}^{-1}",
+      "K:\\ 9.0\\ \\text{J} \\to 6.0\\ \\text{J}",
+      "\\dfrac{\\Delta K}{K_0} = \\dfrac{I_2}{I_1 + I_2} = \\dfrac13"
+     ],
+     "say": "A still disc is dropped onto a spinning one. Angular momentum gives a common twenty radians per second. Kinetic energy falls from nine to six joules: one third is lost as heat while they slip."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Angular momentum",
+      "items": [
+       "conserved when the external torque is zero",
+       "internal forces cannot change it",
+       "skater, discs, turntable"
+      ]
+     },
+     "right": {
+      "title": "Kinetic energy",
+      "items": [
+       "changes when parts push, pull or rub",
+       "rises for the skater",
+       "falls when discs lock together"
+      ]
+     },
+     "say": "Angular momentum survives any internal forces, however violent. Kinetic energy does not: it rises when the skater pulls in her arms and falls when two discs grip each other."
+    },
+    {
+     "kind": "param",
+     "x": "t - sin(t)",
+     "y": "1 - cos(t)",
+     "t": [
+      0,
+      12.566
+     ],
+     "say": "A point on the rim of a rolling wheel of radius one traces this cycloid over two turns. It stops for an instant each time it touches the ground, and moves at twice the centre's speed at the top."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "v = \\omega R",
+      "K = \\tfrac12Mv^2 + \\tfrac12I_{cm}\\omega^2 = \\tfrac12(1 + \\beta)Mv^2",
+      "\\text{cylinder, } 4.0\\ \\text{kg at } 3.0\\ \\text{m s}^{-1}:\\ 18 + 9.0 = 27\\ \\text{J}"
+     ],
+     "say": "Rolling without slipping links speed and spin by v equals omega R. With I equal to beta M R squared, a four kilogram cylinder at three metres per second has eighteen joules of translation and nine of rotation."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Along the slope: Mg sin θ − f = Ma",
+      "About the centre: fR = I_cm α",
+      "Rolling: a = Rα, so f = βMa",
+      "a = g sin θ/(1 + β)",
+      "Friction needed: f = β/(1 + β) × Mg sin θ",
+      "No work: the contact point is at rest"
+     ],
+     "say": "Down the slope gravity pulls and static friction holds back, while the torque of friction spins the body up. Eliminating friction gives g sine theta over one plus beta, and friction does no work at all."
+    },
+    {
+     "kind": "graph",
+     "fn": "1.752*x^2; 1.635*x^2; 1.226*x^2",
+     "x": [
+      0,
+      1.4
+     ],
+     "y": [
+      0,
+      2.5
+     ],
+     "label": "distance in m down a 30° slope against t in s: sphere, disc, ring",
+     "say": "Down a thirty degree slope the sphere covers two metres in one point zero seven seconds, the disc comes next, and the ring takes one point two eight seconds, a ratio of one point two zero."
+    },
+    {
+     "kind": "graph",
+     "fn": "(12 - 1.962*x + abs(2 - 1.962*x))/2; (4.905*x + 5 - abs(4.905*x - 5))/2",
+     "x": [
+      0,
+      2
+     ],
+     "y": [
+      0,
+      8
+     ],
+     "show": [
+      "point 1.02"
+     ],
+     "label": "v and ωR in m s⁻¹ against t in s, bowling ball with μ = 0.20",
+     "say": "A bowling ball is launched at seven metres per second with no spin. Friction slows the centre and spins it up until omega R meets v after one point zero two seconds, at five metres per second."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "J = M\\omega\\dfrac{L}{2}",
+      "Jx = \\tfrac13ML^2\\omega",
+      "x = \\tfrac23L"
+     ],
+     "say": "Strike a hanging rod so the pivot feels no jolt. Linear impulse and angular impulse about the pivot together put the blow two thirds of the length below the pivot: the centre of percussion."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "L = Iω, conserved when the external torque is zero",
+      "K = ½Iω² = L²/(2I)",
+      "Rolling: v = ωR, K = ½(1 + β)Mv²",
+      "a = g sin θ/(1 + β): sphere beats disc beats ring",
+      "Static friction on a rolling body does no work",
+      "A sliding ball ends up rolling at 5v₀/7"
+     ],
+     "say": "To finish: angular momentum is conserved without external torque while kinetic energy often is not, rolling shares energy between translation and rotation, and the smallest shape factor wins the race."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-8-1",
+   "title": "Statics: equilibrium of rigid bodies",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Statics",
+     "sub": "Zero net force, zero net torque, and a clever choice of pivot",
+     "say": "A body that stays still obeys two conditions at once. In this film we use them on beams, hinged rods, ladders and crates, and then ask when a balance is stable."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Net force zero: two equations in a plane",
+      "Net torque zero about any point: one more",
+      "At most three unknowns can be found",
+      "Choose the pivot where unknown forces act"
+     ],
+     "say": "Equilibrium needs the forces to add to zero and the torques to add to zero. In a plane that gives three equations, so choose the pivot to remove the unknowns you do not want."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec\\tau_Q = \\sum(\\vec r_i + \\vec a)\\times\\vec F_i",
+      "= \\vec\\tau_P + \\vec a\\times\\sum\\vec F_i",
+      "\\sum\\vec F_i = 0\\ \\Rightarrow\\ \\vec\\tau_Q = \\vec\\tau_P"
+     ],
+     "say": "Moving the reference point by a vector a adds a cross product of a with the net force. When the net force is zero, the torque is the same about every point, so any pivot will do."
+    },
+    {
+     "kind": "graph",
+     "fn": "100+200*x; 700-200*x",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      800
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "support forces in N against the person's distance from the left end in m",
+     "say": "A three metre plank of weight two hundred newtons carries a six hundred newton person. Moments about the left end give the rising line for the right support: three hundred newtons when the person is one metre in."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Draw the body alone with every force",
+      "Give a hinge two unknown components",
+      "Take moments about the hinge or the busiest point",
+      "Resolve horizontally and vertically",
+      "Check with moments about a second point"
+     ],
+     "say": "Here is the method. Draw the forces, remember that a hinge brings two unknowns, take moments where they act, resolve for the rest, and check with a second pivot."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T\\sin30^\\circ\\times2.0 = 98.1\\times1.0",
+      "T = 98.1\\ \\text{N}",
+      "H = T\\cos30^\\circ = 85.0\\ \\text{N},\\quad V = 49.05\\ \\text{N}"
+     ],
+     "say": "A two metre, ten kilogram rod is held horizontal by a string at thirty degrees. Moments about the hinge give a tension of ninety eight point one newtons, and resolving gives both hinge components."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Three-force rule",
+      "items": [
+       "three non-parallel forces in equilibrium",
+       "their lines meet at one point",
+       "fixes the direction of a hinge force"
+      ]
+     },
+     "right": {
+      "title": "Why",
+      "items": [
+       "take moments where two of them cross",
+       "the third must then have zero moment",
+       "so its line passes through that point"
+      ]
+     },
+     "say": "If only three non-parallel forces act, they must be concurrent. Take moments about the crossing point of two of them: the third then has zero moment, so it passes through that point too."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "R = W,\\quad f = S",
+      "S\\,L\\sin\\theta = W\\cdot\\tfrac12L\\cos\\theta",
+      "f = \\dfrac{W}{2\\tan\\theta} \\le \\mu W",
+      "\\tan\\theta_{min} = \\dfrac{1}{2\\mu}"
+     ],
+     "say": "For a ladder on a rough floor against a smooth wall, moments about the foot give the friction needed. It must not exceed mu times the weight, which sets the least angle."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(2*tan(x*pi/180)); 0.4",
+     "x": [
+      20,
+      90
+     ],
+     "y": [
+      0,
+      1.5
+     ],
+     "show": [
+      "point 51.3"
+     ],
+     "label": "friction needed as a fraction of W against ladder angle in degrees, with μ = 0.40",
+     "say": "The curve is the friction needed, as a fraction of the weight. It falls as the ladder stands more upright, and crosses the line mu equals zero point four at fifty one point three degrees."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Slides first",
+      "items": [
+       "slope: tan θ reaches μ first",
+       "low wide blocks, μ < b/h",
+       "push below b/(2μ)"
+      ]
+     },
+     "right": {
+      "title": "Topples first",
+      "items": [
+       "slope: tan θ reaches b/h first",
+       "tall narrow blocks, b/h < μ",
+       "push above b/(2μ)"
+      ]
+     },
+     "say": "A block slides when friction runs out and topples when its weight line leaves the base. Compare mu with width over height, and push low if you want a crate to slide."
+    },
+    {
+     "kind": "graph",
+     "fn": "1.25*cos(x)+x*sin(x); 2.5*cos(x)+x*sin(x)",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      1,
+      2.7
+     ],
+     "label": "height of the cube's centre against tilt in rad, cylinder radius 1: a = 0.5 and a = 3",
+     "say": "A cube rocking on a cylinder of radius one. For side zero point five its centre rises when tilted, a minimum, so it is stable. For side three the centre falls: unstable."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.5*(ln(x)+0.5772+1/(2*x))",
+     "x": [
+      1,
+      30
+     ],
+     "y": [
+      0,
+      2.2
+     ],
+     "show": [
+      "point 4"
+     ],
+     "label": "overhang in block lengths against number of blocks n (smooth approximation to half of H_n)",
+     "say": "The greatest overhang of a stack is half a block length times the harmonic sum. Four blocks pass one full length, but thirty blocks reach only about two lengths: unbounded, yet very slow."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Take moments about the point with most unknowns",
+      "A smooth surface pushes only perpendicular to itself",
+      "Three forces in equilibrium are concurrent",
+      "Stable means the centre of gravity rises when disturbed"
+     ],
+     "say": "To finish: pick the pivot well, remember what smooth surfaces can do, use the three-force rule for directions, and judge stability by the height of the centre of gravity."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-9-1",
+   "title": "Deformation of solids",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Deformation of solids",
+     "sub": "Stress, strain, strain energy, and the atoms behind them",
+     "say": "Wires stretch, columns squash, rubber bands warm up. In this film we measure stiffness with the Young modulus, read stress-strain graphs, store strain energy, and trace it all back to atomic forces."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "stress σ = F/A, in Pa",
+      "strain ε = x/L, no unit",
+      "Young modulus E = σ/ε, in Pa",
+      "spring constant of a wire k = EA/L"
+     ],
+     "say": "Stress is force per area, strain is extension per original length, and their ratio is the Young modulus, a property of the material. A wire's spring constant is E times A over L."
+    },
+    {
+     "kind": "graph",
+     "fn": "400*x",
+     "x": [
+      0,
+      0.2
+     ],
+     "y": [
+      0,
+      80
+     ],
+     "show": [
+      "area 0 0.15",
+      "point 0.15"
+     ],
+     "label": "force in N against extension in m for a spring with k = 400 N m⁻¹",
+     "say": "Within Hooke's law the graph is a straight line. Stretched by fifteen centimetres this spring pulls with sixty newtons, and the shaded triangle, four point five joules, is the strain energy stored."
+    },
+    {
+     "kind": "graph",
+     "fn": "3*tanh(2*x)+0.8*x-0.25*x^2",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      4.2
+     ],
+     "show": [
+      "tangent 0",
+      "point 1.65"
+     ],
+     "label": "sketch: stress against strain for a ductile metal (arbitrary units)",
+     "say": "A ductile metal: a steep straight start whose slope is the Young modulus, then yielding and plastic flow. The highest point is the ultimate tensile stress; after it the wire necks and breaks."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Ductile metal",
+      "items": [
+       "straight line to the limit of proportionality",
+       "yield point, then a large plastic region",
+       "unloads parallel to the first line, with permanent set"
+      ]
+     },
+     "right": {
+      "title": "Brittle solid",
+      "items": [
+       "straight line almost to fracture",
+       "no plastic region",
+       "breaks suddenly when a crack spreads"
+      ]
+     },
+     "say": "Copper and mild steel flow plastically and keep a permanent extension after unloading. Glass and cast iron stay straight right up to fracture, then snap when a small crack runs through them."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*x-0.75*x^2+0.12*x^3; 2*x-0.75*x^2+0.12*x^3-0.12*x*(5-x)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      7
+     ],
+     "label": "sketch: force against extension for rubber, loading (upper) and unloading (lower)",
+     "say": "Rubber is soft at first as its chains uncoil, then stiffens. The unloading curve lies below the loading curve, and the area between them is energy turned into internal energy each cycle."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W = \\int_0^x ks\\,ds = \\tfrac12kx^2 = \\tfrac12Fx",
+      "u = \\dfrac{\\tfrac12Fx}{AL} = \\tfrac12\\sigma\\varepsilon",
+      "u = \\dfrac{\\sigma^2}{2E} = \\tfrac12E\\varepsilon^2"
+     ],
+     "say": "The work done in stretching is the area under the force-extension line, a half F x. Dividing by the volume A L gives the energy per unit volume, a half stress times strain."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Series",
+      "items": [
+       "same force in each spring",
+       "extensions add",
+       "1/k = 1/k₁ + 1/k₂"
+      ]
+     },
+     "right": {
+      "title": "Parallel",
+      "items": [
+       "same extension for each spring",
+       "forces add",
+       "k = k₁ + k₂"
+      ]
+     },
+     "say": "Springs in series share the same force, so their extensions add and the reciprocals of stiffness add. Springs in parallel share the same extension, so their forces and stiffnesses add."
+    },
+    {
+     "kind": "graph",
+     "fn": "12*(x^(-13)-x^(-7))",
+     "x": [
+      0.95,
+      2.5
+     ],
+     "y": [
+      -3,
+      7
+     ],
+     "show": [
+      "tangent 1"
+     ],
+     "label": "force between two atoms (positive = repulsion) against r/r₀, Lennard-Jones model",
+     "say": "The force between two atoms is repulsive at short range and attractive further out. It crosses zero at the equilibrium separation, and the steep tangent there is the bond stiffness."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^(-12)-2*x^(-6)",
+     "x": [
+      0.88,
+      2.5
+     ],
+     "y": [
+      -1.2,
+      1
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "potential energy of the pair in units of the well depth against r/r₀",
+     "say": "The matching potential energy has its minimum at the equilibrium separation, where the force is zero. Its curvature there equals the slope of the force curve, seventy two in these units."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\sigma = \\dfrac{F}{r_0^2},\\qquad \\varepsilon = \\dfrac{r - r_0}{r_0}",
+      "F \\approx k_a(r - r_0)",
+      "E = \\dfrac{\\sigma}{\\varepsilon} = \\dfrac{k_a}{r_0}"
+     ],
+     "say": "In a cubic lattice each bond serves an area r nought squared and stretches by r minus r nought. So the Young modulus is the bond stiffness divided by the atomic spacing."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{clamped and heated: } \\sigma = E\\alpha\\theta",
+      "\\text{hanging rod: } T(y) = \\rho A g y",
+      "\\Delta L = \\int_0^L \\dfrac{\\rho g y}{E}\\,dy = \\dfrac{\\rho gL^2}{2E}"
+     ],
+     "say": "Two olympiad favourites. A clamped rod heated by theta carries stress E alpha theta, whatever its size. A rod hanging under its own weight stretches by rho g L squared over two E."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Use the radius, and mm² = 10⁻⁶ m²",
+      "Strain energy is ½Fx, not Fx",
+      "Series: reciprocals add; parallel: k adds",
+      "E is set by the slope of the force curve at r₀"
+     ],
+     "say": "To finish: watch the area conversion, remember the half in strain energy, combine springs the right way, and picture the atomic force curve whenever you meet the Young modulus."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-10-1",
+   "title": "Kinetic theory of gases",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Kinetic theory of gases",
+     "sub": "Pressure and temperature from molecules in motion",
+     "say": "A gas is a huge swarm of molecules flying about and bouncing off the walls. In this film we build pressure, temperature and internal energy out of that simple picture."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "a very large number of identical molecules in random motion",
+      "molecular volume negligible compared with the container",
+      "no forces between molecules except in collisions",
+      "all collisions perfectly elastic",
+      "collision time negligible compared with time between collisions"
+     ],
+     "say": "These are the assumptions of the kinetic model. Random motion, tiny molecules, no forces between collisions and perfectly elastic collisions are all we need to derive the gas laws."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta p_{\\text{wall}} = 2mu_x,\\qquad \\Delta t = \\dfrac{2L}{u_x}",
+      "F_1 = \\dfrac{2mu_x}{2L/u_x} = \\dfrac{mu_x^2}{L}",
+      "p = \\dfrac{Nm\\langle u_x^2\\rangle}{L^3},\\qquad \\langle u_x^2\\rangle = \\tfrac13\\langle c^2\\rangle",
+      "pV = \\tfrac13 Nm\\langle c^2\\rangle"
+     ],
+     "say": "A molecule gives the wall an impulse two m u x each time it returns, after two L over u x. Summing over all molecules and using random motion gives p V equals one third N m c squared bar."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\tfrac13 Nm\\langle c^2\\rangle = NkT",
+      "\\tfrac12 m\\langle c^2\\rangle = \\tfrac32 kT",
+      "c_{\\text{rms}} = \\sqrt{\\dfrac{3kT}{m}} = \\sqrt{\\dfrac{3RT}{M}}"
+     ],
+     "say": "Comparing with p V equals N k T shows that the mean translational kinetic energy of a molecule is three halves k T. Temperature measures molecular kinetic energy, and the rms speed follows at once."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(3*8.31*x/0.028)",
+     "x": [
+      0,
+      1200
+     ],
+     "y": [
+      0,
+      1100
+     ],
+     "show": [
+      "point 300"
+     ],
+     "label": "rms speed of nitrogen in m/s against T in K",
+     "say": "For nitrogen the rms speed grows as the square root of the absolute temperature. At three hundred kelvin it is about five hundred and seventeen metres per second, and at twelve hundred kelvin it is doubled."
+    },
+    {
+     "kind": "graph",
+     "fn": "4/sqrt(pi)*x^2/4.22^3*exp(-x^2/4.22^2); 4/sqrt(pi)*x^2/7.31^3*exp(-x^2/7.31^2)",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      0.25
+     ],
+     "label": "Maxwell distribution for nitrogen at 300 K and 900 K, speed in units of 100 m/s",
+     "say": "For nitrogen at three hundred kelvin the peak is near four hundred and twenty metres per second. At nine hundred kelvin it moves to about seven hundred and thirty and is lower, keeping the same area."
+    },
+    {
+     "kind": "graph",
+     "fn": "4/sqrt(pi)*x^2/4.22^3*exp(-x^2/4.22^2); 4/sqrt(pi)*x^2/11.16^3*exp(-x^2/11.16^2)",
+     "x": [
+      0,
+      30
+     ],
+     "y": [
+      0,
+      0.22
+     ],
+     "label": "nitrogen and helium at 300 K, speed in units of 100 m/s",
+     "say": "At the same temperature of three hundred kelvin, light helium atoms have a much wider distribution peaked near eleven hundred metres per second, while heavy nitrogen molecules crowd into a tall, narrow peak."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Monatomic (He, Ar)",
+      "items": [
+       "3 translational degrees of freedom",
+       "no rotation",
+       "U = (3/2)nRT"
+      ]
+     },
+     "right": {
+      "title": "Diatomic (N₂, O₂)",
+      "items": [
+       "3 translational + 2 rotational",
+       "vibration frozen at room temperature",
+       "U = (5/2)nRT"
+      ]
+     },
+     "say": "Equipartition gives every degree of freedom half k T. A monatomic gas only translates, so U is three halves n R T. A diatomic dumbbell also rotates two ways, so U is five halves n R T."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\lambda = \\dfrac{1}{\\sqrt2\\,\\pi d^2 n_V},\\qquad n_V = \\dfrac{p}{kT}",
+      "\\lambda \\approx 6.7\\times10^{-8}\\ \\text{m}\\ \\text{(nitrogen, 300 K, 1 atm)}"
+     ],
+     "say": "In the olympiad corner, a molecule of diameter d sweeps a cylinder of cross-section pi d squared. The mean free path in air at room conditions is only about sixty-seven nanometres."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x/8.47)",
+     "x": [
+      0,
+      30
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "point 5.87"
+     ],
+     "label": "p/p₀ against height in km, isothermal air at 290 K",
+     "say": "In an isothermal atmosphere the pressure falls exponentially with height. With a scale height of eight point four seven kilometres, the pressure halves at about five point nine kilometres."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "always use kelvin and kg per mol",
+      "mean kinetic energy (3/2)kT depends only on T",
+      "rms speed is proportional to the square root of T/M",
+      "hotter: Maxwell peak moves right and drops",
+      "U = (f/2)nRT with f = 3 or 5"
+     ],
+     "say": "To finish: use kelvin and kilograms per mole, remember that temperature fixes the mean kinetic energy, and count degrees of freedom to find the internal energy."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-11-1",
+   "title": "The first law and molar heat capacities",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "The first law of thermodynamics",
+     "sub": "Heat, work, internal energy and heat capacities of gases",
+     "say": "A gas gains energy by being heated or by having work done on it. In this film we write energy conservation for a gas and use it to find its heat capacities."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dW = F\\,dx = pA\\,dx = p\\,dV",
+      "W = \\displaystyle\\int_{V_1}^{V_2} p\\,dV"
+     ],
+     "say": "A gas pushing a piston of area A with pressure p through a distance d x does work p d V. Adding up the small steps gives the work as an integral of p with respect to V."
+    },
+    {
+     "kind": "graph",
+     "fn": "2",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "show": [
+      "area 1.5 4"
+     ],
+     "label": "p in 10⁵ Pa against V in 10⁻³ m³, constant pressure",
+     "say": "At a constant two times ten to the five pascals, the gas expands from one point five to four litres. The shaded rectangle is the work done by the gas, five hundred joules."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; 3; 1",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "show": [
+      "area 1 3"
+     ],
+     "label": "three paths from A (1, 1) to B (3, 3): p in 10⁵ Pa against V in 10⁻³ m³",
+     "say": "Three routes join the same two states. Under the straight line the area is four hundred joules. The upper route does six hundred joules of work and the lower one only two hundred."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "STPM 960",
+      "items": [
+       "Q = ΔU + W",
+       "W = work done BY the gas",
+       "expansion: W positive"
+      ]
+     },
+     "right": {
+      "title": "Some other books",
+      "items": [
+       "ΔU = Q + W",
+       "W = work done ON the gas",
+       "expansion: W negative"
+      ]
+     },
+     "say": "Both forms of the first law say the same thing with opposite signs for work. In this course, as in STPM, W is the work done by the gas, positive when it expands."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dQ = dU + p\\,dV",
+      "nC_p\\,dT = nC_V\\,dT + nR\\,dT",
+      "C_p - C_V = R"
+     ],
+     "say": "Heat the gas at constant pressure. The internal energy rises by n C V d T as in any process, and the expansion work is n R d T, so C p minus C V equals R."
+    },
+    {
+     "kind": "graph",
+     "fn": "1.5*8.31*x; 2.5*8.31*x",
+     "x": [
+      0,
+      50
+     ],
+     "y": [
+      0,
+      1100
+     ],
+     "show": [
+      "point 50"
+     ],
+     "label": "heat in J against temperature rise in K, one mole of helium",
+     "say": "For one mole of helium, a fifty kelvin rise takes six hundred and twenty three joules at constant volume but one thousand and thirty nine at constant pressure. The gap is the work of expansion."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "monatomic: C_V = (3/2)R, C_p = (5/2)R, γ = 5/3",
+      "diatomic: C_V = (5/2)R, C_p = (7/2)R, γ = 7/5",
+      "polyatomic: C_V = 3R, C_p = 4R, γ = 4/3",
+      "in general γ = 1 + 2/f"
+     ],
+     "say": "Equipartition gives C V as f over two times R, and C p is R larger. So gamma is five thirds for a monatomic gas, seven fifths for a diatomic gas, and closer to one with more degrees of freedom."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "pV^n = \\text{const}\\ \\Rightarrow\\ TV^{n-1} = \\text{const}",
+      "p\\,dV = -\\dfrac{\\nu R\\,dT}{n - 1}",
+      "C = C_V + \\dfrac{R}{1 - n}"
+     ],
+     "say": "In the olympiad corner, a polytropic process p V to the n is constant. Using the first law along it gives the molar heat capacity C V plus R over one minus n."
+    },
+    {
+     "kind": "graph",
+     "fn": "1.5+1/(1-x)",
+     "x": [
+      -1,
+      4
+     ],
+     "y": [
+      -8,
+      8
+     ],
+     "show": [
+      "asymptote x=1",
+      "point 1.667"
+     ],
+     "label": "C/R against polytropic index n, monatomic gas",
+     "say": "For a monatomic gas the heat capacity is infinite at n equals one, the isothermal, and zero at five thirds, the adiabatic. Between them it is negative: the gas absorbs heat yet cools."
+    },
+    {
+     "kind": "graph",
+     "fn": "x*(4-x)",
+     "x": [
+      1,
+      3
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "show": [
+      "point 2"
+     ],
+     "label": "pV in 100 J against V in 10⁻³ m³ along the line p = 4 − V",
+     "say": "Along the straight line from three to one times ten to the five pascals, the product p V, and so the temperature, is greatest at the middle volume of two litres."
+    },
+    {
+     "kind": "graph",
+     "fn": "10-4*x",
+     "x": [
+      1,
+      3
+     ],
+     "y": [
+      -3,
+      7
+     ],
+     "show": [
+      "area 1 2.5",
+      "point 2.5"
+     ],
+     "label": "dQ/dV in 10⁵ J m⁻³ against V in 10⁻³ m³, monatomic gas",
+     "say": "But heat keeps flowing in until two point five litres, five eighths of a over b. The shaded area is the four hundred and fifty joules absorbed; fifty joules leave afterwards."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "state the sign convention first",
+      "W is the area under the p-V path",
+      "ΔU = nC_V ΔT for every process",
+      "C_p − C_V = R, γ = C_p/C_V"
+     ],
+     "say": "To finish: write down the sign convention, find work as an area, use n C V delta T for the internal energy in every process, and remember that C p minus C V is R."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-11-2",
+   "title": "Isothermal and adiabatic processes and cycles",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Isothermal, adiabatic, and round in a cycle",
+     "sub": "Two limiting processes of an ideal gas, and the engines built from them",
+     "say": "Compress a gas slowly and it stays at room temperature; compress it fast and it heats up. In this film we calculate both limits and join them into heat engines."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Isothermal",
+      "items": [
+       "T constant, so ΔU = 0",
+       "Q = W",
+       "pV = constant",
+       "slow, good thermal contact"
+      ]
+     },
+     "right": {
+      "title": "Adiabatic",
+      "items": [
+       "no heat flow, Q = 0",
+       "W = −ΔU",
+       "pV^γ = constant",
+       "fast, or perfectly insulated"
+      ]
+     },
+     "say": "In an isothermal change the internal energy is fixed, so the heat taken in equals the work done. In an adiabatic change no heat flows, so the work comes out of the internal energy."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "p = \\dfrac{nRT}{V},\\quad T\\ \\text{constant}",
+      "W = \\displaystyle\\int_{V_1}^{V_2}\\frac{nRT}{V}\\,dV",
+      "W = nRT\\ln\\dfrac{V_2}{V_1} = Q"
+     ],
+     "say": "On an isothermal the pressure is n R T over V with T fixed. Integrating p d V gives the work n R T times the natural log of the volume ratio, and the heat absorbed is the same."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "area 1 3"
+     ],
+     "label": "isothermal: p in units of p₁ against V in units of V₁",
+     "say": "The isothermal is a hyperbola. The shaded area from one to three times the starting volume is the log of three, about one point one times p one V one, the work done by the gas."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "0 = nC_V\\,dT + p\\,dV",
+      "nR\\,dT = p\\,dV + V\\,dp",
+      "C_p\\,p\\,dV + C_V\\,V\\,dp = 0",
+      "\\gamma\\dfrac{dV}{V} + \\dfrac{dp}{p} = 0\\ \\Rightarrow\\ pV^\\gamma = \\text{const}"
+     ],
+     "say": "For the adiabatic, set the heat to zero in the first law, eliminate d T using the gas law, divide by C V times p V and integrate. The result is p V to the gamma equals a constant."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x; x^(-1.4)",
+     "x": [
+      0.3,
+      4
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "show": [
+      "point 1",
+      "point 2"
+     ],
+     "label": "isothermal p = 1/V and adiabatic p = V^(−1.4), relative units",
+     "say": "Both curves start from the same state at one, one. The adiabatic for air is steeper: at double the volume the isothermal pressure is one half, but the adiabatic pressure is only zero point three eight."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{isothermal: } \\dfrac{dp}{dV} = -\\dfrac{p}{V}",
+      "\\text{adiabatic: } \\dfrac{dp}{dV} = -\\gamma\\dfrac{p}{V}",
+      "W_{\\text{adiabatic}} = \\dfrac{p_1V_1 - p_2V_2}{\\gamma - 1}"
+     ],
+     "say": "Differentiating each curve shows the adiabatic is steeper by the factor gamma where they cross. The work done in an adiabatic change is p one V one minus p two V two, over gamma minus one."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find T at every corner from pV = nRT",
+      "W for each step: the area under it",
+      "ΔU = nC_V ΔT for each step",
+      "Q = ΔU + W for each step",
+      "Check ΔU sums to zero round the cycle",
+      "η = W_net / (sum of the positive Q only)"
+     ],
+     "say": "To analyse any cycle, tabulate each step. Find the work as an area, the internal energy change from the temperatures, and the heat from the first law. Divide the net work by the heat absorbed."
+    },
+    {
+     "kind": "graph",
+     "fn": "1.5/x; 1/x; 1.5*x^(-5/3); 2.381*x^(-5/3)",
+     "x": [
+      0.5,
+      4.2
+     ],
+     "y": [
+      0,
+      2
+     ],
+     "show": [
+      "point 1",
+      "point 2"
+     ],
+     "label": "Carnot cycle for a monatomic gas: two isothermals and two adiabatics, p against V",
+     "say": "A Carnot cycle is the curved four-sided region between a hot isothermal, a cold isothermal and two steeper adiabatics. Here the hot reservoir is one and a half times as hot as the cold one."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "Q_h = nRT_h\\ln\\dfrac{V_B}{V_A},\\quad Q_c = nRT_c\\ln\\dfrac{V_C}{V_D}",
+      "\\dfrac{V_B}{V_A} = \\dfrac{V_C}{V_D}\\ \\Rightarrow\\ \\dfrac{Q_c}{Q_h} = \\dfrac{T_c}{T_h}",
+      "\\eta_{\\text{Carnot}} = 1 - \\dfrac{T_c}{T_h}"
+     ],
+     "say": "The adiabatics force the two volume ratios to be equal, so the logarithms cancel and the heats are in the ratio of the temperatures. For the cycle just drawn the efficiency is one third."
+    },
+    {
+     "kind": "graph",
+     "fn": "1 - x^(-0.4)",
+     "x": [
+      1,
+      12
+     ],
+     "y": [
+      0,
+      1
+     ],
+     "show": [
+      "point 8",
+      "point 10"
+     ],
+     "label": "Otto efficiency 1 − r^(1−γ) against compression ratio r, γ = 1.40",
+     "say": "The Otto cycle of a petrol engine has efficiency one minus r to the power one minus gamma. For air, a compression ratio of eight gives fifty six percent, and ten gives sixty percent."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "isothermal: W = nRT ln(V₂/V₁) = Q",
+      "adiabatic: pV^γ and TV^(γ−1) constant",
+      "free expansion: Q = 0, W = 0, T unchanged",
+      "cycle: net work = enclosed area",
+      "η = W/Q_in, Carnot limit 1 − T_c/T_h in kelvin"
+     ],
+     "say": "To finish: isothermal work is a logarithm, reversible adiabatics obey p V to the gamma, a free expansion keeps the temperature, and every engine efficiency uses the heat absorbed and kelvin temperatures."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-12-1",
+   "title": "Heat transfer: conduction, convection and radiation",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "How heat travels",
+     "sub": "Conduction, convection and radiation, from a metal bar to a whole planet",
+     "say": "Heat always flows from hot to cold. In this film we follow its three routes: through a solid by conduction, with a moving fluid by convection, and across empty space by radiation."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "conduction: energy passed from particle to particle, material at rest",
+      "convection: the warm fluid itself moves, natural or forced",
+      "radiation: electromagnetic waves, no medium needed"
+     ],
+     "say": "A spoon handle warms by conduction, warm air rises above a cup by convection, and your hand beside the cup feels its infrared radiation. Only radiation can cross a vacuum."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\dfrac{dQ}{dt} = -kA\\dfrac{dT}{dx}",
+      "\\text{steady, uniform slab: } P = \\dfrac{kA\\,\\Delta T}{L}",
+      "k_{\\text{Cu}} \\approx 390,\\quad k_{\\text{glass}} \\approx 0.8,\\quad k_{\\text{air}} \\approx 0.025\\ \\text{W m}^{-1}\\,\\text{K}^{-1}"
+     ],
+     "say": "Fourier's law: the heat current is proportional to the area and to the temperature gradient, with a minus sign because heat flows downhill. Copper conducts about fifteen thousand times better than still air."
+    },
+    {
+     "kind": "graph",
+     "fn": "100 - 100*x; 100*sinh(3*(1 - x))/sinh(3)",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      100
+     ],
+     "show": [
+      "point 0.5"
+     ],
+     "label": "temperature in °C against distance x in m from the hot end: lagged line, unlagged curve",
+     "say": "A one metre bar runs from one hundred to zero degrees. Lagged, it falls in a straight line. Unlagged in cold air, the curve is steepest at the hot end and the middle is only about twenty one degrees."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta T = P\\,R,\\qquad R = \\dfrac{L}{kA}",
+      "\\text{series: } R = R_1 + R_2",
+      "\\text{parallel: } \\dfrac{1}{R} = \\dfrac{1}{R_1} + \\dfrac{1}{R_2}"
+     ],
+     "say": "Written as temperature difference equals heat current times thermal resistance, Fourier's law is Ohm's law. So resistances add in series, and their reciprocals add in parallel, just as in a circuit."
+    },
+    {
+     "kind": "graph",
+     "fn": "13.364 - 190.91*x + 172.73*abs(x - 0.05)",
+     "x": [
+      0,
+      0.15
+     ],
+     "y": [
+      0,
+      25
+     ],
+     "show": [
+      "point 0.05"
+     ],
+     "label": "temperature in °C against distance x in m into a wall: 5 cm polystyrene, then 10 cm brick",
+     "say": "Across this wall, five centimetres of foam take the temperature from twenty two down to three point eight degrees, and ten centimetres of brick take only the last one point eight. The best insulator takes the biggest drop."
+    },
+    {
+     "kind": "graph",
+     "fn": "20 + 60*exp(-0.0811*x)",
+     "x": [
+      0,
+      40
+     ],
+     "y": [
+      0,
+      90
+     ],
+     "show": [
+      "point 5",
+      "point 13.5"
+     ],
+     "label": "tea temperature in °C against time x in min, room at 20 °C",
+     "say": "Newton's law of cooling makes the excess over room temperature decay exponentially. The tea falls from eighty to sixty degrees in five minutes, but needs about eight and a half more to reach forty."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "P = e\\sigma AT^4,\\qquad \\sigma = 5.67\\times10^{-8}\\ \\text{W m}^{-2}\\,\\text{K}^{-4}",
+      "P_{\\text{net}} = e\\sigma A\\left(T^4 - T_0^4\\right)",
+      "\\lambda_{\\max}T = 2.90\\times10^{-3}\\ \\text{m K}"
+     ],
+     "say": "A surface radiates e sigma A T to the fourth and absorbs e sigma A T nought to the fourth from its surroundings. Wien's law says the peak wavelength is inversely proportional to the absolute temperature."
+    },
+    {
+     "kind": "graph",
+     "fn": "10/(x^5*(exp(2.8776/x) - 1)); 10/(x^5*(exp(3.597/x) - 1))",
+     "x": [
+      0.1,
+      3
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "show": [
+      "point 0.58"
+     ],
+     "label": "black-body spectra at 5000 K and 4000 K: relative intensity against wavelength x in μm",
+     "say": "Here are black-body spectra at five thousand and four thousand kelvin. The hotter body is brighter at every wavelength, and its peak moves from zero point seven two five to zero point five eight micrometres."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(1 - a)\\,S\\,\\pi R^2 = 4\\pi R^2\\sigma T^4",
+      "T = \\left(\\dfrac{(1 - a)S}{4\\sigma}\\right)^{1/4}",
+      "a = 0.30:\\ T = 255\\ \\text{K};\\qquad a = 0:\\ T = 278\\ \\text{K}"
+     ],
+     "say": "A planet absorbs sunlight over a disc and radiates from its whole sphere, four times the area. For the Earth, with albedo zero point three, the balance gives two hundred and fifty five kelvin."
+    },
+    {
+     "kind": "graph",
+     "fn": "2.27*sqrt(x)",
+     "x": [
+      0,
+      80
+     ],
+     "y": [
+      0,
+      22
+     ],
+     "show": [
+      "point 19.4",
+      "point 77.6"
+     ],
+     "label": "ice thickness in cm against time x in h, air at −10 °C",
+     "say": "Ice on a pond insulates the water below, so it grows as the square root of time. Ten centimetres forms in about nineteen hours, but twenty centimetres takes four times as long, about seventy eight hours."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "conduction: P = kAΔT/L, resistances L/(kA) add in series",
+      "unlagged bar: curved profile, steepest at the hot end",
+      "Newton's law: excess decays exponentially, small ΔT",
+      "radiation: eσA(T⁴ − T₀⁴) and λ_max T = 2.90 × 10⁻³ m K, kelvin only",
+      "planet: T = ((1 − a)S/4σ)^(1/4)"
+     ],
+     "say": "To finish: add thermal resistances like electrical ones, remember the curved profile of an unlagged bar, use kelvin in every radiation law, and keep the factor four in a planet's energy balance."
+    }
+   ]
+  }
+ ]
+}

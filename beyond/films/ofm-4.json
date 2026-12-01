@@ -1,0 +1,1888 @@
+{
+ "part": "ofm-4",
+ "films": [
+  {
+   "lecture": "ofm-27-1",
+   "title": "Dimensions, scaling, limiting cases and symmetry",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Thinking like a physicist",
+     "sub": "Dimensions, scaling, limiting cases and symmetry",
+     "say": "Olympiad problems rarely tell you which law to use. In this film we build four tools that find the form of an answer, test it, and cut through hard problems quickly."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "What can the answer depend on? (dimensions)",
+      "How does it change with size? (scaling)",
+      "What must it reduce to? (limiting cases)",
+      "What stays the same? (symmetry and conservation)"
+     ],
+     "say": "Before calculating, ask four questions: what the answer can depend on, how it changes when the system grows, what it must become in simple extremes, and what quantity stays the same."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T=C\\,m^{\\alpha}L^{\\beta}g^{\\gamma}",
+      "\\mathrm{T}=\\mathrm{M}^{\\alpha}\\,\\mathrm{L}^{\\beta+\\gamma}\\,\\mathrm{T}^{-2\\gamma}",
+      "\\alpha=0,\\quad \\gamma=-\\tfrac12,\\quad \\beta=\\tfrac12",
+      "T=C\\sqrt{L/g}"
+     ],
+     "say": "For a pendulum, write the period as powers of mass, length and g. Matching mass, length and time gives zero, a half and minus a half: the period is a constant times root L over g."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "n \\text{ quantities},\\ k \\text{ base dimensions}",
+      "\\Rightarrow\\ n-k \\text{ dimensionless groups}",
+      "F=\\rho v^2R^2\\,\\varphi(\\mathrm{Re}),\\quad \\mathrm{Re}=\\dfrac{\\rho vR}{\\eta}"
+     ],
+     "say": "The Pi theorem says a law among n quantities with k base dimensions is a law among n minus k dimensionless groups. Drag on a sphere becomes a function of the Reynolds number alone."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; x^2",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      6
+     ],
+     "label": "Stokes drag ∝ v and quadratic drag ∝ v²",
+     "say": "Limits pick out the function. In slow sticky flow density must drop out, so drag grows linearly with speed. In fast flow viscosity drops out, and drag grows as speed squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^0.4",
+     "x": [
+      0,
+      10
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "show": [
+      "point 1",
+      "point 5"
+     ],
+     "label": "R ∝ t^{2/5}",
+     "say": "A blast wave's radius can depend only on the energy, the air density and time. Dimensions force R to grow as t to the two fifths, so one photograph reveals the energy."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Model at scale 1 : 25",
+      "Free-fall time t ∝ √(L/g)",
+      "Times scale by √(1/25) = 1/5",
+      "Film at 5× the frame rate",
+      "Play back at normal speed"
+     ],
+     "say": "A film crew shooting a one to twenty-five scale model must slow the motion by five, because fall times grow only as the square root of size."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(3+x/2); 1/(3-x/2)",
+     "x": [
+      0,
+      12
+     ],
+     "y": [
+      -1,
+      0.6
+     ],
+     "show": [
+      "asymptote x=6"
+     ],
+     "label": "a/g against pulley mass M, for m₁ = 2, m₂ = 1",
+     "say": "Two candidate formulas for an Atwood machine with a heavy pulley. The correct one falls smoothly towards zero as the pulley gets heavier. The other blows up at finite mass, so it must be wrong."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Current I enters at A, leaves at B",
+      "120° rotation about AB: three edges carry I/3",
+      "Reflections: six middle edges carry I/6",
+      "Drop along a path: IR/3 + IR/6 + IR/3",
+      "So R_AB = 5R/6"
+     ],
+     "say": "For a cube of equal resistors, symmetry fixes every current. A third, then a sixth, then a third of the current flows along any path, giving five sixths of R."
+    },
+    {
+     "kind": "param",
+     "x": "sin(t)",
+     "y": "cos(t)",
+     "t": [
+      0,
+      0.8411
+     ],
+     "say": "A block slides from the top of a smooth hemisphere. Energy conservation and the radial equation with zero normal force show that it leaves where the cosine of the angle is two thirds."
+    },
+    {
+     "kind": "graph",
+     "fn": "1; x^1.5; 1/x",
+     "x": [
+      0.2,
+      3
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "label": "period against amplitude for k = 2, k = −1 and k = 4",
+     "say": "Mechanical similarity: in a potential of degree k, times scale as size to the power one minus k over two. A spring gives constant period, gravity gives Kepler's law, a quartic well gives one over amplitude."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Check dimensions first, constants last",
+      "Count dimensionless groups: n − k",
+      "Scale with ratios, not absolute numbers",
+      "Test every formula in its limits",
+      "Let symmetry and conservation skip the details"
+     ],
+     "say": "To summarise: check dimensions, count dimensionless groups, scale using ratios, test formulas in their limits, and use symmetry and conservation to avoid unnecessary algebra."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-27-2",
+   "title": "Approximations, Taylor expansions and estimation",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Find what is small",
+     "sub": "Approximations, Taylor expansions and estimation",
+     "say": "Almost no real problem in physics can be solved exactly. In this film we learn to spot the small parameter, expand in it, keep the right number of terms, and estimate quickly."
+    },
+    {
+     "kind": "graph",
+     "fn": "sin(x); x; x - x^3/6",
+     "x": [
+      0,
+      2.5
+     ],
+     "y": [
+      0,
+      1.6
+     ],
+     "label": "sin x, its first term x, and x − x³/6",
+     "say": "Here is sine of x with its first two Taylor approximations. The straight line x is good for small angles in radians, and adding minus x cubed over six stays close much further out."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "f(x_0+\\varepsilon)=\\sum_k \\frac{f^{(k)}(x_0)}{k!}\\,\\varepsilon^k",
+      "(1+x)^n\\approx1+nx+\\tfrac{n(n-1)}{2}x^2",
+      "e^x\\approx1+x+\\tfrac12x^2,\\quad \\ln(1+x)\\approx x-\\tfrac12x^2",
+      "\\cos x\\approx1-\\tfrac12x^2,\\quad \\tan x\\approx x+\\tfrac13x^3"
+     ],
+     "say": "Matching derivatives at one point gives each Taylor coefficient as the k-th derivative over k factorial. From that come the binomial series, the exponential, the logarithm and the small-angle formulas."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\tan\\theta-\\sin\\theta",
+      "=\\left(\\theta+\\tfrac13\\theta^3\\right)-\\left(\\theta-\\tfrac16\\theta^3\\right)",
+      "=\\tfrac12\\theta^3"
+     ],
+     "say": "When nearly equal quantities are subtracted the first terms cancel. Tan minus sine is zero to first order, so both must be expanded to third order, leaving one half theta cubed."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^4 - 2*x^2; 4*(x-1)^2 - 1",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -1.5,
+      2
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "U = x⁴ − 2x² and its parabola at the minimum x = 1",
+     "say": "Near any minimum a smooth potential looks like a parabola. This double well has curvature eight at x equals one, so the motion there is simple harmonic for small swings."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "U(x_0+\\xi)\\approx U(x_0)+\\tfrac12U''(x_0)\\,\\xi^2",
+      "F=-U''(x_0)\\,\\xi",
+      "\\omega^2=\\dfrac{U''(x_0)}{m}"
+     ],
+     "say": "At an equilibrium the linear term of the expansion vanishes. The force is then minus U double prime times the displacement, a spring law, so omega squared is U double prime over m."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/(1+x)^2; 1-2*x; 1-2*x+3*x^2",
+     "x": [
+      0,
+      0.5
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "label": "g/g₀ against h/R: exact, first order, second order",
+     "say": "Gravity above the surface falls as one over one plus h over R squared. The first-order line is good for low heights, and the second-order curve stays close for much longer."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\frac1{r_\\pm}\\approx\\frac1r\\left(1\\pm\\frac{d}{2r}\\cos\\theta\\right)",
+      "V=\\frac{q}{4\\pi\\varepsilon_0}\\left(\\frac1{r_+}-\\frac1{r_-}\\right)",
+      "V\\approx\\frac{p\\cos\\theta}{4\\pi\\varepsilon_0r^2},\\quad p=qd"
+     ],
+     "say": "Far from a dipole, expand each distance in d over r. The one over r terms cancel because the total charge is zero, and the dipole potential falls as one over r squared."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Drag-free speed v = √(u² − 2gx)",
+      "Work against drag: ∫ mkv dx = mku³/3g",
+      "Energy missing at the top",
+      "Height lower by ku³/3g²",
+      "H ≈ u²/2g − ku³/3g²"
+     ],
+     "say": "Perturbative thinking: compute the small drag along the drag-free motion. The work it does is m k u cubed over three g, so the ball tops out lower by k u cubed over three g squared."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Room ≈ 9 × 7 × 3 ≈ 200 m³",
+      "N = pV/k_BT ≈ 5 × 10²⁷",
+      "Breathing ≈ 0.45 m³ per hour",
+      "Fraction ≈ 2 × 10⁻³ of the room",
+      "About 10²⁵ molecules per lesson"
+     ],
+     "say": "A Fermi estimate: break the question into factors you can guess. A classroom holds about five times ten to the twenty-seven molecules, and you breathe about ten to the twenty-five in a lesson."
+    },
+    {
+     "kind": "graph",
+     "fn": "1 + x^2/16",
+     "x": [
+      0,
+      1.6
+     ],
+     "y": [
+      0.95,
+      1.2
+     ],
+     "show": [
+      "point 0.349"
+     ],
+     "label": "T/T₀ ≈ 1 + θ₀²/16 against amplitude θ₀ in rad",
+     "say": "Keeping the cubic term of sine shows a pendulum is not quite isochronous. The period grows as one plus theta nought squared over sixteen, about three quarters of a percent at twenty degrees."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Name the small dimensionless parameter",
+      "Expand until a non-zero term survives",
+      "Keep every term of the chosen order",
+      "ω² = U″(x₀)/m at a minimum",
+      "Estimate with powers of ten and geometric means"
+     ],
+     "say": "To summarise: name the small parameter, expand past any cancellation, be consistent in order, use the curvature at a minimum for oscillations, and estimate with powers of ten."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-28-1",
+   "title": "Non-inertial frames: centrifugal and Coriolis forces",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Physics on a moving stage",
+     "sub": "Non-inertial frames: centrifugal and Coriolis forces",
+     "say": "In a braking car, on a merry-go-round or on the spinning Earth, bodies accelerate with no force acting. This film shows which fictitious forces restore Newton's laws, and what they explain."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec r=\\vec R+\\vec s",
+      "m\\ddot{\\vec s}=\\vec F-m\\vec A",
+      "\\vec g_{\\text{eff}}=\\vec g-\\vec A"
+     ],
+     "say": "In a frame accelerating at A without rotating, every body feels an extra force minus m A. It is proportional to mass, so it simply combines with gravity into an effective gravity."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Car accelerates at 3.00 m s⁻²",
+      "g_eff = √(g² + A²) = 10.26 m s⁻²",
+      "String hangs along g_eff: tan θ = A/g",
+      "θ = 17.0° behind the vertical",
+      "T = 2π√(L/g_eff) = 1.75 s for L = 0.800 m"
+     ],
+     "say": "A pendulum in an accelerating car hangs along the effective gravity, seventeen degrees back, and swings a little faster, because the effective gravity is stronger than g."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\left(\\frac{d\\vec Q}{dt}\\right)_{\\text{in}}=\\left(\\frac{d\\vec Q}{dt}\\right)_{\\text{rot}}+\\vec\\omega\\times\\vec Q",
+      "\\vec a_{\\text{in}}=\\vec a+2\\vec\\omega\\times\\vec v+\\vec\\omega\\times(\\vec\\omega\\times\\vec r)+\\dot{\\vec\\omega}\\times\\vec r",
+      "m\\vec a=\\vec F-2m\\vec\\omega\\times\\vec v-m\\vec\\omega\\times(\\vec\\omega\\times\\vec r)-m\\dot{\\vec\\omega}\\times\\vec r"
+     ],
+     "say": "Any vector seen from the inertial frame changes at its rotating rate plus omega cross the vector. Using this twice on position gives the Coriolis, centrifugal and Euler forces."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Centrifugal",
+      "items": [
+       "−mω×(ω×r)",
+       "Acts on every body",
+       "Points away from the axis",
+       "Comes from U = −½mω²r⊥²"
+      ]
+     },
+     "right": {
+      "title": "Coriolis",
+      "items": [
+       "−2mω×v",
+       "Acts only on moving bodies",
+       "Perpendicular to v: no work",
+       "Deflects to the right if ω points up"
+      ]
+     },
+     "say": "The centrifugal force acts on every body and has a potential. The Coriolis force acts only on bodies moving in the frame, is perpendicular to their velocity, and so never does work."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2/2",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      0,
+      0.6
+     ],
+     "label": "surface height z against r: z = ω²r²/2g (units with ω²/g = 1)",
+     "say": "Liquid turning with its container is at rest in the rotating frame. Its surface stays perpendicular to the effective gravity, which tilts outwards, so the surface is a paraboloid."
+    },
+    {
+     "kind": "graph",
+     "fn": "-cos(x) - 0.25*sin(x)^2; -cos(x) - sin(x)^2",
+     "x": [
+      -3.14,
+      3.14
+     ],
+     "y": [
+      -1.4,
+      1.2
+     ],
+     "show": [
+      "point 1.047"
+     ],
+     "label": "U_eff/mgR for a bead on a hoop, ω²R/g = 0.5 and 2",
+     "say": "For a bead on a spinning hoop, slowly the bottom is the only minimum. Above the critical rate root g over R it becomes a maximum, and two new minima appear at the sides."
+    },
+    {
+     "kind": "param",
+     "x": "t*cos(t)",
+     "y": "-t*sin(t)",
+     "t": [
+      0,
+      4
+     ],
+     "say": "A puck slides straight out from the centre of a turntable spinning anticlockwise. Seen from the turntable its path curls to the right, the work of the Coriolis force."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*7.29*sin(x*pi/180)",
+     "x": [
+      -90,
+      90
+     ],
+     "y": [
+      -15,
+      15
+     ],
+     "show": [
+      "point 3.1"
+     ],
+     "label": "Coriolis parameter f = 2Ω sin λ in units of 10⁻⁵ s⁻¹, against latitude λ in degrees",
+     "say": "The horizontal Coriolis effect depends on two omega sine latitude. It vanishes at the equator, and in Kuala Lumpur, at three degrees north, it is only about one eighteenth of its polar value."
+    },
+    {
+     "kind": "param",
+     "x": "cos(12*t)*cos(t)",
+     "y": "-cos(12*t)*sin(t)",
+     "t": [
+      0,
+      3.1
+     ],
+     "say": "A Foucault pendulum, with the Earth's turning greatly exaggerated. The swing plane turns clockwise in the northern hemisphere at omega sine latitude: once in eighteen days in Kuala Lumpur."
+    },
+    {
+     "kind": "field",
+     "p": "2*x",
+     "q": "-y",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      -1,
+      1
+     ],
+     "say": "The tidal field in the falling frame of the Earth, with the Moon far to the right. It stretches the Earth along the Earth–Moon line and squeezes it across, making two bulges."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Accelerating frame: g_eff = g − A",
+      "Rotating frame: add Coriolis, centrifugal, Euler",
+      "Equilibria at stationary points of U_eff",
+      "On Earth: f = 2Ω sin λ, Foucault rate Ω sin λ",
+      "Tides: 2GMR/d³, two bulges"
+     ],
+     "say": "To summarise: replace g by g effective, add all three rotating-frame forces, find equilibria from the effective potential, scale Coriolis effects by sine latitude, and treat tides as differences of pull."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-28-2",
+   "title": "Variable mass, CM-frame collisions and coupled oscillations",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Mechanics of systems",
+     "sub": "Variable mass, collisions in the CM frame, coupled oscillations",
+     "say": "Olympiad mechanics is about systems: rockets and their exhaust, colliding particles, pendulums joined by springs. This film builds three tools that turn such systems into problems we can solve."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "p(t)=m v+dm\\,u",
+      "p(t+dt)=(m+dm)(v+dv)",
+      "m\\,dv+dm\\,(v-u)=F_{\\text{ext}}\\,dt",
+      "m\\dfrac{dv}{dt}=F_{\\text{ext}}+(u-v)\\dfrac{dm}{dt}"
+     ],
+     "say": "Take a closed system: the body plus the small mass about to join it. Compare its momentum at t and at t plus dt, and only the relative velocity u minus v survives."
+    },
+    {
+     "kind": "graph",
+     "fn": "ln(x)",
+     "x": [
+      1,
+      10
+     ],
+     "y": [
+      0,
+      2.5
+     ],
+     "show": [
+      "point 4"
+     ],
+     "label": "Δv / vₑ against mass ratio m₀/m",
+     "say": "With no external force the rocket equation gives a speed gain of v e times the log of the mass ratio. A mass ratio of four gives only about 1.4 times the exhaust speed."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Sand arrives at rate μ with no horizontal speed",
+      "Force needed: F = μv",
+      "Motor power: Fv = μv²",
+      "Kinetic energy gained: ½μv² per second",
+      "The other half is heat from sliding"
+     ],
+     "say": "Sand dropping onto a moving belt needs a force mu v. The motor supplies power mu v squared, but the sand gains only half of it; the rest is always lost as heat."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec v_1=\\vec V+\\vec u_1,\\quad \\vec v_2=\\vec V+\\vec u_2",
+      "m_1\\vec u_1+m_2\\vec u_2=\\vec 0",
+      "K=\\tfrac12(m_1+m_2)V^2+\\tfrac12\\mu v_{\\text{rel}}^2"
+     ],
+     "say": "Split each velocity into the centre-of-mass velocity plus a CM-frame part. The cross terms cancel, and only the relative-motion energy, a half mu v rel squared, can ever be lost."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Find V = (m₁v₁ + m₂v₂)/(m₁ + m₂)",
+      "Subtract V from each velocity",
+      "Reverse the CM-frame velocities",
+      "Add V back",
+      "Example: 2 kg at 5 m/s on 3 kg: −1 and 4 m/s"
+     ],
+     "say": "An elastic head-on collision in three moves: go to the centre-of-mass frame, reverse both velocities, and come back. Two kilograms at five metres per second on three kilograms gives minus one and four."
+    },
+    {
+     "kind": "param",
+     "x": "0.75 + 0.25*cos(t)",
+     "y": "0.25*sin(t)",
+     "t": [
+      0,
+      6.283
+     ],
+     "say": "For a projectile three times heavier than its target, the final velocity's tip lies on this circle of radius one quarter, centred at three quarters. Tangent lines give the largest angle, with sine one third."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x^2 - 2/x; (x-1)^2 - 1",
+     "x": [
+      0.3,
+      4
+     ],
+     "y": [
+      -1.5,
+      1.5
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "U = 1/x² − 2/x and its parabola at the minimum",
+     "say": "Near a minimum every smooth potential looks like a parabola. Its curvature, the second derivative of U, divided by the effective mass gives omega squared for small oscillations."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "K=\\tfrac12m(R-r)^2\\dot\\theta^2+\\tfrac12\\cdot\\tfrac12mr^2\\left(\\tfrac{(R-r)\\dot\\theta}{r}\\right)^2=\\tfrac34m(R-r)^2\\dot\\theta^2",
+      "U=-mg(R-r)\\cos\\theta",
+      "\\omega^2=\\dfrac{U''}{m_{\\text{eff}}}=\\dfrac{2g}{3(R-r)}"
+     ],
+     "say": "A solid cylinder rolling in a bowl: the spin adds half again to the kinetic energy, so the effective mass is three halves m times R minus r squared, and omega squared is two g over three R minus r."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\det\\begin{pmatrix}k+\\kappa-m\\omega^2&-\\kappa\\\\-\\kappa&k+\\kappa-m\\omega^2\\end{pmatrix}=0",
+      "\\omega_1^2=\\dfrac km\\quad(A_1=A_2)",
+      "\\omega_2^2=\\dfrac{k+2\\kappa}{m}\\quad(A_1=-A_2)"
+     ],
+     "say": "Two masses and three springs. A non-zero solution needs the determinant to vanish, giving an in-phase mode at root k over m and an antiphase mode at root k plus two kappa over m."
+    },
+    {
+     "kind": "graph",
+     "fn": "cos(0.05*x)*cos(x) + 1.2; sin(0.05*x)*sin(x) - 1.2",
+     "x": [
+      0,
+      63
+     ],
+     "y": [
+      -2.5,
+      2.5
+     ],
+     "label": "x₁ (upper) and x₂ (lower) for weakly coupled pendulums",
+     "say": "Start one pendulum and leave the other still. The two modes beat: the motion drains from the first into the second, which has it all after a time pi over the frequency difference, then it flows back."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Variable mass: momentum of a closed system",
+      "Rockets: Δv = vₑ ln(m₀/m₁), minus gt in gravity",
+      "Collisions: only ½μv²rel can be lost",
+      "Small oscillations: ω² = U″/m_eff",
+      "Coupled systems: normal modes and beats"
+     ],
+     "say": "To summarise: balance momentum for a closed system, use the rocket equation, work collisions in the centre-of-mass frame, read omega squared from U double prime, and build motion from normal modes."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-29-1",
+   "title": "Fluids: buoyancy, Bernoulli, viscosity and surface tension",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Fluids",
+     "sub": "Buoyancy, Bernoulli, viscosity and surface tension",
+     "say": "A fluid at rest can push but cannot shear. From that one fact, plus energy conservation, friction between layers and the energy of a surface, we build all of fluid mechanics for olympiads."
+    },
+    {
+     "kind": "graph",
+     "fn": "101 + 9.81*x",
+     "x": [
+      0,
+      20
+     ],
+     "y": [
+      0,
+      320
+     ],
+     "show": [
+      "point 10"
+     ],
+     "label": "absolute pressure in kPa against depth in m (water)",
+     "say": "Balancing a thin slab of water gives dp by dz equals minus rho g. Pressure grows linearly with depth: ten metres of water adds about one atmosphere, reaching about 199 kilopascals."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Strip at depth y: dF = ρgy w dy",
+      "Total force F = ½ρgwH²",
+      "Torque about the surface: ⅓ρgwH³",
+      "Centre of pressure at depth ⅔H",
+      "So the force acts H/3 above the base"
+     ],
+     "say": "On a dam, deeper strips push harder. Integrating gives a force of half rho g w H squared, acting two thirds of the way down, one third of the height above the base."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Stable",
+      "items": [
+       "Body tilts by a small angle",
+       "B shifts sideways by φI/V",
+       "Metacentre M above G",
+       "Couple turns the body back"
+      ]
+     },
+     "right": {
+      "title": "Unstable",
+      "items": [
+       "Same tilt",
+       "B shifts too little",
+       "Metacentre M below G",
+       "Couple tips the body further"
+      ]
+     },
+     "say": "When a floating body tilts, its centre of buoyancy moves sideways. If the new buoyant force crosses the axis above the centre of mass, at the metacentre, the couple rights the body; if below, it capsizes."
+    },
+    {
+     "kind": "graph",
+     "fn": "6*x*(1-x); 1",
+     "x": [
+      0,
+      1
+     ],
+     "y": [
+      0,
+      1.6
+     ],
+     "label": "6s(1 − s) against relative density s, with the line 1 for a cube",
+     "say": "A block floats upright if width squared over height squared exceeds six s times one minus s. For a cube the curve must lie below one, so only s below 0.21 or above 0.79 works."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(p_1-p_2)\\,dV=\\tfrac12\\rho\\,dV\\,(v_2^2-v_1^2)+\\rho g\\,dV\\,(z_2-z_1)",
+      "p+\\tfrac12\\rho v^2+\\rho gz=\\text{const}",
+      "\\text{steady, incompressible, inviscid, along a streamline}"
+     ],
+     "say": "Bernoulli is energy conservation for a tube of flow: work done by pressure equals the gain in kinetic and potential energy. It needs steady, incompressible, frictionless flow along one streamline."
+    },
+    {
+     "kind": "param",
+     "x": "t",
+     "y": "0.5 - t^2/2",
+     "t": [
+      0,
+      1
+     ],
+     "say": "A jet from a hole halfway down a tank of height one leaves at root two g h and lands one tank height away. This hole, at half the depth, gives the longest range."
+    },
+    {
+     "kind": "graph",
+     "fn": "1 - exp(-x); 1",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "label": "speed as a fraction of terminal speed against time",
+     "say": "A small sphere released in oil speeds up until weight minus upthrust equals Stokes drag. It approaches its terminal speed exponentially, and that terminal speed grows as the radius squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "1 - x^2",
+     "x": [
+      -1,
+      1
+     ],
+     "y": [
+      0,
+      1.2
+     ],
+     "label": "Poiseuille profile: speed against distance from the axis (in units of R)",
+     "say": "In a pipe, laminar flow has a parabolic profile: zero at the wall, fastest on the axis. Integrating it gives Poiseuille's law, with the flow rate growing as the fourth power of radius."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\Delta p\\,\\pi r^2=2\\pi r\\gamma",
+      "\\Delta p_{\\text{drop}}=\\dfrac{2\\gamma}{r}",
+      "\\Delta p_{\\text{bubble}}=\\dfrac{4\\gamma}{r}\\quad(\\text{two surfaces})"
+     ],
+     "say": "Cut a drop in half: excess pressure pushes the halves apart, surface tension around the rim holds them together. That gives two gamma over r for a drop and four gamma over r for a soap bubble."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/x",
+     "x": [
+      0.2,
+      3
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "label": "capillary rise h against tube radius r (Jurin's law)",
+     "say": "In a capillary tube, the pull of the surface around the rim holds up the raised column. The height is two gamma cos theta over rho g r, so halving the radius doubles the rise."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Hydrostatics: p = p₀ + ρgh",
+      "Forces and torques: integrate p dA",
+      "Floating: stable if M is above G",
+      "Bernoulli: energy along a streamline",
+      "Viscosity: Stokes, check Re",
+      "Surface tension: 2γ/r, 4γ/r, h = 2γcosθ/(ρgr)"
+     ],
+     "say": "To summarise: pressure grows with depth, integrate it for forces and torques, keep the metacentre above G, use Bernoulli only under its conditions, check Reynolds numbers, and remember curved surfaces raise pressure."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-30-1",
+   "title": "Gauss, Ampère and image charges",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Gauss, Ampère and image charges",
+     "sub": "Symmetry turns one number into a whole field",
+     "say": "Gauss's and Ampère's laws are always true, but they give a field only when symmetry has done the hard work. Image charges then solve conductor problems we could not otherwise touch."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "d\\Phi=\\frac{q}{4\\pi\\varepsilon_0}\\frac{\\hat r\\cdot d\\vec A}{r^2}=\\frac{q}{4\\pi\\varepsilon_0}\\,d\\Omega",
+      "\\oint d\\Omega=4\\pi \\text{ (charge inside)},\\quad 0 \\text{ (outside)}",
+      "\\oint\\vec E\\cdot d\\vec A=\\frac{Q_{\\text{enc}}}{\\varepsilon_0}"
+     ],
+     "say": "The flux of a point charge through a patch is proportional to the solid angle the patch subtends. A closed surface around the charge subtends four pi, which gives Gauss's law."
+    },
+    {
+     "kind": "field",
+     "p": "x/(x^2+y^2)^1.5",
+     "q": "y/(x^2+y^2)^1.5",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve 1.2*cos(t); 1.2*sin(t) 0 6.283"
+     ],
+     "say": "Around a spherical charge the field is radial and has the same size everywhere on a concentric sphere. On that Gaussian surface the flux is simply four pi r squared times E."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "The charges are unchanged by a rotation about OP",
+      "The field of given charges is unique",
+      "So the field is unchanged too",
+      "A sideways component would reverse: it must be zero",
+      "Gauss's law then fixes the magnitude"
+     ],
+     "say": "A symmetry argument in five steps. Uniqueness forces the field to share the symmetry of the charges, which fixes its direction. Only then does Gauss's law give its size."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x + 1/x^2 - abs(x - 1/x^2))/2",
+     "x": [
+      0.02,
+      4
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "E(r) for a uniformly charged ball of radius 1",
+     "say": "For a uniformly charged ball, the field grows linearly inside, because the enclosed charge grows as r cubed, then falls as one over r squared outside, peaking at the surface."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\text{line: } E=\\frac{\\lambda}{2\\pi\\varepsilon_0 s}",
+      "\\text{sheet: } E=\\frac{\\sigma}{2\\varepsilon_0}",
+      "\\text{coaxial cable: } \\frac{C}{\\ell}=\\frac{2\\pi\\varepsilon_0}{\\ln(b/a)}"
+     ],
+     "say": "A coaxial cylinder gives the line charge field, a pillbox gives the sheet, and integrating the field between two cylinders gives the capacitance per unit length of a coaxial cable."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "E_{\\text{out}}=\\frac{\\sigma}{\\varepsilon_0},\\quad E_{\\text{in}}=0",
+      "E_{\\text{other}}=\\tfrac12\\left(E_{\\text{out}}+E_{\\text{in}}\\right)=\\frac{\\sigma}{2\\varepsilon_0}",
+      "p=\\frac{\\sigma^2}{2\\varepsilon_0}=\\tfrac12\\varepsilon_0E^2"
+     ],
+     "say": "A charge on a conductor's surface feels only the field of the other charges, the average of outside and inside. So the outward pressure is sigma squared over two epsilon nought, the energy density."
+    },
+    {
+     "kind": "field",
+     "p": "-y/(x^2+y^2)",
+     "q": "x/(x^2+y^2)",
+     "x": [
+      -2,
+      2
+     ],
+     "y": [
+      -2,
+      2
+     ],
+     "show": [
+      "curve 1.3*cos(t); 1.3*sin(t) 0 6.283"
+     ],
+     "say": "Around a long straight current the magnetic field circles the wire. On a circular Amperian loop it is tangent and constant, so Ampère's law gives B equals mu nought I over two pi s."
+    },
+    {
+     "kind": "graph",
+     "fn": "(x + 1/x - abs(x - 1/x))/2",
+     "x": [
+      0.02,
+      4
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "B(s) for a thick wire of radius 1",
+     "say": "Inside a thick wire with uniform current, B grows in proportion to s; outside it falls as one over s. The slab, solenoid and toroid follow from the same kind of loop."
+    },
+    {
+     "kind": "field",
+     "p": "x/(x^2+(y-1)^2)^1.5 - x/(x^2+(y+1)^2)^1.5",
+     "q": "(y-1)/(x^2+(y-1)^2)^1.5 - (y+1)/(x^2+(y+1)^2)^1.5",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      -3,
+      3
+     ],
+     "say": "A charge above a grounded plane, with its image below. The plane through the middle is at zero potential, so above it this pattern is the real field. Below the plane it is fiction."
+    },
+    {
+     "kind": "graph",
+     "fn": "-1/(1+x^2)^1.5",
+     "x": [
+      -4,
+      4
+     ],
+     "y": [
+      -1.1,
+      0.2
+     ],
+     "label": "induced σ on the plane (units q/2πd², distance in units of d)",
+     "say": "The induced charge on the plane is concentrated under the charge and falls off as the cube of the distance. Integrated over the whole plane it comes to exactly minus q."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "F(z)=\\frac{q^2}{16\\pi\\varepsilon_0 z^2}",
+      "W=\\int_d^\\infty F\\,dz=\\frac{q^2}{16\\pi\\varepsilon_0 d}",
+      "\\text{naive pair energy } \\frac{q^2}{8\\pi\\varepsilon_0 d}\\ \\text{is twice too big}"
+     ],
+     "say": "To remove the charge, integrate the image force. The answer is half the energy of a fixed charge pair, because the image follows the charge and the real field fills only half of space."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Gauss and Ampère: always true, useful with symmetry",
+      "State the symmetry, then choose the surface or loop",
+      "Conductor pressure: σ²/2ε₀",
+      "Plane image: −q at the mirror point",
+      "Sphere image: −qR/d at R²/d",
+      "Uniqueness makes a good guess the answer"
+     ],
+     "say": "To summarise: state the symmetry before using Gauss or Ampère, remember the half in the conductor pressure, and trust image charges because the uniqueness theorem guarantees them."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-30-2",
+   "title": "RLC transients and charges in crossed fields",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "RLC transients and crossed fields",
+     "sub": "Follow the energy, choose the frame",
+     "say": "Two habits solve most olympiad problems on circuits and charged particles: track where the energy goes, and move to the frame in which the motion becomes simple."
+    },
+    {
+     "kind": "graph",
+     "fn": "1 - exp(-x); exp(-x)",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 1"
+     ],
+     "label": "q/q∞ and I/I₀ against t/RC",
+     "say": "Charging a capacitor through a resistor: the charge rises towards its final value while the current dies away. After one time constant, sixty-three percent of the charge has arrived."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W_{\\text{battery}}=Q\\mathcal E=C\\mathcal E^2",
+      "W_C=\\tfrac12C\\mathcal E^2",
+      "W_R=\\int_0^\\infty I^2R\\,dt=\\tfrac12C\\mathcal E^2"
+     ],
+     "say": "The battery does C E squared of work, the capacitor keeps half of it, and the resistor turns exactly the other half into heat, whatever its resistance."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Mass on a spring",
+      "items": [
+       "displacement x",
+       "velocity v",
+       "mass m",
+       "stiffness k",
+       "damping b"
+      ]
+     },
+     "right": {
+      "title": "Series LCR circuit",
+      "items": [
+       "charge q",
+       "current I",
+       "inductance L",
+       "1/C",
+       "resistance R"
+      ]
+     },
+     "say": "An LC circuit is a mass on a spring in disguise. Charge plays displacement, current plays velocity, inductance is inertia, one over capacitance is stiffness, and resistance is friction."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "L\\ddot q+R\\dot q+\\frac{q}{C}=0",
+      "s^2+2\\gamma s+\\omega_0^2=0,\\quad \\gamma=\\frac{R}{2L},\\ \\omega_0=\\frac{1}{\\sqrt{LC}}",
+      "s=-\\gamma\\pm\\sqrt{\\gamma^2-\\omega_0^2}"
+     ],
+     "say": "Kirchhoff's law around the loop gives the damped oscillator equation. An exponential trial solution turns it into a quadratic, and the sign under the square root decides the behaviour."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-0.2*x)*(cos(0.9798*x) + 0.2041*sin(0.9798*x)); (1+x)*exp(-x); 1.07735*exp(-0.26795*x) - 0.07735*exp(-3.73205*x)",
+     "x": [
+      0,
+      12
+     ],
+     "y": [
+      -0.7,
+      1.1
+     ],
+     "label": "underdamped, critical and overdamped discharge (ω₀ = 1)",
+     "say": "Released from the same charge: the underdamped circuit overshoots and rings, the critically damped one returns fastest without overshoot, and the overdamped one creeps back slowly."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "W=\\tfrac12LI_0^2,\\qquad \\langle I^2R\\rangle=\\tfrac12I_0^2R",
+      "\\frac{dW}{dt}=-\\frac{R}{L}W\\ \\Rightarrow\\ W=W_0e^{-Rt/L}",
+      "Q=\\frac{2\\pi W}{\\Delta W_{\\text{cycle}}}=\\frac{\\omega_0L}{R}"
+     ],
+     "say": "The energy method: stored energy is half L I nought squared, the average loss is half I nought squared R. The energy decays with time constant L over R, and Q is omega nought L over R."
+    },
+    {
+     "kind": "field",
+     "p": "0",
+     "q": "1",
+     "x": [
+      -1,
+      13
+     ],
+     "y": [
+      -1,
+      3
+     ],
+     "show": [
+      "curve t - sin(t); 1 - cos(t) 0 12.566"
+     ],
+     "say": "A positive charge starts from rest in an upward electric field, with a magnetic field pointing out of the screen. Instead of accelerating upwards forever, it moves sideways in arches."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec E_{\\text{eff}}=\\vec E+\\vec u\\times\\vec B",
+      "\\vec u=\\frac{\\vec E\\times\\vec B}{B^2}\\ \\Rightarrow\\ \\vec E_{\\text{eff}}=0",
+      "u=\\frac{E}{B}\\quad(u\\ll c)"
+     ],
+     "say": "In a frame moving at velocity u, the particle sees an extra electric field u cross B. Choosing u equal to E cross B over B squared cancels the electric field completely."
+    },
+    {
+     "kind": "param",
+     "x": "t - sin(t)",
+     "y": "1 - cos(t)",
+     "t": [
+      0,
+      18.85
+     ],
+     "say": "In the drifting frame the charge simply circles. Back in the lab, that circle rolls along at E over B, tracing a cycloid with cusps where the particle is momentarily at rest."
+    },
+    {
+     "kind": "param",
+     "x": "t - 1.8*sin(t)",
+     "y": "1.8*(1 - cos(t))",
+     "t": [
+      0,
+      18.85
+     ],
+     "say": "Launch the charge backwards, against the drift, and the circle in the drifting frame is larger than the rolling speed allows. The path becomes a looping trochoid, still drifting at E over B."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Charging from a battery wastes ½CE², for any R",
+      "LC ↔ mass on a spring",
+      "Critical damping at R = 2√(L/C)",
+      "Q = ω₀L/R; energy decays as e^(−Rt/L)",
+      "r = mv/qB, period independent of speed",
+      "E×B drift at E/B for every charge"
+     ],
+     "say": "To summarise: count energy in circuits, use the spring analogy, find Q from stored energy and loss, and remove crossed electric fields by moving to the frame drifting at E over B."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-31-1",
+   "title": "Entropy, engines, the Boltzmann factor and radiation",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Which way does heat go?",
+     "sub": "Entropy, engines, the Boltzmann factor and radiation",
+     "say": "Energy is conserved, yet some processes only ever run one way. This film builds entropy, proves the limit on every engine, and then uses the Boltzmann factor and radiation laws."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dS=\\dfrac{dQ_{\\text{rev}}}{T}",
+      "T\\,dS=nC_V\\,dT+p\\,dV",
+      "\\Delta S=nC_V\\ln\\dfrac{T_2}{T_1}+nR\\ln\\dfrac{V_2}{V_1}"
+     ],
+     "say": "Entropy changes by the reversible heat divided by temperature. For an ideal gas the first law turns this into a temperature term plus a volume term, valid between any two equilibrium states."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Reversible",
+      "items": [
+       "slow, through equilibrium states",
+       "heat across tiny temperature gaps",
+       "total entropy unchanged"
+      ]
+     },
+     "right": {
+      "title": "Irreversible",
+      "items": [
+       "free expansion, mixing, friction",
+       "heat across a finite gap",
+       "total entropy increases"
+      ]
+     },
+     "say": "Reversible processes creep through equilibrium states and leave the total entropy unchanged. Free expansion, mixing, friction and heat crossing a finite gap all raise the entropy of the universe."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Isothermal expansion at T_h: Q_h = nRT_h ln(V_B/V_A)",
+      "Adiabatic expansion to T_c",
+      "Isothermal compression at T_c: Q_c = nRT_c ln(V_C/V_D)",
+      "Adiabatic compression back to T_h",
+      "Adiabats give V_B/V_A = V_C/V_D",
+      "So Q_c/Q_h = T_c/T_h and η = 1 − T_c/T_h"
+     ],
+     "say": "The Carnot cycle has two isotherms and two adiabats. The adiabats force equal volume ratios, so the heats are in the ratio of the temperatures, and the efficiency is one minus T c over T h."
+    },
+    {
+     "kind": "graph",
+     "fn": "1 - 300/x; 1 - sqrt(300/x)",
+     "x": [
+      300,
+      1500
+     ],
+     "y": [
+      0,
+      1
+     ],
+     "show": [
+      "point 800"
+     ],
+     "label": "Carnot and Curzon–Ahlborn efficiencies against T_h, with T_c = 300 K",
+     "say": "With the cold side at three hundred kelvin, the Carnot limit rises with the hot temperature. The lower curve, one minus the square root, is the efficiency at maximum power."
+    },
+    {
+     "kind": "graph",
+     "fn": "1 - x^(-0.4)",
+     "x": [
+      1,
+      15
+     ],
+     "y": [
+      0,
+      1
+     ],
+     "show": [
+      "point 9"
+     ],
+     "label": "ideal Otto efficiency against compression ratio r, γ = 1.4",
+     "say": "The ideal Otto cycle has efficiency one minus r to the power one minus gamma. At a compression ratio of nine it reaches about fifty-eight percent, below the Carnot limit for its extremes."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(-x/8.72)",
+     "x": [
+      0,
+      30
+     ],
+     "y": [
+      0,
+      1.05
+     ],
+     "show": [
+      "point 8.72"
+     ],
+     "label": "n/n₀ against height in km for nitrogen at 288 K",
+     "say": "In an isothermal atmosphere the density falls as the Boltzmann factor of m g h over k T. For nitrogen at two hundred eighty-eight kelvin it drops by a factor e every eight point seven kilometres."
+    },
+    {
+     "kind": "graph",
+     "fn": "exp(5800*(1/300 - 1/x))",
+     "x": [
+      280,
+      340
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "show": [
+      "point 310"
+     ],
+     "label": "rate relative to 300 K for activation energy 0.50 eV",
+     "say": "Thermal activation follows the Boltzmann factor of the barrier energy. With half an electronvolt, warming from three hundred to three hundred and ten kelvin nearly doubles the rate."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "½ k_BT per quadratic term",
+      "Monatomic gas: C_V = 3/2 R, γ = 5/3",
+      "Diatomic at room temperature: C_V = 5/2 R, γ = 7/5",
+      "Vibrations frozen out until thousands of kelvin",
+      "Solids at high T: C_V = 3R"
+     ],
+     "say": "Equipartition gives half k T to every active quadratic term. Monatomic gases have three, diatomic gases five at room temperature, and vibrations stay frozen out until thousands of kelvin."
+    },
+    {
+     "kind": "graph",
+     "fn": "4.515*x^(-5)/(exp(2.49/x) - 1); 4.515*x^(-5)/(exp(3.597/x) - 1)",
+     "x": [
+      0.1,
+      2.5
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 0.5"
+     ],
+     "label": "black-body spectra at 5778 K and 4000 K, wavelength in μm",
+     "say": "Black-body spectra at the Sun's temperature and at four thousand kelvin. The hotter body emits far more, as T to the fourth, and its peak sits at a shorter wavelength, as Wien's law says."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "(1-a)\\,\\dfrac{L_\\odot}{4\\pi d^2}\\,\\pi r^2=4\\pi r^2\\sigma T^4",
+      "T=T_\\odot\\sqrt{\\dfrac{R_\\odot}{2d}}\\,(1-a)^{1/4}",
+      "a=0:\\ 279\\ \\mathrm{K},\\qquad a=0.30:\\ 255\\ \\mathrm{K}"
+     ],
+     "say": "A planet absorbs over its cross-section but radiates over its whole surface. Balancing the two gives its temperature: two hundred seventy-nine kelvin for Earth with no albedo, two hundred fifty-five with thirty percent."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Total entropy of an isolated system never falls",
+      "η ≤ 1 − T_c/T_h, always in kelvin",
+      "Reversible two-body work: T_f = √(T₁T₂)",
+      "Populations follow e^(−E/k_BT)",
+      "P = εσAT⁴ and λ_max T = b"
+     ],
+     "say": "To summarise: isolated entropy never falls, Carnot limits every engine, reversible work ends at the geometric mean temperature, populations follow the Boltzmann factor, and radiation obeys Stefan and Wien."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-32-1",
+   "title": "Lorentz transformations, time and simultaneity",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Space and time are relative",
+     "sub": "Lorentz transformations, time and simultaneity",
+     "say": "If light has the same speed for every inertial observer, time and space cannot be the same for everyone. This film builds special relativity from two postulates."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Galileo",
+      "items": [
+       "t′ = t for everyone",
+       "u′ = u − v",
+       "light at c ± v in a moving frame"
+      ]
+     },
+     "right": {
+      "title": "Einstein",
+      "items": [
+       "same laws in every inertial frame",
+       "light at c in every inertial frame",
+       "time depends on the frame"
+      ]
+     },
+     "say": "Galilean relativity keeps one universal time and simply subtracts velocities, so light could not have the same speed everywhere. Einstein kept the speed of light and gave up absolute time."
+    },
+    {
+     "kind": "param",
+     "x": "0.5*t",
+     "y": "asin(abs(sin(t)))",
+     "t": [
+      0,
+      12.566
+     ],
+     "say": "A light clock moving sideways. In the lab the pulse follows this zigzag, which is longer than the straight up and down path seen in the clock's own frame."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\left(\\tfrac{c\\Delta t}{2}\\right)^2=d^2+\\left(\\tfrac{v\\Delta t}{2}\\right)^2",
+      "\\Delta t^2\\,(c^2-v^2)=4d^2",
+      "\\Delta t=\\dfrac{2d/c}{\\sqrt{1-v^2/c^2}}=\\gamma\\,\\Delta\\tau"
+     ],
+     "say": "Since light still moves at c along the longer zigzag, Pythagoras gives the lab period. It is gamma times the proper period: moving clocks run slow."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(1-x^2)",
+     "x": [
+      0,
+      0.99
+     ],
+     "y": [
+      0,
+      8
+     ],
+     "show": [
+      "point 0.6",
+      "point 0.8"
+     ],
+     "label": "γ against β = v/c",
+     "say": "The Lorentz factor stays close to one at everyday speeds, reaches one point two five at point six c and five thirds at point eight c, then grows without limit."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Flash at the centre of the train",
+      "Train frame: light reaches both ends together",
+      "Platform frame: the rear runs into the light first",
+      "Arrival gap γLv/c² on the platform",
+      "Leading clock lags by Lv/c²"
+     ],
+     "say": "A flash at the middle of a moving train reaches both ends together in the train frame, but the rear first on the platform. Clocks synchronised on the train disagree on the platform."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "x'=\\gamma(x-vt),\\qquad x=\\gamma(x'+vt')",
+      "x=ct,\\ x'=ct'\\ \\Rightarrow\\ c^2=\\gamma^2(c^2-v^2)",
+      "t'=\\gamma\\left(t-\\dfrac{vx}{c^2}\\right)"
+     ],
+     "say": "Linearity and the first postulate give the form of the transformation and its inverse. A light pulse, moving at c in both frames, fixes gamma, and eliminating x prime gives the time transformation."
+    },
+    {
+     "kind": "graph",
+     "fn": "x; 0.6*x; x/0.6",
+     "x": [
+      0,
+      3
+     ],
+     "y": [
+      0,
+      3
+     ],
+     "label": "light line, x′ axis and ct′ axis for β = 0.6",
+     "say": "On a Minkowski diagram light runs at forty-five degrees. The moving frame's time axis and space axis both tilt towards the light line, so its lines of simultaneity are slanted."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(1+x^2); abs(x)",
+     "x": [
+      -3,
+      3
+     ],
+     "y": [
+      0,
+      3.5
+     ],
+     "label": "c²t² − x² = 1 and the light cone",
+     "say": "The interval c squared t squared minus x squared is the same in every frame. Every event on this hyperbola is the same timelike interval from the origin, inside its future light cone, so it calibrates the ticks."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Pole 10 m, barn 8 m, v = 0.8c, γ = 5/3",
+      "Barn frame: pole is 6 m, both doors shut at once",
+      "Pole frame: barn is 4.8 m",
+      "Pole frame: front door shuts 35.6 ns earlier",
+      "No door ever hits the pole"
+     ],
+     "say": "The pole fits in the barn frame and does not fit in the pole frame. Both are right, because the two door events are simultaneous only in the barn frame."
+    },
+    {
+     "kind": "param",
+     "x": "0.8*(5-abs(t-5))",
+     "y": "t",
+     "t": [
+      0,
+      10
+     ],
+     "say": "The travelling twin's worldline, with distance in light-years across and Earth time in years up. The kink at the star marks a change of inertial frame, which breaks the symmetry."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.99*sin(x)/(1-0.99*cos(x))",
+     "x": [
+      0,
+      3.14
+     ],
+     "y": [
+      0,
+      8
+     ],
+     "show": [
+      "point 0.1415"
+     ],
+     "label": "apparent speed / c against viewing angle, β = 0.99",
+     "say": "A jet moving at point nine nine c nearly towards us appears to move sideways at up to seven times c, at the angle whose cosine equals beta. Light travel time causes the illusion."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Proper time is the shortest time",
+      "Proper length is the longest length",
+      "Leading clocks lag by L₀v/c²",
+      "The interval is invariant",
+      "Rapidities add along a line"
+     ],
+     "say": "To summarise: find the proper time and proper length first, remember that leading clocks lag, check with the invariant interval, and use rapidity for repeated boosts."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-32-2",
+   "title": "Relativistic energy, momentum, collisions and Doppler",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Energy and momentum in relativity",
+     "sub": "Collisions, decays, thresholds and Doppler",
+     "say": "When space and time mix, so do momentum and energy. This film builds the relativistic definitions and uses their conservation to solve collisions, decays and Doppler problems."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "p_y=mu_y\\ \\text{is not conserved in every frame}",
+      "\\vec p=m\\dfrac{d\\vec r}{d\\tau}",
+      "d\\tau=\\dfrac{dt}{\\gamma}\\ \\Rightarrow\\ \\vec p=\\gamma m\\vec v"
+     ],
+     "say": "Newtonian momentum fails to be conserved in every frame. Dividing displacement by the invariant proper time instead of frame time repairs it, and gives momentum gamma m v."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "dK=F\\,dx=v\\,dp",
+      "d(\\gamma v)=\\gamma^3\\,dv,\\quad d\\gamma=\\gamma^3 v\\,dv/c^2",
+      "dK=mc^2\\,d\\gamma\\ \\Rightarrow\\ K=(\\gamma-1)mc^2"
+     ],
+     "say": "The work done equals v d p. Since gamma v changes by gamma cubed d v, the work is m c squared d gamma, so kinetic energy is gamma minus one times m c squared."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(1-x^2)-1; 0.5*x^2",
+     "x": [
+      0,
+      0.99
+     ],
+     "y": [
+      0,
+      4
+     ],
+     "label": "K / mc² against β: relativistic and Newtonian",
+     "say": "At low speed the relativistic kinetic energy follows Newton's half m v squared. Near the speed of light it grows without limit, so no finite energy reaches c."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt(1+x^2); x",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      4.5
+     ],
+     "label": "E / mc² against pc / mc², with the photon line E = pc",
+     "say": "Energy squared equals p c squared plus m c squared squared. At rest the energy is the rest energy; at high momentum the curve hugs the photon line, E equals p c."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Add all energies: E_tot",
+      "Add all momentum vectors: P",
+      "M²c⁴ = E_tot² − P²c²",
+      "Same value in every frame",
+      "Same value before and after"
+     ],
+     "say": "For any system, add the energies and the momentum vectors, then form the invariant mass. Every observer agrees on it, and it is conserved in collisions and decays."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "E_1+E_2=Mc^2,\\quad p_1=p_2",
+      "E_2^2-E_1^2=(m_2^2-m_1^2)c^4",
+      "E_1=\\dfrac{(M^2+m_1^2-m_2^2)c^2}{2M}"
+     ],
+     "say": "A particle at rest decaying into two gives them equal and opposite momenta. Energy conservation then fixes each energy from the three masses alone: sharp lines, not a spread."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "p + p → p + p + p + p̄",
+      "Invariant mass needed: 4mₚc²",
+      "Fixed target: M²c⁴ = 2mₚ²c⁴ + 2E mₚc²",
+      "E = 7mₚc², so K = 6mₚc² = 5.63 GeV",
+      "Colliding beams: mₚc² each"
+     ],
+     "say": "To make an antiproton on a fixed target the beam needs six proton rest energies of kinetic energy, because the products must keep the momentum. Colliding beams need far less."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\vec p_e=\\vec p-\\vec p',\\quad E_e=E-E'+m_ec^2",
+      "(E-E')\\,m_ec^2=EE'(1-\\cos\\theta)",
+      "\\lambda'-\\lambda=\\dfrac{h}{m_ec}(1-\\cos\\theta)"
+     ],
+     "say": "In Compton scattering, conserve momentum and energy, then use the electron's energy momentum relation. The wavelength shift depends only on the scattering angle."
+    },
+    {
+     "kind": "graph",
+     "fn": "2.43*(1-cos(x))",
+     "x": [
+      0,
+      3.1416
+     ],
+     "y": [
+      0,
+      5
+     ],
+     "show": [
+      "point 1.5708"
+     ],
+     "label": "Compton shift in pm against angle",
+     "say": "The shift is zero straight ahead, two point four three picometres at ninety degrees, and twice that for back-scattering. It matters for X-rays, not for visible light."
+    },
+    {
+     "kind": "graph",
+     "fn": "sqrt((1+x)/(1-x)); sqrt((1-x)/(1+x)); sqrt(1-x^2)",
+     "x": [
+      0,
+      0.95
+     ],
+     "y": [
+      0,
+      6
+     ],
+     "label": "f_obs / f₀ against β: approaching, receding, transverse",
+     "say": "The Doppler factor for an approaching source rises steeply, the receding factor is its reciprocal, and the transverse shift, one over gamma, comes purely from time dilation."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "M_0c^2=\\gamma M_1c^2+E_\\gamma",
+      "0=\\gamma M_1\\beta c-E_\\gamma/c",
+      "\\dfrac{M_1}{M_0}=\\sqrt{\\dfrac{1-\\beta}{1+\\beta}}"
+     ],
+     "say": "For a photon rocket, conserve energy and momentum between start and finish. Adding the two equations gives the final mass ratio; reaching point six c burns half the rest mass."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "p = γmv, E = γmc², K = (γ − 1)mc²",
+      "E² = p²c² + m²c⁴",
+      "Invariant mass for decays and thresholds",
+      "Compton: Δλ = (h/mₑc)(1 − cos θ)",
+      "Doppler: only relative velocity matters"
+     ],
+     "say": "To summarise: use gamma m v and gamma m c squared, work with the energy momentum relation, compute invariant masses for thresholds, and name the frame of every frequency."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-33-1",
+   "title": "Uncertainties and error propagation",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "How well do you know it?",
+     "sub": "Uncertainties and error propagation",
+     "say": "A measurement without an uncertainty says almost nothing. In this film we read instrument uncertainties, handle repeated readings, and follow uncertainties through formulas to a properly quoted result."
+    },
+    {
+     "kind": "compare",
+     "left": {
+      "title": "Random errors",
+      "items": [
+       "scatter both ways",
+       "reaction time, judging scales, noise",
+       "reduced by repeating and averaging"
+      ]
+     },
+     "right": {
+      "title": "Systematic errors",
+      "items": [
+       "shift every reading the same way",
+       "zero error, calibration, parallax, heat loss",
+       "removed only by correcting or changing the method"
+      ]
+     },
+     "say": "Random errors scatter readings on both sides and shrink when you average. Systematic errors push every reading the same way, so averaging leaves them untouched; only a better method removes them."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Analogue scale: half a division",
+      "Vernier: the least count, e.g. 0.05 mm",
+      "Micrometer: 0.01 mm, after the zero correction",
+      "Digital meter: ±(% of reading + digits)",
+      "Stopwatch: about 0.1–0.2 s of reaction time"
+     ],
+     "say": "Each instrument has a default uncertainty: half a division on a scale, the least count of a vernier or micrometer, the stated accuracy of a digital meter, and human reaction time on a stopwatch."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.399*exp(-(x-5)^2/2); 0.798*exp(-2*(x-5)^2)",
+     "x": [
+      1,
+      9
+     ],
+     "y": [
+      0,
+      0.9
+     ],
+     "show": [
+      "point 5"
+     ],
+     "label": "spread of single readings (s) and of means of 4 readings (s/2)",
+     "say": "Single readings spread with standard deviation s. Means of four readings cluster twice as tightly, because the standard error of the mean is s divided by the square root of N."
+    },
+    {
+     "kind": "graph",
+     "fn": "1/sqrt(x)",
+     "x": [
+      1,
+      30
+     ],
+     "y": [
+      0,
+      1.1
+     ],
+     "show": [
+      "point 4",
+      "point 16"
+     ],
+     "label": "standard error ∝ 1/√N",
+     "say": "The square root improves slowly. Four readings halve the error, but sixteen are needed to halve it again, so after a few repeats attack the largest systematic error instead."
+    },
+    {
+     "kind": "graph",
+     "fn": "x^2",
+     "x": [
+      0,
+      3.5
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "show": [
+      "tangent 2",
+      "point 2"
+     ],
+     "label": "a small error in x moves f along the tangent",
+     "say": "For small errors a function is nearly its tangent line. A change delta x in the input moves the output by the derivative times delta x; this is the root of every propagation rule."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "\\delta f=f_x\\,\\delta x+f_y\\,\\delta y",
+      "\\langle\\delta f^2\\rangle=f_x^2\\langle\\delta x^2\\rangle+f_y^2\\langle\\delta y^2\\rangle+2f_xf_y\\langle\\delta x\\,\\delta y\\rangle",
+      "\\langle\\delta x\\,\\delta y\\rangle=0\\ \\text{(independent)}",
+      "\\Delta f=\\sqrt{(f_x\\Delta x)^2+(f_y\\Delta y)^2}"
+     ],
+     "say": "Square the differential and average. For independent errors the cross term averages to zero, so the uncertainties add in quadrature. Adding the magnitudes instead gives the safe worst-case bound."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Sums and differences: add absolute uncertainties",
+      "Products and quotients: add relative uncertainties",
+      "Powers: multiply the relative uncertainty by |n|",
+      "Constants carry no uncertainty",
+      "Linear sum or quadrature: state which"
+     ],
+     "say": "In sums add absolute uncertainties, in products add relative ones, and a power multiplies the relative uncertainty by its size. IPhO accepts either linear or quadrature sums if you say which."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "g=\\dfrac{4\\pi^2L}{T^2}=\\dfrac{4\\pi^2(0.650)}{(1.620)^2}=9.78\\ \\mathrm{m\\,s^{-2}}",
+      "\\dfrac{\\Delta g}{g}=\\dfrac{\\Delta L}{L}+2\\dfrac{\\Delta T}{T}=0.31\\%+1.23\\%",
+      "g=(9.78\\pm0.15)\\ \\mathrm{m\\,s^{-2}}"
+     ],
+     "say": "For a pendulum, the period enters squared, so its relative error counts twice and dominates. The result, nine point seven eight plus or minus zero point one five, agrees with the accepted value."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Push every input to make f largest: f_max",
+      "Push every input to make f smallest: f_min",
+      "Δf ≈ (f_max − f_min)/2",
+      "Lens example: (15.188 − 14.812)/2 = 0.19 cm"
+     ],
+     "say": "The max–min method needs no calculus. Compute the result with every input pushed to its extremes in each direction and take half the difference; it handles correlations automatically."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.02/sin(2*x)",
+     "x": [
+      0.1,
+      1.47
+     ],
+     "y": [
+      0,
+      0.12
+     ],
+     "show": [
+      "point 0.785"
+     ],
+     "label": "relative error of h = L tan θ against θ, for Δθ = 0.01 rad",
+     "say": "You can choose where to measure. For a height found from L tan theta, the relative error is two delta theta over sine two theta, smallest at forty-five degrees and huge near the ends."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Uncertainty to 1–2 s.f., value rounded to match",
+      "Find the dominant term before measuring",
+      "Measure differences directly, not as small gaps between big numbers",
+      "Shared errors cancel in differences and ratios",
+      "Long timing runs beat many short ones"
+     ],
+     "say": "To finish: round uncertainties sensibly, find the dominant term early, measure small differences directly, let correlated errors cancel, and time as many oscillations in one run as you can."
+    }
+   ]
+  },
+  {
+   "lecture": "ofm-33-2",
+   "title": "Graphs, gradients and designing experiments",
+   "scenes": [
+    {
+     "kind": "title",
+     "title": "Make it a straight line",
+     "sub": "Graphs, gradients and designing experiments",
+     "say": "A straight-line graph turns a table of readings into two numbers with uncertainties. In this film we linearise laws, fit lines, read gradients and intercepts, and plan experiments."
+    },
+    {
+     "kind": "graph",
+     "fn": "2*x^1.5",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      0,
+      17
+     ],
+     "show": [
+      "point 1",
+      "point 3"
+     ],
+     "label": "y = 2x^1.5 plotted directly: a curve",
+     "say": "Plotted directly, a power law is a curve. By eye you cannot tell whether the power is one and a half, two, or something else entirely, so the raw graph tests nothing."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.693 + 1.5*x",
+     "x": [
+      -1.5,
+      1.5
+     ],
+     "y": [
+      -2,
+      3
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "ln y against ln x: gradient 1.5, intercept ln 2",
+     "say": "Take logarithms of both sides. Now the same data lie on a straight line whose gradient is the power, one and a half, and whose intercept is the logarithm of the constant."
+    },
+    {
+     "kind": "graph",
+     "fn": "9*exp(-x/22)",
+     "x": [
+      0,
+      60
+     ],
+     "y": [
+      0,
+      10
+     ],
+     "show": [
+      "point 22"
+     ],
+     "label": "capacitor discharge, V = 9 e^(−t/22) volts",
+     "say": "A discharging capacitor gives an exponential decay. The voltage falls to about thirty-seven percent of its start after one time constant, but reading that from a curve is imprecise."
+    },
+    {
+     "kind": "graph",
+     "fn": "2.197 - x/22",
+     "x": [
+      0,
+      60
+     ],
+     "y": [
+      -1,
+      2.5
+     ],
+     "show": [
+      "point 22"
+     ],
+     "label": "ln(V/V) against t: gradient −1/RC",
+     "say": "On a semi-log plot the decay becomes a straight line. Its gradient is minus one over R C, so every reading contributes to the time constant, here twenty-two seconds."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "S=\\sum_i\\left(Y_i-mX_i-c\\right)^2\\ \\text{minimum}",
+      "\\partial S/\\partial c=0\\ \\Rightarrow\\ \\bar Y=m\\bar X+c",
+      "m=\\dfrac{\\sum(X_i-\\bar X)(Y_i-\\bar Y)}{\\sum(X_i-\\bar X)^2}",
+      "\\sigma_m=\\sqrt{\\dfrac{\\sum d_i^2/(N-2)}{\\sum(X_i-\\bar X)^2}}"
+     ],
+     "say": "Least squares minimises the sum of squared vertical deviations. The best line passes through the centroid, and its gradient uncertainty shrinks with more points and a wider range."
+    },
+    {
+     "kind": "graph",
+     "fn": "4.025*x + 0.005; 4.10*x - 0.04; 3.95*x + 0.05",
+     "x": [
+      0,
+      1.1
+     ],
+     "y": [
+      0,
+      4.6
+     ],
+     "show": [
+      "point 0.6"
+     ],
+     "label": "T² against L: best, steepest and shallowest acceptable lines",
+     "say": "Graphically, draw the best line and the steepest and shallowest lines still passing through the error bars. Half their difference in gradient is the uncertainty, here about zero point zero eight."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.3*(x-2.5)^2 - 0.6; 0",
+     "x": [
+      0,
+      5
+     ],
+     "y": [
+      -1,
+      1.5
+     ],
+     "label": "residuals against X with a U-shaped pattern",
+     "say": "Residuals magnify what the main graph hides. A smooth U-shape means the straight line cannot follow the data: the model or the choice of variables is wrong."
+    },
+    {
+     "kind": "graph",
+     "fn": "0.0861*x - 0.0189",
+     "x": [
+      0,
+      4
+     ],
+     "y": [
+      -0.03,
+      0.36
+     ],
+     "show": [
+      "point 0"
+     ],
+     "label": "resonance length L / m against (1/f) / ms",
+     "say": "Offsets belong in the intercept. For a resonance tube, length against one over frequency has gradient v over four, and the negative intercept is the end correction, about two centimetres."
+    },
+    {
+     "kind": "equation",
+     "lines": [
+      "T=2\\pi\\sqrt{\\dfrac{k^2+h^2}{gh}}",
+      "T^2h=\\dfrac{4\\pi^2}{g}\\,h^2+\\dfrac{4\\pi^2k^2}{g}",
+      "\\text{gradient}\\to g,\\qquad \\dfrac{\\text{intercept}}{\\text{gradient}}=k^2"
+     ],
+     "say": "One graph can give two unknowns. For a physical pendulum, plotting T squared h against h squared gives g from the gradient and the radius of gyration from intercept over gradient."
+    },
+    {
+     "kind": "steps",
+     "steps": [
+      "Write the model as Y = mX + c",
+      "Choose independent, dependent and control variables",
+      "Trial run over the whole range",
+      "6–8 values over a wide range, with repeats",
+      "Plot as you go; check straightness and residuals",
+      "Gradient and intercept with uncertainties"
+     ],
+     "say": "To design an experiment, linearise the model, fix your variables, do a quick trial, take six to eight well-spread readings with repeats, plot as you go, and extract the constants with uncertainties."
+    },
+    {
+     "kind": "list",
+     "items": [
+      "Plan before measuring; watch the five-hour clock",
+      "Record raw data at once, in tables with units",
+      "Sketch the set-up when asked",
+      "State every formula used",
+      "Every final answer: value ± uncertainty, unit"
+     ],
+     "say": "In an IPhO practical, plan first, record raw data immediately in clear tables, sketch the apparatus, state your formulas, and give every final answer with its uncertainty and unit."
+    }
+   ]
+  }
+ ]
+}
