@@ -419,7 +419,9 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
 }
 
 /* ---------- shared tools nav for themes, avatar, boss ---------- */
-.bt-page-nav { margin-bottom: 0; }
+/* Match .page / .bt-page horizontal alignment so the shared nav lines up with
+   Chapter sheets and the other tool pages at every viewport width. */
+.bt-page-nav { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .bt-page-nav .crumbs { margin: 0 0 4px; }
 .bt-page-nav .bt-jump { margin: 0 0 10px; }
 

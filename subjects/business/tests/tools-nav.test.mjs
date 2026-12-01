@@ -9,9 +9,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
+import { newSandbox } from './fixtures/tools-dom.mjs';
 
 const site = new URL('../learn/site/', import.meta.url);
 const TOOLS = new URL('tools.js', site);
+const APP = new URL('app.js', site);
+const THEME = new URL('theme-shop.js', site);
+const AVATAR = new URL('avatar-studio.js', site);
+const BOSS = new URL('boss-canvas.js', site);
+const appSrc = existsSync(APP) ? readFileSync(APP, 'utf8') : '';
 
 const skip = !existsSync(TOOLS) ? 'tools.js missing' : false;
 const toolsSrc = skip ? '' : readFileSync(TOOLS, 'utf8');
@@ -140,6 +146,89 @@ test('All tools link appears after all tool chips', { skip }, () => {
   const allToolsPos = html.indexOf('bt-jump-all');
   const lastChipPos = html.lastIndexOf('href="#tool/');
   assert.ok(allToolsPos > lastChipPos, 'All tools link appears after all tool chips');
+});
+
+/* ---------- DOM-level tests: the nav must actually survive the mounts ----------
+ * The earlier string-only tests all passed while themes and avatar showed no
+ * breadcrumb at all: app.js inserted the nav BEFORE mount, and both mounts do
+ * host.innerHTML = ''. These tests read the real app.js ordering and mount the
+ * real modules, so they fail if the order is ever reversed again. */
+function navAfterMount(pageName) {
+  if (pageName === 'boss') {
+    return appSrc.indexOf("addToolsNav('boss')") > appSrc.indexOf('BizBossCanvas.mount');
+  }
+  const start = appSrc.indexOf(`name === '${pageName}'`);
+  assert.ok(start > -1, `app.js handles ${pageName}`);
+  const end = appSrc.indexOf('return;', start);
+  const block = appSrc.slice(start, end);
+  const nav = block.indexOf(`addToolsNav('${pageName}')`);
+  const mount = block.indexOf('.mount(view)');
+  assert.ok(nav > -1 && mount > -1, `app.js wires both nav and mount for ${pageName}`);
+  return nav > mount;
+}
+
+function mountTool(pageName) {
+  const h = newSandbox();
+  for (const f of [TOOLS, THEME, AVATAR, BOSS]) h.run(f);
+  const view = h.document.body.appendChild(h.document.createElement('div'));
+  const cleanups = [];
+  const addNav = () => {
+    const nav = h.document.createElement('div');
+    nav.className = 'bt-page-nav bt-noprint';
+    nav.innerHTML = h.window.BizTools.nav.navHtml(pageName);
+    view.insertBefore(nav, view.firstChild);
+    return nav;
+  };
+  /* Mirror the ordering found in the real app.js vTool(). */
+  const after = navAfterMount(pageName);
+  if (!after) addNav();
+  const stop = pageName === 'themes' ? h.window.BizThemeShop.mount(view)
+    : pageName === 'avatar' ? h.window.BizAvatarStudio.mount(view)
+      : h.window.BizBossCanvas.mount(view, { section: '' });
+  if (typeof stop === 'function') cleanups.push(stop);
+  if (after) addNav();
+  return { h, view, pageRoot: view.querySelector('.page, .bb-root') };
+}
+
+for (const pageName of ['themes', 'avatar', 'boss']) {
+  test(`app.js mounts ${pageName} before inserting the shared nav`, () => {
+    assert.equal(navAfterMount(pageName), true,
+      `${pageName} mounts clear host.innerHTML; the nav must be added after mount`);
+  });
+
+  test(`${pageName}: exactly one breadcrumb and one tab row after mount`, () => {
+    const { view } = mountTool(pageName);
+    assert.equal(view.querySelectorAll('.bt-page-nav').length, 1, 'one shared nav wrapper');
+    assert.equal(view.querySelectorAll('.crumbs').length, 1, 'exactly one breadcrumb');
+    assert.equal(view.querySelectorAll('.bt-jump').length, 1, 'exactly one tab row');
+    const crumb = view.querySelector('.crumbs');
+    assert.equal(crumb.querySelector('[href="#business"]') !== null, true, 'breadcrumb starts at Business');
+    assert.equal(crumb.querySelector('[href="#tools"]') !== null, true, 'breadcrumb links to Tools');
+    const chips = view.querySelectorAll('.bt-jump .chip');
+    assert.equal(chips.length, 16, 'all 15 tools plus All tools');
+    assert.equal(chips[chips.length - 1].getAttribute('href'), '#tools', 'All tools is last');
+    assert.equal(chips.filter(c => c.classList.contains('is-on')).length, 1, 'exactly one current tab');
+    assert.equal(view.querySelector('.bt-jump [aria-current="page"]') !== null, true, 'current tab marked for a11y');
+  });
+
+  test(`${pageName}: nav survives an in-page re-render`, () => {
+    const { view, pageRoot } = mountTool(pageName);
+    assert.ok(pageRoot, 'page root mounted');
+    const nav = view.querySelector('.bt-page-nav');
+    pageRoot.innerHTML = '<div class="re-rendered">fresh page content</div>';
+    assert.equal(nav.parentNode, view, 'nav is still attached to view');
+    assert.equal(view.querySelectorAll('.bt-page-nav').length, 1, 'one nav after re-render');
+    assert.equal(view.querySelectorAll('.crumbs').length, 1, 'one breadcrumb after re-render');
+  });
+}
+
+test('boss lobby back button changes the hash to #business', () => {
+  const { h, view } = mountTool('boss');
+  const back = view.querySelector('[data-act="exit"]');
+  assert.ok(back, 'lobby has an exit button');
+  assert.match(back.textContent, /Business overview/, 'labelled Business overview');
+  back.click();
+  assert.equal(h.window.location.hash, '#business', 'exit navigates to the Business overview');
 });
 
 function makeTestContext() {

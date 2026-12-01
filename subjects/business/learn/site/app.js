@@ -427,19 +427,21 @@
 
     if (name === 'themes' && window.BizThemeShop && typeof window.BizThemeShop.mount === 'function') {
       document.title = 'Site themes · EcBiz Business';
-      // Add standard tools nav first
-      const navCleanup = addToolsNav('themes');
-      if (navCleanup) cleanups.push(navCleanup);
+      /* Mount first: both themes and avatar clear host.innerHTML on mount, which
+         would wipe a nav inserted beforehand. addToolsNav prepends to view, so
+         it still sits above the page content. */
       const stop = window.BizThemeShop.mount(view);
       if (typeof stop === 'function') cleanups.push(stop);
+      const navCleanup = addToolsNav('themes');
+      if (navCleanup) cleanups.push(navCleanup);
       return;
     }
     if (name === 'avatar' && window.BizAvatarStudio && typeof window.BizAvatarStudio.mount === 'function') {
       document.title = 'Avatar studio · EcBiz Business';
-      const navCleanup = addToolsNav('avatar');
-      if (navCleanup) cleanups.push(navCleanup);
       const stop = window.BizAvatarStudio.mount(view);
       if (typeof stop === 'function') cleanups.push(stop);
+      const navCleanup = addToolsNav('avatar');
+      if (navCleanup) cleanups.push(navCleanup);
       return;
     }
     if (window.BizInfoPages && window.BizInfoPages.isPage(name)) {

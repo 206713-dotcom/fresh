@@ -619,6 +619,8 @@
   }
   /* Same counter the old app and live practice tools use for answered MCQs. */
   function bumpCompleted() { storeSet('mcq_completed', toInt(storeGet('mcq_completed', 0), 0) + 1); }
+  /* Correct-answer counterpart, written through the same ecbiz_ store helpers. */
+  function bumpCorrect() { storeSet('mcq_correct', toInt(storeGet('mcq_correct', 0), 0) + 1); }
   function readReview() { return readMap(REVIEW_KEY); }
   function recordReviewMiss(entry) {
     var map = readReview(), old = map[entry.id] || {};
@@ -2262,6 +2264,7 @@
 
     bumpCompleted();
     if (correct) {
+      bumpCorrect();
       recordBossHit(q.id);
       recordWrongCorrect(q.id);
     } else {

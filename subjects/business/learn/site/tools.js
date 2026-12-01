@@ -241,7 +241,7 @@
     let cards = { mastered: 0, learning: 0, due: 0, total: 0 };
     try { const R = N.get('biz.cards', {}) || {}, ids = Object.keys(R); if (window.FreshCards && ids.length) { const s = window.FreshCards.summary('biz.cards', ids); cards = Object.assign({ total: ids.length }, s); } } catch (e) { }
     const mocks = S.arr('mocks_results');
-    return { done: Array.isArray(done) ? done.length : 0, lessons, mcq: num(stats.c), mcqRight: num(stats.cr), syl: Array.isArray(syl) ? syl.length : 0, cards, mocks, rated: Object.keys(S.obj('subpoint_ratings_v2')).length, focus: num(S.get('completed_focus_sessions', S.get('studySessions', 0))), mcqDone: num(S.get('mcq_completed', 0)) };
+    return { done: Array.isArray(done) ? done.length : 0, lessons, mcq: num(stats.c), mcqRight: num(stats.cr), syl: Array.isArray(syl) ? syl.length : 0, cards, mocks, rated: Object.keys(S.obj('subpoint_ratings_v2')).length, focus: num(S.get('completed_focus_sessions', S.get('studySessions', 0))), mcqDone: num(S.get('mcq_completed', 0)), mcqCorrect: num(S.get('mcq_correct', 0)) };
   }
   /* Unit strength (progress.js, performance build): per unit, checklist ratings (hard 0, moderate 50, easy 100), marked
      answers and Wrong Only quiz entries are averaged, weighted by how much evidence each unit has */
@@ -260,7 +260,7 @@
     return `<h3 class="bt-h3">Unit strength</h3><p class="hm-note">Based on your marked answers, checklist ratings and quiz results, in syllabus order.${ev.length >= 2 ? ` Needs work: Unit ${lo.unit} ${esc(lo.title)}. Strongest: Unit ${hi.unit} ${esc(hi.title)}.` : ''}</p><div class="bt-units">${U.map(u => `<a class="bt-unit" href="#s${u.unit}" style="${secHue(u.unit)}"><span class="bt-unit-n">${u.unit}</span><span class="bt-unit-m"><b>${esc(u.title)}${ev.length >= 2 && u === hi ? ' <i class="bt-pill">Strongest unit</i>' : ''}</b><span class="meter"><i style="--v:${u.pct || 0}%"></i></span><small>${u.pct == null ? 'No data yet · 0 attempts' : plural(u.attempts, 'attempt') + ' · ' + u.label}</small></span><b class="bt-unit-p">${u.pct == null ? '—' : u.pct + '%'}</b></a>`).join('')}</div>`;
   }
   function buildCsv(data, syl, lessons) {
-    const rows = [['Subject', 'Activity', 'Item', 'Status', 'Answer', 'Details', 'Updated at'], ['Fresh', 'GIS Points', 'Balance', String(balance()), '', '', ''], ['Business Studies', 'Quick Quiz', 'MCQs completed', S.raw('ecbiz_mcq_completed') || '0', '', '', '']];
+    const rows = [['Subject', 'Activity', 'Item', 'Status', 'Answer', 'Details', 'Updated at'], ['Fresh', 'GIS Points', 'Balance', String(balance()), '', '', ''], ['Business Studies', 'Quick Quiz', 'MCQs completed', S.raw('ecbiz_mcq_completed') || '0', '', '', ''], ['Business Studies', 'Quick Quiz', 'MCQs correct', mcqAnsweredLine(), '', '', '']];
     data.records.forEach(rec => rows.push(['Business Studies', rec.source === 'site' ? 'Exam practice (study site)' : 'Exam practice', rec.questionId || rec.questionTitle, rec.totalScore + '/' + rec.maxMarks, rec.studentAnswer, rec.questionTitle + '\n' + JSON.stringify(rec.fullResult || {}), rec.timestamp]));
     const rv = parseV(S.raw('ecbiz_subpoint_ratings_v2') || '{}') || {};
     (syl || []).forEach(p => rows.push(['Business Studies', 'Syllabus checklist', String(p.id), rv[p.id] || 'Unrated', '', String(p.text || ''), '']));
@@ -299,7 +299,7 @@
         </section>
         <section class="bt-sec" id="pg-site"><h2>In the study site</h2><div class="bt-stats bt-stats-6">
           ${stat('Lessons done', `${site.done} / ${site.lessons}`, 'Marked as done in the lessons', '<a href="#business">All lessons →</a>')}
-          ${stat('Multiple choice', `${site.mcqRight} / ${site.mcq}`, `answered correctly in lessons · ${site.mcqDone} more in drills and challenges`, '<a href="#tool/drill">MCQ drill →</a>')}
+          ${stat('Multiple choice', `${site.mcqRight} / ${site.mcq}`, `answered correctly in lessons · ${mcqAnsweredLine()}`, '<a href="#tool/drill">MCQ drill →</a>')}
           ${stat('Checklist', `${site.rated} / 254`, `syllabus points rated · ${site.syl} ticked as known in lessons`, '<a href="#tool/checklist">Rate points →</a>')}
           ${stat('Flashcards', `${site.cards.mastered}`, `mastered · ${site.cards.learning || 0} learning · ${site.cards.due || 0} due`, '<a href="#flashcards">Flashcards →</a>')}
           ${stat('Mock exams', site.mocks.length, site.mocks.length ? `best ${best}% · last ${dateLabel(site.mocks[0].date)}` : 'None taken yet', '<a href="#tool/mocks">Take a mock →</a>')}
@@ -427,6 +427,18 @@
   function recordIncorrect(id) { if (!id) return; const m = readWrong(); m[id] = { id, correctDates: [], missedAt: Date.now() }; S.set('mcq_wrong', m); }
   function recordCorrect(id) { const m = readWrong(), e = m[id]; if (!e) return { mastered: false, days: 0 }; const d = e.correctDates.slice(), t = localDay(); if (!d.includes(t)) d.push(t); if (d.length >= MASTERY_DAYS) { delete m[id]; S.set('mcq_wrong', m); return { mastered: true, days: d.length }; } e.correctDates = d; S.set('mcq_wrong', m); return { mastered: false, days: d.length }; }
   const bumpCompleted = () => S.set('mcq_completed', num(S.get('mcq_completed', 0)) + 1);
+  /* Correct-answer counterpart, stored the same way as ecbiz_mcq_completed.
+     Only real drill/challenge/boss answers bump it, never practice rounds, and
+     old visitors with no key simply read as zero. */
+  const bumpCorrect = () => S.set('mcq_correct', num(S.get('mcq_correct', 0)) + 1);
+  const mcqAnsweredLine = () => {
+    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0));
+    /* No stored value means an older visitor: show 0 correct, but do not invent
+       a percentage. A stored value (even 0) earns a real percentage when there
+       are answers to divide by. */
+    const pct = S.raw('ecbiz_mcq_correct') !== null && done > 0 ? ` (${Math.round(correct / done * 100)}%)` : '';
+    return `${done} answered in drills, challenges and boss battles, ${correct} correct${pct}`;
+  };
   const reviewMap = () => S.obj('mcq_review');
   function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}; m[q.id] = { id: q.id, question: q.question, options: LETTERS.map(k => q.options[k]).filter(x => x != null), correctIndex: LETTERS.indexOf(q.correctOption), chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
   function bossMiss(q, difficulty) { const m = S.obj('boss_wrong_questions'), old = m[q.id] || {}; m[q.id] = { id: q.id, unit: q.section, chapter: q.chapter, difficulty, question: q.question, correctAnswer: q.correctAnswer || q.options[q.correctOption], missCount: num(old.missCount) + 1, lastMissedAt: Date.now() }; S.set('boss_wrong_questions', m); }
@@ -958,7 +970,7 @@
       mRecord(st.q.target.id, ok);
       if (ok) { tone([1200, .15]); confetti(60); if (bonus) earn(bonus, st.type === 'daily' ? 'Daily challenge solved' : 'Weekly challenge solved', 'challenge:' + st.id); } else tone([250, .15]);
       if (st.type === 'practice') { st.rounds++; if (ok) { st.right++; st.streak++; } else st.streak = 0; }
-      bumpCompleted(); save(st.sel, ok, bonus); draw();
+      bumpCompleted(); if (ok && st.type !== 'practice') bumpCorrect(); save(st.sel, ok, bonus); draw();
     }
     const barTone = s => s > 30 ? '' : s > 10 ? ' is-amber' : ' is-red';
     function paintTimer() { const b = body.querySelector('[data-bt-tbar]'), t = body.querySelector('[data-bt-ttext]'); if (b) { b.style.width = Math.round(st.secs / CH_SECS * 100) + '%'; b.className = 'bt-tbar-i' + barTone(st.secs); } if (t) { t.textContent = clock(st.secs); t.className = 'bt-ttext' + barTone(st.secs); } }
@@ -1035,7 +1047,7 @@
       if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(main, { selector: '[data-qid]' }); }
     }
     function answer(k) {
-      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted(); mRecord(q.id, ok);
+      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted(); if (ok) bumpCorrect(); mRecord(q.id, ok);
       if (ok) { st.score++; st.streak++; st.best = Math.max(st.best, st.streak); const p = recordCorrect(q.id); st.notice = p.mastered ? `Mastered! You answered it correctly on ${MASTERY_DAYS} different days, so it has left Wrong Only.` : p.days ? `Mastery progress ${p.days}/${MASTERY_DAYS} days. Get it right again on another day to clear it from Wrong Only.` : ''; earn(3, 'Correct MCQ answer', 'mcq:' + q.id); }
       else { st.streak = 0; recordIncorrect(q.id); st.notice = `Get it right on ${MASTERY_DAYS} different days to remove it.`; }
       st.hist.push({ item: q, selected: q.options[k] || '', isCorrect: ok }); saveDraft(); draw();
@@ -1118,7 +1130,7 @@
       if (ok) {
         g.streak++; g.best = Math.max(g.best, g.streak); g.right++; const mult = 1 + Math.min(g.streak, 10) * .2, dmg = Math.round(55 * mult); g.bossHp = Math.max(0, g.bossHp - dmg); g.tokens++; let life = false; if (g.tokens >= 3) { g.tokens = 0; g.lives++; life = true; }
         g.score += Math.round(300 * mult); const claim = 'boss-question:' + q.id, pts = claimed(claim) ? 0 : 3; if (pts) earn(pts, 'Boss Battle answer', claim);
-        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); bumpCompleted();
+        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); bumpCompleted(); bumpCorrect();
         g.fb = { ok: true, text: `You dealt ${dmg} damage${g.streak >= 3 ? ' (critical streak!)' : ''}. ${pts ? '+' + pts + ' GIS Points. ' : ''}${life ? 'You earned an extra life. ' : ''}` };
         drawQ(); anim('.bt-b-boss .bt-boss-ico', 'is-hit'); anim('.bt-shot-you', 'is-fly'); float('-' + dmg, 'boss', g.streak >= 3 ? 'is-crit' : ''); if (g.streak >= 3) float('CRITICAL ×' + mult.toFixed(1), 'boss', 'is-label'); sfx(g.streak >= 3 ? 1320 : 880, .12);
       } else {
