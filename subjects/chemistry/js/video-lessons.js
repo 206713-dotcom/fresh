@@ -234,12 +234,17 @@
   let stopActive = null;
   function player(root, v, id) {
     const S = v.scenes, KEY = 'qvl.pos.' + id;
-    root.innerHTML = `<div class="vl-player film"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button></div>
+    root.innerHTML = `<div class="vl-player film"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="vl-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div></div>
       <div class="vl-bar"><div class="vl-track"><i class="vl-fill"></i>${v.chapters.map(c => `<b style="left:${c.t0 / v.dur * 100}%"></b>`).join('')}</div><input type="range" min="0" max="${v.dur}" step="0.1" value="0" aria-label="Position in the video"></div>
       <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip film-rate">1×</button><button type="button" class="chip vl-voice" aria-pressed="true" hidden>Voice: on</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div></div>`;
     const c = root.querySelector('canvas'), g = c.getContext('2d'), big = root.querySelector('.film-big'), pp = root.querySelector('.film-pp'), bar = root.querySelector('input[type=range]'), fill = root.querySelector('.vl-fill'), time = root.querySelector('.film-time'), rateB = root.querySelector('.film-rate'), voiceB = root.querySelector('.vl-voice');
     let T = Math.min(store.get(KEY, 0), v.dur - 1), playing = false, last = 0, raf = 0, dead = false, rate = 1, voice = null, speaking = false, spoken = -1, token = 0, spokeAt = 0, narr = store.get('qvl.voice', true), saveAt = 0;
-    let au = null;   // the recorded narration: when there is one, its clock drives the picture
+    const flashEl = root.querySelector('.vl-flash');
+    // a quick play / pause icon in the middle of the picture, like any video player
+    const flash = on => { if (!flashEl) return; flashEl.firstChild.innerHTML = on ? '<path d="M8 5v14l11-7z" fill="currentColor"/>' : '<path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>'; flashEl.classList.remove('on'); void flashEl.offsetWidth; flashEl.classList.add('on'); };
+    let au = null, kickAt = 0;
+    // (re)start the recording at the picture's time; retried from tick() if the browser drops the play request
+    const kick = () => { if (!au || !playing) return; try { au.playbackRate = rate; } catch (e) { } if (au.readyState > 0 && Math.abs(au.currentTime - T) > 0.3) { try { au.currentTime = T; } catch (e) { } } else if (au.readyState === 0 && T > 0.3) au.addEventListener('loadedmetadata', () => { if (au && Math.abs(au.currentTime - T) > 0.3) { try { au.currentTime = T; } catch (e) { } } }, { once: true }); try { const p = au.play(); if (p && p.catch) p.catch(err => { if (err && err.name === 'NotAllowedError' && playing) { set(false); big.hidden = false; } }); } catch (e) { } };   // the recorded narration: when there is one, its clock drives the picture
     if (v.audio) { au = new Audio(); au.preload = 'metadata'; au.src = v.audio; au.muted = !narr; au.addEventListener('error', () => { if (!au) return; const was = playing; au = null; if (was) { set(false); set(true); } }); au.addEventListener('ended', () => { if (playing) { T = v.dur; set(false); store.set(KEY, 0); draw(); } }); }
     const setVoice = () => { if (au) { voiceB.hidden = false; voiceB.textContent = 'Voice: ' + (narr ? 'on' : 'off'); voiceB.setAttribute('aria-pressed', narr); voiceB.title = 'Recorded narration'; return; } if (dead || !VOX) return; voice = VOX; voiceB.hidden = false; voiceB.textContent = 'Voice: ' + (narr ? 'on' : 'off'); voiceB.setAttribute('aria-pressed', narr); voiceB.title = 'Narration: ' + VOX.name(); };
     setVoice();
@@ -261,7 +266,7 @@
     }
     function tick(now) {
       if (dead || !playing) return; const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      if (au) { if (!au.paused && !au.seeking) T = Math.min(v.dur, au.currentTime); if (T >= v.dur - 0.02) { T = v.dur; set(false); store.set(KEY, 0); draw(); return; } if (now - saveAt > 3000) { saveAt = now; store.set(KEY, T); } draw(); raf = requestAnimationFrame(tick); return; }
+      if (au) { if (au.paused && !au.ended) { if (now - kickAt > 700) { kickAt = now; kick(); } } else if (!au.seeking) T = Math.min(v.dur, au.currentTime); if (T >= v.dur - 0.02) { T = v.dur; set(false); store.set(KEY, 0); draw(); return; } if (now - saveAt > 3000) { saveAt = now; store.set(KEY, T); } draw(); raf = requestAnimationFrame(tick); return; }
       const i = at(T), s = S[i], end = s.t0 + s.d;
       if (narr && voice && spoken !== i) { spoken = i; speaking = true; spokeAt = now; const my = ++token, done = () => { if (my === token) speaking = false; }; try { voice.speak(speakText(s.n), rate).then(done, done); } catch (e) { speaking = false; } }
       if (speaking && now - spokeAt > (s.d * 1.6 / rate + 4) * 1000) speaking = false;   // a voice that never reports the end must not freeze the video
@@ -270,16 +275,16 @@
       if (now - saveAt > 3000) { saveAt = now; store.set(KEY, T); }
       draw(); raf = requestAnimationFrame(tick);
     }
-    function set(on) { playing = on; if (on) { if (stopActive && stopActive !== stopMe) stopActive(); stopActive = stopMe; big.hidden = true; last = performance.now(); if (au) { try { au.playbackRate = rate; au.currentTime = T; const p = au.play(); if (p && p.catch) p.catch(() => { }); } catch (e) { } } raf = requestAnimationFrame(tick); } else { hush(); store.set(KEY, T); } pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
+    function set(on) { playing = on; if (on) { if (stopActive && stopActive !== stopMe) stopActive(); stopActive = stopMe; big.hidden = true; if (T >= v.dur - 0.05) T = 0; last = performance.now(); kickAt = last; cancelAnimationFrame(raf); kick(); raf = requestAnimationFrame(tick); } else { hush(); store.set(KEY, T); } pp.textContent = on ? '❚❚' : '▶'; pp.setAttribute('aria-label', on ? 'Pause' : 'Play'); }
     function stopMe() { if (playing) set(false); }
-    const seek = t => { T = cl(t, 0, v.dur - 0.01); hush(); if (au) { try { au.currentTime = T; if (playing) { const p = au.play(); if (p && p.catch) p.catch(() => { }); } } catch (e) { } } store.set(KEY, T); draw(); };
-    big.addEventListener('click', () => { unlock(); set(true); }); pp.addEventListener('click', () => { unlock(); set(!playing); }); c.addEventListener('click', () => { unlock(); set(!playing); });
+    const seek = t => { T = cl(t, 0, v.dur - 0.01); hush(); if (au) { if (au.readyState > 0) { try { au.currentTime = T; } catch (e) { } } kickAt = performance.now(); kick(); } store.set(KEY, T); draw(); };
+    big.addEventListener('click', () => { unlock(); set(true); }); pp.addEventListener('click', () => { unlock(); set(!playing); flash(playing); }); c.addEventListener('click', () => { unlock(); set(!playing); flash(playing); });
     bar.addEventListener('input', () => { seek(+bar.value); });
     root.querySelectorAll('.vl-sk').forEach(b => b.addEventListener('click', () => { const i = at(T), j = cl(i + +b.dataset.sk, 0, S.length - 1); seek(+b.dataset.sk < 0 && T - S[i].t0 > 2 ? S[i].t0 : S[j].t0); }));
     rateB.addEventListener('click', () => { rate = { 1: 1.25, 1.25: 1.5, 1.5: 2, 2: 0.75, 0.75: 1 }[rate]; rateB.textContent = rate + '×'; if (au) au.playbackRate = rate; if (speaking) { const keep = T; hush(); T = keep; } });
     voiceB.addEventListener('click', () => { narr = !narr; store.set('qvl.voice', narr); voiceB.textContent = 'Voice: ' + (narr ? 'on' : 'off'); voiceB.setAttribute('aria-pressed', narr); if (au) au.muted = !narr; else if (!narr) hush(); });
     root.querySelector('.vl-fs').addEventListener('click', () => { const el = root.querySelector('.vl-player'); if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen(); });
-    const onKey = e => { if (!root.isConnected || /input|textarea|select/i.test((e.target.tagName || ''))) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); set(!playing); } else if (e.key === 'ArrowRight') seek(T + 10); else if (e.key === 'ArrowLeft') seek(T - 10); };
+    const onKey = e => { if (!root.isConnected || /input|textarea|select/i.test((e.target.tagName || ''))) return; if (e.key === ' ' || e.key === 'k') { e.preventDefault(); set(!playing); flash(playing); } else if (e.key === 'ArrowRight') seek(T + 10); else if (e.key === 'ArrowLeft') seek(T - 10); };
     document.addEventListener('keydown', onKey);
     const onVis = () => { if (document.hidden && playing) set(false); }; document.addEventListener('visibilitychange', onVis);
     let ro = null; if (window.ResizeObserver) { ro = new ResizeObserver(() => { if (!playing) draw(); }); ro.observe(c); }

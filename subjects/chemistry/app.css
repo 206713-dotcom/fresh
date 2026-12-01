@@ -434,6 +434,10 @@ html.intro body { overflow: hidden; }
 .film-tag, .film-dot { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; } .film-tag { color: #ffd84a; } .film-dot { color: #0b5fca; }
 .film-tag::before, .film-dot::before { content: ""; border: 4.5px solid transparent; border-left: 7px solid currentColor; margin-right: -3px; }
 .film-stage { position: relative; background: #081a33; } .film-stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; }
+.vl-flash { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: rgba(0, 0, 0, .55); color: #fff; display: grid; place-items: center; opacity: 0; pointer-events: none; }
+.vl-flash svg { width: 34px; height: 34px; }
+.vl-flash.on { animation: vlFlash .65s ease-out; }
+@keyframes vlFlash { 0% { opacity: .95; transform: scale(.85); } 30% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.3); } }
 .film-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .94); color: #0a2440; display: grid; place-items: center; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); transition: transform .15s; } .film-big:hover { transform: translate(-50%, -50%) scale(1.07); } .film-big svg { width: 38px; height: 38px; margin-left: 4px; }
 .film-cap { min-height: 3.1em; padding: 12px 18px 4px; font: 400 17px/1.5 var(--body); color: #eaf2ff; }
 .film-ctl { display: flex; align-items: center; gap: 12px; padding: 6px 14px 12px; } .film-pp { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); color: #fff; font-size: 13px; } .film-pp:hover { background: rgba(255, 255, 255, .18); }
