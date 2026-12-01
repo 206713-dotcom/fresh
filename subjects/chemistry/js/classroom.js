@@ -15,6 +15,7 @@
   const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const hue = L => `--hue:var(--${L.stage.id})`;
   const STAGE_ORDER = () => GC.IDX.stages;
+  const LVN = { 1: 'Foundation', 2: 'Core', 3: 'Extended+' };
   const KIND = { c: 'Multiple choice', n: 'Calculation', q: 'Written', d: 'Diagram', lt: 'Level Test' };
 
   /* ---------- small helpers ---------- */
@@ -196,7 +197,7 @@
     v.innerHTML = `<div class="page cr hw hw-quiet"><header class="hw-head panel"><p class="kicker">Homework${P.cl ? ' · ' + esc(P.cl) : ''}${P.by ? ' · from ' + esc(P.by) : ''}</p><h1>${esc(P.t)}</h1>
       <div class="hw-meta">${due ? `<span class="hw-due${late ? ' is-late' : ''}">${late ? 'Was due' : 'Due'} ${fmtDay(due)}</span>` : ''}<span>${plural(P.it.length, 'question')}</span><span>about ${Math.max(5, Math.round(P.it.length * 2.5))} min</span></div>
       <p class="hw-how">Answer every question carefully: <b>each answer is saved as soon as you give it</b> and cannot be changed. Everyone gets the questions in a <b>different random order</b>. When you have answered them all, you see your report: <b>take a screenshot of it and hand it in</b> the way your teacher asked.</p>
-      <div id="hwWho"></div><div class="hw-bar" aria-hidden="true"><i></i></div><p class="hw-count" aria-live="polite"></p></header>
+      <div id="hwWho"></div></header><div class="hw-stick" role="status"><span class="hw-stick-t">${esc(P.t)}</span><div class="hw-bar" aria-hidden="true"><i></i></div><p class="hw-count" aria-live="polite"></p></div>
       <div id="hwBody"></div><div id="hwEnd"></div></div>`;
     HW = { P, S, KEY, items: null };
     if (!S.start) { S.start = Date.now(); store.set(KEY, S); }   // no names: the homework starts straight away
@@ -233,7 +234,7 @@
   function hwTally() {
     if (!HW || !HW.items || !$('#hwBody')) return; const { P, S, items } = HW, total = items.filter(Boolean).length, done = Object.keys(S.r).length;
     $('.hw-bar i').style.width = pc(done, total) + '%'; $('.hw-count').innerHTML = `<b>${done}</b> of ${total} answered`;
-    const end = $('#hwEnd'); if (done < total) { end.innerHTML = ''; return; }
+    const end = $('#hwEnd'); html.classList.toggle('hw-report-on', done >= total); if (done < total) { end.innerHTML = ''; return; }
     const got = Object.values(S.r).reduce((a, r) => a + r[0], 0), max = Object.values(S.r).reduce((a, r) => a + r[1], 0);
     if (!S.fin) { S.fin = Date.now(); store.set(HW.KEY, S); }
     const secs = Math.round((S.fin - S.start) / 1000), mm = Math.floor(secs / 60), ss = secs % 60, rows = items.map((it, n) => { const r = S.r[n]; if (!it || !r) return ''; const ok = r[0] >= r[1], part = r[0] > 0 && !ok; return `<li class="${ok ? 'ok' : part ? 'part' : 'no'}"><b>#${n + 1}</b><span>${ok ? '✓' : part ? r[0] + '/' + r[1] : '✗'}</span></li>`; }).join(''), right = items.filter((it, n) => it && S.r[n] && S.r[n][0] >= S.r[n][1]).length;
@@ -265,6 +266,8 @@
     if (ok) { S.sent = S.code; store.set(HW.KEY, S); }
     if ($('#hwSend')) $('#hwSend').innerHTML = ok ? sentBox() : `<div class="hw-sent is-bad"><b>Could not hand it in</b><span>Check the internet connection and try again. If it still fails, copy the code below and give it to your teacher.</span><button type="button" class="btn small" data-hw="resend">Try again</button></div>`;
   }
+  // the finished report is for a screenshot, so the floating buttons step aside while it is open
+  window.addEventListener('hashchange', () => { if (!/^#hw=/.test(location.hash)) html.classList.remove('hw-report-on'); });
   // answers in a homework card: keep the first try
   view.addEventListener('rv-answer', e => {
     if (!HW || !e.target.closest) return; const box = e.target.closest('.hw-item'); if (!box) return; const n = +box.dataset.n, it = HW.items[n]; if (!it || HW.S.r[n]) return;
@@ -341,16 +344,16 @@
     const pools = await poolFor([...T.lec]), total = pools.reduce((a, p) => a + p.length, 0); if (!$('#tQ')) return;
     if (T.mode === 'auto') { T.n = Math.min(T.n, total) || Math.min(10, total);
       box.innerHTML = `<div class="t-auto"><label>How many questions?<select id="tN">${[5, 8, 10, 12, 15, 20, 25, 30].filter(x => x <= total).concat(total).filter((x, i, a) => a.indexOf(x) === i).map(x => `<option value="${x}"${x === T.n ? ' selected' : ''}>${x}${x === total ? ' (all)' : ''}</option>`).join('')}</select></label>
-        <p>Quilio shares them out across your ${plural(T.lec.size, 'lecture')} and mixes multiple choice, calculations and written answers. ${total} available.</p></div>`; return; }
+        <p>Quilio shares them out across your ${plural(T.lec.size, 'lecture')} and mixes multiple choice, calculations and written answers. Most are upper Extended level, with some core and a few foundation questions. ${total} available.</p></div>`; return; }
     box.innerHTML = `<p class="t-picknote"><b id="tPickN">${T.pick.size}</b> chosen. Tick the questions you want, in the order you want them.</p>${pools.map((p, k) => { const L = GC.BY[[...T.lec][k]];
-      return `<div class="t-qgroup"><h3><span class="tag" style="${hue(L)}">${L.stage.label} ${L.code}</span> ${esc(L.title)}</h3>${p.map(it => `<label class="t-qrow"><input type="checkbox" data-t="pick" value="${ref(it)}"${T.pick.has(ref(it)) ? ' checked' : ''}><span class="t-kind k-${it.k}">${KIND[it.k]}${it.k !== 'c' && it.k !== 'lt' ? ' · ' + plural(marksOf(it), 'mark') : ''}</span><span class="t-qt">${il(it.q.q)}</span></label>`).join('')}</div>`; }).join('')}`;
+      return `<div class="t-qgroup"><h3><span class="tag" style="${hue(L)}">${L.stage.label} ${L.code}</span> ${esc(L.title)}</h3>${p.map(it => `<label class="t-qrow"><input type="checkbox" data-t="pick" value="${ref(it)}"${T.pick.has(ref(it)) ? ' checked' : ''}><span class="t-kind k-${it.k}">${KIND[it.k]}${it.k !== 'c' && it.k !== 'lt' ? ' · ' + plural(marksOf(it), 'mark') : ''}</span><span class="t-lv lv${RV.levelOf(it)}">${LVN[RV.levelOf(it)]}</span><span class="t-qt">${il(it.q.q)}</span></label>`).join('')}</div>`; }).join('')}`;
   }
   async function makeHW() {
     let refs;
     if (!T.lec.size) { $('#tOut').innerHTML = '<p class="t-err">Choose at least one lecture in step 1.</p>'; return; }
     if (T.mode === 'pick') { refs = [...T.pick]; if (!refs.length) { $('#tOut').innerHTML = '<p class="t-err">Tick at least one question in step 2.</p>'; return; } }
-    else { const pools = (await poolFor([...T.lec])).map(p => { const by = { c: [], n: [], q: [], d: [], lt: [] }; shuffle(p).forEach(it => by[it.k].push(it)); const mix = []; while (mix.length < p.length) ['c', 'd', 'n', 'c', 'q', 'lt'].forEach(k => { if (by[k].length) mix.push(by[k].shift()); }); return mix; });
-      const out = []; let more = true; while (out.length < T.n && more) { more = false; pools.forEach(p => { if (p.length && out.length < T.n) { out.push(p.shift()); more = true; } }); } refs = out.map(ref); }
+    else { // share the questions out across the lectures, then mix the levels about 6 upper Extended : 3 core : 1 foundation
+      refs = RV.mixAcross(await poolFor([...T.lec]), T.n).map(ref); }
     const Ls = [...T.lec].map(id => GC.BY[id]), t = $('#tTitle').value.trim() || (Ls.length === 1 ? `${Ls[0].stage.label} ${Ls[0].code} ${Ls[0].title}` : `${Ls[0].stage.label} ${Ls[0].code} to ${Ls[Ls.length - 1].code}`) + ' homework';
     const P = { v: 1, id: rid(), t, by: $('#tBy').value.trim(), cl: $('#tClass').value.trim(), due: $('#tDue').value || '', it: refs }; if ($('#tTutor') && $('#tTutor').value) P.tu = $('#tTutor').value;
     let tc = '', regErr = '';

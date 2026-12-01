@@ -138,7 +138,7 @@
     const G = GC.lectData ? await GC.lectData(Ls) : {}; if (!GC.lectData) await Promise.all([...new Set(Ls.map(L => L.stage))].map(S => GC.stageData(S).then(g => { G[S.id] = g; })));
     const lt = ltItems(), used = new Set();
     // wrong last time first, then never tried, then right last time; quick questions before long ones
-    const rank = it => { const p = ((R.L[it.src] || {}).q || {})[it.k + it.i]; return (p ? (p[0] ? 1 : 3) : 2) + (it.k === 'c' ? .6 : it.k === 'lt' ? .5 : it.k === 'n' ? .4 : 0) + Math.random() * .5; };
+    const rank = it => { const p = ((R.L[it.src] || {}).q || {})[it.k + it.i]; return (p ? (p[0] ? 1 : 3) : 2) + (levelOf(it) - 1) * .55 + (it.k === 'c' ? .6 : it.k === 'lt' ? .5 : it.k === 'n' ? .4 : 0) + Math.random() * .5; };
     const pools = Ls.map(L => {
       let p = itemsOf(L, G[L.stage.id][L.id]).concat(lt.filter(x => x.src === L.id));
       if (!p.length) L.topic.lectures.forEach(l => { if (l !== L) p = p.concat(itemsOf(l, G[L.stage.id][l.id])); });
@@ -291,7 +291,7 @@
     const direct = all.filter(x => (x.q.lec || []).includes(L.id)).sort(byLv).slice(0, 6);
     const near = new Set(sibs.concat(kin).map(l => l.id));
     const stretch = direct.length >= 3 ? [] : all.filter(x => !direct.includes(x) && (x.q.lec || []).some(id => near.has(id))).sort(byLv).slice(0, 3);
-    const topic = sibs.flatMap(l => itemsOf(l, G[S.id][l.id])).slice(0, 24);
+    const topic = arrange(sibs.flatMap(l => itemsOf(l, G[S.id][l.id])), 24);
     const order = ['ks3', 'igcse', 'as', 'a2'], dist = l => Math.abs(order.indexOf(l.stage.id) - order.indexOf(S.id));
     const other = kin.slice().sort((a, b) => dist(a) - dist(b)).flatMap(l => itemsOf(l, (G[l.stage.id] || {})[l.id]).slice(0, 2)).slice(0, Math.max(6, 16 - topic.length));
     const ids = new Set([L.id].concat(sibs.map(l => l.id))), lt = ltItems().filter(x => ids.has(x.src)).slice(0, 5);
@@ -324,5 +324,34 @@
     const top = list.getBoundingClientRect().top; if (top > innerHeight * .7) window.scrollBy({ top: top - innerHeight * .45, behavior: 'smooth' });
   }
 
-  window.Revise = { card, itemsOf, ltItems, item: el => REG.get(el.dataset.src + '|' + el.dataset.k + '|' + el.dataset.i), page, open: ids => reviseNow(ids && ids.length ? ids : recent(Object.keys(R.L), 3)), welcome: () => { tried = false; try { sessionStorage.removeItem('gc.rv'); } catch (e) { } return welcome(); }, record: () => R };
+  /* ---------- question levels: 1 foundation, 2 core, 3 upper Extended (js/qlevel.js; IGCSE rated, other stages count as core) ---------- */
+  function levelOf(it) {
+    const M = (window.QLEVEL || {})[it.src], s = M && M[it.k];
+    if (s && s[it.i] && s[it.i] !== '0') return +s[it.i];
+    if (it.k === 'lt') return it.q && it.q.lv ? Math.max(1, Math.min(3, +it.q.lv)) : 2;
+    return 2;
+  }
+  // a set of n questions: mostly upper Extended, some core, a few foundation (about 6 : 3 : 1), warm-up first, hardest last
+  const PATTERN = [3, 2, 3, 3, 1, 3, 2, 3, 2, 3];
+  function arrange(items, n, opts) {
+    const by = { 1: [], 2: [], 3: [] }, kindMix = list => { const k = {}; list.forEach(it => (k[it.k] = k[it.k] || []).push(it)); const out = []; let more = true; while (more) { more = false; Object.values(k).forEach(a => { if (a.length) { out.push(a.shift()); more = true; } }); } return out; };
+    const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    items.forEach(it => by[levelOf(it)].push(it)); [1, 2, 3].forEach(l => { by[l] = kindMix(opts && opts.keep ? by[l] : shuf(by[l])); });
+    const out = [], want = Math.min(n, items.length), take = l => { const order = l === 3 ? [3, 2, 1] : l === 2 ? [2, 3, 1] : [1, 2, 3]; for (const x of order) if (by[x].length) return by[x].shift(); return null; };
+    for (let k = 0; out.length < want; k++) { const it = take(PATTERN[k % PATTERN.length]); if (!it) break; out.push(it); }
+    return opts && opts.order === false ? out : out.sort((a, b) => levelOf(a) - levelOf(b));
+  }
+  // n questions from several lectures: the 6 : 3 : 1 level mix for the whole set, each level shared out across the lectures
+  function mixAcross(pools, n) {
+    const total = pools.reduce((a, p) => a + p.length, 0), want = Math.min(n, total);
+    const lv = { 1: Math.round(want * .1), 2: Math.round(want * .3) }; if (want >= 6 && !lv[1]) lv[1] = 1; lv[3] = want - lv[1] - lv[2];
+    const q = pools.map(p => { const by = { 1: [], 2: [], 3: [] }; arrange(p, p.length, { order: false }).forEach(it => by[levelOf(it)].push(it)); return by; });
+    const out = [], have = l => q.reduce((a, b) => a + b[l].length, 0);
+    // if one level runs short, the rest comes from the next level up (or down for the hardest)
+    [3, 2, 1].forEach(l => { const short = Math.max(0, lv[l] - have(l)); lv[l] -= short; (l === 3 ? (lv[2] += short) : l === 2 ? (lv[3] += short) : (lv[2] += short)); });
+    [3, 2, 1].forEach(l => { let k = 0, miss = 0; while (lv[l] > 0 && miss < q.length) { const b = q[k++ % q.length][l]; if (b.length) { out.push(b.shift()); lv[l]--; miss = 0; } else miss++; } });
+    if (out.length < want) q.forEach(b => [3, 2, 1].forEach(l => { while (out.length < want && b[l].length) out.push(b[l].shift()); }));
+    return out.sort((a, b) => levelOf(a) - levelOf(b));
+  }
+  window.Revise = { levelOf, arrange, mixAcross, card, itemsOf, ltItems, item: el => REG.get(el.dataset.src + '|' + el.dataset.k + '|' + el.dataset.i), page, open: ids => reviseNow(ids && ids.length ? ids : recent(Object.keys(R.L), 3)), welcome: () => { tried = false; try { sessionStorage.removeItem('gc.rv'); } catch (e) { } return welcome(); }, record: () => R };
 })();
