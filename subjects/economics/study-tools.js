@@ -82,7 +82,7 @@ function mockFollowUp(topics) {
   return '<section class="panel mock-follow-up"><h2>What to revise next</h2><ul>'+targets.map(([code,row]) => {
     const title = studyTopicName(code);
     const lesson = syllabusTopicLessons(code)[0];
-    const practice = questions.some(q => q.topic === code && q.options);
+    const practice = typeof questions === 'undefined' || questions.some(q => q.topic === code && q.options);
     return '<li><div><strong>'+escapeHtml(title)+'</strong><p>'+row.earned+' of '+row.max+' marks earned'+
       (row.pending ? ' so far' : '')+'</p></div><div class="row">'+
       link(lesson ? 'Review lesson' : 'Review topic', lesson ? '#lesson/'+lesson.id : '#revision-topics/'+code)+
