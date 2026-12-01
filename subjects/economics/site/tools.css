@@ -161,3 +161,77 @@
   .native-tool :is(select, input:not([type="radio"], [type="checkbox"], [type="range"], [type="file"])) { min-height: 44px; }
   .native-tool input[type="file"] { min-height: 44px; padding-block: 10px; }
 }
+
+
+/* Paper 2 source booklet */
+.native-tool #revision-attempt .mock-paper-section {
+  display: grid;
+  gap: 3px;
+  margin: 18px 0 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line, #cddbd6);
+}
+.native-tool .mock-paper-section h2, .native-tool .mock-paper-section p {
+  margin: 0;
+}
+.native-tool .mock-paper-section p { font-size: .91rem; }
+.native-tool .mock-paper-question-heading {
+  display: grid;
+  grid-template-columns: 1.6em minmax(0,1fr);
+  align-items: baseline;
+  gap: 7px;
+  margin: 0 0 .7rem;
+  font-size: clamp(1.07rem, 2vw, 1.28rem);
+}
+.native-tool .mock-paper-question-heading > span {
+  color: #3b6357;
+  font-variant-numeric: tabular-nums;
+}
+.native-tool .mock-paper-case .mock-case-layout { grid-template-columns: minmax(0,1fr); }
+.native-tool .mock-paper-case .mock-source.mock-paper-source {
+  position: static;
+  max-height: none;
+  overflow: visible;
+}
+.native-tool .mock-paper-source {
+  padding: clamp(14px, 3vw, 25px);
+  border: 1px solid #d2d9d3;
+  border-radius: 6px;
+  color: #233931;
+  background: #fffdfa;
+}
+.native-tool .mock-paper-case-b .mock-paper-source { padding-block: 12px; }
+.native-tool .mock-paper-text {
+  max-width: 74ch;
+  margin: auto;
+  line-height: 1.65;
+}
+.native-tool .mock-paper-text .source-paragraph > p { margin: .45rem 0 .8rem; }
+.native-tool .mock-paper-text .mock-data-scroll { margin: .55rem 0 1.05rem; }
+.native-tool .mock-paper-text .mock-data caption { padding-bottom: .5rem; }
+.native-tool .mock-paper-table-number { margin-right: .26em; white-space: nowrap; }
+.native-tool .mock-paper-annotations {
+  max-width: 74ch;
+  margin: 0 auto .65rem;
+  border-bottom: 1px solid #e1e6df;
+  color: #3d6053;
+}
+.native-tool .mock-paper-annotations summary {
+  width: fit-content;
+  min-height: 34px;
+  padding: .15rem 0 .35rem;
+  cursor: pointer;
+  font-size: .82rem;
+}
+.native-tool .mock-paper-annotations > p { margin: .45rem 0; font-size: .83rem; }
+@supports selector(:has(*)) {
+  .native-tool .mock-paper-source:has(> .mock-paper-annotations:not([open])) [data-case-pin] { display: none; }
+  .native-tool .mock-paper-source:not(:has(> .mock-paper-annotations[open])) .source-paragraph { display: block; }
+}
+.native-tool .mock-paper-prompt {
+  display: grid;
+  grid-template-columns: 1.75em minmax(0,1fr) auto;
+  gap: .45em;
+  align-items: baseline;
+}
+.native-tool .mock-paper-marks { white-space: nowrap; font-variant-numeric: tabular-nums; }

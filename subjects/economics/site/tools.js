@@ -87,9 +87,9 @@ const EconTools = (() => {
   const revisionFiles = [
     'study-improvements.js?v=native-tools-1',
     'study-tools.js?v=native-tools-1',
-    'mock-workspace.js?v=study-improvements',
+    'mock-workspace.js?v=paper-source-1',
     'mock-corrections.js?v=verified-model-answer-1',
-    'revision-lab.js?v=native-tools-1',
+    'revision-lab.js?v=paper-source-1',
     'progress.js?v=study-improvements'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];
@@ -110,7 +110,7 @@ const EconTools = (() => {
     if (needsMocks.has(page) || (lastTest?.finished && ['p1', 'p2'].includes(lastTest.mode))) {
       await loadQuestions();
       await Promise.all([load('mock-paper-1.js?v=1'), load('mock-paper-2-choices.js?v=1')]);
-      await load('mock-paper-2.js?v=study-improvements');
+      await load('mock-paper-2.js?v=paper-source-1');
     } else if (needsQuestions.has(page)) {
       await loadQuestions();
     }

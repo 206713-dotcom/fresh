@@ -14,12 +14,17 @@ function mockCaseSource(group, state, review) {
   const data = state.evidence?.[group.index] ?? {};
   const tool = (key,text) => '<button type="button" data-case-pin="' + key + '" aria-pressed="' +
     Boolean(data.pins?.[key]) + '" aria-label="' + escapeHtml('Pin ' + text) + '">Pin</button>';
-  const paragraphs = group.stimulus.split('\n\n').map((paragraph,i)=>{
-    const key='p'+i;
+  const sectionA = group.index === 0;
+  const sourceParagraphs = group.stimulus.split('\n\n');
+  const paragraph = (text, i) => {
+    const key = 'p' + i;
     return '<div class="source-paragraph"><p data-source-key="' + key + '">' +
-      caseSourceText(paragraph,data.highlights?.[key]) + '</p>' + (review?'':tool(key,'source paragraph '+(i+1))) + '</div>';
-  }).join('');
-  const table = ({caption,headers,rows}, index) => '<div class="mock-data-scroll"><table class="mock-data"><caption>' + escapeHtml(caption) +
+      caseSourceText(text,data.highlights?.[key]) + '</p>' + (review ? '' : tool(key,'source paragraph')) + '</div>';
+  };
+  const paragraphs = sourceParagraphs.map(paragraph);
+  const extra = sectionA && group.background ? paragraph(group.background, sourceParagraphs.length) : '';
+  const table = ({caption,headers,rows}, index) => '<div class="mock-data-scroll"><table class="mock-data"><caption>' +
+    (sectionA ? '<span class="mock-paper-table-number">Table 1.' + (index + 1) + '</span> ' : '') + escapeHtml(caption) +
     '</caption><thead><tr>' + headers.map(value=>'<th scope="col">' + escapeHtml(value) + '</th>').join('') +
     '</tr></thead><tbody>' + rows.map(([heading,...values],row)=>'<tr><th scope="row">' + escapeHtml(heading) + '</th>' +
       values.map((value,col)=>{
@@ -27,10 +32,19 @@ function mockCaseSource(group, state, review) {
         return '<td><span data-source-key="' + key + '" data-pin-label="' + escapeHtml(title) + '">' +
           escapeHtml(value) + '</span>' + (review?'':tool(key,title)) + '</td>';
       }).join('') + '</tr>').join('') + '</tbody></table></div>';
-  return '<div class="mock-source" data-case-source="' + group.index + '">' + paragraphs + (group.tables ?? []).map(table).join('') +
-    (review?'':'<div class="row"><button type="button" data-case-highlight>Highlight selection</button>' +
-      '<button type="button" data-case-clear>Clear highlights</button></div><p class="muted">Select text within a paragraph to highlight it. Use Pin to keep a paragraph or table figure next to your answers.</p>' +
-      '<p data-case-status role="status"></p>') + '</div>';
+  const tables = (group.tables ?? []).map(table);
+  const narrative = sectionA
+    ? (tables[0] ?? '') + paragraphs[0] + extra + paragraphs.slice(1, -1).join('') +
+      tables.slice(1).join('') + (paragraphs.length > 1 ? paragraphs.at(-1) : '')
+    : paragraphs.join('') + tables.join('');
+  const annotations = review ? '' :
+    '<details class="mock-paper-annotations"><summary>Source annotations</summary>' +
+    '<div class="row"><button type="button" data-case-highlight>Highlight selection</button>' +
+    '<button type="button" data-case-clear>Clear highlights</button></div>' +
+    '<p class="muted">Select text in a source paragraph to highlight it. Pin a paragraph or a table figure to keep it with your answers.</p>' +
+    '<p data-case-status role="status"></p></details>';
+  return '<div class="mock-source mock-paper-source" data-case-source="' + group.index + '">' +
+    annotations + '<div class="mock-paper-text">' + narrative + '</div></div>';
 }
 
 function mockCasePins(pins = {}) {

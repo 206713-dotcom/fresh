@@ -232,14 +232,79 @@ const numberedPaper2 = (() => {
     return {data,item};
   }
 
-  function caseQuestion(place, title, intro, proposal, forPolicy, againstPolicy, topic, tables, parts) {
+  // Context written for the existing Question 1 sources. The examinable figures and
+  // wording used by existing questions remain in the original source paragraphs.
+  const sourceBackground = {
+    market: [
+      'Many households in the towns buy maize flour regularly. The amount they spend on it varies with household income and the prices of other foods. Some flour is sold directly by merchants, while the rest reaches households through small retailers.',
+      'Rail passengers include workers who travel at the same time each weekday and people who can choose when to make a journey. A change in employment patterns can affect these two groups differently. Services on several routes serve the city centre.',
+      'The peppers are sold to shops and food businesses. Growers agree some sales in advance and sell the rest at the current market price. When water is scarce, agriculture can be affected even if orders from buyers remain strong.',
+      'Some cocoa is sold to overseas buyers before processing, while some is processed within Ghana. The value earned inside the country therefore depends in part on which stages of production take place there. Chocolate makers place orders in advance.',
+      'Homeowners compare the cost of insulation with the savings it may give them later. The decision can also depend on how long they expect to stay in their homes and when an installer might be available to do the work.',
+      'Households purchasing heating systems compare the cost of installation with expected running costs. Some purchases take place when an older system has to be replaced, while others are planned as part of work on a new home.',
+      'Schools consider both the cost of buying tablets and how long each device can be used. Suppliers of refurbished tablets sell some devices to households as well as schools. New and refurbished tablets can serve many of the same purposes.',
+      'Some of the fish caught along the coast is sold locally on the day it is landed. Retailers and restaurants can adjust their orders as prices change. The number of trips fishers can afford to make affects the amount available for sale.',
+      'Bicycle firms reach overseas households through wholesalers and retailers. Some bicycles are everyday transport, while others are bought for leisure. Changes in overseas spending can affect orders received by firms even where domestic demand is stable.',
+      'Desalinated water is used in areas where supplies from other sources are limited. Domestic users and businesses need a reliable supply throughout the year. The cost of providing water is one factor in decisions about using additional sources.'
+    ],
+    firm: [
+      'Shops place repeat orders where producers can supply consistent designs and meet delivery dates. Orders vary in size, so changes in how a factory organises a work shift can affect the number of units it can send to customers.',
+      'Buyers agree delivery dates when they place orders. Workshops with similar order volumes can use different methods of production. Managers compare the time needed to complete an order and the amount of work that has to be repeated.',
+      'Food producers buy packaging in batches. Some orders are large and regular, while others require short runs to different specifications. A firm that changes its organisation has to continue meeting the delivery dates agreed with customers.',
+      'Supermarkets place orders for vegetables at regular intervals. Growers need to plan what to produce across the year, including when growing conditions change. The amount they can sell depends in part on the reliability of the harvest.',
+      'Retailers and distributors order different models of appliances. Manufacturers schedule work in batches and keep records of output, hours and production costs. These records can be compared before and after a change in the way work is carried out.',
+      'Warehouse orders vary in size and must often be dispatched by an agreed time. Retailers use delivery records to track whether orders arrive on schedule. Warehouse managers compare the number of units handled in the hours available.',
+      'Buyers include construction companies and other businesses that require timber in particular sizes. A processing firm may receive many small orders or a few large ones. Managers need to organise work so that different orders can be completed on time.',
+      'Customers expect repairs to be completed within the quoted time. Repair firms receive work on several types of equipment, so a shift can contain both routine and less familiar jobs. Managers track how much work is completed during a shift.',
+      'Hotels place regular orders, with larger volumes when more rooms are occupied. Laundry firms balance scheduled work with requests that arrive at short notice. Reliability can affect whether a hotel renews a contract.',
+      'Transport companies order components to agreed specifications. Suppliers have to meet standards consistently as well as deliver the quantity requested. Production managers compare the results of different work practices using records for the same period.'
+    ],
+    labour: [
+      'Care providers arrange work around the needs of the people they support. Staffing needs differ between areas and over the course of a day. Vacancies are advertised both to people already working in care and to people returning to employment.',
+      'The closures have affected some towns more than others. Workers have started looking for jobs in other industries and, in some cases, in neighbouring areas. The number of vacancies available to them varies by location.',
+      'Building firms recruit for individual projects as well as for continuing posts. Project schedules can lead to a number of firms recruiting at once. Local labour market data are collected separately from figures for the rest of the country.',
+      'Employment opportunities differ across districts. Residents can either search nearby or apply for work farther away. Local figures record employment and pay for the areas in which the firms operate.',
+      'Firms continue to use older production methods in some plants while changing methods in others. Recruitment therefore differs by plant and occupation. Employers in the selected area track the number of applicants they receive for each vacancy.',
+      'Hotels have different staffing patterns during the year. Some employees have continuing contracts and others are taken on when more rooms are occupied. Small changes in bookings can affect how many shifts are offered.',
+      'The services provide places for families with different working hours. Providers must plan staff coverage for the times parents need care. Recruitment conditions differ between the towns where providers are opening services.',
+      'Workshops receive orders in batches and staff are scheduled around expected delivery dates. Some workshops depend on a small number of large customers. Changes in orders can affect the hours offered before they affect the number of people employed.',
+      'Orders vary across firms that serve local traders and those that handle international freight. Employers organise staffing around the expected volume of goods. The selected area includes firms with differing patterns of work during the year.',
+      'Manufacturers receive orders of different sizes throughout the year. Some workers are employed on continuing contracts, while others work extra hours when orders are strong. Employers look at their order lists when planning recruitment.'
+    ],
+    development: [
+      'Access to electricity varies between districts. The businesses and public services affected by the new connections serve households with different incomes. Researchers compare economic conditions and service access across several areas.',
+      'Some villages sell most of their harvest in their own area. Others send a share to larger towns, where there are more buyers. Researchers compare the experiences of villages with different levels of access to these markets.',
+      'Tourists buy accommodation, meals and other services from businesses of different sizes. Some residents earn income directly from visitors, while others work in activities serving local households. Visitor spending varies between communities.',
+      'People on the islands previously relied on a limited number of crossings. Families use the link for several purposes, including trips that cannot be arranged far in advance. Researchers compare access across communities with different transport options.',
+      'Households in the districts do not all have the same access to public services. The conditions facing firms can differ even between nearby areas. Researchers compare indicators for individual districts as well as totals for the region.',
+      'Students and their families make decisions about remaining in education under different local conditions. Some communities are close to larger towns and others are more isolated. Researchers track outcomes across these areas.',
+      'The clinics serve households spread across a number of communities. The frequency of visits differs between places. Researchers compare local conditions using both service indicators and measures of economic activity.',
+      'The expansion of services has affected some areas more than others. Employers describe different recruitment conditions across these areas. Researchers use local indicators to see how changes are distributed within the region.',
+      'Workers in the area live at different distances from places where firms are recruiting. Households weigh housing costs and travel when choosing where to live. Researchers compare indicators across several parts of the urban area.',
+      'Older residents receive care in different ways, including help at home. Households differ in the hours they can devote to care and paid work. Local authorities are examining how these patterns vary across communities.'
+    ],
+    trade: [
+      'Copper sales are made to buyers in several markets. Some orders are agreed in advance while others are negotiated at the time of sale. Home firms report costs and receipts in domestic currency, even when payments abroad use another currency.',
+      'The factories receive orders from customers in several overseas markets. Production costs are affected by prices in both the domestic market and the countries from which inputs are bought. Contracts differ in when prices can be renegotiated.',
+      'An overseas buyer and a local buyer may pay for similar products in different currencies. Sales contracts vary in length and the exchange rate can change between the placing of an order and the receipt of payment.',
+      'Processors buy from growers and sell to businesses abroad. Orders and payments do not always occur in the same month. Firms compare the value of foreign receipts with their costs when planning how much to buy.',
+      'Overseas buyers place orders at different times of the year, and exporters sell to more than one market. The terms of a contract determine the currency in which it is paid and when the price can be changed.',
+      'Growers work to delivery dates set by overseas buyers. Freight charges and overseas receipts do not always change at the same time. Exporters plan sales in several markets rather than relying on one set of customers.',
+      'Domestic firms buy inputs before the finished products are sold. Some suppliers invoice in foreign currencies. Contracts with overseas buyers differ in length, so orders may respond to price changes at different speeds.',
+      'Processors place orders for inputs and agree delivery dates with their overseas customers. Imports and exports can be recorded in different months. Firms compare results when export sales or the exchange rate changes.',
+      'Port operators serve customers trading with several countries. Orders for freight and storage vary over the year. Some contracts are fixed for a period, while others are based on the rates offered when a shipment is booked.',
+      'Vehicle sales abroad depend on orders from distributors and their customers. Plants negotiate with suppliers in several countries, and the currencies used for component purchases do not always match the currencies used for sales.'
+    ]
+  };
+
+  function caseQuestion(place, title, intro, proposal, forPolicy, againstPolicy, topic, tables, parts, background) {
     const discussion = part(6,topic,'Discuss whether the government in this case should ' + proposal + '.',
       'Award up to 4 marks per side and up to 6 in total. Credit each distinct point or link once. ' +
       'Accept other valid arguments applied to the source. Credit distinct reasoning on either side.\n\nPossible benefit: ' + forPolicy + '\n\nPossible drawback: ' + againstPolicy,
       forPolicy + '\n\n' + againstPolicy);
     return {title:'Section A · ' + place + ' and ' + title.charAt(0).toLowerCase() + title.slice(1),
       stimulus:intro + '\n\nThe government is considering a policy to ' + proposal + '.',
-      simulated:true,tables, parts:[...parts,discussion]};
+      simulated:true,tables, background, parts:[...parts,discussion]};
   }
 
   function marketCase(row, serial) {
@@ -270,7 +335,7 @@ const numberedPaper2 = (() => {
       third,
       demandSupplyDiagram('2.5',market,event,curve,sign),
       item
-    ]);
+    ], sourceBackground.market[serial]);
   }
 
   function firmCase(row, serial) {
@@ -303,7 +368,7 @@ const numberedPaper2 = (() => {
         ' because total cost was spread over more units. Labour productivity rose from ' + rate(units) + ' to ' +
         rate(laterUnits) + ' units per worker-hour because output increased with unchanged worker-hours.'),
       item
-    ]);
+    ], sourceBackground.firm[serial]);
   }
 
   function labourCase(row, serial) {
@@ -332,7 +397,7 @@ const numberedPaper2 = (() => {
           'With fewer employers competing for these workers, firms may be able to recruit at lower wages.'),
       demandSupplyDiagram('3.3',workers,'the reported ' + (signed > 0 ? 'increase' : 'decrease') + ' in labour demand','demand',signed,true),
       item
-    ]);
+    ], sourceBackground.labour[serial]);
   }
 
   function developmentCase(row, serial) {
@@ -372,7 +437,7 @@ const numberedPaper2 = (() => {
         'The source also reports differences in life expectancy. Real GDP per head measures output per person, so it does not directly capture differences in how long or how healthily people live.'
       ]),
       item
-    ]);
+    ], sourceBackground.development[serial]);
   }
 
   function tradeCase(row, serial) {
@@ -410,7 +475,7 @@ const numberedPaper2 = (() => {
           ['An appreciation raises foreign-currency export prices at unchanged domestic prices. Overseas buyers may switch suppliers, reducing export sales.',
            'Imported inputs cost less in domestic currency. Lower costs can increase profit margins or allow firms to cut prices.']),
       item
-    ]);
+    ], sourceBackground.trade[serial]);
   }
 
   const cases = marketCases.map(marketCase).concat(firmCases.map(firmCase),labourCases.map(labourCase),
