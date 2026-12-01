@@ -172,6 +172,7 @@ The website itself keeps names and email addresses off its pages; visitors conta
 | Junyi | Founder | [206713@gardenschool.edu.my](mailto:206713@gardenschool.edu.my) |
 | Lucas | Executive Director | [206058@gardenschool.edu.my](mailto:206058@gardenschool.edu.my) |
 | Jeremy | Chief Technology Officer | [306797@gardenschool.edu.my](mailto:306797@gardenschool.edu.my) |
+| Semin Cheon | Lead Developer & Co-Executive Director | [307035@gardenschool.edu.my](mailto:307035@gardenschool.edu.my) |
 | Jayden | AI Management Head | [205737@gardenschool.edu.my](mailto:205737@gardenschool.edu.my) |
 
 ### Who built what
