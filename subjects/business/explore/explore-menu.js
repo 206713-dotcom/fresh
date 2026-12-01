@@ -33,7 +33,11 @@
     active: null,
     page: 'workspace',
     closeDelay: 200,
-    locationKey: ''
+    locationKey: '',
+    /* Keyboard focus opens the menu; pointer/tap focus does not (the click
+       handler owns that). Escape's focus return must not re-open it. */
+    keyboard: false,
+    suppressFocusOpen: null
   };
 
   /* ------------------------------ pure helpers ----------------------------- */
@@ -243,6 +247,14 @@
     state.wrappers.forEach(function (other) { if (other !== rec) close(other); });
     cancelClose(rec);
     rec.panel.hidden = false;
+    /* The homepage panel is viewport-centred (fixed) so it cannot clip at
+       either screen edge. Anchor its top to the pill on every open, since the
+       hero row sits below the subject nav and shifts on small screens. */
+    if (rec.wrapper && rec.wrapper.closest && rec.wrapper.closest('.start-top') &&
+        rec.button && rec.button.getBoundingClientRect) {
+      try { rec.panel.style.top = Math.round(rec.button.getBoundingClientRect().bottom + 10) + 'px'; }
+      catch (e) { /* keep the CSS fallback */ }
+    }
     rec.panel.setAttribute('aria-hidden', 'false');
     if (rec.button) rec.button.setAttribute('aria-expanded', 'true');
     if (rec.wrapper && rec.wrapper.classList) rec.wrapper.classList.add('is-open');
@@ -262,7 +274,10 @@
     if (rec.wrapper && rec.wrapper.classList) rec.wrapper.classList.remove('is-open');
     setRoving(rec, -1);
     if (state.active === rec) state.active = null;
-    if (opts && opts.focusButton && rec.button && typeof rec.button.focus === 'function') rec.button.focus();
+    if (opts && opts.focusButton && rec.button && typeof rec.button.focus === 'function') {
+      state.suppressFocusOpen = rec.button;
+      try { rec.button.focus(); } finally { state.suppressFocusOpen = null; }
+    }
     return true;
   }
 
@@ -321,8 +336,17 @@
       if (rec.panel && rec.panel.id && !rec.button.getAttribute('aria-controls')) {
         rec.button.setAttribute('aria-controls', rec.panel.id);
       }
-      on(rec.button, 'click', function () { toggle(rec); });
+      on(rec.button, 'click', function () {
+        /* Keyboard focus has already opened the panel; Enter/Space must not
+           immediately close it. Pointer/tap clicks still toggle normally. */
+        if (state.keyboard && isOpen(rec)) return;
+        toggle(rec);
+      });
       on(rec.button, 'keydown', function (ev) { onKey(ev, rec, true); });
+      on(rec.button, 'focus', function () {
+        if (state.suppressFocusOpen === rec.button) return;
+        if (state.keyboard || matches(rec.button, ':focus-visible')) open(rec);
+      });
     }
     if (rec.panel) {
       rec.panel.hidden = true;
@@ -358,7 +382,9 @@
           typeof state.active.wrapper.contains === 'function' &&
           state.active.wrapper.contains(target))) close(state.active);
     });
+    on(doc, 'pointerdown', function () { state.keyboard = false; });
     on(doc, 'keydown', function (ev) {
+      state.keyboard = true;
       if (ev && (ev.key === 'Escape' || ev.key === 'Esc') && !ev.__bizExploreHandled) {
         var rec = state.active;
         if (isOpen(rec)) {

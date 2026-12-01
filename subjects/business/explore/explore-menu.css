@@ -37,6 +37,62 @@
 .bar > .biz-explore { flex: 0 0 auto; }
 .bar > .biz-explore .biz-explore-btn { height: 36px; }
 
+/* Homepage hero: Explore sits in .start-top with Practice / Videos / Lessons.
+   Mirror .tool + .tool.on-sky (app.css/base.css) exactly so all four pills share
+   the same border, radius, font, padding and gap. The old .bar rules above are
+   kept for other pages that still render the pill in the sticky header. */
+/* .start-top and .start-main both sit at z-index 1; lift the header while the
+   panel is open so it paints above the hero copy instead of behind it. */
+.start-top:has(> .biz-explore.is-open) { z-index: 5 !important; }
+.start-top > .biz-explore { flex: 0 0 auto; font-family: var(--display); }
+.start-top > .biz-explore .biz-explore-btn {
+  box-sizing: border-box;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 12px;
+  gap: 7px;
+  border: 1px solid rgba(228, 238, 178, .28);
+  border-radius: 999px;
+  background: rgba(228, 238, 178, .08);
+  color: #fbfde9;
+  font: 500 14px/1.5 var(--display);
+  letter-spacing: normal;
+  box-shadow: none;
+  transition: background .18s ease, color .18s ease;
+}
+.start-top > .biz-explore .biz-explore-btn:hover,
+.start-top > .biz-explore.is-open .biz-explore-btn {
+  background: var(--lime);
+  color: var(--fresh-deep);
+  box-shadow: none;
+  transform: none;
+}
+/* The optional Luxe theme restyles .tool.on-sky; follow it for the new pill. */
+html.lx-on:root body .start-top > .biz-explore .biz-explore-btn {
+  background: var(--lx-card);
+  border-color: var(--lx-hair);
+  color: var(--lx-ink);
+}
+html.lx-on:root body .start-top > .biz-explore.is-open .biz-explore-btn {
+  background: var(--lx-card);
+  color: var(--lx-ink);
+}
+@media (pointer: coarse), (max-width: 1180px) {
+  .start-top > .biz-explore .biz-explore-btn { min-height: 44px; }
+}
+.start-top > .biz-explore .biz-explore-chevron { width: 17px; height: 17px; }
+/* Bridge the 10px between pill and panel so the pointer never leaves the
+   wrapper on its way into the dropdown. */
+.start-top > .biz-explore.is-open::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 10px;
+  pointer-events: auto;
+}
+
 /* Pill ------------------------------------------------------------------ */
 .biz-explore-btn {
   display: inline-flex;
@@ -97,6 +153,31 @@
 @keyframes biz-ex-in {
   from { opacity: 0; transform: translateY(-6px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* On the homepage the panel is centred in the viewport: the pill sits between
+   the badge and the other pills, so an edge-anchored panel would clip. Fixed
+   positioning also keeps it out of the hero's scroll/layout flow. */
+.start-top > .biz-explore .biz-explore-panel {
+  position: fixed;
+  top: 62px;
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  transform: none;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(70vh, calc(100svh - 76px), 420px);
+  font-family: var(--display);
+}
+.start-top > .biz-explore .biz-explore-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.start-top > .biz-explore .biz-explore-head h3 { font-family: var(--display); }
+.start-top > .biz-explore.is-open > .biz-explore-panel:not([hidden]) { animation: biz-ex-hero-in .15s ease both; }
+@keyframes biz-ex-hero-in {
+  from { opacity: 0; translate: -50% -6px; }
+  to { opacity: 1; translate: -50% 0; }
+}
+@media (max-width: 620px) {
+  .start-top > .biz-explore .biz-explore-panel { top: 56px; max-height: min(70vh, calc(100svh - 68px), 420px); }
 }
 
 .biz-explore-head,
@@ -246,6 +327,8 @@
    icon-only 44px button instead; the label stays in the DOM (visually hidden)
    so the button keeps its accessible name without touching the JS. */
 @media (max-width: 400px) {
+  /* The new hero pill stays labelled; keep its panel just below it. */
+  .start-top > .biz-explore .biz-explore-panel { top: 64px; }
   .bar > .biz-explore .biz-explore-btn {
     width: 44px;
     height: 44px;
@@ -281,7 +364,8 @@
   .biz-explore-btn:hover,
   .biz-explore-grid a:hover,
   .biz-explore-grid [role="menuitem"]:hover { transform: none; }
-  .biz-explore.is-open > .biz-explore-panel:not([hidden]) { animation: none; }
+  .biz-explore.is-open > .biz-explore-panel:not([hidden]),
+  .start-top > .biz-explore.is-open > .biz-explore-panel:not([hidden]) { animation: none; }
 }
 @media print {
   .biz-explore { display: none !important; }
