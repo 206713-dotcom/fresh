@@ -172,6 +172,28 @@ button { cursor: pointer; }
 .fy-bar i { position: absolute; inset: 0 auto 0 0; width: var(--fy-pct, 0%); border-radius: inherit; background: linear-gradient(90deg, #3f8f5f, #9bc46a); transition: width .3s ease; }
 .fy-switch { display: flex; align-items: center; gap: 9px; margin: 2px 0 4px; font-weight: 650; cursor: pointer; }
 .fy-switch input { width: 20px; height: 20px; margin: 0; accent-color: var(--green); }
+.fy-btn:disabled { opacity: .55; cursor: default; }
+.fy-btn.fy-sm { min-height: 34px; padding: 5px 13px; font-size: 13px; flex: none; }
+/* the three parts of the panel: Site AI, Subject packs, other subject AIs */
+.fy-panel.ai-open .fy-ai { max-height: 68%; }
+.fy-sec { margin: 0 0 10px; padding: 10px 11px 11px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.fy-sec:last-of-type { margin-bottom: 6px; }
+.fy-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.fy-sec h4 { margin: 0; font-size: 14px; font-weight: 800; color: var(--deep); }
+.fy-sec > p { margin: 0 0 8px; font-size: 13.5px; }
+.fy-pill { flex: none; padding: 2px 9px; border-radius: 999px; background: #eef1ea; color: var(--muted); font-size: 11.5px; font-weight: 750; white-space: nowrap; }
+.fy-pill.is-on { background: var(--lime); color: var(--deep); }
+.fy-packs { display: flex; flex-direction: column; gap: 0; margin: 0 0 6px; padding: 0; list-style: none; }
+.fy-pack { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid #edf2ea; }
+.fy-pack:first-child { border-top: 0; }
+.fy-pack-name { display: flex; flex-direction: column; min-width: 0; }
+.fy-pack-name b { font-size: 13.5px; font-weight: 750; }
+.fy-pack-name small { color: var(--muted); font-size: 12px; }
+.fy-pack.is-on .fy-pack-name b::after { content: " ✓"; color: #3f8f5f; }
+.fy-pack-err { color: #7c2a16 !important; }
+.fy-pack .fy-chip { flex: none; font-size: 12.5px; }
+.fy-old { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.fy-old .fy-small { margin: 0 0 6px; }
 
 /* ---------- conversation ---------- */
 .fy-log {
@@ -261,6 +283,16 @@ button { cursor: pointer; }
 
 /* the engine frame: present but invisible and untouchable */
 .fy-engine { position: fixed; left: 0; top: 0; width: 1px; height: 1px; border: 0; opacity: 0; pointer-events: none; }
+
+/* touch screens: every control at least 44px tall */
+@media (pointer: coarse) {
+  .fy-btn, .fy-btn.fy-sm, .fy-chip, .fy-starter { min-height: 44px; }
+  .fy-hbtn { min-width: 44px; height: 44px; }
+  .fy-switch { min-height: 44px; }
+  .fy-send, .fy-input { height: 44px; }
+  .fy-send { width: 44px; }
+  .fy-nudge-x { width: 44px; height: 44px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

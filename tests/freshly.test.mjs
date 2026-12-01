@@ -175,8 +175,13 @@ test('instant mode only fetches its own index from this site', () => {
   const src = read('freshly/freshly.js');
   assert.doesNotMatch(src, /https?:\/\//, 'no external addresses in freshly.js');
   const fetches = src.match(/\bfetch\(/g) || [];
-  assert.equal(fetches.length, 1, 'one fetch: the index');
+  assert.equal(fetches.length, 1, 'one fetch, inside getOwn(): only Freshly’s own files');
+  assert.match(src, /function getOwn\(path\) \{ const u = new URL\(path, BASE\); if \(u\.origin !== location\.origin\) return Promise\.reject/);
+  for (const m of src.matchAll(/getOwn\('([^']+)'/g)) assert.match(m[1], /^(index\.json\?v=|packs\/)/, 'getOwn only fetches the index and the packs');
   assert.match(src, /new URL\('index\.json\?v=' \+ VERSION, BASE\)/);
+  // the Chemistry pack's exact tools are a script from this same site, at a checked path
+  assert.ok(src.includes(String.raw`/^subjects\/[a-z0-9-]+\/js\/[a-z0-9-]+\.js$/.test(path)`), 'the tools path is checked');
+  assert.ok(src.includes("s.src = new URL(path + '?v=' + VERSION, ROOT).href"), 'and loaded from this site');
   assert.doesNotMatch(src, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts|import\(/);
   // the engine frame is created only by the AI code, never at start-up
   const frameAt = src.indexOf("h('iframe'"), ensureAt = src.indexOf('function ensure()');
@@ -193,7 +198,7 @@ test('Freshly escapes everything and checks every message', () => {
   assert.match(src, /s\.innerHTML = markup;/);
   for (const m of src.matchAll(/svg\(([^,)]+)/g)) assert.match(m[1].trim(), /^(MASCOT|ICON\.\w+|markup)$/, 'svg() only takes static icons');
   // links: only the index's own, and only on this origin
-  assert.match(src, /if \(BRAIN && !BRAIN\.allowed\(url\)\) return null;/);
+  assert.match(src, /if \(BRAIN && !BRAIN\.allowed\(url\) && !LIB\.allowed\(url\)\) return null;/);
   assert.match(src, /u\.origin === location\.origin \? u\.href : null/);
   // postMessage: both sides check the sender and the origin, and post only to this origin
   assert.match(src, /e\.source !== frame\.contentWindow \|\| e\.origin !== location\.origin/);
@@ -204,7 +209,9 @@ test('Freshly escapes everything and checks every message', () => {
 test('the model reply is cleaned to plain text', () => {
   const src = read('freshly/freshly.js');
   assert.match(src, /https\?:\\\/\\\/\\S\+\|www\\\.\\S\+/, 'addresses are stripped from model text');
-  assert.match(src, /textBlock\(out\.text\)/);
+  assert.match(src, /textBlock\(out\.text \+ keep\)/);
+  // the model only ever links to the index's or the installed packs' own links
+  assert.match(src, /\(BRAIN\.allowed\(u\) \|\| LIB\.allowed\(u\)\)/);
 });
 
 /* ---------- the engine ---------- */
@@ -222,6 +229,7 @@ test('the engine pins the model and checks it with SHA-256', async () => {
   assert.match(eng.MODEL.url, /^https:\/\/huggingface\.co\/[^/]+\/[^/]+\/resolve\/[0-9a-f]{40}\/[^/]+\.gguf$/, 'a pinned revision');
   assert.match(eng.MODEL.sha256, /^[0-9a-f]{64}$/);
   assert.ok(eng.MODEL.size > 2e8 && eng.MODEL.size < 5e8, 'a small model (200–500 MB)');
+  assert.ok(eng.MODEL.url.includes('/' + eng.MODEL.revision + '/'), 'the revision is the one in the address');
   for (const n of [0, 3, 55, 56, 64, 65, 4097, 100003]) {
     const data = randomBytes(n), s = new eng.Sha256();
     for (let i = 0; i < n; i += 997) s.update(data.subarray(i, i + 997));
@@ -236,4 +244,150 @@ test('no subject page CSP was loosened for Freshly', () => {
     assert.doesNotMatch(csp, /huggingface|hf\.co/, p);
     assert.match(csp, /script-src 'self'/, p);
   }
+});
+
+/* ---------- one model for the whole site ---------- */
+test('Freshly uses the one shared Site AI model: Qwen3 0.6B, the same file and cache as Quilio Chemistry', async () => {
+  const eng = await import(pathToFileURL(path.join(root, 'freshly/engine.js')).href);
+  assert.equal(eng.MODEL.url, 'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/' + eng.MODEL.revision + '/Qwen3-0.6B-Q4_K_M.gguf');
+  assert.match(eng.MODEL.revision, /^[0-9a-f]{40}$/);
+  assert.equal(eng.CACHE, 'fresh-ai-models-v1');
+  assert.deepEqual(eng.LEGACY.map(l => l.cache), ['quilio-local-tutor-v3']);
+  assert.ok(eng.LEGACY[0].urls.includes('https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf'), 'the old Tutor saved the unpinned address');
+  assert.equal(eng.OLD_CACHE, 'freshly-model-v1', 'Freshly’s old model is only offered for removal');
+  // the shared definition (subjects/chemistry/js/fresh-ai-model.js) must agree, once it exists
+  const shared = path.join(root, 'subjects/chemistry/js/fresh-ai-model.js');
+  if (existsSync(shared)) {
+    const ctx = { window: {} }; vm.runInContext(readFileSync(shared, 'utf8'), vm.createContext(ctx));
+    const M = ctx.window.FreshAIModel;
+    assert.equal(M.url, eng.MODEL.url); assert.equal(M.sha256, eng.MODEL.sha256); assert.equal(M.size, eng.MODEL.size); assert.equal(M.cache, eng.CACHE);
+    for (const c of M.legacyCaches) assert.ok(eng.LEGACY.some(l => l.cache === c), 'legacy cache ' + c);
+  }
+  // thinking off: the prompt ends with Qwen3's empty think block (its template for enable_thinking=false)
+  assert.equal(eng.chatPrompt([{ role: 'system', content: 'S' }, { role: 'user', content: 'Q' }]), '<|im_start|>system\nS<|im_end|>\n<|im_start|>user\nQ<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n');
+  const src = read('freshly/freshly.js'), e = read('freshly/engine.js');
+  assert.ok(src.includes("'<|im_start|>assistant\\n<think>\\n\\n</think>\\n\\n'"), 'the shared-engine path uses the same no-think prompt');
+  assert.match(e, /createCompletion\(\{ prompt: chatPrompt\(messages\)/);
+  // saved as one entry keyed by the pinned address, only after the size, the GGUF header and the SHA-256 all match
+  assert.match(e, /got !== MODEL\.size \|\| magic !== 'GGUF' \|\| sha\.hex\(\) !== MODEL\.sha256/);
+  assert.match(e, /put\(MODEL\.url, modelResponse\(new Blob\(pieces\)\)\)/);
+  assert.match(e, /'x-fresh-sha256': MODEL\.sha256/);
+  assert.match(read('freshly/engine.html'), /engine\.js\?v=2/);
+});
+test('Freshly knows the other subject AIs by their own caches, and only links to them', () => {
+  const src = read('freshly/freshly.js');
+  const econ = /modelCacheName = '([^']+)'/.exec(read('subjects/economics/marking-model-cache.js'))[1];
+  const biz = /GGUF_CACHE = "([^"]+)"/.exec(read('subjects/business/js/views/ai-marker.js'))[1];
+  assert.ok(src.includes(`cache: '${econ}'`), 'Economics marker cache ' + econ);
+  assert.ok(src.includes(`cache: '${biz}'`), 'Business marker cache ' + biz);
+  assert.equal((read('subjects/economics/marking-model-cache.js').match(/^\s+'[0-9a-f]{64}'/gm) || []).length, 11, 'Economics saves 11 parts');
+  for (const u of ['subjects/economics/index.html#practice', 'subjects/business/learn/index.html#tool/marker']) { assert.ok(src.includes(`url: '${u}'`)); assert.ok(brain.allowed(u), u); }
+  assert.match(src, /const PACK_CACHE = 'freshly-packs-v1';/);
+  assert.equal(/const VERSION = '(\d+)'/.exec(src)[1], /freshly\/freshly\.js\?v=(\d+)/.exec(read('gis-points.js'))[1], 'gis-points.js loads this version');
+});
+
+/* ---------- subject AI packs ---------- */
+const PACKS = JSON.parse(read('freshly/packs/index.json'));
+const packOf = id => JSON.parse(read('freshly/packs/' + id + '.json'));
+test('the packs build from the repo and match freshly/packs/', () => {
+  const r = spawnSync(process.execPath, ['scripts/build-freshly-packs.mjs', '--check'], { cwd: root, encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const hash = /hash ([0-9a-f]{12})/.exec(r.stdout);
+  assert.ok(hash, r.stdout);
+  assert.equal(hash[1], PACKS.hash, 'freshly/packs is stale: run node scripts/build-freshly-packs.mjs');
+});
+test('every pack is compact, plain text, and links to real pages and routes', () => {
+  const ids = PACKS.packs.map(p => p.id);
+  for (const id of ['chemistry', 'biology', 'economics', 'business', 'design-and-technology', 'physics', 'sociology', 'sat', 'beyond']) assert.ok(ids.includes(id), 'a pack for ' + id);
+  assert.equal(PACKS.packs[0].id, 'chemistry', 'Chemistry comes first');
+  const bad = [];
+  for (const e of PACKS.packs) {
+    const file = path.join(root, 'freshly/packs', e.file);
+    assert.equal(statSync(file).size, e.bytes, e.id + ': size in the list');
+    assert.ok(e.bytes < 1.5e6, e.id + ' stays under 1.5 MB');
+    const p = packOf(e.id);
+    assert.equal(p.v, 1); assert.equal(p.id, e.id); assert.equal(p.hash, e.hash); assert.equal(p.n, p.p.length); assert.ok(p.n >= 20);
+    for (const [k, t, x, ui] of p.p) {
+      assert.ok(['def', 'ms', 'qa', 'note', 'point', 'study', 'q'].includes(k), e.id + ' kind ' + k);
+      assert.ok(t.length > 0 && t.length <= 120 && x.length > 0 && x.length <= 700, `${e.id}: ${t}`);
+      // ("[[Cu(H2O)6]2+]", the concentration of a complex ion, is chemistry, not markup)
+      if (/<\/?[a-z][a-z0-9]*[\s>]|\*\*|\[\[(?![A-Z][a-z]?[(\d])|&nbsp;|&amp;/i.test(t + ' ' + x)) bad.push(`${e.id} markup: ${t}`);
+      assert.ok(Number.isInteger(ui) && p.urls[ui], e.id + ' link');
+    }
+    for (const url of p.urls) {
+      if (/^[a-z]+:|^\/\//i.test(url)) { bad.push('not relative: ' + url); continue; }
+      const [pp, hash] = url.split('#'); const f = pp.endsWith('/') ? pp + 'index.html' : pp;
+      if (!existsSync(path.join(root, f))) bad.push(`${e.id} no file: ${url}`);
+      else if (hash && !routeOk(f, decodeURIComponent(hash))) bad.push(`${e.id} no route: ${url}`);
+    }
+  }
+  assert.deepEqual(bad.slice(0, 20), [], `${bad.length} problems`);
+  const chem = PACKS.packs.find(p => p.id === 'chemistry');
+  assert.equal(chem.tools, 'subjects/chemistry/js/chem-tools.js', 'the Chemistry pack turns on the exact tools');
+  for (const s of PACKS.skipped) assert.ok(s.id && s.reason, 'each skipped subject says why');
+});
+test('the Chemistry pack is Quilio’s own lecture text, parsed with the Tutor’s rules', () => {
+  const p = packOf('chemistry'), kinds = p.p.reduce((a, r) => (a[r[0]] = (a[r[0]] || 0) + 1, a), {});
+  assert.ok(kinds.ms > 800 && kinds.qa > 200 && kinds.note > 800, JSON.stringify(kinds));
+  const src = read('subjects/chemistry/src/c1.txt'), m = /^M: ([^\n]+?) :: ([^\n]+)$/m.exec(src);
+  assert.ok(p.p.some(r => r[0] === 'ms' && r[1] === m[1].replace(/\*\*/g, '')), 'a mark-scheme line from c1.txt: ' + m[1]);
+  const tree = JSON.parse(read('subjects/chemistry/data/tree.json')), lect = new Set(tree.stages.flatMap(s => s.topics.flatMap(t => t.lectures.map(l => l.id))));
+  for (const u of p.urls) assert.ok(lect.has(u.split('#')[1]), 'links to a lecture: ' + u);
+});
+
+/* ---------- retrieval: the right passages for real questions ---------- */
+const lib = api.createLibrary();
+for (const e of PACKS.packs) lib.add(packOf(e.id));
+const QC = (() => { const m = { exports: {} }; vm.runInContext(read('subjects/chemistry/js/chem-tools.js'), vm.createContext({ module: m, window: {} })); return m.exports; })();
+const RETRIEVE = [
+  ['what is an ionic bond', /chemistry\/index\.html#ci-2-4$/, /electrostatic attraction between oppositely charged ions/i],
+  ['explain enthalpy change of neutralisation', /chemistry\/index\.html#ca-5-1$/, /one mole of water/i],
+  ['why do ionic compounds have high melting points', /chemistry\/index\.html#ci-2-4$/, /a lot of energy/i],
+  ['what is opportunity cost', /(economics\/index\.html#l2870|business\/learn\/index\.html#l1-1)$/, /alternative/i],
+  ['what is osmosis', /biology\/index\.html#/, /partially permeable membrane/i],
+  ['Durkheim suicide', /sociology\/index\.html#/, /Durkheim/],
+  ['what is break-even', /business\/learn\/index\.html#l4-/, /total revenue equals total cost/i],
+];
+for (const [q, link, text] of RETRIEVE) {
+  test(`the packs answer "${q}" from Fresh's own material`, () => {
+    const a = api.answerWith(brain, lib, q, HOME, null);
+    assert.equal(a.kind, 'pack', `${q}: ${a.text}`);
+    assert.match(a.text, text);
+    assert.ok(a.links.some(([, u]) => link.test(u)), `${q}: ${JSON.stringify(a.links)}`);
+    assert.ok(a.notes.length >= 1 && a.notes.length <= 4, 'a few passages for the model');
+    for (const [, u] of a.links) assert.ok(brain.allowed(u) || lib.allowed(u), 'only own links: ' + u);
+  });
+}
+test('"where is" questions still get the site answer, packs or not', () => {
+  const a = api.answerWith(brain, lib, 'how do I find the business marker', HOME, QC);
+  assert.equal(a.kind, 'feature', a.text);
+  assert.ok(a.links.some(([, u]) => /business\/learn\/index\.html#tool\/marker$/.test(u)));
+  // every site question (not a content search) keeps its instant answer with all packs added
+  for (const [q, ctx, kind] of CASES) if (kind !== 'search' && kind !== 'fallback') assert.equal(api.answerWith(brain, lib, q, ctx, QC).kind, kind, q);
+  // and with no packs, Freshly answers exactly as before
+  const none = api.createLibrary();
+  for (const [q, ctx] of CASES) assert.deepEqual(api.answerWith(brain, none, q, ctx, null), brain.answer(q, ctx), q);
+});
+test('retrieval over every pack is quick', () => {
+  const t = performance.now();
+  for (const [q] of RETRIEVE) lib.search(q, { limit: 5 });
+  assert.ok((performance.now() - t) / RETRIEVE.length < 60, 'under 60 ms per search');
+  lib.remove('chemistry'); assert.ok(!lib.has('chemistry')); assert.ok(!lib.search('enthalpy change of neutralisation').some(r => r.pack.id === 'chemistry'));
+  lib.add(packOf('chemistry')); assert.ok(lib.has('chemistry'));
+});
+
+/* ---------- exact chemistry, without the model ---------- */
+test('with the Chemistry pack, Mr and equations are worked out exactly by chem-tools.js', () => {
+  const mr = api.answerWith(brain, lib, 'Mr of CaCO3', HOME, QC);
+  assert.equal(mr.kind, 'exact'); assert.match(mr.text, /Mr of CaCO3 = 40 \+ 12 \+ \(3 × 16\) = 100/);
+  const eq = api.answerWith(brain, lib, 'balance H2 + O2 -> H2O', HOME, QC);
+  assert.equal(eq.kind, 'exact'); assert.match(eq.text, /2 H2 \+ O2 → 2 H2O/);
+  for (const [, u] of [...mr.links, ...eq.links]) assert.ok(brain.allowed(u), u);
+  // a mock QuilioChem: Freshly only uses the API's answers
+  const mock = { findMr: q => /Mr/.test(q) ? [{ formula: 'X2', mr: 7, working: '3.5 × 2 = 7' }] : [], findEquation: () => null };
+  assert.match(api.answerWith(brain, lib, 'Mr of X2', HOME, mock).text, /Mr of X2 = 3\.5 × 2 = 7/);
+  // a broken or missing tool never breaks the answer
+  assert.notEqual(api.answerWith(brain, lib, 'Mr of CaCO3', HOME, { findMr() { throw new Error('x'); } }).kind, 'exact');
+  assert.notEqual(api.answerWith(brain, lib, 'Mr of CaCO3', HOME, null).kind, 'exact');
+  assert.equal(api.chemAnswer('what is an ionic bond', QC), null);
 });
