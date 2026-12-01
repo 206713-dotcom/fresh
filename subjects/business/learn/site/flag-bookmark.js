@@ -15,7 +15,7 @@
  *                                 written by both old views; union is authoritative)
  *
  * The old flag dialog was LOCAL ONLY — it did not POST anywhere. The canonical
- * Bug/Suggestion Google Form (https://forms.gle/6X2CAR1LkSQGRBx68) is exposed as
+ * Bug/Suggestion Google Form (https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform) is exposed as
  * a visible link in the dialog footer (and is overridable via opts.feedbackUrl)
  * so that route is preserved rather than silently dropped.
  *

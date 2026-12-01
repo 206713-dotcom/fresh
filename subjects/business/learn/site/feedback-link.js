@@ -2,7 +2,7 @@
  *
  * Port of the two Google Form links in the old workspace shell
  * (js/app.js:174 Resources dropdown, js/app.js:232 mobile drawer). Both used
- * the same destination: https://forms.gle/6X2CAR1LkSQGRBx68. There is no
+ * the same destination: https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform. There is no
  * in-app form; the link opens the existing Google Form in a new tab.
  *
  * Dependency-free: no fetch, no EC API, no CSS/font/icon dependency. Markup

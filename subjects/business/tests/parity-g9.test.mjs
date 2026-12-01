@@ -2,7 +2,7 @@
  *
  * Contract for OWNER-G9 (learn/site/feedback-link.js, new):
  *   window.BizFeedbackLink = {
- *     URL: 'https://forms.gle/6X2CAR1LkSQGRBx68',
+ *     URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform',
  *     inject(host?, opts?) -> element|boolean,  // idempotent
  *     html() -> string                          // the anchor markup
  *   };
@@ -198,7 +198,7 @@ test('G9: the generated anchor carries the exact URL with target=_blank and rel=
   const htmlFn = pick(api, ['html', 'renderHtml', 'linkHtml', 'toHtml']);
   if (htmlFn) {
     const html = htmlFn.call(api);
-    assert.match(html, /https:\/\/forms\.gle\/6X2CAR1LkSQGRBx68/, 'exact URL in the anchor');
+    assert.match(html, /https:\/\/docs\.google\.com\/forms\/d\/e\/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw\/viewform/, 'exact URL in the anchor');
     assert.match(html, /target=["']_blank["']/, 'the form opens in a new tab');
     assert.match(html, /rel=["'][^"']*noopener[^"']*["']/, 'rel must include noopener');
     assert.match(html, /feedback|bug|suggestion/i, 'the link is labelled as feedback/bug/suggestion');

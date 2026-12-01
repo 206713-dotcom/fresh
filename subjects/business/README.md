@@ -10,7 +10,7 @@
 
 *README last reviewed: 30 November 2026 — describes the static, zero-build app, the 86-video library (25 topic videos and 61 syllabus-point videos), the Learn study site and service worker, the key-term definition popovers, and the 231-test local suite.*
 
-[Source on GitHub (Fresh hub)](https://github.com/206713-dotcom/fresh) · [Report an issue](https://forms.gle/6X2CAR1LkSQGRBx68) · [Run it locally](#run-ecbiz-locally) · [Deploy your own](#deploy-ecbiz)
+[Source on GitHub (Fresh hub)](https://github.com/206713-dotcom/fresh) · [Report an issue](https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform) · [Run it locally](#run-ecbiz-locally) · [Deploy your own](#deploy-ecbiz)
 
 [![Vanilla JS](https://img.shields.io/badge/Frontend-Vanilla_JS-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Static HTML](https://img.shields.io/badge/Site-Static_HTML-0F2042?logo=html5)](index.html)
