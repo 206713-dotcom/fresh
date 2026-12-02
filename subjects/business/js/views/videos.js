@@ -4645,7 +4645,7 @@
         scene_start: clip.scene_start,
         scene_end: clip.scene_end,
         words: clip.words,
-        __source: wavFile
+        __source: wavFile.replace(/\.wav$/i, ".mp3") /* fallback for browsers without Opus: same clip as MP3 */
       };
     }
     return clip.__ecvResolved;

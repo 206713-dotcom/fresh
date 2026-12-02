@@ -1308,7 +1308,7 @@
     function clipDur(i) { return measured[i] || (clipMeta(i) ? clipMeta(i).duration : 0); }
     function clipUrls(i) {
       var f = String(clipMeta(i).file), wav = f.replace(/\.webm$/i, ".wav");
-      return { webm: new URL(wav.replace(/\.wav$/i, ".webm"), root).href, wav: new URL(wav, root).href };
+      return { webm: new URL(wav.replace(/\.wav$/i, ".webm"), root).href, wav: new URL(wav.replace(/\.wav$/i, ".mp3"), root).href };
     }
     /* Clips are fetched whole and played from blob: URLs, so seeking works even on a static server that ignores
        byte ranges. The compressed .webm (Opus) is preferred; the .wav is the fallback. */
