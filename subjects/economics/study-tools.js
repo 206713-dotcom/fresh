@@ -385,5 +385,5 @@ function saveWritingVersion(id,answer,grade) {
   const key='writing-'+id;
   const versions=revisionState(key,[]);
   if (versions.at(-1)?.answer===answer && versions.at(-1)?.grade) return true;
-  return saveRevisionState(key,[...versions,{answer,grade}].slice(-12));
+  return saveRevisionState(key,[...versions,{answer,grade,at:Date.now()}].slice(-12));
 }
