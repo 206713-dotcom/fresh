@@ -79,3 +79,12 @@ test('page content clears the fixed floating widgets', () => {
   assert.match(css, /\.start, #homeMore, #view \{ padding-bottom: calc\(96px \+ env\(safe-area-inset-bottom, 0px\)\); \}/,
     'every Business scroll container reserves space below the last card');
 });
+
+test('lesson sheet cards contain wide SVGs without page-level horizontal scroll', () => {
+  const css = read('learn/site/biz.css');
+  assert.match(css, /\.sh-visuals \{[^}]*min-width: 0[^}]*overflow-x: auto/, 'sh-visuals allows horizontal scroll for wide figures');
+  assert.match(css, /\.sheet-block \{[^}]*min-width: 0[^}]*overflow-x: auto/, 'sheet-block contains overflow');
+  assert.match(css, /\.sheet-v \{[^}]*width: 100%; max-width: 100%/, 'sheet-v fills container');
+  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.sheet-v:has\(\.org-chart\)[\s\S]*?min-width: 560px[\s\S]*?overflow-x: auto/, 'org chart figure scrolls inside card on phones');
+  assert.match(css, /\.maslow-chart \{ min-width: 520px; \}/, 'Maslow chart has min-width');
+});

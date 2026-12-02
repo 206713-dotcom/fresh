@@ -104,13 +104,13 @@
 
 /* one-page sheets */
 .sheets { display: grid; gap: 16px; margin-top: 12px; }
-.sheet-block { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #f6f9e6, #fff 140px); padding: 16px; display: grid; gap: 14px; }
+.sheet-block { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #f6f9e6, #fff 140px); padding: 16px; display: grid; gap: 14px; min-width: 0; overflow-x: auto; }
 .sheet-block > header { display: flex; gap: 12px; align-items: center; }
 .sh-code { flex: none; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 14px; display: grid; place-items: center; font: 600 16px var(--display); color: #fff; background: linear-gradient(140deg, var(--hue), color-mix(in srgb, var(--hue) 55%, #fff)); }
 .sh-eyebrow { font: 500 11.5px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--hue); }
 .sheet-block h3 { font: 400 22px/1.2 var(--display); color: var(--ink); }
-.sh-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.sheet-v { margin: 0; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line-2, rgba(19, 44, 39, .08)); min-width: 0; }
+.sh-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; overflow-x: auto; }
+.sheet-v { margin: 0; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line-2, rgba(19, 44, 39, .08)); min-width: 0; width: 100%; max-width: 100%; }
 .sheet-v.wide { grid-column: 1 / -1; }
 .sh-title { font: 500 15px var(--display); color: var(--ink); margin: 0 0 10px; }
 .sh-note { margin-top: 10px; font: 400 14px/1.5 var(--body); color: var(--ink-2); }
