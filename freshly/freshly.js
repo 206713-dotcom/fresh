@@ -462,7 +462,7 @@
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '10';
+  const VERSION = '11';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -1065,7 +1065,7 @@
     function packsSection() {
       const m = PK.manifest, mine = PK.installed();
       const kids = [h('div', { class: 'fy-sec-head' }, h('h4', { text: 'Subject packs' }), m ? pill(`${m.packs.filter(p => LIB.has(p.id)).length} of ${m.packs.length} added`, LIB.size > 0) : null),
-        h('p', { text: 'Each subject’s own notes, key terms and mark schemes, so Freshly can answer from them, with links. Small downloads that work with or without the Site AI.' })];
+        h('p', { text: 'Each subject’s own notes, key terms and mark schemes, so Freshly can answer from them, with links. Small downloads that work with or without the Site AI.' + (G.QuilioTutor ? ' Here on Quilio, chemistry help is already built in: add the Chemistry pack only to ask chemistry questions on other pages.' : '') })];
       if (!m) { kids.push(h('p', { class: PK.error ? 'fy-err' : 'fy-small', text: PK.error || 'Loading the list…' })); if (PK.error) kids.push(h('div', { class: 'fy-row' }, h('button', { type: 'button', class: 'fy-btn fy-ghost', text: 'Try again', onclick: () => PK.loadManifest().then(render, render) }))); return h('div', { class: 'fy-sec' }, kids); }
       const list = h('ul', { class: 'fy-packs' });
       for (const p of m.packs) {

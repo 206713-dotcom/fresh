@@ -175,7 +175,9 @@ button { cursor: pointer; }
 .fy-btn:disabled { opacity: .55; cursor: default; }
 .fy-btn.fy-sm { min-height: 34px; padding: 5px 13px; font-size: 13px; flex: none; }
 /* the three parts of the panel: Site AI, Subject packs, other subject AIs */
-.fy-panel.ai-open .fy-ai { max-height: 68%; }
+.fy-panel.ai-open .fy-ai { max-height: 80%; }
+/* while the AI panel is open the suggested questions step aside, so the subject packs below Site AI are not covered */
+.fy-panel.ai-open .fy-starters { display: none; }
 .fy-sec { margin: 0 0 10px; padding: 10px 11px 11px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .fy-sec:last-of-type { margin-bottom: 6px; }
 .fy-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
