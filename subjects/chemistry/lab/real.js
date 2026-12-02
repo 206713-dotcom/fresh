@@ -48,7 +48,7 @@ sj('saltac','2-hydroxybenzoic acid (salicylic acid)','C₇H₆O₃',138.1,'#f6f6
 sj('naphthalene','Naphthalene','C₁₀H₈',128.2,'#f6f6f4',null,{haz:['F','H']},'Insoluble in water. Melts at 80 °C (use it to plot a cooling curve).','white flakes');
 /* products */
 const pp=(id,n,f,M,col,look,o={})=>ch(id,{n,f,st:'s',cat:'_p',M,col,haz:['L'],look,ppt:1,...o});
-pp('pbi2','Lead(II) iodide','PbI₂',461,'#f2c418','bright yellow precipitate',{ion:{Pb2:1,I:2}});
+pp('pbi2','Lead(II) iodide','PbI₂',461,'#f2c418','bright yellow precipitate',{ion:{Pb2:1,I:2},cw:3});
 pp('pbcl2','Lead(II) chloride','PbCl₂',278.1,'#f6f6f4','white precipitate',{ion:{Pb2:1,Cl:2}});
 pp('pbso4','Lead(II) sulfate','PbSO₄',303.3,'#f6f6f4','white precipitate',{ion:{Pb2:1,SO4:1}});
 pp('pbco3','Lead(II) carbonate','PbCO₃',267.2,'#f6f6f4','white precipitate',{ion:{Pb2:1,CO3:1}});
@@ -57,12 +57,12 @@ pp('ag2co3','Silver carbonate','Ag₂CO₃',275.7,'#efe6b0','pale yellow precipi
 pp('caf2','Calcium fluoride','CaF₂',78.1,'#f6f6f4','white precipitate',{ion:{Ca2:1,F:2}});
 pp('pbo','Lead(II) oxide','PbO',223.2,'#e9c13a','yellow solid',{ppt:0});
 pp('kno2s','Potassium nitrite','KNO₂',85.1,'#f6f2df','pale yellow solid',{ppt:0,ion:{K:1,NO2:1}});
-pp('prussian','Prussian blue','Fe₄[Fe(CN)₆]₃',859,'#1c3a8f','deep blue precipitate');
-pp('turnbull','Turnbull’s blue','Fe₃[Fe(CN)₆]₂',591,'#1a3484','dark blue precipitate');
+pp('prussian','Prussian blue','Fe₄[Fe(CN)₆]₃',859,'#1c3a8f','deep blue precipitate',{cw:15});
+pp('turnbull','Turnbull’s blue','Fe₃[Fe(CN)₆]₂',591,'#1a3484','dark blue precipitate',{cw:15});
 pp('fe2fecn6','Iron(II) hexacyanoferrate(II)','Fe₂[Fe(CN)₆]',323.6,'#cfe0f2','pale blue-white precipitate');
-pp('cufecn6','Copper(II) hexacyanoferrate(II)','Cu₂[Fe(CN)₆]',339,'#7a2e1c','red-brown precipitate');
-pp('azodye','4-hydroxyazobenzene (azo dye)','C₆H₅N=NC₆H₄OH',198.2,'#f07a12','bright orange precipitate');
-pp('nidmg','Nickel dimethylglyoximate','Ni(dmg)₂',288.9,'#e0364c','strawberry-red precipitate');
+pp('cufecn6','Copper(II) hexacyanoferrate(II)','Cu₂[Fe(CN)₆]',339,'#7a2e1c','red-brown precipitate',{cw:6});
+pp('azodye','4-hydroxyazobenzene (azo dye)','C₆H₅N=NC₆H₄OH',198.2,'#f07a12','bright orange precipitate',{cw:4});
+pp('nidmg','Nickel dimethylglyoximate','Ni(dmg)₂',288.9,'#e0364c','strawberry-red precipitate',{cw:4});
 /* solutions */
 const sol=(id,n,f,conc,col,ion,o,note,look)=>ch(id,{n,f,st:'aq',conc,cat:'reag',col,ion,haz:o.haz||['L'],...o,note,look:look||'solution'});
 sol('k4fecn6','Potassium hexacyanoferrate(II)','K₄[Fe(CN)₆]',0.1,'#f1e9a8',{K:4,FeCN64:1},{ab:{pos:0.4}},'Fe³⁺ gives a deep Prussian blue precipitate; Cu²⁺ a red-brown one; Fe²⁺ a pale blue-white one.','pale yellow solution');
