@@ -33,8 +33,8 @@ function economicsProgress() {
       <p role="status"></p>
     </section>
     <section class="progress-panel study-next"><h2>What should I study next?</h2>
-      <p>Recall a topic, review three flashcards and answer a fresh question.</p>
-      <div class="row">${link('Start a 10-minute review','#revision-review','button primary')}
+      <p>Review due flashcards, revisit a mistake and check a weak topic.</p>
+      <div class="row">${link('Revise today','#revision-review','button primary')}
       ${link('Practise diagrams','#revision-diagrams')}${link('View mock history','#revision-history')}${link('Mock corrections','#revision-corrections')}</div>
     </section>
     <nav class="progress-shortcuts" aria-label="Progress sections">

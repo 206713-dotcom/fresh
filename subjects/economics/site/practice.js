@@ -185,5 +185,5 @@
     });
   }
   check();
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, wire, download, saved, saveAttempt, withMarker, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, state: () => state };
 })();

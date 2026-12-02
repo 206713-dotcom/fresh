@@ -68,6 +68,19 @@ function backupValidator(key) {
   if (key===revision+'flashcard-review') return value=>map(value,item=>record(item) &&
     integer(item.interval,0,90) && integer(item.due) && integer(item.reviewed) && item.due>=item.reviewed,/^\d+-\d+$/);
   if (key===revision+'topic-check-results') return value=>map(value,item=>record(item) && topic.test(item.topic) && integer(item.score,0,1));
+  if (key==='econ.cards') return value=>map(value,item=>record(item) &&
+    integer(item.days,0,180) && integer(item.due) && integer(item.last) && integer(item.repetitions,1) &&
+    ['Again','Hard','Good','Easy'].includes(item.rating));
+  if (key===revision+'written-retries') return value=>map(value,item=>record(item) && id(item.question) &&
+    str(item.answer,8000) && optional(item.grade,grade) && optional(item.finished,integer) &&
+    record(item.original) && str(item.original.answer,8000) && str(item.original.source,100) &&
+    /^#(?:practice\/question|revision-writing|revision-corrections)\/[\w.~%/-]+$/.test(item.original.href) &&
+    integer(item.original.firstSeen) && integer(item.original.due) && record(item.original.q) &&
+    id(item.original.q.id) && str(item.original.q.q) && topic.test(item.original.q.topic) &&
+    integer(item.original.q.marks,1,8) && integer(item.original.score,0,item.original.q.marks-1));
+  if (key===revision+'source-drills') return value=>map(value,item=>record(item) &&
+    list(item.answers,answer=>str(answer,8000),3) && optional(item.submitted,flag=>typeof flag==='boolean') &&
+    optional(item.scores,scores=>list(scores,score=>score===null || integer(score,0,6),3)));
   if (key===revision+'free-diagrams') return value=>map(value,drawing);
   if (key===revision+'checklist-0455-workbook' || key===revision+'checklist-0455-2027') return value=>list(value,
     item=>str(item,24)&&/^\d+(?:\.\d+)+(?:[:.-]\d+)?$/.test(item),900);
@@ -158,6 +171,16 @@ function restoreBackup(entries) {
         next={...existing};
         for (const [id,item] of Object.entries(incoming)) {
           if (!next[id] || item.reviewed>next[id].reviewed) next[id]=item;
+        }
+      } else if (key==='econ.cards') {
+        next={...existing};
+        for (const [id,item] of Object.entries(incoming)) {
+          if (!next[id] || item.last>next[id].last) next[id]=item;
+        }
+      } else if (key===revision+'written-retries' || key===revision+'source-drills') {
+        next={...incoming,...existing};
+        for (const [id,item] of Object.entries(incoming)) {
+          if (item.finished && !existing?.[id]?.finished || item.submitted && !existing?.[id]?.submitted) next[id]=item;
         }
       } else if (key===practice || key.startsWith(revision+'correction-') || key===revision+'free-diagrams' ||
         key===revision+'topic-check-results') next={...incoming,...existing};

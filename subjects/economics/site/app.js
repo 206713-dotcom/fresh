@@ -284,7 +284,7 @@
         ${worked ? `${H(worked[0])}<div class="call exam"><span class="lbl">Worked example</span>${rich(worked[1], L, used)}</div>` : ''}
       </div>
       ${cards.length ? `<section class="block" id="lesson-flashcards"><h2>Flashcards</h2><p class="sub">Say the answer out loud, then flip the card.</p>${deckHtml(cards)}</section>` : ''}
-      <section class="block"><h2>Check yourself</h2><p class="sub">Multiple-choice questions from the Economics question bank for this part of the syllabus.</p><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a></div></section>
+      <section class="block"><h2>Check yourself</h2><p class="sub">Recall the main ideas, then try exam-style questions.</p>${EconLessonChecks.recall(pts, esc)}<h3>Multiple choice</h3><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More practice questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a></div></section>
       <section class="block" id="lessonWrittenBlock"><h2>Exam practice</h2><p class="sub">Written exam questions for this part of the syllabus. Answer here and the local AI marks it against the Cambridge mark scheme.</p><div id="lessonWritten"><p class="def-wait">Loading questions…</p></div></section>
       <div class="done-row"><p>${isDone ? 'Lesson complete' : ''}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <p class="hm-note"><a href="${esc(L.source)}">Source lesson on Save My Exams</a></p>
@@ -296,7 +296,7 @@
     deckWire(view, cards);
     wireDiagrams(view);
     loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; const W = WRITTEN(Q), mine = W.filter(q => L.topics.length ? L.topics.includes(q.topic) : q.c === L.topic.i), pick = seeded(mine, id).sort((a, b) => a.marks - b.marks).slice(0, 3), host = $('#lessonWritten'); if (!pick.length) { $('#lessonWrittenBlock').hidden = true; return; } host.innerHTML = EconPractice.panelHtml() + pick.map(q => EconPractice.cardHtml(q)).join('') + `<div class="hm-row"><a class="chip" href="#practice" data-prtopic="${esc(pick[0].topic)}" data-prch="${L.topic.i}">All ${mine.length} written questions on this topic ${ARROW}</a></div>`; cleanups.push(EconPractice.mountPanel(host)); EconPractice.wire(host, qid => W.find(x => x.id === qid), writtenDone); })
-    loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; CUR.qs = seeded(lessonMcq(Q, L), id); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
+    loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; CUR.qs = EconLessonChecks.order(seeded(lessonMcq(Q, L), id), pts); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
   }
   function moreQs() { if (!CUR) return; const box = $('#lessonQuiz'), slice = CUR.qs.slice(CUR.page * 5, CUR.page * 5 + 5); if (!slice.length) { box.insertAdjacentHTML('beforeend', '<p class="def-wait">That is every question for this part of the syllabus.</p>'); $('[data-more]', view).disabled = true; return; } if (CUR.page === 0) box.innerHTML = ''; box.insertAdjacentHTML('beforeend', mcqHtml(slice)); CUR.page++; }
@@ -390,8 +390,8 @@
   /* ---------- revision tools ---------- */
   const TOOLBOX = [
     ['Your progress', [['progress', 'My progress', 'Marks, saved answers, weak topics and mock history.', 1], ['revision-checklist', 'Syllabus checklist', 'Rate every syllabus point and see what to revise next.', 1], ['flashcard-review', 'Flashcard review', 'Spaced review of every deck with ratings.', 0]]],
-    ['Revision tools', [['revision', 'Revision tools', 'All the revision tools in one place.', 1], ['revision-topics', 'Topic notes and quizzes', 'Read a summary, then answer questions on it.', 0], ['revision-review', 'Study queue', 'Recall a topic and review questions.', 0], ['revision-diagrams', 'Diagram practice', 'Label axes, shift curves and mark the changes.', 1], ['revision-examples', 'Compare sample answers', 'See how written answers earn their marks.', 0]]],
-    ['Exams', [['revision-test', 'Mock exams', 'Build a custom test or sit a full original mock.', 1], ['revision-papers', 'Past papers', 'Cambridge past papers and specimen materials.', 1], ['revision-history', 'Mock history', 'Review completed papers and scores.', 0], ['revision-corrections', 'Mock corrections', 'Review missed marks and redo answers.', 0], ['revision-mistakes', 'Mistakes log', 'Retry the questions you missed.', 0], ['revision-writing', 'Written-answer review', 'Get a mark and feedback for any answer you write.', 0]]],
+    ['Revision tools', [['revision', 'Revision tools', 'All the revision tools in one place.', 1], ['revision-topics', 'Topic notes and quizzes', 'Read a summary, then answer questions on it.', 0], ['revision-review', 'Revise today', 'Review due cards, retry a mistake and check a weak topic.', 0], ['revision-diagrams', 'Diagram practice', 'Label axes, shift curves and mark the changes.', 1], ['revision-examples', 'Compare sample answers', 'See how written answers earn their marks.', 0]]],
+    ['Exams', [['revision-test', 'Mock exams', 'Build a custom test or sit a full original mock.', 1], ['revision-drills', 'Paper 2 source drills', 'Practise using extracts and data in short written exercises.', 0], ['revision-papers', 'Past papers', 'Cambridge past papers and specimen materials.', 1], ['revision-history', 'Mock history', 'Review completed papers and scores.', 0], ['revision-corrections', 'Mock corrections', 'Review missed marks and redo answers.', 0], ['revision-mistakes', 'Mistakes log', 'Retry the questions you missed.', 0], ['revision-writing', 'Written-answer review', 'Get a mark and feedback for any answer you write.', 0]]],
     ['Reference', [['sources', 'Sources & coverage', 'Syllabus and sources used for the EcBiz material.', 0], ['syllabus', 'Syllabus coverage', 'Find lessons by syllabus requirement.', 0]]],
     ['Games', [['games', 'Economics games', 'Revision games, missions and a campaign.', 1]]],
   ];
@@ -605,5 +605,5 @@
   bar.hidden = false; measureBar();
   addEventListener('hashchange', route); route();
   dispatchEvent(new Event('fresh-science-ready'));
-  window.ECON = { LESSONS, BY, CH, loadQuestions };
+  window.ECON = { LESSONS, BY, CH, loadQuestions, cardList };
 })();

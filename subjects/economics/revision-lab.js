@@ -148,16 +148,18 @@ function renderRevisionTool(page, id) {
 function revisionHub() {
   const groups = [
     ['Review the syllabus', [
+      ['↺', 'Revise today', 'Review due cards and revisit recent mistakes.', '#revision-review'],
       ['▤', 'Topic notes and quizzes', 'Read a summary and answer a quiz question.', '#revision-topics']
     ]],
     ['Practise for the exam', [
       ['◩', 'Diagram practice', 'Label axes, shift curves and mark equilibrium.', '#revision-diagrams'],
       ['◷', 'Test builder and original mocks', 'Build a custom quiz or sit a timed 2027-style paper.', '#revision-test'],
+      ['▤', 'Paper 2 source drills', 'Use a short extract and a table to practise written answers.', '#revision-drills'],
       ['↗', 'Past papers and specimen materials', 'Find Cambridge’s specimen papers, mark schemes and past-paper directory.', '#revision-papers']
     ]],
     ['Improve your answers', [
       ['↺', 'Mock corrections', 'Review missed marks and redo answers from completed mocks.', '#revision-corrections'],
-      ['↺', 'Mistakes log', 'Retry questions you missed in topic checks and submitted tests.', '#revision-mistakes'],
+      ['↺', 'Mistakes log', 'Retry missed topic checks and written answers.', '#revision-mistakes'],
       ['✎', 'Written-answer review', 'Get a mark and feedback for each saved version.', '#revision-writing'],
       ['▤', 'Compare sample answers', 'See how written answers earn more marks, line by line.', '#revision-examples']
     ]]
@@ -229,8 +231,8 @@ function setupRevisionTopic(code) {
 
 function revisionMistakes() {
   const entries = Object.values(revisionState('mistakes', {}));
-  return revisionHeading('Review', 'Mistakes log', 'This browser stores missed topic checks and multiple-choice test answers.') +
-    '<section class="panel revision-queue">' + (entries.length ? '<h2>' + entries.length + (entries.length === 1 ? ' question to retry' : ' questions to retry') + '</h2><ul>' + entries.map(item =>
+  return revisionHeading('Review', 'Mistakes log', 'Review missed questions and marks saved in this browser.') +
+    writtenRetryList() + '<section class="panel revision-queue"><h2>Topic checks and multiple choice</h2>' + (entries.length ? '<ul>' + entries.map(item =>
       '<li>' + link(item.text, item.href, 'text-link') + '</li>').join('') + '</ul>' : '<div class="revision-empty"><h2>No missed questions to review yet</h2>' + link('Try a topic check', '#revision-topics') + '</div>') + '</section>';
 }
 
@@ -378,6 +380,7 @@ function revisionTest() {
     '<div class="row mock-actions">' + link('Mock history', '#revision-history') +
     link('Mock corrections', '#revision-corrections') + '</div>' +
     '<p id="revision-save-status" role="status"></p>' +
+    '<p>' + link('Try a short Paper 2 source drill', '#revision-drills', 'text-link') + '</p>' +
     '<div class="revision-test-columns"><section class="revision-mocks" aria-label="2027 mock papers">' +
     '<div class="mock-picker-grid">' +
     revisionMockPicker('p1', 'Paper 1', '40 marks · 60 minutes', 'Original · Random selection', completed) +
@@ -1081,7 +1084,7 @@ const revisionRoutes = {
   revision: revisionHub, 'revision-topics': revisionTopics, 'revision-mistakes': revisionMistakes,
   'revision-papers': revisionPapers, 'revision-writing': revisionWriting,
   'revision-test': revisionTest, 'revision-retry': revisionRetry,
-  'revision-review': studyQueue, 'revision-diagrams': diagramPractice, 'revision-history': mockHistoryView,
+  'revision-review': code => code ? studyQueue(code) : dailyRevisionView(), 'revision-written-retry': writtenRetryView, 'revision-drills': sourceDrillView, 'revision-diagrams': diagramPractice, 'revision-history': mockHistoryView,
   'revision-corrections': correctionPage, 'revision-diagram-draw': freeDiagramPractice,
   'revision-examples': answerComparisons
 };
@@ -1089,6 +1092,6 @@ const revisionSetups = {
   'revision-checklist': setupRevisionChecklist,
   'revision-topics': setupRevisionTopic, 'revision-writing': setupRevisionWriting,
   'revision-test': setupRevisionTest, 'revision-retry': setupRevisionRetry,
-  'revision-review': setupStudyQueue, 'revision-diagrams': setupDiagramPractice,
+  'revision-review': code => code ? setupStudyQueue(code) : setupDailyRevision(), 'revision-written-retry': setupWrittenRetry, 'revision-drills': setupSourceDrill, 'revision-diagrams': setupDiagramPractice,
   'revision-corrections': setupCorrectionPage, 'revision-diagram-draw': setupFreeDiagramPractice
 };
