@@ -46,7 +46,10 @@
         // worked examples are taught like a lesson: you try first, then we solve it together
         else if (x.k === 'calc' && !x.demo) {
           scenes.push(Object.assign({}, x, { ch: ci, tryit: 1, n: `Example. ${x.q} Try it yourself first: pause the video now, then we will solve it together.`, min: 6.8 }));
-          scenes.push(Object.assign({ ch: ci }, x));
+          // taught slowly: plan the route, then one line per scene with why it works and where the idea comes from; the quick walkthrough becomes a recap
+          const slow = window.VLSteps && window.VL_SLOW !== false ? window.VLSteps.expand(x, ci) : [];
+          slow.forEach(z => scenes.push(z));
+          scenes.push(Object.assign({ ch: ci, recap: slow.length ? 1 : 0 }, x));
         }
         // extended (exam-style, multi-part) questions: the whole question, a long pause, then a mark scheme with reasons for each part
         else if (x.k === 'xq') {
@@ -118,10 +121,44 @@
         card(g, 60, 104, 840, 250, COL.blue, 1, 'rgba(78,163,255,.07)'); text(g, s.h || 'Worked example', 90, 124, { px: 18, col: COL.gold, wt: 500 });
         text(g, s.q, 90, 160, { px: 28, max: 780, lh: 38 }); ring(g, u, s.d, COL.blue); return;
       }
-      head(g, s.h || 'Worked example', u, COL.green);
+      head(g, (s.recap ? 'Recap · ' : '') + (s.h || 'Worked example'), u, COL.green);
       card(g, 60, 112, 840, 74, COL.line, sg(u, 0, 0.1)); text(g, s.q, 84, 124, { px: 20, a: sg(u, 0.02, 0.12), max: 800, lh: 25 });
       const r = reveal(s.steps.length, u, 0.78); let y = 206;
       s.steps.forEach((p, i) => { const last = i === s.steps.length - 1; y = text(g, (last ? '⇒  ' : `${i + 1}.  `) + p, 84, y, { px: s.px || 23, a: r(i), col: last ? COL.gold : COL.ink, max: 800, lh: (s.px || 23) * 1.3, wt: last ? 500 : 400 }) + 9; });
+    },
+    plan(g, s, u) {
+      text(g, 'PLAN THE ROUTE · BEFORE ANY NUMBERS', 80, 62, { px: 16, wt: 600, col: COL.gold, a: sg(u, 0, 0.08) });
+      card(g, 60, 92, 840, 92, COL.line, sg(u, 0, 0.1)); text(g, s.q, 84, 106, { px: 19, a: sg(u, 0.02, 0.12), max: 800, lh: 24 });
+      const N = s.names.length;
+      if (!N) { text(g, `${s.N} steps. What am I given? What am I asked to find?`, W / 2, 300, { px: 30, al: 'center', a: sg(u, 0.15, 0.3), max: 800 }); return; }
+      const r = reveal(N, u, 0.7), bw = Math.min(250, 800 / N - 24), gap = (840 - N * bw) / Math.max(1, N - 1), y = 250, h = 130;
+      s.names.forEach((nm, i) => { const a = r(i), x = 60 + i * (bw + (N > 1 ? gap : 0)) + (N === 1 ? (840 - bw) / 2 : 0); if (a <= 0) return;
+        card(g, x, y + (1 - a) * 12, bw, h, COL.blue, a, 'rgba(78,163,255,.10)');
+        text(g, `Idea ${i + 1}`, x + 14, y + 12, { px: 14, wt: 600, col: COL.gold, a });
+        text(g, nm, x + 14, y + 36, { px: bw < 180 ? 17 : 20, a, max: bw - 26, lh: bw < 180 ? 21 : 25, wt: 500 });
+        if (i < N - 1 && gap > 18) { g.save(); g.globalAlpha = a; g.strokeStyle = COL.gold; g.lineWidth = 3; g.beginPath(); g.moveTo(x + bw + 6, y + h / 2); g.lineTo(x + bw + gap - 8, y + h / 2); g.stroke();
+          g.beginPath(); g.moveTo(x + bw + gap - 8, y + h / 2); g.lineTo(x + bw + gap - 18, y + h / 2 - 7); g.lineTo(x + bw + gap - 18, y + h / 2 + 7); g.closePath(); g.fillStyle = COL.gold; g.fill(); g.restore(); } });
+      text(g, 'Each idea is one you have met before. Every step leans on the one before it.', W / 2, 420, { px: 19, al: 'center', col: COL.dim, a: sg(u, 0.6, 0.8), max: 820 });
+    },
+    step(g, s, u) {
+      text(g, `${(s.h || 'WORKED EXAMPLE').toUpperCase()} · STEP ${s.i + 1} OF ${s.N}`, 80, 44, { px: 15, wt: 600, col: COL.green });
+      g.save(); g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(80, 68, 800, 6); g.fillStyle = COL.green; g.fillRect(80, 68, 800 * (s.i + sg(u, 0, 0.3)) / s.N, 6); g.restore();
+      // earlier lines, small and dim; the current line large and highlighted
+      let y = 90; const prev = s.steps.slice(Math.max(0, s.i - 3), s.i);
+      if (s.i > 3) { text(g, '…', 84, y, { px: 16, col: COL.dim }); y += 20; }
+      prev.forEach((p, j) => { y = text(g, `${s.i - prev.length + j + 1}.  ${p}`, 84, y, { px: 17, col: COL.dim, a: 0.85, max: 800, lh: 21 }) + 4; });
+      const a = sg(u, 0.02, 0.14), cy = Math.max(y + 8, 150);
+      g.save(); g.font = '500 30px Jost, sans-serif'; const lines = wrap(g, s.steps[s.i], 760).length; g.restore();
+      const ch = Math.min(170, 34 + lines * 39);
+      card(g, 60, cy, 840, ch, COL.gold, a, 'rgba(255,216,74,.08)');
+      text(g, `${s.i + 1}.`, 84, cy + 18, { px: 30, wt: 600, col: COL.gold, a });
+      text(g, s.steps[s.i], 130, cy + 18, { px: lines > 3 ? 24 : 30, wt: 500, a, max: 750, lh: lines > 3 ? 30 : 39 });
+      const wy = cy + ch + 16;
+      if (s.tag) text(g, `WHY · ${s.tag.toUpperCase()}`, 84, wy, { px: 14, wt: 600, col: COL.blue, a: sg(u, 0.12, 0.24) });
+      else text(g, 'HOW', 84, wy, { px: 14, wt: 600, col: COL.blue, a: sg(u, 0.12, 0.24) });
+      const yy = text(g, s.why, 84, wy + 22, { px: 18, col: COL.ink, a: sg(u, 0.14, 0.28), max: 800, lh: 24 });
+      if (s.link && yy < H - 30) { g.save(); g.globalAlpha = sg(u, 0.55, 0.7); g.fillStyle = 'rgba(79,208,138,.14)'; g.beginPath(); g.roundRect ? g.roundRect(70, yy + 6, 820, Math.min(56, H - yy - 12), 10) : g.rect(70, yy + 6, 820, 50); g.fill(); g.restore();
+        text(g, '↺ ' + s.link, 84, yy + 14, { px: 16, col: COL.green, a: sg(u, 0.55, 0.7), max: 790, lh: 20 }); }
     },
     tbl(g, s, u) {
       head(g, s.h, u); const R = s.rows, nc = R[0].length, x0 = 60, w = 840, c0 = s.c0 || (nc > 2 ? 0.24 : 0.4), cw = i => i === 0 ? w * c0 : w * (1 - c0) / (nc - 1), rh = Math.min(64, 340 / R.length), r = reveal(R.length, u, 0.7);
@@ -355,5 +392,5 @@
   }
   window.addEventListener('hashchange', () => { if (current && !/^#video\//.test(location.hash)) { current.stop(); current = null; } });
   const banner = T => READY.includes(T.hash) ? `<a class="panel vl-banner" href="#video/${T.hash}"><span class="vl-play">▶</span><span><b>Watch the full video lesson</b><small>The whole topic from the basics up, with chapters</small></span></a>` : '';
-  window.VL = { add, load, page, banner, has: id => READY.includes(id), ready: READY, _prepare: prepare, _cues: cueList, _sig: sig };
+  window.VL = { add, load, page, banner, has: id => READY.includes(id), ready: READY, _prepare: prepare, _cues: cueList, _sig: sig, _say: speakText };
 })();
