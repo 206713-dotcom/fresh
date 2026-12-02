@@ -20,8 +20,8 @@
       const a = rv(k, u, i, n), q = it[i], t = typeof q === 'string' ? q : q.t, s = typeof q === 'string' ? '' : q.s;
       const col = (o.cols && o.cols[i]) || pal[i % pal.length];
       X.card(g, p[0] - bw / 2, p[1] - bh / 2, bw, bh, col, a);
-      X.text(g, t, p[0], p[1] - (s ? 34 : 22), { px: s ? 19 : 20, al: 'center', a, max: bw - 18, lh: 22, wt: 600, col });
-      if (s) X.text(g, s, p[0], p[1] + 2, { px: 15, al: 'center', a, max: bw - 16, lh: 18, col: '#c9d6ea' });
+      const ty = X.text(g, t, p[0], p[1] - (s ? 38 : 22), { px: s ? 18 : 20, al: 'center', a, max: bw - 18, lh: 21, wt: 600, col });
+      if (s) X.text(g, s, p[0], Math.max(p[1] - 6, ty + 2), { px: 14.5, al: 'center', a, max: bw - 16, lh: 17, col: '#c9d6ea' });
       const j = i + 1; if (j >= n && !o.cycle) return;
       const r = pos[j % n], b = rv(k, u, i + 0.7, n);
       const dx = r[0] - p[0], dy = r[1] - p[1], L = Math.hypot(dx, dy) || 1, ox = dx / L, oy = dy / L;
@@ -44,15 +44,15 @@
 
   // axes with animated curves; opt {xl, yl, curves:[{f:(x 0..1)=>y 0..1, col, label, lx, ly}], vlines:[[x,label]], hlines:[[y,label]]}
   function graph(g, u, k, X, o) {
-    const x0 = 170, x1 = 800, y0 = 460, y1 = 100, a = k.sg(u, 0, 0.1);
+    const x0 = 170, x1 = 800, y0 = 440, y1 = 135, a = k.sg(u, 0, 0.1);
     k.line(g, x0, y0, x0, y1 - 10, '#93a8c4', 2, a); k.line(g, x0, y0, x1 + 10, y0, '#93a8c4', 2, a);
-    X.text(g, o.yl || '', x0 - 10, y1 - 40, { px: 16, col: '#93a8c4', a }); X.text(g, o.xl || '', (x0 + x1) / 2, y0 + 16, { px: 16, al: 'center', col: '#93a8c4', a });
+    X.text(g, o.yl || '', x0 + 10, y1 - 30, { px: 16, col: '#93a8c4', a }); X.text(g, o.xl || '', (x0 + x1) / 2, y0 + 40, { px: 16, al: 'center', col: '#93a8c4', a });
     (o.curves || []).forEach((c, i) => {
       const b = k.sg(u, 0.12 + i * 0.22, 0.42 + i * 0.22), col = c.col || pal[i % pal.length];
-      k.curve(g, x => y0 - (y0 - y1) * c.f((x - x0) / (x1 - x0)), x0 + 2, x1, col, 4, 1, b);
+      k.curve(g, x => y0 - (y0 - y1) * cl(c.f((x - x0) / (x1 - x0))), x0 + 2, x1, col, 4, 1, b);
       if (c.label) X.text(g, c.label, x0 + (x1 - x0) * (c.lx == null ? 0.82 : c.lx), y0 - (y0 - y1) * (c.ly == null ? c.f(0.82) + 0.06 : c.ly), { px: 17, col, a: k.sg(u, 0.35 + i * 0.22, 0.5 + i * 0.22), max: 220 });
     });
-    (o.vlines || []).forEach((v, i) => { const x = x0 + (x1 - x0) * v[0], b = k.sg(u, 0.6 + i * 0.1, 0.75 + i * 0.1); k.line(g, x, y0, x, y1, '#ffd84a', 1.5, b, [6, 6]); X.text(g, v[1], x, y0 + 16, { px: 15, al: 'center', col: '#ffd84a', a: b }); });
+    (o.vlines || []).forEach((v, i) => { const x = x0 + (x1 - x0) * v[0], b = k.sg(u, 0.6 + i * 0.1, 0.75 + i * 0.1); k.line(g, x, y0, x, y1, '#ffd84a', 1.5, b, [6, 6]); X.text(g, v[1], x, y0 + 10, { px: 14, al: 'center', col: '#ffd84a', a: b }); });
     (o.hlines || []).forEach((v, i) => { const y = y0 - (y0 - y1) * v[0], b = k.sg(u, 0.6 + i * 0.1, 0.75 + i * 0.1); k.line(g, x0, y, x1, y, '#ffd84a', 1.5, b, [6, 6]); X.text(g, v[1], x1 + 8, y - 10, { px: 15, col: '#ffd84a', a: b }); });
   }
 
@@ -66,6 +66,7 @@
       k.arrow(g, sx, p[1] + (q[1] > p[1] ? 4 : -4), ex, q[1] + (q[1] > p[1] ? -4 : 4), col, a, 3);
       X.text(g, r[2], (sx + ex) / 2 + 12, (p[1] + q[1]) / 2 - 10, { px: 16, col, a, max: 200 });
     });
+    if (o.note) X.text(g, o.note, o.nx || 160, o.ny || 120, { px: 18, col: '#ffd84a', a: k.sg(u, 0.6, 0.75), max: 360 });
   }
 
   // two cards side by side; opt {l:{h,p:[]}, r:{h,p:[]}}
