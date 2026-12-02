@@ -391,3 +391,6 @@
   .dx-key { width: 28px; height: 28px; font-size: 12px; }
   .dx-why { padding-left: 36px; font-size: 12.5px; }
 }
+
+/* Room under the last card for the fixed Freshly mascot and GIS Points pill. */
+.start, #homeMore, #view { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }

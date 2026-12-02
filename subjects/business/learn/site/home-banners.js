@@ -18,6 +18,7 @@
     progress: '#tool/progress',
     boss: '#tool/boss',
     drill: '#tool/drill',
+    practice: '#practice',
     paper2: '#practice/p2',
     lessons: '#business',
     quiz: '#quiz',
@@ -86,15 +87,22 @@
       '.bhb-banner.is-boss .bhb-ico{background:#fff;color:var(--good,#16935a)}',
       '.bhb-points{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95)}',
       '.bhb-points .bhb-hint{font-size:13px;color:var(--ink-2)}',
-      '.bhb-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}',
-      '.bhb-pack-card{padding:18px;display:grid;gap:12px;align-content:start}',
+      '.bhb-pack-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}',
+      '.bhb-pack-card{padding:18px;display:flex;flex-direction:column;gap:12px;height:100%}',
       '.bhb-pack-card .bhb-ico{color:var(--accent)}',
       '.bhb-pack-card .bhb-ico svg{width:22px;height:22px}',
       '.bhb-pack-card b{font-weight:500;font-size:16px}',
       '.bhb-pack-card p{margin:0;font-size:14px;color:var(--ink-2)}',
       '.bhb-field{display:grid;gap:5px;font-size:12px;color:var(--ink-2)}',
       '.bhb-field select{width:100%;height:34px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}',
-      '.bhb-counts,.bhb-utilbtns{display:flex;flex-wrap:wrap;gap:8px}',
+      '.bhb-pack-card .chip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:auto;min-height:44px;margin-top:auto;padding:0 16px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;border:0;text-decoration:none;cursor:pointer}',
+      '.bhb-pack-card .chip:hover{filter:brightness(.92)}',
+      '.bhb-pack-card .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}',
+      '.bhb-pack-card .chip svg{width:16px;height:16px;flex:none;stroke:currentColor}',
+      '.bhb-pack-card .chip[aria-disabled="true"]{background:var(--line,#e6eaf0);color:var(--ink-2);cursor:not-allowed;pointer-events:none}',
+      '.bhb-counts,.bhb-utilbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
+      '.bhb-counts .chip{display:inline-flex;align-items:baseline;gap:6px}',
+      '.bhb-counts .chip,.bhb-utilbtns .chip{height:32px;min-height:32px}',
       '.bhb-counts b{font-variant-numeric:tabular-nums;color:var(--accent)}',
       '.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}',
       '@media(max-width:760px){.bhb-pack-grid{grid-template-columns:1fr}}'
@@ -191,7 +199,8 @@
         '<header><p class="kicker">At a glance</p><h2>Study utilities.</h2></header>' +
         '<div class="bhb-counts">' +
           '<a class="chip" href="' + ROUTES.lessons + '"><b>24</b> Lessons</a>' +
-          '<a class="chip" href="' + ROUTES.paper2 + '"><b>Sets 1–100</b> Paper 2</a>' +
+          '<a class="chip" href="' + ROUTES.practice + '"><b>6,000</b> Paper 1 cases</a>' +
+          '<a class="chip" href="' + ROUTES.paper2 + '"><b>3,000</b> Paper 2 case studies</a>' +
           '<a class="chip" href="' + ROUTES.drill + '"><b>12,000</b> MCQs</a>' +
           '<a class="chip" href="' + ROUTES.review + '"><b data-bhb-review-count hidden>0</b> Review</a>' +
         '</div>' +
