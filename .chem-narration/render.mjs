@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { KokoroTTS } from './deps/node_modules/kokoro-js/dist/kokoro.js';
 import { AutoTokenizer, env, RawAudio, StyleTextToSpeech2Model } from './deps/node_modules/@huggingface/transformers/dist/transformers.node.mjs';
 
-const VOICE = 'bm_george', SPEED = 1.15, TAIL = 0.3, LEAD = 0.12, BREATH = 0.14;
+const VOICE = 'bm_george', SPEED = 1.3, TAIL = 0.22, LEAD = 0.08, BREATH = 0.1;
 env.allowRemoteModels = false;
 env.localModelPath = fileURLToPath(new URL('./models/', import.meta.url));
 const modelId = 'onnx-community/Kokoro-82M-v1.0-ONNX';

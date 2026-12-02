@@ -26,7 +26,7 @@
     return new Promise((ok, no) => {
       (waiting[id] = waiting[id] || []).push(ok);
       if (document.querySelector(`script[data-vl="${id}"]`)) return;
-      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 9}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 10}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
   const words = s => String(s).split(/\s+/).filter(Boolean).length;
@@ -40,25 +40,25 @@
         // "your turn" questions: the question with a countdown, then the answer AND the reasoning behind it (w)
         if (x.k === 'q') {
           qn++; const w = x.w ? [].concat(x.w) : [];
-          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, qi: qn, n: x.n || `Question ${qn}. ${x.q} Pause the video and have a go before the answer appears.`, min: 9 + (x.m || 0) * 4 }));
+          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, qi: qn, n: x.n || `Question ${qn}. ${x.q} Pause the video and have a go before the answer appears.`, min: 5.7 }));
           scenes.push(Object.assign({}, x, { ch: ci, phase: 1, qi: qn, w, n: x.an || [x.a, w.length ? 'Here is why. ' + w.join(' ') : ''].join(' ') }));
         }
         // worked examples are taught like a lesson: you try first, then we solve it together
         else if (x.k === 'calc' && !x.demo) {
-          scenes.push(Object.assign({}, x, { ch: ci, tryit: 1, n: `Example. ${x.q} Try it yourself first: pause the video now, then we will solve it together.`, min: 10 }));
+          scenes.push(Object.assign({}, x, { ch: ci, tryit: 1, n: `Example. ${x.q} Try it yourself first: pause the video now, then we will solve it together.`, min: 6.8 }));
           scenes.push(Object.assign({ ch: ci }, x));
         }
         // extended (exam-style, multi-part) questions: the whole question, a long pause, then a mark scheme with reasons for each part
         else if (x.k === 'xq') {
           xn++; const tot = x.parts.reduce((a, p) => a + (p.m || 1), 0);
-          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, xi: xn, tot, n: `Extended question ${xn}, ${tot} marks. ${x.ctx} ${x.parts.map((p, i) => `Part ${'abcdefgh'[i]}: ${p.q}`).join(' ')} Pause the video and write full answers, as you would in the exam.`, min: 14 + tot * 6 }));
+          scenes.push(Object.assign({}, x, { ch: ci, phase: 0, xi: xn, tot, n: `Extended question ${xn}, ${tot} marks. ${x.ctx} ${x.parts.map((p, i) => `Part ${'abcdefgh'[i]}: ${p.q}`).join(' ')} Pause the video and write full answers, as you would in the exam.`, min: 9 + tot * 1.2 }));
           x.parts.forEach((p, i) => { const w = p.w ? [].concat(p.w) : [], a = [].concat(p.a); scenes.push(Object.assign({}, x, { ch: ci, phase: 1, xi: xn, tot, pi: i, part: Object.assign({}, p, { a, w }), n: `Part ${'abcdefgh'[i]}, ${p.m || 1} mark${(p.m || 1) > 1 ? 's' : ''}. ${a.join('. ')}. ${w.length ? 'Why: ' + w.join(' ') : ''}` })); });
         }
         else scenes.push(Object.assign({ ch: ci }, x));
       });
     });
     let at = 0;
-    scenes.forEach(s => { s.m0 = Math.round((s.min || 4.5) * 0.88 * 100) / 100; s.d = Math.max(s.m0, words(s.n) / 2.75 + 1.2); s.t0 = at; at += s.d; });
+    scenes.forEach(s => { s.m0 = Math.round((s.min || 4.5) * 0.88 * 100) / 100; s.d = Math.max(s.m0, words(s.n) / 3.05 + 0.8); s.t0 = at; at += s.d; });
     chapters.forEach(c => { c.t0 = scenes[c.at].t0; });
     return Object.assign({}, v, { scenes, chapters, dur: at });
   }
