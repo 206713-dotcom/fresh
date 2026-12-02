@@ -4638,14 +4638,14 @@
     if (!clip.__ecvResolved) {
       var indexFile = String(clip.file || "");
       var wavFile = /\.webm$/i.test(indexFile) ? indexFile.replace(/\.webm$/i, ".wav") : indexFile;
-      var preferred = /\.wav$/i.test(indexFile) ? indexFile.replace(/\.wav$/i, ".webm") : indexFile;
+      var preferred = indexFile.replace(/\.(wav|webm)$/i, ".mp3"); /* every clip is one .mp3 now */
       clip.__ecvResolved = {
         file: preferred,
         duration: clip.duration,
         scene_start: clip.scene_start,
         scene_end: clip.scene_end,
         words: clip.words,
-        __source: wavFile.replace(/\.wav$/i, ".mp3") /* fallback for browsers without Opus: same clip as MP3 */
+        __source: preferred
       };
     }
     return clip.__ecvResolved;

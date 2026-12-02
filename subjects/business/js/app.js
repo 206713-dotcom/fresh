@@ -21,7 +21,7 @@
     compare: './js/views/compare.js',
     'boss-battle': './js/views/boss.js?v=ecbizfix1', boss: './js/views/boss.js?v=ecbizfix1',
     mocks: './js/views/mocks.js?v=resume1', 'ai-marker': './js/views/ai-marker.js?v=fresh-8',
-    videos: './js/views/videos.js?v=48',
+    videos: './js/views/videos.js?v=49',
     misc: './js/views/misc.js?v=auditfix3', review: './js/views/misc.js?v=auditfix3',
     sections: './js/views/misc.js?v=auditfix3', 'chapter-sheets': './js/views/misc.js?v=auditfix3',
     archive: './js/views/misc.js?v=auditfix3', 'study-space': './js/views/misc.js?v=auditfix3',
