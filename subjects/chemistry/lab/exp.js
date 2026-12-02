@@ -157,7 +157,7 @@ function drawEq(){let s='';const fs=Math.max(11,13/view.s);
   tags.sort((a,b)=>a.x-b.x);const placed=[],H=fs+12;
   for(const g of tags){let guard=0;while(guard++<12&&placed.some(o=>Math.abs(o.x-g.x)<(o.w+g.w)/2+6&&Math.abs(o.y-g.y)<H+4))g.y-=H+6;placed.push(g);}
   for(const g of placed){s+=`<g class="eqlab">${g.y<g.top-30?`<path d="M${g.x},${g.y+6} L${g.x},${g.top-4}" class="eqlead"/>`:''}<rect x="${g.x-g.w/2}" y="${g.y-fs-6}" width="${g.w}" height="${H}" rx="${H/2}"/><text x="${g.x}" y="${g.y}" text-anchor="middle" style="font-size:${fs}px">${escS(g.t)}</text></g>`;}
-  gEq.innerHTML=s;}
+  if(gEq._s!==s){gEq.innerHTML=s;gEq._s=s;}}
 function potentialSide(vm,e,i){/* the + lead goes to the electrode with the higher potential */
   const els=items.filter(k=>k.type==='electrode'&&k.state.term==='V');if(els.length<2||!vm.state.pos)return i===0;return nameOf(e)===vm.state.pos&&els.indexOf(e)===els.findIndex(k=>nameOf(k)===vm.state.pos);}
 renderStage=(f=>function(){f.apply(this,arguments);try{drawEq();}catch(e){}})(renderStage);
@@ -165,7 +165,7 @@ function unclash(){const g=document.getElementById('lLabels');if(!g)return;const
   ts.forEach(t=>{let b;try{b=t.getBBox();}catch(e){return;}let dy=0,guard=0;
     while(guard++<6&&boxes.some(o=>b.x<o.x+o.width&&b.x+b.width>o.x&&b.y+dy<o.y+o.height&&b.y+dy+b.height>o.y))dy+=b.height*1.05;
     if(dy){t.setAttribute('y',+t.getAttribute('y')+dy);}boxes.push({x:b.x,y:b.y+dy,width:b.width,height:b.height});});}
-renderLabels=(f=>function(){f.apply(this,arguments);try{unclash();drawEq();}catch(e){}})(renderLabels);
+renderLabels=(f=>function(){f.apply(this,arguments);try{drawEq();}catch(e){}})(renderLabels);
 /* overlapping labels in a rack: only the newest shows above each tube, so stagger them */
 const st=document.createElement('style');st.textContent=`
 .g-liquid{opacity:1!important}

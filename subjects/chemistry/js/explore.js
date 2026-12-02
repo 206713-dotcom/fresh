@@ -35,10 +35,11 @@
     wrap.innerHTML = `<button type="button" class="xp-btn" aria-expanded="false" aria-controls="xp-panel">
         <span class="xp-orb" aria-hidden="true"><i></i><i></i><i></i><b></b></span><span class="xp-lbl">Explore</span><svg class="xp-car" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="xp-panel" id="xp-panel" role="menu" aria-label="Everything on Quilio">
-        <div class="xp-head"><div><span class="xp-k">Everything on Quilio</span><h3>Where do you want to go?</h3></div>
+        <button type="button" class="xp-x" aria-label="Close">×</button><div class="xp-head"><div><span class="xp-k">Everything on Quilio</span><h3>Where do you want to go?</h3></div>
           <div class="xp-stages">${STAGES.map(s => `<a role="menuitem" href="${s[1]}" style="--c:${s[2]};--i:${n++}">${s[0]}</a>`).join('')}</div></div>
         <div class="xp-grid">${GROUPS.map(g => `<section class="xp-col" style="--c:${g.c}"><h4 style="--i:${n++}">${g.t}</h4>${g.items.map(it => `<a role="menuitem" class="xp-it" href="${it[3] === 'tutor' ? '#' : it[3]}"${it[3] === 'tutor' ? ' data-xp="tutor"' : ''} style="--i:${n++}"><span class="xp-ic">${it[0]}</span><span class="xp-tx"><b>${it[1]}</b><small>${it[2]}</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>`).join('')}</section>`).join('')}</div>
       </div>`;
+    wrap.insertAdjacentHTML('beforeend', '<div class="xp-dim" aria-hidden="true"></div>');
     host.insertBefore(wrap, host.querySelector('a[href="#teach"]'));
     const btn = wrap.querySelector('.xp-btn'); let t = null;
     const set = on => { clearTimeout(t); wrap.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); };
@@ -46,6 +47,10 @@
     wrap.addEventListener('mouseenter', () => { if (hover.matches) set(true); });
     wrap.addEventListener('mouseleave', () => { if (hover.matches) t = setTimeout(() => set(false), 220); });
     btn.addEventListener('click', () => set(!wrap.classList.contains('is-open')));
+    wrap.querySelector('.xp-x').addEventListener('click', () => set(false));
+    wrap.querySelector('.xp-dim').addEventListener('click', () => set(false));
+    const lock = on => document.documentElement.classList.toggle('xp-on', on);
+    new MutationObserver(() => lock(wrap.classList.contains('is-open'))).observe(wrap, { attributes: true, attributeFilter: ['class'] });
     wrap.addEventListener('click', e => {
       const a = e.target.closest('a'); if (!a) return;
       if (a.dataset.xp === 'tutor') { e.preventDefault(); const f = document.querySelector('.lt2-fab'); if (f) f.click(); }

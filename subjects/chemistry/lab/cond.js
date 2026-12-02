@@ -293,7 +293,7 @@ register({id:'autoclave',name:'Autoclave (high-pressure reactor)',cat:'heat',tag
     for(const [x,y] of [[23.5,wy0-2.5],[w-23.5,wy0-2.5],[23.5,wy1+2.5],[w-23.5,wy1+2.5]])s+=`<circle cx="${x}" cy="${y}" r="1.6" style="fill:#dfe3e6;stroke:#4b535b;stroke-width:.5"/>`;
     s+=`<rect x="27" y="${wy0+1}" width="${w-54}" height="${wy1-wy0-2}" rx="4" style="fill:rgba(190,215,235,.14)"/><path d="M31,${wy0+5} L31,${wy1-6}" style="stroke:rgba(255,255,255,.7);stroke-width:2.2;stroke-linecap:round"/><path d="M36,${wy0+5} L36,${wy0+26}" style="stroke:rgba(255,255,255,.45);stroke-width:1.2;stroke-linecap:round"/>`;
     for(let i=0;i<3;i++)s+=`<rect x="7" y="${wy1+8+i*7}" width="${w-14}" height="5" rx="2.5" style="fill:${coil};stroke:#6f4126;stroke-width:.7"/>`;
-    if(glow>0)s+=`<rect x="4" y="${wy1+5}" width="${w-8}" height="25" rx="6" style="fill:rgba(255,110,30,${(0.15+0.45*glow).toFixed(2)});filter:blur(3px)"/>`;
+    if(glow>0)s+=`<rect x="4" y="${wy1+5}" width="${w-8}" height="25" rx="10" style="fill:rgba(255,110,30,${(0.12+0.35*glow).toFixed(2)})"/>`;
     s+=`<rect class="g-darkm" x="5" y="${top-9}" width="${w-10}" height="11" rx="2.5"/>`;
     for(let i=0;i<7;i++)s+=`<circle cx="${11+i*(w-22)/6}" cy="${top-3.5}" r="2.2" style="fill:#dfe3e6;stroke:#4b535b;stroke-width:.6"/>`;
     s+=`<rect class="g-metal" x="${cx-5}" y="31" width="10" height="5"/><rect class="g-metal" x="${cx+10}" y="27" width="16" height="4" rx="1"/><circle cx="${cx+27}" cy="29" r="3.2" style="fill:#c4473e;stroke:#7a2722;stroke-width:.6"/>`;

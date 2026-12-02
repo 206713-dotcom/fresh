@@ -1323,3 +1323,46 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); 
 @media (max-width: 620px) { .qpt-tab .qpt-lbl { display: none; } .qpt-tab { padding: 6px 5px; border-radius: 12px 0 0 12px; } }
 /* the homework report is screenshotted: floating buttons (Freshly, tutor, points, Periodic Table) step aside while it is on screen */
 html.hw-report-on #freshly-root, html.hw-report-on .lt2-fab, html.hw-report-on .gisp-floating, html.hw-report-on .qpt-tab { display: none !important; }
+
+
+/* ---------- Touch screens (iPad, phones): a tidier layout and lighter effects ---------- */
+.xp-x, .xp-dim { display: none; }
+@media (hover: none) and (pointer: coarse), (max-width: 620px) {
+  /* Explore opens as a sheet over a dimmed page, with a close button; nothing floats over it */
+  .xp-panel { position: fixed; top: 64px; left: 50%; right: auto; width: min(760px, calc(100vw - 24px)); max-height: calc(100dvh - 80px); overflow: auto; overscroll-behavior: contain;
+    transform: translate(-50%, -10px) scale(.98); -webkit-backdrop-filter: none; backdrop-filter: none; background: #f7faff; z-index: 1001; padding: 18px; border-radius: 22px; }
+  .xp.is-open .xp-panel { transform: translate(-50%, 0); }
+  .xp-dim { display: block; position: fixed; inset: 0; z-index: 1000; background: rgba(6, 22, 44, .42); opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s .2s; }
+  .xp.is-open .xp-dim { opacity: 1; visibility: visible; transition: opacity .2s; }
+  .xp-x { display: grid; place-items: center; position: sticky; top: 0; float: right; z-index: 2; width: 38px; height: 38px; margin: -6px -6px 0 8px; border: 0; border-radius: 50%; background: #e7eef8; color: #0f2440; font-size: 24px; line-height: 1; cursor: pointer; }
+  .xp-head { margin-bottom: 12px; } .xp-head h3 { font-size: 21px; }
+  .xp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  .xp-it { padding: 8px; min-height: 48px; } .xp-it svg { display: none; } .xp-it { grid-template-columns: 34px 1fr; }
+  .xp.is-open .xp-panel .xp-it, .xp.is-open .xp-panel h4, .xp.is-open .xp-stages a { animation-duration: .3s; animation-delay: calc(var(--i) * 12ms); }
+  html.xp-on #freshly-root, html.xp-on .lt2-fab, html.xp-on .gisp-floating, html.xp-on .qpt-tab, html.xp-on .scroll-cue { display: none !important; }
+  html.xp-on body { overflow: hidden; }
+
+  /* top row: Explore first, then the shortcuts; Developers moves to the end */
+  .start-top { gap: 8px 10px; } .start-top .dev-btn { order: 99; }
+  .start-top .lab-card { grid-template-columns: 46px minmax(0, 1fr); gap: 10px; padding: 10px 14px 10px 10px; border-radius: 16px; }
+  .start-top .lab-art svg { width: 46px; height: 46px; } .start-top .lab-sub { display: none; }
+
+  /* floating buttons: smaller, stacked on the right, no greeting bubble covering the page */
+  .fy-nudge { display: none !important; }
+  .scroll-cue { display: none !important; }
+  .lt2-fab { height: 52px !important; width: 52px; padding: 0 !important; justify-content: center; right: 14px !important; bottom: 70px !important; }
+  .lt2-fab span { display: none; } .lt2-fab::before, .lt2-fab::after { animation: none !important; }
+  .gisp-button.gisp-floating { transform: scale(.86); transform-origin: right bottom; }
+
+  /* lighter effects: blur behind moving content is the slowest thing to paint on iPad */
+  .start-top .tool.on-sky, .dev-btn, .lab-card, .qpt-tab { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .start-top .tool.on-sky { background: rgba(255, 255, 255, .78); }
+  .lab-card { background: rgba(255, 255, 255, .9); }
+  .xp-btn::before { filter: none; opacity: .35; }
+}
+@media (max-width: 620px) {
+  .xp-panel { top: 60px; padding: 14px; }
+  .xp-grid { grid-template-columns: minmax(0, 1fr); }
+  .xp-tx small { display: none; } .xp-it { min-height: 44px; padding: 6px 8px; } .xp-col h4 { margin-top: 4px; }
+  .xp-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; } .xp-col h4 { grid-column: 1 / -1; }
+}

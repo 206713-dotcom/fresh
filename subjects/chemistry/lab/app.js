@@ -130,13 +130,20 @@ function renderOverlay(){let s='';const it=sel();
   if(snapPreview){const m=snapPreview.m;
     if(m.type==='surface')s+=`<line class="snap-line" x1="${m.wx1}" y1="${m.wy}" x2="${m.wx2}" y2="${m.wy}"/>`;
     else s+=`<circle class="snap-dot" cx="${m.wx}" cy="${m.wy}" r="6"/>`;}
-  $('#lOver').innerHTML=s;}
+  const o=$('#lOver');if(o._s!==s){o.innerHTML=s;o._s=s;}}
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-function renderLabels(){if(!showLabels){$('#lLabels').innerHTML='';return;}let s='';const fs=Math.max(10,12/view.s).toFixed(1);
-  items.forEach(it=>{const {w,h}=dims(it),c=it.id===selId?' on':'';
-    if(!it.mount)s+=`<text class="lbl${c}" style="font-size:${fs}px" x="${it.x}" y="${it.y+fs*1.5}" text-anchor="middle">${esc(nameOf(it))}</text>`;
-    else if(mountOf(it)?.type!=='slot'||c)s+=`<text class="lbl${c}" style="font-size:${fs}px" x="${it.x+w/2+6}" y="${it.y-h/2+4}">${esc(nameOf(it))}</text>`;});
-  $('#lLabels').innerHTML=s;}
+/* label boxes are estimated from the text length, so placing them never forces a layout */
+let labelsHTML='';
+function renderLabels(){const g=$('#lLabels');if(!showLabels){if(labelsHTML){g.innerHTML='';labelsHTML='';}return;}const fs=+Math.max(10,12/view.s).toFixed(1),L=[];
+  items.forEach(it=>{const {w,h}=dims(it),c=it.id===selId?' on':'',t=nameOf(it);
+    if(!it.mount)L.push({c,t,x:it.x,y:it.y+fs*1.5,mid:1});
+    else if(mountOf(it)?.type!=='slot'||c)L.push({c,t,x:it.x+w/2+6,y:it.y-h/2+4,mid:0});});
+  const boxes=[];let s='';
+  for(const l of L){const bw=l.t.length*fs*0.56,bx=l.mid?l.x-bw/2:l.x,bh=fs*1.2;let y=l.y,guard=0;
+    while(guard++<6&&boxes.some(o=>bx<o.x+o.w&&bx+bw>o.x&&y-fs<o.y+o.h&&y-fs+bh>o.y))y+=bh*1.05;
+    boxes.push({x:bx,y:y-fs,w:bw,h:bh});
+    s+=`<text class="lbl${l.c}" style="font-size:${fs}px" x="${l.x}" y="${y.toFixed(1)}"${l.mid?' text-anchor="middle"':''}>${esc(l.t)}</text>`;}
+  if(s!==labelsHTML){g.innerHTML=s;labelsHTML=s;}}
 
 /* ===================== SHELF ===================== */
 function iconSVG(type,it){const d=REG[type],fake=it||{id:'icon',type,variant:null,state:JSON.parse(JSON.stringify(d.defaults||{}))};
