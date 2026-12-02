@@ -26,7 +26,7 @@
     return new Promise((ok, no) => {
       (waiting[id] = waiting[id] || []).push(ok);
       if (document.querySelector(`script[data-vl="${id}"]`)) return;
-      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 31}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 32}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
   const words = s => String(s).split(/\s+/).filter(Boolean).length;
@@ -234,12 +234,39 @@
   let stopActive = null;
   function player(root, v, id) {
     const S = v.scenes, KEY = 'qvl.pos.' + id;
-    root.innerHTML = `<div class="vl-player film"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="vl-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div></div>
+    root.innerHTML = `<div class="vl-player film"><div class="film-stage"><canvas width="${W}" height="${H}" role="img" aria-label="Video lesson: ${esc(v.title)}"></canvas><button type="button" class="film-big" aria-label="Play the video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="vl-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div></div><div class="vl-cap" aria-hidden="true"><span></span></div>
       <div class="vl-bar"><div class="vl-track"><i class="vl-fill"></i>${v.chapters.map(c => `<b style="left:${c.t0 / v.dur * 100}%"></b>`).join('')}</div><input type="range" min="0" max="${v.dur}" step="0.1" value="0" aria-label="Position in the video"></div>
-      <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip film-rate">1×</button><button type="button" class="chip vl-voice" aria-pressed="true" hidden>Voice: on</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div></div>`;
+      <div class="film-ctl"><button type="button" class="film-pp" aria-label="Play">▶</button><button type="button" class="chip vl-sk" data-sk="-1" aria-label="Previous scene">⏮</button><button type="button" class="chip vl-sk" data-sk="1" aria-label="Next scene">⏭</button><span class="film-time">0:00 / ${mmss(v.dur)}</span><span class="vl-sp"></span><button type="button" class="chip film-rate">1×</button><button type="button" class="chip vl-cc" aria-pressed="true" title="Captions">CC</button><button type="button" class="chip vl-voice" aria-pressed="true" hidden>Voice: on</button><button type="button" class="chip vl-fs" aria-label="Full screen">⛶</button></div></div>`;
     const c = root.querySelector('canvas'), g = c.getContext('2d'), big = root.querySelector('.film-big'), pp = root.querySelector('.film-pp'), bar = root.querySelector('input[type=range]'), fill = root.querySelector('.vl-fill'), time = root.querySelector('.film-time'), rateB = root.querySelector('.film-rate'), voiceB = root.querySelector('.vl-voice');
     let T = Math.min(store.get(KEY, 0), v.dur - 1), playing = false, last = 0, raf = 0, dead = false, rate = 1, voice = null, speaking = false, spoken = -1, token = 0, spokeAt = 0, narr = store.get('qvl.voice', true), saveAt = 0;
     const flashEl = root.querySelector('.vl-flash');
+    // captions: one short phrase at a time, timed across the spoken part of each scene
+    const capEl = root.querySelector('.vl-cap'), capTx = capEl.firstChild, ccB = root.querySelector('.vl-cc');
+    let cc = store.get('qvl.cc', true), capNow = null;
+    const capOf = sc => {
+      if (sc._cap) return sc._cap;
+      const raw = String(sc.n || '').replace(/\s+/g, ' ').trim(), out = [];
+      (raw.match(/[^.!?]+[.!?]*/g) || []).forEach(sen => {
+        sen = sen.trim(); if (!sen) return;
+        const w = sen.split(' ');
+        if (w.length <= 13) { out.push(sen); return; }
+        let cur = [];
+        w.forEach((x, j) => { cur.push(x); const left = w.length - j - 1; if ((cur.length >= 8 && /[,;:]$/.test(x) && left > 3) || cur.length >= 12 && left > 3) { out.push(cur.join(' ')); cur = []; } });
+        if (cur.length) out.push(cur.join(' '));
+      });
+      const words = raw ? raw.split(' ').length : 0, speak = Math.max(0.5, /^(q|calc|xq)$/.test(sc.k) ? Math.min(sc.d - 0.15, words / 3.15 + 0.2) : Math.min(sc.d - 0.3, words / 2.9 + 0.3));
+      const tot = out.reduce((a, x) => a + x.length + 12, 0) || 1; let acc = 0.08;
+      sc._cap = out.map(x => { const st = acc; acc += (x.length + 12) / tot * (speak - 0.08); return [st, acc, x]; });
+      sc._capEnd = speak + 1.2; return sc._cap;
+    };
+    const caption = (sc, t) => {
+      let txt = '';
+      if (cc) { const L = capOf(sc); if (t <= sc._capEnd) { for (const q of L) { if (t >= q[0]) txt = q[2]; else break; } } }
+      if (txt !== capNow) { capNow = txt; capTx.textContent = txt; capEl.classList.toggle('on', !!txt); }
+    };
+    const setCC = () => { ccB.setAttribute('aria-pressed', cc); ccB.classList.toggle('off', !cc); capEl.hidden = !cc; };
+    setCC();
+    ccB.addEventListener('click', () => { cc = !cc; store.set('qvl.cc', cc); setCC(); capNow = null; draw(); });
     // a quick play / pause icon in the middle of the picture, like any video player
     const flash = on => { if (!flashEl) return; flashEl.firstChild.innerHTML = on ? '<path d="M8 5v14l11-7z" fill="currentColor"/>' : '<path d="M6 5h4v14H6zM14 5h4v14h-4z" fill="currentColor"/>'; flashEl.classList.remove('on'); void flashEl.offsetWidth; flashEl.classList.add('on'); };
     let au = null, kickAt = 0;
@@ -261,6 +288,7 @@
       g.save(); try { (DRAW[s.k] || DRAW.pts)(g, s, u, t, T, v); } catch (e) { } g.restore();
       const fade = Math.min(1, t / 0.3, (s.d - t) / 0.25 + 0.001); if (fade < 1) { g.fillStyle = `rgba(9,30,58,${(1 - cl(fade)) * 0.8})`; g.fillRect(0, 0, W, H); }
       text(g, `${v.chapters[s.ch].t}`, 22, H - 34, { px: 14, col: 'rgba(234,242,255,.5)', wt: 500 });
+      caption(s, t);
       if (s.ch !== lastCh) { lastCh = s.ch; onChap(); }
       bar.value = T; fill.style.width = (T / v.dur * 100) + '%'; time.textContent = `${mmss(T)} / ${mmss(v.dur)}`;
     }

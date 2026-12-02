@@ -1324,6 +1324,7 @@ kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); 
 /* the homework report is screenshotted: floating buttons (Freshly, tutor, points, Periodic Table) step aside while it is on screen */
 html.hw-report-on #freshly-root, html.hw-report-on .lt2-fab, html.hw-report-on .gisp-floating, html.hw-report-on .qpt-tab { display: none !important; }
 
+<<<<<<< Updated upstream
 
 /* ---------- Touch screens (iPad, phones): a tidier layout and lighter effects ---------- */
 .xp-x, .xp-dim { display: none; }
@@ -1366,3 +1367,13 @@ html.hw-report-on #freshly-root, html.hw-report-on .lt2-fab, html.hw-report-on .
   .xp-tx small { display: none; } .xp-it { min-height: 44px; padding: 6px 8px; } .xp-col h4 { margin-top: 4px; }
   .xp-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; } .xp-col h4 { grid-column: 1 / -1; }
 }
+=======
+/* video-lesson captions: one short phrase at a time, under the picture */
+.vl-cap { min-height: 3.4em; display: flex; align-items: center; justify-content: center; padding: .55em 1.2em; background: #06152b; color: #f2f6ff; text-align: center; font-size: 17px; line-height: 1.45; border-top: 1px solid rgba(160, 190, 230, .12); }
+.vl-cap span { max-width: 46em; opacity: 0; transition: opacity .18s; }
+.vl-cap.on span { opacity: 1; }
+.vl-cap[hidden] { display: none; }
+.vl-cc.off { opacity: .55; text-decoration: line-through; }
+.vl-player:fullscreen .vl-cap { font-size: 22px; }
+@media (max-width: 640px) { .vl-cap { font-size: 14px; min-height: 3.2em; padding: .45em .8em; } }
+>>>>>>> Stashed changes
