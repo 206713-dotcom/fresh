@@ -3,6 +3,7 @@ import {PAPER2} from './content-p2.js';
 import {TOOLS, mountTool} from './tools.js';
 import {buildTerms, termsPage, mountTerms} from './terms.js';
 import {mountFx} from './fx.js';
+import {revisePage, mountRevise, dueCount} from './revise.js';
 
 const TOPICS = [...PAPER1, ...PAPER2];
 const SUBJECT = 'Computer Science';
@@ -70,6 +71,7 @@ function parse() {
     const sub = t.subtopics.find(s => s.id === parts[3])?.id || (tab === 'practice' ? 'all' : t.subtopics[0].id);
     return {page: 'topic', topic: t.id, tab, sub};
   }
+  if (parts[0] === 'revise') return {page: 'revise'};
   if (parts[0] === 'terms') return {page: 'terms', view: parts[1] || 'topic', f: parts[2] || ''};
   if (parts[0] === 'tools') return {page: 'tools', tool: TOOLS.find(x => x.id === parts[1])?.id || TOOLS[0].id};
   return {page: 'home'};
@@ -88,6 +90,7 @@ function shell(body) {
     <aside class="side" aria-label="Topics">
       <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">0478</span><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
       <a class="side-link ${route.page === 'home' ? 'on' : ''}" href="#/"><span class="side-num">⌂</span><span class="side-text">Overview</span></a>
+      <a class="side-link side-rv ${route.page === 'revise' ? 'on' : ''}" href="${href('revise')}"><span class="side-num">⚡</span><span class="side-text">Revision</span>${(n => n ? `<span class="side-badge due">${n} due</span>` : '')(dueCount(TOPICS))}</a>
       <a class="side-link side-kt ${route.page === 'terms' ? 'on' : ''}" href="${href('terms')}"><span class="side-num">{}</span><span class="side-text">Key terms</span><span class="side-badge">${buildTerms(TOPICS).length}</span></a>
       <p class="side-head">Paper 1 · Computer systems</p>${nav(1)}
       <p class="side-head">Paper 2 · Algorithms & programming</p>${nav(2)}
@@ -125,8 +128,8 @@ function home() {
       <p class="lead">Every syllabus point broken into clear notes, fully worked examples, exam-style questions with explanations, mark-scheme practice and hands-on tools.</p>
       <div class="hero-actions">
         ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start with Topic 1 →</a>`}
+        <a class="btn btn-rv" href="${href('revise')}">⚡ Revise with flashcards</a>
         <a class="btn btn-kt" href="${href('terms')}"><span aria-hidden="true">{ }</span> ${buildTerms(TOPICS).length} key terms</a>
-        <a class="btn btn-ghost" href="${href('tools')}">Try the tools</a>
       </div>
     </div>
     <div class="hero-stats">
@@ -292,15 +295,16 @@ function toolsPage() {
 function render(focus = false) {
   route = parse();
   shell.enter = focus;
-  const body = route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : home();
+  const body = route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : home();
   app.innerHTML = shell(body);
   if (route.page === 'terms') mountTerms(app, () => render());
+  if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
   mountFx(app, focus);
   if (route.page === 'tools') mountTool(route.tool, document.getElementById('tool-root'));
   // on narrow screens the sidebar is a horizontal strip: keep the current item visible
   const active = app.querySelector('.side-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
-  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Tools · ' : route.page === 'terms' ? 'Key terms · ' : '') + 'IGCSE Computer Science | Fresh';
+  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Tools · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : '') + 'IGCSE Computer Science | Fresh';
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
 window.addEventListener('hashchange', () => render(true));
