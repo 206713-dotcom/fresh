@@ -86,10 +86,10 @@ const EconTools = (() => {
 
   const revisionFiles = [
     'study-improvements.js?v=native-tools-1',
-    'study-tools.js?v=mock-load-1',
+    'study-tools.js?v=mock-review-1',
     'mock-workspace.js?v=full-extracts-1',
     'mock-corrections.js?v=verified-model-answer-1',
-    'revision-lab.js?v=mock-load-1',
+    'revision-lab.js?v=mock-review-1',
     'progress.js?v=study-improvements'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];
@@ -124,7 +124,7 @@ const EconTools = (() => {
       needsMockBanks ? loadMockBanks() : null,
       needsPracticeBank ? loadQuestions() : null
     ]);
-    if (usesMarker.has(page)) await loadEconomicsMarker();
+    if (usesMarker.has(page) && page !== 'revision-test') await loadEconomicsMarker();
     if (['progress', 'progress-weak-topics', 'revision-checklist'].includes(page)) {
       await load('progress-export.js?v=1', 'module');
       if (page !== 'revision-checklist') await load('progress-backup.js?v=native-tools-1', 'module');
@@ -132,6 +132,15 @@ const EconTools = (() => {
     if (!host.isConnected) return;
     session = { host, page, id, loadQuestions };
     renderMounted();
+    if (page === 'revision-test' && lastTest?.finished && typeof ecbizMarking === 'undefined') {
+      void loadEconomicsMarker().then(() => {
+        const current = revisionState('test', null);
+        if (session.host === host && host.isConnected && current?.finished &&
+            current.attemptId === lastTest.attemptId && !pendingRevisionTests.has(current.attemptId)) {
+          renderMounted(false);
+        }
+      }).catch(error => console.warn('Economics mock feedback renderer unavailable', error));
+    }
     if (page === 'progress-weak-topics') {
       const weak = host.querySelector('#progress-weak-topics');
       weak?.focus({ preventScroll: true });

@@ -309,7 +309,7 @@
   }
 
   function writtenDone(q, r) { if (r && r.score > 0) points(5, 'Written answer marked', 'econ-written:' + q.id); }
-  function vPractice([preset, value] = []) {
+  function vPractice([preset, value, markType, missedId] = []) {
     document.title = 'Exam practice · EcBiz Economics';
     const P = Object.assign({ mode: 'w', c: 0, topic: '', marks: 0 }, store.get('econ.pr', {}));
     let selectedId = preset === 'question' ? value : '';
@@ -321,9 +321,32 @@
       <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-test">Mock exams ${ARROW}</a></div></div>`;
     $('#prAi').innerHTML = EconPractice.panelHtml(); cleanups.push(EconPractice.mountPanel($('#prAi')));
     const questionList = $('#prList');
-    loadQuestions().then(Q => {
+    function openBank() {
+      questionList.innerHTML = '<p class="def-wait" role="status">Loading the question bank…</p>';
+      loadQuestions().then(drawBank).catch(() => {
+        if (!questionList.isConnected) return;
+        questionList.innerHTML = '<p role="alert">The question bank did not load.</p><button class="btn small" type="button">Try again</button>';
+        questionList.querySelector('button').onclick = openBank;
+      });
+    }
+    function drawBank(Q) {
       if (!questionList.isConnected) return;
       const W = WRITTEN(Q), M = MCQ(Q); let list = [], page = 0;
+      if (preset === 'mock-next') {
+        const saved = EconPractice.saved();
+        const attempt = store.get('ecbiz-revision-test', null);
+        const used = new Set([missedId, ...(attempt?.ids ?? [])]);
+        const candidates = (markType === '1' ? M : W).filter(q => q.topic === value && !used.has(q.id));
+        const alternatives = (markType === '1' ? W : M).filter(q => q.topic === value && !used.has(q.id));
+        const sameMarks = candidates.filter(q => q.marks === Number(markType));
+        const pick = [sameMarks, candidates, alternatives].flatMap(pool =>
+          [pool.find(q => !saved[q.id]?.answer), pool[0]]).find(Boolean);
+        if (!pick) {
+          questionList.innerHTML = '<p role="status">No other question is available for this topic.</p>';
+          return;
+        }
+        selectedId = pick.id;
+      }
       const match = selectedId ? Q.find(q => q.id === selectedId)
         : ['topic', 'followup'].includes(preset) ? Q.find(q => q.topic === value) : null;
       if (match) Object.assign(P, { c: match.c, topic: match.topic, marks: 0 });
@@ -360,7 +383,8 @@
       EconPractice.wire($('#prList'), qid => W.find(x => x.id === qid), writtenDone);
       $('#prList').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = M.find(x => x.id === qEl.dataset.qid); if (q) answer(qEl, q, +o.dataset.o); });
       draw();
-    }).catch(() => { questionList.innerHTML = '<p class="def-wait">The question bank did not load. Check your connection.</p>'; });
+    }
+    openBank();
   }
 
   /* ---------- revision tools ---------- */

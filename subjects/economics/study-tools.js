@@ -3,16 +3,15 @@
 const studyTopicName = code => officialSyllabusChapters.flatMap(chapter=>chapter.topics).find(topic=>topic.code===code)?.title || code;
 
 function mockRows(state) {
-  if (state.mode === 'p1') {
-    return state.ids.flatMap(id => {
-      const q = revisionQuestion(id);
-      return q ? [{topic:q.topic, max:1, score:Number(state.answers[id] === String(q.answer))}] : [];
-    });
-  }
-  return revisionWrittenItems(state).map(({key,marks,topic}) => {
-    const submitted = hasMockResponse(state,key);
-    return {topic,max:marks,score:state.grades?.[key]?.score ?? (submitted ? null : 0)};
+  const choices = state.ids.flatMap(id => {
+    const q = revisionQuestion(id);
+    return q?.options ? [{key:id, topic:q.topic, max:1, score:Number(state.answers[id] === String(q.answer))}] : [];
   });
+  const written = revisionWrittenItems(state).map(({key,marks,topic}) => {
+    const submitted = hasMockResponse(state,key);
+    return {key, topic, max:marks, score:state.grades?.[key]?.score ?? (submitted ? null : 0)};
+  });
+  return [...choices, ...written];
 }
 
 function mockSummary(state) {
@@ -20,6 +19,7 @@ function mockSummary(state) {
   const topics = {}, markTypes = {};
   for (const row of rows) {
     for (const [key, group] of [[row.topic,topics],[row.max,markTypes]]) {
+      if (key == null) continue;
       const item = group[key] ??= {earned:0,max:0,pending:0};
       if (row.score === null) item.pending += row.max;
       else { item.earned += row.score; item.max += row.max; }
@@ -75,19 +75,47 @@ function followUpQuestions(topic, attempts) {
   return distinctQuestionPatterns(items, item => item.q).slice(0,5);
 }
 
-function mockFollowUp(topics) {
-  const targets = Object.entries(topics).filter(([,row]) => row.max > row.earned)
-    .sort((a,b) => (b[1].max-b[1].earned)-(a[1].max-a[1].earned)).slice(0,2);
-  if (!targets.length) return '';
-  return '<section class="panel mock-follow-up"><h2>What to revise next</h2><ul>'+targets.map(([code,row]) => {
-    const title = studyTopicName(code);
-    const lesson = syllabusTopicLessons(code)[0];
-    const practice = typeof questions === 'undefined' || questions.some(q => q.topic === code && q.options);
-    return '<li><div><strong>'+escapeHtml(title)+'</strong><p>'+row.earned+' of '+row.max+' marks earned'+
-      (row.pending ? ' so far' : '')+'</p></div><div class="row">'+
-      link(lesson ? 'Review lesson' : 'Review topic', lesson ? '#lesson/'+lesson.id : '#revision-topics/'+code)+
-      (practice ? link('Follow-up questions','#practice/followup/'+code,'button primary') : '')+'</div></li>';
-  }).join('')+'</ul></section>';
+function mockFollowUp(summary, state) {
+  const topic = Object.entries(summary.topics).filter(([, row]) => row.max > row.earned)
+    .sort(([, a], [, b]) => (b.max - b.earned) - (a.max - a.earned))[0];
+  const panel = body => '<section class="panel mock-follow-up"><h2>What to revise next</h2>' + body + '</section>';
+  if (!topic) {
+    if (summary.pending) return panel('<p>Finish marking to see what to practise next.</p>');
+    return summary.max && summary.score === summary.max
+      ? panel('<p>Full marks. Try another timed paper to check that you can repeat this on new questions.</p>' +
+        link('Choose a past paper', '#revision-papers', 'button primary')) : '';
+  }
+
+  const [code, row] = topic;
+  const missed = state
+    ? mockRows(state).filter(item => item.topic === code && item.score !== null && item.score < item.max)
+    : (summary.corrections ?? []).flatMap(item => {
+      const q = mockQuestionDetails(summary, item.key);
+      return q?.topic === code && item.score !== null && item.score < q.marks
+        ? [{key:item.key, max:q.marks, score:item.score}] : [];
+    });
+  const focus = missed.sort((a, b) => (b.max - b.score) - (a.max - a.score))[0];
+  const question = focus && (summary.mode === 'custom' ? revisionQuestion(focus.key) : mockQuestionDetails(summary, focus.key));
+  const markType = question?.options || focus?.max === 1 || (!focus && summary.mode === 'p1') ? 1 : focus?.max ?? 4;
+  const advice = {
+    1: 'Before choosing an option, explain why one of the other options is wrong.',
+    2: 'Check the command word. For a definition, include both required ideas. For a calculation, show the working.',
+    4: 'Give two distinct points and explain the effect of each one.',
+    6: 'Develop each point by explaining what changes, why it changes and what happens next.',
+    8: 'Develop an argument on each side and use the evidence to justify your conclusion.'
+  };
+  const grade = focus && state?.grades?.[focus.key];
+  const action = grade?.nextStep?.trim() || (question?.diagram
+    ? 'Label both axes and the original curves, then check which curve shifts and show the new equilibrium.'
+    : advice[markType] ?? advice[4]);
+  const lesson = syllabusTopicLessons(code)[0];
+  const practice = '#practice/mock-next/' + encodeURIComponent(code) + '/' + markType +
+    (focus ? '/' + encodeURIComponent(question?.id ?? focus.key) : '');
+  const lost = row.max - row.earned;
+  return panel('<p><strong>' + escapeHtml(studyTopicName(code)) + '</strong> · ' + lost + ' ' +
+    (lost === 1 ? 'mark' : 'marks') + ' lost' + (summary.pending ? ' so far' : '') + '</p><p>' +
+    escapeHtml(action) + '</p><div class="row">' + link('Try a similar question', practice, 'button primary') +
+    (lesson ? link('Review the lesson', '#lesson/' + lesson.id, 'text-link') : '') + '</div>');
 }
 
 function mockHistoryView() {
@@ -101,7 +129,7 @@ function mockHistoryView() {
       const summary = item.max===item.pending ? 'Awaiting marks' : item.score+'/'+(item.max-item.pending)+(item.pending?' marked so far':'');
       return '<details class="panel mock-history-entry"><summary><strong>'+revisionMockLabel(item.mode,item.paper)+'</strong> · '+
         escapeHtml(date)+' · '+summary+(item.pending?' · '+item.pending+' marks pending':'')+
-        '</summary>'+mockFollowUp(item.topics)+'<h2>Marks by topic</h2><ul>'+topicRows.map(([code,row])=>'<li>'+escapeHtml(studyTopicName(code))+' · '+score(row)+' '+
+        '</summary>'+mockFollowUp(item)+'<h2>Marks by topic</h2><ul>'+topicRows.map(([code,row])=>'<li>'+escapeHtml(studyTopicName(code))+' · '+score(row)+' '+
           link('Practise this topic','#practice/topic/'+code,'text-link')+'</li>').join('')+
         '</ul><h2>Marks by question type</h2><ul>'+types.map(([type,row])=>'<li>'+type+'-mark questions · '+score(row)+'</li>').join('')+'</ul>'+link('Open corrections',mockCorrectionHref(item),'text-link')+'</details>';
     }).join('') : '<p class="panel">Finished Paper 1 and Paper 2 mocks will appear here.</p>')+
