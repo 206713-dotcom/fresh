@@ -188,7 +188,7 @@
 
   function sectionHtml(group) {
     var items = FORMULAS.filter(function (f) { return f.group === group.id; });
-    return '<section class="bf-group" data-bf-section="' + esc(group.id) + '">' +
+    return '<section class="bf-group" data-bf-section="' + esc(group.id) + '" data-count="' + items.length + '">' +
       '<h2 class="bf-group-head">' + esc(group.title) + '<span class="bf-group-n">' + items.length + '</span></h2>' +
       '<div class="bf-grid">' + items.map(cardHtml).join('') + '</div>' +
       '</section>';
@@ -238,7 +238,14 @@
 
       sections.forEach(function (section) {
         var id = section.getAttribute('data-bf-section');
-        section.hidden = !matches.some(function (f) { return f.group === id; });
+        var inGroup = 0;
+        matches.forEach(function (f) { if (f.group === id) inGroup += 1; });
+        section.hidden = !inGroup;
+        /* The badge counts what is on screen: the whole group when the query is
+           empty, only the matches while filtering, so "Business finance 7" never
+           sits above two cards. */
+        var badge = section.querySelector('.bf-group-n');
+        if (badge) badge.textContent = String(q ? inGroup : Number(section.getAttribute('data-count')) || inGroup);
       });
 
       if (!q) {

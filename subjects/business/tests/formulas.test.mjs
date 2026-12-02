@@ -154,6 +154,11 @@ test('search filters cards, groups and the count line without timers', { skip },
   for (const id of ['production', 'finance']) {
     assert.equal(sectionById(id).hidden, false, `${id} group stays visible while it has matches`);
   }
+  /* The badge counts what is on screen, not the whole group. */
+  assert.equal(sectionById('production').querySelector('.bf-group-n').textContent, '1',
+    'Production badge counts the one matching card');
+  assert.equal(sectionById('finance').querySelector('.bf-group-n').textContent, '2',
+    'Business finance badge counts its two margin cards');
 
   type(host, 'production');
   assert.equal(visible(host).length, 7, 'group title "Production" matches its 7 formulas');
@@ -164,6 +169,8 @@ test('search filters cards, groups and the count line without timers', { skip },
   type(host, '');
   assert.equal(visible(host).length, 17, 'clearing the query restores all 17');
   assert.equal(count(host), '17 formulas');
+  assert.deepEqual(host.querySelectorAll('.bf-group-n').map(e => e.textContent), ['1', '7', '7', '2'],
+    'clearing the query restores the full group badges');
 
   type(host, 'zzzz');
   assert.equal(visible(host).length, 0, 'no cards for a nonsense query');
@@ -204,7 +211,7 @@ test('Explore Formulas tile sends learn to #tool/formulas, workspace to sheets',
 /* ---------- 6. Wiring: index.html + tools.js + app.js ---------- */
 test('learn/index.html loads formulas.js/css and a fresh features.js', () => {
   const html = readFileSync(INDEX, 'utf8');
-  assert.match(html, /site\/formulas\.js\?v=1/, 'formulas.js is loaded, versioned');
+  assert.match(html, /site\/formulas\.js\?v=2/, 'formulas.js is loaded, versioned');
   assert.match(html, /site\/formulas\.css\?v=1/, 'formulas.css is loaded, versioned');
   assert.doesNotMatch(html, /features\.js\?v=biz-explore1/, 'features.js is version-bumped');
   assert.match(html, /features\.js\?v=[\w.-]+/, 'features.js still has a version tag');
