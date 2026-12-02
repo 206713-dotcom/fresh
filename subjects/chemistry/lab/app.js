@@ -389,7 +389,7 @@ function buildExample(){items=[];nextId=1;selId=null;
   add('balance',1000,null);add('basin',1000,FLOOR-54);add('spatula',1135,null);add('washbottle',1245,null);layout();}
 
 /* ===================== BOOT ===================== */
-window.Lab={register,REG,get items(){return items},add:addItem,select:id=>{selId=id;renderAll();},render:renderAll,on,commit,layout,
+window.Lab={register,REG,get items(){return items},get selected(){return sel()},add:addItem,select:id=>{selId=id;renderAll();},render:renderAll,on,commit,layout,
   setFill(id,frac,color){const it=byId(id);if(!it)return;it.fill=frac;if(color)it.liquidColor=color;commit();renderStage();}};
 function start(data){
   try{const l=localStorage.getItem(KEY+'.labels');if(l!==null)showLabels=l==='1';}catch(e){}

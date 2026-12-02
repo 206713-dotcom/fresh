@@ -232,10 +232,43 @@ function heatCap(it){let c=0;(it.contents||[]).forEach(e=>{const C=CHEM[e.c];if(
   return Math.max(3,c+m*mat*(it.type==='polycup'?0.3:1));}
 function addHeat(it,J){if(!J)return;it.state.temp=(it.state.temp??RT)+J/heatCap(it);}
 /* boiling: the lowest boiling point of the liquids present (water 100 °C) */
-function boilInfo(it){const A=analyse(it);if(A.V<=0)return null;let best=null;
-  (it.contents||[]).forEach(e=>{const C=CHEM[e.c];if(!C||!(e.a>0))return;let bp=null,share=e.a/A.V;
-    if(C.st==='l')bp=C.bp??100;else if(C.st==='aq')bp=e.c==='h2so4conc'?330:100;if(bp==null||share<0.02)return;if(!best||bp<best.bp)best={bp,e,C};});
+/* ---------- phases: b.p. moves with pressure (Clausius–Clapeyron), critical points, freezing, melting, condensing gases ---------- */
+const R_=8.314;
+const PHZ={water:{mp:0,dHv:40660,Tc:374,Pc:218},ethanol:{mp:-114,dHv:38600,Tc:241,Pc:61},methanol:{mp:-98,dHv:35300,Tc:240,Pc:80},propanone:{mp:-95,dHv:31300,Tc:235,Pc:47},
+  hexane:{mp:-95,dHv:28900,Tc:235,Pc:30},hexene:{mp:-140},cyclohexane:{mp:6.5,dHv:30000,Tc:280,Pc:40},cyclohexene:{mp:-104},benzene:{mp:5.5,dHv:30700,Tc:289,Pc:48},
+  ethylethanoate:{mp:-84,Tc:250,Pc:38},propan1ol:{mp:-126},propan2ol:{mp:-89},butan1ol:{mp:-89},ethanal:{mp:-123},propanal:{mp:-81},bromobutane:{mp:-112},chlorobutane:{mp:-123},
+  iodobutane:{mp:-103},bromomeprop:{mp:-16},ethcl:{mp:-139},glycerol:{mp:18},nitrobenzene:{mp:6},phenylamine:{mp:-6},paraffin:{mp:-20},vegoil:{mp:-10},h2so4conc:{mp:10,dHv:50000},
+  /* gases: normal b.p., critical point (°C, atm); co2 has a triple point at 5.1 atm, so below that it deposits as solid dry ice */
+  steam:{bp:100,dHv:40660,Tc:374,Pc:218,liq:'water'},nh3:{bp:-33,mp:-78,Tc:132,Pc:111},cl2:{bp:-34,mp:-101,Tc:144,Pc:76},so2:{bp:-10,mp:-72,Tc:157,Pc:78},no2:{bp:21,mp:-11,Tc:158,Pc:100},
+  co2:{bp:-78.5,mp:-56.6,Tc:31,Pc:73,trip:5.1},o2:{bp:-183,mp:-218,Tc:-118,Pc:50},n2:{bp:-196,mp:-210,Tc:-147,Pc:34},h2:{bp:-253,mp:-259,Tc:-240,Pc:13},ch4:{bp:-162,mp:-182,Tc:-82,Pc:46},
+  c2h4:{bp:-104,mp:-169,Tc:9,Pc:50},c2h6:{bp:-89,mp:-183,Tc:32,Pc:48},hclg:{bp:-85,mp:-114,Tc:51,Pc:82},h2s:{bp:-60,mp:-86,Tc:100,Pc:89},br2g:{bp:59,mp:-7,Tc:315,Pc:102},
+  i2g:{bp:184,mp:114,Tc:546,Pc:115},co:{bp:-191,mp:-205,Tc:-140,Pc:35},no:{bp:-152,mp:-164,Tc:-93,Pc:64},ch3cl:{bp:-24,mp:-98,Tc:143,Pc:66},so3:{bp:45,mp:17,Tc:218,Pc:81},alkeneg:{bp:-48,mp:-185,Tc:92,Pc:45}};
+/* melting points of solids (°C); sub = sublimes instead of melting at 1 atm */
+const SMP={sulfur:[115,'an amber liquid'],na:[98,'a shiny silver liquid'],k:[63,'a silvery liquid'],li:[181,'a silvery liquid'],ca:[842],mg:[650,'a glowing liquid metal'],al:[660,'liquid aluminium'],
+  zn:[420,'liquid zinc'],cu:[1085,'glowing liquid copper'],fe:[1538,'white-hot liquid iron'],ni:[1455],pt:[1768],sr:[777],ba:[727],naphthalene:[80,'a clear liquid'],urea:[133,'a clear liquid'],
+  glucose:[146,'a sticky syrup'],sucrose:[186,'a brown caramel (it starts to decompose)'],pbbr2:[373,'a liquid that conducts electricity'],nacls:[801,'a clear liquid that conducts'],
+  kno3s:[334,'a clear liquid'],nano3s:[308,'a clear liquid'],naohs:[318,'a clear liquid'],kohs:[360,'a clear liquid'],nh4no3:[170,'a liquid (careful: it can decompose explosively)'],
+  agno3s:[212],pbno3s:[470],kis:[681],nabrs:[747],nais:[661],cacl2s:[772],na2co3s:[851],kclo3:[356,'a liquid that releases oxygen'],thios:[48,'a liquid in its own water of crystallisation'],
+  sio2:[1710,'a viscous glass'],al2o3:[2072],cuo:[1326],fe2o3:[1565],zno:[1975],v2o5:[690],mgo:[2852],cao:[2613],carbon:[3600],benzoic:[122,'a clear liquid'],benzoicimp:[114,'a clear liquid'],aspirin:[136,'a clear liquid']};
+function phOf(id){const C=CHEM[id]||{},p=PHZ[id]||{},aq=C.st==='aq';const bp=p.bp??(aq?(id==='h2so4conc'?330:100):(C.bp??100)),Tb=bp+273.15;
+  return {bp,mp:p.mp??(aq?0:-90),dHv:p.dHv??(aq?40660:88*Tb),Tc:p.Tc??(aq?374:Math.min(1.45*Tb-273.15,bp+380)),Pc:p.Pc??(aq?218:40),trip:p.trip};}
+/* boiling point at pressure P (atm); null above the critical pressure (no boiling: one supercritical phase) */
+function bpAt(id,P){const q=phOf(id);if(P>=q.Pc)return null;const T=1/(1/(q.bp+273.15)-R_*Math.log(Math.max(1e-3,P))/q.dHv)-273.15;return Math.min(T,q.Tc);}
+function vpAt(id,T){const q=phOf(id);return Math.exp(-q.dHv/R_*(1/(Math.max(1,T+273.15))-1/(q.bp+273.15)));}
+const pOf=it=>it.state.cond?.on?it.state.cond.P:1;
+const fmtA=p=>p>=100?Math.round(p)+' atm':p>=10?(+p.toFixed(0))+' atm':p>=1?(+p.toFixed(1))+' atm':(+p.toFixed(2))+' atm';
+function boilInfo(it){const A=analyse(it);if(A.V<=0)return null;let best=null;const P=pOf(it);
+  (it.contents||[]).forEach(e=>{const C=CHEM[e.c];if(!C||!(e.a>0))return;if(C.st!=='l'&&C.st!=='aq')return;const share=e.a/A.V;if(share<0.02)return;
+    const bp=bpAt(e.c,P);if(bp==null)return;if(!best||bp<best.bp)best={bp,e,C,P};});
   return best;}
+/* freezing point of the main liquid (solutes lower it: about 1.86 °C per mol/kg of particles) */
+function freezeInfo(it){const A=analyse(it);if(A.V<=0)return null;let main=null;
+  (it.contents||[]).forEach(e=>{const C=CHEM[e.c];if(!C||!(e.a>0)||(C.st!=='l'&&C.st!=='aq'))return;if(!main||e.a>main.e.a)main={e,C};});if(!main)return null;
+  let fp=phOf(main.e.c).mp;
+  if(main.C.st==='aq'||main.e.c==='water'){let part=0;(it.contents||[]).forEach(e=>{const K=CHEM[e.c];if(K&&K.st==='aq'&&K.conc)part+=e.a/1000*K.conc*(K.ion?Object.values(K.ion).reduce((a,b)=>a+b,0):1);
+      else if(K&&K.st==='l'&&e.c!=='water'&&!K.imm)part+=e.a*(K.dens||0.8)/(K.M||46);});const L=looseOf(it);if(L)for(const k in L.ions)part+=L.ions[k];
+    if(A.Vaq>0)fp-=1.86*part/(A.Vaq/1000);fp=Math.max(fp,-60);}
+  return {fp,...main};}
 function evaporate(it,grams,info,dest){if(!(grams>0))return;const C=info.C;
   if(C.st==='l'){let v=Math.min(info.e.a,grams/(C.dens||1));info.e.a-=v;if(dest){addTo(dest,info.e.c,v);react(dest,0);}return;}
   /* water: from distilled water first, then from solutions (their solutes stay behind as dissolved ions) */
@@ -703,7 +736,7 @@ analyse=function(it){const key=JSON.stringify(it.contents||[]),hit=aCache.get(it
     orgCol:org.length?mix(org.map(e=>[CHEM[e.c].col,4*e.a/Vorg]).concat(orgExtra),[236,240,232]):null,orgDense:Vorg>0&&orgM/Vorg>1};
   aCache.set(it,{key,res});return res;};
 contentsSVG=function(it,w,h){const d=REG[it.type];if(!d.liquid||!it.contents?.length)return '';
-  const A=analyse(it),L=d.liquid(w,h),H=L.bottom-L.top,full=fullOf(it);if(A.V<=0&&!A.solids.length)return '';
+  const A=analyse(it),L=d.liquid(w,h),H=L.bottom-L.top,full=fullOf(it),stm=(it.contents||[]).find(e=>e.c==='steam'&&e.a>1e-5),hasV=stm||Object.keys(it.state.vap||{}).length,hasLq=Object.keys(it.state.lq||{}).length;if(A.V<=0&&!A.solids.length&&!hasV&&!hasLq)return '';
   const yT=L.bottom-H*Math.min(1,A.V/full),fO=H*Math.min(1,A.Vorg/full),fQ=H*Math.min(1,A.Vaq/full);
   let aq0,aq1,or0,or1;if(A.orgDense){or1=L.bottom;or0=L.bottom-fO;aq1=or0;aq0=yT;}else{aq1=L.bottom;aq0=L.bottom-fQ;or1=aq0;or0=yT;}
   const rect=(y0,y1,fill,extra='')=>`<rect x="-5" y="${y0.toFixed(2)}" width="${w+10}" height="${Math.max(0,y1-y0).toFixed(2)}" style="fill:${fill}${extra}"/>`;
@@ -712,12 +745,26 @@ contentsSVG=function(it,w,h){const d=REG[it.type];if(!d.liquid||!it.contents?.le
   if(A.Vorg>0)s+=rect(or0,or1,A.orgCol)+`<line x1="-5" y1="${(A.orgDense?or0:or1).toFixed(2)}" x2="${w+5}" y2="${(A.orgDense?or0:or1).toFixed(2)}" style="stroke:var(--water-edge);stroke-width:.6"/>`;
   if(A.solids.length){let rnd=hash(it.id),k=0;const R=()=>((rnd=Math.imul(rnd^rnd>>>15,2246822507)>>>0)/4294967296);
     const x0=w*0.2,x1=w*0.8,per=Math.max(3,Math.floor((x1-x0)/3.1));
-    A.solids.forEach(e=>{const C=CHEM[e.c],n=C.ppt?Math.min(50,Math.max(3,Math.ceil(e.a/C.M*5000))):Math.min(70,Math.max(2,Math.ceil(e.a*(C.cat==='metal'?6:10))));
+    const MOL=it.state.molten||{};let poolY=L.bottom;
+    A.solids.forEach(e=>{if(!MOL[e.c])return;const C=CHEM[e.c],hh=Math.max(1.6,H*Math.min(0.5,e.a/2.2/full)),hot=(it.state.temp??20)>550;
+      s+=`<rect x="-5" y="${(poolY-hh).toFixed(2)}" width="${w+10}" height="${hh.toFixed(2)}" style="fill:${hot?'#ffb347':(e.col||C.col)};opacity:.92"/><line x1="-5" y1="${(poolY-hh).toFixed(2)}" x2="${w+5}" y2="${(poolY-hh).toFixed(2)}" style="stroke:#fff;stroke-opacity:.55;stroke-width:.6"/>`;poolY-=hh;});
+    A.solids.forEach(e=>{if(MOL[e.c])return;const C=CHEM[e.c],n=C.ppt?Math.min(50,Math.max(3,Math.ceil(e.a/C.M*5000))):Math.min(70,Math.max(2,Math.ceil(e.a*(C.cat==='metal'?6:10))));
       if(e.c==='agmirror'){s+=`<path d="${L.d}" style="fill:none;stroke:#aeb3b8;stroke-width:${Math.min(4,1+e.a*20).toFixed(1)}"/>`;return;}
       for(let i=0;i<n;i++,k++){const x=x0+(k%per+R()*0.6)*3.1,y=L.bottom-2-Math.floor(k/per)*2.6-R()*0.8;
         s+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${C.cat==='metal'?1.9:C.ppt?1.2:1.6}" style="fill:${e.col||C.col};stroke:rgba(0,0,0,.25);stroke-width:.3"/>`;}});}
   if(it.state.fizz>now()&&A.V>0){for(let i=0;i<7;i++){const x=w*0.25+((hash(it.id+i)%100)/100)*w*0.5,y=L.bottom-4-((i*13)%Math.max(6,L.bottom-yT-6));
     s+=`<circle class="bub" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.2+i%3*0.5).toFixed(1)}" style="fill:rgba(255,255,255,.75);stroke:rgba(80,120,160,.5);stroke-width:.4;animation-delay:${(i*0.15).toFixed(2)}s"/>`;}}
+  /* phase overlays: ice, supercritical haze, vapour kept in a sealed vessel, liquefied gases */
+  const ice=it.state.ice||0;if(ice>0&&A.V>0){const y0=ice>=1?yT:L.bottom-(L.bottom-yT)*ice;
+    s+=`<rect x="-5" y="${y0.toFixed(2)}" width="${w+10}" height="${Math.max(0,L.bottom-y0).toFixed(2)}" style="fill:#d6ecfb;opacity:${(0.6+0.32*ice).toFixed(2)}"/>`;
+    for(let i=0;i<5;i++){const x=w*(0.15+0.17*i),yy=y0+(L.bottom-y0)*((i*37%10)/12+0.1);s+=`<path d="M${x.toFixed(1)},${yy.toFixed(1)} l3,-2 l2,3 l4,-1" style="fill:none;stroke:#9cc6e4;stroke-width:.5;opacity:.9"/>`;}
+    s+=`<line x1="-5" y1="${y0.toFixed(2)}" x2="${w+5}" y2="${y0.toFixed(2)}" style="stroke:#bfe1f7;stroke-width:1.1"/>`;}
+  if(it.state.sc)s+=`<rect class="scf" x="-5" y="${(L.top-2).toFixed(2)}" width="${w+10}" height="${(L.bottom-L.top+4).toFixed(2)}" style="fill:${A.V>0?A.aqCol:'#dde6ee'};opacity:.55"/>`;
+  if(hasV&&!it.state.sc){for(let i=0;i<9;i++){const x=w*(0.12+((i*53)%76)/100),y=L.top+4+((i*29)%Math.max(8,yT-L.top-6));s+=`<circle class="vap" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.2+i%3).toFixed(1)}" style="fill:#fff;opacity:.5;animation-delay:${(i*0.23).toFixed(2)}s"/>`;}
+    s+=`<rect x="-5" y="${L.top.toFixed(2)}" width="${w+10}" height="${Math.max(0,yT-L.top).toFixed(2)}" style="fill:#f4f7fa;opacity:.28"/>`;}
+  if(hasLq){const LQC={cl2:'#d8e04a',br2g:'#8a2a12',no2:'#e9e2c8',i2g:'#3a2350',o2:'#bfe3ff',so2:'#f4f4f0',nh3:'#f6f8fa',co2:'#ffffff',so3:'#fafaf5'};let k=0;
+    for(const g in it.state.lq){const q=phOf(g),T=it.state.temp??20,sol=T<q.mp||(q.trip&&pOf(it)<q.trip);const hh=Math.max(2.6,Math.min(H*0.3,it.state.lq[g]*60));
+      s+=`<rect x="-5" y="${(yT-hh-k).toFixed(2)}" width="${w+10}" height="${hh.toFixed(2)}" style="fill:${sol&&!LQC[g]?'#eef4f9':LQC[g]||'#e7eef5'};opacity:${sol?0.95:0.75};stroke:${sol?'#8fa6ba':'#b9cad8'};stroke-width:.6"/>`;k+=hh;}}
   s+='</g>';
   if(it.state.boil>now())s+=`<g class="steam"><path d="M${w*0.4},${L.top-2} q-5,-8 0,-16 q5,-8 0,-16" /><path d="M${w*0.6},${L.top-4} q5,-8 0,-16 q-5,-8 0,-14"/></g>`;
   return s;};
@@ -766,7 +813,7 @@ contentsHTML=function(it){const A=analyse(it),cs=(it.contents||[]).filter(e=>e.c
   {const prev=h0.length>4?h0[h0.length-5].T:T,dT=T-prev,trend=Math.abs(dT)<0.15?'steady':dT>0?'rising':'falling';
     const src=cond?.on?`Held at ${cond.T} °C (Conditions tab)`:H.bath!=null?`In a bath at ${H.bath.toFixed(0)} °C`:H.P>0?(H.elec?'On a heater':'Over a flame'):'Not being heated';
     let b=`<div class="cs-big"><b>${T.toFixed(1)} °C</b><span class="cs-tag ${trend}">${trend==='rising'?'▲ rising':trend==='falling'?'▼ falling':'● steady'}</span></div>`;
-    b+=`<dl class="ro"><dt>Heat source</dt><dd>${esc(src)}</dd>${bi?`<dt>Boils at</dt><dd>about ${Math.round(bi.bp)} °C (${esc(bi.C.n.toLowerCase())})${it.state.boil>now()?' · <b>boiling now</b>':''}</dd>`:''}${cond?.on&&limitsP(it)?`<dt>Pressure</dt><dd>${cond.P} atm (sealed)</dd>`:''}${cond?.cat?`<dt>Catalyst</dt><dd>${esc(window.LabCond?.CAT[cond.cat]?.[0]||cond.cat)}</dd>`:''}</dl>`;
+    b+=`<dl class="ro"><dt>Heat source</dt><dd>${esc(src)}</dd>${bi?`<dt>Boils at</dt><dd>about ${Math.round(bi.bp)} °C${bi.P!==1?` at ${fmtA(bi.P)}`:''} (${esc(bi.C.n.toLowerCase())})${it.state.boil>now()?' · <b>boiling now</b>':''}</dd>`:''}${phaseRows(it)}${cond?.on&&limitsP(it)?`<dt>Pressure</dt><dd>${cond.P} atm (sealed)</dd>`:''}${cond?.cat?`<dt>Catalyst</dt><dd>${esc(window.LabCond?.CAT[cond.cat]?.[0]||cond.cat)}</dd>`:''}</dl>`;
     b+=spark(h0,'T','#d2551f',' °C',0);h+=SEC('🌡️','Temperature',b);}
   /* 3. contents */
   if(!cs.length&&!(L&&Object.keys(L.ions).length))return h+SEC('⚗️','Contents','<p class="muted">Empty. Drag a chemical from the Chemicals tab onto it, or select it and tap a chemical.</p>');
@@ -834,6 +881,59 @@ function vapourRoute(c){const k=neckChild(c);if(!k)return {mode:'open'};
   if(k.type==='delivery'){const t=containerAt(deliveryEnd(k),c);return {mode:'distil',dest:t||null};}
   return {mode:'open'};}
 function popBung(c,k){k.mount=null;k.y-=90;k.x+=24;layout();note(c,'Pressure builds up and the bung shoots out! Never heat a closed container.');}
+const OPEN=new Set(['beaker','basin','crucible','watchglass','petri','conical','testtube','boilingtube','polycup','coppercan','evapbasin']);
+function say1(c,k,m){c.state.noted=c.state.noted||{};if(c.state.noted[k])return;c.state.noted[k]=1;note(c,m);}
+/* everything that changes state (s ⇌ l ⇌ g) apart from ordinary open boiling */
+function phases(c,dt,T,bi,held){let ch=false;const P=pOf(c),t=now();
+  /* 1. condensing / re-boiling the vapour kept in a sealed vessel */
+  const st=c.contents.find(z=>z.c==='steam');
+  if(st&&st.a>0&&held){const b=bpAt('water',P),cut=b==null?374:b;if(T<cut-0.5){const mol=Math.min(st.a,(0.02+0.002*(cut-T))*dt+0.002);st.a-=mol;addTo(c,'water',mol*18);if(st.a<1e-6)c.contents.splice(c.contents.indexOf(st),1);ch=true;
+      say1(c,'cdW','The steam condenses back into liquid water as the vessel cools below the boiling point.');}}
+  if(c.state.vap){for(const id in c.state.vap){const v=c.state.vap[id];if(!held){delete c.state.vap[id];ch=true;say1(c,'vapLost','The vessel was opened: the vapour escaped into the air.');continue;}
+      const b=bpAt(id,P),cut=b==null?phOf(id).Tc:b;if(T<cut-0.5){const dv=Math.min(v,(0.4+0.05*(cut-T))*dt);c.state.vap[id]-=dv;addTo(c,id,dv);ch=true;if(c.state.vap[id]<1e-4)delete c.state.vap[id];
+        say1(c,'cd'+id,`The ${(CHEM[id]?.n||id).toLowerCase()} vapour condenses back to a liquid.`);}}}
+  /* 2. supercritical: above Tc and Pc the liquid and its vapour become one phase */
+  const A=analyse(c);let sc=null;
+  if(held&&A.V>0){(c.contents||[]).forEach(e=>{const C=CHEM[e.c];if(!C||!(e.a>0)||(C.st!=='l'&&C.st!=='aq'))return;const q=phOf(e.c);if(P>=q.Pc&&T>=q.Tc)sc=sc||{e,C,q};});}
+  if(!!sc!==!!c.state.sc){c.state.sc=sc?sc.e.c:null;ch=true;}
+  if(sc)say1(c,'sc'+sc.e.c,`Above its critical point (${Math.round(sc.q.Tc)} °C and ${Math.round(sc.q.Pc)} atm) ${sc.C.n.toLowerCase()} becomes a supercritical fluid: the surface (meniscus) disappears, it fills the vessel like a gas but is dense like a liquid, and it can't boil.`);
+  /* 3. freezing and melting of the liquid */
+  const fi=freezeInfo(c);let ice=c.state.ice||0;
+  if(fi){const fp=fi.fp,sub=0.8;
+    if(T<fp-sub&&ice<1){ice=Math.min(1,ice+(0.03+0.012*(fp-T))*dt);if(!held&&ice<1)c.state.temp=Math.min(fp,T+2.4*dt);
+      say1(c,'fz'+fi.e.c,`${fi.e.c==='water'||fi.C.st==='aq'?'The water':fi.C.n} freezes at about ${(Math.round(fp*10)/10)} °C${fi.C.st==='aq'&&fp<-0.3?' (dissolved particles lower the freezing point)':''}: it turns into a solid and reactions in it stop.`);}
+    else if(T>fp+0.2&&ice>0){ice=Math.max(0,ice-(0.04+0.01*(T-fp))*dt);if(!held&&ice>0)c.state.temp=Math.max(fp,T-2.4*dt);if(ice===0)say1(c,'mt'+fi.e.c+Math.floor(t/60000),'It has all melted back into a liquid.');}}
+  else ice=0;
+  if(Math.abs(ice-(c.state.ice||0))>0.004||(ice===0&&c.state.ice)){c.state.ice=ice;ch=true;}
+  /* 4. melting (and re-solidifying) of solids */
+  const mol=c.state.molten||{};let mch=false;
+  A.solids.forEach(e=>{const m=SMP[e.c]||(CHEM[e.c]?.mp!=null?[CHEM[e.c].mp]:null);if(!m)return;const on=!!mol[e.c];
+    if(!on&&T>=m[0]){mol[e.c]=1;mch=true;say1(c,'ml'+e.c,`${CHEM[e.c].n} melts at ${m[0]} °C${m[1]?' into '+m[1]:''}.`);}
+    else if(on&&T<m[0]-1){delete mol[e.c];mch=true;say1(c,'sl'+e.c,`${CHEM[e.c].n} solidifies again as it cools below ${m[0]} °C.`);}});
+  for(const k in mol)if(!A.solids.some(e=>e.c===k)){delete mol[k];mch=true;}
+  if(mch){c.state.molten=mol;ch=true;}
+  /* 5. gases kept in a sealed vessel condense (or deposit as solid) when cold, and boil off again when warm */
+  if(held){const lq=c.state.lq=c.state.lq||{};
+    for(const e of c.contents.slice()){const C=CHEM[e.c];if(!C||C.st!=='g'||e.c==='steam'||!PHZ[e.c]||!(e.a>0))continue;const q=phOf(e.c);
+      const b=q.trip&&P<q.trip?q.bp+12*Math.log(P):bpAt(e.c,P),cut=b==null?q.Tc:b;
+      if(T<cut-0.5){const m=Math.min(e.a,(0.02+0.004*(cut-T))*dt+0.001);e.a-=m;lq[e.c]=(lq[e.c]||0)+m;ch=true;if(e.a<1e-7)c.contents.splice(c.contents.indexOf(e),1);
+        const solid=T<q.mp||(q.trip&&P<q.trip);say1(c,'lq'+e.c,`${C.n} ${solid?(q.trip&&P<q.trip?'turns straight into a solid (deposition: dry ice) because the pressure is below its triple point':'condenses and freezes to a solid'):'condenses into a liquid'} (it ${q.trip&&P<q.trip?'sublimes':'boils'} at about ${Math.round(cut)} °C at ${fmtA(P)}).`);}}
+    for(const k in lq){const q=phOf(k),b=q.trip&&P<q.trip?q.bp+12*Math.log(P):bpAt(k,P),cut=b==null?q.Tc:b;if(T>cut+0.5){const m=Math.min(lq[k],(0.03+0.004*(T-cut))*dt);lq[k]-=m;const e=c.contents.find(z=>z.c===k);if(e)e.a+=m;else c.contents.push({c:k,a:m});ch=true;if(lq[k]<1e-7)delete lq[k];}}
+    if(!Object.keys(lq).length)delete c.state.lq;}
+  else if(c.state.lq){for(const k in c.state.lq)evolve(c,k,c.state.lq[k]);delete c.state.lq;ch=true;}
+  /* 6. slow evaporation from open vessels below the boiling point (faster when warm: vapour pressure) */
+  if(!held&&!c.state.lid&&OPEN.has(c.type)&&bi&&T<bi.bp&&ice<0.5&&!c.mount){const vp=Math.min(1,vpAt(bi.e.c,T)),w=dims(c).w;
+    c.state.evq=(c.state.evq||0)+0.06*(w/60)*vp*dt*(bi.C.st==='l'&&bi.e.c!=='water'?2.5:1);
+    if(c.state.evq>0.05){evaporate(c,c.state.evq,bi,null);c.state.evq=0;ch=true;}}
+  return ch;}
+function phaseRows(it){let r='';const fi=freezeInfo(it);
+  if(fi)r+=`<dt>Freezes at</dt><dd>about ${Math.round(fi.fp*10)/10} °C${it.state.ice>0?` · <b>${it.state.ice>=1?'frozen solid':Math.round(it.state.ice*100)+'% frozen'}</b>`:''}</dd>`;
+  if(it.state.sc)r+=`<dt>State</dt><dd><b>supercritical fluid</b> (above ${Math.round(phOf(it.state.sc).Tc)} °C, ${Math.round(phOf(it.state.sc).Pc)} atm)</dd>`;
+  const st=(it.contents||[]).find(e=>e.c==='steam');if(st&&st.a>1e-5)r+=`<dt>Vapour inside</dt><dd>steam · ${(st.a*18).toFixed(1)} g of water</dd>`;
+  for(const k in it.state.vap||{})r+=`<dt>Vapour inside</dt><dd>${esc((CHEM[k]?.n||k).toLowerCase())} · ${it.state.vap[k].toFixed(1)} cm³ as liquid</dd>`;
+  for(const k in it.state.lq||{}){const q=phOf(k),T=it.state.temp??RT,P=pOf(it),sol=T<q.mp||(q.trip&&P<q.trip);r+=`<dt>${sol?'Solidified gas':'Liquefied gas'}</dt><dd>${esc(CHEM[k]?.n||k)} · ${(it.state.lq[k]).toFixed(4)} mol</dd>`;}
+  const m=Object.keys(it.state.molten||{});if(m.length)r+=`<dt>Molten</dt><dd>${m.map(k=>esc((CHEM[k]?.n||k).toLowerCase())).join(', ')}</dd>`;
+  return r;}
 function tick(){const t=now(),dt=Math.min(1,(t-lastTick)/1000)*speed;lastTick=t;let dirty=false;
   for(const c of items){
     if(c.type==='spirit'&&c.state.lit){const f=spiritFuel(c);if(!f){c.state.lit=false;note(c,'The burner goes out: no fuel left.');dirty=true;}else{f.a=Math.max(0,f.a-0.016*dt/(CHEM[f.c].dens||0.79));dirty=true;}}
@@ -842,7 +942,7 @@ function tick(){const t=now(),dt=Math.min(1,(t-lastTick)/1000)*speed;lastTick=t;
     if(!c.contents?.length){const Tg=c.state.cond?.on?c.state.cond.T:RT;if(Math.abs(T0-Tg)>0.05){c.state.temp=T0+(Tg-T0)*(1-Math.exp(-dt/(c.state.cond?.on?4:30)));dirty=true;}continue;}
     const A=analyse(c);
     if(A.Vaq>0)c.contents.forEach(e=>{const h=DHSOL[e.c],C=CHEM[e.c];if(h==null||!C.sol)return;const mol=e.a/C.M,dq=mol-(e.dq||0);if(Math.abs(dq)>1e-9){addHeat(c,-h*1000*dq);e.dq=mol;}});
-    if(window.LabSol)window.LabSol.step(c,dt);
+    if(window.LabSol&&!(c.state.ice>0.9))window.LabSol.step(c,dt);
     const ca=c.contents.find(e=>e.c==='h2so4conc');if(ca&&waterVol(c)>0.5){const mol=ca.a/1000*18,dq=mol-(ca.dq||0);if(dq>1e-9){addHeat(c,30000*dq);ca.dq=mol;if(dq>0.002)note(c,'The mixture gets very hot as the concentrated acid mixes with water.');}}
     const H=heatSources(c),Cp=heatCap(c),hasLiq=analyse(c).V>0;let T=c.state.temp??RT;
     if(c.state.cond?.on)T+=(c.state.cond.T-T)*(1-Math.exp(-dt/2.5));
@@ -851,14 +951,22 @@ function tick(){const t=now(),dt=Math.min(1,(t-lastTick)/1000)*speed;lastTick=t;
       if(H.flame&&c.contents.some(e=>CHEM[e.c]?.st==='l'&&CHEM[e.c].haz?.includes('F')&&e.a>0.5))note(c,'Careful: a flammable liquid near a naked flame. Use a water bath, hot plate or heating mantle.');}
     else{const k=(LOSSK[c.type]??0.45)*(c.state.lid?0.5:1);T+=hasLiq?-k*(T-RT)*dt/Cp:(RT-T)*(1-Math.exp(-dt/40));}
     c.state.temp=T;
-    const bi=boilInfo(c);
-    if(bi&&T>bi.bp&&!c.state.cond?.on){const excess=(T-bi.bp)*heatCap(c);c.state.temp=bi.bp;c.state.boil=t+1500;const route=vapourRoute(c),g=excess/(bi.C.st==='l'&&bi.e.c!=='water'?850:2260);
+    const bi=boilInfo(c),held=!!c.state.cond?.on;
+    if(phases(c,dt,T,bi,held))dirty=true;
+    if(bi&&T>bi.bp&&held){/* sealed and regulated: the liquid turns to vapour that stays inside the vessel */
+      const lat=bi.C.st==='l'&&bi.e.c!=='water'?850:2260,g=Math.min((T-bi.bp)*heatCap(c)/lat,10*dt+0.5);c.state.temp=bi.bp;c.state.boil=t+1500;
+      const isW=bi.C.st==='aq'||bi.e.c==='water',before=analyse(c).V;evaporate(c,g,bi,null);const gone=Math.max(0,before-analyse(c).V);
+      if(gone>0){if(isW){const e=c.contents.find(z=>z.c==='steam');const mol=gone/18;if(e)e.a+=mol;else c.contents.push({c:'steam',a:mol});}
+        else{const v=c.state.vap=c.state.vap||{};v[bi.e.c]=(v[bi.e.c]||0)+gone;}}
+      if(!c.state.noted?.['hb'+bi.e.c]){(c.state.noted=c.state.noted||{})['hb'+bi.e.c]=1;
+        note(c,`At ${fmtA(bi.P)} ${bi.C.n.toLowerCase()} boils at about ${Math.round(bi.bp)} °C (${bi.P>1?'higher pressure → higher':'lower pressure → lower'} boiling point). At ${Math.round(c.state.cond.T)} °C it all turns to ${isW?'steam':'vapour'}, which stays in the sealed vessel. Cool it below ${Math.round(bi.bp)} °C and it condenses back.`);}}
+    if(bi&&T>bi.bp&&!held){const excess=(T-bi.bp)*heatCap(c);c.state.temp=bi.bp;c.state.boil=t+1500;const route=vapourRoute(c),g=excess/(bi.C.st==='l'&&bi.e.c!=='water'?850:2260);
       if(route.mode==='reflux'){if(!c.state.noted?.reflux){(c.state.noted=c.state.noted||{}).reflux=1;note(c,'Heating under reflux: the vapour condenses and drips back, so nothing escapes.');}}
       else if(route.mode==='sealed')popBung(c,route.k);
       else{evaporate(c,g,bi,route.dest||null);if(route.dest&&!c.state.noted?.dist){(c.state.noted=c.state.noted||{}).dist=1;note(c,`Distilling: ${bi.C.n.toLowerCase()} boils at ${bi.bp} °C and condenses into ${nameOf(route.dest)}.`);}
         else if(!route.dest&&bi.C.st==='l'&&!c.state.noted?.lost){(c.state.noted=c.state.noted||{}).lost=1;note(c,`${bi.C.n} is boiling away into the air. Fit a reflux condenser to keep it, or a still head and condenser to collect it.`);}}
       if(c.type==='rbf'&&!has(c,'antibump')&&!c.state.noted?.bump){(c.state.noted=c.state.noted||{}).bump=1;note(c,'The liquid bumps (boils violently in bursts). Add anti-bumping granules before heating.');}}
-    if(react(c,dt))dirty=true;
+    if(!(c.state.ice>0.9)&&react(c,dt))dirty=true;
     if(c.type==='dropfun'&&c.state.tap&&c.mount&&mountOf(c)?.type==='neck'){const p=byId(c.mount.pid);if(p&&isContainer(p)&&analyse(c).V>0){transfer(c,p,0.8*dt,true);dirty=true;}}
     if(c.state.recent&&t-(c.state.gasT||0)>25000)c.state.recent=null;
     if(JSON.stringify(c.contents||[])!==key0||Math.abs((c.state.temp??RT)-T0)>0.02||vis0!==((c.state.fizz>t)||(c.state.boil>t)))dirty=true;}
@@ -880,7 +988,8 @@ svg.addEventListener('pointerup',()=>{const d=downInfo;downInfo=null;if(!d)retur
   document.querySelector('.brand span').textContent='IGCSE & AS Level apparatus · reactions · infinite workspace';
   const st=document.createElement('style');st.textContent=`.bub{transform-box:fill-box;animation:bub 1.1s linear infinite}@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-26px);opacity:0}}
   .steam path{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.5;stroke-linecap:round;animation:stm 1.6s ease-in-out infinite alternate}@keyframes stm{from{opacity:.15}to{opacity:.6}}
-  @media (prefers-reduced-motion:reduce){.bub,.steam path{animation:none}}`;document.head.appendChild(st);}
+  .vap{transform-box:fill-box;animation:vap 2.2s ease-in-out infinite alternate}@keyframes vap{from{transform:translate(-2px,2px);opacity:.25}to{transform:translate(2px,-3px);opacity:.6}}.scf{animation:scf 3s ease-in-out infinite alternate}@keyframes scf{from{opacity:.4}to{opacity:.62}}
+  @media (prefers-reduced-motion:reduce){.bub,.steam path,.vap,.scf{animation:none}}`;document.head.appendChild(st);}
 window.LabX={loose,addHeat,cleanup,ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
 
 }catch(e){console.error('Lab extension failed',e);}

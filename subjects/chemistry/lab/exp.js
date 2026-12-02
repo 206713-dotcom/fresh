@@ -147,7 +147,7 @@ setInterval(cellTick,400);
 const svgEl=document.getElementById('stage');
 let gEq=document.getElementById('lEq');if(!gEq){gEq=document.createElementNS('http://www.w3.org/2000/svg','g');gEq.id='lEq';svgEl.appendChild(gEq);}
 const escS=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function drawEq(){let s='';const fs=Math.max(11,13/view.s);
+function drawEq(){let s='';const fs=Math.max(11,13/view.s),fe=8.6/view.s;/* fe: equation labels, about 8.6 px on screen whatever the zoom */
   for(const vm of items.filter(i=>i.type==='voltmeter')){const {w,h}=dims(vm);
     items.filter(e=>e.type==='electrode'&&e.state.term==='V').slice(0,2).forEach((e,i)=>{const P=potentialSide(vm,e,i),tx=vm.x-w/2+(P?22:w-22),ty=vm.y-16,eh=dims(e).h;
       s+=`<path d="M${tx},${ty} C${tx},${ty-90} ${e.x},${e.y-eh-80} ${e.x},${e.y-eh+4}" style="fill:none;stroke:${P?'#d23b3b':'#25282b'};stroke-width:2.2;opacity:.85"/>`;});}
@@ -157,11 +157,17 @@ function drawEq(){let s='';const fs=Math.max(11,13/view.s);
   const tags=[];
   for(const c of items){if(!c.state.eq||!isContainer(c)||!(c.contents||[]).length)continue;const {h}=dims(c);let y=c.y-h-14;
     items.filter(k=>k.mount&&k.mount.pid===c.id).forEach(k=>{y=Math.min(y,k.y-dims(k).h-12);});
-    const t=c.state.eq,wpx=t.length*fs*0.5+18;tags.push({c,t,w:wpx,x:c.x,y,top:c.y-h,T:c.state.eqT||0});}
-  /* stack labels that would overlap, newest nearest its container */
-  tags.sort((a,b)=>a.x-b.x);const placed=[],H=fs+12;
-  for(const g of tags){let guard=0;while(guard++<12&&placed.some(o=>Math.abs(o.x-g.x)<(o.w+g.w)/2+6&&Math.abs(o.y-g.y)<H+4))g.y-=H+6;placed.push(g);}
-  for(const g of placed){s+=`<g class="eqlab">${g.y<g.top-30?`<path d="M${g.x},${g.y+6} L${g.x},${g.top-4}" class="eqlead"/>`:''}<rect x="${g.x-g.w/2}" y="${g.y-fs-6}" width="${g.w}" height="${H}" rx="${H/2}"/><text x="${g.x}" y="${g.y}" text-anchor="middle" style="font-size:${fs}px">${escS(g.t)}</text></g>`;}
+    const t=c.state.eq,wpx=t.length*fe*0.54+12;tags.push({c,t,w:wpx,x:c.x,y,top:c.y-h,T:c.state.eqT||0});}
+  /* place every label where it covers no apparatus and no other label: just above its container if free,
+     otherwise higher up or to either side, with a dotted leader back to the container */
+  const H=fe+7,boxes=items.map(k=>{const d=dims(k);return {x0:k.x-d.w/2-3,x1:k.x+d.w/2+3,y0:k.y-d.h-3,y1:k.y+3};}),placed=[];
+  const hit=(x,y,w)=>{const x0=x-w/2,x1=x+w/2,y0=y-H,y1=y;return boxes.some(b=>x0<b.x1&&x1>b.x0&&y0<b.y1&&y1>b.y0)||placed.some(o=>x0<o.x+o.w/2+4&&x1>o.x-o.w/2-4&&y0<o.y+4&&y1>o.y-H-4);};
+  tags.sort((a,b)=>b.T-a.T);
+  for(const g of tags){const cw=dims(g.c).w,cand=[];
+    for(let k=0;k<14;k++){const y=g.y-k*(H+5);cand.push([g.x,y]);if(k<8){cand.push([g.x-cw/2-g.w/2-10,g.top+H+k*(H+5)-k*2*(H+5)]);cand.push([g.x+cw/2+g.w/2+10,g.top+H+k*(H+5)-k*2*(H+5)]);}}
+    const f=cand.find(([x,y])=>!hit(x,y,g.w))||cand[cand.length-1];g.x0=g.x;g.x=f[0];g.y=f[1];placed.push(g);}
+  for(const g of placed){const ty=g.y-H/2,lead=Math.abs(g.x-g.x0)>2||g.y<g.top-H-12;
+    s+=`<g class="eqlab" data-eq="${escS(g.t)}" data-cid="${g.c.id}">${lead?`<path d="M${g.x0===g.x?g.x:g.x+(g.x0>g.x?g.w/2:-g.w/2)},${ty} L${g.x0},${g.top-3}" class="eqlead"/>`:''}<rect x="${g.x-g.w/2}" y="${g.y-H}" width="${g.w}" height="${H}" rx="${H/2}"/><text x="${g.x}" y="${g.y-H/2+fe*0.36}" text-anchor="middle" style="font-size:${fe}px">${escS(g.t)}</text></g>`;}
   if(gEq._s!==s){gEq.innerHTML=s;gEq._s=s;}}
 function potentialSide(vm,e,i){/* the + lead goes to the electrode with the higher potential */
   const els=items.filter(k=>k.type==='electrode'&&k.state.term==='V');if(els.length<2||!vm.state.pos)return i===0;return nameOf(e)===vm.state.pos&&els.indexOf(e)===els.findIndex(k=>nameOf(k)===vm.state.pos);}
@@ -199,6 +205,10 @@ const st=document.createElement('style');st.textContent=`
 .xp-steps li::before{content:counter(s);flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(127,127,127,.2)}
 .xp-steps li.done::before{content:'✓';background:#2e9d58;color:#fff}
 .xp-steps li.now{outline:2px solid var(--accent,#2f6fd6)}
+.xp-steps li>span{min-width:0}
+.xp-d{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(127,127,127,.28);font-size:11.5px;line-height:1.5;opacity:.82;font-weight:400}
+.xp-steps li.done .xp-d{display:none}
+.xp-steps li.now .xp-d{opacity:1}
 .xp-steps li button{margin-left:auto;flex:none;border:1px solid var(--line,rgba(127,127,127,.35));background:transparent;color:inherit;border-radius:7px;font:inherit;font-size:11px;padding:2px 7px;cursor:pointer}
 .xp-eqs{display:flex;flex-direction:column;gap:5px}
 .xp-row{display:flex;gap:6px;flex-wrap:wrap}
@@ -519,7 +529,7 @@ function panelHTML(){
   if(cur){const ex=cur.ex,eqs=eqList();return `<div class="xp">
     <div class="xp-h"><button class="xp-go sec" data-xp="back" type="button">← All experiments</button><span class="xp-tag">${STAGES.find(s=>s[0]===ex.stage)[1]} · ${escH(ex.topic)}</span></div>
     <div><b style="font-size:15px">${escH(ex.t)}</b><p style="margin:6px 0 0;font-size:12.5px;opacity:.85;line-height:1.45">${escH(ex.aim)}</p></div>
-    <ol class="xp-steps">${ex.steps.map((s,i)=>`<li class="${i<=cur.done?'done':''}${i===cur.done+1?' now':''}"><span>${escH(s.t)}</span>${i>cur.done?`<button type="button" data-xp="step" data-i="${i}">Do</button>`:''}</li>`).join('')}</ol>
+    <ol class="xp-steps">${ex.steps.map((s,i)=>`<li class="${i<=cur.done?'done':''}${i===cur.done+1?' now':''}"><span>${escH(s.t)}${s.d?`<small class="xp-d">${escH(s.d)}</small>`:''}</span>${i>cur.done?`<button type="button" data-xp="step" data-i="${i}">Do</button>`:''}</li>`).join('')}</ol>
     <div class="xp-row"><button class="xp-go" data-xp="replay" type="button">↻ Run again</button><button class="xp-go sec" data-xp="clear" type="button">Clear bench</button></div>
     ${eqs.length?`<div class="i-sec"><div class="i-lab">Equations</div><div class="xp-eqs">${eqs.map(q=>`<span class="x-eq">${escH(q)}</span>`).join('')}</div></div>`:''}
     <p class="tip" style="font-size:12px;opacity:.75;margin:0">Click any piece of apparatus to see its contents and "What you see". Click empty bench to come back here.</p></div>`;}
