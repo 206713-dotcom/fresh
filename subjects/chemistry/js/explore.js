@@ -7,12 +7,12 @@
       ['📖', 'Lectures', 'Every topic, KS3 to A Level, short and clear', '#chemistry'],
       ['🎬', 'Video lessons', 'A 45-minute video for every topic', '#videos'],
       ['🧪', 'Simulations', 'Live models to play with in class', '#simulations'],
-      ['🧫', 'Chem Lab Bench', 'A virtual lab with real apparatus', 'lab/']
+      ['🧫', 'Chem Lab Bench', 'A virtual lab with real apparatus', 'lab/'],
+      ['⚡', 'Revision', 'Flashcards from your weak spots', '#flashcards']
     ] },
     { t: 'Practise', c: '#e8743b', items: [
       ['✏️', 'Practice sets', 'Numbered sets of ten for each topic', '#practice-sets'],
       ['🎯', 'Level Test', 'Find your level in 30 questions', '#level-test'],
-      ['🃏', 'Flashcards', 'Quick recall, card by card', '#flashcards'],
       ['🔁', 'Mistakes', 'Retry the questions you got wrong', '#mistakes'],
       ['🏆', 'Olympiad', 'Training for the Chemistry Olympiad', '#olympiad']
     ] },
