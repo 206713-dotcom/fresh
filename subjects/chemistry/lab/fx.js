@@ -136,7 +136,7 @@ function drawStatic(){let sh='',fx='';const fs=Math.max(6.5,11/view.s),fl=Math.m
     if(!isContainer(it))continue;const c=it.state.cond;
     if(c?.uv)fx+=`<ellipse cx="${it.x}" cy="${it.y-h/2}" rx="${w*0.9}" ry="${h*0.7}" style="fill:url(#gUV)"/><g transform="translate(${it.x+w/2+6} ${it.y-h-8})"><rect x="-4" y="-4" width="22" height="9" rx="3" style="fill:#2b2340"/><rect x="-2" y="3" width="18" height="3" rx="1.5" style="fill:#c9a6ff"/><rect x="-2" y="3" width="18" height="2" rx="1" style="fill:#efe4ff"/></g>`;
     const bits=[];if(c?.on){bits.push(Math.round(it.state.temp??20)+' °C');if(C()?.limits(it).P[1]>1)bits.push(fmtP(c.P));}
-    if(c?.cat)bits.push(C().CAT[c.cat][0]);if(c?.uv)bits.push('UV');
+    if(c?.cat)bits.push(C().CAT[c.cat][0]);if(c?.uv)bits.push('UV');if(c?.stir)bits.push('stirred');
     if(bits.length){const t=bits.join(' · '),tw=t.length*fs*0.56+fs*1.4,y=it.y+fl*(it.mount?1.2:2.9)+fs*0.6,x=it.x;
       fx+=`<g class="hud"><rect x="${(x-tw/2).toFixed(1)}" y="${(y-fs*1.05).toFixed(1)}" width="${tw.toFixed(1)}" height="${(fs*1.6).toFixed(1)}" rx="${(fs*0.8).toFixed(1)}" style="fill:${c?.on?'#1f2a37':'#3a5bc7'};opacity:.92"/>
         <text x="${x.toFixed(1)}" y="${(y+fs*0.05).toFixed(1)}" text-anchor="middle" style="fill:#fff;font-size:${fs.toFixed(1)}px">${t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</text></g>`;}

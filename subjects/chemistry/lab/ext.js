@@ -220,7 +220,7 @@ function cleanup(it){if(!it.contents)return;const L=looseOf(it);
   if(L){for(const k in L.ions)if(!(L.ions[k]>1e-12))delete L.ions[k];}
   it.contents=it.contents.filter(e=>e.c==='_ions'?Object.keys(e.ions).length>0||Math.abs(e.m||0)>1e-6:e.a>1e-9);}
 const waterVol=it=>(it.contents||[]).reduce((s,e)=>{const C=CHEM[e.c];return s+(C&&C.st==='aq'&&!C.imm&&!['h2so4conc','kohethanol'].includes(e.c)?e.a:0);},0);
-const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>e.c===id&&e.a>min);
+const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>(e.c===id||CHEM[e.c]?.is===id)&&e.a>min);
 const hasCls=(it,cls)=>(it.contents||[]).some(e=>CHEM[e.c]?.cls===cls&&e.a>1e-9)||Object.keys(looseOf(it)?.ions||{}).some(k=>CHEM[k]?.cls===cls);
 
 /* ---------- heat ---------- */
@@ -697,7 +697,7 @@ analyse=function(it){const key=JSON.stringify(it.contents||[]),hit=aCache.get(it
     /* true colour of what is dissolved: mix the coloured species by weight, then only a trace of the glass tint for very dilute solutions */
     const f=1-Math.exp(-s*3);r/=s;g/=s;b/=s;const k=0.15+0.85*f;
     return `rgba(${Math.round(base[0]+(r-base[0])*k)},${Math.round(base[1]+(g-base[1])*k)},${Math.round(base[2]+(b-base[2])*k)},${(0.5+0.48*f).toFixed(2)})`;};
-  let cloud=0,cloudCol=null;if(ppts.length&&Vaq+Vorg>0){let W=0,r=0,g=0,b=0;ppts.forEach(e=>{const C=CHEM[e.c],c=(e.a/C.M)/((Vaq+Vorg)/1000);W+=c;const q=hex2rgb(C.col);r+=q[0]*c;g+=q[1]*c;b+=q[2]*c;});
+  let cloud=0,cloudCol=null;if(ppts.length&&Vaq+Vorg>0){let W=0,r=0,g=0,b=0;ppts.forEach(e=>{const C=CHEM[e.c],c=(e.a/C.M)/((Vaq+Vorg)/1000)*(C.cw||1);W+=c;const q=hex2rgb(C.col);r+=q[0]*c;g+=q[1]*c;b+=q[2]*c;});
     cloud=Math.min(0.92,1-Math.exp(-W*45));cloudCol=`rgb(${Math.round(r/W)},${Math.round(g/W)},${Math.round(b/W)})`;}
   const res={Vaq,Vorg,V:Vaq+Vorg,mass,pH,solids,ppts,dissolved,inds,aqCol:mix(cols,[205,226,242]),absorb:0.03*cols.reduce((s,c)=>s+c[1],0),cloud,cloudCol,
     orgCol:org.length?mix(org.map(e=>[CHEM[e.c].col,4*e.a/Vorg]).concat(orgExtra),[236,240,232]):null,orgDense:Vorg>0&&orgM/Vorg>1};
@@ -744,25 +744,62 @@ pourChem=(f=>function(c,chemId,amt){const C0=heatCap(c),T0=c.state.temp??RT,got=
   if(got>0){const C1=heatCap(c);c.state.temp=(C0*T0+(C1-C0)*RT)/Math.max(1e-6,C1);react(c,0);cleanup(c);flushNotes();}return got;})(pourChem);
 chemInspector=(f=>it=>f(it).replace('IGCSE notes','Notes'))(chemInspector);
 const fmtSpecies=(k,n)=>`<div class="crow"><span>${esc(ionName(k))}</span><span>${n<0.001?(n*1000).toFixed(2)+' mmol':n.toFixed(4)+' mol'}</span></div>`;
-contentsHTML=function(it){const A=analyse(it),cs=(it.contents||[]).filter(e=>e.c!=='_ions'),L=looseOf(it),T=it.state.temp??RT;let h='';
-  const log=(it.state.log||[]).slice(-4).reverse();
-  h+=`<div class="i-sec"><div class="i-lab">Temperature</div><p><b style="font-family:var(--f-num)">${T.toFixed(1)} °C</b>${it.state.boil>now()?' · boiling':''}</p></div>`;
-  if(log.length)h+=`<div class="i-sec"><div class="i-lab">What you see</div>${log.map((l,i)=>`<p${i?' class="tip"':''}>${esc(l.m)}${l.eq?`<span class="x-eq">${esc(l.eq)}</span>`:''}</p>`).join('')}</div>`;
-  h+=`<div class="i-sec"><div class="i-lab">Contents</div>`;
-  if(!cs.length&&!(L&&Object.keys(L.ions).length))return h+`<p class="muted">Empty. Drag a chemical from the Chemicals tab onto it, or select it and tap a chemical.</p></div>`;
-  h+=`<div class="clist">${cs.map(e=>{const C=CHEM[e.c];const dis=C.st==='s'&&A.dissolved.some(x=>x.c===e.c);
-    return `<div class="crow"><span><i class="swatch" style="background:${C.ind&&A.pH!=null?(indColour(C.ind,A.pH)||'#f2f2f2'):(e.col||(C.acol&&dis?C.acol:C.col))}"></i>${esc(C.n)}${C.st==='s'?(dis?' (dissolved)':C.ppt?' (precipitate)':''):''}</span><span>${fmtAmt(C,e.a)}</span></div>`;}).join('')}</div>`;
-  if(L&&Object.keys(L.ions).length){const list=Object.entries(L.ions).filter(([k,n])=>n>1e-7&&k!=='H'&&k!=='OH').sort((a,b)=>b[1]-a[1]).slice(0,8);
-    if(list.length)h+=`<div class="i-lab" style="margin-top:6px">${A.Vaq>0?'Dissolved (made by reactions)':'Left behind'}</div><div class="clist">${list.map(([k,n])=>fmtSpecies(k,n)).join('')}</div>`;}
-  h+=`<div class="crow" style="margin-top:4px"><span class="muted">Liquid volume</span><span>${A.V.toFixed(1)} cm³</span></div>`;
-  if(A.Vorg>0&&A.Vaq>0)h+=`<p class="muted">Two layers: the organic liquid is ${A.orgDense?'denser, so it sinks below':'less dense, so it floats on'} the water layer.</p>`;
-  if(A.cloud>0.05)h+=`<p class="muted">Cloudy (${Math.round(A.cloud*100)}%): ${A.cloud>0.6?'a cross drawn under the flask can no longer be seen.':'a cross drawn under the flask is still visible.'}</p>`;
-  const nonppt=A.solids.filter(e=>!CHEM[e.c].ppt);if(nonppt.length)h+=`<p class="muted">Undissolved solid at the bottom${A.Vaq>0?' (insoluble, or it needs to react first)':''}.</p>`;
-  const G=it.state.gas;if(G){const list=Object.keys(G).filter(k=>G[k]>1e-7);if(list.length)h+=`<p class="muted">Gas given off so far: ${list.map(k=>CHEM[k].f+' '+Math.round(G[k]*24000)+' cm³').join(', ')}.</p>`;}
-  h+='</div>';
-  if(A.pH!=null){h+=`<div class="i-sec"><div class="i-lab">pH (calculated)</div>${phBlock(A.pH)}`;
-    A.inds.forEach(([ind])=>{const C=CHEM_ORDER.map(k=>CHEM[k]).find(c=>c.ind===ind);h+=`<p class="muted">${esc(C.n)} is <b>${indName(ind,A.pH)}</b>.</p>`;});h+='</div>';}
-  if(it.type==='burette'){const t=containerBelow(it);h+=`<div class="i-sec"><div class="i-lab">Run out of the tap</div>
+/* history for the small graphs in the panel (kept in memory only, one point a second) */
+const HIST=new WeakMap();
+function histOf(it){let h=HIST.get(it);if(!h){h=[];HIST.set(it,h);}return h;}
+setInterval(()=>{const t=now();for(const c of items){if(!isContainer(c)||!c.contents?.length)continue;const A=analyse(c),h=histOf(c);
+  h.push({t,T:c.state.temp??RT,pH:A.pH,g:Object.values(c.state.gas||{}).reduce((s,v)=>s+v,0)*24000});if(h.length>180)h.shift();}},1000);
+function spark(h,key,col,unit,dp){const pts=h.filter(p=>p[key]!=null);if(pts.length<3)return '';const W=232,H=46,t0=pts[0].t,t1=pts[pts.length-1].t;
+  let lo=Math.min(...pts.map(p=>p[key])),hi=Math.max(...pts.map(p=>p[key]));if(hi-lo<(key==='T'?2:key==='pH'?0.4:5)){const m=(hi+lo)/2,r=key==='T'?1:key==='pH'?0.2:2.5;lo=m-r;hi=m+r;}
+  const X=p=>4+(W-8)*(p.t-t0)/Math.max(1,t1-t0),Y=v=>H-6-(H-12)*(v-lo)/(hi-lo);
+  const d=pts.map((p,i)=>(i?'L':'M')+X(p).toFixed(1)+','+Y(p[key]).toFixed(1)).join(' '),last=pts[pts.length-1][key];
+  return `<svg class="spk" viewBox="0 0 ${W} ${H}" role="img" aria-label="${key} over the last ${Math.round((t1-t0)/1000)} s"><path d="${d}" style="fill:none;stroke:${col};stroke-width:2;stroke-linejoin:round"/><circle cx="${X(pts[pts.length-1]).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="2.6" style="fill:${col}"/>
+    <text x="4" y="10" class="spk-t">${hi.toFixed(dp)}${unit}</text><text x="4" y="${H-1}" class="spk-t">${lo.toFixed(dp)}${unit}</text><text x="${W-4}" y="${H-1}" text-anchor="end" class="spk-t">last ${Math.round((t1-t0)/1000)} s</text></svg>`;}
+const limitsP=it=>it.type==='autoclave'||['beaker','conical','testtube','boilingtube','rbf','volflask','gasjar','sepfunnel','cylinder'].includes(it.type);
+const SEC=(icon,title,body,extra='')=>`<section class="i-sec cs${extra}"><h3 class="cs-h"><span class="cs-i" aria-hidden="true">${icon}</span>${title}</h3>${body}</section>`;
+const phWord=p=>p<3?'strongly acidic':p<6.5?'acidic':p<=7.5?'neutral':p<11?'alkaline':'strongly alkaline';
+contentsHTML=function(it){const A=analyse(it),cs=(it.contents||[]).filter(e=>e.c!=='_ions'),L=looseOf(it),T=it.state.temp??RT,h0=histOf(it);let h='';
+  const log=(it.state.log||[]).slice(-4).reverse(),cond=it.state.cond,H=heatSources(it),bi=boilInfo(it);
+  /* 1. what you see */
+  if(log.length)h+=SEC('👁','What you see',log.map((l,i)=>`<p${i?' class="tip"':''}>${esc(l.m)}${l.eq?`<span class="x-eq">${esc(l.eq)}</span>`:''}</p>`).join(''),' cs-see');
+  /* 2. temperature */
+  {const prev=h0.length>4?h0[h0.length-5].T:T,dT=T-prev,trend=Math.abs(dT)<0.15?'steady':dT>0?'rising':'falling';
+    const src=cond?.on?`Held at ${cond.T} °C (Conditions tab)`:H.bath!=null?`In a bath at ${H.bath.toFixed(0)} °C`:H.P>0?(H.elec?'On a heater':'Over a flame'):'Not being heated';
+    let b=`<div class="cs-big"><b>${T.toFixed(1)} °C</b><span class="cs-tag ${trend}">${trend==='rising'?'▲ rising':trend==='falling'?'▼ falling':'● steady'}</span></div>`;
+    b+=`<dl class="ro"><dt>Heat source</dt><dd>${esc(src)}</dd>${bi?`<dt>Boils at</dt><dd>about ${Math.round(bi.bp)} °C (${esc(bi.C.n.toLowerCase())})${it.state.boil>now()?' · <b>boiling now</b>':''}</dd>`:''}${cond?.on&&limitsP(it)?`<dt>Pressure</dt><dd>${cond.P} atm (sealed)</dd>`:''}${cond?.cat?`<dt>Catalyst</dt><dd>${esc(window.LabCond?.CAT[cond.cat]?.[0]||cond.cat)}</dd>`:''}</dl>`;
+    b+=spark(h0,'T','#d2551f',' °C',0);h+=SEC('🌡️','Temperature',b);}
+  /* 3. contents */
+  if(!cs.length&&!(L&&Object.keys(L.ions).length))return h+SEC('⚗️','Contents','<p class="muted">Empty. Drag a chemical from the Chemicals tab onto it, or select it and tap a chemical.</p>');
+  {let b=`<div class="clist">${cs.map(e=>{const C=CHEM[e.c];const dis=C.st==='s'&&A.dissolved.some(x=>x.c===e.c);
+      const kind=C.st==='g'?'gas':C.st==='l'?(C.imm?'liquid (separate layer)':'liquid'):C.st==='aq'?(C.conc?`solution, ${C.conc} mol/dm³`:'solution'):dis?'dissolved':C.ppt?'precipitate':'solid';
+      return `<div class="crow"><span><i class="swatch" style="background:${C.ind&&A.pH!=null?(indColour(C.ind,A.pH)||'#f2f2f2'):(e.col||(C.acol&&dis?C.acol:C.col))}"></i>${esc(C.n)} <small class="cs-k">${kind}</small></span><span>${fmtAmt(C,e.a)}</span></div>`;}).join('')}</div>`;
+    b+=`<dl class="ro"><dt>Liquid volume</dt><dd>${A.V.toFixed(1)} of ${Math.round(fullOf(it))} cm³</dd>${A.mass>0?`<dt>Mass of contents</dt><dd>${A.mass.toFixed(2)} g</dd>`:''}</dl>`;
+    if(A.Vorg>0&&A.Vaq>0)b+=`<p class="muted">Two layers: the organic liquid is ${A.orgDense?'denser, so it sinks below':'less dense, so it floats on'} the water layer.</p>`;
+    h+=SEC('⚗️','Contents',b);}
+  /* 4. dissolved species, as concentrations */
+  if(L&&Object.keys(L.ions).length&&A.Vaq>0){const list=Object.entries(L.ions).filter(([k,n])=>n>1e-7&&k!=='H'&&k!=='OH').sort((a,b)=>b[1]-a[1]).slice(0,10),V=A.Vaq/1000;
+    if(list.length)h+=SEC('💧','Dissolved in the water',`<div class="clist">${list.map(([k,n])=>`<div class="crow"><span>${esc(ionName(k))}</span><span>${(n/V)<0.01?((n/V)*1000).toFixed(2)+' mmol/dm³':(n/V).toFixed(3)+' mol/dm³'} <small class="cs-k">${n<0.001?(n*1000).toFixed(2)+' mmol':n.toFixed(4)+' mol'}</small></span></div>`).join('')}</div>`);}
+  else if(L&&Object.keys(L.ions).length){const list=Object.entries(L.ions).filter(([k,n])=>n>1e-7).slice(0,8);if(list.length)h+=SEC('🧂','Left behind (dry)',`<div class="clist">${list.map(([k,n])=>fmtSpecies(k,n)).join('')}</div>`);}
+  /* 5. solids and solubility */
+  {const nonppt=A.solids.filter(e=>!CHEM[e.c].ppt),ppts=A.solids.filter(e=>CHEM[e.c].ppt);let b='';
+    if(A.cloud>0.05)b+=`<p class="muted">Cloudy (${Math.round(A.cloud*100)}%): ${A.cloud>0.6?'a cross drawn under the flask can no longer be seen.':'a cross drawn under the flask is still visible.'}</p>`;
+    if(ppts.length)b+=`<p class="muted">Precipitate: ${ppts.map(e=>esc(CHEM[e.c].n)).join(', ')}. Filter it off to collect it.</p>`;
+    if(nonppt.length){const LS=window.LabSol,sol=A.Vaq>0&&LS?nonppt.filter(e=>LS.S[e.c]):[];
+      b+=`<p class="muted">Undissolved solid at the bottom${A.Vaq>0?(sol.length?': still dissolving, or the solution is saturated.':': insoluble in water, or it needs to react first.'):'.'}</p>`;
+      sol.forEach(e=>{const C=CHEM[e.c],S=LS.sAt(e.c,T),cap=S*A.Vaq/100,dis=cap>0?Math.min(1,(()=>{if(C.ion){let D=Infinity;for(const k in C.ion)D=Math.min(D,amt(it,k)/C.ion[k]);return D*C.M/cap;}const tw=cs.find(z=>z.c===e.c+'_d');return tw?tw.a/cap:0;})()):0;
+        b+=`<div class="cs-sat"><b class="cs-n">${esc(C.n)}</b><span class="muted">Solubility at ${T.toFixed(0)} °C: <b>${(+S.toPrecision(3))} g</b> per 100 g water</span>
+          <div class="cs-bar" title="How close the solution is to saturated"><i style="width:${(100*dis).toFixed(0)}%"></i></div><p class="muted">${dis>0.98?'<b>Saturated</b>: no more dissolves at this temperature.':`${Math.round(100*dis)}% saturated: up to ${(+cap.toPrecision(3))} g can dissolve in ${A.Vaq.toFixed(0)} cm³.`}</p></div>`;});}
+    if(b)h+=SEC('🧱','Solids & solubility',b);}
+  /* 6. pH */
+  if(A.pH!=null){let b=`${phBlock(A.pH)}<p class="muted"><b>${phWord(A.pH)}</b>${A.Vaq>0?` · [H⁺] ≈ ${Math.pow(10,-A.pH).toExponential(1)} mol/dm³`:''}</p>`;
+    A.inds.forEach(([ind])=>{const C=CHEM_ORDER.map(k=>CHEM[k]).find(c=>c.ind===ind);b+=`<p class="muted">${esc(C.n)} is <b>${indName(ind,A.pH)}</b>.</p>`;});
+    b+=spark(h0,'pH','#6c3fd1','',1);h+=SEC('🧪','pH',b);}
+  /* 7. gases */
+  {const G=it.state.gas,list=G?Object.keys(G).filter(k=>G[k]>1e-7):[],inside=cs.filter(e=>CHEM[e.c]?.st==='g'&&e.a>1e-7);let b='';
+    if(list.length)b+=`<dl class="ro"><dt>Given off so far</dt><dd>${list.map(k=>CHEM[k].f+' '+Math.round(G[k]*24000)+' cm³').join(', ')}</dd></dl>`+spark(h0,'g','#2f6fd0',' cm³',0);
+    if(inside.length)b+=`<dl class="ro"><dt>Inside (sealed)</dt><dd>${inside.map(e=>CHEM[e.c].f+' '+Math.round(e.a*24000)+' cm³').join(', ')}</dd></dl>`;
+    if(it.state.fizz>now())b+=`<p class="muted"><b>Fizzing now.</b></p>`;
+    if(b)h+=SEC('💨','Gases',b);}  if(it.type==='burette'){const t=containerBelow(it);h+=`<div class="i-sec"><div class="i-lab">Run out of the tap</div>
     ${t?`<p class="muted">Into <b>${esc(nameOf(t))}</b> below.</p>`:`<p class="muted">Put a flask under the tap first.</p>`}
     <div class="seg">${[[0.05,'1 drop'],[0.1,'0.10 cm³'],[1,'1.00 cm³'],[5,'5.00 cm³']].map(([a,l])=>`<button type="button" class="act" data-run="${a}"${t&&A.V>0?'':' disabled'}>${l}</button>`).join('')}</div></div>`;}
   if(it.type==='sepfunnel'){const t=containerBelow(it);h+=`<div class="i-sec"><div class="i-lab">Run off the bottom layer</div>
@@ -805,6 +842,7 @@ function tick(){const t=now(),dt=Math.min(1,(t-lastTick)/1000)*speed;lastTick=t;
     if(!c.contents?.length){const Tg=c.state.cond?.on?c.state.cond.T:RT;if(Math.abs(T0-Tg)>0.05){c.state.temp=T0+(Tg-T0)*(1-Math.exp(-dt/(c.state.cond?.on?4:30)));dirty=true;}continue;}
     const A=analyse(c);
     if(A.Vaq>0)c.contents.forEach(e=>{const h=DHSOL[e.c],C=CHEM[e.c];if(h==null||!C.sol)return;const mol=e.a/C.M,dq=mol-(e.dq||0);if(Math.abs(dq)>1e-9){addHeat(c,-h*1000*dq);e.dq=mol;}});
+    if(window.LabSol)window.LabSol.step(c,dt);
     const ca=c.contents.find(e=>e.c==='h2so4conc');if(ca&&waterVol(c)>0.5){const mol=ca.a/1000*18,dq=mol-(ca.dq||0);if(dq>1e-9){addHeat(c,30000*dq);ca.dq=mol;if(dq>0.002)note(c,'The mixture gets very hot as the concentrated acid mixes with water.');}}
     const H=heatSources(c),Cp=heatCap(c),hasLiq=analyse(c).V>0;let T=c.state.temp??RT;
     if(c.state.cond?.on)T+=(c.state.cond.T-T)*(1-Math.exp(-dt/2.5));
@@ -843,7 +881,7 @@ svg.addEventListener('pointerup',()=>{const d=downInfo;downInfo=null;if(!d)retur
   const st=document.createElement('style');st.textContent=`.bub{transform-box:fill-box;animation:bub 1.1s linear infinite}@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-26px);opacity:0}}
   .steam path{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.5;stroke-linecap:round;animation:stm 1.6s ease-in-out infinite alternate}@keyframes stm{from{opacity:.15}to{opacity:.6}}
   @media (prefers-reduced-motion:reduce){.bub,.steam path{animation:none}}`;document.head.appendChild(st);}
-window.LabX={cleanup,ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
+window.LabX={loose,addHeat,cleanup,ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
 
 }catch(e){console.error('Lab extension failed',e);}
 

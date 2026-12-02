@@ -82,11 +82,13 @@ RX.forEach(r=>{if(!r.note&&!r.eq&&EQ[r.id])r.eq=EQ[r.id];});
 /* ---------------- A Level apparatus ---------------- */
 const E0={zinc:['Zn2',-0.76,2,'Zn²⁺(aq) + 2e⁻ ⇌ Zn(s)','Zn(s)','Zn²⁺(aq)'],copper:['Cu2',0.34,2,'Cu²⁺(aq) + 2e⁻ ⇌ Cu(s)','Cu(s)','Cu²⁺(aq)'],
   iron:['Fe2',-0.44,2,'Fe²⁺(aq) + 2e⁻ ⇌ Fe(s)','Fe(s)','Fe²⁺(aq)'],silver:['Ag',0.80,1,'Ag⁺(aq) + e⁻ ⇌ Ag(s)','Ag(s)','Ag⁺(aq)'],
-  magnesium:['Mg2',-2.37,2,'Mg²⁺(aq) + 2e⁻ ⇌ Mg(s)','Mg(s)','Mg²⁺(aq)']};
+  magnesium:['Mg2',-2.37,2,'Mg²⁺(aq) + 2e⁻ ⇌ Mg(s)','Mg(s)','Mg²⁺(aq)'],lead:['Pb2',-0.13,2,'Pb²⁺(aq) + 2e⁻ ⇌ Pb(s)','Pb(s)','Pb²⁺(aq)'],
+  nickel:['Ni2',-0.25,2,'Ni²⁺(aq) + 2e⁻ ⇌ Ni(s)','Ni(s)','Ni²⁺(aq)']};
 const ED=REG.electrode;
 ED.variants.push({id:'zinc',label:'(zinc)',w:12,h:150,mass:40,col:'#a9b4bd'},{id:'iron',label:'(iron)',w:12,h:150,mass:40,col:'#6e6a66'},
-  {id:'silver',label:'(silver)',w:10,h:150,mass:40,col:'#d8dde1'},{id:'magnesium',label:'(magnesium ribbon)',w:6,h:150,mass:5,col:'#c9ccd0'});
-ED.readout=it=>[['Type',{graphite:'inert',platinum:'inert (for ion/ion couples)',copper:'copper: Cu²⁺/Cu',zinc:'zinc: Zn²⁺/Zn',iron:'iron: Fe²⁺/Fe',silver:'silver: Ag⁺/Ag',magnesium:'magnesium: Mg²⁺/Mg'}[variantOf(it).id]]];
+  {id:'silver',label:'(silver)',w:10,h:150,mass:40,col:'#d8dde1'},{id:'magnesium',label:'(magnesium ribbon)',w:6,h:150,mass:5,col:'#c9ccd0'},
+  {id:'lead',label:'(lead)',w:12,h:150,mass:60,col:'#7d8590'},{id:'nickel',label:'(nickel)',w:12,h:150,mass:40,col:'#b9b49c'});
+ED.readout=it=>[['Type',{graphite:'inert',platinum:'inert (for ion/ion couples)',copper:'copper: Cu²⁺/Cu',zinc:'zinc: Zn²⁺/Zn',iron:'iron: Fe²⁺/Fe',silver:'silver: Ag⁺/Ag',magnesium:'magnesium: Mg²⁺/Mg',lead:'lead: Pb²⁺/Pb',nickel:'nickel: Ni²⁺/Ni'}[variantOf(it).id]]];
 {const c=(ED.controls||[]).find(k=>k.key==='term');if(c&&!c.options.some(o=>o[0]==='V'))c.options.push(['V','To voltmeter']);}
 ED.tip='Graphite and platinum are inert. A copper anode dissolves in electrolysis. For a cell, dip a metal into a solution of its own ions, wire it "To voltmeter", and join the two beakers with a salt bridge.';
 register({id:'voltmeter',name:'High-resistance voltmeter',cat:'electric',tags:['surface-ok'],z:4,w:96,h:74,mass:400,defaults:{},
@@ -112,8 +114,11 @@ function potential(el,c){const ions=X.sampleIons(c),V=Math.max(1e-6,X.analyse(c)
   if(ions.MnO4>1e-7)return {E:1.51,half:'MnO₄⁻ + 8H⁺ + 5e⁻ ⇌ Mn²⁺ + 4H₂O',n:5};
   if(ions.Cr2O7>1e-7)return {E:1.33,half:'Cr₂O₇²⁻ + 14H⁺ + 6e⁻ ⇌ 2Cr³⁺ + 7H₂O',n:6};
   if(ions.Fe3>1e-7||ions.Fe2>1e-7)return {E:0.77+0.059*lg(cc('Fe3')/cc('Fe2')),half:'Fe³⁺(aq) + e⁻ ⇌ Fe²⁺(aq)',red:'Fe²⁺(aq)',ox:'Fe³⁺(aq)',n:1};
+  if(ions.Cl2>1e-7)return {E:1.36,half:'Cl₂ + 2e⁻ ⇌ 2Cl⁻',n:2};
   if(ions.Br2>1e-7)return {E:1.09,half:'Br₂ + 2e⁻ ⇌ 2Br⁻',n:2};
   if(ions.I2>1e-7)return {E:0.54,half:'I₂ + 2e⁻ ⇌ 2I⁻',n:2};
+  if(ions.FeCN63>1e-7||ions.FeCN64>1e-7)return {E:0.36+0.059*lg(cc('FeCN63')/cc('FeCN64')),half:'[Fe(CN)₆]³⁻ + e⁻ ⇌ [Fe(CN)₆]⁴⁻',n:1};
+  if(ions.VO2p>1e-7)return {E:1.00,half:'VO₂⁺ + 2H⁺ + e⁻ ⇌ VO²⁺ + H₂O',n:1};
   return null;}
 const gcd=(a,b)=>b?gcd(b,a%b):a,co=n=>n===1?'':n;
 function cellTick(){let dirty=false;
