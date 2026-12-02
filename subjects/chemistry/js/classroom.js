@@ -206,7 +206,7 @@
   // the student's name comes first, so Hand in is one press at the end
   function hwWho(ask) {
     const box = $('#hwWho'); if (!box || !HW) return; const { S } = HW;
-    box.innerHTML = ask ? `<div class="hw-who is-ask"><label for="hwName"><b>Your registration number</b> (no names, please)</label><div class="t-link"><input id="hwName" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="e.g. 21034" value="${esc(S.name || store.get('gc.name', ''))}"><button type="button" class="btn" data-hw="start">${S.name ? 'Save' : 'Start the homework'} ${ARROW}</button></div></div>`
+    box.innerHTML = ask ? `<div class="hw-who is-ask"><label for="hwName"><b>Your registration number</b> (no names, please)</label><div class="t-link"><input id="hwName" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="e.g. 00000" value="${esc(S.name || store.get('gc.name', ''))}"><button type="button" class="btn" data-hw="start">${S.name ? 'Save' : 'Start the homework'} ${ARROW}</button></div></div>`
       : `<div class="hw-who"><span>🪪 Registration number <b>${esc(S.name)}</b></span><button type="button" class="chip" data-hw="rename">Wrong number? Change it</button></div>`;
     if (ask) setTimeout(() => { const i = $('#hwName'); if (i && !i.value) i.focus(); }, 30);
   }
@@ -317,8 +317,8 @@
           <div id="tQ"></div></li>
         <li class="panel t-step"><h2><i>3</i>Name it and send it</h2>
           <div class="t-form"><label>Title<input id="tTitle" type="text" placeholder="e.g. Atomic structure homework"></label>
-            <label>Class<input id="tClass" type="text" placeholder="e.g. 10M" value="${esc(prof.cl || '')}"></label>
-            <label>Your name<input id="tBy" type="text" placeholder="e.g. Mr Lee" value="${esc(prof.by || '')}"></label>
+            <label>Class<input id="tClass" type="text" placeholder="e.g. Class A" value="${esc(prof.cl || '')}"></label>
+            <label>Your name<input id="tBy" type="text" placeholder="e.g. Ms Rivera" value="${esc(prof.by || '')}"></label>
             <label>Due date<input id="tDue" type="date" min="${today()}"></label>
             <label>Quilio Tutor during this homework<select id="tTutor"><option value="">Off (students can't use it)</option><option value="h">Hints only (no answers)</option></select></label></div>
           <button type="button" class="btn" data-t="make">Make the homework link ${ARROW}</button><div id="tOut"></div></li></ol>
@@ -755,7 +755,7 @@ Any questions, just reply to this email.` });
     document.title = 'Teacher codes · Quilio';
     v.innerHTML = `<div class="page cr teach">${crumbs(['For teachers', 'Teacher codes'])}<header class="page-head"><p class="kicker">Admin</p><h1>Teacher codes</h1><p>Make a teacher code for each teacher and email it to them. Teachers use it to set homework and to see their classes' results.</p></header>
       ${SYNC() ? `<div class="panel t-tc"><label for="adKey"><b>Admin key</b> (the one you wrote in the Google Sheet script)</label><div class="t-link"><input id="adKey" type="password" autocomplete="off" value="${esc(store.get('gc.admin.key', ''))}"><button type="button" class="btn small ghost" data-ad="list">Show my teachers</button></div><p class="t-msg" id="adMsg"></p></div>
-      <div class="panel t-step"><h2><i>+</i>New teacher</h2><div class="t-form"><label>Teacher's name<input id="adName" type="text" placeholder="e.g. Mr Lee"></label><label>Email<input id="adMail" type="email" placeholder="e.g. lee@school.edu"></label></div><button type="button" class="btn" data-ad="make">Make a teacher code ${ARROW}</button><div id="adOut"></div></div>
+      <div class="panel t-step"><h2><i>+</i>New teacher</h2><div class="t-form"><label>Teacher's name<input id="adName" type="text" placeholder="e.g. Ms Rivera"></label><label>Email<input id="adMail" type="email" placeholder="e.g. teacher@example.com"></label></div><button type="button" class="btn" data-ad="make">Make a teacher code ${ARROW}</button><div id="adOut"></div></div>
       <section class="ad-list" id="adList"></section>` : '<div class="panel cr-empty"><h2>The results hand-in is not set up</h2><p>Put the Google Apps Script address in js/sync-config.js first.</p></div>'}</div>`;
     if (SYNC() && store.get('gc.admin.key', '')) adList();
   }

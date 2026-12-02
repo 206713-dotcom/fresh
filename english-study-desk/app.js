@@ -165,7 +165,7 @@ const views = {
   ])+'<p>'+download("revision-timetable.csv","Download the revision timetable")+'</p>'),
   resources,
   progress,
-  about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><form id="contact"><label>Name<input name="name" autocomplete="name" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Message<textarea name="message" required></textarea></label><button class="primary" type="submit">Download feedback draft</button><p id="contact-status" role="status"></p></form><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
+  about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><p>Questions, ideas or a mistake to report? '+link("https://docs.google.com/forms/d/e/1FAIpQLSf57McBEJnYkM99qsrUHeWS54umPlMcRUQtXr7GAxyG388Tew/viewform","Send feedback with the Literature in English contact form")+'</p><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
 };
 
 function updateExamYear(event) {
@@ -214,18 +214,6 @@ function render() {
   if (route==="reference") wireWritingReference();
   if (route==="syllabus" || route==="anthology") $("#page .exam-year").onchange = updateExamYear;
   if (route==="progress") $("#next-improvement").textContent = saved.improvement || "Save an improvement after reviewing a response.";
-  if (route==="about") $("#contact").onsubmit = event => {
-    event.preventDefault();
-    const draft = new FormData(event.target);
-    const blob = new Blob(["English Study Desk feedback\n\nName: "+draft.get("name")+"\nEmail: "+draft.get("email")+"\n\n"+draft.get("message")+"\n"],{type:"text/plain"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "study-desk-feedback.txt";
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    $("#contact-status").textContent = "Feedback draft prepared.";
-  };
 }
 function wireQuiz(category,questions = quizzes[category]) {
   const form = $("#quiz");

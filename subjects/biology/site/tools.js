@@ -746,7 +746,10 @@ export function createTools(ctx) {
       if (e.target.closest('#stImpYes') && pending) {
         const { d, extra } = pending; pending = null;
         if (!save(d)) { msg('#stDMsg', 'Could not save. Your browser storage may be full.'); return; }
-        if (extra && extra.practice && typeof extra.practice === 'object') lsSet('bio.practice', extra.practice);
+        if (extra && extra.practice && typeof extra.practice === 'object') {   // only plain numbers and text, so a shared file can never put markup on the page
+          const clean = {}; for (const [k, v] of Object.entries(extra.practice)) { if (!/^[\w.-]{1,80}$/.test(k) || !v || typeof v !== 'object') continue; const n = x => (Number.isFinite(+x) ? +x : 0); clean[k] = { score: n(v.score), max: n(v.max), answer: String(v.answer == null ? '' : v.answer).slice(0, 4000), at: n(v.at) }; }
+          lsSet('bio.practice', clean);
+        }
         if (extra && extra.lab && typeof extra.lab === 'object') Object.entries(extra.lab).forEach(([k, v]) => { if (/^bio\.lab\.[\w-]+$/.test(k)) lsSet(k, v); });
         $('#stImport', root).hidden = true; msg('#stDMsg', 'Progress loaded.'); dispatchEvent(new HashChangeEvent('hashchange')); return;
       }

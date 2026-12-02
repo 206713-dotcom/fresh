@@ -4,7 +4,7 @@
 
 **EcBiz is an independent, student-built revision platform for Cambridge IGCSE Business Studies (0264).** It turns the syllabus into a loop: learn the idea — in an interactive lesson or a short animated concept video — answer the command word, get marked against the assessment objectives, find the gap, and come back to it later.
 
-**Built by Jayden Tan, Year 11.**
+**Built by a Year 11 student.**
 
 **Where it stands:** EcBiz has been tested with a small group of classmates and shared with my school for review. It is in early use, not widely used, and I am not claiming otherwise.
 
@@ -903,4 +903,4 @@ Official Cambridge syllabi, specimen papers and mark schemes remain the property
 
 ---
 
-Built by **Jayden Tan**, a Year 11 IGCSE student, for classmates who wanted more exam-style practice. If you find a mistake, flag it in the app or open an issue on GitHub so I can correct it.
+Built by a Year 11 IGCSE student for classmates who wanted more exam-style practice. If you find a mistake, flag it in the app or open an issue on GitHub so I can correct it.

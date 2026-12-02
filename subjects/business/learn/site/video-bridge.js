@@ -275,7 +275,7 @@
     if (!d || typeof d !== 'object' || d.type !== OPEN_TYPE) return;
     /* Accept same-origin messages and messages from our embedding frame. */
     var ok = true;
-    try { if (location.origin && e.origin && e.origin !== location.origin && e.source !== window.parent) ok = false; } catch (e2) { }
+    try { if (e.origin !== location.origin) ok = false; } catch (e2) { ok = false; }   // this site's own pages only
     if (!ok) return;
     var id = d.id != null ? d.id : (d.videoId != null ? d.videoId : d.video_id);
     if (id == null) return;
