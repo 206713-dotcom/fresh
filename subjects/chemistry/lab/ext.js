@@ -766,7 +766,7 @@ contentsHTML=function(it){const A=analyse(it),cs=(it.contents||[]).filter(e=>e.c
   {const prev=h0.length>4?h0[h0.length-5].T:T,dT=T-prev,trend=Math.abs(dT)<0.15?'steady':dT>0?'rising':'falling';
     const src=cond?.on?`Held at ${cond.T} °C (Conditions tab)`:H.bath!=null?`In a bath at ${H.bath.toFixed(0)} °C`:H.P>0?(H.elec?'On a heater':'Over a flame'):'Not being heated';
     let b=`<div class="cs-big"><b>${T.toFixed(1)} °C</b><span class="cs-tag ${trend}">${trend==='rising'?'▲ rising':trend==='falling'?'▼ falling':'● steady'}</span></div>`;
-    b+=`<dl class="ro"><dt>Heat source</dt><dd>${esc(src)}</dd>${bi?`<dt>Boils at</dt><dd>about ${Math.round(bi.bp)} °C (${esc(bi.C.n.toLowerCase())})${it.state.boil>now()?' · <b>boiling now</b>':''}</dd>`:''}${cond?.on&&limitsP(it)?`<dt>Pressure</dt><dd>${cond.P} atm (sealed)</dd>`:''}${cond?.cat?`<dt>Catalyst</dt><dd>${esc(cond.cat)}</dd>`:''}</dl>`;
+    b+=`<dl class="ro"><dt>Heat source</dt><dd>${esc(src)}</dd>${bi?`<dt>Boils at</dt><dd>about ${Math.round(bi.bp)} °C (${esc(bi.C.n.toLowerCase())})${it.state.boil>now()?' · <b>boiling now</b>':''}</dd>`:''}${cond?.on&&limitsP(it)?`<dt>Pressure</dt><dd>${cond.P} atm (sealed)</dd>`:''}${cond?.cat?`<dt>Catalyst</dt><dd>${esc(window.LabCond?.CAT[cond.cat]?.[0]||cond.cat)}</dd>`:''}</dl>`;
     b+=spark(h0,'T','#d2551f',' °C',0);h+=SEC('🌡️','Temperature',b);}
   /* 3. contents */
   if(!cs.length&&!(L&&Object.keys(L.ions).length))return h+SEC('⚗️','Contents','<p class="muted">Empty. Drag a chemical from the Chemicals tab onto it, or select it and tap a chemical.</p>');

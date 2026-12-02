@@ -129,7 +129,7 @@ const warned=new WeakMap(),lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
 function say(it,key,msg){const w=warned.get(it)||{};if(now()-(w[key]||0)<15000)return;w[key]=now();warned.set(it,w);X.note(it,msg);}
 const NOTSOLVENT=['h2so4conc','hno3conc','kohethanol'];
 function step(c,dt){if(!(dt>0))return;const A=X.analyse(c),Vw=A.Vaq-(c.contents||[]).reduce((s,e)=>s+(NOTSOLVENT.includes(e.c)?e.a:0),0),T=c.state.temp??20,cs=c.contents;if(!cs)return;
-  const kT=1+Math.max(0,T-20)/25;let changed=false;
+  const kT=(1+Math.max(0,T-20)/25)*(c.state.cond?.stir?3:1);let changed=false;
   /* no water: dissolved molecules come out as solid */
   if(Vw<0.02){for(const e of cs){const C=CHEM[e.c];if(C&&C.is&&C.st==='s'&&e.a>0){const s=cs.find(z=>z.c===C.is);if(s)s.a+=e.a;else cs.push({c:C.is,a:e.a});e.a=0;changed=true;}}
     if(changed)X.cleanup(c);return;}
