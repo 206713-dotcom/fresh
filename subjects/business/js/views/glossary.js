@@ -9,7 +9,6 @@
   var EC = window.EC;
   var h = EC.esc;
 
-  var QUIZLET_URL = "https://quizlet.com/user/Jayden_TAN53/folders/business-studies-0264";
   var MASTER_KEY = "glossaryMastered";
   var HIDE_KEY = "glossaryHideMastered";
 
@@ -79,14 +78,6 @@
                   '<button type="button" data-act="quickquiz" class="px-3.5 py-2 text-xs font-semibold rounded-md border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/60 transition-colors flex items-center gap-1.5"><span>⚡ Quick Quiz Drill</span></button>' +
                   '<button type="button" data-act="flashtoggle" class="px-4 py-2 text-xs font-semibold rounded-md border transition-colors ' + CLS.flashOff + '">Launch Flashcard Mode 🎴</button>' +
                 '</div>' +
-              '</div>' +
-              // Quizlet folder banner
-              '<div class="bg-[#EFF6FF] dark:bg-neutral-900 border border-[#BFDBFE] dark:border-neutral-700 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">' +
-                '<div>' +
-                  '<div class="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-[#60A5FA] uppercase tracking-wider mb-1">Official Quizlet Folder Available</div>' +
-                  '<p class="text-sm text-[#1E3A8A] dark:text-[#93C5FD]">Study curated Cambridge Business Studies 0264 digital flashcard sets and spaced repetition decks on Quizlet.</p>' +
-                '</div>' +
-                '<a href="' + QUIZLET_URL + '" target="_blank" rel="noopener noreferrer" class="shrink-0 bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold px-5 py-2.5 rounded-lg transition-colors inline-flex items-center gap-1.5"><span>Open Quizlet 0264 Folder</span><span aria-hidden="true">↗</span></a>' +
               '</div>' +
             '</div>' +
             // Filter and search bar
@@ -189,7 +180,6 @@
             '</div>' +
             '<div class="pt-3 border-t border-[#E7E5E4] dark:border-neutral-800 flex items-center justify-between text-[11px] text-[#78716C] dark:text-neutral-400">' +
               '<span>' + h(t.unit) + '</span>' +
-              '<a href="' + QUIZLET_URL + '" target="_blank" rel="noopener noreferrer" class="text-[#2563EB] dark:text-[#60A5FA] hover:underline">Quizlet Card ↗</a>' +
             '</div>' +
           '</div>';
         return html;

@@ -1657,12 +1657,8 @@
           insert: "https://www.cambridgeinternational.org/Images/718535-2027-specimen-paper-2-insert.pdf" },
         { title: "Cambridge IGCSE Business Studies 0264 Syllabus (2027–2029)",
           desc: "Complete qualification curriculum syllabus document detailing Assessment Objectives AO1–AO4, subject content, and grading.",
-          category: "Official Syllabus", local: true,
-          url: "./assets/aistudio/718123-2027-2029-syllabus_74cc6921.pdf" },
-        { title: "CAIE IGCSE Business Studies Revision Guide",
-          desc: "Comprehensive structured revision summary of all chapters and CIE examination technique guidelines.",
-          category: "Revision Guide", local: true,
-          url: "./assets/aistudio/CAIE_-_IGCSE_-_Business_Studies__1__c3cb68cc.pdf" }
+          category: "Official Syllabus",
+          url: "https://www.cambridgeinternational.org/Images/718123-2027-2029-syllabus.pdf" }
       ];
       function link(url, label, primary) {
         return '<a class="' + (primary ? CLS.archiveLinkPrimary : CLS.archiveLinkGhost) + '" href="' + h(url) +

@@ -15,23 +15,23 @@
     practice: './js/views/paper1.js?v=chunks1', paper1: './js/views/paper1.js?v=chunks1',
     paper2: './js/views/paper2.js?v=chunks1',
     checklist: './js/views/checklist.js?v=videos7',
-    glossary: './js/views/glossary.js?v=n1',
+    glossary: './js/views/glossary.js?v=n2',
     lessons: './js/views/lessons.js?v=balanced',
     progress: './js/views/progress.js?v=auditfix1',
     compare: './js/views/compare.js',
     'boss-battle': './js/views/boss.js?v=ecbizfix1', boss: './js/views/boss.js?v=ecbizfix1',
     mocks: './js/views/mocks.js?v=resume1', 'ai-marker': './js/views/ai-marker.js?v=fresh-8',
     videos: './js/views/videos.js?v=47',
-    misc: './js/views/misc.js?v=auditfix2', review: './js/views/misc.js?v=auditfix2',
-    sections: './js/views/misc.js?v=auditfix2', 'chapter-sheets': './js/views/misc.js?v=auditfix2',
-    archive: './js/views/misc.js?v=auditfix2', 'study-space': './js/views/misc.js?v=auditfix2',
-    achievements: './js/views/misc.js?v=auditfix2', avatar: './js/views/misc.js?v=auditfix2',
-    themes: './js/views/misc.js?v=auditfix2', flashcards: './js/views/misc.js?v=auditfix2',
-    extras: './js/views/extras.js', sources: './js/views/extras.js',
-    help: './js/views/extras.js', export: './js/views/extras.js',
+    misc: './js/views/misc.js?v=auditfix3', review: './js/views/misc.js?v=auditfix3',
+    sections: './js/views/misc.js?v=auditfix3', 'chapter-sheets': './js/views/misc.js?v=auditfix3',
+    archive: './js/views/misc.js?v=auditfix3', 'study-space': './js/views/misc.js?v=auditfix3',
+    achievements: './js/views/misc.js?v=auditfix3', avatar: './js/views/misc.js?v=auditfix3',
+    themes: './js/views/misc.js?v=auditfix3', flashcards: './js/views/misc.js?v=auditfix3',
+    extras: './js/views/extras.js?v=n1', sources: './js/views/extras.js?v=n1',
+    help: './js/views/extras.js?v=n1', export: './js/views/extras.js?v=n1',
     dashboard: './js/views/progress.js?v=auditfix1', signin: './js/views/progress.js?v=auditfix1',
     'sign-in': './js/views/progress.js?v=auditfix1', signup: './js/views/progress.js?v=auditfix1',
-    'sign-up': './js/views/progress.js?v=auditfix1', studyspace: './js/views/misc.js?v=auditfix2'
+    'sign-up': './js/views/progress.js?v=auditfix1', studyspace: './js/views/misc.js?v=auditfix3'
   };
   var loadedScripts = Object.create(null);
   function loadViewScript(name) {
