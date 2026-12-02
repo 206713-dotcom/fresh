@@ -275,3 +275,19 @@ html.lx-intro-cover body > :not(#lx-intro) { visibility: hidden !important; }
   html.lx-on:root body .topic-no b { font-size: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { #lx-intro { display: none; } }
+
+/* ---------- keep the rosette inside the page: it used to make every page 424px wide at 390px ---------- */
+html.lx-on:root body .page-head { overflow: clip; }
+
+/* ---------- achievements banner: .panel theming was repainting the dark band cream ----------
+   theme-shop injects its panel rule at runtime, so this needs !important to keep
+   the nav-green band and its cream/enamel foreground in every theme. */
+html.lx-on:root body .bt-ach-top.panel:not(.ai-card):not(.vid),
+html[data-theme] .bt-ach-top.panel {
+  background: linear-gradient(120deg, #10382c, #1e5741) !important;
+  border-color: #1e5741 !important;
+  color: #f6efd8 !important;
+}
+html.lx-on:root body .bt-ach-top .kicker { color: #dbe9a8 !important; }
+html.lx-on:root body .bt-ach-top .bt-ach-n b { color: #fff !important; }
+html.lx-on:root body .bt-ach-top .bt-ach-n span { color: #d9e3c3 !important; }

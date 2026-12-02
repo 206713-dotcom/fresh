@@ -296,6 +296,30 @@ html.lx-on:root body .start-top > .biz-explore .biz-explore-btn:active {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* Old workspace header: the pill sits in column 3 of a four-column bar, so a
+   pill-anchored 980px panel ran off the left edge (x=-225 at 1280, -70 at 390).
+   Anchor it to the viewport like the homepage panel; every tile stays in the
+   menu, it just opens centred and scrolls when it is taller than the screen. */
+.fresh-subject-bar > .biz-explore .biz-explore-panel {
+  position: fixed;
+  top: var(--fresh-subject-bar-height, 54px);
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  width: min(980px, calc(100vw - 24px));
+  max-height: min(78vh, calc(100svh - var(--fresh-subject-bar-height, 54px) - 24px));
+}
+/* Keep the pointer inside the wrapper between the pill and the centred panel. */
+.fresh-subject-bar > .biz-explore.is-open::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  right: -16px;
+  height: 16px;
+  pointer-events: auto;
+}
+
 /* On the homepage the panel is centred in the viewport: the pill sits between
    the badge and the other pills, so a centered wide panel stays fully on screen.
    Fixed positioning keeps it out of the hero's scroll/layout flow. */

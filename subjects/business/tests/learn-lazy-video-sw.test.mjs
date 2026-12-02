@@ -72,7 +72,7 @@ test('service worker takes over immediately and never serves a stale HTML shell'
   assert.match(sw, /if \(hit\) return hit/);
   /* registration is a best-effort, versioned tag */
   assert.match(html, /<script defer src="site\/sw-register\.js\?v=biz-SW2"/);
-  assert.match(html, /<script defer src="site\/app\.js\?v=biz-T7"/);
+  assert.match(html, /<script defer src="site\/app\.js\?v=biz-T8"/);
   assert.match(read('learn/site/sw-register.js'), /register\('\.\.\/sw\.js\?v=biz-SW2', \{ scope: '\.\.\/' \}\)\.catch/);
 });
 

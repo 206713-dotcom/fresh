@@ -26,7 +26,9 @@
   const TOUCH = typeof matchMedia === 'function' && matchMedia('(hover: none) and (pointer: coarse)').matches;
   function mount(host, o) {
     // o.load / o.save let a subject keep its ratings in its own saved state (Biology keeps them in fresh-biology-v1)
-    const get = o.load || (() => { try { return JSON.parse(localStorage.getItem(o.storeKey) || '{}') || {}; } catch (e) { return {}; } });
+    /* A truthy JSON primitive ("hello", 5, true) is not an object: writing a
+       rating to it throws in strict mode. Only accept a plain record. */
+    const get = o.load || (() => { try { const v = JSON.parse(localStorage.getItem(o.storeKey) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { return {}; } });
     const put = o.save || (v => { try { localStorage.setItem(o.storeKey, JSON.stringify(v)); } catch (e) { } });
     let R = get(), deck = o.startDeck || 'all', at = 0, revealed = false, filter = 'all', query = '', shown = 60;
     const cards = o.cards, byId = new Map(cards.map(c => [c.id, c]));
@@ -101,7 +103,7 @@
   }
   // progress figures for other pages (a record or dashboard)
   function summary(storeKey, ids) {
-    let R = {}; try { R = typeof storeKey === 'function' ? storeKey() : JSON.parse(localStorage.getItem(storeKey) || '{}') || {}; } catch (e) { }
+    let R = {}; try { const v = typeof storeKey === 'function' ? storeKey() : JSON.parse(localStorage.getItem(storeKey) || '{}'); R = v && typeof v === 'object' && !Array.isArray(v) ? v : {}; } catch (e) { }
     const n = { new: 0, learning: 0, mastered: 0, due: 0 }; ids.forEach(id => { n[status(R[id])]++; if (isDue(R[id])) n.due++; }); return n;
   }
   const cardId = s => { let h = 5381; for (const ch of String(s)) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return 'c' + h.toString(36); };

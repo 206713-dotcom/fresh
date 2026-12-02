@@ -107,6 +107,16 @@ test('Explore pill is icon-only with an accessible name at 400px and below', () 
     'the pill shares the search row instead of taking a third row');
 });
 
+test('old-workspace Explore panel is viewport-anchored, not pill-anchored', () => {
+  const panel = ruleWith(exploreCss, '.fresh-subject-bar > .biz-explore .biz-explore-panel', 'position');
+  assert.ok(panel, 'the workspace header panel has its own positioning rule');
+  assert.match(panel.body, /position:\s*fixed/, 'it is centred in the viewport, not anchored to the mid-header pill');
+  assert.match(panel.body, /left:\s*50%/);
+  assert.match(panel.body, /translate:\s*-50%/);
+  assert.doesNotMatch(panel.body, /right:\s*0/, 'the old right:0 anchor put 5 tiles off-screen at 1280px');
+  assert.match(panel.body, /width:\s*min\(980px,\s*calc\(100vw - 24px\)\)/, 'it also fits a 390px phone');
+});
+
 test('inline notes/footer links get 44px touch targets on coarse pointers and tablets', () => {
   const touch = findMedia(deviceCss,
     (c) => /pointer:\s*coarse/.test(c) && /max-width:\s*1180px/.test(c));

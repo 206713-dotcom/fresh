@@ -535,6 +535,10 @@
       const stopCC = window.BizCommandCoach.mount(view, { scope: 'terms' });
       if (typeof stopCC === 'function') cleanups.push(stopCC);
     }
+    /* Both extras append to the host. On a 275-term page that put the A-Z sort
+       and the command list below ~25,000px of cards; bring them up to the filter. */
+    const bar = $('.filterbar');
+    if (bar) $$('.ble-root, [data-biz-command-coach-list]', view).forEach(el => bar.after(el));
   }
   function cardList() {
     const seen = new Set(), out = [];
@@ -619,7 +623,7 @@
     updateNav(h);
     if (!h || h === 'start' || h === 'enter') return startShow();
     startHide();
-    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
+    if (h === 'business') vBoard(); else if (h === 'models') vModels(); else if (h === 'films') vFilms(); else if (h === 'terms') vTerms(); else if (h === 'flashcards') vCards(); else if (h === 'quiz') vQuiz(); else if (h === 'diagnostic') { document.title = 'Diagnostic test · EcBiz Business'; const stop = window.BizDiagnostic && window.BizDiagnostic.mount(view); if (typeof stop === 'function') cleanups.push(stop); } else if (h === 'record') vRecord(); else if (h === 'practice') vPractice(1); else if (h === 'practice/p2') vPractice(2); else if (h === 'tools') vTools(); else if (h === 'pastpapers' || h === 'tool/pastpapers') vPastPapers();
     else if (h === 'export' || h === 'sources' || h === 'help' || h.indexOf('info/') === 0) {
       const page = h.indexOf('info/') === 0 ? h.slice(5) : h;
       if (window.BizInfoPages && window.BizInfoPages.isPage(page)) {
