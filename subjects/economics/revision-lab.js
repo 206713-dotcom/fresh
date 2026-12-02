@@ -402,53 +402,49 @@ function revisionWrittenItems(state) {
   }
   return state.ids.map(id => questions.find(question => question.id === id))
     .filter(question => question && !question.options)
-    .map(({ id, marks }) => ({ key: id, id, marks }));
+    .map(({ id, marks, topic }) => ({ key: id, id, marks, topic }));
 }
 
 function markRevisionTest(state, status, retry, onlyKey) {
   const items = revisionWrittenItems(state).filter(({key}) => hasMockResponse(state,key) &&
     (onlyKey ? key === onlyKey : !state.grades?.[key]));
-  if (!items.length) return;
   const attemptId = state.attemptId;
+  if (!items.length && !pendingRevisionTests.has(attemptId)) return;
   status.classList.add('ecbiz-loading-status');
   status.setAttribute('data-loading', '');
-  status.textContent = 'Marking ' + items.length + ' written answers…';
+  status.textContent = pendingRevisionTests.has(attemptId) ? 'Marking is still in progress…' :
+    'Marking ' + items.length + ' written answers…';
   retry.disabled = true;
   const reset = status.ownerDocument.querySelector('#revision-test-reset');
   reset.disabled = true;
 
   if (!pendingRevisionTests.has(attemptId)) {
     const run = async () => {
-      let next = 0;
-      let markingError;
-      async function worker() {
-        while (next < items.length) {
-          if (revisionState('test', null)?.attemptId !== attemptId) return;
-          const { key, id } = items[next++];
-          const progress = 'Marking answer ' + next + ' of ' + items.length + '.';
-          if (status.isConnected) status.textContent = progress;
-          try {
-            const image=ecBizDiagramImage(state.drawings?.[key]) || state.images?.[key];
-            const grade = await ecbizMarking.grade(id, state.answers[key]?.trim() || '', image, message => {
-              if (status.isConnected) status.textContent = progress + ' ' + message;
-            });
-            const current = revisionState('test', null);
-            if (!current || current.attemptId !== attemptId) return;
-            current.grades = { ...current.grades, [key]: grade };
-            if (current.markErrors) delete current.markErrors[key];
-            if (!saveRevisionState('test', current)) return 'The mark could not be saved in this browser.';
-            archiveMock(current);
-          } catch (error) {
-            markingError ??= error.message;
-            const current=revisionState('test',null);
-            if(current?.attemptId!==attemptId)return;
-            current.markErrors={...current.markErrors,[key]:error.message};
-            if(saveRevisionState('test',current))archiveMock(current);
-          }
+      for (const [index, {key, id}] of items.entries()) {
+        if (revisionState('test', null)?.attemptId !== attemptId) return;
+        const progress = 'Marking answer ' + (index + 1) + ' of ' + items.length + '.';
+        if (status.isConnected) status.textContent = progress;
+        try {
+          await loadEconomicsMarker();
+          const image = ecBizDiagramImage(state.drawings?.[key]) || state.images?.[key];
+          const grade = await ecbizMarking.grade(id, state.answers[key]?.trim() || '', image, message => {
+            if (status.isConnected) status.textContent = progress + ' ' + message;
+          });
+          const current = revisionState('test', null);
+          if (current?.attemptId !== attemptId) return;
+          current.grades = { ...current.grades, [key]: grade };
+          if (current.markErrors) delete current.markErrors[key];
+          if (!saveRevisionState('test', current)) return 'The mark could not be saved in this browser.';
+          archiveMock(current);
+        } catch (error) {
+          const current = revisionState('test', null);
+          if (current?.attemptId !== attemptId) return;
+          const message = error instanceof Error ? error.message : 'Marking could not finish.';
+          current.markErrors = { ...current.markErrors, [key]: message };
+          if (saveRevisionState('test', current)) archiveMock(current);
+          return message;
         }
       }
-      await worker();
-      return markingError;
     };
     pendingRevisionTests.set(attemptId, run().finally(() => pendingRevisionTests.delete(attemptId)));
   }
@@ -476,6 +472,7 @@ function revisionAttempt(state) {
   const isPending = key => !state.grades?.[key] && hasMockResponse(state,key);
   const pending = written.filter(({ key }) => isPending(key)).length;
   const earned = score + written.reduce((total, { key }) => total + (state.grades?.[key]?.score ?? 0), 0);
+  const marker = typeof ecbizMarking === 'undefined' ? null : ecbizMarking;
   const writtenFeedback = (key, max, scheme, model, diagram) => {
     if (!review) return '';
     const grade = state.grades?.[key];
@@ -483,14 +480,19 @@ function revisionAttempt(state) {
       isPending(key) ? null : 'unanswered';
     const label = outcome === 'correct' ? 'Full credit' : outcome === 'incorrect' ? 'No credit' : undefined;
     const error=state.markErrors?.[key];
-    const retry=hasMockResponse(state,key) && (!grade || error || ecbizMarking.reviewReason(grade,state.answers[key]));
+    const retry = hasMockResponse(state,key) && (!grade || error || markReviewReason(grade,state.answers[key]));
+    const feedback = isPending(key) ? '<p>Awaiting marking.</p>'
+      : marker ? marker.feedback(grade ?? {...marker.blank, modelResponse:model, diagram}, max, state.answers[key], scheme)
+      : grade ? '<p><strong>' + escapeHtml(grade.score) + '/' + max + ' marks</strong></p><p>' +
+        escapeHtml(grade.feedback ?? '') + '</p>' : '<p>No answer submitted.</p>';
+    const markScheme = marker ? marker.scheme({scheme}) : '<details><summary>Mark scheme</summary><p class="mark-scheme">' +
+      escapeHtml(scheme ?? '') + '</p></details>';
     return '<div class="feedback"' + (outcome ? ' data-outcome="' + outcome + '"' : '') + '>' +
-      (outcome ? outcomeBadge(outcome, label) : '') + (isPending(key) ? '<p>' + escapeHtml(error || 'Awaiting marking.') + '</p>' :
-        ecbizMarking.feedback(grade ?? {...ecbizMarking.blank, modelResponse:model, diagram}, max, state.answers[key], scheme) +
-        (error?'<p>'+escapeHtml(error)+'</p>':'')) + ecbizMarking.scheme({scheme}) +
-      (diagram ? '' : answerComparisonLink(max)) +
-      (retry?'<button type="button" data-retry-mock-part="' + escapeHtml(key) + '">Retry marking this answer</button>':'') +
-      (!isPending(key) ? ecbizMarking.modelAnswer(grade ?? {diagram, modelResponse:model}, max) : '') + '</div>';
+      (outcome ? outcomeBadge(outcome, label) : '') + feedback +
+      (error ? '<p>Marking paused. ' + escapeHtml(error) + ' Your answer is saved.</p>' : '') +
+      markScheme + (diagram ? '' : answerComparisonLink(max)) +
+      (retry ? '<button type="button" data-retry-mock-part="' + escapeHtml(key) + '">Retry marking this answer</button>' : '') +
+      (!isPending(key) && marker ? marker.modelAnswer(grade ?? {diagram, modelResponse:model}, max) : '') + '</div>';
   };
   const input = (id, value) => '<label class="field">Your answer<textarea maxlength="8000" name="' + escapeHtml(id) + '"' +
     (review ? ' readonly' : '') + '>' + escapeHtml(value ?? '') + '</textarea></label>';
@@ -549,8 +551,9 @@ function revisionAttempt(state) {
       link('View mock exam history', '#revision-history') + ' ' + link('Weak topics','#progress-weak-topics') + ' ' +
       (state.mode==='custom'?'':link('Open corrections',mockCorrectionHref({id:state.attemptId || 'previous-'+state.mode}))) +
       (pending ? '<button id="revision-test-retry" type="button">Retry pending marks</button>' : '') : '') +
-    '<p id="revision-save-status" role="status"></p>' +
-    (review && state.mode !== 'custom' ? mockFollowUp(mockSummary(state).topics) : '') +
+    '<p id="revision-save-status" role="status">' +
+    (review && pending ? 'Your submitted answers are saved on this browser.' : '') + '</p>' +
+    (review ? mockFollowUp(mockSummary(state), state) : '') +
     '<form id="revision-attempt">' + body +
     (!review ? '<button class="primary">Finish and mark</button><button id="revision-test-reset" type="button">Discard attempt</button>' : '') +
     '</form>' + (review && mock2 ? '<section class="panel"><h2>8-mark discussion bands</h2><p>6–8 for developed analysis of both sides, 3–5 for some developed reasoning with limited depth or balance, 1–2 for relevant undeveloped points, 0 for no creditworthy material.</p></section>' : '');
@@ -662,10 +665,18 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
       button.onclick=()=>{ if(!pendingRevisionTests.has(state.attemptId))
         markRevisionTest(revisionState('test',state),status,button,button.dataset.retryMockPart); };
     }
-    if(retry) {
-      retry.onclick=()=>{ if(!pendingRevisionTests.has(state.attemptId))
-        markRevisionTest(revisionState('test',state),status,retry); };
-      if(autoMark && !Object.keys(state.markErrors ?? {}).length)retry.click();
+    if (retry) {
+      retry.onclick = () => {
+        if (!pendingRevisionTests.has(state.attemptId)) markRevisionTest(revisionState('test',state),status,retry);
+      };
+      if (autoMark && !pendingRevisionTests.has(state.attemptId) && !Object.keys(state.markErrors ?? {}).length) {
+        retry.click();
+        return;
+      }
+    }
+    if (pendingRevisionTests.has(state.attemptId)) {
+      const button = retry ?? document.querySelector('[data-retry-mock-part]');
+      if (button) markRevisionTest(revisionState('test',state),status,button,button.dataset.retryMockPart);
     }
     return;
   }
