@@ -82,9 +82,14 @@ test('page content clears the fixed floating widgets', () => {
 
 test('lesson sheet cards contain wide SVGs without page-level horizontal scroll', () => {
   const css = read('learn/site/biz.css');
-  assert.match(css, /\.sh-visuals \{[^}]*min-width: 0[^}]*overflow-x: auto/, 'sh-visuals allows horizontal scroll for wide figures');
+  // sh-visuals should NOT have overflow-x: auto (defaults to visible)
+  assert.doesNotMatch(css, /\.sh-visuals \{[^}]*overflow-x: auto/, 'sh-visuals does NOT have overflow-x: auto');
+  assert.match(css, /\.sh-visuals \{[^}]*min-width: 0/, 'sh-visuals has min-width: 0');
   assert.match(css, /\.sheet-block \{[^}]*min-width: 0[^}]*overflow-x: auto/, 'sheet-block contains overflow');
   assert.match(css, /\.sheet-v \{[^}]*width: 100%; max-width: 100%/, 'sheet-v fills container');
-  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.sheet-v:has\(\.org-chart\)[\s\S]*?min-width: 560px[\s\S]*?overflow-x: auto/, 'org chart figure scrolls inside card on phones');
-  assert.match(css, /\.maslow-chart \{ min-width: 520px; \}/, 'Maslow chart has min-width');
+  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.sheet-v\.wide \{[\s\S]*?min-width: 0[\s\S]*?width: 100%[\s\S]*?max-width: 100%[\s\S]*?overflow-x: auto/, 'wide figure scrolls inside card on phones');
+  assert.match(css, /\.sheet-v\.wide \.org-chart \{ min-width: 560px; \}/, 'org chart SVG has min-width');
+  assert.match(css, /\.sheet-v\.wide \.maslow-chart \{ min-width: 520px; \}/, 'Maslow chart SVG has min-width');
+  assert.match(css, /\.sh-swipe-hint \{[^}]*display: none;/, 'swipe hint hidden by default');
+  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?\.sheet-v\.wide \.sh-swipe-hint \{ display: block; \}/, 'swipe hint shows on phones');
 });
