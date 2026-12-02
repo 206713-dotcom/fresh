@@ -36,17 +36,15 @@
     const name = text(element.querySelector('h3'));
     const code = text(element.querySelector('.code'));
     const group = element.dataset.group || (element.className.match(/\bcard\s+(\S+)/) || [])[1] || '';
-    const tags = [...element.querySelectorAll('.card-tags > span')].map(text);
     return {
-      element, name, code, group, tags,
+      element, name, code, group,
       href: link ? link.getAttribute('href') : '#subjects',
-      symbol: text(element.querySelector('.symbol')),
       short: element.dataset.short || name,
       igcse: /^\d{4}$/.test(code),
       title: fold(name),
       codeKey: fold(code),
       aliases: (element.dataset.aliases || '').split('|').map(fold).filter(Boolean),
-      body: fold([text(element.querySelector('p')), ...tags, text(element.querySelector('.card-link'))].join(' ')),
+      body: fold([text(element.querySelector('.card-reason')), element.dataset.search || ''].join(' ')),
     };
   });
 
@@ -181,8 +179,7 @@
       link.href = card.href;
       link.className = index === 0 ? 'is-best' : '';
       link.dataset.group = card.group;
-      link.innerHTML = '<span class="result-symbol" aria-hidden="true"></span><span class="result-name"></span><span class="result-code"></span>';
-      link.children[0].textContent = card.symbol;
+      link.innerHTML = '<span class="result-mark" aria-hidden="true"></span><span class="result-name"></span><span class="result-code"></span>';
       link.children[1].textContent = card.name;
       link.children[2].textContent = card.code;
       item.append(link);

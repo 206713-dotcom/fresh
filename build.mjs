@@ -55,6 +55,10 @@ for (const d of ["freshly", "beyond"]) {
   if (existsSync(src)) cpSync(src, path.join(dist, d), { recursive: true });
 }
 
+// Homepage artwork slots and their local fallback.
+const homeAssets = path.join(root, "assets", "home");
+if (existsSync(homeAssets)) cpSync(homeAssets, path.join(dist, "assets", "home"), { recursive: true });
+
 // since-1958/ — the Since 1958 3D experience (a copy of the team's project), opened from the homepage
 const since1958 = path.join(root, "since-1958");
 if (existsSync(since1958)) {

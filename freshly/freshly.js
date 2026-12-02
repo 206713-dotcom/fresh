@@ -555,7 +555,8 @@
     if (G.MutationObserver) { let mq = 0; new MutationObserver(() => { clearTimeout(mq); mq = setTimeout(place, 60); }).observe(document.body, { childList: true }); }
     setTimeout(place, 120); setTimeout(place, 600);
     if (G.visualViewport) visualViewport.addEventListener('resize', place, { passive: true });
-    maybeNudge();
+    // On the homepage the greeting is inside the opened panel, away from the subject cards.
+    if (!document.body.classList.contains('fresh-home')) maybeNudge();
   }
 
   /* ---------- on touch phones the floating buttons step aside while you read down the page ---------- */
