@@ -104,7 +104,12 @@
       read.innerHTML = `<span>Lowest closing balance</span><span class="big" style="color:${low.close < 0 ? C.red : 'inherit'}">${money(low.close)}</span><span>${low.close < 0 ? `In <b>${low.m}</b> the business would need an <b>overdraft</b> of ${money(-low.close)}. It could chase customers to pay sooner, delay paying suppliers or lease the machine instead.` : 'The balance stays positive all six months.'}</span><span><b>June closing balance:</b> ${money(R[5].close)}</span>`; }
     const L = loop(c, dt => { const R = rows(); g.clearRect(0, 0, w, h); const pad = { l: 56, r: 14, t: 20, b: 34 }, lo = -10000, hi = 12000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 6;
       [-10000, -5000, 0, 5000, 10000].forEach(v => { g.strokeStyle = v ? C.line : C.ink2; g.lineWidth = v ? 1 : 1.6; g.beginPath(); g.moveTo(pad.l, Y(v)); g.lineTo(w - pad.r, Y(v)); g.stroke(); txt(g, (v < 0 ? '−' : '') + '$' + Math.abs(v / 1000) + 'k', pad.l - 8, Y(v), C.ink3, 11, 'right'); });
-      R.forEach((r, i) => { sh[i] += (r.close - sh[i]) * cl(dt * 7); const x = pad.l + cw * (i + 0.5), v = cl(sh[i], lo, hi); bar(g, x, Y(0), Y(v), cw * 0.5, v < 0 ? C.red : C.g, 0.9, 5); txt(g, r.m, x, h - 16, C.ink2, 12, 'center', 600); txt(g, money(Math.round(sh[i] / 10) * 10), x, v < 0 ? Y(v) + 12 : Y(v) - 12, v < 0 ? C.red : C.ink, 11.5, 'center', 700); if (S.kit && i === 1) txt(g, 'machine', x, Y(hi) + 6, C.p, 11, 'center', 700); }); });
+      const small = w < 480;
+      R.forEach((r, i) => { sh[i] += (r.close - sh[i]) * cl(dt * 7); const x = pad.l + cw * (i + 0.5), v = cl(sh[i], lo, hi); bar(g, x, Y(0), Y(v), cw * 0.5, v < 0 ? C.red : C.g, 0.9, 5); txt(g, r.m, x, h - 16, C.ink2, 12, 'center', 600);
+        /* On a phone the six balances are wider than their column: stagger alternate labels. */
+        const off = v < 0 ? (small ? (i % 2 ? 40 : 10) : 12) : 12;
+        txt(g, money(Math.round(sh[i] / 10) * 10), x, v < 0 ? Y(v) + off : Y(v) - off, v < 0 ? C.red : C.ink, small ? 10.5 : 11.5, 'center', 700);
+        if (S.kit && i === 1) txt(g, 'machine', x, Y(hi) + 6, C.p, 11, 'center', 700); }); });
     wire(body, S, ui, L); ui();
   };
 
@@ -117,10 +122,16 @@
     function ui() { out(body, 'rev', money(S.rev)); out(body, 'cos', money(S.cos)); out(body, 'exp', money(S.exp)); const gp = S.rev - S.cos, np = gp - S.exp;
       read.innerHTML = `<span>Profit for the year</span><span class="big" style="color:${np < 0 ? C.red : 'inherit'}">${money(np)}</span><span><b>Gross profit:</b> ${money(gp)}</span><span><b>Gross profit margin:</b> ${f1(gp / S.rev * 100)}%</span><span><b>Profit margin:</b> ${f1(np / S.rev * 100)}%</span>`; }
     const L = loop(c, dt => { const r = ease(sh, 'r', S.rev, dt), co = ease(sh, 'c', S.cos, dt), e = ease(sh, 'e', S.exp, dt), gp = r - co, np = gp - e; g.clearRect(0, 0, w, h);
+      const small = w < 480;
       const pad = { l: 16, r: 16, t: 26, b: 40 }, lo = Math.min(0, np, gp) , hi = 100000, Y = v => pad.t + (hi - v) / (hi - lo) * (h - pad.t - pad.b), cw = (w - pad.l - pad.r) / 5;
       const steps = [['Revenue', 0, r, C.g], ['Cost of sales', r, gp, C.p], ['Gross profit', 0, gp, C.lav], ['Expenses', gp, np, C.p], ['Profit', 0, np, np < 0 ? C.red : C.gold]];
+      const axis = small ? ['Revenue', 'Cost of\nsales', 'Gross\nprofit', 'Expenses', 'Profit'] : steps.map(s => s[0]);
       g.strokeStyle = C.ink2; g.lineWidth = 1.4; g.beginPath(); g.moveTo(pad.l, Y(0)); g.lineTo(w - pad.r, Y(0)); g.stroke();
-      steps.forEach(([n, a, b, col], i) => { const x = pad.l + cw * (i + 0.5); bar(g, x, Y(a), Y(b), cw * 0.62, col, 0.9, 4); txt(g, n, x, h - 22, C.ink2, 11.5, 'center', 600); const v = i % 2 ? -(a - b) : b; txt(g, (i % 2 ? '−' : '') + money(Math.abs(v)).replace('−', ''), x, Math.min(Y(a), Y(b)) - 10, col === C.gold ? C.ink : col, 11.5, 'center', 700); if (i < 4) { const nx = pad.l + cw * (i + 1.5); g.strokeStyle = C.ink3; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x + cw * 0.31, Y(b)); g.lineTo(nx - cw * 0.31, Y(b)); g.stroke(); g.setLineDash([]); } }); });
+      steps.forEach(([n, a, b, col], i) => { const x = pad.l + cw * (i + 0.5); bar(g, x, Y(a), Y(b), cw * 0.62, col, 0.9, 4);
+        /* Long step names need two short lines when the canvas is phone-width. */
+        if (small) axis[i].split('\n').forEach((line, j) => txt(g, line, x, h - 28 + j * 12, C.ink2, 10, 'center', 600));
+        else txt(g, n, x, h - 22, C.ink2, 11.5, 'center', 600);
+        const v = i % 2 ? -(a - b) : b; txt(g, (i % 2 ? '−' : '') + money(Math.abs(v)).replace('−', ''), x, Math.min(Y(a), Y(b)) - 10, col === C.gold ? C.ink : col, 11.5, 'center', 700); if (i < 4) { const nx = pad.l + cw * (i + 1.5); g.strokeStyle = C.ink3; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(x + cw * 0.31, Y(b)); g.lineTo(nx - cw * 0.31, Y(b)); g.stroke(); g.setLineDash([]); } }); });
     wire(body, S, ui, L); ui();
   };
 
@@ -155,7 +166,8 @@
     function ui() { const u = S.t / 100, k = stageOf(u); out(body, 't', STAGES[k][0]); const st = STAGES[k];
       read.innerHTML = `<span>Stage</span><span class="big">${k === 3 && S.ext ? 'Extended' : st[0]}</span><span>${k === 3 && S.ext ? 'The extension strategy has lifted sales again instead of letting them fall.' : st[1]}</span><span><b>Marketing:</b> ${k === 3 && S.ext ? 'Keep refreshing the product, or plan its replacement.' : st[2]}</span>`; }
     const L = loop(c, dt => { const u = ease(sh, 't', S.t, dt) / 100, e = ease(sh, 'e', S.ext, dt), P = plot(g, w, h, 'Time', 'Sales');
-      [0.15, 0.45, 0.65].forEach(b => ln(g, P, b, 0, b, 1, C.line, 1, [3, 5])); STAGES.forEach(([n], i) => { const b = [0, 0.15, 0.45, 0.65, 1]; txt(g, n, P.X((b[i] + b[i + 1]) / 2), P.Y(1.0), i === stageOf(u) ? C.ink : C.ink3, 12, 'center', i === stageOf(u) ? 700 : 500); });
+      const small = w < 480, stageNames = small ? ['Intro', 'Growth', 'Maturity', 'Decline'] : STAGES.map(s => s[0]);
+      [0.15, 0.45, 0.65].forEach(b => ln(g, P, b, 0, b, 1, C.line, 1, [3, 5])); STAGES.forEach(([n], i) => { const b = [0, 0.15, 0.45, 0.65, 1]; txt(g, stageNames[i], P.X((b[i] + b[i + 1]) / 2), P.Y(1.0), i === stageOf(u) ? C.ink : C.ink3, small ? 10.5 : 12, 'center', i === stageOf(u) ? 700 : 500); });
       if (e > 0.02) { g.save(); g.globalAlpha = 0.45; g.strokeStyle = C.ink3; g.setLineDash([5, 5]); g.lineWidth = 2; g.beginPath(); for (let i = 65; i <= 100; i++) { const v = i / 100; i > 65 ? g.lineTo(P.X(v), P.Y(f(v, 0))) : g.moveTo(P.X(v), P.Y(f(v, 0))); } g.stroke(); g.restore(); }
       g.save(); g.strokeStyle = C.g; g.lineWidth = 3.4; g.beginPath(); for (let i = 0; i <= 100; i++) { const v = i / 100; i ? g.lineTo(P.X(v), P.Y(f(v, e))) : g.moveTo(P.X(v), P.Y(f(v, e))); } g.stroke(); g.restore();
       if (e > 0.5) txt(g, 'Extension strategy', P.X(0.83), P.Y(f(0.83, e)) - 16, C.gold, 12, 'center', 700);

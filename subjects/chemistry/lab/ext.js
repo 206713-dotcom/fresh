@@ -220,7 +220,7 @@ function cleanup(it){if(!it.contents)return;const L=looseOf(it);
   if(L){for(const k in L.ions)if(!(L.ions[k]>1e-12))delete L.ions[k];}
   it.contents=it.contents.filter(e=>e.c==='_ions'?Object.keys(e.ions).length>0||Math.abs(e.m||0)>1e-6:e.a>1e-9);}
 const waterVol=it=>(it.contents||[]).reduce((s,e)=>{const C=CHEM[e.c];return s+(C&&C.st==='aq'&&!C.imm&&!['h2so4conc','kohethanol'].includes(e.c)?e.a:0);},0);
-const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>e.c===id&&e.a>min);
+const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>(e.c===id||CHEM[e.c]?.is===id)&&e.a>min);
 const hasCls=(it,cls)=>(it.contents||[]).some(e=>CHEM[e.c]?.cls===cls&&e.a>1e-9)||Object.keys(looseOf(it)?.ions||{}).some(k=>CHEM[k]?.cls===cls);
 
 /* ---------- heat ---------- */
@@ -753,11 +753,13 @@ contentsHTML=function(it){const A=analyse(it),cs=(it.contents||[]).filter(e=>e.c
   h+=`<div class="clist">${cs.map(e=>{const C=CHEM[e.c];const dis=C.st==='s'&&A.dissolved.some(x=>x.c===e.c);
     return `<div class="crow"><span><i class="swatch" style="background:${C.ind&&A.pH!=null?(indColour(C.ind,A.pH)||'#f2f2f2'):(e.col||(C.acol&&dis?C.acol:C.col))}"></i>${esc(C.n)}${C.st==='s'?(dis?' (dissolved)':C.ppt?' (precipitate)':''):''}</span><span>${fmtAmt(C,e.a)}</span></div>`;}).join('')}</div>`;
   if(L&&Object.keys(L.ions).length){const list=Object.entries(L.ions).filter(([k,n])=>n>1e-7&&k!=='H'&&k!=='OH').sort((a,b)=>b[1]-a[1]).slice(0,8);
-    if(list.length)h+=`<div class="i-lab" style="margin-top:6px">${A.Vaq>0?'Dissolved (made by reactions)':'Left behind'}</div><div class="clist">${list.map(([k,n])=>fmtSpecies(k,n)).join('')}</div>`;}
+    if(list.length)h+=`<div class="i-lab" style="margin-top:6px">${A.Vaq>0?'Dissolved':'Left behind'}</div><div class="clist">${list.map(([k,n])=>fmtSpecies(k,n)).join('')}</div>`;}
   h+=`<div class="crow" style="margin-top:4px"><span class="muted">Liquid volume</span><span>${A.V.toFixed(1)} cm³</span></div>`;
   if(A.Vorg>0&&A.Vaq>0)h+=`<p class="muted">Two layers: the organic liquid is ${A.orgDense?'denser, so it sinks below':'less dense, so it floats on'} the water layer.</p>`;
   if(A.cloud>0.05)h+=`<p class="muted">Cloudy (${Math.round(A.cloud*100)}%): ${A.cloud>0.6?'a cross drawn under the flask can no longer be seen.':'a cross drawn under the flask is still visible.'}</p>`;
-  const nonppt=A.solids.filter(e=>!CHEM[e.c].ppt);if(nonppt.length)h+=`<p class="muted">Undissolved solid at the bottom${A.Vaq>0?' (insoluble, or it needs to react first)':''}.</p>`;
+  const nonppt=A.solids.filter(e=>!CHEM[e.c].ppt);if(nonppt.length){const LS=window.LabSol,sol=A.Vaq>0&&LS?nonppt.filter(e=>LS.S[e.c]):[];
+    h+=`<p class="muted">Undissolved solid at the bottom${A.Vaq>0?(sol.length?': it is still dissolving, or the solution is saturated':' (insoluble in water, or it needs to react first)'):''}.</p>`;
+    sol.forEach(e=>{h+=`<p class="muted">Solubility of ${esc(CHEM[e.c].n.charAt(0).toLowerCase()+CHEM[e.c].n.slice(1))} at ${T.toFixed(0)} °C: <b>${(+LS.sAt(e.c,T).toPrecision(3))} g</b> per 100 g water, so up to ${(+(LS.sAt(e.c,T)*A.Vaq/100).toPrecision(3))} g in ${A.Vaq.toFixed(0)} cm³.</p>`;});}
   const G=it.state.gas;if(G){const list=Object.keys(G).filter(k=>G[k]>1e-7);if(list.length)h+=`<p class="muted">Gas given off so far: ${list.map(k=>CHEM[k].f+' '+Math.round(G[k]*24000)+' cm³').join(', ')}.</p>`;}
   h+='</div>';
   if(A.pH!=null){h+=`<div class="i-sec"><div class="i-lab">pH (calculated)</div>${phBlock(A.pH)}`;
@@ -805,6 +807,7 @@ function tick(){const t=now(),dt=Math.min(1,(t-lastTick)/1000)*speed;lastTick=t;
     if(!c.contents?.length){const Tg=c.state.cond?.on?c.state.cond.T:RT;if(Math.abs(T0-Tg)>0.05){c.state.temp=T0+(Tg-T0)*(1-Math.exp(-dt/(c.state.cond?.on?4:30)));dirty=true;}continue;}
     const A=analyse(c);
     if(A.Vaq>0)c.contents.forEach(e=>{const h=DHSOL[e.c],C=CHEM[e.c];if(h==null||!C.sol)return;const mol=e.a/C.M,dq=mol-(e.dq||0);if(Math.abs(dq)>1e-9){addHeat(c,-h*1000*dq);e.dq=mol;}});
+    if(window.LabSol)window.LabSol.step(c,dt);
     const ca=c.contents.find(e=>e.c==='h2so4conc');if(ca&&waterVol(c)>0.5){const mol=ca.a/1000*18,dq=mol-(ca.dq||0);if(dq>1e-9){addHeat(c,30000*dq);ca.dq=mol;if(dq>0.002)note(c,'The mixture gets very hot as the concentrated acid mixes with water.');}}
     const H=heatSources(c),Cp=heatCap(c),hasLiq=analyse(c).V>0;let T=c.state.temp??RT;
     if(c.state.cond?.on)T+=(c.state.cond.T-T)*(1-Math.exp(-dt/2.5));
@@ -843,7 +846,7 @@ svg.addEventListener('pointerup',()=>{const d=downInfo;downInfo=null;if(!d)retur
   const st=document.createElement('style');st.textContent=`.bub{transform-box:fill-box;animation:bub 1.1s linear infinite}@keyframes bub{from{transform:translateY(0);opacity:.9}to{transform:translateY(-26px);opacity:0}}
   .steam path{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.5;stroke-linecap:round;animation:stm 1.6s ease-in-out infinite alternate}@keyframes stm{from{opacity:.15}to{opacity:.6}}
   @media (prefers-reduced-motion:reduce){.bub,.steam path{animation:none}}`;document.head.appendChild(st);}
-window.LabX={cleanup,ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
+window.LabX={loose,addHeat,cleanup,ION,note,give,take,evolve,ionName,FLAME,heatSources,sampleIons,renderInspector:()=>renderInspector(),react,amt,analyse:it=>analyse(it),CHEM,RX,tick,get items(){return items},setSpeed:v=>{speed=v;},addTo,pourChem:(c,id,a)=>pourChem(c,id,a),transfer:(a,b,v,bf)=>transfer(a,b,v,bf),probe,tempAt,electrolysis};
 
 }catch(e){console.error('Lab extension failed',e);}
 

@@ -9,7 +9,7 @@
 try{
 const X=window.LabX,CHEM=X.CHEM,RX=X.RX,R=o=>RX.push(o);
 const now=()=>Date.now();
-const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>e.c===id&&e.a>min);
+const has=(it,id,min=1e-9)=>(it.contents||[]).some(e=>(e.c===id||CHEM[e.c]?.is===id)&&e.a>min);
 const amt=(it,q)=>X.amt(it,q,{solid:true});
 const escH=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 
@@ -397,7 +397,14 @@ const RECIPES=[
   ['glycerol','KMnO₄ + glycerol','crucible',[['kmno4s',3],['glycerol',1]],'wait…'],
   ['cuhno3c','Cu + conc. HNO₃','boilingtube',[['cu',0.3],['hno3conc',4]],'brown gas'],
   ['ali3','Al + I₂ (+ water)','crucible',[['al',0.3],['iodine',2]],'add a drop of water'],
-  ['margarine','Making margarine','autoclave',[['vegoil',10],['h2',0.04]],'oil + H₂']];
+  ['margarine','Making margarine','autoclave',[['vegoil',10],['h2',0.04]],'oil + H₂'],
+  ['_kno3','KNO₃ solubility','beaker',[['water',50],['kno3s',40]],'warm until it all dissolves, then cool'],
+  ['_recr','Recrystallising benzoic acid','beaker',[['water',50],['benzoic',1]],'dissolve hot, crystals on cooling'],
+  ['_gold','Golden rain (PbI₂)','boilingtube',[['water',20],['pbno3s',0.04],['kis',0.04]],'heat to dissolve, then cool'],
+  ['_cl2','Making chlorine','boilingtube',[['mno2',1],['hclconc',5]],'warm it to about 50 °C'],
+  ['_prus','Prussian blue (Fe³⁺ test)','testtube',[['fecl3',2],['k4fecn6',2]],'instant'],
+  ['_cold','Cold pack','beaker',[['water',50],['nh4no3',20]],'watch the temperature'],
+  ['_azo','Azo dye','boilingtube',[['phenylamine',0.5],['hclconc',2],['water',5]],'cool below 10 °C, add NaNO₂, then alkaline phenol']];
 
 function vesselFor(kind){const cur=sel();if(cur&&isContainer(cur)&&cur.type===kind&&!(cur.contents||[]).length)return cur;
   return Lab.add(kind,null,it=>{if(kind==='conical'||kind==='beaker')it.variant='250';if('lid' in it.state)it.state.lid=false;});}

@@ -548,7 +548,15 @@
     place();
     addEventListener('resize', place, { passive: true });
     addEventListener('hashchange', () => { place(); setTimeout(place, 400); if (panel && !panel.hidden) { updateSub(); renderStarters(); } });
-    addEventListener('scroll', () => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } tuck(); }, { passive: true });
+    // Fixed bars and rails do not move while the page scrolls, so the (costly) hit tests run once scrolling stops,
+    // or at once near the top of the page where a start screen may have a control in the launcher's corner.
+    let placeIdle = 0, tuckQueued = false;
+    addEventListener('scroll', () => {
+      clearTimeout(placeIdle);
+      if (scrollY < 40) { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } }
+      else placeIdle = setTimeout(place, 160);
+      if (!tuckQueued) { tuckQueued = true; requestAnimationFrame(() => { tuckQueued = false; tuck(); }); }
+    }, { passive: true });
     setInterval(() => { if (!document.hidden) place(); }, 1500);
     // a site that adds its bottom bar or side rail after loading: move at once, not on the next check
     if (G.ResizeObserver) { const ro = new ResizeObserver(() => { if (!placeQueued) { placeQueued = true; requestAnimationFrame(() => { placeQueued = false; place(); }); } }); ro.observe(document.body); }
@@ -560,8 +568,9 @@
 
   /* ---------- on touch phones the floating buttons step aside while you read down the page ---------- */
   let lastY = 0, tucked = false;
+  const smallMQ = matchMedia('(max-width: 760px) and (pointer: coarse)');
   function tuck() {
-    const y = scrollY, small = matchMedia('(max-width: 760px) and (pointer: coarse)').matches;
+    const y = scrollY, small = smallMQ.matches;
     const nearEnd = y + innerHeight > document.documentElement.scrollHeight - 140;
     const want = small && !(panel && !panel.hidden) && !nearEnd && y > 160 && y > lastY + 4 ? true : (y < lastY - 4 || nearEnd || !small || (panel && !panel.hidden) ? false : tucked);
     lastY = y;

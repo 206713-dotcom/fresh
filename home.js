@@ -637,7 +637,12 @@ document.body.classList.add('fx');
     slowRuns = 0;
   }
 
+  // At most ~60 pictures a second (120 Hz iPads and phones would otherwise draw everything twice),
+  // and the picture holds still while the page is being scrolled, so scrolling stays smooth.
+  let heroScrollUntil = 0;
+  addEventListener('scroll', () => { heroScrollUntil = performance.now() + 140; }, { passive: true });
   function frame(now) {
+    if (lastFrame && (now - lastFrame < 15 || now < heroScrollUntil)) { running = requestAnimationFrame(frame); return; }
     if (!startedAt) startedAt = now;
     const delta = lastFrame ? now - lastFrame : 16;
     lastFrame = now;
@@ -1403,10 +1408,14 @@ void main(){
   }
 
   let start = 0, raf = 0, visible = false;
+  let lastBB = 0, bbScrollUntil = 0;
+  addEventListener('scroll', () => { bbScrollUntil = performance.now() + 140; }, { passive: true });
   function frame(now) {
+    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    if (lastBB && (now - lastBB < 15 || now < bbScrollUntil)) return;
+    lastBB = now;
     if (!start) start = now;
     draw(((now - start) / 1000) % LOOP);
-    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
   }
   function go() { if (!raf && !still.matches) raf = requestAnimationFrame(frame); }
   function showStill() { draw(LOOP - 1.2); }

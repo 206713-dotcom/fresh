@@ -284,22 +284,62 @@
         ${worked ? `${H(worked[0])}<div class="call exam"><span class="lbl">Worked example</span>${rich(worked[1], L, used)}</div>` : ''}
       </div>
       ${cards.length ? `<section class="block" id="lesson-flashcards"><h2>Flashcards</h2><p class="sub">Say the answer out loud, then flip the card.</p>${deckHtml(cards)}</section>` : ''}
-      <section class="block"><h2>Check yourself</h2><p class="sub">Recall the main ideas, then try exam-style questions.</p>${EconLessonChecks.recall(pts, esc)}<h3>Multiple choice</h3><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more>More practice questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a></div></section>
+      <section class="block"><h2>Check yourself</h2><p class="sub">Recall the main ideas, then try exam-style questions.</p>${EconLessonChecks.recall(pts, esc)}<h3>Multiple choice</h3><div class="quiz" id="lessonQuiz"><p class="def-wait">Loading questions…</p></div><div class="hm-row"><button type="button" class="chip" data-more disabled>More practice questions</button><a class="chip" href="#practice">Practice, marked by local AI ${ARROW}</a></div></section>
       <section class="block" id="lessonWrittenBlock"><h2>Exam practice</h2><p class="sub">Written exam questions for this part of the syllabus. Answer here and the local AI marks it against the Cambridge mark scheme.</p><div id="lessonWritten"><p class="def-wait">Loading questions…</p></div></section>
       <div class="done-row"><p>${isDone ? 'Lesson complete' : ''}</p><button type="button" class="btn small${isDone ? ' ghost' : ''}" data-act="done">${isDone ? 'Done ✓ (undo)' : 'Mark as done'}</button></div>
       <p class="hm-note"><a href="${esc(L.source)}">Source lesson on Save My Exams</a></p>
       <nav class="lect-nav" aria-label="Lessons">${prev ? `<a href="#${prev.id}"><small>Previous</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.id}"><small>Next</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></article>
       <aside class="rail toc" aria-label="In this lesson"><div class="rail-box panel"><h4>In this lesson</h4>${secs.map((s, i) => `<a href="#${L.id}" data-sec="${i + 1}"><span>${i + 1}. ${esc(s)}</span></a>`).join('')}</div></aside></div>`;
-    CUR = { L, qs: [], page: 0 };
+    const lessonView = CUR = { L, qs: [], page: 0 };
     cleanups.push(EconLessonVideo.mount($('[data-lesson-video]', view), L));
     if (model) cleanups.push(EconLessonModelPlayer.mount($('[data-lesson-model]', view), model));
     deckWire(view, cards);
     wireDiagrams(view);
-    loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; const W = WRITTEN(Q), mine = W.filter(q => L.topics.length ? L.topics.includes(q.topic) : q.c === L.topic.i), pick = seeded(mine, id).sort((a, b) => a.marks - b.marks).slice(0, 3), host = $('#lessonWritten'); if (!pick.length) { $('#lessonWrittenBlock').hidden = true; return; } host.innerHTML = EconPractice.panelHtml() + pick.map(q => EconPractice.cardHtml(q)).join('') + `<div class="hm-row"><a class="chip" href="#practice" data-prtopic="${esc(pick[0].topic)}" data-prch="${L.topic.i}">All ${mine.length} written questions on this topic ${ARROW}</a></div>`; cleanups.push(EconPractice.mountPanel(host)); EconPractice.wire(host, qid => W.find(x => x.id === qid), writtenDone); })
-    loadQuestions().then(Q => { if (!CUR || CUR.L !== L) return; CUR.qs = EconLessonChecks.order(seeded(lessonMcq(Q, L), id), pts); moreQs(); }).catch(() => { $('#lessonQuiz').innerHTML = '<p class="def-wait">The questions did not load. Check your connection.</p>'; });
+    loadLessonPractice(lessonView, pts);
     if (window.IntersectionObserver) { const links = $$('.rail.toc a'), io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('is-on', a.dataset.sec === en.target.dataset.secno)); }), { rootMargin: '-80px 0px -70% 0px' }); $$('.notes h2').forEach(h => io.observe(h)); cleanups.push(() => io.disconnect()); }
   }
-  function moreQs() { if (!CUR) return; const box = $('#lessonQuiz'), slice = CUR.qs.slice(CUR.page * 5, CUR.page * 5 + 5); if (!slice.length) { box.insertAdjacentHTML('beforeend', '<p class="def-wait">That is every question for this part of the syllabus.</p>'); $('[data-more]', view).disabled = true; return; } if (CUR.page === 0) box.innerHTML = ''; box.insertAdjacentHTML('beforeend', mcqHtml(slice)); CUR.page++; }
+  function loadLessonPractice(lessonView, points) {
+    const { L } = lessonView;
+    const quiz = $('#lessonQuiz');
+    const written = $('#lessonWritten');
+    quiz.innerHTML = '<p class="def-wait" role="status">Loading questions…</p>';
+    written.innerHTML = '<p class="def-wait">Loading questions…</p>';
+    loadQuestions().then(bank => {
+      if (CUR !== lessonView) return;
+      lessonView.qs = EconLessonChecks.order(seeded(lessonMcq(bank, L), L.num), points);
+      moreQs();
+      const pool = WRITTEN(bank);
+      const related = pool.filter(q => L.topics.length ? L.topics.includes(q.topic) : q.c === L.topic.i);
+      const pick = seeded(related, L.num).sort((a, b) => a.marks - b.marks).slice(0, 3);
+      if (!pick.length) {
+        $('#lessonWrittenBlock').hidden = true;
+        return;
+      }
+      written.innerHTML = EconPractice.panelHtml() + pick.map(q => EconPractice.cardHtml(q)).join('') +
+        `<div class="hm-row"><a class="chip" href="#practice" data-prtopic="${esc(pick[0].topic)}" data-prch="${L.topic.i}">All ${related.length} written questions on this topic ${ARROW}</a></div>`;
+      cleanups.push(EconPractice.mountPanel(written));
+      EconPractice.wire(written, id => pool.find(q => q.id === id), writtenDone);
+    }, () => {
+      if (CUR !== lessonView) return;
+      quiz.innerHTML = '<p role="alert">The questions did not load.</p><button type="button" class="chip">Try again</button>';
+      written.innerHTML = '<p class="def-wait">Use Try again in Check yourself to reload the practice questions.</p>';
+      quiz.querySelector('button').onclick = () => loadLessonPractice(lessonView, points);
+    });
+  }
+
+  function moreQs() {
+    if (!CUR) return;
+    const box = $('#lessonQuiz');
+    const more = $('[data-more]', view);
+    const start = CUR.page * 5;
+    const next = CUR.qs.slice(start, start + 5);
+    if (CUR.page === 0) box.innerHTML = '';
+    if (next.length) {
+      box.insertAdjacentHTML('beforeend', mcqHtml(next));
+      CUR.page++;
+    } else if (CUR.page === 0) box.innerHTML = '<p class="def-wait">There are no multiple-choice questions for this lesson.</p>';
+    more.disabled = CUR.page * 5 >= CUR.qs.length;
+  }
   function answer(qEl, q, pick) {
     const ok = pick === q.answer; stats.c++; if (ok) stats.cr++; store.set('econ.stats', stats);
     $$('.opts button', qEl).forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); });
@@ -518,11 +558,29 @@
   function vQuiz() {
     document.title = 'Quick quiz · EcBiz Economics'; let ch = store.get('econ.qz', -1);
     view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Quick quiz']])}<header class="page-head"><h1>Quick quiz</h1><p>Ten multiple-choice questions from the Economics question bank.</p></header><div class="quiz-top"><span class="seg" id="qzCh"><button type="button" data-v="-1" class="${ch === -1 ? 'is-on' : ''}">All</button>${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}" class="${T.i === ch ? 'is-on' : ''}">Ch ${T.n}</button>`).join('')}</span><button type="button" class="chip" id="qzNew">New quiz</button><span class="quiz-score" id="qzScore"></span></div><div class="quiz panel" style="padding:18px" id="qzBox"><p class="def-wait">Choosing questions…</p></div></div>`;
-    let Q = [], right = 0, n = 0;
-    const make = () => loadQuestions().then(all => { const pool = MCQ(all).filter(q => ch < 0 || q.c === ch); Q = seeded(pool, Date.now() % 100000).slice(0, 10); right = n = 0; $('#qzScore').textContent = ''; $('#qzBox').innerHTML = mcqHtml(Q); }).catch(() => { $('#qzBox').innerHTML = '<p class="def-wait">The questions did not load.</p>'; });
+    const box = $('#qzBox');
+    const score = $('#qzScore');
+    let Q = [], right = 0, n = 0, request = 0;
+    const make = () => {
+      const id = ++request;
+      const chapter = ch;
+      box.innerHTML = '<p class="def-wait" role="status">Choosing questions…</p>';
+      score.textContent = '';
+      return loadQuestions().then(all => {
+        if (!box.isConnected || id !== request) return;
+        const pool = MCQ(all).filter(q => chapter < 0 || q.c === chapter);
+        Q = seeded(pool, Date.now() % 100000).slice(0, 10);
+        right = n = 0;
+        box.innerHTML = Q.length ? mcqHtml(Q) : '<p class="def-wait">No questions are available for this chapter.</p>';
+      }, () => {
+        if (!box.isConnected || id !== request) return;
+        box.innerHTML = '<p role="alert">The questions did not load.</p><button type="button" class="chip">Try again</button>';
+        box.querySelector('button').onclick = make;
+      });
+    };
     $('#qzCh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; ch = +b.dataset.v; store.set('econ.qz', ch); $$('#qzCh button').forEach(x => x.classList.toggle('is-on', x === b)); make(); });
     $('#qzNew').addEventListener('click', make);
-    $('#qzBox').addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = Q.find(x => x.id === qEl.dataset.qid); const ok = +o.dataset.o === q.answer; answer(qEl, q, +o.dataset.o); n++; if (ok) right++; $('#qzScore').innerHTML = `<b>${right}</b> / ${n}${n === Q.length ? ` · ${Math.round(right / n * 100)}%` : ''}`; });
+    box.addEventListener('click', e => { const o = e.target.closest('[data-o]'), qEl = e.target.closest('.q'); if (!o || !qEl || o.disabled) return; const q = Q.find(x => x.id === qEl.dataset.qid); const ok = +o.dataset.o === q.answer; answer(qEl, q, +o.dataset.o); n++; if (ok) right++; score.innerHTML = `<b>${right}</b> / ${n}${n === Q.length ? ` · ${Math.round(right / n * 100)}%` : ''}`; });
     make();
   }
   function vRecord() {
