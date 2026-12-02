@@ -93,7 +93,7 @@ const EconTools = (() => {
     'mock-workspace.js?v=full-extracts-1',
     'mock-corrections.js?v=verified-model-answer-1',
     'revision-lab.js?v=daily-revision-1',
-    'progress.js?v=daily-revision-1'
+    'progress.js?v=practice-bookmarks-1'
   ];
   const gameFiles = ['games-campaign.js?v=1', 'games-missions.js?v=1', 'games.js?v=native-tools-1', 'games-guis.js?v=native-tools-1'];
   const needsMocks = new Set(['revision-test', 'revision-retry', 'revision-corrections']);
@@ -132,7 +132,7 @@ const EconTools = (() => {
     if (usesMarker.has(page) && page !== 'revision-test' && page !== 'revision-written-retry') await loadEconomicsMarker();
     if (['progress', 'progress-weak-topics', 'revision-checklist'].includes(page)) {
       await load('progress-export.js?v=1', 'module');
-      if (page !== 'revision-checklist') await load('progress-backup.js?v=daily-revision-1', 'module');
+      if (page !== 'revision-checklist') await load('progress-backup.js?v=practice-bookmarks-1', 'module');
     }
     if (!host.isConnected) return;
     session = { host, page, id, loadQuestions };

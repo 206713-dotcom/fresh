@@ -313,10 +313,15 @@
     document.title = 'Exam practice · EcBiz Economics';
     const P = Object.assign({ mode: 'w', c: 0, topic: '', marks: 0 }, store.get('econ.pr', {}));
     let selectedId = preset === 'question' ? value : '';
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Exam practice</h1></header>
+    let savedOnly = preset === 'saved';
+    const bookmarkKey = 'ecbiz-economics-practice-bookmarks';
+    const bookmarks = () => new Set(store.get(bookmarkKey, []));
+    const bookmarkLabel = saved => saved ? 'Saved' : 'Save for later';
+    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Exam practice</h1><button type="button" class="chip" id="prBookmarks" aria-pressed="false">Saved questions</button></header>
       <div id="prAi"></div>
+      <p id="prBookmarkStatus" class="hm-note" role="status"></p>
       <div class="quiz-top pr-top"><span class="seg" id="prMode"><button type="button" data-v="w">Written · Paper 2</button><button type="button" data-v="m">Multiple choice · Paper 1</button></span><span class="quiz-score" id="prCount"></span></div>
-      <div class="quiz-top"><span class="seg" id="prCh">${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}">Ch ${T.n}</button>`).join('')}</span><select id="prTopic" class="pr-select" aria-label="Topic"></select><span class="seg" id="prMarks"></span></div>
+      <div class="quiz-top" id="prFilters"><span class="seg" id="prCh">${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}">Ch ${T.n}</button>`).join('')}</span><select id="prTopic" class="pr-select" aria-label="Topic"></select><span class="seg" id="prMarks"></span></div>
       <button type="button" class="chip" id="prClearQuestion" hidden>Show all questions on this topic</button>
       <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-test">Mock exams ${ARROW}</a></div></div>`;
     $('#prAi').innerHTML = EconPractice.panelHtml(); cleanups.push(EconPractice.mountPanel($('#prAi')));
@@ -361,8 +366,12 @@
         $$('#prMode button').forEach(b => b.classList.toggle('is-on', b.dataset.v === P.mode)); $$('#prCh button').forEach(b => b.classList.toggle('is-on', +b.dataset.v === P.c));
         const ts = topics(); if (P.topic && !ts.some(t => t[0] === P.topic)) P.topic = '';
         $('#prTopic').innerHTML = `<option value="">All topics in Chapter ${P.c + 1}</option>` + ts.map(([t, n]) => `<option value="${esc(t)}"${t === P.topic ? ' selected' : ''}>${esc(t)} ${esc(n)}</option>`).join('');
-        $('#prMarks').hidden = P.mode !== 'w'; $('#prMarks').innerHTML = [[0, 'All marks'], [2, '2 marks'], [4, '4 marks'], [6, '6 marks'], [8, '8 marks']].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === P.marks ? 'is-on' : ''}">${t}</button>`).join('');
-        list = (P.mode === 'w' ? W : M).filter(q => q.c === P.c && (!P.topic || q.topic === P.topic) && (P.mode !== 'w' || !P.marks || q.marks === P.marks) && (!selectedId || q.id === selectedId));
+        $('#prBookmarks').setAttribute('aria-pressed', String(savedOnly));
+        $('#prFilters').hidden = savedOnly;
+        $('#prMarks').hidden = savedOnly || P.mode !== 'w'; $('#prMarks').innerHTML = [[0, 'All marks'], [2, '2 marks'], [4, '4 marks'], [6, '6 marks'], [8, '8 marks']].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === P.marks ? 'is-on' : ''}">${t}</button>`).join('');
+        const bookmarked = bookmarks();
+        list = (P.mode === 'w' ? W : M).filter(q => savedOnly ? bookmarked.has(q.id) :
+          q.c === P.c && (!P.topic || q.topic === P.topic) && (P.mode !== 'w' || !P.marks || q.marks === P.marks) && (!selectedId || q.id === selectedId));
         if (P.mode === 'w') list.sort((a, b) => a.topic.localeCompare(b.topic, undefined, { numeric: true }) || a.marks - b.marks);
         const saved = EconPractice.saved();
         if (preset === 'followup' && P.mode === 'm' && P.topic === value) {
@@ -373,7 +382,57 @@
         $('#prCount').innerHTML = P.mode === 'w' ? `${list.length} questions · <b>${doneW}</b> of ${W.length} answered` : `${list.length} questions`;
         page = 0; $('#prList').innerHTML = ''; more(); save();
       }
-      function more() { const slice = list.slice(page * 10, page * 10 + 10); if (!page && !slice.length) $('#prList').innerHTML = '<p class="def-wait">No questions match. Try another topic.</p>'; $('#prList').insertAdjacentHTML('beforeend', P.mode === 'w' ? slice.map((q, k) => EconPractice.cardHtml(q, page * 10 + k + 1)).join('') : `<div class="quiz">${mcqHtml(slice)}</div>`); page++; $('#prMore').hidden = page * 10 >= list.length; }
+      function more() {
+        const slice = list.slice(page * 10, page * 10 + 10);
+        const host = $('#prList');
+        if (!page && !slice.length) {
+          host.innerHTML = '<p class="def-wait">' + (savedOnly
+            ? 'No saved questions for this paper. Switch papers or return to the question bank to save some.'
+            : 'No questions match. Try another topic.') + '</p>';
+        }
+        const wrap = document.createElement('div');
+        if (P.mode === 'm') wrap.className = 'quiz';
+        wrap.innerHTML = P.mode === 'w' ? slice.map((q, k) => EconPractice.cardHtml(q, page * 10 + k + 1)).join('') : mcqHtml(slice);
+        const saved = bookmarks();
+        for (const card of $$('[data-wq], [data-qid]', wrap)) {
+          const id = card.dataset.wq ?? card.dataset.qid;
+          const active = saved.has(id);
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'chip pr-bookmark';
+          button.dataset.bookmark = id;
+          button.setAttribute('aria-pressed', String(active));
+          button.textContent = bookmarkLabel(active);
+          button.setAttribute('aria-label', 'Save question for later');
+          (card.querySelector('.wq-row') ?? card).append(button);
+        }
+        host.append(wrap);
+        page++;
+        $('#prMore').hidden = page * 10 >= list.length;
+      }
+      $('#prBookmarks').onclick = () => { savedOnly = !savedOnly; selectedId = ''; draw(); };
+      $('#prList').addEventListener('click', event => {
+        const button = event.target.closest('[data-bookmark]');
+        if (!button) return;
+        const saved = bookmarks();
+        const id = button.dataset.bookmark;
+        const active = !saved.has(id);
+        if (active) saved.add(id);
+        else saved.delete(id);
+        try {
+          localStorage.setItem(bookmarkKey, JSON.stringify([...saved]));
+        } catch {
+          $('#prBookmarkStatus').textContent = 'This browser could not save the change.';
+          return;
+        }
+        button.setAttribute('aria-pressed', String(active));
+        button.textContent = bookmarkLabel(active);
+        $('#prBookmarkStatus').textContent = active ? 'Question saved for later.' : 'Question removed from saved questions.';
+        if (savedOnly) {
+          draw();
+          $('#prBookmarks').focus();
+        }
+      });
       $('#prClearQuestion').onclick = () => { selectedId = ''; draw(); };
       $('#prMode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; selectedId = ''; P.mode = b.dataset.v; P.topic = ''; draw(); });
       $('#prCh').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; selectedId = ''; P.c = +b.dataset.v; P.topic = ''; draw(); });

@@ -35,7 +35,7 @@ function economicsProgress() {
     <section class="progress-panel study-next"><h2>What should I study next?</h2>
       <p>Review due flashcards, revisit a mistake and check a weak topic.</p>
       <div class="row">${link('Revise today','#revision-review','button primary')}
-      ${link('Practise diagrams','#revision-diagrams')}${link('View mock history','#revision-history')}${link('Mock corrections','#revision-corrections')}</div>
+      ${link('Saved questions','#practice/saved')}${link('Practise diagrams','#revision-diagrams')}${link('View mock history','#revision-history')}${link('Mock corrections','#revision-corrections')}</div>
     </section>
     <nav class="progress-shortcuts" aria-label="Progress sections">
       <button type="button" data-progress-target="progress-answers">Saved answers</button>

@@ -2,6 +2,7 @@
 const schema = 'ecbiz-progress';
 const revision = 'ecbiz-revision-';
 const practice = 'ecbiz-economics-practice-answers';
+const bookmarks = 'ecbiz-economics-practice-bookmarks';
 const games = 'ecbiz-arcade-v1-';
 const keyId = /^[\w.-]{1,130}$/;
 const topic = /^[1-6]\.\d{1,2}$/;
@@ -59,6 +60,7 @@ function game(value) {
 }
 
 function backupValidator(key) {
+  if (key===bookmarks) return value=>list(value,id,20000);
   if (key===practice) return entries=>map(entries,item=>record(item) && str(item.answer,8000) &&
     optional(item.score,score=>integer(score,0,8)) && optional(item.feedback,text=>str(text,90000)));
   if (/^ecbiz-economics-flashcard-\d+$/.test(key)) return value=>str(value,6) && /^\d+$/.test(value);
@@ -184,7 +186,7 @@ function restoreBackup(entries) {
         }
       } else if (key===practice || key.startsWith(revision+'correction-') || key===revision+'free-diagrams' ||
         key===revision+'topic-check-results') next={...incoming,...existing};
-      else if (key.includes('checklist-0455-')) next=[...new Set([...incoming,...(existing ?? [])])];
+      else if (key===bookmarks || key.includes('checklist-0455-')) next=[...new Set([...incoming,...(existing ?? [])])];
       else if (key.startsWith(games)&&key.includes('-best')) next=Math.max(incoming,existing ?? 0);
       const value=flashcard?next:JSON.stringify(next);
       if(value!==raw) {localStorage.setItem(key,value);applied.push([key,raw]);}
