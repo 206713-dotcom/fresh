@@ -45,6 +45,25 @@ section.stage .hint{left:122px}
 .tk-in:focus{outline:2px solid var(--accent);outline-offset:0}
 .tk-laps{max-height:110px;overflow:auto;font:12px var(--f-num);display:flex;flex-direction:column-reverse}
 .tk-laps div{display:flex;justify-content:space-between;padding:2px 2px;border-bottom:1px dashed var(--line)}
+.tt-win{resize:both;overflow:hidden;min-height:220px}
+.tt-tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+.tt-tab{flex:none;padding:4px 10px;border:1px solid var(--line);border-radius:8px 8px 3px 3px;background:transparent;color:var(--muted);font:600 11.5px var(--f-ui);cursor:pointer;white-space:nowrap}
+.tt-tab[aria-pressed=true]{background:var(--accent-soft);color:var(--ink);border-color:var(--accent)}.tt-tab.add{border-style:dashed}
+.tt-pick{display:flex;gap:12px;flex-wrap:wrap;padding:8px;border:1px dashed var(--line);border-radius:10px}
+.tt-grid{display:grid;grid-template-columns:repeat(8,15px);gap:3px;margin:5px 0}.tt-grid i{width:15px;height:15px;border:1px solid var(--line);border-radius:3px;cursor:pointer}.tt-grid i.on{background:var(--accent-soft);border-color:var(--accent)}
+.tt-tpl{display:flex;flex-direction:column;gap:4px;align-items:flex-start;flex:1;min-width:170px}
+.tt-bar{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.tt-bar button{min-width:28px;height:26px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink);font:600 11.5px var(--f-ui);cursor:pointer}
+.tt-bar button:hover{border-color:var(--accent);color:var(--accent)}.tt-bar .sep{width:1px;height:18px;background:var(--line);margin:0 2px}
+.tt-wrap{position:relative;overflow:auto;max-height:min(340px,46vh);border-radius:6px;padding:2px;flex-shrink:1!important;background:repeating-linear-gradient(0deg,transparent 0 21px,color-mix(in srgb,var(--accent) 6%,transparent) 21px 22px)}
+.tt{border-collapse:collapse;table-layout:fixed;font:12.5px var(--f-num);background:var(--panel)}
+.tt td,.tt th{border:1.3px solid color-mix(in srgb,var(--ink) 62%,transparent);padding:0;vertical-align:middle}
+.tt th{background:color-mix(in srgb,var(--accent) 9%,var(--panel));font-weight:700}
+.tt td.sec{background:color-mix(in srgb,#d98a00 10%,var(--panel))}.tt td.sec .ce{text-align:left;font:700 italic 12px var(--f-ui)}
+.tt .ce{min-height:22px;padding:4px 6px;outline:none;text-align:center;white-space:pre-wrap;word-break:break-word;cursor:text}
+.tt .ce:focus{box-shadow:inset 0 0 0 2px var(--accent);background:var(--panel)}
+.tt .on{background:color-mix(in srgb,var(--accent) 20%,var(--panel))!important}
+.tt-rzs{position:absolute;left:2px;top:2px;height:0}.tt-rz{position:absolute;top:0;width:8px;cursor:col-resize;z-index:2;touch-action:none}.tt-rz:hover{background:color-mix(in srgb,var(--accent) 35%,transparent)}
 .tk-tab{border-collapse:collapse;font:12px var(--f-num)}
 .tk-tab th,.tk-tab td{border:1px solid var(--line);padding:0}
 .tk-tab th{background:var(--accent-soft);font:700 11px var(--f-ui)}
@@ -110,9 +129,59 @@ function win(key,title,w,build){const el=document.createElement('div');el.classN
   build(api);return api;}
 
 /* shared results table (the graph and logger read and write it) */
-const TB=LS.get('table',{cols:[{n:'Time',u:'s'},{n:'Temperature',u:'°C'}],rows:[['',''],['',''],['',''],['',''],['','']]});
-const tbSave=()=>{LS.set('table',TB);bus.forEach(f=>f());};const bus=new Set();
-function tbAppend(vals){const r=TB.rows.find(r=>r.every(v=>v===''));const row=TB.cols.map((_,i)=>vals[i]!=null?String(vals[i]):'');if(r)r.splice(0,r.length,...row);else TB.rows.push(row);tbSave();}
+/* ---------------- results tables: a real grid you shape yourself (merge, split, sections, multi-level headings) ---------------- */
+const bus=new Set();
+const cell=(t='')=>({t:String(t),cs:1,rs:1});
+/* build a table from rows of cells: a cell is 'text' or ['text', colspan, rowspan]; k = 'h' heading, 'b' data, 's' section */
+function build(name,nc,spec,w){const nr=spec.length,g=[...Array(nr)].map(()=>Array(nc).fill(undefined));
+  spec.forEach((row,r)=>{let c=0;row.c.forEach(x=>{while(c<nc&&g[r][c]!==undefined)c++;if(c>=nc)return;let [t,cs,rs]=Array.isArray(x)?x:[x,1,1];cs=Math.min(cs||1,nc-c);rs=Math.min(rs||1,nr-r);
+    g[r][c]={t:String(t),cs,rs};for(let i=0;i<rs;i++)for(let j=0;j<cs;j++)if(i||j)g[r+i][c+j]=null;c+=cs;});});
+  for(let r=0;r<nr;r++)for(let c=0;c<nc;c++)if(g[r][c]===undefined)g[r][c]=cell();
+  return {name,g,rt:spec.map(x=>x.k),w:Array.isArray(w)?w.slice():Array(nc).fill(w||88)};}
+const rep=(n,f)=>[...Array(n)].map((_,i)=>f(i));
+const TPL={
+  blank:(nr,nc)=>build('Table',nc,[{k:'h',c:rep(nc,i=>i===0?'Time / s':'Column '+(i+1))},...rep(nr-1,()=>({k:'b',c:[]}))]),
+  rate:()=>build('Rate',2,[{k:'h',c:['Time / s','Volume of gas / cm³']},...rep(11,i=>({k:'b',c:[String(i*10)]}))],[90,130]),
+  runs:()=>build('Two runs',3,[{k:'h',c:['Time / s','Volume of gas / cm³','Observations']},{k:'s',c:[['Run 1 · 20 °C',3,1]]},...rep(6,i=>({k:'b',c:[String(i*20)]})),{k:'s',c:[['Run 2 · 40 °C',3,1]]},...rep(6,i=>({k:'b',c:[String(i*20)]}))],[80,120,130]),
+  titration:()=>build('Titration',5,[{k:'h',c:['','Rough','1','2','3']},{k:'b',c:['Final burette reading / cm³']},{k:'b',c:['Initial burette reading / cm³']},{k:'b',c:['Titre / cm³']},{k:'b',c:['Mean of concordant titres / cm³',['',4,1]]}],[170,64,64,64,64]),
+  energy:()=>build('Temperature change',4,[{k:'h',c:[['Experiment',1,2],['Temperature / °C',3,1]]},{k:'h',c:['Initial','Final','Change, ΔT']},...rep(4,i=>({k:'b',c:[String(i+1)]}))],[90,76,76,90]),
+  mass:()=>build('Mass change',3,[{k:'h',c:['','Mass / g',['',1,1]]},{k:'b',c:['Crucible + lid']},{k:'b',c:['Crucible + lid + solid before heating']},{k:'b',c:['Crucible + lid + solid after heating']},{k:'s',c:[['Results',3,1]]},{k:'b',c:['Mass of solid used']},{k:'b',c:['Mass lost']}],[220,90,90])};
+const TL=(()=>{let s=LS.get('tables2',null);if(s&&s.list&&s.list.length)return s;s={act:0,list:[TPL.rate()]};
+  const old=LS.get('table',null);if(old&&old.cols&&old.rows&&old.rows.some(r=>r.some(v=>v!==''))){s.list.unshift(build('Results',old.cols.length,[{k:'h',c:old.cols.map(c=>c.u?`${c.n} / ${c.u}`:c.n)},...old.rows.map(r=>({k:'b',c:r.map(String)}))]));}
+  return s;})();
+const curT=()=>TL.list[Math.min(TL.act,TL.list.length-1)];
+let saveT=0;const tbSave=(now)=>{clearTimeout(saveT);const f=()=>{LS.set('tables2',TL);bus.forEach(fn=>fn());};if(now)f();else saveT=setTimeout(f,250);};
+const NR=T=>T.g.length,NC=T=>T.w.length;
+function anc(T,r,c){if(T.g[r][c])return [r,c];for(let rr=r;rr>=0;rr--)for(let cc=c;cc>=0;cc--){const x=T.g[rr][cc];if(x&&rr+x.rs>r&&cc+x.cs>c)return [rr,cc];}return [r,c];}
+/* columns for the graph: names come from the heading rows above each column (units after “/”) */
+function tCols(T){const out=[];for(let c=0;c<NC(T);c++){const parts=[];let unit='';
+    T.rt.forEach((k,r)=>{if(k!=='h')return;const [ar,ac]=anc(T,r,c),x=T.g[ar][ac];if(!x||!x.t.trim()||(parts.length&&parts[parts.length-1]._r===ar+'_'+ac))return;
+      let t=x.t.trim(),m=/^(.*?)\s*\/\s*([^/]+)$/.exec(t)||/^(.*?)\s*\(([^()]+)\)\s*$/.exec(t);if(m){t=m[1];unit=m[2].trim();}const p=new String(t);p._r=ar+'_'+ac;parts.push(p);});
+    out.push({n:parts.map(String).filter(Boolean).join(' – ')||'Column '+(c+1),u:unit});}return out;}
+function tSections(T){return T.rt.map((k,r)=>k==='s'?{r,t:(T.g[r][0]?.t||'Section').trim()}:null).filter(Boolean);}
+function tRows(T,sec){const out=[];let inSec=sec==null||sec==='';T.rt.forEach((k,r)=>{if(k==='s'){inSec=sec==null||sec===''||String(r)===String(sec);return;}if(k!=='b'||!inSec)return;
+    out.push(rep(NC(T),c=>{const [ar,ac]=anc(T,r,c);return T.g[ar][ac]?.t??'';}));});return out;}
+/* the graph and the other tools read the active table through this */
+const TB={get cols(){return tCols(curT());},get rows(){return tRows(curT());},rowsIn:s=>tRows(curT(),s),get sections(){return tSections(curT());},get name(){return curT().name;}};
+function tbAppend(vals){const T=curT();let r=T.rt.findIndex((k,i)=>k==='b'&&T.g[i].every(x=>!x||!x.t.trim()));if(r<0){T.g.push(rep(NC(T),()=>cell()));T.rt.push('b');r=NR(T)-1;}
+  vals.forEach((v,c)=>{if(c<NC(T)&&v!=null){const [ar,ac]=anc(T,r,c);T.g[ar][ac].t=String(v);}});tbSave(true);}
+function tbLoad(name,heads,rows){const t=build(name,heads.length,[{k:'h',c:heads},...rows.map(r=>({k:'b',c:r.map(String)}))],100);TL.list.push(t);TL.act=TL.list.length-1;tbSave(true);}
+/* structural edits */
+const OPS={
+  insRow(T,at,k='b'){const nc=NC(T),nr=NR(T);
+    if(k==='s'){while(at<nr&&at>0&&rep(nc,c=>anc(T,at,c)[0]<at).some(Boolean))at++;const row=[{t:'New section',cs:nc,rs:1},...rep(nc-1,()=>null)];T.g.splice(at,0,row);T.rt.splice(at,0,'s');return at;}
+    const row=[],seen=new Set();for(let c=0;c<nc;c++){if(at<nr&&at>0){const [ar,ac]=anc(T,at,c);if(ar<at){const key=ar+'_'+ac;if(!seen.has(key)){seen.add(key);T.g[ar][ac].rs++;}row.push(null);continue;}}row.push(cell());}
+    T.g.splice(at,0,row);T.rt.splice(at,0,k);return at;},
+  delRow(T,r){if(NR(T)<=1)return;for(let c=0;c<NC(T);c++){const x=T.g[r][c];if(x&&x.rs>1){T.g[r+1][c]={t:x.t,cs:x.cs,rs:x.rs-1};}else if(!x){const [ar,ac]=anc(T,r,c);if(ar<r&&ac===c)T.g[ar][ac].rs--;}}T.g.splice(r,1);T.rt.splice(r,1);},
+  insCol(T,at){const nc=NC(T);for(let r=0;r<NR(T);r++){if(T.rt[r]==='s'){T.g[r][0].cs++;T.g[r].push(null);continue;}
+      if(at<nc&&at>0){const [ar,ac]=anc(T,r,at);if(ac<at){if(ar===r)T.g[ar][ac].cs++;T.g[r].splice(at,0,null);continue;}}T.g[r].splice(at,0,cell());}T.w.splice(at,0,88);},
+  delCol(T,c){if(NC(T)<=1)return;for(let r=0;r<NR(T);r++){const x=T.g[r][c];if(x&&x.cs>1){T.g[r][c+1]={t:x.t,cs:x.cs-1,rs:x.rs};}else if(!x){const [ar,ac]=anc(T,r,c);if(ac<c&&ar===r)T.g[ar][ac].cs--;}T.g[r].splice(c,1);}T.w.splice(c,1);},
+  merge(T,s){let {r0,c0,r1,c1}=s,ch=true;while(ch){ch=false;for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const [ar,ac]=anc(T,r,c),x=T.g[ar][ac];
+      const R0=Math.min(r0,ar),C0=Math.min(c0,ac),R1=Math.max(r1,ar+x.rs-1),C1=Math.max(c1,ac+x.cs-1);if(R0!==r0||C0!==c0||R1!==r1||C1!==c1){r0=R0;c0=C0;r1=R1;c1=C1;ch=true;}}}
+    const txt=[];for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const x=T.g[r][c];if(x&&x.t.trim())txt.push(x.t.trim());T.g[r][c]=null;}
+    T.g[r0][c0]={t:txt.join(' '),cs:c1-c0+1,rs:r1-r0+1};return {r0,c0,r1:r0,c1:c0};},
+  split(T,r,c){const [ar,ac]=anc(T,r,c),x=T.g[ar][ac];for(let i=0;i<x.rs;i++)for(let j=0;j<x.cs;j++)T.g[ar+i][ac+j]=i||j?cell():{t:x.t,cs:1,rs:1};
+    if(T.rt[ar]==='s'&&x.cs>1)T.rt[ar]='b';}};
 const num=v=>{const x=parseFloat(String(v).replace('−','-'));return isFinite(x)?x:null;};
 
 /* timing shared by stopwatch and logger */
@@ -146,39 +215,108 @@ timer:()=>win('timer','⏲️ Countdown timer',236,api=>{const b=api.body;let to
   b.addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(p){setT(+p.dataset.p);return;}const a=e.target.closest('[data-a]')?.dataset.a;
     if(a==='go'){if(!run&&left<=0)left=tot;run=!run;last=performance.now();api.el.classList.remove('ring');}else if(a==='rst'){left=tot;run=false;api.el.classList.remove('ring');}show();});show();}),
 
-table:()=>win('table','📋 Results table',360,api=>{const b=api.body;
-  const paint=()=>{b.innerHTML=`<div style="overflow:auto;max-height:260px"><table class="tk-tab"><thead><tr><th></th>${TB.cols.map((c,i)=>`<th><input data-h="${i}" value="${esc(c.n)}" aria-label="Column name"><input data-u="${i}" value="${esc(c.u)}" placeholder="unit" aria-label="Unit" style="font-weight:500;color:var(--muted);font-size:10.5px;padding-top:0"></th>`).join('')}</tr></thead>
-    <tbody>${TB.rows.map((r,ri)=>`<tr><td class="n">${ri+1}</td>${TB.cols.map((_,ci)=>`<td><input data-r="${ri}" data-c="${ci}" value="${esc(r[ci]??'')}" inputmode="decimal"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <div class="tk-row"><button class="tk-b sm" data-a="row">+ Row</button><button class="tk-b sm" data-a="col">+ Column</button><button class="tk-b sm" data-a="dcol">− Column</button><button class="tk-b sm" data-a="mean">+ Mean column</button></div>
-    <div class="tk-row"><button class="tk-b sm" data-a="graph">📈 Graph it</button><button class="tk-b sm" data-a="csv">Copy (for Excel)</button><button class="tk-b sm" data-a="clr">Clear</button></div>
-    <div class="tk-mut">Headings: quantity + unit (e.g. Time / s). Tab moves along a row, Enter goes down.</div>`;};
-  paint();const re=()=>{if(!b.contains(document.activeElement))paint();};bus.add(re);api.cleanup.push(()=>bus.delete(re));
-  b.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.h!=null)TB.cols[d.h].n=t.value;else if(d.u!=null)TB.cols[d.u].u=t.value;else if(d.r!=null)TB.rows[d.r][d.c]=t.value;LS.set('table',TB);bus.forEach(f=>f!==re&&f());});
-  b.addEventListener('keydown',e=>{const d=e.target.dataset;if(e.key==='Enter'&&d.r!=null){e.preventDefault();let r=+d.r+1;if(r>=TB.rows.length){TB.rows.push(TB.cols.map(()=>''));tbSave();paint();}b.querySelector(`[data-r="${r}"][data-c="${d.c}"]`)?.focus();}});
-  b.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
-    if(a==='row')TB.rows.push(TB.cols.map(()=>''));
-    else if(a==='col'&&TB.cols.length<8){TB.cols.push({n:'Column '+(TB.cols.length+1),u:''});TB.rows.forEach(r=>r.push(''));}
-    else if(a==='dcol'&&TB.cols.length>1){TB.cols.pop();TB.rows.forEach(r=>r.pop());}
-    else if(a==='mean'&&TB.cols.length<8){const nums=TB.cols.map((c,i)=>i).filter(i=>i>0);TB.cols.push({n:'Mean',u:TB.cols[1]?.u||''});TB.rows.forEach(r=>{const v=nums.map(i=>num(r[i])).filter(x=>x!=null);r.push(v.length?(+(v.reduce((a,b)=>a+b,0)/v.length).toPrecision(4)).toString():'');});}
-    else if(a==='clr'){if(!confirmInline(e.target))return;TB.rows=TB.cols.length?[0,1,2,3,4].map(()=>TB.cols.map(()=>'')):[];}
-    else if(a==='csv'){const txt=[TB.cols.map(c=>c.u?`${c.n} / ${c.u}`:c.n).join('\t'),...TB.rows.filter(r=>r.some(v=>v!=='')).map(r=>r.join('\t'))].join('\n');navigator.clipboard?.writeText(txt).then(()=>{e.target.textContent='Copied ✓';setTimeout(()=>e.target.textContent='Copy (for Excel)',1400);});return;}
-    else if(a==='graph'){if(!open.graph)toggle('graph');return;}
-    tbSave();paint();});}),
+table:()=>win('table','📋 Results table',470,api=>{const b=api.body;api.el.classList.add('tt-win');
+  let sel=null,foc=null,undo=[],picker=false,editing=null;
+  const snap=()=>{undo.push(JSON.stringify(curT()));if(undo.length>40)undo.shift();};
+  const norm=s=>({r0:Math.min(s.r0,s.r1),c0:Math.min(s.c0,s.c1),r1:Math.max(s.r0,s.r1),c1:Math.max(s.c0,s.c1)});
+  const inSel=(T,r,c)=>{if(!sel)return false;const s=norm(sel),x=T.g[r][c];return r<=s.r1&&r+x.rs-1>=s.r0&&c<=s.c1&&c+x.cs-1>=s.c0;};
+  const BAR=[['rowU','⤒','Insert row above'],['rowD','⤓','Insert row below'],['rowX','⊖ row','Delete row'],['|'],['colL','⇤','Insert column left'],['colR','⇥','Insert column right'],['colX','⊖ col','Delete column'],['|'],
+    ['merge','⊞ Merge','Merge the selected cells into one'],['split','⊟ Split','Split a merged cell back into single cells'],['|'],['head','H','Make the row a heading row (or back to data)'],['sec','§','Add a section row (e.g. Run 1, Run 2)'],['|'],
+    ['fill','1,2,3…','Fill a series down the selected column from its first two numbers'],['mean','x̄','Put the mean of the selected numbers in the next empty cell to the right'],['clear','⌫','Clear the selected cells'],['undo','↶','Undo']];
+  function paint(){const T=curT(),nc=NC(T);
+    let h=`<div class="tt-tabs">${TL.list.map((t,i)=>`<button type="button" class="tt-tab" data-tab="${i}" aria-pressed="${i===TL.act}" title="Double-click to rename">${esc(t.name)}</button>`).join('')}<button type="button" class="tt-tab add" data-a="new" aria-expanded="${picker}">＋ New</button></div>`;
+    if(picker)h+=`<div class="tt-pick"><div><div class="tk-mut">Draw a blank table: hover, then click</div><div class="tt-grid">${rep(10,r=>rep(8,c=>`<i data-gr="${r}" data-gc="${c}"></i>`).join('')).join('')}</div><div class="tk-mut" id="ttSz">rows × columns</div></div>
+      <div class="tt-tpl"><div class="tk-mut">…or start from a layout</div>${[['rate','⏱️ Rate: time vs gas volume'],['runs','🔀 Two runs with sections'],['titration','🧪 Titration (rough, 1, 2, 3)'],['energy','🌡️ Temperature change (2-level heading)'],['mass','⚖️ Mass change (crucible)']].map(([k,n])=>`<button type="button" class="tk-b sm" data-tpl="${k}">${n}</button>`).join('')}</div></div>`;
+    h+=`<div class="tt-bar">${BAR.map(x=>x[0]==='|'?'<span class="sep"></span>':`<button type="button" data-op="${x[0]}" title="${x[2]}">${x[1]}</button>`).join('')}</div>`;
+    h+=`<div class="tt-wrap"><table class="tt" style="width:${T.w.reduce((a,b)=>a+b,0)}px"><colgroup>${T.w.map(w=>`<col style="width:${w}px">`).join('')}</colgroup><tbody>`;
+    T.g.forEach((row,r)=>{const k=T.rt[r];h+=`<tr class="k-${k}">`;row.forEach((x,c)=>{if(!x)return;const tag=k==='h'?'th':'td';
+      h+=`<${tag} data-r="${r}" data-c="${c}"${x.cs>1?` colspan="${x.cs}"`:''}${x.rs>1?` rowspan="${x.rs}"`:''} class="${k==='s'?'sec ':''}${inSel(T,r,c)?'on':''}"><div class="ce" contenteditable="true" spellcheck="false" data-r="${r}" data-c="${c}" inputmode="${k==='b'&&c>0?'decimal':'text'}">${esc(x.t)}</div></${tag}>`;});h+='</tr>';});
+    h+=`</tbody></table><div class="tt-rzs"></div></div>
+      <div class="tk-row"><button class="tk-b sm" data-a="graph">📈 Graph it</button><button class="tk-b sm" data-a="csv">Copy (for Excel)</button><button class="tk-b sm" data-a="del">🗑 Delete table</button></div>
+      <div class="tk-mut">Tap a cell and type. Drag across cells (or Shift-click) to select several, then Merge to make a heading that spans them. Drag a column edge to resize. Enter = down, Tab = across; pasting from Excel fills the grid.</div>`;
+    b.innerHTML=h;placeRz();
+    if(foc){const el=b.querySelector(`.ce[data-r="${foc[0]}"][data-c="${foc[1]}"]`);if(el){el.focus();const rg=document.createRange();rg.selectNodeContents(el);rg.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(rg);}foc=null;}}
+  function placeRz(){const T=curT(),box=b.querySelector('.tt-rzs'),tb=b.querySelector('.tt');if(!box||!tb)return;let x=0;box.innerHTML=T.w.map((w,i)=>{x+=w;return `<span class="tt-rz" data-rz="${i}" style="left:${x-4}px;height:${tb.offsetHeight}px"></span>`;}).join('');}
+  const mutate=(f)=>{snap();f(curT());tbSave(true);paint();};
+  paint();
+  const re=()=>{if(!b.contains(document.activeElement))paint();};bus.add(re);api.cleanup.push(()=>bus.delete(re));
+  /* typing */
+  b.addEventListener('focusin',e=>{const ce=e.target.closest('.ce');if(ce&&editing!==ce){editing=ce;snap();}});
+  b.addEventListener('input',e=>{const ce=e.target.closest('.ce');if(!ce)return;const T=curT(),x=T.g[+ce.dataset.r][+ce.dataset.c];if(x){x.t=ce.innerText.replace(/\n+$/,'');tbSave();}});
+  const next=(T,r,c,dr,dc)=>{if(dc){let cc=c;const x=T.g[r][c];cc=dc>0?c+x.cs:c-1;let rr=r;if(cc>=NC(T)){cc=0;rr=r+1;}if(cc<0){rr=r-1;cc=NC(T)-1;}if(rr<0||rr>=NR(T))return null;return anc(T,rr,cc);}
+    const x=T.g[r][c];let rr=dr>0?r+x.rs:r-1;if(rr<0)return null;if(rr>=NR(T)){OPS.insRow(T,NR(T),'b');tbSave(true);}return anc(T,rr,c);};
+  b.addEventListener('keydown',e=>{const ce=e.target.closest('.ce');if(!ce)return;const T=curT(),r=+ce.dataset.r,c=+ce.dataset.c;
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const n=next(T,r,c,1,0);if(n){foc=n;sel=null;paint();}}
+    else if(e.key==='Tab'){e.preventDefault();const n=next(T,r,c,0,e.shiftKey?-1:1);if(n){foc=n;sel=null;paint();}}
+    else if(e.key==='Escape'){ce.blur();}});
+  b.addEventListener('paste',e=>{const ce=e.target.closest('.ce');if(!ce)return;e.preventDefault();const txt=(e.clipboardData||window.clipboardData).getData('text/plain')||'';
+    const lines=txt.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(l=>l.split('\t'));if(lines.length===1&&lines[0].length===1){document.execCommand('insertText',false,lines[0][0]);return;}
+    snap();const T=curT();let r0=+ce.dataset.r,c0=+ce.dataset.c;while(NR(T)<r0+lines.length)OPS.insRow(T,NR(T),'b');while(NC(T)<c0+Math.max(...lines.map(l=>l.length)))OPS.insCol(T,NC(T));
+    lines.forEach((l,i)=>l.forEach((v,j)=>{const [ar,ac]=anc(T,r0+i,c0+j);T.g[ar][ac].t=v;}));tbSave(true);paint();});
+  /* selecting by dragging across cells */
+  let drag=null;
+  b.addEventListener('pointerdown',e=>{const rz=e.target.closest('[data-rz]');const T=curT();
+    if(rz){e.preventDefault();const i=+rz.dataset.rz;drag={rz:i,x:e.clientX,w:T.w[i]};rz.setPointerCapture(e.pointerId);return;}
+    const td=e.target.closest('td[data-r],th[data-r]');if(!td)return;const r=+td.dataset.r,c=+td.dataset.c;
+    if(e.shiftKey&&sel){e.preventDefault();sel.r1=r;sel.c1=c;paint();return;}
+    sel={r0:r,c0:c,r1:r,c1:c};drag={sel:1,id:e.pointerId,moved:false};
+    b.querySelectorAll('.tt .on').forEach(n=>n.classList.remove('on'));td.classList.add('on');});
+  b.addEventListener('pointermove',e=>{if(!drag)return;const T=curT();
+    if(drag.rz!=null){T.w[drag.rz]=Math.max(36,Math.round(drag.w+e.clientX-drag.x));const tb=b.querySelector('.tt');tb.querySelectorAll('col')[drag.rz].style.width=T.w[drag.rz]+'px';tb.style.width=T.w.reduce((a,b)=>a+b,0)+'px';placeRz();return;}
+    const el=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('td[data-r],th[data-r]');if(!el||!b.contains(el))return;const r=+el.dataset.r,c=+el.dataset.c;
+    if(r!==sel.r1||c!==sel.c1){sel.r1=r;sel.c1=c;if(!drag.moved){drag.moved=true;document.activeElement?.blur?.();}
+      b.querySelectorAll('.tt td[data-r],.tt th[data-r]').forEach(n=>n.classList.toggle('on',inSel(T,+n.dataset.r,+n.dataset.c)));}});
+  b.addEventListener('pointerup',()=>{if(drag?.rz!=null)tbSave(true);drag=null;});
+  /* toolbar and buttons */
+  b.addEventListener('mouseover',e=>{const i=e.target.closest('[data-gr]');if(!i)return;const R=+i.dataset.gr,C=+i.dataset.gc;b.querySelectorAll('[data-gr]').forEach(n=>n.classList.toggle('on',+n.dataset.gr<=R&&+n.dataset.gc<=C));const z=b.querySelector('#ttSz');if(z)z.textContent=`${R+1} rows × ${C+1} columns`;});
+  b.addEventListener('dblclick',e=>{const t=e.target.closest('[data-tab]');if(!t)return;const i=+t.dataset.tab;t.contentEditable='true';t.focus();document.execCommand('selectAll',false,null);
+    const done=()=>{t.contentEditable='false';TL.list[i].name=t.textContent.trim()||TL.list[i].name;tbSave(true);paint();};t.addEventListener('blur',done,{once:true});t.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();t.blur();}});});
+  b.addEventListener('click',e=>{const T=curT();
+    const tab=e.target.closest('[data-tab]');if(tab&&tab.contentEditable!=='true'){TL.act=+tab.dataset.tab;sel=null;undo=[];tbSave(true);paint();return;}
+    const gr=e.target.closest('[data-gr]');if(gr){const t=TPL.blank(+gr.dataset.gr+1,+gr.dataset.gc+1);t.name='Table '+(TL.list.length+1);TL.list.push(t);TL.act=TL.list.length-1;picker=false;sel=null;tbSave(true);paint();return;}
+    const tp=e.target.closest('[data-tpl]');if(tp){TL.list.push(TPL[tp.dataset.tpl]());TL.act=TL.list.length-1;picker=false;sel=null;tbSave(true);paint();return;}
+    const a=e.target.closest('[data-a]')?.dataset.a;
+    if(a==='new'){picker=!picker;paint();return;}
+    if(a==='graph'){if(!open.graph)toggle('graph');return;}
+    if(a==='del'){if(!confirmInline(e.target.closest('button')))return;TL.list.splice(TL.act,1);if(!TL.list.length)TL.list.push(TPL.blank(6,2));TL.act=Math.max(0,TL.act-1);tbSave(true);paint();return;}
+    if(a==='csv'){const txt=T.g.map((row,r)=>row.map((x,c)=>x?x.t:'').join('\t')).join('\n');navigator.clipboard?.writeText(txt).then(()=>{e.target.textContent='Copied ✓';setTimeout(()=>{e.target.textContent='Copy (for Excel)';},1400);});return;}
+    const op=e.target.closest('[data-op]')?.dataset.op;if(!op)return;
+    if(op==='undo'){const u=undo.pop();if(u){TL.list[TL.act]=JSON.parse(u);tbSave(true);paint();}return;}
+    const s=sel?norm(sel):{r0:NR(T)-1,c0:0,r1:NR(T)-1,c1:0};
+    if(op==='rowU')mutate(T=>{const at=OPS.insRow(T,s.r0,T.rt[s.r0]==='h'?'h':'b');sel={r0:at,c0:s.c0,r1:at,c1:s.c0};});
+    else if(op==='rowD')mutate(T=>{const x=T.g[s.r1][s.c1]||T.g[anc(T,s.r1,s.c1)[0]][anc(T,s.r1,s.c1)[1]];const [ar]=anc(T,s.r1,s.c1);const at=OPS.insRow(T,Math.max(s.r1,ar+x.rs-1)+1,'b');sel={r0:at,c0:s.c0,r1:at,c1:s.c0};});
+    else if(op==='rowX')mutate(T=>{for(let r=s.r1;r>=s.r0;r--)OPS.delRow(T,Math.min(r,NR(T)-1));sel=null;});
+    else if(op==='colL')mutate(T=>{OPS.insCol(T,s.c0);sel={r0:s.r0,c0:s.c0,r1:s.r0,c1:s.c0};});
+    else if(op==='colR')mutate(T=>{const [ar,ac]=anc(T,s.r1,s.c1);const at=Math.max(s.c1,ac+T.g[ar][ac].cs-1)+1;OPS.insCol(T,at);sel={r0:s.r0,c0:at,r1:s.r0,c1:at};});
+    else if(op==='colX')mutate(T=>{for(let c=s.c1;c>=s.c0;c--)OPS.delCol(T,Math.min(c,NC(T)-1));sel=null;});
+    else if(op==='merge'){if(!sel||(s.r0===s.r1&&s.c0===s.c1)){flash(e.target,'Drag across cells first');return;}mutate(T=>{sel=OPS.merge(T,s);});}
+    else if(op==='split')mutate(T=>{for(let r=s.r0;r<=s.r1;r++)for(let c=s.c0;c<=s.c1;c++){const [ar,ac]=anc(T,r,c);const x=T.g[ar][ac];if(x.cs>1||x.rs>1)OPS.split(T,ar,ac);}});
+    else if(op==='head')mutate(T=>{for(let r=s.r0;r<=s.r1;r++)if(T.rt[r]!=='s')T.rt[r]=T.rt[r]==='h'?'b':'h';});
+    else if(op==='sec')mutate(T=>{const at=OPS.insRow(T,Math.min(NR(T),s.r0),'s');foc=[at,0];sel=null;});
+    else if(op==='clear')mutate(T=>{for(let r=s.r0;r<=s.r1;r++)for(let c=s.c0;c<=s.c1;c++){const x=T.g[r][c];if(x)x.t='';}});
+    else if(op==='fill')mutate(T=>{for(let c=s.c0;c<=s.c1;c++){const rows=[];for(let r=(s.r0===s.r1?0:s.r0);r<=(s.r0===s.r1?NR(T)-1:s.r1);r++)if(T.rt[r]==='b'&&T.g[r][c])rows.push(r);
+        const v=rows.map(r=>num(T.g[r][c].t)),i0=v.findIndex(x=>x!=null),i1=v.findIndex((x,i)=>i>i0&&x!=null);if(i0<0||i1<0)continue;const st=(v[i1]-v[i0])/(i1-i0);
+        rows.forEach((r,i)=>{if(i>i1)T.g[r][c].t=String(+(v[i0]+st*(i-i0)).toPrecision(8));});}});
+    else if(op==='mean')mutate(T=>{const vals=[];for(let r=s.r0;r<=s.r1;r++)for(let c=s.c0;c<=s.c1;c++){const x=T.g[r][c];const n=x?num(x.t):null;if(n!=null)vals.push(n);}
+        if(!vals.length)return;const m=vals.reduce((a,b)=>a+b,0)/vals.length,dp=Math.max(...vals.map(v=>(String(v).split('.')[1]||'').length));
+        let r=s.r0,c=s.c1+1;if(c>=NC(T)||!T.g[r][c]||T.g[r][c].t.trim()){c=s.c0;r=s.r1+1;if(r>=NR(T))OPS.insRow(T,NR(T),'b');}const [ar,ac]=anc(T,r,c);T.g[ar][ac].t=m.toFixed(Math.min(4,dp));});});
+  function flash(btn,msg){const t=btn.textContent;btn.textContent=msg;setTimeout(()=>{btn.textContent=t;},1300);}}),
 
-graph:()=>win('graph','📈 Graph',420,api=>{const b=api.body;const G=LS.get('graph',{x:0,y:1,fit:'line',tx:''});let usr=null,drawing=false;
+graph:()=>win('graph','📈 Graph',420,api=>{const b=api.body;const G=LS.get('graph',{x:0,y:1,fit:'line',tx:'',sec:''});let usr=null,drawing=false;
   b.classList.add('tk-graph');
   b.innerHTML=`<div class="tk-row"><label class="tk-mut">x <select class="tk-in" data-g="x"></select></label><label class="tk-mut">y <select class="tk-in" data-g="y"></select></label>
-    <select class="tk-in" data-g="fit" aria-label="Line"><option value="none">Points only</option><option value="line">Best-fit straight line</option><option value="origin">Line through origin</option><option value="curve">Smooth curve</option></select></div>
+    <select class="tk-in" data-g="fit" aria-label="Line"><option value="none">Points only</option><option value="line">Best-fit straight line</option><option value="origin">Line through origin</option><option value="curve">Smooth curve</option></select><select class="tk-in" data-g="sec" aria-label="Which rows" hidden></select></div>
     <svg viewBox="0 0 400 270" role="img" aria-label="Graph"></svg>
     <div class="tk-row"><button class="tk-b sm" data-a="draw">✏️ Draw my own line</button><label class="tk-mut">Tangent at x = <input class="tk-in" data-g="tx" style="width:64px" inputmode="decimal"></label><button class="tk-b sm" data-a="png">Save picture</button></div>
     <div class="tk-res"></div>`;
-  const svg=b.querySelector('svg'),res=b.querySelector('.tk-res'),sx=b.querySelector('[data-g=x]'),sy=b.querySelector('[data-g=y]'),sf=b.querySelector('[data-g=fit]'),tx=b.querySelector('[data-g=tx]');
+  const ssec=b.querySelector('[data-g=sec]'),svg=b.querySelector('svg'),res=b.querySelector('.tk-res'),sx=b.querySelector('[data-g=x]'),sy=b.querySelector('[data-g=y]'),sf=b.querySelector('[data-g=fit]'),tx=b.querySelector('[data-g=tx]');
   const X0=48,X1=388,Y0=14,Y1=232;let sc=null;
   const nice=(lo,hi)=>{if(lo===hi){lo-=1;hi+=1;}const span=hi-lo,st0=Math.pow(10,Math.floor(Math.log10(span/5))),st=[1,2,5,10].map(k=>k*st0).find(s=>span/s<=6)||st0*10;return {lo:Math.floor(lo/st)*st,hi:Math.ceil(hi/st)*st,st};};
   const lab=c=>c?(c.u?`${c.n} / ${c.u}`:c.n):'';
   function paint(){const opts=TB.cols.map((c,i)=>`<option value="${i}">${esc(lab(c))}</option>`).join('');sx.innerHTML=opts;sy.innerHTML=opts;
     G.x=Math.min(G.x,TB.cols.length-1);G.y=Math.min(G.y,TB.cols.length-1);sx.value=G.x;sy.value=G.y;sf.value=G.fit;if(document.activeElement!==tx)tx.value=G.tx;
-    const P=TB.rows.map(r=>[num(r[G.x]),num(r[G.y])]).filter(p=>p[0]!=null&&p[1]!=null).sort((a,b)=>a[0]-b[0]);
+    const secs=TB.sections;ssec.hidden=!secs.length;ssec.innerHTML=`<option value="">All rows</option>`+secs.map(x=>`<option value="${x.r}">${esc(x.t)}</option>`).join('');if(!secs.some(x=>String(x.r)===String(G.sec)))G.sec='';ssec.value=G.sec;
+    const P=TB.rowsIn(G.sec).map(r=>[num(r[G.x]),num(r[G.y])]).filter(p=>p[0]!=null&&p[1]!=null).sort((a,b)=>a[0]-b[0]);
     let s='';const out=[];
     if(!P.length){svg.innerHTML=`<text x="200" y="130" text-anchor="middle">Type numbers into the results table to plot them</text>`;res.innerHTML='Pick the x (independent) and y (dependent) columns above.';sc=null;return;}
     const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);let ax=nice(Math.min(0,...xs),Math.max(...xs)),ay=nice(Math.min(0,...ys),Math.max(...ys));
@@ -212,7 +350,7 @@ graph:()=>win('graph','📈 Graph',420,api=>{const b=api.body;const G=LS.get('gr
   svg.addEventListener('pointerdown',e=>{if(!drawing||!sc)return;const [x,y]=pt(e);usr=[sc.iX(x),sc.iY(y),sc.iX(x),sc.iY(y)];svg.setPointerCapture(e.pointerId);svg.dataset.d=1;paint();});
   svg.addEventListener('pointermove',e=>{if(!svg.dataset.d)return;const [x,y]=pt(e);usr[2]=sc.iX(x);usr[3]=sc.iY(y);paint();});
   svg.addEventListener('pointerup',()=>{if(svg.dataset.d){delete svg.dataset.d;drawing=false;b.querySelector('[data-a=draw]').textContent='✏️ Draw my own line';svg.style.cursor='';}});
-  [sx,sy,sf].forEach(s=>s.onchange=()=>{G[s.dataset.g]=s.dataset.g==='fit'?s.value:+s.value;LS.set('graph',G);paint();});
+  [sx,sy,sf,ssec].forEach(s=>s.onchange=()=>{G[s.dataset.g]=s.dataset.g==='fit'||s.dataset.g==='sec'?s.value:+s.value;LS.set('graph',G);paint();});
   tx.oninput=()=>{G.tx=tx.value.trim();LS.set('graph',G);paint();};
   b.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;
     if(a==='draw'){if(usr&&!drawing){usr=null;paint();e.target.textContent='✏️ Draw my own line';return;}drawing=!drawing;e.target.textContent=drawing?'Drag across the graph…':'✏️ Draw my own line';svg.style.cursor=drawing?'crosshair':'';}
@@ -242,7 +380,7 @@ logger:()=>win('logger','📟 Data logger',300,api=>{const b=api.body;let run=fa
     if(a==='go'){run=!run;if(run){if(!data.length)t0=performance.now();iv=setInterval(tick,+I.value*1000);tick();}else clearInterval(iv);go.textContent=run?'■ Stop':'● Record';go.classList.toggle('pri',!run);}
     else if(a==='clr'){data=[];plot();live();}
     else if(a==='tab'&&data.length){const u=({T:'°C',pH:'',V:'cm³',m:'g'})[P.value],n=P.options[P.selectedIndex].text.replace(/^\S+\s/,'').split(' /')[0];
-      TB.cols=[{n:'Time',u:'s'},{n,u}];TB.rows=data.map(d=>[String(d[0]),String(d[1])]);tbSave();if(!open.table)toggle('table');if(!open.graph)toggle('graph');}});
+      tbLoad('Logger: '+n,['Time / s',u?`${n} / ${u}`:n],data.map(d=>[d[0],d[1]]));if(!open.table)toggle('table');if(!open.graph)toggle('graph');}});
   P.onchange=()=>{data=[];plot();live();};}),
 
 calc:()=>win('calc','🧮 Calculator',272,api=>{const b=api.body;let ex='',ans=0;b.classList.add('tk-calc');
@@ -340,6 +478,6 @@ function parseMr(f){f=String(f).replace(/\s/g,'').replace(/[·•*]/g,'.').repla
   f.split('.').forEach(seg=>{if(err||!seg)return;const m=/^(\d+)(.*)$/.exec(seg);part(m?m[2]:seg,m?+m[1]:1);});
   if(err)return {err};let Mr=0;for(const k in tot)Mr+=tot[k]*AR[k];return {n:tot,Mr};}
 function confirmInline(b){if(b.dataset.sure){delete b.dataset.sure;return true;}b.dataset.sure=1;const t=b.textContent;b.textContent='Sure? tap again';setTimeout(()=>{delete b.dataset.sure;b.textContent=t;},2200);return false;}
-window.LabToolkit={open:toggle,parseMr,table:TB};
+window.LabToolkit={open:toggle,parseMr,table:TB,tables:TL,ops:OPS,load:tbLoad};
 }catch(e){console.error('Toolkit failed',e);}
 })();
