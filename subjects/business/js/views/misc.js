@@ -304,11 +304,11 @@
     archiveStripTitle: "font-academic-serif text-base font-bold text-[#0F2042] dark:text-white",
     archiveStripLinks: "flex flex-wrap gap-4 text-xs font-semibold text-[#0F2042] dark:text-[#38BDF8] pt-1",
     arcLink: "hover:underline",
-    achHeader: "px-6 py-4 border-b border-[#E7E5E4] dark:border-neutral-800 flex items-center justify-between bg-white dark:bg-neutral-900 sticky top-0 z-20",
+    achHeader: "ms-ach-header flex items-center justify-between sticky top-0 z-20",
     achIconBox: "w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-500 text-xl font-bold shadow-xs",
     achTitle: "text-base sm:text-lg font-bold font-academic-serif",
-    achTitleSub: "text-xs text-[#78716C] dark:text-neutral-400",
-    achCoins: "flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold font-mono",
+    achTitleSub: "text-xs ms-ach-sub",
+    achCoins: "ms-ach-coins flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-bold font-mono",
     achFilterBar: "px-6 py-3 border-b border-[#E7E5E4] dark:border-neutral-800 bg-[#FAF9F6] dark:bg-black flex flex-wrap items-center justify-between gap-3",
     achFilters: "flex items-center gap-1.5 overflow-x-auto scrollbar-none",
     achFilter: "px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer",
@@ -2562,8 +2562,8 @@
               '<p class="' + CLS.achTitleSub + '">Accomplish study targets to claim bonus GIS Points for cosmetics &amp; themes.</p></div></div>' +
             '<div class="flex items-center gap-3">' +
               '<div class="' + CLS.achCoins + '"><span>✦</span><span id="ms-ach-coins">' + h(EC.points()) + '</span>' +
-                '<span class="text-[10px] text-amber-600/70 hidden sm:inline">GIS Points</span></div>' +
-              '<button type="button" class="p-2 rounded-xl text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition cursor-pointer" data-act="close" title="Close Achievements" aria-label="Close Achievements">' +
+                '<span class="text-[10px] ms-ach-points-label hidden sm:inline">GIS Points</span></div>' +
+              '<button type="button" class="p-2 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition cursor-pointer" data-act="close" title="Close Achievements" aria-label="Close Achievements">' +
                 ic("x", 20) + '</button></div></div>' +
           '<div id="ms-ach-toast"></div>' +
           '<div class="' + CLS.achFilterBar + '">' +

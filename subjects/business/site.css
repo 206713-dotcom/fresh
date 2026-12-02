@@ -768,3 +768,10 @@ footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; 
   .business-overview-section h2::after { display: none; }
   .study-hero .study-title { font-size: clamp(2.8rem, 11vw, 4.5rem); }
 }
+
+/* Achievements dialog header — mirrors the checklist header (js/views/checklist.js VS.header) */
+.ms-ach-header{position:sticky;top:0;z-index:20;background:#0F2042;color:#fff;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(30,58,138,.6)}
+.ms-ach-header .ms-ach-sub{color:rgba(255,255,255,.78)}
+.ms-ach-header .ms-ach-coins{color:#FDE68A;background:rgba(255,255,255,.10);border-color:rgba(253,230,138,.45)}
+.ms-ach-header .ms-ach-points-label{color:rgba(253,230,138,.8)}
+@media (max-width:520px){.ms-ach-header{padding:.85rem 1rem;gap:.55rem}.ms-ach-header>div:first-child{min-width:0}.ms-ach-header .ms-ach-coins{padding:.3rem .55rem;flex:0 0 auto}.ms-ach-header .ms-ach-points-label{display:none}}

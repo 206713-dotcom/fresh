@@ -9,8 +9,9 @@
  *    safety is a subtraction (not a divide). Break-even carries the
  *    contribution-per-unit note; the liquidity cards carry the ratio note.
  * 3. Live search: name-or-group matching, count line, empty state.
- * 4. Wiring: Explore points learn at #tool/formulas while the workspace keeps
- *    the chapter sheets, and the page is registered in tools.js / app.js.
+ * 4. Wiring: the Explore Formulas tile is learn-only (#tool/formulas) and never
+ *    sends the workspace to chapter sheets, and the page is registered in
+ *    tools.js / app.js.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -193,7 +194,7 @@ test('search() is the same pure filter the DOM uses', { skip }, () => {
 });
 
 /* ---------- 5. Explore tile points the learn site at the new page ---------- */
-test('Explore Formulas tile sends learn to #tool/formulas, workspace to sheets', () => {
+test('Explore Formulas tile sends learn to #tool/formulas, and is learn-only', () => {
   const h = newSandbox();
   h.run(FEATURES);
   const groups = h.window.BizExploreFeatures.groups;
@@ -202,10 +203,30 @@ test('Explore Formulas tile sends learn to #tool/formulas, workspace to sheets',
   assert.equal(tiles.length, 1, 'exactly one tile named Formulas');
   const tile = tiles[0];
   assert.equal(tile.hrefs.learn, '#tool/formulas', 'learn site opens the Formulas tool');
-  assert.equal(tile.hrefs.workspace, '?open=chapter-sheets', 'workspace keeps the chapter sheets');
-  assert.ok(tile.sites.includes('learn'), 'the tile is listed for the learn site');
+  /* Array.from keeps the result in this realm: vm arrays carry that realm's
+     Array prototype, which deepStrictEqual rejects. */
+  assert.deepEqual(Array.from(tile.sites), ['learn'], 'the tile is learn-only');
+  assert.ok(!tile.sites.includes('workspace'), 'the tile is not offered on the workspace');
+  /* The workspace has no Formulas view, so it must not fall back to sheets. */
+  assert.notEqual(tile.hrefs.workspace, '?open=chapter-sheets', 'workspace is never sent to chapter sheets');
   assert.match(tile.desc, /17/, 'desc mentions the 17 formulas');
   assert.match(tile.desc, /search/i, 'desc mentions search');
+});
+
+test('the Formulas tile never sends the workspace to chapter sheets', () => {
+  const h = newSandbox();
+  h.run(FEATURES);
+  const items = h.window.BizExploreFeatures.groups.flatMap(g => g.items);
+  const tiles = items.filter(i => i.name === 'Formulas');
+
+  assert.equal(tiles.length, 1, 'exactly one tile named Formulas across all groups');
+  const tile = tiles[0];
+  assert.notEqual(tile.hrefs.workspace, '?open=chapter-sheets', 'the workspace is never sent to chapter sheets');
+  assert.ok(!tile.sites.includes('workspace'), 'the workspace does not offer the Formulas tile');
+
+  const sheets = items.filter(i => i.name === 'One-page sheets');
+  assert.equal(sheets.length, 1, 'exactly one One-page sheets tile');
+  assert.equal(sheets[0].hrefs.workspace, '?open=chapter-sheets', 'the sheets route still works on the workspace');
 });
 
 /* ---------- 6. Wiring: index.html + tools.js + app.js ---------- */

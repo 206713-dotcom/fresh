@@ -41,8 +41,8 @@
             name: 'Formulas',
             desc: 'All 17 syllabus formulas with search.',
             icon: '🧮',
-            hrefs: { workspace: '?open=chapter-sheets', learn: '#tool/formulas' },
-            sites: ['workspace', 'learn']
+            hrefs: { learn: '#tool/formulas' },
+            sites: ['learn']
           },
           {
             name: 'Key terms',
