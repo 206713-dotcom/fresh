@@ -158,6 +158,10 @@
 .sh-svg .mz text { font-size: 15px; font-weight: 500; fill: var(--ink); }
 .sh-svg .org rect { fill: #f6f9e8; stroke: var(--hue); stroke-width: 1.5; } .sh-svg .org[data-k="1"] rect { fill: var(--fresh, #203e32); } .sh-svg .org[data-k="1"] text { fill: #e4eeb2; }
 .sh-svg .org text { font-size: 13px; font-weight: 500; fill: var(--ink); }
+@media (max-width: 600px) {
+  .sh-svg .org text { font-size: 15px; }
+  .sh-svg .org-cap { font-size: 14px; }
+}
 .sh-svg .org-l { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1s .2s ease forwards; }
 .sh-svg .org-chain { stroke: var(--hue); stroke-width: 2.5; fill: none; marker-end: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1.2s .5s ease forwards; }
 .sh-svg .org-span { stroke: var(--t-sand); stroke-width: 2; } .sh-svg .org-cap { font-size: 12px; font-weight: 600; fill: var(--ink-2); }

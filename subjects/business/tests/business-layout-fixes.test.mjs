@@ -60,7 +60,7 @@ test('revision pack buttons are equal-height with a small fixed arrow', () => {
   assert.match(banners, /\.bhb-pack-card \.chip\{[^}]*min-height:44px/, 'buttons are at least 44px tall');
   assert.match(banners, /\.bhb-pack-card \.chip svg\{width:16px;height:16px;flex:none;stroke:currentColor\}/,
     'the arrow is a fixed 16px icon, not a full-width svg');
-  assert.match(banners, /\.bhb-pack-card \.chip:focus-visible\{outline:2px solid var\(--accent\);outline-offset:2px\}/,
+  assert.match(banners, /\.bhb-pack-card \.chip:focus-visible\{outline:2px solid var\(--fresh,#203e32\);outline-offset:2px\}/,
     'the button has a visible focus ring');
   assert.match(banners, /\.bhb-pack-card \.chip\[aria-disabled="true"\]/, 'the coming-soon state is styled');
   assert.match(banners, /'@media\(max-width:760px\)\{\.bhb-pack-grid\{grid-template-columns:1fr\}\}'/,
