@@ -16,6 +16,9 @@ function mockCaseSource(group, state, review) {
     Boolean(data.pins?.[key]) + '" aria-label="' + escapeHtml('Pin ' + text) + '">Pin</button>';
   const sectionA = group.index === 0;
   const sourceParagraphs = group.stimulus.split('\n\n');
+  const sectionAExtension = sectionA ? mockSectionASource[group.title] ?? [] : [];
+  const sectionBExtension = sectionA ? '' : mockSectionBSource[group.title];
+  if (sectionBExtension) sourceParagraphs[sourceParagraphs.length - 1] += ' ' + sectionBExtension;
   const paragraph = (text, i) => {
     const key = 'p' + i;
     return '<div class="source-paragraph"><p data-source-key="' + key + '">' +
@@ -23,6 +26,9 @@ function mockCaseSource(group, state, review) {
   };
   const paragraphs = sourceParagraphs.map(paragraph);
   const extra = sectionA && group.background ? paragraph(group.background, sourceParagraphs.length) : '';
+  // Existing source and table keys are reused by highlights and pins saved with older attempts.
+  const newParagraphs = sectionAExtension.map((text, index) =>
+    paragraph(text, sourceParagraphs.length + 1 + index));
   const table = ({caption,headers,rows}, index) => '<div class="mock-data-scroll"><table class="mock-data"><caption>' +
     (sectionA ? '<span class="mock-paper-table-number">Table 1.' + (index + 1) + '</span> ' : '') + escapeHtml(caption) +
     '</caption><thead><tr>' + headers.map(value=>'<th scope="col">' + escapeHtml(value) + '</th>').join('') +
@@ -34,8 +40,9 @@ function mockCaseSource(group, state, review) {
       }).join('') + '</tr>').join('') + '</tbody></table></div>';
   const tables = (group.tables ?? []).map(table);
   const narrative = sectionA
-    ? (tables[0] ?? '') + paragraphs[0] + extra + paragraphs.slice(1, -1).join('') +
-      tables.slice(1).join('') + (paragraphs.length > 1 ? paragraphs.at(-1) : '')
+    ? (tables[0] ?? '') + paragraphs[0] + extra + newParagraphs.slice(0, 2).join('') +
+      paragraphs.slice(1, -1).join('') + (newParagraphs[2] ?? '') + tables.slice(1).join('') +
+      (newParagraphs[3] ?? '') + (paragraphs.length > 1 ? paragraphs.at(-1) : '')
     : paragraphs.join('') + tables.join('');
   const annotations = review ? '' :
     '<details class="mock-paper-annotations"><summary>Source annotations</summary>' +
