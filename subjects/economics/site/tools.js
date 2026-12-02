@@ -87,7 +87,7 @@ const EconTools = (() => {
   const revisionFiles = [
     'study-improvements.js?v=native-tools-1',
     'study-tools.js?v=mock-load-1',
-    'mock-workspace.js?v=paper-source-1',
+    'mock-workspace.js?v=full-extracts-1',
     'mock-corrections.js?v=verified-model-answer-1',
     'revision-lab.js?v=mock-load-1',
     'progress.js?v=study-improvements'
@@ -99,7 +99,10 @@ const EconTools = (() => {
   let session;
 
   async function loadMockBanks() {
-    await Promise.all([load('mock-paper-1.js?v=mock-load-1'), load('mock-paper-2-choices.js?v=1')]);
+    await Promise.all([
+      load('mock-paper-1.js?v=mock-load-1'), load('mock-paper-2-choices.js?v=1'),
+      load('mock-source-extensions.js?v=1')
+    ]);
     await load('mock-paper-2.js?v=paper-source-1');
   }
 
