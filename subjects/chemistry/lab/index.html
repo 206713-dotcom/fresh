@@ -254,6 +254,45 @@ ul.howto{margin:0;padding-left:18px;font-size:13px;display:flex;flex-direction:c
   .cards{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
   .hint{display:none}
 }
+/* phones: compact header, a slim one-row shelf and a short experiments list so the bench gets the space */
+@media (max-width:640px){
+  .app{gap:8px;padding-block:8px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+  header{gap:6px}
+  .brand{gap:8px;align-items:center}
+  .brand h1{font-size:15px;white-space:nowrap}
+  .brand > span{display:none}
+  .back{height:28px;padding:0 9px;font-size:12px}
+  .tools{gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .tools::-webkit-scrollbar{display:none}
+  .tb{height:28px;min-width:28px;padding:0 6px;font-size:11.5px;flex:none}
+  .tb svg{width:14px;height:14px}
+  .zoomv{min-width:34px;font-size:10.5px}
+  .tsep{display:none}
+  .stage{height:min(60vh,520px)}
+  .ph{padding:8px 8px 6px;gap:6px}
+  .tab{padding:5px 6px;font-size:11.5px}
+  .search{padding:5px 8px;font-size:12.5px}
+  .shelf{max-height:280px;overflow:auto;padding:4px 8px 8px;gap:2px}
+  .cat h3,.cath{font-size:10px;padding:3px 2px}
+  .cards{display:flex;grid-template-columns:none;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:4px;scrollbar-width:thin;touch-action:pan-x}
+  .pal .card{flex:0 0 64px !important;width:64px !important;min-width:0 !important;padding:4px 2px 5px !important;gap:2px !important;border-radius:8px;touch-action:pan-x}
+  .pal .card svg,.pal .card.chem svg{height:28px !important}
+  .pal .card span{font-size:9.5px !important;line-height:1.15}
+  .card small{font-size:9px}
+  .shelfnote{font-size:10.5px}
+  .insp{max-height:40vh}
+  .insp > #insp{overflow:auto}
+  #insp .xp{gap:7px}
+  #insp .xp-h b{font-size:13px}
+  #insp .xp-seg button{padding:5px 4px;font-size:11.5px}
+  #insp .xp > p{font-size:11px !important}
+  #insp .xp-topic summary{padding:7px 10px !important;font-size:12.5px !important}
+  #insp .xp-topic{border-radius:9px}
+  #insp .xp-ex{padding:7px 10px}
+  #insp .xp-ex b{font-size:12px}#insp .xp-ex p{font-size:11px}
+  #insp .xp-go{padding:5px 10px;font-size:11.5px}
+  #insp .xp-steps li{font-size:11.5px;padding:5px 7px}
+}
 /* Fresh/Quilio: back button */
 .back{all:unset;box-sizing:border-box;cursor:pointer;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none}
 .back:hover{border-color:var(--muted)}
