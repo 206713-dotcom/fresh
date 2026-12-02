@@ -381,6 +381,51 @@
   // passages for questions about the subject itself. The passages become the model's notes.
   const WHERE_RE = /\b(where|wheres|take me|go to|link to|open the|how do i (get to|find|open|use|reach)|how can i (find|open|get)|is there|are there|do you have|show me)\b/;
   const STRONG_RE = /^(why|what is|what are|whats|explain|define|describe|outline|what happens|what does \w+( \w+)? mean)\b/;
+  // Quilio's Chemistry Tutor, on Quilio pages: Freshly answers with the Tutor's own engine (Quilio's mark-scheme
+  // wording, model answers and notes) and follows the Tutor's rules: off during the Level Test and homework links,
+  // or hints only when the teacher chose that. QT is window.QuilioTutor.
+  const TUTOR_PAGE = 'subjects/chemistry/index.html', TUTOR_OK = new Set();
+  function tutorLock(QT) {
+    try { return QT && typeof QT.lockState === 'function' ? QT.lockState() || { off: false } : { off: false }; } catch (e) { return { off: false }; }
+  }
+  const tStrip = s => String(s == null ? '' : s).replace(/\*\*(.+?)\*\*/g, '$1').replace(/\$([^$]*)\$/g, '$1').replace(/<\/?[a-z][^<>]*>/gi, '').replace(/\s+/g, ' ').trim();
+  function tutorHintExact(q, QC) {
+    try {
+      if (QC && QC.findEquation && QC.findEquation(q)) return 'Hint: count the atoms of each element on both sides. Start with the element that appears in the fewest formulas, and change only the big numbers in front of each formula, never the small ones inside it.';
+      if (QC && QC.findMr && (QC.findMr(q) || []).length) return 'Hint: add up the relative atomic masses (Ar) of every atom in the formula. Multiply by the small numbers, and by any number outside brackets.';
+    } catch (e) { }
+    return '';
+  }
+  function tutorAnswer(q, QT, hintsOnly) {
+    let a;
+    try { a = QT.answerFromQuilio(q, typeof QT.currentLecture === 'function' ? QT.currentLecture() : null); } catch (e) { return null; }
+    if (!a || !a.found) return null;
+    const lect = (a.lectures || []).filter(L => L && /^[\w-]+$/.test(String(L.id))).slice(0, 3);
+    const links = lect.map(L => { const u = `${TUTOR_PAGE}#${L.id}`; TUTOR_OK.add(u); return [`Chemistry · ${tStrip(L.label)}`, u]; });
+    if (hintsOnly) {
+      const kw = typeof QT.keywords === 'function' ? (QT.keywords(a.ms || []) || []).map(tStrip).filter(Boolean) : [];
+      const text = kw.length ? `Hint: examiners look for these key words: ${kw.join(', ')}. Try writing an answer that uses them, then check it in the lecture.`
+        : 'Hint: the lecture below covers this. Read it, then try writing the answer in your own words.';
+      return { kind: 'hint', text, links };
+    }
+    const parts = [];
+    (a.ms || []).forEach(x => parts.push(`What examiners want: ${tStrip(x.d.key)}: ${tStrip(x.d.body)}`));
+    if (a.sentences && a.sentences.length) parts.push(`From the lecture notes: ${a.sentences.map(tStrip).join(' ')}`);
+    if (a.qa && a.qa.length) parts.push(`Exam question: ${tStrip(a.qa[0].d.key)}\nModel answer: ${tStrip(a.qa[0].d.body)}`);
+    let text = parts.join('\n\n');
+    if (text.length > 1100) text = text.slice(0, 1100).replace(/\s+\S*$/, '') + '…';
+    text += '\n\nFrom Quilio’s Chemistry Tutor.';
+    const url = x => { const u = `${TUTOR_PAGE}#${x.d.id}`; if (/^[\w-]+$/.test(String(x.d.id))) { TUTOR_OK.add(u); return u; } return ''; };
+    const notes = [
+      ...(a.ms || []).map(x => [`Mark scheme · ${tStrip(x.d.key)}`, url(x), `Mark scheme: ${tStrip(x.d.key)}: ${tStrip(x.d.body)}`]),
+      ...(a.sentences && a.sentences.length ? [['Lecture notes', links[0] ? links[0][1] : '', `Notes: ${a.sentences.map(tStrip).join(' ')}`]] : []),
+      ...(a.qa || []).map(x => ['Exam question', url(x), `Model answer: ${tStrip(x.d.key)} ${tStrip(x.d.body)}`]),
+    ].slice(0, 5);
+    return { kind: 'pack', text, links, notes, tutor: true };
+  }
+  // "board mode" / "open the tutor": Quilio's own Tutor panel (big text for a class screen)
+  const TUTOR_OPEN_RE = /^(open (the )?(quilio )?tutor( panel)?|board mode|tutor board mode)\b/;
+
   function answerWith(brain, lib, q, ctx, QC) {
     const exact = QC && chemAnswer(q, QC);
     if (exact) return exact;
@@ -413,11 +458,11 @@
 
   const G = typeof window !== 'undefined' ? window : globalThis;
   // Tests run this file without a page: they get the answer engine only.
-  if (!G.document) { if (typeof G.__freshlyTest === 'function') G.__freshlyTest({ createBrain, tokens, norm, createLibrary, chemAnswer, answerWith }); return; }
+  if (!G.document) { if (typeof G.__freshlyTest === 'function') G.__freshlyTest({ createBrain, tokens, norm, createLibrary, chemAnswer, answerWith, tutorAnswer, tutorLock, tutorHintExact, TUTOR_OK }); return; }
   if (G.top !== G || G.__freshlyLoaded) return;   // never inside frames (Economics' tools open old pages in frames)
   G.__freshlyLoaded = true;
 
-  const VERSION = '9';
+  const VERSION = '10';
   const me = document.currentScript || document.getElementById('freshly-boot') || document.querySelector('script[src*="freshly/freshly.js"]');
   if (!me || !me.src) return;
   const BASE = new URL('./', me.src);           // …/freshly/
@@ -694,7 +739,7 @@
   // A link is shown only if it is one of the index's own links and stays on this site.
   function safeHref(url) {
     if (typeof url !== 'string' || !url || /^[a-z][a-z0-9+.-]*:|^\/\/|^\\/i.test(url)) return null;
-    if (BRAIN && !BRAIN.allowed(url) && !LIB.allowed(url)) return null;
+    if (BRAIN && !BRAIN.allowed(url) && !LIB.allowed(url) && !TUTOR_OK.has(url)) return null;
     try { const u = new URL(url, ROOT); return u.origin === location.origin ? u.href : null; } catch (e) { return null; }
   }
   function textBlock(text) {
@@ -715,7 +760,7 @@
   }
   function renderLog() {
     log.replaceChildren();
-    if (!msgs.length) log.append(bubble({ r: 'b', t: 'Hi, I’m Freshly! I can show you where things are on Fresh, explain how to use them, and find lessons or key terms in any subject. What are you looking for?', l: [] }));
+    if (!msgs.length) log.append(bubble({ r: 'b', t: (G.QuilioTutor ? 'Hi, I’m Freshly! Here on Quilio I’m also the Chemistry Tutor: ask me any chemistry question, an Mr or an equation to balance. ' : 'Hi, I’m Freshly! ') + 'I can show you where things are on Fresh, explain how to use them, and find lessons or key terms in any subject. What are you looking for?', l: [] }));
     else for (const m of msgs) log.append(bubble(m));
     scrollDown();
   }
@@ -745,15 +790,26 @@
     busy = true;
     const typing = h('div', { class: 'fy-msg fy-bot fy-typing', 'aria-hidden': 'true' }, svg(MASCOT, 'fy-mascot fy-avatar'), h('div', { class: 'fy-bub' }, h('span', { class: 'fy-dots' }, h('i'), h('i'), h('i'))));
     log.append(typing); scrollDown();
-    Promise.all([loadIndex(), PK.ready().catch(() => { })]).then(() => {
+    const QT = G.QuilioTutor && typeof G.QuilioTutor.answerFromQuilio === 'function' ? G.QuilioTutor : null;
+    Promise.all([loadIndex(), PK.ready().catch(() => { }), QT && typeof QT.loadKB === 'function' ? Promise.resolve().then(() => QT.loadKB()).catch(() => { }) : null]).then(() => {
       const ctx = { ...pageContext(), prev };
-      const ans = answerWith(BRAIN, LIB, q, ctx, PK.chem());
+      const nq = norm(q), siteQ = WHERE_RE.test(nq) && !/^(what is|what are|explain|define)\b/.test(nq);
+      const lock = QT ? tutorLock(QT) : { off: false }, QC = PK.chem() || (QT ? G.QuilioChem : null);
+      let ans = null;
+      if (QT && TUTOR_OPEN_RE.test(nq) && !lock.off && typeof QT.open === 'function') { try { QT.open(); } catch (e) { } ans = { kind: 'here', text: 'I’ve opened Quilio’s Tutor panel, with Board mode and Hints for the class screen.', links: [] }; }
+      else if (QT && !siteQ && lock.off) ans = { kind: 'locked', text: `${tStrip(lock.why) || 'The Tutor is off here.'} My chemistry help is off too, so this one is all your own work. You can still ask me where things are on Fresh.`, links: [] };
+      else if (QT && !siteQ && lock.hintsOnly) {
+        const hx = tutorHintExact(q, QC);
+        ans = hx ? { kind: 'hint', text: hx, links: [] } : (tutorAnswer(q, QT, true) || { kind: 'hint', text: 'Hints only during this homework: open the lecture on this topic, look for the key words, then write the answer in your own words.', links: [] });
+      }
+      else if (QT && !siteQ) ans = (QC && chemAnswer(q, QC)) || tutorAnswer(q, QT, false);
+      if (!ans) ans = answerWith(BRAIN, LIB, q, ctx, PK.chem());
       prev = ans.follow || prev;
       const m = { r: 'b', t: ans.text, l: ans.links || [] };
       setTimeout(() => {
         typing.remove(); busy = false;
         const el = push(m);
-        if (aiOn() && AI.usable() && !/^(greet|thanks|exact)$/.test(ans.kind)) AI.improve(q, ans, ctx, m, el);
+        if (aiOn() && AI.usable() && !/^(greet|thanks|exact|locked|hint|here)$/.test(ans.kind)) AI.improve(q, ans, ctx, m, el);
       }, reduced() ? 0 : 260);
     }).catch(() => {
       typing.remove(); busy = false;
@@ -1105,7 +1161,7 @@
         textEl.replaceChildren(...textBlock(out.text + keep).childNodes);
         // links: the ones the model referred to first, then the instant answer's; all from the index or the packs
         const refs = out.refs.map(i => [notes[i][0], notes[i][1]]);
-        const seen = new Set(), links = [...refs, ...(m.l || [])].filter(([l, u]) => u && !seen.has(u) && seen.add(u) && (BRAIN.allowed(u) || LIB.allowed(u))).slice(0, 6);
+        const seen = new Set(), links = [...refs, ...(m.l || [])].filter(([l, u]) => u && !seen.has(u) && seen.add(u) && (BRAIN.allowed(u) || LIB.allowed(u) || TUTOR_OK.has(u))).slice(0, 6);
         const box = el.querySelector('.fy-links');
         const chipsEl = links.map(([l, u]) => linkEl(l, u)).filter(Boolean);
         if (box) box.replaceChildren(...chipsEl); else if (chipsEl.length) el.querySelector('.fy-bub').append(h('div', { class: 'fy-links' }, chipsEl));
