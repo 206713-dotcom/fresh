@@ -688,3 +688,6 @@ p { text-wrap: pretty; }
   .earn-more { break-inside: avoid; }
   .earn-subject { break-inside: avoid; box-shadow: none; }
 }
+
+/* touch: links inside the earning lists are finger-sized */
+@media (pointer: coarse) { .earn-subject dt a { display: inline-flex; align-items: center; min-height: 44px; } }

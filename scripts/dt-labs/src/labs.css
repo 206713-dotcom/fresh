@@ -616,3 +616,6 @@ body.dl-maxed { overflow: hidden; }
 
 /* touch: small text links get a finger-size target (final device audit) */
 @media (pointer: coarse) { html .dl-root a.dl-small { display: inline-flex; align-items: center; min-height: 44px; } }
+
+/* phones: the progress stat labels are readable */
+@media (max-width: 560px) { .dl-stat small { font-size: .74rem; } }

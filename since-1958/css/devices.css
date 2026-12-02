@@ -69,3 +69,12 @@
   #brand h1 .by { display: none; }
   #hint { left: calc((100vw - 300px) / 2); max-width: calc(100vw - 340px); }
 }
+
+/* touch: finger-size targets for the HUD controls (their look is unchanged) */
+@media (pointer: coarse) {
+  #timeline button.tl-tick, #clock button, header#brand #brandDevs { position: relative; }
+  #timeline button.tl-tick::after { content: ""; position: absolute; left: -4px; right: -4px; top: -13px; bottom: -13px; }
+  #clock button::after, header#brand #brandDevs::after { content: ""; position: absolute; inset: -9px; }
+  #overlay button.arrow { min-height: 44px; }
+  a#goFresh { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+}

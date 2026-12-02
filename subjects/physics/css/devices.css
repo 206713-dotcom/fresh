@@ -73,3 +73,9 @@
 @media (max-height: 520px) {
   #rs-pop { max-height: calc(100vh - 124px); max-height: calc(100dvh - 124px); overflow-y: auto; overscroll-behavior: contain; }
 }
+
+/* touch: the film's chapter dots get a 44px tap area without changing how they look */
+@media (pointer: coarse) {
+  #tw-film-dots button { position: relative; }
+  #tw-film-dots button::after { content: ""; position: absolute; inset: -11px; }
+}

@@ -94,3 +94,15 @@
 @media (max-width: 380px) {
   .mock-foot .button { padding-inline: .6rem; font-size: .88rem; }
 }
+
+/* touch: finger-size question dots and links */
+@media (pointer: coarse) {
+  ul.dots > li > button { min-width: 44px; min-height: 44px; }
+  .dcard .dom-bars a, ul.tutor-links > li > a { display: flex; align-items: center; min-height: 44px; }
+  .dstat button.linkish { min-width: 44px; min-height: 44px; }
+}
+
+/* touch: lesson outline and contents links are finger-sized */
+@media (pointer: coarse) {
+  ol > li > a, #revise nav#contents > a { display: inline-flex; align-items: center; min-height: 44px; }
+}

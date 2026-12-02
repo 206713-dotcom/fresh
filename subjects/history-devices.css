@@ -69,3 +69,6 @@
 }
 
 #history-exhibit-dialog { max-height: calc(100dvh - 1.5rem); overflow: auto; }
+
+/* touch: the course settings toggle is finger-sized */
+@media (pointer: coarse) { #history-settings > summary { display: flex; align-items: center; min-height: 44px; } }

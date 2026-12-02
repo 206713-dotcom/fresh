@@ -75,3 +75,6 @@
   .film { max-width: min(100%, calc((100svh - 150px) * 16 / 9 + 32px)); margin-left: auto; margin-right: auto; }
   .lt-pop-card { max-height: calc(100svh - 24px); overflow: auto; }
 }
+
+/* touch: the pop-up close button is finger-sized */
+@media (pointer: coarse) { .lt-pop .lt-pop-x { min-width: 44px; min-height: 44px; } }
