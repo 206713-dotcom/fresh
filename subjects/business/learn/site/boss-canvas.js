@@ -621,6 +621,13 @@
   function bumpCompleted() { storeSet('mcq_completed', toInt(storeGet('mcq_completed', 0), 0) + 1); }
   /* Correct-answer counterpart, written through the same ecbiz_ store helpers. */
   function bumpCorrect() { storeSet('mcq_correct', toInt(storeGet('mcq_correct', 0), 0) + 1); }
+  /* Accuracy pair (ecbiz_mcq_acc_answered / ecbiz_mcq_acc_correct), the only
+     source of the percentage the progress page shows. Both keys move from this
+     one helper, once per countable answer, so they can never drift apart. */
+  function bumpAccuracy(ok) {
+    storeSet('mcq_acc_answered', toInt(storeGet('mcq_acc_answered', 0), 0) + 1);
+    if (ok) storeSet('mcq_acc_correct', toInt(storeGet('mcq_acc_correct', 0), 0) + 1);
+  }
   function readReview() { return readMap(REVIEW_KEY); }
   function recordReviewMiss(entry) {
     var map = readReview(), old = map[entry.id] || {};
@@ -2276,6 +2283,7 @@
         reason: q.reason, difficulty: q.difficulty
       });
     }
+    bumpAccuracy(correct);
     g.selected = idx;
 
     if (g.state === 'revive') {

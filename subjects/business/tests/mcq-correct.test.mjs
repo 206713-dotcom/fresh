@@ -34,32 +34,47 @@ const readLine = host => {
   return stat.textContent;
 };
 
-test('a stored completion and correct count appear on My progress', () => {
+test('a stored lifetime count with no accuracy pair shows no percentage', () => {
   const { host } = renderProgress({ ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '9' });
   const line = readLine(host);
-  assert.match(line, /12 answered in drills, challenges and boss battles, 9 correct \(75%\)/);
+  assert.match(line, /12 answered in drills, challenges and boss battles, 9 correct/);
+  assert.doesNotMatch(line, /%/, 'lifetime counters alone can no longer produce a percentage');
+});
+
+test('a stored accuracy pair supplies the percentage', () => {
+  const { host } = renderProgress({
+    ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '9',
+    ecbiz_mcq_acc_answered: '12', ecbiz_mcq_acc_correct: '9',
+  });
+  assert.match(readLine(host), /9 correct · 75% accuracy \(9\/12 since this update\)/);
 });
 
 test('an old visitor with no mcq_correct key sees 0 correct and no fake percentage', () => {
   const { host } = renderProgress({ ecbiz_mcq_completed: '12' });
   const line = readLine(host);
   assert.match(line, /12 answered in drills, challenges and boss battles, 0 correct/);
-  assert.doesNotMatch(line, /0 correct \(/, 'no percentage when no value was ever stored');
+  assert.doesNotMatch(line, /%/, 'no percentage when no value was ever stored');
 });
 
-test('a stored zero is a real value and earns a real 0%', () => {
-  const { host } = renderProgress({ ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '0' });
-  assert.match(readLine(host), /12 answered in drills, challenges and boss battles, 0 correct \(0%\)/);
+test('a stored zero in the accuracy pair is a real value and earns a real 0%', () => {
+  const { host } = renderProgress({
+    ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '0',
+    ecbiz_mcq_acc_answered: '12', ecbiz_mcq_acc_correct: '0',
+  });
+  assert.match(readLine(host), /0 correct · 0% accuracy \(0\/12 since this update\)/);
 });
 
 test('the progress CSV contains the same line', async () => {
-  const { h, host } = renderProgress({ ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '9' });
+  const { h, host } = renderProgress({
+    ecbiz_mcq_completed: '12', ecbiz_mcq_correct: '9',
+    ecbiz_mcq_acc_answered: '12', ecbiz_mcq_acc_correct: '9',
+  });
   const button = host.querySelectorAll('[data-bt="csv"]')[0];
   assert.ok(button, 'CSV button exists');
   button.click();
   await flush(); await flush();
   const csv = h.blobs.filter(b => b && b.text).map(b => b.text).join('');
-  assert.match(csv, /12 answered in drills, challenges and boss battles, 9 correct \(75%\)/);
+  assert.match(csv, /12 answered in drills, challenges and boss battles, 9 correct · 75% accuracy \(9\/12 since this update\)/);
 });
 
 test('a correct drill answer increments both counters once; a wrong answer only the completed counter', async () => {
