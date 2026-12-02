@@ -99,7 +99,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 .fresh-home .hero-copy { position: relative; z-index: 2; max-width: 38rem; }
 .fresh-home .hero h1 {
   margin: 0; color: var(--cream); font-family: inherit;
-  font-size: clamp(2.8rem, 4.5vw, 4.5rem); font-weight: 850; line-height: .99;
+  font-size: clamp(3rem, 3.8vw, 3.75rem); font-weight: 850; line-height: .99;
   letter-spacing: -.055em; text-wrap: balance; text-shadow: none;
 }
 .fresh-home .hero h1 em { color: var(--lime); font-style: normal; }
