@@ -135,12 +135,13 @@
     ['drill', 'MCQ drill', 'Drill multiple-choice questions by section and topic, with a Wrong Only bank.', 'Exams and marking'],
     ['compare', 'Advantages and disadvantages', 'Every method side by side, as notes or as flashcards.', 'Revision'],
     ['sheets', 'Chapter sheets', 'Printable one-page sheets for each section.', 'Revision'],
+    ['formulas', 'Formulas', 'All 17 syllabus formulas with live search.', 'Revision'],
     ['boss', 'Boss battle', 'Beat six Business bosses with the question bank and earn GIS Points.', 'Play and focus'],
     ['focus', 'Study space', 'A focus timer and a calm study room with ambient sound.', 'Play and focus'],
     ['themes', 'Theme shop', 'Five site themes; unlock with GIS Points.', 'Play and focus'],
     ['avatar', 'Avatar studio', 'Dress your scholar with unlocked cosmetics.', 'Play and focus'],
   ];
-  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
+  const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
   const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review', 'avatar-studio': 'avatar' };
   const info = name => list.find(t => t[0] === name);
   const crumbs = title => `<nav class="crumbs" aria-label="Breadcrumb"><a href="#business">Business</a><span><a href="#tools">Tools</a></span><span>${esc(title)}</span></nav>`;
@@ -429,15 +430,29 @@
   const bumpCompleted = () => S.set('mcq_completed', num(S.get('mcq_completed', 0)) + 1);
   /* Correct-answer counterpart, stored the same way as ecbiz_mcq_completed.
      Only real drill/challenge/boss answers bump it, never practice rounds, and
-     old visitors with no key simply read as zero. */
+     old visitors with no key simply read as zero. This is the LIFETIME count
+     shown in the answered line; it is never used for a percentage (it predates
+     the correct counter, so dividing by it lies for returning visitors). */
   const bumpCorrect = () => S.set('mcq_correct', num(S.get('mcq_correct', 0)) + 1);
+  /* Accuracy pair: the only source of the displayed percentage. Both keys are
+     written here, from one call per countable answer, so they can never drift
+     apart. Practice rounds count on both sides — a correct practice answer is a
+     real correct answer — and drill, challenge and boss battles follow the same
+     two-sided rule. Old visitors start at 0 / 0 and keep their lifetime counts. */
+  const bumpAccuracy = ok => {
+    S.set('mcq_acc_answered', num(S.get('mcq_acc_answered', 0)) + 1);
+    if (ok) S.set('mcq_acc_correct', num(S.get('mcq_acc_correct', 0)) + 1);
+  };
+  const mcqAccuracy = () => {
+    const answered = num(S.get('mcq_acc_answered', 0)), correct = num(S.get('mcq_acc_correct', 0));
+    /* No attempts in the pair means nothing to divide: show no percentage at
+       all, not 0%. The plain counts still show. */
+    if (!(answered > 0)) return '';
+    return `${Math.round(correct / answered * 100)}% accuracy (${correct}/${answered} since this update)`;
+  };
   const mcqAnsweredLine = () => {
-    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0));
-    /* No stored value means an older visitor: show 0 correct, but do not invent
-       a percentage. A stored value (even 0) earns a real percentage when there
-       are answers to divide by. */
-    const pct = S.raw('ecbiz_mcq_correct') !== null && done > 0 ? ` (${Math.round(correct / done * 100)}%)` : '';
-    return `${done} answered in drills, challenges and boss battles, ${correct} correct${pct}`;
+    const done = num(S.get('mcq_completed', 0)), correct = num(S.get('mcq_correct', 0)), acc = mcqAccuracy();
+    return `${done} answered in drills, challenges and boss battles, ${correct} correct${acc ? ' · ' + acc : ''}`;
   };
   const reviewMap = () => S.obj('mcq_review');
   function reviewMiss(q, difficulty) { const m = reviewMap(), old = m[q.id] || {}; m[q.id] = { id: q.id, question: q.question, options: LETTERS.map(k => q.options[k]).filter(x => x != null), correctIndex: LETTERS.indexOf(q.correctOption), chapter: q.chapter, unit: q.section, explanation: (q.explanation && q.explanation.correct_reason) || '', reason: '', difficulty, missedAt: Date.now(), missCount: num(old.missCount) + 1 }; S.set('mcq_review', m); }
@@ -672,6 +687,21 @@
       draw();
     });
     return () => { removeEventListener('afterprint', after); after(); };
+  };
+
+  /* ================================================================ */
+  /* formulas — every formula on the syllabus (site/formulas.js)       */
+  /* ================================================================ */
+  /* The 17-item Cambridge 0264 "Formulas and ratios" list, searchable.
+     The page module owns its own data and markup; this only mounts it. */
+  PAGES.formulas = ({ body, cleanup }) => {
+    if (!window.BizFormulas || typeof window.BizFormulas.mount !== 'function') {
+      body.innerHTML = `<div class="bt-empty panel"><h2>The formulas did not load</h2><p>Reload the page to try again.</p><a class="btn small" href="#tools">Back to Tools</a></div>`;
+      return;
+    }
+    const stop = window.BizFormulas.mount(body);
+    if (typeof stop === 'function') cleanup(stop);
+    return stop;
   };
 
   /* ================================================================ */
@@ -970,7 +1000,7 @@
       mRecord(st.q.target.id, ok);
       if (ok) { tone([1200, .15]); confetti(60); if (bonus) earn(bonus, st.type === 'daily' ? 'Daily challenge solved' : 'Weekly challenge solved', 'challenge:' + st.id); } else tone([250, .15]);
       if (st.type === 'practice') { st.rounds++; if (ok) { st.right++; st.streak++; } else st.streak = 0; }
-      bumpCompleted(); if (ok && st.type !== 'practice') bumpCorrect(); save(st.sel, ok, bonus); draw();
+      bumpCompleted(); if (ok && st.type !== 'practice') bumpCorrect(); bumpAccuracy(ok); save(st.sel, ok, bonus); draw();
     }
     const barTone = s => s > 30 ? '' : s > 10 ? ' is-amber' : ' is-red';
     function paintTimer() { const b = body.querySelector('[data-bt-tbar]'), t = body.querySelector('[data-bt-ttext]'); if (b) { b.style.width = Math.round(st.secs / CH_SECS * 100) + '%'; b.className = 'bt-tbar-i' + barTone(st.secs); } if (t) { t.textContent = clock(st.secs); t.className = 'bt-ttext' + barTone(st.secs); } }
@@ -1047,7 +1077,7 @@
       if (!bmMounted) { bmMounted = true; if (window.BizFlagBookmark) window.BizFlagBookmark.mount(main, { selector: '[data-qid]' }); }
     }
     function answer(k) {
-      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted(); if (ok) bumpCorrect(); mRecord(q.id, ok);
+      if (st.answered || st.done || !st.qs[st.i] || !LETTERS.includes(k)) return; const q = st.qs[st.i], ok = k === q.correctOption; st.answered = true; st.sel = k; bumpCompleted(); if (ok) bumpCorrect(); bumpAccuracy(ok); mRecord(q.id, ok);
       if (ok) { st.score++; st.streak++; st.best = Math.max(st.best, st.streak); const p = recordCorrect(q.id); st.notice = p.mastered ? `Mastered! You answered it correctly on ${MASTERY_DAYS} different days, so it has left Wrong Only.` : p.days ? `Mastery progress ${p.days}/${MASTERY_DAYS} days. Get it right again on another day to clear it from Wrong Only.` : ''; earn(3, 'Correct MCQ answer', 'mcq:' + q.id); }
       else { st.streak = 0; recordIncorrect(q.id); st.notice = `Get it right on ${MASTERY_DAYS} different days to remove it.`; }
       st.hist.push({ item: q, selected: q.options[k] || '', isCorrect: ok }); saveDraft(); draw();
@@ -1130,11 +1160,11 @@
       if (ok) {
         g.streak++; g.best = Math.max(g.best, g.streak); g.right++; const mult = 1 + Math.min(g.streak, 10) * .2, dmg = Math.round(55 * mult); g.bossHp = Math.max(0, g.bossHp - dmg); g.tokens++; let life = false; if (g.tokens >= 3) { g.tokens = 0; g.lives++; life = true; }
         g.score += Math.round(300 * mult); const claim = 'boss-question:' + q.id, pts = claimed(claim) ? 0 : 3; if (pts) earn(pts, 'Boss Battle answer', claim);
-        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); bumpCompleted(); bumpCorrect();
+        bossHit(q.id); recordCorrect(q.id); mRecord(q.id, true); bumpCompleted(); bumpCorrect(); bumpAccuracy(true);
         g.fb = { ok: true, text: `You dealt ${dmg} damage${g.streak >= 3 ? ' (critical streak!)' : ''}. ${pts ? '+' + pts + ' GIS Points. ' : ''}${life ? 'You earned an extra life. ' : ''}` };
         drawQ(); anim('.bt-b-boss .bt-boss-ico', 'is-hit'); anim('.bt-shot-you', 'is-fly'); float('-' + dmg, 'boss', g.streak >= 3 ? 'is-crit' : ''); if (g.streak >= 3) float('CRITICAL ×' + mult.toFixed(1), 'boss', 'is-label'); sfx(g.streak >= 3 ? 1320 : 880, .12);
       } else {
-        g.streak = 0; const dmg = 40; g.hp = Math.max(0, g.hp - dmg); reviewMiss(q, st.diff); bossMiss(q, st.diff); bumpCompleted(); g.misses.push(q);
+        g.streak = 0; const dmg = 40; g.hp = Math.max(0, g.hp - dmg); reviewMiss(q, st.diff); bossMiss(q, st.diff); bumpCompleted(); bumpAccuracy(false); g.misses.push(q);
         g.fb = { ok: false, text: `${k ? 'Incorrect.' : 'Time ran out.'} Streak reset. The boss struck back: -${dmg} HP. The answer was ${q.correctOption}: ${q.options[q.correctOption]}.` };
         drawQ(); anim('.bt-shot-boss', 'is-fly'); setTimeout(() => { anim('.bt-b-you .bt-you-ico', 'is-hit'); anim('.bt-arena', 'is-shake'); float('-' + dmg, 'you'); }, 380); sfx(180, .25);
       }

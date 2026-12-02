@@ -1,0 +1,101 @@
+/* EcBiz Business: the formula sheet (site/formulas.js). Every class starts with bf-.
+   Colours come only from the site tokens (base.css + theme-shop.js), so the page
+   re-skins with all five themes instead of pinning a light card. */
+
+/* ---------- the page block ---------- */
+.bf { display: grid; gap: 20px; max-width: 1120px; }
+.bf, .bf * { min-width: 0; }
+/* the js toggles `hidden` on cards, groups and the empty line: win over every display rule */
+.bf [hidden] { display: none !important; }
+
+/* ---------- search bar: a small panel holding the field and the count ---------- */
+.bf-bar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding: 12px 14px; position: sticky; top: calc(var(--bar, 60px) + 10px); z-index: 4; }
+.bf-search { flex: 1 1 260px; display: flex; align-items: center; gap: 9px; height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--card, var(--glass-2)); color: var(--ink-3); transition: border-color .15s, box-shadow .15s; }
+.bf-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+.bf-search-ico, .bf-search > svg { flex: none; width: 18px; height: 18px; opacity: .8; }
+.bf-search input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--ink); font: 400 15.5px var(--display); }
+.bf-search input:focus { outline: none; }
+.bf-search input::placeholder { color: var(--ink-3); }
+.bf-count { margin: 0 0 0 auto; font: 500 13px var(--display); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- one group per syllabus section, each with its own hue ---------- */
+.bf-groups { display: grid; gap: 26px; }
+.bf-group { display: grid; gap: 12px; --bf-a: var(--accent); }
+.bf-group[data-bf-section="marketing"] { --bf-a: var(--ch2, var(--accent)); }
+.bf-group[data-bf-section="production"] { --bf-a: var(--ch3, var(--accent)); }
+.bf-group[data-bf-section="finance"] { --bf-a: var(--ch4, var(--accent)); }
+.bf-group[data-bf-section="liquidity"] { --bf-a: var(--ch5, var(--accent)); }
+.bf-group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 0 2px 8px; border-bottom: 1px solid var(--line); font: 400 24px/1.2 var(--display); letter-spacing: -.01em; color: var(--ink); }
+/* the badge carries the section colour; ink keeps it readable on any theme */
+.bf-group-n { display: inline-grid; place-content: center; min-width: 25px; height: 25px; padding: 0 7px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--bf-a) 38%, transparent); background: color-mix(in srgb, var(--bf-a) 18%, transparent); color: var(--ink); font: 600 12.5px var(--display); font-variant-numeric: tabular-nums; }
+
+/* ---------- the grid of cards ---------- */
+.bf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; align-items: stretch; }
+
+/* .panel already supplies the background, border and shadow; this adds the
+   padding and the internal rhythm. The theme recolours .panel's border-color,
+   so the accent top border needs a selector that outranks it. */
+.bf-card { display: grid; align-content: start; gap: 10px; padding: 15px 17px 17px; animation: bfIn .32s ease both; }
+.bf .bf-group .bf-card { border-top: 4px solid var(--bf-a, var(--accent)); }
+@keyframes bfIn { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- card head: number, name, unit pill ---------- */
+.bf-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.bf-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-content: center; background: var(--bf-a, var(--accent)); color: #fff; font: 600 12.5px var(--display); font-variant-numeric: tabular-nums; }
+.bf-name { margin: 0; font: 400 19px/1.25 var(--display); color: var(--ink); overflow-wrap: anywhere; }
+.bf-unit { margin-left: auto; flex: none; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 99px; background: color-mix(in srgb, var(--gold, var(--accent)) 14%, transparent); color: color-mix(in srgb, var(--gold, var(--accent)) 62%, var(--ink)); font: 600 11.5px var(--display); letter-spacing: .02em; white-space: nowrap; }
+
+/* ---------- the formula itself ---------- */
+.bf-math { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 7px; font: 400 15px/1.65 var(--body); color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.bf-lhs { font-weight: 500; }
+.bf-tail { color: var(--ink-2); }
+.bf-eq { color: var(--ink-3); }
+.bf-result { font: 600 16px/1.2 var(--display); color: color-mix(in srgb, var(--gold, var(--accent)) 62%, var(--ink)); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* a real stacked fraction: numerator ruled off from the denominator.
+   currentColor in the rule keeps the line visible in every theme. */
+.bf-frac { flex: 0 1 auto; display: inline-grid; justify-items: center; align-content: center; gap: 2px; max-width: 100%; margin: 1px 2px; line-height: 1.25; text-align: center; vertical-align: middle; }
+.bf-num { padding: 0 6px 3px; border-bottom: 1.5px solid color-mix(in srgb, currentColor 55%, transparent); }
+.bf-den { padding: 3px 6px 0; color: var(--ink-2); }
+.bf-inline { display: inline; overflow-wrap: anywhere; }
+
+/* ---------- the syllabus note under a card ---------- */
+.bf-note { margin: 2px 0 0; padding: 8px 10px 8px 12px; border-left: 3px solid color-mix(in srgb, var(--lime, var(--accent)) 70%, var(--line)); border-radius: 0 9px 9px 0; background: color-mix(in srgb, var(--lime-2, var(--tint)) 60%, transparent); font: 400 13.5px/1.5 var(--body); color: var(--ink-2); }
+
+/* ---------- nothing matched ---------- */
+.bf-empty { margin: 0; padding: 30px 20px; text-align: center; font: 400 15px/1.5 var(--display); color: var(--ink-2); }
+
+/* ---------- phones ---------- */
+@media (max-width: 720px) {
+  .bf { gap: 16px; }
+  .bf-bar { position: static; padding: 10px 12px; }
+  .bf-search { flex-basis: 100%; }
+  .bf-count { margin-left: 0; }
+  .bf-groups { gap: 22px; }
+  .bf-group-head { font-size: 21px; }
+  .bf-grid { grid-template-columns: minmax(0, 1fr); }
+  .bf-card { padding: 13px 14px 15px; gap: 9px; }
+  .bf-math { font-size: 14.5px; }
+  .bf-frac { font-size: 13.5px; }
+}
+
+/* narrow enough that the unit pill would crowd the name: let the head breathe */
+@media (max-width: 420px) {
+  .bf-card-head { align-items: flex-start; gap: 6px 8px; }
+  .bf-name { flex: 1 1 auto; font-size: 17px; }
+  .bf-unit { margin-top: 3px; }
+  .bf-math { font-size: 14px; }
+  .bf-result { font-size: 15px; }
+}
+
+/* ---------- printing: no chrome, no split cards ---------- */
+@media print {
+  .bf { gap: 12px; max-width: none; }
+  .bf-bar, .bf-group-n { display: none !important; }
+  .bf-groups { gap: 14px; }
+  .bf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .bf-card { break-inside: avoid; box-shadow: none; animation: none; }
+  .bf-group-head { break-after: avoid; }
+}
+
+@media (prefers-reduced-motion: reduce) { .bf-card { animation: none; } }

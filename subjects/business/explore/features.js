@@ -39,9 +39,9 @@
           },
           {
             name: 'Formulas',
-            desc: 'Business formulas, flows and tables in the one-page sheets.',
+            desc: 'All 17 syllabus formulas with search.',
             icon: '🧮',
-            hrefs: { workspace: '?open=chapter-sheets', learn: '#tool/sheets' },
+            hrefs: { workspace: '?open=chapter-sheets', learn: '#tool/formulas' },
             sites: ['workspace', 'learn']
           },
           {

@@ -34,5 +34,5 @@ test('highlight styling does not disable the popover', () => {
   assert.doesNotMatch(css, /\.kt[^{}]*\{[^}]*pointer-events:\s*none/);
   assert.match(css, /\.kt-pop \{[^}]*z-index: 60/);
   assert.doesNotMatch(css, /\.kt-pop[^{}]*\{[^}]*(pointer-events:\s*none|overflow:\s*hidden)/);
-  assert.match(html, /site\/app\.js\?v=biz-T6/);
+  assert.match(html, /site\/app\.js\?v=biz-T7/);
 });

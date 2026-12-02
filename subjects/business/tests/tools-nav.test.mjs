@@ -75,8 +75,8 @@ test('navHtml("themes") generates correct breadcrumb with "Business > Tools > Th
 
   // Check tab row
   assert.match(html, /<nav class="bt-jump" aria-label="Tools">/, 'has bt-jump nav');
-  // All 16 tools should be present as chips
-  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Past papers', 'Challenge', 'Drill', 'Compare', 'Sheets', 'Boss battle', 'Study space', 'Themes', 'Avatar', 'All tools'];
+  // All 17 tools should be present as chips
+  const toolNames = ['Progress', 'Checklist', 'Review', 'Achievements', 'Mock exams', 'Local AI', 'Past papers', 'Challenge', 'Drill', 'Compare', 'Sheets', 'Formulas', 'Boss battle', 'Study space', 'Themes', 'Avatar', 'All tools'];
   for (const name of toolNames) {
     assert.match(html, new RegExp(`>${name}</a>`), `tab row includes ${name}`);
   }
@@ -205,7 +205,7 @@ for (const pageName of ['themes', 'avatar', 'boss']) {
     assert.equal(crumb.querySelector('[href="#business"]') !== null, true, 'breadcrumb starts at Business');
     assert.equal(crumb.querySelector('[href="#tools"]') !== null, true, 'breadcrumb links to Tools');
     const chips = view.querySelectorAll('.bt-jump .chip');
-    assert.equal(chips.length, 16, 'all 15 tools plus All tools');
+    assert.equal(chips.length, 17, 'all 16 tools plus All tools');
     assert.equal(chips[chips.length - 1].getAttribute('href'), '#tools', 'All tools is last');
     assert.equal(chips.filter(c => c.classList.contains('is-on')).length, 1, 'exactly one current tab');
     assert.equal(view.querySelector('.bt-jump [aria-current="page"]') !== null, true, 'current tab marked for a11y');
