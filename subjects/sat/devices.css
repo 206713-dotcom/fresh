@@ -1,0 +1,96 @@
+/* Fresh SAT: phone and iPad layer. Loaded after the page's own <style>.
+   Additive only: touch targets, readable sizes, sticky test chrome. Colours and type come from the page. */
+
+/* ---------- Touch: 44px targets and 16px form text (stops iOS zoom-on-focus) ---------- */
+@media (pointer: coarse) {
+  select, .spr input, .vocab-list-wrap input, input[type=text], input[type=search], input:not([type]) { font-size: 16px; }
+  select { min-height: 44px; }
+  .secnav a { display: inline-flex; align-items: center; min-height: 40px; }
+  .theme-btn { width: 44px; height: 44px; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; margin-block: 1rem .6rem; }
+  .button, .button.sm, .q-actions .button, .mock-foot .button { min-height: 44px; }
+  .icon-btn { min-width: 44px; height: 44px; }
+  .flag-btn { min-height: 44px; }
+  .mock-tools a, .mock-tools button { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .85rem; }
+  .navgrid { grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); }
+  .navgrid button { width: 100%; height: 46px; }
+  /* the per-skill question dots: 34px circles on a 40px pitch, filling the row evenly
+     (90 dots a skill: full 44px would make each skill's navigator ~600px tall on a phone) */
+  .dots { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 6px; }
+  .dots li { display: grid; place-items: center; }
+  .dots button { width: 34px; height: 34px; font-size: .78rem; }
+  .lp-btn { min-width: 44px; height: 44px; }
+  .lp-seg { height: 44px; }
+  .choice { min-height: 48px; }
+  .linkish { min-height: 32px; }
+  summary { min-height: 44px; display: flex; align-items: center; }
+  .contents ol a, .contents > a { display: inline-block; padding-block: .3rem; }
+  .fresh-subject-bar .fresh-subject-action { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* ---------- Adaptive mock on phones and iPads: timer on top, navigator at the bottom ---------- */
+@media (max-width: 1180px) {
+  /* while a module runs, the page's section bar steps aside so the test bar can stick instead */
+  body:has(#mk-timer) .secnav { position: static; }
+  @supports (overflow: clip) {
+    .mock-shell { overflow: clip; }
+    .mock-shell:has(#mk-timer) .mock-top { position: sticky; top: 0; z-index: 15; }
+    .mock-shell:has(#mk-foot) .mock-foot { position: sticky; bottom: 0; z-index: 15; padding-bottom: max(.8rem, calc(env(safe-area-inset-bottom) + .5rem)); box-shadow: 0 -8px 20px -16px #132c27; }
+  }
+  /* the floating helpers stay out of the test footer */
+  body:has(#mk-foot) .gisp-floating { bottom: calc(6rem + env(safe-area-inset-bottom)); }
+  .study-layout > * { min-width: 0; }
+}
+
+/* ---------- iPad ---------- */
+@media (min-width: 761px) and (max-width: 1180px) {
+  .wrap { width: min(1120px, calc(100% - 56px)); }
+  .study-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 2rem; }
+  .contents { top: 66px; max-height: calc(100vh - 82px); }
+}
+@media (min-width: 631px) and (max-width: 900px) {
+  .mock-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Landscape phones ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .secnav-in { padding-block: .25rem; }
+  /* the 16:9 lesson player would be taller than the screen: cap it so stage and controls fit together */
+  .lp { max-width: 640px; margin-inline: auto; }
+  .flash { min-height: 240px; }
+  .track-intro { gap: 1rem; }
+  /* timer bar + navigator already take a third of a landscape phone: the GIS Points button waits until the module ends */
+  body:has(#mk-timer) .gisp-floating { display: none; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 630px), (max-height: 500px) and (pointer: coarse) {
+  /* readable sizes on phones (either orientation): body copy 14px and up, short uppercase labels 12px and up */
+  .small-note, .spr small, .dstat > span, .fact span, .domain-meta, .domain-meta span, .progress-line span, .vocab-prog span { font-size: .875rem; }
+  .lc-text span, .module-setup label, .print-row label, .vocab-filters label, .spr label { font-size: .875rem; }
+  .domain-skills li, .status, .pill { font-size: .8rem; }
+  .eyebrow, .note b, .dstat small, .stats dt, .history th, .toolkit th, .tool th { font-size: .75rem; }
+  .diff, .flash-face small, .lp-chap { font-size: .75rem; }
+  .vocab-list { font-size: .94rem; }
+  .vocab-list i { font-size: .85em; }
+  .mock-type em, .mock-type span { font-size: .875rem; }
+  .button.sm { font-size: .875rem; }
+  .secnav a { font-size: .84rem; }
+  .mock-tools a, .mock-tools button { font-size: .875rem; }
+  .dots button { font-size: .875rem; }
+  .fresh-subject-bar .fresh-subject-action { font-size: .875rem; }
+}
+@media (max-width: 630px) {
+  .mock-top { padding: .7rem .9rem; }
+  .mock-top .timer { font-size: 1.25rem; }
+  .mock-foot { padding: .6rem .7rem; gap: .4rem; flex-wrap: nowrap; }
+  .mock-foot .button { padding: .55rem .8rem; }
+  .mock-foot .icon-btn { flex: 1 1 auto; min-width: 0; padding-inline: .5rem; white-space: nowrap; }
+  .refsheet ul { columns: 1; }
+  .focus-btns { flex-wrap: wrap; }
+  .table-scroll { margin-inline: -.2rem; }
+  .lp-ctrl { gap: .3rem; padding: .4rem .5rem .5rem; }
+}
+@media (max-width: 380px) {
+  .mock-foot .button { padding-inline: .6rem; font-size: .88rem; }
+}

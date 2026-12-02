@@ -184,3 +184,36 @@
   .science-hub .wrap { width: calc(100% - 36px); }
   .science-subjects { grid-template-columns: 1fr; }
 }
+
+/* ---------- devices: phones and iPads (loaded with science.css; keep last) ---------- */
+/* room under the last card for the floating GIS Points and Freshly buttons */
+.science-hub main.wrap { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+.science-footer { align-items: center; margin-bottom: 0; }
+.science-footer a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: .25rem; margin-inline: -.25rem; }
+.science-enter { min-height: 44px; align-items: center; }
+/* iPad portrait and small tablets: two cards side by side, Physics across the full width with its art beside the text */
+@media (min-width: 621px) and (max-width: 959px) {
+  .science-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .science-subjects > .physics-card { grid-column: 1 / -1; flex-direction: row; }
+  .physics-card .science-art { flex: 0 0 44%; min-height: 15rem; }
+  .physics-card .science-card-content { justify-content: center; }
+  .physics-card .science-card-content p { max-width: 38ch; }
+}
+/* phones held sideways: three short cards in a row instead of two tall ones and an orphan */
+@media (min-width: 621px) and (max-height: 520px) and (orientation: landscape) {
+  .science-intro { margin-block: 1.6rem 1.3rem; }
+  .science-intro h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); }
+  .science-subjects { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+  .science-subjects > .physics-card { grid-column: auto; flex-direction: column; }
+  .science-art, .physics-card .science-art { flex: none; min-height: 7.25rem; }
+  .science-art > * { scale: .78; }
+  .science-card-content { padding: 1rem 1.05rem 1.1rem; }
+  .science-card h2 { font-size: 2rem; }
+  .science-card-content p { margin: .5rem 0 1rem; font-size: .95rem; }
+  .science-enter { padding: .6rem .8rem; font-size: .95rem; }
+}
+@media (max-width: 620px) {
+  .science-intro { margin-block: 2.2rem 1.6rem; }
+  .science-card-content .science-app { font-size: .875rem; }
+  .science-art { min-height: 8.6rem; }
+}

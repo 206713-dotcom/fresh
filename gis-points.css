@@ -116,3 +116,21 @@ html.fresh-tuck .gisp-floating { transform: translateY(calc(100% + 40px)); opaci
 
 /* touch: the dialog close button at full finger size */
 @media (pointer: coarse) { .gisp-close { width: 44px; height: 44px; } }
+
+/* touch screens of every size (phones, iPads): full finger-size targets on the button and inside the dialog */
+@media (pointer: coarse) {
+  .gisp-button.gisp-floating { min-height: 44px; font-size: .875rem; }
+  .gisp-views button { min-height: 44px; padding-inline: .85rem; font-size: .875rem; }
+  .gisp-dialog footer a { display: inline-flex; align-items: center; min-height: 44px; }
+  .gisp-dialog p > a[data-gisp-earn] { display: inline-block; padding-block: .6rem; }
+  .gisp-subject-table th a { display: flex; align-items: center; min-height: 44px; }
+  .gisp-subject-table th small { margin-top: -.45rem; padding-bottom: .3rem; }
+  .gisp-subject-table td { vertical-align: middle; }
+  .gisp-practice { min-height: 44px; }
+}
+/* phones: the small print in the dialog a little larger */
+@media (max-width: 560px) {
+  .gisp-subject-table { font-size: .875rem; }
+  .gisp-subject-table thead th, .gisp-subject-table small, .gisp-dialog .gisp-earlier, .gisp-dialog li small, .gisp-dialog footer { font-size: .8125rem; }
+  .gisp-dialog { padding: 1.1rem 1rem; }
+}

@@ -1,0 +1,71 @@
+/* The Gallery (IGCSE History) on phones and iPads.
+   Loaded last, so it only adjusts what history.css already sets. */
+
+.gallery-nav-inner { padding-inline: max(clamp(16px, 5vw, 72px), env(safe-area-inset-left)) max(clamp(16px, 5vw, 72px), env(safe-area-inset-right)); }
+.gallery-foot { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+/* An opaque sticky header, so scrolled text never shows through it. */
+.gallery-nav { background: #111b1d; }
+
+/* Touch screens: every link and control is at least 44px. */
+@media (pointer: coarse), (max-width: 760px) {
+  .gallery-brand { display: inline-flex; align-items: center; min-height: 44px; }
+  .gallery-links a, .gallery-nav-settings, .history-action, .gallery-button { min-height: 44px; }
+  .history-gallery input[type="radio"], .history-gallery input[type="checkbox"] { width: 1.375rem; height: 1.375rem; margin-top: .05em; }
+  :is(.history-quiz-form fieldset, .history-notes-card fieldset) label { min-height: 44px; align-items: center; }
+  .history-card summary, .history-panel summary, .history-gallery summary { padding-block: .6rem; }
+  .history-section-links a:not(.gallery-button), .gallery-caption a, .gallery-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .gallery-foot nav { gap: 0 1rem; }
+  .fresh-subject-bar .fresh-subject-title { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+}
+
+/* Phones: one compact, sideways-scrolling row of sections, so the sticky
+   header takes about a seventh of the screen instead of a quarter. */
+@media (max-width: 560px) {
+  .history-gallery { --gallery-nav-offset: 7.75rem; }
+  .gallery-nav-inner { row-gap: .15rem; padding-block: .35rem .25rem; }
+  .gallery-links {
+    display: flex;
+    justify-content: flex-start;
+    gap: .25rem;
+    margin-inline: calc(-1 * clamp(16px, 5vw, 72px));
+    padding-inline: clamp(16px, 5vw, 72px) 2rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  }
+  .gallery-links::-webkit-scrollbar { display: none; }
+  .gallery-links a {
+    flex: 0 0 auto;
+    flex-direction: row;
+    gap: .35rem;
+    padding-inline: .7rem;
+    font-size: .9rem;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  .gallery-foot { gap: .25rem 1rem; }
+  .history-writing textarea { min-height: 10rem; font-size: 16px; }
+  #history-exhibit-dialog { max-width: calc(100% - 1.5rem); }
+}
+
+/* Phones, upright or sideways: small labels and captions are at least 14px. */
+@media (max-width: 560px), (max-height: 500px) and (orientation: landscape) {
+  .gallery-eyebrow, .gallery-exhibit small, .history-flashcard-side { font-size: .875rem; letter-spacing: .08em; }
+  .gallery-foot, .gallery-caption, .gallery-caption a, .history-topic-cue,
+  .history-question-choice small, .history-flashcard-cue > span,
+  .history-flashcard-deck-header p, .history-flashcard-panel .history-flashcard-deck-header p, .gallery-paper-links small, #gallery-route-time { font-size: .875rem; }
+}
+
+/* iPad portrait: the seven sections sit in one row with the settings button. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .history-writing textarea { min-height: 9rem; }
+}
+
+/* Phones held sideways */
+@media (max-height: 500px) and (orientation: landscape) {
+  .history-writing textarea { min-height: 8rem; }
+}
+
+#history-exhibit-dialog { max-height: calc(100dvh - 1.5rem); overflow: auto; }

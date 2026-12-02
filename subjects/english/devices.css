@@ -1,0 +1,84 @@
+/* English Studio, Reading Lab, Mistake Notebook and MCQ bank on phones and iPads.
+   Loaded last, so it only adjusts what study.css already sets. */
+
+/* Room under the content for the floating Freshly and GIS Points buttons. */
+body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+.wrap { padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
+
+/* The Practice Desk timer bar sticks below the sticky Studio header instead of
+   sliding under it (the header is 73px tall, 109px once its links wrap). */
+.split-desk .desk-bar { top: 73px; }
+@media (max-width: 1000px) { .split-desk .desk-bar { top: 109px; } }
+:root[data-exam-active] .split-desk .desk-bar { top: 73px; }
+
+/* Touch screens: every control is at least 44px tall. */
+@media (pointer: coarse), (max-width: 760px) {
+  button, .button, select { min-height: 44px; }
+  input:not([type="checkbox"], [type="radio"], [type="range"]) { min-height: 44px; }
+  summary { display: list-item; padding-block: .62rem; }
+  details > summary { margin-block: -.62rem; }
+  details[open] > summary { margin-bottom: 0; }
+  input[type="checkbox"], input[type="radio"] { width: 1.375rem; height: 1.375rem; flex: none; accent-color: var(--green); }
+  #technique-form input[type="radio"] { width: 1.375rem; height: 1.375rem; margin: 0; align-self: center; }
+  #technique-form label { align-items: center; min-height: 44px; margin: .15rem 0; }
+  #objectives > div { align-items: center; }
+  #objectives > div a { display: inline-flex; align-items: center; min-height: 44px; }
+  .brand, .studio-header .brand { min-height: 44px; }
+  .studio-header-tools button { min-height: 44px; }
+  .studio-footer a, .studio-library-links a, .resources a, .actions > a:not(.button), header .actions > a { display: inline-flex; align-items: center; min-height: 44px; }
+  .studio-footer nav { gap: 0 1.1rem; }
+  .fresh-subject-bar .fresh-subject-title { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+  /* The section nav scrolls sideways; fade its edge so that is visible. */
+  .studio-header .studio-header-nav {
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+    padding-right: 1.5rem;
+  }
+  .studio-header .studio-header-nav::-webkit-scrollbar { display: none; }
+  .studio-header-nav a { scroll-snap-align: start; }
+}
+
+/* Phones */
+@media (max-width: 600px), (max-height: 500px) and (orientation: landscape) {
+  .studio-card small, .studio-card p, #home-completion, #continue-detail { font-size: .9rem; }
+  .eyebrow { letter-spacing: .06em; }
+}
+@media (max-width: 600px) {
+  .wrap { width: min(100% - 1.75rem, 72rem); }
+  /* Selects and their buttons stack full width instead of squeezing into one line. */
+  .desk-task select, .actions > select, .map-body select, #lab-passage, #annotation-paragraph, #notebook-filter { flex: 1 1 100%; width: 100%; }
+  .settings { display: grid; grid-template-columns: minmax(0, 1fr); gap: .65rem; }
+  .settings select { width: 100%; }
+  .journal-filter select { flex: 1; }
+  /* Writing areas: tall enough to see a paragraph at once. */
+  textarea { min-height: 9.5rem; font-size: max(16px, var(--study-size, 1rem)); }
+  #annotation-note, #mistake-excerpt, #mistake-next { min-height: 8.5rem; }
+  .desk-write textarea { min-height: max(17rem, 52svh); }
+  .split-desk .desk-bar { padding: .45rem .75rem; }
+  .map-steps { gap: .35rem; }
+  .room-hero { min-height: min(31rem, 78svh); }
+  .clear-writing-dialog .actions { flex-wrap: nowrap; }
+  .clear-writing-dialog .actions button { flex: 1; }
+}
+
+/* iPad portrait: use the width for two-up cards, keep reading columns comfortable. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .studio-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reading-workspace { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .desk-write textarea { min-height: max(22rem, 48vh); }
+}
+
+/* Phones held sideways: short screens cannot spare a sticky header. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .studio-header { position: static; }
+  .split-desk .desk-bar { top: 0; }
+  .language-studio main :target, #model-answer { scroll-margin-top: 4rem; }
+  .split-desk :is(button, textarea, summary, select) { scroll-margin-top: 3.5rem; }
+  .room-hero { min-height: 20rem; }
+  .desk-write textarea { min-height: 15rem; }
+}
+
+/* Dialogs never run off a short screen. */
+.clear-writing-dialog { max-height: calc(100dvh - 2rem); overflow: auto; }

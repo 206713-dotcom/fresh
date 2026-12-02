@@ -1,0 +1,85 @@
+/* Fresh Sociology on phones and iPads.
+   Loaded last, so it only adjusts what app.css and soc.css already set. */
+
+/* Room under the content for the floating Freshly and GIS Points buttons. */
+#view { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+.bar { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+
+/* Typing into a field under 16px makes iPhone Safari zoom the page. */
+@media (pointer: coarse), (max-width: 980px) {
+  .search input, .filterbar input, .ctl select, #view select, #view input[type="search"], #view input[type="text"] { font-size: 16px; }
+}
+
+/* Touch screens: every control is at least 44px. */
+@media (pointer: coarse), (max-width: 760px) {
+  .tool { height: 44px; min-width: 44px; justify-content: center; }
+  .icon-btn { width: 44px; height: 44px; }
+  .search input { height: 44px; }
+  .tabs a { min-height: 44px; }
+  .filterbar input { height: 44px; }
+  button.chip, a.chip, .seg button, #view button.chip, #view a.chip, .sec-chips .chip { min-height: 44px; }
+  .ctl select, .ctl input[type=text], .ctl input[type=number] { height: 44px; }
+  input[type=range], .film-ctl input[type=range] { height: 44px; }
+  .film-ctl .chip, .crumbs a, .hm-foot a { min-width: 44px; justify-content: center; }
+  .btn.small { min-height: 44px; }
+  .col li a { min-height: 44px; align-items: center; }
+  .topic-main h2 a, .hm-foot a { display: inline-flex; align-items: center; min-height: 44px; }
+  .seg button { height: auto; }
+  .rail-box a, .lect-list a { min-height: 44px; }
+  .studies-grid .study .from, .study a.src { display: inline-flex; align-items: center; min-height: 44px; }
+  details > summary, .live-note summary, .film-script summary { padding-block: .75rem; }
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .film-pp { width: 44px; height: 44px; }
+  .start-cta .btn, .start .btn { min-height: 44px; }
+  .stage-pick a { min-height: 44px; }
+  .orb-chips button, #hmLabTabs button, #hmFilmTabs button { height: auto; min-height: 44px; }
+  .scroll-cue { min-height: 44px; }
+  #view input[type="checkbox"], #view input[type="radio"] { width: 22px; height: 22px; }
+  .fresh-subject-bar .fresh-subject-title { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+}
+
+/* Tablets and phones: the bar is search on top, then the six tools spread
+   evenly, then the stage tabs, instead of wrapping unevenly. */
+@media (max-width: 760px) {
+  .bar { row-gap: 6px; column-gap: 4px; }
+  .bar .grow { display: none; }
+  .search { order: 1; flex: 1 1 100%; max-width: none; }
+  .bar .tool, .bar .snd { order: 2; flex: 1 1 0; }
+  .bar .snd { border-radius: 999px; width: auto; max-width: 56px; }
+  .tabs { order: 3; flex: 1 1 100%; justify-content: space-between; }
+  .tabs a { flex: 1 1 auto; justify-content: center; padding-inline: 8px; }
+}
+
+/* Phones (and phones held sideways): small labels, tags and captions are at least 14px. */
+@media (max-width: 620px), (max-height: 500px) and (orientation: landscape) {
+  .brand small, .results b, .results em, .stage-pick i, .orb-chips button, .orb-key,
+  .page-head p.kicker, .kicker, .chip, .col-head p, .col-stat, .col li b, .col li i,
+  .stage-meta, .topic-main h2 small, .lect-list b, .lect-list i, .live-dot, .lcard li,
+  .lcard-foot, .rail h4, .lect-tags, .tag, .first-look b.lbl, .lbl, .q-top i,
+  .lect-nav small, .fig-note, .fig-split .dl dt, .ctl label, .seg button, .ind div,
+  .def-item i, .stage-pick b, .hm-strip span, .hm-q-from, .hm-stage span, .hm-stage small,
+  .scroll-cue, .film-len, .film-tag, .film-dot, .film-time, .film-script summary,
+  .lm-group h2, .t-l small, .start .eyebrow, .dia figcaption, .scale .ends, .scale .pin,
+  .quote cite, .study a.src, .q .wc, .studies-grid .study .from, .fc-meta, .cov-t th,
+  .cov-t td:nth-child(3) { font-size: 14px; }
+  .live-dot, .film-tag, .lbl, .first-look b.lbl, .rail h4, .kicker, .page-head p.kicker { letter-spacing: .06em; }
+}
+@media (max-width: 620px) {
+  /* Writing answers: room for a full paragraph. */
+  .q textarea { min-height: 7.5rem; }
+  .q.essay textarea { min-height: max(14rem, 40svh); }
+  /* The hero's scroll cue sits clear of the floating buttons. */
+  .scroll-cue { margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .filterbar input { min-width: 0; flex: 1 1 100%; }
+}
+
+/* iPad portrait: two-up lecture cards and definitions instead of one long column. */
+@media (min-width: 700px) and (max-width: 980px) {
+  .lect-list, .def-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+}
+
+/* Phones held sideways */
+@media (max-height: 500px) and (orientation: landscape) {
+  .scroll-cue { margin-bottom: 16px; }
+  .q.essay textarea { min-height: 12rem; }
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../gis-points.css?v=5">
+<link rel="stylesheet" href="../gis-points.css?v=6">
 <script src="../gis-points.js?v=9"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,15 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="study-tracks.css">
 <link rel="stylesheet" href="../fresh-subject-header.css?v=1">
+<style>
+/* phones and iPads: the three tracks side by side from iPad width, 44 px touch targets */
+@media (min-width: 760px) { .track-page .track-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (pointer: coarse) {
+  .track-page .back, .track-page .footer a, .track-page .contents a, .track-page .card-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .track-page .back { margin-block: 1rem .5rem; }
+  .track-page details summary { min-height: 44px; display: flex; align-items: center; }
+}
+</style>
 </head>
 <body class="track-page">
   <a class="skip" href="#main">Skip to content</a>

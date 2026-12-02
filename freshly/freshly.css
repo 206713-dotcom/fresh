@@ -301,3 +301,36 @@ button { cursor: pointer; }
   .fy-launch, .fy-panel, .fy-chip, .fy-bub, .fy-btn, .fy-starter { border: 1px solid CanvasText; }
 }
 @media print { :host { display: none !important; } }
+
+/* ---------- device fit (phones, iPads, landscape) ---------- */
+/* landscape iPhones: keep the launcher, the hello and the panel clear of the notch side */
+.fy-launch, .fy-nudge, .fy-panel { left: max(var(--fy-left, 16px), calc(env(safe-area-inset-left) + 8px)); }
+/* the panel never runs past the top of the screen (or under the status bar), whatever the bottom offset is */
+.fy-panel {
+  max-height: calc(100vh - max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) - 60px - max(8px, env(safe-area-inset-top)));
+  max-height: calc(100dvh - max(var(--fy-bottom, 16px), calc(env(safe-area-inset-bottom) + 8px)) - 60px - max(8px, env(safe-area-inset-top)));
+}
+@media (max-width: 560px) {
+  .fy-panel { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); }
+}
+/* short landscape screens: one swipeable row of starters, and the AI card gets the whole panel body when it is open */
+@media (max-height: 460px) {
+  .fy-panel { width: min(440px, calc(100vw - var(--fy-left, 16px) - 16px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
+  .fy-head { padding-block: 6px; }
+  .fy-mascot-s { width: 30px; height: 30px; }
+  .fy-starters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 6px; }
+  .fy-starters::-webkit-scrollbar { display: none; }
+  .fy-starter { flex: none; white-space: nowrap; }
+  .fy-note { display: none; }
+  .fy-form { padding-bottom: 8px; }
+  .fy-panel.ai-open .fy-ai { flex: 1 1 auto; max-height: none; min-height: 0; border-bottom: 0; }
+  .fy-panel.ai-open .fy-log, .fy-panel.ai-open .fy-starters { display: none; }
+}
+/* touch: small print a little larger so it reads on a phone */
+@media (pointer: coarse) {
+  .fy-sub, .fy-hbtn, .fy-small, .fy-ai .fy-small, .fy-ai-status { font-size: 13px; }
+  .fy-starter, .fy-btn.fy-sm, .fy-chip, .fy-pack .fy-chip { font-size: 14px; }
+  .fy-sec > p, .fy-pack-name b { font-size: 14px; }
+  .fy-pack-name small { font-size: 12.5px; }
+  .fy-pill, .fy-tag, .fy-note { font-size: 12px; }
+}

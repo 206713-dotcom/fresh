@@ -1391,3 +1391,23 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
 @media (max-width: 630px) {
   .fresh-home .s58 { padding-top: calc(3.5rem + var(--sheet)); }
 }
+
+/* =========================================================
+   Phones: the small print reads at phone size (device audit, December 2026)
+   ========================================================= */
+@media (max-width: 640px) {
+  .fresh-home .card-tags span { font-size: .8125rem; }
+  .fresh-home .card .code { font-size: .8rem; }
+  .fresh-home .home-points-label small { font-size: .8125rem; }
+  .fresh-home .directory .count, .fresh-home .dir-search-label { font-size: .875rem; }
+  .fresh-home .beyond-kicker { font-size: .75rem; }
+  .fresh-home .beyond-stats span { font-size: .875rem; }
+  .fresh-home .beyond-courses small { font-size: .875rem; }
+  .fresh-home .beyond-courses em { font-size: .78rem; }
+  .fresh-home .s58-eyebrow, .fresh-home .s58-devs span { font-size: .75rem; }
+  .fresh-home .s58-stats { gap: 1rem 1.3rem; }
+  .fresh-home .s58-stats span { font-size: .75rem; letter-spacing: .06em; }
+  .fresh-home .s58-launch-text small { font-size: .8125rem; }
+  .fresh-home .footer-base { font-size: .875rem; }
+  .fresh-home .home-points-guide { min-height: 46px; }
+}

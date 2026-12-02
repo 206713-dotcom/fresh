@@ -420,6 +420,7 @@
     else vHub();
     $$('#tabs a').forEach(a => { const on = a.getAttribute('href') === '#' + st; a.classList.toggle('is-on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $$('.bar .tool[data-tool]').forEach(a => a.classList.toggle('is-on', a.dataset.tool === tool));
+    { const tb = $('#tabs'), on = tb && $('a.is-on', tb); if (on && tb.scrollWidth > tb.clientWidth + 1) tb.scrollLeft += on.getBoundingClientRect().left - tb.getBoundingClientRect().left - (tb.clientWidth - on.offsetWidth) / 2; }   // phones: the current course stays in view in the scrolling course tabs
     document.body.dataset.view = BY[h] ? 'lecture' : (!h || h === 'start') ? 'hub' : 'page';
     window.scrollTo(0, 0); try { view.focus({ preventScroll: true }); } catch (e) { }
   }

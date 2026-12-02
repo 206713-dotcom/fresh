@@ -440,3 +440,39 @@ html.rv-on body { overflow: hidden; }
 
 /* the page area takes focus after each route change (for screen readers); it never shows a ring */
 main#view:focus, main#view:focus-visible { outline: none; }
+
+/* ---------- phones and iPads: deliberate layouts per size (added last, so it wins over the width rules above) ---------- */
+@media screen and (pointer: coarse) {
+  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; }
+  .rail-box a, .lect-list a, .strip-toc a, .film-card, .ps-topic, .ps-set { min-height: 44px; }
+  .lab-ctl label { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+  .lab-ctl input[type=checkbox] { width: 22px; height: 22px; }
+  .icon-btn, .search-btn, .bx-points { min-height: 44px; min-width: 44px; }
+  .opts button { min-height: 48px; }
+}
+/* iPad portrait and small laptops: row 1 is the brand and the tools, row 2 the courses as one even, full-width switch */
+@media screen and (min-width: 761px) and (max-width: 1100px) {
+  .bar { row-gap: 0; padding-bottom: 8px; }
+  .tabs { order: 10; flex: 1 1 100%; margin: 2px 0 0; display: flex; overflow: visible; -webkit-mask: none; mask: none; }
+  .tabs a { flex: 1 1 0; justify-content: center; }
+  .tools { margin-left: 4px; }
+  .search { order: 12; }
+}
+@media screen and (min-width: 900px) and (max-width: 1100px) { .tool span { display: inline; } .tool { padding: 0 13px; } }
+/* phones */
+@media screen and (max-width: 760px) {
+  .lect-list a { grid-template-columns: 22px 40px minmax(0, 1fr); row-gap: 2px; padding: 8px 4px; }
+  .lect-list i { grid-column: 3; justify-self: start; margin-top: -2px; }
+  .lect-list b, .lect-list span { font-size: 15px; } .lect-list i { font-size: 13px; }
+  .lect-strip { gap: 6px; } .strip-bar { display: none; } .strip-pc { width: auto; }
+  /* type: nothing that carries meaning below 14 px */
+  .mx-help-pop dt code, .mx-help-pop p, .mx-help-pop dd, .notes p code, .notes li code, .q-top i, .q-meta i, .q-src, .lcard li, .lcard-foot span, .topic-main h2 small, .ps-topic small, .ps-set small, .ps-set span, .film-card small, .film-card i, .rail-box a small, .page h2 small { font-size: 14px; }
+  .topic-no span, .q-meta .qtag, .call .lbl, .wex > h3, .fold > summary span, .trk-bar small, .course-top span, .course-stats span, .kicker, .eyebrow { font-size: 13px; }
+  .film-cap { font-size: 16px; }
+}
+/* landscape phones: the film and the lab fit the short screen, with their controls */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+  .film { max-width: min(100%, calc((100svh - 150px) * 16 / 9)); margin-left: auto; margin-right: auto; }
+  .lab-plot { max-width: min(100%, calc((100svh - 120px) * 1.6)); }
+  .rv-card { max-height: calc(100svh - 16px); }
+}

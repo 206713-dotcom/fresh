@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="../gis-points.css?v=5">
+<link rel="stylesheet" href="../gis-points.css?v=6">
 <script src="../gis-points.js?v=9"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,19 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="study-tracks.css">
 <link rel="stylesheet" href="../fresh-subject-header.css?v=1">
+<style>
+/* phone and iPad touch sizes for this page (additive; look comes from style.css) */
+@media (pointer: coarse) {
+  .back, .fresh-subject-bar .fresh-subject-action, .track-secondary { display: inline-flex; align-items: center; min-height: 44px; }
+  .back { margin-block: 1rem .5rem; }
+  summary { display: flex; align-items: center; min-height: 44px; }
+  .contents li a, .contents > a, .footer a { display: inline-block; padding-block: .7rem; }
+}
+@media (max-width: 560px), (max-height: 500px) and (pointer: coarse) {
+  .eyebrow { font-size: .78rem; }
+  .card-link, .track-option .code, .contents > a, .footer a, .fresh-subject-bar .fresh-subject-action { font-size: .9rem; }
+}
+</style>
 </head>
 <body class="track-page">
   <a class="skip" href="#main">Skip to content</a>
