@@ -26,7 +26,7 @@
     return new Promise((ok, no) => {
       (waiting[id] = waiting[id] || []).push(ok);
       if (document.querySelector(`script[data-vl="${id}"]`)) return;
-      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 27}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
+      const s = document.createElement('script'); s.src = `js/vl/${id}.js?v=${window.VL_V || 28}`; s.dataset.vl = id; s.onerror = () => { s.remove(); no(new Error('missing')); }; document.head.appendChild(s);
     });
   }
   const words = s => String(s).split(/\s+/).filter(Boolean).length;
