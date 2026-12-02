@@ -13,7 +13,8 @@
  *
  * Engine:  @wllama/wllama (llama.cpp compiled to WebAssembly), the same engine Fresh Business uses. The model file,
  *          its download and the loaded engine are shared with the answer marker (js/ai-engine.js, js/fresh-ai-model.js).
- * Privacy: questions never leave the browser. Chats live in memory only. No names are asked for.
+ * Privacy: questions never leave the browser. This panel keeps its chat in memory only; asked through Freshly,
+ *          questions join Freshly's saved chat history in this browser. No names are asked for.
  */
 (function () {
   "use strict";
