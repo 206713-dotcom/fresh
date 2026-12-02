@@ -158,13 +158,25 @@
 .sh-svg .mz text { font-size: 15px; font-weight: 500; fill: var(--ink); }
 .sh-svg .org rect { fill: #f6f9e8; stroke: var(--hue); stroke-width: 1.5; } .sh-svg .org[data-k="1"] rect { fill: var(--fresh, #203e32); } .sh-svg .org[data-k="1"] text { fill: #e4eeb2; }
 .sh-svg .org text { font-size: 13px; font-weight: 500; fill: var(--ink); }
-@media (max-width: 600px) {
-  .sh-svg .org text { font-size: 15px; }
-  .sh-svg .org-cap { font-size: 14px; }
-}
 .sh-svg .org-l { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1s .2s ease forwards; }
 .sh-svg .org-chain { stroke: var(--hue); stroke-width: 2.5; fill: none; marker-end: none; stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawOn 1.2s .5s ease forwards; }
-.sh-svg .org-span { stroke: var(--t-sand); stroke-width: 2; } .sh-svg .org-cap { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+.sh-svg .org-span { stroke: var(--t-sand); stroke-width: 2; }
+.sh-svg .org-cap { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
+@media (max-width: 600px) {
+  .sh-svg .org text,
+  .sh-svg g.org text { font-size: 15px; }
+  .sh-svg .org-cap,
+  .sh-svg text.org-cap { font-size: 14px; }
+  /* Org chart & Maslow chart: allow horizontal scroll on phones so text stays readable at viewBox scale */
+  .sheet-v:has(.org-chart),
+  .sheet-v:has(.maslow-chart) { min-width: 560px; overflow-x: auto; }
+  .org-chart { min-width: 560px; }
+  .maslow-chart { min-width: 520px; }
+  /* Fallback for browsers without :has() */
+  @supports not selector(:has(.org-chart)) {
+    .sheet-v.wide { min-width: 560px; overflow-x: auto; }
+  }
+}
 @keyframes drawOn { to { stroke-dashoffset: 0; } }
 .sh-points { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .sh-point { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
