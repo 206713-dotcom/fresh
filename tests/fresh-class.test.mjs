@@ -50,6 +50,9 @@ for (const f of files) test('pack ' + f, () => {
     assert.ok([q.a, ...q.w].every((s) => s.length <= 140), 'options short enough for buttons: ' + where);
   }
   assert.ok(new Set(p.questions.map((q) => q.t)).size >= 4, 'at least 4 topics');
+  const mix = p.questions.filter((q) => q.mix);
+  assert.ok(p.questions.every((q) => q.mix === undefined || q.mix === 1), 'mix is 1 or absent');
+  assert.ok(mix.length >= 20, 'at least 20 common mix-up questions, has ' + mix.length);
   assert.ok(p.activities.length >= 2, 'at least 2 activities');
   for (const a of p.activities) {
     assert.ok(a.title && a.prompt);
