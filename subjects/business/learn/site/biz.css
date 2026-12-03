@@ -409,14 +409,19 @@
   .dx-why { padding-left: 36px; font-size: 12.5px; }
 }
 
-/* Room under the last card for the fixed Freshly mascot and GIS Points pill. */
-.start, #homeMore, #view { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+/* Room under the last card for the fixed Freshly mascot and GIS Points pill.
+   One clearance value drives every Business scroll container so a new route
+   cannot forget it; phones raise it for the taller stack of fixed controls
+   (Class button stacked over the GIS Points pill). */
+:root { --float-clearance: calc(96px + env(safe-area-inset-bottom, 0px)); }
+.start, #homeMore, #view { padding-bottom: var(--float-clearance); }
 
 /* Phones: the mascot and the GIS Points pill are smaller, the page keeps room
    for both, and Freshly tucks away while you read down the page (html.fresh-tuck
    is set by freshly.js; the mascot lives in a shadow root, so it is scaled from
    the host element and hidden from the host's own class). */
 @media (max-width: 600px) {
+  :root { --float-clearance: calc(124px + env(safe-area-inset-bottom, 0px)); }
   #freshly-root { zoom: .82; }
   .gisp-floating.gisp-button {
     font-size: .72rem;
@@ -425,7 +430,11 @@
     bottom: max(.5rem, env(safe-area-inset-bottom));
     right: max(.5rem, env(safe-area-inset-right));
   }
-  .start, #homeMore, #view { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+  /* The footer is appended to <body> after #view, so its own bottom padding
+     is what lifts "Progress on this device" and "Report a problem" clear of
+     the fixed buttons. The ID beats chrome.js's injected .biz-chrome-footer
+     padding shorthand. */
+  #biz-chrome-footer { padding-bottom: var(--float-clearance); }
   html.fresh-tuck #freshly-root { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
 }
 

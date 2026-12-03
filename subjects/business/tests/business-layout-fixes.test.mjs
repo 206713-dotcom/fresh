@@ -80,10 +80,16 @@ test('phone-width model canvases keep their labels apart', () => {
   assert.match(models, /\['Intro', 'Growth', 'Maturity', 'Decline'\]/, 'life-cycle stages shorten on phones');
 });
 
-test('page content clears the fixed floating widgets', () => {
+test('page content and footer clear the fixed floating widgets', () => {
   const css = read('learn/site/biz.css');
-  assert.match(css, /\.start, #homeMore, #view \{ padding-bottom: calc\(96px \+ env\(safe-area-inset-bottom, 0px\)\); \}/,
+  assert.match(css, /:root \{ --float-clearance: calc\(96px \+ env\(safe-area-inset-bottom, 0px\)\); \}/,
+    'one clearance variable drives the desktop spacing');
+  assert.match(css, /\.start, #homeMore, #view \{ padding-bottom: var\(--float-clearance\); \}/,
     'every Business scroll container reserves space below the last card');
+  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?:root \{ --float-clearance: calc\(124px \+ env\(safe-area-inset-bottom, 0px\)\); \}/,
+    'phones raise the clearance for the stacked Class button and GIS pill');
+  assert.match(css, /@media \(max-width: 600px\) \{[\s\S]*?#biz-chrome-footer \{ padding-bottom: var\(--float-clearance\); \}/,
+    'the footer lifts its links clear of the fixed buttons instead of relying on #view padding');
 });
 
 test('lesson sheet cards contain wide SVGs without page-level horizontal scroll', () => {
