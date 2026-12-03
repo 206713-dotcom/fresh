@@ -22,10 +22,19 @@
 <link rel="stylesheet" href="site/tools.css?v=paper-source-1">
 <link rel="stylesheet" href="site/lesson-models.css?v=1">
 <link rel="stylesheet" href="site/lesson-video.css?v=cue-visuals-1">
+<link rel="stylesheet" href="../ecbiz-intro.css?v=1">
+<script>
+/* The entrance film plays when you open Economics from Fresh (#enter), or on the first visit of a session with no address. */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('economics.intro'); } catch (e) {}
+  if (/[?&]introT=/.test(location.search) || (!still && (h === 'enter' || (!h && !seen)))) document.documentElement.classList.add('eb-intro'); })();
+</script>
+<script defer src="../ecbiz-intro.js?v=1" data-subject="economics"></script>
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="site/theme.css?v=press-1">
 </head>
 <body>
+<div id="ebIntro" aria-hidden="true"><div id="ebIntroSky"></div><canvas id="ebIntroGL"></canvas><p id="ebIntroCap"><b></b><span></span></p><button type="button" id="ebIntroSkip" tabindex="-1">Skip</button></div>
 
 <header class="bar course-bar" id="bar" hidden>
   <div class="course-brand">
