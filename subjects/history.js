@@ -1,11 +1,11 @@
-import { expandHistoryRecall } from './history-recall-expansion.js';
+import { expandHistoryRecall } from './history-recall-expansion.js?v=section-filters';
 import { paperFourModels } from './history-paper-four-models.js';
 import { skillMarking } from './history-skills-marking.js';
 import { core, depths, prescribed } from './history-content.js';
 import { modelAnswers, questions } from './history-practice.js';
 import { markHistory } from './history-marker.js?v=history-rubrics';
 import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
-import { recallQuestions, studyTopics } from './history-study.js?v=2027';
+import { recallQuestions, studyTopics } from './history-study.js?v=section-filters';
 import { paperOneMocks, paperTwoMocks, paperFourMocks } from './history-mocks.js?v=2027';
 import { courseworkSyllabus, overviewPrompts } from './history-coursework.js';
 import { renderMockExams } from './history-mock-view.js?v=history-rubrics';
@@ -24,6 +24,7 @@ const form = byId('history-form');
 const search = byId('history-search');
 const topicScope = byId('history-topic-scope');
 const practiceLinks = [...document.querySelectorAll('.history-practice-nav a')];
+const studyTopicRoutes = new Map();
 const topicGroups = [
   ['a', 'Core option A', core.A],
   ['b', 'Core option B', core.B],
@@ -80,6 +81,72 @@ function groupedTopicSelector(label, selected, first = []) {
   const groups = topicGroups.map(([, name, topics]) => [name, topics.filter(([id]) => courseIds.has(id))]);
   const other = allTopics.filter(([id]) => !courseIds.has(id));
   return topicSelector(first, label, selected, [...groups, ['Other syllabus topics', other]]);
+}
+
+function studyTopicControls(tool, label, selected, includeAll = false) {
+  const scopeKey = tool + 'Scope';
+  const initialScope = state[scopeKey] || (Object.hasOwn(topicTitles, selected) && !courseTopics().some(([id]) => id === selected) ? 'all' : 'course');
+  const { field: scopeField, select: scope } = topicSelector([
+    ['course', 'My course'], ['all', 'All syllabus topics'],
+    ...topicGroups.map(([id, name]) => [id, name])
+  ], 'Course section', initialScope);
+  const { field, select } = topicSelector([], label);
+  select.id = 'history-' + tool + '-topic';
+  scope.id = 'history-' + tool + '-scope';
+
+  function availableTopics() {
+    if (scope.value === 'course') return courseTopics();
+    if (scope.value === 'all') return allTopics;
+    return topicGroups.find(([id]) => id === scope.value)[2];
+  }
+
+  function loadTopics(preferred) {
+    const topics = availableTopics();
+    select.replaceChildren();
+    if (includeAll) {
+      const allLabel = { course: 'All course topics', all: 'All syllabus topics' }[scope.value] ?? 'All topics in this section';
+      addOptions(select, [['all', allLabel]]);
+    }
+    addOptions(select, topics);
+    if ([...select.options].some(({ value }) => value === preferred)) select.value = preferred;
+    random.disabled = topics.length < 2 && select.value !== 'all';
+  }
+
+  const random = action('Randomise topic', () => {
+    const topics = availableTopics();
+    const current = topics.findIndex(([id]) => id === select.value);
+    select.value = topics[randomOther(topics.length, current)][0];
+    select.dispatchEvent(new Event('change'));
+  });
+
+  select.addEventListener('change', () => {
+    random.disabled = availableTopics().length < 2 && select.value !== 'all';
+  });
+  scope.addEventListener('change', () => {
+    state[scopeKey] = scope.value;
+    loadTopics(select.value);
+    select.dispatchEvent(new Event('change'));
+  });
+  studyTopicRoutes.set(select.id, (topic) => {
+    if (![...select.options].some(({ value }) => value === topic)) {
+      scope.value = 'all';
+      state[scopeKey] = scope.value;
+      loadTopics(topic);
+      select.dispatchEvent(new Event('change'));
+    } else if (select.value !== topic) {
+      select.value = topic;
+      select.dispatchEvent(new Event('change'));
+    }
+  });
+  loadTopics(selected);
+  return { field, select, scopeField, availableTopics, random };
+}
+
+function loadStudySections(select, topic, savedSection) {
+  select.replaceChildren();
+  addOptions(select, [['all', 'All sections'], ...(studyTopics[topic] || []).map(({ title }, index) => [String(index), title])]);
+  select.value = [...select.options].some(({ value }) => value === savedSection) ? savedSection : 'all';
+  select.disabled = select.options.length < 2;
 }
 
 function matchingText(value) {
@@ -521,12 +588,13 @@ function renderSkillMarking() {
 }
 
 function renderFlashcards() {
-  const { field, select } = groupedTopicSelector('Flashcard topic', state.flashcardTopic);
-  select.id = 'history-flashcard-topic';
+  const { field, select, scopeField, random: randomTopic } =
+    studyTopicControls('flashcard', 'Flashcard topic', state.flashcardTopic);
   const { field: sectionField, select: sectionSelect } = topicSelector([], 'Section');
+  sectionSelect.setAttribute('aria-label', 'Section');
   const { field: jumpField, select: jumpSelect } = topicSelector([], 'Jump to a card');
   const filters = element('div', '', 'history-study-filters');
-  filters.append(field, sectionField);
+  filters.append(scopeField, field, sectionField, randomTopic);
   const panel = element('section', '', 'history-card history-study-panel history-flashcard-panel');
   const deckHeader = element('div', '', 'history-flashcard-deck-header');
   const position = element('p');
@@ -627,9 +695,7 @@ function renderFlashcards() {
 
   function loadDeck() {
     state.flashcardTopic = select.value;
-    sectionSelect.replaceChildren();
-    addOptions(sectionSelect, [['all', 'All sections'], ...studyTopics[select.value].map(({ title }, index) => [String(index), title])]);
-    sectionSelect.value = progress().section;
+    loadStudySections(sectionSelect, select.value, progress().section);
     loadSection();
     related.replaceChildren(toolLinks(select.value, 'flashcards'));
   }
@@ -651,12 +717,14 @@ function renderFlashcards() {
 
 function renderQuiz() {
   const output = byId('history-quiz-list');
-  const topics = courseTopics();
-  const { field, select } = groupedTopicSelector('Quiz topic', state.quizTopic, [['all', 'All course topics']]);
-  select.id = 'history-quiz-topic';
+  const { field, select, scopeField, random: randomTopic, availableTopics } =
+    studyTopicControls('quiz', 'Quiz topic', state.quizTopic, true);
+  const { field: sectionField, select: sectionSelect } = topicSelector([], 'Section');
+  sectionSelect.setAttribute('aria-label', 'Section');
+  const savedSections = state.quizSections ??= {};
   const { field: setField, select: setSelect } = topicSelector([], 'Question set');
   const controls = element('div', '', 'history-study-filters');
-  controls.append(field, setField);
+  controls.append(scopeField, field, sectionField, setField, randomTopic);
   const body = element('div');
   const related = element('div', '', 'history-study-related');
   output.replaceChildren(controls, related, body);
@@ -758,8 +826,10 @@ function renderQuiz() {
 
   function updateTopic() {
     state.quizTopic = select.value;
-    const included = new Set(select.value === 'all' ? topics.map(([id]) => id) : [select.value]);
-    bank = allQuestions.filter(([id]) => included.has(id));
+    const included = new Set(select.value === 'all' ? availableTopics().map(([id]) => id) : [select.value]);
+    const section = sectionSelect.value;
+    bank = allQuestions.filter(([id, , , , , sectionIndex]) =>
+      included.has(id) && (section === 'all' || sectionIndex === Number(section)));
     randomOrder = undefined;
     random.disabled = bank.length < 2;
     setSelect.replaceChildren();
@@ -772,13 +842,23 @@ function renderQuiz() {
     renderSet();
   }
 
-  select.addEventListener('change', () => {
+  function loadTopic() {
+    loadStudySections(sectionSelect, select.value, savedSections[select.value]);
     updateTopic();
+  }
+
+  select.addEventListener('change', () => {
+    loadTopic();
     rememberToolTopic('history-quiz', select.value);
     save();
   });
+  sectionSelect.addEventListener('change', () => {
+    savedSections[select.value] = sectionSelect.value;
+    updateTopic();
+    save();
+  });
   setSelect.addEventListener('change', renderSet);
-  updateTopic();
+  loadTopic();
 }
 
 function practiceCard(id, title, description) {
@@ -1113,7 +1193,9 @@ function navigate() {
   };
   if (Object.hasOwn(selectors, id) && Object.hasOwn(topicTitles, detail)) {
     const select = byId(selectors[id]);
-    if (select.value !== detail) {
+    const openStudyTopic = studyTopicRoutes.get(select.id);
+    if (openStudyTopic) openStudyTopic(detail);
+    else if (select.value !== detail) {
       select.value = detail;
       select.dispatchEvent(new Event('change'));
     }

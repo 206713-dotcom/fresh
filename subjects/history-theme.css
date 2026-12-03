@@ -86,7 +86,6 @@
 .history-gallery .gallery-paper-links a:hover { background: #1c1611; }
 .history-gallery h2 > .gallery-icon { border-color: rgba(226, 184, 107, .4); }
 .history-gallery .history-topic-intro { border-color: #6b5a45; background: linear-gradient(118deg, #2a2019, #1a1512 70%); box-shadow: var(--gallery-lift); }
-.history-gallery .history-topic-intro .history-search input { background: #110d0a; }
 .history-gallery .history-review-panel { border-color: #7a5a4c; box-shadow: var(--gallery-lift); }
 .history-gallery #history-progress { border-color: #7a5a4c; background: rgba(18, 14, 11, .5); }
 .history-gallery #history-practice .history-card { border-top-color: #c9a36a; }
@@ -130,17 +129,13 @@
   .history-gallery .gallery-exhibit small { letter-spacing: .08em; }
 }
 
-/* A paper surface gives handwritten-length answers a clear reading contrast. */
-.history-gallery .history-writing textarea {
-  color-scheme: light;
-  background: #fff7e6;
-  color: #261a11;
-  caret-color: #261a11;
+.history-gallery :is(select, input, textarea):focus-visible {
+  outline: 2px solid #634622;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px #fff7e6;
 }
-.history-gallery .history-writing textarea::placeholder { color: #685746; }
-.history-gallery .history-writing textarea:focus-visible {
-  outline: 3px solid var(--gallery-action);
-  outline-offset: 2px;
+.history-gallery :is(.history-notes-card, .history-skill-exercise) {
+  --gallery-muted: #62523e;
 }
 .history-flashcard-controls { flex-wrap: wrap; }
 .history-skill-scheme { margin-block: 1rem; }

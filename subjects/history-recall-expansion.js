@@ -4,7 +4,7 @@ export function expandHistoryRecall(topics) {
   const quizzes = [];
   for (const [topic, sections] of Object.entries(topics)) {
     const topicFacts = sections.flatMap(({ facts }) => facts);
-    flashcards[topic] = sections.map(({ facts, title }) => facts.flatMap((fact) => {
+    flashcards[topic] = sections.map(({ facts, title }, sectionIndex) => facts.flatMap((fact) => {
       const neighbours = [];
       const offset = topicFacts.indexOf(fact);
       for (let distance = 1; distance < topicFacts.length && neighbours.length < 3; distance++) {
@@ -40,7 +40,7 @@ export function expandHistoryRecall(topics) {
         const correct = (offset + variant) % 4;
         const options = [...distractors];
         options.splice(correct, 0, answer);
-        quizzes.push([topic, prompt, options, correct, explanation]);
+        quizzes.push([topic, prompt, options, correct, explanation, sectionIndex]);
         // A flashcard needs a complete cue even when it has no answer choices.
         const cardPrompt = variant === 5 ? `Correct this mismatched note: ${matchPair(fact, b)}` : prompt;
         return { prompt: cardPrompt, answer: variant === 5 ? fact.answer : answer, explanation };
