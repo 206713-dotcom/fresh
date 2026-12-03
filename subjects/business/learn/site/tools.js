@@ -141,6 +141,11 @@
     ['themes', 'Theme shop', 'Five site themes; unlock with GIS Points.', 'Play and focus'],
     ['avatar', 'Avatar studio', 'Dress your scholar with unlocked cosmetics.', 'Play and focus'],
   ];
+  /* The "Take the tour" card for the Tools page. It is deliberately not in
+     `list`: that array drives the tool-page chip row, whose order and count
+     are pinned by tests/tools-nav.test.mjs. tour.js appends this card to the
+     Tools page's "Also here" row instead, in the same .toolcard style. */
+  const TOUR = { name: 'tour', title: 'Take the tour', description: 'A quick, skippable look at where everything lives.' };
   const CHIP = { progress: 'Progress', checklist: 'Checklist', review: 'Review', achievements: 'Achievements', mocks: 'Mock exams', marker: 'Local AI', papers: 'Past papers', quiz: 'Challenge', drill: 'Drill', compare: 'Compare', sheets: 'Sheets', formulas: 'Formulas', boss: 'Boss battle', focus: 'Study space', themes: 'Themes', avatar: 'Avatar' };
   const ALIAS = { 'ai-marker': 'marker', archive: 'papers', 'chapter-sheets': 'sheets', 'boss-battle': 'boss', 'study-space': 'focus', dashboard: 'progress', mistakes: 'review', 'avatar-studio': 'avatar' };
   const info = name => list.find(t => t[0] === name);
@@ -260,6 +265,66 @@
     const ev = U.filter(u => u.pct != null); let hi = null, lo = null; ev.forEach(u => { if (!hi || u.pct > hi.pct) hi = u; if (!lo || u.pct < lo.pct) lo = u; });
     return `<h3 class="bt-h3">Unit strength</h3><p class="hm-note">Based on your marked answers, checklist ratings and quiz results, in syllabus order.${ev.length >= 2 ? ` Needs work: Unit ${lo.unit} ${esc(lo.title)}. Strongest: Unit ${hi.unit} ${esc(hi.title)}.` : ''}</p><div class="bt-units">${U.map(u => `<a class="bt-unit" href="#s${u.unit}" style="${secHue(u.unit)}"><span class="bt-unit-n">${u.unit}</span><span class="bt-unit-m"><b>${esc(u.title)}${ev.length >= 2 && u === hi ? ' <i class="bt-pill">Strongest unit</i>' : ''}</b><span class="meter"><i style="--v:${u.pct || 0}%"></i></span><small>${u.pct == null ? 'No data yet · 0 attempts' : plural(u.attempts, 'attempt') + ' · ' + u.label}</small></span><b class="bt-unit-p">${u.pct == null ? '—' : u.pct + '%'}</b></a>`).join('')}</div>`;
   }
+  /* Ranked weakest topics (item 11). Two merged sources:
+     - syllabus points rated Hard or Moderate in the checklist (the page's own
+       per-topic evidence; unrated points are never listed);
+     - practice accuracy per unit, from the records the unit buckets use.
+     Order: rated-hard points, then rated-moderate points, then units by
+     ascending accuracy; ties by fewer attempts, then name. Read-only. */
+  const WEAK_CAP = 8;
+  const WEAK_RANK = { hard: 0, moderate: 1 };
+  function weakTopics(recs, syl, rv) {
+    const by = {}, seen = {};
+    (Array.isArray(syl) ? syl : []).forEach(p => {
+      if (!isObj(p) || p.id == null) return;
+      const rating = String((rv || {})[p.id] || '').toLowerCase();
+      if (!has(WEAK_RANK, rating)) return;
+      const section = unitOf(p.sectionCode) || unitFromId(p.id);
+      by['p:' + p.id] = {
+        kind: 'point', rank: WEAK_RANK[rating], rating: rating,
+        name: String(p.text || p.subtopicTitle || p.id),
+        section: section, subtopic: String(p.subtopicCode || ''),
+        unit: section, attempts: 0, pct: null
+      };
+    });
+    (Array.isArray(recs) ? recs : []).forEach(r => {
+      if (!isObj(r) || !(num(r.maxMarks) > 0)) return;
+      const k0 = (r.id || r.questionId || '') + '|' + (r.timestamp || '') + '|' + r.totalScore + '|' + r.maxMarks;
+      if (seen[k0]) return; seen[k0] = 1;
+      const unit = unitOf(r.unit) || unitFromId(r.questionId || r.id);
+      if (!unit || !SECTION_NAMES[unit]) return;
+      const k = 'u' + unit;
+      const b = by[k] || (by[k] = { kind: 'unit', rank: 2, unit: unit, name: SECTION_NAMES[unit], score: 0, max: 0, attempts: 0 });
+      b.score += num(r.totalScore); b.max += num(r.maxMarks); b.attempts++;
+    });
+    return Object.keys(by).map(k => {
+      const b = by[k];
+      if (b.kind === 'unit') { b.pct = Math.max(0, Math.min(100, Math.round(b.score / b.max * 100))); delete b.score; delete b.max; }
+      return b;
+    }).sort((a, b) => {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      if (a.kind === 'unit' && a.pct !== b.pct) return a.pct - b.pct;
+      if (a.attempts !== b.attempts) return a.attempts - b.attempts;
+      return a.name < b.name ? -1 : (a.name > b.name ? 1 : 0);
+    });
+  }
+  function weakSection(recs, showAll, syl, rv) {
+    const topics = weakTopics(recs, syl, rv);
+    const head = '<h2>Weakest topics first</h2><p class="hm-note">Rated-hard syllabus points first, then rated-moderate points, then units by lowest accuracy. Unrated points are not listed.</p>';
+    if (!topics.length) {
+      return `<section class="bt-sec panel bt-pad biz-weak" id="pg-weak">${head}<div class="bt-empty"><p>This list appears after you rate a few syllabus points or answer some practice questions — it ranks the topics you find hardest.</p><a class="btn small" href="#tool/checklist">Rate syllabus points</a> <a class="btn small" href="#practice">Start practising</a></div></section>`;
+    }
+    const rows = showAll ? topics : topics.slice(0, WEAK_CAP);
+    const list = rows.map((t, i) => {
+      if (t.kind === 'point') {
+        const dest = t.section ? '#tool/checklist/' + t.section : '#tool/checklist';
+        return `<div class="bt-hist-row"><div><b title="${esc(t.name)}">${i + 1}. ${esc(t.name)}</b><small>Rated ${esc(t.rating)} · Section ${esc(t.section || '—')}${t.subtopic ? ' · ' + esc(t.subtopic) : ''}</small></div><span>${t.rating === 'hard' ? 'Hard' : 'Moderate'}</span><a class="chip" href="${dest}" title="Open the checklist at this point's section, where it has its own recall quiz">Practise this topic</a></div>`;
+      }
+      return `<div class="bt-hist-row"><div><b>${i + 1}. ${esc(t.name)}</b><small>Unit ${t.unit} · ${plural(t.attempts, 'attempt')}</small></div><span>${t.pct}%</span><a class="chip" href="#practice" data-bt-unit="${t.unit}">Practise this topic</a></div>`;
+    }).join('');
+    const more = topics.length > WEAK_CAP ? `<button type="button" class="chip" data-bt="weak">${showAll ? 'Show fewer' : 'Show all ' + topics.length + ' topics'}</button>` : '';
+    return `<section class="bt-sec panel bt-pad biz-weak" id="pg-weak">${head}<div class="bt-hist biz-weak-list">${list}</div>${more}</section>`;
+  }
   function buildCsv(data, syl, lessons) {
     const rows = [['Subject', 'Activity', 'Item', 'Status', 'Answer', 'Details', 'Updated at'], ['Fresh', 'GIS Points', 'Balance', String(balance()), '', '', ''], ['Business Studies', 'Quick Quiz', 'MCQs completed', S.raw('ecbiz_mcq_completed') || '0', '', '', ''], ['Business Studies', 'Quick Quiz', 'MCQs correct', mcqAnsweredLine(), '', '', '']];
     data.records.forEach(rec => rows.push(['Business Studies', rec.source === 'site' ? 'Exam practice (study site)' : 'Exam practice', rec.questionId || rec.questionTitle, rec.totalScore + '/' + rec.maxMarks, rec.studentAnswer, rec.questionTitle + '\n' + JSON.stringify(rec.fullResult || {}), rec.timestamp]));
@@ -279,7 +344,7 @@
   }
   PAGES.progress = ({ body }) => {
     const csvData = Promise.all([getJSON('syllabus-static.json').catch(() => []), getJSON('lessons.json').catch(() => [])]);
-    let open = -1;
+    let open = -1, weakAll = false, sylPoints = null;
     function draw() {
       const data = collectData(), recs = data.records, graded = recs.filter(r => r.maxMarks > 0);
       let earned = 0, max = 0; graded.forEach(r => { earned += r.totalScore; max += r.maxMarks; });
@@ -307,6 +372,7 @@
           ${stat('Focus sessions', site.focus, 'completed in the study space', '<a href="#tool/focus">Study space →</a>')}
         </div></section>
         <section class="bt-sec panel bt-pad" id="pg-skills"><h2>Skills breakdown</h2><div class="bt-ao">${AO_META.map(m => { const t = aoT[m.key], p = t.max ? Math.round(t.score / t.max * 100) : 0; return `<div class="bt-ao-card"><div><b>AO${m.key.slice(2)} ${m.name}</b><span>${p}%</span></div><span class="meter"><i style="--v:${p}%"></i></span><small>${t.score} / ${t.max} marks (${m.desc})</small></div>`; }).join('')}</div>${recs.some(r => r.source === 'site') ? '<p class="hm-note">Answers marked in the study site’s Practice count towards your marks and grade; their skills breakdown is shown with each result there.</p>' : ''}${unitStrength(recs.filter(r => r.source === 'site'))}</section>
+        ${weakSection(recs, weakAll, sylPoints, S.obj(RATINGS_KEY))}
         <section class="bt-sec panel bt-pad" id="pg-hist"><h2>Saved answers and feedback</h2>
           ${!recs.length && !data.drafts.length ? `<div class="bt-empty"><p>No questions answered yet.</p><a class="btn small" href="#practice">Start your first question ${ARROW}</a></div>` : `<div class="bt-recs">${recs.map((r, i) => recHtml(r, i, open === i)).join('')}</div>`}
           ${data.drafts.length ? `<h3 class="bt-h3">Unmarked answer drafts</h3><div class="bt-recs">${data.drafts.map(d => `<details class="bt-rec"><summary><b>${esc(d.title)}</b><span>in progress</span></summary><p class="bt-answer">${esc(d.text)}</p><small class="bt-muted">Stored under ${esc(d.key)}</small></details>`).join('')}</div>` : ''}
@@ -324,9 +390,16 @@
       const to = e.target.closest('[data-bt-to]'); if (to) { e.preventDefault(); const t = document.getElementById(to.dataset.btTo); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const b = e.target.closest('[data-bt]'); if (!b) return; const a = b.dataset.bt;
       if (a === 'rec') { const i = +b.dataset.i; open = open === i ? -1 : i; const y = scrollY; draw(); scrollTo(0, y); }
+      else if (a === 'weak') { weakAll = !weakAll; const y = scrollY; draw(); scrollTo(0, y); }
       else if (a === 'csv') { const err = body.querySelector('.bt-err'); csvData.then(([syl, lessons]) => { const ls = []; (Array.isArray(lessons) ? lessons : Object.values(lessons || {})).forEach(s => (s && s.lessons || []).forEach(l => ls.push({ id: String(l.id), title: String(l.title || '') }))); try { download('fresh-business-studies-progress-' + todayUTC() + '.csv', buildCsv(body._data, syl, ls)); err.hidden = true; } catch (x) { err.textContent = 'This browser could not export your progress. Check whether site storage and downloads are available.'; err.hidden = false; } }); }
       else if (a === 'clear') { if (!confirm('Clear your saved exam answers and feedback from this browser? Checklist ratings, the study site’s Practice answers and everything else stay.')) return; body._data.submissionKeys.forEach(k => { try { if (k === 'ecbiz_submissions') localStorage.setItem(k, '[]'); else localStorage.removeItem(k); } catch (x) { } }); open = -1; draw(); }
     });
+    /* The weakest-topics block needs the syllabus point titles; reuse the
+       syllabus request the CSV export already makes, then redraw once. */
+    csvData.then(([syl]) => {
+      sylPoints = Array.isArray(syl) ? syl : [];
+      if (body.isConnected) draw();
+    }).catch(() => { });
     draw();
   };
 
@@ -1289,5 +1362,5 @@
     draw();
   };
 
-  window.BizTools = { list, render, nav: { crumbs, jump, navHtml } };
+  window.BizTools = { list, render, nav: { crumbs, jump, navHtml }, tour: TOUR };
 })();

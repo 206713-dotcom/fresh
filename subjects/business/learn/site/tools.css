@@ -429,3 +429,42 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
 
 /* Ensure exam mode doesn't hide the shared nav when it's a sibling of .bt-page */
 html.bt-exam-on .bt-page-nav { display: block !important; }
+
+/* ---------- item 10: contextual "Report a problem" dialog ---------- */
+.biz-report-ov { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 18px; background: rgba(19, 44, 39, .45); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+body.biz-report-open { overflow: hidden; }
+.biz-report { width: min(560px, calc(100vw - 24px)); max-height: calc(100vh - 36px); overflow: auto; padding: 20px 22px; border-radius: var(--r-l, 18px); background: var(--paper, #fffefa); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 24px 80px rgba(19, 44, 39, .35); display: grid; gap: 14px; }
+.biz-report:focus { outline: none; }
+.biz-report-head { position: relative; display: grid; gap: 2px; padding-right: 34px; }
+.biz-report-head h2 { font: 400 24px/1.15 var(--display); color: var(--ink); margin: 0; }
+.biz-report-x { position: absolute; top: -6px; right: -6px; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--ink-2); font: 400 20px/1 var(--display); cursor: pointer; }
+.biz-report-x:hover { color: var(--ink); border-color: var(--ink-3); }
+.biz-report-desc { font: 400 14px/1.5 var(--body); color: var(--ink-2); margin: 0; }
+.biz-report-where { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 12px; padding: 12px 14px; border-radius: var(--r-s, 12px); background: var(--tint, rgba(19, 44, 39, .04)); border: 1px solid var(--line-2, rgba(19, 44, 39, .08)); }
+.biz-report-where label, .biz-report-what, .biz-report-preview { display: grid; gap: 5px; font: 500 12px/1.3 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.biz-report-url { grid-column: 1 / -1; }
+.biz-report-where input { height: 36px; width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font: 400 14px var(--display); letter-spacing: 0; text-transform: none; }
+.biz-report-what span { font: 400 13px/1.4 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink-3); }
+.biz-report-what textarea, .biz-report-preview textarea { width: 100%; resize: vertical; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 400 15px/1.5 var(--body); letter-spacing: 0; text-transform: none; }
+.biz-report-what textarea:focus, .biz-report-preview textarea:focus, .biz-report-where input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); border-color: transparent; }
+.biz-report-preview[hidden] { display: none; }
+.biz-report-status { margin: 0; min-height: 1.2em; font: 400 13.5px/1.45 var(--body); color: var(--accent); }
+.biz-report-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }
+@media (max-width: 520px) {
+  .biz-report-ov { padding: 10px; }
+  .biz-report { padding: 16px; gap: 12px; }
+  .biz-report-where { grid-template-columns: minmax(0, 1fr); }
+  .biz-report-head h2 { font-size: 21px; }
+  .biz-report-actions { flex-direction: column-reverse; align-items: stretch; }
+  .biz-report-actions .btn, .biz-report-actions .chip { width: 100%; justify-content: center; text-align: center; }
+}
+
+/* ---------- item 11: ranked weak topics on My progress ---------- */
+.biz-weak .bt-hist-row { grid-template-columns: minmax(0, 1fr) auto auto; }
+.biz-weak .bt-hist-row > .chip { justify-self: end; white-space: nowrap; }
+@media (max-width: 720px) {
+  .biz-weak .bt-hist-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .biz-weak .bt-hist-row > span { grid-column: 2; grid-row: 1; align-self: start; }
+  .biz-weak .bt-hist-row > .chip { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+}
+.biz-weak .bt-hist-row b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

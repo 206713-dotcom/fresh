@@ -104,6 +104,7 @@
        the existing feedback form (the same URL feedback-link.js injects). */
     var fb = (window.BizFeedbackLink && window.BizFeedbackLink.URL) || '';
     return '<p>EcBiz · IGCSE Business · ' +
+      '<a href="#info/about">About</a> · ' +
       '<a href="#tool/progress">Progress on this device</a> · ' +
       '<a href="../../../privacy.html">Privacy notice</a>' +
       (fb ? ' · <a href="' + esc(fb) + '" target="_blank" rel="noopener noreferrer" data-biz-report>Report a problem</a>' : '') +
