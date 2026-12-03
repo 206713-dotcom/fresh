@@ -1,4 +1,4 @@
-import { techniqueSet, techniqueSetSize, techniqueTotal } from './technique-bank.mjs';
+import { techniqueSet, techniqueSetCount, techniqueSetSize } from './technique-bank.mjs?v=expanded';
 
 export const techniqueTopics = [
   {title:'Comprehension and inference',task:'comprehension',questions:[
@@ -49,22 +49,21 @@ export function setupTechniqueQuiz({read,write}) {
   const previous = get('technique-prev');
   const next = get('technique-next');
   const passage = get('technique-passage');
-  const setCount = techniqueTotal / techniqueSetSize;
   let items;
-  set.replaceChildren(...Array.from({length:setCount},(_,i)=>new Option(String(i+1),i)));
   const bestKey = () => 'technique-best:' + select.value + (set.value === '0' ? '' : ':' + set.value);
   select.replaceChildren(...techniqueTopics.map(({title}, i)=>new Option(title,i)));
 
   function render() {
     const topic = techniqueTopics[Number(select.value)];
     get('quiz-to-practice').href = '?task='+encodeURIComponent(topic.task)+'#practice';
+    const setCount = techniqueSetCount(topic);
     const setIndex = Number(set.value);
     const exercise = techniqueSet(topic, setIndex);
     items = exercise.items;
     passage.textContent = exercise.context;
     passage.hidden = !exercise.context;
     const start = setIndex * techniqueSetSize + 1;
-    get('technique-position').textContent = 'Questions ' + start + '–' + (start + items.length - 1) + ' of ' + techniqueTotal;
+    get('technique-position').textContent = 'Questions ' + start + '–' + (start + items.length - 1) + ' of ' + setCount * techniqueSetSize;
     previous.disabled = setIndex === 0;
     next.disabled = setIndex === setCount - 1;
     questions.replaceChildren(...items.map(([question,choices],i)=>{
@@ -91,10 +90,13 @@ export function setupTechniqueQuiz({read,write}) {
     const best = read(bestKey());
     score.textContent = best === undefined ? '' : 'Best score: '+best+'/'+items.length+'.';
   }
-  select.addEventListener('change',()=>{
-    set.value = '0';
+  function showTopic() {
+    const count = techniqueSetCount(techniqueTopics[Number(select.value)]);
+    set.replaceChildren(...Array.from({length:count},(_,i)=>new Option(String(i+1),i)));
     render();
-  });
+  }
+
+  select.addEventListener('change', showTopic);
   set.addEventListener('change', render);
   previous.addEventListener('click', () => { set.value = Number(set.value) - 1; render(); });
   next.addEventListener('click', () => { set.value = Number(set.value) + 1; render(); });
@@ -119,5 +121,5 @@ export function setupTechniqueQuiz({read,write}) {
     write(key,String(best),null);
     score.textContent = correct+'/'+items.length+' correct. Best score: '+best+'/'+items.length+'.';
   });
-  render();
+  showTopic();
 }
