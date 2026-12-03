@@ -1,4 +1,4 @@
-/* Twistor — reading and problem surfaces, and the "Your universe" home (js/tw-cosmos.js). Loaded last.
+/* Twistor — reading and problem surfaces, and the film on the home page (js/tw-cosmos.js). Loaded last.
    What the research says, and what this file does with it:
    - Dark text on a light background is read more accurately than light on dark (the positive-polarity advantage:
      Piepenbrock, Mayr & Buchner 2014, proofreading), though the gap shrinks in dim rooms (Dobres et al. 2017). So the
@@ -19,20 +19,37 @@
      "prime" the mind; the problem pane differs from the notes to say "you are working now" (squared paper, cooler),
      and "not yet" is amber with words, not alarm red. */
 
-/* ---------- the home: your universe ---------- */
-.hh.tw-sky .hh-in { pointer-events: none; }
-.hh.tw-sky .hh-copy, .hh.tw-sky .hh-copy * { pointer-events: auto; }
-.hh.tw-sky canvas#hero-galaxy { touch-action: pan-y; }
-.hh.tw-sky .hh-cap { pointer-events: none; max-width: 26em; font-style: normal; font-family: var(--f-display, "Jost", system-ui, sans-serif); font-size: 13.5px; }
-.hh.tw-sky .hh-cap b { color: inherit; font-weight: 600; }
+/* ---------- the home: the start screen's film, made yours (js/tw-cosmos.js) ---------- */
+.hh.gx.tw-home-film { min-height: clamp(600px, 92vh, 920px); }
+.hh.tw-home-film .hh-in { pointer-events: none; }
+.hh.tw-home-film .hh-copy, .hh.tw-home-film .hh-copy * { pointer-events: auto; }
+.hh.tw-home-film .hh-cap { display: none; }
+.hh.tw-home-film canvas#hero-galaxy { touch-action: pan-y; }
+.hh-film { position: absolute; z-index: 2; right: clamp(52px, 5.4vw, 88px); bottom: clamp(76px, 11vh, 120px); width: min(520px, 40vw); text-align: right; pointer-events: none; }
+.hh-film .tw-film-eq { font-size: clamp(26px, 2.7vw, 46px); }
+.hh-film .tw-film-eq.long { font-size: clamp(15px, 1.25vw, 21px); }
+.hh-film .tw-film-line { font-size: clamp(15px, 1.15vw, 19px); }
+.tw-film-you { margin: 12px 0 0; font: 400 14px/1.45 var(--f-display, "Jost", system-ui, sans-serif); color: #ffe4bd; text-shadow: 0 1px 10px rgba(9, 11, 32, 0.95); opacity: 0; animation: tw-film-in 1.3s ease 1.7s forwards; }
+.tw-film-you a { color: #ffd59a; pointer-events: auto; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.hh-dots { z-index: 3; }
+.hh-dots button { position: relative; }
+.hh-dots button::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(rgba(255, 213, 154, 0.95) calc(var(--p, 0) * 1turn), rgba(205, 210, 255, 0.14) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.7px), #000 calc(100% - 1.2px));
+}
 .tw-sky-line { margin: 18px 0 0; font: 400 15.5px/1.55 var(--f-display, "Jost", system-ui, sans-serif); color: #b9c3dc; }
 .tw-sky-line b { color: #fff3e2; font-weight: 600; }
 .tw-sky-line i { font-style: normal; opacity: 0.5; }
-.tw-sky-line a, .tw-sky-new a { color: #ffd59a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tw-sky-line a { color: #ffd59a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .tw-sky-line .tw-fade { color: #c9b8ff; }
-.tw-sky-new { margin: 6px 0 0; font: 400 14.5px/1.5 var(--f-display, "Jost", system-ui, sans-serif); color: #d7dcf0; }
-.tw-sky-tip { position: absolute; z-index: 6; left: 0; top: 0; pointer-events: none; transform: translate(-50%, calc(-100% - 16px)); padding: 8px 12px; border-radius: 10px; background: rgba(10, 12, 34, 0.94); border: 1px solid rgba(170, 178, 255, 0.3); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); color: #f1f3ff; font: 500 13.5px/1.35 var(--f-display, "Jost", system-ui, sans-serif); white-space: nowrap; }
-.tw-sky-tip small { display: block; margin-top: 2px; font-weight: 400; font-size: 12px; color: #aab2d6; }
+@media (max-width: 860px) {
+  .hh-film { left: 16px; right: 16px; width: auto; bottom: 72px; text-align: center; }
+  .hh-film .tw-film-line, .hh-film .tw-film-who { display: none; }
+  .hh-film .tw-film-eq { font-size: clamp(22px, 6.4vw, 30px); }
+  .hh-film .tw-film-eq.long { display: none; }
+}
 
 /* ---------- the lit page: notes ---------- */
 /* in the dark theme the pane takes the light theme's colours, so every part of it (buttons, boxes, maths) follows */
