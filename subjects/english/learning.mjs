@@ -230,7 +230,7 @@ export function setupReadingLab(read, write) {
   showQuestions();
 }
 
-export function setupNotebook(read, write, taskId) {
+export function setupNotebook(read, write, currentTask) {
   const select = get('mistake-skill');
   const excerpt = get('mistake-excerpt');
   const next = get('mistake-next');
@@ -328,7 +328,7 @@ export function setupNotebook(read, write, taskId) {
       status.textContent = 'Enter an excerpt and a revision step.';
       return;
     }
-    records.unshift({ id:crypto.randomUUID(), skill:select.value, excerpt:excerpt.value.trim(), next:next.value.trim(), task:taskId, resolved:false });
+    records.unshift({ id:crypto.randomUUID(), skill:select.value, excerpt:excerpt.value.trim(), next:next.value.trim(), task:currentTask(), resolved:false });
     excerpt.value = '';
     next.value = '';
     updateExcerptButton();

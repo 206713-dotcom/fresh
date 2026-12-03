@@ -5,9 +5,9 @@ import { techniqueSections, techniqueQuestion, techniqueQuestionCount } from './
 const literatureQuizSections = {...literatureSections,...techniqueSections};
 export { literatureQuizSections as literatureSections, quizCount };
 
-export function wireSectionQuiz(root, course, initialSection) {
+export function wireSectionQuiz(root, course, initialSection, prefix = '') {
   const sections = course === 'literature' ? literatureQuizSections : languageSections;
-  const get = id => root.querySelector("#"+id);
+  const get = id => root.querySelector("#"+prefix+id);
   const sectionSelect = get('section');
   const number = get('question-number');
   const choices = get('choices');

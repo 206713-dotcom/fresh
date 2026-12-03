@@ -1,3 +1,5 @@
+import { techniqueSet, techniqueSetSize, techniqueTotal } from './technique-bank.mjs';
+
 export const techniqueTopics = [
   {title:'Comprehension and inference',task:'comprehension',questions:[
     ['A question asks why an event happened. What should you select first?', ['A detail that directly explains the cause','An interesting detail from later in the text','A phrase that repeats the event'],0,'Find the cause the question asks for. Retelling the event leaves the reason unstated.'],
@@ -43,15 +45,32 @@ export function setupTechniqueQuiz({read,write}) {
   const form = get('technique-form');
   const questions = get('technique-questions');
   const score = get('quiz-score');
+  const set = get('technique-set');
+  const previous = get('technique-prev');
+  const next = get('technique-next');
+  const passage = get('technique-passage');
+  const setCount = techniqueTotal / techniqueSetSize;
+  let items;
+  set.replaceChildren(...Array.from({length:setCount},(_,i)=>new Option(String(i+1),i)));
+  const bestKey = () => 'technique-best:' + select.value + (set.value === '0' ? '' : ':' + set.value);
   select.replaceChildren(...techniqueTopics.map(({title}, i)=>new Option(title,i)));
 
   function render() {
     const topic = techniqueTopics[Number(select.value)];
     get('quiz-to-practice').href = '?task='+encodeURIComponent(topic.task)+'#practice';
-    questions.replaceChildren(...topic.questions.map(([question,choices],i)=>{
+    const setIndex = Number(set.value);
+    const exercise = techniqueSet(topic, setIndex);
+    items = exercise.items;
+    passage.textContent = exercise.context;
+    passage.hidden = !exercise.context;
+    const start = setIndex * techniqueSetSize + 1;
+    get('technique-position').textContent = 'Questions ' + start + '–' + (start + items.length - 1) + ' of ' + techniqueTotal;
+    previous.disabled = setIndex === 0;
+    next.disabled = setIndex === setCount - 1;
+    questions.replaceChildren(...items.map(([question,choices],i)=>{
       const field = document.createElement('fieldset');
       const legend = document.createElement('legend');
-      legend.textContent = (i+1)+'. '+question;
+      legend.textContent = (start+i)+'. '+question;
       field.append(legend);
       choices.forEach((choice,j)=>{
         const label = document.createElement('label');
@@ -69,17 +88,22 @@ export function setupTechniqueQuiz({read,write}) {
       field.append(explanation);
       return field;
     }));
-    const best = read('technique-best:'+select.value);
-    score.textContent = best === undefined ? '' : 'Best score: '+best+'/'+topic.questions.length+'.';
+    const best = read(bestKey());
+    score.textContent = best === undefined ? '' : 'Best score: '+best+'/'+items.length+'.';
   }
-  select.addEventListener('change',render);
+  select.addEventListener('change',()=>{
+    set.value = '0';
+    render();
+  });
+  set.addEventListener('change', render);
+  previous.addEventListener('click', () => { set.value = Number(set.value) - 1; render(); });
+  next.addEventListener('click', () => { set.value = Number(set.value) + 1; render(); });
   form.addEventListener('reset',()=>{
     for (const item of questions.querySelectorAll('.technique-explanation')) item.hidden = true;
     score.textContent = '';
   });
   form.addEventListener('submit',event=>{
     event.preventDefault();
-    const {questions:items} = techniqueTopics[Number(select.value)];
     const answers = new FormData(form);
     let correct = 0;
     items.forEach(([,choices,answer,reason],i)=>{
@@ -90,7 +114,7 @@ export function setupTechniqueQuiz({read,write}) {
       entry.textContent = (right ? 'Correct. ' : 'Answer: '+choices[answer]+'. ') + reason;
       entry.hidden = false;
     });
-    const key = 'technique-best:'+select.value;
+    const key = bestKey();
     const best = Math.max(Number(read(key)) || 0,correct);
     write(key,String(best),null);
     score.textContent = correct+'/'+items.length+' correct. Best score: '+best+'/'+items.length+'.';
