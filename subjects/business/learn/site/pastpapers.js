@@ -258,11 +258,19 @@
   }
   function htmlQuestions(list) {
     if (!list.length) return '<p class="def-wait">No verified questions in this view.</p>';
+    /* Every chip names the paper and the session: "2025 May/Jun P1 1(a) 2 marks",
+       so twenty "1(a) 2 marks" buttons can be told apart. */
+    function label(v) {
+      var parts = String(sessionKey(v)).split('|');
+      var year = parts[0] || '', series = String(parts[1] || '').replace(/^\d{4}\s*/, '');
+      var p = paperOf(v);
+      return [year, series, p ? 'P' + p : '', String(v.question || 'Question')].filter(Boolean).join(' ') +
+        ' · ' + num(v.marks, 0) + ' marks';
+    }
     return '<div class="pp-chips pp-qlist" role="group" aria-label="Questions">' + list.map(function (v) {
       var on = state.selected && state.selected.id === v.id;
       return '<button type="button" class="chip wrap' + (on ? ' is-on' : '') + '" data-pp="question" data-v="' + esc(v.id) + '"' +
-        (on ? ' aria-current="true"' : '') + '>' + esc(v.question || 'Question') + ' · ' +
-        esc(num(v.marks, 0)) + ' marks</button>';
+        (on ? ' aria-current="true"' : '') + ' title="' + esc(label(v)) + '">' + esc(label(v)) + '</button>';
     }).join('') + '</div>';
   }
 

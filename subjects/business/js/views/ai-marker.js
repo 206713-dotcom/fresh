@@ -734,7 +734,10 @@
     if (max === 12) return total <= 4 ? "Level 1 (1–4 marks)" : total <= 8 ? "Level 2 (5–8 marks)" : "Level 3 (9–12 marks)";
     if (max === 8) return total <= 3 ? "Level 1 (1–3 marks)" : total <= 6 ? "Level 2 (4–6 marks)" : "Level 3 (7–8 marks)";
     var lv = total === max ? 2 : 1;
-    return "Level " + lv + " (" + total + "–" + max + " marks)";
+    /* A band whose lower bound equals its upper bound is one mark value:
+       "Level 2 (2 marks)", never "Level 2 (2–2 marks)". */
+    return total === max ? "Level " + lv + " (" + max + " " + (max === 1 ? "mark" : "marks") + ")"
+      : "Level " + lv + " (1–" + max + " marks)";
   }
 
   /* Down-only band cross-check: it never raises an award. */
@@ -1500,6 +1503,22 @@
   /* The synchronous marking engine                                   */
   /* ================================================================ */
 
+  /* Praise that fits the mark AND the size of the question. A 2-mark
+   * "define" answered in one sentence is not A* "examination mastery", so the
+   * A* wording is reserved for the long, fully developed answers. */
+  function praiseLine(total, marks, pct) {
+    var n = Number(marks) || 0, got = Number(total) || 0;
+    if (n > 0 && n <= 4) {
+      if (got >= n) return "Full marks — every mark-scheme point for this short question is there.";
+      if (got > 0) return "Some marks — one more precise point from the mark scheme would secure the rest.";
+      return "No marks yet — start with the precise definition or the points the mark scheme lists.";
+    }
+    if (pct >= 85) return "Excellent response demonstrating Grade A* examination mastery.";
+    if (pct >= 65) return "Strong response demonstrating solid Grade B/A technique.";
+    if (pct >= 45) return "Developing response; address missing AO criteria above to reach higher bands.";
+    return "Below target standard; review the mark scheme points and model answer carefully.";
+  }
+
   function autoMark(answer, questionInfo, aiParagraphs) {
     var info = questionInfo || {};
 
@@ -1996,10 +2015,14 @@
         else ao4 = 0;
       }
     } else {
-      /* 2m / 4m / 6m: sum of isolated marks, capped at the question's mark value. */
+      /* 2m / 4m / 6m: sum of isolated marks, capped at the question's mark value.
+       * A band whose lower bound equals its upper bound is a single mark value:
+       * "Level 2 (2 marks)", never the nonsensical "Level 2 (2–2 marks)". */
       total = Math.min(marks, ao1 + ao2 + ao3 + ao4);
       var lv = total === marks ? 2 : (total > 0 ? 1 : 0);
-      level = "Level " + lv + " (" + total + "–" + marks + " marks)";
+      level = total === 0 ? "Level 0 (0 marks)"
+        : total === marks ? "Level " + lv + " (" + marks + " " + (marks === 1 ? "mark" : "marks") + ")"
+          : "Level " + lv + " (1–" + marks + " marks)";
       levelDesc = lv === 2 ? "Full marks — all mark scheme criteria satisfied." : lv === 1 ? "Partial credit — address the missing AO criteria above." : "No creditworthy response.";
       requirement = lv === 2 ? "Full standard achieved." : "Cover all required mark scheme points across separate paragraphs for full marks.";
     }
@@ -2051,7 +2074,9 @@
         else level = "Level 3 (7–8 marks)";
       } else {
         var copyLv = total === marks ? 2 : (total > 0 ? 1 : 0);
-        level = "Level " + copyLv + " (" + total + "–" + marks + " marks)";
+        level = total === 0 ? "Level 0 (0 marks)"
+          : total === marks ? "Level " + copyLv + " (" + marks + " " + (marks === 1 ? "mark" : "marks") + ")"
+            : "Level " + copyLv + " (1–" + marks + " marks)";
       }
       var copyFix = "To reach Level 3: write your own analysis of a case fact instead of restating " +
         "the case study (add K + App + An in each paragraph).";
@@ -2076,33 +2101,38 @@
     if (caps[3] > 0 && ao4 < caps[3]) improvements.push(ao4Result && ao4Result.feedback ? ao4Result.feedback : "In the Conclusion, compare why your choice is better than the rejected option using case study context.");
     if (requirement && /^Requirement|^To reach/.test(requirement)) improvements.push(requirement);
 
-    /* Part 2.8: one short WHY line per paragraph from pointAudit. */
+    /* Part 2.8: one short WHY line per paragraph from pointAudit.
+     * Student-facing: no internal point ids ("P1") and no doubled full stops. */
     var creditedWhy = [], deniedWhy = [];
     for (var wi = 0; wi < pointAudit.length; wi++) {
       var we = pointAudit[wi];
-      var label = "P" + we.paragraph + ": ";
-      if (we.is_echo) { deniedWhy.push(label + "copied from the case"); continue; }
+      var why = String(we.why || "no creditable point").replace(/\s*\.+\s*$/, "").trim();
+      if (we.is_echo) { deniedWhy.push("copied from the case"); continue; }
       if (we.credited && !we.is_duplicate) {
-        creditedWhy.push(label + (we.schemeMatched.length ? "scheme [" + we.schemeMatched[0] + "]" : (we.topicTerms[0] || "relevant point")));
+        creditedWhy.push(we.schemeMatched.length ? "matched the mark scheme point \u201c" + we.schemeMatched[0] + "\u201d" : (we.topicTerms[0] || "a relevant point"));
       } else {
-        deniedWhy.push(label + (we.why || "no creditable point"));
+        deniedWhy.push(why || "no creditable point");
       }
     }
     var whyLine = "";
-    if (creditedWhy.length) whyLine += "Credited " + creditedWhy.slice(0, 3).join("; ") + ". ";
-    if (deniedWhy.length) whyLine += "Not credited " + deniedWhy.slice(0, 3).join("; ") + ". ";
+    if (creditedWhy.length) whyLine += "Credited: " + creditedWhy.slice(0, 3).join("; ") + ". ";
+    if (deniedWhy.length) whyLine += "Not credited: " + deniedWhy.slice(0, 3).join("; ") + ". ";
 
     var pct = marks ? Math.round(total / marks * 100) : 0;
-    var sumLine = "AO1 " + ao1 + "/" + caps[0] + " · AO2 " + ao2 + "/" + caps[1] + " · AO3 " + ao3 + "/" + caps[2] + " · AO4 " + ao4 + "/" + caps[3];
-    var examinerNotes = "[ Cambridge 0264 Anti-Halo Examiner ] " + level + ": " + total + "/" + marks + " (" + pct + "%). " + sumLine + ". ";
+    /* Only the assessment objectives this question actually marks. A 2-mark
+     * definition is AO1 only, so it must not print "AO2 0/0 · AO3 0/0 · AO4 0/0". */
+    var sumParts = [];
+    if (caps[0] > 0) sumParts.push("AO1 " + ao1 + "/" + caps[0]);
+    if (caps[1] > 0) sumParts.push("AO2 " + ao2 + "/" + caps[1]);
+    if (caps[2] > 0) sumParts.push("AO3 " + ao3 + "/" + caps[2]);
+    if (caps[3] > 0) sumParts.push("AO4 " + ao4 + "/" + caps[3]);
+    var sumLine = sumParts.join(" · ");
+    var examinerNotes = total + "/" + marks + " (" + pct + "%)." + (sumLine ? " " + sumLine + "." : "") + " ";
     if (whyLine) examinerNotes += whyLine;
     if (ao2Capped) examinerNotes += "AO2 was capped at 0 because concrete case facts were missing. ";
     if (caps[3] > 0 && ao4 === 0) examinerNotes += "AO4 scored 0 because no justified evaluative judgment was demonstrated. ";
     if (p2) examinerNotes += requirement;
-    else if (pct >= 85) examinerNotes += "Excellent response demonstrating Grade A* examination mastery.";
-    else if (pct >= 65) examinerNotes += "Strong response demonstrating solid Grade B/A technique.";
-    else if (pct >= 45) examinerNotes += "Developing response; address missing AO criteria above to reach higher bands.";
-    else examinerNotes += "Below target standard; review the mark scheme points and model answer carefully.";
+    else examinerNotes += praiseLine(total, marks, pct);
 
     /* The conclusion card shows the evaluation it actually earned (the AO4
      * mark), not a 0 next to a full AO4 score. */

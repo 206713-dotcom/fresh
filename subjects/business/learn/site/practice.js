@@ -14,7 +14,7 @@
   };
   let ready = null; const subs = new Set();
   function load() {
-    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-8'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
+    return ready || (ready = new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../js/views/ai-marker.js?v=fresh-9'; s.onload = () => { if (!EC.autoMark) return rej(new Error('marker missing')); if (EC.ai && EC.ai.onChange) EC.ai.onChange(() => subs.forEach(f => f())); res(EC); }; s.onerror = () => { ready = null; rej(new Error('The marker did not load. Check your connection.')); }; document.head.append(s); }));
   }
   const ai = () => (window.EC && EC.ai) || null;
   /* The engine persists an explicit Instant Examiner choice under this raw
@@ -96,9 +96,21 @@
   }
   function resetTimers(root) {
     const all = (root || document).querySelectorAll ? (root || document).querySelectorAll('[data-bp-timer]') : [];
-    for (let i = 0; i < all.length; i++) { all[i].dataset.bpElapsed = '0'; all[i].dataset.bpRunning = '1'; paintClock(all[i]); }
+    for (let i = 0; i < all.length; i++) { all[i].dataset.bpElapsed = '0'; all[i].dataset.bpRunning = '0'; paintClock(all[i]); }
   }
-  const timerHtml = () => `<span class="wq-timer" data-bp-timer data-bp-elapsed="0" data-bp-running="1"><button type="button" class="bp-t-btn" data-bp-timer-toggle aria-label="Pause timer">Pause</button><span class="bp-t-clock">00:00</span><button type="button" class="bp-t-btn" data-bp-timer-reset aria-label="Reset timer">Reset</button></span>`;
+  /* One clock runs at a time: the question being answered. Every other timer on
+     the page (the three parts of a case) is stopped, so they never race. */
+  function startOnlyTimer(card) {
+    const mine = timerOf(card), all = document.querySelectorAll('[data-bp-timer]');
+    for (let i = 0; i < all.length; i++) {
+      const t = all[i], on = t === mine;
+      t.dataset.bpRunning = on ? '1' : '0';
+      if (on && !(+t.dataset.bpElapsed > 0)) t.dataset.bpElapsed = '0';
+      paintClock(t);
+    }
+    ensureTicker();
+  }
+  const timerHtml = () => `<span class="wq-timer" data-bp-timer data-bp-elapsed="0" data-bp-running="0"><button type="button" class="bp-t-btn" data-bp-timer-toggle aria-label="Start timer">Start</button><span class="bp-t-clock">00:00</span><button type="button" class="bp-t-btn" data-bp-timer-reset aria-label="Reset timer">Reset</button></span>`;
   function layoutBarHtml(layout) {
     const opt = (v, title, label) => `<button type="button" class="bp-layout-btn" data-bp-layout-set="${v}" aria-pressed="${layout === v ? 'true' : 'false'}" title="${title}" aria-label="${title}">${label}</button>`;
     return `<div class="bp-layout-bar"><span class="bp-layout-label">Layout</span><span class="bp-seg" role="group" aria-label="Case study layout">${opt('stacked', 'Text at top, questions below', 'Stacked')}${opt('split', 'Case at the side, questions beside it', 'Split')}</span></div>`;
@@ -255,7 +267,11 @@
     if (warn && !loading && !readyAI && !blocked) text += ' ' + dev.reasons.join(' ');
     card.querySelector('[data-ai-note]').textContent = text;
     const dl = card.querySelector('[data-ai-download]'); dl.hidden = !A || readyAI || loading || blocked;
-    dl.textContent = failed && st.errorKind === 'network' ? 'Resume download' : failed ? 'Try again' : partial ? 'Resume download' : savedAll ? (warn ? 'Load it anyway' : 'Load local AI') : warn ? 'Download anyway' : 'Download local AI';
+    dl.textContent = failed && st.errorKind === 'network' ? 'Resume download'
+      : failed ? 'Try again'
+        : partial ? 'Resume download'
+          : savedAll ? (warn ? 'Load it anyway' : 'Load local AI')
+            : warn ? 'Download anyway' : 'Download local AI (about 640 MB, once)';
     card.querySelector('[data-ai-cancel]').hidden = !(loading && st && /download|read/.test(st.phase || ''));
     card.querySelector('[data-ai-remove]').hidden = !A || loading || !(readyAI || savedBytes > 0 || savedAll);
     const mode = card.querySelector('[data-ai-mode]'); mode.hidden = !readyAI; if (readyAI) [...mode.children].forEach(b => b.classList.toggle('is-on', b.dataset.v === A.getMode()));
@@ -270,18 +286,26 @@
     paint(root); const f = () => paint(root); subs.add(f);
     load().then(() => {
       f();
-      /* Fresh practice starts the local model in the BACKGROUND: no click, and
-       * marking is never blocked while it loads. The engine's device check
-       * decides ({ auto: true }): it starts on a laptop/desktop that can run the
-       * model, and on a phone or tablet only when the model is already saved.
-       * An explicit Instant Examiner choice persisted on an earlier visit opts
-       * out. EC.ai.load() is itself a no-op while ready/loading/busy, so
-       * repeated mounts cannot start a second download. */
+      /* NO automatic download. The 639 MB model is only fetched when the
+       * student presses "Download local AI". One exception is safe: if the
+       * model is ALREADY saved on this device, load it silently so a returning
+       * student keeps the deeper feedback without a click and without any
+       * network traffic. Instant Examiner stays the marker until then.
+       * EC.ai.load() is a no-op while ready/loading/busy, so repeated mounts
+       * cannot start a second load. */
       const A = ai();
-      if (A && typeof A.checkDevice === 'function' && !A.device()) A.checkDevice().then(f, f);
-      if (!instantPreferred()) {
-        try { if (A && !A.isReady() && !A.isLoading() && !(A.state() || {}).autoSkipped) A.load({ auto: true }); } catch (e) { }
-      }
+      if (!A) return;
+      const cached = () => {
+        const dev = typeof A.device === 'function' ? A.device() : null;
+        const st = A.state ? (A.state() || {}) : {};
+        return !!(dev && dev.cached) || (+st.cachedBytes || 0) >= 639e6;
+      };
+      const loadIfSaved = () => {
+        if (A.isReady() || A.isLoading() || !cached()) return;
+        try { A.load(); } catch (e) { }
+      };
+      if (typeof A.checkDevice === 'function' && !A.device()) A.checkDevice().then(() => { f(); loadIfSaved(); }, f);
+      else loadIfSaved();
     }, () => { const t = root.querySelector('[data-ai-title]'); if (t) t.textContent = 'The marker did not load. Check your connection and reload.'; });
     root.addEventListener('click', e => {
       if (e.target.closest('[data-ai-download]')) { load().then(() => { ai().load(); f(); }); return; }
@@ -468,6 +492,15 @@
     return check && check.show ? `<p class="hm-note wr-ai-note" role="note" style="margin:8px 0;padding:8px 10px;border-radius:10px;background:var(--soft,rgba(0,0,0,.05))">${esc(AI_NOTE)}</p>` : '';
   }
 
+  /* The model answer the STUDENT sees: the question's own model answer, or the
+     local AI's own written answer. Never the instant marker's mark-scheme
+     fragment, and never the internal paragraph audit. Empty => no box at all. */
+  function modelAnswerText(r, q) {
+    const own = String((q && q.model_answer) || '').trim();
+    if (own) return own;
+    if (r && r.isAiEvaluated) return String(r.modelAnswerSnippet || '').trim();
+    return '';
+  }
   function resultHtml(r, q, writing) {
     const max = r.maxMarks || q.mark_value, pct = Math.round((r.totalScore || 0) / max * 100), ao = r.aoBreakdown || {};
     const list = (t, a) => a && a.length ? `<div class="wr-sec"><h5>${t}</h5><ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
@@ -475,10 +508,18 @@
     const localRequested = !!(st && st.localAiRequested === true);
     const localNote = !r.isAiEvaluated && localRequested
       ? `<p style="margin:0"><small>Marked by the Instant Examiner — local AI: ${esc(r.localAiNote || '')}</small></p>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${r.isAiEvaluated ? 'Marked by the local AI' : 'Marked by the instant examiner'}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p></div></div>${localNote}${aiNoteHtml(writing)}
+    /* Who marked it, in one short line, plus the offer to mark again locally. */
+    const readyLocal = !!(ai() && typeof ai().isReady === 'function' && ai().isReady());
+    const byline = r.isAiEvaluated
+      ? 'Marked by Local AI, on this device'
+      : 'Marked by Instant Examiner, a rules-based marker' + (readyLocal ? '' : ' (the local AI is not loaded yet)');
+    const again = !r.isAiEvaluated && readyLocal
+      ? `<p class="wr-again" style="margin:6px 0 0"><button type="button" class="chip" data-wq-remark-local>Mark again with Local AI</button></p>` : '';
+    const model = modelAnswerText(r, q);
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${pct}"><b>${esc(r.totalScore)}</b><span>/ ${max}</span></div><div><p class="kicker">${esc(byline)}${r.level ? ' · ' + esc(r.level) : ''}</p><p>${esc(String(r.examinerNotes || r.feedback || '').replace(/^\[[^\]]*\]\s*/, ''))}</p>${again}</div></div>${localNote}${aiNoteHtml(writing)}
       ${Object.keys(AO).some(k => ao[k] && ao[k].max) ? `<div class="wr-sec wr-ao"><h5>Assessment objectives</h5>${Object.keys(AO).filter(k => ao[k] && ao[k].max).map(k => `<div><span>${AO[k]}</span><span class="meter"><i style="--v:${Math.round(ao[k].score / ao[k].max * 100)}%"></i></span><b>${ao[k].score}/${ao[k].max}</b>${ao[k].feedback ? `<small>${esc(ao[k].feedback)}</small>` : ''}</div>`).join('')}</div>` : ''}
       ${list('What worked', r.strengths)}${list('How to reach full marks', r.improvements)}
-      <details class="wr-model"><summary>Model answer</summary>${para(r.modelAnswerSnippet || q.model_answer)}</details>${mv('auditHtml', r)}</div>`;
+      ${model ? `<details class="wr-model"><summary>Model answer</summary>${para(model)}</details>` : ''}</div>`;
   }
   function payload(sc, q, paper, answer) {
     const keys = q.qwen_marking_keys || {}, stem = paper === 2 ? p2Context(sc) : sc.scenario_stem;
@@ -504,6 +545,7 @@
       const ta = e.target && e.target.tagName === 'TEXTAREA' ? e.target : null;
       const card = ta && ta.closest && ta.closest('[data-wq]');
       if (card && root.contains(card)) {
+        startOnlyTimer(card);
         recordInput(provenanceOf(ta), { inputType: e.inputType, len: String(ta.value || '').length, t: Date.now() });
         queueDraft(card, ta.value);
       }
@@ -534,6 +576,14 @@
       if (tt) { const t = timerOf(card); if (t) { t.dataset.bpRunning = t.dataset.bpRunning === '1' ? '0' : '1'; paintClock(t); } return; }
       if (e.target.closest('[data-bp-timer-reset]')) { const t = timerOf(card); if (t) { t.dataset.bpElapsed = '0'; t.dataset.bpRunning = '1'; paintClock(t); } return; }
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
+      /* F3: mark this answer again with the local model, once it is loaded. */
+      if (e.target.closest('[data-wq-remark-local]')) {
+        const A = ai();
+        if (A && typeof A.setMode === 'function') A.setMode('local');
+        const again = card.querySelector('[data-wq-mark]');
+        if (again) again.click();
+        return;
+      }
       if (!e.target.closest('[data-wq-mark]')) return;
       const hit = find(card.dataset.wq); if (!hit) return; const [sc, q, paper] = hit;
       const ta = card.querySelector('textarea'), btn = card.querySelector('[data-wq-mark]'), st = card.querySelector('.wq-status'), answer = ta.value.trim();
@@ -541,6 +591,7 @@
       cancelDraft(card.dataset.wq);
       const all = saved(); all[card.dataset.wq] = { answer, at: Date.now() }; store.set('biz.written', all);
       btn.disabled = true; st.textContent = ai() && ai().isReady() && ai().getMode() !== 'instant' ? 'The local AI is marking your answer… this can take a minute.' : 'Marking…';
+      const tm = timerOf(card); if (tm) { tm.dataset.bpRunning = '0'; paintClock(tm); }
       try {
         await load(); const r = await Promise.resolve(EC.autoMark(payload(sc, q, paper, answer))); if (!r) throw new Error('The answer could not be marked.');
         card.querySelector('.wq-result').innerHTML = resultHtml(r, q, writingCheck(provenance.get(ta), answer, ta.value)); st.textContent = '';
@@ -664,6 +715,58 @@
     for (let i = 0; i < this.sections.length; i++) if (+this.sections[i].n === n) return this.sections[i];
     return { n: n, start: (n - 1) * this.sectionSize + 1, end: n * this.sectionSize };
   };
+  /* Real counts, straight from the index (never a hard-coded headline).
+     Paper 1 stores unit_positions[unit] = the 1-based global case numbers of
+     every case in that syllabus section, so its true size is that list's
+     length; Paper 2 is one flat bank. */
+  LazyBank.prototype.unitCount = function (unit) {
+    if (this.cfg.paper !== 1) return Number(this.total) || 0;
+    const pos = this.index && this.index.unit_positions && this.index.unit_positions[String(unit)];
+    return Array.isArray(pos) ? pos.length : 0;
+  };
+  LazyBank.prototype.caseCount = function (unit) {
+    if (this.cfg.paper !== 1) return Number(this.total) || 0;
+    return this.unitCount(unit) || Number(this.total) || 0;
+  };
+  /* Unit-local index (0-based) -> 1-based global case number. */
+  LazyBank.prototype.globalCase = function (unit, i) {
+    if (this.cfg.paper !== 1) return i + 1;
+    const pos = this.index && this.index.unit_positions && this.index.unit_positions[String(unit)];
+    if (Array.isArray(pos) && pos[i] != null) return +pos[i];
+    return i + 1;
+  };
+  /* Fetch exactly the chunk that holds one global case, then that case. */
+  LazyBank.prototype.caseAtGlobal = function (g) {
+    const self = this, cfg = this.cfg, total = Number(this.total) || 0;
+    let n = 1;
+    for (let i = 0; i < this.sections.length; i++) { if (g >= +this.sections[i].start && g <= +this.sections[i].end) { n = +this.sections[i].n; break; } }
+    const size = this.sectionSize || 100;
+    const offset = Math.max(0, g - (this.meta(n).start != null ? +this.meta(n).start : (n - 1) * size + 1));
+    return loadChunk(cfg, n).then(arr => arr[offset] || arr[0] || null).catch(() => null);
+  };
+  LazyBank.prototype.caseAt = function (unit, i) {
+    const n = this.caseCount(unit);
+    const at = Math.max(0, Math.min(n - 1, i | 0));
+    return this.caseAtGlobal(this.globalCase(unit, at));
+  };
+  /* Load only the chunks that hold the selected unit's cases (Paper 1), so a
+     section really contains all of its cases instead of the handful that sit
+     in chunk 1. */
+  LazyBank.prototype.loadUnit = function (unit) {
+    const cfg = this.cfg;
+    if (cfg.paper !== 1) return this.loadAll();
+    const pos = this.index && this.index.unit_positions && this.index.unit_positions[String(unit)];
+    if (!Array.isArray(pos) || !pos.length) return this.loadAll();
+    const size = this.sectionSize || 100, need = new Set();
+    pos.forEach(g => need.add(Math.max(1, Math.ceil(g / size))));
+    const missing = [...need].filter(n => !cfg.cache[n]);
+    if (!missing.length) { this.rebuild(); return Promise.resolve(this); }
+    if (this.loading) return this.loading;
+    this.loading = Promise.all(missing.map(n => loadChunk(cfg, n).catch(() => null))).then(() => {
+      this.loading = null; this.rebuild(); return this;
+    });
+    return this.loading;
+  };
   LazyBank.prototype.rebuild = function () {
     const cfg = this.cfg, out = [];
     this.sections.forEach(sec => { const arr = cfg.cache[sec.n]; if (arr) out.push.apply(out, arr); });
@@ -745,10 +848,15 @@
       } catch (e) { }
       bank.section = initialSection(cfg, idx, at);
       const first = loadChunk(cfg, bank.section);
-      /* A unit filter or a saved search needs every chunk: app.js filters the
-         whole bank by unit/text on every draw. */
-      const needAll = !!q.trim() || (paper === 1 && savedUnit() !== '1');
-      return (needAll ? first.then(() => bank.loadAll()) : first).then(() => {
+      /* A text search needs every chunk. A unit filter only needs the chunks
+         that actually hold that unit's cases — which is more than the first
+         one: Paper 1's 1,000 Section 1 cases are spread across ~20 chunks. */
+      const needAll = !!q.trim();
+      const needUnit = paper === 1;
+      const after = needAll ? first.then(() => bank.loadAll())
+        : needUnit ? first.then(() => bank.loadUnit(savedUnit()))
+          : first;
+      return after.then(() => {
         bank.rebuild();
         /* app.js only reads .ok and .json() from the fetch response. */
         return { ok: true, status: 200, json: () => Promise.resolve(bank) };
@@ -798,9 +906,9 @@
       const bank = activeBank();
       if (!bank || bank.loading) return;
       if (unit) {
-        if (bank.cfg.paper !== 1 || bank.full || unit.dataset.v === '1') return;
-        /* Let app.js store the new unit before redrawing with all its cases. */
-        bank.loadAll().then(() => { status(1, ''); setTimeout(redraw, 0); });
+        if (bank.cfg.paper !== 1 || bank.full) return;
+        /* Load just the chunks that hold the newly chosen section's cases. */
+        bank.loadUnit(unit.dataset.v).then(() => { status(1, ''); setTimeout(redraw, 0); });
         return;
       }
       if (nav) {

@@ -11,7 +11,7 @@ const org = sheets.slice(sheets.indexOf('function orgSvg()'), sheets.indexOf('co
 const banners = read('learn/site/home-banners.js');
 
 test('org chart: supervisor boxes have a clear gap and the span label is below them', () => {
-  const boxW = 116, gap = 16;
+  const boxW = 124, gap = 16;
   const dims = /const W = (\d+), H = (\d+)/.exec(org);
   assert.ok(dims, 'orgSvg declares its viewBox size');
   assert.equal(Number(dims[2]), 256, 'the taller viewBox keeps the span label in view');
@@ -20,7 +20,7 @@ test('org chart: supervisor boxes have a clear gap and the span label is below t
   assert.ok(sup, 'three supervisors are drawn under Operations');
   const centres = [1, 3, 5].map(i => Number(sup[i]));
   const xs = centres.map(c => c - boxW / 2);
-  assert.deepEqual(xs, [82, 222, 362], 'supervisor rects start at 82, 222 and 362');
+  assert.deepEqual(xs, [78, 218, 358], 'supervisor rects start at 78, 218 and 358');
   for (let i = 1; i < xs.length; i++) {
     assert.ok(xs[i] - xs[i - 1] >= boxW + gap,
       `supervisor ${i} is at least ${boxW + gap}px from its neighbour (got ${xs[i] - xs[i - 1]})`);
@@ -37,6 +37,12 @@ test('org chart: supervisor boxes have a clear gap and the span label is below t
   assert.match(org, /link\(280, 112, b\[0\], b\[1\]\)/, 'all three connectors come from Operations');
   assert.match(org, /class="org-span" d="M140 226H420"/, 'the bracket spans the first and last supervisor');
   assert.match(org, /x="530" y="112" transform="rotate\(90 530 112\)"/, 'chain-of-command label is unchanged');
+
+  // the longest label ("Managing director") must stay inside its box at the phone font size
+  const css = read('learn/site/biz.css');
+  assert.match(org, /width="124"/, 'node boxes are 124px wide');
+  assert.match(css, /\.sh-svg g\.org text \{ font-size: 14\.5px; \}/,
+    'the phone label size fits inside the 124px box instead of bleeding over its edge');
 });
 
 test('study utilities chips show the real counts with a visible gap', () => {

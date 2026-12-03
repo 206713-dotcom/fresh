@@ -293,13 +293,16 @@
     var s = document.createElement('style');
     s.id = STYLE_ID;
     s.textContent = [
-      '.thm{display:grid;gap:18px;max-width:720px;margin:0 auto}',
+      /* Same container as every other Tools page: the shared .page width, never
+         a narrower centred column (that left the content starting ~240px right
+         of the tab row). */
+      '.thm{display:grid;gap:18px}',
       '.thm .thm-coins{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #d9a441;background:rgba(217,164,65,.12);color:#8a5a12;font:600 13px var(--display)}',
       '.thm .thm-shop{padding:10px 12px;display:grid;gap:8px}',
       '.thm .thm-shop-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px}',
       '.thm .thm-shop-lbl{font:600 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}',
       '.thm .thm-bal{font:600 12px var(--display);color:var(--ink-2)}',
-      '.thm .thm-list{display:grid;gap:6px;max-height:340px;overflow-y:auto;overscroll-behavior:contain}',
+      '.thm .thm-list{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));max-height:420px;overflow-y:auto;overscroll-behavior:contain}',
       '.thm .thm-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid transparent;border-radius:12px;background:transparent;cursor:pointer;color:var(--ink);transition:background .15s,border-color .15s}',
       '.thm .thm-item:hover{background:var(--glass-2);border-color:var(--line)}',
       '.thm .thm-item.is-on{border-color:var(--accent);background:var(--tint)}',

@@ -266,6 +266,7 @@
   function close(rec, opts) {
     if (!rec) return false;
     cancelClose(rec);
+    rec.hoverOpened = false;
     if (rec.panel) {
       rec.panel.hidden = true;
       rec.panel.setAttribute('aria-hidden', 'true');
@@ -329,7 +330,7 @@
     var parts = findParts(wrapper, doc);
     var rec = {
       wrapper: wrapper, button: parts.button, panel: parts.panel, grid: parts.grid,
-      doc: doc, timer: 0
+      doc: doc, timer: 0, hoverOpened: false
     };
     if (rec.button) {
       rec.button.setAttribute('aria-expanded', 'false');
@@ -340,6 +341,11 @@
         /* Keyboard focus has already opened the panel; Enter/Space must not
            immediately close it. Pointer/tap clicks still toggle normally. */
         if (state.keyboard && isOpen(rec)) return;
+        /* Hovering the pill opens the panel, so the click that follows the
+           hover would toggle it straight back shut. The first click after a
+           hover-open keeps the panel up; later clicks toggle as usual. */
+        if (rec.hoverOpened && isOpen(rec)) { rec.hoverOpened = false; return; }
+        rec.hoverOpened = false;
         toggle(rec);
       });
       on(rec.button, 'keydown', function (ev) { onKey(ev, rec, true); });
@@ -362,7 +368,7 @@
       });
     }
     on(wrapper, 'mouseenter', function () {
-      if (hoverCapable()) { cancelClose(rec); open(rec); }
+      if (hoverCapable()) { cancelClose(rec); if (open(rec)) rec.hoverOpened = true; }
     });
     on(wrapper, 'mouseleave', function () { scheduleClose(rec); });
     if (typeof wrapper.setAttribute === 'function') wrapper.setAttribute('data-explore-ready', '');

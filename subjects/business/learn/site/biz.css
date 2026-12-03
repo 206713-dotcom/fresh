@@ -174,7 +174,7 @@
 .sh-svg .org-cap { font-size: 12px; font-weight: 600; fill: var(--ink-2); }
 @media (max-width: 600px) {
   .sh-svg .org text,
-  .sh-svg g.org text { font-size: 15px; }
+  .sh-svg g.org text { font-size: 14.5px; }
   .sh-svg .org-cap,
   .sh-svg text.org-cap { font-size: 14px; }
 }
@@ -411,3 +411,32 @@
 
 /* Room under the last card for the fixed Freshly mascot and GIS Points pill. */
 .start, #homeMore, #view { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+/* Phones: the mascot and the GIS Points pill are smaller, the page keeps room
+   for both, and Freshly tucks away while you read down the page (html.fresh-tuck
+   is set by freshly.js; the mascot lives in a shadow root, so it is scaled from
+   the host element and hidden from the host's own class). */
+@media (max-width: 600px) {
+  #freshly-root { zoom: .82; }
+  .gisp-floating.gisp-button {
+    font-size: .72rem;
+    padding: .3rem .55rem;
+    min-height: 34px;
+    bottom: max(.5rem, env(safe-area-inset-bottom));
+    right: max(.5rem, env(safe-area-inset-right));
+  }
+  .start, #homeMore, #view { padding-bottom: calc(124px + env(safe-area-inset-bottom, 0px)); }
+  html.fresh-tuck #freshly-root { opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+}
+
+/* Practice: "Case N" jump box in the case toolbar. */
+.pr-jump { display: inline-flex; align-items: center; gap: 6px; font: 500 12px/1 var(--display); color: var(--ink-2); }
+.pr-jump input { width: 4.2em; height: 32px; padding: 0 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--glass); color: var(--ink); font: inherit; }
+@media (max-width: 600px) { .pr-jump { width: 100%; } .pr-jump input { flex: 1; width: auto; } }
+
+/* Key terms: one toolbar row (filter + count + A–Z sort), no stray panels. */
+.tm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.tm-bar input { flex: 1 1 220px; min-width: 0; }
+.tm-bar .tm-sort { margin-left: auto; }
+.tm-bar .bm-command-help { margin: 0; }
+@media (max-width: 600px) { .tm-bar .tm-sort { margin-left: 0; } }

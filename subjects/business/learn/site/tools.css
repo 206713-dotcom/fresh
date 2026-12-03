@@ -381,8 +381,10 @@ html.bt-exam-on body { background: linear-gradient(180deg, #f2f7da, #fffdf3) fix
   .bt-exam-grid.is-cols { grid-template-columns: minmax(0, 1fr); } .bt-exam-grid.is-cols .bt-exam-case { position: static; max-height: none; }
 }
 @media (max-width: 720px) {
-  .bt-jump { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 18px; padding: 2px 16px 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
-  .bt-jump .chip { flex: 0 0 auto; }
+  /* Wrap instead of a clipped horizontal scroller: the old nowrap row ran past
+     the right edge and cut the last chip in half. */
+  .bt-jump { flex-wrap: wrap; overflow-x: visible; margin: 0 0 18px; padding: 2px 0 8px; }
+  .bt-jump .chip { flex: 0 1 auto; max-width: 100%; }
   .bt-head h1 { font-size: 32px; }
   .bt-lede { font-size: 16px; }
   .bt-pad { padding: 14px; }

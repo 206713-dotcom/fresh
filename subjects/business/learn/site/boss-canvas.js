@@ -320,6 +320,11 @@
     '.bb-hero-art{position:absolute;inset:0;background:url("' + ART.session + '") center 38%/cover no-repeat;opacity:.22;pointer-events:none}',
     '.bb-hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(19,44,39,.88),rgba(19,44,39,.55) 60%,rgba(43,92,70,.7))}',
     '.bb-hero>*{position:relative;z-index:1}',
+    '.bb-hero-boss{position:absolute;right:26px;top:50%;transform:translateY(-50%);z-index:2;display:grid;justify-items:center;gap:4px;width:230px;padding:18px 16px;border-radius:18px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--bb-boss,#6fd3b0) 26%,transparent),rgba(8,24,19,.55) 70%);border:1px solid rgba(246,241,223,.16);text-align:center}',
+    '.bb-hero-boss-ico{font-size:64px;line-height:1;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}',
+    '.bb-hero-boss b{font:600 14px/1.2 var(--display,inherit);color:#fff}',
+    '.bb-hero-boss small{font:400 11.5px/1.3 var(--display,inherit);color:#cfe0d2}',
+    '.bb-hero-boss-hp{margin-top:2px;font:600 11px var(--display,inherit);letter-spacing:.08em;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.28);color:#e9f5d8}',
     '.bb-hero p{margin:0 0 4px;font:500 12px var(--display,inherit);letter-spacing:.16em;color:#d9eca6}',
     '.bb-hero h1{margin:0 0 8px;font:300 clamp(30px,4vw,48px)/1.05 var(--display,inherit)}',
     '.bb-hero div.bb-lead{max-width:56ch;color:#dbe9dc;font:400 16px/1.5 var(--body,inherit)}',
@@ -487,7 +492,7 @@
     /* Reduced motion: no flashing, pulsing or parallax; the game loop still runs. */
     '.bb-root.bb-reduce *,.bb-root.bb-reduce *:before,.bb-root.bb-reduce *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}',
     '@media (prefers-reduced-motion:reduce){.bb-root *,.bb-root *:before,.bb-root *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}',
-    '@media (max-width:620px){.bb-hero{padding:22px}.bb-panel{padding:15px}.bb-opts{grid-template-columns:1fr}.bb-controls{grid-template-columns:repeat(2,1fr)}.bb-enemy-hp{text-align:left}}'
+    '@media (max-width:620px){.bb-hero{padding:22px}.bb-hero-boss{display:none}.bb-panel{padding:15px}.bb-opts{grid-template-columns:1fr}.bb-controls{grid-template-columns:repeat(2,1fr)}.bb-enemy-hp{text-align:left}}'
   ].join('\n');
 
   var styleAdded = false;
@@ -1071,6 +1076,13 @@
       '<p>IGCSE BUSINESS</p><h1 id="bb-lobby-title">Boss Battle</h1>' +
       '<div class="bb-lead">Dodge attacks and answer Business questions to deal damage and earn GIS Points.</div>' +
       '<button type="button" class="bb-cta" data-act="start">' + ico('swords', 19) + ' Start battle ' + ico('arrow-right', 18) + '</button>' +
+      '</div>' +
+      /* F5: the right half of the hero used to be empty. Show the boss you are
+         about to fight: its portrait, name, title and HP. */
+      '<div class="bb-hero-boss" aria-hidden="true" style="--bb-boss:' + esc(boss.color || '#6fd3b0') + '">' +
+      '<span class="bb-hero-boss-ico">' + esc(boss.icon || '') + '</span>' +
+      '<b>' + esc(boss.name || 'Boss') + '</b><small>' + esc(boss.title || '') + '</small>' +
+      '<span class="bb-hero-boss-hp">' + esc(boss.maxHp) + ' HP</span>' +
       '</div></section>');
 
     if (st.bankError) {
