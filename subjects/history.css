@@ -230,7 +230,7 @@
     grid-column: 1 / -1;
     grid-row: 2;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
   .gallery-nav-settings { grid-column: 2; grid-row: 1; }
 }
@@ -1322,3 +1322,14 @@
   }
   .history-flashcard-face[aria-hidden="true"] { visibility: hidden; }
 }
+
+.history-coursework-year select {
+  display: block;
+  width: min(100%, 23rem);
+  margin-block: .4rem 1rem;
+}
+.history-coursework-stages, .history-coursework-example, #history-coursework-log {
+  margin-block-start: 1rem;
+}
+.history-coursework-stages li + li { margin-block-start: .5rem; }
+#history-coursework-editor textarea { min-height: 9rem; }
