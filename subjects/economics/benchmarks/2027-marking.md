@@ -57,3 +57,19 @@ The checker reports exact accuracy separately for every mark type in each set. M
 ## Discussion feature experiment
 
 A separately trained ordinal classifier based on answer structure and overlap with the mark scheme achieved 150/150 exact marks on question-disjoint answers from the original synthetic generator. It scored 2/10 on each of the two recorded 8-mark questions and 0/3 on the archived examiner-marked examples reserved for testing. A simple word-count baseline scored 115/150 on the generator's test set. The generator's test score therefore provides weak evidence of marking real explanations or discussions.
+
+## Twenty-minute training window
+
+Two local adapters trained during the window. The 1.5B adapter used a mixed corpus balanced across the four question types. It completed 139 optimizer steps, with step 120 chosen on development accuracy. The discussion-specific 0.5B adapter used 36 newly written development responses, existing training examples and a loss that rewards correct Cambridge bands alongside exact marks. It completed 317 steps, with step 160 chosen on a separate development set.
+
+| Evaluation | 2-mark | 4-mark | 6-mark | 8-mark | Exact total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| General adapter, original regression set | 5/10 | 5/10 | 3/10 | 3/10 | 16/40 |
+| General adapter, fresh questions | 6/10 | 3/10 | 3/10 | 3/10 | 15/40 |
+| Discussion adapter, original regression set | n/a | n/a | n/a | 2/10 | 2/10 |
+| Discussion adapter, fresh question | n/a | n/a | n/a | 5/10 | 5/10 |
+| Discussion adapter, archived examiner examples | n/a | n/a | n/a | 0/3 | 0/3 |
+
+The discussion adapter placed 7/10 fresh answers in the correct band, with 5/10 exact marks. Two additional short-answer calibration variants scored 10/30 and 9/30 on the fresh short-answer set. The original set includes a scarcity definition whose stem occurs in the general training pool, so its result is a regression comparison. A formatting-normalized check found no matching question stems in the fresh set. Fresh references are synthetic and have no independent examiner moderation.
+
+The written benchmark checker rejected the general adapter. Neither adapter qualifies for release.
