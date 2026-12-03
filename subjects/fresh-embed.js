@@ -15,9 +15,9 @@
     if (site === 'dt') {
       // RM Revise (design-and-technology/legacy.html) → Blueprint: its pages live on as lessons, practice and workshop tools
       var d = decodeURIComponent(location.hash.slice(1));
-      if (/^(sync|card|class)=/.test(d)) return new URL('design-and-technology/index.html#' + d, base).href;
+      if (/^sync=/.test(d)) return new URL('design-and-technology/index.html#' + d, base).href;
       var dmap = { '': 'start', home: 'start', path: 'learn', topics: 'learn', joining: 'lab/joints', quiz: 'practise/mcq', written: 'practise/written' };
-      var me = ['progress', 'syllabus', 'challenge', 'leaderboard', 'shop', 'profile', 'admin', 'privacy'];
+      var me = ['progress', 'syllabus', 'challenge', 'shop', 'profile', 'privacy'];
       var tools = ['sketch', 'projection', 'design', 'drawing', 'materials', 'heat', 'tools', 'processes', 'joints', 'components', 'finishes', 'cadcam', 'safety', 'mechanisms', 'structures', 'electronics', 'success', 'exam', 'cheats'];
       var dto = Object.prototype.hasOwnProperty.call(dmap, d) ? dmap[d] : me.indexOf(d) >= 0 ? 'me/' + d : tools.indexOf(d) >= 0 ? 'lab/' + (d === 'drawing' ? 'sketch' : d) : 'start';
       return new URL('design-and-technology/index.html#' + dto, base).href;
