@@ -1,7 +1,10 @@
+import { expandHistoryRecall } from './history-recall-expansion.js';
+import { paperFourModels } from './history-paper-four-models.js';
+import { skillMarking } from './history-skills-marking.js';
 import { core, depths, prescribed } from './history-content.js';
 import { modelAnswers, questions } from './history-practice.js';
 import { markHistory } from './history-marker.js?v=history-rubrics';
-import { makeHistoryTask } from './history-mark-rubric.mjs';
+import { levelsFor, makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=2027';
 import { paperOneMocks, paperTwoMocks, paperFourMocks } from './history-mocks.js?v=2027';
 import { courseworkSyllabus, overviewPrompts } from './history-coursework.js';
@@ -28,7 +31,14 @@ const topicGroups = [
 ];
 const allTopics = topicGroups.flatMap(([, , topics]) => topics);
 const topicTitles = Object.fromEntries(allTopics.map(([id, title]) => [id, title]));
-const allQuestions = [...recallQuestions, ...questions];
+const extraRecall = expandHistoryRecall(studyTopics);
+const allQuestions = [...recallQuestions, ...questions, ...extraRecall.quizzes];
+
+function randomOther(size, current) {
+  if (size < 2) return 0;
+  const offset = Math.floor(Math.random() * (size - (current >= 0 ? 1 : 0)));
+  return current >= 0 && offset >= current ? offset + 1 : offset;
+}
 
 function courseTopics() {
   const { core: option, depth } = state.course;
@@ -473,9 +483,19 @@ function markingPanel(draft, task) {
 
 function markedWriting(id, label, task) {
   const draft = writing(id, label);
-  const guidance = reveal('Show marking guidance', task.guidance);
+  const guidance = reveal('Self-marking scheme · ' + task.marks + ' marks', task.guidance);
+  if (task.type.startsWith('p4-')) {
+    const bands = element('ol');
+    const descriptions = task.type === 'p4-account'
+      ? ['No creditable material.', 'Isolated relevant knowledge.', 'Some relevant developments with mostly accurate detail and some structure.', 'The main developments are accurately covered in a logical sequence.']
+      : ['No creditable material.', 'General knowledge with limited focus.', 'Assertions about significance with little support.', 'One aspect of significance explained.', 'Several aspects explained, with any judgement partly supported.', 'Several well-supported aspects weighed in a clear, evidenced judgement.'];
+    for (const [level, [low, high]] of levelsFor(task).entries()) {
+      bands.append(element('li', (low === high ? low : low + '–' + high) + ' marks. ' + descriptions[level]));
+    }
+    guidance.append(bands);
+  }
   return [draft, markingPanel(draft, task).panel, guidance,
-    ...(task.example ? [reveal('Show model answer', task.example)] : [])];
+    ...(task.example ? [reveal(task.type.startsWith('p4-') ? 'Show model answer excerpt' : 'Show model answer', task.example)] : [])];
 }
 
 function topicDrill(id, prompt, guidance) {
@@ -484,20 +504,18 @@ function topicDrill(id, prompt, guidance) {
 }
 
 function renderSkillMarking() {
-  const rubrics = {
-    causes: ['p1-explain', 'p1-explain'],
-    sources: ['p1-describe', 'p1-explain'],
-    comparison: ['p1-describe', 'p1-evaluate']
-  };
   for (const exercise of document.querySelectorAll('.history-skill-exercise')) {
     for (const [index, practice] of [...exercise.querySelectorAll('.practice')].entries()) {
-      const type = rubrics[exercise.dataset.skill][index];
-      const marks = { 'p1-describe': 4, 'p1-explain': 6, 'p1-evaluate': 10 }[type];
+      const [marks, example, guidance] = skillMarking[exercise.dataset.skill][index];
       const prompt = practice.querySelector('p').textContent;
-      const example = practice.querySelector('details p').textContent;
-      const task = makeHistoryTask('1', { marks, prompt, guidance: example }, { example });
+      const model = practice.querySelector('details');
+      model.querySelector('summary').textContent = 'Show model answer';
+      model.querySelector('p').textContent = example;
+      const task = makeHistoryTask('1', { marks, prompt, guidance }, { example });
       const draft = writing('skills-' + exercise.dataset.skill + '-' + index, 'Your answer');
-      practice.append(draft, markingPanel(draft, task).panel);
+      const scheme = element('section', '', 'history-skill-scheme');
+      scheme.append(element('h5', 'Self-marking scheme · ' + marks + ' marks'), element('p', guidance));
+      model.before(draft, markingPanel(draft, task).panel, scheme);
     }
   }
 }
@@ -538,7 +556,8 @@ function renderFlashcards() {
   let index = 0;
   const previous = action('Previous', () => move(-1, previous));
   const next = action('Next', () => move(1, next));
-  controls.append(previous, next);
+  const random = action('Randomise card', () => move(randomOther(facts.length, index) - index));
+  controls.append(previous, next, random);
   panel.append(deckHeader, meter, card, announcement, controls, jumpField);
 
   function createFace(title, content, hint, side) {
@@ -576,6 +595,7 @@ function renderFlashcards() {
     jumpSelect.value = String(index);
     previous.disabled = index === 0;
     next.disabled = index === facts.length - 1;
+    random.disabled = facts.length < 2;
   }
 
   function progress() {
@@ -593,8 +613,12 @@ function renderFlashcards() {
   function loadSection() {
     const sections = studyTopics[select.value];
     const current = sectionSelect.value;
-    facts = (current === 'all' ? sections : [sections[Number(current)]])
-      .flatMap(({ title, facts }) => facts.map((fact) => ({ ...fact, title })));
+    const selected = current === 'all' ? sections.map((_, index) => index) : [Number(current)];
+    const extra = extraRecall.flashcards[select.value];
+    facts = [
+      ...selected.flatMap((i) => sections[i].facts.map((fact) => ({ ...fact, title: sections[i].title }))),
+      ...selected.flatMap((i) => extra[i].map((fact) => ({ ...fact, title: sections[i].title })))
+    ];
     index = Math.min(progress().cards[current] ?? 0, facts.length - 1);
     jumpSelect.replaceChildren();
     addOptions(jumpSelect, facts.map((fact, number) => [String(number), (number + 1) + '. ' + fact.prompt]));
@@ -638,13 +662,31 @@ function renderQuiz() {
   output.replaceChildren(controls, related, body);
   const setSize = 10;
   let bank = [];
+  let currentSet = [];
+  let randomOrder;
+
+  const random = action('Randomise questions', () => {
+    const candidates = bank.filter((question) => !currentSet.includes(question));
+    const shuffled = [...candidates, ...currentSet];
+    // Draw from unseen-in-this-set questions first, then fill a small topic's remaining slots.
+    for (let i = 0; i < Math.min(setSize, shuffled.length); i++) {
+      const limit = Math.max(i + 1, i < candidates.length ? candidates.length : shuffled.length);
+      const j = i + Math.floor(Math.random() * (limit - i));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    randomOrder = shuffled;
+    setSelect.selectedIndex = 0;
+    renderSet();
+  });
+  controls.append(random);
 
   function renderSet() {
     const start = Number(setSelect.value) * setSize;
     const quiz = element('form', '', 'history-quiz-form');
     const score = element('p');
     score.setAttribute('role', 'status');
-    const cards = bank.slice(start, start + setSize).map(([id, question, choices, correct, explanation], index) => {
+    currentSet = (randomOrder || bank).slice(start, start + setSize);
+    const cards = currentSet.map(([id, question, choices, correct, explanation], index) => {
       const fieldset = element('fieldset', '', 'history-card');
       const name = 'quiz-question-' + (start + index + 1);
       fieldset.append(element('legend', (start + index + 1) + '. ' + question));
@@ -718,6 +760,8 @@ function renderQuiz() {
     state.quizTopic = select.value;
     const included = new Set(select.value === 'all' ? topics.map(([id]) => id) : [select.value]);
     bank = allQuestions.filter(([id]) => included.has(id));
+    randomOrder = undefined;
+    random.disabled = bank.length < 2;
     setSelect.replaceChildren();
     for (let start = 0; start < bank.length; start += setSize) {
       const option = element('option', 'Questions ' + (start + 1) + '–' + Math.min(start + setSize, bank.length) + ' of ' + bank.length);
@@ -742,6 +786,66 @@ function practiceCard(id, title, description) {
   card.id = 'history-' + id;
   card.append(element('h3', title), element('p', description));
   return card;
+}
+
+function renderPaperFour(container, activeDepth) {
+  const { field, select } = topicSelector(Object.values(depths), 'Paper 4 depth study', state.paperFourDepth || activeDepth);
+  const { field: setField, select: setSelect } = topicSelector([], 'Paper 4 question set');
+  const filters = element('div', '', 'history-study-filters');
+  const workspace = element('section', '', 'history-question-workspace');
+  const random = action('Randomise question set', () => {
+    setSelect.selectedIndex = randomOther(setSelect.length, setSelect.selectedIndex);
+    showSet();
+  });
+  filters.append(field, setField, random);
+  container.append(filters, workspace, flagButton('paper-4', 'Paper 4 depth-study practice'));
+  let groups;
+
+  function showSet() {
+    const index = setSelect.selectedIndex;
+    const depthId = select.value;
+    const group = groups[index];
+    state.practiceSelections['paper4-' + depthId] = index;
+    workspace.replaceChildren(element('h4', group.parts[0].prompt.slice('Write an account of '.length, -1)
+      .replace(/^./, (initial) => initial.toUpperCase())));
+    group.parts.forEach((part, partIndex) => {
+      const section = element('section', '', 'history-paper-four-part');
+      section.append(element('h5', 'Part ' + part.letter.toUpperCase() + ' · ' + part.marks + ' marks'),
+        element('p', part.prompt),
+        ...markedWriting('paper-4-direct-' + depthId + '-' + index + '-' + part.letter, 'Your answer to part ' + part.letter.toUpperCase(),
+          makeHistoryTask('4', part, { example: paperFourModels[depthId][index][partIndex] })));
+      workspace.append(section);
+    });
+    save();
+  }
+
+  function loadDepth() {
+    const depthId = select.value;
+    groups = paperFourMocks.flatMap((exam) => exam.sections.find(({ id }) => id === depthId).groups);
+    setSelect.replaceChildren();
+    addOptions(setSelect, groups.map(({ parts }, index) =>
+      [String(index), (index + 1) + '. ' + parts[0].prompt.slice('Write an account of '.length, -1)]));
+    setSelect.selectedIndex = Math.min(state.practiceSelections['paper4-' + depthId] ?? 0, groups.length - 1);
+    showSet();
+  }
+
+  select.addEventListener('change', () => {
+    state.paperFourDepth = select.value;
+    loadDepth();
+  });
+  setSelect.addEventListener('change', showSet);
+  loadDepth();
+
+  const oldDrafts = Object.values(depths).filter(([id]) => state.drafts['paper-4-' + id]?.trim());
+  if (oldDrafts.length) {
+    const earlier = element('details');
+    earlier.append(element('summary', 'Earlier depth-study drafts'));
+    for (const [id, title, , prompt, guidance] of oldDrafts) {
+      earlier.append(element('h4', title), element('p', prompt),
+        ...markedWriting('paper-4-' + id, 'Your earlier answer', topicDrill(id, prompt, guidance)));
+    }
+    container.append(earlier);
+  }
 }
 
 function renderPractice(focus) {
@@ -776,6 +880,13 @@ function renderPractice(focus) {
   browser.append(results, prompt);
   const related = element('div', '', 'history-study-related');
   let entries = [];
+  let matches = [];
+  const random = action('Randomise question', () => {
+    const current = matches.findIndex(({ key }) => key === state.practiceSelections[topicSelect.value]);
+    showQuestion(matches[randomOther(matches.length, current)], true);
+    save();
+  });
+  filters.append(random);
 
   function questionMeta(entry) {
     return [entry.marks && entry.marks + ' marks', state.drafts[entry.draftId]?.trim() && 'Saved draft'].filter(Boolean).join(' · ');
@@ -810,9 +921,10 @@ function renderPractice(focus) {
     const query = matchingText(questionSearch.value);
     const type = marksSelect.value;
     list.replaceChildren();
-    const matches = entries.filter(({ key, marks, prompt, section }) =>
+    matches = entries.filter(({ key, marks, prompt, section }) =>
       (type === 'all' || (type === 'ai' ? key === 'ai' : type === String(marks))) &&
       matchingText(prompt + ' ' + section).includes(query));
+    random.disabled = matches.length === 0;
     count.textContent = matches.length === 1 ? '1 question' : matches.length + ' questions';
     let group;
     for (const entry of matches) {
@@ -882,11 +994,7 @@ function renderPractice(focus) {
 
   if (state.course.route !== '3') {
     const paper4 = practiceCard('paper-4', 'Paper 4 · Alternative to Coursework', '1 hour · 40 marks. Practise a structured account followed by an assessment of significance.');
-    if (depth) {
-      paper4.append(element('h4', depth[1]), element('p', depth[3]),
-        ...markedWriting('paper-4-' + depth[0], 'Your answer', topicDrill(depth[0], depth[3], depth[4])),
-        flagButton('paper-4', 'Paper 4 depth-study practice'));
-    } else paper4.append(element('p', 'Choose a depth study in Course settings to see the writing prompt.'));
+    renderPaperFour(paper4, depth?.[0]);
     grid.append(paper4);
   }
 
