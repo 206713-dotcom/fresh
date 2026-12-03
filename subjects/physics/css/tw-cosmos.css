@@ -1,0 +1,116 @@
+/* Twistor — reading and problem surfaces, and the "Your universe" home (js/tw-cosmos.js). Loaded last.
+   What the research says, and what this file does with it:
+   - Dark text on a light background is read more accurately than light on dark (the positive-polarity advantage:
+     Piepenbrock, Mayr & Buchner 2014, proofreading), though the gap shrinks in dim rooms (Dobres et al. 2017). So the
+     site keeps its night sky for finding your way, but the panes you read and solve in are lit pages.
+   - Larger text read and understood better on screen up to about 18 pt, about 24 px (Rello, Pielot & Marcos 2016);
+     10–12 pt hurt comprehension. Notes were 15 px; they are now 19 px (17.5 px on phones), line height 1.62.
+   - Readers prefer about 55 characters a line; long lines can be read fast but are judged hardest (Dyson & Kipping
+     1998; Dyson & Haselgrove 2001). Notes ran to about 100; text is now held to 34 em, about 62–68 characters.
+   - Cues that mark what matters help, d ≈ 0.38 (Alpizar, Adesope & Wong 2020), most for beginners (Richter et al.
+     2016). Each kind of thing keeps one look: equations a ruled box in the topic's strand colour, quick checks a
+     "check yourself" box, key terms bold ink. Colour is never the only signal: each also has a label or shape.
+   - Decorative extras that are interesting but irrelevant lower learning (seductive details: Rey 2012; decorative
+     animation: Pink & Newton 2020), so nothing here moves or decorates inside a reading or problem pane.
+   - Pleasant colour in the learning graphics themselves helps a little (Brom et al. 2018, d ≈ 0.3–0.4), which is why
+     the strand colours stay in diagrams and signals rather than in backgrounds.
+   - Claims that red sharpens detail work and blue creativity (Mehta & Zhu 2009), or that red lowers test scores
+     (Elliot et al. 2007), have not held up (Steele 2014; Gnambs 2020 meta-analysis). So no hue here is chosen to
+     "prime" the mind; the problem pane differs from the notes to say "you are working now" (squared paper, cooler),
+     and "not yet" is amber with words, not alarm red. */
+
+/* ---------- the home: your universe ---------- */
+.hh.tw-sky .hh-in { pointer-events: none; }
+.hh.tw-sky .hh-copy, .hh.tw-sky .hh-copy * { pointer-events: auto; }
+.hh.tw-sky canvas#hero-galaxy { touch-action: pan-y; }
+.hh.tw-sky .hh-cap { pointer-events: none; max-width: 26em; font-style: normal; font-family: var(--f-display, "Jost", system-ui, sans-serif); font-size: 13.5px; }
+.hh.tw-sky .hh-cap b { color: inherit; font-weight: 600; }
+.tw-sky-line { margin: 18px 0 0; font: 400 15.5px/1.55 var(--f-display, "Jost", system-ui, sans-serif); color: #b9c3dc; }
+.tw-sky-line b { color: #fff3e2; font-weight: 600; }
+.tw-sky-line i { font-style: normal; opacity: 0.5; }
+.tw-sky-line a, .tw-sky-new a { color: #ffd59a; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.tw-sky-line .tw-fade { color: #c9b8ff; }
+.tw-sky-new { margin: 6px 0 0; font: 400 14.5px/1.5 var(--f-display, "Jost", system-ui, sans-serif); color: #d7dcf0; }
+.tw-sky-tip { position: absolute; z-index: 6; left: 0; top: 0; pointer-events: none; transform: translate(-50%, calc(-100% - 16px)); padding: 8px 12px; border-radius: 10px; background: rgba(10, 12, 34, 0.94); border: 1px solid rgba(170, 178, 255, 0.3); box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.8); color: #f1f3ff; font: 500 13.5px/1.35 var(--f-display, "Jost", system-ui, sans-serif); white-space: nowrap; }
+.tw-sky-tip small { display: block; margin-top: 2px; font-weight: 400; font-size: 12px; color: #aab2d6; }
+
+/* ---------- the lit page: notes ---------- */
+/* in the dark theme the pane takes the light theme's colours, so every part of it (buttons, boxes, maths) follows */
+html:not([data-theme="light"]) body[data-page="topic"] :is(#pane-notes, #pane-practice) {
+  --bg: #f8f6f0; --void: #f8f6f0; --deep: #efede6; --panel: #ffffff; --panel-2: #f2f0e9; --well: #f2f0ea;
+  --surface: #ffffff; --surface-2: #f3f1ea; --input: #ffffff; --chat-bg: #ffffff; --bubble: #efeef6;
+  --line: rgba(26, 28, 58, 0.12); --line-2: rgba(26, 28, 58, 0.24);
+  --ink: #16182c; --dim: #585c74; --accent: #4246c4; --field: #1d679f; --hi: #8f4d0e; --photon: #8f4d0e; --gold: #a0600f;
+  --good: #146b45; --warn: #9a4f08; --pink: #9b2b78; --on-ink: #ffffff; --ink-h: #0c0e26;
+  --btn-bg: #ffffff; --btn-bg-h: #efeef5; --toast-bg: #ffffff; --dialog-bg: #ffffff;
+  --t-strong: #111327; --t-body: #20233b; --t-soft: #3d4160; --t-idea: #20233b; --t-sol: #282b47; --t-hint: #282b47; --t-h3: #111327;
+  --tint: rgba(30, 32, 96, 0.035); --tint-2: rgba(30, 32, 96, 0.07); --sel: rgba(66, 70, 196, 0.16); --result-line: rgba(143, 77, 14, 0.32);
+  --ok-bg: rgba(20, 107, 69, 0.08); --part-bg: rgba(154, 79, 8, 0.09); --bad-bg: rgba(154, 79, 8, 0.09);
+  --tw-card: #ffffff; --tw-card-line: rgba(26, 28, 58, 0.14); --tw-card-line-h: rgba(26, 28, 58, 0.32);
+  --glow: rgba(66, 70, 196, 0.25); --glow-hi: rgba(143, 77, 14, 0.3);
+  color: var(--t-body); color-scheme: light;
+}
+body[data-page="topic"] #pane-notes {
+  margin-top: 14px; padding: clamp(20px, 3.4vw, 46px) clamp(18px, 3.6vw, 52px) clamp(26px, 3.4vw, 46px);
+  border-radius: 18px; background: #f8f6f0; color: var(--t-body);
+  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+html[data-theme="light"] body[data-page="topic"] #pane-notes { background: #fdfcf8; box-shadow: 0 1px 2px rgba(16, 36, 72, 0.05), 0 0 0 1px rgba(26, 28, 58, 0.08); }
+body[data-page="topic"] #pane-notes :is(p, li, dd, dt, summary) { font-size: 19px; line-height: 1.62; }
+body[data-page="topic"] #pane-notes :is(p, li, dd, dl, h2, h3, h4, summary, .notes-head) { max-width: 34em; }
+body[data-page="topic"] #pane-notes :is(ul, ol) { max-width: 35.5em; }
+body[data-page="topic"] #pane-notes p { color: var(--t-body); }
+body[data-page="topic"] #pane-notes h3 { font-size: 1.42em; line-height: 1.22; margin: 1.6em 0 0.5em; color: var(--t-h3); }
+body[data-page="topic"] #pane-notes h2 { color: var(--t-strong); }
+body[data-page="topic"] #pane-notes b, body[data-page="topic"] #pane-notes strong { color: var(--t-strong); font-weight: 650; }
+/* equations: one look everywhere, a ruled box in the topic's strand colour */
+body[data-page="topic"] #pane-notes .eqc {
+  border-left: 3px solid color-mix(in oklab, var(--strand, #58c4dd) 70%, #10122a);
+  background: color-mix(in oklab, var(--strand, #58c4dd) 9%, #ffffff); border-radius: 0 12px 12px 0; padding: 12px 18px; margin: 18px 0;
+}
+/* key terms */
+body[data-page="topic"] #pane-notes dt { color: color-mix(in oklab, var(--strand, #58c4dd) 45%, #10122a); font-weight: 650; }
+body[data-page="topic"] #pane-notes dd { margin-left: 0; margin-bottom: 0.6em; color: var(--t-body); }
+/* quick checks: retrieval, marked as such */
+body[data-page="topic"] #pane-notes details.gd-ck {
+  position: relative; max-width: 34em; margin: 16px 0; padding: 12px 16px 12px 46px; border-radius: 12px;
+  background: #f1eefb; border: 1px solid rgba(98, 74, 196, 0.22);
+}
+body[data-page="topic"] #pane-notes details.gd-ck::before {
+  content: "?"; position: absolute; left: 14px; top: 13px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  background: #5b45b8; color: #fff; font: 700 13px/1 var(--f-display, "Jost", system-ui, sans-serif);
+}
+body[data-page="topic"] #pane-notes details.gd-ck > summary { color: #3e2d8f; font-weight: 600; cursor: pointer; }
+/* steps of the guide: numbered, with room to breathe */
+body[data-page="topic"] #pane-notes li.gd-step { margin-bottom: 0.9em; }
+body[data-page="topic"] #pane-notes .gd-n { color: color-mix(in oklab, var(--strand, #58c4dd) 55%, #10122a); }
+body[data-page="topic"] #pane-notes mjx-container { color: var(--t-strong); }
+
+/* ---------- the working page: practice, on squared paper ---------- */
+body[data-page="topic"] #pane-practice {
+  margin-top: 14px; padding: clamp(18px, 3vw, 40px) clamp(16px, 3vw, 44px) clamp(24px, 3vw, 40px); border-radius: 18px;
+  background-color: #f2f5f9; color: var(--t-body);
+  background-image: linear-gradient(rgba(36, 76, 140, 0.075) 1px, transparent 1px), linear-gradient(90deg, rgba(36, 76, 140, 0.075) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: -1px -1px;
+  box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+html[data-theme="light"] body[data-page="topic"] #pane-practice { box-shadow: 0 0 0 1px rgba(26, 28, 58, 0.08); }
+body[data-page="topic"] #pane-practice :is(.pcq, .exq2) { background: #ffffff; border: 1px solid rgba(26, 28, 58, 0.12); box-shadow: 0 1px 2px rgba(16, 36, 72, 0.06), 0 12px 28px -22px rgba(16, 36, 72, 0.4); }
+body[data-page="topic"] #pane-practice :is(.pcq-q, .exq-q) { font-family: var(--f-text, "Source Serif 4", Georgia, serif); font-size: 19px; line-height: 1.55; max-width: 36em; color: var(--t-strong); }
+body[data-page="topic"] #pane-practice textarea { font-size: 17px; line-height: 1.5; background: #fbfcfe; color: var(--t-strong); border-color: rgba(26, 28, 58, 0.22); }
+body[data-page="topic"] #pane-practice textarea:focus-visible { outline: 2px solid #3a63b8; outline-offset: 1px; }
+body[data-page="topic"] #pane-practice :is(.pcq-sol, .pcq-hints, .psol, .pcq-fb) :is(p, li) { font-size: 17px; line-height: 1.58; }
+body[data-page="topic"] #pane-practice .pcq-n { color: color-mix(in oklab, var(--strand, #58c4dd) 50%, #10122a); }
+body[data-page="topic"] #pane-practice .pcq-act .btn.primary { background: #23306b; border-color: #23306b; color: #ffffff; }
+body[data-page="topic"] #pane-practice .pcq-act .btn.primary:hover { background: #2f3f88; border-color: #2f3f88; }
+
+/* phones */
+@media (max-width: 600px) {
+  body[data-page="topic"] #pane-notes :is(p, li, dd, dt, summary) { font-size: 17.5px; line-height: 1.6; }
+  body[data-page="topic"] #pane-practice :is(.pcq-q, .exq-q) { font-size: 17.5px; }
+  body[data-page="topic"] :is(#pane-notes, #pane-practice) { border-radius: 14px; margin-inline: -6px; }
+  .tw-sky-line { font-size: 14.5px; }
+}
+@media print {
+  body[data-page="topic"] :is(#pane-notes, #pane-practice) { box-shadow: none; background: #fff; padding: 0; }
+}
