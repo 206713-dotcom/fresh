@@ -1111,13 +1111,11 @@ void main(){
 
   // ---------------------------------------------------------------- loop
   let raf = 0, t0 = 0, px = 0, py = 0, tpx = 0, tpy = 0;
-  // The band draws at about 30 frames a second, and holds its last picture while the page is being
-  // scrolled, so scrolling past it stays smooth.
-  let lastDraw = 0, scrollingUntil = 0;
-  addEventListener('scroll', () => { scrollingUntil = performance.now() + 180; }, { passive: true });
+  // The band draws at about 30 frames a second and keeps moving while the page scrolls.
+  let lastDraw = 0;
   function frame(now, once) {
     if (!once) raf = visible && !document.hidden && !reduce.matches ? requestAnimationFrame(frame) : 0;
-    if (!once && (now - lastDraw < 31 || now < scrollingUntil)) return;
+    if (!once && (now - lastDraw < 31)) return;
     lastDraw = now;
     if (!t0) t0 = now;
     const t = reduce.matches ? 40 : (now - t0) / 1000;
@@ -1395,11 +1393,10 @@ void main(){
   }
 
   let start = 0, raf = 0, visible = false;
-  let lastBB = 0, bbScrollUntil = 0;
-  addEventListener('scroll', () => { bbScrollUntil = performance.now() + 140; }, { passive: true });
+  let lastBB = 0;
   function frame(now) {
     raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
-    if (lastBB && (now - lastBB < 31 || now < bbScrollUntil)) return; // ~30 fps, like the Since 1958 band: the shadowBlur glow is costly
+    if (lastBB && (now - lastBB < 31)) return; // ~30 fps, like the Since 1958 band: the shadowBlur glow is costly
     lastBB = now;
     if (!start) start = now;
     draw(((now - start) / 1000) % LOOP);
