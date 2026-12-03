@@ -42,3 +42,18 @@ The [transfer set](2027-written-transfer-cases.json) contains 40 synthetic refer
 On the separate 40-answer point-marking holdout, evidence calibration improved exact total marks from 11/40 to 24/40. A classifier using internal Qwen representations and additional training cases scored 23/40 on that same holdout. The discussion trial selected the correct level on 5/10 transfer answers and the correct exact mark on 2/10. None of these results supports changing the browser's written model.
 
 A larger local model is the next experiment. The local shell could not reach the model host, the browser download did not complete, and the Mac system model returned errors before scoring any answer. On a network-enabled executor, run a larger quantized model on both frozen sets before any further tuning. Treat both sets as comparison sets once their results have informed tuning, then use new question IDs and independently checked reference marks for final validation.
+
+## Re-running the written benchmark
+
+The checker exports 80 cases without their reference marks. Supply a JSON object that maps each case ID to the model's predicted whole mark.
+
+```sh
+python3 subjects/economics/benchmarks/score-written-benchmark.py --manifest
+python3 subjects/economics/benchmarks/score-written-benchmark.py --predictions predictions.json
+```
+
+The checker reports exact accuracy separately for every mark type in each set. Missing, malformed and out-of-range marks count as misses. It exits successfully only if every group reaches 95%. Each group currently has ten responses, so one error puts that group below the threshold. These two sets are regression sets. A final accuracy claim also requires new questions and independently checked reference marks.
+
+## Discussion feature experiment
+
+A separately trained ordinal classifier based on answer structure and overlap with the mark scheme achieved 150/150 exact marks on question-disjoint answers from the original synthetic generator. It scored 2/10 on each of the two recorded 8-mark questions and 0/3 on the archived examiner-marked examples reserved for testing. A simple word-count baseline scored 115/150 on the generator's test set. The generator's test score therefore provides weak evidence of marking real explanations or discussions.
