@@ -1,4 +1,4 @@
-// Reward rules shared by the Netlify function and the local edition.
+// Reward rules for browser-local PyCoins.
 import {LESSONS,QUESTS,QUIZZES} from '../lessons.js';
 import {IGCSE_TOPICS} from '../igcse.js';
 import {IGCSE_DEPTH} from '../igcse-depth.js';

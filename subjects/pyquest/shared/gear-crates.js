@@ -39,7 +39,7 @@ function validateWallet(wallet) {
     throw Object.assign(Error('Your collection needs administrator review.'), {status:409});
 }
 
-// The browser-local collection keeps copies. The school server's wallet still uses distinct items.
+// duplicates: true keeps copies of gear; false draws only items not yet owned.
 export function authorizeRandomCrate(wallet, crateId, rollInt, {duplicates = false} = {}) {
   if (typeof crateId !== 'string' || !/^[a-z]+$/.test(crateId))
     throw Object.assign(Error('Unknown crate.'), {status:400});
@@ -52,7 +52,7 @@ export function authorizeRandomCrate(wallet, crateId, rollInt, {duplicates = fal
     throw Object.assign(Error(`You need ${odds.crate.cost-wallet.coins} more GIS Points to open this crate.`), {status:400});
   const roll = rollInt(odds.totalWeight);
   if (!Number.isInteger(roll) || roll < 0 || roll >= odds.totalWeight)
-    throw Error('Invalid server random draw.');
+    throw Error('Invalid random draw.');
   let cutoff = 0;
   const result = odds.pool.find(x => (cutoff += x.weight) > roll);
   if (!result) throw Error('Random draw failed.');
