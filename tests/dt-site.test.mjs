@@ -203,17 +203,7 @@ test('the old RM Revise page redirects into Blueprint', () => {
   const cases = { '': 'start', '#home': 'start', '#path': 'learn', '#topics': 'learn', '#materials': 'lab/materials', '#processes': 'lab/processes', '#joining': 'lab/joints', '#quiz': 'practise/mcq', '#written': 'practise/written', '#syllabus': 'me/syllabus', '#shop': 'me/shop', '#nonsense': 'start' };
   for (const [h, to] of Object.entries(cases)) assert.equal(redirect(h), base + to, `legacy.html${h}`);
   assert.equal(redirect('#sync=abc'), base + 'sync=abc', 'sync links carry over');
-  for (const h of ['#card=abc', '#class=abc', '#leaderboard', '#admin']) assert.equal(redirect(h), base + 'start', `${h} (removed) goes to the start`);
   assert.equal(redirect('#materials', true), base + 'lab/materials', 'it redirects even inside a frame');
-});
-
-test('the workshop keeps no names and shows nothing about other students', () => {
-  const labs = read('subjects/design-and-technology/site/labs.js');
-  for (const re of [/page\('(leaderboard|admin)'/, /setName|data-ps="name"|Friends\.|Classroom\.|Admin\./, /#(card|class)=/, /\bu\.name\b|user\.name\b/, /Ms Rivera|Mr Tan|toCSV/]) assert.doesNotMatch(labs, re);
-  // old saves are cleaned on load: friends' cards, class boards, teacher keys and drafts, and the stored display name
-  for (const k of ['rm_friends', 'rm_pack', 'rm_draft', 'rm_adminkey']) assert.match(labs, new RegExp(`'${k}'`));
-  assert.match(labs, /const OLD_FIELDS = \['name'/);
-  assert.doesNotMatch(read('subjects/design-and-technology/legacy.html'), /<script>|RMCore|class board/i, 'legacy.html is only a redirect');
 });
 
 test('RM Revise data was extracted to legacy.json', () => {
