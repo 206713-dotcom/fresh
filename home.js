@@ -457,8 +457,8 @@ document.body.classList.add('fx');
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
     // Phones: the rings are smaller on screen, so far fewer particles give the same look
-    const perRing = light ? [1100, 1300, 1500] : [3000, 3400, 3800];
-    const motes = light ? 260 : 800;
+    const perRing = light ? [1100, 1300, 1500] : [2300, 2600, 2900];
+    const motes = light ? 260 : 600;
     const count = perRing.reduce((sum, value) => sum + value, 0) + motes;
     const data = new Float32Array(count * 5);
     let cursor = 0;
@@ -491,9 +491,9 @@ document.body.classList.add('fx');
     const stage = {
       canvas,
       dpr: 1,
-      maxDpr: light ? 1.25 : 1.5,
-      budget: light ? 0.55e6 : 1.6e6,
-      skyScale: light ? 0.38 : 0.5,
+      maxDpr: light ? 1.25 : 1.25,
+      budget: light ? 0.55e6 : 1.15e6,
+      skyScale: light ? 0.38 : 0.4,
       skyBands: 3,
       count,
       skyWidth: 2,
