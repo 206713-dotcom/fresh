@@ -1,0 +1,124 @@
+/* EcBiz Business: "Boardroom" theme (visual layer only, loaded last).
+   Graphite and signal orange on gallery-white paper, sharp 6px corners, pinstripe surfaces and hard
+   offset shadows, keeping Bodoni Moda headings from luxe.css. Like luxe.css, every rule sits under
+   html.lx-on (default theme only), so the Theme shop and dark mode are untouched. No new JS or fonts. */
+
+html.lx-on:root {
+  --lx-ledger: #15181f; --lx-ledger-2: #252a34; --lx-paper: #f3f2ef; --lx-card: #fffffd;
+  --lx-ink: #121418; --lx-ink-2: #4a4e57; --lx-brass: #b4410e; --lx-brass-lite: #ff7a2f;
+  --lx-hair: rgba(18, 20, 24, .14);
+  --lx-frame: inset 0 0 0 0 transparent;
+  --lx-lift: 0 1px 0 rgba(18, 20, 24, .06), 0 14px 26px -20px rgba(18, 20, 24, .5);
+  /* the Fresh base tokens the rest of biz.css reads */
+  --accent: #b4410e; --accent-2: #8f330a; --fresh: #15181f; --fresh-deep: #0d0f13;
+  --tint: #fbe9dd; --lime: #ffd9bf; --lime-2: #fbefe6;
+  --ch0: #1f4fa3; --ch1: #b4410e; --ch2: #a3203f; --ch3: #0f6b7a; --ch4: #7f620f; --ch5: #4b3f9e;
+  --hue: #1f4fa3;
+  --bz-shadow-hard: 4px 4px 0 #121418;
+  --bz-stripe: repeating-linear-gradient(90deg, rgba(18, 20, 24, .045) 0 1px, transparent 1px 14px);
+}
+
+/* ---------- page: pinstripe paper ---------- */
+html.lx-on:root body {
+  background-color: var(--lx-paper);
+  background-image: var(--bz-stripe), linear-gradient(180deg, #e9e7e2 0, var(--lx-paper) 320px);
+  background-size: auto, 100% 100%;
+}
+html.lx-on:root body ::selection { background: rgba(255, 122, 47, .3); color: var(--lx-ink); }
+
+/* ---------- headings ---------- */
+html.lx-on:root body .page-head h1, html.lx-on:root body .lect-head h1, html.lx-on:root body .start h1 { font-weight: 700; letter-spacing: -.02em; }
+html.lx-on:root body .start h1 em, html.lx-on:root body .page-head h1 em { color: var(--lx-brass); }
+
+/* section rules: a black bar with an orange lead, replacing the guilloché band and rosette */
+html.lx-on:root body .notes h2::before,
+html.lx-on:root body .page-head::before,
+html.lx-on:root body .lect-head::after {
+  height: 3px; opacity: 1;
+  background: linear-gradient(90deg, var(--lx-brass-lite) 0 56px, var(--lx-ink) 56px 100%);
+}
+html.lx-on:root body .notes h2::before { height: 2px; background: linear-gradient(90deg, var(--lx-brass-lite) 0 40px, rgba(18, 20, 24, .22) 40px 100%); }
+html.lx-on:root body .notes h2 i { font-style: normal; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .08em; }
+html.lx-on:root body .page-head::after {
+  background: var(--bz-stripe); opacity: .9; border-radius: 50%;
+  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent); mask: radial-gradient(closest-side, #000 30%, transparent);
+}
+
+/* small labels: tracked capitals with a short orange tick, like a brand-studio deck */
+html.lx-on:root body .kicker, html.lx-on:root body .page-head .kicker, html.lx-on:root body .first-look .lbl,
+html.lx-on:root body .sec-row-head small, html.lx-on:root body .lect-nav small {
+  font-family: var(--display); font-style: normal; font-weight: 600; font-size: 12px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--lx-brass);
+}
+html.lx-on:root body .page-head .kicker::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 8px; vertical-align: middle; background: var(--lx-brass-lite); }
+
+/* ---------- panels: crisp boards with a hard shadow on hover ---------- */
+html.lx-on:root body .panel:not(.ai-card):not(.vid) { border-radius: 6px; border-color: rgba(18, 20, 24, .16); }
+html.lx-on:root body a.panel:not(.vid), html.lx-on:root body .lcard, html.lx-on:root body .toolcard, html.lx-on:root body .stage-pick a { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease; }
+html.lx-on:root body a.panel:not(.vid):hover, html.lx-on:root body .lcard:hover, html.lx-on:root body .toolcard:hover {
+  background: #fff; border-color: var(--lx-ink); box-shadow: var(--bz-shadow-hard); transform: translate(-2px, -2px);
+}
+html.lx-on:root body .lcard-top b { font-size: 28px; }
+html.lx-on:root body .sec-row::before { width: 6px; box-shadow: none; }
+html.lx-on:root body .sec-row .sec-num { border-radius: 6px; outline: 0; border-width: 2px; }
+html.lx-on:root body .sec-tile { border-radius: 4px; }
+html.lx-on:root body .sec-tile:hover { box-shadow: 3px 3px 0 var(--hue); }
+html.lx-on:root body .chap ol a:hover { background: var(--lime-2); }
+html.lx-on:root body .kp { border-radius: 6px; background: var(--lx-card); }
+
+/* section page numeral: graphite block with an orange figure */
+html.lx-on:root body .topic-no { background: var(--lx-ledger); background-image: var(--bz-stripe); }
+html.lx-on:root body .topic-no::after { display: none; }
+html.lx-on:root body .topic-no b { color: var(--lx-brass-lite); }
+
+/* dark cards (Local AI, videos) */
+html.lx-on:root body .ai-card, html.lx-on:root body .ai-card:hover, html.lx-on:root body .vid, html.lx-on:root body .vid:hover {
+  background: linear-gradient(120deg, #101318, var(--lx-ledger-2)); border: 1px solid rgba(255, 122, 47, .45); border-radius: 8px;
+}
+html.lx-on:root body .vid-play { box-shadow: 0 0 0 6px rgba(255, 122, 47, .18); }
+
+/* ---------- lesson page ---------- */
+html.lx-on:root body .first-look { border-radius: 6px; box-shadow: inset 5px 0 0 var(--hue, var(--lx-brass)), var(--lx-lift); }
+html.lx-on:root body .fig { border-radius: 8px; }
+html.lx-on:root body .fig-head { border-bottom: 3px solid var(--lx-brass-lite); }
+html.lx-on:root body .fig canvas { background:
+    linear-gradient(rgba(18, 20, 24, .05) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, rgba(18, 20, 24, .05) 1px, transparent 1px) 0 0 / 22px 22px, #fefefc; }
+html.lx-on:root body .notes strong, html.lx-on:root body .ms strong, html.lx-on:root body .first-look strong { background: linear-gradient(transparent 62%, rgba(255, 122, 47, .28) 0); }
+
+/* ---------- controls ---------- */
+html.lx-on:root body .btn { border-radius: 6px; box-shadow: none; letter-spacing: .01em; transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+html.lx-on:root body .btn:hover { background: var(--lx-ledger-2); box-shadow: 3px 3px 0 var(--lx-brass-lite); transform: translate(-1px, -1px); }
+html.lx-on:root body .btn.ghost { border-color: rgba(18, 20, 24, .35); }
+html.lx-on:root body .btn.ghost:hover { border-color: var(--lx-ink); box-shadow: 3px 3px 0 var(--lx-ink); }
+html.lx-on:root body .chip { border-radius: 4px; }
+html.lx-on:root body .chip.is-on { color: #fff; box-shadow: inset 0 -3px 0 var(--lx-brass-lite); }
+html.lx-on:root body :focus-visible { outline: 3px solid var(--lx-brass-lite); outline-offset: 2px; }
+
+/* ---------- top bar: graphite with an orange underline ---------- */
+html.lx-on:root body .bar { background: var(--lx-ledger); border-bottom: 2px solid var(--lx-brass-lite); box-shadow: 0 10px 24px -18px rgba(0, 0, 0, .6); }
+html.lx-on:root body .bar .tabs a:hover, html.lx-on:root body .bar .tool:hover { border-color: rgba(255, 122, 47, .4); }
+html.lx-on:root body .bar .tabs a.is-on, html.lx-on:root body .bar .tool.is-on { background: rgba(255, 122, 47, .16); border-color: rgba(255, 122, 47, .7); }
+html.lx-on:root body .bar .search input { border-color: rgba(255, 255, 255, .18); }
+
+/* ---------- home (start) ---------- */
+html.lx-on:root body .hero { background:
+    radial-gradient(60vmax 50vmax at 72% 46%, rgba(255, 255, 255, .8), rgba(255, 255, 255, 0) 60%),
+    linear-gradient(115deg, rgba(255, 122, 47, .09) 0 18%, transparent 18% 100%),
+    var(--bz-stripe),
+    linear-gradient(180deg, #e7e5e0, var(--lx-paper)); }
+html.lx-on:root body .hero::before { display: none; }
+html.lx-on:root body .start .eyebrow { font-family: var(--display); font-style: normal; font-weight: 600; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--lx-brass); }
+html.lx-on:root body .start .eyebrow::before { width: 18px; height: 3px; border-radius: 0; background: var(--lx-brass-lite); }
+html.lx-on:root body .stage-pick a { border-radius: 6px; box-shadow: var(--lx-lift); }
+html.lx-on:root body .stage-pick a:hover { border-color: var(--lx-ink); box-shadow: 4px 4px 0 var(--hue); transform: translate(-2px, -2px); }
+html.lx-on:root body .made-by { border-radius: 6px; }
+
+/* achievements band: graphite instead of ledger green */
+html.lx-on:root body .bt-ach-top.panel:not(.ai-card):not(.vid) { background: linear-gradient(120deg, #15181f, #2a303b) !important; border-color: #2a303b !important; }
+html.lx-on:root body .bt-ach-top .kicker { color: #ffb487 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.lx-on:root body a.panel:not(.vid):hover, html.lx-on:root body .lcard:hover, html.lx-on:root body .toolcard:hover,
+  html.lx-on:root body .btn:hover, html.lx-on:root body .stage-pick a:hover { transform: none; }
+}
