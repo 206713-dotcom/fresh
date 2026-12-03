@@ -1340,7 +1340,7 @@
       var flying = g.jetpackActive && now() < g.jetpackEnd;
       var cool = Math.max(0, Math.ceil((g.jetpackCooldownEnd - now()) / 1000));
       jet = '<button type="button" data-act="jetpack" class="kbd-jet"' + (flying || cool > 0 ? ' disabled' : '') +
-        ' title="Hold for 1 second to fly (Space, Shift, W, J, arena or this button)">' + ico('rocket', 14) +
+        ' title="Shift fires instantly; Space, W, J, arena or this button hold for 1 second">' + ico('rocket', 14) +
         '<span>' + (flying ? 'FLYING (' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's)'
           : cool > 0 ? 'Cooldown (' + cool + 's)' : '🚀 JETPACK (Hold 1s)') + '</span></button>';
     } else {
@@ -1423,7 +1423,7 @@
         var cool = Math.max(0, Math.ceil((g.jetpackCooldownEnd - now()) / 1000));
         jetHtml = '<span>' + (flying
           ? '🚀 JETPACK ACTIVE: ' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's'
-          : cool > 0 ? '⏳ Thruster cool: ' + cool + 's' : 'Jetpack ready [Hold Space 1s]') + '</span>';
+          : cool > 0 ? '⏳ Thruster cool: ' + cool + 's' : 'Jetpack ready [Shift instant · Space hold 1s]') + '</span>';
       }
       if (jetHtml !== st._jetHtml) { jetHost.innerHTML = jetHtml; st._jetHtml = jetHtml; }
     }
@@ -1697,6 +1697,13 @@
   /* Controls                                                             */
   /* ------------------------------------------------------------------ */
 
+  function startShiftJetpack(st) {
+    var g = st.game;
+    if (!g || g.state !== 'playing' || g.holdStart || g.jetpackActive) return;
+    g.holdTriggered = true;
+    g.holdSource = 'shift';
+    handleJetpack(st);
+  }
   function startJetpackHold(st, source) {
     var g = st.game;
     if (!g || g.state !== 'playing' || g.holdStart) return false;
@@ -1791,7 +1798,9 @@
       e.preventDefault(); handleShoot(st);
     } else if (e.code === 'KeyR' && !e.repeat) {
       e.preventDefault(); handleRefill(st);
-    } else if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyW' || e.code === 'KeyJ') && !e.repeat) {
+    } else if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat) {
+      e.preventDefault(); startShiftJetpack(st);
+    } else if ((e.code === 'KeyW' || e.code === 'KeyJ') && !e.repeat) {
       e.preventDefault(); startJetpackHold(st, 'thrust');
     } else if (e.code === 'Escape' || e.code === 'KeyP') {
       e.preventDefault(); pauseBattle(st);
@@ -1799,7 +1808,8 @@
   }
   function handleKeyUp(st, e) {
     if (e.code === 'Space' || e.code === 'ArrowUp') jumpEnd(st, 'key');
-    else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyW' || e.code === 'KeyJ') jumpEnd(st, 'thrust');
+    else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') jumpEnd(st, 'shift');
+    else if (e.code === 'KeyW' || e.code === 'KeyJ') jumpEnd(st, 'thrust');
   }
   function addFloat(st, text, x, y, color) {
     var host = st.content && st.content.querySelector('#eb-floats');
@@ -2562,7 +2572,7 @@
           if (!ok || st.destroyed) return;
           syncCoins(st); sCrit(st);
           node.textContent = '🚀 Jetpack Unlocked!'; node.disabled = true;
-          addFloat(st, '🚀 QUANTUM JETPACK UNLOCKED! Hold Space / Shift / W for 1s to Fly!', 100, 120, '#06b6d4');
+          addFloat(st, '🚀 QUANTUM JETPACK UNLOCKED! Shift instant, Space / W hold 1s to Fly!', 100, 120, '#06b6d4');
           if (st.screen === 'shop') renderShop(st); else { renderHud(st); syncControls(st); }
         });
         return;

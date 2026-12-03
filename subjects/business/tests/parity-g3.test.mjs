@@ -355,6 +355,10 @@ function jetReady(h) {
   const stat = h.host.querySelector('#eb-jetstat');
   return /Jetpack ready/.test((stat && stat.textContent) || '');
 }
+function jetCooling(h) {
+  const stat = h.host.querySelector('#eb-jetstat');
+  return /Thruster cool/.test((stat && stat.textContent) || '');
+}
 
 /* --------------------------------- tests -------------------------------- */
 test('G3: mount lobby then start battle creates a drawable canvas and battle controls', { skip }, async () => {
@@ -469,6 +473,53 @@ test('G3: repeated Space keydowns never restart the hold timer', { skip }, async
   h.setClock(T0 + 1250);
   runFrame(h);
   assert.equal(jetActive(h), true, 'the timer must still run from the first keydown');
+});
+
+test('G3: Shift fires the jetpack immediately and release starts cooldown', { skip }, async () => {
+  const T0 = 1_700_000_000_000;
+  const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+  const { mount } = bossApi(h.window);
+  mount(h.host);
+  await flush();
+  const canvas = await startBattle(h);
+
+  fire(h.window, 'keydown', { key: 'Shift', code: 'ShiftLeft', target: canvas });
+  runFrame(h);
+  assert.equal(jetActive(h), true, 'Shift must engage the jetpack at 0 ms with no hold');
+
+  fire(h.window, 'keydown', { key: 'Shift', code: 'ShiftRight', target: canvas, repeat: true });
+  assert.equal(jetActive(h), true, 'Shift key repeat must not stack or restart the jetpack');
+
+  fire(h.window, 'keyup', { key: 'Shift', code: 'ShiftLeft', target: canvas });
+  h.setClock(T0 + 300);
+  runFrame(h);
+  assert.equal(jetActive(h), false, 'releasing Shift must stop the jetpack');
+  assert.equal(jetCooling(h), true, 'releasing Shift must start the cooldown');
+});
+
+test('G3: W and J still require a 1 s hold', { skip }, async () => {
+  for (const [code, key] of [['KeyW', 'w'], ['KeyJ', 'j']]) {
+    const T0 = 1_700_000_000_000;
+    const h = makeHarness({ clock: T0, jetpackUnlocked: true });
+    const { mount } = bossApi(h.window);
+    mount(h.host);
+    await flush();
+    const canvas = await startBattle(h);
+
+    fire(h.window, 'keydown', { key, code, target: canvas });
+    h.setClock(T0 + 900);
+    runFrame(h);
+    assert.equal(jetActive(h), false, code + ' must still wait for the 1 s hold');
+
+    h.setClock(T0 + 1250);
+    runFrame(h);
+    assert.equal(jetActive(h), true, code + ' must engage after a 1 s hold');
+
+    fire(h.window, 'keyup', { key, code, target: canvas });
+    h.setClock(T0 + 1500);
+    runFrame(h);
+    assert.equal(jetActive(h), false, 'releasing ' + code + ' must stop the jetpack');
+  }
 });
 
 test('G3: canvas pointer hold uses the same 1 s jetpack rule as Space', { skip }, async () => {

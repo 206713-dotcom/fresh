@@ -974,7 +974,7 @@
           : "bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white border-cyan-400/50";
       jet = '<button type="button" data-act="jetpack" class="py-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-md active:scale-95 border cursor-pointer ' + cls + '"' +
         (flying || cool > 0 ? ' disabled' : '') +
-        ' title="Hold for 1 second to fly (Space, Shift, W, J, arena or this button)">' + ico("rocket", 14, flying ? "animate-bounce" : "") +
+        ' title="Shift fires instantly; Space, W, J, arena or this button hold for 1 second">' + ico("rocket", 14, flying ? "animate-bounce" : "") +
         '<span>' + (flying ? 'FLYING (' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's)'
           : cool > 0 ? 'Cooldown (' + cool + 's)' : '🚀 JETPACK (Hold 1s)') + '</span></button>';
     } else {
@@ -1093,7 +1093,7 @@
             ? '<div class="px-3 py-1 rounded-full bg-cyan-500/35 border border-cyan-400 text-cyan-100 font-mono text-xs font-black flex items-center gap-1.5 shadow-xl animate-pulse backdrop-blur-md">' + ico("rocket", 14, "text-cyan-300 animate-bounce") + '<span>JETPACK ACTIVE: ' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's</span></div>'
             : cool > 0
               ? '<div class="px-2.5 py-0.5 rounded-full bg-black/60 border border-neutral-700 text-neutral-400 font-mono text-[10px] flex items-center gap-1 backdrop-blur-sm"><span>⏳ Thruster Cool: ' + cool + 's</span></div>'
-              : '<div class="px-2.5 py-0.5 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 font-mono text-[10px] flex items-center gap-1 backdrop-blur-sm">' + ico("rocket", 12, "text-cyan-400") + '<span>Jetpack Ready [Hold Space 1s]</span></div>') +
+              : '<div class="px-2.5 py-0.5 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 font-mono text-[10px] flex items-center gap-1 backdrop-blur-sm">' + ico("rocket", 12, "text-cyan-400") + '<span>Jetpack Ready [Shift instant · Space hold 1s]</span></div>') +
           '</div>';
       }
       if (jetHtml !== st._jetHtml) { jetHost.innerHTML = jetHtml; st._jetHtml = jetHtml; }
@@ -1406,6 +1406,13 @@
     } catch (e) {}
   }
 
+  function startShiftJetpack(st) {
+    var g = st.game;
+    if (!g || g.state !== "playing" || g.holdStart || g.jetpackActive) return;
+    g.holdTriggered = true;
+    g.holdSource = "shift";
+    handleJetpack(st);
+  }
   function startJetpackHold(st, source) {
     var g = st.game;
     if (!g || g.state !== "playing" || g.holdStart) return false;
@@ -1504,7 +1511,9 @@
       e.preventDefault(); handleShoot(st);
     } else if (e.code === "KeyR" && !e.repeat) {
       e.preventDefault(); handleRefill(st);
-    } else if ((e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyW" || e.code === "KeyJ") && !e.repeat) {
+    } else if ((e.code === "ShiftLeft" || e.code === "ShiftRight") && !e.repeat) {
+      e.preventDefault(); startShiftJetpack(st);
+    } else if ((e.code === "KeyW" || e.code === "KeyJ") && !e.repeat) {
       e.preventDefault(); startJetpackHold(st, "thrust");
     } else if (e.code === "Escape" || e.code === "KeyP") {
       e.preventDefault(); pauseBattle(st);
@@ -1512,7 +1521,8 @@
   }
   function handleKeyUp(st, e) {
     if (e.code === "Space" || e.code === "ArrowUp") jumpEnd(st, "key");
-    else if (e.code === "ShiftLeft" || e.code === "ShiftRight" || e.code === "KeyW" || e.code === "KeyJ") jumpEnd(st, "thrust");
+    else if (e.code === "ShiftLeft" || e.code === "ShiftRight") jumpEnd(st, "shift");
+    else if (e.code === "KeyW" || e.code === "KeyJ") jumpEnd(st, "thrust");
   }
 
   /* Floating combat text lives in the DOM, not on the canvas (as in the
@@ -2262,7 +2272,7 @@
         syncCoins(st);
         sCrit(st);
         node.textContent = "🚀 Jetpack Unlocked!"; node.disabled = true;
-        addFloat(st, "🚀 QUANTUM JETPACK UNLOCKED! Hold Space / Shift / W for 1s to Fly!", 100, 120, "#06b6d4");
+        addFloat(st, "🚀 QUANTUM JETPACK UNLOCKED! Shift instant, Space / W hold 1s to Fly!", 100, 120, "#06b6d4");
         return;
       case "buyarmour": shopBuyArmour(st, id); return;
       case "equiparmour": EC.store.set("armour_id", id); sJump(st); renderShop(st); return;
