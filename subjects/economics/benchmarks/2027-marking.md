@@ -26,3 +26,19 @@ The written [fixture](2027-marker-baseline.json) gives each attempt as [referenc
 | Existing 1.5B Qwen Economics adapter with concise rubric prompt | 15/40 on the recorded written answers |
 
 The native trials isolate the language model. The live browser results also include EcBiz's relevance, entailment, and rubric logic. The trials do not support replacing the written marker or claiming 95% marking accuracy. The calculation change uses explicit results and method rules from the three question schemes. The identification scorer uses the named resources in its source and counts each resource once. Diagram images use a separate marker and are outside this benchmark.
+
+## Follow-up trials on unseen questions
+
+The [transfer set](2027-written-transfer-cases.json) contains 40 synthetic reference responses with ten attempts per question. The four IDs refer to the Economics exam practice bank. Each pair is `[expected mark, answer]`. The set covers poverty definitions, the budget balance in a recession, currency appreciation, and household insulation subsidies. These are working reference marks, with no independent examiner moderation. The transfer answers were kept out of model fitting and threshold selection.
+
+| Follow-up method | 2-mark | 4-mark | 6-mark | 8-mark | Exact total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct scoring with the underlying shipped model | 4/10 | 2/10 | 2/10 | 1/10 | 9/40 |
+| 20-step low-rank fine-tune | 4/10 | 3/10 | 2/10 | 3/10 | 12/40 |
+| 40-step low-rank fine-tune | 3/10 | 3/10 | 1/10 | 3/10 | 10/40 |
+| Calibrated checks for individual marking points, with scheme dependencies | 7/10 | 3/10 | 3/10 | — | 13/30 |
+| Discussion level selection followed by marking within the level | — | — | — | 2/10 | 2/10 |
+
+On the separate 40-answer point-marking holdout, evidence calibration improved exact total marks from 11/40 to 24/40. A classifier using internal Qwen representations and additional training cases scored 23/40 on that same holdout. The discussion trial selected the correct level on 5/10 transfer answers and the correct exact mark on 2/10. None of these results supports changing the browser's written model.
+
+A larger local model is the next experiment. The local shell could not reach the model host, the browser download did not complete, and the Mac system model returned errors before scoring any answer. On a network-enabled executor, run a larger quantized model on both frozen sets before any further tuning. Treat both sets as comparison sets once their results have informed tuning, then use new question IDs and independently checked reference marks for final validation.
