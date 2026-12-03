@@ -1,0 +1,51 @@
+# Fresh (gisfresh.me)
+
+School revision hub that brings together all the revision sites made for Garden International School.
+Live at gisfresh.me, served by GitHub Pages from github.com/206713-dotcom/fresh.
+
+The owner (금비 / Semin Cheon) is a student. Explain in Korean, casual 반말, short and direct.
+Keep chemistry and biology terms in English.
+
+## Ground rules
+
+- Other people and other Claude sessions edit this repo too. Only touch and push files your task needs. Never reformat or "tidy" files you were not asked to change.
+- Never change the Quilio header. Junyi is changing it and his version is the one to keep.
+- Never change the Fresh logo or colour scheme.
+- Never downgrade the Fresh homepage visuals. The Since 1958: Beyond section may be lighter.
+- Every site inside Fresh needs a back-to-Fresh-homepage button.
+- Keep the repo small enough for GitHub Pages: narration audio is MP3 only (no WAV/WebM).
+- Performance matters. Pages must not lag; prefer lighter effects over heavier ones.
+- Keep added features tidy and simple enough for anyone. No clutter.
+
+## Sections
+
+### Chemistry (Quilio, Fresh copy)
+- A separate copy of Quilio. The original Quilio lives elsewhere and must stay unchanged.
+- Ask Pauling (AI tutor) and Research are removed from this copy.
+- Covers KS3, IGCSE, AS and A Level. KS3 must stay (a teacher asked for it).
+- Questions sit mostly at upper IGCSE Extended level, with some easier ones mixed in. Keep the hard ones.
+- Homework: no database, fully anonymous (no names or registration numbers). Teacher sends a link, students screenshot their own report. Students never see right/wrong. Questions appear in random order per student. Teachers section is locked with a shared teacher password. "Homework history" lists set homework with due date, assigned date and questions.
+- Chem Lab Bench opens inside the site (not a claude.ai link) from a slightly smaller card under the Lectures/Olympiad buttons.
+
+### Chemistry video lessons
+- Files: subjects/chemistry/js/vl/<hash>.js, listed in READY in js/video-lessons.js.
+- When changing lesson scripts, bump `video-lessons.js?v=` in index.html and `VL_V`.
+- Engine format:
+  - question: `{k:'q', q, a, w:[why lines], m:marks}`
+  - worked example `calc` gets an automatic try-it-first pause
+  - exam-style `xq`: `{h, ctx, parts:[{q, m, a:[mark-scheme points], w:[why]}]}`, placed before the `sum` scene
+- Every question needs a full `w` explanation.
+- Narration is recorded audio with readable captions under the video, a short phrase at a time.
+
+### Mathematics
+- Keep the original hub page format (track cards). Plain Fresh format: no intro, start-screen animation or decorative motion. No "Made by" credit.
+
+### Biology
+- Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
+
+### Computer Science (subjects/igcse-cs)
+- Content is enough. Work is on visuals, motion and a Key terms section.
+
+### Since 1958: Beyond
+- The Fresh copy of the team's Since 1958 project. No mention of "NASA Space Apps Challenge" or "Abandoned but not Forgotten".
+- Credit Semin Cheon and Ian Lee as its makers.
