@@ -1,3 +1,4 @@
+import {practiceSections, practiceView} from './exam/view.mjs';
 import {PAPER1} from './content-p1.js';
 import {PAPER2} from './content-p2.js';
 import {TOOLS, mountTool} from './tools.js';
@@ -71,6 +72,7 @@ function parse() {
     const sub = t.subtopics.find(s => s.id === parts[3])?.id || (tab === 'practice' ? 'all' : t.subtopics[0].id);
     return {page: 'topic', topic: t.id, tab, sub};
   }
+  if (parts[0] === 'exam') return {page: 'exam', section: Object.hasOwn(practiceSections, parts[1]) ? parts[1] : 'pseudocode'};
   if (parts[0] === 'revise') return {page: 'revise'};
   if (parts[0] === 'terms') return {page: 'terms', view: parts[1] || 'topic', f: parts[2] || ''};
   if (parts[0] === 'tools') return {page: 'tools', tool: TOOLS.find(x => x.id === parts[1])?.id || TOOLS[0].id};
@@ -96,7 +98,7 @@ function shell(body) {
       <p class="side-head">Paper 2 · Algorithms & programming</p>${nav(2)}
       <p class="side-head">Practise</p>
       <a class="side-link ${route.page === 'tools' ? 'on' : ''}" href="${href('tools')}"><span class="side-num">⚙</span><span class="side-text">Interactive tools</span></a>
-      <a class="side-link" href="exam/"><span class="side-num">✎</span><span class="side-text">Exam practice desk</span></a>
+      <a class="side-link ${route.page === 'exam' ? 'on' : ''}" href="${href('exam')}" ${route.page === 'exam' ? 'aria-current="page"' : ''}><span class="side-num">✎</span><span class="side-text">Exam Practice Desk</span></a>
       <a class="side-link" href="${SYLLABUS}" target="_blank" rel="noopener noreferrer"><span class="side-num">↗</span><span class="side-text">Official syllabus</span></a>
     </aside>
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
@@ -128,6 +130,7 @@ function home() {
       <p class="lead">Every syllabus point broken into clear notes, fully worked examples, exam-style questions with explanations, mark-scheme practice and hands-on tools.</p>
       <div class="hero-actions">
         ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start with Topic 1 →</a>`}
+        <a class="btn" href="${href('exam')}">Exam Practice Desk</a>
         <a class="btn btn-rv" href="${href('revise')}">⚡ Revise with flashcards</a>
         <a class="btn btn-kt" href="${href('terms')}"><span aria-hidden="true">{ }</span> ${buildTerms(TOPICS).length} key terms</a>
       </div>
@@ -295,8 +298,19 @@ function toolsPage() {
 function render(focus = false) {
   route = parse();
   shell.enter = focus;
-  const body = route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : home();
+  const body = route.page === 'exam' ? practiceView(route.section) : route.page === 'topic' ? topicPage() : route.page === 'tools' ? toolsPage() : route.page === 'terms' ? termsPage(TOPICS, route.view, route.f) : route.page === 'revise' ? revisePage() : home();
   app.innerHTML = shell(body);
+  if (route.page === 'exam') {
+    const work = document.getElementById('cs-practice-work');
+    const section = route.section;
+    import('./exam/practice.mjs').then(({mountPractice}) => {
+      if (!work.isConnected) return;
+      work.replaceChildren();
+      mountPractice(work, section);
+    }).catch(() => {
+      if (work.isConnected) work.textContent = 'The questions could not load. Reload this page to try again.';
+    }).finally(() => work.removeAttribute('aria-busy'));
+  }
   if (route.page === 'terms') mountTerms(app, () => render());
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
   mountFx(app, focus);
@@ -304,7 +318,7 @@ function render(focus = false) {
   // on narrow screens the sidebar is a horizontal strip: keep the current item visible
   const active = app.querySelector('.side-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
-  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Tools · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : '') + 'IGCSE Computer Science | Fresh';
+  document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Tools · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : '') + 'IGCSE Computer Science | Fresh';
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
 window.addEventListener('hashchange', () => render(true));
