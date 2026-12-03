@@ -1,4 +1,4 @@
-/* Eight questions per four-lesson group; answers are checked in the browser. */
+/* Eight questions per four-lesson group; answers also checked by Firestore rules. */
 export const CHECKPOINT_BANK = [
   [
     {

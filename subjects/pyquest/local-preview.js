@@ -1,4 +1,6 @@
-// PyQuest keeps every profile in this browser only.
+// Fresh serves the local edition on its public address.
+export const localPreview = true;
+
 const prefix = 'pyquest-local-v1:';
 const profilesKey = 'profiles';
 export const primaryLocalUid = 'local-learner';

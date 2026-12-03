@@ -2,7 +2,7 @@ import {CRATES,ITEMS,RARITIES,SLOTS,itemById,slotBuff,checkpointQuestions} from 
 import {gameState} from './game-state.js?v=balanced';
 import {renderEquippedAvatar,equippedItemsDescription} from './game-avatar.js';
 import {teamState,GAME_QUESTIONS,teamScore} from './team-rooms.js?v=balanced';
-import {primaryLocalUid} from './local-preview.js';
+import {localPreview,primaryLocalUid} from './local-preview.js';
 import {crateOdds, gearQuantities, gearResalePrice} from './shared/gear-crates.js';
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function ownedItem(wallet,slot){return itemById(wallet?.equipped?.[slot]);}
@@ -49,11 +49,11 @@ function collectionHTML(wallet, quantities) {
           ${itemArt(item, 'small')}
           <h3>${e(item.name)}</h3>
           <p>${e(rarityMeta(item.rarity).name)} · ${e(slot.label)}</p>
-          <p class="collection-quantity">${quantity.toLocaleString()} ${quantity === 1 ? 'copy' : 'copies'}</p>
+          ${localPreview ? `<p class="collection-quantity">${quantity.toLocaleString()} ${quantity === 1 ? 'copy' : 'copies'}</p>` : ''}
           <div class="collection-actions">
             <button type="button" class="btn btn-quiet" data-equip="${e(id)}" ${equipped ? 'disabled' : ''}>${equipped ? 'Equipped' : 'Equip'}</button>
-            <button type="button" class="btn btn-light" id="sell-${e(id)}" data-sell-gear="${e(id)}"
-              aria-label="${e(sellLabel)} ${e(item.name)} for ${price} GIS Points">${e(sellLabel)} · ${price} GIS Points</button>
+            ${localPreview ? `<button type="button" class="btn btn-light" id="sell-${e(id)}" data-sell-gear="${e(id)}"
+              aria-label="${e(sellLabel)} ${e(item.name)} for ${price} GIS Points">${e(sellLabel)} · ${price} GIS Points</button>` : ''}
           </div>
         </article>`;
       }).join('')}
@@ -67,6 +67,8 @@ export function gameShopHTML(tab = 'closet', crateId = 'helmet', style = 'boy') 
   const quantities = gearQuantities(w);
   const crate = CRATES.find(c => c.id === crateId) || CRATES[0];
   return `<div class="page-head"><div><h1>Game Zone</h1><p>Open crates with earned GIS Points, equip your character, or play a two-person quiz.</p></div><span class="coin-pill">${Number(w.coins||0).toLocaleString()} GIS Points</span></div>
+    ${localPreview?'':'<div class="coin-sync-actions"><button type="button" class="btn btn-primary" data-sync-coins="1">Sync earned GIS Points</button><span class="muted">Each completed activity earns GIS Points once.</span></div>'}
+    ${s.rewardError?`<div class="feedback bad coin-reward-warning">GIS Points aren't syncing yet: ${e(s.rewardError)} <strong>Your lesson progress is still saved.</strong></div>`:''}
     <div class="game-tabs" role="group" aria-label="Game Zone sections"><button type="button" data-game-tab="closet" aria-pressed="${tab==='closet'}" class="${tab==='closet'?'selected':''}">My character</button><button type="button" data-game-tab="crates" aria-pressed="${tab==='crates'}" class="${tab==='crates'?'selected':''}">Cosmetic crates</button><button type="button" data-game-tab="teams" aria-pressed="${tab==='teams'}" class="${tab==='teams'?'selected':''}">Team games</button></div>
     ${tab==='teams'?'':tab==='crates'?shopCrates(crate, quantities, w):`<div class="game-dashboard"><section class="game-hero-card modern">
       <div class="game-hero-copy">
@@ -78,7 +80,7 @@ export function gameShopHTML(tab = 'closet', crateId = 'helmet', style = 'boy') 
       </div>
       ${avatarHTML(w, style)}
     </section>
-    <section class="panel game-equipment"><h2>Equipped gear</h2><div class="slot-grid">${SLOTS.map(slot=>{const item=ownedItem(w,slot.id);return `<div class="gear-slot"><div class="slot-emoji art-holder">${itemArt(item,'mini')}</div><div><strong>${e(slot.label)}</strong><small>${e(item?.name||'Empty slot')}</small><small>${item?`+${item.bonus}${slot.suffix} ${e(slot.bonus)}`:e(slot.bonus)}</small></div>${item?`<button type="button" class="gear-remove" data-unequip="${slot.id}" title="Unequip">×</button>`:''}</div>`;}).join('')}</div><p class="fineprint muted">Bonuses apply to future rewards only.</p></section>
+    <section class="panel game-equipment"><h2>Equipped gear</h2><div class="slot-grid">${SLOTS.map(slot=>{const item=ownedItem(w,slot.id);return `<div class="gear-slot"><div class="slot-emoji art-holder">${itemArt(item,'mini')}</div><div><strong>${e(slot.label)}</strong><small>${e(item?.name||'Empty slot')}</small><small>${item?`+${item.bonus}${slot.suffix} ${e(slot.bonus)}`:e(slot.bonus)}</small></div>${item?`<button type="button" class="gear-remove" data-unequip="${slot.id}" title="Unequip">×</button>`:''}</div>`;}).join('')}</div><p class="fineprint muted">Bonus XP is tracked separately from the school leaderboard for fair rankings. Bonuses apply to future rewards only.</p></section>
     ${collectionHTML(w, quantities)}</div>`}
   `;
 }
@@ -90,20 +92,22 @@ function oddsHTML({pool, totalWeight}) {
   }).join('')}</div>`;
 }
 function shopCrates(crate, quantities, w) {
-  const odds = crateOdds(crate.id, []);
+  const odds = crateOdds(crate.id, localPreview ? [] : Object.keys(quantities));
   const canAfford=Number(w.coins||0)>=crate.cost;
   const allOwned=odds.pool.length===0;
-  return `<section class="crate-intro"><h2>Random cosmetic crates</h2><p>Choose a category and open a crate for one of six items. You can collect multiple copies and sell them for GIS Points from My character.</p></section>
+  return `<section class="crate-intro"><h2>Random cosmetic crates</h2><p>Choose a category and open a crate for one of six items.${localPreview ? ' You can collect multiple copies and sell them for GIS Points from My character.' : ' GIS Points are earned through learning.'}</p></section>
   <div class="crate-nav">${CRATES.map(c=>`<button class="crate-chip ${c.id===crate.id?'selected':''}" data-crate="${e(c.id)}"><img class="crate-chip-picture" src="assets/cosmetics/crate-${e(c.theme)}.png" alt="" loading="lazy">${e(c.name)}</button>`).join('')}</div>
   <section class="crate-banner crate-${crate.theme}"><img class="crate-giant-picture" src="assets/cosmetics/crate-${e(crate.theme)}.png" alt="${e(crate.name)} illustration"><div><h2>${e(crate.name)}</h2><p>${e(crate.desc)}</p>
   <div class="crate-cost-line"><span>${crate.cost} GIS Points per opening</span><button type="button" class="btn btn-primary" data-open-crate="${e(crate.id)}" ${allOwned||!canAfford?'disabled':''}>${allOwned?'All items collected':canAfford?'Open random crate':`Need ${crate.cost-Number(w.coins||0)} more GIS Points`}</button></div>
   </div></section>
-  <section class="panel crate-prob-panel"><div><h3>Rarity chances</h3><p class="muted">Every opening uses these odds, including when you already own gear from this crate.</p>${oddsHTML(odds)}</div>
-  <div><h3>Possible drops</h3><div class="shop-item-grid">${ITEMS.filter(x=>x.crate===crate.id).map(item=>{
+  <section class="panel crate-prob-panel"><div><h3>Rarity chances</h3><p class="muted">${localPreview
+    ? 'Every opening uses these odds, including when you already own gear from this crate.'
+    : 'After collecting an item, its rarity is removed and the remaining chances are adjusted proportionally.'}</p>${oddsHTML(odds)}</div>
+  <div><h3>${localPreview ? 'Possible drops' : `Possible drops (${odds.pool.length} remaining)`}</h3><div class="shop-item-grid">${ITEMS.filter(x=>x.crate===crate.id).map(item=>{
     const rarity = rarityMeta(item.rarity);
     const slot = SLOTS.find(s => s.id === item.slot);
     const quantity = quantities[item.id] ?? 0;
-    const ownership = quantity ? `${quantity.toLocaleString()} owned` : 'Random drop';
+    const ownership = quantity ? (localPreview ? `${quantity.toLocaleString()} owned` : 'Owned') : 'Random drop';
     return `<article class="shop-item" style="--rarity:${rarity.tone}"><span class="rarity-tag">${e(rarity.name)}</span>${itemArt(item,'large')}<h3>${e(item.name)}</h3><p>${e(slot.label)} · +${item.bonus}${slot.suffix} ${e(slot.bonus)}</p><div class="drop-foot"><span class="tag">${ownership}</span></div></article>`;
   }).join('')}</div></div></section>`;
 }
@@ -115,7 +119,7 @@ export function checkpointHTML(group,lessons,answers,feedback=''){
     <section class="panel checkpoint-panel"><div class="checkpoint-progress"><strong>${answers.filter(x=>x!==null).length}/${q.length} answered</strong><span>Pass mark: 6/8</span></div>${q.map((x,i)=>`<div class="checkpoint-question"><span class="tag">Question ${i+1}/${q.length}</span><h3>${e(x.q)}</h3><div class="checkpoint-options">${x.a.map((v,j)=>`<button type="button" data-cp-choice="${i}-${j}" class="${answers[i]===j?'chosen':''}" ${passed?'disabled':''}>${String.fromCharCode(65+j)}. ${e(v)}</button>`).join('')}</div></div>`).join('')}
     ${feedback?`<div class="feedback ${/^(Passed|Checkpoint)/.test(feedback)?'':'bad'}">${e(feedback)}</div>`:''}
     ${passed?`<button type="button" class="btn btn-primary" data-nav="learn">${finalGroup?'Back to learning path':'Continue to next lessons'}</button>`:`<button type="button" class="btn btn-primary" data-action="checkpoint-submit" ${answers.some(x=>x===null)?'disabled':''}>Grade my checkpoint</button>`}
-    <p class="muted fineprint">You can retry after reviewing the lessons. The checkpoint unlock is saved to your local profile.</p></section>`;
+    <p class="muted fineprint">You can retry after reviewing the lessons. The checkpoint unlock is saved to your ${localPreview?'local profile':'account'}.</p></section>`;
 }
 
 export function teamGamesHTML(user, selectedId) {
@@ -125,7 +129,9 @@ export function teamGamesHTML(user, selectedId) {
   const player = user.uid === primaryLocalUid ? 2 : 1;
   return `<div class="game-team">
     <section class="panel">
-      <div class="section-head"><div><h2>Team challenge rooms</h2><p>Create a room, then open the second player in another tab and enter the six-letter code.</p></div></div>
+      <div class="section-head"><div><h2>Team challenge rooms</h2><p>${localPreview
+        ? 'Create a room, then open the second player in another tab and enter the six-letter code.'
+        : 'Create a room, then let another student join using the six-letter code.'}</p></div></div>
       <form id="team-create" class="help-form">
         <label for="team-mode">Challenge</label>
         <select id="team-mode" data-preserve><option value="python">Python Sprint</option><option value="igcse">Computer Science Blitz</option></select>
@@ -136,7 +142,7 @@ export function teamGamesHTML(user, selectedId) {
         <input id="team-code" data-preserve maxlength="6" placeholder="ABCDEF" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
         <button class="btn btn-light">Join room</button>
       </form>
-      <a class="team-new-tab" href="?player=${player}#game/teams" target="_blank" rel="noopener">Open another player <span aria-hidden="true">↗</span></a>
+      ${localPreview ? `<a class="team-new-tab" href="?player=${player}#game/teams" target="_blank" rel="noopener">Open another player <span aria-hidden="true">↗</span></a>` : ''}
     </section>
     <section class="panel"><h2>Your game rooms</h2>${st.error?`<p class="feedback bad">${e(st.error)}</p>`:''}${rows.length?rows.map(r=>`<button type="button" class="team-room-line ${selectedId===r.id?'selected':''}" data-team-room="${e(r.id)}"><span class="room-code-badge">${e(r.joinCode||r.id)}</span><strong>${e(r.mode==='python'?'Python Sprint':'Computer Science Blitz')}</strong><small>${e(r.status==='waiting'?'Waiting':r.status==='done'?'Complete':'Playing')}</small></button>`).join(''):'<p class="muted">No games yet. Create a room and share the code.</p>'}</section>
     ${room?teamRoomHTML(room,user):''}</div>`;}

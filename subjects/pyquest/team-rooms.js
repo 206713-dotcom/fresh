@@ -1,5 +1,6 @@
 import {awardTeam} from './game-state.js?v=balanced';
-import {localRoomsKey, localRoomsFor, mutateLocal, onLocalChange} from './local-preview.js';
+import {localPreview, localRoomsKey, localRoomsFor, mutateLocal, onLocalChange} from './local-preview.js';
+const SDK='https://www.gstatic.com/firebasejs/12.19.0/';
 export const GAME_QUESTIONS={
  python:[
   {q:'Which function shows text?',a:['print()','show()','echo()','speak()'],right:0,why:'print() displays output.'},
@@ -22,14 +23,21 @@ export const GAME_QUESTIONS={
   {q:'Which is a loop in pseudocode?',a:['REPEAT UNTIL','DECLARE','OUTPUT only','CONSTANT'],right:0,why:'REPEAT UNTIL is iteration.'}
  ]
 };
-let account,unsub,change=()=>{};
+let api,db,account,unsub,change=()=>{},generation=0;
 let state={loading:false,error:'',rooms:[]};
 export function teamState(){return state;}
 function emit(){change({...state,rooms:[...state.rooms]});}
-export function stopTeams(){unsub?.();unsub=null;account=null;state={loading:false,error:'',rooms:[]};emit();}
-export async function startTeams(user,onChange){stopTeams();account=user;change=onChange;
-  refreshLocalRooms(user.uid);
-  unsub=onLocalChange(localRoomsKey,()=>refreshLocalRooms(user.uid));
+async function connect(){if(api&&db)return;const [app,fs]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-firestore.js')]);api=fs;db=api.getFirestore(app.getApp());}
+export function stopTeams(){++generation;unsub?.();unsub=null;account=null;state={loading:false,error:'',rooms:[]};emit();}
+export async function startTeams(user,onChange){stopTeams();account=user;change=onChange;const epoch=generation;state.loading=true;emit();
+  if(localPreview){
+    refreshLocalRooms(user.uid);
+    unsub=onLocalChange(localRoomsKey,()=>refreshLocalRooms(user.uid));
+    return;
+  }
+  try{await connect();if(epoch!==generation)return;const q=api.query(api.collection(db,'teamRooms'),api.where('members','array-contains',user.uid),api.limit(40));
+    unsub=api.onSnapshot(q,s=>{if(epoch!==generation)return;state.loading=false;state.rooms=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.updatedAt?.seconds||0)-(a.updatedAt?.seconds||0));emit();},e=>{if(epoch!==generation)return;state.loading=false;state.error=e.message;emit();});
+  }catch(e){state.loading=false;state.error=e.message;emit();}
 }
 function randomCode(){const letters='ABCDEFGHJKLMNPQRSTUVWXYZ';let out='';for(let i=0;i<6;i++)out+=letters[Math.floor(Math.random()*letters.length)];return out;}
 function refreshLocalRooms(uid){
@@ -47,14 +55,30 @@ function newRoom(code,uid,mode,timestamp){
   return {joinCode:code,members:[uid],host:uid,mode,status:'waiting',answers:{},createdAt:timestamp,updatedAt:timestamp};
 }
 export async function createRoom(mode){
-  if(!account)throw Error('Choose a local profile first.');
+  if(!account)throw Error('Log in first.');
   if(!Object.hasOwn(GAME_QUESTIONS,mode))throw Error('Choose a game type.');
-  return changeLocalRooms((rooms,uid)=>{
+  if(localPreview)return changeLocalRooms((rooms,uid)=>{
     let code=randomCode();
     while(Object.hasOwn(rooms,code))code=randomCode();
     rooms[code]={id:code,...newRoom(code,uid,mode,Date.now())};
     return code;
   });
+  await connect();
+  // Do not getDoc() before creating the room. Its document doesn't exist yet,
+  // and our Firestore get rule deliberately denies reads of nonexistent rooms.
+  const code=randomCode();
+  const ref=api.doc(db,'teamRooms',code);
+  try{
+    // For a new code this is a Firestore CREATE. If the code already exists,
+    // it would be an UPDATE, which the restricted room-update rule rejects.
+    await api.setDoc(ref,newRoom(code,account.uid,mode,api.serverTimestamp()));
+  }catch(error){
+    if(error?.code==='permission-denied'){
+      throw Error('Firebase blocked room creation. Check that the updated teamRooms Firestore rules are published. If they are, retry in case the room code was already used.');
+    }
+    throw error;
+  }
+  return code;
 }
 function joinedRoom(room,uid,updatedAt){
   if(!room)throw Error('Join code not found.');
@@ -64,14 +88,21 @@ function joinedRoom(room,uid,updatedAt){
   return {members:[room.host,uid],status:'playing',updatedAt};
 }
 export async function joinRoomByCode(code){
-  if(!account)throw Error('Choose a local profile first.');
+  if(!account)throw Error('Log in first.');
   const clean=String(code||'').trim().toUpperCase();
   if(!/^[A-Z]{6}$/.test(clean))throw Error('Enter a 6-letter join code.');
-  return changeLocalRooms((rooms,uid)=>{
+  if(localPreview)return changeLocalRooms((rooms,uid)=>{
     const room=rooms[clean];
     Object.assign(room,joinedRoom(room,uid,Date.now()));
     return clean;
   });
+  const uid=account.uid;
+  const ref=api.doc(db,'teamRooms',clean);
+  await api.runTransaction(db,async tx=>{
+    const snap=await tx.get(ref);
+    tx.update(ref,joinedRoom(snap.data(),uid,api.serverTimestamp()));
+  });
+  return clean;
 }
 function answeredRoom(room,uid,answer,question,updatedAt){
   if(!room)throw Error('Room not found.');
@@ -85,11 +116,17 @@ function answeredRoom(room,uid,answer,question,updatedAt){
   return {answers,status:finished?'done':'playing',updatedAt};
 }
 export async function answerRoom(roomId,answer,question){
-  if(!account)throw Error('Choose a local profile first.');
+  if(!account)throw Error('Log in first.');
   if(!Number.isInteger(answer)||answer<0||answer>3)throw Error('Choose one option.');
-  return changeLocalRooms((rooms,uid)=>{
+  if(localPreview)return changeLocalRooms((rooms,uid)=>{
     const room=rooms[roomId];
     Object.assign(room,answeredRoom(room,uid,answer,question,Date.now()));
+  });
+  const uid=account.uid;
+  const ref=api.doc(db,'teamRooms',roomId);
+  await api.runTransaction(db,async tx=>{
+    const snap=await tx.get(ref);
+    tx.update(ref,answeredRoom(snap.data(),uid,answer,question,api.serverTimestamp()));
   });
 }
 export function teamScore(room){const questions=GAME_QUESTIONS[room.mode]||[];return (room.members||[]).map(uid=>({uid,correct:(room.answers?.[uid]||[]).filter((answer,i)=>answer===questions[i]?.right).length,answered:(room.answers?.[uid]||[]).length}));}
