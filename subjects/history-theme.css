@@ -1,0 +1,131 @@
+/* The Gallery (History) theme: "the archive by lamplight".
+   Walnut-ink rooms, brass fittings, book-cloth colours (bottle green, ink blue, oxblood)
+   and parchment museum labels, with Cormorant Garamond for headlines.
+   Loaded last; every rule is scoped to body.history-gallery so nothing leaks. Layout is unchanged. */
+.history-gallery {
+  --gallery-bg: #14100d;
+  --gallery-ink: #f5ecdb;
+  --gallery-muted: #d6c9b2;
+  --gallery-accent: #e2b86b;
+  --gallery-action: #e2b86b;
+  --gallery-action-hover: #f0cf8f;
+  --gallery-action-ink: #1e150e;
+  --gallery-teal: #1d2a25;
+  --gallery-slate: #1f2433;
+  --gallery-clay: #36201c;
+  --gallery-card: var(--gallery-teal);
+  --gallery-card-line: #5f4e3b;
+  --gallery-field: #110d0a;
+  --gallery-field-line: #8a7760;
+  --gallery-inset: #33281f;
+  --gallery-line: rgba(226, 184, 107, .2);
+  --gallery-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --gallery-lift: 0 1px 0 rgba(255, 240, 210, .06) inset, 0 .9rem 2rem -.6rem rgba(0, 0, 0, .55);
+  background:
+    radial-gradient(ellipse 60rem 38rem at 6% 10rem, rgba(226, 184, 107, .13), transparent 70%),
+    radial-gradient(ellipse 50rem 40rem at 96% 26rem, rgba(110, 40, 34, .22), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23e2b86b' fill-opacity='.05'%3E%3Ccircle cx='23' cy='31' r='1.2'/%3E%3Ccircle cx='121' cy='17' r='.9'/%3E%3Ccircle cx='77' cy='88' r='1.4'/%3E%3Ccircle cx='158' cy='112' r='1'/%3E%3Ccircle cx='41' cy='149' r='.9'/%3E%3Ccircle cx='109' cy='162' r='1.2'/%3E%3C/g%3E%3Cpath d='M0 90h180M90 0v180' stroke='%23e2b86b' stroke-opacity='.025'/%3E%3C/svg%3E") 0 0 / 180px 180px,
+    var(--gallery-bg);
+}
+.history-gallery ::selection { background: rgba(226, 184, 107, .35); color: #fff8ea; }
+
+/* ---------- nav ---------- */
+.history-gallery .gallery-nav { background: #120e0b; border-bottom: 1px solid rgba(226, 184, 107, .32); box-shadow: 0 1px 0 rgba(0, 0, 0, .5), 0 10px 24px -18px #000; }
+.history-gallery .gallery-brand { font: 700 clamp(1.35rem, 2.6vw, 1.7rem)/1 var(--gallery-display); letter-spacing: .01em; color: var(--gallery-ink); }
+.history-gallery .gallery-links a, .history-gallery .gallery-nav-settings { transition: background-color .15s, border-color .15s, color .15s; }
+.history-gallery .gallery-links a:hover, .history-gallery .gallery-nav-settings:hover { background: #2a2119; border-color: rgba(226, 184, 107, .25); }
+.history-gallery .gallery-nav .gallery-links a[aria-current="page"] { background: #2f2418; border-color: #a98552; color: #f6dca8; box-shadow: inset 0 -2px 0 var(--gallery-accent); }
+
+/* ---------- headlines: Cormorant for the exhibition voice ---------- */
+.history-gallery :is(.gallery-hero h1, .gallery-sectionhead h2, .gallery-exhibit h3, .history-section > h2, .history-topic-intro .history-index-title, .history-topic-group > h3, .gallery-studyroom .history-panel h2, .gallery-studyroom .gallery-source h2, .gallery-source blockquote, .history-notes-card #history-notes-title, .history-skill-exercise h3) {
+  font-family: var(--gallery-display);
+  font-weight: 600;
+}
+.history-gallery .gallery-hero h1 { font-weight: 600; letter-spacing: -.03em; line-height: .92; }
+.history-gallery .gallery-hero h1, .history-gallery .history-section > h2 { color: #fbf3e4; text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
+.history-gallery .gallery-sectionhead h2 { padding-top: .75rem; background: linear-gradient(var(--gallery-accent), var(--gallery-accent)) 0 0 / 2.6rem 2px no-repeat; letter-spacing: -.015em; }
+.history-gallery .history-topic-group > h3 { font-size: clamp(1.55rem, 3.2vw, 2.15rem); letter-spacing: -.01em; }
+.history-gallery .gallery-source blockquote { font-style: italic; font-weight: 500; }
+
+/* ---------- museum labels: small caps on parchment ---------- */
+.history-gallery .gallery-hero .gallery-eyebrow { color: var(--gallery-accent); letter-spacing: .2em; }
+.history-gallery .gallery-exhibit small {
+  justify-self: start;
+  padding: .3rem .6rem .28rem;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #f6ecd7, #e9dabd);
+  color: #3a2a1a;
+  border-left: 3px solid var(--exhibit-accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+  letter-spacing: .16em;
+}
+
+/* ---------- buttons ---------- */
+.history-gallery .gallery-button { border-color: rgba(226, 184, 107, .38); transition: background-color .15s, border-color .15s, color .15s, box-shadow .2s, transform .2s; }
+.history-gallery .gallery-button:hover { filter: none; background: rgba(226, 184, 107, .1); border-color: var(--gallery-accent); box-shadow: 0 6px 16px -10px #000; }
+.history-gallery .gallery-primary { background: linear-gradient(180deg, #ecca86, #d6a958); border-color: #c99a4c; color: #1e150e; box-shadow: inset 0 1px 0 rgba(255, 248, 225, .55), 0 8px 20px -10px rgba(226, 184, 107, .7); }
+.history-gallery .gallery-primary:hover { background: linear-gradient(180deg, #f4d898, #e2b86b); color: #1e150e; }
+.history-gallery .history-action { transition: background-color .15s, color .15s, border-color .15s; }
+
+/* ---------- the framed print in the hero ---------- */
+.history-gallery .gallery-pedestal { background: linear-gradient(160deg, #2a2119, #1a1410); border: 1px solid #b08b55; outline: 1px solid rgba(226, 184, 107, .28); outline-offset: -.45rem; box-shadow: 0 1.5rem 3.5rem -1rem #000, 0 0 0 .3rem #120e0b, 0 0 0 calc(.3rem + 1px) rgba(226, 184, 107, .3); }
+.history-gallery .gallery-archive-frame { border-color: rgba(226, 184, 107, .55); background: #3d3226; }
+.history-gallery .gallery-caption strong { font-family: var(--gallery-display); font-size: 1.15rem; font-weight: 600; }
+
+/* ---------- rooms and panels: book-cloth colours with a brass edge ---------- */
+.history-gallery .gallery-exhibit { --exhibit-accent: #9fcdb8; border-radius: .5rem; background: linear-gradient(165deg, #243530, var(--gallery-teal) 60%); box-shadow: var(--gallery-lift); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.history-gallery .gallery-exhibit:nth-child(2) { --exhibit-accent: #aebde6; background: linear-gradient(165deg, #283046, var(--gallery-slate) 60%); }
+.history-gallery .gallery-exhibit:nth-child(3) { --exhibit-accent: #e6a99a; background: linear-gradient(165deg, #452823, var(--gallery-clay) 60%); }
+.history-gallery .gallery-exhibit:hover { border-color: var(--gallery-accent); box-shadow: 0 1px 0 rgba(255, 240, 210, .08) inset, 0 1.2rem 2.4rem -.8rem #000; }
+.history-gallery :is(.history-panel, .history-card) { box-shadow: var(--gallery-lift); }
+.history-gallery .gallery-studyroom :is(.history-panel, .gallery-source) { border-radius: .5rem; }
+.history-gallery .history-quick a { transition: border-color .2s, box-shadow .2s, transform .2s; }
+.history-gallery .history-quick .gallery-icon { background: rgba(18, 14, 11, .55); border-color: rgba(226, 184, 107, .3); }
+.history-gallery .gallery-source figcaption { color: #e7c98f; }
+.history-gallery .gallery-paper-links a { background: #120e0b; transition: border-color .15s, background-color .15s; }
+.history-gallery .gallery-paper-links a:hover { background: #1c1611; }
+.history-gallery h2 > .gallery-icon { border-color: rgba(226, 184, 107, .4); }
+.history-gallery .history-topic-intro { border-color: #6b5a45; background: linear-gradient(118deg, #2a2019, #1a1512 70%); box-shadow: var(--gallery-lift); }
+.history-gallery .history-topic-intro .history-search input { background: #110d0a; }
+.history-gallery .history-review-panel { border-color: #7a5a4c; box-shadow: var(--gallery-lift); }
+.history-gallery #history-progress { border-color: #7a5a4c; background: rgba(18, 14, 11, .5); }
+.history-gallery #history-practice .history-card { border-top-color: #c9a36a; }
+.history-gallery #history-notes .history-notes-back { background: #2a2119; border-color: #a98552; }
+.history-gallery .gallery-dialog-art { background: #241c16; }
+
+/* ---------- topic cards: parchment catalogue cards ---------- */
+.history-gallery :is(.history-topic-group, .history-skills-grid > li, .history-skill-exercise) { --topic-art: #2b4a3f; --topic-ink: #1f3d33; --topic-highlight: #b7dcc9; }
+.history-gallery :is(.history-topic-group[data-group="b"], [data-skill="sources"]) { --topic-art: #2f3c5c; --topic-ink: #2a3a5e; --topic-highlight: #c6d1ef; }
+.history-gallery :is(.history-topic-group[data-group="depth"], [data-skill="comparison"]) { --topic-art: #6b2f2a; --topic-ink: #6a2c24; --topic-highlight: #f2bba8; }
+.history-gallery a.history-topic-button { border-color: #b7a280; border-radius: .5rem; background: linear-gradient(180deg, #f6eedd, #ede2ca); color: #2a2018; box-shadow: 0 .4rem 1rem -.2rem rgba(0, 0, 0, .45); transition: border-color .2s, box-shadow .2s, background-color .2s, transform .2s; }
+.history-gallery a.history-topic-button:is(:hover, :focus-visible) { background: linear-gradient(180deg, #fff7e6, #f3e8d0); color: #2a2018; border-color: var(--gallery-accent); box-shadow: 0 .9rem 1.8rem -.6rem rgba(0, 0, 0, .6); }
+.history-gallery .history-topic-art { background: repeating-linear-gradient(135deg, transparent 0 9px, rgba(255, 255, 255, .05) 9px 10px), radial-gradient(ellipse at 38% 28%, rgba(255, 236, 200, .18), transparent 68%), var(--topic-art); }
+.history-gallery .history-topic-title { font-family: var(--gallery-display); font-weight: 700; font-size: clamp(1.3rem, 2.2vw, 1.75rem); letter-spacing: -.01em; }
+.history-gallery .history-topic-preview { color: #4a3f33; }
+.history-gallery .history-skill-exercise { background: linear-gradient(180deg, #f6eedd, #efe5cf); border-color: #b7a280; border-radius: .5rem; }
+.history-gallery .history-skill-exercise p { color: #3d3328; }
+
+/* ---------- reading surface (lecture notes) ---------- */
+.history-gallery .history-notes-card { --gallery-card: #f5ecd9; --gallery-ink: #2a2018; --gallery-card-line: #b7a280; border-top: .3rem solid #b08b55; border-radius: .6rem; box-shadow: 0 1.2rem 2.8rem -.8rem #000; }
+.history-gallery .history-notes-card h3, .history-gallery .history-notes-card summary { color: #5a3a22; }
+.history-gallery .history-notes-card h3 { font-family: var(--gallery-display); font-weight: 700; font-size: 1.45rem; }
+
+/* ---------- flashcards ---------- */
+.history-gallery .history-flashcard-front { border-color: #c4a376; background: radial-gradient(ellipse at top left, #fdf6e9, #eedcbd); color: #2a2018; }
+.history-gallery .history-flashcard-back { border-color: #a98552; background: radial-gradient(ellipse at top left, #4a2a24, #23140f); color: #fff6e6; }
+.history-gallery .history-flashcard-back .history-flashcard-side { color: #f0cf8f; }
+.history-gallery .history-flashcard-progress { background: #0f0c0a; color: #e2b86b; accent-color: #e2b86b; }
+.history-gallery .history-flashcard-progress::-webkit-progress-bar { background: #0f0c0a; }
+.history-gallery .history-flashcard-progress::-webkit-progress-value { background: linear-gradient(90deg, #b08b55, #e2b86b); }
+.history-gallery .history-flashcard-progress::-moz-progress-bar { background: linear-gradient(90deg, #b08b55, #e2b86b); }
+
+.history-gallery .gallery-foot { border-top-color: rgba(226, 184, 107, .25); }
+
+/* a small lift on hover, only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  .history-gallery :is(.gallery-exhibit, .history-quick a, a.history-topic-button):hover { transform: translateY(-3px); }
+  .history-gallery .gallery-button:hover { transform: translateY(-1px); }
+}
+@media (max-width: 560px), (max-height: 500px) and (orientation: landscape) {
+  .history-gallery .gallery-exhibit small { letter-spacing: .08em; }
+}
