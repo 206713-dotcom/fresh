@@ -4,6 +4,25 @@
 
 **[Open Fresh](https://gisfresh.me/)** · [Browse subjects](https://gisfresh.me/#subjects) · [Explore Fresh Science](https://gisfresh.me/subjects/science.html) · [Read the privacy notice](https://gisfresh.me/privacy.html)
 
+## The team
+
+Fresh is a student-led organisation. These are the people who run it and the people who built each subject site.
+
+| Who | Role | Made |
+| --- | --- | --- |
+| Junyi Chai | Founder | [Fresh](https://gisfresh.me/) (homepage, About, GIS Points, Privacy) · [Fresh Beyond](https://gisfresh.me/beyond/) · [Since 1958](https://gisfresh.me/since-1958/) |
+| Lucas | Executive Director | |
+| Jeremy Tan | Chief Technology Officer · Economics, English and History Lead | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) · [English Language Studio](https://gisfresh.me/subjects/english-language.html) · [Literature Study Desk](https://gisfresh.me/english-study-desk/) · [Fresh History](https://gisfresh.me/subjects/history.html) |
+| Semin Cheon | Lead Developer & Co-Executive Director · Chemistry Lead | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) · [Since 1958](https://gisfresh.me/since-1958/) |
+| Jayden Tan | AI Management Head · Business Lead | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) |
+| Ian Lee | Physics Lead | [Twistor Physics](https://gisfresh.me/subjects/physics.html) · [Since 1958](https://gisfresh.me/since-1958/) |
+| danny7074210-jpg (GitHub) | Biology Lead | [Fresh Biology](https://gisfresh.me/subjects/biology.html) |
+| linze933-spec (GitHub) | Computer Science, Python and MathQuest Lead | [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) · [PyQuest](https://gisfresh.me/subjects/pyquest/) · [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) |
+| Alexey Lykosov | Design & Technology Lead | [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) |
+| Fresh team | Shared work | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) · [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) · [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [Fresh SAT](https://gisfresh.me/subjects/sat/) · Freshly |
+
+Since 1958 was made by Team Concinendial: Semin Cheon (Managing Head), Ian Lee (Team Leader) and Junyi Chai (Advisor for mobile experience). The full list, site by site, is under [Who built what](#who-built-what).
+
 ## Why we built Fresh
 
 Revision can involve finding notes in one place, looking for practice in another, and keeping track of what you have already understood somewhere else. Fresh brings those steps together. Students contribute the subjects they know, and the hub gives each project a place alongside the others. Our aim is for someone to find a topic and start practising without setting up an account.
@@ -171,7 +190,7 @@ Fresh brings together sites made by different students. The website keeps names 
 | [Fresh Beyond](https://gisfresh.me/beyond/) | University maths and olympiad physics | Junyi Chai |
 | [Since 1958: Beyond](https://gisfresh.me/since-1958/) | Interactive 3D space history | Team Concinendial: Semin Cheon, Ian Lee, Junyi Chai |
 | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) | Chemistry | Semin Cheon |
-| [Twistor Physics](https://gisfresh.me/subjects/physics.html) | Physics | Ian |
+| [Twistor Physics](https://gisfresh.me/subjects/physics.html) | Physics | Ian Lee |
 | [Fresh Biology](https://gisfresh.me/subjects/biology.html) | Biology | danny7074210-jpg (GitHub) |
 | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) | Economics | Jeremy Tan |
 | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) | Business Studies | Jayden Tan |
