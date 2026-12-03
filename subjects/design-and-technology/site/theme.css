@@ -1,0 +1,85 @@
+/* Blueprint workshop theme · Fresh Design & Technology. Loaded last; overrides only, no layout changes.
+   Identity: cobalt drafting ink on isometric paper, safety-orange for what matters,
+   and a three-material strip (oak, steel, acrylic) that marks every card like a swatch board. */
+:root {
+  --sky: #edf2f8; --sky-2: #dfe8f3; --paper: #fff; --paper-2: #f6f8fc;
+  --ink: #0f2138; --ink-2: #34506f; --ink-3: #4f6682; --line: #d3deeb; --line-2: #aebfd6;
+  --blue: #2459d6; --blue-d: #1a46a8; --blue-l: #dde6fa; --blue-ll: #f0f4fd;
+  --warm: #e2661c; --warm-d: #a3470d; --warm-l: #fff0e4;
+  --wood: #b7793f; --steel: #8b9bab; --acrylic: #2bb3c8;
+  --mat: linear-gradient(90deg, var(--wood) 0 33.3%, var(--steel) 33.3% 66.6%, var(--acrylic) 66.6%);
+  --shadow: 0 1px 0 rgba(15, 33, 56, .05), 0 1px 2px rgba(15, 33, 56, .06), 0 14px 30px -20px rgba(15, 33, 56, .45);
+  --shadow-up: 0 1px 0 rgba(15, 33, 56, .05), 0 4px 10px -4px rgba(15, 33, 56, .12), 0 22px 40px -24px rgba(36, 89, 214, .5);
+}
+
+/* isometric drafting paper: a soft cobalt wash at the top, 96px major grid, isometric dots */
+body { background-color: var(--sky);
+  background-image: linear-gradient(180deg, rgba(36, 89, 214, .07), rgba(36, 89, 214, 0) 420px),
+    linear-gradient(rgba(36, 89, 214, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(36, 89, 214, .07) 1px, transparent 1px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='41.57'%3E%3Cg fill='%232459d6' fill-opacity='.2'%3E%3Ccircle cx='0' cy='0' r='1'/%3E%3Ccircle cx='24' cy='0' r='1'/%3E%3Ccircle cx='12' cy='20.78' r='1'/%3E%3Ccircle cx='0' cy='41.57' r='1'/%3E%3Ccircle cx='24' cy='41.57' r='1'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100% 420px, 96px 96px, 96px 96px, 24px 41.57px; background-repeat: no-repeat, repeat, repeat, repeat; background-position: 0 0, -1px -1px, -1px -1px, 0 0; }
+::selection { background: #ffd9bd; color: var(--ink); }
+
+/* top bar: a steel ruler along its foot */
+.fresh-subject-bar.dt-bar { background: rgba(250, 252, 255, .94); border-bottom: 1px solid var(--line-2);
+  background-image: repeating-linear-gradient(90deg, rgba(15, 33, 56, .28) 0 1px, transparent 1px 8px), repeating-linear-gradient(90deg, rgba(15, 33, 56, .4) 0 1px, transparent 1px 40px);
+  background-size: 100% 4px, 100% 7px; background-position: 0 100%, 0 100%; background-repeat: no-repeat; }
+.dt-bar .fresh-subject-title { font-weight: 700; }
+.bp-mark { border-radius: 6px; background-color: var(--blue); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .55), 0 2px 6px -2px rgba(36, 89, 214, .7); }
+.yr { background: #fff; border-color: var(--line-2); box-shadow: inset 0 1px 2px rgba(15, 33, 56, .06); }
+.yr button[aria-checked="true"] { background: linear-gradient(180deg, #1c355a, var(--ink)); }
+
+/* rail */
+.rail { background: rgba(250, 252, 255, .93); }
+.rail-nav a, .rail-search { transition: background-color .15s, color .15s, border-color .15s; }
+.rail-nav a.is-on { border-color: var(--line-2); box-shadow: inset 0 3px 0 var(--warm), var(--shadow); }
+@media (max-width: 959px) { .rail-nav a.is-on { box-shadow: inset 0 3px 0 var(--warm); } }
+
+/* headings: a dimension line before every kicker, a material tick before section heads */
+.kicker::before, .eyebrow::before { content: ""; display: inline-block; vertical-align: middle; margin: -2px 8px 0 0; width: 22px; height: 7px; border: solid currentColor; border-width: 0 1.5px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat; opacity: .8; }
+.page-head h1, .spec-title h1 { letter-spacing: -.04em; }
+.sec-h { display: flex; align-items: center; gap: 10px; font-weight: 680; letter-spacing: -.02em; }
+.sec-h::before { content: ""; flex: none; width: 6px; height: 1.05em; border-radius: 2px; background: linear-gradient(var(--wood) 0 33.3%, var(--steel) 33.3% 66.6%, var(--acrylic) 66.6%); }
+.home-h em { color: var(--blue); background: linear-gradient(transparent 70%, #ffd9bd 70%); }
+
+/* buttons and chips */
+.btn { border-radius: 10px; background: linear-gradient(180deg, #1c355a, var(--ink)); box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 6px 14px -8px rgba(15, 33, 56, .7); transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, transform .15s; }
+.btn:hover { background: linear-gradient(180deg, #2a5fd8, var(--blue-d)); border-color: var(--blue-d); }
+.btn.ghost { background: var(--paper); box-shadow: 0 1px 2px rgba(15, 33, 56, .06); }
+.btn.ghost:hover { background: var(--blue-ll); }
+.chip { transition: border-color .15s, color .15s, background-color .15s; }
+.chip:hover { background: var(--blue-ll); }
+.chip[aria-pressed="true"] { background: var(--ink); box-shadow: inset 0 -2px 0 var(--warm); }
+select:focus-visible, input[type=search]:focus-visible, input[type=text]:focus-visible { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-l); }
+
+/* cards: the material strip along the top edge, a lift on hover */
+.next-card, .job, .tool-card, section.part, .m-card:not(.lab-card), .mcq, .wq, .paper-jump a {
+  background: var(--mat) top / 100% 3px no-repeat, var(--paper); }
+.next-card, .job, .tool-card, .paper-jump a, .spec-pn a { transition: transform .2s, border-color .2s, box-shadow .2s; }
+a.next-card:hover, .job:hover, a.tool-card:hover, .paper-jump a:hover, .spec-pn a:hover { border-color: var(--blue); box-shadow: var(--shadow-up); }
+.check .mcq, .check .wq { background: var(--paper); }
+.job-n { background: linear-gradient(135deg, var(--blue-l), #eaf6f9); box-shadow: inset 0 0 0 1px rgba(36, 89, 214, .18); }
+.panel, .tbl, .fig { border-color: var(--line); }
+.home-sheet { box-shadow: 0 0 0 6px var(--paper), 0 0 0 7px var(--line-2), 0 0 0 8px transparent, 0 34px 70px -42px rgba(15, 33, 56, .6); }
+.hero-stage { background: radial-gradient(120% 90% at 50% 20%, #fff, #e9effb 70%); }
+
+/* the syllabus register and dark sheets: deeper cobalt ink with a faint grid */
+.reg-paper { background-image: linear-gradient(100deg, #0f2138, #1b3c6e); border-bottom: 3px solid; border-image: var(--mat) 1; }
+.reg-l > a { transition: background-color .15s; }
+.tbl thead th { background: linear-gradient(180deg, #1c355a, var(--ink)); }
+.opt { transition: border-color .15s, background-color .15s; }
+.opt:hover:not(:disabled) .opt-l { border-color: var(--blue); color: var(--blue-d); }
+.brief { border-color: var(--blue); background: linear-gradient(135deg, var(--blue-ll), #fff); }
+.note.tips { background: linear-gradient(135deg, var(--warm-l), #fffaf5); }
+
+/* Workshop pages: the same strip on lab cards */
+.dl-card:not(.dl-good):not(.dl-bad-c) { background: var(--mat) top / 100% 3px no-repeat, var(--dl-card); }
+
+@media (prefers-reduced-motion: no-preference) {
+  a.next-card:hover, .job:hover, a.tool-card:hover, .paper-jump a:hover, .spec-pn a:hover { transform: translateY(-2px); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  a.next-card:hover, .job:hover, a.tool-card:hover, .lab-card:hover { transform: none; }
+}
