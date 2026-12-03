@@ -68,7 +68,12 @@
   document.addEventListener('visibilitychange', resumeIfDropped);
   window.addEventListener('online', resumeIfDropped);
   // question shape used by the Economics workspace: { prompt, marks, context, scheme, note }
-  function mark(q, answer, report) {
+  async function mark(q, answer, report) {
+    if (q.calculation) {
+      const { markCalculation } = await import(new URL('calculation-marker.mjs?v=1', BASE));
+      const result = markCalculation(q, answer);
+      if (result) return result;
+    }
     const question = { prompt: q.q, marks: q.marks, context: q.case || '', scheme: q.scheme, note: q.note };
     return enqueue(async () => {
       const m = await getMarker(); if (state !== 'ready') set('loading', 'Loading the marker…');
@@ -171,8 +176,8 @@
       const ta = card.querySelector('textarea'), btn = card.querySelector('[data-wq-mark]'), st = card.querySelector('.wq-status'), answer = ta.value.trim();
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       if (answer.length > 8000) { st.textContent = 'That answer is too long to mark.'; return; }
-      if (state === 'unsupported') { st.textContent = 'This browser can’t run the marker. Use the mark scheme to check your answer.'; card.querySelector('.wq-scheme').hidden = false; return; }
-      if (state === 'missing' || state === 'partial' || state === 'error' || state === 'checking') { st.innerHTML = state === 'partial' ? 'Finish the local AI download first (the button at the top of Practice).' : 'Download the local AI first (the button at the top of Practice).'; const p = document.querySelector('[data-ai]'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      if (!q.calculation && state === 'unsupported') { st.textContent = 'This browser can’t run the marker. Use the mark scheme to check your answer.'; card.querySelector('.wq-scheme').hidden = false; return; }
+      if (!q.calculation && ['missing', 'partial', 'error', 'checking'].includes(state)) { st.innerHTML = state === 'partial' ? 'Finish the local AI download first (the button at the top of Practice).' : 'Download the local AI first (the button at the top of Practice).'; const p = document.querySelector('[data-ai]'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
       saveAttempt(q.id, answer);
       btn.disabled = true; ta.readOnly = true; st.textContent = 'Marking on your device…';
       // a slow device (processor, compatibility mode) keeps saying that it is still working rather than looking stuck

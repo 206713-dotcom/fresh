@@ -1,0 +1,26 @@
+# 0455 marking benchmark
+
+The original marker was tested in EcBiz Practice with WebGPU using the model distributed by the site at `4f6f140ce049105ebc1187632a7f0693bfe6d5ce`. Each sampled written question had ten original responses spanning zero to full marks. The responses include paraphrases, wrong causal directions, irrelevant technical vocabulary, and gibberish. The reference marks were assigned using the site's question-specific schemes and the Cambridge [2027 specimen mark scheme](https://www.cambridgeinternational.org/Images/718805-2027-specimen-paper-2-mark-scheme.pdf). The labels are benchmark judgments and have not been independently examiner-moderated. For 8-mark responses, the precise mark within a Cambridge level can differ between markers.
+
+| Live baseline | Exact matches |
+| --- | ---: |
+| 2-mark definition | 5/10 |
+| 4-mark explanation | 3/10 |
+| 6-mark analysis | 5/10 |
+| 8-mark discussion | 2/10 |
+| Written subtotal (excluding numerical calculation) | 15/40 |
+| 2-mark unemployment-rate calculation | 2/10 |
+| Paper 1 answer-key selections | 10/10 |
+
+The written [fixture](2027-marker-baseline.json) gives each attempt as [reference mark, live mark, answer]. The first unemployment-rate group in [the calculation tests](../calculation-marker.test.mjs) is the same ten submissions. The live scores in order were 0, 2, 2, 2, 1, 2, 2, 2, 1, 1. The proposed scorer matched all ten and passed 35 additional calculation cases across the three annotated questions. The test command from the repo root is `node --test subjects/economics/calculation-marker.test.mjs`.
+
+## Training trials
+
+| Trial | Evaluation |
+| --- | --- |
+| Compact direct rubric prompt using the shipped Qwen GGUF weights via Transformers | 9/40 on the recorded written answers |
+| 20-step low-rank fine-tuning of four attention layers to predict the mark | 12/40 on the recorded written answers (native model only) |
+| 40-step ordinal fine-tuning | 47/56 on question-disjoint synthetic 4- and 8-mark items, 11/40 on the recorded written answers |
+| 60-step low-rank fine-tuning to recognise individual marking points | 15/40 exact total marks on a separate synthetic 2-, 4-, and 6-mark question holdout (90/140 point decisions) |
+
+The native trials isolate the language model. The live browser results also include EcBiz's relevance, entailment, and rubric logic. The trials do not support replacing the written marker or claiming 95% marking accuracy. The calculation change uses explicit results and method rules from the three question schemes.
