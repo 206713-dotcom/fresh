@@ -1,7 +1,8 @@
 // Fresh Game: subject games on every subject site (except Physics).
 // One small "Game" button, bottom-right above GIS Points. Nothing else loads until it is pressed, so pages stay light.
 // Opening it loads the subject's pack (class/<subject>.js) and shows, in its own shadow root, the games:
-//   Raid (a boss-battle quiz with upgrades) and Puzzles (sort / order / match).
+//   Raid (boss battle with upgrades), Blitz (60-second speed round), Tower (survival climb),
+//   True or False (snap judgement), Memory (pairs) and Puzzles (sort / order / match).
 // Privacy: no names, no accounts, no server. Only a best score per game is kept in this browser.
 // Add to a page with:  <script src="(path to the Fresh root)/fresh-class.js" data-subject="<id>" defer></script>
 (() => {
@@ -69,7 +70,7 @@
     build();
   }
   function close() {
-    host.hidden = true; lockScroll(false); stopLoop();
+    host.hidden = true; lockScroll(false); stopLoop(); if (mini) intro(mini.id);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
   let oldOverflow = '';
@@ -90,6 +91,10 @@
           <div class="brand"><span class="glyph">${esc(t.glyph)}</span><span><small>Fresh Game</small>${esc(pack.name)}</span></div>
           <nav role="tablist">
             <button role="tab" data-tab="raid">Raid</button>
+            <button role="tab" data-tab="blitz">Blitz</button>
+            <button role="tab" data-tab="tower">Tower</button>
+            <button role="tab" data-tab="tf">True or False</button>
+            <button role="tab" data-tab="memory">Memory</button>
             <button role="tab" data-tab="activity">Puzzles</button>
           </nav>
           <div class="win">
@@ -99,6 +104,10 @@
         </header>
         <main>
           <div class="pane" data-pane="raid"></div>
+          <div class="pane" data-pane="blitz"></div>
+          <div class="pane" data-pane="tower"></div>
+          <div class="pane" data-pane="tf"></div>
+          <div class="pane" data-pane="memory"></div>
           <div class="pane" data-pane="activity"></div>
         </main>
       </section>`;
@@ -112,13 +121,14 @@
     });
     ui.dialog.addEventListener('keydown', onKey);
     lockScroll(true);
-    renderRaidSetup(); renderActivity(0);
+    renderRaidSetup(); renderActivity(0); for (const id in GAMES) intro(id);
     show('raid');
     ui.dialog.focus();
   }
 
   let tab = 'raid';
   function show(name) {
+    if (mini && mini.id !== name) intro(mini.id);   // leaving a game ends it
     tab = name;
     for (const b of shadow.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === name);
     for (const p of shadow.querySelectorAll('[data-pane]')) p.hidden = p.dataset.pane !== name;
@@ -128,6 +138,11 @@
 
   function onKey(e) {
     if (e.key === 'Escape') { if (!document.fullscreenElement) close(); return; }
+    if (mini && tab === mini.id && !e.target.matches('input,textarea,select')) {
+      if (/^[1-4]$/.test(e.key)) mini.btns?.[+e.key - 1]?.click();
+      if (mini.tf && /^(t|f|ArrowLeft|ArrowRight)$/i.test(e.key)) { e.preventDefault(); mini.tf(/^(t|ArrowLeft)$/i.test(e.key)); }
+      return;
+    }
     if (tab !== 'raid' || !game?.optBtns || e.target.matches('input,textarea,select')) return;
     if (/^[1-4]$/.test(e.key) && game.state === 'ask') { const b = game.optBtns[+e.key - 1]; if (b) b.click(); }
     if ((e.key === ' ' || e.key === 'Enter') && game.state === 'shown' && !e.target.matches('button')) { e.preventDefault(); next(); }
@@ -620,6 +635,180 @@
     });
   }
 
+  // ---------- More games: Blitz, Tower, True or False, Memory ----------
+  // All use the pack's own questions, so every subject gets every game with no extra content.
+  const GAMES = {
+    blitz: { name: 'Blitz', kicker: 'Speed round', unit: 'points', goal: 120,
+      blurb: 'Sixty seconds. Answer as many as you can. Three in a row raises your multiplier; a wrong answer costs five seconds.' },
+    tower: { name: 'Tower', kicker: 'Survival climb', unit: 'floors', goal: 10,
+      blurb: 'Each right answer climbs a floor. One wrong answer and you fall, unless you hold a rope (one every five floors). The clock gets shorter as you climb.' },
+    tf: { name: 'True or False', kicker: 'Snap judgement', unit: 'right', goal: 15,
+      blurb: 'Each question comes with an answer. Is it the right one? You have 45 seconds. Keys: T or ←, F or →.' },
+    memory: { name: 'Memory', kicker: 'Find the pairs', unit: 'flips', low: true,
+      blurb: 'Flip two cards at a time and match each term with its partner. Fewer flips is better.' },
+  };
+  let mini = null;   // the game running now: { id, iv, btns, pick, tf }
+  function stopMini() { if (mini) { clearInterval(mini.iv); mini = null; } }
+  const topics = () => [...new Set(pack.questions.map((q) => q.t))];
+  const poolFor = (topic) => { const a = pack.questions.filter((q) => !topic || q.t === topic); return a.length >= 4 ? a : pack.questions; };
+  const deal = (m) => { if (!m.deck.length) m.deck = shuffle(m.pool); return m.deck.pop(); };
+
+  function intro(id) {
+    if (mini?.id === id) stopMini();
+    const G = GAMES[id], p = pane(id), best = store.get(pack.id + ':' + id, null);
+    p.innerHTML = `<div class="mg"><div class="mg-card"><span class="glyph big-glyph" aria-hidden="true">${esc(pack.theme.glyph)}</span>
+      <p class="kicker">${G.kicker}</p><h2>${G.name}</h2><p>${G.blurb}</p>
+      ${id === 'memory' ? '' : `<label>Topic <select><option value="">All topics</option>${topics().map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>`}
+      ${best != null ? `<p class="muted">Best on this device: ${best} ${G.unit}.</p>` : ''}
+      <div class="row"><button class="primary big" data-go>Start ▶</button></div></div></div>`;
+    p.querySelector('[data-go]').addEventListener('click', () => ({ blitz, tower, tf, memory })[id](p.querySelector('select')?.value || ''));
+  }
+
+  function setup(id, labels, side = '') {
+    stopMini();
+    const p = pane(id);
+    p.innerHTML = `<div class="mg play"><div class="mg-top">${labels.map((l) => `<div class="stat"><small>${l}</small><b>0</b></div>`).join('')}
+        <button class="ghost small" data-quit>End game</button></div><div class="tbar"><i></i></div>
+      <div class="mg-body">${side}<div class="mg-main"><p class="who"></p><h3 class="q" aria-live="polite"></h3><div class="choices"></div><div class="fb" role="status"></div></div></div></div>`;
+    p.querySelector('[data-quit]').addEventListener('click', () => intro(id));
+    return { p, stats: [...p.querySelectorAll('.stat b')], bar: p.querySelector('.tbar i'), board: p.querySelector('.play') };
+  }
+  function flash(el, ok) { if (reduce) return; el.classList.remove('hit', 'miss'); void el.offsetWidth; el.classList.add(ok ? 'hit' : 'miss'); }
+
+  // four choices; cb(ok) once, on a click, a 1-4 key or (pick(null)) a timeout
+  function showQ(p, q, cb) {
+    p.querySelector('.who').textContent = q.t; p.querySelector('.q').textContent = q.q; p.querySelector('.fb').innerHTML = '';
+    const box = p.querySelector('.choices'); box.innerHTML = '';
+    let done = false;
+    const pick = (b) => {
+      if (done) return; done = true;
+      const ok = !!b && b.querySelector('span').textContent === q.a;
+      for (const x of btns) { x.disabled = true; if (x.querySelector('span').textContent === q.a) x.classList.add('right'); }
+      if (b && !ok) b.classList.add('wrong');
+      cb(ok);
+    };
+    const btns = shuffle([q.a, ...q.w.slice(0, 3)]).map((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'choice'; b.innerHTML = `<kbd>${i + 1}</kbd><span>${esc(o)}</span>`;
+      b.addEventListener('click', () => pick(b)); box.append(b); return b;
+    });
+    mini.btns = btns; mini.pick = pick;
+  }
+
+  function finish(id, score, line, extra = '') {
+    stopMini();
+    const G = GAMES[id], p = pane(id), key = pack.id + ':' + id, best = store.get(key, null);
+    const better = best == null || (G.low ? score < best : score > best);
+    if (better) store.set(key, score);
+    p.innerHTML = `<div class="mg"><div class="mg-card"><p class="kicker">${G.name} · game over</p><h2>${esc(line)}</h2>
+      <p class="muted pts">${better && best != null ? 'New best on this device!' : `Best on this device: ${better ? score : best} ${G.unit}.`}</p>${extra}
+      <div class="row"><button class="primary" data-again>Play again</button></div></div></div>`;
+    const again = p.querySelector('[data-again]'); again.addEventListener('click', () => intro(id)); again.focus({ preventScroll: true });
+    const claim = id + '-' + new Date().toISOString().slice(0, 10);
+    if ((G.low || score >= G.goal) && window.FreshPoints && !window.FreshPoints.hasClaim(pack.points, claim))
+      window.FreshPoints.earn(pack.points, 3, 'Fresh Game: ' + G.name, claim).then((x) => { if (x) p.querySelector('.pts').textContent += ' +3 GIS Points.'; });
+  }
+  const missed = (q) => `<div class="miss-card"><p class="who">${esc(q.t)}</p><p><b>${esc(q.q)}</b></p><p><b>Answer:</b> ${esc(q.a)}</p>${q.why ? `<p class="why">${esc(q.why)}</p>` : ''}</div>`;
+
+  function blitz(topic) {
+    const T = 60000, { p, stats: [sS, sC, sR], bar, board } = setup('blitz', ['Score', 'Multiplier', 'Right']);
+    const m = mini = { id: 'blitz', pool: poolFor(topic), deck: [], score: 0, streak: 0, right: 0, end: now() + T };
+    const mult = () => 1 + Math.floor(m.streak / 3);
+    const go = () => showQ(p, deal(m), (ok) => {
+      if (ok) { m.right++; m.score += 10 * mult(); m.streak++; } else { m.streak = 0; m.end -= 5000; }
+      flash(board, ok); sS.textContent = m.score; sC.textContent = '×' + mult(); sR.textContent = m.right;
+      setTimeout(() => mini === m && go(), ok ? 300 : 1100);
+    });
+    sC.textContent = '×1';
+    m.iv = setInterval(() => { const left = Math.max(0, m.end - now()); bar.style.width = (100 * left / T) + '%'; if (!left) finish('blitz', m.score, `${m.score} points · ${m.right} right`); }, 100);
+    go();
+  }
+
+  function tower(topic) {
+    const { p, stats: [sF, sR, sT], bar, board } = setup('tower', ['Floor', 'Ropes', 'Clock'], '<div class="tower" aria-hidden="true"></div>');
+    const m = mini = { id: 'tower', pool: poolFor(topic), deck: [], floor: 0, ropes: 0, wait: true };
+    const tw = p.querySelector('.tower');
+    const draw = () => {
+      const lo = Math.max(0, m.floor - 6);
+      tw.innerHTML = Array.from({ length: m.floor - lo + 1 }, (_, k) => lo + k).map((f) => `<i class="${f === m.floor ? 'top' : ''}">${f === m.floor ? esc(pack.theme.glyph) : f || '⌂'}</i>`).join('');
+      sF.textContent = m.floor; sR.textContent = m.ropes;
+    };
+    const go = () => {
+      const q = deal(m); m.secs = Math.max(8, 20 - m.floor); m.end = now() + m.secs * 1000; m.wait = false;
+      showQ(p, q, (ok) => {
+        m.wait = true; flash(board, ok);
+        if (ok) { m.floor++; if (m.floor % 5 === 0) m.ropes++; draw(); return setTimeout(() => mini === m && go(), 400); }
+        if (m.ropes) { m.ropes--; draw(); p.querySelector('.fb').innerHTML = `<b class="no">Your rope catches you.</b> <span>Answer: ${esc(q.a)}</span>`; return setTimeout(() => mini === m && go(), 1600); }
+        setTimeout(() => mini === m && finish('tower', m.floor, `You reached floor ${m.floor}.`, missed(q)), 900);
+      });
+    };
+    m.iv = setInterval(() => {
+      if (m.wait) return;
+      const left = Math.max(0, m.end - now()); bar.style.width = (100 * left / (m.secs * 1000)) + '%'; sT.textContent = Math.ceil(left / 1000) + 's';
+      if (!left) m.pick(null);
+    }, 100);
+    draw(); go();
+  }
+
+  function tf(topic) {
+    const T = 45000, { p, stats: [sR, sW, sS], bar, board } = setup('tf', ['Right', 'Wrong', 'Streak']);
+    const m = mini = { id: 'tf', pool: poolFor(topic), deck: [], right: 0, wrong: 0, streak: 0, end: now() + T };
+    const box = p.querySelector('.choices'); box.className = 'tf';
+    let truth, q, done;
+    const go = () => {
+      q = deal(m); truth = Math.random() < 0.5; done = false;
+      p.querySelector('.who').textContent = q.t; p.querySelector('.q').textContent = q.q; p.querySelector('.fb').innerHTML = '';
+      box.innerHTML = `<p class="claim"><small>Answer</small>${esc(truth ? q.a : q.w[rand(3)])}</p>
+        <button class="choice yes" data-v="1"><kbd>T</kbd><span>True</span></button><button class="choice nope" data-v="0"><kbd>F</kbd><span>False</span></button>`;
+      box.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => m.tf(b.dataset.v === '1')));
+    };
+    m.tf = (v) => {
+      if (done) return; done = true;
+      const ok = v === truth;
+      if (ok) { m.right++; m.streak++; } else { m.wrong++; m.streak = 0; p.querySelector('.fb').innerHTML = `<b class="no">${truth ? 'It was right.' : 'Not the right answer.'}</b> <span>Answer: ${esc(q.a)}</span>`; }
+      box.querySelector(`[data-v="${v ? 1 : 0}"]`).classList.add(ok ? 'right' : 'wrong');
+      flash(board, ok); sR.textContent = m.right; sW.textContent = m.wrong; sS.textContent = m.streak;
+      setTimeout(() => mini === m && go(), ok ? 300 : 1300);
+    };
+    m.iv = setInterval(() => { const left = Math.max(0, m.end - now()); bar.style.width = (100 * left / T) + '%'; if (!left) finish('tf', m.right, `${m.right} right · ${m.wrong} wrong`); }, 100);
+    go();
+  }
+
+  // pairs for Memory: the pack's match activities first, then short question/answer pairs; no text used twice
+  function pairPool() {
+    const out = [], used = new Set();
+    const add = (a, b) => { const ka = a.toLowerCase(), kb = b.toLowerCase(); if (used.has(ka) || used.has(kb)) return; used.add(ka); used.add(kb); out.push([a, b]); };
+    for (const x of pack.activities || []) if (x.type === 'match') for (const [a, b] of x.items) add(a, b);
+    for (const q of pack.questions) if (q.q.length <= 90 && q.a.length <= 45) add(q.q, q.a);
+    return out;
+  }
+  function memory() {
+    const N = 6, pairs = shuffle(pairPool()).slice(0, N);
+    const cards = shuffle(pairs.flatMap(([a, b], i) => [{ i, txt: a, side: 0 }, { i, txt: b, side: 1 }]));
+    const { p, stats: [sP, sF, sT], bar } = setup('memory', ['Pairs', 'Flips', 'Time']);
+    bar.parentElement.hidden = true; p.querySelector('.mg-main').hidden = true;
+    const m = mini = { id: 'memory', found: 0, flips: 0, open: [], lock: false, t0: now() };
+    const grid = document.createElement('div'); grid.className = 'mem';
+    grid.innerHTML = cards.map((c, k) => `<button class="mcard s${c.side}" data-k="${k}" aria-label="Card ${k + 1}, face down"><span class="back" aria-hidden="true">${esc(pack.theme.glyph)}</span><span class="face">${esc(c.txt)}</span></button>`).join('');
+    p.querySelector('.mg-body').append(grid);
+    grid.addEventListener('click', (e) => {
+      const b = e.target.closest('.mcard'); if (!b || m.lock || b.classList.contains('up')) return;
+      const c = cards[+b.dataset.k]; b.classList.add('up'); b.setAttribute('aria-label', c.txt); m.open.push([b, c]);
+      if (m.open.length < 2) return;
+      m.flips++; sF.textContent = m.flips;
+      const [[b1, c1], [b2, c2]] = m.open; m.open = [];
+      if (c1.i === c2.i) {
+        b1.classList.add('done'); b2.classList.add('done'); b1.disabled = b2.disabled = true; m.found++; sP.textContent = m.found + ' / ' + N;
+        if (m.found === N) setTimeout(() => mini === m && finish('memory', m.flips, `All ${N} pairs in ${m.flips} flips`), 600);
+      } else {
+        m.lock = true;
+        setTimeout(() => { for (const x of [b1, b2]) { x.classList.remove('up'); x.setAttribute('aria-label', 'Card ' + (+x.dataset.k + 1) + ', face down'); } m.lock = false; }, 1000);
+      }
+    });
+    sP.textContent = '0 / ' + N;
+    m.iv = setInterval(() => { sT.textContent = Math.floor((now() - m.t0) / 1000) + 's'; }, 500);
+  }
+
   // ---------- styles ----------
   function css(t) {
     return `
@@ -728,6 +917,39 @@
     .match{display:grid;grid-template-columns:1fr 1fr;gap:1rem} .match>div{display:grid;gap:.45rem;align-content:start}
     @media (max-width:640px){.match{grid-template-columns:1fr}}
     .score{font-weight:650}
+    /* mini games */
+    .mg{max-width:1000px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
+    .mg-card{max-width:640px;margin:0 auto;padding:clamp(1.2rem,4vw,2.2rem);border-radius:1.4rem;background:linear-gradient(140deg,${t.accent}26,rgba(255,255,255,.03));border:1px solid ${t.accent}40}
+    .big-glyph{width:3.2rem;height:3.2rem;font-size:1.6rem;margin-bottom:.8rem}
+    .mg-card label{display:block;margin-top:.6rem}
+    .mg-top{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem}
+    .mg-top .ghost{margin:0 0 0 auto}
+    .stat{padding:.45rem .9rem;border-radius:.9rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);min-width:5.5rem}
+    .stat small{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+    .stat b{font:800 1.5rem/1.1 system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--a)}
+    .mg-body{display:flex;gap:1.2rem;align-items:flex-start;margin-top:.4rem}
+    .mg-main{flex:1;min-width:0}
+    .play.hit .stat b{animation:pop .35s ease} .play.miss{animation:shake .35s ease}
+    @keyframes pop{50%{transform:scale(1.3)}}
+    @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    .tower{flex:none;width:4.2rem;display:flex;flex-direction:column-reverse;gap:4px;padding-top:.6rem}
+    .tower i{font:700 .8rem/1 system-ui;font-style:normal;height:2.1rem;border-radius:.45rem;display:grid;place-items:center;background:${t.accent}26;border:1px solid ${t.accent}55;animation:rise .3s ease}
+    .tower i.top{background:var(--a);color:${t.bg[0]};font-size:1.1rem;box-shadow:0 0 20px ${t.accent}88}
+    @keyframes rise{from{transform:translateY(12px);opacity:0}}
+    .tf{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+    .claim{grid-column:1/-1;margin:0;padding:1rem 1.2rem;border-radius:1rem;font:600 clamp(1.05rem,2.2vw,1.4rem)/1.35 Georgia,serif;background:${t.accent}1f;border:1px dashed ${t.accent}88}
+    .claim small{display:block;font:700 .68rem system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--a);margin-bottom:.3rem}
+    .tf .choice{justify-content:center;font-weight:700;padding:1.1rem}
+    .miss-card{margin:1rem 0;padding:1rem;border-radius:1rem;background:rgba(0,0,0,.22);border-left:4px solid #ff8a96} .miss-card p{margin:.25rem 0}
+    .mem{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem}
+    @media (max-width:640px){.mem{grid-template-columns:repeat(3,1fr)} .mcard{min-height:5rem} .stat{min-width:4.5rem}}
+    .mcard{all:unset;cursor:pointer;position:relative;min-height:6.5rem;border-radius:1rem;display:grid;place-items:center;text-align:center;padding:.6rem;
+      background:linear-gradient(150deg,${t.accent}55,${t.accent}18);border:1px solid ${t.accent}77;transition:transform .2s ease,background .2s ease}
+    .mcard:hover:not(:disabled){transform:translateY(-2px)} .mcard:focus-visible{outline:3px solid var(--a)}
+    .mcard .back{font:700 1.8rem Georgia,serif;opacity:.8} .mcard .face{display:none;font-size:clamp(.78rem,1.4vw,.92rem);line-height:1.3}
+    .mcard.up{background:rgba(255,255,255,.1)} .mcard.s1.up{background:${t.accent}30}
+    .mcard.up .back{display:none} .mcard.up .face{display:block}
+    .mcard.done{border-color:#5fe0a0;background:#1f8f5a44;cursor:default}
     @media (pointer:coarse){.icon{width:44px;height:44px} nav button{padding:.6rem 1rem}}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}
     `;
