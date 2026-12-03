@@ -4,7 +4,7 @@
 const DL_SCRIPT = document.currentScript || Array.from(document.scripts).find(s => /labs\.js(\?|$)/.test(s.src || ''));
 const DL_BASE = DL_SCRIPT && DL_SCRIPT.src ? new URL('./', DL_SCRIPT.src).href : new URL('site/', location.href).href;
 const SUBJECT = 'Design & Technology';
-const CFG = Object.assign({ SITE_URL: '', ADMIN_KEYS: [] }, window.RM_CONFIG || {});
+const CFG = Object.assign({ SITE_URL: '' }, window.RM_CONFIG || {});
 const REDUCED = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rnd = a => a[Math.floor(Math.random() * a.length)];
@@ -13,7 +13,7 @@ const fmt = n => Number(n || 0).toLocaleString('en');
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 /* ---------- storage: the same keys RM Revise used, so progress carries over ---------- */
-const LKEY = { db: 'rmlocal_db', friends: 'rm_friends', pack: 'rm_pack', applied: 'rm_applied', adminKey: 'rm_adminkey', draft: 'rm_draft', lastSync: 'rm_lastsync', changed: 'rm_changed', trust: 'rm_trust' };
+const LKEY = { db: 'rmlocal_db', lastSync: 'rm_lastsync', changed: 'rm_changed' };
 const lget = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const lset = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
 const LS = {

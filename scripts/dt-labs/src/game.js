@@ -15,9 +15,8 @@ function localCore(points) {
     update(t, k, v, p) { (S[t] || []).forEach(r => { if (String(r[k]) === String(v)) for (const f in p) r[f] = str(p[f]); }); save(); },
     remove(t, k, v) { S[t] = (S[t] || []).filter(x => String(x[k]) !== String(v)); save(); }, clear(t) { S[t] = []; save(); }
   };
-  const hash = s => { let a = 0x811c9dc5, b = 0x1b873593; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = Math.imul(b + c, 2246822519) ^ (a >>> 13); } let o = ''; for (let i = 0; i < 4; i++) { a = Math.imul(a ^ (b >>> 7), 2654435761); b = Math.imul(b ^ (a >>> 11), 1597334677); o += ('00000000' + (a >>> 0).toString(16)).slice(-8) + ('00000000' + (b >>> 0).toString(16)).slice(-8); } return o; };
   const uuid = () => { try { return crypto.randomUUID(); } catch (e) { return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => (Math.random() * 16 | 0).toString(16)); } };
-  const env = { db, local: true, demo: false, points, balance: () => points ? points.balance() : (FP() ? FP().balance() : 0), now: () => Date.now(), uuid, hash, sendMail() { }, cfg: { SITE_NAME: 'RM Revise', SITE_URL: '', DOMAIN: 'device', OWNER_EMAILS: [], SESSION_DAYS: 30, TZ_HOURS: 8 } };
+  const env = { db, points: points || NO_WALLET, balance: () => points ? points.balance() : (FP() ? FP().balance() : 0), now: () => Date.now(), uuid };
   const handle = RMCore(env); handle({ action: '_init' });
   const core = { handle, db, raw: () => S, replace(n) { S = n || {}; save(); CORE = null; } };
   if (!points) CORE = core;
@@ -33,7 +32,7 @@ const Api = {
   }
 };
 
-/* ---------- compact links: JSON → deflate → base64url (identical to RM Revise, so old links still open) ---------- */
+/* ---------- the sync link: JSON → deflate → base64url (the same format as RM Revise, so old sync links still open) ---------- */
 const B64 = {
   enc(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
   dec(t) { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const s = atob(t), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; }
@@ -45,64 +44,56 @@ const Pack = {
     return 'j' + B64.enc(raw);
   },
   async dec(t) {
-    t = String(t || '').trim(); const m = t.match(/#(?:sync|card|class)=([A-Za-z0-9_-]+)/); if (m) t = m[1]; else t = t.replace(/^(sync|card|class)[:=]/, '');
+    t = String(t || '').trim(); const m = t.match(/#sync=([A-Za-z0-9_-]+)/); if (m) t = m[1]; else t = t.replace(/^sync[:=]/, '');
     const kind = t[0], bytes = B64.dec(t.slice(1)); let txt;
     if (kind === 'z') { const out = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); txt = new TextDecoder().decode(out); }
     else if (kind === 'j') txt = new TextDecoder().decode(bytes); else throw new Error('That link or code is not complete');
     return JSON.parse(txt);
   },
-  kindOf(t) { const m = String(t || '').match(/#(sync|card|class)=/) || String(t || '').match(/^(sync|card|class)[:=]/); return m ? m[1] : ''; }
+  isSync(t) { return /#sync=|^sync[:=]/.test(String(t || '')); }
 };
 
 /* ---------- one player per device ---------- */
 const Auth = {
-  S: { user: null, isAdmin: false, announcements: [], goals: [], shop: [], settings: {}, questions: [] }, ready: null,
-  apply(j) {
-    const S = this.S; if (j.user) S.user = j.user; ['announcements', 'goals', 'shop', 'settings', 'questions'].forEach(k => { if (j[k] !== undefined) S[k] = j[k]; });
-    const p = lget(LKEY.pack, null); S.settings.board = (p && p.data && Array.isArray(p.data.board) ? p.data.board : []).map(cleanCard).filter(x => x && x.uid); S.settings.hall = p && p.data && p.data.hall || []; S.packInfo = p ? { by: p.by, t: p.t } : null;
-    S.isAdmin = !!Admin.mine; Game.refresh();
-  },
+  S: { user: null, goals: [], shop: [] }, ready: null,
+  apply(j) { const S = this.S; ['user', 'goals', 'shop'].forEach(k => { if (j[k] !== undefined) S[k] = j[k]; }); Game.refresh(); },
   async reload() { this.apply(await Api.call('me')); },
   snapshot() { const o = {}; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('rmrev_')) o[k.slice(6)] = JSON.parse(localStorage.getItem(k)); } } catch (e) { } return o; },
   async boot() {
     if (this.ready) return this.ready;
-    this.ready = (async () => { try { await Admin.load(); await this.reload(); await catchLink(); Game.event('visit'); } catch (e) { console.warn('DTLabs: could not load progress', e); } })();
+    this.ready = (async () => { try { await this.reload(); await catchLink(); Game.event('visit'); } catch (e) { console.warn('DTLabs: could not load progress', e); } })();
     return this.ready;
   }
 };
-/* a link opened straight from the address bar: #sync=, #card= or #class= */
+/* a sync link opened straight from the address bar */
 async function catchLink() {
-  const h = location.hash || '', kind = Pack.kindOf(h); if (!kind) return false;
-  try { history.replaceState(null, '', location.pathname + location.search + href(kind === 'class' ? 'progress' : kind === 'card' ? 'leaderboard' : 'profile')); window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) { }
-  await Links.open(h); return true;
+  const h = location.hash || ''; if (!Pack.isSync(h)) return false;
+  try { history.replaceState(null, '', location.pathname + location.search + href('profile')); window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) { }
+  await Sync.open(h); return true;
 }
 if (FP()) window.addEventListener(FP().changeEvent, () => { if (!Auth.S.user) return; Auth.S.user.coins = FP().balance(); document.querySelectorAll('.dl-root [data-bal]').forEach(b => b.textContent = fmt(Auth.S.user.coins)); Game.notify(); });
 (function () { const k = 'rmrev_'; window.addEventListener('storage', e => { if (e.key && (e.key.startsWith(k) || e.key === LKEY.db)) { CORE = null; } }); })();
 
-/* ---------- opening any link or pasted code ---------- */
-const Links = {
-  async open(code) {
-    const kind = Pack.kindOf(code); let d;
-    try { d = await Pack.dec(code); } catch (e) { toast('That link or code is not complete. Copy the whole thing.'); return; }
-    const k = d.k || kind; if (k === 'sync') return Sync.ask(d); if (k === 'card') return Friends.add(d); if (k === 'class') return Classroom.receive(d);
-    toast('That is not an RM Revise or Blueprint link');
-  }
-};
-
-/* ---------- personal sync link ---------- */
+/* ---------- personal sync link: your own progress, carried between your own devices ---------- */
+/* fields older versions kept on the player (a display name, sign-in details): never saved, never put in a link */
+const OLD_FIELDS = ['name', 'role', 'banned', 'pass', 'pwFails', 'pwLock'];
+const bareUser = u => { if (!u) return null; const c = Object.assign({}, u); delete c.coins; OLD_FIELDS.forEach(k => delete c[k]); return c; };
 const Sync = {
+  async open(code) {
+    let d; try { d = await Pack.dec(code); } catch (e) { toast('That link or code is not complete. Copy the whole thing.'); return; }
+    if (d && d.k === 'sync') return this.ask(d);
+    toast('That is not a Blueprint sync link');
+  },
   async make() {
-    const u = localCore().raw().users || []; const pk = lget(LKEY.pack, null); const user = u[0] ? Object.assign({}, u[0]) : null; if (user) delete user.coins;
-    const d = { k: 'sync', v: 1, t: Date.now(), user, prog: this.progress(), friends: lget(LKEY.friends, []), applied: lget(LKEY.applied, []), pack: pk && pk.raw || null };
-    let code = await Pack.enc(d); if (code.length > 6000 && d.pack) { d.pack = null; code = await Pack.enc(d); }
-    lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code };
+    const d = { k: 'sync', v: 1, t: Date.now(), user: bareUser((localCore().raw().users || [])[0]), prog: this.progress() };
+    const code = await Pack.enc(d); lset(LKEY.lastSync, Date.now()); return { code, link: SITE() + '#sync=' + code };
   },
   progress() { const p = Auth.snapshot(); if (p.sketch && JSON.stringify(p.sketch).length > 6000) delete p.sketch; return p; },
-  summary(user, prog) { const s = user ? JSON.parse(user.stats || '{}') : {}; return { name: user ? user.name : '–', xp: user ? +user.xp : 0, syl: Object.values((prog || {}).syl || {}).filter(Boolean).length, quizzes: +s.quizzes || 0 }; },
+  summary(user, prog) { const s = user ? JSON.parse(user.stats || '{}') : {}; return { xp: user ? +user.xp : 0, syl: Object.values((prog || {}).syl || {}).filter(Boolean).length, quizzes: +s.quizzes || 0 }; },
   ask(d) {
     const here = this.summary((localCore().raw().users || [])[0], Auth.snapshot()), there = this.summary(d.user, d.prog);
     const b = openModal(`<p class="dl-kicker">Sync link</p><h2>Load progress from another device?</h2><p class="dl-small dl-muted">Saved ${new Date(d.t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}.</p>
-     ${H.table(['', 'From the link', 'On this device'], [['Name', esc(there.name), esc(here.name)], ['XP', fmt(there.xp), fmt(here.xp)], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
+     ${H.table(['', 'From the link', 'On this device'], [['XP', fmt(there.xp), fmt(here.xp)], ['Syllabus ticks', there.syl, here.syl], ['Quizzes', there.quizzes, here.quizzes]], 'Compare progress')}
      <div class="dl-row"><button type="button" class="dl-btn" data-m autofocus>Combine both</button><button type="button" class="dl-btn dl-ghost" data-r>Replace this device</button><button type="button" class="dl-btn dl-ghost" data-x>Cancel</button></div>
      <p class="dl-small dl-muted"><b>Combine</b> keeps every tick, the higher scores and all cosmetics. Your shared GIS Points stay as they are.</p>`, 'Load progress');
     b.querySelector('[data-x]').onclick = closeModal;
@@ -121,101 +112,31 @@ const Sync = {
     const ca = J(a.chal) || {}, cb = J(b.chal) || {}; base.chal = JSON.stringify(ca.main ? ca : cb); base.joined = String(Math.min(+a.joined || Date.now(), +b.joined || Date.now())); base.uid = (+a.joined || 9e15) <= (+b.joined || 9e15) ? (a.uid || b.uid) : (b.uid || a.uid); return base;
   },
   async load(d, merge) {
-    const S = JSON.parse(JSON.stringify(localCore().raw())); const mine = (S.users || [])[0];
-    S.users = [merge ? this.mergeUser(mine, d.user) : (d.user || mine)].filter(Boolean).map(user => { const copy = Object.assign({}, user); delete copy.coins; return copy; });
+    const S = JSON.parse(JSON.stringify(localCore().raw())); const mine = (S.users || [])[0], theirs = bareUser(d.user);
+    S.users = [merge ? this.mergeUser(mine, theirs) : (theirs || mine)].filter(Boolean).map(bareUser);
     if (merge) { const cur = Auth.snapshot(); Object.keys(d.prog || {}).forEach(k => { try { localStorage.setItem('rmrev_' + k, JSON.stringify(this.mergeVal(cur[k], d.prog[k]))); } catch (e) { } }); }
     else { Object.keys(localStorage).filter(k => k.startsWith('rmrev_')).forEach(k => localStorage.removeItem(k)); Object.keys(d.prog || {}).forEach(k => { try { localStorage.setItem('rmrev_' + k, JSON.stringify(d.prog[k])); } catch (e) { } }); }
-    localCore().replace(S); const fr = merge ? lget(LKEY.friends, []) : []; (d.friends || []).forEach(f => { const i = fr.findIndex(x => x.uid === f.uid); if (i < 0) fr.push(f); else if (f.t > fr[i].t) fr[i] = f; }); lset(LKEY.friends, fr);
-    lset(LKEY.applied, [...new Set((merge ? lget(LKEY.applied, []) : []).concat(d.applied || []))]);
-    if (d.pack) { const cur = lget(LKEY.pack, null); if (!cur || cur.t < (d.pack.t || 0)) await Classroom.receive(d.pack, true); }
-    await Auth.reload(); toast(merge ? 'Progress combined on this device' : 'Progress loaded on this device'); refreshAll();
+    localCore().replace(S); await Auth.reload(); toast(merge ? 'Progress combined on this device' : 'Progress loaded on this device'); refreshAll();
   },
   stale() { return (lget(LKEY.changed, 0) || 0) > (lget(LKEY.lastSync, 0) || 0); }
 };
 
-/* ---------- friend cards ---------- */
-function weekStamp() { const d = new Date(Date.now() + 8 * 36e5); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10); }
-/* a card arrives from someone else's code: keep only plain text and real numbers, so nothing in it can become markup */
-function cleanTxt(v, n) { return String(v == null ? '' : v).replace(/[<>"'`&]/g, '').slice(0, n); }
-function cleanId(v) { return String(v == null ? '' : v).replace(/[^\w.:-]/g, '').slice(0, 64); }
-function cleanNum(v) { return Number.isFinite(+v) ? +v : 0; }
-function cleanCard(c) {
-  if (!c || typeof c !== 'object') return null;
-  const s = c.stats && typeof c.stats === 'object' ? c.stats : {}, ch = c.chal && typeof c.chal === 'object' ? c.chal : null, eq = {};
-  if (c.eq && typeof c.eq === 'object') for (const [k, v] of Object.entries(c.eq).slice(0, 20)) eq[cleanId(k)] = typeof v === 'number' ? cleanNum(v) : cleanId(v);
-  return { k: 'card', v: cleanNum(c.v) || 1, t: cleanNum(c.t) || Date.now(), uid: cleanId(c.uid), name: cleanTxt(c.name, 20), eq, xp: cleanNum(c.xp), weekXp: cleanNum(c.weekXp), wk: cleanId(c.wk), streak: cleanNum(c.streak), joined: cleanNum(c.joined), own: cleanNum(c.own),
-    stats: { quizzes: cleanNum(s.quizzes), perfect: cleanNum(s.perfect), syllabus: cleanNum(s.syllabus), written: cleanNum(s.written), speedBest: cleanNum(s.speedBest) },
-    chal: ch ? { score: cleanNum(ch.score), total: cleanNum(ch.total), secs: cleanNum(ch.secs) } : null };
-}
-const Friends = {
-  list() { return lget(LKEY.friends, []).map(cleanCard).filter(x => x && x.uid); },
-  cardOf(u) { const s = u.stats || {}; return { k: 'card', v: 1, t: Date.now(), uid: u.uid, name: u.name, eq: u.equipped || {}, xp: u.xp, weekXp: u.weekXp, wk: weekStamp(), streak: u.streak, joined: u.joined, own: (u.owned || []).length, stats: { quizzes: s.quizzes || 0, perfect: s.perfect || 0, syllabus: s.sylHigh || 0, written: s.wqHigh || 0, speedBest: s.speedBest || 0 }, chal: u.chal && u.chal.main || null }; },
-  async myLink() { const c = await Pack.enc(this.cardOf(Auth.S.user)); return { code: c, link: SITE() + '#card=' + c }; },
-  add(d) {
-    d = cleanCard(d) || {}; const me = Auth.S.user; if (!d.uid || !d.name) { toast('That card is not complete'); return; } if (me && d.uid === me.uid) { toast('That is your own card'); return; }
-    const fr = this.list(), i = fr.findIndex(x => x.uid === d.uid); if (i >= 0 && fr[i].t >= d.t) { toast(d.name + ' is already up to date'); return; }
-    if (i >= 0) fr[i] = d; else fr.push(d); lset(LKEY.friends, fr.slice(-60)); toast(i >= 0 ? `Updated ${d.name}` : `Added ${d.name} to your leaderboard`); refreshAll('leaderboard');
-  },
-  remove(uid) { lset(LKEY.friends, this.list().filter(x => x.uid !== uid)); }
-};
+/* ---------- once per load: remove what older versions saved about people (display name, friends' cards,
+   class boards, teacher keys and drafts, sign-in details). Only your own progress is kept. ---------- */
+(function scrub() {
+  ['rm_friends', 'rm_pack', 'rm_draft', 'rm_adminkey', 'rm_trust', 'rm_pubhist', 'rm_applied', 'rmpop', 'rmauth', 'rmdemo'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { } });
+  const S = lget(LKEY.db, null); if (!S || typeof S !== 'object') return; let dirty = false;
+  ['announcements', 'questions', 'settings', 'progress', 'sessions', 'codes', 'log'].forEach(t => { if (t in S) { delete S[t]; dirty = true; } });
+  if (Array.isArray(S.users)) { if (S.users.length > 1) { S.users = S.users.slice(0, 1); dirty = true; } S.users.forEach(u => OLD_FIELDS.forEach(k => { if (u && k in u) { delete u[k]; dirty = true; } })); }
+  if (dirty) lset(LKEY.db, S);
+})();
 
-/* ---------- admin keys: ECDSA P-256 signatures (config.js lists the trusted keys) ---------- */
-const Admin = {
-  mine: null,
-  pubId(jwk) { return jwk.x + '.' + jwk.y; },
-  trusted() { const t = (CFG.ADMIN_KEYS || []).map(k => ({ name: k.name, key: k.key, owner: true })); const extra = lget(LKEY.trust, []).map(k => ({ name: k.name, key: k.key, owner: false })); return t.concat(extra.filter(e => !t.some(o => o.key === e.key))); },
-  preview() { return !(CFG.ADMIN_KEYS || []).length; },
-  roleOf(key) { const t = this.trusted().find(k => k.key === key); if (t) return t.owner ? 'owner' : 'admin'; return this.preview() && (lget(LKEY.adminKey, null) || {}).key === key ? 'owner' : ''; },
-  async load() { const k = lget(LKEY.adminKey, null); this.mine = null; if (!k || !window.crypto || !crypto.subtle) return; const role = this.roleOf(k.key); this.mine = Object.assign({}, k, { role, trusted: !!role }); },
-  async create(name) { const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']); const priv = await crypto.subtle.exportKey('jwk', kp.privateKey); const k = { name: String(name || 'Admin').slice(0, 40), key: this.pubId(priv), priv }; lset(LKEY.adminKey, k); await this.load(); Auth.S.isAdmin = true; return k; },
-  backup() { const k = lget(LKEY.adminKey, null); return k ? 'RMKEY.' + B64.enc(new TextEncoder().encode(JSON.stringify(k))) : ''; },
-  async restore(txt) { const t = String(txt || '').trim().replace(/^RMKEY\./, ''); const k = JSON.parse(new TextDecoder().decode(B64.dec(t))); if (!k.priv || !k.key) throw new Error('That is not an admin key'); lset(LKEY.adminKey, k); await this.load(); Auth.S.isAdmin = true; },
-  forget() { lset(LKEY.adminKey, null); this.mine = null; Auth.S.isAdmin = false; },
-  async sign(text) { const k = lget(LKEY.adminKey, null); const key = await crypto.subtle.importKey('jwk', k.priv, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']); return B64.enc(new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, new TextEncoder().encode(text)))); },
-  async verify(text, sig, pub) { const [x, y] = String(pub).split('.'); const key = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', x, y, ext: true }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']); return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, B64.dec(sig), new TextEncoder().encode(text)); }
-};
-
-/* ---------- class updates from admins ---------- */
-const Classroom = {
-  async publish(data, by) { const body = { id: 'p' + Date.now().toString(36), t: Date.now(), by: by || Admin.mine.name, data }; const text = JSON.stringify(body); const raw = { k: 'class', p: text, s: await Admin.sign(text), key: Admin.mine.key }; await this.receive(raw, true); const code = await Pack.enc(raw); return { code, link: SITE() + '#class=' + code }; },
-  async receive(raw, quiet) {
-    try {
-      if (!raw || !raw.p || !raw.s || !raw.key) throw new Error('This class update is not complete');
-      if (!window.crypto || !crypto.subtle) throw new Error('This browser cannot check class updates');
-      const role = Admin.roleOf(raw.key); if (!role) throw new Error('This class update was not made by an admin of this site, so it was ignored');
-      if (!(await Admin.verify(raw.p, raw.s, raw.key))) throw new Error('This class update has been changed since it was made, so it was ignored');
-      const body = JSON.parse(raw.p), cur = lget(LKEY.pack, null); if (cur && cur.t >= body.t) { if (!quiet) toast('You already have this class update (or a newer one)'); return; }
-      const msgs = this.apply(body, role) || []; lset(LKEY.pack, { id: body.id, t: body.t, by: body.by, data: body.data, raw }); await Auth.reload();
-      if (!quiet) toast(`Class update from ${body.by} loaded`); msgs.forEach((m, i) => setTimeout(() => toast(m), 1500 * (i + 1))); if (!quiet) refreshAll();
-      Game.popups();
-    } catch (e) { if (!quiet) toast(e.message); else console.warn(e); }
-  },
-  apply(body, role) {
-    const d = body.data || {}, C = localCore(), db = C.db, S = C.raw();
-    const put = (t, list, cols) => { if (!Array.isArray(list)) return; db.clear(t); list.forEach(o => db.insert(t, cols, o)); };
-    put('announcements', d.announcements, ['id', 'title', 'body', 'created', 'by', 'active', 'pinned', 'expires', 'popup']);
-    put('goals', d.goals, ['id', 'title', 'metric', 'target', 'reward', 'ends', 'active']);
-    put('shop', d.shop, ['id', 'name', 'type', 'value', 'price', 'active', 'desc']);
-    put('questions', d.questions, ['id', 'topic', 'q', 'a', 'b', 'c', 'd', 'answer', 'explain', 'target', 'active', 'by']);
-    if (d.settings) Object.keys(d.settings).forEach(k => { if (/^(hall|maintenance|signupOpen|bannedWords)$/.test(k)) return; const v = String(d.settings[k]); if ((S.settings || []).some(r => r.key === k)) db.update('settings', 'key', k, { value: v }); else db.insert('settings', ['key', 'value'], { key: k, value: v }); });
-    if (role === 'owner' && Array.isArray(d.admins)) lset(LKEY.trust, d.admins.filter(a => a && a.key));
-    const done = lget(LKEY.applied, []), u = (S.users || [])[0], msgs = [];
-    if (u) {
-      const patch = {}; const old = x => (+u.joined || 0) < (+x.t || 0);
-      (d.resets || []).forEach(r => { if (!r.id || done.includes(r.id)) return; done.push(r.id); if (!old(r)) return; const w = r.what; if (w === 'week' || w === 'xp' || w === 'season') patch.weekXp = 0; if (w === 'xp' || w === 'season') patch.xp = 0; if (w === 'streaks') patch.streak = 0; if (w === 'goals') patch.goals = '{}'; if (w === 'challenge') patch.chal = '{}'; if (w === 'cosmetics') { patch.owned = '[]'; patch.equipped = '{}'; } });
-      (d.gifts || []).forEach(g => { if (!g.id || done.includes(g.id)) return; done.push(g.id); if (old(g) && Number.isSafeInteger(+g.amount) && +g.amount > 0 && FP()) { void FP().earn(SUBJECT, Math.min(20, +g.amount), 'Class reward', 'class-gift:' + g.id); } });
-      if (Object.keys(patch).length) db.update('users', 'email', u.email, patch);
-    }
-    lset(LKEY.applied, done.slice(-300)); return msgs;
-  }
-};
-
-/* ---------- coins, avatars, goals, announcements ---------- */
+/* ---------- coins, avatars, goals ---------- */
 const Game = {
   _pend: {},
   item(id) { return (Auth.S.shop || []).find(x => x.id === id) || null; },
   val(eq, slot) { const it = this.item((eq || {})[slot]); return it ? it.value : ''; },
-  avatar(eq, name, size) { const av = this.val(eq, 'avatar'), fr = this.val(eq, 'frame'); return `<span class="dl-ava dl-fr-${esc(fr || 'none')}" style="--s:${size || 36}px" aria-hidden="true"><span class="${av ? 'dl-emo' : ''}">${av ? esc(av) : esc(String(name || '?').trim()[0] || '?').toUpperCase()}</span></span>`; },
+  avatar(eq, size) { const av = this.val(eq, 'avatar'), fr = this.val(eq, 'frame'); return `<span class="dl-ava dl-fr-${esc(fr || 'none')}" style="--s:${size || 36}px" aria-hidden="true"><span class="dl-emo">${av ? esc(av) : '👤'}</span></span>`; },
   title(eq) { const t = this.val(eq, 'title'); return t ? `<span class="dl-ttl">${esc(t)}</span>` : ''; },
   theme() { const u = Auth.S.user; return u ? this.val(u.equipped, 'theme') || '' : ''; },
   refresh() {
@@ -223,14 +144,7 @@ const Game = {
     document.querySelectorAll('.dl-root').forEach(r => r.setAttribute('data-theme', th));
     this.notify();
   },
-  notify() { try { const u = Auth.S.user; window.dispatchEvent(new CustomEvent('dtlabs:state', { detail: { coins: u ? u.coins : 0, xp: u ? u.xp : 0, streak: u ? u.streak : 0, name: u ? u.name : '', theme: this.theme(), isAdmin: !!Auth.S.isAdmin, multiplier: (Auth.S.settings || {}).multiplier || 1 } })); } catch (e) { } },
-  popups() {
-    let seen = []; try { seen = JSON.parse(localStorage.getItem('rmpop') || '[]'); } catch (e) { }
-    const a = (Auth.S.announcements || []).find(x => x.popup && !seen.includes(x.id)); if (!a || MODAL) return;
-    seen.push(a.id); try { localStorage.setItem('rmpop', JSON.stringify(seen.slice(-50))); } catch (e) { }
-    const b = openModal(`<p class="dl-kicker">Announcement</p><h2>${esc(a.title)}</h2><p class="dl-pre">${esc(a.body)}</p><button type="button" class="dl-btn" data-ok autofocus>Got it</button>`, 'Announcement');
-    b.querySelector('[data-ok]').onclick = closeModal;
-  },
+  notify() { try { const u = Auth.S.user; window.dispatchEvent(new CustomEvent('dtlabs:state', { detail: { coins: u ? u.coins : 0, xp: u ? u.xp : 0, streak: u ? u.streak : 0, theme: this.theme() } })); } catch (e) { } },
   async event(type, payload) {
     await Auth.boot(); if (!Auth.S.user) return null;
     try {
@@ -245,43 +159,24 @@ const Game = {
   goalsHTML() {
     const g = Auth.S.goals || []; if (!g.length) return '<p class="dl-muted dl-small">No goals set right now.</p>';
     return g.map(x => `<div class="dl-goal ${x.done ? 'dl-done' : ''}"><div class="dl-row dl-between"><b>${esc(x.title)}</b><span class="dl-pill dl-pts">+${x.reward} GIS Points</span></div>${H.bar(Math.min(100, x.p / x.target * 100))}<span class="dl-small dl-muted">${x.done ? 'Complete' : `${Math.min(x.p, x.target)} / ${x.target}`}${x.ends ? ` · ends ${new Date(x.ends).toLocaleDateString()}` : ''}</span></div>`).join('');
-  },
-  annHTML(max) { const a = (Auth.S.announcements || []).slice(0, max || 9); return a.map(x => `<div class="dl-ann ${x.pinned ? 'dl-pin' : ''}"><p class="dl-kicker">${x.pinned ? 'Pinned · ' : ''}${new Date(x.created).toLocaleDateString()}</p><b>${esc(x.title)}</b><p class="dl-pre">${esc(x.body)}</p></div>`).join(''); },
-  /* a player's card, with a compare table against yours */
-  profile(uid) {
-    const me = Auth.S.user; let p = null;
-    if (me && uid === me.uid) p = Friends.cardOf(me); else p = Friends.list().find(f => f.uid === uid) || ((Auth.S.settings.board || []).find(b => b.uid === uid));
-    if (!p) { toast('No card for that player'); return; }
-    const wk = x => x.wk === weekStamp() ? x.weekXp : 0; const mine = me ? Friends.cardOf(me) : null, other = !mine || mine.uid !== p.uid;
-    const pick = x => ({ xp: x.xp, weekXp: wk(x), streak: x.streak, q: (x.stats || {}).quizzes, pf: (x.stats || {}).perfect, sy: (x.stats || {}).syllabus, sp: (x.stats || {}).speedBest, ch: x.chal ? x.chal.score : null, own: x.own });
-    const A = pick(p), B = mine ? pick(mine) : null;
-    const rowsC = [['Total XP', 'xp'], ['XP this week', 'weekXp'], ['Day streak', 'streak'], ['Quizzes done', 'q'], ['Perfect 10/10s', 'pf'], ['Syllabus ticks', 'sy'], ['Speed-round best', 'sp'], ['Challenge score', 'ch'], ['Cosmetics owned', 'own']];
-    const fr = Friends.list().some(f => f.uid === p.uid), sh = v => v == null ? '–' : fmt(v);
-    const b = openModal(`<div class="dl-pcard">${this.avatar(p.eq, p.name, 84)}<h2>${esc(p.name)}</h2>${this.title(p.eq)}<p class="dl-small dl-muted">${other ? `Card updated ${new Date(p.t).toLocaleDateString()}` : 'This is how your card looks to friends'}</p></div>
-     <div class="dl-tw"><table class="dl-table dl-cmp"><thead><tr><th scope="col"></th><th scope="col">${esc(String(p.name).split(' ')[0])}</th>${other && B ? '<th scope="col">You</th>' : ''}</tr></thead><tbody>${rowsC.map(([l, k]) => { const a = A[k], c = B ? B[k] : null; return `<tr><th scope="row">${l}</th><td class="${other && B && (a || 0) > (c || 0) ? 'dl-win' : ''}">${sh(a)}</td>${other && B ? `<td class="${(c || 0) > (a || 0) ? 'dl-win' : ''}">${sh(c)}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>
-     ${fr ? `<button type="button" class="dl-btn dl-ghost dl-sm" data-del>Remove from my leaderboard</button>` : ''}`, 'Player card');
-    const d = b.querySelector('[data-del]'); if (d) d.onclick = () => { Friends.remove(p.uid); closeModal(); toast('Removed'); refreshAll('leaderboard'); };
   }
 };
 
 /* ---------- privacy: what is saved, and deleting it ---------- */
-const PRIV_UPDATED = '25 November 2026';
+const PRIV_UPDATED = '3 December 2026';
 const Privacy = {
   groups() {
     let all = []; try { all = Object.keys(localStorage).filter(k => /^rm/.test(k)); } catch (e) { } const has = re => all.filter(k => re.test(k));
     return [
-      { id: 'progress', t: 'Progress and profile', d: 'Ticks, quiz scores, lessons done, XP, cosmetics, your display name, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync|rm_applied|rmpop|rmdemo|rmauth)/) },
-      { id: 'friends', t: 'Friends you added', d: 'The cards (names and scores) of friends you added to your leaderboard.', keys: has(/^rm_friends$/) },
-      { id: 'class', t: 'Class updates', d: 'Announcements, goals, questions and the class board from your teacher.', keys: has(/^(rm_pack|rm_trust)$/) },
-      { id: 'admin', t: 'Admin key and drafts', d: 'Only on a teacher\'s or admin\'s device: the signing key, unpublished drafts and publish history.', keys: has(/^(rm_adminkey|rm_draft|rm_pubhist)$/) },
+      { id: 'progress', t: 'Progress', d: 'Ticks, quiz scores, lessons done, XP, streak, cosmetics, sketches and settings.', keys: has(/^(rmrev_|rmlocal_db|rm_changed|rm_lastsync)/) },
       { id: 'notice', t: 'This privacy notice being dismissed', d: 'So the notice does not show again.', keys: has(/^rm_privacy_ok$/) }];
   },
   size(keys) { let n = 0; keys.forEach(k => { try { n += (localStorage.getItem(k) || '').length; } catch (e) { } }); return n < 1024 ? n + (n === 1 ? ' byte' : ' bytes') : (n / 1024).toFixed(1) + ' KB'; },
   async wipe(ids) {
     const G = this.groups(); G.filter(g => ids.includes(g.id)).forEach(g => g.keys.forEach(k => { try { localStorage.removeItem(k); } catch (e) { } }));
     try { Object.keys(sessionStorage).filter(k => /^rm/.test(k)).forEach(k => sessionStorage.removeItem(k)); } catch (e) { }
-    CORE = null; Auth.S = { user: null, isAdmin: false, announcements: [], goals: [], shop: [], settings: {}, questions: [] };
-    try { await Admin.load(); await Auth.reload(); } catch (e) { }
+    CORE = null; Auth.S = { user: null, goals: [], shop: [] };
+    try { await Auth.reload(); } catch (e) { }
     toast('Deleted from this browser'); refreshAll();
   }
 };
