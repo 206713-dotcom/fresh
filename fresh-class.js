@@ -1,8 +1,8 @@
-// Fresh Class: a classroom mode on every subject site (except Physics).
-// One small "Class" button, bottom-right above GIS Points. Nothing else loads until it is pressed, so pages stay light.
-// Opening it loads the subject's pack (class/<subject>.js) and shows, in its own shadow root:
-//   Raid (a boss-battle quiz game with upgrades, solo or teams), Activity (sort / order / match),
-//   Teacher tools (timer, random picker, groups, scoreboard, Do Now, Exit ticket) and a Lesson plan.
+// Fresh Game: subject games on every subject site (except Physics).
+// One small "Game" button, bottom-right above GIS Points. Nothing else loads until it is pressed, so pages stay light.
+// Opening it loads the subject's pack (class/<subject>.js) and shows, in its own shadow root, the games:
+//   Raid (a boss-battle quiz with upgrades) and Puzzles (sort / order / match).
+// Privacy: no names, no accounts, no server. Only a best score per game is kept in this browser.
 // Add to a page with:  <script src="(path to the Fresh root)/fresh-class.js" data-subject="<id>" defer></script>
 (() => {
   const me = document.currentScript;
@@ -17,6 +17,7 @@
     register(pack) { packs[pack.id] = pack; if (waiting) { waiting(pack); waiting = null; } },
     open: () => open(),
   };
+  try { localStorage.removeItem('fresh:class:names'); localStorage.removeItem('fresh:class:scores'); } catch {}   // wipe the old class list from earlier versions
   if (!subject || window.top !== window) return;   // embedded frames get no second button
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +43,7 @@
       i{font-style:normal;width:1.25rem;height:1.25rem;border-radius:50%;display:grid;place-items:center;background:#fffefa;color:#192e28;font-size:.72rem}
       :host(.tuck) button{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
       @media (pointer:coarse){button{min-height:44px}}
-    </style><button type="button" aria-label="Open Fresh Class: classroom games and teacher tools"><i>▶</i>Class</button>`;
+    </style><button type="button" aria-label="Open Fresh Game: subject games"><i>▶</i>Game</button>`;
     s.querySelector('button').addEventListener('click', open);
     // follow the site's own "tuck away while scrolling" state, as the GIS Points button does
     new MutationObserver(() => b.classList.toggle('tuck', document.documentElement.classList.contains('fresh-tuck')))
@@ -64,11 +65,11 @@
 
   async function open() {
     if (host) { host.hidden = false; lockScroll(true); ui.dialog.focus(); resumeRaid(); return; }
-    try { pack = await load(); } catch { alert('Fresh Class could not load. Check your connection and try again.'); return; }
+    try { pack = await load(); } catch { alert('Fresh Game could not load. Check your connection and try again.'); return; }
     build();
   }
   function close() {
-    host.hidden = true; lockScroll(false); stopLoop();   // the lesson timer keeps running while the class works on the site
+    host.hidden = true; lockScroll(false); stopLoop();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
   let oldOverflow = '';
@@ -84,25 +85,21 @@
     host.style.cssText = 'position:fixed;inset:0;z-index:2147483000';
     shadow = host.attachShadow({ mode: 'open' });
     shadow.innerHTML = `<style>${css(t)}</style>
-      <section class="fc" role="dialog" aria-modal="true" aria-label="Fresh Class: ${esc(pack.name)}" tabindex="-1">
+      <section class="fc" role="dialog" aria-modal="true" aria-label="Fresh Game: ${esc(pack.name)}" tabindex="-1">
         <header>
-          <div class="brand"><span class="glyph">${esc(t.glyph)}</span><span><small>Fresh Class</small>${esc(pack.name)}</span></div>
+          <div class="brand"><span class="glyph">${esc(t.glyph)}</span><span><small>Fresh Game</small>${esc(pack.name)}</span></div>
           <nav role="tablist">
             <button role="tab" data-tab="raid">Raid</button>
-            <button role="tab" data-tab="activity">Activity</button>
-            <button role="tab" data-tab="tools">Teacher tools</button>
-            <button role="tab" data-tab="lesson">Lesson plan</button>
+            <button role="tab" data-tab="activity">Puzzles</button>
           </nav>
           <div class="win">
-            <button class="icon" data-act="full" aria-label="Full screen for the projector" title="Full screen">⛶</button>
-            <button class="icon" data-act="close" aria-label="Close Fresh Class" title="Close (Esc)">✕</button>
+            <button class="icon" data-act="full" aria-label="Full screen" title="Full screen">⛶</button>
+            <button class="icon" data-act="close" aria-label="Close Fresh Game" title="Close (Esc)">✕</button>
           </div>
         </header>
         <main>
           <div class="pane" data-pane="raid"></div>
           <div class="pane" data-pane="activity"></div>
-          <div class="pane" data-pane="tools"></div>
-          <div class="pane" data-pane="lesson"></div>
         </main>
       </section>`;
     document.body.append(host);
@@ -115,7 +112,7 @@
     });
     ui.dialog.addEventListener('keydown', onKey);
     lockScroll(true);
-    renderRaidSetup(); renderActivity(0); renderTools(); renderLesson();
+    renderRaidSetup(); renderActivity(0);
     show('raid');
     ui.dialog.focus();
   }
@@ -153,10 +150,10 @@
       </div>
       <form class="opts">
         <fieldset><legend>Who is playing?</legend>
-          <label><input type="radio" name="mode" value="solo" checked> Whole class or one player</label>
-          <label><input type="radio" name="mode" value="teams"> Teams take turns</label>
+          <label><input type="radio" name="mode" value="solo" checked> One player</label>
+          <label><input type="radio" name="mode" value="teams"> Take turns (2 to 4 sides)</label>
         </fieldset>
-        <fieldset class="teams" disabled><legend>Teams</legend>
+        <fieldset class="teams" disabled><legend>Sides</legend>
           <label>How many <select name="teams"><option>2</option><option selected>3</option><option>4</option></select></label>
         </fieldset>
         <fieldset><legend>Time per question</legend>
@@ -300,7 +297,7 @@
     game.coins += 10;
     const claim = 'raid-' + new Date().toISOString().slice(0, 10) + '-' + n;
     let earned = Promise.resolve(false);
-    if (window.FreshPoints && n <= 3 && !window.FreshPoints.hasClaim(pack.points, claim)) earned = window.FreshPoints.earn(pack.points, 5, 'Fresh Class raid: boss ' + n, claim);
+    if (window.FreshPoints && n <= 3 && !window.FreshPoints.hasClaim(pack.points, claim)) earned = window.FreshPoints.earn(pack.points, 5, 'Fresh Game raid: boss ' + n, claim);
     const shop = [
       ['dmg', 'Sharper attacks', '+4 base damage', 12],
       ['crit', 'Critical focus', '+8% critical chance', 10],
@@ -618,92 +615,9 @@
       score.textContent = ok === all ? `All ${all} correct!` : `${ok} of ${all} correct. Fix the red ones and check again.`;
       if (ok === all && window.FreshPoints) {
         const claim = 'activity-' + i + '-' + new Date().toISOString().slice(0, 10);
-        if (!window.FreshPoints.hasClaim(pack.points, claim)) window.FreshPoints.earn(pack.points, 5, 'Fresh Class activity: ' + a.title, claim).then((x) => { if (x) score.textContent += ' +5 GIS Points.'; });
+        if (!window.FreshPoints.hasClaim(pack.points, claim)) window.FreshPoints.earn(pack.points, 5, 'Fresh Game puzzle: ' + a.title, claim).then((x) => { if (x) score.textContent += ' +5 GIS Points.'; });
       }
     });
-  }
-
-  // ---------- Teacher tools ----------
-  let timer = { left: 300, total: 300, run: false, id: 0 };
-  function renderTools() {
-    const p = pane('tools');
-    p.innerHTML = `<div class="tools">
-      <section class="tool timer"><h3>Timer</h3><div class="clock" aria-live="off">5:00</div><div class="tbar"><i></i></div>
-        <div class="row">${[1, 3, 5, 10].map((m) => `<button class="pill" data-min="${m}">${m} min</button>`).join('')}</div>
-        <div class="row"><button class="primary" data-timer="go">Start</button><button class="ghost" data-timer="reset">Reset</button></div></section>
-      <section class="tool picker"><h3>Random picker</h3>
-        <label>Class list (one name per line, saved on this device only)<textarea rows="5" spellcheck="false">${esc(store.get('names', []).join('\n'))}</textarea></label>
-        <div class="pick" aria-live="polite">—</div>
-        <div class="row"><button class="primary" data-pick>Pick a student</button><label class="inline"><input type="checkbox" data-norepeat checked> No repeats</label></div>
-        <div class="row"><label class="inline">Group size <select data-gsize>${[2, 3, 4, 5, 6].map((n) => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select></label><button class="ghost" data-groups>Make groups</button></div>
-        <div class="groups"></div></section>
-      <section class="tool board2"><h3>Team scoreboard</h3><div class="teams2"></div><div class="row"><button class="ghost" data-sreset>Reset scores</button></div></section>
-      <section class="tool quick"><h3>Quick quizzes</h3>
-        <p>Show questions on the board. Students write answers, then you reveal.</p>
-        <div class="row"><button class="primary" data-quiz="5">Do Now (5 questions)</button><button class="primary" data-quiz="3">Exit ticket (3 questions)</button></div>
-        <div class="quizbox"></div></section></div>`;
-    // timer
-    const clock = p.querySelector('.clock'), bar = p.querySelector('.timer .tbar i'), go = p.querySelector('[data-timer="go"]');
-    const draw = () => { clock.textContent = `${Math.floor(timer.left / 60)}:${String(timer.left % 60).padStart(2, '0')}`; bar.style.width = (100 * timer.left / timer.total) + '%'; go.textContent = timer.run ? 'Pause' : 'Start'; clock.classList.toggle('done', !timer.left); };
-    ui.drawTimer = draw;
-    p.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => { timer.total = timer.left = +b.dataset.min * 60; timerTick(false); draw(); }));
-    go.addEventListener('click', () => { if (!timer.left) timer.left = timer.total; timerTick(!timer.run); draw(); });
-    p.querySelector('[data-timer="reset"]').addEventListener('click', () => { timerTick(false); timer.left = timer.total; draw(); });
-    draw();
-    // picker
-    const ta = p.querySelector('textarea'), out = p.querySelector('.pick');
-    const names = () => ta.value.split('\n').map((s) => s.trim()).filter(Boolean);
-    ta.addEventListener('input', () => store.set('names', names()));
-    let used = [];
-    p.querySelector('[data-pick]').addEventListener('click', () => {
-      const all = names(); if (!all.length) { out.textContent = 'Add names first.'; return; }
-      const nr = p.querySelector('[data-norepeat]').checked;
-      let left = nr ? all.filter((n) => !used.includes(n)) : all;
-      if (!left.length) { used = []; left = all; }
-      const pick = left[rand(left.length)]; used.push(pick);
-      if (reduce) { out.textContent = pick; return; }
-      let k = 0; const spin = setInterval(() => { out.textContent = all[rand(all.length)]; if (++k > 12) { clearInterval(spin); out.textContent = pick; out.animate?.([{ transform: 'scale(1.25)' }, { transform: 'scale(1)' }], 300); } }, 60);
-    });
-    p.querySelector('[data-groups]').addEventListener('click', () => {
-      const all = shuffle(names()), size = +p.querySelector('[data-gsize]').value, gs = [];
-      for (let i = 0; i < all.length; i += size) gs.push(all.slice(i, i + size));
-      if (gs.length > 1 && gs[gs.length - 1].length < Math.ceil(size / 2)) { const lastG = gs.pop(); lastG.forEach((n, i) => gs[i % gs.length].push(n)); }
-      p.querySelector('.groups').innerHTML = gs.length ? gs.map((g, i) => `<div class="grp"><b>Group ${i + 1}</b>${g.map(esc).join(', ')}</div>`).join('') : '<p class="muted">Add names first.</p>';
-    });
-    // scoreboard
-    let sc = store.get('scores', [0, 0, 0, 0]);
-    const drawS = () => { p.querySelector('.teams2').innerHTML = TEAM.map(([n, c], i) => `<div class="team" style="--c:${c}"><b>${n}</b><span>${sc[i]}</span><button aria-label="${n} minus one" data-s="${i}" data-d="-1">−</button><button aria-label="${n} plus one" data-s="${i}" data-d="1">+</button></div>`).join(''); store.set('scores', sc); };
-    p.querySelector('.teams2').addEventListener('click', (e) => { const b = e.target.closest('[data-s]'); if (!b) return; sc[+b.dataset.s] = Math.max(0, sc[+b.dataset.s] + +b.dataset.d); drawS(); });
-    p.querySelector('[data-sreset]').addEventListener('click', () => { sc = [0, 0, 0, 0]; drawS(); });
-    drawS();
-    // quizzes
-    p.querySelectorAll('[data-quiz]').forEach((b) => b.addEventListener('click', () => {
-      const qs = shuffle(pack.questions).slice(0, +b.dataset.quiz), box = p.querySelector('.quizbox');
-      box.innerHTML = `<ol class="quiz">${qs.map((q) => `<li><p>${esc(q.q)}</p><details><summary>Reveal answer</summary><p><b>${esc(q.a)}</b></p>${q.why ? `<p class="why">${esc(q.why)}</p>` : ''}</details></li>`).join('')}</ol>
-        <div class="row"><button class="ghost" data-revall>Reveal all</button></div>`;
-      box.querySelector('[data-revall]').addEventListener('click', () => box.querySelectorAll('details').forEach((d) => (d.open = true)));
-    }));
-  }
-  function timerTick(on) {
-    clearInterval(timer.id); timer.run = on;
-    if (on) timer.id = setInterval(() => { timer.left = Math.max(0, timer.left - 1); if (!timer.left) { timerTick(false); beep(); } ui.drawTimer?.(); }, 1000);
-  }
-  function beep() {
-    try { const a = new AudioContext(); [0, 0.35, 0.7].forEach((d) => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(0.25, a.currentTime + d); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + d + 0.3); o.connect(g).connect(a.destination); o.start(a.currentTime + d); o.stop(a.currentTime + d + 0.32); }); setTimeout(() => a.close(), 1500); } catch {}
-  }
-
-  // ---------- Lesson plan ----------
-  function renderLesson() {
-    const L = pack.lesson, p = pane('lesson');
-    if (!L) { p.innerHTML = '<p class="muted pad">No lesson plan yet.</p>'; return; }
-    const total = L.steps.reduce((s, x) => s + x.min, 0);
-    p.innerHTML = `<div class="lesson"><p class="kicker">A ${total}-minute lesson with Fresh</p><h2>${esc(L.title)}</h2>
-      <ol class="steps">${L.steps.map((s) => `<li><span class="min">${s.min} min</span><div><b>${esc(s.name)}</b><p>${esc(s.what)}</p>
-        ${s.tool ? `<button class="ghost small" data-go="${s.tool}">${{ raid: 'Open Raid', activity: 'Open Activity', tools: 'Open Teacher tools' }[s.tool] || 'Open'}</button>` : ''}
-        ${s.link ? `<a class="ghost small" href="${esc(new URL(s.link, root).href)}" target="_top">${esc(s.linkText || 'Open on Fresh')} ↗</a>` : ''}</div></li>`).join('')}</ol>
-      ${L.ideas?.length ? `<h3>More ways to use it in class</h3><ul class="ideas">${L.ideas.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`;
-    p.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go)));
-    p.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
   }
 
   // ---------- styles ----------
@@ -795,7 +709,7 @@
     .card em{font-style:normal;color:var(--a);font-weight:700}
     .rank{font-size:1.2rem} .rank li{color:var(--c)} .rank b{color:var(--ink)}
     /* activity */
-    .act,.lesson{max-width:980px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
+    .act{max-width:980px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
     .pills{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
     .board{margin-top:1rem}
     .order{list-style:none;padding:0;display:grid;gap:.45rem;counter-reset:o}
@@ -814,26 +728,6 @@
     .match{display:grid;grid-template-columns:1fr 1fr;gap:1rem} .match>div{display:grid;gap:.45rem;align-content:start}
     @media (max-width:640px){.match{grid-template-columns:1fr}}
     .score{font-weight:650}
-    /* tools */
-    .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1rem;padding:clamp(1rem,3vw,2rem);max-width:1300px;margin:0 auto}
-    .tool{padding:1.2rem;border-radius:1.2rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
-    .clock{font:800 clamp(3.5rem,9vw,6.5rem)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:center;margin:.3rem 0 .6rem}
-    .clock.done{color:#ff8a96}
-    .pick{font:700 clamp(1.6rem,4vw,2.6rem)/1.2 Georgia,serif;text-align:center;margin:.8rem 0;color:var(--a);min-height:2.6rem}
-    .groups{display:grid;gap:.4rem;margin-top:.7rem} .grp{padding:.5rem .7rem;border-radius:.7rem;background:rgba(255,255,255,.06)} .grp b{display:block;color:var(--a)}
-    .teams2{display:grid;gap:.5rem}
-    .team{display:grid;grid-template-columns:1fr auto 2.4rem 2.4rem;gap:.5rem;align-items:center;padding:.5rem .7rem;border-radius:.8rem;border-left:5px solid var(--c);background:rgba(255,255,255,.05)}
-    .team span{font:800 1.8rem system-ui;font-variant-numeric:tabular-nums}
-    .team button{cursor:pointer;height:2.4rem;border-radius:.6rem;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);font-size:1.2rem}
-    .quick{grid-column:1/-1}
-    .quiz{display:grid;gap:.7rem;padding-left:1.4rem} .quiz li{font-size:1.1rem} .quiz p{margin:.2rem 0}
-    summary{cursor:pointer;color:var(--a);font-weight:650}
-    /* lesson */
-    .steps{list-style:none;padding:0;display:grid;gap:.7rem}
-    .steps li{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem;padding:1rem;border-radius:1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-    .steps p{margin:.2rem 0}
-    .min{font-weight:800;color:var(--a)}
-    .ideas li{margin:.35rem 0}
     @media (pointer:coarse){.icon{width:44px;height:44px} nav button{padding:.6rem 1rem}}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}
     `;
