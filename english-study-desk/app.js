@@ -13,7 +13,7 @@ const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[name]+
 const $ = selector => document.querySelector(selector);
 document.querySelectorAll('[data-icon]').forEach(el => el.innerHTML = icon(el.dataset.icon));
 
-const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
+const titles = {home:"Home",syllabus:"Exam guide",skills:"Skills",texts:"Set texts",lessons:"Lessons & study guides",practice:"Practice exercises",quotes:"Quote and line practice",mcq:"Multiple-choice practice",anthology:"Songs of Ourselves",timed:"Writing practice",writing:"Writing help & samples",reference:"Essay reference",strategies:"Exam strategies",resources:"Resources & downloads",about:"About & contact",progress:"My progress"};
 const key = "english-study-desk-v1";
 let saved = {lessons:[],scores:{},large:false,activity:{},examYear:2027};
 try { saved = {...saved,...JSON.parse(localStorage.getItem(key))}; } catch {}
@@ -94,7 +94,7 @@ function lessonList(category) {
   return lessons.filter(l=>l[0]===category).map(l=>panel(l[2],'<p>'+l[3]+'</p><a class="secondary" href="#lesson/'+l[1]+'">'+(saved.lessons.includes(l[1])?"Review lesson":"Open lesson")+'</a>')).join("");
 }
 function practice(category) {
-  if (!category) return panel("Writing practice",'<p>Practise a poetry or set-text response with a timer and word counter.</p><div class="actions"><a class="primary" href="#timed/poetry">Poetry skills</a><a class="secondary" href="#timed/texts">Set-text skills</a><a class="secondary" href="#timed/unseen">Unseen prose</a><a class="secondary" href="#anthology">Songs of Ourselves</a><a class="secondary" href="#mcq">Multiple-choice practice</a></div>')+categoryCards("practice")+panel("Exam-style practice",'<p>Start with a topic quiz, then apply the skill to an original timed prompt or a Cambridge paper from your exam series.</p>'+list([download("timed-practice.txt","Timed practice prompts by topic"),link("#resources","Official past papers and mark schemes")]));
+  if (!category) return panel("Quote and line practice",'<p>Write a short analysis of a single quote or line and mark it out of three.</p><a class="primary" href="#quotes">Practise a quote</a>')+panel("Writing practice",'<p>Practise a poetry or set-text response with a timer and word counter.</p><div class="actions"><a class="primary" href="#timed/poetry">Poetry skills</a><a class="secondary" href="#timed/texts">Set-text skills</a><a class="secondary" href="#timed/unseen">Unseen prose</a><a class="secondary" href="#anthology">Songs of Ourselves</a><a class="secondary" href="#mcq">Multiple-choice practice</a></div>')+categoryCards("practice")+panel("Exam-style practice",'<p>Start with a topic quiz, then apply the skill to an original timed prompt or a Cambridge paper from your exam series.</p>'+list([download("timed-practice.txt","Timed practice prompts by topic"),link("#resources","Official past papers and mark schemes")]));
   return quizForm(quizzes[category]);
 }
 
@@ -133,6 +133,7 @@ const descriptions = {
   syllabus:"Find the assessment route and official syllabus for Literature in English (0475) and your exam year.",
   lessons:"Study a skill, read a worked example and try it yourself.",
   timed:"Choose a poetry or set-text question and write a timed response. Check your exam-year syllabus for your set texts.",
+  quotes:"Analyse one detail at a time and check your evidence, explanation and interpretation.",
   practice:"Answer topic questions and get feedback as soon as you submit.",
   reference:"Look up literary techniques, analytical vocabulary and structures for different essay tasks.",
   writing:"See how a task becomes a structured response, then use a template to draft your own.",
@@ -150,6 +151,7 @@ const views = {
   texts:textsView,
   lessons:lessonList,
   practice,
+  quotes:quotePracticeView,
   timed:timedView,
   writing:() => models.map(([title,track,prompt,model,reason])=>panel(title,'<p><strong>'+track+'</strong></p><p>'+prompt+'</p><div class="example model">'+model+'</div><p>'+reason+'</p>')).join("")+panel("Writing templates",'<p>'+download("writing-templates.txt","Download literature response templates")+'</p>'),
   strategies:() => panel("Before the exam",list([
@@ -184,7 +186,7 @@ function render() {
   const title = currentLesson?.[2] || category?.title || titles[route];
   document.title = route==="home" ? "English Study Desk | Cambridge IGCSE Literature (0475)" : title+" | English Study Desk";
   document.querySelectorAll(".nav nav a").forEach(a=>{
-    if (a.hash==="#"+(route==="lesson"?"lessons":route==="timed"?"practice":route)) a.setAttribute("aria-current","page");
+    if (a.hash==="#"+(route==="lesson"?"lessons":["timed","quotes"].includes(route)?"practice":route)) a.setAttribute("aria-current","page");
     else a.removeAttribute("aria-current");
   });
   $("#home").hidden = route !== "home";
@@ -209,6 +211,7 @@ function render() {
   if (route==="practice" && category) wireQuiz(category.id);
   if (route==="mcq" && sub==="bank") wireLiteratureBank(detail);
   if (route==="mcq" && Object.hasOwn(recallTopics,sub)) wireQuiz("recall/"+sub,recallTopics[sub].questions);
+  if (route==="quotes") wireQuotePractice();
   if (route==="timed") wireTimed(detail === undefined ? sub : sub+"/"+detail);
   if (route==="anthology") wireAnthology();
   if (route==="reference") wireWritingReference();

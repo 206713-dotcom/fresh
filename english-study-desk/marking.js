@@ -23,6 +23,41 @@ const markingObjectives = [
   ["AO4","Personal response","Develop an informed interpretation that answers the question throughout."]
 ];
 
+const bandGuidance = {
+  earlier:[
+    "There is no relevant point about the text that can be credited.",
+    "You recognise part of the situation or identify a relevant detail, with little explanation of its significance.",
+    "You make a simple relevant comment and support it with at least one recognisable reference. Most of the reasoning stays at the level of what happens.",
+    "You answer part of the question and use relevant details. Your explanation generally stays close to the literal meaning.",
+    "You support several relevant points and begin to explain how a particular word, image or other choice contributes to meaning.",
+    "You develop a relevant reading with selected evidence. Some points connect precise choices to implications or effects, while others remain general.",
+    "You sustain a clear reading across the response. Careful references support developed explanations of how methods create effects.",
+    "You make a convincing argument with detailed analysis. You connect specific effects to the question and explore tensions or shifts where they matter.",
+    "You sustain a perceptive argument. Precisely integrated evidence supports sensitive analysis of how choices interact to create meanings or effects."
+  ],
+  later:[
+    "There is no relevant point about the text that can be credited.",
+    "You show limited recognition of the text or question. Evidence and explanation are sparse or general.",
+    "You make some relevant points and refer to the text. You notice a writer’s choice, with limited explanation of what it does.",
+    "You show sound understanding and choose relevant evidence. Several points explain effects, with uneven development across the response.",
+    "You build a clear interpretation with carefully selected evidence and developed explanations of how choices shape meaning.",
+    "You sustain a perceptive interpretation. Well-integrated evidence supports detailed, sensitive analysis of how choices work together."
+  ]
+};
+
+function taskMarkingFocus(topic) {
+  if (topic === "midsummer" || topic === "bank-drama") {
+    return "For drama, connect a line, stage action or timing choice to what the audience sees, hears or knows at that moment.";
+  }
+  if (topic === "hullabaloo" || topic === "unseen" || topic === "bank-prose") {
+    return "For prose, explain how wording, perspective or the order of details shapes what the reader understands about a character, place or event.";
+  }
+  if (topic === "bank-unseen") {
+    return "For unseen work, support your reading with details from the extract. Explain how specific choices develop a pattern, tension or shift.";
+  }
+  return "For poetry, explain how a word, image, sound or structural change develops the speaker’s attitude, an idea or the poem’s mood.";
+}
+
 function markingScheme(year,topic) {
   const later = year >= 2028;
   const paper = topic === "midsummer" || topic === "bank-drama" ? 2 :
@@ -52,12 +87,18 @@ function selfMarkingView() {
     <summary>Self-mark your response</summary>
     <p id="mark-rubric"></p>
     <p><a href="https://www.cambridgeinternational.org/Images/646848-june-2024-examiner-report.pdf">Cambridge examiner report with examples of common mistakes</a></p>
-    <fieldset id="self-objectives"><legend>What does your draft demonstrate?</legend>
-      ${markingObjectives.map(([id,title,tip])=>'<label><input type="checkbox" value="'+id+'"> <strong>'+id+' · '+title+'</strong> '+tip+'</label>').join("")}
+    <p id="self-task-focus"></p>
+    <fieldset id="self-objectives"><legend>Find evidence of each objective in your draft</legend>
+      <label class="choice"><input type="checkbox" value="AO1"> <span><strong>AO1 · Evidence.</strong> Underline an accurate quotation or precise reference that supports your point.</span></label>
+      <label class="choice"><input type="checkbox" value="AO2"> <span><strong>AO2 · Understanding.</strong> Identify an inference about an attitude, relationship or idea and trace it back to a detail.</span></label>
+      <label class="choice"><input type="checkbox" value="AO3"> <span><strong>AO3 · Writer’s methods.</strong> Find where you explain how a specific choice produces an effect. Naming a technique alone leaves this unchecked.</span></label>
+      <label class="choice"><input type="checkbox" value="AO4"> <span><strong>AO4 · Personal response.</strong> Locate a supported interpretation that directly answers the question and develops across the response.</span></label>
     </fieldset>
-    <p>For a full response, choose the level that best fits your answer as a whole. The objectives inform one overall mark.</p>
-    <label>Best-fit level <select id="self-level"></select></label>
-    <label>Mark within that level <select id="self-score"></select></label>
+    <p>Use the checklist for feedback on a short paragraph. For a full answer, choose one best-fit level based on the whole response. The checkboxes guide your judgement.</p>
+    <label>Best-fit level <select id="self-level" aria-describedby="self-band-guide"></select></label>
+    <p id="self-band-guide" aria-live="polite"></p>
+    <label>Mark within that level <select id="self-score" aria-describedby="self-placement"></select></label>
+    <p id="self-placement"></p>
     <button class="secondary" id="save-self-mark" type="button">Save self-mark</button>
     <p id="self-status" role="status"></p>
   </details>`;
@@ -177,9 +218,17 @@ function wireMarking(session,editor) {
   }
 
   function syncScores(selected) {
-    const [low,high] = markingScheme(saved.examYear,session.topic).bands[Number(selfLevel.value)];
+    const level = Number(selfLevel.value);
+    const [low,high] = markingScheme(saved.examYear,session.topic).bands[level];
+    const middle = Math.round((low+high)/2);
     selfScore.replaceChildren(...Array.from({length:high-low+1},(_,i)=>new Option(String(low+i),String(low+i))));
-    selfScore.value = String(selected ?? Math.round((low+high)/2));
+    selfScore.value = String(selected >= low && selected <= high ? selected : middle);
+    $("#self-band-guide").textContent = bandGuidance[saved.examYear >= 2028 ? "later" : "earlier"][level];
+    $("#self-placement").textContent = level === 0 ? "Award 0 when there is no creditable material." :
+      low + " · Just meets the level, with uneven evidence or explanation. " +
+      middle + " · Meets the level securely across most of the answer. " +
+      high + " · Demonstrates the level consistently and begins to show qualities of the next level, where applicable. " +
+      (high - low > 2 ? "Use the intervening marks when the response falls between these descriptions." : "");
   }
 
   const selfKey = () => [saved.examYear,session.topic,session.question].join("/");
@@ -192,12 +241,13 @@ function wireMarking(session,editor) {
     source.href = scheme.url;
     source.textContent = scheme.label;
     rubric.replaceChildren("Exam year "+saved.examYear+" · ",source);
+    $("#self-task-focus").textContent = taskMarkingFocus(session.topic);
     selfLevel.replaceChildren(...scheme.bands.map(([low,high,label],i)=>
       new Option("Level "+i+" ("+low+(high===low?"":"–"+high)+") · "+label,String(i))));
     const record = saved.selfMarks?.[selfKey()];
-    selfLevel.value = String(record?.level ?? 0);
+    selfLevel.value = String(scheme.bands[record?.level] ? record.level : 0);
     syncScores(record?.score);
-    checks.forEach(check=>{check.checked = record?.objectives.includes(check.value) || false;});
+    checks.forEach(check=>{check.checked = record?.objectives?.includes(check.value) || false;});
     selfStatus.textContent = record ? "Saved self-mark: "+record.score+"/25." : "";
   }
 
