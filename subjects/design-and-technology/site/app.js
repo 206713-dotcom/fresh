@@ -259,12 +259,12 @@ function vFilms(arg) {
 }
 
 /* ---------- workshop and Me: from site/labs.js ---------- */
-// site/labs.js (650 KB) is loaded when a workshop or Me page opens, for a #sync= link, or once the first
+// site/labs.js (750 KB) is loaded when a workshop or Me page opens, for #sync=/#card=/#class= links, or once the first
 // page is on screen (it keeps the streak and the rewards); progress made before it arrives is queued for it
 const labsOn = () => !!(window.DTLabs && typeof window.DTLabs.render === 'function');
 let labsP = null; const labQ = [];
 export function loadLabs() {
-  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=6')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
+  if (!labsP) labsP = (labsOn() ? Promise.resolve() : loadScript('site/labs.js?v=5')).then(() => { if (!labsOn()) throw new Error('the workshop did not start'); wireLabs(); }).catch(e => { labsP = null; throw e; });
   return labsP;
 }
 function wireLabs() {
@@ -377,7 +377,7 @@ const wantsFigs = h => { const [a, b] = h.split('/'); return D.byId[h] || (a ===
 function route(keepScroll) {
   let h = hashNow();
   if (h === 'enter') { try { history.replaceState(null, '', '#start'); } catch (e) { } h = 'start'; }
-  if (/(^|[#&?])sync=/.test(h)) loadLabs().catch(() => { });   // the workshop opens a sync link
+  if (/(^|[#&?])(sync|card|class)=/.test(h)) loadLabs().catch(() => { });   // the workshop opens these links
   if (!FIG.ready && !FIG.late && wantsFigs(h)) { const at = location.hash; figsReady().then(() => { if (location.hash === at) route(keepScroll); }); return; }
   clean(); closeTerm(true); palClose(); closeZoom();
   const [a, b, ...rest] = h.split('/'), c = rest.join('/');
