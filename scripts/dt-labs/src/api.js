@@ -37,17 +37,17 @@ const API = {
   },
   /* the hash used for links between pages; the shell may replace this (e.g. to route Me pages elsewhere) */
   href: null,
-  /* open a #sync= link or a pasted sync code (true if it was one) */
-  async openLink(code) { await Auth.boot(); if (!Pack.isSync(code) && !/^[zj][A-Za-z0-9_-]{20,}$/.test(String(code || '').trim())) return false; await Sync.open(code); return true; },
+  /* open a #sync= / #card= / #class= link or a pasted code (true if it was one) */
+  async openLink(code) { await Auth.boot(); if (!Pack.kindOf(code) && !/^[zj][A-Za-z0-9_-]{20,}$/.test(String(code || '').trim())) return false; await Links.open(code); return true; },
   /* tell the game about progress made elsewhere on the site, e.g. event('lesson', {count: lessonsDone}) or event('quiz', {score, total}) */
   event: (type, payload) => Game.event(type, payload),
   /* read-only snapshot of the player */
-  state() { const u = Auth.S.user; return u ? { coins: u.coins, xp: u.xp, weekXp: u.weekXp, streak: u.streak, equipped: Object.assign({}, u.equipped), theme: Game.theme(), syllabus: sylCount(), goals: (Auth.S.goals || []).map(g => Object.assign({}, g)) } : null; },
-  avatarHTML: size => { const u = Auth.S.user; return u ? Game.avatar(u.equipped, size || 32) : ''; },
+  state() { const u = Auth.S.user; return u ? { name: u.name, coins: u.coins, xp: u.xp, weekXp: u.weekXp, streak: u.streak, equipped: Object.assign({}, u.equipped), theme: Game.theme(), isAdmin: !!Auth.S.isAdmin, syllabus: sylCount(), goals: (Auth.S.goals || []).map(g => Object.assign({}, g)), announcements: (Auth.S.announcements || []).length } : null; },
+  avatarHTML: size => { const u = Auth.S.user; return u ? Game.avatar(u.equipped, u.name, size || 32) : ''; },
   ready: () => Auth.boot(),
   loadThree
 };
 window.DTLabs = API;
-/* start the player as soon as the page has loaded: counts the visit for the streak and opens a #sync= link */
+/* start the player as soon as the page has loaded: counts the visit for the streak and opens #sync=/#card=/#class= links */
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => Auth.boot(), { once: true }); else setTimeout(() => Auth.boot(), 0);
-window.addEventListener('hashchange', () => { if (Pack.isSync(location.hash)) catchLink(); });
+window.addEventListener('hashchange', () => { if (Pack.kindOf(location.hash)) catchLink(); });

@@ -94,6 +94,7 @@ page('cheats', 'Cheat sheets', 'Every key fact on one page: numbers to know, mat
 /* ---------------- QUIZ & FLASHCARDS ---------------- */
 function buildQuestionPool() {
   const pool = QUIZ.map(q => ({ topic: q[0], q: q[1], o: q[2], a: q[3], e: q[4] }));
+  try { (Auth.S.questions || []).filter(q => q.target !== 'challenge' && q.o && q.o.length >= 2).forEach(q => pool.push({ topic: q.topic || "Teacher's picks", q: q.q, o: q.o, a: Math.min(q.answer, q.o.length - 1), e: q.explain || '' })); } catch (e) { }
   const usable = MATERIALS.filter(m => m.uses);
   usable.forEach(m => { const others = shuffle(usable.filter(x => x.cat !== m.cat)).slice(0, 3); if (others.length < 3) return; const o = shuffle([m, ...others]);
     pool.push({ topic: 'Materials', q: `Which material is typically used for: ${m.uses.split(',').slice(0, 3).join(',')}?`, o: o.map(x => x.name), a: o.indexOf(m), e: `${m.name}: ${m.props[0]}.`, auto: true });
@@ -101,7 +102,7 @@ function buildQuestionPool() {
   TOOLS.forEach(t => { const others = shuffle(TOOLS.filter(x => x.id !== t.id)).slice(0, 3); const o = shuffle([t, ...others]); const first = t.use.split('. ')[0].replace(/\.$/, ''); pool.push({ topic: 'Tools', q: `Which tool/equipment: "${first}"?`, o: o.map(x => x.name), a: o.indexOf(t), e: t.use, auto: true }); });
   return pool;
 }
-page('quiz', 'Quiz & flashcards', 'Ten-question topic quizzes and flip cards for key terms, materials and tools.', 'Exam kit', (ctx, arg) => {
+page('quiz', 'Quiz & flashcards', 'Ten-question topic quizzes (including your teacher\'s questions) and flip cards for key terms, materials and tools.', 'Exam kit', (ctx, arg) => {
   const R = ctx.root; let pool = [], topics = [], topic = 'All', mode = 'quiz', qs = [], qi = 0, score = 0, answered = false, fc = [], fi = 0;
   R.innerHTML = `${H.head('Exam kit · Practise', 'Quiz and flashcards', 'Test yourself by topic. Questions are a mix of hand-written exam-style items and ones built from the materials and tools data. Every finished quiz earns GIS Points.')}
   ${H.seg('Mode', [['quiz', 'Quiz'], ['flash', 'Flashcards']], 'quiz', 'data-qz="mode"')}<div data-qz="topics"></div><div class="dl-card dl-quiz" data-qz="box" aria-live="polite"></div>`;
