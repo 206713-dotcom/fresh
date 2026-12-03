@@ -10,3 +10,20 @@
   #lectBody .sec-chips button.chip { min-height: 44px; }
   #bar button.icon-btn { min-width: 44px; min-height: 44px; }
 }
+
+/* Small screens and tablets: the home screen's buttons and cards are smaller and in proportion.
+   Sizes only; nothing moves. */
+@media (max-width: 1180px) {
+  .start-top { gap: 8px; padding: 12px 18px; }
+  .start-top .tool.on-sky { height: 30px; padding: 0 11px; font-size: 13px; }
+  .start-top .icon-btn { width: 30px; height: 30px; } .start-top .icon-btn svg { width: 15px; height: 15px; }
+  .start-top .dev-btn { height: 22px; padding: 0 9px; font-size: 10.5px; }
+  .xp-btn { height: 34px; gap: 7px; padding: 0 13px 0 5px; font-size: 14px; }
+  .xp-orb { width: 25px; height: 25px; }
+  .start-top .lab-card { width: 230px; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 9px 12px 9px 8px; border-radius: 14px; }
+  .start-top .lab-art svg { width: 40px; height: 40px; }
+  .start-top .lab-kick { font-size: 9px; } .start-top .lab-txt b { font-size: 17px; } .start-top .lab-sub { display: none; } .start-top .lab-go { font-size: 12.5px; }
+  .start .btn { height: 40px; padding: 0 18px; font-size: 14.5px; }
+  .orb-name b { font-size: 18px; } .orb-name { font-size: 12.5px; }
+  .orb-chips button { height: 26px; min-width: 32px; padding: 0 7px; font-size: 12px; }
+}
