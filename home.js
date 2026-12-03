@@ -641,8 +641,15 @@ document.body.classList.add('fx');
   // and the picture holds still while the page is being scrolled, so scrolling stays smooth.
   let heroScrollUntil = 0;
   addEventListener('scroll', () => { heroScrollUntil = performance.now() + 140; }, { passive: true });
+  // Left open with nobody using it (20 s without input, or another window in front), the hero drops
+  // to ~30 frames a second: the motion is slow, so it looks the same and the computer stays cooler.
+  let lastInput = performance.now();
+  const woke = () => { lastInput = performance.now(); };
+  ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'].forEach(type => addEventListener(type, woke, { passive: true }));
+  const idle = now => now - lastInput > 20000 || !document.hasFocus();
   function frame(now) {
-    if (lastFrame && (now - lastFrame < 15 || now < heroScrollUntil)) { running = requestAnimationFrame(frame); return; }
+    const resting = idle(now);
+    if (lastFrame && (now - lastFrame < (resting ? 31 : 15) || now < heroScrollUntil)) { running = requestAnimationFrame(frame); return; }
     if (!startedAt) startedAt = now;
     const delta = lastFrame ? now - lastFrame : 16;
     lastFrame = now;
@@ -651,7 +658,7 @@ document.body.classList.add('fx');
     pointer.lx += (pointer.mx - pointer.lx) * 0.012; // the sky follows the pointer lazily
     pointer.ly += (pointer.my - pointer.ly) * 0.012;
     render((now - startedAt) / 1000);
-    if (now - startedAt > 3000) watchSpeed(delta);
+    if (now - startedAt > 3000 && !resting) watchSpeed(delta); // idle frames are slow on purpose, not a slow device
     running = requestAnimationFrame(frame);
   }
   function start() {
@@ -1288,7 +1295,7 @@ void main(){
 
   function size() {
     const r = canvas.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5); // the glow is soft, so 1.5x looks the same and draws far fewer pixels
     W = Math.max(1, r.width); H = Math.max(1, r.height);
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     pad = W < 420 ? { l: 26, r: 12, t: 14, b: 24 } : { l: 34, r: 18, t: 18, b: 30 };
@@ -1412,7 +1419,7 @@ void main(){
   addEventListener('scroll', () => { bbScrollUntil = performance.now() + 140; }, { passive: true });
   function frame(now) {
     raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
-    if (lastBB && (now - lastBB < 15 || now < bbScrollUntil)) return;
+    if (lastBB && (now - lastBB < 31 || now < bbScrollUntil)) return; // ~30 fps, like the Since 1958 band: the shadowBlur glow is costly
     lastBB = now;
     if (!start) start = now;
     draw(((now - start) / 1000) % LOOP);
