@@ -18,6 +18,14 @@
 <link rel="stylesheet" href="site/vplayer.css?v=2">
 <link rel="stylesheet" href="site/tools.css?v=3">
 <link rel="stylesheet" href="site/formulas.css?v=2">
+<link rel="stylesheet" href="../../ecbiz-intro.css?v=1">
+<script>
+/* The entrance film plays when you open Business from Fresh (#enter), or on the first visit of a session with no address. */
+(function () { var h = location.hash.slice(1), seen = false, still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen = !!sessionStorage.getItem('business.intro'); } catch (e) {}
+  if (/[?&]introT=/.test(location.search) || (!still && (h === 'enter' || (!h && !seen)))) document.documentElement.classList.add('eb-intro'); })();
+</script>
+<script defer src="../../ecbiz-intro.js?v=1" data-subject="business"></script>
 <link rel="stylesheet" href="../../science-loading.css?v=1">
 <link rel="stylesheet" href="../../../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="site/devices.css?v=3">
@@ -28,6 +36,7 @@
 <link rel="stylesheet" href="site/theme.css?v=boardroom-1">
 </head>
 <body>
+<div id="ebIntro" aria-hidden="true"><div id="ebIntroSky"></div><canvas id="ebIntroGL"></canvas><p id="ebIntroCap"><b></b><span></span></p><button type="button" id="ebIntroSkip" tabindex="-1">Skip</button></div>
 
 <nav class="fresh-subject-bar fresh-subject-course" aria-label="Fresh navigation">
   <a class="fresh-subject-logo" href="../../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../../fresh-bright.svg" width="36" height="36" alt=""></a>
