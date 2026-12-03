@@ -1,8 +1,8 @@
-// Fresh Class (fresh-class.js + class/<subject>.js): checks every subject pack. Run: node --test tests/fresh-class.test.mjs
+// Fresh Game (fresh-class.js + class/<subject>.js): checks every subject pack. Run: node --test tests/fresh-class.test.mjs
 // One pack only: FRESH_CLASS=biology node --test tests/fresh-class.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import path from 'node:path';
@@ -58,13 +58,11 @@ for (const f of files) test('pack ' + f, () => {
     else if (a.type === 'match') { assert.ok(a.items.length >= 4 && a.items.length <= 8); assert.equal(new Set(a.items.map((x) => x[0])).size, a.items.length); assert.equal(new Set(a.items.map((x) => x[1])).size, a.items.length); }
     else assert.fail('activity type ' + a.type);
   }
-  const L = p.lesson;
-  assert.ok(L.title && L.steps.length >= 4);
-  assert.equal(L.steps.reduce((s, x) => s + x.min, 0), 50, 'lesson adds up to 50 minutes');
-  for (const s of L.steps) {
-    assert.ok(s.name && s.what);
-    if (s.tool) assert.ok(['raid', 'activity', 'tools'].includes(s.tool));
-    if (s.link) assert.ok(existsSync(path.join(root, s.link.split(/[?#]/)[0].replace(/\/$/, '/index.html'))), 'link exists: ' + s.link);
-  }
-  assert.ok(L.ideas.length >= 4, 'at least 4 classroom ideas');
+  assert.equal(p.lesson, undefined, 'no lesson plans: Fresh Game is games only');
+  // Memory needs 6 pairs with no text used twice (same rule as pairPool in fresh-class.js)
+  const used = new Set(); let pairs = 0;
+  const add = (a, b) => { const ka = a.toLowerCase(), kb = b.toLowerCase(); if (used.has(ka) || used.has(kb)) return; used.add(ka); used.add(kb); pairs++; };
+  for (const a of p.activities) if (a.type === 'match') for (const [x, y] of a.items) add(x, y);
+  for (const q of p.questions) if (q.q.length <= 90 && q.a.length <= 45) add(q.q, q.a);
+  assert.ok(pairs >= 6, 'Memory needs 6 pairs, has ' + pairs);
 });
