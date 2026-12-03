@@ -7,7 +7,7 @@
 
 .language-studio #workshop { --workspace-photo: url("skills-map-leaf.webp"); --workspace-tone: #213b35; }
 .language-studio #practice { --workspace-photo: url("woodland-path.webp"); --workspace-tone: #243d35; }
-.language-studio #quizzes { --workspace-photo: url("night-market.webp"); --workspace-tone: #30283e; }
+.language-studio :is(#quizzes, #mcq-bank) { --workspace-photo: url("night-market.webp"); --workspace-tone: #30283e; }
 .language-studio #reading-lab { --workspace-photo: url("coastal-lookout.webp"); --workspace-tone: #213747; }
 .language-studio #notebook { --workspace-photo: url("quiet-lake.webp"); --workspace-tone: #3f303e; }
 

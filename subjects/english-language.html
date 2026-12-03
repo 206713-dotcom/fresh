@@ -10,12 +10,13 @@
 <script src="../gis-points.js?v=9" defer></script>
 <script src="../fresh-class.js?v=1" data-subject="english-language" defer></script>
 <link rel="stylesheet" href="english/study.css?v=rotation-controls">
-<script type="module" src="english/study.mjs?v=integrated-quizzes"></script>
+<script src="english/studio-navigation.js" defer></script>
+<script type="module" src="english/study.mjs?v=workspace-routes"></script>
 <script type="module" src="english/room-hero.mjs?v=rotation-controls"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
-<link rel="stylesheet" href="english/workspace.css">
+<link rel="stylesheet" href="english/workspace.css?v=workspace-routes">
 </head>
 <body class="language-studio">
 <a class="skip" href="#main">Skip to content</a>
@@ -166,7 +167,7 @@
   <section class="section" id="quizzes" aria-labelledby="quiz-hub-title">
     <div class="tool-heading"><h2 id="quiz-hub-title">Quizzes</h2><p>Choose a technique set or practise one question at a time in the MCQ bank.</p></div>
     <nav class="quiz-paths" aria-label="Quiz pathways">
-      <a class="panel" href="#technique-quiz"><strong>Technique quizzes</strong><span>800 questions per topic, with feedback in short sets.</span></a>
+      <a class="panel" href="#technique-quiz"><strong>Technique quizzes</strong><span>Explore six topics, with feedback in short sets.</span></a>
       <a class="panel" href="#mcq-bank"><strong>MCQ bank</strong><span>Work through original passages one question at a time.</span></a>
     </nav>
     <section class="quiz-path" id="technique-quiz" hidden aria-labelledby="quiz-title">
@@ -186,33 +187,34 @@
         <p id="quiz-score" role="status"></p>
       </form>
     </section>
-    <section class="quiz-path" id="mcq-bank" aria-labelledby="mcq-title" hidden>
-      <h3 id="mcq-title" tabindex="-1">MCQ bank</h3>
-      <div class="actions">
-        <label>Section <select id="mcq-section"></select></label>
-        <form id="mcq-jump" class="actions">
-          <label>Question number <input id="mcq-question-number" type="number" min="1" value="1" required></label>
-          <button type="submit">Go</button>
-        </form>
-      </div>
-      <p id="mcq-position" role="status"></p>
-      <div class="panel">
-        <h4 id="mcq-passage-title"></h4>
-        <p id="mcq-passage"></p>
-        <form id="mcq-quiz">
-          <fieldset>
-            <legend id="mcq-prompt"></legend>
-            <div id="mcq-choices"></div>
-          </fieldset>
-          <div class="actions">
-            <button id="mcq-check" type="submit">Check answer</button>
-            <button id="mcq-previous" type="button">Previous question</button>
-            <button id="mcq-next" type="button">Next question</button>
-          </div>
-          <p id="mcq-feedback" role="status"></p>
-        </form>
-      </div>
-    </section>
+  </section>
+  <section class="section" id="mcq-bank" aria-labelledby="mcq-title">
+    <div class="tool-heading"><h2 id="mcq-title">MCQ bank</h2><p>Work through original passages one question at a time and check the explanation after each answer.</p></div>
+    <p><a href="#quizzes">Back to Quizzes</a></p>
+    <div class="actions">
+      <label>Section <select id="mcq-section"></select></label>
+      <form id="mcq-jump" class="actions">
+        <label>Question number <input id="mcq-question-number" type="number" min="1" value="1" required></label>
+        <button type="submit">Go</button>
+      </form>
+    </div>
+    <p id="mcq-position" role="status"></p>
+    <div class="panel">
+      <h3 id="mcq-passage-title"></h3>
+      <p id="mcq-passage"></p>
+      <form id="mcq-quiz">
+        <fieldset>
+          <legend id="mcq-prompt"></legend>
+          <div id="mcq-choices"></div>
+        </fieldset>
+        <div class="actions">
+          <button id="mcq-check" type="submit">Check answer</button>
+          <button id="mcq-previous" type="button">Previous question</button>
+          <button id="mcq-next" type="button">Next question</button>
+        </div>
+        <p id="mcq-feedback" role="status"></p>
+      </form>
+    </div>
   </section>
   <section class="section" id="revision-library" aria-labelledby="skills-title">
     <div class="tool-heading"><p class="eyebrow">Revision library</p><h2 id="skills-title">Common marking priorities</h2></div>

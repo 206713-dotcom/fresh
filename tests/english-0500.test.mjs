@@ -112,3 +112,27 @@ test('section banks have 400 written tasks and 5,000 answerable MCQs in each sec
     }
   }
 });
+
+test('technique quizzes offer 6,800 distinct questions with answer keys', async () => {
+  const { techniqueTopics } = await import('../subjects/english/technique-quiz.mjs');
+  const { techniqueSet, techniqueSetCount, techniqueSetSize } =
+    await import('../subjects/english/technique-bank.mjs');
+  let total = 0;
+  for (const topic of techniqueTopics) {
+    const count = techniqueSetCount(topic);
+    const seen = new Set();
+    assert.deepEqual(techniqueSet(topic, 0).items, topic.questions);
+    for (let index = 0; index < count; index++) {
+      const { context, items } = techniqueSet(topic, index);
+      assert.equal(items.length, techniqueSetSize);
+      for (const [prompt, options, correct, explanation] of items) {
+        assert.equal(new Set(options).size, 3);
+        assert.ok(options[correct] && explanation);
+        seen.add(JSON.stringify([context, prompt, [...options].sort()]));
+      }
+    }
+    assert.equal(seen.size, count * techniqueSetSize);
+    total += seen.size;
+  }
+  assert.equal(total, 6800);
+});

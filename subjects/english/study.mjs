@@ -3,7 +3,7 @@ import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=secti
 import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=integrated-tools';
 import { read, write as writeStorage } from './storage.mjs';
 import { setupWorkshop } from './workshop.mjs?v=question-bank';
-import { setupTechniqueQuiz } from './technique-quiz.mjs?v=800';
+import { setupTechniqueQuiz } from './technique-quiz.mjs?v=expanded';
 import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 
@@ -332,7 +332,6 @@ function showAttempt() {
   stopTimer();
   const active = examActive();
   document.documentElement.toggleAttribute('data-exam-active', active);
-  showStudioView();
   select.disabled = Boolean(attempt);
   get('desk-new-question').disabled = select.disabled;
   editor.readOnly = Boolean(attempt && !active);
@@ -424,29 +423,6 @@ wireSectionQuiz(get('mcq-bank'),'language',query.get('section'),'mcq-');
 setupReadingLab(read, write);
 setupNotebook(read, write, () => task.id);
 
-function showStudioView() {
-  const main = get('main');
-  const panels = Array.from(main.querySelectorAll(':scope > section'));
-  const target = get(location.hash.slice(1));
-  const requested = panels.find(panel => panel.contains(target));
-  const active = examActive() ? get('practice') : requested ?? get('reading-room');
-
-  for (const panel of panels) panel.hidden = panel !== active;
-  for (const id of ['technique-quiz','mcq-bank']) {
-    const pathway = get(id);
-    const selected = active.id === 'quizzes' && pathway.contains(target);
-    pathway.hidden = !selected;
-    const link = document.querySelector('.quiz-paths a[href="#' + id + '"]');
-    if (selected) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-  for (const link of document.querySelectorAll('.studio-header-nav a')) {
-    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-  return active.contains(target) ? target : null;
-}
-
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
@@ -461,16 +437,4 @@ document.addEventListener('click', event => {
   select.dispatchEvent(new Event('change'));
   history.replaceState(null, '', url.pathname + url.search + location.hash);
   if (location.hash !== url.hash) location.hash = url.hash;
-  else showStudioView();
 });
-
-window.addEventListener('hashchange', () => {
-  const target = showStudioView();
-  if (target && !target.matches('main > section')) {
-    target.scrollIntoView();
-    if (target.matches('.quiz-path')) target.querySelector('h3').focus({preventScroll:true});
-  }
-  else window.scrollTo(0, 0);
-});
-const initialTarget = showStudioView();
-if (initialTarget && !initialTarget.matches('main > section')) initialTarget.scrollIntoView();

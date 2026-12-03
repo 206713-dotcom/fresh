@@ -1,6 +1,41 @@
 import { scenarios } from './bank-scenarios.mjs';
 import { imageNotes } from './bank-image-notes.mjs';
 
+// Each new account has a distinct intervention, outcome, limitation and image.
+const extraScenarios = [
+  ['The seed exchange', 'Mina', 'two seed trays lost their labels', 'matched the packets to the stock list', 'set the unidentified packets on a separate table', 'visitors could still swap labelled seeds', 'the unlabelled seeds could not be distributed',
+    'The empty stakes stood like tiny signposts to nowhere', '“Signposts to nowhere” makes the stakes look as if they should guide people, although the missing labels make them useless.'],
+  ['The rooftop screening', 'Joel', 'a gust tore one corner of the screen', 'tested the wind in the stairwell', 'moved the projector into the sheltered courtyard', 'the final film could still be shown', 'the courtyard had room for fewer seats',
+    'The loose corner snapped its teeth at the sky', '“Snapped its teeth” gives the cloth a sharp, repeated movement and makes the gust feel aggressive.'],
+  ['The repair café', 'Ari', 'the workbench lamp failed halfway through the session', 'tested the socket with a spare bulb', 'moved delicate repairs beside the front window', 'the volunteers could finish the small repairs', 'large appliances could not be moved safely',
+    'The late light laid a thin blade across the bench', '“Thin blade” makes the light seem narrow and sharply edged, so the reader can picture the limited working area.'],
+  ['The canal exhibition', 'Noor', 'damp warped the display boards overnight', 'tested which boards would still stand', 'hung the surviving photographs from the railings', 'visitors saw the main photographs', 'several captions could no longer be read',
+    'The boards bowed like wet playing cards', '“Wet playing cards” makes the stiff boards appear weak and curled, emphasising how completely the damp has altered them.'],
+  ['The lunchtime concert', 'Eva', 'a drill drowned out the rehearsal', 'asked the builders when the quietest break would be', 'moved the shortest pieces into that gap', 'the audience heard the opening acts clearly', 'the final group had to perform after lunch',
+    'The drill chewed through the first chord', '“Chewed through” gives the noise a destructive quality, as if it breaks the music into pieces.'],
+  ['The school print room', 'Malik', 'the binding machine caught the corner of a booklet', 'unplugged the machine and checked the paper guide', 'bound the remaining copies by hand', 'the first group received its booklets', 'the second group had to share copies',
+    'The trapped paper poked out like a white tongue', 'The image of a “white tongue” makes the paper seem conspicuous against the machine and turns a small fault into a vivid detail.'],
+  ['The early produce stall', 'Ines', 'ice made the usual unloading ramp unsafe', 'tested the side entrance for grip', 'carried the light crates in through that entrance', 'the fruit stall opened on time', 'the heavier crates remained in the van',
+    'The ramp wore a clear coat of glass', 'The “coat of glass” makes the ice look thin and almost invisible, which helps explain why the ramp is deceptively dangerous.'],
+  ['The costume fitting', 'Sofia', 'a box of fasteners went missing before the fitting', 'checked the spare costumes for unused fasteners', 'pinned the unfinished seams temporarily', 'the cast could rehearse in costume', 'the costumes still needed permanent fastenings',
+    'Loose threads trailed from the sleeves like roots', 'The “roots” comparison makes the threads appear tangled and trailing, drawing attention to the unfinished work.'],
+  ['The cycle lesson', 'Tom', 'a puddle covered the markings in the training yard', 'walked the remaining dry strip to check its width', 'laid out a shorter route with cones', 'beginners could practise starting and stopping', 'there was no room for the turning exercise',
+    'The cones floated orange in the reflected sky', '“Floated” blurs the boundary between the cones and their reflections, bringing out how much of the yard is covered by water.'],
+  ['The town archive', 'Leila', 'a ceiling drip reached the display shelving', 'checked which folders had dry edges', 'moved the dry folders to a separate cabinet', 'the oldest records were protected', 'the public desk could lend out fewer folders',
+    'Each drop struck the tray like a single plucked note', 'The “plucked note” comparison makes individual drops distinct and audible, drawing attention to the regular drip.'],
+  ['The community kitchen', 'Ava', 'the main oven stopped heating before service', 'checked the temperature in the smaller oven', 'switched the menu to dishes that could finish on the hob', 'everyone who had booked received a meal', 'there was no spare capacity for walk-in guests',
+    'The cold oven door was a square of dark water', 'The “dark water” metaphor makes the door look still and unlit, reinforcing the absence of heat and activity.'],
+  ['The clay workshop', 'Samir', 'overnight frost cracked some of the drying bowls', 'tapped the remaining rims to check for damage', 'set out soft clay for visitors to repair their pieces', 'the class could complete the repair demonstration', 'the repaired pieces could not be fired that day',
+    'Hairline cracks ran like little rivers from the rims', '“Little rivers” draws the eye along the fine, spreading cracks and makes the damage easy to picture.'],
+  ['The station book swap', 'Nell', 'a burst pipe soaked the boxes beside the entrance', 'checked the higher shelves for dry books', 'shifted the surviving books to the ticket hall', 'commuters could still take a book', 'the children’s picture books were too wet to use',
+    'The wet pages folded in on themselves like petals at dusk', 'The petals comparison suggests the pages curl together gradually, turning water damage into a close visual detail.'],
+  ['The park astronomy evening', 'Ilya', 'low cloud covered the part of the sky needed for the demonstration', 'checked whether the western sky was clear', 'set up the telescopes on the other side of the park', 'visitors could still observe the Moon', 'the group missed the planned view of Saturn',
+    'The cloud hung across the hill like a low grey curtain', '“Curtain” makes the cloud appear to block the view as a solid screen would, underscoring the limits of the change in location.'],
+].map(([title,name,problem,check,action,benefit,limit,image,imageNote]) =>
+  ({title,name,problem,check,action,benefit,limit,image,imageNote}));
+
+const imageNote = scenario => scenario.imageNote ?? imageNotes[scenario.id];
+
 const sentence = text => text[0].toUpperCase() + text.slice(1) + '.';
 const response = s => s.name + ' ' + s.action + '.';
 const precaution = s => s.name + ' ' + s.check + '.';
@@ -43,16 +78,16 @@ const exercises = {
   ],
   language: (a,b) => [
     [`Which commentary accurately analyses the quoted wording in both accounts?`,
-      [imageNotes[a.id],imageNotes[b.id]], [imageNotes[b.id],imageNotes[a.id]], [a.image,b.image],
+      [imageNote(a),imageNote(b)], [imageNote(b),imageNote(a)], [a.image,b.image],
       'Match the explanation to the actual wording in each account. Repeating the evidence leaves the effect unexplained.'],
     [`Which pairing selects a vivid quotation from ${a.title.toLowerCase()} and explains the choice in ${b.title.toLowerCase()}?`,
-      [a.image,imageNotes[b.id]], [a.problem,imageNotes[b.id]], [a.image,b.image],
+      [a.image,imageNote(b)], [a.problem,imageNote(b)], [a.image,b.image],
       'A vivid quotation gives you a precise image to analyse. An explanation then identifies the impression the wording creates.'],
     ['Which pair selects exact wording in both accounts for an analysis of how the places look, sound or feel?',
       [a.image,b.image], [a.problem,b.image], [a.image,b.limit],
       'The quoted sensory lines give you deliberate language choices to unpack in both accounts.'],
     [`In a paragraph on ${a.title.toLowerCase()}, which pairing connects the quoted evidence to a specific reading?`,
-      [a.image,imageNotes[a.id]], [a.image,imageNotes[b.id]], [a.image,'The writer uses effective words.'],
+      [a.image,imageNote(a)], [a.image,imageNote(b)], [a.image,'The writer uses effective words.'],
       'The analysis has to fit the quoted words and describe the particular impression they create.']
   ],
   extended: (a,b) => [
@@ -104,15 +139,30 @@ const exercises = {
   ],
 };
 
-export const techniqueTotal = 800;
 export const techniqueSetSize = 4;
+const originalSetCount = 200;
+const additionalSetCount = {
+  comprehension:84, summary:84, language:83, extended:83, directed:83, descriptive:83,
+};
+
+export function techniqueSetCount(topic) {
+  return originalSetCount + additionalSetCount[topic.task];
+}
 
 export function techniqueSet(topic, setIndex) {
   if (setIndex === 0) return {context:'', items:topic.questions};
   const index = setIndex - 1;
-  const first = scenarios[index % scenarios.length];
-  const offset = 1 + Math.floor(index / scenarios.length) * 11;
-  const second = scenarios[(index + offset) % scenarios.length];
+  let first, second;
+  if (setIndex < originalSetCount) {
+    first = scenarios[index % scenarios.length];
+    const offset = 1 + Math.floor(index / scenarios.length) * 11;
+    second = scenarios[(index + offset) % scenarios.length];
+  } else {
+    const added = setIndex - originalSetCount;
+    first = extraScenarios[added % extraScenarios.length];
+    const companion = (added % extraScenarios.length) + Math.floor(added / extraScenarios.length) * 7;
+    second = scenarios[companion % scenarios.length];
+  }
   return {
     context: evidence(first) + '\n\n' + evidence(second),
     items: exercises[topic.task](first, second).map(([prompt, answer, firstWrong, secondWrong, reason], position) => {
