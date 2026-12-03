@@ -1,0 +1,250 @@
+/* English theme: ink and paper, bookish serif, oxblood and gilt.
+   Loaded last on the English pages only (Language, Literature, Reading Lab,
+   Mistake Notebook, competitions, MCQ bank). Language leans ink-blue,
+   Literature leans oxblood. Static gradients only; no animation loops. */
+
+/* ---------- Shared tokens ---------- */
+:root {
+  --en-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --en-ox: #7a2836;
+  --en-ox-dark: #5c1c28;
+  --en-gold: #b38a3d;
+  --en-shadow: 0 1px 2px #1f22330d, 0 10px 24px -20px #1f223366;
+}
+:root:not([data-theme="dark"]) {
+  --paper: #f7f1e4;
+  --white: #fffcf5;
+  --line: #e0d3b9;
+  --ink: #1f2233;
+  --muted: #4d4843;
+  --green: #24426e;
+}
+:root[data-theme="dark"] {
+  --paper: #17151c;
+  --white: #23202a;
+  --line: #4b4452;
+  --ink: #ede6d8;
+  --muted: #c7bdad;
+  --green: #b7c8ee;
+  --en-ox: #e6a7b0;
+  --en-ox-dark: #f0c0c6;
+  --en-gold: #c9a45a;
+  --en-shadow: 0 1px 2px #0000004d;
+}
+:root:not([data-theme="dark"]) body {
+  background: radial-gradient(80rem 32rem at 50% 0, #fffaf1, transparent) no-repeat, var(--paper);
+}
+:root:not([data-theme="dark"]) ::selection { background: #f1d9a8; color: #1f2233; }
+
+main h1, main h2, main h3, .studio-nav strong {
+  font-family: var(--en-serif);
+}
+
+/* Section headings get a short oxblood-and-gilt rule. */
+main .section > h2::after,
+.study > h2::after,
+main > .topic > h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin-top: .65rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--en-ox) 62%, var(--en-gold) 62%);
+}
+
+/* ---------- English Language studio pages (study.css) ---------- */
+:root:not([data-theme="dark"]) .language-studio {
+  --studio-surface: #fffcf5;
+  --studio-text: #1f2233;
+  --studio-muted: #4d4843;
+  --studio-border: #e0d3b9;
+  --studio-accent: #24426e;
+  --studio-hover: #f6edda;
+}
+:root[data-theme="dark"] .language-studio {
+  --studio-surface: #23202a;
+  --studio-text: #ede6d8;
+  --studio-muted: #c7bdad;
+  --studio-border: #4b4452;
+  --studio-accent: #b7c8ee;
+  --studio-on-accent: #141a2b;
+  --studio-hover: #2e2a36;
+}
+
+.studio-header { box-shadow: 0 1px 0 var(--line), 0 6px 16px -14px #1f223366; }
+.studio-header .brand { font-family: var(--en-serif); font-size: 1.2rem; letter-spacing: -.01em; }
+.studio-header .brand::before, .studio-nav strong::before {
+  content: "❦";
+  content: "❦" / "";
+  margin-right: .35rem;
+  color: var(--en-ox);
+}
+.studio-header-nav a[aria-current] { box-shadow: inset 0 -2px var(--en-ox); }
+.studio-header-nav a:hover { color: var(--studio-text); }
+
+main .section > .eyebrow,
+.papers .eyebrow,
+.tool-heading .eyebrow { color: var(--en-ox); letter-spacing: .12em; }
+
+/* Hero: the photo stays, framed like a plate in a book. */
+.room-hero {
+  border: 0;
+  border-radius: 1.1rem;
+  box-shadow: 0 18px 40px -24px #1f2233a6;
+  outline: 1px solid #ead8a880;
+  outline-offset: -12px;
+}
+.room-copy .eyebrow { color: #f0dba8; }
+@supports (background-clip: text) {
+  .room-hero h1 span { background: linear-gradient(100deg, #fff4da 4%, #f0d08f 52%, #e9ab8c 96%); background-clip: text; }
+}
+@media (forced-colors: active) {
+  .room-hero h1 span { background: none; color: CanvasText; }
+}
+.room-copy .button { background: #f4e2b4; border-color: #f4e2b4; color: #1f2233; }
+.room-copy .button:hover { background: #fff1cf; }
+
+/* Cards: warm paper sheets with soft shadow. */
+.panel, .papers article, .skills article, main .section details,
+.studio-continue, .studio-card, .journal-cards > li {
+  border-color: var(--line);
+  border-radius: .9rem;
+  box-shadow: var(--en-shadow);
+}
+.papers article { border-top: 3px solid var(--en-ox); }
+.skills article { border-top: 3px solid var(--en-gold); }
+main .section details > summary { color: var(--green); }
+main .section details > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.studio-card { transition: border-color .2s, background-color .2s, transform .2s; }
+.studio-card:hover { border-color: var(--en-ox); }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-card:hover { transform: translateY(-2px); }
+}
+.studio-card h3 { font-family: var(--en-serif); font-weight: 700; font-size: 1.2rem; }
+.studio-home :is(.studio-continue, .studio-section-heading) h2 {
+  font-family: var(--en-serif);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+:root:not([data-theme="dark"]) .studio-tile.blue { background: #e4e9f3; color: #24426e; }
+:root:not([data-theme="dark"]) .studio-tile.purple { background: #f1e3e5; color: #7a2836; }
+:root:not([data-theme="dark"]) .studio-tile.green { background: #e6ece0; color: #3d5a34; }
+:root:not([data-theme="dark"]) .studio-tile.amber { background: #f6ebd2; color: #7a5313; }
+
+/* Buttons */
+.button { border-radius: .5rem; box-shadow: 0 4px 10px -6px #1f223380; transition: background-color .2s, border-color .2s; }
+:root:not([data-theme="dark"]) .button:hover { background: #1a3256; border-color: #1a3256; }
+:root:not([data-theme="dark"]) .room-copy .button:hover { background: #fff1cf; border-color: #fff1cf; }
+button:not([class*="gisp"], .button, .room-rotation) { transition: border-color .2s, background-color .2s; }
+button:not([class*="gisp"], .button, .room-rotation, :disabled):hover { border-color: var(--en-ox); }
+.studio-tabs a:not([aria-current]):hover { border-color: var(--en-ox); }
+
+/* Practice Desk timer bar: ink instead of green. */
+.desk-bar { background: #1f2a44; }
+.desk-workspace .panel { border-top-color: var(--en-ox); }
+.source { border-left-color: var(--en-gold); }
+
+/* Reading Lab and Mistake Notebook headings: ruled writing paper. */
+:root:not([data-theme="dark"]) #reading-lab { --tool-tint: #ece6d4; --reading-sheet: #fffaf0; }
+:root:not([data-theme="dark"]) #notebook { --tool-tint: #f2e6e4; }
+.tool-heading {
+  box-shadow: var(--en-shadow);
+  background:
+    repeating-linear-gradient(180deg, transparent 0 1.7rem, #24426e14 1.7rem calc(1.7rem + 1px)),
+    var(--tool-tint);
+}
+#notebook .tool-heading {
+  background:
+    linear-gradient(90deg, transparent 0 .9rem, #7a283640 .9rem calc(.9rem + 1px), transparent calc(.9rem + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 1.7rem, #24426e14 1.7rem calc(1.7rem + 1px)),
+    var(--tool-tint);
+}
+:root:not([data-theme="dark"]) .reading-pane mark { background: #f3dc9b; color: #1f2233; }
+.annotation-pane { border-top-color: var(--en-ox); }
+
+body > footer { border-top: 3px double var(--line); }
+
+/* ---------- Literature in English and competitions (style.css) ---------- */
+/* Hero: a clothbound book cover with a gilt frame. */
+main > .subject-hero {
+  color: #fbefd9;
+  background:
+    repeating-linear-gradient(45deg, #ffffff07 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 85% 15%, #9b3a4a 0, transparent 55%),
+    linear-gradient(135deg, #6a2232, #3f1420);
+  box-shadow: 0 18px 40px -24px #3f1420b3;
+  outline: 1px solid #d9b56a99;
+  outline-offset: -12px;
+}
+main > .subject-hero h1 { color: #fbefd9; font-family: var(--en-serif); letter-spacing: -.03em; }
+main > .subject-hero .eyebrow { color: #ecd49c; }
+main > .subject-hero p { color: #f3e6d2; }
+main > .subject-hero .symbol {
+  border-radius: 50%;
+  border: 1px solid #e0c07f;
+  background: #ffffff10;
+  color: #f0d59c;
+  font-family: var(--en-serif);
+  box-shadow: 0 0 0 5px #3f142059, 0 0 0 6px #e0c07f59;
+}
+
+.contents {
+  border-color: var(--line);
+  border-top: 3px solid var(--en-ox);
+  background: var(--white);
+  box-shadow: var(--en-shadow);
+}
+.contents .eyebrow { color: var(--en-ox); }
+@media (min-width: 631px) { .contents ol { list-style: upper-roman; } }
+.contents li::marker { color: var(--en-ox); font-family: var(--en-serif); }
+.contents li a { text-decoration: none; font-weight: 600; }
+.contents li a:hover { color: var(--en-ox); text-decoration: underline; }
+
+.study-layout .topic, main > .topic {
+  border-color: var(--line);
+  border-radius: 1rem;
+  box-shadow: var(--en-shadow);
+}
+/* "TOPIC 01" reads like a chapter mark with a gilt rule. */
+.topic > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--en-ox);
+  font-family: var(--en-serif);
+  letter-spacing: .2em;
+}
+.topic > .eyebrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--en-gold), transparent); }
+.topic h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; }
+.practice {
+  border: 1px solid #e6d7b8;
+  border-left: 3px solid var(--en-ox);
+  background: #f8f0e0;
+}
+.practice + .practice { border-left-color: #24426e; background: #f2efe6; }
+.practice > strong { font-family: var(--en-serif); font-style: italic; font-size: 1.05rem; }
+.practice summary { color: var(--en-ox); }
+.practice + .practice summary { color: #24426e; }
+.practice summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.practice details > summary + p {
+  padding: .55rem .75rem;
+  border-left: 2px solid var(--en-gold);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.study .button, main > .topic .button {
+  background: var(--en-ox);
+  color: #fff8ec;
+}
+.study .button:hover, main > .topic .button:hover { background: var(--en-ox-dark); }
+@media (prefers-reduced-motion: no-preference) {
+  .study .button [aria-hidden="true"] { display: inline-block; transition: transform .2s; }
+  .study .button:hover [aria-hidden="true"] { transform: translateX(4px); }
+}
+.footer { border-top: 3px double var(--line); }
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-card, .button, button { transition: none; }
+}
