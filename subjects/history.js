@@ -4,6 +4,7 @@ import { markHistory } from './history-marker.js?v=history-rubrics';
 import { makeHistoryTask } from './history-mark-rubric.mjs';
 import { recallQuestions, studyTopics } from './history-study.js?v=2027';
 import { paperOneMocks, paperTwoMocks, paperFourMocks } from './history-mocks.js?v=2027';
+import { courseworkSyllabus, overviewPrompts } from './history-coursework.js';
 import { renderMockExams } from './history-mock-view.js?v=history-rubrics';
 
 const byId = (id) => document.getElementById(id);
@@ -194,6 +195,19 @@ function openTopic(id, sectionId = '') {
       }
       section.append(evidence);
       notes.append(section);
+    }
+    if (overviewPrompts[id]) {
+      const overview = element('section', '', 'history-note-section');
+      const title = element('h3', 'Focus questions');
+      title.id = 'history-note-focus';
+      title.tabIndex = -1;
+      overview.append(title);
+      for (const [question, guidance] of overviewPrompts[id]) overview.append(reveal(question, guidance));
+      overview.append(element('p', 'Adapted from the 2025–7 IGCSE History Overview.'));
+      const shortcut = element('li');
+      shortcut.append(link('Focus questions', '#history-topic-' + id + '/focus'));
+      list.insertBefore(shortcut, argumentLink);
+      notes.append(overview);
     }
     if (id === 'versailles') versaillesLesson(notes);
     const argument = element('h3', 'Build an argument');
@@ -876,13 +890,6 @@ function renderPractice(focus) {
     grid.append(paper4);
   }
 
-  if (state.course.route !== '4') {
-    const coursework = practiceCard('coursework', 'Component 3 · Coursework', 'Use your school’s assignment question to organise your own research.');
-    coursework.append(writing('coursework-log', 'Research log · Record the source, page number, and how the evidence relates to your argument'),
-      reveal('Show revision checklist', 'Check your argument answers the exact question, supports each judgement with evidence, and gives complete references.'),
-      flagButton('coursework', 'Coursework research log'));
-    grid.append(coursework);
-  }
   const mocks = practiceCard('mocks', 'Mock exams', 'Original Cambridge-style papers with a timer and marking guidance.');
   const exams = [...paperOneMocks, ...paperTwoMocks, ...(state.course.route === '3' ? [] : paperFourMocks)];
   mocks.append(renderMockExams(exams, state, { element, action, link, reveal, save, topicSelector, writing, markingPanel }));
@@ -898,6 +905,28 @@ function renderPractice(focus) {
   output.append(grid);
 }
 
+const courseworkYear = byId('history-coursework-year');
+
+function renderCoursework() {
+  const selectedYear = state.courseworkYear || state.course.year;
+  courseworkYear.value = [...courseworkYear.options].some((option) => option.value === selectedYear)
+    ? selectedYear : 'other';
+  const syllabus = courseworkSyllabus(courseworkYear.value);
+  byId('history-coursework-syllabus').replaceChildren(link(syllabus.title, syllabus.url));
+  byId('history-coursework-route').hidden = state.course.route !== '4';
+}
+
+courseworkYear.addEventListener('change', () => {
+  state.courseworkYear = courseworkYear.value;
+  renderCoursework();
+  save();
+});
+
+byId('history-coursework-editor').append(
+  writing('coursework-log', 'Your research notes'),
+  flagButton('coursework', 'Coursework research log')
+);
+
 function renderCourse() {
   const { year, series, core: option, depth, route } = state.course;
   const description = [year === 'other' ? 'Other exam year' : year, series, option && 'Option ' + option,
@@ -911,6 +940,7 @@ function renderCourse() {
   delete byId('history-notes-content').dataset.topic;
   renderTopics();
   renderPractice(focus);
+  renderCoursework();
   const coursework = route === '3';
   byId('gallery-route').href = coursework ? '#history-coursework' : '#history-paper-4';
   byId('gallery-route-title').textContent = coursework ? 'Coursework' : 'Paper 4';
@@ -955,7 +985,7 @@ function selectPracticePaper(id) {
   byId('history-practice-list').classList.toggle('history-single-paper', Boolean(selected));
   for (const paper of papers) paper.hidden = Boolean(selected && paper !== selected);
   for (const link of practiceLinks) {
-    link.hidden = link.hash !== '#history-practice' && !papers.some((paper) => '#' + paper.id === link.hash);
+    link.hidden = !['#history-practice', '#history-coursework'].includes(link.hash) && !papers.some((paper) => '#' + paper.id === link.hash);
     if (link.hash === currentHash) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
@@ -982,7 +1012,7 @@ function navigate() {
   }
   const leavingNotes = !byId('history-notes').hidden;
   const paper = selectPracticePaper(id);
-  const unavailablePaper = !paper && practiceLinks.some((link) => link.hash === '#' + id);
+  const unavailablePaper = !paper && !byId(id) && practiceLinks.some((link) => link.hash === '#' + id);
   const targetId = id === 'history-notes' ? 'history-topics' : id;
   const target = byId(unavailablePaper ? 'history-practice' : targetId);
   const view = target?.closest('.history-view');
@@ -994,7 +1024,7 @@ function navigate() {
   if (leavingNotes && target?.id === 'history-topics') byId('history-topics-title').focus({ preventScroll: true });
   if (target === view && view) window.scrollTo(0, 0);
   else if (view) target.scrollIntoView();
-  if (Object.hasOwn(selectors, id) && view) {
+  if ((Object.hasOwn(selectors, id) || id === 'history-coursework') && view) {
     const heading = target.querySelector(id === 'history-paper-1' ? 'h3' : 'h2');
     heading.tabIndex = -1;
     heading.focus({ preventScroll: true });
