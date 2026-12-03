@@ -167,7 +167,7 @@ const views = {
   ])+'<p>'+download("revision-timetable.csv","Download the revision timetable")+'</p>'),
   resources,
   progress,
-  about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><p>Questions, ideas or a mistake to report? '+link("https://docs.google.com/forms/d/e/1FAIpQLSf57McBEJnYkM99qsrUHeWS54umPlMcRUQtXr7GAxyG388Tew/viewform","Send feedback with the Literature in English contact form")+'</p><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
+  about:() => panel("About the study desk",'<p>English Study Desk was created as an independent, self-paced resource for Literature in English (0475). Cambridge International provides the official syllabus, specimen papers and mark schemes linked here.</p>')+panel("Share feedback",'<p>Prepare a feedback draft to share with a teacher or the person who gave you this site link.</p><p>Questions, ideas or a mistake to report? '+link("https://docs.google.com/forms/d/e/1FAIpQLSf57McBEJnYkM99qsrUHeWS54umPlMcRUQtXr7GAxyG388Tew/viewform","Send feedback with the Literature in English contact form")+' Please don’t enter your name or email.</p><p>'+link("https://www.youtube.com/@CambridgeInt","Cambridge International on YouTube")+'</p>')
 };
 
 function updateExamYear(event) {
