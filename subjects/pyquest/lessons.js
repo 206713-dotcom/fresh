@@ -1,5 +1,5 @@
 'use strict';
-/* PYQUEST — Python lessons and challenges. Student progress syncs with Firebase when signed in. */
+/* PYQUEST — Python lessons and challenges. Progress is saved in this browser. */
 const LESSONS = [
   {id:'hello',emoji:'👋',title:'Hello, Python!',tagline:'Your first line of code',level:'Beginner',minutes:5,
     description:'Python is a programming language used in apps, websites, science and games. Start with print(): it shows a message on the screen. Text goes inside quotation marks.',
