@@ -5,8 +5,8 @@ const ecbizMarking = (() => {
   function questionData(id) {
     if (!id.startsWith('mock-')) {
       if (!practiceReady) {
-        for (const { id, q, marks, case: context, scheme, note, options, calculation } of questions) {
-          if (!options) banks.set(id, { prompt: q, marks, context, scheme, note, calculation });
+        for (const { id, q, marks, case: context, scheme, note, options, calculation, sourceItems } of questions) {
+          if (!options) banks.set(id, { prompt: q, marks, context, scheme, note, calculation, sourceItems });
         }
         practiceReady = true;
       }
@@ -32,6 +32,7 @@ const ecbizMarking = (() => {
   const status = document.querySelector('#marking-status');
   const trainedMarkerURL = new URL('trained-marker.js?v=23', document.currentScript.src);
   const calculationURL = new URL('calculation-marker.mjs?v=1', document.currentScript.src);
+  const sourceItemsURL = new URL('source-item-marker.mjs?v=1', document.currentScript.src);
   const workerURL = new URL('local-marker-worker.js', document.currentScript.src);
   const pending = new Map();
   let queue = Promise.resolve();
@@ -51,6 +52,11 @@ const ecbizMarking = (() => {
   }
 
   async function evaluate(question, answer, image, report) {
+    if (!image && question?.sourceItems) {
+      const { markSourceItems } = await import(sourceItemsURL);
+      const result = markSourceItems(question, answer);
+      if (result) return result;
+    }
     if (!image && question?.calculation) {
       const { markCalculation } = await import(calculationURL);
       const result = markCalculation(question, answer);
@@ -177,7 +183,7 @@ const ecbizMarking = (() => {
     if (!question?.scheme || response.length > 8000 || (!response && !image) || (image && !question.diagram)) {
       return Promise.reject(new Error('Check the question, answer length or diagram and try again.'));
     }
-    const listedGrade = !image && gradeListedItems(question, response);
+    const listedGrade = !image && !question.sourceItems && gradeListedItems(question, response);
     if (listedGrade) {
       const checked = gradeListedItems(question, listedGrade.modelResponse);
       return Promise.resolve({...listedGrade, modelResponseVerified:checked?.score === question.marks});

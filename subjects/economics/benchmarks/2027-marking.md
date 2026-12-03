@@ -10,9 +10,10 @@ The original marker was tested in EcBiz Practice with WebGPU using the model dis
 | 8-mark discussion | 2/10 |
 | Written subtotal (excluding numerical calculation) | 15/40 |
 | 2-mark unemployment-rate calculation | 2/10 |
+| 2-mark source identification | 6/10 |
 | Paper 1 answer-key selections | 10/10 |
 
-The written [fixture](2027-marker-baseline.json) gives each attempt as [reference mark, live mark, answer]. The first unemployment-rate group in [the calculation tests](../calculation-marker.test.mjs) is the same ten submissions. The live scores in order were 0, 2, 2, 2, 1, 2, 2, 2, 1, 1. The proposed scorer matched all ten and passed 35 additional calculation cases across the three annotated questions. The test command from the repo root is `node --test subjects/economics/calculation-marker.test.mjs`.
+The written [fixture](2027-marker-baseline.json) gives each attempt as [reference mark, live mark, answer]. The first unemployment-rate group in [the calculation tests](../calculation-marker.test.mjs) is the same ten submissions. The live scores in order were 0, 2, 2, 2, 1, 2, 2, 2, 1, 1. The proposed scorer matched all ten and passed 35 additional calculation cases across the three annotated questions. The first ten rows of [the source-identification test](../source-item-marker.test.mjs) are live submissions, with original marks in order of 0, 1, 0, 1, 1, 1, 1, 1, 1, 1. The proposed scorer passed all ten and five additional identification cases. The test command from the repo root is `node --test subjects/economics/calculation-marker.test.mjs subjects/economics/source-item-marker.test.mjs`.
 
 ## Training trials
 
@@ -22,5 +23,6 @@ The written [fixture](2027-marker-baseline.json) gives each attempt as [referenc
 | 20-step low-rank fine-tuning of four attention layers to predict the mark | 12/40 on the recorded written answers (native model only) |
 | 40-step ordinal fine-tuning | 47/56 on question-disjoint synthetic 4- and 8-mark items, 11/40 on the recorded written answers |
 | 60-step low-rank fine-tuning to recognise individual marking points | 15/40 exact total marks on a separate synthetic 2-, 4-, and 6-mark question holdout (90/140 point decisions) |
+| Existing 1.5B Qwen Economics adapter with concise rubric prompt | 15/40 on the recorded written answers |
 
-The native trials isolate the language model. The live browser results also include EcBiz's relevance, entailment, and rubric logic. The trials do not support replacing the written marker or claiming 95% marking accuracy. The calculation change uses explicit results and method rules from the three question schemes.
+The native trials isolate the language model. The live browser results also include EcBiz's relevance, entailment, and rubric logic. The trials do not support replacing the written marker or claiming 95% marking accuracy. The calculation change uses explicit results and method rules from the three question schemes. The identification scorer uses the named resources in its source and counts each resource once. Diagram images use a separate marker and are outside this benchmark.
