@@ -144,7 +144,7 @@
     if (!orb) {
       const wide = window.innerWidth >= 980;
       const coarse = matchMedia('(pointer: coarse)').matches;
-      orb = new Orbital.View($('#orb'), { dpr: coarse ? 1 : 1.25, halo: coarse ? 0 : 0.3, n: window.innerWidth < 700 ? 6000 : coarse ? 8000 : 10000, zoom: wide ? 1.95 : 1.5, centre: wide ? [0.38, 0.07] : [0, 0.6], onChange: orbLabel });
+      orb = new Orbital.View($('#orb'), { dpr: coarse ? 1 : 1.25, halo: coarse ? 0 : 0.3, n: window.innerWidth < 700 ? 6000 : coarse ? 8000 : 10000, zoom: wide ? 1.95 : 1.5, centre: wide ? [0.38, 0.07] : window.innerWidth < 700 ? [0.42, 0.62] : [0, 0.6], onChange: orbLabel });
       $('#orbN').textContent = orb.N.toLocaleString('en-GB');
       $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${Orbital.ORBS[k].label}${Orbital.ORBS[k].sub ? `<sub>${Orbital.ORBS[k].sub}</sub>` : ''}</button>`).join('');
       $('#orbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; orbHold = Date.now() + 40000; orb.set(b.dataset.v); Snd.tick(); });
