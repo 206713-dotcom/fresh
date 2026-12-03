@@ -3,70 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Annotate an original passage for Cambridge IGCSE First Language English.">
-<title>Reading Lab | Fresh English</title>
-<link rel="icon" href="../fresh.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../gis-points.css?v=6">
-<script src="../gis-points.js?v=9" defer></script>
-<link rel="stylesheet" href="english/study.css?v=technique1">
-<script type="module" src="english/tool-page.mjs?v=question-bank"></script>
-<link rel="stylesheet" href="../fresh-subject-header.css?v=2">
-<link rel="stylesheet" href="english/devices.css?v=devices1">
-<link rel="stylesheet" href="english/theme.css?v=en1">
+<title>English Studio | Fresh</title>
+<script>
+  location.replace('english-language.html' + location.search + '#reading-lab');
+</script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-
-<nav class="fresh-subject-bar" aria-label="Fresh navigation">
-  <a class="fresh-subject-logo" href="../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../fresh-bright.svg" width="36" height="36" alt=""></a>
-  <a class="fresh-subject-title" href="english-language.html#reading-room">Reading Lab</a>
-</nav>
-<header><nav class="wrap" aria-label="Main navigation"><div class="actions"><a href="../index.html#subjects">All subjects</a><button id="theme" type="button" aria-pressed="false">Dark mode</button></div></nav></header>
-<main id="main" class="wrap">
-  <nav class="studio-nav" aria-label="English Studio">
-    <strong>English Studio</strong>
-    <div class="studio-tabs">
-      <a href="english-language.html#reading-room">Reading Room</a>
-      <a href="english-language.html#practice">Practice Desk</a>
-      <a href="english-reading-lab.html" aria-current="page">Reading Lab</a>
-      <a href="english-language.html#workshop">Skills Map</a>
-      <a href="english-mistake-notebook.html">Mistake Notebook</a>
-      <a href="english-language.html#syllabus-checklist">Syllabus Checklist</a>
-      <a href="english-language.html#course-guide">Course Guide</a>
-      <a href="english-language.html#revision-library">Revision Library</a>
-    </div>
-  </nav>
-  <section class="section" id="reading-lab" aria-labelledby="lab-title">
-    <div class="tool-heading reader-heading">
-      <h1 id="lab-title">Reading Lab</h1>
-      <p>Highlight a phrase to copy it into your note, or choose a paragraph and type the phrase yourself.</p>
-    </div>
-    <div class="workspace reading-workspace">
-      <article class="panel reading-pane"><label for="lab-passage">Original reading passage</label><div class="actions"><select id="lab-passage"></select><button id="lab-new-question" type="button">New question</button></div><ol class="source" id="lab-text"></ol><div id="lab-questions" hidden></div></article>
-      <article class="panel annotation-pane">
-        <h2>Add an annotation</h2>
-        <form id="annotation-form">
-          <label for="annotation-paragraph">Paragraph</label><select id="annotation-paragraph"></select>
-          <label for="annotation-quote">Exact phrase</label><input id="annotation-quote" required maxlength="200">
-          <label for="annotation-note">What does it suggest?</label><textarea id="annotation-note" required rows="3" maxlength="600"></textarea>
-          <div class="actions"><button class="button">Save annotation</button><button id="lab-clear" type="button">Clear writing</button><button type="button" id="annotation-cancel" hidden>Cancel edit</button></div>
-        </form>
-        <p id="annotation-status" role="status"></p><ul id="annotations" class="records annotation-cards" aria-label="Saved annotations"></ul>
-      </article>
-    </div>
-  </section>
-</main>
-<footer class="wrap studio-footer" data-exam-help>
-  <div><strong>English Studio</strong><p>Cambridge IGCSE First Language English · 0500</p></div>
-  <nav aria-label="English Studio footer navigation">
-    <a href="english-language.html#reading-room">Studio home</a><a href="english-language.html#practice">Practice Desk</a>
-    <a href="english-language.html#technique-quiz">Technique quizzes</a><a href="english-language.html#workshop">Skills Map</a>
-    <a href="english-reading-lab.html">Reading Lab</a><a href="english-mistake-notebook.html">Mistake Notebook</a>
-    <a href="english-language.html#course-guide">Exam guide</a><a href="english-language.html#revision-library">Revision library</a>
-    <a href="english-language.html#syllabus-checklist">Syllabus checklist</a>
-    <a href="../index.html#subjects">All subjects</a><a href="english-literature.html">Literature in English</a>
-    <a href="../privacy.html">Privacy notice</a>
-  </nav>
-</footer>
-</body>
+<body><p><a href="english-language.html#reading-lab">Open English Studio</a></p></body>
 </html>

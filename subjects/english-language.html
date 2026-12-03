@@ -9,11 +9,12 @@
 <link rel="stylesheet" href="../gis-points.css?v=6">
 <script src="../gis-points.js?v=9" defer></script>
 <link rel="stylesheet" href="english/study.css?v=rotation-controls">
-<script type="module" src="english/study.mjs?v=section-bank"></script>
+<script type="module" src="english/study.mjs?v=integrated-quizzes"></script>
 <script type="module" src="english/room-hero.mjs?v=rotation-controls"></script>
 <link rel="stylesheet" href="../fresh-subject-header.css?v=text-return">
 <link rel="stylesheet" href="english/devices.css?v=devices1">
 <link rel="stylesheet" href="english/theme.css?v=en1">
+<link rel="stylesheet" href="english/workspace.css">
 </head>
 <body class="language-studio">
 <a class="skip" href="#main">Skip to content</a>
@@ -29,11 +30,10 @@
       <a href="#reading-room">Home</a>
       <a href="#workshop">Skills</a>
       <a href="#practice">Practice</a>
-      <a href="#technique-quiz">Quizzes</a>
-      <a href="english/section-quiz.html?course=language" data-exam-help>MCQ bank</a>
-      <a href="english-reading-lab.html">Reading Lab</a>
+      <a href="#quizzes">Quizzes</a>
+      <a href="#reading-lab">Reading Lab</a>
       <a href="#course-guide">Exam guide</a>
-      <a id="notebook-link" data-studio-notebook href="english-mistake-notebook.html">Notebook</a>
+      <a id="notebook-link" href="#notebook">Notebook</a>
     </nav>
     <div class="studio-header-tools">
       <button id="theme" type="button" aria-pressed="false">Dark mode</button>
@@ -71,16 +71,16 @@
     <nav class="studio-quick" aria-label="Quick links">
       <a class="studio-card" href="#course-guide"><span class="studio-tile blue" aria-hidden="true">▤</span><span><strong>Exam guide</strong><small>Paper structure and mark schemes</small></span></a>
       <a class="studio-card" href="#syllabus-checklist"><span class="studio-tile green" aria-hidden="true">✓</span><span><strong>Syllabus checklist</strong><small>Track your confidence by objective</small></span></a>
-      <a class="studio-card" data-studio-notebook href="english-mistake-notebook.html"><span class="studio-tile purple" aria-hidden="true">▣</span><span><strong>Mistake Notebook</strong><small>Review feedback and recurring errors</small></span></a>
+      <a class="studio-card" href="#notebook"><span class="studio-tile purple" aria-hidden="true">▣</span><span><strong>Mistake Notebook</strong><small>Review feedback and recurring errors</small></span></a>
     </nav>
 
     <section class="studio-library" aria-labelledby="library-home-title">
       <div class="studio-section-heading">
         <h2 id="library-home-title">Explore the study library</h2>
-        <div class="studio-library-links"><a href="#technique-quiz">Technique quizzes</a><a href="#revision-library">Revision library</a></div>
+        <div class="studio-library-links"><a href="#quizzes">Quizzes</a><a href="#revision-library">Revision library</a></div>
       </div>
       <div class="studio-paths">
-        <a class="studio-card" href="english-reading-lab.html"><span class="studio-tile blue" aria-hidden="true">¶</span><h3>Reading Lab</h3><p>Practise inference, close reading and picking out evidence.</p></a>
+        <a class="studio-card" href="#reading-lab"><span class="studio-tile blue" aria-hidden="true">¶</span><h3>Reading Lab</h3><p>Practise inference, close reading and picking out evidence.</p></a>
         <a class="studio-card" href="#practice"><span class="studio-tile purple" aria-hidden="true">✎</span><h3>Practice Desk</h3><p>Write timed responses and review them against the criteria.</p></a>
         <a class="studio-card" href="#workshop"><span class="studio-tile green" aria-hidden="true">◇</span><h3>Skills Map</h3><p>Try a skill and compare your response with worked examples.</p></a>
         <a class="studio-card" href="#revision-library"><span class="studio-tile amber" aria-hidden="true">▤</span><h3>Revision guides</h3><p>Review summary, writer’s effects, source evaluation and composition.</p></a>
@@ -91,7 +91,8 @@
       <a class="button" href="english-competitions.html">View English competitions</a>
     </section>
   </section>
-  <section class="section" id="course-guide" aria-labelledby="course"><p class="eyebrow">Course guide</p><h2 id="course">Know your papers</h2>
+  <section class="section" id="course-guide" aria-labelledby="course">
+    <div class="tool-heading"><p class="eyebrow">Course guide</p><h2 id="course">Know your papers</h2></div>
     <div class="papers">
       <article><p class="eyebrow">Paper 1 · 2 hours · 80 marks</p><h3>Reading</h3><ol><li>Comprehension · 20</li><li>Summary and attitude · 20</li><li>Short answers and language analysis · 20</li><li>Extended response to reading · 20</li></ol></article>
       <article><p class="eyebrow">Paper 2 · 2 hours · 80 marks</p><h3>Directed Writing &amp; Composition</h3><ol><li>Directed Writing · 40</li><li>Composition · 40</li></ol><p>Choose one of two descriptive or two narrative titles for composition.</p></article>
@@ -161,17 +162,59 @@
       <section class="panel" id="map-compare" hidden><h3 tabindex="-1">Compare worked examples</h3><p id="map-your-draft"></p><div class="skills" id="workshop-versions"></div><a id="workshop-practice" href="#practice">Try the related timed task</a></section>
     </div>
   </section>
-  <section class="section" id="technique-quiz" aria-labelledby="quiz-title">
-    <h2 id="quiz-title">0500 technique quizzes</h2>
-    <p>Choose a skill, answer the questions and check the reasons behind each answer.</p>
-    <div class="actions"><label for="quiz-topic">Quiz topic</label><select id="quiz-topic"></select></div>
-    <form id="technique-form" class="panel">
-      <div id="technique-questions"></div>
-      <div class="actions"><button class="button" type="submit">Check answers</button><button type="reset">Try again</button><a id="quiz-to-practice" href="#practice">Try a related written task</a></div>
-      <p id="quiz-score" role="status"></p>
-    </form>
+  <section class="section" id="quizzes" aria-labelledby="quiz-hub-title">
+    <div class="tool-heading"><h2 id="quiz-hub-title">Quizzes</h2><p>Choose a technique set or practise one question at a time in the MCQ bank.</p></div>
+    <nav class="quiz-paths" aria-label="Quiz pathways">
+      <a class="panel" href="#technique-quiz"><strong>Technique quizzes</strong><span>800 questions per topic, with feedback in short sets.</span></a>
+      <a class="panel" href="#mcq-bank"><strong>MCQ bank</strong><span>Work through original passages one question at a time.</span></a>
+    </nav>
+    <section class="quiz-path" id="technique-quiz" hidden aria-labelledby="quiz-title">
+      <h3 id="quiz-title" tabindex="-1">Technique quizzes</h3>
+      <p>Choose a skill, answer the questions and check the reasons behind each answer.</p>
+      <div class="actions"><label for="quiz-topic">Quiz topic</label><select id="quiz-topic"></select></div>
+      <div class="quiz-controls actions">
+        <button id="technique-prev" type="button">Previous set</button>
+        <label for="technique-set">Set</label><select id="technique-set"></select>
+        <button id="technique-next" type="button">Next set</button>
+      </div>
+      <p id="technique-position" role="status"></p>
+      <div id="technique-passage" class="source" hidden></div>
+      <form id="technique-form" class="panel">
+        <div id="technique-questions"></div>
+        <div class="actions"><button class="button" type="submit">Check answers</button><button type="reset">Try again</button><a id="quiz-to-practice" href="#practice">Try a related written task</a></div>
+        <p id="quiz-score" role="status"></p>
+      </form>
+    </section>
+    <section class="quiz-path" id="mcq-bank" aria-labelledby="mcq-title" hidden>
+      <h3 id="mcq-title" tabindex="-1">MCQ bank</h3>
+      <div class="actions">
+        <label>Section <select id="mcq-section"></select></label>
+        <form id="mcq-jump" class="actions">
+          <label>Question number <input id="mcq-question-number" type="number" min="1" value="1" required></label>
+          <button type="submit">Go</button>
+        </form>
+      </div>
+      <p id="mcq-position" role="status"></p>
+      <div class="panel">
+        <h4 id="mcq-passage-title"></h4>
+        <p id="mcq-passage"></p>
+        <form id="mcq-quiz">
+          <fieldset>
+            <legend id="mcq-prompt"></legend>
+            <div id="mcq-choices"></div>
+          </fieldset>
+          <div class="actions">
+            <button id="mcq-check" type="submit">Check answer</button>
+            <button id="mcq-previous" type="button">Previous question</button>
+            <button id="mcq-next" type="button">Next question</button>
+          </div>
+          <p id="mcq-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
   </section>
-  <section class="section" id="revision-library" aria-labelledby="skills-title"><p class="eyebrow">Revision library</p><h2 id="skills-title">Common marking priorities</h2>
+  <section class="section" id="revision-library" aria-labelledby="skills-title">
+    <div class="tool-heading"><p class="eyebrow">Revision library</p><h2 id="skills-title">Common marking priorities</h2></div>
     <div class="skills">
       <article id="topic-1"><h3>Inference</h3><p>Use a detail as evidence and explain the conclusion it supports. Repeatedly checking a message before sending it can suggest concern about how it will be received.</p><p>“Lina reread the message three times before pressing send.” What might this suggest about Lina?</p><details><summary>Reveal example answer</summary><p>Lina may be nervous about how the message will be received. Reading it three times implies she wants to avoid a mistake.</p></details></article>
       <article id="topic-2"><h3>Writer’s effects</h3><p>Explain what a precise choice means in context, then what it suggests. In “the wind clawed at the shutters”, “clawed” evokes an animal trying to break in.</p><p>What effect does “the wind clawed at the shutters” create?</p><details><summary>Reveal example answer</summary><p>“Clawed” makes the wind seem like an animal attacking the shutters, making the scene threatening.</p></details></article>
@@ -182,17 +225,70 @@
     </div>
   </section>
   <section class="section" id="syllabus-checklist" aria-labelledby="checklist-title">
-    <p class="eyebrow">2027–2029 syllabus</p><h2 id="checklist-title">Confidence checklist</h2>
-    <p>Record the objectives you feel ready to apply. Use a practice task to check your confidence.</p>
+    <div class="tool-heading"><p class="eyebrow">2027–2029 syllabus</p><h2 id="checklist-title">Confidence checklist</h2>
+    <p>Record the objectives you feel ready to apply. Use a practice task to check your confidence.</p></div>
     <div id="objectives" class="panel"></div>
+  </section>
+  <section class="section" id="reading-lab" aria-labelledby="lab-title">
+    <div class="tool-heading reader-heading">
+      <h2 id="lab-title">Reading Lab</h2>
+      <p>Highlight a phrase to copy it into your note, or choose a paragraph and type the phrase yourself.</p>
+    </div>
+    <div class="workspace reading-workspace">
+      <article class="panel reading-pane"><label for="lab-passage">Original reading passage</label><div class="actions"><select id="lab-passage"></select><button id="lab-new-question" type="button">New question</button></div><ol class="source" id="lab-text"></ol><div id="lab-questions" hidden></div></article>
+      <article class="panel annotation-pane">
+        <h2>Add an annotation</h2>
+        <form id="annotation-form">
+          <label for="annotation-paragraph">Paragraph</label><select id="annotation-paragraph"></select>
+          <label for="annotation-quote">Exact phrase</label><input id="annotation-quote" required maxlength="200">
+          <label for="annotation-note">What does it suggest?</label><textarea id="annotation-note" required rows="3" maxlength="600"></textarea>
+          <div class="actions"><button class="button">Save annotation</button><button id="lab-clear" type="button">Clear writing</button><button type="button" id="annotation-cancel" hidden>Cancel edit</button></div>
+        </form>
+        <p id="annotation-status" role="status"></p><ul id="annotations" class="records annotation-cards" aria-label="Saved annotations"></ul>
+      </article>
+    </div>
+  </section>
+  <section class="section" id="notebook" aria-labelledby="notebook-title">
+    <div class="tool-heading journal-heading">
+      <h2 id="notebook-title">Mistake Notebook</h2>
+      <p>Save an excerpt and the change you want to make. Mark a note resolved after practising the revision.</p>
+    </div>
+    <details id="notebook-exercises" hidden>
+      <summary>Practice questions</summary>
+      <p>Choose an excerpt to revise, then compare your response with an example.</p>
+      <label for="notebook-question">Question</label><select id="notebook-question"></select> <button id="notebook-new-question" type="button">New question</button>
+      <p class="source" id="notebook-question-source" hidden></p>
+      <blockquote id="notebook-example-excerpt" class="source"></blockquote>
+      <p id="notebook-question-text"></p>
+      <button id="notebook-use-excerpt" type="button">Use excerpt in notebook</button>
+      <details id="notebook-example"><summary>Show example revision</summary><p id="notebook-example-text"></p></details>
+    </details>
+    <div class="workspace journal-workspace">
+      <form class="panel" id="notebook-form">
+        <h2>Add a note</h2>
+        <label for="mistake-skill">Skill</label><select id="mistake-skill"></select>
+        <label for="mistake-excerpt">Original excerpt</label><textarea id="mistake-excerpt" required maxlength="600" rows="2"></textarea>
+        <label for="mistake-next">What will you change?</label><textarea id="mistake-next" required maxlength="600" rows="2"></textarea>
+        <div class="actions"><button class="button">Save mistake</button><button id="notebook-clear" type="button">Clear writing</button></div><p id="notebook-status" role="status"></p>
+      </form>
+      <section class="journal-entries" aria-labelledby="journal-entries-title">
+        <h2 id="journal-entries-title">Saved notes</h2>
+        <div class="journal-filter">
+          <label for="notebook-filter">Show</label>
+          <select id="notebook-filter"><option value="all">All notes</option><option value="open">To revise</option><option value="resolved">Resolved</option></select>
+        </div>
+        <p id="notebook-count" role="status"></p>
+        <ul id="mistakes" class="records journal-cards"></ul>
+      </section>
+    </div>
   </section>
 </main>
 <footer class="wrap studio-footer" data-exam-help>
   <div><strong>English Studio</strong><p>Cambridge IGCSE First Language English · 0500</p></div>
   <nav aria-label="English Studio footer navigation">
     <a href="#reading-room">Studio home</a><a href="#practice">Practice Desk</a>
-    <a href="#technique-quiz">Technique quizzes</a><a href="#workshop">Skills Map</a>
-    <a href="english-reading-lab.html">Reading Lab</a><a href="english-mistake-notebook.html">Mistake Notebook</a>
+    <a href="#quizzes">Quizzes</a><a href="#workshop">Skills Map</a>
+    <a href="#reading-lab">Reading Lab</a><a href="#notebook">Mistake Notebook</a>
     <a href="#course-guide">Exam guide</a><a href="#revision-library">Revision library</a>
     <a href="#syllabus-checklist">Syllabus checklist</a>
     <a href="../index.html">Return to Fresh</a><a href="english-literature.html">Literature in English</a>

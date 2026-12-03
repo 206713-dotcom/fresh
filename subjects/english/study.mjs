@@ -1,9 +1,10 @@
 import { groupedQuestions, setupClearWriting, setupNewQuestion } from './question-controls.mjs?v=question-bank';
 import { countWords, papers, rubricVersion, tasks } from './practice.mjs?v=section-bank';
-import { setupLearningTools, updateMetrics } from './learning.mjs?v=studio-light';
+import { setupLearningTools, setupNotebook, setupReadingLab, updateMetrics } from './learning.mjs?v=integrated-tools';
 import { read, write as writeStorage } from './storage.mjs';
 import { setupWorkshop } from './workshop.mjs?v=question-bank';
-import { setupTechniqueQuiz } from './technique-quiz.mjs?v=technique1';
+import { setupTechniqueQuiz } from './technique-quiz.mjs?v=800';
+import { wireSectionQuiz } from './section-quiz.mjs?v=integrated';
 import { readAttempt, timeRemaining } from './exam.mjs';
 
 const get = id => document.getElementById(id);
@@ -22,16 +23,6 @@ let attempt;
 
 function write(key, value, messageTarget = storage) {
   writeStorage(key, value, messageTarget);
-}
-
-const legacyToolPages = {
-  '#reading-lab': 'english-reading-lab.html',
-  '#notebook': 'english-mistake-notebook.html',
-};
-
-function redirectLegacyTool() {
-  const page = legacyToolPages[location.hash];
-  if (page && !examActive()) location.replace(page + location.search);
 }
 
 groupedQuestions(select, tasks, exercise => [
@@ -120,8 +111,6 @@ function focusDeskEditor() {
 
 function showTask() {
   task = tasks.find(item => item.id === select.value) ?? tasks[0];
-  const notebookQuery = new URLSearchParams({ task:task.id });
-  for (const link of document.querySelectorAll('[data-studio-notebook]')) link.search = notebookQuery;
   get('task-title').textContent = task.title;
   get('task-meta').textContent = (task.paper === 'p1' ? 'Paper 1' : 'Paper 2') + ' · Question ' + task.number + ' · ' + task.marks + ' practice marks';
   get('prompt').textContent = task.prompt;
@@ -424,13 +413,16 @@ function showAttemptList() {
 }
 
 attempt = readAttempt(read('active-attempt'), tasks);
-redirectLegacyTool();
-const initialTask = attempt?.task ?? new URLSearchParams(location.search).get('task');
+const query = new URLSearchParams(location.search);
+const initialTask = attempt?.task ?? query.get('task') ?? (location.hash === '#notebook' ? read('last-practice') : null);
 if (tasks.some(item => item.id === initialTask)) select.value = initialTask;
 showTask();
 setupLearningTools({ read, write });
 setupWorkshop(read, write);
 setupTechniqueQuiz({read,write});
+wireSectionQuiz(get('mcq-bank'),'language',query.get('section'),'mcq-');
+setupReadingLab(read, write);
+setupNotebook(read, write, () => task.id);
 
 function showStudioView() {
   const main = get('main');
@@ -440,6 +432,14 @@ function showStudioView() {
   const active = examActive() ? get('practice') : requested ?? get('reading-room');
 
   for (const panel of panels) panel.hidden = panel !== active;
+  for (const id of ['technique-quiz','mcq-bank']) {
+    const pathway = get(id);
+    const selected = active.id === 'quizzes' && pathway.contains(target);
+    pathway.hidden = !selected;
+    const link = document.querySelector('.quiz-paths a[href="#' + id + '"]');
+    if (selected) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
   for (const link of document.querySelectorAll('.studio-header-nav a')) {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -447,10 +447,29 @@ function showStudioView() {
   return active.contains(target) ? target : null;
 }
 
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey ||
+      event.ctrlKey || event.shiftKey || event.altKey) return;
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash !== '#practice') return;
+  const requested = url.searchParams.get('task');
+  if (!tasks.some(item => item.id === requested)) return;
+  event.preventDefault();
+  if (attempt) return;
+  select.value = requested;
+  select.dispatchEvent(new Event('change'));
+  history.replaceState(null, '', url.pathname + url.search + location.hash);
+  if (location.hash !== url.hash) location.hash = url.hash;
+  else showStudioView();
+});
+
 window.addEventListener('hashchange', () => {
-  redirectLegacyTool();
   const target = showStudioView();
-  if (target && !target.matches('main > section')) target.scrollIntoView();
+  if (target && !target.matches('main > section')) {
+    target.scrollIntoView();
+    if (target.matches('.quiz-path')) target.querySelector('h3').focus({preventScroll:true});
+  }
   else window.scrollTo(0, 0);
 });
 const initialTarget = showStudioView();
