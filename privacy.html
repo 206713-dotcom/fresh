@@ -65,7 +65,7 @@
           <li><a href="#ai">AI on your device</a></li>
           <li><a href="#ai-notice">Business AI notice</a></li>
           <li><a href="#voices">Films and voices</a></li>
-          <li><a href="#pyquest">PyQuest sign-in</a></li>
+          <li><a href="#pyquest">PyQuest</a></li>
           <li><a href="#homework">Quilio homework</a></li>
           <li><a href="#services">Hosting and services</a></li>
           <li><a href="#controls">Delete your data</a></li>
@@ -131,25 +131,23 @@
         </section>
 
         <section aria-labelledby="pyquest">
-          <h2 id="pyquest">PyQuest’s sign-in features</h2>
-          <p>PyQuest, the Python course, contains code written by teammates for optional school accounts using Google Firebase. That code covers cloud progress, a leaderboard, a help desk and friends with chat. On Fresh, these features are switched off:</p>
+          <h2 id="pyquest">PyQuest has no accounts</h2>
+          <p>PyQuest, the Python course, has no sign-in, no names, no leaderboard and no chat. The code for school accounts was removed from Fresh.</p>
           <ul class="privacy-list privacy-checks">
-            <li>No Firebase project is set up, so there is no sign-in and nothing is sent to Firebase.</li>
             <li>PyQuest starts a local profile in your browser with no name. Your progress, code drafts and game data stay in this browser.</li>
             <li>The page’s security settings only let it connect to this website.</li>
             <li>The Code Lab runs your Python in your browser, with a copy of Pyodide served from this website.</li>
           </ul>
-          <p>If these features are ever switched on, this notice will be updated first. The code is written for a school edition where students sign in with a student ID and password. In that edition, Google Firebase would store PyQuest progress, including code drafts, and any help requests or friend messages. The leaderboard would be opt-in: you join it yourself. It would show only the nickname you choose, your XP, lessons and quests completed, and XP this week, and no student IDs, emails or drafts.</p>
         </section>
 
         <section aria-labelledby="homework">
           <h2 id="homework">Quilio homework</h2>
-          <p>Teachers can set Quilio Chemistry homework without an account. The homework link itself carries the homework: the title, class, due date, the questions and the name the teacher chose to show.</p>
+          <p>Teachers can set Quilio Chemistry homework without an account. The homework link itself carries the homework: the title, class, due date and the questions. It holds no names.</p>
           <ul class="privacy-list privacy-checks">
             <li>Students don’t sign in or type their name. Each student sees the questions in a random order.</li>
             <li>Answers are saved only in the student’s browser.</li>
             <li>Students hand in a screenshot of their report through the school’s usual channel, such as Google Classroom.</li>
-            <li>Quilio has no server or database. A teacher’s list of homework is kept in the teacher’s own browser.</li>
+            <li>Quilio has no server or database, and no hand-in code is left on the site. A teacher’s list of homework is kept in the teacher’s own browser.</li>
             <li>During homework the Chemistry Tutor, which is now part of Freshly, follows the teacher’s choice: it is off, or it gives hints only. It is always off during the Level Test.</li>
           </ul>
         </section>
@@ -193,7 +191,7 @@
           <h2 id="questions">Contact us</h2>
           <p>The Fresh team can only be contacted through Google Forms: 17 in all, one for each subject and one general form. You can find them all on the <a href="contacts.html#subjects">contact page</a>.</p>
           <ul class="privacy-list privacy-checks">
-            <li>Each form asks for the topic, which page, and your message.</li>
+            <li>Each form asks for the topic, which page, and your message. Please don’t enter your name or email.</li>
             <li>Adding your email is optional. Only add it if you want a reply.</li>
             <li>Google processes form responses under the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
             <li>Responses go to the Fresh team’s Google account. We use them only to fix mistakes and to reply to you.</li>
@@ -236,12 +234,12 @@
           <tr role="row"><th scope="row" role="rowheader">Cache Storage</th><td role="cell">Service workers in MathQuest, Vertex Maths and Business Studies cache their own files. AI models are cached under <code>fresh-ai-models-v1</code> (the shared Site AI used by Freshly and Quilio Chemistry; older copies in <code>freshly-model-v1</code> or <code>quilio-local-tutor-v3</code> are moved or offered for removal), <code>ecbiz-economics-qwen-v1</code> and <code>ecbiz-business-qwen3-gguf-v1</code>; Freshly’s subject packs are in <code>freshly-packs-v1</code> and its site index in <code>freshly-index-v1</code>; plus the default caches of Transformers.js, WebLLM and wllama.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">AI marking</th><td role="cell">Inference runs in the browser (wllama/WebAssembly, WebLLM/WebGPU or Transformers.js). Network requests fetch only model weights, runtimes and templates from Hugging Face, jsDelivr and raw.githubusercontent.com. Answers and diagrams are passed only to the page, a same-origin worker or a same-origin frame. Business Studies may start its ~640 MB download in the background on capable desktops. Economics revision marking downloads its model when Mark is pressed.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Business AI notice</th><td role="cell">Counts of pasted versus typed characters and the typing rate are held in a <code>WeakMap</code> in page memory for the current visit only. The note is display-only and never affects the score.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">PyQuest and Firebase</th><td role="cell">The Firebase modules (auth, cloud progress, leaderboard, help desk, social) are inactive. <code>firebase-config.js</code> is empty, the local edition is forced on, and the page CSP is <code>connect-src 'self'</code>. The optional remote AI hint endpoints are disabled in the same way.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Quilio homework</th><td role="cell">Homework is encoded in the link. Students give no name and hand in a screenshot through the school’s own LMS. The optional Google Apps Script results hand-in is not configured (<code>QUILIO_SYNC</code> is empty), so Quilio makes no network requests for homework.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">PyQuest</th><td role="cell">No account, Firebase or remote AI code is shipped. PyQuest runs only as a nameless local profile, and the page CSP is <code>connect-src 'self'</code>.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Quilio homework</th><td role="cell">Homework is encoded in the link. Students give no name and hand in a screenshot through the school’s own LMS. There is no results server or hand-in code, so Quilio makes no network requests for homework.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Third parties</th><td role="cell">GitHub Pages (hosting). Google Fonts (Business Studies, Literature Study Desk, Since 1958). Google-hosted ambient sounds (an optional Business feature). Wikimedia Commons (one History image). Hugging Face, jsDelivr and GitHub (AI files on use). Google Forms (contact). No analytics, advertising or tracking scripts.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Cookies</th><td role="cell">Fresh sets no cookies. An older Business Studies build only reads and deletes legacy <code>ecbiz_*</code> cookies, moving them into <code>localStorage</code>.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Speech</th><td role="cell">Recorded narration is served from the site. Other narration uses <code>speechSynthesis</code>. Where a page prefers an online or “Natural” voice, the browser vendor may process the lesson text. Student answers are not spoken to a remote service.</td></tr>
-          <tr role="row"><th scope="row" role="rowheader">Contact</th><td role="cell">Contact is by Google Forms only: one per subject plus a general form. The fields are topic, page, message and an optional email for replies. Responses go to the Fresh team’s Google account and are used only to fix mistakes and reply.</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Contact</th><td role="cell">Contact is by Google Forms only: one per subject plus a general form. The fields are topic, page and message. Please don’t enter your name or email. Responses go to the Fresh team’s Google account and are used only to fix mistakes.</td></tr>
           <tr role="row"><th scope="row" role="rowheader">Retention and removal</th><td role="cell">Data stays in the browser until the student or school IT clears site data, or uses a subject’s reset button. Exported files, form responses and provider logs follow their own arrangements.</td></tr>
         </tbody>
       </table>

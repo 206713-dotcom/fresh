@@ -2,7 +2,8 @@
 // One small "Game" button, bottom-right above GIS Points. Nothing else loads until it is pressed, so pages stay light.
 // Opening it loads the subject's pack (class/<subject>.js) and shows, in its own shadow root, the games:
 //   Raid (boss battle with upgrades), Blitz (60-second speed round), Tower (survival climb),
-//   True or False (snap judgement), Memory (pairs) and Puzzles (sort / order / match).
+//   True or False (snap judgement), Memory (pairs) and Puzzles (sort / order / match),
+//   plus a Questions tab where the teacher sees every question, edits, picks or draws a random set.
 // Privacy: no names, no accounts, no server. Only a best score per game is kept in this browser.
 // Add to a page with:  <script src="(path to the Fresh root)/fresh-class.js" data-subject="<id>" defer></script>
 (() => {
@@ -96,6 +97,7 @@
             <button role="tab" data-tab="tf">True or False</button>
             <button role="tab" data-tab="memory">Memory</button>
             <button role="tab" data-tab="activity">Puzzles</button>
+            <button role="tab" data-tab="bank">Questions</button>
           </nav>
           <div class="win">
             <button class="icon" data-act="full" aria-label="Full screen" title="Full screen">⛶</button>
@@ -109,6 +111,7 @@
           <div class="pane" data-pane="tf"></div>
           <div class="pane" data-pane="memory"></div>
           <div class="pane" data-pane="activity"></div>
+          <div class="pane" data-pane="bank"></div>
         </main>
       </section>`;
     document.body.append(host);
@@ -121,7 +124,7 @@
     });
     ui.dialog.addEventListener('keydown', onKey);
     lockScroll(true);
-    renderRaidSetup(); renderActivity(0); for (const id in GAMES) intro(id);
+    renderRaidSetup(); renderActivity(0); for (const id in GAMES) intro(id); renderBank(); wireBank();
     show('raid');
     ui.dialog.focus();
   }
@@ -175,7 +178,7 @@
           <label><select name="time"><option value="20">20 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="0">No timer</option></select></label>
         </fieldset>
         <fieldset><legend>Topic</legend>
-          <label><select name="topic"><option value="">All topics</option>${[...new Set(pack.questions.map((q) => q.t))].map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>
+          <label><select name="topic">${topicOptions(activeQ())}</select></label>
         </fieldset>
         <button class="primary big" type="submit">Start the raid ▶</button>
       </form></div>`;
@@ -189,7 +192,7 @@
 
   const TEAM = [['Red', '#ff6b6b'], ['Blue', '#5aa9ff'], ['Gold', '#ffc94a'], ['Green', '#59d98e']];
   function startRaid(o) {
-    const pool = pack.questions.filter((q) => !o.topic || q.t === o.topic);
+    let pool = byTopic(activeQ(), o.topic); if (pool.length < 4) pool = activeQ();
     game = {
       o, pool, deck: shuffle(pool), boss: 0, hp: 0, max: 0, hearts: 5, streak: 0, coins: 0, dealt: 0, turn: 0,
       teams: o.teams ? TEAM.slice(0, o.teams).map(([n, c]) => ({ n, c, dmg: 0 })) : null,
@@ -649,8 +652,7 @@
   };
   let mini = null;   // the game running now: { id, iv, btns, pick, tf }
   function stopMini() { if (mini) { clearInterval(mini.iv); mini = null; } }
-  const topics = () => [...new Set(pack.questions.map((q) => q.t))];
-  const poolFor = (topic) => { const a = pack.questions.filter((q) => !topic || q.t === topic); return a.length >= 4 ? a : pack.questions; };
+  const poolFor = (topic) => { const a = byTopic(activeQ(), topic); return a.length >= 4 ? a : activeQ(); };
   const deal = (m) => { if (!m.deck.length) m.deck = shuffle(m.pool); return m.deck.pop(); };
 
   function intro(id) {
@@ -658,7 +660,7 @@
     const G = GAMES[id], p = pane(id), best = store.get(pack.id + ':' + id, null);
     p.innerHTML = `<div class="mg"><div class="mg-card"><span class="glyph big-glyph" aria-hidden="true">${esc(pack.theme.glyph)}</span>
       <p class="kicker">${G.kicker}</p><h2>${G.name}</h2><p>${G.blurb}</p>
-      ${id === 'memory' ? '' : `<label>Topic <select><option value="">All topics</option>${topics().map((t) => `<option>${esc(t)}</option>`).join('')}</select></label>`}
+      ${id === 'memory' ? '' : `<label>Topic <select>${topicOptions(activeQ())}</select></label>`}
       ${best != null ? `<p class="muted">Best on this device: ${best} ${G.unit}.</p>` : ''}
       <div class="row"><button class="primary big" data-go>Start ▶</button></div></div></div>`;
     p.querySelector('[data-go]').addEventListener('click', () => ({ blitz, tower, tf, memory })[id](p.querySelector('select')?.value || ''));
@@ -779,11 +781,12 @@
     const out = [], used = new Set();
     const add = (a, b) => { const ka = a.toLowerCase(), kb = b.toLowerCase(); if (used.has(ka) || used.has(kb)) return; used.add(ka); used.add(kb); out.push([a, b]); };
     for (const x of pack.activities || []) if (x.type === 'match') for (const [a, b] of x.items) add(a, b);
-    for (const q of pack.questions) if (q.q.length <= 90 && q.a.length <= 45) add(q.q, q.a);
+    for (const q of activeQ()) if (q.q.length <= 90 && q.a.length <= 45) add(q.q, q.a);
     return out;
   }
   function memory() {
-    const N = 6, pairs = shuffle(pairPool()).slice(0, N);
+    const pool = pairPool(), N = Math.min(6, pool.length), pairs = shuffle(pool).slice(0, N);
+    if (N < 3) { pane('memory').querySelector('.mg-card p:last-of-type').textContent = 'Not enough short questions in play for Memory. Put more back in the Questions tab.'; return; }
     const cards = shuffle(pairs.flatMap(([a, b], i) => [{ i, txt: a, side: 0 }, { i, txt: b, side: 1 }]));
     const { p, stats: [sP, sF, sT], bar } = setup('memory', ['Pairs', 'Flips', 'Time']);
     bar.parentElement.hidden = true; p.querySelector('.mg-main').hidden = true;
@@ -807,6 +810,110 @@
     });
     sP.textContent = '0 / ' + N;
     m.iv = setInterval(() => { sT.textContent = Math.floor((now() - m.t0) / 1000) + 's'; }, 500);
+  }
+
+  // ---------- Question bank: the teacher sees every question, edits, picks or draws a random set ----------
+  // Saved in this browser only (localStorage), never sent anywhere. Holds question text only, no people.
+  //   off: keys of questions taken out of play; edit: { key: changed question }; add: teacher-written questions.
+  const MIX = '__mix';   // topic-menu value for "Common mix-ups" (questions with mix: 1)
+  const bankKey = () => pack.id + ':bank';
+  const loadBank = () => { const b = store.get(bankKey(), {}); return { off: b.off || [], edit: b.edit || {}, add: b.add || [] }; };
+  function allQ() {
+    const b = loadBank();
+    return [...pack.questions.map((q) => ({ ...q, ...(b.edit['o:' + q.q] || {}), key: 'o:' + q.q, own: false })),
+      ...b.add.map((q) => ({ ...q, own: true }))];
+  }
+  function activeQ() {   // what the games use; never fewer than 4
+    const off = new Set(loadBank().off), a = allQ().filter((q) => !off.has(q.key));
+    return a.length >= 4 ? a : allQ();
+  }
+  const byTopic = (list, topic) => list.filter((q) => !topic || (topic === MIX ? q.mix : q.t === topic));
+  const topicOptions = (list) => `<option value="">All topics</option>${list.some((q) => q.mix) ? `<option value="${MIX}">Common mix-ups</option>` : ''}${[...new Set(list.map((q) => q.t))].map((t) => `<option>${esc(t)}</option>`).join('')}`;
+  function refreshGames() {
+    if (!game || game.state === 'preview') renderRaidSetup();
+    for (const id in GAMES) if (mini?.id !== id) intro(id);
+  }
+
+  let bf = { topic: '', find: '', show: 'all', answers: true, open: null };
+  function renderBank() {
+    const p = pane('bank'), b = loadBank(), off = new Set(b.off), all = allQ();
+    const inPlay = all.filter((q) => !off.has(q.key)).length;
+    const list = byTopic(all, bf.topic).filter((q) => (bf.show === 'all' || (bf.show === 'on') === !off.has(q.key)) && (!bf.find || (q.q + ' ' + q.a).toLowerCase().includes(bf.find.toLowerCase())));
+    const form = (q) => `<form class="qedit" data-key="${esc(q.key || '')}">
+        <label>Topic <input name="t" value="${esc(q.t || '')}" maxlength="40" required></label>
+        <label>Question <textarea name="q" rows="2" maxlength="300" required>${esc(q.q || '')}</textarea></label>
+        <label>Right answer <input name="a" value="${esc(q.a || '')}" maxlength="140" required></label>
+        ${[0, 1, 2].map((i) => `<label>Wrong answer ${i + 1} <input name="w${i}" value="${esc(q.w?.[i] || '')}" maxlength="140" required></label>`).join('')}
+        <label>Why (shown after answering) <textarea name="why" rows="2" maxlength="400">${esc(q.why || '')}</textarea></label>
+        <p class="err" role="alert"></p>
+        <div class="row"><button class="primary" type="submit">Save</button><button class="ghost" type="button" data-b="cancel">Cancel</button>
+          ${q.own ? '<button class="ghost" type="button" data-b="del">Delete question</button>' : ''}${!q.own && b.edit[q.key] ? '<button class="ghost" type="button" data-b="undo">Undo my changes</button>' : ''}</div></form>`;
+    p.innerHTML = `<div class="bank">
+      <p class="kicker">Question bank · for the teacher</p>
+      <h2>${inPlay} of ${all.length} questions in play</h2>
+      <p class="muted">Every game uses only the ticked questions. Changes are saved in this browser only and are never sent anywhere.</p>
+      <div class="row">
+        <label class="inline">Random set of <select data-n>${[10, 15, 20, 30].map((n) => `<option>${n}</option>`).join('')}</select></label><button class="primary" data-b="rand">Draw a random set</button>
+        <button class="ghost" data-b="mix">Only common mix-ups</button><button class="ghost" data-b="all">Use all</button>
+        <button class="ghost" data-b="add">+ Add a question</button><button class="ghost" data-b="reset">Reset to original</button>
+      </div>
+      <div class="row filters">
+        <label class="inline">Topic <select data-f="topic">${topicOptions(all)}</select></label>
+        <label class="inline">Show <select data-f="show"><option value="all">All</option><option value="on">In play</option><option value="off">Taken out</option></select></label>
+        <input type="search" data-f="find" placeholder="Search questions" value="${esc(bf.find)}">
+        <label class="inline"><input type="checkbox" data-f="answers" ${bf.answers ? 'checked' : ''}> Show answers</label>
+        <span class="muted">${list.length} shown</span>
+      </div>
+      ${bf.open === '+new' ? form({ t: bf.topic && bf.topic !== MIX ? bf.topic : '', w: [] }) : ''}
+      <ol class="qlist">${list.map((q) => `<li class="${off.has(q.key) ? 'out' : ''}">
+        <label class="tick"><input type="checkbox" data-k="${esc(q.key)}" ${off.has(q.key) ? '' : 'checked'} aria-label="In play"></label>
+        <div><p class="who">${esc(q.t)}${q.mix ? ' <span class="tag">mix-up</span>' : ''}${q.own ? ' <span class="tag">yours</span>' : ''}${!q.own && b.edit[q.key] ? ' <span class="tag">edited</span>' : ''}</p>
+          <p class="qq">${esc(q.q)}</p>
+          ${bf.answers ? `<p class="ans">✓ ${esc(q.a)}</p><p class="wr">✗ ${q.w.map(esc).join(' · ✗ ')}</p>${q.why ? `<p class="why">${esc(q.why)}</p>` : ''}` : ''}
+          ${bf.open === q.key ? form(q) : `<button class="ghost small" data-edit="${esc(q.key)}">Edit</button>`}</div></li>`).join('')}</ol></div>`;
+    p.querySelector('[data-f="topic"]').value = bf.topic; p.querySelector('[data-f="show"]').value = bf.show;
+  }
+  function saveBank(b) { store.set(bankKey(), b); renderBank(); refreshGames(); }
+  function wireBank() {
+    const p = pane('bank');
+    p.addEventListener('change', (e) => {
+      const k = e.target.dataset.k, f = e.target.dataset.f;
+      if (k) { const b = loadBank(); b.off = e.target.checked ? b.off.filter((x) => x !== k) : [...b.off, k]; return saveBank(b); }
+      if (f && f !== 'find') { bf[f] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; renderBank(); }
+    });
+    p.addEventListener('input', (e) => {
+      if (e.target.dataset.f !== 'find') return;
+      bf.find = e.target.value; renderBank();
+      const s = p.querySelector('[data-f="find"]'); s.focus(); s.setSelectionRange(s.value.length, s.value.length);
+    });
+    p.addEventListener('click', (e) => {
+      const ed = e.target.closest('[data-edit]'); if (ed) { bf.open = ed.dataset.edit; return renderBank(); }
+      const act = e.target.closest('[data-b]')?.dataset.b; if (!act) return;
+      const b = loadBank(), all = allQ(), keys = all.map((q) => q.key);
+      if (act === 'rand') { const n = +p.querySelector('[data-n]').value, pool = byTopic(all, bf.topic === MIX ? MIX : bf.topic); const keep = new Set(shuffle(pool).slice(0, n).map((q) => q.key)); b.off = keys.filter((k) => !keep.has(k)); bf.show = 'on'; }
+      else if (act === 'mix') b.off = all.filter((q) => !q.mix).map((q) => q.key);
+      else if (act === 'all') b.off = [];
+      else if (act === 'add') { bf.open = '+new'; return renderBank(); }
+      else if (act === 'reset') { if (!confirm('Put back every original question and delete your own questions and edits?')) return; bf.open = null; return saveBank({ off: [], edit: {}, add: [] }); }
+      else if (act === 'cancel') { bf.open = null; return renderBank(); }
+      else if (act === 'del') { const k = e.target.closest('form').dataset.key; b.add = b.add.filter((q) => q.key !== k); b.off = b.off.filter((x) => x !== k); bf.open = null; }
+      else if (act === 'undo') { delete b.edit[e.target.closest('form').dataset.key]; bf.open = null; }
+      saveBank(b);
+    });
+    p.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target, v = (n) => f.elements[n].value.trim();
+      const q = { t: v('t'), q: v('q'), a: v('a'), w: [v('w0'), v('w1'), v('w2')], why: v('why') };
+      const opts = [q.a, ...q.w].map((s) => s.toLowerCase());
+      const err = !q.t || !q.q || opts.some((s) => !s) ? 'Fill in the topic, question, right answer and all three wrong answers.'
+        : new Set(opts).size < 4 ? 'All four answers must be different.' : '';
+      if (err) { f.querySelector('.err').textContent = err; return; }
+      const b = loadBank(), key = f.dataset.key;
+      if (!key) b.add.push({ ...q, key: 'n:' + Date.now().toString(36) });
+      else if (key.startsWith('n:')) b.add = b.add.map((x) => (x.key === key ? { ...q, key } : x));
+      else { const o = pack.questions.find((x) => 'o:' + x.q === key); b.edit[key] = { t: q.t, q: q.q, a: q.a, w: q.w, why: q.why, mix: o?.mix }; }
+      bf.open = null; saveBank(b);
+    });
   }
 
   // ---------- styles ----------
@@ -950,6 +1057,20 @@
     .mcard.up{background:rgba(255,255,255,.1)} .mcard.s1.up{background:${t.accent}30}
     .mcard.up .back{display:none} .mcard.up .face{display:block}
     .mcard.done{border-color:#5fe0a0;background:#1f8f5a44;cursor:default}
+    /* question bank */
+    .bank{max-width:1100px;margin:0 auto;padding:clamp(1rem,4vw,3rem)}
+    .bank input[type=search],.qedit input,.qedit textarea{font:inherit;color:inherit;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18);border-radius:.6rem;padding:.4rem .6rem}
+    .filters input[type=search]{flex:1;min-width:12rem}
+    .qlist{list-style:none;padding:0;display:grid;gap:.55rem;margin-top:1rem}
+    .qlist li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;padding:.8rem 1rem;border-radius:1rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .qlist li.out{opacity:.5}
+    .qlist p{margin:.15rem 0} .qq{font-weight:650}
+    .tick input{width:1.2rem;height:1.2rem;accent-color:var(--a);margin-top:.3rem}
+    .ans{color:#7ff0b0} .wr{color:#ff9aa6;font-size:.92rem}
+    .tag{display:inline-block;padding:.05rem .45rem;border-radius:999px;background:var(--a);color:${t.bg[0]};font-size:.68rem;letter-spacing:.04em;text-transform:none}
+    .qedit{display:grid;gap:.5rem;margin:.7rem 0;padding:1rem;border-radius:1rem;background:rgba(0,0,0,.2);border:1px solid ${t.accent}55}
+    .qedit label{display:grid;gap:.25rem}
+    .err{color:#ff9aa6;margin:0;min-height:1em}
     @media (pointer:coarse){.icon{width:44px;height:44px} nav button{padding:.6rem 1rem}}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}
     `;
