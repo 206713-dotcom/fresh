@@ -1,4 +1,4 @@
-// Fresh Class pack: Sociology. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Sociology. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'sociology',
   name: 'Sociology',
@@ -116,22 +116,4 @@ window.FreshClass.register({
       ],
     },
   ],
-  lesson: {
-    title: 'How do sociologists find out? Research methods in action',
-    steps: [
-      { min: 5, name: 'Starter Raid', what: 'Run a quick Raid on Research methods against the Panopticon. Pause on reliability and validity so everyone hears the difference.', tool: 'raid' },
-      { min: 10, name: 'Lecture: the research process', what: 'Open IGCSE lecture 1.2 in Fresh Sociology. Read the First look and notes together, then try its multiple-choice questions as a class.', link: 'subjects/sociology/index.html#si-1-2', linkText: 'The research process lecture' },
-      { min: 8, name: 'Sort and order', what: 'Pairs sort methods into quantitative and qualitative, then put the research process in order.', tool: 'activity' },
-      { min: 12, name: 'Key studies hunt', what: 'Groups (made with the group maker) each take one study from the Key Studies page, such as Humphreys or Willis, and report its method, finding and one ethical or practical problem.', link: 'subjects/sociology/index.html#studies', linkText: 'Key Studies' },
-      { min: 10, name: 'Team Raid', what: 'Run a full Raid across all topics with teams and the scoreboard. Losing teams explain one wrong answer each.', tool: 'raid' },
-      { min: 5, name: 'Exit ticket', what: 'Set a 5-question quiz from Teacher tools and reveal all for self-marking, or use the site’s Quiz page.', tool: 'tools' },
-    ],
-    ideas: [
-      'Lecture-led lesson: project any IGCSE or A Level lecture, read the First look, work through the notes and diagrams, then use its “What earns the marks” section to model a 4-mark answer before a Raid on that topic.',
-      'Definitions duel: open the Definitions or Flashcards page on the board, use the name picker to choose who defines each term, and keep points on the scoreboard.',
-      'Key study carousel: groups each take studies from the Key Studies page for one topic (family, education or crime), then teach the class while others complete the Who said what match.',
-      'Models and films: use the Models page simulations or a Films page clip as a hook, then run a Raid filtered to the linked topic and finish with an extended-answer plan from the lecture.',
-      'Stage bridge: KS3 classes use the KS3 lectures (How sociologists find out) while IGCSE and A Level students use the matching research-methods lectures; the shared Raid questions work for both.',
-    ],
-  },
 });

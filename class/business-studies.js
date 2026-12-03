@@ -1,4 +1,4 @@
-// Fresh Class pack: Business Studies. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Business Studies. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'business-studies',
   name: 'Business Studies',
@@ -110,23 +110,4 @@ window.FreshClass.register({
       ],
     },
   ],
-  lesson: {
-    title: 'Costs, break-even and finance',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Run a 5-question Do Now from Teacher tools on last lesson’s topic. Use the random picker to choose who explains each answer.', tool: 'tools' },
-      { min: 10, name: 'Interactive lesson', what: 'Open the Learn lessons and teach costs and break-even. Use the live model to change price and fixed costs while students predict the new break-even point.', link: 'subjects/business/learn/index.html#business', linkText: 'Business lessons' },
-      { min: 7, name: 'Fixed or variable sort', what: 'Pairs complete the Fixed or variable sort, then calculate break-even for a made-up café using two of the costs.', tool: 'activity' },
-      { min: 13, name: 'Case practice with marking', what: 'Students answer a Paper 1 case question in Practice. Compare the Instant examiner or local AI feedback, then rewrite the weakest paragraph using the AO highlights.', link: 'subjects/business/learn/index.html#practice', linkText: 'Exam practice' },
-      { min: 12, name: 'Finance Raid', what: 'Split the class into teams and run a Raid filtered to Finance, then Operations. Every calculation must be shown on a whiteboard before the team answers.', tool: 'raid' },
-      { min: 3, name: 'Exit ticket', what: 'Run the 3-question Exit ticket from Teacher tools. Students who miss one try the Quick Quiz on that chapter for homework.', tool: 'tools' },
-    ],
-    ideas: [
-      'Concept video starter: play a concept video from Films, pause before the key point for predictions, then run a short Raid on that topic.',
-      'Marking workshop: everyone writes the same 8-mark Paper 1 answer, the class compares local AI feedback, and you use the manual override discussion to agree a fair mark together.',
-      'Paper 2 simulation: groups take one case study from the Paper 2 simulator, read the appendices, and each group writes a 12-mark recommendation timed with the countdown.',
-      'Boss Battle versus Raid: run the site’s own Boss Battle as individual practice, then bring the class together for a team Raid and record team scores on the scoreboard.',
-      'Key terms relay: use Key terms and Flashcards to prepare, then the Sources of finance match as a race between pairs, finishing with a Raid on Business activity.',
-      'Recruitment role-play: order the recruitment process, then groups write a job description and person specification for a real local business and interview one another.',
-    ],
-  },
 });

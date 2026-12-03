@@ -1,4 +1,4 @@
-// Fresh Class pack: Economics. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Economics. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'economics',
   name: 'Economics',
@@ -115,23 +115,4 @@ window.FreshClass.register({
       ],
     },
   ],
-  lesson: {
-    title: 'Markets in motion: demand, supply and price',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Project a 5-question Do Now from Teacher tools. Students answer on mini-whiteboards; reveal the explanations one at a time.', tool: 'tools' },
-      { min: 10, name: 'Teach with the live diagram', what: 'Open the Lessons on demand and supply. Use the live diagram to shift each curve while students predict the new price and quantity before you drag.', link: 'subjects/economics/index.html#economics', linkText: 'Economics lessons' },
-      { min: 8, name: 'Demand or supply sort', what: 'Pairs run the Demand or supply sort. Every pair then draws one of the shifts as a labelled diagram.', tool: 'activity' },
-      { min: 12, name: 'Exam practice, marked on the device', what: 'Students write one structured answer in Practice. The local AI marker gives feedback; they improve one sentence using it before moving on.', link: 'subjects/economics/index.html#practice', linkText: 'Exam practice' },
-      { min: 12, name: 'Team Raid', what: 'Make teams with the group maker and run a Raid filtered to Demand & supply, then Elasticity. Teams must explain each answer before you reveal it.', tool: 'raid' },
-      { min: 3, name: 'Exit ticket', what: 'Run the 3-question Exit ticket from Teacher tools and note which topic needs a recap next lesson.', tool: 'tools' },
-    ],
-    ideas: [
-      'Diagram clinic: open Diagrams, show one shift per slide, and have students predict the effect on price and quantity before revealing it; finish with a Raid on Demand & supply.',
-      'Worked examples lesson: play a Worked example on elasticity, pause before each step, then run the Elasticity Raid where every calculation must be shown on whiteboards.',
-      'Policy debate: open the Policy Panic game from Games on the board, let the class vote on each policy, then use the interest rate chain order activity to explain the outcome.',
-      'Mock rehearsal: set a timed section from Mocks, mark it with the on-device marker, then use the scoreboard to track which team improves its marks most on the retry.',
-      'Flashcard warm-ups: start every lesson with two minutes of Flashcards or the Quick quiz, picking students with the random picker, then a short Raid on last week’s topic.',
-      'Unemployment and elasticity match as a starter, then each group writes a 6-mark answer on one type of unemployment in Practice and compares local AI feedback.',
-    ],
-  },
 });

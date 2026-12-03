@@ -1,4 +1,4 @@
-// Fresh Class pack: Computer Science. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Computer Science. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'computer-science',
   name: 'Computer Science',
@@ -94,23 +94,4 @@ window.FreshClass.register({
       ['XOR', 'Outputs 1 only when the two inputs are different'],
     ] },
   ],
-  lesson: {
-    title: 'IGCSE Computer Science: Paper 1 and 2 mixed revision raid',
-    steps: [
-      { min: 5, name: 'Starter: input, output or storage?', what: 'Pairs sort the devices, then the class argues about the edge case (why is a touch screen an input?).', tool: 'activity' },
-      { min: 8, name: 'Number converter warm-up', what: 'Show the IGCSE CS number converter on the board. Students convert three numbers by hand, then check with the tool and binary shifts tab.', link: 'subjects/igcse-cs/index.html#/tools/convert', linkText: 'Open number converter' },
-      { min: 10, name: 'Trace and truth tables', what: 'Students complete one trace table and one truth table exercise on the Exam Practice Desk; the teacher models the first row.', link: 'subjects/igcse-cs/exam/index.html#trace-tables', linkText: 'Open Exam Practice Desk' },
-      { min: 15, name: 'Raid the virus', what: 'Teams mode boss battle across all topics. Filter to Algorithms or Boolean logic if the trace tables went badly.', tool: 'raid' },
-      { min: 7, name: 'Code it', what: 'Students open the PyQuest Code Lab and write a Python version of the bubble sort pass or the FOR-loop total from the Raid, then run it.', link: 'subjects/pyquest/index.html#lab', linkText: 'Open PyQuest Code Lab' },
-      { min: 5, name: 'Exit ticket', what: 'Logic gate match as a final check, then the Exit ticket from Teacher tools: one thing to revise on the IGCSE CS Revision page tonight.', tool: 'tools' },
-    ],
-    ideas: [
-      'Topic launch: teach from the IGCSE CS Learn tab for one topic, set its Practice tab for 10 minutes, then run a Raid filtered to that topic so the class sees its weak spots straight away.',
-      'Tool demos: use the Interactive tools (number converter, binary addition and shifts, file size, truth tables) live on the board, then make students predict answers before the tool reveals them, with the Random picker choosing who answers.',
-      'Paper 2 workshop: work through a 15-mark scenario on the Exam Practice Desk in Cambridge pseudocode, then have teams rewrite it in Python in the PyQuest Code Lab; close with a Raid on Algorithms.',
-      'Key terms relay: groups from Teacher tools each take a topic from the Key terms page, write five definitions, then race through the logic gate match and the fetch–decode–execute order.',
-      'Python lesson: run a PyQuest lesson and its checkpoint as the main task, with the Python Raid questions as a starter and the timer from Teacher tools on each exercise.',
-      'Spaced revision before mocks: students start with the IGCSE CS Revision page (it lists due topics), while the teacher runs short Raids in Teams mode on the Databases and Internet & security topics.',
-    ],
-  },
 });

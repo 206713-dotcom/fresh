@@ -1,4 +1,4 @@
-// Fresh Class pack: Design & Technology. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Design & Technology. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'design-and-technology',
   name: 'Design & Technology',
@@ -115,23 +115,4 @@ window.FreshClass.register({
       ],
     },
   ],
-  lesson: {
-    title: 'Materials: choosing the right one for the job',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Project a 5-question Do Now from Teacher tools. Students answer on whiteboards and justify one answer with a property.', tool: 'tools' },
-      { min: 10, name: 'Materials explorer', what: 'Open the Materials explorer in the Workshop. Compare oak, pine, MDF, mild steel and aluminium side by side and ask which suits a garden bench and why.', link: 'subjects/design-and-technology/index.html#lab/materials', linkText: 'Materials explorer' },
-      { min: 8, name: 'Thermoplastic or thermoset sort', what: 'Pairs complete the polymer sort, then name one product for each polymer and the property that makes it suitable.', tool: 'activity' },
-      { min: 12, name: 'Written questions, marked on the device', what: 'Students answer two written materials questions. The on-device marker checks them against the mark-scheme points; they add the missing point and resubmit.', link: 'subjects/design-and-technology/index.html#practise/written', linkText: 'Written questions' },
-      { min: 12, name: 'Team Raid', what: 'Make teams with the group maker and run a Raid filtered to Materials, then Heat treatment. A team that answers must name the property involved.', tool: 'raid' },
-      { min: 3, name: 'Exit ticket', what: 'Run the 3-question Exit ticket from Teacher tools and collect one material choice per student for a product of their own.', tool: 'tools' },
-    ],
-    ideas: [
-      'Sketching lesson: teach crating with the Sketch Studio on the board, students draw an isometric product idea, then label materials and justify them; finish with a Designing Raid.',
-      'Mechanisms practical: open the Mechanisms lab to show levers and gear trains live, set gear ratio problems on whiteboards, then run a Raid filtered to Mechanisms.',
-      'Film flip: play a Blueprint film on a making process before the workshop session, pause for predictions, then use the Tools and their jobs match to check understanding.',
-      'Mock paper prep: set a timed mini paper from Practise, mark the written parts on the device, and use the scoreboard to track which team gains most marks on the retry.',
-      'Projection Lab lesson: students build third angle views in the Projection Lab, then race the design process order activity and a Raid on Designing.',
-      'Workshop safety start of term: open Health & safety in the Workshop, discuss PPE for each machine, then use the random picker for students to explain one safety rule each.',
-    ],
-  },
 });

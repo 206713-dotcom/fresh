@@ -1,4 +1,4 @@
-// Fresh Class pack: Geography. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Geography. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'geography',
   name: 'Geography',
@@ -118,22 +118,4 @@ window.FreshClass.register({
       ],
     },
   ],
-  lesson: {
-    title: 'Rivers, flooding and the skills to read them',
-    steps: [
-      { min: 5, name: 'Starter: fight the river', what: 'Run a quick Raid on the Rivers topic against the Meander Leviathan. Ask volunteers to explain each answer before revealing it.', tool: 'raid' },
-      { min: 10, name: 'Read the notes', what: 'Open the River processes notes. Students attempt the meander quick practice on mini-whiteboards before you reveal the answer, then draft the written practice.', link: 'subjects/geography.html#topic-2', linkText: 'River processes notes' },
-      { min: 8, name: 'Landform match', what: 'Pairs complete the landforms match. Each pair then sketches one landform with labelled processes.', tool: 'activity' },
-      { min: 10, name: 'Map skills check', what: 'Work through the Map scale notes and practice, then set extra distance questions (e.g. 7.5 cm at 1:50,000) on the board.', link: 'subjects/geography.html#topic-3', linkText: 'Map scale notes' },
-      { min: 12, name: 'Team Raid', what: 'Split the class into teams with the group maker and run a full Raid across all topics. Keep score on the scoreboard; the losing teams explain one wrong answer each.', tool: 'raid' },
-      { min: 5, name: 'Exit ticket', what: 'Use a 5-question quiz from Teacher tools as an exit ticket. Students self-mark using the revealed explanations.', tool: 'tools' },
-    ],
-    ideas: [
-      'Population lesson: use the Population change notes and natural-increase practice, then run a Raid filtered to Population, then the development sort activity to link pyramids to income levels.',
-      'Map skills drill: project the Map scale section and let students take turns at the board with the name picker; follow with a Raid on Map skills where only the picked student may answer.',
-      'Revision relay: teams rotate through the three notes topics (Population change, River processes, Map scale), timed with the countdown, then meet the Raid boss together at the end.',
-      'Fieldwork planning: run the Fieldwork questions as a whole-class quiz, then groups design a river velocity investigation using the written-practice style of the site.',
-      'Hazards double lesson: order the tropical storm stages, then run a Raid on Plate tectonics and Weather and climate, pausing on each explanation to build a comparison table of hazards.',
-    ],
-  },
 });

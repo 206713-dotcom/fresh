@@ -1,4 +1,4 @@
-// Fresh Class pack: English Literature. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: English Literature. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'english-literature',
   name: 'English Literature',
@@ -104,23 +104,4 @@ window.FreshClass.register({
         ['Dialogue performed to an audience', 2],
       ] },
   ],
-  lesson: {
-    title: 'From spotting features to building arguments',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Five quick questions from Teacher tools to recall key terms. Pick names at random to explain answers.', tool: 'tools' },
-      { min: 8, name: 'Imagery mini-lesson', what: 'Project the Imagery topic on the Literature page. Students try the quick practice, then compare with the worked example.', link: 'subjects/english-literature.html#topic-1', linkText: 'Open Imagery' },
-      { min: 7, name: 'Literary terms match', what: 'Pairs match terms to definitions, then sort features into poetry, prose or drama.', tool: 'activity' },
-      { min: 10, name: 'Raid: technique to meaning', what: 'Teams battle the bosses. After each boss, ask a student to turn one answer into a full analytical sentence.', tool: 'raid' },
-      { min: 15, name: 'Quote and line practice', what: 'Students analyse one quotation on the Study Desk, self-mark, then order the PEEL paragraph and write their own.', link: 'english-study-desk/#quotes', linkText: 'Open quote practice' },
-      { min: 5, name: 'Exit ticket', what: 'Three-question exit ticket; students note one term they will use in their next essay.', tool: 'tools' },
-    ],
-    ideas: [
-      'Poetry lesson: open the Songs of Ourselves anthology on the Study Desk, read a poem together, then run a Raid filtered to "Structure & form" before a timed poetry question.',
-      'Unseen lesson: use the Study Desk timed unseen practice for a 20-minute write, with the PEEL ordering activity as a planning scaffold first.',
-      'Drama lesson: project the Drama topic on the Literature page, have pairs perform "Of course" with different pauses, then Raid on the "Drama" topic.',
-      'Essay skills: use the Essay reference models and templates, then students write one paragraph and peer-check it against the PEEL order activity.',
-      'Revision lap: the Study Desk MCQ bank for independent work while you run small-group quote practice, with team Raids at the end for GIS Points.',
-      'Starters and plenaries: Do Now and Exit ticket from Teacher tools, random groups for team Raids, and the timer for timed writing.',
-    ],
-  },
 });

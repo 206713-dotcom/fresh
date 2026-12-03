@@ -1,4 +1,4 @@
-// Fresh Class pack: Biology. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Biology. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'biology',
   name: 'Biology',
@@ -85,24 +85,4 @@ window.FreshClass.register({
       ['Chlorophyll', 'Absorbs light energy for photosynthesis'], ['Glycogen', 'Glucose store in liver and muscles'],
     ] },
   ],
-  lesson: {
-    title: 'One topic, start to exit ticket, on Fresh Biology',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Five quick questions on the board while the class settles. Students write answers on mini whiteboards.', tool: 'tools' },
-      { min: 10, name: 'Teach from the lesson', what: 'Open today’s topic and lesson. Talk through the sections and the Live model; students note the key definitions.', link: 'subjects/biology/index.html#biology', linkText: 'Open the topics' },
-      { min: 8, name: 'See it working', what: 'Run the simulation or virtual practical for this topic. Pause and ask students to predict before you change a variable.', link: 'subjects/biology/index.html#simulations', linkText: 'Open simulations' },
-      { min: 8, name: 'Pair activity', what: 'Pairs do the sort, order or match activity on the board; the random picker chooses who explains each answer.', tool: 'activity' },
-      { min: 7, name: 'Independent practice', what: 'Students answer the topic’s practice questions on their own devices. Circulate and note common mistakes.', link: 'subjects/biology/index.html#practice', linkText: 'Open practice' },
-      { min: 10, name: 'Team Raid', what: 'Teams take turns to answer; correct answers attack the boss. Read the explanation aloud after each question.', tool: 'raid' },
-      { min: 2, name: 'Exit ticket', what: 'Three questions. Students screenshot or write answers to hand in; use them to plan the next lesson.', tool: 'tools' },
-    ],
-    ideas: [
-      'Start of a unit: everyone takes the Level Test (one question per topic). Use the results to group students for the Raid and to pick which topics to teach first.',
-      'Flipped lesson: set the topic Film as homework, then open with a Do Now on it and spend the lesson on the Live models and practice questions.',
-      'No lab this week? Run the Biology Lab virtual investigation for the required practical, then have students write a Paper 6 style method and results table.',
-      'Diagram drill: project Diagrams and Definitions as a quick-fire starter; the random picker chooses who labels each part or gives the definition.',
-      'Revision lesson: students work through Flashcards and the Exam centre at their own pace, then finish with a whole-class team Raid as a plenary.',
-      'Exit tickets: after the 3-question exit ticket, students open their Mistakes list and retry what they got wrong before they leave.',
-    ],
-  },
 });

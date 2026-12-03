@@ -1,4 +1,4 @@
-// Fresh Class pack: SAT. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: SAT. Loaded by fresh-class.js only when the Game button is pressed.
 // Passages and sentences are original. American spelling, as on the test.
 window.FreshClass.register({
   id: 'sat',
@@ -120,23 +120,4 @@ window.FreshClass.register({
       ],
     },
   ],
-  lesson: {
-    title: 'Standard English conventions: the fastest points on the test',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Project a 5-question Do Now from Teacher tools. Students commit to an answer before you reveal each one.', tool: 'tools' },
-      { min: 10, name: 'Teach the rules', what: 'Open the Reading and Writing toolkit and walk through the boundaries table: period and semicolon, comma plus FANBOYS, colon, and paired commas.', link: 'subjects/sat/index.html#toolkit', linkText: 'R&W toolkit' },
-      { min: 7, name: 'Right or wrong sort', what: 'Pairs complete the Boundaries sort. For each incorrect sentence they write the fix on a whiteboard.', tool: 'activity' },
-      { min: 10, name: 'Timed drill', what: 'Students take the ten-minute Quick quiz at test pace (about 71 seconds per Reading and Writing question) and note the skill they missed most.', link: 'subjects/sat/index.html#module', linkText: 'Quick quiz' },
-      { min: 15, name: 'Team Raid', what: 'Make teams and run a Raid filtered to Boundaries, then Transitions and Form & sense. Teams must name the rule before answering.', tool: 'raid' },
-      { min: 3, name: 'Exit ticket', what: 'Run the 3-question Exit ticket. Students write the one rule they will use on test day.', tool: 'tools' },
-    ],
-    ideas: [
-      'Video then drill: play the Fresh lesson film for one skill from the Lessons videos, pause on the worked example, then run a Raid filtered to that skill.',
-      'Adaptive mock debrief: students sit a mock section at home; in class, use the random picker to choose who explains a missed question, then a Raid on the weakest domain.',
-      'Desmos math lesson: project the Test-day strategy section, show how graphing solves systems and quadratics, then run the substitution order activity and an Algebra Raid.',
-      'Vocabulary warm-up: two minutes of Vocabulary flashcards projected for the class, then a Words in context Raid where teams must name the clue word in the sentence.',
-      'Games tournament: pairs play the grammar and formula games from the Games section, record best scores on the scoreboard, and the top pair leads the final team Raid.',
-      'Transitions starter: run the Transition logic match, then students rewrite a paragraph using three different transitions before a Raid on Transitions.',
-    ],
-  },
 });

@@ -1,4 +1,4 @@
-// Fresh Class pack: History. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: History. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'history',
   name: 'History',
@@ -122,23 +122,4 @@ window.FreshClass.register({
       ],
     },
   ],
-  lesson: {
-    title: 'How did the Cold War begin?',
-    steps: [
-      { min: 5, name: 'Starter Raid', what: 'Run a short Raid on Cold War origins. After each question, ask one student which side would have seen that event as a threat.', tool: 'raid' },
-      { min: 10, name: 'Gallery notes', what: 'Open the Cold War notes in The Gallery. Read Yalta, Potsdam and the American responses together; students note one Soviet and one American fear for each section.', link: 'subjects/history.html#history-topic-cold-war', linkText: 'Cold War notes' },
-      { min: 7, name: 'Timeline and people', what: 'Pairs do the Who was who match, then the road to war timeline to recap the 1930s background to the Grand Alliance.', tool: 'activity' },
-      { min: 13, name: 'Paper 2 source practice', what: 'Work through a source in The Gallery’s Paper 2 practice. Model the first answer aloud, then students write their own and compare with the guidance.', link: 'subjects/history.html#history-paper-2', linkText: 'Paper 2 source practice' },
-      { min: 10, name: 'Team Raid', what: 'Make teams with the group maker and run a Raid on all topics. Keep the scoreboard going across the term.', tool: 'raid' },
-      { min: 5, name: 'Exit ticket', what: 'Set a 5-question quiz from Teacher tools; students answer on paper, then reveal all and self-mark.', tool: 'tools' },
-    ],
-    ideas: [
-      'Prescribed-topic lesson: open the topic in The Gallery (notes, flashcards and MCQs per topic), read a section, then run a Raid filtered to that topic so every answer links back to the notes.',
-      'Mock-exam rehearsal: sit a timed Gallery mock with the class countdown running, then run the Raid as a debrief while students self-assess against the mock guidance.',
-      'Paper 1 writing clinic: pick a 6- or 10-mark question from the topic notes, plan it together with the Historical skills page (causes, comparing explanations), then let students draft in Exam practice.',
-      'Depth-study duel: use the sort activity to separate Germany, Russia and USA, then split the class into those three teams for a Raid where each team defends its country’s questions.',
-      'Flashcard warm-up: start any lesson with The Gallery flashcards for the topic on the board, using the name picker to choose who answers, then move to the main task.',
-      'Revision review: at the end of a unit, students open Review to see flagged items, then the class runs a full Raid and the teacher notes the topics the boss beat them on.',
-    ],
-  },
 });

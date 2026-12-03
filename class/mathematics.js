@@ -1,4 +1,4 @@
-// Fresh Class pack: Mathematics. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Mathematics. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'mathematics',
   name: 'Mathematics',
@@ -88,23 +88,4 @@ window.FreshClass.register({
       ['Quadratic formula', 'x = (−b ± √(b² − 4ac)) / 2a'],
     ] },
   ],
-  lesson: {
-    title: 'IGCSE Maths: mixed Extended revision with a boss battle',
-    steps: [
-      { min: 5, name: 'Starter: rational or irrational?', what: 'Pairs sort the numbers on the board, then justify one tricky one (√2 × √8, 0.3 recurring) to the class.', tool: 'activity' },
-      { min: 8, name: 'Find the gaps', what: 'Students take the MathQuest adaptive level test (or pick a weak topic) to see their recommended path. Note one topic to target.', link: 'subjects/mathquest/index.html#/test', linkText: 'Open MathQuest level test' },
-      { min: 12, name: 'Targeted practice', what: 'Students work through endless practice questions on their target topic in Fresh Mathematics; the teacher circulates and picks out common errors for the Raid.', link: 'subjects/mathematics/index.html#practice', linkText: 'Open Fresh Mathematics practice' },
-      { min: 15, name: 'Raid the boss', what: 'Whole-class boss battle on mixed Extended questions. Mini-whiteboards first, then vote; use the explanation after each question to model full working.', tool: 'raid' },
-      { min: 5, name: 'Competition stretch', what: 'Show one Vertex Maths contest problem. Fast finishers attempt it; everyone else hears the key idea (patterns in last digits, counting factors).', link: 'subjects/vertex-maths/index.html#/problems', linkText: 'Open Vertex contest problems' },
-      { min: 5, name: 'Exit ticket', what: 'Run the Exit ticket and Random picker from Teacher tools; students name the one formula from the match activity they will learn tonight.', tool: 'tools' },
-    ],
-    ideas: [
-      'Flipped topic: set a MathQuest narrated video as homework, then open class with the Raid on that topic and finish on MathQuest typed-answer practice so marking is automatic.',
-      'Level-test streams: run the MathQuest adaptive level test in the first lesson of a unit, group students by their recommended track with the Teacher tools group maker, and send each group to its own MathQuest topic.',
-      'Formula Friday: use the Formula match activity, then Fresh Mathematics formulas and definitions sections, then a Raid where a 6-streak is only allowed with full written working on whiteboards.',
-      'Arcade warm-up: start with five minutes of the Fresh Mathematics maths arcade or simulations to rebuild fluency, then keep team scores in the Teacher tools scoreboard through the Raid.',
-      'Competition club: run a lunchtime session from Vertex Maths contest problems (AMC, UKMT, Kangaroo) and the IMO proof track, using the Raid competition questions as a timed relay between teams.',
-      'Exam-week revision: students use the Mathematics hub quick IGCSE revision and MathQuest Review queue on their own, while the teacher runs short Raids filtered to one topic at a time (the Raid topic menu), in Teams mode so tables compete.',
-    ],
-  },
 });

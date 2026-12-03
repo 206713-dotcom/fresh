@@ -1,4 +1,4 @@
-// Fresh Class pack: Chemistry. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: Chemistry. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'chemistry',
   name: 'Chemistry',
@@ -91,24 +91,4 @@ window.FreshClass.register({
       ['Fe²⁺(aq)', 'Green precipitate with NaOH(aq)'], ['Fe³⁺(aq)', 'Red-brown precipitate with NaOH(aq)'],
     ] },
   ],
-  lesson: {
-    title: 'Lecture, lab bench and boss battle, on Fresh Chemistry',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Five retrieval questions on the board as students arrive; answers on mini whiteboards.', tool: 'tools' },
-      { min: 10, name: 'Teach from the lecture', what: 'Open today’s lecture for the right stage (IGCSE, AS or A2) and talk through it; pause on worked examples and the live diagrams.', link: 'subjects/chemistry/index.html#chemistry', linkText: 'Open lectures' },
-      { min: 8, name: 'Virtual practical', what: 'Run the experiment on Chem Lab Bench. Students predict observations, then write the equation as the reaction happens.', link: 'subjects/chemistry/lab/index.html', linkText: 'Open Chem Lab Bench' },
-      { min: 7, name: 'Pair activity', what: 'Pairs do the sort, order or match activity; the random picker chooses who justifies each answer.', tool: 'activity' },
-      { min: 8, name: 'Practice set', what: 'Students work through a practice set on their own devices, including at least one calculation.', link: 'subjects/chemistry/index.html#practice-sets', linkText: 'Open practice sets' },
-      { min: 10, name: 'Team Raid', what: 'Teams answer in turn to attack the boss. After each answer, read out the explanation and ask a follow-up “why?”.', tool: 'raid' },
-      { min: 2, name: 'Exit ticket', what: 'Three questions; students screenshot or write their answers to hand in.', tool: 'tools' },
-    ],
-    ideas: [
-      'Homework without marking: in For teachers, build a homework link from the lectures you taught, then read everyone’s results in Class results the next day.',
-      'Practical lessons: demonstrate a reaction on Chem Lab Bench, then let students run it themselves and write the method and observations for Paper 6.',
-      'Periodic Table starter: project the interactive Periodic Table and use the random picker to ask students for trends, configurations or ion charges.',
-      'Mixed-ability classes: everyone takes the Level Test first; use the results to balance the Raid teams and to set different lectures for homework.',
-      'Stretch: send your strongest students to the Olympiad training and past papers while the rest work through practice sets.',
-      'End of a topic: Flashcards and Definitions for ten minutes, then a whole-class team Raid as the plenary and an Exit ticket screenshot.',
-    ],
-  },
 });

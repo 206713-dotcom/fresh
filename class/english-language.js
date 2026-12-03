@@ -1,4 +1,4 @@
-// Fresh Class pack: English Language. Loaded by fresh-class.js only when the Class button is pressed.
+// Fresh Game pack: English Language. Loaded by fresh-class.js only when the Game button is pressed.
 window.FreshClass.register({
   id: 'english-language',
   name: 'English Language',
@@ -108,23 +108,4 @@ window.FreshClass.register({
         ['Direct address', 'Draws the reader in personally'],
       ] },
   ],
-  lesson: {
-    title: 'Writer’s effects to writer’s craft: read it, then use it',
-    steps: [
-      { min: 5, name: 'Do Now', what: 'Five quick questions on screen while the class settles. Reveal answers and pick names at random to explain.', tool: 'tools' },
-      { min: 8, name: 'Close reading in the Reading Lab', what: 'Students open a passage, annotate three phrases and write what each suggests. Share the strongest annotation.', link: 'subjects/english-reading-lab.html', linkText: 'Open Reading Lab' },
-      { min: 7, name: 'Device and effect match', what: 'Pairs match devices to effects, then find one in their Reading Lab passage.', tool: 'activity' },
-      { min: 12, name: 'Raid: Writer’s effects and grammar', what: 'Teams battle the bosses. Pause after each boss to unpick the hardest "why".', tool: 'raid' },
-      { min: 13, name: 'Timed writing on the Practice Desk', what: 'Students attempt a timed task, then compare with the model answer and log one error in the Mistake Notebook.', link: 'subjects/english-language.html#practice', linkText: 'Open Practice Desk' },
-      { min: 5, name: 'Exit ticket', what: 'Three-question exit ticket; students tick a confidence level on the syllabus checklist.', tool: 'tools' },
-    ],
-    ideas: [
-      'Reading lesson: project a Reading Lab passage, let the class annotate in pairs, then run a Raid filtered to "Explicit & implicit" or "Writer’s effects" to check inference.',
-      'Writing workshop: use the Practice Desk timer and model answer for a composition task, with the Skills Map worked examples as a mid-lesson benchmark.',
-      'Accuracy clinic: start with the Raid on "Grammar & punctuation", then each student logs their own recurring error in the Mistake Notebook and revises one excerpt.',
-      'Persuasion lesson: sort fact vs opinion, order the persuasive speech, then students draft a speech on the Practice Desk and peer-mark against the criteria.',
-      'Revision lap: use the Course guide to recap Paper 1 and Paper 2, then the technique section quizzes for independent work while you conference with small groups.',
-      'Starters and plenaries: Do Now and Exit ticket from Teacher tools, with random groups for team Raids that earn GIS Points.',
-    ],
-  },
 });
