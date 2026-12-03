@@ -286,7 +286,7 @@
           '<textarea data-bfb-note maxlength="' + NOTE_MAX + '" placeholder="What exactly is wrong?">' + esc(ui.note) + '</textarea>' +
           '<div class="hm-row" style="margin-top:4px"><span class="bt-muted" data-bfb-count>' + ui.note.length + '/' + NOTE_MAX + '</span></div>' +
         '</fieldset>' +
-        '<div class="bfb-foot"><a href="' + esc(ui.feedbackUrl || FEEDBACK_URL) + '" target="_blank" rel="noopener noreferrer">Report bug / suggestion ↗</a> <small>No names or emails, please.</small>' +
+        '<div class="bfb-foot"><a href="' + esc(ui.feedbackUrl || FEEDBACK_URL) + '" target="_blank" rel="noopener noreferrer">Report bug / suggestion ↗</a>' +
           '<span class="hm-row"><button type="button" class="chip" data-bfb-close>Cancel</button>' +
             '<button type="button" class="btn small" data-bfb-save>Save on this device</button></span></div>' +
       '</div>';

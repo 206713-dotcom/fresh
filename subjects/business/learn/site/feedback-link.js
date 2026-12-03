@@ -52,7 +52,7 @@
     a.href = URL;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.title = LABEL + ' (opens in a new tab). Please don’t enter your name or email.';
+    a.title = LABEL + ' (opens in a new tab)';
     a.setAttribute('aria-label', LABEL + ' — opens in a new tab');
     if (menuitem) a.setAttribute('role', 'menuitem');
     a.setAttribute(ATTR, '');
