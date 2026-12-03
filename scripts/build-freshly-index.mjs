@@ -243,7 +243,7 @@ feature('design-and-technology', 'sheets', 'Quick notes', D + '#revise/notes', '
 feature('design-and-technology', 'terms', 'Glossary', D + '#revise/glossary', 'Every key term A to Z.', 'Open Revise, then Glossary, or tap any highlighted word in a lesson.');
 feature('design-and-technology', 'films', 'Films', D + '#films', 'Short narrated films for the lessons.', 'Open Films (on phones it is inside Revise).');
 feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools: sketching, projection, materials, joints, mechanisms, electronics and more.', 'Tap Workshop and pick a tool.');
-feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
+feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
 const dtLabs = [...read('subjects/design-and-technology/site/labs.js').matchAll(/^page\('([a-z0-9-]+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '([^']*)'/gm)].map(m => ({ name: m[1], title: m[2].replace(/\\'/g, "'"), desc: m[3].replace(/\\'/g, "'"), group: m[4] }));
 if (dtLabs.length < 10) throw new Error('DT labs: expected the page() list in labs.js');
