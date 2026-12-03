@@ -1,0 +1,138 @@
+/* Fresh Sociology theme: "people and networks", a warm editorial magazine look.
+   Plum ink on blush paper, terracotta accents, serif headlines in Source Serif 4 (already self-hosted).
+   Loaded last; only recolours and refines what app.css, soc.css and devices.css set. Layout is unchanged. */
+:root {
+  --paper: #fffcf9; --glass: rgba(255, 252, 249, .94); --glass-2: rgba(255, 252, 249, .72);
+  --ink: #2b1a2e; --ink-2: #57425a; --ink-3: #7a6479; --line: rgba(59, 31, 63, .14); --line-2: rgba(59, 31, 63, .075);
+  --accent: #b8432f; --accent-2: #8f2f20; --tint: #fdeee4; --sun: #d9582f; --sun-tint: #fdeee4;
+  --fresh: #3b1f3f; --fresh-deep: #26132a; --lime: #ffd3b0; --lime-2: #fdeee4; --cream: #f8ecdf; --peach: #f3a683; --lavender: #c4a8e8; --sage: #b9a0b2;
+  --ks3: #1f7a6d; --igcse: #b4501a; --as: #7a3fa0; --alevel: #2f5d9e; --a2: #2f5d9e;
+  --coral: #c44a30; --violet: #7a52c7; --teal: #1f7a6d; --gold: #a37514;
+  --mark: rgba(243, 166, 131, .5);
+  --r: 18px;
+  --shadow: 0 1px 2px rgba(59, 31, 63, .06), 0 14px 34px -10px rgba(59, 31, 63, .18);
+  --shadow-lift: 0 2px 4px rgba(59, 31, 63, .08), 0 22px 44px -12px rgba(59, 31, 63, .28);
+}
+
+/* ---------- paper and a faint web of connected people ---------- */
+body { background: linear-gradient(180deg, #fbe9df 0%, #fdf1ea 28%, #fff7f1 62%, #fffaf6 100%); background-color: #fdf1ea; }
+body::before {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%233b1f3f' stroke-opacity='.07' stroke-width='1'%3E%3Cpath d='M30 40 96 70 168 34 210 96 150 140 96 70M150 140 70 170 30 40M150 140 196 206 70 170 96 230'/%3E%3C/g%3E%3Cg fill='%23b8432f' fill-opacity='.1'%3E%3Ccircle cx='30' cy='40' r='4'/%3E%3Ccircle cx='96' cy='70' r='5'/%3E%3Ccircle cx='168' cy='34' r='3.5'/%3E%3Ccircle cx='210' cy='96' r='4'/%3E%3Ccircle cx='150' cy='140' r='6'/%3E%3Ccircle cx='70' cy='170' r='4'/%3E%3Ccircle cx='196' cy='206' r='3.5'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 240px,
+    radial-gradient(60vmax 60vmax at 92% -16%, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0) 62%),
+    radial-gradient(50vmax 50vmax at -10% 110%, rgba(196, 168, 232, .16), rgba(196, 168, 232, 0) 60%);
+}
+::selection { background: rgba(243, 166, 131, .45); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* ---------- type: serif headlines, Jost for the interface ---------- */
+.page-head h1, .hub-head h1, .lect-head h1, .hm-sec h2, .cov h2, .col-head h2, .tile-body h2, .ol-sec h2 { font-family: var(--body); font-weight: 400; letter-spacing: -.02em; }
+.page-head h1, .lect-head h1 { font-weight: 600; }
+.notes h2 { font: 600 27px/1.2 var(--body); letter-spacing: -.01em; border-top: 0; padding-top: 0; margin-top: 30px; }
+.notes h2 { background: linear-gradient(90deg, var(--hue, var(--accent)) 0 44px, var(--line) 44px) top left / 100% 2px no-repeat; padding-top: 22px; }
+.kicker, .page-head p.kicker { color: var(--hue, var(--accent)); display: inline-flex; align-items: center; gap: 10px; }
+.page-head p.kicker::before, .hm-sec header > .kicker::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: currentColor; }
+.lbl, .first-look .lbl { color: var(--accent); }
+
+/* ---------- top bar: solid paper instead of a large blur ---------- */
+.bar { background: rgba(255, 250, 246, .97); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 1px solid var(--line); box-shadow: 0 6px 18px -14px rgba(59, 31, 63, .5); }
+.tabs { background: rgba(59, 31, 63, .06); }
+.tabs a { transition: background-color .15s, color .15s; }
+.tabs a:hover { color: var(--ink); }
+.tabs a.is-on { background: #fff; box-shadow: 0 1px 3px rgba(59, 31, 63, .18), inset 0 -2px 0 var(--hue); }
+.search input { background: #fff; border-color: var(--line); transition: border-color .15s, box-shadow .15s; }
+.search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(184, 67, 47, .14); outline: none; }
+.search input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.results { border-radius: 16px; }
+.tool { transition: background-color .15s, color .15s, border-color .15s; }
+.tool:hover, .tool.is-on { color: var(--accent-2); border-color: rgba(184, 67, 47, .3); background: #fff; }
+.icon-btn { transition: color .15s, border-color .15s, background-color .15s; }
+.icon-btn[aria-pressed="true"] { background: var(--fresh); border-color: var(--fresh); }
+
+/* ---------- buttons and chips ---------- */
+.btn { background: var(--fresh); border-color: var(--fresh); color: #fff7f1; box-shadow: 0 6px 16px -8px rgba(59, 31, 63, .7); transition: background-color .15s, color .15s, box-shadow .2s, transform .2s; }
+.btn:hover { background: var(--fresh-deep); border-color: var(--fresh-deep); color: var(--lime); }
+.btn.ghost { background: rgba(255, 255, 255, .8); border-color: rgba(59, 31, 63, .22); color: var(--ink); box-shadow: none; }
+.btn.ghost:hover { background: #fff; border-color: var(--accent); color: var(--accent-2); }
+.chip { transition: border-color .15s, color .15s, background-color .15s; }
+.chip:hover { border-color: var(--accent); color: var(--accent-2); }
+.chip.is-on, .seg button.is-on, .orb-chips button.is-on { background: var(--fresh); border-color: var(--fresh); color: var(--lime); }
+.seg, .meter { background: rgba(59, 31, 63, .08); }
+
+/* ---------- cards: opaque paper (no blur), soft plum shadow ---------- */
+.panel { background: var(--glass); border: 1px solid rgba(59, 31, 63, .08); border-radius: var(--r); box-shadow: var(--shadow); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tile { background: var(--glass); border-color: rgba(59, 31, 63, .08); }
+.tile:hover { box-shadow: var(--shadow-lift); }
+.lcard, .toolcard, .hm-stage, .rec-card, .def-item { transition: box-shadow .2s, background-color .2s, transform .2s; }
+.lcard:hover, .toolcard:hover, .hm-stage:hover { background: #fff; box-shadow: var(--shadow-lift); }
+.col li a:hover, .rail a:hover, .rail a.is-on { background: #fff; }
+.topic-no { background: color-mix(in srgb, var(--hue) 10%, #fffaf6); }
+.tag { background: color-mix(in srgb, var(--hue) 11%, #fff); }
+.sheet { background: var(--paper); border: 1px solid rgba(59, 31, 63, .07); border-radius: 22px; }
+.first-look { background: linear-gradient(135deg, #fde6d8, #fffaf6 70%); border: 1px solid rgba(184, 67, 47, .12); }
+.notes strong, .ms strong, .first-look strong { background: linear-gradient(transparent 60%, var(--mark) 0); }
+.notes th { background: #fbeee6; }
+.notes table.rowhead td:first-child { background: #fdf6f1; }
+.call { background: #faf3ef; }
+.call.def { background: #fdeee4; border-left-color: var(--fresh); } .call.def .lbl { color: var(--fresh); }
+.call.key { background: #f7eff4; }
+.call.warn, .call.analogy { background: #fdefe5; border-left-color: #e08a5f; } .call.warn .lbl, .call.analogy .lbl { color: #9a4317; }
+.call.exam { background: #eaf4ec; }
+.call.think { background: #f3edfb; border-left-color: var(--lavender); } .call.think .lbl { color: #63419f; }
+.ms dt, .levels div { background: #faf3ef; }
+.ms.is-test dd { background: repeating-linear-gradient(-45deg, #fbeee6, #fbeee6 8px, #fffaf6 8px, #fffaf6 16px); }
+.fig { background: linear-gradient(180deg, #fbeee6, #fffcf9 120px); }
+.fig canvas { background: #fffcf9; }
+.dia { background: linear-gradient(180deg, #fbf0ea, #fff 70%); }
+.quote { border-left-color: var(--accent); }
+.q { border-color: var(--line); border-radius: 16px; }
+.cov-t tr:hover td { background: rgba(243, 166, 131, .14); }
+
+/* key studies: a magazine profile card */
+.study { background: linear-gradient(135deg, #fff, #fdf3ee); border-color: rgba(59, 31, 63, .09); border-radius: 18px; box-shadow: 0 2px 12px rgba(59, 31, 63, .07); }
+.study h4 { font-family: var(--body); font-weight: 600; letter-spacing: -.01em; }
+.study p.ev { border-left-color: rgba(184, 67, 47, .35); }
+.fc-front { background: radial-gradient(120% 90% at 80% 0%, rgba(255, 211, 176, .22), rgba(255, 211, 176, 0) 60%), linear-gradient(135deg, #1f0f22, #3b1f3f 60%, #6b3d63); color: #fff7f1; }
+.fc-front b { color: var(--lime); font-family: var(--body); font-weight: 400; }
+
+/* ---------- start screen: a city of people at dusk, in plum ---------- */
+.start { background: linear-gradient(180deg, #2a1530 0, #fbe9df 100vh, #fdf1ea calc(100vh + 260px), #fffaf6 100%) local; background-color: #fdf1ea; }
+.hero {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 150' preserveAspectRatio='none'%3E%3Cpath fill='%23845a7a' fill-opacity='.42' d='M0 150V96h34V70h22v-16h12v16h20v80h0V82h40V60h28v34h22V44h10V26h6v18h10v106V88h36V64h46v30h24V36h8V14h4v22h8v114V74h44V52h30v42h28V66h22v28h40V86h30V40h12V28h8v12h12v110V70h46v24h34V58h26v36h40V78h44V48h22v-18h10v18h18v120V64h36v30h42V54h28v40h34V82h40V60h30v34h44V70h26V46h14V30h6v16h12v104V88h40V62h34v32h38V76h46v18h32V52h24v42h36V84h44V66h30v28h40V58h20V40h8v18h22v92z'/%3E%3Cpath fill='%231d0d21' fill-opacity='.8' d='M0 150v-30h54v-14h38v22h30v-36h24v28h48v-18h36v26h42v-40h18v40h40v-22h52v14h30v-30h26v38h44v-20h40v16h36v-34h22v34h50v-18h44v24h38v-44h16v44h46v-26h40v18h34v-32h28v36h44v-16h52v20h30v-40h20v40h48v-22h38v14h46v-28h26v32h40v-18h56v22h36v-36h24v36h22v30z'/%3E%3C/svg%3E") bottom / 100% 150px no-repeat,
+    radial-gradient(55vmax 45vmax at 72% 34%, rgba(255, 196, 160, .2), rgba(255, 196, 160, 0) 62%),
+    radial-gradient(40vmax 30vmax at 8% 6%, rgba(196, 168, 232, .14), rgba(196, 168, 232, 0) 60%),
+    linear-gradient(180deg, #160a19 0%, #1f0f22 30%, #2b1530 58%, #3d1f40 82%, #5a3156 100%);
+}
+.start h1 { font-family: var(--body); font-weight: 400; letter-spacing: -.025em; color: #fff7f1; }
+.start h1 em { font-style: italic; color: var(--lime); }
+.start .lede { color: #e9d8e4; }
+.start .eyebrow { color: var(--lime); background: rgba(255, 211, 176, .1); border-color: rgba(255, 211, 176, .28); }
+.start .eyebrow::before { background: var(--lime); box-shadow: 0 0 10px var(--lime); }
+.start .btn { background: var(--lime); border-color: var(--lime); color: var(--fresh-deep); box-shadow: 0 10px 24px -10px rgba(255, 180, 140, .6); }
+.start .btn:hover { background: #ffe6d2; border-color: #ffe6d2; color: var(--fresh-deep); }
+.start .btn.ghost { background: rgba(255, 211, 176, .08); color: #fff7f1; border-color: rgba(255, 211, 176, .35); box-shadow: none; }
+.start .btn.ghost:hover { background: rgba(255, 211, 176, .18); color: #fff; }
+.start .stage-pick a { background: rgba(255, 250, 246, .95); border-color: rgba(255, 211, 176, .9); }
+.tool.on-sky { color: #fff7f1; background: rgba(255, 211, 176, .08); border-color: rgba(255, 211, 176, .28); }
+.tool.on-sky:hover { color: var(--fresh-deep); background: var(--lime); border-color: var(--lime); }
+.start .icon-btn { background: rgba(255, 211, 176, .08); border-color: rgba(255, 211, 176, .3); color: #fff7f1; }
+.start .icon-btn[aria-pressed="true"] { background: var(--lime); color: var(--fresh-deep); }
+.start .live-note, .start .orb-name, .start .orb-key, .start .orb-chips button { color: #e9d8e4; }
+.start .live-note summary { color: var(--lime); }
+.start .live-note div { background: rgba(26, 12, 29, .9); color: #f3e6ee; border-color: rgba(255, 211, 176, .16); }
+.start .orb-name b { color: #fff7f1; }
+.start .orb-chips { background: rgba(255, 211, 176, .08); border-color: rgba(255, 211, 176, .18); }
+.start .orb-chips button:hover { color: #fff; }
+.start .orb-chips button.is-on { background: var(--lime); color: var(--fresh-deep); }
+.start :focus-visible { outline-color: var(--lime); }
+.scroll-cue { background: rgba(255, 250, 246, .94); color: var(--ink); }
+.hm-strip div { background: rgba(255, 252, 249, .9); border-color: rgba(59, 31, 63, .08); box-shadow: 0 2px 10px rgba(59, 31, 63, .05); }
+.hm-strip b { color: var(--fresh); font-family: var(--body); }
+.hm-foot { border-top-color: var(--line); }
+
+/* gentle lift on hover, only when motion is welcome */
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover, .lcard:hover, .toolcard:hover, .hm-stage:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+}
