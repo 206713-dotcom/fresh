@@ -12,8 +12,8 @@ One file per unit in `subjects/design-and-technology/site/content/`:
 The authority is `subjects/design-and-technology/site/data/syllabus.json`: `editions["2028"].subtopics` (numbered 1.1 … 2.5.3)
 and `editions["2027"].subtopics` (sections 1, 2, 3 with numbered points). The full syllabus text is also at
 `C:\Users\user\AppData\Local\Temp\claude\e41b90836d26e5a1\6871629e-b805-42f6-a8d7-0437ac371026\scratchpad\dt\s2027.txt` and `s2028.txt` (tables
-of materials, processes and examples are there). The old site (RM Revise: `git show fa76253:subjects/design-and-technology/index.html`; its data is also in
-`site/data/legacy.json`) holds RM Revise's content (MATERIALS, PROCESSES, JOINTS, TOOLS, ADHESIVES, METALJOIN, TEMPER, FINISHES, QUIZ, WRITTEN,
+of materials, processes and examples are there). The old site `subjects/design-and-technology/legacy.html` (until it is moved: `index.html`)
+holds RM Revise's content (MATERIALS, PROCESSES, JOINTS, TOOLS, ADHESIVES, METALJOIN, TEMPER, FINISHES, QUIZ, WRITTEN,
 CHALLENGE, GLOSS, PATH, TOPICS and the page text in PAGES): every fact in it for your unit must survive in your lessons.
 
 ```json
