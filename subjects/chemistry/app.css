@@ -1068,7 +1068,10 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 .t-spot { outline: 4px solid var(--sun) !important; outline-offset: 6px; border-radius: 22px; animation: tSpot 1.2s ease-in-out 3; }
 @keyframes tSpot { 50% { outline-color: rgba(240, 154, 46, .25); } }
 
-/* ---------- the detailed class report ---------- */
+/* ---------- results hand-in and the detailed class report ---------- */
+.hw-sent { display: grid; gap: 4px; justify-items: start; padding: 14px 18px; border-radius: 14px; background: var(--good-tint); margin-bottom: 10px; } .hw-sent b { font: 500 18px var(--display); color: var(--good); } .hw-sent span { font: 400 15px/1.5 var(--body); color: var(--ink-2); }
+.hw-sent.is-bad { background: var(--bad-tint); } .hw-sent.is-bad b { color: var(--bad); } .hw-sending { font: 500 15px var(--body); color: var(--ink-2); padding: 8px 0; }
+.t-tc { display: grid; gap: 8px; padding: 14px 16px; border-radius: 12px; background: #fff; border: 2px dashed var(--good); } .t-tc p { font: 400 15px/1.5 var(--body); } .t-tc input { font: 500 15px ui-monospace, Menlo, monospace; letter-spacing: .02em; }
 .r-stu { margin: 34px 0; } .r-stu .sub { color: var(--ink-2); font-size: 14.5px; } .r-st { padding: 0; margin-top: 10px; overflow: hidden; }
 .r-st summary { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 14px 18px; cursor: pointer; list-style: none; font: 400 15px var(--body); } .r-st summary::-webkit-details-marker { display: none; }
 .r-st summary > b { font: 500 17px var(--display); min-width: 140px; } .r-st[open] summary { border-bottom: 1px solid var(--line); }
@@ -1086,7 +1089,13 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 .r-hard { margin: 0; padding-left: 20px; display: grid; gap: 8px; } .r-hard span { display: block; color: var(--ink-2); font-size: 14.5px; } .r-steps { margin: 0; padding-left: 22px; display: grid; gap: 6px; } .r-eval > .btn { justify-self: start; margin-top: 8px; }
 @media (max-width: 620px) { .r-bands { grid-template-columns: 1fr; } .r-lostn { margin-left: 0; } }
 @media print { .r-st { break-inside: avoid; } .r-st:not([open]) .r-lost { display: none; } }
-/* classes and homework list */
+.teach > .t-tc { margin: 0 0 22px; padding: 16px 18px; } .t-tc-use summary { cursor: pointer; font: 500 14px var(--body); color: var(--ink-2); margin-top: 4px; } .t-tc-use .t-link { margin-top: 8px; }
+.t-tcode { font: 600 14px ui-monospace, Menlo, monospace; }
+/* teacher code sign-in, classes and homework list, admin */
+.t-tc h2 { display: flex; align-items: center; gap: 10px; font-size: 20px; } .t-tc h2 i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #fff; font: 500 15px var(--display); font-style: normal; }
+.t-tc.is-in { border-style: solid; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; justify-content: space-between; background: var(--good-tint); }
+.t-open { display: grid; gap: 8px; padding: 18px 20px; margin-bottom: 18px; } .t-open label { font: 500 15px var(--body); } .t-open input { font: 500 16px ui-monospace, Menlo, monospace; }
+.t-alt { padding: 12px 18px; margin: 26px 0 10px; } .t-alt > summary { cursor: pointer; font: 500 14.5px var(--body); color: var(--ink-2); } .t-alt[open] > summary { margin-bottom: 12px; }
 .rc-hello { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 6px 0 16px; } .rc-hello h2 { font-size: 24px; } .rc-hello p { flex: 1 1 320px; color: var(--ink-2); font: 400 15.5px/1.5 var(--body); }
 .rc-classes { display: grid; gap: 16px; } .rc-class { padding: 16px 18px; } .rc-class > header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; } .rc-class h3 { font-size: 21px; } .rc-class > header span { color: var(--ink-3); font-size: 14px; }
 .rc-hw { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -1095,7 +1104,12 @@ html.rv-on.qpt-dock .rv { right: clamp(420px, 44vw, 760px); }
 .rc-n { font-size: 14px; color: var(--ink-2); } .rc-go { font: 500 14px var(--body); display: flex; align-items: center; gap: 6px; } .r-pcb.none { background: #e6ebf1; color: var(--ink-3); }
 .rc-bar { position: sticky; top: 70px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; margin: 6px 0 18px; border-radius: 14px; background: rgba(255, 255, 255, .92); box-shadow: var(--shadow); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
 .rc-bar > div { display: grid; flex: 1 1 260px; } .rc-bar b { font: 500 17px var(--display); } .rc-bar small { color: var(--ink-3); font-size: 13.5px; }
+.ad-list { margin: 26px 0; } .ad-list h2 { margin-bottom: 10px; } .ad-t code { font-size: 13px; } .ad-act { display: flex; flex-wrap: wrap; gap: 6px; } .ad-t td, .ad-t th { text-align: left; white-space: nowrap; }
 @media (max-width: 680px) { .rc-row { grid-template-columns: 1fr auto; } .rc-n { grid-column: 1; } .rc-go { grid-column: 1 / -1; } .rc-bar { top: 60px; } }
+/* student's name before the questions */
+.hw-who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 4px; font: 400 15px var(--body); }
+.hw-who.is-ask { display: grid; gap: 8px; padding: 16px 18px; border-radius: 14px; background: var(--sun-tint); } .hw-who.is-ask label { font: 400 15.5px var(--body); } .hw-who.is-ask input { font: 500 16px var(--body); }
+.hw-who input.is-bad { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad-tint); } .hw-handin { justify-self: start; }
 /* Classroom Question flow */
 .hw-paste .hw-big { font: 500 20px var(--display); color: var(--good); } .hw-steps { margin: 4px 0 6px; padding-left: 22px; display: grid; gap: 4px; font: 400 15.5px/1.5 var(--body); }
 kbd { display: inline-block; padding: 1px 7px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; background: #fff; font: 500 13px ui-monospace, Menlo, monospace; }
