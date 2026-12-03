@@ -19,7 +19,7 @@
     lessons: './js/views/lessons.js?v=balanced',
     progress: './js/views/progress.js?v=auditfix1',
     compare: './js/views/compare.js',
-    'boss-battle': './js/views/boss.js?v=ecbizfix1', boss: './js/views/boss.js?v=ecbizfix1',
+    'boss-battle': './js/views/boss.js?v=ecbizfix2', boss: './js/views/boss.js?v=ecbizfix2',
     mocks: './js/views/mocks.js?v=resume1', 'ai-marker': './js/views/ai-marker.js?v=fresh-9',
     videos: './js/views/videos.js?v=49',
     misc: './js/views/misc.js?v=auditfix3', review: './js/views/misc.js?v=auditfix3',

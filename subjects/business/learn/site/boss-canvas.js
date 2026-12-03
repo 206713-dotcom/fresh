@@ -33,6 +33,7 @@
   var MASTERY_DAYS = 2;
   var JETPACK_COST = 200;
   var JETPACK_SECONDS = 3;
+  var JETPACK_HOLD_MS = 1000;
   var REVIVE_REQUIRED = 10;
   var FLAG_MAX_TRACKED = 500;
   var FLAG_MAX_NOTE = 240;
@@ -985,6 +986,7 @@
   }
   function cleanup(st) {
     st.destroyed = true;
+    if (st.game) jumpEnd(st);
     stopLoop(st);
     clearQuestionTimer(st);
     clearFloats(st);
@@ -995,6 +997,7 @@
     st.game = null;
   }
   function showScreen(st, screen) {
+    if (st.game) jumpEnd(st);
     stopLoop(st);
     clearQuestionTimer(st);
     clearFloats(st);
@@ -1191,6 +1194,7 @@
   }
 
   function startBattle(st, stage, diffId, continueRun) {
+    if (st.game) jumpEnd(st);
     if (!st.bank.length) {
       st.bankError = 'The question bank is not available yet — the fight needs questions.';
       showScreen(st, 'lobby');
@@ -1221,7 +1225,7 @@
       lastQuestion: now(), lastBossAttack: now(),
       invincibleUntil: 0, shake: 0, flash: 0,
       jetpackActive: false, jetpackEnd: 0, jetpackCooldownEnd: 0,
-      holdStart: 0, holdTriggered: false, pendingSalvo: 0,
+      holdStart: 0, holdTriggered: false, holdSource: '', pendingSalvo: 0,
       question: null, selected: -1, qTimer: 0, feedback: null, pendingAction: null,
       state: 'playing', pausedAt: 0, lastHud: 0,
       sky: null, floor: null
@@ -1280,13 +1284,23 @@
      * pen and mouse without any extra libraries. */
     function down(e) {
       if (e.currentTarget.setPointerCapture) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} }
-      jumpStart(st);
+      jumpStart(st, 'canvas');
     }
-    function up() { jumpEnd(st); }
+    function up() { jumpEnd(st, 'canvas'); }
+    function jetDown(e) {
+      var node = e.target && e.target.closest ? e.target.closest('[data-act="jetpack"]') : null;
+      if (!node || node.disabled) return;
+      if (node.setPointerCapture) { try { node.setPointerCapture(e.pointerId); } catch (err) {} }
+      e.preventDefault();
+      startJetpackHold(st, 'button');
+    }
+    function jetUp() { jumpEnd(st, 'button'); }
     canvas.addEventListener('pointerdown', down);
     canvas.addEventListener('pointerup', up);
     canvas.addEventListener('lostpointercapture', up);
     canvas.addEventListener('pointercancel', up);
+    st.content.addEventListener('pointerdown', jetDown);
+    st.content.addEventListener('lostpointercapture', jetUp);
 
     var onKeyDown = function (e) { handleKeyDown(st, e); };
     var onKeyUp = function (e) { handleKeyUp(st, e); };
@@ -1294,6 +1308,8 @@
     var onBlur = function () { jumpEnd(st); };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('pointerup', jetUp);
+    window.addEventListener('pointercancel', jetUp);
     window.addEventListener('blur', onBlur);
     document.addEventListener('visibilitychange', onVis);
     st.controlsCleanup = function () {
@@ -1301,8 +1317,12 @@
       canvas.removeEventListener('pointerup', up);
       canvas.removeEventListener('lostpointercapture', up);
       canvas.removeEventListener('pointercancel', up);
+      st.content.removeEventListener('pointerdown', jetDown);
+      st.content.removeEventListener('lostpointercapture', jetUp);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('pointerup', jetUp);
+      window.removeEventListener('pointercancel', jetUp);
       window.removeEventListener('blur', onBlur);
       document.removeEventListener('visibilitychange', onVis);
     };
@@ -1320,9 +1340,9 @@
       var flying = g.jetpackActive && now() < g.jetpackEnd;
       var cool = Math.max(0, Math.ceil((g.jetpackCooldownEnd - now()) / 1000));
       jet = '<button type="button" data-act="jetpack" class="kbd-jet"' + (flying || cool > 0 ? ' disabled' : '') +
-        ' title="Activate 3-second sustained rocket flight (Hold Space or click)">' + ico('rocket', 14) +
+        ' title="Hold for 1 second to fly (Space, Shift, W, J, arena or this button)">' + ico('rocket', 14) +
         '<span>' + (flying ? 'FLYING (' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's)'
-          : cool > 0 ? 'Cooldown (' + cool + 's)' : '🚀 JETPACK (Hold Space)') + '</span></button>';
+          : cool > 0 ? 'Cooldown (' + cool + 's)' : '🚀 JETPACK (Hold 1s)') + '</span></button>';
     } else {
       jet = '<button type="button" data-act="buyjet" class="kbd-jet" title="Purchase Quantum Jetpack for ' + JETPACK_COST + ' GIS Points">' +
         ico('rocket', 14) + '<span>Get Jetpack (' + JETPACK_COST + '✦)</span></button>';
@@ -1403,7 +1423,7 @@
         var cool = Math.max(0, Math.ceil((g.jetpackCooldownEnd - now()) / 1000));
         jetHtml = '<span>' + (flying
           ? '🚀 JETPACK ACTIVE: ' + Math.max(0, (g.jetpackEnd - now()) / 1000).toFixed(1) + 's'
-          : cool > 0 ? '⏳ Thruster cool: ' + cool + 's' : 'Jetpack ready [Shift / W]') + '</span>';
+          : cool > 0 ? '⏳ Thruster cool: ' + cool + 's' : 'Jetpack ready [Hold Space 1s]') + '</span>';
       }
       if (jetHtml !== st._jetHtml) { jetHost.innerHTML = jetHtml; st._jetHtml = jetHtml; }
     }
@@ -1677,16 +1697,29 @@
   /* Controls                                                             */
   /* ------------------------------------------------------------------ */
 
-  function jumpStart(st) {
+  function startJetpackHold(st, source) {
     var g = st.game;
-    if (!g || g.state !== 'playing') return;
-    if (!g.holdStart) { g.holdStart = now(); g.holdTriggered = false; handleJump(st); }
+    if (!g || g.state !== 'playing' || g.holdStart) return false;
+    g.holdStart = now();
+    g.holdTriggered = false;
+    g.holdSource = source || 'key';
+    return true;
   }
-  function jumpEnd(st) {
+  function endJetpackHold(st, source) {
     var g = st.game;
     if (!g) return;
-    g.holdStart = 0; g.holdTriggered = false;
+    if (source && g.holdSource && g.holdSource !== source) return;
+    if (g.jetpackActive) {
+      g.jetpackActive = false;
+      g.jetpackEnd = 0;
+      g.jetpackCooldownEnd = now() + 7000;
+    }
+    g.holdStart = 0; g.holdTriggered = false; g.holdSource = '';
   }
+  function jumpStart(st, source) {
+    if (startJetpackHold(st, source || 'key')) handleJump(st);
+  }
+  function jumpEnd(st, source) { endJetpackHold(st, source); }
   function handleJump(st) {
     var g = st.game;
     if (!g || g.state !== 'playing') return;
@@ -1752,19 +1785,21 @@
     if (g.state !== 'playing') return;
     if (target && target.closest && target.closest('button, a')) return;
     if (e.code === 'Space' || e.code === 'ArrowUp') {
-      e.preventDefault(); jumpStart(st);
+      e.preventDefault();
+      if (!e.repeat) jumpStart(st, 'key');
     } else if (e.code === 'KeyF' && !e.repeat) {
       e.preventDefault(); handleShoot(st);
     } else if (e.code === 'KeyR' && !e.repeat) {
       e.preventDefault(); handleRefill(st);
     } else if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyW' || e.code === 'KeyJ') && !e.repeat) {
-      e.preventDefault(); handleJetpack(st);
+      e.preventDefault(); startJetpackHold(st, 'thrust');
     } else if (e.code === 'Escape' || e.code === 'KeyP') {
       e.preventDefault(); pauseBattle(st);
     }
   }
   function handleKeyUp(st, e) {
-    if (e.code === 'Space' || e.code === 'ArrowUp') jumpEnd(st);
+    if (e.code === 'Space' || e.code === 'ArrowUp') jumpEnd(st, 'key');
+    else if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyW' || e.code === 'KeyJ') jumpEnd(st, 'thrust');
   }
   function addFloat(st, text, x, y, color) {
     var host = st.content && st.content.querySelector('#eb-floats');
@@ -1840,7 +1875,7 @@
     var p = g.player;
     var flying = g.jetpackActive && t < g.jetpackEnd;
     if (g.jetpackActive && !flying) { g.jetpackActive = false; g.jetpackCooldownEnd = t + 7000; }
-    if (g.holdStart && !g.holdTriggered && t - g.holdStart >= 260) {
+    if (g.holdStart && !g.holdTriggered && t - g.holdStart > JETPACK_HOLD_MS) {
       g.holdTriggered = true;
       if (hasJetpack()) handleJetpack(st);
       else addFloat(st, '🚀 Hold to Fly! Get Jetpack in Shop (' + JETPACK_COST + '✦)', p.x, p.y - 25, '#fbbf24');
@@ -2259,6 +2294,7 @@
   function triggerQuestion(st, revive) {
     var g = st.game;
     if (!g) return;
+    jumpEnd(st);
     stopLoop(st); clearQuestionTimer(st);
     var q = pickQuestion(st, g.diff);
     if (!q) {
@@ -2407,6 +2443,7 @@
   function finishStage(st) {
     var g = st.game;
     if (!g || g.state === 'victory') return;
+    jumpEnd(st);
     var mult = (findById(DIFFICULTIES, g.diff) || DIFFICULTIES[0]).rewardMult;
     var claim = 'boss-stage:' + g.stage;
     g.stageReward = claimed(claim) ? 0 : 15;
@@ -2420,6 +2457,7 @@
   function endGame(st) {
     var g = st.game;
     if (!g) return;
+    jumpEnd(st);
     g.state = 'gameover'; g.question = null; g.feedback = null;
     clearQuestionTimer(st); stopLoop(st); renderOverlay(st);
   }
@@ -2511,7 +2549,8 @@
       case 'jump': handleJump(st); return;
       case 'shoot': handleShoot(st); return;
       case 'refill': handleRefill(st); return;
-      case 'jetpack': handleJetpack(st); return;
+      /* Jetpack is hold-only: pointerdown on this button starts the hold. */
+      case 'jetpack': return;
       case 'buyjet':
         if (points() < JETPACK_COST) {
           addFloat(st, 'Need ' + JETPACK_COST + ' GIS Points! (You have ' + points() + ')', 150, 100, '#ef4444');
@@ -2523,7 +2562,7 @@
           if (!ok || st.destroyed) return;
           syncCoins(st); sCrit(st);
           node.textContent = '🚀 Jetpack Unlocked!'; node.disabled = true;
-          addFloat(st, '🚀 QUANTUM JETPACK UNLOCKED! Press Shift / W to Fly!', 100, 120, '#06b6d4');
+          addFloat(st, '🚀 QUANTUM JETPACK UNLOCKED! Hold Space / Shift / W for 1s to Fly!', 100, 120, '#06b6d4');
           if (st.screen === 'shop') renderShop(st); else { renderHud(st); syncControls(st); }
         });
         return;
