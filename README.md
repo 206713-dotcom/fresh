@@ -25,6 +25,19 @@ The directory covers **13 subjects**. Some pages offer short worked examples. Th
 | Prepare for the Digital SAT, with lessons, adaptive mocks and 2,000 practice questions | [Fresh SAT](https://gisfresh.me/subjects/sat/) |
 | Learn about Fresh or get in touch | [About Us & Contacts](https://gisfresh.me/contacts.html) · [Subject contact forms](https://gisfresh.me/contacts.html#subjects) |
 
+## Read screenshots locally in English Study Desk
+
+Install [Ollama](https://ollama.com/download) and Python 3.10 or later. Open Ollama, or start it with `ollama serve` if it is not already running. Download the vision model and start Fresh from your local repository:
+
+```sh
+ollama pull gemma3:4b
+python3 scripts/serve-fresh-ollama.py
+```
+
+On Windows, use `py -3 scripts/serve-fresh-ollama.py` to start Fresh. Open [local English Study Desk](http://127.0.0.1:8765/english-study-desk/#timed/poetry). In a writing exercise, expand **Read a screenshot with Ollama**, choose an image, and select **Transcribe screenshot**. Correct any transcription errors, then select **Add to response**. Fresh adds the text to the end of your draft.
+
+Fresh sends the image to Ollama on the same computer. The server does not save screenshots to disk. This reader is available at the local address above.
+
 ## How AI helped
 
 AI coding assistants helped turn subject outlines into the original Fresh pages, build and revise website features, and troubleshoot how the separate apps work on one domain. The subject sections below describe concrete examples from that work. For contributed apps, the Fresh integration is the part we can document from this project. The original creators are credited for their work.

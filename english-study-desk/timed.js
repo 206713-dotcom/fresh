@@ -134,6 +134,7 @@ function timedView() {
       <output id="word-count" for="timed-answer" aria-live="off">0 words</output>
     </div>
     <textarea id="timed-answer" rows="10" aria-describedby="draft-status"></textarea>
+    ${screenshotReaderView()}
     <div class="timed-controls">
       <div class="actions" id="clock-controls">
         <label>Practice time <select id="timer-limit">
@@ -179,6 +180,7 @@ function wireTimed(section) {
   let cleared = "";
   const editor = $("#timed-answer");
   const marking = wireMarking(session,editor);
+  const resetScreenshot = wireScreenshotReader(editor,saveDraft);
   const select = $("#timed-topic");
   const limit = $("#timer-limit");
   const toggle = $("#timer-toggle");
@@ -294,6 +296,7 @@ function wireTimed(section) {
     $("#question-jump").hidden = total < 2;
     $("#question-index").max = total;
     $("#question-index").value = position;
+    resetScreenshot();
     editor.value = timedDrafts[draftId()] || "";
     marking.reset();
     limit.value = String(session.minutes);
