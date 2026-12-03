@@ -208,7 +208,7 @@
           },
           {
             name: 'Feedback',
-            desc: 'Tell us what broke, or what would make Business better.',
+            desc: 'Tell us what broke, or what would make Business better. Please don’t enter your name or email.',
             icon: '💬',
             hrefs: { workspace: 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform', learn: 'https://docs.google.com/forms/d/e/1FAIpQLSfujcWsOk5Kp0KFs2NlalKPPfgx6S5J6UTDIt2ykfC8ANiRYw/viewform' },
             sites: ['workspace', 'learn'],
