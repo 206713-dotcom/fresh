@@ -88,13 +88,13 @@ function questionHash(prompt) {
 }
 
 export const recallQuestions = topicOrder.flatMap((topicId, topicIndex) =>
-  studyTopics[topicId].flatMap((section) => section.facts.map((fact) => {
+  studyTopics[topicId].flatMap((section, sectionIndex) => section.facts.map((fact) => {
     const hash = questionHash(fact.prompt);
     const correct = (hash >>> 12) % 4;
     const options = chooseOptions(fact, section.facts, topicIndex);
     const rotation = (hash >>> 6) % options.length;
     const choices = [...options.slice(rotation), ...options.slice(0, rotation)];
     choices.splice(correct, 0, fact.answer);
-    return [topicId, fact.prompt, choices, correct, fact.explanation];
+    return [topicId, fact.prompt, choices, correct, fact.explanation, sectionIndex];
   }))
 );
