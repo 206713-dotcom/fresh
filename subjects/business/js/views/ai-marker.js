@@ -92,7 +92,7 @@
   var KNOWLEDGE_TERMS = [
     "fixed costs", "variable costs", "fixed cost", "variable cost", "revenue", "profit",
     "break-even", "margin of safety", "market segmentation", "niche market", "mass market",
-    "economies of scale", "diseconomies of scale", "product life cycle", "price elasticity",
+    "economies of scale", "diseconomies of scale", "product life cycle",
     "demand", "supply", "equilibrium", "sole trader", "unlimited liability", "limited liability",
     "partnership", "private limited company", "public limited company", "plc", "ltd",
     "joint venture", "franchise", "franchisee", "franchisor", "quality control", "quality assurance",
@@ -151,7 +151,7 @@
     "interest rate", "tax", "tariff", "recession", "sustainability", "export", "import",
     "factors of production", "land", "labour", "labor", "capital", "enterprise", "primary sector",
     "secondary sector", "tertiary sector", "industrialization", "joint venture", "franchise",
-    "market research", "segmentation", "elasticity", "promotion", "distribution", "e-commerce",
+    "market research", "segmentation", "promotion", "distribution", "e-commerce",
     "delegation", "batch production", "flow production", "job production", "automation", "kaizen",
     "current ratio", "gross profit", "net profit", "inventory", "qualitative", "quantitative",
     "competitiveness", "unit cost", "customer loyalty", "market share", "target market", "continuity",
