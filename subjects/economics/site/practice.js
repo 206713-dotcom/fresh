@@ -8,7 +8,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('economics-written-marker.mjs?v=1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=model-answer-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const discussionPreviewKey = 'ecbiz-economics-discussion-preview';
   const READY = 'The marker is ready. Your answers stay on this device.';
@@ -168,6 +168,36 @@
       <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div></div>`;
   }
+  function modelAnswerAction(id) {
+    return `<div data-model-answer><button type="button" class="btn small" data-generate-model-answer="${esc(id)}">Generate model answer</button> <span role="status"></span></div>`;
+  }
+
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('[data-generate-model-answer]');
+    if (!button || button.disabled) return;
+    const action = button.closest('[data-model-answer]');
+    const status = action.querySelector('[role="status"]');
+    button.disabled = true;
+    status.textContent = 'Waiting for the local AI…';
+    try {
+      await EconTools.loadEconomicsMarker();
+      const answer = await ecbizMarking.requestModelAnswer(button.dataset.generateModelAnswer, message => {
+        status.textContent = message;
+      });
+      if (!answer) throw new Error('Model answer unavailable');
+      if (!action.isConnected) return;
+      action.insertAdjacentHTML('afterend', answer);
+      const summary = action.nextElementSibling.querySelector('summary');
+      const wasFocused = document.activeElement === button;
+      action.remove();
+      if (wasFocused) summary?.focus();
+    } catch {
+      status.textContent = 'The local AI couldn’t verify a model answer. Try again or use the mark scheme.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   function resultHtml(r, q) {
     if (!r) return '';
     const c = r.coaching || {}, pct = Math.max(0, Math.min(1, (r.score || 0) / q.marks));
@@ -175,7 +205,7 @@
     return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${Math.round(pct * 100)}"><b>${esc(r.score)}</b><span>/ ${q.marks}</span></div><div><p class="kicker">${r.provisional === false ? 'Mark' : 'Provisional AI mark'}${r.discussionPreview ? ' · Discussion preview' : ''}${r.band && r.band !== 'point-based' ? ' · Band ' + esc(r.band) : ''}</p>${para(r.feedback)}</div></div>
       ${r.credits && r.credits.length ? `<div class="wr-sec"><h5>What earned credit</h5><ul>${r.credits.map(x => `<li><b>${esc(x.criterion)}</b>${x.evidence ? ` <q>${esc(x.evidence)}</q>` : ''}</li>`).join('')}</ul></div>` : ''}
       ${sec('What worked', c.strengths)}${sec('What to improve', c.gaps)}${sec('How to reach full marks', c.next || (r.score < q.marks ? r.nextStep : ''))}
-      ${r.modelResponse && (r.modelResponseVerified || r.diagram) ? `<details class="wr-model"><summary>Model answer${r.modelResponseVerified ? ' · checked by the marker' : ''}</summary>${para(r.modelResponse)}</details>` : ''}</div>`;
+      ${r.modelResponse && (r.modelResponseVerified || r.diagram) ? `<details class="wr-model"><summary>Model answer${r.modelResponseVerified ? ' · checked by the marker' : ''}</summary>${para(r.modelResponse)}</details>` : r.diagram ? '' : modelAnswerAction(q.id)}</div>`;
   }
   // wire every written question inside root; find(id) returns the question
   function wire(root, find, onMarked) {
@@ -200,5 +230,5 @@
     });
   }
   check();
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, modelAnswerAction, state: () => state };
 })();

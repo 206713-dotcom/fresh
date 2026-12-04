@@ -272,7 +272,7 @@ function revisionWritingGuide(question, versions) {
     return '<article class="writing-version"><h4>' + title + '</h4><details><summary>Submitted answer</summary><p class="mark-scheme">' +
       escapeHtml(answer) + '</p></details>' +
       (version.grade ? '<div class="feedback">' + ecbizMarking.feedback(version.grade, question.marks, answer, question.scheme) +
-        ecbizMarking.modelAnswer(version.grade, question.marks) + '</div>' : '') + '</article>';
+        ecbizMarking.modelAnswer(version.grade, question.marks, question.id) + '</div>' : '') + '</article>';
   };
   const recent = versions.slice(-2).map((version,index)=>renderVersion(version,versions.length-Math.min(versions.length,2)+index)).join('');
   const earlier = versions.slice(0,-2).map((version,index)=>'<details><summary>Version '+(index+1)+'</summary>'+renderVersion(version,index)+'</details>').join('');
@@ -476,7 +476,7 @@ function revisionAttempt(state) {
   const pending = written.filter(({ key }) => isPending(key)).length;
   const earned = score + written.reduce((total, { key }) => total + (state.grades?.[key]?.score ?? 0), 0);
   const marker = typeof ecbizMarking === 'undefined' ? null : ecbizMarking;
-  const writtenFeedback = (key, max, scheme, model, diagram) => {
+  const writtenFeedback = (key, max, scheme, model, diagram, id = key) => {
     if (!review) return '';
     const grade = state.grades?.[key];
     const outcome = grade ? (grade.score === max ? 'correct' : grade.score === 0 ? 'incorrect' : 'partial') :
@@ -495,7 +495,7 @@ function revisionAttempt(state) {
       (error ? '<p>Marking paused. ' + escapeHtml(error) + ' Your answer is saved.</p>' : '') +
       markScheme + (diagram ? '' : answerComparisonLink(max)) +
       (retry ? '<button type="button" data-retry-mock-part="' + escapeHtml(key) + '">Retry marking this answer</button>' : '') +
-      (!isPending(key) && marker ? marker.modelAnswer(grade ?? {diagram, modelResponse:model}, max) : '') + '</div>';
+      (!isPending(key) && marker ? marker.modelAnswer(grade ? {...grade, diagram} : {diagram, modelResponse:model}, max, id) : '') + '</div>';
   };
   const input = (id, value) => '<label class="field">Your answer<textarea maxlength="8000" name="' + escapeHtml(id) + '"' +
     (review ? ' readonly' : '') + '>' + escapeHtml(value ?? '') + '</textarea></label>';
@@ -537,7 +537,7 @@ function revisionAttempt(state) {
             diagramEditor(key) + '<details><summary>Upload a photo instead</summary><label class="field">Upload a diagram<input type="file" accept="image/png,image/jpeg,image/webp" data-mock-diagram="' +
             key + '"></label><p id="revision-diagram-status-' + key + '" role="status">' +
             (state.images?.[key]?'Uploaded photo saved. Use the editor to replace it.':'')+'</p></details>') : '') +
-          input(key,state.answers[key]) + writtenFeedback(key,points,scheme,model,diagram) + '</section>';
+          input(key,state.answers[key]) + writtenFeedback(key,points,scheme,model,diagram,revisionPaper2Id(state.paper,group.index,index)) + '</section>';
       }).join('') + '</fieldset></div></div></section>';
   }).join('') : bank.map((question, index) =>
     '<section class="panel"><h2>' + (index + 1) + '. ' + escapeHtml(question.q) + ' [' + question.marks + ']</h2>' +
