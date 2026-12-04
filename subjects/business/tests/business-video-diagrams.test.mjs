@@ -51,16 +51,16 @@ test('break-even: the topic video carries the documented numbers', () => {
   assert.match(specLine('VID_U4_02:8'), /maxV: 7200/, 'the recap y-axis reaches $7.2k');
 });
 
-test('break-even: the syllabus video uses £24,000 / £9 / £15 and 4,000 bottles', () => {
+test('break-even: the syllabus video uses $24,000 / $9 / $15 and 4,000 bottles', () => {
   const build = specLine('VID_U4_0403:2');
-  assert.match(build, /fc: 24000/, 'fixed costs £24,000');
-  assert.match(build, /vc: 9/, 'variable cost £9 a bottle');
-  assert.match(build, /pr: 15/, 'price £15 a bottle');
+  assert.match(build, /fc: 24000/, 'fixed costs $24,000');
+  assert.match(build, /vc: 9/, 'variable cost $9 a bottle');
+  assert.match(build, /pr: 15/, 'price $15 a bottle');
   assert.match(build, /maxQ: 8000/, 'output axis reaches 8,000 bottles');
-  assert.match(build, /maxV: 120000/, 'money axis reaches £120,000');
-  assert.match(build, /cur: "£"/, 'pounds, not dollars');
+  assert.match(build, /maxV: 120000/, 'money axis reaches $120,000');
+  assert.match(build, /cur: "\$"/, 'dollars, not pounds');
   assert.match(build, /unit: "bottles"/, 'bottles, not loaves');
-  // 24,000 / (15 - 9) = 4,000 bottles, 4,000 x 15 = £60,000
+  // 24,000 / (15 - 9) = 4,000 bottles, 4,000 x 15 = $60,000
   assert.equal(24000 / (15 - 9), 4000);
   assert.equal(4000 * 15, 60000);
 
@@ -73,12 +73,12 @@ test('break-even: scene 8 moves the point to 2,000 and 3,000', () => {
   const moves = specLine('VID_U4_0403:7');
   assert.match(moves, /\{ bemoves: \{/, 'the scene uses the two-panel moves spec');
   assert.match(moves, /fc: 24000, vc: 9, pr: 15/, 'it starts from the base costs');
-  assert.match(player, /Raise the price to " \+ cur \+ "21"/, 'left panel raises the price to £21');
-  assert.match(player, /Cut fixed costs to " \+ cur \+ "18,000"/, 'right panel cuts fixed costs to £18,000');
-  assert.equal(24000 / (21 - 9), 2000, 'price £21 gives break-even 2,000');
-  assert.equal(18000 / (15 - 9), 3000, 'fixed costs £18,000 give break-even 3,000');
-  assert.match(player, /Contribution " \+ cur \+ "12: break-even 2,000"/, 'the panel states contribution £12 and 2,000');
-  assert.match(player, /Contribution " \+ cur \+ "6: break-even 3,000"/, 'the panel states contribution £6 and 3,000');
+  assert.match(player, /Raise the price to " \+ cur \+ "21"/, 'left panel raises the price to $21');
+  assert.match(player, /Cut fixed costs to " \+ cur \+ "18,000"/, 'right panel cuts fixed costs to $18,000');
+  assert.equal(24000 / (21 - 9), 2000, 'price $21 gives break-even 2,000');
+  assert.equal(18000 / (15 - 9), 3000, 'fixed costs $18,000 give break-even 3,000');
+  assert.match(player, /Contribution " \+ cur \+ "12: break-even 2,000"/, 'the panel states contribution $12 and 2,000');
+  assert.match(player, /Contribution " \+ cur \+ "6: break-even 3,000"/, 'the panel states contribution $6 and 3,000');
   assert.match(player, /baseQ: 4000, baseV: 60000/, 'the old 4,000 point is ghosted on both panels');
 });
 

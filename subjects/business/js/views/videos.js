@@ -654,8 +654,9 @@
     }
 
     ctx.save();
-    ctx.globalAlpha = .10;
-    picture(ctx, art[1], 8, 426, 232, accentAt(0));
+    ctx.globalAlpha = .05;
+    /* keep the bottom-left motif out of the chart's axis-label column (x 80-200) */
+    picture(ctx, art[1], -30, 660, 110, accentAt(0));
     picture(ctx, art[2], W - 252, 103, 246, accentAt(1));
     ctx.restore();
 
@@ -1838,9 +1839,9 @@
   };
   /* Approved custom draw spec: 4.4.3 break-even chart from the worker's
      draw_spec note. Fixed costs 24000, variable 9 per unit, price 15. */
-  TEACH["VID_U4_0403:3"] = { be: { fc: 24000, vc: 9, price: 15, xmax: 6000, be: 4000, xlabel: "Output (bottles)", ylabel: "Revenue / costs (GBP)" } };
-  TEACH["VID_U4_0403:5"] = { be: { fc: 24000, vc: 9, price: 15, xmax: 6000, be: 4000, shade: true, xlabel: "Output (bottles)", ylabel: "Revenue / costs (GBP)" } };
-  TEACH["VID_U4_0403:8"] = { be: { fc: 24000, vc: 9, price: 15, xmax: 6000, be: 4000, compare: [{ label: "Price 21", be: 2000 }, { label: "Fixed costs 18000", be: 3000 }], xlabel: "Output (bottles)", ylabel: "Revenue / costs (GBP)" } };
+  TEACH["VID_U4_0403:3"] = { be: { fc: 24000, vc: 9, price: 15, xmax: 6000, be: 4000, xlabel: "Output (bottles)", ylabel: "Revenue / costs ($)" } };
+  TEACH["VID_U4_0403:5"] = { be: { fc: 24000, vc: 9, price: 15, xmax: 6000, be: 4000, shade: true, xlabel: "Output (bottles)", ylabel: "Revenue / costs ($)" } };
+  TEACH["VID_U4_0403:8"] = { be: { fc: 24000, vc: 9, price: 15, xmax: 6000, be: 4000, compare: [{ label: "Price 21", be: 2000 }, { label: "Fixed costs 18000", be: 3000 }], xlabel: "Output (bottles)", ylabel: "Revenue / costs ($)" } };
   Object.keys(TEACH2).forEach(function (k) {
     var v = TEACH2[k];
     if (v.cols) v = { cols: v.cols };
@@ -3232,8 +3233,9 @@
     }
 
     ctx.save();
-    ctx.globalAlpha = .10;
-    picture(ctx, art[1], 8, 426, 232, accentAt(0));
+    ctx.globalAlpha = .05;
+    /* keep the bottom-left motif out of the chart's axis-label column (x 80-200) */
+    picture(ctx, art[1], -30, 660, 110, accentAt(0));
     picture(ctx, art[2], W - 252, 103, 246, accentAt(1));
     ctx.restore();
 
