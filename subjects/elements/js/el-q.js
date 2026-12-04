@@ -1,0 +1,210 @@
+/* Elements — exam-style questions, and the one question card used everywhere (Practise, Study, Tests and sets).
+   The question bank holds original questions written in the style of past papers: several parts, marks in
+   brackets, and a mark scheme with method and accuracy marks. They are sorted Easy, Medium and Hard, as on
+   Save My Exams. Parts with a number or expression for an answer are checked as you type them; the rest you
+   mark yourself against the mark scheme. Generated questions (el-practice.js) also run in the same card.
+   A bank file is js/bank/<lesson>.js: EL.bank.add(lesson, [question]), and js/bank/index.js lists the counts.
+   question: { d: 1 | 2 | 3, c: 0 for non-calculator, q: stem, f: svg figure, p: [part] } or a single part inline.
+   part: { q, m: marks, n: [numbers] | e: 'expression in x', sf, dp, ord, a: answer (TeX), ms: [mark-scheme lines] }. */
+(function () {
+  const EL = window.EL, esc = EL.esc, chev = '<span class="chev" aria-hidden="true">›</span>';
+  const B = (EL.bank = EL.bank || {});
+  B.idx = B.idx || {}; B.q = {}; B.by = {};
+  const total = (x) => (x.p ? x.p.reduce((s, p) => s + (p.m || 1), 0) : x.m || 1);
+  B.add = (id, list) => { B.by[id] = list.map((x, k) => { const qid = id + ':' + (k + 1); x.qid = qid; x.t = id; x.tm = total(x); B.q[qid] = x; return qid; }); };
+  B.count = (id, d) => { const c = B.idx[id]; return c ? (d ? c[d - 1] || 0 : c.reduce((a, b) => a + b, 0)) : 0; };
+  EL.script = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  const loading = {};
+  B.load = (ids) => Promise.all([].concat(ids).filter((id) => B.idx[id] && !B.by[id]).map((id) => loading[id] || (loading[id] = EL.script(`js/bank/${id}.js?v=${EL.V || 1}`).catch(() => { delete loading[id]; }))));
+  B.of = (id, d) => (B.by[id] || []).map((k) => B.q[k]).filter((x) => !d || x.d === d);
+  EL.LEVEL = ['', 'Easy', 'Medium', 'Hard'];
+
+  /* generated questions: one or two worked steps count as Easy, three or more as Medium */
+  EL.genLevel = (q) => q.d || (q.sol.length >= 3 ? 2 : 1);
+  EL.genAt = (id, seed, d) => {
+    const g = EL.gens[id]; if (!g) return null;
+    for (let s = seed; s < seed + 60; s++) { const q = g(EL.rng(s)); if (!d || EL.genLevel(q) === d) return { k: 'gen', t: id, s }; }
+    return null;
+  };
+  EL.itemLesson = (it) => (it.k === 'bank' ? (B.q[it.q] ? B.q[it.q].t : it.q.split(':')[0]) : it.t);
+  EL.itemReady = (it) => (it.k === 'bank' ? B.load(it.q.split(':')[0]) : Promise.resolve());
+
+  /* ---------- the card ---------- */
+  const MARKS = /\[((?:d?M|A|B|E|SC)\d(?:ft)?(?:[ ,]+(?:d?M|A|B|E|SC)\d(?:ft)?)*)\]/g;
+  const msLine = (s) => EL.mtext(String(s).replace(MARKS, (m, c) => '\u0002' + c + '\u0003')).replace(/\u0002([^\u0003]*)\u0003/g, (m, c) => `<span class="mk">${esc(c)}</span>`);
+  const hintOf = (p) => (p.e ? 'Type an expression, e.g. 3x^2 - 2x + 1.' : p.sf ? `Give your answer to ${p.sf} significant figures.` : p.dp != null ? `Give your answer to ${p.dp} decimal place${p.dp === 1 ? '' : 's'}.` : p.n && p.n.length > 1 ? 'Type each value, separated by commas.' : 'Fractions like 3/4 and roots like sqrt(2) are fine.');
+  /* a generated question, dressed as a one-part question */
+  function fromGen(it) {
+    const g = EL.gens[it.t]; if (!g) return null;
+    const q = g(EL.rng(it.s)), d = EL.genLevel(q);
+    return { d, t: it.t, gen: q, q: '', tm: d, p: [{ q: q.q, m: d, n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, a: q.a, steps: q.sol, how: q.how }] };
+  }
+  /* a one-part question keeps its part's fields at the top level */
+  const one = (x) => ({ q: '', m: x.m, n: x.n, e: x.e, vars: x.vars, tol: x.tol, sf: x.sf, dp: x.dp, ord: x.ord, a: x.a, ms: x.ms, how: x.how });
+  /* any item as { d, t, tm, q (stem), f, c, p: [parts] } */
+  EL.qOf = (it) => {
+    const x = it.k === 'bank' ? B.q[it.q] : fromGen(it); if (!x) return null;
+    return x.p ? x : Object.assign({}, x, { p: [one(x)] });
+  };
+  /* one finished question: lesson progress, today's count, and the "My mistakes" set */
+  EL.record = (it, s) => {
+    const id = EL.itemLesson(it), ok = s.got === s.of || (s.of >= 4 && s.got / s.of >= 0.75);
+    if (EL.byId[id]) {
+      const [a, n] = EL.P.p[id] || [0, 0]; EL.P.p[id] = [a + (ok ? 1 : 0), n + 1];
+      EL.P.h = EL.P.h || {}; (EL.P.h[id] = EL.P.h[id] || []).push(ok ? 1 : 0); if (EL.P.h[id].length > 12) EL.P.h[id].shift();
+      EL.save(); EL.rev.add(id);
+    }
+    EL.act.answer(ok);
+    const key = it.k === 'bank' ? { k: 'bank', q: it.q } : { k: 'gen', t: it.t, s: it.s };
+    if (s.got < s.of) EL.sets.mistake(key); else EL.sets.fixed(key);
+    return ok;
+  };
+  function checkPart(p, src) {
+    src = String(src).trim(); if (!src) return false;
+    if (p.e) {
+      const s = src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, '').replace(p.diffConst ? /\+\s*c\s*$/i : /$^/, '');
+      if (EL.sameExpr(s, p.e, p.vars || ['x'])) return true;
+      if (p.diffConst) { const f = EL.parse(s), g = EL.parse(p.e); if (!f || !g) return false; const d = []; for (const x of [0.4, 0.9, 1.3, 1.8]) { try { d.push(f({ x }) - g({ x })); } catch (e) { return false; } } return d.every((v) => isFinite(v) && Math.abs(v - d[0]) < 1e-6); }
+      return false;
+    }
+    if (p.n) return EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, ordered: p.ord }, src);
+    return false;
+  }
+  EL.checkPart = checkPart;
+  const label = (i, n) => (n > 1 ? `(${String.fromCharCode(97 + i)})` : '');
+
+  /* mode: 'practise' (check as you go), 'test' (answers kept until the end), 'review' (marked, with mark schemes) */
+  EL.qcard = function (host, it, o = {}) {
+    const x = it.k === 'bank' ? B.q[it.q] : fromGen(it);
+    if (!x) { host.innerHTML = '<p class="qc-miss">This question could not be found.</p>'; return null; }
+    const lesson = EL.byId[x.t], parts = x.p || [one(x)], stem = x.q;
+    const mode = o.mode || 'practise', st = o.state || { ans: parts.map(() => ''), got: parts.map(() => null), auto: parts.map(() => false), tries: parts.map(() => 0) };
+    const single = parts.length === 1;
+    const autoP = (p) => !!(p.n || p.e);
+    host.innerHTML = `
+      <article class="qc lv${x.d}" aria-label="${esc(o.num || 'Question')}">
+        <header class="qc-h">
+          <span class="lv lv${x.d}">${EL.LEVEL[x.d]}</span>
+          ${o.num ? `<span class="qc-n">${esc(o.num)}</span>` : ''}
+          ${o.link !== false && lesson ? `<a class="qc-t" href="#t/${lesson.id}/learn">${esc(EL.num(lesson.id))} ${esc(lesson.title)}</a>` : ''}
+          <span class="qc-mk">${x.tm} mark${x.tm > 1 ? 's' : ''}</span>
+          ${x.c === 0 ? '<span class="qc-nc" title="In the exam, this would be on the non-calculator paper">Non-calculator</span>' : ''}
+          <span class="qc-tools">${EL.tools ? EL.tools.buttons() : ''}${o.save !== false ? `<button type="button" class="tb-b qc-save" aria-haspopup="true" title="Save to a question set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Save</span></button>` : ''}</span>
+        </header>
+        ${stem && !single ? `<div class="qc-stem">${EL.mtext(stem)}</div>` : ''}
+        ${x.f ? `<figure class="qc-fig">${x.f}</figure>` : ''}
+        <ol class="qc-parts${single ? ' one' : ''}">${parts.map((p, i) => `
+          <li class="qp" data-i="${i}">
+            <div class="qp-q">${label(i, parts.length) ? `<span class="qp-l">${label(i, parts.length)}</span>` : ''}<div class="qp-t">${EL.mtext(single ? [stem, p.q].filter(Boolean).join(' ') : p.q)}</div><span class="qp-m">[${p.m || 1}]</span></div>
+            ${autoP(p) ? `<form class="qp-f" autocomplete="off"><label class="sr" for="qi-${o.uid || ''}${i}">Answer${label(i, parts.length) ? ' to part ' + label(i, parts.length) : ''}</label><input class="q-in" id="qi-${o.uid || ''}${i}" spellcheck="false" placeholder="Your answer" value="${esc(st.ans[i] || '')}">${mode === 'practise' ? '<button class="pill" type="submit">Check</button>' : ''}</form><p class="qp-how">${esc(p.how || hintOf(p))}</p>` : mode === 'test' ? '<p class="qp-how">Work this part on paper. You will mark it yourself against the mark scheme at the end.</p>' : ''}
+            <div class="qp-fb" aria-live="polite"></div>
+            <div class="qp-ms" hidden></div>
+            <div class="qp-self" hidden></div>
+          </li>`).join('')}</ol>
+        ${mode === 'practise' ? `<footer class="qc-f"><button type="button" class="ax-link dark qc-show">${single && autoP(parts[0]) ? 'Show the answer' : 'Show the mark scheme'} ${chev}</button>${o.next ? `<button type="button" class="pill qc-next" hidden>${esc(o.next)}</button>` : ''}<p class="qc-score" aria-live="polite"></p></footer>` : ''}
+        <span class="stamp" aria-hidden="true">∎</span>
+      </article>`;
+    const card = host.querySelector('.qc'), P = [...host.querySelectorAll('.qp')];
+    const msHtml = (p) => p.ms ? `<p class="ms-h">Mark scheme</p><ol class="ms">${p.ms.map((s) => `<li>${msLine(s)}</li>`).join('')}</ol>${p.a ? `<p class="ms-a">Answer: ${EL.tex(p.a)}</p>` : ''}`
+      : `<p class="ms-h">Worked solution</p>${(p.steps || []).map((s) => `<div class="sol-l">${EL.tex(s, true)}</div>`).join('')}${p.a ? `<p class="ms-a">Answer: ${EL.tex(p.a)}</p>` : ''}`;
+    const done = () => st.got.every((g) => g != null);
+    const score = () => ({ got: st.got.reduce((s, g) => s + (g || 0), 0), of: x.tm, pending: st.got.filter((g) => g == null).length });
+    let reported = false;
+    function finish() {
+      if (!done()) return;
+      const s = score();
+      if (mode === 'practise') {
+        const sc = card.querySelector('.qc-score'); if (sc) sc.innerHTML = `<b>${s.got}</b> of ${s.of} mark${s.of > 1 ? 's' : ''}`;
+        const nx = card.querySelector('.qc-next'); if (nx) { nx.hidden = false; nx.focus({ preventScroll: true }); }
+        const sh = card.querySelector('.qc-show'); if (sh) sh.hidden = true;
+        if (s.got === s.of) { card.classList.remove('won'); void card.offsetWidth; card.classList.add('won'); }
+      }
+      if (!reported) { reported = true; if (o.onDone) o.onDone(s, it); }
+    }
+    /* self-marking: 0 … m marks for a part */
+    function selfMark(i) {
+      const p = parts[i], box = P[i].querySelector('.qp-self'), m = p.m || 1;
+      if (st.got[i] != null && st.auto[i]) return;
+      box.hidden = false;
+      box.innerHTML = `<span class="sm-k">Your marks for ${label(i, parts.length) ? 'part ' + label(i, parts.length) : 'this question'}</span><span class="sm-b" role="group">${Array.from({ length: m + 1 }, (_, k) => `<button type="button" data-k="${k}" aria-pressed="${st.got[i] === k}">${k}</button>`).join('')}</span>`;
+      box.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; st.got[i] = +b.dataset.k; box.querySelectorAll('button').forEach((z) => z.setAttribute('aria-pressed', z === b)); if (o.onChange) o.onChange(); finish(); };
+    }
+    function reveal(i, why) {
+      const p = parts[i], el = P[i];
+      const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
+      const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true;
+      const btn = el.querySelector('.qp-f .pill'); if (btn) btn.disabled = true;
+      if (why) el.querySelector('.qp-fb').innerHTML = why;
+      selfMark(i);
+    }
+    /* right first time earns every mark; right on the second try loses one */
+    const right = (i) => {
+      const p = parts[i], m = p.m || 1, second = st.tries[i] > 1, el = P[i];
+      st.got[i] = second ? Math.max(0, m - 1) : m; st.auto[i] = true; el.classList.add('ok');
+      el.querySelector('.qp-fb').innerHTML = `<p class="fb ok">${second ? `Right on the second try: ${st.got[i]} of ${m} mark${m > 1 ? 's' : ''}.` : `Right: ${m} mark${m > 1 ? 's' : ''}.`}</p>`;
+      const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true; const b = el.querySelector('.qp-f .pill'); if (b) b.disabled = true;
+      const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
+    };
+    if (mode === 'practise') {
+      P.forEach((el, i) => {
+        const f = el.querySelector('.qp-f'); if (!f) return;
+        f.onsubmit = (e) => {
+          e.preventDefault(); const inp = f.querySelector('.q-in'), v = inp.value.trim(); if (!v || inp.disabled) return;
+          st.ans[i] = v; st.tries[i]++;
+          if (checkPart(parts[i], v)) { right(i); finish(); }
+          else if (st.tries[i] >= 2) reveal(i, `<p class="fb no">Not this time. Compare your working with the mark scheme and give yourself any method marks you earned.</p>`);
+          else el.querySelector('.qp-fb').innerHTML = '<p class="fb try">Not quite. Check your working and try once more.</p>';
+        };
+      });
+      const sh = card.querySelector('.qc-show');
+      sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; };
+      const nx = card.querySelector('.qc-next'); if (nx && o.onNext) nx.onclick = o.onNext;
+    }
+    if (mode === 'test') P.forEach((el, i) => { const inp = el.querySelector('.q-in'); if (inp) { inp.addEventListener('input', () => { st.ans[i] = inp.value; if (o.onChange) o.onChange(); }); el.querySelector('.qp-f').onsubmit = (e) => e.preventDefault(); } });
+    /* after a test: answers checked, mark schemes out, the rest marked by hand */
+    function mark() {
+      P.forEach((el, i) => {
+        const p = parts[i], a = autoP(p), m = p.m || 1;
+        if (a && st.got[i] == null) { if (checkPart(p, st.ans[i])) { st.got[i] = m; st.auto[i] = true; } else st.got[i] = 0; }
+        if (a) el.querySelector('.qp-fb').innerHTML = st.auto[i] ? `<p class="fb ok">Right: ${m} mark${m > 1 ? 's' : ''}.</p>` : st.ans[i] ? `<p class="fb no">Your answer, ${esc(st.ans[i])}, is not right. If your working earned method marks, give them to yourself below.</p>` : '<p class="fb no">No answer given.</p>';
+        if (st.auto[i]) el.classList.add('ok');
+        const ms = el.querySelector('.qp-ms'); ms.innerHTML = msHtml(p); ms.hidden = false;
+        const inp = el.querySelector('.q-in'); if (inp) inp.disabled = true;
+        if (!st.auto[i]) selfMark(i);
+      });
+      if (done()) finish();
+    }
+    if (mode === 'review') mark();
+    /* saving to a set */
+    const sv = card.querySelector('.qc-save');
+    if (sv) sv.onclick = (e) => { e.stopPropagation(); EL.saveMenu(sv, it.k === 'bank' ? { k: 'bank', q: it.q } : { k: 'gen', t: it.t, s: it.s }); };
+    const first = card.querySelector('.q-in:not([disabled])');
+    if (first && o.focus) first.focus({ preventScroll: true });
+    return { card, state: st, score, done, mark, x, parts };
+  };
+
+  /* ---------- the "Save to a set" menu ---------- */
+  let menu = null;
+  EL.saveMenu = function (anchor, item) {
+    if (menu) { menu.remove(); menu = null; }
+    menu = document.createElement('div'); menu.className = 'svm'; menu.setAttribute('role', 'dialog'); menu.setAttribute('aria-label', 'Save to a set');
+    const draw = () => {
+      menu.innerHTML = `<p class="svm-h">Save to a set</p><ul>${EL.sets.all().map((s) => `<li><label><input type="checkbox" data-id="${s.id}"${EL.sets.holds(s.id, item) ? ' checked' : ''}> ${esc(s.name)} <small>${s.items.length}</small></label></li>`).join('')}</ul>
+        <form class="svm-new"><label class="sr" for="svm-n">New set</label><input id="svm-n" placeholder="New set name" maxlength="60"><button class="pill small" type="submit">Add</button></form><a class="svm-all" href="#plan/sets">All my sets ${chev}</a>`;
+      menu.querySelectorAll('input[type=checkbox]').forEach((c) => (c.onchange = () => { if (c.checked) EL.sets.add(c.dataset.id, item); else EL.sets.drop(c.dataset.id, item); EL.toast(c.checked ? 'Saved' : 'Removed'); }));
+      menu.querySelector('.svm-new').onsubmit = (e) => { e.preventDefault(); const n = menu.querySelector('#svm-n').value.trim(); if (!n) return; const id = EL.sets.create(n); EL.sets.add(id, item); EL.toast('Saved to ' + n); draw(); };
+    };
+    draw(); document.body.appendChild(menu);
+    const r = anchor.getBoundingClientRect(), w = 260;
+    menu.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px'; menu.style.top = (r.bottom + scrollY + 6) + 'px';
+    const off = (e) => { if (menu && !menu.contains(e.target) && e.target !== anchor) { menu.remove(); menu = null; document.removeEventListener('pointerdown', off); } };
+    setTimeout(() => document.addEventListener('pointerdown', off), 0);
+    const first = menu.querySelector('input'); if (first) first.focus({ preventScroll: true });
+  };
+  /* a short message at the bottom of the screen */
+  let toastT = 0;
+  EL.toast = (msg) => {
+    let t = document.getElementById('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('in'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('in'), 1800);
+  };
+})();

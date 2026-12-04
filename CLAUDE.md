@@ -44,7 +44,9 @@ Keep chemistry and biology terms in English.
 - Elements follows Cambridge IGCSE 0580 (Book I) and Pearson Edexcel 9MA0 and 9FM0 (Books II and III). Every lesson has a lecture of about 17 minutes, drawn live and voiced by the browser, so they need no audio files.
   - Three lectures are drawn by hand (HAND in js/el-app.js). The rest are js/lectures/<id>.js files calling `EL.lec.compose(...)` from js/el-lectkit.js, which builds the lecture from the lesson's notes, its authored hook, ideas and worked examples, and its practice generator.
   - When changing lectures or the kit, bump `V` in js/el-app.js and `el-app.js?v=` in index.html.
-- The opening film and the backdrop behind the pages are one three.js scene (js/el-3d.js; three.js is vendored in vendor/).
+- The opening film and the backdrop behind the pages are one WebGL2 particle engine (js/el-lights.js, no libraries): eight ideas (primes, Pythagoras, Euler, integration, Fourier, chance, chaos, infinity), each point placed by the GPU from its id and the time.
+- Students choose their courses (saved in the browser). Study (random question, spaced review), Tests (topics, levels, timed or not), Plan (study plan by exam date, question sets) and Activity (time on the site) live in js/el-pages.js; storage in js/el-store.js; calculator and graphing calculator in js/el-tools.js.
+- Exam-style questions are original, past-paper style, in js/bank/<lesson>.js with js/bank/index.js counting Easy/Medium/Hard per lesson. Every part has a mark scheme (M1/A1/B1). Never copy past papers or Save My Exams.
 
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.

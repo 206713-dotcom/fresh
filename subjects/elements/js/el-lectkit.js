@@ -579,6 +579,20 @@
   const BOOK = { ig: 'IGCSE Mathematics', ma: 'A Level Mathematics', fm: 'Further Mathematics' };
   const T = (b, tex, x, y, o) => [b, tex, x, y, o || {}];
   const drawViz = (spec, g, S, box, p, i) => { if (!spec) return; const f = V[spec[0]]; if (f) f(g, S, box, spec[1] || {}, clamp(p, 0, 1), i || 0); };
+  /* a still of a key idea's picture for the notes in Learn: the part of the board the idea draws on */
+  LEC.ideaStill = function (canvas, id, i, w = 2.5) {
+    const Lz = (LEC.specs || {})[id]; if (!Lz) return false;
+    const v = (Lz.iv && Lz.iv[i]) || Lz.viz; if (!v) return false;
+    const box = { x: 60, y: 120, w: 780, h: 660 }, r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(1, Math.round(r.width * dpr)), H = Math.max(1, Math.round(r.height * dpr));
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d'), g = LEC.board(ctx), k = Math.min(W / (box.w + 40), H / (box.h + 40));
+    ctx.setTransform(k, 0, 0, k, (W - box.w * k) / 2 - box.x * k, (H - box.h * k) / 2 - box.y * k);
+    g.clear();
+    const S = { t: 999, w, b: 0, B: [0], T: 999, D: [999], at: () => 1, since: () => 999 };
+    try { drawViz(v, g, S, box, 1, i); } catch (e) { return false; }
+    return true;
+  };
   const STEP = ['First', 'Then', 'Next', 'So', 'Now', 'Then', 'Next', 'So'];
   function stepSay(tex, j, n) {
     const w = LEC.speak(tex); if (!w) return '';
@@ -638,6 +652,7 @@
 
   LEC.compose = function (Lz) {
     const t = EL.byId[Lz.id]; if (!t) return;
+    (LEC.specs = LEC.specs || {})[Lz.id] = Lz;   /* Learn reads the hook, the ideas and the worked examples from here */
     const gen = EL.gens[Lz.id], book = BOOK[t.b], viz = Lz.viz, ideas = Lz.ideas || [];
     const box = { x: 60, y: 120, w: 780, h: 660 }, full = { x: 170, y: 110, w: 1260, h: 680 }, hero = { x: 250, y: 395, w: 1100, h: 450 };
     /* worked examples: from the generator with fixed seeds, or written out in the lesson file */

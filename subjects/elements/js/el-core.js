@@ -47,9 +47,12 @@
   /* ---------- expression evaluator (for typed answers) ----------
      Understands + − × ÷ ^, brackets, implicit multiplication (2x, 3(x+1), (x+1)(x-1)), the constants pi and e,
      and sin cos tan ln log sqrt exp abs. Returns a function of a variable map, or null if it cannot parse. */
-  const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, log: Math.log10, sqrt: Math.sqrt, exp: Math.exp, abs: Math.abs, sec: (x) => 1 / Math.cos(x), cosec: (x) => 1 / Math.sin(x), csc: (x) => 1 / Math.sin(x), cot: (x) => 1 / Math.tan(x), arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh };
-  EL.parse = function (src) {
-    const s = String(src).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/π/g, 'pi').replace(/√/g, 'sqrt').replace(/\*\*/g, '^');
+  const FN = (EL.FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, ln: Math.log, log: Math.log10, sqrt: Math.sqrt, cbrt: Math.cbrt, exp: Math.exp, abs: Math.abs, sec: (x) => 1 / Math.cos(x), cosec: (x) => 1 / Math.sin(x), csc: (x) => 1 / Math.sin(x), cot: (x) => 1 / Math.tan(x), arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh });
+  const fact = (x) => { if (x < 0 || x !== Math.floor(x) || x > 170) return NaN; let r = 1; for (let i = 2; i <= x; i++) r *= i; return r; };
+  /* fns: another table of functions (the calculator passes one that works in degrees) */
+  EL.parse = function (src, fns) {
+    const FT = fns || FN, names = Object.keys(FT).sort((a, b) => b.length - a.length);
+    const s = String(src).toLowerCase().replace(/\s+/g, '').replace(/[×·]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/π/g, 'pi').replace(/∛/g, 'cbrt').replace(/√/g, 'sqrt').replace(/\*\*/g, '^');
     const tk = []; let i = 0;
     while (i < s.length) {
       const c = s[i];
@@ -58,7 +61,7 @@
         let j = i; while (j < s.length && /[a-z]/.test(s[j])) j++; let w = s.slice(i, j);
         /* split runs like "xy" or "2pix" into known names */
         while (w.length) {
-          const f = Object.keys(FN).sort((a, b) => b.length - a.length).find((k) => w.startsWith(k));
+          const f = names.find((k) => w.startsWith(k));
           if (f) { tk.push({ t: 'f', v: f }); w = w.slice(f.length); continue; }
           if (w.startsWith('pi')) { tk.push({ t: 'n', v: Math.PI }); w = w.slice(2); continue; }
           if (w[0] === 'e') { tk.push({ t: 'n', v: Math.E }); w = w.slice(1); continue; }
@@ -66,14 +69,14 @@
         }
         i = j; continue;
       }
-      if ('+-*/^()'.includes(c)) { tk.push({ t: c }); i++; continue; }
+      if ('+-*/^()!'.includes(c)) { tk.push({ t: c }); i++; continue; }
       return null;
     }
     /* insert implicit multiplication */
     const T = [];
     tk.forEach((k, j) => {
       const p = T[T.length - 1];
-      if (p && (p.t === 'n' || p.t === 'v' || p.t === ')') && (k.t === 'n' || k.t === 'v' || k.t === 'f' || k.t === '(')) T.push({ t: '*' });
+      if (p && (p.t === 'n' || p.t === 'v' || p.t === ')' || p.t === '!') && (k.t === 'n' || k.t === 'v' || k.t === 'f' || k.t === '(')) T.push({ t: '*' });
       T.push(k);
     });
     let p = 0;
@@ -81,12 +84,13 @@
     function expr() { let a = termP(); for (;;) { if (eat('+')) { const l = a, r = termP(); a = (v) => l(v) + r(v); } else if (eat('-')) { const l = a, r = termP(); a = (v) => l(v) - r(v); } else return a; } }
     function termP() { let a = unary(); for (;;) { if (eat('*')) { const l = a, r = unary(); a = (v) => l(v) * r(v); } else if (eat('/')) { const l = a, r = unary(); a = (v) => l(v) / r(v); } else return a; } }
     function unary() { if (eat('-')) { const a = unary(); return (v) => -a(v); } if (eat('+')) return unary(); return power(); }
-    function power() { const b = atom(); if (eat('^')) { const e = unary(); return (v) => Math.pow(b(v), e(v)); } return b; }
+    function power() { const b = post(); if (eat('^')) { const e = unary(); return (v) => Math.pow(b(v), e(v)); } return b; }
+    function post() { let a = atom(); while (eat('!')) { const x = a; a = (v) => fact(x(v)); } return a; }
     function atom() {
       const k = peek(); if (!k) throw 0;
       if (k.t === 'n') { p++; const c = k.v; return () => c; }
       if (k.t === 'v') { p++; const n = k.v; return (v) => { if (!(n in v)) throw 0; return v[n]; }; }
-      if (k.t === 'f') { p++; const f = FN[k.v]; let pw = null; if (eat('^')) pw = atom(); const a = eat('(') ? (() => { const x = expr(); if (!eat(')')) throw 0; return x; })() : power(); return pw ? (v) => Math.pow(f(a(v)), pw(v)) : (v) => f(a(v)); }
+      if (k.t === 'f') { p++; const f = FT[k.v]; let pw = null; if (eat('^')) pw = atom(); const a = eat('(') ? (() => { const x = expr(); if (!eat(')')) throw 0; return x; })() : power(); return pw ? (v) => Math.pow(f(a(v)), pw(v)) : (v) => f(a(v)); }
       if (eat('(')) { const a = expr(); if (!eat(')')) throw 0; return a; }
       throw 0;
     }
