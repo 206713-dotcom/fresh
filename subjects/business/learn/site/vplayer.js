@@ -327,7 +327,7 @@
 
   /* a small break-even chart for the "testing decisions" scene: base point ghosted, new point solid */
   function beMini(c, x, y, w, h, o) {
-    var fc = o.fc, vc = o.vc, pr = o.pr, maxQ = o.maxQ, maxV = o.maxV, cur = o.cur || "$";
+    var fc = o.fc, vc = o.vc, pr = o.pr, maxQ = o.maxQ, maxV = o.maxV, cur = o.cur || "£";
     var L = x + 54, Rr = x + w - 10, Tp = y + 24, B = y + h - 34;
     function X(q) { return L + q / maxQ * (Rr - L); }
     function Y(v) { return B - v / maxV * (B - Tp); }
@@ -357,7 +357,7 @@
     c.restore();
   }
   function dBreakEvenMoves(c, R, p, o) {
-    var fc = o.fc || 24000, vc = o.vc || 9, pr = o.pr || 15, cur = o.cur || "$";
+    var fc = o.fc || 24000, vc = o.vc || 9, pr = o.pr || 15, cur = o.cur || "£";
     var gap = 22, w = (R.w - gap) / 2, y = R.y + 46, h = R.h - 116;
     T(c, "Each change moves the lines", R.x + R.w / 2, R.y + 10, 20, P.ink, 850, "center", R.w - 20);
     var panels = [
@@ -980,10 +980,10 @@
     "VID_U4_02:4": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "$", unit: "loaves", xlabel: "Loaves sold (output)" } },
     "VID_U4_02:5": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "$", unit: "loaves", xlabel: "Loaves sold (output)", static: true, profit: true } },
     "VID_U4_02:6": { be: { fc: 2000, vc: 2, pr: 6, maxQ: 1000, maxV: 6000, cur: "$", unit: "loaves", xlabel: "Loaves sold (output)", static: true, mos: true, actualQ: 700 } },
-    "VID_U4_0403:2": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "$", unit: "bottles", xlabel: "Output (bottles)", zones: false } },
-    "VID_U4_0403:4": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "$", unit: "bottles", xlabel: "Output (bottles)", static: true, zones: true, zoneLabels: true } },
-    "VID_U4_0403:5": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "$", unit: "bottles", xlabel: "Output (bottles)", static: true, mos: true, actualQ: 5500 } },
-    "VID_U4_0403:7": { bemoves: { fc: 24000, vc: 9, pr: 15, cur: "$", unit: "bottles" } },
+    "VID_U4_0403:2": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", zones: false } },
+    "VID_U4_0403:4": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", static: true, zones: true, zoneLabels: true } },
+    "VID_U4_0403:5": { be: { fc: 24000, vc: 9, pr: 15, maxQ: 8000, maxV: 120000, cur: "£", unit: "bottles", xlabel: "Output (bottles)", static: true, mos: true, actualQ: 5500 } },
+    "VID_U4_0403:7": { bemoves: { fc: 24000, vc: 9, pr: 15, cur: "£", unit: "bottles" } },
     "VID_U4_04:0": { map: { note: "Which site minimises total annual cost?" } },
     "VID_U4_04:2": { map: { note: "Qualitative: skills, reputation, quality of life" } },
     "VID_U4_04:3": { wf: { max: 520000, steps: [{ l: "Labour", v: 300000, t: "up", c: "accent" }, { l: "Transport", v: 80000, t: "up", c: "warn" }, { l: "Materials", v: 40000, t: "up", c: "accent2" }, { l: "Utilities", v: 60000, t: "up", c: "good" }, { l: "Incentive", v: 30000, t: "down", c: "bad" }, { l: "Site A total", t: "total", c: "accent" }] } },

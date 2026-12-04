@@ -63,7 +63,7 @@ Recomputed by hand and by script; all consistent:
 
 | Video | Scene | Clip to replace | What is wrong | Corrected script (ready to read out) |
 |-------|-------|-----------------|---------------|--------------------------------------|
-| `VID_U3_0302` — *Five Ways to Set a Price, and How to Justify One* | 5 | `assets/videos/audio/VID_U3_0302/5.mp3` | The clip says **"Market skimming"**. The Cambridge 0264 term is **"price skimming"** — the term used by this site's own glossary (`data/glossary.json`), its syllabus data (`data/syllabus-static.json`, `data/lessons.json`) and the sibling video `VID_U3_03` scene 6 ("Price skimming sets a high price…"). "Market skimming" is the only outlier in the library. | "**Price skimming** does the opposite. Bramley launches the PureLoop at thirty-two pounds, aiming at fans who want the gadget first, and every one of those sales leaves eighteen pounds. Rivals copy the design within a year, so the price steps down to twenty-four pounds, then twenty-one, collecting each group of buyers as it falls. Skimming earns quickly but can look overpriced and invites competition." |
+| `VID_U3_0302` — *Five Ways to Set a Price, and How to Justify One* | 5 | `assets/videos/audio/VID_U3_0302/5.mp3` — **DONE (re-recorded 2026-12-04, Kokoro af_heart, 25.25s; audio now says "Price skimming")** | The clip says **"Market skimming"**. The Cambridge 0264 term is **"price skimming"** — the term used by this site's own glossary (`data/glossary.json`), its syllabus data (`data/syllabus-static.json`, `data/lessons.json`) and the sibling video `VID_U3_03` scene 6 ("Price skimming sets a high price…"). "Market skimming" is the only outlier in the library. | "**Price skimming** does the opposite. Bramley launches the PureLoop at thirty-two pounds, aiming at fans who want the gadget first, and every one of those sales leaves eighteen pounds. Rivals copy the design within a year, so the price steps down to twenty-four pounds, then twenty-one, collecting each group of buyers as it falls. Skimming earns quickly but can look overpriced and invites competition." |
 | `VID_U3_0302` — *Five Ways to Set a Price, and How to Justify One* | 10 | `assets/videos/audio/VID_U3_0302/10.mp3` | Same term in the recap quiz: the spoken option is **"market skimming"**. | "Time to test yourself. A firm launches a unique smart kettle with no direct competition. Early buyers queue and happily pay, design money still has to come back, and copies are expected within a year. Which method fits the launch: penetration pricing, **price skimming**, cost-plus pricing or dynamic pricing? Weigh uniqueness first, then watch the right card light up." |
 
 Both clips are 64 and 59 words, and the corrected lines are the same length, so
@@ -98,6 +98,8 @@ the diagram edits in the same file.
   (physiological → safety → social → esteem → self-actualisation) in both narration and the
   drawn spec; break-even values (£24,000 fixed, £9 variable, £15 price, £6 contribution,
   4,000 units, £60,000 revenue at break-even) match the narration and the chart spec exactly.
+  **Currency question resolved:** the break-even figures are pounds sterling (£), not dollars —
+  confirmed by the corrected `VID_U4_0403` narration, captions and on-screen chart.
   Ansoff, Boston and PPF are **not narrated in any of the 86 videos**, so there is nothing to
   re-record for them.
 - **Clip coverage: 0 missing.** All 825 `.mp3` clips exist, one per scene.

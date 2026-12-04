@@ -28825,8 +28825,8 @@
           "on_screen_title": "Calculating Break-even Output",
           "on_screen_labels": [
             "Break-even output = fixed costs / contribution",
-            "Contribution = $15 - $9 = $6",
-            "$24,000 / $6 = 4,000 bottles",
+            "Contribution = £15 - £9 = £6",
+            "£24,000 / £6 = 4,000 bottles",
             "Quicker than reading the chart"
           ],
           "animation_directives": {
@@ -28841,20 +28841,20 @@
               {
                 "type": "price_bar",
                 "id": "price",
-                "label": "Selling price $15",
+                "label": "Selling price £15",
                 "color": "#1F6FEB",
                 "from": 0,
                 "to": 15,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "cost_bar",
                 "id": "vcost",
-                "label": "Variable cost $9",
+                "label": "Variable cost £9",
                 "color": "#C0392B",
                 "from": 0,
                 "to": 9,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "animated_counter",
@@ -28863,7 +28863,7 @@
                 "color": "#2E8B57",
                 "from": 0,
                 "to": 6,
-                "prefix": "$"
+                "prefix": "£"
               },
               {
                 "type": "animated_counter",
@@ -28891,7 +28891,7 @@
               }
             ]
           },
-          "voiceover_script": "There is a quicker route than reading the chart. Break-even output equals fixed costs divided by contribution per unit. Contribution per unit is the selling price minus the variable cost per unit. Here that is fifteen dollars minus nine dollars, giving six dollars each. Divide twenty four thousand dollars of fixed costs by six, and the break-even output is four thousand bottles.",
+          "voiceover_script": "There is a quicker route than reading the chart. Break-even output equals fixed costs divided by contribution per unit. Contribution per unit is the selling price minus the variable cost per unit. Here that is fifteen pounds minus nine pounds, giving six pounds each. Divide twenty four thousand pounds of fixed costs by six, and the break-even output is four thousand bottles.",
           "word_count": 62,
           "syllabus_concepts_tagged": [
             "break-even output",
@@ -29110,8 +29110,8 @@
           "visual_type": "interactive_graph_build",
           "on_screen_title": "Testing Decisions on the Chart",
           "on_screen_labels": [
-            "Price to $21: break-even 2,000",
-            "Fixed costs to $18,000: break-even 3,000",
+            "Price to £21: break-even 2,000",
+            "Fixed costs to £18,000: break-even 3,000",
             "Lower variable cost lifts contribution",
             "Each choice moves the lines"
           ],
@@ -29127,13 +29127,13 @@
               {
                 "type": "chart_marker",
                 "id": "price_point",
-                "label": "Price $21 gives 2,000",
+                "label": "Price £21 gives 2,000",
                 "color": "#1F6FEB"
               },
               {
                 "type": "chart_marker",
                 "id": "fc_point",
-                "label": "Fixed costs $18,000 gives 3,000",
+                "label": "Fixed costs £18,000 gives 3,000",
                 "color": "#E8A33D"
               },
               {
@@ -29159,7 +29159,7 @@
               }
             ]
           },
-          "voiceover_script": "Break-even also tests decisions before you commit money. Raise the selling price to twenty one dollars and contribution jumps to twelve, dropping break-even to two thousand bottles. Cut fixed costs to eighteen thousand dollars and break-even falls to three thousand. Negotiate cheaper materials to lower the variable cost per unit, and contribution rises again. Each change moves the lines on your chart.",
+          "voiceover_script": "Break-even also tests decisions before you commit money. Raise the selling price to twenty one pounds and contribution jumps to twelve, dropping break-even to two thousand bottles. Cut fixed costs to eighteen thousand pounds and break-even falls to three thousand. Negotiate cheaper materials to lower the variable cost per unit, and contribution rises again. Each change moves the lines on your chart.",
           "word_count": 62,
           "syllabus_concepts_tagged": [
             "break-even output",
@@ -29240,9 +29240,9 @@
           "visual_type": "recap_quiz",
           "on_screen_title": "Recap: Find the Margin of Safety",
           "on_screen_labels": [
-            "Fixed costs: $18,000",
-            "Selling price $15, variable cost $9",
-            "Contribution $6, break-even 3,000",
+            "Fixed costs: £18,000",
+            "Selling price £15, variable cost £9",
+            "Contribution £6, break-even 3,000",
             "Actual sales 5,000 bottles"
           ],
           "animation_directives": {
@@ -29251,7 +29251,7 @@
               {
                 "type": "quiz_card",
                 "id": "question",
-                "label": "Fixed costs $18,000, price $15, variable cost $9",
+                "label": "Fixed costs £18,000, price £15, variable cost £9",
                 "color": "#0B1F3A"
               },
               {
@@ -29286,7 +29286,7 @@
               }
             ]
           },
-          "voiceover_script": "Time to test your skills. Highland Flask now has fixed costs of eighteen thousand dollars. Each bottle sells for fifteen dollars and costs nine dollars in variable costs, so contribution is six dollars. Break-even output is three thousand bottles. If the firm actually sells five thousand bottles, what is its margin of safety? Work it out, then choose your answer.",
+          "voiceover_script": "Time to test your skills. Highland Flask now has fixed costs of eighteen thousand pounds. Each bottle sells for fifteen pounds and costs nine pounds in variable costs, so contribution is six pounds. Break-even output is three thousand bottles. If the firm actually sells five thousand bottles, what is its margin of safety? Work it out, then choose your answer.",
           "word_count": 60,
           "syllabus_concepts_tagged": [
             "margin of safety",
@@ -29296,7 +29296,7 @@
         }
       ],
       "end_of_video_recap_quiz": {
-        "question": "Highland Flask Co has fixed costs of $18,000. Each bottle sells for $15 with a variable cost of $9 per unit. If it actually sells 5,000 bottles, what is its margin of safety in units?",
+        "question": "Highland Flask Co has fixed costs of £18,000. Each bottle sells for £15 with a variable cost of £9 per unit. If it actually sells 5,000 bottles, what is its margin of safety in units?",
         "options": [
           "2,000 bottles",
           "3,000 bottles",
