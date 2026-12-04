@@ -7,6 +7,9 @@
   const smoothBE = (A) => { for (let i = 0; i < BEN.length - 1; i++) if (A <= BEN[i + 1][0]) { const [a0, b0] = BEN[i], [a1, b1] = BEN[i + 1]; return lerp(b0, b1, (A - a0) / (a1 - a0)); } return BEN[BEN.length - 1][1]; };
   const nucleus = (r, x, y, np, nn, R, a = 1) => { const c = C(), n = np + nn, s = Math.max(3, (R / Math.sqrt(n)) * 0.95); let p = 0; for (let i = 0; i < n; i++) { const ph = i * 2.39996, rr = R * Math.sqrt((i + 0.5) / n), isP = p < np && (i % 2 === 0 || n - i <= np - p); if (isP) p++; r.circle(x + rr * Math.cos(ph), y + rr * Math.sin(ph), s, { c: isP ? c.red : c.greyB, w: 1.2, fill: isP ? c.red : c.greyD, fa: 0.85, a }); } };
 
+  /* curved arrow that hops above the curve, from (x1,y1) to (x2,y2) */
+  const hop = (r, x1, y1, x2, y2, h, o) => { const cx = (x1 + x2) / 2, cy = Math.min(y1, y2) - h, P = (t) => [(1 - t) * (1 - t) * x1 + 2 * t * (1 - t) * cx + t * t * x2, (1 - t) * (1 - t) * y1 + 2 * t * (1 - t) * cy + t * t * y2], pts = []; for (let i = 0; i <= 24; i++) pts.push(P((i / 24) * 0.9)); r.poly(pts, { c: o.c, w: 3, a: o.a }); const [ax, ay] = P(0.9); r.arrow(ax, ay, x2, y2, { c: o.c, w: 3, head: 10, a: o.a }); };
+
   const hook = {
     say: ['Every second, the Sun turns about four million tonnes of its mass into energy. A gram of matter, completely converted, would release ninety terajoules: as much as a small nuclear bomb.', ['Mass and energy are two faces of the same thing: E equals m c squared. In nuclear reactions, the products are measurably lighter than what went in, and that missing mass is the energy released. This lecture follows the energy accounts of the nucleus.', 1]],
     draw(r, S) {
@@ -40,8 +43,8 @@
       const c = C(), G = V.graph(r, { x: 140, y: 430, w: 620, h: 290, xr: [0, 250], yr: [0, 10], xt: 50, yt: 2, xl: 'A', yl: 'B.E. per nucleon / MeV', grid: true }), q = S.b >= 1 ? 250 : 250 * ease(clamp(S.since(0) / 4)), a1 = S.at(1, 0.6);
       V.head(r, S, 'Binding energy per nucleon', 'The most important curve in nuclear physics');
       G.draw(1); G.curve(smoothBE, 2, 238, { upto: q, c: c.yellow, w: 3, n: 600 });
-      BEN.forEach(([A, b, n]) => { if (A > q || !['H-2', 'He-4', 'Li-6', 'C-12', 'Fe-56', 'Ba-141', 'U-235'].includes(n)) return; G.dot(A, b, { r: 4, c: c.ink }); r.txt(n, G.X(A) + 6, G.Y(b) + (n === 'He-4' ? -12 : 14), { size: 11, sans: true, c: c.greyB }); });
-      if (a1 > 0) { G.dot(56, 8.79, { r: 7, c: c.green, a: a1 }); r.txt('peak: Fe-56, most stable', G.X(56) + 10, G.Y(8.79) - 14, { size: 13, sans: true, c: c.green, a: a1 }); }
+      BEN.forEach(([A, b, n]) => { if (A > q || !['H-2', 'He-4', 'Li-6', 'Fe-56', 'Ba-141', 'U-235'].includes(n)) return; G.dot(A, b, { r: 4, c: c.ink }); r.txt(n, G.X(A) + 6, G.Y(b) + (n === 'He-4' ? -12 : 14), { size: 11, sans: true, c: c.greyB }); });
+      if (a1 > 0) { G.dot(56, 8.79, { r: 7, c: c.green, a: a1 }); r.txt('peak near Fe-56: most stable', G.X(56) + 10, G.Y(8.79) - 14, { size: 13, sans: true, c: c.green, a: a1 }); }
     }
   };
 
@@ -53,7 +56,7 @@
       V.head(r, S, 'Fusion and fission', 'Both climb towards iron');
       G.draw(1); G.curve(smoothBE, 2, 238, { c: c.yellow, w: 2.5, n: 600, a: 0.7 });
       if (a0 > 0) { r.arrow(G.X(3), G.Y(2.2), G.X(4) + 2, G.Y(6.8), { c: c.orange, w: 3, head: 10, a: a0 }); r.txt('fusion', G.X(8), G.Y(4.6), { size: 15, sans: true, c: c.orange, a: a0 }); V.eq(r, S, 0, '^{2}_{1}\\text{H} + \\,^{3}_{1}\\text{H} \\rightarrow\\, ^{4}_{2}\\text{He} + \\,^{1}_{0}\\text{n} + 17.6\\ \\text{MeV}', 600, 300, { size: 18, c: WL.C.orange }); }
-      if (a1 > 0) { r.arrow(G.X(235), G.Y(7.59), G.X(145), G.Y(8.3), { c: c.blueA, w: 3, head: 10, a: a1 }); r.arrow(G.X(235), G.Y(7.59), G.X(95), G.Y(8.6), { c: c.blueA, w: 3, head: 10, a: a1 }); r.txt('fission', G.X(190), G.Y(7.1), { size: 15, sans: true, c: c.blueA, a: a1 }); V.eq(r, S, 1, '^{1}_{0}\\text{n} + \\,^{235}_{\\;92}\\text{U} \\rightarrow\\, ^{141}_{\\;56}\\text{Ba} + \\,^{92}_{36}\\text{Kr} + 3\\,^{1}_{0}\\text{n}', 600, 360, { size: 18, c: WL.C.blueA }); }
+      if (a1 > 0) { G.dot(235, 7.59, { r: 6, c: c.blueA, a: a1 }); hop(r, G.X(235), G.Y(7.59), G.X(141), G.Y(smoothBE(141)), 34, { c: c.blueA, a: a1 }); hop(r, G.X(235), G.Y(7.59), G.X(92), G.Y(smoothBE(92)), 60, { c: c.blueA, a: a1 }); G.dot(141, smoothBE(141), { r: 5, c: c.blueA, a: a1 }); G.dot(92, smoothBE(92), { r: 5, c: c.blueA, a: a1 }); r.txt('fission', G.X(190), G.Y(7.1), { size: 15, sans: true, c: c.blueA, a: a1 }); V.eq(r, S, 1, '^{1}_{0}\\text{n} + \\,^{235}_{\\;92}\\text{U} \\rightarrow\\, ^{141}_{\\;56}\\text{Ba} + \\,^{92}_{36}\\text{Kr} + 3\\,^{1}_{0}\\text{n}', 600, 360, { size: 18, c: WL.C.blueA }); }
       V.eq(r, S, 2, 'E = \\Delta m\\,c^{2}', 860, 160, { size: 22, c: WL.C.yellow });
     }
   };
