@@ -19,7 +19,7 @@
   const C = () => WL.C;
 
   /* ---------- which topics have a visual lecture: js/viz/<topic id>.js ---------- */
-  VZ.files = new Set(['gcse-suvat', 'gcse-measurement', 'gcse-mass-weight', 'gcse-forces', 'gcse-moments', 'gcse-newton', 'gcse-energy', 'gcse-work-power', 'gcse-resources', 'gcse-pressure']);
+  VZ.files = new Set(['gcse-suvat', 'gcse-measurement', 'gcse-mass-weight', 'gcse-forces', 'gcse-moments', 'gcse-newton', 'gcse-energy', 'gcse-work-power', 'gcse-resources', 'gcse-pressure', 'gcse-particles', 'gcse-expansion', 'gcse-shc', 'gcse-heat-transfer']);
   VZ.V = '1';
   const bundleOf = (id) => (VZ.files.has(id) ? id : null);
   const loading = {};
