@@ -47,6 +47,30 @@
       options: ['Advertising the rules online', 'Offering subsidised sessions', 'Adding spectator seats'],
       answer: 1,
       explanation: 'A subsidy lowers what participants pay and can make sessions affordable to more people.'
+    },
+    {
+      prompt: 'Where is the effort when the biceps produces elbow flexion in a curl?',
+      options: ['Between the elbow and the load', 'Beyond the load', 'At the elbow joint itself'],
+      answer: 0,
+      explanation: 'The biceps applies effort between the elbow fulcrum and the load in the hand, making this a third-class lever.'
+    },
+    {
+      prompt: 'A runner increases a continuous run from 20 to 25 minutes. Which FITT variable changes?',
+      options: ['Type', 'Intensity', 'Time'],
+      answer: 2,
+      explanation: 'Time refers to the duration of the training session.'
+    },
+    {
+      prompt: 'Which teaching method gives visual guidance to a new swimmer?',
+      options: ['Verbally describe the movement', 'Demonstrate the arm action slowly', 'Tell the swimmer their lap time'],
+      answer: 1,
+      explanation: 'A demonstration lets the learner see a model of the movement to copy.'
+    },
+    {
+      prompt: 'Which example best shows sportsmanship?',
+      options: ['Admitting the ball touched you last', 'Delaying a restart to protect a lead', 'Appealing for every close decision'],
+      answer: 0,
+      explanation: 'Honesty about the last touch respects the official and the spirit of fair play.'
     }
   ];
 
@@ -106,39 +130,4 @@
   quiz.addEventListener('change', clearResults);
   quiz.hidden = false;
 
-  const checklist = document.querySelector('.pe-checklist');
-  const boxes = Array.from(checklist.querySelectorAll('input'));
-  const progress = document.querySelector('#revision-progress');
-  const progressCount = document.querySelector('#progress-count');
-  const storageNote = document.querySelector('#storage-note');
-  const storagePrefix = 'fresh:pe:reviewed:';
-
-  function updateProgress() {
-    const completed = boxes.filter((box) => box.checked).length;
-    progress.value = completed;
-    progressCount.textContent = completed + ' of ' + boxes.length + ' topics reviewed';
-  }
-
-  function showStorageUnavailable() {
-    storageNote.textContent = 'Progress is available for this visit.';
-  }
-
-  boxes.forEach((box) => {
-    const key = storagePrefix + box.value;
-    try {
-      box.checked = localStorage.getItem(key) === 'true';
-    } catch {
-      showStorageUnavailable();
-    }
-    box.addEventListener('change', () => {
-      try {
-        localStorage.setItem(key, String(box.checked));
-      } catch {
-        showStorageUnavailable();
-      }
-      updateProgress();
-    });
-  });
-  updateProgress();
-  checklist.hidden = false;
 })();
