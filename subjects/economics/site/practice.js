@@ -8,8 +8,9 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('trained-marker.js?v=23', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+  const discussionPreviewKey = 'ecbiz-economics-discussion-preview';
   const READY = 'The marker is ready. Your answers stay on this device.';
   let state = 'checking', note = '', marker = null, cacheModule = null, queue = Promise.resolve();
   let device = null, stored = { parts: 0, bytes: 0 }, progress = null, controller = null, lastError = null;
@@ -99,7 +100,7 @@
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
-      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small></div>
+      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small><p><label><input type="checkbox" data-discussion-preview ${store.get(discussionPreviewKey, false) ? 'checked' : ''}> Try the trained marker for 8-mark discussions</label><br><small>Preview marks are provisional. First use downloads about 676 MB.</small></p></div>
       <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><small data-ai-size>About 530 MB. Download once per browser.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
   function paint(root) {
@@ -132,7 +133,11 @@
       else if (e.target.closest('[data-ai-cancel]')) cancel();
       else if (e.target.closest('[data-ai-remove]')) remove();
     });
-    return () => subs.delete(f);
+    const changePreview = e => {
+      if (e.target.matches('[data-discussion-preview]')) store.set(discussionPreviewKey, e.target.checked);
+    };
+    root.addEventListener('change', changePreview);
+    return () => { subs.delete(f); root.removeEventListener('change', changePreview); };
   }
 
   /* ---------- one written question with an answer box ---------- */
@@ -167,7 +172,7 @@
     if (!r) return '';
     const c = r.coaching || {}, pct = Math.max(0, Math.min(1, (r.score || 0) / q.marks));
     const sec = (t, b) => b ? `<div class="wr-sec"><h5>${t}</h5>${para(b)}</div>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${Math.round(pct * 100)}"><b>${esc(r.score)}</b><span>/ ${q.marks}</span></div><div><p class="kicker">${r.provisional === false ? 'Mark' : 'Provisional AI mark'}${r.band && r.band !== 'point-based' ? ' · Band ' + esc(r.band) : ''}</p>${para(r.feedback)}</div></div>
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${Math.round(pct * 100)}"><b>${esc(r.score)}</b><span>/ ${q.marks}</span></div><div><p class="kicker">${r.provisional === false ? 'Mark' : 'Provisional AI mark'}${r.discussionPreview ? ' · Discussion preview' : ''}${r.band && r.band !== 'point-based' ? ' · Band ' + esc(r.band) : ''}</p>${para(r.feedback)}</div></div>
       ${r.credits && r.credits.length ? `<div class="wr-sec"><h5>What earned credit</h5><ul>${r.credits.map(x => `<li><b>${esc(x.criterion)}</b>${x.evidence ? ` <q>${esc(x.evidence)}</q>` : ''}</li>`).join('')}</ul></div>` : ''}
       ${sec('What worked', c.strengths)}${sec('What to improve', c.gaps)}${sec('How to reach full marks', c.next || (r.score < q.marks ? r.nextStep : ''))}
       ${r.modelResponse && (r.modelResponseVerified || r.diagram) ? `<details class="wr-model"><summary>Model answer${r.modelResponseVerified ? ' · checked by the marker' : ''}</summary>${para(r.modelResponse)}</details>` : ''}</div>`;

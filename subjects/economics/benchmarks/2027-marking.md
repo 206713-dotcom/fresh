@@ -147,3 +147,8 @@ Memory contention and timed-out requests limited the local 9B coverage to 4/27 a
 
 This audit provides a transfer comparison beyond the previous two regression sets. The completed checks fell short of consistent 95% exact agreement across mark types. The results and audit stay in the draft pull request.
 
+## Browser discussion preview
+
+Economics Practice offers an opt-in 8-mark discussion marker using the exported Qwen2.5-0.5B LoRA at step 75. First use downloads about 676 MB. The adapter runs on the student's device. The standard marker supplies feedback and the model answer, and handles a fallback if the preview cannot return a mark.
+
+The Q8 base with the FP16 GGUF adapter matched 7/27 exact reference marks in native llama.cpp and reproduced 19/27 of the PyTorch checkpoint's raw grades. The exported adapter also returned a whole mark in a browser smoke test.
