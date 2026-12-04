@@ -898,7 +898,7 @@ Scene 2 (26-52s): Break-even is the level of output where total revenue exactly 
 
 Scene 3 (52-80s): Watch a simple break-even chart build itself step by step. The flat horizontal line is fixed costs. The total cost line begins on that fixed cost line and slopes upward as variable costs add on with every bottle. The revenue line starts at the origin and rises more steeply. Where revenue crosses total cost is the break-even point, here at four thousand bottles.
 
-Scene 4 (80-106s): There is a quicker route than reading the chart. Break-even output equals fixed costs divided by contribution per unit. Contribution per unit is the selling price minus the variable cost per unit. Here that is fifteen pounds minus nine pounds, giving six pounds each. Divide twenty four thousand pounds of fixed costs by six, and the break-even output is four thousand bottles.
+Scene 4 (80-106s): There is a quicker route than reading the chart. Break-even output equals fixed costs divided by contribution per unit. Contribution per unit is the selling price minus the variable cost per unit. Here that is fifteen dollars minus nine dollars, giving six dollars each. Divide twenty four thousand dollars of fixed costs by six, and the break-even output is four thousand bottles.
 
 Scene 5 (106-132s): Now read the chart you have built. To the left of the break-even point, the total cost line sits above revenue, and the gap between them is the loss. To the right, revenue overtakes total cost, and that widening gap is profit. The steeper the revenue line is compared with the total cost line, the faster profit grows once break-even is passed.
 
@@ -906,11 +906,11 @@ Scene 6 (132-158s): The next idea is the margin of safety. It equals actual sale
 
 Scene 7 (158-184s): Compare two firms on screen. A large margin of safety gives a comfortable cushion and more time to react if demand falls. A small margin is risky, because even a slight drop in sales pushes the business below break-even into loss. So the owner can judge whether extra marketing spend is worth it, simply by watching how wide that gap is.
 
-Scene 8 (184-210s): Break-even also tests decisions before you commit money. Raise the selling price to twenty one pounds and contribution jumps to twelve, dropping break-even to two thousand bottles. Cut fixed costs to eighteen thousand pounds and break-even falls to three thousand. Negotiate cheaper materials to lower the variable cost per unit, and contribution rises again. Each change moves the lines on your chart.
+Scene 8 (184-210s): Break-even also tests decisions before you commit money. Raise the selling price to twenty one dollars and contribution jumps to twelve, dropping break-even to two thousand bottles. Cut fixed costs to eighteen thousand dollars and break-even falls to three thousand. Negotiate cheaper materials to lower the variable cost per unit, and contribution rises again. Each change moves the lines on your chart.
 
 Scene 9 (210-236s): But break-even analysis has limits you must know. It assumes every bottle produced is sold, ignoring any change in inventory. It assumes costs split neatly into fixed and variable, which is often difficult in real firms. It assumes a constant price and a straight revenue line, yet businesses sometimes cut prices to sell more. Fixed costs can also step up. So treat break-even as a useful guide, not a guarantee.
 
-Scene 10 (236-260s): Time to test your skills. Highland Flask now has fixed costs of eighteen thousand pounds. Each bottle sells for fifteen pounds and costs nine pounds in variable costs, so contribution is six pounds. Break-even output is three thousand bottles. If the firm actually sells five thousand bottles, what is its margin of safety? Work it out, then choose your answer.
+Scene 10 (236-260s): Time to test your skills. Highland Flask now has fixed costs of eighteen thousand dollars. Each bottle sells for fifteen dollars and costs nine dollars in variable costs, so contribution is six dollars. Break-even output is three thousand bottles. If the firm actually sells five thousand bottles, what is its margin of safety? Work it out, then choose your answer.
 
 ## VID_U4_0501 | 4.5.1 | Detect or Prevent: Quality Control and Assurance in Motion
 
