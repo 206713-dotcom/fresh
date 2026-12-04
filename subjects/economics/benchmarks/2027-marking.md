@@ -119,3 +119,31 @@ The DeBERTa evidence scorer matched 8/30 transfer marks across the three short-a
 
 The best candidate fell short of the exact-mark threshold across both recorded sets. Each set contains one question per mark type, and the synthetic reference marks still need independent examiner review. The checkpoint is confined to the draft pull request.
 
+## Further thirty-minute training window on 4 December 2026
+
+The [written audit](2027-unseen-written-audit.json) uses 84 responses on 12 new questions, with three questions at each maximum mark. Each question includes attempts across its whole mark range. The audit includes plausible misconceptions, off-topic jargon, correct paraphrases, and answers that omit steps in an economic mechanism. Its notes and reference marks were written against the [2027 specimen scheme](https://www.cambridgeinternational.org/Images/718805-2027-specimen-paper-2-mark-scheme.pdf) and still need independent examiner moderation.
+
+| Short-answer method | 2-mark | 4-mark | 6-mark | Exact total |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3.5-4B, direct whole mark | 17/18 | 8/18 | 6/21 | 31/57 |
+| Qwen3.5-4B, criterion decisions and scheme dependencies | 15/18 | 11/18 | 6/21 (14 graded) | 32/57 |
+| Qwen2.5-0.5B after point-evidence fine-tuning | 10/18 | 6/18 | 6/21 | 22/57 |
+
+| Discussion method | Exact mark | Cambridge level |
+| --- | ---: | ---: |
+| Qwen3.5-9B, direct whole mark | 0/27 (4 graded) | 0/27 |
+| Qwen3.5-9B, previous discussion checkpoint | 1/27 (4 graded) | 3/27 |
+| Qwen3.5-9B, argument depth and evaluation rule | 4/27 (12 graded) | 6/27 |
+| Initial Qwen2.5-0.5B discussion scorer | 3/27 | 3/27 |
+| Qwen2.5-0.5B after contrastive discussion fine-tuning | 6/27 | 12/27 |
+
+The point-evidence LoRA used 217 training answers, including 18 paired valid paraphrases and misleading near-matches. It completed 537 updates, and step 140 matched 8/10 development marks. It matched 173/234 individual marking points on the audit.
+
+Direct 4B scoring awarded zero on 12/12 short-answer zero-mark references. It under-marked 26 responses and over-marked 0.
+
+The discussion LoRA used 63 training answers. Pairs included long incorrect responses and concise developed discussions. It completed 104 updates, and development results selected step 75. The selected weights matched 0/3 exact marks and 0/3 levels on the archived examiner-marked discussion examples.
+
+Memory contention and timed-out requests limited the local 9B coverage to 4/27 answers for direct discussion marking and 12/27 for structured scoring. Missing predictions count as misses in the table.
+
+This audit provides a transfer comparison beyond the previous two regression sets. The completed checks fell short of consistent 95% exact agreement across mark types. The results and audit stay in the draft pull request.
+
