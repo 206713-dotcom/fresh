@@ -262,7 +262,7 @@
 .res-wait { margin: 10px 0 18px; color: var(--med); font-weight: 600; }
 .res-wait.done { color: var(--easy); }
 .res-by, .hb { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 10px; }
-.res-by li, .hb li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(80px, 1fr) auto; gap: 14px; align-items: center; }
+.res-by li, .hb li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(80px, 1fr) 7em; gap: 14px; align-items: center; }
 .rb-t, .hb-t { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rb-bar, .hb-bar, .pv-bar { display: block; height: 8px; border-radius: 4px; background: #e8e8ed; overflow: hidden; }
 .rb-bar i, .hb-bar i, .pv-bar i { display: block; height: 100%; border-radius: 4px; background: var(--chart-a); }
@@ -299,6 +299,7 @@
 .tile { padding: 18px 20px; border-radius: 20px; background: #fff; }
 .tile-k { margin: 0; color: var(--gray2); font: 500 14px var(--sf); }
 .tile-v { margin: 4px 0 0; font: 600 26px/1.15 var(--sf); letter-spacing: -.02em; }
+.tile-s { margin: 2px 0 0; color: var(--gray2); font: 500 14px var(--sf); }
 .chart .card-h { font-size: 22px; }
 .ch { position: relative; outline-offset: 4px; }
 .ch-s { display: block; width: 100%; overflow: visible; }

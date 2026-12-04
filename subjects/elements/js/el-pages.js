@@ -447,17 +447,17 @@
   P.activity = function (view) {
     let range = EL.get('el-actr', 14); if (![7, 14, 30, 90].includes(range)) range = 14;
     view.innerHTML = head('Activity', 'Your study time.', 'Time counts while Elements is open and you are using it, or while a lecture plays. It is kept in this browser only.') + body(`
-      <div class="filters one">${seg('Range', 'r', [[7, 'Last 7 days'], [14, 'Last 14 days'], [30, 'Last 30 days'], [90, 'Last 90 days']], range)}</div>
+      <div class="filters one">${seg('Show the last', 'r', [[7, '7 days'], [14, '14 days'], [30, '30 days'], [90, '90 days']], range)}</div>
       <div class="tiles" id="ac-tiles"></div>
       <section class="card chart" aria-labelledby="c1"><h2 class="card-h" id="c1">Minutes on Elements each day</h2><div class="ch" id="ch-time"></div></section>
       <section class="card chart" aria-labelledby="c2"><h2 class="card-h" id="c2">Questions answered each day</h2><div class="ch" id="ch-q"></div></section>
-      <section class="card" aria-labelledby="c3"><h2 class="card-h" id="c3">Time by course</h2><div id="ac-by"></div></section>
+      <section class="card chart" aria-labelledby="c3"><h2 class="card-h" id="c3">Time by course</h2><div id="ac-by"></div></section>
       <details class="card tbl"><summary>Show the numbers as a table</summary><div id="ac-tbl"></div></details>`);
     const draw = () => {
       const D = EL.act.days(range), tot = D.reduce((s, d) => s + d.s, 0), q = D.reduce((s, d) => s + (d.q || 0), 0), c = D.reduce((s, d) => s + (d.c || 0), 0), today = EL.act.get(EL.day());
       const mastered = EL.topics.filter((t) => EL.state(t.id) === 'qed').length;
-      $('#ac-tiles').innerHTML = [['Today', EL.mins(today.s || 0)], [`Last ${range} days`, EL.mins(tot)], ['Streak', `${EL.act.streak()} day${EL.act.streak() === 1 ? '' : 's'}`], ['Questions', `${q}${q ? ` · ${Math.round((100 * c) / q)}% right` : ''}`], ['Lessons mastered', String(mastered)]]
-        .map(([k, v]) => `<div class="tile"><p class="tile-k">${k}</p><p class="tile-v">${v}</p></div>`).join('');
+      $('#ac-tiles').innerHTML = [['Today', EL.mins(today.s || 0)], [`Last ${range} days`, EL.mins(tot)], ['Streak', `${EL.act.streak()} day${EL.act.streak() === 1 ? '' : 's'}`], ['Questions', String(q), q ? `${Math.round((100 * c) / q)}% right` : ''], ['Lessons mastered', String(mastered)]]
+        .map(([k, v, sub]) => `<div class="tile"><p class="tile-k">${k}</p><p class="tile-v">${v}</p>${sub ? `<p class="tile-s">${sub}</p>` : ''}</div>`).join('');
       cols($('#ch-time'), D, (d) => Math.round(d.s / 60), (v) => `${v} min`, 'var(--chart-a)');
       cols($('#ch-q'), D, (d) => d.q || 0, (v, d) => `${v} answered${v ? ` · ${d.c || 0} right` : ''}`, 'var(--chart-b)');
       const by = EL.books.map((b) => [b, D.reduce((s, d) => s + (d[b.id] || 0), 0)]), other = Math.max(0, tot - by.reduce((s, x) => s + x[1], 0)), mx = Math.max(1, ...by.map((x) => x[1]), other);
@@ -473,12 +473,13 @@
     const svg = host.querySelector('svg'), tip = host.querySelector('.ch-tip'), vals = D.map(val);
     svg.setAttribute('aria-label', `${vals.reduce((a, b) => a + b, 0)} in total over ${D.length} days; the table below lists each day.`);
     let geo = null, cur = -1;
-    const nice = (m) => { if (m <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(m))), f = m / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p; };
+    /* the scale: two to five whole-number steps of 1, 2 or 5 times a power of ten, so every tick is a whole number */
+    const scale = (m) => { for (let p = 1; ; p *= 10) for (const f of [1, 2, 5]) { const step = f * p, nt = Math.max(2, Math.ceil(m / step)); if (nt <= 5) return { top: nt * step, nt }; } };
     const draw = () => {
-      const W = Math.max(280, host.clientWidth), H = 220, L = 40, Bm = 26, T = 12, n = D.length, top = nice(Math.max(...vals, 1)), band = (W - L - 4) / n, bw = Math.max(2, Math.min(24, band - 2));
+      const W = Math.max(280, host.clientWidth), H = 220, L = 40, Bm = 26, T = 12, n = D.length, { top, nt } = scale(Math.max(...vals, 0)), band = (W - L - 4) / n, bw = Math.max(2, Math.min(24, band - 2));
       const Y = (v) => T + (H - T - Bm) * (1 - v / top);
       let s = '';
-      for (let k = 0; k <= 4; k++) { const v = (top * k) / 4, y = Math.round(Y(v)) + 0.5; s += `<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" class="ch-g"/><text x="${L - 8}" y="${y + 4}" class="ch-y">${Number(v.toFixed(1))}</text>`; }
+      for (let k = 0; k <= nt; k++) { const v = (top * k) / nt, y = Math.round(Y(v)) + 0.5; s += `<line x1="${L}" x2="${W}" y1="${y}" y2="${y}" class="ch-g"/><text x="${L - 8}" y="${y + 4}" class="ch-y">${Number(v.toFixed(1))}</text>`; }
       const every = Math.ceil(n / Math.max(1, Math.floor((W - L) / 56)));
       D.forEach((d, i) => {
         const v = vals[i], x = L + 2 + band * i + (band - bw) / 2, y = Y(v), h = H - Bm - y, r = Math.min(4, h, bw / 2);
