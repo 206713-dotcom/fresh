@@ -24,7 +24,7 @@
   const END = 6.0;
   const CAPS = SUBJ === 'economics'
     ? [[0.3, 1.85, 'One trade', 'Two people, each expecting to gain'], [2.05, 4.3, 'Eight billion people', 'trading with strangers'], [4.5, END, 'Economics', 'Cambridge IGCSE Economics 0455']]
-    : [[0.3, 1.85, 'One idea', 'Something people need'], [2.05, 4.3, 'Thousands of people', 'organised to make it real'], [4.5, END, 'Business', 'Cambridge IGCSE Business Studies 0450']];
+    : [[0.3, 1.85, 'One idea', 'Something people need'], [2.05, 4.3, 'Thousands of people', 'organised to make it real'], [4.5, END, 'Business', 'Cambridge IGCSE Business Studies 0264']];
   let ended = false, started = false, raf = 0, gl = null, onResize = null;
   // any key skips; browser shortcuts (with Ctrl, Cmd or Alt) still work as usual
   const onKey = (e) => { if (e.key === 'Tab') return; if (!(e.ctrlKey || e.metaKey || e.altKey)) { e.preventDefault(); e.stopPropagation(); } finish(true); };
