@@ -1692,7 +1692,7 @@
         'official Cambridge portals and Google Drive storage links.</p>' +
         '<div class="' + CLS.archiveStripLinks + '">' +
           stripLink("https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-business-0264/", "Cambridge 0264 Qualification Portal") +
-          stripLink("https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450", "PapaCambridge 0450 Archive") +
+          stripLink("https://pastpapers.papacambridge.com/papers/caie/igcse-business-studies-0450", "Old past papers archive (PapaCambridge, 0450)") +
         '</div></div>';
       root.innerHTML = html;
     }
