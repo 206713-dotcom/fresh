@@ -11,7 +11,8 @@
 precision highp float;
 in vec3 aL; in vec2 aT;
 uniform float uT, uM, uDraw, uPow, uAsp, uSize, uAlpha, uN, uFit, uSpin;
-uniform vec2 uOff;
+uniform vec2 uOff, uTilt;
+uniform vec3 uMouse;
 uniform int uA, uB;
 out vec3 vC; out float vA;
 const float PI = 3.14159265;
@@ -71,13 +72,19 @@ void main(){
   vec3 p = mix(pa, pb, m);
   p += sin(m * PI) * .28 * vec3(sin(i * .011 + uT), cos(i * .013 + uT * 1.3), sin(i * .007 + uT * .7));
   p = rotY(uSpin) * p;
+  p = rotX(uTilt.y * .35) * rotY(uTilt.x * .6) * p;
   float persp = 2.2 / (2.2 + p.z);
-  gl_Position = vec4(p.x * persp * uFit / uAsp + uOff.x, p.y * persp * uFit + uOff.y, 0., 1.);
+  vec2 cp = vec2(p.x * persp * uFit / uAsp, p.y * persp * uFit) + uOff;
+  /* the pointer pushes nearby points aside and lights them up */
+  vec2 dm = (cp - uMouse.xy) * vec2(uAsp, 1.);
+  float r2 = dot(dm, dm), fall = exp(-r2 * 14.) * uMouse.z;
+  cp += dm / sqrt(max(r2, 1e-4)) * fall * .075 * vec2(1. / uAsp, 1.);
+  gl_Position = vec4(cp, 0., 1.);
   float spark = step(.985, h1(i + 11.));
   gl_PointSize = uSize * persp * (.6 + h1(i + 7.) * .9) * (1. + spark * 1.4);
   vC = mix(vec3(.12, .36, 1.), vec3(.62, .86, 1.), h1(i + 3.));
   vC = mix(vC, vec3(1.), spark * .8);
-  vA = uAlpha * (.55 + .45 * h1(i + 13.));
+  vA = uAlpha * (.55 + .45 * h1(i + 13.)) * (1. + 1.8 * fall);
 }`;
   const FS = `#version 300 es
 precision mediump float;
@@ -168,13 +175,13 @@ void main(){
   }
 
   EL.film = function (canvas, opts = {}) {
-    const ambient = opts.mode === 'ambient';
+    const ambient = opts.mode === 'stage';
     const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
     if (!gl) return null;
     let prog, quad;
     try { prog = compile(gl, VS, FS); quad = compile(gl, VQ, FQ); } catch (e) { console.warn('Elements film:', e); return null; }
     const small = Math.min(innerWidth, innerHeight) < 700;
-    const N = ambient ? (small ? 26000 : 46000) : small ? 70000 : 120000;
+    const N = ambient ? (small ? 30000 : 64000) : small ? 70000 : 120000;
     const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
     const buf = (data, loc, size) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0); return b; };
     buf(lorenz(N), gl.getAttribLocation(prog, 'aL'), 3);
@@ -184,7 +191,7 @@ void main(){
     const qv = gl.createVertexArray(); gl.bindVertexArray(qv);
     const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const ql = gl.getAttribLocation(quad, 'p'); gl.enableVertexAttribArray(ql); gl.vertexAttribPointer(ql, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ['uT', 'uM', 'uDraw', 'uPow', 'uAsp', 'uSize', 'uAlpha', 'uN', 'uFit', 'uSpin', 'uA', 'uB', 'uOff'].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
+    const U = {}; ['uT', 'uM', 'uDraw', 'uPow', 'uAsp', 'uSize', 'uAlpha', 'uN', 'uFit', 'uSpin', 'uA', 'uB', 'uOff', 'uTilt', 'uMouse'].forEach((n) => (U[n] = gl.getUniformLocation(prog, n)));
     const Q = {}; ['uC', 'uS', 'uAl', 'uAsp', 'uR', 'uT'].forEach((n) => (Q[n] = gl.getUniformLocation(quad, n)));
 
     let W = 0, H = 0, dpr = 1;
@@ -194,15 +201,35 @@ void main(){
       if (w !== W || h !== H) { W = canvas.width = w; H = canvas.height = h; }
     }
     let t0 = 0, raf = 0, playing = false, T = 0, cue = -1, ended = false;
-    const AMB = [7, 2, 3, 5, 1];
+    /* ---------- the stage: one point cloud behind the pages, steered by the app ----------
+       to(shape, {off, fit, alpha, cycle}) morphs to a shape (queued if a morph is running);
+       pointer(x, y) tilts the object and parts the points around the cursor (x, y in −1..1). */
+    const ST = { A: 7, B: 7, t0: -99, dur: 2.6, queue: null, drawT0: -99, cycle: null, cycT: 0,
+      off: [0, 0], offT: [0, 0], fit: 1, fitT: 1, alpha: 0, alphaT: 1, tilt: [0, 0], tiltT: [0, 0], mouse: [0, 0, 0], mT: 0, last: 0 };
+    function stageFrame(t, asp) {
+      const dt = Math.min(0.05, Math.max(0, t - ST.last)); ST.last = t;
+      const k = 1 - Math.pow(0.02, dt);
+      ST.off[0] += (ST.offT[0] - ST.off[0]) * k; ST.off[1] += (ST.offT[1] - ST.off[1]) * k;
+      ST.fit += (ST.fitT - ST.fit) * k; ST.alpha += (ST.alphaT - ST.alpha) * k;
+      const kt = 1 - Math.pow(0.12, dt);
+      ST.tilt[0] += (ST.tiltT[0] - ST.tilt[0]) * kt; ST.tilt[1] += (ST.tiltT[1] - ST.tilt[1]) * kt;
+      ST.mouse[2] += ((t - ST.mT < 1.4 ? 1 : 0) - ST.mouse[2]) * kt;
+      let M = EL.ease((t - ST.t0) / ST.dur);
+      if (M >= 1 && ST.queue) { const q = ST.queue; ST.queue = null; go(q[0], q[1], t); M = 0; }
+      else if (M >= 1 && ST.cycle && t - ST.t0 > ST.dur + 8) { const c = ST.cycle; ST.cycT = (ST.cycT + 1) % c.length; go(c[ST.cycT], null, t); M = 0; }
+      const grid = ST.A === 4 || ST.B === 4;
+      return { A: ST.A, B: ST.B, M, draw: ST.B === 0 ? EL.clamp((t - ST.drawT0 - 0.5) / 5.5, 0, 1) : 1, pow: grid ? 1.5 + 0.5 * Math.sin(t * 0.35) : 2, alpha: 1, frac: 0, spin: 0 };
+    }
+    function go(shape, o, t) {
+      if (shape !== ST.B) { ST.A = ST.B; ST.B = shape; ST.t0 = t; if (shape === 0) ST.drawT0 = t; }
+      if (o) { if (o.off) ST.offT = o.off.slice(); if (o.fit != null) ST.fitT = o.fit; if (o.alpha != null) ST.alphaT = o.alpha; }
+    }
     function draw(t) {
       size(); gl.viewport(0, 0, W, H);
-      const asp = W / H, fit = (asp < 1 ? asp * 1.05 : asp < 1.3 ? 0.95 : 1) * (ambient ? (asp > 1.15 ? 0.85 : 0.62) : 1);
+      const asp = W / H, fit = asp < 1 ? asp * 1.05 : asp < 1.3 ? 0.95 : 1;
       let s;
-      if (ambient) {
-        const per = 11, k = Math.floor(t / per), f = t / per - k;
-        s = { A: AMB[k % AMB.length], B: AMB[(k + 1) % AMB.length], M: EL.ease((f - 0.72) / 0.28), draw: 1, pow: 2, alpha: 0.7, frac: 0, spin: 0 };
-      } else s = frame(t);
+      if (ambient) s = stageFrame(t, asp);
+      else s = frame(t);
       gl.clearColor(0.012, 0.035, 0.085, 1); gl.clear(gl.COLOR_BUFFER_BIT);
       if (s.frac > 0.001) {
         gl.disable(gl.BLEND); gl.useProgram(quad); gl.bindVertexArray(qv);
@@ -215,11 +242,12 @@ void main(){
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(prog); gl.bindVertexArray(vao);
       gl.uniform1f(U.uT, t); gl.uniform1f(U.uM, s.M); gl.uniform1f(U.uDraw, s.draw); gl.uniform1f(U.uPow, s.pow);
-      gl.uniform1f(U.uAsp, asp); gl.uniform1f(U.uFit, fit); gl.uniform1f(U.uN, N); gl.uniform1f(U.uSpin, s.spin || 0);
+      gl.uniform1f(U.uAsp, asp); gl.uniform1f(U.uFit, ambient ? fit * ST.fit : fit); gl.uniform1f(U.uN, N); gl.uniform1f(U.uSpin, s.spin || 0);
+      gl.uniform2f(U.uTilt, ST.tilt[0], ST.tilt[1]); gl.uniform3f(U.uMouse, ST.mouse[0], ST.mouse[1], ST.mouse[2]);
       gl.uniform1f(U.uSize, (ambient ? 1.7 : small ? 2.1 : 1.6) * dpr * Math.sqrt(Math.min(W, H) / (900 * dpr)) * (s.A === 0 && s.B === 0 && s.draw < 0.02 ? 3 : 1));
-      gl.uniform1f(U.uAlpha, s.alpha * (ambient ? 0.55 : small ? 0.5 : 0.34));
+      gl.uniform1f(U.uAlpha, s.alpha * (ambient ? (small ? 0.5 : 0.4) * ST.alpha : small ? 0.5 : 0.34));
       gl.uniform1i(U.uA, s.A); gl.uniform1i(U.uB, s.B);
-      if (ambient) gl.uniform2f(U.uOff, asp > 1.15 ? 0.42 : 0, asp > 1.15 ? 0.04 : 0.36); else gl.uniform2f(U.uOff, 0, 0);
+      if (ambient) gl.uniform2f(U.uOff, ST.off[0], ST.off[1]); else gl.uniform2f(U.uOff, 0, 0);
       gl.drawArrays(gl.POINTS, 0, N);
       if (!ambient) {
         let c = -1; CUES.forEach((q, k) => { if (t >= q.t) c = k; });
@@ -230,15 +258,22 @@ void main(){
     function loop(now) {
       if (!playing) return;
       T = ambient ? (now - t0) / 1000 : Math.min((now - t0) / 1000, LEN + 30);
-      if (ambient && opts.hold) T = Math.min(T, 9);
-      draw(ambient ? T + 4 : Math.min(T, LEN + 0.01));
+      draw(ambient ? T : Math.min(T, LEN + 0.01));
       raf = requestAnimationFrame(loop);
     }
     const api = {
       length: LEN,
       play() { if (playing) return; playing = true; t0 = performance.now() - T * 1000; raf = requestAnimationFrame(loop); },
       stop() { playing = false; cancelAnimationFrame(raf); },
-      seek(t) { T = t; t0 = performance.now() - t * 1000; if (!playing) draw(ambient ? t + 4 : t); },
+      seek(t) { T = t; t0 = performance.now() - t * 1000; if (!playing) draw(t); },
+      to(shape, o = {}) {
+        ST.cycle = o.cycle || null; ST.cycT = 0;
+        if (EL.ease((T - ST.t0) / ST.dur) < 1 && shape !== ST.B) { ST.queue = [shape, o]; if (o.off) ST.offT = o.off.slice(); if (o.alpha != null) ST.alphaT = o.alpha; if (o.fit != null) ST.fitT = o.fit; }
+        else go(shape, o, T);
+        if (!playing) { ST.off = ST.offT.slice(); ST.fit = ST.fitT; ST.alpha = ST.alphaT; ST.A = ST.B; ST.t0 = T - 99; draw(T); }
+      },
+      pointer(x, y) { ST.tiltT = [x, y]; ST.mouse[0] = x; ST.mouse[1] = y; ST.mT = T; },
+      get playing() { return playing; },
       still(t) { draw(t); },
       get t() { return T; },
       destroy() { api.stop(); const x = gl.getExtension('WEBGL_lose_context'); x && x.loseContext(); }

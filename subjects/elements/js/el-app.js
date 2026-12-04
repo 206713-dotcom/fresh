@@ -1,9 +1,10 @@
-/* Elements — the app: the opening, the home page, the three Books and each proposition's page
-   (Watch · Read · Practise). Routes: #home, #book/<b>, #t/<id>[/<tab>]. */
+/* Elements — the app: the opening, the stage behind every page, the home page, the three Books and each
+   proposition's page (Watch · Read · Practise). Routes: #home, #book/<b>, #t/<id>[/<tab>]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
   const LECTURES = (EL.lectureIds = ['ig-quadratic', 'ma-diff1', 'fm-complex1']);
-  const V = '1';
+  const LEN = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
+  const V = '2';
 
   /* written exercises for the topics a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -35,7 +36,27 @@
     if (!loading[id]) loading[id] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `js/lectures/${id}.js?v=${V}`; s.onload = () => res(EL.lec.all[id]); s.onerror = rej; document.head.appendChild(s); });
     return loading[id];
   };
-  const LEN = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
+
+  /* ---------- the stage: one live point cloud behind every page ----------
+     Shapes: 0 Euclid's construction, 1 sunflower, 2 torus, 3 Klein bottle, 4 w = z², 5 Lorenz, 7 sphere. */
+  const SHAPE = { ig: 0, ma: 5, fm: 4 };
+  let stage = null, held = false;
+  const wide = () => innerWidth / Math.max(1, innerHeight) > 1.15;
+  const side = (alpha = 1, fit = 0.86) => (wide() ? { off: [0.46, 0.02], fit, alpha } : { off: [0, 0.42], fit: fit * 0.8, alpha: alpha * 0.7 });
+  function ensureStage() {
+    if (stage) return stage;
+    const cv = $('#stage'); if (!cv) return null;
+    stage = EL.film(cv, { mode: 'stage' });
+    if (!stage) { document.body.classList.add('nostage'); return null; }
+    if (!EL.reduced()) {
+      stage.play();
+      addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') stage.pointer((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); }, { passive: true });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stage.stop(); else if (!held) stage.play(); });
+    }
+    return stage;
+  }
+  function stageTo(shape, o) { const s = ensureStage(); if (s) s.to(shape, o); }
+  function hold(on) { held = on; if (!stage || EL.reduced()) return; if (on) stage.stop(); else if (!document.hidden) stage.play(); }
 
   /* ---------- the opening ---------- */
   function gate() {
@@ -48,12 +69,14 @@
     try { sound = localStorage.getItem('el-sound') !== '0'; } catch (e) {}
     snd.setAttribute('aria-pressed', sound);
     snd.onclick = () => { sound = !sound; snd.setAttribute('aria-pressed', sound); try { localStorage.setItem('el-sound', sound ? '1' : '0'); } catch (e) {} if (music) music.mute(!sound); };
+    let closed = false;
     const close = () => {
+      if (closed) return; closed = true;
       try { sessionStorage.setItem('el-intro', '1'); } catch (e) {}
       g.classList.add('out'); document.body.classList.remove('gated');
       if (music) music.fade(1.6);
-      setTimeout(() => { film && film.destroy(); g.remove(); }, 900);
-      route();
+      if (film) film.stop();
+      setTimeout(() => { film && film.destroy(); g.remove(); route(); }, 700);
     };
     film = EL.film(cv, {
       mode: 'film',
@@ -67,87 +90,140 @@
     });
     if (!film || EL.reduced()) { g.classList.add('nofilm'); begin.textContent = 'Enter'; begin.onclick = close; quiet.hidden = true; if (film) film.still(64); return; }
     film.seek(0.01); window.__elFilm = film; /* test hook */
-    begin.onclick = () => {
-      g.classList.add('playing'); begin.blur();
-      if (sound) { music = EL.filmMusic(); }
-      film.play(); skip.hidden = false;
-    };
-    quiet.onclick = close;
-    skip.onclick = close;
-    enter.onclick = close;
+    begin.onclick = () => { g.classList.add('playing'); begin.blur(); if (sound) music = EL.filmMusic(); film.play(); skip.hidden = false; };
+    quiet.onclick = close; skip.onclick = close; enter.onclick = close;
     document.addEventListener('keydown', function k(e) { if (e.key === 'Escape' && document.getElementById('gate')) { document.removeEventListener('keydown', k); close(); } });
   }
 
   /* ---------- small builders ---------- */
   const book = (id) => EL.books.find((b) => b.id === id);
-  const counts = (b) => { const list = EL.ofBook(b); return { n: list.length, qed: list.filter((t) => EL.state(t.id) === 'qed').length, begun: list.filter((t) => EL.state(t.id) !== 'new').length }; };
-  const mark = (id) => ({ qed: '<span class="st qed" title="Proved: studied and practised to 80%">∎</span>', begun: '<span class="st begun" title="Begun">◐</span>', new: '<span class="st new" aria-hidden="true">○</span>' }[EL.state(id)]);
+  const counts = (b, ch) => { const list = EL.ofBook(b).filter((t) => !ch || t.ch === ch); return { n: list.length, qed: list.filter((t) => EL.state(t.id) === 'qed').length, begun: list.filter((t) => EL.state(t.id) !== 'new').length }; };
+  const mark = (id) => ({ qed: '<span class="st qed" title="Proved: studied and practised to 80%">∎</span>', begun: '<span class="st begun" title="Begun"></span>', new: '<span class="st new" aria-hidden="true"></span>' }[EL.state(id)]);
   const ring = (f) => { const r = 22, c = 2 * Math.PI * r; return `<svg class="ring" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="${r}" class="ring-bg"/><circle cx="26" cy="26" r="${r}" class="ring-fg" stroke-dasharray="${(c * f).toFixed(1)} ${c.toFixed(1)}"/></svg>`; };
+  /* the word, constructed: a ruled baseline, an arc through its ends, and their perpendicular bisector */
+  const construction = `<svg class="cons" viewBox="0 0 1050 300" aria-hidden="true">
+    <path class="c1" pathLength="1" d="M0 205H1050"/>
+    <path class="c2" pathLength="1" d="M120 205A621.75 621.75 0 0 1 930 205"/>
+    <path class="c3" pathLength="1" d="M525 30V275"/>
+    <circle class="c4" pathLength="1" cx="120" cy="205" r="34"/><circle class="c4" pathLength="1" cx="930" cy="205" r="34"/>
+    <circle class="c6" cx="120" cy="205" r="5"/><circle class="c6" cx="930" cy="205" r="5"/><circle class="c6" cx="525" cy="55" r="5"/>
+  </svg>`;
 
-  let ambient = null, lecture = null;
-  function teardown() { if (ambient) { ambient.destroy(); ambient = null; } if (lecture) { lecture.destroy(); lecture = null; } }
+  let thumbs = [], io = [], lecture = null, tick = 0, lecPlaying = false;
+  function teardown() {
+    if (lecture) { lecture.destroy(); lecture = null; }
+    io.forEach((o) => o.disconnect()); io = []; thumbs = []; cancelAnimationFrame(tick);
+    lecPlaying = false; hold(false);
+  }
+  const watchIn = (els, fn, opts) => { const o = new IntersectionObserver(fn, opts); els.forEach((e) => e && o.observe(e)); io.push(o); return o; };
 
   /* ---------- home ---------- */
   function home(view) {
     const last = EL.P.last && EL.byId[EL.P.last];
     view.innerHTML = `
-      <section class="hero" aria-labelledby="hero-h">
-        <canvas class="hero-cv" id="hero-cv" aria-hidden="true"></canvas>
-        <div class="hero-in">
-          <h1 id="hero-h" class="word">Elements</h1>
+      <section class="h-hero" data-shape="hero" aria-labelledby="hero-h">
+        <div class="h-in">
+          <h1 id="hero-h" class="word"><span>Elements</span>${construction}</h1>
           <p class="motto">Mathematics from first principles.</p>
-          <p class="hero-sub">Three Books, ${EL.topics.length} propositions: Cambridge IGCSE 0580, then Edexcel A Level Mathematics and Further Mathematics. Watch it drawn, read it straight, practise until it is proved.</p>
+          <p class="hero-sub">Cambridge IGCSE, then Edexcel A Level Mathematics and Further Mathematics, in three Books and ${EL.topics.length} propositions. Watch each idea drawn, read it straight, and practise until it is proved.</p>
           <div class="hero-go">
             ${last ? `<a class="btn primary" href="#t/${last.id}">Continue: ${esc(last.title)}</a>` : '<a class="btn primary" href="#book/ig">Open Book I</a>'}
-            <a class="btn ghost light" href="#t/ig-quadratic/watch">Watch a lecture</a>
+            <a class="btn ghost" href="#t/ig-quadratic/watch">Watch a lecture</a>
           </div>
         </div>
-        <button type="button" class="hero-replay" id="hero-replay">Watch the opening again</button>
+        <p class="h-hint" aria-hidden="true">Move the pointer through the points</p>
+        <button type="button" class="h-replay" id="hero-replay">Watch the opening again</button>
       </section>
-      <section class="books" aria-labelledby="books-h">
-        <h2 id="books-h" class="sec-h">The three Books</h2>
-        <ol class="book-list">${EL.books.map((b) => { const c = counts(b.id); return `
-          <li><a class="book-card" href="#book/${b.id}">
-            <span class="bk-n" aria-hidden="true">${b.n}</span>
-            <span class="bk-body"><span class="bk-board">${esc(b.board)}</span><span class="bk-t">${esc(b.title)}</span><span class="bk-blurb">${esc(b.blurb)}</span></span>
-            <span class="bk-prog">${ring(c.qed / c.n)}<span><b>${c.qed}</b> of ${c.n} proved</span></span>
-          </a></li>`; }).join('')}</ol>
+      ${EL.books.map((b) => { const c = counts(b.id); return `
+      <section class="h-book" data-shape="${SHAPE[b.id]}" aria-labelledby="hb-${b.id}">
+        <div class="hb-in">
+          <span class="hb-n" aria-hidden="true">${b.n}</span>
+          <p class="hb-board">Book ${b.n} · ${esc(b.board)}</p>
+          <h2 class="hb-t" id="hb-${b.id}">${esc(b.title)}</h2>
+          <p class="hb-blurb">${esc(b.blurb)}</p>
+          <ul class="hb-chaps">${EL.chapters[b.id].map(([ch, name]) => `<li>${esc(name)} <small>${counts(b.id, ch).n}</small></li>`).join('')}</ul>
+          <div class="hb-go"><a class="btn primary" href="#book/${b.id}">Open Book ${b.n}</a><span class="hb-prog">${ring(c.qed / c.n)}<span><b>${c.qed}</b> of ${c.n} proved</span></span></div>
+        </div>
+      </section>`; }).join('')}
+      <section class="h-lects" data-shape="3" aria-labelledby="lects-h">
+        <div class="h-wrap">
+          <h2 id="lects-h" class="sec-h">Lectures</h2>
+          <p class="sec-p">About seventeen minutes each, drawn live on the board and narrated. They stop where you should try a question before the answer appears. One is coming for every proposition.</p>
+          <ul class="lect-list">${LECTURES.map((id) => { const t = EL.byId[id]; return `
+            <li><a class="lect-card" href="#t/${id}/watch"><span class="lc-cv"><canvas data-thumb="${id}" aria-hidden="true"></canvas><span class="lc-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span></span>
+              <span class="lc-b"><span class="lc-k">Book ${book(t.b).n} · ${EL.num(id)} · ${LEN[id]} min</span><span class="lc-t">${esc(t.title)}</span></span></a></li>`; }).join('')}</ul>
+        </div>
       </section>
-      <section class="lects" aria-labelledby="lects-h">
-        <h2 id="lects-h" class="sec-h">Lectures</h2>
-        <p class="sec-p">Each lecture runs about seventeen minutes, drawn live on the board and narrated, with pauses where you try a question before the answer appears. More are on the way: one for every proposition.</p>
-        <ul class="lect-list">${LECTURES.map((id) => { const t = EL.byId[id]; return `
-          <li><a class="lect-card" href="#t/${id}/watch"><span class="lc-sym" aria-hidden="true">${esc(t.sym)}</span><span class="lc-b"><span class="lc-k">${book(t.b).title} · ${EL.num(id)}</span><span class="lc-t">${esc(t.title)}</span><span class="lc-m">${LEN[id]} min</span></span></a></li>`; }).join('')}</ul>
-      </section>
-      <section class="how" aria-labelledby="how-h">
-        <h2 id="how-h" class="sec-h">How a proposition is proved</h2>
-        <ol class="how-list">
-          <li><b>Watch</b> the lecture, or <b>read</b> the notes: the key ideas, the formulae, and the trap examiners see most.</li>
-          <li><b>Practise.</b> Questions are generated, so there is always a fresh one. Type an answer: numbers are checked by value, and algebra is checked by testing your expression at random points.</li>
-          <li>Get eight or more answers with at least 80% right and the proposition is marked <span class="st qed">∎</span>, as Euclid ended every proof.</li>
-        </ol>
-        <p class="local">No account and no sign-in. Your progress stays in this browser.</p>
+      <section class="h-how" data-shape="1" aria-labelledby="how-h">
+        <div class="h-wrap">
+          <h2 id="how-h" class="sec-h">How a proposition is proved</h2>
+          <ol class="how-list">
+            <li><b>Watch or read.</b> A lecture drawn on the board, or notes with the key ideas, the formulae and the trap examiners see most.</li>
+            <li><b>Practise.</b> Every question is generated fresh. Numbers are checked by value, and algebra by testing your expression at random points.</li>
+            <li><b>Prove it.</b> Eight answers at 80% or better, and the proposition gets its <span class="qed-inline">∎</span>, the mark Euclid ended every proof with.</li>
+          </ol>
+          <p class="local">No account and no sign-in. Your progress stays in this browser.</p>
+        </div>
       </section>`;
-    const cv = $('#hero-cv');
-    if (document.body.classList.contains('gated')) { /* the opening film is running; the hero starts after it */ }
-    else if (!EL.reduced()) { ambient = EL.film(cv, { mode: 'ambient' }); if (ambient) { const io = new IntersectionObserver((e) => { if (!ambient) return io.disconnect(); e[0].isIntersecting && !document.hidden ? ambient.play() : ambient.stop(); }); io.observe(cv); } }
-    else { const f = EL.film(cv, { mode: 'ambient' }); f && f.still(10); }
     $('#hero-replay').onclick = () => { try { sessionStorage.removeItem('el-intro'); } catch (e) {} location.hash = ''; location.reload(); };
+    /* the stage follows the section in view */
+    const heroShape = () => Object.assign(side(1, 0.9), { cycle: [3, 2, 1, 5] });
+    stageTo(3, heroShape());
+    watchIn($$('[data-shape]', view), (ents) => {
+      ents.forEach((e) => {
+        if (!e.isIntersecting) return;
+        const k = e.target.dataset.shape;
+        if (k === 'hero') stageTo(3, heroShape());
+        else stageTo(+k, side(k === '3' || k === '1' ? 0.3 : 1, k === '0' ? 0.95 : 0.86));
+        e.target.classList.add('seen');
+      });
+    }, { threshold: 0.45 });
+    /* lecture previews: load the three lectures when the section comes near */
+    const sec = $('.h-lects', view);
+    watchIn([sec], (ents) => {
+      if (!ents[0].isIntersecting || thumbs.length) return;
+      Promise.all(LECTURES.map(EL.loadLecture)).then(() => {
+        if (!document.body.contains(sec)) return;
+        thumbs = $$('canvas[data-thumb]', view).map((cv) => ({ cv, th: EL.lec.thumb(cv, cv.dataset.thumb), on: false }));
+        thumbs.forEach((x) => x.th && x.th.frame(2.5));
+        if (EL.reduced()) return;
+        watchIn(thumbs.map((x) => x.cv), (es) => es.forEach((e) => { const x = thumbs.find((y) => y.cv === e.target); if (x) x.on = e.isIntersecting; }));
+        let lastF = 0; const t0 = performance.now();
+        const loop = (now) => { tick = requestAnimationFrame(loop); if (now - lastF < 33 || document.hidden) return; lastF = now; thumbs.forEach((x) => x.on && x.th && x.th.frame((now - t0) / 1000)); };
+        tick = requestAnimationFrame(loop);
+      }).catch(() => {});
+    }, { rootMargin: '400px' });
   }
 
   /* ---------- a Book ---------- */
   function bookPage(view, b) {
     const B = book(b); if (!B) return home(view);
-    const c = counts(b);
+    const c = counts(b), nl = LECTURES.filter((id) => EL.byId[id].b === b).length;
     view.innerHTML = `
-      <header class="pg-head bk-head">
-        <p class="crumb"><a href="#home">Elements</a></p>
-        <h1><span class="bk-n big" aria-hidden="true">${B.n}</span>${esc(B.title)}</h1>
-        <p class="pg-sub">${esc(B.board)} · ${c.n} propositions · <b>${c.qed}</b> proved</p>
+      <header class="bk-hero">
+        <p class="crumb"><a href="#home">Elements</a> <span aria-hidden="true">/</span> Book ${B.n}</p>
+        <span class="hb-n" aria-hidden="true">${B.n}</span>
+        <p class="hb-board">${esc(B.board)}</p>
+        <h1 class="hb-t">${esc(B.title)}</h1>
+        <p class="hb-blurb">${esc(B.blurb)}</p>
+        <p class="bk-stats">${ring(c.qed / c.n)}<span><b>${c.qed}</b> of ${c.n} propositions proved${nl ? ` · ${nl} lecture ready` : ''}</span></p>
+        <nav class="chap-jump" aria-label="Chapters">${EL.chapters[b].map(([ch, name]) => `<button type="button" data-ch="${ch}">${esc(name)}</button>`).join('')}</nav>
       </header>
-      ${EL.chapters[b].map(([ch, name]) => { const list = EL.ofBook(b).filter((t) => t.ch === ch); return `
-        <section class="chap"><h2>${esc(name)}</h2><ol class="props">${list.map((t) => `
-          <li><a class="prop" href="#t/${t.id}"><span class="pr-n">${EL.num(t.id)}</span><span class="pr-sym" aria-hidden="true">${esc(t.sym)}</span><span class="pr-b"><span class="pr-t">${esc(t.title)}</span><span class="pr-s">${EL.mtext(t.s)}</span></span><span class="pr-ref">${esc(t.ref)}</span>${LECTURES.includes(t.id) ? '<span class="pr-lec" title="17-minute lecture">▶</span>' : '<span class="pr-lec off"></span>'}${mark(t.id)}</a></li>`).join('')}</ol></section>`; }).join('')}`;
+      ${EL.chapters[b].map(([ch, name]) => { const list = EL.ofBook(b).filter((t) => t.ch === ch), cc = counts(b, ch); return `
+        <section class="chap" id="ch-${ch}" aria-labelledby="chh-${ch}">
+          <header class="chap-h"><h2 id="chh-${ch}">${esc(name)}</h2><span class="chap-bar" aria-hidden="true"><i style="width:${((cc.qed / cc.n) * 100).toFixed(1)}%"></i></span><span class="chap-c">${cc.qed} / ${cc.n} proved</span></header>
+          <ol class="tiles">${list.map((t) => `
+            <li><a class="tile${EL.state(t.id) === 'qed' ? ' is-qed' : ''}" href="#t/${t.id}">
+              <span class="tl-top"><span class="tl-n">${EL.num(t.id)}</span>${mark(t.id)}</span>
+              <span class="tl-sym" aria-hidden="true">${esc(t.sym)}</span>
+              <span class="tl-t">${esc(t.title)}</span>
+              <span class="tl-foot"><span class="tl-ref">${esc(t.ref)}</span>${LECTURES.includes(t.id) ? `<span class="tl-lec">▶ ${LEN[t.id]} min</span>` : ''}</span>
+            </a></li>`).join('')}</ol>
+        </section>`; }).join('')}`;
+    $$('.chap-jump button', view).forEach((bt) => (bt.onclick = () => $('#ch-' + bt.dataset.ch).scrollIntoView({ behavior: EL.reduced() ? 'auto' : 'smooth', block: 'start' })));
+    stageTo(SHAPE[b], side(0.95, b === 'ig' ? 0.95 : 0.86));
+    /* rest the stage once the tiles fill the screen */
+    watchIn([$('.bk-hero', view)], (e) => hold(!e[0].isIntersecting), { threshold: 0 });
   }
 
   /* ---------- a proposition ---------- */
@@ -159,18 +235,21 @@
     tab = tab || (hasLec ? 'watch' : 'read');
     const chName = EL.chapters[t.b].find((c) => c[0] === t.ch)[1];
     view.innerHTML = `
-      <header class="pg-head tp-head">
-        <p class="crumb"><a href="#home">Elements</a> › <a href="#book/${t.b}">Book ${B.n}</a> › ${esc(chName)}</p>
-        <p class="tp-num"><span>${EL.num(id)}</span> ${esc(t.ref)} · ${esc(B.board)}</p>
+      <header class="tp-hero">
+        <p class="crumb"><a href="#home">Elements</a> <span aria-hidden="true">/</span> <a href="#book/${t.b}">Book ${B.n}</a> <span aria-hidden="true">/</span> ${esc(chName)}</p>
+        <p class="tp-num"><span class="tp-n">${EL.num(id)}</span><span>${esc(t.ref)} · ${esc(B.board)}</span></p>
         <h1>${esc(t.title)} ${mark(id)}</h1>
-        <p class="pg-sub">${EL.mtext(t.s)}</p>
+        <p class="tp-sum">${EL.mtext(t.s)}</p>
+        <div class="tp-tabs" role="tablist" aria-label="Ways to learn this proposition">
+          ${[['watch', 'Watch', hasLec ? LEN[id] + ' min lecture' : 'lecture soon'], ['read', 'Read', 'key ideas'], ['practise', 'Practise', gen ? 'endless questions' : wr ? 'written' : 'soon']].map(([k, l, s]) => `<a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="tp-tab${k === tab ? ' on' : ''}"><b>${l}</b><small>${s}</small></a>`).join('')}
+        </div>
       </header>
-      <div class="tabs" role="tablist" aria-label="Ways to learn this proposition">
-        ${[['watch', 'Watch', hasLec ? LEN[id] + ' min lecture' : 'lecture soon'], ['read', 'Read', 'notes'], ['practise', 'Practise', gen ? 'endless' : wr ? 'written' : '']].map(([k, l, s]) => `<a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="tab${k === tab ? ' on' : ''}">${l}<small>${s}</small></a>`).join('')}
-      </div>
-      <div class="pane" id="pane"></div>
-      <nav class="pn" aria-label="Neighbouring propositions">${prev ? `<a href="#t/${prev.id}" class="pn-p"><small>${EL.num(prev.id)}</small>${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="#t/${next.id}" class="pn-n"><small>${EL.num(next.id)}</small>${esc(next.title)}</a>` : '<span></span>'}</nav>`;
+      <div class="tp-body tab-${tab}" id="pane"></div>
+      <nav class="pn" aria-label="Neighbouring propositions">${prev ? `<a href="#t/${prev.id}" class="pn-p"><small>← ${EL.num(prev.id)}</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#t/${next.id}" class="pn-n"><small>${EL.num(next.id)} →</small><span>${esc(next.title)}</span></a>` : '<span></span>'}</nav>`;
     const pane = $('#pane');
+    stageTo(SHAPE[t.b], wide() ? side(0.8, 0.78) : { off: [0, 0.56], fit: 0.46, alpha: 0.5 });
+    /* the stage rests while you read, practise or watch */
+    watchIn([$('.tp-hero', view)], (e) => hold(lecPlaying || !e[0].isIntersecting), { threshold: 0 });
     if (tab === 'watch') watch(pane, t, hasLec);
     else if (tab === 'practise') practise(pane, t);
     else read(pane, t);
@@ -178,51 +257,59 @@
 
   function watch(pane, t, hasLec) {
     if (!hasLec) {
-      pane.innerHTML = `<div class="soon"><p><b>The seventeen-minute lecture for this proposition is being made.</b> Until then, the notes and the practice are complete.</p>
-        <p>The lecture will cover:</p><ul>${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ul>
+      pane.innerHTML = `<div class="sheet soon"><p class="sheet-k">Lecture in production</p><p><b>The seventeen-minute lecture for this proposition is being made.</b> Until then, the notes and the practice are complete.</p>
+        <p>It will cover:</p><ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol>
         <p class="soon-go"><a class="btn primary" href="#t/${t.id}/read">Read the notes</a> ${EL.gens[t.id] || EL.written[t.id] ? `<a class="btn ghost" href="#t/${t.id}/practise">Practise</a>` : ''}</p></div>`;
       return;
     }
     pane.innerHTML = '<div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with <b>Voice</b> and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>';
     EL.loadLecture(t.id).then(() => {
       if (!document.getElementById('lec-host')) return;
-      lecture = EL.lec.mount($('#lec-host'), t.id, { onEnd: () => {} });
-    }).catch(() => { $('#lec-host').innerHTML = '<p class="muted">The lecture could not be loaded. Check your connection and reload the page.</p>'; });
+      lecture = EL.lec.mount($('#lec-host'), t.id, { onPlay: () => { lecPlaying = true; hold(true); }, onPause: () => { lecPlaying = false; } });
+    }).catch(() => { $('#lec-host').innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; });
   }
 
   function read(pane, t) {
     const done = !!EL.P.r[t.id];
-    pane.innerHTML = `<article class="notes">
-      <h2>Key ideas</h2>
+    pane.innerHTML = `<article class="sheet notes">
+      <p class="sheet-k">${EL.num(t.id)} · Key ideas</p>
       <ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol>
-      ${t.x ? `<aside class="trap"><h3>Watch out</h3><p>${EL.mtext(t.x)}</p></aside>` : ''}
+      ${t.x ? `<aside class="trap"><p class="trap-h">Watch out</p><p>${EL.mtext(t.x)}</p></aside>` : ''}
       <p class="notes-go"><button type="button" class="btn ${done ? 'ghost' : 'primary'}" id="mark-read">${done ? 'Read ✓' : 'I have read this'}</button> <a class="btn ghost" href="#t/${t.id}/practise">Practise</a></p>
     </article>`;
     $('#mark-read').onclick = (e) => { EL.P.r[t.id] = 1; EL.save(); e.target.textContent = 'Read ✓'; e.target.className = 'btn ghost'; refreshMark(t.id); };
   }
-  function refreshMark(id) { const h = $('.tp-head h1'); if (h) { const s = h.querySelector('.st'); if (s) s.outerHTML = mark(id); } }
+  function refreshMark(id) { const h = $('.tp-hero h1'); if (h) { const s = h.querySelector('.st'); if (s) s.outerHTML = mark(id); } }
 
   function practise(pane, t) {
     const gen = EL.gens[t.id], wr = EL.written[t.id];
     if (!gen && wr) {
-      pane.innerHTML = `<div class="written">${wr.map((w, k) => `<div class="wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('')}
-        <p class="sec-p">Write your answer on paper first, then compare it with the model. Mark each line that matches.</p></div>`;
-      EL.P.r[t.id] = EL.P.r[t.id] || 0; return;
+      pane.innerHTML = `<div class="sheet written"><p class="sheet-k">Written practice</p>${wr.map((w, k) => `<div class="wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('')}
+        <p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p></div>`;
+      return;
     }
-    if (!gen) { pane.innerHTML = '<p class="soon">Practice for this proposition is on the way.</p>'; return; }
+    if (!gen) { pane.innerHTML = '<div class="sheet soon"><p>Practice for this proposition is on the way.</p></div>'; return; }
     let seed = (Date.now() % 1e9) | 0, q = null, tries = 0;
+    EL.P.h = EL.P.h || {};
     const sc = () => EL.P.p[t.id] || [0, 0];
-    pane.innerHTML = `<div class="prac">
-      <p class="prac-score" aria-live="polite"></p>
-      <div class="qcard"><div class="q-q" id="q-q"></div>
-        <form class="q-form" id="q-form" autocomplete="off"><label class="sr" for="q-in">Your answer</label><input id="q-in" class="q-in" inputmode="text" spellcheck="false" placeholder="Your answer"><button class="btn primary" type="submit">Check</button></form>
-        <p class="q-how" id="q-how"></p><div class="q-fb" id="q-fb" aria-live="polite"></div>
-        <div class="q-sol" id="q-sol" hidden></div>
-        <p class="q-go"><button type="button" class="btn ghost" id="q-show">Show the solution</button><button type="button" class="btn primary" id="q-next" hidden>Next question</button></p>
-      </div></div>`;
-    const score = () => { const [ok, n] = sc(); $('.prac-score').innerHTML = n ? `<b>${ok}</b> right out of ${n} · ${EL.state(t.id) === 'qed' ? 'proved <span class="st qed">∎</span>' : `${Math.max(0, 8 - n)} more to go, at 80%`}` : 'Eight answers at 80% or better prove this proposition.'; };
+    pane.innerHTML = `<div class="sheet prac">
+      <div class="prac-top"><p class="sheet-k">Practice</p><div class="dots" aria-hidden="true"></div><p class="prac-score" aria-live="polite"></p></div>
+      <div class="q-q" id="q-q"></div>
+      <form class="q-form" id="q-form" autocomplete="off"><label class="sr" for="q-in">Your answer</label><input id="q-in" class="q-in" inputmode="text" spellcheck="false" placeholder="Your answer"><button class="btn primary" type="submit">Check</button></form>
+      <p class="q-how" id="q-how"></p><div class="q-fb" id="q-fb" aria-live="polite"></div>
+      <div class="q-sol" id="q-sol" hidden></div>
+      <p class="q-go"><button type="button" class="btn ghost" id="q-show">Show the solution</button><button type="button" class="btn primary" id="q-next" hidden>Next question</button></p>
+      <span class="stamp" aria-hidden="true">∎</span>
+    </div>`;
+    const sheet = $('.prac', pane);
+    const score = () => {
+      const [ok, n] = sc(), h = (EL.P.h[t.id] || []).slice(-8);
+      $('.dots', pane).innerHTML = Array.from({ length: 8 }, (_, k) => `<i class="${h[k] == null ? '' : h[k] ? 'y' : 'n'}"></i>`).join('');
+      $('.prac-score', pane).innerHTML = n ? `<b>${ok}</b> right of ${n}${EL.state(t.id) === 'qed' ? ' · proved <span class="st qed">∎</span>' : n < 8 ? ` · ${8 - n} more to go` : ' · keep going to reach 80%'}` : 'Eight answers at 80% or better prove this proposition.';
+    };
+    const record = (ok) => { const [a, n] = sc(); EL.P.p[t.id] = [a + (ok ? 1 : 0), n + 1]; (EL.P.h[t.id] = EL.P.h[t.id] || []).push(ok ? 1 : 0); if (EL.P.h[t.id].length > 12) EL.P.h[t.id].shift(); EL.save(); score(); refreshMark(t.id); };
     function fresh() {
-      q = gen(EL.rng(seed++)); tries = 0;
+      q = gen(EL.rng(seed++)); tries = 0; sheet.classList.remove('won');
       $('#q-q').innerHTML = EL.mtext(q.q); $('#q-how').textContent = q.how || '';
       $('#q-in').value = ''; $('#q-in').disabled = false; $('#q-fb').innerHTML = ''; $('#q-sol').hidden = true; $('#q-next').hidden = true; $('#q-show').hidden = false;
       $('#q-in').focus({ preventScroll: true });
@@ -243,13 +330,13 @@
       const ok = check(q.diffConst ? v.replace(/\+\s*c\s*$/i, '') : v);
       tries++;
       if (ok || tries >= 2) {
-        const [a, n] = sc(); EL.P.p[t.id] = [a + (ok && tries === 1 ? 1 : 0), n + 1]; EL.save(); score(); refreshMark(t.id);
-        $('#q-in').disabled = true;
-        $('#q-fb').innerHTML = ok ? `<p class="fb ok">${tries === 1 ? 'Right.' : 'Right on the second try (scored as a miss).'}</p>` : `<p class="fb no">Not this time. The answer is ${EL.tex(q.a)}.</p>`;
+        record(ok && tries === 1); $('#q-in').disabled = true;
+        if (ok && tries === 1) { sheet.classList.remove('won'); void sheet.offsetWidth; sheet.classList.add('won'); }
+        $('#q-fb').innerHTML = ok ? `<p class="fb ok">${tries === 1 ? 'Right.' : 'Right on the second try, scored as a miss.'}</p>` : `<p class="fb no">Not this time. The answer is ${EL.tex(q.a)}.</p>`;
         solution();
       } else $('#q-fb').innerHTML = '<p class="fb try">Not quite. Check your working and try once more.</p>';
     };
-    $('#q-show').onclick = () => { if (!$('#q-in').disabled) { const [a, n] = sc(); EL.P.p[t.id] = [a, n + 1]; EL.save(); score(); $('#q-in').disabled = true; } solution(); };
+    $('#q-show').onclick = () => { if (!$('#q-in').disabled) { record(false); $('#q-in').disabled = true; } solution(); };
     $('#q-next').onclick = fresh;
     score(); fresh();
   }
@@ -261,10 +348,11 @@
     if (h[0] === 'book') bookPage(view, h[1]);
     else if (h[0] === 't') topicPage(view, h[1], h[2]);
     else home(view);
-    const title = h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].title + ' · Elements' : h[0] === 'book' && book(h[1]) ? book(h[1]).title + ' · Elements' : 'Elements · Mathematics';
-    document.title = title;
-    if (!document.body.classList.contains('gated')) { window.scrollTo(0, 0); const f = view.querySelector('h1'); if (f && h[0]) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
+    view.classList.remove('in'); void view.offsetWidth; view.classList.add('in');
+    document.body.dataset.page = h[0] === 't' ? 'topic' : h[0] === 'book' ? 'book' : 'home';
+    document.title = h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].title + ' · Elements' : h[0] === 'book' && book(h[1]) ? book(h[1]).title + ' · Elements' : 'Elements · Mathematics';
+    window.scrollTo(0, 0); const f = view.querySelector('h1'); if (f && h[0]) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
   }
-  window.addEventListener('hashchange', route);
-  document.addEventListener('DOMContentLoaded', () => { gate(); route(); });
+  window.addEventListener('hashchange', () => { if (!document.body.classList.contains('gated')) route(); });
+  document.addEventListener('DOMContentLoaded', () => { gate(); if (!document.body.classList.contains('gated')) route(); });
 })();

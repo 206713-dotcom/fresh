@@ -46,6 +46,7 @@
   };
   G['ig-ratio'] = (r) => {
     const a = r.int(2, 7), b = r.int(2, 9), k = r.int(4, 25), tot = (a + b) * k;
+    if (EL.gcd(a, b) !== 1) return G['ig-ratio'](r);
     return { q: `Share &#36;${tot} in the ratio $${a} : ${b}$. Give both shares.`, how: nums, nums: [a * k, b * k], a: `${a * k},\\ ${b * k}`,
       sol: [`${a} + ${b} = ${a + b}\\text{ parts}`, `\\text{one part} = ${tot} \\div ${a + b} = ${k}`, `${a} \\times ${k} = ${a * k},\\quad ${b} \\times ${k} = ${b * k}`] };
   };

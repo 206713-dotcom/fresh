@@ -6,10 +6,9 @@
   const ball = (t) => 2 + 9 * t - 5 * t * t;
 
   function title(g, S, big, small) {
-    g.text(big, 800, 380, { size: 92, weight: 600, italic: true, a: S.at(0, 1.2) });
-    g.text(small, 800, 480, { size: 30, sans: true, col: C.cyan, a: S.at(0, 1.2, 0.5) });
+    EL.lec.title(g, S, big, small, 'Book I · Elements');
     const v = g.view(-3, 3, -1, 9, 300, 120, 1000, 660);
-    g.alpha(0.35 * S.at(0, 2), () => g.plot(v, (x) => x * x, -3, 3, S.at(0, 3), C.blue, 3));
+    g.alpha(0.18 * S.at(0, 2), () => g.plot(v, (x) => x * x, -3, 3, 1, C.blue, 3, false));
   }
 
   EL.lec.def({ id: 'ig-quadratic', topic: 'ig-quadratic', title: 'Quadratic equations', chapters: [
@@ -38,7 +37,7 @@
           'Now the negative values. Minus one squared is one. Minus two squared is four. Minus three squared is nine. The same heights again.',
           'So the graph is symmetrical. The y axis is a mirror line, called the line of symmetry, and the lowest point, here at the origin, is called the vertex, or turning point.',
           'This curve is called a parabola. Every quadratic graph is a parabola: the same shape, perhaps stretched, flipped or moved.', 1.5],
-        tex: [T(0, 'y = x^2', 80, 16, { size: 1.3 })],
+        tex: [T(0, 'y = x^2', 88, 52, { size: 1.3 })],
         draw: (g, S) => {
           const v = g.view(-3.6, 3.6, -1, 10, 260, 90, 1080, 740);
           g.axes(v, { a: S.at(0) });
@@ -54,7 +53,7 @@
           'Now move it. The graph of y equals x minus two, all squared, minus three, is the same parabola slid two to the right and three down. Its vertex is at the point two, minus three.',
           'Keep this picture in mind. Solving a x squared plus b x plus c equals zero means finding where the parabola crosses the x axis, because that is where y is zero.',
           'And a parabola can cross the axis twice, touch it once, or miss it completely. So a quadratic equation has two solutions, one, or none. We will meet all three.', 1],
-        tex: [T(0, 'y = ax^2', 82, 14, { until: 4, size: 1.2 }), T(4, 'y = (x-2)^2 - 3', 80, 14, { size: 1.2 })],
+        tex: [T(0, 'y = ax^2', 82, 14, { until: 5, size: 1.2 }), T(5, 'y = (x-2)^2 - 3', 80, 14, { size: 1.2 })],
         draw: (g, S) => {
           if (S.b < 7) {
             const v = g.view(-4.5, 4.5, -5, 8, 250, 80, 1100, 760); g.axes(v);
@@ -95,9 +94,10 @@
           'So the rectangle is x plus three wide and x plus four tall. x squared plus seven x plus twelve equals x plus three, times x plus four.',
           'Notice what made it work. Three and four add to seven, the middle number, and multiply to twelve, the last number. That is the rule you use every time: find two numbers that multiply to c and add to b.',
           'Then the solutions are x equals minus three and x equals minus four. Be careful with the signs: x plus three is zero when x is minus three, not three.', 1],
-        tex: [T(0, 'x^2 + 7x + 12 = 0', 50, 9, { size: 1.15 }), T(4, 'x^2 + 7x + 12 = (x+3)(x+4)', 74, 40), T(5, '3 + 4 = 7,\\qquad 3 \\times 4 = 12', 74, 56, { cls: 'gold' }), T(6, 'x = -3 \\;\\text{ or }\\; x = -4', 74, 72)],
+        thumb: { b: 4, len: 6 },
+        tex: [T(0, 'x^2 + 7x + 12 = 0', 50, 9, { size: 1.15 }), T(5, 'x^2 + 7x + 12 = (x+3)(x+4)', 74, 40), T(6, '3 + 4 = 7,\\qquad 3 \\times 4 = 12', 74, 56, { cls: 'gold' }), T(7, 'x = -3 \\;\\text{ or }\\; x = -4', 74, 72)],
         draw: (g, S) => {
-          const s = 260, u = 34, x0 = 220, y0 = 260, p = S.at(3, 2.4), q = 1 - S.at(1, 0.01) * 0 ;
+          const s = 260, u = 34, x0 = 220, y0 = 260, p = S.at(4, 2.4);
           const show = S.at(1, 1);
           g.alpha(show, () => {
             /* the big square */
@@ -118,7 +118,7 @@
               g.rect(X, Y, u, u, C.gold, 'rgba(255,210,122,.25)');
             }
           });
-          if (S.b >= 4) { const a = S.at(4); g.text('x + 4', x0 + (s + 4 * u) / 2, y0 - 40, { italic: true, size: 36, col: C.gold, a }); g.text('x + 3', x0 - 70, y0 + (s + 3 * u) / 2, { italic: true, size: 36, col: C.gold, a }); }
+          if (S.b >= 5) { const a = S.at(5); g.text('x + 4', x0 + (s + 4 * u) / 2, y0 - 40, { italic: true, size: 36, col: C.gold, a }); g.text('x + 3', x0 - 70, y0 + (s + 3 * u) / 2, { italic: true, size: 36, col: C.gold, a }); }
         } },
       { say: ['Now with negative numbers. Solve x squared minus x minus six equals zero.',
           'We need two numbers that multiply to minus six and add to minus one. A negative product means one number is positive and one is negative. Try minus three and plus two: they multiply to minus six, and add to minus one.',
@@ -154,17 +154,17 @@
           'It is almost a bigger square, x plus three on each side. Only the corner is missing: a three by three square, with area nine.',
           'So x squared plus six x is the big square, x plus three all squared, minus the missing nine.',
           'In general: halve the coefficient of x, write the bracket squared, and subtract the square of that half. x squared plus b x equals x plus b over two, all squared, minus b over two, squared.', 1.5],
-        tex: [T(3, 'x^2 + 6x = (x + 3)^2 - 9', 72, 46, { cls: 'gold' }), T(4, 'x^2 + bx = \\left(x + \\tfrac{b}{2}\\right)^2 - \\left(\\tfrac{b}{2}\\right)^2', 72, 66)],
+        tex: [T(5, 'x^2 + 6x = (x + 3)^2 - 9', 72, 46, { cls: 'gold' }), T(6, 'x^2 + bx = \\left(x + \\tfrac{b}{2}\\right)^2 - \\left(\\tfrac{b}{2}\\right)^2', 72, 66)],
         draw: (g, S) => {
-          const s = 300, u = 30, x0 = 200, y0 = 220, p = S.at(1, 2.5);
+          const s = 300, u = 30, x0 = 200, y0 = 220, p = S.at(2, 2.5);
           g.rect(x0, y0, s, s, C.blue, 'rgba(90,169,255,.25)'); g.text('x²', x0 + s / 2, y0 + s / 2, { italic: true, size: 50, a: S.at(0) });
           /* strip of width 6u to the right, splitting into two 3u strips */
           const R = [x0 + s, y0, 3 * u, s], Bfrom = [x0 + s + 3 * u, y0, 3 * u, s], Bto = [x0, y0 + s, s, 3 * u];
           g.rect(...R, C.cyan, 'rgba(124,231,255,.18)');
           g.rect(EL.lerp(Bfrom[0], Bto[0], p), EL.lerp(Bfrom[1], Bto[1], p), EL.lerp(Bfrom[2], Bto[2], p), EL.lerp(Bfrom[3], Bto[3], p), C.cyan, 'rgba(124,231,255,.18)');
-          g.text(S.b < 1 ? '6x' : '3x', x0 + s + 45, y0 + s / 2, { italic: true, size: 32, col: C.cyan });
-          if (S.b >= 2) { const a = 0.5 + 0.5 * Math.sin(S.w * 3); g.rect(x0 + s, y0 + s, 3 * u, 3 * u, C.pink, `rgba(255,143,177,${0.15 + 0.2 * a})`); g.text('9', x0 + s + 45, y0 + s + 45, { size: 30, col: C.pink }); }
-          if (S.b >= 2) { g.text('x + 3', x0 + (s + 3 * u) / 2, y0 - 36, { italic: true, size: 34, col: C.gold, a: S.at(2) }); g.text('x + 3', x0 - 66, y0 + (s + 3 * u) / 2, { italic: true, size: 34, col: C.gold, a: S.at(2) }); }
+          g.text(S.b < 2 ? '6x' : '3x', x0 + s + 45, y0 + s / 2, { italic: true, size: 32, col: C.cyan });
+          if (S.b >= 4) { const a = 0.5 + 0.5 * Math.sin(S.w * 3); g.rect(x0 + s, y0 + s, 3 * u, 3 * u, C.pink, `rgba(255,143,177,${0.15 + 0.2 * a})`); g.text('9', x0 + s + 45, y0 + s + 45, { size: 30, col: C.pink }); }
+          if (S.b >= 4) { g.text('x + 3', x0 + (s + 3 * u) / 2, y0 - 36, { italic: true, size: 34, col: C.gold, a: S.at(4) }); g.text('x + 3', x0 - 66, y0 + (s + 3 * u) / 2, { italic: true, size: 34, col: C.gold, a: S.at(4) }); }
         } },
       { say: ['Now solve the equation. Replace x squared plus six x by x plus three all squared, minus nine. The equation becomes x plus three squared, minus nine, plus two, equals zero.',
           'Tidy the numbers. x plus three squared, minus seven, equals zero. So x plus three, squared, equals seven.',
@@ -227,13 +227,13 @@
           'x equals minus ten, or x equals seven. If x were minus ten the width would be minus twelve, which is impossible, so x must be seven.',
           'Then the rectangle is twelve centimetres by five centimetres, and its perimeter is thirty four centimetres.',
           'Three things earned the marks. Showing every line of the show that. Rejecting the impossible root, with a reason. And answering the question that was actually asked: the perimeter, not just x.', 1],
-        tex: [T(1, '(x+5)(x-2) = 60', 72, 16), T(2, 'x^2 + 3x - 10 = 60', 72, 28, { size: 0.9 }), T(2, 'x^2 + 3x - 70 = 0', 72, 40, { cls: 'gold' }), T(3, '(x + 10)(x - 7) = 0', 72, 52, { size: 0.9 }), T(4, 'x = 7 \\quad (x = -10 \\text{ rejected})', 72, 64, { size: 0.9 }), T(5, 'P = 2(12 + 5) = 34\\ \\text{cm}', 72, 78, { cls: 'gold box' })],
+        tex: [T(2, '(x+5)(x-2) = 60', 72, 16), T(3, 'x^2 + 3x - 10 = 60', 72, 28, { size: 0.9 }), T(3, 'x^2 + 3x - 70 = 0', 72, 40, { cls: 'gold' }), T(4, '(x + 10)(x - 7) = 0', 72, 52, { size: 0.9 }), T(5, 'x = 7 \\quad (x = -10 \\text{ rejected})', 72, 64, { size: 0.9 }), T(6, 'P = 2(12 + 5) = 34\\ \\text{cm}', 72, 78, { cls: 'gold box' })],
         draw: (g, S) => {
-          const a = S.at(0, 1.2), w = S.b >= 5 ? 12 : 9, h = S.b >= 5 ? 5 : 4, sc = 42, x0 = 120, y0 = 300;
+          const a = S.at(0, 1.2), w = S.b >= 6 ? 12 : 9, h = S.b >= 6 ? 5 : 4, sc = 42, x0 = 120, y0 = 300;
           g.alpha(a, () => {
             g.rect(x0, y0, w * sc, h * sc, C.blue, 'rgba(90,169,255,.16)');
-            g.text(S.b >= 5 ? '12 cm' : 'x + 5', x0 + (w * sc) / 2, y0 - 34, { italic: S.b < 5, size: 34, col: C.gold });
-            g.text(S.b >= 5 ? '5 cm' : 'x − 2', x0 + w * sc + 74, y0 + (h * sc) / 2, { italic: S.b < 5, size: 34, col: C.gold });
+            g.text(S.b >= 6 ? '12 cm' : 'x + 5', x0 + (w * sc) / 2, y0 - 34, { italic: S.b < 6, size: 34, col: C.gold });
+            g.text(S.b >= 6 ? '5 cm' : 'x − 2', x0 + w * sc + 74, y0 + (h * sc) / 2, { italic: S.b < 6, size: 34, col: C.gold });
             g.text('area 60 cm²', x0 + (w * sc) / 2, y0 + (h * sc) / 2, { size: 32 });
           });
         } }

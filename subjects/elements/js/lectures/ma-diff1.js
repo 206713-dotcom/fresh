@@ -16,11 +16,7 @@
       { say: ['Welcome to Elements. This lecture builds the derivative from nothing: from first principles, as the Edexcel specification puts it.',
           'We will find out what a gradient means for a curve, define the derivative as a limit, and use the definition to differentiate x squared, x cubed, and sine x.', 1.5],
         draw: (g, S) => {
-          g.text('Differentiation', 800, 360, { size: 92, weight: 600, italic: true, a: S.at(0, 1.2) });
-          g.text('from first principles', 800, 450, { size: 44, italic: true, col: C.ink, a: S.at(0, 1.2, 0.4) });
-          g.text('Pearson Edexcel 9MA0 · Pure 7', 800, 530, { size: 28, sans: true, col: C.cyan, a: S.at(0, 1.2, 0.8) });
-          const v = g.view(-0.5, 3.5, -0.5, 9, 300, 120, 1000, 660);
-          g.alpha(0.3, () => { g.plot(v, sq, -0.5, 3, S.at(0, 3), C.blue, 3); const x = 1.5 + Math.sin(S.w * 0.5); const m = 2 * x; g.line(v.X(x - 1), v.Y(x * x - m), v.X(x + 1), v.Y(x * x + m), C.gold, 3); });
+          EL.lec.title(g, S, 'Differentiation', 'From first principles · Pearson Edexcel 9MA0, Pure 7', 'Book II · Elements');
         } },
       { say: ['Start with a car. It pulls away from traffic lights, and its distance from the lights, in metres, after t seconds, is s equals t squared.',
           'Its average speed over the first three seconds is easy: it travels nine metres in three seconds, so three metres per second.',
@@ -47,7 +43,7 @@
           const v = g.view(x0 - 3 * z, x0 + 3 * z, 9 - 7 * z, 9 + 7 * z, 200, 100, 1200, 700);
           g.plot(v, f, x0 - 3 * z, x0 + 3 * z, S.at(0, 2), C.blue, 5);
           g.dot(v.X(x0), v.Y(9), 11, C.gold);
-          if (S.b >= 2) g.line(v.X(x0 - 3 * z), v.Y(9 - 6 * 3 * z), v.X(x0 + 3 * z), v.Y(9 + 6 * 3 * z), C.gold, 3, S.at(2, 1.5), [14, 10]);
+          if (S.b >= 3) g.line(v.X(x0 - 3 * z), v.Y(9 - 6 * 3 * z), v.X(x0 + 3 * z), v.Y(9 + 6 * 3 * z), C.gold, 3, S.at(3, 1.5), [14, 10]);
           g.text(z < 0.99 ? `zoom × ${(1 / z).toFixed(0)}` : '', 1360, 790, { sans: true, size: 28, col: C.dim });
         } },
       { say: ['Take the curve y equals x squared and the point where x equals three. Now take a second point, a little further along, at x equals three plus h.',
@@ -55,14 +51,15 @@
           'When h is one, the second point is at four, and the chord has gradient sixteen minus nine, over one: seven.', 1.5,
           'Now slide the second point towards the first. As h shrinks, the chord swings round and settles towards the tangent.', 4,
           'The gradient of the chord settles too. It gets closer and closer to one number. That number is the gradient of the tangent, and so the gradient of the curve at x equals three.', 2],
+        thumb: { b: 4, len: 9 },
         tex: [T(1, 'm_{\\text{chord}} = \\dfrac{(3 + h)^2 - 3^2}{h}', 76, 18, { size: 1.05 })],
         draw: (g, S) => {
           const v = g.view(0, 5.2, -2, 25, 140, 90, 900, 740); g.axes(v, { sx: 1, sy: 5 }); g.plot(v, sq, 0, 5, 1, C.blue);
-          let h = 1; if (S.b >= 3) h = Math.max(0.02, 1 - ease(S.since(3) / 9) * 0.98);
+          let h = 1; if (S.b >= 4) h = Math.max(0.02, 1 - ease(S.since(4) / 9) * 0.98);
           const m = chord(g, v, sq, 3, h, C.cyan);
           g.text('h = ' + h.toFixed(3), 1250, 450, { sans: true, size: 36, col: C.pink });
           g.text('gradient = ' + m.toFixed(3), 1250, 510, { sans: true, size: 36, col: C.cyan });
-          if (S.b >= 4) g.line(v.X(0.8), v.Y(9 - 6 * 2.2), v.X(5.2), v.Y(9 + 6 * 2.2), C.gold, 2.5, S.at(4), [12, 10]);
+          if (S.b >= 6) g.line(v.X(0.8), v.Y(9 - 6 * 2.2), v.X(5.2), v.Y(9 + 6 * 2.2), C.gold, 2.5, S.at(6), [12, 10]);
         } }
     ]],
     ['The limit', [
@@ -75,7 +72,7 @@
         tex: [T(0, '\\begin{array}{c|c} h & m_{\\text{chord}} \\\\ \\hline 1 & 7 \\end{array}', 30, 30, { until: 1 }),
           T(1, '\\begin{array}{c|c} h & m_{\\text{chord}} \\\\ \\hline 1 & 7 \\\\ 0.1 & 6.1 \\end{array}', 30, 32, { until: 2 }),
           T(2, '\\begin{array}{c|c} h & m_{\\text{chord}} \\\\ \\hline 1 & 7 \\\\ 0.1 & 6.1 \\\\ 0.01 & 6.01 \\\\ 0.001 & 6.001 \\end{array}', 30, 38),
-          T(3, 'm_{\\text{chord}} = 6 + h', 72, 30, { size: 1.15 }), T(4, '\\lim_{h \\to 0}\\,(6 + h) = 6', 72, 50, { cls: 'gold box', size: 1.2 }), T(5, 'h \\ne 0', 72, 70, { cls: 'pink' })] },
+          T(4, 'm_{\\text{chord}} = 6 + h', 72, 30, { size: 1.15 }), T(5, '\\lim_{h \\to 0}\\,(6 + h) = 6', 72, 50, { cls: 'gold box', size: 1.2 }), T(6, 'h \\ne 0', 72, 70, { cls: 'pink' })] },
       { say: ['Now do the same thing at every point at once. Replace the three with a general x.',
           'For a function f, the chord from x to x plus h has gradient f of x plus h, minus f of x, all over h.',
           'The derivative of f, written f dash of x, is the limit of that as h tends to zero. This is the definition of the derivative. Learn it exactly: you may be asked to state it and use it.',
@@ -112,7 +109,7 @@
           'Where the curve is rising, the gradient is positive, and the lower graph is above the axis. Where the curve is falling, the gradient is negative.',
           'At the two turning points the tangent is horizontal. Its gradient is zero, so the gradient graph crosses the axis exactly there.',
           'And the gradient graph is a parabola: three x squared minus three. Which is exactly what the rule gives, because the derivative of x cubed minus three x is three x squared minus three.', 1],
-        tex: [T(0, 'y = x^3 - 3x', 86, 10), T(4, "\\dfrac{dy}{dx} = 3x^2 - 3", 86, 62, { cls: 'gold' })],
+        tex: [T(0, 'y = x^3 - 3x', 86, 10), T(5, "\\dfrac{dy}{dx} = 3x^2 - 3", 86, 62, { cls: 'gold' })],
         draw: (g, S) => {
           const f = (x) => x ** 3 - 3 * x, d = (x) => 3 * x * x - 3;
           const v1 = g.view(-2.4, 2.4, -4, 4, 200, 40, 1100, 390), v2 = g.view(-2.4, 2.4, -4, 10, 200, 470, 1100, 400);
@@ -124,7 +121,7 @@
             const m = d(x); g.line(v1.X(x - 0.6), v1.Y(f(x) - 0.6 * m), v1.X(x + 0.6), v1.Y(f(x) + 0.6 * m), C.gold, 3); g.dot(v1.X(x), v1.Y(f(x)), 9, C.gold);
             g.line(v1.X(x), v1.Y(f(x)), v2.X(x), v2.Y(m), 'rgba(255,210,122,.35)', 2, 1, [6, 8]); g.dot(v2.X(x), v2.Y(m), 8, C.gold);
           }
-          if (S.b >= 3) [-1, 1].forEach((xx) => { g.dot(v1.X(xx), v1.Y(f(xx)), 11 * S.at(3), C.pink); g.dot(v2.X(xx), v2.Y(0), 11 * S.at(3), C.pink); });
+          if (S.b >= 4) [-1, 1].forEach((xx) => { g.dot(v1.X(xx), v1.Y(f(xx)), 11 * S.at(4), C.pink); g.dot(v2.X(xx), v2.Y(0), 11 * S.at(4), C.pink); });
         } }
     ]],
     ['Sine from first principles', [
@@ -184,7 +181,7 @@
         tex: [T(0, "f'(x) = 0", 76, 14, { cls: 'gold' }), T(1, "f''(x) > 0 \\Rightarrow \\text{minimum}", 76, 30), T(2, "f''(x) < 0 \\Rightarrow \\text{maximum}", 76, 44), T(3, "f''(x) = 6x", 76, 60, { cls: 'cyan' })],
         draw: (g, S) => {
           const f = (x) => x ** 3 - 3 * x, v = g.view(-2.3, 2.3, -3.5, 3.5, 120, 110, 840, 680); g.axes(v, { ticks: false }); g.plot(v, f, -2.2, 2.2, 1, C.blue);
-          [[-1, C.pink, 'max'], [1, C.green, 'min']].forEach(([x, c, l], k) => { if (S.b >= 1 + k) { g.dot(v.X(x), v.Y(f(x)), 11, c); g.line(v.X(x - 0.6), v.Y(f(x)), v.X(x + 0.6), v.Y(f(x)), c, 3); g.text(l, v.X(x), v.Y(f(x)) + (k ? 44 : -44), { sans: true, col: c, size: 30 }); } });
+          [[-1, C.pink, 'max'], [1, C.green, 'min']].forEach(([x, c, l], k) => { if (S.b >= 2 - k) { g.dot(v.X(x), v.Y(f(x)), 11, c); g.line(v.X(x - 0.6), v.Y(f(x)), v.X(x + 0.6), v.Y(f(x)), c, 3); g.text(l, v.X(x), v.Y(f(x)) + (k ? 44 : -44), { sans: true, col: c, size: 30 }); } });
         } },
       { say: ['The sign of the derivative also tells you where a function is increasing or decreasing. If f dash of x is positive on an interval, the function is increasing there; if it is negative, decreasing.',
           'Here is an exam-style question. A curve has equation y equals two x cubed minus nine x squared plus twelve x minus four. Find the coordinates of its stationary points and determine their nature.',

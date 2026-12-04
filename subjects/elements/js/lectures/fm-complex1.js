@@ -15,9 +15,7 @@
       { say: ['Welcome to Elements. This lecture opens Further Mathematics with complex numbers: numbers built from the square root of minus one.',
           'We will learn to calculate with them, draw them on the Argand diagram, write them in modulus–argument form, and see that multiplying by a complex number is a rotation and an enlargement.', 1.5],
         draw: (g, S) => {
-          g.text('Complex numbers', 800, 380, { size: 92, weight: 600, italic: true, a: S.at(0, 1.2) });
-          g.text('Pearson Edexcel 9FM0 · Core Pure 2', 800, 480, { size: 28, sans: true, col: C.cyan, a: S.at(0, 1.2, 0.6) });
-          const ctx = g.ctx; g.alpha(0.35 * S.at(0, 2), () => { for (let k = 0; k < 12; k++) { const a = S.w * 0.2 + (k * Math.PI) / 6; g.dot(800 + 300 * Math.cos(a), 450 + 300 * Math.sin(a), 6, C.cyan, false); } ctx.globalAlpha *= 0.6; g.circle(800, 450, 300, C.blue, 2); });
+          EL.lec.title(g, S, 'Complex numbers', 'Pearson Edexcel 9FM0 · Core Pure 2', 'Book III · Elements');
         } },
       { say: ['Some equations have no solution among the numbers you know. x squared plus one equals zero needs x squared to be minus one. But every real number squared is positive or zero.',
           'On a graph, the parabola y equals x squared plus one sits above the axis. It never crosses. Its discriminant is negative.',
@@ -125,6 +123,7 @@
           if (S.b >= 1 && k < 4) { g.line(v.X(0), v.Y(0), v.X(r * Math.cos(a)), v.Y(r * Math.sin(a)), C.gold, 3); g.dot(v.X(r * Math.cos(a)), v.Y(r * Math.sin(a)), 10, C.gold); }
           g.circle(v.X(0), v.Y(0), v.X(r) - v.X(0), 'rgba(124,231,255,.25)', 2);
         },
+        thumb: { b: 1, len: 9 },
         tex: [T(0, '(2 + i) \\times i = -1 + 2i', 84, 14, { size: 0.85 }), T(2, '\\times i = \\text{rotate } 90^\\circ', 84, 30, { cls: 'gold', size: 0.9 })] },
       { say: ['In general, multiply two numbers in modulus–argument form. Expand r one times, cos theta one plus i sine theta one, times r two times, cos theta two plus i sine theta two.',
           'The real part collects into cos theta one cos theta two minus sine theta one sine theta two, which is cos of theta one plus theta two. The imaginary part becomes sine of theta one plus theta two. These are the addition formulae from A Level.',
