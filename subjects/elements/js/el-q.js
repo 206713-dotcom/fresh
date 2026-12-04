@@ -40,7 +40,7 @@
     return { d, t: it.t, gen: q, q: '', tm: d, p: [{ q: q.q, m: d, n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, a: q.a, steps: q.sol, how: q.how }] };
   }
   /* a one-part question keeps its part's fields at the top level */
-  const one = (x) => ({ q: '', m: x.m, n: x.n, e: x.e, vars: x.vars, tol: x.tol, sf: x.sf, dp: x.dp, ord: x.ord, a: x.a, ms: x.ms, how: x.how });
+  const one = (x) => ({ q: '', m: x.m, n: x.n, e: x.e, vars: x.vars, tol: x.tol, sf: x.sf, dp: x.dp, ord: x.ord, diffConst: x.diffConst, a: x.a, ms: x.ms, how: x.how });
   /* any item as { d, t, tm, q (stem), f, c, p: [parts] } */
   EL.qOf = (it) => {
     const x = it.k === 'bank' ? B.q[it.q] : fromGen(it); if (!x) return null;
