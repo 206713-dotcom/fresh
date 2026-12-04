@@ -43,11 +43,12 @@
      or within 1 %, or what the part's own precision asks for */
   const okOne = (tok, w, p) => {
     const x = Number(tok); if (!isFinite(x)) return false;
-    if (p.sf) return Math.abs(x - roundSig(w, p.sf)) <= Math.abs(w) * 1e-9 + 1e-12 || Math.abs(x - w) <= Math.abs(w) * 0.001;
+    const z = w === 0 ? 1e-12 : 0;   /* an absolute allowance only for an answer of zero, so tiny values (10⁻¹⁸) are still checked */
+    if (p.sf) return Math.abs(x - roundSig(w, p.sf)) <= Math.abs(w) * 1e-9 + z || Math.abs(x - w) <= Math.abs(w) * 0.001;
     if (p.dp != null) return Math.abs(x - Number(w.toFixed(p.dp))) <= 1e-9 + Math.abs(w) * 1e-12;
     if (p.tol != null) return Math.abs(x - w) <= p.tol;
-    if (Math.abs(x - w) <= Math.abs(w) * 0.01 + 1e-12) return true;
-    const n = sigOf(tok); return n >= 2 && Math.abs(x - roundSig(w, n)) <= Math.abs(roundSig(w, n)) * 1e-9 + 1e-12;
+    if (Math.abs(x - w) <= Math.abs(w) * 0.01 + z) return true;
+    const n = sigOf(tok); return n >= 2 && Math.abs(x - roundSig(w, n)) <= Math.abs(roundSig(w, n)) * 1e-9 + z;
   };
   XQ.check = (p, src) => {
     const T = tokens(src), W = p.n || []; if (T.length < W.length) return false;
