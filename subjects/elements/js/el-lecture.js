@@ -110,7 +110,7 @@
       if (glow) { ctx.shadowColor = col; ctx.shadowBlur = 14; }
       ctx.beginPath(); const n = 240, e = a + (b - a) * EL.clamp(p, 0, 1); let pen = false;
       ctx.rect(v.px - 40, v.py - 40, v.pw + 80, v.ph + 80); ctx.clip(); ctx.beginPath();
-      for (let k = 0; k <= n; k++) { const x = a + ((e - a) * k) / n, y = f(x); if (!isFinite(y)) { pen = false; continue; } const X = v.X(x), Y = v.Y(y); if (Y < -2000 || Y > 3000) { pen = false; continue; } pen ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); pen = true; }
+      let lastY = 0; for (let k = 0; k <= n; k++) { const x = a + ((e - a) * k) / n, y = f(x); if (!isFinite(y)) { pen = false; continue; } const X = v.X(x), Y = v.Y(y); if (Y < -2000 || Y > 3000) { pen = false; continue; } if (pen && Math.abs(Y - lastY) > v.ph * 0.9) pen = false; lastY = Y; pen ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); pen = true; }
       ctx.stroke(); ctx.restore();
       if (p < 0.995) { const y = f(e); if (isFinite(y) && v.Y(y) > v.py - 40 && v.Y(y) < v.py + v.ph + 40) g.tip(v.X(e), v.Y(y), col); }
     };

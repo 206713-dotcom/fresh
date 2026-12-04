@@ -51,7 +51,7 @@
       s = s.replace(/\\lim\s*_\s*\{([^{}]*)\}/g, ' the limit as $1 of ');
       s = s.replace(/\(([^()]*)\)\s*\^\s*(?:\{([^{}]*)\}|(\\[a-zA-Z]+|\S))/g, (m, a, b, c) => ` ${a}, all${power(pick(b, c))}`);
       s = s.replace(/\^\s*(?:\{([^{}]*)\}|(\\[a-zA-Z]+|\S))/g, (m, a, b) => power(pick(a, b)));
-      s = s.replace(/_\s*(?:\{([^{}]*)\}|(\S))/g, (m, a, b) => ` ${pick(a, b)} `);
+      s = s.replace(/_\s*(?:\{([^{}]*)\}|(\\[a-zA-Z]+|\S))/g, (m, a, b) => ` ${pick(a, b)} `);
     }
     s = s.replace(/\\lceil|\\rceil/g, ' ').replace(/\\pmod\s*\{([^{}]*)\}/g, ' modulo $1 ').replace(/\\bmod/g, ' mod ');
     const W = [['Rightarrow|implies|therefore', ', so '], ['Leftrightarrow|iff', ' if and only if '], ['leqslant|leq|le', ' is at most '], ['geqslant|geq|ge', ' is at least '], ['neq|ne', ' is not '], ['approx', ' is about '], ['equiv', ' is congruent to '], ['times|cdot', ' times '], ['div', ' divided by '], ['pm', ' plus or minus '], ['mp', ' minus or plus '], ['to|rightarrow', ' to '], ['mapsto', ' maps to '], ['infty', ' infinity '], ['notin', ' is not in '], ['in', ' in '], ['subseteq|subset', ' is a subset of '], ['cap', ' and '], ['cup', ' or '], ['mid', ' given '], ['sim', ' follows '], ['angle', ' angle '], ['triangle', ' triangle '], ['parallel', ' is parallel to '], ['perp', ' is perpendicular to '], ['circ', ' degrees '], ['ldots|dots|cdots|vdots', ' and so on '], ['emptyset|varnothing', ' the empty set '], ['%', ' percent '], ['prime', ' dash '], ['partial', ' partial '], ['nabla', ' del ']];
@@ -180,7 +180,7 @@
     const n = vals.length, top = o.max || Math.max(...vals.map(Math.abs)) * 1.15 || 1, base = b.y + b.h - 50, H = b.h - 110, bw = (b.w - 40) / n;
     g.line(b.x + 10, base, b.x + b.w - 10, base, C.dim, 2.5, ease(p * 2));
     vals.forEach((val, k) => {
-      const q = ease(p * 1.7 - (k * 0.7) / n), h = (val / top) * H * q, x = b.x + 20 + k * bw + bw * 0.16, w = bw * 0.68, hot = k === o.hl || (o.hl === -1 && k === n - 1);
+      const q = ease(p * 1.7 - (k * 0.7) / n), h = (val / top) * H * q, x = b.x + 20 + k * bw + bw * 0.16, w = bw * 0.68, hot = Array.isArray(o.hl) ? o.hl.includes(k) : k === o.hl || (o.hl === -1 && k === n - 1);
       g.rect(x, base - Math.max(h, 0), w, Math.abs(h), null, hot ? 'rgba(255,214,10,.88)' : o.c || 'rgba(41,151,255,.8)');
       if (o.l) g.text(String(o.l[k]), x + w / 2, base + 28, { ...SANS, size: 22, col: C.dim });
       if (o.show && q > 0.95) g.text(fmt(val), x + w / 2, base - h - 22, { ...SANS, size: 22, col: C.ink, weight: 600 });
@@ -415,6 +415,11 @@
       lab('A', cx - r, cy + la + 36, '#000'); lab('B', cx + r, cy + lb + 31, '#000');
       arrow(cx - r, cy + la, 0, -110, C.cyan, 0); arrow(cx + r, cy + lb, 0, -110, C.cyan, 0); lab('T', cx - r - 34, cy + la - 70, C.cyan); lab('T', cx + r + 34, cy + lb - 70, C.cyan);
       arrow(cx - r, cy + la + 70, 0, 120, C.pink, 1); arrow(cx + r, cy + lb + 60, 0, 100, C.pink, 1);
+    } else if (kind === 'ladder') {
+      const gy = b.y + b.h - 50, wx = b.x + b.w - 130, foot = [wx - 300, gy], top = [wx, gy - 520], M = [(foot[0] + top[0]) / 2, (foot[1] + top[1]) / 2];
+      g.line(b.x + 30, gy, wx + 60, gy, C.dim, 5, ease(p * 2)); g.line(wx, gy, wx, b.y + 20, C.dim, 5, ease(p * 2)); L(g, foot, top, C.gold, 7, ease(p * 2 - 0.2)); angleArc(g, foot, [foot[0] + 60, gy], top, 70, C.dim, '60°', q);
+      arrow(foot[0], foot[1], 0, -150, C.cyan, 0); lab('R', foot[0] - 30, foot[1] - 150, C.cyan); arrow(foot[0], foot[1], 130, 0, C.gold, 1); lab('F', foot[0] + 150, foot[1] + 30, C.gold);
+      arrow(top[0], top[1], -150, 0, C.cyan, 1.5); lab('S', top[0] - 175, top[1], C.cyan); arrow(M[0], M[1], 0, 150, C.pink, 2); lab('W', M[0] + 30, M[1] + 160, C.pink);
     } else if (kind === 'beam') {
       const y = b.y + b.h * 0.5, x0 = b.x + 60, x1 = b.x + b.w - 60, tilt = p >= 1 ? 0.004 * Math.sin(S.w) : 0;
       g.ctx.save(); g.ctx.translate((x0 + x1) / 2, y); g.ctx.rotate(tilt); g.rect(-(x1 - x0) / 2, -14, x1 - x0, 28, null, 'rgba(41,151,255,.8)'); g.ctx.restore();
@@ -601,7 +606,7 @@
   LEC.compose = function (Lz) {
     const t = EL.byId[Lz.id]; if (!t) return;
     const gen = EL.gens[Lz.id], book = BOOK[t.b], viz = Lz.viz, ideas = Lz.ideas || [];
-    const box = { x: 60, y: 120, w: 860, h: 660 }, full = { x: 170, y: 110, w: 1260, h: 680 }, hero = { x: 230, y: 350, w: 1140, h: 500 };
+    const box = { x: 60, y: 120, w: 860, h: 660 }, full = { x: 170, y: 110, w: 1260, h: 680 }, hero = { x: 250, y: 395, w: 1100, h: 450 };
     /* worked examples: from the generator with fixed seeds, or written out in the lesson file */
     const pool = [];
     const shape = (q) => String(q.q).replace(/-?\d+(\.\d+)?/g, '#');
