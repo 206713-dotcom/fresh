@@ -1,0 +1,70 @@
+/* Quilio Chemistry home screen: one clear structure. Loaded after app.css and touch.css.
+   Wide screens (laptops, iPad landscape): left, what Quilio is, where to start and the four levels;
+   bottom right, the live orbital's name, chips, key and "what you are looking at" together in one card.
+   Narrow screens (phones, iPad portrait): headline first, then the orbital in its own box, then its card,
+   so the cloud never sits behind the text. app.js uses the same breakpoint to centre the orbital.
+   Nothing sits under the floating buttons (Ask Freshly, Game, GIS Points).
+   Colours, header and logo are unchanged. No blur, so it stays light on iPads and phones. */
+
+/* top row: the shortcuts sit together on the right, Developers is the quiet last item */
+.start-top .dev-btn { order: 99; margin-left: 0; }
+
+/* the hero fills the screen under the 54px Quilio header */
+.hero { min-height: calc(100vh - 54px); min-height: calc(100svh - 54px); }
+
+/* left column */
+.start-main { grid-template-columns: minmax(0, 620px) 1fr; padding-top: 12px; padding-bottom: 12px; }
+.start-copy { gap: 20px; }
+.start h1 { font-size: clamp(40px, 4.8vw, 74px); }
+.hero-stages { display: grid; gap: 10px; margin-top: 10px; max-width: 560px; }
+.hero-k { font: 500 12px/1.2 var(--display); letter-spacing: .12em; text-transform: uppercase; color: #07428f; }
+.hero-stages .stage-pick { margin-top: 0; }
+.hero-stages .stage-pick a { background: rgba(255, 255, 255, .74); }
+
+/* the orbital card lies over the bottom-right corner, so it never pushes the page taller.
+   The tutor script already keeps the far right clear for Game and GIS Points. */
+.start .hero > .start-foot { position: absolute; left: 0; right: 0; bottom: 0; justify-content: flex-end; align-items: flex-end; padding-bottom: 24px; }
+.orb-ctl { width: min(400px, 100%); justify-items: stretch; text-align: left; gap: 10px; padding: 16px 18px 14px; border-radius: 20px;
+  background: rgba(255, 255, 255, .7); border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 18px 44px -22px rgba(10, 60, 120, .45); }
+.orb-ctl .orb-name { max-width: none; }
+.orb-ctl .orb-chips { justify-content: flex-start; background: rgba(10, 36, 64, .06); border-radius: 16px; }
+.orb-ctl .orb-key { flex-wrap: wrap; gap: 6px 14px; }
+.orb-ctl .live-note { max-width: none; padding-top: 10px; border-top: 1px solid rgba(10, 36, 64, .1); font-size: 13.5px; }
+.orb-ctl .live-note summary { font-size: 13.5px; }
+.orb-ctl .live-note div { margin-top: 8px; padding: 0; background: none; box-shadow: none; max-height: 34vh; overflow: auto; }
+/* scroll hint: bottom left under the copy, above Ask Freshly */
+.scroll-cue { left: clamp(28px, 6vw, 96px); bottom: 80px; transform: none; }
+
+/* short laptop screens: a little tighter so everything fits above the fold */
+@media (max-height: 820px) {
+  .start h1 { font-size: clamp(40px, 4.3vw, 62px); }
+  .start-copy { gap: 16px; }
+  .hero-stages .stage-pick i { display: none; }
+  .orb-ctl .orb-name { font-size: 0; } .orb-ctl .orb-name b { font-size: 20px; }
+}
+
+/* phones, iPad portrait and narrow windows: stacked */
+@media (max-width: 980px), (orientation: portrait) and (max-width: 1100px) {
+  .hero { display: flex; flex-direction: column; min-height: 0; padding-bottom: 28px; }
+  .start-top { order: 1; }
+  .start-main { order: 2; display: block; padding: 36px clamp(20px, 6vw, 56px) 8px; }
+  .start-copy { max-width: 700px; }
+  .start h1 { font-size: clamp(44px, 7.4vw, 78px); }
+  .hero-stages { max-width: 600px; }
+  #orb { order: 3; position: relative; inset: auto; flex: none; width: 100%; height: clamp(300px, 56vw, 560px); }
+  .start .hero > .start-foot { order: 4; position: relative; inset: auto; display: block; padding: 0 clamp(16px, 6vw, 56px); }
+  .orb-ctl { width: auto; max-width: 560px; margin: 0 auto; }
+  .scroll-cue { display: none !important; }
+}
+
+/* phones */
+@media (max-width: 620px) {
+  .start-main { padding: 22px 20px 4px; }
+  .start h1 { font-size: clamp(34px, 10vw, 42px); }
+  .start-copy { gap: 14px; }
+  .start-cta .btn { width: 100%; }
+  .hero-stages { margin-top: 4px; }
+  #orb { height: min(80vw, 330px); }
+  .start .hero > .start-foot { padding: 0 16px; }
+  .orb-ctl { padding: 14px 14px 12px; }
+}

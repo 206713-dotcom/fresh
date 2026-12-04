@@ -142,9 +142,13 @@
   function startShow() {
     startEl.hidden = false; bar.hidden = true; view.hidden = true; view.innerHTML = ''; startEl.scrollTop = 0; homeMore();
     if (!orb) {
-      const wide = window.innerWidth >= 980;
+      // phones and iPad portrait: the orbital has its own box under the headline (same breakpoint as hero.css), so it sits in the middle.
+      // Turning an iPad switches the layout, so the orbital moves with it.
+      const stacked = matchMedia('(max-width: 980px), (orientation: portrait) and (max-width: 1100px)');
+      const place = o => { o.zoom = stacked.matches ? 2.2 : 1.95; o.centre = stacked.matches ? [0, 0] : matchMedia('(any-pointer: coarse)').matches ? [0.46, 0.2] : [0.38, 0.07]; return o; };
       const coarse = matchMedia('(pointer: coarse)').matches;
-      orb = new Orbital.View($('#orb'), { dpr: coarse ? 1 : 1.25, halo: coarse ? 0 : 0.3, n: window.innerWidth < 700 ? 6000 : coarse ? 8000 : 10000, zoom: wide ? 1.95 : 1.5, centre: wide ? (matchMedia('(any-pointer: coarse)').matches ? [0.46, 0.2] : [0.38, 0.07]) : [0.42, 0.62], onChange: orbLabel });
+      orb = new Orbital.View($('#orb'), place({ dpr: coarse ? 1 : 1.25, halo: coarse ? 0 : 0.3, n: window.innerWidth < 700 ? 6000 : coarse ? 8000 : 10000, onChange: orbLabel }));
+      if (stacked.addEventListener) stacked.addEventListener('change', () => place(orb.o));
       $('#orbN').textContent = orb.N.toLocaleString('en-GB');
       $('#orbChips').innerHTML = Orbital.ORDER.map(k => `<button type="button" data-v="${k}">${Orbital.ORBS[k].label}${Orbital.ORBS[k].sub ? `<sub>${Orbital.ORBS[k].sub}</sub>` : ''}</button>`).join('');
       $('#orbChips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; orbHold = Date.now() + 40000; orb.set(b.dataset.v); Snd.tick(); });

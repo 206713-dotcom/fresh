@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="../science-loading.css?v=1">
 <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
 <link rel="stylesheet" href="touch.css?v=6">
+<link rel="stylesheet" href="hero.css?v=2">
 </head>
 <body>
 
@@ -84,9 +85,22 @@
       <div class="start-cta">
         <a class="btn" href="#chemistry">Start learning <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
+      <div class="hero-stages">
+        <p class="hero-k">Or jump to your level</p>
+        <nav class="stage-pick" aria-label="Levels">
+          <a href="#ks3" style="--hue:var(--ks3)"><b>KS3</b><i>First steps</i></a>
+          <a href="#igcse" style="--hue:var(--igcse)"><b>IGCSE</b><i>Core and Extended</i></a>
+          <a href="#as" style="--hue:var(--as)"><b>AS Level</b><i>First A Level year</i></a>
+          <a href="#a-level" style="--hue:var(--a-level, #b8327e)"><b>A Level</b><i>Full A Level</i></a>
+        </nav>
+      </div>
     </div>
   </div>
   <div class="start-foot">
+    <div class="orb-ctl">
+      <p class="orb-name" id="orbName" aria-live="polite"></p>
+      <div class="orb-chips" id="orbChips" role="group" aria-label="Choose an orbital"></div>
+      <p class="orb-key"><span><i style="background:#093c99"></i>ψ positive</span><span><i style="background:#ed6e0f"></i>ψ negative</span><span>drag to turn</span></p>
     <details class="live-note">
       <summary>Live model: what you are looking at</summary>
       <div>
@@ -95,10 +109,6 @@
         <p>Honest caveats: these are the orbitals of hydrogen, which has one electron. In bigger atoms the shapes stay similar but the sizes and energies change. A real orbital has no edge, it just fades out: textbooks draw the surface that holds about 90% of the cloud. The turning is only the camera. The electron is not going round like a planet.</p>
       </div>
     </details>
-    <div class="orb-ctl">
-      <p class="orb-name" id="orbName" aria-live="polite"></p>
-      <div class="orb-chips" id="orbChips" role="group" aria-label="Choose an orbital"></div>
-      <p class="orb-key"><span><i style="background:#093c99"></i>ψ positive</span><span><i style="background:#ed6e0f"></i>ψ negative</span><span>drag to turn</span></p>
     </div>
   </div>
   <a class="scroll-cue" href="#start" data-jump="homeMore">Try a live model and a question <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
@@ -138,7 +148,7 @@
 <script defer src="js/films.js?v=ks3b"></script>
 <script defer src="js/vl-diagrams.js?v=3"></script>
 <script defer src="js/format.js?v=quilio-2711"></script>
-<script defer src="js/app.js?v=touch5-nopick"></script>
+<script defer src="js/app.js?v=touch5-hero3"></script>
 <script defer src="js/qpt.js?v=quilio-2711"></script>
 <script defer src="js/diagram-data.js?v=3"></script>
 <script defer src="js/diagram-data-more.js?v=pic1"></script>
