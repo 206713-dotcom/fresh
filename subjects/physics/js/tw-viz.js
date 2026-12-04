@@ -19,7 +19,7 @@
   const C = () => WL.C;
 
   /* ---------- which topics have a visual lecture: js/viz/<topic id>.js ---------- */
-  VZ.files = new Set(['gcse-suvat', 'gcse-measurement', 'gcse-mass-weight', 'gcse-forces', 'gcse-moments', 'gcse-newton', 'gcse-energy', 'gcse-work-power', 'gcse-resources', 'gcse-pressure', 'gcse-particles', 'gcse-expansion', 'gcse-shc', 'gcse-heat-transfer', 'gcse-waves', 'gcse-reflection-refraction', 'gcse-lenses', 'gcse-em-spectrum', 'gcse-sound']);
+  VZ.files = new Set(['gcse-suvat', 'gcse-measurement', 'gcse-mass-weight', 'gcse-forces', 'gcse-moments', 'gcse-newton', 'gcse-energy', 'gcse-work-power', 'gcse-resources', 'gcse-pressure', 'gcse-particles', 'gcse-expansion', 'gcse-shc', 'gcse-heat-transfer', 'gcse-waves', 'gcse-reflection-refraction', 'gcse-lenses', 'gcse-em-spectrum', 'gcse-sound', 'gcse-magnets', 'gcse-static', 'gcse-current-pd', 'gcse-circuits', 'gcse-power-cost', 'gcse-series-parallel', 'gcse-safety', 'gcse-induction', 'gcse-electromagnets', 'gcse-magnetism']);
   VZ.V = '1';
   const bundleOf = (id) => (VZ.files.has(id) ? id : null);
   const loading = {};
@@ -235,5 +235,88 @@
     const L = Math.hypot(dx, dy) || 1, ex = x + (dx / L) * len, ey = y + (dy / L) * len;
     r.arrow(x, y, ex, ey, { c: o.c || c.red, w: o.w || 4, head: 13, a });
     if (label) r.txt(label, ex + (o.lx || 10), ey + (o.ly || 0), { size: o.size || 15, sans: true, c: o.c || c.red, a, align: o.align || 'left' });
+  };
+
+  /* ---------- circuits ----------
+     VZ.comp(r, type, x1, y1, x2, y2, o): a circuit symbol centred on the segment, with wires to its ends.
+     types: cell, battery, supply, resistor, variable, thermistor, ldr, lamp, ammeter, voltmeter, motor, switch (o.closed),
+            diode, led, fuse, heater, coil, wire.  o: { c, a, s (half-length), flip, lit (lamp glow 0–1), label, lx, ly } */
+  VZ.comp = (r, type, x1, y1, x2, y2, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a; if (a <= 0) return;
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    const P = (u, v) => [mx + ux * u + nx * v, my + uy * u + ny * v], W = { c: c.greyB, w: 2, a }, col = o.c || c.ink, S = { c: col, w: 2, a };
+    const ln = (p, q, st = S) => r.line(p[0], p[1], q[0], q[1], st);
+    const wires = (u0) => { ln([x1, y1], P(-u0, 0), W); ln(P(u0, 0), [x2, y2], W); };
+    const box = (hw, hh) => r.poly([P(-hw, -hh), P(hw, -hh), P(hw, hh), P(-hw, hh)], { c: col, w: 2, close: true, fill: '#0f141c', fa: 1, a });
+    const circ = (rad, txt) => { const [cx, cy] = P(0, 0); r.circle(cx, cy, rad, { c: col, w: 2, fill: '#0f141c', fa: 1, a }); if (txt) r.txt(txt, cx, cy + 1, { size: 14, sans: true, align: 'center', c: col, a }); };
+    const f = o.flip ? -1 : 1;
+    switch (type) {
+      case 'cell': wires(4); ln(P(-4 * f, -15), P(-4 * f, 15)); ln(P(4 * f, -8), P(4 * f, 8), { c: col, w: 4, a }); break;
+      case 'battery': wires(14); [-14, 2].forEach((u) => { ln(P((u) * f, -15), P((u) * f, 15)); ln(P((u + 8) * f, -8), P((u + 8) * f, 8), { c: col, w: 4, a }); }); ln(P(-2, 0), P(2, 0), { c: col, w: 1.5, a, dash: [2, 2] }); break;
+      case 'supply': wires(10); { const [cx, cy] = P(0, 0); r.circle(cx, cy, 10, S); r.txt('~', cx, cy, { size: 15, align: 'center', c: col, a }); } break;
+      case 'resistor': wires(20); box(20, 8); break;
+      case 'variable': wires(20); box(20, 8); r.arrow(...P(-22, 14), ...P(22, -14), { c: col, w: 1.6, head: 7, a }); break;
+      case 'thermistor': wires(20); box(20, 8); ln(P(-22, 14), P(16, -14)); ln(P(16, -14), P(26, -14)); break;
+      case 'ldr': wires(20); box(16, 7); { const [cx, cy] = P(0, 0); r.circle(cx, cy, 22, S); r.arrow(...P(-26, -34), ...P(-12, -20), { c: col, w: 1.5, head: 6, a }); r.arrow(...P(-12, -38), ...P(2, -24), { c: col, w: 1.5, head: 6, a }); } break;
+      case 'lamp': wires(13); { const [cx, cy] = P(0, 0), g = o.lit || 0; if (g > 0) r.glow(cx, cy, 26 + 18 * g, c.yellow, 0.55 * g * a); r.circle(cx, cy, 13, { c: col, w: 2, fill: g > 0 ? c.yellow : '#0f141c', fa: g > 0 ? 0.25 + 0.5 * g : 1, a }); ln(P(-9, -9), P(9, 9)); ln(P(-9, 9), P(9, -9)); } break;
+      case 'ammeter': wires(13); circ(13, 'A'); break;
+      case 'voltmeter': wires(13); circ(13, 'V'); break;
+      case 'motor': wires(14); circ(14, 'M'); break;
+      case 'switch': wires(16); { const [ax, ay] = P(-16, 0), [bx, by] = P(16, 0); r.dot(ax, ay, { r: 3.5, c: col, a }); r.dot(bx, by, { r: 3.5, c: col, a }); if (o.closed) ln([ax, ay], [bx, by]); else ln([ax, ay], P(13, -14)); } break;
+      case 'diode': case 'led': wires(12); r.poly([P(-10, -11), P(-10, 11), P(10, 0)], { c: col, w: 2, close: true, fill: col, fa: 0.25, a }); ln(P(10, -11), P(10, 11)); if (type === 'led') { r.arrow(...P(0, -14), ...P(10, -28), { c: col, w: 1.5, head: 6, a }); r.arrow(...P(8, -12), ...P(18, -26), { c: col, w: 1.5, head: 6, a }); } break;
+      case 'fuse': wires(18); box(18, 6); ln(P(-18, 0), P(18, 0), { c: col, w: 1.5, a }); break;
+      case 'heater': wires(20); box(20, 8); [-10, 0, 10].forEach((u) => ln(P(u, -8), P(u, 8), { c: col, w: 1.5, a })); break;
+      case 'coil': wires(22); { const pts = []; for (let k = 0; k <= 60; k++) { const u = -22 + (44 * k) / 60; pts.push(P(u, -8 * Math.abs(Math.sin((Math.PI * 4 * k) / 60)))); } r.poly(pts, S); } break;
+      default: ln([x1, y1], [x2, y2], W);
+    }
+    if (o.label) { const [lx, ly] = P(0, o.ly == null ? -26 : o.ly); r.txt(o.label, lx + (o.lx || 0), ly, { size: o.size || 14, sans: true, align: 'center', c: o.lc || col, a }); }
+  };
+  /* ---------- magnetism ----------
+     VZ.magnet(r, x1, y1, x2, y2, o): bar magnet from (x1, y1) to (x2, y2); N at the (x1, y1) end unless o.flip.  o: { h, a, size }
+     VZ.bfield(r, x, y, w, h, o): a field into the page (×) or out of it (o.out: ⊙) on a grid.  o: { gap, c, a }
+     VZ.coil(r, x1, x2, y, R, n, o): a helical coil along the x axis, radius R px, n turns; its leads start and end at the top
+       (x1, y − R) and (x2, y − R); back strands are dimmed.  o: { c, w, e (perspective), a }
+     VZ.meter(r, x, y, v, o): a centre-zero meter; v from −1 to 1 swings the needle.  o: { r, label, c, a } */
+  VZ.magnet = (r, x1, y1, x2, y2, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a; if (a <= 0) return;
+    const L = Math.hypot(x2 - x1, y2 - y1) || 1, h = (o.h || 34) / 2, nx = (-(y2 - y1) / L) * h, ny = ((x2 - x1) / L) * h, mx = (x1 + x2) / 2, my = (y1 + y2) / 2, nF = !o.flip;
+    const half = (ax, ay, bx, by, col) => r.poly([[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]], { fill: col, fa: 0.75, c: c.ink, w: 1.5, close: true, a });
+    half(x1, y1, mx, my, nF ? c.red : c.blue); half(mx, my, x2, y2, nF ? c.blue : c.red);
+    const t = { size: o.size || 18, align: 'center', c: '#ffffff', a };
+    r.txt(nF ? 'N' : 'S', (x1 + mx) / 2, (y1 + my) / 2 + 1, t); r.txt(nF ? 'S' : 'N', (mx + x2) / 2, (my + y2) / 2 + 1, t);
+  };
+  VZ.bfield = (r, x, y, w, h, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a, g = o.gap || 44, col = o.c || c.blueD; if (a <= 0) return;
+    for (let X = x + g / 2; X < x + w; X += g) for (let Y = y + g / 2; Y < y + h; Y += g) {
+      if (o.out) { r.circle(X, Y, 6, { c: col, w: 1.4, a }); r.dot(X, Y, { r: 2, c: col, a }); }
+      else { r.line(X - 5, Y - 5, X + 5, Y + 5, { c: col, w: 1.6, a }); r.line(X - 5, Y + 5, X + 5, Y - 5, { c: col, w: 1.6, a }); }
+    }
+  };
+  VZ.coil = (r, x1, x2, y, R, n, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a; if (a <= 0) return;
+    const e = o.e == null ? 0.32 : o.e, col = o.c || c.orange, w = o.w || 2.6, steps = Math.max(30, Math.round(n * 40)), runs = [];
+    let run = [], front = null;
+    for (let i = 0; i <= steps; i++) {
+      const t = (n * i) / steps, ph = 2 * Math.PI * t, f = Math.sin(ph) >= 0, p = [x1 + ((x2 - x1) * t) / n + e * R * Math.sin(ph), y - R * Math.cos(ph)];
+      if (front !== null && f !== front) { run.push(p); runs.push([front, run]); run = [p]; } else run.push(p);
+      front = f;
+    }
+    runs.push([front, run]);
+    runs.forEach(([f, pts]) => { if (!f && pts.length > 1) r.poly(pts, { c: col, w, a: a * 0.3 }); });
+    runs.forEach(([f, pts]) => { if (f && pts.length > 1) r.poly(pts, { c: col, w, a }); });
+  };
+  VZ.meter = (r, x, y, v, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a, R = o.r || 38; if (a <= 0) return;
+    r.circle(x, y, R, { c: c.greyB, w: 2, fill: '#0f141c', fa: 1, a });
+    const px = x, py = y + R * 0.55, L = R * 1.15;
+    for (let k = -4; k <= 4; k++) { const th = (k / 4) * 0.9, s = Math.sin(th), q = Math.cos(th), i = k === 0 ? 0.68 : 0.74; r.line(px + s * L * 0.82, py - q * L * 0.82, px + s * L * i, py - q * L * i, { c: c.greyB, w: k === 0 ? 2 : 1.2, a }); }
+    const th = clamp(v, -1.15, 1.15) * 0.9; r.line(px, py, px + Math.sin(th) * L * 0.86, py - Math.cos(th) * L * 0.86, { c: o.c || c.red, w: 2.2, a }); r.dot(px, py, { r: 3.5, c: c.ink, a });
+    if (o.label) r.txt(o.label, x, y + R + 16, { size: 13, sans: true, align: 'center', c: c.greyB, a });
+  };
+  /* charges moving along a closed path of points: dots spaced gap px apart moving at speed px/s (current direction) */
+  VZ.flow = (r, pts, t, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a, sp = o.speed == null ? 60 : o.speed, gap = o.gap || 26; if (a <= 0 || pts.length < 2) return;
+    const seg = []; let tot = 0; for (let i = 0; i < pts.length - 1; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); tot += d; }
+    const n = Math.floor(tot / gap); for (let k = 0; k < n; k++) { let d = (((t * sp + k * gap) % tot) + tot) % tot, i = 0; while (i < seg.length - 1 && d > seg[i]) { d -= seg[i]; i++; } const u = seg[i] ? d / seg[i] : 0; r.dot(lerp(pts[i][0], pts[i + 1][0], u), lerp(pts[i][1], pts[i + 1][1], u), { r: o.r || 3, c: o.c || c.yellow, a }); }
   };
 })();
