@@ -8,7 +8,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('economics-written-marker.mjs?v=1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=answer-evidence-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const discussionPreviewKey = 'ecbiz-economics-discussion-preview';
   const READY = 'The marker is ready. Your answers stay on this device.';
@@ -82,7 +82,9 @@
     }
     const question = { prompt: q.q, marks: q.marks, context: q.case || '', scheme: q.scheme, note: q.note };
     return enqueue(async () => {
-      const m = await getMarker(); if (state !== 'ready') set('loading', 'Loading the marker…');
+      const m = await getMarker();
+      if (m.writtenAnswerLimit(question, answer) === 0) return m.evaluate(question, answer, report ?? (() => {}));
+      if (state !== 'ready') set('loading', 'Loading the marker…');
       if (!m.isModelReady()) await m.prepare({ backend: device && device.backend, label: device && device.label, report: msg => { report && report(msg); if (state !== 'ready') set('loading', msg); } });
       // watchdog: if the model stops reporting for 10 minutes (a stuck GPU or a frozen worker), free it so the next try reloads
       let timer, fail; const idle = new Promise((resolve, reject) => { fail = reject; });

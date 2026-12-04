@@ -736,7 +736,7 @@ async function markDiscussion(question, answer, report) {
     } else if (Math.max(supporting, opposing) >= 2) {
       score = 3 + (Math.max(supporting, opposing) - 2) + Number(Math.min(supporting, opposing) === 1);
     } else {
-      score = supporting === 1 && opposing === 1 ? 2 : 1;
+      score = supporting + opposing;
     }
   }
 
@@ -802,7 +802,41 @@ function exactModelDefinition(question, answer) {
   }
 }
 
+// Guard written submissions before either model runs. A number can answer a calculation,
+// and a correctly identified term can earn credit even when it is the entire response.
+export function writtenAnswerLimit(question, answer) {
+  if (!question) return;
+  const text = answer.normalize('NFKC').toLowerCase();
+  const tokens = text.match(/[\p{L}\p{N}]+/gu) ?? [];
+  const phrase = tokens.join(' ');
+  // An explicitly requested letter is a label, even when that letter is A.
+  if (/^\p{L}$/u.test(phrase)) {
+    return /\b(?:which letter|(?:state|identify|give|write|select|choose) (?:the |a )?letter)\b/i.test(question.prompt) ? 1 : 0;
+  }
+  if (/^\p{L}$/u.test(tokens[0] ?? '') && tokens.every(token => token === tokens[0])) return 0;
+  if (!tokens.length || /^(?:i (?:do not|don t|dont) know|not sure|no idea|an|the|yes|no|n a|na|idk)$/.test(phrase)) return 0;
+  if (question.marks === 8 && tokens.length === 1) return 0;
+  if (tokens.length !== 1 || /\p{N}/u.test(phrase)) return;
+  return /^(\p{L})\1{2,}$/u.test(phrase) ? 0 : 1;
+}
+
 async function mark(question, answer, report, checkingModel = false) {
+  const limit = writtenAnswerLimit(question, answer);
+  if (limit === 0) {
+    return { score: 0, provisional: false, credits: [],
+      feedback: 'No creditable answer was given. Write a relevant point that addresses the question.' };
+  }
+  const grade = await markWithRubric(question, answer, report, checkingModel);
+  if (limit === 1 && grade.score > 1) {
+    return { ...grade, score: 1, credits: grade.credits?.slice(0, 1) ?? [],
+      feedback: 'The term can earn one mark. Add the rest of the required points or explain the economic link.' };
+  }
+  return grade;
+}
+
+export { mark as scoreWrittenAnswer };
+
+async function markWithRubric(question, answer, report, checkingModel) {
   if (question?.marks === 8) {
     engine ??= await openModel(report);
     if (checkingModel) {
@@ -1450,6 +1484,7 @@ export async function review(question, answer, grade, report) {
 
 export async function evaluate(question, answer, report) {
   const grade = await mark(question, answer, report);
+  if (writtenAnswerLimit(question, answer) === 0) return grade;
   return question ? review(question, answer, grade, report) : grade;
 }
 
