@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elements · Mathematics</title>
+<meta name="description" content="Elements: mathematics from Cambridge IGCSE 0580 to Edexcel A Level Mathematics and Further Mathematics, with lectures drawn live, notes and endless practice.">
+<meta name="theme-color" content="#051634">
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="css/elements.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+</head>
+<body>
+<div class="gate" id="gate">
+  <canvas class="gate-cv" id="gate-cv" aria-hidden="true"></canvas>
+  <div class="gate-top">
+    <a class="gate-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="34" height="34" alt=""></a>
+    <div class="gate-tools">
+      <button type="button" class="gate-ic" id="gate-sound" aria-pressed="true" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><g class="s-on" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></g><g class="s-off" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
+      <button type="button" class="gate-ic" id="gate-skip" hidden>Skip</button>
+    </div>
+  </div>
+  <div class="gate-ui">
+    <div>
+      <h1 class="gate-word">Elements</h1>
+      <p class="gate-motto">Mathematics from first principles.</p>
+      <div class="gate-go">
+        <button type="button" class="btn primary" id="gate-begin">Begin</button>
+        <button type="button" class="btn ghost light" id="gate-quiet">Enter without the film</button>
+      </div>
+      <p class="gate-note">A one-minute film, drawn live. Best with sound.</p>
+    </div>
+  </div>
+  <div class="gate-cap" id="gate-cap" aria-live="polite"></div>
+  <button type="button" class="btn primary gate-enter" id="gate-enter" hidden>Enter</button>
+</div>
+
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#home">Elements</a>
+</nav>
+<main id="view"></main>
+
+<script src="katex/katex.min.js"></script>
+<script src="js/el-core.js?v=1"></script>
+<script src="js/el-curriculum.js?v=1"></script>
+<script src="js/el-practice.js?v=1"></script>
+<script src="js/el-film.js?v=1"></script>
+<script src="js/el-lecture.js?v=1"></script>
+<script src="js/el-app.js?v=1"></script>
+</body>
+</html>

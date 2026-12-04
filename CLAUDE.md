@@ -38,7 +38,9 @@ Keep chemistry and biology terms in English.
 - Narration is recorded audio with readable captions under the video, a short phrase at a time.
 
 ### Mathematics
-- Keep the original hub page format (track cards). Plain Fresh format: no intro, start-screen animation or decorative motion. No "Made by" credit.
+- Keep the original hub page format (track cards). No "Made by" credit.
+- Elements (subjects/elements) replaces Fresh Mathematics on the hub. It is blue and has its own opening film and motion; the old plain-format rule no longer applies to it.
+- Elements follows Cambridge IGCSE 0580 (Book I) and Pearson Edexcel 9MA0 and 9FM0 (Books II and III). Lectures are about 17 minutes, drawn live (js/lectures/<topic>.js, listed in LECTURES in js/el-app.js) and voiced by the browser, so they need no audio files.
 
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.
