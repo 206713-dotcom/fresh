@@ -73,3 +73,49 @@ Two local adapters trained during the window. The 1.5B adapter used a mixed corp
 The discussion adapter placed 7/10 fresh answers in the correct band, with 5/10 exact marks. Two additional short-answer calibration variants scored 10/30 and 9/30 on the fresh short-answer set. The original set includes a scarcity definition whose stem occurs in the general training pool, so its result is a regression comparison. A formatting-normalized check found no matching question stems in the fresh set. Fresh references are synthetic and have no independent examiner moderation.
 
 The written benchmark checker rejected the general adapter. Neither adapter qualifies for release.
+
+## Thirty-minute training window on 4 December 2026
+
+Qwen3.5-4B and Qwen3.5-9B ran locally in llama.cpp using Q4_K_M model files. The 4B model marked all 80 benchmark answers with the question-specific scheme. Training fitted scoring calibrators on the frozen models’ mark probabilities. It used synthetic responses and newly written discussion examples. The recovered examiner records contained marks and comments without full responses, so they were excluded from fitting.
+
+| 4B method and benchmark | 2-mark | 4-mark | 6-mark | 8-mark | Exact total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct scoring, original | 8/10 | 3/10 | 3/10 | 3/10 | 17/40 |
+| Direct scoring, transfer | 9/10 | 4/10 | 6/10 | 3/10 | 22/40 |
+| Calibrated on synthetic development, original | 3/10 | 3/10 | 2/10 | 6/10 | 14/40 |
+| Calibrated on synthetic development, transfer | 7/10 | 2/10 | 2/10 | 4/10 | 15/40 |
+| Separate calibration choice by question type, original | 5/10 | 3/10 | 2/10 | 6/10 | 16/40 |
+| Separate calibration choice by question type, transfer | 10/10 | 2/10 | 2/10 | 4/10 | 18/40 |
+| Calibration selected by leaving out whole questions, original | 8/10 | 3/10 | 2/10 | 6/10 | 19/40 |
+| Calibration selected by leaving out whole questions, transfer | 9/10 | 4/10 | 3/10 | 4/10 | 20/40 |
+| 4B for short answers and 9B specialist for discussions, original | 8/10 | 3/10 | 3/10 | 4/10 | 18/40 |
+| 4B for short answers and 9B specialist for discussions, transfer | 9/10 | 4/10 | 6/10 | 5/10 | 24/40 |
+| 4B for short answers and development-selected discussion scorer, original | 8/10 | 3/10 | 3/10 | 6/10 | 20/40 |
+| 4B for short answers and development-selected discussion scorer, transfer | 9/10 | 4/10 | 6/10 | 8/10 | 27/40 |
+
+The 4B calibrators used 80 fitting responses and 41 synthetic development responses. The additional grouped comparison held out each of the 24 synthetic questions in turn before refitting the chosen calibration on 121 responses. Both recorded benchmark sets were excluded from fitting and model selection. Direct 4B scoring correctly awarded zero to 18 of 19 zero-mark answers and under-marked 39 of its 41 misses. Typical misses were omitted marks for correct causal links, and discussion marks below the level supported by the answer.
+
+For discussions, Cambridge’s 2027 specimen scheme uses levels 1–2, 3–5 and 6–8, with zero for no creditworthy content. The results below measure both exact marks and level agreement, counting zero as its own category.
+
+| 8-mark method | Original exact | Original level | Transfer exact | Transfer level |
+| --- | ---: | ---: | ---: | ---: |
+| Qwen3.5-4B direct | 3/10 | 5/10 | 3/10 | 5/10 |
+| Calibrated checks for arguments on both sides | 4/10 | 7/10 | 4/10 | 5/10 |
+| Answer-length comparison | 5/10 | 6/10 | 5/10 | 6/10 |
+| Qwen3.5-9B with discussion guidance | 4/10 | 5/10 | 4/10 | 5/10 |
+| Qwen3.5-9B with a calibrated level decision | 4/10 | 8/10 | 5/10 | 8/10 |
+| Qwen3.5-9B with explicit level anchors | 3/10 | 6/10 | 4/10 | 6/10 |
+| Model and calibration selected on discussion development | 6/10 | 8/10 | 8/10 | 8/10 |
+
+The 9B calibration pass collected 27 fitting responses and 9 development responses. The calibrator matched 6/9 development marks compared with 4/9 for direct scoring.
+
+The model-combination experiment used the 18 discussion training answers scored by both models. Development selection chose only the 9B mark probabilities with a calibrator that included answer length and mark-scheme overlap. It matched 8/9 discussion development marks.
+
+The [discussion checkpoint](2027-discussion-calibration.json) includes the fitted coefficients and all 80 marks from the combined 4B short-answer and calibrated 9B discussion trial. The written benchmark checker rejected that trial.
+
+A separate question about education spending and unemployment compared responses of varying length, including an extended incorrect response and a concise developed response. The frozen discussion checkpoint matched 0/6 exact marks and 3/6 levels and produced 6 marks.
+
+The DeBERTa evidence scorer matched 8/30 transfer marks across the three short-answer types. Giving more training weight to paired correct paraphrases and wrong near-matches improved that to 10/30. A further pairwise training objective also scored 10/30. On the 8-mark transfer item, argument evidence matched 4/10 exact marks and answer length alone matched 5/10. These outcomes show that high scores on the synthetic development data give weak evidence of agreement on a new question.
+
+The best candidate fell short of the exact-mark threshold across both recorded sets. Each set contains one question per mark type, and the synthetic reference marks still need independent examiner review. The checkpoint is confined to the draft pull request.
+
