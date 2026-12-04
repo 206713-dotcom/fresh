@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0f1a2b">
   <meta name="description" content="Cambridge IGCSE Computer Science 0478 revision on Fresh: detailed topic notes, worked examples, exam-style questions, flashcards and interactive tools.">
@@ -35,5 +35,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="boot">Turn on JavaScript to use the revision site.</p></noscript>
   <script type="module" src="app.js?v=practice-desk"></script>
+<script type="module" src="../../fresh-analytics.js"></script>
 </body>
 </html>

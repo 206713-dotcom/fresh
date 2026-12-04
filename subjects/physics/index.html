@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../../gis-points.css?v=6">
 <script src="../../gis-points.js?v=9"></script>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.cloudflareinsights.com/beacon.min.js; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum; media-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <script>try{var r=JSON.parse(localStorage.getItem('wl-read')||'{}')||{},c=document.documentElement.classList;if(r.z)c.add('rs-z'+r.z);if(r.f)c.add('rs-easy');if(r.l)c.add('rs-loose')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -929,5 +929,6 @@ footer { border-top-color: var(--line); font-family: var(--f-text); }
 <script src="js/tw-gate.js?v=film1"></script>
 <script src="js/tw-smooth.js"></script>
 <script src="js/tw-ask.js"></script>
+<script type="module" src="../../fresh-analytics.js"></script>
 </body>
 </html>
