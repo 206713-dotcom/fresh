@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../../gis-points.css?v=6">
   <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-  <link rel="stylesheet" href="study.css?v=2">
+  <link rel="stylesheet" href="study.css?v=3">
   <script defer src="../../gis-points.js?v=9"></script>
+  <script type="module" src="written.js"></script>
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -37,8 +38,40 @@
     <aside class="pe-command">
       <p><strong>Explain</strong> by connecting a cause to its effect on performance.</p>
       <p><strong>Evaluate</strong> by weighing benefits and limitations before making a judgement.</p>
-      <p>These are original Fresh practice questions with indicative marking points.</p>
+      <p>The bank uses generated scenario variants with indicative marking points.</p>
     </aside>
+    <section class="pe-panel" aria-labelledby="written-bank-title">
+      <h2 id="written-bank-title">Written practice bank</h2>
+      <p>Choose from 1,000 generated questions. Compare your draft with the marking points and model response.</p>
+      <noscript><p>Enable JavaScript for the question bank. The worked examples below are available here.</p></noscript>
+      <div id="written-bank" hidden>
+        <div class="pe-controls">
+          <label>Lesson <select id="written-topic"><option value="all">All lessons</option></select></label>
+          <form id="written-jump" class="pe-controls">
+            <label>Question number <input id="written-index" type="number" min="1" required></label>
+            <button class="pe-button pe-secondary" type="submit">Go to question</button>
+          </form>
+        </div>
+        <article class="pe-written-question" aria-labelledby="written-position">
+          <h3 id="written-position" tabindex="-1"></h3>
+          <p id="written-prompt"></p>
+          <label for="written-draft">Your answer</label>
+          <textarea id="written-draft" rows="5" maxlength="5000"></textarea>
+          <details id="written-reveal" class="pe-worked">
+            <summary>Show marking points and model answer</summary>
+            <h3>Indicative marking points</h3>
+            <ul id="written-points"></ul>
+            <h3>Model answer</h3>
+            <p id="written-model"></p>
+          </details>
+          <div class="pe-actions">
+            <button id="written-prev" class="pe-button pe-secondary" type="button">Previous question</button>
+            <button id="written-next" class="pe-button" type="button">Next question</button>
+          </div>
+        </article>
+      </div>
+    </section>
+    <h2 class="pe-bank-examples">Worked examples</h2>
     <div class="pe-written-grid">
       <article class="pe-panel pe-written-card">
         <p class="pe-kicker">Anatomy and physiology · 6 marks</p>
