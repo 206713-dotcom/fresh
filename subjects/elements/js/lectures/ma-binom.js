@@ -66,6 +66,40 @@ EL.lec.compose({
     "P(\\text{head}) = 0.5 \\text{ every time, so } X \\sim B(8, 0.5)"
    ],
    "a": "X \\sim B(8, 0.5)"
+  },
+  {
+   "q": "$X \\sim B(12, 0.25)$. Find $P(X = 0)$.",
+   "steps": [
+    "P(X = 0) = 0.75^{12}",
+    "= 0.0317"
+   ],
+   "a": "0.0317"
+  },
+  {
+   "q": "$X \\sim B(15, 0.2)$. Find $P(X \\ge 1)$.",
+   "steps": [
+    "P(X \\ge 1) = 1 - P(X = 0)",
+    "= 1 - 0.8^{15} = 1 - 0.0352",
+    "= 0.9648"
+   ],
+   "a": "0.9648"
+  },
+  {
+   "q": "A fair dice is rolled $6$ times. Find the probability of exactly two sixes.",
+   "steps": [
+    "X \\sim B\\left(6, \\tfrac16\\right)",
+    "P(X = 2) = \\binom62\\left(\\tfrac16\\right)^2\\left(\\tfrac56\\right)^4",
+    "= 15 \\times \\tfrac{1}{36} \\times \\tfrac{625}{1296} = 0.2009"
+   ],
+   "a": "0.2009"
+  },
+  {
+   "q": "$X \\sim B(20, 0.4)$ and $P(X \\le 5) = 0.1256$. Find $P(X > 5)$.",
+   "steps": [
+    "P(X > 5) = 1 - P(X \\le 5)",
+    "= 1 - 0.1256 = 0.8744"
+   ],
+   "a": "0.8744"
   }
  ]
 });

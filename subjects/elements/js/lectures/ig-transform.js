@@ -59,6 +59,38 @@ EL.lec.compose({
     "(4, 2) \\to (-2, -1)"
    ],
    "a": "(-2, -1)"
+  },
+  {
+   "q": "Translate the point $(3, -2)$ by the vector $\\begin{pmatrix} -4 \\\\ 5 \\end{pmatrix}$.",
+   "steps": [
+    "(3 + (-4),\\ -2 + 5)",
+    "= (-1, 3)"
+   ],
+   "a": "(-1, 3)"
+  },
+  {
+   "q": "Describe fully the single transformation that maps $(1, 2)$ to $(3, 6)$ and $(2, 1)$ to $(6, 3)$.",
+   "steps": [
+    "\\text{Every coordinate is multiplied by } 3",
+    "\\text{Enlargement, scale factor } 3, \\text{ centre } (0, 0)"
+   ],
+   "a": "\\text{enlargement, scale factor } 3, \\text{ centre } (0, 0)"
+  },
+  {
+   "q": "Reflect the point $(5, 1)$ in the line $x = 2$.",
+   "steps": [
+    "(5, 1) \\text{ is } 3 \\text{ units to the right of } x = 2",
+    "\\text{The image is } 3 \\text{ units to the left: } (-1, 1)"
+   ],
+   "a": "(-1, 1)"
+  },
+  {
+   "q": "Rotate the point $(4, 1)$ through $180^\\circ$ about the centre $(2, 2)$.",
+   "steps": [
+    "\\text{From the centre to the point: } \\begin{pmatrix} 2 \\\\ -1 \\end{pmatrix}",
+    "\\text{Reverse it: } (2 - 2,\\ 2 + 1) = (0, 3)"
+   ],
+   "a": "(0, 3)"
   }
  ]
 });

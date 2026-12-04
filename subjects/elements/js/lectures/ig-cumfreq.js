@@ -96,6 +96,38 @@ EL.lec.compose({
     "\\text{The middle half of the marks are spread over } 27 \\text{ marks}"
    ],
    "a": "27"
+  },
+  {
+   "q": "The masses of $100$ apples give $Q_1 = 142$ g, a median of $155$ g and $Q_3 = 163$ g. Find the interquartile range, and how many apples weigh more than $163$ g.",
+   "steps": [
+    "\\text{IQR} = 163 - 142 = 21 \\text{ g}",
+    "Q_3 \\text{ is the } 75\\text{th value, so about } 100 - 75 = 25 \\text{ apples are heavier}"
+   ],
+   "a": "21\\text{ g},\\ 25"
+  },
+  {
+   "q": "The times of $50$ swimmers are grouped as $40 < t \\le 50$: $6$, $50 < t \\le 60$: $14$, $60 < t \\le 70$: $20$ and $70 < t \\le 80$: $10$. Find the cumulative frequencies and the points to plot.",
+   "steps": [
+    "6,\\quad 6 + 14 = 20,\\quad 20 + 20 = 40,\\quad 40 + 10 = 50",
+    "\\text{Plot at the upper boundaries: } (50, 6),\\ (60, 20),\\ (70, 40),\\ (80, 50)"
+   ],
+   "a": "6,\\ 20,\\ 40,\\ 50"
+  },
+  {
+   "q": "On a cumulative frequency graph of $200$ test marks, the cumulative frequency at $30$ marks is $36$. What percentage of the students scored more than $30$?",
+   "steps": [
+    "200 - 36 = 164",
+    "\\dfrac{164}{200} \\times 100 = 82\\%"
+   ],
+   "a": "82\\%"
+  },
+  {
+   "q": "The swimmers’ curve passes through $(65, 31)$. Estimate how many swimmers took more than $65$ seconds.",
+   "steps": [
+    "\\text{Read the cumulative frequency at } 65: \\ 31",
+    "50 - 31 = 19"
+   ],
+   "a": "19"
   }
  ]
 });

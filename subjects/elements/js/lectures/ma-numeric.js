@@ -134,6 +134,32 @@ EL.lec.compose({
     "x_1 = 1.5 - \\dfrac{0.875}{5.75} = 1.3478"
    ],
    "a": "1.3478"
+  },
+  {
+   "q": "Show that $f(x) = e^x - 3x$ has a root between $0.6$ and $0.7$.",
+   "steps": [
+    "f(0.6) = e^{0.6} - 1.8 = 0.0221 > 0",
+    "f(0.7) = e^{0.7} - 2.1 = -0.0862 < 0",
+    "\\text{There is a sign change and } f \\text{ is continuous, so there is a root}"
+   ],
+   "a": "\\text{a sign change}"
+  },
+  {
+   "q": "Explain why $f(x) = \\dfrac{1}{x - 2}$ changes sign between $x = 1$ and $x = 3$, but has no root there.",
+   "steps": [
+    "f(1) = -1,\\quad f(3) = 1",
+    "f \\text{ is not continuous: it has an asymptote at } x = 2",
+    "\\text{The sign change comes from the asymptote, not from a root}"
+   ],
+   "a": "\\text{a discontinuity at } x = 2"
+  },
+  {
+   "q": "Use Newton–Raphson on $f(x) = x^2 - 5$, starting from $x_0 = 2$, to find $x_2$.",
+   "steps": [
+    "x_1 = 2 - \\dfrac{-1}{4} = 2.25",
+    "x_2 = 2.25 - \\dfrac{0.0625}{4.5} = 2.2361"
+   ],
+   "a": "2.2361"
   }
  ]
 });

@@ -122,6 +122,32 @@ EL.lec.compose({
     "x = 45^\\circ \\text{ or } 225^\\circ"
    ],
    "a": "45^\\circ,\\ 225^\\circ"
+  },
+  {
+   "q": "Solve $\\sin x = -0.5$ for $0^\\circ \\le x \\le 360^\\circ$.",
+   "steps": [
+    "\\sin 30^\\circ = 0.5, \\text{ and } \\sin x \\text{ is negative between } 180^\\circ \\text{ and } 360^\\circ",
+    "x = 180^\\circ + 30^\\circ = 210^\\circ",
+    "x = 360^\\circ - 30^\\circ = 330^\\circ"
+   ],
+   "a": "210^\\circ,\\ 330^\\circ"
+  },
+  {
+   "q": "State the greatest value of $y = 3\\sin x$, and the value of $x$ between $0^\\circ$ and $360^\\circ$ where it occurs.",
+   "steps": [
+    "\\sin x \\text{ is greatest, } 1, \\text{ at } x = 90^\\circ",
+    "y = 3 \\times 1 = 3"
+   ],
+   "a": "3 \\text{ at } x = 90^\\circ"
+  },
+  {
+   "q": "Solve $\\tan x = -2$ for $0^\\circ \\le x \\le 360^\\circ$, to 1 decimal place.",
+   "steps": [
+    "\\tan^{-1}(-2) = -63.4^\\circ",
+    "\\tan x \\text{ repeats every } 180^\\circ: \\ -63.4^\\circ + 180^\\circ = 116.6^\\circ",
+    "116.6^\\circ + 180^\\circ = 296.6^\\circ"
+   ],
+   "a": "116.6^\\circ,\\ 296.6^\\circ"
   }
  ]
 });

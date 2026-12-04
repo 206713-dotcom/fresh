@@ -54,6 +54,31 @@ EL.lec.compose({
     "\\left(\\tfrac12\\right)^3 = \\tfrac18"
    ],
    "a": "\\tfrac18"
+  },
+  {
+   "q": "A house is bought for $200\\,000$ dollars, and its value rises by $5\\%$ a year. Find its value after $4$ years.",
+   "steps": [
+    "\\text{multiplier} = 1.05",
+    "200\\,000 \\times 1.05^4 = 243\\,101.25"
+   ],
+   "a": "243\\,101.25\\text{ dollars}"
+  },
+  {
+   "q": "$2000$ is invested at $3\\%$ a year compound interest. Find the interest earned in $5$ years.",
+   "steps": [
+    "2000 \\times 1.03^5 = 2318.55",
+    "\\text{interest} = 2318.55 - 2000 = 318.55"
+   ],
+   "a": "318.55"
+  },
+  {
+   "q": "Find the simple interest on $1500$ at $4\\%$ a year for $3$ years, and compare it with compound interest.",
+   "steps": [
+    "\\text{simple: } 1500 \\times 0.04 \\times 3 = 180",
+    "\\text{compound: } 1500 \\times 1.04^3 - 1500 = 187.30",
+    "\\text{Compound interest also earns interest on the interest}"
+   ],
+   "a": "180"
   }
  ]
 });

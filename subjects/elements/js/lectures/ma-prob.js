@@ -67,6 +67,31 @@ EL.lec.compose({
     "P = \\tfrac{42}{90} = \\tfrac{7}{15}"
    ],
    "a": "\\tfrac7{15}"
+  },
+  {
+   "q": "$P(A) = 0.4$ and $P(B) = 0.25$, and $A$ and $B$ are mutually exclusive. Find $P(A \\cup B)$ and $P(A' \\cap B')$.",
+   "steps": [
+    "P(A \\cup B) = 0.4 + 0.25 = 0.65",
+    "P(A' \\cap B') = 1 - 0.65 = 0.35"
+   ],
+   "a": "0.65,\\ 0.35"
+  },
+  {
+   "q": "A biased coin shows heads with probability $0.6$. It is thrown twice. Find the probability of exactly one head.",
+   "steps": [
+    "P(HT) + P(TH) = 0.6 \\times 0.4 + 0.4 \\times 0.6",
+    "= 0.48"
+   ],
+   "a": "0.48"
+  },
+  {
+   "q": "$P(A) = 0.3$ and $P(B) = 0.5$. Explain why $A$ and $B$ cannot be both independent and mutually exclusive.",
+   "steps": [
+    "\\text{independent: } P(A \\cap B) = 0.3 \\times 0.5 = 0.15",
+    "\\text{mutually exclusive: } P(A \\cap B) = 0",
+    "0.15 \\ne 0, \\text{ so they cannot be both}"
+   ],
+   "a": "0.15 \\ne 0"
   }
  ]
 });

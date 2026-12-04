@@ -41,7 +41,10 @@ Keep chemistry and biology terms in English.
 - Keep the original hub page format (track cards). No "Made by" credit.
 - Elements (subjects/elements) replaces Fresh Mathematics on the hub. It is blue and has its own opening film and motion; the old plain-format rule no longer applies to it.
 - Elements is styled like an Apple product page (the owner's choice): black with light grey reading sections, SF Pro on Apple devices and bundled Inter elsewhere, a scroll-driven story on the home page, sticky local navigation, bento tiles.
-- Elements follows Cambridge IGCSE 0580 (Book I) and Pearson Edexcel 9MA0 and 9FM0 (Books II and III). Lectures are about 17 minutes, drawn live (js/lectures/<topic>.js, listed in LECTURES in js/el-app.js) and voiced by the browser, so they need no audio files.
+- Elements follows Cambridge IGCSE 0580 (Book I) and Pearson Edexcel 9MA0 and 9FM0 (Books II and III). Every lesson has a lecture of about 17 minutes, drawn live and voiced by the browser, so they need no audio files.
+  - Three lectures are drawn by hand (HAND in js/el-app.js). The rest are js/lectures/<id>.js files calling `EL.lec.compose(...)` from js/el-lectkit.js, which builds the lecture from the lesson's notes, its authored hook, ideas and worked examples, and its practice generator.
+  - When changing lectures or the kit, bump `V` in js/el-app.js and `el-app.js?v=` in index.html.
+- The opening film and the backdrop behind the pages are one three.js scene (js/el-3d.js; three.js is vendored in vendor/).
 
 ### Biology
 - Follows the school's GIS Biology Google Site curriculum, by Year 9/10/11 and Term 1/2/3, to Cambridge IGCSE mark-scheme standard.

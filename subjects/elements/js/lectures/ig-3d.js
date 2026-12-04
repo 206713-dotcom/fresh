@@ -49,6 +49,24 @@ EL.lec.compose({
     "= 5.83 \\text{ cm}"
    ],
    "a": "5.83\\text{ cm}"
+  },
+  {
+   "q": "A cuboid measures $5$ cm by $5$ cm by $10$ cm. Find the angle between a diagonal of the cuboid and its base.",
+   "steps": [
+    "\\text{base diagonal} = \\sqrt{5^2 + 5^2} = 7.07 \\text{ cm}",
+    "\\tan\\theta = \\dfrac{10}{7.07}",
+    "\\theta = 54.7^\\circ"
+   ],
+   "a": "54.7^\\circ"
+  },
+  {
+   "q": "A vertical pole $8$ m tall stands at one corner of a horizontal field $30$ m by $40$ m. Find the angle of elevation of the top of the pole from the opposite corner.",
+   "steps": [
+    "\\text{diagonal of the field} = \\sqrt{30^2 + 40^2} = 50 \\text{ m}",
+    "\\tan\\theta = \\dfrac{8}{50}",
+    "\\theta = 9.1^\\circ"
+   ],
+   "a": "9.1^\\circ"
   }
  ]
 });

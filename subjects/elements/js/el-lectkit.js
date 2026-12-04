@@ -119,7 +119,7 @@
 
   /* ---------- the visuals ---------- */
   const V = (LEC.viz = {});
-  /* graphs: f: ['x^2-4', ...], par: [{x, y, t:[a,b]}], pol: [{r, t:[a,b]}], pts: [[x, y, label]], spline, shade: [k, a, b],
+  /* graphs: f: ['x^2-4', ...], par: [{x, y, t:[a,b]}], pol: [{r, t:[a,b]}], pts: [[x, y, label]], spline, shade: [k, a, b], region: [[x, y], ...],
      rect: [k, a, b, n], tan: k, cob: [k, x0, n], field: 'expr in x, y', sol: [x0, y0], vl/hl: dashed lines, step: curves per idea */
   V.plot = (g, S, b, o, p, i) => {
     const v = g.view(o.x[0], o.x[1], o.y[0], o.y[1], b.x, b.y, b.w, b.h), [x0, x1] = o.x, span = x1 - x0;
@@ -133,6 +133,7 @@
       if (o.sol) { const pts = memo('sol' + o.field + o.sol, () => { let [x, y] = o.sol.map(num); const out = [[x, y]], h = span / 300; for (let k = 0; k < 300 && x < x1; k++) { const m = f(x, y); if (!isFinite(m)) break; y += h * m; x += h; out.push([x, y]); } return out; }); g.curve(pts.map(([x, y]) => [v.X(x), v.Y(clamp(y, o.y[0] - 1, o.y[1] + 1))]), C.gold, 4, ease(p * 1.5 - 0.4)); }
     }
     if (o.shade) { const [k, a, z] = o.shade; g.alpha(clamp(p * 2 - 0.8, 0, 1), () => g.fillUnder(v, fs[k], num(a), num(z), FILL)); }
+    if (o.region) g.alpha(clamp(p * 2 - 0.7, 0, 1), () => { const c = g.ctx; c.save(); c.fillStyle = FILL; c.beginPath(); o.region.forEach(([x, y], k) => (k ? c.lineTo(v.X(x), v.Y(y)) : c.moveTo(v.X(x), v.Y(y)))); c.closePath(); c.fill(); c.restore(); });
     if (o.rect) {
       const [k, a, z, n] = o.rect, A = num(a), Z = num(z), w = (Z - A) / n;
       for (let j = 0; j < n; j++) { const q = clamp(p * 2 - 0.6 - j * 0.04, 0, 1); if (q <= 0) continue; const xm = A + w * (j + 0.5), h = fs[k](xm); g.alpha(q, () => g.rect(v.X(A + w * j), Math.min(v.Y(h), v.Y(0)), v.X(A + w) - v.X(A), Math.abs(v.Y(0) - v.Y(h)), 'rgba(100,210,255,.7)', 'rgba(100,210,255,.14)')); }
@@ -222,6 +223,7 @@
       (o.s || []).forEach((t, k) => { if (!t) return; const A = Q[k], B = Q[(k + 1) % 3], M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], d = norm([M[0] - G0[0], M[1] - G0[1]]); g.text(k0 && /^\d+(\.\d+)?$/.test(t) ? fmt(+t * copy) : t, M[0] + d[0] * 36, M[1] + d[1] * 36, { size: 30, italic: true, col: C.cyan, a }); });
       if (o.right != null) { const k = o.right; rightMark(g, Q[k], Q[(k + 1) % 3], Q[(k + 2) % 3], 24); }
       (o.ang || []).forEach(([k, t]) => angleArc(g, Q[k], Q[(k + 1) % 3], Q[(k + 2) % 3], 46, C.gold, t, a));
+      if (o.g) { for (let k = 0; k < 3; k++) { const A = Q[k], B = Q[(k + 1) % 3], Cc = Q[(k + 2) % 3]; L(g, A, [(B[0] + Cc[0]) / 2, (B[1] + Cc[1]) / 2], 'rgba(100,210,255,.6)', 2, a, [8, 8]); } g.dot(G0[0], G0[1], 10, C.gold); g.text('G', G0[0] + 22, G0[1] - 22, { ...SANS, size: 28, weight: 700, col: C.gold, a }); }
       return Q;
     };
     if (!copy) draw(0, b.x + b.w / 2, 1, p);
@@ -320,7 +322,11 @@
       if (wt != null && q > 0.9) { const M = [(A[0] + B[0]) / 2 - d[1] * 22, (A[1] + B[1]) / 2 + d[0] * 22]; g.text(String(wt), M[0], M[1], { ...SANS, size: 24, weight: 600, col: lit ? C.gold : C.cyan }); }
     });
     if (hl.length && p >= 1) { const k = Math.floor(S.w * 0.6) % hl.length, f = (S.w * 0.6) % 1, [i, j] = o.e[hl[k]]; g.dot(lerp(N[i][0], N[j][0], f), lerp(N[i][1], N[j][1], f), 7, C.gold); }
-    N.forEach((P, k) => { const q = clamp(p * 3 - k * 0.1, 0, 1); if (q <= 0) return; g.alpha(q, () => { g.ctx.save(); g.ctx.fillStyle = '#0b1830'; g.ctx.beginPath(); g.ctx.arc(P[0], P[1], 24, 0, TAU); g.ctx.fill(); g.ctx.restore(); g.circle(P[0], P[1], 24, C.cyan, 3); g.text(o.n[k][2] || '', P[0], P[1] + 1, { ...SANS, size: 24, weight: 700 }); }); });
+    N.forEach((P, k) => { const q = clamp(p * 3 - k * 0.1, 0, 1); if (q <= 0) return; g.alpha(q, () => {
+      if ((o.bare || []).includes(k)) return g.text(o.n[k][2] || '', P[0], P[1] + 1, { ...SANS, size: 28, weight: 700, col: C.gold });
+      if ((o.sq || []).includes(k)) g.rect(P[0] - 24, P[1] - 24, 48, 48, C.cyan, '#0b1830');
+      else { g.ctx.save(); g.ctx.fillStyle = '#0b1830'; g.ctx.beginPath(); g.ctx.arc(P[0], P[1], 24, 0, TAU); g.ctx.fill(); g.ctx.restore(); g.circle(P[0], P[1], 24, C.cyan, 3); }
+      g.text(o.n[k][2] || '', P[0], P[1] + 1, { ...SANS, size: 24, weight: 700 }); }); });
   };
   /* a two-stage tree: p: [P(A), P(B | A), P(B | not A)], l: ['A', "A'", 'B', "B'"] */
   V.tree = (g, S, b, o, p) => {
@@ -459,6 +465,32 @@
     const pts = []; for (let k = 0; k <= 160; k++) { const tt = t - (k / 160) * 9; pts.push([gx0 + (k / 160) * (gx1 - gx0), cy - b.h * 0.26 * Math.cos(tt * 1.4) * (o.damp ? Math.exp(-0.08 * (9 - (k / 160) * 9)) : 1)]); }
     g.curve(pts, C.blue, 4, ease(p * 1.6 - 0.3)); g.text('x', gx0 - 20, cy - b.h * 0.34, { size: 26, italic: true, col: C.dim }); g.text('t', gx1, cy + 28, { size: 26, italic: true, col: C.dim });
   };
+  /* a direct collision on a line: m: [m1, m2], u: [u1, u2], e; the two blocks meet and separate in a loop */
+  V.collide = (g, S, b, o, p) => {
+    const [m1, m2] = o.m || [2, 1], [u1, u2] = o.u || [6, 0], e = o.e == null ? 0.5 : o.e, v1 = (m1 * u1 + m2 * u2 - m2 * e * (u1 - u2)) / (m1 + m2), v2 = v1 + e * (u1 - u2);
+    const y = b.y + b.h * 0.55, cx = b.x + b.w / 2, sc = (b.w * 0.36) / Math.max(Math.abs(u1), Math.abs(u2), Math.abs(v1), Math.abs(v2), 1) / 1.6, w1 = 50 + 18 * Math.sqrt(m1), w2 = 50 + 18 * Math.sqrt(m2);
+    const tc = 1.6, t = p >= 1 ? (S.w * 0.8) % (2 * tc + 0.8) : tc * 0.4, after = t >= tc, dt = Math.min(t, 2 * tc) - tc, x1 = cx + (after ? v1 : u1) * dt * sc, x2 = cx + (after ? v2 : u2) * dt * sc;
+    g.line(b.x + 10, y + Math.max(w1, w2) / 2, b.x + b.w - 10, y + Math.max(w1, w2) / 2, C.dim, 3, ease(p * 2));
+    g.alpha(ease(p * 2 - 0.3), () => { g.rect(x1 - w1, y + Math.max(w1, w2) / 2 - w1, w1, w1, null, 'rgba(41,151,255,.85)'); g.rect(x2, y + Math.max(w1, w2) / 2 - w2, w2, w2, null, 'rgba(255,214,10,.85)'); g.text(`${m1} kg`, x1 - w1 / 2, y + Math.max(w1, w2) / 2 - w1 / 2, { ...SANS, size: 22, weight: 700, col: '#000' }); g.text(`${m2} kg`, x2 + w2 / 2, y + Math.max(w1, w2) / 2 - w2 / 2, { ...SANS, size: 22, weight: 700, col: '#000' }); });
+    const q = ease(p * 2 - 0.8), row = (lab, a1, a2, yy) => { g.text(lab, b.x + 20, yy, { ...SANS, size: 24, col: C.dim, align: 'left', a: q }); g.text(`${fmt(a1)} m/s`, cx - 150, yy, { ...SANS, size: 26, col: C.blue, weight: 600, a: q }); g.text(`${fmt(a2)} m/s`, cx + 150, yy, { ...SANS, size: 26, col: C.gold, weight: 600, a: q }); };
+    row('before', u1, u2, b.y + 40); row(`after (e = ${fmt(e)})`, v1, v2, b.y + 90);
+  };
+  /* an oblique impact with a smooth wall: a (degrees to the wall), e */
+  V.wall = (g, S, b, o, p) => {
+    const al = ((o.a || 60) * Math.PI) / 180, e = o.e == null ? 0.5 : o.e, wx = b.x + b.w * 0.72, hy = b.y + b.h * 0.55, L0 = b.h * 0.55, din = [Math.sin(al), -Math.cos(al)], dout = [-e * Math.sin(al), -Math.cos(al)], A = [wx - din[0] * L0, hy - din[1] * L0], Bq = [wx + dout[0] * L0, hy + dout[1] * L0];
+    g.line(wx, b.y + 10, wx, b.y + b.h - 10, C.ink, 6, ease(p * 2)); for (let k = 0; k < 12; k++) g.line(wx, b.y + 20 + k * (b.h - 40) / 12, wx + 24, b.y + 4 + k * (b.h - 40) / 12, C.dim, 2, ease(p * 2));
+    L(g, A, [wx, hy], 'rgba(41,151,255,.5)', 3, ease(p * 2 - 0.3), [10, 8]); L(g, [wx, hy], Bq, 'rgba(255,214,10,.5)', 3, ease(p * 2 - 0.7), [10, 8]);
+    angleArc(g, [wx, hy], [wx, hy + 100], A, 60, C.blue, `${o.a || 60}°`, ease(p * 2 - 0.6));
+    if (p >= 1) { const t = (S.w * 0.45) % 2.4; if (t < 1) g.dot(lerp(A[0], wx, t), lerp(A[1], hy, t), 14, C.blue); else if (t < 2) g.dot(lerp(wx, Bq[0], t - 1), lerp(hy, Bq[1], t - 1), 14, C.gold); }
+    g.text(`e = ${fmt(e)}`, b.x + 30, b.y + 40, { ...SANS, size: 28, weight: 600, col: C.dim, align: 'left', a: ease(p * 2 - 1) });
+  };
+  /* motion in a circle: velocity along the tangent, acceleration towards the centre */
+  V.orbit = (g, S, b, o, p) => {
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2, R = Math.min(b.w, b.h) * 0.34, th = p >= 1 ? S.w * 0.7 : 0.6, P = [cx + R * Math.cos(th), cy - R * Math.sin(th)], q = ease(p * 2 - 0.6);
+    g.circle(cx, cy, R, 'rgba(245,245,247,.4)', 2.5, ease(p * 2)); g.dot(cx, cy, 6, C.ink, false); L(g, [cx, cy], P, C.dim, 2.5, q, [8, 8]);
+    g.arrow(P[0], P[1], P[0] - Math.sin(th) * 160, P[1] - Math.cos(th) * 160, C.gold, 4.5, q); g.arrow(P[0], P[1], P[0] + (cx - P[0]) * 0.45, P[1] + (cy - P[1]) * 0.45, C.pink, 4.5, q);
+    g.dot(P[0], P[1], 13, C.blue); g.text('v = rω', P[0] - Math.sin(th) * 200, P[1] - Math.cos(th) * 200, { size: 28, italic: true, col: C.gold, a: q }); g.text('rω²', P[0] + (cx - P[0]) * 0.62, P[1] + (cy - P[1]) * 0.62 - 26, { size: 28, italic: true, col: C.pink, a: q });
+  };
   /* a box plot on a scale: v: [min, Q1, median, Q3, max], ax: [lo, hi, step], out: [outliers] */
   V.box = (g, S, b, o, p) => {
     const [lo, hi, st] = o.ax, X = (t) => b.x + 40 + ((t - lo) / (hi - lo)) * (b.w - 80), y = b.y + b.h * 0.45, h = 90, [m0, q1, md, q3, m1] = o.v, q = ease(p * 2 - 0.4);
@@ -485,10 +517,11 @@
   };
   /* a Gantt chart: a: [[label, start, duration, critical]] */
   V.gantt = (g, S, b, o, p) => {
-    const end = Math.max(...o.a.map((r) => r[1] + r[2])), X = (t) => b.x + 70 + (t / end) * (b.w - 100), rh = Math.min(56, (b.h - 70) / o.a.length);
-    g.line(X(0), b.y + b.h - 30, X(end), b.y + b.h - 30, C.dim, 2, ease(p * 2));
-    for (let t = 0; t <= end; t += Math.max(1, Math.round(end / 8))) g.text(String(t), X(t), b.y + b.h - 6, { ...SANS, size: 20, col: C.dim, a: ease(p * 2) });
-    o.a.forEach(([l, s, d, cr], k) => { const q = ease(p * 2 - k * 0.12), y = b.y + 10 + k * rh; g.text(l, b.x + 40, y + rh / 2, { ...SANS, size: 24, weight: 700, a: q }); g.rect(X(s), y + 6, (X(s + d) - X(s)) * q, rh - 12, null, cr ? 'rgba(255,214,10,.85)' : 'rgba(41,151,255,.7)'); });
+    const end = Math.max(...o.a.map((r) => r[1] + r[2])), X = (t) => b.x + 70 + (t / end) * (b.w - 100), rh = Math.min(64, (b.h - 70) / o.a.length);
+    const top = b.y + Math.max(10, (b.h - o.a.length * rh - 60) / 2), ax = top + o.a.length * rh + 14; /* the chart sits in the middle, its time axis just below it */
+    g.line(X(0), ax, X(end), ax, C.dim, 2, ease(p * 2));
+    for (let t = 0; t <= end; t += Math.max(1, Math.round(end / 8))) g.text(String(t), X(t), ax + 26, { ...SANS, size: 22, col: C.dim, a: ease(p * 2) });
+    o.a.forEach(([l, s, d, cr], k) => { const q = ease(p * 2 - k * 0.12), y = top + k * rh; g.text(l, b.x + 40, y + rh / 2, { ...SANS, size: 24, weight: 700, a: q }); g.rect(X(s), y + 6, (X(s + d) - X(s)) * q, rh - 12, null, cr ? 'rgba(255,214,10,.85)' : 'rgba(41,151,255,.7)'); });
   };
   /* the normal curve: m, s, shade between a and b (in x units; omit for none) */
   V.normal = (g, S, b, o, p) => {
@@ -606,7 +639,7 @@
   LEC.compose = function (Lz) {
     const t = EL.byId[Lz.id]; if (!t) return;
     const gen = EL.gens[Lz.id], book = BOOK[t.b], viz = Lz.viz, ideas = Lz.ideas || [];
-    const box = { x: 60, y: 120, w: 860, h: 660 }, full = { x: 170, y: 110, w: 1260, h: 680 }, hero = { x: 250, y: 395, w: 1100, h: 450 };
+    const box = { x: 60, y: 120, w: 780, h: 660 }, full = { x: 170, y: 110, w: 1260, h: 680 }, hero = { x: 250, y: 395, w: 1100, h: 450 };
     /* worked examples: from the generator with fixed seeds, or written out in the lesson file */
     const pool = [];
     const shape = (q) => String(q.q).replace(/-?\d+(\.\d+)?/g, '#');
@@ -619,7 +652,7 @@
       const open = [
         { say: [...sentences(Lz.hook), 1], draw: (g, S) => { drawViz(viz, g, S, hero, S.at(0, 4, 1.2), 0); g.write(t.title, 800, 170, { size: t.title.length > 34 ? 62 : t.title.length > 24 ? 74 : 90, weight: 700, sans: true }, S.at(0, 1.6, 0.2)); g.text(t.ref, 800, 250, { ...SANS, size: 28, weight: 500, col: C.cyan, a: S.at(0, 1, 1) }); g.text(`${book} · Elements`, 800, 296, { ...SANS, size: 22, col: C.dim, a: S.at(0, 1, 1.5) }); } },
         { say: [`This lecture has five parts. First the ${t.k.length} key ideas, one at a time. Then ${nEx} worked examples: try each one before you watch the working.`, `Then exam-style questions to do on your own, a quick-fire round, and a short summary with the usual trap.`, 0.5],
-          draw: (g, S) => { [['The key ideas', `${t.k.length}`], ['Worked examples', `${nEx}`], ['Exam practice', `${exQ.length}`], ['Quick fire', `${quick.length}`], ['Summary', '']].forEach(([a, z], k) => { const q = S.at(k < 2 ? 0 : 1, 0.8, k < 2 ? k * 0.5 : (k - 2) * 0.5), y = 200 + k * 120; g.alpha(q, () => { g.circle(480, y, 40, C.blue, 3); g.text(String(k + 1), 480, y + 2, { ...SANS, size: 34, weight: 700, col: C.blue }); g.text(a, 560, y, { ...SANS, size: 46, weight: 600, align: 'left' }); if (z) g.text(z, 1120, y, { ...SANS, size: 40, col: C.dim, align: 'right' }); }); }); } }
+          draw: (g, S) => { [['The key ideas', `${t.k.length}`], ['Worked examples', `${nEx}`], ['Exam practice', `${exQ.length || (!gen && EL.written && EL.written[Lz.id] ? EL.written[Lz.id].length : 0)}`], ['Quick fire', `${quick.length}`], ['Summary', '']].forEach(([a, z], k) => { const q = S.at(k < 2 ? 0 : 1, 0.8, k < 2 ? k * 0.5 : (k - 2) * 0.5), y = 200 + k * 120; g.alpha(q, () => { g.circle(480, y, 40, C.blue, 3); g.text(String(k + 1), 480, y + 2, { ...SANS, size: 34, weight: 700, col: C.blue }); g.text(a, 560, y, { ...SANS, size: 46, weight: 600, align: 'left' }); if (z) g.text(z, 1120, y, { ...SANS, size: 40, col: C.dim, align: 'right' }); }); }); } }
       ];
       const ideaScenes = t.k.map((k, i) => {
         const v = (Lz.iv && Lz.iv[i]) || viz, words = ideas[i] ? sentences(ideas[i]) : [LEC.speakText(k)];
@@ -635,6 +668,11 @@
         { say: [`Exam question ${k + 1}. ${LEC.speakText(q.q)}`, 'Work it out on paper. When you have an answer, press continue to see the mark-scheme working.', 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(q.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: q.q, a: `Answer: $${q.a}$` }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
         exampleScene(q, 'Solution', `Exam question ${k + 1}: the working`, 0, true)
       ]).flat();
+      /* a lesson without a generator uses its written questions, with the model answer read out afterwards */
+      const wr = !exam.length && !gen && EL.written && EL.written[Lz.id] ? EL.written[Lz.id] : [];
+      wr.forEach((w, k) => exam.push(
+        { say: [`Exam question ${k + 1}. ${LEC.speakText(w.q)}`, 'Write your answer on paper. When you are ready, press continue and compare it with a model answer.', 0.5], tex: [T(0, `<p class="lx-qn">Exam question ${k + 1}</p>${EL.mtext(w.q)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], ask: { q: w.q, a: w.a }, draw: (g) => g.text('Your turn', 1540, 62, { ...SANS, size: 22, col: C.gold, align: 'right' }) },
+        { say: ['Here is a model answer.', ...sentences(LEC.speakText(w.a)), 1], tex: [T(0, `<p class="lx-qn">A model answer</p>${EL.mtext(w.a)}`, 7, 13, { html: true, cls: 'lx-q', still: true })], draw: () => {} }));
       const qf = quick.map((q, k) => quickScene(q, k, quick.length, 12));
       const trap = t.x ? [{ say: ['Before we finish, the mistake that costs the most marks.', ...sentences(Lz.trap || LEC.speakText(t.x)), 1], tex: [T(0, `<p class="lx-kn">The usual trap</p>${EL.mtext(t.x)}`, 50, 50, { html: true, cls: 'lx-note lx-trap', still: true })], draw: (g, S) => g.alpha(0.14, () => drawViz(viz, g, S, full, 1, 0)) }] : [];
       const sum = { say: ['Here is everything in one place.', ...sentences(LEC.speakText(t.s)), 'Now read the notes on the Learn tab, then practise until you get eight answers right at eighty percent or better. That is mastery.', 1],

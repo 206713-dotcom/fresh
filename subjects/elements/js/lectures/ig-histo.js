@@ -71,6 +71,30 @@ EL.lec.compose({
     "\\tfrac14 \\times 16 = 4"
    ],
    "a": "4"
+  },
+  {
+   "q": "The class $0 \\le t < 5$ has frequency $15$, and the class $5 \\le t < 15$ has frequency $20$. Which bar is taller?",
+   "steps": [
+    "\\tfrac{15}{5} = 3,\\quad \\tfrac{20}{10} = 2",
+    "\\text{The } 0 \\le t < 5 \\text{ bar is taller, though its frequency is smaller}"
+   ],
+   "a": "0 \\le t < 5"
+  },
+  {
+   "q": "Find the height of the bar for $25$ values in the class $40 \\le m < 60$.",
+   "steps": [
+    "\\text{frequency density} = \\dfrac{25}{20}",
+    "= 1.25"
+   ],
+   "a": "1.25"
+  },
+  {
+   "q": "The bars for $0 \\le t < 10$, $10 \\le t < 15$ and $15 \\le t < 20$ have heights $0.8$, $2.4$ and $3$. Find the total frequency of these classes.",
+   "steps": [
+    "10 \\times 0.8 = 8,\\quad 5 \\times 2.4 = 12,\\quad 5 \\times 3 = 15",
+    "8 + 12 + 15 = 35"
+   ],
+   "a": "35"
   }
  ]
 });

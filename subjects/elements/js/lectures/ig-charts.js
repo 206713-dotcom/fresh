@@ -96,6 +96,31 @@ EL.lec.compose({
     "\\text{Correlation alone does not show that one causes the other}"
    ],
    "a": "\\text{positive correlation}"
+  },
+  {
+   "q": "A pie chart shows how $72$ people travel to work. The train sector has an angle of $110^\\circ$. How many people travel by train?",
+   "steps": [
+    "360^\\circ \\text{ stands for } 72 \\text{ people, so each person is } 5^\\circ",
+    "110 \\div 5 = 22"
+   ],
+   "a": "22"
+  },
+  {
+   "q": "A stem-and-leaf diagram shows $15$ values. Which value is the median?",
+   "steps": [
+    "\\text{The diagram already puts the values in order}",
+    "\\text{median} = \\left(\\tfrac{15 + 1}{2}\\right)\\text{th} = 8\\text{th value}"
+   ],
+   "a": "\\text{the } 8\\text{th value}"
+  },
+  {
+   "q": "A line of best fit passes through $(20, 35)$ and $(60, 75)$. Estimate $y$ when $x = 45$, and explain why an estimate at $x = 150$ would be unreliable.",
+   "steps": [
+    "\\text{gradient} = \\dfrac{75 - 35}{60 - 20} = 1, \\text{ so } y = x + 15",
+    "x = 45: \\ y = 60",
+    "x = 150 \\text{ is far outside the data, and extrapolation is unreliable}"
+   ],
+   "a": "60"
   }
  ]
 });

@@ -114,6 +114,41 @@ EL.lec.compose({
     "= 1.104"
    ],
    "a": "1.104"
+  },
+  {
+   "q": "Find $\\displaystyle\\int_1^e \\ln x\\,dx$.",
+   "steps": [
+    "u = \\ln x,\\ \\dfrac{dv}{dx} = 1: \\quad \\int \\ln x\\,dx = x\\ln x - \\int x \\cdot \\dfrac1x\\,dx",
+    "= x\\ln x - x + c",
+    "\\left[x\\ln x - x\\right]_1^e = (e - e) - (0 - 1) = 1"
+   ],
+   "a": "1"
+  },
+  {
+   "q": "Use the substitution $u = 1 + x^2$ to find $\\displaystyle\\int_0^1 x(1 + x^2)^3\\,dx$.",
+   "steps": [
+    "\\dfrac{du}{dx} = 2x;\\quad x = 0 \\Rightarrow u = 1,\\quad x = 1 \\Rightarrow u = 2",
+    "\\tfrac12\\int_1^2 u^3\\,du = \\tfrac12\\left[\\tfrac{u^4}{4}\\right]_1^2",
+    "= \\tfrac12 \\times \\tfrac{15}{4} = \\tfrac{15}{8}"
+   ],
+   "a": "\\tfrac{15}{8}"
+  },
+  {
+   "q": "Find $\\displaystyle\\int \\cos 3x\\,dx$ and $\\displaystyle\\int e^{-2x}\\,dx$.",
+   "steps": [
+    "\\int \\cos 3x\\,dx = \\tfrac13\\sin 3x + c",
+    "\\int e^{-2x}\\,dx = -\\tfrac12e^{-2x} + c"
+   ],
+   "a": "\\tfrac13\\sin 3x + c,\\ -\\tfrac12e^{-2x} + c"
+  },
+  {
+   "q": "Solve $\\dfrac{dy}{dx} = \\dfrac{y}{x}$ for $x, y > 0$, given that $y = 6$ when $x = 2$.",
+   "steps": [
+    "\\int \\dfrac1y\\,dy = \\int \\dfrac1x\\,dx \\Rightarrow \\ln y = \\ln x + c",
+    "y = Ax",
+    "6 = 2A \\Rightarrow y = 3x"
+   ],
+   "a": "y = 3x"
   }
  ]
 });

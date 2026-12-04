@@ -70,6 +70,30 @@ EL.lec.compose({
     "= \\dfrac{540}{200} = 2.7 \\text{ g/cm}^3"
    ],
    "a": "2.7\\text{ g/cm}^3"
+  },
+  {
+   "q": "A recipe for $4$ people uses $300$ g of flour. How much flour is needed for $10$ people?",
+   "steps": [
+    "\\text{for } 1 \\text{ person: } 300 \\div 4 = 75 \\text{ g}",
+    "\\text{for } 10 \\text{ people: } 75 \\times 10 = 750 \\text{ g}"
+   ],
+   "a": "750\\text{ g}"
+  },
+  {
+   "q": "Twelve workers build a wall in $10$ days. How long would $15$ workers take, working at the same rate?",
+   "steps": [
+    "12 \\times 10 = 120 \\text{ worker-days}",
+    "120 \\div 15 = 8 \\text{ days}"
+   ],
+   "a": "8\\text{ days}"
+  },
+  {
+   "q": "A car travels $60$ km at $30$ km/h, then another $60$ km at $60$ km/h. Find its average speed for the whole journey.",
+   "steps": [
+    "\\text{times: } 60 \\div 30 = 2 \\text{ h},\\quad 60 \\div 60 = 1 \\text{ h}",
+    "\\text{average speed} = \\dfrac{120}{3} = 40 \\text{ km/h}, \\text{ not } 45"
+   ],
+   "a": "40\\text{ km/h}"
   }
  ]
 });
