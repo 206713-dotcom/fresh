@@ -133,7 +133,7 @@
   };
   G['ig-graphs'] = (r) => {
     const a = r.nz(-3, 3), b = r.int(-5, 5), c = r.int(-9, 9), x = r.int(-3, 3);
-    return { q: `Find the value of $y = ${P([a, b, c])}$ when $x = ${x}$.`, how: one, nums: [a * x * x + b * x + c], a: String(a * x * x + b * x + c), sol: [`y = ${a}(${x})^2 + ${b}(${x}) + ${c} = ${a * x * x + b * x + c}`] };
+    return { q: `Find the value of $y = ${P([a, b, c])}$ when $x = ${x}$.`, how: one, nums: [a * x * x + b * x + c], a: String(a * x * x + b * x + c), sol: [`y = ${[[a, `(${x})^2`], [b, `(${x})`], [c, '']].filter(([k]) => k).map(([k, t], i) => `${i ? (k < 0 ? ' - ' : ' + ') : k < 0 ? '-' : ''}${Math.abs(k) === 1 && t ? '' : Math.abs(k)}${t}`).join('')} = ${a * x * x + b * x + c}`] };
   };
   G['ig-diff'] = (r) => {
     if (r() < 0.5) { const a = r.nz(-4, 4), b = r.nz(-6, 6), c = r.int(-9, 9), d = r.int(-9, 9);
@@ -1028,11 +1028,24 @@
       sol: [`\\text{EMV(launch)} = ${p}(${w1}) + ${rd(1 - p, 2)}(${l1}) = ${rd(emv, 2)}`, `\\text{EMV(sell)} = ${safe}`, `\\text{Choose ${emv >= safe ? 'launch' : 'sell'}: } ${rd(best, 2)}`] };
   };
 
+  /* write each generated formula the way a teacher would: a negative number in brackets before a power ((-3)^2, not -3^2),
+     no '+ -3' or '- -3', no 0x terms, no 1x (x), no fraction over 1. Only what is shown changes; the checks use expr and nums. */
+  const tidy = (t) => typeof t !== 'string' ? t : t
+    .replace(/(^|[({\[=+\-,|&]\s*)-(\d+(?:\.\d+)?)(?=\^\{?\d)/g, '$1(-$2)')
+    .replace(/ ([+\-]) -(?=[\d.a-zA-Z\\(])/g, (m, s1) => (s1 === '+' ? ' - ' : ' + '))
+    .replace(/ [+\-] 0(?:\.0+)?[a-z](?:'+|\^\{?\d+\}?)?(?=\s|$|[)=,}])/g, '')
+    .replace(/\\[dt]?frac\{(-?[^{}+\-\s]+)\}\{1\}/g, (m, x) => (/^-?\d+(\.\d+)?$/.test(x) ? x : `{${x}}`))
+    .replace(/(?<![\d.\w\\}^_])1(?=[a-z](?![a-z])|\\(?:sin|cos|tan|sec|cot|csc|cosec|ln|log|exp|pi|sqrt|theta|sinh|cosh|tanh|arcsin|arccos|arctan)(?![a-zA-Z]))/g, '')
+    .replace(/(^|=\s*)0 ([+\-]) (?=[\d.]*(?:i\b|\\mathbf))/g, (m, pre, s1) => pre + (s1 === '-' ? '-' : ''));
+  const tidyQ = (q) => (typeof q === 'string' ? q.replace(/\$[^$]+\$/g, (m) => tidy(m)) : q);
+  EL.tidyTex = tidy;
+
   /* record the precision each hint asks for, so an answer rounded to it is always accepted */
   Object.keys(G).forEach((id) => {
     const f = G[id]; if (!f) return;
     G[id] = (r) => {
       const o = f(r), h = o.how || '';
+      o.q = tidyQ(o.q); o.a = tidy(o.a); if (Array.isArray(o.sol)) o.sol = o.sol.map(tidy);
       if (o.sf == null && o.dp == null) {
         const s = /(\d) significant figure|(\d) s\.f\./.exec(h), d = /(\d) decimal place|(\d) d\.p\./.exec(h);
         if (s) o.sf = +(s[1] || s[2]); else if (d) o.dp = +(d[1] || d[2]);
