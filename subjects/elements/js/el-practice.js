@@ -93,7 +93,7 @@
   G['ig-linear'] = (r) => {
     const x = r.nz(-6, 6), y = r.nz(-6, 6), a = r.nz(1, 5), b = r.nz(-5, 5), c = r.nz(1, 5), d = r.nz(-5, 5);
     if (a * d - b * c === 0) return G['ig-linear'](r);
-    const e1 = `${a}x ${b < 0 ? '-' : '+'} ${Math.abs(b)}y = ${a * x + b * y}`, e2 = `${c}x ${d < 0 ? '-' : '+'} ${Math.abs(d)}y = ${c * x + d * y}`;
+    const k1 = (v) => (v === 1 ? '' : v), e1 = `${k1(a)}x ${b < 0 ? '-' : '+'} ${k1(Math.abs(b))}y = ${a * x + b * y}`, e2 = `${k1(c)}x ${d < 0 ? '-' : '+'} ${k1(Math.abs(d))}y = ${c * x + d * y}`;
     return { q: `Solve the simultaneous equations $${e1}$ and $${e2}$. Type $x$ then $y$.`, how: 'Type x, y separated by a comma.', nums: [x, y], ordered: true, a: `x = ${x},\\ y = ${y}`,
       sol: [`\\text{Multiply to match the } y \\text{ coefficients and eliminate } y.`, `(${a * d - b * c})x = ${(a * x + b * y) * d - (c * x + d * y) * b} \\Rightarrow x = ${x}`, `\\text{Substitute back: } y = ${y}`] };
   };

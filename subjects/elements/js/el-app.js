@@ -3,9 +3,11 @@
    Watch → Learn → Practise. Routes: #home, #book/<course>, #t/<lesson>[/watch|learn|practise]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
-  const LECTURES = (EL.lectureIds = ['ig-quadratic', 'ma-diff1', 'fm-complex1']);
-  const LEN = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
-  const V = '4';
+  /* every lesson has a lecture: three drawn by hand, the rest built from the lesson by el-lectkit.js (about 17 minutes each) */
+  const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
+  const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
+  const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
+  const V = '5';
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -34,9 +36,11 @@
 
   /* ---------- loading lectures on demand ---------- */
   const loading = {};
+  const script = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  let kit = null;
   EL.loadLecture = (id) => {
     if (EL.lec.all[id]) return Promise.resolve(EL.lec.all[id]);
-    if (!loading[id]) loading[id] = new Promise((res, rej) => { const s = document.createElement('script'); s.src = `js/lectures/${id}.js?v=${V}`; s.onload = () => res(EL.lec.all[id]); s.onerror = rej; document.head.appendChild(s); });
+    if (!loading[id]) loading[id] = (HAND[id] ? Promise.resolve() : (kit = kit || script(`js/el-lectkit.js?v=${V}`))).then(() => script(`js/lectures/${id}.js?v=${V}`)).then(() => EL.lec.all[id]);
     return loading[id];
   };
 
@@ -187,7 +191,7 @@
       <section class="hm-how" aria-labelledby="how-h">
         <h2 class="ax-h2 ax-c" id="how-h">How a lesson works.</h2>
         <ol class="flow">
-          <li><b>Watch</b><span>A seventeen-minute lecture drawn on the board, which stops so you can try each question first. ${LECTURES.length} lectures are ready so far.</span></li>
+          <li><b>Watch</b><span>A seventeen-minute lecture drawn on the board, which stops so you can try each question first. Every lesson has one.</span></li>
           <li><b>Learn</b><span>The key ideas on one page, worked examples you reveal one step at a time, and the usual trap.</span></li>
           <li><b>Practise</b><span>Fresh questions every time, checked as you type them, each with a full worked solution.</span></li>
           <li><b>Master</b><span>Eight answers at 80% or better, and the lesson is marked ∎. Your progress stays in this browser.</span></li>
@@ -198,7 +202,7 @@
           <div class="ax-copy">
             <h2 class="ax-h2" id="lect-h">Lectures,<br>drawn live.</h2>
             <p class="ax-p">Every curve is drawn as it is explained, every formula builds itself from the line above, and the lecture stops so you can try the question first.</p>
-            <ul class="lect-links">${LECTURES.map((id) => { const t = EL.byId[id]; return `<li><a href="#t/${id}/watch"><span class="ll-t">${esc(t.title)} ${chev}</span><span class="ll-k">${esc(book(t.b).short)} · ${LEN[id]} minutes</span></a></li>`; }).join('')}</ul>
+            <ul class="lect-links">${Object.keys(HAND).map((id) => { const t = EL.byId[id]; return `<li><a href="#t/${id}/watch"><span class="ll-t">${esc(t.title)} ${chev}</span><span class="ll-k">${esc(book(t.b).short)} · ${LEN[id]} minutes</span></a></li>`; }).join('')}</ul>
           </div>
           <div class="ax-board"><canvas id="ax-board" aria-hidden="true"></canvas>
             <div class="ax-bt ax-bt1">${EL.tex('m = \\dfrac{(3 + h)^2 - 3^2}{h}', true)}</div>
