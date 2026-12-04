@@ -72,7 +72,7 @@ void main(){
   vec3 p = mix(pa, pb, m);
   p += sin(m * PI) * .28 * vec3(sin(i * .011 + uT), cos(i * .013 + uT * 1.3), sin(i * .007 + uT * .7));
   p = rotY(uSpin) * p;
-  p = rotX(uTilt.y * .35) * rotY(uTilt.x * .6) * p;
+  p = rotX(uTilt.y * .2) * rotY(uTilt.x * .3) * p;
   float persp = 2.2 / (2.2 + p.z);
   vec2 cp = vec2(p.x * persp * uFit / uAsp, p.y * persp * uFit) + uOff;
   /* the pointer pushes nearby points aside and lights them up */
@@ -134,7 +134,7 @@ void main(){
   function word(N, text) {
     const c = document.createElement('canvas'), W = 1400, H = 340; c.width = W; c.height = H;
     const g = c.getContext('2d'); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = `italic 600 236px "Source Serif 4", Georgia, serif`; g.fillText(text, W / 2, H / 2 + 8);
+    g.font = `700 230px -apple-system, "SF Pro Display", InterVariable, system-ui, sans-serif`; g.fillText(text, W / 2, H / 2 + 8);
     const d = g.getImageData(0, 0, W, H).data, pts = [];
     for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) if (d[(y * W + x) * 4 + 3] > 128) pts.push(x, y);
     const a = new Float32Array(N * 2), r = EL.rng(7), n = pts.length / 2 || 1;
@@ -187,7 +187,7 @@ void main(){
     buf(lorenz(N), gl.getAttribLocation(prog, 'aL'), 3);
     const tb = buf(word(N, 'Elements'), gl.getAttribLocation(prog, 'aT'), 2);
     /* re-sample the word once the serif face has loaded */
-    if (document.fonts && document.fonts.load) document.fonts.load('italic 600 100px "Source Serif 4"').then(() => { gl.bindBuffer(gl.ARRAY_BUFFER, tb); gl.bufferData(gl.ARRAY_BUFFER, word(N, 'Elements'), gl.STATIC_DRAW); }).catch(() => {});
+    if (document.fonts && document.fonts.load) document.fonts.load('700 100px InterVariable').then(() => { gl.bindBuffer(gl.ARRAY_BUFFER, tb); gl.bufferData(gl.ARRAY_BUFFER, word(N, 'Elements'), gl.STATIC_DRAW); }).catch(() => {});
     const qv = gl.createVertexArray(); gl.bindVertexArray(qv);
     const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const ql = gl.getAttribLocation(quad, 'p'); gl.enableVertexAttribArray(ql); gl.vertexAttribPointer(ql, 2, gl.FLOAT, false, 0, 0);
@@ -208,12 +208,15 @@ void main(){
       off: [0, 0], offT: [0, 0], fit: 1, fitT: 1, alpha: 0, alphaT: 1, tilt: [0, 0], tiltT: [0, 0], mouse: [0, 0, 0], mT: 0, last: 0 };
     function stageFrame(t, asp) {
       const dt = Math.min(0.05, Math.max(0, t - ST.last)); ST.last = t;
+      const r = ST.scrub ? ST.scrub(t, dt) : null;
+      if (r) { if (r.off) ST.offT = r.off; if (r.fit != null) ST.fitT = r.fit; if (r.alpha != null) ST.alphaT = r.alpha; ST.lastScrub = r; }
       const k = 1 - Math.pow(0.02, dt);
       ST.off[0] += (ST.offT[0] - ST.off[0]) * k; ST.off[1] += (ST.offT[1] - ST.off[1]) * k;
       ST.fit += (ST.fitT - ST.fit) * k; ST.alpha += (ST.alphaT - ST.alpha) * k;
       const kt = 1 - Math.pow(0.12, dt);
       ST.tilt[0] += (ST.tiltT[0] - ST.tilt[0]) * kt; ST.tilt[1] += (ST.tiltT[1] - ST.tilt[1]) * kt;
       ST.mouse[2] += ((t - ST.mT < 1.4 ? 1 : 0) - ST.mouse[2]) * kt;
+      if (r) return { A: r.A, B: r.B, M: r.M, draw: r.draw == null ? 1 : r.draw, pow: r.pow == null ? 2 : r.pow, alpha: 1, frac: 0, spin: r.spin || 0, big: r.big };
       let M = EL.ease((t - ST.t0) / ST.dur);
       if (M >= 1 && ST.queue) { const q = ST.queue; ST.queue = null; go(q[0], q[1], t); M = 0; }
       else if (M >= 1 && ST.cycle && t - ST.t0 > ST.dur + 8) { const c = ST.cycle; ST.cycT = (ST.cycT + 1) % c.length; go(c[ST.cycT], null, t); M = 0; }
@@ -228,7 +231,7 @@ void main(){
       size(); gl.viewport(0, 0, W, H);
       const asp = W / H, fit = asp < 1 ? asp * 1.05 : asp < 1.3 ? 0.95 : 1;
       let s;
-      if (ambient) s = stageFrame(t, asp);
+      if (ambient) { s = stageFrame(t, asp); api.last = s; }
       else s = frame(t);
       gl.clearColor(0.012, 0.035, 0.085, 1); gl.clear(gl.COLOR_BUFFER_BIT);
       if (s.frac > 0.001) {
@@ -244,7 +247,7 @@ void main(){
       gl.uniform1f(U.uT, t); gl.uniform1f(U.uM, s.M); gl.uniform1f(U.uDraw, s.draw); gl.uniform1f(U.uPow, s.pow);
       gl.uniform1f(U.uAsp, asp); gl.uniform1f(U.uFit, ambient ? fit * ST.fit : fit); gl.uniform1f(U.uN, N); gl.uniform1f(U.uSpin, s.spin || 0);
       gl.uniform2f(U.uTilt, ST.tilt[0], ST.tilt[1]); gl.uniform3f(U.uMouse, ST.mouse[0], ST.mouse[1], ST.mouse[2]);
-      gl.uniform1f(U.uSize, (ambient ? 1.7 : small ? 2.1 : 1.6) * dpr * Math.sqrt(Math.min(W, H) / (900 * dpr)) * (s.A === 0 && s.B === 0 && s.draw < 0.02 ? 3 : 1));
+      gl.uniform1f(U.uSize, (ambient ? 1.7 : small ? 2.1 : 1.6) * dpr * Math.sqrt(Math.min(W, H) / (900 * dpr)) * (s.big || (s.A === 0 && s.B === 0 && s.draw < 0.02 ? 3 : 1)));
       gl.uniform1f(U.uAlpha, s.alpha * (ambient ? (small ? 0.5 : 0.4) * ST.alpha : small ? 0.5 : 0.34));
       gl.uniform1i(U.uA, s.A); gl.uniform1i(U.uB, s.B);
       if (ambient) gl.uniform2f(U.uOff, ST.off[0], ST.off[1]); else gl.uniform2f(U.uOff, 0, 0);
@@ -273,6 +276,11 @@ void main(){
         if (!playing) { ST.off = ST.offT.slice(); ST.fit = ST.fitT; ST.alpha = ST.alphaT; ST.A = ST.B; ST.t0 = T - 99; draw(T); }
       },
       pointer(x, y) { ST.tiltT = [x, y]; ST.mouse[0] = x; ST.mouse[1] = y; ST.mT = T; },
+      /* drive the stage from outside, frame by frame: fn(t, dt) → {A, B, M, draw, pow, off, fit, alpha, spin} or null */
+      scrub(fn) {
+        if (!fn && ST.scrub && ST.lastScrub) { const l = ST.lastScrub; ST.A = ST.B = l.M > 0.5 ? l.B : l.A; ST.t0 = T - 99; ST.queue = null; }
+        ST.scrub = fn || null; ST.lastScrub = null; if (!playing) draw(T);
+      },
       get playing() { return playing; },
       still(t) { draw(t); },
       get t() { return T; },

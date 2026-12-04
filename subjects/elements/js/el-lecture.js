@@ -1,9 +1,12 @@
-/* Elements — the lecture engine. A lecture is chapters → scenes → beats, drawn live on a blueprint board.
+/* Elements — the lecture engine. A lecture is chapters → scenes → beats, drawn live on a dark board.
    A beat is a sentence of narration (spoken by the browser's voice and shown as a caption), a number (a silent
    pause, in seconds) or [sentence, extra seconds]. A beat lasts as long as its words take to say; if the voice
    runs longer, the staged drawing holds while the ambient motion carries on.
    Scene: { say: [beats], draw(g, S), tex: [[beat, TeX, x%, y%, {size, until, cls}]], ask: {q, a} }.
    S = { t: staged time, w: wall time, b: current beat, B: beat starts, at(k, d, delay) → 0..1, T: scene length }.
+   Formulae rebuild themselves: a formula placed under another at the same x (a derivation) is built from the
+   glyphs of the line above, which fly into place; {id: 'k'} makes a formula replace the earlier one with that id. */
+/*
    EL.lec.def(spec) registers a lecture; EL.lec.mount(host, id) builds its player. */
 (function () {
   const EL = (window.EL = window.EL || {});
@@ -37,19 +40,21 @@
   LEC.length = (id) => (LEC.all[id] ? LEC.all[id].plan.total : 0);
 
   /* ---------- the board: drawing helpers in a 1600 × 900 space ---------- */
-  const COL = (LEC.COL = { bg: '#071630', grid: 'rgba(120,170,255,.07)', grid2: 'rgba(120,170,255,.14)', ink: '#eaf2ff', dim: 'rgba(234,242,255,.55)', blue: '#5aa9ff', cyan: '#7ce7ff', gold: '#ffd27a', pink: '#ff8fb1', green: '#8ff0b4' });
+  const COL = (LEC.COL = { bg: '#000000', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.12)', ink: '#f5f5f7', dim: 'rgba(245,245,247,.5)', blue: '#2997ff', cyan: '#64d2ff', gold: '#ffd60a', pink: '#ff375f', green: '#30d158' });
+  const SANS = '-apple-system, "SF Pro Display", InterVariable, system-ui, sans-serif', MATH = 'KaTeX_Math, "Times New Roman", serif', MAIN = 'KaTeX_Main, "Times New Roman", serif';
   function board(ctx) {
     const g = { ctx, W: 1600, H: 900, C: COL };
-    let glow = null, vign = null;
+    let glow = null, vign = null, dots = null;
     g.clear = () => {
-      ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, 1600, 900);
-      if (!glow) { glow = ctx.createRadialGradient(800, 330, 40, 800, 330, 900); glow.addColorStop(0, 'rgba(40,110,230,.22)'); glow.addColorStop(1, 'rgba(40,110,230,0)');
-        vign = ctx.createRadialGradient(800, 450, 420, 800, 450, 1000); vign.addColorStop(0, 'rgba(0,0,0,0)'); vign.addColorStop(1, 'rgba(0,4,14,.55)'); }
-      ctx.fillStyle = glow; ctx.fillRect(0, 0, 1600, 900);
-      ctx.lineWidth = 1;
-      for (let x = 0; x <= 1600; x += 40) { ctx.strokeStyle = x % 200 ? COL.grid : COL.grid2; ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, 900); ctx.stroke(); }
-      for (let y = 0; y <= 900; y += 40) { ctx.strokeStyle = y % 200 ? COL.grid : COL.grid2; ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(1600, y + 0.5); ctx.stroke(); }
-      ctx.fillStyle = vign; ctx.fillRect(0, 0, 1600, 900);
+      ctx.fillStyle = COL.bg; ctx.fillRect(-200, -200, 2000, 1300);
+      if (!glow) {
+        glow = ctx.createRadialGradient(800, 380, 30, 800, 380, 860); glow.addColorStop(0, 'rgba(20,90,220,.26)'); glow.addColorStop(0.55, 'rgba(10,40,120,.10)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+        vign = ctx.createRadialGradient(800, 450, 380, 800, 450, 980); vign.addColorStop(0, 'rgba(0,0,0,0)'); vign.addColorStop(1, 'rgba(0,0,0,.6)');
+        const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'); x.fillStyle = 'rgba(255,255,255,.075)'; x.beginPath(); x.arc(20, 20, 1.2, 0, 7); x.fill(); dots = ctx.createPattern(c, 'repeat');
+      }
+      ctx.fillStyle = glow; ctx.fillRect(-200, -200, 2000, 1300);
+      ctx.fillStyle = dots; ctx.fillRect(-200, -200, 2000, 1300);
+      ctx.fillStyle = vign; ctx.fillRect(-200, -200, 2000, 1300);
     };
     /* the bright tip of a line still being drawn */
     g.tip = (x, y, col = '#fff') => { ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 26; ctx.fillStyle = '#fff'; ctx.globalAlpha *= 0.95; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 7); ctx.fill(); ctx.globalAlpha *= 0.35; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill(); ctx.restore(); };
@@ -80,7 +85,7 @@
     };
     g.text = (s, x, y, o = {}) => {
       ctx.save(); ctx.fillStyle = o.col || COL.ink; ctx.globalAlpha *= o.a == null ? 1 : EL.clamp(o.a, 0, 1);
-      ctx.font = `${o.italic ? 'italic ' : ''}${o.weight || 400} ${o.size || 34}px ${o.sans ? 'Jost, system-ui, sans-serif' : '"Source Serif 4", Georgia, serif'}`;
+      ctx.font = `${o.italic && o.sans ? 'italic ' : ''}${o.weight || 400} ${o.size || 34}px ${o.sans ? SANS : o.italic ? MATH : MAIN}`;
       ctx.textAlign = o.align || 'center'; ctx.textBaseline = o.base || 'middle'; ctx.fillText(s, x, y); ctx.restore();
     };
     g.rect = (x, y, w, h, col, fill) => { ctx.save(); if (fill) { ctx.fillStyle = fill; ctx.fillRect(x, y, w, h); } if (col) { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.strokeRect(x, y, w, h); } ctx.restore(); };
@@ -116,7 +121,7 @@
     };
     /* text revealed from left to right, as if written */
     g.write = (s, x, y, o = {}, p = 1) => {
-      if (p <= 0) return; ctx.save(); ctx.font = `${o.italic ? 'italic ' : ''}${o.weight || 400} ${o.size || 34}px ${o.sans ? 'Jost, system-ui, sans-serif' : '"Source Serif 4", Georgia, serif'}`;
+      if (p <= 0) return; ctx.save(); ctx.font = `${o.italic && o.sans ? 'italic ' : ''}${o.weight || 400} ${o.size || 34}px ${o.sans ? SANS : o.italic ? MATH : MAIN}`;
       const w = ctx.measureText(s).width, left = (o.align || 'center') === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x, h = (o.size || 34) * 1.6;
       ctx.beginPath(); ctx.rect(left - 20, y - h / 2, (w + 40) * EL.clamp(p, 0, 1), h); ctx.clip(); g.text(s, x, y, o); ctx.restore();
       if (p < 0.995) g.tip(left - 20 + (w + 40) * p, y, o.col || COL.cyan);
@@ -141,21 +146,44 @@
       g.line(A[0], A[1], Cp[0], Cp[1], COL.gold, 2.5, S.at(0, 1, 2.8)); g.line(B[0], B[1], Cp[0], Cp[1], COL.gold, 2.5, S.at(0, 1, 3.1));
       [A, B].forEach((P) => S.at(0, 0.4) > 0 && g.dot(P[0], P[1], 7, COL.gold)); if (S.at(0, 0.4, 3.4) > 0) g.dot(Cp[0], Cp[1], 7, COL.gold);
     });
-    g.write(title, 800, 400, { size: 96, weight: 600, italic: true }, S.at(0, 1.6, 0.6));
-    g.text(sub, 800, 492, { size: 30, sans: true, col: COL.cyan, a: S.at(0, 1, 1.8) });
+    g.write(title, 800, 404, { size: 104, weight: 700, sans: true }, S.at(0, 1.6, 0.6));
+    g.text(sub, 800, 494, { size: 30, sans: true, weight: 500, col: COL.cyan, a: S.at(0, 1, 1.8) });
     if (by) g.text(by, 800, 548, { size: 26, sans: true, col: COL.dim, a: S.at(0, 1, 2.3) });
   };
   function chapterCard(g, s, t, n) {
     const a = t < 2.5 ? 1 : 1 - EL.ease((t - 2.5) / 0.6);
     if (a <= 0) return;
     g.alpha(a, () => {
-      g.ctx.fillStyle = 'rgba(6,19,41,.96)'; g.ctx.fillRect(0, 0, 1600, 900);
-      g.text('Chapter ' + n, 800, 340, { size: 30, sans: true, col: COL.cyan, a: EL.ease(t / 0.6) });
-      g.write(s.title, 800, 430, { size: 76, weight: 600, italic: true }, EL.ease((t - 0.2) / 1.1));
+      g.ctx.fillStyle = 'rgba(0,0,0,.94)'; g.ctx.fillRect(-200, -200, 2000, 1300);
+      g.text('Chapter ' + n, 800, 340, { size: 30, sans: true, weight: 500, col: COL.cyan, a: EL.ease(t / 0.6) });
+      g.write(s.title, 800, 432, { size: 84, weight: 700, sans: true }, EL.ease((t - 0.2) / 1.1));
       const p = EL.ease((t - 0.5) / 1.2), half = 300 * p;
       g.line(800 - half, 520, 800 + half, 520, COL.gold, 3);
       if (p > 0.98) { [500, 1100].forEach((x, k) => g.circle(x, 520, 26, 'rgba(255,210,122,.7)', 2, EL.ease((t - 1.6) / 0.6), k ? Math.PI : 0)); }
     });
+  }
+
+  /* ---------- formulae that rebuild themselves: matching glyphs fly from one formula into the next ---------- */
+  const leaves = (el) => Array.from(el.querySelectorAll('.katex-html span')).filter((n) => !n.children.length && n.textContent.trim());
+  const prepTex = (el) => leaves(el).forEach((n) => { n.style.display = 'inline-block'; });
+  function morph(from, to, supersede) {
+    if (!from || !to || typeof to.animate !== 'function') return false;
+    const A = leaves(from).map((n) => ({ n, r: n.getBoundingClientRect(), t: n.textContent, used: false })), Bn = leaves(to);
+    if (!A.length || !Bn.length) return false;
+    const pairs = Bn.map((n, i) => { let best = null, bd = 9; A.forEach((a, j) => { if (a.used || a.t !== n.textContent) return; const d = Math.abs(j / A.length - i / Bn.length); if (d < bd) { bd = d; best = a; } }); if (best) best.used = true; return best; });
+    if (pairs.filter(Boolean).length < Bn.length * 0.4) { A.forEach((a) => (a.used = false)); return false; }
+    to.classList.add('morph-in');
+    Bn.forEach((n, i) => {
+      const a = pairs[i], r = n.getBoundingClientRect();
+      if (a && r.width) {
+        const dx = a.r.left + a.r.width / 2 - (r.left + r.width / 2), dy = a.r.top + a.r.height / 2 - (r.top + r.height / 2), sc = a.r.height / Math.max(1, r.height);
+        n.animate([{ transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sc.toFixed(3)})` }, { transform: 'none' }], { duration: 1000, delay: Math.min(i, 30) * 14, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'backwards' });
+        if (supersede) a.n.style.visibility = 'hidden';
+      } else n.animate([{ opacity: 0, transform: 'translateY(.25em)' }, { opacity: 1, transform: 'none' }], { duration: 520, delay: 620, easing: 'ease-out', fill: 'backwards' });
+    });
+    to.querySelectorAll('.frac-line, svg, .rule').forEach((n) => n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 520, fill: 'backwards' }));
+    if (supersede) from.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, fill: 'forwards' });
+    return true;
   }
 
   /* ---------- a moving preview of a lecture (the scene marked thumb: true), drawn without its formulae ---------- */
@@ -172,6 +200,17 @@
         const S = { t: Math.min(t, s.T), w: sec, b: 0, B: s.B, D: s.D, T: s.T, at: (k, d = 1, delay = 0) => (k >= s.B.length ? 0 : EL.ease((Math.min(t, s.T) - s.B[k] - delay) / d)), since: (k) => Math.min(t, s.T) - s.B[k] };
         for (let k = 0; k < s.B.length; k++) if (S.t >= s.B[k]) S.b = k;
         g.clear(); try { s.sc.draw(g, S); } catch (e) {}
+      },
+      /* the scene at a fraction f (0..1) of the way from its preview beat to its end */
+      at(f, wallSec) {
+        const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+        if (!W || !H) return;
+        if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+        ctx.setTransform(W / 1600, 0, 0, H / 900, 0, 0);
+        const t0 = s.B[Math.min(b0, s.B.length - 1)], t = t0 + (s.T - 0.6 - t0) * EL.clamp(f, 0, 1);
+        const S = { t, w: wallSec || 0, b: 0, B: s.B, D: s.D, T: s.T, at: (k, d = 1, delay = 0) => (k >= s.B.length ? 0 : EL.ease((t - s.B[k] - delay) / d)), since: (k) => t - s.B[k] };
+        for (let k = 0; k < s.B.length; k++) if (t >= s.B[k]) S.b = k;
+        g.clear(); try { s.sc.draw(g, S); } catch (e) {}
       }
     };
   };
@@ -185,17 +224,17 @@
       <div class="lx" tabindex="-1">
         <div class="lx-stage"><canvas class="lx-cv" aria-label="Lecture board: ${EL.esc(spec.title)}"></canvas><div class="lx-tex" aria-hidden="true"></div>
           <div class="lx-ask" hidden><p class="lx-ask-h">Try it first</p><div class="lx-ask-q"></div><div class="lx-ask-a" hidden></div><div class="lx-ask-b"><button type="button" class="btn ghost lx-reveal">Show the answer</button><button type="button" class="btn primary lx-cont">Continue</button></div></div>
-          <button type="button" class="lx-big" aria-label="Play the lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Play · ${Math.round(P.total / 60)} min</span></button>
-        </div>
-        <p class="lx-cap" aria-live="polite"></p>
-        <div class="lx-bar">
+          <div class="lx-bar lx-ctrl">
           <button type="button" class="lx-play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l10.5-6.5z" fill="currentColor"/><g class="i-pause" fill="currentColor"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></g></svg></button>
           <span class="lx-time">0:00 / ${fmt(P.total)}</span>
           <div class="lx-scrub"><input type="range" min="0" max="${P.total.toFixed(1)}" step="0.1" value="0" aria-label="Position in the lecture"><div class="lx-ticks">${P.chapters.map((c) => `<i style="left:${((c.g0 / P.total) * 100).toFixed(2)}%"></i>`).join('')}</div></div>
           <button type="button" class="lx-voice" aria-pressed="true" title="Narration voice on or off">Voice</button>
           <select class="lx-rate" aria-label="Speed"><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
           <button type="button" class="lx-full" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+          </div>
+          <button type="button" class="lx-big" aria-label="Play the lecture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span>Play · ${Math.round(P.total / 60)} min</span></button>
         </div>
+        <p class="lx-cap" aria-live="polite"></p>
         <ol class="lx-chs">${P.chapters.map((c) => `<li><button type="button" data-g="${c.g0}"><span>${EL.esc(c.title)}</span><small>${fmt(c.g0)}</small></button></li>`).join('')}</ol>
       </div>`;
     const $ = (s) => host.querySelector(s);
@@ -223,7 +262,13 @@
       texEls = (s.sc.tex || []).map(([b, tex, x, y, o = {}]) => {
         const el = document.createElement('div'); el.className = 'lx-t ' + (o.cls || '');
         el.style.left = x + '%'; el.style.top = y + '%'; if (o.size) el.style.fontSize = o.size + 'em'; if (o.align) el.dataset.align = o.align;
-        el.innerHTML = o.html ? tex : EL.tex(tex, true); texL.appendChild(el); return { el, b, until: o.until };
+        el.innerHTML = o.html ? tex : EL.tex(tex, true); texL.appendChild(el); prepTex(el);
+        return { el, b, until: o.until, x, y, o, on: false };
+      });
+      texEls.forEach((x, i) => {
+        if (x.o.id) { for (let j = i - 1; j >= 0; j--) if (texEls[j].o.id === x.o.id) { x.ref = texEls[j]; if (texEls[j].until == null) texEls[j].until = x.b; break; } }
+        else if (!x.o.still) texEls.forEach((y) => { if (y !== x && y.b < x.b && Math.abs(y.x - x.x) <= 2.5 && y.y < x.y && x.y - y.y <= 26 && (!x.ref || y.b > x.ref.b || (y.b === x.ref.b && y.y > x.ref.y))) x.ref = y; });
+        if (x.ref) x.sup = x.ref.until != null && x.ref.until <= x.b;
       });
     }
     function sceneState(s, t) {
@@ -236,20 +281,34 @@
       const r = stage.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
       if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
       stage.style.setProperty('--lxs', (r.width / 1600).toFixed(4));
+      const zoom = (z) => ctx.setTransform((z * w) / 1600, 0, 0, (z * h) / 900, ((800 - 800 * z) * w) / 1600, ((450 - 450 * z) * h) / 900);
       ctx.setTransform(w / 1600, 0, 0, h / 900, 0, 0);
       /* before the first play, the finished title card stands in as the poster */
       const poster = !started && G < 0.05, GG = poster ? Math.min(5.4, P.scenes[0].T - 0.1) : G;
       const k = locate(GG); if (k !== scI) enterScene(k);
       const s = P.scenes[k], t = GG - s.g0, S = sceneState(s, t);
       g.clear();
-      if (k > 0 && !s.chStart && t < 0.6 && Math.abs(G - lastG) < 1.5) {
-        const p = P.scenes[k - 1]; ctx.save(); ctx.globalAlpha = 1 - EL.ease(t / 0.6);
+      /* a slow push-in on every scene, like a camera on a dolly */
+      const z = 1 + 0.03 * EL.clamp(t / s.T, 0, 1);
+      if (k > 0 && !s.chStart && t < 0.6 && Math.abs(GG - lastG) < 1.5) {
+        const p = P.scenes[k - 1]; zoom(1.03); ctx.save(); ctx.globalAlpha = 1 - EL.ease(t / 0.6);
         try { p.sc.draw && p.sc.draw(g, sceneState(p, p.T)); } catch (e) {} ctx.restore();
-        ctx.save(); ctx.globalAlpha = EL.ease(t / 0.6); try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } ctx.restore();
-      } else { try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } }
+        zoom(z); ctx.save(); ctx.globalAlpha = EL.ease(t / 0.6); try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } ctx.restore();
+      } else { zoom(z); try { s.sc.draw && s.sc.draw(g, S); } catch (e) { console.warn(e); } }
+      ctx.setTransform(w / 1600, 0, 0, h / 900, 0, 0);
       if (s.chStart && t < 3.2) chapterCard(g, s, t, s.ch + 1);
+      texL.style.transform = `scale(${z.toFixed(4)})`;
+      const smooth = Math.abs(GG - lastG) < 1.5 && playing;
       lastG = GG;
-      texEls.forEach((x) => { const on = t >= s.B[Math.min(x.b, s.B.length - 1)] && (x.until == null || t < s.B[Math.min(x.until, s.B.length - 1)]); x.el.classList.toggle('on', on); });
+      texEls.forEach((x) => {
+        const on = t >= s.B[Math.min(x.b, s.B.length - 1)] && (x.until == null || t < s.B[Math.min(x.until, s.B.length - 1)]);
+        if (on && !x.on) {
+          const built = smooth && x.ref && morph(x.ref.el, x.el, x.sup);
+          if (!built) { x.el.classList.remove('morph-in'); leaves(x.el).forEach((n) => (n.style.visibility = '')); }
+        }
+        if (!on && x.on && !x.sup) leaves(x.el).forEach((n) => (n.style.visibility = ''));
+        x.on = on; x.el.classList.toggle('on', on);
+      });
       const txt = !poster && t >= s.B[0] ? s.txt[S.b] || '' : '';
       if (cap.textContent !== txt) cap.textContent = txt;
       range.value = G.toFixed(1); timeL.textContent = fmt(G) + ' / ' + fmt(P.total);
@@ -276,7 +335,10 @@
       if (G >= P.total) { pause(); EL.P.w[spec.topic] = Math.round(P.total); EL.save(); opts.onEnd && opts.onEnd(); return; }
       raf = requestAnimationFrame(tick);
     }
-    function play() { if (playing) return; if (G >= P.total - 0.1) seek(0); playing = true; started = true; opts.onPlay && opts.onPlay(); host.querySelector('.lx').classList.add('playing'); big.hidden = true; askEl.hidden = true; last = performance.now(); spokenBeat = -1; raf = requestAnimationFrame(tick); playB.setAttribute('aria-label', 'Pause'); }
+    const lx = host.querySelector('.lx'); let idleT = 0;
+    const wake = () => { lx.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (playing) lx.classList.add('idle'); }, 2600); };
+    stage.addEventListener('pointermove', wake); stage.addEventListener('pointerdown', wake); lx.addEventListener('focusin', wake);
+    function play() { if (playing) return; if (G >= P.total - 0.1) seek(0); playing = true; started = true; wake(); opts.onPlay && opts.onPlay(); host.querySelector('.lx').classList.add('playing'); big.hidden = true; askEl.hidden = true; last = performance.now(); spokenBeat = -1; raf = requestAnimationFrame(tick); playB.setAttribute('aria-label', 'Pause'); }
     function pause() { if (playing && opts.onPause) opts.onPause(); playing = false; cancelAnimationFrame(raf); hush(); host.querySelector('.lx').classList.remove('playing'); playB.setAttribute('aria-label', 'Play'); EL.save(); }
     function seek(x) { G = EL.clamp(x, 0, P.total); spokenBeat = -1; held = 0; hush(); askEl.hidden = true; render(); }
     function showAsk(a) {
@@ -288,7 +350,7 @@
     askEl.querySelector('.lx-cont').onclick = () => { askEl.hidden = true; G += 0.1; play(); };
     playB.onclick = () => (playing ? pause() : play());
     big.onclick = play;
-    range.oninput = () => { seek(parseFloat(range.value)); };
+    range.oninput = () => { big.hidden = true; seek(parseFloat(range.value)); };
     host.querySelector('.lx-voice').onclick = (e) => { voice = !voice; e.currentTarget.setAttribute('aria-pressed', voice); if (!voice) hush(); else spokenBeat = -1; };
     if (!synth) { const vb = host.querySelector('.lx-voice'); vb.disabled = true; vb.title = 'This browser has no speech voice; follow the captions.'; voice = false; }
     host.querySelector('.lx-rate').onchange = (e) => { rate = parseFloat(e.target.value); spokenBeat = -1; };

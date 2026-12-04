@@ -40,6 +40,7 @@ Keep chemistry and biology terms in English.
 ### Mathematics
 - Keep the original hub page format (track cards). No "Made by" credit.
 - Elements (subjects/elements) replaces Fresh Mathematics on the hub. It is blue and has its own opening film and motion; the old plain-format rule no longer applies to it.
+- Elements is styled like an Apple product page (the owner's choice): black with light grey reading sections, SF Pro on Apple devices and bundled Inter elsewhere, a scroll-driven story on the home page, sticky local navigation, bento tiles.
 - Elements follows Cambridge IGCSE 0580 (Book I) and Pearson Edexcel 9MA0 and 9FM0 (Books II and III). Lectures are about 17 minutes, drawn live (js/lectures/<topic>.js, listed in LECTURES in js/el-app.js) and voiced by the browser, so they need no audio files.
 
 ### Biology
