@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../../gis-points.css?v=6">
   <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-  <link rel="stylesheet" href="study.css?v=2">
+  <link rel="stylesheet" href="study.css?v=3">
   <script defer src="../../gis-points.js?v=9"></script>
+  <script defer src="coursework.js"></script>
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -39,6 +40,24 @@
       <div><p class="pe-kicker">Assessment</p><p><strong>25 marks per activity</strong> · 100 marks in total</p></div>
     </div>
 
+    <section class="pe-panel pe-planner" aria-labelledby="planner-title">
+      <h2 id="planner-title">Plan your four activities</h2>
+      <p>Use the 2025–2028 activity list to check your combination. Confirm your choices and assessment criteria with your teacher.</p>
+      <noscript><p>Enable JavaScript for the planner. You can still use the advice and official resources below.</p></noscript>
+      <form id="coursework-plan" hidden>
+        <div id="activity-slots" class="pe-activity-grid"></div>
+        <p id="activity-status" class="pe-bank-status" role="status"></p>
+        <fieldset class="pe-evidence">
+          <legend>Evidence readiness</legend>
+          <label><input type="checkbox" name="approved"> My teacher confirmed the activities and assessment arrangements.</label>
+          <label><input type="checkbox" name="criteria"> I reviewed the criteria for each activity.</label>
+          <label><input type="checkbox" name="dates"> I know when and where each performance will be assessed.</label>
+          <label><input type="checkbox" name="evidence"> I understand the school’s instructions for recording and submitting evidence.</label>
+        </fieldset>
+        <p id="evidence-status" class="pe-bank-status" role="status"></p>
+        <p id="plan-storage">Your plan is saved in this browser.</p>
+      </form>
+    </section>
     <div class="pe-written-grid">
       <article class="pe-panel pe-written-card">
         <h2>Choose your activities</h2>

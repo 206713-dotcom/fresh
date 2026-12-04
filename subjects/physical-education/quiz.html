@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../../gis-points.css?v=6">
   <link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
-  <link rel="stylesheet" href="study.css?v=2">
+  <link rel="stylesheet" href="study.css?v=3">
   <script defer src="../../gis-points.js?v=9"></script>
-  <script defer src="study.js?v=2"></script>
+  <script defer type="module" src="study.js"></script>
 </head>
 <body class="pe">
   <a class="skip" href="#main">Skip to content</a>
@@ -37,8 +37,14 @@
     </header>
     <section id="practice" class="pe-panel pe-practice" aria-labelledby="practice-title">
       <h2 id="practice-title">Knowledge check</h2>
-      <p>Choose one answer for each of the 12 questions, then check your score and read the explanations.</p>
+      <p>Build a practice set from 3,000 generated questions, with scenario variants and explanations for every answer.</p>
       <noscript><p>Enable JavaScript for the scored quiz, or use the <a href="learn.html">theory lessons</a> and <a href="written.html">written questions</a>.</p></noscript>
+      <form id="quiz-setup" class="pe-controls" hidden>
+        <label>Lesson <select id="quiz-topic"><option value="all">All lessons</option></select></label>
+        <label>Questions per set <select id="quiz-size"><option value="10">10</option><option value="20">20</option><option value="30">30</option></select></label>
+        <button class="pe-button" type="submit">Start new set</button>
+      </form>
+      <p id="quiz-set" class="pe-bank-status" role="status"></p>
       <form id="pe-quiz" hidden>
         <div id="quiz-questions" class="pe-questions"></div>
         <div class="pe-actions">
