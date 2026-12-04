@@ -1612,7 +1612,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     const kids = [...art.children], secs = kids.filter((k) => k.matches('section.nsec'));
     const title = (s) => ((s.querySelector('h3') || {}).textContent || '').trim();
     const extra = /^(key terms|equation sheet|how to attack|close the notes)/i;
-    const S = secs.filter((s) => !extra.test(title(s))), m = S.length;
+    const S = secs.filter((s) => !extra.test(title(s)) && !s.dataset.cam), m = S.length;   /* sections added for the Cambridge syllabus do not move the Feynman pieces */
     const eqSheet = secs.find((s) => /^equation sheet/i.test(title(s))), howTo = secs.find((s) => /^how to attack/i.test(title(s)));
     const big = kids.find((k) => k.matches('p.nbig'));
     const withEq = S.slice(1).find((s) => s.querySelector('.tex'));
@@ -3303,7 +3303,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     return first.concat(rest);
   }
   const STARTS = {
-    physics: [['Not sure', 0], ['Key Stage 3 (ages 11–14)', 'ks3'], ['GCSE (ages 14–16)', 'gcse'], ['A-Level (ages 16–18)', 'alevel'], ['At university', 'y1']],
+    physics: [['Not sure', 0], ['Key Stage 3 (ages 11–14)', 'ks3'], ['Cambridge IGCSE (ages 14–16)', 'gcse'], ['Cambridge AS & A Level (ages 16–18)', 'alevel'], ['At university', 'y1']],
     maths: [['Not sure', 0], ['GCSE maths (ages 14–16)', 'mf'], ['A-Level maths (ages 16–18)', 'ma'], ['Further maths', 'mfm'], ['At university', 'm1']]
   };
   let S = null;   // the check in progress

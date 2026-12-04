@@ -1,0 +1,9 @@
+/* Twistor — Cambridge edition: syllabus references, syllabus topics on the stage pages, beyond-syllabus notes. */
+.camref { display: inline-block; margin-left: 10px; padding: 3px 10px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--lane, #58C4DD) 55%, transparent); color: var(--lane, #58C4DD); font-size: 12.5px; font-weight: 600; letter-spacing: .02em; font-variant-numeric: tabular-nums; vertical-align: 1px; white-space: nowrap; }
+.camref-s { margin-left: 6px; font-size: 12px; font-weight: 500; opacity: .62; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.camlvl { margin: 22px 2px 8px; font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--t-soft, var(--ink)); }
+.groups > .camlvl:first-of-type { margin-top: 6px; }
+.sg-ic .camn { font-size: 15px; font-weight: 700; color: var(--lane); font-variant-numeric: tabular-nums; }
+.nbeyond { align-self: center; margin-left: 2px; padding: 2px 9px; border-radius: 999px; background: rgba(240, 172, 95, .14); color: #F0AC5F; font-size: 12px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+html[data-theme="light"] .nbeyond { background: rgba(199, 141, 70, .14); color: #8a5a1c; }
+.nsec.nbeyond-s > :not(h3) { opacity: .86; }

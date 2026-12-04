@@ -62,7 +62,7 @@
       { say: 'If the speed changes, use the average speed.', tex: R`\bar v = \frac{\text{total distance}}{\text{total time}}`, why: 'When the line curves, its steepness differs from place to place. Total ÷ total gives one constant speed that would cover the same distance in the same time.' }
     ],
     result: R`v = \frac{d}{t} = \text{gradient of the } d\text{–}t \text{ graph}`,
-    assumptions: ['Speed is a scalar: direction is ignored. Velocity (GCSE) adds direction, and its graph can slope downwards.', 'A curved d–t graph means the speed is changing; the slope of the tangent at a point is the instantaneous speed. This is the seed of calculus (v = dd/dt).', 'Real cars accelerate from rest, so perfectly constant speed from t = 0 is an idealisation.']
+    assumptions: ['Speed is a scalar: direction is ignored. Velocity (IGCSE) adds direction, and its graph can slope downwards.', 'A curved d–t graph means the speed is changing; the slope of the tangent at a point is the instantaneous speed. This is the seed of calculus (v = dd/dt).', 'Real cars accelerate from rest, so perfectly constant speed from t = 0 is an idealisation.']
   });
 
   WL.topic({
