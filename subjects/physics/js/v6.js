@@ -2268,7 +2268,8 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     const hook = g && g.h ? sents(g.h) : sents(n.idea || n.summary);
     const ch1 = [titleScene(n, st.name || '')];
     if (V && V.hook) ch1.push(...V.hook); else ch1.push(...textScenes('The question', 'Where this begins', hook.concat(fy && fy[0] ? sents(fy[0]) : [])));
-    if (steps.length) ch1.push(...listScenes('The plan', 'By the end of this lecture you will be able to explain', steps.map(([h]) => strip(h)), { intro: 'Here is the plan for this lecture.' }));
+    const planL = V ? V.plan || V.chapters.map(([name]) => name).filter((n) => !/exam/i.test(n)) : steps.map(([h]) => strip(h));
+    if (planL.length && !(V && V.plan === false)) ch1.push(...listScenes('The plan', 'By the end of this lecture you will be able to explain', planL, { intro: 'Here is the plan for this lecture.' }));
     chapters.push(['The question', ch1]);
     /* 2. the experiment */
     const demo = V && V.demo === false ? null : demoScene(n) || filmScene(id); if (demo) chapters.push(['See it happen', [demo]]);

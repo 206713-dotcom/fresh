@@ -18,14 +18,10 @@
   const SANS = '"IBM Plex Sans", system-ui, sans-serif';
   const C = () => WL.C;
 
-  /* ---------- which file holds a topic's visual lecture ---------- */
-  VZ.files = new Set(['ig1']);          /* bundles that exist; grows as they are written */
+  /* ---------- which topics have a visual lecture: js/viz/<topic id>.js ---------- */
+  VZ.files = new Set(['gcse-suvat', 'gcse-measurement', 'gcse-mass-weight', 'gcse-forces', 'gcse-moments', 'gcse-newton', 'gcse-energy', 'gcse-work-power', 'gcse-resources', 'gcse-pressure']);
   VZ.V = '1';
-  const bundleOf = (id) => {
-    const cam = WL.cam, u = cam && cam.unitOf[id]; if (!u) return null;
-    const f = (id.startsWith('gcse-') ? 'ig' : id.startsWith('al-') ? 'al' : '') + u;
-    return VZ.files.has(f) ? f : null;
-  };
+  const bundleOf = (id) => (VZ.files.has(id) ? id : null);
   const loading = {};
   WL.vizLoad = (id) => {
     if (WL.viz[id]) return Promise.resolve(WL.viz[id]);
@@ -36,6 +32,8 @@
   WL.vizHas = (id) => !!bundleOf(id);
 
   /* ---------- timing ---------- */
+  /* physical time that runs in real time from the start of each beat: plan [[beat, from, to], ...] */
+  VZ.clock = (S, plan, rate = 1) => { let t = plan[0][1]; plan.forEach(([k, a, b]) => { if (k < S.B.length && S.t >= S.B[k]) t = a + clamp(S.since(k) * rate, 0, b - a); }); return t; };
   /* linear progress from the start of beat k to the start of beat k2 (or the end of the scene) */
   VZ.span = (S, k, k2) => { if (k >= S.B.length) return 0; const t0 = S.B[k], t1 = k2 == null ? (k + 1 < S.B.length ? S.B[k + 1] : S.T) : k2 >= S.B.length ? S.T : S.B[k2]; return clamp((S.t - t0) / Math.max(0.01, t1 - t0)); };
   /* a value that is on from beat k0 until beat k1 starts, easing in and out */
@@ -143,6 +141,8 @@
       r.line(G.X(xa), G.Y(f(x) + m * (xa - x)), G.X(xb), G.Y(f(x) + m * (xb - x)), { c: d.c || c.green, w: 2.5, a });
       return m;
     };
+    /* data points as crosses, the first n of them (n can be fractional while they appear) */
+    G.pts = (P, d = {}) => { const n = d.n == null ? P.length : d.n; P.forEach(([x, y], i) => { const q = clamp(n - i); if (q > 0) VZ.cross(r, G.X(x), G.Y(y), { c: d.c, a: q * (d.a == null ? 1 : d.a), s: d.s }); }); };
     G.text = (str, x, y, d = {}) => r.txt(str, G.X(x) + (d.dx || 0), G.Y(y) + (d.dy || 0), { size: d.size || 15, sans: true, c: d.c || c.ink, align: d.align || 'left', a: d.a });
     return G;
   };
@@ -184,6 +184,49 @@
       for (let k = 0; k < 2; k++) { const an = rot + (k * Math.PI) / 2; r.line(wx - Math.cos(an) * w * 0.8, y - w - Math.sin(an) * w * 0.8, wx + Math.cos(an) * w * 0.8, y - w + Math.sin(an) * w * 0.8, { c: c.greyB, w: 1.2, a }); }
     });
     if (o.trail) r.line(x0 - o.trail, y - H * 0.6, x0 - 6, y - H * 0.6, { c: col, w: 2, a: a * 0.35, dash: [6, 7] });
+  };
+  /* a labelled block (a mass, a trolley body, a box) */
+  VZ.block = (r, x, y, w, h, label, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a; if (a <= 0) return;
+    r.rr(x, y, w, h, o.rad == null ? 6 : o.rad, { c: o.c || c.blueD, w: 2, fill: o.fill || o.c || c.blueE, fa: o.fa == null ? 0.55 : o.fa, a });
+    if (label) r.txt(label, x + w / 2, y + h / 2 + 1, { size: o.size || 16, sans: true, align: 'center', c: o.lc || c.ink, a });
+  };
+  /* a trolley: a block on two wheels, its front at x, wheels on the line y */
+  VZ.trolley = (r, x, y, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a, w = o.w || 90, h = o.h || 34, wr = 8; if (a <= 0) return;
+    VZ.block(r, x - w, y - h - 2 * wr + 2, w, h, o.label || '', { a, c: o.c || c.blueD, fill: o.fill, size: o.size || 15 });
+    const rot = (o.dist || 0) / wr;
+    [x - w * 0.78, x - w * 0.22].forEach((wx) => { r.circle(wx, y - wr, wr, { c: c.greyB, w: 2, fill: '#1b2230', fa: 1, a }); r.line(wx, y - wr, wx + Math.cos(rot) * wr * 0.8, y - wr + Math.sin(rot) * wr * 0.8, { c: c.greyB, w: 1.4, a }); });
+  };
+  /* vertical bars from a baseline y: items [[label, value, colour]], scaled so that o.max fills o.h px */
+  VZ.bars = (r, x, y, items, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a, bw = o.bw || 46, gap = o.gap || 26, H = o.h || 160, max = o.max || Math.max(...items.map((i) => Math.abs(i[1])), 1e-9); if (a <= 0) return;
+    r.line(x - 10, y, x + items.length * (bw + gap) - gap + 10, y, { c: c.dim, w: 1.6, a });
+    items.forEach(([L, v, col], i) => {
+      const X = x + i * (bw + gap), h = (Math.max(0, v) / max) * H;
+      if (h > 0.5) r.rect(X, y - h, bw, h, { c: col || c.blue, w: 1.5, fill: col || c.blue, fa: 0.55, a });
+      r.txt(L, X + bw / 2, y + 16, { size: o.ls || 13, sans: true, align: 'center', c: c.greyB, a });
+      if (o.values !== false) r.txt(o.fmt ? o.fmt(v) : String(+v.toFixed(o.dp == null ? 0 : o.dp)), X + bw / 2, y - h - 12, { size: 14, sans: true, align: 'center', c: col || c.ink, a });
+    });
+  };
+  /* a beam from x1 to x2 at height y on a triangular pivot at px; tilt in radians about the pivot */
+  VZ.beam = (r, x1, x2, y, px, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a, t = o.tilt || 0; if (a <= 0) return;
+    const P = (x) => [px + (x - px) * Math.cos(t), y + (x - px) * Math.sin(t)];
+    const [ax, ay] = P(x1), [bx, by] = P(x2), nx = -Math.sin(t) * 6, ny = Math.cos(t) * 6;
+    r.poly([[ax - nx, ay - ny], [bx - nx, by - ny], [bx + nx, by + ny], [ax + nx, ay + ny]], { fill: c.goldE, fa: 0.6, c: c.gold, w: 1.6, close: true, a });
+    r.poly([[px, y + 6], [px - 16, y + 34], [px + 16, y + 34]], { fill: c.greyD, fa: 1, c: c.greyB, w: 1.6, close: true, a });
+    r.line(px - 40, y + 34, px + 40, y + 34, { c: c.dim, w: 2, a });
+    return P;
+  };
+  /* a data point drawn as a cross (×), as on an exam graph */
+  VZ.cross = (r, x, y, o = {}) => { const s = o.s || 5, a = o.a == null ? 1 : o.a; if (a <= 0) return; r.line(x - s, y - s, x + s, y + s, { c: o.c || C().ink, w: 2, a }); r.line(x - s, y + s, x + s, y - s, { c: o.c || C().ink, w: 2, a }); };
+  /* a container of liquid: walls from (x, y) down h px, liquid filled to `level` px */
+  VZ.tank = (r, x, y, w, h, level, o = {}) => {
+    const c = C(), a = o.a == null ? 1 : o.a; if (a <= 0) return;
+    r.rect(x, y + h - level, w, level, { fill: o.col || c.blueE, fa: o.fa == null ? 0.55 : o.fa, stroke: false, a });
+    r.line(x, y + h - level, x + w, y + h - level, { c: o.col || c.blue, w: 1.6, a });
+    r.poly([[x, y], [x, y + h], [x + w, y + h], [x + w, y]], { c: c.greyB, w: 2.4, a });
   };
   VZ.ball = (r, x, y, rad, o = {}) => { const c = C(); r.circle(x, y, rad, { c: o.c || c.yellow, fill: o.c || c.yellow, fa: o.fa == null ? 0.9 : o.fa, w: 2, a: o.a }); if (o.glow) r.glow(x, y, rad * 2.4, o.c || c.yellow, 0.3 * (o.a == null ? 1 : o.a)); };
   /* a force arrow from (x, y) of length len px in direction (dx, dy), with a label */

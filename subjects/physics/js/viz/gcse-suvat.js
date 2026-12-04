@@ -1,10 +1,9 @@
-/* Twistor visual lectures — Cambridge IGCSE 0625 topic 1: Motion, forces and energy. See js/tw-viz.js. */
+/* Twistor visual lecture — Cambridge IGCSE 0625 1.2 Motion. See js/tw-viz.js. */
 (function () {
   const WL = window.WL, V = WL.vz, { clamp, lerp, ease } = V;
   const C = () => WL.C;
   const f1 = (x) => V.fmt(x, 1), f0 = (x) => V.fmt(x, 0);
 
-  /* ================================================================ 1.2 Motion */
   /* journey A: wait 2 s, 8 m/s for 4 s, 16 m/s for 2 s, stop. Distance is piecewise linear. */
   const A_PTS = [[0, 0], [2, 0], [6, 32], [8, 64], [10, 64]];
   const pw = (P) => (t) => { t = clamp(t, P[0][0], P[P.length - 1][0]); for (let i = 1; i < P.length; i++) if (t <= P[i][0]) { const [x0, y0] = P[i - 1], [x1, y1] = P[i]; return y0 + ((y1 - y0) * (t - x0)) / (x1 - x0); } return P[P.length - 1][1]; };
@@ -12,7 +11,7 @@
   /* journey B: speed up at 2 m/s² for 5 s, cruise at 10 m/s for 2 s, brake at 2.5 m/s² for 4 s: 25 + 20 + 20 = 65 m */
   const JB = V.journey([[5, 2], [2, 0], [4, -2.5]]);
   /* physical time that runs in real time from the start of each beat: [[beat, from, to], ...] */
-  const clock = (S, plan, rate = 1) => { let t = plan[0][1]; plan.forEach(([k, a, b]) => { if (k < S.B.length && S.t >= S.B[k]) t = a + clamp(S.since(k) * rate, 0, b - a); }); return t; };
+  const clock = V.clock;
   /* the road with the car on it, the car's front at distance s */
   const scene = (r, s, o = {}) => { const X = V.road(r, o.x0 || 110, o.x1 || 860, o.y || 142, { len: o.len || 70, step: o.step || 10, lstep: o.lstep || 10, a: o.a }); V.car(r, X(s), o.y || 142, { dist: s, a: o.a, s: 0.85, c: o.c }); return X; };
   const GA = (r) => V.graph(r, { x: 100, y: 440, w: 520, h: 225, xr: [0, 10], yr: [0, 70], xt: 1, yt: 10, xl: 'time / s', yl: 'distance / m' });
