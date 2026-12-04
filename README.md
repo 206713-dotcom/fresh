@@ -12,7 +12,7 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | --- | --- | --- |
 | Junyi Chai | Founder | [Fresh](https://gisfresh.me/) (homepage, About, GIS Points, Privacy) · [Fresh Beyond](https://gisfresh.me/beyond/) · [Since 1958](https://gisfresh.me/since-1958/) |
 | Lucas | Executive Director · English Literature and English Language Lead · History Co-Lead | [Literature Study Desk](https://gisfresh.me/english-study-desk/) · [English Language Studio](https://gisfresh.me/subjects/english-language.html) · [Fresh History](https://gisfresh.me/subjects/history.html) |
-| Jeremy Tan | Chief Technology Officer · EcBiz Lead · History Co-Lead | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) · [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) · [Fresh History](https://gisfresh.me/subjects/history.html) |
+| Jeremy Tan | Chief Technology Officer · EcBiz Lead · History Co-Lead | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) · [Fresh History](https://gisfresh.me/subjects/history.html) |
 | Semin Cheon | Lead Developer & Co-Executive Director · Chemistry Lead | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) · [Since 1958](https://gisfresh.me/since-1958/) |
 | Jayden Tan | AI Management Head · Business Lead | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) |
 | Ian Lee | Physics Lead | [Twistor Physics](https://gisfresh.me/subjects/physics.html) · [Since 1958](https://gisfresh.me/since-1958/) |
