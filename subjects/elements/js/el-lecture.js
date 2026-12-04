@@ -324,6 +324,8 @@
       if (beatKey !== spokenBeat && t >= s.B[b]) { spokenBeat = beatKey; held = 0; say(s.txt[b]); }
       const end = b + 1 < s.B.length ? s.B[b + 1] : s.T;
       const wouldCross = t + dt * rate >= end - 0.02;
+      /* a voice that never starts (blocked, or no voices installed) must not stall the lecture */
+      if (speaking && synth && !synth.speaking && !synth.pending && held > 0.8) speaking = false;
       if (voice && speaking && wouldCross && held < 9) { held += dt; }
       else {
         /* the end of a scene with a question: stop and ask */
