@@ -298,10 +298,22 @@
   /* a worked answer in TeX → what a student would type (only for the demo) */
   EL.texToTyped = (t) => String(t).replace(/\\dfrac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)').replace(/\^\{([^}]*)\}/g, '^$1').replace(/\\[a-z]+/gi, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
 
+  /* phones and portrait screens: the picture sits in its own band under the hero (css .cp padding), clear of the text.
+     EXT is each picture's half-width, half-height and centre offset per unit of fit, in half-screen-heights (measured). */
+  const EXT = { ig: [0.555, 0.583, 0.028, 0.052], ma: [0.668, 0.412, 0, 0.024], fm: [0.54, 0.398, -0.043, 0.009], home: [0.555, 0.384, 0, 0] };
+  function band(hero, shape) {
+    const W = innerWidth, H = innerHeight, sy = scrollY, r = hero.getBoundingClientRect();
+    const top = Math.max(...[...hero.children].map((c) => c.getBoundingClientRect().bottom)) + sy + 12, bot = r.bottom + sy - 20, bh = Math.max(60, bot - top);
+    const [ex, ey, dx, dy] = EXT[shape] || EXT.home, fit = Math.min((0.46 * bh) / ((ey * H) / 2), (0.44 * (W - 40)) / ((ex * H) / 2));
+    return { off: [(-dx * fit * H) / W, 1 - (top + bot) / H - dy * fit], fit, alpha: 0.9 };
+  }
+
   /* ---------- a course: units in order, lessons in order ---------- */
   function bookPage(view, b) {
     const B = book(b); if (!B) return home(view);
-    const c = counts(b), list = EL.ofBook(b), n = nextIn(b);
+    const list = EL.ofBook(b), n = nextIn(b);
+    let c = counts(b); /* a course the student hasn't chosen counts all its lessons, not none */
+    if (!c.n) c = { n: list.length, qed: list.filter((t) => EL.state(t.id) === 'qed').length, begun: list.filter((t) => EL.state(t.id) !== 'new').length };
     view.innerHTML = `
       <header class="cp" id="cp">
         <p class="cp-k">${esc(B.board)}</p>
@@ -338,7 +350,7 @@
     tocB.forEach((bt) => (bt.onclick = () => $('#u-' + bt.dataset.ch).scrollIntoView({ behavior: EL.reduced() ? 'auto' : 'smooth', block: 'start' })));
     /* the unit being read is marked in the list of units */
     watchIn($$('.unit', view), (es) => es.forEach((e) => { if (e.isIntersecting) tocB.forEach((bt) => bt.classList.toggle('on', 'u-' + bt.dataset.ch === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
-    const look = wide() ? { off: [0.72, 0.24], fit: b === 'ig' ? 0.4 : 0.44, alpha: 0.9 } : { off: [0.5, 0.56], fit: b === 'ig' ? 0.5 : 0.62, alpha: 0.42 };
+    const look = wide() ? { off: [0.72, 0.24], fit: b === 'ig' ? 0.4 : 0.44, alpha: 0.9 } : band($('#cp', view), SHAPE[b]);
     stageTo(SHAPE[b], look);
     fadeOut(SHAPE[b], look, $('#cp', view));
   }
@@ -378,7 +390,7 @@
       <nav class="pn" aria-label="Neighbouring lessons"><div class="pn-in">${prev ? `<a href="#t/${prev.id}" class="pn-p"><small>Previous · ${EL.num(prev.id)}</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#t/${next.id}" class="pn-n"><small>Next · ${EL.num(next.id)}</small><span>${esc(next.title)}</span></a>` : '<span></span>'}</div></nav>`;
     const pane = $('#pane'), tog = $('.side-tog', view);
     tog.onclick = () => { const o = $('#side').classList.toggle('open'); tog.setAttribute('aria-expanded', o); };
-    const look = wide() ? { off: [0.68, 0.34], fit: t.b === 'ig' ? 0.36 : 0.5, alpha: 0.6 } : { off: [0.56, 0.6], fit: t.b === 'ig' ? 0.4 : 0.5, alpha: 0.3 };
+    const look = wide() ? { off: [0.68, 0.34], fit: t.b === 'ig' ? 0.36 : 0.5, alpha: 0.6 } : { off: [0.5, 0.58], fit: t.b === 'ig' ? 0.56 : 0.66, alpha: 0.06 };
     stageTo(SHAPE[t.b], look);
     fadeOut(SHAPE[t.b], look, $('#lp', view));
     const nextStep = (label, href) => `<p class="nextstep"><a class="pill" href="${href}">${label}</a></p>`;
