@@ -20,7 +20,7 @@
 
   /* ---------- which topics have a visual lecture: js/viz/<topic id>.js ---------- */
   VZ.files = new Set(['gcse-suvat', 'gcse-measurement', 'gcse-mass-weight', 'gcse-forces', 'gcse-moments', 'gcse-newton', 'gcse-energy', 'gcse-work-power', 'gcse-resources', 'gcse-pressure', 'gcse-particles', 'gcse-expansion', 'gcse-shc', 'gcse-heat-transfer', 'gcse-waves', 'gcse-reflection-refraction', 'gcse-lenses', 'gcse-em-spectrum', 'gcse-sound', 'gcse-magnets', 'gcse-static', 'gcse-current-pd', 'gcse-circuits', 'gcse-power-cost', 'gcse-series-parallel', 'gcse-safety', 'gcse-induction', 'gcse-electromagnets', 'gcse-magnetism', 'gcse-motor', 'gcse-transformer', 'gcse-atom', 'gcse-radiation', 'gcse-radioactivity', 'gcse-earth-moon', 'gcse-solar-system', 'gcse-stars', 'gcse-orbits', 'al-units', 'al-kinematics', 'al-projectile', 'al-dynamics', 'al-momentum', 'al-equilibrium', 'al-fluids', 'al-energy', 'al-materials', 'al-waves', 'al-doppler', 'al-polarisation', 'al-stationary', 'al-interference', 'al-current', 'al-resistivity', 'al-dc-circuits', 'al-potential-divider', 'al-particles', 'al-circular', 'al-gravfields', 'al-temperature', 'al-ideal-gas', 'al-thermodynamics', 'al-shm', 'al-damping', 'al-efields', 'al-capacitors', 'al-bfields', 'al-induction', 'al-ac', 'al-photons', 'al-photoelectric', 'al-spectra', 'al-nuclear', 'al-decay', 'al-medical', 'al-astro', 'al-cosmology']);
-  VZ.V = '1';
+  VZ.V = '2';
   const bundleOf = (id) => (VZ.files.has(id) ? id : null);
   const loading = {};
   WL.vizLoad = (id) => {

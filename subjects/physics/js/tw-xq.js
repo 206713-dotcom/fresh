@@ -6,13 +6,13 @@
    Question: { d: 1–3 (Easy, Medium, Hard), t: 'mcq' | 'sq' | 'p', q: stem, f: SVG figure,
                mcq: o: [four options], k: the right one (0–3), w: why it is right and the others are not,
                sq/p: p: [{ q, m: marks, n: [numbers] (a typed answer), u: unit, sf / dp, a: answer, ms: [scheme points], w: why }] }
-   Answers and self-marking stay in this browser (localStorage 'tw-xq'). */
+   Answers and self-marking stay in this browser (localStorage 'tw-xq-2'; '-2' since the options were reordered so that the keys spread evenly over A–D). */
 (function () {
   const WL = (window.WL = window.WL || {});
   const XQ = (WL.xq = WL.xq || {});
   WL.xqBank = WL.xqBank || {};
   WL.xqDef = (id, list) => { WL.xqBank[id] = list; };
-  XQ.V = '1';
+  XQ.V = '2';
   XQ.count = (id) => { const c = (WL.xqIdx || {})[id]; return c ? c[0] + c[1] + c[2] : 0; };
   const H = () => (WL.app && WL.app.h) || {};
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,7 +26,7 @@
   XQ.load = load;
 
   /* ---------- what is saved ---------- */
-  const KEY = 'tw-xq';
+  const KEY = 'tw-xq-2';
   const all = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
   const save = (A) => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch (e) {} };
   const recOf = (id, k) => ((all()[id] || {})[k]) || {};
