@@ -100,7 +100,7 @@
   function loadQuestions() {
     if (!qbank) {
       qbank = (async () => {
-        for (const file of ['study.js?v=20261106-credit-points', 'practice-2027.js?v=study-improvements', 'exam-practice.js?v=1', 'structured-practice.js?v=1']) {
+        for (const file of ['study.js?v=20261106-credit-points', 'practice-2027.js?v=study-improvements', 'exam-practice.js?v=calculation-marking-1', 'structured-practice.js?v=1']) {
           await loadQuestionScript(file);
         }
         questions.push(...examPracticeQuestions);
