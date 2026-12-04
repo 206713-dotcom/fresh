@@ -187,14 +187,15 @@
   function practiceHTML(id, n) {
     const P = (NOTES[id] || {}).probs || [], X = extras(id), A = pAns(id);
     const core = P.map((q, i) => [i, q]).filter(([, q]) => !isExamQ(q)), ex = examItems(id), M = ex.reduce((a, x) => a + x.marks, 0);
-    let mode = 'core'; try { mode = localStorage.getItem('wl-pm') === 'exam' ? 'exam' : 'core'; } catch (e) {}
-    if (!core.length && !X.length) mode = 'exam';
+    const NX = WL.xq ? WL.xq.count(id) : 0;   /* Cambridge exam-style questions (js/tw-xq.js) */
+    let mode = 'core'; try { const m = localStorage.getItem('wl-pm'); mode = m === 'exam' ? 'exam' : m === 'xq' && NX ? 'xq' : 'core'; } catch (e) {}
+    if (!core.length && !X.length) mode = NX ? 'xq' : 'exam';
     let h = '<div class="practice">' + (WL.mistakes ? WL.mistakes.topicLine(id) : '');
     if (P.length || X.length) {
       const nCore = core.length + X.length, nW = X.length + core.filter(([, q]) => WL.grade.kind(q) === 'written').length;
       h += `<div class="pmode" role="tablist" aria-label="Kind of practice">
           <button type="button" role="tab" data-pm="core" aria-selected="${mode === 'core'}"><b>Topic questions</b><small>${nCore}</small></button>
-          <button type="button" role="tab" data-pm="exam" aria-selected="${mode === 'exam'}"><b>Exam paper</b><small>${ex.length} questions · ${M} marks</small></button></div>
+          <button type="button" role="tab" data-pm="exam" aria-selected="${mode === 'exam'}"><b>Exam paper</b><small>${ex.length} questions · ${M} marks</small></button>${NX ? `<button type="button" role="tab" data-pm="xq" aria-selected="${mode === 'xq'}"><b>Past-paper style</b><small>${NX} Cambridge-style questions</small></button>` : ''}</div>
         <div class="ppanel" data-pp="core"${mode === 'core' ? '' : ' hidden'}>
         <div class="qz-bar"><div class="qz-chips" role="group" aria-label="Difficulty"></div><p class="pscore" id="pscore">${scoreLine(id)}</p></div>
         <nav class="qz-nav" aria-label="Questions"></nav>`;
@@ -208,9 +209,11 @@
       const QC = WL.qgen ? WL.qgen.count(id) : { plain: 0, exam: 0 };
       if (QC.plain) h += `<section class="endless" data-endless><div class="endless-h"><div><h3 class="plevel">Endless practice</h3><p class="sec-sub">${QC.plain} kinds of question with new numbers every time, each with its worked solution.</p></div><button type="button" class="btn" data-endless-new>New question</button></div><div class="endless-q" id="endless-q"></div><p class="endless-tally" id="endless-tally">${tallyLine(A.endless)}</p></section>`;
       h += `${moreHTML(id)}${quizHTML(n.quiz)}</div>
-        <div class="ppanel" data-pp="exam"${mode === 'exam' ? '' : ' hidden'}>${examHTML(id, n)}</div>`;
-    } else h += '<p class="pempty">A problem set for this topic is being written.</p>' + quizHTML(n.quiz);
+        <div class="ppanel" data-pp="exam"${mode === 'exam' ? '' : ' hidden'}>${examHTML(id, n)}</div>${NX ? `<div class="ppanel" data-pp="xq"${mode === 'xq' ? '' : ' hidden'}><div class="xq-host" data-xq="${id}"></div></div>` : ''}`;
+    } else if (NX) h += `<div class="xq-host" data-xq="${id}"></div>` + quizHTML(n.quiz);
+    else h += '<p class="pempty">A problem set for this topic is being written.</p>' + quizHTML(n.quiz);
     h += '</div>';
+    if (NX) setTimeout(() => WL.xq.mountAll(document), 0);
     return h;
   }
   const tallyLine = (e) => (e && e.n ? `Endless practice so far: ${e.ok} right out of ${e.n}.` : '');
@@ -463,7 +466,7 @@ Reply with JSON only: {"questions":[{"q":"…","a":"…","s":["…","…"],"k":[
       return false;
     }
     const pm = t.closest('[data-pm]');
-    if (pm) { const k = pm.dataset.pm; try { localStorage.setItem('wl-pm', k); } catch (er) {} $$('[data-pm]', view).forEach((b) => b.setAttribute('aria-selected', b === pm)); $$('[data-pp]', view).forEach((p) => { p.hidden = p.dataset.pp !== k; if (!p.hidden) typeset(p); }); return true; }
+    if (pm) { const k = pm.dataset.pm; try { localStorage.setItem('wl-pm', k); } catch (er) {} $$('[data-pm]', view).forEach((b) => b.setAttribute('aria-selected', b === pm)); $$('[data-pp]', view).forEach((p) => { p.hidden = p.dataset.pp !== k; if (!p.hidden) typeset(p); }); if (k === 'xq' && WL.xq) WL.xq.mountAll(view); return true; }
     const cf = t.closest('button[data-conf]');
     if (cf) { const c = cf.closest('.pcq'), on = cf.getAttribute('aria-pressed') !== 'true'; $$('[data-conf]', c).forEach((b) => b.setAttribute('aria-pressed', b === cf && on)); if (on) c.dataset.cf = cf.dataset.conf; else delete c.dataset.cf; return true; }
     const xc = t.closest('.exq2'), xs = t.closest('[data-xstart]');
