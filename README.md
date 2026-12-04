@@ -11,7 +11,7 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | Who | Role | Sites |
 | --- | --- | --- |
 | Junyi Chai | Founder | [Fresh](https://gisfresh.me/) (homepage, About, GIS Points, Privacy) · [Fresh Beyond](https://gisfresh.me/beyond/) · [Since 1958](https://gisfresh.me/since-1958/) |
-| Lucas | Executive Director · English Literature and English Language Lead · History Co-Lead | [Literature Study Desk](https://gisfresh.me/english-study-desk/) · [English Language Studio](https://gisfresh.me/subjects/english-language.html) · [Fresh History](https://gisfresh.me/subjects/history.html) |
+| Lucas Tan | Executive Director · English Literature and English Language Lead · History Co-Lead · Computer Science Contributor | [Literature Study Desk](https://gisfresh.me/english-study-desk/) · [English Language Studio](https://gisfresh.me/subjects/english-language.html) · [Fresh History](https://gisfresh.me/subjects/history.html) · [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) |
 | Jeremy Tan | Chief Technology Officer · EcBiz Lead · History Co-Lead | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) · [Fresh History](https://gisfresh.me/subjects/history.html) |
 | Semin Cheon | Lead Developer & Co-Executive Director · Chemistry Lead | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) · [Since 1958](https://gisfresh.me/since-1958/) |
 | Jayden Tan | AI Management Head · Business Lead | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) |
@@ -194,11 +194,11 @@ Fresh brings together sites made by different students. The website keeps names 
 | [Fresh Biology](https://gisfresh.me/subjects/biology.html) | Biology | danny7074210-jpg (GitHub) |
 | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) | Economics | Jeremy Tan |
 | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) | Business Studies | Jayden Tan |
-| [English Language Studio, Reading Lab & Mistake Notebook](https://gisfresh.me/subjects/english-language.html) | First Language English | Jeremy Tan |
-| [Literature Study Desk](https://gisfresh.me/english-study-desk/) | Literature in English | Jeremy Tan |
-| [Fresh History](https://gisfresh.me/subjects/history.html) | History | Jeremy Tan |
+| [English Language Studio, Reading Lab & Mistake Notebook](https://gisfresh.me/subjects/english-language.html) | First Language English | Jeremy Tan, Lucas Tan |
+| [Literature Study Desk](https://gisfresh.me/english-study-desk/) | Literature in English | Jeremy Tan, Lucas Tan |
+| [Fresh History](https://gisfresh.me/subjects/history.html) | History | Jeremy Tan, Lucas Tan |
 | [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) | Mathematics | linze933-spec (GitHub) |
-| [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) | Computer Science | linze933-spec (GitHub) |
+| [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) | Computer Science | linze933-spec (GitHub), Lucas Tan |
 | [PyQuest](https://gisfresh.me/subjects/pyquest/) | Python | linze933-spec (GitHub) |
 | [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) | Design & Technology | Alexey Lykosov |
 | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) | Design & Technology | Fresh team |
