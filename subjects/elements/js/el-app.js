@@ -38,16 +38,16 @@
     return loading[id];
   };
 
-  /* ---------- the stage: one live point cloud behind every page ----------
-     Shapes: 0 Euclid's construction, 1 sunflower, 2 torus, 3 Klein bottle, 4 w = z², 5 Lorenz, 7 sphere. */
-  const SHAPE = { ig: 0, ma: 5, fm: 4 };
+  /* ---------- the stage: one live 3D scene behind the pages (el-3d.js) ----------
+     Each course has its object: IGCSE the five regular solids, A Level a chrome trefoil knot, Further a glass Klein bottle. */
+  const SHAPE = { ig: 'ig', ma: 'ma', fm: 'fm' };
   let stage = null, held = false;
   const wide = () => innerWidth / Math.max(1, innerHeight) > 1.15;
   function ensureStage() {
     if (stage) return stage;
     const cv = $('#stage'); if (!cv) return null;
-    stage = EL.film(cv, { mode: 'stage' }); window.__elStage = stage; /* test hook */
-    if (!stage) { document.body.classList.add('nostage'); return null; }
+    if (!EL.gfx) { document.body.classList.add('nostage'); return null; }
+    stage = EL.gfx.stage(cv); window.__elStage = stage; /* test hook */
     if (!EL.reduced()) {
       stage.play();
       addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') stage.pointer((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); }, { passive: true });
@@ -78,19 +78,24 @@
       if (film) film.stop();
       setTimeout(() => { film && film.destroy(); g.remove(); route(); }, 700);
     };
-    film = EL.film(cv, {
-      mode: 'film',
+    if (!EL.gfx) { g.classList.add('nofilm'); begin.textContent = 'Enter'; begin.onclick = close; quiet.hidden = true; return; }
+    film = EL.gfx.film(cv, {
       onCue: (k, c) => {
         if (!c) { cap.innerHTML = ''; return; }
         cap.classList.remove('in'); void cap.offsetWidth;
         cap.innerHTML = (c.tex ? `<div class="gc-m">${EL.tex(c.tex, true)}</div>` : '') + (c.text ? `<p class="gc-t">${esc(c.text)}</p>` : '') + (c.by ? `<p class="gc-by">${c.by}</p>` : '');
         cap.classList.add('in');
       },
-      onEnd: () => { g.classList.add('done'); enter.hidden = false; enter.focus(); }
+      onEnd: () => { g.classList.remove('playing'); g.classList.add('done'); begin.hidden = quiet.hidden = true; enter.hidden = false; enter.focus(); }
     });
-    if (!film || EL.reduced()) { g.classList.add('nofilm'); begin.textContent = 'Enter'; begin.onclick = close; quiet.hidden = true; if (film) film.still(64); return; }
-    film.seek(0.01); window.__elFilm = film; /* test hook */
-    begin.onclick = () => { g.classList.add('playing'); begin.blur(); if (sound) music = EL.filmMusic(); film.play(); skip.hidden = false; };
+    window.__elFilm = film; /* test hook */
+    const noFilm = () => { g.classList.add('nofilm'); begin.disabled = false; begin.textContent = 'Enter'; begin.onclick = close; quiet.hidden = true; };
+    if (EL.reduced()) { noFilm(); film.ready.then(() => film.still(55)).catch(() => {}); return; }
+    /* until the film's library has arrived, Begin waits; the glass solid behind the title shows it has */
+    begin.disabled = true;
+    const wait = setTimeout(() => { if (begin.disabled) noFilm(); }, 15000);
+    film.ready.then(() => { clearTimeout(wait); if (closed) return; begin.disabled = false; g.classList.add('lit'); film.poster(); }).catch(() => { clearTimeout(wait); noFilm(); });
+    begin.onclick = () => { if (begin.disabled) return; g.classList.add('playing'); begin.blur(); if (sound) music = EL.gfx.music(); film.play(); skip.hidden = false; };
     quiet.onclick = close; skip.onclick = close; enter.onclick = close;
     document.addEventListener('keydown', function k(e) { if (e.key === 'Escape' && document.getElementById('gate')) { document.removeEventListener('keydown', k); close(); } });
   }
@@ -144,16 +149,18 @@
   }
 
   /* ---------- home ---------- */
+  /* the scroll story replays the opening film: each line scrubs one stretch of it [from, to] seconds */
   const STORY = [
-    ['It starts with a point.', 'Euclid, <i>Elements</i>, Book I, Definition 1'],
-    ['Then a line, two circles and a proof.', 'Book I, Proposition 1: the equilateral triangle'],
-    ['Number has a shape.', 'Each seed turns by the golden angle, 137.5°'],
-    ['Space can twist.', 'A Klein bottle has no inside and no outside'],
-    ['Algebra moves the plane.', 'The map w = z² keeps every angle'],
-    ['Calculus follows change.', 'Three equations, and a path that never repeats']
+    ['It starts with a point.', 'Euclid, <i>Elements</i>, Book I, Definition 1', [1.2, 5.4]],
+    ['Then a line, two circles and a proof.', 'Book I, Proposition 1: the equilateral triangle', [6.2, 13.2]],
+    ['Thirteen books later, five perfect solids.', 'Book XIII, and the proof that there are no more', [13.6, 22.6]],
+    ['Some shapes cannot be untied.', 'A trefoil knot, in chrome', [25.3, 29.8]],
+    ['Space can twist.', 'A Klein bottle has no inside and no outside', [32.2, 36.2]],
+    ['Three equations, and a path that never repeats.', 'The Lorenz attractor, 1963', [37.4, 44.2]],
+    ['One line of algebra, and detail without end.', 'z ↦ z² + c: the Mandelbrot set', [45.6, 52.2]]
   ];
   const DEMO = [['ig-quadratic', 7], ['ma-diff1', 7], ['fm-complex1', 2]];
-  const HERO = () => (wide() ? { off: [0.64, 0.46], fit: 0.36, alpha: 0.9 } : { off: [0, 0.6], fit: 0.36, alpha: 0.32 });
+  const HERO = () => (wide() ? { off: [0.74, 0.3], fit: 0.52, alpha: 1 } : { off: [0, 0.52], fit: 0.62, alpha: 0.38 });
 
   function home(view) {
     const last = EL.P.last && EL.byId[EL.P.last];
@@ -226,7 +233,7 @@
     function dom(ps, wall) {
       const y = scrollY;
       lines.forEach((el, i) => {
-        const u = ps * 6 - i, a = calm ? 1 : EL.clamp(u / 0.2, 0, 1) * EL.clamp((1 - u) / 0.2, 0, 1);
+        const u = ps * STORY.length - i, a = calm ? 1 : EL.clamp(u / 0.2, 0, 1) * EL.clamp((1 - u) / 0.2, 0, 1);
         el.style.opacity = a.toFixed(3); el.style.transform = calm ? '' : `translateY(${((1 - a) * (u < 0.5 ? 24 : -24)).toFixed(1)}px)`;
       });
       const lp = EL.clamp((y - M.l0) / Math.max(1, M.lL), 0, 1);
@@ -234,7 +241,7 @@
       bt1.style.opacity = EL.clamp((lp - 0.05) / 0.1, 0, 1); bt2.style.opacity = EL.clamp((lp - 0.78) / 0.1, 0, 1);
     }
     const st = ensureStage();
-    if (!st || calm) { if (st) st.to(3, HERO()); onScroll(() => dom(1)); dom(1); }
+    if (!st || calm) { if (st) st.to('home', HERO()); onScroll(() => dom(1)); dom(1); }
     else {
       let ps = -1;
       st.scrub((t, dt) => {
@@ -242,26 +249,17 @@
         const p = (y - M.s0) / Math.max(1, M.sL), after = (y - (M.s0 + M.sL)) / vh, pre = (M.s0 - y) / vh;
         const k = 1 - Math.exp(-dt * 8); ps += (p - ps) * k;
         dom(ps, t);
-        const centre = { off: [0, w ? 0.17 : 0.2], fit: w ? 0.86 : 0.78 };
+        const centre = { off: [0, w ? 0.3 : 0.34], fit: w ? 0.7 : 0.78 };
         if (ps < 0) {
-          /* above the story: a Klein bottle beside the title, dim behind the reading sections and the lectures,
-             then folding into the story's first point */
-          const side = HERO();
-          const inLect = y + vh * 0.5 > M.l0 && y < M.l0 + M.lL + vh * 0.5;
-          const c = EL.clamp(1 - pre / 0.9, 0, 1), e = EL.ease(c);
-          return { A: 3, B: c > 0 ? 0 : 3, M: e, draw: 0, spin: t * 0.08, off: [EL.lerp(side.off[0], centre.off[0], e), EL.lerp(side.off[1], centre.off[1], e)], fit: EL.lerp(side.fit, centre.fit, e), alpha: c > 0 ? EL.lerp(0.12, 1, e) : inLect ? 0.08 : y > M.h0 + M.hH * 0.5 ? 0.12 : side.alpha };
+          /* above the story: the glass solid beside the title, dim behind the reading sections and the lectures,
+             then gone, so that the story can begin from darkness */
+          const side = HERO(), inLect = y + vh * 0.5 > M.l0 && y < M.l0 + M.lL + vh * 0.5;
+          const gone = EL.clamp(1 - pre / 0.8, 0, 1);
+          return { kind: 'home', off: side.off, fit: side.fit, alpha: (inLect ? 0.08 : y > M.h0 + M.hH * 0.55 ? 0.14 : side.alpha) * (1 - gone) };
         }
-        if (ps > 1) { const a = EL.clamp(after, 0, 1); return { A: 5, B: 5, M: 1, off: w ? [0.5 * a, centre.off[1] * (1 - a)] : [0, centre.off[1] + 0.2 * a], fit: centre.fit, alpha: 1 - 0.86 * a }; }
-        const seg = Math.min(5, Math.floor(ps * 6)), f = ps * 6 - seg;
-        const S = [
-          { A: 0, B: 0, M: 1, draw: 0, big: 3 + Math.sin(t * 3) * 0.5 },
-          { A: 0, B: 0, M: 1, draw: EL.ease(f * 1.15) },
-          { A: 0, B: 1, M: EL.ease(f / 0.55) },
-          { A: 1, B: 3, M: EL.ease(f / 0.55) },
-          { A: 3, B: 4, M: EL.ease(f / 0.45), pow: 1 + EL.ease((f - 0.45) / 0.45) },
-          { A: 4, B: 5, M: EL.ease(f / 0.5), pow: 2 }
-        ][seg];
-        return Object.assign({ alpha: 1 }, centre, S);
+        if (ps > 1) { const a = EL.clamp(after, 0, 1); return { film: 55 + t * 0.4, off: w ? [0.5 * a, centre.off[1] * (1 - a)] : [0, centre.off[1] + 0.2 * a], fit: centre.fit, alpha: 1 - 0.8 * a }; }
+        const n = STORY.length, seg = Math.min(n - 1, Math.floor(ps * n)), f = ps * n - seg, [a0, a1] = STORY[seg][2];
+        return { film: EL.lerp(a0, a1, EL.clamp(f * 1.12, 0, 1)), off: centre.off, fit: centre.fit, alpha: seg === 0 ? EL.clamp(f / 0.12, 0, 1) : 1 };
       });
     }
     /* the practice demo types an answer, checks it and stamps it */
@@ -324,7 +322,7 @@
     tocB.forEach((bt) => (bt.onclick = () => $('#u-' + bt.dataset.ch).scrollIntoView({ behavior: EL.reduced() ? 'auto' : 'smooth', block: 'start' })));
     /* the unit being read is marked in the list of units */
     watchIn($$('.unit', view), (es) => es.forEach((e) => { if (e.isIntersecting) tocB.forEach((bt) => bt.classList.toggle('on', 'u-' + bt.dataset.ch === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
-    const look = wide() ? { off: [0.66, 0.3], fit: b === 'ig' ? 0.56 : 0.5, alpha: 0.75 } : { off: [0.42, 0.5], fit: 0.3, alpha: 0.2 };
+    const look = wide() ? { off: [0.62, 0.22], fit: b === 'ig' ? 0.5 : 0.72, alpha: 1 } : { off: [0.5, 0.56], fit: b === 'ig' ? 0.5 : 0.62, alpha: 0.42 };
     stageTo(SHAPE[b], look);
     fadeOut(SHAPE[b], look, $('#cp', view));
   }
@@ -364,7 +362,7 @@
       <nav class="pn" aria-label="Neighbouring lessons"><div class="pn-in">${prev ? `<a href="#t/${prev.id}" class="pn-p"><small>Previous · ${EL.num(prev.id)}</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#t/${next.id}" class="pn-n"><small>Next · ${EL.num(next.id)}</small><span>${esc(next.title)}</span></a>` : '<span></span>'}</div></nav>`;
     const pane = $('#pane'), tog = $('.side-tog', view);
     tog.onclick = () => { const o = $('#side').classList.toggle('open'); tog.setAttribute('aria-expanded', o); };
-    const look = wide() ? { off: [0.66, 0.36], fit: 0.42, alpha: 0.45 } : { off: [0.42, 0.5], fit: 0.3, alpha: 0.16 };
+    const look = wide() ? { off: [0.68, 0.34], fit: t.b === 'ig' ? 0.36 : 0.5, alpha: 0.6 } : { off: [0.56, 0.6], fit: t.b === 'ig' ? 0.4 : 0.5, alpha: 0.3 };
     stageTo(SHAPE[t.b], look);
     fadeOut(SHAPE[t.b], look, $('#lp', view));
     const nextStep = (label, href) => `<p class="nextstep"><a class="pill" href="${href}">${label}</a></p>`;

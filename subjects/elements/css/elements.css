@@ -65,10 +65,13 @@ a { color: var(--blue); }
 .gc-m .katex-display > .katex { text-align: left; }
 .gc-t { margin: 0; font: 600 clamp(18px, 2.1vw, 24px)/1.3 var(--sfd); letter-spacing: -.015em; color: var(--txt); }
 .gc-by { margin: .35em 0 0; font-size: 14px; color: var(--gray); }
-.gate-enter { position: absolute; left: 50%; bottom: clamp(36px, 12vh, 120px); transform: translateX(-50%); z-index: 3; min-width: 160px; animation: rise .9s ease both; }
-@keyframes rise { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
-.gate.done .gate-cap { animation: none; opacity: 1; }
-.gate.nofilm .gate-cv { opacity: .35; }
+.gate-cv { opacity: 0; transition: opacity 1.6s ease; }
+.gate.lit .gate-cv, .gate.playing .gate-cv, .gate.nofilm .gate-cv { opacity: 1; }
+.gate .btn.primary:disabled { opacity: .5; cursor: progress; }
+#gate-enter { min-width: 160px; animation: rise .9s ease both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.gate.done .gate-cap, .gate.done .gate-note { display: none; }
+.gate.done .gate-ui { transition-duration: 1.6s; }
 
 
 /* ---------- the course bar (every page) ---------- */
@@ -116,7 +119,7 @@ a { color: var(--blue); }
 .flow b { font: 700 22px/1.15 var(--sfd); letter-spacing: -.02em; }
 .flow span { color: var(--gray); font-size: 15px; line-height: 1.45; }
 
-.ax-story { position: relative; height: 420vh; }
+.ax-story { position: relative; height: 540vh; }
 .ax-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .ax-line { position: absolute; left: 0; right: 0; bottom: 11vh; padding: 0 24px; text-align: center; opacity: 0; will-change: opacity, transform; }
 .ax-big { margin: 0; font: 700 clamp(36px, 5.8vw, 84px)/1.04 var(--sfd); letter-spacing: -.04em; }
@@ -435,7 +438,7 @@ a { color: var(--blue); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #view.in, .gate-cap.in, .gate-enter, .prac.won .stamp, .demo-card.won .demo-stamp, .demo-caret, .ex-s li { animation: none; }
+  #view.in, .gate-cap.in, #gate-enter, .prac.won .stamp, .demo-card.won .demo-stamp, .demo-caret, .ex-s li { animation: none; }
   .prac.won .stamp, .demo-card.won .demo-stamp { opacity: 1; transform: rotate(-8deg); }
   .gate, .gate-ui, .lx-t, .cc, .step { transition: none; }
   .gate-cap.in { opacity: 1; }
