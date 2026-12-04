@@ -15,7 +15,7 @@
       { say: ['Welcome to Elements. This lecture opens Further Mathematics with complex numbers: numbers built from the square root of minus one.',
           'We will learn to calculate with them, draw them on the Argand diagram, write them in modulus–argument form, and see that multiplying by a complex number is a rotation and an enlargement.', 1.5],
         draw: (g, S) => {
-          EL.lec.title(g, S, 'Complex numbers', 'Pearson Edexcel 9FM0 · Core Pure 2', 'Book III · Elements');
+          EL.lec.title(g, S, 'Complex numbers', 'Pearson Edexcel 9FM0 · Core Pure 2', 'Further Mathematics · Elements');
         } },
       { say: ['Some equations have no solution among the numbers you know. x squared plus one equals zero needs x squared to be minus one. But every real number squared is positive or zero.',
           'On a graph, the parabola y equals x squared plus one sits above the axis. It never crosses. Its discriminant is negative.',

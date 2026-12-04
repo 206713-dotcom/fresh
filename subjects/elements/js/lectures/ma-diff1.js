@@ -16,7 +16,7 @@
       { say: ['Welcome to Elements. This lecture builds the derivative from nothing: from first principles, as the Edexcel specification puts it.',
           'We will find out what a gradient means for a curve, define the derivative as a limit, and use the definition to differentiate x squared, x cubed, and sine x.', 1.5],
         draw: (g, S) => {
-          EL.lec.title(g, S, 'Differentiation', 'From first principles · Pearson Edexcel 9MA0, Pure 7', 'Book II · Elements');
+          EL.lec.title(g, S, 'Differentiation', 'From first principles · Pearson Edexcel 9MA0, Pure 7', 'A Level Mathematics · Elements');
         } },
       { say: ['Start with a car. It pulls away from traffic lights, and its distance from the lights, in metres, after t seconds, is s equals t squared.',
           'Its average speed over the first three seconds is easy: it travels nine metres in three seconds, so three metres per second.',

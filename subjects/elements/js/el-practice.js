@@ -288,7 +288,18 @@
     const a = r.int(2, 30), rr = r.pick([0.5, 0.25, 0.2, -0.5, 0.75, 0.4]);
     return { q: `A geometric series has first term $${a}$ and common ratio $${rr}$. Find its sum to infinity.`, how: one, nums: [a / (1 - rr)], tol: 1e-4, a: rd(a / (1 - rr), 4) + '', sol: [`S_\\infty = \\dfrac{a}{1 - r} = \\dfrac{${a}}{1 - (${rr})} = ${rd(a / (1 - rr), 4)}`] };
   };
+  G['ma-trigratio'] = (r) => G['ig-sincos'](r);
   G['ma-trig1'] = (r) => {
+    /* solve sin(kx) = c or cos(kx) = c on 0 ≤ x < 360 */
+    const k = r.pick([1, 1, 2]), sin = r() < 0.5, [c, tex] = r.pick([[0.5, '\\tfrac12'], [Math.sqrt(3) / 2, '\\tfrac{\\sqrt3}{2}'], [Math.SQRT1_2, '\\tfrac{\\sqrt2}{2}'], [-0.5, '-\\tfrac12']]);
+    const p = (sin ? Math.asin(c) : Math.acos(c)) / deg, base = sin ? [p, 180 - p] : [p, 360 - p], xs = [];
+    for (let j = 0; j < k; j++) base.forEach((b) => { const v = ((b % 360) + 360) % 360 + 360 * j; xs.push(rd(v / k, 6)); });
+    const sol = [...new Set(xs.map((v) => rd(v, 4)))].sort((a, b) => a - b);
+    const kx = k === 1 ? 'x' : '2x';
+    return { q: `Solve $\\${sin ? 'sin' : 'cos'} ${kx} = ${tex}$ for $0^\\circ \\le x < 360^\\circ$.`, how: 'Type every solution in degrees, separated by commas.', nums: sol, tol: 0.01, a: sol.map((v) => v + '^\\circ').join(',\\ '),
+      sol: [`\\text{Principal value: } ${kx} = ${rd(p, 2)}^\\circ`, sin ? `\\text{Second value: } 180^\\circ - ${rd(p, 2)}^\\circ` : `\\text{Second value: } 360^\\circ - ${rd(p, 2)}^\\circ`].concat(k === 2 ? ['\\text{Add } 360^\\circ \\text{ to each (since } 0^\\circ \\le 2x < 720^\\circ\\text{), then halve}'] : []).concat([`x = ${sol.join('^\\circ,\\ ')}^\\circ`]) };
+  };
+  G['ma-radians'] = (r) => {
     const rr = r.int(3, 12), th = r.int(3, 25) / 10, area = r() < 0.5;
     return { q: `A sector has radius $${rr}$ cm and angle $${th}$ radians. Find its ${area ? 'area' : 'arc length'}.`, how: one, nums: [area ? 0.5 * rr * rr * th : rr * th], tol: 1e-4, a: rd(area ? 0.5 * rr * rr * th : rr * th, 3) + '', sol: [area ? `A = \\tfrac12 r^2\\theta = \\tfrac12(${rr})^2(${th})` : `s = r\\theta = ${rr} \\times ${th}`] };
   };
@@ -354,6 +365,12 @@
     const mu = r.int(20, 80), s = r.int(2, 12), x = mu + r.int(-2 * s, 2 * s), v = Phi((x - mu) / s);
     return { q: `$X \\sim N(${mu}, ${s * s})$. Find $P(X < ${x})$ to 4 decimal places.`, how: dp(4), nums: [v], tol: 2e-4, a: rd(v, 4) + '', sol: [`z = \\dfrac{${x} - ${mu}}{${s}} = ${rd((x - mu) / s, 4)}`, `P(Z < ${rd((x - mu) / s, 3)}) = ${rd(v, 4)}`] };
   };
+  G['ma-corr'] = (r) => {
+    const mu = r.int(40, 120), s0 = r.int(4, 15), n = r.pick([9, 16, 25, 36, 49, 64]), up = r() < 0.5, d = (r.int(5, 22) / 10) * (s0 / Math.sqrt(n)), xb = rd(mu + (up ? d : -d), 1);
+    const z = (xb - mu) / (s0 / Math.sqrt(n)), pv = up ? 1 - Phi(z) : Phi(z);
+    return { q: `$X \\sim N(\\mu, ${s0 * s0})$. A sample of $${n}$ has mean $${xb}$. Test $H_0: \\mu = ${mu}$ against $H_1: \\mu ${up ? '>' : '<'} ${mu}$: find the $p$-value $P(\\bar X ${up ? '\\ge' : '\\le'} ${xb})$ under $H_0$, to 4 decimal places.`, how: dp(4), nums: [pv], tol: 2e-4, a: rd(pv, 4) + '',
+      sol: [`\\bar X \\sim N\\left(${mu}, \\tfrac{${s0 * s0}}{${n}}\\right)`, `z = \\dfrac{${xb} - ${mu}}{${s0}/\\sqrt{${n}}} = ${rd(z, 3)}`, `p = ${rd(pv, 4)}`] };
+  };
   G['ma-hyp'] = (r) => {
     const n = r.int(8, 15), p = r.pick([0.2, 0.25, 0.3]), k = Math.round(n * p) + r.int(2, 4); let tail = 0; for (let i = k; i <= n; i++) tail += C(n, i) * p ** i * (1 - p) ** (n - i);
     return { q: `$H_0: p = ${p}$, $H_1: p > ${p}$. In $${n}$ trials there are $${k}$ successes. Find the $p$-value $P(X \\ge ${k})$ under $H_0$, to 4 decimal places.`, how: dp(4), nums: [tail], tol: 6e-5, a: rd(tail, 4) + '', sol: [`X \\sim B(${n}, ${p})`, `P(X \\ge ${k}) = 1 - P(X \\le ${k - 1}) = ${rd(tail, 4)}`] };
@@ -364,8 +381,22 @@
       : { q: `A particle has $u = ${u}$ m/s and $a = ${a}$ m/s². Find its velocity after $${t}$ s.`, how: one, nums: [u + a * t], a: u + a * t + '\\ \\text{m/s}', sol: [`v = u + at = ${u} + (${a})(${t}) = ${u + a * t}`] };
   };
   G['ma-forces'] = (r) => {
+    const m1 = r.int(3, 9), m2 = r.int(1, m1 - 1), g = 9.8, a = ((m1 - m2) * g) / (m1 + m2), T = m2 * (g + a), tension = r() < 0.5;
+    return { q: `Particles of mass $${m1}$ kg and $${m2}$ kg hang from the ends of a light inextensible string over a smooth pulley and are released from rest. Find ${tension ? 'the tension in the string' : 'their acceleration'} ($g = 9.8$), to 3 s.f.`, how: sf3, nums: [tension ? T : a], tol: 0.005, a: tension ? EL.sig(T, 3) + '\\ \\text{N}' : EL.sig(a, 3) + '\\ \\text{m/s}^2',
+      sol: [`${m1}g - T = ${m1}a,\\quad T - ${m2}g = ${m2}a`, `\\text{Add: } ${m1 - m2}g = ${m1 + m2}a \\Rightarrow a = ${EL.sig(a, 4)}`].concat(tension ? [`T = ${m2}(g + a) = ${EL.sig(T, 4)}`] : []) };
+  };
+  G['ma-friction'] = (r) => {
     const m = r.int(2, 10), Fp = r.int(20, 80), mu = r.pick([0.1, 0.2, 0.25, 0.3]), g = 9.8, a = (Fp - mu * m * g) / m;
     return { q: `A box of mass $${m}$ kg is pulled along rough horizontal ground by a horizontal force of $${Fp}$ N. The coefficient of friction is $${mu}$. Find its acceleration ($g = 9.8$), to 3 s.f.`, how: sf3, nums: [a], tol: 0.005, a: EL.sig(a, 3) + '\\ \\text{m/s}^2', sol: [`R = ${m}g = ${rd(m * g, 2)}`, `F_r = ${mu} \\times ${rd(m * g, 2)} = ${rd(mu * m * g, 3)}`, `${Fp} - ${rd(mu * m * g, 3)} = ${m}a \\Rightarrow a = ${EL.sig(a, 4)}`] };
+  };
+  G['ma-projectiles'] = (r) => {
+    const g = 9.8;
+    if (r() < 0.5) { const u = r.int(4, 25), h = r.int(5, 60), t = Math.sqrt((2 * h) / g), x = u * t;
+      return { q: `A ball is projected horizontally at $${u}$ m/s from the top of a cliff $${h}$ m high. Find how far from the foot of the cliff it lands ($g = 9.8$), to 3 s.f.`, how: sf3, nums: [x], tol: 0.005, a: EL.sig(x, 3) + '\\ \\text{m}',
+        sol: [`\\text{Vertically: } ${h} = \\tfrac12(9.8)t^2 \\Rightarrow t = ${EL.sig(t, 4)}`, `\\text{Horizontally: } x = ${u} \\times ${EL.sig(t, 4)} = ${EL.sig(x, 4)}`] }; }
+    const u = r.int(10, 40), al = r.pick([20, 30, 35, 40, 45, 50, 60]), H = (u * Math.sin(al * deg)) ** 2 / (2 * g), R0 = (u * u * Math.sin(2 * al * deg)) / g, range = r() < 0.5;
+    return { q: `A particle is projected from level ground at $${u}$ m/s, at $${al}^\\circ$ above the horizontal. Find ${range ? 'its range' : 'its greatest height'} ($g = 9.8$), to 3 s.f.`, how: sf3, nums: [range ? R0 : H], tol: 0.005, a: EL.sig(range ? R0 : H, 3) + '\\ \\text{m}',
+      sol: range ? [`T = \\dfrac{2u\\sin\\alpha}{g} = ${EL.sig((2 * u * Math.sin(al * deg)) / g, 4)}`, `R = (u\\cos\\alpha)T = ${EL.sig(R0, 4)}`] : [`\\text{At the top the vertical velocity is } 0`, `H = \\dfrac{(u\\sin\\alpha)^2}{2g} = ${EL.sig(H, 4)}`] };
   };
   G['ma-moments'] = (r) => {
     const L = r.int(4, 10), w = r.int(10, 60), x = r.int(1, L - 1), W = r.int(5, 40);
@@ -402,7 +433,21 @@
     return k ? { q: `Evaluate $\\displaystyle\\sum_{r=1}^{${n}} r^2$.`, how: one, nums: [(n * (n + 1) * (2 * n + 1)) / 6], a: String((n * (n + 1) * (2 * n + 1)) / 6), sol: [`\\tfrac16 n(n+1)(2n+1) = \\tfrac16(${n})(${n + 1})(${2 * n + 1})`] }
       : { q: `Evaluate $\\displaystyle\\sum_{r=1}^{${n}} r^3$.`, how: one, nums: [(n * n * (n + 1) ** 2) / 4], a: String((n * n * (n + 1) ** 2) / 4), sol: [`\\tfrac14 n^2(n+1)^2 = \\tfrac14(${n})^2(${n + 1})^2`] };
   };
+  G['fm-maclaurin'] = (r) => {
+    const a = r.nz(-3, 3), k = r.int(2, 4), kind = r.int(0, 2), fact = [1, 1, 2, 6, 24][k], ax = a === 1 ? 'x' : a === -1 ? '-x' : a + 'x';
+    let v, f, tex;
+    if (kind === 0) { v = a ** k / fact; f = `e^{${ax}}`; tex = `\\dfrac{(${a})^{${k}}}{${k}!}`; }
+    else if (kind === 1) { v = ((k % 2 ? 1 : -1) * a ** k) / k; f = `\\ln(1 ${a < 0 ? '-' : '+'} ${Math.abs(a) === 1 ? '' : Math.abs(a)}x)`; tex = `\\dfrac{(-1)^{${k + 1}}(${a})^{${k}}}{${k}}`; }
+    else { const kk = 3; v = -(a ** kk) / 6; f = a < 0 ? `\\sin(${ax})` : `\\sin ${ax}`; return { q: `Find the coefficient of $x^3$ in the Maclaurin series of $${f}$.`, how: one, nums: [v], tol: 1e-6, a: F(-(a ** 3), 6), sol: [`\\sin u = u - \\tfrac{u^3}{3!} + \\cdots,\\ u = ${ax}`, `-\\tfrac{(${a})^3}{6} = ${F(-(a ** 3), 6)}`] }; }
+    return { q: `Find the coefficient of $x^{${k}}$ in the Maclaurin series of $${f}$.`, how: one, nums: [v], tol: 1e-6, a: kind === 0 ? F(a ** k, fact) : F((k % 2 ? 1 : -1) * a ** k, k), sol: [kind === 0 ? `e^{u} = \\sum \\tfrac{u^r}{r!},\\ u = ${ax}` : `\\ln(1 + u) = u - \\tfrac{u^2}{2} + \\tfrac{u^3}{3} - \\cdots,\\ u = ${ax}`, `${tex} = ${kind === 0 ? F(a ** k, fact) : F((k % 2 ? 1 : -1) * a ** k, k)}`] };
+  };
   G['fm-calc'] = (r) => {
+    const mode = r.int(0, 2);
+    if (mode === 0) { const k = r.int(2, 6); return { q: `Evaluate the improper integral $\\displaystyle\\int_0^{\\infty} e^{-${k}x}\\,dx$.`, how: one, nums: [1 / k], a: F(1, k), sol: [`\\int_0^t e^{-${k}x}dx = \\tfrac{1}{${k}}\\left(1 - e^{-${k}t}\\right)`, `\\text{As } t \\to \\infty:\\ \\tfrac{1}{${k}}`] }; }
+    if (mode === 1) { const a = r.int(2, 6); return { q: `Find the mean value of $f(x) = x^2$ on the interval $[0, ${a}]$.`, how: one, nums: [(a * a) / 3], a: F(a * a, 3), sol: [`\\tfrac{1}{${a}}\\int_0^{${a}} x^2\\,dx = \\tfrac{1}{${a}} \\cdot \\tfrac{${a}^3}{3} = ${F(a * a, 3)}`] }; }
+    const a = r.int(1, 5); return { q: `Evaluate $\\displaystyle\\int_0^{${a}} \\frac{1}{${a * a} + x^2}\\,dx$, to 4 decimal places.`, how: dp(4), nums: [Math.PI / (4 * a)], tol: 6e-5, a: `\\tfrac{\\pi}{${4 * a}}`, sol: [`\\left[\\tfrac{1}{${a}}\\arctan\\tfrac{x}{${a}}\\right]_0^{${a}} = \\tfrac{1}{${a}} \\cdot \\tfrac{\\pi}{4}`] };
+  };
+  G['fm-volumes'] = (r) => {
     const a = r.int(1, 4), h = r.int(1, 3);
     /* y = a sqrt(x) from 0 to h, rotated: V = pi ∫ a² x dx = pi a² h²/2 */
     return { q: `The region under $y = ${a}\\sqrt{x}$ from $x = 0$ to $x = ${h}$ is rotated $2\\pi$ about the $x$-axis. Find the volume (3 s.f.).`, how: sf3, nums: [(Math.PI * a * a * h * h) / 2], tol: 0.005, a: `${F(a * a * h * h, 2)}\\pi`, sol: [`V = \\pi\\int_0^{${h}} ${a * a}x\\,dx = \\pi\\left[\\tfrac{${a * a}}{2}x^2\\right]_0^{${h}} = ${F(a * a * h * h, 2)}\\pi`] };

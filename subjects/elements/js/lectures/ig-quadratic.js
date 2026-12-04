@@ -6,7 +6,7 @@
   const ball = (t) => 2 + 9 * t - 5 * t * t;
 
   function title(g, S, big, small) {
-    EL.lec.title(g, S, big, small, 'Book I · Elements');
+    EL.lec.title(g, S, big, small, 'IGCSE Mathematics · Elements');
     const v = g.view(-3, 3, -1, 9, 300, 120, 1000, 660);
     g.alpha(0.18 * S.at(0, 2), () => g.plot(v, (x) => x * x, -3, 3, 1, C.blue, 3, false));
   }

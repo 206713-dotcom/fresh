@@ -1,13 +1,13 @@
-/* Elements — the app: the opening, the stage behind every page, the home page (a scroll-driven story, in the
-   manner of a product page), the three Books and each proposition's page (Watch · Read · Practise).
-   Routes: #home, #book/<b>, #t/<id>[/<tab>]. */
+/* Elements — the app. A course nav bar on every page; the home page (choose a course, then the lectures and a
+   scroll-driven story); course pages (units in order, lessons in order); lesson pages that lead through
+   Watch → Learn → Practise. Routes: #home, #book/<course>, #t/<lesson>[/watch|learn|practise]. */
 (function () {
   const EL = window.EL, $ = EL.$, $$ = EL.$$, esc = EL.esc;
   const LECTURES = (EL.lectureIds = ['ig-quadratic', 'ma-diff1', 'fm-complex1']);
   const LEN = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
-  const V = '3';
+  const V = '4';
 
-  /* written exercises for the topics a generator cannot mark (proofs and constructions) */
+  /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
     'ma-proof': [
       { q: 'Prove that the sum of any three consecutive integers is a multiple of 3.', a: 'Let the integers be $n, n + 1, n + 2$. Their sum is $3n + 3 = 3(n + 1)$, which is a multiple of 3 because $n + 1$ is an integer. ∎' },
@@ -43,7 +43,6 @@
   const SHAPE = { ig: 0, ma: 5, fm: 4 };
   let stage = null, held = false;
   const wide = () => innerWidth / Math.max(1, innerHeight) > 1.15;
-  const side = (alpha = 1, fit = 0.86) => (wide() ? { off: [0.46, 0.02], fit, alpha } : { off: [0, 0.42], fit: fit * 0.8, alpha: alpha * 0.7 });
   function ensureStage() {
     if (stage) return stage;
     const cv = $('#stage'); if (!cv) return null;
@@ -99,9 +98,14 @@
   /* ---------- small builders ---------- */
   const book = (id) => EL.books.find((b) => b.id === id);
   const counts = (b, ch) => { const list = EL.ofBook(b).filter((t) => !ch || t.ch === ch); return { n: list.length, qed: list.filter((t) => EL.state(t.id) === 'qed').length, begun: list.filter((t) => EL.state(t.id) !== 'new').length }; };
-  const mark = (id) => ({ qed: '<span class="st qed" title="Proved: studied and practised to 80%">∎</span>', begun: '<span class="st begun" title="Begun"></span>', new: '<span class="st new" aria-hidden="true"></span>' }[EL.state(id)]);
   const chev = '<span class="chev" aria-hidden="true">›</span>';
-  /* line drawings for the three Books: Euclid I.1, a tangent touching a curve, a turn of the complex plane */
+  const STATUS = { qed: ['qed', 'Mastered'], begun: ['begun', 'Started'], new: ['new', 'Not started'] };
+  const dot = (id) => { const [c, l] = STATUS[EL.state(id)]; return `<span class="sd ${c}" title="${l}"><span class="sr">${l}</span></span>`; };
+  const unitName = (t) => EL.chapters[t.b].find((c) => c[0] === t.ch)[1];
+  /* the lesson to do next in a course: the first one not yet mastered after the last one opened */
+  const nextIn = (b) => { const list = EL.ofBook(b), last = EL.P.last && EL.byId[EL.P.last]; if (last && last.b === b && EL.state(last.id) !== 'qed') return last; return list.find((t) => EL.state(t.id) !== 'qed') || list[0]; };
+  const steps = (id) => ({ watch: (EL.P.w[id] || 0) > 300, learn: !!EL.P.r[id], practise: EL.state(id) === 'qed' });
+  /* line drawings for the three courses */
   const ART = {
     ig: `<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="120" cy="120" r="60"/><circle cx="180" cy="120" r="60"/><path class="a" d="M120 120H180L150 68Z"/><circle class="d" cx="120" cy="120" r="3.5"/><circle class="d" cx="180" cy="120" r="3.5"/><circle class="d" cx="150" cy="68" r="3.5"/></svg>`,
     ma: `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M40 170C90 168 120 150 150 118S210 40 262 30"/><path class="a" d="M70 196L250 46"/><circle class="d" cx="160" cy="105" r="4"/><path class="g" d="M40 180H270M50 190V20"/></svg>`,
@@ -119,192 +123,7 @@
   const watchIn = (els, fn, opts) => { const o = new IntersectionObserver(fn, opts); els.forEach((e) => e && o.observe(e)); io.push(o); return o; };
   const onScroll = (fn) => { addEventListener('scroll', fn, { passive: true }); addEventListener('resize', fn); cleanup.push(() => { removeEventListener('scroll', fn); removeEventListener('resize', fn); }); };
   const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
-
-  /* ---------- home: a story told by scrolling ---------- */
-  const STORY = [
-    ['It starts with a point.', 'Euclid, <i>Elements</i>, Book I, Definition 1'],
-    ['Then a line, two circles and a proof.', 'Book I, Proposition 1: the equilateral triangle'],
-    ['Number has a shape.', 'Each seed turns by the golden angle, 137.5°'],
-    ['Space can twist.', 'A Klein bottle has no inside and no outside'],
-    ['Algebra moves the plane.', 'The map w = z² keeps every angle'],
-    ['Calculus follows change.', 'Three equations, and a path that never repeats']
-  ];
-  const PARA = 'Elements teaches mathematics the way it was built: one idea at a time, each one drawn in front of you, derived line by line and proved by you. From Cambridge IGCSE to Edexcel Further Mathematics.';
-  const DEMO = [['ig-quadratic', 7], ['ma-diff1', 7], ['fm-complex1', 2]];
-
-  function home(view) {
-    const last = EL.P.last && EL.byId[EL.P.last];
-    const totalQ = EL.topics.filter((t) => EL.gens[t.id]).length;
-    view.innerHTML = `
-      <section class="ax-hero" id="ax-hero" aria-labelledby="hero-h">
-        <div class="ax-hero-in">
-          <h1 id="hero-h" class="ax-word">Elements</h1>
-          <p class="ax-tag">Maths, from first principles.</p>
-          <div class="ax-cta">
-            <a class="pill" href="${last ? '#t/' + last.id : '#book/ig'}">${last ? 'Continue learning' : 'Start learning'}</a>
-            <button type="button" class="ax-link" id="hero-replay">Watch the film ${chev}</button>
-          </div>
-        </div>
-        <p class="ax-cue" aria-hidden="true">Scroll</p>
-      </section>
-      <section class="ax-story" id="ax-story" aria-label="What mathematics looks like">
-        <div class="ax-sticky">${STORY.map(([h, s], i) => `<div class="ax-line" data-i="${i}"><p class="ax-big">${h}</p><p class="ax-small">${s}</p></div>`).join('')}</div>
-      </section>
-      <section class="ax-words" id="ax-words"><p class="ax-para">${PARA.split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ')}</p></section>
-      <section class="ax-lect" id="ax-lect" aria-labelledby="lect-h">
-        <div class="ax-sticky ax-split">
-          <div class="ax-copy">
-            <h2 class="ax-h2" id="lect-h">Lectures,<br>drawn live.</h2>
-            <p class="ax-p">About seventeen minutes each. Every curve is drawn as it is explained, every formula builds itself from the line above, and the lecture stops so you can try the question first.</p>
-            <a class="ax-link" href="#t/ma-diff1/watch">Watch a lecture ${chev}</a>
-          </div>
-          <div class="ax-board"><canvas id="ax-board" aria-hidden="true"></canvas>
-            <div class="ax-bt ax-bt1">${EL.tex('m = \\dfrac{(3 + h)^2 - 3^2}{h}', true)}</div>
-            <div class="ax-bt ax-bt2">${EL.tex('\\lim_{h \\to 0} m = 6', true)}</div>
-          </div>
-        </div>
-      </section>
-      <section class="ax-books" aria-labelledby="books-h">
-        <h2 class="ax-h2 ax-c" id="books-h">Three Books.<br>Every proposition.</h2>
-        <div class="ax-tiles">${EL.books.map((b) => { const c = counts(b.id); return `
-          <a class="ax-tile" href="#book/${b.id}">
-            <span class="ax-art">${ART[b.id]}</span>
-            <span class="ax-num">${b.n}</span>
-            <span class="ax-tt">${esc(b.title)}</span>
-            <span class="ax-tb">${esc(b.board)}</span>
-            <span class="ax-tc"><b>${c.n}</b> propositions${c.qed ? ` · <b>${c.qed}</b> proved` : ''}</span>
-            <span class="ax-link">Open Book ${b.n} ${chev}</span>
-          </a>`; }).join('')}</div>
-      </section>
-      <section class="ax-prac" id="ax-prac" aria-labelledby="prac-h">
-        <div class="ax-split">
-          <div class="ax-copy">
-            <h2 class="ax-h2" id="prac-h">Practice that<br>never runs out.</h2>
-            <p class="ax-p">Every question is generated fresh, with a worked solution. Numbers are checked by value. Algebra is checked by testing your expression at random points, so any correct form is right.</p>
-          </div>
-          <div class="ax-demo" aria-hidden="true"><div class="demo-card"><p class="demo-k">Practice</p><div class="demo-q"></div><div class="demo-in"><span class="demo-type"></span><span class="demo-caret"></span></div><p class="demo-fb"></p><span class="demo-stamp">∎</span></div></div>
-        </div>
-      </section>
-      <section class="ax-stats" aria-label="Elements in numbers">
-        <ul>
-          <li><b class="ax-n">${EL.topics.length}</b><span>propositions, from IGCSE to Further Maths</span></li>
-          <li><b class="ax-n">∞</b><span>practice questions across ${totalQ} topics</span></li>
-          <li><b class="ax-n">17</b><span>minutes per lecture, more on the way</span></li>
-        </ul>
-      </section>
-      <section class="ax-end">
-        <h2 class="ax-h2 ax-c">${last ? 'Pick up where you left off.' : 'Start with Book I.'}</h2>
-        <div class="ax-cta ax-c"><a class="pill" href="${last ? '#t/' + last.id : '#book/ig'}">${last ? esc(last.title) : 'Open Book I'}</a><a class="ax-link" href="#book/ma">Book II ${chev}</a><a class="ax-link" href="#book/fm">Book III ${chev}</a></div>
-        <p class="ax-local">No account and no sign-in. Your progress stays in this browser.</p>
-      </section>`;
-    $('#hero-replay').onclick = () => { try { sessionStorage.removeItem('el-intro'); } catch (e) {} location.hash = ''; location.reload(); };
-
-    const hero = $('#ax-hero'), story = $('#ax-story'), lines = $$('.ax-line', view), words = $$('.ax-para span', view), wsec = $('#ax-words'), lect = $('#ax-lect'), bcv = $('#ax-board'), bt1 = $('.ax-bt1'), bt2 = $('.ax-bt2');
-    const calm = EL.reduced();
-    if (calm) view.classList.add('calm');
-    let board = null, lit = -1;
-    EL.loadLecture('ma-diff1').then(() => { board = EL.lec.thumb(bcv, 'ma-diff1'); dom(1); }).catch(() => {});
-    /* positions along the page, measured once per layout */
-    let M = null;
-    const measure = () => { const vh = innerHeight; M = { vh, h0: pageTop(hero), hH: hero.offsetHeight, s0: pageTop(story), sL: story.offsetHeight - vh, w0: pageTop(wsec), wH: wsec.offsetHeight, l0: pageTop(lect), lL: lect.offsetHeight - vh }; };
-    measure(); const ro = new ResizeObserver(measure); ro.observe(view); cleanup.push(() => ro.disconnect());
-    /* the words light up as they scroll past; the lecture board draws itself as you scroll through it */
-    function dom(ps, wall) {
-      const y = scrollY;
-      lines.forEach((el, i) => {
-        const u = ps * 6 - i, a = calm ? 1 : EL.clamp(u / 0.2, 0, 1) * EL.clamp((1 - u) / 0.2, 0, 1);
-        el.style.opacity = a.toFixed(3); el.style.transform = calm ? '' : `translateY(${((1 - a) * (u < 0.5 ? 24 : -24)).toFixed(1)}px)`;
-      });
-      const q = EL.clamp((y + M.vh * 0.75 - M.w0) / (M.wH * 0.9), 0, 1), n = Math.round(q * words.length);
-      if (n !== lit) { words.forEach((w, i) => w.classList.toggle('lit', i < n)); lit = n; }
-      const lp = EL.clamp((y - M.l0) / Math.max(1, M.lL), 0, 1);
-      if (board && y + M.vh > M.l0 && y < M.l0 + M.lL + M.vh) board.at(calm ? 0.85 : lp, wall || 0);
-      bt1.style.opacity = EL.clamp((lp - 0.05) / 0.1, 0, 1); bt2.style.opacity = EL.clamp((lp - 0.78) / 0.1, 0, 1);
-    }
-    const st = ensureStage();
-    if (!st || calm) { if (st) st.to(3, side(1, 0.9)); onScroll(() => dom(1)); dom(1); }
-    else {
-      let ps = -1, hs = 0;
-      st.scrub((t, dt) => {
-        const y = scrollY, vh = M.vh;
-        const h = EL.clamp((y - M.h0) / Math.max(1, M.hH), 0, 1), p = (y - M.s0) / Math.max(1, M.sL), after = (y - (M.s0 + M.sL)) / vh;
-        const k = 1 - Math.exp(-dt * 8); ps += (p - ps) * k; hs += (h - hs) * k;
-        dom(ps, t);
-        const w = wide(), base = { off: [0, w ? 0.17 : 0.2], fit: w ? 0.86 : 0.78, alpha: 1 };
-        if (ps < 0) {
-          /* the hero: a Klein bottle under the title, turning as you scroll, then folding into a single point */
-          const c = EL.clamp((hs - 0.5) / 0.5, 0, 1), e = EL.ease(hs);
-          return { A: 3, B: c > 0 ? 0 : 3, M: EL.ease(c), draw: 0, spin: hs * 2.2, off: [0, EL.lerp(w ? -0.45 : -0.44, base.off[1], e)], fit: EL.lerp(w ? 0.58 : 0.54, base.fit, e), alpha: 1 };
-        }
-        if (ps > 1) { const a = EL.clamp(after, 0, 1); return { A: 5, B: 5, M: 1, off: w ? [0.5 * a, base.off[1] * (1 - a)] : [0, base.off[1] + 0.2 * a], fit: base.fit, alpha: 1 - 0.86 * a }; }
-        const seg = Math.min(5, Math.floor(ps * 6)), f = ps * 6 - seg;
-        const S = [
-          { A: 0, B: 0, M: 1, draw: 0, big: 3 + Math.sin(t * 3) * 0.5 },
-          { A: 0, B: 0, M: 1, draw: EL.ease(f * 1.15) },
-          { A: 0, B: 1, M: EL.ease(f / 0.55) },
-          { A: 1, B: 3, M: EL.ease(f / 0.55) },
-          { A: 3, B: 4, M: EL.ease(f / 0.45), pow: 1 + EL.ease((f - 0.45) / 0.45) },
-          { A: 4, B: 5, M: EL.ease(f / 0.5), pow: 2 }
-        ][seg];
-        return Object.assign({}, base, S);
-      });
-    }
-    /* the practice demo types an answer, checks it and stamps it */
-    const demo = $('.demo-card', view), dq = $('.demo-q', view), dt = $('.demo-type', view), dfb = $('.demo-fb', view);
-    const qs = DEMO.map(([id, seed]) => { const g = EL.gens[id] || EL.gens['ig-quadratic']; return g(EL.rng(seed)); });
-    const answers = [qs[0].nums ? qs[0].nums.map((v) => +v.toFixed(2)).join(', ') : '', qs[1].expr ? EL.texToTyped(qs[1].a) : '', qs[2].nums ? qs[2].nums.map((v) => +v.toFixed(3)).join(', ') : ''];
-    let di = 0, timers = [], running = false;
-    const later = (f, ms) => timers.push(setTimeout(f, ms));
-    function runDemo() {
-      if (!running) return;
-      const q = qs[di % qs.length], a = answers[di % qs.length] || q.a;
-      demo.classList.remove('won'); dq.innerHTML = EL.mtext(q.q); dt.textContent = ''; dfb.textContent = '';
-      [...a].forEach((ch, k) => later(() => { dt.textContent += ch; }, 900 + k * 75));
-      const tEnd = 900 + a.length * 75;
-      later(() => { dfb.textContent = 'Right.'; void demo.offsetWidth; demo.classList.add('won'); }, tEnd + 500);
-      later(() => { di++; runDemo(); }, tEnd + 3200);
-    }
-    watchIn([demo], (e) => { const on = e[0].isIntersecting && !calm; if (on && !running) { running = true; runDemo(); } else if (!on && running) { running = false; timers.forEach(clearTimeout); timers = []; } });
-    if (calm) { dq.innerHTML = EL.mtext(qs[0].q); dt.textContent = answers[0]; dfb.textContent = 'Right.'; demo.classList.add('won'); }
-    cleanup.push(() => { running = false; timers.forEach(clearTimeout); });
-  }
-  /* a worked answer in TeX → what a student would type (only for the demo) */
-  EL.texToTyped = (t) => String(t).replace(/\\dfrac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)').replace(/\^\{([^}]*)\}/g, '^$1').replace(/\\[a-z]+/gi, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
-
-  /* ---------- a Book: a bento of propositions ---------- */
-  function bookPage(view, b) {
-    const B = book(b); if (!B) return home(view);
-    const c = counts(b), list = EL.ofBook(b), nextUp = list.find((t) => EL.state(t.id) !== 'qed') || list[0];
-    view.innerHTML = `
-      <nav class="ln" aria-label="Book ${B.n}"><div class="ln-in">
-        <a class="ln-t" href="#book/${b}">Book ${B.n}</a>
-        <div class="ln-links">${EL.chapters[b].map(([ch, name]) => `<button type="button" data-ch="${ch}">${esc(name)}</button>`).join('')}</div>
-        <a class="pill small" href="#t/${nextUp.id}">${c.begun ? 'Continue' : 'Begin'}</a>
-      </div></nav>
-      <header class="bh">
-        <p class="bh-k">Book ${B.n} · ${esc(B.board)}</p>
-        <h1 class="bh-t">${esc(B.title)}.</h1>
-        <p class="bh-sub">${esc(B.blurb)}</p>
-        <ul class="bh-stats"><li><b>${c.n}</b>propositions</li><li><b>${EL.chapters[b].length}</b>chapters</li><li><b>${c.qed}</b>proved</li></ul>
-      </header>
-      ${EL.chapters[b].map(([ch, name]) => { const items = list.filter((t) => t.ch === ch), cc = counts(b, ch); return `
-        <section class="bc" id="ch-${ch}" aria-labelledby="chh-${ch}">
-          <div class="bc-head"><h2 id="chh-${ch}">${esc(name)}.</h2><p>${cc.n} proposition${cc.n > 1 ? 's' : ''} · ${cc.qed} proved</p></div>
-          <ol class="bento">${items.map((t) => { const lec = LECTURES.includes(t.id); return `
-            <li class="${lec ? 'wide' : ''}"><a class="bt${EL.state(t.id) === 'qed' ? ' is-qed' : ''}" href="#t/${t.id}">
-              <span class="bt-top"><span class="bt-n">${EL.num(t.id)}</span>${mark(t.id)}</span>
-              <span class="bt-sym" aria-hidden="true">${esc(t.sym)}</span>
-              <span class="bt-t">${esc(t.title)}</span>
-              <span class="bt-s">${EL.mtext(t.s)}</span>
-              ${lec ? `<span class="bt-lec">▶ ${LEN[t.id]}-minute lecture</span>` : `<span class="bt-ref">${esc(t.ref)}</span>`}
-            </a></li>`; }).join('')}</ol>
-        </section>`; }).join('')}`;
-    $$('.ln-links button', view).forEach((bt) => (bt.onclick = () => $('#ch-' + bt.dataset.ch).scrollIntoView({ behavior: EL.reduced() ? 'auto' : 'smooth', block: 'start' })));
-    const look = wide() ? { off: [0, -0.62], fit: b === 'ig' ? 1.1 : 0.95, alpha: 0.7 } : { off: [0, -0.6], fit: 0.8, alpha: 0.55 };
-    stageTo(SHAPE[b], look);
-    fadeOut(SHAPE[b], look, $('.bh', view));
-  }
-  /* when the hero leaves the screen, the stage fades to a glimmer and then rests */
+  /* when a page's dark header leaves the screen, the stage fades to a glimmer and then rests */
   function fadeOut(shape, look, hero) {
     let tm = 0;
     watchIn([hero], (e) => {
@@ -315,77 +134,303 @@
     cleanup.push(() => clearTimeout(tm));
   }
 
-  /* ---------- a proposition ---------- */
+  /* ---------- the course bar, on every page ---------- */
+  function navbar(b) {
+    $$('.gn-links a').forEach((a) => a.classList.toggle('on', a.dataset.b === b));
+    const go = $('#gn-go'), last = EL.P.last && EL.byId[EL.P.last];
+    if (!go) return;
+    if (last) { go.href = '#t/' + last.id; go.textContent = 'Continue'; go.title = 'Continue: ' + last.title; }
+    else { go.href = '#book/ig'; go.textContent = 'Start'; go.title = 'Start IGCSE Mathematics'; }
+  }
+
+  /* ---------- home ---------- */
+  const STORY = [
+    ['It starts with a point.', 'Euclid, <i>Elements</i>, Book I, Definition 1'],
+    ['Then a line, two circles and a proof.', 'Book I, Proposition 1: the equilateral triangle'],
+    ['Number has a shape.', 'Each seed turns by the golden angle, 137.5°'],
+    ['Space can twist.', 'A Klein bottle has no inside and no outside'],
+    ['Algebra moves the plane.', 'The map w = z² keeps every angle'],
+    ['Calculus follows change.', 'Three equations, and a path that never repeats']
+  ];
+  const DEMO = [['ig-quadratic', 7], ['ma-diff1', 7], ['fm-complex1', 2]];
+  const HERO = () => (wide() ? { off: [0.64, 0.46], fit: 0.36, alpha: 0.9 } : { off: [0, 0.6], fit: 0.36, alpha: 0.32 });
+
+  function home(view) {
+    const last = EL.P.last && EL.byId[EL.P.last];
+    view.innerHTML = `
+      <section class="hm" id="hm" aria-labelledby="hero-h">
+        <div class="hm-in">
+          <h1 id="hero-h" class="ax-word">Elements</h1>
+          <p class="ax-tag">Maths, from first principles.</p>
+          <p class="hm-sub">Choose your course. Every lesson has a lecture or notes, worked examples, and practice that never runs out.</p>
+          ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
+          <div class="courses">${EL.books.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
+            <a class="cc" href="#book/${b.id}">
+              <span class="cc-art">${ART[b.id]}</span>
+              <span class="cc-k">${esc(b.board)}</span>
+              <span class="cc-t">${esc(b.title)}</span>
+              <span class="cc-u">${EL.chapters[b.id].length} units · ${c.n} lessons</span>
+              <span class="cc-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span>
+              <span class="cc-go">${c.begun ? 'Continue' : 'Start'} with ${esc(EL.num(n.id))} ${esc(n.title)} ${chev}</span>
+            </a>`; }).join('')}</div>
+        </div>
+      </section>
+      <section class="hm-how" aria-labelledby="how-h">
+        <h2 class="ax-h2 ax-c" id="how-h">How a lesson works.</h2>
+        <ol class="flow">
+          <li><b>Watch</b><span>A seventeen-minute lecture drawn on the board, which stops so you can try each question first. ${LECTURES.length} lectures are ready so far.</span></li>
+          <li><b>Learn</b><span>The key ideas on one page, worked examples you reveal one step at a time, and the usual trap.</span></li>
+          <li><b>Practise</b><span>Fresh questions every time, checked as you type them, each with a full worked solution.</span></li>
+          <li><b>Master</b><span>Eight answers at 80% or better, and the lesson is marked ∎. Your progress stays in this browser.</span></li>
+        </ol>
+      </section>
+      <section class="ax-lect" id="ax-lect" aria-labelledby="lect-h">
+        <div class="ax-sticky ax-split">
+          <div class="ax-copy">
+            <h2 class="ax-h2" id="lect-h">Lectures,<br>drawn live.</h2>
+            <p class="ax-p">Every curve is drawn as it is explained, every formula builds itself from the line above, and the lecture stops so you can try the question first.</p>
+            <ul class="lect-links">${LECTURES.map((id) => { const t = EL.byId[id]; return `<li><a href="#t/${id}/watch"><span class="ll-t">${esc(t.title)} ${chev}</span><span class="ll-k">${esc(book(t.b).short)} · ${LEN[id]} minutes</span></a></li>`; }).join('')}</ul>
+          </div>
+          <div class="ax-board"><canvas id="ax-board" aria-hidden="true"></canvas>
+            <div class="ax-bt ax-bt1">${EL.tex('m = \\dfrac{(3 + h)^2 - 3^2}{h}', true)}</div>
+            <div class="ax-bt ax-bt2">${EL.tex('\\lim_{h \\to 0} m = 6', true)}</div>
+          </div>
+        </div>
+      </section>
+      <section class="ax-prac" id="ax-prac" aria-labelledby="prac-h">
+        <div class="ax-split">
+          <div class="ax-copy">
+            <h2 class="ax-h2" id="prac-h">Practice that<br>never runs out.</h2>
+            <p class="ax-p">Numbers are checked by value. Algebra is checked by testing your expression at random points, so any correct form is right.</p>
+          </div>
+          <div class="ax-demo" aria-hidden="true"><div class="demo-card"><p class="demo-k">Practice</p><div class="demo-q"></div><div class="demo-in"><span class="demo-type"></span><span class="demo-caret"></span></div><p class="demo-fb"></p><span class="demo-stamp">∎</span></div></div>
+        </div>
+      </section>
+      <section class="ax-story" id="ax-story" aria-label="What mathematics looks like">
+        <div class="ax-sticky">${STORY.map(([h, s], i) => `<div class="ax-line" data-i="${i}"><p class="ax-big">${h}</p><p class="ax-small">${s}</p></div>`).join('')}</div>
+      </section>
+      <section class="ax-end">
+        <h2 class="ax-h2 ax-c">${last ? 'Pick up where you left off.' : 'Start with IGCSE.'}</h2>
+        <div class="ax-cta ax-c"><a class="pill" href="${last ? '#t/' + last.id : '#book/ig'}">${last ? esc(last.title) : 'Open IGCSE Mathematics'}</a><a class="ax-link" href="#book/ma">A Level ${chev}</a><a class="ax-link" href="#book/fm">Further ${chev}</a><button type="button" class="ax-link" id="hero-replay">Watch the opening film ${chev}</button></div>
+        <p class="ax-local">No account and no sign-in. Your progress stays in this browser.</p>
+      </section>`;
+    $('#hero-replay').onclick = () => { try { sessionStorage.removeItem('el-intro'); } catch (e) {} location.hash = ''; location.reload(); };
+
+    const hm = $('#hm'), story = $('#ax-story'), lines = $$('.ax-line', view), lect = $('#ax-lect'), bcv = $('#ax-board'), bt1 = $('.ax-bt1'), bt2 = $('.ax-bt2');
+    const calm = EL.reduced();
+    if (calm) view.classList.add('calm');
+    let board = null, M = null;
+    EL.loadLecture('ma-diff1').then(() => { board = EL.lec.thumb(bcv, 'ma-diff1'); if (M) dom(-1); }).catch(() => {});
+    const measure = () => { const vh = innerHeight; M = { vh, h0: pageTop(hm), hH: hm.offsetHeight, s0: pageTop(story), sL: story.offsetHeight - vh, l0: pageTop(lect), lL: lect.offsetHeight - vh }; };
+    measure(); const ro = new ResizeObserver(measure); ro.observe(view); cleanup.push(() => ro.disconnect());
+    function dom(ps, wall) {
+      const y = scrollY;
+      lines.forEach((el, i) => {
+        const u = ps * 6 - i, a = calm ? 1 : EL.clamp(u / 0.2, 0, 1) * EL.clamp((1 - u) / 0.2, 0, 1);
+        el.style.opacity = a.toFixed(3); el.style.transform = calm ? '' : `translateY(${((1 - a) * (u < 0.5 ? 24 : -24)).toFixed(1)}px)`;
+      });
+      const lp = EL.clamp((y - M.l0) / Math.max(1, M.lL), 0, 1);
+      if (board && y + M.vh > M.l0 && y < M.l0 + M.lL + M.vh) board.at(calm ? 0.85 : lp, wall || 0);
+      bt1.style.opacity = EL.clamp((lp - 0.05) / 0.1, 0, 1); bt2.style.opacity = EL.clamp((lp - 0.78) / 0.1, 0, 1);
+    }
+    const st = ensureStage();
+    if (!st || calm) { if (st) st.to(3, HERO()); onScroll(() => dom(1)); dom(1); }
+    else {
+      let ps = -1;
+      st.scrub((t, dt) => {
+        const y = scrollY, vh = M.vh, w = wide();
+        const p = (y - M.s0) / Math.max(1, M.sL), after = (y - (M.s0 + M.sL)) / vh, pre = (M.s0 - y) / vh;
+        const k = 1 - Math.exp(-dt * 8); ps += (p - ps) * k;
+        dom(ps, t);
+        const centre = { off: [0, w ? 0.17 : 0.2], fit: w ? 0.86 : 0.78 };
+        if (ps < 0) {
+          /* above the story: a Klein bottle beside the title, dim behind the reading sections and the lectures,
+             then folding into the story's first point */
+          const side = HERO();
+          const inLect = y + vh * 0.5 > M.l0 && y < M.l0 + M.lL + vh * 0.5;
+          const c = EL.clamp(1 - pre / 0.9, 0, 1), e = EL.ease(c);
+          return { A: 3, B: c > 0 ? 0 : 3, M: e, draw: 0, spin: t * 0.08, off: [EL.lerp(side.off[0], centre.off[0], e), EL.lerp(side.off[1], centre.off[1], e)], fit: EL.lerp(side.fit, centre.fit, e), alpha: c > 0 ? EL.lerp(0.12, 1, e) : inLect ? 0.08 : y > M.h0 + M.hH * 0.5 ? 0.12 : side.alpha };
+        }
+        if (ps > 1) { const a = EL.clamp(after, 0, 1); return { A: 5, B: 5, M: 1, off: w ? [0.5 * a, centre.off[1] * (1 - a)] : [0, centre.off[1] + 0.2 * a], fit: centre.fit, alpha: 1 - 0.86 * a }; }
+        const seg = Math.min(5, Math.floor(ps * 6)), f = ps * 6 - seg;
+        const S = [
+          { A: 0, B: 0, M: 1, draw: 0, big: 3 + Math.sin(t * 3) * 0.5 },
+          { A: 0, B: 0, M: 1, draw: EL.ease(f * 1.15) },
+          { A: 0, B: 1, M: EL.ease(f / 0.55) },
+          { A: 1, B: 3, M: EL.ease(f / 0.55) },
+          { A: 3, B: 4, M: EL.ease(f / 0.45), pow: 1 + EL.ease((f - 0.45) / 0.45) },
+          { A: 4, B: 5, M: EL.ease(f / 0.5), pow: 2 }
+        ][seg];
+        return Object.assign({ alpha: 1 }, centre, S);
+      });
+    }
+    /* the practice demo types an answer, checks it and stamps it */
+    const demo = $('.demo-card', view), dq = $('.demo-q', view), dtp = $('.demo-type', view), dfb = $('.demo-fb', view);
+    const qs = DEMO.map(([id, seed]) => (EL.gens[id] || EL.gens['ig-quadratic'])(EL.rng(seed)));
+    const answers = [qs[0].nums ? qs[0].nums.map((v) => +v.toFixed(2)).join(', ') : '', qs[1].expr ? EL.texToTyped(qs[1].a) : '', qs[2].nums ? qs[2].nums.map((v) => +v.toFixed(3)).join(', ') : ''];
+    let di = 0, timers = [], running = false;
+    const later = (f, ms) => timers.push(setTimeout(f, ms));
+    function runDemo() {
+      if (!running) return;
+      const q = qs[di % qs.length], a = answers[di % qs.length] || q.a;
+      demo.classList.remove('won'); dq.innerHTML = EL.mtext(q.q); dtp.textContent = ''; dfb.textContent = '';
+      [...a].forEach((ch, k) => later(() => { dtp.textContent += ch; }, 900 + k * 75));
+      const tEnd = 900 + a.length * 75;
+      later(() => { dfb.textContent = 'Right.'; void demo.offsetWidth; demo.classList.add('won'); }, tEnd + 500);
+      later(() => { di++; runDemo(); }, tEnd + 3200);
+    }
+    watchIn([demo], (e) => { const on = e[0].isIntersecting && !calm; if (on && !running) { running = true; runDemo(); } else if (!on && running) { running = false; timers.forEach(clearTimeout); timers = []; } });
+    if (calm) { dq.innerHTML = EL.mtext(qs[0].q); dtp.textContent = answers[0]; dfb.textContent = 'Right.'; demo.classList.add('won'); }
+    cleanup.push(() => { running = false; timers.forEach(clearTimeout); });
+  }
+  /* a worked answer in TeX → what a student would type (only for the demo) */
+  EL.texToTyped = (t) => String(t).replace(/\\dfrac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)').replace(/\^\{([^}]*)\}/g, '^$1').replace(/\\[a-z]+/gi, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
+
+  /* ---------- a course: units in order, lessons in order ---------- */
+  function bookPage(view, b) {
+    const B = book(b); if (!B) return home(view);
+    const c = counts(b), list = EL.ofBook(b), n = nextIn(b);
+    view.innerHTML = `
+      <header class="cp" id="cp">
+        <p class="cp-k">${esc(B.board)}</p>
+        <h1 class="cp-t">${esc(B.title)}.</h1>
+        <p class="cp-sub">${esc(B.blurb)}</p>
+        <div class="cp-row">
+          <a class="pill" href="#t/${n.id}">${c.begun ? 'Continue' : 'Start'}: Lesson ${EL.num(n.id)}</a>
+          <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
+        </div>
+      </header>
+      <div class="cb">
+        <div class="cb-in">
+          <nav class="toc" aria-label="Units">
+            <p class="toc-h">Units</p>
+            <ol>${EL.chapters[b].map(([ch, name], i) => { const cc = counts(b, ch); return `<li><button type="button" data-ch="${ch}"><span class="toc-n">${i + 1}</span><span class="toc-t">${esc(name)}</span><span class="toc-c">${cc.qed}/${cc.n}</span></button></li>`; }).join('')}</ol>
+          </nav>
+          <div class="units">${EL.chapters[b].map(([ch, name], i) => { const items = list.filter((t) => t.ch === ch), cc = counts(b, ch); return `
+            <section class="unit" id="u-${ch}" aria-labelledby="uh-${ch}">
+              <header class="unit-h"><p class="unit-k">Unit ${i + 1}</p><h2 id="uh-${ch}">${esc(name)}</h2><p class="unit-c">${cc.n} lesson${cc.n > 1 ? 's' : ''} · ${cc.qed} mastered</p></header>
+              <ol class="lessons">${items.map((t) => { const lec = LECTURES.includes(t.id), sp = steps(t.id); return `
+                <li><a class="lr${t.id === n.id ? ' next' : ''}" href="#t/${t.id}">
+                  <span class="lr-n">${EL.num(t.id)}</span>
+                  ${dot(t.id)}
+                  <span class="lr-b"><span class="lr-t">${esc(t.title)}</span><span class="lr-s">${EL.mtext(t.s)}</span></span>
+                  <span class="lr-tags">${lec ? `<span class="tag lec">▶ ${LEN[t.id]} min</span>` : ''}${t.id === n.id ? '<span class="tag up">Up next</span>' : ''}${sp.learn && !sp.practise ? '<span class="tag">Notes read</span>' : ''}</span>
+                  ${chev}
+                </a></li>`; }).join('')}</ol>
+            </section>`; }).join('')}</div>
+        </div>
+      </div>`;
+    const tocB = $$('.toc button', view);
+    tocB.forEach((bt) => (bt.onclick = () => $('#u-' + bt.dataset.ch).scrollIntoView({ behavior: EL.reduced() ? 'auto' : 'smooth', block: 'start' })));
+    /* the unit being read is marked in the list of units */
+    watchIn($$('.unit', view), (es) => es.forEach((e) => { if (e.isIntersecting) tocB.forEach((bt) => bt.classList.toggle('on', 'u-' + bt.dataset.ch === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
+    const look = wide() ? { off: [0.66, 0.3], fit: b === 'ig' ? 0.56 : 0.5, alpha: 0.75 } : { off: [0.42, 0.5], fit: 0.3, alpha: 0.2 };
+    stageTo(SHAPE[b], look);
+    fadeOut(SHAPE[b], look, $('#cp', view));
+  }
+
+  /* ---------- a lesson: Watch → Learn → Practise ---------- */
   function topicPage(view, id, tab) {
     const t = EL.byId[id]; if (!t) return home(view);
     EL.P.last = id; EL.save();
     const B = book(t.b), list = EL.ofBook(t.b), i = list.indexOf(t), prev = list[i - 1], next = list[i + 1];
+    const unit = list.filter((x) => x.ch === t.ch), ui = unit.indexOf(t);
     const hasLec = LECTURES.includes(id), gen = EL.gens[id], wr = EL.written[id];
-    tab = tab || (hasLec ? 'watch' : 'read');
-    const chName = EL.chapters[t.b].find((c) => c[0] === t.ch)[1];
+    if (tab === 'read') tab = 'learn';
+    tab = tab || (hasLec ? 'watch' : 'learn');
+    const sp = steps(id);
+    const STEPS = [['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming soon'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon']];
     view.innerHTML = `
-      <nav class="ln" aria-label="${esc(t.title)}"><div class="ln-in">
-        <a class="ln-t" href="#book/${t.b}"><span>${EL.num(id)}</span> ${esc(t.title)}</a>
-        <div class="ln-links ln-tabs" role="tablist">${[['watch', 'Watch'], ['read', 'Read'], ['practise', 'Practise']].map(([k, l]) => `<a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="${k === tab ? 'on' : ''}">${l}</a>`).join('')}</div>
-        ${next ? `<a class="pill small" href="#t/${next.id}">Next</a>` : `<a class="pill small" href="#book/${t.b}">Book ${B.n}</a>`}
-      </div></nav>
-      <header class="th">
-        <p class="th-k"><a href="#book/${t.b}">Book ${B.n}</a> · ${esc(chName)} · ${esc(t.ref)}</p>
-        <h1 class="th-t">${esc(t.title)}. ${mark(id)}</h1>
-        <p class="th-sub">${EL.mtext(t.s)}</p>
-        <div class="th-tabs" role="tablist" aria-label="Ways to learn this proposition">
-          ${[['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming'], ['read', 'Read', 'The key ideas'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming']].map(([k, l, s]) => `<a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="th-tab${k === tab ? ' on' : ''}"><b>${l}</b><small>${s}</small></a>`).join('')}
-        </div>
+      <header class="lp" id="lp">
+        <p class="lp-crumb"><a href="#book/${t.b}">${esc(B.title)}</a> ${chev} ${esc(unitName(t))}</p>
+        <p class="lp-num">Lesson ${EL.num(id)} · ${esc(t.ref)}</p>
+        <h1 class="lp-t">${esc(t.title)}${EL.state(id) === 'qed' ? ' <span class="qed-mark" title="Mastered">∎</span>' : ''}</h1>
+        <p class="lp-sum">${EL.mtext(t.s)}</p>
+        <ol class="steps" role="tablist" aria-label="Steps in this lesson">${STEPS.map(([k, l, s], n) => `<li><a role="tab" href="#t/${id}/${k}" aria-selected="${k === tab}" class="step${k === tab ? ' on' : ''}${sp[k] ? ' done' : ''}${k === 'watch' && !hasLec ? ' off' : ''}"><span class="step-i">${sp[k] ? '✓' : n + 1}</span><span class="step-b"><b>${l}</b><small>${s}</small></span></a></li>`).join('')}</ol>
       </header>
-      <section class="tb tb-${tab}" id="pane"></section>
-      <nav class="pn" aria-label="Neighbouring propositions"><div class="pn-in">${prev ? `<a href="#t/${prev.id}" class="pn-p"><small>Previous · ${EL.num(prev.id)}</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#t/${next.id}" class="pn-n"><small>Next · ${EL.num(next.id)}</small><span>${esc(next.title)}</span></a>` : '<span></span>'}</div></nav>`;
-    const pane = $('#pane');
-    const look = wide() ? { off: [0.62, -0.12], fit: 0.6, alpha: 0.38 } : { off: [0, 0.62], fit: 0.42, alpha: 0.4 };
+      <div class="lb tab-${tab}">
+        <div class="lb-in">
+          <aside class="side" id="side" aria-label="Lessons in this unit">
+            <button type="button" class="side-tog" aria-expanded="false" aria-controls="side-p"><span><b>${esc(unitName(t))}</b> · lesson ${ui + 1} of ${unit.length}</span><span class="side-ar" aria-hidden="true">›</span></button>
+            <div class="side-p" id="side-p">
+              <p class="side-k">${esc(unitName(t))}<span class="side-c">Lesson ${ui + 1} of ${unit.length}</span></p>
+              <ol>${unit.map((x) => `<li><a href="#t/${x.id}" class="${x.id === id ? 'on' : ''}"${x.id === id ? ' aria-current="page"' : ''}>${dot(x.id)}<span class="side-n">${EL.num(x.id)}</span><span class="side-t">${esc(x.title)}</span></a></li>`).join('')}</ol>
+              <a class="side-all" href="#book/${t.b}">All units in ${esc(B.short)} ${chev}</a>
+            </div>
+          </aside>
+          <div class="main" id="pane"></div>
+        </div>
+      </div>
+      <nav class="pn" aria-label="Neighbouring lessons"><div class="pn-in">${prev ? `<a href="#t/${prev.id}" class="pn-p"><small>Previous · ${EL.num(prev.id)}</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#t/${next.id}" class="pn-n"><small>Next · ${EL.num(next.id)}</small><span>${esc(next.title)}</span></a>` : '<span></span>'}</div></nav>`;
+    const pane = $('#pane'), tog = $('.side-tog', view);
+    tog.onclick = () => { const o = $('#side').classList.toggle('open'); tog.setAttribute('aria-expanded', o); };
+    const look = wide() ? { off: [0.66, 0.36], fit: 0.42, alpha: 0.45 } : { off: [0.42, 0.5], fit: 0.3, alpha: 0.16 };
     stageTo(SHAPE[t.b], look);
-    fadeOut(SHAPE[t.b], look, $('.th', view));
-    if (tab === 'watch') watch(pane, t, hasLec);
-    else if (tab === 'practise') practise(pane, t);
-    else read(pane, t);
+    fadeOut(SHAPE[t.b], look, $('#lp', view));
+    const nextStep = (label, href) => `<p class="nextstep"><a class="pill" href="${href}">${label}</a></p>`;
+    if (tab === 'watch') watch(pane, t, hasLec, nextStep('Next: Learn the key ideas', `#t/${id}/learn`));
+    else if (tab === 'practise') practise(pane, t, next);
+    else learn(pane, t, nextStep('Next: Practise', `#t/${id}/practise`));
   }
 
-  function watch(pane, t, hasLec) {
+  function watch(pane, t, hasLec, after) {
     if (!hasLec) {
-      pane.innerHTML = `<div class="tb-in"><div class="card soon"><h2 class="card-h">The lecture is being made.</h2><p>The seventeen-minute lecture for this proposition is in production. The notes and the practice are complete now. It will cover:</p>
-        <ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol>
-        <p class="card-go"><a class="pill" href="#t/${t.id}/read">Read the key ideas</a> ${EL.gens[t.id] || EL.written[t.id] ? `<a class="ax-link dark" href="#t/${t.id}/practise">Practise ${chev}</a>` : ''}</p></div></div>`;
+      pane.innerHTML = `<div class="card soon"><h2 class="card-h">The lecture for this lesson is being made.</h2><p>Everything else is ready: the key ideas, worked examples and practice. The lecture will cover:</p>
+        <ol class="keys">${t.k.map((k) => `<li>${EL.mtext(k)}</li>`).join('')}</ol></div>${after}`;
       return;
     }
-    pane.innerHTML = '<div class="tb-in wide"><div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p></div>';
+    pane.innerHTML = `<div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
     EL.loadLecture(t.id).then(() => {
       if (!document.getElementById('lec-host')) return;
       lecture = EL.lec.mount($('#lec-host'), t.id, { onPlay: () => { lecPlaying = true; hold(true); }, onPause: () => { lecPlaying = false; } });
     }).catch(() => { $('#lec-host').innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; });
   }
 
-  function read(pane, t) {
-    const done = !!EL.P.r[t.id];
-    pane.innerHTML = `<div class="tb-in">
-      <h2 class="tb-h">Key ideas.</h2>
-      <ol class="ideas">${t.k.map((k, i) => `<li class="card idea"><span class="idea-n">${i + 1}</span><div class="idea-b">${EL.mtext(k)}</div></li>`).join('')}</ol>
-      ${t.x ? `<aside class="card trap"><p class="trap-h">Watch out</p><p>${EL.mtext(t.x)}</p></aside>` : ''}
-      <p class="card-go"><button type="button" class="pill${done ? ' quiet' : ''}" id="mark-read">${done ? 'Read ✓' : 'I have read this'}</button> <a class="ax-link dark" href="#t/${t.id}/practise">Practise ${chev}</a></p>
-    </div>`;
-    $('#mark-read').onclick = (e) => { EL.P.r[t.id] = 1; EL.save(); e.target.textContent = 'Read ✓'; e.target.classList.add('quiet'); refreshMark(t.id); };
-  }
-  function refreshMark(id) { const h = $('.th-t'); if (h) { const s = h.querySelector('.st'); if (s) s.outerHTML = mark(id); } }
-
-  function practise(pane, t) {
+  /* Learn: key ideas, two worked examples revealed a step at a time, and the usual trap */
+  function learn(pane, t, after) {
     const gen = EL.gens[t.id], wr = EL.written[t.id];
+    const seed = [...t.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const ex = gen ? [gen(EL.rng(seed + 1)), gen(EL.rng(seed + 2))] : [];
+    pane.innerHTML = `
+      <h2 class="sec-t">Key ideas</h2>
+      <ol class="ideas">${t.k.map((k, i) => `<li class="card idea"><span class="idea-n">${i + 1}</span><div class="idea-b">${EL.mtext(k)}</div></li>`).join('')}</ol>
+      ${ex.length ? `<h2 class="sec-t">Worked examples</h2><p class="sec-p">Try each one first. Then reveal the solution a step at a time.</p>
+        ${ex.map((q, n) => `<div class="card ex" data-n="${n}"><p class="ex-k">Example ${n + 1}</p><div class="ex-q">${EL.mtext(q.q)}</div><ol class="ex-s">${q.sol.map((s) => `<li hidden>${EL.tex(s, true)}</li>`).join('')}<li class="ex-a" hidden>Answer: ${EL.tex(q.a)}</li></ol><button type="button" class="ax-link dark ex-go">Show the first step ${chev}</button></div>`).join('')}` : ''}
+      ${!gen && wr ? `<h2 class="sec-t">A worked example</h2><div class="card ex"><div class="ex-q">${EL.mtext(wr[0].q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(wr[0].a)}</div></details></div>` : ''}
+      ${t.x ? `<h2 class="sec-t">Watch out</h2><aside class="card trap"><p>${EL.mtext(t.x)}</p></aside>` : ''}
+      ${after}`;
+    $$('.ex', pane).forEach((card) => {
+      const go = $('.ex-go', card); if (!go) return;
+      go.onclick = () => {
+        const hidden = $$('.ex-s li[hidden]', card); if (!hidden.length) return;
+        hidden[0].hidden = false;
+        const left = hidden.length - 1;
+        if (!left) { go.hidden = true; } else go.innerHTML = (left === 1 ? 'Show the answer ' : 'Show the next step ') + chev;
+      };
+    });
+    /* reaching the bottom of Learn marks the notes as read */
+    const end = $('.nextstep', pane);
+    watchIn([end], (e) => { if (e[0].isIntersecting && !EL.P.r[t.id]) { EL.P.r[t.id] = 1; EL.save(); refreshSteps(t.id); } }, { threshold: 1 });
+  }
+  function refreshSteps(id) {
+    const sp = steps(id);
+    $$('.steps .step').forEach((a, n) => { const k = ['watch', 'learn', 'practise'][n]; a.classList.toggle('done', !!sp[k]); const i = $('.step-i', a); if (i) i.textContent = sp[k] ? '✓' : n + 1; });
+    $$('.side a.on .sd').forEach((d) => { const [c, l] = STATUS[EL.state(id)]; d.className = 'sd ' + c; d.title = l; });
+  }
+
+  function practise(pane, t, nextLesson) {
+    const gen = EL.gens[t.id], wr = EL.written[t.id];
+    const onward = nextLesson ? `<p class="nextstep"><a class="pill" href="#t/${nextLesson.id}">Next lesson: ${esc(nextLesson.title)}</a></p>` : '';
     if (!gen && wr) {
-      pane.innerHTML = `<div class="tb-in"><h2 class="tb-h">Written practice.</h2>${wr.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('')}
-        <p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p></div>`;
+      pane.innerHTML = `<h2 class="sec-t">Written practice</h2>${wr.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('')}
+        <p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p>${onward}`;
       return;
     }
-    if (!gen) { pane.innerHTML = '<div class="tb-in"><div class="card soon"><p>Practice for this proposition is on the way.</p></div></div>'; return; }
+    if (!gen) { pane.innerHTML = `<div class="card soon"><p>Practice for this lesson is on the way.</p></div>${onward}`; return; }
     let seed = (Date.now() % 1e9) | 0, q = null, tries = 0;
     EL.P.h = EL.P.h || {};
     const sc = () => EL.P.p[t.id] || [0, 0];
-    pane.innerHTML = `<div class="tb-in"><h2 class="tb-h">Practise.</h2><div class="card prac">
+    pane.innerHTML = `<div class="card prac">
       <div class="prac-top"><div class="dots" aria-hidden="true"></div><p class="prac-score" aria-live="polite"></p></div>
       <div class="q-q" id="q-q"></div>
       <form class="q-form" id="q-form" autocomplete="off"><label class="sr" for="q-in">Your answer</label><input id="q-in" class="q-in" inputmode="text" spellcheck="false" placeholder="Your answer"><button class="pill" type="submit">Check</button></form>
@@ -393,14 +438,16 @@
       <div class="q-sol" id="q-sol" hidden></div>
       <p class="q-go"><button type="button" class="ax-link dark" id="q-show">Show the solution ${chev}</button><button type="button" class="pill" id="q-next" hidden>Next question</button></p>
       <span class="stamp" aria-hidden="true">∎</span>
-    </div></div>`;
+    </div><div id="onward"></div>`;
     const sheet = $('.prac', pane);
     const score = () => {
       const [ok, n] = sc(), h = (EL.P.h[t.id] || []).slice(-8);
       $('.dots', pane).innerHTML = Array.from({ length: 8 }, (_, k) => `<i class="${h[k] == null ? '' : h[k] ? 'y' : 'n'}"></i>`).join('');
-      $('.prac-score', pane).innerHTML = n ? `<b>${ok}</b> right of ${n}${EL.state(t.id) === 'qed' ? ' · proved <span class="st qed">∎</span>' : n < 8 ? ` · ${8 - n} more to go` : ' · keep going to reach 80%'}` : 'Eight answers at 80% or better prove this proposition.';
+      const studied = !!EL.P.r[t.id] || (EL.P.w[t.id] || 0) > 300, hit = n >= 8 && ok / n >= 0.8;
+      $('.prac-score', pane).innerHTML = n ? `<b>${ok}</b> right of ${n}${EL.state(t.id) === 'qed' ? ' · mastered ∎' : hit && !studied ? ` · read <a href="#t/${t.id}/learn">Learn</a> to finish mastering this lesson` : n < 8 ? ` · ${8 - n} more to go` : ' · keep going to reach 80%'}` : 'Eight answers at 80% or better, after Learn, master this lesson.';
+      $('#onward').innerHTML = EL.state(t.id) === 'qed' ? onward : '';
     };
-    const record = (ok) => { const [a, n] = sc(); EL.P.p[t.id] = [a + (ok ? 1 : 0), n + 1]; (EL.P.h[t.id] = EL.P.h[t.id] || []).push(ok ? 1 : 0); if (EL.P.h[t.id].length > 12) EL.P.h[t.id].shift(); EL.save(); score(); refreshMark(t.id); };
+    const record = (ok) => { const [a, n] = sc(); EL.P.p[t.id] = [a + (ok ? 1 : 0), n + 1]; (EL.P.h[t.id] = EL.P.h[t.id] || []).push(ok ? 1 : 0); if (EL.P.h[t.id].length > 12) EL.P.h[t.id].shift(); EL.save(); score(); refreshSteps(t.id); };
     function fresh() {
       q = gen(EL.rng(seed++)); tries = 0; sheet.classList.remove('won');
       $('#q-q').innerHTML = EL.mtext(q.q); $('#q-how').textContent = q.how || '';
@@ -439,9 +486,11 @@
     teardown();
     const view = $('#view'), h = location.hash.replace(/^#/, '').split('/');
     view.classList.remove('calm');
-    if (h[0] === 'book') bookPage(view, h[1]);
-    else if (h[0] === 't') topicPage(view, h[1], h[2]);
+    if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
+    else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
     else home(view);
+    const cur = h[0] === 'book' ? h[1] : h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].b : '';
+    navbar(cur);
     view.classList.remove('in'); void view.offsetWidth; view.classList.add('in');
     document.body.dataset.page = h[0] === 't' ? 'topic' : h[0] === 'book' ? 'book' : 'home';
     document.title = h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].title + ' · Elements' : h[0] === 'book' && book(h[1]) ? book(h[1]).title + ' · Elements' : 'Elements · Mathematics';

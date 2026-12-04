@@ -7,18 +7,18 @@
   const R = String.raw;
 
   EL.books = [
-    { id: 'ig', n: 'I', title: 'IGCSE Mathematics', board: 'Cambridge IGCSE 0580 · Extended', sym: '√',
+    { id: 'ig', n: 'I', short: 'IGCSE', title: 'IGCSE Mathematics', board: 'Cambridge IGCSE 0580 · Extended', sym: '√',
       blurb: 'Number, algebra, geometry, trigonometry, vectors, probability and statistics, to the Extended tier.' },
-    { id: 'ma', n: 'II', title: 'A Level Mathematics', board: 'Pearson Edexcel 9MA0', sym: '∫',
-      blurb: 'Pure mathematics with statistics and mechanics: the full single A Level.' },
-    { id: 'fm', n: 'III', title: 'A Level Further Mathematics', board: 'Pearson Edexcel 9FM0', sym: 'ℂ',
-      blurb: 'Core Pure 1 and 2, then the optional papers: complex numbers, matrices, polar curves and beyond.' }
+    { id: 'ma', n: 'II', short: 'A Level', title: 'A Level Mathematics', board: 'Pearson Edexcel 9MA0', sym: '∫',
+      blurb: 'Pure mathematics with statistics and mechanics, in Year 1 and Year 2 order.' },
+    { id: 'fm', n: 'III', short: 'Further', title: 'A Level Further Mathematics', board: 'Pearson Edexcel 9FM0', sym: 'ℂ',
+      blurb: 'Core Pure in Year 1 and Year 2 order, then the optional papers.' }
   ];
 
   EL.chapters = {
     ig: [['num', 'Number'], ['alg', 'Algebra and graphs'], ['coord', 'Coordinate geometry'], ['geo', 'Geometry'], ['mens', 'Mensuration'], ['trig', 'Trigonometry'], ['vec', 'Transformations and vectors'], ['prob', 'Probability'], ['stat', 'Statistics']],
-    ma: [['pure', 'Pure mathematics'], ['stats', 'Statistics'], ['mech', 'Mechanics']],
-    fm: [['core', 'Core Pure Mathematics'], ['opt', 'Optional papers']]
+    ma: [['y1p', 'Year 1 · Pure'], ['y1s', 'Year 1 · Statistics'], ['y1m', 'Year 1 · Mechanics'], ['y2p', 'Year 2 · Pure'], ['y2s', 'Year 2 · Statistics'], ['y2m', 'Year 2 · Mechanics']],
+    fm: [['cp1', 'Core Pure · Year 1'], ['cp2', 'Core Pure · Year 2'], ['opt', 'Optional papers']]
   };
 
   const T = [];
@@ -267,11 +267,22 @@
     R`Geometric: $u_n = ar^{n-1}$, $\;S_n = \dfrac{a(1 - r^n)}{1 - r}$, $\;S_\infty = \dfrac{a}{1 - r}$ for $|r| < 1$.`,
     R`Recurrence $u_{n+1} = f(u_n)$ can be increasing, decreasing or periodic.`
   ], R`A sum to infinity exists only when $|r| < 1$.`);
-  t('ma', 'pure', 'ma-trig1', 'Radians and trigonometric identities', 'Pure 5.1–5.5', 'rad', 'Radians, arcs and sectors, small-angle approximations, identities and equations.', [
-    R`$\pi$ radians $= 180^\circ$. Arc $s = r\theta$, sector area $A = \frac12 r^2\theta$.`,
+  t('ma', 'pure', 'ma-trigratio', 'Trigonometric ratios', 'Pure 5.1', '△', 'The sine and cosine rules, the area of a triangle, and the graphs of sine, cosine and tangent.', [
+    R`Sine rule: $\dfrac{a}{\sin A} = \dfrac{b}{\sin B}$. Cosine rule: $a^2 = b^2 + c^2 - 2bc\cos A$. Area $= \frac12 ab\sin C$.`,
+    R`Use the cosine rule when you know two sides and the angle between them, or all three sides. Otherwise, the sine rule.`,
+    R`The ambiguous case: an angle found with the sine rule may also be $180^\circ - \theta$; check whether both fit the triangle.`
+  ], R`Your calculator must be in degrees here; radians come in Year 2.`);
+  t('ma', 'pure', 'ma-trig1', 'Trigonometric identities and equations', 'Pure 5.3, 5.7', 'sin', 'Using $\\sin^2\\theta + \\cos^2\\theta = 1$ and $\\tan\\theta = \\frac{\\sin\\theta}{\\cos\\theta}$, and solving equations in a given interval.', [
+    R`$\sin^2\theta + \cos^2\theta = 1$ and $\tan\theta = \dfrac{\sin\theta}{\cos\theta}$.`,
+    R`Solve $\sin x = k$: one answer from the calculator, the other is $180^\circ - x$; for $\cos x = k$ it is $360^\circ - x$; $\tan$ repeats every $180^\circ$.`,
+    R`For $\sin 2x = k$ on $0^\circ \le x < 360^\circ$, solve for $2x$ on $0^\circ \le 2x < 720^\circ$ first, then halve: expect four answers.`,
+    R`A quadratic in $\sin x$: factorise, then reject any factor such as $\sin x = 2$ that has no solutions.`
+  ], R`Never divide both sides by $\sin x$: you lose the solutions where $\sin x = 0$. Factorise instead.`);
+  t('ma', 'pure', 'ma-radians', 'Radians', 'Pure 5.1–5.2', 'rad', 'Radian measure, arc length and sector area, and the small-angle approximations.', [
+    R`$\pi$ radians $= 180^\circ$. Arc length $s = r\theta$; sector area $A = \frac12 r^2\theta$, with $\theta$ in radians.`,
     R`Small angles: $\sin\theta \approx \theta$, $\;\cos\theta \approx 1 - \frac{\theta^2}{2}$, $\;\tan\theta \approx \theta$.`,
-    R`$\sin^2\theta + \cos^2\theta = 1$, $\;\tan\theta = \dfrac{\sin\theta}{\cos\theta}$.`
-  ], R`Small-angle approximations need radians.`);
+    R`Exact values: $\sin\frac{\pi}{6} = \frac12$, $\cos\frac{\pi}{4} = \frac{\sqrt2}{2}$, $\tan\frac{\pi}{3} = \sqrt3$.`
+  ], R`The formulae $s = r\theta$ and $A = \frac12 r^2\theta$ need radians, never degrees.`);
   t('ma', 'pure', 'ma-trig2', 'Further trigonometry', 'Pure 5.6–5.9', 'R', R`sec, cosec, cot, inverse trig, compound and double angles, and $R\cos(\theta + \alpha)$.`, [
     R`$\sin(A \pm B) = \sin A\cos B \pm \cos A\sin B$, $\;\cos(A \pm B) = \cos A\cos B \mp \sin A\sin B$.`,
     R`$\sin 2A = 2\sin A\cos A$, $\;\cos 2A = 1 - 2\sin^2 A = 2\cos^2 A - 1$.`,
@@ -333,16 +344,31 @@
     R`Conclude in context, without certainty: "there is sufficient evidence to suggest…".`,
     R`For a normal mean, $\bar X \sim N\left(\mu, \frac{\sigma^2}{n}\right)$.`
   ], R`In a two-tailed test, compare with half the significance level in each tail.`);
-  t('ma', 'mech', 'ma-kinematics', 'Kinematics', 'Mech 6–7', 'suvat', 'Constant acceleration, variable acceleration with calculus, and projectiles.', [
-    R`$v = u + at$, $\;s = ut + \frac12at^2$, $\;v^2 = u^2 + 2as$, $\;s = \frac{(u + v)t}{2}$.`,
-    R`Variable acceleration: $v = \dfrac{ds}{dt}$, $a = \dfrac{dv}{dt}$; integrate to go back.`,
-    R`Projectiles: horizontal velocity constant; vertical acceleration $g$ downwards.`
+  t('ma', 'stats', 'ma-corr', 'Correlation and tests for the mean', 'Stats 5.2–5.3', 'ρ', 'Regression and the PMCC, testing for correlation, and testing the mean of a normal distribution.', [
+    R`The product moment correlation coefficient $r$ lies between $-1$ and $1$; test $H_0: \rho = 0$ by comparing $r$ with the critical value for the sample size.`,
+    R`For the mean of a normal population with known $\sigma$: $\bar X \sim N\!\left(\mu, \dfrac{\sigma^2}{n}\right)$ under $H_0$.`,
+    R`Find $P(\bar X \ge \bar x)$ (or $\le$) and compare with the significance level; conclude in context.`
+  ], R`The sample mean's standard deviation is $\frac{\sigma}{\sqrt n}$, not $\sigma$.`);
+  t('ma', 'mech', 'ma-kinematics', 'Kinematics', 'Mech 6–7', 'suvat', 'Constant acceleration with the suvat equations, and variable acceleration with calculus.', [
+    R`$v = u + at$, $\;s = ut + \frac12at^2$, $\;v^2 = u^2 + 2as$, $\;s = \frac{(u + v)t}{2}$, $\;s = vt - \frac12at^2$.`,
+    R`List $s, u, v, a, t$; three known values give the other two. Under gravity alone, $a = 9.8\ \text{m s}^{-2}$ downwards.`,
+    R`Variable acceleration: $v = \dfrac{ds}{dt}$, $a = \dfrac{dv}{dt}$; integrate to go back, using the initial conditions for the constant.`
   ], R`Choose a positive direction and stick to it; $g$ is then $-9.8$ if up is positive.`);
-  t('ma', 'mech', 'ma-forces', 'Forces and Newton’s laws', 'Mech 8', 'F', 'Newton’s laws, friction, inclined planes and connected particles.', [
-    R`$F = ma$ along the direction of motion, for each particle or for the whole system.`,
-    R`Friction $F \le \mu R$; when moving or on the point of moving, $F = \mu R$.`,
-    R`On a slope at angle $\alpha$: weight components $mg\sin\alpha$ down the slope and $mg\cos\alpha$ into it.`
+  t('ma', 'mech', 'ma-forces', 'Forces and Newton’s laws', 'Mech 8', 'F', 'Newton’s three laws, resolving forces, and connected particles over pulleys.', [
+    R`Newton's second law: resultant force $= ma$, along the direction of the acceleration.`,
+    R`Connected particles: write $F = ma$ for each particle (or for the whole system); a light inextensible string has the same tension throughout and both particles share the acceleration.`,
+    R`Over a smooth pulley with masses $m_1 > m_2$: $a = \dfrac{(m_1 - m_2)g}{m_1 + m_2}$.`
+  ], R`Draw a force diagram for each particle before writing any equation.`);
+  t('ma', 'mech', 'ma-friction', 'Forces and friction', 'Mech 8.5', 'μ', 'Friction, inclined planes and resolving forces in two directions.', [
+    R`Friction $F \le \mu R$; when moving or on the point of moving, $F = \mu R$, acting against the motion.`,
+    R`On a slope at angle $\alpha$: weight components $mg\sin\alpha$ down the slope and $mg\cos\alpha$ into it, so $R = mg\cos\alpha$ if nothing else acts.`,
+    R`Resolve parallel and perpendicular to the slope, not horizontally and vertically.`
   ], R`The normal reaction is not always $mg$; resolve perpendicular to the surface.`);
+  t('ma', 'mech', 'ma-projectiles', 'Projectiles', 'Mech 7.4', '⌒', 'Motion under gravity in two dimensions: time of flight, range and greatest height.', [
+    R`Split the motion: horizontally the velocity is constant, $x = (u\cos\alpha)t$; vertically, $a = -g$.`,
+    R`Time of flight on level ground: $\dfrac{2u\sin\alpha}{g}$. Greatest height: $\dfrac{(u\sin\alpha)^2}{2g}$. Range: $\dfrac{u^2\sin 2\alpha}{g}$.`,
+    R`Projected horizontally from height $h$: the time to land is $\sqrt{2h/g}$, and the horizontal distance is $u\sqrt{2h/g}$.`
+  ], R`Use the vertical motion to find the time, then the horizontal motion to find the distance.`);
   t('ma', 'mech', 'ma-moments', 'Moments', 'Mech 9', '⟲', 'Turning effects, equilibrium of rigid bodies, and ladders.', [
     R`Moment $=$ force $\times$ perpendicular distance from the pivot.`,
     R`In equilibrium the resultant force is zero and the total moment about any point is zero.`
@@ -373,14 +399,25 @@
     R`For $az^3 + bz^2 + cz + d = 0$: $\sum\alpha = -\frac ba$, $\sum\alpha\beta = \frac ca$, $\alpha\beta\gamma = -\frac da$.`,
     R`Real polynomials have non-real roots in conjugate pairs.`
   ], R`$\alpha^2 + \beta^2 + \gamma^2 = (\sum\alpha)^2 - 2\sum\alpha\beta$.`);
-  t('fm', 'core', 'fm-series', 'Series and Maclaurin', 'CP 4.2–4.3', 'Σr²', 'Standard sums, the method of differences and Maclaurin series.', [
+  t('fm', 'core', 'fm-series', 'Series', 'CP 4.2', 'Σr²', 'The standard sums of $r$, $r^2$ and $r^3$, and using them to sum other series.', [
     R`$\sum r = \frac12 n(n + 1)$, $\;\sum r^2 = \frac16 n(n + 1)(2n + 1)$, $\;\sum r^3 = \frac14 n^2(n + 1)^2$.`,
-    R`Maclaurin: $f(x) = f(0) + f'(0)x + \dfrac{f''(0)}{2!}x^2 + \cdots$`
+    R`Split a sum: $\sum (2r^2 - 3r) = 2\sum r^2 - 3\sum r$.`,
+    R`Sum from $r = k$ to $n$: $\sum_{r=k}^{n} = \sum_{r=1}^{n} - \sum_{r=1}^{k-1}$.`
   ], R`$\sum_{r=1}^{n} 1 = n$, not 1.`);
-  t('fm', 'core', 'fm-calc', 'Further calculus', 'CP 5', '∫∞', 'Improper integrals, mean value, volumes of revolution, and inverse trig integrals.', [
-    R`Volume about the $x$-axis: $V = \pi\displaystyle\int_a^b y^2\,dx$; about the $y$-axis: $\pi\displaystyle\int x^2\,dy$.`,
-    R`$\displaystyle\int \frac{1}{a^2 + x^2}dx = \frac1a\arctan\frac xa + c$, $\;\displaystyle\int \frac{1}{\sqrt{a^2 - x^2}}dx = \arcsin\frac xa + c$.`,
-    R`Improper integral: replace the infinite limit by $t$ and let $t \to \infty$.`
+  t('fm', 'core', 'fm-volumes', 'Volumes of revolution', 'CP 5.3', '⟳', 'Volumes of solids formed by rotating a region about the $x$- or $y$-axis.', [
+    R`About the $x$-axis: $V = \pi\displaystyle\int_a^b y^2\,dx$. About the $y$-axis: $V = \pi\displaystyle\int_c^d x^2\,dy$.`,
+    R`For a region between two curves, subtract the volumes (outer minus inner).`,
+    R`Models of real objects (a vase, a bowl): state the units and any assumption, such as negligible thickness.`
+  ], R`Square $y$ before integrating; $\pi\int y\,dx$ is not a volume.`);
+  t('fm', 'core', 'fm-maclaurin', 'Maclaurin series and differences', 'CP 4.3', 'Σxⁿ', 'Maclaurin series of standard functions, and summing series by the method of differences.', [
+    R`$f(x) = f(0) + f'(0)x + \dfrac{f''(0)}{2!}x^2 + \cdots + \dfrac{f^{(r)}(0)}{r!}x^r + \cdots$`,
+    R`$e^x = 1 + x + \frac{x^2}{2!} + \cdots$, $\;\ln(1 + x) = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots$ for $-1 < x \le 1$, $\;\sin x = x - \frac{x^3}{3!} + \cdots$`,
+    R`Method of differences: write the term as $f(r) - f(r + 1)$, list the first and last few terms, and cancel.`
+  ], R`Replace $x$ by $2x$ everywhere, including inside the powers: $(2x)^2 = 4x^2$.`);
+  t('fm', 'core', 'fm-calc', 'Methods in calculus', 'CP 5.1–5.2', '∫∞', 'Improper integrals, the mean value of a function, and integrals that give inverse trigonometric functions.', [
+    R`Improper integral: replace the infinite limit by $t$ and let $t \to \infty$: $\displaystyle\int_0^\infty e^{-kx}dx = \frac1k$.`,
+    R`Mean value of $f$ on $[a, b]$: $\dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx$.`,
+    R`$\displaystyle\int \frac{1}{a^2 + x^2}dx = \frac1a\arctan\frac xa + c$, $\;\displaystyle\int \frac{1}{\sqrt{a^2 - x^2}}dx = \arcsin\frac xa + c$.`
   ], R`Mean value is $\frac{1}{b - a}\int_a^b f(x)\,dx$, not the average of $f(a)$ and $f(b)$.`);
   t('fm', 'core', 'fm-vectors', 'Lines and planes', 'CP 6', '⟂', 'Vector and Cartesian equations of lines and planes, the scalar product, angles and distances.', [
     R`Line: $\mathbf r = \mathbf a + \lambda\mathbf d$. Plane: $\mathbf r\cdot\mathbf n = \mathbf a\cdot\mathbf n$, i.e. $ax + by + cz = d$.`,
@@ -422,9 +459,26 @@
     R`Route inspection: pair the odd vertices so that the added repeated routes are as short as possible.`
   ], R`Show the order in which arcs or vertices are chosen; the order earns the method marks.`);
 
+  const PLAN = {
+    ma: { y1p: ['ma-algebra', 'ma-ineq', 'ma-graphs', 'ma-coord', 'ma-poly', 'ma-proof', 'ma-binomial', 'ma-trigratio', 'ma-trig1', 'ma-vectors', 'ma-diff1', 'ma-int1', 'ma-explog'],
+      y1s: ['ma-sampling', 'ma-prob', 'ma-binom', 'ma-hyp'], y1m: ['ma-kinematics', 'ma-forces'],
+      y2p: ['ma-partial', 'ma-functions', 'ma-series', 'ma-radians', 'ma-trig2', 'ma-param', 'ma-diff2', 'ma-numeric', 'ma-int2'],
+      y2s: ['ma-corr', 'ma-normal'], y2m: ['ma-moments', 'ma-friction', 'ma-projectiles'] },
+    fm: { cp1: ['fm-complex1', 'fm-series', 'fm-roots', 'fm-volumes', 'fm-matrices', 'fm-proof', 'fm-vectors'],
+      cp2: ['fm-complex2', 'fm-maclaurin', 'fm-calc', 'fm-polar', 'fm-hyper', 'fm-de'],
+      opt: ['fm-fp1', 'fm-fs1', 'fm-fm1', 'fm-d1', 'fm-fp2'] }
+  };
+  const byId0 = Object.fromEntries(T.map((x) => [x.id, x]));
+  Object.entries(PLAN).forEach(([b, units]) => Object.entries(units).forEach(([ch, ids]) => ids.forEach((id) => { if (!byId0[id]) throw new Error('No lesson ' + id); byId0[id].ch = ch; })));
+  /* IGCSE keeps the order it is written in; the A Level courses follow PLAN. (The original positions are taken
+     before sorting, because some browsers sort in place.) */
+  const at = new Map(T.map((x, i) => [x, i]));
+  const key = (x) => { const bi = EL.books.findIndex((b) => b.id === x.b), ci = EL.chapters[x.b].findIndex((c) => c[0] === x.ch), li = PLAN[x.b] ? PLAN[x.b][x.ch].indexOf(x.id) : at.get(x); return bi * 1e6 + ci * 1e3 + li; };
+  T.sort((a, c) => key(a) - key(c));
   EL.topics = T;
   EL.byId = Object.fromEntries(T.map((x) => [x.id, x]));
   EL.ofBook = (b) => T.filter((x) => x.b === b);
-  /* proposition number within its book, e.g. I.14 */
-  EL.num = (id) => { const x = EL.byId[id]; const list = EL.ofBook(x.b); return EL.books.find((b) => b.id === x.b).n + '.' + (list.indexOf(x) + 1); };
+  /* lesson numbers: unit.lesson within the course, e.g. 2.5 */
+  EL.unitOf = (id) => { const x = EL.byId[id]; return EL.chapters[x.b].findIndex((c) => c[0] === x.ch); };
+  EL.num = (id) => { const x = EL.byId[id], u = EL.unitOf(id), list = EL.ofBook(x.b).filter((y) => y.ch === x.ch); return (u + 1) + '.' + (list.indexOf(x) + 1); };
 })();
