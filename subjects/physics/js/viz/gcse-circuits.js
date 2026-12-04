@@ -3,7 +3,7 @@
   const WL = window.WL, V = WL.vz, { clamp, lerp, ease } = V;
   const C = () => WL.C;
   const PX = 655, PW = 270, EQX = PX + PW / 2;
-  const lampI = (v) => (v <= 0 ? 0 : 0.155 * Math.pow(v, 0.369)), diodeI = (v) => (v < 0.5 ? 0 : 0.01 * (Math.exp((v - 0.5) / 0.06) - 1));
+  const lampI = (v) => (v <= 0 ? 0 : v / (5 + 2.5 * v)),   /* R = 5 + 2.5V ohms: 10 Ω at 2 V, 20 Ω at 6 V, and a straight start at 0 V */ diodeI = (v) => (v < 0.5 ? 0 : 0.01 * (Math.exp((v - 0.5) / 0.06) - 1));
 
   /* the test circuit: battery, variable resistor, ammeter, a component and a voltmeter across it */
   const testCircuit = (r, S, comp, I, Vv, o = {}) => {
