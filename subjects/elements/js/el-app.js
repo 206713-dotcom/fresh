@@ -175,7 +175,7 @@
         <div class="hm-in">
           <h1 id="hero-h" class="ax-word">Elements</h1>
           <p class="ax-tag">Maths, from first principles.</p>
-          <p class="hm-sub">Choose your course. Every lesson has a lecture or notes, worked examples, and practice that never runs out.</p>
+          <p class="hm-sub">Choose your course. Every lesson has a lecture, notes with worked examples, and practice that never runs out.</p>
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
           <div class="courses">${EL.books.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
             <a class="cc" href="#book/${b.id}">
