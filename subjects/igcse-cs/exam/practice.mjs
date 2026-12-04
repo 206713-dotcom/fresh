@@ -1,6 +1,7 @@
 import { banks, writtenBank, writtenMarks } from './bank.mjs';
 import { pythonModels } from './python-models.mjs';
 import { books } from './skills.mjs';
+import { wireCodeEditor } from './editor.mjs';
 import { markAnswer } from './marking.mjs';
 
 
@@ -36,7 +37,7 @@ function details(label, content) {
   return element;
 }
 
-function editor(label, key) {
+function editor(label, key, language) {
   const wrapper = node('label', label);
   const input = node('textarea');
   input.spellcheck = false;
@@ -55,7 +56,11 @@ function editor(label, key) {
     }
   });
   wrapper.append(input, status);
-  return { wrapper, input };
+  if (!language) return { wrapper, input };
+  const shell = node('div');
+  shell.className = 'cs-editor';
+  shell.append(wireCodeEditor(input, language), wrapper);
+  return { wrapper: shell, input };
 }
 
 function mountBank(output, bank, render, extraControl) {
@@ -85,9 +90,12 @@ function mountBank(output, bank, render, extraControl) {
   buttons.className = 'cs-controls';
   buttons.append(previous, next, random);
   const body = node('div');
-  output.append(wrapper, form, buttons, status);
-  if (extraControl) output.append(extraControl.wrapper);
-  output.append(body);
+  const controls = node('div');
+  controls.className = 'cs-question-tools';
+  controls.append(wrapper, form);
+  if (extraControl) controls.append(extraControl.wrapper);
+  status.className = 'cs-question-position';
+  output.append(controls, buttons, status, body);
   let index = 0;
   function show(value) {
     index = Math.min(bank.length - 1, Math.max(0, value));
@@ -117,14 +125,18 @@ function renderDrill([title, prompt, code, expected, solution], index) {
   const body = node('div');
   body.append(node('h3', title), node('p', prompt));
   if (!code) {
-    const draft = editor('Your pseudocode', index === 5 ? 'fresh:0478:drill-loop' : 'fresh:0478:drill:' + index);
-    draft.input.className = 'cs-code';
+    const draft = editor('Your pseudocode', index === 5 ? 'fresh:0478:drill-loop' : 'fresh:0478:drill:' + index, 'Pseudocode');
     body.append(draft.wrapper, details('Show worked solution', node('pre', solution)));
     return [body];
   }
   const label = node('label', 'Output');
   const input = node('input');
   input.type = 'text';
+  input.className = 'cs-output';
+  input.autocomplete = 'off';
+  input.autocapitalize = 'off';
+  input.spellcheck = false;
+  if (/^-?\d+$/.test(expected)) input.inputMode = 'numeric';
   label.append(input);
   const check = button('Check output');
   const status = node('p');
@@ -145,8 +157,7 @@ function renderDrill([title, prompt, code, expected, solution], index) {
 
 function questionView(task, coding, language) {
   const view = node('article');
-  const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''));
-  if (coding) draft.input.className = 'cs-code';
+  const draft = editor(coding ? 'Your solution' : 'Your answer', 'fresh:0478:' + task.id + (language === 'Python' ? ':python' : ''), coding ? language : undefined);
   const model = language === 'Python' ? (task.python ?? pythonModels[task.id]) : task.model;
   const mark = button('AI mark my answer');
   const status = node('p');
@@ -282,15 +293,36 @@ function renderFlowchart({ prompt, steps, explanation }) {
 }
 
 function renderSql([, prompt, query, headers, rows, source = books], index) {
-  const draft = editor('Your SQL query', 'fresh:0478:sql:' + index);
-  draft.input.className = 'cs-code';
+  const draft = editor('Your SQL query', 'fresh:0478:sql:' + index, 'SQL');
   const worked = node('div');
   worked.append(node('pre', query), node('h3', 'Expected output'), dataTable(headers, rows));
   return [node('p', prompt), node('h3', 'Books table'), dataTable(['Title', 'Category', 'Price'], source),
     draft.wrapper, details('Show model query and expected output', worked)];
 }
 
+const preferenceKey = 'fresh:0478:practice-settings';
+const examYears = ['2026', '2027', '2028'];
+let preferences = { year: '2027', languages: {} };
+try {
+  const saved = JSON.parse(localStorage.getItem(preferenceKey));
+  if (examYears.includes(saved?.year)) preferences.year = saved.year;
+  if (saved?.languages && typeof saved.languages === 'object') preferences.languages = saved.languages;
+} catch {
+  // The desk still works when settings storage is unavailable.
+}
+
+function savePreferences() {
+  try { localStorage.setItem(preferenceKey, JSON.stringify(preferences)); } catch { /* Storage is optional. */ }
+}
+
 export function mountPractice(output, section) {
+  const year = output.closest('.cs-practice').querySelector('#cs-exam-year');
+  year.value = preferences.year;
+  year.addEventListener('change', () => {
+    preferences.year = year.value;
+    savePreferences();
+  });
+
   if (section === 'written') {
     const marks = selectControl('Marks per question', writtenMarks.map(mark => [mark, mark + ' marks']));
     const body = node('div');
@@ -303,6 +335,16 @@ export function mountPractice(output, section) {
     showMarks();
   } else if (section === 'scenario') {
     const language = selectControl('Answer language', [['Pseudocode', 'Pseudocode'], ['Python', 'Python']]);
+    const preferredLanguage = () => preferences.languages[year.value] === 'Python' ? 'Python' : 'Pseudocode';
+    language.select.value = preferredLanguage();
+    language.select.addEventListener('change', () => {
+      preferences.languages[year.value] = language.select.value;
+      savePreferences();
+    });
+    year.addEventListener('change', () => {
+      language.select.value = preferredLanguage();
+      language.select.dispatchEvent(new Event('change'));
+    });
     mountBank(output, banks.scenario, task => [questionView(task, true, language.select.value)], language);
   } else {
     const render = {

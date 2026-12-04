@@ -1,4 +1,4 @@
-import {practiceSections, practiceView} from './exam/view.mjs';
+import {practiceSections, practiceView} from './exam/view.mjs?v=editor';
 import {PAPER1} from './content-p1.js';
 import {PAPER2} from './content-p2.js';
 import {TOOLS, mountTool} from './tools.js';
@@ -130,7 +130,6 @@ function home() {
       <p class="lead">Every syllabus point broken into clear notes, fully worked examples, exam-style questions with explanations, mark-scheme practice and hands-on tools.</p>
       <div class="hero-actions">
         ${last ? `<a class="btn btn-sun" href="${href('topic', last.id, store.last.tab || 'learn', store.last.sub || '')}">Continue: ${esc(last.title)} →</a>` : `<a class="btn btn-sun" href="${href('topic', '1')}">Start with Topic 1 →</a>`}
-        <a class="btn" href="${href('exam')}">Exam Practice Desk</a>
         <a class="btn btn-rv" href="${href('revise')}">⚡ Revise with flashcards</a>
         <a class="btn btn-kt" href="${href('terms')}"><span aria-hidden="true">{ }</span> ${buildTerms(TOPICS).length} key terms</a>
       </div>
@@ -144,6 +143,11 @@ function home() {
       </ul>
     </div>
   </section>
+  <a class="cs-desk-launch" href="${href('exam')}">
+    <span class="cs-desk-icon" aria-hidden="true">&gt;_</span>
+    <span><strong>Exam Practice Desk</strong><small>Practise pseudocode, 15-mark scenarios, trace tables, SQL and more.</small></span>
+    <span class="cs-desk-arrow" aria-hidden="true">→</span>
+  </a>
   ${weakest ? `<div class="callout callout-focus"><strong>Suggested focus:</strong> ${esc(weakest[0].title)} is your lowest-scoring topic so far (${weakest[1].mastery}%). <a href="${href('topic', weakest[0].id, 'practice')}">Practise it →</a></div>` : ''}
   <section class="paper"><div class="paper-head"><h2>Paper 1 <span>Computer systems</span></h2><p>Theory paper · 1 h 45 min · 75 marks</p></div>
     <div class="topic-grid">${TOPICS.filter(t => t.paper === 1).map(card).join('')}</div></section>
@@ -303,7 +307,7 @@ function render(focus = false) {
   if (route.page === 'exam') {
     const work = document.getElementById('cs-practice-work');
     const section = route.section;
-    import('./exam/practice.mjs').then(({mountPractice}) => {
+    import('./exam/practice.mjs?v=editor').then(({mountPractice}) => {
       if (!work.isConnected) return;
       work.replaceChildren();
       mountPractice(work, section);

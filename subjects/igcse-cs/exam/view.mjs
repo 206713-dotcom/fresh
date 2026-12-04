@@ -18,6 +18,11 @@ export function practiceView(section) {
       <h1 id="cs-practice-title">Exam Practice Desk</h1>
       <p>Work through original practice questions and check your answers against explanations or worked solutions.</p>
     </header>
+    <div class="cs-desk-settings">
+      <label for="cs-exam-year">Exam year</label>
+      <select id="cs-exam-year"><option>2026</option><option selected>2027</option><option>2028</option></select>
+      <p>The desk remembers your scenario language for each exam year.</p>
+    </div>
     <nav class="cs-tabs" aria-label="Practice sections">${tabs}</nav>
     <section class="cs-card" aria-labelledby="cs-task-title">
       <h2 id="cs-task-title">${title}</h2>
