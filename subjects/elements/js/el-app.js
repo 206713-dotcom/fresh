@@ -9,7 +9,7 @@
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
-    'ma-proof': [
+    'ma-poly': [
       { q: 'Prove that the sum of any three consecutive integers is a multiple of 3.', a: 'Let the integers be $n, n + 1, n + 2$. Their sum is $3n + 3 = 3(n + 1)$, which is a multiple of 3 because $n + 1$ is an integer. ∎' },
       { q: 'Prove by contradiction that $\\sqrt 2$ is irrational.', a: 'Assume $\\sqrt2 = \\frac pq$ in lowest terms. Then $p^2 = 2q^2$, so $p^2$ is even, so $p$ is even: $p = 2k$. Then $4k^2 = 2q^2$, so $q^2 = 2k^2$ and $q$ is even. Both even contradicts lowest terms, so $\\sqrt 2$ is irrational. ∎' },
       { q: 'Disprove: "$n^2 + n + 41$ is prime for every positive integer $n$."', a: 'Counter-example: $n = 40$ gives $40^2 + 40 + 41 = 40(41) + 41 = 41^2$, which is not prime. One counter-example is enough.' },
@@ -24,8 +24,10 @@
       { q: 'Using a ruler and compasses only, construct the perpendicular bisector of a line $AB$ of length 8 cm. Describe each step.', a: 'Open the compasses to more than half of $AB$ (say 5 cm). Draw arcs above and below $AB$ from $A$, then from $B$ with the same radius. Join the two crossing points with a straight line. Leave the arcs showing.' },
       { q: 'A ship sails on a bearing of $070^\\circ$. What bearing must it sail on to return?', a: 'Add $180^\\circ$: $070^\\circ + 180^\\circ = 250^\\circ$.' }
     ],
-    'fm-d1': [
-      { q: 'Explain why Kruskal’s algorithm never creates a cycle, and state what it finds.', a: 'Each step adds the shortest remaining arc that does not join two vertices already connected; an arc that would form a cycle is rejected. It finds a minimum spanning tree.' },
+    'd1-algos': [
+      { q: 'Explain why Kruskal’s algorithm never creates a cycle, and state what it finds.', a: 'Each step adds the shortest remaining arc that does not join two vertices already connected; an arc that would form a cycle is rejected. It finds a minimum spanning tree.' }
+    ],
+    'd1-route': [
       { q: 'A network has odd vertices $A, B, C, D$ with shortest distances $AB = 7$, $CD = 5$, $AC = 4$, $BD = 6$, $AD = 9$, $BC = 8$. Which pairing should be repeated for the route inspection problem?', a: 'Pairings: $AB + CD = 12$, $AC + BD = 10$, $AD + BC = 17$. Choose $AC$ and $BD$, adding 10 to the total weight.' }
     ]
   };
@@ -418,10 +420,10 @@
 
   function practise(pane, t, nextLesson) {
     const gen = EL.gens[t.id], wr = EL.written[t.id];
+    const written = (list) => list.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('') + '<p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p>';
     const onward = nextLesson ? `<p class="nextstep"><a class="pill" href="#t/${nextLesson.id}">Next lesson: ${esc(nextLesson.title)}</a></p>` : '';
     if (!gen && wr) {
-      pane.innerHTML = `<h2 class="sec-t">Written practice</h2>${wr.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('')}
-        <p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p>${onward}`;
+      pane.innerHTML = `<h2 class="sec-t">Written practice</h2>${written(wr)}${onward}`;
       return;
     }
     if (!gen) { pane.innerHTML = `<div class="card soon"><p>Practice for this lesson is on the way.</p></div>${onward}`; return; }
@@ -436,7 +438,7 @@
       <div class="q-sol" id="q-sol" hidden></div>
       <p class="q-go"><button type="button" class="ax-link dark" id="q-show">Show the solution ${chev}</button><button type="button" class="pill" id="q-next" hidden>Next question</button></p>
       <span class="stamp" aria-hidden="true">∎</span>
-    </div><div id="onward"></div>`;
+    </div>${wr ? `<h2 class="sec-t">Written questions</h2>${written(wr)}` : ''}<div id="onward"></div>`;
     const sheet = $('.prac', pane);
     const score = () => {
       const [ok, n] = sc(), h = (EL.P.h[t.id] || []).slice(-8);
@@ -458,9 +460,7 @@
     }
     function check(src) {
       if (q.expr) return EL.sameExpr(src.replace(/^\s*[a-z]\s*(\(\s*[a-z]\s*\))?\s*=/i, '').replace(/^\s*(f'|dy\/dx)\s*\(?x?\)?\s*=/i, ''), q.expr, q.vars || ['x']) || (q.diffConst && sameUpToConst(src, q.expr));
-      const got = EL.values(src);
-      if (q.ordered) return got.length === q.nums.length && got.every((g, k) => Math.abs(g - q.nums[k]) <= Math.max(q.tol || 1e-3, Math.abs(q.nums[k]) * (q.tol || 1e-3) * 0.5));
-      return EL.sameNums(got, q.nums, q.tol || 1e-3);
+      return EL.checkNums(q, src);
     }
     function sameUpToConst(src, want) { const f = EL.parse(src.replace(/\+\s*c\s*$/i, '')), g = EL.parse(want); if (!f || !g) return false; const d = []; for (const x of [0.4, 0.9, 1.3, 1.8, 2.2]) { try { d.push(f({ x }) - g({ x })); } catch (e) { return false; } } return d.every((v) => isFinite(v) && Math.abs(v - d[0]) < 1e-6); }
     $('#q-form').onsubmit = (e) => {

@@ -116,6 +116,35 @@
     }
     return ok >= 6;
   };
+  /* is a typed numerical answer right? Every typed number must match one answer (in order when q.ordered).
+     When the hint asks for significant figures or decimal places (q.sf, q.dp), a number counts if it was typed to
+     at least that precision and rounds to the answer there; exact forms such as 3/4 or sqrt(2) must agree closely.
+     Otherwise a number counts within q.tol (absolute, or relative for big numbers). Brackets round coordinates,
+     "x =" and degree signs are ignored. */
+  EL.checkNums = function (q, src) {
+    const unwrap = (p) => {
+      p = p.trim(); const n = (c) => p.split(c).length - 1;
+      while (p[0] === '(' && n('(') > n(')')) p = p.slice(1).trim();
+      while (p.slice(-1) === ')' && n(')') > n('(')) p = p.slice(0, -1).trim();
+      return p;
+    };
+    const ps = String(src).replace(/°/g, '').split(/,|;|\bor\b|\band\b/i).map((p) => unwrap(p.replace(/^[^=]*=/, ''))).filter(Boolean);
+    const got = ps.map((p) => { const f = EL.parse(p); if (!f) return NaN; try { return f({}); } catch (e) { return NaN; } });
+    if (got.length !== q.nums.length || got.some((x) => !isFinite(x))) return false;
+    const t = q.tol || 1e-3;
+    const near = (p, g, w) => {
+      if (Math.abs(g - w) <= 1e-9 + Math.abs(w) * 1e-6) return true;
+      const m = /^[-+]?(\d*)(?:\.(\d*))?(?:e[-+]?\d+)?$/i.exec(p.replace(/[\s()]/g, '')), digits = m ? m[1] + (m[2] || '') : '';
+      const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+      /* the rounded answer itself (trailing zeros optional), or any longer answer that rounds to it */
+      if (q.sf) { const want = Number(w.toPrecision(q.sf)); return !!digits && (same(g, want) || (digits.replace(/^0+/, '').length >= q.sf && same(Number(g.toPrecision(q.sf)), want))); }
+      if (q.dp != null) { const want = EL.round(w, q.dp); return !!digits && (same(g, want) || ((m[2] || '').length >= q.dp && same(EL.round(g, q.dp), want))); }
+      return Math.abs(g - w) <= Math.max(t, Math.abs(w) * t * 0.5);
+    };
+    if (q.ordered) return got.every((g, k) => near(ps[k], g, q.nums[k]));
+    const used = q.nums.map(() => false);
+    return got.every((g, k) => { const j = q.nums.findIndex((w, i) => !used[i] && near(ps[k], g, w)); if (j < 0) return false; used[j] = true; return true; });
+  };
 
   /* ---------- maths rendering ---------- */
   EL.tex = (t, display) => { try { return katex.renderToString(t, { displayMode: !!display, throwOnError: false, strict: false }); } catch (e) { return EL.esc(t); } };
