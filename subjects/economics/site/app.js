@@ -31,7 +31,7 @@
   const LESSONS = [], BY = {}, CH = [];
   catalog.forEach((c, ci) => {
     const T = { i: ci, n: ci < 6 ? String(ci + 1) : 'Skills', title: c.title, hash: 'c' + (ci + 1), groups: [], lessons: [] };
-    c.groups.forEach(g => { const G = { title: g.title, lessons: [] }; T.groups.push(G);
+    c.groups.forEach(g => { const G = { title: g.title, lessons: [], code: ci < 6 ? `${ci + 1}.${T.groups.length + 1}` : '' }; T.groups.push(G);
       g.lessons.forEach(l => {
         const e = explanations[l.id] || [l.title], note = syllabusNotes[l.id], pts = pointsFor(l.id);
         const text = [...e.slice(1), ...(note ? note.paragraphs : []), ...pts.map(p => p.join(' ')), ...(workedNotes[l.id] || [])];
@@ -39,7 +39,10 @@
           blurb: firstSentence(e[1] || ''), codes: note ? note.codes : [], mins: Math.max(3, Math.round(words(text) / 190)), np: pts.length, nc: (flashcardDecks[l.id] || []).length };
         L.topics = [...new Set(L.codes.map(c => c.split('.').slice(0, 2).join('.')))];
         T.lessons.push(L); G.lessons.push(L); LESSONS.push(L); BY[L.id] = L;
-      }); });
+      });
+      // lessons are numbered inside their syllabus topic: 2.3, or 2.10a, 2.10b ... when a topic has several
+      if (G.code) G.lessons.forEach((L, k) => { L.code = G.lessons.length > 1 ? G.code + 'abcdefghij'[k] : G.code; L.sub = G.code; });
+    });
     CH.push(T);
   });
   const TOP = {}; CH.forEach(T => TOP[T.hash] = T);
@@ -249,7 +252,7 @@
     document.title = `${T.title} · EcBiz Economics`; const i = CH.indexOf(T), prev = CH[i - 1], next = CH[i + 1];
     view.innerHTML = `<div class="page" style="${hue(T)}">${crumbs([['#economics', 'Lessons'], ['', T.i < 6 ? 'Chapter ' + T.n : 'Exam skills']])}
       <header class="page-head"><p class="kicker">${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</p><h1>${esc(T.title)}</h1></header>
-      ${T.groups.map(G => `<section class="topic panel"><div class="topic-no"><b>${T.n === 'Skills' ? '✎' : T.n}</b>${ico(ICON[T.i])}</div><div class="topic-main"><h2>${esc(G.title)}<small>${plural(G.lessons.length, 'lesson')}</small></h2><div class="cards">${G.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.code}</b>${done.has(L.id) ? `<span class="tick is-done">${TICK}</span>` : L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><div class="lcard-foot"><span>${L.mins} min read</span><span>${plural(L.np, 'key point')}</span><span>${plural(L.nc, 'card')}</span></div></a>`).join('')}</div></div></section>`).join('')}
+      ${T.groups.map(G => `<section class="topic panel"><div class="topic-no"><b>${T.n === 'Skills' ? '✎' : T.n}</b>${ico(ICON[T.i])}</div><div class="topic-main"><h2>${G.code ? `<span class="topic-code">${G.code}</span>` : ''}${esc(G.title)}<small>${plural(G.lessons.length, 'lesson')}</small></h2><div class="cards">${G.lessons.map(L => `<a class="lcard panel" href="#${L.id}"><div class="lcard-top"><b>${L.code}</b>${done.has(L.id) ? `<span class="tick is-done">${TICK}</span>` : L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h3>${esc(L.title)}</h3><p>${esc(L.blurb)}</p><div class="lcard-foot"><span>${L.mins} min read</span><span>${plural(L.np, 'key point')}</span><span>${plural(L.nc, 'card')}</span></div></a>`).join('')}</div></div></section>`).join('')}
       <nav class="lect-nav" aria-label="Chapters">${prev ? `<a href="#${prev.hash}"><small>Previous chapter</small><b>${esc(prev.title)}</b></a>` : '<span></span>'}${next ? `<a href="#${next.hash}"><small>Next chapter</small><b>${esc(next.title)}</b></a>` : '<span></span>'}</nav></div>`;
   }
 
@@ -273,7 +276,7 @@
     const isDone = done.has(L.id), used = new Set();
     view.innerHTML = `<div class="lecture" style="${hue(T)}"><aside class="rail side" aria-label="Lessons in this chapter"><div class="rail-box panel"><h4>${T.i < 6 ? 'Chapter ' + T.n : 'Exam skills'}</h4>${T.lessons.map(l => `<a href="#${l.id}" class="${l === L ? 'is-on' : ''}${done.has(l.id) ? ' is-done' : ''}"><b>${l.code}</b><span>${esc(l.title)}</span></a>`).join('')}<h4 style="margin-top:10px">Go to</h4><a href="#${T.hash}" style="grid-template-columns:1fr">Chapter overview</a><a href="#economics" style="grid-template-columns:1fr">All chapters</a></div></aside>
       <article class="sheet">${crumbs([['#economics', 'Lessons'], ['#' + T.hash, T.title], ['', L.code]])}
-      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">0455 ${L.code}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min read</span><span>${plural(L.nc, 'flashcard')}</span>${L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">First look</span>${esc(e[1] || L.blurb)}</div></header>
+      <header class="lect-head" style="margin-top:14px"><div class="lect-tags"><span class="tag">${L.sub ? 'Syllabus 0455 · ' + L.sub : 'Exam skills ' + L.code}</span>${L.codes.map(c => `<span class="code-chip">${esc(c)}</span>`).join('')}<span>${L.mins} min read</span><span>${plural(L.nc, 'flashcard')}</span>${L.hasDiagram ? '<span class="live-dot">Diagram</span>' : ''}</div><h1>${esc(L.title)}</h1><div class="first-look"><span class="lbl">First look</span>${esc(e[1] || L.blurb)}</div></header>
       <section class="econ-lesson-video" aria-label="Lesson video" data-lesson-video></section>
       <div class="sec-chips" role="group" aria-label="Jump to a section">${secs.map((s, i) => `<button type="button" class="chip" data-sec="${i + 1}">${i + 1}. ${esc(s)}</button>`).join('')}</div>
       <div class="notes">

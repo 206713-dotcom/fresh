@@ -15,21 +15,21 @@
   const ORDER = ['chain', 'cash', 'breakeven', 'plc', 'stakeholders', 'trade'];
 
   // Business uses a light start screen, so the scene is drawn in deeper colours
-  const LIGHT = { lime: '#2f6b4f', gold: '#b8860b', peach: '#c8642f', cream: '#203e32', lav: '#6a4fc4', mint: '#2b8a7a', dim: '#7f9c8c', red: '#c0392b', sky: '#2f6fa8' };
+  const LIGHT = { lime: '#2f7a55', gold: '#b8892a', peach: '#b8672f', cream: '#36504a', lav: '#6a5a9a', mint: '#2a8577', dim: '#9fb5aa', red: '#c2483c', sky: '#3c7298' };
   function View(canvas, opts) {
-    if (opts && opts.light) Object.assign(K, LIGHT);
+    const light = !!(opts && opts.light); if (light) Object.assign(K, LIGHT);
     const g = canvas.getContext('2d'), reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
     let W = 0, H = 0, box = {}, wide = true, own = false, idea = 'chain', on = false, raf = 0, last = 0, t0 = 0;
     const A = {}; ORDER.forEach(k => A[k] = 0);
     // narrow screens: devices.css can give the scene its own grid row (--town-own-row: 1), so it fills that row instead of sitting faded behind the copy
-    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); own = getComputedStyle(canvas).getPropertyValue('--town-own-row').trim() === '1'; wide = W >= 980 && !own; box = wide ? { x: W * 0.53, y: H * 0.14, w: W * 0.4, h: H * 0.62 } : own ? { x: W * 0.08, y: H * 0.12, w: W * 0.84, h: H * 0.7 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
+    function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); own = getComputedStyle(canvas).getPropertyValue('--town-own-row').trim() === '1'; wide = W >= 980 && !own; box = wide ? { x: Math.max(W * 0.53, 600), y: H * 0.14, w: Math.min(700, W - Math.max(W * 0.53, 600) - W * 0.05 - 20), h: H * 0.62 } : own ? { x: W * 0.08, y: H * 0.12, w: W * 0.84, h: H * 0.7 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
     const X = u => box.x + u * box.w, Y = v => box.y + (1 - v) * box.h;
     function line(x1, y1, x2, y2, col, w, a = 1, dash) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
     function text(s, x, y, col, px = 14, al = 'left', a = 1, w = 600) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
     function glow(x, y, r, col, a = 1) { const gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.restore(); }
     function coin(x, y, r, a, spin) { const w = Math.max(0.8, Math.abs(Math.cos(spin)) * r); g.save(); g.globalAlpha = a; g.fillStyle = K.gold; g.beginPath(); g.ellipse(x, y, w, r, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(120,90,10,.6)'; g.lineWidth = 1; g.stroke(); g.restore(); }
     function crate(x, y, s, col, a) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.fillRect(x - s / 2, y - s / 2, s, s); g.strokeStyle = 'rgba(0,0,0,.25)'; g.lineWidth = 1; g.strokeRect(x - s / 2, y - s / 2, s, s); g.restore(); }
-    function rbox(x, y, w, h, col, a, fill = 'rgba(255,255,255,.07)') { g.save(); g.globalAlpha = a; g.fillStyle = fill; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, 14) : g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.stroke(); g.restore(); }
+    function rbox(x, y, w, h, col, a, fill = light ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.07)') { g.save(); g.globalAlpha = a; g.fillStyle = fill; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, 14) : g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.stroke(); g.restore(); }
     function curve(P, Q, bend, u) { const mx = (P[0] + Q[0]) / 2, my = (P[1] + Q[1]) / 2 - bend; return [(1 - u) * (1 - u) * P[0] + 2 * (1 - u) * u * mx + u * u * Q[0], (1 - u) * (1 - u) * P[1] + 2 * (1 - u) * u * my + u * u * Q[1]]; }
     function arc(P, Q, bend, col, a, w = 2, dash) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(P[0], P[1]); g.quadraticCurveTo((P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2 - bend, Q[0], Q[1]); g.stroke(); g.restore(); }
     function axes(a, xl, yl) { line(X(0), Y(0), X(0), Y(1.02), K.cream, 2, a * 0.7); line(X(0), Y(0), X(1.02), Y(0), K.cream, 2, a * 0.7); text(yl, X(0) - 10, Y(1.06), K.cream, 13, 'right', a * 0.8, 500); text(xl, X(1.02), Y(0) + 22, K.cream, 13, 'right', a * 0.8, 500); }
@@ -51,7 +51,7 @@
       if (a < 0.02) return; const cx = X(0.5), top = Y(0.86), bot = Y(0.1), w = box.w * 0.22, zero = Y(0.32);
       const bal = Math.sin(t * 0.6) * 0.32 + Math.sin(t * 1.3) * 0.12 + 0.18, lvl = lerp(zero, top, cl(bal / 0.6, -0.6, 1));
       rbox(cx, (top + bot) / 2, w, bot - top, K.cream, a * 0.6, 'rgba(255,255,255,.04)');
-      g.save(); g.globalAlpha = a * 0.8; g.fillStyle = bal >= 0 ? 'rgba(228,238,178,.55)' : 'rgba(255,138,122,.55)'; g.fillRect(cx - w / 2 + 3, Math.min(lvl, zero), w - 6, Math.abs(zero - lvl)); g.restore();
+      g.save(); g.globalAlpha = a * 0.8; g.fillStyle = bal >= 0 ? (light ? 'rgba(47,122,85,.2)' : 'rgba(228,238,178,.55)') : (light ? 'rgba(194,72,60,.2)' : 'rgba(255,138,122,.55)'); g.fillRect(cx - w / 2 + 3, Math.min(lvl, zero), w - 6, Math.abs(zero - lvl)); g.restore();
       line(cx - w / 2 - 14, zero, cx + w / 2 + 14, zero, K.cream, 1.5, a * 0.7, [4, 5]); text('0', cx - w / 2 - 20, zero, K.cream, 12, 'right', a * 0.7, 500);
       text(bal >= 0 ? 'Cash in the bank' : 'Overdraft', cx, bot + 22, bal >= 0 ? K.lime : K.red, 15, 'center', a);
       const ins = [['Customers', 0.88]], outs = [['Suppliers', 0.82], ['Wages', 0.58], ['Rent', 0.34]];
@@ -69,7 +69,7 @@
       const rv = p * q, tc = FC + vc * q, prof = rv >= tc; g.save(); g.globalAlpha = a * 0.3; g.fillStyle = prof ? K.gold : K.red; g.fillRect(X(q) - 3, Y(Math.max(rv, tc)), 6, Y(Math.min(rv, tc)) - Y(Math.max(rv, tc))); g.restore();
       line(X(q), Y(rv), X(q), Y(tc), prof ? K.gold : K.red, 5, a); line(X(q), Y(Math.min(rv, tc)), X(q), Y(0), K.cream, 1.2, a * 0.5, [3, 5]);
       text(prof ? 'Profit' : 'Loss', X(q) + 10, Y((rv + tc) / 2), prof ? K.gold : K.red, 15, 'left', a, 700);
-      glow(X(be), Y(p * be), 26, 'rgba(243,215,122,.7)', a); g.save(); g.globalAlpha = a; g.fillStyle = K.gold; g.beginPath(); g.arc(X(be), Y(p * be), 6, 0, TAU); g.fill(); g.restore();
+      glow(X(be), Y(p * be), 26, light ? 'rgba(201,154,46,.4)' : 'rgba(243,215,122,.7)', a); g.save(); g.globalAlpha = a; g.fillStyle = K.gold; g.beginPath(); g.arc(X(be), Y(p * be), 6, 0, TAU); g.fill(); g.restore();
       line(X(be), Y(p * be), X(be), Y(0), K.gold, 1.5, a * 0.7, [3, 5]); text('Break-even', X(be), Y(0) + 18, K.gold, 14, 'center', a);
     }
     function drawPlc(t, a) {
@@ -81,19 +81,19 @@
       g.save(); g.globalAlpha = a; g.strokeStyle = ext ? K.gold : K.lime; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); for (let i = 0; i <= Math.round(u * 80); i++) { const v = i / 80; i ? g.lineTo(X(v), Y(f(v, ext))) : g.moveTo(X(v), Y(f(v, ext))); } g.stroke(); g.restore();
       const st = [[0, 0.15, 'Introduction'], [0.15, 0.45, 'Growth'], [0.45, 0.68, 'Maturity'], [0.68, 1, ext ? 'Extension' : 'Decline']];
       st.forEach(([s0, s1, n], i) => { if (i) line(X(s0), Y(0), X(s0), Y(1), K.cream, 1, a * 0.25, [3, 6]); const here = u >= s0 && u < s1; text(n, X((s0 + s1) / 2), Y(1.02), here ? (ext && i === 3 ? K.gold : K.lime) : K.cream, here ? 15 : 13, 'center', a * (here ? 1 : 0.55)); });
-      glow(X(u), Y(f(u, ext)), 22, 'rgba(228,238,178,.7)', a); g.save(); g.globalAlpha = a; g.fillStyle = K.cream; g.beginPath(); g.arc(X(u), Y(f(u, ext)), 5.5, 0, TAU); g.fill(); g.restore();
+      glow(X(u), Y(f(u, ext)), 22, light ? 'rgba(47,122,85,.3)' : 'rgba(228,238,178,.7)', a); g.save(); g.globalAlpha = a; g.fillStyle = K.cream; g.beginPath(); g.arc(X(u), Y(f(u, ext)), 5.5, 0, TAU); g.fill(); g.restore();
       if (ext && u > 0.68) text('New flavour, new market, new look', X(0.84), Y(0.96), K.gold, 13, 'center', a, 600);
     }
     function drawStake(t, a) {
       if (a < 0.02) return; const cx = X(0.5), cy = Y(0.5), rx = box.w * 0.42, ry = box.h * 0.4;
       const S = [['Owners', 'profit'], ['Employees', 'pay and security'], ['Customers', 'low prices, quality'], ['Suppliers', 'regular orders'], ['Government', 'tax and jobs'], ['Community', 'jobs, clean air']];
       S.forEach(([n, wnt], i) => { const ang = i / S.length * TAU + t * 0.06 - Math.PI / 2, x = cx + Math.cos(ang) * rx, y = cy + Math.sin(ang) * ry; line(cx, cy, x, y, K.lime, 1.5, a * 0.3, [3, 6]); const u = (t * 0.4 + i / 6) % 1; coin(lerp(cx, x, u), lerp(cy, y, u), 3.5, a * Math.sin(u * Math.PI) * 0.9, t * 4 + i); glow(x, y, 34, 'rgba(228,238,178,.35)', a); g.save(); g.globalAlpha = a; g.fillStyle = K.lime; g.beginPath(); g.arc(x, y, 7, 0, TAU); g.fill(); g.restore(); text(n, x, y - 20, K.cream, 14, 'center', a); text(wnt, x, y + 20, K.lime, 12, 'center', a * 0.8, 400); });
-      glow(cx, cy, 60, 'rgba(243,215,122,.5)', a); rbox(cx, cy, 120, 46, K.gold, a, 'rgba(243,215,122,.12)'); text('The business', cx, cy, K.gold, 16, 'center', a, 700);
+      glow(cx, cy, 60, light ? 'rgba(201,154,46,.28)' : 'rgba(243,215,122,.5)', a); rbox(cx, cy, 120, 46, K.gold, a, light ? '#fffaf0' : 'rgba(243,215,122,.12)'); text('The business', cx, cy, K.gold, 16, 'center', a, 700);
     }
     function drawTrade(t, a) {
       if (a < 0.02) return; const P = [[0.1, 0.25, 'Exporter', K.lime], [0.5, 0.1, 'Supplier abroad', K.peach], [0.9, 0.3, 'Customers abroad', K.sky], [0.28, 0.82, 'Factory overseas', K.mint], [0.74, 0.8, 'Head office', K.lav]].map(p => [X(p[0]), Y(1 - p[1]), p[2], p[3]]);
       const R = [[0, 2], [1, 0], [1, 3], [3, 2], [4, 3], [0, 4], [4, 2]];
-      R.forEach(([i, j], k) => { const P0 = P[i], P1 = P[j], bend = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) * 0.18; arc(P0, P1, bend, 'rgba(228,238,178,.5)', a * 0.5, 1.5); const u = ((t * 0.12 + k * 0.13) % 1), p = curve(P0, P1, bend, u); crate(p[0], p[1], 9, K.lime, a * Math.sin(u * Math.PI)); const q = curve(P1, P0, -bend, u); coin(q[0], q[1], 4, a * Math.sin(u * Math.PI), t * 3 + k); });
+      R.forEach(([i, j], k) => { const P0 = P[i], P1 = P[j], bend = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) * 0.18; arc(P0, P1, bend, light ? 'rgba(47,122,85,.45)' : 'rgba(228,238,178,.5)', a * 0.5, 1.5); const u = ((t * 0.12 + k * 0.13) % 1), p = curve(P0, P1, bend, u); crate(p[0], p[1], 9, K.lime, a * Math.sin(u * Math.PI)); const q = curve(P1, P0, -bend, u); coin(q[0], q[1], 4, a * Math.sin(u * Math.PI), t * 3 + k); });
       P.forEach(p => { glow(p[0], p[1], 46, p[3] + '55', a); g.save(); g.globalAlpha = a; g.fillStyle = p[3]; g.beginPath(); g.arc(p[0], p[1], 9, 0, TAU); g.fill(); g.restore(); text(p[2], p[0], p[1] + 24, K.cream, 13, 'center', a, 500); });
       const r = 1.25 + Math.sin(t * 0.4) * 0.15; text(`$1 = ${r.toFixed(2)} €   ·   ${r > 1.25 ? 'exports dearer abroad' : 'exports cheaper abroad'}`, X(0.5), Y(1.02), K.gold, 14, 'center', a, 600);
     }
@@ -103,6 +103,7 @@
       const k = reduce ? 1 : 1 - Math.pow(0.0005, dt), others = Math.max(0, ...ORDER.filter(n => n !== idea).map(n => A[n]));
       ORDER.forEach(n => { if (n !== idea) A[n] = Math.max(0, A[n] - (reduce ? 1 : dt * 2.4)); else if (others < 0.08) A[n] += (1 - A[n]) * k; });
       g.clearRect(0, 0, W, H); const base = wide ? 1 : own ? 0.9 : 0.35; const tt = reduce ? 6 : t - t0;
+      if (light && (wide || own)) { const x0 = X(-0.08), y0 = Y(1.14), w0 = X(1.08) - x0, h0 = Y(-0.16) - y0; g.save(); g.fillStyle = 'rgba(255,255,255,.6)'; g.strokeStyle = 'rgba(20,42,35,.1)'; g.lineWidth = 1; g.beginPath(); g.roundRect ? g.roundRect(x0, y0, w0, h0, 22) : g.rect(x0, y0, w0, h0); g.fill(); g.stroke(); g.restore(); }
       ORDER.forEach(n => DRAW[n](tt, A[n] * base));
     }
     function frame(now) { if (!on) return; raf = requestAnimationFrame(frame); if (document.hidden) { last = now; return; } const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now; step(dt, now / 1000); }

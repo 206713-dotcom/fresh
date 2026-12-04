@@ -119,3 +119,18 @@ html.lx-on:root body .made-by { border-radius: 999px; }
   html.lx-on:root body a.panel:not(.vid):hover, html.lx-on:root body .lcard:hover, html.lx-on:root body .toolcard:hover,
   html.lx-on:root body .btn:hover, html.lx-on:root body .stage-pick a:hover { transform: none; }
 }
+
+/* ---------- very wide screens: keep the words and the live scene together (layout only) ---------- */
+@media (min-width: 1560px) {
+  #town { inset: 0 auto 0 50%; width: 1520px; margin-left: -760px; }
+  .start .start-main, .start .start-foot { width: 100%; max-width: 1520px; margin-inline: auto; }
+}
+
+/* ---------- section pages: a clean header, then the lessons in a tidy grid (layout only) ---------- */
+.topic { display: block; padding: 0; }
+.topic-no { display: none; }
+.topic-main { padding: 0; }
+.topic-main h2 { margin: 0; padding: 14px 20px; background: linear-gradient(90deg, color-mix(in srgb, var(--hue) 9%, #fff), transparent 70%); border-bottom: 1px solid rgba(20, 42, 35, .12); flex-wrap: wrap; gap: 4px 12px; }
+.topic-main .cards { padding: 16px 20px 20px; gap: 12px; }
+.topic .lcard p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 700px) { .topic-main h2 { padding: 12px 14px; } .topic-main .cards { padding: 12px 14px 14px; } }
