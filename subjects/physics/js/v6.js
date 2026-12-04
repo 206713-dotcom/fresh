@@ -2262,16 +2262,19 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     const notes = (WL.notes || {})[id] || null;
     const st = H().stageOf ? H().stageOf(id) || {} : {};
     const steps = (g && g.s) || [], chapters = [];
+    /* a visual lecture (js/tw-viz.js, js/viz/*.js), where one has been made: its chapters replace the text ones */
+    const V = WL.vizLoad ? await WL.vizLoad(id).catch(() => null) : null, skip = new Set((V && V.skip) || []);
     /* 1. the question */
     const hook = g && g.h ? sents(g.h) : sents(n.idea || n.summary);
     const ch1 = [titleScene(n, st.name || '')];
-    ch1.push(...textScenes('The question', 'Where this begins', hook.concat(fy && fy[0] ? sents(fy[0]) : [])));
+    if (V && V.hook) ch1.push(...V.hook); else ch1.push(...textScenes('The question', 'Where this begins', hook.concat(fy && fy[0] ? sents(fy[0]) : [])));
     if (steps.length) ch1.push(...listScenes('The plan', 'By the end of this lecture you will be able to explain', steps.map(([h]) => strip(h)), { intro: 'Here is the plan for this lecture.' }));
     chapters.push(['The question', ch1]);
     /* 2. the experiment */
-    const demo = demoScene(n) || filmScene(id); if (demo) chapters.push(['See it happen', [demo]]);
+    const demo = V && V.demo === false ? null : demoScene(n) || filmScene(id); if (demo) chapters.push(['See it happen', [demo]]);
     /* 3. the ideas, a chapter each */
-    if (steps.length) steps.forEach(([h, ps, o]) => {
+    if (V) V.chapters.forEach(([name, list]) => chapters.push([name, list]));
+    else if (steps.length) steps.forEach(([h, ps, o]) => {
       o = o || {}; const sc = [], name = strip(h);
       sc.push(...textScenes('The idea', name, (ps || []).flatMap(sents), { tex: o.e }));
       if (o.x) sc.push(...exampleScenes(name, o.x, { pause: 4 }));
@@ -2280,18 +2283,18 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     });
     else if (notes && notes.sec) notes.sec.forEach((x) => chapters.push([strip(x.h), textScenes('The idea', strip(x.h), (x.p || []).flatMap(sents).concat(x.box ? sents(x.box) : []), { tex: x.eq })]));
     /* 4. the derivation */
-    chapters.push(['The derivation', derivationScenes(n)]);
+    if (!skip.has('derivation')) chapters.push(['The derivation', derivationScenes(n)]);
     /* 5. why it has to be so */
     const why = [];
     if (fy && fy[1]) why.push(...textScenes('Why it has to be so', 'The picture', sents(fy[1])));
     if (fy && fy[2]) why.push(...textScenes('Why it has to be so', 'Why it must be so', sents(fy[2])));
     if (fy && fy[3]) why.push(...textScenes('Why it has to be so', 'A rough number', sents(fy[3])));
-    chapters.push(['Why it has to be so', why]);
+    if (!skip.has('why')) chapters.push(['Why it has to be so', why]);
     /* 6. where it breaks */
     const brk = [], asm = (n.assumptions || n.dassume || []).map(strip).filter(Boolean);
     if (asm.length) brk.push(...listScenes('Where it breaks', 'What we assumed', asm, { intro: 'Every result rests on assumptions. Here are the ones this one needs.', dot: 'gold' }));
     if (fy && fy[4]) brk.push(...textScenes('Where it breaks', 'What the picture leaves out', sents(fy[4])));
-    chapters.push(['Where it breaks', brk]);
+    if (!skip.has('breaks')) chapters.push(['Where it breaks', brk]);
     /* 7. common mistakes */
     chapters.push(['Common mistakes', g && g.m && g.m.length ? listScenes('Common mistakes', 'Mistakes to avoid', g.m.map(([a, b]) => `${strip(a)} ${strip(b)}`), { intro: 'Now the mistakes students make most often here, and what to do instead.', dot: 'red' }) : []]);
     /* 8. solving problems: medium ones first, then hard, then the rest */
@@ -2301,11 +2304,12 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     const probs = ((notes && notes.probs) || []).filter((p) => p && p.q && p.a && (p.s || []).length).map((p, i) => [p, i]).sort((a, b) => rank(a[0].l) - rank(b[0].l) || a[1] - b[1]).map((x) => x[0]);
     let pk = 0; const addProblem = () => { const p = probs[pk++]; if (p) solve.push(...problemScenes(p, pk)); return !!p; };
     addProblem(); addProblem();
-    chapters.push(['Solving problems', solve]);
+    if (!skip.has('problems')) chapters.push(['Solving problems', solve]);
     /* 9. summary */
     const sum = [];
-    if (notes && notes.sum && notes.sum.length) sum.push(...listScenes('Summary', 'The lecture in one minute', notes.sum, { intro: 'To finish, here is the whole lecture in one minute.', dot: 'green' }));
-    if (notes && notes.eqs && notes.eqs.length) {
+    if (V && V.summary) sum.push(...V.summary);
+    else if (notes && notes.sum && notes.sum.length) sum.push(...listScenes('Summary', 'The lecture in one minute', notes.sum, { intro: 'To finish, here is the whole lecture in one minute.', dot: 'green' }));
+    if (!(V && V.summary) && notes && notes.eqs && notes.eqs.length) {
       const E = notes.eqs.slice(0, 6);
       sum.push({ nocap: true, say: ['The equations to keep.', ...E.map(([t, m]) => `${strip(m)}: ${tSpeak(t)}.`), 'Close the lecture now and try to write these down from memory. Then check.'],
         draw(r, S) {
