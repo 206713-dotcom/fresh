@@ -2,7 +2,7 @@ name: Render Chemistry video-lesson narration
 on:
   push:
     branches: [main]
-    paths: ['.chem-narration/**', '.github/workflows/chemistry-narration.yml']
+    paths: ['.chem-narration/**', '.github/workflows/chemistry-narration.yml', 'subjects/chemistry/js/vl/**', 'subjects/chemistry/js/video-lessons.js']
   workflow_dispatch:
 concurrency:
   group: chemistry-narration
@@ -15,12 +15,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           sparse-checkout: |
             /.chem-narration/
-            /subjects/chemistry/audio/vl/
+            /subjects/chemistry/
+            !/subjects/chemistry/audio/
+            /subjects/chemistry/audio/vl/*.json
           sparse-checkout-cone-mode: false
+      # the words to record come straight from the lesson scripts, so a script edit can never leave the narration out of date
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read the lesson scripts
+        run: |
+          pip install --quiet playwright==1.49.1
+          (python3 -m http.server 8766 >/dev/null 2>&1 &)
+          sleep 2
+          python3 .chem-narration/cues.py "$(command -v google-chrome || command -v chromium)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cues
+          path: .chem-narration/cues.json
+          retention-days: 2
       - id: p
-        run: echo "todo=$(python3 .chem-narration/plan.py)" >> "$GITHUB_OUTPUT"
+        run: echo "todo=$(SPARSE=1 python3 .chem-narration/plan.py)" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
     if: needs.plan.outputs.todo != '[]'
@@ -34,8 +52,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           sparse-checkout: /.chem-narration/
           sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cues
+          path: .chem-narration
       - uses: actions/setup-node@v4
         with:
           node-version: '22.16.0'
@@ -66,6 +89,10 @@ jobs:
             /.chem-narration/
             /subjects/chemistry/audio/vl/
           sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: cues
+          path: .chem-narration
       - uses: actions/download-artifact@v4
         with:
           pattern: audio-*
