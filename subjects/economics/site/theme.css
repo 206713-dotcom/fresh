@@ -193,10 +193,19 @@ svg.figure { font-family: var(--display), system-ui, sans-serif; }
   a.panel:hover, .lcard:hover, .toolcard:hover, .chap-grid .chap:hover, .btn:hover, .start-picks a:hover { transform: none; }
 }
 
-/* very wide screens: keep the words and the live chart together */
+/* big screens: the words grow with the screen and market.js puts the chart right beside them, so there is no empty gap */
 @media (min-width: 1560px) {
-  #market { inset: 0 auto 0 50%; width: 1520px; margin-left: -760px; }
-  #start .start-main, #start .start-foot { width: 100%; max-width: 1520px; margin-inline: auto; }
+  #start .start-main { grid-template-columns: minmax(0, min(40vw, 900px)) 1fr; padding-left: clamp(96px, 5vw, 150px); }
+  #start .start-foot { padding-left: clamp(96px, 5vw, 150px); padding-right: clamp(28px, 3vw, 72px); }
+  #start .start-copy { gap: clamp(18px, 1.3vw, 28px); }
+  .start h1 { font-size: clamp(78px, 5.2vw, 132px); }
+  .start .lede { font-size: clamp(20px, 1.3vw, 28px); }
+  .start .eyebrow { font-size: clamp(14px, .78vw, 18px); }
+  .start .btn { height: clamp(48px, 2.7vw, 62px); font-size: clamp(15px, .95vw, 20px); padding: 0 clamp(20px, 1.4vw, 30px); }
+  .start-picks { max-width: min(40vw, 900px); gap: clamp(10px, .8vw, 16px); }
+  .start-picks a { padding: clamp(12px, .9vw, 20px) clamp(14px, 1vw, 22px); }
+  .start-picks b { font-size: clamp(17px, 1.1vw, 24px); }
+  .start-picks small { font-size: clamp(12.5px, .75vw, 16px); }
 }
 
 /* iPads and small laptops: the live chart gets its own space under the words instead of sitting faded behind them */

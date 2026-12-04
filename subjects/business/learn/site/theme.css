@@ -120,10 +120,15 @@ html.lx-on:root body .made-by { border-radius: 999px; }
   html.lx-on:root body .btn:hover, html.lx-on:root body .stage-pick a:hover { transform: none; }
 }
 
-/* ---------- very wide screens: keep the words and the live scene together (layout only) ---------- */
+/* ---------- big screens: the words grow with the screen and town.js puts the scene right beside them (no empty gap) ---------- */
 @media (min-width: 1560px) {
-  #town { inset: 0 auto 0 50%; width: 1520px; margin-left: -760px; }
-  .start .start-main, .start .start-foot { width: 100%; max-width: 1520px; margin-inline: auto; }
+  .start .start-main { grid-template-columns: minmax(0, min(40vw, 900px)) 1fr; padding-left: clamp(96px, 5vw, 150px); }
+  .start .start-foot { padding-left: clamp(96px, 5vw, 150px); padding-right: clamp(28px, 3vw, 72px); }
+  .start .start-copy { gap: clamp(18px, 1.3vw, 28px); }
+  html.lx-on:root body .start h1, .start h1 { font-size: clamp(88px, 5vw, 128px); }
+  html.lx-on:root body .start .lede, .start .lede { font-size: clamp(20px, 1.3vw, 28px); max-width: 32em; }
+  .start .btn { height: clamp(48px, 2.7vw, 62px); font-size: clamp(15px, .95vw, 20px); padding: 0 clamp(20px, 1.4vw, 30px); }
+  .start .stage-pick { max-width: min(40vw, 900px); }
 }
 
 /* ---------- section pages: a clean header, then the lessons in a tidy grid (layout only) ---------- */

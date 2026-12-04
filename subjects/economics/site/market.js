@@ -15,6 +15,14 @@
     trade: { label: 'Global trade', say: 'Countries specialise in what they produce at lower opportunity cost and trade the rest. Goods travel one way, payments come back, and exchange rates set the price of one currency in another.', key: [['Goods', K.lime], ['Payments', K.gold]] },
   };
   const ORDER = ['equilibrium', 'demand', 'supply', 'ceiling', 'flow', 'trade'];
+  // where the hero words end, in canvas pixels (the widest line of text, button or card)
+  function textRight(canvas) {
+    const copy = canvas.parentElement && canvas.parentElement.querySelector('.start-copy'); if (!copy) return 0;
+    const rg = document.createRange(); let r = 0;
+    copy.querySelectorAll('h1, .lede').forEach(e => { rg.selectNodeContents(e); r = Math.max(r, rg.getBoundingClientRect().right); });
+    copy.querySelectorAll('.start-cta > *, .start-picks, .stage-pick > *').forEach(e => { r = Math.max(r, e.getBoundingClientRect().right); });
+    return r ? r - canvas.getBoundingClientRect().left : 0;
+  }
 
   function View(canvas, opts) {
     const g = canvas.getContext('2d'), reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -23,13 +31,16 @@
     const people = []; let born = 0;   // born: when the curves first draw themselves in
     for (let i = 0; i < 26; i++) people.push({ side: i % 2, i, x: 0, y: 0, ph: rnd(i + 3) * TAU });
     function size() { const d = Math.min(devicePixelRatio || 1, 2); W = canvas.clientWidth || innerWidth; H = canvas.clientHeight || innerHeight; canvas.width = Math.round(W * d); canvas.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); // wide screens: the chart takes the free space right of the text and stops above the controls card
-      const foot = canvas.parentElement && canvas.parentElement.querySelector('.start-foot');
-      const left = Math.max(W * 0.56, 690), top = Math.max(H * 0.12, 70), bottom = foot && foot.offsetTop > top ? foot.offsetTop - 56 : H * 0.72;
-      const bw = W - left - W * 0.07 - 40, bh = bottom - top;
+      const foot = canvas.parentElement && canvas.parentElement.querySelector('.start-foot'), big = W >= 1560;
+      // big screens: start just right of where the words end, so the chart fills the screen with no empty gap
+      const left = big ? Math.max(textRight(canvas) + Math.max(110, W * 0.05), W * 0.42) : Math.max(textRight(canvas) + 56, W * 0.5);
+      const top = Math.max(H * (big ? 0.15 : 0.12), 70), bottom = foot && foot.offsetTop > top ? foot.offsetTop - 22 : H * 0.72;
+      // the paper card reaches 0.12 above and 0.14 below the axes, so it must still clear the controls card
+      const room = W - left - (big ? Math.max(W * 0.045, 80) : 36), bh = (bottom - top) / 1.14, bw = Math.min(room / 1.32, bh * (big ? 1.7 : 2.1));
       own = getComputedStyle(canvas).position !== 'absolute';   // theme.css gives the chart its own row on smaller screens
       wide = !own && W >= 980 && bw >= 300 && bh >= 240;
       const ow = Math.min(W * 0.74, (H - 84) * 1.5);
-      box = wide ? { x: left, y: top, w: bw, h: Math.min(bh, bw * 0.95) } : own ? { x: (W - ow) / 2, y: 34, w: ow, h: H - 84 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
+      box = wide ? { x: left + (room - bw * 1.32) / 2 + bw * 0.17, y: top, w: bw, h: Math.min(bh, bw * 0.95) } : own ? { x: (W - ow) / 2, y: 34, w: ow, h: H - 84 } : { x: W * 0.1, y: H * 0.08, w: W * 0.8, h: H * 0.42 }; }
     const X = u => box.x + u * box.w, Y = v => box.y + (1 - v) * box.h;
     // straight-line curves in unit space: demand P = a - Q, supply P = b + Q
     const dA = () => 0.92 + S.dShift * 0.24;
@@ -42,9 +53,10 @@
     }
     function line(x1, y1, x2, y2, col, w, a = 1, dash) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; if (dash) g.setLineDash(dash); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); g.restore(); }
     function text(s, x, y, col, px = 14, al = 'left', a = 1, w = 600) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y); g.restore(); }
+    function htext(s, x, y, col, px, al, a, w) { if (a < 0.02) return; g.save(); g.globalAlpha = a; g.font = `${w} ${px}px Jost, system-ui, sans-serif`; g.textAlign = al; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(255,255,255,.92)'; g.lineWidth = 4; g.strokeText(s, x, y); g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
     function glow(x, y, r, col, a = 1) { const gr = g.createRadialGradient(x, y, 1, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.save(); g.globalAlpha = a; g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); g.restore(); }
     function fig(x, y, s, col, a = 1) { g.save(); g.globalAlpha = a; g.fillStyle = col; g.beginPath(); g.arc(x, y - s * 1.05, s * 0.5, 0, TAU); g.fill(); g.beginPath(); g.moveTo(x - s * 0.72, y + s * 0.95); g.quadraticCurveTo(x - s * 0.78, y - s * 0.38, x, y - s * 0.4); g.quadraticCurveTo(x + s * 0.78, y - s * 0.38, x + s * 0.72, y + s * 0.95); g.closePath(); g.fill(); g.restore(); }
-    function coin(x, y, r, a, spin) { const w = Math.max(0.8, Math.abs(Math.cos(spin)) * r); g.save(); g.globalAlpha = a; g.fillStyle = K.gold; g.beginPath(); g.ellipse(x, y, w, r, 0, 0, TAU); g.fill(); g.strokeStyle = 'rgba(120,90,10,.6)'; g.lineWidth = 1; g.stroke(); g.restore(); }
+    function coin(x, y, r, a, spin) { if (a < 0.02) return; const w = Math.max(0.8, Math.abs(Math.cos(spin)) * r); g.save(); g.globalAlpha = a; g.fillStyle = '#9a7424'; g.beginPath(); g.ellipse(x, y + 1, w, r, 0, 0, TAU); g.fill(); g.fillStyle = K.gold; g.beginPath(); g.ellipse(x, y, w, r, 0, 0, TAU); g.fill(); if (w > r * 0.5) { g.fillStyle = '#f2dc96'; g.beginPath(); g.ellipse(x - w * 0.22, y - r * 0.24, w * 0.38, r * 0.38, 0, 0, TAU); g.fill(); } g.restore(); }
     function box2(x, y, w, h, label, col, a) { g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(255,255,255,.85)'; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, y - h / 2, w, h, 16) : g.rect(x - w / 2, y - h / 2, w, h); g.fill(); g.stroke(); g.restore(); text(label, x, y, col, 17, 'center', a, 600); }
     function curve(A, B, bend, u) { const mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2 - bend; return [(1 - u) * (1 - u) * A[0] + 2 * (1 - u) * u * mx + u * u * B[0], (1 - u) * (1 - u) * A[1] + 2 * (1 - u) * u * my + u * u * B[1]]; }
     function arc(A, B, bend, col, a, w = 2) { g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(A[0], A[1]); g.quadraticCurveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2 - bend, B[0], B[1]); g.stroke(); g.restore(); }
@@ -77,7 +89,7 @@
 
       // the figure card: soft white paper, a quiet grid, axes with arrowheads
       g.save(); g.globalAlpha = a * grow; g.fillStyle = 'rgba(255,255,255,.62)'; g.strokeStyle = 'rgba(20,42,35,.1)'; g.lineWidth = 1;
-      const cx0 = X(-0.08), cy0 = Y(1.12), cw = X(1.1) - cx0, ch = Y(-0.14) - cy0;
+      const cx0 = X(-0.17), cy0 = Y(1.12), cw = X(1.15) - cx0, ch = Y(-0.14) - cy0;
       g.beginPath(); g.roundRect ? g.roundRect(cx0, cy0, cw, ch, 20) : g.rect(cx0, cy0, cw, ch); g.fill(); g.stroke(); g.restore();
       for (let i = 1; i < 4; i++) { line(X(i / 4), Y(0), X(i / 4), Y(1), 'rgba(47,122,85,.08)', 1, a * grow); line(X(0), Y(i / 4), X(1), Y(i / 4), 'rgba(47,122,85,.08)', 1, a * grow); }
       arrow(X(0), Y(0), X(0), Y(lerp(0, 1.06, grow)), K.cream, a * 0.85, 1.8); arrow(X(0), Y(0), X(lerp(0, 1.06, grow)), Y(0), K.cream, a * 0.85, 1.8);
@@ -112,7 +124,7 @@
         good(lerp(X(1.05), tx + 10, u), ty + 10, f * 0.85);
       }
       glow(ex, ey, 30, 'rgba(201,154,46,.4)', ga); ring(ex, ey, 7, K.gold, ga); g.save(); g.globalAlpha = ga; g.fillStyle = K.gold; g.beginPath(); g.arc(ex, ey, 4, 0, TAU); g.fill(); g.restore();
-      text(moved > 0.5 ? 'E2' : 'E', ex + 12, ey - 14, K.gold, 14, 'left', ga, 700);
+      pill(moved > 0.5 ? 'E2' : 'E', ex + 24, ey - 4, '#8a6a14', ga, 'center', 13);
 
       // traders: buyers on the left, sellers on the right; the ones who trade stay bright
       text('Buyers', X(-0.11), Y(0.99), K.lime, 12, 'center', a * later, 700); text('Sellers', X(1.09), Y(0.99), K.peach, 12, 'center', a * later, 700);
@@ -131,24 +143,120 @@
         pill('Shortage', (X(qs) + X(qd)) / 2, sy2 - 18, '#8a6a14', c);
       }
     }
+    // ---------- shared bits for the flow and trade scenes ----------
+    function rr(x, y, w, h, r) { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); }
+    function paper(a) { if (a < 0.02) return; g.save(); g.globalAlpha = a; g.fillStyle = 'rgba(255,255,255,.62)'; g.strokeStyle = 'rgba(20,42,35,.1)'; g.lineWidth = 1; rr(X(-0.17), Y(1.12), X(1.15) - X(-0.17), Y(-0.14) - Y(1.12), 20); g.fill(); g.stroke(); g.restore(); }
+    // a quadratic arc from A to B (a positive bend lifts the middle), drawn up to u1 of its length
+    function qline(A, B, bend, col, w, a, dash, off, u1 = 1) {
+      if (a < 0.02 || u1 <= 0.001) return; g.save(); g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
+      if (dash) { g.setLineDash(dash); g.lineDashOffset = off || 0; }
+      g.beginPath(); for (let i = 0; i <= 36; i++) { const p = curve(A, B, bend, (i / 36) * u1); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } g.stroke(); g.restore(); }
+    function headAt(A, B, bend, u, col, a, s = 8) { if (a < 0.02) return; const p = curve(A, B, bend, u), q = curve(A, B, bend, u + 0.01), ang = Math.atan2(q[1] - p[1], q[0] - p[0]); g.save(); g.globalAlpha = a; g.fillStyle = col; g.translate(p[0], p[1]); g.rotate(ang); g.beginPath(); g.moveTo(s, 0); g.lineTo(-s * 0.65, -s * 0.65); g.lineTo(-s * 0.65, s * 0.65); g.closePath(); g.fill(); g.restore(); }
+    function icon(kind, cx, cy, s, col) {
+      g.save(); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.9; g.lineJoin = 'round'; g.lineCap = 'round'; g.beginPath();
+      if (kind === 'house') { g.moveTo(cx - s, cy - s * 0.05); g.lineTo(cx, cy - s); g.lineTo(cx + s, cy - s * 0.05); g.moveTo(cx - s * 0.72, cy - s * 0.3); g.lineTo(cx - s * 0.72, cy + s * 0.85); g.lineTo(cx + s * 0.72, cy + s * 0.85); g.lineTo(cx + s * 0.72, cy - s * 0.3); g.stroke(); g.fillRect(cx - s * 0.2, cy + s * 0.25, s * 0.4, s * 0.6); }
+      else if (kind === 'factory') { g.moveTo(cx - s, cy + s * 0.85); g.lineTo(cx - s, cy - s * 0.1); g.lineTo(cx - s * 0.4, cy - s * 0.5); g.lineTo(cx - s * 0.4, cy - s * 0.1); g.lineTo(cx + s * 0.2, cy - s * 0.5); g.lineTo(cx + s * 0.2, cy - s); g.lineTo(cx + s * 0.65, cy - s); g.lineTo(cx + s * 0.65, cy + s * 0.85); g.closePath(); g.stroke(); }
+      else if (kind === 'bank' || kind === 'gov') {
+        if (kind === 'bank') { g.moveTo(cx - s, cy - s * 0.35); g.lineTo(cx, cy - s); g.lineTo(cx + s, cy - s * 0.35); g.closePath(); }
+        else { g.arc(cx, cy - s * 0.35, s * 0.55, Math.PI, 0); g.moveTo(cx - s, cy - s * 0.35); g.lineTo(cx + s, cy - s * 0.35); }
+        for (let i = -1; i <= 1; i++) { g.moveTo(cx + i * s * 0.6, cy - s * 0.15); g.lineTo(cx + i * s * 0.6, cy + s * 0.6); }
+        g.moveTo(cx - s, cy + s * 0.85); g.lineTo(cx + s, cy + s * 0.85); g.stroke(); }
+      else if (kind === 'globe') { g.arc(cx, cy, s, 0, TAU); g.moveTo(cx - s, cy); g.lineTo(cx + s, cy); g.moveTo(cx + s * 0.45, cy - s * 0.9); g.ellipse(cx, cy, s * 0.45, s, 0, -Math.PI / 2, Math.PI * 1.5); g.stroke(); }
+      g.restore(); }
+    // a white card with a coloured icon badge, a title and a small line under it
+    function card(x, y, w, h, title, sub, col, a, kind) {
+      if (a < 0.02) return; const bs = Math.min(19, h * 0.3); g.save(); g.font = `700 ${Math.min(17, h * 0.27)}px Jost, system-ui, sans-serif`; let need = g.measureText(title).width; g.font = '500 12px Jost, system-ui, sans-serif'; if (sub) need = Math.max(need, g.measureText(sub).width); g.restore(); w = Math.max(w, need + bs * 2 + 40);
+      const x0 = x - w / 2, y0 = y - h / 2, r = Math.min(18, h / 2.6);
+      g.save(); g.globalAlpha = a * 0.09; g.fillStyle = '#14322a'; rr(x0 + 1, y0 + 6, w, h, r); g.fill();
+      g.globalAlpha = a; g.fillStyle = '#fff'; rr(x0, y0, w, h, r); g.fill(); g.globalAlpha = a * 0.5; g.strokeStyle = col; g.lineWidth = 1.5; g.stroke();
+      g.globalAlpha = a * 0.12; g.fillStyle = col; g.beginPath(); g.arc(x0 + bs + 12, y, bs, 0, TAU); g.fill(); g.globalAlpha = a; icon(kind, x0 + bs + 12, y, bs * 0.52, col); g.restore();
+      const tx = x0 + bs * 2 + 22;
+      if (sub) { text(title, tx, y - 9, col, Math.min(17, h * 0.27), 'left', a, 700); text(sub, tx, y + 11, K.cream, 12, 'left', a * 0.75, 500); }
+      else text(title, tx, y, col, Math.min(17, h * 0.27), 'left', a, 700); }
+    function parcel(x, y, s, col, a) { if (a < 0.02) return; g.save(); g.globalAlpha = a; g.fillStyle = col; rr(x - s, y - s * 0.8, s * 2, s * 1.6, 2.5); g.fill(); g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y - s * 0.8); g.lineTo(x, y + s * 0.8); g.moveTo(x - s, y - s * 0.15); g.lineTo(x + s, y - s * 0.15); g.stroke(); g.restore(); }
+    const ends = u => cl(Math.min(u, 1 - u) * 9);   // fade items in and out near the cards
+
+    // ---------- the circular flow of income ----------
     function drawFlow(t, base) {
       const a = base * cl(1 - Math.abs(S.mode - 1)); if (a < 0.02) return;
-      const cx = box.x + box.w / 2, cy = box.y + box.h / 2, rx = box.w * 0.42, ry = box.h * 0.36;
-      const Hh = [cx - rx, cy], Ff = [cx + rx, cy];
-      box2(Hh[0], Hh[1], 150, 60, 'Households', K.lime, a); box2(Ff[0], Ff[1], 150, 60, 'Firms', K.peach, a);
-      arc([Hh[0], cy - 34], [Ff[0], cy - 34], ry * 1.3, K.gold, a * 0.4, 2); arc([Ff[0], cy + 34], [Hh[0], cy + 34], -ry * 1.3, K.gold, a * 0.4, 2);
-      text('Spending', cx, cy - ry * 0.75 - 18, K.gold, 14, 'center', a); text('Incomes', cx, cy + ry * 0.75 + 18, K.gold, 14, 'center', a);
-      for (let k = 0; k < 14; k++) { const u = ((t * 0.18 + k / 14) % 1); const p = curve([Hh[0], cy - 34], [Ff[0], cy - 34], ry * 1.3, u); coin(p[0], p[1], 5, a * 0.95, t * 3 + k); const q = curve([Ff[0], cy + 34], [Hh[0], cy + 34], -ry * 1.3, u); coin(q[0], q[1], 5, a * 0.95, t * 3 + k + 2); }
-      for (let k = 0; k < 9; k++) { const u = ((t * 0.14 + k / 9) % 1); const p = curve([Ff[0], cy - 20], [Hh[0], cy - 20], ry * 0.55, u); g.save(); g.globalAlpha = a * 0.9; g.fillStyle = K.lime; g.fillRect(p[0] - 4, p[1] - 4, 8, 8); g.restore(); }
-      const leaks = [['Saving', 'Banks', -0.75], ['Taxes', 'Government', 0], ['Imports', 'Rest of the world', 0.75]];
-      leaks.forEach(([l, n, dx], k) => { const x = cx + dx * rx * 0.8, y = cy + ry * 1.45; text(n, x, y + 4, K.lav, 13, 'center', a, 600); const u = ((t * 0.3 + k / 3) % 1); line(x - 10, cy + 20, x - 10, y - 12, K.lav, 1.5, a * 0.5, [3, 5]); coin(x - 10, lerp(cy + 20, y - 12, u), 3.5, a * 0.8, t * 4); line(x + 10, y - 12, x + 10, cy + 20, K.lav, 1.5, a * 0.5, [3, 5]); coin(x + 10, lerp(y - 12, cy + 20, u), 3.5, a * 0.8, t * 4 + 1); text(l, x - 14, (cy + y) / 2, K.lav, 12, 'right', a * 0.8, 500); });
+      const age = reduce ? 9 : t - t0, gr = reduce ? 1 : ez(age / 1.2), lab = reduce ? 1 : ez((age - 0.9) / 0.5);
+      paper(a);
+      const L0 = X(-0.12), bw = X(1.1) - L0, bh = box.h, sc = cl(bh / 520, 1, 1.45), cw = cl(bw * 0.21, 150, 240), ch = cl(bh * 0.12, 58, 80), cy = box.y + bh * 0.3;
+      const Hx = L0 + cw / 2, Fx = L0 + bw - cw / 2, R1 = bh * 0.42, R2 = bh * 0.12, dash = -t * 26;
+      const SP = [[Hx + cw * 0.12, cy - ch / 2], [Fx - cw * 0.12, cy - ch / 2], R1];    // spending: households to firms, over the top
+      const IN = [[Fx - cw * 0.12, cy + ch / 2], [Hx + cw * 0.12, cy + ch / 2], -R1];   // incomes: firms to households, underneath
+      const GS = [[Fx - cw / 2 - 4, cy - 13], [Hx + cw / 2 + 4, cy - 13], R2];          // goods and services: firms to households
+      const LB = [[Hx + cw / 2 + 4, cy + 13], [Fx - cw / 2 - 4, cy + 13], -R2];         // labour: households to firms
+      // the tracks: a soft band with a dashed line that runs the way the flow goes
+      [[SP, K.gold], [IN, K.gold], [GS, K.lime], [LB, K.lime]].forEach(([L, col], i) => {
+        const outer = i < 2;
+        qline(L[0], L[1], L[2], col, outer ? 14 : 10, a * 0.13, null, 0, gr);
+        qline(L[0], L[1], L[2], col, 2, a * 0.6, [2, 9], dash, gr);
+        headAt(L[0], L[1], L[2], 0.86, col, a * lab, outer ? 9 : 7);
+      });
+      // money: spinning coins on the outer loop
+      if (!reduce) for (let k = 0; k < 12; k++) { const u = (t * 0.1 + k / 12) % 1; const p = curve(...SP, u), q = curve(...IN, u); coin(p[0], p[1], 5.5 * sc, a * ends(u) * gr, t * 3 + k); coin(q[0], q[1], 5.5 * sc, a * ends(u) * gr, t * 3 + k + 1.7); }
+      // goods (parcels) one way, workers the other, on the inner loop
+      if (!reduce) for (let k = 0; k < 7; k++) { const u = (t * 0.08 + k / 7) % 1; const p = curve(...GS, u), q = curve(...LB, u); parcel(p[0], p[1], 5 * sc, K.lime, a * ends(u) * gr); fig(q[0], q[1] + 2, 5.5 * sc, K.mint, a * ends(u) * gr); }
+      // leakages leave the income flow and injections come back into it
+      const sy = box.y + bh * 0.98, sw = cl(bw * 0.27, 150, 250), sh = cl(bh * 0.11, 50, 62);
+      const tight = bw < 760; [['Banks', 'Saving out, investment in', 'bank', tight ? 0.16 : 0.2, 'Saving', 'Investment'], ['Government', 'Taxes out, spending in', 'gov', 0.5, 'Taxes', 'Gov. spending'], [tight ? 'Abroad' : 'Rest of the world', 'Imports out, exports in', 'globe', tight ? 0.84 : 0.8, 'Imports', 'Exports']].forEach(([n, sub, kind, fx, out, inn], k) => {
+        const x = L0 + bw * fx, u = (x - IN[0][0]) / (IN[1][0] - IN[0][0]), top = curve(...IN, cl(u))[1] + 8, bot = sy - sh / 2 - 4, la = a * lab;
+        arrow(x - 12, top, x - 12, bot, K.lav, la * 0.7, 1.6); arrow(x + 12, bot, x + 12, top, K.lav, la * 0.7, 1.6);
+        if (!reduce) { const v = (t * 0.35 + k / 3) % 1; coin(x - 12, lerp(top, bot, v), 4 * sc, la * ends(v), t * 4 + k); coin(x + 12, lerp(bot, top, v), 4 * sc, la * ends(v), t * 4 + k + 1); }
+        text(out, x - 20, (top + bot) / 2, K.lav, Math.round(12 * sc), 'right', la, 600); text(inn, x + 20, (top + bot) / 2, K.lav, Math.round(12 * sc), 'left', la, 600);
+        card(x, sy, sw, sh, n, bw > 700 ? sub : '', K.lav, a * lab, kind);
+      });
+      card(Hx, cy, cw, ch, 'Households', bw > 620 ? 'Own the factors' : '', K.lime, a, 'house'); card(Fx, cy, cw, ch, 'Firms', bw > 620 ? 'Make goods' : '', K.peach, a, 'factory');
+      const ap = L => curve(...L, 0.5);
+      let p = ap(SP); pill('Spending on goods and services', p[0], p[1] - 18 * sc, '#8a6a14', a * lab, 'center', Math.round(13 * sc));
+      p = ap(IN); pill('Incomes: wages, rent, interest, profit', p[0], p[1] + 18 * sc, '#8a6a14', a * lab, 'center', Math.round(13 * sc));
+      p = ap(GS); pill('Goods and services', p[0], p[1] - 16, K.lime, a * lab, 'center', Math.round(12 * sc));
+      p = ap(LB); pill('Labour and other factors', p[0], p[1] + 16, K.lime, a * lab, 'center', Math.round(12 * sc));
     }
+
+    // ---------- global trade ----------
+    const NATIONS = [[0.08, 0.3, 'Malaysia', 'MYR', 'Palm oil', 'lime'], [0.5, 0.08, 'China', 'CNY', 'Electronics', 'peach'], [0.92, 0.3, 'Germany', 'EUR', 'Cars', 'sky'], [0.24, 0.88, 'Brazil', 'BRL', 'Coffee', 'mint'], [0.76, 0.88, 'Nigeria', 'NGN', 'Crude oil', 'lav']];
+    const ROUTES = [[0, 1], [1, 2], [0, 2], [3, 1], [4, 2], [3, 4], [0, 4], [2, 3]];
+    const RATES = [['EUR', 'MYR', 4.9], ['CNY', 'MYR', 0.62], ['EUR', 'BRL', 6.2], ['CNY', 'NGN', 210], ['MYR', 'NGN', 340]];   // example rates for the picture only
     function drawTrade(t, base) {
       const a = base * cl(1 - Math.abs(S.mode - 2)); if (a < 0.02) return;
-      const P = [[0.12, 0.25, 'Malaysia', K.lime], [0.5, 0.12, 'China', K.peach], [0.88, 0.3, 'Germany', K.sky], [0.3, 0.8, 'Brazil', K.mint], [0.75, 0.78, 'Nigeria', K.lav]].map(p => [X(p[0]), Y(1 - p[1]), p[2], p[3]]);
-      const R = [[0, 1], [1, 2], [0, 2], [3, 1], [4, 2], [3, 4], [0, 4], [1, 3]];
-      R.forEach(([i, j], k) => { const A = P[i], B = P[j], bend = Math.hypot(B[0] - A[0], B[1] - A[1]) * 0.18; arc(A, B, bend, 'rgba(47,122,85,.45)', a * 0.5, 1.5); const u = ((t * 0.12 + k * 0.13) % 1), p = curve(A, B, bend, u); g.save(); g.globalAlpha = a * Math.sin(u * Math.PI); g.fillStyle = K.lime; g.fillRect(p[0] - 5, p[1] - 3.5, 10, 7); g.restore(); const q = curve(B, A, -bend, u); coin(q[0], q[1], 4, a * Math.sin(u * Math.PI), t * 3 + k); });
-      P.forEach(p => { glow(p[0], p[1], 46, p[3] + '55', a); g.save(); g.globalAlpha = a; g.fillStyle = p[3]; g.beginPath(); g.arc(p[0], p[1], 9, 0, TAU); g.fill(); g.restore(); text(p[2], p[0], p[1] + 24, K.cream, 13, 'center', a, 500); });
+      const age = reduce ? 9 : t - t0, gr = reduce ? 1 : ez(age / 1.2), lab = reduce ? 1 : ez((age - 0.7) / 0.5);
+      paper(a);
+      // a quiet globe grid behind everything
+      const cx = X(0.49), cy = Y(0.5), rx = (X(1.08) - X(-0.1)) * 0.47, ry = box.h * 0.5, sc = cl(box.h / 520, 1, 1.45);
+      g.save(); g.globalAlpha = a * gr; g.strokeStyle = 'rgba(47,122,85,.13)'; g.lineWidth = 1; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, TAU); g.stroke(); g.clip();
+      g.beginPath(); for (let i = 1; i < 4; i++) g.ellipse(cx, cy, rx * i / 4, ry, 0, 0, TAU); for (let j = -2; j <= 2; j++) { g.moveTo(cx - rx, cy + j * ry * 0.36); g.lineTo(cx + rx, cy + j * ry * 0.36); } g.stroke(); g.restore();
+      const XT = u => lerp(X(-0.1), X(1.08), u), P = NATIONS.map(n => ({ x: XT(n[0]), y: lerp(Y(1.03), Y(-0.05), n[1]), name: n[2], cur: n[3], ex: n[4], col: K[n[5]] }));
+      ROUTES.forEach(([i, j], k) => {
+        const A = [P[i].x, P[i].y], B = [P[j].x, P[j].y], d = Math.hypot(B[0] - A[0], B[1] - A[1]), bend = d * 0.16, back = d * 0.16 + 16;
+        qline(A, B, bend, P[i].col, 6, a * 0.1, null, 0, gr); qline(A, B, bend, P[i].col, 1.6, a * 0.55, [2, 8], -t * 22, gr);
+        qline(B, A, -back, '#c99a2e', 1.4, a * 0.5, [1, 7], -t * 22, gr);
+        if (reduce) return;
+        const u = (t * 0.09 + k * 0.137) % 1, p = curve(A, B, bend, u), q = curve(A, B, bend, u + 0.01), ang = Math.atan2(q[1] - p[1], q[0] - p[0]), f = a * ends(u) * gr;
+        // a container ship's box in the exporter's colour, with a short wake
+        for (let w = 1; w <= 3; w++) { const pw = curve(A, B, bend, Math.max(0, u - w * 0.018)); g.save(); g.globalAlpha = f * (0.25 - w * 0.06); g.fillStyle = P[i].col; g.beginPath(); g.arc(pw[0], pw[1], 3.2 - w * 0.6, 0, TAU); g.fill(); g.restore(); }
+        g.save(); g.globalAlpha = f; g.translate(p[0], p[1]); g.rotate(ang); g.scale(sc, sc); g.fillStyle = P[i].col; rr(-8, -5, 16, 10, 2); g.fill(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-3, -5); g.lineTo(-3, 5); g.moveTo(2.5, -5); g.lineTo(2.5, 5); g.stroke(); g.restore();
+        const v = (t * 0.09 + k * 0.137 + 0.5) % 1, c = curve(B, A, -back, v); coin(c[0], c[1], 4.5 * sc, a * ends(v) * gr, t * 3 + k);   // payment going back
+      });
+      P.forEach((p, k) => {
+        const pop = reduce ? 1 : ez((age - k * 0.08) / 0.5), pa = a * pop, r = cl(box.h * 0.055, 20, 28);
+        glow(p.x, p.y, r * 2.4, p.col + '30', pa); g.save(); g.globalAlpha = pa; g.fillStyle = '#fff'; g.strokeStyle = p.col; g.lineWidth = 3; g.beginPath(); g.arc(p.x, p.y, r, 0, TAU); g.fill(); g.stroke(); g.restore();
+        text(p.cur, p.x, p.y + 0.5, p.col, Math.round(r * 0.5), 'center', pa, 700);
+        const below = p.y < cy, ly = below ? p.y + r + 16 * sc : p.y - r - 32 * sc;
+        htext(p.name, p.x, ly, K.cream, Math.round(14 * sc), 'center', pa, 700); htext('exports ' + p.ex.toLowerCase(), p.x, ly + 17 * sc, p.col, Math.round(12 * sc), 'center', pa, 600);
+      });
+      // an exchange rate card in the middle: one rate at a time, gently moving
+      const i = Math.floor((reduce ? 0 : t) / 4) % RATES.length, [c1, c2, r0] = RATES[i], rate = s => r0 * (1 + 0.012 * Math.sin(s * 0.9 + i) + 0.006 * Math.sin(s * 2.3 + i * 2));
+      const fmt = v => v < 10 ? v.toFixed(2) : Math.round(v).toLocaleString('en-GB'), cwid = 220, chei = 82, x0 = cx - cwid / 2, y0 = cy - chei / 2 + box.h * 0.04;
+      const ca = a * lab; if (ca < 0.02) return;
+      g.save(); g.globalAlpha = ca * 0.09; g.fillStyle = '#14322a'; rr(x0 + 1, y0 + 6, cwid, chei, 16); g.fill(); g.globalAlpha = ca; g.fillStyle = '#fff'; rr(x0, y0, cwid, chei, 16); g.fill(); g.strokeStyle = 'rgba(168,130,44,.45)'; g.lineWidth = 1.5; g.stroke(); g.restore();
+      text('EXCHANGE RATE (EXAMPLE)', x0 + 14, y0 + 16, '#8a6a14', 10.5, 'left', ca, 700);
+      text(`1 ${c1} = ${fmt(rate(t))} ${c2}`, x0 + 14, y0 + 40, K.cream, 19, 'left', ca, 700);
+      const up = rate(t) >= rate(t - 0.4); text(up ? '▲' : '▼', x0 + cwid - 16, y0 + 16, up ? K.lime : K.red, 11, 'right', ca, 700);
+      g.save(); g.globalAlpha = ca; g.strokeStyle = up ? K.lime : K.red; g.lineWidth = 1.6; g.lineJoin = 'round'; g.beginPath();
+      for (let s = 0; s <= 30; s++) { const tt = t - 6 + s * 0.2, v = (rate(tt) / r0 - 0.982) / 0.036, px = x0 + 14 + s * ((cwid - 28) / 30), py = y0 + chei - 8 - cl(v) * 12; s ? g.lineTo(px, py) : g.moveTo(px, py); }
+      g.stroke(); g.restore();
     }
     function step(dt, t) {
       const k = reduce ? 1 : 1 - Math.pow(0.002, dt); for (const key in T) S[key] += (T[key] - S[key]) * k;

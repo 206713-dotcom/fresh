@@ -90,6 +90,8 @@
   try { seen = sessionStorage.getItem('lx-intro') === '1'; } catch (e) { }
   var hsh = (location.hash || '').replace('#', '');
   if (reduce || seen || (hsh && hsh !== 'start')) return;
+  // one entrance only: the shared EcBiz film (cities and trade, ../../ecbiz-intro.js) is Business's intro now, so this older skyline stays off
+  if (document.querySelector('script[src*="ecbiz-intro.js"]')) return;
   try { sessionStorage.setItem('lx-intro', '1'); } catch (e) { }
 
   var VW = window.innerWidth || 1200, VH = window.innerHeight || 800;
