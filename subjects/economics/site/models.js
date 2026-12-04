@@ -4,7 +4,7 @@
   'use strict';
   const TAU = Math.PI * 2, M = {}, kills = new Set(); let uid = 0;
   const reduce = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const C = { d: '#2f6b4f', s: '#e8875a', ink: '#132c27', ink2: '#3d5a4c', ink3: '#6f877a', gold: '#c99a1e', lav: '#8a6ee6', red: '#d64545', blue: '#4f86c6', line: 'rgba(19,44,39,.14)' };
+  const C = { d: '#2f7a55', s: '#b8672f', ink: '#142a23', ink2: '#3f5a50', ink3: '#62786e', gold: '#a8822c', lav: '#6a5a9a', red: '#c2483c', blue: '#3c7298', line: 'rgba(20,42,35,.12)' };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), f1 = x => (Math.round(x * 10) / 10).toFixed(1), f0 = x => Math.round(x);
   function cv(canvas, h) { const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(280, canvas.clientWidth || canvas.parentElement.clientWidth || 600); canvas.style.height = h + 'px'; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); const g = canvas.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); return { g, w, h }; }

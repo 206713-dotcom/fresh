@@ -564,7 +564,23 @@
       </div>
     </section>`;
   }
-  function vModels() { document.title = 'Live models · EcBiz Business'; const all = Models.all(); view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>All ${all.length} live models on one page. Each one turns a Business formula or diagram into something you can change.</p></header><nav class="lm-pick panel"><div class="lm-list">${all.map(m => `<button type="button" class="chip" data-jump="sim-${m.name}">${esc(m.title)}</button>`).join('')}</div></nav>${all.map(m => `<div class="sim-item" id="sim-${m.name}" data-m="${m.name}"><div></div>${m.lectures.filter(id => BY[id]).length ? `<p class="hm-note">In the notes: ${m.lectures.filter(id => BY[id]).map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join(' · ')}</p>` : ''}</div>`).join('')}</div>`; Models.clear(); $$('.sim-item', view).forEach(el => Models.mount(el.dataset.m, el.firstChild)); }
+  function vModels() {
+    document.title = 'Live models · EcBiz Business';
+    const all = Models.all();
+    view.innerHTML = `<div class="page dg-page">${crumbs([['#business', 'Business'], ['', 'Live models']])}<header class="page-head"><h1>Live models</h1><p>${all.length} live models. Each one turns a Business formula or diagram into something you can change: pick one, move the controls and watch the numbers follow.</p></header>
+      <section class="dg-live panel" aria-label="Live model"><div class="dg-tabs" role="group" aria-label="Choose a live model">${all.map((m, i) => `<button type="button" class="chip${i ? '' : ' is-on'}" data-sim="${m.name}">${esc(m.title)}</button>`).join('')}</div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section></div>`;
+    const stage = $('#dgStage'), used = $('#dgUsed');
+    const show = name => {
+      Models.clear();
+      stage.innerHTML = '<div></div>';
+      Models.mount(name, stage.firstChild);
+      const m = all.find(x => x.name === name), ls = m.lectures.filter(id => BY[id]).slice(0, 4);
+      used.innerHTML = ls.length ? `<span>In the notes:</span> ${ls.map(id => `<a href="#${id}">${BY[id].num} · ${esc(BY[id].title)}</a>`).join('')}` : '';
+      $$('[data-sim]', view).forEach(b => b.classList.toggle('is-on', b.dataset.sim === name));
+    };
+    $('.dg-tabs', view).addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) show(b.dataset.sim); });
+    show(all[0].name);
+  }
   function vFilms() {
     document.title = 'Videos · EcBiz Business';
     view.innerHTML = `<div class="page">${crumbs([['#business', 'Business'], ['', 'Videos']])}<header class="page-head"><h1>Concept videos</h1><p><span id="vidCount">…</span> narrated, animated videos: <span id="vidTopicCount">…</span> topic videos and <span id="vidSyllabusCount">…</span> syllabus point videos, with narration and quick questions inside. Captions are available on the topic videos. Press play on any of them to watch it here.</p></header><div id="vidList"><p class="def-wait">Loading the videos…</p></div></div>`;

@@ -531,8 +531,28 @@
   }
   function vDiagrams() {
     document.title = 'Diagrams · EcBiz Economics';
-    view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Diagrams']])}<header class="page-head"><h1>Diagrams</h1><a class="chip" href="#tool/revision-diagrams">Diagram practice ${ARROW}</a></header><nav class="lm-pick panel" aria-label="Choose a lesson diagram"><div class="lm-list">${DIAGRAMS.map(L => `<button type="button" class="chip" data-jump="diagram-${L.id}">${esc(L.title)}</button>`).join('')}</div></nav>${DIAGRAMS.map(L => `<section class="sim-item notes" id="diagram-${L.id}"><h2>${esc(L.title)}</h2>${figures(L.num, 'gallery').join('')}<p class="hm-note"><a href="#${L.id}">Open lesson ${ARROW}</a></p></section>`).join('')}</div>`;
+    const live = window.Models ? Models.all() : [];
+    const chName = T => T.i < 6 ? 'Chapter ' + T.n : 'Exam skills';
+    const groups = CH.map(T => ({ T, list: DIAGRAMS.filter(L => L.topic.i === T.i) })).filter(G => G.list.length);
+    view.innerHTML = `<div class="page dg-page">${crumbs([['#economics', 'Lessons'], ['', 'Diagrams']])}<header class="page-head"><p class="kicker">See it, move it, draw it</p><h1>Diagrams</h1><p>Play with a live model first, then learn the exam diagrams chapter by chapter.</p><a class="chip" href="#tool/revision-diagrams">Diagram practice ${ARROW}</a></header>
+      ${live.length ? `<section class="dg-live panel" aria-labelledby="dgLiveH"><div class="dg-live-head"><div><span class="kicker">Live simulations</span><h2 id="dgLiveH">Move the market yourself</h2></div><div class="dg-tabs" role="group" aria-label="Choose a simulation">${live.map((m, i) => `<button type="button" class="chip${i ? '' : ' is-on'}" data-sim="${m.name}">${esc(m.title)}</button>`).join('')}</div></div><div class="dg-stage" id="dgStage"></div><p class="dg-used" id="dgUsed"></p></section>` : ''}
+      <section class="dg-drawn" aria-labelledby="dgDrawnH"><header class="dg-head"><span class="kicker">Exam diagrams</span><h2 id="dgDrawnH">${DIAGRAMS.length} diagrams to know</h2><nav class="lm-pick" aria-label="Jump to a chapter"><div class="lm-list">${groups.map(({ T }) => `<button type="button" class="chip" data-jump="dg-ch-${T.i}">${chName(T)}</button>`).join('')}</div></nav></header>
+      ${groups.map(({ T, list }) => `<section class="dg-chapter" id="dg-ch-${T.i}" style="${hue(T)}"><h3 class="dg-ch-title"><small>${chName(T)}</small>${esc(T.title)}</h3><div class="dg-grid">${list.map(L => `<article class="sim-item notes dg-card panel" id="diagram-${L.id}"><h2>${esc(L.title)}</h2>${figures(L.num, 'gallery').join('')}<p class="hm-note"><a href="#${L.id}">Open lesson ${ARROW}</a></p></article>`).join('')}</div></section>`).join('')}
+      </section></div>`;
     wireDiagrams(view);
+    if (!live.length) return;
+    const stage = $('#dgStage'), used = $('#dgUsed');
+    const show = name => {
+      Models.clear();
+      stage.innerHTML = '<div></div>';
+      Models.mount(name, stage.firstChild);
+      const m = live.find(x => x.name === name), ls = m.lectures.map(id => BY[id]).filter(Boolean).slice(0, 3);
+      used.innerHTML = ls.length ? `<span>In the lessons:</span> ${ls.map(L => `<a href="#${L.id}">${esc(L.title)}</a>`).join('')}` : '';
+      $$('[data-sim]', view).forEach(b => b.classList.toggle('is-on', b.dataset.sim === name));
+    };
+    $('.dg-tabs', view).addEventListener('click', e => { const b = e.target.closest('[data-sim]'); if (b) show(b.dataset.sim); });
+    show(live[0].name);
+    cleanups.push(() => Models.clear());
   }
   function vExamples() {
     document.title = 'Worked examples · EcBiz Economics';
