@@ -132,7 +132,9 @@
       while (p.slice(-1) === ')' && n(')') > n('(')) p = p.slice(0, -1).trim();
       return p;
     };
-    const ps = String(src).replace(/°/g, '').split(/,|;|\bor\b|\band\b/i).map((p) => unwrap(p.replace(/^[^=]*=/, ''))).filter(Boolean);
+    /* standard form typed as 3.2 × 10^6, 3.2x10^-4 or 3.2*10^(6) reads as 3.2e6, so its figures can be counted */
+    const std = (s) => s.replace(/\u2212/g, '-').replace(/(\d)\s*(?:[x\u00d7*]|\\times)\s*10\s*\^\s*\(?\s*([-+]?\d+)\s*\)?/gi, '$1e$2');
+    const ps = std(String(src).replace(/°/g, '')).split(/,|;|\bor\b|\band\b/i).map((p) => unwrap(p.replace(/^[^=]*=/, ''))).filter(Boolean);
     const got = ps.map((p) => { const f = EL.parse(p); if (!f) return NaN; try { return f({}); } catch (e) { return NaN; } });
     if (got.length !== q.nums.length || got.some((x) => !isFinite(x))) return false;
     const t = q.tol || 1e-3;
