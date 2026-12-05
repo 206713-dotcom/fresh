@@ -27,7 +27,26 @@
 
   /* ---------- generated exam questions ---------- */
   /* the courses with templates written as past-paper questions, one file each, loaded with the first question */
-  X.files = X.files || [];
+  X.files = ['am'];
+  /* small helpers for writing templates */
+  const sgn = (v) => (v === 0 ? '' : v < 0 ? `- ${Math.abs(v)}` : `+ ${v}`);
+  const fr = (v) => { if (Number.isInteger(v)) return String(v); for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return EL.frac(n, d); } return String(EL.round(v, 4)); };
+  X.H = {
+    P: EL.poly, F: EL.frac, rd: EL.round, sig: EL.sig, gcd: EL.gcd, fr,
+    sg: sgn, sq: (v) => (v < 0 ? `(${v})` : String(v)),
+    /* a coefficient and symbol: tm(-1, 'x') → ' - x', tm(3, 'x', true) → '3x' */
+    tm: (v, s, first) => (v === 0 ? '' : (first ? (v < 0 ? '-' : '') : v < 0 ? ' - ' : ' + ') + (Math.abs(v) === 1 && s ? '' : fr(Math.abs(v))) + s),
+    /* (x - a)^2, or x^2 when a is 0 */
+    sqr: (v, a) => (a === 0 ? `${v}^2` : `(${v} ${sgn(-a)})^2`),
+    /* x - a as a factor, x when a is 0 */
+    lin: (v, a) => (a === 0 ? v : `${v} ${sgn(-a)}`),
+    th: (n) => n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'),
+    C: (n, k) => { if (k < 0 || k > n) return 0; let v = 1; for (let i = 1; i <= k; i++) v = (v * (n - k + i)) / i; return Math.round(v); },
+    fact: (n) => { let v = 1; for (let i = 2; i <= n; i++) v *= i; return v; },
+    /* written with a thin space between thousands */
+    big: (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,'),
+    vec: (x, y) => { let s = ''; if (x) s += (x < 0 ? '-' : '') + (Math.abs(x) === 1 ? '' : fr(Math.abs(x))) + '\\mathbf i'; if (y) s += (s ? (y < 0 ? ' - ' : ' + ') : y < 0 ? '-' : '') + (Math.abs(y) === 1 ? '' : fr(Math.abs(y))) + '\\mathbf j'; return s || '\\mathbf 0'; }
+  };
   const xLoading = {};
   X.load = (ids) => Promise.all([...new Set([].concat(ids).map((id) => EL.byId[id] && EL.byId[id].b).filter((b) => b && X.files.includes(b)))]
     .map((b) => xLoading[b] || (xLoading[b] = EL.script(`js/xq/${b}.js?v=${EL.V || 1}`).catch(() => { delete xLoading[b]; }))));
@@ -39,7 +58,10 @@
     const m = XID.exec(qid); if (!m) return null;
     const id = m[1], k = m[2], tp = (X.T[id] || []).find((t) => t.k === k) || (/^x[123]$/.test('x' + k) ? comp(id, +k) : null);
     if (!tp) return null;
-    let x = null; try { x = tp.g(EL.rng(+m[3]), X.H); } catch (e) { x = null; }
+    /* a template may turn down a draw (return null) when the numbers come out badly: it is asked again with a
+       seed made from this one, so the same id always gives the same question */
+    let x = null;
+    for (let i = 0; i < 40 && !x; i++) { try { x = tp.g(EL.rng(+m[3] + i * 7919), X.H); } catch (e) { x = null; } }
     if (!x) return null;
     x = Object.assign({}, x); if (x.p) x.p = x.p.map((p) => tidyPart(p)); else x = tidyPart(x);
     x.q = tidyQ(x.q); x.d = x.d || tp.d; if (x.c == null && tp.c != null) x.c = tp.c;

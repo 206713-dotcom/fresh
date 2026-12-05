@@ -435,8 +435,8 @@
     if (t === 0) {
       const x1 = r.int(-6, 4), y1 = r.int(-6, 6), x2 = x1 + 2 * r.nz(-3, 4), y2 = y1 + 2 * r.nz(-3, 4), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, p = y2 - y1, q = x2 - x1;
       const c = my + (q / p) * mx, cT = fracOf(c), mT = F(-q, p);
-      return { q: `$A$ is $(${x1}, ${y1})$ and $B$ is $(${x2}, ${y2})$. Find the equation of the perpendicular bisector of $AB$, in the form $y = mx + c$.`, how: ex(), expr: `(${-q})/(${p})*x+(${c})`, a: `y = ${mT}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`,
-        sol: [`\\text{Midpoint } (${mx}, ${my})`, `m_{AB} = ${F(p, q)}, \\text{ so the perpendicular gradient is } ${mT}`, `y - ${sq(my)} = ${mT}(x - ${sq(mx)})`, `y = ${mT}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`] };
+      return { q: `$A$ is $(${x1}, ${y1})$ and $B$ is $(${x2}, ${y2})$. Find the equation of the perpendicular bisector of $AB$, in the form $y = mx + c$.`, how: ex(), expr: `(${-q})/(${p})*x+(${c})`, a: `y = ${mT}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\text{Midpoint } (${mx}, ${my})`, `m_{AB} = ${F(p, q)}, \\text{ so the perpendicular gradient is } ${mT}`, `y - ${sq(my)} = ${mT}(x - ${sq(mx)})`, `y = ${mT}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
     }
     if (t === 1) {
       const [dx, dy] = r.pick([[3, 4], [5, 12], [6, 8], [8, 15], [2, 3], [1, 4], [4, 7]]), x1 = r.int(-5, 5), y1 = r.int(-5, 5), x2 = x1 + dx * r.sign(), y2 = y1 + dy * r.sign(), L = Math.sqrt(dx * dx + dy * dy), ok = Number.isInteger(L);
@@ -445,8 +445,8 @@
     }
     if (t === 2) {
       const m = r.nz(-4, 4), c0 = r.int(-6, 6), a = r.int(-5, 5), b = r.int(-6, 6), perp = r() < 0.6, M = perp ? -1 / m : m, c = b - M * a;
-      return { q: `Find the equation of the line through $(${a}, ${b})$ that is ${perp ? 'perpendicular' : 'parallel'} to $y = ${P([m, c0])}$, in the form $y = mx + c$.`, how: ex(), expr: `(${M})*x+(${c})`, a: `y = ${perp ? F(-1, m) : m}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`,
-        sol: [`\\text{Gradient } ${perp ? `-\\frac{1}{${m}} = ${F(-1, m)}` : m}`, `y - ${sq(b)} = ${perp ? F(-1, m) : m}(x - ${sq(a)})`, `y = ${perp ? F(-1, m) : m}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`] };
+      return { q: `Find the equation of the line through $(${a}, ${b})$ that is ${perp ? 'perpendicular' : 'parallel'} to $y = ${P([m, c0])}$, in the form $y = mx + c$.`, how: ex(), expr: `(${M})*x+(${c})`, a: `y = ${perp ? F(-1, m) : m}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\text{Gradient } ${perp ? `-\\frac{1}{${m}} = ${F(-1, m)}` : m}`, `y - ${sq(b)} = ${perp ? F(-1, m) : m}(x - ${sq(a)})`, `y = ${perp ? F(-1, m) : m}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
     }
     const A = [r.int(-5, 0), r.int(-5, 0)], B = [r.int(1, 6), r.int(-5, 1)], C = [r.int(-3, 4), r.int(2, 7)];
     const s2 = A[0] * B[1] - B[0] * A[1] + B[0] * C[1] - C[0] * B[1] + C[0] * A[1] - A[0] * C[1], area = Math.abs(s2) / 2;
@@ -484,8 +484,8 @@
     }
     if (t === 2) {
       const a = r.int(-4, 4), b = r.int(-4, 4), dx = r.nz(-4, 4), dy = r.nz(-4, 4), x1 = a + dx, y1 = b + dy, m = -dx / dy, c = y1 - m * x1;
-      return { q: `The point $(${x1}, ${y1})$ lies on the circle $${amSqr('x', a)} + ${amSqr('y', b)} = ${dx * dx + dy * dy}$. Find the equation of the tangent at this point, in the form $y = mx + c$.`, how: ex(), expr: `(${m})*x+(${c})`, a: `y = ${F(-dx, dy)}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`,
-        sol: [`\\text{Gradient of the radius} = ${F(dy, dx)}`, `\\text{Tangent gradient} = ${F(-dx, dy)}`, `y - ${sq(y1)} = ${F(-dx, dy)}(x - ${sq(x1)})`, `y = ${F(-dx, dy)}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`] };
+      return { q: `The point $(${x1}, ${y1})$ lies on the circle $${amSqr('x', a)} + ${amSqr('y', b)} = ${dx * dx + dy * dy}$. Find the equation of the tangent at this point, in the form $y = mx + c$.`, how: ex(), expr: `(${m})*x+(${c})`, a: `y = ${F(-dx, dy)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\text{Gradient of the radius} = ${F(dy, dx)}`, `\\text{Tangent gradient} = ${F(-dx, dy)}`, `y - ${sq(y1)} = ${F(-dx, dy)}(x - ${sq(x1)})`, `y = ${F(-dx, dy)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
     }
     const s = r.int(1, 5), R2 = 2 * s * s;
     return { q: `Find the values of $k$ for which the line $y = x + k$ is a tangent to the circle $x^2 + y^2 = ${R2}$.`, how: nums, nums: [2 * s, -2 * s], a: `k = \\pm ${2 * s}`,
@@ -690,8 +690,8 @@
       const cs = [1, r.int(-4, 4), r.int(-5, 5)], a = r.int(-3, 3), y0 = amVal(cs, a), g = 2 * a + cs[1];
       if (!g) return G['am-diffapp'](r);
       const m = -1 / g, c = y0 - m * a;
-      return { q: `Find the equation of the normal to $y = ${P(cs)}$ at the point where $x = ${a}$, in the form $y = mx + c$.`, how: ex(), expr: `(${m})*x+(${c})`, a: `y = ${F(-1, g)}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`,
-        sol: [`\\frac{dy}{dx} = ${P([2, cs[1]])} = ${g} \\text{ at } x = ${a}`, `\\text{Normal gradient } ${F(-1, g)}, \\text{ point } (${a}, ${y0})`, `y - ${sq(y0)} = ${F(-1, g)}(x - ${sq(a)})`, `y = ${F(-1, g)}x ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}`] };
+      return { q: `Find the equation of the normal to $y = ${P(cs)}$ at the point where $x = ${a}$, in the form $y = mx + c$.`, how: ex(), expr: `(${m})*x+(${c})`, a: `y = ${F(-1, g)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\frac{dy}{dx} = ${P([2, cs[1]])} = ${g} \\text{ at } x = ${a}`, `\\text{Normal gradient } ${F(-1, g)}, \\text{ point } (${a}, ${y0})`, `y - ${sq(y0)} = ${F(-1, g)}(x - ${sq(a)})`, `y = ${F(-1, g)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
     }
     if (t === 2) {
       const p = r.int(-4, 2), q = p + 2 * r.int(1, 3), b = (-3 * (p + q)) / 2, c = 3 * p * q, d = r.int(-6, 6);
