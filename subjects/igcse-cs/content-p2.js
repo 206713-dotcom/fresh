@@ -1302,9 +1302,9 @@ export const PAPER2 = [
         "q": "Why is the program development life cycle described as iterative?",
         "options": [
           "Stages can be repeated, e.g. returning to coding after testing finds an error",
-          "Testing is always done before coding",
-          "The analysis stage uses loops",
-          "Each stage is only ever done once"
+          "Testing is always done before coding, so that errors are found early",
+          "The analysis stage uses loops, so the algorithm repeats",
+          "Each stage is only ever done once, in a fixed order from start to finish"
         ],
         "correct": 0,
         "hint": "Think about what happens when a test fails.",
@@ -1341,9 +1341,9 @@ export const PAPER2 = [
         "sub": "7.2",
         "q": "In a structure diagram, what does a box on a lower level represent?",
         "options": [
-          "A decision with two possible outcomes",
+          "A decision with two possible outcomes, Yes or No",
           "A smaller sub-task that is part of the box above it",
-          "A variable used by the program",
+          "A variable used by the program and its data type",
           "The order in which data is stored"
         ],
         "correct": 1,
@@ -1488,8 +1488,8 @@ export const PAPER2 = [
         "q": "This algorithm should output the numbers 1 to 10. What is wrong with it?",
         "code": "FOR Count ← 0 TO 10\n    OUTPUT Count\nNEXT Count",
         "options": [
-          "It outputs 1 to 9",
-          "It never stops",
+          "It outputs only the numbers 1 to 9",
+          "It never stops, because the loop is infinite",
           "Nothing – it outputs 1 to 10",
           "It outputs 0 to 10, which is 11 numbers"
         ],
@@ -2748,8 +2748,8 @@ export const PAPER2 = [
         "sub": "8.1a",
         "q": "Which is the best reason for using a constant called VatRate instead of typing 0.2 throughout a program?",
         "options": [
-          "Constants make the program run faster",
-          "Constants can be changed by the user while the program runs",
+          "Constants make the program run faster, because the computer does not need to look them up",
+          "Constants can be changed by the user while the program runs, so the rate can be updated easily",
           "Constants use less memory than variables",
           "The value only needs changing in one place and cannot be changed accidentally while the program runs"
         ],
@@ -2882,9 +2882,9 @@ export const PAPER2 = [
         "q": "Which statement about a local variable is true?",
         "options": [
           "It can only be accessed within the subroutine where it is declared",
-          "It must have the same name as a global variable",
-          "It can be used anywhere in the program",
-          "It keeps its value after the program ends"
+          "It must have the same name as a global variable in the program",
+          "It can be used anywhere in the program, including other subroutines",
+          "It keeps its value after the program ends, ready for the next run"
         ],
         "correct": 0,
         "hint": "Local = inside the subroutine.",
@@ -4037,10 +4037,10 @@ export const PAPER2 = [
         "sub": "9.4",
         "q": "What is wrong with the clause WHERE Genre = 'Racing' OR 'Sports'?",
         "options": [
-          "OR cannot be used in SQL",
-          "Text values must not be in quotes",
+          "OR cannot be used in SQL, so the two conditions must be split up",
+          "Text values must not be in quotes in a WHERE clause",
           "The second condition is missing the field name: it should be OR Genre = 'Sports'",
-          "It should use AND instead of OR"
+          "It should use AND instead of OR to combine the two conditions"
         ],
         "correct": 2,
         "hint": "Each side of OR must be a full condition.",
@@ -4119,10 +4119,10 @@ export const PAPER2 = [
         "sub": "9.2",
         "q": "A school database uses Surname as the primary key of its STUDENTS table. What problem will this cause?",
         "options": [
-          "Surnames are too long to be used in a primary key",
+          "Surnames are too long to be used in a primary key, which must be short and numeric",
           "Two students with the same surname cannot both be stored, because each record must be uniquely identified",
-          "A text field can never be used as a primary key",
-          "It will stop the table being sorted into alphabetical order"
+          "A text field can never be used as a primary key, so it must be changed to a number field",
+          "It will stop the table being sorted into alphabetical order of surname"
         ],
         "correct": 1,
         "hint": "What must be true of every value in a primary key field?",
