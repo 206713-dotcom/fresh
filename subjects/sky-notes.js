@@ -34,6 +34,7 @@
       while ((m = RUN.exec(text))) {
         const s = m[0], before = text[m.index - 1] || '', after = text[m.index + s.length] || '';
         if (/[A-Za-z]/.test(before) || /[a-z]/.test(after) || (after === '.' && /\d/.test(text[m.index + s.length + 1] || '')) || !isFormula(s)) continue;
+        if (DIATOMIC.has(s) && text.trim() === s && /^[BCP]\d$/.test(s)) continue; // a lone "P4" or "C2" is a topic code, not phosphorus
         out = out || document.createDocumentFragment();
         out.append(text.slice(last, m.index));
         for (const part of s.split(/(\d+)/)) {

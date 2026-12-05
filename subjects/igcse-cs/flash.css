@@ -1,0 +1,115 @@
+/* IGCSE Computer Science flashcards (topic Flashcards tab, cards() in app.js).
+   Same structure as Coordinated Science's: progress panel, one study card, then a gallery of every card,
+   drawn in CS's code-editor look: a dark editor card with mono labels, lesson files as mono ids, squared controls.
+   Colours follow the topic strand (--k, set on .tab-body by sky-skin.css). Light effects only. Loaded after cs-look.css. */
+
+body.sky.cs-igcse { --fc-known: #23a35a; --fc-learning: #e0a43a; }
+
+body.sky.cs-igcse .fcx { --k2: color-mix(in srgb, var(--k, var(--accent)) 75%, #000); display: grid; gap: 16px; min-width: 0; }
+body.sky.cs-igcse .fcx-progress, body.sky.cs-igcse .fcx-study { min-width: 0; background: #fff; border: 1px solid var(--ide-line-2); border-radius: 12px; }
+body.sky.cs-igcse .fcx-dot { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: #c7cfc5; flex: none; }
+body.sky.cs-igcse .fcx-dot.known { background: var(--fc-known); }
+body.sky.cs-igcse .fcx-dot.learning { background: var(--fc-learning); }
+
+/* progress: ring, counts and one row per lesson file */
+body.sky.cs-igcse .fcx-progress { padding: 16px; display: grid; grid-template-columns: minmax(230px, 1fr) minmax(0, 1.5fr); gap: 20px; align-items: start; }
+body.sky.cs-igcse .fcx-sum { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; align-items: center; }
+body.sky.cs-igcse .fcx-ring { --p: 0; width: 92px; height: 92px; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: radial-gradient(closest-side, #fff 78%, transparent 79%), conic-gradient(var(--k, var(--accent)) calc(var(--p) * 1%), rgba(5, 42, 34, .09) 0); }
+body.sky.cs-igcse .fcx-ring b { font: 400 25px/1 var(--q-display); color: var(--q-ink); font-variant-numeric: tabular-nums; }
+body.sky.cs-igcse .fcx-ring span { font: 500 11px var(--ide-mono); color: var(--q-ink-3); }
+body.sky.cs-igcse .fcx-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+body.sky.cs-igcse .fcx-stats div { display: grid; }
+body.sky.cs-igcse .fcx-stats b { font: 400 24px/1.1 var(--q-display); color: var(--q-ink); font-variant-numeric: tabular-nums; }
+body.sky.cs-igcse .fcx-stats span { display: flex; align-items: center; font: 400 13px var(--q-display); color: var(--q-ink-3); white-space: nowrap; }
+body.sky.cs-igcse .fcx-decks { display: grid; gap: 2px; min-width: 0; }
+body.sky.cs-igcse .fcx-deck { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(64px, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 7px 10px; border-radius: 6px;
+  border: 1px solid transparent; background: none; text-align: left; cursor: pointer; font-family: var(--q-display); color: inherit; }
+body.sky.cs-igcse .fcx-deck:hover { background: var(--ide-side); }
+body.sky.cs-igcse .fcx-deck.on { background: var(--ide-side); border-color: var(--ide-line-2); box-shadow: inset 2px 0 0 var(--k, var(--accent)); }
+body.sky.cs-igcse .fcx-dn { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+body.sky.cs-igcse .fcx-dn b { flex: none; font: 500 12.5px var(--ide-mono); color: var(--k2); }
+body.sky.cs-igcse .fcx-dn small { min-width: 0; font: 400 13px var(--q-display); color: var(--q-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.sky.cs-igcse .fcx-bar { display: block; height: 6px; border-radius: 3px; overflow: hidden; background: rgba(5, 42, 34, .08); }
+body.sky.cs-igcse .fcx-bar i { display: block; height: 100%; background: var(--fc-known); transition: width .4s ease; }
+body.sky.cs-igcse .fcx-dc { font: 500 11.5px var(--ide-mono); color: var(--q-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* study panel */
+body.sky.cs-igcse .fcx-study { padding: 16px; display: grid; gap: 14px; justify-items: center; scroll-margin-top: 90px; }
+body.sky.cs-igcse .fcx-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; justify-content: center; width: 100%; }
+body.sky.cs-igcse .fcx-count { font: 400 14px var(--q-display); color: var(--q-ink-3); margin-right: 4px; }
+body.sky.cs-igcse .fcx-count b { font-weight: 500; color: var(--q-ink); }
+body.sky.cs-igcse .fcx-stage { display: grid; gap: 14px; justify-items: center; width: 100%; min-width: 0; }
+body.sky.cs-igcse .fcx-chip { display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--ide-line-2); background: #fff;
+  font: 500 13px var(--q-display); color: var(--q-ink-2); cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s; }
+body.sky.cs-igcse .fcx-chip:hover { border-color: var(--k, var(--accent)); color: var(--q-ink); }
+
+/* the study card: a dark editor pane with a file tab along the top */
+body.sky.cs-igcse .fcx-big { position: relative; width: min(580px, 100%); min-height: 270px; padding: 54px 26px 28px; border-radius: 12px; border: 1px solid #000; cursor: pointer; overflow: hidden;
+  display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; text-align: center; color: #e3f4ee; font-family: var(--q-display);
+  background: var(--ide-bar); box-shadow: 0 18px 34px -24px rgba(0, 0, 0, .6); }
+body.sky.cs-igcse .fcx-big:focus-visible { outline: 3px solid var(--fc-learning); outline-offset: 3px; }
+body.sky.cs-igcse .fcx-big.is-back { background: #0a2c26; animation: fcxFlip .35s ease; }
+@keyframes fcxFlip { from { transform: rotateY(90deg); } to { transform: none; } }
+body.sky.cs-igcse .fcx-file { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; gap: 12px; padding: 9px 14px;
+  background: var(--ide-bar-2); border-bottom: 1px solid rgba(0, 0, 0, .4); font: 500 11.5px/1.2 var(--ide-mono); color: rgba(225, 245, 238, .7); }
+body.sky.cs-igcse .fcx-file span:first-child { color: #fff; box-shadow: inset 0 -2px 0 var(--c-mint, #7ef3c5); padding-bottom: 4px; margin-bottom: -9px; }
+body.sky.cs-igcse .fcx-big.is-back .fcx-file span:first-child { box-shadow: inset 0 -2px 0 #ffd27a; }
+body.sky.cs-igcse .fcx-big small { font: 500 12px/1.3 var(--ide-mono); color: var(--c-mint, #7ef3c5); }
+body.sky.cs-igcse .fcx-big.is-back small { color: #ffd27a; }
+body.sky.cs-igcse .fcx-term { font: 400 clamp(26px, 3.6vw, 36px)/1.15 var(--q-display); color: #fff; overflow-wrap: anywhere; }
+body.sky.cs-igcse .fcx-def { max-width: 46ch; font: 400 18px/1.55 var(--q-body); color: #fff; overflow-wrap: anywhere; }
+body.sky.cs-igcse .fcx-def code { padding: 1px 5px; border-radius: 4px; background: rgba(255, 255, 255, .1); color: #7ef3c5; }
+body.sky.cs-igcse .fcx-meta { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; font: 400 12.5px var(--q-display); color: rgba(225, 245, 238, .7); }
+body.sky.cs-igcse .fcx-big .fcx-hint { font: 400 12.5px var(--q-display); color: rgba(225, 245, 238, .5); }
+
+/* rating buttons: squared like editor controls */
+body.sky.cs-igcse .fcx-rate { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+body.sky.cs-igcse .fcx-r, body.sky.cs-igcse .fcx-go { height: 40px; padding: 0 18px; border-radius: 8px; border: 1px solid; font: 600 14px var(--q-display); cursor: pointer; background: #fff; transition: background-color .15s, border-color .15s; }
+body.sky.cs-igcse .fcx-r.again { color: #a8641a; border-color: #efd3a1; background: #fdf6e8; }
+body.sky.cs-igcse .fcx-r.again:hover { border-color: var(--fc-learning); }
+body.sky.cs-igcse .fcx-r.good { color: #1d7044; border-color: #b6dcc2; background: #eef8f1; }
+body.sky.cs-igcse .fcx-r.good:hover { border-color: var(--fc-known); }
+body.sky.cs-igcse .fcx-go { color: #fff; border-color: #000; background: var(--ide-bar); }
+body.sky.cs-igcse .fcx-go:hover { background: var(--ide-bar-2); }
+body.sky.cs-igcse .fcx-keys { margin: 0; font: 400 12px var(--ide-mono); color: var(--q-ink-3); text-align: center; }
+
+/* end of the deck */
+body.sky.cs-igcse .fcx-done { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 14px 0 4px; }
+body.sky.cs-igcse .fcx-done h2 { margin: 6px 0 0; font: 400 clamp(26px, 3vw, 32px)/1.1 var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .fcx-done p { margin: 0 0 6px; font: 400 15px/1.5 var(--q-display); color: var(--q-ink-2); }
+
+/* gallery of every card */
+body.sky.cs-igcse .fcx-gallery { margin-top: 8px; min-width: 0; }
+body.sky.cs-igcse .fcx-gallery h2 { margin: 0; font: 400 24px/1.2 var(--q-display); color: var(--q-ink); }
+body.sky.cs-igcse .fcx-gallery > p { margin: 2px 0 12px; font: 400 14px var(--q-display); color: var(--q-ink-3); }
+body.sky.cs-igcse .fcx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+body.sky.cs-igcse .fcx-tile { min-width: 0; min-height: 112px; padding: 12px 14px; border-radius: 4px 10px 10px 4px; background: #fff; border: 1px solid var(--ide-line-2); border-left: 3px solid #c7cfc5;
+  display: grid; gap: 6px; align-content: start; text-align: left; cursor: pointer; color: inherit; font-family: var(--q-display); transition: border-color .15s, background-color .15s; }
+body.sky.cs-igcse .fcx-tile:hover { border-color: var(--k, var(--accent)); }
+body.sky.cs-igcse .fcx-tile.learning { border-left-color: var(--fc-learning); }
+body.sky.cs-igcse .fcx-tile.known { border-left-color: var(--fc-known); }
+body.sky.cs-igcse .fcx-tag { display: flex; align-items: center; font: 500 11px var(--ide-mono); color: var(--q-ink-3); }
+body.sky.cs-igcse .fcx-tile b { font: 500 16px/1.35 var(--q-display); color: var(--q-ink); overflow-wrap: anywhere; }
+body.sky.cs-igcse .fcx-tile .fcx-back { display: none; font: 400 14px/1.5 var(--q-body); color: var(--q-ink-2); overflow-wrap: anywhere; }
+body.sky.cs-igcse .fcx-tile.is-flip { background: var(--ide-side); }
+body.sky.cs-igcse .fcx-tile.is-flip .fcx-back { display: block; }
+body.sky.cs-igcse .fcx-tile small { margin-top: auto; font: 400 11.5px var(--ide-mono); color: var(--q-ink-3); }
+
+@media (max-width: 860px) { body.sky.cs-igcse .fcx-progress { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) {
+  body.sky.cs-igcse .fcx-progress, body.sky.cs-igcse .fcx-study { padding: 12px; }
+  body.sky.cs-igcse .fcx-study { order: -1; }
+  body.sky.cs-igcse .fcx-sum { grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
+  body.sky.cs-igcse .fcx-ring { width: 80px; height: 80px; }
+  body.sky.cs-igcse .fcx-deck { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; padding: 6px 8px; }
+  body.sky.cs-igcse .fcx-bar { grid-column: 1 / -1; grid-row: 2; }
+  body.sky.cs-igcse .fcx-big { min-height: 240px; padding: 50px 18px 24px; }
+  body.sky.cs-igcse .fcx-def { font-size: 16.5px; }
+  body.sky.cs-igcse .fcx-r, body.sky.cs-igcse .fcx-go { height: 44px; }
+  body.sky.cs-igcse .fcx-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (hover: none) { body.sky.cs-igcse .fcx-keys { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  body.sky.cs-igcse .fcx-big.is-back, body.sky.cs-igcse .fcx-tile, body.sky.cs-igcse .fcx-bar i, body.sky.cs-igcse .fcx-chip, body.sky.cs-igcse .fcx-r, body.sky.cs-igcse .fcx-go { animation: none; transition: none; }
+}

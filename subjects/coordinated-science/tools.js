@@ -8,7 +8,7 @@ const fmt = n => {
   return String(+n.toPrecision(4));
 };
 
-import {SIMS, mountSim} from './sims.js';
+import {SIMS, mountSim} from './sims.js?v=2';
 export const CALCS = [
   {id: 'punnett', strand: 'bio', icon: '🧬', name: 'Punnett square', blurb: 'Cross two parents and see every genotype, the phenotype ratio and the probability.', topic: 'B16'},
   {id: 'moles', strand: 'chem', icon: '⚖️', name: 'Moles and Mr', blurb: 'Work out Mr from a formula, then convert between mass and moles.', topic: 'C3'},
@@ -17,7 +17,7 @@ export const CALCS = [
 export {SIMS};
 export const TOOLS = [...SIMS.map(x => ({...x, sim: true})), ...CALCS];
 // which lessons offer which tool ("Try it yourself" in the lesson)
-export const TRY = {'C1.1': ['states'], 'B5.1': ['enzyme'], 'B6.1': ['photo'], 'C6.2': ['rates'], 'P4.3': ['circuit'], 'P5.2': ['halflife'], 'B16.3': ['punnett'], 'C3.2': ['moles'], 'C3.3': ['moles'], 'P1.2': ['equations'], 'P1.3': ['equations'], 'P1.4': ['equations'], 'P1.5': ['equations'], 'P1.6': ['equations'], 'P1.7': ['equations'], 'P3.1': ['waves', 'equations'], 'P4.2': ['equations']};
+export const TRY = {'C1.1': ['states'], 'B5.1': ['enzyme'], 'B3.2': ['osmosis'], 'B6.1': ['photo'], 'B11.1': ['breathing'], 'C4.1': ['electrolysis'], 'C7.3': ['titration'], 'C12.2': ['titration'], 'P3.2': ['refraction'], 'C6.2': ['rates'], 'P4.3': ['circuit'], 'P5.2': ['halflife'], 'B16.3': ['punnett'], 'C3.2': ['moles'], 'C3.3': ['moles'], 'P1.2': ['motion', 'equations'], 'P1.3': ['equations'], 'P1.4': ['density', 'equations'], 'P1.5': ['equations'], 'P1.6': ['equations'], 'P1.7': ['equations'], 'P3.1': ['waves', 'equations'], 'P4.2': ['equations']};
 
 /* ---------------- Punnett square ---------------- */
 const pun = {a: 'Bb', b: 'Bb', dom: 'brown fur', rec: 'white fur'};

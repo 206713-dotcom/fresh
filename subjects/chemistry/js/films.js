@@ -434,7 +434,7 @@
   function recorded() {
     const M = window.FILM_AUDIO; if (!M || !window.Audio) return null;
     let a = null, cur = '', raf = 0, end = null, r = 1;
-    const el = n => { if (cur !== n || !a) { if (a) { try { a.pause(); } catch (e) { } } a = new Audio('audio/films/' + n + '.mp3'); a.preload = 'auto'; cur = n; } return a; };
+    const el = n => { if (cur !== n || !a) { if (a) { try { a.pause(); } catch (e) { } } a = new Audio((window.FILM_AUDIO_BASE || 'audio/films/') + n + '.mp3'); a.preload = 'auto'; cur = n; } return a; };
     const finish = () => { cancelAnimationFrame(raf); const e = end; end = null; if (e) e(); };
     const stop = () => { if (a) { try { a.pause(); } catch (e) { } } finish(); };
     return {

@@ -1,0 +1,204 @@
+/* Coordinated Science lessons laid out like Quilio (Fresh Chemistry): a bar with search and tool icons,
+   a lesson rail on the left, a white paper sheet in the middle and "In this lesson" on the right.
+   Values follow subjects/chemistry/app.css (lecture section). Loaded after sky-skin.css; Coordinated Science only. */
+
+/* ---------- top bar ---------- */
+body.sky.coordsci .topbar.qbar { gap: 12px; min-height: 60px; padding: 8px clamp(14px, 3vw, 26px); }
+body.sky.coordsci .q-search { position: relative; flex: 0 1 280px; min-width: 0; display: block; margin: 0; }
+body.sky.coordsci .q-search svg { position: absolute; left: 12px; top: 10px; width: 16px; height: 16px; color: var(--q-ink-3); pointer-events: none; }
+body.sky.coordsci .q-search input { width: 100%; height: 36px; border-radius: 999px; border: 1px solid var(--q-line); background: #fff; padding: 0 14px 0 36px; font: 400 14px var(--q-display); color: var(--q-ink); outline: none; transition: border-color .15s, box-shadow .15s; }
+body.sky.coordsci .q-search input::placeholder { color: var(--q-ink-3); }
+body.sky.coordsci .q-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+body.sky.coordsci .q-tools { display: flex; gap: 2px; align-items: center; flex: none; }
+body.sky.coordsci .q-tool { position: relative; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid transparent; font: 500 14px/1 var(--q-display); color: var(--q-ink-2); white-space: nowrap; text-decoration: none; }
+body.sky.coordsci .q-tool svg { width: 17px; height: 17px; flex: none; }
+body.sky.coordsci .q-tool:hover, body.sky.coordsci .q-tool.is-on { background: #fff; border-color: var(--q-line); color: var(--q-ink); }
+body.sky.coordsci .q-tool .tb-badge { position: static; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11px/18px var(--q-display); font-style: normal; text-align: center; }
+body.sky.coordsci .qbar .grow { flex: 1; }
+body.sky.coordsci .q-tabs { display: flex; gap: 2px; padding: 3px; background: color-mix(in srgb, var(--q-ink) 7%, transparent); border-radius: 999px; flex: none; }
+body.sky.coordsci .q-tabs .tb-link { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; font: 500 14px/1.2 var(--q-display); color: var(--q-ink-2); white-space: nowrap; text-decoration: none; background: none; border: 0; }
+body.sky.coordsci .q-tabs .tb-link.on, body.sky.coordsci .q-tabs .tb-link:hover { background: #fff; color: var(--q-ink); box-shadow: 0 1px 3px rgba(12, 42, 26, .16); }
+body.sky.coordsci .q-tabs .tb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--s); display: inline-block; }
+@media (max-width: 1320px) { body.sky.coordsci .q-tool { padding: 0 10px; } body.sky.coordsci .q-tool > span { display: none; } }
+@media (max-width: 900px) {
+  body.sky.coordsci .topbar.qbar { flex-wrap: wrap; row-gap: 8px; padding: 8px 12px; }
+  body.sky.coordsci .q-search { order: 1; flex: 1 1 160px; }
+  body.sky.coordsci .q-tools { order: 2; }
+  body.sky.coordsci .qbar .grow { display: none; }
+  body.sky.coordsci .q-tabs { order: 3; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  body.sky.coordsci .q-tabs::-webkit-scrollbar { display: none; }
+  body.sky.coordsci .qbar .tier { order: 4; }
+}
+@media (max-width: 560px) {
+  body.sky.coordsci .q-search { flex-basis: 100%; }
+  body.sky.coordsci .q-tools { order: 2; width: 100%; justify-content: space-between; }
+  body.sky.coordsci .q-tabs { order: 3; }
+  body.sky.coordsci .qbar .tier { order: 4; }
+}
+
+/* ---------- lecture grid: rail · sheet · in this lesson ---------- */
+body.sky.coordsci .tab-body:has(> .q-lecture) { padding: 0; margin: 0; background: none; border: 0; box-shadow: none; }
+body.sky.coordsci .learn.q-lecture { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; max-width: 1360px; margin: 0 auto; padding: 22px 0 70px; align-items: start; }
+@media (min-width: 1240px) { body.sky.coordsci .learn.q-lecture.has-toc { grid-template-columns: 250px minmax(0, 1fr) 214px; } }
+body.sky.coordsci .learn.q-lecture > .toc { grid-column: 3; grid-row: 1; }
+@media (max-width: 1239px) { body.sky.coordsci .learn.q-lecture > .toc { display: none; } }
+
+body.sky.coordsci .q-rail { position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow: auto; font: 400 14px/1.3 var(--q-display); scrollbar-width: thin; }
+body.sky.coordsci .q-rail-box { padding: 14px 12px; display: grid; gap: 3px; border-radius: 18px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--q-shadow); }
+body.sky.coordsci .q-rail h4 { font: 500 11.5px/1.3 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: var(--q-ink-3); padding: 2px 8px 6px; margin: 0; }
+body.sky.coordsci .q-rail h4:not(:first-child) { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--q-line); }
+body.sky.coordsci .q-rail a { display: grid; grid-template-columns: 44px 1fr; gap: 6px; padding: 7px 8px; border-radius: 9px; color: var(--q-ink-2); text-decoration: none; }
+body.sky.coordsci .q-rail a b { font-weight: 500; color: var(--k); font-variant-numeric: tabular-nums; }
+body.sky.coordsci .q-rail a:hover { background: #fff; color: var(--q-ink); }
+body.sky.coordsci .q-rail a.is-on { background: #fff; color: var(--q-ink); box-shadow: inset 3px 0 0 var(--k), 0 1px 3px rgba(12, 42, 26, .08); }
+body.sky.coordsci .q-rail a.is-done span::after { content: " ✓"; color: #16935a; font-weight: 600; }
+
+body.sky.coordsci .q-sheet { background: #fcfefd; border-radius: 22px; box-shadow: var(--q-shadow); border: 1px solid #fff; padding: 30px clamp(20px, 4vw, 54px) 40px; min-width: 0; display: block; font: 400 18px/1.66 var(--q-body); color: var(--q-ink); }
+body.sky.coordsci .q-crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font: 400 14px/1.4 var(--q-display); color: var(--q-ink-3); margin: 0 0 16px; }
+body.sky.coordsci .q-crumbs a { color: var(--q-ink-2); text-decoration: none; } body.sky.coordsci .q-crumbs a:hover { color: var(--accent); }
+body.sky.coordsci .q-crumbs span::before { content: "›"; margin-right: 6px; color: var(--q-ink-3); }
+
+body.sky.coordsci .q-head { display: grid; gap: 14px; padding-bottom: 22px; border-bottom: 1px solid var(--q-line); margin-bottom: 18px; text-align: left; }
+body.sky.coordsci .q-head h1 { margin: 0; font: 300 clamp(32px, 3.8vw, 48px)/1.06 var(--q-display); letter-spacing: -.018em; color: var(--q-ink); text-wrap: balance; }
+body.sky.coordsci .q-tags { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font: 400 13.5px/1.3 var(--q-display); color: var(--q-ink-2); }
+body.sky.coordsci .q-tag { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; background: color-mix(in srgb, var(--k) 12%, #fff); color: var(--k); font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; }
+body.sky.coordsci .q-tags .film-dot, body.sky.coordsci .q-tags .live-dot { display: inline-flex; align-items: center; gap: 6px; font: 500 11px/1 var(--q-display); letter-spacing: .1em; text-transform: uppercase; }
+body.sky.coordsci .film-dot { color: #1c5fb8; } body.sky.coordsci .film-dot::before { content: ""; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 8px; border-color: transparent transparent transparent #2a77d6; }
+body.sky.coordsci .q-tags .live-dot { color: #a85d00; } body.sky.coordsci .q-tags .live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f09a2e; box-shadow: 0 0 0 3px rgba(240, 154, 46, .25); }
+body.sky.coordsci .q-first { font: 400 19px/1.55 var(--q-body); color: var(--q-ink); padding: 16px 20px; border-radius: 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--k) 11%, #fff), #f6fcf8); border: 1px solid color-mix(in srgb, var(--k) 14%, transparent); }
+body.sky.coordsci .q-first .lbl { display: block; font: 600 11.5px/1 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: var(--k); margin-bottom: 8px; }
+
+body.sky.coordsci .q-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+body.sky.coordsci .q-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 5px 13px; border-radius: 999px; border: 1px solid var(--q-line); background: #fff; font: 500 13.5px/1.3 var(--q-display); color: var(--q-ink-2); text-align: left; max-width: 100%; cursor: pointer; transition: border-color .15s, color .15s; }
+body.sky.coordsci .q-chip:hover { border-color: var(--k); color: var(--k); }
+
+/* the parts inside the sheet sit on the paper one after another, like Quilio's notes */
+body.sky.coordsci .q-sheet > * + * { margin-top: 24px; }
+body.sky.coordsci .q-sheet > .q-head + .q-chips { margin-top: 0; }
+body.sky.coordsci .q-sheet .note { scroll-margin-top: 90px; }
+
+/* "You should be able to…": a tidy checklist that folds away, with a progress bar in its header */
+body.sky.coordsci .q-sheet .q-obj { display: block; padding: 0; border: 1px solid color-mix(in srgb, var(--k) 18%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--k) 5%, #fff); box-shadow: none; overflow: hidden; }
+body.sky.coordsci .q-obj > summary { list-style: none; display: grid; grid-template-columns: 1fr auto 18px; align-items: center; gap: 6px 14px; padding: 14px 18px 16px; cursor: pointer; position: relative; }
+body.sky.coordsci .q-obj > summary::-webkit-details-marker { display: none; }
+body.sky.coordsci .q-obj > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--k); border-bottom: 2px solid var(--k); transform: rotate(45deg) translateY(-3px); transition: transform .2s; justify-self: center; }
+body.sky.coordsci .q-obj[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
+body.sky.coordsci .q-obj-h { font: 600 12px/1.3 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: var(--k); }
+body.sky.coordsci .q-obj-n { font: 400 13.5px/1 var(--q-display); color: var(--q-ink-2); font-variant-numeric: tabular-nums; }
+body.sky.coordsci .q-obj-n b { font-weight: 600; color: var(--q-ink); }
+body.sky.coordsci .q-obj-bar { grid-column: 1 / -1; height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--k) 14%, #fff); overflow: hidden; }
+body.sky.coordsci .q-obj-bar::before { content: ""; display: block; height: 100%; width: var(--v, 0%); background: var(--k); border-radius: 99px; transition: width .35s; }
+body.sky.coordsci .q-obj ul { list-style: none; margin: 0; padding: 4px 10px 6px; display: grid; gap: 2px; border-top: 1px solid color-mix(in srgb, var(--k) 14%, transparent); background: #fff; }
+body.sky.coordsci .q-obj li, body.sky.coordsci .q-obj li.is-sup { margin: 0; padding: 0; background: none; border: 0; }
+body.sky.coordsci .q-obj label { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; padding: 10px 8px; border-radius: 10px; cursor: pointer; }
+body.sky.coordsci .q-obj label:hover { background: color-mix(in srgb, var(--k) 6%, #fff); }
+body.sky.coordsci .q-obj input[type="checkbox"] { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 2px 0 0; border: 1.8px solid color-mix(in srgb, var(--q-ink) 28%, #fff); border-radius: 7px; background: #fff; display: grid; place-items: center; cursor: pointer; transition: background .15s, border-color .15s; }
+body.sky.coordsci .q-obj input[type="checkbox"]::after { content: ""; width: 6px; height: 11px; border-right: 2.4px solid #fff; border-bottom: 2.4px solid #fff; transform: rotate(45deg) translate(-1px, -1px) scale(0); transition: transform .15s; }
+body.sky.coordsci .q-obj input[type="checkbox"]:checked { background: var(--k); border-color: var(--k); }
+body.sky.coordsci .q-obj input[type="checkbox"]:checked::after { transform: rotate(45deg) translate(-1px, -1px) scale(1); }
+body.sky.coordsci .q-obj label > span { font: 400 16.5px/1.55 var(--q-body); color: var(--q-ink); }
+body.sky.coordsci .q-obj input:checked + span { color: var(--q-ink-2); }
+body.sky.coordsci .q-obj .sup-tag { display: inline-flex; align-items: center; justify-content: center; height: 19px; padding: 0 7px; margin: 0 8px 0 0; border-radius: 999px; background: color-mix(in srgb, #5a55d6 12%, #fff); color: #4a45c4; font: 600 10.5px/1 var(--q-display); letter-spacing: .06em; vertical-align: 2px; box-shadow: none; }
+body.sky.coordsci .q-obj .sup-tag::after { content: "upplement"; font-weight: 500; letter-spacing: .02em; }
+body.sky.coordsci .q-obj .fine { margin: 0; padding: 10px 18px 14px; background: #fff; font: 400 13px/1.5 var(--q-display); color: var(--q-ink-3); }
+
+/* the "Picture it" frame */
+body.sky.coordsci .q-sheet .picture { margin-left: 0; margin-right: 0; border-radius: 18px; }
+body.sky.coordsci .q-sheet .picture .dg { display: block; width: 100%; height: auto; max-height: none; box-sizing: border-box; background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--k) 5%, #fff), #fff 70%); }
+
+body.sky.coordsci .q-sheet .terms { border: 0; border-top: 1px solid var(--q-line); padding: 24px 0 0; background: none; border-radius: 0; box-shadow: none; }
+body.sky.coordsci .q-sheet .terms > h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; font: 400 clamp(22px, 2.3vw, 27px)/1.2 var(--q-display); letter-spacing: -.005em; text-transform: none; color: var(--q-ink); margin: 0 0 12px; }
+body.sky.coordsci .q-sheet .terms .terms-all { font: 500 13.5px/1.2 var(--q-display); color: var(--k); text-decoration: none; letter-spacing: 0; }
+body.sky.coordsci .q-sheet .terms dl { display: grid; border: 1px solid var(--q-line); border-radius: 14px; overflow: hidden; margin: 0; gap: 0; }
+body.sky.coordsci .q-sheet .terms dl > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); border: 0; border-bottom: 1px solid color-mix(in srgb, var(--q-ink) 6%, transparent); border-radius: 0; padding: 0; background: none; }
+body.sky.coordsci .q-sheet .terms dl > div:last-child { border-bottom: 0; }
+body.sky.coordsci .q-sheet .terms dt { margin: 0; padding: 11px 15px; background: color-mix(in srgb, var(--k) 5%, #fff); font: 500 15.5px/1.4 var(--q-display); color: var(--q-ink); }
+body.sky.coordsci .q-sheet .terms dd { margin: 0; padding: 11px 15px; font: 400 16px/1.5 var(--q-body); color: var(--q-ink-2); }
+body.sky.coordsci .q-sheet .worked { border-radius: 16px; border: 1px solid var(--q-line); background: #fff; box-shadow: none; }
+
+body.sky.coordsci .q-practise { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border-radius: 18px; text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--k), color-mix(in srgb, var(--k) 68%, #062012)); box-shadow: 0 16px 32px -20px color-mix(in srgb, var(--k) 80%, #000); transition: transform .18s; }
+body.sky.coordsci .q-practise:hover { transform: translateY(-2px); color: #fff; }
+body.sky.coordsci .q-practise span { display: grid; gap: 3px; } body.sky.coordsci .q-practise small { font: 500 11.5px/1 var(--q-display); letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
+body.sky.coordsci .q-practise strong { font: 500 19px/1.25 var(--q-display); } body.sky.coordsci .q-practise b { font: 400 24px/1 var(--q-display); }
+
+body.sky.coordsci .q-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }
+body.sky.coordsci .q-nav a { padding: 14px 16px; border: 1px solid var(--q-line); border-radius: 14px; display: grid; gap: 3px; color: var(--q-ink); background: #fff; text-decoration: none; font: 500 15.5px/1.35 var(--q-display); transition: border-color .15s, transform .15s; }
+body.sky.coordsci .q-nav a:hover { border-color: var(--k); transform: translateY(-1px); }
+body.sky.coordsci .q-nav a:only-child { grid-column: 1 / -1; }
+body.sky.coordsci .q-nav a:last-child:not(:only-child) { text-align: right; }
+body.sky.coordsci .q-nav small { font: 500 11.5px/1.2 var(--q-display); letter-spacing: .12em; text-transform: uppercase; color: var(--q-ink-3); }
+
+/* ---------- tablets and phones ---------- */
+@media (max-width: 980px) {
+  body.sky.coordsci .learn.q-lecture, body.sky.coordsci .learn.q-lecture.has-toc { grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 14px; }
+  body.sky.coordsci .q-rail { position: static; max-height: none; overflow: visible; order: 2; }
+  body.sky.coordsci .q-sheet { order: 1; }
+  body.sky.coordsci .q-rail-box { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 2px 8px; }
+  body.sky.coordsci .q-rail h4 { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  body.sky.coordsci .learn.q-lecture { padding-bottom: 40px; }
+  body.sky.coordsci .q-sheet { padding: 20px 16px 26px; border-radius: 18px; font-size: 17px; }
+  body.sky.coordsci .q-head h1 { font-size: 30px; }
+  body.sky.coordsci .q-first { font-size: 17px; padding: 14px 15px; }
+  body.sky.coordsci .q-chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px 6px; padding: 0 16px 4px; scrollbar-width: none; }
+  body.sky.coordsci .q-chips::-webkit-scrollbar { display: none; }
+  body.sky.coordsci .q-chip { flex: none; white-space: nowrap; }
+  body.sky.coordsci .q-obj > summary { padding: 13px 14px 14px; }
+  body.sky.coordsci .q-obj ul { padding: 4px 4px 6px; }
+  body.sky.coordsci .q-obj label > span { font-size: 16px; }
+  body.sky.coordsci .q-sheet .terms dl > div { grid-template-columns: minmax(0, 1fr); }
+  body.sky.coordsci .q-sheet .terms dt { padding-bottom: 3px; } body.sky.coordsci .q-sheet .terms dd { padding-top: 3px; background: #fff; }
+  body.sky.coordsci .q-nav { grid-template-columns: minmax(0, 1fr); }
+  body.sky.coordsci .q-nav a:last-child:not(:only-child) { text-align: left; }
+  body.sky.coordsci .q-practise { padding: 15px 16px; } body.sky.coordsci .q-practise strong { font-size: 17px; }
+}
+
+/* fixes after a first look */
+body.sky.coordsci .q-obj > summary::after { grid-row: 1; grid-column: 3; }
+body.sky.coordsci .q-obj input:checked + span, body.sky.coordsci .q-obj label span { text-decoration: none; opacity: 1; }
+/* films full width; the short physics clips two to a row so they don't fill the screen */
+body.sky.coordsci .q-sheet .watch { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+body.sky.coordsci .q-sheet .watch > .watch-h, body.sky.coordsci .q-sheet .watch > .film-slot { grid-column: 1 / -1; }
+body.sky.coordsci .q-sheet .watch > .vclip { margin: 0; min-width: 0; }
+/* phones: the bar is three rows tall, so it scrolls away instead of covering a quarter of the screen */
+@media (max-width: 900px) {
+  body.sky.coordsci .topbar.qbar { position: relative; top: auto; }
+  body.sky.coordsci .q-rail, body.sky.coordsci .q-sheet .note { scroll-margin-top: 16px; }
+}
+@media (max-width: 560px) {
+  body.sky.coordsci .q-tabs .tb-link { padding: 6px 11px; font-size: 13.5px; }
+  body.sky.coordsci .q-tools .q-tool { height: 38px; padding: 0 12px; }
+}
+
+/* ---------- home: the syllabus board (Quilio's board, three sciences) ---------- */
+body.sky.coordsci .q-board { margin: 40px 0 0; }
+body.sky.coordsci .q-board-head { text-align: center; margin: 0 0 18px; }
+body.sky.coordsci .q-board-head h2 { margin: 4px 0 0; font: 300 clamp(30px, 3.4vw, 44px)/1.1 var(--q-display); letter-spacing: -.015em; color: var(--q-ink); }
+body.sky.coordsci .q-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+body.sky.coordsci .q-col { scroll-margin-top: 90px; display: grid; gap: 12px; padding: 18px 16px 14px; border-radius: 18px; background: var(--glass); border: 1px solid var(--edge); border-top: 4px solid var(--s); box-shadow: var(--q-shadow); }
+body.sky.coordsci .q-col-head { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; }
+body.sky.coordsci .q-col-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: color-mix(in srgb, var(--s) 12%, #fff); }
+body.sky.coordsci .q-col-head h3 { margin: 0; font: 400 26px/1.1 var(--q-display); color: var(--q-ink); }
+body.sky.coordsci .q-col-head small { font: 400 13px/1.3 var(--q-display); color: var(--q-ink-3); font-variant-numeric: tabular-nums; }
+body.sky.coordsci .q-col-head > b { font: 300 26px/1 var(--q-display); color: var(--s); font-variant-numeric: tabular-nums; }
+body.sky.coordsci .q-col-meter { height: 5px; border-radius: 99px; background: color-mix(in srgb, var(--s) 14%, #fff); overflow: hidden; }
+body.sky.coordsci .q-col-meter i { display: block; height: 100%; background: var(--s); border-radius: 99px; }
+body.sky.coordsci .q-col ol { list-style: none; margin: 0; padding: 0; display: grid; }
+body.sky.coordsci .q-col li a { display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: baseline; padding: 8px 6px; border-top: 1px solid color-mix(in srgb, var(--q-ink) 7%, transparent); border-radius: 8px; color: var(--q-ink); text-decoration: none; }
+body.sky.coordsci .q-col li a:hover { background: #fff; }
+body.sky.coordsci .q-col li a:hover span { color: var(--s); }
+body.sky.coordsci .q-col li b { font: 500 13px/1.3 var(--q-display); color: var(--s); font-variant-numeric: tabular-nums; }
+body.sky.coordsci .q-col li span { font: 400 15px/1.3 var(--q-display); }
+body.sky.coordsci .q-col li i { font: 400 12px/1.3 var(--q-display); font-style: normal; color: var(--q-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.sky.coordsci .q-col-more { justify-self: start; padding: 4px 6px; font: 500 14px/1.3 var(--q-display); color: var(--s); text-decoration: none; }
+body.sky.coordsci .q-col-more:hover { text-decoration: underline; }
+body.sky.coordsci .q-toolrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
+body.sky.coordsci .q-toolrow a { padding: 18px 20px; display: grid; gap: 4px; border-radius: 16px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--q-shadow); color: var(--q-ink); text-decoration: none; transition: background .15s, transform .15s; }
+body.sky.coordsci .q-toolrow a:hover { background: #fff; transform: translateY(-2px); }
+body.sky.coordsci .q-toolrow b { font: 500 18px/1.2 var(--q-display); } body.sky.coordsci .q-toolrow span { font: 400 14px/1.4 var(--q-display); color: var(--q-ink-2); }
+@media (max-width: 1100px) { body.sky.coordsci .q-toolrow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { body.sky.coordsci .q-cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { body.sky.coordsci .q-toolrow { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } body.sky.coordsci .q-toolrow a { padding: 14px; } body.sky.coordsci .q-toolrow span { font-size: 13px; } }
+/* home: the pill row scrolls sideways on phones without showing a scrollbar */
+body.sky.coordsci .lp-pills { scrollbar-width: none; } body.sky.coordsci .lp-pills::-webkit-scrollbar { display: none; }

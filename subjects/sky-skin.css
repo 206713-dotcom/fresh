@@ -45,6 +45,7 @@ body.sky { background-image: none; }
 body.sky ::selection { background: var(--tint); }
 body.sky a { color: var(--accent); }
 body.sky :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+body.sky main[tabindex="-1"]:focus, body.sky main[tabindex="-1"]:focus-visible { outline: none; }   /* the page is focused after each route change; no ring round the whole page */
 
 /* ---------- type ---------- */
 body.sky h1, body.sky h2, body.sky h3, body.sky h4 { font-family: var(--q-display); letter-spacing: -.005em; }
@@ -491,4 +492,64 @@ body.sky .picture figcaption span { white-space: nowrap; flex: none; }
   body.sky .picture > p, body.sky .notes .picture > p { padding: 12px 14px 14px; }
   body.sky .notes { padding: 18px 14px 22px; border-radius: 18px; }
   body.sky .tool { padding: 16px 12px; border-radius: 18px; }
+}
+
+/* ================= round 5: richer sky, films and videos ================= */
+/* the sky: a deep top, warm sun, two soft blooms and a fine pattern that fades out down the page */
+body.sky.coordsci { --bloom-a: rgba(64, 196, 214, .38); --bloom-b: rgba(214, 246, 120, .30); --deep: #138a5a; }
+body.sky.cs-igcse { --bloom-a: rgba(80, 150, 255, .30); --bloom-b: rgba(140, 255, 210, .30); --deep: #078c79; }
+body.sky::before { z-index: -2;
+  background:
+    radial-gradient(55vmax 55vmax at 92% -18%, var(--sun-glow), transparent 60%),
+    radial-gradient(42vmax 32vmax at 4% 2%, var(--bloom-a, transparent), transparent 70%),
+    radial-gradient(46vmax 30vmax at 60% 34%, var(--bloom-b, transparent), transparent 72%),
+    radial-gradient(60vmax 40vmax at 18% 70%, rgba(255, 255, 255, .55), transparent 70%),
+    linear-gradient(180deg, var(--deep, var(--sky-1)) 0%, var(--sky-1) 12%, var(--sky-2) 32%, var(--sky-3) 62%, var(--sky-4) 100%); }
+body.sky::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(255, 255, 255, .55) 1.1px, transparent 1.6px); background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .5) 30%, transparent 58%); mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .5) 30%, transparent 58%); }
+body.sky.cs-igcse::after { opacity: .35;
+  background-image: linear-gradient(rgba(255, 255, 255, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .5) 1px, transparent 1px); background-size: 44px 44px; }
+
+/* film and video players (chemistry, biology, physics and CS films share these) */
+body.sky .watch { margin: 26px 0 0; display: grid; gap: 16px; }
+body.sky .watch-h { margin: 0; font: 500 11.5px/1.4 var(--q-display); letter-spacing: .16em; text-transform: uppercase; color: var(--k, var(--accent)); }
+body.sky .film { margin: 0; border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, #0b2a22, #07201a); color: #eafff6; font-family: var(--q-display);
+  border: 1px solid rgba(160, 255, 220, .12); box-shadow: 0 2px 4px rgba(4, 30, 24, .2), 0 22px 48px -20px rgba(4, 40, 30, .55); }
+body.sky.cs-igcse .film { background: linear-gradient(180deg, var(--c-editor-2), var(--c-editor)); }
+body.sky .film-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+body.sky .film-head h3, body.sky .film-head b { flex: 1; min-width: 0; margin: 0; font: 500 18px/1.3 var(--q-display); color: #fff; }
+body.sky .film-len, body.sky .film-time { font-size: 13px; color: #9fd1c0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+body.sky .film-tag { display: inline-flex; align-items: center; gap: 5px; font: 500 11px/1 var(--q-display); letter-spacing: .1em; text-transform: uppercase; color: #ffd84a; }
+body.sky .film-tag::before { content: ""; border: 4.5px solid transparent; border-left: 7px solid currentColor; margin-right: -3px; }
+body.sky .film-stage { position: relative; background: #06160f; }
+body.sky .film-stage canvas { display: block; width: 100%; aspect-ratio: 16 / 9; cursor: pointer; }
+body.sky .film-big { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 80px; height: 80px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .95); color: #0b2a22; display: grid; place-items: center; font-size: 26px; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); cursor: pointer; }
+body.sky .film-big svg { width: 34px; height: 34px; margin-left: 4px; }
+body.sky .film-big[hidden] { display: none; }
+body.sky .film-cap { min-height: 3.1em; margin: 0; padding: 12px 18px 4px; font: 400 17px/1.5 var(--q-body); color: #eafff6; }
+body.sky .film-ctl { display: flex; align-items: center; gap: 12px; padding: 6px 14px 12px; }
+body.sky .film-pp { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .08); color: #fff; font-size: 13px; cursor: pointer; }
+body.sky .film input[type=range] { flex: 1; min-width: 0; accent-color: #ffd84a; height: 22px; }
+body.sky .film .chip, body.sky .film .film-rate, body.sky .film .film-voice { height: 30px; padding: 0 12px; border-radius: 999px; background: transparent; color: #eafff6; border: 1px solid rgba(255, 255, 255, .28); font: 500 13px/1 var(--q-display); cursor: pointer; }
+body.sky .film .film-voice[aria-pressed="true"] { background: #ffd84a; border-color: #ffd84a; color: #0b2a22; }
+body.sky .film-script { padding: 0 18px 14px; font: 400 14.5px/1.5 var(--q-body); color: #c4e6da; }
+body.sky .film-script summary { cursor: pointer; font: 500 13px var(--q-display); color: #9fd1c0; }
+body.sky .film-script ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 6px; }
+body.sky .vclip video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+@media (max-width: 620px) {
+  body.sky .film-cap { font-size: 15.5px; min-height: 4.6em; }
+  body.sky .film-time { display: none; }
+  body.sky .film-big { width: 62px; height: 62px; }
+  body.sky .film-ctl { flex-wrap: wrap; }
+  body.sky .film-ctl input[type=range] { flex: 1 1 100%; order: 5; }
+}
+
+/* "Picture it" diagrams: on phones a 720-wide drawing would shrink its labels to ~7px, so it keeps a readable width and scrolls sideways */
+body.sky .picture .dg-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+body.sky .picture .dg-hint { display: none; }
+@media (max-width: 600px) {
+  body.sky .picture .dg-scroll .dg2 { width: 600px !important; max-width: none !important; min-width: 600px; }
+  body.sky .picture .dg-hint { display: block; padding: 0 16px 10px; font: 400 12.5px/1.3 var(--q-display); color: var(--q-ink-3); }
+  body.sky .picture .dg-hint::after { content: " →"; }
 }

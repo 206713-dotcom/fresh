@@ -1,0 +1,49 @@
+/* Coordinated Science simulations: the controls and readouts around each canvas use the page's own
+   type (Jost), hairlines and the strand colour, so a sim looks part of the lesson rather than pasted in.
+   Loaded after notes.css; Coordinated Science only. The canvas drawing itself reads the same colours (sims.js). */
+
+body.sky.coordsci .sim2 { --sa: var(--s, var(--k, var(--accent))); --sa-soft: color-mix(in srgb, var(--sa) 8%, #fff); --sa-line: color-mix(in srgb, var(--sa) 22%, transparent); }
+body.sky.coordsci .sim2-stage { background: #fbfdfc; border: 1px solid var(--q-line); border-radius: 16px; box-shadow: none; }
+
+/* controls */
+body.sky.coordsci .sim2-ctrls { background: #fff; border: 1px solid var(--q-line); border-radius: 16px; padding: 16px 18px; gap: 16px; }
+body.sky.coordsci .sim2 .sl > span { font: 500 14.5px/1.3 var(--q-display); color: var(--q-ink); }
+body.sky.coordsci .sim2 .sl b { background: var(--sa-soft); border: 1px solid var(--sa-line); color: var(--sa); font: 600 13px/1.2 var(--q-display); font-variant-numeric: tabular-nums; padding: 3px 10px; }
+body.sky.coordsci .sim2 input[type=range] { -webkit-appearance: none; appearance: none; height: 24px; background: none; }
+body.sky.coordsci .sim2 input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--sa) 18%, #eef3f0); }
+body.sky.coordsci .sim2 input[type=range]::-moz-range-track { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--sa) 18%, #eef3f0); }
+body.sky.coordsci .sim2 input[type=range]::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--sa); }
+body.sky.coordsci .sim2 input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 50%; background: #fff; border: 3px solid var(--sa); box-shadow: 0 2px 6px -2px color-mix(in srgb, var(--sa) 60%, #000); }
+body.sky.coordsci .sim2 input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--sa); }
+body.sky.coordsci .sim2 input[type=range]:focus-visible { outline: none; }
+body.sky.coordsci .sim2 input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in srgb, var(--sa) 25%, transparent); }
+body.sky.coordsci .sim2 .seg { background: var(--sa-soft); border-color: var(--sa-line); }
+body.sky.coordsci .sim2 .seg button { font: 500 13.5px/1.2 var(--q-display); color: var(--q-ink-2); }
+body.sky.coordsci .sim2 .seg button.on { background: #fff; color: var(--sa); box-shadow: 0 1px 3px rgba(12, 42, 26, .16), inset 0 0 0 1px var(--sa-line); font-weight: 600; }
+body.sky.coordsci .sim2-btns .btn { background: #fff; border: 1px solid var(--sa-line); color: var(--sa); font: 600 14px/1.2 var(--q-display); }
+body.sky.coordsci .sim2-btns .btn:hover { background: var(--sa-soft); }
+
+/* readouts: the main reading in the strand colour, the rest as quiet cells */
+body.sky.coordsci .sim2-reads { gap: 8px; }
+body.sky.coordsci .sim2-reads > div { background: #fff; border: 1px solid var(--q-line); border-radius: 14px; }
+body.sky.coordsci .sim2-reads > div:first-child { background: linear-gradient(135deg, var(--sa-soft), #fff 80%); border: 1px solid var(--sa-line); box-shadow: inset 4px 0 0 var(--sa); }
+body.sky.coordsci .sim2-reads > div:first-child dt { color: var(--sa); }
+body.sky.coordsci .sim2-reads > div:first-child dd { color: var(--q-ink); font: 300 30px/1.1 var(--q-display); font-variant-numeric: tabular-nums; }
+body.sky.coordsci .sim2-reads dt { color: var(--q-ink-3); font: 600 10.5px/1.3 var(--q-display); letter-spacing: .14em; }
+body.sky.coordsci .sim2-reads dd { font: 500 17px/1.25 var(--q-display); font-variant-numeric: tabular-nums; }
+body.sky.coordsci .sim2-note { background: var(--sa-soft); border: 1px solid var(--sa-line); font: 400 16px/1.6 var(--q-body); color: var(--q-ink); }
+body.sky.coordsci .sim2-note::before { color: var(--sa); font-weight: 600; }
+
+/* the live sim inside a lesson: one calm panel on the paper */
+body.sky.coordsci .q-sheet .live-sim { border: 1px solid var(--q-line); border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgba(12, 42, 26, .04), 0 12px 28px -22px rgba(12, 42, 26, .35); }
+body.sky.coordsci .q-sheet .live-sim > header { padding: 14px 18px; background: linear-gradient(180deg, color-mix(in srgb, var(--k) 5%, #fff), #fff); }
+body.sky.coordsci .q-sheet .live-sim > header strong { font: 500 18px/1.3 var(--q-display); }
+body.sky.coordsci .q-sheet .live-sim > header a { color: var(--k); }
+body.sky.coordsci .q-sheet .live-sim .live-root { padding: 14px; }
+/* sims draw side by side when their canvas is at least 560px wide and stack (twice as tall) below that (sims.js run()).
+   The lesson column is narrow on laptops (rail + sheet, or rail + sheet + contents), so on tablets and up the panel reaches
+   out into the sheet's side padding, keeping a 10px gap to the edge. The reading text keeps its measure. */
+@media (min-width: 641px) {
+  body.sky.coordsci .q-sheet .live-sim { margin-inline: calc(10px - clamp(20px, 4vw, 54px)); }
+  body.sky.coordsci .q-sheet .live-sim .live-root { padding: 12px; }
+}
