@@ -369,7 +369,8 @@ function whatsNew() {
     ['flame', 'Daily five', 'Five questions a day, the same for everyone at your level.', '#/mock'],
     ['bolt', 'Speed drill', '60-second rounds of squares, powers, primes, remainders and more.', '#/drill'],
     ['book', '12 new topics', 'Bases, logs, complex numbers, graphs, games, 3D, transformations, centres and more.', '#/topics'],
-    ['medal', `${Math.floor(PROBLEMS.length / 10) * 10}+ contest problems`, 'Hand-written problems with hints, solutions and an IMO-style proof rubric.', '#/problems']
+    ['medal', `${Math.floor(PROBLEMS.length / 10) * 10}+ contest problems`, 'Hand-written problems with hints, solutions and an IMO-style proof rubric.', '#/problems'],
+    ['flask', '13 new Lab visuals', 'Bases, complex powers, Fibonacci tilings, the unit circle, winning positions and more.', '#/lab']
   ];
   const box = h('section', {class: 'card card-pad news', 'aria-labelledby': 'news-h'},
     h('div', {class: 'card-head'}, h('h2', {id: 'news-h'}, icon('sparkles', 18), ` New in Vertex Maths ${VERSION}`),
