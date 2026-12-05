@@ -67,9 +67,9 @@ test('Practice awards instant marks on a device where the local AI is unavailabl
   };
   const load = url => Promise.resolve(modules[String(url).split('/').at(-1)?.split('?')[0]]);
   runInNewContext(source.replaceAll('import(', 'load('), {
-    window, document, URL, location: { href: 'https://example.test/subjects/economics/' }, load
+    window, document, URL, location: { href: 'https://example.test/subjects/economics/' }, load, setInterval, clearInterval
   });
-  const { mark, resultHtml, mountPanel, panelHtml, usesInstantExaminer } = window.EconPractice;
+  const { mark, resultHtml, mountPanel, panelHtml, cardHtml, wire, usesInstantExaminer } = window.EconPractice;
   assert.equal(usesInstantExaminer(2), false);
   assert.doesNotMatch(panelHtml(), /data-instant-examiner checked/);
   await assert.rejects(mark(get(samples[0][0]), samples[0][1]), /Local AI/);
@@ -97,10 +97,34 @@ test('Practice awards instant marks on a device where the local AI is unavailabl
   const sourceQuestion = get('0455-EXAM-C01-02');
   assert.equal((await mark(sourceQuestion, 'The grain dryer and the delivery van.')).score, 2);
   await assert.rejects(mark(get('0455-C01-P2R-M08-0017'), 'an answer'), /Local AI/);
-  await assert.rejects(mark(get(samples[0][0]), samples[0][1], undefined, true), /Local AI/);
+  await assert.rejects(mark(get(samples[0][0]), samples[0][1], undefined, 'local'), /Local AI/);
   await assert.rejects(mark(get('0455-EXAM-C04-05'), 'Companies may pay less tax.'), /Instant Examiner can’t score/);
   change(false);
-  await assert.rejects(mark(get(samples[0][0]), samples[0][1]), /Local AI/);
+  const [questionId, answer, score] = samples[0];
+  const q = get(questionId);
+  await assert.rejects(mark(q, answer), /Local AI/);
+  for (const marks of [1, 2, 4, 6]) assert.match(cardHtml({ ...q, marks }), />Mark without AI</);
+  for (const marks of [3, 5, 7, 8]) assert.doesNotMatch(cardHtml({ ...q, marks }), />Mark without AI</);
+  await assert.rejects(mark(get('0455-C01-P2R-M08-0017'), 'A discussion', undefined, 'instant'), /Instant Examiner/);
+
+  const markButton = { disabled: false };
+  const instantButton = { disabled: false };
+  const textarea = { value: answer };
+  const result = {};
+  const fields = { textarea, '[data-wq-mark]': markButton, '.wq-status': {}, '.wq-result': result };
+  const card = {
+    dataset: { wq: questionId },
+    querySelector: selector => fields[selector],
+    querySelectorAll: () => [markButton, instantButton]
+  };
+  let click;
+  wire({ addEventListener: (_event, handler) => { click = handler; } }, get,
+    (_question, grade) => assert.equal(grade.score, score));
+  await click({ target: { closest: selector => ({ '[data-wq]': card, '[data-wq-instant]': instantButton })[selector] } });
+  assert.match(result.innerHTML, /Instant Examiner/);
+  assert.equal(usesInstantExaminer(2), false);
+  assert.equal(markButton.disabled, false);
+  assert.equal(instantButton.disabled, false);
   unmount();
 });
 
