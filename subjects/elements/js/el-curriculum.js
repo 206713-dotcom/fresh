@@ -2,6 +2,7 @@
    IGCSE follows the Cambridge IGCSE Mathematics 0580 syllabus (Extended, 2025–2027): every topic code E1.1–E9.7, in order.
    A Level follows Pearson Edexcel 9MA0 chapter by chapter (Pure, Statistics and Mechanics, Year 1 then Year 2).
    Further follows Pearson Edexcel 9FM0 chapter by chapter: Core Pure 1 and 2, then all eight optional papers.
+   Additional Maths follows the Cambridge IGCSE Additional Mathematics 0606 syllabus (2025–2027), topic by topic.
    Each lesson: course, unit, id, title, reference, symbol, one-line summary, key ideas, and the usual trap. */
 (function () {
   const EL = (window.EL = window.EL || {});
@@ -10,6 +11,8 @@
   EL.books = [
     { id: 'ig', n: 'I', short: 'IGCSE', title: 'IGCSE Mathematics', board: 'Cambridge IGCSE 0580 · Extended', sym: '√',
       blurb: 'Every topic of the 0580 Extended syllabus, E1.1 to E9.7, in syllabus order.' },
+    { id: 'am', n: 'I+', short: 'Add Maths', title: 'Additional Mathematics', board: 'Cambridge IGCSE 0606', sym: 'f',
+      blurb: 'All fourteen topics of the 0606 syllabus, from functions to calculus, in syllabus order.' },
     { id: 'ma', n: 'II', short: 'A Level', title: 'A Level Mathematics', board: 'Pearson Edexcel 9MA0', sym: '∫',
       blurb: 'Pure, Statistics and Mechanics, chapter by chapter as in the Pearson Year 1 and Year 2 textbooks.' },
     { id: 'fm', n: 'III', short: 'Further', title: 'A Level Further Mathematics', board: 'Pearson Edexcel 9FM0', sym: 'ℂ',
@@ -18,6 +21,7 @@
 
   EL.chapters = {
     ig: [['num', 'Number'], ['alg', 'Algebra and graphs'], ['coord', 'Coordinate geometry'], ['geo', 'Geometry'], ['mens', 'Mensuration'], ['trig', 'Trigonometry'], ['vec', 'Transformations and vectors'], ['prob', 'Probability'], ['stat', 'Statistics']],
+    am: [['fn', 'Functions'], ['qf', 'Quadratic functions'], ['poly', 'Factors of polynomials'], ['eq', 'Equations, inequalities and graphs'], ['sim', 'Simultaneous equations'], ['log', 'Logarithmic and exponential functions'], ['line', 'Straight-line graphs'], ['circ', 'Coordinate geometry of the circle'], ['rad', 'Circular measure'], ['trig', 'Trigonometry'], ['pc', 'Permutations and combinations'], ['ser', 'Series'], ['vec', 'Vectors in two dimensions'], ['calc', 'Differentiation and integration']],
     ma: [['p1', 'Pure · Year 1'], ['s1', 'Statistics · Year 1'], ['m1', 'Mechanics · Year 1'], ['p2', 'Pure · Year 2'], ['s2', 'Statistics · Year 2'], ['m2', 'Mechanics · Year 2']],
     fm: [['cp1', 'Core Pure 1'], ['cp2', 'Core Pure 2'], ['fp1', 'Further Pure 1 · Paper 3A'], ['fp2', 'Further Pure 2 · Paper 4A'], ['fs1', 'Further Statistics 1 · Paper 3B'], ['fs2', 'Further Statistics 2 · Paper 4B'],
       ['fm1', 'Further Mechanics 1 · Paper 3C'], ['fm2', 'Further Mechanics 2 · Paper 4C'], ['d1', 'Decision Mathematics 1 · Paper 3D'], ['d2', 'Decision Mathematics 2 · Paper 4D']]
@@ -284,6 +288,148 @@
     R`To estimate the frequency in part of a class, take that fraction of the bar's area.`,
     R`There are no gaps between bars, because the data are continuous.`
   ], R`With unequal widths, a taller bar does not mean a larger frequency; compare areas.`);
+
+  /* ===================== Additional Maths · Cambridge 0606 ===================== */
+  t('am', 'fn', 'am-func', 'Functions', 'Topic 1', 'f', 'Function notation, domain and range, one-one functions, composite functions, inverse functions and their graphs.', [
+    R`A function maps each input in its domain to exactly one output; the range is the set of outputs. For $f(x) = x^2 + 3$, $x \in \mathbb{R}$, the range is $f(x) \ge 3$.`,
+    R`$fg(x)$ means $f(g(x))$: apply $g$ first. With $f(x) = 2x + 1$ and $g(x) = x^2$, $fg(x) = 2x^2 + 1$ but $gf(x) = (2x + 1)^2$.`,
+    R`Only a one-one function has an inverse. To find $f^{-1}$, write $y = f(x)$, make $x$ the subject, then swap $x$ and $y$: if $f(x) = \frac{3x - 1}{2}$ then $f^{-1}(x) = \frac{2x + 1}{3}$.`,
+    R`The domain of $f^{-1}$ is the range of $f$, and the graph of $y = f^{-1}(x)$ is the reflection of $y = f(x)$ in the line $y = x$.`,
+    R`$f^2(x)$ means $ff(x)$, and $f^{-1}f(x) = ff^{-1}(x) = x$.`
+  ], R`$f^{-1}(x)$ is the inverse function, not $\frac{1}{f(x)}$; and $fg$ means do $g$ first.`);
+  t('am', 'qf', 'am-quad', 'Quadratic functions', 'Topic 2', '∪', 'Completing the square, the vertex and range of a quadratic, sketching parabolas, and solving quadratic inequalities.', [
+    R`$ax^2 + bx + c = a(x + p)^2 + q$; for example $2x^2 - 12x + 5 = 2(x - 3)^2 - 13$, so the minimum point is $(3, -13)$.`,
+    R`The graph is a parabola with vertex $(-p, q)$: a minimum when $a > 0$ and a maximum when $a < 0$.`,
+    R`To solve $x^2 - x - 6 > 0$, find the roots $x = -2$ and $x = 3$, sketch, and read off where the curve is above the axis: $x < -2$ or $x > 3$.`,
+    R`Between the roots the answer is one interval: $x^2 - x - 6 \le 0$ gives $-2 \le x \le 3$.`
+  ], R`$x^2 > 9$ means $x < -3$ or $x > 3$, not $x > \pm 3$; and dividing an inequality by a negative number reverses it.`);
+  t('am', 'qf', 'am-disc', 'The discriminant', 'Topic 2', 'Δ', 'The discriminant and the number of roots, when a line meets, touches or misses a curve, and finding unknown constants.', [
+    R`For $ax^2 + bx + c = 0$ the discriminant is $b^2 - 4ac$: two distinct real roots if it is positive, one repeated root if it is zero, no real roots if it is negative.`,
+    R`A line meets a curve where their equations are equal; substituting gives a quadratic in $x$.`,
+    R`The line is a tangent when that quadratic has a repeated root ($b^2 - 4ac = 0$), cuts the curve twice when $b^2 - 4ac > 0$, and misses it when $b^2 - 4ac < 0$.`,
+    R`"$kx^2 + 4x + k = 0$ has no real roots" gives $16 - 4k^2 < 0$, so $k < -2$ or $k > 2$.`
+  ], R`"Real roots" means $b^2 - 4ac \ge 0$, not $> 0$: a repeated root is still real.`);
+  t('am', 'poly', 'am-poly', 'Factor and remainder theorems', 'Topic 3', 'p(x)', 'The remainder and factor theorems, finding unknown coefficients, and factorising and solving cubic equations.', [
+    R`Remainder theorem: when $p(x)$ is divided by $x - a$ the remainder is $p(a)$; dividing by $ax - b$ leaves $p\left(\frac ba\right)$.`,
+    R`Factor theorem: $x - a$ is a factor of $p(x)$ exactly when $p(a) = 0$.`,
+    R`To factorise a cubic, find one root by trying factors of the constant term, divide to get a quadratic, then factorise that: $x^3 - 2x^2 - 5x + 6 = (x - 1)(x + 2)(x - 3)$.`,
+    R`Two unknown coefficients need two equations, for example one from a factor ($p(a) = 0$) and one from a remainder ($p(b) = r$).`
+  ], R`Dividing by $x + 2$ means substituting $x = -2$, not $x = 2$.`);
+  t('am', 'eq', 'am-modulus', 'Modulus and cubic graphs', 'Topic 4', '|x|', 'Graphs of $y = |f(x)|$, modulus equations and inequalities, and sketching and using cubic graphs.', [
+    R`$|x|$ is the distance of $x$ from $0$: $|x| = x$ when $x \ge 0$ and $|x| = -x$ when $x < 0$.`,
+    R`To draw $y = |f(x)|$, draw $y = f(x)$ and reflect the parts below the $x$-axis in the axis.`,
+    R`$|2x - 1| = 5$ gives $2x - 1 = 5$ or $2x - 1 = -5$, so $x = 3$ or $x = -2$; an equation $|a| = |b|$ can be solved by squaring both sides.`,
+    R`$|x - 3| < 2$ means $-2 < x - 3 < 2$, so $1 < x < 5$; $|x - 3| > 2$ gives $x < 1$ or $x > 5$.`,
+    R`$y = (x - a)(x - b)(x - c)$ crosses the axis at $a$, $b$ and $c$; with a positive $x^3$ term it rises from bottom left to top right, and a squared factor means it touches the axis there.`
+  ], R`Check modulus solutions in the original equation: squaring can bring in answers that do not work.`);
+  t('am', 'sim', 'am-simul', 'Simultaneous equations', 'Topic 5', '∩', 'Solving a linear and a non-linear equation together, and reading the solutions as the points where two graphs meet.', [
+    R`Make $x$ or $y$ the subject of the linear equation and substitute it into the other equation.`,
+    R`The result is usually a quadratic; each root gives a point, so find both coordinates of each.`,
+    R`With $y = x + 1$ and $x^2 + y^2 = 25$: $x^2 + (x + 1)^2 = 25$, so $x^2 + x - 12 = 0$ and the points are $(3, 4)$ and $(-4, -3)$.`,
+    R`The number of solutions is the number of points where the graphs meet: two, one (the line is a tangent) or none.`
+  ], R`Each $x$ goes with its own $y$: pair them up, do not mix them.`);
+  t('am', 'log', 'am-logs', 'Laws of logarithms', 'Topic 6', 'log', 'Logarithms as the inverses of powers, the laws of logarithms, change of base, and solving equations with an unknown power.', [
+    R`$\log_a b = c$ means $a^c = b$; so $\log_2 32 = 5$, $\log_a 1 = 0$ and $\log_a a = 1$.`,
+    R`Laws: $\log_a xy = \log_a x + \log_a y$, $\log_a \frac xy = \log_a x - \log_a y$, $\log_a x^k = k\log_a x$.`,
+    R`Change of base: $\log_a b = \frac{\log_c b}{\log_c a}$, so $\log_4 x = \frac{\log_2 x}{2}$.`,
+    R`To solve $3^x = 20$, take logarithms: $x = \frac{\lg 20}{\lg 3} \approx 2.73$.`,
+    R`$4^x - 3(2^x) - 4 = 0$ is a quadratic in $u = 2^x$: $(u - 4)(u + 1) = 0$, and $2^x = 4$ gives $x = 2$ ($2^x = -1$ is impossible).`
+  ], R`$\log(a + b)$ is not $\log a + \log b$, and $\frac{\log a}{\log b}$ is not $\log a - \log b$.`);
+  t('am', 'log', 'am-expgraph', 'Exponentials and natural logarithms', 'Topic 6', 'e', R`The functions $e^x$ and $\ln x$, their graphs and transformations, and solving equations with $e$ and $\ln$.`, [
+    R`$\ln x = \log_e x$, so $e^{\ln x} = x$ and $\ln e^x = x$.`,
+    R`$y = e^x$ passes through $(0, 1)$ with the $x$-axis as an asymptote; $y = \ln x$ is its reflection in $y = x$ and passes through $(1, 0)$.`,
+    R`$y = Ae^{kx} + c$ has the asymptote $y = c$ and meets the $y$-axis at $(0, A + c)$.`,
+    R`$e^{2x} = 7$ gives $2x = \ln 7$, so $x = \frac12\ln 7$; $\ln(x + 1) = 3$ gives $x = e^3 - 1$.`
+  ], R`$\ln x$ is only defined for $x > 0$: reject any solution that makes the inside of a logarithm zero or negative.`);
+  t('am', 'line', 'am-coord', 'Coordinate geometry of lines', 'Topic 7', '/', 'Gradient, midpoint and length, parallel and perpendicular lines, perpendicular bisectors, and areas of shapes from coordinates.', [
+    R`Gradient $m = \frac{y_2 - y_1}{x_2 - x_1}$, midpoint $\left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)$, length $\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$.`,
+    R`Parallel lines have equal gradients; perpendicular gradients multiply to $-1$, so $m_2 = -\frac{1}{m_1}$.`,
+    R`The perpendicular bisector of $AB$ passes through the midpoint of $AB$ with gradient $-\frac{1}{m_{AB}}$.`,
+    R`The line through $(x_1, y_1)$ with gradient $m$ is $y - y_1 = m(x - x_1)$.`,
+    R`The area of a polygon from its vertices, taken in order round it, is $\frac12\left|x_1y_2 - x_2y_1 + x_2y_3 - x_3y_2 + \dots + x_ny_1 - x_1y_n\right|$.`
+  ], R`The gradient perpendicular to $\frac23$ is $-\frac32$, not $-\frac23$.`);
+  t('am', 'line', 'am-linearise', 'Straight-line form', 'Topic 7', 'lg', 'Turning relationships such as $y = ax^n$ and $y = Ab^x$ into straight lines with logarithms, and finding the constants from a graph.', [
+    R`Write the relationship as $Y = mX + c$, where $X$ and $Y$ are what you plot; the gradient and intercept give the constants.`,
+    R`$y = ax^n$: $\lg y = n\lg x + \lg a$, a line in $\lg x$ and $\lg y$ with gradient $n$ and intercept $\lg a$.`,
+    R`$y = Ab^x$: $\lg y = (\lg b)x + \lg A$, a line in $x$ and $\lg y$ with gradient $\lg b$ and intercept $\lg A$.`,
+    R`$y = Ae^{kx}$: $\ln y = kx + \ln A$.`,
+    R`Read two points on the line, find the gradient, then use one point to find the intercept.`
+  ], R`The intercept is $\lg a$, not $a$: undo the logarithm, $a = 10^c$.`);
+  t('am', 'circ', 'am-circle', 'Equation of a circle', 'Topic 8', '○', 'The equation of a circle, its centre and radius, tangents and normals, and where lines meet circles.', [
+    R`The circle with centre $(a, b)$ and radius $r$ is $(x - a)^2 + (y - b)^2 = r^2$.`,
+    R`From $x^2 + y^2 + 2gx + 2fy + c = 0$, complete the square: the centre is $(-g, -f)$ and the radius is $\sqrt{g^2 + f^2 - c}$.`,
+    R`A tangent is perpendicular to the radius at the point where it touches; the normal passes through the centre.`,
+    R`Substitute a line into the circle's equation: two, one or no solutions mean the line cuts, touches or misses the circle.`
+  ], R`In $(x + 3)^2 + (y - 1)^2 = 16$ the centre is $(-3, 1)$ and the radius is $4$, not $16$.`);
+  t('am', 'rad', 'am-radians', 'Circular measure', 'Topic 9', 'θ', 'Radians, arc length, sector area and the area of a segment.', [
+    R`$\pi$ radians $= 180°$: $\frac\pi6 = 30°$, $\frac\pi4 = 45°$, $\frac\pi3 = 60°$, $\frac\pi2 = 90°$.`,
+    R`Arc length $s = r\theta$ and sector area $A = \frac12r^2\theta$, with $\theta$ in radians.`,
+    R`The area of a segment is the sector minus the triangle: $\frac12r^2\theta - \frac12r^2\sin\theta = \frac12r^2(\theta - \sin\theta)$.`,
+    R`The perimeter of a sector is $2r + r\theta$.`
+  ], R`Use radians in $r\theta$ and $\frac12r^2\theta$, and put your calculator in radian mode for $\sin\theta$.`);
+  t('am', 'trig', 'am-trigfn', 'Trigonometric functions', 'Topic 10', '∿', R`Sine, cosine and tangent of any angle, secant, cosecant and cotangent, exact values, and the graphs of $a\sin bx + c$ and the others.`, [
+    R`Exact values: $\sin 30° = \frac12$, $\cos 30° = \frac{\sqrt3}{2}$, $\sin 45° = \cos 45° = \frac{\sqrt2}{2}$, $\tan 45° = 1$, $\tan 60° = \sqrt3$.`,
+    R`$\sec x = \frac{1}{\cos x}$, $\operatorname{cosec} x = \frac{1}{\sin x}$, $\cot x = \frac{1}{\tan x}$.`,
+    R`$y = a\sin bx + c$ has amplitude $|a|$, period $\frac{360°}{b}$, and oscillates between $c - |a|$ and $c + |a|$; $y = \tan bx$ has period $\frac{180°}{b}$.`,
+    R`The quadrant tells the sign: in the second quadrant only $\sin$ is positive, in the third only $\tan$, in the fourth only $\cos$.`
+  ], R`The period of $\sin 2x$ is $180°$, not $720°$: the graph is squashed, not stretched.`);
+  t('am', 'trig', 'am-trigeq', 'Trigonometric identities and equations', 'Topic 10', '≡', R`The identities $\sin^2 x + \cos^2 x = 1$, $1 + \tan^2 x = \sec^2 x$ and $1 + \cot^2 x = \operatorname{cosec}^2 x$, proving identities, and solving equations in a range.`, [
+    R`$\tan x = \frac{\sin x}{\cos x}$, $\sin^2 x + \cos^2 x = 1$, $1 + \tan^2 x = \sec^2 x$ and $1 + \cot^2 x = \operatorname{cosec}^2 x$.`,
+    R`To solve $\sin x = 0.4$ for $0° \le x \le 360°$: $x = 23.6°$ or $180° - 23.6° = 156.4°$.`,
+    R`For $\cos 2x = \frac12$ with $0° \le x \le 360°$, solve for $2x$ in $0° \le 2x \le 720°$ first: $2x = 60°, 300°, 420°, 660°$, so $x = 30°, 150°, 210°, 330°$.`,
+    R`Use an identity to leave one function: $2\sin^2 x + 3\cos x = 3$ becomes $2(1 - \cos^2 x) + 3\cos x = 3$, a quadratic in $\cos x$.`,
+    R`To prove an identity, start from one side and work to the other.`
+  ], R`Do not divide both sides by $\sin x$ or $\cos x$: factorise instead, or you lose the solutions where it is zero.`);
+  t('am', 'pc', 'am-perm', 'Permutations and combinations', 'Topic 11', '!', 'Arrangements and selections: factorials, $ {}^nP_r$ and $ {}^nC_r$, and arrangements with conditions.', [
+    R`$n$ different objects can be arranged in a line in $n!$ ways.`,
+    R`Arrangements of $r$ objects from $n$ (order matters): $ {}^nP_r = \frac{n!}{(n - r)!}$; selections (order does not matter): $ {}^nC_r = \frac{n!}{r!(n - r)!}$.`,
+    R`Objects that must stay together: treat them as one block, then multiply by the ways to arrange the inside of the block.`,
+    R`Objects that must be apart: arrange the others first and place them in the gaps, or subtract the "together" count from the total.`,
+    R`"At least one" is often easiest as the total minus "none".`
+  ], R`A committee is a selection ($ {}^nC_r$); a president and a secretary is an arrangement ($ {}^nP_r$).`);
+  t('am', 'ser', 'am-binom', 'Binomial expansion', 'Topic 12', '(a+b)ⁿ', 'Expanding $(a + b)^n$ for a positive whole number $n$, and finding a particular term or coefficient.', [
+    R`$(a + b)^n = a^n + {}^nC_1a^{n-1}b + {}^nC_2a^{n-2}b^2 + \dots + b^n$.`,
+    R`The general term is $ {}^nC_r\,a^{n-r}b^r$.`,
+    R`In $(2 - 3x)^5$ the term in $x^2$ is $ {}^5C_2(2)^3(-3x)^2 = 720x^2$.`,
+    R`For the term independent of $x$ in $\left(x + \frac2x\right)^6$, the powers of $x$ cancel when $(6 - r) - r = 0$, so $r = 3$ and the term is $ {}^6C_3 \cdot 2^3 = 160$.`
+  ], R`Raise the whole term to the power: $(-3x)^2 = 9x^2$, not $-3x^2$.`);
+  t('am', 'ser', 'am-apgp', 'Arithmetic and geometric progressions', 'Topic 12', 'Σ', 'Arithmetic and geometric progressions: the $n$th term, the sum of $n$ terms, and the sum to infinity.', [
+    R`Arithmetic: $u_n = a + (n - 1)d$ and $S_n = \frac n2[2a + (n - 1)d] = \frac n2(a + l)$.`,
+    R`Geometric: $u_n = ar^{n-1}$ and $S_n = \frac{a(1 - r^n)}{1 - r}$.`,
+    R`When $|r| < 1$ the sum to infinity is $S_\infty = \frac{a}{1 - r}$.`,
+    R`Two facts give two equations: for example the 3rd and 7th terms of an arithmetic progression give $a + 2d$ and $a + 6d$.`
+  ], R`A sum to infinity only exists when $-1 < r < 1$.`);
+  t('am', 'vec', 'am-vectors', 'Vectors in two dimensions', 'Topic 13', '→', R`Vectors as columns and in $\mathbf i$, $\mathbf j$ form, magnitude and unit vectors, position vectors, and velocity problems.`, [
+    R`$\binom{3}{4} = 3\mathbf i + 4\mathbf j$ has magnitude $\sqrt{3^2 + 4^2} = 5$; the unit vector in its direction is $\frac15(3\mathbf i + 4\mathbf j)$.`,
+    R`$\overrightarrow{AB} = \mathbf b - \mathbf a$, where $\mathbf a$ and $\mathbf b$ are the position vectors of $A$ and $B$.`,
+    R`If $\overrightarrow{AP} = \lambda\overrightarrow{AB}$ then $P$ lies on the line $AB$; compare the $\mathbf i$ and $\mathbf j$ parts to find unknowns.`,
+    R`Moving with constant velocity $\mathbf v$ from $\mathbf r_0$: $\mathbf r = \mathbf r_0 + t\mathbf v$; the speed is the magnitude of the velocity.`
+  ], R`$\overrightarrow{AB}$ is $\mathbf b - \mathbf a$: end minus start.`);
+  t('am', 'calc', 'am-diff', 'Differentiation', 'Topic 14', 'd/dx', R`Derivatives of powers, $e^x$, $\ln x$, $\sin x$, $\cos x$ and $\tan x$, with the chain, product and quotient rules.`, [
+    R`$\frac{d}{dx}x^n = nx^{n-1}$, $\frac{d}{dx}e^{kx} = ke^{kx}$, $\frac{d}{dx}\ln x = \frac1x$.`,
+    R`$\frac{d}{dx}\sin x = \cos x$, $\frac{d}{dx}\cos x = -\sin x$, $\frac{d}{dx}\tan x = \sec^2 x$, with $x$ in radians.`,
+    R`Chain rule: $\frac{d}{dx}(3x + 1)^5 = 5(3x + 1)^4 \times 3 = 15(3x + 1)^4$.`,
+    R`Product rule: $\frac{d}{dx}(uv) = u\frac{dv}{dx} + v\frac{du}{dx}$; quotient rule: $\frac{d}{dx}\left(\frac uv\right) = \frac{v\frac{du}{dx} - u\frac{dv}{dx}}{v^2}$.`
+  ], R`The derivative of $\ln 5x$ is $\frac1x$, not $\frac5x$: the chain rule gives $\frac{5}{5x}$.`);
+  t('am', 'calc', 'am-diffapp', 'Applications of differentiation', 'Topic 14', "f′", 'Tangents and normals, stationary points and their nature, connected rates of change, and small increments.', [
+    R`The gradient of the tangent at $x = a$ is $f'(a)$; the normal there is perpendicular to it, with gradient $-\frac{1}{f'(a)}$.`,
+    R`At a stationary point $\frac{dy}{dx} = 0$; if $\frac{d^2y}{dx^2} > 0$ it is a minimum and if $\frac{d^2y}{dx^2} < 0$ a maximum.`,
+    R`Connected rates of change: $\frac{dy}{dt} = \frac{dy}{dx} \times \frac{dx}{dt}$.`,
+    R`Small increments: $\delta y \approx \frac{dy}{dx}\,\delta x$.`
+  ], R`The normal's gradient is $-\frac{1}{f'(a)}$, not $-f'(a)$.`);
+  t('am', 'calc', 'am-int', 'Integration', 'Topic 14', '∫', R`Integration as the reverse of differentiation: powers, $e^{ax+b}$, $\frac{1}{ax+b}$, $\sin$, $\cos$ and $\sec^2$, definite integrals and areas.`, [
+    R`$\int x^n\,dx = \frac{x^{n+1}}{n+1} + c$ for $n \ne -1$, and $\int (ax + b)^n\,dx = \frac{(ax + b)^{n+1}}{a(n + 1)} + c$.`,
+    R`$\int e^{ax+b}\,dx = \frac1ae^{ax+b} + c$ and $\int \frac{1}{ax + b}\,dx = \frac1a\ln(ax + b) + c$.`,
+    R`$\int \sin ax\,dx = -\frac1a\cos ax + c$, $\int \cos ax\,dx = \frac1a\sin ax + c$, $\int \sec^2 ax\,dx = \frac1a\tan ax + c$.`,
+    R`The area under a curve is $\int_a^b y\,dx$; the area between a line and a curve is $\int_a^b (\text{top} - \text{bottom})\,dx$.`,
+    R`If you are told $\frac{d}{dx}F(x) = f(x)$, then $\int f(x)\,dx = F(x) + c$: use it to integrate something that looks hard.`
+  ], R`Area below the $x$-axis comes out negative: find each part separately and add their sizes.`);
+  t('am', 'calc', 'am-kinem', 'Kinematics', 'Topic 14', 'v', 'Displacement, velocity and acceleration in a straight line, as derivatives and integrals of one another.', [
+    R`$v = \frac{ds}{dt}$ and $a = \frac{dv}{dt} = \frac{d^2s}{dt^2}$.`,
+    R`Going back: $s = \int v\,dt$ and $v = \int a\,dt$; use the starting values to find each constant.`,
+    R`The particle is at instantaneous rest when $v = 0$.`,
+    R`For the distance travelled, split the time where $v$ changes sign and add the sizes of the displacements.`
+  ], R`Displacement and distance differ when the particle turns back: check where $v = 0$ first.`);
 
   /* ===================== A Level · Pearson Edexcel 9MA0 ===================== */
   t('ma', 'p1', 'ma-algebra', 'Algebraic expressions', 'Pure Year 1 · Ch 1', 'aⁿ', 'Index laws, expanding brackets, factorising, negative and fractional indices, surds and rationalising denominators.', [

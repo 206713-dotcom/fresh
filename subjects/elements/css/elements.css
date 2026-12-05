@@ -118,7 +118,7 @@ body.gated.nostage .gate { background: radial-gradient(120% 80% at 70% 40%, #0b2
 .resume-k { color: var(--blue); font: 600 13px var(--sf); }
 .resume-t { font: 600 16px/1.3 var(--sf); }
 .resume .chev { color: var(--blue); }
-.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: clamp(26px, 4.5vh, 48px); text-align: left; }
+.courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: clamp(26px, 4.5vh, 48px); text-align: left; }
 .cc { display: flex; flex-direction: column; gap: 3px; padding: 22px 24px 20px; border-radius: 24px; background: var(--tile); box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); color: var(--txt); text-decoration: none; transition: transform .35s cubic-bezier(.2,.8,.2,1), background .25s; }
 .cc:hover { transform: translateY(-3px); background: var(--tile2); }
 .cc-art svg { display: block; width: 100%; height: clamp(84px, 13vh, 120px); margin-bottom: 12px; overflow: visible; }
