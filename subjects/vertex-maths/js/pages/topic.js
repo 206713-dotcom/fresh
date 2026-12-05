@@ -9,8 +9,15 @@ import {TABS, href} from '../router.js';
 import {mountPractice, mountQuickCheck} from '../components/practice.js';
 import {levelBadge} from '../components/question.js';
 import {topicStatus} from '../components/progress.js';
-import {PROBLEMS} from '../../data/problems.js';
-import * as cp from '../contest-progress.js';
+// The contest problem bank is big, so it loads after the page shows (the two cards that use it fill in then).
+let bankP = null;
+const bank = () => (bankP ??= Promise.all([import('../../data/problems.js'), import('../contest-progress.js')]).then(([d, cp]) => ({PROBLEMS: d.PROBLEMS, cp})));
+/** A node that is replaced by build(bank) once the bank loads (or removed if build returns nothing). */
+function later(build) {
+  const slot = h('span', {hidden: true});
+  bank().then(b => { if (slot.isConnected || slot.parentNode) slot.replaceWith(build(b) || ''); }).catch(() => slot.remove());
+  return slot;
+}
 
 const TAB_LABEL = {watch: 'Watch', learn: 'Learn', practise: 'Practise', check: 'Quick check'};
 const TAB_SHORT = {check: 'Check'};
@@ -255,10 +262,10 @@ export async function render(view, ctx) {
     return h('div', {class: 'nudges'},
       parts.learn ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'learn'})}, h('span', {class: 'nudge-icon'}, icon('book', 20)), h('span', null, h('strong', null, 'After watching: Learn'), h('span', {class: 'muted small'}, 'Key facts, worked examples and common mistakes')), icon('chevron', 18)) : null,
       parts.practise ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'practise'})}, h('span', {class: 'nudge-icon'}, icon('target', 20)), h('span', null, h('strong', null, 'Then: Practise'), h('span', {class: 'muted small'}, 'Questions at your level, checked properly')), icon('chevron', 18)) : null,
-      (() => {
+      later(({PROBLEMS, cp}) => {
         const first = PROBLEMS.filter(p => p.topicId === id && p.format !== 'proof' && !cp.statusOf(p.id)).sort((a, b) => ['Warm-up', 'Intermediate', 'Challenge'].indexOf(a.level) - ['Warm-up', 'Intermediate', 'Challenge'].indexOf(b.level))[0];
         return first ? h('a', {class: 'nudge', href: `#/problem/${first.id}`}, h('span', {class: 'nudge-icon'}, icon('medal', 20)), h('span', null, h('strong', null, 'Finally: a real contest problem'), h('span', {class: 'muted small'}, `${first.title} · ${first.track}`)), icon('chevron', 18)) : null;
-      })());
+      }));
   }
 
   async function renderWatch(panel) {
@@ -364,6 +371,9 @@ export async function render(view, ctx) {
 
 /** Contest problems from the bank that use this topic's idea (easiest first), with solved ticks. */
 function contestProblemsCard(id) {
+  return later(({PROBLEMS, cp}) => contestCard(id, PROBLEMS, cp));
+}
+function contestCard(id, PROBLEMS, cp) {
   const order = ['Warm-up', 'Intermediate', 'Challenge'];
   const list = PROBLEMS.filter(p => p.topicId === id).sort((a, b) => order.indexOf(a.level) - order.indexOf(b.level));
   if (!list.length) return null;

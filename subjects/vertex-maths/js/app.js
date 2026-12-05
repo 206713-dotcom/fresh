@@ -9,7 +9,6 @@ import {SITE, SUPPORT, VERSION} from './config.js';
 import {mountSearch} from './components/search.js';
 import {openCourseDialog, courseShort} from './components/course.js';
 import {renderAvatar} from './avatar.js';
-import {missed as missedContest} from './contest-progress.js';
 
 const params = new URLSearchParams(location.search);
 const E2E = params.has('e2e');
@@ -69,7 +68,16 @@ function dueCount(s = store.get()) {
   const now = Date.now();
   const topics = dueCards(s.review, now).length;
   const mistakes = Object.values(s.mistakes || {}).filter(m => m.due <= now).length;
-  return topics + mistakes + missedContest(now).filter(m => m.due).length;
+  return topics + mistakes + contestDue(now);
+}
+// Contest problems answered wrong a day or more ago and still unsolved. Read straight from storage, so the
+// app shell does not have to load the whole problem bank (contest-progress.js imports it) on every page.
+function contestDue(now) {
+  try {
+    const p = JSON.parse(localStorage.getItem('vertex-maths-progress-v1') || 'null');
+    const done = p?.completed || {};
+    return Object.entries(p?.misses || {}).filter(([id, t]) => !done[id] && Number.isSafeInteger(t) && now - t >= 864e5).length;
+  } catch { return 0; }
 }
 
 function refreshChrome() {
