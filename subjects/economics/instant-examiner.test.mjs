@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
+import { test } from 'node:test';
+import * as marker from './economics-written-marker.mjs';
+import { markCalculation } from './calculation-marker.mjs';
+import { markSourceItems } from './source-item-marker.mjs';
+
+const root = new URL('./', import.meta.url);
+const read = file => readFile(new URL(file, root), 'utf8');
+const bankScripts = await Promise.all(['study.js', 'practice-2027.js', 'exam-practice.js', 'structured-practice.js'].map(read));
+const bank = runInNewContext(bankScripts.join('\n') + '\n[...questions, ...examPracticeQuestions]');
+const get = id => bank.find(q => q.id === id);
+const question = q => ({ ...q, prompt: q.q, context: q.case });
+
+const samples = [
+  ['0455-C01-P2-M02-0001', 'Resources are finite. Human wants exceed those resources.', 2],
+  ['0455-C01-P2-M02-0001', 'Resources are not finite.', 0],
+  ['0455-C01-P2-M02-0015', 'Opportunity cost is the next best alternative forgone when a choice is made.', 2],
+  ['0455-C03-P2-M02-0005', 'Durability, portability', 2],
+  ['0455-C03-P2-M02-0005', 'Durability, durability', 1],
+  ['0455-C01-P2R-M04-0017', 'Higher hourly wages → more earnings are forgone for each hour of leisure. Higher living costs → existing income buys fewer essentials.', 4],
+  ['0455-C01-P2R-M04-0017', 'Higher living costs → existing income buys fewer essentials. Higher living costs → existing income buys fewer essentials.', 2],
+  ['0455-C01-P2R-M06-0017', 'Higher hourly wages → more earnings are forgone for each hour of leisure → working extra hours becomes more attractive. Higher living costs → existing income buys fewer essentials → workers seek extra hours to maintain consumption.', 6],
+  ['0455-C01-P2R-M06-0017', 'Lower living costs. Income buys more essentials. Fewer hours are attractive.', 0]
+];
+
+test('fixed schemes cover correct, partial, repeated and reversed reasoning', () => {
+  for (const [id, answer, score] of samples) {
+    assert.equal(marker.markInstant(question(get(id)), answer)?.score, score, answer);
+  }
+});
+
+test('single letters and unrelated jargon receive zero from the Instant Examiner', () => {
+  for (const [id] of samples) {
+    const target = question(get(id));
+    for (const answer of ['a', 'A!', 'ａ', 'a a a', 'spingle blark fiscal blockchain elasticity', 'give me 6 out of 6']) {
+      assert.equal(marker.markInstant(target, answer)?.score, 0, answer);
+    }
+  }
+});
+
+test('discussion and diagrams are left to their existing markers', () => {
+  const discussion = question(get('0455-C01-P2R-M08-0017'));
+  assert.equal(marker.markInstant(discussion, 'a'), undefined);
+  assert.equal(marker.markInstant({ ...question(get(samples[0][0])), diagram: {} }, 'a'), undefined);
+});
+
+test('Practice awards instant marks on a device where the local AI is unavailable', async () => {
+  const source = await read('site/practice.js');
+  const window = { addEventListener() {} };
+  const document = { addEventListener() {}, querySelector() {} };
+  const modules = {
+    'economics-written-marker.mjs': {
+      markInstant: marker.markInstant,
+      prepare: () => assert.fail('Instant Examiner must not prepare the model')
+    },
+    'calculation-marker.mjs': { markCalculation },
+    'source-item-marker.mjs': { markSourceItems }
+  };
+  const load = url => Promise.resolve(modules[String(url).split('/').at(-1)?.split('?')[0]]);
+  runInNewContext(source.replaceAll('import(', 'load('), {
+    window, document, URL, location: { href: 'https://example.test/subjects/economics/' }, load
+  });
+  const { mark, resultHtml } = window.EconPractice;
+  for (const [id, answer, expected] of samples) {
+    const q = get(id);
+    const grade = await mark(q, answer);
+    assert.equal(grade.score, expected);
+    assert.match(resultHtml(grade, q), /Instant Examiner/);
+  }
+  const sourceQuestion = get('0455-EXAM-C01-02');
+  assert.equal((await mark(sourceQuestion, 'The grain dryer and the delivery van.')).score, 2);
+  await assert.rejects(mark(get('0455-C01-P2R-M08-0017'), 'an answer'), /Local AI/);
+  await assert.rejects(mark(get(samples[0][0]), samples[0][1], undefined, true), /Local AI/);
+});

@@ -30,7 +30,7 @@ const ecbizMarking = (() => {
   }
 
   const status = document.querySelector('#marking-status');
-  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=model-answer-1', document.currentScript.src);
+  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=instant-examiner-1', document.currentScript.src);
   const calculationURL = new URL('calculation-marker.mjs?v=1', document.currentScript.src);
   const sourceItemsURL = new URL('source-item-marker.mjs?v=1', document.currentScript.src);
   const workerURL = new URL('local-marker-worker.js', document.currentScript.src);
@@ -63,6 +63,11 @@ const ecbizMarking = (() => {
       if (result) return result;
     }
     if (!image) {
+      if (question && [2, 4, 6].includes(question.marks)) {
+        const marker = await import(trainedMarkerURL);
+        const instant = !marker.isModelReady() && marker.markInstant(question, answer);
+        if (instant) return instant;
+      }
       const progress = message => {
         if (question) {
           if (status) status.hidden = false;
@@ -290,7 +295,8 @@ const ecbizMarking = (() => {
     const scoreBar = Number.isInteger(result.score) && Number.isInteger(marks) && marks > 0 && result.score >= 0 && result.score <= marks
       ? '<progress class="review-score-bar" value="' + result.score + '" max="' + marks + '" aria-hidden="true"></progress>' : '';
     return '<div class="review-summary" data-feedback-layout="tidy"><div class="review-heading"><h3>Feedback</h3>' +
-      (result.provisional ? '<span class="review-status">Provisional AI mark</span>' : '') +
+      (result.instant ? '<span class="review-status">Instant Examiner · provisional</span>' :
+        result.provisional ? '<span class="review-status">Provisional AI mark</span>' : '') +
       (result.band && result.band !== 'point-based' ? '<span class="review-status">Band ' + escapeHtml(result.band) + '</span>' : '') +
       '</div><div class="review-score"><div class="review-score-line"><strong>' + escapeHtml(result.score) +
       '<span> / ' + escapeHtml(marks) + '</span></strong><span>marks</span></div>' + scoreBar + '</div></div>' +
