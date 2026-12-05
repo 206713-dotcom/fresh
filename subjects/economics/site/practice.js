@@ -8,7 +8,8 @@
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const instantPreferenceKey = 'ecbiz-economics-instant-examiner';
   let instantSelected = store.get(instantPreferenceKey, false) === true;
-  const usesInstantExaminer = marks => instantSelected && [1, 2, 4, 6].includes(marks);
+  const instantMarkTier = marks => [1, 2, 4, 6].includes(marks);
+  const usesInstantExaminer = marks => instantSelected && instantMarkTier(marks);
   const unavailableInstant = 'Instant Examiner can’t score this answer. Use the mark scheme or choose local AI to recheck it.';
   const discussionPreviewKey = 'ecbiz-economics-discussion-preview';
   const READY = 'The marker is ready. Your answers stay on this device.';
@@ -69,7 +70,8 @@
   document.addEventListener('visibilitychange', resumeIfDropped);
   window.addEventListener('online', resumeIfDropped);
   // question shape used by the Economics workspace: { prompt, marks, context, scheme, note }
-  async function mark(q, answer, report, useLocal = false) {
+  async function mark(q, answer, report, mode) {
+    if (mode === 'instant' && !instantMarkTier(q.marks)) throw new Error(unavailableInstant);
     if (q.sourceItems) {
       const { markSourceItems } = await import(new URL('source-item-marker.mjs?v=1', BASE));
       const result = markSourceItems(q, answer);
@@ -82,7 +84,7 @@
     }
     const question = { prompt: q.q, marks: q.marks, context: q.case || '', scheme: q.scheme, note: q.note };
     const m = await getMarker();
-    if (!useLocal && usesInstantExaminer(question.marks)) {
+    if (mode === 'instant' || (mode !== 'local' && usesInstantExaminer(question.marks))) {
       const instant = m.markInstant(question, answer);
       if (instant) return instant;
       throw new Error(unavailableInstant);
@@ -92,7 +94,7 @@
       const settings = document.querySelector('#view:not([hidden]) .marking-settings, #start:not([hidden]) .marking-settings');
       if (settings) settings.open = true;
       (settings ?? document.querySelector('[data-ai]'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      throw new Error(useLocal ? 'Load the local AI from the Practice panel to recheck your mark.' :
+      throw new Error(mode === 'local' ? 'Load the local AI from the Practice panel to recheck your mark.' :
         'This question needs the local AI. Load it from the Practice panel to mark this answer.');
     }
     return enqueue(async () => {
@@ -186,7 +188,7 @@
     return `<div class="wq panel" data-wq="${esc(q.id)}"><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
+      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button>${instantMarkTier(q.marks) ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div></div>`;
   }
   function modelAnswerAction(id) {
@@ -235,21 +237,29 @@
       const card = e.target.closest('[data-wq]'); if (!card) return; const q = find(card.dataset.wq); if (!q) return;
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
       const local = e.target.closest('[data-wq-local]');
-      if (!local && !e.target.closest('[data-wq-mark]')) return;
+      const instant = e.target.closest('[data-wq-instant]');
+      if (!local && !instant && !e.target.closest('[data-wq-mark]')) return;
+      const mode = local ? 'local' : instant ? 'instant' : undefined;
       const ta = card.querySelector('textarea'), btn = card.querySelector('[data-wq-mark]'), st = card.querySelector('.wq-status'), answer = ta.value.trim();
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       if (answer.length > 8000) { st.textContent = 'That answer is too long to mark.'; return; }
       if (btn.disabled) return;
       saveAttempt(q.id, answer);
-      if (local) local.disabled = true;
-      btn.disabled = true; ta.readOnly = true; st.textContent = 'Marking on your device…';
+      const buttons = card.querySelectorAll('[data-wq-mark], [data-wq-instant], [data-wq-local]');
+      for (const button of buttons) button.disabled = true;
+      ta.readOnly = true;
+      st.textContent = instant ? 'Checking against the mark scheme…' : 'Marking on your device…';
       // a slow device (processor, compatibility mode) keeps saying that it is still working rather than looking stuck
       let last = st.textContent; const started = Date.now();
       const slow = setInterval(() => { const s = Math.round((Date.now() - started) / 1000); if (s >= 45) st.textContent = last + ' Still working (' + s + ' s); on this device it can take a few minutes.'; }, 5000);
-      try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }, Boolean(local)); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
+      try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }, mode); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
       // if the AI could not settle a mark at all, the mark scheme is opened so the student can still check the answer
       catch (er) { st.textContent = ((er && er.message) || 'The answer couldn’t be marked. Try again.') + ' Compare your answer with the mark scheme below.'; card.querySelector('.wq-scheme').hidden = false; }
-      finally { clearInterval(slow); if (local) local.disabled = false; btn.disabled = false; ta.readOnly = false; }
+      finally {
+        clearInterval(slow);
+        for (const button of buttons) button.disabled = false;
+        ta.readOnly = false;
+      }
     });
   }
   check();
