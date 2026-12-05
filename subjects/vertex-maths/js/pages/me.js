@@ -152,7 +152,7 @@ export async function render(view, ctx) {
     const imported = s.importedV1;
     root.append(h('section', {class: 'section', 'aria-labelledby': 'data-h'}, h('div', {class: 'section-head'}, h('h2', {id: 'data-h'}, 'Your data')),
       h('div', {class: 'card settings'},
-        setRow('Download a backup', 'Save your progress as a file to keep it safe or move it to another browser.',
+        setRow('Download a backup', 'Save your progress as a file to keep it safe or move it to another browser: topics, tests, contest problems, proof notes, simulator papers and drill scores.',
           h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => { downloadText('Vertex-Maths-progress.json', store.backup()); toast('Backup downloaded', {tone: 'good'}); }}}, icon('download', 16), 'Download'), 'd-backup'),
         setRow('Download a progress report', 'A spreadsheet (CSV) of your topics and level tests, in the same format as other Fresh subjects. Share it with a teacher if you like.',
           h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: async () => {

@@ -401,6 +401,26 @@ const BADGE_RULES = {
   'daily-7': () => dailyRun() >= 7
 };
 
+/**
+ * Records kept under their own keys that backups carry too: contest problems, proof notes and Lab setups
+ * (v1's key), simulator papers and speed-drill bests. An unfinished simulator paper is not included.
+ */
+export const EXTRA_KEYS = Object.freeze(['vertex-maths-progress-v1', 'vertex.v2.mocks', 'vertex.v2.drills']);
+function readExtras() {
+  const out = {};
+  for (const k of EXTRA_KEYS) { try { const v = JSON.parse(globalThis.localStorage?.getItem(k) ?? 'null'); if (v && typeof v === 'object') out[k] = v; } catch { /* skip */ } }
+  return out;
+}
+function writeExtras(extras) {
+  if (!isObj(extras)) return;
+  for (const k of EXTRA_KEYS) {
+    const v = extras[k];
+    const okShape = k === 'vertex.v2.mocks' ? Array.isArray(v) : isObj(v);
+    if (!okShape) continue;
+    try { globalThis.localStorage?.setItem(k, JSON.stringify(v)); } catch { /* storage full or blocked */ }
+  }
+}
+
 // Competition badges read the contest-problem and simulator records (their own storage keys).
 const readKey = k => { try { return JSON.parse(globalThis.localStorage?.getItem(k) ?? 'null'); } catch { return null; } };
 function contestDone() {
@@ -1105,7 +1125,7 @@ export function createStore(options = {}) {
     },
 
     /** The backup file text: {app:'MathQuest', v:2, exported, data}. */
-    backup: () => JSON.stringify({app: SUBJECT, v: 2, exported: new Date(now()).toISOString(), data: persisted()}),
+    backup: () => JSON.stringify({app: SUBJECT, v: 2, exported: new Date(now()).toISOString(), data: persisted(), extras: readExtras()}),
 
     /**
      * Restore a backup file's text. v2 files replace the state (validated); v1 files
@@ -1122,6 +1142,7 @@ export function createStore(options = {}) {
       if (file.v === 2 || (file.v === undefined && file.data.v === 2)) {
         // Gear was paid for with points that backups do not carry: a restore keeps every copy owned now.
         commit({...file.data, gear: mergeGear(state.gear, own(file.data, 'gear'))});
+        writeExtras(own(file, 'extras'));
         return {ok: true, version: 2};
       }
       if (file.v === 1 || file.v === undefined) {
