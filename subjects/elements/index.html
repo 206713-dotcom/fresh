@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elements · Mathematics</title>
+<meta name="description" content="Elements: mathematics from Cambridge IGCSE 0580 to Edexcel A Level Mathematics and Further Mathematics, with lectures drawn live, notes and endless practice.">
+<meta name="theme-color" content="#051634">
+<script>try { if (localStorage.getItem('el-theme') === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name="theme-color"]').content = '#ffffff'; } } catch (e) {}</script>
+<link rel="icon" href="../../fresh.svg" type="image/svg+xml">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="css/elements.css?v=13">
+<link rel="stylesheet" href="css/el-study.css?v=8">
+<link rel="stylesheet" href="css/el-theme.css?v=1">
+<link rel="stylesheet" href="../../fresh-subject-header.css?v=2">
+</head>
+<body>
+<div class="gate" id="gate" hidden>
+  <div class="gate-top">
+    <a class="gate-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="34" height="34" alt=""></a>
+    <span class="gate-name">Elements</span>
+    <button type="button" class="gate-ic el-theme-b" id="gate-theme" aria-pressed="false" aria-label="White screen" title="White screen"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></g><path class="i-moon" d="M19.6 14.7A7.6 7.6 0 0 1 9.3 4.4a7.7 7.7 0 1 0 10.3 10.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="gate-ic" id="gate-sound" aria-pressed="false" aria-label="Music when you enter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><g class="s-on" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M15.5 9a4.5 4.5 0 0 1 0 6"/><path d="M18 6.5a8 8 0 0 1 0 11"/></g><g class="s-off" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g></svg></button>
+  </div>
+  <div class="gate-hero">
+    <h1 class="gate-word">Elements</h1>
+    <p class="gate-motto">Maths, from first principles.</p>
+    <p class="gate-sub">IGCSE and Additional Maths to Further Mathematics. Every lesson has a lecture drawn live, clear notes, exam questions at three levels, and a plan to keep you on track.</p>
+    <div class="gate-go">
+      <button type="button" class="btn primary gate-enter" id="gate-enter" disabled>Enter</button>
+      <p class="gate-msg" id="gate-msg" aria-live="polite">Getting ready…</p>
+      <div class="gate-load" id="gate-load" role="progressbar" aria-label="Loading Elements" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10"><i></i></div>
+    </div>
+    <p class="gate-local">No account, no sign-in. Your progress is saved in this browser.</p>
+  </div>
+  <div class="gate-film out" id="gate-film"></div>
+  <details class="gate-what"><summary>What you are looking at</summary>
+    <div class="gw-b">
+      <p>A dance of eight objects from higher dimensions, topology and special functions. It loops until you enter.</p>
+      <ol>
+        <li><b>Hopf fibration.</b> The 3-sphere, which lives in four dimensions, is made of circles, any two linked once. Each circle sits over one point of the ordinary sphere, and the circles over a ring of points make one of the nested tori. It turns in four dimensions and is shown by stereographic projection, which keeps circles as circles.</li>
+        <li><b>Spherical harmonics.</b> Each shape has radius |Y<sub>ℓ</sub><sup>m</sup>(θ, φ)|, orange where Y is positive and blue where it is negative. One melts into the next, for ℓ from 2 to 6.</li>
+        <li><b>Trefoil knot.</b> The (2, 3) torus knot, drawn as sixteen strands winding three times round it.</li>
+        <li><b>The 600-cell.</b> The regular four-dimensional solid {3, 3, 5}: 600 tetrahedra, 120 corners and 720 edges. Its edges run along the 3-sphere, so they curve when it is projected into three dimensions.</li>
+        <li><b>Bessel functions.</b> A round drum ringing in four of its normal modes, J<sub>m</sub>(kr) cos mθ, where k is a zero of J<sub>m</sub> so the rim stays still. Each mode rings at a pitch set by its k.</li>
+        <li><b>Klein bottle.</b> One side and no inside. Rings glide along it and pass through the neck, where in three dimensions the surface has to meet itself.</li>
+        <li><b>Riemann zeta.</b> ζ(σ + it) for t from 0 to 50, with t upwards: σ = ½ in gold, σ = 0.3 and 0.7 in blue. The gold curve meets the axis at the ten zeros with t below 50 (14.13, 21.02, 25.01, …), marked by rings.</li>
+        <li><b>Calabi–Yau.</b> The surface z<sub>1</sub><sup>5</sup> + z<sub>2</sub><sup>5</sup> = 1 in two complex dimensions, the usual picture of a slice of the quintic Calabi–Yau space from string theory, projected into three dimensions and turning in four.</li>
+      </ol>
+      <p>Sizes, speeds and colours are drawing aids.</p>
+    </div>
+  </details>
+</div>
+
+<nav class="fresh-subject-bar" aria-label="Fresh navigation">
+  <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
+  <a class="fresh-subject-title" href="#home">Elements</a>
+</nav>
+<nav class="gn" aria-label="Elements">
+  <div class="gn-in">
+    <a class="gn-home" href="#home">Elements</a>
+    <div class="gn-links">
+      <span class="gn-courses"></span>
+      <span class="gn-sep" aria-hidden="true"></span>
+      <a href="#study" data-s="study">Study</a>
+      <a href="#test" data-s="test">Tests</a>
+      <a href="#plan" data-s="plan">Plan</a>
+      <a href="#activity" data-s="activity">Activity</a>
+    </div>
+    <button type="button" class="tb-b gn-search" id="gn-search" title="Search lessons (press /)" aria-label="Search lessons"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.2 15.2 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button type="button" class="tb-b gn-search el-theme-b" id="gn-theme" aria-pressed="false" aria-label="White screen" title="White screen"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-sun" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M5.5 18.5 7 17M17 7l1.5-1.5"/></g><path class="i-moon" d="M19.6 14.7A7.6 7.6 0 0 1 9.3 4.4a7.7 7.7 0 1 0 10.3 10.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></button>
+    <span class="gn-tools"></span>
+    <a class="pill" id="gn-go" href="#courses">Start</a>
+  </div>
+</nav>
+<canvas id="stage" aria-hidden="true" hidden></canvas>
+<main id="view"></main>
+
+<script src="katex/katex.min.js"></script>
+<script src="js/el-core.js?v=10"></script>
+<script src="js/el-store.js?v=1"></script>
+<script src="js/el-curriculum.js?v=6"></script>
+<script src="js/el-practice.js?v=9"></script>
+<script src="js/el-tools.js?v=1"></script>
+<script src="js/el-q.js?v=6"></script>
+<script src="js/bank/index.js?v=6"></script>
+<script src="js/el-art.js?v=1"></script>
+<script src="js/el-pages.js?v=4"></script>
+<script src="js/el-papers.js?v=1"></script>
+<script src="js/el-search.js?v=1"></script>
+<script src="js/el-lecture.js?v=7"></script>
+<script src="js/el-app.js?v=20"></script>
+</body>
+</html>

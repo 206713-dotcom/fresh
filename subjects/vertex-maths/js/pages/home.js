@@ -2,6 +2,7 @@
 // video spotlight, units grid (with unit checks) and "How MathQuest works". First visit (no course) shows a
 // friendly course chooser instead.
 import {h, icon, ring, plural, fmtDate, fmtDur, uiPrefs, relDay} from '../ui.js';
+import {VERSION} from '../config.js';
 import {COURSES, courseLabel, courseTopics, courseUnit, unitName} from '../catalog.js';
 import {compileVideo, createStage} from '../video/engine.js';
 import {coursePicker, courseShort} from '../components/course.js';
@@ -13,6 +14,8 @@ import {GOAL} from '../store.js';
 import {rich} from '../tex.js';
 import {CONTESTS, PROBLEMS} from '../../data/problems.js';
 import * as cp from '../contest-progress.js';
+import {dailyCard} from './mock.js';
+import {history as mockHistory} from '../mock.js';
 
 /** Today's featured contest problem: an unsolved one, the same all day. */
 function featured() {
@@ -42,8 +45,18 @@ function contestSection(s) {
         h('ul', {class: 'chip-list'}, CONTESTS.map(x => h('li', null, h('a', {class: 'chip chip-outline', href: href('contest', {id: x.id})}, x.name)))),
         h('div', {class: 'feat-imo'},
           h('div', null, h('strong', null, 'IMO prep'), h('p', {class: 'muted small'}, 'Learn to write a proof, then take on official papers.')),
-          h('a', {class: 'btn btn-secondary btn-sm', href: '#/imo'}, icon('pen', 16), 'Open')))));
+          h('a', {class: 'btn btn-secondary btn-sm', href: '#/imo'}, icon('pen', 16), 'Open')),
+        h('div', {class: 'feat-imo'},
+          h('div', null, h('strong', null, 'Speed drill'), h('p', {class: 'muted small'}, '60 seconds of squares, powers, primes, remainders and more.')),
+          h('a', {class: 'btn btn-secondary btn-sm', href: '#/drill'}, icon('bolt', 16), 'Play')),
+        h('div', {class: 'feat-imo'},
+          h('div', null, h('strong', null, 'Contest simulator'), h('p', {class: 'muted small'}, 'Timed AMC, UKMT and AIME-style papers, scored with real rules.')),
+          h('a', {class: 'btn btn-secondary btn-sm', href: '#/mock'}, icon('clock', 16), 'Sit a paper')))));
 }
+
+const PEOPLE = Array.from({length: 5}, (_, i) => [Math.round(Math.cos(Math.PI / 2 + 2 * Math.PI * i / 5) * 1000) / 1000, Math.round(Math.sin(Math.PI / 2 + 2 * Math.PI * i / 5) * 1000) / 1000]);
+const PAIRS = [];
+for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++) PAIRS.push([a, b]);
 
 /** Unit cells of the n-th odd layer (the L-shape that turns an (n−1)² square into n²). */
 function layer(n, color) {
@@ -76,13 +89,31 @@ export const HERO = {
       {say: 'A picture is a proof.', do: [{box: 'eq'},
         {text: 'The first $n$ odd numbers add up to $n^2$.', tone: 'accent'}]}
     ]
+  }, {
+    chapter: 'Handshakes',
+    layout: 'split',
+    figure: {view: [-1.4, 1.4, -1.35, 1.35], equal: true},
+    beats: [
+      {say: 'Five people shake hands.', do: [{title: 'Counting handshakes'}, {draw: PEOPLE.map((p, i) => ({point: p, color: 'yellow', id: `h${i}`}))}, {math: '5 \\text{ people}', id: 'hp'}]},
+      {say: 'Everyone meets everyone once.', do: [{draw: PAIRS.map(([a, b], k) => ({seg: [PEOPLE[a], PEOPLE[b]], color: 'blue', id: `s${k}`}))}, {math: '\\frac{5 \\times 4}{2} = 10', id: 'hc'}]},
+      {say: 'Ten handshakes.', do: [{box: 'hc'}, {text: 'Each handshake has two people, so halve $5 \\times 4$.', tone: 'accent'}]}
+    ]
+  }, {
+    chapter: 'Three, four, five',
+    layout: 'split',
+    figure: {view: [-4.6, 7.6, -4.4, 7.8], equal: true},
+    beats: [
+      {say: 'A right-angled triangle.', do: [{title: 'Squares on the sides'}, {draw: {poly: [[0, 0], [4, 0], [0, 3]], color: 'white', id: 't'}}]},
+      {say: 'Squares on its sides.', do: [{draw: [{poly: [[0, 0], [4, 0], [4, -4], [0, -4]], color: 'blue', fill: true, id: 'q4'}, {poly: [[0, 0], [0, 3], [-3, 3], [-3, 0]], color: 'yellow', fill: true, id: 'q3'}, {poly: [[4, 0], [0, 3], [3, 7], [7, 4]], color: 'pink', fill: true, id: 'q5'}]}, {math: '9 + 16 = 25', id: 'py'}]},
+      {say: 'The two small squares fill the big one.', do: [{box: 'py'}, {text: '$3^2 + 4^2 = 5^2$', tone: 'accent'}]}
+    ]
   }]
 };
 
 function heroBoard(ctx) {
   const box = h('div', {class: 'hero-board', 'aria-hidden': 'true'});
   const toggle = h('button', {type: 'button', class: 'hero-pause', 'aria-label': 'Pause the animation', title: 'Pause the animation'}, icon('pause', 16));
-  const wrap = h('figure', {class: 'hero-figure'}, box, toggle, h('figcaption', {class: 'sr-only'}, 'A silent animation: square tiles are added in L-shaped layers of 1, 3, 5 and 7, showing that 1 + 3 + 5 + 7 = 4 squared.'));
+  const wrap = h('figure', {class: 'hero-figure'}, box, toggle, h('figcaption', {class: 'sr-only'}, 'A silent animation in three parts: square tiles added in L-shaped layers show that 1 + 3 + 5 + 7 = 4 squared; five dots joined in every way make 10 lines; squares drawn on the sides of a 3-4-5 triangle show 9 + 16 = 25.'));
   let stage = null, raf = 0, io = null, visible = true, userPaused = false, t0 = 0, phase = 0;
   const reduce = document.documentElement.classList.contains('reduce-motion') || matchMedia('(prefers-reduced-motion: reduce)').matches;
   queueMicrotask(() => {
@@ -208,6 +239,8 @@ export async function render(view, ctx) {
       course ? ctas : null),
     heroBoard(ctx));
   view.append(hero);
+  const news = whatsNew();
+  if (news) view.append(news);
 
   if (!course) {
     view.append(h('section', {class: 'card card-pad onboard', 'aria-labelledby': 'choose-h'},
@@ -259,6 +292,9 @@ export async function render(view, ctx) {
       h('p', {class: 'muted'}, 'A 15–20 minute adaptive test. It recommends a level, estimates your award band and builds your study path.'),
       h('a', {class: 'btn btn-primary', href: '#/test'}, 'Start the level test', icon('arrow', 18)));
   view.append(h('div', {class: 'home-row'}, today, testCard));
+  view.append(dailyCard(ctx));
+  const ck = startChecklist(s);
+  if (ck) view.append(ck);
 
   // ---- continue watching: the store's video.at picks the latest; the old per-viewer 'lastVideo' hint
   // (written by earlier versions) only matters for progress saved before video.at existed
@@ -303,3 +339,43 @@ export async function render(view, ctx) {
   if (rep) view.append(h('p', {class: 'muted small home-foot'}, `Last level test: ${fmtDate(rep.at)} · ${plural(rep.n, 'question')}.`));
 }
 
+
+/** First steps for a new student; hidden once every step is done. */
+function startChecklist(s) {
+  const recs = Object.values(s.topics || {});
+  const steps = [
+    ['Choose your level', !!s.courseId, null],
+    ['Take the level test', Object.values(s.tests || {}).some(l => l.length), '#/test'],
+    ['Watch a topic video to the end', recs.some(r => (r.video?.pct ?? 0) >= 0.9), '#/topics'],
+    ['Master a topic', recs.some(r => r.mastered), '#/path'],
+    ['Do a Daily five or sit a mock paper', mockHistory().length > 0, '#/mock'],
+    ['Solve a contest problem', PROBLEMS.some(p => cp.statusOf(p.id)), '#/problems']
+  ];
+  const done = steps.filter(x => x[1]).length;
+  if (done === steps.length) return null;
+  return h('section', {class: 'card card-pad start-list', 'aria-labelledby': 'st-h'},
+    h('div', {class: 'card-head'}, h('h2', {id: 'st-h'}, 'Start here'), h('span', {class: 'muted small tnum'}, `${done} of ${steps.length} done`)),
+    h('ol', {class: 'st-steps'}, steps.map(([label, ok, link]) => h('li', {class: ok ? 'is-done' : ''},
+      h('span', {class: 'st-tick', 'aria-hidden': 'true'}, ok ? icon('check', 14) : null),
+      ok || !link ? h('span', null, label) : h('a', {href: link}, label),
+      h('span', {class: 'sr-only'}, ok ? ' (done)' : ' (to do)')))));
+}
+
+/** What's new in this release, until dismissed. */
+function whatsNew() {
+  if (uiPrefs.get('seenNews') === VERSION) return null;
+  const items = [
+    ['clock', 'Contest simulator', 'Timed AMC, AIME and UKMT-style papers, scored with the real rules.', '#/mock'],
+    ['flame', 'Daily five', 'Five questions a day, the same for everyone at your level.', '#/mock'],
+    ['bolt', 'Speed drill', '60-second rounds of squares, powers, primes, remainders and more.', '#/drill'],
+    ['book', '12 new topics', 'Bases, logs, complex numbers, graphs, games, 3D, transformations, centres and more.', '#/topics'],
+    ['medal', `${Math.floor(PROBLEMS.length / 10) * 10}+ contest problems`, 'Hand-written problems with hints, solutions and an IMO-style proof rubric.', '#/problems'],
+    ['flask', '19 new Lab visuals', 'Bases, complex powers, Fibonacci tilings, the unit circle, the painted cube and more.', '#/lab']
+  ];
+  const box = h('section', {class: 'card card-pad news', 'aria-labelledby': 'news-h'},
+    h('div', {class: 'card-head'}, h('h2', {id: 'news-h'}, icon('sparkles', 18), ` New in Vertex Maths ${VERSION}`),
+      h('button', {type: 'button', class: 'btn btn-ghost btn-sm', on: {click: () => { uiPrefs.set('seenNews', VERSION); box.remove(); }}}, icon('x', 16), 'Dismiss')),
+    h('ul', {class: 'news-list'}, items.map(([ic, t, x, link]) => h('li', null, h('a', {href: link},
+      h('span', {class: 'news-ic'}, icon(ic, 18)), h('span', null, h('strong', null, t), h('span', {class: 'muted small'}, x)))))));
+  return box;
+}

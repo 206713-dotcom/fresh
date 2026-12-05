@@ -1,15 +1,16 @@
-/* EcBiz Economics: exam practice inside the study site, marked on this device by the Economics workspace's own
-   local AI (trained-marker.js and marking-model-cache.js). The model is downloaded once (about 530 MB) into the
-   browser cache, in parts, and shared with the Economics workspace. Before anything is downloaded the panel checks
-   this device (WebAssembly SIMD, WebGPU, memory, free storage) and says plainly when the AI cannot run here; the
-   download can be cancelled and resumes from the parts already saved. */
+/* Economics practice marks supported schemes instantly and offers an optional on-device AI recheck. */
 (function () {
   'use strict';
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('economics-written-marker.mjs?v=model-answer-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=photo-answer-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+  const instantPreferenceKey = 'ecbiz-economics-instant-examiner';
+  let instantSelected = store.get(instantPreferenceKey, false) === true;
+  const instantMarkTier = marks => [1, 2, 4, 6].includes(marks);
+  const usesInstantExaminer = marks => instantSelected && instantMarkTier(marks);
+  const unavailableInstant = 'Instant Examiner can’t score this answer. Use the mark scheme or choose local AI to recheck it.';
   const discussionPreviewKey = 'ecbiz-economics-discussion-preview';
   const READY = 'The marker is ready. Your answers stay on this device.';
   let state = 'checking', note = '', marker = null, cacheModule = null, queue = Promise.resolve();
@@ -69,7 +70,8 @@
   document.addEventListener('visibilitychange', resumeIfDropped);
   window.addEventListener('online', resumeIfDropped);
   // question shape used by the Economics workspace: { prompt, marks, context, scheme, note }
-  async function mark(q, answer, report) {
+  async function mark(q, answer, report, mode) {
+    if (mode === 'instant' && !instantMarkTier(q.marks)) throw new Error(unavailableInstant);
     if (q.sourceItems) {
       const { markSourceItems } = await import(new URL('source-item-marker.mjs?v=1', BASE));
       const result = markSourceItems(q, answer);
@@ -81,8 +83,21 @@
       if (result) return result;
     }
     const question = { prompt: q.q, marks: q.marks, context: q.case || '', scheme: q.scheme, note: q.note };
+    const m = await getMarker();
+    if (mode === 'instant' || (mode !== 'local' && usesInstantExaminer(question.marks))) {
+      const instant = m.markInstant(question, answer);
+      if (instant) return instant;
+      throw new Error(unavailableInstant);
+    }
+    if (state === 'unsupported') throw new Error('Local AI is unavailable on this browser.');
+    if (['missing', 'partial', 'error', 'checking'].includes(state)) {
+      const settings = document.querySelector('#view:not([hidden]) .marking-settings, #start:not([hidden]) .marking-settings');
+      if (settings) settings.open = true;
+      (settings ?? document.querySelector('[data-ai]'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      throw new Error(mode === 'local' ? 'Load the local AI from the Practice panel to recheck your mark.' :
+        'This question needs the local AI. Load it from the Practice panel to mark this answer.');
+    }
     return enqueue(async () => {
-      const m = await getMarker();
       if (m.writtenAnswerLimit(question, answer) === 0) return m.evaluate(question, answer, report ?? (() => {}));
       if (state !== 'ready') set('loading', 'Loading the marker…');
       if (!m.isModelReady()) await m.prepare({ backend: device && device.backend, label: device && device.label, report: msg => { report && report(msg); if (state !== 'ready') set('loading', msg); } });
@@ -102,17 +117,18 @@
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
-      <div class="ai-main"><p class="kicker">Local AI marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small><p><label><input type="checkbox" data-discussion-preview ${store.get(discussionPreviewKey, false) ? 'checked' : ''}> Try the trained marker for 8-mark discussions</label><br><small>Preview marks are provisional. First use downloads about 676 MB.</small></p></div>
+      <div class="ai-main"><p class="kicker">Written marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small><p><label><input type="checkbox" data-instant-examiner ${instantSelected ? 'checked' : ''}> Mark 1-, 2-, 4- and 6-mark answers without AI</label><br><small>Instant Examiner gives provisional marks for supported schemes and may miss valid wording. Multiple-choice answers already use the answer key.</small></p><p><label><input type="checkbox" data-discussion-preview ${store.get(discussionPreviewKey, false) ? 'checked' : ''}> Try the trained marker for 8-mark discussions</label><br><small>Preview marks are provisional. First use downloads about 676 MB.</small></p></div>
       <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><small data-ai-size>About 530 MB. Download once per browser.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return;
     const warn = device && device.verdict === 'warn';
-    const T = { checking: 'Checking this browser…', missing: 'Download the local AI to mark written answers', partial: 'The download is part done', downloaded: 'Local AI downloaded', loading: progress && progress.phase === 'download' ? 'Downloading the local AI…' : 'Loading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available on ' + ((device && device.label) || 'this device') }[state];
+    const T = { checking: 'Checking this browser…', missing: 'Download local AI for written marking', partial: 'The download is part done', downloaded: 'Local AI downloaded', loading: progress && progress.phase === 'download' ? 'Downloading the local AI…' : 'Loading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available on ' + ((device && device.label) || 'this device') }[state];
     card.querySelector('[data-ai-title]').textContent = T;
-    const intro = state === 'downloaded' ? 'It is saved in this browser and loads when you mark your first answer.' : state === 'partial' ? MB(stored.bytes) + ' MB is already saved; the rest downloads from where it stopped.' : 'Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.';
+    card.querySelector('[data-instant-examiner]').checked = instantSelected;
+    const intro = state === 'downloaded' ? 'It is saved in this browser and loads when you mark your first answer.' : state === 'partial' ? MB(stored.bytes) + ' MB is already saved; the rest downloads from where it stopped.' : 'Local AI marks written answers on this device.';
     const caution = warn && /missing|partial|downloaded|error/.test(state) ? ' ' + device.reasons.join(' ') : '';
-    const extra = state === 'unsupported' ? ' Use the mark scheme under each question to check your answer.' : '';
+    const extra = state === 'unsupported' ? ' Instant Examiner and the mark schemes are still available.' : '';
     card.querySelector('[data-ai-note]').textContent = (note || intro) + caution + extra;
     const btn = card.querySelector('[data-ai-download]'); btn.hidden = !['missing', 'partial', 'error', 'downloaded'].includes(state);
     btn.textContent = state === 'error' ? (lastError && lastError.kind === 'network' ? 'Resume download' : 'Try again') : state === 'downloaded' ? (warn ? 'Load it anyway' : 'Load it now') : state === 'partial' ? 'Resume download' : warn ? 'Download anyway' : 'Download local AI';
@@ -135,19 +151,24 @@
       else if (e.target.closest('[data-ai-cancel]')) cancel();
       else if (e.target.closest('[data-ai-remove]')) remove();
     });
-    const changePreview = e => {
+    const changeSetting = e => {
       if (e.target.matches('[data-discussion-preview]')) store.set(discussionPreviewKey, e.target.checked);
+      if (e.target.matches('[data-instant-examiner]')) {
+        instantSelected = e.target.checked;
+        store.set(instantPreferenceKey, instantSelected);
+        emit();
+      }
     };
-    root.addEventListener('change', changePreview);
-    return () => { subs.delete(f); root.removeEventListener('change', changePreview); };
+    root.addEventListener('change', changeSetting);
+    return () => { subs.delete(f); root.removeEventListener('change', changeSetting); };
   }
 
   /* ---------- one written question with an answer box ---------- */
   const answersKey = 'ecbiz-economics-practice-answers';
   const saved = () => ({ ...store.get('econ.written', {}), ...store.get(answersKey, {}) });
-  function saveAttempt(id, answer, score) {
+  function saveAttempt(id, answer, score, fromPhoto = false) {
     const answers = store.get(answersKey, {}) || {};
-    answers[id] = { answer, score, at: Date.now() };
+    answers[id] = { answer, score, fromPhoto, at: Date.now() };
     store.set(answersKey, answers);
   }
   function withMarker(operation) {
@@ -157,6 +178,16 @@
       finally { if (model.isModelReady()) set('ready', 'The marker is ready. Your answers stay on this device.'); }
     });
   }
+  function checkPhotoTranscript(pages, report, signal) {
+    return withMarker(async model => {
+      signal.throwIfAborted();
+      if (state === 'unsupported') throw new Error('Local AI is unavailable on this device.');
+      if (!model.isModelReady()) {
+        await model.prepare({ signal, report, backend: device?.backend, label: device?.label });
+      }
+      return model.checkPhotoTranscript(pages, report, signal);
+    });
+  }
   function sourceHtml(q) {
     const source = q.reference;
     if (!source?.label || !/^https:\/\//i.test(source.url)) return '';
@@ -164,10 +195,11 @@
   }
   function cardHtml(q, i) {
     const prev = saved()[q.id];
-    return `<div class="wq panel" data-wq="${esc(q.id)}"><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
+    return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button><button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
+      ${window.EconPhotoAnswer?.markup() || ''}
+      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div></div>`;
   }
   function modelAnswerAction(id) {
@@ -204,8 +236,9 @@
     if (!r) return '';
     const c = r.coaching || {}, pct = Math.max(0, Math.min(1, (r.score || 0) / q.marks));
     const sec = (t, b) => b ? `<div class="wr-sec"><h5>${t}</h5>${para(b)}</div>` : '';
-    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${Math.round(pct * 100)}"><b>${esc(r.score)}</b><span>/ ${q.marks}</span></div><div><p class="kicker">${r.provisional === false ? 'Mark' : 'Provisional AI mark'}${r.discussionPreview ? ' · Discussion preview' : ''}${r.band && r.band !== 'point-based' ? ' · Band ' + esc(r.band) : ''}</p>${para(r.feedback)}</div></div>
+    return `<div class="wr"><div class="wr-score"><div class="ring" style="--p:${Math.round(pct * 100)}"><b>${esc(r.score)}</b><span>/ ${q.marks}</span></div><div><p class="kicker">${r.instant ? 'Instant Examiner · provisional' : r.provisional === false ? 'Mark' : 'Provisional AI mark'}${r.discussionPreview ? ' · Discussion preview' : ''}${r.band && r.band !== 'point-based' ? ' · Band ' + esc(r.band) : ''}</p>${para(r.feedback)}</div></div>
       ${r.credits && r.credits.length ? `<div class="wr-sec"><h5>What earned credit</h5><ul>${r.credits.map(x => `<li><b>${esc(x.criterion)}</b>${x.evidence ? ` <q>${esc(x.evidence)}</q>` : ''}</li>`).join('')}</ul></div>` : ''}
+      ${r.instant ? '<div class="wq-row"><button type="button" class="chip" data-wq-local>Recheck with local AI</button></div>' : ''}
       ${sec('What worked', c.strengths)}${sec('What to improve', c.gaps)}${sec('How to reach full marks', c.next || (r.score < q.marks ? r.nextStep : ''))}
       ${r.modelResponse && (r.modelResponseVerified || r.diagram) ? `<details class="wr-model"><summary>Model answer${r.modelResponseVerified ? ' · checked by the marker' : ''}</summary>${para(r.modelResponse)}</details>` : r.diagram ? '' : modelAnswerAction(q.id)}</div>`;
   }
@@ -214,23 +247,33 @@
     root.addEventListener('click', async e => {
       const card = e.target.closest('[data-wq]'); if (!card) return; const q = find(card.dataset.wq); if (!q) return;
       if (e.target.closest('[data-wq-scheme]')) { const s = card.querySelector('.wq-scheme'); s.hidden = !s.hidden; return; }
-      if (!e.target.closest('[data-wq-mark]')) return;
+      const local = e.target.closest('[data-wq-local]');
+      const instant = e.target.closest('[data-wq-instant]');
+      if (!local && !instant && !e.target.closest('[data-wq-mark]')) return;
       const ta = card.querySelector('textarea'), btn = card.querySelector('[data-wq-mark]'), st = card.querySelector('.wq-status'), answer = ta.value.trim();
+      const fromPhoto = card.dataset.fromPhoto !== undefined;
+      const mode = fromPhoto || local ? 'local' : instant ? 'instant' : undefined;
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       if (answer.length > 8000) { st.textContent = 'That answer is too long to mark.'; return; }
-      if (!q.calculation && !q.sourceItems && state === 'unsupported') { st.textContent = 'This browser can’t run the marker. Use the mark scheme to check your answer.'; card.querySelector('.wq-scheme').hidden = false; return; }
-      if (!q.calculation && !q.sourceItems && ['missing', 'partial', 'error', 'checking'].includes(state)) { st.innerHTML = state === 'partial' ? 'Finish the local AI download first (the button at the top of Practice).' : 'Download the local AI first (the button at the top of Practice).'; const p = document.querySelector('[data-ai]'); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-      saveAttempt(q.id, answer);
-      btn.disabled = true; ta.readOnly = true; st.textContent = 'Marking on your device…';
+      if (btn.disabled) return;
+      saveAttempt(q.id, answer, undefined, fromPhoto);
+      const buttons = card.querySelectorAll('[data-wq-mark], [data-wq-instant], [data-wq-local]');
+      for (const button of buttons) button.disabled = true;
+      ta.readOnly = true;
+      st.textContent = instant ? 'Checking against the mark scheme…' : 'Marking on your device…';
       // a slow device (processor, compatibility mode) keeps saying that it is still working rather than looking stuck
       let last = st.textContent; const started = Date.now();
       const slow = setInterval(() => { const s = Math.round((Date.now() - started) / 1000); if (s >= 45) st.textContent = last + ' Still working (' + s + ' s); on this device it can take a few minutes.'; }, 5000);
-      try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
+      try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }, mode); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score, fromPhoto); if (onMarked) onMarked(q, r); }
       // if the AI could not settle a mark at all, the mark scheme is opened so the student can still check the answer
       catch (er) { st.textContent = ((er && er.message) || 'The answer couldn’t be marked. Try again.') + ' Compare your answer with the mark scheme below.'; card.querySelector('.wq-scheme').hidden = false; }
-      finally { clearInterval(slow); btn.disabled = false; ta.readOnly = false; }
+      finally {
+        clearInterval(slow);
+        for (const button of buttons) button.disabled = false;
+        ta.readOnly = false;
+      }
     });
   }
   check();
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, modelAnswerAction, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();

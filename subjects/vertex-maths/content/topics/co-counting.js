@@ -552,9 +552,9 @@ export default {
         const prompt = r.chance(0.5)
           ? `How many ${word}-digit positive integers have all their digits different and are ${cond}?`
           : `A ${word}-digit number is written using ${word} different digits, and its first digit is not $0$. How many such numbers are ${cond}?`;
-        const restTex = k === 3 ? '8' : `8 \\times ${Array.from({length: k - 2}, (_, i) => 8 - i).join(' \\times ')}`;
+        const restTex = `8 \\times ${Array.from({length: k - 2}, (_, i) => 8 - i).join(' \\times ')}`;
         const sol = [];
-        if (kind !== 'odd') sol.push(`Last digit $0$: the other ${k - 1} places use ${k - 1} of the digits $1$–$9$ in order: $${Array.from({length: k - 1}, (_, i) => 9 - i).join(' \\times ')} = ${tex.num(zeroCase)}$.`);
+        if (kind !== 'odd') sol.push(`Last digit $0$: the other $${k - 1}$ places use $${k - 1}$ of the digits $1$–$9$ in order: $${Array.from({length: k - 1}, (_, i) => 9 - i).join(' \\times ')} = ${tex.num(zeroCase)}$.`);
         sol.push(`Last digit ${kind === 'even' ? '$2, 4, 6$ or $8$' : kind === 'five' ? '$5$' : '$1, 3, 5, 7$ or $9$'} ($${nz}$ way${nz > 1 ? 's' : ''}): the first digit avoids $0$ and the last digit ($8$ choices), then the remaining places use unused digits: $${restTex} = ${tex.num(rest)}$ each.`);
         sol.push(kind === 'odd' ? `Total $${nz} \\times ${tex.num(rest)} = ${tex.num(value)}$.` : `Total $${tex.num(zeroCase)} + ${nz} \\times ${tex.num(rest)} = ${tex.num(value)}$.`);
         return {

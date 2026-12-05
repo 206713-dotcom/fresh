@@ -47,7 +47,7 @@
   });
   const TOP = {}; CH.forEach(T => TOP[T.hash] = T);
 
-  /* ---------- key terms in the notes: highlighted, tap for the definition (like Chemistry and Business) ---------- */
+  /* ---------- key terms in the notes ---------- */
   const GLOSS = (() => { const m = new Map(), add = (t, d, L) => { const k = String(t || '').toLowerCase().trim(); if (k.length < 3 || m.has(k) || /formula|function$|^rise in|^simultaneous|^revenue with|^determinants/.test(k)) return; m.set(k, { term: String(t).trim(), def: d, L }); };
     LESSONS.forEach(L => pointsFor(L.num).forEach(p => add(p[0], p[1], L)));
     (typeof supplementaryGlossary !== 'undefined' ? supplementaryGlossary : []).forEach(p => add(p[0], p[1], null));
@@ -61,21 +61,76 @@
     for (const [g, i] of order) {
       if (used.size >= 18) break; const k = g.term.toLowerCase(); if (used.has(k)) continue;
       const re = new RegExp(`(^|[^\\w>-])(${reEsc(g.term)}s?)(?=[^\\w<]|$)`, 'i');
-      if (re.test(html) && !new RegExp(`<button[^>]*>[^<]*${reEsc(g.term)}`, 'i').test(html)) { html = html.replace(re, (m, a, b) => `${a}<button type="button" class="kt" data-gl="${i}">${b}</button>`); used.add(k); }
+      if (re.test(html) && !new RegExp(`<button[^>]*>[^<]*${reEsc(g.term)}`, 'i').test(html)) { html = html.replace(re, (m, a, b) => `${a}<button type="button" class="kt" data-gl="${i}" aria-expanded="false">${b}</button>`); used.add(k); }
     }
     return html;
   }
-  let pop = null;
+  let pop = null, termButton = null, termCloseTimer;
   function showTerm(btn) {
+    clearTimeout(termCloseTimer);
+    if (termButton === btn) return;
     closeTerm(); const g = GLOSS[+btn.dataset.gl]; if (!g) return;
+    termButton = btn;
     pop = document.createElement('div'); pop.className = 'kt-pop panel'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', g.term);
-    pop.innerHTML = `<b>${esc(g.term)}</b><p>${esc(g.def)}</p>${g.L ? `<p class="kt-tip"><span>Key point in</span><a href="#${g.L.id}">Chapter ${g.L.topic.n} · ${esc(g.L.title)}</a></p>` : ''}<button type="button" class="kt-x" aria-label="Close">×</button>`;
+    pop.id = 'econ-term-popover';
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-controls', pop.id);
+    btn.setAttribute('aria-describedby', 'econ-term-definition');
+    pop.innerHTML = `<b>${esc(g.term)}</b><p id="econ-term-definition">${esc(g.def)}</p>${g.L ? `<p class="kt-tip"><span>Key point in</span><a href="#${g.L.id}">Chapter ${g.L.topic.n} · ${esc(g.L.title)}</a></p>` : ''}<button type="button" class="kt-x" aria-label="Close definition">×</button>`;
     document.body.append(pop); const r = btn.getBoundingClientRect(), pw = Math.min(340, innerWidth - 24); pop.style.width = pw + 'px';
     pop.style.left = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)) + 'px'; const below = r.bottom + 8 + pop.offsetHeight < innerHeight; pop.style.top = (below ? r.bottom + 8 : Math.max(8, r.top - pop.offsetHeight - 8)) + scrollY + 'px';
   }
-  function closeTerm() { if (pop) { pop.remove(); pop = null; } }
-  document.addEventListener('click', e => { const b = e.target.closest('[data-gl]'); if (b) { e.preventDefault(); showTerm(b); return; } if (pop && (!e.target.closest('.kt-pop') || e.target.closest('.kt-x') || e.target.closest('.kt-pop a'))) closeTerm(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTerm(); });
+  function closeTerm() {
+    clearTimeout(termCloseTimer);
+    if (!pop) return;
+    termButton.setAttribute('aria-expanded', 'false');
+    termButton.removeAttribute('aria-controls');
+    termButton.removeAttribute('aria-describedby');
+    pop.remove();
+    pop = termButton = null;
+  }
+  const insideTerm = node => node instanceof Node && (termButton?.contains(node) || pop?.contains(node));
+  function scheduleTermClose(next) {
+    if (!pop || insideTerm(next)) return;
+    clearTimeout(termCloseTimer);
+    termCloseTimer = setTimeout(closeTerm, 160);
+  }
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    if (pop?.contains(e.target)) { clearTimeout(termCloseTimer); return; }
+    const term = e.target.closest('[data-gl]');
+    if (term) showTerm(term);
+  });
+  document.addEventListener('pointerout', e => {
+    if ((e.pointerType === 'mouse' || e.pointerType === 'pen') && insideTerm(e.target) &&
+        !termButton.matches(':focus-visible') && !pop.contains(document.activeElement)) scheduleTermClose(e.relatedTarget);
+  });
+  document.addEventListener('focusin', e => {
+    const term = e.target.closest('[data-gl]:focus-visible');
+    if (term) showTerm(term);
+    if (insideTerm(e.target)) clearTimeout(termCloseTimer);
+  });
+  document.addEventListener('focusout', e => {
+    if (insideTerm(e.target) && !termButton.matches(':hover') && !pop.matches(':hover')) scheduleTermClose(e.relatedTarget);
+  });
+  document.addEventListener('click', e => {
+    const term = e.target.closest('[data-gl]');
+    if (term) {
+      showTerm(term);
+      if (e.detail === 0) pop?.querySelector('a, button').focus();
+      return;
+    }
+    if (pop && (!pop.contains(e.target) || e.target.closest('.kt-x, .kt-pop a'))) {
+      if (e.target.closest('.kt-x') && pop.contains(document.activeElement)) termButton.focus();
+      closeTerm();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && pop) {
+      if (pop.contains(document.activeElement)) termButton.focus();
+      closeTerm();
+    }
+  });
 
 
   /* Match the old practice workspace, including its 2027 additions and revised mark schemes. */
@@ -225,7 +280,9 @@
       const hm = e.target.closest('[data-hm]'); if (hm) { if (hm.dataset.hm === 'q') hmQuestion(); else if (hm.dataset.hm === 'w') hmWritten(); else hmTerm(); return; }
       const o = e.target.closest('[data-hmo]'); if (o && hmQ) { const q = hmQ, pick = +o.dataset.hmo, ok = pick === q.answer; EconPractice.saveAttempt(q.id, String(pick), Number(ok)); $$('#hmQ .opts button').forEach((b, k) => { b.disabled = true; if (k === q.answer) b.classList.add('is-right'); else if (k === pick) b.classList.add('is-wrong'); }); const fb = $('#hmQ .fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no'); fb.innerHTML = `<b>${ok ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why || '')}`; if (ok) points(3, 'Correct quiz answer', 'question:' + q.id); }
     });
-    $('#hmPractice').insertAdjacentHTML('beforebegin', EconPractice.panelHtml()); EconPractice.mountPanel($('.hm-practice')); hmWritten();
+    $('#hmPractice').insertAdjacentHTML('beforebegin', markingSettingsHtml());
+    mountMarkingSettings($('.hm-practice .marking-settings'));
+    hmWritten();
     homeDiagram(featuredDiagrams[0]);
     homeExample(featuredExamples[0]);
     hmQuestion();
@@ -318,9 +375,9 @@
         $('#lessonWrittenBlock').hidden = true;
         return;
       }
-      written.innerHTML = EconPractice.panelHtml() + pick.map(q => EconPractice.cardHtml(q)).join('') +
+      written.innerHTML = markingSettingsHtml() + pick.map(q => EconPractice.cardHtml(q)).join('') +
         `<div class="hm-row"><a class="chip" href="#practice" data-prtopic="${esc(pick[0].topic)}" data-prch="${L.topic.i}">All ${related.length} written questions on this topic ${ARROW}</a></div>`;
-      cleanups.push(EconPractice.mountPanel(written));
+      cleanups.push(mountMarkingSettings($('.marking-settings', written)));
       EconPractice.wire(written, id => pool.find(q => q.id === id), writtenDone);
     }, () => {
       if (CUR !== lessonView) return;
@@ -351,6 +408,15 @@
     if (ok) points(3, 'Correct quiz answer', 'question:' + q.id);
   }
 
+  const markingSettingsHtml = () => '<details class="marking-settings" open><summary class="chip">Marking settings</summary>' +
+    EconPractice.panelHtml() + '</details>';
+  function mountMarkingSettings(settings) {
+    const fit = () => { settings.open = !phoneLayout.matches; };
+    fit();
+    phoneLayout.addEventListener('change', fit);
+    const unmount = EconPractice.mountPanel(settings);
+    return () => { phoneLayout.removeEventListener('change', fit); unmount(); };
+  }
   function writtenDone(q, r) { if (r && r.score > 0) points(5, 'Written answer marked', 'econ-written:' + q.id); }
   function vPractice([preset, value, markType, missedId] = []) {
     document.title = 'Exam practice · EcBiz Economics';
@@ -361,13 +427,13 @@
     const bookmarks = () => new Set(store.get(bookmarkKey, []));
     const bookmarkLabel = saved => saved ? 'Saved' : 'Save for later';
     view.innerHTML = `<div class="page">${crumbs([['#economics', 'Lessons'], ['', 'Exam practice']])}<header class="page-head"><p class="kicker">Cambridge IGCSE Economics 0455</p><h1>Exam practice</h1><button type="button" class="chip" id="prBookmarks" aria-pressed="false">Saved questions</button></header>
-      <div id="prAi"></div>
+      ${markingSettingsHtml()}
       <p id="prBookmarkStatus" class="hm-note" role="status"></p>
       <div class="quiz-top pr-top"><span class="seg" id="prMode"><button type="button" data-v="w">Written · Paper 2</button><button type="button" data-v="m">Multiple choice · Paper 1</button></span><span class="quiz-score" id="prCount"></span></div>
       <div class="quiz-top" id="prFilters"><span class="seg" id="prCh">${CH.slice(0, 6).map(T => `<button type="button" data-v="${T.i}">Ch ${T.n}</button>`).join('')}</span><select id="prTopic" class="pr-select" aria-label="Topic"></select><span class="seg" id="prMarks"></span></div>
       <button type="button" class="chip" id="prClearQuestion" hidden>Show all questions on this topic</button>
       <div id="prList"><p class="def-wait">Loading the question bank…</p></div><div class="hm-row"><button type="button" class="chip" id="prMore" hidden>Show more</button><a class="chip" href="#tool/revision-test">Mock exams ${ARROW}</a></div></div>`;
-    $('#prAi').innerHTML = EconPractice.panelHtml(); cleanups.push(EconPractice.mountPanel($('#prAi')));
+    cleanups.push(mountMarkingSettings($('.marking-settings', view)));
     const questionList = $('#prList');
     function openBank() {
       questionList.innerHTML = '<p class="def-wait" role="status">Loading the question bank…</p>';
@@ -509,15 +575,12 @@
     document.title = title + ' · EcBiz Economics';
     view.innerHTML = `<div class="page tool-page">${crumbs([['#tools', 'Tools'], ['', title]])}
       <div class="native-tool">
-        ${EconTools.usesMarker.has(page) ? '<div data-tool-marking></div>' : ''}
+        ${EconTools.usesMarker.has(page) ? markingSettingsHtml() : ''}
         <section data-tool-content aria-busy="true"><p class="def-wait" role="status">Loading ${esc(title.toLowerCase())}…</p></section>
       </div></div>`;
     const host = $('[data-tool-content]', view);
-    const markerPanel = $('[data-tool-marking]', view);
-    if (markerPanel) {
-      markerPanel.innerHTML = EconPractice.panelHtml();
-      cleanups.push(EconPractice.mountPanel(markerPanel));
-    }
+    const settings = $('.marking-settings', view);
+    if (settings) cleanups.push(mountMarkingSettings(settings));
     function open() {
       host.setAttribute('aria-busy', 'true');
       EconTools.mount(host, rest, loadQuestions).then(() => {
@@ -624,14 +687,23 @@
 
   /* ---------- router ---------- */
   const more = $('#course-more');
+  const phoneLayout = matchMedia('(max-width: 620px)');
+  let activeRoute = '';
   const navLinks = $$('.course-links a', bar), strip = $('.course-links', bar);
   function updateNavigation(h) {
+    activeRoute = h;
     const target = !h || h === 'enter' ? 'start'
       : TOP[h] || BY[h.split('/')[0]] ? 'economics'
       : h.startsWith('practice/') ? 'practice'
       : h.startsWith('tool/') ? 'tool/' + h.slice(5).split(/[&/]/)[0] : h;
-    const current = navLinks.find(link => link.hash === '#' + target)
-      || navLinks.find(link => link.hash === '#' + (h.startsWith('tool/') ? 'tools' : 'economics'));
+    const compact = phoneLayout.matches;
+    const home = target === 'start';
+    const homeLink = $('.course-brand a[href="#start"]', bar);
+    if (compact && home) homeLink.setAttribute('aria-current', 'page');
+    else homeLink.removeAttribute('aria-current');
+    const current = navLinks.find(link => link.hash === '#' + target &&
+      !link.classList.contains(compact ? 'course-wide-link' : 'course-compact-link'))
+      || (home ? null : navLinks.find(link => link.hash === '#' + (h.startsWith('tool/') ? 'tools' : 'economics')));
     for (const link of navLinks) {
       link.classList.toggle('is-on', link === current);
       if (link === current) link.setAttribute('aria-current', target === h || target === 'start' ? 'page' : 'location');
@@ -644,6 +716,7 @@
       if (a.left < s.left || a.right > reach) strip.scrollLeft += a.left - s.left - 12;
     }
   }
+  phoneLayout.addEventListener('change', () => updateNavigation(activeRoute));
   bar.addEventListener('click', event => {
     if (event.target.closest('.course-links a')) more.open = false;
   });
@@ -723,6 +796,10 @@
   /* ---------- search: lessons, parts and key terms ---------- */
   const SEARCH = LESSONS.flatMap(L => [{ L, t: L.title, k: 0 }, ...pointsFor(L.num).map(p => ({ L, t: p[0], k: 1 })), ...(L.codes.length ? [{ L, t: L.codes.join(' '), k: 2 }] : [])]).map(x => ({ ...x, hay: (x.t + ' ' + x.L.group).toLowerCase() }));
   const qIn = $('#q'), resEl = $('#results');
+  const searchPlaceholder = qIn.placeholder;
+  const fitSearch = () => { qIn.placeholder = phoneLayout.matches ? 'Search' : searchPlaceholder; };
+  fitSearch();
+  phoneLayout.addEventListener('change', fitSearch);
   function closeSearch() { resEl.hidden = true; resEl.innerHTML = ''; }
   function search() { const toks = qIn.value.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return closeSearch(); const out = SEARCH.filter(x => toks.every(t => x.hay.includes(t))).sort((a, b) => a.k - b.k).slice(0, 12); resEl.hidden = false; resEl.innerHTML = out.length ? out.map((x, i) => `<a href="#${x.L.id}" class="${i ? '' : 'is-on'}"><b>Ch ${x.L.topic.n} ${x.L.code}</b><span>${esc(x.t)}${x.k ? `<em>${x.k === 1 ? 'key point' : 'syllabus code'} in ${esc(x.L.title)}</em>` : ''}</span></a>`).join('') : '<div class="none">Nothing matches. Try one word, such as “elasticity” or “inflation”.</div>'; }
   qIn.addEventListener('input', search); qIn.addEventListener('focus', search);
