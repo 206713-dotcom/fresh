@@ -40,6 +40,13 @@ test('single letters and unrelated jargon receive zero from the Instant Examiner
   }
 });
 
+test('a fixed one-mark answer is checked and MCQs still use the answer key', () => {
+  const q = { marks: 1, prompt: 'Name the reward for labour.', scheme: 'Award 1 mark for wages.' };
+  assert.equal(marker.markInstant(q, 'Wages').score, 1);
+  assert.equal(marker.markInstant(q, 'a').score, 0);
+  assert.equal(marker.markInstant({ ...q, scheme: 'Award 1 mark for option C.' }, 'C'), undefined);
+});
+
 test('discussion and diagrams are left to their existing markers', () => {
   const discussion = question(get('0455-C01-P2R-M08-0017'));
   assert.equal(marker.markInstant(discussion, 'a'), undefined);
@@ -62,7 +69,25 @@ test('Practice awards instant marks on a device where the local AI is unavailabl
   runInNewContext(source.replaceAll('import(', 'load('), {
     window, document, URL, location: { href: 'https://example.test/subjects/economics/' }, load
   });
-  const { mark, resultHtml } = window.EconPractice;
+  const { mark, resultHtml, mountPanel, panelHtml, usesInstantExaminer } = window.EconPractice;
+  assert.equal(usesInstantExaminer(2), false);
+  assert.doesNotMatch(panelHtml(), /data-instant-examiner checked/);
+  await assert.rejects(mark(get(samples[0][0]), samples[0][1]), /Local AI/);
+
+  const listeners = new Map();
+  const panel = {
+    querySelector: () => null,
+    addEventListener: (type, callback) => listeners.set(type, callback),
+    removeEventListener: type => listeners.delete(type)
+  };
+  const unmount = mountPanel(panel);
+  const change = checked => listeners.get('change')({
+    target: { checked, matches: selector => selector === '[data-instant-examiner]' }
+  });
+  change(true);
+  assert.match(panelHtml(), /data-instant-examiner checked/);
+  for (const marks of [1, 2, 4, 6]) assert.equal(usesInstantExaminer(marks), true);
+  for (const marks of [3, 5, 7, 8]) assert.equal(usesInstantExaminer(marks), false);
   for (const [id, answer, expected] of samples) {
     const q = get(id);
     const grade = await mark(q, answer);
@@ -73,4 +98,39 @@ test('Practice awards instant marks on a device where the local AI is unavailabl
   assert.equal((await mark(sourceQuestion, 'The grain dryer and the delivery van.')).score, 2);
   await assert.rejects(mark(get('0455-C01-P2R-M08-0017'), 'an answer'), /Local AI/);
   await assert.rejects(mark(get(samples[0][0]), samples[0][1], undefined, true), /Local AI/);
+  await assert.rejects(mark(get('0455-EXAM-C04-05'), 'Companies may pay less tax.'), /Instant Examiner can’t score/);
+  change(false);
+  await assert.rejects(mark(get(samples[0][0]), samples[0][1]), /Local AI/);
+  unmount();
+});
+
+test('revision uses the selected mode without falling through to the AI', async () => {
+  const source = await read('local-marker.js');
+  let selected = true;
+  let localCalls = 0;
+  const window = {
+    EconPractice: {
+      usesInstantExaminer: marks => selected && [1, 2, 4, 6].includes(marks),
+      unavailableInstant: 'Instant Examiner can’t score this answer.',
+      withMarker: operation => operation({
+        evaluate: async () => { localCalls++; return { score: 1 }; }
+      })
+    }
+  };
+  const document = {
+    currentScript: { src: 'https://example.test/subjects/economics/local-marker.js' },
+    querySelector: () => null
+  };
+  const load = async () => marker;
+  const { grade } = runInNewContext(source.replaceAll('import(', 'load(') + '\necbizMarking', {
+    window, document, URL, load, questions: bank, markReviewReason: () => ''
+  });
+  const [id, answer] = samples[0];
+  assert.equal((await grade(id, answer)).score, 2);
+  await assert.rejects(grade('0455-EXAM-C04-05', 'Companies may pay less tax.'), /Instant Examiner can’t score/);
+  assert.equal(localCalls, 0);
+  assert.equal((await grade('0455-C01-P2R-M08-0017', 'A discussion')).score, 1);
+  selected = false;
+  assert.equal((await grade(id, answer)).score, 1);
+  assert.equal(localCalls, 2);
 });

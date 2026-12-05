@@ -934,7 +934,11 @@ function instantClauses(answer) {
 }
 
 function instantScheme(question) {
-  if (!question?.scheme || ![2, 4, 6].includes(question.marks) || question.diagram) return;
+  if (!question?.scheme || ![1, 2, 4, 6].includes(question.marks) || question.diagram) return;
+  if (question.marks === 1) {
+    const point = /^Award 1 mark for (?!option\b)([^.!?]+)\.?$/i.exec(question.scheme)?.[1];
+    return point ? { points: [point] } : undefined;
+  }
   const [header, ...lines] = question.scheme.split('\n');
   const guidance = [header, question.note, 'OR, an alternative route:'];
   const points = independentDefinitionPoints(question);

@@ -51,7 +51,7 @@ const ecbizMarking = (() => {
     }
   }
 
-  async function evaluate(question, answer, image, report) {
+  async function evaluate(question, answer, image, report, useInstant = false) {
     if (!image && question?.sourceItems) {
       const { markSourceItems } = await import(sourceItemsURL);
       const result = markSourceItems(question, answer);
@@ -62,12 +62,15 @@ const ecbizMarking = (() => {
       const result = markCalculation(question, answer);
       if (result) return result;
     }
-    if (!image) {
-      if (question && [2, 4, 6].includes(question.marks)) {
+    if (useInstant) {
+      if (!image) {
         const marker = await import(trainedMarkerURL);
-        const instant = !marker.isModelReady() && marker.markInstant(question, answer);
+        const instant = marker.markInstant(question, answer);
         if (instant) return instant;
       }
+      throw new Error(window.EconPractice.unavailableInstant);
+    }
+    if (!image) {
       const progress = message => {
         if (question) {
           if (status) status.hidden = false;
@@ -193,11 +196,12 @@ const ecbizMarking = (() => {
       const checked = gradeListedItems(question, listedGrade.modelResponse);
       return Promise.resolve({...listedGrade, modelResponseVerified:checked?.score === question.marks});
     }
-    const key = JSON.stringify([id, response, image]);
+    const useInstant = window.EconPractice?.usesInstantExaminer(question.marks) === true;
+    const key = JSON.stringify([id, response, image, useInstant]);
     if (!pending.has(key)) {
       report?.('Waiting for the on-device marker…');
       const request = enqueue(async () => {
-        const result = await evaluate(question, response, image, report);
+        const result = await evaluate(question, response, image, report, useInstant);
         if (!image) return result;
         try {
           return await withTextMarker(marker => marker.review(question, '', result, message => report?.(message)));

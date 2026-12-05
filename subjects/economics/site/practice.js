@@ -6,6 +6,10 @@
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
   const MARKER = new URL('economics-written-marker.mjs?v=instant-examiner-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
+  const instantPreferenceKey = 'ecbiz-economics-instant-examiner';
+  let instantSelected = store.get(instantPreferenceKey, false) === true;
+  const usesInstantExaminer = marks => instantSelected && [1, 2, 4, 6].includes(marks);
+  const unavailableInstant = 'Instant Examiner can’t score this answer. Use the mark scheme or choose local AI to recheck it.';
   const discussionPreviewKey = 'ecbiz-economics-discussion-preview';
   const READY = 'The marker is ready. Your answers stay on this device.';
   let state = 'checking', note = '', marker = null, cacheModule = null, queue = Promise.resolve();
@@ -78,9 +82,10 @@
     }
     const question = { prompt: q.q, marks: q.marks, context: q.case || '', scheme: q.scheme, note: q.note };
     const m = await getMarker();
-    if (!useLocal) {
+    if (!useLocal && usesInstantExaminer(question.marks)) {
       const instant = m.markInstant(question, answer);
       if (instant) return instant;
+      throw new Error(unavailableInstant);
     }
     if (state === 'unsupported') throw new Error('Local AI is unavailable on this browser.');
     if (['missing', 'partial', 'error', 'checking'].includes(state)) {
@@ -108,15 +113,16 @@
   /* ---------- the panel that offers the download ---------- */
   function panelHtml() {
     return `<section class="ai-card panel" data-ai><div class="ai-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3.5V7M9 12h.01M15 12h.01M9.5 15h5M3 11v3M21 11v3"/></svg></div>
-      <div class="ai-main"><p class="kicker">Written marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small><p><label><input type="checkbox" data-discussion-preview ${store.get(discussionPreviewKey, false) ? 'checked' : ''}> Try the trained marker for 8-mark discussions</label><br><small>Preview marks are provisional. First use downloads about 676 MB.</small></p></div>
+      <div class="ai-main"><p class="kicker">Written marking</p><h3 data-ai-title>Checking this browser…</h3><p data-ai-note>Written answers are marked on your device against the Cambridge mark scheme. Nothing is sent anywhere.</p><div class="ai-bar" hidden><i></i></div><small data-ai-meter aria-live="polite" hidden></small><p><label><input type="checkbox" data-instant-examiner ${instantSelected ? 'checked' : ''}> Mark 1-, 2-, 4- and 6-mark answers without AI</label><br><small>Instant Examiner gives provisional marks for supported schemes and may miss valid wording. Multiple-choice answers already use the answer key.</small></p><p><label><input type="checkbox" data-discussion-preview ${store.get(discussionPreviewKey, false) ? 'checked' : ''}> Try the trained marker for 8-mark discussions</label><br><small>Preview marks are provisional. First use downloads about 676 MB.</small></p></div>
       <div class="ai-act"><button type="button" class="btn small" data-ai-download>Download local AI</button><button type="button" class="chip" data-ai-cancel hidden>Cancel</button><small data-ai-size>About 530 MB. Download once per browser.</small><button type="button" class="chip" data-ai-remove hidden>Remove downloaded model</button></div></section>`;
   }
   function paint(root) {
     const card = root && root.querySelector('[data-ai]'); if (!card) return;
     const warn = device && device.verdict === 'warn';
-    const T = { checking: 'Checking this browser…', missing: 'Instant Examiner is ready', partial: 'The download is part done', downloaded: 'Local AI downloaded', loading: progress && progress.phase === 'download' ? 'Downloading the local AI…' : 'Loading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available on ' + ((device && device.label) || 'this device') }[state];
+    const T = { checking: 'Checking this browser…', missing: 'Download local AI for written marking', partial: 'The download is part done', downloaded: 'Local AI downloaded', loading: progress && progress.phase === 'download' ? 'Downloading the local AI…' : 'Loading the local AI…', ready: 'Local AI ready', error: 'The download didn’t finish', unsupported: 'Local AI isn’t available on ' + ((device && device.label) || 'this device') }[state];
     card.querySelector('[data-ai-title]').textContent = T;
-    const intro = state === 'downloaded' ? 'It is saved in this browser and loads when you mark your first answer.' : state === 'partial' ? MB(stored.bytes) + ' MB is already saved; the rest downloads from where it stopped.' : 'Get instant marks on scheme-based 2-, 4- and 6-mark answers. Download the local AI for discussions and to recheck written answers.';
+    card.querySelector('[data-instant-examiner]').checked = instantSelected;
+    const intro = state === 'downloaded' ? 'It is saved in this browser and loads when you mark your first answer.' : state === 'partial' ? MB(stored.bytes) + ' MB is already saved; the rest downloads from where it stopped.' : 'Local AI marks written answers on this device.';
     const caution = warn && /missing|partial|downloaded|error/.test(state) ? ' ' + device.reasons.join(' ') : '';
     const extra = state === 'unsupported' ? ' Instant Examiner and the mark schemes are still available.' : '';
     card.querySelector('[data-ai-note]').textContent = (note || intro) + caution + extra;
@@ -141,11 +147,16 @@
       else if (e.target.closest('[data-ai-cancel]')) cancel();
       else if (e.target.closest('[data-ai-remove]')) remove();
     });
-    const changePreview = e => {
+    const changeSetting = e => {
       if (e.target.matches('[data-discussion-preview]')) store.set(discussionPreviewKey, e.target.checked);
+      if (e.target.matches('[data-instant-examiner]')) {
+        instantSelected = e.target.checked;
+        store.set(instantPreferenceKey, instantSelected);
+        emit();
+      }
     };
-    root.addEventListener('change', changePreview);
-    return () => { subs.delete(f); root.removeEventListener('change', changePreview); };
+    root.addEventListener('change', changeSetting);
+    return () => { subs.delete(f); root.removeEventListener('change', changeSetting); };
   }
 
   /* ---------- one written question with an answer box ---------- */
@@ -240,5 +251,5 @@
     });
   }
   check();
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, modelAnswerAction, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();
