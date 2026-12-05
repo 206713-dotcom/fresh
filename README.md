@@ -15,7 +15,7 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | Jeremy Tan | Chief Technology Officer · EcBiz Lead · History Co-Lead | [EcBiz Economics](https://gisfresh.me/subjects/economics/index.html#enter) · [Fresh History](https://gisfresh.me/subjects/history.html) |
 | Semin Cheon | Lead Developer & Co-Executive Director · Chemistry Lead | [Quilio Chemistry](https://gisfresh.me/subjects/chemistry.html) · [Since 1958](https://gisfresh.me/since-1958/) |
 | Jayden Tan | AI Management Head · Business Lead | [EcBiz Business](https://gisfresh.me/subjects/business/learn/index.html#enter) |
-| Ian Lee | Physics Lead | [Twistor Physics](https://gisfresh.me/subjects/physics.html) · [Since 1958](https://gisfresh.me/since-1958/) |
+| Ian Lee | Physics and Elements Lead | [Twistor Physics](https://gisfresh.me/subjects/physics.html) · [Since 1958](https://gisfresh.me/since-1958/) | [Elements](https://gisfresh.me/subjects/elements/) |
 | danny7074210-jpg (GitHub) | Biology Lead | [Fresh Biology](https://gisfresh.me/subjects/biology.html) |
 | linze933-spec (GitHub) | Computer Science, Python and MathQuest Lead | [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) · [PyQuest](https://gisfresh.me/subjects/pyquest/) · [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) |
 | Alexey Lykosov | Design & Technology Lead | [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) |
