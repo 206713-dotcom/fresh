@@ -47,7 +47,7 @@
   });
   const TOP = {}; CH.forEach(T => TOP[T.hash] = T);
 
-  /* ---------- key terms in the notes: highlighted, tap for the definition (like Chemistry and Business) ---------- */
+  /* ---------- key terms in the notes ---------- */
   const GLOSS = (() => { const m = new Map(), add = (t, d, L) => { const k = String(t || '').toLowerCase().trim(); if (k.length < 3 || m.has(k) || /formula|function$|^rise in|^simultaneous|^revenue with|^determinants/.test(k)) return; m.set(k, { term: String(t).trim(), def: d, L }); };
     LESSONS.forEach(L => pointsFor(L.num).forEach(p => add(p[0], p[1], L)));
     (typeof supplementaryGlossary !== 'undefined' ? supplementaryGlossary : []).forEach(p => add(p[0], p[1], null));
@@ -61,21 +61,76 @@
     for (const [g, i] of order) {
       if (used.size >= 18) break; const k = g.term.toLowerCase(); if (used.has(k)) continue;
       const re = new RegExp(`(^|[^\\w>-])(${reEsc(g.term)}s?)(?=[^\\w<]|$)`, 'i');
-      if (re.test(html) && !new RegExp(`<button[^>]*>[^<]*${reEsc(g.term)}`, 'i').test(html)) { html = html.replace(re, (m, a, b) => `${a}<button type="button" class="kt" data-gl="${i}">${b}</button>`); used.add(k); }
+      if (re.test(html) && !new RegExp(`<button[^>]*>[^<]*${reEsc(g.term)}`, 'i').test(html)) { html = html.replace(re, (m, a, b) => `${a}<button type="button" class="kt" data-gl="${i}" aria-expanded="false">${b}</button>`); used.add(k); }
     }
     return html;
   }
-  let pop = null;
+  let pop = null, termButton = null, termCloseTimer;
   function showTerm(btn) {
+    clearTimeout(termCloseTimer);
+    if (termButton === btn) return;
     closeTerm(); const g = GLOSS[+btn.dataset.gl]; if (!g) return;
+    termButton = btn;
     pop = document.createElement('div'); pop.className = 'kt-pop panel'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', g.term);
-    pop.innerHTML = `<b>${esc(g.term)}</b><p>${esc(g.def)}</p>${g.L ? `<p class="kt-tip"><span>Key point in</span><a href="#${g.L.id}">Chapter ${g.L.topic.n} · ${esc(g.L.title)}</a></p>` : ''}<button type="button" class="kt-x" aria-label="Close">×</button>`;
+    pop.id = 'econ-term-popover';
+    btn.setAttribute('aria-expanded', 'true');
+    btn.setAttribute('aria-controls', pop.id);
+    btn.setAttribute('aria-describedby', 'econ-term-definition');
+    pop.innerHTML = `<b>${esc(g.term)}</b><p id="econ-term-definition">${esc(g.def)}</p>${g.L ? `<p class="kt-tip"><span>Key point in</span><a href="#${g.L.id}">Chapter ${g.L.topic.n} · ${esc(g.L.title)}</a></p>` : ''}<button type="button" class="kt-x" aria-label="Close definition">×</button>`;
     document.body.append(pop); const r = btn.getBoundingClientRect(), pw = Math.min(340, innerWidth - 24); pop.style.width = pw + 'px';
     pop.style.left = Math.max(12, Math.min(innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)) + 'px'; const below = r.bottom + 8 + pop.offsetHeight < innerHeight; pop.style.top = (below ? r.bottom + 8 : Math.max(8, r.top - pop.offsetHeight - 8)) + scrollY + 'px';
   }
-  function closeTerm() { if (pop) { pop.remove(); pop = null; } }
-  document.addEventListener('click', e => { const b = e.target.closest('[data-gl]'); if (b) { e.preventDefault(); showTerm(b); return; } if (pop && (!e.target.closest('.kt-pop') || e.target.closest('.kt-x') || e.target.closest('.kt-pop a'))) closeTerm(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeTerm(); });
+  function closeTerm() {
+    clearTimeout(termCloseTimer);
+    if (!pop) return;
+    termButton.setAttribute('aria-expanded', 'false');
+    termButton.removeAttribute('aria-controls');
+    termButton.removeAttribute('aria-describedby');
+    pop.remove();
+    pop = termButton = null;
+  }
+  const insideTerm = node => node instanceof Node && (termButton?.contains(node) || pop?.contains(node));
+  function scheduleTermClose(next) {
+    if (!pop || insideTerm(next)) return;
+    clearTimeout(termCloseTimer);
+    termCloseTimer = setTimeout(closeTerm, 160);
+  }
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    if (pop?.contains(e.target)) { clearTimeout(termCloseTimer); return; }
+    const term = e.target.closest('[data-gl]');
+    if (term) showTerm(term);
+  });
+  document.addEventListener('pointerout', e => {
+    if ((e.pointerType === 'mouse' || e.pointerType === 'pen') && insideTerm(e.target) &&
+        !termButton.matches(':focus-visible') && !pop.contains(document.activeElement)) scheduleTermClose(e.relatedTarget);
+  });
+  document.addEventListener('focusin', e => {
+    const term = e.target.closest('[data-gl]:focus-visible');
+    if (term) showTerm(term);
+    if (insideTerm(e.target)) clearTimeout(termCloseTimer);
+  });
+  document.addEventListener('focusout', e => {
+    if (insideTerm(e.target) && !termButton.matches(':hover') && !pop.matches(':hover')) scheduleTermClose(e.relatedTarget);
+  });
+  document.addEventListener('click', e => {
+    const term = e.target.closest('[data-gl]');
+    if (term) {
+      showTerm(term);
+      if (e.detail === 0) pop?.querySelector('a, button').focus();
+      return;
+    }
+    if (pop && (!pop.contains(e.target) || e.target.closest('.kt-x, .kt-pop a'))) {
+      if (e.target.closest('.kt-x') && pop.contains(document.activeElement)) termButton.focus();
+      closeTerm();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && pop) {
+      if (pop.contains(document.activeElement)) termButton.focus();
+      closeTerm();
+    }
+  });
 
 
   /* Match the old practice workspace, including its 2027 additions and revised mark schemes. */

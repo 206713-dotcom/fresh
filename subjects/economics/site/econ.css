@@ -195,9 +195,10 @@
 .ctl .seg button { height: auto; min-height: 32px; padding: 6px 12px; border-radius: 10px; white-space: normal; text-align: left; line-height: 1.3; background: #fff; border: 1px solid var(--line); }
 .ctl .seg button.is-on { background: var(--fresh, #203e32); color: #e4eeb2; border-color: transparent; }
 
-/* key terms in the notes: tap for the glossary definition */
+/* Key terms in the notes. */
 .kt { font: inherit; color: var(--ink); background: linear-gradient(transparent 58%, rgba(207, 224, 138, .75) 58%); border: 0; padding: 0 1px; cursor: help; border-bottom: 1px dashed var(--hue); }
-.kt:hover, .kt:focus-visible { background: rgba(207, 224, 138, .75); outline: none; }
+.kt:hover, .kt:focus-visible { background: rgba(207, 224, 138, .75); }
+.kt:focus-visible { outline: 2px solid var(--hue); outline-offset: 2px; }
 .kt-plain { font-weight: 600; color: var(--ink); }
 .kt-pop { position: absolute; z-index: 60; padding: 14px 16px 14px; border-radius: 14px; background: #fff; box-shadow: 0 18px 40px -16px rgba(19, 44, 39, .45); border: 1px solid var(--line); display: grid; gap: 6px; }
 .kt-pop b { font: 500 18px/1.2 var(--display); color: var(--ink); padding-right: 24px; }
