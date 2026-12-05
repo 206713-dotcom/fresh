@@ -1,6 +1,6 @@
 // My path: an ordered study plan (mastery.buildPath over the course's ready topics, merged with the
 // latest level-test report), overall progress and per-unit bars.
-import {h, icon, statusChip, plural, meter} from '../ui.js';
+import {h, icon, statusChip, plural, meter, uiPrefs, clear} from '../ui.js';
 import {COURSES, topicMeta} from '../catalog.js';
 import {coursePath, reasonText, unitSummary, authoredCourseTopics, latestReport, topicStatus} from '../components/progress.js';
 import {coursePicker, courseShort} from '../components/course.js';
@@ -41,7 +41,7 @@ export async function render(view, ctx) {
       h('span', {class: 'muted small tnum'}, `${u.secure}/${u.topics.length}`)))));
 
   const main = h('div', {class: 'path-main'});
-  view.append(h('div', {class: 'path-layout'}, main, h('aside', {class: 'path-side'}, progress)));
+  view.append(h('div', {class: 'path-layout'}, main, h('aside', {class: 'path-side'}, progress, countdown(s, course))));
 
   if (!ready.length) {
     main.append(h('div', {class: 'card card-pad empty-state'}, icon('route', 28), h('h2', null, 'Your path appears as topics are ready'),
@@ -76,4 +76,35 @@ export async function render(view, ctx) {
   })));
   main.append(h('p', {class: 'muted small'}, `${plural(path.length, 'step')} shown · ${ready.length} of ${total} topics ready on ${courseShort(course.id)}.`));
   return null;
+}
+
+/** Contest countdown: pick the date, and the remaining topics are spread over the weeks left, mock papers last. */
+function countdown(s, course) {
+  const box = h('div');
+  const input = h('input', {type: 'date', class: 'input', id: 'cd-date', value: uiPrefs.get('contestDate', '') || ''});
+  input.addEventListener('change', () => { uiPrefs.set('contestDate', input.value); draw(); });
+  function draw() {
+    clear(box);
+    if (!input.value) { box.append(h('p', {class: 'muted small'}, 'Set the date of your next contest to get a week-by-week plan.')); return; }
+    const day = 864e5, start = new Date(); start.setHours(0, 0, 0, 0);
+    const days = Math.round((new Date(input.value + 'T00:00') - start) / day);
+    if (days < 0) { box.append(h('p', {class: 'muted small'}, 'That date has passed. Choose your next contest.')); return; }
+    const todo = coursePath(s, course.id, 60).map(p => p.id).filter(id => !['secure', 'mastered'].includes(topicStatus(s, id)));
+    const weeks = Math.max(1, Math.ceil(days / 7));
+    const mockWeeks = Math.min(weeks >= 4 ? 2 : weeks >= 2 ? 1 : 0, weeks);
+    const studyWeeks = Math.max(1, weeks - mockWeeks);
+    const per = Math.ceil(todo.length / studyWeeks);
+    const plan = [];
+    for (let w = 0; w < Math.min(studyWeeks, 6); w++) plan.push({w, ids: todo.slice(w * per, (w + 1) * per)});
+    box.append(
+      h('p', {class: 'cd-left'}, h('strong', {class: 'tnum'}, plural(days, 'day')), ' to go'),
+      h('p', {class: 'muted small'}, todo.length ? `${plural(todo.length, 'topic')} still to secure: about ${per} a week, then ${mockWeeks ? `${plural(mockWeeks, 'week')} of mock papers` : 'a mock paper'} before the day.` : 'Every topic on your level is secure: sit mock papers and keep reviewing.'),
+      h('ol', {class: 'cd-plan'}, plan.filter(p => p.ids.length).map(p => h('li', null, h('strong', null, p.w === 0 ? 'This week' : `Week ${p.w + 1}`),
+        h('span', {class: 'muted small'}, p.ids.map(id => topicMeta(id)?.title ?? id).join(' · '))))),
+      mockWeeks || !todo.length ? h('p', {class: 'small'}, h('a', {href: '#/mock'}, 'Final weeks: two timed papers a week in the contest simulator.')) : null);
+  }
+  draw();
+  return h('section', {class: 'card card-pad cd', 'aria-labelledby': 'cd-h'},
+    h('h2', {id: 'cd-h', class: 'side-h'}, icon('clock', 16), 'Contest countdown'),
+    h('label', {class: 'pq-label', for: 'cd-date'}, 'My contest date'), input, box);
 }

@@ -348,3 +348,10 @@
 .filters .seg { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 560px) { .filters-row select.input { flex: 1 1 100%; } }
 .tp-cp-tick.is-due { background: var(--amber-soft); border-color: var(--amber); color: var(--amber-ink); } .rv-cp { margin: 0; }
+.cd { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.cd .side-h { display: flex; align-items: center; gap: 6px; }
+.cd p { margin: 0; }
+.cd-left { font-size: 1.1rem; }
+.cd-left strong { font-size: 1.6rem; color: var(--accent-text); }
+.cd-plan { display: grid; gap: 8px; margin: 4px 0; padding: 0; list-style: none; }
+.cd-plan li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 9px; background: var(--panel-2); }
