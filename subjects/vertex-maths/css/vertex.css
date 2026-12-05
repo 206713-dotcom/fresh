@@ -287,3 +287,8 @@
 .me-bar.is-goal { background: var(--accent); }
 .me-day { position: absolute; bottom: -20px; font-size: 0.75rem; }
 .me-goal { position: absolute; left: 22px; right: 22px; height: 0; border-top: 1.5px dashed var(--amber); pointer-events: none; transform: translateY(-22px); }
+.mk-strat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+.mk-strat h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.mk-strat .seg { margin: 4px 0 10px; }
+.mk-ev { margin: 0 0 10px; min-height: 3em; }
+.mk-tips { margin: 0; padding-left: 20px; display: grid; gap: 8px; }

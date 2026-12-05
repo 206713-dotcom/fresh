@@ -81,6 +81,7 @@ function landing(view, ctx) {
     dailyCard(ctx),
     grid,
     past.length ? historySection(past) : null,
+    strategySection(),
     h('p', {class: 'muted small mk-note'}, icon('info', 14), ' Papers imitate each contest’s format and scoring; questions are original practice, not official problems. Official past papers are linked from each ',
       h('a', {href: '#/competitions'}, 'competition page'), '.')
   ].filter(Boolean));
@@ -104,6 +105,35 @@ export function dailyCard(ctx, {compact = false} = {}) {
       h('h2', {id: 'dl-h'}, st.doneToday ? 'Done for today — come back tomorrow' : 'Five questions, ten minutes'),
       h('p', {class: 'muted small'}, `${st.streak ? `${plural(st.streak, 'day')} in a row. ` : ''}The same paper for everyone at your level today.`)),
     btn);
+}
+
+/** Contest strategy: when guessing pays under AMC scoring, and habits that save marks. */
+function strategySection() {
+  const out = h('p', {class: 'mk-ev', role: 'status', 'aria-live': 'polite'});
+  const seg = h('div', {class: 'seg seg-sm', role: 'group', 'aria-label': 'Choices you can rule out'});
+  const draw = k => {
+    const left = 5 - k, ev = 6 / left;
+    for (const b of seg.children) b.setAttribute('aria-pressed', String(Number(b.dataset.k) === k));
+    const verdict = ev > 1.5 ? 'Guess' : ev === 1.5 ? 'It makes no difference' : 'Leave it blank';
+    out.replaceChildren(h('strong', null, `${verdict}.`), ` A random guess among ${left} choices scores 6 × 1/${left} = ${(Math.round(ev * 100) / 100)} points on average; a blank scores 1.5.`);
+  };
+  [0, 1, 2, 3].forEach(k => { const b = h('button', {type: 'button', class: 'seg-btn', dataset: {k: String(k)}}, String(k)); b.addEventListener('click', () => draw(k)); seg.append(b); });
+  draw(0);
+  return h('section', {class: 'section', 'aria-labelledby': 'mk-s'},
+    h('div', {class: 'section-head'}, h('h2', {id: 'mk-s'}, 'Contest strategy')),
+    h('div', {class: 'mk-strat'},
+      h('div', {class: 'card card-pad'},
+        h('h3', null, 'Should I guess? (AMC 10 and 12)'),
+        h('p', {class: 'muted small'}, 'How many of the five choices can you rule out?'), seg, out,
+        h('p', {class: 'muted small'}, 'Guessing only beats a blank once you can rule out at least two choices. On UKMT-style papers there is no penalty, so never leave a blank.')),
+      h('div', {class: 'card card-pad'},
+        h('h3', null, 'Habits that save marks'),
+        h('ul', {class: 'mk-tips'},
+          h('li', null, 'Do a first pass in order and skip anything that needs more than two minutes; flag it and come back.'),
+          h('li', null, 'Read the last line of the question again before you choose: “how many more”, “in simplest form”, “the sum of the digits of”.'),
+          h('li', null, 'Use the choices: substitute them, estimate to rule some out, and check parity or the last digit.'),
+          h('li', null, 'On the AIME, answers are 0 to 999: an answer outside that range means a slip somewhere.'),
+          h('li', null, 'Keep five minutes at the end to recheck flagged questions and copy answers carefully.')))));
 }
 
 function resumeCard(d, ctx) {
