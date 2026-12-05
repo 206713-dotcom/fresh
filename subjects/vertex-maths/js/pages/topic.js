@@ -254,7 +254,11 @@ export async function render(view, ctx) {
   function nudges() {
     return h('div', {class: 'nudges'},
       parts.learn ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'learn'})}, h('span', {class: 'nudge-icon'}, icon('book', 20)), h('span', null, h('strong', null, 'After watching: Learn'), h('span', {class: 'muted small'}, 'Key facts, worked examples and common mistakes')), icon('chevron', 18)) : null,
-      parts.practise ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'practise'})}, h('span', {class: 'nudge-icon'}, icon('target', 20)), h('span', null, h('strong', null, 'Then: Practise'), h('span', {class: 'muted small'}, 'Questions at your level, checked properly')), icon('chevron', 18)) : null);
+      parts.practise ? h('a', {class: 'nudge', href: href('topic', {id, tab: 'practise'})}, h('span', {class: 'nudge-icon'}, icon('target', 20)), h('span', null, h('strong', null, 'Then: Practise'), h('span', {class: 'muted small'}, 'Questions at your level, checked properly')), icon('chevron', 18)) : null,
+      (() => {
+        const first = PROBLEMS.filter(p => p.topicId === id && p.format !== 'proof' && !cp.statusOf(p.id)).sort((a, b) => ['Warm-up', 'Intermediate', 'Challenge'].indexOf(a.level) - ['Warm-up', 'Intermediate', 'Challenge'].indexOf(b.level))[0];
+        return first ? h('a', {class: 'nudge', href: `#/problem/${first.id}`}, h('span', {class: 'nudge-icon'}, icon('medal', 20)), h('span', null, h('strong', null, 'Finally: a real contest problem'), h('span', {class: 'muted small'}, `${first.title} · ${first.track}`)), icon('chevron', 18)) : null;
+      })());
   }
 
   async function renderWatch(panel) {
