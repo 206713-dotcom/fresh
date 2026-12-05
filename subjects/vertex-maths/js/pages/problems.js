@@ -162,9 +162,9 @@ function one(view, ctx) {
       clearInterval(swTimer); started = 0; swOut.textContent = fmt(ms); swBtn.setAttribute('aria-pressed', 'false'); swBtn.querySelector('span').textContent = 'Time me';
       const all = bestTimes(); const prev = all[p.id];
       if (!prev || ms < prev) { all[p.id] = ms; try { localStorage.setItem('vertex.v2.times', JSON.stringify(all)); } catch { /* ignore */ } }
-      extra = ` Solved in ${fmt(ms)}${prev && ms < prev ? ' — a new best!' : ''}.`;
+      extra = ` in ${fmt(ms)}${prev && ms < prev ? ', a new best' : ''}`;
     }
-    feedback.className = 'pq-feedback is-right'; feedback.replaceChildren(icon('check', 18), h('span', null, `Solved.${extra} Open the worked solution to compare methods.`));
+    feedback.className = 'pq-feedback is-right'; feedback.replaceChildren(icon('check', 18), h('span', null, `Solved${extra}. Open the worked solution to compare methods.`));
   };
   let answerBox = null;
   if (!isProof) {
