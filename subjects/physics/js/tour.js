@@ -18,7 +18,7 @@
   const NAV = (h) => `header.top nav.nav a[href="#${h}"]`;
   const TOURS = {
     home: [
-      { title: 'Welcome to Twistor', body: 'Physics and the maths it is written in, from Key Stage 3 to A-Level. This short tour shows you where everything is. It takes about thirty seconds.', next: 'Show me around' },
+      { title: 'Welcome to Twistor', body: 'Physics and the maths it is written in, from Key Stage 3 to Cambridge AS & A Level. This short tour shows you where everything is. It takes about thirty seconds.', next: 'Show me around' },
       { at: [NAV('physics'), NAV('maths')], title: 'Two tracks', body: 'Physics, and the maths it needs. Each track is laid out in stages. Open one and start at the stage that matches where you are.' },
       { at: [NAV('study')], title: 'Study', body: 'Everything about your own learning, on one page. Today’s review mixes the questions you got wrong, your flashcards and the topics due for review into one round, and the number beside Study says how many are waiting. Your notebook, formula sheet, planner and knowledge map are there too.' },
       { at: ['header.top .navddb[aria-controls=dd-practise]'], title: 'Practise', body: WL.ai ? 'Timed tests and practicals for exams. When you want more: olympiad problems, competition papers, and lessons Einstein writes one step beyond what you know. Whenever you finish a set of questions, Einstein can write ten more at the level you choose.' : 'Timed tests and practicals for exams, and competition papers when you want more.' },

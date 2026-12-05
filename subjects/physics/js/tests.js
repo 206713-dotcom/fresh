@@ -92,7 +92,7 @@
           <fieldset><legend>Kind</legend><div class="tbchips">${[['mixed', 'Mixed'], ['core', 'Short answers'], ['exam', 'Exam style']].map(([v, l]) => `<label><input type="radio" name="tmix" value="${v}"${o.mix === v ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div></fieldset>
           <fieldset><legend>Time</legend><div class="tbchips">${[['exam', 'Exam timing'], ['custom', 'My own'], ['none', 'Untimed']].map(([v, l]) => `<label><input type="radio" name="ttime" value="${v}"${o.time === v ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div>
             <label class="tbmins"${o.time === 'custom' ? '' : ' hidden'}>Minutes <input type="number" name="tmins" min="1" max="300" value="${o.mins}"></label>
-            <p class="tbnote">Exam timing allows about a minute per mark at GCSE, and 1.3 minutes at A-level (the boards range from about 1.2 to 1.5).</p></fieldset>
+            <p class="tbnote">Cambridge timing: about a minute per mark at IGCSE (Paper 4: 80 marks in 1 h 15 min) and 1.2 minutes per mark at AS &amp; A Level (Paper 4: 100 marks in 2 hours).</p></fieldset>
           <label class="tbck"><input type="checkbox" name="tprac"${o.prac ? ' checked' : ''}> Include required-practical questions</label>
           ${WL.ai ? `<label class="tbck"><input type="checkbox" name="tfresh"${o.fresh ? ' checked' : ''}> Einstein writes fresh exam questions for this paper, inside the syllabus <small>(up to five; needs the AI)</small></label>` : ''}
           <p class="tbsum" aria-live="polite"></p>

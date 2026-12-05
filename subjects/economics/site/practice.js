@@ -82,7 +82,9 @@
     }
     const question = { prompt: q.q, marks: q.marks, context: q.case || '', scheme: q.scheme, note: q.note };
     return enqueue(async () => {
-      const m = await getMarker(); if (state !== 'ready') set('loading', 'Loading the marker…');
+      const m = await getMarker();
+      if (m.writtenAnswerLimit(question, answer) === 0) return m.evaluate(question, answer, report ?? (() => {}));
+      if (state !== 'ready') set('loading', 'Loading the marker…');
       if (!m.isModelReady()) await m.prepare({ backend: device && device.backend, label: device && device.label, report: msg => { report && report(msg); if (state !== 'ready') set('loading', msg); } });
       // watchdog: if the model stops reporting for 10 minutes (a stuck GPU or a frozen worker), free it so the next try reloads
       let timer, fail; const idle = new Promise((resolve, reject) => { fail = reject; });

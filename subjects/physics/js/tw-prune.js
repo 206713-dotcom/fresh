@@ -97,8 +97,8 @@ window.WL.tourSteps = function (h) {
   const steps4 = '<span class="tt-steps"><b><i>1</i>Watch</b><b><i>2</i>Read</b><b><i>3</i>Derive</b><b><i>4</i>Practise</b></span>';
   return {
     home: [
-      { title: 'Welcome to Twistor', art: rings, body: 'Physics from Key Stage 3 to A-Level. Here is how it works, in a few quick steps.', next: 'Show me' },
-      { at: [NAV('physics')], title: 'Choose a topic', body: 'All the physics is here, in three stages: Key Stage 3, GCSE and A-Level. Start with the one you are in.' },
+      { title: 'Welcome to Twistor', art: rings, body: 'Physics from Key Stage 3 to Cambridge IGCSE and AS & A Level. Here is how it works, in a few quick steps.', next: 'Show me' },
+      { at: [NAV('physics')], title: 'Choose a topic', body: 'All the physics is here, in three stages: Key Stage 3, Cambridge IGCSE and Cambridge AS & A Level. Start with the one you are in.' },
       { at: ['#tw-ask-open'], title: 'Stuck? Ask', body: 'Type a question in your own words. Twistor finds the answer in its own lessons.' },
       { at: [NAV('study')], title: 'A few minutes a day', body: 'Your mistakes and flashcards come back here when they are due. The number shows how many are waiting.' },
       { at: ['#search', '#msearch-btn'], title: 'Find anything', body: 'Type a topic or a formula. On a keyboard, press <kbd>/</kbd> to jump here.' },
