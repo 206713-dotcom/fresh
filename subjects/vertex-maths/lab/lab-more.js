@@ -459,7 +459,7 @@
       };
     },
     paint({ctx, width, height}, s, {A, B, AB, N}) {
-      const r = Math.min(height / 2 - 24, width / 4), cy = height / 2, cx1 = width / 2 - r * 0.55, cx2 = width / 2 + r * 0.55;
+      const r = Math.min(height / 2 - 36, width / 4.4), cy = height / 2 + 8, cx1 = width / 2 - r * 0.55, cx2 = width / 2 + r * 0.55;
       ctx.strokeStyle = mutedInk; ctx.lineWidth = 1.5; ctx.strokeRect(12, 12, width - 24, height - 24);
       ctx.globalAlpha = 0.45; ctx.fillStyle = blue; ctx.beginPath(); ctx.arc(cx1, cy, r, 0, 2 * Math.PI); ctx.fill();
       ctx.fillStyle = peach; ctx.beginPath(); ctx.arc(cx2, cy, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
@@ -468,7 +468,7 @@
       ctx.fillText(String(A - AB), cx1 - r * 0.5, cy); ctx.fillText(String(AB), width / 2, cy); ctx.fillText(String(B - AB), cx2 + r * 0.5, cy);
       ctx.font = '600 13px system-ui, sans-serif'; ctx.fillStyle = mutedInk;
       ctx.fillText(`${s.p} only`, cx1 - r * 0.5, cy + 24); ctx.fillText('both', width / 2, cy + 24); ctx.fillText(`${s.q} only`, cx2 + r * 0.5, cy + 24);
-      ctx.fillText(`neither: ${N - (A + B - AB)}`, width - 70, height - 28);
+      ctx.textAlign = 'start'; ctx.fillText(`neither: ${N - (A + B - AB)}`, 22, 30);
       ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
     }
   };
@@ -537,7 +537,7 @@
       };
     },
     paint({ctx, width, height}, {n}, {counts}) {
-      const s = Math.min(26, (Math.min(width * 0.55, height) - 30) / (n * 1.5)), ox = 30, oy = height / 2 + n * s * 0.75;
+      const s = Math.min(26, (Math.min(width * 0.55, height) - 30) / (n * 1.5)), ox = width < 480 ? 12 : 30, oy = height / 2 + n * s * 0.75;
       const iso = (x, y, z) => [ox + (x + y * 0.5) * s, oy - (z + y * 0.5) * s];
       const kind = (i, j) => (i === 0 || i === n - 1) + (j === 0 || j === n - 1);
       const COL = [lime, blue, red];
@@ -548,9 +548,10 @@
         quad([iso(i, j, n), iso(i + 1, j, n), iso(i + 1, j + 1, n), iso(i, j + 1, n)], COL[kind(i, j)]);
         quad([iso(n, i, j), iso(n, i + 1, j), iso(n, i + 1, j + 1), iso(n, i, j + 1)], COL[kind(i, j)]);
       }
-      const labels = [['3 painted faces', red], ['2 painted faces', blue], ['1 painted face', lime], ['0 (hidden inside)', pale]];
-      const lx = width * 0.62;
-      ctx.font = '600 14px system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      const compact = width < 480;
+      const labels = compact ? [['3 faces', red], ['2 faces', blue], ['1 face', lime], ['0 faces', pale]] : [['3 painted faces', red], ['2 painted faces', blue], ['1 painted face', lime], ['0 (hidden inside)', pale]];
+      const lx = width * (compact ? 0.64 : 0.62);
+      ctx.font = `600 ${compact ? 12 : 14}px system-ui, sans-serif`; ctx.textBaseline = 'middle';
       labels.forEach(([t, c], k) => { const y = height / 2 - 54 + k * 36; ctx.fillStyle = c; ctx.fillRect(lx, y - 10, 20, 20); ctx.strokeRect(lx, y - 10, 20, 20); ctx.fillStyle = ink; ctx.fillText(`${t}: ${counts[k]}`, lx + 30, y); });
       ctx.textBaseline = 'alphabetic';
     }
