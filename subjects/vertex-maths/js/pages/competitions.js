@@ -42,7 +42,7 @@ export async function render(view, ctx) {
   view.append(...[
     h('header', {class: 'page-head'}, h('div', null, h('h1', null, 'Explore competitions'),
       h('p', {class: 'lead'}, 'Find your contest, see its format, and practise problems in its style. Each page links to the official papers.'))),
-    h('div', {class: 'filters card'}, h('div', {class: 'filters-row'}, seg)), status, grid].filter(Boolean));
+    h('div', {class: 'filters card'}, h('div', {class: 'filters-row'}, seg)), status, grid, pathways()].filter(Boolean));
   draw();
   return null;
 }
@@ -123,4 +123,26 @@ function mockPapers(c) {
       return h('li', null, h('a', {href: '#/mock'}, h('span', null, p.name, h('span', {class: 'muted small'}, ` · ${p.questions} questions, ${p.minutes} min`)),
         h('span', {class: 'muted small tnum'}, best >= 0 ? `best ${Math.round(best * 100)}% · ${plural(mine.length, 'try', 'tries')}` : 'not tried')));
     })));
+}
+
+/** How the main contest pathways lead from the first round to the IMO. */
+const PATHWAYS = [
+  {name: 'United States (MAA)', steps: [
+    ['AMC 8', 'Middle school, multiple choice. A great first contest.'],
+    ['AMC 10 / AMC 12', 'Multiple choice; a high score qualifies you for the AIME.'],
+    ['AIME', 'Integer answers 0–999; with your AMC score it decides USA(J)MO invitations.'],
+    ['USAJMO / USAMO', 'Two days of proofs.'],
+    ['IMO team', 'Chosen through further training and selection.']]},
+  {name: 'United Kingdom (UKMT)', steps: [
+    ['Junior / Intermediate / Senior Challenge', 'Multiple choice, sat in school.'],
+    ['Kangaroos and olympiads', 'Follow-on rounds by invitation, from Junior Kangaroo to the Maclaurin olympiad.'],
+    ['BMO Round 1 → Round 2', 'Full written solutions; Senior Challenge results lead here.'],
+    ['IMO team', 'Chosen from BMO results through training camps and selection tests.']]}
+];
+function pathways() {
+  return h('section', {class: 'section', 'aria-labelledby': 'pw-h'},
+    h('div', {class: 'section-head'}, h('h2', {id: 'pw-h'}, 'Pathways to the IMO'), h('span', {class: 'muted small'}, 'Qualification rules change: check each organiser’s site for this year’s details.')),
+    h('div', {class: 'pw-grid'}, PATHWAYS.map(pw => h('div', {class: 'card card-pad'},
+      h('h3', null, pw.name),
+      h('ol', {class: 'pw-steps'}, pw.steps.map(([t, x]) => h('li', null, h('strong', null, t), h('span', {class: 'muted small'}, x))))))));
 }
