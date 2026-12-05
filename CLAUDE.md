@@ -39,7 +39,8 @@ Keep chemistry and biology terms in English.
 
 ### Mathematics
 - Keep the original hub page format (track cards). No "Made by" credit.
-- Elements (subjects/elements) replaces Fresh Mathematics on the hub. It is blue and has its own opening film; the old plain-format rule no longer applies to it.
+- The maths hub (subjects/mathematics.html) has two tracks: Elements and Competition Maths (Vertex Maths, kept by the owner's choice). Elements replaces Fresh Mathematics and the MathQuest IGCSE track: subjects/igcse-maths.html sends old links to Elements' IGCSE course, and the old folders (subjects/mathematics, subjects/mathquest) stay in the repo but are not linked from the hub.
+- Elements (subjects/elements) is blue and has its own opening film; the old plain-format rule no longer applies to it.
 - Elements is a calm study site (the owner's choice, replacing the earlier black Apple-style look as too glaring): a soft grey page with white cards, a pale blue band behind each page's title, dark ink text, blue only for things you can press and for progress, SF Pro on Apple devices and bundled Inter elsewhere, sticky local navigation. No gradient text, glows, hover lifts, pure black or pure white areas, and nothing moves or plays sound unless the student asks.
 - Lectures are drawn on a slate board in chalk colours (`COL` in js/el-lecture.js). `chalk()` there turns the older bright colours and glows in the lecture files into chalk, so new lectures should just use `COL`.
 - Elements follows Cambridge IGCSE 0580 (Book I) and Pearson Edexcel 9MA0 and 9FM0 (Books II and III). Every lesson has a lecture of about 17 minutes, drawn live and voiced by the browser, so they need no audio files.
