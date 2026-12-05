@@ -384,7 +384,8 @@
 .mk-groups { display: grid; gap: 28px; }
 .mk-group .section-head h2 { margin: 0; }
 .mk-name { margin: 2px 0 0; font-size: 1.25rem; }
-.pq-sw { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; } .pq-sw-time { font-weight: 700; min-width: 3.2em; } .pq-sw .btn[aria-pressed='true'] { color: var(--warn-ink); }
+.pq-sw { display: inline-flex; align-items: center; gap: 8px; }
+@media (min-width: 640px) { .pq-sw { margin-left: auto; } } .pq-sw-time { font-weight: 700; min-width: 3.2em; } .pq-sw .btn[aria-pressed='true'] { color: var(--warn-ink); }
 .me-sub { font-size: 1rem; margin: 18px 0 8px; }
 /* Topic notes on paper: just the notes (no tabs, mastery, video nudges or sidebar buttons). */
 @media print {
