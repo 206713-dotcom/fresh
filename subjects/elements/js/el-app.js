@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '13');
+  const V = (EL.V = '14');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
