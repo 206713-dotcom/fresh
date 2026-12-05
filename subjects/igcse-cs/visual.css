@@ -78,7 +78,7 @@
 .dg .c rect, .dg .c circle { fill: #fff4d6; stroke: #e0a92e; stroke-width: 1.5; }
 .dg .bad rect, .dg .bad circle { fill: #fde8e8; stroke: #e5484d; stroke-width: 2; }
 .dg .hl rect { fill: #fff9e6; stroke: #e0a92e; stroke-width: 1.5; }
-.dg .l line, .dg .l path, .dg .w line, .dg .axis, .dg .brace path { stroke: #8a97ab; stroke-width: 2; fill: none; stroke-linecap: round; }
+.dg .l line, .dg .l path, .dg .w line, .dg .w path, .dg .axis, .dg .brace path { stroke: #8a97ab; stroke-width: 2; fill: none; stroke-linecap: round; }
 .dg .l polygon { fill: #8a97ab; }
 .dg .l.bus line { stroke: var(--tc, #14b8a6); stroke-width: 3; }
 .dg .l.bus polygon { fill: var(--tc, #14b8a6); }

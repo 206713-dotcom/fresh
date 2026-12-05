@@ -9,6 +9,7 @@ import {mountFx} from './fx.js';
 import {revisePage, mountRevise, dueCount} from './revise.js';
 import {testsPage, mountTests} from './tests.js';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
+import {diagramFor} from './diagrams.js';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];
 const STRANDS = {
@@ -260,7 +261,7 @@ function topicPage() {
       <div class="ring small" style="--p:${s.mastery}"><div><strong>${s.mastery}%</strong></div></div></div>
     <nav class="tabs" aria-label="Topic sections">${tabs.map(([id, label]) => `<a href="${href('topic', t.id, id)}" class="${route.tab === id ? 'on' : ''}" ${route.tab === id ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
   </header>
-  <div class="tab-body">${route.tab === 'learn' ? learn(t) : route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}</div>
+  <div class="tab-body s-${t.strand}">${route.tab === 'learn' ? learn(t) : route.tab === 'practice' ? practice(t) : route.tab === 'written' ? written(t) : cards(t)}</div>
   <a class="deeper-strip s-${t.strand}" href="${v.href}"><span aria-hidden="true">${v.icon}</span><span><strong>Go deeper in ${esc(v.site)}</strong><small>${esc(v.more)}</small></span><span aria-hidden="true">→</span></a>
   <nav class="pager">${prev ? `<a href="${href('topic', prev.id)}">← ${esc(prev.id)}. ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a href="${href('topic', next.id)}">${esc(next.id)}. ${esc(next.title)} →</a>` : ''}</nav>`;
 }
@@ -277,6 +278,8 @@ function learn(t) {
     }).join('')}</nav>
     <article class="notes">
       <h2><span>${esc(sub.id)}</span> ${esc(sub.title)}</h2>
+      <div class="lesson-bar" title="Lesson ${i + 1} of ${t.subtopics.length}"><span style="--w:${Math.round((i + 1) / t.subtopics.length * 100)}%"></span></div>
+      ${diagramFor(sub.id)}
       <section class="objectives"><h3>You should be able to…</h3><ul>${ob.map(x => `<li class="${x.sup ? 'is-sup' : ''}"><label><input type="checkbox" data-obj="${esc(x.key)}" ${store.obj[x.key] ? 'checked' : ''}><span>${x.sup ? supTag + ' ' : ''}${inline(x.o)}</span></label></li>`).join('')}</ul>
         <p class="fine">Tick an objective only when you could explain it to a friend without looking.${EXT() && nSup ? ' Points marked S are Supplement (Extended only).' : ''}${!EXT() && nSup ? ` ${nSup} Supplement point${nSup > 1 ? 's are' : ' is'} hidden: switch to Extended to see ${nSup > 1 ? 'them' : 'it'}.` : ''}</p></section>
       ${sub.notes.filter(n => EXT() || !n.sup).map((n, k) => `<section class="note ${n.sup ? 'is-sup' : ''}"><h3><span class="note-num">${k + 1}</span>${esc(n.h)}${n.sup ? ` ${supTag}` : ''}</h3>${prose(n.body)}${codeBlock(n.code, n.lang)}${table(n.table)}</section>`).join('')}

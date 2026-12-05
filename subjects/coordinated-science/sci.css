@@ -153,3 +153,76 @@
   .lp-levels a, .lp-deeper, .deeper-strip { transition: none; }
 }
 @media (max-width: 560px) { .lp-hero { padding: 20px 16px; } }
+
+/* ---------- lessons: strand accents and "Picture it" diagrams ---------- */
+.tab-body[class*="s-"] .notes > h2 span { color: var(--s); }
+.tab-body[class*="s-"] .sub-nav a.on { box-shadow: inset 3px 0 0 var(--s), var(--shadow); }
+.tab-body[class*="s-"] .sub-nav a.on span { color: var(--s); }
+.tab-body[class*="s-"] .note { border-left: 3px solid color-mix(in srgb, var(--s) 50%, transparent); }
+.tab-body[class*="s-"] .note.is-sup { border-left-color: var(--phys); }
+.tab-body[class*="s-"] .note-num { background: var(--s); }
+.tab-body[class*="s-"] .objectives { background: linear-gradient(180deg, var(--s-soft), var(--paper) 80%); border-color: color-mix(in srgb, var(--s) 25%, transparent); }
+.tab-body[class*="s-"] .terms dl > div { border-left: 3px solid var(--s); }
+.tab-body[class*="s-"] .dots i.now { background: var(--s); }
+.lesson-bar { height: 5px; margin: -6px 0 18px; border-radius: 99px; background: rgba(20, 38, 29, .08); overflow: hidden; }
+.lesson-bar span { display: block; height: 100%; width: var(--w); border-radius: inherit; background: var(--s, var(--teal)); }
+.picture { margin: 0 0 18px; padding: 18px clamp(14px, 2.4vw, 24px) 16px; border-radius: 18px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.picture figcaption { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font: 700 17px/1.3 var(--sans); }
+.picture figcaption span { padding: 3px 9px; border-radius: 999px; background: var(--s, var(--teal)); color: #fff; font: 800 10.5px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.picture > p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+.dg { display: block; width: 100%; height: auto; max-height: 300px; font: 600 14px/1 var(--sans); }
+.dg text { fill: var(--ink); }
+.dg text.s { font-size: 11.5px; font-weight: 500; fill: var(--muted); }
+.dg text.k { font-size: 12px; font-weight: 600; fill: var(--muted); }
+.dg text.h { font-size: 15px; font-weight: 800; }
+.dg text.m { font: 700 14px/1 ui-monospace, Consolas, monospace; }
+.dg text.big { font-size: 22px; font-weight: 800; }
+.dg text.w { fill: #fff; font-size: 12px; font-weight: 800; }
+.dg .b rect, .dg .b path { fill: #f7f9f4; stroke: #c9d3c4; stroke-width: 1.5; }
+.dg .a rect, .dg .a path { fill: var(--s-soft, #ddf3e4); stroke: var(--s, var(--teal)); stroke-width: 2; }
+.dg .c rect, .dg .c path { fill: #fff4d6; stroke: #e0a92e; stroke-width: 1.5; }
+.dg .hl rect { fill: #fff9e6; stroke: #e0a92e; stroke-width: 2; }
+.dg .red rect { fill: #fde8e6; stroke: #d9483b; stroke-width: 1.5; }
+.dg .blue rect { fill: #e5edfb; stroke: #4a6fd1; stroke-width: 1.5; }
+.dg .l line, .dg .l path, .dg .axis line, .dg .axis, .dg .wire rect, .dg .wire line { stroke: #8b998f; stroke-width: 2; fill: none; stroke-linecap: round; }
+.dg .l polygon { fill: #8b998f; }
+.dg .l.big line { stroke: var(--s, var(--teal)); stroke-width: 3.5; }
+.dg .l.big polygon { fill: var(--s, var(--teal)); }
+.dg .open, .dg path.open { fill: none; }
+.dg .curve { fill: none; stroke: var(--s, var(--teal)); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.dg .curve2 { fill: none; stroke: #e0a92e; stroke-width: 3; stroke-dasharray: 7 5; }
+.dg .area { fill: var(--s-soft, #ddf3e4); stroke: none; }
+.dg .dash, .dg .front { stroke: #9aa79f; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.dg .wave { fill: none; stroke: var(--s, var(--teal)); stroke-width: 3; }
+.dg .lvl line { stroke: var(--ink); stroke-width: 3; }
+.dg circle.p { fill: var(--s, var(--teal)); fill-opacity: .8; stroke: color-mix(in srgb, var(--s, var(--teal)) 70%, #000); stroke-width: 1.2; }
+.dg .cell ellipse, .dg .cell rect { fill: #eef7e6; stroke: #6a9b62; stroke-width: 2; }
+.dg .wall rect { fill: #d7eac8; stroke: #477a3f; stroke-width: 3; }
+.dg .vac rect { fill: #e6f1fb; stroke: #7ea3c9; stroke-width: 1.5; }
+.dg circle.nucl { fill: #d9c8ef; stroke: #7a5bb0; stroke-width: 2; }
+.dg .mito ellipse { fill: #f6d3b8; stroke: #c4733a; stroke-width: 1.5; }
+.dg circle.ribo { fill: #6b5b4a; }
+.dg .chloro ellipse { fill: #6fbf5e; stroke: #3d7d32; stroke-width: 1.5; }
+.dg .mem line { stroke: #8b998f; stroke-width: 4; stroke-dasharray: 10 6; }
+.dg circle.w2 { fill: #5aa8e0; }
+.dg circle.sol { fill: #f2b33d; fill-opacity: .9; }
+.dg circle.nuc { fill: var(--chem); }
+.dg circle.shell { fill: none; stroke: #b9c3bc; stroke-width: 1.5; }
+.dg circle.e { fill: #4a6fd1; }
+.dg .liq rect { fill: #fbe2c8; }
+.dg .elec rect { fill: #7d8790; }
+.dg circle.cat { fill: #fde8e6; stroke: #d9483b; stroke-width: 1.5; }
+.dg circle.an { fill: #e5edfb; stroke: #4a6fd1; stroke-width: 1.5; }
+.dg circle.sp1 { fill: #d9483b; } .dg circle.sp2 { fill: #4a6fd1; } .dg circle.sp3 { fill: #2f8f4e; }
+.dg .pyr rect { fill: var(--s-soft, #ddf3e4); stroke: var(--s, var(--teal)); stroke-width: 1.5; }
+.dg .g1 rect { fill: #fde8e6; stroke: #d9483b; } .dg .g7 rect { fill: #fff4d6; stroke: #e0a92e; } .dg .g0 rect { fill: #e9e8fb; stroke: #5a55d6; }
+.dg .met rect { fill: #f3f5f1; stroke: #c9d3c4; } .dg .tr rect { fill: #e5edfb; stroke: #9bb0dc; } .dg .non rect { fill: #e2f3e6; stroke: #8fc79e; }
+.dg .g1 text, .dg .g7 text, .dg .g0 text { font-size: 12px; }
+.dg .em0 rect { fill: #e9e8fb; } .dg .em1 rect { fill: #e5edfb; } .dg .em2 rect { fill: #fde8e6; } .dg .em3 rect { fill: #fff4d6; } .dg .em4 rect { fill: #efe3fb; } .dg .em5 rect { fill: #e8ecef; } .dg .em6 rect { fill: #e2f3e6; }
+.dg [class^="em"] rect { stroke: #c9d3c4; stroke-width: 1.2; }
+.dg [class^="em"] text { font-size: 12.5px; }
+.dg .cellsym line { stroke: var(--ink); stroke-width: 3; }
+.dg .lamp circle { fill: #fff9e0; stroke: var(--ink); stroke-width: 2; } .dg .lamp line { stroke: var(--ink); stroke-width: 1.5; }
+.dg .pap rect { fill: #f4efe3; stroke: #c9bfa6; } .dg .alu rect { fill: #cfd6dc; } .dg .lead rect { fill: #6f7780; }
+.dg .ra line { stroke: #d9483b; } .dg .ra polygon { fill: #d9483b; } .dg .rb line { stroke: #4a6fd1; } .dg .rb polygon { fill: #4a6fd1; } .dg .rg line { stroke: #2f8f4e; } .dg .rg polygon { fill: #2f8f4e; }
+.dg circle.sun { fill: #f6c638; } .dg circle.rock { fill: #c7a07a; } .dg circle.giant { fill: #9fb6d8; }

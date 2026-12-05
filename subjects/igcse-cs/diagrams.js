@@ -146,6 +146,84 @@ export const DIAGRAMS = {
     return g + txt(107, 222, 'primary key', 'k') + txt(320, 222, 'each row is a record · each column is a field', 'k');
   })(), 'A student table showing fields as columns, records as rows and a primary key')},
 
+  '3.2': {title: 'Input or output?', caption: 'Input devices send data into the computer; output devices present results. Sensors are input devices, and actuators are output devices that cause movement.', svg: svg(230,
+    txt(160, 26, 'Input', 'h') + ['Keyboard', 'Microphone', 'Barcode scanner', 'Touch screen', 'Sensor', '2D / 3D scanner'].map((d, i) => box(20 + (i % 2) * 145, 40 + Math.floor(i / 2) * 58, 135, 46, d, 'a')).join('')
+    + txt(480, 26, 'Output', 'h') + ['Monitor', 'Speaker', 'Printer', '3D printer', 'Actuator', 'Projector'].map((d, i) => box(340 + (i % 2) * 145, 40 + Math.floor(i / 2) * 58, 135, 46, d, i === 4 ? 'c' : 'b')).join(''),
+    'Common input devices on the left and output devices on the right')},
+
+  '5.2': {title: 'How a blockchain links blocks', caption: 'Each block holds transactions, a timestamp, its own hash and the hash of the previous block. Changing an old block changes its hash, which breaks every link after it, so tampering is easy to spot.', svg: svg(200, (() => {
+    const b = [['Block 1', '00a7', '0000'], ['Block 2', '3f9c', '00a7'], ['Block 3', 'b21e', '3f9c']];
+    return b.map(([n, h, p], i) => `<g class="b"><rect x="${20 + i * 210}" y="30" width="180" height="130" rx="12"/></g>${txt(110 + i * 210, 56, n, 'h')}${txt(110 + i * 210, 84, 'transactions + time', 's')}${box(32 + i * 210, 96, 156, 26, 'hash ' + h, 'a')}${box(32 + i * 210, 126, 156, 26, 'previous ' + p, 'c')}`).join('')
+      + arr(188, 109, 242, 139) + arr(398, 109, 452, 139) + txt(320, 188, 'each block stores the previous block’s hash', 'k');
+  })(), 'Three blocks, each storing its own hash and the hash of the block before it')},
+
+  '6.3': {title: 'Parts of an expert system', caption: 'The user answers questions through the interface. The inference engine applies the IF … THEN rules in the rule base to the facts in the knowledge base, then reaches and explains a conclusion.', svg: svg(220,
+    box(20, 80, 120, 56, 'User') + arr(140, 108, 190, 108) + box(190, 80, 140, 56, 'Interface', 'b', 'questions, answers') + arr(330, 108, 380, 108) + box(380, 80, 150, 56, 'Inference engine', 'a', 'reasons')
+    + box(380, 10, 150, 50, 'Knowledge base', 'c', 'facts') + box(380, 158, 150, 50, 'Rule base', 'c', 'IF … THEN rules') + arr(455, 60, 455, 78) + arr(455, 158, 455, 138),
+    'User, interface, inference engine, knowledge base and rule base of an expert system')},
+
+  '7.2': {title: 'A structure diagram', caption: 'Decomposition breaks a problem into smaller sub-problems. A structure diagram shows the system at the top and each level splits it into parts that can be designed, coded and tested separately.', svg: svg(220,
+    box(230, 14, 180, 46, 'School library system', 'a')
+    + [['Members', 40], ['Loans', 250], ['Catalogue', 460]].map(([n, x]) => box(x, 96, 140, 42, n, 'b') + `<g class="l"><line x1="320" y1="60" x2="${x + 70}" y2="96"/></g>`).join('')
+    + [['add', 20], ['remove', 100], ['issue', 230], ['return', 310]].map(([n, x]) => box(x, 170, 70, 36, n, 'c')).join('')
+    + `<g class="l"><line x1="110" y1="138" x2="55" y2="170"/><line x1="110" y1="138" x2="135" y2="170"/><line x1="320" y1="138" x2="265" y2="170"/><line x1="320" y1="138" x2="345" y2="170"/></g>`,
+    'A structure diagram splitting a library system into members, loans and catalogue')},
+
+  '7.4': {title: 'Validation and verification', caption: 'Validation is an automatic check that data is reasonable and follows rules. Verification checks that data has been copied or entered accurately. Neither proves the data is correct.', svg: svg(230,
+    txt(195, 26, 'Validation (is it sensible?)', 'h') + [['Range', '1 to 100'], ['Length', '8 characters'], ['Type', 'whole number'], ['Presence', 'not empty'], ['Format', 'XX99'], ['Check digit', 'last digit']].map(([a, b], i) => box(20 + (i % 3) * 120, 40 + Math.floor(i / 3) * 70, 112, 58, a, 'a', b)).join('')
+    + txt(520, 26, 'Verification (copied right?)', 'h') + box(410, 40, 210, 58, 'Double entry', 'b', 'type it twice, compare') + box(410, 110, 210, 58, 'Visual check', 'b', 'compare with the source'),
+    'Six validation checks and two verification checks')},
+
+  '7.6': {title: 'Reading a trace table', caption: 'A trace table records the value of each variable after every step. Dry-running like this finds logic errors and shows what an algorithm outputs.', svg: svg(240, (() => {
+    const head = ['Count', 'Total', 'OUTPUT'], rows = [['1', '5', ''], ['2', '12', ''], ['3', '15', ''], ['', '', '15']];
+    let g = box(20, 30, 250, 180, '', 'b') + `<text class="m" x="36" y="62">Total ← 0</text><text class="m" x="36" y="88">FOR Count ← 1 TO 3</text><text class="m" x="56" y="114">INPUT Num</text><text class="m" x="56" y="140">Total ← Total + Num</text><text class="m" x="36" y="166">NEXT Count</text><text class="m" x="36" y="192">OUTPUT Total</text>`;
+    g += head.map((h, i) => box(310 + i * 105, 30, 100, 34, h, 'a')).join('');
+    rows.forEach((r, j) => { g += r.map((v, i) => box(310 + i * 105, 68 + j * 36, 100, 32, v, j === 3 && i === 2 ? 'hl' : 'b')).join(''); });
+    return g + txt(462, 226, 'inputs: 5, 7, 3', 'k');
+  })(), 'A short algorithm beside its trace table')},
+
+  '8.1a': {title: 'Data types', caption: 'Choose the data type that fits the value: whole numbers are INTEGER, numbers with decimals are REAL, a single character is CHAR, text is STRING and TRUE or FALSE is BOOLEAN.', svg: svg(170,
+    [['INTEGER', '42'], ['REAL', '3.75'], ['CHAR', "'A'"], ['STRING', '"Fresh"'], ['BOOLEAN', 'TRUE']].map(([t, e], i) => box(20 + i * 122, 40, 112, 90, t, i % 2 ? 'b' : 'a', e)).join('') + txt(320, 160, 'name, data type, example value', 'k'),
+    'Five data types with an example value for each')},
+
+  '8.1c': {title: 'String handling', caption: 'Strings in Cambridge pseudocode start at position 1. SUBSTRING takes the string, the start position and the number of characters.', svg: svg(230, (() => {
+    const w = 'COMPUTER';
+    let g = [...w].map((ch, i) => box(110 + i * 54, 30, 48, 48, ch, i >= 3 && i < 6 ? 'a' : 'b') + txt(134 + i * 54, 98, i + 1, 'k')).join('');
+    return g + txt(60, 60, 'Word', 'h') + `<text class="m" x="110" y="140">LENGTH(Word)            → 8</text><text class="m" x="110" y="166">SUBSTRING(Word, 4, 3)   → "PUT"</text><text class="m" x="110" y="192">LCASE(Word)             → "computer"</text>`;
+  })(), 'The word COMPUTER with positions 1 to 8 and examples of LENGTH, SUBSTRING and LCASE')},
+
+  '8.1d': {title: 'Procedures and functions', caption: 'Both are named blocks of code you call by name, often with parameters. A function returns a value to the line that called it; a procedure does not.', svg: svg(240,
+    box(20, 20, 290, 200, '', 'b') + `<text class="m" x="36" y="50">PROCEDURE Greet(Name : STRING)</text><text class="m" x="56" y="76">OUTPUT "Hi ", Name</text><text class="m" x="36" y="102">ENDPROCEDURE</text><text class="m" x="36" y="150">CALL Greet("Sam")</text>` + txt(165, 200, 'does a job, returns nothing', 'k')
+    + box(330, 20, 290, 200, '', 'a') + `<text class="m" x="346" y="50">FUNCTION Square(N : INTEGER)</text><text class="m" x="366" y="76">RETURNS INTEGER</text><text class="m" x="366" y="102">RETURN N * N</text><text class="m" x="346" y="128">ENDFUNCTION</text><text class="m" x="346" y="166">Area ← Square(5)</text>` + txt(475, 200, 'returns a value (here 25)', 'k'),
+    'A procedure that outputs a greeting beside a function that returns a square')},
+
+  '8.3': {title: 'Working with a file', caption: 'Open the file in the right mode, read or write one line at a time, then close it. Opening a file FOR WRITE replaces anything already in it.', svg: svg(180,
+    box(20, 60, 150, 56, 'OPENFILE', 'a', 'FOR READ / FOR WRITE') + arr(170, 88, 220, 88) + box(220, 30, 180, 50, 'READFILE', 'b', 'into a variable') + box(220, 96, 180, 50, 'WRITEFILE', 'b', 'from a variable') + arr(400, 88, 450, 88) + box(450, 60, 170, 56, 'CLOSEFILE', 'a')
+    + txt(320, 168, 'data stored in a file is kept after the program ends', 'k'),
+    'Open a file, read or write, then close it')},
+
+  '9.3': {title: 'Anatomy of an SQL query', caption: 'SELECT chooses the fields, FROM names the table, WHERE filters the records and ORDER BY sorts them (ASC or DESC).', svg: svg(220,
+    box(20, 30, 210, 44, 'SELECT Name, Year', 'a') + box(20, 80, 210, 44, 'FROM Students', 'b') + box(20, 130, 210, 44, 'WHERE Year = 10', 'c') + box(20, 180, 210, 34, 'ORDER BY Name ASC;', 'b')
+    + txt(250, 57, 'which fields to show', 'k', 'start') + txt(250, 107, 'which table', 'k', 'start') + txt(250, 157, 'which records', 'k', 'start') + txt(250, 202, 'what order', 'k', 'start')
+    + box(440, 60, 90, 34, 'Name', 'a') + box(530, 60, 90, 34, 'Year', 'a') + box(440, 96, 90, 32, 'Aisha', 'b') + box(530, 96, 90, 32, '10') + box(440, 130, 90, 32, 'Chen', 'b') + box(530, 130, 90, 32, '10') + txt(530, 186, 'result', 'k'),
+    'An SQL query split into SELECT, FROM, WHERE and ORDER BY, with its result')},
+
+  '10.3': {title: 'From expression to circuit', caption: 'X = (A AND B) OR NOT C. Draw a gate for each operator: the AND gate takes A and B, the NOT gate takes C, and the OR gate combines their outputs.', svg: svg(220, (() => {
+    const and = 'M180 30h45a25 25 0 0 1 0 50h-45z', not = 'M180 130l40 25l-40 25z', or = 'M376 62q38 0 74 35q-36 35 -74 35q15 -35 0 -70z';
+    return `<g class="gate"><path d="${and}"/><path d="${not}"/><circle cx="226" cy="155" r="6"/><path d="${or}"/></g>`
+      + `<g class="w"><line x1="80" y1="44" x2="180" y2="44"/><line x1="80" y1="66" x2="180" y2="66"/><line x1="80" y1="155" x2="180" y2="155"/><path class="open" d="M250 55 H330 V80 H383"/><path class="open" d="M232 155 H330 V114 H383"/><line x1="450" y1="97" x2="540" y2="97"/></g>`
+      + txt(66, 49, 'A', 'h') + txt(66, 71, 'B', 'h') + txt(66, 160, 'C', 'h') + txt(556, 102, 'X', 'h') + txt(215, 105, 'AND', 'k') + txt(205, 200, 'NOT', 'k') + txt(412, 150, 'OR', 'k');
+  })(), 'A logic circuit for X equals A AND B, OR NOT C')},
+
+  '10.4': {title: 'Truth table for the circuit', caption: 'List every input combination in binary order (000 to 111). Work out each gate as a column, then the output. For X = (A AND B) OR NOT C, X is 1 whenever C is 0, or when A and B are both 1.', svg: svg(330, (() => {
+    const head = ['A', 'B', 'C', 'A AND B', 'NOT C', 'X'];
+    let g = head.map((h, i) => box(40 + i * 95, 10, 90, 32, h, i === 5 ? 'a' : 'c')).join('');
+    for (let r = 0; r < 8; r++) {
+      const A = r >> 2 & 1, B = r >> 1 & 1, C = r & 1, ab = A & B, nc = 1 - C, x = ab | nc;
+      g += [A, B, C, ab, nc, x].map((v, i) => box(40 + i * 95, 46 + r * 34, 90, 30, v, i === 5 && x ? 'a' : 'b')).join('');
+    }
+    return g;
+  })(), 'A truth table with columns A, B, C, A AND B, NOT C and X')},
   '10.1': {title: 'NOT, AND, OR', caption: 'NOT flips its input. AND outputs 1 only when both inputs are 1. OR outputs 1 when at least one input is 1. Learn the symbols exactly: you will draw them.', svg: svg(150, gate('NOT', 70, 30) + gate('AND', 290, 30) + gate('OR', 510, 30), 'Logic gate symbols for NOT, AND and OR')},
   '10.2': {title: 'NAND, NOR, XOR', caption: 'NAND and NOR are AND and OR followed by NOT (note the small circle). XOR outputs 1 when the inputs are different.', svg: svg(150, gate('NAND', 70, 30) + gate('NOR', 290, 30) + gate('XOR', 510, 30), 'Logic gate symbols for NAND, NOR and XOR')},
 };
