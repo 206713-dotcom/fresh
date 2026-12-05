@@ -638,6 +638,86 @@ export const DIAGRAMS = {
     + `<line class="dash" x1="70" y1="150" x2="160" y2="150"/><line class="dash" x1="70" y1="60" x2="400" y2="60"/>` + txt(62, 154, '0 °C', 'k', 'end') + txt(62, 64, '100 °C', 'k', 'end')
     + txt(205, 140, 'melting', 'k') + txt(465, 50, 'boiling', 'k') + txt(112, 182, 'solid', 's') + txt(340, 125, 'liquid', 's') + txt(575, 64, 'gas', 's'),
     'A heating curve for water with flat sections at 0 °C and 100 °C')},
+  /* ---------------- batch 5 ---------------- */
+  'B9.1': {title: 'Single and double circulation (Extended)', caption: 'A circulatory system is blood vessels with a pump (the heart) and valves for one-way flow. A fish has a single circulation: blood passes through the heart once per circuit. A mammal has a double circulation: twice per circuit, so blood reaches the body at a higher pressure.', svg: svg(225,
+    box(20, 30, 100, 40, 'heart', 'red') + arr(120, 50, 158, 50) + box(160, 30, 100, 40, 'gills', 'blue') + arr(260, 50, 298, 50) + box(300, 30, 100, 40, 'body', 'b')
+    + `<g class="l"><path class="open" d="M350 70 V90 H70"/></g>` + arr(70, 90, 70, 72) + txt(420, 46, 'Fish: single', 'h', 'start') + txt(420, 66, 'once per circuit', 'k', 'start')
+    + box(20, 128, 96, 40, 'right side', 'red') + arr(116, 148, 138, 148) + box(140, 128, 90, 40, 'lungs', 'blue') + arr(230, 148, 252, 148) + box(254, 128, 96, 40, 'left side', 'red') + arr(350, 148, 372, 148) + box(374, 128, 90, 40, 'body', 'b')
+    + `<g class="l"><path class="open" d="M419 168 V190 H68"/></g>` + arr(68, 190, 68, 170) + txt(480, 144, 'Mammal: double', 'h', 'start') + txt(480, 164, 'twice per circuit', 'k', 'start'),
+    'A fish heart pumping blood to the gills then the body, and a mammal heart pumping to the lungs and back before the body')},
+
+  'B13.2': {title: 'Glands and their hormones', caption: 'A hormone is a chemical made by a gland and carried by the blood to target organs, where it changes their activity. Adrenaline prepares the body for action: it increases heart rate, breathing rate and pupil size.', svg: svg(215,
+    txt(170, 20, 'gland', 'k') + txt(420, 20, 'hormone', 'k')
+    + [['Adrenal glands', 'adrenaline'], ['Pancreas', 'insulin'], ['Testes', 'testosterone'], ['Ovaries', 'oestrogen']].map(([g, h], i) => { const y = 30 + i * 42; return box(70, y, 200, 34, g, 'a') + arr(272, y + 17, 318, y + 17) + box(320, y, 200, 34, h, 'hl'); }).join('')
+    + txt(320, 206, 'Hormones travel in the blood to their target organs.', 'k'),
+    'Four glands with the hormone each one makes')},
+
+  'B13.3': {title: 'Controlling blood glucose (Extended)', caption: 'Homeostasis keeps the internal environment constant by negative feedback. If blood glucose rises above the set point, the pancreas releases insulin and the liver stores glucose as glycogen. If it falls, the pancreas releases glucagon and the liver turns glycogen back into glucose.', svg: svg(225,
+    box(14, 88, 120, 48, 'set point', 'hl')
+    + box(170, 12, 140, 48, 'glucose too high', 'c') + arr(310, 36, 328, 36) + box(330, 12, 140, 48, 'insulin', 'a', 'from the pancreas') + arr(470, 36, 488, 36) + box(490, 12, 140, 48, 'liver', 'a', 'glucose → glycogen')
+    + box(170, 164, 140, 48, 'glucose too low', 'c') + arr(310, 188, 328, 188) + box(330, 164, 140, 48, 'glucagon', 'a', 'from the pancreas') + arr(470, 188, 488, 188) + box(490, 164, 140, 48, 'liver', 'a', 'glycogen → glucose')
+    + arr(110, 86, 168, 48) + arr(110, 138, 168, 176)
+    + `<g class="l"><path class="open" d="M560 62 Q420 100 152 104"/><path class="open" d="M560 162 Q420 124 152 120"/></g>` + arr(156, 104, 137, 105) + arr(156, 120, 137, 119)
+    + txt(390, 116, 'back to the set point', 'k'),
+    'Negative feedback loops for high and low blood glucose using insulin and glucagon')},
+
+  'B14.1': {title: 'Antibiotics: bacteria yes, viruses no', caption: 'Antibiotics kill bacteria but do not affect viruses, so they do not treat colds or flu. Some bacteria are resistant to antibiotics, which makes the antibiotics less effective.', svg: svg(195, (() => {
+    let g = `<g class="b"><rect x="20" y="14" width="290" height="130" rx="14"/><rect x="330" y="14" width="290" height="130" rx="14"/></g>`;
+    g += [[60, 40], [170, 60], [90, 96], [210, 104]].map(([x, y]) => `<g class="cell"><rect x="${x}" y="${y}" width="64" height="26" rx="13"/></g><g class="xx"><line x1="${x + 20}" y1="${y + 3}" x2="${x + 44}" y2="${y + 23}"/><line x1="${x + 44}" y1="${y + 3}" x2="${x + 20}" y2="${y + 23}"/></g>`).join('');
+    g += [[400, 52], [500, 44], [450, 100], [560, 104]].map(([x, y]) => { let s = `<circle class="vir" cx="${x}" cy="${y}" r="14"/>`; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; s += `<line class="spike" x1="${(x + 14 * Math.cos(a)).toFixed(1)}" y1="${(y + 14 * Math.sin(a)).toFixed(1)}" x2="${(x + 21 * Math.cos(a)).toFixed(1)}" y2="${(y + 21 * Math.sin(a)).toFixed(1)}"/>`; } return s; }).join('');
+    return g + txt(165, 170, 'Bacteria: killed by antibiotics', 'h') + txt(475, 170, 'Viruses: not affected', 'h') + txt(320, 190, 'Use antibiotics only when needed: some bacteria are resistant.', 's');
+  })(), 'Bacteria crossed out by antibiotics beside viruses that are unaffected')},
+
+  'B15.1': {title: 'Asexual reproduction', caption: 'Asexual reproduction needs only one parent and produces offspring that are genetically identical to the parent and to each other. Examples include bacteria dividing, potato tubers and strawberry runners.', svg: svg(185,
+    `<circle cx="110" cy="85" r="44" fill="#8fc79e" stroke="#3d7d32" stroke-width="2"/>` + txt(110, 90, 'parent', 'h')
+    + [35, 85, 135].map(y => arr(158, 85, 386, y) + `<circle cx="410" cy="${y}" r="22" fill="#8fc79e" stroke="#3d7d32" stroke-width="2"/>`).join('')
+    + txt(450, 80, 'offspring are', 'k', 'start') + txt(450, 98, 'genetically identical', 'h', 'start') + txt(320, 176, 'One parent, no gametes, no fertilisation.', 'k'),
+    'One parent producing three identical offspring')},
+
+  'B15.2': {title: 'Sexual reproduction', caption: 'In sexual reproduction the nuclei of two gametes fuse (fertilisation) to form a zygote. Offspring get genes from both parents, so they are genetically different from each other. Extended: gametes are haploid and the zygote is diploid.', svg: svg(210,
+    `<circle cx="60" cy="50" r="30" fill="#9db7ea" stroke="#4a6fd1" stroke-width="2"/><circle cx="60" cy="150" r="30" fill="#f3b6c8" stroke="#d0679a" stroke-width="2"/>`
+    + arr(92, 50, 166, 70) + arr(92, 150, 166, 130) + `<circle cx="182" cy="74" r="12" fill="#9db7ea" stroke="#4a6fd1" stroke-width="2"/><circle cx="182" cy="126" r="12" fill="#f3b6c8" stroke="#d0679a" stroke-width="2"/>`
+    + arr(196, 80, 290, 96) + arr(196, 120, 290, 104) + `<circle cx="314" cy="100" r="24" fill="#c9b6e6" stroke="#7a5bb0" stroke-width="2"/>`
+    + [[40, '#b4c6ee'], [100, '#d7b7dd'], [160, '#eebccb']].map(([y, c]) => arr(340, 100, 486, y) + `<circle cx="508" cy="${y}" r="20" fill="${c}" stroke="#7a5bb0" stroke-width="1.5"/>`).join('')
+    + txt(60, 104, 'parents', 'k') + txt(182, 46, 'gametes', 'k') + txt(314, 144, 'zygote', 'k') + txt(560, 104, 'all', 'k', 'start') + txt(560, 120, 'different', 'k', 'start') + txt(250, 200, 'fertilisation: the nuclei of two gametes fuse', 'k'),
+    'Two parents make gametes that fuse into a zygote, giving offspring that differ')},
+
+  'C4.2': {title: 'A hydrogen–oxygen fuel cell', caption: 'A fuel cell uses hydrogen and oxygen to produce electricity. Water is the only chemical product, so there is no carbon dioxide from the vehicle itself. Extended: compare this with petrol engines, including how the hydrogen is made and stored.', svg: svg(200,
+    box(230, 40, 180, 110, 'fuel cell', 'a') + arr(80, 70, 228, 70) + txt(70, 74, 'hydrogen', 'h', 'end') + arr(80, 120, 228, 120) + txt(70, 124, 'oxygen', 'h', 'end')
+    + arr(412, 80, 540, 80, 'l big') + txt(476, 70, 'electricity', 'h') + arr(320, 152, 320, 180) + txt(334, 176, 'water (the only product)', 'k', 'start'),
+    'Hydrogen and oxygen going into a fuel cell, with electricity and water coming out')},
+
+  'C6.1': {title: 'Physical or chemical change?', caption: 'In a physical change no new substance is made and the change is usually easy to reverse, such as melting or dissolving. In a chemical change a new substance is made, there is usually an energy change, and it is hard to reverse, such as burning or rusting.', svg: svg(200,
+    box(20, 14, 290, 40, 'Physical change', 'a') + box(330, 14, 290, 40, 'Chemical change', 'hl')
+    + ['no new substance', 'usually easy to reverse', 'e.g. melting, boiling, dissolving'].map((s, i) => txt(40, 84 + i * 30, '• ' + s, 'k', 'start')).join('')
+    + ['a new substance is made', 'usually an energy change', 'hard to reverse', 'e.g. burning, rusting, neutralising'].map((s, i) => txt(350, 84 + i * 30, '• ' + s, 'k', 'start')).join(''),
+    'Two columns comparing physical and chemical changes')},
+
+  'C7.2': {title: 'Acidic, basic and amphoteric oxides', caption: 'Non-metal oxides such as carbon dioxide and sulfur dioxide are acidic: they react with bases. Metal oxides such as copper(II) oxide and calcium oxide are basic: they react with acids. Extended: aluminium oxide and zinc oxide are amphoteric, reacting with both.', svg: svg(175,
+    [[20, 'Acidic oxides', 'non-metals', 'CO₂, SO₂', 'react with bases', 'a'], [230, 'Basic oxides', 'metals', 'CuO, CaO', 'react with acids', 'blue'], [440, 'Amphoteric (Ext.)', 'Al₂O₃, ZnO', '', 'react with both', 'c']]
+      .map(([x, h, a, b, c, cls]) => `<g class="${cls}"><rect x="${x}" y="14" width="180" height="140" rx="14"/></g>` + txt(x + 90, 44, h, 'h') + txt(x + 90, 72, a, 'k') + (b ? txt(x + 90, 102, b, 'm') : '') + txt(x + 90, 134, c, 'k')).join(''),
+    'Three boxes: acidic oxides of non-metals, basic oxides of metals and amphoteric oxides')},
+
+  'C8.4': {title: 'Transition elements', caption: 'The transition elements are metals with high densities and high melting points. They form coloured compounds, and they and their compounds often act as catalysts.', svg: svg(175,
+    box(20, 14, 290, 64, 'High density', 'a', 'heavy for their size') + box(330, 14, 290, 64, 'High melting point', 'a', 'solid at room temperature')
+    + box(20, 96, 290, 64, 'Coloured compounds', 'a', ' ') + box(330, 96, 290, 64, 'Catalysts', 'a', 'speed up reactions')
+    + ['#3b7dd8', '#6fa35a', '#b5482a', '#e8a33d'].map((c, i) => `<rect x="${110 + i * 30}" y="${136}" width="22" height="16" rx="4" fill="${c}"/>`).join(''),
+    'Four properties of transition elements, with colour chips for their coloured compounds')},
+
+  'C12.2': {title: 'Doing a titration', caption: 'Use a volumetric pipette to put an exact volume of alkali (such as 25.0 cm³) into a conical flask and add a few drops of indicator. Add acid from the burette, swirling, until the indicator just changes colour: the end-point. Read the burette to the nearest 0.05 cm³ and repeat until results are concordant.', svg: svg(275,
+    `<g class="glass"><rect x="300" y="14" width="22" height="160"/></g>` + [40, 70, 100, 130, 160].map(y => `<line class="dash" x1="300" y1="${y}" x2="310" y2="${y}"/>`).join('') + `<g class="c"><rect x="295" y="174" width="32" height="9" rx="3"/></g><g class="l"><line x1="311" y1="183" x2="311" y2="196"/></g>`
+    + `<path class="glass2" d="M296 200 V215 L250 260 H372 L326 215 V200 Z"/><path class="ind" d="M265 245 H357 L372 260 H250 Z"/>`
+    + `<g class="l"><line x1="70" y1="20" x2="70" y2="96"/><line x1="70" y1="140" x2="70" y2="210"/></g><ellipse class="bulb" cx="70" cy="118" rx="15" ry="22"/>`
+    + txt(345, 40, 'burette', 'h', 'start') + txt(345, 60, 'add acid until the end-point', 'k', 'start') + txt(345, 78, 'read to the nearest 0.05 cm³', 'k', 'start')
+    + txt(390, 230, 'conical flask', 'h', 'start') + txt(390, 250, 'alkali + a few drops of indicator', 'k', 'start')
+    + txt(70, 236, 'volumetric pipette', 'h') + txt(70, 256, 'exactly 25.0 cm³', 'k'),
+    'A burette above a conical flask, and a volumetric pipette')},
+
+  'P6.2': {title: 'Light from the Sun', caption: 'The Sun is the closest star to the Earth. Light travels at 3.0 × 10⁸ m/s, so it takes about 500 s (8 minutes) to cover the 1.5 × 10¹¹ m to Earth. A light-year is the distance light travels in one year: a unit for the huge distances between stars.', svg: svg(175,
+    `<circle class="sun" cx="58" cy="76" r="44"/>` + txt(58, 81, 'Sun', 'h') + `<circle class="earth" cx="580" cy="76" r="12"/>` + txt(580, 110, 'Earth', 'h')
+    + arr(110, 76, 562, 76, 'l big') + txt(336, 64, 'about 8 minutes', 'h')
+    + txt(320, 142, 'time = distance ÷ speed = 1.5 × 10¹¹ m ÷ 3.0 × 10⁸ m/s = 500 s', 'k') + txt(320, 166, 'A light-year is the distance light travels in one year.', 'k'),
+    'Light travelling from the Sun to the Earth in about 8 minutes')},
 };
 
 export function diagramFor(subId) {

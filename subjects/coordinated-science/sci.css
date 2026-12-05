@@ -355,3 +355,6 @@
 .dg line.rung { stroke: #c9d3c4; stroke-width: 2; } .dg path.strand { fill: none; stroke: var(--s, #2f8f4e); stroke-width: 3; }
 .dg circle.carb { fill: #4b5563; } .dg polyline.layer { fill: none; stroke: #8b998f; stroke-width: 2; }
 .dg circle.pghost { fill: none; stroke: #9aa79f; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.dg circle.vir { fill: #f3d0d6; stroke: #c43d30; stroke-width: 2; } .dg line.spike { stroke: #c43d30; stroke-width: 2; stroke-linecap: round; }
+.dg path.glass2 { fill: #e3f1fa; stroke: #7ea3c9; stroke-width: 2; } .dg path.ind { fill: #f3b6c8; } .dg ellipse.bulb { fill: #e3f1fa; stroke: #8b998f; stroke-width: 2; }
+.dg circle.earth { fill: #5aa8e0; stroke: #2f6fa5; stroke-width: 2; }
