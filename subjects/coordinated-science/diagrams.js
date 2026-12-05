@@ -549,6 +549,95 @@ export const DIAGRAMS = {
     + txt(130, 66, 'live', 'k', 'start') + txt(130, 102, 'neutral', 'k', 'start') + txt(130, 138, 'earth', 'k', 'start')
     + txt(320, 196, 'Fault: live touches the case → big current to earth → fuse melts.', 'k'),
     'A plug wired to an appliance with the fuse in the live wire and the earth wire on the metal case')},
+  /* ---------------- batch 4 ---------------- */
+  'B7.1': {title: 'A balanced diet', caption: 'A balanced diet has all the nutrients in the right amounts. Lack of vitamin C causes scurvy; lack of vitamin D (or calcium) causes rickets.', svg: svg(232,
+    [['Carbohydrates', 'energy'], ['Fats and oils', 'energy store, insulation'], ['Proteins', 'growth and repair'], ['Vitamin C', 'prevents scurvy'], ['Vitamin D', 'strong bones; prevents rickets'], ['Calcium', 'bones and teeth'], ['Iron', 'haemoglobin in red cells'], ['Fibre', 'keeps food moving in the gut'], ['Water', 'solvent; transport']]
+      .map(([a, b], i) => box(15 + (i % 3) * 206, 14 + Math.floor(i / 3) * 72, 196, 62, a, 'a', b)).join(''),
+    'Nine nutrients with what each does in the body')},
+
+  'B8.2': {title: 'A root hair cell', caption: 'Root hair cells have a long, thin extension that gives a large surface area for taking up water and mineral ions. Water then passes through the root cortex cells to the xylem, up the stem and into the mesophyll cells of the leaf.', svg: svg(215,
+    [[250, 100, 18], [360, 94, 20], [470, 100, 18], [555, 150, 20], [260, 192, 17], [380, 194, 19], [500, 192, 17]].map(([x, y, r]) => `<circle class="soil" cx="${x}" cy="${y}" r="${r}"/>`).join('')
+    + arr(305, 40, 305, 132) + arr(425, 40, 425, 132) + txt(365, 26, 'water and mineral ions enter here', 'k')
+    + `<g class="cell"><rect x="40" y="112" width="190" height="76" rx="12"/><rect x="200" y="138" width="330" height="24" rx="12"/></g>` + dot(110, 150, 16, 'nucl')
+    + txt(380, 154, 'long, thin root hair: large surface area', 'k') + txt(135, 206, 'root hair cell', 'h'),
+    'A root hair cell with its long extension between soil particles')},
+
+  'B15.3': {title: 'Parts of an insect-pollinated flower', caption: 'Stamens (anther and filament) make pollen; the carpel (stigma, style and ovary) receives it. Large, brightly coloured petals attract insects; sepals protect the bud. Pollination is the transfer of pollen from an anther to a stigma; ovules in the ovary become seeds.', svg: svg(260,
+    `<path class="petal" d="M300 205 Q200 195 168 105 Q240 118 306 190 Z"/><path class="petal" d="M340 205 Q440 195 472 105 Q400 118 334 190 Z"/>`
+    + `<path class="sepal" d="M302 214 Q262 226 236 206 Q270 204 304 206 Z"/><path class="sepal" d="M338 214 Q378 226 404 206 Q370 204 336 206 Z"/>`
+    + `<g class="l"><line x1="320" y1="218" x2="320" y2="256"/><line x1="292" y1="200" x2="262" y2="104"/><line x1="348" y1="200" x2="378" y2="104"/><line x1="320" y1="176" x2="320" y2="92"/></g>`
+    + `<ellipse class="anther" cx="260" cy="98" rx="14" ry="8"/><ellipse class="anther" cx="380" cy="98" rx="14" ry="8"/><ellipse class="stig" cx="320" cy="86" rx="16" ry="7"/><ellipse class="ovary" cx="320" cy="196" rx="28" ry="24"/>`
+    + [[310, 190], [330, 190], [320, 204]].map(([x, y]) => dot(x, y, 5, 'ovule')).join('')
+    + `<g class="l">${[[150, 66, 250, 96], [150, 150, 276, 156], [150, 128, 200, 128], [150, 216, 252, 212], [490, 72, 336, 86], [490, 128, 324, 128], [490, 186, 348, 192], [490, 230, 322, 206]].map(([a, b, c, d]) => `<line class="dash" x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`).join('')}</g>`
+    + txt(144, 70, 'anther', 'k', 'end') + txt(144, 154, 'filament', 'k', 'end') + txt(144, 132, 'petal', 'k', 'end') + txt(144, 220, 'sepal', 'k', 'end')
+    + txt(496, 76, 'stigma', 'k', 'start') + txt(496, 132, 'style', 'k', 'start') + txt(496, 190, 'ovary', 'k', 'start') + txt(496, 234, 'ovule', 'k', 'start'),
+    'A half-flower with petals, sepals, stamens and the carpel labelled')},
+
+  'B16.1': {title: 'Chromosomes, genes and DNA', caption: 'The nucleus contains chromosomes. Chromosomes are made of DNA, which carries genetic information. A gene is a length of DNA that codes for a protein; different versions of a gene are called alleles.', svg: svg(215, (() => {
+    let g = `<circle class="nucl" cx="90" cy="92" r="62"/>` + [[70, 70], [110, 80], [85, 115]].map(([x, y]) => `<g class="chr"><line x1="${x - 9}" y1="${y - 13}" x2="${x + 9}" y2="${y + 13}"/><line x1="${x + 9}" y1="${y - 13}" x2="${x - 9}" y2="${y + 13}"/></g>`).join('');
+    g += arr(158, 92, 216, 92) + `<g class="chr big"><line x1="255" y1="42" x2="305" y2="142"/><line x1="305" y1="42" x2="255" y2="142"/></g><rect class="gband" x="252" y="56" width="24" height="12" transform="rotate(63 264 62)"/>`;
+    g += arr(330, 62, 388, 82);
+    const s = (ph) => { let d = ''; for (let x = 390; x <= 620; x += 5) d += `${x === 390 ? 'M' : 'L'}${x} ${(92 + 24 * Math.sin((x - 390) / 80 * 2 * Math.PI + ph)).toFixed(1)}`; return d; };
+    for (let x = 395; x <= 615; x += 10) g += `<line class="rung" x1="${x}" y1="${(92 + 24 * Math.sin((x - 390) / 80 * 2 * Math.PI)).toFixed(1)}" x2="${x}" y2="${(92 + 24 * Math.sin((x - 390) / 80 * 2 * Math.PI + Math.PI)).toFixed(1)}"/>`;
+    g += `<path class="strand" d="${s(0)}"/><path class="strand" d="${s(Math.PI)}"/>`;
+    return g + txt(90, 178, 'nucleus', 'h') + txt(90, 198, 'contains chromosomes', 's') + txt(280, 178, 'chromosome', 'h') + txt(280, 198, 'a gene is one section', 's') + txt(505, 178, 'DNA', 'h') + txt(505, 198, 'carries the genetic code', 's');
+  })(), 'A nucleus with chromosomes, one chromosome with a gene marked, and a DNA double helix')},
+
+  'B17.1': {title: 'Continuous and discontinuous variation', caption: 'Continuous variation gives a range of values between two extremes, such as body length: plot it as a histogram. Discontinuous variation gives a few distinct groups with nothing in between, such as ABO blood groups: plot it as a bar chart with gaps.', svg: svg(225,
+    axes(60, 18, 240, 140, '', 'number') + [10, 30, 62, 92, 112, 92, 62, 30, 10].map((h, i) => `<g class="pyr"><rect x="${66 + i * 25}" y="${158 - h}" width="25" height="${h}"/></g>`).join('') + txt(180, 178, 'body length', 'k')
+    + axes(380, 18, 240, 140, '', 'number') + [['A', 82], ['B', 32], ['AB', 16], ['O', 112]].map(([l, h], i) => `<g class="pyr"><rect x="${398 + i * 56}" y="${158 - h}" width="36" height="${h}"/></g>` + txt(416 + i * 56, 174, l, 'k')).join('')
+    + txt(180, 210, 'Continuous: a range', 'h') + txt(500, 210, 'Discontinuous: distinct groups', 'h'),
+    'A histogram of body length beside a bar chart of blood groups A, B, AB and O')},
+
+  'C2.6': {title: 'Diamond and graphite', caption: 'Both are giant covalent structures of carbon. In diamond each carbon atom is bonded to four others, so it is very hard: used in cutting tools. In graphite each carbon is bonded to three others in layers that slide over each other, and there are free electrons: used as a lubricant and for electrodes (Extended).', svg: svg(230, (() => {
+    let g = '<g class="l">';
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) { const x = 60 + i * 50, y = 34 + j * 42; if (i < 4) g += `<line x1="${x}" y1="${y}" x2="${x + 50}" y2="${y}"/>`; if (j < 3) g += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 42}"/>`; }
+    g += '</g>';
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) g += dot(60 + i * 50, 34 + j * 42, 9, 'carb');
+    [44, 99, 154].forEach(y => { const pts = [...Array(13).keys()].map(k => [360 + k * 20, y + (k % 2 ? 9 : -9)]); g += `<polyline class="layer" points="${pts.map(p => p.join(',')).join(' ')}"/>` + pts.map(([x, yy]) => dot(x, yy, 6, 'carb')).join(''); });
+    g += txt(480, 76, 'weak forces between layers', 's') + txt(480, 131, 'weak forces between layers', 's');
+    return g + txt(160, 200, 'Diamond: very hard', 'h') + txt(160, 220, 'each C bonded to 4 others', 's') + txt(480, 200, 'Graphite: layers slide', 'h') + txt(480, 220, 'each C bonded to 3; free electrons', 's');
+  })(), 'A diamond lattice where each carbon has four bonds beside layers of graphite')},
+
+  'C3.1': {title: 'Balancing an equation', caption: 'Atoms are not made or destroyed in a reaction, so a balanced equation has the same number of each type of atom on both sides. Change only the big numbers in front of formulas, never the small ones inside them.', svg: svg(225,
+    [60, 120].map(y => dot(58, y, 14, 'sp2') + dot(84, y, 14, 'sp2')).join('') + txt(140, 98, '+', 'big') + dot(180, 90, 18, 'sp1') + dot(212, 90, 18, 'sp1')
+    + arr(256, 90, 316, 90, 'l big')
+    + [60, 120].map(y => dot(400, y, 18, 'sp1') + dot(374, y + 14, 12, 'sp2') + dot(426, y + 14, 12, 'sp2')).join('')
+    + txt(320, 184, '2H₂  +  O₂  →  2H₂O', 'big') + txt(320, 212, 'Left: 4 H, 2 O.   Right: 4 H, 2 O.   Balanced.', 'k')
+    + dot(530, 66, 8, 'sp1') + txt(544, 70, 'oxygen', 'k', 'start') + dot(530, 90, 7, 'sp2') + txt(544, 94, 'hydrogen', 'k', 'start'),
+    'Two hydrogen molecules and one oxygen molecule make two water molecules')},
+
+  'C8.5': {title: 'The noble gases', caption: 'The noble gases (Group VIII) are unreactive, monatomic gases. Their atoms have a full outer shell of electrons, so they do not need to gain, lose or share electrons.', svg: svg(205,
+    atom(100, 95, [2], 'He') + atom(290, 95, [2, 8], 'Ne') + atom(505, 95, [2, 8, 8], 'Ar')
+    + txt(100, 192, 'helium 2', 'h') + txt(290, 192, 'neon 2,8', 'h') + txt(505, 192, 'argon 2,8,8', 'h'),
+    'Electron shells of helium, neon and argon, each with a full outer shell')},
+
+  'C11.2': {title: 'Naming organic compounds', caption: 'The start of the name gives the number of carbon atoms in the chain; the ending gives the type of compound: -ane for alkanes, -ene for alkenes and -ol for alcohols. Core needs methane, ethane, ethene and ethanol; Extended goes up to four carbons.', svg: svg(210,
+    [['meth-', '1 carbon'], ['eth-', '2 carbons'], ['prop-', '3 carbons (Ext.)'], ['but-', '4 carbons (Ext.)']].map(([a, b], i) => box(30, 10 + i * 44, 210, 38, '', 'a') + txt(48, 34 + i * 44, a, 'h', 'start') + txt(222, 34 + i * 44, b, 'k', 'end')).join('')
+    + txt(285, 98, '+', 'big')
+    + [['-ane', 'alkane: single bonds only'], ['-ene', 'alkene: a C=C double bond'], ['-ol', 'alcohol: an –OH group']].map(([a, b], i) => box(330, 14 + i * 56, 290, 46, '', 'hl') + txt(348, 42 + i * 56, a, 'h', 'start') + txt(604, 42 + i * 56, b, 'k', 'end')).join('')
+    + txt(320, 200, 'eth- + -ene = ethene, C₂H₄', 'h'),
+    'Name stems for one to four carbons and the endings -ane, -ene and -ol')},
+
+  'P1.1': {title: 'Timing a pendulum', caption: 'To time something short, time many of them and divide. Time 10 complete oscillations (there and back), then divide by 10 to get the period. This reduces the effect of your reaction time.', svg: svg(225,
+    `<g class="l"><line x1="140" y1="20" x2="260" y2="20"/><line x1="200" y1="20" x2="252" y2="168"/></g><line class="dash" x1="200" y1="20" x2="200" y2="196"/><line class="dash" x1="200" y1="20" x2="148" y2="168"/>`
+    + `<path class="curve2" d="M148 172 Q200 200 252 172"/>` + dot(252, 168, 14) + `<circle cx="148" cy="168" r="14" class="pghost"/>`
+    + txt(360, 60, 'Time 10 oscillations: 16.0 s', 'h', 'start') + txt(360, 92, 'period = 16.0 ÷ 10 = 1.6 s', 'm', 'start')
+    + txt(360, 132, 'One oscillation is there and back again.', 'k', 'start') + txt(360, 156, 'Timing many cuts the reaction-time error.', 'k', 'start'),
+    'A swinging pendulum and the working for its period')},
+
+  'P2.1': {title: 'Changes of state', caption: 'Melting and boiling (or evaporation) need energy to be transferred to the substance; freezing and condensation transfer energy away. The particles themselves do not change, only their arrangement, separation and motion.', svg: svg(200,
+    box(30, 70, 150, 64, 'Solid', 'a', 'fixed shape') + box(245, 70, 150, 64, 'Liquid', 'a', 'flows, fixed volume') + box(460, 70, 150, 64, 'Gas', 'a', 'fills its container')
+    + arr(182, 86, 243, 86) + arr(243, 120, 182, 120) + arr(397, 86, 458, 86) + arr(458, 120, 397, 120)
+    + txt(212, 60, 'melting', 'k') + txt(212, 152, 'freezing', 'k') + txt(427, 60, 'boiling / evaporation', 'k') + txt(427, 152, 'condensation', 'k')
+    + txt(320, 186, 'Heating gives the particles more kinetic energy.', 'k'),
+    'Solid, liquid and gas with melting, freezing, boiling and condensation between them')},
+
+  'P2.2': {title: 'Heating ice to steam', caption: 'Water melts at 0 °C and boils at 100 °C at standard atmospheric pressure. While it melts or boils the temperature stays the same: the energy is used to separate the particles, not to raise the temperature.', svg: svg(230,
+    axes(70, 20, 530, 170, 'time (heating)', 'temperature') + `<path class="curve" d="M72 178 L160 150 L250 150 L400 60 L530 60 L590 30"/>`
+    + `<line class="dash" x1="70" y1="150" x2="160" y2="150"/><line class="dash" x1="70" y1="60" x2="400" y2="60"/>` + txt(62, 154, '0 °C', 'k', 'end') + txt(62, 64, '100 °C', 'k', 'end')
+    + txt(205, 140, 'melting', 'k') + txt(465, 50, 'boiling', 'k') + txt(112, 182, 'solid', 's') + txt(340, 125, 'liquid', 's') + txt(575, 64, 'gas', 's'),
+    'A heating curve for water with flat sections at 0 °C and 100 °C')},
 };
 
 export function diagramFor(subId) {

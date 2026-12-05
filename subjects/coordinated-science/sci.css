@@ -347,3 +347,11 @@
 .dg rect.nh4 { fill: #fff; stroke: #9aa79f; stroke-width: 1.5; }
 .dg path.water { fill: #dcebf8; } .dg rect.oil { fill: #f2d27a; } .dg rect.bung { fill: #c9a27a; }
 .dg line.nail { stroke: #7d8790; stroke-width: 5; stroke-linecap: round; } .dg line.nail.rust { stroke: #b5482a; }
+.dg circle.soil { fill: #d9c3a5; stroke: #a88a63; stroke-width: 1.2; }
+.dg path.petal { fill: #f7c6d9; stroke: #d0679a; stroke-width: 1.5; } .dg path.sepal { fill: #9fd3a8; stroke: #3d7d32; stroke-width: 1.2; }
+.dg ellipse.anther { fill: #f2b33d; stroke: #b07a12; } .dg ellipse.stig { fill: #c58fc4; stroke: #8a4f89; } .dg ellipse.ovary { fill: #f4e2b0; stroke: #c9a227; stroke-width: 1.5; } .dg circle.ovule { fill: #8fc79e; }
+.dg .chr line { stroke: #7a5bb0; stroke-width: 5; stroke-linecap: round; } .dg .chr.big line { stroke-width: 16; }
+.dg rect.gband { fill: #f6c638; }
+.dg line.rung { stroke: #c9d3c4; stroke-width: 2; } .dg path.strand { fill: none; stroke: var(--s, #2f8f4e); stroke-width: 3; }
+.dg circle.carb { fill: #4b5563; } .dg polyline.layer { fill: none; stroke: #8b998f; stroke-width: 2; }
+.dg circle.pghost { fill: none; stroke: #9aa79f; stroke-width: 1.5; stroke-dasharray: 4 4; }
