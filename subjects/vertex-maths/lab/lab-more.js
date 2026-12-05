@@ -16,11 +16,15 @@
     dicesum: {title: 'Sums of dice', tone: 'pink', symbol: '⚄'},
     bases: {title: 'Place value in any base', tone: 'sky', symbol: '₂'},
     complexpow: {title: 'Powers of a complex number', tone: 'lilac', symbol: 'zⁿ'},
-    tilings: {title: 'Tiling a strip: Fibonacci', tone: 'peach', symbol: '▭'}
+    tilings: {title: 'Tiling a strip: Fibonacci', tone: 'peach', symbol: '▭'},
+    parabola: {title: 'Completing the square', tone: 'mint', symbol: '∪'},
+    unitcircle: {title: 'Sine and cosine on the unit circle', tone: 'sky', symbol: 'θ'},
+    takeaway: {title: 'Winning and losing positions', tone: 'pink', symbol: '♟'},
+    lattice: {title: 'Whole-number solutions of ax + by = c', tone: 'lilac', symbol: '⌗'}
   });
-  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings']});
-  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings');
-  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion'});
+  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice']});
+  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice');
+  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion', parabola: 'al-quadratics', unitcircle: 'ge-trig', takeaway: 'co-games', lattice: 'nt-diophantine'});
 
   VISUALS.timescircle = {
     title: 'Times tables on a circle',
@@ -316,6 +320,125 @@
           x += len * cell;
         }
       });
+    }
+  };
+
+  const signed = v => (v < 0 ? `− ${-v}` : `+ ${v}`);
+  VISUALS.parabola = {
+    title: 'Completing the square',
+    instruction: 'y = a(x − p)² + q has its vertex at (p, q). Move a, p and q: the sign of a decides the shape, and q against the shape decides how many times it crosses the x-axis.',
+    controls: [slider('a', 'a', -3, 3, 1, 0.5), slider('p', 'p', -5, 5, 1), slider('q', 'q', -8, 8, -4)],
+    read({a, p, q}) {
+      a = Number(a);
+      if (!a) return {a: 0, roots: q === 0 ? [] : [], stats: [['Expanded', `${q}`], ['Vertex', 'none'], ['Discriminant', 'none']],
+        note: `With a = 0 there is no x² term: y = ${q} is a horizontal line, not a parabola. Move a away from 0.`};
+      const b = -2 * a * p, c = a * p * p + q, disc = b * b - 4 * a * c;
+      const roots = disc < 0 ? [] : disc === 0 ? [p] : [p - Math.sqrt(-q / a), p + Math.sqrt(-q / a)];
+      const fmt = v => (Number.isInteger(v) ? String(v) : v.toFixed(2));
+      return {
+        a, roots,
+        stats: [['Expanded', `${fmt(a)}x² ${b < 0 ? '−' : '+'} ${fmt(Math.abs(b))}x ${c < 0 ? '−' : '+'} ${fmt(Math.abs(c))}`], ['Vertex', `(${p}, ${q})`], ['Discriminant', fmt(disc)]],
+        note: `Expanding gives b² − 4ac = −4aq = ${fmt(disc)}. ${disc > 0 ? `Positive: two roots, x = ${roots.map(fmt).join(' and ')}, symmetric about x = ${p}.` : disc === 0 ? `Zero: the vertex sits on the axis, one repeated root x = ${p}.` : `Negative: the parabola never reaches the axis, so there are no real roots.`} ${a > 0 ? `a > 0, so the least value of y is ${q}.` : `a < 0, so the greatest value of y is ${q}.`}`
+      };
+    },
+    paint({ctx, width, height}, {p, q}, {a, roots}) {
+      const sx = width / 22, sy = height / 22, X = x => width / 2 + x * sx, Y = y => height / 2 - y * sy;
+      ctx.strokeStyle = grid; ctx.lineWidth = 1;
+      for (let k = -10; k <= 10; k++) { ctx.beginPath(); ctx.moveTo(X(k), 0); ctx.lineTo(X(k), height); ctx.moveTo(0, Y(k)); ctx.lineTo(width, Y(k)); ctx.stroke(); }
+      ctx.strokeStyle = mutedInk; ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(width, Y(0)); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), height); ctx.stroke();
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = blue; ctx.beginPath(); ctx.moveTo(X(p), 0); ctx.lineTo(X(p), height); ctx.stroke(); ctx.setLineDash([]);
+      ctx.strokeStyle = darkBlue; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 220; i++) { const x = -11 + i * 0.1, y = a * (x - p) ** 2 + q; i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); }
+      ctx.stroke();
+      ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(p), Y(q), 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = green; for (const r of roots) { ctx.beginPath(); ctx.arc(X(r), Y(0), 5, 0, 2 * Math.PI); ctx.fill(); }
+    }
+  };
+
+  VISUALS.unitcircle = {
+    title: 'Sine and cosine on the unit circle',
+    instruction: 'Turn a radius of length 1 through θ. Its end point is (cos θ, sin θ), so cos² θ + sin² θ = 1 for every angle.',
+    controls: [slider('deg', 'Angle θ (degrees)', 0, 360, 30, 5)],
+    read({deg}) {
+      const t = deg * Math.PI / 180, c = Math.cos(t), sn = Math.sin(t);
+      const EXACT = {0: ['1', '0'], 30: ['√3/2', '1/2'], 45: ['√2/2', '√2/2'], 60: ['1/2', '√3/2'], 90: ['0', '1']};
+      const ref = deg % 180 === 0 ? 0 : deg % 90 === 0 ? 90 : [deg % 180, 180 - (deg % 180)].find(r => r <= 90);
+      const ex = EXACT[ref];
+      const sign = v => (v < -1e-9 ? '−' : '');
+      return {
+        c, sn,
+        stats: [['cos θ', ex ? `${sign(c)}${ex[0]}` : c.toFixed(3)], ['sin θ', ex ? `${sign(sn)}${ex[1]}` : sn.toFixed(3)], ['tan θ', Math.abs(c) < 1e-9 ? 'undefined' : (sn / c).toFixed(3)]],
+        note: `θ = ${deg}° ${deg % 90 === 0 ? 'lies on an axis' : `is in quadrant ${Math.floor(deg / 90) + 1}`}: cos θ is ${c > 1e-9 ? 'positive' : c < -1e-9 ? 'negative' : 'zero'} and sin θ is ${sn > 1e-9 ? 'positive' : sn < -1e-9 ? 'negative' : 'zero'}. The reference angle is ${ref}°: the same sizes, with signs from the quadrant.`
+      };
+    },
+    paint({ctx, width, height}, {deg}, {c, sn}) {
+      const r = Math.min(width, height) / 2 - 24, cx = width / 2, cy = height / 2, px = cx + r * c, py = cy - r * sn;
+      ctx.strokeStyle = grid; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(cx - r - 14, cy); ctx.lineTo(cx + r + 14, cy); ctx.moveTo(cx, cy - r - 14); ctx.lineTo(cx, cy + r + 14); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = peach; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, -deg * Math.PI / 180, true); ctx.stroke();
+      ctx.strokeStyle = darkBlue; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
+      ctx.strokeStyle = red; ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+      ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(px, py, 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.font = '700 12px system-ui, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = darkBlue; ctx.fillText('cos θ', (cx + px) / 2, cy + (sn >= 0 ? 16 : -8));
+      ctx.fillStyle = red; ctx.fillText('sin θ', px + (c >= 0 ? 24 : -24), (cy + py) / 2);
+      ctx.textAlign = 'start';
+    }
+  };
+
+  VISUALS.takeaway = {
+    title: 'Winning and losing positions',
+    instruction: 'A pile of counters; players take turns to remove between 1 and k. Whoever takes the last counter wins. Red piles are losing for the player to move: every move from them reaches a green pile, and from every green pile some move reaches red.',
+    controls: [slider('k', 'Most you may take (k)', 1, 6, 3), slider('pile', 'Starting pile', 1, 40, 20)],
+    read({k, pile}) {
+      const lose = n => n % (k + 1) === 0;
+      const move = pile % (k + 1);
+      return {
+        lose,
+        stats: [['Losing piles', `multiples of ${k + 1}`], [`Pile of ${pile}`, lose(pile) ? 'losing' : 'winning'], ['Winning move', move ? `take ${move}` : 'none']],
+        note: lose(pile) ? `${pile} is a multiple of ${k + 1}, so whatever you take (1 to ${k}), your opponent takes the rest of ${k + 1} and keeps you on multiples of ${k + 1}.` : `Take ${move} to leave ${pile - move}, a multiple of ${k + 1}. Then answer each move of x with ${k + 1} − x, and you take the last counter.`
+      };
+    },
+    paint({ctx, width, height}, {pile}, {lose}) {
+      const cols = 14, rows = Math.ceil(41 / cols), w = Math.min(40, (width - 24) / cols), x0 = (width - cols * w) / 2, y0 = (height - rows * (w + 6)) / 2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 13px system-ui, sans-serif';
+      for (let n = 0; n <= 40; n++) {
+        const x = x0 + (n % cols) * w, y = y0 + Math.floor(n / cols) * (w + 6);
+        ctx.fillStyle = lose(n) ? red : lime; ctx.globalAlpha = n === pile ? 1 : 0.55;
+        ctx.fillRect(x + 2, y, w - 4, w); ctx.globalAlpha = 1;
+        if (n === pile) { ctx.strokeStyle = ink; ctx.lineWidth = 3; ctx.strokeRect(x + 2, y, w - 4, w); }
+        ctx.fillStyle = lose(n) ? '#fff' : ink; ctx.fillText(String(n), x + w / 2, y + w / 2);
+      }
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+  };
+
+  VISUALS.lattice = {
+    title: 'Whole-number solutions of ax + by = c',
+    instruction: 'Draw the line ax + by = c and mark the points on it with whole-number coordinates. They exist exactly when gcd(a, b) divides c, and then they are evenly spaced along the line.',
+    controls: [slider('a', 'a', 1, 12, 3), slider('b', 'b', 1, 12, 5), slider('c', 'c', 0, 60, 37)],
+    read({a, b, c}) {
+      const g = gcd(a, b), pts = [];
+      for (let x = 0; x * a <= c; x++) if ((c - a * x) % b === 0) pts.push([x, (c - a * x) / b]);
+      return {
+        pts,
+        stats: [['gcd(a, b)', g], [`Does ${g} divide ${c}?`, c % g === 0 ? 'yes' : 'no'], ['Solutions with x, y ≥ 0', pts.length]],
+        note: c % g ? `${g} divides ${a}x + ${b}y for all whole x and y, but not ${c}, so there are no whole-number solutions at all.` : pts.length ? `Non-negative solutions: ${pts.map(([x, y]) => `(${x}, ${y})`).join(', ')}. From one solution the next is (x + ${b / g}, y − ${a / g}): x steps by b/gcd and y by a/gcd.` : `gcd(a, b) divides c, so whole-number solutions exist, but here every one has x or y negative.`
+      };
+    },
+    paint({ctx, width, height}, {a, b, c}, {pts}) {
+      const xMax = Math.max(4, c / a), yMax = Math.max(4, c / b), pad = 26;
+      const s = Math.min((width - 2 * pad) / xMax, (height - 2 * pad) / yMax);
+      const X = x => pad + x * s, Y = y => height - pad - y * s;
+      ctx.fillStyle = grid;
+      for (let x = 0; x <= xMax; x++) for (let y = 0; y <= yMax; y++) if (s > 6) { ctx.beginPath(); ctx.arc(X(x), Y(y), 1.6, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.strokeStyle = mutedInk; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(xMax), Y(0)); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(0), Y(yMax)); ctx.stroke();
+      ctx.strokeStyle = darkBlue; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X(0), Y(c / b)); ctx.lineTo(X(c / a), Y(0)); ctx.stroke();
+      ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
+      for (const [x, y] of pts) { ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(x), Y(y), 5, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = ink; ctx.fillText(`(${x}, ${y})`, X(x) + 4, Y(y) - 10); }
+      ctx.textAlign = 'start';
     }
   };
 })();

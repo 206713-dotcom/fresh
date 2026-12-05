@@ -394,7 +394,8 @@ const LAB_FOR = {
   'al-sequences': ['sequences', 'tilings'], 'nt-modular': ['modular', 'timescircle'], 'ge-areas': ['circles', 'pick'], 'co-counting': ['counting'],
   'co-probability': ['probability', 'dicesum'], 'ge-coordinates': ['coordinates'], 'al-polynomials': ['polynomials'], 'al-inequalities': ['inequalities'],
   'pr-invariants': ['invariants'], 'pr-induction': ['proof'], 'co-combinations': ['pascalmod'], 'nt-digits': ['lastdigit'],
-  'nt-bases': ['bases'], 'al-complex': ['complexpow'], 'co-recursion': ['tilings']
+  'nt-bases': ['bases'], 'al-complex': ['complexpow'], 'co-recursion': ['tilings'], 'al-quadratics': ['parabola'], 'ge-trig': ['unitcircle'],
+  'co-games': ['takeaway'], 'nt-diophantine': ['lattice']
 };
 function labCard(id) {
   const keys = LAB_FOR[id];
