@@ -47,7 +47,7 @@ function contestSection(s) {
           h('div', null, h('strong', null, 'IMO prep'), h('p', {class: 'muted small'}, 'Learn to write a proof, then take on official papers.')),
           h('a', {class: 'btn btn-secondary btn-sm', href: '#/imo'}, icon('pen', 16), 'Open')),
         h('div', {class: 'feat-imo'},
-          h('div', null, h('strong', null, 'Speed drill'), h('p', {class: 'muted small'}, '60 seconds of squares, powers, primes and triples.')),
+          h('div', null, h('strong', null, 'Speed drill'), h('p', {class: 'muted small'}, '60 seconds of squares, powers, primes, remainders and more.')),
           h('a', {class: 'btn btn-secondary btn-sm', href: '#/drill'}, icon('bolt', 16), 'Play')),
         h('div', {class: 'feat-imo'},
           h('div', null, h('strong', null, 'Contest simulator'), h('p', {class: 'muted small'}, 'Timed AMC, UKMT and AIME-style papers, scored with real rules.')),
@@ -367,7 +367,7 @@ function whatsNew() {
   const items = [
     ['clock', 'Contest simulator', 'Timed AMC, AIME and UKMT-style papers, scored with the real rules.', '#/mock'],
     ['flame', 'Daily five', 'Five questions a day, the same for everyone at your level.', '#/mock'],
-    ['bolt', 'Speed drill', '60-second rounds of squares, powers, primes and triples.', '#/drill'],
+    ['bolt', 'Speed drill', '60-second rounds of squares, powers, primes, remainders and more.', '#/drill'],
     ['book', '12 new topics', 'Bases, logs, complex numbers, graphs, games, 3D, transformations, centres and more.', '#/topics'],
     ['medal', `${Math.floor(PROBLEMS.length / 10) * 10}+ contest problems`, 'Hand-written problems with hints, solutions and an IMO-style proof rubric.', '#/problems']
   ];
