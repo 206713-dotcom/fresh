@@ -4,18 +4,118 @@
    Save My Exams. Parts with a number or expression for an answer are checked as you type them; the rest you
    mark yourself against the mark scheme. Generated questions (el-practice.js) also run in the same card.
    A bank file is js/bank/<lesson>.js: EL.bank.add(lesson, [question]), and js/bank/index.js lists the counts.
+   Generated exam questions never run out: a template writes a fresh question in the same form from a seed, and the
+   question's id, <lesson>:x<template>.<seed>, is made the first time it is asked for, so it works everywhere a bank
+   question does (tests, sets, mistakes). Every lesson with a practice generator has three templates built from it
+   (x1 Easy, x2 Medium, x3 Hard); js/xq/<course>.js adds templates written as past-paper questions.
    question: { d: 1 | 2 | 3, c: 0 for non-calculator, q: stem, f: svg figure, p: [part] } or a single part inline.
    part: { q, m: marks, n: [numbers] | e: 'expression in x', sf, dp, ord, a: answer (TeX), ms: [mark-scheme lines] }. */
 (function () {
   const EL = window.EL, esc = EL.esc, chev = '<span class="chev" aria-hidden="true">›</span>';
   const B = (EL.bank = EL.bank || {});
-  B.idx = B.idx || {}; B.q = {}; B.by = {};
+  const X = (EL.xq = EL.xq || {});
+  X.T = X.T || {};
+  /* a generated question is made from its id the first time it is looked up */
+  B.idx = B.idx || {}; B.q = new Proxy({}, { get: (o, k) => { if (typeof k !== 'string' || k in o) return o[k]; const x = make(k); if (x) o[k] = x; return x || undefined; } }); B.by = {};
   const total = (x) => (x.p ? x.p.reduce((s, p) => s + (p.m || 1), 0) : x.m || 1);
   B.add = (id, list) => { B.by[id] = list.map((x, k) => { const qid = id + ':' + (k + 1); x.qid = qid; x.t = id; x.tm = total(x); B.q[qid] = x; return qid; }); };
   B.count = (id, d) => { const c = B.idx[id]; return c ? (d ? c[d - 1] || 0 : c.reduce((a, b) => a + b, 0)) : 0; };
   EL.script = (src) => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   const loading = {};
-  B.load = (ids) => Promise.all([].concat(ids).filter((id) => B.idx[id] && !B.by[id]).map((id) => loading[id] || (loading[id] = EL.script(`js/bank/${id}.js?v=${EL.V || 1}`).catch(() => { delete loading[id]; }))));
+  const bankLoad = (ids) => Promise.all([].concat(ids).filter((id) => B.idx[id] && !B.by[id]).map((id) => loading[id] || (loading[id] = EL.script(`js/bank/${id}.js?v=${EL.V || 1}`).catch(() => { delete loading[id]; }))));
+  B.load = (ids) => Promise.all([bankLoad(ids), X.load(ids)]);
+
+  /* ---------- generated exam questions ---------- */
+  /* the courses with templates written as past-paper questions, one file each, loaded with the first question */
+  X.files = ['am', 'ig', 'ma', 'fm'];
+  /* small helpers for writing templates */
+  const sgn = (v) => (v === 0 ? '' : v < 0 ? `- ${Math.abs(v)}` : `+ ${v}`);
+  const fr = (v) => { if (Number.isInteger(v)) return String(v); for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return EL.frac(n, d); } return String(EL.round(v, 4)); };
+  X.H = {
+    P: EL.poly, F: EL.frac, rd: EL.round, sig: EL.sig, gcd: EL.gcd, fr,
+    sg: sgn, sq: (v) => (v < 0 ? `(${v})` : String(v)),
+    /* a coefficient and symbol: tm(-1, 'x') → ' - x', tm(3, 'x', true) → '3x' */
+    tm: (v, s, first) => (v === 0 ? '' : (first ? (v < 0 ? '-' : '') : v < 0 ? ' - ' : ' + ') + (Math.abs(v) === 1 && s ? '' : fr(Math.abs(v))) + s),
+    /* (x - a)^2, or x^2 when a is 0 */
+    sqr: (v, a) => (a === 0 ? `${v}^2` : `(${v} ${sgn(-a)})^2`),
+    /* x - a as a factor, x when a is 0 */
+    lin: (v, a) => (a === 0 ? v : `${v} ${sgn(-a)}`),
+    th: (n) => n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'),
+    C: (n, k) => { if (k < 0 || k > n) return 0; let v = 1; for (let i = 1; i <= k; i++) v = (v * (n - k + i)) / i; return Math.round(v); },
+    fact: (n) => { let v = 1; for (let i = 2; i <= n; i++) v *= i; return v; },
+    /* written with a thin space between thousands */
+    big: (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,'),
+    /* in running text, outside TeX: a narrow no-break space between thousands */
+    bigT: (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f'),
+    /* 3 significant figures as written on a paper, keeping zeros: 10.0, 7.90, 1520 */
+    p3: (v) => (Math.abs(v) >= 100 ? String(EL.sig(v, 3)) : Number(v).toPrecision(3)),
+    /* 1 or 2 decimal places, keeping zeros: 25.0 */
+    f1: (v) => EL.round(v, 1).toFixed(1), f2: (v) => EL.round(v, 2).toFixed(2),
+    vec: (x, y) => { let s = ''; if (x) s += (x < 0 ? '-' : '') + (Math.abs(x) === 1 ? '' : fr(Math.abs(x))) + '\\mathbf i'; if (y) s += (s ? (y < 0 ? ' - ' : ' + ') : y < 0 ? '-' : '') + (Math.abs(y) === 1 ? '' : fr(Math.abs(y))) + '\\mathbf j'; return s || '\\mathbf 0'; }
+  };
+  const xLoading = {};
+  X.load = (ids) => Promise.all([...new Set([].concat(ids).map((id) => EL.byId[id] && EL.byId[id].b).filter((b) => b && X.files.includes(b)))]
+    .map((b) => xLoading[b] || (xLoading[b] = EL.script(`js/xq/${b}.js?v=${EL.V || 1}`).catch(() => { delete xLoading[b]; }))));
+  /* a template: { k: key, d: level, c: 0 when it belongs on a non-calculator paper, g: (r, H) => question } */
+  X.add = (id, list) => { X.T[id] = (X.T[id] || []).filter((t) => !list.some((u) => u.k === t.k)).concat(list); };
+  X.of = (id, d) => (X.T[id] || []).filter((t) => !d || t.d === d);
+  const XID = /^(.+):x([a-z0-9]+)\.(\d+)$/;
+  function make(qid) {
+    const m = XID.exec(qid); if (!m) return null;
+    const id = m[1], k = m[2], tp = (X.T[id] || []).find((t) => t.k === k) || (/^x[123]$/.test('x' + k) ? comp(id, +k) : null);
+    if (!tp) return null;
+    /* a template may turn down a draw (return null) when the numbers come out badly: it is asked again with a
+       seed made from this one, so the same id always gives the same question */
+    let x = null;
+    for (let i = 0; i < 40 && !x; i++) { try { x = tp.g(EL.rng(+m[3] + i * 7919), X.H); } catch (e) { x = null; } }
+    if (!x) return null;
+    x = Object.assign({}, x); if (x.p) x.p = x.p.map((p) => tidyPart(p)); else x = tidyPart(x);
+    x.q = tidyQ(x.q); x.d = x.d || tp.d; if (x.c == null && tp.c != null) x.c = tp.c;
+    x.qid = qid; x.t = id; x.tm = total(x); x.xk = k;
+    return x;
+  }
+  const tidyQ = (q) => (typeof q === 'string' && EL.tidyTex ? q.replace(/\$[^$]+\$/g, (t) => EL.tidyTex(t)) : q);
+  const tidyPart = (p) => Object.assign({}, p, { q: tidyQ(p.q), a: EL.tidyTex && typeof p.a === 'string' ? EL.tidyTex(p.a) : p.a, ms: p.ms ? p.ms.map(tidyQ) : p.ms });
+  /* a generated question at a level, in a lesson: a past-paper template when there is one, otherwise one built from the
+     practice generator */
+  X.at = (id, d, seed) => {
+    seed = seed == null ? (Math.random() * 1e9) | 0 : seed;
+    const own = X.of(id, d), keys = own.map((t) => t.k).concat(EL.gens[id] ? ['' + (d || 2)] : []);
+    if (!keys.length) return null;
+    return { k: 'bank', q: `${id}:x${keys[seed % keys.length]}.${seed}` };
+  };
+  /* another question like this one: the same template, or for a written bank question one at its level */
+  X.like = (x) => {
+    if (!x || !x.t) return null;
+    if (x.xk) return { k: 'bank', q: `${x.t}:x${x.xk}.${(Math.random() * 1e9) | 0}` };
+    return X.at(x.t, x.d);
+  };
+
+  /* templates built from a lesson's practice generator: one, two or three of its questions as the parts of an exam
+     question. Each worked step becomes a line of the mark scheme: method marks for the working, accuracy for the answer. */
+  const COMP = {};
+  function comp(id, d) {
+    if (!EL.gens[id]) return null;
+    const key = id + d; if (COMP[key]) return COMP[key];
+    const g = EL.gens[id];
+    const draw = (r, want, seen) => {
+      for (let i = 0; i < 24; i++) { const q = g(EL.rng(r.int(1, 1e9))); if ((!want || EL.genLevel(q) === want || i > 16) && !seen.includes(q.q)) { seen.push(q.q); return q; } }
+      return g(EL.rng(r.int(1, 1e9)));
+    };
+    return (COMP[key] = { k: '' + d, d, g: (r) => {
+      const seen = [], want = d === 1 ? [1] : d === 2 ? [1, 2] : [1, 2, 2];
+      const ps = want.map((w) => partOf(draw(r, w, seen)));
+      return ps.length === 1 ? Object.assign({ c: ps[0].c }, ps[0]) : { q: '', c: ps.every((p) => p.c === 0) ? 0 : 1, p: ps };
+    } });
+  }
+  /* exact answers belong on a non-calculator paper; rounded ones need a calculator */
+  const exact = (q) => q.sf == null && q.dp == null && (!q.nums || q.nums.every((v) => Number.isInteger(v * 360)));
+  function partOf(q) {
+    const steps = (q.sol || []).filter(Boolean), m = Math.max(1, Math.min(4, steps.length || 1));
+    const groups = []; steps.forEach((s, i) => { const k = Math.floor((i * m) / steps.length); (groups[k] = groups[k] || []).push(s); });
+    const ms = groups.map((gs, i) => gs.map((s) => '$' + s + '$').join(', ') + (m === 1 ? ' [B1]' : i === groups.length - 1 ? ' [A1]' : ' [M1]'));
+    return { q: q.q, m, n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, a: q.a, ms: ms.length ? ms : [`$${q.a}$ [B1]`], how: q.how, c: exact(q) ? 0 : 1 };
+  }
   B.of = (id, d) => (B.by[id] || []).map((k) => B.q[k]).filter((x) => !d || x.d === d);
   EL.LEVEL = ['', 'Easy', 'Medium', 'Hard'];
 
@@ -40,7 +140,7 @@
     return { d, t: it.t, gen: q, q: '', tm: d, p: [{ q: q.q, m: d, n: q.nums, e: q.expr, vars: q.vars, tol: q.tol, sf: q.sf, dp: q.dp, ord: q.ordered, diffConst: q.diffConst, a: q.a, steps: q.sol, how: q.how }] };
   }
   /* a one-part question keeps its part's fields at the top level */
-  const one = (x) => ({ q: '', m: x.m, n: x.n, e: x.e, vars: x.vars, tol: x.tol, sf: x.sf, dp: x.dp, ord: x.ord, diffConst: x.diffConst, a: x.a, ms: x.ms, how: x.how });
+  const one = (x) => ({ q: '', m: x.m, n: x.n, e: x.e, vars: x.vars, tol: x.tol, pm: x.pm, sf: x.sf, dp: x.dp, ord: x.ord, diffConst: x.diffConst, a: x.a, ms: x.ms, how: x.how });
   /* any item as { d, t, tm, q (stem), f, c, p: [parts] } */
   EL.qOf = (it) => {
     const x = it.k === 'bank' ? B.q[it.q] : fromGen(it); if (!x) return null;
@@ -67,7 +167,7 @@
       if (p.diffConst) { const f = EL.parse(s), g = EL.parse(p.e); if (!f || !g) return false; const d = []; for (const x of [0.4, 0.9, 1.3, 1.8]) { try { d.push(f({ x }) - g({ x })); } catch (e) { return false; } } return d.every((v) => isFinite(v) && Math.abs(v - d[0]) < 1e-6); }
       return false;
     }
-    if (p.n) return EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, ordered: p.ord }, src);
+    if (p.n) return EL.checkNums({ nums: p.n, sf: p.sf, dp: p.dp, tol: p.tol, pm: p.pm, ordered: p.ord }, src);
     return false;
   }
   EL.checkPart = checkPart;
@@ -88,7 +188,7 @@
           ${o.num ? `<span class="qc-n">${esc(o.num)}</span>` : ''}
           ${o.link !== false && lesson ? `<a class="qc-t" href="#t/${lesson.id}/learn">${esc(EL.num(lesson.id))} ${esc(lesson.title)}</a>` : ''}
           <span class="qc-mk">${x.tm} mark${x.tm > 1 ? 's' : ''}</span>
-          ${x.c === 0 ? '<span class="qc-nc" title="In the exam, this would be on the non-calculator paper">Non-calculator</span>' : ''}
+          ${x.c === 0 && lesson && (lesson.b === 'ig' || lesson.b === 'am') ? '<span class="qc-nc" title="In the exam, this would be on the non-calculator paper">Non-calculator</span>' : ''}
           <span class="qc-tools">${EL.tools ? EL.tools.buttons() : ''}${o.save !== false ? `<button type="button" class="tb-b qc-save" aria-haspopup="true" title="Save to a question set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Save</span></button>` : ''}</span>
         </header>
         ${stem && !single ? `<div class="qc-stem">${EL.mtext(stem)}</div>` : ''}
@@ -101,7 +201,7 @@
             <div class="qp-ms" hidden></div>
             <div class="qp-self" hidden></div>
           </li>`).join('')}</ol>
-        ${mode === 'practise' ? `<footer class="qc-f"><button type="button" class="ax-link dark qc-show">${single && autoP(parts[0]) ? 'Show the answer' : 'Show the mark scheme'} ${chev}</button>${o.next ? `<button type="button" class="pill qc-next" hidden>${esc(o.next)}</button>` : ''}<p class="qc-score" aria-live="polite"></p></footer>` : ''}
+        ${mode === 'practise' ? `<footer class="qc-f"><button type="button" class="ax-link dark qc-show">${single && autoP(parts[0]) ? 'Show the answer' : 'Show the mark scheme'} ${chev}</button>${o.more !== false && X.like(x) ? `<button type="button" class="ax-link dark qc-more">More like this ${chev}</button>` : ''}${o.next ? `<button type="button" class="pill qc-next" hidden>${esc(o.next)}</button>` : ''}<p class="qc-score" aria-live="polite"></p></footer>` : ''}
         <span class="stamp" aria-hidden="true">∎</span>
       </article>`;
     const card = host.querySelector('.qc'), P = [...host.querySelectorAll('.qp')];
@@ -159,6 +259,8 @@
       const sh = card.querySelector('.qc-show');
       sh.onclick = () => { P.forEach((el, i) => { if (st.got[i] == null || !st.auto[i]) reveal(i); }); sh.hidden = true; };
       const nx = card.querySelector('.qc-next'); if (nx && o.onNext) nx.onclick = o.onNext;
+      const mo = card.querySelector('.qc-more');
+      if (mo) mo.onclick = async () => { const it2 = X.like(x); if (!it2) return; await EL.itemReady(it2); EL.qcard(host, it2, Object.assign({}, o, { state: undefined, focus: true })); host.scrollIntoView({ block: 'nearest', behavior: EL.reduced() ? 'auto' : 'smooth' }); };
     }
     if (mode === 'test') P.forEach((el, i) => { const inp = el.querySelector('.q-in'); if (inp) { inp.addEventListener('input', () => { st.ans[i] = inp.value; if (o.onChange) o.onChange(); }); el.querySelector('.qp-f').onsubmit = (e) => e.preventDefault(); } });
     /* after a test: answers checked, mark schemes out, the rest marked by hand */

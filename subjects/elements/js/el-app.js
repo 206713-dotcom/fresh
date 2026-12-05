@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '9');
+  const V = (EL.V = '14');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -121,9 +121,10 @@
   /* the lesson to do next in a course: the first one not yet mastered after the last one opened */
   const nextIn = (b) => { const list = EL.ofBook(b).filter((t) => EL.my.takes(t)).concat(EL.ofBook(b).filter((t) => !EL.my.takes(t))), last = EL.P.last && EL.byId[EL.P.last]; if (last && last.b === b && EL.state(last.id) !== 'qed') return last; return list.find((t) => EL.state(t.id) !== 'qed') || list[0]; };
   const steps = (id) => ({ watch: (EL.P.w[id] || 0) > 300, learn: !!EL.P.r[id], practise: EL.state(id) === 'qed' });
-  /* line drawings for the three courses */
+  /* line drawings for the courses */
   const ART = {
     ig: `<svg viewBox="0 0 300 200" aria-hidden="true"><circle cx="120" cy="120" r="60"/><circle cx="180" cy="120" r="60"/><path class="a" d="M120 120H180L150 68Z"/><circle class="d" cx="120" cy="120" r="3.5"/><circle class="d" cx="180" cy="120" r="3.5"/><circle class="d" cx="150" cy="68" r="3.5"/></svg>`,
+    am: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M30 150H270M150 190V20"/><path d="M30 50Q50 110 70 150M230 150Q250 110 270 50"/><path class="a" d="M70 150Q150 -10 230 150"/><circle class="d" cx="70" cy="150" r="4"/><circle class="d" cx="230" cy="150" r="4"/></svg>`,
     ma: `<svg viewBox="0 0 300 200" aria-hidden="true"><path d="M40 170C90 168 120 150 150 118S210 40 262 30"/><path class="a" d="M70 196L250 46"/><circle class="d" cx="160" cy="105" r="4"/><path class="g" d="M40 180H270M50 190V20"/></svg>`,
     fm: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M40 110H260M150 190V20"/><circle cx="150" cy="110" r="70"/><path class="a" d="M150 110L211 75"/><path d="M150 110L115 49"/><path class="a" d="M190 95A40 40 0 0 1 172 78"/><circle class="d" cx="211" cy="75" r="4"/><circle class="d" cx="115" cy="49" r="4"/></svg>`
   };
@@ -166,7 +167,7 @@
         <a class="td" href="#study/review"><span class="td-k">Due for review</span><span class="td-v">${due} lesson${due === 1 ? '' : 's'}</span></a>
         <a class="td" href="#plan"><span class="td-k">Today’s plan</span><span class="td-v">${plan ? (pt.length ? `${pd} of ${pt.length} done` : 'Rest day') : 'No plan yet'}</span></a>
       </div>
-      <div class="quick"><a class="pill" href="#study">Random question</a><a class="pill quiet" href="#test">Start a test</a><a class="pill quiet" href="#plan">${plan ? 'Open my plan' : 'Make a plan'}</a></div>`;
+      <div class="quick"><a class="pill" href="#study">Random question</a><a class="pill glass" href="#test">Start a test</a><a class="pill glass" href="#plan">${plan ? 'Open my plan' : 'Make a plan'}</a></div>`;
   }
   function home(view) {
     const last = EL.P.last && EL.byId[EL.P.last], chosen = EL.my.chosen(), shown = chosen ? EL.books.filter((b) => EL.my.has(b.id)) : EL.books;
@@ -176,7 +177,7 @@
           <h1 id="hero-h" class="ax-word">Elements</h1>
           <p class="ax-tag">Maths, from first principles.</p>
           <p class="hm-sub">Choose your course. Every lesson has a lecture, notes with worked examples, and practice that never runs out.</p>
-          ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
+          ${chosen ? todayHtml() : `<div class="choose"><p class="choose-t">Start by choosing your courses.</p><p class="choose-s">IGCSE, Add Maths, A Level, Further, or any mix. It is saved in this browser, and you can change it any time.</p><a class="pill" href="#courses">Choose my courses</a></div>`}
           ${last ? `<a class="resume" href="#t/${last.id}"><span class="resume-b"><span class="resume-k">Continue where you left off</span><span class="resume-t">${esc(book(last.b).short)}, lesson ${EL.num(last.id)}: ${esc(last.title)}</span></span>${chev}</a>` : ''}
           <div class="courses${shown.length < 3 ? ' few' : ''}">${shown.map((b) => { const c = counts(b.id), n = nextIn(b.id); return `
             <a class="cc" href="#book/${b.id}">
@@ -201,7 +202,7 @@
       <section class="ax-lect" id="ax-lect" aria-labelledby="lect-h">
         <div class="ax-split">
           <div class="ax-copy">
-            <h2 class="ax-h2" id="lect-h">Lectures, drawn live</h2>
+            <h2 class="ax-h2" id="lect-h">Lectures,<br>drawn live.</h2>
             <p class="ax-p">Every curve is drawn as it is explained, every formula builds itself from the line above, and the lecture stops so you can try the question first.</p>
             <ul class="lect-links">${Object.keys(HAND).map((id) => { const t = EL.byId[id]; return `<li><a href="#t/${id}/watch"><span class="ll-t">${esc(t.title)} ${chev}</span><span class="ll-k">${esc(book(t.b).short)} · ${LEN[id]} minutes</span></a></li>`; }).join('')}</ul>
           </div>
@@ -214,7 +215,7 @@
       <section class="ax-prac" id="ax-prac" aria-labelledby="prac-h">
         <div class="ax-split">
           <div class="ax-copy">
-            <h2 class="ax-h2" id="prac-h">Practice that never runs out</h2>
+            <h2 class="ax-h2" id="prac-h">Practice that<br>never runs out.</h2>
             <p class="ax-p">Numbers are checked by value. Algebra is checked by testing your expression at random points, so any correct form is right.</p>
           </div>
           <div class="ax-demo" aria-hidden="true"><div class="demo-card"><p class="demo-k">An example question</p><div class="demo-q"></div><div class="demo-in"><span class="demo-type"></span></div><p class="demo-fb">Right.</p></div></div>
@@ -252,12 +253,12 @@
       <header class="cp" id="cp">
         <span class="cp-art" aria-hidden="true">${ART[b]}</span>
         <p class="cp-k">${esc(B.board)}</p>
-        <h1 class="cp-t">${esc(B.title)}</h1>
+        <h1 class="cp-t">${esc(B.title)}.</h1>
         <p class="cp-sub">${esc(B.blurb)}</p>
         <div class="cp-row">
           <a class="pill" href="#t/${n.id}">${c.begun ? 'Continue' : 'Start'}: Lesson ${EL.num(n.id)}</a>
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
-          ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill quiet" id="cp-add">Add to my courses</button>' : ''}
+          ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
         </div>
       </header>
       <div class="cb">
@@ -400,7 +401,8 @@
     const gen = EL.gens[t.id], wr = EL.written[t.id], has = (d) => EL.bank.count(t.id, d);
     const written = (list) => list.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('') + '<p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p>';
     const onward = nextLesson ? `<p class="nextstep"><a class="pill" href="#t/${nextLesson.id}">Next lesson: ${esc(nextLesson.title)}</a></p>` : '';
-    const tabs = [1, 2, 3].map((d) => [String(d), EL.LEVEL[d], has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : gen && d < 3 ? 'Endless questions' : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
+    const more = (d) => !!EL.xq.at(t.id, d, 0);
+    const tabs = [1, 2, 3].map((d) => [String(d), EL.LEVEL[d], more(d) ? 'Endless exam questions' : has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
     if (!gen && !EL.bank.count(t.id) && wr) { pane.innerHTML = `<h2 class="sec-t">Written practice</h2>${written(wr)}${onward}`; return; }
     let lv = EL.get('el-lv', '2'); if (!tabs.some((x) => x[0] === lv)) lv = tabs[0][0];
     pane.innerHTML = `
@@ -416,19 +418,20 @@
       $('#onward').innerHTML = EL.state(t.id) === 'qed' ? onward : '';
       refreshSteps(t.id);
     };
-    const endless = (box, d) => {
-      let seed = (Date.now() % 1e9) | 0;
-      const nx = () => { const it = EL.genAt(t.id, seed, d) || EL.genAt(t.id, seed, 0); if (!it) return; seed = it.s + 1; EL.qcard(box, it, { num: 'Practice', link: false, next: 'Next question', uid: 'e' + d, onNext: nx, onDone: (sc, it2) => { EL.record(it2, sc); refresh(); }, focus: true }); };
+    /* after the written questions, exam questions at the same level that never run out */
+    const endless = (box, d, n0) => {
+      let k = n0;
+      const nx = async () => { const it = EL.xq.at(t.id, d); if (!it) return; await EL.itemReady(it); if (!box.isConnected) return; k++; EL.qcard(box, it, { num: `Question ${k}`, link: false, next: 'Another question', uid: 'e' + d, onNext: nx, onDone: (sc, it2) => { EL.record(it2, sc); refresh(); }, focus: k > n0 + 1 }); };
       nx();
     };
     const INTRO = ['', 'Short questions on one idea at a time, worth a mark or two each.', 'Exam questions in several parts, like most of a real paper.', 'The longest questions on a paper: several steps, and sometimes an idea from another lesson.'];
     const levelPane = (d) => {
       const list = EL.bank.of(t.id, d);
       if (list.length) {
-        host.innerHTML = `<p class="sec-p">${INTRO[d]} Type an answer to have it checked, or open the mark scheme and give yourself the marks you earned.</p>${list.map((x, i) => `<div class="qslot" id="qs-${i}"></div>`).join('')}${gen && d < 3 ? '<h3 class="sub-t">More at this level</h3><div class="qslot" id="qs-more"></div>' : ''}`;
+        host.innerHTML = `<p class="sec-p">${INTRO[d]} Type an answer to have it checked, or open the mark scheme and give yourself the marks you earned.</p>${list.map((x, i) => `<div class="qslot" id="qs-${i}"></div>`).join('')}${more(d) ? '<h3 class="sub-t">More at this level, written fresh each time</h3><div class="qslot" id="qs-more"></div>' : ''}`;
         list.forEach((x, i) => EL.qcard($('#qs-' + i), { k: 'bank', q: x.qid }, { num: `Question ${i + 1}`, link: false, uid: 'b' + d + '-' + i, onDone: (sc, it) => { EL.record(it, sc); refresh(); } }));
-        if (gen && d < 3) endless($('#qs-more'), d);
-      } else if (gen && d < 3) { host.innerHTML = `<p class="sec-p">${INTRO[d]} Exam-style questions at this level are being written; until then, here are endless questions at this level.</p><div class="qslot" id="qs-more"></div>`; endless($('#qs-more'), d); }
+        if (more(d)) endless($('#qs-more'), d, list.length);
+      } else if (more(d)) { host.innerHTML = `<p class="sec-p">${INTRO[d]} Each question is written fresh, so they never run out.</p><div class="qslot" id="qs-more"></div>`; endless($('#qs-more'), d, 0); }
       else host.innerHTML = '<div class="card soon"><p>Hard questions for this lesson are being written. Try Medium, or a topic test from <a href="#test">Tests</a>.</p></div>';
     };
     const show = async (k) => {

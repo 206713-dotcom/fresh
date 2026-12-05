@@ -1,4 +1,4 @@
-/* Elements — the lecture engine. A lecture is chapters → scenes → beats, drawn live on a slate board in soft chalk
+/* Elements — the lecture engine. A lecture is chapters → scenes → beats, drawn live on a black board in soft chalk
    colours (no glows: every colour and shadow a lecture draws passes through chalk() below).
    A beat is a sentence of narration (spoken by the browser's voice and shown as a caption), a number (a silent
    pause, in seconds) or [sentence, extra seconds]. A beat lasts as long as its words take to say; if the voice
@@ -41,14 +41,14 @@
   LEC.length = (id) => (LEC.all[id] ? LEC.all[id].plan.total : 0);
 
   /* ---------- the board: drawing helpers in a 1600 × 900 space ---------- */
-  /* chalk on slate: blue, gold, cyan and pink stay apart for colour-blind students too (OKLab ΔE ≥ 15 for every pair,
-     normal and simulated protan/deutan vision); green, used rarely, is labelled wherever it appears */
-  const COL = (LEC.COL = { bg: '#242d37', grid: 'rgba(230,234,239,.06)', grid2: 'rgba(230,234,239,.11)', ink: '#e6eaef', dim: 'rgba(230,234,239,.55)', blue: '#5e8ef0', cyan: '#70c6f4', gold: '#f0c650', pink: '#e3688c', green: '#5ccf8f' });
+  /* chalk on a black board: blue, gold, cyan and pink stay apart for colour-blind students too (OKLab ΔE ≥ 15 for
+     every pair, normal and simulated protan/deutan vision); green, used rarely, is labelled wherever it appears */
+  const COL = (LEC.COL = { bg: '#000000', grid: 'rgba(230,234,239,.06)', grid2: 'rgba(230,234,239,.11)', ink: '#e6eaef', dim: 'rgba(230,234,239,.55)', blue: '#5e8ef0', cyan: '#70c6f4', gold: '#f0c650', pink: '#e3688c', green: '#5ccf8f' });
   /* the lectures were first written for a black board with bright colours; chalk() turns each of those colours into
      its chalk on the way to the canvas, and turns glows down to a soft edge */
   const CHALK = { '41,151,255': '94,142,240', '90,169,255': '94,142,240', '120,170,255': '94,142,240', '100,210,255': '112,198,244', '124,231,255': '112,198,244',
     '255,214,10': '240,198,80', '255,210,122': '236,204,140', '255,55,95': '227,104,140', '48,209,88': '92,207,143',
-    '245,245,247': '230,234,239', '255,255,255': '230,234,239', '0,0,0': '36,45,55', '11,24,48': '45,56,69' };
+    '245,245,247': '230,234,239', '255,255,255': '230,234,239' };
   const soft = new Map();
   function toChalk(v) {
     if (typeof v !== 'string') return v;
@@ -77,11 +77,11 @@
     chalk(ctx);
     const g = { ctx, W: 1600, H: 900, C: COL };
     let vign = null, dots = null;
-    /* slate, a faint grain of chalk dust, and slightly darker edges */
+    /* black, a faint grain of chalk dust, and darker edges */
     g.clear = () => {
       ctx.fillStyle = COL.bg; ctx.fillRect(-200, -200, 2000, 1300);
       if (!vign) {
-        vign = ctx.createRadialGradient(800, 450, 420, 800, 450, 1000); vign.addColorStop(0, 'rgba(14,19,25,0)'); vign.addColorStop(1, 'rgba(14,19,25,.28)');
+        vign = ctx.createRadialGradient(800, 450, 420, 800, 450, 1000); vign.addColorStop(0, 'rgba(0,0,0,0)'); vign.addColorStop(1, 'rgba(0,0,0,.5)');
         const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'); x.fillStyle = 'rgba(230,234,239,.05)'; x.beginPath(); x.arc(20, 20, 1.1, 0, 7); x.fill(); dots = ctx.createPattern(c, 'repeat');
       }
       ctx.fillStyle = dots; ctx.fillRect(-200, -200, 2000, 1300);

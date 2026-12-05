@@ -46,7 +46,8 @@
   /* ---------- Study ---------- */
   let recent = [];
   const pickLevel = () => { const r = Math.random(); return r < 0.3 ? 1 : r < 0.75 ? 2 : 3; };
-  /* a random question from the lessons in reach: an exam question at that level, or a generated one */
+  /* a random question from the lessons in reach: a written exam question at that level not seen lately, or one
+     written fresh (half the time, and always once the written ones are used up) */
   EL.randomItem = async function (pref) {
     let pool = EL.my.topics().filter((t) => pref.b === 'all' || t.b === pref.b);
     if (pref.from === 'studied') pool = pool.filter((t) => EL.studied(t.id));
@@ -55,8 +56,9 @@
       const t = pool[Math.floor(Math.random() * pool.length)], d = pref.d || pickLevel();
       await EL.bank.load(t.id);
       const bq = EL.bank.of(t.id, d).filter((x) => !recent.includes(x.qid));
+      if (bq.length && Math.random() < 0.5) { const x = bq[Math.floor(Math.random() * bq.length)]; recent = [x.qid].concat(recent).slice(0, 30); return { it: { k: 'bank', q: x.qid } }; }
+      const it = EL.xq.at(t.id, d); if (it) { await EL.itemReady(it); if (EL.qOf(it)) return { it }; }
       if (bq.length) { const x = bq[Math.floor(Math.random() * bq.length)]; recent = [x.qid].concat(recent).slice(0, 30); return { it: { k: 'bank', q: x.qid } }; }
-      if (EL.gens[t.id] && d < 3) { const g = EL.genAt(t.id, (Math.random() * 1e9) | 0, d); if (g) return { it: g }; }
     }
     return { err: 'No questions at this level here yet. Try another level.' };
   };
@@ -172,6 +174,7 @@
     const live = getRun(), hist = EL.tests.all();
     view.innerHTML = head('Tests', 'Test yourself.', 'Choose the topics, the number of questions and how hard, and whether to race the clock. Typed answers are marked for you; written parts you mark against the mark scheme.') + body(`
       ${live ? `<div class="card tr-live"><p><b>A test is in progress.</b> ${esc(live.title)}</p><p><a class="pill" href="#test/run">Go back to it</a> <button type="button" class="ax-link dark" id="tb-drop">Abandon it</button></p></div>` : ''}
+      ${paperList(cs)}
       <form class="card tbf" id="tbf" novalidate>
         <h2 class="card-h">Make a test</h2>
         <div class="row"><span class="lbl">Course</span>${seg('Course', 'b', cs.map((b) => [b, esc(book(b).short)]), cfg.b)}</div>
@@ -186,6 +189,17 @@
       <section class="card" aria-labelledby="th-h"><h2 class="card-h" id="th-h">Past tests</h2>${hist.length ? `<ol class="th">${hist.map((r, i) => `<li><a href="#test/r/${i}"><span class="th-d">${esc(EL.dayName(r.when))}</span><span class="th-t">${esc(r.title)}</span><span class="th-s">${r.of ? Math.round((100 * r.got) / r.of) + '%' : '–'}${r.pending ? ' <small>so far</small>' : ''}</span>${chev}</a></li>`).join('')}</ol>` : '<p class="muted">Your results will appear here.</p>'}</section>`);
     const f = $('#tbf');
     if ($('#tb-drop')) $('#tb-drop').onclick = () => { putRun(null); builder(view, pre); };
+    /* a past-paper style paper: written now, timed like the real one */
+    $$('.pp-b', view).forEach((b) => (b.onclick = async () => {
+      const P = EL.paperById(b.dataset.p), msg = $('.pp-msg', view); if (!P) return;
+      if (getRun()) { msg.textContent = 'Finish or abandon the test in progress first.'; return; }
+      msg.textContent = 'Writing the paper…';
+      const items = await EL.buildPaper(P);
+      if (!items.length) { msg.textContent = 'There are no questions for this paper yet.'; return; }
+      const marks = items.reduce((s, it) => s + EL.qOf(it).tm, 0), ids = [...new Set(items.map(EL.itemLesson))];
+      putRun({ at: Date.now(), cfg: { b: P.b, ids, n: items.length, d: 0, time: 'set', mins: P.mins, calc: P.calc, paper: P.id }, items, st: items.map(() => null), i: 0, title: `${P.code}: ${P.name}`, lim: P.mins * 60, marks, warned: false });
+      location.hash = '#test/run';
+    }));
     const keep = () => EL.put('el-testcfg', cfg);
     const note = () => {
       const marks = cfg.n * (cfg.d === 1 ? 2 : cfg.d === 3 ? 6 : 4);
@@ -233,6 +247,16 @@
       location.hash = '#test/run';
     };
   }
+  /* the past-paper style papers for the courses chosen */
+  const hours = (m) => (m % 60 === 0 ? `${m / 60} hour${m === 60 ? '' : 's'}` : m > 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m} minutes`);
+  function paperList(cs) {
+    const ps = (EL.papers || []).filter((p) => cs.includes(p.b));
+    if (!ps.length) return '';
+    return `<section class="card pp" aria-labelledby="pp-h"><h2 class="card-h" id="pp-h">Past-paper style papers</h2>
+      <p class="pp-p">A whole paper written fresh each time, with the length, marks and time of the real Cambridge paper. Typed answers are marked for you; the rest you mark against the mark scheme.</p>
+      <ul class="pp-l">${ps.map((p) => `<li><button type="button" class="pp-b" data-p="${p.id}"><b>${esc(p.code)}</b><span>${esc(p.name)}</span><small>${hours(p.mins)}, ${p.marks} marks${p.calc ? '' : ', no calculator'}</small></button></li>`).join('')}</ul>
+      <p class="pp-msg muted" aria-live="polite"></p></section>`;
+  }
   /* questions for a test: exam questions from each lesson in turn (easier first), topped up with generated ones */
   EL.pickTest = async function (ids, n, d, calc) {
     await EL.bank.load(ids);
@@ -243,10 +267,12 @@
       for (const L of by) { if (out.length >= n) break; const x = L.qs[round]; if (x) { out.push({ k: 'bank', q: x.qid }); added = true; } }
       if (!added) break;
     }
-    for (let tries = 0; out.length < n && tries < n * 6; tries++) {
-      const id = ids[Math.floor(Math.random() * ids.length)]; if (!EL.gens[id]) continue;
-      const g = EL.genAt(id, (Math.random() * 1e9) | 0, d === 3 ? 2 : d || (Math.random() < 0.5 ? 1 : 2));
-      if (g && !out.some((o) => o.k === 'gen' && o.t === g.t && o.s === g.s)) out.push(g);
+    /* topped up with exam questions written fresh, at the chosen level (non-calculator ones for a non-calculator test) */
+    for (let tries = 0; out.length < n && tries < n * 8; tries++) {
+      const id = ids[Math.floor(Math.random() * ids.length)];
+      const it = EL.xq.at(id, d || 1 + Math.floor(Math.random() * 3)); if (!it || out.some((o) => o.q === it.q)) continue;
+      await EL.itemReady(it); const x = EL.qOf(it); if (!x || (!calc && x.c !== 0)) continue;
+      out.push(it);
     }
     const lvl = (it) => EL.qOf(it).d, order = (it) => EL.topics.indexOf(EL.byId[EL.itemLesson(it)]);
     return out.sort((a, b) => lvl(a) - lvl(b) || order(a) - order(b));

@@ -142,6 +142,8 @@
       if (Math.abs(g - w) <= 1e-9 + Math.abs(w) * 1e-6) return true;
       const m = /^[-+]?(\d*)(?:\.(\d*))?(?:e[-+]?\d+)?$/i.exec(p.replace(/[\s()]/g, '')), digits = m ? m[1] + (m[2] || '') : '';
       const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b));
+      /* q.pm: within plus or minus this much, for answers read from a graph or worked from rounded values */
+      if (q.pm != null) return Math.abs(g - w) <= q.pm + 1e-9;
       /* the rounded answer itself (trailing zeros optional), or any longer answer that rounds to it */
       if (q.sf) { const want = Number(w.toPrecision(q.sf)); return !!digits && (same(g, want) || (digits.replace(/^0+/, '').length >= q.sf && same(Number(g.toPrecision(q.sf)), want))); }
       if (q.dp != null) { const want = EL.round(w, q.dp); return !!digits && (same(g, want) || ((m[2] || '').length >= q.dp && same(EL.round(g, q.dp), want))); }
@@ -155,7 +157,7 @@
   /* ---------- maths rendering ---------- */
   EL.tex = (t, display) => { try { return katex.renderToString(t, { displayMode: !!display, throwOnError: false, strict: false }); } catch (e) { return EL.esc(t); } };
   /* render $…$ and $$…$$ inside a string of HTML */
-  EL.mtext = (s) => String(s).replace(/\\\$/g, '\u0001').replace(/\$\$([^$]+)\$\$/g, (m, t) => EL.tex(t, true)).replace(/\$([^$]+)\$/g, (m, t) => EL.tex(t, false)).replace(/\u0001/g, '$');
+  EL.mtext = (s) => String(s).replace(/\\\$/g, '\u0001').replace(/\$\$([^$]+)\$\$/g, (m, t) => EL.tex(t.replace(/\u0001/g, '\\$'), true)).replace(/\$([^$]+)\$/g, (m, t) => EL.tex(t.replace(/\u0001/g, '\\$'), false)).replace(/\u0001/g, '$');
 
   /* ---------- progress, kept in this browser only ----------
      el-learn = { w: {topic: seconds watched}, r: {topic: 1}, p: {topic: [right, tried]}, last: topic, days: [yyyy-mm-dd] } */

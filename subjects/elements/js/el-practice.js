@@ -239,6 +239,523 @@
     return { q: `A class $${w * 2} < x \\le ${w * 3}$ has frequency $${f}$. Find its frequency density.`, how: one, nums: [f / w], tol: 1e-4, a: rd(f / w, 3) + '', sol: [`\\text{width} = ${w}`, `\\dfrac{${f}}{${w}} = ${rd(f / w, 3)}`] };
   };
 
+  /* ---------- Additional Maths · Cambridge 0606 ---------- */
+  const amC = (n, k) => { let v = 1; for (let i = 1; i <= k; i++) v = (v * (n - k + i)) / i; return Math.round(v); };
+  const amFact = (n) => (n <= 1 ? 1 : n * amFact(n - 1));
+  const amAt = (v, pw) => `(${v})${pw > 1 ? '^' + pw : ''}`;
+  /* a polynomial evaluated at k, written out: (k)^3 + 2(k)^2 - ... */
+  const amSub = (cs, k) => cs.map((c, i) => { const pw = cs.length - 1 - i; if (!c) return ''; const body = pw === 0 ? String(Math.abs(c)) : (Math.abs(c) === 1 ? '' : Math.abs(c)) + amAt(k, pw); return (i === 0 ? (c < 0 ? '-' : '') : c < 0 ? ' - ' : ' + ') + body; }).join('') || '0';
+  const amVal = (cs, k) => cs.reduce((s, c) => s * k + c, 0);
+  const amSqr = (v, a) => (a === 0 ? `${v}^2` : `(${v} ${sg(-a)})^2`);
+  /* exact trigonometric values */
+  const AMX = [[0, '0'], [0.5, '\\frac{1}{2}'], [Math.SQRT2 / 2, '\\frac{\\sqrt{2}}{2}'], [Math.sqrt(3) / 2, '\\frac{\\sqrt{3}}{2}'], [1, '1'], [Math.sqrt(3) / 3, '\\frac{\\sqrt{3}}{3}'], [Math.sqrt(3), '\\sqrt{3}'], [2, '2'], [Math.SQRT2, '\\sqrt{2}'], [2 / Math.sqrt(3), '\\frac{2\\sqrt{3}}{3}']];
+  const amExact = (v) => { const m = AMX.find(([x]) => Math.abs(Math.abs(v) - x) < 1e-9); return m ? (v < -1e-12 && m[1] !== '0' ? '-' : '') + m[1] : String(rd(v, 4)); };
+  const amTrig = (fn, d) => { const x = (d * Math.PI) / 180, v = fn === 'sin' ? Math.sin(x) : fn === 'cos' ? Math.cos(x) : fn === 'tan' ? Math.tan(x) : fn === 'sec' ? 1 / Math.cos(x) : fn === 'cosec' ? 1 / Math.sin(x) : 1 / Math.tan(x); return Math.abs(v) < 1e-12 ? 0 : v; };
+
+  G['am-func'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const a = r.nz(-4, 5), b = r.nz(-6, 6), c = r.nz(-5, 5), k = r.nz(-3, 3), gk = k * k + c, v = a * gk + b;
+      return { q: `$f(x) = ${P([a, b])}$ and $g(x) = ${P([1, 0, c])}$. Find $fg(${k})$.`, how: one, nums: [v], a: String(v),
+        sol: [`g(${k}) = ${sq(k)}^2 ${sg(c)} = ${gk}`, `fg(${k}) = f(${gk}) = ${a}(${gk}) ${sg(b)} = ${v}`] };
+    }
+    if (t === 1) {
+      const a = r.int(2, 5), b = r.nz(-7, 7), c = r.int(2, 5);
+      return { q: `$f(x) = \\dfrac{${P([a, b])}}{${c}}$. Find $f^{-1}(x)$.`, how: ex(), expr: `(${c}x-(${b}))/${a}`, a: `f^{-1}(x) = \\dfrac{${P([c, -b])}}{${a}}`,
+        sol: [`y = \\dfrac{${P([a, b])}}{${c}}`, `${c}y = ${P([a, b])}`, `x = \\dfrac{${c}y ${sg(-b)}}{${a}}`, `f^{-1}(x) = \\dfrac{${P([c, -b])}}{${a}}`] };
+    }
+    if (t === 2) {
+      const a = r.nz(-5, 6), b = r.nz(-9, 9), x0 = r.nz(-6, 6), k = a * x0 + b;
+      return { q: `$f(x) = ${P([a, b])}$. Find $f^{-1}(${k})$.`, how: one, nums: [x0], a: String(x0),
+        sol: [`f^{-1}(${k}) \\text{ is the value of } x \\text{ with } f(x) = ${k}`, `${P([a, b])} = ${k}`, `x = ${x0}`] };
+    }
+    const h = r.nz(-5, 5), q = r.int(-9, 9);
+    return { q: `$f(x) = ${P([1, 2 * h, h * h + q])}$ for $x \\in \\mathbb{R}$. The range of $f$ is $f(x) \\ge k$. Find $k$.`, how: one, nums: [q], a: `k = ${q}`,
+      sol: [`${P([1, 2 * h, h * h + q])} = (x ${sg(h)})^2 ${sg(q)}`, `(x ${sg(h)})^2 \\ge 0, \\text{ so } f(x) \\ge ${q}`] };
+  };
+  G['am-quad'] = (r) => {
+    const t = r.int(0, 2);
+    if (t === 0) {
+      const p = r.nz(-6, 6), q = r.nz(-12, 12), b = 2 * p, c = p * p + q;
+      return { q: `Write $${P([1, b, c])}$ in the form $(x + p)^2 + q$. Type $p$ then $q$.`, how: 'Type p, then q, separated by a comma.', nums: [p, q], ordered: true, a: `(x ${sg(p)})^2 ${sg(q)}`,
+        sol: [`\\text{Half of } ${b} \\text{ is } ${p}`, `(x ${sg(p)})^2 = ${P([1, b, p * p])}`, `${P([1, b, c])} = (x ${sg(p)})^2 ${sg(q)}`] };
+    }
+    if (t === 1) {
+      const a = r.pick([2, 3, -1, -2]), h = r.nz(-4, 4), k = r.int(-10, 10), b = -2 * a * h, c = a * h * h + k, fa = a === -1 ? '-' : String(a);
+      return { q: `Find the coordinates of the ${a > 0 ? 'minimum' : 'maximum'} point of $y = ${P([a, b, c])}$.`, how: 'Type the x- and y-coordinates, separated by a comma.', nums: [h, k], ordered: true, a: `(${h}, ${k})`,
+        sol: [`y = ${fa}(${P([1, -2 * h, 0])}) ${sg(c)}`, `= ${fa}(x ${sg(-h)})^2 ${sg(-a * h * h)} ${sg(c)}`, `= ${fa}(x ${sg(-h)})^2 ${sg(k)}`, `\\text{${a > 0 ? 'Minimum' : 'Maximum'} point } (${h}, ${k})`] };
+    }
+    const r1 = r.int(-7, 4), r2 = r1 + r.int(1, 8), b = -(r1 + r2), c = r1 * r2, gt = r() < 0.5, st = r() < 0.5, lt = st ? '<' : '\\le', gtS = st ? '>' : '\\ge';
+    return { q: `Solve $${P([1, b, c])} ${gt ? gtS : lt} 0$. The answer is ${gt ? `$x ${lt} p$ or $x ${gtS} q$` : `$p ${lt} x ${lt} q$`}: type $p$ then $q$.`, how: 'Type p, then q, separated by a comma.', nums: [r1, r2], ordered: true,
+      a: gt ? `x ${lt} ${r1} \\text{ or } x ${gtS} ${r2}` : `${r1} ${lt} x ${lt} ${r2}`,
+      sol: [`${P([1, b, c])} = (x ${sg(-r1)})(x ${sg(-r2)})`, `\\text{Roots: } x = ${r1}, \\ x = ${r2}`, `\\text{The curve is ${gt ? 'above' : 'below'} the axis ${gt ? 'outside' : 'between'} the roots}`] };
+  };
+  G['am-disc'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const a = r.nz(-4, 5), b = r.int(-9, 9), c = r.nz(-8, 8), D = b * b - 4 * a * c, w = D > 0 ? 'two distinct real roots' : D === 0 ? 'one repeated root' : 'no real roots';
+      return { q: `Find the discriminant of $${P([a, b, c])} = 0$, and say how many real roots the equation has. Type the discriminant.`, how: one, nums: [D], a: `${D}\\text{, so ${w}}`,
+        sol: [`b^2 - 4ac = ${sq(b)}^2 - 4(${a})(${c})`, `= ${D}`, `\\text{${D > 0 ? 'Positive' : D === 0 ? 'Zero' : 'Negative'}: ${w}}`] };
+    }
+    if (t === 1) {
+      const m = r.int(1, 6), c = m * m;
+      return { q: `Find the values of $k$ for which $x^2 + kx + ${c} = 0$ has equal roots.`, how: nums, nums: [2 * m, -2 * m], a: `k = \\pm ${2 * m}`,
+        sol: [`\\text{Equal roots: } b^2 - 4ac = 0`, `k^2 - 4(1)(${c}) = 0`, `k^2 = ${4 * c}`, `k = \\pm ${2 * m}`] };
+    }
+    if (t === 2) {
+      const b = r.int(-6, 6), m = b - 2 * r.nz(-3, 3), c = r.int(-6, 9), h = (b - m) / 2, k = c - h * h, L = m === 0 ? 'k' : `${P([m, 0])} + k`;
+      return { q: `The line $y = ${L}$ is a tangent to the curve $y = ${P([1, b, c])}$. Find $k$.`, how: one, nums: [k], a: `k = ${k}`,
+        sol: [`${P([1, b, c])} = ${L}`, `x^2${tm(b - m, 'x')} + (${c} - k) = 0`, `\\text{Tangent, so one repeated root: } (${b - m})^2 - 4(${c} - k) = 0`, `k = ${k}`] };
+    }
+    const m = r.int(2, 7), c = m * m;
+    return { q: `Find the set of values of $k$ for which $x^2 + kx + ${c} = 0$ has no real roots. The answer is $p < k < q$: type $p$ then $q$.`, how: 'Type p, then q, separated by a comma.', nums: [-2 * m, 2 * m], ordered: true, a: `${-2 * m} < k < ${2 * m}`,
+      sol: [`\\text{No real roots: } k^2 - 4(1)(${c}) < 0`, `k^2 < ${4 * c}`, `${-2 * m} < k < ${2 * m}`] };
+  };
+  G['am-poly'] = (r) => {
+    const t = r.int(0, 3);
+    const roots = () => { const s = new Set(); while (s.size < 3) s.add(r.int(-5, 5)); return [...s]; };
+    const cub = ([p, q, w]) => [1, -(p + q + w), p * q + p * w + q * w, -p * q * w];
+    if (t === 0) {
+      const cs = [1, r.int(-5, 5), r.int(-9, 9), r.int(-9, 9)], k = r.nz(-3, 3), v = amVal(cs, k);
+      return { q: `Find the remainder when $${P(cs)}$ is divided by $x ${sg(-k)}$.`, how: one, nums: [v], a: String(v),
+        sol: [`\\text{Remainder} = p(${k})`, `= ${amSub(cs, k)}`, `= ${v}`] };
+    }
+    if (t === 1) {
+      let rs = roots(); if (rs[0] === 0) rs = [rs[1], rs[0], rs[2]];
+      const cs = cub(rs), k = rs[0];
+      if (!cs[1]) return G['am-poly'](r);
+      return { q: `$x ${sg(-k)}$ is a factor of $x^3 + ax^2${tm(cs[2], 'x')} ${sg(cs[3])}$. Find the value of $a$.`, how: one, nums: [cs[1]], a: `a = ${cs[1]}`,
+        sol: [`p(${k}) = 0`, `${amAt(k, 3)} + a${amAt(k, 2)}${cs[2] ? ` ${cs[2] < 0 ? '-' : '+'} ${Math.abs(cs[2])}(${k})` : ''} ${sg(cs[3])} = 0`, `${k * k}a ${sg(k ** 3 + cs[2] * k + cs[3])} = 0`, `a = ${cs[1]}`] };
+    }
+    if (t === 2) {
+      const rs = roots(), cs = cub(rs), [p, q, w] = rs;
+      return { q: `Solve $${P(cs)} = 0$.`, how: nums, nums: rs, a: `x = ${p}, \\ ${q} \\text{ or } ${w}`,
+        sol: [`p(${p}) = 0, \\text{ so } (x ${sg(-p)}) \\text{ is a factor}`, `${P(cs)} = (x ${sg(-p)})(${P([1, -(q + w), q * w])})`, `= (x ${sg(-p)})(x ${sg(-q)})(x ${sg(-w)})`, `x = ${p}, \\ ${q}, \\ ${w}`] };
+    }
+    const cs = [r.nz(1, 3), r.int(-5, 5), r.int(-6, 6), r.int(-9, 9)], a = 2, b = r.pick([1, -1, 3, -3]);
+    const num = cs[0] * b ** 3 + cs[1] * b * b * a + cs[2] * b * a * a + cs[3] * a ** 3;
+    return { q: `Find the remainder when $${P(cs)}$ is divided by $${P([a, -b])}$.`, how: one, nums: [num / a ** 3], a: F(num, a ** 3),
+      sol: [`\\text{Remainder} = p\\left(${F(b, a)}\\right)`, `= ${amSub(cs, F(b, a))}`, `= ${F(num, a ** 3)}`] };
+  };
+  G['am-modulus'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const a = r.int(1, 3), x2 = r.int(-6, 3), x1 = x2 + 2 * r.int(1, 4), b = (-a * (x1 + x2)) / 2, c = (a * (x1 - x2)) / 2;
+      return { q: `Solve $|${P([a, b])}| = ${c}$.`, how: nums, nums: [x1, x2], a: `x = ${x1} \\text{ or } x = ${x2}`,
+        sol: [`${P([a, b])} = ${c} \\text{ or } ${P([a, b])} = -${c}`, `x = ${x1} \\text{ or } x = ${x2}`] };
+    }
+    if (t === 1 || t === 2) {
+      const h = r.int(-5, 5), k = r.int(1, 6), lt = t === 1;
+      return { q: `Solve $|x ${sg(-h)}| ${lt ? '<' : '>'} ${k}$. The answer is ${lt ? '$p < x < q$' : '$x < p$ or $x > q$'}: type $p$ then $q$.`, how: 'Type p, then q, separated by a comma.', nums: [h - k, h + k], ordered: true,
+        a: lt ? `${h - k} < x < ${h + k}` : `x < ${h - k} \\text{ or } x > ${h + k}`,
+        sol: [lt ? `-${k} < x ${sg(-h)} < ${k}` : `x ${sg(-h)} < -${k} \\text{ or } x ${sg(-h)} > ${k}`, lt ? `${h - k} < x < ${h + k}` : `x < ${h - k} \\text{ or } x > ${h + k}`] };
+    }
+    const b = r.int(-5, 5), a = b + 3 * r.nz(-3, 3), x1 = a + b, x2 = (a - b) / 3;
+    return { q: `Solve $|${P([2, -a])}| = |x ${sg(b)}|$.`, how: nums, nums: x1 === x2 ? [x1] : [x1, x2], a: x1 === x2 ? `x = ${x1}` : `x = ${x1} \\text{ or } x = ${x2}`,
+      sol: [`${P([2, -a])} = x ${sg(b)} \\text{ gives } x = ${x1}`, `${P([2, -a])} = -(x ${sg(b)}) \\text{ gives } 3x = ${a - b}, \\ x = ${x2}`] };
+  };
+  /* lattice points on circles, for lines that meet them at whole-number points */
+  const AMCIRC = [25, 50, 65, 85, 100, 169].map((R2) => { const pts = []; for (let x = -13; x <= 13; x++) for (let y = -13; y <= 13; y++) if (x * x + y * y === R2) pts.push([x, y]); return [R2, pts]; });
+  G['am-simul'] = (r) => {
+    const t = r.int(0, 2);
+    if (t === 0) {
+      for (let k = 0; k < 200; k++) {
+        const [R2, pts] = r.pick(AMCIRC), A = r.pick(pts), B = r.pick(pts);
+        if (A[0] === B[0]) continue; const m = (B[1] - A[1]) / (B[0] - A[0]); if (!Number.isInteger(m) || Math.abs(m) > 4 || m === 0) continue;
+        const c = A[1] - m * A[0], line = `${P([m, c])}`;
+        return { q: `Find the $x$-coordinates of the points where the line $y = ${line}$ meets the curve $x^2 + y^2 = ${R2}$.`, how: nums, nums: [A[0], B[0]], a: `x = ${A[0]} \\text{ and } x = ${B[0]}`,
+          sol: [`x^2 + (${line})^2 = ${R2}`, `${P([1 + m * m, 2 * m * c, c * c - R2])} = 0`, `x = ${A[0]} \\text{ or } x = ${B[0]}`, `\\text{Points } (${A[0]}, ${A[1]}) \\text{ and } (${B[0]}, ${B[1]})`] };
+      }
+    }
+    const p = r.nz(-6, 6); let q = r.nz(-6, 6); if (q === p) q = -p === p ? p + 1 : -p;
+    if (t === 1) {
+      const c = -(p + q), k = -p * q;
+      return { q: `Solve the simultaneous equations $xy = ${k}$ and $y = ${P([1, c])}$. Type the values of $x$.`, how: nums, nums: [p, q], a: `x = ${p} \\text{ or } x = ${q}`,
+        sol: [`x(${P([1, c])}) = ${k}`, `${P([1, c, -k])} = 0`, `(x ${sg(-p)})(x ${sg(-q)}) = 0`, `x = ${p} \\text{ or } ${q}`] };
+    }
+    const c = r.int(-6, 6), b = 2 - (p + q), d = c + p * q;
+    return { q: `Find the $x$-coordinates of the points where the line $y = ${P([2, c])}$ meets the curve $y = ${P([1, b, d])}$.`, how: nums, nums: [p, q], a: `x = ${p} \\text{ and } x = ${q}`,
+      sol: [`${P([1, b, d])} = ${P([2, c])}`, `${P([1, b - 2, d - c])} = 0`, `(x ${sg(-p)})(x ${sg(-q)}) = 0`, `x = ${p} \\text{ or } ${q}`] };
+  };
+  G['am-logs'] = (r) => {
+    const t = r.int(0, 4);
+    if (t === 0) {
+      const b = r.pick([2, 3, 5, 10]), n = r.pick([2, 3, 4, -1, -2, 0.5]), v = n === 0.5 ? `\\sqrt{${b}}` : n < 0 ? `\\frac{1}{${b ** -n}}` : String(b ** n);
+      return { q: `Find the value of $\\log_{${b}} ${v}$.`, how: one, nums: [n], a: n === 0.5 ? '\\frac{1}{2}' : String(n),
+        sol: [`${v} = ${b}^{${n === 0.5 ? '\\frac12' : n}}`, `\\log_{${b}} ${v} = ${n === 0.5 ? '\\frac12' : n}`] };
+    }
+    if (t === 1) {
+      const b = r.pick([2, 3]), w = b === 2 ? r.pick([3, 5, 7]) : r.pick([2, 4, 5]), j = r.int(1, 2), m = b ** j * w;
+      return { q: `Without a calculator, find the value of $2\\log_{${b}} ${m} - \\log_{${b}} ${w * w}$.`, how: one, nums: [2 * j], a: String(2 * j),
+        sol: [`2\\log_{${b}} ${m} = \\log_{${b}} ${m * m}`, `\\log_{${b}} ${m * m} - \\log_{${b}} ${w * w} = \\log_{${b}} \\frac{${m * m}}{${w * w}} = \\log_{${b}} ${b ** (2 * j)}`, `= ${2 * j}`] };
+    }
+    if (t === 2) {
+      const a = r.pick([2, 3, 5, 7]), c = r.int(4, 90), x = Math.log(c) / Math.log(a);
+      if (Number.isInteger(rd(x, 9))) return G['am-logs'](r);
+      return { q: `Solve $${a}^x = ${c}$, giving your answer correct to 3 significant figures.`, how: sf3, nums: [x], sf: 3, a: String(EL.sig(x, 3)),
+        sol: [`x\\lg ${a} = \\lg ${c}`, `x = \\frac{\\lg ${c}}{\\lg ${a}}`, `x = ${EL.sig(x, 3)}`] };
+    }
+    if (t === 3) {
+      const b = r.pick([2, 3, 5]), n = r.int(1, 3), p = r.int(-5, 6), x = b ** n - p;
+      return { q: `Solve $\\log_{${b}}(x ${sg(p)}) = ${n}$.`, how: one, nums: [x], a: `x = ${x}`, sol: [`x ${sg(p)} = ${b}^{${n}} = ${b ** n}`, `x = ${x}`] };
+    }
+    const i = r.int(1, 3), u = 2 ** i, w = r.int(1, 5), B = w - u, Cc = -w * u;
+    return { q: `Solve $4^x ${tm(B, '(2^x)')} ${sg(Cc)} = 0$.`, how: one, nums: [i], a: `x = ${i}`,
+      sol: [`\\text{Let } u = 2^x \\text{, so } 4^x = u^2`, `${P([1, B, Cc]).replace(/x/g, 'u')} = 0`, `(u - ${u})(u + ${w}) = 0`, `2^x = ${u} \\text{ (}2^x = -${w}\\text{ is impossible)}`, `x = ${i}`] };
+  };
+  G['am-expgraph'] = (r) => {
+    const t = r.int(0, 4);
+    if (t === 0) {
+      const a = r.pick([2, 3, 4, 0.5]), c = r.int(2, 30), x = Math.log(c) / a, aT = a === 0.5 ? '\\frac{x}{2}' : `${a}x`;
+      return { q: `Solve $e^{${aT}} = ${c}$, giving your answer correct to 3 significant figures.`, how: sf3, nums: [x], sf: 3, a: `x = ${EL.sig(x, 3)}`,
+        sol: [`${aT} = \\ln ${c}`, `x = ${a === 0.5 ? `2\\ln ${c}` : `\\frac{\\ln ${c}}{${a}}`}`, `x = ${EL.sig(x, 3)}`] };
+    }
+    if (t === 1) {
+      const a = r.int(1, 4), b = r.int(-3, 5), c = r.pick([1, 2, 0.5, 3]), x = (Math.exp(c) - b) / a;
+      return { q: `Solve $\\ln(${P([a, b])}) = ${c}$, giving your answer correct to 3 significant figures.`, how: sf3, nums: [x], sf: 3, a: `x = ${EL.sig(x, 3)}`,
+        sol: [`${P([a, b])} = e^{${c}}`, `x = \\frac{e^{${c}} ${sg(-b)}}{${a}}`, `x = ${EL.sig(x, 3)}`] };
+    }
+    if (t === 2) {
+      const A = r.nz(-4, 5), k = r.nz(-3, 3), c = r.nz(-6, 6), asy = r() < 0.5;
+      return { q: asy ? `Write down the equation of the asymptote of $y = ${A === 1 ? '' : A === -1 ? '-' : A}e^{${k === 1 ? '' : k === -1 ? '-' : k}x} ${sg(c)}$. Type the number $c$ in $y = c$.` : `Find the $y$-coordinate of the point where $y = ${A === 1 ? '' : A === -1 ? '-' : A}e^{${k === 1 ? '' : k === -1 ? '-' : k}x} ${sg(c)}$ meets the $y$-axis.`,
+        how: one, nums: [asy ? c : A + c], a: asy ? `y = ${c}` : String(A + c),
+        sol: asy ? [`e^{${k}x} \\to 0 \\text{ as } x \\to ${k > 0 ? '-' : ''}\\infty`, `y \\to ${c}`] : [`x = 0: \\ y = ${A}e^0 ${sg(c)}`, `= ${A + c}`] };
+    }
+    if (t === 3) {
+      const p = r.int(2, 6); let q = r.int(2, 7); if (q === p) q = p + 1;
+      return { q: `Solve $e^{2x} - ${p + q}e^x + ${p * q} = 0$, giving your answers correct to 3 significant figures.`, how: 'Type both values, separated by a comma, to 3 significant figures.', nums: [Math.log(p), Math.log(q)], sf: 3, a: `x = \\ln ${p} = ${EL.sig(Math.log(p), 3)} \\text{ or } x = \\ln ${q} = ${EL.sig(Math.log(q), 3)}`,
+        sol: [`(e^x - ${p})(e^x - ${q}) = 0`, `e^x = ${p} \\text{ or } e^x = ${q}`, `x = \\ln ${p} \\text{ or } \\ln ${q}`] };
+    }
+    const N0 = r.pick([200, 500, 800, 1000]), k = r.pick([0.05, 0.1, 0.2, 0.3, 0.04]), T = Math.log(2) / k;
+    return { q: `The mass of a substance is $m = ${N0}e^{-${k}t}$ grams after $t$ days. Find the time for the mass to halve, correct to 3 significant figures.`, how: sf3, nums: [T], sf: 3, a: `${EL.sig(T, 3)} \\text{ days}`,
+      sol: [`${N0 / 2} = ${N0}e^{-${k}t}`, `e^{-${k}t} = \\frac12`, `-${k}t = \\ln \\frac12`, `t = \\frac{\\ln 2}{${k}} = ${EL.sig(T, 3)}`] };
+  };
+  G['am-coord'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const x1 = r.int(-6, 4), y1 = r.int(-6, 6), x2 = x1 + 2 * r.nz(-3, 4), y2 = y1 + 2 * r.nz(-3, 4), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, p = y2 - y1, q = x2 - x1;
+      const c = my + (q / p) * mx, cT = fracOf(c), mT = F(-q, p);
+      return { q: `$A$ is $(${x1}, ${y1})$ and $B$ is $(${x2}, ${y2})$. Find the equation of the perpendicular bisector of $AB$, in the form $y = mx + c$.`, how: ex(), expr: `(${-q})/(${p})*x+(${c})`, a: `y = ${mT}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\text{Midpoint } (${mx}, ${my})`, `m_{AB} = ${F(p, q)}, \\text{ so the perpendicular gradient is } ${mT}`, `y - ${sq(my)} = ${mT}(x - ${sq(mx)})`, `y = ${mT}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
+    }
+    if (t === 1) {
+      const [dx, dy] = r.pick([[3, 4], [5, 12], [6, 8], [8, 15], [2, 3], [1, 4], [4, 7]]), x1 = r.int(-5, 5), y1 = r.int(-5, 5), x2 = x1 + dx * r.sign(), y2 = y1 + dy * r.sign(), L = Math.sqrt(dx * dx + dy * dy), ok = Number.isInteger(L);
+      return { q: `Find the length of the line from $(${x1}, ${y1})$ to $(${x2}, ${y2})$${ok ? '' : ', correct to 3 significant figures'}.`, how: ok ? one : sf3, nums: [L], sf: ok ? undefined : 3, a: ok ? String(L) : `\\sqrt{${dx * dx + dy * dy}} = ${EL.sig(L, 3)}`,
+        sol: [`\\sqrt{(${x2} - ${sq(x1)})^2 + (${y2} - ${sq(y1)})^2}`, `= \\sqrt{${dx * dx + dy * dy}}`, ok ? `= ${L}` : `= ${EL.sig(L, 3)}`] };
+    }
+    if (t === 2) {
+      const m = r.nz(-4, 4), c0 = r.int(-6, 6), a = r.int(-5, 5), b = r.int(-6, 6), perp = r() < 0.6, M = perp ? -1 / m : m, c = b - M * a;
+      return { q: `Find the equation of the line through $(${a}, ${b})$ that is ${perp ? 'perpendicular' : 'parallel'} to $y = ${P([m, c0])}$, in the form $y = mx + c$.`, how: ex(), expr: `(${M})*x+(${c})`, a: `y = ${perp ? F(-1, m) : m}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\text{Gradient } ${perp ? `-\\frac{1}{${m}} = ${F(-1, m)}` : m}`, `y - ${sq(b)} = ${perp ? F(-1, m) : m}(x - ${sq(a)})`, `y = ${perp ? F(-1, m) : m}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
+    }
+    const A = [r.int(-5, 0), r.int(-5, 0)], B = [r.int(1, 6), r.int(-5, 1)], C = [r.int(-3, 4), r.int(2, 7)];
+    const s2 = A[0] * B[1] - B[0] * A[1] + B[0] * C[1] - C[0] * B[1] + C[0] * A[1] - A[0] * C[1], area = Math.abs(s2) / 2;
+    if (!area) return G['am-coord'](r);
+    return { q: `Find the area of the triangle with vertices $(${A})$, $(${B})$ and $(${C})$.`, how: one, nums: [area], a: String(area),
+      sol: [`\\frac12\\left|x_1y_2 - x_2y_1 + x_2y_3 - x_3y_2 + x_3y_1 - x_1y_3\\right|`, `= \\frac12|${s2}|`, `= ${area}`] };
+  };
+  G['am-linearise'] = (r) => {
+    const t = r.int(0, 2), X1 = r.int(1, 4) / 10, X2 = X1 + r.int(3, 6) / 10;
+    if (t === 0) {
+      const n = r.pick([2, 3, 1.5, -1, 0.5, -2]), c = r.pick([0.3, 0.5, 0.7, 0.9, 1.2]), Y1 = rd(n * X1 + c, 2), Y2 = rd(n * X2 + c, 2), a = 10 ** c;
+      return { q: `Variables $x$ and $y$ satisfy $y = ax^n$. The graph of $\\lg y$ against $\\lg x$ is a straight line through $(${X1}, ${Y1})$ and $(${rd(X2, 1)}, ${Y2})$. Find $n$ and $a$, giving $a$ correct to 3 significant figures.`, how: 'Type n, then a, separated by a comma.', nums: [n, a], ordered: true, sf: 3,
+        a: `n = ${n}, \\ a = ${EL.sig(a, 3)}`, sol: [`\\lg y = n\\lg x + \\lg a`, `n = \\frac{${Y2} - ${sq(Y1)}}{${rd(X2, 1)} - ${X1}} = ${n}`, `\\lg a = ${Y1} - ${n}(${X1}) = ${c}`, `a = 10^{${c}} = ${EL.sig(a, 3)}`] };
+    }
+    if (t === 1) {
+      const B = r.pick([2, 3, 1.5, 0.5, 4]), A = r.pick([2, 3, 5, 8, 12]), g = Math.log10(B), c = Math.log10(A), x1 = r.int(1, 3), x2 = x1 + r.int(2, 4), Y1 = rd(g * x1 + c, 3), Y2 = rd(g * x2 + c, 3);
+      return { q: `Variables $x$ and $y$ satisfy $y = Ab^x$. The graph of $\\lg y$ against $x$ is a straight line through $(${x1}, ${Y1})$ and $(${x2}, ${Y2})$. Find $A$ and $b$, correct to 2 significant figures.`, how: 'Type A, then b, separated by a comma, to 2 significant figures.', nums: [A, B], ordered: true, sf: 2, tol: 0.02,
+        a: `A = ${A}, \\ b = ${B}`, sol: [`\\lg y = x\\lg b + \\lg A`, `\\lg b = \\frac{${Y2} - ${Y1}}{${x2} - ${x1}} = ${rd((Y2 - Y1) / (x2 - x1), 3)}`, `b = ${B}`, `\\lg A = ${Y1} - ${x1}\\lg b = ${rd(c, 3)}, \\ A = ${A}`] };
+    }
+    const k = r.pick([0.2, 0.5, -0.3, 0.8, -0.5]), A = r.pick([2, 4, 5, 10]), x1 = r.int(1, 3), x2 = x1 + r.int(2, 4), Y1 = rd(k * x1 + Math.log(A), 3), Y2 = rd(k * x2 + Math.log(A), 3);
+    return { q: `Variables $x$ and $y$ satisfy $y = Ae^{kx}$. The graph of $\\ln y$ against $x$ is a straight line through $(${x1}, ${Y1})$ and $(${x2}, ${Y2})$. Find $k$ and $A$, correct to 2 significant figures.`, how: 'Type k, then A, separated by a comma, to 2 significant figures.', nums: [k, A], ordered: true, sf: 2, tol: 0.02,
+      a: `k = ${k}, \\ A = ${A}`, sol: [`\\ln y = kx + \\ln A`, `k = \\frac{${Y2} - ${sq(Y1)}}{${x2} - ${x1}} = ${k}`, `\\ln A = ${Y1} - ${k}(${x1}) = ${rd(Math.log(A), 3)}`, `A = ${A}`] };
+  };
+  G['am-circle'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const a = r.int(-6, 6), b = r.int(-6, 6), R = r.int(2, 9), c = a * a + b * b - R * R;
+      return { q: `Find the centre and radius of the circle $x^2 + y^2${tm(-2 * a, 'x')}${tm(-2 * b, 'y')} ${sg(c)} = 0$. Type the coordinates of the centre, then the radius.`, how: 'Type the x- and y-coordinates of the centre, then the radius, separated by commas.', nums: [a, b, R], ordered: true, a: `\\text{Centre } (${a}, ${b}), \\text{ radius } ${R}`,
+        sol: [`${amSqr('x', a)} + ${amSqr('y', b)} = ${a * a} + ${b * b} ${sg(-c)}`, `${amSqr('x', a)} + ${amSqr('y', b)} = ${R * R}`, `\\text{Centre } (${a}, ${b}), \\text{ radius } ${R}`] };
+    }
+    if (t === 1) {
+      const a = r.int(-5, 5), b = r.int(-5, 5), px = a + r.nz(-5, 5), py = b + r.nz(-5, 5), k = (px - a) ** 2 + (py - b) ** 2;
+      return { q: `A circle has centre $(${a}, ${b})$ and passes through $(${px}, ${py})$. Its equation is $${amSqr('x', a)} + ${amSqr('y', b)} = k$. Find $k$.`, how: one, nums: [k], a: `k = ${k}`,
+        sol: [`k = r^2 = (${px} - ${sq(a)})^2 + (${py} - ${sq(b)})^2`, `= ${k}`] };
+    }
+    if (t === 2) {
+      const a = r.int(-4, 4), b = r.int(-4, 4), dx = r.nz(-4, 4), dy = r.nz(-4, 4), x1 = a + dx, y1 = b + dy, m = -dx / dy, c = y1 - m * x1;
+      return { q: `The point $(${x1}, ${y1})$ lies on the circle $${amSqr('x', a)} + ${amSqr('y', b)} = ${dx * dx + dy * dy}$. Find the equation of the tangent at this point, in the form $y = mx + c$.`, how: ex(), expr: `(${m})*x+(${c})`, a: `y = ${F(-dx, dy)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\text{Gradient of the radius} = ${F(dy, dx)}`, `\\text{Tangent gradient} = ${F(-dx, dy)}`, `y - ${sq(y1)} = ${F(-dx, dy)}(x - ${sq(x1)})`, `y = ${F(-dx, dy)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
+    }
+    const s = r.int(1, 5), R2 = 2 * s * s;
+    return { q: `Find the values of $k$ for which the line $y = x + k$ is a tangent to the circle $x^2 + y^2 = ${R2}$.`, how: nums, nums: [2 * s, -2 * s], a: `k = \\pm ${2 * s}`,
+      sol: [`x^2 + (x + k)^2 = ${R2}`, `2x^2 + 2kx + k^2 - ${R2} = 0`, `\\text{Tangent: } (2k)^2 - 4(2)(k^2 - ${R2}) = 0`, `k^2 = ${2 * R2}, \\ k = \\pm ${2 * s}`] };
+  };
+  G['am-radians'] = (r) => {
+    const t = r.int(0, 4);
+    if (t === 0) {
+      const [p, q] = r.pick([[1, 6], [1, 4], [1, 3], [2, 3], [3, 4], [5, 6], [7, 6], [5, 4], [4, 3], [3, 2], [5, 3], [7, 4], [11, 6]]), d = (180 * p) / q;
+      return { q: `Write $${d}°$ in radians, as a multiple of $\\pi$.`, how: 'Type a number; you may use pi, e.g. 2pi/3.', nums: [(p * Math.PI) / q], a: `\\frac{${p === 1 ? '' : p}\\pi}{${q}}`,
+        sol: [`${d}° = ${d} \\times \\frac{\\pi}{180}`, `= \\frac{${p === 1 ? '' : p}\\pi}{${q}}`] };
+    }
+    if (t === 1) {
+      const R = r.int(3, 15), th = r.pick([0.6, 0.8, 1.2, 1.5, 2, 2.4, 0.9]), s = R * th, A = 0.5 * R * R * th, arc = r() < 0.5;
+      return { q: `A sector has radius $${R}$ cm and angle $${th}$ radians. Find its ${arc ? 'arc length' : 'area'}.`, how: one, nums: [arc ? s : A], a: arc ? `${rd(s, 4)} \\text{ cm}` : `${rd(A, 4)} \\text{ cm}^2`,
+        sol: arc ? [`s = r\\theta = ${R} \\times ${th}`, `= ${rd(s, 4)}`] : [`A = \\frac12r^2\\theta = \\frac12 \\times ${R}^2 \\times ${th}`, `= ${rd(A, 4)}`] };
+    }
+    if (t === 2) {
+      const R = r.int(4, 12), th = r.pick([0.8, 1.2, 1.5, 2, 2.5, 1.1]), S = 0.5 * R * R * (th - Math.sin(th));
+      return { q: `A chord cuts off a segment from a circle of radius $${R}$ cm; the chord subtends $${th}$ radians at the centre. Find the area of the segment, correct to 3 significant figures.`, how: sf3, nums: [S], sf: 3, a: `${EL.sig(S, 3)} \\text{ cm}^2`,
+        sol: [`\\frac12r^2\\theta - \\frac12r^2\\sin\\theta`, `= \\frac12(${R})^2(${th} - \\sin ${th})`, `= ${EL.sig(S, 3)}`] };
+    }
+    if (t === 3) {
+      const R = r.int(4, 10), th = r.pick([0.5, 0.8, 1.2, 1.5, 2]), A = 0.5 * R * R * th, P2 = 2 * R + R * th;
+      return { q: `A sector of a circle of radius $${R}$ cm has area $${rd(A, 4)}$ cm$^2$. Find its perimeter.`, how: one, nums: [P2], a: `${rd(P2, 4)} \\text{ cm}`,
+        sol: [`\\frac12(${R})^2\\theta = ${rd(A, 4)}, \\text{ so } \\theta = ${th}`, `\\text{Perimeter} = 2r + r\\theta = ${2 * R} + ${R}(${th})`, `= ${rd(P2, 4)}`] };
+    }
+    const th = r.pick([0.5, 1, 1.5, 2, 2.5, 3, 0.7]), d = (th * 180) / Math.PI;
+    return { q: `Convert $${th}$ radians to degrees, correct to 1 decimal place.`, how: dp(1), nums: [d], dp: 1, a: `${rd(d, 1)}°`, sol: [`${th} \\times \\frac{180}{\\pi}`, `= ${rd(d, 1)}°`] };
+  };
+  G['am-trigfn'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const fn = r.pick(['sin', 'cos', 'tan']), d = r.pick([30, 45, 60, 120, 135, 150, 210, 225, 240, 300, 315, 330]), v = amTrig(fn, d);
+      return { q: `Find the exact value of $\\${fn} ${d}°$.`, how: 'Type the exact value, e.g. sqrt(3)/2 or -1/2.', nums: [v], a: amExact(v),
+        sol: [`\\text{Reference angle } ${d <= 180 ? 180 - d < d ? 180 - d : d : d < 270 ? d - 180 : 360 - d}°`, `\\text{${d < 90 ? 'First' : d < 180 ? 'Second' : d < 270 ? 'Third' : 'Fourth'} quadrant: } \\${fn} \\text{ is ${v < 0 ? 'negative' : 'positive'}}`, `\\${fn} ${d}° = ${amExact(v)}`] };
+    }
+    if (t === 1) {
+      const a = r.nz(-4, 5), b = r.pick([1, 2, 3, 4, 0.5]), c = r.int(-4, 4), fn = r.pick(['sin', 'cos']), ask = r.int(0, 2), bT = b === 1 ? '' : b === 0.5 ? '\\tfrac12' : b;
+      const ans = ask === 0 ? Math.abs(a) + c : ask === 1 ? c - Math.abs(a) : 360 / b;
+      return { q: `For $y = ${a === 1 ? '' : a === -1 ? '-' : a}\\${fn} ${bT}x ${sg(c)}$, with $x$ in degrees, find ${ask === 0 ? 'the greatest value of $y$' : ask === 1 ? 'the least value of $y$' : 'the period'}.`, how: one, nums: [ans], a: ask === 2 ? `${ans}°` : String(ans),
+        sol: ask === 2 ? [`\\text{Period} = \\frac{360°}{${b}}`, `= ${ans}°`] : [`\\text{Amplitude } |${a}| = ${Math.abs(a)}`, `${ask === 0 ? 'y_{\\max}' : 'y_{\\min}'} = ${c} ${ask === 0 ? '+' : '-'} ${Math.abs(a)} = ${ans}`] };
+    }
+    if (t === 2) {
+      const fn = r.pick(['sec', 'cosec', 'cot']), d = r.pick(fn === 'cot' ? [30, 45, 60, 120, 135, 150] : fn === 'sec' ? [45, 60, 120, 135, 300, 315] : [30, 45, 150, 135, 210, 330]), v = amTrig(fn, d);
+      return { q: `Find the exact value of $\\${fn === 'cosec' ? 'operatorname{cosec}' : fn} ${d}°$.`, how: 'Type the exact value, e.g. 2/sqrt(3) or -sqrt(2).', nums: [v], a: amExact(v),
+        sol: [`\\${fn === 'cosec' ? 'operatorname{cosec}' : fn} ${d}° = \\frac{1}{\\${fn === 'sec' ? 'cos' : fn === 'cosec' ? 'sin' : 'tan'} ${d}°}`, `= \\frac{1}{${amExact(1 / v)}}`, `= ${amExact(v)}`] };
+    }
+    const [p, h, q] = r.pick([[3, 5, 4], [5, 13, 12], [8, 17, 15], [7, 25, 24], [4, 5, 3]]), quad = r.pick([2, 3, 4]);
+    const sn = quad === 2 ? p : -p, cs = quad === 4 ? q : -q, want = r.pick(['cos', 'tan']), v = want === 'cos' ? cs / h : sn / cs;
+    return { q: `Given that $\\sin x = ${F(sn, h)}$ and $${quad === 2 ? '90° < x < 180°' : quad === 3 ? '180° < x < 270°' : '270° < x < 360°'}$, find the exact value of $\\${want} x$.`, how: 'Type the exact value, e.g. -3/4.', nums: [v], a: want === 'cos' ? F(cs, h) : F(sn, cs),
+      sol: [`\\cos^2 x = 1 - \\left(${F(sn, h)}\\right)^2 = ${F(q * q, h * h)}`, `\\cos x = ${F(cs, h)} \\text{ (${quad === 4 ? 'positive' : 'negative'} in this quadrant)}`, want === 'cos' ? `\\cos x = ${F(cs, h)}` : `\\tan x = \\frac{\\sin x}{\\cos x} = ${F(sn, cs)}`] };
+  };
+  /* equations whose solutions are known exactly: [equation, solutions in degrees for 0° ≤ x ≤ 360°, working] */
+  const AMEQ = [
+    ['2\\cos^2 x - \\cos x - 1 = 0', [0, 120, 240, 360], ['(2\\cos x + 1)(\\cos x - 1) = 0', '\\cos x = -\\tfrac12 \\text{ or } \\cos x = 1']],
+    ['2\\sin^2 x - \\sin x - 1 = 0', [90, 210, 330], ['(2\\sin x + 1)(\\sin x - 1) = 0', '\\sin x = -\\tfrac12 \\text{ or } \\sin x = 1']],
+    ['2\\sin^2 x + 3\\cos x = 3', [0, 60, 300, 360], ['2(1 - \\cos^2 x) + 3\\cos x = 3', '2\\cos^2 x - 3\\cos x + 1 = 0', '(2\\cos x - 1)(\\cos x - 1) = 0']],
+    ['\\tan^2 x = 3', [60, 120, 240, 300], ['\\tan x = \\pm\\sqrt{3}']],
+    ['2\\cos^2 x = 1 + \\sin x', [30, 150, 270], ['2(1 - \\sin^2 x) = 1 + \\sin x', '2\\sin^2 x + \\sin x - 1 = 0', '(2\\sin x - 1)(\\sin x + 1) = 0']],
+    ['\\sec^2 x = 2\\tan x', [45, 225], ['1 + \\tan^2 x = 2\\tan x', '(\\tan x - 1)^2 = 0', '\\tan x = 1']],
+    ['\\sin x = \\sqrt{3}\\cos x', [60, 240], ['\\tan x = \\sqrt{3}']],
+    ['4\\sin^2 x = 3', [60, 120, 240, 300], ['\\sin x = \\pm\\tfrac{\\sqrt{3}}{2}']],
+    ['2\\sin x\\cos x = \\sin x', [0, 60, 180, 300, 360], ['\\sin x(2\\cos x - 1) = 0', '\\sin x = 0 \\text{ or } \\cos x = \\tfrac12']]
+  ];
+  G['am-trigeq'] = (r) => {
+    const t = r.int(0, 2);
+    if (t === 0) {
+      const fn = r.pick(['sin', 'cos', 'tan']), k = fn === 'tan' ? r.pick([0.5, 1.5, 2, 3, -0.8, -2]) : r.pick([0.2, 0.3, 0.4, 0.6, 0.7, 0.8, -0.3, -0.6]);
+      const a0 = fn === 'sin' ? Math.asin(k) : fn === 'cos' ? Math.acos(k) : Math.atan(k), d0 = (a0 * 180) / Math.PI;
+      const sols = (fn === 'sin' ? [d0, 180 - d0] : fn === 'cos' ? [d0, 360 - d0] : [d0, d0 + 180]).map((d) => ((d % 360) + 360) % 360).sort((a, b) => a - b);
+      return { q: `Solve $\\${fn} x = ${k}$ for $0° \\le x \\le 360°$, giving your answers correct to 1 decimal place.`, how: 'Type both values, separated by a comma, to 1 decimal place.', nums: sols, dp: 1, a: sols.map((d) => rd(d, 1) + '°').join(', '),
+        sol: [`\\text{Calculator: } x = ${rd(d0, 1)}°`, `\\text{${fn === 'sin' ? 'Also } 180° - x' : fn === 'cos' ? 'Also } 360° - x' : 'Also } x + 180°'}`, `x = ${sols.map((d) => rd(d, 1) + '°').join(', \\ ')}`] };
+    }
+    if (t === 1) {
+      const fn = r.pick(['sin', 'cos']), d = r.pick([30, 45, 60]), m = r.pick([2, 3]), v = amTrig(fn, d), base = fn === 'sin' ? [d, 180 - d] : [d, 360 - d], sols = [];
+      for (let k = 0; k < m; k++) base.forEach((b) => { const x = (b + 360 * k) / m; if (x <= 180 + 1e-9) sols.push(x); });
+      const all = [...new Set(sols.map((x) => rd(x, 6)))].sort((a, b) => a - b);
+      return { q: `Solve $\\${fn} ${m}x = ${amExact(v)}$ for $0° \\le x \\le 180°$.`, how: nums, nums: all, a: all.map((x) => x + '°').join(', '),
+        sol: [`${m}x \\text{ lies in } 0° \\le ${m}x \\le ${180 * m}°`, `${m}x = ${base.join('°, ')}° \\text{ and those } + 360°`, `x = ${all.join('°, ')}°`] };
+    }
+    const [eq, xs, w] = r.pick(AMEQ);
+    return { q: `Solve $${eq}$ for $0° \\le x \\le 360°$.`, how: nums, nums: xs, a: xs.map((x) => x + '°').join(', '), sol: w.concat([`x = ${xs.join('°, ')}°`]) };
+  };
+  G['am-perm'] = (r) => {
+    const t = r.int(0, 4);
+    if (t === 0) { const w = r.pick(['PRISM', 'GARDEN', 'NUMBER', 'FORMULA', 'CABLE', 'MOTHER', 'PLANETS']), n = w.length, v = amFact(n);
+      return { q: `In how many different ways can the ${n} letters of the word ${w} be arranged?`, how: one, nums: [v], a: String(v), sol: [`${n} \\text{ different letters: } ${n}!`, `= ${v}`] }; }
+    if (t === 1) { const n = r.int(6, 12), k = r.int(2, 4), sel = r() < 0.5, v = sel ? amC(n, k) : amC(n, k) * amFact(k);
+      return { q: sel ? `A team of ${k} is chosen from ${n} students. How many different teams are possible?` : `From ${n} students, a ${['', '', 'captain and a vice-captain', 'president, secretary and treasurer', 'first, second, third and fourth speaker'][k]} are chosen. In how many ways can this be done?`, how: one, nums: [v], a: String(v),
+        sol: sel ? [`\\text{Order does not matter: } {}^{${n}}C_{${k}}`, `= ${v}`] : [`\\text{Order matters: } {}^{${n}}P_{${k}}`, `= ${v}`] }; }
+    if (t === 2) { const n = r.int(5, 8), v = 2 * amFact(n - 1);
+      return { q: `${n} people stand in a line. Two of them, Ali and Bea, must stand next to each other. How many arrangements are possible?`, how: one, nums: [v], a: String(v),
+        sol: [`\\text{Treat Ali and Bea as one block: } ${n - 1} \\text{ items, } ${n - 1}!`, `\\text{The block can be AB or BA: } \\times 2`, `2 \\times ${n - 1}! = ${v}`] }; }
+    if (t === 3) { const m = r.int(5, 9), w = r.int(4, 7), k = r.int(4, 6), j = r.int(1, Math.min(w, k - 1)), v = amC(w, j) * amC(m, k - j);
+      return { q: `A committee of ${k} is chosen from ${m} men and ${w} women. How many committees have exactly ${j} wom${j === 1 ? 'an' : 'en'}?`, how: one, nums: [v], a: String(v),
+        sol: [`{}^{${w}}C_{${j}} \\times {}^{${m}}C_{${k - j}}`, `= ${amC(w, j)} \\times ${amC(m, k - j)}`, `= ${v}`] }; }
+    const n = r.int(8, 12), s = r.int(2, 4), k = r.int(3, 5), v = amC(n, k) - amC(n - s, k);
+    return { q: `A group of ${k} is chosen from ${n} people, ${s} of whom are teachers. How many groups contain at least one teacher?`, how: one, nums: [v], a: String(v),
+      sol: [`\\text{All groups } - \\text{ groups with no teacher}`, `{}^{${n}}C_{${k}} - {}^{${n - s}}C_{${k}} = ${amC(n, k)} - ${amC(n - s, k)}`, `= ${v}`] };
+  };
+  G['am-binom'] = (r) => {
+    const t = r.int(0, 2);
+    if (t === 0) {
+      const n = r.int(4, 8), a = r.nz(-3, 3), b = r.nz(-4, 4), k = r.int(1, Math.min(4, n - 1)), v = amC(n, k) * a ** (n - k) * b ** k;
+      return { q: `Find the coefficient of $x^{${k}}$ in the expansion of $(${a} ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x)^{${n}}$.`, how: one, nums: [v], a: String(v),
+        sol: [`{}^{${n}}C_{${k}}(${a})^{${n - k}}(${b}x)^{${k}}`, `= ${amC(n, k)} \\times ${a ** (n - k)} \\times ${b ** k}x^{${k}}`, `\\text{Coefficient } ${v}`] };
+    }
+    if (t === 1) {
+      const n = r.int(4, 9), k = r.nz(-4, 5), c1 = n * k;
+      return { q: `The coefficient of $x$ in the expansion of $(1 + kx)^{${n}}$ is $${c1}$. Find $k$, and then the coefficient of $x^2$. Type $k$ then the coefficient of $x^2$.`, how: 'Type k, then the coefficient, separated by a comma.', nums: [k, amC(n, 2) * k * k], ordered: true, a: `k = ${k}, \\ ${amC(n, 2) * k * k}`,
+        sol: [`${n}k = ${c1}, \\text{ so } k = ${k}`, `{}^{${n}}C_2 k^2 = ${amC(n, 2)} \\times ${k * k}`, `= ${amC(n, 2) * k * k}`] };
+    }
+    const n = r.pick([4, 6, 8]), a = r.nz(-3, 3), k = n / 2, v = amC(n, k) * a ** k;
+    return { q: `Find the term independent of $x$ in the expansion of $\\left(x ${a < 0 ? '-' : '+'} \\frac{${Math.abs(a)}}{x}\\right)^{${n}}$.`, how: one, nums: [v], a: String(v),
+      sol: [`\\text{General term } {}^{${n}}C_r\\,x^{${n} - r}\\left(\\frac{${a}}{x}\\right)^r`, `\\text{Power of } x: ${n} - 2r = 0, \\text{ so } r = ${k}`, `{}^{${n}}C_{${k}}(${a})^{${k}} = ${v}`] };
+  };
+  G['am-apgp'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const a = r.int(-8, 15), d = r.nz(-5, 7), n = r.int(10, 40), sum = r() < 0.5, v = sum ? (n / 2) * (2 * a + (n - 1) * d) : a + (n - 1) * d;
+      return { q: `An arithmetic progression has first term $${a}$ and common difference $${d}$. Find ${sum ? `the sum of the first $${n}$ terms` : `the $${n}$th term`}.`, how: one, nums: [v], a: String(v),
+        sol: sum ? [`S_{${n}} = \\frac{${n}}{2}[2(${a}) + ${n - 1}(${d})]`, `= ${v}`] : [`u_{${n}} = ${a} + ${n - 1}(${d})`, `= ${v}`] };
+    }
+    if (t === 1) {
+      const a = r.int(-6, 12), d = r.nz(-4, 6), p = r.int(2, 5), q = p + r.int(3, 8), n = r.int(12, 30), up = a + (p - 1) * d, uq = a + (q - 1) * d, S = (n / 2) * (2 * a + (n - 1) * d);
+      const th = (n) => n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+      return { q: `The ${th(p)} term of an arithmetic progression is $${up}$ and the ${th(q)} term is $${uq}$. Find the sum of the first $${n}$ terms.`, how: one, nums: [S], a: String(S),
+        sol: [`a + ${p - 1}d = ${up}, \\ a + ${q - 1}d = ${uq}`, `${q - p}d = ${uq - up}, \\text{ so } d = ${d}, \\ a = ${a}`, `S_{${n}} = \\frac{${n}}{2}[2(${a}) + ${n - 1}(${d})] = ${S}`] };
+    }
+    if (t === 2) {
+      const a = r.int(2, 9) * r.sign(), rr = r.pick([2, 3, -2, 0.5, -0.5]), n = r.int(5, 9), S = (a * (1 - rr ** n)) / (1 - rr);
+      return { q: `A geometric progression has first term $${a}$ and common ratio $${rr}$. Find the sum of the first $${n}$ terms.`, how: one, nums: [S], a: String(rd(S, 6)),
+        sol: [`S_{${n}} = \\frac{${a}(1 - (${rr})^{${n}})}{1 - (${rr})}`, `= ${rd(S, 6)}`] };
+    }
+    const [p, q] = r.pick([[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [-1, 2], [-1, 3], [1, 5], [2, 5]]), rr = p / q, a = r.int(2, 12) * q, Sinf = a / (1 - rr);
+    return { q: `A geometric progression has first term $${a}$ and sum to infinity $${fracOf(Sinf)}$. Find the common ratio.`, how: one, nums: [rr], a: F(p, q),
+      sol: [`\\frac{${a}}{1 - r} = ${fracOf(Sinf)}`, `1 - r = ${fracOf(a / Sinf)}`, `r = ${F(p, q)}`] };
+  };
+  G['am-vectors'] = (r) => {
+    const t = r.int(0, 3), V = (x, y) => (tm(x, '\\mathbf i', true) + tm(y, '\\mathbf j')) || '\\mathbf 0';
+    if (t === 0) {
+      const [a, b] = r.pick([[3, 4], [5, 12], [8, 15], [6, 8], [2, 5], [1, 3], [7, 24]]).map((v) => v * r.sign()), m = Math.sqrt(a * a + b * b), ok = Number.isInteger(m);
+      return { q: `Find the magnitude of the vector $${V(a, b)}$${ok ? '' : ', correct to 3 significant figures'}.`, how: ok ? one : sf3, nums: [m], sf: ok ? undefined : 3, a: ok ? String(m) : `\\sqrt{${a * a + b * b}}`,
+        sol: [`\\sqrt{${sq(a)}^2 + ${sq(b)}^2}`, `= \\sqrt{${a * a + b * b}}`].concat(ok ? [`= ${m}`] : []) };
+    }
+    if (t === 1) {
+      const [a, b] = r.pick([[3, 4], [5, 12], [8, 15], [6, 8]]).map((v) => v * r.sign()), m = Math.sqrt(a * a + b * b), k = r.int(2, 5) * (m % 5 === 0 ? 5 : m), s = k / m;
+      return { q: `Find the vector of magnitude $${k}$ in the direction of $${V(a, b)}$. Type its $\\mathbf i$ and $\\mathbf j$ components.`, how: 'Type the i and j components, separated by a comma.', nums: [a * s, b * s], ordered: true, a: V(a * s, b * s),
+        sol: [`|${V(a, b)}| = ${m}`, `\\frac{${k}}{${m}}(${V(a, b)})`, `= ${V(a * s, b * s)}`] };
+    }
+    if (t === 2) {
+      const A = [r.int(-6, 6), r.int(-6, 6)], B = [r.int(-6, 6), r.int(-6, 6)], ab = [B[0] - A[0], B[1] - A[1]];
+      return { q: `$A$ and $B$ have position vectors $${V(...A)}$ and $${V(...B)}$. Find $\\overrightarrow{AB}$. Type its $\\mathbf i$ and $\\mathbf j$ components.`, how: 'Type the i and j components, separated by a comma.', nums: ab, ordered: true, a: V(...ab),
+        sol: [`\\overrightarrow{AB} = \\mathbf b - \\mathbf a`, `= (${V(...B)}) - (${V(...A)})`, `= ${V(...ab)}`] };
+    }
+    const r0 = [r.int(-5, 5), r.int(-5, 5)], v = [r.nz(-4, 5), r.nz(-4, 5)], T = r.int(2, 6), p = [r0[0] + T * v[0], r0[1] + T * v[1]];
+    return { q: `A particle starts at the point with position vector $${V(...r0)}$ and moves with constant velocity $(${V(...v)})$ m s$^{-1}$. Find its position vector after $${T}$ seconds. Type the $\\mathbf i$ and $\\mathbf j$ components.`, how: 'Type the i and j components, separated by a comma.', nums: p, ordered: true, a: V(...p),
+      sol: [`\\mathbf r = \\mathbf r_0 + t\\mathbf v`, `= (${V(...r0)}) + ${T}(${V(...v)})`, `= ${V(...p)}`] };
+  };
+  G['am-diff'] = (r) => {
+    const t = r.int(0, 5);
+    if (t === 0) {
+      const a = r.nz(-5, 6), n = r.pick([3, 4, -1, -2, 0.5, 1.5]), b = r.nz(-6, 6), m = r.pick([2, -1, 0.5]);
+      const pw = (c, k) => `${c === 1 ? '' : c === -1 ? '-' : c}x^{${k}}`, d1 = a * n, d2 = b * m;
+      return { q: `Find $\\frac{dy}{dx}$ when $y = ${pw(a, n)} ${b < 0 ? '-' : '+'} ${pw(Math.abs(b), m)}$.`, how: ex(), expr: `${d1}x^(${n - 1})+(${d2})x^(${m - 1})`, a: `${rd(d1, 4)}x^{${rd(n - 1, 4)}} ${d2 < 0 ? '-' : '+'} ${rd(Math.abs(d2), 4)}x^{${rd(m - 1, 4)}}`,
+        sol: [`\\frac{d}{dx}x^n = nx^{n-1}`, `\\frac{dy}{dx} = ${rd(d1, 4)}x^{${rd(n - 1, 4)}} ${d2 < 0 ? '-' : '+'} ${rd(Math.abs(d2), 4)}x^{${rd(m - 1, 4)}}`] };
+    }
+    if (t === 1) {
+      const a = r.int(2, 5), b = r.nz(-5, 5), n = r.int(3, 6), c = n * a;
+      return { q: `Differentiate $(${P([a, b])})^{${n}}$ with respect to $x$.`, how: ex(), expr: `${c}*(${a}x+(${b}))^${n - 1}`, a: `${c}(${P([a, b])})^{${n - 1}}`,
+        sol: [`\\text{Chain rule: } ${n}(${P([a, b])})^{${n - 1}} \\times ${a}`, `= ${c}(${P([a, b])})^{${n - 1}}`] };
+    }
+    if (t === 2) {
+      const k = r.nz(-4, 5), lnc = r() < 0.5, a = r.int(1, 5), b = r.int(1, 6);
+      return lnc ? { q: `Differentiate $\\ln(${P([a, b])})$ with respect to $x$.`, how: ex(), expr: `${a}/(${a}x+${b})`, a: `\\frac{${a}}{${P([a, b])}}`, sol: [`\\frac{d}{dx}\\ln u = \\frac{1}{u}\\frac{du}{dx}`, `= \\frac{${a}}{${P([a, b])}}`] }
+        : { q: `Differentiate $e^{${k === 1 ? '' : k === -1 ? '-' : k}x}$ with respect to $x$.`, how: ex(), expr: `${k}*exp(${k}x)`, a: `${k === 1 ? '' : k === -1 ? '-' : k}e^{${k === 1 ? '' : k === -1 ? '-' : k}x}`, sol: [`\\frac{d}{dx}e^{kx} = ke^{kx}`, `= ${k}e^{${k}x}`] };
+    }
+    if (t === 3) {
+      const n = r.int(2, 4), k = r.nz(-3, 3), kT = k === 1 ? '' : k === -1 ? '-' : k;
+      return { q: `Differentiate $x^{${n}}e^{${kT}x}$ with respect to $x$.`, how: ex(), expr: `${n}x^${n - 1}*exp(${k}x)+${k}x^${n}*exp(${k}x)`, a: `${n}x^{${n - 1}}e^{${kT}x} ${k < 0 ? '-' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}x^{${n}}e^{${kT}x}`,
+        sol: [`u = x^{${n}}, \\ v = e^{${kT}x}`, `u\\frac{dv}{dx} + v\\frac{du}{dx} = x^{${n}} \\cdot ${k}e^{${kT}x} + e^{${kT}x} \\cdot ${n}x^{${n - 1}}`, `= ${n}x^{${n - 1}}e^{${kT}x} ${k < 0 ? '-' : '+'} ${Math.abs(k) === 1 ? '' : Math.abs(k)}x^{${n}}e^{${kT}x}`] };
+    }
+    if (t === 4) {
+      const fn = r.pick(['sin', 'cos', 'tan']), k = r.int(2, 5), a = r.int(1, 4), aT = a === 1 ? '' : a;
+      const d = fn === 'sin' ? [`${a * k}*cos(${k}x)`, `${a * k}\\cos ${k}x`] : fn === 'cos' ? [`-${a * k}*sin(${k}x)`, `-${a * k}\\sin ${k}x`] : [`${a * k}/cos(${k}x)^2`, `${a * k}\\sec^2 ${k}x`];
+      return { q: `Differentiate $${aT}\\${fn} ${k}x$ with respect to $x$ ($x$ in radians).`, how: 'Type an expression in x, e.g. 3cos(2x).', expr: d[0], a: d[1], sol: [`\\frac{d}{dx}\\${fn} kx = ${fn === 'sin' ? 'k\\cos kx' : fn === 'cos' ? '-k\\sin kx' : 'k\\sec^2 kx'}`, `= ${d[1]}`] };
+    }
+    const a = r.int(1, 4), b = r.nz(-5, 5), c = r.int(1, 3), d = r.nz(-5, 5), top = a * d - b * c;
+    if (!top) return G['am-diff'](r);
+    return { q: `Find $\\frac{dy}{dx}$ when $y = \\dfrac{${P([a, b])}}{${P([c, d])}}$.`, how: ex(), expr: `${top}/(${c}x+(${d}))^2`, a: `\\frac{${top}}{(${P([c, d])})^2}`,
+      sol: [`\\frac{v\\frac{du}{dx} - u\\frac{dv}{dx}}{v^2} = \\frac{(${P([c, d])})(${a}) - (${P([a, b])})(${c})}{(${P([c, d])})^2}`, `= \\frac{${top}}{(${P([c, d])})^2}`] };
+  };
+  G['am-diffapp'] = (r) => {
+    const t = r.int(0, 4);
+    if (t === 0) {
+      const cs = [r.nz(-2, 2), r.int(-4, 4), r.int(-6, 6), r.int(-5, 5)], a = r.int(-3, 3), g = 3 * cs[0] * a * a + 2 * cs[1] * a + cs[2];
+      return { q: `Find the gradient of the curve $y = ${P(cs)}$ at the point where $x = ${a}$.`, how: one, nums: [g], a: String(g),
+        sol: [`\\frac{dy}{dx} = ${P([3 * cs[0], 2 * cs[1], cs[2]])}`, `x = ${a}: \\ ${amSub([3 * cs[0], 2 * cs[1], cs[2]], a)} = ${g}`] };
+    }
+    if (t === 1) {
+      const cs = [1, r.int(-4, 4), r.int(-5, 5)], a = r.int(-3, 3), y0 = amVal(cs, a), g = 2 * a + cs[1];
+      if (!g) return G['am-diffapp'](r);
+      const m = -1 / g, c = y0 - m * a;
+      return { q: `Find the equation of the normal to $y = ${P(cs)}$ at the point where $x = ${a}$, in the form $y = mx + c$.`, how: ex(), expr: `(${m})*x+(${c})`, a: `y = ${F(-1, g)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`,
+        sol: [`\\frac{dy}{dx} = ${P([2, cs[1]])} = ${g} \\text{ at } x = ${a}`, `\\text{Normal gradient } ${F(-1, g)}, \\text{ point } (${a}, ${y0})`, `y - ${sq(y0)} = ${F(-1, g)}(x - ${sq(a)})`, `y = ${F(-1, g)}x${c ? ` ${c < 0 ? '-' : '+'} ${fracOf(Math.abs(c))}` : ''}`] };
+    }
+    if (t === 2) {
+      const p = r.int(-4, 2), q = p + 2 * r.int(1, 3), b = (-3 * (p + q)) / 2, c = 3 * p * q, d = r.int(-6, 6);
+      return { q: `Find the $x$-coordinates of the stationary points of $y = ${P([1, b, c, d])}$.`, how: nums, nums: [p, q], a: `x = ${p} \\text{ and } x = ${q}`,
+        sol: [`\\frac{dy}{dx} = ${P([3, 2 * b, c])} = 0`, `3(x ${sg(-p)})(x ${sg(-q)}) = 0`, `x = ${p} \\text{ or } x = ${q}`] };
+    }
+    if (t === 3) {
+      const k = r.int(2, 12), r0 = r.int(3, 10), v = k / (2 * Math.PI * r0);
+      return { q: `The area of a circle increases at $${k}$ cm$^2$ s$^{-1}$. Find the rate at which the radius is increasing when the radius is $${r0}$ cm, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: `${EL.sig(v, 3)} \\text{ cm s}^{-1}`,
+        sol: [`A = \\pi r^2, \\ \\frac{dA}{dr} = 2\\pi r`, `\\frac{dr}{dt} = \\frac{dA}{dt} \\div \\frac{dA}{dr} = \\frac{${k}}{2\\pi(${r0})}`, `= ${EL.sig(v, 3)}`] };
+    }
+    const a = r.int(1, 4), h = r.pick([0.01, 0.02, 0.05, -0.01, 0.03]), cs = [1, 0, r.int(-5, 5), r.int(-5, 5)], g = 3 * a * a + cs[2], dy = g * h;
+    return { q: `$y = ${P(cs)}$. Use differentiation to find the approximate change in $y$ when $x$ increases from $${a}$ to $${rd(a + h, 2)}$.`, how: one, nums: [dy], tol: 1e-6, a: String(rd(dy, 4)),
+      sol: [`\\frac{dy}{dx} = ${P([3, 0, cs[2]])} = ${g} \\text{ at } x = ${a}`, `\\delta y \\approx \\frac{dy}{dx}\\,\\delta x = ${g} \\times ${h}`, `= ${rd(dy, 4)}`] };
+  };
+  G['am-int'] = (r) => {
+    const t = r.int(0, 4);
+    if (t === 0) {
+      const a = r.nz(-4, 6), n = r.pick([2, 3, -2, -3, 0.5]), b = r.nz(-6, 6), A = a / (n + 1);
+      return { q: `Find $\\int (${a === 1 ? '' : a === -1 ? '-' : a}x^{${n}} ${sg(b)})\\,dx$.`, how: 'Type an expression in x; the + c is optional.', expr: `${A}x^(${n + 1})+${b}x`, diffConst: true, a: `${fracOf(A)}x^{${n + 1}} ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x + c`,
+        sol: [`\\int x^n\\,dx = \\frac{x^{n+1}}{n+1}`, `= ${fracOf(A)}x^{${n + 1}} ${b < 0 ? '-' : '+'} ${Math.abs(b) === 1 ? '' : Math.abs(b)}x + c`] };
+    }
+    if (t === 1) {
+      const a = r.int(2, 5), b = r.nz(-5, 5), n = r.int(2, 5), den = a * (n + 1);
+      return { q: `Find $\\int (${P([a, b])})^{${n}}\\,dx$.`, how: 'Type an expression in x; the + c is optional.', expr: `(${a}x+(${b}))^${n + 1}/${den}`, diffConst: true, a: `\\frac{(${P([a, b])})^{${n + 1}}}{${den}} + c`,
+        sol: [`\\int (ax + b)^n\\,dx = \\frac{(ax + b)^{n+1}}{a(n + 1)}`, `= \\frac{(${P([a, b])})^{${n + 1}}}{${den}} + c`] };
+    }
+    if (t === 2) {
+      const cs = [r.int(-2, 3), r.int(-4, 4), r.int(-5, 5)], A = r.int(-2, 1), B = A + r.int(1, 3);
+      const Fv = (x) => (cs[0] * x ** 3) / 3 + (cs[1] * x * x) / 2 + cs[2] * x, v = Fv(B) - Fv(A);
+      return { q: `Evaluate $\\int_{${A}}^{${B}} (${P(cs)})\\,dx$.`, how: one, nums: [v], a: fracOf(v),
+        sol: [`\\left[${ex2([cs[0] / 3, 'x^3'], [cs[1] / 2, 'x^2'], [cs[2], 'x']).replace(/(\d+\.\d+)/g, (m) => fracOf(+m))}\\right]_{${A}}^{${B}}`, `= ${fracOf(Fv(B))} - (${fracOf(Fv(A))})`, `= ${fracOf(v)}`] };
+    }
+    if (t === 3) {
+      const k = r.pick([1, 2, 3, 0.5]), B = r.pick([1, 2]), v = (Math.exp(k * B) - 1) / k;
+      return { q: `Evaluate $\\int_0^{${B}} e^{${k === 1 ? '' : k === 0.5 ? '\\frac{x}{2}' : k}${k === 0.5 ? '' : 'x'}}\\,dx$, correct to 3 significant figures.`, how: sf3, nums: [v], sf: 3, a: String(EL.sig(v, 3)),
+        sol: [`\\left[\\frac{1}{${k}}e^{${k}x}\\right]_0^{${B}}`, `= \\frac{1}{${k}}(e^{${rd(k * B, 3)}} - 1)`, `= ${EL.sig(v, 3)}`] };
+    }
+    const k = r.int(1, 6), A = (k ** 3) / 6;
+    return { q: `Find the area of the region enclosed by the curve $y = x^2$ and the line $y = ${k === 1 ? '' : k}x$.`, how: one, nums: [A], a: fracOf(A),
+      sol: [`x^2 = ${k}x \\text{ at } x = 0 \\text{ and } x = ${k}`, `\\int_0^{${k}} (${k === 1 ? '' : k}x - x^2)\\,dx = \\left[${fracOf(k / 2)}x^2 - \\tfrac13x^3\\right]_0^{${k}}`, `= ${fracOf(A)}`] };
+  };
+  G['am-kinem'] = (r) => {
+    const t = r.int(0, 3);
+    if (t === 0) {
+      const p = r.int(1, 6), q = r.int(1, 12), T = r.int(1, 5), v = 3 * T * T - 2 * p * T + q;
+      return { q: `A particle moves in a straight line so that its displacement from $O$ after $t$ seconds is $s = t^3 - ${p}t^2 + ${q}t$ metres. Find its velocity when $t = ${T}$.`, how: one, nums: [v], a: `${v} \\text{ m s}^{-1}`,
+        sol: [`v = \\frac{ds}{dt} = 3t^2 - ${2 * p}t + ${q}`, `t = ${T}: \\ v = ${3 * T * T} - ${2 * p * T} + ${q} = ${v}`] };
+    }
+    if (t === 1) {
+      const a = r.int(1, 4), b = a + r.int(1, 5);
+      return { q: `The velocity of a particle is $v = t^2 - ${a + b}t + ${a * b}$ m s$^{-1}$. Find the times when the particle is instantaneously at rest.`, how: nums, nums: [a, b], a: `t = ${a} \\text{ and } t = ${b}`,
+        sol: [`v = 0: \\ t^2 - ${a + b}t + ${a * b} = 0`, `(t - ${a})(t - ${b}) = 0`, `t = ${a} \\text{ or } ${b}`] };
+    }
+    if (t === 2) {
+      const k = r.int(1, 4), c = r.int(1, 9), T = r.int(1, 4), s = k * T * T * T / 3 * 3 / 3 + c * T, S = k * T ** 3 + c * T;
+      return { q: `A particle starts at $O$ with velocity $v = ${3 * k}t^2 + ${c}$ m s$^{-1}$. Find its displacement from $O$ when $t = ${T}$.`, how: one, nums: [S], a: `${S} \\text{ m}`,
+        sol: [`s = \\int (${3 * k}t^2 + ${c})\\,dt = ${k === 1 ? '' : k}t^3 + ${c}t + c`, `s = 0 \\text{ when } t = 0, \\text{ so } c = 0`, `t = ${T}: \\ s = ${S}`] };
+    }
+    const u = r.int(-5, 8), a1 = r.int(1, 4), b1 = r.int(-3, 5), T = r.int(1, 5), v = u + a1 * T * T + b1 * T;
+    return { q: `A particle has acceleration $a = ${2 * a1}t ${sg(b1)}$ m s$^{-2}$ and initial velocity $${u}$ m s$^{-1}$. Find its velocity when $t = ${T}$.`, how: one, nums: [v], a: `${v} \\text{ m s}^{-1}`,
+      sol: [`v = \\int (${2 * a1}t ${sg(b1)})\\,dt = ${a1 === 1 ? '' : a1}t^2 ${tm(b1, 't')} + c`, `v = ${u} \\text{ when } t = 0, \\text{ so } c = ${u}`, `t = ${T}: \\ v = ${v}`] };
+  };
+
   /* ---------- Book II ---------- */
   G['ma-algebra'] = (r) => {
     const a = r.int(1, 4), c = r.int(1, 9);
