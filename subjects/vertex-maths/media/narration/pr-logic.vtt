@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:08.857
+On this island, knights always tell the truth and knaves always lie. Ana says: Ben is a knave. Ben says: Ana and I are the same type.
+
+2
+00:00:09.257 --> 00:00:20.164
+A statement is true exactly when its speaker is a knight. Suppose Ana is a knight. Then Ben is a knave, so his claim is false: they are different types. And they are. This case works.
+
+3
+00:00:20.564 --> 00:00:27.506
+Now suppose Ana is a knave. Then Ben is a knight, so they must be the same type. But they are not. Contradiction.
+
+4
+00:00:27.906 --> 00:00:34.222
+Lay out all four cases in a table. Exactly one survives: Ana is the knight and Ben is the knave.
+
+5
+00:00:34.622 --> 00:00:38.992
+The checking matters. An answer is certain only when every other case has failed.
+
+6
+00:00:39.392 --> 00:00:45.433
+Nobody on the island can say: I am a knave. A knight would be lying, and a knave would be telling the truth.
+
+7
+00:00:45.833 --> 00:00:54.076
+Cleo says: I am a knave, or Dev is a knight. If Cleo were a knave, the first part would be true, so the whole claim would be true. Impossible.
+
+8
+00:00:54.476 --> 00:00:59.259
+So Cleo is a knight, her claim is true, and since she is not a knave, Dev must be a knight.
+
+9
+00:00:59.659 --> 00:01:06.879
+Negate with care. The opposite of: we are both knights, is: at least one of us is a knave. It is not: we are both knaves.
+
+10
+00:01:07.279 --> 00:01:11.276
+Your turn. Eli says: Fay and I are both knaves. What are Eli and Fay?
+
+11
+00:01:18.676 --> 00:01:24.706
+A knight cannot say it, so Eli is a knave. His claim is false, so they are not both knaves: Fay is a knight.
+
+12
+00:01:25.106 --> 00:01:31.988
+A list has ten statements. Statement number k says: exactly k of these statements are false. Which one is true?
+
+13
+00:01:32.388 --> 00:01:37.747
+Two different statements disagree about the count, so they cannot both be true. At most one is true.
+
+14
+00:01:38.147 --> 00:01:44.533
+If none were true, all ten would be false. But that is what statement ten says, so it would be true. Contradiction.
+
+15
+00:01:44.933 --> 00:01:49.888
+So exactly one statement is true and nine are false. The true one is statement nine.
+
+16
+00:01:50.288 --> 00:02:00.131
+Five runners finish a race. Cy beat Bea. Bea beat Eve. Al came straight after Eve. Dot was not first or last, and Dot beat Bea. Where did Bea finish?
+
+17
+00:02:00.531 --> 00:02:07.257
+Count. Cy and Dot must be ahead of Bea. Eve and Al must be behind her. Two ahead and two behind: Bea is third.
+
+18
+00:02:07.657 --> 00:02:13.970
+Dot is not first, so Cy is first and Dot second. Eve and Al take fourth and fifth, in that order.
+
+19
+00:02:14.370 --> 00:02:20.657
+Finally, check every clue against the order Cy, Dot, Bea, Eve, Al. They all hold, so the answer is third.
+
+20
+00:02:21.057 --> 00:02:27.836
+Nine coins look alike, but one fake is heavier. With a balance scale and no weights, how few weighings are sure to find it?
+
+21
+00:02:28.236 --> 00:02:36.851
+A weighing has three outcomes: left heavier, right heavier, or balanced. So use all three. Put three coins on each pan and keep three aside.
+
+22
+00:02:37.251 --> 00:02:44.358
+Whatever happens, the fake is in a known group of three. Weigh one of them against another: again three outcomes. Two weighings.
+
+23
+00:02:44.758 --> 00:02:53.612
+And one weighing cannot be enough, because it has only three outcomes for nine suspects. In general, k weighings handle up to three to the k coins.
+
+24
+00:02:54.012 --> 00:03:00.232
+Your turn. What is the fewest number of weighings that is sure to find one heavy fake among 100 coins?
+
+25
+00:03:07.632 --> 00:03:14.107
+Three to the four is 81, which is too few. Three to the five is 243. So five weighings.
+
+26
+00:03:14.507 --> 00:03:24.140
+Four friends must cross a bridge at night with one torch. At most two cross at a time, at the slower one’s speed. Their times are 1, 3, 6 and 8 minutes.
+
+27
+00:03:24.540 --> 00:03:33.602
+Plan one: the fastest friend walks everyone across and brings the torch back. Eight, plus one, plus six, plus one, plus three: 19 minutes.
+
+28
+00:03:34.002 --> 00:03:42.042
+Plan two: let the two slowest cross together. One and three cross, one returns, six and eight cross, three returns, one and three cross.
+
+29
+00:03:42.442 --> 00:03:50.706
+That is three, plus one, plus eight, plus three, plus three: 18 minutes. Pairing the slowest means paying for the eight but not the six.
+
+30
+00:03:51.106 --> 00:04:00.507
+A clock takes six seconds to strike four. Four strikes have only three gaps, so each gap is two seconds. Seven strikes have six gaps: twelve seconds.
+
+31
+00:04:00.907 --> 00:04:10.487
+A year of 365 days is 52 weeks and one day. So each date moves on by one weekday each year, or two when a leap day is crossed.
+
+32
+00:04:10.887 --> 00:04:23.715
+A 31 day month with exactly four Mondays and four Fridays. Its first three days are the weekdays that occur five times, so they must avoid Monday and Friday. Only Tuesday, Wednesday, Thursday works.
+
+33
+00:04:24.115 --> 00:04:29.673
+To recap. List every case, test each against every clue, and make sure exactly one survives.
+
+34
+00:04:30.073 --> 00:04:37.435
+A statement is true exactly when its speaker is a knight. Nobody can say I am a knave, and the opposite of both is at least one.
+
+35
+00:04:37.835 --> 00:04:48.029
+A balance has three outcomes, so k weighings handle three to the k coins. For crossings, try sending the two slowest together. Now try the practice questions.
