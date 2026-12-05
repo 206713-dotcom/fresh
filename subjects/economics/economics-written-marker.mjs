@@ -1,6 +1,6 @@
-import * as standard from './trained-marker.js?v=instant-examiner-1';
+import * as standard from './trained-marker.js?v=photo-answer-1';
 
-export * from './trained-marker.js?v=instant-examiner-1';
+export * from './trained-marker.js?v=photo-answer-1';
 
 function previewEnabled() {
   try {

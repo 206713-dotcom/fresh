@@ -30,7 +30,7 @@ const ecbizMarking = (() => {
   }
 
   const status = document.querySelector('#marking-status');
-  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=instant-examiner-1', document.currentScript.src);
+  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=photo-answer-1', document.currentScript.src);
   const calculationURL = new URL('calculation-marker.mjs?v=1', document.currentScript.src);
   const sourceItemsURL = new URL('source-item-marker.mjs?v=1', document.currentScript.src);
   const workerURL = new URL('local-marker-worker.js', document.currentScript.src);
@@ -185,7 +185,7 @@ const ecbizMarking = (() => {
     };
   }
 
-  function grade(id, answer, image, report) {
+  function grade(id, answer, image, report, mode) {
     const question = questionData(id);
     const response = answer.trim();
     if (!question?.scheme || response.length > 8000 || (!response && !image) || (image && !question.diagram)) {
@@ -196,7 +196,7 @@ const ecbizMarking = (() => {
       const checked = gradeListedItems(question, listedGrade.modelResponse);
       return Promise.resolve({...listedGrade, modelResponseVerified:checked?.score === question.marks});
     }
-    const useInstant = window.EconPractice?.usesInstantExaminer(question.marks) === true;
+    const useInstant = mode !== 'local' && window.EconPractice?.usesInstantExaminer(question.marks) === true;
     const key = JSON.stringify([id, response, image, useInstant]);
     if (!pending.has(key)) {
       report?.('Waiting for the on-device marker…');

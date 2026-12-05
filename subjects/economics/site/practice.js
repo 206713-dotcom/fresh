@@ -4,7 +4,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const para = s => String(s || '').split(/\n\s*\n/).map(p => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('');
   const BASE = new URL('./', location.href);   // the page lives in subjects/economics/
-  const MARKER = new URL('economics-written-marker.mjs?v=instant-examiner-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
+  const MARKER = new URL('economics-written-marker.mjs?v=photo-answer-1', BASE).href, CACHE = new URL('marking-model-cache.js?v=2', BASE).href;
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const instantPreferenceKey = 'ecbiz-economics-instant-examiner';
   let instantSelected = store.get(instantPreferenceKey, false) === true;
@@ -166,9 +166,9 @@
   /* ---------- one written question with an answer box ---------- */
   const answersKey = 'ecbiz-economics-practice-answers';
   const saved = () => ({ ...store.get('econ.written', {}), ...store.get(answersKey, {}) });
-  function saveAttempt(id, answer, score) {
+  function saveAttempt(id, answer, score, fromPhoto = false) {
     const answers = store.get(answersKey, {}) || {};
-    answers[id] = { answer, score, at: Date.now() };
+    answers[id] = { answer, score, fromPhoto, at: Date.now() };
     store.set(answersKey, answers);
   }
   function withMarker(operation) {
@@ -178,6 +178,16 @@
       finally { if (model.isModelReady()) set('ready', 'The marker is ready. Your answers stay on this device.'); }
     });
   }
+  function checkPhotoTranscript(pages, report, signal) {
+    return withMarker(async model => {
+      signal.throwIfAborted();
+      if (state === 'unsupported') throw new Error('Local AI is unavailable on this device.');
+      if (!model.isModelReady()) {
+        await model.prepare({ signal, report, backend: device?.backend, label: device?.label });
+      }
+      return model.checkPhotoTranscript(pages, report, signal);
+    });
+  }
   function sourceHtml(q) {
     const source = q.reference;
     if (!source?.label || !/^https:\/\//i.test(source.url)) return '';
@@ -185,10 +195,11 @@
   }
   function cardHtml(q, i) {
     const prev = saved()[q.id];
-    return `<div class="wq panel" data-wq="${esc(q.id)}"><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
+    return `<div class="wq panel" data-wq="${esc(q.id)}"${prev?.fromPhoto ? ' data-from-photo' : ''}><div class="wq-top"><span class="tag">${esc(q.type || q.marks + '-mark')}</span><span class="code-chip">${esc(q.topic)} ${esc(q.topicName || '')}</span>${prev && prev.score != null ? `<span class="wq-last">Last mark: ${prev.score} / ${q.marks}</span>` : ''}</div>
       ${q.case ? `<div class="wq-case">${para(q.case)}</div>` : ''}<p class="wq-q">${i != null ? `<b>${i}.</b> ` : ''}${esc(q.q)}</p>${sourceHtml(q)}
       <textarea rows="${q.marks >= 6 ? 8 : 4}" placeholder="Write your answer here…" aria-label="Your answer">${esc(prev ? prev.answer : '')}</textarea>
-      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button>${instantMarkTier(q.marks) ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
+      ${window.EconPhotoAnswer?.markup() || ''}
+      <div class="wq-row"><button type="button" class="btn small" data-wq-mark>Mark my answer</button>${instantMarkTier(q.marks) && !prev?.fromPhoto ? '<button type="button" class="chip" data-wq-instant>Mark without AI</button>' : ''}<button type="button" class="chip" data-wq-scheme>Mark scheme</button><span class="wq-status" aria-live="polite"></span></div>
       <div class="wq-scheme" hidden><h5>Mark scheme</h5><div class="mark-scheme">${esc(q.scheme)}</div>${q.note ? `<p class="hm-note">${esc(q.note)}</p>` : ''}</div><div class="wq-result"></div></div>`;
   }
   function modelAnswerAction(id) {
@@ -239,12 +250,13 @@
       const local = e.target.closest('[data-wq-local]');
       const instant = e.target.closest('[data-wq-instant]');
       if (!local && !instant && !e.target.closest('[data-wq-mark]')) return;
-      const mode = local ? 'local' : instant ? 'instant' : undefined;
       const ta = card.querySelector('textarea'), btn = card.querySelector('[data-wq-mark]'), st = card.querySelector('.wq-status'), answer = ta.value.trim();
+      const fromPhoto = card.dataset.fromPhoto !== undefined;
+      const mode = fromPhoto || local ? 'local' : instant ? 'instant' : undefined;
       if (!answer) { st.textContent = 'Write an answer first.'; ta.focus(); return; }
       if (answer.length > 8000) { st.textContent = 'That answer is too long to mark.'; return; }
       if (btn.disabled) return;
-      saveAttempt(q.id, answer);
+      saveAttempt(q.id, answer, undefined, fromPhoto);
       const buttons = card.querySelectorAll('[data-wq-mark], [data-wq-instant], [data-wq-local]');
       for (const button of buttons) button.disabled = true;
       ta.readOnly = true;
@@ -252,7 +264,7 @@
       // a slow device (processor, compatibility mode) keeps saying that it is still working rather than looking stuck
       let last = st.textContent; const started = Date.now();
       const slow = setInterval(() => { const s = Math.round((Date.now() - started) / 1000); if (s >= 45) st.textContent = last + ' Still working (' + s + ' s); on this device it can take a few minutes.'; }, 5000);
-      try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }, mode); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score); if (onMarked) onMarked(q, r); }
+      try { const r = await mark(q, answer, m => { last = m; st.textContent = m; }, mode); card.querySelector('.wq-result').innerHTML = resultHtml(r, q); st.textContent = ''; saveAttempt(q.id, answer, r.score, fromPhoto); if (onMarked) onMarked(q, r); }
       // if the AI could not settle a mark at all, the mark scheme is opened so the student can still check the answer
       catch (er) { st.textContent = ((er && er.message) || 'The answer couldn’t be marked. Try again.') + ' Compare your answer with the mark scheme below.'; card.querySelector('.wq-scheme').hidden = false; }
       finally {
@@ -263,5 +275,5 @@
     });
   }
   check();
-  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
+  window.EconPractice = { panelHtml, mountPanel, cardHtml, sourceHtml, mark, resultHtml, wire, download, saved, saveAttempt, withMarker, checkPhotoTranscript, modelAnswerAction, usesInstantExaminer, unavailableInstant, state: () => state };
 })();
