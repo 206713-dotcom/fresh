@@ -406,8 +406,8 @@
       };
     },
     paint({ctx, width, height}, {pile}, {lose}) {
-      const cols = 14, rows = Math.ceil(41 / cols), w = Math.min(40, (width - 24) / cols), x0 = (width - cols * w) / 2, y0 = (height - rows * (w + 6)) / 2;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 13px system-ui, sans-serif';
+      const cols = width < 480 ? 9 : 14, rows = Math.ceil(41 / cols), w = Math.min(40, (width - 24) / cols, (height - 16) / rows - 6), x0 = (width - cols * w) / 2, y0 = (height - rows * (w + 6)) / 2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 ${w < 30 ? 11 : 13}px system-ui, sans-serif`;
       for (let n = 0; n <= 40; n++) {
         const x = x0 + (n % cols) * w, y = y0 + Math.floor(n / cols) * (w + 6);
         ctx.fillStyle = lose(n) ? red : lime; ctx.globalAlpha = n === pile ? 1 : 0.55;
