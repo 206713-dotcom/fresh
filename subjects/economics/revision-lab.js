@@ -432,7 +432,7 @@ function markRevisionTest(state, status, retry, onlyKey) {
           const image = ecBizDiagramImage(state.drawings?.[key]) || state.images?.[key];
           const grade = await ecbizMarking.grade(id, state.answers[key]?.trim() || '', image, message => {
             if (status.isConnected) status.textContent = progress + ' ' + message;
-          });
+          }, state.photoAnswers?.[key] ? 'local' : undefined);
           const current = revisionState('test', null);
           if (current?.attemptId !== attemptId) return;
           current.grades = { ...current.grades, [key]: grade };
@@ -498,7 +498,8 @@ function revisionAttempt(state) {
       (!isPending(key) && marker ? marker.modelAnswer(grade ? {...grade, diagram} : {diagram, modelResponse:model}, max, id) : '') + '</div>';
   };
   const input = (id, value) => '<label class="field">Your answer<textarea maxlength="8000" name="' + escapeHtml(id) + '"' +
-    (review ? ' readonly' : '') + '>' + escapeHtml(value ?? '') + '</textarea></label>';
+    (review ? ' readonly' : '') + '>' + escapeHtml(value ?? '') + '</textarea></label>' +
+    (review ? '' : window.EconPhotoAnswer.markup());
   const multipleChoice = question => {
     const chosen = state.answers[question.id];
     const outcome = mcqOutcome(chosen, question.answer);
@@ -689,6 +690,21 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
     Object.assign(state,patch);
     return true;
   };
+  form.addEventListener('click', event => {
+    const button = event.target.closest('[data-photo-answer]');
+    if (!button) return;
+    const answer = button.closest('.photo-answer-action').previousElementSibling.querySelector('textarea');
+    window.EconPhotoAnswer.open(answer, { save: value => {
+      if (state.deadline && Date.now() >= state.deadline) {
+        finish();
+        return false;
+      }
+      return save({
+        answers: { ...state.answers, [answer.name]: value },
+        photoAnswers: { ...state.photoAnswers, [answer.name]: true }
+      });
+    } });
+  });
   setupMockCaseNotes(form,state,save);
   setupDiagramEditors(form,state.drawings,(key,drawing)=>{
     const images={...state.images};
@@ -749,6 +765,7 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
   function finish() {
     const submitted = {...state, finished: true, completedAt: Date.now()};
     if (!saveRevisionState('test', submitted)) return;
+    window.EconPhotoAnswer.closeIn(form);
     archiveMock(submitted);
     const mistakes = revisionState('mistakes', {});
     for (const id of state.ids) {
@@ -782,6 +799,10 @@ function setupRevisionTest(_id, autoMark = true, loadQuestions) {
     event.preventDefault();
     if (loadingDiagram) {
       document.querySelector('#revision-save-status').textContent = 'Wait for the diagram to finish attaching.';
+      return;
+    }
+    if (window.EconPhotoAnswer.activeIn(form)) {
+      document.querySelector('#revision-save-status').textContent = 'Confirm or cancel the photo transcript before submitting.';
       return;
     }
     if (state.mode === 'p2' && state.selection.length !== 3) {
