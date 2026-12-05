@@ -91,26 +91,24 @@ const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 /* ---------------- shell ---------------- */
 function shell(body) {
   if (route.page === 'home') return `<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
-  const nav = paper => TOPICS.filter(t => t.paper === paper).map(t => {
-    const s = topicStats(t), on = route.topic === t.id;
-    return `<a class="side-link ${on ? 'on' : ''}" href="${href('topic', t.id)}" ${on ? 'aria-current="page"' : ''}>
-      <span class="side-num">${esc(t.id)}</span><span class="side-text">${esc(t.title)}</span>
-      <span class="side-ring" style="--p:${s.mastery}" title="${s.mastery}% mastery"></span></a>`;
-  }).join('');
-  return `<div class="layout">
-    <aside class="side" aria-label="Topics">
-      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">0478</span><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
-      <a class="side-link ${route.page === 'home' ? 'on' : ''}" href="#/"><span class="side-num">⌂</span><span class="side-text">Overview</span></a>
-      <a class="side-link side-rv ${route.page === 'revise' ? 'on' : ''}" href="${href('revise')}"><span class="side-num">⚡</span><span class="side-text">Revision</span>${(n => n ? `<span class="side-badge due">${n} due</span>` : '')(dueCount(TOPICS))}</a>
-      <a class="side-link side-kt ${route.page === 'terms' ? 'on' : ''}" href="${href('terms')}"><span class="side-num">{}</span><span class="side-text">Key terms</span><span class="side-badge">${buildTerms(TOPICS).length}</span></a>
-      <p class="side-head">Paper 1 · Computer systems</p>${nav(1)}
-      <p class="side-head">Paper 2 · Algorithms & programming</p>${nav(2)}
-      <p class="side-head">Practise</p>
-      <a class="side-link ${route.page === 'tools' ? 'on' : ''}" href="${href('tools')}"><span class="side-num">⚙</span><span class="side-text">Simulations &amp; tools</span><span class="side-badge">${ALLTOOLS.length}</span></a>
-      <a class="side-link ${route.page === 'test' ? 'on' : ''}" href="${href('test')}"><span class="side-num">⏱</span><span class="side-text">Tests</span></a>
-      <a class="side-link ${route.page === 'exam' ? 'on' : ''}" href="${href('exam')}" ${route.page === 'exam' ? 'aria-current="page"' : ''}><span class="side-num">✎</span><span class="side-text">Exam Practice Desk</span></a>
-      <a class="side-link" href="${SYLLABUS}" target="_blank" rel="noopener noreferrer"><span class="side-num">↗</span><span class="side-text">Official syllabus</span></a>
-    </aside>
+  // a top bar like Quilio's: no list of chapters, just the places to go (topics are on the overview and each topic page)
+  const cur = route.page === 'topic' ? TOPICS.find(t => t.id === route.topic) : null;
+  const link = (h, label, on, extra = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
+  const due = dueCount(TOPICS);
+  return `<div class="layout layout-top">
+    <header class="topbar">
+      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>IGCSE Computer Science</strong><small>Cambridge 0478 · 2026–2028</small></span></a>
+      <nav class="tb-nav" aria-label="Computer Science">
+        ${link('#/', 'Overview', false)}
+        ${link('#topics', '<i class="tb-dot p1"></i>Paper 1', cur && cur.paper === 1)}
+        ${link('#topics', '<i class="tb-dot p2"></i>Paper 2', cur && cur.paper === 2)}
+        ${link(href('revise'), 'Revision', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
+        ${link(href('terms'), 'Key terms', route.page === 'terms')}
+        ${link(href('tools'), 'Simulations', route.page === 'tools')}
+        ${link(href('test'), 'Tests', route.page === 'test')}
+        ${link(href('exam'), 'Exam desk', route.page === 'exam')}
+      </nav>
+    </header>
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
   </div>`;
 }
@@ -167,7 +165,7 @@ function home() {
   const nav = [['#topics', 'Topics'], [href('revise'), 'Revision'], [href('terms'), 'Key terms'], [href('tools'), 'Simulations'], [href('test'), 'Tests'], [href('exam'), 'Exam desk']];
   return `<div class="lp">
   <nav class="lp-nav" aria-label="IGCSE Computer Science">
-    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">0478</span><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
+    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
     <div class="lp-pills">${nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
   </nav>
 
@@ -425,9 +423,10 @@ function render(focus = false) {
   mountFx(app, focus);
   if (route.page === 'tools') { const root = document.getElementById('tool-root'); if (SIMS.some(x => x.id === route.tool)) mountSim(route.tool, root); else mountTool(route.tool, root); }
   // on narrow screens the sidebar is a horizontal strip: keep the current item visible
-  const active = app.querySelector('.side-link.on');
+  const active = app.querySelector('.tb-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
   document.title = (route.page === 'exam' ? 'Exam Practice Desk · ' : route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'tools' ? 'Simulations & tools · ' : route.page === 'test' ? 'Tests · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Revision · ' : '') + 'IGCSE Computer Science | Fresh';
+  if (route.page === 'home' && location.hash === '#topics') { const el = document.getElementById('topics'); if (el) { el.scrollIntoView({block: 'start'}); return; } }
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
 window.addEventListener('hashchange', () => render(true));

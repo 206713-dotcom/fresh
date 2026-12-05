@@ -101,27 +101,24 @@ const href = (...p) => '#/' + p.map(encodeURIComponent).join('/');
 const tierSwitch = () => `<div class="tier" role="group" aria-label="Which tier are you taking?"><button type="button" data-tier="core" aria-pressed="${!EXT()}">Core</button><button type="button" data-tier="ext" aria-pressed="${EXT()}">Extended</button></div>`;
 function shell(body) {
   if (route.page === 'home') return `<main id="main" class="main main-home${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>`;
-  const nav = strand => TOPICS.filter(t => t.strand === strand).map(t => {
-    const s = topicStats(t), on = route.topic === t.id;
-    return `<a class="side-link ${on ? 'on' : ''}" href="${href('topic', t.id)}" ${on ? 'aria-current="page"' : ''}>
-      <span class="side-num s-${strand}">${esc(t.id)}</span><span class="side-text">${esc(t.title)}</span>
-      <span class="side-ring" style="--p:${s.mastery}" title="${s.mastery}% mastery"></span></a>`;
-  }).join('');
-  return `<div class="layout">
-    <aside class="side" aria-label="Topics">
-      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">0654</span><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
+  // a top bar like Quilio's: no list of chapters, just the places to go (topics are on the overview and each topic page)
+  const cur = route.page === 'topic' ? topicById(route.topic) : null;
+  const link = (h, label, on, extra = '') => `<a class="tb-link ${on ? 'on' : ''}" href="${h}" ${on ? 'aria-current="page"' : ''}>${label}${extra}</a>`;
+  const due = dueCount(TOPICS);
+  return `<div class="layout layout-top">
+    <header class="topbar">
+      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
+      <nav class="tb-nav" aria-label="Coordinated Science">
+        ${link('#/', 'Overview', false)}
+        ${Object.entries(STRANDS).map(([k, v]) => link('#/' + k, `<i class="tb-dot s-${k}"></i>${v.name}`, cur && cur.strand === k)).join('')}
+        ${link(href('revise'), 'Flashcards', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
+        ${link(href('terms'), 'Key terms', route.page === 'terms')}
+        ${link(href('test'), 'Tests', route.page === 'test')}
+        ${link(href('tools'), 'Calculators', route.page === 'tools')}
+        ${link(href('practicals'), 'Practicals', route.page === 'practicals')}
+      </nav>
       ${tierSwitch()}
-      <a class="side-link ${route.page === 'home' ? 'on' : ''}" href="#/"><span class="side-num">⌂</span><span class="side-text">Overview</span></a>
-      <a class="side-link side-rv ${route.page === 'revise' ? 'on' : ''}" href="${href('revise')}"><span class="side-num">⚡</span><span class="side-text">Flashcards</span>${(n => n ? `<span class="side-badge due">${n} due</span>` : '')(dueCount(TOPICS))}</a>
-      <a class="side-link side-kt ${route.page === 'terms' ? 'on' : ''}" href="${href('terms')}"><span class="side-num">Aa</span><span class="side-text">Key terms</span><span class="side-badge">${buildTerms(TOPICS).length}</span></a>
-      <a class="side-link ${route.page === 'test' ? 'on' : ''}" href="${href('test')}"><span class="side-num">⏱</span><span class="side-text">Tests</span></a>
-      <a class="side-link ${route.page === 'tools' ? 'on' : ''}" href="${href('tools')}"><span class="side-num">±</span><span class="side-text">Calculators</span></a>
-      <a class="side-link ${route.page === 'practicals' ? 'on' : ''}" href="${href('practicals')}"><span class="side-num">⚗</span><span class="side-text">Practicals and papers</span><span class="side-badge">${PRACTICALS.length}</span></a>
-      ${Object.entries(STRANDS).map(([k, v]) => `<p class="side-head">${v.icon} ${v.name}</p>${nav(k)}`).join('')}
-      <p class="side-head">Go deeper</p>
-      ${Object.values(STRANDS).map(v => `<a class="side-link" href="${v.href}"><span class="side-num">↗</span><span class="side-text">${esc(v.site)} (${v.name})</span></a>`).join('')}
-      <a class="side-link" href="${SYLLABUS}" target="_blank" rel="noopener noreferrer"><span class="side-num">↗</span><span class="side-text">Official syllabus</span></a>
-    </aside>
+    </header>
     <main id="main" class="main${shell.enter ? ' enter' : ''}" tabindex="-1">${body}</main>
   </div>`;
 }
@@ -177,7 +174,7 @@ function home() {
   };
   return `<div class="lp">
   <nav class="lp-nav" aria-label="Coordinated Science">
-    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">0654</span><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
+    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
     <div class="lp-pills"><a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a></div>
   </nav>
 
@@ -410,7 +407,7 @@ function render(focus = false) {
   if (route.page === 'tools') mountTool(route.tool, app);
   if (route.page === 'home') mountScene(app.querySelector('.lp-scene'), home.scene); else unmountScene();
   mountFx(app, focus);
-  const active = app.querySelector('.side-link.on');
+  const active = app.querySelector('.tb-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
   document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Flashcards · ' : route.page === 'test' ? 'Tests · ' : route.page === 'tools' ? 'Calculators · ' : route.page === 'practicals' ? 'Practicals · ' : '') + 'IGCSE Coordinated Science | Fresh';
   if (route.page === 'home' && route.anchor && STRANDS[route.anchor]) { const el = document.getElementById(route.anchor); if (el) { el.scrollIntoView({block: 'start'}); return; } }

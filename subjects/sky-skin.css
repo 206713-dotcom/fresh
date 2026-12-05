@@ -1,0 +1,336 @@
+/* Sky skin: the Quilio look (Chemistry, Biology) for IGCSE Computer Science and Coordinated Science.
+   A sky gradient behind everything, Jost headings, Source Serif reading text, white glass cards, pill controls.
+   Each subject has its own sky: Computer Science indigo, Coordinated Science sunrise.
+   Loaded last; only colours, type and surfaces change, never layout. Fonts: ../chemistry/fonts.css. */
+
+body.sky {
+  --glass: rgba(255, 255, 255, .84); --glass-2: rgba(255, 255, 255, .58); --edge: rgba(255, 255, 255, .9);
+  --q-display: "Jost", "Avenir Next", "Century Gothic", system-ui, sans-serif;
+  --q-body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --q-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --q-shadow: 0 1px 2px rgba(20, 30, 70, .06), 0 12px 32px rgba(20, 30, 90, .10);
+  --q-shadow-lg: 0 2px 4px rgba(20, 30, 70, .06), 0 22px 48px -18px rgba(20, 30, 90, .28);
+  /* the engine's own variables, re-pointed */
+  --bg: var(--sky-4); --paper: var(--glass); --ink: var(--q-ink); --muted: var(--q-ink-2); --line: var(--q-line);
+  --navy: var(--q-ink); --navy-2: var(--q-ink); --teal: var(--accent); --teal-deep: var(--accent-2); --teal-soft: var(--tint);
+  --display: var(--q-display); --sans: var(--q-display); --mono: var(--q-mono);
+  --shadow-sm: 0 1px 2px rgba(20, 30, 70, .05), 0 4px 14px rgba(20, 30, 90, .06);
+  --shadow: var(--q-shadow); --shadow-lg: var(--q-shadow-lg); --radius: 16px;
+  background-color: var(--sky-3); color: var(--q-ink); font-family: var(--q-display);
+}
+/* Computer Science: an emerald sky, screens stay dark like a code editor */
+body.sky.cs-igcse {
+  --sky-1: #0e9f86; --sky-2: #63cdb6; --sky-3: #ccf1e6; --sky-4: #f0fcf8; --sun-glow: rgba(240, 255, 214, .85);
+  --q-ink: #052a22; --q-ink-2: #2f5a50; --q-ink-3: #5f8379; --q-line: rgba(5, 42, 34, .12);
+  --accent: #0a7d68; --accent-2: #075f4f; --tint: #dcf6ee; --amber: #f5b13d;
+  --c-ink: var(--q-ink); --c-muted: var(--q-ink-2); --c-paper: var(--sky-4); --c-line: var(--q-line);
+  --c-editor: #06241e; --c-editor-2: #0b3a30; --c-mint: #7ef3c5; --c-mint-ink: #0a7d68; --c-cyan: #67e8f9; --c-violet: #bef264; --c-amber: #ffd27a;
+  --c-mono: var(--q-mono);
+  --c-editor-bg: radial-gradient(520px 300px at 92% 0%, rgba(126, 243, 197, .16), transparent 65%), linear-gradient(155deg, var(--c-editor-2), var(--c-editor) 72%);
+}
+/* Coordinated Science: a fresh leaf-green sky; the three strand colours stay as they are */
+body.sky.coordsci {
+  --sky-1: #3aa86a; --sky-2: #8ed2a5; --sky-3: #d3f0dc; --sky-4: #f3fbf5; --sun-glow: rgba(255, 248, 214, .9);
+  --q-ink: #0c2a1a; --q-ink-2: #3a5a48; --q-ink-3: #688a76; --q-line: rgba(12, 42, 26, .12);
+  --accent: #17804a; --accent-2: #0f6338; --tint: #e0f5e7; --amber: #f2b33d;
+  --c-editor: #0c2a1a; --c-mint: #a7f3c4; --c-mint-ink: #17804a;
+}
+
+/* ---------- the sky ---------- */
+body.sky::before { z-index: -2;
+  background: radial-gradient(60vmax 60vmax at 88% -14%, var(--sun-glow), transparent 62%),
+              linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 30%, var(--sky-3) 64%, var(--sky-4) 100%); }
+body.sky { background-image: none; }
+body.sky ::selection { background: var(--tint); }
+body.sky a { color: var(--accent); }
+body.sky :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ---------- type ---------- */
+body.sky h1, body.sky h2, body.sky h3, body.sky h4 { font-family: var(--q-display); letter-spacing: -.005em; }
+body.sky h1 { font-weight: 300; }
+body.sky h2 { font-weight: 400; }
+body.sky h3, body.sky h4 { font-weight: 500; }
+body.sky .note p, body.sky .worked p, body.sky .lead, body.sky .topic-title p, body.sky .lp-copy > p:not(.eyebrow), body.sky .callout li,
+body.sky .terms dd, body.sky .answer, body.sky .feedback, body.sky .lp-def p, body.sky .steps li, body.sky .note-list li,
+body.sky .rv-a p, body.sky .kt-def { font-family: var(--q-body); }
+body.sky .note p, body.sky .worked p, body.sky .note-list li { font-size: 16.5px; line-height: 1.62; }
+body.sky .eyebrow { font: 500 12px/1.4 var(--q-display); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+body.sky.cs-igcse .eyebrow::before { content: none; }
+body.sky.cs-igcse .paper-head h2::before, body.sky.cs-igcse .how h2::before { content: none; }
+
+/* ---------- sidebar: a glass panel on the sky ---------- */
+body.sky .side { background: var(--glass); -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px);
+  color: var(--q-ink); border-right: 1px solid var(--edge); box-shadow: 1px 0 0 var(--q-line); scrollbar-color: rgba(0, 0, 0, .18) transparent; }
+body.sky .brand { color: var(--q-ink); }
+body.sky .brand strong { font: 400 19px/1.15 var(--q-display); letter-spacing: 0; }
+body.sky .brand small { color: var(--q-ink-3); }
+body.sky .brand-mark { box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .35); }
+body.sky .side-head { color: var(--accent); font-family: var(--q-display); font-weight: 500; letter-spacing: .16em; }
+body.sky .side-link { color: var(--q-ink-2); font-family: var(--q-display); font-weight: 500; }
+body.sky .side-link:hover { background: var(--tint); color: var(--q-ink); }
+body.sky .side-link.on { background: #fff; color: var(--q-ink); box-shadow: inset 3px 0 0 var(--accent), var(--shadow-sm); }
+body.sky .side-num { background: var(--tint); color: var(--accent); font-family: var(--q-display); font-weight: 500; }
+body.sky .side-link.on .side-num { background: var(--accent); color: #fff; }
+body.sky .side-num.s-bio, body.sky .side-num.s-chem, body.sky .side-num.s-phys { background: var(--s-soft); color: var(--s); }
+body.sky .side-link.on .side-num.s-bio, body.sky .side-link.on .side-num.s-chem, body.sky .side-link.on .side-num.s-phys { background: var(--s); color: #fff; }
+body.sky .side-ring { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--q-line) 0); }
+body.sky .side-badge { background: var(--tint); color: var(--accent); }
+body.sky .side-badge.due { background: #fde3e3; color: #b42318; }
+body.sky .side-kt .side-num, body.sky .side-rv .side-num { color: var(--accent); }
+body.sky .side .tier button { color: var(--q-ink-2); border-color: var(--q-line); }
+body.sky .side .tier button[aria-pressed="true"] { background: var(--q-ink); color: #fff; }
+
+/* ---------- heroes: big light type straight on the sky ---------- */
+body.sky .hero, body.sky .lp-hero { background: var(--glass-2); border: 1px solid var(--edge); color: var(--q-ink);
+  box-shadow: var(--q-shadow); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body.sky .hero::before { opacity: 0; }
+body.sky .hero h1, body.sky .lp-hero h1 { font: 300 clamp(38px, 5.2vw, 68px)/1.04 var(--q-display); letter-spacing: -.02em; color: var(--q-ink);
+  background: none; -webkit-text-fill-color: currentColor; animation: none; }
+body.sky .hero h1 em, body.sky .lp-hero h1 em { font-style: normal; font-weight: 400; color: var(--accent); -webkit-text-fill-color: var(--accent); background: none; }
+body.sky.coordsci .hero h1 em, body.sky.coordsci .lp-hero h1 em { -webkit-text-fill-color: transparent; background: linear-gradient(90deg, var(--bio), var(--chem) 55%, var(--phys)); -webkit-background-clip: text; background-clip: text; }
+body.sky .hero .eyebrow, body.sky .lp-hero .eyebrow { color: var(--accent); }
+body.sky .lead, body.sky .lp-copy > p:not(.eyebrow) { color: var(--q-ink-2); font-size: 18px; line-height: 1.55; }
+body.sky .hero-stats { background: var(--glass); border-color: var(--edge); }
+body.sky .hero-stats li { color: var(--q-ink-2); }
+body.sky .hero-stats li strong { color: var(--q-ink); font-family: var(--q-display); font-weight: 500; }
+body.sky .lp-levels a { background: var(--glass); border: 1px solid var(--edge); color: var(--q-ink); box-shadow: var(--shadow-sm); }
+body.sky .lp-levels a:hover { background: #fff; border-color: var(--accent); }
+body.sky .lp-levels strong { font-family: var(--q-display); font-weight: 500; }
+body.sky .lp-levels small { color: var(--q-ink-2); }
+body.sky .lp-levels em { color: var(--accent); font-family: var(--q-display); }
+body.sky .lp-scene { background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--q-shadow); }
+body.sky.cs-igcse .lp-scene { background: var(--c-editor-bg); border-color: rgba(255, 255, 255, .14); }
+body.sky .lp-scene-head strong { font-family: var(--q-display); font-weight: 500; }
+body.sky .lp-pills a { background: var(--glass); border-color: var(--edge); color: var(--q-ink); font: 500 13.5px/1.2 var(--q-display); box-shadow: var(--shadow-sm); }
+body.sky .lp-pills a:hover { background: #fff; border-color: var(--accent); color: var(--accent); }
+body.sky .lp-nav .brand small { color: var(--q-ink-2); }
+
+/* ---------- surfaces: white glass ---------- */
+body.sky .topic-card, body.sky .note, body.sky .objectives, body.sky .terms, body.sky .worked, body.sky .card,
+body.sky .lp-stats li, body.sky .tool-card, body.sky .lp-one, body.sky .callout, body.sky .try-card, body.sky .done-card,
+body.sky .ts-card, body.sky .ts-level, body.sky .ts-hist, body.sky .rv-mode, body.sky .kt-card, body.sky .flash-face, body.sky .option {
+  background: var(--glass); border-color: var(--edge); box-shadow: var(--q-shadow); }
+body.sky .topic-card:hover, body.sky .tool-card:hover, body.sky .try-card:hover { border-color: var(--accent); box-shadow: var(--q-shadow-lg); }
+body.sky .topic-card h3, body.sky .tool-card strong { font-family: var(--q-display); font-weight: 500; }
+body.sky .topic-emoji { background: var(--tint); }
+body.sky .objectives { background: linear-gradient(180deg, var(--tint), var(--glass) 70%); }
+body.sky .note-num { background: var(--tint); color: var(--accent); }
+body.sky .lp-stats strong { font-family: var(--q-display); font-weight: 400; }
+body.sky .lp-me { background: var(--q-ink); }
+body.sky .lp-me .ring > div { background: var(--q-ink); }
+body.sky.cs-igcse .lp-me { background: var(--c-editor-bg); }
+body.sky .ring { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--q-line) 0); }
+body.sky .lp-me .ring { background: conic-gradient(var(--c-mint, var(--accent)) calc(var(--p) * 1%), rgba(255, 255, 255, .14) 0); }
+body.sky .meter { background: var(--q-line); }
+body.sky .meter span { background: var(--accent); }
+
+/* ---------- controls: pills like Quilio ---------- */
+body.sky .btn { border-radius: 999px; background: var(--q-ink); color: #fff; font-family: var(--q-display); font-weight: 500; }
+body.sky .btn:hover:not(:disabled) { background: var(--accent-2); }
+body.sky .btn-quiet { background: #fff; color: var(--q-ink); border-color: var(--q-line); }
+body.sky .btn-quiet:hover:not(:disabled) { background: #fff; border-color: var(--accent); color: var(--accent); }
+body.sky .btn-sun { background: var(--amber); color: var(--q-ink); }
+body.sky .btn-sun:hover:not(:disabled) { background: #f7c25e; color: var(--q-ink); }
+body.sky .tabs { background: rgba(255, 255, 255, .5); border-radius: 999px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+body.sky .tabs a { border-radius: 999px; font-family: var(--q-display); font-weight: 500; color: var(--q-ink-2); }
+body.sky .tabs a.on { background: #fff; color: var(--q-ink); box-shadow: var(--shadow-sm); }
+body.sky .chips a, body.sky .chip-btn { border-radius: 999px; font-family: var(--q-display); }
+body.sky .chips a.on, body.sky .chip-btn.on { background: var(--q-ink); border-color: var(--q-ink); color: #fff; }
+body.sky .sub-nav a { font-family: var(--q-display); }
+body.sky .sub-nav a:hover { background: var(--glass-2); }
+body.sky .sub-nav a.on { background: #fff; box-shadow: inset 3px 0 0 var(--accent), var(--shadow-sm); }
+body.sky .sub-nav a.on span { color: var(--accent); }
+body.sky .topic-title h1 { font: 300 clamp(32px, 4.2vw, 52px)/1.08 var(--q-display); letter-spacing: -.015em; }
+body.sky .paper-head h2, body.sky .notes > h2, body.sky .how h2, body.sky .lp-sims h2, body.sky .lp-path > h2, body.sky .lp-duo h2 {
+  font: 300 clamp(28px, 3.2vw, 40px)/1.1 var(--q-display); letter-spacing: -.01em; }
+body.sky .crumbs, body.sky .crumbs a { color: var(--q-ink-2); }
+body.sky .option .letter { background: var(--tint); color: var(--accent); }
+body.sky .option:hover:not(:disabled) { border-color: var(--accent); }
+body.sky .dots i { background: var(--q-line); }
+body.sky .dots i.now { background: var(--accent); }
+body.sky .tier button[aria-pressed="true"] { background: var(--q-ink); }
+body.sky .code { background: var(--c-editor, #17153f); border: 1px solid rgba(255, 255, 255, .12); }
+body.sky .terms dl > div { background: rgba(255, 255, 255, .6); }
+body.sky .terms dt { color: var(--accent); font-family: var(--q-display); font-weight: 500; }
+body.sky .tool-ico, body.sky .try-card > span { background: var(--tint); color: var(--accent); }
+body.sky.cs-igcse .tool-ico, body.sky.cs-igcse .try-card > span { background: var(--c-editor); color: var(--c-mint); }
+body.sky .lp-foot { color: var(--q-ink-2); }
+
+@media (max-width: 560px) {
+  body.sky .hero h1, body.sky .lp-hero h1 { font-size: clamp(32px, 10vw, 44px); }
+  body.sky .topic-title h1 { font-size: clamp(28px, 8.4vw, 36px); }
+}
+
+/* ---------- topic banners: light glass tinted by the topic (CS) or strand (Coordinated Science) ---------- */
+body.sky.cs-igcse .topic-head.banner { color: var(--q-ink); border: 1px solid var(--edge); box-shadow: var(--q-shadow);
+  background: radial-gradient(520px 260px at 100% 0%, color-mix(in srgb, var(--tc) 26%, transparent), transparent 70%), var(--glass-2);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body.sky.cs-igcse .topic-head.banner::before { opacity: 0; }
+body.sky.cs-igcse .topic-head.banner .crumbs, body.sky.cs-igcse .topic-head.banner .crumbs a { color: var(--q-ink-2); }
+body.sky.cs-igcse .topic-head.banner h1 { color: var(--q-ink); }
+body.sky.cs-igcse .topic-head.banner .topic-title p { color: var(--q-ink-2); }
+body.sky.cs-igcse .topic-head.banner .topic-emoji.big { background: #fff; box-shadow: 0 0 0 1px color-mix(in srgb, var(--tc) 25%, transparent), 0 12px 26px -14px var(--tc); }
+body.sky.cs-igcse .topic-head.banner .ring.small { background: conic-gradient(var(--tc) calc(var(--p) * 1%), var(--q-line) 0); }
+body.sky.cs-igcse .topic-head.banner .ring.small > div { background: #fff; }
+body.sky.cs-igcse .topic-head.banner .ring.small strong { color: var(--q-ink); }
+body.sky.cs-igcse .topic-head.banner .tabs a { color: var(--q-ink-2); }
+body.sky.cs-igcse .topic-head.banner .tabs a:hover { color: var(--q-ink); background: rgba(255, 255, 255, .5); }
+body.sky .topic-head.banner .tabs a.on, body.sky .topic-head[class*="s-"] .tabs a.on { background: rgba(255, 255, 255, .92); color: var(--q-ink); }
+body.sky.coordsci .topic-head[class*="s-"] { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--q-shadow); }
+body.sky .topic-head .tabs { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ---------- entrance film (sci-intro.js) ---------- */
+#sciIntro { display: none; }
+html.sci-intro #sciIntro { display: block; position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; cursor: pointer; background: #02110d; transition: opacity .7s ease; }
+html.sci-intro body { overflow: hidden; }
+#sciIntro.out { opacity: 0; pointer-events: none; }
+#sciIntro canvas, #sciIntro .si-sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#sciIntro .si-sky { opacity: 0; background: radial-gradient(60vmax 60vmax at 88% -14%, var(--sun-glow), transparent 62%), linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 30%, var(--sky-3) 64%, var(--sky-4) 100%); }
+#sciIntro .si-cap { position: absolute; left: 0; right: 0; bottom: 11vh; margin: 0; padding: 0 20px; text-align: center; color: #fff; opacity: 0; transform: translateY(10px); transition: opacity .25s ease, transform .25s ease, color .4s ease; pointer-events: none; }
+#sciIntro .si-cap.on { opacity: 1; transform: none; }
+#sciIntro .si-cap b { display: block; font: 300 clamp(44px, 8.4vw, 116px)/1.02 var(--q-display); letter-spacing: -.02em; }
+#sciIntro .si-cap span { display: block; margin-top: 10px; font: 500 13px/1.4 var(--q-display); letter-spacing: .16em; text-transform: uppercase; opacity: .78; }
+#sciIntro.lite .si-cap { color: var(--q-ink); }
+#sciIntro .si-skip { position: absolute; right: 20px; bottom: 18px; height: 32px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .12); font: 500 13px var(--q-display); color: #fff; cursor: pointer; }
+#sciIntro.lite .si-skip { color: var(--q-ink); border-color: var(--q-line); background: rgba(255, 255, 255, .6); }
+body.coordsci #sciIntro { background: #03120a; }
+
+/* ---------- subject logos (logo.svg in each site) ---------- */
+body.sky .brand-mark { background: none; padding: 0; border-radius: 13px; overflow: hidden; box-shadow: 0 10px 22px -10px rgba(20, 20, 60, .55); }
+body.sky .brand-mark img { display: block; width: 100%; height: 100%; }
+body.sky .lp-nav .brand-mark { width: 52px; height: 52px; border-radius: 15px; }
+#sciIntro .si-logo { display: block; width: clamp(64px, 8vw, 92px); height: auto; margin: 0 auto 18px; border-radius: 22%; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .55); opacity: 0; transform: scale(.85); transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1.2); }
+#sciIntro.final .si-logo { opacity: 1; transform: none; }
+
+/* ---------- revision notes: one sheet of paper, laid out like Quilio's lectures ---------- */
+body.sky .tab-body { --k: var(--s, var(--tc, var(--accent))); }
+@media (min-width: 981px) { body.sky .learn { grid-template-columns: 220px minmax(0, 1fr); gap: 24px; } }
+body.sky .notes { background: rgba(255, 255, 255, .94); border: 1px solid var(--edge); border-radius: 22px; box-shadow: var(--q-shadow);
+  padding: clamp(20px, 3vw, 38px) clamp(18px, 3.6vw, 48px) clamp(24px, 3vw, 40px); }
+body.sky .notes > h2 { font: 300 clamp(28px, 3.2vw, 40px)/1.14 var(--q-display); letter-spacing: -.01em; margin: 0 0 14px; }
+body.sky .notes > h2 span { display: inline-block; margin: 0 10px 0 0; padding: 5px 11px; border-radius: 999px; background: color-mix(in srgb, var(--k) 12%, #fff);
+  color: var(--k); font: 500 13px/1.2 var(--q-display); letter-spacing: .04em; vertical-align: 7px; }
+body.sky .lesson-bar { height: 3px; margin: 0 0 24px; background: var(--q-line); }
+body.sky .lesson-bar span { background: var(--k); }
+body.sky .notes .picture { background: #fff; border: 1px solid var(--q-line); border-radius: 16px; box-shadow: none; }
+body.sky .notes .picture figcaption { font: 500 17px/1.3 var(--q-display); color: var(--q-ink); }
+body.sky .notes .picture figcaption span { background: color-mix(in srgb, var(--k) 14%, #fff); color: var(--k); font: 500 10.5px/1.5 var(--q-display); letter-spacing: .16em; }
+body.sky .notes .picture > p { font: 15px/1.6 var(--q-body); color: var(--q-ink-2); }
+/* "You should be able to" sits like Quilio's First look box */
+body.sky .notes .objectives { background: color-mix(in srgb, var(--k) 8%, #fff); border: 0; border-left: 3px solid var(--k); border-radius: 4px 14px 14px 4px; box-shadow: none; padding: 16px 20px; margin: 0 0 6px; }
+body.sky .notes .objectives h3, body.sky .notes .terms h3 { font: 500 11.5px/1.4 var(--q-display); letter-spacing: .16em; text-transform: uppercase; color: var(--k); }
+body.sky .notes .objectives label span { font: 16px/1.55 var(--q-body); }
+body.sky .notes .objectives label:hover { background: rgba(255, 255, 255, .7); }
+body.sky .notes .objectives li.is-sup { background: none; }
+body.sky .notes input[type=checkbox] { accent-color: var(--k); }
+/* each idea is a numbered section under a hairline, not a box */
+body.sky .notes .note { background: none; border: 0; border-top: 1px solid var(--q-line); border-radius: 0; box-shadow: none; padding: 26px 0 4px; margin: 20px 0 0; }
+body.sky .tab-body[class*="s-"] .notes .note, body.sky .notes .note.is-sup { border-left: 0; }
+body.sky .notes .note h3 { align-items: baseline; gap: 12px; margin: 0 0 14px; font: 400 clamp(22px, 2.3vw, 28px)/1.2 var(--q-display); letter-spacing: -.005em; }
+body.sky .notes .note-num, body.sky .tab-body[class*="s-"] .notes .note-num { width: auto; height: auto; display: inline; background: none; color: var(--k); font: 400 16px/1 var(--q-display); }
+body.sky .notes .note:hover .note-num { transform: none; background: none; }
+body.sky .notes .note p, body.sky .notes .note-list li { color: #1d2a26; color: color-mix(in srgb, var(--q-ink) 88%, #fff); }
+body.sky .notes .note p strong, body.sky .notes .note li strong { font-weight: 600; color: var(--q-ink);
+  background: linear-gradient(transparent 64%, color-mix(in srgb, var(--amber) 40%, transparent) 64%); padding: 0 1px; }
+body.sky .notes .note-list { padding-left: 0; list-style: none; gap: 8px; }
+body.sky .notes .note-list li { position: relative; padding-left: 22px; }
+body.sky .notes .note-list li::before { content: ""; position: absolute; left: 5px; top: .68em; width: 6px; height: 6px; border-radius: 50%; background: var(--k); }
+/* key terms and worked examples: tinted boxes ruled on the left, like Quilio's definitions */
+body.sky .notes .terms, body.sky .notes .worked { background: color-mix(in srgb, var(--k) 7%, #fff); border: 0; border-left: 3px solid var(--k);
+  border-radius: 4px 14px 14px 4px; box-shadow: none; margin: 26px 0 0; padding: 18px 20px; }
+body.sky .notes .terms dl > div, body.sky .tab-body[class*="s-"] .notes .terms dl > div { background: #fff; border: 1px solid var(--q-line); border-radius: 12px; }
+body.sky .notes .terms dt { font: 500 16px/1.3 var(--q-display); color: var(--q-ink); }
+body.sky .notes .terms dd { font: 15px/1.55 var(--q-body); color: var(--q-ink-2); }
+body.sky .notes .worked h3 { font: 500 18px/1.3 var(--q-display); }
+body.sky .notes .steps li::marker { color: var(--k); font-family: var(--q-display); }
+body.sky .notes .table-wrap { border-radius: 12px; }
+body.sky .notes table { font-family: var(--q-display); }
+body.sky .notes th { background: color-mix(in srgb, var(--k) 9%, #fff); }
+body.sky .sub-nav a { border-radius: 12px; }
+body.sky .tab-body[class*="s-"] .sub-nav a.on, body.sky .sub-nav a.on { background: rgba(255, 255, 255, .94); box-shadow: inset 3px 0 0 var(--k), var(--shadow-sm); }
+body.sky .tab-body[class*="s-"] .sub-nav a.on span, body.sky .sub-nav a.on span { color: var(--k); }
+
+/* ---------- practice: question cards like Quilio's Check yourself ---------- */
+body.sky .card.quiz, body.sky .card.written, body.sky .done-card { background: rgba(255, 255, 255, .94); border: 1px solid var(--edge); border-radius: 22px; padding: clamp(20px, 3vw, 34px); }
+body.sky .quiz h2, body.sky .written h2 { margin: 4px 0 18px; font: 400 clamp(19px, 1.9vw, 22px)/1.5 var(--q-body); letter-spacing: 0; color: var(--q-ink); }
+body.sky .quiz-top { font-family: var(--q-display); color: var(--q-ink-3); }
+body.sky .quiz-top .chip { background: color-mix(in srgb, var(--k) 12%, #fff); color: var(--k); border: 0; border-radius: 999px; font: 500 12.5px/1.4 var(--q-display); }
+body.sky .dots { gap: 3px; }
+body.sky .dots i { height: 3px; background: var(--q-line); }
+body.sky .dots i.past { background: color-mix(in srgb, var(--k) 55%, #fff); }
+body.sky .dots i.now, body.sky .tab-body[class*="s-"] .dots i.now { background: var(--k); }
+body.sky .options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+body.sky .option { min-height: 54px; padding: 12px 14px; background: #fff; border: 1px solid var(--q-line); border-radius: 12px; box-shadow: none; font: 400 15.5px/1.4 var(--q-display); color: var(--q-ink); }
+body.sky .option:hover:not(:disabled) { transform: none; border-color: var(--k); background: color-mix(in srgb, var(--k) 5%, #fff); }
+body.sky .option .letter { width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--k) 11%, #fff); color: var(--k); font: 500 13px/1 var(--q-display); }
+body.sky .option.picked { border-color: var(--k); background: color-mix(in srgb, var(--k) 7%, #fff); box-shadow: 0 0 0 1px var(--k) inset; }
+body.sky .option.picked .letter { background: var(--k); color: #fff; }
+body.sky .option.right { border-color: #16935a; background: #e3f6ec; box-shadow: 0 0 0 1px #16935a inset; }
+body.sky .option.right .letter { background: #16935a; color: #fff; }
+body.sky .option.wrong { border-color: #e8a19b; background: #fdeceb; }
+body.sky .option.wrong .letter { background: #cf4338; color: #fff; }
+body.sky .feedback { border-radius: 14px; font: 16px/1.6 var(--q-body); border-left-width: 3px; }
+body.sky .feedback.good { background: #e3f6ec; border-color: #b9e3cb; border-left-color: #16935a; }
+body.sky .feedback.hint { background: #fff3df; border-color: #f6d9a8; border-left-color: #f09a2e; }
+body.sky .feedback strong { font-family: var(--q-display); font-weight: 600; }
+body.sky .marks { font-family: var(--q-display); font-weight: 500; color: var(--k); }
+body.sky textarea { background: #fff; border: 1px solid var(--q-line); border-radius: 14px; font: 16px/1.6 var(--q-body); }
+body.sky textarea:focus { border-color: var(--k); box-shadow: 0 0 0 3px color-mix(in srgb, var(--k) 18%, transparent); }
+body.sky .done-card h2 { font: 300 clamp(30px, 3.4vw, 40px)/1.1 var(--q-display); }
+@media (max-width: 760px) { body.sky .options { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- top bar instead of a sidebar, as in Quilio: no list of chapters ---------- */
+body.sky .layout.layout-top { display: block; min-height: 0; }
+body.sky .topbar { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 8px clamp(14px, 3vw, 28px);
+  background: var(--glass); -webkit-backdrop-filter: saturate(1.5) blur(18px); backdrop-filter: saturate(1.5) blur(18px);
+  border-bottom: 1px solid var(--edge); box-shadow: 0 1px 0 var(--q-line); }
+body.sky .topbar .brand { flex: none; padding: 0; gap: 10px; }
+body.sky .topbar .brand-mark { width: 40px; height: 40px; border-radius: 12px; }
+body.sky .topbar .brand strong { font: 400 18px/1.1 var(--q-display); white-space: nowrap; }
+body.sky .topbar .brand small { font-size: 11.5px; white-space: nowrap; }
+body.sky .tb-nav { display: flex; align-items: center; gap: 2px; margin: 0 auto; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--q-ink) 6%, transparent);
+  overflow-x: auto; scrollbar-width: none; min-width: 0; }
+body.sky .tb-nav::-webkit-scrollbar { display: none; }
+body.sky .tb-link { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 7px 14px; border-radius: 999px; color: var(--q-ink-2); font: 500 14px/1.2 var(--q-display); text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+body.sky .tb-link:hover { background: rgba(255, 255, 255, .7); color: var(--q-ink); }
+body.sky .tb-link.on { background: #fff; color: var(--q-ink); box-shadow: var(--shadow-sm); }
+body.sky .tb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--s, var(--accent)); }
+body.sky .tb-dot.p1 { background: #0ea5a4; } body.sky .tb-dot.p2 { background: #65a30d; }
+body.sky .tb-badge { min-width: 18px; padding: 0 6px; border-radius: 999px; background: #fde3e3; color: #b42318; font: 600 11px/18px var(--q-display); text-align: center; }
+body.sky .topbar .tier { flex: none; background: color-mix(in srgb, var(--q-ink) 6%, transparent); }
+body.sky .topbar .tier button { font-family: var(--q-display); font-weight: 500; }
+body.sky .layout-top .main { padding-top: clamp(18px, 2.6vw, 34px); }
+body.sky .layout-top .main > * { max-width: 1180px; }
+@media (max-width: 1100px) { body.sky .topbar .brand small { display: none; } }
+@media (max-width: 860px) {
+  body.sky .topbar { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
+  body.sky .topbar .brand strong { font-size: 16px; }
+  body.sky .tb-nav { order: 3; flex-basis: 100%; margin: 0; }
+  body.sky .topbar .tier { margin-left: auto; }
+}
+
+/* ---------- "In this lesson" beside the notes (sky-notes.js) ---------- */
+body.sky .toc { display: none; }
+@media (min-width: 1240px) {
+  body.sky .learn.has-toc { grid-template-columns: 200px minmax(0, 1fr) 210px; }
+  body.sky .learn.has-toc > .toc { display: block; position: sticky; top: 84px; padding: 16px 14px; border-radius: 16px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shadow-sm); }
+}
+body.sky .toc p { margin: 0 0 8px 8px; font: 500 11px/1.4 var(--q-display); letter-spacing: .16em; text-transform: uppercase; color: var(--k, var(--accent)); }
+body.sky .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+body.sky .toc button { display: block; width: 100%; padding: 6px 10px; border: 0; border-radius: 8px; background: none; text-align: left; color: var(--q-ink-2); font: 400 13.5px/1.35 var(--q-display); cursor: pointer; }
+body.sky .toc button:hover { background: rgba(255, 255, 255, .8); color: var(--q-ink); }
+body.sky .toc button.on { color: var(--q-ink); background: #fff; box-shadow: inset 2px 0 0 var(--k, var(--accent)); }
+body.sky sub.fm { font-size: .72em; line-height: 0; vertical-align: -.25em; }
+@media (min-width: 981px) {
+  body.sky .sub-nav { top: 84px; padding: 10px; border-radius: 16px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shadow-sm); }
+  body.sky .sub-nav a { font-size: 13.5px; }
+}
+@media (max-width: 560px) {
+  body.sky .topbar { flex-wrap: wrap; }
+  body.sky .topbar .brand { min-width: 0; flex: 1 1 auto; }
+  body.sky .topbar .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+  body.sky .topbar .brand strong { font-size: 15px; white-space: normal; }
+  body.sky .topbar .tier { padding: 2px; }
+  body.sky .topbar .tier button { padding: 5px 10px; font-size: 12px; }
+  body.sky .tb-link { padding: 6px 11px; font-size: 13.5px; }
+}

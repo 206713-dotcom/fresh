@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="IGCSE Coordinated Science">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14472b"/><stop offset="1" stop-color="#04170c"/></linearGradient>
+    <radialGradient id="glow" cx=".72" cy=".2" r=".8"><stop offset="0" stop-color="#9be7b4" stop-opacity=".35"/><stop offset="1" stop-color="#9be7b4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="core"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#ffe7c8"/><stop offset="1" stop-color="#ffb877"/></radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <rect width="64" height="64" rx="16" fill="url(#glow)"/>
+  <g fill="none" stroke-width="2.8" transform="translate(32 32)">
+    <ellipse rx="23" ry="8.6" stroke="#6fdc95"/>
+    <ellipse rx="23" ry="8.6" stroke="#ffa45c" transform="rotate(60)"/>
+    <ellipse rx="23" ry="8.6" stroke="#a99bff" transform="rotate(120)"/>
+  </g>
+  <g stroke="#04170c" stroke-width="1.6">
+    <circle cx="55" cy="32" r="3.6" fill="#6fdc95"/>
+    <circle cx="20.5" cy="12.1" r="3.6" fill="#ffa45c"/>
+    <circle cx="20.5" cy="51.9" r="3.6" fill="#a99bff"/>
+  </g>
+  <circle cx="32" cy="32" r="5.6" fill="url(#core)"/>
+</svg>

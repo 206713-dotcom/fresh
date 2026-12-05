@@ -15,7 +15,10 @@
   <link rel="stylesheet" href="styles.css?v=1">
   <link rel="stylesheet" href="landing.css?v=2">
   <link rel="stylesheet" href="sci.css?v=8">
-  <link rel="modulepreload" href="app.js?v=4">
+  <link rel="stylesheet" href="../chemistry/fonts.css">
+  <link rel="stylesheet" href="../sky-skin.css?v=1">
+  <script src="../sci-intro-gate.js?v=1" data-subject="coordsci"></script>
+  <link rel="modulepreload" href="app.js?v=5">
   <link rel="modulepreload" href="content-bio.js">
   <link rel="modulepreload" href="content-chem.js">
   <link rel="modulepreload" href="content-phys.js">
@@ -29,7 +32,10 @@
   <link rel="modulepreload" href="practicals-page.js">
   <link rel="modulepreload" href="practicals.js">
 </head>
-<body class="coordsci">
+<body class="coordsci sky">
+<div id="sciIntro" data-subject="coordsci" aria-hidden="true"><div class="si-sky"></div><canvas></canvas><p class="si-cap"><img class="si-logo" src="logo.svg" alt=""><b></b><span></span></p><button type="button" class="si-skip" tabindex="-1">Skip</button></div>
+<script defer src="../sci-intro.js?v=1"></script>
+<script defer src="../sky-notes.js?v=1" data-formulae="on"></script>
   <a class="skip" href="#main">Skip to content</a>
   <nav class="fresh-subject-bar" aria-label="Fresh navigation">
     <a class="fresh-subject-logo" href="../../" aria-label="Fresh homepage" title="Back to Fresh"><img src="../../fresh-bright.svg" width="36" height="36" alt=""></a>
@@ -39,6 +45,6 @@
   <div id="app"><p class="boot">Loading revision notes…</p></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><p class="boot">Turn on JavaScript to use the revision site.</p></noscript>
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>
