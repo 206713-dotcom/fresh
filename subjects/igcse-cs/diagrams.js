@@ -226,6 +226,48 @@ export const DIAGRAMS = {
   })(), 'A truth table with columns A, B, C, A AND B, NOT C and X')},
   '10.1': {title: 'NOT, AND, OR', caption: 'NOT flips its input. AND outputs 1 only when both inputs are 1. OR outputs 1 when at least one input is 1. Learn the symbols exactly: you will draw them.', svg: svg(150, gate('NOT', 70, 30) + gate('AND', 290, 30) + gate('OR', 510, 30), 'Logic gate symbols for NOT, AND and OR')},
   '10.2': {title: 'NAND, NOR, XOR', caption: 'NAND and NOR are AND and OR followed by NOT (note the small circle). XOR outputs 1 when the inputs are different.', svg: svg(150, gate('NAND', 70, 30) + gate('NOR', 290, 30) + gate('XOR', 510, 30), 'Logic gate symbols for NAND, NOR and XOR')},
+  '6.2': {title: 'What makes a robot', caption: 'A robot has a mechanical structure, electrical components (sensors, a microprocessor and actuators) and is programmable. Sensors give input, the microprocessor runs the program and actuators move the robot.', svg: svg(210,
+    `<g class="b"><rect x="14" y="14" width="612" height="150" rx="18"/></g>` + txt(320, 36, 'mechanical structure (the frame)', 'k')
+    + box(40, 60, 160, 70, 'Sensors', 'a', 'input: detect') + box(240, 60, 160, 70, 'Microprocessor', 'hl', 'runs the program') + box(440, 60, 160, 70, 'Actuators', 'a', 'output: move')
+    + arr(200, 95, 238, 95) + arr(400, 95, 438, 95)
+    + txt(320, 192, 'Used in industry, transport, agriculture, medicine, the home and entertainment.', 'k'),
+    'A robot as sensors feeding a microprocessor that drives actuators, inside a mechanical structure')},
+
+  '7.3': {title: 'A linear search', caption: 'A linear search checks each item in turn, from the first, until it finds the value or reaches the end of the list. It works on unsorted lists but can be slow for long ones.', svg: svg(200, (() => {
+    const L = [7, 3, 9, 12, 5, 8, 1, 4];
+    let g = txt(320, 24, 'Find 5', 'h');
+    L.forEach((v, i) => { const x = 40 + i * 72; g += box(x, 70, 64, 52, String(v), i === 4 ? 'hl' : i < 4 ? 'bad' : 'b') + txt(x + 32, 144, `[${i + 1}]`, 's') + (i <= 4 ? txt(x + 32, 58, i === 4 ? 'found' : '≠ 5', 'k') : ''); });
+    return g + arr(48, 176, 356, 176, 'l bus') + txt(420, 180, 'check each in turn', 'k', 'start');
+  })(), 'A list of eight numbers searched from the left until 5 is found at position 5')},
+
+  '7.7': {title: 'Spot the logic error', caption: 'Common logic errors are a wrong starting value, a wrong loop limit, a wrong operator (such as < instead of <=) and a statement in the wrong place. Dry-run the algorithm with a trace table to find them.', svg: svg(220,
+    `<g class="b"><rect x="20" y="16" width="330" height="188" rx="12"/></g>`
+    + ['Total ← 0', 'FOR Count ← 1 TO 9', '   INPUT Number', '   Total ← Total + Number', 'NEXT Count', 'OUTPUT Total / 10'].map((s, i) => (i === 1 ? `<g class="bad"><rect x="30" y="${30 + i * 28}" width="310" height="26" rx="6"/></g>` : '') + txt(42, 48 + i * 28, s, 'm', 'start')).join('')
+    + arr(350, 72, 386, 72) + box(390, 46, 230, 52, 'should be 1 TO 10', 'hl', 'the loop must read 10 numbers')
+    + txt(390, 132, 'Also look for:', 'h', 'start') + ['a wrong starting value', 'a wrong operator: < or <=', 'a statement in the wrong place'].map((s, i) => txt(390, 156 + i * 20, '• ' + s, 'k', 'start')).join(''),
+    'Pseudocode with the loop limit highlighted as the error and its correction')},
+
+  '9.2': {title: 'Choosing a primary key', caption: 'A primary key holds a unique value for every record, so each record can be found exactly. Names, prices and dates are poor keys because two records can share the same value.', svg: svg(210, (() => {
+    const R = [['StudentID', 'Name', 'Form'], ['S001', 'Aisha', '10A'], ['S002', 'Chen', '10B'], ['S003', 'Chen', '10A']];
+    return R.map((r, j) => r.map((c, i) => box(30 + i * 130, 20 + j * 40, 126, 36, c, j === 0 ? 'a' : i === 0 ? 'hl' : i === 1 && j > 1 ? 'bad' : 'b')).join('')).join('')
+      + txt(440, 60, 'StudentID: unique,', 'h', 'start') + txt(440, 80, 'so it is the primary key', 'k', 'start') + txt(440, 130, 'Name repeats (Chen),', 'h', 'start') + txt(440, 150, 'so it cannot be the key', 'k', 'start')
+      + txt(225, 196, 'Every record has a different StudentID.', 'k');
+  })(), 'A table where StudentID is unique but Name repeats')},
+
+  '9.4': {title: 'AND, OR and SUM in a query', caption: 'WHERE Form = \'10A\' AND Score > 50 keeps only the records where both conditions are true. SUM(Score) adds up the Score field for those records; COUNT would count them instead.', svg: svg(250, (() => {
+    const R = [['Name', 'Form', 'Score'], ['Aisha', '10A', '72'], ['Ben', '10B', '64'], ['Chen', '10A', '45'], ['Dina', '10A', '78']];
+    const hit = j => j === 1 || j === 4;
+    return box(20, 12, 600, 40, 'SELECT SUM(Score) FROM Results WHERE Form = \'10A\' AND Score > 50;', 'b')
+      + R.map((r, j) => r.map((c, i) => box(20 + i * 104, 66 + j * 34, 100, 30, c, j === 0 ? 'a' : hit(j) ? 'hl' : 'b')).join('')).join('')
+      + txt(350, 120, 'Aisha and Dina match both', 'k', 'start') + txt(350, 140, 'conditions (10A and over 50)', 'k', 'start')
+      + box(350, 168, 130, 44, 'SUM = 150', 'hl') + box(490, 168, 130, 44, 'COUNT = 2', 'a') + txt(415, 232, 'result', 's') + txt(555, 232, 'if COUNT(*) instead', 's');
+  })(), 'A query with AND and SUM, the matching rows highlighted and the result 150')},
+
+  '10.5': {title: 'From words to a logic expression', caption: 'Pick out each input and what 1 means for it, then turn the linking words into gates: “and” → AND, “or” → OR, “not” → NOT. Brackets show which part is worked out first.', svg: svg(220,
+    box(20, 10, 600, 56, '', 'b') + txt(320, 33, 'The alarm X sounds if the door is open AND the system is armed,', 'h') + txt(320, 54, 'OR the panic button is pressed.', 'h')
+    + box(40, 86, 170, 50, 'A = 1', 'a', 'door is open') + box(235, 86, 170, 50, 'B = 1', 'a', 'system is armed') + box(430, 86, 170, 50, 'C = 1', 'a', 'button is pressed')
+    + [125, 320, 515].map(x => arr(x, 138, 320 + (x - 320) * .3, 162)).join('') + box(170, 164, 300, 46, 'X = (A AND B) OR C', 'hl'),
+    'A sentence about an alarm turned into inputs A, B and C and the expression X = (A AND B) OR C')},
 };
 
 export function diagramFor(subId) {
