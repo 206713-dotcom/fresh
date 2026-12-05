@@ -27,7 +27,7 @@
 
   /* ---------- generated exam questions ---------- */
   /* the courses with templates written as past-paper questions, one file each, loaded with the first question */
-  X.files = ['am', 'ig'];
+  X.files = ['am', 'ig', 'ma'];
   /* small helpers for writing templates */
   const sgn = (v) => (v === 0 ? '' : v < 0 ? `- ${Math.abs(v)}` : `+ ${v}`);
   const fr = (v) => { if (Number.isInteger(v)) return String(v); for (let d = 2; d <= 1000; d++) { const n = Math.round(v * d); if (Math.abs(n / d - v) < 1e-9) return EL.frac(n, d); } return String(EL.round(v, 4)); };
