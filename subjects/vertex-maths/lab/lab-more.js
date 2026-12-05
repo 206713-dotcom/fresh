@@ -11,11 +11,13 @@
     timescircle: {title: 'Times tables on a circle', tone: 'sky', symbol: '≡'},
     pascalmod: {title: 'Pascal’s triangle, coloured by remainder', tone: 'lilac', symbol: '△'},
     pick: {title: 'Pick’s theorem on a lattice', tone: 'mint', symbol: '⌗'},
-    lastdigit: {title: 'Last digits of powers', tone: 'peach', symbol: 'xⁿ'}
+    lastdigit: {title: 'Last digits of powers', tone: 'peach', symbol: 'xⁿ'},
+    inscribed: {title: 'Angles in the same segment', tone: 'mint', symbol: '∠'},
+    dicesum: {title: 'Sums of dice', tone: 'pink', symbol: '⚄'}
   });
-  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit']});
-  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit');
-  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits'});
+  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum']});
+  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum');
+  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability'});
 
   VISUALS.timescircle = {
     title: 'Times tables on a circle',
@@ -157,6 +159,63 @@
       }
       ctx.font = '600 12px system-ui, sans-serif'; ctx.fillStyle = mutedInk; ctx.fillText(`cycle of ${cycle.length}`, cx, cy);
       ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+  };
+
+  VISUALS.inscribed = {
+    title: 'Angles in the same segment',
+    instruction: 'Chord AB is fixed. Move P round the circle: while P stays on the same arc, angle APB does not change, and it is half the angle AOB at the centre.',
+    controls: [slider('arc', 'Chord AB: angle at the centre', 20, 340, 100, 5, '°'), slider('p', 'Where P is (round the circle)', 0, 359, 250, 1, '°')],
+    read({arc, p}) {
+      const inside = (((p - (180 - arc / 2)) % 360) + 360) % 360 < arc;   // P on the minor arc AB (A and B sit either side of the bottom)
+      const angle = inside ? 180 - arc / 2 : arc / 2;
+      return {
+        inside,
+        stats: [['∠AOB at the centre', `${arc}°`], ['∠APB', `${displayNumber(angle)}°`], ['P is on the', inside ? 'minor arc' : 'major arc']],
+        note: inside ? `P is on the arc between A and B, so APB is the other angle of a cyclic quadrilateral: 180° − ${arc}°/2 = ${displayNumber(angle)}°.` : `P is on the opposite arc, so ∠APB = ½ × ${arc}° = ${displayNumber(angle)}°, wherever P goes on that arc.`
+      };
+    },
+    paint({ctx, width, height}, {arc, p}) {
+      const r = Math.min(width, height) / 2 - 22, cx = width / 2, cy = height / 2;
+      const pt = deg => [cx + r * Math.cos((deg - 90) * Math.PI / 180), cy + r * Math.sin((deg - 90) * Math.PI / 180)];
+      const A = pt(180 - arc / 2), B = pt(180 + arc / 2), Pp = pt(p);
+      ctx.strokeStyle = grid; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.stroke();
+      ctx.strokeStyle = blue; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(cx, cy); ctx.lineTo(...B); ctx.stroke();
+      ctx.strokeStyle = red; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...Pp); ctx.lineTo(...B); ctx.stroke();
+      ctx.strokeStyle = ink; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(...A); ctx.lineTo(...B); ctx.stroke();
+      ctx.font = '700 14px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const lab = ([x, y], t, c) => { const dx = x - cx, dy = y - cy, k = 16 / Math.hypot(dx, dy || 1); ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 4, 0, 2 * Math.PI); ctx.fill(); ctx.fillText(t, x + dx * k, y + dy * k); };
+      lab(A, 'A', ink); lab(B, 'B', ink); lab(Pp, 'P', red);
+      ctx.fillStyle = darkBlue; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, 2 * Math.PI); ctx.fill(); ctx.fillText('O', cx + 12, cy - 10);
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+  };
+
+  VISUALS.dicesum = {
+    title: 'Sums of dice',
+    instruction: 'Roll some dice and add them. The bars show the exact chance of each total: count the outcomes that give it, out of 6ⁿ.',
+    controls: [slider('dice', 'Number of dice', 1, 6, 2), slider('target', 'Total to look at', 1, 36, 7)],
+    read({dice, target}) {
+      let dist = [1];
+      for (let k = 0; k < dice; k++) { const next = Array(dist.length + 6).fill(0); dist.forEach((v, s) => { for (let f = 1; f <= 6; f++) next[s + f] += v; }); dist = next; }
+      const total = 6 ** dice, t = Math.min(Math.max(target, dice), 6 * dice), ways = dist[t] || 0;
+      const g = commonDivisor(ways, total);
+      let mode = dice; dist.forEach((v, s) => { if (v > dist[mode]) mode = s; });
+      return {
+        dist, t,
+        stats: [['Outcomes', total], [`Ways to make ${t}`, ways], [`P(total = ${t})`, ways ? `${ways / g}/${total / g}` : '0']],
+        note: dice === 1 ? 'With one die every total from 1 to 6 is equally likely, 1/6 each. Add a second die and the middle totals pull ahead.' : `With ${dice} dice the totals run from ${dice} to ${6 * dice}. The most likely total is ${mode}${dice % 2 === 0 ? '' : ` (and ${mode + 1})`}: the middle, where most combinations land. Totals equally far from the middle are equally likely.`
+      };
+    },
+    paint({ctx, width, height}, {dice}, {dist, t}) {
+      const lo = dice, hi = 6 * dice, n = hi - lo + 1, pad = 24, w = (width - 2 * pad) / n, max = Math.max(...dist);
+      for (let s = lo; s <= hi; s++) {
+        const hgt = (height - 2 * pad - 14) * dist[s] / max, x = pad + (s - lo) * w, y = height - pad - hgt;
+        ctx.fillStyle = s === t ? red : blue; ctx.fillRect(x + 1, y, Math.max(1, w - 2), hgt);
+        if (n <= 26 || s % 2 === 0) { ctx.fillStyle = mutedInk; ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(s), x + w / 2, height - pad + 13); }
+      }
+      ctx.textAlign = 'start';
     }
   };
 })();

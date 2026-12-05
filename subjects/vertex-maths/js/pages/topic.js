@@ -375,9 +375,9 @@ function contestProblemsCard(id) {
 
 /** Maths Lab visuals for each topic (the Lab's own keys). */
 const LAB_FOR = {
-  'al-ratios': ['ratios'], 'nt-factors': ['divisibility'], 'al-equations': ['equations'], 'ge-similarity': ['similarity'],
+  'al-ratios': ['ratios'], 'nt-factors': ['divisibility'], 'ge-circles': ['inscribed'], 'al-equations': ['equations'], 'ge-similarity': ['similarity'],
   'al-sequences': ['sequences'], 'nt-modular': ['modular', 'timescircle'], 'ge-areas': ['circles', 'pick'], 'co-counting': ['counting'],
-  'co-probability': ['probability'], 'ge-coordinates': ['coordinates'], 'al-polynomials': ['polynomials'], 'al-inequalities': ['inequalities'],
+  'co-probability': ['probability', 'dicesum'], 'ge-coordinates': ['coordinates'], 'al-polynomials': ['polynomials'], 'al-inequalities': ['inequalities'],
   'pr-invariants': ['invariants'], 'pr-induction': ['proof'], 'co-combinations': ['pascalmod'], 'nt-digits': ['lastdigit']
 };
 function labCard(id) {
