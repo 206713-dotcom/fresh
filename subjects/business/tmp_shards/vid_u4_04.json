@@ -249,7 +249,7 @@
             "id": "running_a",
             "from": 0,
             "to": 480000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Before incentive"
           },
           {
@@ -263,7 +263,7 @@
             "type": "result_tile",
             "id": "total_a",
             "value": 450000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Site A annual cost"
           }
         ],
@@ -326,7 +326,7 @@
             "id": "running_b",
             "from": 0,
             "to": 500000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Site B annual cost"
           },
           {
@@ -339,7 +339,7 @@
             "type": "saving_badge",
             "id": "badge",
             "value": 50000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Site A saving"
           }
         ],
@@ -404,21 +404,21 @@
             "id": "recalc_a",
             "from": 450000,
             "to": 510000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Site A recalculated"
           },
           {
             "type": "result_tile",
             "id": "new_winner",
             "value": 500000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Site B unchanged"
           },
           {
             "type": "gap_marker",
             "id": "gap",
             "value": 10000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Site B cheaper by",
             "color": "#1B8A5A"
           }
@@ -552,7 +552,7 @@
             "type": "saving_badge",
             "id": "saving",
             "value": 10000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Annual saving"
           },
           {
@@ -615,14 +615,14 @@
             "id": "final_total",
             "from": 510000,
             "to": 530000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Site A total"
           },
           {
             "type": "gap_marker",
             "id": "final_gap",
             "value": 30000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Gap over Site B",
             "color": "#C0392B"
           },
@@ -630,7 +630,7 @@
             "type": "result_tile",
             "id": "answer",
             "value": 30000,
-            "prefix": "$",
+            "prefix": "£",
             "label": "Difference"
           }
         ],
