@@ -381,3 +381,6 @@
 .kb-list dd { margin: 0; }
 .kb-list kbd { display: inline-block; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--line-strong); background: var(--panel-2); font: 600 0.85rem ui-monospace, monospace; }
 .fs-fact, .kf, .formula, .mini-facts li, .solution { overflow-y: hidden; }   /* sideways scroll only: tall glyphs must not make a vertical scroller */
+.mk-groups { display: grid; gap: 28px; }
+.mk-group .section-head h2 { margin: 0; }
+.mk-name { margin: 2px 0 0; font-size: 1.25rem; }

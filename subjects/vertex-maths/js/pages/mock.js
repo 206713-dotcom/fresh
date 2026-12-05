@@ -14,7 +14,7 @@ import {href} from '../router.js';
 import {localDate} from '../store.js';
 import {PAPERS, paperById, paperShape, buildPaper, scoreAttempt, correctText, history, saveResult, readDraft, writeDraft, clearDraft, dailySeed, dailyStatus, scoringText} from '../mock.js';
 
-const LEVEL_NAME = {junior: 'Junior', intermediate: 'Intermediate', senior: 'Senior'};
+const LEVEL_NAME = {junior: 'Junior', intermediate: 'Intermediate', senior: 'Senior', olympiad: 'Olympiad'};
 const UNIT_TONE = u => STRANDS[UNITS[u]?.strand]?.tone || 'violet';
 const LETTERS = 'ABCDE';
 const POINTS = 10;
@@ -46,7 +46,7 @@ function landing(view, ctx) {
   const past = history();
 
   const seg = h('div', {class: 'seg', role: 'group', 'aria-label': 'Paper length'});
-  const grid = h('div', {class: 'mk-grid'});
+  const grid = h('div', {class: 'mk-groups'});
   const setShort = v => { short = v; for (const b of seg.children) b.setAttribute('aria-pressed', String(b.dataset.v === String(v))); draw(); };
   for (const [v, label] of [[false, 'Full paper'], [true, 'Short paper']]) {
     const b = h('button', {type: 'button', class: 'seg-btn', dataset: {v: String(v)}, 'aria-pressed': String(v === short)}, label);
@@ -54,9 +54,21 @@ function landing(view, ctx) {
     seg.append(b);
   }
 
+  const GROUPS = [
+    ['Contest-style papers', 'Fresh questions from the topic banks every time, in each contest’s format.', p => !p.source && p.id !== 'sprint'],
+    ['Hand-written papers', 'Problems from the problem bank, written in the style of each contest.', p => p.source === 'bank'],
+    ['Quick practice', 'Short and sharp, at your level.', p => p.id === 'sprint']
+  ];
   function draw() {
     clear(grid);
-    for (const p of PAPERS.filter(x => !x.daily)) {
+    for (const [title, sub, test] of GROUPS) {
+      const list = h('div', {class: 'mk-grid'});
+      grid.append(h('section', {class: 'mk-group'}, h('div', {class: 'section-head'}, h('h2', null, title), h('span', {class: 'muted small'}, sub)), list));
+      for (const p of PAPERS.filter(x => !x.daily && test(x))) cardInto(list, p);
+    }
+  }
+  function cardInto(grid, p) {
+    {
       const {n, minutes} = paperShape(p, short);
       const mine = p.level === level || (p.id === 'aime' && level === 'olympiad') || p.id === 'sprint';
       const best = past.filter(a => a.paperId === p.id && !!a.short === short).reduce((m, a) => Math.max(m, a.score / a.max), -1);
@@ -64,12 +76,12 @@ function landing(view, ctx) {
       start.addEventListener('click', () => begin(p, short, ctx, start));
       grid.append(h('article', {class: `card mk-card${mine ? ' is-mine' : ''}`},
         h('div', {class: 'mk-top'},
-          h('span', {class: 'mk-badge'}, p.source === 'bank' ? 'Hand-written' : p.contest === 'ukmt' ? 'UKMT' : p.contest === 'amc' ? 'MAA' : p.contest === 'aime' ? 'MAA' : 'Vertex'),
+          h('span', {class: 'mk-badge'}, p.source === 'bank' ? 'Problem bank' : p.contest === 'ukmt' ? 'UKMT' : p.contest === 'amc' ? 'MAA' : p.contest === 'aime' ? 'MAA' : 'Vertex'),
           p.level ? h('span', {class: 'chip chip-sm chip-muted'}, LEVEL_NAME[p.level]) : h('span', {class: 'chip chip-sm chip-muted'}, 'Any level'),
           mine && p.id !== 'sprint' ? h('span', {class: 'chip chip-sm chip-accent'}, 'Your level') : null),
-        h('h2', null, p.name, p.contest === 'ukmt' ? h('span', {class: 'muted mk-sub'}, ' (UKMT style)') : null),
+        h('h3', {class: 'mk-name'}, p.name, p.contest === 'ukmt' ? h('span', {class: 'muted mk-sub'}, ' (UKMT style)') : null),
         h('p', {class: 'mk-facts tnum'}, icon('list', 15), plural(n, 'question'), h('span', {'aria-hidden': 'true'}, ' · '), icon('clock', 15), `${minutes} min`),
-        p.source === 'bank' ? h('p', {class: 'muted small'}, `${p.rules} ${scoringText(p, n)}`) : h('p', {class: 'muted small'}, (p.id === 'sprint' ? 'Typed answers, getting harder as you go. ' : p.style === 'choice' ? (p.contest === 'ukmt' ? 'UKMT style, 5 choices each. ' : '5 choices each. ') : '') + scoringText(p, n)),
+        p.source === 'bank' ? h('p', {class: 'muted small'}, p.style === 'choice' ? `${p.rules} ${scoringText(p, n)}` : p.rules) : h('p', {class: 'muted small'}, (p.id === 'sprint' ? 'Typed answers, getting harder as you go. ' : p.style === 'choice' ? (p.contest === 'ukmt' ? 'UKMT style, 5 choices each. ' : '5 choices each. ') : '') + scoringText(p, n)),
         h('div', {class: 'mk-foot'}, best >= 0 ? h('span', {class: 'muted small tnum'}, `Best ${Math.round(best * 100)}%`) : h('span', {class: 'muted small'}, 'Not tried yet'),
           h('span', {class: 'btn-row'}, h('a', {class: 'btn btn-ghost btn-sm', href: `#/mock/print/${p.id}${short ? '-short' : ''}`, title: 'A printable paper with an answer key'}, icon('download', 16), h('span', {class: 'sr-only'}, `Print a ${p.name} paper`), 'Print'), start))));
     }
