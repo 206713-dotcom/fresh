@@ -2,6 +2,8 @@
 // saved progress and GIS Points claims still match). Each problem links to the v2 topic that teaches its idea.
 import {PROBLEMS_NUMBER_ALGEBRA} from './problems-na.js';
 import {PROBLEMS_COMB_GEOM} from './problems-cg.js';
+import {PROBLEMS_JUNIOR} from './problems-jk.js';
+import {PROBLEMS_OLYMPIAD} from './problems-ol.js';
 export const AREAS = {
  "algebra": {
   "name": "Algebra",
@@ -2120,4 +2122,4 @@ const V1_PROBLEMS = [
 ];
 
 /** Every problem: v1's (ids unchanged) and the v2 additions. */
-export const PROBLEMS = [...V1_PROBLEMS, ...PROBLEMS_NUMBER_ALGEBRA, ...PROBLEMS_COMB_GEOM];
+export const PROBLEMS = [...V1_PROBLEMS, ...PROBLEMS_NUMBER_ALGEBRA, ...PROBLEMS_COMB_GEOM, ...PROBLEMS_JUNIOR, ...PROBLEMS_OLYMPIAD];
