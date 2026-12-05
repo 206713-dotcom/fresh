@@ -58,7 +58,7 @@ export const SETTING_OPTIONS = Object.freeze({
 });
 export const DEFAULT_SETTINGS = Object.freeze({theme: 'system', captionSize: 'm', captions: true, speed: 1, pauseAtTry: false, reduceMotion: false});
 
-/** The 12 badges. `icon` is a generic icon name for ui.js icon(). */
+/** The badges (MathQuest's 12 and six for competition practice). `icon` is a generic icon name for ui.js icon(). */
 export const BADGES = deepFreeze([
   {id: 'first-correct', name: 'First steps', description: 'Answer a practice question correctly.', icon: 'check'},
   {id: 'correct-100', name: 'Century', description: 'Answer 100 practice questions correctly.', icon: 'target'},
@@ -71,7 +71,13 @@ export const BADGES = deepFreeze([
   {id: 'streak-7', name: 'Week strong', description: 'Meet your daily goal 7 days in a row.', icon: 'flame'},
   {id: 'streak-30', name: 'Unstoppable', description: 'Meet your daily goal 30 days in a row.', icon: 'flame'},
   {id: 'mistake-cleared', name: 'Fixed it', description: 'Clear a question from your mistakes notebook.', icon: 'refresh'},
-  {id: 'night-owl', name: 'Night owl', description: 'Earn XP between 10 pm and 4 am.', icon: 'moon'}
+  {id: 'night-owl', name: 'Night owl', description: 'Earn XP between 10 pm and 4 am.', icon: 'moon'},
+  {id: 'contest-10', name: 'Contender', description: 'Solve or review 10 contest problems.', icon: 'medal'},
+  {id: 'contest-50', name: 'Problem hunter', description: 'Solve or review 50 contest problems.', icon: 'trophy'},
+  {id: 'mock-first', name: 'Exam conditions', description: 'Finish a paper in the contest simulator.', icon: 'clock'},
+  {id: 'mock-full', name: 'Full distance', description: 'Finish a full-length simulator paper.', icon: 'target'},
+  {id: 'mock-80', name: 'Top of the paper', description: 'Score 80% or more on a full-length simulator paper.', icon: 'star'},
+  {id: 'daily-7', name: 'Daily habit', description: 'Do the Daily five 7 days in a row.', icon: 'flame'}
 ]);
 const BADGE_IDS = new Set(BADGES.map(b => b.id));
 
@@ -386,8 +392,30 @@ const BADGE_RULES = {
   'streak-7': (s, ctx) => streakDays(s, ctx) >= 7,
   'streak-30': (s, ctx) => streakDays(s, ctx) >= 30,
   'mistake-cleared': (s, ctx) => !!ctx.events.cleared,
-  'night-owl': (s, ctx) => !!ctx.events.night
+  'night-owl': (s, ctx) => !!ctx.events.night,
+  'contest-10': () => contestDone() >= 10,
+  'contest-50': () => contestDone() >= 50,
+  'mock-first': () => mockPapers().length > 0,
+  'mock-full': () => mockPapers().some(a => !a.short && a.paperId !== 'daily' && a.paperId !== 'sprint'),
+  'mock-80': () => mockPapers().some(a => !a.short && a.paperId !== 'daily' && a.paperId !== 'sprint' && a.max && a.score / a.max >= 0.8),
+  'daily-7': () => dailyRun() >= 7
 };
+
+// Competition badges read the contest-problem and simulator records (their own storage keys).
+const readKey = k => { try { return JSON.parse(globalThis.localStorage?.getItem(k) ?? 'null'); } catch { return null; } };
+function contestDone() {
+  const c = readKey('vertex-maths-progress-v1')?.completed;
+  return c && typeof c === 'object' ? Object.keys(c).length : 0;
+}
+function mockPapers() { const h = readKey('vertex.v2.mocks'); return Array.isArray(h) ? h : []; }
+/** Longest run of consecutive days with a Daily five. */
+function dailyRun() {
+  const day = t => { const d = new Date(t); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5; };
+  const days = [...new Set(mockPapers().filter(a => a.paperId === 'daily').map(a => day(a.at)))].sort((a, b) => a - b);
+  let best = 0, run = 0;
+  days.forEach((d, i) => { run = i && d === days[i - 1] + 1 ? run + 1 : 1; best = Math.max(best, run); });
+  return best;
+}
 
 /** Award any badges newly earned in draft `d`; returns the BADGES entries awarded. */
 function awardBadges(d, ctx) {
