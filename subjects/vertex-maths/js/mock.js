@@ -43,10 +43,21 @@ export const PAPERS = [
   {id: 'aime', name: 'AIME', contest: 'aime', level: 'senior', questions: 15, minutes: 180, style: 'integer',
     tiers: ['contest', 'advanced', 'olympiad'], ramp: [0.6, 2.9],
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: '15 questions in 3 hours. Every answer is an integer from 0 to 999. 1 point each.'},
-  {id: 'bank-mc', name: 'Problem bank paper', contest: null, level: null, questions: 15, minutes: 45, style: 'choice', choices: 5, source: 'bank',
-    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written problems from the Vertex problem bank (AMC, UKMT, Kangaroo and Australian style), easiest first.'},
-  {id: 'bank-aime', name: 'Problem bank AIME', contest: null, level: null, questions: 8, minutes: 90, style: 'integer', source: 'bank',
-    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written AIME-style problems from the Vertex problem bank, easiest first. Answers are integers from 0 to 999.'},
+  {id: 'bank-junior', name: 'Hand-written Junior paper', contest: null, level: 'junior', questions: 15, minutes: 45, style: 'choice', choices: 5, source: 'bank',
+    tracks: ['AMC 8', 'UKMT Junior', 'Math Kangaroo'],
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written AMC 8, UKMT Junior and Kangaroo-style problems from the problem bank, easiest first.'},
+  {id: 'bank-mc', name: 'Hand-written Intermediate paper', contest: null, level: 'intermediate', questions: 15, minutes: 45, style: 'choice', choices: 5, source: 'bank',
+    tracks: ['AMC 10', 'UKMT Intermediate', 'Australian AMC'],
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written AMC 10, UKMT Intermediate and Australian-style problems from the problem bank, easiest first.'},
+  {id: 'bank-senior', name: 'Hand-written Senior paper', contest: null, level: 'senior', questions: 15, minutes: 60, style: 'choice', choices: 5, source: 'bank',
+    tracks: ['AMC 12', 'UKMT Senior'],
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written AMC 12 and UKMT Senior-style problems from the problem bank, easiest first.'},
+  {id: 'bank-aime', name: 'Hand-written AIME paper', contest: null, level: 'senior', questions: 8, minutes: 90, style: 'integer', source: 'bank',
+    tracks: ['AIME'],
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written AIME-style problems from the problem bank, easiest first. Answers are integers from 0 to 999.'},
+  {id: 'bank-euclid', name: 'Hand-written Euclid paper', contest: null, level: 'olympiad', questions: 8, minutes: 80, style: 'typed', source: 'bank',
+    tracks: ['Euclid', 'British Mathematical Olympiad'],
+    scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Hand-written Euclid and BMO Round 1-style problems with exact answers: integers, fractions and surds.'},
   {id: 'daily', name: 'Daily five', contest: null, level: null, questions: 5, minutes: 10, style: 'typed',
     tiers: null, ramp: [-1, 1.2], daily: true,
     scoring: {correct: 1, blank: 0, wrong: 0}, rules: 'Five typed-answer questions in 10 minutes. The same paper for everyone at your level today; a new one tomorrow.'},
@@ -194,12 +205,15 @@ export function buildPaper(paper, topics, {seed = Date.now() >>> 0, short = fals
 const LEVEL_ORDER = ['Warm-up', 'Intermediate', 'Challenge'];
 /** A paper of hand-written problems from the bank: choice problems (or AIME integers), easiest first. */
 function buildBankPaper(paper, r, {n, minutes, seed, short}) {
-  const pool = PROBLEMS.filter(p => (paper.style === 'integer' ? p.contest === 'aime' && p.format === 'integer' : p.format === 'choice' && p.choices?.length === 5));
+  const ok = p => paper.style === 'integer' ? p.format === 'integer' && p.answer >= 0 && p.answer <= 999
+    : paper.style === 'typed' ? p.format === 'integer' || p.format === 'exact'
+    : p.format === 'choice' && p.choices?.length === 5;
+  const pool = PROBLEMS.filter(p => (!paper.tracks || paper.tracks.includes(p.track)) && ok(p));
   const picked = r.shuffle([...pool]).slice(0, n).sort((a, b) => LEVEL_ORDER.indexOf(a.level) - LEVEL_ORDER.indexOf(b.level));
   const items = picked.map((p, i) => ({
     key: `bank|${p.id}`, kind: 'bank', id: p.id, seed: 0, topic: p.topicId, unit: {number: 'number', algebra: 'algebra', combinatorics: 'combinatorics', geometry: 'geometry'}[p.topic] ?? 'proof',
     topicTitle: p.track, level: LEVEL_ORDER.indexOf(p.level) + 1, b: 0, html: true, prompt: p.prompt, figure: null,
-    answer: paper.style === 'integer' ? {type: 'number', value: p.answer} : null, solution: p.solution, hint: p.hints?.[0] ?? '',
+    answer: p.format === 'exact' ? p.answer : p.format === 'integer' ? {type: 'number', value: p.answer} : null, solution: p.solution, hint: p.hints?.[0] ?? '',
     marks: marksFor(paper, i, n),
     ...(paper.style === 'choice' ? {choices: p.choices.map(c => ({html: c})), correct: p.answer} : {})
   }));
