@@ -718,6 +718,81 @@ export const DIAGRAMS = {
     + arr(110, 76, 562, 76, 'l big') + txt(336, 64, 'about 8 minutes', 'h')
     + txt(320, 142, 'time = distance ÷ speed = 1.5 × 10¹¹ m ÷ 3.0 × 10⁸ m/s = 500 s', 'k') + txt(320, 166, 'A light-year is the distance light travels in one year.', 'k'),
     'Light travelling from the Sun to the Earth in about 8 minutes')},
+  /* ---------------- batch 6 ---------------- */
+  'B8.4': {title: 'Translocation (Extended)', caption: 'Translocation is the movement of sucrose and amino acids in the phloem from sources (where they are made or released, such as leaves) to sinks (where they are used or stored, such as roots, fruits and growing tips).', svg: svg(200,
+    box(20, 70, 170, 60, 'Source', 'a', 'e.g. a leaf making sugar') + box(240, 70, 160, 60, 'Phloem', 'c', 'sucrose, amino acids')
+    + arr(190, 100, 238, 100, 'l big') + box(460, 10, 160, 50, 'Roots', 'hl', 'stored as starch') + box(460, 75, 160, 50, 'Fruits and seeds', 'hl') + box(460, 140, 160, 50, 'Growing tips', 'hl', 'used in growth')
+    + arr(400, 88, 458, 40) + arr(400, 100, 458, 100) + arr(400, 112, 458, 160),
+    'Sucrose moving in the phloem from a leaf source to sinks in roots, fruits and growing tips')},
+
+  'B15.4': {title: 'Human reproductive organs', caption: 'Male: testes make sperm and testosterone; the scrotum holds the testes; sperm ducts carry sperm to the urethra; the prostate gland adds fluid; the penis passes sperm into the vagina. Female: ovaries release eggs; oviducts carry eggs and are where fertilisation happens; the uterus is where the fetus develops; the cervix is its opening.', svg: svg(230,
+    box(20, 10, 290, 36, 'Male', 'blue') + box(330, 10, 290, 36, 'Female', 'red')
+    + [['testes', 'make sperm, testosterone'], ['scrotum', 'holds the testes'], ['sperm ducts', 'carry sperm'], ['prostate gland', 'adds fluid'], ['urethra, penis', 'sperm leave the body']].map(([a, b], i) => txt(34, 74 + i * 30, a, 'h', 'start') + txt(296, 74 + i * 30, b, 'k', 'end')).join('')
+    + [['ovaries', 'release eggs'], ['oviducts', 'fertilisation here'], ['uterus', 'fetus develops'], ['cervix', 'opening of the uterus'], ['vagina', 'receives sperm']].map(([a, b], i) => txt(344, 74 + i * 30, a, 'h', 'start') + txt(606, 74 + i * 30, b, 'k', 'end')).join(''),
+    'Male and female reproductive organs with the job of each')},
+
+  'B15.5': {title: 'HIV and how to limit its spread', caption: 'HIV is a virus that is passed on by sexual contact, by blood (for example shared needles) and from mother to baby. HIV infection may lead to AIDS. Its spread is limited by using condoms, not sharing needles, and testing and treatment.', svg: svg(210,
+    box(20, 20, 140, 50, 'HIV', 'red', 'a virus') + arr(160, 45, 218, 45) + box(220, 20, 140, 50, 'AIDS', 'red', 'may develop') + txt(500, 40, 'Spread by:', 'h') + txt(500, 60, 'sexual contact · blood · mother to baby', 'k')
+    + txt(320, 108, 'Limit the spread', 'h') + [['condoms', 'a barrier'], ['clean needles', 'never share'], ['testing', 'and treatment']].map(([a, b], i) => box(40 + i * 195, 124, 170, 56, a, 'a', b)).join(''),
+    'HIV can lead to AIDS; it spreads by sex, blood and mother to baby; condoms, clean needles and testing limit it')},
+
+  'B19.1': {title: 'Why habitats are destroyed', caption: 'Habitats are destroyed to make space for housing, crops, livestock and extraction of natural resources, and by pollution. This lowers biodiversity, the number of different species in an area. Extended: deforestation also causes extinction, soil loss, flooding and more carbon dioxide in the air.', svg: svg(215,
+    [['housing', ''], ['crops', 'and livestock'], ['mining', 'natural resources'], ['pollution', 'land and water']].map(([a, b], i) => box(20 + i * 155, 14, 140, 54, a, 'c', b)).join('')
+    + [90, 245, 400, 555].map(x => arr(x, 70, 320 + (x - 320) * .2, 104)).join('') + box(200, 106, 240, 44, 'habitat destroyed', 'red')
+    + arr(320, 152, 320, 172) + box(200, 174, 240, 36, 'biodiversity falls', 'hl'),
+    'Housing, farming, mining and pollution leading to habitat destruction and lower biodiversity')},
+
+  'B19.2': {title: 'Threats and conservation', caption: 'Species become endangered or extinct through climate change, habitat destruction, hunting, overharvesting, pollution and introduced species. They can be conserved by monitoring and protecting species and habitats, education and captive breeding programmes.', svg: svg(218,
+    txt(320, 20, 'Threats', 'h') + ['climate change', 'habitat loss', 'hunting', 'overharvesting', 'pollution', 'introduced species'].map((s, i) => box(14 + (i % 3) * 206, 30 + Math.floor(i / 3) * 44, 196, 38, s, 'red')).join('')
+    + txt(320, 140, 'Conservation', 'h') + [['monitor and protect', 'species and habitats'], ['education', 'so people care'], ['captive breeding', 'then release']].map(([a, b], i) => box(30 + i * 200, 152, 180, 56, a, 'a', b)).join(''),
+    'Six threats to species and three conservation methods')},
+
+  'C3.2': {title: 'Working out Mr', caption: 'Relative molecular mass Mr is the sum of the relative atomic masses of all the atoms in the formula. For carbon dioxide, CO₂: Mr = 12 + (2 × 16) = 44. For ionic compounds it is called the relative formula mass.', svg: svg(190,
+    dot(250, 80, 26, 'sp1') + dot(320, 80, 30, 'sp2') + dot(390, 80, 26, 'sp1') + txt(250, 85, 'O', 'w') + txt(320, 85, 'C', 'w') + txt(390, 85, 'O', 'w')
+    + txt(250, 128, '16', 'h') + txt(320, 128, '12', 'h') + txt(390, 128, '16', 'h') + txt(320, 22, 'carbon dioxide, CO₂', 'h')
+    + txt(320, 172, 'Mr = 12 + 16 + 16 = 44', 'big'),
+    'A carbon dioxide molecule with the relative atomic masses of its atoms adding up to 44')},
+
+  'C9.1': {title: 'Metals and non-metals', caption: 'Metals are good conductors of heat and electricity, malleable and ductile, and usually have high melting and boiling points. Non-metals are usually poor conductors, brittle when solid, and have low melting and boiling points. Many metals react with dilute acids to give a salt and hydrogen.', svg: svg(215,
+    box(180, 10, 210, 36, 'Metals', 'blue') + box(410, 10, 210, 36, 'Non-metals', 'c')
+    + [['conducting', 'good conductors', 'poor conductors'], ['shape', 'malleable, ductile', 'brittle when solid'], ['melting and boiling', 'usually high', 'usually low'], ['with dilute acid', 'salt + hydrogen', 'no reaction']]
+      .map(([a, b, c], i) => { const y = 54 + i * 40; return box(20, y, 150, 34, a, 'b') + txt(285, y + 22, b, 'k') + txt(515, y + 22, c, 'k'); }).join(''),
+    'A comparison table of metals and non-metals')},
+
+  'C9.2': {title: 'Choosing a metal for the job', caption: 'Metals are chosen for their properties: aluminium for aircraft (low density), for overhead cables (low density and good electrical conductivity) and for food containers (resists corrosion); copper for electrical wiring (good conductor, ductile).', svg: svg(200,
+    [['aircraft', 'aluminium', 'low density'], ['overhead cables', 'aluminium', 'light, conducts well'], ['food containers', 'aluminium', 'resists corrosion'], ['electrical wiring', 'copper', 'conducts, ductile']]
+      .map(([a, m, p], i) => box(14 + i * 156, 20, 144, 50, a, 'b') + arr(86 + i * 156, 72, 86 + i * 156, 98) + box(14 + i * 156, 100, 144, 64, m, 'a', p)).join(''),
+    'Aluminium for aircraft, cables and food containers; copper for wiring, with the property that matters')},
+
+  'C9.6': {title: 'Extracting metals', caption: 'How a metal is extracted depends on its reactivity. Metals more reactive than carbon, such as aluminium from bauxite, are extracted by electrolysis. Metals less reactive than carbon, such as iron from hematite, are extracted by reduction with carbon in a blast furnace.', svg: svg(215,
+    [['potassium', 1], ['sodium', 1], ['calcium', 1], ['magnesium', 1], ['aluminium', 1], ['(carbon)', 0], ['zinc', 2], ['iron', 2], ['copper', 2]].map(([m, k], i) => box(20, 8 + i * 22, 140, 20, m, k === 0 ? 'hl' : k === 1 ? 'red' : 'blue')).join('')
+    + `<g class="l"><path class="open" d="M166 18 H186 V110 H166"/><path class="open" d="M166 140 H186 V202 H166"/></g>`
+    + arr(188, 64, 236, 64) + box(240, 34, 380, 60, 'Electrolysis', 'red', 'e.g. aluminium from bauxite') + arr(188, 171, 236, 171) + box(240, 141, 380, 60, 'Reduction with carbon', 'blue', 'e.g. iron from hematite in a blast furnace'),
+    'The reactivity series split at carbon: electrolysis above, reduction with carbon below')},
+
+  'C11.1': {title: 'Three ways to write ethanol', caption: 'A molecular formula gives the number of each type of atom (C₂H₆O). A displayed formula shows every atom and every bond. A saturated compound has only single C–C bonds; an unsaturated compound has at least one C=C bond.', svg: svg(200, (() => {
+    const b = (x1, y1, x2, y2) => { const d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d; return `<g class="l"><line x1="${(x1 + ux * 12).toFixed(1)}" y1="${(y1 + uy * 12).toFixed(1)}" x2="${(x2 - ux * 12).toFixed(1)}" y2="${(y2 - uy * 12).toFixed(1)}"/></g>`; };
+    const at = (x, y, s) => txt(x, y + 6, s, 'h');
+    let g = box(20, 60, 170, 60, 'C₂H₆O', 'a', 'molecular formula');
+    g += at(300, 90, 'C') + at(360, 90, 'C') + at(420, 90, 'O') + at(470, 90, 'H') + at(250, 90, 'H') + [300, 360].map(x => at(x, 40, 'H') + at(x, 140, 'H')).join('');
+    g += b(250, 90, 300, 90) + b(300, 90, 360, 90) + b(360, 90, 420, 90) + b(420, 90, 470, 90) + [300, 360].map(x => b(x, 40, x, 90) + b(x, 90, x, 140)).join('');
+    return g + txt(360, 186, 'displayed formula: every atom and every bond', 'k');
+  })(), 'The molecular formula and displayed formula of ethanol')},
+
+  'C11.4': {title: 'Alkanes burn', caption: 'Alkanes are saturated hydrocarbons with only single covalent bonds. They are generally unreactive except that they burn. Complete combustion in plenty of oxygen gives carbon dioxide and water; with too little oxygen, poisonous carbon monoxide can form.', svg: svg(185,
+    txt(320, 40, 'methane + oxygen → carbon dioxide + water', 'h') + txt(320, 78, 'CH₄  +  2O₂  →  CO₂  +  2H₂O', 'big')
+    + box(40, 108, 260, 60, 'Plenty of oxygen', 'a', 'complete: CO₂ and water') + box(340, 108, 260, 60, 'Too little oxygen', 'red', 'incomplete: CO (toxic), soot'),
+    'The equation for methane burning, and complete versus incomplete combustion')},
+
+  'C11.6': {title: 'Ethanol', caption: 'Ethanol, C₂H₅OH, is an alcohol: it has an –OH group. It is used as a solvent and as a fuel. Complete combustion of ethanol gives carbon dioxide and water.', svg: svg(185,
+    box(40, 16, 260, 56, 'Solvent', 'a', 'e.g. in perfumes, inks') + box(340, 16, 260, 56, 'Fuel', 'a', 'burns cleanly')
+    + txt(320, 110, 'ethanol + oxygen → carbon dioxide + water', 'h') + txt(320, 150, 'C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O', 'big'),
+    'Uses of ethanol and the equation for its complete combustion')},
+
+  'C12.1': {title: 'Which apparatus measures what?', caption: 'Time: stop-watch. Temperature: thermometer. Mass: balance. Volume: measuring cylinder, burette, volumetric pipette or gas syringe, depending on how accurate you need to be and whether it is a liquid or a gas.', svg: svg(210,
+    [['time', 'stop-watch'], ['temperature', 'thermometer'], ['mass', 'balance'], ['volume of a liquid', 'measuring cylinder, burette, volumetric pipette'], ['volume of a gas', 'gas syringe']]
+      .map(([q, a], i) => { const y = 10 + i * 40; return box(20, y, 180, 34, q, 'a') + arr(202, y + 17, 236, y + 17) + box(240, y, 380, 34, a, 'b'); }).join(''),
+    'Quantities with the apparatus used to measure each')},
 };
 
 export function diagramFor(subId) {
