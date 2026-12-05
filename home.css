@@ -1479,7 +1479,7 @@ html:has(body.fresh-home) { scroll-padding-top: 64px; background: #0e211b; }
   text-decoration: none;
   transition: translate .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.fresh-home .xc-home-item:hover { translate: 0 -2px; border-color: #7fa784; box-shadow: 0 14px 28px -20px #1d3b2e99; }
+.fresh-home a.xc-home-item:hover { translate: 0 -2px; border-color: #7fa784; box-shadow: 0 14px 28px -20px #1d3b2e99; }
 .fresh-home .xc-home-item:focus-visible { outline: 3px solid #3f7353; outline-offset: 2px; }
 .fresh-home .xc-home-mark { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .8rem; background: #1d3b2e; color: #f4f9f1; font-size: 1.5rem; }
 .fresh-home .xc-home-item b { display: block; font-size: 1.02rem; font-weight: 800; }
