@@ -28,8 +28,14 @@
     handshakes: {title: 'Handshakes and degrees', tone: 'lilac', symbol: '⋈'},
     pigeons: {title: 'The pigeonhole principle', tone: 'peach', symbol: '▤'}
   });
-  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube', 'handshakes', 'pigeons']});
-  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube', 'handshakes', 'pigeons');
+  const MORE = [
+    {name: 'More number theory', topics: ['timescircle', 'lastdigit', 'bases', 'lattice']},
+    {name: 'More algebra', topics: ['complexpow', 'parabola', 'absval']},
+    {name: 'More counting and probability', topics: ['pascalmod', 'dicesum', 'tilings', 'venn', 'takeaway', 'handshakes', 'pigeons']},
+    {name: 'More geometry', topics: ['pick', 'inscribed', 'unitcircle', 'polygon', 'paintedcube']}
+  ];
+  LEARNING_STAGES.push(...MORE);
+  lessonSequence.push(...MORE.flatMap(st => st.topics));
   Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion', parabola: 'al-quadratics', unitcircle: 'ge-trig', takeaway: 'co-games', lattice: 'nt-diophantine', venn: 'co-pie', polygon: 'ge-angles', absval: 'al-absolute', paintedcube: 'ge-3d', handshakes: 'co-graphs', pigeons: 'co-pigeonhole'});
 
   VISUALS.timescircle = {
