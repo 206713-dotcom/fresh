@@ -279,3 +279,11 @@
 .me-stat strong { font-size: 1.4rem; }
 .me-best { margin-top: 12px; }
 .search-opt-icon { display: grid; place-items: center; width: 22px; color: var(--accent-text); flex: none; }
+.pb-head-side { display: flex; align-items: stretch; gap: 10px; flex-wrap: wrap; }
+.me-act { position: relative; }
+.me-bars { position: relative; display: grid; grid-template-columns: repeat(14, 1fr); align-items: end; gap: 6px; height: 140px; margin: 0; padding: 0 0 22px; list-style: none; }
+.me-bars li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.me-bar { width: 100%; max-width: 30px; border-radius: 6px 6px 2px 2px; background: var(--accent-soft-2); }
+.me-bar.is-goal { background: var(--accent); }
+.me-day { position: absolute; bottom: -20px; font-size: 0.75rem; }
+.me-goal { position: absolute; left: 22px; right: 22px; height: 0; border-top: 1.5px dashed var(--amber); pointer-events: none; transform: translateY(-22px); }

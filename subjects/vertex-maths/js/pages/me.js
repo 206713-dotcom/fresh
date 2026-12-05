@@ -62,6 +62,21 @@ export async function render(view, ctx) {
         h('p', {class: 'eyebrow'}, 'Level'), h('h2', null, course ? courseLabel(course) : 'No level chosen'),
         h('button', {type: 'button', class: 'btn btn-secondary btn-sm', on: {click: () => ctx.openCourse()}}, course ? 'Change level' : 'Choose a level'))));
 
+    // the last 14 days of XP
+    const today = new Date();
+    const days14 = Array.from({length: 14}, (_, i) => { const d = new Date(today); d.setDate(d.getDate() - 13 + i); return d; });
+    const key = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const vals = days14.map(d => s.days?.[key(d)] || 0);
+    const top = Math.max(st.goal, ...vals);
+    root.append(h('section', {class: 'section', 'aria-labelledby': 'act-h'},
+      h('div', {class: 'section-head'}, h('h2', {id: 'act-h'}, 'Last 14 days'), h('span', {class: 'muted small tnum'}, `${vals.reduce((a, v) => a + v, 0)} XP · goal ${st.goal} a day`)),
+      h('div', {class: 'card card-pad me-act'},
+        h('ol', {class: 'me-bars', 'aria-label': 'XP earned each day for the last 14 days'}, days14.map((d, i) => h('li', {title: `${d.toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'})}: ${vals[i]} XP`},
+          h('span', {class: `me-bar${vals[i] >= st.goal ? ' is-goal' : ''}`, style: `height:${Math.max(vals[i] ? 6 : 2, Math.round(vals[i] / top * 100))}%`}),
+          h('span', {class: 'me-day muted'}, d.toLocaleDateString('en-GB', {weekday: 'narrow'})),
+          h('span', {class: 'sr-only'}, `${d.toLocaleDateString('en-GB', {weekday: 'long'})}: ${vals[i]} XP`)))),
+        h('span', {class: 'me-goal', style: `bottom:${Math.round(st.goal / top * 100)}%`, 'aria-hidden': 'true'}))));
+
     // competition practice: contest problems, simulator papers, Daily five
     const mocks = mockHistory();
     const daily = dailyStatus();

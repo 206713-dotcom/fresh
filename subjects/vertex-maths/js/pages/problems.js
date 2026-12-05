@@ -96,7 +96,13 @@ function list(view, ctx) {
         h('h1', null, contest ? `${contest.name} problems` : 'Contest problems'),
         h('p', {class: 'lead'}, contest ? contest.summary + ' Every problem has hints and a worked solution.'
           : `${PROBLEMS.length} original problems in the style of ${CONTESTS.length} competitions, each with hints, a worked solution and a link to the topic behind it.`)),
-      h('div', {class: 'pb-score card card-pad'}, h('strong', {class: 'tnum'}, `${done} / ${PROBLEMS.length}`), h('span', {class: 'muted small'}, 'solved or reviewed'))),
+      h('div', {class: 'pb-head-side'},
+        h('div', {class: 'pb-score card card-pad'}, h('strong', {class: 'tnum'}, `${done} / ${PROBLEMS.length}`), h('span', {class: 'muted small'}, 'solved or reviewed')),
+        h('button', {type: 'button', class: 'btn btn-secondary', on: {click: () => {
+          const pool = filterProblems({...f, status: 'todo'});
+          const list = pool.length ? pool : filterProblems(f);
+          if (list.length) ctx.go(href('problem', {id: list[Math.floor(Math.random() * list.length)].id}));
+        }}}, icon('sparkles', 18), 'Surprise me'))),
     h('div', {class: 'filters card'},
       h('div', {class: 'filters-row'}, h('div', {class: 'input-icon'}, icon('search', 18), q), contestSel),
       h('div', {class: 'filters-row'}, areaSel, levelSel, formatSel, statusSel, count)),
