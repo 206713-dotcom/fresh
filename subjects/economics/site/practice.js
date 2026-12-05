@@ -89,7 +89,9 @@
     }
     if (state === 'unsupported') throw new Error('Local AI is unavailable on this browser.');
     if (['missing', 'partial', 'error', 'checking'].includes(state)) {
-      document.querySelector('[data-ai]')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const settings = document.querySelector('#view:not([hidden]) .marking-settings, #start:not([hidden]) .marking-settings');
+      if (settings) settings.open = true;
+      (settings ?? document.querySelector('[data-ai]'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       throw new Error(useLocal ? 'Load the local AI from the Practice panel to recheck your mark.' :
         'This question needs the local AI. Load it from the Practice panel to mark this answer.');
     }
