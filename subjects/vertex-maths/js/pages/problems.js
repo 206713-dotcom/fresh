@@ -22,12 +22,13 @@ const norm = s => String(s || '').toLowerCase().replace(/<[^>]+>/g, '').replace(
 
 export function filterProblems(f) {
   const words = norm(f.q).split(' ').filter(Boolean);
+  const misses = f.status === 'missed' ? cp.get().misses || {} : {};
   return PROBLEMS.filter(p => (!f.contest || p.contest === f.contest)
     && (!f.area || p.topic === f.area)
     && (!f.topicId || p.topicId === f.topicId)
     && (!f.level || p.level === f.level)
     && (!f.format || p.format === f.format)
-    && (!f.status || (f.status === 'done' ? !!cp.statusOf(p.id) : !cp.statusOf(p.id)))
+    && (!f.status || (f.status === 'done' ? !!cp.statusOf(p.id) : f.status === 'missed' ? !!misses[p.id] && !cp.statusOf(p.id) : !cp.statusOf(p.id)))
     && (!words.length || words.every(w => norm(`${p.title} ${p.prompt} ${p.track} ${CONTEST_BY_ID.get(p.contest)?.name}`).includes(w))))
     .sort((a, b) => CONTESTS.findIndex(c => c.id === a.contest) - CONTESTS.findIndex(c => c.id === b.contest)
       || LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
@@ -66,7 +67,7 @@ function list(view, ctx) {
   const formatSel = select('Answer type', f.format, [['', 'All answer types'], ...Object.entries(FORMAT_LABEL)], v => { f.format = v; keep(); draw(); });
   const used = new Set(PROBLEMS.map(p => p.topicId));
   const topicSel = select('Topic', f.topicId, [['', 'All topics'], ...allTopics().filter(t => used.has(t.id)).map(t => [t.id, t.title])], v => { f.topicId = v; keep(); draw(); });
-  const statusSel = select('Status', f.status, [['', 'Solved and unsolved'], ['todo', 'Not done yet'], ['done', 'Done']], v => { f.status = v; keep(); draw(); });
+  const statusSel = select('Status', f.status, [['', 'Solved and unsolved'], ['todo', 'Not done yet'], ['missed', 'Got wrong, not yet solved'], ['done', 'Done']], v => { f.status = v; keep(); draw(); });
 
   function draw() {
     const shown = filterProblems(f);
