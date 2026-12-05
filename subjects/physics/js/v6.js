@@ -1970,19 +1970,25 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
    compiled from the topic's own checked material: the question it answers, the experiment (the live animation, or the
    "See it" part of the topic's film), each idea with its equation, a worked example and a quick check, the derivation
    on the board with the reason for every line, why it has to be so, where it breaks, common mistakes, problems with a
-   pause to try them, and a summary. Every lecture runs at least ten minutes; if the material is short, more problems
-   are added. Page: #tl-<topic id>.
+   pause to try them, and a summary. Every lecture runs about seventeen minutes, as on Elements: after the core, it keeps
+   teaching from the topic's own material until it is long enough (problems to try first, the concept questions as
+   pause-and-predict checks, exam-style questions with their mark schemes, and the derivation if a visual lecture left it
+   out), and it stops at each one so the student tries it first. Page: #tl-<topic id>.
    Nothing about the reader goes into a lecture. "Ask Einstein about this moment" sends only the lecture's own words,
    and the notes a reader adds stay in this browser. */
 (function () {
   const WL = (window.WL = window.WL || {});
   const SERIF = '"STIX Two Text", "Times New Roman", serif', SANS = '"IBM Plex Sans", system-ui, sans-serif';
-  const MIN_SECS = 600, WPS = 2.45, MIN_BEAT = 2.3, GAP = 0.72;   // the engine's speaking rate (js/lectures.js)
+  const MIN_SECS = 990, WPS = 2.45, MIN_BEAT = 2.3, GAP = 0.72;   // about 17 minutes; the engine's speaking rate (js/lectures.js)
   const H = () => (WL.app && WL.app.h) || {};
   const nodes = () => (WL.app && WL.app.nodes) || {};
   const col = (k) => (WL.C || {})[k] || k;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const strip = (s) => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\$([^$]+)\$/g, '$1').replace(/\s+/g, ' ').trim();
+  /* TeX written for a page, as plain text for the board: \dfrac{3.0}{0.030} → 3.0/0.030, \text{N/m} → N/m, \pi → π */
+  const GK = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ', epsilon: 'ε', varepsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', Sigma: 'Σ', tau: 'τ', phi: 'φ', Phi: 'Φ', omega: 'ω', Omega: 'Ω', times: '×', cdot: '·', approx: '≈', le: '≤', ge: '≥', leq: '≤', geq: '≥', neq: '≠', pm: '±', to: '→', rightarrow: '→', infty: '∞', propto: '∝', degree: '°', circ: '°' };
+  const plainTex = (t) => { let x = String(t); for (let i = 0; i < 3; i++) x = x.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, (m, a, b) => `${/[ +\-]/.test(a) ? '(' + a + ')' : a}/${/[ +\-]/.test(b) ? '(' + b + ')' : b}`).replace(/\\sqrt\{([^{}]*)\}/g, '√($1)').replace(/\\(?:text|mathrm|mathbf|operatorname)\{([^{}]*)\}/g, '$1');
+    return x.replace(/\^\\circ/g, '°').replace(/\\left|\\right/g, '').replace(/\\([A-Za-z]+)/g, (m, c) => GK[c] || c).replace(/\\[,;: !]/g, ' ').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim(); };
   const sents = (p) => { const s = strip(p); return s ? s.split(/(?<=[.!?])\s+(?=[A-Z0-9“"'(ΔΣΩΦΨΓΛΘ√∫])/).map((x) => x.trim()).filter(Boolean) : []; };
   const mmss = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const tSpeak = (t) => (WL.texSpeak ? WL.texSpeak(t) : t);
@@ -2148,6 +2154,40 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
         if (e > 0) { r.rr(110, y0 - 22, 740, aL.length * 30 + 30, 10, { c: C.green, w: 1.6, fill: '#0e1610', fa: 0.6, a: e }); aL.forEach((L, i) => r.txt(L, 480, y0 - 4 + i * 30 + 8, { size: 21, align: 'center', a: e })); }
       } };
   }
+  /* a multiple-choice question: the question and options with a pause to choose (the lecture stops there), then the right
+     option, picked out, and why it is right */
+  function mcqScenes(kick, title, q, opts, k, why) {
+    const Lt = 'ABCD', qs = plainTex(strip(q)), os = (opts || []).map((o) => plainTex(strip(o))), ws = plainTex(strip(why || ''));
+    const qL = wrap(uni(qs), 22, 840), oL = os.map((o, i) => wrap(uni(o), 19, 760)), qS = wrap(uni(qs), 17, 840, SANS).slice(0, 2), wL = wrap(uni(ws), 19, 800);
+    const prompt = 'Choose your answer before I go on.';
+    const opt = (r, S, y, hi, a) => {
+      const C = WL.C;
+      oL.forEach((L, i) => {
+        const good = hi && i === k, c = hi ? (good ? C.ink : 'rgba(236,236,236,0.38)') : C.ink;
+        if (good) r.rr(64, y - 22, 836, L.length * 27 + 16, 9, { c: C.green, w: 1.6, fill: '#0e1610', fa: 0.6, a });
+        r.txt(Lt[i], 80, y, { size: 18, sans: true, c: good ? C.green : C.teal, a });
+        L.forEach((l, j) => r.txt(l, 110, y + j * 27, { size: 19, c, a }));
+        y += L.length * 27 + 14;
+      });
+      return y;
+    };
+    const ask = { nocap: true, stop: { k: 1, off: beatLen(prompt) }, say: [`${kick === 'Exam practice' ? 'An exam-style question.' : 'Quick check.'} ${qs} ${os.map((o, i) => `${Lt[i]}: ${o}.`).join(' ')}`, [prompt, 5]],
+      draw(r, S) {
+        head(r, S, kick, title);
+        let y = 146; qL.forEach((L) => { r.txt(L, 60, y, { size: 22, c: WL.C.ink, a: S.at(0, 0.6) }); y += 31; });
+        y = opt(r, S, y + 18, false, S.at(0, 0.8));
+        pauseRing(r, S, 1, 80, Math.min(y + 8, 500), 'Choose an answer');
+      } };
+    const ans = { nocap: true, say: [`The answer is ${Lt[k]}: ${os[k] || ''}.`].concat(ws ? sents(ws) : []),
+      draw(r, S) {
+        const C = WL.C;
+        head(r, S, kick, title + ': the answer');
+        let y = 140; qS.forEach((L) => { r.txt(L, 60, y, { size: 17, sans: true, c: C.dim }); y += 24; });
+        y = opt(r, S, y + 26, true, 1);
+        const a = S.at(1, 0.6); if (a > 0 && wL.length) wL.slice(0, Math.max(1, Math.floor((520 - y) / 26))).forEach((L, j) => r.txt(L, 60, y + 8 + j * 26, { size: 19, c: C.greyB, a }));
+      } };
+    return [ask, ans];
+  }
   /* the derivation, two lines of working to a board: what the step does, the equation, and why it is allowed */
   function derivationScenes(n) {
     const all = (n.steps || []).map((s, i) => [s, i]).filter(([s]) => s && s.tex), out = [];
@@ -2283,19 +2323,20 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
       chapters.push([name, sc]);
     });
     else if (notes && notes.sec) notes.sec.forEach((x) => chapters.push([strip(x.h), textScenes('The idea', strip(x.h), (x.p || []).flatMap(sents).concat(x.box ? sents(x.box) : []), { tex: x.eq })]));
-    /* 4. the derivation */
-    if (!skip.has('derivation')) chapters.push(['The derivation', derivationScenes(n)]);
+    /* 4. the derivation (a visual lecture that draws its own may leave it out; it comes back if the lecture is short) */
+    const deriv = ['The derivation', skip.has('derivation') ? [] : derivationScenes(n)];
+    chapters.push(deriv);
     /* 5. why it has to be so */
     const why = [];
     if (fy && fy[1]) why.push(...textScenes('Why it has to be so', 'The picture', sents(fy[1])));
     if (fy && fy[2]) why.push(...textScenes('Why it has to be so', 'Why it must be so', sents(fy[2])));
     if (fy && fy[3]) why.push(...textScenes('Why it has to be so', 'A rough number', sents(fy[3])));
-    if (!skip.has('why')) chapters.push(['Why it has to be so', why]);
+    chapters.push(['Why it has to be so', why]);
     /* 6. where it breaks */
     const brk = [], asm = (n.assumptions || n.dassume || []).map(strip).filter(Boolean);
     if (asm.length) brk.push(...listScenes('Where it breaks', 'What we assumed', asm, { intro: 'Every result rests on assumptions. Here are the ones this one needs.', dot: 'gold' }));
     if (fy && fy[4]) brk.push(...textScenes('Where it breaks', 'What the picture leaves out', sents(fy[4])));
-    if (!skip.has('breaks')) chapters.push(['Where it breaks', brk]);
+    chapters.push(['Where it breaks', brk]);
     /* 7. common mistakes */
     chapters.push(['Common mistakes', g && g.m && g.m.length ? listScenes('Common mistakes', 'Mistakes to avoid', g.m.map(([a, b]) => `${strip(a)} ${strip(b)}`), { intro: 'Now the mistakes students make most often here, and what to do instead.', dot: 'red' }) : []]);
     /* 8. solving problems: medium ones first, then hard, then the rest */
@@ -2305,7 +2346,23 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     const probs = ((notes && notes.probs) || []).filter((p) => p && p.q && p.a && (p.s || []).length).map((p, i) => [p, i]).sort((a, b) => rank(a[0].l) - rank(b[0].l) || a[1] - b[1]).map((x) => x[0]);
     let pk = 0; const addProblem = () => { const p = probs[pk++]; if (p) solve.push(...problemScenes(p, pk)); return !!p; };
     addProblem(); addProblem();
-    if (!skip.has('problems')) chapters.push(['Solving problems', solve]);
+    chapters.push(['Solving problems', solve]);
+    /* 9. check your understanding: the topic's concept questions, a pause to choose before the answer */
+    const CQ = WL.concept && WL.concept.has(id) ? await WL.concept.load(id).catch(() => null) : null, checks = [];
+    let ck = 0; const addCheck = () => { const q = CQ && CQ[ck++]; if (q) checks.push(...mcqScenes('Check your understanding', `Question ${ck}`, q.q, q.o, q.a, q.e)); return !!q; };
+    addCheck();
+    chapters.push(['Check your understanding', checks]);
+    /* 10. exam practice: questions in the style of the Cambridge papers, easiest first; parts that need a figure stay on the
+       topic page, where the figure is */
+    const XQ = WL.xq && WL.xq.count && WL.xq.count(id) ? await WL.xq.load(id).catch(() => []) : [], exam = [];
+    const xqs = (XQ || []).filter((x) => x && (x.t === 'mcq' ? x.o && x.o.length : !x.f && (x.p || []).some((p) => p.ms && p.ms.length))).sort((a, b) => (a.d || 2) - (b.d || 2));
+    let xk = 0; const addExam = () => {
+      const x = xqs[xk++]; if (!x) return false;
+      if (x.t === 'mcq') exam.push(...mcqScenes('Exam practice', `Multiple choice, ${['easy', 'medium', 'hard'][(x.d || 2) - 1] || 'medium'}`, x.q, x.o, x.k, x.w));
+      else (x.p || []).filter((p) => p.ms && p.ms.length).slice(0, 2).forEach((p, j) => exam.push(...exampleScenes('Exam practice', [plainTex(`${j ? '' : strip(x.q) + ' '}${strip(p.q)} [${p.m} mark${p.m > 1 ? 's' : ''}]`), p.ms.map((m) => plainTex(strip(m)).replace(/^(?:[ABCM]\d\s*)+/, '')), p.a ? plainTex(strip(p.a)) : ''], { title: 'An exam-style question', say: j ? 'The next part.' : 'An exam-style question.', pause: 6, prompt: 'Try it first: write your answer, then press play for the mark scheme.' })));
+      return true;
+    };
+    chapters.push(['Exam practice', exam]);
     /* 9. summary */
     const sum = [];
     if (V && V.summary) sum.push(...V.summary);
@@ -2332,15 +2389,19 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
         r.txt('Open the topic page and choose Practice', 480, 318, { size: 22, align: 'center', c: C.greyB, a: S.in(1.2, 1) });
       } });
     chapters.push(['Summary', sum]);
-    /* at least ten minutes: more problems until it is long enough */
+    /* about seventeen minutes: problems, checks and exam questions in turn until it is long enough, then the derivation */
     let secs = secsOf(chapters), guard = 0;
-    while (secs < MIN_SECS && guard++ < 12 && addProblem()) secs = secsOf(chapters);
+    const adders = [addProblem, addCheck, addExam]; let ai = 0, dead = 0;
+    while (secs < MIN_SECS && dead < adders.length && guard++ < 60) { if (adders[ai++ % adders.length]()) { dead = 0; secs = secsOf(chapters); } else dead++; }
+    if (secs < MIN_SECS && !deriv[1].length) { deriv[1] = derivationScenes(n); secs = secsOf(chapters); }
     const spec = { id: 't-' + id, title: strip(n.title), sub: strip(n.summary), level: st.name || '', topics: [id], thumb: [0, 3], refs: [], chapters: chapters.filter(([, l]) => l.length) };
     spec.secs = secsOf(spec.chapters);
     cache[id] = spec; SECS[id] = spec.secs; KEPT.push(id);
     while (KEPT.length > 6) delete cache[KEPT.shift()];   // keep the last few lectures; building one again takes milliseconds
     return spec;
   }
+
+  WL.lecCompile = compile;   /* the lecture for a topic, compiled (used by the length check in test/) */
 
   /* ---------- storage: progress (the engine's), the reader's notes and the stop-at-problems switch ---------- */
   const user = () => { const A = WL.auth; return A && A.username && !A.isOwner ? ':' + A.username : ''; };
@@ -2349,13 +2410,14 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
   const prog = (sid) => (jget('wl-lec-p', {}) || {})[sid] || null;
   const nget = () => jget('wl-tlnotes', {});
   const nput = (o) => jput('wl-tlnotes', o);
-  const stopOn = () => !!jget('wl-tlstop', false);
+  /* stop at each problem so it can be tried first: on unless the reader turns it off (jget treats a stored false as empty) */
+  const stopOn = () => { try { const v = localStorage.getItem('wl-tlstop' + user()); return v == null ? true : JSON.parse(v) !== false; } catch (e) { return true; } };
 
   /* ---------- the topic page banner and the list on #lectures ---------- */
   function banner(id) {
     const n = nodes()[id]; if (!n) return '';
     const p = prog('t-' + id), f = p ? (p.done ? 1 : Math.min(1, (p.g || 0) / Math.max(1, p.total || 600))) : 0;
-    return `<a class="lec-banner tl-banner" href="#tl-${id}" data-tlb="${id}"><span class="lec-bk">Full lecture · <span data-tlmin>10+ min</span></span><b>The whole topic, taught on the board</b><span class="lec-bs">The question, the experiment, each idea with a worked example, the derivation line by line, where it breaks, and problems to try. Narrated, with a transcript.</span>${p ? `<span class="lec-pg" title="${p.done ? 'Watched' : `${Math.round(f * 100)}% watched`}"><i style="width:${(f * 100).toFixed(0)}%"></i></span>` : ''}</a>`;
+    return `<a class="lec-banner tl-banner" href="#tl-${id}" data-tlb="${id}"><span class="lec-bk">Full lecture · <span data-tlmin>17 min</span></span><b>The whole topic, taught on the board</b><span class="lec-bs">The question, the experiment, each idea with a worked example, the derivation line by line, where it breaks, and problems to try. Narrated, with a transcript.</span>${p ? `<span class="lec-pg" title="${p.done ? 'Watched' : `${Math.round(f * 100)}% watched`}"><i style="width:${(f * 100).toFixed(0)}%"></i></span>` : ''}</a>`;
   }
   function fillBanner(root, id) {
     const el = root && root.querySelector(`[data-tlb="${id}"] [data-tlmin]`); if (!el) return;
@@ -2366,7 +2428,7 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
     const N = nodes(), tracks = ['physics'].map((k) => A.TR[k]).filter(Boolean);
     const total = tracks.reduce((s, tr) => s + tr.order.length, 0);
     return `<section class="tl-index" aria-labelledby="tl-ih"><h2 id="tl-ih">A lecture for every topic</h2>
-      <p class="tl-il">All ${total} topics have their own narrated lecture of at least ten minutes, built from the topic’s checked notes, derivation and problems. Choose a stage, then a topic.</p>
+      <p class="tl-il">All ${total} topics have their own narrated lecture of about seventeen minutes, built from the topic’s checked notes, derivation and problems. Choose a stage, then a topic.</p>
       ${tracks.map((tr) => `<h3 class="tl-tr">${esc(tr.name)}</h3>${(tr.stages || []).map((st) => { const ids = tr.order.filter((id) => N[id] && N[id].stage === st.id); if (!ids.length) return ''; return `<details class="tl-st"><summary><span>${esc(st.name)}</span><small>${ids.length} lectures</small></summary><ol>${ids.map((id) => { const p = prog('t-' + id); return `<li><a href="#tl-${id}">${esc(strip(N[id].title))}</a>${p ? `<small>${p.done ? 'watched' : `${mmss(p.g || 0)} in`}</small>` : ''}</li>`; }).join('')}</ol></details>`; }).join('')}`).join('')}
     </section>`;
   }
@@ -2409,11 +2471,15 @@ WL.lecMeta = [{"id":"calculus","title":"Calculus: the derivative and the integra
         /* where to stop when "stop at each problem" is on: just after the "try it" prompt */
         const stops = []; PL.scenes.forEach((s) => { if (s.sc.stop) stops.push(s.g0 + s.B[s.sc.stop.k] + s.sc.stop.off); });
         const paused = view.querySelector('.tl-paused');
-        let cur = -1, lastG = 0;
+        let cur = -1, lastG = 0, fired = -1;
         const P = new WL.lec.Player(host, spec, { onTime(g, pl) {
           let ci = 0; PL.chapters.forEach((c, i) => { if (g >= c.g0 - 0.01) ci = i; });
           if (ci !== cur) { cur = ci; view.querySelectorAll('#tl-chs [data-ci]').forEach((b) => b.setAttribute('aria-current', +b.dataset.ci === ci ? 'true' : 'false')); }
-          if (pl.playing && stopOn() && g > lastG && g - lastG < 1.5 && stops.some((x) => lastG < x && x <= g)) { pl.pause(); paused.hidden = false; paused.textContent = 'Paused so you can try it. Press play when you want the solution.'; }
+          /* play goes back to the start of the line being read, so the stop just passed is not taken again until the
+             reader moves well away from it (otherwise play would stop at the same place for ever) */
+          if (fired >= 0 && Math.abs(g - fired) > 30) fired = -1;
+          const hit = pl.playing && stopOn() && g > lastG && g - lastG < 1.5 ? stops.find((x) => lastG < x && x <= g && Math.abs(x - fired) > 0.01) : undefined;
+          if (hit != null) { fired = hit; pl.pause(); paused.hidden = false; paused.textContent = 'Paused so you can try it. Press play when you want the solution.'; }
           else if (pl.playing && !paused.hidden) paused.hidden = true;
           lastG = g;
         } });

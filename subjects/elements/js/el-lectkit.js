@@ -175,7 +175,7 @@
     const band = (A, Z, ca, cz, arrowEnd) => { const q = ease(p * 2 - 0.7); g.line(A, y - 50, A + (Z - A) * q, y - 50, C.blue, 7); if (q > 0.98) { [[A, ca], [Z, cz]].forEach(([xx, cl], j) => { if (j && arrowEnd) return; g.circle(xx, y - 50, 11, C.blue, 4); if (cl) g.dot(xx, y - 50, 11, C.blue, false); else g.dot(xx, y - 50, 7, '#000', false); }); if (arrowEnd) g.arrow(Z - 30 * Math.sign(Z - A), y - 50, Z, y - 50, C.blue, 7); } };
     if (o.seg) band(X(num(o.seg[0])), X(num(o.seg[1])), o.seg[2], o.seg[3]);
     if (o.ray) { const A = X(num(o.ray[0])); band(A, o.ray[1] > 0 ? xb + 20 : xa - 20, o.ray[2], false, true); }
-    (o.m || []).forEach(([val, lab, col], k) => { const q = clamp(p * 3.6 - 1.2 - k * 0.3, 0, 1); if (q <= 0) return; const xx = X(num(val)), up = 46 + (k % 2) * 38 + 6 * Math.sin(S.w * 1.3 + k); g.alpha(q, () => { g.line(xx, y, xx, y - up + 18, col || C.gold, 2); g.dot(xx, y, 9, col || C.gold); g.text(lab, xx, y - up, { ...SANS, size: 28, col: col || C.gold, weight: 600 }); }); });
+    (o.m || []).forEach(([val, lab, col], k) => { const q = clamp(p * 3.6 - 1.2 - k * 0.3, 0, 1); if (q <= 0) return; const xx = X(num(val)), up = 46 + (k % 2) * 38; g.alpha(q, () => { g.line(xx, y, xx, y - up + 18, col || C.gold, 2); g.dot(xx, y, 9, col || C.gold); g.text(lab, xx, y - up, { ...SANS, size: 28, col: col || C.gold, weight: 600 }); }); });
   };
   /* bars: v: [values] or f: 'expr in n' with n bars from n0; l: labels; hl: index to highlight; show: print values */
   V.bars = (g, S, b, o, p) => {
@@ -346,7 +346,7 @@
   V.venn = (g, S, b, o, p) => {
     const cx = b.x + b.w / 2, cy = b.y + b.h / 2, r = Math.min(b.w * 0.26, b.h * 0.36), d = r * 0.62, n = o.n || [], l = o.l || ['A', 'B'], ctx = g.ctx, q = ease(p * 2 - 0.6);
     g.rect(b.x + 20, b.y + 20, b.w - 40, b.h - 40, 'rgba(245,245,247,.5)');
-    g.alpha(q * (0.75 + 0.25 * Math.sin(S.w * 1.5)), () => { ctx.save(); ctx.beginPath(); ctx.arc(cx - d, cy, r, 0, TAU); ctx.clip(); ctx.fillStyle = 'rgba(255,214,10,.28)'; ctx.beginPath(); ctx.arc(cx + d, cy, r, 0, TAU); ctx.fill(); ctx.restore(); });
+    g.alpha(q, () => { ctx.save(); ctx.beginPath(); ctx.arc(cx - d, cy, r, 0, TAU); ctx.clip(); ctx.fillStyle = 'rgba(255,214,10,.28)'; ctx.beginPath(); ctx.arc(cx + d, cy, r, 0, TAU); ctx.fill(); ctx.restore(); });
     g.circle(cx - d, cy, r, C.blue, 3.5, ease(p * 2)); g.circle(cx + d, cy, r, C.pink, 3.5, ease(p * 2 - 0.3));
     g.text(l[0], cx - d - r * 0.7, cy - r * 0.86, { ...SANS, size: 32, weight: 700, col: C.blue, a: q }); g.text(l[1], cx + d + r * 0.7, cy - r * 0.86, { ...SANS, size: 32, weight: 700, col: C.pink, a: q });
     [[cx - d - r * 0.45, cy], [cx, cy], [cx + d + r * 0.45, cy], [b.x + 70, b.y + b.h - 60]].forEach((P, k) => n[k] != null && g.text(String(n[k]), P[0], P[1], { ...SANS, size: 34, weight: 600, a: clamp(p * 3 - 1.5 - k * 0.2, 0, 1) }));
@@ -404,13 +404,13 @@
     if (kind === 'incline') {
       const al = (o.a || 28) * (Math.PI / 180), x0 = b.x + 60, y0 = b.y + b.h - 60, len = b.w - 120, x1 = x0 + len, y1 = y0 - len * Math.tan(al) * 0.55;
       g.poly([[x0, y0], [x1, y0], [x1, y1]], 'rgba(245,245,247,.7)', 'rgba(41,151,255,.1)'); angleArc(g, [x0, y0], [x0 + 50, y0], [x1, y1], 80, C.dim, 'α', ease(p * 2));
-      const t = 0.55 + (p >= 1 ? 0.02 * Math.sin(S.w) : 0), P = [lerp(x0, x1, t), lerp(y0, y1, t)], u = norm([x1 - x0, y1 - y0]), nrm = [u[1], -u[0]], c = [P[0] + nrm[0] * 34, P[1] + nrm[1] * 34];
+      const t = 0.55, P = [lerp(x0, x1, t), lerp(y0, y1, t)], u = norm([x1 - x0, y1 - y0]), nrm = [u[1], -u[0]], c = [P[0] + nrm[0] * 34, P[1] + nrm[1] * 34];
       g.ctx.save(); g.ctx.translate(c[0], c[1]); g.ctx.rotate(Math.atan2(u[1], u[0])); g.ctx.fillStyle = 'rgba(41,151,255,.85)'; g.ctx.fillRect(-46, -34, 92, 68); g.ctx.restore();
       arrow(c[0], c[1], 0, 150, C.pink, 0); lab('mg', c[0] + 26, c[1] + 160, C.pink);
       arrow(c[0], c[1], nrm[0] * 140, nrm[1] * 140, C.cyan, 1); lab('R', c[0] + nrm[0] * 170, c[1] + nrm[1] * 170, C.cyan);
       arrow(c[0], c[1], u[0] * 150, u[1] * 150, C.gold, 2); lab(o.up || 'F', c[0] + u[0] * 186, c[1] + u[1] * 186, C.gold);
     } else if (kind === 'hang') {
-      const top = b.y + 50, A = [b.x + b.w * 0.18, top], B = [b.x + b.w * 0.82, top], P = [b.x + b.w * 0.45, b.y + b.h * 0.55 + (p >= 1 ? 6 * Math.sin(S.w) : 0)];
+      const top = b.y + 50, A = [b.x + b.w * 0.18, top], B = [b.x + b.w * 0.82, top], P = [b.x + b.w * 0.45, b.y + b.h * 0.55];
       g.line(b.x + 40, top, b.x + b.w - 40, top, C.dim, 5); L(g, A, P, C.ink, 3, ease(p * 2)); L(g, B, P, C.ink, 3, ease(p * 2));
       const ua = norm([A[0] - P[0], A[1] - P[1]]), ub = norm([B[0] - P[0], B[1] - P[1]]);
       arrow(P[0], P[1], ua[0] * 130, ua[1] * 130, C.cyan, 0); arrow(P[0], P[1], ub[0] * 130, ub[1] * 130, C.gold, 1); arrow(P[0], P[1], 0, 150, C.pink, 2);
@@ -429,12 +429,12 @@
       arrow(foot[0], foot[1], 0, -150, C.cyan, 0); lab('R', foot[0] - 30, foot[1] - 150, C.cyan); arrow(foot[0], foot[1], 130, 0, C.gold, 1); lab('F', foot[0] + 150, foot[1] + 30, C.gold);
       arrow(top[0], top[1], -150, 0, C.cyan, 1.5); lab('S', top[0] - 175, top[1], C.cyan); arrow(M[0], M[1], 0, 150, C.pink, 2); lab('W', M[0] + 30, M[1] + 160, C.pink);
     } else if (kind === 'beam') {
-      const y = b.y + b.h * 0.5, x0 = b.x + 60, x1 = b.x + b.w - 60, tilt = p >= 1 ? 0.004 * Math.sin(S.w) : 0;
+      const y = b.y + b.h * 0.5, x0 = b.x + 60, x1 = b.x + b.w - 60, tilt = 0;
       g.ctx.save(); g.ctx.translate((x0 + x1) / 2, y); g.ctx.rotate(tilt); g.rect(-(x1 - x0) / 2, -14, x1 - x0, 28, null, 'rgba(41,151,255,.8)'); g.ctx.restore();
       [[x0 + 80, C.cyan, 'R₁'], [x1 - 160, C.cyan, 'R₂']].forEach(([x, c, t], k) => { g.poly([[x, y + 16], [x - 26, y + 60], [x + 26, y + 60]], C.dim, null); arrow(x, y - 16, 0, -130, c, k); lab(t, x + 30, y - 120, c); });
       arrow((x0 + x1) / 2, y + 16, 0, 140, C.pink, 2); lab('W', (x0 + x1) / 2 + 30, y + 150, C.pink); arrow(x1 - 40, y + 16, 0, 100, C.gold, 2.5); lab('F', x1 - 10, y + 120, C.gold);
     } else {
-      const P = [b.x + b.w / 2, b.y + b.h / 2 + (p >= 1 ? 8 * Math.sin(S.w) : 0)];
+      const P = [b.x + b.w / 2, b.y + b.h / 2];
       g.rect(P[0] - 60, P[1] - 60, 120, 120, null, 'rgba(41,151,255,.85)');
       arrow(P[0], P[1] - 60, 0, -150, C.cyan, 0); lab(kind === 'lift' ? 'T' : 'R', P[0] + 30, P[1] - 210, C.cyan); arrow(P[0], P[1] + 60, 0, 150, C.pink, 1); lab('mg', P[0] + 40, P[1] + 210, C.pink);
       if (kind === 'particle') { arrow(P[0] + 60, P[1], 170, 0, C.gold, 2); lab('P', P[0] + 250, P[1], C.gold); arrow(P[0] - 60, P[1], -130, 0, C.dim, 2); lab('F', P[0] - 210, P[1], C.dim); }

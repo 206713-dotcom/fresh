@@ -50,8 +50,15 @@
     if (Math.abs(x - w) <= Math.abs(w) * 0.01 + z) return true;
     const n = sigOf(tok); return n >= 2 && Math.abs(x - roundSig(w, n)) <= Math.abs(roundSig(w, n)) * 1e-9 + z;
   };
+  /* a number typed with a unit is first put into the part's own unit (js/grade.js reads units), so 0.5 N/cm counts
+     where the answer is 50 N/m; a number with no unit, or a unit of another kind, is read as it stands */
+  const inUnit = (src, u) => {
+    const G = WL.grade; if (!u || !G || !G.numsU || !G.unitOf) return null;
+    const U = G.unitOf(u), list = U ? G.numsU(src) : []; if (!U || !list.some((x) => x.u)) return null;
+    return list.map((x) => (x.u && x.u.d.every((v, k) => v === U.d[k]) ? String(+((x.v * x.u.f) / U.f).toPrecision(12)) : String(x.v)));
+  };
   XQ.check = (p, src) => {
-    const T = tokens(src), W = p.n || []; if (T.length < W.length) return false;
+    const T = inUnit(src, p.u) || tokens(src), W = p.n || []; if (T.length < W.length) return false;
     if (W.length === 1) return okOne(T[T.length > 1 && p.last ? T.length - 1 : 0], W[0], p);
     if (p.ord) return W.every((w, i) => okOne(T[i], w, p));
     const used = new Set(); return W.every((w) => { const i = T.findIndex((t, j) => !used.has(j) && okOne(t, w, p)); if (i < 0) return false; used.add(i); return true; });

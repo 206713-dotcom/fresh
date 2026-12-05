@@ -67,7 +67,7 @@ WL.fy('gcse-forces', [
   'A spring stretches twice as far under twice the load, and a trolley pushed twice as hard speeds up twice as quickly. Two straight-line laws for two very different things.',
   'A spring is a chain of atoms whose bonds each stretch a tiny amount, like little springs, so small stretches give forces in proportion: **Hooke’s law**. **F = ma** says force is what changes motion, and the same push gives a heavier trolley a smaller acceleration.',
   'Any smooth force law looks straight close to its balance point, just as any smooth curve looks straight when you zoom in, so small stretches always follow Hooke’s law until the bonds start to slip or break. Newton’s second law is what makes force measurable: a force is known by the acceleration it gives a known mass, and experiment then shows forces add like arrows.',
-  'A 1200 kg car going from 0 to 100 km/h (28 m/s) in 10 s needs a = 2.8 m/s², so a resultant force of 1200 × 2.8 ≈ 3.3 kN, about a quarter of its weight.',
+  'A 1200 kg car going from 0 to 100 km/h (27.8 m/s) in 10 s needs a = 2.78 m/s², so a resultant force of 1200 × 2.78 ≈ 3.3 kN: about 0.28 of its 11.8 kN weight, a little more than a quarter.',
   'Beyond the limit of proportionality a spring deforms permanently. And F = ma assumes the mass stays the same and speeds are far below the speed of light.'
 ]);
 WL.fy('gcse-heat-transfer', [
