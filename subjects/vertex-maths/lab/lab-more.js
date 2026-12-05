@@ -13,11 +13,14 @@
     pick: {title: 'Pick’s theorem on a lattice', tone: 'mint', symbol: '⌗'},
     lastdigit: {title: 'Last digits of powers', tone: 'peach', symbol: 'xⁿ'},
     inscribed: {title: 'Angles in the same segment', tone: 'mint', symbol: '∠'},
-    dicesum: {title: 'Sums of dice', tone: 'pink', symbol: '⚄'}
+    dicesum: {title: 'Sums of dice', tone: 'pink', symbol: '⚄'},
+    bases: {title: 'Place value in any base', tone: 'sky', symbol: '₂'},
+    complexpow: {title: 'Powers of a complex number', tone: 'lilac', symbol: 'zⁿ'},
+    tilings: {title: 'Tiling a strip: Fibonacci', tone: 'peach', symbol: '▭'}
   });
-  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum']});
-  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum');
-  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability'});
+  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings']});
+  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings');
+  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion'});
 
   VISUALS.timescircle = {
     title: 'Times tables on a circle',
@@ -216,6 +219,103 @@
         if (n <= 26 || s % 2 === 0) { ctx.fillStyle = mutedInk; ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(String(s), x + w / 2, height - pad + 13); }
       }
       ctx.textAlign = 'start';
+    }
+  };
+
+  const DIGITS = '0123456789ABCDEF';
+  const sup = k => String(k).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]).join(''), sub = k => String(k).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c]).join('');
+  VISUALS.bases = {
+    title: 'Place value in any base',
+    instruction: 'Write a number in base b: each column is worth b times the one to its right, and every digit is less than b.',
+    controls: [slider('num', 'The number (in base ten)', 0, 2000, 100), slider('base', 'Base (b)', 2, 16, 2)],
+    read({num, base}) {
+      const digits = [];
+      let n = num;
+      do { digits.unshift(n % base); n = Math.floor(n / base); } while (n > 0);
+      const text = digits.map(d => DIGITS[d]).join('');
+      const sum = digits.reduce((a, d) => a + d, 0);
+      return {
+        digits,
+        stats: [[`In base ${base}`, `${text}${sub(base)}`], ['Digits', digits.length], ['Digit sum', sum]],
+        note: `${num} = ${digits.map((d, i) => { const e = digits.length - 1 - i; return `${d}×${base}${e === 1 ? '' : sup(e)}`; }).join(' + ')}.${base > 2 ? ` In base ${base}, a number leaves the same remainder on dividing by ${base - 1} as its digit sum: ${sum} and ${num} both leave ${num % (base - 1)}.` : ' In base 2 every digit is 0 or 1, so the number is a sum of distinct powers of 2.'}`
+      };
+    },
+    paint({ctx, width, height}, {base}, {digits}) {
+      const n = digits.length, gap = 8, w = Math.min(84, (width - 32 - gap * (n - 1)) / n), x0 = (width - (n * w + (n - 1) * gap)) / 2, y = height / 2 - w / 2;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      digits.forEach((d, i) => {
+        const x = x0 + i * (w + gap), e = n - 1 - i;
+        ctx.fillStyle = d ? lime : pale; ctx.fillRect(x, y, w, w);
+        ctx.strokeStyle = green; ctx.lineWidth = 2; ctx.strokeRect(x, y, w, w);
+        ctx.fillStyle = ink; ctx.font = `700 ${Math.round(w * 0.5)}px system-ui, sans-serif`; ctx.fillText(DIGITS[d], x + w / 2, y + w / 2);
+        ctx.fillStyle = mutedInk; ctx.font = `600 ${w < 40 ? 10 : 12}px system-ui, sans-serif`;
+        ctx.fillText(`${base}${sup(e)}`, x + w / 2, y - 14);
+        ctx.fillText(String(base ** e), x + w / 2, y + w + 14);
+      });
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+  };
+
+  VISUALS.complexpow = {
+    title: 'Powers of a complex number',
+    instruction: 'z has length r and angle θ. Multiplying by z multiplies lengths by r and adds θ to the angle, so the powers z, z², z³, … turn and spiral.',
+    controls: [slider('angle', 'Angle θ (degrees)', 0, 180, 40, 5), slider('len', 'Length r', 0.8, 1.2, 1, 0.02), slider('count', 'Powers to draw', 1, 24, 9)],
+    read({angle, len, count}) {
+      const r = Number(len), rn = r ** count, an = (angle * count) % 360;
+      const turns = (angle * count) / 360;
+      return {
+        stats: [['|z|', r.toFixed(2)], [`|z${sup(count)}|`, rn.toFixed(3)], [`arg z${sup(count)}`, `${an}°`]],
+        note: Math.abs(r - 1) < 1e-9 && an === 0 && angle > 0 ? `z${sup(count)} = 1: the powers have come full circle (${turns} turn${turns === 1 ? '' : 's'}). With r = 1 every power stays on the unit circle; it returns to 1 exactly when ${count} × ${angle}° is a multiple of 360°.` : Math.abs(r - 1) < 1e-9 ? `With r = 1 every power stays on the unit circle and just turns by ${angle}° each time.` : `With r ${r > 1 ? '>' : '<'} 1 the powers spiral ${r > 1 ? 'outwards' : 'inwards'}: |zⁿ| = rⁿ.`
+      };
+    },
+    paint({ctx, width, height}, {angle, len, count}) {
+      const r = Number(len), cx = width / 2, cy = height / 2, maxR = Math.max(1, ...Array.from({length: count + 1}, (_, k) => r ** k));
+      const u = (Math.min(width, height) / 2 - 18) / maxR;
+      ctx.strokeStyle = grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(16, cy); ctx.lineTo(width - 16, cy); ctx.moveTo(cx, 8); ctx.lineTo(cx, height - 8); ctx.stroke();
+      ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(cx, cy, u, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+      const pt = k => { const m = r ** k, a = angle * k * Math.PI / 180; return [cx + u * m * Math.cos(a), cy - u * m * Math.sin(a)]; };
+      ctx.strokeStyle = darkBlue; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...pt(0));
+      for (let k = 1; k <= count; k++) ctx.lineTo(...pt(k));
+      ctx.stroke();
+      ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
+      for (let k = 0; k <= count; k++) {
+        const [x, y] = pt(k);
+        ctx.fillStyle = k === count ? red : k === 0 ? ink : green; ctx.beginPath(); ctx.arc(x, y, k === count ? 5 : 3.5, 0, 2 * Math.PI); ctx.fill();
+        if (count <= 12 || k === count) { ctx.fillStyle = mutedInk; ctx.fillText(k === 0 ? '1' : k === 1 ? 'z' : `z${sup(k)}`, x + (x >= cx ? 12 : -12), y - 8); }
+      }
+      ctx.textAlign = 'start';
+    }
+  };
+
+  VISUALS.tilings = {
+    title: 'Tiling a strip: Fibonacci',
+    instruction: 'Tile a 1 × n strip with squares (1 × 1) and dominoes (1 × 2). The last tile is a square or a domino, so the count for n is the count for n − 1 plus the count for n − 2.',
+    controls: [slider('n', 'Strip length (n)', 1, 12, 5)],
+    read({n}) {
+      const f = [1, 1];
+      for (let k = 2; k <= n; k++) f[k] = f[k - 1] + f[k - 2];
+      const all = [];
+      const go = (left, acc) => { if (all.length >= 21) return; if (left === 0) { all.push(acc); return; } go(left - 1, [...acc, 1]); if (left >= 2) go(left - 2, [...acc, 2]); };
+      go(n, []);
+      return {
+        all, total: f[n],
+        stats: [['Tilings', f[n]], ['Ending in a square', f[n - 1]], ['Ending in a domino', n >= 2 ? f[n - 2] : 0]],
+        note: n >= 2 ? `${f[n]} = ${f[n - 1]} + ${f[n - 2]}: remove the last tile and what is left is a tiling of length ${n - 1} or ${n - 2}. These counts are the Fibonacci numbers 1, 1, 2, 3, 5, 8, 13, …${f[n] > 21 ? ` The picture shows the first 21 of the ${f[n]}.` : ''}` : 'A strip of length 1 has just one tiling: a single square.'
+      };
+    },
+    paint({ctx, width, height}, {n}, {all}) {
+      const cols = all.length > 11 ? 2 : 1, rows = Math.ceil(all.length / cols), pad = 12;
+      const cw = (width - pad * (cols + 1)) / cols, cell = Math.min(28, cw / n, (height - pad * 2) / rows - 4);
+      all.forEach((t, i) => {
+        const c = Math.floor(i / rows), rIdx = i % rows;
+        let x = pad + c * (cw + pad) + (cw - cell * n) / 2; const y = pad + rIdx * (cell + 4);
+        for (const len of t) {
+          ctx.fillStyle = len === 1 ? lime : peach; ctx.fillRect(x + 1, y, len * cell - 2, cell);
+          ctx.strokeStyle = green; ctx.lineWidth = 1.5; ctx.strokeRect(x + 1, y, len * cell - 2, cell);
+          x += len * cell;
+        }
+      });
     }
   };
 })();

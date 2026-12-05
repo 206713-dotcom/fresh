@@ -391,9 +391,10 @@ function contestCard(id, PROBLEMS, cp) {
 /** Maths Lab visuals for each topic (the Lab's own keys). */
 const LAB_FOR = {
   'al-ratios': ['ratios'], 'nt-factors': ['divisibility'], 'ge-circles': ['inscribed'], 'al-equations': ['equations'], 'ge-similarity': ['similarity'],
-  'al-sequences': ['sequences'], 'nt-modular': ['modular', 'timescircle'], 'ge-areas': ['circles', 'pick'], 'co-counting': ['counting'],
+  'al-sequences': ['sequences', 'tilings'], 'nt-modular': ['modular', 'timescircle'], 'ge-areas': ['circles', 'pick'], 'co-counting': ['counting'],
   'co-probability': ['probability', 'dicesum'], 'ge-coordinates': ['coordinates'], 'al-polynomials': ['polynomials'], 'al-inequalities': ['inequalities'],
-  'pr-invariants': ['invariants'], 'pr-induction': ['proof'], 'co-combinations': ['pascalmod'], 'nt-digits': ['lastdigit']
+  'pr-invariants': ['invariants'], 'pr-induction': ['proof'], 'co-combinations': ['pascalmod'], 'nt-digits': ['lastdigit'],
+  'nt-bases': ['bases'], 'al-complex': ['complexpow'], 'co-recursion': ['tilings']
 };
 function labCard(id) {
   const keys = LAB_FOR[id];
