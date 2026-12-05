@@ -1,6 +1,7 @@
-/* Elements — the film and the backdrop: mathematics in eight ideas, drawn with tens of thousands of points of light.
-   One WebGL2 engine on the page's #stage canvas. Behind the start screen it plays the film, which loops, with each
-   idea's equation and a line about it; after Enter it stays on as the backdrop behind the pages.
+/* Elements — the opening film: mathematics in eight ideas, drawn with tens of thousands of points of light.
+   One WebGL2 engine on the page's #stage canvas. It plays only when a student asks for it ("Watch the opening film"
+   on the home page), loops behind the start screen with each idea's equation and a line about it, and stops after
+   Enter. It is kept dim on purpose: no bright flashes, a soft glow, and every point at about half strength.
      1 Primes       every whole number n at distance n and angle n radians, primes lit: the arms are 22/7 and 355/113
      2 Pythagoras   the points in the squares on the two shorter sides flow into the square on the longest
      3 Euler        a steady turning traced through time: end-on a circle, side-on a sine wave
@@ -358,7 +359,7 @@ void main() {
     } else {
       float e = clamp((uMix - d * 0.45) / 0.55, 0.0, 1.0); e = e * e * (3.0 - 2.0 * e);
       r.p = mix(a.p, b.p, e) + ball(id, 252u) * (0.3 + 0.08 * length(a.p - b.p)) * sin(PI * e);
-      r.c = mix(a.c, b.c, e) * (1.0 + 0.6 * sin(PI * e));
+      r.c = mix(a.c, b.c, e) * (1.0 + 0.15 * sin(PI * e));
       r.s = mix(a.s, b.s, e);
     }
   }
@@ -371,14 +372,14 @@ void main() {
     float im = 0.5 * (bl + sqrt(bl * bl + 4.0 * te * te)), uu = bl / te;
     q = uPtr.xy + bv / bl * mix(bl, im, uPtr.z);
     nd = vec2(q.x / uAsp, q.y);
-    gain *= mix(1.0, min(0.5 * ((uu * uu + 2.0) / (uu * sqrt(uu * uu + 4.0)) + 1.0), 3.0), uPtr.z);
+    gain *= mix(1.0, min(0.5 * ((uu * uu + 2.0) / (uu * sqrt(uu * uu + 4.0)) + 1.0), 1.5), uPtr.z);
   }
   if (uPulse.w > 0.0) {
     vec2 q = vec2(nd.x * uAsp, nd.y), dq = q - uPulse.xy; float dl = length(dq) + 1e-5;
     float ring = exp(-pow((dl - uPulse.z * 1.2) / 0.07, 2.0)) * uPulse.w;
-    q += dq / dl * ring * 0.035; nd = vec2(q.x / uAsp, q.y); gain *= 1.0 + ring * 1.2;
+    q += dq / dl * ring * 0.035; nd = vec2(q.x / uAsp, q.y); gain *= 1.0 + ring * 0.4;
   }
-  if (uWarp > 0.0) { float w = uWarp * uWarp; nd *= 1.0 + 2.6 * w; size *= 1.0 + 2.2 * w; gain *= 1.0 + 1.2 * uWarp; }
+  if (uWarp > 0.0) { float w = uWarp * uWarp; nd *= 1.0 + 2.6 * w; size *= 1.0 + 1.2 * w; gain *= 1.0 - 0.8 * uWarp; }
   nd = uLook.xy + nd * uLook.z;   /* where the picture sits on the page, and how big */
   size *= mix(1.0, uLook.z, 0.5);
   gl_Position = vec4(nd * cl.w, cl.z, cl.w);
@@ -584,9 +585,9 @@ void main() {
       let pu = [0, 0, 0, 0];
       if (pulse) { const age = (now - pulse.t0) / 1000; if (age > 1.4) pulse = null; else pu = [pulse.x, pulse.y, age, 1 - age / 1.4]; }
       let warp = 0;
-      if (warpAt) { const q = Math.min(1, (now - warpAt) / 1400); warp = Math.sin(Math.PI * q) * 0.55; if (q >= 1) warpAt = 0; }
+      if (warpAt) { const q = Math.min(1, (now - warpAt) / 1400); warp = Math.sin(Math.PI * q) * 0.4; if (q >= 1) warpAt = 0; }
       fadeIn = Math.min(1, fadeIn + dt / 1.4);
-      const flash = s.a === 7 && s.b === 0 ? 0.09 * Math.exp(-Math.pow((s.mix - 0.47) / 0.05, 2)) : 0;
+      const flash = s.a === 7 && s.b === 0 ? 0.02 * Math.exp(-Math.pow((s.mix - 0.47) / 0.05, 2)) : 0;
 
       gl.bindVertexArray(vao);
       gl.useProgram(PP.p); const u = PP.u;
@@ -617,7 +618,7 @@ void main() {
         gl.useProgram(PC.p);
         gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, rtS.tex); gl.uniform1i(PC.u.uS, 0);
         gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, lv[0].u.tex); gl.uniform1i(PC.u.uBl, 1);
-        gl.uniform1f(PC.u.uExpo, hasF && IF !== gl.RGBA8 ? 1.15 : 1.6); gl.uniform1f(PC.u.uBloom, 0.9); gl.uniform1f(PC.u.uFlash, flash * look.alpha);
+        gl.uniform1f(PC.u.uExpo, hasF && IF !== gl.RGBA8 ? 0.95 : 1.25); gl.uniform1f(PC.u.uBloom, 0.35); gl.uniform1f(PC.u.uFlash, flash * look.alpha);
         gl.uniform1f(PC.u.uSeed, (now % 1000) * 0.001);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         gl.activeTexture(gl.TEXTURE0);
@@ -662,9 +663,9 @@ void main() {
             dotsEl.onclick = (e) => { const b = e.target.closest && e.target.closest('button[data-i]'); if (b) go(+b.dataset.i); };
             dotsEl.hidden = false;
           }
-          want.off = ui && ui.off ? ui.off : [0, 0]; want.fit = ui && ui.fit ? ui.fit : 1; want.alpha = 1;
+          want.off = ui && ui.off ? ui.off : [0, 0]; want.fit = ui && ui.fit ? ui.fit : 1; want.alpha = ui && ui.alpha != null ? ui.alpha : 1;
           if (!want.off) want.off = [0, 0];
-          look.off = want.off.slice(); look.fit = want.fit; look.alpha = 1;
+          look.off = want.off.slice(); look.fit = want.fit; look.alpha = want.alpha;
         } else {
           clearTimeout(capTimer); if (box) box.classList.add('out'); box = null; if (dotsEl) dotsEl.onclick = null; dotsEl = null;
           quality = 'page'; N = Math.min(NMAX, 40000); W = H = 0; resize();
@@ -672,7 +673,7 @@ void main() {
         }
         api.play();
       },
-      /* a short rush of light, then on: for Enter */
+      /* the points rush outwards and fade: for Enter */
       outro(done) { warpAt = performance.now(); setTimeout(() => { if (done) done(); }, REDUCED ? 0 : 650); },
       layoutFilm(o) { if (o.off) want.off = o.off; if (o.fit) want.fit = o.fit; },
       to(kind, lk) {

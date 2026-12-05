@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '8');
+  const V = (EL.V = '9');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -44,55 +44,64 @@
     return loading[id];
   };
 
-  /* ---------- the stage: the film's points of light behind the pages (el-lights.js) ----------
-     Each course has its idea: IGCSE Pythagoras, A Level integration, Further the Mandelbrot set. */
-  const SHAPE = { ig: 'ig', ma: 'ma', fm: 'fm' };
-  let stage = null, held = false;
-  const wide = () => innerWidth / Math.max(1, innerHeight) > 1.15;
-  function ensureStage() {
+  /* ---------- the opening film (el-lights.js) ----------
+     It plays only when a student asks for it: "Watch the opening film" on the home page sets a flag and reloads, and
+     the start screen plays the film, dimmed, until Enter. Its engine is loaded only then, and stopped and let go of
+     afterwards. Nothing moves behind the pages themselves. */
+  const FILM_ALPHA = 0.6;
+  let stage = null, live = false;
+  function filmStage() {
     if (stage) return stage;
-    const cv = $('#stage'); if (!cv) return null;
-    if (!EL.gfx) { document.body.classList.add('nostage'); return null; }
+    const cv = $('#stage'); if (!cv || !EL.gfx) return null;
+    cv.hidden = false;
     stage = EL.gfx.stage(cv); window.__elStage = stage; /* test hook */
-    if (stage.supported === false) document.body.classList.add('nostage');
-    if (!EL.reduced()) {
-      stage.play();
-      addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') stage.pointer((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); }, { passive: true });
-      document.addEventListener('visibilitychange', () => { if (document.hidden) stage.stop(); else if (!held) stage.play(); });
-    }
+    if (stage.supported === false) return stage;
+    live = true;
+    if (!EL.reduced()) addEventListener('pointermove', (e) => { if (live && e.pointerType === 'mouse') stage.pointer((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); }, { passive: true });
+    document.addEventListener('visibilitychange', () => { if (!live) return; if (document.hidden) stage.stop(); else stage.play(); });
     return stage;
   }
-  function stageTo(shape, o) { const s = ensureStage(); if (s) s.to(shape, o); }
-  function hold(on) { held = on; if (!stage || EL.reduced()) return; if (on) stage.stop(); else if (!document.hidden) stage.play(); }
+  function endFilm() {
+    live = false; if (stage) stage.stop();
+    const cv = $('#stage'); if (!cv) return;
+    cv.classList.add('gone');
+    setTimeout(() => { cv.hidden = true; try { const gl = cv.getContext('webgl2'), x = gl && gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) {} }, 700);
+  }
 
-  /* ---------- the start screen: the film plays on the stage behind it until you press Enter ---------- */
+  /* ---------- the start screen, for the film ---------- */
   function gate() {
     const g = $('#gate'); if (!g) return;
-    let seen = false; try { seen = sessionStorage.getItem('el-intro') === '1'; } catch (e) {}
-    if (seen || location.hash.length > 6) { g.remove(); return; }
+    let asked = false; try { asked = sessionStorage.getItem('el-film') === '1'; sessionStorage.removeItem('el-film'); } catch (e) {}
+    if (!asked) { g.remove(); return; }
+    g.hidden = false;
     document.body.classList.add('gated');
-    const st = ensureStage(), enter = $('#gate-enter'), msg = $('#gate-msg'), load = $('#gate-load'), snd = $('#gate-sound');
-    let sound = true; try { sound = localStorage.getItem('el-sound') !== '0'; } catch (e) {}
+    const enter = $('#gate-enter'), msg = $('#gate-msg'), load = $('#gate-load'), snd = $('#gate-sound');
+    /* music only for those who turn it on */
+    let sound = false; try { sound = localStorage.getItem('el-sound') === '1'; } catch (e) {}
     snd.setAttribute('aria-pressed', sound);
     snd.onclick = () => { sound = !sound; snd.setAttribute('aria-pressed', sound); try { localStorage.setItem('el-sound', sound ? '1' : '0'); } catch (e) {} };
     /* wide screens: the picture to the right of the title; narrow ones: behind it, lower down */
     const look = () => { const as = innerWidth / Math.max(1, innerHeight); return as >= 1.25 ? { off: [0.42, 0.06], fit: 0.8 } : as >= 0.85 ? { off: [0.2, -0.04], fit: 0.78 } : { off: [0, -0.16], fit: 0.86 }; };
+    let st = null;
     const relayout = () => { if (st && st.layoutFilm) st.layoutFilm(look()); };
-    if (st && st.supported !== false) { st.film(true, Object.assign({ box: $('#gate-film'), dots: $('#gate-dots') }, look())); addEventListener('resize', relayout); }
-    else document.body.classList.add('nostage');
-    g.addEventListener('pointerdown', (e) => { if (st && st.tap && !e.target.closest('button, a, summary, details')) st.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); });
     let ready = false;
     const bar = $('i', load);
     const setReady = () => { if (ready) return; ready = true; bar.style.width = '100%'; load.setAttribute('aria-valuenow', '100'); load.classList.add('done'); msg.hidden = true; enter.disabled = false; if (!g.querySelector('details[open]')) enter.focus({ preventScroll: true }); };
     requestAnimationFrame(() => { bar.style.width = '70%'; load.setAttribute('aria-valuenow', '70'); });
-    if (document.readyState === 'complete') setTimeout(setReady, 400); else { addEventListener('load', () => setTimeout(setReady, 250)); setTimeout(setReady, 5000); }
+    const begin = () => {
+      st = filmStage();
+      if (st && st.supported !== false) { st.film(true, Object.assign({ box: $('#gate-film'), dots: $('#gate-dots'), alpha: FILM_ALPHA }, look())); addEventListener('resize', relayout); }
+      else document.body.classList.add('nostage');
+      setTimeout(setReady, 300);
+    };
+    script(`js/el-lights.js?v=${V}`).then(begin, () => { document.body.classList.add('nostage'); setReady(); });
+    g.addEventListener('pointerdown', (e) => { if (st && st.tap && !e.target.closest('button, a, summary, details')) st.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); });
     let closed = false;
     const close = () => {
       if (closed || !ready) return; closed = true;
-      try { sessionStorage.setItem('el-intro', '1'); } catch (e) {}
       if (sound && EL.gfx && EL.gfx.music) { try { EL.gfx.music(); } catch (e) {} }
       g.classList.add('out');
-      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); if (st && st.film) st.film(false); route(); setTimeout(() => g.remove(), 900); };
+      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); if (st && st.film) st.film(false); endFilm(); route(); setTimeout(() => g.remove(), 900); };
       if (st && st.outro) st.outro(done); else done();
     };
     enter.onclick = close;
@@ -119,27 +128,14 @@
     fm: `<svg viewBox="0 0 300 200" aria-hidden="true"><path class="g" d="M40 110H260M150 190V20"/><circle cx="150" cy="110" r="70"/><path class="a" d="M150 110L211 75"/><path d="M150 110L115 49"/><path class="a" d="M190 95A40 40 0 0 1 172 78"/><circle class="d" cx="211" cy="75" r="4"/><circle class="d" cx="115" cy="49" r="4"/></svg>`
   };
 
-  let io = [], cleanup = [], lecture = null, lecPlaying = false;
+  let io = [], cleanup = [], lecture = null;
   function teardown() {
     if (lecture) { lecture.destroy(); lecture = null; }
     io.forEach((o) => o.disconnect()); io = [];
     cleanup.forEach((f) => f()); cleanup = [];
-    if (stage) stage.scrub(null);
-    lecPlaying = false; hold(false); EL.act.lecture(false);
+    EL.act.lecture(false);
   }
   const watchIn = (els, fn, opts) => { const o = new IntersectionObserver(fn, opts); els.forEach((e) => e && o.observe(e)); io.push(o); return o; };
-  const onScroll = (fn) => { addEventListener('scroll', fn, { passive: true }); addEventListener('resize', fn); cleanup.push(() => { removeEventListener('scroll', fn); removeEventListener('resize', fn); }); };
-  const pageTop = (el) => el.getBoundingClientRect().top + scrollY;
-  /* when a page's dark header leaves the screen, the stage fades to a glimmer and then rests */
-  function fadeOut(shape, look, hero) {
-    let tm = 0;
-    watchIn([hero], (e) => {
-      clearTimeout(tm);
-      if (e[0].isIntersecting) { hold(lecPlaying); if (!lecPlaying) stageTo(shape, look); }
-      else { stageTo(shape, Object.assign({}, look, { alpha: 0.08 })); tm = setTimeout(() => hold(true), 1400); }
-    }, { threshold: 0 });
-    cleanup.push(() => clearTimeout(tm));
-  }
 
   /* ---------- the bar on every page: your courses, the study pages, the calculators, and Continue ---------- */
   function navbar(b, sec) {
@@ -158,10 +154,7 @@
   }
 
   /* ---------- home ---------- */
-  /* the scroll story replays the opening film, one idea per line: each line scrubs one stretch of it [from, to] seconds */
-  const STORY = EL.gfx && EL.gfx.CH ? EL.gfx.CH.map((c, i) => [c.story, c.who, [EL.gfx.M[i] + EL.gfx.TR * 0.75, EL.gfx.M[i] + EL.gfx.TR + c.hold * 0.94]]) : [];
-  const DEMO = [['ig-quadratic', 7], ['ma-diff1', 7], ['fm-complex1', 2]];
-  const HERO = () => (wide() ? { off: [0.74, 0.3], fit: 0.52, alpha: 1 } : { off: [0, 0.52], fit: 0.62, alpha: 0.38 });
+  const DEMO = ['ig-quadratic', 7];
 
   /* today at a glance, for a student who has chosen courses */
   function todayHtml() {
@@ -173,7 +166,7 @@
         <a class="td" href="#study/review"><span class="td-k">Due for review</span><span class="td-v">${due} lesson${due === 1 ? '' : 's'}</span></a>
         <a class="td" href="#plan"><span class="td-k">Today’s plan</span><span class="td-v">${plan ? (pt.length ? `${pd} of ${pt.length} done` : 'Rest day') : 'No plan yet'}</span></a>
       </div>
-      <div class="quick"><a class="pill" href="#study">Random question</a><a class="pill glass" href="#test">Start a test</a><a class="pill glass" href="#plan">${plan ? 'Open my plan' : 'Make a plan'}</a></div>`;
+      <div class="quick"><a class="pill" href="#study">Random question</a><a class="pill quiet" href="#test">Start a test</a><a class="pill quiet" href="#plan">${plan ? 'Open my plan' : 'Make a plan'}</a></div>`;
   }
   function home(view) {
     const last = EL.P.last && EL.byId[EL.P.last], chosen = EL.my.chosen(), shown = chosen ? EL.books.filter((b) => EL.my.has(b.id)) : EL.books;
@@ -206,9 +199,9 @@
         </ol>
       </section>
       <section class="ax-lect" id="ax-lect" aria-labelledby="lect-h">
-        <div class="ax-sticky ax-split">
+        <div class="ax-split">
           <div class="ax-copy">
-            <h2 class="ax-h2" id="lect-h">Lectures,<br>drawn live.</h2>
+            <h2 class="ax-h2" id="lect-h">Lectures, drawn live</h2>
             <p class="ax-p">Every curve is drawn as it is explained, every formula builds itself from the line above, and the lecture stops so you can try the question first.</p>
             <ul class="lect-links">${Object.keys(HAND).map((id) => { const t = EL.byId[id]; return `<li><a href="#t/${id}/watch"><span class="ll-t">${esc(t.title)} ${chev}</span><span class="ll-k">${esc(book(t.b).short)} · ${LEN[id]} minutes</span></a></li>`; }).join('')}</ul>
           </div>
@@ -221,92 +214,33 @@
       <section class="ax-prac" id="ax-prac" aria-labelledby="prac-h">
         <div class="ax-split">
           <div class="ax-copy">
-            <h2 class="ax-h2" id="prac-h">Practice that<br>never runs out.</h2>
+            <h2 class="ax-h2" id="prac-h">Practice that never runs out</h2>
             <p class="ax-p">Numbers are checked by value. Algebra is checked by testing your expression at random points, so any correct form is right.</p>
           </div>
-          <div class="ax-demo" aria-hidden="true"><div class="demo-card"><p class="demo-k">Practice</p><div class="demo-q"></div><div class="demo-in"><span class="demo-type"></span><span class="demo-caret"></span></div><p class="demo-fb"></p><span class="demo-stamp">∎</span></div></div>
+          <div class="ax-demo" aria-hidden="true"><div class="demo-card"><p class="demo-k">An example question</p><div class="demo-q"></div><div class="demo-in"><span class="demo-type"></span></div><p class="demo-fb">Right.</p></div></div>
         </div>
-      </section>
-      <section class="ax-story" id="ax-story" aria-label="What mathematics looks like">
-        <div class="ax-sticky">${STORY.map(([h, s], i) => `<div class="ax-line" data-i="${i}"><p class="ax-big">${h}</p><p class="ax-small">${s}</p></div>`).join('')}</div>
       </section>
       <section class="ax-end">
         <h2 class="ax-h2 ax-c">${last ? 'Pick up where you left off.' : 'Start with IGCSE.'}</h2>
         <div class="ax-cta ax-c"><a class="pill" href="${last ? '#t/' + last.id : '#book/ig'}">${last ? esc(last.title) : 'Open IGCSE Mathematics'}</a><a class="ax-link" href="#book/ma">A Level ${chev}</a><a class="ax-link" href="#book/fm">Further ${chev}</a><button type="button" class="ax-link" id="hero-replay">Watch the opening film ${chev}</button></div>
         <p class="ax-local">No account and no sign-in. Your progress stays in this browser.</p>
       </section>`;
-    $('#hero-replay').onclick = () => { try { sessionStorage.removeItem('el-intro'); } catch (e) {} location.hash = ''; location.reload(); };
+    $('#hero-replay').onclick = () => { try { sessionStorage.setItem('el-film', '1'); } catch (e) {} location.hash = ''; location.reload(); };
 
-    const hm = $('#hm'), story = $('#ax-story'), lines = $$('.ax-line', view), lect = $('#ax-lect'), bcv = $('#ax-board'), bt1 = $('.ax-bt1'), bt2 = $('.ax-bt2');
-    const calm = EL.reduced();
-    if (calm) view.classList.add('calm');
-    let board = null, M = null;
-    EL.loadLecture('ma-diff1').then(() => { board = EL.lec.thumb(bcv, 'ma-diff1'); if (M) dom(-1); }).catch(() => {});
-    const measure = () => { const vh = innerHeight; M = { vh, h0: pageTop(hm), hH: hm.offsetHeight, s0: pageTop(story), sL: story.offsetHeight - vh, l0: pageTop(lect), lL: lect.offsetHeight - vh }; };
-    measure(); const ro = new ResizeObserver(measure); ro.observe(view); cleanup.push(() => ro.disconnect());
-    function dom(ps, wall) {
-      const y = scrollY;
-      lines.forEach((el, i) => {
-        const u = ps * STORY.length - i, a = calm ? 1 : EL.clamp(u / 0.2, 0, 1) * EL.clamp((1 - u) / 0.2, 0, 1);
-        el.style.opacity = a.toFixed(3); el.style.transform = calm ? '' : `translateY(${((1 - a) * (u < 0.5 ? 24 : -24)).toFixed(1)}px)`;
-      });
-      const lp = EL.clamp((y - M.l0) / Math.max(1, M.lL), 0, 1);
-      if (board && y + M.vh > M.l0 && y < M.l0 + M.lL + M.vh) board.at(calm ? 0.85 : lp, wall || 0);
-      bt1.style.opacity = EL.clamp((lp - 0.05) / 0.1, 0, 1); bt2.style.opacity = EL.clamp((lp - 0.78) / 0.1, 0, 1);
-    }
-    const st = ensureStage();
-    if (!st || calm) { if (st) st.to('home', HERO()); onScroll(() => dom(1)); dom(1); }
-    else {
-      let ps = -1;
-      st.scrub((t, dt) => {
-        const y = scrollY, vh = M.vh, w = wide();
-        const p = (y - M.s0) / Math.max(1, M.sL), after = (y - (M.s0 + M.sL)) / vh, pre = (M.s0 - y) / vh;
-        const k = 1 - Math.exp(-dt * 8); ps += (p - ps) * k;
-        dom(ps, t);
-        const centre = { off: [0, w ? 0.3 : 0.34], fit: w ? 0.7 : 0.78 };
-        if (ps < 0) {
-          /* above the story: the glass solid beside the title, dim behind the reading sections and the lectures,
-             then gone, so that the story can begin from darkness */
-          const side = HERO(), inLect = y + vh * 0.5 > M.l0 && y < M.l0 + M.lL + vh * 0.5;
-          const gone = EL.clamp(1 - pre / 0.8, 0, 1);
-          return { kind: 'home', off: side.off, fit: side.fit, alpha: (inLect ? 0.08 : y > M.h0 + M.hH * 0.55 ? 0.14 : side.alpha) * (1 - gone) };
-        }
-        if (ps > 1) { const a = EL.clamp(after, 0, 1); return { kind: 'home', off: w ? [0.5 * a, centre.off[1] * (1 - a)] : [0, centre.off[1] + 0.2 * a], fit: centre.fit, alpha: 1 - 0.8 * a }; }
-        const n = STORY.length, seg = Math.min(n - 1, Math.floor(ps * n)), f = ps * n - seg, [a0, a1] = STORY[seg][2];
-        return { film: EL.lerp(a0, a1, EL.clamp(f * 1.12, 0, 1)), off: centre.off, fit: centre.fit, alpha: seg === 0 ? EL.clamp(f / 0.12, 0, 1) : 1 };
-      });
-    }
-    /* the practice demo types an answer, checks it and stamps it */
-    const demo = $('.demo-card', view), dq = $('.demo-q', view), dtp = $('.demo-type', view), dfb = $('.demo-fb', view);
-    const qs = DEMO.map(([id, seed]) => (EL.gens[id] || EL.gens['ig-quadratic'])(EL.rng(seed)));
-    const answers = [qs[0].nums ? qs[0].nums.map((v) => +v.toFixed(2)).join(', ') : '', qs[1].expr ? EL.texToTyped(qs[1].a) : '', qs[2].nums ? qs[2].nums.map((v) => +v.toFixed(3)).join(', ') : ''];
-    let di = 0, timers = [], running = false;
-    const later = (f, ms) => timers.push(setTimeout(f, ms));
-    function runDemo() {
-      if (!running) return;
-      const q = qs[di % qs.length], a = answers[di % qs.length] || q.a;
-      demo.classList.remove('won'); dq.innerHTML = EL.mtext(q.q); dtp.textContent = ''; dfb.textContent = '';
-      [...a].forEach((ch, k) => later(() => { dtp.textContent += ch; }, 900 + k * 75));
-      const tEnd = 900 + a.length * 75;
-      later(() => { dfb.textContent = 'Right.'; void demo.offsetWidth; demo.classList.add('won'); }, tEnd + 500);
-      later(() => { di++; runDemo(); }, tEnd + 3200);
-    }
-    watchIn([demo], (e) => { const on = e[0].isIntersecting && !calm; if (on && !running) { running = true; runDemo(); } else if (!on && running) { running = false; timers.forEach(clearTimeout); timers = []; } });
-    if (calm) { dq.innerHTML = EL.mtext(qs[0].q); dtp.textContent = answers[0]; dfb.textContent = 'Right.'; demo.classList.add('won'); }
-    cleanup.push(() => { running = false; timers.forEach(clearTimeout); });
+    /* the lecture board: a still from a lecture, with its two formulae */
+    const bcv = $('#ax-board');
+    EL.loadLecture('ma-diff1').then(() => {
+      const board = bcv.isConnected && EL.lec.thumb(bcv, 'ma-diff1'); if (!board) return;
+      const draw = () => board.at(0.85, 0); draw();
+      const ro = new ResizeObserver(draw); ro.observe(bcv); cleanup.push(() => ro.disconnect());
+    }).catch(() => {});
+    /* the example question, already answered */
+    const q = (EL.gens[DEMO[0]] || EL.gens['ig-quadratic'])(EL.rng(DEMO[1]));
+    $('.demo-q', view).innerHTML = EL.mtext(q.q);
+    $('.demo-type', view).textContent = q.nums ? q.nums.map((v) => +v.toFixed(2)).join(', ') : EL.texToTyped(q.a);
   }
   /* a worked answer in TeX → what a student would type (only for the demo) */
   EL.texToTyped = (t) => String(t).replace(/\\dfrac\{([^}]*)\}\{([^}]*)\}/g, '($1)/($2)').replace(/\^\{([^}]*)\}/g, '^$1').replace(/\\[a-z]+/gi, '').replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
-
-  /* phones and portrait screens: the picture sits in its own band under the hero (css .cp padding), clear of the text.
-     EXT is each picture's half-width, half-height and centre offset per unit of fit, in half-screen-heights (measured). */
-  const EXT = { ig: [0.555, 0.583, 0.028, 0.052], ma: [0.668, 0.412, 0, 0.024], fm: [0.54, 0.398, -0.043, 0.009], home: [0.555, 0.384, 0, 0] };
-  function band(hero, shape) {
-    const W = innerWidth, H = innerHeight, sy = scrollY, r = hero.getBoundingClientRect();
-    const top = Math.max(...[...hero.children].map((c) => c.getBoundingClientRect().bottom)) + sy + 12, bot = r.bottom + sy - 20, bh = Math.max(60, bot - top);
-    const [ex, ey, dx, dy] = EXT[shape] || EXT.home, fit = Math.min((0.46 * bh) / ((ey * H) / 2), (0.44 * (W - 40)) / ((ex * H) / 2));
-    return { off: [(-dx * fit * H) / W, 1 - (top + bot) / H - dy * fit], fit, alpha: 0.9 };
-  }
 
   /* ---------- a course: units in order, lessons in order ---------- */
   function bookPage(view, b) {
@@ -316,13 +250,14 @@
     if (!c.n) c = { n: list.length, qed: list.filter((t) => EL.state(t.id) === 'qed').length, begun: list.filter((t) => EL.state(t.id) !== 'new').length };
     view.innerHTML = `
       <header class="cp" id="cp">
+        <span class="cp-art" aria-hidden="true">${ART[b]}</span>
         <p class="cp-k">${esc(B.board)}</p>
-        <h1 class="cp-t">${esc(B.title)}.</h1>
+        <h1 class="cp-t">${esc(B.title)}</h1>
         <p class="cp-sub">${esc(B.blurb)}</p>
         <div class="cp-row">
           <a class="pill" href="#t/${n.id}">${c.begun ? 'Continue' : 'Start'}: Lesson ${EL.num(n.id)}</a>
           <div class="cp-prog"><span class="cp-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span><span>${c.qed} of ${c.n} lessons mastered</span></div>
-          ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill glass" id="cp-add">Add to my courses</button>' : ''}
+          ${EL.my.chosen() && !EL.my.has(b) ? '<button type="button" class="pill quiet" id="cp-add">Add to my courses</button>' : ''}
         </div>
       </header>
       <div class="cb">
@@ -350,9 +285,6 @@
     tocB.forEach((bt) => (bt.onclick = () => $('#u-' + bt.dataset.ch).scrollIntoView({ behavior: EL.reduced() ? 'auto' : 'smooth', block: 'start' })));
     /* the unit being read is marked in the list of units */
     watchIn($$('.unit', view), (es) => es.forEach((e) => { if (e.isIntersecting) tocB.forEach((bt) => bt.classList.toggle('on', 'u-' + bt.dataset.ch === e.target.id)); }), { rootMargin: '-30% 0px -60% 0px' });
-    const look = wide() ? { off: [0.72, 0.24], fit: b === 'ig' ? 0.4 : 0.44, alpha: 0.9 } : band($('#cp', view), SHAPE[b]);
-    stageTo(SHAPE[b], look);
-    fadeOut(SHAPE[b], look, $('#cp', view));
   }
 
   /* ---------- a lesson: Watch → Learn → Practise ---------- */
@@ -390,9 +322,6 @@
       <nav class="pn" aria-label="Neighbouring lessons"><div class="pn-in">${prev ? `<a href="#t/${prev.id}" class="pn-p"><small>Previous · ${EL.num(prev.id)}</small><span>${esc(prev.title)}</span></a>` : '<span></span>'}${next ? `<a href="#t/${next.id}" class="pn-n"><small>Next · ${EL.num(next.id)}</small><span>${esc(next.title)}</span></a>` : '<span></span>'}</div></nav>`;
     const pane = $('#pane'), tog = $('.side-tog', view);
     tog.onclick = () => { const o = $('#side').classList.toggle('open'); tog.setAttribute('aria-expanded', o); };
-    const look = wide() ? { off: [0.68, 0.34], fit: t.b === 'ig' ? 0.36 : 0.5, alpha: 0.6 } : { off: [0.5, 0.58], fit: t.b === 'ig' ? 0.56 : 0.66, alpha: 0.06 };
-    stageTo(SHAPE[t.b], look);
-    fadeOut(SHAPE[t.b], look, $('#lp', view));
     const nextStep = (label, href) => `<p class="nextstep"><a class="pill" href="${href}">${label}</a></p>`;
     if (tab === 'watch') watch(pane, t, hasLec, nextStep('Next: Learn the key ideas', `#t/${id}/learn`));
     else if (tab === 'practise') practise(pane, t, next);
@@ -408,7 +337,7 @@
     pane.innerHTML = `<div class="lec-host" id="lec-host"><p class="loading">Setting up the board…</p></div><p class="lec-note">The narration uses your browser’s own voice. Turn it off with Voice and follow the captions instead. Space pauses; the arrow keys skip five seconds.</p>${after}`;
     EL.loadLecture(t.id).then(() => {
       if (!document.getElementById('lec-host')) return;
-      lecture = EL.lec.mount($('#lec-host'), t.id, { onPlay: () => { lecPlaying = true; hold(true); EL.act.lecture(true); EL.rev.add(t.id); }, onPause: () => { lecPlaying = false; EL.act.lecture(false); } });
+      lecture = EL.lec.mount($('#lec-host'), t.id, { onPlay: () => { EL.act.lecture(true); EL.rev.add(t.id); }, onPause: () => EL.act.lecture(false) });
     }).catch(() => { $('#lec-host').innerHTML = '<p class="loading">The lecture could not be loaded. Check your connection and reload the page.</p>'; });
   }
 
@@ -558,21 +487,14 @@
 
   /* ---------- router ---------- */
   const PAGE_T = { study: 'Study', test: 'Tests', plan: 'Plan', activity: 'Activity', courses: 'Your courses' };
-  /* the study pages share one dark header; the stage sits beside it and rests once it scrolls away */
-  function pageStage() {
-    const ph = $('#ph'); if (!ph) return;
-    const look = wide() ? { off: [0.72, 0.34], fit: 0.4, alpha: 0.55 } : { off: [0.5, 0.62], fit: 0.5, alpha: 0.22 };
-    stageTo('home', look); fadeOut('home', look, ph);
-  }
   function route() {
     teardown();
     const view = $('#view'), h = location.hash.replace(/^#/, '').split('/');
-    view.classList.remove('calm');
     if (!(h[0] === 'test' && h[1] === 'run')) EL.tools.allow(true);
     let sec = '';
     if (h[0] === 'book' && book(h[1])) bookPage(view, h[1]);
     else if (h[0] === 't' && EL.byId[h[1]]) topicPage(view, h[1], h[2]);
-    else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); pageStage(); }
+    else if (PAGE_T[h[0]] && EL.pages[h[0]]) { sec = h[0]; EL.pages[h[0]](view, h[1], h[2], h[3]); }
     else home(view);
     const cur = h[0] === 'book' ? h[1] : h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].b : '';
     EL.act.at(cur || null);

@@ -1,4 +1,5 @@
-/* Elements — the lecture engine. A lecture is chapters → scenes → beats, drawn live on a dark board.
+/* Elements — the lecture engine. A lecture is chapters → scenes → beats, drawn live on a slate board in soft chalk
+   colours (no glows: every colour and shadow a lecture draws passes through chalk() below).
    A beat is a sentence of narration (spoken by the browser's voice and shown as a caption), a number (a silent
    pause, in seconds) or [sentence, extra seconds]. A beat lasts as long as its words take to say; if the voice
    runs longer, the staged drawing holds while the ambient motion carries on.
@@ -40,24 +41,54 @@
   LEC.length = (id) => (LEC.all[id] ? LEC.all[id].plan.total : 0);
 
   /* ---------- the board: drawing helpers in a 1600 × 900 space ---------- */
-  const COL = (LEC.COL = { bg: '#000000', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.12)', ink: '#f5f5f7', dim: 'rgba(245,245,247,.5)', blue: '#2997ff', cyan: '#64d2ff', gold: '#ffd60a', pink: '#ff375f', green: '#30d158' });
+  /* chalk on slate: blue, gold, cyan and pink stay apart for colour-blind students too (OKLab ΔE ≥ 15 for every pair,
+     normal and simulated protan/deutan vision); green, used rarely, is labelled wherever it appears */
+  const COL = (LEC.COL = { bg: '#242d37', grid: 'rgba(230,234,239,.06)', grid2: 'rgba(230,234,239,.11)', ink: '#e6eaef', dim: 'rgba(230,234,239,.55)', blue: '#5e8ef0', cyan: '#70c6f4', gold: '#f0c650', pink: '#e3688c', green: '#5ccf8f' });
+  /* the lectures were first written for a black board with bright colours; chalk() turns each of those colours into
+     its chalk on the way to the canvas, and turns glows down to a soft edge */
+  const CHALK = { '41,151,255': '94,142,240', '90,169,255': '94,142,240', '120,170,255': '94,142,240', '100,210,255': '112,198,244', '124,231,255': '112,198,244',
+    '255,214,10': '240,198,80', '255,210,122': '236,204,140', '255,55,95': '227,104,140', '48,209,88': '92,207,143',
+    '245,245,247': '230,234,239', '255,255,255': '230,234,239', '0,0,0': '36,45,55', '11,24,48': '45,56,69' };
+  const soft = new Map();
+  function toChalk(v) {
+    if (typeof v !== 'string') return v;
+    let o = soft.get(v); if (o) return o;
+    const t = v.trim().toLowerCase(); let rgb = null, a = 1, m;
+    if ((m = t.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/))) { const h = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1]; rgb = [0, 2, 4].map((i) => parseInt(h.substr(i, 2), 16)).join(','); }
+    else if ((m = t.match(/^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/))) { rgb = [m[1], m[2], m[3]].join(','); if (m[4] != null) a = +m[4]; }
+    o = rgb && CHALK[rgb] ? `rgba(${CHALK[rgb]},${a})` : v;
+    if (soft.size < 4000) soft.set(v, o);
+    return o;
+  }
+  function chalk(ctx) {
+    if (ctx.__chalk) return ctx; ctx.__chalk = true;
+    const P = Object.getPrototypeOf(ctx);
+    ['fillStyle', 'strokeStyle', 'shadowColor'].forEach((k) => { const d = Object.getOwnPropertyDescriptor(P, k); if (d) Object.defineProperty(ctx, k, { configurable: true, get() { return d.get.call(this); }, set(v) { d.set.call(this, toChalk(v)); } }); });
+    const sb = Object.getOwnPropertyDescriptor(P, 'shadowBlur');
+    if (sb) Object.defineProperty(ctx, 'shadowBlur', { configurable: true, get() { return sb.get.call(this); }, set(v) { sb.set.call(this, Math.min(4, (+v || 0) * 0.25)); } });
+    ['createLinearGradient', 'createRadialGradient', 'createConicGradient'].forEach((k) => {
+      if (!P[k]) return; const f = P[k];
+      ctx[k] = function () { const gr = f.apply(this, arguments), add = gr.addColorStop; gr.addColorStop = (at, c) => add.call(gr, at, toChalk(c)); return gr; };
+    });
+    return ctx;
+  }
   const SANS = '-apple-system, "SF Pro Display", InterVariable, system-ui, sans-serif', MATH = 'KaTeX_Math, "Times New Roman", serif', MAIN = 'KaTeX_Main, "Times New Roman", serif';
   function board(ctx) {
+    chalk(ctx);
     const g = { ctx, W: 1600, H: 900, C: COL };
-    let glow = null, vign = null, dots = null;
+    let vign = null, dots = null;
+    /* slate, a faint grain of chalk dust, and slightly darker edges */
     g.clear = () => {
       ctx.fillStyle = COL.bg; ctx.fillRect(-200, -200, 2000, 1300);
-      if (!glow) {
-        glow = ctx.createRadialGradient(800, 380, 30, 800, 380, 860); glow.addColorStop(0, 'rgba(20,90,220,.26)'); glow.addColorStop(0.55, 'rgba(10,40,120,.10)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
-        vign = ctx.createRadialGradient(800, 450, 380, 800, 450, 980); vign.addColorStop(0, 'rgba(0,0,0,0)'); vign.addColorStop(1, 'rgba(0,0,0,.6)');
-        const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'); x.fillStyle = 'rgba(255,255,255,.075)'; x.beginPath(); x.arc(20, 20, 1.2, 0, 7); x.fill(); dots = ctx.createPattern(c, 'repeat');
+      if (!vign) {
+        vign = ctx.createRadialGradient(800, 450, 420, 800, 450, 1000); vign.addColorStop(0, 'rgba(14,19,25,0)'); vign.addColorStop(1, 'rgba(14,19,25,.28)');
+        const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'); x.fillStyle = 'rgba(230,234,239,.05)'; x.beginPath(); x.arc(20, 20, 1.1, 0, 7); x.fill(); dots = ctx.createPattern(c, 'repeat');
       }
-      ctx.fillStyle = glow; ctx.fillRect(-200, -200, 2000, 1300);
       ctx.fillStyle = dots; ctx.fillRect(-200, -200, 2000, 1300);
       ctx.fillStyle = vign; ctx.fillRect(-200, -200, 2000, 1300);
     };
-    /* the bright tip of a line still being drawn */
-    g.tip = (x, y, col = '#fff') => { ctx.save(); ctx.shadowColor = col; ctx.shadowBlur = 26; ctx.fillStyle = '#fff'; ctx.globalAlpha *= 0.95; ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 7); ctx.fill(); ctx.globalAlpha *= 0.35; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 14, 0, 7); ctx.fill(); ctx.restore(); };
+    /* the chalk's tip on a line still being drawn */
+    g.tip = (x, y, col = COL.ink) => { ctx.save(); ctx.fillStyle = COL.ink; ctx.globalAlpha *= 0.9; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill(); ctx.globalAlpha *= 0.3; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fill(); ctx.restore(); };
     /* a coordinate view: maths box [x0,x1]×[y0,y1] drawn into the pixel box [px,py,pw,ph] */
     g.view = (x0, x1, y0, y1, px = 160, py = 90, pw = 1280, ph = 720) => {
       const v = { x0, x1, y0, y1, px, py, pw, ph };
