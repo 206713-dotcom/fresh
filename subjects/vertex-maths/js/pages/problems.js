@@ -42,6 +42,7 @@ function select(label, value, options, onChange) {
 
 export async function render(view, ctx) {
   if (ctx.route.name === 'problem') return one(view, ctx);
+  if (ctx.params.contest === 'print') return printList(view, ctx);
   return list(view, ctx);
 }
 
@@ -105,7 +106,8 @@ function list(view, ctx) {
           const pool = filterProblems({...f, status: 'todo'});
           const list = pool.length ? pool : filterProblems(f);
           if (list.length) ctx.go(href('problem', {id: list[Math.floor(Math.random() * list.length)].id}));
-        }}}, icon('sparkles', 18), 'Surprise me'))),
+        }}}, icon('sparkles', 18), 'Surprise me'),
+        h('a', {class: 'btn btn-ghost', href: '#/problems/print', title: 'Print the problems shown, with an answer key'}, icon('download', 18), 'Print'))),
     h('div', {class: 'filters card'},
       h('div', {class: 'filters-row'}, h('div', {class: 'input-icon'}, icon('search', 18), q), contestSel),
       h('div', {class: 'filters-row'}, areaSel, topicSel, levelSel, formatSel, statusSel, count)),
@@ -304,4 +306,25 @@ function similar(p) {
         h('span', {class: `tp-cp-tick${done ? ' is-done' : ''}`, 'aria-hidden': 'true'}, done ? icon('check', 12) : null),
         h('span', null, x.title, h('span', {class: 'muted small'}, ` · ${x.track} · ${x.level}`))));
     })));
+}
+
+/** #/problems/print: the problems last shown in the list (up to 40), printable, with an answer key at the end. */
+function printList(view, ctx) {
+  ctx.setTitle('Print problems', [{label: 'Contest problems', href: '#/problems'}]);
+  const ids = (uiPrefs.get('problemList', null) || []).slice(0, 40);
+  const list = ids.map(id => PROBLEMS.find(p => p.id === id)).filter(Boolean);
+  const answer = p => p.format === 'choice' ? `${'ABCDE'[p.answer]} (${p.choices[p.answer]})` : p.format === 'proof' ? 'Proof: see the worked solution online' : p.format === 'exact' ? '' : String(p.answer);
+  view.append(
+    h('header', {class: 'page-head no-print'}, h('div', null, h('h1', null, 'Print problems'),
+      h('p', {class: 'lead'}, list.length ? `${plural(list.length, 'problem')} from your current filters${ids.length === 40 ? ' (the first 40)' : ''}, with an answer key on the last page.` : 'Choose some problems first: filter the problem bank, then press Print.')),
+      h('div', {class: 'btn-row'}, h('a', {class: 'btn btn-ghost', href: '#/problems'}, icon('chevron-left', 18), 'Back'), list.length ? h('button', {type: 'button', class: 'btn btn-primary', on: {click: () => print()}}, icon('download', 18), 'Print or save as PDF') : null)),
+    list.length ? h('div', {class: 'mk-print'},
+      h('div', {class: 'mkp-title'}, h('h2', null, 'Vertex Maths — contest problems'), h('p', {class: 'mkp-name'}, 'Name ______________________________   Date ______________')),
+      h('ol', {class: 'mkp-qs'}, list.map(p => h('li', {class: 'mkp-q'},
+        h('p', {class: 'muted small'}, `${p.track} · ${p.level}`),
+        h('div', {class: 'mkp-prompt', html: html(p.prompt)}),
+        p.format === 'choice' ? h('ol', {class: 'mkp-choices'}, p.choices.map((c, k) => h('li', null, h('strong', null, `${'ABCDE'[k]} `), h('span', {html: html(c)})))) : h('p', {class: 'mkp-line'}, p.format === 'proof' ? 'Write a full proof.' : 'Answer: ____________________')))),
+      h('section', {class: 'mkp-key'}, h('h2', null, 'Answer key'),
+        h('ol', null, list.map(p => h('li', null, h('strong', null, p.title), ' — ', p.format === 'exact' ? h('span', {html: html(p.solution[p.solution.length - 1])}) : answer(p)))))) : null);
+  return null;
 }

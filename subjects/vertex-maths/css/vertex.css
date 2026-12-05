@@ -364,3 +364,7 @@
 .news-list a:hover { background: var(--accent-soft); }
 .news-list strong { display: block; }
 .news-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: var(--chalk); color: #c9f587; }
+@media print {
+  .subbar { display: none !important; }
+  body > div[style*="position:fixed"], body > div[style*="position: fixed"] { display: none !important; }   /* site-wide floating buttons */
+}
