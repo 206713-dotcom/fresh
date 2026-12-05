@@ -40,7 +40,7 @@ const PRECACHE = [
   'js/contest-progress.js', 'data/problems.js',
   'js/pages/problems.js', 'js/pages/competitions.js', 'js/pages/imo.js', 'js/pages/lab.js', 'js/pages/mock.js', 'js/mock.js',
   'data/problems-na.js', 'data/problems-cg.js',
-  'lab/globals.js', 'lab/lab-diagrams.js', 'lab/lab.js', 'assets/orbital-diagram.jpg',
+  'lab/globals.js', 'lab/lab-diagrams.js', 'lab/lab.js', 'lab/lab-more.js', 'assets/orbital-diagram.jpg',
   'js/video/engine.js', 'js/video/figure.js', 'js/video/player.js',
   'content/index.js',
   'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css',
