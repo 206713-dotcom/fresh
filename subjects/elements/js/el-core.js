@@ -155,7 +155,7 @@
   /* ---------- maths rendering ---------- */
   EL.tex = (t, display) => { try { return katex.renderToString(t, { displayMode: !!display, throwOnError: false, strict: false }); } catch (e) { return EL.esc(t); } };
   /* render $…$ and $$…$$ inside a string of HTML */
-  EL.mtext = (s) => String(s).replace(/\\\$/g, '\u0001').replace(/\$\$([^$]+)\$\$/g, (m, t) => EL.tex(t, true)).replace(/\$([^$]+)\$/g, (m, t) => EL.tex(t, false)).replace(/\u0001/g, '$');
+  EL.mtext = (s) => String(s).replace(/\\\$/g, '\u0001').replace(/\$\$([^$]+)\$\$/g, (m, t) => EL.tex(t.replace(/\u0001/g, '\\$'), true)).replace(/\$([^$]+)\$/g, (m, t) => EL.tex(t.replace(/\u0001/g, '\\$'), false)).replace(/\u0001/g, '$');
 
   /* ---------- progress, kept in this browser only ----------
      el-learn = { w: {topic: seconds watched}, r: {topic: 1}, p: {topic: [right, tried]}, last: topic, days: [yyyy-mm-dd] } */

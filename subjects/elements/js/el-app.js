@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '10');
+  const V = (EL.V = '11');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -400,7 +400,8 @@
     const gen = EL.gens[t.id], wr = EL.written[t.id], has = (d) => EL.bank.count(t.id, d);
     const written = (list) => list.map((w, k) => `<div class="card wq"><p class="wq-n">Question ${k + 1}</p><div class="wq-q">${EL.mtext(w.q)}</div><details><summary>Show a model answer</summary><div class="wq-a">${EL.mtext(w.a)}</div></details></div>`).join('') + '<p class="wq-tip">Write your answer on paper first, then compare it with the model, line by line.</p>';
     const onward = nextLesson ? `<p class="nextstep"><a class="pill" href="#t/${nextLesson.id}">Next lesson: ${esc(nextLesson.title)}</a></p>` : '';
-    const tabs = [1, 2, 3].map((d) => [String(d), EL.LEVEL[d], has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : gen && d < 3 ? 'Endless questions' : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
+    const more = (d) => !!EL.xq.at(t.id, d, 0);
+    const tabs = [1, 2, 3].map((d) => [String(d), EL.LEVEL[d], more(d) ? 'Endless exam questions' : has(d) ? `${has(d)} exam question${has(d) === 1 ? '' : 's'}` : 'Being written']).concat(gen ? [['q', 'Quick practice', 'Endless drill']] : []);
     if (!gen && !EL.bank.count(t.id) && wr) { pane.innerHTML = `<h2 class="sec-t">Written practice</h2>${written(wr)}${onward}`; return; }
     let lv = EL.get('el-lv', '2'); if (!tabs.some((x) => x[0] === lv)) lv = tabs[0][0];
     pane.innerHTML = `
@@ -416,19 +417,20 @@
       $('#onward').innerHTML = EL.state(t.id) === 'qed' ? onward : '';
       refreshSteps(t.id);
     };
-    const endless = (box, d) => {
-      let seed = (Date.now() % 1e9) | 0;
-      const nx = () => { const it = EL.genAt(t.id, seed, d) || EL.genAt(t.id, seed, 0); if (!it) return; seed = it.s + 1; EL.qcard(box, it, { num: 'Practice', link: false, next: 'Next question', uid: 'e' + d, onNext: nx, onDone: (sc, it2) => { EL.record(it2, sc); refresh(); }, focus: true }); };
+    /* after the written questions, exam questions at the same level that never run out */
+    const endless = (box, d, n0) => {
+      let k = n0;
+      const nx = async () => { const it = EL.xq.at(t.id, d); if (!it) return; await EL.itemReady(it); if (!box.isConnected) return; k++; EL.qcard(box, it, { num: `Question ${k}`, link: false, next: 'Another question', uid: 'e' + d, onNext: nx, onDone: (sc, it2) => { EL.record(it2, sc); refresh(); }, focus: k > n0 + 1 }); };
       nx();
     };
     const INTRO = ['', 'Short questions on one idea at a time, worth a mark or two each.', 'Exam questions in several parts, like most of a real paper.', 'The longest questions on a paper: several steps, and sometimes an idea from another lesson.'];
     const levelPane = (d) => {
       const list = EL.bank.of(t.id, d);
       if (list.length) {
-        host.innerHTML = `<p class="sec-p">${INTRO[d]} Type an answer to have it checked, or open the mark scheme and give yourself the marks you earned.</p>${list.map((x, i) => `<div class="qslot" id="qs-${i}"></div>`).join('')}${gen && d < 3 ? '<h3 class="sub-t">More at this level</h3><div class="qslot" id="qs-more"></div>' : ''}`;
+        host.innerHTML = `<p class="sec-p">${INTRO[d]} Type an answer to have it checked, or open the mark scheme and give yourself the marks you earned.</p>${list.map((x, i) => `<div class="qslot" id="qs-${i}"></div>`).join('')}${more(d) ? '<h3 class="sub-t">More at this level, written fresh each time</h3><div class="qslot" id="qs-more"></div>' : ''}`;
         list.forEach((x, i) => EL.qcard($('#qs-' + i), { k: 'bank', q: x.qid }, { num: `Question ${i + 1}`, link: false, uid: 'b' + d + '-' + i, onDone: (sc, it) => { EL.record(it, sc); refresh(); } }));
-        if (gen && d < 3) endless($('#qs-more'), d);
-      } else if (gen && d < 3) { host.innerHTML = `<p class="sec-p">${INTRO[d]} Exam-style questions at this level are being written; until then, here are endless questions at this level.</p><div class="qslot" id="qs-more"></div>`; endless($('#qs-more'), d); }
+        if (more(d)) endless($('#qs-more'), d, list.length);
+      } else if (more(d)) { host.innerHTML = `<p class="sec-p">${INTRO[d]} Each question is written fresh, so they never run out.</p><div class="qslot" id="qs-more"></div>`; endless($('#qs-more'), d, 0); }
       else host.innerHTML = '<div class="card soon"><p>Hard questions for this lesson are being written. Try Medium, or a topic test from <a href="#test">Tests</a>.</p></div>';
     };
     const show = async (k) => {
