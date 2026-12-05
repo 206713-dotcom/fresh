@@ -95,3 +95,8 @@
   .cs-igcse .topic-head.banner .tabs { overflow-x: auto; flex-wrap: nowrap; }
   .dg { font-size: 15px; }
 }
+
+/* simulation and calculator cards take their topic's colour */
+.cs-igcse .lp-sim-grid .tool-card[class*="t-"] { border-top: 3px solid var(--tc); }
+.cs-igcse .lp-sim-grid .tool-card[class*="t-"] .tool-ico { background: linear-gradient(145deg, #121a2e, #0b1020); color: var(--tc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tc) 35%, transparent), 0 8px 18px -10px var(--tc); }
+.cs-igcse .lp-sim-grid .tool-card[class*="t-"]:hover { border-color: var(--tc); box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 22%, transparent), var(--shadow); }

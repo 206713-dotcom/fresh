@@ -221,7 +221,7 @@ function home() {
     <p class="eyebrow">Simulations</p>
     <h2>Do not just read about it. Run it.</h2>
     <p class="lp-sub">Step a bubble sort, switch logic gates, follow an instruction through the CPU, corrupt a byte and catch the error.</p>
-    <div class="lp-sim-grid">${ALLTOOLS.map(x => `<a class="tool-card" href="${href('tools', x.id)}"><span class="tool-ico" aria-hidden="true">${esc(ICON[x.id] || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'A calculator that shows every step of the working.')}</small></a>`).join('')}</div>
+    <div class="lp-sim-grid">${ALLTOOLS.map(x => `<a class="tool-card t-${esc(x.topic || {logic: 10}[x.id] || 1)}" href="${href('tools', x.id)}"><span class="tool-ico" aria-hidden="true">${esc(ICON[x.id] || '⚙')}</span><strong>${esc(x.name)}</strong><small>${esc(x.blurb || 'A calculator that shows every step of the working.')}</small></a>`).join('')}</div>
   </section>
 
   <section class="lp-duo">
