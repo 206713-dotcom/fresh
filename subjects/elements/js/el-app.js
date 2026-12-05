@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '15');
+  const V = (EL.V = '16');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -53,7 +53,7 @@
   function startFilm(box, shift) {
     const cv = $('#stage'); if (!cv || !EL.journey) return null;
     cv.hidden = false;
-    stage = EL.journey.start(cv, { box, shift }); window.__elStage = stage; /* test hook */
+    stage = EL.journey.start(cv, { box, shift, light: EL.theme.get() === 'light' }); window.__elStage = stage; /* test hook */
     if (stage.supported !== false) document.addEventListener('visibilitychange', vis);
     return stage;
   }
@@ -93,13 +93,16 @@
       setTimeout(setReady, 300);
     };
     script(`js/el-journey.js?v=${V}`).then(begin, () => { document.body.classList.add('nostage'); setReady(); });
+    /* the film follows the screen colour */
+    const onTheme = () => { if (st && st.theme) st.theme(EL.theme.get() === 'light'); };
+    document.addEventListener('el-theme', onTheme);
     let closed = false;
     const close = () => {
       if (closed || !ready) return; closed = true;
       try { sessionStorage.setItem('el-in', '1'); } catch (e) {}
       if (sound && EL.journey && EL.journey.music) { try { EL.journey.music(); } catch (e) {} }
       g.classList.add('out');
-      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); endFilm(); route(); setTimeout(() => g.remove(), 900); };
+      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); document.removeEventListener('el-theme', onTheme); endFilm(); route(); setTimeout(() => g.remove(), 900); };
       if (st && st.outro) st.outro(done); else done();
     };
     enter.onclick = close;
@@ -171,6 +174,7 @@
     const last = EL.P.last && EL.byId[EL.P.last], chosen = EL.my.chosen(), shown = chosen ? EL.books.filter((b) => EL.my.has(b.id)) : EL.books;
     view.innerHTML = `
       <section class="hm" id="hm" aria-labelledby="hero-h">
+        <canvas class="hm-art" data-art="hero" data-reveal="1" aria-hidden="true"></canvas>
         <div class="hm-in">
           <h1 id="hero-h" class="ax-word">Elements</h1>
           <p class="ax-tag">Maths, from first principles.</p>
@@ -220,6 +224,7 @@
         </div>
       </section>
       <section class="ax-end">
+        <canvas class="end-art" data-art="end" aria-hidden="true"></canvas>
         <h2 class="ax-h2 ax-c">${last ? 'Pick up where you left off.' : 'Start with IGCSE.'}</h2>
         <div class="ax-cta ax-c"><a class="pill" href="${last ? '#t/' + last.id : '#book/ig'}">${last ? esc(last.title) : 'Open IGCSE Mathematics'}</a><a class="ax-link" href="#book/ma">A Level ${chev}</a><a class="ax-link" href="#book/fm">Further ${chev}</a><button type="button" class="ax-link" id="hero-replay">Watch the opening film ${chev}</button></div>
         <p class="ax-local">No account and no sign-in. Your progress stays in this browser.</p>
@@ -299,6 +304,7 @@
     const STEPS = [['watch', 'Watch', hasLec ? LEN[id] + '-minute lecture' : 'Lecture coming soon'], ['learn', 'Learn', 'Key ideas and examples'], ['practise', 'Practise', gen ? 'Endless questions' : wr ? 'Written questions' : 'Coming soon']];
     view.innerHTML = `
       <header class="lp" id="lp">
+        <canvas class="lp-art" data-art="${EL.art ? EL.art.forLesson(id) : ''}" aria-hidden="true"></canvas>
         <p class="lp-crumb"><a href="#book/${t.b}">${esc(B.title)}</a> ${chev} ${esc(unitName(t))}</p>
         <p class="lp-num">Lesson ${EL.num(id)} · ${esc(t.ref)}</p>
         <h1 class="lp-t">${esc(t.title)}${EL.state(id) === 'qed' ? ' <span class="qed-mark" title="Mastered">∎</span>' : ''}</h1>
@@ -501,10 +507,15 @@
     EL.act.at(cur || null);
     navbar(cur, sec);
     view.classList.remove('in'); void view.offsetWidth; view.classList.add('in');
+    if (EL.art) cleanup.push(EL.art.mount(view));
     document.body.dataset.page = h[0] === 't' ? 'topic' : h[0] === 'book' ? 'book' : sec ? 'tool' : 'home';
     document.title = h[0] === 't' && EL.byId[h[1]] ? EL.byId[h[1]].title + ' · Elements' : h[0] === 'book' && book(h[1]) ? book(h[1]).title + ' · Elements' : sec ? PAGE_T[sec] + ' · Elements' : 'Elements · Mathematics';
     window.scrollTo(0, 0); const f = view.querySelector('h1'); if (f && h[0]) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); }
   }
   window.addEventListener('hashchange', () => { if (!document.body.classList.contains('gated')) route(); });
-  document.addEventListener('DOMContentLoaded', () => { gate(); if (!document.body.classList.contains('gated')) route(); });
+  /* the screen colour buttons (in the bar and on the start screen) */
+  const themeButtons = () => { const w = EL.theme.get() === 'light'; $$('.el-theme-b').forEach((b) => { b.setAttribute('aria-pressed', w); b.title = w ? 'Dark screen' : 'White screen'; b.setAttribute('aria-label', 'White screen'); }); };
+  document.addEventListener('el-theme', themeButtons);
+  document.addEventListener('click', (e) => { if (e.target.closest('.el-theme-b')) EL.theme.toggle(); });
+  document.addEventListener('DOMContentLoaded', () => { themeButtons(); gate(); if (!document.body.classList.contains('gated')) route(); });
 })();
