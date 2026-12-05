@@ -20,11 +20,15 @@
     parabola: {title: 'Completing the square', tone: 'mint', symbol: '∪'},
     unitcircle: {title: 'Sine and cosine on the unit circle', tone: 'sky', symbol: 'θ'},
     takeaway: {title: 'Winning and losing positions', tone: 'pink', symbol: '♟'},
-    lattice: {title: 'Whole-number solutions of ax + by = c', tone: 'lilac', symbol: '⌗'}
+    lattice: {title: 'Whole-number solutions of ax + by = c', tone: 'lilac', symbol: '⌗'},
+    venn: {title: 'Inclusion–exclusion with two sets', tone: 'peach', symbol: '∪'},
+    polygon: {title: 'Angles of a regular polygon', tone: 'mint', symbol: '⬠'},
+    absval: {title: 'Sums of distances |x − a|', tone: 'sky', symbol: '|x|'},
+    paintedcube: {title: 'The painted cube', tone: 'pink', symbol: '▣'}
   });
-  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice']});
-  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice');
-  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion', parabola: 'al-quadratics', unitcircle: 'ge-trig', takeaway: 'co-games', lattice: 'nt-diophantine'});
+  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube']});
+  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube');
+  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion', parabola: 'al-quadratics', unitcircle: 'ge-trig', takeaway: 'co-games', lattice: 'nt-diophantine', venn: 'co-pie', polygon: 'ge-angles', absval: 'al-absolute', paintedcube: 'ge-3d'});
 
   VISUALS.timescircle = {
     title: 'Times tables on a circle',
@@ -439,6 +443,116 @@
       ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center';
       for (const [x, y] of pts) { ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(x), Y(y), 5, 0, 2 * Math.PI); ctx.fill(); ctx.fillStyle = ink; ctx.fillText(`(${x}, ${y})`, X(x) + 4, Y(y) - 10); }
       ctx.textAlign = 'start';
+    }
+  };
+
+  VISUALS.venn = {
+    title: 'Inclusion–exclusion with two sets',
+    instruction: 'Count the numbers from 1 to N divisible by p or by q. Adding both counts counts the overlap twice, so subtract it once: |A ∪ B| = |A| + |B| − |A ∩ B|.',
+    controls: [slider('N', 'Numbers 1 to N', 10, 200, 100, 5), slider('p', 'Divisible by p', 2, 9, 2), slider('q', 'Divisible by q', 2, 9, 3)],
+    read({N, p, q}) {
+      const l = p * q / gcd(p, q), A = Math.floor(N / p), B = Math.floor(N / q), AB = Math.floor(N / l);
+      return {
+        A, B, AB, N,
+        stats: [[`Divisible by ${p}`, A], [`by ${q}`, B], [`by both (lcm ${l})`, AB]],
+        note: p === q ? `p and q are equal, so the two sets are the same set: ${A} numbers.` : `${A} + ${B} − ${AB} = ${A + B - AB} numbers are divisible by ${p} or ${q}, so ${N - (A + B - AB)} are divisible by neither. Divisible by both means divisible by lcm(${p}, ${q}) = ${l}${l < p * q ? `, not ${p * q}` : ''}.`
+      };
+    },
+    paint({ctx, width, height}, s, {A, B, AB, N}) {
+      const r = Math.min(height / 2 - 24, width / 4), cy = height / 2, cx1 = width / 2 - r * 0.55, cx2 = width / 2 + r * 0.55;
+      ctx.strokeStyle = mutedInk; ctx.lineWidth = 1.5; ctx.strokeRect(12, 12, width - 24, height - 24);
+      ctx.globalAlpha = 0.45; ctx.fillStyle = blue; ctx.beginPath(); ctx.arc(cx1, cy, r, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = peach; ctx.beginPath(); ctx.arc(cx2, cy, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx1, cy, r, 0, 2 * Math.PI); ctx.stroke(); ctx.beginPath(); ctx.arc(cx2, cy, r, 0, 2 * Math.PI); ctx.stroke();
+      ctx.fillStyle = ink; ctx.font = '700 20px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(A - AB), cx1 - r * 0.5, cy); ctx.fillText(String(AB), width / 2, cy); ctx.fillText(String(B - AB), cx2 + r * 0.5, cy);
+      ctx.font = '600 13px system-ui, sans-serif'; ctx.fillStyle = mutedInk;
+      ctx.fillText(`${s.p} only`, cx1 - r * 0.5, cy + 24); ctx.fillText('both', width / 2, cy + 24); ctx.fillText(`${s.q} only`, cx2 + r * 0.5, cy + 24);
+      ctx.fillText(`neither: ${N - (A + B - AB)}`, width - 70, height - 28);
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+  };
+
+  VISUALS.polygon = {
+    title: 'Angles of a regular polygon',
+    instruction: 'Walk round a polygon: at each corner you turn through the exterior angle, and one full lap turns 360°. So each exterior angle of a regular n-gon is 360° ÷ n, and each interior angle is 180° minus that.',
+    controls: [slider('n', 'Number of sides (n)', 3, 24, 6)],
+    read({n}) {
+      const ext = 360 / n, int = 180 - ext, f = v => (Number.isInteger(v) ? `${v}` : v.toFixed(2));
+      return {
+        ext,
+        stats: [['Exterior angle', `${f(ext)}°`], ['Interior angle', `${f(int)}°`], ['Interior angle sum', `${180 * (n - 2)}°`]],
+        note: `${n} exterior angles of ${f(ext)}° make one full turn of 360°. The interior angles add up to (n − 2) × 180° = ${180 * (n - 2)}°: split the polygon into ${n - 2} triangles from one corner.${Number.isInteger(ext) ? '' : ' Here the angles are not whole numbers, because 360 is not a multiple of ' + n + '.'}`
+      };
+    },
+    paint({ctx, width, height}, {n}) {
+      const R = Math.min(width, height) / 2 - 30, cx = width / 2, cy = height / 2 + 6;
+      const P = k => [cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * k / n), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * k / n)];
+      ctx.fillStyle = pale; ctx.strokeStyle = green; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let k = 0; k < n; k++) { const [x, y] = P(k); k ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = grid; ctx.lineWidth = 1; ctx.beginPath();
+      for (let k = 2; k < n - 1; k++) { ctx.moveTo(...P(0)); ctx.lineTo(...P(k)); }
+      ctx.stroke();
+      const [x0, y0] = P(0), [x1, y1] = P(1), dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy);
+      ctx.strokeStyle = red; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + dx / L * 44, y1 + dy / L * 44); ctx.stroke(); ctx.setLineDash([]);
+      const a1 = Math.atan2(dy, dx), [x2, y2] = P(2 % n), a2 = Math.atan2(y2 - y1, x2 - x1);
+      ctx.beginPath(); ctx.arc(x1, y1, 22, a1, a2); ctx.stroke();
+    }
+  };
+
+  VISUALS.absval = {
+    title: 'Sums of distances |x − a|',
+    instruction: 'y = |x − a| + |x − b| + |x − c| adds the distances from x to three points. The graph is made of straight pieces, and the least value is at the middle point, the median.',
+    controls: [slider('a', 'a', -8, 8, -5), slider('b', 'b', -8, 8, 1), slider('c', 'c', -8, 8, 4)],
+    read({a, b, c}) {
+      const pts = [a, b, c].sort((u, v) => u - v), m = pts[1], f = x => Math.abs(x - a) + Math.abs(x - b) + Math.abs(x - c);
+      return {
+        pts, f, m,
+        stats: [['Points', pts.join(', ')], ['Least value at x =', m], ['Least value', f(m)]],
+        note: `The minimum is at the median x = ${m}, where y = ${f(m)} = ${pts[2]} − (${pts[0]}) as the distance between the outer points. Moving away from the median brings you nearer to one point but further from two, so y goes up. The gradient changes by 2 at each of ${pts.join(', ')}.`
+      };
+    },
+    paint({ctx, width, height}, s, {pts, f, m}) {
+      const sx = width / 26, X = x => width / 2 + x * sx, top = f(-13) > f(13) ? f(-13) : f(13), sy = (height - 40) / top, Y = y => height - 20 - y * sy;
+      ctx.strokeStyle = grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, Y(0)); ctx.lineTo(width, Y(0)); ctx.moveTo(X(0), 0); ctx.lineTo(X(0), height); ctx.stroke();
+      ctx.strokeStyle = darkBlue; ctx.lineWidth = 2.5; ctx.beginPath();
+      for (let i = 0; i <= 260; i++) { const x = -13 + i * 0.1; i ? ctx.lineTo(X(x), Y(f(x))) : ctx.moveTo(X(x), Y(f(x))); }
+      ctx.stroke();
+      ctx.fillStyle = green; for (const p of pts) { ctx.beginPath(); ctx.arc(X(p), Y(0), 4.5, 0, 2 * Math.PI); ctx.fill(); }
+      ctx.fillStyle = red; ctx.beginPath(); ctx.arc(X(m), Y(f(m)), 6, 0, 2 * Math.PI); ctx.fill();
+    }
+  };
+
+  VISUALS.paintedcube = {
+    title: 'The painted cube',
+    instruction: 'An n × n × n cube is painted on the outside, then cut into n³ small cubes. Count the small cubes with 3, 2, 1 and 0 painted faces: corners, edges, faces and the hidden inside.',
+    controls: [slider('n', 'Cube size (n)', 2, 10, 4)],
+    read({n}) {
+      const c3 = 8, c2 = 12 * (n - 2), c1 = 6 * (n - 2) ** 2, c0 = (n - 2) ** 3;
+      return {
+        counts: [c3, c2, c1, c0],
+        stats: [['3 faces (corners)', c3], ['2 faces (edges)', c2], ['1 face / 0 faces', `${c1} / ${c0}`]],
+        note: `8 + 12(n − 2) + 6(n − 2)² + (n − 2)³ = ${c3} + ${c2} + ${c1} + ${c0} = ${n ** 3} = ${n}³. The unpainted cubes form an inner (n − 2)-cube${n === 2 ? ', which is empty when n = 2' : ''}.`
+      };
+    },
+    paint({ctx, width, height}, {n}, {counts}) {
+      const s = Math.min(26, (Math.min(width * 0.55, height) - 30) / (n * 1.5)), ox = 30, oy = height / 2 + n * s * 0.75;
+      const iso = (x, y, z) => [ox + (x + y * 0.5) * s, oy - (z + y * 0.5) * s];
+      const kind = (i, j) => (i === 0 || i === n - 1) + (j === 0 || j === n - 1);
+      const COL = [lime, blue, red];
+      const quad = (pts, fill) => { ctx.fillStyle = fill; ctx.beginPath(); pts.forEach((p, k) => (k ? ctx.lineTo(...p) : ctx.moveTo(...p))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+      ctx.strokeStyle = ink; ctx.lineWidth = 1;
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+        quad([iso(i, 0, j), iso(i + 1, 0, j), iso(i + 1, 0, j + 1), iso(i, 0, j + 1)], COL[kind(i, j)]);
+        quad([iso(i, j, n), iso(i + 1, j, n), iso(i + 1, j + 1, n), iso(i, j + 1, n)], COL[kind(i, j)]);
+        quad([iso(n, i, j), iso(n, i + 1, j), iso(n, i + 1, j + 1), iso(n, i, j + 1)], COL[kind(i, j)]);
+      }
+      const labels = [['3 painted faces', red], ['2 painted faces', blue], ['1 painted face', lime], ['0 (hidden inside)', pale]];
+      const lx = width * 0.62;
+      ctx.font = '600 14px system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      labels.forEach(([t, c], k) => { const y = height / 2 - 54 + k * 36; ctx.fillStyle = c; ctx.fillRect(lx, y - 10, 20, 20); ctx.strokeRect(lx, y - 10, 20, 20); ctx.fillStyle = ink; ctx.fillText(`${t}: ${counts[k]}`, lx + 30, y); });
+      ctx.textBaseline = 'alphabetic';
     }
   };
 })();
