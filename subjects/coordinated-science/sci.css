@@ -226,3 +226,54 @@
 .dg .pap rect { fill: #f4efe3; stroke: #c9bfa6; } .dg .alu rect { fill: #cfd6dc; } .dg .lead rect { fill: #6f7780; }
 .dg .ra line { stroke: #d9483b; } .dg .ra polygon { fill: #d9483b; } .dg .rb line { stroke: #4a6fd1; } .dg .rb polygon { fill: #4a6fd1; } .dg .rg line { stroke: #2f8f4e; } .dg .rg polygon { fill: #2f8f4e; }
 .dg circle.sun { fill: #f6c638; } .dg circle.rock { fill: #c7a07a; } .dg circle.giant { fill: #9fb6d8; }
+
+/* ---------------- calculators ---------------- */
+.coordsci .page-head { margin: 0 0 18px; padding: clamp(18px, 3vw, 28px); border-radius: 22px; background: linear-gradient(135deg, var(--s-soft, #eef3ee), #fff 75%); border: 1px solid color-mix(in srgb, var(--s, #2f8f4e) 22%, transparent); }
+.coordsci .page-head .crumbs { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.coordsci .page-head h1 { margin: 0 0 6px; font: 800 clamp(30px, 4.4vw, 44px)/1.05 var(--sans); letter-spacing: -.03em; }
+.coordsci .page-head p:last-child { margin: 0; color: var(--muted); max-width: 60ch; }
+.coordsci .chip-btn.on { background: var(--s, var(--navy)); border-color: var(--s, var(--navy)); color: #fff; }
+.coordsci .chip-btn small { font-weight: 800; opacity: .7; }
+.coordsci .tool { margin: 0 0 18px; padding: clamp(16px, 2.6vw, 26px); border-radius: 20px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--s); box-shadow: var(--shadow-sm); }
+.coordsci .tool h2 { margin: 0 0 4px; font: 800 22px/1.2 var(--sans); }
+.coordsci .tool-inputs { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 14px 0; }
+.coordsci .tool-inputs > span { align-self: center; font-weight: 700; color: var(--muted); }
+.coordsci .tool-inputs label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.coordsci .tool-inputs input, .coordsci .tool-inputs select { min-width: 0; width: 13rem; max-width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--line); background: #fbfcfa; font: 600 16px/1.2 var(--sans); color: var(--ink); }
+.coordsci .tool-inputs select { width: 7rem; }
+.coordsci .tool-inputs input:focus, .coordsci .tool-inputs select:focus { outline: 2px solid var(--s); outline-offset: 1px; }
+.coordsci .tool-inputs .x { align-self: center; padding-bottom: 8px; font-weight: 800; color: var(--s); }
+.coordsci .eq-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+.coordsci .eq-main { margin: 8px 0 0; font: 800 20px/1.4 var(--sans); }
+.coordsci .eq-main small { display: block; font: 500 13px/1.5 var(--sans); color: var(--muted); }
+.coordsci .mr-work { margin: 10px 0; padding: 14px 16px; border-radius: 14px; background: var(--s-soft); border-left: 4px solid var(--s); }
+.coordsci .mr-work p { margin: 4px 0; line-height: 1.55; }
+.coordsci .mr-work small { color: var(--muted); }
+.coordsci .eq-ans { font-size: 20px; }
+.coordsci .pun { display: flex; flex-wrap: wrap; gap: 18px 26px; align-items: flex-start; margin: 8px 0; }
+.coordsci .pun-grid { display: grid; grid-template-columns: repeat(3, 64px); grid-auto-rows: 64px; gap: 4px; }
+.coordsci .pun-grid span { display: grid; place-items: center; border-radius: 12px; font: 800 20px/1 var(--sans); }
+.coordsci .pun-grid .gam { background: #f3f5f1; color: var(--muted); }
+.coordsci .pun-grid .off.dom { background: var(--s-soft); color: color-mix(in srgb, var(--s) 70%, #000); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--s) 35%, transparent); }
+.coordsci .pun-grid .off.rec { background: #fff4d6; color: #8a5a00; box-shadow: inset 0 0 0 2px #e0a92e; }
+.coordsci .pun-out { flex: 1 1 18rem; min-width: 0; }
+.coordsci .pun-out p { margin: 0 0 8px; }
+.coordsci .tool-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 14px; margin-top: 14px; }
+.coordsci .tool-card { display: grid; gap: 6px; padding: 18px; border-radius: 18px; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--s); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-sm); transition: transform .15s ease, box-shadow .15s ease; }
+.coordsci .tool-card:hover { transform: translateY(-2px); box-shadow: 0 0 0 3px color-mix(in srgb, var(--s) 20%, transparent), var(--shadow-sm); }
+.coordsci .tool-card strong { font-size: 17px; }
+.coordsci .tool-card small { color: var(--muted); line-height: 1.45; }
+.coordsci .tool-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--s-soft); font-size: 22px; }
+.coordsci .lp-tools { margin: 0 0 clamp(28px, 4vw, 44px); }
+.coordsci .lp-tools h2 { margin: 4px 0 0; font: 600 clamp(24px, 3vw, 34px)/1.15 var(--display); letter-spacing: -.025em; }
+.coordsci .try-tool { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px 18px; border-radius: 16px; background: var(--s-soft); border: 1px solid color-mix(in srgb, var(--s) 30%, transparent); color: var(--ink); text-decoration: none; }
+.coordsci .try-tool > span:first-child { font-size: 24px; }
+.coordsci .try-tool span:nth-child(2) { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.coordsci .try-tool small { color: var(--muted); }
+.coordsci .try-tool b { color: var(--s); font-size: 20px; }
+.coordsci .try-tool:hover { border-color: var(--s); }
+@media (max-width: 560px) {
+  .coordsci .tool-inputs label, .coordsci .tool-inputs input { width: 100%; }
+  .coordsci .pun-grid { grid-template-columns: repeat(3, 56px); grid-auto-rows: 56px; }
+}
+.coordsci .sim-status.bad { margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: #fde8e8; color: #9b1c1f; font-weight: 600; }
