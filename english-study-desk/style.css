@@ -17,6 +17,9 @@
 .timed-question details{margin-top:14px}
 .timed-skill{font-weight:700;margin:0 0 6px}
 .timed-editor-head,.timed-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.timed-editor-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.timed-editor-tools .photo-camera{display:grid;place-items:center;width:44px;height:44px;padding:0}
+.photo-import-status:empty{margin:0}
 .timed-editor-head label{margin:0}
 #timed-answer{margin:8px 0;min-height:240px;resize:vertical;line-height:1.6}
 .timed-controls .actions{gap:8px}

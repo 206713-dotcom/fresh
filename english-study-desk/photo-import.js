@@ -21,9 +21,8 @@ const wireLiteraturePhotoImport = (() => {
     return result.items.map(({ text }) => text.trim()).filter(Boolean).join("\n");
   }
 
-  function wirePhotoImport(panel, editor, getDraftId) {
+  function wirePhotoImport(panel, picker, editor, getDraftId) {
     const fileInput = panel.querySelector("input[type=file]");
-    const read = panel.querySelector("[data-read-photo]");
     const preview = panel.querySelector("[data-ocr-preview]");
     const transcript = preview.querySelector("textarea");
     const insert = preview.querySelector("[data-insert-photo]");
@@ -50,25 +49,15 @@ const wireLiteraturePhotoImport = (() => {
       clearSuggestion();
       preview.hidden = true;
       insert.disabled = true;
-      read.disabled = busy;
+      picker.disabled = busy;
       status.textContent = "";
     }
 
-    fileInput.addEventListener("change", () => {
-      request++;
-      preview.hidden = true;
-      transcript.value = "";
-      clearSuggestion();
-      status.textContent = "";
-    });
-
-    read.addEventListener("click", async () => {
-      if (busy) return;
+    picker.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", async () => {
       const file = fileInput.files[0];
-      if (!file) {
-        status.textContent = "Choose a photo first.";
-        return;
-      }
+      if (!file || busy) return;
+      reset();
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 12 * 1024 * 1024) {
         status.textContent = "Choose a JPG, PNG or WebP photo under 12 MB.";
         return;
@@ -77,11 +66,11 @@ const wireLiteraturePhotoImport = (() => {
       draftId = getDraftId();
       const current = () => panel.isConnected && request === activeRequest && getDraftId() === draftId;
       busy = true;
-      read.disabled = true;
+      picker.disabled = true;
       preview.hidden = true;
       transcript.value = "";
       clearSuggestion();
-      status.textContent = "Preparing PaddleOCR. The first download may take a moment.";
+      status.textContent = "Downloading the photo reader if needed. Your photo stays on this device.";
 
       try {
         const text = await readPhoto(file, () => {
@@ -101,7 +90,7 @@ const wireLiteraturePhotoImport = (() => {
         if (current()) status.textContent = "Could not read this photo. Check your connection for the model download or try a different image.";
       } finally {
         busy = false;
-        read.disabled = false;
+        picker.disabled = false;
       }
     });
 

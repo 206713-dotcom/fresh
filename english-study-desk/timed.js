@@ -131,15 +131,22 @@ function timedView() {
     </div>
     <div class="editor-pane"><div class="timed-editor-head">
       <label for="timed-answer"><strong>Your response</strong></label>
-      <output id="word-count" for="timed-answer" aria-live="off">0 words</output>
+      <div class="timed-editor-tools">
+        <output id="word-count" for="timed-answer" aria-live="off">0 words</output>
+        <button class="secondary photo-camera" id="pick-answer-photo" type="button"
+          aria-label="Import answer photo" title="Import answer photo" aria-controls="photo-import">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+            <circle cx="12" cy="13" r="3.5"/>
+          </svg>
+        </button>
+      </div>
     </div>
     <textarea id="timed-answer" rows="10" aria-describedby="draft-status"></textarea>
-    <details id="photo-import" class="marking-panel">
-      <summary>Import a photo of your answer</summary>
-      <p>PaddleOCR reads the photo on this device. The first use downloads the reader. Check quotations, spelling and line breaks before adding the text.</p>
-      <label>Answer photo <input type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <div class="actions"><button class="secondary" type="button" data-read-photo>Read photo</button></div>
-      <p role="status"></p>
+    <div id="photo-import">
+      <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <p role="status" class="photo-import-status"></p>
       <div data-ocr-preview hidden>
         <label for="ocr-transcript">Check and edit the transcription</label>
         <textarea id="ocr-transcript" rows="6"></textarea>
@@ -154,7 +161,7 @@ function timedView() {
           <button class="secondary" type="button" data-use-suggestion>Use suggested text</button>
         </div>
       </div>
-    </details>
+    </div>
     <div class="timed-controls">
       <div class="actions" id="clock-controls">
         <label>Practice time <select id="timer-limit">
@@ -206,7 +213,7 @@ function wireTimed(section) {
   const status = $("#timer-status");
   const prompt = $("#timed-prompt");
   const draftId = () => session.topic + "/" + session.question;
-  const resetPhoto = wireLiteraturePhotoImport($("#photo-import"), editor, draftId);
+  const resetPhoto = wireLiteraturePhotoImport($("#photo-import"), $("#pick-answer-photo"), editor, draftId);
   const currentItem = () => timedTopics[session.topic].questions[session.question];
   const taskCount = () => timedTopics[session.topic].taskCount;
   const poemReader = $("#poem-reader");
