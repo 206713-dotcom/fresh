@@ -466,9 +466,9 @@ export default {
           answer: {type: 'number', value: ans},
           hint: 'Write the first eight terms in terms of $a_1 = x$ and $a_2 = y$.',
           solution: ['With $a_1 = x$, $a_2 = y$ the terms are $x, \\; y, \\; y - x, \\; -x, \\; -y, \\; x - y$, then $x, y$ again: period $6$.',
-            wantSum ? `Each block of six terms adds to $0$, and $${N} = 6 \\times ${Math.floor(N / 6)} + ${N % 6}$, so only the first $${N % 6}$ terms of a block count.`
+            wantSum ? `Each block of six terms adds to $0$, and $${N} = 6 \\times ${Math.floor(N / 6)} + ${N % 6}$, so ${N % 6 === 0 ? 'every block is complete' : N % 6 === 1 ? 'only the first term of the last block counts' : `only the first $${N % 6}$ terms of the last block count`}.`
               : `${idx(N, 6)}, so $a_{${N}} = a_{${p}}$.`,
-            wantSum ? `Their sum is ${N % 6 ? `$${six.slice(0, N % 6).map((v, i) => (i && v >= 0 ? `+ ${v}` : i ? `- ${-v}` : `${v}`)).join(' ')} = ${ans}$` : '$0$'}.`
+            wantSum ? `Their sum is ${N % 6 > 1 ? `$${six.slice(0, N % 6).map((v, i) => (i && v >= 0 ? `+ ${v}` : i ? `- ${-v}` : `${v}`)).join(' ')} = ${ans}$` : N % 6 === 1 ? `$${ans}$` : '$0$'}.`
               : `$a_{${p}} = ${['x', 'y', 'y - x', '-x', '-y', 'x - y'][p - 1]} = ${ans}$.`]};
       }
     },

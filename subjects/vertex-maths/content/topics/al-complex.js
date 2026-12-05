@@ -375,7 +375,7 @@ export default {
             prompt: `Find $${cb(z)}${cb(zb)}$.`,
             answer: {type: 'number', value: z[0] ** 2 + z[1] ** 2},
             hint: 'The two brackets are conjugates: use a difference of two squares.',
-            solution: [`$${cb(z)}${cb(zb)} = ${z[0] ** 2} - (${imTerm(z[1])})^2 = ${z[0] ** 2} - ${z[1] ** 2}i^2$.`, `$= ${z[0] ** 2} + ${z[1] ** 2} = ${z[0] ** 2 + z[1] ** 2}$.`]
+            solution: [`$${cb(z)}${cb(zb)} = ${z[0] ** 2} - (${imTerm(z[1])})^2 = ${z[0] ** 2} - ${z[1] ** 2 === 1 ? '' : z[1] ** 2}i^2$.`, `$= ${z[0] ** 2} + ${z[1] ** 2} = ${z[0] ** 2 + z[1] ** 2}$.`]
           };
         }
         if (kind === 'sq') {
@@ -385,7 +385,7 @@ export default {
             prompt: `Write $${cb(z)}^2$ in the form $a + bi$.`,
             answer: cAns(v),
             hint: 'Expand the square, then replace $i^2$ by $-1$.',
-            solution: [`$${cb(z)}^2 = ${z[0] ** 2} ${z[0] * z[1] < 0 ? '-' : '+'} ${Math.abs(2 * z[0] * z[1])}i + ${z[1] ** 2}i^2$.`, `$= ${z[0] ** 2} - ${z[1] ** 2} ${z[0] * z[1] < 0 ? '-' : '+'} ${Math.abs(2 * z[0] * z[1])}i = ${ct(v)}$.`]
+            solution: [`$${cb(z)}^2 = ${z[0] ** 2} ${z[0] * z[1] < 0 ? '-' : '+'} ${Math.abs(2 * z[0] * z[1])}i + ${z[1] ** 2 === 1 ? '' : z[1] ** 2}i^2$.`, `$= ${z[0] ** 2} - ${z[1] ** 2} ${z[0] * z[1] < 0 ? '-' : '+'} ${Math.abs(2 * z[0] * z[1])}i = ${ct(v)}$.`]
           };
         }
         let w;
