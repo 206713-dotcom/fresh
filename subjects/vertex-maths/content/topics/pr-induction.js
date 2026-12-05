@@ -334,7 +334,10 @@ export default {
       // a_{n+1} = c a_n + d: closed form by induction, value a_N
       id: 'g-recur', level: 1,
       make(r) {
-        const c = r.pick([2, 3]), d = r.nonzero(-3, 5), s = r.int(1, 6), N = r.int(5, c === 2 ? 11 : 7);
+        const c = r.pick([2, 3]);
+        let d, s;
+        do { d = r.nonzero(-3, 5); s = r.int(1, 6); } while (s * (c - 1) + d === 0);   // avoid a constant sequence
+        const N = r.int(5, c === 2 ? 11 : 7);
         let a = s;
         for (let n = 1; n < N; n++) a = c * a + d;
         const fix = d / (1 - c);   // a_n − fix = (s − fix) c^{n−1}
@@ -486,7 +489,7 @@ export default {
           answer: {type: 'number', value: a(N)},
           hint: 'Either iterate carefully, or find numbers $r$ with $r^2 = ' + `${tex.coef(s, 'r', true)} ${tex.coef(-t, '')}` + '$ and prove a closed form by strong induction.',
           solution: [`The roots of $r^2 = ${tex.coef(s, 'r', true)} ${tex.coef(-t, '')}$ are $${p}$ and $${q}$, and $a_n = ${name}$ fits $a_1$ and $a_2$.`,
-            `Strong induction (two base cases): if it holds for $n - 1$ and $n - 2$, then since $${p}^2 = ${tex.coef(s, '', true)}\\cdot${p < 0 ? `(${p})` : p} ${tex.coef(-t, '')}$ and similarly for $${q}$, it holds for $n$.`,
+            `Strong induction (two base cases): if it holds for $n - 1$ and $n - 2$, then since $${p < 0 ? `(${p})` : p}^2 = ${tex.coef(s, '', true)}\\cdot${p < 0 ? `(${p})` : p} ${tex.coef(-t, '')}$ and similarly for $${q}$, it holds for $n$.`,
             `$a_{${N}} = ${name.replace(/\^n/g, `^{${N}}`)} = ${tex.num(a(N))}$.`]
         };
       }

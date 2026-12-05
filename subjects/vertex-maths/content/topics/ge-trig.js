@@ -559,9 +559,9 @@ export default {
                 {angle: [[0, 2.5], [2.5, 0], [0, 0]], label: '$45^\\circ$', color: 'yellow'}, {label: [1.25, 0], text: '$1$', anchor: 's'}, {label: [0, 1.25], text: '$1$', anchor: 'w'}, {label: [1.25, 1.25], text: '$\\sqrt{2}$', anchor: 'ne'}]},
               {math: '\\sin 45^\\circ = \\cos 45^\\circ = \\tfrac{\\sqrt{2}}{2}', id: 'e1'}]},
           {say: 'Second, half an equilateral triangle: sides one, root three and two, with angles thirty, sixty and ninety.',
-            do: [{draw: [{poly: [[3.6, 0], [6.6, 0], [3.6, 3.464]], color: 'green', fill: true}, {angle: [[6.6, 0], [3.6, 0], [3.6, 3.464]], right: true, color: 'muted'},
-              {angle: [[3.6, 3.464], [6.6, 0], [3.6, 0]], label: '$60^\\circ$', color: 'yellow'}, {angle: [[3.6, 0], [3.6, 3.464], [6.6, 0]], label: '$30^\\circ$', color: 'yellow'},
-              {label: [5.1, 0], text: '$1$', anchor: 's'}, {label: [3.6, 1.73], text: '$\\sqrt{3}$', anchor: 'w'}, {label: [5.1, 1.73], text: '$2$', anchor: 'ne'}]},
+            do: [{draw: [{poly: [[3.6, 0], [5.6, 0], [3.6, 3.464]], color: 'green', fill: true}, {angle: [[5.6, 0], [3.6, 0], [3.6, 3.464]], right: true, color: 'muted'},
+              {angle: [[3.6, 3.464], [5.6, 0], [3.6, 0]], label: '$60^\\circ$', color: 'yellow'}, {angle: [[3.6, 0], [3.6, 3.464], [5.6, 0]], label: '$30^\\circ$', color: 'yellow'},
+              {label: [4.6, 0], text: '$1$', anchor: 's'}, {label: [3.6, 1.73], text: '$\\sqrt{3}$', anchor: 'w'}, {label: [4.6, 1.73], text: '$2$', anchor: 'ne'}]},
               {math: '\\sin 30^\\circ = \\tfrac{1}{2}, \\quad \\sin 60^\\circ = \\tfrac{\\sqrt{3}}{2}', id: 'e2'}]},
           {say: 'For obtuse angles, the sine of one hundred and eighty minus theta equals the sine of theta, and the cosine changes sign. So the sine of one hundred and fifty is a half, and the cosine of one hundred and twenty is minus a half.',
             do: [{math: '\\sin 150^\\circ = \\tfrac{1}{2}, \\quad \\cos 120^\\circ = -\\tfrac{1}{2}', id: 'e3'}, {box: 'e3'}]}

@@ -395,6 +395,7 @@ export default {
           const askVal = e === 0.5 ? `f\\left(\\sqrt{${a}}\\right)` : e < 0 ? `f\\left(\\tfrac{1}{${a ** -e}}\\right)` : `f(${a ** e})`;
           const last = e === 0.5
             ? `$f(${a}) = f(\\sqrt{${a}}) + f(\\sqrt{${a}})$, so $${askVal} = ${tex.frac(b, 2)}$.`
+            : e === -1 ? `$${askVal} = -f(${a}) = ${e * b}$.`
             : e < 0 ? `$${askVal} = -f(${a}^{${-e}}) = -${-e} \\times ${b < 0 ? `(${b})` : b} = ${e * b}$.` : `$${askVal} = f(${a}^{${e}}) = ${e} \\times ${b < 0 ? `(${b})` : b} = ${e * b}$.`;
           return {
             calc: false,
@@ -402,7 +403,7 @@ export default {
             answer: {type: 'number', value: e * b},
             hint: 'Find $f(1)$ first. Then think of $f$ as a logarithm: products become sums.',
             solution: ['$x = y = 1$ gives $f(1) = 2f(1)$, so $f(1) = 0$; then $f(x) + f\\left(\\tfrac1x\\right) = f(1) = 0$.',
-              `By induction $f(${a}^k) = k f(${a}) = ${b}k$ for positive integers $k$.`, last]
+              `By induction $f(${a}^k) = k f(${a}) = ${tex.coef(b, 'k', true)}$ for positive integers $k$.`, last]
           };
         }
         const a = r.pick([2, 3, 4, 5]), n = r.pick([-3, -2, -1, 2, 3, 4]);
@@ -443,7 +444,7 @@ export default {
         let t;
         do { t = r.int(-5, 6); } while (t === 0 || t === 1);
         const C = t * t - t;
-        const rhs = `${t}x ${t < 0 ? '' : '+ '}${t}y ${C < 0 ? '-' : '+'} ${Math.abs(C)}`;
+        const rhs = `${tex.coef(t, 'x', true)} ${t < 0 ? '-' : '+'} ${tex.coef(Math.abs(t), 'y', true)} ${C < 0 ? '-' : '+'} ${Math.abs(C)}`;
         const askExpr = r.chance(0.5);
         const N = r.int(2, 2030);
         const other = 1 - t;   // the second root of f(0)² − f(0) = C
@@ -455,7 +456,7 @@ export default {
           answer: askExpr ? {type: 'expr', value: plain.poly([1, t])} : {type: 'number', value: N + t},
           hint: 'Put $x = y = 0$ to find the possible values of $f(0)$, then $y = 0$ in each case.',
           solution: [`$x = y = 0$: $f(0)^2 - f(0) = ${C}$, so $f(0) = ${t}$ or $f(0) = ${other}$.`,
-            `$y = 0$: $f(0)\\bigl(f(x) - 1\\bigr) = ${t}x ${C < 0 ? '-' : '+'} ${Math.abs(C)}$. With $f(0) = ${other}$ this gives a linear $f$ whose $x$-coefficient is $${tex.frac(t, other)}$, and comparing the $xy$ terms of the original equation needs that coefficient squared to equal itself: it is neither $0$ nor $1$, so this case fails.`,
+            `$y = 0$: $f(0)\\bigl(f(x) - 1\\bigr) = ${tex.coef(t, 'x', true)} ${C < 0 ? '-' : '+'} ${Math.abs(C)}$. With $f(0) = ${other}$ this gives a linear $f$ whose $x$-coefficient is $${tex.frac(t, other)}$, and comparing the $xy$ terms of the original equation needs that coefficient squared to equal itself: it is neither $0$ nor $1$, so this case fails.`,
             `With $f(0) = ${t}$: $f(x) = 1 + x ${t - 1 < 0 ? '-' : '+'} ${Math.abs(t - 1)} = ${tex.poly([1, t])}$. Check: $(x ${t < 0 ? '-' : '+'} ${Math.abs(t)})(y ${t < 0 ? '-' : '+'} ${Math.abs(t)}) - (xy ${t < 0 ? '-' : '+'} ${Math.abs(t)}) = ${rhs}$. ✓`,
             ...(askExpr ? [] : [`So $f(${N}) = ${N + t}$.`])]
         };
@@ -568,7 +569,7 @@ export default {
         chapter: 'Injectivity',
         layout: 'board',
         beats: [
-          {say: 'A harder one. Find every f from the rationals to the rationals with f of x plus f of y equal to f of x plus y.',
+          {say: 'A harder one. Find every f from the rationals to the rationals such that f of the sum x plus f of y equals f of x, plus y.',
             do: [{title: 'Injective functions'}, {math: 'f\\bigl(x + f(y)\\bigr) = f(x) + y', id: 'a'}]},
           {say: 'First, f is injective. If f of a equals f of b, the left side is the same for y equal a and y equal b, so a equals b.',
             do: [{math: 'f(a) = f(b) \\;\\Rightarrow\\; a = b', id: 'b'}]},

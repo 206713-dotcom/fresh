@@ -361,7 +361,7 @@ export default {
         const vieta = `By Vieta, $r + s + t = ${e1}$, $rs + st + tr = ${e2}$ and $rst = ${e3}$.`;
         const spec = {
           squares: {ask: 'r^2 + s^2 + t^2', val: e1 * e1 - 2 * e2, num: null,
-            sol: [vieta, `$r^2 + s^2 + t^2 = (r + s + t)^2 - 2(rs + st + tr) = ${par(e1)}^2 - 2${par(e2)} = ${e1 * e1 - 2 * e2}$.`]},
+            sol: [vieta, `$r^2 + s^2 + t^2 = (r + s + t)^2 - 2(rs + st + tr) = ${par(e1)}^2 - 2 \\times ${par(e2)} =${e1 * e1 - 2 * e2}$.`]},
           recip: {ask: '\\dfrac1r + \\dfrac1s + \\dfrac1t', val: e2 / e3,
             sol: [vieta, `$\\dfrac1r + \\dfrac1s + \\dfrac1t = \\dfrac{rs + st + tr}{rst} = ${tex.frac(e2, e3)}$.`]},
           pairs: {ask: '(r + s)(s + t)(t + r)', val: e1 * e2 - e3,
@@ -394,7 +394,7 @@ export default {
           hint: `$${D} = ${fac(a)}${fac(b)}$, and the remainder has the form $px + q$.`,
           solution: [`Write $P(x) = ${fac(a)}${fac(b)}Q(x) + px + q$.`,
             `$x = ${a}$: $${pq(a)} = ${tex.num(u)}$. $x = ${b}$: $${pq(b)} = ${tex.num(v)}$.`,
-            `Subtracting, $${tex.num(a - b)}p = ${tex.num(u - v)}$, so $p = ${tex.num(p)}$ and $q = ${tex.num(q)}$. The remainder is $${tex.poly([p, q])}$.`]
+            `Subtracting, $${tex.coef(a - b, 'p', true)} =${tex.num(u - v)}$, so $p = ${tex.num(p)}$ and $q = ${tex.num(q)}$. The remainder is $${tex.poly([p, q])}$.`]
         };
       }
     },
@@ -407,8 +407,9 @@ export default {
         const k = r.int(2, 5), N = 2 * k;
         const P1 = A ** k, Pm = B ** k;
         const kind = r.pick(['all', 'even', 'odd', 'alt']);
-        const ask = {all: `a_{${N}} + a_{${N - 1}} + \\dots + a_1 + a_0`, even: `a_0 + a_2 + a_4 + \\dots + a_{${N}}`,
-          odd: `a_1 + a_3 + a_5 + \\dots + a_{${N - 1}}`, alt: `a_0 - a_1 + a_2 - a_3 + \\dots + a_{${N}}`}[kind];
+        const every2 = i0 => { const ix = []; for (let i = i0; i <= N; i += 2) ix.push(i); return ix.length <= 4 ? ix.map(i => `a_{${i}}`).join(' + ') : `a_{${ix[0]}} + a_{${ix[1]}} + a_{${ix[2]}} + \\dots + a_{${ix[ix.length - 1]}}`; };
+        const ask = {all: `a_{${N}} + a_{${N - 1}} + \\dots + a_1 + a_0`, even: every2(0),
+          odd: every2(1), alt: `a_0 - a_1 + a_2 - a_3 + \\dots + a_{${N}}`}[kind];
         const val = {all: P1, even: (P1 + Pm) / 2, odd: (P1 - Pm) / 2, alt: Pm}[kind];
         const Q = tex.poly([1, m, n]);
         const last = {all: `The sum of all the coefficients is $P(1) = ${tex.num(P1)}$.`, alt: `The alternating sum is $P(-1) = ${tex.num(Pm)}$.`,
@@ -453,6 +454,8 @@ export default {
         const g = x => (kind === 'lin' ? c * x + d : kind === 'const' ? d : x * x);
         const gTex = kind === 'lin' ? tex.poly([c, d]) : kind === 'const' ? tex.num(d) : 'x^2';
         const sub = kind === 'lin' ? `(${gTex})` : gTex;
+        const minus = kind === 'const' ? (d === 0 ? '' : d < 0 ? ` + ${-d}` : ` - ${d}`) : ` - ${sub}`;
+        const plus = kind === 'const' ? (d === 0 ? '' : d < 0 ? ` - ${-d}` : ` + ${d}`) : ` + ${sub}`;
         const m = r.pick([0, n + 1, n + 2, -1]);
         let prod = 1;
         for (let k = 1; k <= n; k++) prod *= m - k;
@@ -463,9 +466,9 @@ export default {
           calc: false,
           prompt: `$P(x)$ is a monic polynomial of degree $${n}$ with $${vals}$. Find $P(${m})$.`,
           answer: {type: 'number', value: val},
-          hint: `The values fit $y = ${gTex}$. Look at $P(x) - ${sub}$.`,
-          solution: [`$P(x) - ${sub}$ is monic of degree $${n}$ and is zero at $x = 1, \\dots, ${n}$.`,
-            `So $P(x) = ${factors} + ${sub}$.`,
+          hint: `The values fit $y = ${gTex}$. Look at $P(x)${minus}$.`,
+          solution: [`$P(x)${minus}$ is monic of degree $${n}$ and is zero at $x = 1, \\dots, ${n}$.`,
+            `So $P(x) = ${factors}${plus}$.`,
             `$P(${m}) = ${tex.num(prod)} + ${par(g(m))} = ${tex.num(val)}$.`]
         };
       }
@@ -484,7 +487,7 @@ export default {
             answer: {type: 'number', value: k},
             hint: 'Call the roots $m - d$, $m$, $m + d$. Their sum gives one root straight away.',
             solution: [`The roots sum to $3m = ${3 * m}$, so $m = ${m}$ is a root.`,
-              `$P(${m}) = ${m ** 3} - ${3 * m * m * m} + ${m}k ${tex.coef(-c, '')} = 0$, so $k = ${k}$.`,
+              `$P(${m}) = ${m ** 3} - ${3 * m * m * m} + ${m === 1 ? '' : m}k${tex.coef(-c, '')} = 0$, so $k = ${k}$.`,
               `Check: the roots are $${m - d}, ${m}, ${m + d}$.`]
           };
         }
