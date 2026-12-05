@@ -344,3 +344,6 @@
 .dg rect.plasma { fill: #fbe8a6; stroke: #e0a92e; stroke-width: 1.5; }
 .dg ellipse.xyl { fill: #5aa8e0; stroke: #2f6fa5; stroke-width: 1.2; } .dg ellipse.phl { fill: #f2b33d; stroke: #b07a12; stroke-width: 1.2; }
 .dg .snd line { stroke: var(--s, #5a55d6); stroke-width: 2; }
+.dg rect.nh4 { fill: #fff; stroke: #9aa79f; stroke-width: 1.5; }
+.dg path.water { fill: #dcebf8; } .dg rect.oil { fill: #f2d27a; } .dg rect.bung { fill: #c9a27a; }
+.dg line.nail { stroke: #7d8790; stroke-width: 5; stroke-linecap: round; } .dg line.nail.rust { stroke: #b5482a; }

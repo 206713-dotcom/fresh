@@ -460,6 +460,95 @@ export const DIAGRAMS = {
       + mag(40, 120, 'N', 'S') + mag(220, 120, 'S', 'N') + arr(185, 106, 150, 106) + arr(225, 106, 260, 106) + txt(380, 142, 'like poles repel', 'h', 'start')
       + txt(320, 190, 'Magnets attract iron, steel, nickel and cobalt, but not copper, aluminium or plastic.', 'k');
   })(), 'Two bar magnets attracting with unlike poles facing and two repelling with like poles facing')},
+  /* ---------------- batch 3 ---------------- */
+  'B2.2': {title: 'Magnification', caption: 'Magnification = image size ÷ actual size. Measure both in the same unit (usually mm) before dividing. Magnification has no unit: write it as ×100, for example. Extended: 1 mm = 1000 µm.', svg: svg(190,
+    `<g class="a"><path d="M170 18 L292 172 L48 172 Z"/></g><g class="l"><line x1="109" y1="96" x2="231" y2="96"/><line x1="170" y1="96" x2="170" y2="172"/></g>`
+    + txt(170, 78, 'I', 'big') + txt(130, 148, 'M', 'big') + txt(210, 148, 'A', 'big')
+    + txt(340, 40, 'I = image size   M = magnification   A = actual size', 'k', 'start') + txt(340, 74, 'M = I ÷ A', 'm', 'start')
+    + txt(340, 106, 'Example: image 50 mm, actual size 0.5 mm', 'k', 'start') + txt(340, 134, 'M = 50 ÷ 0.5 = ×100', 'm', 'start') + txt(340, 166, 'Cover the one you want to find.', 'k', 'start'),
+    'A formula triangle with image size on top and magnification and actual size below')},
+
+  'B3.3': {title: 'Active transport', caption: 'Active transport moves particles across a membrane from a lower to a higher concentration, against the concentration gradient. Carrier proteins in the membrane do this using energy from respiration. Root hair cells take up mineral ions this way.', svg: svg(215, (() => {
+    let g = `<g class="b"><rect x="20" y="24" width="600" height="160" rx="14"/></g><g class="mem"><line x1="320" y1="24" x2="320" y2="184"/></g><g class="c"><rect x="302" y="80" width="36" height="52" rx="12"/></g>`;
+    for (let k = 0; k < 5; k++) g += dot(60 + (k * 53) % 220, 50 + (k * 41) % 120, 6);
+    for (let k = 0; k < 20; k++) g += dot(360 + (k * 47) % 240, 44 + (k * 31) % 130, 6);
+    return g + txt(170, 16, 'lower concentration', 'h') + txt(470, 16, 'higher concentration', 'h') + arr(230, 106, 420, 106, 'l big') + txt(320, 72, 'carrier protein', 'k') + txt(320, 206, 'uses energy from respiration', 'k');
+  })(), 'Particles carried through a membrane protein from low to high concentration')},
+
+  'B7.3': {title: 'Digestive enzymes (Extended)', caption: 'Chemical digestion breaks large insoluble molecules into small soluble ones that can be absorbed. Amylase breaks starch into simple reducing sugars; proteases break proteins into amino acids; lipase breaks fats and oils into fatty acids and glycerol.', svg: svg(190,
+    txt(85, 18, 'enzyme', 'k') + txt(255, 18, 'breaks down', 'k') + txt(495, 18, 'into', 'k')
+    + [['Amylase', 'starch', 'simple reducing sugars'], ['Protease', 'protein', 'amino acids'], ['Lipase', 'fats and oils', 'fatty acids and glycerol']]
+      .map(([e, s, p], i) => { const y = 30 + i * 54; return box(20, y, 130, 42, e, 'a') + box(180, y, 150, 42, s, 'b') + arr(332, y + 21, 366, y + 21) + box(370, y, 250, 42, p, 'hl'); }).join(''),
+    'Amylase, protease and lipase with the molecules they break down and the products')},
+
+  'B18.1': {title: 'Energy flow', caption: 'The Sun is the main source of energy for living things. Producers trap light energy and store it as chemical energy. It passes along food chains to consumers and decomposers, and at every stage some is transferred to the environment, mostly as heat.', svg: svg(200,
+    `<circle class="sun" cx="62" cy="82" r="40"/>` + txt(62, 87, 'Sun', 'h') + arr(104, 82, 146, 82) + txt(125, 70, 'light', 's')
+    + box(150, 58, 130, 48, 'Producers', 'a') + arr(282, 82, 326, 82) + txt(304, 70, 'food', 's') + box(330, 58, 130, 48, 'Consumers', 'a') + arr(462, 82, 496, 82) + txt(479, 70, 'dead', 's') + box(500, 58, 120, 48, 'Decomposers', 'a')
+    + [215, 395, 560].map(x => arr(x, 108, x, 146, 'l')).join('') + `<g class="c"><rect x="150" y="150" width="470" height="32" rx="10"/></g>` + txt(385, 171, 'energy transferred to the environment as heat', 'k'),
+    'Energy from the Sun to producers, consumers and decomposers, with heat lost at every stage')},
+
+  'C1.2': {title: 'Gases diffuse at different rates (Extended)', caption: 'Ammonia and hydrogen chloride diffuse along the tube and react where they meet, forming a white ring of ammonium chloride. The ring forms nearer the hydrochloric acid end because ammonia has a lower relative molecular mass (17) than hydrogen chloride (36.5), so it diffuses faster.', svg: svg(200,
+    `<g class="b"><rect x="60" y="80" width="520" height="40" rx="8"/></g><g class="c"><rect x="60" y="80" width="26" height="40" rx="6"/><rect x="554" y="80" width="26" height="40" rx="6"/></g><rect class="nh4" x="364" y="81" width="14" height="38"/>`
+    + arr(90, 62, 350, 62) + txt(220, 52, 'ammonia, NH₃ (Mr 17): faster', 'k') + arr(550, 62, 392, 62) + txt(471, 52, 'HCl (Mr 36.5): slower', 'k')
+    + txt(73, 140, 'ammonia', 's') + txt(567, 140, 'hydrochloric acid', 's') + txt(371, 148, 'white ring forms here', 'k') + txt(320, 186, 'Lower Mr means faster diffusion.', 'h'),
+    'A tube with ammonia at one end and hydrochloric acid at the other and a white ring nearer the acid end')},
+
+  'C2.7': {title: 'Metallic bonding (Extended)', caption: 'A metal is a giant lattice of positive ions in a “sea” of delocalised electrons. The attraction between the ions and the electrons is the metallic bond. The electrons can move, so metals conduct electricity; the layers of ions can slide, so metals are malleable and ductile.', svg: svg(200, (() => {
+    let g = '';
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) { const x = 60 + i * 72, y = 42 + j * 58; g += `<circle class="cat" cx="${x}" cy="${y}" r="21"/>` + txt(x, y + 6, '+', 'h'); if (i < 5) g += dot(x + 36 + (j % 2 ? 6 : -6), y + (i % 2 ? 22 : -18), 4.5, 'e'); }
+    return g + txt(470, 60, 'positive metal ions', 'k', 'start') + txt(470, 102, 'sea of delocalised', 'k', 'start') + txt(470, 120, 'electrons (blue)', 'k', 'start') + txt(470, 162, 'electrons move:', 'k', 'start') + txt(470, 180, 'metals conduct', 'k', 'start');
+  })(), 'Rows of positive ions with delocalised electrons between them')},
+
+  'C8.2': {title: 'The alkali metals', caption: 'Lithium, sodium and potassium are soft metals that react with water to form an alkaline hydroxide and hydrogen. Down Group I the melting point decreases, the density increases and the reactivity with water increases.', svg: svg(200,
+    [[90, 'Li', 'lithium'], [240, 'Na', 'sodium'], [390, 'K', 'potassium']].map(([x, s, n]) => `<rect x="${x - 38}" y="20" width="76" height="76" rx="16" fill="#d8dee3" stroke="#9aa6b0"/>` + txt(x, 66, s, 'big') + txt(x, 124, n, 'h')).join('')
+    + txt(240, 160, 'metal + water → metal hydroxide + hydrogen', 'k')
+    + arr(480, 24, 480, 170, 'l big') + txt(496, 50, 'down the group:', 'k', 'start') + txt(496, 78, 'melting point', 'k', 'start') + txt(496, 94, 'decreases', 'h', 'start') + txt(496, 122, 'density increases', 'h', 'start') + txt(496, 150, 'reactivity', 'h', 'start') + txt(496, 168, 'increases', 'h', 'start'),
+    'Lithium, sodium and potassium with the trends down Group I')},
+
+  'C9.3': {title: 'Why alloys are harder (Extended)', caption: 'In a pure metal the ions are all the same size, so the layers slide over each other easily. In an alloy, atoms of a different size disrupt the layers so they cannot slide as easily: the alloy is harder and stronger.', svg: svg(215, (() => {
+    let g = '';
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 7; i++) g += `<circle class="an" cx="${48 + i * 36}" cy="${40 + j * 34}" r="16"/>`;
+    const big = [[1, 1], [4, 2], [2, 3], [5, 0]];
+    for (let j = 0; j < 4; j++) for (let i = 0; i < 7; i++) { const b = big.some(([a, c]) => a === i && c === j); g += `<circle class="${b ? 'sp1' : 'an'}" cx="${368 + i * 36}" cy="${40 + j * 34}" r="${b ? 22 : 16}"/>`; }
+    return g + arr(40, 168, 290, 168, 'l big') + txt(160, 192, 'Pure metal: layers slide easily', 'h') + txt(480, 192, 'Alloy: layers cannot slide easily', 'h');
+  })(), 'A regular lattice of identical atoms beside an alloy lattice with larger atoms mixed in')},
+
+  'C9.5': {title: 'What iron needs to rust', caption: 'Iron rusts only when both oxygen (from the air) and water are present. Barrier methods such as painting, greasing and coating with plastic stop rusting by keeping out oxygen and water.', svg: svg(215, (() => {
+    const tube = x => `<g class="b"><path d="M${x - 28} 20 V130 a28 28 0 0 0 56 0 V20"/></g>`;
+    const water = x => `<path class="water" d="M${x - 26} 88 V130 a26 26 0 0 0 52 0 V88 Z"/>`;
+    let g = tube(120) + water(120) + `<line class="nail rust" x1="120" y1="36" x2="120" y2="140"/>`;
+    g += tube(320) + water(320) + `<rect class="oil" x="294" y="80" width="52" height="10"/><line class="nail" x1="320" y1="36" x2="320" y2="140"/>`;
+    g += tube(520) + `<rect class="bung" x="490" y="12" width="60" height="16" rx="4"/>` + [[506, 148], [520, 152], [534, 147], [512, 138], [528, 139]].map(([a, b]) => dot(a, b, 6, 'sol')).join('') + `<line class="nail" x1="520" y1="30" x2="520" y2="116"/>`;
+    return g + txt(120, 185, 'air and water', 'h') + txt(120, 205, 'rusts', 'k') + txt(320, 185, 'water, no air', 'h') + txt(320, 205, 'boiled water, oil layer: no rust', 's')
+      + txt(520, 185, 'air, no water', 'h') + txt(520, 205, 'drying agent: no rust', 's');
+  })(), 'Three test tubes: a nail in air and water rusts, a nail in water with no air and a nail in dry air do not')},
+
+  'C10.1': {title: 'Treating drinking water', caption: 'Domestic water is treated by sedimentation and filtration to remove solids, by carbon to remove tastes and odours, and by chlorination to kill microbes (pathogens).', svg: svg(150,
+    [['Sedimentation', 'solids settle'], ['Filtration', 'removes solids'], ['Carbon', 'removes tastes, odours'], ['Chlorination', 'kills microbes']].map(([a, b], i) => box(8 + i * 157, 30, 140, 64, a, i === 3 ? 'hl' : 'a', b)).join('')
+    + [0, 1, 2].map(i => arr(148 + i * 157, 62, 163 + i * 157, 62)).join('') + txt(320, 130, 'river or reservoir water  →  clean water to homes', 'k'),
+    'Four steps of water treatment: sedimentation, filtration, carbon and chlorination')},
+
+  'C11.7': {title: 'Making poly(ethene)', caption: 'Polymers are large molecules made from many small monomers. In addition polymerisation the C=C double bond in each ethene molecule opens up and the monomers join into one long chain: poly(ethene).', svg: svg(180, (() => {
+    let g = [[50, 50], [130, 80], [70, 115], [170, 40], [190, 110]].map(([x, y]) => dot(x, y, 12, 'sp3') + dot(x + 22, y, 12, 'sp3') + `<g class="l"><line x1="${x + 6}" y1="${y - 4}" x2="${x + 16}" y2="${y - 4}"/><line x1="${x + 6}" y1="${y + 4}" x2="${x + 16}" y2="${y + 4}"/></g>`).join('');
+    g += arr(240, 80, 300, 80, 'l big');
+    g += `<g class="l"><line x1="320" y1="80" x2="620" y2="80"/></g>` + [...Array(12).keys()].map(k => dot(326 + k * 26, 80, 11, 'sp3')).join('');
+    return g + txt(120, 160, 'many ethene monomers', 'h') + txt(470, 160, 'one long chain: poly(ethene)', 'h') + txt(470, 120, 'the C=C bond opens up', 'k');
+  })(), 'Separate ethene molecules joining into one long poly(ethene) chain')},
+
+  'P1.3': {title: 'Mass and weight', caption: 'Mass is the amount of matter in an object, in kg; it is the same everywhere. Weight is the gravitational force on it, in N: W = m × g. Near the Earth’s surface g ≈ 9.8 N/kg; on the Moon g is much smaller, so the same mass weighs less.', svg: svg(210,
+    `<g class="b"><rect x="20" y="10" width="290" height="160" rx="14"/><rect x="330" y="10" width="290" height="160" rx="14"/></g>`
+    + box(115, 40, 100, 44, 'm = 60 kg', 'a') + arr(165, 86, 165, 160, 'l big') + txt(178, 132, 'W = 588 N', 'h', 'start')
+    + box(425, 40, 100, 44, 'm = 60 kg', 'a') + arr(475, 86, 475, 108, 'l big') + txt(488, 102, 'W = 96 N', 'h', 'start')
+    + txt(165, 194, 'On Earth: g = 9.8 N/kg', 'k') + txt(475, 194, 'On the Moon: g = 1.6 N/kg', 'k'),
+    'The same 60 kg mass weighs 588 N on Earth and 96 N on the Moon')},
+
+  'P4.4': {title: 'How a fuse and earth wire keep you safe', caption: 'The fuse is in the live wire. If a fault connects the live wire to the metal case, a large current flows through the earth wire to the ground; the fuse melts and cuts off the supply, so the case does not stay live. Choose a fuse rating just above the normal current.', svg: svg(205,
+    `<g class="b"><rect x="20" y="30" width="100" height="140" rx="12"/><rect x="420" y="30" width="200" height="140" rx="12"/></g>` + txt(70, 104, 'plug', 'h') + txt(520, 56, 'metal case', 'h')
+    + `<line x1="120" y1="72" x2="470" y2="72" stroke="#8a5a2b" stroke-width="4"/><line x1="120" y1="108" x2="470" y2="108" stroke="#4a6fd1" stroke-width="4"/><line x1="120" y1="144" x2="420" y2="144" stroke="#4f9a4f" stroke-width="4" stroke-dasharray="10 6"/>`
+    + `<g class="c"><rect x="210" y="62" width="56" height="20" rx="5"/></g>` + txt(238, 54, 'fuse', 'k') + dot(420, 144, 6) + box(470, 80, 120, 40, 'heater', 'hl')
+    + txt(130, 66, 'live', 'k', 'start') + txt(130, 102, 'neutral', 'k', 'start') + txt(130, 138, 'earth', 'k', 'start')
+    + txt(320, 196, 'Fault: live touches the case → big current to earth → fuse melts.', 'k'),
+    'A plug wired to an appliance with the fuse in the live wire and the earth wire on the metal case')},
 };
 
 export function diagramFor(subId) {
