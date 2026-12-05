@@ -30,7 +30,7 @@ const ecbizMarking = (() => {
   }
 
   const status = document.querySelector('#marking-status');
-  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=model-answer-1', document.currentScript.src);
+  const trainedMarkerURL = new URL('economics-written-marker.mjs?v=instant-examiner-1', document.currentScript.src);
   const calculationURL = new URL('calculation-marker.mjs?v=1', document.currentScript.src);
   const sourceItemsURL = new URL('source-item-marker.mjs?v=1', document.currentScript.src);
   const workerURL = new URL('local-marker-worker.js', document.currentScript.src);
@@ -51,7 +51,7 @@ const ecbizMarking = (() => {
     }
   }
 
-  async function evaluate(question, answer, image, report) {
+  async function evaluate(question, answer, image, report, useInstant = false) {
     if (!image && question?.sourceItems) {
       const { markSourceItems } = await import(sourceItemsURL);
       const result = markSourceItems(question, answer);
@@ -61,6 +61,14 @@ const ecbizMarking = (() => {
       const { markCalculation } = await import(calculationURL);
       const result = markCalculation(question, answer);
       if (result) return result;
+    }
+    if (useInstant) {
+      if (!image) {
+        const marker = await import(trainedMarkerURL);
+        const instant = marker.markInstant(question, answer);
+        if (instant) return instant;
+      }
+      throw new Error(window.EconPractice.unavailableInstant);
     }
     if (!image) {
       const progress = message => {
@@ -188,11 +196,12 @@ const ecbizMarking = (() => {
       const checked = gradeListedItems(question, listedGrade.modelResponse);
       return Promise.resolve({...listedGrade, modelResponseVerified:checked?.score === question.marks});
     }
-    const key = JSON.stringify([id, response, image]);
+    const useInstant = window.EconPractice?.usesInstantExaminer(question.marks) === true;
+    const key = JSON.stringify([id, response, image, useInstant]);
     if (!pending.has(key)) {
       report?.('Waiting for the on-device marker…');
       const request = enqueue(async () => {
-        const result = await evaluate(question, response, image, report);
+        const result = await evaluate(question, response, image, report, useInstant);
         if (!image) return result;
         try {
           return await withTextMarker(marker => marker.review(question, '', result, message => report?.(message)));
@@ -290,7 +299,8 @@ const ecbizMarking = (() => {
     const scoreBar = Number.isInteger(result.score) && Number.isInteger(marks) && marks > 0 && result.score >= 0 && result.score <= marks
       ? '<progress class="review-score-bar" value="' + result.score + '" max="' + marks + '" aria-hidden="true"></progress>' : '';
     return '<div class="review-summary" data-feedback-layout="tidy"><div class="review-heading"><h3>Feedback</h3>' +
-      (result.provisional ? '<span class="review-status">Provisional AI mark</span>' : '') +
+      (result.instant ? '<span class="review-status">Instant Examiner · provisional</span>' :
+        result.provisional ? '<span class="review-status">Provisional AI mark</span>' : '') +
       (result.band && result.band !== 'point-based' ? '<span class="review-status">Band ' + escapeHtml(result.band) + '</span>' : '') +
       '</div><div class="review-score"><div class="review-score-line"><strong>' + escapeHtml(result.score) +
       '<span> / ' + escapeHtml(marks) + '</span></strong><span>marks</span></div>' + scoreBar + '</div></div>' +
