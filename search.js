@@ -6,6 +6,7 @@
   if (!grid) return;
   const filters = document.querySelector('.filters');
   const search = document.querySelector('#search');
+  const areaSelect = document.querySelector('#area');
   const chipsBox = document.querySelector('#group-chips');
   const count = document.querySelector('#count');
   const empty = document.querySelector('#empty');
@@ -90,6 +91,7 @@
     for (const [value, label] of [...AREAS, ...extraAreas]) {
       const amount = value ? cards.filter(card => card.group === value).length : total;
       if (!amount) continue;
+      if (value) areaSelect?.add(new Option(label, value));
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'chip';
@@ -107,6 +109,10 @@
       chips.push(chip);
     }
   }
+  areaSelect?.addEventListener('change', () => {
+    area = areaSelect.value;
+    update();
+  });
 
   function update() {
     const query = fold(search ? search.value : '');
@@ -117,6 +123,7 @@
       if (show) visible++;
     }
     chips.forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.area === area)));
+    if (areaSelect) areaSelect.value = area;
     grid.dataset.area = area;
     if (count) {
       count.textContent = visible === total ? `${total} subjects`

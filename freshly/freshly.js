@@ -506,17 +506,21 @@
 
   function mount() {
     if (document.getElementById('freshly-root')) return;
+    const slot = document.querySelector('[data-freshly-slot]');
     host = document.createElement('div');
     host.id = 'freshly-root';
-    // inline (CSSOM) styles so page CSS cannot move or hide the host; the panel itself lives in a shadow root
-    Object.assign(host.style, { position: 'fixed', left: '0', top: '0', width: '0', height: '0', zIndex: '95', visibility: 'hidden', margin: '0', padding: '0', border: '0' });
+    host.style.visibility = 'hidden';
+    // The default launcher follows the viewport. A page can provide a preferred place in its own header.
+    if (!slot) Object.assign(host.style, { position: 'fixed', left: '0', top: '0', width: '0', height: '0', zIndex: '95', margin: '0', padding: '0', border: '0' });
     shadow = host.attachShadow({ mode: 'open' });
     const css = h('link', { rel: 'stylesheet', href: new URL('freshly.css?v=' + VERSION, BASE).href });
     css.addEventListener('load', () => { host.style.visibility = 'visible'; place(); });
     shadow.append(css);
 
-    launcher = h('button', { type: 'button', class: 'fy-launch', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'fy-panel', title: 'Ask Freshly, the Fresh helper', onclick: () => toggle() },
-      svg(MASCOT, 'fy-mascot'), h('span', { class: 'fy-launch-label', text: 'Ask Freshly' }));
+    const mascot = svg(MASCOT, 'fy-mascot');
+    mascot.setAttribute('part', 'mascot');
+    launcher = h('button', { type: 'button', class: 'fy-launch', part: 'launcher', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'fy-panel', title: 'Ask Freshly, the Fresh helper', onclick: () => toggle() },
+      mascot, h('span', { class: 'fy-launch-label', part: 'launcher-label', text: 'Ask Freshly' }));
     launcher.setAttribute('aria-label', 'Ask Freshly, the Fresh helper');
 
     sub = h('span', { class: 'fy-sub', text: 'Your Fresh helper' });
@@ -534,7 +538,7 @@
     const form = h('form', { class: 'fy-form', onsubmit: e => { e.preventDefault(); ask(input.value); } },
       input, h('button', { type: 'submit', class: 'fy-send', 'aria-label': 'Send', title: 'Send' }, svg(ICON.send)));
     const foot = h('p', { class: 'fy-note', text: 'Freshly runs on this device. Your chat stays in this browser.' });
-    panel = h('section', { class: 'fy-panel', id: 'fy-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'fy-title', hidden: true }, head, aiCard, log, chips, form, foot);
+    panel = h('section', { class: 'fy-panel', part: 'panel', id: 'fy-panel', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'fy-title', hidden: true }, head, aiCard, log, chips, form, foot);
     shadow.append(launcher, panel);
 
     // keys typed in Freshly belong to Freshly: page shortcuts ("/" for search, Ctrl+K) must not fire
@@ -544,6 +548,11 @@
       const a = e.target.closest && e.target.closest('a[data-fy-link]');
       if (a && innerWidth < 640) setTimeout(() => toggle(false), 0);
     });
+    if (slot) {
+      slot.append(host);
+      addEventListener('hashchange', () => { if (!panel.hidden) { updateSub(); renderStarters(); } });
+      return;
+    }
     document.body.append(host);
     place();
     addEventListener('resize', place, { passive: true });
@@ -579,6 +588,7 @@
   }
   function place() {
     if (!host || !launcher) return;
+    if (host.parentElement?.hasAttribute('data-freshly-slot')) return;
     const vw = document.documentElement.clientWidth || innerWidth, vh = innerHeight;
     const gap = vw < 640 ? 12 : 16;
     let lift = 0, shift = 0;

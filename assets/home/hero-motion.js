@@ -1,0 +1,92 @@
+(() => {
+  const art = document.querySelector('[data-hero-art]');
+  const lane = art?.querySelector('.hero-lane');
+  const cube = art?.querySelector('.hero-roll');
+  const heroCopy = document.querySelector('.hero-inner');
+  const header = document.querySelector('.site-header');
+  const ground = art?.querySelector('.hero-ground');
+  const copy = [...document.querySelectorAll('.hero h1, .hero-lede, .finder, .browse-link')];
+  if (!art || !lane || !cube || !header || !ground || !CSS.supports('transform-style', 'preserve-3d')) return;
+
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const compact = matchMedia('(max-width: 760px)');
+  const yaw = 20 * Math.PI / 180;
+  const projectedSide = Math.cos(yaw);
+  const projectedDepth = Math.sin(yaw);
+  let frame = 0;
+  let needsMeasure = true;
+  let steps = 0;
+  let travel = 0;
+  let progress = null;
+
+  function measure() {
+    art.classList.toggle('is-rolling', motion.matches);
+    if (!motion.matches) {
+      steps = travel = 0;
+      return;
+    }
+    const size = parseFloat(getComputedStyle(cube).width);
+    const available = lane.clientWidth - 40;
+    steps = Math.max(1, Math.floor((available - size * (projectedSide + projectedDepth)) / (size * projectedSide)));
+    // On wide screens the lane overlaps unused hero space and stays below the header.
+    const rect = art.getBoundingClientRect();
+    const end = compact.matches ? rect.top : rect.bottom - lane.getBoundingClientRect().height;
+    const visibleScroll = Math.max(1, end + scrollY - header.getBoundingClientRect().height);
+    travel = Math.max(1, Math.floor(Math.min(steps * 90, visibleScroll)));
+  }
+
+  function paint() {
+    frame = 0;
+    if (needsMeasure) {
+      needsMeasure = false;
+      measure();
+    }
+    const line = ground.getBoundingClientRect();
+    const headerBottom = header.getBoundingClientRect().bottom;
+    let mask = 0;
+    for (const element of copy) {
+      const rect = element.getBoundingClientRect();
+      if (line.top >= Math.max(rect.top, headerBottom) - 4 && line.top <= rect.bottom + 4 && rect.bottom > headerBottom) {
+        mask = Math.max(mask, rect.right + 16 - line.left);
+      }
+    }
+    const maskValue = `${Math.max(0, Math.ceil(mask))}px`;
+    if (art.style.getPropertyValue('--ground-mask') !== maskValue) art.style.setProperty('--ground-mask', maskValue);
+    if (!motion.matches || !travel) return;
+
+    progress = Math.min(1, Math.max(0, scrollY / travel));
+    // Ease the desktop departure so it stays to the right while the copy scrolls past.
+    const turns = (compact.matches ? progress : Math.pow(progress, 2.35)) * steps;
+    const turn = Math.min(steps - 1, Math.floor(turns));
+    const angle = Math.min(1, turns - turn) * Math.PI / 2;
+    const x = turn + (1 - Math.cos(angle) + Math.sin(angle)) / 2;
+    const rise = (Math.cos(angle) + Math.sin(angle) - 1) / 2;
+    art.style.setProperty('--roll-x', x);
+    art.style.setProperty('--roll-y', rise);
+    art.style.setProperty('--roll-angle', `${-((turn * 90) + angle * 180 / Math.PI)}deg`);
+  }
+
+  function schedule() {
+    if (frame) return;
+    if (!needsMeasure && (!motion.matches || (progress === 1 && scrollY >= travel) || (progress === 0 && scrollY <= 0))) return;
+    frame = requestAnimationFrame(paint);
+  }
+
+  function scheduleMeasure() {
+    needsMeasure = true;
+    schedule();
+  }
+
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', scheduleMeasure, { passive: true });
+  addEventListener('pageshow', scheduleMeasure);
+  motion.addEventListener?.('change', scheduleMeasure);
+  compact.addEventListener?.('change', scheduleMeasure);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(scheduleMeasure);
+    observer.observe(header);
+    if (heroCopy) observer.observe(heroCopy);
+  }
+  document.fonts?.ready.then(scheduleMeasure);
+  scheduleMeasure();
+})();

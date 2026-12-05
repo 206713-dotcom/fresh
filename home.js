@@ -1,17 +1,4 @@
-// Homepage motion: the ray is drawn once in CSS. The two demonstrations below
-// run only while their sections are visible and stop for reduced motion.
-document.body.classList.add('fx');
-(() => {
-  const header = document.querySelector('.fresh-home .site-header');
-  const update = () => header?.classList.toggle('is-top', scrollY < 8);
-  update();
-  addEventListener('scroll', update, { passive: true });
-  const beyond = document.querySelector('.fresh-home .beyond');
-  if (!beyond) return;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => beyond.classList.toggle('is-away', !entry.isIntersecting)).observe(beyond);
-  } else beyond.classList.remove('is-away');
-})();
+// The two demonstrations below draw only when visible.
 
 // ---------------------------------------------------------------------------
 // 10. Since 1958 feature band
@@ -21,7 +8,7 @@ document.body.classList.add('fx');
 // ---------------------------------------------------------------------------
 (() => {
   const band = document.querySelector('.s58');
-  if (!band) return;
+  if (!band || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(pointer: fine)');
   const DPR = () => Math.min(window.devicePixelRatio || 1, 2);
@@ -31,6 +18,7 @@ document.body.classList.add('fx');
   // ---------------------------------------------------------------- stars
   const sky = band.querySelector('.s58-sky');
   const sg = sky.getContext('2d');
+  if (!sg) return;
   let stars = [], skyGrad = null;
   const sizeSky = () => {
     const r = band.getBoundingClientRect(), d = 1;           // the starfield is soft anyway: one canvas pixel per CSS pixel
@@ -85,8 +73,10 @@ document.body.classList.add('fx');
   const globe = band.querySelector('.s58-globe');
   const fx = band.querySelector('.s58-fx');
   const fg = fx.getContext('2d');
-  const gl = globe.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
-  let prog = null, U = {}, texMoon = null, texEarth = null, texCloud = null, ready = 0;
+  if (!fg) return;
+  const textures = new Set();
+  let gl = null, prog = null, buf = null, U = {};
+  let texMoon = null, texEarth = null, texCloud = null, ready = 0, attempted = false;
 
   const VERT = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
   const FRAG = `
@@ -144,14 +134,31 @@ void main(){
     const s = gl.createShader(type);
     gl.shaderSource(s, src);
     gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+      const log = gl.getShaderInfoLog(s);
+      gl.deleteShader(s);
+      throw new Error(log);
+    }
     return s;
+  };
+  const release = () => {
+    if (gl && !gl.isContextLost()) {
+      if (prog) gl.deleteProgram(prog);
+      if (buf) gl.deleteBuffer(buf);
+      textures.forEach(t => gl.deleteTexture(t));
+    }
+    textures.clear();
+    gl = prog = buf = null;
+    ready = 0;
+    art.classList.remove('has-gl');
   };
   const texture = (src, onload) => {
     const t = gl.createTexture();
+    textures.add(t);
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([40, 40, 40, 255]));
     const upload = (img, flip) => {
+      if (!textures.has(t)) return;
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, flip);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
@@ -164,30 +171,38 @@ void main(){
       const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
       if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
       onload && onload(t);
-      if (!visible) frame(performance.now(), true);
+      if (visible && !playing && !document.hidden) frame(performance.now(), true);
     };
     // The JPEG is unpacked in the background (createImageBitmap) so scrolling never stalls on it.
     const plain = () => { const img = new Image(); img.decoding = 'async'; img.onload = () => upload(img, true); img.src = src; };
     if (typeof createImageBitmap === 'function') {
-      fetch(src).then(r => r.blob()).then(b => createImageBitmap(b, { imageOrientation: 'flipY' })).then(bmp => upload(bmp, false)).catch(plain);
+      fetch(src).then(r => r.blob()).then(b => createImageBitmap(b, { imageOrientation: 'flipY' })).then(bmp => {
+        try { upload(bmp, false); } finally { bmp.close(); }
+      }).catch(plain);
     } else plain();
     return t;
   };
   const setupGL = () => {
-    if (!gl || prog) return !!prog;
+    if (attempted) return;
+    attempted = true;
+    gl = globe.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+    if (!gl) return;
     try {
       prog = gl.createProgram();
-      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+      for (const [type, source] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
+        const shader = compile(type, source);
+        gl.attachShader(prog, shader);
+        gl.deleteShader(shader);
+      }
       gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
     } catch (e) {
       console.warn('Since 1958 globe:', e);
-      prog = null;
-      return false;
+      release();
+      return;
     }
     gl.useProgram(prog);
-    const buf = gl.createBuffer();
+    buf = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, 'p');
@@ -201,8 +216,6 @@ void main(){
     texMoon = texture(TEX + 'moon.jpg', () => { ready |= 1; });
     texEarth = texture(TEX + 'earth_day.jpg', () => { ready |= 2; });
     texCloud = texture(TEX + 'earth_clouds.jpg');
-    art.classList.add('has-gl');
-    return true;
   };
   const sizeArt = () => {
     const r = art.getBoundingClientRect(), d = Math.min(DPR(), 1.25);
@@ -293,50 +306,42 @@ void main(){
     track.append(i);
     return i;
   });
-  let shownEvent = -1;
+  let shownEvent = -2, shownYear = 0;
   const setClock = f => {
     band.style.setProperty('--s58-t', f.toFixed(4));
     const year = 1958 + f * SPAN;
-    yearEl.textContent = Math.min(Math.floor(year), Math.floor(NOW));
-    let k = 0;
-    EVENTS.forEach(([y], i) => { const on = y <= year; dots[i].classList.toggle('is-on', on); if (on) k = i; });
+    const date = Math.min(Math.floor(year), Math.floor(NOW));
+    if (date !== shownYear) yearEl.textContent = shownYear = date;
+    let k = -1;
+    EVENTS.forEach(([y], i) => { if (y <= year) k = i; });
     if (k !== shownEvent) {
       shownEvent = k;
-      eventEl.classList.add('is-swap');
-      setTimeout(() => { eventEl.textContent = EVENTS[k][1]; eventEl.classList.remove('is-swap'); }, 180);
+      dots.forEach((dot, i) => dot.classList.toggle('is-on', i <= k));
+      eventEl.textContent = k < 0 ? '' : `${Math.floor(EVENTS[k][0])} · ${EVENTS[k][1]}`;
     }
   };
   const CLOCK_RUN = 11, CLOCK_HOLD = 3.5;
 
-  // ---------------------------------------------------------------- stats count up
-  const counts = [...band.querySelectorAll('[data-s58-count]')];
-  let countStart = 0;
-
   // ---------------------------------------------------------------- loop
+  const toggle = band.querySelector('[data-s58-play]');
+  let playing = false, hasPlayed = false, elapsed = 0;
   let raf = 0, t0 = 0, px = 0, py = 0, tpx = 0, tpy = 0;
-  // The band draws at about 30 frames a second, and holds its last picture while the page is being
-  // scrolled, so scrolling past it stays smooth.
-  let lastDraw = 0, scrollingUntil = 0;
+  // Hold the current picture while scrolling, then draw at the display's frame rate.
+  let scrollingUntil = 0;
   addEventListener('scroll', () => { scrollingUntil = performance.now() + 180; }, { passive: true });
   function frame(now, once) {
-    if (!once) raf = visible && !document.hidden && !reduce.matches ? requestAnimationFrame(frame) : 0;
-    if (!once && (now - lastDraw < 31 || now < scrollingUntil)) return;
-    lastDraw = now;
-    if (!t0) t0 = now;
-    const t = reduce.matches ? 40 : (now - t0) / 1000;
+    if (!visible || document.hidden) { raf = 0; return; }
+    if (!once) raf = playing ? requestAnimationFrame(frame) : 0;
+    if (!once && now < scrollingUntil) return;
+    if (playing && !t0) t0 = now;
+    const t = hasPlayed ? elapsed + (t0 ? (now - t0) / 1000 : 0) : 40;
     px += (tpx - px) * 0.06;
     py += (tpy - py) * 0.06;
     drawSky(t, px, py);
     // clock
     const cyc = t % (CLOCK_RUN + CLOCK_HOLD);
-    const f = reduce.matches ? 1 : Math.min(1, cyc / CLOCK_RUN);
+    const f = hasPlayed ? Math.min(1, cyc / CLOCK_RUN) : 1;
     setClock(f * f * (3 - 2 * f) * 0.2 + f * 0.8);
-    // counters
-    if (countStart) {
-      const k = Math.min(1, (now - countStart) / 1400);
-      counts.forEach(b => { b.textContent = Math.round(+b.dataset.s58Count * (1 - Math.pow(1 - k, 3))); });
-      if (k >= 1) countStart = 0;
-    }
     if (!prog || !ready) return;
     const W = globe.width, H = globe.height;
     gl.clearColor(0, 0, 0, 0);
@@ -347,55 +352,84 @@ void main(){
     if (ready & 2) drawBody(1, texEarth, ex, ey, eR, 2.3 + t * 0.05, 0.25, t);
     if (ready & 1) drawBody(0, texMoon, mx, my, mR, -0.4 + t * 0.03, 0.12, t);
     drawProbe(t, mx, my, mR);
+    art.classList.add('has-gl');
   }
-  const start = () => { if (!raf && visible && !document.hidden && !reduce.matches) raf = requestAnimationFrame(frame); };
+  const start = () => { if (!raf && visible && !document.hidden && playing) raf = requestAnimationFrame(frame); };
 
-  const resize = () => { sizeSky(); sizeArt(); frame(performance.now(), true); };
-  addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 120); });
-
-  // Two watchers: one gets the maps loading a little before the band scrolls in, the other
-  // stops every moving thing (canvas frames and CSS animations) the moment it leaves the screen.
-  band.classList.add('is-away');
-  const io = 'IntersectionObserver' in window ? new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !prog) { setupGL(); resize(); }
-  }, { rootMargin: '300px 0px' }) : null;
-  const io2 = io ? new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    band.classList.toggle('is-away', !visible);
-    if (visible) {
-      if (!band.classList.contains('is-in')) {
-        band.classList.add('is-in');
-        if (!reduce.matches) countStart = performance.now();
-      }
-      start();
-    }
-  }) : null;
-  if (io) { io.observe(band); io2.observe(band); }
-  else { visible = true; band.classList.remove('is-away'); setupGL(); resize(); band.classList.add('is-in'); start(); }
-  document.addEventListener('visibilitychange', start);
-  if (reduce.addEventListener) reduce.addEventListener('change', () => {
-    if (reduce.matches) { cancelAnimationFrame(raf); raf = 0; countStart = 0; counts.forEach(b => { b.textContent = b.dataset.s58Count; }); }
-    frame(performance.now(), true);
+  const resize = () => {
+    if (!visible) return;
+    sizeSky();
+    sizeArt();
+    if (!playing) frame(performance.now(), true);
+  };
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (t0) elapsed += (performance.now() - t0) / 1000;
+    t0 = 0;
+  };
+  const activate = () => {
+    if (!visible || document.hidden) return;
+    setupGL();
+    resize();
     start();
+  };
+  const controller = new AbortController();
+  const { signal } = controller;
+  function setPlaying(next) {
+    playing = next;
+    if (playing) {
+      hasPlayed = true;
+      start();
+    } else stop();
+    toggle.textContent = playing ? 'Pause preview' : hasPlayed ? 'Resume preview' : 'Play preview';
+    toggle.setAttribute('aria-label', toggle.textContent + ' of space history');
+  }
+  toggle.hidden = false;
+  setPlaying(false);
+  toggle.addEventListener('click', () => setPlaying(!playing), { signal });
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) activate();
+    else stop();
   });
+  observer.observe(band);
+  const ro = new ResizeObserver(resize);
+  ro.observe(band);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else if (!playing && visible) frame(performance.now(), true);
+    else start();
+  }, { signal });
+  reduce.addEventListener('change', () => {
+    if (reduce.matches && playing) setPlaying(false);
+  }, { signal });
+  globe.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    release();
+  }, { signal });
+  globe.addEventListener('webglcontextrestored', () => {
+    attempted = false;
+    activate();
+  }, { signal });
+  addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    stop();
+    release();
+    observer.disconnect();
+    ro.disconnect();
+    controller.abort();
+  }, { signal });
 
-  // pointer parallax over the whole band, and a small tilt on the button
-  const launch = band.querySelector('[data-s58-launch]');
+  // Pointer parallax over the whole band.
   band.addEventListener('pointermove', e => {
-    if (!fine.matches || reduce.matches) return;
+    if (!playing || !fine.matches || reduce.matches) return;
     const r = band.getBoundingClientRect();
     tpx = ((e.clientX - r.left) / r.width - 0.5) * 2;
     tpy = ((e.clientY - r.top) / r.height - 0.5) * 2;
     band.style.setProperty('--s58-px', tpx.toFixed(3));
     band.style.setProperty('--s58-py', tpy.toFixed(3));
-  });
-  launch.addEventListener('pointermove', e => {
-    if (!fine.matches || reduce.matches) return;
-    const r = launch.getBoundingClientRect();
-    launch.style.setProperty('--s58-bx', (((e.clientX - r.left) / r.width - 0.5) * 10).toFixed(2));
-    launch.style.setProperty('--s58-by', (-((e.clientY - r.top) / r.height - 0.5) * 14).toFixed(2));
-  });
-  launch.addEventListener('pointerleave', () => { launch.style.setProperty('--s58-bx', 0); launch.style.setProperty('--s58-by', 0); });
+  }, { signal, passive: true });
 
   // ---------------------------------------------------------------- the warp
   let warp = null;
@@ -460,11 +494,13 @@ void main(){
 // ---------------------------------------------------------------------------
 (() => {
   const canvas = document.querySelector('[data-bb-canvas]');
-  if (!canvas || !canvas.getContext) return;
+  if (!canvas || !('IntersectionObserver' in window) || !('ResizeObserver' in window)) return;
   const g = canvas.getContext('2d');
+  if (!g) return;
   const stepEl = document.querySelector('[data-bb-step]');
   const readEl = document.querySelector('[data-bb-read]');
   const valEl = document.querySelector('[data-bb-val]');
+  const toggle = document.querySelector('[data-bb-play]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const f = x => 1.35 + 0.75 * Math.sin(1.15 * x - 0.4) + 0.16 * x;
@@ -601,19 +637,60 @@ void main(){
     else label('Step 2: the integral', 'exact area = ∫ f(x) dx from a to b', exact.toFixed(3));
   }
 
-  let start = 0, raf = 0, visible = false;
+  let start = 0, elapsed = 0, raf = 0, visible = false, playing = false, hasPlayed = false;
   function frame(now) {
+    raf = 0;
+    if (!visible || document.hidden || !playing) return;
     if (!start) start = now;
-    draw(((now - start) / 1000) % LOOP);
-    raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    draw((elapsed + (now - start) / 1000) % LOOP);
+    go();
   }
-  function go() { if (visible && !document.hidden && !raf && !still.matches) raf = requestAnimationFrame(frame); }
-  function showStill() { draw(LOOP - 1.2); }
+  function go() { if (visible && !document.hidden && !raf && playing) raf = requestAnimationFrame(frame); }
+  function stop() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (start) elapsed = (elapsed + (performance.now() - start) / 1000) % LOOP;
+    start = 0;
+  }
+  function refresh() {
+    if (!visible || document.hidden) return;
+    size();
+    if (!playing) draw(hasPlayed ? elapsed : LOOP - 1.2);
+    else go();
+  }
 
-  size();
-  showStill();
-  new ResizeObserver(() => { size(); if (!raf) showStill(); }).observe(canvas);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { start = 0; go(); } }, { threshold: 0.15 }).observe(canvas);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && visible) go(); });
-  still.addEventListener?.('change', () => { if (still.matches) { cancelAnimationFrame(raf); raf = 0; showStill(); } else go(); });
+  const controller = new AbortController();
+  const { signal } = controller;
+  function setPlaying(next) {
+    playing = next;
+    if (playing) {
+      hasPlayed = true;
+      go();
+    } else stop();
+    toggle.textContent = playing ? 'Pause preview' : hasPlayed ? 'Resume preview' : 'Play preview';
+    toggle.setAttribute('aria-label', toggle.textContent + ' of Calculus 1');
+  }
+  toggle.hidden = false;
+  setPlaying(false);
+  toggle.addEventListener('click', () => setPlaying(!playing), { signal });
+  const resize = new ResizeObserver(refresh);
+  resize.observe(canvas);
+  const intersection = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) refresh();
+    else stop();
+  }, { threshold: 0.12 });
+  intersection.observe(canvas);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stop();
+    else refresh();
+  }, { signal });
+  still.addEventListener('change', () => { if (still.matches && playing) setPlaying(false); }, { signal });
+  addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    stop();
+    intersection.disconnect();
+    resize.disconnect();
+    controller.abort();
+  }, { signal });
 })();

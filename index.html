@@ -1,41 +1,48 @@
 <!doctype html>
 <html lang="en">
 <head>
-<link rel="stylesheet" href="gis-points.css?v=5">
-<script src="gis-points.js?v=9"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Revision notes, practice questions and interactive study sites for IGCSE subjects, plus Python and the Digital SAT.">
-<meta name="theme-color" content="#12291f">
+<meta name="theme-color" content="#0d211b">
 <title>IGCSE study hub | Fresh</title>
+<link rel="preload" href="assets/home/fonts/bodoni-moda-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/fonts/bodoni-moda-latin-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/home/fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="gis-points.css?v=5">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css?v=15">
+<link rel="stylesheet" href="home.css?v=28">
 <link rel="icon" href="fresh.svg" type="image/svg+xml">
-<script defer src="search.js?v=3"></script>
-<script defer src="home.js?v=11"></script>
+<script id="freshly-boot" src="freshly/freshly.js?v=10" defer></script>
+<script src="gis-points.js?v=9" defer></script>
+<script defer src="search.js?v=4"></script>
+<script defer src="home.js?v=14"></script>
+<script defer src="assets/home/hero-motion.js?v=3"></script>
 </head>
 <body class="fresh-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="wrap topbar" aria-label="Main navigation">
-    <a class="brand" href="index.html"><img src="fresh.svg" width="36" height="36" alt=""> Fresh</a>
-    <a href="index.html#subjects">Subjects</a>
+    <a class="brand" href="index.html" aria-label="Fresh homepage"><img src="fresh.svg" width="36" height="36" alt=""><span>Fresh</span></a>
+    <a href="#subjects">Subjects</a>
     <a class="nav-beyond" href="beyond/">Beyond</a>
     <a class="nav-science" href="subjects/science.html">Science hub</a>
     <a href="contacts.html">About<span class="nav-long">&nbsp;us &amp; contacts</span></a>
+    <div data-freshly-slot></div>
   </nav>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero-inner">
     <div class="hero-copy">
-      <h1 id="hero-title">IGCSE revision,<br><em>made interactive.</em></h1>
+      <h1 id="hero-title">IGCSE revision<br><em>in focus.</em></h1>
       <p class="hero-lede">Notes, practice questions and interactive tools for <span data-count="igcse">13</span> IGCSE subjects, plus <span data-count="extras">Python and the Digital SAT</span>.</p>
       <form class="finder" role="search" action="#subjects" data-finder>
         <label class="finder-label" for="finder-input">Find your subject</label>
         <div class="finder-field">
           <svg class="finder-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <input id="finder-input" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Biology, 0478, flashcards…" aria-describedby="finder-hint">
+          <input id="finder-input" type="search" name="q" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Biology, 0478…" aria-describedby="finder-hint">
           <button class="finder-go" type="submit">Find</button>
         </div>
         <p class="finder-hint" id="finder-hint">Search by subject, syllabus code or feature.</p>
@@ -43,154 +50,145 @@
       </form>
       <a class="browse-link" href="#subjects">Browse subjects <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg class="lens-scene" viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="book-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#81998b" stroke-opacity=".25" stroke-width="1"/></pattern>
-          <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f1df"/><stop offset="1" stop-color="#d6e1d1"/></linearGradient>
-          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".68"/><stop offset=".45" stop-color="#c7e5dc" stop-opacity=".22"/><stop offset="1" stop-color="#6d9d90" stop-opacity=".42"/></linearGradient>
-          <filter id="lens-shadow" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
-          <marker id="ray-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#526b46"/></marker>
-        </defs>
-        <rect x="25" y="28" width="590" height="404" rx="18" fill="#091d17" opacity=".26" transform="translate(9 12)"/>
-        <rect x="25" y="28" width="590" height="404" rx="18" fill="url(#paper)"/>
-        <rect x="25" y="28" width="590" height="404" rx="18" fill="url(#book-grid)"/>
-        <path d="M25 230H615" stroke="#688071" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="6 7"/>
-        <path d="M326 76C256 158 256 318 326 400C396 318 396 158 326 76Z" fill="#355d4c" opacity=".2" filter="url(#lens-shadow)" transform="translate(8 8)"/>
-        <path d="M320 68C250 150 250 310 320 392C390 310 390 150 320 68Z" fill="url(#glass)" stroke="#8aafa2" stroke-width="3"/>
-        <path d="M311 92C273 158 269 291 311 364" fill="none" stroke="#fff" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
-        <path d="M333 96C367 170 367 288 333 362" fill="none" stroke="#719c8d" stroke-opacity=".45" stroke-width="2"/>
-        <g class="lens-rays" fill="none" stroke="#526b46" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ray-arrow)">
-          <path pathLength="1" d="M62 170H273L366 179L520 230"/>
-          <path pathLength="1" d="M62 230H520"/>
-          <path pathLength="1" d="M62 290H273L366 281L520 230"/>
-        </g>
-        <circle cx="520" cy="230" r="5" fill="#526b46"/>
-        <path d="M527 240l32 31" fill="none" stroke="#d78e62" stroke-width="2.5" stroke-linecap="round"/>
-        <text x="552" y="291" fill="#9e603b" font-family="system-ui, sans-serif" font-size="17" font-weight="700">focus</text>
+  </div>
+  <div class="hero-art" data-hero-art aria-hidden="true">
+    <div class="hero-lane">
+      <div class="hero-ground"></div>
+      <div class="hero-world">
+        <div class="hero-roll">
+          <div class="hero-cube">
+            <span class="hero-face hero-face-front"></span>
+            <span class="hero-face hero-face-back"></span>
+            <span class="hero-face hero-face-right"></span>
+            <span class="hero-face hero-face-left"></span>
+            <span class="hero-face hero-face-top"></span>
+            <span class="hero-face hero-face-bottom"></span>
+          </div>
+        </div>
+      </div>
+      <svg class="hero-cube-fallback" viewBox="0 0 120 120" focusable="false">
+        <path fill="#ed865f" d="M18 24 40 14h64L82 24z"/>
+        <path fill="#a9472e" d="M82 24 104 14v72L82 96z"/>
+        <path fill="#df623e" d="M18 24h64v72H18z"/>
+        <path fill="none" stroke="#f3efdc" stroke-width="1" d="M49 24v22q0 14 14 14h19"/>
       </svg>
     </div>
   </div>
 </section>
 <section class="directory" id="subjects" aria-labelledby="directory-title">
-  <div class="wrap">
-  <div class="section-top">
-    <div>
-      <h2 id="directory-title">What are you studying?</h2>
-      <p class="section-lede">Each subject opens its own study site with lessons, practice and tools. Your progress stays on this device.</p>
+  <div class="wrap subject-index">
+    <div class="index-tools">
+      <h2 id="directory-title">Subjects</h2>
+      <div class="filters" hidden>
+        <label class="dir-search" for="search">
+          <span>Search subjects</span>
+          <input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Biology or 0610">
+        </label>
+        <label class="area-select" for="area">
+          <span>Subject area</span>
+          <select id="area"><option value="">All areas</option></select>
+        </label>
+        <div class="filter-chips" id="group-chips" role="group" aria-label="Filter by subject area"></div>
+      </div>
     </div>
-    <span class="count" id="count" aria-live="polite">15 subjects</span>
-  </div>
-  <div class="filters" hidden>
-    <label class="dir-search"><span class="dir-search-label">Search subjects</span><input type="search" id="search" autocomplete="off" spellcheck="false" placeholder="Try biology or 0610"></label>
-    <div class="filter-chips" id="group-chips" role="group" aria-label="Filter by subject area"></div>
-  </div>
-  <div class="empty" id="empty" hidden>
-    <p><strong>No subjects match <span id="empty-query"></span>.</strong> Try a subject name such as biology, a syllabus code such as 0610, or a feature such as flashcards.</p>
-    <button type="button" class="empty-reset" id="empty-reset">Show all subjects</button>
-  </div>
-  <div class="directory-points">
-    <div><strong>Keep track of your progress</strong><p>See the GIS Points you earn while you study.</p></div>
-    <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden><span aria-hidden="true">✦</span> <strong data-gisp-count>0</strong> GIS Points <span aria-hidden="true">↗</span></button>
-    <a href="points.html">How to earn points <span aria-hidden="true">→</span></a>
-  </div>
-  <ul class="grid"><li class="card technology" data-group="technology" data-aliases="maths|igcse maths|mathquest|competition maths|vertex maths|olympiad" data-search="Choose IGCSE revision or competition maths practice. Explore maths → Worked lessons Level tests Contest maths">
-  <a href="subjects/mathematics.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="mathematics" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Mathematics</h3><span class="code">0580</span></div><p class="card-reason">Worked examples</p></div>
-  </a>
-</li>
-<li class="card humanities" data-group="languages" data-search="Read closely and write with purpose. Open English Studio → Timed writing Reading Lab Mistake notebook">
-  <a href="subjects/english-language.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="first-language-english" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>First Language English</h3><span class="code">0500</span></div><p class="card-reason">Timed writing</p></div>
-  </a>
-</li>
-<li class="card humanities" data-group="languages" data-search="Explore how writers shape meaning in poetry, prose and drama. Start revising → Worked examples Quizzes Exam guides">
-  <a href="english-study-desk/index.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="literature-in-english" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Literature in English</h3><span class="code">0475</span></div><p class="card-reason">Close reading practice</p></div>
-  </a>
-</li>
-<li class="card science" data-group="science" data-aliases="fresh biology|biology workspace|practicals|flashcards" data-search="Study cells, genetics and ecology with lessons, flashcards and interactive practicals. Open Fresh Biology → Lessons Flashcards Biology Lab">
-  <a href="subjects/biology/index.html#enter">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="biology" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Biology</h3><span class="code">0610</span></div><p class="card-reason">Virtual practicals</p></div>
-  </a>
-</li>
-<li class="card science" data-group="science" data-search="Connect particles, reactions and chemical calculations. Start revising → KS3 to A Level Periodic table Lab bench">
-  <a href="subjects/chemistry.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="chemistry" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Chemistry</h3><span class="code">0620</span></div><p class="card-reason">Interactive particle models</p></div>
-  </a>
-</li>
-<li class="card science" data-group="science" data-search="Explain motion, energy and electricity with worked examples. Start revising → Topics Practicals Tests">
-  <a href="subjects/physics.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="physics" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Physics</h3><span class="code">0625</span></div><p class="card-reason">Worked examples</p></div>
-  </a>
-</li>
-<li class="card technology" data-group="technology" data-aliases="cs|computing|igcse computer science|0478|algorithms|pseudocode|binary|logic gates" data-search="Study every 0478 topic with detailed notes, worked examples, exam questions and interactive tools. Open IGCSE Computer Science → Topic notes Exam questions Interactive tools">
-  <a href="subjects/igcse-cs/">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="computer-science" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Computer Science</h3><span class="code">0478</span></div><p class="card-reason">Exam questions</p></div>
-  </a>
-</li>
-<li class="card technology" data-group="technology" data-aliases="python|pyquest|coding|programming|code lab" data-search="Learn to code with PyQuest lessons, challenges and a browser-based Code Lab. Open PyQuest → Lessons Challenges Code Lab">
-  <a href="subjects/python.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="python" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Python</h3></div><p class="card-reason">Browser-based Code Lab</p></div>
-  </a>
-</li>
-<li class="card technology" data-group="technology" data-aliases="dt|design and technology|rm revise|blueprint|resistant materials" data-search="Blueprint: syllabus-order lessons, answers marked on your device and a virtual workshop. 2027 Resistant Materials and 2028–30 Materials. Open Blueprint → Lessons Mock exams Workshop">
-  <a href="subjects/design-and-technology/index.html#enter">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="design-and-technology" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Design &amp; Technology</h3><span class="code">0445</span></div><p class="card-reason">Virtual workshop</p></div>
-  </a>
-</li>
-<li class="card humanities" data-group="humanities" data-search="Understand landscapes, populations and human activity. Start revising → Revision notes Quick practice">
-  <a href="subjects/geography.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="geography" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Geography</h3><span class="code">0460</span></div><p class="card-reason">Map skills practice</p></div>
-  </a>
-</li>
-<li class="card humanities" data-group="humanities" data-search="Build arguments about the past and evaluate historical evidence. Start revising → Exhibitions Quizzes Mock papers">
-  <a href="subjects/history.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="history" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>History</h3><span class="code">0470</span></div><p class="card-reason">Historical evidence</p></div>
-  </a>
-</li>
-<li class="card humanities" data-group="humanities" data-aliases="sociology|0495|9699|a level sociology|as sociology|ks3 sociology|key studies" data-search="Explore family, education, crime, media and inequality, from KS3 to A Level, with key studies, live models and films. Open Fresh Sociology → Key studies Live models Films">
-  <a href="subjects/sociology.html">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="sociology" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Sociology</h3><span class="code">0495</span></div><p class="card-reason">Key studies</p></div>
-  </a>
-</li>
-<li class="card business" data-group="business" data-aliases="economics|0455|econs|supply and demand|ecbiz economics" data-search="Lessons, diagrams, live models and films, with exam practice marked by local AI. Open EcBiz Economics → Live models Mock exams AI marking">
-  <a href="subjects/economics/index.html#enter">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="economics" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Economics</h3><span class="code">0455</span></div><p class="card-reason">Live models</p></div>
-  </a>
-</li>
-<li class="card business" data-group="business" data-aliases="business|business studies|0264|0450|ecbiz business" data-search="Lessons, one-page sheets, live models and videos, with exam practice marked by local AI. Open EcBiz Business → Case studies Past papers AI marking">
-  <a href="subjects/business/learn/index.html#enter">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="business" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Business</h3><span class="code">0264</span></div><p class="card-reason">Case studies</p></div>
-  </a>
-</li>
-<li class="card humanities" data-group="test-prep" data-short="the Digital SAT" data-aliases="sat|digital sat|college board|bluebook|test prep|reading and writing|vocabulary" data-search="2,000 checked questions, narrated lessons, adaptive mock exams and games, with the most practice on Reading and Writing. Start SAT prep → Question bank Adaptive mocks Games">
-  <a href="subjects/sat/">
-    <span class="card-media"><img src="assets/home/subject-placeholder.svg" data-image-slot="digital-sat" width="600" height="400" loading="lazy" decoding="async" alt=""></span>
-    <div class="card-copy"><div class="card-title"><h3>Digital SAT</h3></div><p class="card-reason">Adaptive mock exams</p></div>
-  </a>
-</li></ul>
+    <div class="index-results">
+      <div class="index-caption">
+        <span id="count" class="count" aria-live="polite">15 subjects</span>
+        <span aria-hidden="true">Syllabus / course</span>
+      </div>
+      <div class="empty" id="empty" hidden>
+        <p><strong>No subjects match <span id="empty-query"></span>.</strong> Try a subject name, syllabus code or feature.</p>
+        <button type="button" class="empty-reset" id="empty-reset">Show all subjects</button>
+      </div>
+      <ul class="grid">
+        <li class="card technology" data-group="technology" data-aliases="maths|igcse maths|mathquest|competition maths|vertex maths|olympiad" data-search="Choose IGCSE revision or competition maths practice. Explore maths → Worked lessons Level tests Contest maths">
+          <a href="subjects/mathematics.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Mathematics</h3><p class="card-reason">Worked examples</p><span class="code">0580</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card humanities" data-group="languages" data-search="Read closely and write with purpose. Open English Studio → Timed writing Reading Lab Mistake notebook">
+          <a href="subjects/english-language.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>First Language English</h3><p class="card-reason">Timed writing</p><span class="code">0500</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card humanities" data-group="languages" data-search="Explore how writers shape meaning in poetry, prose and drama. Start revising → Worked examples Quizzes Exam guides">
+          <a href="english-study-desk/index.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Literature in English</h3><p class="card-reason">Close reading practice</p><span class="code">0475</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card science" data-group="science" data-aliases="fresh biology|biology workspace|practicals|flashcards" data-search="Study cells, genetics and ecology with lessons, flashcards and interactive practicals. Open Fresh Biology → Lessons Flashcards Biology Lab">
+          <a href="subjects/biology/index.html#enter">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Biology</h3><p class="card-reason">Virtual practicals</p><span class="code">0610</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card science" data-group="science" data-search="Connect particles, reactions and chemical calculations. Start revising → KS3 to A Level Periodic table Lab bench">
+          <a href="subjects/chemistry.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Chemistry</h3><p class="card-reason">Interactive particle models</p><span class="code">0620</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card science" data-group="science" data-search="Explain motion, energy and electricity with worked examples. Start revising → Topics Practicals Tests">
+          <a href="subjects/physics.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Physics</h3><p class="card-reason">Worked examples</p><span class="code">0625</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card technology" data-group="technology" data-aliases="cs|computing|igcse computer science|0478|algorithms|pseudocode|binary|logic gates" data-search="Study every 0478 topic with detailed notes, worked examples, exam questions and interactive tools. Open IGCSE Computer Science → Topic notes Exam questions Interactive tools">
+          <a href="subjects/igcse-cs/">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Computer Science</h3><p class="card-reason">Exam questions</p><span class="code">0478</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card technology" data-group="technology" data-aliases="python|pyquest|coding|programming|code lab" data-search="Learn to code with PyQuest lessons, challenges and a browser-based Code Lab. Open PyQuest → Lessons Challenges Code Lab">
+          <a href="subjects/python.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Python</h3><p class="card-reason">Browser-based Code Lab</p><span class="course-type">Coding</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card technology" data-group="technology" data-aliases="dt|design and technology|rm revise|blueprint|resistant materials" data-search="Blueprint: syllabus-order lessons, answers marked on your device and a virtual workshop. 2027 Resistant Materials and 2028–30 Materials. Open Blueprint → Lessons Mock exams Workshop">
+          <a href="subjects/design-and-technology/index.html#enter">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Design &amp; Technology</h3><p class="card-reason">Virtual workshop</p><span class="code">0445</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card humanities" data-group="humanities" data-search="Understand landscapes, populations and human activity. Start revising → Revision notes Quick practice">
+          <a href="subjects/geography.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Geography</h3><p class="card-reason">Map skills practice</p><span class="code">0460</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card humanities" data-group="humanities" data-search="Build arguments about the past and evaluate historical evidence. Start revising → Exhibitions Quizzes Mock papers">
+          <a href="subjects/history.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>History</h3><p class="card-reason">Historical evidence</p><span class="code">0470</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card humanities" data-group="humanities" data-aliases="sociology|0495|9699|a level sociology|as sociology|ks3 sociology|key studies" data-search="Explore family, education, crime, media and inequality, from KS3 to A Level, with key studies, live models and films. Open Fresh Sociology → Key studies Live models Films">
+          <a href="subjects/sociology.html">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Sociology</h3><p class="card-reason">Key studies</p><span class="code">0495</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card business" data-group="business" data-aliases="economics|0455|econs|supply and demand|ecbiz economics" data-search="Lessons, diagrams, live models and films, with exam practice marked by local AI. Open EcBiz Economics → Live models Mock exams AI marking">
+          <a href="subjects/economics/index.html#enter">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Economics</h3><p class="card-reason">Live models</p><span class="code">0455</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card business" data-group="business" data-aliases="business|business studies|0264|0450|ecbiz business" data-search="Lessons, one-page sheets, live models and videos, with exam practice marked by local AI. Open EcBiz Business → Case studies Past papers AI marking">
+          <a href="subjects/business/learn/index.html#enter">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Business</h3><p class="card-reason">Case studies</p><span class="code">0264</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="card humanities" data-group="test-prep" data-short="the Digital SAT" data-aliases="sat|digital sat|college board|bluebook|test prep|reading and writing|vocabulary" data-search="2,000 checked questions, narrated lessons, adaptive mock exams and games, with the most practice on Reading and Writing. Start SAT prep → Question bank Adaptive mocks Games">
+          <a href="subjects/sat/">
+            <span class="subject-mark" aria-hidden="true"></span><h3>Digital SAT</h3><p class="card-reason">Adaptive mock exams</p><span class="course-type">SAT</span><span class="subject-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="directory-points">
+      <button class="gisp-button home-points" type="button" data-gis-points-trigger hidden><span aria-hidden="true">✦</span> <strong data-gisp-count>0</strong> GIS Points</button>
+      <a href="points.html">How to earn points <span aria-hidden="true">→</span></a>
+    </div>
   </div>
 </section>
-<section class="beyond is-away" id="beyond" aria-labelledby="beyond-title">
+<section class="beyond" id="beyond" aria-labelledby="beyond-title">
   <div class="wrap">
     <div class="beyond-card">
       <div class="beyond-copy">
-        <p class="beyond-kicker"><span aria-hidden="true"></span>After IGCSE · University and Olympiad</p>
+        <p class="beyond-kicker">University &amp; olympiad courses</p>
         <h2 id="beyond-title">Beyond</h2>
         <p class="beyond-lede">University maths and olympiad physics for when you want to go past the syllabus. Long lectures with every proof, worked examples, narrated films and problems marked as you go, at the level of MIT and Caltech first-year courses.</p>
         <ul class="beyond-stats" aria-label="Beyond in numbers">
@@ -206,10 +204,14 @@
         </ul>
         <a class="beyond-go" href="beyond/">Open Beyond <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="beyond-board" aria-hidden="true">
-        <figcaption class="bb-top"><span class="bb-dot"></span><span class="bb-title">Live from Calculus 1</span><span class="bb-step" data-bb-step>The area under a curve</span></figcaption>
-        <canvas class="bb-canvas" data-bb-canvas></canvas>
-        <p class="bb-read"><span data-bb-read>Riemann sum, n = 32</span><b data-bb-val></b></p>
+      <figure class="beyond-board">
+        <figcaption class="bb-top">
+          <span class="bb-title">Calculus 1 preview</span>
+          <span class="bb-step" data-bb-step aria-hidden="true">The area under a curve</span>
+          <button class="preview-toggle" type="button" data-bb-play hidden>Play preview</button>
+        </figcaption>
+        <canvas class="bb-canvas" data-bb-canvas aria-hidden="true"></canvas>
+        <p class="bb-read" aria-hidden="true"><span data-bb-read>Area under the curve</span><b data-bb-val></b></p>
       </figure>
     </div>
   </div>
@@ -218,7 +220,7 @@
   <canvas class="s58-sky" aria-hidden="true"></canvas>
   <div class="s58-inner">
     <div class="s58-copy">
-      <p class="s58-eyebrow"><span class="s58-live" aria-hidden="true"></span> 3D space history</p>
+      <p class="s58-eyebrow">3D space history</p>
       <h2 class="s58-title" id="s58-title"><span class="s58-since">Since</span> <span class="s58-num">1958:</span><span class="s58-beyond">Beyond</span></h2>
       <p class="s58-devs"><span>Made by</span> <b>Team Concinendial</b></p>
       <p class="s58-lede">Every machine NASA left on the Moon, on Mars and in deep space, placed where it really is today. Watch each one land, walk right up to it, write to Voyager&nbsp;1, then leave the Solar System for 2,478 real galaxies.</p>
@@ -227,13 +229,19 @@
         <li><b data-s58-count="11">11</b><span>sites on Mars</span></li>
         <li><b data-s58-count="11">11</b><span>probes in space</span></li>
       </ul>
-      <div class="s58-clock" aria-hidden="true">
-        <div class="s58-readout"><b data-s58-year>1958</b><span data-s58-event>NASA is founded</span></div>
-        <div class="s58-track"><span class="s58-fill"></span><span class="s58-cursor"></span></div>
-        <div class="s58-ends"><span>1958</span><span data-s58-now>Today</span></div>
+      <div class="s58-clock">
+        <div class="s58-readout" aria-hidden="true">
+          <p>Simulation year <b data-s58-year>1958</b></p>
+          <span data-s58-event>1958 · NASA is founded</span>
+        </div>
+        <div class="s58-track" aria-hidden="true"><span class="s58-fill"></span><span class="s58-cursor"></span></div>
+        <div class="s58-ends">
+          <span aria-hidden="true">1958</span>
+          <button class="preview-toggle" type="button" data-s58-play hidden>Play preview</button>
+          <span data-s58-now aria-hidden="true">Today</span>
+        </div>
       </div>
       <a class="s58-launch" href="since-1958/" data-s58-launch>
-        <span class="s58-launch-ring" aria-hidden="true"></span>
         <span class="s58-launch-core">
           <span class="s58-launch-icon" aria-hidden="true">
             <svg viewBox="0 0 32 32" width="30" height="30"><path class="s58-flame" d="M10.6 21.4c-2.6.6-4.4 2.9-4.6 6.6 3.7-.2 6-2 6.6-4.6z"/><path d="M22.9 3.2c-5.7.6-10 4.3-12.4 10.4l-4 .9-2.2 3.3 4.8.5 4.8 4.8.5 4.8 3.3-2.2.9-4c6.1-2.4 9.8-6.7 10.4-12.4.1-1.6-.2-3.7-.6-5.5-1.8-.4-3.9-.7-5.5-.6z" fill="currentColor"/><circle cx="20.4" cy="11.6" r="2.6" class="s58-window"/></svg>
@@ -289,7 +297,6 @@
     </div>
   </div>
   <div class="wrap footer-base">
-    <span>Fresh · Independent IGCSE revision</span>
     <a href="#main">Back to top</a>
   </div>
 </footer>
