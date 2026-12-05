@@ -97,7 +97,7 @@ function shell(body) {
   const due = dueCount(TOPICS);
   return `<div class="layout layout-top">
     <header class="topbar">
-      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>IGCSE Computer Science</strong><small>Cambridge 0478 · 2026–2028</small></span></a>
+      <a class="brand" href="#/"><span><strong>IGCSE Computer Science</strong><small>Cambridge 0478 · 2026–2028</small></span></a>
       <nav class="tb-nav" aria-label="Computer Science">
         ${link('#/', 'Overview', false)}
         ${link('#topics', '<i class="tb-dot p1"></i>Paper 1', cur && cur.paper === 1)}
@@ -165,7 +165,7 @@ function home() {
   const nav = [['#topics', 'Topics'], [href('revise'), 'Revision'], [href('terms'), 'Key terms'], [href('tools'), 'Simulations'], [href('test'), 'Tests'], [href('exam'), 'Exam desk']];
   return `<div class="lp">
   <nav class="lp-nav" aria-label="IGCSE Computer Science">
-    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
+    <a class="brand" href="#/"><span><strong>IGCSE CS</strong><small>Cambridge 2026–2028</small></span></a>
     <div class="lp-pills">${nav.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}</div>
   </nav>
 

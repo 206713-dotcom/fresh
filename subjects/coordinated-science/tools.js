@@ -8,13 +8,16 @@ const fmt = n => {
   return String(+n.toPrecision(4));
 };
 
-export const TOOLS = [
+import {SIMS, mountSim} from './sims.js';
+export const CALCS = [
   {id: 'punnett', strand: 'bio', icon: '🧬', name: 'Punnett square', blurb: 'Cross two parents and see every genotype, the phenotype ratio and the probability.', topic: 'B16'},
   {id: 'moles', strand: 'chem', icon: '⚖️', name: 'Moles and Mr', blurb: 'Work out Mr from a formula, then convert between mass and moles.', topic: 'C3'},
   {id: 'equations', strand: 'phys', icon: '📐', name: 'Physics equations', blurb: 'Pick an equation from the syllabus, enter two values and get the third with working.', topic: 'P1'},
 ];
+export {SIMS};
+export const TOOLS = [...SIMS.map(x => ({...x, sim: true})), ...CALCS];
 // which lessons offer which tool ("Try it yourself" in the lesson)
-export const TRY = {'B16.3': ['punnett'], 'C3.2': ['moles'], 'C3.3': ['moles'], 'P1.2': ['equations'], 'P1.3': ['equations'], 'P1.4': ['equations'], 'P1.5': ['equations'], 'P1.6': ['equations'], 'P1.7': ['equations'], 'P3.1': ['equations'], 'P4.2': ['equations']};
+export const TRY = {'C1.1': ['states'], 'B5.1': ['enzyme'], 'B6.1': ['photo'], 'C6.2': ['rates'], 'P4.3': ['circuit'], 'P5.2': ['halflife'], 'B16.3': ['punnett'], 'C3.2': ['moles'], 'C3.3': ['moles'], 'P1.2': ['equations'], 'P1.3': ['equations'], 'P1.4': ['equations'], 'P1.5': ['equations'], 'P1.6': ['equations'], 'P1.7': ['equations'], 'P3.1': ['waves', 'equations'], 'P4.2': ['equations']};
 
 /* ---------------- Punnett square ---------------- */
 const pun = {a: 'Bb', b: 'Bb', dom: 'brown fur', rec: 'white fur'};
@@ -115,6 +118,7 @@ function equations() {
 const VIEW = {punnett, moles, equations};
 export function mountTool(id, root) {
   const box = root.querySelector('#tool-root');
+  if (box && SIMS.some(x => x.id === id)) { mountSim(id, box); return; }
   if (!box || !VIEW[id]) return;
   const paint = (keep) => {
     const f = keep && document.activeElement && box.contains(document.activeElement) ? document.activeElement : null;

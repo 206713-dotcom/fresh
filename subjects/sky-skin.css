@@ -20,7 +20,7 @@ body.sky {
 }
 /* Computer Science: an emerald sky, screens stay dark like a code editor */
 body.sky.cs-igcse {
-  --sky-1: #0e9f86; --sky-2: #63cdb6; --sky-3: #ccf1e6; --sky-4: #f0fcf8; --sun-glow: rgba(240, 255, 214, .85);
+  --sky-0: #0b7d69; --sky-1: #25b59b; --sky-2: #79d7c4; --sky-3: #c8f0e6; --sky-4: #effbf8; --sun-glow: rgba(240, 255, 226, .85); --glow-2: rgba(125, 236, 255, .22);
   --q-ink: #052a22; --q-ink-2: #2f5a50; --q-ink-3: #5f8379; --q-line: rgba(5, 42, 34, .12);
   --accent: #0a7d68; --accent-2: #075f4f; --tint: #dcf6ee; --amber: #f5b13d;
   --c-ink: var(--q-ink); --c-muted: var(--q-ink-2); --c-paper: var(--sky-4); --c-line: var(--q-line);
@@ -30,7 +30,7 @@ body.sky.cs-igcse {
 }
 /* Coordinated Science: a fresh leaf-green sky; the three strand colours stay as they are */
 body.sky.coordsci {
-  --sky-1: #3aa86a; --sky-2: #8ed2a5; --sky-3: #d3f0dc; --sky-4: #f3fbf5; --sun-glow: rgba(255, 248, 214, .9);
+  --sky-0: #17804a; --sky-1: #3fbc80; --sky-2: #8fdab2; --sky-3: #d1f2df; --sky-4: #f1fbf5; --sun-glow: rgba(255, 246, 214, .9); --glow-2: rgba(200, 245, 120, .2);
   --q-ink: #0c2a1a; --q-ink-2: #3a5a48; --q-ink-3: #688a76; --q-line: rgba(12, 42, 26, .12);
   --accent: #17804a; --accent-2: #0f6338; --tint: #e0f5e7; --amber: #f2b33d;
   --c-editor: #0c2a1a; --c-mint: #a7f3c4; --c-mint-ink: #17804a;
@@ -39,7 +39,8 @@ body.sky.coordsci {
 /* ---------- the sky ---------- */
 body.sky::before { z-index: -2;
   background: radial-gradient(60vmax 60vmax at 88% -14%, var(--sun-glow), transparent 62%),
-              linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 30%, var(--sky-3) 64%, var(--sky-4) 100%); }
+              radial-gradient(48vmax 34vmax at 52% 18%, var(--glow-2, transparent), transparent 70%),
+              linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 28%, var(--sky-3) 60%, var(--sky-4) 100%); }
 body.sky { background-image: none; }
 body.sky ::selection { background: var(--tint); }
 body.sky a { color: var(--accent); }
@@ -195,12 +196,6 @@ html.sci-intro body { overflow: hidden; }
 #sciIntro.lite .si-skip { color: var(--q-ink); border-color: var(--q-line); background: rgba(255, 255, 255, .6); }
 body.coordsci #sciIntro { background: #03120a; }
 
-/* ---------- subject logos (logo.svg in each site) ---------- */
-body.sky .brand-mark { background: none; padding: 0; border-radius: 13px; overflow: hidden; box-shadow: 0 10px 22px -10px rgba(20, 20, 60, .55); }
-body.sky .brand-mark img { display: block; width: 100%; height: 100%; }
-body.sky .lp-nav .brand-mark { width: 52px; height: 52px; border-radius: 15px; }
-#sciIntro .si-logo { display: block; width: clamp(64px, 8vw, 92px); height: auto; margin: 0 auto 18px; border-radius: 22%; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .55); opacity: 0; transform: scale(.85); transition: opacity .35s ease, transform .45s cubic-bezier(.2, .8, .2, 1.2); }
-#sciIntro.final .si-logo { opacity: 1; transform: none; }
 
 /* ---------- revision notes: one sheet of paper, laid out like Quilio's lectures ---------- */
 body.sky .tab-body { --k: var(--s, var(--tc, var(--accent))); }
@@ -333,4 +328,167 @@ body.sky sub.fm { font-size: .72em; line-height: 0; vertical-align: -.25em; }
   body.sky .topbar .tier { padding: 2px; }
   body.sky .topbar .tier button { padding: 5px 10px; font-size: 12px; }
   body.sky .tb-link { padding: 6px 11px; font-size: 13.5px; }
+}
+
+/* ---------- page grid: one centred column, everything lines up ---------- */
+body.sky .layout-top .main { padding-left: clamp(14px, 3vw, 40px); padding-right: clamp(14px, 3vw, 40px); }
+body.sky .layout-top .main > * { max-width: 1280px; margin-left: auto; margin-right: auto; }
+body.sky.cs-igcse .layout-top .main > .topic-head.banner, body.sky .layout-top .main > .topic-head { margin-left: auto; margin-right: auto; margin-bottom: 22px; }
+body.sky .topic-head + .tab-body { padding-top: 0; }
+@media (min-width: 981px) {
+  body.sky .learn { grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+  body.sky .sub-nav { padding: 8px; gap: 2px; }
+  body.sky .sub-nav a { grid-template-columns: 36px minmax(0, 1fr) auto; gap: 8px; padding: 10px 10px; font: 500 14px/1.3 var(--q-display); color: var(--q-ink); }
+  body.sky .sub-nav a span { font: 500 12.5px/1 var(--q-mono); color: var(--q-ink-3); }
+  body.sky .sub-nav a small { font: 500 11px/1 var(--q-display); color: var(--q-ink-3); }
+}
+@media (min-width: 1240px) {
+  body.sky .learn.has-toc { grid-template-columns: 250px minmax(0, 1fr) 220px; gap: 28px; }
+}
+
+/* ---------- notes: drop the old per-section rules and badges for good ---------- */
+body.sky .tab-body[class] .notes .note, body.sky .tab-body[class] .notes .note.is-sup { border-left: 0; padding-left: 0; }
+body.sky .tab-body[class] .notes .note-num, body.sky .tab-body[class] .notes .note:hover .note-num { background: none; color: var(--k); width: auto; height: auto; transform: none; box-shadow: none; }
+body.sky .tab-body[class] .notes > h2 span { color: var(--k); }
+body.sky .tab-body[class] .sub-nav a.on { background: #fff; box-shadow: inset 3px 0 0 var(--k), var(--shadow-sm); }
+body.sky .tab-body[class] .sub-nav a.on span { color: var(--k); }
+body.sky .notes .table-wrap { margin: 16px 0; border: 1px solid var(--q-line); border-radius: 12px; }
+body.sky .notes table { width: 100%; }
+body.sky .notes th { font-weight: 500; }
+
+/* ================= round 3: wider pages, bolder diagrams, simulations ================= */
+/* use the screen: wider column, roomier lesson grid */
+body.sky .layout-top .main { padding-left: clamp(14px, 3vw, 48px); padding-right: clamp(14px, 3vw, 48px); }
+body.sky .layout-top .main > * { max-width: 1500px; }
+@media (min-width: 981px) { body.sky .learn { grid-template-columns: 264px minmax(0, 1fr); gap: 30px; } }
+@media (min-width: 1240px) { body.sky .learn.has-toc { grid-template-columns: 264px minmax(0, 1fr) 248px; gap: 30px; } }
+body.sky .notes { padding: clamp(22px, 3vw, 44px) clamp(18px, 4vw, 60px) clamp(26px, 3vw, 44px); }
+body.sky .toc { position: sticky; top: 84px; }
+
+/* diagrams: a lit stage, bigger drawing, clear title → drawing → caption order */
+body.sky .picture { padding: 0; overflow: hidden; border-radius: 18px; border: 1px solid var(--q-line); background: #fff; box-shadow: 0 1px 2px rgba(5, 42, 34, .04), 0 14px 32px -22px rgba(5, 42, 34, .35); }
+body.sky .picture figcaption { margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--q-line); font: 500 18px/1.3 var(--q-display); color: var(--q-ink); gap: 12px; }
+body.sky .picture figcaption span { padding: 4px 10px; border-radius: 999px; background: var(--k, var(--accent)); color: #fff; font: 500 10.5px/1.4 var(--q-display); letter-spacing: .16em; }
+body.sky .notes .picture figcaption span { background: var(--k); color: #fff; }
+body.sky .picture .dg { padding: clamp(14px, 2.4vw, 26px) clamp(10px, 2.4vw, 28px); max-height: 440px;
+  background: radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--k, var(--accent)) 6%, #fff), #fbfdfc 70%); }
+body.sky .picture > p, body.sky .notes .picture > p { margin: 0; padding: 14px 20px 16px; border-top: 1px solid var(--q-line); background: #fff; font: 15px/1.6 var(--q-body); color: var(--q-ink-2); }
+body.sky .dg { font-family: var(--q-display); }
+body.sky .dg text { fill: var(--q-ink); font-weight: 500; }
+body.sky .dg text.h { font-weight: 600; font-size: 15.5px; }
+body.sky .dg text.s, body.sky .dg text.k { fill: var(--q-ink-3); font-weight: 500; }
+body.sky .dg text.big { font-weight: 600; }
+body.sky .dg .b rect, body.sky .dg .b path { fill: #f7faf8; stroke: rgba(5, 42, 34, .2); }
+body.sky .dg .l line, body.sky .dg .l path, body.sky .dg .axis, body.sky .dg .axis line { stroke: color-mix(in srgb, var(--q-ink) 50%, #fff); }
+body.sky .dg .l polygon { fill: color-mix(in srgb, var(--q-ink) 50%, #fff); }
+@media (min-width: 1240px) { body.sky .dg { max-height: 440px; } }
+
+/* simulation and calculator pages */
+body.sky .tool-group { margin: 18px 0 8px; font: 500 11.5px/1.4 var(--q-display); letter-spacing: .16em; text-transform: uppercase; color: var(--q-ink-2); }
+body.sky .tool { background: rgba(255, 255, 255, .94); border: 1px solid var(--edge); border-radius: 24px; box-shadow: var(--q-shadow); padding: clamp(18px, 2.6vw, 34px); }
+body.sky .tool > h2 { margin: 0 0 4px; font: 400 clamp(26px, 2.6vw, 34px)/1.15 var(--q-display); letter-spacing: -.01em; }
+body.sky .tool > .fine { margin: 0 0 18px; font: 16px/1.55 var(--q-body); color: var(--q-ink-2); max-width: 70ch; }
+.sim2 { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: clamp(16px, 2vw, 26px); align-items: start; }
+.sim2-stage { border-radius: 18px; overflow: hidden; background: #fff; border: 1px solid var(--q-line, rgba(0, 0, 0, .1)); box-shadow: 0 18px 40px -28px rgba(5, 42, 34, .45); }
+.sim2-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 720 / 400; }
+.sim2-side { display: grid; gap: 14px; }
+.sim2-ctrls { display: grid; gap: 14px; padding: 16px 18px; border-radius: 16px; background: color-mix(in srgb, var(--s, var(--accent)) 6%, #fff); border: 1px solid color-mix(in srgb, var(--s, var(--accent)) 18%, transparent); }
+.sim2 .sl { display: grid; gap: 7px; }
+.sim2 .sl > span { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 500 14px/1.2 var(--q-display, inherit); color: var(--q-ink, #0c2a1a); }
+.sim2 .sl b { padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid var(--q-line, rgba(0, 0, 0, .1)); font: 500 12.5px/1.2 var(--q-mono, monospace); color: var(--s, var(--accent)); white-space: nowrap; }
+.sim2 input[type=range] { width: 100%; accent-color: var(--s, var(--accent)); height: 22px; margin: 0; cursor: pointer; }
+.sim2 .seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid var(--q-line, rgba(0, 0, 0, .1)); }
+.sim2 .seg button { flex: 1 1 auto; padding: 7px 12px; border: 0; border-radius: 999px; background: none; font: 500 13px/1.2 var(--q-display, inherit); color: var(--q-ink-2, #3a5a48); cursor: pointer; }
+.sim2 .seg button.on { background: var(--s, var(--accent)); color: #fff; box-shadow: 0 4px 10px -6px var(--s, var(--accent)); }
+.sim2 .seg button:focus-visible { outline: 3px solid var(--amber, #f2b33d); outline-offset: 1px; }
+.sim2-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim2-btns .btn { padding: 9px 16px; font-size: 14px; }
+.sim2-reads { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+.sim2-reads > div { padding: 11px 13px; border-radius: 14px; background: #fff; border: 1px solid var(--q-line, rgba(0, 0, 0, .1)); min-width: 0; }
+.sim2-reads > div:first-child { grid-column: 1 / -1; background: var(--q-ink, #0c2a1a); border-color: transparent; }
+.sim2-reads dt { margin: 0 0 3px; font: 500 10.5px/1.3 var(--q-display, inherit); letter-spacing: .14em; text-transform: uppercase; color: var(--q-ink-3, #688a76); }
+.sim2-reads dd { margin: 0; font: 500 17px/1.25 var(--q-display, inherit); color: var(--q-ink, #0c2a1a); overflow-wrap: anywhere; }
+.sim2-reads > div:first-child dt { color: color-mix(in srgb, var(--s, var(--accent)) 45%, #fff); }
+.sim2-reads > div:first-child dd { font-size: 26px; font-weight: 400; color: #fff; }
+.sim2-note { margin: 0; padding: 14px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--q-line, rgba(0, 0, 0, .1)); font: 15px/1.58 var(--q-body, inherit); color: var(--q-ink-2, #3a5a48); }
+.sim2-note::before { content: "What is happening"; display: block; margin: 0 0 5px; font: 500 10.5px/1.3 var(--q-display, inherit); letter-spacing: .14em; text-transform: uppercase; color: var(--s, var(--accent)); }
+@media (max-width: 1100px) { .sim2 { grid-template-columns: minmax(0, 1fr); } .sim2-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .sim2-note { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .sim2-side { grid-template-columns: minmax(0, 1fr); } }
+
+/* CS simulations: give the existing stages the same lit, framed look */
+body.sky.cs-igcse .tool .sim-bars, body.sky.cs-igcse .tool .gate-stage { border-radius: 18px; box-shadow: 0 18px 40px -28px rgba(5, 42, 34, .55); }
+body.sky .tool h3 { font: 500 17px/1.3 var(--q-display); }
+body.sky .tool .table-wrap { border-radius: 12px; border: 1px solid var(--q-line); background: #fff; }
+
+/* the Level test card is the hero of the Tests page */
+body.sky .ts-level { background: radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--sky-2) 55%, transparent), transparent 60%), linear-gradient(155deg, var(--sky-0, var(--accent-2)), var(--q-ink) 90%); border-color: transparent; color: rgba(255, 255, 255, .82); }
+body.sky .ts-level h2 { color: #fff; font: 300 32px/1.15 var(--q-display); letter-spacing: -.01em; }
+body.sky .ts-level .eyebrow { color: var(--c-mint, #a7f3c4); }
+body.sky .ts-level p { color: rgba(255, 255, 255, .82); }
+body.sky .ts-card h2 { font-family: var(--q-display); font-weight: 400; letter-spacing: -.01em; }
+
+/* ================= round 4: chemistry's format ================= */
+/* wordmark only, like Quilio */
+body.sky .brand-mark { display: none; }
+body.sky .brand strong { font: 400 21px/1.1 var(--q-display); letter-spacing: -.01em; }
+body.sky .lp-nav .brand strong { font-size: 24px; }
+/* topic and page titles sit straight on the sky, as in Quilio's topic pages */
+body.sky .layout-top .main > .topic-head, body.sky.cs-igcse .layout-top .main > .topic-head.banner, body.sky.coordsci .layout-top .main > .topic-head[class*="s-"],
+body.sky .layout-top .main > .page-head, body.sky.coordsci .layout-top .main > .page-head[class*="s-"] {
+  background: none; border: 0; box-shadow: none; border-radius: 0; overflow: visible; padding: 6px 0 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.sky .topic-head::before, body.sky .page-head::before, body.sky .topic-head::after, body.sky .page-head::after { display: none; }
+body.sky .topic-head .crumbs, body.sky .topic-head .crumbs a, body.sky .page-head .crumbs, body.sky .page-head .crumbs a,
+body.sky.coordsci .topic-head[class*="s-"] .crumbs a { color: var(--q-ink-2); font: 500 13px/1.4 var(--q-display); }
+body.sky .topic-head h1, body.sky .page-head h1, body.sky.cs-igcse .topic-head.banner h1 { font: 300 clamp(38px, 5vw, 64px)/1.04 var(--q-display); letter-spacing: -.02em; color: var(--q-ink); }
+body.sky .topic-title p, body.sky .page-head > p { font: 17px/1.55 var(--q-body); color: color-mix(in srgb, var(--q-ink) 78%, transparent); max-width: 66ch; }
+body.sky .topic-head .topic-emoji.big { background: rgba(255, 255, 255, .85); box-shadow: var(--shadow-sm); }
+body.sky .topic-head .ring.small > div { background: rgba(255, 255, 255, .9); }
+body.sky .topic-head .tabs, body.sky.coordsci .topic-head[class*="s-"] .tabs { display: inline-flex; margin: 18px 0 0; padding: 4px; gap: 2px; border-radius: 999px;
+  background: rgba(255, 255, 255, .55); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+body.sky .topic-head .tabs a, body.sky.coordsci .topic-head[class*="s-"] .tabs a { border-radius: 999px; padding: 8px 16px; box-shadow: none; }
+body.sky .topic-head .tabs a.on, body.sky.coordsci .topic-head[class*="s-"] .tabs a.on, body.sky.cs-igcse .topic-head.banner .tabs a.on { background: var(--q-ink); color: #fff; box-shadow: none; }
+@media (max-width: 640px) { body.sky .topic-head .tabs { display: flex; overflow-x: auto; scrollbar-width: none; } body.sky .topic-head .tabs a { flex: none; } }
+
+/* live simulations inside a lesson, like Quilio's live models */
+body.sky .live-sim { margin: 26px 0 0; border: 1px solid var(--q-line); border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 14px 32px -24px rgba(5, 42, 34, .4); }
+body.sky .live-sim > header { display: flex; align-items: center; gap: 12px; padding: 13px 18px; border-bottom: 1px solid var(--q-line); }
+body.sky .live-sim > header strong { font: 500 17px/1.3 var(--q-display); color: var(--q-ink); }
+body.sky .live-sim > header a { margin-left: auto; font: 500 13px/1.2 var(--q-display); color: var(--k, var(--accent)); text-decoration: none; white-space: nowrap; }
+body.sky .live-sim > header a:hover { text-decoration: underline; }
+body.sky .live-dot { display: inline-flex; align-items: center; gap: 6px; font: 500 10.5px/1 var(--q-display); letter-spacing: .14em; text-transform: uppercase; color: #a85d00; }
+body.sky .live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f09a2e; box-shadow: 0 0 0 3px rgba(240, 154, 46, .25); }
+body.sky .live-root { padding: 14px; }
+body.sky .live-sim .sim2 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+body.sky .live-sim .sim2-side { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+body.sky .live-sim .sim2-note { grid-column: 1 / -1; }
+body.sky .live-sim .sim2-stage { box-shadow: none; }
+@media (max-width: 640px) { body.sky .live-sim .sim2-side { grid-template-columns: minmax(0, 1fr); } body.sky .live-sim > header { flex-wrap: wrap; } }
+body.sky .topic-head .topic-emoji.big { display: none; }
+.sim2-ctrls, .sim2-reads, .sim2-note { align-self: start; align-content: start; }
+.sim2-btns { align-items: center; }
+.sim2-btns .btn { flex: none; }
+@media (max-width: 640px) {
+  body.sky .topic-head .tabs, body.sky.coordsci .topic-head[class*="s-"] .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+  body.sky .topic-head .tabs a, body.sky.coordsci .topic-head[class*="s-"] .tabs a { flex: none; padding: 8px 13px; }
+  body.sky .topic-head .tabs::-webkit-scrollbar { display: none; }
+  body.sky .topic-title p { font-size: 16px; }
+}
+/* centred titles: crumbs, title, summary and tabs all on the centre line */
+body.sky .layout-top .main > .topic-head, body.sky .layout-top .main > .page-head { position: relative; text-align: center; padding-top: 14px; }
+body.sky .topic-head .topic-title { display: block; }
+body.sky .topic-head .topic-title > div:not(.ring) { display: flex; flex-direction: column; align-items: center; }
+body.sky .topic-head h1, body.sky .page-head h1 { margin: 4px auto 10px; }
+body.sky .topic-title p, body.sky .page-head > p { margin-left: auto; margin-right: auto; }
+body.sky .topic-head .tabs { margin-left: auto; margin-right: auto; }
+body.sky .topic-head .ring.small { position: absolute; top: 14px; right: 0; }
+body.sky .page-head .chips, body.sky .page-head + .chips { justify-content: center; }
+body.sky .tool-group { text-align: center; }
+body.sky .tool-tabs { justify-content: center; }
+@media (max-width: 640px) { body.sky .topic-head .ring.small { display: none; } body.sky .topic-head .tabs { justify-content: flex-start; } }
+body.sky .picture figcaption span { white-space: nowrap; flex: none; }
+@media (max-width: 640px) {
+  body.sky .picture figcaption { padding: 12px 14px; font-size: 16px; }
+  body.sky .picture > p, body.sky .notes .picture > p { padding: 12px 14px 14px; }
+  body.sky .notes { padding: 18px 14px 22px; border-radius: 18px; }
+  body.sky .tool { padding: 16px 12px; border-radius: 18px; }
 }

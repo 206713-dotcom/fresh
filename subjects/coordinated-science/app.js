@@ -11,6 +11,7 @@ import {testsPage, mountTests} from './tests.js';
 import {SCENES, mountScene, unmountScene} from './scenes.js';
 import {diagramFor} from './diagrams.js';
 import {TOOLS, TRY, mountTool, presetEquation} from './tools.js';
+import {mountSim} from './sims.js';
 import {practicalsPage, practicalFor, PRACTICALS} from './practicals-page.js';
 
 const TOPICS = [...BIO.map(t => ({...t, strand: 'bio'})), ...CHEM.map(t => ({...t, strand: 'chem'})), ...PHYS.map(t => ({...t, strand: 'phys'}))];
@@ -107,14 +108,14 @@ function shell(body) {
   const due = dueCount(TOPICS);
   return `<div class="layout layout-top">
     <header class="topbar">
-      <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
+      <a class="brand" href="#/"><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
       <nav class="tb-nav" aria-label="Coordinated Science">
         ${link('#/', 'Overview', false)}
         ${Object.entries(STRANDS).map(([k, v]) => link('#/' + k, `<i class="tb-dot s-${k}"></i>${v.name}`, cur && cur.strand === k)).join('')}
         ${link(href('revise'), 'Flashcards', route.page === 'revise', due ? `<span class="tb-badge">${due}</span>` : '')}
         ${link(href('terms'), 'Key terms', route.page === 'terms')}
         ${link(href('test'), 'Tests', route.page === 'test')}
-        ${link(href('tools'), 'Calculators', route.page === 'tools')}
+        ${link(href('tools'), 'Simulations', route.page === 'tools')}
         ${link(href('practicals'), 'Practicals', route.page === 'practicals')}
       </nav>
       ${tierSwitch()}
@@ -174,7 +175,7 @@ function home() {
   };
   return `<div class="lp">
   <nav class="lp-nav" aria-label="Coordinated Science">
-    <a class="brand" href="#/"><span class="brand-mark" aria-hidden="true"><img src="logo.svg" alt="" width="44" height="44"></span><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
+    <a class="brand" href="#/"><span><strong>Coordinated Science</strong><small>Cambridge IGCSE · Double Award</small></span></a>
     <div class="lp-pills"><a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a></div>
   </nav>
 
@@ -234,7 +235,7 @@ function home() {
   </section>`).join('')}
 
   <section class="lp-tools">
-    <p class="eyebrow">Try it yourself</p><h2>Practicals, and calculators that show the working.</h2>
+    <p class="eyebrow">Try it yourself</p><h2>Live simulations, practicals, and calculators that show the working.</h2>
     <div class="tool-cards"><a class="tool-card s-test" href="${href('practicals')}"><span class="tool-ico" aria-hidden="true">🧪</span><strong>Practicals and papers</strong><small>${PRACTICALS.length} practicals with method, variables and safety, plus what each exam paper looks like.</small></a>${TOOLS.map(tl => `<a class="tool-card s-${tl.strand}" href="${href('tools', tl.id)}"><span class="tool-ico" aria-hidden="true">${tl.icon}</span><strong>${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></a>`).join('')}</div>
   </section>
 
@@ -250,7 +251,7 @@ function home() {
   </section>
 
   <footer class="lp-foot">
-    <a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a><a href="${href('tools')}">Calculators</a><a href="${href('practicals')}">Practicals</a>
+    <a href="#/bio">Biology</a><a href="#/chem">Chemistry</a><a href="#/phys">Physics</a><a href="${href('revise')}">Flashcards</a><a href="${href('terms')}">Key terms</a><a href="${href('test')}">Tests</a><a href="${href('tools')}">Simulations</a><a href="${href('practicals')}">Practicals</a>
     <a href="${SYLLABUS}" target="_blank" rel="noopener noreferrer">Official syllabus ↗</a><a href="../science.html">Fresh Science</a><a href="../../#subjects">All Fresh subjects</a>
   </footer>
   </div>`;
@@ -290,6 +291,7 @@ function learn(t) {
       ${diagramFor(sub.id)}
       <section class="objectives"><h3>You should be able to…</h3><ul>${ob.map(x => `<li class="${x.sup ? 'is-sup' : ''}"><label><input type="checkbox" data-obj="${esc(x.key)}" ${store.obj[x.key] ? 'checked' : ''}><span>${x.sup ? supTag + ' ' : ''}${inline(x.o)}</span></label></li>`).join('')}</ul>
         <p class="fine">Tick an objective only when you could explain it to a friend without looking.${EXT() && nSup ? ' Points marked S are Supplement (Extended only).' : ''}${!EXT() && nSup ? ` ${nSup} Supplement point${nSup > 1 ? 's are' : ' is'} hidden: switch to Extended to see ${nSup > 1 ? 'them' : 'it'}.` : ''}</p></section>
+      ${(TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)).filter(tl => tl.sim).map(tl => `<section class="live-sim s-${tl.strand}" data-live="${tl.id}"><header><span class="live-dot">Live</span><strong>${esc(tl.name)}</strong><a href="${href('tools', tl.id, sub.id)}">Full screen →</a></header><div class="live-root"></div></section>`).join('')}
       ${sub.notes.filter(n => EXT() || !n.sup).map((n, k) => `<section class="note ${n.sup ? 'is-sup' : ''}"><h3><span class="note-num">${k + 1}</span>${esc(n.h)}${n.sup ? ` ${supTag}` : ''}</h3>${prose(n.body)}${codeBlock(n.code, n.lang)}${table(n.table)}</section>`).join('')}
       ${sub.keyTerms?.length ? `<section class="terms"><h3>Key terms <a class="terms-all" href="${href('terms', 'lecture', sub.id)}">Open in Key terms →</a></h3><dl>${sub.keyTerms.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl></section>` : ''}
       ${(sub.worked || []).filter(w => EXT() || !w.sup).map((w, k) => `<section class="worked" data-worked>
@@ -304,7 +306,7 @@ function learn(t) {
         ${(sub.examTips || []).length ? `<section class="callout callout-tip"><h3>Exam technique</h3><ul>${sub.examTips.map(m => `<li>${inline(m)}</li>`).join('')}</ul></section>` : ''}
       </div>
       ${practicalFor(sub.id).map(p => `<a class="try-tool s-${p.strand}" href="${href('practicals', p.id)}"><span aria-hidden="true">🧪</span><span><strong>Practical: ${esc(p.title)}</strong><small>Method, variables, safety and exam questions.</small></span><b aria-hidden="true">→</b></a>`).join('')}
-      ${(TRY[sub.id] || []).map(id => { const tl = TOOLS.find(x => x.id === id); return `<a class="try-tool s-${tl.strand}" href="${href('tools', id, sub.id)}"><span aria-hidden="true">${tl.icon}</span><span><strong>Try it yourself: ${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></span><b aria-hidden="true">→</b></a>`; }).join('')}
+      ${(TRY[sub.id] || []).map(id => TOOLS.find(x => x.id === id)).filter(tl => !tl.sim).map(tl => { const id = tl.id; return `<a class="try-tool s-${tl.strand}" href="${href('tools', id, sub.id)}"><span aria-hidden="true">${tl.icon}</span><span><strong>Try it yourself: ${esc(tl.name)}</strong><small>${esc(tl.blurb)}</small></span><b aria-hidden="true">→</b></a>`; }).join('')}
       <div class="next-row">
         ${subQs ? `<a class="btn" href="${href('topic', t.id, 'practice', sub.id)}">Practise ${subQs} questions on ${esc(sub.id)}</a>` : ''}
         ${nextSub ? `<a class="btn btn-quiet" href="${href('topic', t.id, 'learn', nextSub.id)}">Next: ${esc(nextSub.id)} ${esc(nextSub.title)} →</a>` : `<a class="btn btn-quiet" href="${href('topic', t.id, 'written')}">Try the written questions →</a>`}
@@ -389,9 +391,9 @@ function cards(t) {
 function toolsPage() {
   const tl = TOOLS.find(x => x.id === route.tool), back = route.from && topicById(route.from.split('.')[0]);
   if (tl.id === 'equations' && route.from) presetEquation(route.from);
-  return `<header class="page-head s-${tl.strand}"><p class="crumbs"><a href="#/">Overview</a> / Calculators</p><h1>Calculators</h1><p>Check your own working. Each one shows every step, so you can copy the method, not just the answer.</p></header>
-  <nav class="chips tool-tabs" aria-label="Calculators">${TOOLS.map(x => `<a href="${href('tools', x.id)}" class="${x.id === tl.id ? 'on' : ''}" ${x.id === tl.id ? 'aria-current="page"' : ''}>${x.icon} ${esc(x.name)}</a>`).join('')}</nav>
-  <section class="tool s-${tl.strand}"><h2>${tl.icon} ${esc(tl.name)}</h2><p class="fine">${esc(tl.blurb)}</p><div id="tool-root"></div></section>
+  return `<header class="page-head s-${tl.strand}"><p class="crumbs"><a href="#/">Overview</a> / Simulations</p><h1>Simulations &amp; calculators</h1><p>Change one thing at a time and watch what happens, then check your working on calculation questions.</p></header>
+  ${[['Simulations', TOOLS.filter(x => x.sim)], ['Calculators', TOOLS.filter(x => !x.sim)]].map(([h, list]) => `<p class="tool-group">${h}</p><nav class="chips tool-tabs" aria-label="${h}">${list.map(x => `<a href="${href('tools', x.id)}" class="${x.id === tl.id ? 'on' : ''}" ${x.id === tl.id ? 'aria-current="page"' : ''}>${x.icon} ${esc(x.name)}</a>`).join('')}</nav>`).join('')}
+  <section class="tool s-${tl.strand}${tl.sim ? ' is-sim' : ''}"><h2>${tl.icon} ${esc(tl.name)}</h2><p class="fine">${esc(tl.blurb)}</p><div id="tool-root"></div></section>
   ${back ? `<p><a class="btn btn-quiet" href="${href('topic', back.id, 'learn', route.from)}">← Back to ${esc(route.from)}</a></p>` : `<p><a class="btn btn-quiet" href="${href('topic', tl.topic)}">Learn the topic: ${esc(topicById(tl.topic).title)} →</a></p>`}`;
 }
 
@@ -405,11 +407,12 @@ function render(focus = false) {
   if (route.page === 'revise') mountRevise(app, TOPICS, () => TOPICS.map(t => [t.id, topicStats(t).mastery]).sort((a, b) => a[1] - b[1]).map(x => x[0]), (n, label, claim) => earn(n, label, claim));
   if (route.page === 'test') mountTests(app, TOPICS, (tid, qi) => { const key = `${tid}:${qi}`; if (!store.mcq[key]) { store.mcq[key] = 1; save(); earn(3, 'IGCSE question correct', 'mcq/' + key); } }, EXT);
   if (route.page === 'tools') mountTool(route.tool, app);
+  app.querySelectorAll('[data-live]').forEach(el => mountSim(el.dataset.live, el.querySelector('.live-root')));
   if (route.page === 'home') mountScene(app.querySelector('.lp-scene'), home.scene); else unmountScene();
   mountFx(app, focus);
   const active = app.querySelector('.tb-link.on');
   if (active && matchMedia('(max-width: 980px)').matches) { const bar = active.parentElement; bar.scrollLeft = active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2; }
-  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Flashcards · ' : route.page === 'test' ? 'Tests · ' : route.page === 'tools' ? 'Calculators · ' : route.page === 'practicals' ? 'Practicals · ' : '') + 'IGCSE Coordinated Science | Fresh';
+  document.title = (route.page === 'topic' ? topicById(route.topic).title + ' · ' : route.page === 'terms' ? 'Key terms · ' : route.page === 'revise' ? 'Flashcards · ' : route.page === 'test' ? 'Tests · ' : route.page === 'tools' ? 'Simulations · ' : route.page === 'practicals' ? 'Practicals · ' : '') + 'IGCSE Coordinated Science | Fresh';
   if (route.page === 'home' && route.anchor && STRANDS[route.anchor]) { const el = document.getElementById(route.anchor); if (el) { el.scrollIntoView({block: 'start'}); return; } }
   if (focus) { window.scrollTo({top: 0}); document.getElementById('main')?.focus({preventScroll: true}); }
 }
