@@ -415,5 +415,6 @@ function myNotes(id) {
     try { const cur = JSON.parse(localStorage.getItem(NOTES_KEY) || '{}') || {}; if (ta.value.trim()) cur[id] = ta.value; else delete cur[id]; localStorage.setItem(NOTES_KEY, JSON.stringify(cur)); status.textContent = 'Saved in this browser.'; }
     catch { status.textContent = 'Your browser is not saving notes right now.'; }
   });
-  return h('section', {class: 'learn-sec'}, h('h2', null, h('label', {for: `notes-${id}`}, 'My notes')), ta, status);
+  return h('section', {class: 'learn-sec tp-mine'}, h('h2', null, h('label', {for: `notes-${id}`}, 'My notes')), ta, status,
+    h('div', {class: 'btn-row no-print'}, h('button', {type: 'button', class: 'btn btn-ghost btn-sm', on: {click: () => print()}}, icon('download', 16), 'Print these notes or save as PDF')));
 }

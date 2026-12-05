@@ -386,3 +386,10 @@
 .mk-name { margin: 2px 0 0; font-size: 1.25rem; }
 .pq-sw { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; } .pq-sw-time { font-weight: 700; min-width: 3.2em; } .pq-sw .btn[aria-pressed='true'] { color: var(--warn-ink); }
 .me-sub { font-size: 1rem; margin: 18px 0 8px; }
+/* Topic notes on paper: just the notes (no tabs, mastery, video nudges or sidebar buttons). */
+@media print {
+  .tp-mastery, .tp-crumbs, .nudges, .tp-side .btn, .tp-lab, .tp-contest, .tp-main > .tabs, .pq-sw { display: none !important; }
+  .tp-layout { display: block; }
+  .tp-head { background: none !important; border: 0; padding: 0; }
+}
+@media print { .tp-mine textarea:placeholder-shown, .tp-mine:has(textarea:placeholder-shown) { display: none; } .tp-mine textarea { border: 0; resize: none; } }
