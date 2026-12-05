@@ -354,6 +354,112 @@ export const DIAGRAMS = {
     + arr(196, 122, 304, 122) + txt(190, 118, 'proton number Z', 'h', 'end') + txt(190, 138, 'number of protons', 'k', 'end')
     + txt(320, 176, 'carbon-14: 6 protons, 14 − 6 = 8 neutrons', 'k'),
     'Carbon-14 written in nuclide notation with the nucleon and proton numbers labelled')},
+  /* ---------------- batch 2 ---------------- */
+  'B1.1': {title: 'Seven characteristics of life', caption: 'All living organisms show movement, respiration, sensitivity, growth, reproduction, excretion and nutrition. The first letters spell MRS GREN, a quick way to remember them.', svg: svg(225, (() => {
+    const L = ['Movement', 'Respiration', 'Sensitivity', 'Growth', 'Reproduction', 'Excretion', 'Nutrition'];
+    const P = L.map((s, k) => { const a = -Math.PI / 2 + k * 2 * Math.PI / 7; return [Math.round(320 + 240 * Math.cos(a)), Math.round(112 + 86 * Math.sin(a)), s]; });
+    return P.map(([x, y]) => `<g class="l"><line x1="320" y1="112" x2="${x}" y2="${y}"/></g>`).join('') + box(245, 90, 150, 44, 'Living things', 'hl') + P.map(([x, y, s]) => box(x - 64, y - 18, 128, 36, s, 'a')).join('');
+  })(), 'Seven boxes around Living things: movement, respiration, sensitivity, growth, reproduction, excretion, nutrition')},
+
+  'B4.1': {title: 'Food tests', caption: 'Starch: iodine solution turns from orange-brown to blue-black. Reducing sugar: heat with Benedict’s solution; blue turns green, yellow, orange or brick-red. Protein: biuret solution turns from blue to purple. Fats and oils: shake with ethanol, then add water; a cloudy white emulsion forms.', svg: svg(230,
+    txt(100, 22, 'Food', 'k') + txt(290, 22, 'Test', 'k') + txt(500, 22, 'Positive result', 'k')
+    + [['Starch', 'iodine solution', '#e8a33d', '#1f2340', 'blue-black'], ['Reducing sugar', 'Benedict’s, then heat', '#3b7dd8', '#b5482a', 'brick-red'], ['Protein', 'biuret solution', '#3b7dd8', '#7b3fa0', 'purple'], ['Fats and oils', 'ethanol, then water', '#eef6fa', '#fbfbf7', 'cloudy white']]
+      .map(([f, t, c1, c2, r], i) => { const y = 34 + i * 48; return box(20, y, 160, 38, f, 'a') + box(190, y, 200, 38, t, 'b') + `<rect x="410" y="${y + 4}" width="36" height="30" rx="8" fill="${c1}" stroke="#c9d3c4"/>` + arr(450, y + 19, 476, y + 19) + `<rect x="480" y="${y + 4}" width="36" height="30" rx="8" fill="${c2}" stroke="#c9d3c4"/>` + txt(526, y + 24, r, 'k', 'start'); }).join(''),
+    'A table of the four food tests with the colour change for a positive result')},
+
+  'B8.1': {title: 'Xylem and phloem', caption: 'In a stem the vascular bundles form a ring near the outside. Xylem, on the inside of each bundle, carries water and mineral ions and helps support the plant; phloem, on the outside, carries sucrose and amino acids.', svg: svg(235, (() => {
+    let g = `<g class="cell"><ellipse cx="170" cy="112" rx="98" ry="98"/></g>`;
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, c = Math.cos(a), s = Math.sin(a); g += `<ellipse class="xyl" cx="${(170 + 52 * c).toFixed(1)}" cy="${(112 + 52 * s).toFixed(1)}" rx="11" ry="11"/><ellipse class="phl" cx="${(170 + 74 * c).toFixed(1)}" cy="${(112 + 74 * s).toFixed(1)}" rx="9" ry="9"/>`; }
+    return g + `<g class="l"><line x1="224" y1="108" x2="300" y2="74"/><line x1="245" y1="118" x2="300" y2="156"/></g>`
+      + box(302, 46, 318, 56, 'Xylem (inside)', 'blue', 'water and mineral ions; support') + box(302, 128, 318, 56, 'Phloem (outside)', 'c', 'sucrose and amino acids')
+      + txt(170, 228, 'stem cross-section', 'k');
+  })(), 'A stem cross-section with a ring of vascular bundles, xylem inside and phloem outside')},
+
+  'B9.4': {title: 'What blood is made of', caption: 'Red blood cells carry oxygen using haemoglobin. White blood cells defend the body: phagocytes engulf pathogens and lymphocytes make antibodies. Platelets help blood clot. Plasma carries dissolved substances such as carbon dioxide, urea, nutrients and hormones.', svg: svg(195,
+    `<ellipse class="rbc" cx="85" cy="68" rx="44" ry="30"/><ellipse class="rbc2" cx="85" cy="68" rx="18" ry="11"/>`
+    + `<circle class="wbc" cx="245" cy="68" r="34"/>` + [[232, 60], [250, 56], [258, 74], [240, 78]].map(([x, y]) => `<circle class="nucl" cx="${x}" cy="${y}" r="9"/>`).join('')
+    + [[390, 55], [418, 70], [400, 88], [428, 48]].map(([x, y]) => `<ellipse class="plt" cx="${x}" cy="${y}" rx="8" ry="5"/>`).join('')
+    + `<rect class="plasma" x="520" y="38" width="90" height="60" rx="10"/>`
+    + [[85, 'Red blood cells', 'carry oxygen', '(haemoglobin)'], [245, 'White blood cells', 'phagocytosis and', 'antibodies'], [405, 'Platelets', 'blood clotting', ''], [565, 'Plasma', 'carries CO₂, urea,', 'nutrients, hormones']]
+      .map(([x, a, b, c]) => txt(x, 130, a, 'h') + txt(x, 152, b, 's') + (c ? txt(x, 168, c, 's') : '')).join(''),
+    'Red blood cells, a white blood cell, platelets and plasma with their jobs')},
+
+  'B10.1': {title: 'How the body keeps pathogens out', caption: 'Skin, hairs in the nose, mucus and stomach acid stop most pathogens getting in. If they do get in, white blood cells destroy them by phagocytosis and by making antibodies.', svg: svg(200,
+    txt(320, 24, 'Barriers stop most pathogens getting in', 'k')
+    + [['Skin', 'physical barrier'], ['Nose hairs', 'trap particles'], ['Mucus', 'traps pathogens'], ['Stomach acid', 'kills pathogens']].map(([a, b], i) => box(15 + i * 155, 36, 140, 56, a, 'a', b)).join('')
+    + arr(320, 96, 320, 126) + txt(332, 116, 'if pathogens get in', 'k', 'start') + box(160, 130, 320, 56, 'White blood cells', 'hl', 'phagocytosis and antibody production'),
+    'Four barriers to pathogens, then white blood cells as the second line of defence')},
+
+  'B16.2': {title: 'Mitosis and meiosis (Extended)', caption: 'Mitosis gives two genetically identical cells with the same chromosome number: it is used for growth, repair, replacing cells and asexual reproduction. Meiosis is reduction division: it halves the chromosome number from diploid to haploid and gives genetically different gametes.', svg: svg(220,
+    `<g class="cell"><ellipse cx="160" cy="44" rx="30" ry="30"/><ellipse cx="105" cy="140" rx="26" ry="26"/><ellipse cx="215" cy="140" rx="26" ry="26"/></g>` + txt(160, 49, 'diploid', 's') + txt(105, 145, 'diploid', 's') + txt(215, 145, 'diploid', 's')
+    + arr(145, 74, 115, 112) + arr(175, 74, 205, 112)
+    + `<g class="cell"><ellipse cx="480" cy="44" rx="30" ry="30"/>${[405, 455, 505, 555].map(x => `<ellipse cx="${x}" cy="140" rx="21" ry="21"/>`).join('')}</g>` + txt(480, 49, 'diploid', 's') + [405, 455, 505, 555].map(x => txt(x, 144, 'n', 'h')).join('')
+    + [405, 455, 505, 555].map(x => arr(480 + (x - 480) * .25, 76, x, 117)).join('')
+    + txt(160, 190, 'Mitosis', 'h') + txt(160, 210, 'two identical cells', 's') + txt(480, 190, 'Meiosis', 'h') + txt(480, 210, 'four haploid gametes, all different', 's'),
+    'Mitosis makes two identical diploid cells; meiosis makes four different haploid gametes')},
+
+  'C2.1': {title: 'Elements, compounds and mixtures', caption: 'An element contains only one type of atom. A compound contains two or more elements chemically bonded in fixed proportions. A mixture contains substances that are not chemically joined, so it can be separated by physical methods.', svg: svg(215, (() => {
+    let g = `<g class="b"><rect x="15" y="15" width="190" height="140" rx="12"/><rect x="225" y="15" width="190" height="140" rx="12"/><rect x="435" y="15" width="190" height="140" rx="12"/></g>`;
+    const spots = [[45, 45], [100, 40], [160, 50], [60, 100], [120, 95], [170, 120], [80, 135]];
+    g += spots.map(([x, y]) => dot(x, y, 11, 'sp1')).join('');
+    g += spots.slice(0, 6).map(([x, y]) => dot(x + 210, y, 11, 'sp1') + dot(x + 228, y, 8, 'sp2')).join('');
+    g += [[45, 45], [160, 50], [120, 95], [80, 135]].map(([x, y]) => dot(x + 420, y, 11, 'sp1')).join('') + [[100, 40], [60, 100], [170, 120]].map(([x, y]) => dot(x + 412, y, 10, 'sp3') + dot(x + 432, y, 10, 'sp3')).join('');
+    return g + txt(110, 182, 'Element', 'h') + txt(110, 202, 'one type of atom', 's') + txt(320, 182, 'Compound', 'h') + txt(320, 202, 'elements chemically joined', 's') + txt(530, 182, 'Mixture', 'h') + txt(530, 202, 'not chemically joined', 's');
+  })(), 'Particle pictures of an element, a compound and a mixture')},
+
+  'C6.3': {title: 'Redox: oxidation and reduction together', caption: 'When hydrogen is passed over heated copper(II) oxide, the copper(II) oxide loses oxygen (it is reduced) and the hydrogen gains oxygen (it is oxidised). Both happen at once, so it is a redox reaction.', svg: svg(190,
+    txt(170, 98, 'CuO', 'big') + txt(222, 98, '+', 'big') + txt(270, 98, 'H₂', 'big') + txt(322, 98, '→', 'big') + txt(375, 98, 'Cu', 'big') + txt(424, 98, '+', 'big') + txt(470, 98, 'H₂O', 'big')
+    + `<g class="l"><path class="open" d="M170 70 V44 H375"/></g>` + arr(375, 44, 375, 70) + txt(272, 34, 'loses oxygen: reduced', 'k')
+    + `<g class="l"><path class="open" d="M270 108 V134 H470"/></g>` + arr(470, 134, 470, 109) + txt(370, 154, 'gains oxygen: oxidised', 'k')
+    + txt(320, 180, 'Extended: oxidation is loss of electrons; reduction is gain of electrons.', 's'),
+    'Copper oxide plus hydrogen gives copper plus water, with copper oxide reduced and hydrogen oxidised')},
+
+  'C8.3': {title: 'The halogens', caption: 'Chlorine is a pale yellow-green gas, bromine a red-brown liquid and iodine a grey-black solid at room temperature. Down Group VII the density increases and the reactivity decreases. All exist as diatomic molecules.', svg: svg(200,
+    [[90, 'Chlorine, Cl₂', 'pale yellow-green gas', '#dbe98f'], [240, 'Bromine, Br₂', 'red-brown liquid', '#8b2a12'], [390, 'Iodine, I₂', 'grey-black solid', '#34343e']]
+      .map(([x, n, s, c]) => `<rect x="${x - 38}" y="20" width="76" height="76" rx="16" fill="${c}" stroke="#c9d3c4"/>` + txt(x, 126, n, 'h') + txt(x, 146, s, 's')).join('')
+    + arr(480, 24, 480, 170, 'l big') + txt(496, 60, 'down the group:', 'k', 'start') + txt(496, 86, 'density increases', 'h', 'start') + txt(496, 110, 'reactivity', 'h', 'start') + txt(496, 128, 'decreases', 'h', 'start'),
+    'Chlorine, bromine and iodine with their colours and states, and the trends down the group')},
+
+  'C10.2': {title: 'Clean air and pollutants', caption: 'Clean, dry air is about 78% nitrogen and 21% oxygen; the rest is noble gases and carbon dioxide. Pollutants from burning fuels, farming and car engines cause global warming, acid rain and health problems.', svg: svg(200,
+    `<g class="a"><rect x="20" y="56" width="468" height="54"/></g><g class="blue"><rect x="488" y="56" width="126" height="54"/></g><g class="c"><rect x="614" y="56" width="8" height="54"/></g>`
+    + txt(254, 89, 'nitrogen 78%', 'h') + txt(551, 89, 'oxygen 21%', 'h') + `<g class="l"><line x1="618" y1="52" x2="612" y2="38"/></g>` + txt(618, 30, 'noble gases and carbon dioxide, about 1%', 'k', 'end')
+    + txt(320, 148, 'Carbon dioxide and methane: global warming.   Carbon monoxide: toxic.', 'k') + txt(320, 172, 'Sulfur dioxide and oxides of nitrogen: acid rain.   Particulates: lung problems.', 'k'),
+    'A bar showing air as 78% nitrogen, 21% oxygen and about 1% other gases, with pollutant effects')},
+
+  'C11.3': {title: 'Fractional distillation of petroleum', caption: 'Heated petroleum enters near the bottom of the column. The column is hotter at the bottom and cooler at the top, so each fraction condenses at a different height. Going up, the molecules have shorter chains and lower boiling points (Extended).', svg: svg(260,
+    `<g class="b"><rect x="250" y="20" width="90" height="222" rx="10"/></g><g class="l">${[62, 104, 146, 188].map(y => `<line x1="250" y1="${y}" x2="340" y2="${y}"/>`).join('')}</g>`
+    + [[42, 'refinery gas', 'heating and cooking'], [84, 'gasoline (petrol)', 'fuel for cars'], [126, 'naphtha', 'chemical feedstock'], [168, 'diesel oil (gas oil)', 'fuel for diesel engines'], [216, 'bitumen', 'making roads']]
+      .map(([y, n, u]) => arr(340, y, 382, y) + txt(390, y - 1, n, 'h', 'start') + txt(390, y + 15, u, 's', 'start')).join('')
+    + arr(130, 228, 248, 228) + txt(130, 218, 'heated petroleum', 'k') + txt(240, 38, 'cooler', 'k', 'end') + txt(240, 200, 'hotter', 'k', 'end')
+    + txt(120, 100, 'Going up:', 'k') + txt(120, 120, 'shorter chains,', 'k') + txt(120, 140, 'lower boiling points', 'k'),
+    'A fractionating column with refinery gas at the top and bitumen at the bottom')},
+
+  'C12.5': {title: 'Tests for gases', caption: 'Hydrogen gives a squeaky pop with a lighted splint. Oxygen relights a glowing splint. Carbon dioxide turns limewater milky. Ammonia turns damp red litmus paper blue. Chlorine bleaches damp litmus paper.', svg: svg(250,
+    [['hydrogen', 'lighted splint', 'squeaky pop'], ['oxygen', 'glowing splint', 'splint relights'], ['carbon dioxide', 'bubble through limewater', 'limewater turns milky'], ['ammonia', 'damp red litmus paper', 'turns blue'], ['chlorine', 'damp litmus paper', 'bleached white']]
+      .map(([g, t, r], i) => { const y = 12 + i * 47; return box(20, y, 150, 38, g, 'a') + txt(184, y + 24, t, 'k', 'start') + arr(362, y + 19, 396, y + 19) + box(400, y, 220, 38, r, 'hl'); }).join(''),
+    'Five gases with their test and positive result')},
+
+  'P1.7': {title: 'Pressure, force and area', caption: 'Pressure = force ÷ area (p = F ÷ A). The same force on a small area gives a high pressure, which is why knives and pins are sharp. Spreading a force over a large area gives a low pressure, as with snowshoes and wide tyres.', svg: svg(215,
+    arr(120, 18, 120, 64, 'l big') + txt(134, 36, 'F', 'h', 'start') + `<g class="a"><rect x="95" y="68" width="50" height="82" rx="4"/></g>`
+    + arr(480, 58, 480, 104, 'l big') + txt(494, 76, 'F', 'h', 'start') + `<g class="a"><rect x="380" y="108" width="200" height="42" rx="4"/></g>`
+    + `<g class="l"><line x1="40" y1="151" x2="600" y2="151"/></g>`
+    + txt(120, 176, 'small area: high pressure', 'h') + txt(120, 196, 'e.g. knife edge, drawing pin', 's') + txt(480, 176, 'large area: low pressure', 'h') + txt(480, 196, 'e.g. snowshoes, tractor tyres', 's')
+    + txt(320, 110, 'p = F ÷ A', 'm'),
+    'The same force on a small area and on a large area')},
+
+  'P3.4': {title: 'Sound waves', caption: 'Sound is made by vibrating objects and needs a medium to travel through. In air, sound is a longitudinal wave of compressions and rarefactions (Extended). Humans hear about 20 Hz to 20 kHz; a larger amplitude is louder and a higher frequency is higher pitched.', svg: svg(205, (() => {
+    let g = `<g class="b"><rect x="22" y="72" width="22" height="46" rx="3"/><path d="M44 82 L70 56 V134 L44 108 Z"/></g>`;
+    g += '<g class="snd">'; for (let k = 0; k < 66; k++) { const x = 92 + k * 8 + 14 * Math.sin(2 * Math.PI * k * 8 / 120); if (x < 615) g += `<line x1="${x.toFixed(1)}" y1="64" x2="${x.toFixed(1)}" y2="128"/>`; } g += '</g>';
+    return g + txt(150, 50, 'compression', 's') + txt(390, 50, 'compression', 's') + txt(210, 150, 'rarefaction', 's') + txt(450, 150, 'rarefaction', 's')
+      + arr(470, 176, 600, 176, 'l big') + txt(462, 180, 'wave travels', 'k', 'end') + txt(320, 200, 'Air particles vibrate back and forth along the direction the wave travels.', 's');
+  })(), 'A loudspeaker sending out bands of compressions and rarefactions in air')},
+
+  'P4.1': {title: 'Magnetic poles', caption: 'Unlike poles (N and S) attract; like poles (N and N, or S and S) repel. A magnet attracts magnetic materials such as iron, steel, nickel and cobalt, but not non-magnetic materials such as copper or plastic.', svg: svg(200, (() => {
+    const mag = (x, y, left, right) => [[x, left], [x + 60, right]].map(([xx, p]) => `<rect x="${xx}" y="${y}" width="60" height="32" rx="${0}" fill="${p === 'N' ? '#e5484d' : '#4a6fd1'}"/>` + txt(xx + 30, y + 22, p, 'w')).join('');
+    return mag(40, 40, 'N', 'S') + mag(220, 40, 'N', 'S') + arr(150, 26, 185, 26) + arr(260, 26, 225, 26) + txt(380, 62, 'unlike poles attract', 'h', 'start')
+      + mag(40, 120, 'N', 'S') + mag(220, 120, 'S', 'N') + arr(185, 106, 150, 106) + arr(225, 106, 260, 106) + txt(380, 142, 'like poles repel', 'h', 'start')
+      + txt(320, 190, 'Magnets attract iron, steel, nickel and cobalt, but not copper, aluminium or plastic.', 'k');
+  })(), 'Two bar magnets attracting with unlike poles facing and two repelling with like poles facing')},
 };
 
 export function diagramFor(subId) {

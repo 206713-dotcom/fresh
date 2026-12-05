@@ -266,7 +266,7 @@
 .coordsci .tool-ico { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--s-soft); font-size: 22px; }
 .coordsci .lp-tools { margin: 0 0 clamp(28px, 4vw, 44px); }
 .coordsci .lp-tools h2 { margin: 4px 0 0; font: 600 clamp(24px, 3vw, 34px)/1.15 var(--display); letter-spacing: -.025em; }
-.coordsci .try-tool { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px 18px; border-radius: 16px; background: var(--s-soft); border: 1px solid color-mix(in srgb, var(--s) 30%, transparent); color: var(--ink); text-decoration: none; }
+.coordsci .try-tool { display: flex; align-items: center; gap: 14px; margin: 18px 0; padding: 14px 18px; border-radius: 16px; background: var(--s-soft); border: 1px solid color-mix(in srgb, var(--s) 30%, transparent); color: var(--ink); text-decoration: none; }
 .coordsci .try-tool > span:first-child { font-size: 24px; }
 .coordsci .try-tool span:nth-child(2) { display: grid; gap: 2px; flex: 1; min-width: 0; }
 .coordsci .try-tool small { color: var(--muted); }
@@ -338,3 +338,9 @@
 .dg path.core { fill: #c9cfd4; stroke: #7d8790; stroke-width: 1.5; }
 .dg line.coil { stroke: #c4733a; stroke-width: 4; stroke-linecap: round; }
 .dg text.huge { font-size: 52px; font-weight: 800; }
+.dg ellipse.rbc { fill: #e5484d; } .dg ellipse.rbc2 { fill: #f39a9c; }
+.dg circle.wbc { fill: #efe9f8; stroke: #a58ad0; stroke-width: 2; }
+.dg ellipse.plt { fill: #c58fc4; }
+.dg rect.plasma { fill: #fbe8a6; stroke: #e0a92e; stroke-width: 1.5; }
+.dg ellipse.xyl { fill: #5aa8e0; stroke: #2f6fa5; stroke-width: 1.2; } .dg ellipse.phl { fill: #f2b33d; stroke: #b07a12; stroke-width: 1.2; }
+.dg .snd line { stroke: var(--s, #5a55d6); stroke-width: 2; }
