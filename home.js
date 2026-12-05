@@ -255,7 +255,7 @@ document.body.classList.add('fx');
     }
     float fbm(vec2 p) {
       float value = 0.0, gain = 0.5;
-      for (int i = 0; i < 3; i++) { value += gain * noise(p); p = p * 2.03 + vec2(1.7, 9.2); gain *= 0.5; }
+      for (int i = 0; i < 5; i++) { value += gain * noise(p); p = p * 2.03 + vec2(1.7, 9.2); gain *= 0.5; }
       return value;
     }
     void main() {
@@ -266,7 +266,9 @@ document.body.classList.add('fx');
       vec2 push = (uPointer - 0.5) * 0.35;
       float t = uTime * 0.045;
 
-      float f = fbm(p * 1.2 + vec2(t, -t * 0.7) + push);
+      vec2 q = vec2(fbm(p * 1.5 + vec2(0.0, t) + push), fbm(p * 1.5 + vec2(5.2, -t * 1.3)));
+      vec2 r = vec2(fbm(p * 1.7 + 3.2 * q + vec2(1.7, 9.2) + t * 0.8), fbm(p * 1.7 + 3.2 * q + vec2(8.3, 2.8) - t * 0.6));
+      float f = fbm(p * 1.3 + 3.4 * r);
 
       vec3 deep = vec3(0.040, 0.105, 0.085);
       vec3 forest = vec3(0.125, 0.243, 0.196);
@@ -275,14 +277,18 @@ document.body.classList.add('fx');
       vec3 peach = vec3(0.965, 0.733, 0.514);
 
       vec3 colour = mix(deep, forest, smoothstep(0.3, 0.72, f));
-      colour = mix(colour, moss, smoothstep(0.55, 0.8, f) * 0.35);
-      colour += peach * 0.06 * smoothstep(1.25, 0.15, uv.y + uv.x * 0.45);
+      colour = mix(colour, moss, smoothstep(0.62, 1.0, length(q)) * 0.42);
+      colour += lime * pow(r.x, 6.0) * 0.9;
+      colour += peach * pow(r.y, 4.5) * 0.55 * smoothstep(1.25, 0.15, uv.y + uv.x * 0.45);
+      // Thin silk lines riding the folds
+      float silk = pow(1.0 - abs(2.0 * fract(f * 5.0 + q.x * 2.0 - t * 2.0) - 1.0), 16.0);
+      colour += lime * silk * 0.1 * smoothstep(0.35, 0.75, r.x);
 
       // Light from behind the logo: a soft core and slowly turning rays
       vec2 d = p - logo;
       float dist = length(d);
       vec2 around = d / max(dist, 0.0001);
-      float rays = pow(noise(around * 2.6 + vec2(t * 3.0, -t * 2.0)), 2.0) * 0.6;
+      float rays = pow(noise(around * 2.6 + vec2(t * 3.0, -t * 2.0)) * noise(around * 6.5 - vec2(t * 4.0, t * 1.5) + 7.0), 1.4);
       float glow = exp(-dist * dist * 5.5);
       colour += lime * (glow * 0.18 + rays * exp(-dist * 2.4) * 1.5) * uIntro;
       colour += peach * exp(-dist * dist * 22.0) * 0.16 * uIntro;
@@ -323,10 +329,21 @@ document.body.classList.add('fx');
       vec3 haloC = h < 0.38 ? LIME : mix(LIME, SAGE, clamp((h - 0.38) / 0.24, 0.0, 1.0));
       colour = mix(colour, haloC, haloA * mix(0.7, 1.0, breath) * uLevel);
 
+      // grid: 32 px squares, strongest around the logo
+      vec2 cell = mod(px - uFrom, 32.0 * uDpr);
+      float line = max(step(cell.x, uDpr), step(cell.y, uDpr));
+      float fade = 1.0 - smoothstep(0.2, 0.85, length(d / uArtHalf));
+      colour = mix(colour, vec3(0.608, 0.702, 0.608), line * 0.12 * fade);
+
+      // two rings of light leaving the logo, lime then peach
+      float t = uTime * (1.0 - uStill);
+      colour += LIME * ring(d, t, 2.0) + PEACH * ring(d, t, 4.7);
+
       // pointer light, the shade along the bottom and grain
       vec2 away = (px - uSpot) / uSpotSize;
       colour += LIME * exp(-dot(away, away)) * 0.08;
       colour = mix(colour, vec3(0.059, 0.149, 0.125), clamp(1.0 - px.y / uShade, 0.0, 1.0) * 0.85);
+      colour += (fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.035;
       gl_FragColor = vec4(colour, 1.0);
     }`;
 
@@ -440,8 +457,8 @@ document.body.classList.add('fx');
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
     // Phones: the rings are smaller on screen, so far fewer particles give the same look
-    const perRing = light ? [600, 700, 800] : [700, 800, 900];
-    const motes = light ? 100 : 150;
+    const perRing = light ? [1100, 1300, 1500] : [3000, 3400, 3800];
+    const motes = light ? 260 : 800;
     const count = perRing.reduce((sum, value) => sum + value, 0) + motes;
     const data = new Float32Array(count * 5);
     let cursor = 0;
@@ -474,9 +491,9 @@ document.body.classList.add('fx');
     const stage = {
       canvas,
       dpr: 1,
-      maxDpr: light ? 1.25 : 1.25,
-      budget: light ? 0.55e6 : 1.15e6,
-      skyScale: light ? 0.38 : 0.4,
+      maxDpr: light ? 1.25 : 1.5,
+      budget: light ? 0.55e6 : 1.6e6,
+      skyScale: light ? 0.38 : 0.5,
       skyBands: 3,
       count,
       skyWidth: 2,
@@ -590,7 +607,7 @@ document.body.classList.add('fx');
 
   function render(seconds) {
     const intro = reduceMotion.matches ? 1 : Math.min(1, seconds / INTRO_SECONDS);
-    const time = TIME_OFFSET + seconds * 0.5; // half speed: calmer motion
+    const time = TIME_OFFSET + seconds;
     const rotX = pointer.sy * -0.16;
     const rotY = pointer.sx * 0.24;
     if (stage) stage.draw(time, intro, rotX, rotY);
@@ -612,15 +629,15 @@ document.body.classList.add('fx');
     if (sampleTime < 1000) return;
     const average = sampleTime / sampleFrames;
     sampleFrames = sampleTime = 0;
-    slowRuns = average > 40 ? slowRuns + 1 : 0;
+    slowRuns = average > 21 ? slowRuns + 1 : 0;
     if (slowRuns < 2 || quality >= QUALITY_STEPS.length) return;
     QUALITY_STEPS[quality++]();
-    if (average > 60 && quality < QUALITY_STEPS.length) QUALITY_STEPS[quality++]();
+    if (average > 34 && quality < QUALITY_STEPS.length) QUALITY_STEPS[quality++]();
     stage.resize();
     slowRuns = 0;
   }
 
-  // At most ~30 pictures a second: the motion is slow, so it stays smooth and the computer stays cool.
+  // In use the hero draws at up to ~60 pictures a second (never more, even on a 120 Hz screen).
   // Left open with nobody using it (20 s without input, or another window in front), the hero drops
   // to ~30 frames a second: the motion is slow, so it looks the same and the computer stays cooler.
   let lastInput = performance.now();
@@ -629,7 +646,7 @@ document.body.classList.add('fx');
   const idle = now => now - lastInput > 20000 || !document.hasFocus();
   function frame(now) {
     const resting = idle(now);
-    if (lastFrame && (now - lastFrame < (resting ? 45 : 31))) { running = requestAnimationFrame(frame); return; }
+    if (lastFrame && (now - lastFrame < (resting ? 31 : 14))) { running = requestAnimationFrame(frame); return; }
     if (!startedAt) startedAt = now;
     const delta = lastFrame ? now - lastFrame : 16;
     lastFrame = now;
