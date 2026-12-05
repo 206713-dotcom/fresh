@@ -573,7 +573,7 @@ export default {
         const ord = k === 2 ? 'two' : k === 3 ? 'three' : k === 4 ? 'four' : k === 5 ? 'five' : k === 6 ? 'six' : k === 7 ? 'seven' : `${k}`;
         return {
           calc: false,
-          prompt: `${n} points are equally spaced round a circle. Each point is joined to the two points ${ord} places away from it, making a star with ${n} tips. ${each ? 'What is the size of each tip angle?' : 'What is the sum of the tip angles?'}`,
+          prompt: `${n} points are equally spaced round a circle. Each point is joined to the two points ${ord} places away from it, making a star with ${n} tips. ${each ? `What is the size of each tip angle?${sum % n ? ' Give your answer as an exact fraction of a degree.' : ''}` : 'What is the sum of the tip angles?'}`,
           answer: each ? {type: 'number', value: sum / n, exact: true} : {type: 'number', value: sum, unit: '°'},
           hint: 'Each tip is an angle at the circumference. How many of the gaps between neighbouring points lie on the arc it stands on?',
           solution: [`The tip at a point stands on the arc between the two points it is joined to, away from the tip. That arc covers $${n} - 2 \\times ${k} = ${n - 2 * k}$ ${n - 2 * k === 1 ? 'gap' : 'gaps'} of $\\frac{360^\\circ}{${n}}$.`,
