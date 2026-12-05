@@ -57,7 +57,7 @@ function mockCorrectionComparison(item,q,updated) {
     answer(submission)+(diagram||image?'<img class="correction-diagram" alt="'+title+' diagram" src="'+
       escapeHtml(image||ecBizDiagramImage(diagram))+'">':'')+
     (grade?ecbizMarking.feedback({...grade,diagram:q.diagram},q.marks,submission,q.scheme) +
-      ecbizMarking.modelAnswer({...grade,diagram:q.diagram,modelResponse:grade.modelResponse || (q.diagram ? q.model : '')},q.marks):'')+'</section>';
+      ecbizMarking.modelAnswer({...grade,diagram:q.diagram,modelResponse:grade.modelResponse || (q.diagram ? q.model : '')},q.marks,q.id):'')+'</section>';
   return '<div class="corrections-compare">'+column('Original',item.answer,score,original,item.drawing,item.image) +
     (updated?.grade ? column('Your correction',updated.answer,updated.grade.score+'/'+q.marks,updated.grade,updated.drawing) : '') + '</div>';
 }

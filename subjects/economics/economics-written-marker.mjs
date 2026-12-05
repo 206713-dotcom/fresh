@@ -1,6 +1,6 @@
-import * as standard from './trained-marker.js?v=answer-evidence-1';
+import * as standard from './trained-marker.js?v=model-answer-1';
 
-export * from './trained-marker.js?v=answer-evidence-1';
+export * from './trained-marker.js?v=model-answer-1';
 
 function previewEnabled() {
   try {

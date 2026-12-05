@@ -46,7 +46,7 @@ test('the preview cannot award a higher mark than the rubric check supports', as
   `);
   const preview = moduleUrl('export const scoreDiscussion = async () => 8;');
   const source = await readFile(new URL('./economics-written-marker.mjs', import.meta.url), 'utf8');
-  const marker = await import(moduleUrl(source.replaceAll('./trained-marker.js?v=answer-evidence-1', rubric)
+  const marker = await import(moduleUrl(source.replace(/\.\/trained-marker\.js\?v=[^']+/g, rubric)
     .replace('./discussion-preview.mjs?v=1', preview)));
   const result = await marker.evaluate({ ...question, marks: 8 }, 'Borrowing costs rise.');
   assert.equal(result.score, 1);
