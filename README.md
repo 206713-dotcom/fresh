@@ -19,6 +19,7 @@ Fresh is a student-led organisation. These are the people who run it and the peo
 | danny7074210-jpg (GitHub) | Biology Lead | [Fresh Biology](https://gisfresh.me/subjects/biology.html) |
 | linze933-spec (GitHub) | Computer Science, Python and MathQuest Lead | [IGCSE Computer Science](https://gisfresh.me/subjects/igcse-cs/) · [PyQuest](https://gisfresh.me/subjects/pyquest/) · [MathQuest & Vertex Maths](https://gisfresh.me/subjects/mathquest/) |
 | Alexey Lykosov | Design & Technology Lead | [RM Revise](https://gisfresh.me/subjects/design-and-technology/legacy.html) |
+| Cindy Liu | Music | [Score Room](https://gisfresh.me/subjects/music/) |
 | Fresh team | Shared work | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) · [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) · [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) · [Fresh SAT](https://gisfresh.me/subjects/sat/) · Freshly |
 | Luke Huang | UI Design | [Fresh](https://gisfresh.me/) |
 
@@ -205,6 +206,7 @@ Fresh brings together sites made by different students. The website keeps names 
 | [Blueprint](https://gisfresh.me/subjects/design-and-technology/index.html#enter) | Design & Technology | Fresh team |
 | [Fresh Mathematics](https://gisfresh.me/subjects/mathematics.html) | Mathematics | Fresh team |
 | [Fresh Sociology](https://gisfresh.me/subjects/sociology.html) | Sociology | Fresh team |
+| [Score Room](https://gisfresh.me/subjects/music/) | Music | Cindy Liu |
 | [Fresh SAT](https://gisfresh.me/subjects/sat/) | Digital SAT | Fresh team |
 | [Freshly](https://gisfresh.me/) | Site helper and Site AI | Fresh team |
 

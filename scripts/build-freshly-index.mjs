@@ -89,7 +89,7 @@ const cards = [...home.matchAll(/<li class="card (\w+)"[^>]*?(?:data-aliases="([
   .map(m => ({ group: m[1], aliases: (m[2] || '').split('|').filter(Boolean), url: m[3], code: m[4], name: decode(m[5]).trim(), desc: decode(m[6]).trim(), label: decode(m[7]).trim() }));
 if (cards.length < 13) throw new Error('index.html: expected 13 subject cards, found ' + cards.length);
 const GROUP = { technology: 'Maths & technology', science: 'Sciences', humanities: 'English & humanities', business: 'Business & economics' };
-const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'IGCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Economics': 'economics', 'Business': 'business' };
+const SUBJECT_ID = { 'SAT': 'sat', 'Mathematics': 'mathematics', 'First Language English': 'english-language', 'Literature in English': 'english-literature', 'Biology': 'biology', 'Chemistry': 'chemistry', 'Physics': 'physics', 'Coordinated Science': 'coordinated-science', 'IGCSE PE': 'physical-education', 'Computer Science': 'computer-science', 'Python': 'python', 'Design & Technology': 'design-and-technology', 'Geography': 'geography', 'History': 'history', 'Sociology': 'sociology', 'Music': 'music', 'Economics': 'economics', 'Business': 'business' };
 // Extra facts per subject the homepage card does not carry: the site's own name, where its pages live (to know "this page"),
 // more names students use, and the levels or tiers it covers.
 const SITE = {
@@ -107,6 +107,7 @@ const SITE = {
   geography: { site: 'Fresh Geography', prefix: ['subjects/geography.html'], aka: ['geography', 'geog', 'geo', '0460'] },
   history: { site: 'The Gallery', prefix: ['subjects/history.html'], aka: ['history', 'hist', 'the gallery', '0470'] },
   sociology: { site: 'Fresh Sociology', prefix: ['subjects/sociology/', 'subjects/sociology.html'], aka: ['sociology', 'soc', 'socio', 'fresh sociology', '0495', '9699'], levels: 'KS3, IGCSE 0495, AS and A Level (9699), chosen with the stage tabs.' },
+  music: { site: 'Score Room', prefix: ['subjects/music/'], aka: ['music', 'igcse music', 'score room', 'listening', 'notation', 'composing', '0410'], levels: 'Cambridge IGCSE Music 0410: notation and theory chapters, a listening lab, exam-style practice and a score writer.' },
   economics: { site: 'EcBiz Economics', prefix: ['subjects/economics/', 'subjects/economics.html', 'subjects/economics-games.html'], aka: ['economics', 'econ', 'econs', 'eco', 'ecbiz economics', '0455'] },
   sat: { site: 'Fresh SAT', prefix: ['subjects/sat/'], aka: ['sat', 'digital sat', 'college board', 'bluebook', 'sat prep', 'test prep'], levels: 'The Digital SAT: Reading and Writing, and Math.' },
   business: { site: 'EcBiz Business', prefix: ['subjects/business/', 'subjects/business.html'], aka: ['business', 'business studies', 'biz', 'bs', 'ecbiz business', 'ecbiz', '0450', '0264'] },
@@ -133,6 +134,7 @@ const ROUTER = {
   sociology: ['subjects/sociology/js/app.js', 'subjects/sociology/index.html', 'subjects/sociology/data/tree.json'],
   'design-and-technology': ['subjects/design-and-technology/site/app.js', 'subjects/design-and-technology/site/practise.js', 'subjects/design-and-technology/site/revise.js', 'subjects/design-and-technology/site/mock.js', 'subjects/design-and-technology/index.html'],
   physics: ['subjects/physics/js/app.js', 'subjects/physics/index.html'],
+  music: ['subjects/music/app.js', 'subjects/music/index.html'],
 };
 const routerText = {};
 for (const [k, files] of Object.entries(ROUTER)) routerText[k] = files.map(read).join('\n');
@@ -247,6 +249,15 @@ feature('design-and-technology', 'films', 'Films', D + '#films', 'Short narrated
 feature('design-and-technology', 'lab', 'Workshop', D + '#lab', 'Hands-on tools: sketching, projection, materials, joints, mechanisms, electronics and more.', 'Tap Workshop and pick a tool.');
 feature('design-and-technology', 'progress', 'Me', D + '#me', 'Your progress, syllabus checklist, challenge, leaderboard, shop and profile.', 'Tap Me.');
 feature('design-and-technology', 'search', 'Search', D + '#search', 'Search lessons, terms, questions and notes.', 'Press the Search button in the menu, or Ctrl+K or / on a keyboard.');
+// Music (Score Room, by Cindy Liu): the pages along its top bar
+const MU = 'subjects/music/index.html';
+feature('music', 'lessons', 'Chapters', MU + '#home', 'Revision chapters for theory, listening and set knowledge, starting with staff notation and clefs.', 'Open Chapters and pick a chapter. Each has notes you can hear and questions with explanations.');
+feature('music', 'models', 'Explore', MU + '#explore', 'Interactive rooms: an instrument gallery, period rooms, an ensemble studio and a sheet music library.', 'Open Explore from the top bar and choose a room.');
+feature('music', 'lab', 'Listening lab', MU + '#lab', 'Train your ear on pitch, rhythm and harmony with recorded sounds.', 'Open Listening lab and choose an exercise.');
+feature('music', 'practice', 'Practice', MU + '#practice', 'Exam-style questions with explained answers.', 'Open Practice from the top bar.');
+feature('music', 'progress', 'Question Bank', MU + '#review', 'Your marks and past answers, kept on this device.', 'Open Question Bank to review what you have answered.');
+feature('music', 'models', 'Compose', MU + '#compose', 'Write and play back your own score.', 'Open Compose and add notes to the staff.');
+feature('music', 'mock', 'Exam prep', MU + '#exam', 'Exam preparation for Cambridge IGCSE Music 0410: listening practice with mark schemes.', 'Open Exam prep from the top bar.');
 const dtLabs = [...read('subjects/design-and-technology/site/labs.js').matchAll(/^page\('([a-z0-9-]+)', '((?:[^'\\]|\\.)*)', '((?:[^'\\]|\\.)*)', '([^']*)'/gm)].map(m => ({ name: m[1], title: m[2].replace(/\\'/g, "'"), desc: m[3].replace(/\\'/g, "'"), group: m[4] }));
 if (dtLabs.length < 10) throw new Error('DT labs: expected the page() list in labs.js');
 const DT_KIND = { sketch: 'diagrams', projection: 'diagrams', design: 'lab', success: 'mock', exam: 'mock', cheats: 'sheets', quiz: 'practice', written: 'written', progress: 'progress', syllabus: 'checklist', challenge: 'olympiad', leaderboard: 'games', shop: 'shop', profile: 'settings', admin: 'teach', privacy: 'settings' };
