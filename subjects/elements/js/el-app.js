@@ -7,7 +7,7 @@
   const HAND = { 'ig-quadratic': 18, 'ma-diff1': 17, 'fm-complex1': 17 };
   const LECTURES = (EL.lectureIds = EL.topics.map((t) => t.id));
   const LEN = new Proxy(HAND, { get: (o, k) => o[k] || 17 });
-  const V = (EL.V = '14');
+  const V = (EL.V = '15');
 
   /* written exercises for the lessons a generator cannot mark (proofs and constructions) */
   EL.written = {
@@ -44,35 +44,33 @@
     return loading[id];
   };
 
-  /* ---------- the opening film (el-lights.js) ----------
-     It plays only when a student asks for it: "Watch the opening film" on the home page sets a flag and reloads, and
-     the start screen plays the film, dimmed, until Enter. Its engine is loaded only then, and stopped and let go of
-     afterwards. Nothing moves behind the pages themselves. */
-  const FILM_ALPHA = 0.6;
-  let stage = null, live = false;
-  function filmStage() {
-    if (stage) return stage;
-    const cv = $('#stage'); if (!cv || !EL.gfx) return null;
+  /* ---------- the entrance: a 3D dance of eight objects from higher dimensions, topology and special functions (el-journey.js) ----------
+     Everyone sees the start screen once per browser session (and again from "Watch the opening film"). The flight
+     plays behind it until Enter; its engine is loaded only for it, then stopped and let go of. Nothing moves behind
+     the pages themselves. */
+  let stage = null;
+  const vis = () => { if (!stage || stage.supported === false) return; if (document.hidden) stage.stop(); else stage.play(); };
+  function startFilm(box, shift) {
+    const cv = $('#stage'); if (!cv || !EL.journey) return null;
     cv.hidden = false;
-    stage = EL.gfx.stage(cv); window.__elStage = stage; /* test hook */
-    if (stage.supported === false) return stage;
-    live = true;
-    if (!EL.reduced()) addEventListener('pointermove', (e) => { if (live && e.pointerType === 'mouse') stage.pointer((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); }, { passive: true });
-    document.addEventListener('visibilitychange', () => { if (!live) return; if (document.hidden) stage.stop(); else stage.play(); });
+    stage = EL.journey.start(cv, { box, shift }); window.__elStage = stage; /* test hook */
+    if (stage.supported !== false) document.addEventListener('visibilitychange', vis);
     return stage;
   }
   function endFilm() {
-    live = false; if (stage) stage.stop();
+    if (stage && stage.end) stage.end();
+    document.removeEventListener('visibilitychange', vis);
     const cv = $('#stage'); if (!cv) return;
     cv.classList.add('gone');
     setTimeout(() => { cv.hidden = true; try { const gl = cv.getContext('webgl2'), x = gl && gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) {} }, 700);
   }
 
-  /* ---------- the start screen, for the film ---------- */
+  /* ---------- the start screen ---------- */
   function gate() {
     const g = $('#gate'); if (!g) return;
-    let asked = false; try { asked = sessionStorage.getItem('el-film') === '1'; sessionStorage.removeItem('el-film'); } catch (e) {}
-    if (!asked) { g.remove(); return; }
+    let asked = false, seen = false;
+    try { asked = sessionStorage.getItem('el-film') === '1'; sessionStorage.removeItem('el-film'); seen = sessionStorage.getItem('el-in') === '1'; } catch (e) {}
+    if (seen && !asked) { g.remove(); return; }
     g.hidden = false;
     document.body.classList.add('gated');
     const enter = $('#gate-enter'), msg = $('#gate-msg'), load = $('#gate-load'), snd = $('#gate-sound');
@@ -80,28 +78,28 @@
     let sound = false; try { sound = localStorage.getItem('el-sound') === '1'; } catch (e) {}
     snd.setAttribute('aria-pressed', sound);
     snd.onclick = () => { sound = !sound; snd.setAttribute('aria-pressed', sound); try { localStorage.setItem('el-sound', sound ? '1' : '0'); } catch (e) {} };
-    /* wide screens: the picture to the right of the title; narrow ones: behind it, lower down */
-    const look = () => { const as = innerWidth / Math.max(1, innerHeight); return as >= 1.25 ? { off: [0.42, 0.06], fit: 0.8 } : as >= 0.85 ? { off: [0.2, -0.04], fit: 0.78 } : { off: [0, -0.16], fit: 0.86 }; };
+    /* on wide screens the flight's vanishing point sits to the right of the title */
+    const shiftFor = () => (innerWidth / Math.max(1, innerHeight) >= 1.25 ? 0.22 : 0);
     let st = null;
-    const relayout = () => { if (st && st.layoutFilm) st.layoutFilm(look()); };
+    const relayout = () => { if (st && st.resize) { st.resize(); st.shift(shiftFor()); } };
     let ready = false;
     const bar = $('i', load);
     const setReady = () => { if (ready) return; ready = true; bar.style.width = '100%'; load.setAttribute('aria-valuenow', '100'); load.classList.add('done'); msg.hidden = true; enter.disabled = false; if (!g.querySelector('details[open]')) enter.focus({ preventScroll: true }); };
     requestAnimationFrame(() => { bar.style.width = '70%'; load.setAttribute('aria-valuenow', '70'); });
     const begin = () => {
-      st = filmStage();
-      if (st && st.supported !== false) { st.film(true, Object.assign({ box: $('#gate-film'), dots: $('#gate-dots'), alpha: FILM_ALPHA }, look())); addEventListener('resize', relayout); }
+      st = startFilm($('#gate-film'), shiftFor());
+      if (st && st.supported !== false) addEventListener('resize', relayout);
       else document.body.classList.add('nostage');
       setTimeout(setReady, 300);
     };
-    script(`js/el-lights.js?v=${V}`).then(begin, () => { document.body.classList.add('nostage'); setReady(); });
-    g.addEventListener('pointerdown', (e) => { if (st && st.tap && !e.target.closest('button, a, summary, details')) st.tap((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2); });
+    script(`js/el-journey.js?v=${V}`).then(begin, () => { document.body.classList.add('nostage'); setReady(); });
     let closed = false;
     const close = () => {
       if (closed || !ready) return; closed = true;
-      if (sound && EL.gfx && EL.gfx.music) { try { EL.gfx.music(); } catch (e) {} }
+      try { sessionStorage.setItem('el-in', '1'); } catch (e) {}
+      if (sound && EL.journey && EL.journey.music) { try { EL.journey.music(); } catch (e) {} }
       g.classList.add('out');
-      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); if (st && st.film) st.film(false); endFilm(); route(); setTimeout(() => g.remove(), 900); };
+      const done = () => { document.body.classList.remove('gated'); removeEventListener('resize', relayout); endFilm(); route(); setTimeout(() => g.remove(), 900); };
       if (st && st.outro) st.outro(done); else done();
     };
     enter.onclick = close;
@@ -187,7 +185,7 @@
               <span class="cc-u">${EL.chapters[b.id].length} units · ${c.n} lessons</span>
               <span class="cc-bar" aria-hidden="true"><i style="width:${((c.qed / c.n) * 100).toFixed(1)}%"></i></span>
               <span class="cc-go">${c.begun ? 'Continue' : 'Start'} with ${esc(EL.num(n.id))} ${esc(n.title)} ${chev}</span>
-            </a>`; }).join('')}${chosen && shown.length < 3 ? `<a class="cc cc-add" href="#courses"><span class="cc-plus" aria-hidden="true">+</span><span class="cc-t">Add a course</span><span class="cc-u">${EL.books.filter((b) => !EL.my.has(b.id)).map((b) => esc(b.short)).join(' or ')}</span></a>` : ''}</div>
+            </a>`; }).join('')}${chosen && shown.length < EL.books.length ? `<a class="cc cc-add" href="#courses"><span class="cc-plus" aria-hidden="true">+</span><span class="cc-t">Add a course</span><span class="cc-u">${EL.books.filter((b) => !EL.my.has(b.id)).map((b) => esc(b.short)).join(' or ')}</span></a>` : ''}</div>
         </div>
       </section>
       <section class="hm-how" aria-labelledby="how-h">
