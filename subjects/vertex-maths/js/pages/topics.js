@@ -21,6 +21,9 @@ const STATUS_FILTERS = [
 /** Video length text for a topic meta. */
 export const videoLength = meta => (meta?.video ? fmtDur(meta.video.dur || meta.video.est || 0) : null);
 
+/** Topics added in Vertex Maths 2.1 (marked New until you start them). */
+export const NEW_TOPICS = new Set(['nt-bases', 'nt-sequences', 'pr-logic', 'al-exponents', 'al-absolute', 'al-complex', 'co-recursion', 'co-graphs', 'co-games', 'ge-3d', 'ge-transform', 'ge-centres']);
+
 /** A topic card (link). */
 export function topicCard(meta, state, {due = false, courseId = null} = {}) {
   const rec = state.topics[meta.id];
@@ -30,7 +33,8 @@ export function topicCard(meta, state, {due = false, courseId = null} = {}) {
   const tone = toneOf(courseId ? courseUnit(courseId, meta) : meta.unit);
   const stub = !!meta.stub;
   const badges = h('span', {class: 'tc-badges'},
-    due ? h('span', {class: 'badge badge-due'}, icon('refresh', 12), 'Due') : null);
+    due ? h('span', {class: 'badge badge-due'}, icon('refresh', 12), 'Due') : null,
+    NEW_TOPICS.has(meta.id) && !rec ? h('span', {class: 'badge badge-new'}, icon('sparkles', 12), 'New') : null);
   return h('a', {class: `tcard tone-${tone}${stub ? ' is-stub' : ''}`, href: href('topic', {id: meta.id}), dataset: {topic: meta.id}},
     h('span', {class: 'tcard-top'},
       h('span', {class: 'chip chip-sm chip-tier'}, tierLabel(meta.tier)),

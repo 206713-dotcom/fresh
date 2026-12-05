@@ -355,3 +355,4 @@
 .cd-left strong { font-size: 1.6rem; color: var(--accent-text); }
 .cd-plan { display: grid; gap: 8px; margin: 4px 0; padding: 0; list-style: none; }
 .cd-plan li { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 9px; background: var(--panel-2); }
+.badge-new { background: var(--accent-soft-2); color: var(--accent-text); }
