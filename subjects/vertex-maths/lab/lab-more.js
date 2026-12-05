@@ -24,11 +24,13 @@
     venn: {title: 'Inclusion–exclusion with two sets', tone: 'peach', symbol: '∪'},
     polygon: {title: 'Angles of a regular polygon', tone: 'mint', symbol: '⬠'},
     absval: {title: 'Sums of distances |x − a|', tone: 'sky', symbol: '|x|'},
-    paintedcube: {title: 'The painted cube', tone: 'pink', symbol: '▣'}
+    paintedcube: {title: 'The painted cube', tone: 'pink', symbol: '▣'},
+    handshakes: {title: 'Handshakes and degrees', tone: 'lilac', symbol: '⋈'},
+    pigeons: {title: 'The pigeonhole principle', tone: 'peach', symbol: '▤'}
   });
-  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube']});
-  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube');
-  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion', parabola: 'al-quadratics', unitcircle: 'ge-trig', takeaway: 'co-games', lattice: 'nt-diophantine', venn: 'co-pie', polygon: 'ge-angles', absval: 'al-absolute', paintedcube: 'ge-3d'});
+  LEARNING_STAGES.push({name: 'More to explore', topics: ['timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube', 'handshakes', 'pigeons']});
+  lessonSequence.push('timescircle', 'pascalmod', 'pick', 'lastdigit', 'inscribed', 'dicesum', 'bases', 'complexpow', 'tilings', 'parabola', 'unitcircle', 'takeaway', 'lattice', 'venn', 'polygon', 'absval', 'paintedcube', 'handshakes', 'pigeons');
+  Object.assign(LAB_TOPIC, {timescircle: 'nt-modular', pascalmod: 'co-combinations', pick: 'ge-areas', lastdigit: 'nt-digits', inscribed: 'ge-circles', dicesum: 'co-probability', bases: 'nt-bases', complexpow: 'al-complex', tilings: 'co-recursion', parabola: 'al-quadratics', unitcircle: 'ge-trig', takeaway: 'co-games', lattice: 'nt-diophantine', venn: 'co-pie', polygon: 'ge-angles', absval: 'al-absolute', paintedcube: 'ge-3d', handshakes: 'co-graphs', pigeons: 'co-pigeonhole'});
 
   VISUALS.timescircle = {
     title: 'Times tables on a circle',
@@ -554,6 +556,61 @@
       ctx.font = `600 ${compact ? 12 : 14}px system-ui, sans-serif`; ctx.textBaseline = 'middle';
       labels.forEach(([t, c], k) => { const y = height / 2 - 54 + k * 36; ctx.fillStyle = c; ctx.fillRect(lx, y - 10, 20, 20); ctx.strokeRect(lx, y - 10, 20, 20); ctx.fillStyle = ink; ctx.fillText(`${t}: ${counts[k]}`, lx + 30, y); });
       ctx.textBaseline = 'alphabetic';
+    }
+  };
+
+  VISUALS.handshakes = {
+    title: 'Handshakes and degrees',
+    instruction: 'n people shake hands at random (change the seed for a new pattern). A person’s degree is how many hands they shook. Every handshake adds 1 to two degrees, so the degrees add up to twice the number of handshakes.',
+    controls: [slider('n', 'People (n)', 3, 12, 7), slider('pct', 'Chance of each handshake (%)', 0, 100, 50, 10), slider('seed', 'Seed', 1, 20, 1)],
+    read({n, pct, seed}) {
+      let x = seed * 9301 + 49297;
+      const rnd = () => { x = (x * 9301 + 49297) % 233280; return x / 233280; };
+      const edges = [];
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) if (rnd() * 100 < pct) edges.push([i, j]);
+      const deg = Array(n).fill(0); for (const [i, j] of edges) { deg[i]++; deg[j]++; }
+      const odd = deg.filter(d => d % 2).length;
+      return {
+        edges, deg,
+        stats: [['Handshakes', `${edges.length} of ${n * (n - 1) / 2}`], ['Sum of degrees', deg.reduce((a, d) => a + d, 0)], ['Odd-degree people', odd]],
+        note: `Degrees ${deg.join(', ')} add up to ${2 * edges.length} = 2 × ${edges.length}. So the number of people with an odd degree is always even (here ${odd}). With every pair shaking hands there are C(${n}, 2) = ${n * (n - 1) / 2}.`
+      };
+    },
+    paint({ctx, width, height}, {n}, {edges, deg}) {
+      const R = Math.min(width, height) / 2 - 30, cx = width / 2, cy = height / 2;
+      const P = k => [cx + R * Math.cos(-Math.PI / 2 + 2 * Math.PI * k / n), cy + R * Math.sin(-Math.PI / 2 + 2 * Math.PI * k / n)];
+      ctx.strokeStyle = darkBlue; ctx.lineWidth = 1.8;
+      for (const [i, j] of edges) { ctx.beginPath(); ctx.moveTo(...P(i)); ctx.lineTo(...P(j)); ctx.stroke(); }
+      ctx.font = '700 13px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let k = 0; k < n; k++) {
+        const [x, y] = P(k);
+        ctx.fillStyle = deg[k] % 2 ? peach : lime; ctx.strokeStyle = green; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, 15, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = ink; ctx.fillText(String(deg[k]), x, y);
+      }
+      ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+    }
+  };
+
+  VISUALS.pigeons = {
+    title: 'The pigeonhole principle',
+    instruction: 'Put n pigeons into k holes, spreading them as evenly as you can. Even the most even spread leaves some hole with at least ⌈n ÷ k⌉ pigeons, so every spread does.',
+    controls: [slider('n', 'Pigeons (n)', 1, 40, 13), slider('k', 'Holes (k)', 1, 12, 4)],
+    read({n, k}) {
+      const most = Math.ceil(n / k), counts = Array.from({length: k}, (_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0));
+      return {
+        counts,
+        stats: [['⌈n ÷ k⌉', most], ['Most even spread', counts.join(' + ')], ['Pigeons to force 2 in a hole', k + 1]],
+        note: `If every hole had at most ${most - 1}, there would be at most ${k} × ${most - 1} = ${k * (most - 1)} pigeons, fewer than ${n}. So some hole holds at least ${most}.${n <= k ? ` With ${n} ≤ ${k} pigeons every hole can hold at most one: you need ${k + 1} to force a pair.` : ''}`
+      };
+    },
+    paint({ctx, width, height}, {k}, {counts}) {
+      const max = Math.max(...counts, 1), pad = 18, w = (width - 2 * pad) / k, dot = Math.min(16, w * 0.5, (height - 50) / max - 3);
+      counts.forEach((c, i) => {
+        const x = pad + i * w;
+        ctx.strokeStyle = green; ctx.lineWidth = 2; ctx.strokeRect(x + 4, 14, w - 8, height - 28);
+        for (let j = 0; j < c; j++) { ctx.fillStyle = c === max ? red : darkBlue; ctx.beginPath(); ctx.arc(x + w / 2, height - 24 - dot / 2 - j * (dot + 3), dot / 2, 0, 2 * Math.PI); ctx.fill(); }
+      });
     }
   };
 })();
