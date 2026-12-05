@@ -202,6 +202,7 @@ export async function render(view, ctx) {
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Builds on'), linkList(requires, s0, 'Nothing — a good place to start.')),
     h('section', {class: 'card card-pad'}, h('h2', {class: 'side-h'}, 'Leads to'), linkList(dependents, s0, 'This topic is a final step.')),
     contestProblemsCard(meta.id),
+    labCard(meta.id),
     facts.length ? h('section', {class: 'card card-pad side-facts'}, h('h2', {class: 'side-h'}, 'Key facts'),
       h('ul', {class: 'mini-facts'}, facts.map(f => h('li', null, h('span', {class: 'small muted', html: rich(f.label)}), h('span', {class: 'mf-tex', html: texWrap(f.tex)}))))) : null);
   if (!meta.stub) drawMastery();
@@ -370,4 +371,19 @@ function contestProblemsCard(id) {
         done ? h('span', {class: 'sr-only'}, ' (done)') : null));
     })),
     list.length > 6 ? h('p', {class: 'muted small'}, `${list.length - 6} more in the `, h('a', {href: '#/problems'}, 'problem bank'), '.') : null);
+}
+
+/** Maths Lab visuals for each topic (the Lab's own keys). */
+const LAB_FOR = {
+  'al-ratios': ['ratios'], 'nt-factors': ['divisibility'], 'al-equations': ['equations'], 'ge-similarity': ['similarity'],
+  'al-sequences': ['sequences'], 'nt-modular': ['modular', 'timescircle'], 'ge-areas': ['circles', 'pick'], 'co-counting': ['counting'],
+  'co-probability': ['probability'], 'ge-coordinates': ['coordinates'], 'al-polynomials': ['polynomials'], 'al-inequalities': ['inequalities'],
+  'pr-invariants': ['invariants'], 'pr-induction': ['proof'], 'co-combinations': ['pascalmod'], 'nt-digits': ['lastdigit']
+};
+function labCard(id) {
+  const keys = LAB_FOR[id];
+  if (!keys) return null;
+  return h('section', {class: 'card card-pad tp-lab'}, h('h2', {class: 'side-h'}, icon('flask', 16), 'Explore in the Maths Lab'),
+    h('p', {class: 'muted small'}, 'Move the sliders and watch the idea respond.'),
+    h('div', {class: 'btn-row'}, keys.map((k, i) => h('a', {class: `btn ${i ? 'btn-ghost' : 'btn-secondary'} btn-sm`, href: `#/lab/${k}`}, icon('flask', 16), i ? 'Another visual' : 'Open the Lab'))));
 }
