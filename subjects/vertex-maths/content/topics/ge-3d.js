@@ -172,7 +172,7 @@ export default {
   unit: 'geometry',
   tier: 'contest',
   requires: ['ge-similarity'],
-  contests: ['AMC 8', 'AMC 10', 'UKMT Intermediate', 'Math Kangaroo'],
+  contests: ['AMC 8', 'AMC 10', 'UKMT Intermediate', 'Kangaroo'],
   summary: 'Work with boxes, cubes, cylinders, cones and spheres: space diagonals, painted cubes, nets and shortest paths, similar solids and Euler\'s formula.',
 
   learn: {

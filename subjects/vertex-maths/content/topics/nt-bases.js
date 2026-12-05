@@ -439,7 +439,7 @@ export default {
               prompt: `In which base $b$ is $${sub(L, 'b')} \\times ${sub(M, 'b')} = ${sub(T, 'b')}$?`,
               answer: {type: 'number', value: b},
               hint: 'Expand both sides as polynomials in $b$ and solve. The base must be bigger than every digit.',
-              solution: [`$(${p === 1 ? '' : p}b + ${q})(${rr === 1 ? '' : rr}b + ${s}) = ${p * rr === 1 ? '' : p * rr}b^2 + ${p * s + q * rr}b + ${q * s}$ and $${sub(T, 'b')} = ${u2 === 1 ? '' : u2}b^2 + ${u1}b + ${u0}$.`,
+              solution: [`$(${pb([p, q])})(${pb([rr, s])}) = ${pb([p * rr, p * s + q * rr, q * s])}$ and $${sub(T, 'b')} = ${pb([u2, u1, u0])}$.`,
                 `Subtracting: $${poly} = 0$, whose roots are $b = ${b}$ and $b = ${Number.isInteger(other) ? other : `${other.toFixed(2)}\\ldots`}$.`,
                 `Only $b = ${b}$ is a whole number bigger than every digit. Check: $${val(L, b)} \\times ${val(M, b)} = ${val(L, b) * val(M, b)} = ${expand(T, b)}$.`]};
           }
@@ -448,8 +448,8 @@ export default {
           return {calc: false,
             prompt: `For some base $b$, the numeral $${sub(T, 'b')}$ stands for $${N}$. Find $b$.`,
             answer: {type: 'number', value: b},
-            hint: `$${sub(T, 'b')} = ${T[0]}b^2 + ${T[1]}b + ${T[2]}$ grows as $b$ grows, so there is at most one answer. Estimate $b$ from the leading term.`,
-            solution: [`$${sub(T, 'b')} = ${T[0]}b^2 + ${T[1]}b + ${T[2]}$, which increases with $b$.`,
+            hint: `$${sub(T, 'b')} = ${pb(T.split('').map(Number))}$ grows as $b$ grows, so there is at most one answer. Estimate $b$ from the leading term.`,
+            solution: [`$${sub(T, 'b')} = ${pb(T.split('').map(Number))}$, which increases with $b$.`,
               `$${T[0]}b^2 \\le ${N}$ gives $b^2 \\le ${Math.floor(N / Number(T[0]))}$, so $b \\le ${Math.floor(Math.sqrt(N / Number(T[0])))}$; try the largest values first.`,
               `$b = ${b}$: $${expand(T, b)} = ${N}$. ✓ So $b = ${b}$.`]};
         }
@@ -585,7 +585,7 @@ export default {
         beats: [
           {say: 'In base five, each place is worth five times the place to its right: ones, fives, twenty-fives, and one hundred and twenty-fives.',
             do: [{title: 'Base five'}, {draw: [...pvHead([125, 25, 5, 1]), ...PV_X.map((x, i) => pvBox(x, '', `e${i}`, 'muted'))]}]},
-          {say: 'Take the number two, three, zero, one in base five. It has two one hundred and twenty-fives, three twenty-fives, no fives and a single one.',
+          {say: 'Two, three, zero, one in base five has two one hundred and twenty-fives, three twenty-fives, no fives and a one.',
             do: [{math: '2301_{5}', id: 'a'}, {fade: 'e0'}, {fade: 'e1'}, {fade: 'e2'}, {fade: 'e3'},
               {draw: ['2', '3', '0', '1'].map((d, i) => pvBox(PV_X[i], `$${d}$`, `d${i}`, 'yellow'))}]},
           {say: 'Multiply and add: 250, plus 75, plus nothing, plus one. That makes 326 in base ten.',
@@ -609,7 +609,7 @@ export default {
             do: [{clear: 'board'}, {try: 'Write $100$ in base $3$.', seconds: 7}]},
           {say: '100 is 81, plus two nines, plus one. So the digits are one, zero, two, zero, one.',
             do: [{answer: '$100 = 81 + 2 \\times 9 + 1 = 10201_{3}$'}]},
-          {say: 'Binary has a shortcut. Eight is two cubed, so group binary digits in threes from the right, and each group becomes one base eight digit.',
+          {say: 'A shortcut: eight is two cubed, so group binary digits in threes from the right. Each group is one base eight digit.',
             do: [{math: '1\\,011\\,011_{2} = 133_{8} = 91', id: 'e'}]}
         ]
       },
@@ -617,7 +617,7 @@ export default {
         chapter: 'Arithmetic and unknown bases',
         layout: 'board',
         beats: [
-          {say: 'Adding works just as in base ten, but you carry when a column reaches the base. In base eight, seven plus six is thirteen, which is one eight and five.',
+          {say: 'You carry when a column reaches the base. In base eight, seven plus six is thirteen: one eight and five.',
             do: [{title: 'Carrying in base eight'}, {math: '57_{8} + 26_{8}', id: 'a'}, {math: '7 + 6 = 13 = 8 + 5', id: 'b'}]},
           {say: 'Write five and carry one. Then five plus two plus one is eight: write zero, carry one. The answer is one zero five in base eight.',
             do: [{math: '57_{8} + 26_{8} = 105_{8}', id: 'c'}, {box: 'c'}]},
@@ -637,7 +637,7 @@ export default {
         chapter: 'Divisibility in base b',
         layout: 'board',
         beats: [
-          {say: 'In base ten, the digit sum test for nine works because ten is one more than nine. In base b, the base is one more than b minus one.',
+          {say: 'The digit sum test for nine works because ten is one more than nine. In base b, b is one more than b minus one.',
             do: [{title: 'Tests in base b'}, {math: 'b \\equiv 1 \\pmod{b - 1}', id: 'a'}]},
           {say: 'So every power of b is one, modulo b minus one, and a base b number leaves the same remainder as its digit sum.',
             do: [{math: '\\overline{d_k \\ldots d_1 d_0}_{b} \\equiv d_k + \\dots + d_1 + d_0 \\pmod{b - 1}', id: 'b'}]},

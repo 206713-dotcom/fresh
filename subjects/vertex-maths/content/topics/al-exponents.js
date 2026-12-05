@@ -362,7 +362,7 @@ export default {
       id: 'g-compare', level: 2,
       make(r) {
         let A, B, m, M;
-        do { A = r.int(1, 3); B = r.int(A + 1, 6); m = r.int(2, 9); M = m ** B; } while (M > 5000 || M ** (1 / A) < 3 || gcd(A, B) !== 1);
+        do { A = r.int(1, 3); B = r.int(A + 1, 6); m = r.int(2, 9); M = m ** B; } while (M > 5000 || M ** (1 / A) < 3 || M ** (1 / A) > 150 || gcd(A, B) !== 1);
         const k = r.pick([25, 50, 100, 200]);
         let count = 0;
         while ((count + 1) ** A < M) count++;

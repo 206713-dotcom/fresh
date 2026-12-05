@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.963
+In base five, each place is worth five times the place to its right: ones, fives, twenty-fives, and one hundred and twenty-fives.
+
+2
+00:00:08.363 --> 00:00:17.057
+Take the number two, three, zero, one in base five. It has two one hundred and twenty-fives, three twenty-fives, no fives and a single one.
+
+3
+00:00:17.457 --> 00:00:25.649
+Multiply and add: 250, plus 75, plus nothing, plus one. That makes 326 in base ten.
+
+4
+00:00:26.049 --> 00:00:34.302
+In base b the digits run from zero to b minus one. Base five has no digit five; five ones are carried into the fives place.
+
+5
+00:00:34.702 --> 00:00:43.096
+To go the other way, divide by the base again and again. The remainders are the digits. Let us write 326 in base seven.
+
+6
+00:00:43.496 --> 00:00:52.683
+46 divided by seven is six, remainder four. Six divided by seven is zero, remainder six. We stop when the quotient is zero.
+
+7
+00:00:53.083 --> 00:01:04.171
+The first remainder is the units digit, so read them from the bottom up: six, four, four. Check: six forty-nines, plus four sevens, plus four, is 326.
+
+8
+00:01:04.571 --> 00:01:06.747
+Your turn. Write 100 in base three.
+
+9
+00:01:14.147 --> 00:01:20.231
+100 is 81, plus two nines, plus one. So the digits are one, zero, two, zero, one.
+
+10
+00:01:20.631 --> 00:01:29.085
+Binary has a shortcut. Eight is two cubed, so group binary digits in threes from the right, and each group becomes one base eight digit.
+
+11
+00:01:29.485 --> 00:01:38.858
+Adding works just as in base ten, but you carry when a column reaches the base. In base eight, seven plus six is thirteen, which is one eight and five.
+
+12
+00:01:39.258 --> 00:01:47.936
+Write five and carry one. Then five plus two plus one is eight: write zero, carry one. The answer is one zero five in base eight.
+
+13
+00:01:48.336 --> 00:01:55.882
+Now a puzzle. In which base is two five plus three six equal to six three? Turn every numeral into an expression in b.
+
+14
+00:01:56.282 --> 00:02:03.995
+So five b plus eleven equals six b plus three, and b is eight. Every digit is less than eight, so base eight is allowed.
+
+15
+00:02:04.395 --> 00:02:13.173
+Some numerals are squares in every base. One two one in base b is b squared, plus two b, plus one, which is b plus one, all squared.
+
+16
+00:02:13.573 --> 00:02:18.368
+Your turn. One four four in base b equals 2025. Find b.
+
+17
+00:02:25.768 --> 00:02:33.470
+One four four in base b is b plus two, all squared. 2025 is 45 squared, so b is 43.
+
+18
+00:02:33.870 --> 00:02:42.491
+In base ten, the digit sum test for nine works because ten is one more than nine. In base b, the base is one more than b minus one.
+
+19
+00:02:42.891 --> 00:02:50.273
+So every power of b is one, modulo b minus one, and a base b number leaves the same remainder as its digit sum.
+
+20
+00:02:50.673 --> 00:03:00.888
+Example. Three, box, five, one in base seven is divisible by six. Its digit sum, nine plus the box, must be a multiple of six, so the box is three.
+
+21
+00:03:01.288 --> 00:03:11.814
+Also, b is minus one, modulo b plus one. The powers of b alternate between one and minus one, so an alternating digit sum tests for b plus one.
+
+22
+00:03:12.214 --> 00:03:22.583
+A number ends in k zeros in base b when b to the power k divides it. Ten factorial has eight twos and four threes: four zeros in base twelve.
+
+23
+00:03:22.983 --> 00:03:32.420
+Base two uses only zeros and ones. Each place is a power of two, so writing a number in binary means writing it as a sum of different powers of two.
+
+24
+00:03:32.820 --> 00:03:40.923
+Forty-five is 32, plus 8, plus 4, plus 1. Light up those places, and read off one, zero, one, one, zero, one.
+
+25
+00:03:41.323 --> 00:03:51.141
+Here is a trick. The numbers that use only zeros and ones in base three come in the same order as the binary numbers: one, one zero, one one, and so on.
+
+26
+00:03:51.541 --> 00:04:03.045
+So the hundredth one has the digits of 100 in binary, read in base three. That is 729, plus 243, plus 9, which is 981.
+
+27
+00:04:03.445 --> 00:04:09.315
+How many three-digit numerals are there in base six? Draw three digit slots and fill them one at a time.
+
+28
+00:04:09.715 --> 00:04:16.565
+The first digit cannot be zero, so it has five choices, one to five. The other two slots have six choices each.
+
+29
+00:04:16.965 --> 00:04:24.044
+In general, there are b minus one, times b to the power k minus one, numerals with k digits in base b.
+
+30
+00:04:24.444 --> 00:04:28.928
+Your turn. How many three-digit numerals in base six have three different digits?
+
+31
+00:04:36.328 --> 00:04:44.067
+Five choices for the first digit, five for the second, because zero is now allowed, and four for the third. That is one hundred.
+
+32
+00:04:44.467 --> 00:04:54.235
+Three traps. First, the remainders come out units first. Reading them top down turns 644 into 446, which is a different number.
+
+33
+00:04:54.635 --> 00:05:03.724
+Second, every digit is smaller than the base, so write the bound on b first. Third, in base seven the digit sum tests for six, not for nine.
+
+34
+00:05:04.124 --> 00:05:12.918
+To recap. Place values in base b are powers of b. Convert into base b by repeated division, reading the remainders from the bottom up.
+
+35
+00:05:13.318 --> 00:05:20.210
+For an unknown base, write each numeral as a polynomial in b. One two one in base b is always a square.
+
+36
+00:05:20.610 --> 00:05:30.837
+Digit sums test for b minus one, alternating sums for b plus one, and binary means sums of distinct powers of two. Now try the practice questions.
