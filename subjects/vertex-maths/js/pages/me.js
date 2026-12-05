@@ -82,6 +82,10 @@ export async function render(view, ctx) {
     const daily = dailyStatus();
     const solved = PROBLEMS.filter(p => cp.statusOf(p.id)).length;
     const bestBy = {};
+    let times = {};
+    try { times = JSON.parse(localStorage.getItem('vertex.v2.times') || '{}') || {}; } catch { /* ignore */ }
+    const byId = new Map(PROBLEMS.map(p => [p.id, p]));
+    const fastest = Object.entries(times).filter(([id, ms]) => byId.has(id) && ms > 0).map(([id, ms]) => [byId.get(id), ms]).sort((a, b) => a[1] - b[1]).slice(0, 5);
     for (const m of mocks) { const k = m.paperId; const v = m.score / m.max; if (!(bestBy[k] >= v)) bestBy[k] = v; }
     root.append(h('section', {class: 'section', 'aria-labelledby': 'comp-me-h'},
       h('div', {class: 'section-head'}, h('h2', {id: 'comp-me-h'}, 'Competition practice'), h('a', {class: 'section-link', href: '#/mock'}, 'Contest simulator', icon('chevron', 16))),
@@ -90,7 +94,10 @@ export async function render(view, ctx) {
         h('div', {class: 'card card-pad me-stat'}, icon('clock', 22), h('strong', {class: 'tnum'}, String(mocks.length)), h('span', {class: 'muted small'}, 'mock papers sat')),
         h('div', {class: 'card card-pad me-stat'}, icon('flame', 22), h('strong', {class: 'tnum'}, plural(daily.streak, 'day')), h('span', {class: 'muted small'}, 'Daily five streak'))),
       Object.keys(bestBy).length ? h('ul', {class: 'card card-pad ct-next me-best'}, Object.entries(bestBy).map(([id, v]) => h('li', null,
-        h('a', {href: '#/mock'}, h('span', null, paperById(id)?.name ?? id), h('span', {class: 'muted small tnum'}, `best ${Math.round(v * 100)}%`))))) : null));
+        h('a', {href: '#/mock'}, h('span', null, paperById(id)?.name ?? id), h('span', {class: 'muted small tnum'}, `best ${Math.round(v * 100)}%`))))) : null,
+      fastest.length ? h('div', null, h('h3', {class: 'me-sub'}, 'Fastest timed solves'),
+        h('ul', {class: 'card card-pad ct-next me-best'}, fastest.map(([p, ms]) => h('li', null,
+          h('a', {href: `#/problem/${p.id}`}, h('span', null, p.title), h('span', {class: 'muted small tnum'}, `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`)))))) : null));
 
     // avatar and gear
     const worn = buffs(s.gear).filter(b => b.item);
